@@ -51,3 +51,13 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
 5. Não deu para conferir: o `.html` não foi aberto numa janela (regra de não abrir nada na tela dele), só a tabela está em bloco com rolagem. A obra mudou 2308 arquivos (a gerente disse 2306: os dois commits dela depois). Soltos: só os 4 de `relatorios/disco-c/` (nomes, sem abrir).
    Achados: `.claude/m.txt` (fase-1) é mensagem de commit esquecida (proposta: não trazer). 12 arquivos "trazer igual" têm cópia de mesma soma em outro caminho da obra (anotado na linha; o Samuel decide). Na segunda cópia do plano: DECISOES.md é igual à obra e diferente do fase-1; ESTADO-ATUAL.md igual ao fase-1 e diferente da obra; PLANO-DEFINITIVO.md igual ao fase-1 e diferente da obra. Os 4 agentes (.claude/agents) e 3 relatórios mudaram nos dois ramos mas ficaram idênticos: "não trazer".
 6. Nada consertado. Sem bugs novos.
+
+## Parte da gerente (continuação)
+
+### 30/11/2026 — inventário recebido e conferido pela gerente; ordem do conferente
+- O inventário chegou em `0610b857`. A gerente conferiu: só a pasta Dentro mudou (`git diff --name-only 48f1e09c..0610b857`:
+  0 fora); a pasta principal igual (só `relatorios/disco-c/` solta, como antes); 4 linhas à mão pela soma do git
+  (CLAUDE.md, ESTADO-ATUAL.md, DECISOES.md, `.claude/agents/verificador.md`): batem com o inventário.
+- Falha do agente do inventário, escrita por ele: não leu o CLAUDE.md inteiro, contra o guia de leitura da ordem.
+- **Ordem do conferente:** `ORDEM-conferencia.md`, conferida à mão contra o modelo da seção 3 (16 campos presentes).
+  "Pode" do Samuel: "ok" (30/11).
