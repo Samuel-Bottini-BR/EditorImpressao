@@ -1,0 +1,72 @@
+{
+ "arquivos": 785,
+ "contagens": {
+  "texto": 307,
+  "imagem": 477,
+  "base64 embutido": 393,
+  "base64 imagem (nao varrido)": 393,
+  "base64 solto entre aspas": 213,
+  "base64 solto texto (varrido)": 213,
+  "zip": 1,
+  "zip: base64 embutido": 46,
+  "zip: base64 imagem (nao varrido)": 46,
+  "texto dentro do zip": 19,
+  "zip: base64 solto entre aspas": 17,
+  "zip: base64 solto texto (varrido)": 17
+ },
+ "arquivos perigosos (.env .pem .pfx .p12 .key)": [],
+ "nomes com palavra suspeita": [
+  "layout/imagens/16-rodada10-revisar-b-chave-motivo.png",
+  "layout/imagens/16-rodada10-revisar-b-chave.png",
+  "layout/imagens/17-rodada11-cheia-a-chave-comparando.png",
+  "layout/imagens/17-rodada11-cheia-a-chave-magico.png",
+  "layout/imagens/17-rodada11-cheia-a-chave-menu.png",
+  "layout/imagens/17-rodada11-cheia-a-chave.png",
+  "layout/prototipo/16-rodada10-revisar-b-chave.html",
+  "layout/prototipo/17-rodada11-cheia-a-chave.html"
+ ],
+ "zip: nomes": {
+  "referencias-layout/Claude outputs/layout-editor-de-impressao.zip": 48
+ },
+ "formas de segredo (so arquivo, linha, tamanho)": [],
+ "palavra inteira (todas as origens)": 384,
+ "dentro de outra palavra (todas as origens)": 2215,
+ "por palavra": {
+  "akia": {
+   "dentro de outra / texto": 35
+  },
+  "password": {
+   "inteira / base64 solto": 68,
+   "inteira / texto": 2,
+   "inteira / zip: base64 solto": 34
+  },
+  "secret": {
+   "inteira / base64 solto": 136,
+   "inteira / texto": 4,
+   "inteira / zip: base64 solto": 68
+  },
+  "senha": {
+   "dentro de outra / base64 solto": 305,
+   "dentro de outra / dentro do zip": 6,
+   "dentro de outra / texto": 1294,
+   "inteira / texto": 72
+  },
+  "token": {
+   "dentro de outra / texto": 3
+  },
+  "xox": {
+   "dentro de outra / dentro do zip": 65,
+   "dentro de outra / texto": 507
+  }
+ },
+ "secret e password inteiras, por tipo": {
+  "secret | __SECRET_INTERNALS do React": 208,
+  "password | \"password\" (tipo de caixa de texto)": 52,
+  "password | password:!0 (lista de tipos de caixa do React)": 52
+ },
+ "'senha' inteira no texto, por arquivo": {
+  "DECISOES.md": 58,
+  "ESTADO-ATUAL.md": 4,
+  "PLANO-DEFINITIVO.md": 10
+ }
+}

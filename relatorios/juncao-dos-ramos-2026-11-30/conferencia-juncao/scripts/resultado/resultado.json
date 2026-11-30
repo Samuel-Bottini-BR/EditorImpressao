@@ -1,0 +1,531 @@
+{
+ "pontas": {
+  "fase-1": "0c2ad7098d1de2f510f65fcc7024eba828e2417f",
+  "fase-1 bate": true,
+  "triagem": "3fbea37c60cf0107be7b5bf803cad245fc890af4",
+  "triagem bate": true,
+  "partida e ancestral de HEAD": true,
+  "HEAD": "8ba8f7d25c459d8181cabb861653e2251569a86e",
+  "ramo": "juncao-2026-11-30",
+  "copia limpa": true,
+  "ponto comum fase-1 x partida": "66a91d4495cc47c4274cdd284ed2069640249ebc"
+ },
+ "livro": {
+  "linhas de decisao": 862,
+  "numeros distintos": 862,
+  "primeira": 1,
+  "ultima": 887,
+  "buracos": [
+   502,
+   503,
+   504,
+   505,
+   506,
+   507,
+   508,
+   509,
+   510,
+   511,
+   512,
+   513,
+   514,
+   515,
+   516,
+   517,
+   518,
+   519,
+   533,
+   534,
+   535,
+   536,
+   537,
+   538,
+   539
+  ],
+  "repetidos": {},
+  "linhas que comecam com '| D-'": 899,
+  "linhas '| D-nnn |' de tabelas de resumo (sem data; nao contam)": 37,
+  "numeros nas tabelas de resumo que nao tem linha de decisao": [],
+  "sem a coluna das palavras": [],
+  "coluna das palavras sem aspas": 63,
+  "coluna das palavras sem aspas, por tipo": {
+   "escolha da gerente": 19,
+   "paráfrase da fonte": 44
+  },
+  "coluna das palavras sem aspas (lista)": [
+   18,
+   25,
+   26,
+   28,
+   69,
+   74,
+   119,
+   120,
+   121,
+   124,
+   125,
+   131,
+   139,
+   202,
+   203,
+   204,
+   206,
+   207,
+   208,
+   261,
+   305,
+   306,
+   307,
+   336,
+   352,
+   354,
+   361,
+   391,
+   394,
+   396,
+   397,
+   398,
+   399,
+   400,
+   401,
+   402,
+   403,
+   404,
+   408,
+   414,
+   415,
+   420,
+   426,
+   428,
+   446,
+   475,
+   476,
+   477,
+   481,
+   484,
+   486,
+   487,
+   489,
+   491,
+   495,
+   496,
+   501,
+   528,
+   529,
+   530,
+   532,
+   546,
+   548
+  ],
+  "buracos: commits (todos os ramos) que puseram ou tiraram uma linha com esses numeros": [],
+  "soma HEAD": "55b1d76ecbc6f20e25c0d3ec7869ffba9f620c13",
+  "soma partida (obra)": "55b1d76ecbc6f20e25c0d3ec7869ffba9f620c13",
+  "soma obra-2026-10-26 hoje": "55b1d76ecbc6f20e25c0d3ec7869ffba9f620c13",
+  "soma fase-1": "4b628c92bb38e704ce1ddfa8e1411433aef08623",
+  "igual a obra": true
+ },
+ "b": {
+  "tabela 1: linhas": 1212,
+  "classes": {
+   "não trazer": 8,
+   "juntar à mão": 3,
+   "trazer igual": 1200,
+   "dúvida para o Samuel": 1
+  },
+  "tabela 1 repetidos": 0,
+  "diff git base..fase-1": 1212,
+  "diff git sem linha na tabela": [],
+  "tabela sem estar no diff": [],
+  "status no diff do fase-1": {
+   "M": 27,
+   "A": 1185
+  },
+  "juntar a mao na tabela": [
+   "CLAUDE.md",
+   "docs/plano/PLANO-DEFINITIVO.md",
+   "memoria/itens/2.1.md"
+  ],
+  "duvida na tabela": [
+   "rodar_suite_por_arquivo.py"
+  ],
+  "trazer igual: conferidos": 1200,
+  "trazer igual: faltando": [],
+  "trazer igual: soma diferente": [],
+  "trazer igual: apagados no fase-1": [],
+  "trazer igual: ja existiam na obra (por cima)": 20,
+  "...desses, a obra tinha mudado desde o ponto comum (perderia)": [],
+  "scripts de documentos (por programa)": 47,
+  "scripts: soma igual ao fase-1 no HEAD": 47,
+  "scripts: diferentes ou faltando": [],
+  "scripts: todos dentro dos 'trazer igual'": true,
+  ".py da raiz no diff do fase-1": [
+   "rodar_suite_por_arquivo.py"
+  ],
+  "triagem: arquivos no diff 336d2a37..3fbea37c": 10,
+  "triagem: fora da pasta da triagem": [],
+  "triagem: faltando ou soma diferente no HEAD": [],
+  "nao trazer": {
+   ".claude/agents/implementador.md": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   },
+   ".claude/agents/layout.md": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   },
+   ".claude/agents/pesquisador.md": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   },
+   ".claude/agents/verificador.md": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   },
+   ".claude/m.txt": {
+    "no HEAD": false,
+    "na partida": false,
+    "HEAD == partida": true,
+    "fase-1 == partida": false,
+    "soma do fase-1 achada em algum caminho do HEAD": []
+   },
+   "relatorios/obra-auditoria-escolhas/auditoria.html": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   },
+   "relatorios/obra-auditoria-escolhas/auditoria.md": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   },
+   "relatorios/obra-etapa11/levantamento.md": {
+    "no HEAD": true,
+    "na partida": true,
+    "HEAD == partida": true,
+    "fase-1 == partida": true
+   }
+  },
+  "relatorios/disco-c/ no HEAD": [],
+  "rodar_suite: na raiz do HEAD": false,
+  "rodar_suite: arquivos em ferramentas/ no HEAD": [],
+  "rodar_suite: qualquer caminho com esse nome": [],
+  "rodar_suite: caminhos com a soma (original ou movido)": [],
+  "plano: no disco": 785,
+  "plano: no HEAD": 785,
+  "plano: faltando no HEAD": [],
+  "plano: a mais no HEAD": [],
+  "plano: soma diferente": [],
+  "plano: juncoes/atalhos de pasta na origem": [],
+  "plano: por extensao": {
+   ".png": 448,
+   ".html": 175,
+   ".json": 108,
+   ".jpg": 29,
+   ".md": 22,
+   ".txt": 1,
+   ".js": 1,
+   ".zip": 1
+  }
+ },
+ "juntados": {
+  "CLAUDE.md": {
+   "linhas base": 644,
+   "linhas fase-1": 860,
+   "linhas obra": 820,
+   "linhas resultado": 865,
+   "linhas do fase-1 que faltam no resultado": 1,
+   "  ... apagadas pelo outro lado (listadas)": [],
+   "  ... SEM explicacao (fase-1)": [
+    [
+     "      - **O que mostra:** Decidir agora · Conferência · Respostas · Quadro dos trabalhos · Etapas · ",
+     1
+    ]
+   ],
+   "linhas do obra que faltam no resultado": 0,
+   "  ... (obra) apagadas pelo outro lado": [],
+   "  ... SEM explicacao (obra)": [],
+   "obra e subsequencia do resultado (nada da obra saiu, ordem mantida)": true,
+   "fase-1 e subsequencia do resultado": false,
+   "linhas do resultado que nao estao em nenhum lado": [
+    "        `docs/plano/para_a_central.py` (junta com o plano, `memoria/bugs.md` e o git; avisa se um",
+    "        trabalho \"no programa\" não estiver no `fase-1`). Gravar o banco com ArtifactData `batch` a p",
+    "        dos arquivos que o script gera (`D:\\programas\\EditorImpressao-arquivos\\central-banco\\`).",
+    "      - (trazido do fase-1 em 30/11) **O que mostra:** Decidir agora · Conferência · Respostas · Qua"
+   ],
+   "repetidas no resultado alem do maximo dos dois lados": [
+    [
+     "        `docs/plano/para_a_central.py` (junta com o plano, `memoria/bugs.md` e o",
+     2,
+     1
+    ],
+    [
+     "        trabalho \"no programa\" não estiver no `fase-1`). Gravar o banco com Arti",
+     2,
+     1
+    ],
+    [
+     "        dos arquivos que o script gera (`D:\\programas\\EditorImpressao-arquivos\\c",
+     2,
+     1
+    ],
+    [
+     "      - (trazido do fase-1 em 30/11) **O que mostra:** Decidir agora · Conferênc",
+     1,
+     0
+    ]
+   ],
+   "marca '(trazido do fase-1 em 30/11)'": 1
+  },
+  "docs/plano/PLANO-DEFINITIVO.md": {
+   "linhas base": 683,
+   "linhas fase-1": 927,
+   "linhas obra": 684,
+   "linhas resultado": 927,
+   "linhas do fase-1 que faltam no resultado": 0,
+   "  ... apagadas pelo outro lado (listadas)": [],
+   "  ... SEM explicacao (fase-1)": [],
+   "linhas do obra que faltam no resultado": 1,
+   "  ... (obra) apagadas pelo outro lado": [
+    [
+     "| 06/10/2026 | **Item 2.1 Dividir pronto no ramo `fase2-dividir`** (sobre `fase2-misto-opcoes`; `977",
+     1
+    ]
+   ],
+   "  ... SEM explicacao (obra)": [],
+   "obra e subsequencia do resultado (nada da obra saiu, ordem mantida)": false,
+   "fase-1 e subsequencia do resultado": true,
+   "linhas do resultado que nao estao em nenhum lado": [],
+   "repetidas no resultado alem do maximo dos dois lados": [],
+   "marca '(trazido do fase-1 em 30/11)'": 0
+  },
+  "memoria/itens/2.1.md": {
+   "linhas base": 104,
+   "linhas fase-1": 106,
+   "linhas obra": 113,
+   "linhas resultado": 115,
+   "linhas do fase-1 que faltam no resultado": 0,
+   "  ... apagadas pelo outro lado (listadas)": [],
+   "  ... SEM explicacao (fase-1)": [],
+   "linhas do obra que faltam no resultado": 0,
+   "  ... (obra) apagadas pelo outro lado": [],
+   "  ... SEM explicacao (obra)": [],
+   "obra e subsequencia do resultado (nada da obra saiu, ordem mantida)": true,
+   "fase-1 e subsequencia do resultado": true,
+   "linhas do resultado que nao estao em nenhum lado": [],
+   "repetidas no resultado alem do maximo dos dois lados": [],
+   "marca '(trazido do fase-1 em 30/11)'": 0
+  }
+ },
+ "c": {
+  "arquivos no diff partida..HEAD": 2016,
+  "status": {
+   "M": 24,
+   "A": 1992
+  },
+  "apagados": [],
+  "programa no diff (core ui tests regras_dos_agentes ganchos)": [],
+  ".py da raiz no diff": [],
+  "fora das listas aprovadas e fora da pasta da juncao": [],
+  "na pasta da juncao (relatorio do agente e anotacoes da gerente)": [
+   "relatorios/juncao-dos-ramos-2026-11-30/ONDE-PAREI.md",
+   "relatorios/juncao-dos-ramos-2026-11-30/ORDEM-conferencia-juncao.md",
+   "relatorios/juncao-dos-ramos-2026-11-30/conferencia-juncao/scripts/conferir.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/conferencia-juncao/scripts/varredura.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/ONDE-PAREI-juncao.md",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/copias-repetidas.md",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/conferir_juncao.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/copiar_plano.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/copias_repetidas.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/juntar_a_mao.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/listas.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/listas/duvida.nul",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/listas/juntar_a_mao.nul",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/listas/nao_trazer.nul",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/listas/trazer_igual.nul",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/listas/triagem.nul",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/varrer_segredo.py",
+   "relatorios/juncao-dos-ramos-2026-11-30/juncao/varredura-de-segredo.md"
+  ],
+  "aprovados que entraram no diff": 1998,
+  "por pasta de cima": {
+   "CLAUDE.md": 1,
+   "docs": 10,
+   "historico": 786,
+   "memoria": 21,
+   "relatorios": 1198
+  },
+  "stat fora de docs (git diff --stat, so programa)": "",
+  "aprovados com conteudo novo que nao aparecem no diff": [],
+  "aprovados que nao aparecem no diff por ja serem iguais na partida": []
+ },
+ "d": {
+  "historico: lido (utf-8 estrito)": true,
+  "historico: linhas": 9875,
+  "historico: 'PARTE -47' aparece": [
+   3,
+   17
+  ],
+  "historico: soma HEAD == fase-1": true,
+  "historico: disco == HEAD": true,
+  "vistoria: .md e .html": 20,
+  "vistoria: com .md": 13,
+  "vistoria: com .html": 7,
+  "vistoria: erros ao ler": [],
+  "vistoria: lista": [
+   "relatorios/vistoria-gambiarras-2026-11-26/ONDE-PAREI.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/campos.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/fila-da-central.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/lista.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/ordem-de-servico.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/0-resumo-das-raizes.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/0-resumo-das-raizes.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/1-lista-dos-achados.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/1-lista-dos-achados.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/2-o-que-falta-vistoriar.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/2-o-que-falta-vistoriar.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/3-ordem-de-servico.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/3-ordem-de-servico.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/4-onde-parei.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/4-onde-parei.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/5-central.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/5-central.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/6-resposta-do-fable.html",
+   "relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/6-resposta-do-fable.md",
+   "relatorios/vistoria-gambiarras-2026-11-26/resposta-do-fable-2026-11-27.md"
+  ],
+  "triagem: .md e .html": 10,
+  "triagem: com .md": 6,
+  "triagem: com .html": 4,
+  "triagem: erros ao ler": [],
+  "triagem: lista": [
+   "relatorios/triagem-das-regras-2026-11-27/ONDE-PAREI.md",
+   "relatorios/triagem-das-regras-2026-11-27/ordem-de-servico-da-triagem.md",
+   "relatorios/triagem-das-regras-2026-11-27/ordem-de-servico.html",
+   "relatorios/triagem-das-regras-2026-11-27/ordem-de-servico.md",
+   "relatorios/triagem-das-regras-2026-11-27/resumo.html",
+   "relatorios/triagem-das-regras-2026-11-27/resumo.md",
+   "relatorios/triagem-das-regras-2026-11-27/tabela-erros.html",
+   "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md",
+   "relatorios/triagem-das-regras-2026-11-27/tabela-regras.html",
+   "relatorios/triagem-das-regras-2026-11-27/tabela-regras.md"
+  ]
+ },
+ "pares": {
+  "pares na lista": 16,
+  "arquivos distintos na lista": 12,
+  "todos batem pela soma": true,
+  "detalhe": [
+   {
+    "n": 1,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 2,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 3,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 4,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 5,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 6,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 7,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 8,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 9,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 10,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 11,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 12,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 13,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 14,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 15,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   },
+   {
+    "n": 16,
+    "trazido == outro (HEAD)": true,
+    "outro existia na partida": true,
+    "soma comeca igual": true
+   }
+  ],
+  "pares achados pelo meu programa": 16,
+  "arquivos distintos (meu)": 12,
+  "lista deles == a minha": true,
+  "so na minha": [],
+  "so na deles": []
+ }
+}
