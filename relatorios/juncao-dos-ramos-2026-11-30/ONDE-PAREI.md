@@ -89,3 +89,16 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   campos presentes). Escolhas da gerente, ditas no resumo a ele: ramo à parte `juncao-2026-11-30` numa cópia própria
   (o `obra` só recebe depois da conferência e do GitHub); a pasta de histórico em `historico/plano-24-09-2026/`; a
   varredura de segredo como primeiro passo do mesmo agente, com parada se achar. Espera o "pode" dele.
+
+### 30/11/2026 — a junção recebida (ramo `juncao-2026-11-30`, ponta `251dd00e`)
+- O agente da junção (implementador, Opus médio) entregou: as 7 provas passam; relatório em
+  `relatorios/juncao-dos-ramos-2026-11-30/juncao/ONDE-PAREI-juncao.md` **no ramo `juncao-2026-11-30`**.
+- Conferido pela gerente: 2.013 arquivos no diff desde `5cebbf39`; 0 em `core/ ui/ tests/ regras_dos_agentes/
+  ganchos/`; o único arquivo na raiz é o `CLAUDE.md`; por pasta: docs 10, ferramentas 1, historico 786, memoria 21,
+  relatorios 1.194, CLAUDE.md 1. As pontas `obra` 5cebbf39, `fase-1` 0c2ad709 e triagem 3fbea37c não mudaram.
+- **Bloqueio para o GitHub:** `tests/test_conferencias_pacote.py::test_todo_arquivo_do_git_tem_linha_na_tabela` falha,
+  porque a tabela dos arquivos (`regras_dos_agentes/tabela_arquivos.py`, que é programa) não conhece a pasta nova
+  `ferramentas/`. A gerente conferiu: `relatorios/*` e `historico/*` já estão na tabela; `ferramentas/` e
+  `docs/ferramentas/` não. Pergunta ao Samuel: onde fica o programinha.
+- O agente deixou um arquivo dele fora do projeto: `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py` (cópia do
+  original para comparar). Não apagado (regra de apagar fora do projeto); espera o Samuel.
