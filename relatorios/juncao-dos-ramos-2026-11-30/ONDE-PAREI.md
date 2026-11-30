@@ -81,3 +81,11 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   pasta); os dois erros no `memoria/catalogo-de-erros.md` (C0-ag-1, C0-ger-1).
 - Falta: as respostas às perguntas 2 (o `rodar_suite_por_arquivo.py`) e 3 (os 12 iguais). Depois, a ordem da junção
   (item 3) inclui a pasta de histórico e a varredura de segredo antes de trazer.
+
+### 30/11/2026 — as três respostas; a ordem da junção
+- Respostas 2 e 3 gravadas na Central (respondidas pelo chat); a 1 atualizada com as palavras novas dele. Texto inteiro
+  em `respostas-do-samuel-2026-11-30.md`.
+- **Ordem da junção:** `ORDEM-juncao.md` (itens 2 e 3 do passo 0), conferida à mão contra o modelo da seção 3 (16
+  campos presentes). Escolhas da gerente, ditas no resumo a ele: ramo à parte `juncao-2026-11-30` numa cópia própria
+  (o `obra` só recebe depois da conferência e do GitHub); a pasta de histórico em `historico/plano-24-09-2026/`; a
+  varredura de segredo como primeiro passo do mesmo agente, com parada se achar. Espera o "pode" dele.

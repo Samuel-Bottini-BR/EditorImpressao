@@ -91,3 +91,15 @@ O QUE FAZER AGORA, NESTA ORDEM:
    relatorios/juncao-dos-ramos-2026-11-30/. Me mostrar o resumo da ordem
    ANTES de abrir o agente. O agente só abre com o meu "pode".
 3. Nada mais até lá. Nenhum outro agente.
+
+---
+
+## Segunda mensagem do Samuel, 30/11/2026 (respostas às três perguntas da Central, dadas no chat)
+
+1. Aprova a lista? Marco "Quero mudar algo". Aprovo a lista como está, com um acréscimo: trazer também a pasta plano-24-09-2026 inteira (a tabela 5 do inventário, 785 arquivos, 756 deles em nenhum dos dois ramos) para uma pasta de histórico da versão única, só documentos. Antes de trazer, um agente varre a pasta procurando segredo, como fizemos com o disco-c. A prova continua a mesma: nenhum arquivo do programa mudou. Anote dois erros na tabela de erros etiquetada: (a) os dois agentes não leram o guia inteiro como a ordem mandava; (b) a ordem mandou só ler a tabela 5 e o resumo da Central não a mencionou; a decisão de trazer ou não tinha que ter vindo para mim.
+
+2. O programinha que roda os testes um arquivo por vez. Marco "Trazer", com ajuste: ele vem para uma pasta de ferramentas, fora da raiz (por exemplo ferramentas/), e não para a raiz. Assim não conta como programa e a prova fica sem nenhuma exceção. O agente ajusta o caminho de chamada ao mover.
+
+3. Os 12 arquivos que já existem iguais em outra pasta. Marco "Trazer assim mesmo". Guardar a lista dos 12 pares (onde está cada cópia) para a limpeza no passo das regras.
+
+Pode seguir com a ordem da junção. Antes de trazer, quero ver o resumo da ordem, como combinado.
