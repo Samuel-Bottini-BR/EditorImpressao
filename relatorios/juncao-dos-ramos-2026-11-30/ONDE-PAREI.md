@@ -113,3 +113,11 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   (`8f4cc2ed`) foram trazidas com um `merge` (`8af603bc`), e a obra pode avançar direto para este ramo no item 6.
 - **Ordem da conferência da junção (item 4):** `ORDEM-conferencia-juncao.md`, conferida à mão contra o modelo da seção
   3 (16 campos). Espera o "pode" dele.
+
+### 30/11/2026 — conferência da junção PAUSADA a pedido do Samuel
+- Ele: "pode pausar o agente por um momento, vou ter que trocar de escritorio e vou ficar sem internet". O agente
+  conferente (verificador novo, Opus médio, ordem `ORDEM-conferencia-juncao.md`, partida `01efc3ab`) foi parado no meio
+  do trabalho (estava na varredura de segredo). Ele não tinha feito commit; deixou a pasta
+  `conferencia-juncao/` sem commit, com os programas que começou. Nada foi gravado fora dela.
+- **Ao retomar:** continuar o mesmo agente (ele guarda o que já leu) ou, se não der, abrir um novo com a mesma ordem;
+  a pasta sem commit fica como está até lá.
