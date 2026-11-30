@@ -132,3 +132,16 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   Central lado a lado (a nova com a marca), e 3 linhas "Fonte: ..." repetidas dentro do pedaço marcado.
 - A gerente conferiu: `git diff --name-only 118a22a0..HEAD` só mostra a pasta dele.
 - **Item 5:** rodada inteira do GitHub no ramo `juncao-2026-11-30` disparada pela gerente.
+
+### 30/11/2026 — item 5: a rodada do GitHub (46535351439) não ficou verde
+- Passaram: botões e prints da janela real, porteiro, partes 1, 2 e 5. **Falharam 2 arquivos:**
+  - parte 3: `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`
+    ("procurou: [0]") — o mesmo teste instável da Lista de bugs (22/11 e 24/11; o Fable: "um defeito que aparece metade
+    das vezes", "não repetir até passar");
+  - parte 4: `tests/test_decisoes_par_escolhe_e_arrasta.py` fechou o Python (3221225477 = 0xC0000005) em 1,4 s, antes de
+    rodar teste nenhum — a mesma família das quedas do Qt da Lista de bugs (20/11, 21/11, 25/11); **este arquivo é novo
+    na lista**.
+- O código do programa no ramo é **idêntico** ao da rodada verde de 26/11 (`git diff --stat 0e186cc9 HEAD -- core ui
+  tests regras_dos_agentes ganchos '*.py'` sem relatórios, histórico, docs e memória: vazio). A junção não mexeu no
+  programa (conferência da junção, prova c).
+- Pergunta ao Samuel no chat: aceitar como prova do item 5, ou outra coisa. Sem resposta ainda.
