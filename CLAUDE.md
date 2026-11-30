@@ -564,6 +564,51 @@ atualize esse arquivo (ou crie um novo) quando o Samuel pedir explicitamente.
         `docs/plano/para_a_central.py` (junta com o plano, `memoria/bugs.md` e o git; avisa se um
         trabalho "no programa" não estiver no `fase-1`). Gravar o banco com ArtifactData `batch` a partir
         dos arquivos que o script gera (`D:\programas\EditorImpressao-arquivos\central-banco\`).
+      - (trazido do fase-1 em 30/11) **O que mostra:** Decidir agora · Conferência · Respostas · Quadro dos trabalhos · Etapas · Agentes · Defeitos
+        · Velocidade · Ordens e ideias.
+      - **Aba Respostas (Samuel, 04/11/2026: "faça uma aba só para respostas lá na central").** Junta todas as respostas
+        dele (coleção `respostas`), a mais nova primeiro, com a pergunta, o que ele escolheu e o comentário. A gerente
+        responde **no próprio documento da resposta**: campos `gerente` (o texto, em português simples) e `gerenteEm`
+        (data), e `lida: true`. Resposta sem `gerente` e sem `lida` aparece em "Esperando a gerente", com o número na aba.
+        Continua valendo responder também na pergunta (refazer a explicação, `historico` fixado), quando o comentário
+        dele pedir pergunta nova.
+      - **Responder de novo, guardando a antiga (Samuel, 08/11/2026: "tem que poder responder quando precisa responder
+        de novo e a resposta antiga ainda ficar guardada").** Quando a gerente precisa de uma resposta nova numa pergunta
+        já respondida ("não entendi", pergunta de volta), põe `reabrir: true` na resposta: a pergunta volta a "espera
+        você" / "responder de novo", com a resposta antiga mostrada como guardada. Quando ele escolhe de novo, a página
+        passa a resposta antiga para `anteriores` (`[{opcao, opcaoNome, comentario, em}]`), mantém `gerente` e
+        `conversa`, e põe `volta: true`. Nunca apagar `anteriores`. O comentário dele continua com a resposta nova
+        quando ele só troca de opção. **"Ainda não entendi" não é resposta** (09/11: "precisamos de que apareça para
+        responder novamente quando tiver sido respondido por você"): aparece "esperando a gerente explicar"; quando a
+        gerente grava `gerente`/`gerenteEm` (mais nova que o `em` dele), a pergunta volta sozinha como "responder de
+        novo". **Enquanto espera a gerente, conta como respondida por ele** (09/11, Central v40: "eu acabei de
+        responder e não está como respondido, quando está esperando a sua resposta tem que ficar como respondido, o
+        numero tem que abaixar."): fica verde, "✓ Ainda não entendi · a gerente vai explicar", e sai do número da aba;
+        volta a contar só quando a gerente responde e ela reabre. Ao responder um "não entendi", refazer também a pergunta (explicação e prints) na conferência.
+      - **Modelo de print de pergunta ou explicação (Samuel, 10/11/2026: "o jeito como você mostrou o o girar
+        pagina ficou muito bom, pode colocar ele como exemplo de como deve ser feito os prints de uma mensagem
+        explicativa, ficou rapido de identificar o que precisa ser analisado").** Exemplos em
+        `docs/plano/central/modelo-de-print/` (`exemplo-girar-pergunta-4.png` e `-3.png`; o script que montou,
+        `montar_provas_exemplo.py`). Todo print de pergunta segue o mesmo jeito:
+        1. **Uma imagem-resumo primeiro**, com título ("Pergunta 4 — resumo") e uma linha dizendo o livro, a
+           página e o clique feito.
+        2. **Uma faixa por situação, cada uma com sua cor e título grande:** azul "ANTES do clique", laranja
+           "DEPOIS — jeito antigo" (ou a opção 1), verde "DEPOIS — jeito novo" (ou a opção 2). Embaixo do título, uma
+           frase do que acontece ("a página 6 NÃO gira").
+        3. **As mesmas páginas, no mesmo enquadramento e na mesma ordem, em todas as faixas**, com o nome de cada uma
+           em cima ("página 1 ... página 8"), do livro de verdade (cópia), como saem no PDF ou na tela.
+        4. **O que olhar marcado em vermelho**: o nome da página em vermelho e um círculo em volta, sem cobrir o
+           conteúdo (D-421).
+        5. As imagens de cada passo também vão separadas, com legenda, depois do resumo. As cores das faixas batem
+           com as opções da pergunta.
+      - **Um jeito de ver para tudo e celular (Samuel, 08/11/2026).** O seletor "Lista que abre e fecha / Caixa de
+        entrada / Um por vez" fica no alto e vale para Decidir agora, Conferência e Respostas. No celular as abas ficam
+        num botão "Menu" e o relatório se escolhe numa lista; o Quadro dos trabalhos e as Etapas ficam numa coluna só.
+        Antes de publicar, testar **todas as 9 abas** (e os três jeitos) em 360 e 300 px de largura: nada pode
+        passar da borda. Falha de 08/11: o primeiro teste deixou o Quadro e as Etapas de fora e o Samuel achou no celular. O código da página não está no git: lê-se com Artifact `read` antes de mudar. Fonte: `docs/plano/central/fonte.json` (a gerente mantém) +
+        `docs/plano/para_a_central.py` (junta com o plano, `memoria/bugs.md` e o git; avisa se um
+        trabalho "no programa" não estiver no `fase-1`). Gravar o banco com ArtifactData `batch` a partir
+        dos arquivos que o script gera (`D:\programas\EditorImpressao-arquivos\central-banco\`).
       - **Atualizar sempre** que um trabalho muda de situação, um agente começa/entrega/para e no
         `/checkpoint` (fonte.json → script → batch). Novidade para ele: acrescentar em `geral.novidades`.
       - **Ler as ordens dele primeiro, ao abrir cada conversa**, e entre uma tarefa e outra: coleções

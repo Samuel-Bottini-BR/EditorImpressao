@@ -109,3 +109,33 @@ nenhuma que case com `ferramentas/rodar_suite_por_arquivo.py`. Rodado aqui: **1 
 linha na tabela, "a gerente acrescenta", diz o teste) fica em `regras_dos_agentes/`, que é programa e está no "Fora"
 desta ordem: não mexi. O porteiro do repositório inteiro passa com o arquivo novo (`tests/test_conferencias_excecoes.py`:
 14 passaram), porque o porteiro não acha nada nele. Pergunta para a gerente/Samuel no fim.
+
+### Passo 8 — os 3 "juntar à mão" (feito)
+Programa `scripts/juntar_a_mao.py`: lê as três versões do git (ponto comum `66a91d44`, `fase-1` `0c2ad709`, obra
+`5cebbf39`), mede o que cada lado fez e só grava se for exatamente o caso visto (senão para). Os casos:
+
+- **`CLAUDE.md`** (obra 819 → 864 linhas). Os três acréscimos do `fase-1` (5, 5 e 166 linhas) são **idênticos** aos da
+  obra: já estavam na base. O **único pedaço só do `fase-1`**: na Central (§10, item 10), ele **trocou** as 2 linhas
+  "O que mostra: Decidir agora · Quadro dos trabalhos ... · Ordens e ideias. Fonte: ..." por 42 linhas (as abas
+  Conferência e Respostas, "Responder de novo, guardando a antiga", o modelo de print do girar, o jeito de ver no
+  celular). **Caso de "um lado mudou":** a obra ficou com as 2 linhas antigas. Como a ordem manda "nada da obra sai;
+  nada é reescrito", as 2 linhas da obra ficaram como estão e as 42 do `fase-1` entraram logo depois do parágrafo, com
+  a marca **"(trazido do fase-1 em 30/11)"** na primeira linha, seguidas das 3 linhas que fecham a frase "Fonte: ..."
+  (as mesmas 3 que fecham a frase da obra; repetidas para o pedaço não terminar no meio). Ficam, portanto, as duas
+  listas de abas ("O que mostra"), a velha e a nova, uma depois da outra: o passo 4 escolhe. Não é contradição que
+  impeça manter as duas (a nova só acrescenta abas).
+- **`docs/plano/PLANO-DEFINITIVO.md`** (= versão do `fase-1`, 926 linhas). A obra acrescentou 1 linha (Lista de
+  espera, 01/11/2026, "Arrumar o layout do 'comparar' do Automático"); o `fase-1` acrescentou **a mesma linha, no
+  mesmo lugar**, no começo de um bloco de 47: entra uma vez só. O `fase-1` acrescentou ainda 86 linhas (Lista de bugs),
+  46 (Lista de espera) e 111 (Registro de mudanças, no fim, em ordem de data: de 26/10 em diante; a obra não acrescentou
+  nada ao Registro). **Caso de "um lado mudou":** o `fase-1` mudou 1 linha (Registro, 06/10/2026, "Item 2.1 Dividir
+  pronto no ramo `fase2-dividir`"). Na versão do ponto comum, que a obra manteve sem mexer, o caminho
+  `EditorImpressao-arquivos\ferramentas\build-st-ferramentas-dividir` tinha dois caracteres de controle no lugar de
+  `\f` e `\b` (texto estragado); o `fase-1` consertou para as barras. O programa confere que a única diferença é essa.
+  Só um lado mudou: vale a mudança dele (a linha estragada sai; nada que a obra escreveu se perde).
+- **`memoria/itens/2.1.md`** (103 → 114 linhas): só acréscimos, em lugares diferentes. `fase-1`: 2 linhas (a vistoria
+  de 26/11 em "Situação"; o plano de 26/10 em "Mudou em"); obra: 9 linhas (a etapa 4 de 27/10). Entraram todas.
+
+Testes de documentos rodados aqui depois da junção (um arquivo por vez): `test_conferir_memoria.py` 11 passaram;
+`test_conferencias_pacote.py` 25 passaram, 1 falhou (o da tabela, por causa de `ferramentas/`; ver passo 7). O
+`memoria/conferir_memoria.py` diz "Tudo certo." (0 links quebrados, 0 de 285 entradas do Registro sem ficha).
