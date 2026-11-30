@@ -70,3 +70,14 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
 - Publicado na Central, aba de conferência `juncao-inventario` (cópia em `docs/plano/central/conferencias/`), com 3
   perguntas: aprovar a lista; o `rodar_suite_por_arquivo.py` da raiz (trazer como única exceção da prova?); os 12 que
   já existem iguais noutro caminho (trazer assim mesmo?). **Nada é trazido antes do "sim" dele.**
+
+### 30/11/2026 — resposta do Samuel à pergunta 1 (pelo chat, gravada na Central)
+- "Quero mudar algo": "Trazer também a pasta plano-24-09-2026 inteira (tabela 5, 785 arquivos) para uma pasta de
+  histórico da versão única, só documentos, depois de varrer procurando segredo. Mesma prova: nenhum arquivo do
+  programa mudou. Anotar na tabela de erros: (a) os dois agentes não leram o guia inteiro como a ordem mandava; (b) a
+  ordem mandou só ler a tabela 5 e o resumo da Central não a mencionou — a decisão de trazer ou não tinha que ter vindo
+  para mim."
+- Feito: resposta gravada na Central (`respostas/juncao-aprovar-lista`, marcada "respondida pelo chat"; cópia nesta
+  pasta); os dois erros no `memoria/catalogo-de-erros.md` (C0-ag-1, C0-ger-1).
+- Falta: as respostas às perguntas 2 (o `rodar_suite_por_arquivo.py`) e 3 (os 12 iguais). Depois, a ordem da junção
+  (item 3) inclui a pasta de histórico e a varredura de segredo antes de trazer.

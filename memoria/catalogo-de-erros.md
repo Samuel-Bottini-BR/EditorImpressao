@@ -408,3 +408,43 @@ levar ao Samuel, e foi o que aconteceu.
 das voltas de quem quebra. F9 já se repetia; com P1-ger-1 ela tem o mesmo desenho do `licoes.md` D2 (pasta esvaziada
 por uma junção): é a primeira das seis perguntas a levar ao Samuel.
 
+
+## Construção, passo 0 (junção dos ramos): o inventário (gerente, 30/11/2026)
+
+Pedido do Samuel no chat de 30/11 ("Anotar na tabela de erros: (a) os dois agentes não leram o guia inteiro como a
+ordem mandava; (b) a ordem mandou só ler a tabela 5 e o resumo da Central não a mencionou — a decisão de trazer ou não
+tinha que ter vindo para mim."). Código `C0-` = construção, passo 0. Quando o passo 3 do plano da construção montar a
+tabela de erros etiquetada, estas duas entram nela.
+
+### C0-ag-1 · Os dois agentes do inventário não leram o guia de leitura inteiro
+- **O que foi:** a ordem mandava ler o CLAUDE.md inteiro, o arquivo do papel, o índice da memória e os ramos; o agente
+  do inventário não leu o CLAUDE.md inteiro, e o conferente não leu o arquivo do papel nem a memória. Os dois
+  escreveram isso na entrega.
+- **Causa:** a leitura obrigatória não tem prova; o agente pula o que acha que não pesa na conta.
+- **Família:** sem família no catálogo; tipo E01 da triagem ("pedido claro feito diferente").
+- **Quem achou:** o próprio agente (cada um, na entrega). **Quando:** 30/11, passo 0, item 1.
+- **Gravidade:** médio (as contas foram feitas por programa e bateram; o risco é perder uma regra que só está no texto).
+- **Onde:** `relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md` e `ORDEM-conferencia.md`, campo "Guia de leitura".
+- **O que devia ter pegado antes:** nenhuma conferência; a regra existia só como texto da ordem.
+- **Destino:** anotado; vai para o passo 2 (a trava da ordem) e o passo 4 (o que é leitura obrigatória vira skill).
+- **Fonte:** `ONDE-PAREI.md` (entrega do inventário) e `conferencia/conferencia.md`, ramo `obra-2026-10-26`.
+
+### C0-ger-1 · A ordem mandou só olhar a cópia do plano do Samuel, e o resumo da Central não falou dela
+- **O que foi:** a ordem do inventário pôs a segunda cópia do plano (`plano-24-09-2026`, 785 arquivos, 756 que não
+  existem em nenhum dos dois ramos) como "só dizer se é igual" e "só lê", sem a classificação trazer/não trazer; o agente
+  fez o que a ordem mandou. Depois, a aba da Central (resumo para o Samuel) não mencionou essa tabela. A decisão de
+  trazer ou não era dele e não chegou a ele.
+- **Causa:** a gerente desenhou a ordem pedindo a coisa errada e escreveu um resumo incompleto (omitiu uma tabela
+  inteira). A ordem tinha os 16 campos; a conferência campo a campo não pega pedido errado.
+- **Família:** sem família no catálogo; erro novo "resumo incompleto" (perto dos tipos E24 e E29 da triagem).
+- **Quem achou:** o Samuel, com o Fable, lendo o relatório inteiro. **Quando:** 30/11, passo 0, item 1.
+- **Gravidade:** grave (decisão do Samuel que não chegou a ele; 756 arquivos poderiam ficar de fora da versão única).
+- **Onde:** `relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md` (item 5 de "Todas as cópias" e "Fora"); a aba
+  `juncao-inventario` da Central.
+- **O que devia ter pegado antes:** nenhuma conferência. Lição dita pelo Samuel e pelo Fable: "A ordem pode estar
+  perfeita nos 16 campos e mesmo assim pedir a coisa errada [...] O que pega é [...] alguém ler o relatório inteiro, não
+  só o resumo. Isso reforça a regra do plano de que o crítico do plano é outro agente, e vale também para ordens
+  grandes."
+- **Destino:** a cópia do plano entra inteira numa pasta de histórico da versão única, depois de varrer procurando
+  segredo (resposta dele na Central, 30/11); resumo para ele passa a listar todas as tabelas do relatório.
+- **Fonte:** chat de 30/11; Central, resposta `juncao-aprovar-lista` (respondida pelo chat).
