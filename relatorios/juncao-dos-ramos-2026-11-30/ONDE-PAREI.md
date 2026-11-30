@@ -61,3 +61,12 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
 - Falha do agente do inventário, escrita por ele: não leu o CLAUDE.md inteiro, contra o guia de leitura da ordem.
 - **Ordem do conferente:** `ORDEM-conferencia.md`, conferida à mão contra o modelo da seção 3 (16 campos presentes).
   "Pode" do Samuel: "ok" (30/11).
+
+### 30/11/2026 — conferência recebida; o inventário na Central
+- O conferente (agente novo) entregou em `ba4a03f8`: **bate tudo**, com 3 ressalvas (77 arquivos da segunda cópia do
+  plano existem iguais em `relatorios/`; o "igual" do PLANO-DEFINITIVO da segunda cópia é só ignorando o fim de linha;
+  a obra mudou 2.308, não 2.306). A gerente conferiu: só a subpasta `conferencia/` mudou. O conferente também não leu
+  o guia inteiro (escrito por ele).
+- Publicado na Central, aba de conferência `juncao-inventario` (cópia em `docs/plano/central/conferencias/`), com 3
+  perguntas: aprovar a lista; o `rodar_suite_por_arquivo.py` da raiz (trazer como única exceção da prova?); os 12 que
+  já existem iguais noutro caminho (trazer assim mesmo?). **Nada é trazido antes do "sim" dele.**

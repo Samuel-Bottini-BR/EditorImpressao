@@ -1,0 +1,77 @@
+{
+  "nome": "Juntar as duas versões: a lista do que vem (30/11)",
+  "ordem": -11,
+  "origem": "Passo 0 do plano da construção (30/11). Lista feita por um agente só de leitura e conferida por outro agente, novo. Nada foi trazido ainda.",
+  "trabalho": "juncao-dos-ramos",
+  "quadros": [],
+  "resumo": {
+    "titulo": "Juntar a versão de teste com a dos documentos: a lista para você aprovar",
+    "paragrafos": [
+      "Do que se trata: hoje o projeto tem duas versões guardadas. Numa está o programa (a que vai ao Kaique); na outra, os documentos que a gerente foi escrevendo desde 26/10 (relatórios, memória, plano, regras). O plano manda juntar as duas numa só, sem perder nada.",
+      "O que foi feito: um agente listou todo arquivo que mudou na versão dos documentos desde 26/10 e propôs o destino de cada um. Outro agente, novo, refez as contas direto no git e conferiu linha por linha: bate tudo. Nada foi trazido ainda e nenhum arquivo do programa foi tocado.",
+      "Os números: mudaram 1.212 arquivos. 1.200 vêm iguais. 3 precisam ser juntados à mão, porque mudaram nas duas versões: as regras do projeto, o plano antigo e uma ficha da memória. 8 não precisam vir: os arquivos dos quatro agentes e três relatórios que já estão iguais nas duas, e uma sobra de texto esquecida. 1 é pergunta para você.",
+      "Também vêm: a pasta da triagem das regras (10 arquivos, que nunca entraram em nenhuma das duas versões) e os 47 programinhas que montam relatórios e a Central.",
+      "Não vem: a pasta com a cópia das suas configurações, que tem a chave do Epidemic Sound. Ela vai ser apagada no fim do passo, como você mandou.",
+      "O Livro de decisões não precisa ser juntado: desde 26/10 ele só mudou na versão de teste, então essa é a que vale.",
+      "A lista inteira, arquivo por arquivo, está na pasta da junção, no arquivo inventario.html (versão de teste)."
+    ]
+  },
+  "perguntas": [
+    {
+      "id": "juncao-aprovar-lista",
+      "titulo": "Aprova a lista do que vem para a versão única?",
+      "explicacao": [
+        "Do que se trata: a lista acima, da versão dos documentos para a versão de teste.",
+        "O que acontece depois do seu sim: um agente traz os 1.200 iguais e junta à mão os 3 que mudaram nos dois lados (nas regras do projeto, o que só existe na versão dos documentos entra marcado, para ser limpo no passo das regras). Outro agente confere tudo. Os testes rodam no GitHub e o programa precisa abrir pelo atalho. Só então a pasta principal passa a usar a versão única.",
+        "Nada do programa muda: a prova é que nenhum arquivo do programa é tocado.",
+        "O que você escolhe: aprovar a lista como está, ou dizer o que tirar ou pôr.",
+        "Situação: lista pronta e conferida; nada trazido."
+      ],
+      "opcoes": [
+        {"id": "sim", "nome": "Aprovo a lista (recomendo)", "texto": "Pode trazer os 1.200 iguais e juntar os 3 à mão, como está na lista."},
+        {"id": "mudar", "nome": "Quero mudar algo", "texto": "Escrevo no comentário o que tirar ou pôr."},
+        {"id": "comentario", "nome": "Só comentário", "texto": "Tenho uma dúvida antes de decidir."}
+      ],
+      "sugestao": "Aprovar. As contas foram feitas por um agente e refeitas por outro, direto no git, e batem.",
+      "exemplos": [],
+      "historico": []
+    },
+    {
+      "id": "juncao-script-da-raiz",
+      "titulo": "O programinha que roda os testes no seu PC um arquivo por vez: vem junto?",
+      "explicacao": [
+        "Do que se trata: um programinha que a gerente criou em 10/11 para rodar todos os testes no seu PC um arquivo de cada vez, sem abrir janela na sua tela e com prioridade baixa (num processo só, os testes travavam e pesavam o PC). Ele fica na pasta de cima do projeto, junto do programa.",
+        "Por que é pergunta: você disse que os programas que ficam nessa pasta de cima contam como \"programa\", e a prova da junção é \"nenhum arquivo do programa mudou\". Este é o único que cai nessa conta. Ele não muda nada no Editor de Impressão; só roda os testes.",
+        "A versão de teste não tem nada parecido.",
+        "O que você escolhe: trazer, e ele vira a única exceção da prova (escrita com o nome dele); ou não trazer, e ele fica só guardado na versão antiga.",
+        "Situação: só na versão dos documentos; nada trazido."
+      ],
+      "opcoes": [
+        {"id": "trazer", "nome": "Trazer, como única exceção da prova (recomendo)", "texto": "Ele vem igual; a conferência diz que nenhum arquivo do programa mudou, fora este, com o nome dele."},
+        {"id": "nao-trazer", "nome": "Não trazer", "texto": "Fica só na versão antiga, guardado. Para rodar os testes no PC, usa-se outro jeito."},
+        {"id": "comentario", "nome": "Só comentário", "texto": "Tenho uma dúvida antes de decidir."}
+      ],
+      "sugestao": "Trazer. É o jeito de rodar os testes no seu PC sem abrir janela, e não mexe no Editor.",
+      "exemplos": [],
+      "historico": []
+    },
+    {
+      "id": "juncao-copias-iguais",
+      "titulo": "12 arquivos que vêm já existem iguais em outro lugar da versão de teste: trazer assim mesmo?",
+      "explicacao": [
+        "Do que se trata: 12 arquivos da versão dos documentos têm uma cópia idêntica, com outro nome de pasta, na versão de teste. Exemplos: os prints de exemplo do jeito de mostrar uma pergunta (o \"modelo do girar\") e as imagens da escolha do caderno A4.",
+        "Por que vêm assim mesmo: as regras do projeto apontam para alguns desses lugares (os prints de exemplo). Se não vierem, esses endereços ficam quebrados.",
+        "O que você escolhe: trazer os 12 iguais (ficam duas cópias, e a limpeza fica para o passo das regras); ou não trazer.",
+        "Situação: nada trazido."
+      ],
+      "opcoes": [
+        {"id": "trazer", "nome": "Trazer assim mesmo (recomendo)", "texto": "Vêm iguais; as cópias repetidas ficam anotadas para o passo das regras."},
+        {"id": "nao-trazer", "nome": "Não trazer", "texto": "Ficam só onde já estão na versão de teste; os endereços das regras são corrigidos depois."},
+        {"id": "comentario", "nome": "Só comentário", "texto": "Tenho uma dúvida antes de decidir."}
+      ],
+      "sugestao": "Trazer. Não se perde nada e nenhum endereço quebra.",
+      "exemplos": [],
+      "historico": []
+    }
+  ]
+}
