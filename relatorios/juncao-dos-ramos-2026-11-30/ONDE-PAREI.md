@@ -102,3 +102,14 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   `docs/ferramentas/` não. Pergunta ao Samuel: onde fica o programinha.
 - O agente deixou um arquivo dele fora do projeto: `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py` (cópia do
   original para comparar). Não apagado (regra de apagar fora do projeto); espera o Samuel.
+
+### 30/11/2026 — o programinha fica fora; a ordem da conferência da junção
+- Resposta do Samuel no chat ("1"): o `rodar_suite_por_arquivo.py` **fica fora desta junção e entra no passo 4, já no
+  lugar definitivo**; a prova fica sem exceção. A gerente tirou o arquivo do ramo `juncao-2026-11-30` (`287665a6`); o
+  `tests/test_conferencias_pacote.py` passou (26 de 26) no PC. Central: `respostas/juncao-script-da-raiz` atualizada
+  (a resposta antiga em `anteriores`). A prova 4 do `juncao/scripts/conferir_juncao.py` cobra o arquivo em
+  `ferramentas/` e passa a falhar: é esperado, e a conferência nova cobra o contrário (ausente).
+- **Daqui em diante a gerente anota neste ramo** (`juncao-2026-11-30`): as anotações feitas na obra depois da partida
+  (`8f4cc2ed`) foram trazidas com um `merge` (`8af603bc`), e a obra pode avançar direto para este ramo no item 6.
+- **Ordem da conferência da junção (item 4):** `ORDEM-conferencia-juncao.md`, conferida à mão contra o modelo da seção
+  3 (16 campos). Espera o "pode" dele.
