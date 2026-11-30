@@ -9,6 +9,78 @@ Como manter: quando ele responder, registre no plano (as duas cópias) e na fich
 daqui** (ou mova para "Respondidas recentemente" com a data). O `conferir_memoria.py` avisa quando uma pergunta desta
 lista com nome entre crases já aparece como decidida no Registro.
 
+## 0000000e. Atualização de 22/11/2026, noite (vale sobre o resto; [PARTE -44](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §5)
+
+- **"Autoriza essa mudança nos 3 testes?"** (chat, 22/11): os 3 testes da volta 1 dos consertos do atualizador cobram o jeito antigo da pergunta do Windows (uma janela que não existe); a mudança faz a janela de mentira contar como "na frente". A proteção do Claude Code barrou a mudança pelo agente.
+- **"Fica assim: o erro pequeno se conserta sozinho, e no caso raro a pergunta volta sempre?"** (chat, 22/11 04h42 UTC): a parte do "erro pequeno" (D-826) nunca teve resposta dele; já está no código (volta 2).
+- **O aviso de versão nova** (pedido dele de 22/11, a perguntar depois da prova): "devia avisar na hora que conectou que tem uma atualização para baixar" · "o programa não deve ficar procurando atualização de 5 em 5 minutos [...] não é melhor ele procurar só quando abre?".
+- Desinstalar o programa da prova do PC dele ou deixá-lo para a prova nº 2 (não perguntado).
+- Continuam as da atualização de 21/11 abaixo, menos "Fazemos assim?" (respondida: D-824).
+
+## 0000000d. Atualização de 21/11/2026, noite (vale sobre o resto; [PARTE -43](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §8)
+
+- **Respondidas de 18 a 21/11 (não perguntar de novo):** o plano da parte do Windows v3 (D-799); os pontos do §6.3 (D-794, D-795, D-800, D-802); X4, X5, X7 (D-796 a D-798); o catálogo dos erros e as seis perguntas (D-803 a D-814); D-815 a D-823; o estudo do Kraken (aprovado em 19/11); a ficha do motor (gravada com o "ok" dele em 20/11).
+- **A próxima conversa começa por aqui (chat, 21/11 21h52 UTC):** "Sim, dá para fazer do seu jeito: 1. Primeiro: o Kaique recebe o programa que se atualiza sozinho. Uns 2 a 3 dias. 2. Depois: os testes à distância chegam para ele numa atualização, sem reinstalar. Fazemos assim?" (a proposta é dele, 21h51; muda a ordem da D-765). Depois: o jeito de trabalhar para ir mais rápido com menos remendo (conferir o plano antes do código; só grave e médio voltam; pequenos juntados pela causa no fim do passo; no máximo 2 conferências por passo): nenhuma teve o "sim".
+- **Esperam ele, de antes:** a NVIDIA desativada; o que apagar (~4,9 GB da conversa `52740cda`, 9,8 GB da `14e42ebb`, `C:\EditorImpressaoProva`, a pasta errada em `.claude\worktrees\EditorImpressao-arquivos`, `C:\pr-medida`, `D:\agente_temp_testes`); `C:\Users\editortestes`; a escolha automática dos testes na Lista de espera; D-709; D-710; Claude Code no PC do Kaique; as 4 da revisão do código; X3, X6, X9, X10; as 20 perguntas reabertas na Central; os testes dele (girar com a capa aberta e no Dividir; "Livros recentes" depois do F1; a folha espremida com a Mão).
+
+## 0000000c. Atualização de 18/11/2026, noite (vale sobre o resto; [PARTE -38](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §9)
+
+- **Respondidas em 17-18/11 (não perguntar de novo):** as 38 da Central de 17/11 (D-752 a D-762, todas com resposta na página); a prova do Velopack e o nome do pacote (D-763, D-764); a senha dos testes à distância já existe (dita por ele em 18/11; nunca escrever em arquivo); as 16 decisões do plano da parte do Windows (D-768 a D-783); as do Kraken (D-788 a D-790); as da proposta das regras (D-784, D-791, D-792, D-793); as contradições X8, X1 e X2 (D-785, D-786, D-787).
+- **A próxima conversa começa por aqui (chat, 18/11 23h01 UTC):** "Os 3 pontos em que duas decisões suas não combinam, que o agente do plano achou." — plano-v2 §6.3: (1) o Setup.exe sem o motor contra o motor sempre no instalador; (2) a janelinha "em toda troca" contra a troca ao fechar "por trás"; (3) "Editor de Impressão" na pergunta do Windows contra o caminho sem acento. Uma pergunta por vez.
+- **Esperam ele:** aprovar o plano-v2 (ramo `plano-windows-2026-11-18`) e as perguntas da seção 6.2 dele; as contradições X4, X5, X6, X7, X9, X10 da proposta das regras (X3 adiada: "falamos disso depois, deixe anotado"); se as 3 respostas do Kraken valem como a aprovação do estudo (D-768; o Livro já diz "estudo feito [...] falta o Samuel dizer se isso conta como a aprovação do estudo"); a lista de exceções do porteiro, complemento da gerente à D-791 sem resposta dele: "a lista de exceções (os erros que já existem hoje e o plano conserta, cada um com data, só diminui, nada entra sem o seu sim): pode ser?"; o desenho da janela da senha (D-781); a internet do Kaique.
+- **Sem resposta no chat (18/11):** "Posso trocar a foto pela sua frase de que ela apareceu?" (D-737, 11h33 UTC); "a pergunta apareceu direto no meio da tela, ou você teve que clicar num botão piscando na barra de tarefas primeiro?" (12h43); o cache do pip, 5,6 GB ("Se quiser, eu tiro também"); a `D:\Config.Msi` (17/11 22h20).
+- **Coisas dele:** apagar `C:\pr-medida` e `D:\agente_temp_testes` pelo Explorador (a trava de segurança não deixou a gerente); avisar quando reiniciar (para tirar `C:\Users\editortestes`).
+- **Paradas pela D-765 (de antes):** a pergunta dele de 17/11 14h10 sobre o Claude Code no PC do Kaique (ainda sem resposta da gerente); D-709; D-710; as 4 da revisão do código; as respostas da Central que voltaram para ele; os itens da D-708.
+
+## 0000000b. Atualização de 14/11/2026 (vale sobre o resto; [PARTE -35](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §8)
+
+- **Respondidas:** `perg-desfazer-fundo` ("Ok" → D-699); `perg-quadrados-provas` ("pode mudar" → D-698); as 38 de 08 a 10/11 (D-669 a D-697); au-d-523, au-d-544, au-d-565, au-d-567 e au-d-574 → D-704.
+- **Sem resposta (chat, 14/11):** arquivar as conferências antigas que funcionam (89) e as para depois (10), ficando na lista as 32 com defeito e as 17 escolhas da gerente; "Quer responder essas primeiro?" (as 4 da revisão do código).
+- **Esperam ele na Central:** `perg-revisao-codigo` (4, destravam o girar numa regra só); `v-capa-aviso` (aviso dos pares, D-693); `nomes-28-10`; as conferências das auditorias.
+- **Voltaram para ele na Central (10):** `v-capa-aviso`, `b-abas-nomes`, `b-pdf-desatualizado`, `mover-rotulo-antes`, `k0611-margens-de-fabrica`, `n0411-caderno-pagina-em-branco`, `n0411-inverter-letra-clara`, `nm-jeito-pb`, `nm-desligar-marcadas`, `nm-tela-livros`.
+- **Comentário dele sem resposta (au-d-523, 13/11 22h58):** "Não pode ser usado somente para achar texto e aplicar filtros e tirar o fundo como o internet archive, por que não chegamos ainda no resultado que o internet arquive faz." Falta responder na página, com print.
+- **Não levadas à Central ainda:** as perguntas 2 a 4 do agente do Tirar o fundo (`relatorios/fundo-2026-11-13/relatorio.md`); as 1, 3 e 4 do agente dos quadrados na capa (`relatorios/quadrados-capa-2026-11-13/ONDE-PAREI.md`; a 2 virou a D-700, suspensa). A proposta "Girar como ferramenta" e as duas da capa: a pergunta "Posso levar essas perguntas à Central agora?" (13/11 21h10) está sem resposta (o "Não" dele das 21h10 era sobre não abrir o agente do Preto e branco).
+
+## 0000000a. Atualização de 10/11/2026, noite (vale sobre o resto; [PARTE -34](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
+
+- **Respondidas:** `girar-dividir-tela` → D-665, `girar-dividir-outros` → D-666, `quadrados-qual` ("c") → D-668.
+- **Esperam o Samuel na Central:** `perg-desfazer-fundo` (lugar do botão "Desfazer o tirar o fundo", D-646); `perg-quadrados-provas` (3 provas antigas da D-659); `perg-revisao-codigo` (4: usar em todas, letra clara no todas, dividir da grade, girar da grade).
+- **Esperam a gerente:** as 38 respostas de 08 a 10/11 (`relatorios/central-respostas-esperando-2026-11-10.md`).
+
+## 0000000. Atualização de 10/11/2026 (tarde; [PARTE -33](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
+
+- **Respondidas e construídas:** `girar-capa-teste-daqui` e `girar-capa-dividir-duas` → D-663 e D-662 (juntadas em 10/11); `cantinho-outros-casos` → D-664 (fica branco por enquanto); as 2 da gravura à mão ("1- sim 2- não entendi") e D-661 ("1- pode").
+- **Sem resposta (chat, 10/11):** a ordem da fila; o giro na tela entra agora?; "eu quero que seja rapido" é o giro?; a D-660 na mesma caixa das páginas mexidas?; trocar "não dividir esta" por "juntar esta"?
+- **Sem resposta (Central):** `perg-quadrados-brancos` (C, só A, não mexer); `perg-girar-dividir-2` (tela do Dividir; daqui/pares/ímpares).
+- **38 respostas dele de 08 a 10/11 sem processar** (39 no checkpoint; `au-d-572` resolvida) (as `n0411-*`, `a-*`, `ac-tampa`, `v-*`, `dv-211-215`, as `k0611-*` e as `au-d-*`): palavra por palavra em `relatorios/central-respostas-esperando-2026-11-10.md`.
+
+## 000000. Atualização de 07/11/2026 (vale sobre o resto; [PARTE -32](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
+
+- **Respondidas em 07/11 (Central):** as 15 `k0711-*` e 3 do girar → D-644 a D-653; as 7 de 06/11 de `acrescentei-27-10` → D-654 a D-658.
+- **Sem resposta:** `girar-capa-teste-daqui` (trava a junção do girar); `cantinho-outros-casos` (substitui a pergunta de 06/11 do cantinho); "A fila está certa assim?" (chat, 15h42); 6 respostas da gerente com pergunta de volta (`girar-capa-dividir-duas`, `k0711-inclinacao-conferida`, `k0711-rodinha`, `mover-rotulo-antes`, `b-abas-nomes`, `b-pdf-desatualizado`).
+- **Do chat, sem resposta:** "Se você testou em outro lugar, me diga onde que eu leio" e "Tem mais algum erro que você viu?" (13h47 UTC); "Abra a Central e me diga se o jeito novo ficou bom." (20h11 UTC).
+- **Promessa da gerente:** proposta de regra para os agentes não criarem coisas que ele não pediu.
+- **Continuam:** as 6 `n0411-*`; as 3 `a-*` de `acrescentei-27-10`; D-154 e D-575 urgentes; Siebmacher 268 → 134.
+
+## 00000. Atualização de 06/11/2026 (vale sobre o resto; [PARTE -31](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
+
+- **Respondidas em 06/11:** A → D-640; B → D-638; C → D-642; as 15 da página `teste-kaique-lusiadas` da Central (8 erros de função "ok"; página suja "não é erro em si"; ilustração da pág. 8 e rostos da pág. 14: investigar; margens → D-643).
+- **Sem resposta:** o cantinho do giro com a cor do papel também quando a página é de fato desentortada, ou quando falta a parte do ScanTailor?
+- **Continuam:** as 6 `n0411-*` da Central; Siebmacher 268 → 134 páginas.
+
+## 0000. Atualização de 05/11/2026 (vale sobre o resto; [PARTE -30](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
+
+- **Respondidas em 04-05/11:** as 25 respostas de 04/11 (aba Respostas da Central; D-624 a D-635); `perg-girar-pagina` → D-636; as 3 do agente caixinha-volta continuam (PARTE -29 §4). 
+- **No chat, sem resposta:** A ("todas as páginas" não gira a capa inteira?), B (na capa inteira, "todas as folhas" gira as divididas página por página?), C (esconder "voltar a página" na página posta em branco?). Texto exato na PARTE -30 §4.
+- **Mostrar ao vivo no teste (ele não entendeu por escrito):** rótulo "antes" no Mover (D-577); "páginas em branco e 61".
+- **Central, "Perguntas novas (04/11)":** 6 perguntas (`n0411-*`): caixinhas depois de rodar, "0 = todas", "O que vai sair", recuperar o trabalho, inverter letra clara, página em branco do caderno. E `perg-mover-rotulo`.
+
+## 000. Atualização de 28/10/2026 (vale sobre o resto; [PARTE -23](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §3)
+
+- Central, aba `nao-gostei-28-10`: 12 perguntas (2-1 a 2-12 da sessão 2), entre elas as três opções de ver o livreto (D-574) e sair em livreto ao processar (D-575).
+- Central, abas `acrescentei-27-10` (13 abertas) e `nomes-28-10` (20 abertas), reescritas com print.
+- No chat, sem resposta: o que os avisos "Conferir o fundo tirado" e "Tamanho diferente" oferecem além de "está bom assim"; o que ele esperava do "Tirar do livro" ("não é tirada do pc"); botão à vista para voltar à tela dos livros e onde; "processar vários livros" (D-573) nesta rodada ou depois; D-572: o que a faixa mostra depois do "está certo".
+
 ## 00. Atualização de 26/10/2026 (etapa 0 da obra: Livro de decisões)
 
 As perguntas sem resposta passaram a ser listadas no fim do Livro de decisões, `docs/plano/DECISOES.md` ("Perguntas sem
@@ -269,4 +341,49 @@ Ficha [layout](../itens/layout.md).
 - `b-8-tinta-com-cor` — "Tinta com a cor original" numa página em Preto e branco: fica como está (A), escurece a tinta (B) ou as duas como opções.
 - `a-212-desentortar` — o desentortar perto da lombada (2.12) corta letras da beirada: A papel em volta antes de desentortar (recomendado), B desentortar antes de cortar, C desligado com aviso.
 - Conferência `lyupdf` — livro aberto como no UPDF e tela cheia dos filtros (8 quadros + decisão final).
+
+## Abertas em 01/11/2026 (PARTE -27 do histórico)
+
+- **D-588, perguntas do construtor** (no `relatorios/gravuras-cinza/ONDE-PAREI.md` do ramo `gravuras-cinza-2026-11-01`,
+  cada uma com sugestão "sim"; a gerente combinou fazê-las DEPOIS do teste dele, uma por vez, com print):
+  1. "Com "Só as letras" ligada, a caixinha fica cinza e as gravuras guardam a cor; desligando, ela volta como estava (print 4). Está bom?"
+  2. "Com "Respeitar as gravuras achadas" desligada, a caixinha também fica cinza, porque não sobra gravura achada para pintar; religando, ela volta (print 5). Está bom?"
+  3. "Os lugares da caixinha nos três pontos (prints 2, 6 e 7) estão bons?"
+  4. ""Toda gravura" pega também a gravura de traço (a xilogravura, que hoje sai como desenho preto e branco) e a área marcada à mão como gravura: as duas também saem em cinza. Está bom?"
+- Continuam as da PARTE -26 §4 (pergunta 7 do construtor da tarefa 1; zoom "todos iguais à área de trabalho?" —
+  superada pela D-599 na área de trabalho, mas a diferença roda sozinha × Ctrl + roda entre lugares continua sem
+  resposta) e da PARTE -25 §5 (D-574 "sem botão?"; D-589 P2/P3; "marcações" e contorno laranja; "Ver de perto" do Cortar).
+
+## Abertas em 02-03/11/2026 (PARTE -28 do histórico)
+
+- **D-590:** respondida em 03/11: "Sim a caixinha continua desmacada." (fica desmarcada; folhas continuam divididas). A fazer.
+- **Caderno na etapa 7 segue as etapas marcadas:** respondida em 03/11 ("pode ser assim nos cadernos") → D-603.
+- **D-154:** "Da lista de fazer, quer que eu comece pela D-154 (letras que somem ou furam), que você marcou como urgente?"
+- **Central, aba "Para responder agora":** 3 do verificador da D-574 ("Folhas de/até" vai para a 1ª folha escolhida?;
+  porcentagem no balão da bolinha?; "O que vai sair" embaixo da folha?) e a da D-588 com "Só as letras".
+- **Auditoria 2:** 5 "Ainda não entendi" (D-254, D-275, D-421, D-427, D-474) e a pergunta da D-065 (cache em disco, placa
+  de vídeo) esperam explicação nova na página.
+- Respondidas hoje (não perguntar de novo): as 4 da D-588 (2 = "não", consertada; 1 = ele explicou que "Só as letras"
+  respeita tudo), D-600 sem zoom ("1- sim") e ferramentas de marcar ("sim"), D-572 (como o construtor fez), D-601
+  (frase, "folha 1 de 70", numeração da tira), D-574 (tamanho do scan e mais 6).
+
+## Abertas em 03-04/11/2026 (PARTE -29 do histórico)
+
+- **Girar numa folha dividida (D-618):** "numa folha dividida, o quadro passa a se chamar 'Girar a página', a lista diz 'só esta
+  página / todas as páginas / daqui em diante / pares / ímpares', e cada página gira sozinha, como a da tela; o mesmo na tela 'ver
+  todas'. Pode ser assim?"
+- **Caixinha do Dividir (D-590, agente caixinha-volta), ainda não levadas:** (1) desmarcar sem Rodar e fechar: ao abrir volta
+  marcada — continua desmarcada? (2) Ctrl+Z do Rodar devolve a caixinha marcada — fica assim? (3) "Montar cadernos" e "Margens
+  iguais" com o mesmo defeito do Ctrl+Z sem Rodar — consertar igual?
+- **Ordem das folhas (D-615):** página separada da irmã e depois "não dividir esta": a folha fica no lugar da primeira (sugestão: assim).
+- **Respondidas nesta sessão (não perguntar de novo):** D-606, D-607, D-609 a D-623 (ver o Livro); "girar - sim" (folha inteira
+  como foto); um clique escolhe e arrasta ("ok"); cantos só na escolhida ("Sim"); no Dividir a tira junta pela folha ("SIm, mas
+  tem que verificar se vai ficar assim em todo os lugares"); A2 no desfazer; D-591 e memória: agente ("Sim").
+
+## Abertas em 14/11/2026 (PARTE -36 do histórico)
+
+- **Chat:** apagar `Documentos/Editor de Impressao/lusiadas - preto e branco.pdf` (18,7 MB, gravado por um teste do verificador; sugestão: sim).
+- **Chat:** pôr um agente para investigar os 4 problemas do teste do Tirar o fundo, com prova e sem consertar (sugestão: sim).
+- **Chat (de 14/11, madrugada):** arquivar as conferências antigas que funcionam (89) e as para depois (10).
+- **Central, novas:** `perg-14-11-fundo-capa-girar` (6: fundo-pedaco, fundo-frase, fundo-menu, capa-preta, capa-nome, girar-ferramenta); `perg-14-11-palavra-cor` (2: cor-mesma-tinta, cor-so-letras); `perg-14-11-lusiadas-provas` (13 cartões; escolha de verdade no erro 7 e no erro 13).
 

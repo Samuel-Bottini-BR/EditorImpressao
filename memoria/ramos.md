@@ -9,6 +9,12 @@ Conferido em 20/10/2026, de manhã (ramos remotos lidos com `git branch -r` depo
 
 ## Em uma frase
 
+> **Atualização de 21/11/2026, noite ([PARTE -43](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §1; vale sobre tudo abaixo):** versão de teste `obra-2026-10-26` (worktree `obra-juncao`), ponta `1ca1c70a`: **juntados** o passo 2, `passo2-publicar-2026-11-19` (ponta `c9f87aaf`, junção `909c710c`; worktree `passo2`, sem `.venv`: usar o python da pasta principal), e as regras do caderno de erros, `regras-catalogo-2026-11-19` (ponta `3a63a918`, junção `1ca1c70a`). Antes, juntados em 19/11: `passo0-porteiro-2026-11-19` e `passo1-peca-unica-windows`. `fase-1`: só plano e handoff. Passos 3 a 6: nenhum ramo ainda.
+
+> **Atualização de 18/11/2026, noite ([PARTE -38](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §1; vale sobre tudo abaixo):** versão de teste `obra-2026-10-26`, ponta no dia do checkpoint `c68f84d2` (código do `8d567c4a`, nome do pacote; depois só Livro, CLAUDE.md e agentes). `fase-1`, ponta no dia do checkpoint: o commit "Checkpoint 17-18/11: correções do conferente" (depois do `3b02f368`), só documentos. **Faltam 40 commits sem push:** `etapa5-2026-11-17` `abbc3e9d` (no GitHub está em `f505e5dc`; worktree `etapa5`). Com push, só relatório: `publicar-rapido-2026-11-18` `ce88e827`, `revisao-atualizador-2026-11-18` `8cf8358a`, `revisao-distancia-2026-11-18` `77848768`, `plano-windows-2026-11-18` `9a57f482` (plano-v2, esperando aprovação), `regras-agentes-2026-11-18` `76831576`, `kraken-separado-2026-11-18` `3bd0e322` (todos com worktree do mesmo nome). De 17/11, com push e worktree já removido: `velopack-pasta-2026-11-17` `575d2af1`, `nome-pacote-2026-11-17` `052be045` (juntado no obra), `causas-lusiadas-2026-11-17` `5a9a886a`, `explicacoes-central-2026-11-17` `e7957b3b`. Ainda no disco, trabalho já no obra: worktrees `brasao`, `desinstalar-b`, `etapa5-preparo`, `kaique-juntar`.
+
+> **Atualização de 10/11/2026, noite ([PARTE -34](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §2; vale sobre tudo abaixo):** versão de teste `obra-2026-10-26` ponta `58806f81` (com o conserto do Livros recentes, `d777370c`). Prontos e não juntados: `graves-2026-11-10` `96cb1dd1` (worktree `graves`; D-649, D-648) e `quadrados-c-2026-11-10` `adf35fbf` (worktree `quadrados-c`; D-668). Só relatório: `revisao-codigo-2026-11-10` `ab9ba273`, `quadrados-origem-2026-11-10` `57ae00b1`. Já dentro do obra: `livros-recentes-2026-11-10`. Cópias de trabalho no scratchpad da sessão 2ec556d3 (`antes`, `antigo`, `v6904`) aparecem no `git worktree list`: podem ser tiradas com `git worktree remove`.
+
 > **Atualização de 24/10/2026 ([PARTE -20](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §1 e §3; vale sobre as atualizações abaixo):** todos os aprovados foram juntados no `fase-1` em `718454b` (ramo `juncao-fase2-2026-10-23`, worktree `juncao-23`, ponta `ff1f6cd`): `consertos-2026-10-21`, `fase2-para-revisar`, `layout-etapas4a7-2026-10-19`, `fase2-caixa-conteudo`, `fase2-scantailor-itens-2026-10-19` (`c3b66fb`), `fase2-ferramentas-2026-10-22` (`d4c820b`). **Ficou fora:** `layout-antes-de-processar-2026-10-22` (`138e425`). Ramos novos, só documentos/roteiros, **ainda fora do `fase-1`:** `mapa-do-programa-2026-10-23` (`df322a7`, worktree `mapa`) e `testes-livros-2026-10-23` (`2f5dc46`, worktree `livros`). Verificações novas: `verif-tinta-papel-2026-10-23` (`vtp23`, `vtp23-antes`), `verif-2.12-2026-10-23` (`v212`, `v212-antes`, `v212-p5`). Todas com junções: `(Get-Item <junção>).Delete()` antes de remover.
 
 O programa de verdade é o ramo `fase-1` (pasta principal). O `master` está parado desde 28/09/2026 e só recebe o que o
@@ -322,3 +328,117 @@ Todos com "No fase-1? SIM" na tabela. Destaques:
   `girar-aplicar-copia`, `misto-desenho-apagado`, `consertos-06-10`, `pedaco-e-salvo-2-2026-10-05` (06/10);
   `consertos-janela-2026-10-05`, `consertos-cancelar-pedaco-2026-10-05` (05/10); `plano-09-10` (sessão na nuvem).
   O que cada um trouxe está no Registro de mudanças, na data da junção.
+
+## Ramos do Automático, 29-30/10/2026 (todos saíram do `obra-2026-10-26` e foram juntados nele)
+
+| Cópia | Ramo | O que é | Junção |
+|---|---|---|---|
+| `.claude\worktrees\auto-marcacoes` | `automatico-marcacoes-2026-10-29` | botão "marcações" (D-578, D-580, D-584) | `5338cdc` |
+| `.claude\worktrees\auto-filtro` | `automatico-filtro-2026-10-29` | investigação da D-582 (só provas e relatório) | `acd44d4` |
+| `.claude\worktrees\auto-pintura` | `automatico-pintura-2026-10-29` | D-585 e "Só as letras" do Automático (só provas e relatório) | `18fe50b` |
+| `.claude\worktrees\auto-respeitar` | `automatico-respeitar-gravuras-2026-10-29` | caixinha "Respeitar as gravuras achadas" (D-583, D-586, D-587) | `99a3cdc` |
+| `.claude\worktrees\auto-ver` | `automatico-ver-como-fica-2026-10-29` | antes e depois na janela do Automático (D-577); `_vtmp\` (~1,1 GB, do verificador, fora do git) | `d00dcec` |
+
+## Ramos de 30-31/10/2026 (saíram do `obra-2026-10-26`)
+
+| Cópia | Ramo | O que é | Situação |
+|---|---|---|---|
+| `.claude\worktrees\auto-ver` | `automatico-ver-como-fica-2026-10-29` | D-577, 2ª a 4ª rodada (prévia nas páginas mexidas, antes cru, comparar, roda do mouse, lado da linha) | juntado: `21f7e0a`, `f39a37d`, `53a301b` |
+| `.claude\worktrees\auto-cadernos` | `automatico-cadernos-2026-10-30` | D-589 (desmarcado não é feito) + D-590 ("juntar todas") | parado em `d67933f`, não juntado; falta o verificador das Gravuras e do "juntar todas" |
+| `.claude\worktrees\livreto-ver` | `livreto-ver-2026-10-31` | D-574, opção 1 (ver as folhas no "Montar para imprimir") | parado em `ff0260f`, não juntado; o verificador parou no meio |
+
+Cópias de verificador (destacadas, sem ramo, sem commit; podem ser apagadas depois de copiar os pareceres):
+`verif-ver`, `verif-ver-antes`, `verif-cadernos`, `verif-cadernos-antes`, `verif-cadernos-merge`, `verif-livreto`,
+`verif-livreto-antes`. Os pareceres ficam em `relatorios/.../verificador/` dentro de cada uma.
+
+## Ramos e cópias de 31/10/2026 (noite)
+
+| Cópia | Ramo | O que é | Situação |
+|---|---|---|---|
+| `.claude\worktrees\auto-ver` | `automatico-ver-como-fica-2026-10-29` | tarefa 1: D-577 comparar com opções + "usar este", D-594 todas as opções do Filtro, começa pela receita, conserto do lado esquerdo | `d0f0d72`, verificado (CUMPRE COM RESSALVAS), **não juntado** (esperando o "sim" dele) |
+| `.claude\worktrees\verif-t1` / `verif-t1-antes` | (destacadas) | pareceres e scripts dos dois verificadores da tarefa 1 | sem commit; podem ser apagadas depois de copiar os pareceres |
+| `.claude\worktrees\verif-gravuras` | (destacada) | criada pelo verificador da D-589 que foi parado | sem trabalho |
+
+## Ramos e cópias de 01/11/2026
+
+| Cópia | Ramo | O que é | Situação |
+|---|---|---|---|
+| `.claude\worktrees\auto-ver` | `automatico-ver-como-fica-2026-10-29` | tarefa 1 (D-577 comparar + D-594) | **juntado** no `obra-2026-10-26` (`01a1d68`); testado: "está funcionando" |
+| `.claude\worktrees\zoom-mouse` | `zoom-mouse-2026-11-01` | D-599 zoom da área de trabalho para o mouse + nomes inteiros do "Mais ajustes" + Shift + roda no lado a lado | `e9f01ac`, **juntado** (`d6d6e6f`, `b43dc40`); sem verificador (a pedido dele); falta ele testar o Shift + roda |
+| `.claude\worktrees\gravuras-cinza` | `gravuras-cinza-2026-11-01` | D-588 caixinha "Gravuras em tons de cinza" | `09e47d2`, **juntado** (`63fbbff`); sem verificador (a pedido dele); falta ele testar; 4 perguntas do construtor |
+
+As três cópias têm junções `modelos` e `gabarito\paginas`: apagar com `git worktree remove`, nunca `Remove-Item -Recurse`.
+
+## Ramos, cópias e agentes de 02/11/2026 (PAUSA a pedido do Samuel)
+
+Para continuar **com os mesmos agentes** (sem gastar contexto de novo): retomar **esta mesma conversa** do Claude Code
+(histórico do VS Code / `claude --resume`, sessão de 02/11 que começou com `/projeto`) e mandar mensagem (SendMessage) ao
+id do agente. Numa conversa nova os agentes não existem mais: aí o agente novo lê o ONDE-PAREI da cópia.
+
+| Agente (id) | Cópia | Ramo | O que é | Onde parou |
+|---|---|---|---|---|
+| `a49db993e3f745aea` (construtor do cinza) | `.claude\worktrees\gravuras-cinza` | `gravuras-cinza-2026-11-01` | aviso (balão) do "Gravuras em tons de cinza", texto aprovado | `relatorios/gravuras-cinza/ONDE-PAREI.md`, seção PAUSA |
+| `ad9b53152639a3338` (construtor da D-574) | `.claude\worktrees\livreto-ver` | `livreto-ver-2026-10-31` | tirar o travamento da prévia do livreto (outro processo) | `relatorios/livreto-ver/ONDE-PAREI.md`, seção PAUSA |
+| `a362a5e1bc6daa615` (prints da Central, Sonnet) | `.claude\worktrees\prints-central` (destacada, `6a98173`) | — | prints das 54 perguntas sem print + nomes | `relatorios/prints-central/ONDE-PAREI.md` e `mapa.json` |
+| `abe0a2d12c9917ab0` (testador clicando) | `.claude\worktrees\teste-cadernos` (destacada, `6a98173`) | — | testar D-589/D-590/P4 clicando | `relatorios/teste-cadernos/LEIA-ME.md` |
+| `ab2a8133fd0002828` (construtor da D-589) | `.claude\worktrees\auto-cadernos` | `automatico-cadernos-2026-10-30` | terminado e juntado (`6a98173`) | — |
+| `a65f9586a0808351d` (construtor do Shift) | `.claude\worktrees\zoom-mouse` | `zoom-mouse-2026-11-01` | terminado, juntado e testado | — |
+| `a4d4ad985632432b3` (verificador da D-574) | `.claude\worktrees\verif-livreto` | — | parecer entregue (`parecer.html`) | — |
+| `a6b8cb7bad729666a` (investigador do endireitar) | `.claude\worktrees\investiga-inclinado` (+ `-fase1`, pode apagar) | — | entregue; ele: "parece estar tudo certo" | `relatorios/investiga-inclinado/LEIA-ME.md` |
+
+Versão de teste (`obra-2026-10-26`) em `6a98173`+ (Livro em `640170d`). As cópias novas têm junção `modelos`: apagar só com
+`git worktree remove`, nunca `Remove-Item -Recurse`.
+
+## Agentes e cópias de 02/11/2026 (noite)
+
+| Agente (id) | Cópia | Ramo | O que é |
+|---|---|---|---|
+| `a8326b31cd59aeb9c` | `.claude\worktrees\esta-certo` | `esta-certo-2026-11-02` | D-572: faixa "Página N conferida." depois do "está certo" |
+| `a8778a545254480c4` | `.claude\worktrees\dividir-metade` | `dividir-metade-2026-11-02` | D-601: Dividir mostra a metade em "Uma página" |
+| `a54d1b8de5ca73d1b` | `.claude\worktrees\margens-depois` | `margens-depois-2026-11-02` | Margens iguais no "depois" do Automático (D-577, D-329) |
+
+Juntados no `obra-2026-10-26` nesta noite: balão do cinza (`99e7c6b`), D-574 sem travamento (`45b8704`). Cópias `prints-central`,
+`teste-cadernos`, `investiga-inclinado`, `investiga-inclinado-fase1` terminadas (podem ser apagadas com `git worktree remove`).
+| (agente da tela grande de caderno) | `.claude\worktrees\caderno-tela-grande` | `caderno-tela-grande-2026-11-02` | D-574: folhas do caderno na etapa 7 do Automático, painel "Montar cadernos" e tela grande |
+
+## Agentes e cópias de 03/11/2026
+
+| Agente (id) | Cópia | Ramo | O que é |
+|---|---|---|---|
+| `a0be25a78346e4ef1` | `.claude\worktrees\automatico-pular` | `automatico-pular-2026-11-03` (de `8846017`) | Automático pula as folhas erradas depois de folha dividida à mão (`pular` com índices antigos em `core/automatico._dividir`); Samuel: "pode chamar um agente para concertar isso" · **entregue e juntado** em `obra-2026-10-26` (`046ade5e`, 03/11) |
+| `a51997f8d559dfd78` | `.claude\worktrees\dividir-caixinha` | `dividir-caixinha-2026-11-03` (de `8846017`) | D-590: caixinha do Dividir fica desmarcada depois do Rodar; só olhar (sem consertar) Endireitar, Cortar e Limpar; Samuel: "o problema 2" · **entregue e juntado** (`f5149f16`, 03/11); achados P1/P2 na Central (`conferencias/dividir-03-11`) |
+| `ae2e90af4058a940e` | `.claude\worktrees\dividir-linha` | `dividir-linha-2026-11-03` (de `8846017`) | D-602: linha azul antes de cortar, "dividir todas", "jeito" vira "motor de corte", lista travada; Samuel: "nós vamos terminar esses primeiro" (D-602, D-603, D-604, um por vez) · **entregue e juntado** (`eb0df1c4`, 03/11); 6 perguntas na Central (`conferencias/dividir-03-11`) |
+| `a91c58db9777e3d5b` | `.claude\worktrees\verif-03-11` | destacado em `613d6833` (obra-2026-10-26) | Verificador clicando de verdade nos 3 consertos de 03/11 (linha azul D-602, Automático depois de dividir à mão, caixinha D-590); Samuel: "você testou essas coisas clicando dentro do aplicativo?" → "Sim" |
+| `aaf49ca19ba7ca34f` | `.claude\worktrees\dividir-ajustes` | `dividir-ajustes-2026-11-03` (de `75ed04af`) | D-606 (motor refaz a conta na folha juntada), D-607 (aviso do "juntar todas"), seta → depois da lista, tira depois do Ctrl+Z, "7 com dúvida", coluna cortada no Margens iguais; regra D-605; Samuel: "Sim" · **entregue** (`41359dc9`, código `abd8cd0a`, 03/11; GitHub 41759151010 passou; velocidade 41759125497 passou); 2ª parte (Ctrl+Y, D-608) `909c6055`, testes no PC; **juntado** (`1229a281`, 04/11) |
+| `a1bfe001aa3299d74` | `.claude\worktrees\caderno-etapas` | `caderno-etapas-2026-11-04` (de `016ec37a`) | D-603: folhas do caderno (etapa 7) seguem as etapas marcadas antes do Rodar, montando só a folha à vista; regra D-605; Samuel: "pode começar a fazer mais esse concerto" · **entregue e juntado** (`8c40dad8`, 04/11; GitHub 41780218098; velocidade igual) |
+| `ab51c85b21054d53a` | `.claude\worktrees\dividir-arrastar` | `dividir-arrastar-2026-11-04` (de `e17410fe`) | D-609: arrastar a linha azul na folha inteira, "dividir esta" corta onde ficou; regra D-605; Samuel: "sim"; + D-610 e D-611 · **entregue e juntado** (`2af68a60`, 04/11; GitHub 41788480788) |
+| `ac80c97236ffce747` | `.claude\worktrees\mover-parou` | `mover-parou-2026-11-04` (de `249922d2`) | "Mover e redimensionar" para de funcionar (reproduzir pelo `acoes.jsonl` do Gradus de 04/11, achar a causa, consertar); regra D-605; Samuel: "pode colocar um agente para concertar isso" · **causa achada, sem mudar código** (vista Duas lado a lado / antes-depois cobre a ferramenta); esperando o Samuel (04/11) |
+- `mover-lado-2026-11-04` (04/11): D-612, Mover funciona em “Duas lado a lado”. Completo e juntado (`152a750b`).
+- `dividir-aviso-2026-11-04` (04/11): D-613, “dividir todas” pergunta sobre as folhas juntadas à mão. Entregue e juntado (`77cccc09`).
+- `tira-pares-2026-11-04` (04/11): D-611 não funcionou para o Samuel no Dividir (print a-57). Entregue e juntado (`d216819d`).
+- `previa-dividida-2026-11-04` (04/11): D-614, prévia do Dividir no Automático como se já tivesse dividido. Entregue e juntado (`856cc235`).
+- `ordem-folhas-2026-11-04` (04/11): D-615 (arrastar a miniatura muda a folha de lugar) e D-616 (caixinha da capa aberta). Agente trabalhando.
+- `previa-numero-2026-11-04` (04/11): D-617, escrever o número da folha na prévia do Automático. Entregue e juntado (`fa430a85`).
+- `caixinha-volta-2026-11-04` (04/11): D-590, a caixinha do Dividir volta marcada depois de usar o Dividir (print a-67). Entregue e juntado (`9ac7d433`).
+- `girar-pagina-2026-11-04` (04/11): D-618, girar só a página numa folha dividida. Agente trabalhando.
+- `painel-livro-2026-11-04` (04/11): D-619 e D-620. Agente trabalhando.
+- `desfazer-pagina-2026-11-04` (04/11): D-621, desfazer nesta página pelo botão direito. Agente trabalhando.
+- `memoria-pdf-2026-11-04` (04/11): falta de memória ao processar (causa) + D-591. Agente trabalhando.
+- `caderno-numeros-2026-11-04` (04/11): D-604, números das páginas nas folhas do caderno. Agente trabalhando.
+- `ordem-folhas-2026-11-04`: entregas 1 e 2 juntadas (`7af096ab`, `9d72dfb8`).
+- 04/11 fim da sessão: previa-numero parte 2 juntada (`50b69a74`). Ainda trabalhando: mover-lado (clique no par, antes/depois do Mover, clicar fora, pares pela folha no Dividir), painel-livro (setinha da qualidade), girar-pagina (falta GitHub e a pergunta do "aplicar em"), memoria-pdf, desfazer-pagina (+ página em branco), caderno-numeros.
+- 04/11 ~fim: os 6 agentes pausados a pedido do Samuel ("pode pausar eles, pois a sessão vai acabar"). Pontas: mover-lado `af4005d2` (0 não salvos) · painel-livro `dc998272` (2 não salvos) · girar-pagina `064b2e4e` (0) · memoria-pdf `8c952cad` (5) · desfazer-pagina `dd1fb46b` (1) · caderno-numeros `cd5dc539` (1). Ao retomar: ler o ONDE-PAREI de cada um, conferir `git status`, rodar os testes e o GitHub antes de juntar.
+- 04/11 noite (sessão nova): os 6 agentes retomados (Samuel: "pode colocar os agentes para começar"). girar-pagina **entregue**: ponta `d7bea265` (junção do obra em `b23ad645`, sem conflito); GitHub 41948211799 passou inteiro; PC: test_decisoes*.py + 15 arquivos ok (test_d148 instável, passou ao repetir). Falta a resposta do Samuel à pergunta do "aplicar em" (na Central, aba "Pergunta: girar numa folha dividida"); depois, juntar.
+- 04/11 noite: mover-lado **entregue**: ponta `fd2eee9e` (junção do obra `37926156`, sem conflito); só a parte do Dividir de test_decisoes_tira_em_pares/tira_pares_juntas mudou (commit `d7d08837`, autorizado, D-611); PC: 44 test_decisoes*.py + 18 arquivos ok; GitHub 41948184684: 1ª tentativa caiu por travamento do Python (access violation) em test_dividir_ajustes_03_11.py sem nenhum teste falhar, a repetição passou inteira (ressalva). Pergunta 4 (rótulo "antes: Original") na Central; código sem pendência. Falta: Samuel testar, gerente juntar.
+- 04/11 noite: painel-livro **entregue** (D-619, D-620): ponta `41120c0b` (junção do obra `04b0ff8c`, sem conflito); os 2 arquivos sem commit eram a promessa P-213 da setinha e o teste dela, só acréscimo (commit `0accc9bb`); PC: 40 test_decisoes*.py + 5 arquivos ok (respeitar_gravuras falhou 1 vez por falta de memória com outros agentes rodando, passou ao repetir); GitHub 41949243543: 3331 passaram, só test_d148 (instável conhecido) falhou. Sem pergunta nova. Ressalva: em 1366 px a conta da barra de baixo sai cortada. Falta: verificador na janela real e a parada no PC.
+- 04/11 noite: memoria-pdf **entregue**: causa = o livro novo inteiro ficava na memória até gravar o PDF; conserto: páginas vão a um arquivo de trabalho no disco de 64 em 64 MB (`d693a0c7`) + acréscimo só do novo (`df514cb4`, sem lentidão); Rhetorica 270 folhas: antes caía, agora pico 1674 MB; D-591 conferida; ponta `45005116` (junção do obra sem conflito); PC ok (2 falhas soltas com o PC carregado, passaram sozinhos); reversão falha no antigo; GitHub 41951184818 passou; velocidade 41951188321 igual. Sem pergunta. 2 bugs novos na Lista de bugs (imprimir agora e extrair páginas põem o PDF inteiro na memória). Falta: parada no PC e juntar.
+- 04/11 noite: desfazer-pagina **entregue** (D-621, D-623): ponta `e9f19653` (junção do obra sem conflito); reversão: 9 testes da D-623 falham no antigo `ed758424`; projeto antigo do Gradus abre igual (prova em relatorios/desfazer-pagina/prova-projeto-antigo.txt); PC ok; GitHub 41949496078 falhou só um teste novo por tempo (consertado só no teste, `2222f348`), 41955321135 passou inteiro; velocidade 41949515821 igual. Sem pergunta. Ressalvas: página em branco guarda o tamanho da vizinha da hora; "voltar a página" aparece na página em branco; menu escolhido pelo teclado no piloto. Sobra fora do projeto (não apagada): scratchpad antigo base-d623 de outra sessão.
+- 04/11 noite: caderno-numeros **entregue** (D-604): ponta `23d2b157` (junção do obra `9e21350b` sem conflito); conserto achado hoje: em livro de 300 páginas o texto cortava, agora desce para a linha de baixo (`12407cd7`); 7 provas, reversão falha no antigo; PC ok (2 falhas soltas com o PC carregado, passaram sozinhas); GitHub 41948429688 e 41958485208 passaram. Pergunta 1 ("páginas em branco e 61") na Central, pergunta 6 de "Perguntas novas (04/11)". "Folha 2 de 32" respondido ao Samuel na aba Respostas. Falta: verificador e juntar.
+- 05/11: **verificador separado** das 6 entregas (relatorios/verificacao-04-11, commit 4c42b4bb): girar cumpre; mover-lado cumpre em parte (o "defeito A" dos rótulos do antes/depois é o comportamento da D-577 de 30/10: rótulos parados, a linha mostra o depois à esquerda; vira explicação ao Samuel no teste, não conserto); painel-livro cumpre (3 linhas de test_paineis_na_tela autorizadas na sessão de 04/11); memoria-pdf cumpre (D-591); desfazer-pagina cumpre com defeito B (página posta em branco mostra a imagem da vizinha na tela; mandado consertar); caderno-numeros cumpre com defeito C (quebra de linha começa com ':'; mandado consertar). Junção: girar-pagina e mover-lado dão conflito na mesma linha da tira em ui/tela_conferir.py (as duas linhas ficam; testar a tira de novo).
+- 05/11: caderno-numeros, defeito C consertado (`b0e2edb1`): quando não cabe, a linha de baixo diz "páginas 20 e 1" sem os dois pontos; ponta `5f29d87d` (obra `d3b613b6` juntado); 9 provas, reversão falha em `23d2b157`; PC 21 arquivos ok; GitHub 41974099823 passou; seção D-637 no ONDE-PAREI.
+- 05/11: girar-pagina, D-636 feita: ponta `ac36f58f` (obra `d3b613b6` juntado); 10 provas em tests/test_decisoes_girar_paginas_aplicar_em.py (8 falham no antigo `10f74f65`, as 2 da folha inteira passam nos dois, como deve); trocou só uma prova provisória dele mesmo (`18b24395`, não existe no obra); PC 41 decisoes + 16 ok; GitHub 41970202273 passou; seção D-637 no ONDE-PAREI. 2 perguntas novas: (2) "todas as páginas" não gira a folha inteira (capa aberta); (3) na folha inteira, "todas as folhas" ainda gira as divididas como folha (volta o a-70) — sugestão: página por página.
+- 05/11: desfazer-pagina, defeito B consertado (`1fa0c850`): a página posta à mão aparece branca no Cortar e nos cartões, e a faixa diz "Esta página vai sair em branco...", também depois do "voltar a página"; ponta `e1b6d8eb`; 2 provas, reversão falha em `f83e5fb8`; PC ok; GitHub 41973822273 passou. Pergunta: esconder o "voltar a página" na página posta à mão? **Achado:** test_desentortar_conferir_de_novo.py::test_destino_do_socialismo_18_o_botao_traz_a_deformacao_e_aparece_a_pergunta falha (assert 2292 == 0) no próprio obra-2026-10-26 `d3b613b6`: investigar antes da junção.
+- 05/11: medida de memória nos 9 livros **feita**: pico parado em todos (sobe 24 a 69 MB do começo ao fim, sem acompanhar o tamanho; no código antigo, Na escola de Jesus subiu 888 MB); nenhum caiu; 5 livros iguais byte a byte ao código antigo; Marial e Graduale em pedaço. Relatório relatorios/memoria-pdf/nove-livros (ramo memoria-pdf, `bfe98c3e`). Sobra: worktree memoria-pdf-antes (com junção modelos). Achado: Siebmacher saía com 268 páginas em agosto, hoje 134 (investigar).
+- 06/11: as 6 entregas juntadas no obra pelo ramo `juntar-6-2026-11-06` (avanço direto até `51bdcb0b`; conflito da tira em `ui/tela_conferir.py` resolvido mantendo D-618 e D-611). `cunha-desentortar-2026-11-06` (D-095, D-639) juntado em `6205a813`; obra em `6904a634` no fechamento. Cópia `.claude\worktrees\teste-kaique-lusiadas` (de `51bdcb0b`) só com o resultado do teste como o Kaique, fora do git (livro com direito autoral). Nenhum ramo da fila nova criado.
+- 07/11: `girar-capa-2026-11-07` (worktree `girar-capa`, ponta `80696770`, push feito): D-638, D-640, D-644, D-645; testado com a janela aberta; **não juntado** (falta a resposta do teste do "daqui", `proposta-teste-daqui.diff`). Cópias soltas de teste (sem commits): `teste-kaique-funcoes` (`6904a634`, fora do git por direito autoral), `testa-girar-capa` (`80696770`, PDFs grandes em `saida_teste\`), `testa-girar-capa-antes` (`6904a634`), `testa-cunha-antes` (`6205a813^1`). Obra em `e1541512` + Livro do checkpoint. [PARTE -32](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §2.
+- 09-10/11: `gravura-a-mao-2026-11-09` (worktree `gravura-a-mao`, D-659 e D-661 e dois defeitos do caminho) **juntado no obra em `cd2e10bc`** (10/11). `girar-capa-2026-11-07` (D-638, D-640, D-644, D-645, D-662, D-663) **juntado no obra em `2a034fda`** (10/11, depois da suíte inteira no PC: 229 arquivos e teste_botoes ok). Obra em `396c534c` + Livro do checkpoint. Cópias soltas que podem ser apagadas (perguntar antes): `provas-girar-antigo`, `testa-girar-capa`, `testa-girar-capa-antes`, `testa-cunha-antes`. Ver [PARTE -33](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §2.

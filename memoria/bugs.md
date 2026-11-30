@@ -5,7 +5,10 @@
 tem teste de reversão. Onde esta ficha e o plano discordarem, vale o plano e a entrada mais nova do Registro de
 mudanças (seção 7). Conferido em 20/10/2026.
 
+> **Atualização de 18/11/2026 ([PARTE -38](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §2.2):** 7 linhas novas na Lista de bugs do plano (18/11): publicar leva quase 1 hora; o pedido de licença lê o erro errado; "Reiniciar agora" não volta; a diferença fora da assinatura; ligar diz "não consegui" com o Windows ligado; "Desligado" sem desligar; dicas do Automático com número de decisão. Os 63 defeitos do atualizador e dos testes à distância (etapa 5 e as duas revisões) estão ligados às peças do plano-v2 (§7, ramo `plano-windows-2026-11-18`); a pergunta que não aparece com o programa atrás, o perfil preso e a causa provada da tranca ganharam linha própria na Lista em `3b02f368`. Nenhum consertado (D-765). Fichas: [geral/atualizador.md](geral/atualizador.md), [geral/testes-a-distancia.md](geral/testes-a-distancia.md).
 > **Atualização de 21/10/2026 ([PARTE -17](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md)):** as contagens e tabelas abaixo são de 20/10/2026. O que mudou depois está em "Atualização de 21/10/2026" no fim deste arquivo (bugs de 20/10 e o que foi consertado).
+> **Atualização de 10/11/2026, noite ([PARTE -34](../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md)):** Livros recentes consertado (`d777370c`, falta teste dele). D-649 e D-648 prontos no ramo `graves-2026-11-10`, D-668 (quadrados) no `quadrados-c-2026-11-10`, com teste de reversão; não juntados. Achados novos na Lista de bugs do plano (erro em menu abrindo derruba o programa; `a.menu()` em testes; tela estica imagem do PDF; M8; revisão do código com 17 remendos).
+
 ## Contagens (20/10/2026)
 
 | | quantos |
@@ -419,3 +422,119 @@ Conferido no `git` (só leitura), para a etapa 0 não confiar no que ficou velho
 - Os consertos desta ficha que mudam o que o Samuel vê foram listados, em formato curto, em "Consertos esperando o
   olho do Samuel" no fim do Livro de decisões (`docs/plano/DECISOES.md`): uma página de conferência só, no fim da obra.
 
+
+## Achados de 28/10/2026 (sessão 2 de testes e agentes da conferência; versão de teste `obra-2026-10-26`)
+
+Todos só anotados; nada consertado. Detalhe e prints em `relatorios/testes-guiados/2026-10-28-sessao-2/sessao-2.md` e
+na Central (aba "O que você não gostou: alternativas").
+
+- **Painel Filtro, "Mais ajustes", nomes cortados a 1280 x 657:** "Igualar a luz da página / Suavizar as letras / Tirar
+  o chuvisco" saem "Igual / Suav / Tirar o chu"; o resumo ao lado de "Mais ajustes" perde o começo. Contra a D-059.
+  Visto em print fora da tela (offscreen); conferir na janela de verdade. (agente das dúvidas, 28/10)
+- **Possível: "está bom assim" desenhado por cima do cartão de baixo no "Para revisar"** ao trocar o lado direito para
+  "Abas no alto" ou "Painel solto" numa página sem aviso. Só em print fora da tela; não conferido na janela de verdade.
+  (agente das perguntas, 28/10)
+- **Marcação lenta com muitas marcas (2-1):** dois cliques da Varinha no papel do Cursus p.1 = 151 + 151 marcas
+  repetidas; cada mexida grava as 302 no histórico (563 KB) e para a tela 0,7 a 1,5 s.
+- **"Ver de perto" espera na fila (2-8):** Palatino p.13, 14 s na fila de prévias (2 fios ocupados) + 6 s desenhando.
+- **Aviso de falta de memória culpa o livro (2-12):** `ui/tarefas.py`; faltou memória no PC (pedaços de 3,6 e 18 MB) e
+  a frase manda usar uma "qualidade normal" que não existe.
+
+## Achados de 29/10/2026 (trabalho do Automático, versão de teste `obra-2026-10-26`)
+- **Figurinhas do painel "Filtro da página" não usam a marcação (achado do agente, investigação da D-582):** com o
+  Mágico pro escolhido na capa do *Na escola de Jesus*, a figurinha do Preto e branco mostra a capa toda em preto e
+  branco, mas ao clicar a página sai colorida (a marcação do Automático guarda a cor da gravura). Faz parecer que o
+  filtro não foi aplicado. Prints em `relatorios/automatico-filtro/1-uma-pagina-preto-e-branco.jpg` e `2-...` (ramo
+  `automatico-filtro-2026-10-29`). Pergunta ao Samuel: as figurinhas devem mostrar a página com a marcação?
+- **Pintura confundida com enfeite no Preto e branco (D-585), ACEITO ATÉ DEPOIS pelo Samuel em 29/10** ("deixar como
+  está e deixar anotado, vamos continuar para o que temos que fazer"): título/escrita por cima da pintura somam traço e a
+  pintura cai em "enfeite" (guarda a cor sem "Só as letras"); 4 de 99 pinturas do *Na escola de Jesus* (capa, p.19, 45,
+  173). Nenhum limite seguro (tela 110 dpi × PDF inverte a ordem; Horas 11 iria a cinza). Opções B/C/D e imagens em
+  `relatorios/automatico-pintura/` (versão de teste).
+- **Preto e branco sem marcação: tela ≠ PDF nas gravuras (achado do verificador da D-586, 29/10; já existia no
+  `2db002e`):** com a caixinha "Respeitar as gravuras achadas" desligada (ou livro sem "Gravuras e fotos"), a tela
+  (110 DPI) mostra rostos e roupas muito mais pretos e com blocos quadrados que o PDF (300 DPI). Diferença média tela ×
+  PDF: capa 12,6, página 9 35,3 (*Na escola de Jesus*); com a caixinha ligada, 7,5. Contra a D-066/D-473.
+- **Original: o primeiro desenho da página logo depois do Automático sai um pouco diferente dos seguintes (achado do
+  construtor da D-586, 29/10; já existia no `2db002e`).**
+- **Janela do Automático, Mágico pro: a frase da caixinha "Escurecer sozinho" fica sem a caixinha (achado do construtor da D-577, 30/10; versão de teste):** na janela grande do Automático, etapa "Limpar a folha" com Mágico pro, a caixinha "Escurecer sozinho a força do preto..." some, mas a frase de explicação dela fica à vista (`ui/automatico.py`, `_opcoes_limpar` / `_mostrar_opcoes`). Print: `relatorios/automatico-ver-como-fica/3-antes-e-depois-magico-pro.png` (ramo `automatico-ver-como-fica-2026-10-29`). Não impede nada; não consertado.
+- **Teste instável no GitHub, parte 1 (30-31/10):** `test_promessas` p083/p107 e
+  `test_d148_desfazer_o_automatico_devolve_o_so_as_letras_do_livro` falham às vezes com "não aconteceu a tempo". É uma
+  prévia da área de trabalho (`ui/tarefas.py`, `_TarefaPrevia`) que termina depois do fim do teste e não acha o PDF.
+  Passa ao rodar de novo e passa no PC. Já tinha acontecido em 27/10 (`obra-etapa7`, rodada 40601574220).
+- **"Desligar as marcadas" com Gravuras e fotos (achado do construtor da D-589, 31/10; já era assim antes):** depois dele,
+  marcar a etapa Gravuras de novo e rodar não religa; só religa pela caixinha de dentro, "Achar gravuras e fotos" (D-212).
+- **Nomes cortados no "Mais ajustes" do painel Filtro (visto no print do Samuel, 31/10, a-22):** "Igualar a luz da
+  página", "Suavizar as letras" e "Tirar o chuvisco" aparecem como "Igual", "Suavi" e "Tirar o chu" (versão de teste
+  `obra-2026-10-26`). Print: `relatorios/testes-guiados/2026-10-29-automatico/a-22-mais-ajustes-tipos-de-preto.png`.
+  **Consertado em 01/11** (ramo `zoom-mouse-2026-11-01` `c269e33`: uma caixinha por linha; junção `d6d6e6f`); Samuel: "3- ok".
+- **Zoom da área de trabalho vai para o centro, não para o mouse (Samuel, 31/10):** "na area de trabalho o zoom se
+  comporta sozinho, porque ele se direciona somente para o centro da pagina e não onde o mouse está". Em conserto junto
+  com a D-577 (ramo `automatico-ver-como-fica-2026-10-29`). **Consertado em 01/11 (D-599**, ramo `zoom-mouse-2026-11-01`
+  `c269e33`, junção `d6d6e6f`); Uma página: "1- funcionando". Defeito do conserto: Shift + roda no "Duas lado a lado" trocava
+  de página (rolar padrão do Qt) → consertado em `aba8c37` (junção `b43dc40`), **falta ele testar**.
+- **"Limpar a folha" do Automático, fora do Preto e branco (achado do construtor da D-594, 31/10; já era assim):** a
+  caixinha "Escurecer sozinho a força do preto..." some, mas a frase de baixo dela continua ("com "Só as letras":
+  escurece só na página falhada..."). Print no ramo `automatico-ver-como-fica-2026-10-29`:
+  `relatorios/automatico-ver-como-fica/9-comparar-abas-abertas-direita-magico-pro.png` (ver o ONDE-PAREI).
+- **"No Preto e branco, molduras e iluminuras também em preto e branco" aparece também no Melhorar** (achado do
+  verificador da tarefa 1, 31/10; já era assim), no "Limpar a folha" do Automático.
+- **Automático: ligar "Limpar a folha" liga as Gravuras junto (verificador, 31/10):** no "comparar", página feita à mão em
+  Preto e branco (gravura toda preta), ligar só "Limpar a folha" faz a gravura ficar cinza, porque a etapa Gravuras liga
+  junto (`core/automatico.ligada_no_livro`). Mesmo assunto da D-589 e do print a-20; conferir no item 4 da lista.
+
+## Achados de 01/11/2026 (versão de teste `obra-2026-10-26`)
+- **Teste instável no GitHub, parte 1, mais um caso:** `test_promessas.py::test_p090_por_pagina_e_por_motivo` (rodada
+  41324371101, 1ª tentativa): uma prévia em segundo plano (`ui/tarefas.py::_folha_crua`) tentou abrir o PDF de um teste
+  já apagado. Mesma família do p083/p107 (acima). Passou na 2ª tentativa; no PC passa.
+- **Layout do "comparar" do Automático "tudo muito junto"** (Samuel, print a-24): com "opções" aberta, a página do lado
+  direito fica espremida e textos saem cortados ("arquivo pe", "mantém as", "também em pr"). Na Lista de espera do plano.
+
+- **Instáveis do GitHub, parte 1, mais casos (02/11/2026):** `test_promessas` p083 `[rede]` e `[Guardar tudo-tudo]`
+  ("um botão falhou por baixo": a prévia em segundo plano abre o PDF de uma pasta temporária já apagada) apareceram em
+  quase todo ramo de 02/11; e `test_decisoes_so_as_letras.py::test_d148_desfazer_o_automatico_devolve_o_so_as_letras_do_livro`
+  ("não aconteceu a tempo", arquivo preso). Disparar de novo (`gh run rerun <id> --failed`) resolveu todas as vezes.
+- **Endireitar no Palatino (02/11/2026, investigação `.claude\worktrees\investiga-inclinado\relatorios\investiga-inclinado\LEIA-ME.md`):**
+  em 11 de 52 páginas medidas a conta (ScanTailor e Editor, que concordam) segue a moldura, a xilogravura ou o verso por
+  transparência e entorta as letras até 1,1°; o aviso "contas discordam" (D-082) não aparece. No projeto dele o Palatino
+  está com o endireitar desligado. No *Na escola de Jesus* não é defeito: o texto foi impresso torto e o endireitar o
+  acerta (o endereço do blog, a faixa preta e às vezes a gravura ficam tortos); ele: "parece estar tudo certo".
+- **Achados pequenos de 02/11 sem dono:** com "Gravuras em tons de cinza" marcada, a frase de baixo do Automático diz
+  "deixar tudo em preto e branco"; a linha de "Montar cadernos" desmarcada aparece cortada na janela grande ("…", sem o
+  "desligada"); com "Só as letras" o "Respeitar" aparece desmarcado e o resumo diz "desligada" (print a-31); com "Dividir"
+  desmarcada e Rodar, a caixinha volta marcada sozinha (pergunta aberta, PARTE -28 §3).
+
+## 04/11/2026 (PARTE -29)
+
+- **Consertados e juntados:** caixinha do Dividir voltava marcada com Ctrl+Z/Ctrl+Y/"Desligar as marcadas" sem Rodar (a-67,
+  `9ac7d433`); Mover parava em "Duas lado a lado" e no "antes / depois" (`152a750b`); "tamanho" do pincel não acompanhava a roda
+  (a-65, `152a750b`); tira em pares sem vão (a-57, `d216819d`).
+- **Consertados, ainda não juntados (agentes pausados):** girar numa folha dividida girava a folha do scan (a-70 a a-73, ramo
+  `girar-pagina`); folha inteira mudava de proporção com corte à mão ou tamanho escolhido (mesmo ramo); clique no par não
+  escolhe a página clicada e tira marca a miniatura errada no Dividir (a-75, a-76, ramo `mover-lado`); "antes / depois" não
+  mostra o depois do Mover (a-77, a-78, ramo `mover-lado`).
+- **Abertos:** falta de memória ao processar (consertada no ramo `memoria-pdf-2026-11-04`, falta juntar); "imprimir agora" e "extrair as páginas escolhidas" põem o PDF inteiro na memória (04/11, Lista de bugs); vista das margens na janela grande "estranha"
+  (Lista de bugs do plano, 04/11); "Área branca" 29,7×21,0 → 31,7×22,0 cm depois de Ctrl+Z/Ctrl+Y com margens iguais (achado do
+  agente mover-lado, não mexido); prévia lenta com "Margens iguais" (mede o livro todo; fase de desempenho).
+
+## 06/11/2026 (PARTE -31)
+
+- **Consertados e juntados no obra:** falta de memória ao processar (`memoria-pdf`, junto com as 6 entregas, `51bdcb0b`); cantinho
+  do giro branco com o Desentortar ligado e a página segurada (D-639, `6205a813`; era o teste do Desentortar que falhava no obra).
+- **Novos na Lista de bugs do plano (06/11):** Montar cadernos recalcula a folha já vista (print-3 da sessão 3).
+- **Erros de função do teste como o Kaique, na fila (aprovados um por vez):** marcações laranja à vista com a Mão; a Mão mostra
+  a folha espremida; página deitada no arquivo para imprimir sem aviso; miniatura que não fica branca; faixa velha depois de
+  "tirar do livro"; aviso velho na janela de salvar; lista do Automático volta ao topo; o sino que muda sozinho
+  (`.claude\worktrees\teste-kaique-lusiadas\relatorios\teste-kaique-lusiadas\relatorio.md` §2).
+- **A investigar:** ilustração da pág. 8 dos Lusíadas quase some; remendos nos rostos da pág. 14.
+
+## 07/11/2026 (PARTE -32)
+
+- **Na Lista de bugs do plano (07/11):** os 15 erros do teste como o Kaique só funções (Central `teste-kaique-funcoes`, D-646 a D-653; graves: fechou em Livros recentes, folha espremida/título que some no PDF, Automático desfaz o Tirar o fundo, e os cartões vazios da tela cheia que o Samuel subiu); a miniatura deitada na grade depois do Ctrl+Z (pré-existente); os avisos "parece em branco" que somem ao desfazer/refazer o "dividir todas"; o cantinho branco nos casos fora da D-639 (pergunta `perg-cantinho`).
+- Consertado e juntado: cantinho (D-639, `6205a813`). Consertado, não juntado: girar com a capa aberta (`girar-capa-2026-11-07`).
+
+## 10/11/2026 (PARTE -33)
+
+- **Consertados e juntados no obra:** gravura não procurada no Preto e branco escolhido à mão (D-659, testado pelo Samuel: funciona); o "Pular" não guardava a gravura (D-661, testado: funciona); trabalho por trás que sobrava do livro anterior (`45d56991`); gravura achada no tamanho errado (`f3b97c03`).
+- **Novos na Lista de bugs do plano (09-10/11):** zoom some ao trocar de ferramenta; "Desentortar aumentando a página" traz a página de fora e uma faixa pintada; marcas da folha viram manchas pretas no P&B (Fase 1); giro na tela lento, o branco gira junto, a parte de fora fica cortada ao girar de volta; quadrados brancos no Melhorar e no Mágico pro (causa: `_limpar_o_papel_de_verdade`; comparação A/B/C, pergunta na Central); Melhorar e Mágico pro quebram o "i" e o "t" (mesmo passo); página recarrega ao mudar a folha de lugar (D-615); caixinhas do Automático difíceis de clicar; D-610 não passou.
+- **Testes instáveis com o PC carregado** (não são do programa): `test_d611` da tira em pares, `test_folhear_com_o_disco_lento_nao_para_a_janela`, d621, d015, girar_na_tela, gravura_na_aba_marcar.

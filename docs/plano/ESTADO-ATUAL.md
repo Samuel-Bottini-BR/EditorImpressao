@@ -8,6 +8,133 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 28/11/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -47](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **A vistoria do programa inteiro terminou (D-886), só de leitura:** 259 achados (81 da tela + 178 do resto), 38 graves, 31 raízes. A pasta para o Fable está em `relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/` no `obra-2026-10-26` (resumo das raízes em duas páginas, a lista, a Central lida de novo item por item).
+> - **A triagem das regras e dos erros foi entregue (D-887), só de leitura:** 158 regras e 31 tipos de erro, com o destino de cada um, os 10 fiscais e 12 dúvidas para o Samuel, em `relatorios/triagem-das-regras-2026-11-27/` no ramo `triagem-regras-2026-11-27`.
+> - **Nenhuma linha do programa mudou.** Nenhum conserto nem regra nova antes da leitura do Fable e do Samuel ("Nenhuma linha de código muda até lá.").
+> - **Dois defeitos na 1.1.0 do Kaique** (Lista de bugs, 27/11): a caixinha "Testes à distância" das Configurações liga pelo pedido antigo de licença, e nele o "Não" do Windows pode virar "Ligado". Pergunta aberta no chat: "Quer que eu avise o Kaique para não marcar essa caixinha até o conserto?"
+> - Nenhum agente rodando; a Central sem nada por ler (a resposta mais nova é de 17/11).
+>
+> **Antes (27/11, madrugada), já superado:**
+> **Onde o projeto está em 27/11/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -46](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **A entrega ao Kaique está feita: ele mandou o instalador** (27/11; não se sabe ainda se o Kaique instalou). Os testes passaram no GitHub (45776649687) e no PC (as falhas explicadas: a pasta das páginas de conferência estava vazia desde 18/11 e foi reposta; um teste de tempo de gravar o PDF foi para a Lista de bugs). O atualizador novo entrou na versão de teste (`obra-2026-10-26` em `0e186cc9`).
+> - **Publicados no GitHub:** o motor `motor-kraken-1` e a versão `v1.1.0` com o instalador. O instalador está em `D:\programas\EditorImpressao-arquivos\instalador-para-o-kaique\`; foi provado no PC do Samuel (a 1.9.0 de prova desinstalada, o `fonte-de-teste.txt` apagado, a 1.1.0 instalada e lendo o GitHub). Ele disse que pode mandar ao Kaique; não se sabe se mandou.
+> - **Vistoria das gambiarras (D-885), só de leitura:** a tela de trabalho terminada, 81 achados (30 graves) em `relatorios/vistoria-gambiarras-2026-11-26/lista.md` no `obra-2026-10-26`. Nenhuma linha do programa mudou. Espera a leitura do Fable; **a vistoria continua amanhã (28/11)** com o resto do programa (ele: "já mandei para o kaique, foi eu que fiz sim, amanhã continuaremos a vistoria").
+> - Nenhum agente rodando; a Central sem nada por ler. Depois: a primeira atualização (o brasão desde o começo da reabertura, D-884), a estrutura do programa, os testes à distância.
+>
+> **Antes (26/11, madrugada), já superado:**
+> **Onde o projeto está em 26/11/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -45](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O atualizador foi refeito num desenho simples (D-830)** no ramo `atualizador-novo-2026-11-23` (não juntado): cinco voltas, cada uma conferida por um agente novo; a volta automática saiu da primeira entrega (D-867); GitHub verde (45695180689, 25/11).
+> - **A prova à vista no PC do Samuel passou (25-26/11, D-883)**, e ele refez o passo 1 sozinho (passou nos registros; não confirmado se a pergunta do Windows do programa veio no meio da tela). Ele decidiu **entregar assim (D-884)**: o achado 1 (dois programas abertos com um clique no atalho no fim da troca) é o primeiro conserto depois da entrega; os achados 2, 3 e 4 ficam para depois.
+> - **Esperando ele:** "Posso começar pelo item 1 e te chamar antes do 2?" (rodar os testes no GitHub e no PC e juntar; depois publicar o motor e a versão 1.1.0 com o instalador no GitHub, que fica público; só se apaga à mão).
+> - Depois da entrega (D-881): primeiro os consertos guardados do programa e os testes à distância; depois o download do motor e a volta automática. Nada do processamento das páginas mudou.
+>
+> **Antes (22/11, noite), já superado:**
+> **Onde o projeto está em 22/11/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -44](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Entrega ao Kaique em duas vezes (D-824):** primeiro o programa que se atualiza, só com os consertos do atualizador; os testes à distância e o resto do plano da parte do Windows vêm depois, em atualizações. O Kaique clica "Agora não" na janela da senha.
+> - **Os 4 consertos do atualizador** (ramo `atualizador-4-consertos-2026-11-21`, não juntado): voltas 1 a 3, duas conferências (a 2ª PRONTO PARA CONFERIR), D-825 a D-827.
+> - **Prova à vista nº 1 no PC do Samuel (22/11):** funcionaram o "Não" e o "Sim" do Windows, o "preparado" lido do Windows, o motor do Kraken no lugar, o aviso de versão nova e a volta com o aviso de falha. **Não funcionaram:** a troca no "Reiniciar agora", a pergunta no meio da tela (pisca na barra) e a pasta trancada na segunda preparação (D-828).
+> - **Volta 4** (os 3 defeitos, pela causa): feita; GitHub 45065432536 falhou só em 3 testes da volta 1 que cobram o jeito antigo da pergunta. **Esperando ele:** "Autoriza essa mudança nos 3 testes?" (chat, 22/11). Depois: conferência, versões novas e a prova nº 2.
+> - Regra nova D-827: proteção sem teste nunca é "baixo". O programa da prova continua instalado no PC dele. Nada do processamento das páginas mudou. O programa ainda não está pronto para o Kaique.
+>
+> **Antes (21/11, noite), já superado:**
+> **Onde o projeto está em 21/11/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -43](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Passo 2 (publicar) terminado e juntado na versão de teste** (`909c710c`), junto com as regras novas do caderno de erros (`1ca1c70a`). A prova 3 à vista passou; as duas últimas conferências deram PRONTO PARA CONFERIR, sem grave nem médio. D-821 a D-823.
+> - **A rodada inteira do GitHub da versão de teste (44952773951) passou**, na 2ª tentativa (a 1ª caiu na parte 5, num teste instável já conhecido, `test_caixinha_do_dividir_nao_volta.py`).
+> - **Esperando ele:** "Fazemos assim?" — entregar ao Kaique primeiro o programa que se atualiza sozinho (passo 3) e os testes à distância depois, numa atualização (proposta dele, que muda a ordem da D-765). E o jeito de trabalhar para ir mais rápido com menos remendo (propostas da gerente, sem "sim").
+> - Passos 3 a 6 não começados. Nada do processamento das páginas mudou. O programa ainda não está pronto para o Kaique.
+>
+> **Antes (21/11, madrugada), já superado:**
+> **Onde o projeto está em 21/11/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -42](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Passo 2 (publicar): a prova à vista foi feita duas vezes.** A primeira achou um defeito (o Visual C++ cobrado antes de ser posto); a segunda passou nos 7 passos, inclusive o GitHub de verdade, e achou 2 defeitos (as peças procuradas no lugar errado numa cópia de trabalho; a frase depois de apagar).
+> - **Voltas 6 a 10 de conserto** (a última rodada do GitHub de cada volta passou). O último agente que tentou quebrar escreveu **PRONTO PARA CONFERIR** (relatório 9), com 4 baixos.
+> - **D-818** (a pasta já montada conferida igual à montada do zero), **D-819** (regra: comparar sempre o jeito mais simples e escolher o melhor) e **D-820** (as peças do publicar numa pasta escrita num lugar só, `D:\programas\EditorImpressao-arquivos\ferramentas`).
+> - **Esperando ele:** "Quer fazer agora ou amanhã?" o pedaço curto da prova (uns 10 minutos, com o jogo fechado). Também: se habilitou a NVIDIA (o PC travou às 21h57 de 20/11; a placa ficou desativada) e o que apagar (9,8 GB de cópias dos agentes, a pasta errada de 19/11, a pasta da prova).
+> - Depois da prova (sugestão da gerente): os 4 baixos do relatório 9, outra conferência e a junção do passo 2 e das regras do catálogo na versão de teste.
+> - Nada do processamento das páginas mudou. O programa ainda não está pronto para o Kaique.
+>
+> **Antes (20/11, tarde), já superado:**
+> **Onde o projeto está em 20/11/2026, tarde (vale sobre tudo abaixo; detalhe na [PARTE -41](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Passo 2 (publicar, o Kraken à parte, o servidor das versões de prova): voltas 4 e 5 feitas.** A conferência da volta 5, por um agente novo, **não achou nada médio nem grave** (3 problemas pequenos; consertar depois da prova é sugestão da gerente, sem resposta dele). As duas rodadas do GitHub passaram.
+> - **D-817:** o teste antigo que cobrava "a liberação falha → apaga o rascunho" saiu; o mesmo caso é cobrado do jeito novo (D-816).
+> - **Esperando ele:** o "sim" para gravar a ficha do motor do Kraken na pasta de ferramentas dele e a prova à vista do passo 2 (ele só olha). Pergunta sem resposta: pôr na Lista de espera a escolha automática dos testes.
+> - Depois da prova: a junção do passo 2 e das regras do catálogo na versão de teste. **Sugestão da gerente, sem resposta dele:** antes da junção, os 3 problemas pequenos com um escritor novo e outra conferência ("Minha sugestão: consertar os 3 depois da prova, antes de juntar na versão de teste.").
+> - Nada do processamento das páginas mudou. O programa ainda não está pronto para o Kaique.
+>
+> **Antes (20/11, manhã), já superado:**
+> **Onde o projeto está em 20/11/2026, manhã (vale sobre tudo abaixo; detalhe na [PARTE -40](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Passos 0 e 1 do plano da parte do Windows juntados** na versão de teste (sem mudança desde 19/11).
+> - **Passo 2 (publicar, o Kraken à parte, o servidor das versões de prova): três voltas feitas; a terceira conferência achou 2 problemas médios** (a versão já liberada podia ser apagada se o GitHub demorasse duas vezes; um nome de programa com ponto no fim passava pela recusa). O primeiro tem a escolha dele: **D-816 ("A")**, depois de pedir para liberar, nada é apagado. Falta a volta 4 (agente novo), a conferência 4 e a prova à vista.
+> - **As regras novas do catálogo dos erros (D-809 a D-814) estão prontas**, esperando o passo 2 entrar para serem juntadas logo depois.
+> - **D-815:** quem confere é sempre um agente novo em cada volta; quem escreve, o mesmo por até duas voltas.
+> - **Esperando ele:** o "sim" para começar a volta 4; o "sim" para gravar o `motor.json` antes da prova; a prova à vista do passo 2. A pasta `C:\EditorImpressaoProva` ele já apagou (20/11).
+>
+> **Antes (19/11, noite), já superado:**
+> **Onde o projeto estava em 19/11/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -39](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Plano da parte do Windows, versão 3, aprovado (D-799)** e sendo feito um passo por vez. **Passo 0 (o porteiro: 24 conferências automáticas e a lista de exceções de 176 lugares) juntado e ligado** na versão de teste. **Passo 1 (a peça única do Windows) juntado**, com a prova à vista dele (sessão A): o "Não" é lido como "Não"; na pergunta do Windows fica "EditorImpressao.exe" (D-805); a licença é pedida no instante do clique (D-806, passo 3).
+> - **Em andamento no checkpoint:** passo 2 (publicar, o Kraken à parte, o servidor das versões de prova) e as regras novas do catálogo dos erros (D-808 a D-814), cada um com um agente.
+> - **D-807:** antes de juntar cada passo, o conjunto inteiro dos testes roda só no GitHub; no PC, só antes da versão oficial. **D-803/D-804:** catálogo dos erros em `memoria/catalogo-de-erros.md`, atualizado pela gerente no fim de cada passo.
+> - A versão de teste é o `obra-2026-10-26` (`0fe54cb3` no checkpoint; GitHub 44632638815 passou com os passos 0 e 1). Nada do processamento das páginas mudou. O programa ainda não está pronto para o Kaique.
+> - **Esperando ele:** conferir se apagou `C:\EditorImpressaoProva`; a prova à vista do passo 2; os itens antigos da PARTE -38 (§6 da PARTE -39).
+>
+> **Antes (18/11, noite), já superado:**
+> **Onde o projeto estava em 18/11/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -38](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Etapa 5 feita de verdade no PC do Samuel (18/11), com ele clicando: o programa NÃO está pronto para o Kaique.** Funcionou: instalar (em `C:\Program Files\EditorImpressaoPrograma`), a primeira abertura com o programa na frente, receber versão pelo ajudante, voltar da versão estragada, recusar a assinatura falsa, entrar de longe com senha e atualizar de longe. 7 defeitos: o "Não" do Windows vira "preparado"; a pergunta não aparece com o programa atrás; "Reiniciar agora" não volta e, com versão esperando, o programa não abre; o programa não lê o relatório do próprio script; a tranca da pasta deixa os arquivos sem licença; "Desligado" sem desligar; o perfil da conta de testes preso. O PC dele foi limpo (fica `C:\Users\editortestes` até reiniciar). Ramo `etapa5-2026-11-17`: existe no GitHub (`f505e5dc`), mas faltam 40 commits sem push.
+> - **Regra nova para tudo:** CLAUDE.md §11.12 "sem gambiarra, em tudo" (6 pontos, inclusive ler a peça de fora antes de usar) e D-767 ("não faça mais nada escodindo ou de mentira"); os 4 agentes com a lista de ferramentas (D-793) e a junção (ligação de pasta escondida do Claude Code, não fica na área de trabalho) `C:\Users\fotog\.claude\agents` → `.claude\agents` do projeto (falta provar numa conversa nova).
+> - **Plano único da parte do Windows, versão 2** (ramo `plano-windows-2026-11-18`, `plano-v2.md`), com as decisões D-767 a D-793 tomadas uma por vez no chat, o motor do Kraken à parte (D-768, D-788 a D-790; falta ele dizer se as três respostas valem como a aprovação do estudo), publicar no C: (D-776) e cada atualização inteira (D-789). **Espera a aprovação dele.** Antes: os 3 pontos em que duas decisões não combinam (plano-v2 §6.3) e as contradições das regras X4, X5, X6, X7, X9, X10 (X3 adiada) e a lista de exceções do porteiro (complemento da gerente à D-791, sem resposta dele).
+> - **Nenhuma linha do programa mudou em 18/11.** A versão de teste é o `obra-2026-10-26` (`c68f84d2` no dia do checkpoint; código do `8d567c4a`, o nome interno do pacote, D-763). GitHub 44202459161 passou. Nenhum conserto até a entrega ao Kaique (D-765).
+> - **Esperando ele:** apagar `C:\pr-medida` e `D:\agente_temp_testes` pelo Explorador; avisar quando reiniciar; o cache do pip; a internet do Kaique; e as paradas pela D-765 (a pergunta do Claude Code no PC do Kaique, D-709, D-710, as 4 da revisão do código, as respostas da Central que voltaram).
+>
+> **Antes (17/11, noite), já superado:**
+> **Onde o projeto estava em 17/11/2026, noite (detalhe na [PARTE -37](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Frente do notebook do Kaique** (pedido de 16/11, "antes de tudo isso"; D-705 a D-751). As etapas 1 a 4 estão feitas e juntadas na versão de teste: atualização pelo Velopack com assinatura, procura ao abrir o programa, testes à distância pelo OpenSSH e o Tailscale, desinstalar limpo. Junto entrou o brasão girando ao carregar e como ícone (D-744 a D-748). Ramo `obra-2026-10-26`, ponta `a9d81030`. A rodada inteira do GitHub passou (44166943005). Nada foi instalado de verdade ainda.
+> - **Etapa 5 (instalar e testar no PC do Samuel e desfazer) parada antes de começar**: o agente achou que o Velopack, na janela sem administrador, guarda os pacotes em `%LOCALAPPDATA%\EditorImpressao\packages`, dentro da pasta dos projetos. A gerente conferiu parte disso (PARTE -37, topo). Pergunta aberta: provar onde ele grava (e depois consertar).
+> - **38 respostas dele na Central de 17/11 sem leitura** (lista exata na PARTE -37, §4).
+> - **Pergunta dele sem resposta da gerente (17/11 14h10):** "se eu instalar o claude code no pc do kaique você consegue ver lá? se a gente abrir a mesma conversa e ligar acesso remoto?" Falta o teste dele do Girar com a capa aberta.
+> - Esperando ele: a senha dos testes à distância ("eu nunca criei nenhuma senha"); D-709 (esperar o "sim" depois do plano?); D-710 (modelos por tarefa); os itens da D-708; as 4 da revisão do código.
+> - Atalho de teste dele: "Editor de Impressao (rodada de consertos)". Nos filtros e nas ferramentas, nada mudou desde 14/11.
+>
+> **Antes (14/11, fim da tarde), já superado:**
+> **Onde o projeto está em 14/11/2026, fim da tarde (vale sobre tudo abaixo; detalhe na [PARTE -36](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - Versão de teste: a mesma, ramo `obra-2026-10-26`, ponta `c7e34fd8`. Nenhuma linha do programa mudou hoje. **O Samuel testa pelo atalho "Editor de Impressao (rodada de consertos)"**, com pasta de dados própria; o "(desenvolvimento)" abre a versão principal.
+> - **Teste dele do Tirar o fundo: 4 problemas** (demora e trava ao abrir e ao tirar o fundo; páginas sem o fundo tirado; miniaturas com o papel velho; o "antes" do Automático com o papel velho). Prints na sessão 7 de testes. Falta investigar; a gerente perguntou se põe um agente, **sem resposta**.
+> - Três agentes de estudo terminaram (nada mudou no programa): prints das 6 perguntas que faltavam; estudo da palavra em duas cores (D-701, 2 perguntas); provas dos erros do Lusíadas (12 ainda acontecem, o 6 já não). Tudo está na Central (`perg-14-11-fundo-capa-girar`, `perg-14-11-palavra-cor`, `perg-14-11-lusiadas-provas`), esperando ele.
+> - Falta o teste dele: girar com a capa aberta, e os outros da lista numerada (PARTE -36, §5).
+> - Perguntas no chat sem resposta: apagar o PDF que o teste gravou em `Documentos\Editor de Impressao`; agente para os 4 problemas do Tirar o fundo; arquivar as conferências antigas.
+>
+> **Antes (14/11, madrugada), já superado:**
+> **Onde o projeto estava em 14/11/2026 (detalhe na [PARTE -35](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - Versão de teste: ramo `obra-2026-10-26` (worktree `.claude/worktrees/obra-juncao`, ponta `c7e34fd8`; o código é o do `4c48e899`, depois só o Livro). Entraram em 13/11 os graves (D-649, D-648), os quadrados C (D-668) e o Tirar o fundo (D-646, D-699).
+> - **Testados pelo Samuel ("funcionando"):** D-649, D-648, D-668. **Falta o teste dele:** Tirar o fundo e girar com a capa aberta.
+> - Suspenso por ordem dele: conserto da sombra do Preto e branco (D-700, retângulos na capa do *Gradus*).
+> - Regras novas: CLAUDE.md §11.12 (sem gambiarra) e §11.13 (como perguntar e responder); §10: agente não grava na Central.
+> - Livro de decisões (no obra) até a D-704. Central (página versão 43) com as perguntas reescritas no §11.13; nenhuma resposta esperando a gerente.
+> - Pergunta aberta no chat: arquivar as conferências antigas que funcionam (89) e as para depois (10). Esperam ele na Central: as 4 da revisão do código (destravam o girar numa regra só) e o aviso dos pares.
+>
+> **Antes (10/11, noite), já superado:**
+> **Onde o projeto estava em 10/11/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -34](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - Versão de teste: ramo `obra-2026-10-26` (worktree `.claude/worktrees/obra-juncao`, ponta `58806f81` + Livro do checkpoint). Entrou o conserto do "Livros recentes" (fechava o programa depois do F1, `d777370c`): **o Samuel começou o teste e disse "vou terminar depois"**.
+> - Prontos e conferidos pela gerente, **não juntados** (esperam o fim desse teste): ramo `graves-2026-11-10` (D-649 miniatura = PDF; D-648 cartões da tela cheia) e ramo `quadrados-c-2026-11-10` (D-668, quadrados brancos). Juntam sem conflito.
+> - Livro de decisões (no obra) até a D-668. Regras novas: D-667 / CLAUDE.md §11.10 ("se mudou a ferramenta, muda em todos os lugares") e §11.11 (agente não abre agente).
+> - Esperam o Samuel na Central: `perg-desfazer-fundo` (lugar do botão da D-646), `perg-quadrados-provas` (3 provas antigas da D-659), `perg-revisao-codigo` (4 perguntas da revisão). Esperam a gerente: as mesmas 38 respostas de 08 a 10/11.
+> - Depois: girar numa regra só (D-665, D-666 e o girar da grade), depois das respostas da revisão.
+>
+> **Antes (10/11, tarde), já superado:**
+> - A versão de teste é o ramo `obra-2026-10-26` (worktree `.claude/worktrees/obra-juncao`, ponta `396c534c` + Livro do checkpoint). Dentro dela, além do que já havia: gravura no Preto e branco à mão (D-659) e o "Pular" que guarda a gravura (D-661), testados pelo Samuel (funcionam); girar com a capa aberta e no Dividir (D-638, D-640, D-645, D-662, D-663), suíte inteira ok, **falta o teste dele**.
+> - O Livro de decisões (`docs/plano/DECISOES.md`, no obra) vai até a D-664.
+> - Fila de consertos: nada começado; a ordem (graves: fechar em Livros recentes, folha espremida, Automático e Tirar o fundo; depois quadrados brancos, D-660, caixinhas) **espera o "sim" dele**.
+> - Na Central esperam a gerente **38 respostas dele de 08 a 10/11** (`relatorios/central-respostas-esperando-2026-11-10.md`) e esperam ele 2 perguntas novas (quadrados brancos: qual conserto; girar no Dividir).
+> - Regras de 09-10/11: nenhum agente abre o programa na tela dele (tudo offscreen); prints de pergunta no modelo do girar (CLAUDE.md §10); todo print dele guardado na hora com relatório nos três formatos; no máximo dois agentes.
+> - Perguntas e respostas: na Central https://claude.ai/artifact/XNFrsdVR7q4K8cBcxNftZy (versão 41).
+>
+> **Antes (07/11), já superado:**
+> Onde o projeto estava em 07/11/2026 (detalhe na [PARTE -32](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):
+> - A versão de teste é o ramo `obra-2026-10-26` (worktree `.claude/worktrees/obra-juncao`), com a obra de 26/10, as 6 entregas de 04-05/11 e o cantinho do giro (D-639). O `fase-1` só guarda o plano.
+> - O Livro de decisões (`docs/plano/DECISOES.md`, no obra) vai até a D-658.
+> - Fila de consertos: item 1 (cantinho) juntado; item 2 (girar com a capa aberta) feito e testado com a janela aberta no ramo `girar-capa-2026-11-07`, esperando a resposta do teste antigo do "daqui" para juntar; itens 3 em diante não começaram (graves: fechar em Livros recentes, folha espremida, Automático e Tirar o fundo).
+> - Regra de 07/11: quando o Samuel não pode testar, um agente testa com a janela aberta na tela, como o Kaique; no máximo dois agentes (um de teste, um de conserto).
+> - Perguntas e respostas: na Central https://claude.ai/artifact/XNFrsdVR7q4K8cBcxNftZy (aba Respostas com três jeitos).
+
 > **Atualização de 02/10/2026:** a seção 3 abaixo ("Onde o projeto está de verdade") é de 23/09 e
 > está desatualizada. O estado de hoje está no **Registro de mudanças** do `PLANO-DEFINITIVO.md`
 > e no resumo da **PARTE -9** do handoff (`historico/Editor de Impressao - resumo para o Claude.md`).
