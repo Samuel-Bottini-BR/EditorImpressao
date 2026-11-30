@@ -1,0 +1,13 @@
+{
+  "decisao": "Uma a uma ou em pares; no par, o clique mostra as duas lado a lado, como vai ser impresso.",
+  "imgsDecisao": [
+    {
+      "legenda": "Todas as páginas (rodada 3)",
+      "src": "img/8-novo-todas-as-paginas.png"
+    }
+  ],
+  "ordem": 6,
+  "parte": "Todas as páginas",
+  "quando": "05/10",
+  "status": "decidida"
+}

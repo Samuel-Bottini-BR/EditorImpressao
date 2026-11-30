@@ -1,0 +1,59 @@
+{
+  "decisao": "Nenhuma das três. Antes, escolher NOMES que o Kaique entenda: \"o nosso\" não diz nada para ele, e \"limpar pontinhos\" também não. Vai para a rodada 10 com opções de nomes.",
+  "explicacao": "Você pediu que os três jeitos do “Só as letras” (Guardar a tinta forte, de fábrica · Tudo em preto e branco · Só o texto achado) fiquem bem visíveis. O mesmo desenho vale para o limpar pontinhos (desligado · o nosso · do ScanTailor: pouco, de fábrica · normal · muito). As frases são as do programa de hoje. As telas usam o painel Filtro no jeito A; a primeira imagem de cada opção é o “Só as letras”, a segunda o limpar pontinhos.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Só as letras: os três jeitos com a frase",
+          "src": "img/15-rodada9-escolhas-a-bolinhas.png"
+        },
+        {
+          "legenda": "Limpar pontinhos: os cinco jeitos",
+          "src": "img/15-rodada9-escolhas-a-bolinhas-pontinhos.png"
+        }
+      ],
+      "nome": "Bolinhas, uma embaixo da outra",
+      "tela": "telas/15-rodada9-escolhas-a-bolinhas.html",
+      "texto": "Recomendada: cada jeito numa linha com a bolinha e, no “Só as letras”, a frase do que ele faz embaixo do nome; “de fábrica” em verde. Bom: os três (e os cinco) sempre à vista, com a explicação de todos, sem esperar nada. Ruim: ocupa mais altura. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Só as letras em botões",
+          "src": "img/15-rodada9-escolhas-b-botoes.png"
+        },
+        {
+          "legenda": "Limpar pontinhos em botões",
+          "src": "img/15-rodada9-escolhas-b-botoes-pontinhos.png"
+        }
+      ],
+      "nome": "Botões lado a lado",
+      "tela": "telas/15-rodada9-escolhas-b-botoes.html",
+      "texto": "Os jeitos em botões lado a lado, o escolhido em azul, e só a frase do escolhido embaixo (é como o programa de hoje). Bom: mais curto. Ruim: a frase dos outros só aparece depois de clicar; com o painel estreito, o nome quebra em duas ou três linhas. Custo: barato (já existe)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Só as letras: um cartãozinho por jeito",
+          "src": "img/15-rodada9-escolhas-c-cartoes.png"
+        },
+        {
+          "legenda": "Limpar pontinhos: cinco pedaços aumentados, lado a lado",
+          "src": "img/15-rodada9-escolhas-c-cartoes-pontinhos.png"
+        }
+      ],
+      "nome": "Cartõezinhos com a página",
+      "tela": "telas/15-rodada9-escolhas-c-cartoes.html",
+      "texto": "Cada jeito num cartãozinho com um pedaço desta página como vai sair; nos pontinhos, um pedaço aumentado (o “ver lado a lado” que você pediu para o limpar pontinhos). Aqui os pedaços são desenhos só para mostrar a ideia. Bom: você vê antes de escolher. Ruim: o programa tem de fazer a página em cada jeito; o “Só as letras” e o limpar do ScanTailor demoram (o do ScanTailor, 1 a 2 s a mais por página grande), então os cartõezinhos aparecem devagar. Custo: caro."
+    }
+  ],
+  "ordem": 404,
+  "parte": "Filtro da página",
+  "pergunta": "Como aparecem os três jeitos do “Só as letras” e os do “Limpar pontinhos”?",
+  "quando": "06/10 (rodada 9)",
+  "status": "decidida"
+}

@@ -1,0 +1,13 @@
+{
+  "decisao": "Cartões do tamanho e das cores da tela 1, com páginas, data e andamento; página vazia da tela 6 quando não há livros; sem barra de menus no alto.",
+  "imgsDecisao": [
+    {
+      "legenda": "Sem livros: a página vazia",
+      "src": "img/12-rodada6-vazia.png"
+    }
+  ],
+  "ordem": 12,
+  "parte": "Tela inicial",
+  "quando": "05/10 (rodadas 4 a 6)",
+  "status": "decidida"
+}

@@ -1,0 +1,13 @@
+{
+  "decisao": "Embaixo de fábrica; podem ir para a esquerda ou a direita; e ver em pares.",
+  "imgsDecisao": [
+    {
+      "legenda": "Miniaturas (rodada 3)",
+      "src": "img/8-novo-miniaturas.png"
+    }
+  ],
+  "ordem": 5,
+  "parte": "Miniaturas",
+  "quando": "05/10",
+  "status": "decidida"
+}

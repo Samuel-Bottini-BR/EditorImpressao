@@ -1,0 +1,64 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje (print de verdade): Endireitar",
+      "src": "img/18-rodada12-real-endireitar-nomes.png"
+    },
+    {
+      "legenda": "Hoje (print de verdade): Cortar",
+      "src": "img/18-rodada12-real-cortar-nomes.png"
+    }
+  ],
+  "explicacao": "Na ferramenta Endireitar, \"não endireitar esta\" deixa a página sem nenhum giro, como veio do scanner; \"voltar ao automático\" desfaz o que foi acertado à mão e volta ao ângulo que o programa achou sozinho. O Cortar tem o mesmo \"voltar ao automático\" (volta ao corte que o programa achou). Como agora vai existir também o painel \"Automático\" (com as receitas), a palavra \"automático\" pode confundir. Prints de verdade ao lado. Nas opções B e C (esquemas), o que cada botão faz não muda, só o nome; o \"voltar ao automático\" do Cortar muda junto.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Como está hoje (print de verdade)",
+          "src": "img/18-rodada12-real-endireitar-nomes.png"
+        }
+      ],
+      "nome": "A — Ficam como estão",
+      "texto": "\"não endireitar esta\" e \"voltar ao automático\". Bom: o Kaique já conhece. Ruim: \"automático\" também é o nome do painel das receitas. Custo: nenhum."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: os nomes novos",
+          "src": "img/18-rodada12-nomes-b-como-veio.png"
+        }
+      ],
+      "nome": "B — \"deixar como veio\" e \"usar o ângulo do programa\"",
+      "texto": "No Endireitar: \"deixar como veio\" e \"usar o ângulo do programa\"; no Cortar: \"usar o corte do programa\". Bom: diz de onde vem cada coisa. Ruim: nomes mais compridos. Custo: barato (só texto)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Esquema: os nomes novos",
+          "src": "img/18-rodada12-nomes-c-desfazer.png"
+        }
+      ],
+      "nome": "C — \"não girar esta página\" e \"desfazer o meu ajuste\"",
+      "texto": "No Endireitar: \"não girar esta página\" e \"desfazer o meu ajuste\"; no Cortar: \"desfazer o meu ajuste\". Bom: diz o que acontece com o que o Kaique fez. Ruim: \"desfazer\" pode ser confundido com o desfazer (Ctrl+Z) da barra de baixo. Custo: barato (só texto)."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 710,
+  "parte": "Endireitar",
+  "pergunta": "Os nomes \"não endireitar esta\" e \"voltar ao automático\" estão bons?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

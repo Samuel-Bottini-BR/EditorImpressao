@@ -1,0 +1,13 @@
+{
+  "decisao": "Painel \"Automático\" que abre e fecha, com receitas; ordem das etapas livre (arrastar); pergunta se pula páginas mexidas à mão. Botão que abre a janela grande, e \"escolher páginas\" na grade.",
+  "imgsDecisao": [
+    {
+      "legenda": "Automático (rodada 3)",
+      "src": "img/8-novo-automatico.png"
+    }
+  ],
+  "ordem": 2,
+  "parte": "Automático",
+  "quando": "25/09 a 05/10",
+  "status": "decidida"
+}

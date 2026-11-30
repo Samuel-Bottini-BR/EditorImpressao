@@ -1,0 +1,34 @@
+{
+  "grupo": "Rodada 6: tela inicial",
+  "imagens": [
+    {
+      "legenda": "Proposta 1 livro aberto",
+      "src": "img/12-rodada6-proposta-1-livro-aberto.png"
+    },
+    {
+      "legenda": "Proposta 1 livros",
+      "src": "img/12-rodada6-proposta-1-livros.png"
+    },
+    {
+      "legenda": "Proposta 2 livro aberto",
+      "src": "img/12-rodada6-proposta-2-livro-aberto.png"
+    },
+    {
+      "legenda": "Proposta 2 livros",
+      "src": "img/12-rodada6-proposta-2-livros.png"
+    },
+    {
+      "legenda": "Proposta 3 livro aberto",
+      "src": "img/12-rodada6-proposta-3-livro-aberto.png"
+    },
+    {
+      "legenda": "Proposta 3 livros",
+      "src": "img/12-rodada6-proposta-3-livros.png"
+    },
+    {
+      "legenda": "Vazia",
+      "src": "img/12-rodada6-vazia.png"
+    }
+  ],
+  "ordem": 12
+}

@@ -1,0 +1,75 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje, janela grande: com os nomes",
+      "src": "img/18-rodada12-real-girar-maximizada.png"
+    },
+    {
+      "legenda": "Hoje, 1280 x 657: só os desenhos",
+      "src": "img/18-rodada12-real-girar-1280.png"
+    }
+  ],
+  "explicacao": "Os três botões (¼ à esquerda, ¼ à direita, meia volta) e a lista \"aplicar em\" hoje ficam na ponta direita da linha dos menus. Na janela grande aparecem com o nome; na pequena, só os desenhos (prints de verdade ao lado). Esse lugar é provisório: você disse em 05/10 \"Os botões tem que existir, mas o que vai decidir como vai ser para clicar e como vai ficar é o agente de layout comigo\". Em qualquer opção, girar continua também no menu Página e nas teclas Ctrl+← e Ctrl+→. As imagens B, C e D são esquemas.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Hoje (print de verdade): no alto, à direita",
+          "src": "img/18-rodada12-real-cortar-1280x657.png"
+        }
+      ],
+      "nome": "A — Na ponta da linha dos menus, como hoje",
+      "texto": "Bom: já funciona e está sempre à vista, em qualquer ferramenta. Ruim: na janela pequena só cabem os desenhos (sem nome) e tiram espaço da frase da ferramenta. Custo: nenhum."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: no painel Propriedades",
+          "src": "img/18-rodada12-girar-b-propriedades.png"
+        }
+      ],
+      "nome": "B — No painel Propriedades",
+      "texto": "Um bloco \"Girar a folha\" no alto do painel Propriedades. Bom: a linha dos menus fica só com o nome e a frase. Ruim: só aparece com o painel aberto; como o girar vale em qualquer ferramenta, o bloco teria de estar nas Propriedades de todas. Custo: médio (depende da etapa 4)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Esquema: na barra de baixo",
+          "src": "img/18-rodada12-girar-c-embaixo.png"
+        }
+      ],
+      "nome": "C — Na barra de baixo",
+      "texto": "Na barra de baixo, à direita, perto de \"página 1 de 12\" e do desfazer. Bom: sempre à vista e longe da frase da ferramenta. Ruim: a barra de baixo fica cheia e os botões ficam pequenos. Custo: barato."
+    },
+    {
+      "id": "d",
+      "imgs": [
+        {
+          "legenda": "Esquema: no canto de cima da área da página",
+          "src": "img/18-rodada12-girar-d-na-pagina.png"
+        }
+      ],
+      "nome": "D — Em cima da página, no canto",
+      "texto": "Pequenos, no canto de cima da área da página, como o botão \"Ver lado a lado\" do livro aberto. Bom: perto da página que gira. Ruim: com zoom grande ficam por cima da página. Custo: barato a médio."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 703,
+  "parte": "Girar a folha",
+  "pergunta": "Onde ficam os botões de girar a folha e o \"aplicar em\" do girar?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

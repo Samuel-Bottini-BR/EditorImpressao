@@ -1,0 +1,13 @@
+{
+  "decisao": "A opção 2 da área de trabalho é a base.",
+  "imgsDecisao": [
+    {
+      "legenda": "Área de trabalho, opção 2",
+      "src": "img/1-area-de-trabalho-opcao-2.png"
+    }
+  ],
+  "ordem": 4,
+  "parte": "Área de trabalho",
+  "quando": "05/10",
+  "status": "decidida"
+}

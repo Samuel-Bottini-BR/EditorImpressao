@@ -1,0 +1,46 @@
+{
+  "grupo": "Rodada 4: tela inicial",
+  "imagens": [
+    {
+      "legenda": "Desenho 08 08 tela inicial",
+      "src": "img/10-rodada4-desenho-08-08-tela-inicial.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 1 painel",
+      "src": "img/10-rodada4-tela-inicial-opcao-1-painel.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 1 vazia",
+      "src": "img/10-rodada4-tela-inicial-opcao-1-vazia.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 1",
+      "src": "img/10-rodada4-tela-inicial-opcao-1.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 2 painel",
+      "src": "img/10-rodada4-tela-inicial-opcao-2-painel.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 2 vazia",
+      "src": "img/10-rodada4-tela-inicial-opcao-2-vazia.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 2",
+      "src": "img/10-rodada4-tela-inicial-opcao-2.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 3 painel",
+      "src": "img/10-rodada4-tela-inicial-opcao-3-painel.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 3 vazia",
+      "src": "img/10-rodada4-tela-inicial-opcao-3-vazia.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 3",
+      "src": "img/10-rodada4-tela-inicial-opcao-3.png"
+    }
+  ],
+  "ordem": 10
+}

@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Rodada 12 refeita · 702 C · Só o nome da ferramenta</title>
+<style>
+/* Rodada 12 refeita (12b, 12/10) - cópia nova da tela-base da Rodada 11 (17-rodada11-base.html), sem mudar nada do que foi decidido.
+   Serve para refazer as 10 perguntas da rodada 12 em cima da tela decidida (e não da foto do programa no meio da obra).
+   O que entrou está no fim do estilo ("Rodada 12 refeita") e no bloco "Rodada 12 refeita" do script.
+   Rodada 11 (07/10) - cópia nova da tela-base da Rodada 10, com o que o Samuel escolheu nela: nomes do conjunto 2 com
+   "Guardar a tinta forte" (R10 501 B), escolhas em menu com amostra (R10 502 B), "Para revisar" com abas (R10 504 A), botão da
+   tela cheia = ícone no título do painel Filtro (R10 503). O limpar vem em "Sem limpeza" de fábrica (falta o Samuel confirmar).
+   Novidades: a tela cheia dos filtros mesclando B e C (CFG.cheia 'd', 'e', 'f') e a aba de fábrica do "Para revisar" (CFG.revFab).
+   Rodada 10 (06/10) - cópia da tela-base da Rodada 9 com o que foi escolhido nela: painel empurra a página (R9 401 A),
+   Propriedades conforme a ferramenta (R9 402 C), Filtro = fila + partes que abrem e fecham (R9 403 B) com o botão
+   "ver os filtros em tela cheia", Histórico = botões embaixo + painel (R9 405 C), Para revisar com as duas listas e
+   um jeito de trocar (R9 406). Novidades desta rodada: os nomes do limpar pontinhos e dos jeitos do "Só as letras"
+   (CFG.nomes), jeitos de mostrar essas escolhas (CFG.escolha), filtros em tela cheia (CFG.cheia) e a troca do
+   "Para revisar" (CFG.troca).
+   Da Rodada 9: área de trabalho em 1280 x 657 (notebook do Kaique a 150%), tema cinza (o de fábrica).
+   Tela-base = o que já foi decidido: miniaturas com cabeçalho "PÁGINAS" (R8 301 A), trilha agrupada como no
+   Photoshop com a letra do atalho ao passar o mouse (R8 302 C), barra de opções na linha dos menus (R8 303 B),
+   ícones na borda direita com seta, painéis fechados (R7 203 D).
+   HTML simples: tudo aqui dentro, nada de fora. As páginas são de mentira. */
+*{box-sizing:border-box}
+:root{--azul:#2F6FE0;--azul-h:#3B7BEA;
+  /* página de mentira, amarelada (para o filtro aparecer) */
+  --pag:#CFC5AE;--pag-l:#867C69;--pag-t:#6B6252;--pag-h:#9A907C;--pag-g1:#8E6B4A;--pag-g2:#B08F69;--pag-gb:#6A4F37;--pag-s:#76736E;--pag-i:#7E3A2C;
+  /* tema cinza (o mesmo das Rodadas 7 e 8) */
+  --fora:#202020;--app:#3A3A3A;--bar:#333333;--bar2:#404040;--panel:#454545;--head:#4E4E4E;--canvas:#2B2B2B;--line:#2E2E2E;--sep:#5C5C5C;
+  --text:#EDEDED;--strong:#FFFFFF;--muted:#C4C4C4;--faint:#ABABAB;--btn:#555555;--btnh:#606060;--row:#4E4E4E;--rowb:#5E5E5E;--icon:#D0D0D0;
+  --link:#9CC2FF;--warn:#FFB672;--warnbg:#4A3E30;--warnb:#8E6A44;--ok:#8FE0A8;--sel:#475670;--rol:#6A6A6A;--rolf:#333333;--sombra:rgba(0,0,0,.45);--verm:#E8766B}
+html,body{margin:0;background:var(--fora);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;font-size:13px}
+#app{width:1280px;height:657px;margin:0 auto;background:var(--app);display:flex;flex-direction:column;overflow:hidden;position:relative;user-select:none}
+button{font:inherit}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--rolf)}
+::-webkit-scrollbar-thumb{background:var(--rol);border-radius:6px;border:3px solid var(--rolf)}
+.b{border:1px solid var(--sep);background:var(--btn);color:var(--text);border-radius:6px;padding:5px 12px;cursor:pointer;white-space:nowrap;line-height:1.25}
+.b:hover{background:var(--btnh)}
+.b.az{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600}
+.b.lj{background:var(--warn);border-color:var(--warn);color:#2A1808;font-weight:600}
+.b.vm{background:transparent;border-color:#9A4F48;color:var(--verm)}
+.b.pq{padding:3px 9px;font-size:12px}
+.b.off{opacity:.45;cursor:default}
+.b.largo{display:block;width:100%;text-align:center;padding:7px 12px}
+/* linha dos menus, com a barra de opções da ferramenta (R8 303 B) */
+.mb{height:36px;flex:none;display:flex;align-items:center;background:var(--bar);border-bottom:1px solid var(--line);padding:0 6px;position:relative;white-space:nowrap}
+.mb .m{padding:0 9px;line-height:30px;cursor:default}
+.mb .m:hover{background:var(--btnh)}
+.mb .vs{width:1px;height:20px;background:var(--sep);margin:0 12px 0 8px;flex:none}
+.opc{display:flex;align-items:center;gap:9px;white-space:nowrap;flex:1;min-width:0}
+.opc b{color:var(--strong);font-weight:600}
+.opc .dica{color:var(--muted);font-size:12.5px}
+.opc .dica2{color:var(--faint);font-size:12px}
+.opc .fim{margin-left:auto;display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--sep);border-radius:6px;overflow:hidden}
+.seg span{padding:3px 11px;cursor:pointer;color:var(--text)}
+.seg span.on{background:var(--azul);color:#fff}
+.sl{display:inline-block;width:120px;height:4px;border-radius:2px;background:var(--sep);position:relative;cursor:pointer}
+.sl i{position:absolute;left:0;top:0;bottom:0;background:var(--azul);border-radius:2px}
+.sl em{position:absolute;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:7px;background:#F2F2F2;border:1px solid #888}
+.num{min-width:34px;padding:1px 6px;border:1px solid var(--sep);border-radius:4px;background:var(--app);text-align:center;font-size:12px}
+/* corpo */
+.corpo{flex:1;display:flex;min-height:0;position:relative}
+.trilha{width:44px;flex:none;background:var(--bar);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:7px 0;gap:2px;position:relative}
+.t{width:34px;height:30px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--icon);cursor:pointer;position:relative;flex:none}
+.t:hover{background:var(--btnh)}
+.t.on{background:var(--azul);color:#fff}
+.t .bd{position:absolute;right:-3px;top:-4px;min-width:15px;height:15px;line-height:15px;font-size:10px;padding:0 3px}
+.t .tri{position:absolute;right:2px;bottom:2px;width:0;height:0;border-left:6px solid transparent;border-bottom:6px solid currentColor;opacity:.9}
+.trilha hr,.ib hr{width:24px;border:0;border-top:1px solid var(--sep);margin:5px 0}
+.tip{position:absolute;z-index:40;background:#1E1E1E;color:#F2F2F2;border:1px solid #555;border-radius:6px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none;font-size:12.5px;line-height:1.45}
+.tip b{color:#fff}
+.tip .k{display:inline-block;border:1px solid #888;border-radius:3px;padding:0 5px;margin-left:6px;font-size:11px;color:#fff;background:#333;font-weight:600}
+.tip small{display:block;color:#BBB}
+.tip .mesmo{margin-top:4px;padding-top:4px;border-top:1px solid #444;color:#DDD}
+.voa{position:absolute;z-index:41;background:var(--panel);border:1px solid var(--sep);border-radius:8px;box-shadow:0 10px 26px var(--sombra);padding:5px;min-width:250px}
+.voa .vi{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:5px;cursor:pointer;color:var(--text)}
+.voa .vi:hover{background:var(--btnh)}
+.voa .vi.on{background:var(--sel);color:var(--strong)}
+.voa .vi .k{margin-left:auto;color:var(--strong);font-size:11.5px;border:1px solid var(--sep);border-radius:3px;padding:0 5px;font-weight:600}
+.voa .vi.fut{color:var(--faint);cursor:default}
+.voa .vi.fut:hover{background:transparent}
+.voa .vi.fut .k{border:0;color:var(--faint);font-weight:400}
+.voa .vi .mk{width:10px;display:inline-block;color:var(--link)}
+.voa .vt{padding:4px 10px 5px;color:var(--faint);font-size:11px;border-bottom:1px solid var(--line);margin-bottom:3px}
+.centro{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.canvas{flex:1;background:var(--canvas);display:flex;align-items:center;justify-content:center;min-height:0;position:relative;overflow:hidden}
+.canvas .fp{box-shadow:0 2px 10px var(--sombra)}
+.faixa{height:40px;flex:none;background:var(--warnbg);border-top:1px solid var(--warnb);display:flex;align-items:center;gap:8px;padding:0 10px 0 14px}
+.faixa .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:9px;min-width:0}
+.faixa .txt span{overflow:hidden;text-overflow:ellipsis}
+.faixa .txt svg{color:var(--warn);flex:none}
+.estado{height:28px;flex:none;background:var(--bar);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 10px;white-space:nowrap;font-size:12.5px;position:relative}
+.estado .nv{display:flex;align-items:center;gap:6px}
+.estado .nv span.s{cursor:pointer;color:var(--muted);padding:0 3px}
+.estado .livro{color:var(--faint);overflow:hidden;text-overflow:ellipsis;min-width:0}
+.estado .dir{margin-left:auto;display:flex;gap:14px;color:var(--muted);align-items:center}
+/* desfazer e refazer na barra de baixo (Histórico B e C) */
+.ud{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--sep);border-radius:5px;padding:0 2px;position:relative}
+.ub{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:24px;padding:0 4px;border-radius:4px;color:var(--text);cursor:pointer;gap:4px}
+.ub:hover{background:var(--btnh)}
+.ub.off{color:#777;cursor:default}
+.ub.off:hover{background:transparent}
+.ub.on{background:var(--sel)}
+.hpop{position:absolute;left:0;bottom:30px;z-index:45;width:330px;background:var(--panel);border:1px solid var(--sep);border-radius:8px;box-shadow:0 10px 28px var(--sombra);padding:6px;white-space:normal}
+.hpop .ht{padding:3px 8px 6px;color:var(--faint);font-size:11.5px;border-bottom:1px solid var(--line);margin-bottom:4px}
+/* miniaturas: tira embaixo, cabeçalho PÁGINAS (R8 301 A) */
+.mwrap{flex:none;display:flex;flex-direction:column;position:relative;background:var(--bar2);border-top:1px solid var(--line)}
+.tira{height:90px;flex:none;display:flex;align-items:center;gap:6px;padding:0 6px}
+.tira .itens{flex:1;display:flex;gap:6px;overflow:hidden;align-items:flex-start;padding-top:2px;min-width:0}
+.pt{width:22px;height:70px;flex:none;border-radius:5px;border:1px solid var(--sep);background:var(--btn);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pt:hover{border-color:var(--azul)}
+.mn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border:2px solid transparent;border-radius:5px;cursor:pointer;flex:none}
+.mn:hover{background:var(--btnh)}
+.mn.sel{border-color:var(--azul);background:var(--sel)}
+.mn .pgs{display:flex}
+.mn.rev .pgs{outline:2px solid var(--warn);outline-offset:1px}
+.mn small{font-size:10.5px;color:var(--faint);line-height:1.2}
+.mn.sel small{color:var(--strong);font-weight:600}
+.mn.rev small{color:var(--warn)}
+.col{flex:none;background:var(--bar2);display:flex;flex-direction:column;border-right:1px solid var(--line);position:relative;min-height:0}
+.col.dir{border-right:0;border-left:1px solid var(--line)}
+.col .lst{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 10px;min-height:0}
+.cab{height:24px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 2px;border-bottom:1px solid var(--line);color:var(--faint);font-size:10.5px;letter-spacing:.06em;position:relative}
+.col .cab{height:28px;gap:2px}
+.cab .nmc{padding:0 2px;white-space:nowrap}
+.alca{display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;border-radius:4px;flex:none}
+.cab .alca{width:24px;height:18px;background:var(--btn)}
+.colf .alca{width:22px;height:24px;background:var(--btn)}
+.alca:hover{background:var(--btnh);color:var(--strong)}
+.bt{width:22px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:4px;cursor:pointer;flex:none;position:relative}
+.bt:hover{background:var(--btnh);color:var(--strong)}
+.bt.on{background:var(--sel);color:var(--strong)}
+.cab.fechado{border-bottom:0}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--faint);font-size:10.5px;letter-spacing:.08em;margin-top:6px}
+.colf{width:28px;flex:none;background:var(--bar2);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px;position:relative}
+.colf.dir{border-right:0;border-left:1px solid var(--line)}
+.m3{position:absolute;z-index:45;background:var(--panel);border:1px solid var(--sep);border-radius:8px;box-shadow:0 10px 28px var(--sombra);padding:5px;width:236px;color:var(--text);font-size:13px;letter-spacing:0;text-align:left}
+.m3 .mt{padding:5px 10px 3px;color:var(--faint);font-size:11.5px}
+.m3 .mi{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.m3 .mi:hover{background:var(--btnh)}
+.m3 hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.cx{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--faint);flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.cx.on{background:var(--azul);border-color:var(--azul)}
+.bol{width:15px;height:15px;border-radius:8px;border:1.5px solid var(--faint);flex:none;position:relative;display:inline-block}
+.bol.on{border-color:var(--azul)}
+.bol.on:after{content:"";position:absolute;left:3px;top:3px;width:6px;height:6px;border-radius:3px;background:var(--azul)}
+.zonas{position:absolute;inset:0;z-index:30;pointer-events:none}
+.zona{position:absolute;border:2px dashed #7FA9F5;border-radius:6px;background:rgba(47,111,224,.08);display:flex;align-items:center;justify-content:center;color:#CFE0FF;font-size:12px;text-align:center;line-height:1.3}
+.zona.on{border-style:solid;border-color:#5B93F5;background:rgba(47,111,224,.32);color:#fff;font-weight:600}
+.fant{position:absolute;z-index:31;width:220px;height:64px;border:1px solid #6E9BEF;border-radius:6px;background:rgba(64,64,64,.82);box-shadow:0 10px 26px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;pointer-events:none}
+.fant .mini{width:26px;height:36px;background:var(--pag);border-radius:2px;flex:none}
+.arrastando .mwrap,.arrastando .col{opacity:.45}
+.aviso-drag{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:32;background:#1E1E1E;border:1px solid #6E9BEF;color:#fff;padding:7px 14px;border-radius:7px;font-size:12.5px;pointer-events:none;white-space:nowrap}
+/* coluna de ícones da direita e painéis */
+.pd{width:300px;flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.pd.sobre{position:absolute;right:44px;top:0;bottom:0;z-index:25;box-shadow:-10px 0 28px rgba(0,0,0,.5);border-left:1px solid var(--sep)}
+.pdx{flex:1;display:flex;flex-direction:column;min-height:0}
+.pdx+.pdx{border-top:3px solid var(--line)}
+.ph{height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;font-weight:600;color:var(--strong);border-bottom:1px solid var(--line);white-space:nowrap}
+.pdx.meio .ph{height:34px}
+.ph .bd{margin-left:2px}
+.ph small{font-weight:400;color:var(--faint);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.ph .x{margin-left:auto;cursor:pointer;color:var(--muted);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;flex:none}
+.ph .x:hover{background:var(--btnh)}
+.pc{flex:1;overflow-y:auto;padding:12px 12px 14px;min-height:0}
+.pp{flex:none;border-top:1px solid var(--line);padding:9px 12px 10px;background:var(--panel)}
+.ib{width:44px;flex:none;background:var(--bar);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px;position:relative}
+.ib .sb{width:34px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:5px;cursor:pointer;flex:none}
+.ib .sb:hover{background:var(--btnh);color:var(--strong)}
+.ibf{width:20px;flex:none;background:var(--bar);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:8px;position:relative}
+.ibf .sb{width:16px;height:40px;background:var(--btn);border:1px solid var(--sep);display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:4px;cursor:pointer}
+.bd{display:inline-block;min-width:17px;height:17px;border-radius:9px;background:var(--warn);color:#2A1808;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;padding:0 4px}
+/* conteúdo dos painéis */
+.pi{margin:0 0 10px;color:var(--muted);line-height:1.45;font-size:12.5px}
+.pi.pq{font-size:11.5px;color:var(--faint);margin:4px 0 0}
+.rot{color:var(--muted);margin:2px 0 6px;font-size:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;letter-spacing:.01em}
+.rot span{color:var(--faint);font-size:11px;text-align:right;font-weight:400}
+.sec{margin-bottom:14px}
+.sec+.sec{border-top:1px solid #3C3C3C;padding-top:12px}
+.lin{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.lin .b{flex:1;text-align:center;padding:5px 6px}
+.sel2{flex:1;border:1px solid var(--sep);background:var(--app);border-radius:6px;padding:5px 9px;display:flex;align-items:center;justify-content:space-between;color:var(--text);cursor:pointer}
+.et{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid var(--rowb);background:var(--row);border-radius:7px;margin-bottom:5px}
+.et .al{color:var(--faint);cursor:grab;display:flex}
+.et .n{color:var(--faint);font-size:11.5px;width:9px}
+.et .tx b{display:block;color:var(--strong);font-weight:600;font-size:12.5px}
+.et .tx small{display:block;color:var(--muted);font-size:11.5px}
+.et.off .tx b{color:var(--muted);font-weight:400}
+.mc{display:flex;align-items:center;gap:9px;width:100%;text-align:left;margin-bottom:5px;padding:6px 10px}
+.mc.on{border-color:var(--azul);background:var(--sel);color:var(--strong)}
+.mc .cor{width:12px;height:12px;border-radius:3px;flex:none}
+.mc .nv2{margin-left:auto;font-size:10.5px;color:#2A1808;background:#C9B6F5;border-radius:3px;padding:0 5px;font-weight:600}
+.cklin{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 0;line-height:1.3}
+.cklin small{color:var(--faint);font-size:11.5px}
+.avisop{font-size:12px;color:var(--warn);line-height:1.4;margin-bottom:7px;display:flex;gap:6px}
+.avisop svg{flex:none;margin-top:1px}
+/* Para revisar */
+.rc{display:flex;gap:10px;padding:7px 8px;border:1px solid var(--rowb);background:var(--row);border-radius:8px;margin-bottom:6px;cursor:pointer;align-items:flex-start}
+.rc:hover{border-color:#777}
+.rc.on{border-color:var(--warn);background:var(--warnbg)}
+.rc .rm{outline:2px solid var(--warn);flex:none}
+.rc b{display:block;color:var(--strong)}
+.rc .lj{display:block;color:var(--warn);margin:1px 0 2px;font-weight:600;font-size:12.5px}
+.rc small{display:block;color:var(--muted);line-height:1.35;font-size:11.5px}
+.gr{border:1px solid var(--rowb);background:var(--row);border-radius:8px;margin-bottom:6px}
+.gr.on{border-color:var(--warnb)}
+.grh{display:flex;align-items:center;gap:6px;padding:7px 8px;cursor:pointer}
+.grh .chev{color:var(--muted);display:flex;width:18px;height:18px;align-items:center;justify-content:center;border-radius:4px}
+.grh .chev:hover{background:var(--btnh)}
+.grh b{color:var(--warn);font-weight:600;flex:1}
+.grh .cnt{color:var(--strong);font-weight:600}
+.grb{padding:0 8px 8px 32px}
+.grb small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--sep);background:var(--btn);border-radius:5px;padding:1px 8px;cursor:pointer;font-size:12px}
+.chip:hover{background:var(--btnh)}
+.chip.on{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600}
+.mot{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.mot span{border:1px solid var(--sep);border-radius:12px;padding:2px 9px;cursor:pointer;font-size:11.5px;color:var(--text);background:var(--row)}
+.mot span b{color:var(--warn);margin-left:3px}
+.mot span.on{background:var(--warn);border-color:var(--warn);color:#2A1808;font-weight:600}
+.mot span.on b{color:#2A1808}
+/* Histórico */
+.hi{padding:6px 8px;border-radius:5px;color:var(--text);font-size:12.5px;cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.hi:hover{background:var(--btnh)}
+.hi.on{background:var(--sel);color:var(--strong);box-shadow:inset 3px 0 0 var(--azul)}
+.hi.desf{color:#8C8C8C;font-style:italic}
+.hi small{color:var(--faint);margin-left:auto;font-size:11px;font-style:normal;white-space:nowrap}
+.hbt{display:flex;gap:6px;margin-bottom:10px}
+.hbt .b{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* Filtro da página */
+.fc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:6px}
+.fc.fila{grid-template-columns:repeat(4,1fr);gap:4px}
+.fc>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px 4px;border-radius:7px;border:2px solid transparent;cursor:pointer;font-size:12px;color:var(--muted);text-align:center;line-height:1.2}
+.fc>div:hover{background:var(--btnh)}
+.fc>div.on{border-color:var(--azul);color:var(--strong);font-weight:600;background:var(--sel)}
+.fc>div small{font-size:10.5px;color:var(--faint);font-weight:400}
+.fsel{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--rowb);background:var(--row);border-radius:7px;margin-bottom:6px}
+.fsel b{color:var(--strong)}
+.fsel small{margin-left:auto;color:var(--faint)}
+.med{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--faint)}
+.med .trilho{flex:1;height:18px;position:relative;cursor:pointer}
+.med .trilho:before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:var(--sep);border-radius:2px}
+.med .trilho i{position:absolute;top:5px;width:2px;height:9px;background:#777}
+.med .trilho em{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:7px;background:#F2F2F2;border:1px solid #888}
+.medv{text-align:center;color:var(--strong);font-size:12px;margin-top:2px}
+.op1{display:flex;gap:9px;padding:7px 8px;border:1px solid var(--rowb);border-radius:7px;margin-bottom:5px;cursor:pointer;align-items:flex-start;background:var(--row)}
+.op1:hover{border-color:#777}
+.op1.on{border-color:var(--azul);background:var(--sel)}
+.op1 .bol{margin-top:1px}
+.op1 b{display:block;color:var(--strong);font-weight:600;font-size:12.5px}
+.op1 small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+.op1 .fab,.fab{font-size:10.5px;color:var(--ok);font-weight:600;margin-left:5px}
+.op2{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:6px;cursor:pointer}
+.op2:hover{background:var(--btnh)}
+.op2.on{color:var(--strong)}
+.subr{font-size:11.5px;color:var(--faint);margin:4px 0 2px 8px}
+.bts{display:flex;gap:4px;margin-bottom:6px}
+.bts span{flex:1;border:2px solid var(--sep);border-radius:7px;padding:5px 4px;text-align:center;cursor:pointer;font-weight:600;font-size:12px;line-height:1.25;background:var(--btn);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bts span:hover{border-color:var(--azul)}
+.bts span.on{background:var(--azul);border-color:#2459B8;color:#fff}
+.bts span small{font-weight:400;font-size:10px;color:var(--ok)}
+.bts span.on small{color:#D8F5E2}
+.frase{font-size:11.5px;color:var(--muted);line-height:1.4;margin:2px 0 8px;padding-left:2px}
+.cts{display:flex;gap:5px;margin-bottom:6px}
+.cts>div{flex:1;border:2px solid var(--rowb);border-radius:7px;padding:4px;cursor:pointer;background:var(--row);display:flex;flex-direction:column;gap:4px;align-items:stretch;font-size:11px;line-height:1.2;text-align:center;color:var(--text);min-width:0}
+.cts>div:hover{border-color:#888}
+.cts>div.on{border-color:var(--azul);background:var(--sel);color:var(--strong);font-weight:600}
+.cts>div small{font-size:9.5px;color:var(--ok);font-weight:600}
+.am{position:relative;height:58px;background:#F3F2EE;border-radius:3px;overflow:hidden}
+.am i{position:absolute;display:block}
+.am .cap{left:5px;top:5px;width:13px;height:15px;background:#8E2F22}
+.am .l{height:3px;background:#222;left:22px}
+.am .grv{right:5px;top:27px;width:24px;height:25px;border:2px solid #6A4F37;background:repeating-linear-gradient(45deg,#8E6B4A 0 3px,#C4A57E 3px 6px)}
+.am .mch{left:30px;top:38px;width:20px;height:13px;border-radius:50%;background:radial-gradient(#BFA37C,#D9C9AE 70%,transparent 72%)}
+.am.tudo .cap{background:#151515}
+.am.tudo .mch{background:radial-gradient(#9A9A9A 30%,transparent 62%)}
+.am.forte .mch{display:none}
+.am.texto .cap,.am.texto .mch{display:none}
+.am.pont{height:50px}
+.am .d{width:3px;height:3px;background:#222;border-radius:2px}
+.am .d.g{width:4px;height:4px}
+.stl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:10.5px;color:var(--faint);margin-bottom:3px}
+.stl span{grid-column:3 / span 3;text-align:center;border-bottom:1px solid var(--sep);padding-bottom:2px}
+.sepv{border-top:1px solid var(--line);margin:8px 0}
+.parte{border:1px solid var(--rowb);border-radius:7px;margin-bottom:6px;background:#424242}
+.parte .pth{display:flex;align-items:center;gap:7px;padding:7px 9px;cursor:pointer}
+.parte .pth:hover{background:var(--btnh);border-radius:7px}
+.parte .pth b{color:var(--strong);font-weight:600;font-size:12.5px;white-space:nowrap}
+.parte .pth small{margin-left:auto;color:var(--faint);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.parte .pth small.lj{color:var(--warn)}
+.parte .pth .chev{color:var(--muted);display:flex;flex:none}
+.parte .ptb{padding:2px 10px 10px}
+.parte.on{border-color:#6A6A6A}
+.ln{color:var(--link);cursor:pointer;font-size:12px;display:inline-block;margin:2px 0 6px}
+/* página de mentira (1em = 1% da largura) */
+.fp{background:var(--pag);position:relative;overflow:hidden;padding:10em 11em 0;flex:none}
+.fp.vazia{background:transparent;padding:0}
+.fp .fl{height:1.5em;margin-bottom:2.3em;background:var(--pag-l);border-radius:.3em}
+.fp .ft{height:3.2em;margin:0 auto 3em;background:var(--pag-t);border-radius:.3em}
+.fp .fh{height:1.2em;margin:0 auto 5em;background:var(--pag-h);width:40%}
+.fp .fg{margin-bottom:3em;border:.7em solid var(--pag-gb);background:repeating-linear-gradient(45deg,var(--pag-g1) 0 1.3em,var(--pag-g2) 1.3em 2.6em)}
+.fp .fi{float:left;width:10em;height:10em;margin:0 2em .5em 0;background:var(--pag-i)}
+.fp .fm{height:16em;margin-bottom:3em;background:repeating-linear-gradient(180deg,var(--pag-t) 0 .5em,transparent .5em 3em)}
+.fp .torta{transform:rotate(-3.5deg);transform-origin:50% 0}
+.fp.f-pb{--pag:#F2F1EE;--pag-l:#2B2B2B;--pag-t:#1C1C1C;--pag-h:#3A3A3A;--pag-g1:#2E2E2E;--pag-g2:#F2F1EE;--pag-gb:#1E1E1E;--pag-i:#151515}
+.fp.f-pb.misto{--pag-g1:#8E6B4A;--pag-g2:#C4A57E;--pag-gb:#6A4F37;--pag-i:#8E2F22}
+.fp.f-me{--pag:#DDD6C4;--pag-l:#4F483C;--pag-t:#3E372C;--pag-h:#6F6656}
+.fp.f-mp{--pag:#F3EAD6;--pag-l:#3D372D;--pag-t:#2B251C;--pag-h:#5A5244;--pag-g1:#9A6A3E;--pag-g2:#D0A26E;--pag-gb:#5E3F22;--pag-i:#A22E1C}
+.fp.escura{--pag-l:#111;--pag:#9D9A92}
+.fp .mk{position:absolute;border:2px dashed #FF7A55;background:rgba(232,104,72,.30);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.fp .corte{position:absolute;border:2px solid #3FBF6A;box-shadow:0 0 0 999em rgba(0,0,0,.28)}
+.fp .corte i{position:absolute;width:8px;height:8px;background:#3FBF6A;margin:-5px 0 0 -5px;border-radius:1px}
+.quatro{display:flex;flex-direction:column;align-items:center;gap:10px}
+.quatro .qt{color:var(--muted);font-size:12.5px}
+.quatro .qs{display:flex;gap:14px;align-items:flex-start}
+.quatro .q{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border:2px solid transparent;border-radius:8px;cursor:pointer}
+.quatro .q:hover{background:#333}
+.quatro .q.on{border-color:var(--azul);background:#2E3646}
+.quatro .q span{font-size:12.5px;color:var(--muted)}
+.quatro .q.on span{color:var(--strong);font-weight:600}
+.quatro .q span small{color:var(--faint);font-weight:400;margin-left:5px}
+.toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#2A2A2A;color:#F2F2F0;padding:10px 16px;border-radius:8px;max-width:760px;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:50}
+.toast.on{opacity:1}
+.toast b{color:#9BBDF6}
+/* ===== Rodada 10 ===== */
+.fab{white-space:nowrap;display:inline-block}
+/* frase de ajuda embaixo do nome da função (pergunta 1) */
+.ajuda{font-size:11.5px;color:var(--muted);line-height:1.4;margin:0 0 8px;padding:6px 8px;background:#3E3E3E;border-radius:6px}
+.ajuda b{color:var(--strong);font-weight:600}
+/* amostra desenhada (mini-exemplo) */
+.amo{flex:none;border-radius:3px;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+/* lista dos nomes (pergunta 1): uma linha por escolha, com a amostra, o nome e a frase */
+.nl{display:flex;gap:9px;padding:7px 8px;border:1px solid var(--rowb);border-radius:7px;margin-bottom:5px;cursor:pointer;align-items:flex-start;background:var(--row);position:relative}
+.nl:hover{border-color:#777}
+.nl.on{border-color:var(--azul);background:var(--sel)}
+.nl b{display:block;color:var(--strong);font-weight:600;font-size:12.5px;padding-right:16px}
+.nl small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+.nl>div,.mpop .mit>div,.esc>div{flex:1;min-width:0}
+.nl .vk{position:absolute;right:7px;top:7px;color:#9CC2FF;display:none}
+.nl.on .vk{display:block}
+.forcas{display:flex;gap:4px;margin-top:5px;align-items:center;font-size:11.5px;color:var(--faint)}
+.forcas span{border:1px solid var(--sep);border-radius:5px;padding:1px 8px;cursor:pointer;color:var(--text);background:var(--btn)}
+.forcas span.on{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600}
+.forcas span.off{opacity:.5}
+.jcab{font-size:12px;color:var(--strong);font-weight:600;margin:4px 0 5px}
+.jcab small{font-weight:400;color:var(--faint)}
+/* régua menos <-> mais (pergunta 2 A) */
+.rg{margin:2px 2px 4px}
+.rg .ponta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-bottom:3px}
+.rg .trk{position:relative;height:22px;margin:0 22px}
+.rg .trk:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--sep);border-radius:2px}
+.rg .trk .ch2{position:absolute;top:9px;height:4px;background:var(--azul);border-radius:2px;left:0}
+.rg .mk2{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:8px;background:#5A5A5A;border:2px solid #8A8A8A;cursor:pointer}
+.rg .mk2.on{background:#F2F2F2;border-color:var(--azul);box-shadow:0 0 0 3px rgba(47,111,224,.45)}
+.rg .rots{position:relative;height:30px;margin:0 22px}
+.rg .rots span{position:absolute;transform:translateX(-50%);text-align:center;font-size:11px;color:var(--muted);line-height:1.2;cursor:pointer;white-space:nowrap}
+.rg .rots span.on{color:var(--strong);font-weight:600}
+.rg .rots span:first-child{transform:translateX(-14px);text-align:left}
+.rg .rots span:last-child{transform:translateX(calc(-100% + 14px));text-align:right}
+.rg .rots span small{display:block;color:var(--ok);font-size:9.5px;font-weight:600}
+.rg.cinza{opacity:.4}
+.esc{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;background:#3E3E3E;border-radius:7px;margin:2px 0 8px}
+.esc b{display:block;color:var(--strong);font-size:12.5px}
+.esc small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+/* menu com amostra (pergunta 2 B) */
+.mamo{display:flex;align-items:center;gap:9px;padding:6px 8px;border:1px solid var(--sep);border-radius:7px;background:var(--app);cursor:pointer;position:relative;margin-bottom:4px}
+.mamo:hover{border-color:#888}
+.mamo.on{border-color:var(--azul)}
+.mamo b{color:var(--strong);font-weight:600;font-size:12.5px;flex:1;line-height:1.3}
+.mamo b small{display:block;font-weight:400;color:var(--faint);font-size:11px}
+.mamo .sv{color:var(--muted);display:flex}
+.mpop{position:absolute;left:-2px;right:-2px;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid #6A6A6A;border-radius:8px;box-shadow:0 12px 30px var(--sombra);padding:4px;cursor:default}
+.mpop .mit{display:flex;gap:9px;padding:7px 8px;border-radius:6px;cursor:pointer;align-items:flex-start;position:relative}
+.mpop .mit:hover{background:var(--btnh)}
+.mpop .mit.on{background:var(--sel)}
+.mpop .mit b{display:block;color:var(--strong);font-size:12.5px;font-weight:600;flex:none}
+.mpop .mit small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.mpop .mit .vk{position:absolute;right:8px;top:8px;color:#9CC2FF}
+.frase2{font-size:11.5px;color:var(--muted);line-height:1.4;margin:0 0 8px 2px}
+/* perguntas com chave (pergunta 2 C) */
+.pq2{display:flex;align-items:flex-start;gap:9px;padding:6px 2px;cursor:pointer}
+.pq2 .tx{flex:1}
+.pq2 .tx b{display:block;color:var(--strong);font-weight:600;font-size:12.5px;line-height:1.3}
+.pq2 .tx small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+.pq2.sub{margin-left:18px;padding-left:10px;border-left:2px solid var(--sep)}
+.pq2.cinza{opacity:.4;cursor:default}
+.ch{width:34px;height:19px;border-radius:10px;background:#5E5E5E;border:1px solid #777;position:relative;flex:none;margin-top:1px}
+.ch:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:7px;background:#DADADA;transition:left .12s}
+.ch.on{background:var(--azul);border-color:var(--azul)}
+.ch.on:after{left:17px;background:#fff}
+.ch .sn{position:absolute;right:-30px;top:1px;font-size:11px;color:var(--faint);width:26px}
+.resp{font-size:11.5px;color:var(--ok);margin:0 0 6px 2px}
+/* botão que abre os filtros em tela cheia */
+.bcheia{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:2px 0 8px;padding:5px 10px}
+/* filtros em tela cheia (pergunta 3) */
+.tc{position:absolute;inset:0;z-index:60;background:#262626;display:flex;flex-direction:column}
+.tch{height:44px;flex:none;display:flex;align-items:center;gap:12px;padding:0 10px 0 16px;background:var(--bar);border-bottom:1px solid var(--line);white-space:nowrap}
+.tch .tt{font-weight:600;color:var(--strong);font-size:14px}
+.tch .tt small{font-weight:400;color:var(--faint);font-size:12.5px;margin-left:8px}
+.tch .nv{display:flex;align-items:center;gap:4px;margin-left:16px;color:var(--text)}
+.tch .nv span.s{cursor:pointer;padding:2px 8px;border-radius:4px;color:var(--muted);font-size:15px}
+.tch .nv span.s:hover{background:var(--btnh)}
+.tch .fim{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tcp{height:52px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--bar);border-top:1px solid var(--line);white-space:nowrap}
+.tcp .rot{margin:0}
+.tcp .fim{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tcc{flex:1;min-height:0;display:flex;position:relative}
+/* A: grade 2 x 2 */
+.g22{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px}
+.cel{border:2px solid #444;border-radius:9px;background:#303030;display:flex;gap:12px;padding:8px 10px;cursor:pointer;min-height:0;overflow:hidden}
+.cel:hover{border-color:#666}
+.cel.on{border-color:var(--azul);background:#2C3443}
+.cel .op{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;cursor:default}
+.cel .op .nmf{font-size:14px;font-weight:600;color:var(--strong);display:flex;align-items:center;gap:8px}
+.cel .op .nmf small{font-weight:400;color:var(--faint);font-size:11.5px}
+.cel .op .nmf .esse{margin-left:auto;font-size:11px;color:#fff;background:var(--azul);border-radius:4px;padding:1px 7px;font-weight:600}
+.cel .op .lc{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.cel .op .lc>span:first-child{width:118px;flex:none}
+.cel .op .sel2{padding:3px 8px;font-size:12px}
+.cel .op .b{align-self:flex-start}
+.cel .op .med{font-size:11px}
+.mini3{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+/* B: um grande + fila das outras */
+.fil{width:132px;flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 6px;background:#2E2E2E;border-right:1px solid var(--line);overflow:hidden}
+.fil>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;border:2px solid transparent;border-radius:7px;cursor:pointer;font-size:12px;color:var(--muted);text-align:center}
+.fil>div:hover{background:#3A3A3A}
+.fil>div.on{border-color:var(--azul);background:#2E3646;color:var(--strong);font-weight:600}
+.fil>div small{font-size:10.5px;color:var(--faint);font-weight:400}
+.gde{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;position:relative;flex-direction:column;gap:6px}
+.gde .rotg{font-size:13px;color:var(--strong);font-weight:600}
+.gde .rotg small{color:var(--faint);font-weight:400;margin-left:6px}
+.opd{width:330px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:12px}
+.opd .tit{font-weight:600;color:var(--strong);font-size:14px;margin-bottom:10px}
+.opd .tit small{font-weight:400;color:var(--faint);font-size:12px;margin-left:6px}
+/* C: antes e depois, arrastável */
+.ad{position:relative;flex:none;box-shadow:0 2px 10px var(--sombra)}
+.ad .cam{position:absolute;inset:0}
+.ad .lin2{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);cursor:ew-resize;z-index:3}
+.ad .pux{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:17px;background:#fff;color:#222;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.6);cursor:ew-resize}
+.ad .et2{position:absolute;top:8px;z-index:2;background:rgba(20,20,20,.82);color:#fff;font-size:12px;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.esco{display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+/* Para revisar: as duas listas e o jeito de trocar (pergunta 4) */
+.abas{display:flex;border-bottom:1px solid var(--line);margin:-12px -12px 10px;padding:0 10px;gap:2px;background:#404040}
+.abas span{padding:8px 12px 7px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;font-weight:600;font-size:12.5px}
+.abas span:hover{color:var(--strong)}
+.abas span.on{color:var(--strong);border-bottom-color:var(--azul)}
+.trocar{display:flex;align-items:center;gap:9px;padding:6px 8px;background:#3E3E3E;border-radius:7px;margin-bottom:10px;cursor:pointer}
+.trocar b{flex:1;color:var(--strong);font-weight:600;font-size:12.5px}
+.trocar b small{display:block;font-weight:400;color:var(--faint);font-size:11px}
+.ordm{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative;font-size:12.5px;color:var(--muted)}
+.ordm .sel2{position:relative}
+.ordm .m3{top:32px;right:0;left:auto;width:236px}
+.ordm .m3 .mi small{display:block;color:var(--faint);font-size:11px;white-space:normal}
+.ordm .m3 .mi{align-items:flex-start}
+.ordm .m3 .mi .vk{width:14px;flex:none;color:#9CC2FF;margin-top:1px}
+/* ===== Rodada 11: tela cheia dos filtros mesclando B (um grande + fila) e C (antes e depois) ===== */
+.cmpl{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.cmpc{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 11px 3px 5px;border:1px solid var(--sep);border-radius:14px;background:#333;font-size:12.5px;color:var(--text)}
+.cmpc:hover{border-color:#888}
+.cmpc.on{border-color:var(--azul);background:#2E3646;color:var(--strong)}
+.cmpc .ch{margin-top:0}
+.nota{font-size:12px;color:var(--muted);background:#333;border:1px solid var(--sep);border-radius:6px;padding:4px 10px}
+.fil>div small.ant{color:#E0C9A0}
+/* f: os dois lados escolhidos na fila */
+.fil2{width:196px;flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 6px;background:#2E2E2E;border-right:1px solid var(--line);overflow:hidden}
+.fil2 .fdica{font-size:11px;color:var(--faint);line-height:1.35;padding:0 2px 2px}
+.fil2 .fc2{display:flex;gap:8px;align-items:flex-start;padding:6px;border:2px solid transparent;border-radius:7px;cursor:pointer}
+.fil2 .fc2:hover{background:#3A3A3A}
+.fil2 .fc2.dir{border-color:var(--azul);background:#2E3646}
+.fil2 .fc2.esq{border-color:#BDBDBD}
+.fil2 .fc2.esq.dir{border-color:var(--azul);box-shadow:inset 0 0 0 2px #BDBDBD}
+.fil2 .fc2 .tx2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fil2 .fc2 .tx2 b{font-size:12.5px;color:var(--strong);font-weight:600;white-space:nowrap}
+.fil2 .fc2 .tx2 small{font-size:10.5px;color:var(--faint)}
+.lados{display:flex;gap:4px;margin-top:3px}
+.lados span{border:1px solid var(--sep);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--muted);background:var(--btn);cursor:pointer}
+.lados span:hover{border-color:#999;color:var(--strong)}
+.lados span.e.on{background:#E6E6E6;border-color:#E6E6E6;color:#1E1E1E;font-weight:600}
+.lados span.d.on{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600}
+.ad .et2.usa{background:rgba(47,111,224,.92)}
+.mpop .mit>div{padding-right:16px}
+.abas.opdab span{font-size:12px;padding:8px 10px 7px}
+/* ===== Rodada 12 refeita na tela decidida (12b, 12/10) ===== */
+/* contorno amarelo tracejado: só nos prints, para mostrar o que muda em cada opção (não faz parte do programa) */
+.dq{outline:2px dashed #F2D24B;outline-offset:3px;border-radius:6px}
+/* janela mínima (1000 x 600) desenhada dentro da medida do notebook do Kaique */
+#rotmesa{display:none}
+body.mini{background:#161616}
+body.mini #rotmesa{display:flex;width:1280px;height:44px;margin:0 auto;align-items:center;justify-content:center;gap:8px;color:#C9C9C9;font-size:13px}
+body.mini #rotmesa b{color:#fff}
+body.mini #app{box-shadow:0 0 0 1px #777,0 12px 40px rgba(0,0,0,.6)}
+/* frase da ferramenta que encolhe quando falta lugar */
+.mb.fx{overflow:hidden}
+.opc.fx>*{flex:none}
+.opc.fx .fr{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+.opc.fx.retic .fr{text-overflow:ellipsis}
+.opc.fx .fim{flex:none;padding-left:6px}
+/* girar a folha */
+.gir{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.gb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;border:1px solid var(--sep);background:var(--btn);border-radius:5px;color:var(--text);cursor:pointer;flex:none}
+.gb:hover{background:var(--btnh)}
+.apl{display:inline-flex;align-items:center;gap:6px;margin-left:7px}
+.grot{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.gsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sep);background:var(--app);border-radius:5px;padding:0 6px 0 9px;cursor:pointer;color:var(--text);white-space:nowrap;height:24px;font-size:12.5px}
+.gsel:hover{border-color:#888}
+.estado .gb{height:20px;width:27px}
+.estado .gsel{height:20px;font-size:12px}
+.estado .grot{font-size:12px}
+.estado .gir,.estado .b{flex:none}
+.gcanto{position:absolute;right:12px;top:10px;z-index:5;background:var(--panel);border:1px solid var(--sep);border-radius:8px;padding:6px 8px;box-shadow:0 6px 18px var(--sombra);display:flex;align-items:center}
+.aplin{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.aplin .gsel{flex:1;justify-content:space-between;height:26px}
+.tagn{font-size:10.5px;color:#2A1808;background:#C9B6F5;border-radius:3px;padding:0 5px;font-weight:600;margin-left:6px;white-space:nowrap}
+/* fileira provisória de botões embaixo da página */
+.prov{flex:none;background:var(--bar2);border-top:1px solid var(--line);padding:7px 10px 6px;display:flex;flex-direction:column;gap:5px;position:relative}
+.prov.dq{outline-offset:-3px}
+.prov .pl{display:flex;gap:6px;align-items:center}
+.prov .ptag{position:absolute;right:14px;top:9px;background:#F2D24B;color:#2A2205;font-size:10.5px;font-weight:700;padding:0 8px;border-radius:8px;line-height:16px}
+/* Propriedades: o que é da página e o que é do livro todo */
+.blt{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 9px}
+.blt:after{content:"";flex:1;border-top:1px solid #5A5A5A}
+.blv{margin:4px -4px 0;padding:10px 10px 4px;border:1px solid #6B6040;background:#48443A;border-radius:8px}
+.blv .blt{color:#E6D49A}
+.blv .blt:after{border-color:#6B6040}
+.blv .cp{margin-bottom:9px}
+.cp .rot{margin-bottom:4px}
+/* painel Automático: "ajustar" de cada etapa */
+.et .tx{flex:1;min-width:0}
+.et .tx small.lv{color:var(--strong)}
+.et .aj{color:var(--link);font-size:11.5px;cursor:pointer;white-space:nowrap;flex:none}
+.et.sel{border-color:var(--azul);background:var(--sel)}
+/* janelas por cima da área de trabalho (Automático grande, Configurações, Ficou pronto) */
+.jn{position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center}
+.jw{background:var(--app);border:1px solid #6A6A6A;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
+.jh{height:48px;flex:none;display:flex;align-items:center;gap:10px;padding:0 10px 0 18px;background:var(--bar);border-bottom:1px solid var(--line);white-space:nowrap}
+.jh .tt{font-weight:600;color:var(--strong);font-size:15px}
+.jh .fim{margin-left:auto;display:flex;align-items:center;gap:8px}
+.jh .x{cursor:pointer;color:var(--muted);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:5px}
+.jh .x:hover{background:var(--btnh)}
+.jb{flex:1;min-height:0;display:flex}
+.jp{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--bar);border-top:1px solid var(--line)}
+.jp .res{flex:1;background:#39445A;border-radius:7px;padding:7px 12px;color:#E4ECFA;font-size:12.5px;line-height:1.35;min-width:0}
+.jc1{width:262px;flex:none;padding:12px 10px;border-right:1px solid var(--line);overflow:hidden;background:#3E3E3E}
+.jc2{flex:1;min-width:0;padding:16px 18px;overflow-y:auto;background:var(--panel)}
+.jc3{width:330px;flex:none;background:var(--canvas);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-left:1px solid var(--line)}
+.jc3 .nv{display:flex;gap:16px;color:var(--muted);font-size:12.5px;align-items:center}
+.jt{font-size:15px;font-weight:600;color:var(--strong);margin-bottom:4px}
+.jc2 .cp{margin:14px 0 0;max-width:330px}
+.jc2 .cp.dq{outline-offset:6px}
+.jc2 .op2{padding-left:2px}
+.sel2.cur{flex:none;width:100%}
+/* menu Ver */
+.m3 .mi.on{background:var(--btnh)}
+.m3 .atl{color:var(--faint);font-size:12px}
+.m3 .vk2{width:14px;display:inline-flex;color:#9CC2FF;flex:none}
+/* Configurações */
+.cfb{flex:1;overflow:hidden;padding:16px 20px 6px;background:var(--panel)}
+.cft{font-size:14px;font-weight:600;color:var(--strong);margin:0 0 3px}
+.cfs{font-size:12px;color:var(--muted);margin:0 0 10px}
+.cfsec{margin-bottom:18px}
+.cfsec.dq{outline-offset:7px}
+.temas{display:flex;gap:10px}
+.temas>div{flex:1;display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--rowb);background:var(--row);border-radius:8px;cursor:pointer}
+.temas>div.on{border-color:var(--azul);background:var(--sel)}
+.temas .am2{width:38px;height:26px;border-radius:4px;border:1px solid #1A1A1A;position:relative;flex:none;overflow:hidden}
+.temas .am2 i{position:absolute;left:0;top:0;bottom:0;width:9px}
+.temas .am2 em{position:absolute;left:15px;top:5px;width:12px;height:16px;background:#E9E4D6}
+.temas b{color:var(--strong);font-weight:600}
+.atr{display:flex;align-items:center;padding:4px 0}
+.atr span:first-child{flex:1}
+.atr .tk{width:190px;border:1px solid var(--sep);background:var(--app);border-radius:6px;padding:4px 12px}
+/* Ficou pronto! */
+.fpr{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--text)}
+.fpr .circ{width:62px;height:62px;border-radius:31px;border:3px solid var(--ok);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.fpr h2{margin:12px 0 10px;font-size:23px;color:var(--strong);font-weight:600}
+.fpr .arq{font-weight:600;color:var(--strong);font-size:14.5px;margin-bottom:9px}
+.fpr .inf{color:var(--muted);margin-bottom:8px}
+.fpr .cx2{align-self:stretch;text-align:left;border:1px solid var(--rowb);background:var(--row);border-radius:9px;padding:12px 18px;margin:8px 0 0;line-height:1.75}
+.fpr .cx2 b{color:var(--strong)}
+.fpr .cx2 .okl{color:var(--ok);display:block;margin-top:4px}
+.fpr .bts2{display:flex;gap:12px;margin-top:22px;align-items:center}
+.fpr .bts2 .b{padding:8px 16px}
+.fpr .bts2 .b.az{padding:10px 28px;font-size:14.5px}
+.telap{flex:1;display:flex;align-items:center;justify-content:center;background:var(--app)}
+/* Endireitar: a grade e a alça (G5) */
+.fp .grade{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(110,155,255,.42) 1px,transparent 1px),linear-gradient(90deg,rgba(110,155,255,.42) 1px,transparent 1px);background-size:14.2857% 10%}
+.fp .galca{position:absolute;right:9%;top:5%;width:22px;height:22px;border-radius:11px;background:var(--azul);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:#fff}
+
+.mb .m.ab{background:var(--btnh)}
+.rot .tagn{color:#2A1808;font-size:10.5px;font-weight:600;text-align:center}
+.temas .bol{flex:none}
+.demo{display:none;width:1280px;margin:12px auto 30px;padding:10px 14px;border:1px dashed #6A6D74;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.55}
+.demo b{color:var(--strong)}
+.demo a{color:var(--link);margin-right:10px}
+@media (min-height:700px){.demo{display:block}}
+</style>
+</head>
+<body>
+<div id="rotmesa"></div>
+<div id="app"></div>
+<div class="demo" id="demo"></div>
+<script>
+var CFG = {"nome":"702 C · Só o nome da ferramenta","larg":1000,"alt":600,"frase":"nome","inicio":"varinha","demo":"A linha dos menus mostra só o nome e os ajustes; a frase aparece parando o mouse na ferramenta, na trilha.","links":[["varinha","Varinha mágica"],["varinha&dica=varinha","a dica da trilha"],["zoom","Zoom"],["cortar","Cortar"]]};
+/* CFG.abre:    como o painel abre ao clicar no ícone · 'a' empurra a página · 'b' por cima da página · 'c' até dois ao mesmo tempo
+   CFG.props:   painel Propriedades · 'a' tudo à vista · 'b' partes que abrem e fecham · 'c' muda conforme a ferramenta
+   CFG.filtro:  painel Filtro da página · 'a' uma coluna · 'b' partes que abrem e fecham · 'c' as quatro versões na área da página
+   CFG.escolha: como aparecem os jeitos do "Só as letras" e do "Limpar pontinhos" · 'a' bolinhas · 'b' botões lado a lado · 'c' cartõezinhos
+   CFG.hist:    Histórico · 'a' só o painel · 'b' botões na barra de baixo com a lista · 'c' os dois
+   CFG.rev:     Para revisar · 'a' lista por página · 'b' agrupada por motivo · 'c' lista por página com os motivos em cima
+   CFG.inicio:  o estado com que a tela abre (mesmas palavras do endereço com #)
+   Endereço com # muda o começo (para os prints): #revisar #automatico #props #filtro #hist (painel aberto), #base (nada aberto),
+   #dica #grupo #cortar #mao (ferramenta), #or #pb #me #mp (filtro da página), #mais #maisaj, #rolar=<parte>, #parte=<parte>,
+   #desfeito #lista #motivo=<n> #pag=<n> (pode juntar com &) */
+/* Rodada 10:
+   CFG.nomes:   conjunto de nomes · '1' palavras de casa (tirar) · '2' tipos de limpeza (guardar) · '3' diz onde apaga / o que fica (recomendado)
+   CFG.escolha: além de 'a' 'b' 'c' da Rodada 9 · 'n' lista dos nomes com amostra (pergunta 1) · 'r' régua menos-mais · 'm' menu com amostra · 'p' perguntas com chave
+   CFG.cheia:   filtros em tela cheia · 'a' grade 2 x 2 · 'b' um grande + fila das outras · 'c' antes e depois arrastável
+   CFG.troca:   Para revisar com as duas listas · 'a' abas · 'b' chave "juntar pelo motivo" · 'c' menu "Mostrar"
+   Endereço com # (Rodada 10): #cheia (abre a tela cheia), #fil=<pb|me|mp|or> (filtro escolhido na tela cheia), #corte=<0-100> (antes/depois),
+   #mpop=<letras|pontinhos> (menu aberto), #modo=<pagina|motivo>, #ordm (menu Mostrar aberto) */
+(function(){ var D = {abre:'a', props:'c', filtro:'b', escolha:'m', hist:'c', rev:'d', nomes:'2', cheia:'d', troca:'a', revFab:'pagina', inicio:'base', nome:'', demo:'', links:[],
+    girar:'', confirmar:'', frase:'inteira', larg:1280, alt:657, marcar:'3', livro:'', nomesEnd:'a', aplicar:'c', provisorio:'', tema:'ver'}; for (var k in D) if (CFG[k] === undefined) CFG[k] = D[k]; })();
+var LIVRO = {nome:'Boécio — Consolação da Filosofia', pag:199, seed:3, grav:.08};
+/* os alertas e as frases são os do programa de hoje (inventário de 02/10 e core/analise.py) */
+var REV = {
+  5:{t:'Lombada incerta', d:'Não tenho certeza de onde cortar. Confira a linha.', sug:'aceitar o corte'},
+  12:{t:'Lombada incerta', d:'Não tenho certeza de onde cortar. Confira a linha.', sug:'aceitar o corte'},
+  31:{t:'Tem cor', d:'Esta página tem cor: o preto e branco vai perder a ilustração.', sug:'usar Mágico pro nesta'},
+  48:{t:'Parece em branco', d:'Esta página parece estar em branco. Quer apagar?', sug:'apagar esta página'},
+  77:{t:'Muito torta', d:'Esta página estava bem torta. Veja se ficou certa.', sug:'está bom assim'},
+  102:{t:'Ficou escura', d:'Ficou muito escura. Tente mais fraco na força do preto.', sug:'usar mais fraco'},
+  140:{t:'Tinta forte fora do texto', d:'Sobrou bastante tinta forte fora do texto que eu achei (pode ser música, letra grande, desenho ou mancha escura). Confira se ficou certo.', sug:'está bom assim'},
+  188:{t:'Corte encostou no texto', d:'O corte da borda pode ter pegado parte do texto.', sug:'não cortar esta'}
+};
+function pendentes(){ var a = []; for (var p in REV) if (!st.ok[p]) a.push(+p); return a.sort(function(x, y){ return x - y; }); }
+function temDuvida(n){ return REV[n] && !st.ok[n]; }
+
+function R(a){ var x = Math.sin(a * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+/* ---------- filtros da página ---------- */
+var FILTROS = [{id:'or', nome:'Original', k:1, sub:'sem mexer'}, {id:'pb', nome:'Preto e branco', k:2, sub:'tira o amarelado'},
+               {id:'me', nome:'Melhorar', k:3, sub:'mantém a cor'}, {id:'mp', nome:'Mágico pro', k:4, sub:'cor viva'}];
+function filtro(id){ for (var i = 0; i < FILTROS.length; i++) if (FILTROS[i].id === id) return FILTROS[i]; }
+var AJUSTE = {pb:['Força do preto', 'mais fraco', 'mais escuro'], me:['Clareza do fundo', 'suave', 'bem clara'], mp:['Intensidade', 'suave', 'bem forte']};
+var PALAVRAS = ['bem fraco', 'leve', 'normal', 'forte', 'bem forte'];
+/* os três jeitos do "Só as letras": nomes e frases do programa de hoje (ui/widgets/escolhas_do_misto.py) */
+var JEITOS = [{id:'forte', nome:'Guardar a tinta forte', fab:true, frase:'fora do texto achado, só fica a tinta tão escura quanto as letras (música, letra grande, desenho); a mancha clara sai'},
+              {id:'tudo', nome:'Tudo em preto e branco', frase:'tudo o que não é gravura vira preto e branco, como no Preto e branco de sempre'},
+              {id:'texto', nome:'Só o texto achado', frase:'só fica o texto que o programa achou; o resto que não é gravura vai a branco'}];
+/* limpar pontinhos: escolha decidida em 06/10, de fábrica "ScanTailor pouco" */
+var PONT = [{id:'desl', nome:'desligado', d:18}, {id:'nosso', nome:'o nosso', d:9}, {id:'pouco', nome:'pouco', st:true, fab:true, d:7}, {id:'normal', nome:'normal', st:true, d:4}, {id:'muito', nome:'muito', st:true, d:1}];
+/* ---------- Rodada 10: os três conjuntos de nomes (pergunta 1) ----------
+   Fatos usados (dados pela gerente em 06/10): "o nosso" apaga todo ponto menor que um tamanho fixo, deixa a borda da letra
+   lisa, mas come pingo de "i", vírgula e tracinho de desenho; os do ScanTailor olham se o ponto está perto de uma letra,
+   guardam pingo e pontuação, e pouco/normal/muito é a força. "Só as letras": as gravuras ficam sempre (frases do programa). */
+var NOMES = {
+  '1':{tit:'Palavras de casa', pf:'Tirar poeirinha', pfr:'Tira os pontinhos de sujeira do papel que aparecem no preto e branco.',
+       desl:['Não tirar', 'a poeirinha fica como está'],
+       nosso:['Tirar tudo que é miúdo', 'tira todo ponto menor que um tamanho fixo: a letra fica com a borda lisa, mas some pingo do i, vírgula e tracinho de desenho'],
+       st:['Tirar e guardar os pingos', 'olha se o ponto está perto de uma letra: guarda pingo do i e pontuação. Pouco, normal e muito é a força'],
+       forcas:['pouco', 'normal', 'muito'], jcab:'',
+       forte:['Tirar só o claro', 'fora do texto achado, fica a tinta tão escura quanto as letras (música, letra grande, desenho); a mancha clara sai'],
+       tudo:['Não tirar nada', 'tudo o que não é gravura vira preto e branco, como no Preto e branco de sempre'],
+       texto:['Tirar tudo, menos o texto', 'fica só o texto que o programa achou; o resto que não é gravura vira papel branco']},
+  '2':{tit:'Tipos de limpeza', pf:'Limpar a sujeira', pfr:'Limpa a sujeira do papel (pontinhos e poeira) que aparece no preto e branco.',
+       desl:['Sem limpeza', 'a sujeira fica como está'],
+       nosso:['Limpeza bruta', 'apaga todo ponto pequeno, sem olhar onde ele está: a borda da letra fica lisa, mas some pingo do i, vírgula e tracinho de desenho'],
+       st:['Limpeza cuidadosa', 'só apaga o que está longe das letras: pingo do i e pontuação ficam. Leve, média e forte é a força'],
+       forcas:['leve', 'média', 'forte'], jcab:'',
+       forte:['Guardar a tinta forte', 'fora do texto achado, guarda a tinta tão escura quanto as letras (música, letra grande, desenho); a mancha clara sai'],
+       tudo:['Guardar tudo', 'nada sai: tudo o que não é gravura vira preto e branco, como no Preto e branco de sempre'],
+       texto:['Guardar só o texto', 'guarda só o texto que o programa achou; o resto que não é gravura vira papel branco']},
+  '3':{tit:'Diz onde apaga e o que fica', pf:'Apagar pontos de sujeira', pfr:'Apaga os pontinhos de sujeira do papel que aparecem no preto e branco.',
+       desl:['Não apagar', 'os pontos ficam como estão'],
+       nosso:['Apagar todos os pequenos', 'todo ponto menor que um tamanho fixo some, até pingo do i, vírgula e tracinho de desenho; a borda da letra fica lisa'],
+       st:['Apagar só longe das letras', 'pingo do i e pontuação ficam, porque estão perto das letras. Pouco, normal e muito é a força'],
+       forcas:['pouco', 'normal', 'muito'], jcab:'Fora do texto achado:', jcabs:'as gravuras ficam sempre',
+       forte:['Fica o escuro', 'fica a tinta tão escura quanto as letras (música, letra grande, desenho); a mancha clara sai'],
+       tudo:['Fica tudo', 'tudo vira preto e branco, como no Preto e branco de sempre'],
+       texto:['Não fica nada', 'fica só o texto que o programa achou; o resto vira papel branco']}
+};
+var NM = NOMES[CFG.nomes] || NOMES['3'];
+function forcaDe(id){ return NM.forcas[{pouco:0, normal:1, muito:2}[id]]; }
+/* nome curto do jeito de limpar escolhido (resumo da parte e histórico) */
+function nomePont(id){ if (id === 'desl') return NM.desl[0]; if (id === 'nosso') return NM.nosso[0]; return NM.st[0] + ' · ' + forcaDe(id); }
+function nomeJeito(id){ return NM[id][0]; }
+/* amostra do limpar: um pedaço de texto ("fim, ali") com sujeira; 'desl' tudo fica, 'nosso' some até o pingo e a vírgula, 'st' a sujeira longe some */
+function amostraP(modo, w){
+  w = w || 62; var h = Math.round(w * .5);
+  var txt = modo === 'nosso' ? 'fım  alı' : 'fim, ali';
+  var s = '<svg class="amo" width="' + w + '" height="' + h + '" viewBox="0 0 62 31"><rect width="62" height="31" fill="#F3F2EE"/>' +
+          '<text x="5" y="21" font-family="Georgia,\'Times New Roman\',serif" font-size="15" fill="#161616">' + txt + '</text>';
+  if (modo === 'desl') s += '<circle cx="53" cy="6" r="1.7" fill="#222"/><circle cx="57" cy="26" r="1.5" fill="#222"/><circle cx="7" cy="27" r="1.8" fill="#222"/><circle cx="35" cy="5" r="1.4" fill="#222"/><circle cx="27" cy="28" r="1.6" fill="#222"/><circle cx="18" cy="4" r="1.2" fill="#222"/>';
+  return s + '</svg>';
+}
+/* amostra do "Só as letras": linhas de texto, gravura (fica sempre), música escura e uma mancha clara */
+function amostraJ(modo, w){
+  w = w || 62; var h = Math.round(w * .62);
+  var s = '<svg class="amo" width="' + w + '" height="' + h + '" viewBox="0 0 62 38"><defs><pattern id="hx' + modo + '" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="3" fill="#6A4F37"/></pattern></defs>' +
+          '<rect width="62" height="38" fill="#F3F2EE"/>';
+  [5, 9, 13, 17].forEach(function(y, i){ s += '<rect x="4" y="' + y + '" width="' + (i === 3 ? 22 : 34) + '" height="2" fill="#1A1A1A"/>'; });
+  s += '<rect x="42" y="4" width="16" height="15" fill="#C4A57E"/><rect x="42" y="4" width="16" height="15" fill="url(#hx' + modo + ')" stroke="#6A4F37" stroke-width="1.2"/>';
+  if (modo !== 'texto'){ [24, 27, 30, 33].forEach(function(y){ s += '<rect x="4" y="' + y + '" width="24" height="1" fill="#1A1A1A"/>'; }); s += '<circle cx="10" cy="28.5" r="1.8" fill="#1A1A1A"/><circle cx="18" cy="26" r="1.8" fill="#1A1A1A"/><circle cx="24" cy="31" r="1.8" fill="#1A1A1A"/>'; }
+  if (modo === 'tudo'){ for (var i = 0; i < 26; i++) s += '<circle cx="' + (40 + R(i * 3 + 1) * 16).toFixed(1) + '" cy="' + (25 + R(i * 5 + 2) * 10).toFixed(1) + '" r=".9" fill="#1A1A1A"/>'; }
+  return s + '</svg>';
+}
+function filtroDe(n){ return st.filtroPag[n] || (n === 5 ? 'pb' : 'mp'); }
+function mistoDe(n){ return st.misto[n] !== undefined ? st.misto[n] : n === 5; }
+function classeDe(n, f){ f = f || filtroDe(n); return 'f-' + f + (f === 'pb' && mistoDe(n) ? ' misto' : '') + (n === 102 ? ' escura' : ''); }
+
+/* Página de mentira. w = largura em px. */
+function paginaHTML(L, n, w, extra, marcas){
+  var h = Math.round(w * 1.42), s = '<div class="fp' + (extra ? ' ' + extra : '') + '" style="width:' + w + 'px;height:' + h + 'px;font-size:' + (w / 100).toFixed(3) + 'px">';
+  if (n < 1 || n > L.pag) return '<div class="fp vazia" style="width:' + w + 'px;height:' + h + 'px"></div>';
+  if (n === 48) return s + '</div>';
+  if (n === 1){
+    var c = function(p, cls, mb){ return '<div class="' + (cls || 'fl') + '" style="width:' + p + '%;margin:0 auto ' + (mb || 2.3) + 'em"></div>'; };
+    return s + '<div style="height:14em"></div>' + c(80, 'ft') + c(90) + c(70) + c(84) + c(60, 'fl', 6) + c(40, 'ft', 4) + c(76) + c(66) + c(50, 'fl', 9) +
+      '<div class="fg" style="width:16em;height:10em;margin:0 auto 9em"></div>' + c(46) + c(30) + '</div>';
+  }
+  var b = L.seed * 1000 + n, usado = 6.2, k = 0;
+  s += (n === 77 ? '<div class="torta">' : '') + '<div class="fh"></div>';
+  if (n === 140){ s += '<div class="fm"></div>'; usado += 19; }
+  if (R(b) < L.grav || n === 31){
+    var gh = Math.round(30 + R(b + 3) * 34);
+    s += '<div class="fg" style="height:' + gh + 'em;width:' + (R(b + 5) < .5 ? 100 : 70) + '%;margin-left:auto;margin-right:auto"></div>';
+    usado += gh + 4.4;
+  }
+  if (R(b + 1) < .3 || n === 5) s += '<div class="fi"></div>';
+  while (usado < 116){
+    k++;
+    s += '<div class="fl" style="width:' + (R(b + k * 3) < .16 ? Math.round(30 + R(b + k) * 50) : 100) + '%"></div>';
+    usado += 3.8;
+  }
+  if (n === 77) s += '</div>';
+  if (marcas === 'marca' && n === 5){ var tm = (st.marcaComo === 'iluminura' || st.marcaComo === 'moldura') ? TIPOS_MARCA[st.marcaComo] : null;
+    s += '<div class="mk" style="left:9.4em;top:14.8em;width:12.8em;height:12.8em' + (tm ? ';border-color:' + tm[1] + ';background:' + tm[1] + '66' : '') + '"></div>'; }
+  if (marcas === 'grade') s += '<div class="grade"></div><div class="galca" title="arraste para girar a página">' + I(GIR_IC.d, 12) + '</div>';
+  if (marcas === 'corte') s += '<div class="corte" style="left:6em;top:5em;right:6em;bottom:4em">' + [[0,0],[50,0],[100,0],[0,50],[100,50],[0,100],[50,100],[100,100]].map(function(q){ return '<i style="left:' + q[0] + '%;top:' + q[1] + '%"></i>'; }).join('') + '</div>';
+  return s + '</div>';
+}
+
+var I = function(d, t){ t = t || 18; return '<svg viewBox="0 0 24 24" width="' + t + '" height="' + t + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+var IC = {
+  dividir:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/>',
+  cortar:'<path d="M6 2v16h16M2 6h16v16"/>',
+  endireitar:'<path d="M6.5 19L8.5 5l10 1.6-2 14z"/>',
+  retangulo:'<rect x="4" y="6" width="16" height="12" rx="1" stroke-dasharray="3 2.2"/>',
+  oval:'<ellipse cx="12" cy="12" rx="8.5" ry="6.5" stroke-dasharray="3 2.2"/>',
+  laco:'<path d="M8 17c-4-2-4-8 2-10s11 0 10 5-7 5-10 4c-1.5 2-1 4 1 5"/>',
+  lacom:'<path d="M8 17c-4-2-4-8 2-10s11 0 10 5-7 5-10 4c-1.5 2-1 4 1 5"/><path d="M17 15v4h3" stroke-width="1.5"/>',
+  pontos:'<path d="M5 18l3-12 9 2 2 9z"/>',
+  pincel:'<path d="M4 20c2.5 0 4.5-1.2 4.5-3.5 0-1.2-1-2-2-2L17 4l2.8 2.8-10.3 10.3"/>',
+  rapida:'<path d="M4 20c2.5 0 4.5-1.2 4.5-3.5 0-1.2-1-2-2-2L17 4l2.8 2.8-10.3 10.3"/><circle cx="18" cy="17" r="3" stroke-dasharray="2 1.6"/>',
+  varinha:'<path d="M4 20L15 9M16 3v3M20 8h-3M19 4l-2 2M12 5l1 1"/>',
+  cor:'<path d="M14.5 4.5l5 5M17 7l-9.5 9.5L5 19l-.5-2.5L7 14z"/>',
+  zoom:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  mao:'<path d="M8 12.5V6.5a1.5 1.5 0 013 0V11m0-5.5a1.5 1.5 0 013 0V11m0-3.5a1.5 1.5 0 013 0v6.5c0 4-2.7 7-6.5 7-2.6 0-4-1.3-5.6-3.7l-2-3a1.5 1.5 0 012.3-1.9l1.8 1.6"/>',
+  revisar:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/>',
+  automatico:'<path d="M4 6h10M4 12h10M4 18h7M17 9l4 3-4 3z"/>',
+  ajustes:'<path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/>',
+  filtro:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor" stroke="none"/>',
+  historico:'<path d="M4.5 12a7.5 7.5 0 102.2-5.3M4 4v4h4M12 8v4.5l3 2"/>',
+  desfazer:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>',
+  refazer:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/>',
+  esq:'<path d="M15 5l-7 7 7 7"/>', dir:'<path d="M9 5l7 7-7 7"/>',
+  baixo:'<path d="M6 9l6 6 6-6"/>', cima:'<path d="M6 15l6-6 6 6"/>',
+  dEsq:'<path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/>', dDir:'<path d="M11 6l6 6-6 6M5 6l6 6-6 6"/>',
+  tres:'<circle cx="12" cy="5.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor" stroke="none"/>',
+  alca:'<circle cx="9" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.2" fill="currentColor" stroke="none"/>',
+  alcah:'<circle cx="6" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="6" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="15" r="1.2" fill="currentColor" stroke="none"/>',
+  ajustar:'<rect x="2.5" y="2.5" width="19" height="19" rx="1" stroke-dasharray="2.5 2"/><rect x="8" y="8" width="8" height="8" rx=".8" fill="currentColor" stroke="none"/><path d="M4.5 4.5l2.5 2.5M19.5 4.5L17 7M4.5 19.5L7 17M19.5 19.5L17 17" stroke-width="1.4"/>',
+  cheia:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  aviso:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.3"/>', ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+
+/* ---------- ferramentas: as 9 do programa de hoje + Dividir, Cortar, Endireitar (lugar provisório, sem tecla) ---------- */
+var FERR = {
+  dividir:   {nome:'Dividir', tecla:'', uso:'Arraste a linha do meio da folha.', pag:true},
+  cortar:    {nome:'Cortar', tecla:'', uso:'Arraste o retângulo para mudar o corte.', pag:true},
+  endireitar:{nome:'Endireitar', tecla:'', uso:'Gire a página pela alça.', pag:true},
+  retangulo: {nome:'Retângulo', tecla:'R', uso:'Arraste de um canto ao outro.'},
+  oval:      {nome:'Oval', tecla:'O', uso:'Arraste para desenhar um oval.'},
+  laco:      {nome:'Laço', tecla:'L', uso:'Contorne a área com o botão apertado.'},
+  pontos:    {nome:'Ponto a ponto', tecla:'P', uso:'Clique ponto a ponto. Duplo clique fecha.'},
+  pincel:    {nome:'Pincel', tecla:'B', uso:'Pinte por cima. A roda do mouse muda a espessura.'},
+  varinha:   {nome:'Varinha mágica', tecla:'V', uso:'Clique numa cor e ela pega a mancha inteira.'},
+  cor:       {nome:'Pegar tudo desta cor', tecla:'C', uso:'Clique numa cor e ela pega tudo daquela cor na página.'},
+  zoom:      {nome:'Zoom', tecla:'Z', uso:'Clique para aproximar. Com Alt, afasta.'},
+  mao:       {nome:'Mão', tecla:'E', uso:'Arraste para andar pela página aproximada.'},
+  lacom:     {nome:'Laço magnético', futuro:true},
+  rapida:    {nome:'Seleção rápida', futuro:true}
+};
+var MARCAR = ['retangulo', 'oval', 'laco', 'pontos', 'pincel', 'varinha', 'cor'];
+/* trilha agrupada (R8 302 C): grupos que abrem segurando o botão (ou com o botão direito) */
+var GRUPOS = [['dividir'], ['cortar'], ['endireitar'], '-', ['retangulo', 'oval'], ['laco', 'pontos', 'lacom'], ['pincel', 'rapida'], ['varinha', 'cor'], '-', ['zoom'], ['mao']];
+var NOME_GRUPO = {retangulo:'Formas', laco:'Contornar', pincel:'Pintar', varinha:'Pegar pela cor'};
+function grupoDe(id){ for (var i = 0; i < GRUPOS.length; i++) if (GRUPOS[i] !== '-' && GRUPOS[i].indexOf(id) >= 0) return i; return -1; }
+
+var PAINEIS = [
+  {id:'revisar', nome:'Para revisar', ic:'revisar'},
+  {id:'automatico', nome:'Automático', ic:'automatico'},
+  {id:'props', nome:'Propriedades', ic:'ajustes'},
+  {id:'filtro', nome:'Filtro da página', ic:'filtro'},
+  {id:'hist', nome:'Histórico', ic:'historico'}
+].filter(function(P){ return !(P.id === 'hist' && CFG.hist === 'b'); });
+function painel(id){ for (var i = 0; i < PAINEIS.length; i++) if (PAINEIS[i].id === id) return PAINEIS[i]; }
+
+/* ações do histórico (o jeito de escrever é o do programa de hoje: "Filtro da página 12: Original para Melhorar") */
+var HIST = ['Abriu o livro', 'Rodou o automático: 4 etapas', 'Filtro da página 4: Original para Mágico pro', 'Página 5: marcou gravura',
+            'Página 5: pedaço ajustado à figura', 'Filtro da página 5: Mágico pro para Preto e branco', 'Página 5: Só as letras ligado'];
+
+/* ---------- estado ---------- */
+var st = {};
+function iniciar(){
+  st = {pag:5, lugar:'embaixo', aberta:true, pares:false, menu:false, icones:true, abertos:[], ferr:'retangulo', drag:null, grupo:null, dica:null, t0:0, seguir:true,
+        ok:{}, filtroPag:{}, misto:{}, jeito:'forte', pont:'desl', ajuste:2, maisM:false, maisAj:false, pedaco:'mesmo', foto:false, marcaComo:'gravura',
+        hpos:HIST.length - 1, hpop:false, motivo:null, gAbertos:{}, partes:{}, rolar:null, rol:{},
+        cheia:false, fil:null, corte:50, mpop:null, modo:(CFG.revFab === 'motivo' ? 'motivo' : 'pagina'), ordm:false,
+        botaoTitulo:true, comparar:false, filE:'or', opdLado:'dir', dicaCheia:false, lembrou:false};
+  var hs = (location.hash.replace('#', '') || CFG.inicio).split('&');
+  hs.forEach(function(h){
+    var kv = h.split('='), k = kv[0], v = kv[1];
+    if (painel(k)){ if (CFG.abre === 'c') st.abertos.push(k); else st.abertos = [k]; }
+    if (k === 'menu') st.menu = true;
+    if (k === 'fechada'){ st.aberta = false; st.icones = false; }
+    if (k === 'dica') st.dica = v || 'laco';
+    if (k === 'grupo') st.grupo = v || 'laco';
+    if (FERR[k]) st.ferr = k;
+    if (filtro(k)) st.filtroPag[st.pag] = k;
+    if (k === 'semletras') st.misto[st.pag] = false;
+    if (k === 'mais') st.maisM = true;
+    if (k === 'maisaj') st.maisAj = true;
+    if (k === 'rolar') st.rolar = v;
+    if (k === 'parte') st.partes[v] = true;
+    if (k === 'fparte') st.partes = {}, st.partes[v] = true, st.fparteFixa = true;
+    if (k === 'desfeito') st.hpos = HIST.length - 3;
+    if (k === 'lista') st.hpop = true;
+    if (k === 'motivo') st.motivo = v;
+    if (k === 'pag') st.pag = +v;
+    if (k === 'jeito') st.jeito = v;
+    if (k === 'pont') st.pont = v;
+    if (k === 'cheia') st.cheia = true;
+    if (k === 'fil') st.fil = v;
+    if (k === 'corte') st.corte = +v;
+    if (k === 'mpop') st.mpop = v;
+    if (k === 'modo') st.modo = v;
+    if (k === 'ordm') st.ordm = true;
+    /* Rodada 11 */
+    if (k === 'comparar') st.comparar = true;
+    if (k === 'esq') st.filE = v;
+    if (k === 'opd') st.opdLado = v;
+    if (k === 'dicacheia') st.dicaCheia = true;
+    if (k === 'lembrou'){ st.modo = 'motivo'; st.lembrou = true; st.dicaLembra = true; }
+    if (k === 'dicafab') st.dicaLembra = true;
+    if (k === 'botaotitulo') st.botaoTitulo = true; /* outro lugar para o botão da tela cheia: ícone no título do painel */
+    /* Rodada 12 refeita */
+    if (k === 'vermenu') st.verMenu = true;
+    if (k === 'config') st.config = true;
+    if (k === 'pronto') st.pronto = v || 'tela';
+    if (k === 'autoj') st.autoJ = v || 'dividir';
+    if (k === 'marca') st.marcaComo = v;
+    if (k === 'dq') st.dq = v;
+    if (k === 'dicafr') st.dicaFr = true;
+    if (k === 'dicaprops') st.dicaProps = true;
+    if (k === 'minifechada') st.aberta = false;
+    if (k === 'lugar') st.lugar = v;
+  });
+  if (!st.fparteFixa && CFG.filtro === 'b' && !hs.some(function(h){ return h.indexOf('parte=') === 0; })) st.partes.letras = true;
+  if (CFG.props === 'b' && !hs.some(function(h){ return h.indexOf('parte=') === 0; })) st.partes.marcar = true;
+  render();
+}
+window.addEventListener('hashchange', iniciar);
+
+function larguraDireita(){ if (!st.icones) return 20; return 44 + (st.abertos.length && CFG.abre !== 'b' ? 300 : 0); }
+function marcando(){ return MARCAR.indexOf(st.ferr) >= 0; }
+
+/* ---------- miniaturas (R8 301 A: cabeçalho "PÁGINAS" com alça, seta e três pontinhos) ---------- */
+function miniHTML(n, w){
+  if (!st.pares){
+    return '<div class="mn' + (n === st.pag ? ' sel' : '') + (temDuvida(n) ? ' rev' : '') + '" data-pg="' + n + '"><div class="pgs">' + paginaHTML(LIVRO, n, w, classeDe(n)) + '</div><small>' + n + '</small></div>';
+  }
+  var a = n % 2 ? n - 1 : n, b = a + 1, temA = a >= 1, sel = st.pag === a || st.pag === b, rev = temDuvida(a) || temDuvida(b);
+  return '<div class="mn' + (sel ? ' sel' : '') + (rev ? ' rev' : '') + '" data-pg="' + (temA ? a : b) + '"><div class="pgs">' + paginaHTML(LIVRO, a, w, classeDe(a)) + paginaHTML(LIVRO, b, w, classeDe(b)) + '</div><small>' + (temA ? a + '–' + b : '' + b) + '</small></div>';
+}
+function itensTira(largura){
+  var pares = st.pares, itemW = pares ? 78 : 60, n = Math.max(3, Math.floor((largura - 64) / itemW)), h = '';
+  var cur = pares ? Math.floor(st.pag / 2) : st.pag - 1, total = pares ? Math.floor(LIVRO.pag / 2) + 1 : LIVRO.pag;
+  st.nTira = n;
+  if (st.seguir && (cur < st.t0 || cur > st.t0 + n - 1)) st.t0 = Math.max(0, cur - Math.floor(n / 2));
+  st.t0 = Math.max(0, Math.min(st.t0, total - n));
+  for (var i = 0; i < n; i++){ var idx = st.t0 + i; if (idx >= total) break; h += miniHTML(pares ? (idx === 0 ? 1 : 2 * idx) : idx + 1, pares ? 30 : 44); }
+  return '<button class="pt" data-a="tAnt" title="mais para trás">' + I(IC.esq, 16) + '</button><div class="itens">' + h + '</div>' +
+    '<button class="pt" data-a="tProx" title="mais para a frente">' + I(IC.dir, 16) + '</button>';
+}
+function itensColuna(){
+  var h = '', ini = 1, fim = 26;
+  if (st.pag > 12){ ini = st.pag - 6; fim = st.pag + 20; }
+  for (var p = ini; p <= Math.min(fim, LIVRO.pag); p++){
+    if (st.pares){ if (p % 2 === 1 && p !== 1) continue; h += miniHTML(p, 48); }
+    else h += miniHTML(p, 62);
+  }
+  return '<div class="lst" id="lst">' + h + '</div>';
+}
+function alcaHTML(horiz){ return '<span class="alca" data-alca="1" title="arraste para levar as miniaturas para outro lugar">' + I(horiz ? IC.alcah : IC.alca, 16) + '</span>'; }
+function setaHTML(){ return '<span class="bt" data-a="seta" title="' + (st.aberta ? 'fechar as miniaturas' : 'abrir as miniaturas') + '">' + I(st.aberta ? IC.baixo : IC.dir, 15) + '</span>'; }
+function tresHTML(lado){ return '<span class="bt' + (st.menu ? ' on' : '') + '" data-a="tres" title="opções das miniaturas">' + I(IC.tres, 15) + (st.menu ? menu3HTML(lado) : '') + '</span>'; }
+function menu3HTML(lado){
+  var pos = {cima:'bottom:26px;left:-4px', baixo:'top:24px;left:-4px', baixoE:'top:24px;right:-4px', direita:'top:-6px;left:28px', esquerda:'top:-6px;right:28px'}[lado] || 'bottom:26px;left:0';
+  var lug = function(id, nome){ return '<div class="mi" data-lugar="' + id + '"><span class="bol' + (st.lugar === id ? ' on' : '') + '"></span>' + nome + '</div>'; };
+  return '<div class="m3" style="' + pos + '"><div class="mi" data-a="pares"><span class="cx' + (st.pares ? ' on' : '') + '">' + (st.pares ? I(IC.ok, 12) : '') + '</span>Ver em pares</div>' +
+    '<hr><div class="mt">Lugar (ou arraste pela alça)</div>' + lug('embaixo', 'Embaixo') + lug('esquerda', 'À esquerda') + lug('direita', 'À direita, junto da página') +
+    '<hr><div class="mi" data-a="seta">' + (st.aberta ? 'Fechar as miniaturas' : 'Abrir as miniaturas') + '</div></div>';
+}
+function tiraHTML(largura){
+  var cab = '<div class="cab' + (st.aberta ? '' : ' fechado') + '">' + alcaHTML(true) + '<span class="nmc">PÁGINAS' + (st.pares ? ', EM PARES' : '') + '</span>' + setaHTML() + tresHTML('cima') + '</div>';
+  var cf = CFG.confirmar === 'mini';
+  return '<div class="mwrap">' + cab + (st.aberta ? '<div class="tira">' + itensTira(largura - (cf ? 228 : 0)) + (cf ? confirmarHTML('g') : '') + '</div>' : '') + '</div>';
+}
+function colunaHTML(lado){
+  var w = st.pares ? 140 : 134, dir = lado === 'dir';
+  if (!st.aberta) return '<div class="colf' + (dir ? ' dir' : '') + '">' + alcaHTML(false) + setaHTML() + tresHTML(dir ? 'esquerda' : 'direita') + '<span class="vert">PÁGINAS</span></div>';
+  return '<div class="col' + (dir ? ' dir' : '') + '" style="width:' + w + 'px"><div class="cab">' + alcaHTML(false) + '<span class="nmc">' + (st.pares ? 'PARES' : 'PÁGINAS') + '</span>' +
+    '<span style="margin-left:auto"></span>' + setaHTML() + tresHTML(dir ? 'baixoE' : 'baixo') + '</div>' + itensColuna() + '</div>';
+}
+
+/* ---------- trilha agrupada e dica do mouse com a letra do atalho (também nas agrupadas) ---------- */
+function trilhaHTML(){
+  var h = '<div class="trilha" id="trilha">';
+  GRUPOS.forEach(function(g, gi){
+    if (g === '-'){ h += '<hr>'; return; }
+    var ativa = g.indexOf(st.ferr) >= 0 ? st.ferr : (st['g' + gi] || g[0]);
+    h += '<div class="t' + (g.indexOf(st.ferr) >= 0 ? ' on' : '') + '" data-f="' + ativa + '" data-g="' + gi + '">' + I(IC[ativa], 18) + (g.length > 1 ? '<span class="tri"></span>' : '') + '</div>';
+  });
+  return h + '</div>';
+}
+function dicaHTML(){
+  if (!st.dica) return '';
+  var F = FERR[st.dica], el = document.querySelector('.trilha [data-f="' + st.dica + '"]');
+  if (!el) return '';
+  var gi = grupoDe(st.dica), outras = gi >= 0 ? GRUPOS[gi].filter(function(x){ return x !== st.dica; }) : [];
+  var h = '<div class="tip" style="left:50px;top:' + (el.offsetTop + 2) + 'px"><b>' + F.nome + '</b>' + (F.tecla ? '<span class="k">' + F.tecla + '</span>' : '') + '<small>' + F.uso + '</small>';
+  if (outras.length){
+    h += '<small class="mesmo">No mesmo botão: ' + outras.map(function(o){ var G = FERR[o]; return G.futuro ? G.nome + ' (ainda não existe)' : G.nome + '<span class="k">' + G.tecla + '</span>'; }).join(' &nbsp;·&nbsp; ') +
+      '</small><small>segure o botão ou clique com o direito para trocar</small>';
+  }
+  return h + '</div>';
+}
+function voaHTML(){
+  if (!st.grupo) return '';
+  var gi = grupoDe(st.grupo); if (gi < 0) return '';
+  var el = document.querySelector('.trilha [data-g="' + gi + '"]'); if (!el) return '';
+  var h = '<div class="voa" style="left:48px;top:' + Math.max(4, el.offsetTop - 6) + 'px"><div class="vt">' + (NOME_GRUPO[GRUPOS[gi][0]] || '') + ' · segure o botão ou clique com o direito</div>';
+  GRUPOS[gi].forEach(function(id){
+    var F = FERR[id];
+    if (F.futuro){ h += '<div class="vi fut"><span class="mk"></span>' + I(IC[id], 17) + F.nome + '<span class="k">ainda não existe (Fase 3)</span></div>'; return; }
+    h += '<div class="vi' + (st.ferr === id ? ' on' : '') + '" data-f="' + id + '"><span class="mk">' + (st.ferr === id ? '•' : '') + '</span>' + I(IC[id], 17) + F.nome + '<span class="k">' + F.tecla + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- barra de opções da ferramenta, na linha dos menus (R8 303 B; textos do programa de hoje) ---------- */
+function deslizante(rot, v, max, txt, dica){
+  return '<span class="dica">' + rot + '</span><span class="sl" data-a="deslizante"><i style="width:' + (v / max * 100) + '%"></i><em style="left:' + (v / max * 100) + '%"></em></span><span class="num">' + txt + '</span>' +
+    (dica ? '<span class="dica2">' + dica + '</span>' : '');
+}
+/* ---------- conteúdo dos painéis ---------- */
+function sec(nome, corpo, extra, id){ return '<div class="sec"' + (id ? ' data-sec="' + id + '"' : '') + '><div class="rot">' + nome + (extra ? '<span>' + extra + '</span>' : '') + '</div>' + corpo + '</div>'; }
+/* parte que abre e fecha (jeito "B"): título, resumo do que está escolhido e a seta */
+function parte(id, nome, resumo, corpo, lj){
+  var on = !!st.partes[id];
+  /* Rodada 10: com a parte aberta o resumo some (o que está escolhido já aparece embaixo, e os nomes novos são compridos) */
+  return '<div class="parte' + (on ? ' on' : '') + '" data-sec="' + id + '"><div class="pth" data-parte="' + id + '"><span class="chev">' + I(on ? IC.baixo : IC.dir, 14) + '</span><b>' + nome + '</b><small' + (lj ? ' class="lj"' : '') + '>' + (on ? '' : resumo) + '</small></div>' +
+    (on ? '<div class="ptb">' + corpo + '</div>' : '') + '</div>';
+}
+function conteudo(id){
+  if (id === 'revisar') return conteudoRevisar();
+  if (id === 'automatico') return conteudoAuto();
+  if (id === 'props') return conteudoProps();
+  if (id === 'filtro') return conteudoFiltro();
+  return conteudoHist();
+}
+
+/* ----- Para revisar ----- */
+function linhaRev(p){
+  return '<div class="rc' + (p === st.pag ? ' on' : '') + '" data-pg="' + p + '"><div class="rm">' + paginaHTML(LIVRO, p, 34, classeDe(p)) + '</div><div><b>Página ' + p + '</b>' +
+    '<span class="lj">' + REV[p].t + '</span><small>' + REV[p].d + '</small></div></div>';
+}
+function conteudoRevisar(){
+  var pend = pendentes(), n = pend.length, h = '';
+  var pe = n ? '<button class="b largo" data-a="Ver as ' + n + ' em tela cheia">ver as ' + n + ' em tela cheia</button>' : '';
+  if (!n) return {corpo:'<p class="pi">nada pendente</p>', pe:''};
+  /* Rodada 10 (CFG.rev 'd'): as duas listas, com um jeito de trocar entre elas (CFG.troca) */
+  var d = CFG.rev === 'd', topo = d ? trocaHTML() : '';
+  if (CFG.rev === 'a' || (d && st.modo === 'pagina')){
+    h = topo + '<p class="pi">' + n + ' páginas para você olhar, na ordem do livro. Clique numa para ir até ela.</p>';
+    pend.forEach(function(p){ h += linhaRev(p); });
+    return {corpo:h, pe:pe};
+  }
+  /* motivos, na ordem da primeira página de cada um */
+  var mot = [], por = {};
+  pend.forEach(function(p){ var t = REV[p].t; if (!por[t]){ por[t] = []; mot.push(t); } por[t].push(p); });
+  if (CFG.rev === 'b' || d){
+    h = topo + '<p class="pi">' + n + ' páginas para você olhar, juntas pelo motivo. Clique no motivo para ir à primeira; nos números, para ir a cada uma.</p>';
+    mot.forEach(function(t, i){
+      var ps = por[t], aberto = st.gAbertos[t] !== undefined ? st.gAbertos[t] : true, aqui = ps.indexOf(st.pag) >= 0;
+      h += '<div class="gr' + (aqui ? ' on' : '') + '"><div class="grh" data-irmot="' + i + '"><span class="chev" data-abremot="' + i + '" title="' + (aberto ? 'fechar' : 'abrir') + '">' + I(aberto ? IC.baixo : IC.dir, 14) + '</span><b>' + t + '</b><span class="cnt">' + ps.length + '</span></div>' +
+        (aberto ? '<div class="grb"><small>' + REV[ps[0]].d + '</small><div class="chips">' + ps.map(function(p){ return '<span class="chip' + (p === st.pag ? ' on' : '') + '" data-pg="' + p + '">página ' + p + '</span>'; }).join('') + '</div></div>' : '') + '</div>';
+    });
+    st._mot = mot; st._por = por;
+    return {corpo:h, pe:pe};
+  }
+  /* c: botões de motivo em cima, lista por página embaixo */
+  st._mot = mot;
+  var m = st.motivo !== null && mot[st.motivo] ? mot[st.motivo] : null;
+  h = '<div class="mot"><span class="' + (m ? '' : 'on') + '" data-motivo="">Todos<b>' + n + '</b></span>';
+  mot.forEach(function(t, i){ h += '<span class="' + (m === t ? 'on' : '') + '" data-motivo="' + i + '">' + t + '<b>' + por[t].length + '</b></span>'; });
+  h += '</div>';
+  var lista = m ? por[m] : pend;
+  h += '<p class="pi pq" style="margin:0 0 8px">' + (m ? lista.length + ' com “' + m + '”. ' : '') + 'Clique numa página para ir até ela.</p>';
+  lista.forEach(function(p){ h += linhaRev(p); });
+  return {corpo:h, pe:pe};
+}
+
+/* Rodada 10: os três jeitos de trocar entre "por página" e "por motivo" */
+function trocaHTML(){
+  var pg = st.modo === 'pagina';
+  if (CFG.troca === 'a') return '<div class="abas"><span class="' + (pg ? 'on' : '') + '" data-modo="pagina">Por página</span><span class="' + (pg ? '' : 'on') + '" data-modo="motivo">Por motivo</span></div>';
+  if (CFG.troca === 'b') return '<div class="trocar" data-a="trocaModo"><b>Juntar pelo motivo<small>' + (pg ? 'desligado: uma linha por página, na ordem do livro' : 'ligado: um bloco por motivo, com os números das páginas') + '</small></b><span class="ch' + (pg ? '' : ' on') + '"></span></div>';
+  var it = function(id, nome, frase){ return '<div class="mi" data-modo="' + id + '"><span class="vk">' + (st.modo === id ? I(IC.ok, 13) : '') + '</span><span>' + nome + '<small>' + frase + '</small></span></div>'; };
+  return '<div class="ordm"><span>Mostrar:</span><div class="sel2" data-a="ordm" style="flex:1">' + (pg ? 'por página, na ordem do livro' : 'juntas pelo motivo') + ' ' + I(st.ordm ? IC.cima : IC.baixo, 14) + '</div>' +
+    (st.ordm ? '<div class="m3">' + it('pagina', 'Por página', 'uma linha por página, com a miniatura, na ordem do livro') + it('motivo', 'Por motivo', 'um bloco por motivo, com os números das páginas') + '</div>' : '') + '</div>';
+}
+
+/* ----- Propriedades / Marcar como ----- */
+function naAreaHTML(){
+  var novos = ['Pintar por cima', 'Tinta com a cor original, papel branco', 'Tinta preta, fundo original'];
+  return novos.map(function(t, i){ var k = 'novo' + i; return '<button class="b mc' + (st.marcaComo === k ? ' on' : '') + '" data-marca="' + k + '">' + t + '<span class="nv2">novo</span></button>'; }).join('') +
+    '<div class="lin" style="margin-top:6px"><button class="b pq" data-a="copiar a área">copiar</button><button class="b pq" data-a="colar a área">colar</button><button class="b pq" data-a="mover a área">mover</button></div>';
+}
+function pedacoHTML(){
+  return '<div class="avisop">' + I(IC.aviso, 14) + '<span>Sobrou papel em volta da figura (12%): pode sair uma faixa.</span></div>' +
+    '<button class="b" data-a="Ajustar o pedaço à figura" style="display:flex;align-items:center;gap:8px;width:100%;justify-content:center">' + I(IC.ajustar, 16) + 'Ajustar o pedaço à figura</button>';
+}
+function marcacaoHTML(){
+  return '<div class="lin"><button class="b pq" data-a="detectar automaticamente">detectar automaticamente</button><button class="b pq" data-a="mostrar as áreas achadas">mostrar as áreas achadas</button></div>' +
+    '<div class="rot" style="margin-top:2px;font-weight:400">Levar esta marcação para</div><div class="lin"><button class="b pq" data-a="usar em todas">usar em todas</button><button class="b pq" data-a="só nas próximas">só nas próximas</button></div>';
+}
+function fotoHTML(){
+  return '<div class="cklin" data-a="foto"><span class="cx' + (st.foto ? ' on' : '') + '">' + (st.foto ? I(IC.ok, 12) : '') + '</span>Esta página tem foto</div>' +
+    '<div class="lin" style="margin-top:4px"><button class="b pq" data-a="usar em todas (foto)">usar em todas</button><button class="b pq" data-a="só nas próximas (foto)">só nas próximas</button></div>';
+}
+function propsMarcarA(){
+  return sec('Marcar como', marcarComoHTML(), 'o que você marcar agora', 'marcar') +
+    sec('Na área marcada', naAreaHTML(), '', 'area') +
+    sec('Pedaço', pedacoHTML(), '', 'pedaco') +
+    sec('Marcação desta página', marcacaoHTML(), '', 'marcacao') +
+    sec('Foto', fotoHTML(), '', 'foto');
+}
+function conteudoProps(){
+  var nomeMarca = {gravura:'gravura ou foto', letra:'letra e traço', papel:'papel', novo0:'Pintar por cima', novo1:'Tinta com a cor original…', novo2:'Tinta preta, fundo original'}[st.marcaComo];
+  if (CFG.props === 'b'){
+    return {corpo:
+      parte('marcar', 'Marcar como', nomeMarca, marcarComoHTML()) +
+      parte('area', 'Na área marcada', 'copiar · colar · mover', naAreaHTML()) +
+      parte('pedaco', 'Pedaço', 'sobrou papel (12%)', pedacoHTML(), true) +
+      parte('marcacao', 'Marcação desta página', 'detectar · levar', marcacaoHTML()) +
+      parte('foto', 'Foto', st.foto ? 'tem foto' : 'sem foto', fotoHTML()), pe:''};
+  }
+  if (CFG.props === 'c') return conteudoPropsC();
+  return {corpo:propsMarcarA(), pe:''};
+}
+
+/* ----- Filtro da página ----- */
+function cartoesHTML(fila){
+  var w = fila ? 50 : 66, f0 = filtroDe(st.pag), h = '<div class="fc' + (fila ? ' fila' : '') + '">';
+  FILTROS.forEach(function(F){ h += '<div class="' + (F.id === f0 ? 'on' : '') + '" data-filtro="' + F.id + '" title="' + F.sub + ' · tecla ' + F.k + '">' + paginaHTML(LIVRO, st.pag, w, classeDe(st.pag, F.id)) + F.nome + '<small>tecla ' + F.k + '</small></div>'; });
+  return h + '</div>';
+}
+function ajusteHTML(){
+  var f = filtroDe(st.pag), A = AJUSTE[f];
+  if (!A) return '<p class="pi pq" style="margin:0">O Original não tem ajuste.</p>';
+  var h = '<div class="med"><span>' + A[1] + '</span><span class="trilho">';
+  for (var i = 0; i < 5; i++) h += '<i style="left:' + (i * 25) + '%" data-aj="' + i + '"></i>';
+  return h + '<em style="left:' + (st.ajuste * 25) + '%"></em></span><span>' + A[2] + '</span></div><div class="medv">' + PALAVRAS[st.ajuste] + '</div>';
+}
+function amostraMisto(j){
+  return '<div class="am ' + j + '"><i class="cap"></i><i class="l" style="top:6px;width:42px"></i><i class="l" style="top:12px;width:46px"></i><i class="l" style="top:18px;width:30px"></i>' +
+    '<i class="l" style="left:5px;top:27px;width:22px"></i><i class="l" style="left:5px;top:33px;width:20px"></i><i class="l" style="left:5px;top:39px;width:22px"></i><i class="l" style="left:5px;top:45px;width:16px"></i><i class="mch"></i><i class="grv"></i></div>';
+}
+function amostraPont(n){
+  var h = '<div class="am pont"><i class="l" style="left:6px;top:8px;width:40px;height:4px"></i><i class="l" style="left:6px;top:20px;width:34px;height:4px"></i><i class="l" style="left:6px;top:32px;width:38px;height:4px"></i>';
+  for (var i = 0; i < n; i++) h += '<i class="d' + (R(i + 7) < .3 ? ' g' : '') + '" style="left:' + Math.round(3 + R(i * 3 + 1) * 40) + 'px;top:' + Math.round(3 + R(i * 5 + 2) * 42) + 'px"></i>';
+  return h + '</div>';
+}
+function soLetrasHTML(){
+  var on = mistoDe(st.pag);
+  var h = '<div class="cklin" data-a="misto"><span class="cx' + (on ? ' on' : '') + '">' + (on ? I(IC.ok, 12) : '') + '</span><b style="color:var(--strong)">Só as letras</b></div>' +
+    '<p class="pi pq" style="margin:2px 0 8px 24px">no Preto e branco, só as letras viram preto e branco; gravuras, fotos, molduras e iluminuras ficam como no original</p>';
+  if (!on) return h;
+  var J = JEITOS.filter(function(x){ return x.id === st.jeito; })[0];
+  if ('nrmp'.indexOf(CFG.escolha) >= 0){
+    h += jeitosR10();
+  } else if (CFG.escolha === 'a'){
+    JEITOS.forEach(function(x){ h += '<div class="op1' + (x.id === st.jeito ? ' on' : '') + '" data-jeito="' + x.id + '"><span class="bol' + (x.id === st.jeito ? ' on' : '') + '"></span><div><b>' + x.nome + (x.fab ? '<span class="fab">de fábrica</span>' : '') + '</b><small>' + x.frase + '</small></div></div>'; });
+  } else if (CFG.escolha === 'b'){
+    h += '<div class="bts">' + JEITOS.map(function(x){ return '<span class="' + (x.id === st.jeito ? 'on' : '') + '" data-jeito="' + x.id + '">' + x.nome + (x.fab ? '<small>de fábrica</small>' : '') + '</span>'; }).join('') + '</div><div class="frase">' + J.frase + '</div>';
+  } else {
+    h += '<div class="cts">' + JEITOS.map(function(x){ return '<div class="' + (x.id === st.jeito ? 'on' : '') + '" data-jeito="' + x.id + '">' + amostraMisto(x.id) + x.nome + (x.fab ? '<small>de fábrica</small>' : '') + '</div>'; }).join('') + '</div><div class="frase">' + J.frase + '</div>';
+  }
+  h += '<span class="ln" data-a="maisM">' + (st.maisM ? 'Menos opções' : 'Mais opções') + '</span>';
+  if (st.maisM){
+    var r = function(on2, t){ return '<div class="op2' + (on2 ? ' on' : '') + '"><span class="bol' + (on2 ? ' on' : '') + '"></span>' + t + '</div>'; };
+    h += '<div class="subr" style="margin-left:0">Papel de dentro das gravuras</div>' + r(1, 'branco <span class="fab">de fábrica</span>') + r(0, 'como foi escaneado') +
+      '<div class="subr" style="margin-left:0;margin-top:6px">Letras dentro de molduras e iluminuras</div>' + r(1, 'com a cor delas e papel branco atrás <span class="fab">de fábrica</span>') + r(0, 'com a cor delas e o fundo como foi escaneado') + r(0, 'pretas');
+  }
+  return h;
+}
+/* ---------- Rodada 10: jeitos do "Só as letras" e do limpar, com os nomes do conjunto (NM) ---------- */
+var FAB_J = 'forte', ORDEM_J = ['tudo', 'forte', 'texto'];
+function fabTag(){ return '<span class="fab">de fábrica</span>'; }
+function vk(){ return '<span class="vk">' + I(IC.ok, 15) + '</span>'; }
+function cabJ(){ return NM.jcab ? '<div class="jcab">' + NM.jcab + ' <small>' + NM.jcabs + '</small></div>' : ''; }
+function jeitosR10(){
+  var h = '', E = CFG.escolha, j = st.jeito;
+  if (E === 'n'){ /* pergunta 1: lista dos nomes com amostra e frase */
+    h += cabJ();
+    ['forte', 'tudo', 'texto'].forEach(function(id){
+      h += '<div class="nl' + (id === j ? ' on' : '') + '" data-jeito="' + id + '">' + amostraJ(id, 50) + '<div><b>' + NM[id][0] + (id === FAB_J ? fabTag() : '') + '</b><small>' + NM[id][1] + '</small></div>' + vk() + '</div>';
+    });
+    return h;
+  }
+  if (E === 'r'){ /* régua: fica mais <-> fica menos */
+    var pos = {tudo:0, forte:50, texto:100};
+    h += '<div class="jcab">' + (NM.jcab || 'Fora do texto achado:') + ' <small>' + (NM.jcabs || 'as gravuras ficam sempre') + '</small></div>' +
+         '<div class="rg"><div class="ponta"><span>fica mais</span><span>fica menos</span></div><div class="trk"><i class="ch2" style="width:' + pos[j] + '%"></i>';
+    ORDEM_J.forEach(function(id){ h += '<span class="mk2' + (id === j ? ' on' : '') + '" data-jeito="' + id + '" style="left:' + pos[id] + '%" title="' + NM[id][0] + '"></span>'; });
+    h += '</div><div class="rots">';
+    ORDEM_J.forEach(function(id){ h += '<span class="' + (id === j ? 'on' : '') + '" data-jeito="' + id + '" style="left:' + pos[id] + '%">' + NM[id][0] + (id === FAB_J ? '<small>de fábrica</small>' : '') + '</span>'; });
+    h += '</div></div><div class="esc">' + amostraJ(j, 56) + '<div><b>' + NM[j][0] + '</b><small>' + NM[j][1] + '</small></div></div>';
+    return h;
+  }
+  if (E === 'm'){ /* menu com amostra */
+    h += cabJ() + '<div class="mamo' + (st.mpop === 'letras' ? ' on' : '') + '" data-a="mpop-letras">' + amostraJ(j, 48) + '<b>' + NM[j][0] + (j === FAB_J ? '<small>de fábrica</small>' : '<small>&nbsp;</small>') + '</b><span class="sv">' + I(st.mpop === 'letras' ? IC.cima : IC.baixo, 16) + '</span>';
+    if (st.mpop === 'letras'){
+      h += '<div class="mpop">';
+      ['forte', 'tudo', 'texto'].forEach(function(id){ h += '<div class="mit' + (id === j ? ' on' : '') + '" data-jeito="' + id + '">' + amostraJ(id, 48) + '<div><b>' + NM[id][0] + (id === FAB_J ? fabTag() : '') + '</b><small>' + NM[id][1] + '</small></div>' + (id === j ? '<span class="vk">' + I(IC.ok, 14) + '</span>' : '') + '</div>'; });
+      h += '</div>';
+    }
+    h += '</div><div class="frase2">' + NM[j][1] + '</div>';
+    return h;
+  }
+  /* E === 'p': perguntas de sim ou não, com chave */
+  var guarda = j !== 'texto', escuro = j === 'forte';
+  h += '<div class="pq2" data-a="chJ1"><span class="ch' + (guarda ? ' on' : '') + '"></span><div class="tx"><b>Guardar o que está fora do texto</b><small>música, letra grande, desenho, manchas (as gravuras ficam sempre)</small></div></div>' +
+       '<div class="pq2 sub' + (guarda ? '' : ' cinza') + '" data-a="chJ2"><span class="ch' + (guarda && escuro ? ' on' : '') + '"></span><div class="tx"><b>Só o que é escuro como as letras</b><small>a mancha clara sai</small></div></div>' +
+       '<div class="resp">Fica assim: ' + NM[j][0] + (j === FAB_J ? ' (de fábrica)' : '') + '</div>';
+  return h;
+}
+function pontR10(){
+  var h = '<p class="ajuda">' + NM.pfr + '</p>', E = CFG.escolha, p = st.pont, ehST = ['pouco', 'normal', 'muito'].indexOf(p) >= 0;
+  var forcas = function(ativo){
+    return '<div class="forcas">' + ['pouco', 'normal', 'muito'].map(function(id, i){
+      return '<span class="' + (p === id ? 'on' : '') + (ativo ? '' : ' off') + '"' + (ativo ? ' data-pont="' + id + '"' : '') + '>' + NM.forcas[i] + '</span>'; }).join('') +
+      '</div><div style="font-size:11px;color:var(--faint);margin-top:3px">a força · ao escolher, começa em ' + NM.forcas[0] + '</div>';
+  };
+  if (E === 'n'){
+    h += '<div class="nl' + (p === 'desl' ? ' on' : '') + '" data-pont="desl">' + amostraP('desl', 54) + '<div><b>' + NM.desl[0] + '</b><small>' + NM.desl[1] + '</small></div>' + vk() + '</div>' +
+         '<div class="nl' + (p === 'nosso' ? ' on' : '') + '" data-pont="nosso">' + amostraP('nosso', 54) + '<div><b>' + NM.nosso[0] + '</b><small>' + NM.nosso[1] + '</small></div>' + vk() + '</div>' +
+         '<div class="nl' + (ehST ? ' on' : '') + '" data-pont="' + (ehST ? p : 'pouco') + '">' + amostraP('st', 54) + '<div><b>' + NM.st[0] + '</b><small>' + NM.st[1] + '</small>' + forcas(true) + '</div>' + vk() + '</div>';
+    return h;
+  }
+  if (E === 'r'){
+    var pos = {desl:0, pouco:33.33, normal:66.67, muito:100}, nosso = p === 'nosso', rot = {desl:NM.desl[0], pouco:NM.forcas[0], normal:NM.forcas[1], muito:NM.forcas[2]};
+    h += '<div class="jcab">' + NM.st[0] + ' <small>pingo do i e pontuação ficam</small></div><div class="rg' + (nosso ? ' cinza' : '') + '"><div class="ponta"><span>apaga menos</span><span>apaga mais</span></div><div class="trk"><i class="ch2" style="width:' + (nosso ? 0 : pos[p]) + '%"></i>';
+    ['desl', 'pouco', 'normal', 'muito'].forEach(function(id){ h += '<span class="mk2' + (id === p ? ' on' : '') + '" data-pont="' + id + '" style="left:' + pos[id] + '%" title="' + rot[id] + '"></span>'; });
+    h += '</div><div class="rots">';
+    ['desl', 'pouco', 'normal', 'muito'].forEach(function(id){ h += '<span class="' + (id === p ? 'on' : '') + '" data-pont="' + id + '" style="left:' + pos[id] + '%">' + rot[id] + (id === 'pouco' ? '<small>de fábrica</small>' : '') + '</span>'; });
+    h += '</div></div>' +
+      '<div class="cklin" data-pont="' + (nosso ? 'pouco' : 'nosso') + '" style="margin:2px 0 8px"><span class="cx' + (nosso ? ' on' : '') + '">' + (nosso ? I(IC.ok, 12) : '') + '</span><span>' + NM.nosso[0] + ' <small>(some até pingo do i)</small></span></div>' +
+      '<div class="esc">' + amostraP(nosso ? 'nosso' : (p === 'desl' ? 'desl' : 'st'), 56) + '<div><b>' + nomePont(p) + '</b><small>' + (p === 'desl' ? NM.desl[1] : nosso ? NM.nosso[1] : NM.st[1]) + '</small></div></div>';
+    return h;
+  }
+  if (E === 'm'){
+    var mod = p === 'desl' ? 'desl' : p === 'nosso' ? 'nosso' : 'st';
+    h += '<div class="mamo' + (st.mpop === 'pontinhos' ? ' on' : '') + '" data-a="mpop-pontinhos">' + amostraP(mod, 52) + '<b>' + NM[mod][0] + '<small>' + (ehST ? 'força: ' + forcaDe(p) : p === 'desl' ? 'de fábrica' : '&nbsp;') + '</small></b><span class="sv">' + I(st.mpop === 'pontinhos' ? IC.cima : IC.baixo, 16) + '</span>';
+    if (st.mpop === 'pontinhos'){
+      h += '<div class="mpop">' +
+        '<div class="mit' + (p === 'desl' ? ' on' : '') + '" data-pont="desl">' + amostraP('desl', 52) + '<div><b>' + NM.desl[0] + fabTag() + '</b><small>' + NM.desl[1] + '</small></div>' + (p === 'desl' ? '<span class="vk">' + I(IC.ok, 14) + '</span>' : '') + '</div>' +
+        '<div class="mit' + (p === 'nosso' ? ' on' : '') + '" data-pont="nosso">' + amostraP('nosso', 52) + '<div><b>' + NM.nosso[0] + '</b><small>' + NM.nosso[1] + '</small></div>' + (p === 'nosso' ? '<span class="vk">' + I(IC.ok, 14) + '</span>' : '') + '</div>' +
+        '<div class="mit' + (ehST ? ' on' : '') + '" data-pont="' + (ehST ? p : 'pouco') + '">' + amostraP('st', 52) + '<div><b>' + NM.st[0] + '</b><small>' + NM.st[1] + '</small>' + forcas(true) + '</div>' + (ehST ? '<span class="vk">' + I(IC.ok, 14) + '</span>' : '') + '</div>' +
+        '</div>';
+    }
+    h += '</div><div class="frase2">' + NM[mod][1] + '</div>';
+    return h;
+  }
+  /* E === 'p' */
+  var liga = p !== 'desl', guarda = liga && p !== 'nosso';
+  h += '<div class="pq2" data-a="chP1"><span class="ch' + (liga ? ' on' : '') + '"></span><div class="tx"><b>Apagar os pontos</b><small>desligado: os pontos ficam como estão</small></div></div>' +
+       '<div class="pq2 sub' + (liga ? '' : ' cinza') + '" data-a="chP2"><span class="ch' + (guarda ? ' on' : '') + '"></span><div class="tx"><b>Guardar pingo do i, vírgula e tracinho</b><small>desligado: apaga todo ponto pequeno, até o pingo do i; a borda da letra fica lisa</small></div></div>' +
+       '<div class="pq2 sub' + (guarda ? '' : ' cinza') + '" style="cursor:default"><div class="tx">' + forcas(guarda) + '</div></div>' +
+       '<div class="resp">Fica assim: ' + nomePont(p) + (p === 'pouco' ? ' (de fábrica)' : '') + '</div>';
+  return h;
+}
+function pontinhosHTML(){
+  var h = '';
+  if ('nrmp'.indexOf(CFG.escolha) >= 0) return pontR10();
+  if (CFG.escolha === 'a'){
+    var r = function(P){ return '<div class="op2' + (P.id === st.pont ? ' on' : '') + '" data-pont="' + P.id + '"' + (P.st ? ' style="padding-left:24px"' : '') + '><span class="bol' + (P.id === st.pont ? ' on' : '') + '"></span>' + P.nome + (P.fab ? '<span class="fab">de fábrica</span>' : '') + '</div>'; };
+    h += r(PONT[0]) + r(PONT[1]) + '<div class="subr">do ScanTailor:</div>' + r(PONT[2]) + r(PONT[3]) + r(PONT[4]);
+  } else if (CFG.escolha === 'b'){
+    var bt = function(P){ return '<span class="' + (P.id === st.pont ? 'on' : '') + '" data-pont="' + P.id + '">' + P.nome + (P.fab ? '<small>de fábrica</small>' : '') + '</span>'; };
+    h += '<div class="bts">' + bt(PONT[0]) + bt(PONT[1]) + '</div><div class="subr" style="margin-left:0">do ScanTailor:</div><div class="bts">' + bt(PONT[2]) + bt(PONT[3]) + bt(PONT[4]) + '</div>';
+  } else {
+    h += '<div class="stl"><span>do ScanTailor</span></div><div class="cts" style="gap:4px">' + PONT.map(function(P){ return '<div class="' + (P.id === st.pont ? 'on' : '') + '" data-pont="' + P.id + '" style="padding:3px">' + amostraPont(P.d) + P.nome + (P.fab ? '<small>de fábrica</small>' : '') + '</div>'; }).join('') + '</div>' +
+      '<p class="pi pq" style="margin:0">Cada quadrinho mostra um pedaço desta página, aumentado, com aquele jeito.</p>';
+  }
+  return h;
+}
+function maisAjustesHTML(){
+  return '<div class="rot" style="font-weight:400;margin-top:2px">Jeito do preto e branco</div><div class="lin"><div class="sel2">Automático ' + I(IC.baixo, 14) + '</div></div>' +
+    '<div class="cklin"><span class="cx"></span>Letra clara em fundo escuro</div><div class="cklin"><span class="cx"></span>Letras com a cor delas</div>';
+}
+function pedacoFiltroHTML(){
+  var ops = [['mesmo', 'o mesmo da página'], ['or', 'Original'], ['pb', 'Preto e branco'], ['me', 'Melhorar'], ['mp', 'Mágico pro']];
+  return '<div class="chips" style="margin-bottom:4px">' + ops.map(function(o){ return '<span class="chip' + (st.pedaco === o[0] ? ' on' : '') + '" data-pedaco="' + o[0] + '">' + o[1] + '</span>'; }).join('') + '</div>' +
+    '<p class="pi pq">vale para o que você marcar daqui em diante</p>';
+}
+function apagarHTML(){ return '<div class="sepv" style="margin-top:14px"></div><div style="display:flex;align-items:center;gap:8px"><span class="pi pq" style="margin:0;flex:1">Tirar esta página do PDF final</span><button class="b vm pq" data-a="apagar página">apagar página</button></div>'; }
+function aplicarHTML(){
+  return '<div class="rot" style="margin-bottom:5px">Aplicar em</div><div class="lin" style="margin-bottom:0"><button class="b az" data-a="só nesta">só nesta</button><button class="b" data-a="todas">todas</button><button class="b" data-a="só nas próximas">só nas próximas</button></div>' +
+    '';
+}
+function conteudoFiltro(){
+  var f = filtroDe(st.pag), pb = f === 'pb', F = filtro(f), A = AJUSTE[f];
+  /* Rodada 10: nomes do conjunto escolhido (CFG.nomes) */
+  var pontRes = nomePont(st.pont), jeitoNome = nomeJeito(st.jeito);
+  var pedNome = {mesmo:'o mesmo da página', or:'Original', pb:'Preto e branco', me:'Melhorar', mp:'Mágico pro'}[st.pedaco];
+  if (CFG.filtro === 'b'){
+    var h = cartoesHTML(true) + (st.botaoTitulo ? '' : '<button class="b bcheia" data-a="cheia" title="abre a página nos quatro filtros, grandes, com os ajustes de cada um">' + I(IC.cheia, 15) + 'ver os filtros em tela cheia</button>') +
+      parte('ajuste', 'Ajuste', A ? A[0] + ': ' + PALAVRAS[st.ajuste] : 'não tem', ajusteHTML());
+    if (pb) h += parte('letras', 'Só as letras', mistoDe(st.pag) ? jeitoNome : 'desligado', soLetrasHTML()) +
+      parte('pontinhos', NM.pf, pontRes, pontinhosHTML()) +
+      parte('maisaj', 'Mais ajustes', 'Automático', maisAjustesHTML());
+    h += parte('pedaco', 'Só neste pedaço', pedNome, pedacoFiltroHTML()) + apagarHTML();
+    return {corpo:h, pe:aplicarHTML()};
+  }
+  var h2 = CFG.filtro === 'c' ? '<div class="fsel">Filtro: <b>' + F.nome + '</b><small>tecla ' + F.k + '</small></div><p class="pi pq" style="margin:0 0 12px">As quatro versões desta página estão na área da página: clique na que preferir.</p>'
+                              : '<div class="sec" data-sec="cartoes">' + cartoesHTML(false) + '</div>';
+  h2 += sec(A ? A[0] : 'Ajuste', ajusteHTML(), '', 'ajuste');
+  if (pb){
+    h2 += '<div class="sec" data-sec="letras">' + soLetrasHTML() + '</div>' +
+          sec(NM.pf, pontinhosHTML(), '', 'pontinhos') +
+          '<div class="sec" data-sec="maisaj"><span class="ln" data-a="maisAj" style="margin:0">' + (st.maisAj ? 'Menos ajustes' : 'Mais ajustes') + '</span>' + (st.maisAj ? '<div style="margin-top:6px">' + maisAjustesHTML() + '</div>' : '') + '</div>';
+  }
+  h2 += sec('Só neste pedaço', pedacoFiltroHTML(), '', 'pedaco') + apagarHTML();
+  return {corpo:h2, pe:aplicarHTML()};
+}
+
+/* ----- Histórico ----- */
+function histLista(){
+  var h = '';
+  HIST.forEach(function(t, i){ h += '<div class="hi' + (i === st.hpos ? ' on' : '') + (i > st.hpos ? ' desf' : '') + '" data-h="' + i + '">' + t + (i > st.hpos ? '<small>desfeita</small>' : '') + '</div>'; });
+  return h;
+}
+function conteudoHist(){
+  var h = '<div class="hbt"><button class="b' + (st.hpos > 0 ? '' : ' off') + '" data-a="desfazer">' + I(IC.desfazer, 15) + 'Desfazer</button><button class="b' + (st.hpos < HIST.length - 1 ? '' : ' off') + '" data-a="refazer">Refazer' + I(IC.refazer, 15) + '</button></div>' +
+    '<p class="pi pq" style="margin:-4px 0 10px;text-align:center">Ctrl+Z desfaz · Ctrl+Shift+Z refaz</p>' + histLista();
+  return {corpo:h, pe:'<p class="pi pq" style="margin:0">Clique numa ação para voltar o trabalho até ali. As desfeitas ficam cinza até você fazer outra coisa.</p>'};
+}
+function desfazerBarraHTML(){
+  if (CFG.hist === 'a') return '';
+  var h = '<span class="ud"><span class="ub' + (st.hpos > 0 ? '' : ' off') + '" data-a="desfazer" title="Desfazer: ' + HIST[st.hpos] + ' (Ctrl+Z)">' + I(IC.desfazer, 15) + '</span>' +
+    '<span class="ub' + (st.hpos < HIST.length - 1 ? '' : ' off') + '" data-a="refazer" title="Refazer (Ctrl+Shift+Z)">' + I(IC.refazer, 15) + '</span>';
+  if (CFG.hist === 'b') h += '<span class="ub' + (st.hpop ? ' on' : '') + '" data-a="hpop" title="ver a lista do que foi feito">' + I(IC.historico, 14) + I(IC.cima, 11) + '</span>' +
+    (st.hpop ? '<div class="hpop"><div class="ht">Histórico · clique numa ação para voltar o trabalho até ali</div>' + histLista() + '</div>' : '');
+  else h += '<span class="ub' + (st.abertos.indexOf('hist') >= 0 ? ' on' : '') + '" data-ic="hist" title="abrir o painel Histórico">' + I(IC.historico, 14) + '</span>';
+  return h + '</span>';
+}
+
+/* ---------- painel aberto e coluna de ícones da direita ---------- */
+function tituloPainel(id){
+  var P = painel(id);
+  if (id === 'revisar'){ var n = pendentes().length; return P.nome + (n ? '<span class="bd">' + n + '</span>' : ''); }
+  if (id === 'filtro') return P.nome + ' <small>página ' + st.pag + '</small>';
+  if (id === 'props' && CFG.props === 'c') return P.nome + ' <small>' + FERR[st.ferr].nome + '</small>';
+  if (id === 'props') return P.nome + ' <small>marcar a página ' + st.pag + '</small>';
+  return P.nome;
+}
+function blocoPainel(id, meio){
+  var c = conteudo(id);
+  var bt = id === 'filtro' && st.botaoTitulo ? '<span class="x" data-a="cheia" title="ver os filtros em tela cheia" style="color:var(--strong);background:var(--btn)">' + I(IC.cheia, 15) + '</span>' : '';
+  return '<div class="pdx' + (meio ? ' meio' : '') + '"><div class="ph">' + tituloPainel(id) + bt + '<span class="x" data-ic="' + id + '" title="fechar"' + (bt ? ' style="margin-left:4px"' : '') + '>' + I(IC.x, 16) + '</span></div>' +
+    '<div class="pc" data-pc="' + id + '">' + c.corpo + '</div>' + (c.pe ? '<div class="pp">' + c.pe + '</div>' : '') + '</div>';
+}
+function painelHTML(){
+  if (!st.abertos.length) return '';
+  return '<div class="pd' + (CFG.abre === 'b' ? ' sobre' : '') + '">' + st.abertos.map(function(id){ return blocoPainel(id, st.abertos.length > 1); }).join('') + '</div>';
+}
+function direitaHTML(){
+  if (!st.icones) return '<div class="ibf"><span class="sb" data-a="icones" title="mostrar os ícones">' + I(IC.dEsq, 13) + '</span></div>';
+  var h = CFG.abre !== 'b' ? painelHTML() : '';
+  h += '<div class="ib"><span class="sb" data-a="icones" title="esconder os ícones">' + I(IC.dDir, 14) + '</span><hr>';
+  PAINEIS.forEach(function(P){ var n = P.id === 'revisar' ? pendentes().length : 0; h += '<div class="t' + (st.abertos.indexOf(P.id) >= 0 ? ' on' : '') + '" data-ic="' + P.id + '" title="' + P.nome + '">' + I(IC[P.ic], 19) + (n ? '<span class="bd">' + n + '</span>' : '') + '</div>'; });
+  return h + '</div>';
+}
+
+/* ---------- Rodada 10: filtros em tela cheia (pergunta 3) ---------- */
+var FRASE_F = {or:'sem mexer: a página como foi escaneada', pb:'tira o amarelado: letras pretas no papel branco', me:'mantém a cor e clareia o fundo', mp:'cor viva'};
+function filCheia(){ return st.fil || filtroDe(st.pag); }
+/* ajuste de um filtro (5 marcas), com valor guardado por filtro */
+function ajusteMini(fid){
+  var A = AJUSTE[fid]; if (!A) return '<p class="pi pq" style="margin:0">O Original não tem ajuste.</p>';
+  st.ajs = st.ajs || {}; var v = st.ajs[fid] !== undefined ? st.ajs[fid] : 2, h = '<div class="med"><span>' + A[1] + '</span><span class="trilho">';
+  for (var i = 0; i < 5; i++) h += '<i style="left:' + (i * 25) + '%" data-ajf="' + fid + ':' + i + '"></i>';
+  return h + '<em style="left:' + (v * 25) + '%"></em></span><span>' + A[2] + '</span></div>';
+}
+/* opções de um filtro: no A em poucas linhas; no B e no C, completas (as mesmas partes do painel) */
+function opcoesFiltro(fid, curto){
+  var A = AJUSTE[fid], h = '';
+  if (curto){
+    if (!A) return '<div class="lc"><span>' + FRASE_F.or + '</span></div><p class="pi pq" style="margin:0">O Original não tem ajuste.</p>';
+    h += '<div class="lc"><span>' + A[0] + '</span><div style="flex:1">' + ajusteMini(fid) + '</div></div>';
+    if (fid === 'pb'){
+      var on = mistoDe(st.pag);
+      h += '<div class="lc"><span class="cklin" data-a="misto" style="padding:0"><span class="cx' + (on ? ' on' : '') + '">' + (on ? I(IC.ok, 12) : '') + '</span>Só as letras</span><div class="sel2' + (on ? '' : ' off') + '" data-a="Escolher o jeito do Só as letras">' + (on ? nomeJeito(st.jeito) : 'desligado') + ' ' + I(IC.baixo, 13) + '</div></div>' +
+           '<div class="lc"><span>' + NM.pf + '</span><div class="sel2" data-a="Escolher o jeito de apagar">' + nomePont(st.pont) + ' ' + I(IC.baixo, 13) + '</div></div>' +
+           '<span class="ln" data-a="Mais ajustes" style="margin:0">Mais ajustes</span>';
+    } else h += '<p class="pi pq" style="margin:0">' + FRASE_F[fid] + '</p>';
+    return h;
+  }
+  if (!A) return '<p class="pi">' + FRASE_F.or + '.</p><p class="pi pq">O Original não tem ajuste.</p>';
+  h += sec(A[0], ajusteMini(fid), '', 'ajuste');
+  if (fid === 'pb') h += '<div class="sec">' + soLetrasHTML() + '</div>' + sec(NM.pf, pontinhosHTML(), '', 'pontinhos');
+  else h += '<p class="pi pq">' + FRASE_F[fid] + '</p>';
+  return h;
+}
+function cabCheia(){
+  return '<div class="tch"><span class="tt">Filtros da página ' + st.pag + '<small>compare e escolha · Esc fecha</small></span>' +
+    '<span class="nv"><span class="s" data-a="ant">‹</span>página ' + st.pag + ' de ' + LIVRO.pag + '<span class="s" data-a="prox">›</span></span>' +
+    '<span class="fim"><button class="b" data-a="fecharCheia">' + I(IC.x, 13) + ' Fechar</button></span></div>';
+}
+function peCheia(){
+  var F = filtro(filCheia());
+  return '<div class="tcp"><span class="rot" style="font-weight:600">Aplicar em</span><div class="lin" style="margin:0;flex:none"><button class="b az" data-a="só nesta">só nesta</button><button class="b" data-a="todas">todas</button><button class="b" data-a="só nas próximas">só nas próximas</button></div>' +
+    '<span class="fim"><span class="pi pq" style="margin:0">' + (CFG.cheia === 'f' ? 'teclas 1 a 4 escolhem o da direita' : 'teclas 1 a 4 escolhem o filtro') + ' · setas trocam de página</span><button class="b" data-a="fecharCheia">Fechar sem mudar</button><button class="b az" data-a="usarCheia">Usar ' + F.nome + '</button></span></div>';
+}
+/* Rodada 11: peças da tela cheia mesclada */
+var SETAS_AD = '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>';
+/* a página grande dividida pela linha arrastável: à esquerda fE, à direita fD */
+function adHTML(fE, fD, w, rotE, rotD, usaD){
+  var hh = Math.round(w * 1.42);
+  return '<div class="ad" data-ad="1" style="width:' + w + 'px;height:' + hh + 'px">' +
+    '<div class="cam">' + paginaHTML(LIVRO, st.pag, w, classeDe(st.pag, fE)) + '</div>' +
+    '<div class="cam" id="depois" style="clip-path:inset(0 0 0 ' + st.corte + '%)">' + paginaHTML(LIVRO, st.pag, w, classeDe(st.pag, fD)) + '</div>' +
+    '<span class="et2" style="left:8px">' + rotE + '</span><span class="et2' + (usaD ? ' usa' : '') + '" style="right:8px">' + rotD + '</span>' +
+    '<div class="lin2" id="lin2" data-adpux="1" style="left:' + st.corte + '%"><span class="pux" data-adpux="1" title="arraste para os lados">' + I(SETAS_AD, 18) + '</span></div></div>';
+}
+/* a fila dos quatro filtros (a mesma da tela B); no jeito "sempre antes e depois", o Original é o lado "antes" */
+function filaCheia(f0, antes){
+  var h = '<div class="fil">', wm = antes ? 50 : 56;
+  FILTROS.forEach(function(F){
+    h += '<div class="' + (F.id === f0 ? 'on' : '') + '" data-tcf="' + F.id + '">' + paginaHTML(LIVRO, st.pag, wm, classeDe(st.pag, F.id)) + F.nome +
+      '<small>tecla ' + F.k + '</small>' + (antes && F.id === 'or' ? '<small class="ant">fica no “antes”</small>' : '') + '</div>';
+  });
+  return h + '</div>';
+}
+function opdCheia(fid, sub){ var F = filtro(fid); return '<div class="opd" data-pc="cheia"><div class="tit">' + F.nome + '<small>tecla ' + F.k + (sub ? ' · ' + sub : '') + '</small></div>' + opcoesFiltro(fid, false) + '</div>'; }
+var W_CHEIA = 350, W_NOTA = 318;
+function telaCheiaHTML(){
+  var f0 = filCheia(), h = '<div class="tc">' + cabCheia() + '<div class="tcc">';
+  if (CFG.cheia === 'd'){ /* a) a B, com a chave "Comparar com o Original" */
+    var Fd = filtro(f0), cmp = st.comparar, ehOr = f0 === 'or';
+    h += filaCheia(f0, false) + '<div class="gde"><div class="cmpl"><span class="rotg">' + Fd.nome + '<small>' + FRASE_F[f0] + '</small></span>' +
+      '<span class="cmpc' + (cmp ? ' on' : '') + '" data-a="comparar" title="mostra o Original e o filtro na mesma página, com uma linha que se arrasta"><span class="ch' + (cmp ? ' on' : '') + '"></span>Comparar com o Original</span></div>';
+    if (cmp && !ehOr) h += adHTML('or', f0, W_CHEIA, 'antes: Original', 'depois: ' + Fd.nome, false);
+    else h += paginaHTML(LIVRO, st.pag, cmp && ehOr ? W_NOTA : W_CHEIA, classeDe(st.pag, f0));
+    h += '</div>' + opdCheia(f0, cmp && !ehOr ? 'o lado “depois”' : '');
+    if (cmp && ehOr) h = h.replace('<div class="gde">', '<div class="gde"><span class="nota" style="position:absolute;bottom:10px">Original escolhido: não há o que comparar. Escolha outro filtro na fila.</span>');
+  } else if (CFG.cheia === 'e'){ /* b) sempre antes e depois; a fila escolhe o lado "depois" */
+    var Fe = filtro(f0);
+    h += filaCheia(f0, true) + '<div class="gde"><div class="cmpl"><span class="rotg">' + (f0 === 'or' ? 'Original<small>' + FRASE_F.or + '</small>' : 'Antes: Original <span style="color:var(--faint);font-weight:400;margin:0 4px">·</span> Depois: ' + Fe.nome + '<small>arraste a bolinha branca para os lados</small>') + '</span></div>';
+    if (f0 === 'or') h += paginaHTML(LIVRO, st.pag, W_NOTA, classeDe(st.pag, 'or')) + '<span class="nota" style="position:absolute;bottom:10px">Original escolhido: a página fica como foi escaneada, sem antes e depois.</span>';
+    else h += adHTML('or', f0, W_CHEIA, 'antes: Original', 'depois: ' + Fe.nome, false);
+    h += '</div>' + opdCheia(f0, f0 === 'or' ? '' : 'o lado “depois”');
+  } else if (CFG.cheia === 'f'){ /* c) os dois lados escolhidos na fila */
+    var fE = st.filE, FE = filtro(fE), FD = filtro(f0);
+    h += '<div class="fil2"><div class="fdica">Clique no filtro para pôr à <b style="color:var(--strong)">direita</b> (é o que vai ser usado). Para a esquerda, clique em “esquerda”.</div>';
+    FILTROS.forEach(function(F){
+      var e = F.id === fE, d = F.id === f0;
+      h += '<div class="fc2' + (e ? ' esq' : '') + (d ? ' dir' : '') + '" data-tcf="' + F.id + '">' + paginaHTML(LIVRO, st.pag, 42, classeDe(st.pag, F.id)) +
+        '<div class="tx2"><b>' + F.nome + '</b><small>tecla ' + F.k + '</small><div class="lados"><span class="e' + (e ? ' on' : '') + '" data-tcl="' + F.id + '">esquerda</span><span class="d' + (d ? ' on' : '') + '" data-tcf="' + F.id + '">direita</span></div></div></div>';
+    });
+    h += '</div><div class="gde"><div class="cmpl"><span class="rotg">Esquerda: ' + FE.nome + ' <span style="color:var(--faint);font-weight:400;margin:0 4px">·</span> Direita: ' + FD.nome + '<small>a da direita vai ser usada</small></span>' +
+      '<button class="b pq" data-a="trocarLados" title="passa o da esquerda para a direita e o da direita para a esquerda">⇄ trocar os lados</button></div>';
+    if (fE === f0) h += paginaHTML(LIVRO, st.pag, W_NOTA, classeDe(st.pag, f0)) + '<span class="nota" style="position:absolute;bottom:10px">Os dois lados estão com ' + FD.nome + '. Escolha outro filtro para um dos lados.</span>';
+    else h += adHTML(fE, f0, W_CHEIA, 'esquerda: ' + FE.nome, 'direita: ' + FD.nome, true);
+    var lado = st.opdLado === 'esq' && fE !== f0 ? 'esq' : 'dir', fo = lado === 'esq' ? fE : f0, Fo = filtro(fo);
+    h += '</div><div class="opd" data-pc="cheia"><div class="abas opdab"><span class="' + (lado === 'dir' ? 'on' : '') + '" data-opdlado="dir">Direita: ' + FD.nome + '</span><span class="' + (lado === 'esq' ? 'on' : '') + '" data-opdlado="esq">Esquerda: ' + FE.nome + '</span></div>' +
+      '<div class="tit">' + Fo.nome + '<small>tecla ' + Fo.k + ' · ' + (lado === 'dir' ? 'lado direito, vai ser usado' : 'lado esquerdo') + '</small></div>' + opcoesFiltro(fo, false) + '</div>';
+  }
+  if ('def'.indexOf(CFG.cheia) >= 0) return h + '</div>' + peCheia() + '</div>';
+
+  if (CFG.cheia === 'a'){
+    h += '<div class="g22">';
+    FILTROS.forEach(function(F){
+      h += '<div class="cel' + (F.id === f0 ? ' on' : '') + '" data-tcf="' + F.id + '">' + paginaHTML(LIVRO, st.pag, 172, classeDe(st.pag, F.id)) +
+        '<div class="op"><div class="nmf">' + F.nome + '<small>tecla ' + F.k + '</small>' + (F.id === f0 ? '<span class="esse">escolhido</span>' : '') + '</div>' + opcoesFiltro(F.id, true) + '</div></div>';
+    });
+    h += '</div>';
+  } else if (CFG.cheia === 'b'){
+    h += '<div class="fil">';
+    FILTROS.forEach(function(F){ h += '<div class="' + (F.id === f0 ? 'on' : '') + '" data-tcf="' + F.id + '">' + paginaHTML(LIVRO, st.pag, 56, classeDe(st.pag, F.id)) + F.nome + '<small>tecla ' + F.k + '</small></div>'; });
+    var F0 = filtro(f0);
+    h += '</div><div class="gde"><div class="rotg">' + F0.nome + '<small>' + FRASE_F[f0] + '</small></div>' + paginaHTML(LIVRO, st.pag, 352, classeDe(st.pag, f0)) + '</div>' +
+      '<div class="opd" data-pc="cheia"><div class="tit">' + F0.nome + '<small>tecla ' + F0.k + '</small></div>' + opcoesFiltro(f0, false) + '</div>';
+  } else {
+    var F1 = filtro(f0), w = 336, hh = Math.round(w * 1.42);
+    h += '<div class="gde" style="justify-content:flex-start;padding-top:10px"><div class="esco">Antes: <b style="color:var(--strong)">Original</b><span style="margin:0 6px">·</span>Depois:' +
+      '<span class="chips">' + FILTROS.filter(function(F){ return F.id !== 'or'; }).map(function(F){ return '<span class="chip' + (F.id === f0 ? ' on' : '') + '" data-tcf="' + F.id + '">' + F.nome + '</span>'; }).join('') + '</span></div>' +
+      '<div class="ad" data-ad="1" style="width:' + w + 'px;height:' + hh + 'px">' +
+      '<div class="cam">' + paginaHTML(LIVRO, st.pag, w, classeDe(st.pag, 'or')) + '</div>' +
+      '<div class="cam" id="depois" style="clip-path:inset(0 0 0 ' + st.corte + '%)">' + paginaHTML(LIVRO, st.pag, w, classeDe(st.pag, f0)) + '</div>' +
+      '<span class="et2" style="left:8px">antes: Original</span><span class="et2" style="right:8px">depois: ' + F1.nome + '</span>' +
+      '<div class="lin2" id="lin2" data-adpux="1" style="left:' + st.corte + '%"><span class="pux" data-adpux="1" title="arraste para os lados">' + I('<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>', 18) + '</span></div></div></div>' +
+      '<div class="opd" data-pc="cheia"><div class="tit">' + F1.nome + '<small>tecla ' + F1.k + ' · o lado “depois”</small></div>' + opcoesFiltro(f0, false) + '</div>';
+  }
+  return h + '</div>' + peCheia() + '</div>';
+}
+
+/* ===================== Rodada 12 refeita na tela decidida (12b, 12/10) =====================
+   As 10 perguntas da rodada 12 desenhadas em cima da tela-base decidida (rodadas 7 a 11), e não da foto do programa no meio da obra.
+   CFG.girar:      onde ficam os botões de girar a folha · '' não aparecem (a tela decidida ainda não tem lugar para eles) ·
+                   'menus' ponta da linha dos menus (como hoje no programa) · 'props' no painel Propriedades · 'baixo' barra de baixo · 'canto' canto da área da página
+   CFG.confirmar:  botão "Confirmar e processar" · '' não aparece · 'mini' ao lado das miniaturas (como hoje) · 'baixo' barra de baixo · 'alto' linha dos menus
+   CFG.frase:      frase da ferramenta na linha dos menus · 'inteira' · 'corta' cortada sem aviso (como hoje) · 'retic' termina em "…" · 'curta' frases curtas · 'nome' só o nome
+   CFG.larg/alt:   tamanho da janela (1280 x 657; a janela mínima do programa é 1000 x 600)
+   CFG.marcar:     "Marcar como" · '3' como hoje · '5' com iluminura ou pintura e moldura · '4' só com moldura a mais
+   CFG.livro:      escolhas do livro todo (Dividir, Cortar, Endireitar) · '' não aparecem · 'props' numa segunda parte do painel Propriedades · 'auto' no painel Automático
+   CFG.nomesEnd:   nomes dos botões · 'a' como hoje · 'b' "deixar como veio" · 'c' "desfazer o meu ajuste" · 'd' "achado sozinho"
+   CFG.aplicar:    as duas listas "aplicar em" · 'c' como hoje · 'a' o nome diz o que gira · 'b' os itens dizem folha ou página
+   CFG.provisorio: 'cortar2' = botões do Cortar em duas linhas embaixo da página, enquanto o painel Propriedades do Cortar não existe no programa
+   CFG.tema:       onde troca o tema · 'ver' menu Ver (como hoje) · 'config' Configurações · 'ambos'
+   Endereço com # (12b): #vermenu (menu Ver aberto) #config (Configurações) #pronto=tela|janela ("Ficou pronto!") #autoj=<etapa> (janela grande do Automático)
+   #marca=<tipo> (o que está escolhido no "Marcar como") #dq=<o quê> (contorno amarelo no que muda) #dicafr (a frase inteira ao parar o mouse)
+   #dicaprops (balão no ícone Propriedades) #minifechada (miniaturas fechadas) #lugar=<embaixo|esquerda|direita> */
+var W = CFG.larg, HJ = CFG.alt, MINI = W < 1280;
+function dq(qual){ return st.dq === qual ? ' dq' : ''; }
+var CURTA = {dividir:'Arraste a linha.', cortar:'Arraste o retângulo.', endireitar:'Gire pela alça.', retangulo:'Arraste de canto a canto', oval:'Arraste um oval',
+             laco:'Contorne a área', pontos:'Clique ponto a ponto', mao:'arraste a página'};
+/* ----- girar a folha (¼ à esquerda, ¼ à direita, meia volta) e o "aplicar em" do girar (nomes do programa de hoje, core/girar.py) ----- */
+var GIR_IC = {e:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+              d:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+              m:'<path d="M6 20V9.5a5.5 5.5 0 0 1 11 0V17"/><path d="M13 13.5l4 4 4-4"/>'};
+var GIR_NOME = {e:'¼ à esquerda', d:'¼ à direita', m:'meia volta'};
+function rotAplicar(qual){ if (CFG.aplicar === 'a') return qual === 'girar' ? 'girar a folha em:' : 'endireitar em:'; return 'aplicar em:'; }
+function itemAplicar(qual){ if (CFG.aplicar === 'b') return qual === 'girar' ? 'só esta folha' : 'só esta página'; return 'só esta'; }
+function seletor(txt, acao){ return '<span class="gsel" data-a="' + acao + '">' + txt + ' ' + I(IC.baixo, 13) + '</span>'; }
+function aplicarGirar(){ return '<span class="apl' + dq('aplicar') + '"><span class="grot">' + rotAplicar('girar') + '</span>' + seletor(itemAplicar('girar'), 'Aplicar o giro em') + '</span>'; }
+function girarHTML(){
+  var bt = ['e', 'd', 'm'].map(function(k){ return '<span class="gb" data-a="Girar ' + GIR_NOME[k] + '" title="Girar ' + GIR_NOME[k] + '">' + I(GIR_IC[k], 15) + '</span>'; }).join('');
+  return '<span class="gir' + dq('girar') + '">' + bt + aplicarGirar() + '</span>';
+}
+function girarProps(){
+  var bt = function(k, st2){ return '<button class="b pq" data-a="Girar ' + GIR_NOME[k] + '" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;' + (st2 || '') + '">' + I(GIR_IC[k], 14) + GIR_NOME[k] + '</button>'; };
+  return '<div class="sec' + dq('girar') + '"><div class="rot">Girar a folha</div><div class="lin">' + bt('e') + bt('d') + '</div>' +
+    '<div class="lin" style="align-items:center;flex-wrap:nowrap">' + bt('m', 'flex:none') + aplicarGirar() + '</div></div>';
+}
+function confirmarHTML(estilo){
+  var css = estilo === 'g' ? 'flex:none;width:214px;height:50px;font-size:14.5px;margin:0 4px 0 6px' : estilo === 'b' ? 'padding:1px 12px' : 'padding:4px 12px';
+  return '<button class="b az' + (estilo === 'g' ? '' : ' pq') + dq('confirmar') + '" data-a="confirmar" title="Confirmar e processar (Ctrl+Enter)" style="' + css + '">Confirmar e processar</button>';
+}
+
+/* ----- barra de opções da ferramenta, na linha dos menus (R8 303 B), com os jeitos da frase (pergunta 702) ----- */
+function barraConteudo(){
+  var id = st.ferr, F = FERR[id], marcar = marcando(), M = CFG.frase;
+  var fx = MINI || M !== 'inteira' || CFG.girar === 'menus' || CFG.confirmar === 'alto';
+  var h = '<div class="opc' + (fx ? ' fx' : '') + (M === 'retic' ? ' retic' : '') + '"><b>' + F.nome + '</b>';
+  var fr = function(txt, cls, curta){ /* frase que encolhe quando falta lugar */
+    if (M === 'nome') return '';
+    if (M === 'curta'){ if (!curta) return ''; txt = curta; }
+    return '<span class="' + cls + ' fr' + dq('frase') + '" title="' + txt + '">' + txt + '</span>';
+  };
+  if (id === 'pincel') h += deslizante('tamanho', 2, 10, '2%', '') + fr('a roda do mouse também muda o tamanho', 'dica2', 'a roda também muda');
+  else if (id === 'varinha') h += deslizante('tolerância', 30, 100, '30', '') + fr('a roda do mouse também muda a tolerância', 'dica2', 'a roda também muda');
+  else if (id === 'cor') h += deslizante('variação', 30, 100, 'média', '') + fr('a roda do mouse também muda a variação', 'dica2', 'a roda também muda');
+  else if (id === 'zoom') h += deslizante('aproximar', 100, 800, '100%', '') + '<button class="b pq" data-a="ajustar à tela">ajustar à tela</button>' + fr('clique na página para aproximar; com Alt, afasta', 'dica2', 'clique para aproximar');
+  else if (id === 'mao') h += fr('arraste a página para andar por ela', 'dica', CURTA.mao);
+  else if (F.pag) h += fr(F.uso, 'dica', CURTA[id]) + (CFG.provisorio && id === 'cortar' ? fr('os botões estão embaixo da página, por enquanto', 'dica2') : fr('as opções estão no painel Propriedades', 'dica2'));
+  else h += fr(F.uso.replace(/\.$/, ''), 'dica', CURTA[id]);
+  var fim = '';
+  if (marcar) fim += '<span class="seg"><span class="on">somar</span><span data-a="tirar">tirar</span></span>';
+  if (CFG.girar === 'menus') fim += girarHTML();
+  if (CFG.confirmar === 'alto') fim += confirmarHTML('a');
+  if (fim) h += '<span class="fim">' + fim + '</span>';
+  return h + '</div>';
+}
+
+/* ----- painel Automático: receita, etapas e os botões já aprovados (rodadas 1 e 2): "ajustar" abre a janela grande, "escolher páginas…" ----- */
+var ETAPAS = [
+  {id:'dividir', nome:'Dividir folhas ao meio', d:'quando a folha tem 2 páginas do livro', on:1, livro:'jeito: o do ScanTailor'},
+  {id:'endireitar', nome:'Endireitar folhas tortas', d:'corrige páginas inclinadas', on:1, livro:'conta: a do ScanTailor'},
+  {id:'cortar', nome:'Cortar as bordas', d:'tira a borda preta e a sombra do scanner', on:1, livro:'beirada da folha vizinha: não'},
+  {id:'limpar', nome:'Limpar a folha', d:'tira o amarelado · Mágico pro', on:1},
+  {id:'cadernos', nome:'Montar cadernos', d:'para imprimir, dobrar e costurar', on:0}
+];
+function etapa(id){ for (var i = 0; i < ETAPAS.length; i++) if (ETAPAS[i].id === id) return ETAPAS[i]; return ETAPAS[0]; }
+function conteudoAuto(){
+  var h2 = '<div class="rot">Receita</div><div class="lin"><div class="sel2">Livro amarelado ' + I(IC.baixo, 14) + '</div><button class="b" data-a="Salvar a receita" style="flex:none">Salvar…</button></div>' +
+    '<div class="rot">Etapas, na ordem em que rodam <span>arraste para mudar</span></div>';
+  ETAPAS.forEach(function(e, i){
+    h2 += '<div class="et' + (e.on ? '' : ' off') + '"><span class="al">' + I(IC.alca, 14) + '</span><span class="n">' + (i + 1) + '</span>' +
+      '<span class="cx' + (e.on ? ' on' : '') + '">' + (e.on ? I(IC.ok, 12) : '') + '</span><div class="tx"><b>' + e.nome + '</b><small>' + e.d + '</small>' +
+      (CFG.livro === 'auto' && e.livro ? '<small class="lv">' + e.livro + '</small>' : '') + '</div>' +
+      '<span class="aj' + (CFG.livro === 'auto' && e.livro ? dq('livro') : '') + '" data-a="autoj-' + e.id + '" title="abre os ajustes desta etapa na janela grande">ajustar ›</span></div>';
+  });
+  return {corpo:h2, pe:'<button class="b az largo" data-a="Rodar 4 etapas">Rodar 4 etapas</button><div class="lin" style="margin:7px 0 0"><button class="b pq" data-a="autoj-dividir" title="as etapas, os ajustes de cada uma e a página ao lado">abrir em janela grande</button><button class="b pq" data-a="escolher páginas…">escolher páginas…</button></div>'};
+}
+function campo(rot, corpo, cls){ return '<div class="cp' + (cls || '') + '"><div class="rot">' + rot + '</div>' + corpo + '</div>'; }
+function selCur(txt){ return '<div class="sel2 cur">' + txt + ' ' + I(IC.baixo, 14) + '</div>'; }
+function novoTag(){ return '<span class="tagn">novo</span>'; }
+var G6 = '<div class="op2 on"><span class="bol on"></span><span>Fica no mesmo lugar da página <span class="fab">de fábrica</span></span></div><div class="op2"><span class="bol"></span>Acompanha o texto</div>';
+/* escolhas que valem para o livro todo (hoje só na tela "O que fazer"; a folga do corte e o retângulo do corte estão decididos e ainda não existem) */
+function livroCampos(f, cls){
+  cls = cls || '';
+  if (f === 'dividir') return campo('Jeito de dividir', selCur('o do ScanTailor'), cls);
+  if (f === 'endireitar') return campo('Conta do endireitar', selCur('a do ScanTailor'), cls) + campo('Retângulo do corte, ao endireitar' + novoTag(), G6, cls);
+  if (f === 'cortar') return '<div class="cp' + cls + '"><div class="cklin" data-a="Cortar a beirada da folha vizinha" style="align-items:flex-start"><span class="cx" style="margin-top:1px"></span><span>Cortar a beirada da folha vizinha<small style="display:block">o corte da sobra do ScanTailor, nas folhas que não forem divididas</small></span></div></div>' +
+    campo('Folga do corte' + novoTag(), '<p class="pi pq" style="margin:0">já decidida, ainda não existe no programa</p>', cls);
+  return '';
+}
+/* janela grande do Automático (aprovada nas rodadas 1 e 2: etapas à esquerda, os ajustes da etapa no meio, a página ao lado, o resumo embaixo) */
+function autoJanelaHTML(){
+  var E = etapa(st.autoJ), dl = CFG.livro === 'auto' ? dq('livro') : '';
+  var lista = '<div class="rot" style="font-weight:400">Etapas, na ordem · arraste para mudar</div>' + ETAPAS.map(function(e, i){
+    return '<div class="et' + (e.on ? '' : ' off') + (e.id === E.id ? ' sel' : '') + '" data-a="autoj-' + e.id + '" style="cursor:pointer"><span class="al">' + I(IC.alca, 14) + '</span><span class="n">' + (i + 1) + '</span>' +
+      '<span class="cx' + (e.on ? ' on' : '') + '">' + (e.on ? I(IC.ok, 12) : '') + '</span><div class="tx"><b>' + e.nome + '</b></div></div>'; }).join('');
+  var r = function(on, nome, frase){ return '<div class="op2' + (on ? ' on' : '') + '"><span class="bol' + (on ? ' on' : '') + '"></span><span>' + nome + ' <small style="color:var(--faint);margin-left:6px">' + frase + '</small></span></div>'; };
+  var m = {
+    dividir:'<div class="jt">Dividir folhas ao meio</div><p class="pi">Quando a folha escaneada tem 2 páginas do livro.</p>' + livroCampos('dividir', dl),
+    endireitar:'<div class="jt">Endireitar folhas tortas</div><p class="pi">Corrige páginas inclinadas.</p>' + livroCampos('endireitar', dl),
+    cortar:'<div class="jt">Cortar as bordas</div><p class="pi">Tira a borda preta e a sombra do scanner.</p>' + livroCampos('cortar', dl),
+    limpar:'<div class="jt">Limpar a folha</div><p class="pi">Tira o amarelado. A página ao lado mostra como fica.</p>' +
+      campo('Jeito de limpar', r(0, 'Original', 'não mexe na página') + r(0, 'Preto e branco', 'tira o amarelado, arquivo pequeno') + r(0, 'Melhorar', 'limpa o fundo e mantém as cores') + r(1, 'Mágico pro', 'cor viva e texto nítido')),
+    cadernos:'<div class="jt">Montar cadernos para impressão</div><p class="pi">Para imprimir, dobrar ao meio e costurar.</p><p class="pi pq">Esta etapa está desligada nesta receita.</p>'
+  }[E.id];
+  return '<div class="jn"><div class="jw" style="width:1130px;height:566px"><div class="jh"><span class="tt">O que o automático vai fazer</span>' +
+    '<span class="fim"><div class="sel2" style="flex:none;width:220px">Receita: Livro amarelado ' + I(IC.baixo, 14) + '</div><button class="b" data-a="Salvar a receita">Salvar receita…</button><span class="x" data-a="fecharJanela" title="fechar">' + I(IC.x, 16) + '</span></span></div>' +
+    '<div class="jb"><div class="jc1">' + lista + '</div><div class="jc2">' + m + '</div>' +
+    '<div class="jc3">' + paginaHTML(LIVRO, st.pag, 262, classeDe(st.pag, 'mp')) + '<div class="nv"><span>‹ &nbsp;página ' + st.pag + ' de ' + LIVRO.pag + '&nbsp; ›</span><span>–&nbsp; 100% &nbsp;+</span><span>antes / depois</span></div></div></div>' +
+    '<div class="jp"><div class="res">Vou dividir, endireitar, cortar as bordas e limpar em Mágico pro, nas ' + LIVRO.pag + ' páginas.</div>' +
+    '<button class="b" data-a="escolher páginas…">escolher páginas…</button><button class="b" data-a="fecharJanela">Fechar</button><button class="b az" data-a="Rodar 4 etapas" style="padding:8px 22px">Rodar 4 etapas</button></div></div></div>';
+}
+
+/* ----- menu Ver com o Tema (como hoje no programa; a lista dos painéis no menu fica para a rodada dos menus) ----- */
+function verMenuHTML(){
+  var el = document.querySelector('.mb [data-a="menu-Ver"]'); if (!el) return '';
+  var it = function(n, k){ return '<div class="mi" data-a="' + n + '"><span style="flex:1">' + n + '</span>' + (k ? '<span class="atl">' + k + '</span>' : '') + '</div>'; };
+  var t = function(n, on){ return '<div class="mi" data-a="Tema ' + n + '"><span class="vk2">' + (on ? I(IC.ok, 13) : '') + '</span>' + n + '</div>'; };
+  var comTema = CFG.tema !== 'config';
+  return '<div class="m3" style="left:' + el.offsetLeft + 'px;top:33px;width:232px">' + it('Aproximar', 'Ctrl++') + it('Afastar', 'Ctrl+-') + it('Ajustar à tela', 'Ctrl+0') + '<hr>' + it('Modo comparar') +
+    (comTema ? '<hr><div class="mi on" data-a="Tema"><span style="flex:1">Tema</span>' + I(IC.dir, 13) + '</div>' +
+      '<div class="m3' + dq('tema') + '" style="left:228px;bottom:-1px;width:150px">' + t('Escuro') + t('Cinza', true) + t('Claro') + '</div>' : '') + '</div>';
+}
+/* ----- Configurações (hoje: só os atalhos de teclado; com CFG.tema 'config' ou 'ambos' ganha a parte "Aparência") ----- */
+function configHTML(){
+  var comTema = CFG.tema !== 'ver';
+  var tm = function(nome, fundo, barra, on, fab){ return '<div class="' + (on ? 'on' : '') + '" data-a="Tema ' + nome + '"><span class="bol' + (on ? ' on' : '') + '"></span><span class="am2" style="background:' + fundo + '"><i style="background:' + barra + '"></i><em></em></span><b>' + nome + '</b>' + (fab ? '<span class="fab">de fábrica</span>' : '') + '</div>'; };
+  var at = [['Retângulo', 'R'], ['Oval', 'O'], ['Laço', 'L'], ['Ponto a ponto', 'P'], ['Pincel', 'B'], ['Varinha mágica', 'V'], ['Pegar tudo desta cor', 'C'], ['Zoom', 'Z'], ['Mão', 'E'], ['Recorte: espelhado', 'M']];
+  var h = '<div class="jn"><div class="jw" style="width:640px;height:' + (comTema ? 548 : 470) + 'px"><div class="jh"><span class="tt">Configurações</span><span class="fim"><span class="x" data-a="fecharJanela" title="fechar">' + I(IC.x, 16) + '</span></span></div><div class="cfb">';
+  if (comTema) h += '<div class="cfsec' + dq('tema') + '"><div class="cft">Aparência</div><p class="cfs">O tema muda as cores do programa. Vale na hora.</p><div class="temas">' +
+    tm('Escuro', '#1E1F22', '#2A2B2F', false) + tm('Cinza', '#3A3A3A', '#333333', true, true) + tm('Claro', '#ECECEC', '#DADADA', false) + '</div></div>';
+  h += '<div class="cfsec"><div class="cft">Atalhos de teclado</div><p class="cfs">Clique numa tecla e aperte a combinação que você quer usar no lugar.</p>' +
+    at.slice(0, comTema ? 7 : 8).map(function(a){ return '<div class="atr"><span>' + a[0] + '</span><span class="tk">' + a[1] + '</span></div>'; }).join('') + '</div>';
+  return h + '</div><div class="jp" style="height:54px"><button class="b" data-a="Restaurar todos os padrões">Restaurar todos os padrões</button><span style="flex:1"></span><button class="b" data-a="fecharJanela">Fechar</button></div></div></div>';
+}
+/* ----- "Ficou pronto!" (textos do programa de hoje; os números são de exemplo) ----- */
+function prontoHTML(janela){
+  var h = '<div class="fpr" style="width:' + (janela ? 700 : 1040) + 'px"><span class="circ">' + I(IC.ok, 34) + '</span><h2>Ficou pronto!</h2>' +
+    '<div class="arq">Boécio — Consolação da Filosofia - pronto.pdf</div><div class="inf">199 páginas &nbsp;-&nbsp; 4,6 MB &nbsp;-&nbsp; 13 cadernos &nbsp;-&nbsp; 52 folhas para imprimir</div><div class="inf">Salvo em: D:\\Livros prontos</div>' +
+    '<div class="cx2"><b>Como imprimir:</b><br>1. Imprima frente e verso, virando na borda curta.<br>2. Separe as folhas em grupos de 4.<br>3. Dobre cada grupo ao meio - são 13 cadernos prontos.' +
+    '<span class="okl">Conferido: as 199 páginas saem na ordem certa depois de dobrar, e sobram 9 páginas em branco no fim do último caderno.</span></div>' +
+    '<div class="bts2">' + (janela ? '<button class="b' + dq('pronto') + '" data-a="fecharJanela">voltar ao livro</button>' : '') +
+    '<button class="b" data-a="abrir a pasta">abrir a pasta</button><button class="b" data-a="imprimir agora">imprimir agora</button><button class="b az" data-a="fazer outro">fazer outro</button></div></div>';
+  if (!janela) return '<div class="telap">' + h + '</div>';
+  return '<div class="jn"><div class="jw" style="padding:26px 34px 28px;background:var(--app)">' + h + '</div></div>';
+}
+/* ----- botões do Cortar em duas linhas embaixo da página, enquanto o painel Propriedades do Cortar não existe no programa (pergunta 701) ----- */
+function provHTML(){
+  var N = NOMES_END[CFG.nomesEnd], bt = function(t){ return '<button class="b pq" data-a="' + t + '">' + t + '</button>'; };
+  return '<div class="prov' + dq('prov') + '"><span class="ptag">provisório</span><div class="pl">' + ['não cortar esta', N.cortar, 'usar em todas', 'tamanho…'].map(bt).join('') + '</div>' +
+    '<div class="pl">' + bt('Espelhado') + bt('Proporção travada') + '<button class="b pq off">Mover conteúdo</button><span class="grot" style="margin-left:14px">Qualidade:</span>' + seletor('Rápida', 'Qualidade da prévia') + '</div></div>';
+}
+
+/* ----- Propriedades de Dividir, Cortar e Endireitar (R9 402 C), com os botões do programa de hoje ----- */
+var NOMES_END = {
+  a:{nao:'não endireitar esta', volta:'voltar ao automático', cortar:'voltar ao automático'},
+  b:{nao:'deixar como veio', volta:'usar o ângulo do programa', cortar:'usar o corte do programa'},
+  c:{nao:'não girar esta página', volta:'desfazer o meu ajuste', cortar:'desfazer o meu ajuste'},
+  d:{nao:'não endireitar esta', volta:'voltar ao ângulo achado sozinho', cortar:'voltar ao corte achado sozinho'}
+};
+/* dois botões lado a lado; se algum nome for comprido, um embaixo do outro */
+function par(a, b, da, db){
+  var longo = Math.max(a.length, b.length) > 21;
+  var bt = function(t, d){ return '<button class="b pq' + (d ? dq('nomes') : '') + '" data-a="' + t + '"' + (longo ? ' style="flex:1 1 100%"' : '') + '>' + t + '</button>'; };
+  return '<div class="lin">' + bt(a, da) + bt(b, db) + '</div>';
+}
+function propsCortar(){
+  var N = NOMES_END[CFG.nomesEnd], mud = CFG.nomesEnd !== 'a';
+  return sec('Corte desta página', par('não cortar esta', N.cortar, false, mud) + par('usar em todas', 'tamanho…')) +
+    sec('Ao arrastar', '<div class="cklin" data-a="Espelhado"><span class="cx"></span>Espelhado <small>tecla M</small></div><div class="cklin" data-a="Proporção travada"><span class="cx"></span>Proporção travada <small>tecla T</small></div>' +
+      '<div class="cklin" style="opacity:.5;cursor:default"><span class="cx"></span><span>Mover conteúdo <small>(só depois de escolher um tamanho de folha)</small></span></div>') +
+    sec('Qualidade da prévia', '<div class="lin"><div class="sel2">Rápida ' + I(IC.baixo, 14) + '</div></div><p class="pi pq">Rápida: abre logo. Alta: mais nítida no zoom, demora mais por página.</p>');
+}
+function propsEndireitar(){
+  var N = NOMES_END[CFG.nomesEnd], mud = CFG.nomesEnd !== 'a', bi = 'flex:none;display:inline-flex;align-items:center;gap:4px';
+  return sec('Inclinação desta página',
+      '<div class="lin" style="align-items:center"><button class="b pq" data-a="menos 0,1 grau" style="' + bi + '">' + I(GIR_IC.e, 13) + '0,1°</button><span class="num" style="flex:1;padding:4px;font-size:12.5px">0,00 graus</span>' +
+      '<button class="b pq" data-a="mais 0,1 grau" style="' + bi + '">0,1°' + I(GIR_IC.d, 13) + '</button></div>' +
+      '<div class="aplin' + dq('aplicar') + '"><span class="grot">' + rotAplicar('end') + '</span>' + seletor(itemAplicar('end'), 'Aplicar a inclinação em') + '</div>' +
+      par(N.nao, N.volta, mud && N.nao !== NOMES_END.a.nao, mud)) +
+    sec('Conta', '<div class="lin" style="margin-bottom:5px"><div class="sel2">a do ScanTailor ' + I(IC.baixo, 14) + '</div></div><p class="pi pq" style="margin:0">ScanTailor +0,0° · programa −0,2°</p>') +
+    sec('Retângulo do corte, nesta página' + novoTag(), G6);
+}
+function propsDividir(){
+  return sec('Onde dividir', '<div class="op2"><span class="bol"></span>o do programa</div><div class="op2 on"><span class="bol on"></span>o do ScanTailor</div>' +
+    '<div class="lin" style="margin-top:6px"><button class="b pq" data-a="não dividir esta">não dividir esta</button><button class="b pq" data-a="usar em todas">usar em todas</button></div>');
+}
+function conteudoPropsC(){
+  var f = st.ferr, g = CFG.girar === 'props' ? girarProps() : '', corpo;
+  if (f === 'cortar' && CFG.provisorio) return {corpo:g + '<p class="pi">Por enquanto, os botões do Cortar ficam embaixo da página.</p><p class="pi pq">Eles vêm para este painel quando o painel Propriedades do Cortar ficar pronto no programa.</p>', pe:''};
+  if (f === 'cortar') corpo = propsCortar();
+  else if (f === 'endireitar') corpo = propsEndireitar();
+  else if (f === 'dividir') corpo = propsDividir();
+  else if (!marcando()) return {corpo:g + '<p class="pi">' + FERR[f].nome + ' só serve para olhar a página: não tem propriedades.</p><p class="pi pq">Escolha uma ferramenta de marcar, Dividir, Cortar ou Endireitar para ver as dela aqui.</p>', pe:''};
+  else return {corpo:g + propsMarcarA(), pe:''};
+  if (CFG.livro === 'props') corpo = '<div class="blt">' + (f === 'dividir' ? 'Só nesta folha' : 'Só nesta página') + '</div>' + corpo +
+    '<div class="blv' + dq('livro') + '"><div class="blt">Para o livro todo</div>' + livroCampos(f) + '</div>';
+  return {corpo:g + corpo, pe:''};
+}
+/* "Marcar como": os três de hoje e, conforme CFG.marcar, "iluminura ou pintura" e "moldura" (as cores das duas novas são só um exemplo) */
+var TIPOS_MARCA = {gravura:['gravura ou foto', '#E8684A'], iluminura:['iluminura ou pintura', '#B07CE8'], moldura:['moldura', '#D9B13B'], letra:['letra e traço', '#4C8DF0'], papel:['papel', '#4FB477']};
+function marcarComoHTML(){
+  var ids = CFG.marcar === '5' ? ['gravura', 'iluminura', 'moldura', 'letra', 'papel'] : CFG.marcar === '4' ? ['gravura', 'moldura', 'letra', 'papel'] : ['gravura', 'letra', 'papel'], h = '';
+  ids.forEach(function(id){
+    var t = TIPOS_MARCA[id], novo = id === 'iluminura' || id === 'moldura';
+    h += '<button class="b mc' + (st.marcaComo === id ? ' on' : '') + (novo ? dq('marcar') : '') + '" data-marca="' + id + '"><span class="cor" style="background:' + t[1] + '"></span>' + t[0] + '</button>';
+  });
+  return h;
+}
+
+/* o que se desenha por cima da tela depois de montada (12b) */
+function sobreposicoes12b(){
+  var appEl = document.getElementById('app'), cp = document.getElementById('corpo'), cv = document.getElementById('canvas');
+  if (CFG.girar === 'canto' && cv) cv.insertAdjacentHTML('beforeend', '<div class="gcanto">' + girarHTML() + '</div>');
+  if (st.dicaProps && cp) cp.insertAdjacentHTML('beforeend', '<div class="tip" style="right:52px;top:136px;white-space:normal;width:270px"><b>Propriedades</b><small>As opções da ferramenta escolhida ficam aqui. Com o Cortar: não cortar esta, voltar ao automático, usar em todas, tamanho…</small></div>');
+  if (st.dicaFr){
+    var f = document.querySelector('.opc .fr.dica2') || document.querySelector('.opc .fr');
+    if (f){ var r = f.getBoundingClientRect(), a = appEl.getBoundingClientRect(); appEl.insertAdjacentHTML('beforeend', '<div class="tip" style="left:' + Math.round(r.left - a.left) + 'px;top:' + Math.round(r.bottom - a.top + 8) + 'px">' + f.getAttribute('title') + '</div>'); }
+  }
+  if (st.verMenu) appEl.insertAdjacentHTML('beforeend', verMenuHTML());
+  if (st.autoJ) appEl.insertAdjacentHTML('beforeend', autoJanelaHTML());
+  if (st.config) appEl.insertAdjacentHTML('beforeend', configHTML());
+  if (st.pronto === 'janela') appEl.insertAdjacentHTML('beforeend', prontoHTML(true));
+}
+
+/* ---------- desenho ---------- */
+function quatroHTML(cv){
+  var W = cv.clientWidth - 70, H = cv.clientHeight - 80, w = Math.floor(Math.min((W - 3 * 14 - 4 * 16) / 4, H / 1.42));
+  var f0 = filtroDe(st.pag), h = '<div class="quatro"><div class="qt">A mesma página nos quatro filtros: clique no que preferir.</div><div class="qs">';
+  FILTROS.forEach(function(F){ h += '<div class="q' + (F.id === f0 ? ' on' : '') + '" data-filtro="' + F.id + '">' + paginaHTML(LIVRO, st.pag, w, classeDe(st.pag, F.id)) + '<span>' + F.nome + '<small>tecla ' + F.k + '</small></span></div>'; });
+  return h + '</div></div>';
+}
+function render(){
+  /* guarda a rolagem dos painéis */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pc]'), function(e){ st.rol[e.getAttribute('data-pc')] = e.scrollTop; });
+  var appEl0 = document.getElementById('app'); appEl0.style.width = W + 'px'; appEl0.style.height = HJ + 'px';
+  if (st.pronto === 'tela'){ appEl0.innerHTML = prontoHTML(false) + '<div class="toast" id="toast"></div>'; return; }
+  var rw = larguraDireita(), lugar = st.lugar, col = lugar !== 'embaixo';
+  var lc = col ? (st.aberta ? (st.pares ? 140 : 134) : 28) : 0;
+  var largCentro = W - 44 - rw - lc;
+  var n = pendentes().length;
+  var h = '<div class="mb fx">' + ['Arquivo', 'Editar', 'Marcar', 'Filtro', 'Página', 'Ver', 'Ajuda'].map(function(m){ return '<span class="m' + (m === 'Ver' && st.verMenu ? ' ab' : '') + '" data-a="menu-' + m + '">' + m + '</span>'; }).join('') +
+    '<span class="vs"></span>' + barraConteudo() + '</div>';
+  h += '<div class="corpo' + (st.drag ? ' arrastando' : '') + '" id="corpo">' + trilhaHTML();
+  if (col && lugar === 'esquerda') h += colunaHTML('esq');
+  h += '<div class="centro"><div class="canvas" id="canvas" title="a roda do mouse aqui troca de página"><div id="folha"></div></div>';
+  if (temDuvida(st.pag)){
+    var r = REV[st.pag];
+    h += '<div class="faixa"><div class="txt">' + I(IC.aviso, 17) + '<span>' + r.d + '</span></div>' + (r.sug ? '<button class="b lj" data-a="' + r.sug + '">' + r.sug + '</button>' : '') +
+      '<button class="b az" data-a="certo">está certo</button><button class="b" data-a="proxDuvida">próxima dúvida</button></div>';
+  }
+  if (CFG.provisorio === 'cortar2' && st.ferr === 'cortar') h += provHTML();
+  if (!col) h += tiraHTML(largCentro);
+  h += '<div class="estado"><div class="nv"><span class="s" data-a="ant">‹</span>página ' + st.pag + ' de ' + LIVRO.pag + '<span class="s" data-a="prox">›</span></div>' + desfazerBarraHTML() + (CFG.girar === 'baixo' ? girarHTML() : '') +
+    '<span class="livro">' + LIVRO.nome + ' · 31 de 199 conferidas · ' + n + ' com dúvida</span>' +
+    '<div class="dir"><span>antes / depois</span><span>–&nbsp; 78% &nbsp;+</span><span>ajustar à tela</span>' + (CFG.confirmar === 'baixo' ? confirmarHTML('b') : '') + '</div></div></div>';
+  if (col && lugar === 'direita') h += colunaHTML('dir');
+  h += direitaHTML() + (CFG.abre === 'b' ? painelHTML() : '') + '</div><div class="toast" id="toast"></div>';
+  var lst = document.getElementById('lst'), rolL = lst ? lst.scrollTop : 0;
+  document.getElementById('app').innerHTML = h;
+  /* a página ocupa a altura que sobrou; com o Filtro C aberto, as quatro versões tomam a área */
+  var cv = document.getElementById('canvas');
+  if (CFG.filtro === 'c' && st.abertos.indexOf('filtro') >= 0){ document.getElementById('folha').outerHTML = quatroHTML(cv); }
+  else {
+    var alt = cv.clientHeight - 26, larg = cv.clientWidth - 60, pw = Math.round(alt / 1.42); if (pw > larg) pw = larg;
+    document.getElementById('folha').outerHTML = paginaHTML(LIVRO, st.pag, pw, classeDe(st.pag), st.ferr === 'cortar' ? 'corte' : st.ferr === 'endireitar' ? 'grade' : (st.abertos.indexOf('props') >= 0 && marcando() ? 'marca' : ''));
+  }
+  var cp = document.getElementById('corpo'), extra = dicaHTML() + voaHTML();
+  if (extra) cp.insertAdjacentHTML('beforeend', extra);
+  /* dica do ícone da tela cheia no título do painel (só para mostrar este outro lugar) */
+  if (st.dicaCheia && st.abertos.indexOf('filtro') >= 0 && !st.cheia) cp.insertAdjacentHTML('beforeend', '<div class="tip" style="right:52px;top:38px"><b>Ver os filtros em tela cheia</b><small>a página grande em cada filtro, com antes e depois e as opções de cada um</small></div>');
+  if (st.dicaLembra && st.abertos.indexOf('revisar') >= 0){
+    var dl = CFG.revFab === 'lembra' ? (st.lembrou ? '<b>Abriu em “Por motivo”</b><small>porque foi a última aba que você usou. Na primeira vez, abre em “Por página”.</small>' : '<b>Primeira vez: abre em “Por página”</b><small>Depois, abre na última aba que você usou.</small>')
+           : CFG.revFab === 'motivo' ? '<b>Abre sempre em “Por motivo”</b><small>Se você trocar para “Por página”, na próxima vez que abrir o painel ele volta para “Por motivo”.</small>'
+           : '<b>Abre sempre em “Por página”</b><small>Se você trocar para “Por motivo”, na próxima vez que abrir o painel ele volta para “Por página”.</small>';
+    cp.insertAdjacentHTML('beforeend', '<div class="tip" style="right:352px;top:44px;white-space:normal;width:300px">' + dl + '</div>');
+  }
+  sobreposicoes12b();
+  if (st.drag) desenharArrastar();
+  if (st.cheia) document.getElementById('app').insertAdjacentHTML('beforeend', telaCheiaHTML());
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pc]'), function(e){
+    var id = e.getAttribute('data-pc');
+    if (st.rolar){ var alvo = e.querySelector('[data-sec="' + st.rolar + '"]'); if (alvo){ e.scrollTop = alvo.offsetTop - e.offsetTop - 6; return; } }
+    if (st.rol[id] !== undefined) e.scrollTop = st.rol[id]; else if (id === 'hist') e.scrollTop = e.scrollHeight;
+  });
+  st.rolar = null;
+  var sel = document.querySelector('#lst .mn.sel'); lst = document.getElementById('lst');
+  if (lst && sel){ lst.scrollTop = rolL; var y = sel.offsetTop - lst.offsetTop; if (y < lst.scrollTop || y + sel.offsetHeight > lst.scrollTop + lst.clientHeight){
+    var ant = sel.previousElementSibling; lst.scrollTop = (ant ? ant.offsetTop : sel.offsetTop) - lst.offsetTop - 2; } }
+}
+
+/* ---------- arrastar a barra de miniaturas (R8 301 A) ---------- */
+function zonasGeo(){
+  var cp = document.getElementById('corpo'), H = cp.clientHeight, rw = larguraDireita(), w = st.pares ? 134 : 110;
+  return {
+    esquerda:{x:48, y:4, w:w, h:H - 36, nome:'Solte aqui:<br>à esquerda'},
+    direita:{x:W - rw - w - 4, y:4, w:w, h:H - 36, nome:'Solte aqui:<br>à direita'},
+    embaixo:{x:44 + w + 10, y:H - 28 - 100, w:W - 44 - rw - 2 * w - 20, h:96, nome:'Solte aqui: embaixo'}
+  };
+}
+function zonaDoMouse(x, y){
+  var Z = zonasGeo(), H = document.getElementById('corpo').clientHeight;
+  if (x < Z.esquerda.x + Z.esquerda.w + 60) return 'esquerda';
+  if (x > Z.direita.x - 60) return 'direita';
+  if (y > H - 220) return 'embaixo';
+  return null;
+}
+function desenharArrastar(){
+  var cp = document.getElementById('corpo'), Z = zonasGeo(), d = st.drag, z = zonaDoMouse(d.x, d.y), h = '<div class="zonas" id="zonas">';
+  ['esquerda', 'direita', 'embaixo'].forEach(function(k){
+    var q = Z[k]; h += '<div class="zona' + (z === k ? ' on' : '') + '" style="left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.w + 'px;height:' + q.h + 'px">' + q.nome + '</div>';
+  });
+  h += '<div class="fant" style="left:' + (d.x - 30) + 'px;top:' + (d.y - 20) + 'px">' + I(IC.alca, 16) + '<span class="mini"></span><span class="mini"></span><span class="mini"></span><span style="font-size:12px">Páginas</span></div>' +
+    '<div class="aviso-drag">Solte num dos lugares marcados. Fora deles, a barra volta para onde estava.</div></div>';
+  var velho = document.getElementById('zonas'); if (velho) velho.remove();
+  cp.insertAdjacentHTML('beforeend', h);
+}
+
+/* ---------- eventos ---------- */
+var _tt;
+function aviso(t){ var e = document.getElementById('toast'); if (!e) return; e.innerHTML = t; e.classList.add('on'); clearTimeout(_tt); _tt = setTimeout(function(){ e.classList.remove('on'); }, 3000); }
+function irPag(n){ st.pag = Math.max(1, Math.min(LIVRO.pag, n)); st.seguir = true; render(); }
+function proxDuvida(){ var p = pendentes(), d = p.filter(function(x){ return x > st.pag; }); if (p.length) irPag(d.length ? d[0] : p[0]); }
+function abrirPainel(id){
+  var i = st.abertos.indexOf(id);
+  /* Rodada 11: ao abrir o "Para revisar", a aba volta à de fábrica, a não ser no jeito "lembra a última" */
+  if (id === 'revisar' && i < 0){ st.lembrou = false; if (CFG.revFab !== 'lembra') st.modo = CFG.revFab === 'motivo' ? 'motivo' : 'pagina'; else st.lembrou = true; }
+  if (i >= 0) st.abertos.splice(i, 1);
+  else if (CFG.abre === 'c'){ st.abertos.push(id); if (st.abertos.length > 2) st.abertos.shift(); st.abertos.sort(function(a, b){ return ordemP(a) - ordemP(b); }); }
+  else st.abertos = [id];
+  st.hpop = false; render();
+}
+function ordemP(id){ for (var i = 0; i < PAINEIS.length; i++) if (PAINEIS[i].id === id) return i; return 9; }
+function acao(texto){ HIST = HIST.slice(0, st.hpos + 1); HIST.push(texto); if (HIST.length > 12) HIST.shift(); st.hpos = HIST.length - 1; }
+function desfazer(){ if (st.hpos > 0){ aviso('<b>Desfeito:</b> ' + HIST[st.hpos]); st.hpos--; render(); } }
+function refazer(){ if (st.hpos < HIST.length - 1){ st.hpos++; aviso('<b>Refeito:</b> ' + HIST[st.hpos]); render(); } }
+var app = document.getElementById('app');
+app.addEventListener('click', function(e){
+  if (st.drag) return;
+  if (st.dicaLembra){ st.dicaLembra = false; }
+  var t = e.target.closest('[data-lugar],[data-ic],[data-a],[data-pg],[data-f],[data-filtro],[data-jeito],[data-pont],[data-pedaco],[data-marca],[data-h],[data-parte],[data-motivo],[data-abremot],[data-irmot],[data-aj],[data-modo],[data-tcf],[data-tcl],[data-opdlado],[data-ajf]');
+  if (!t){ if (st.menu || st.grupo || st.hpop || st.mpop || st.ordm || st.verMenu){ st.menu = false; st.grupo = null; st.hpop = false; st.mpop = null; st.ordm = false; st.verMenu = false; render(); } return; }
+  var g = function(k){ return t.getAttribute(k); };
+  /* Rodada 10 */
+  if (g('data-modo')){ st.modo = g('data-modo'); st.ordm = false; render(); return; }
+  if (g('data-tcf')){ st.fil = g('data-tcf'); render(); return; }
+  /* Rodada 11 */
+  if (g('data-tcl')){ st.filE = g('data-tcl'); render(); return; }
+  if (g('data-opdlado')){ st.opdLado = g('data-opdlado'); render(); return; }
+  if (g('data-ajf')){ var q = g('data-ajf').split(':'); st.ajs = st.ajs || {}; st.ajs[q[0]] = +q[1]; render(); return; }
+  if (t.closest('.mpop') && (g('data-jeito') || g('data-pont'))){ /* escolher no menu fecha o menu */
+    if (g('data-jeito')) st.jeito = g('data-jeito'); else st.pont = g('data-pont');
+    st.mpop = null; render(); return; }
+  var a0 = g('data-a');
+  /* Rodada 12 refeita */
+  if (a0 === 'fecharJanela'){ st.autoJ = null; st.config = false; if (st.pronto === 'janela') st.pronto = null; render(); return; }
+  if (a0 && a0.indexOf('autoj-') === 0){ st.autoJ = a0.slice(6); st.verMenu = false; render(); return; }
+  if (a0 === 'menu-Ver'){ st.verMenu = !st.verMenu; render(); return; }
+  if (a0 && a0.indexOf('menu-') === 0){ st.verMenu = false; render(); aviso('<b>Menu ' + a0.slice(5) + ':</b> neste protótipo só o menu Ver abre.'); return; }
+  if (a0 && a0.indexOf('Tema ') === 0){ st.verMenu = false; render(); aviso('<b>' + a0 + ':</b> no programa as cores mudam na hora; neste protótipo só aparece este aviso.'); return; }
+  if (a0 === 'Tema') return;
+  if (a0 === 'confirmar'){ aviso('<b>Confirmar e processar:</b> abre a janela de confirmação e depois processa o livro. No protótipo só aparece este aviso.'); return; }
+  if (a0 === 'fazer outro' && st.pronto){ st.pronto = null; render(); aviso('<b>Fazer outro:</b> no programa volta para a tela dos livros.'); return; }
+  if (a0 === 'cheia'){ st.cheia = true; st.fil = null; st.comparar = false; st.filE = 'or'; st.opdLado = 'dir'; st.corte = 50; st.dicaCheia = false; render(); return; }
+  if (a0 === 'comparar'){ st.comparar = !st.comparar; render(); return; }
+  if (a0 === 'trocarLados'){ var fe = st.filE; st.filE = filCheia(); st.fil = fe; render(); return; }
+  if (a0 === 'fecharCheia'){ st.cheia = false; render(); return; }
+  if (a0 === 'usarCheia'){ var f1 = filCheia(), an = filtroDe(st.pag); st.filtroPag[st.pag] = f1; if (an !== f1) acao('Filtro da página ' + st.pag + ': ' + filtro(an).nome + ' para ' + filtro(f1).nome); st.cheia = false; render(); aviso('<b>Página ' + st.pag + ':</b> ' + filtro(f1).nome + '.'); return; }
+  if (a0 === 'mpop-letras' || a0 === 'mpop-pontinhos'){ var qual = a0.slice(5); st.mpop = st.mpop === qual ? null : qual; render(); return; }
+  if (a0 === 'trocaModo'){ st.modo = st.modo === 'pagina' ? 'motivo' : 'pagina'; render(); return; }
+  if (a0 === 'ordm'){ st.ordm = !st.ordm; render(); return; }
+  if (a0 === 'chJ1'){ st.jeito = st.jeito === 'texto' ? 'forte' : 'texto'; render(); return; }
+  if (a0 === 'chJ2'){ if (st.jeito !== 'texto'){ st.jeito = st.jeito === 'forte' ? 'tudo' : 'forte'; render(); } return; }
+  if (a0 === 'chP1'){ if (st.pont === 'desl') st.pont = st.pontAnt || 'pouco'; else { st.pontAnt = st.pont; st.pont = 'desl'; } render(); return; }
+  if (a0 === 'chP2'){ if (st.pont === 'desl') return; if (st.pont === 'nosso') st.pont = st.forcaAnt || 'pouco'; else { st.forcaAnt = st.pont; st.pont = 'nosso'; } render(); return; }
+  if (g('data-lugar')){ st.lugar = g('data-lugar'); st.menu = false; st.aberta = true; st.seguir = true; render(); return; }
+  if (g('data-ic')){ abrirPainel(g('data-ic')); return; }
+  if (g('data-pg')){ irPag(+g('data-pg')); return; }
+  if (g('data-f')){
+    st.ferr = g('data-f'); st.grupo = null; st.dica = null;
+    if (t.closest('.voa')){ var gi = grupoDe(st.ferr); if (gi >= 0) st['g' + gi] = st.ferr; }
+    render(); return;
+  }
+  if (g('data-filtro')){ var ant = filtroDe(st.pag); st.filtroPag[st.pag] = g('data-filtro'); if (ant !== g('data-filtro')) acao('Filtro da página ' + st.pag + ': ' + filtro(ant).nome + ' para ' + filtro(g('data-filtro')).nome); render(); return; }
+  if (g('data-jeito')){ st.jeito = g('data-jeito'); acao('Página ' + st.pag + ': Só as letras em “' + nomeJeito(st.jeito) + '”'); render(); return; }
+  if (g('data-pont')){ st.pont = g('data-pont'); render(); return; }
+  if (g('data-pedaco')){ st.pedaco = g('data-pedaco'); render(); return; }
+  if (g('data-marca')){ st.marcaComo = g('data-marca'); render(); return; }
+  if (g('data-aj')){ st.ajuste = +g('data-aj'); render(); return; }
+  if (g('data-h') !== null && g('data-h') !== undefined){ st.hpos = +g('data-h'); render(); return; }
+  if (g('data-parte')){ var p = g('data-parte'); st.partes[p] = !st.partes[p]; render(); return; }
+  if (g('data-motivo') !== null && g('data-motivo') !== undefined){ st.motivo = g('data-motivo') === '' ? null : g('data-motivo'); render(); return; }
+  if (g('data-abremot') !== null && g('data-abremot') !== undefined){ var m = st._mot[+g('data-abremot')]; st.gAbertos[m] = st.gAbertos[m] === false; e.stopPropagation(); render(); return; }
+  if (g('data-irmot') !== null && g('data-irmot') !== undefined){ var m2 = st._mot[+g('data-irmot')]; st.gAbertos[m2] = true; irPag(st._por[m2][0]); return; }
+  var a = g('data-a');
+  if (a === 'seta'){ st.aberta = !st.aberta; st.menu = false; render(); return; }
+  if (a === 'tres'){ if (e.target.closest('.m3')) return; st.menu = !st.menu; render(); return; }
+  if (a === 'pares'){ st.pares = !st.pares; st.seguir = true; render(); return; }
+  if (a === 'icones'){ st.icones = !st.icones; render(); return; }
+  if (a === 'ant'){ irPag(st.pag - 1); return; }
+  if (a === 'prox'){ irPag(st.pag + 1); return; }
+  if (a === 'tAnt' || a === 'tProx'){ st.seguir = false; st.t0 = Math.max(0, st.t0 + (a === 'tAnt' ? -1 : 1) * (st.nTira || 10)); render(); return; }
+  if (a === 'proxDuvida'){ proxDuvida(); return; }
+  if (a === 'certo'){ st.ok[st.pag] = true; acao('Página ' + st.pag + ': está certo'); aviso('<b>Página ' + st.pag + ':</b> conferida. Saiu do “Para revisar”.'); proxDuvida(); return; }
+  if (a === 'misto'){ st.misto[st.pag] = !mistoDe(st.pag); acao('Página ' + st.pag + ': Só as letras ' + (mistoDe(st.pag) ? 'ligado' : 'desligado')); render(); return; }
+  if (a === 'maisM'){ st.maisM = !st.maisM; render(); return; }
+  if (a === 'maisAj'){ st.maisAj = !st.maisAj; render(); return; }
+  if (a === 'foto'){ st.foto = !st.foto; render(); return; }
+  if (a === 'desfazer'){ desfazer(); return; }
+  if (a === 'refazer'){ refazer(); return; }
+  if (a === 'hpop'){ st.hpop = !st.hpop; render(); return; }
+  aviso('<b>' + a + ':</b> no protótipo só aparece este aviso.');
+});
+var _seg;
+app.addEventListener('contextmenu', function(e){
+  var t = e.target.closest('.trilha [data-g]'); if (!t) return;
+  e.preventDefault(); var gi = +t.getAttribute('data-g'); if (GRUPOS[gi].length > 1){ st.grupo = GRUPOS[gi][0]; st.dica = null; render(); }
+});
+app.addEventListener('mousedown', function(e){
+  /* Rodada 10: arrastar a linha do antes e depois (tela cheia C) */
+  if (e.target.closest('[data-adpux]') && e.button === 0){ e.preventDefault(); st.adDrag = true; return; }
+  var t = e.target.closest('.trilha [data-g]');
+  if (t && e.button === 0){ var gi = +t.getAttribute('data-g'); clearTimeout(_seg); if (GRUPOS[gi].length > 1) _seg = setTimeout(function(){ st.grupo = GRUPOS[gi][0]; st.dica = null; render(); }, 450); }
+  var al = e.target.closest('[data-alca]');
+  if (al && e.button === 0){ e.preventDefault(); var r = document.getElementById('corpo').getBoundingClientRect(); st.menu = false; st.drag = {x:e.clientX - r.left, y:e.clientY - r.top}; render(); }
+});
+document.addEventListener('mouseup', function(){
+  clearTimeout(_seg);
+  st.adDrag = false;
+  if (st.drag && !st.drag.fixo){
+    var z = zonaDoMouse(st.drag.x, st.drag.y); st.drag = null;
+    if (z){ st.lugar = z; st.aberta = true; st.seguir = true; render(); aviso('<b>Miniaturas:</b> ' + (z === 'embaixo' ? 'embaixo' : z === 'esquerda' ? 'à esquerda' : 'à direita, junto da página') + '.'); }
+    else render();
+  }
+});
+document.addEventListener('mousemove', function(e){
+  if (st.adDrag){ /* só muda o corte, sem redesenhar a tela inteira */
+    var ad = document.querySelector('[data-ad]'); if (!ad) return;
+    var r0 = ad.getBoundingClientRect(); st.corte = Math.max(0, Math.min(100, Math.round((e.clientX - r0.left) / r0.width * 100)));
+    document.getElementById('depois').style.clipPath = 'inset(0 0 0 ' + st.corte + '%)'; document.getElementById('lin2').style.left = st.corte + '%'; return;
+  }
+  if (!st.drag || st.drag.fixo) return;
+  var r = document.getElementById('corpo').getBoundingClientRect(); st.drag.x = e.clientX - r.left; st.drag.y = e.clientY - r.top; desenharArrastar();
+});
+app.addEventListener('mouseover', function(e){
+  var t = e.target.closest('.trilha [data-f]');
+  if (t && st.dica !== t.getAttribute('data-f') && !st.grupo){ st.dica = t.getAttribute('data-f'); var v = document.querySelector('.tip'); if (v) v.remove(); document.getElementById('corpo').insertAdjacentHTML('beforeend', dicaHTML()); }
+});
+app.addEventListener('mouseout', function(e){
+  var t = e.target.closest('.trilha [data-f]');
+  if (t && !t.contains(e.relatedTarget)){ st.dica = null; var v = document.querySelector('.tip'); if (v) v.remove(); }
+});
+app.addEventListener('wheel', function(e){
+  if (!e.target.closest('#canvas')) return;
+  e.preventDefault(); irPag(st.pag + (e.deltaY > 0 ? 1 : -1));
+}, {passive:false});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && (st.verMenu || st.autoJ || st.config || st.pronto === 'janela')){ st.verMenu = false; st.autoJ = null; st.config = false; if (st.pronto === 'janela') st.pronto = null; render(); return; }
+  if (e.key === 'Escape' && (st.cheia || st.mpop || st.ordm)){ if (st.mpop || st.ordm){ st.mpop = null; st.ordm = false; } else st.cheia = false; render(); return; }
+  if (st.cheia && /^[1-4]$/.test(e.key)){ st.fil = FILTROS[+e.key - 1].id; render(); return; }
+  if (e.key === 'Escape'){ if (st.drag){ st.drag = null; render(); } else if (st.menu || st.grupo || st.hpop){ st.menu = false; st.grupo = null; st.hpop = false; render(); } return; }
+  if (e.ctrlKey && (e.key === 'z' || e.key === 'Z')){ e.preventDefault(); if (e.shiftKey) refazer(); else desfazer(); return; }
+  if (e.ctrlKey && (e.key === 'y' || e.key === 'Y')){ e.preventDefault(); refazer(); return; }
+  if (e.key === 'Tab'){ e.preventDefault(); proxDuvida(); return; }
+  if (e.key === ' '){ e.preventDefault(); if (temDuvida(st.pag)){ st.ok[st.pag] = true; acao('Página ' + st.pag + ': está certo'); proxDuvida(); } else irPag(st.pag + 1); return; }
+  if (/^[1-4]$/.test(e.key)){ var F = FILTROS[+e.key - 1], ant = filtroDe(st.pag); if (ant !== F.id){ st.filtroPag[st.pag] = F.id; acao('Filtro da página ' + st.pag + ': ' + filtro(ant).nome + ' para ' + F.nome); render(); } return; }
+  var d = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1, PageDown:10, PageUp:-10, Home:-1e9, End:1e9}[e.key];
+  if (d){ e.preventDefault(); irPag(st.pag + d); return; }
+  var k = e.key.toUpperCase();
+  for (var id in FERR) if (FERR[id].tecla === k && !e.ctrlKey){ st.ferr = id; render(); return; }
+});
+document.getElementById('demo').innerHTML = '<b>Protótipo · Rodada 12 refeita na tela decidida · ' + CFG.nome + '</b><br>' + CFG.demo +
+  '<br>Ver: ' + CFG.links.map(function(l){ return '<a href="#' + l[0] + '">' + l[1] + '</a>'; }).join('') +
+  '<br>Esta faixa não faz parte do programa. A tela do programa é o retângulo de cima (1280 × 657, o notebook do Kaique), no tema cinza.';
+if (MINI){ document.body.classList.add('mini'); document.getElementById('rotmesa').innerHTML = '<b>Janela mínima do programa: ' + W + ' × ' + HJ + '.</b> No notebook do Kaique a janela tem 1280 × 657; ela só fica assim se ele a encolher.'; }
+iniciar();
+</script>
+</body>
+</html>

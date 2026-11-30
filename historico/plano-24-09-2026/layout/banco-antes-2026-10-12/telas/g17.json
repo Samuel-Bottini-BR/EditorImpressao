@@ -1,0 +1,74 @@
+{
+  "grupo": "Rodada 11",
+  "imagens": [
+    {
+      "legenda": "Rodada11 base letras menu",
+      "src": "img/17-rodada11-base-letras-menu.png"
+    },
+    {
+      "legenda": "Rodada11 base limpar menu",
+      "src": "img/17-rodada11-base-limpar-menu.png"
+    },
+    {
+      "legenda": "Rodada11 base",
+      "src": "img/17-rodada11-base.png"
+    },
+    {
+      "legenda": "Rodada11 cheia a chave comparando",
+      "src": "img/17-rodada11-cheia-a-chave-comparando.png"
+    },
+    {
+      "legenda": "Rodada11 cheia a chave magico",
+      "src": "img/17-rodada11-cheia-a-chave-magico.png"
+    },
+    {
+      "legenda": "Rodada11 cheia a chave menu",
+      "src": "img/17-rodada11-cheia-a-chave-menu.png"
+    },
+    {
+      "legenda": "Rodada11 cheia a chave",
+      "src": "img/17-rodada11-cheia-a-chave.png"
+    },
+    {
+      "legenda": "Rodada11 cheia b sempre magico",
+      "src": "img/17-rodada11-cheia-b-sempre-magico.png"
+    },
+    {
+      "legenda": "Rodada11 cheia b sempre original",
+      "src": "img/17-rodada11-cheia-b-sempre-original.png"
+    },
+    {
+      "legenda": "Rodada11 cheia b sempre",
+      "src": "img/17-rodada11-cheia-b-sempre.png"
+    },
+    {
+      "legenda": "Rodada11 cheia botao no titulo",
+      "src": "img/17-rodada11-cheia-botao-no-titulo.png"
+    },
+    {
+      "legenda": "Rodada11 cheia c dois lados opcoes esquerda",
+      "src": "img/17-rodada11-cheia-c-dois-lados-opcoes-esquerda.png"
+    },
+    {
+      "legenda": "Rodada11 cheia c dois lados original",
+      "src": "img/17-rodada11-cheia-c-dois-lados-original.png"
+    },
+    {
+      "legenda": "Rodada11 cheia c dois lados",
+      "src": "img/17-rodada11-cheia-c-dois-lados.png"
+    },
+    {
+      "legenda": "Rodada11 revisar a pagina",
+      "src": "img/17-rodada11-revisar-a-pagina.png"
+    },
+    {
+      "legenda": "Rodada11 revisar b motivo",
+      "src": "img/17-rodada11-revisar-b-motivo.png"
+    },
+    {
+      "legenda": "Rodada11 revisar c lembra",
+      "src": "img/17-rodada11-revisar-c-lembra.png"
+    }
+  ],
+  "ordem": 17
+}

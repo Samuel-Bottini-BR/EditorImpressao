@@ -1,0 +1,79 @@
+{
+  "decisao": "No “Para revisar”, duas abas no alto do painel: “Por página | Por motivo”.",
+  "exemplos": [
+    {
+      "legenda": "Rodada 9, opção 1: lista por página",
+      "src": "img/15-rodada9-revisar-a-por-pagina.png"
+    },
+    {
+      "legenda": "Rodada 9, opção 2: juntas pelo motivo",
+      "src": "img/15-rodada9-revisar-b-por-motivo.png"
+    }
+  ],
+  "explicacao": "Seu pedido na rodada 9: “Eu posso ter a opção 1 e 2 e ter algum botão que eu possa mudar nesse menu entre elas.” As duas listas são as da rodada 9 (A por página, com miniatura; B juntas pelo motivo, com os números das páginas). Nas telas o painel abre em “por página”; qual vem de fábrica, e se o programa lembra a última escolha, você diz.",
+  "imgsDecisao": [
+    {
+      "legenda": "Abas",
+      "src": "img/16-rodada10-revisar-a-abas.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Aba Por página",
+          "src": "img/16-rodada10-revisar-a-abas.png"
+        },
+        {
+          "legenda": "Aba Por motivo",
+          "src": "img/16-rodada10-revisar-a-abas-motivo.png"
+        }
+      ],
+      "nome": "Abas “Por página | Por motivo”",
+      "tela": "telas/16-rodada10-revisar-a-abas.html",
+      "texto": "Recomendada: duas abas no alto do painel, a escolhida sublinhada em azul. Bom: os dois nomes sempre à vista e um clique para trocar; é o jeito mais comum. Ruim: gasta uma linha de altura (uns 36 px). Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Chave desligada: por página",
+          "src": "img/16-rodada10-revisar-b-chave.png"
+        },
+        {
+          "legenda": "Chave ligada: por motivo",
+          "src": "img/16-rodada10-revisar-b-chave-motivo.png"
+        }
+      ],
+      "nome": "Chave “Juntar pelo motivo”",
+      "tela": "telas/16-rodada10-revisar-b-chave.html",
+      "texto": "Uma chave de ligar e desligar no alto: desligada, uma linha por página; ligada, um bloco por motivo. Embaixo do nome, uma frase diz o que está valendo. Bom: parece com as outras chaves do programa. Ruim: o nome da outra lista não aparece; o Kaique precisa entender que “desligado” é por página. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Menu fechado: por página",
+          "src": "img/16-rodada10-revisar-c-menu.png"
+        },
+        {
+          "legenda": "Menu aberto",
+          "src": "img/16-rodada10-revisar-c-menu-aberto.png"
+        },
+        {
+          "legenda": "Escolheu Por motivo",
+          "src": "img/16-rodada10-revisar-c-menu-motivo.png"
+        }
+      ],
+      "nome": "Menu “Mostrar”",
+      "tela": "telas/16-rodada10-revisar-c-menu.html",
+      "texto": "Uma linha “Mostrar: por página, na ordem do livro” com a seta; clicando, abre um menu com as duas listas e a frase de cada uma. Bom: cabe mais jeitos no futuro sem gastar espaço. Ruim: a outra lista fica escondida até abrir o menu; um clique a mais. Custo: barato."
+    }
+  ],
+  "ordem": 504,
+  "parte": "Para revisar",
+  "pergunta": "No “Para revisar”, como fica o botão que troca entre “por página” e “por motivo”?",
+  "quando": "07/10 (rodada 10)",
+  "status": "decidida"
+}

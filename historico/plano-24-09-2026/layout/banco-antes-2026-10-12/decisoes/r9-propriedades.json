@@ -1,0 +1,75 @@
+{
+  "decisao": "Painel Propriedades / Marcar como muda conforme a ferramenta, como no Photoshop.",
+  "exemplos": [
+    {
+      "legenda": "Antes (área de trabalho 2): Propriedades dentro da sanfona",
+      "src": "img/1-area-de-trabalho-opcao-2-completo.png"
+    }
+  ],
+  "explicacao": "Hoje o painel só tem o “Marcar como” (gravura ou foto · letra e traço · papel); o resto da marcação fica numa linha de botões da aba Marcar, que deixa de existir (sem abas). Juntei no painel tudo o que já existe ou já foi decidido para marcar: Marcar como (com as cores de hoje: gravura laranja-avermelhado, letra azul, papel verde); os três botões novos “Pintar por cima”, “Tinta com a cor original, papel branco” e “Tinta preta, fundo original”, com copiar, colar e mover; a linha “Pedaço” com “Ajustar o pedaço à figura”; “detectar automaticamente”, “mostrar as áreas achadas”, “usar em todas” e “só nas próximas”; e a caixinha “Esta página tem foto”. Duas coisas para você me dizer: 1) pus os três botões novos num grupo próprio, “Na área marcada”, porque dizem o que acontece com a área marcada; se eles forem outra coisa (mais tipos do “Marcar como”, por exemplo), diga; 2) a pergunta antiga, se o “Marcar como” ganha iluminura/pintura e moldura, continua aberta. Girar a folha fica para a rodada dos botões embaixo da página.",
+  "imgsDecisao": [
+    {
+      "legenda": "Conforme a ferramenta",
+      "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta.png"
+    },
+    {
+      "legenda": "Com a ferramenta Cortar",
+      "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta-cortar.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Retângulo escolhido: Marcar como no alto",
+          "src": "img/15-rodada9-propriedades-a-tudo-a-vista.png"
+        },
+        {
+          "legenda": "Rolado até o fim: marcação da página e Foto",
+          "src": "img/15-rodada9-propriedades-a-tudo-a-vista-rolado.png"
+        }
+      ],
+      "nome": "Tudo à vista, numa coluna",
+      "tela": "telas/15-rodada9-propriedades-a-tudo-a-vista.html",
+      "texto": "Cada grupo com um título pequeno, um embaixo do outro; rola quando não cabe. Bom: nada escondido, o Kaique acha sempre no mesmo lugar. Ruim: é comprido; Foto e “levar para” ficam lá embaixo. As opções de Cortar, Endireitar e Dividir continuam sem lugar (iriam para a barra de opções, na linha dos menus, onde há pouco espaço). Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "De começo: só Marcar como aberto",
+          "src": "img/15-rodada9-propriedades-b-partes.png"
+        },
+        {
+          "legenda": "Marcar como e Pedaço abertos",
+          "src": "img/15-rodada9-propriedades-b-partes-pedaco.png"
+        }
+      ],
+      "nome": "Partes que abrem e fecham",
+      "tela": "telas/15-rodada9-propriedades-b-partes.html",
+      "texto": "Cada grupo numa linha com o nome e o que está escolhido (“sobrou papel (12%)” em laranja); clique para abrir. De começo só “Marcar como” vem aberto. Bom: cabe sem rolar e mostra o resumo. Ruim: é preciso abrir para ver os botões (o Kaique pediu poder abrir e fechar as opções, em 22/09; a sanfona do menu da direita não agradou em 05/10). Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Com o Retângulo",
+          "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta.png"
+        },
+        {
+          "legenda": "Com o Cortar: as opções do corte",
+          "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta-cortar.png"
+        }
+      ],
+      "nome": "Muda conforme a ferramenta (como no Photoshop)",
+      "tela": "telas/15-rodada9-propriedades-c-conforme-a-ferramenta.html",
+      "texto": "Recomendada: com uma ferramenta de marcar, o painel é o do A; com Cortar, Endireitar ou Dividir, mostra as opções delas (as que hoje ficam nas abas: “não cortar esta”, “voltar ao automático”, Espelhado, Proporção travada, ângulo com setas de 0,1°, “o do programa / o do ScanTailor”…). Bom: essas opções ganham lugar, e a linha dos menus, que tem pouco espaço, fica só com o principal. Ruim: o painel muda de conteúdo quando muda a ferramenta. Custo: médio."
+    }
+  ],
+  "ordem": 402,
+  "parte": "Propriedades / Marcar como",
+  "pergunta": "Como fica o painel “Propriedades” aberto?",
+  "quando": "06/10 (rodada 9)",
+  "status": "decidida"
+}

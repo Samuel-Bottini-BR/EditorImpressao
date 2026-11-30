@@ -1,0 +1,60 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje (print de verdade): uma lista no alto, outra embaixo, com o mesmo nome",
+      "src": "img/18-rodada12-real-endireitar-1280x657.png"
+    }
+  ],
+  "explicacao": "Com a ferramenta Endireitar aparecem duas listas com o mesmo nome \"aplicar em\" (print de verdade): a de cima, ao lado dos botões de girar, conta FOLHAS (a folha escaneada inteira, antes de dividir); a de baixo, ao lado da inclinação, conta PÁGINAS (cada metade, depois de dividir). Num livro de folhas duplas, \"todas\" na de cima são, por exemplo, 50 folhas, e na de baixo 100 páginas. A segunda linha (\"inclinação\" e \"aplicar em\") e o \"conta:\" com os dois ângulos vão para o painel Propriedades do Endireitar na etapa 4 (veja a pergunta do Propriedades); até lá ficam como estão. A \"Conta do endireitar:\" da tela \"O que fazer\" segue a resposta da pergunta das telas. As imagens A e B são esquemas; dá para escolher as duas juntas, é só dizer no comentário.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Esquema: \"girar a folha em:\" e \"endireitar em:\"",
+          "src": "img/18-rodada12-aplicar-a-rotulos.png"
+        }
+      ],
+      "nome": "A — O nome de cada lista diz o que gira",
+      "texto": "A de cima vira \"girar a folha em:\" e a de baixo \"endireitar em:\". Bom: lê-se a diferença no próprio nome. Ruim: nomes mais compridos (tiram espaço da linha dos menus). Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: \"só esta folha\" e \"só esta página\"",
+          "src": "img/18-rodada12-aplicar-b-itens.png"
+        }
+      ],
+      "nome": "B — As palavras dentro da lista dizem folha ou página",
+      "texto": "As duas continuam \"aplicar em:\", mas o que vem dentro diz: \"só esta folha / todas as folhas\" em cima e \"só esta página / todas as páginas\" embaixo. Bom: o nome fica curto. Ruim: a diferença só aparece dentro da lista. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Como está hoje (print de verdade)",
+          "src": "img/18-rodada12-real-endireitar-1280x657.png"
+        }
+      ],
+      "nome": "C — Deixar como está",
+      "texto": "As duas continuam \"aplicar em: só esta\". Bom: nada muda. Ruim: o Kaique pode achar que as duas são a mesma coisa. Custo: nenhum."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 709,
+  "parte": "Endireitar",
+  "pergunta": "Na tela do Endireitar há duas listas \"aplicar em\". Como o Kaique sabe qual é qual?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

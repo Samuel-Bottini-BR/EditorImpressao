@@ -1,0 +1,360 @@
+[
+  {
+    "id": "r9-painel-abre",
+    "ordem": 401,
+    "parte": "Painéis da direita",
+    "pergunta": "Quando você clica num ícone da direita, como o painel aparece?",
+    "explicacao": "Montei primeiro uma tela-base com tudo o que você já escolheu: ícones na borda direita com a seta (tudo fechado), miniaturas com o cabeçalho “PÁGINAS”, trilha agrupada como no Photoshop (passando o mouse aparece a letra do atalho, também das ferramentas escondidas no mesmo botão) e a barra de opções na linha dos menus. Todas as telas desta rodada partem dela, no tema cinza. Esta primeira pergunta vale para todos os painéis: o que acontece com a página quando um painel abre. Nas três telas o painel aberto é o “Para revisar”. Nas telas das outras perguntas os painéis estão no jeito A desta.",
+    "exemplos": [
+      {
+        "src": "img/15-rodada9-base.png",
+        "legenda": "Tela-base: o que já foi decidido, junto (tudo fechado)"
+      },
+      {
+        "src": "img/15-rodada9-base-dica.png",
+        "legenda": "Tela-base: mouse em cima do Laço — a letra L e, do mesmo botão, Ponto a ponto (P)"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Empurra a página",
+        "texto": "Recomendada: o painel abre ao lado e a página fica um pouco menor; nunca cobre a página nem os botões da faixa laranja (pedido de 18/07). Um painel por vez. É como nas Rodadas 7 e 8. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-abre-a-empurra.png",
+            "legenda": "Para revisar aberto: a página encolhe para caber"
+          }
+        ],
+        "tela": "telas/15-rodada9-abre-a-empurra.html"
+      },
+      {
+        "id": "b",
+        "nome": "Por cima da página",
+        "texto": "O painel abre por cima, com sombra; a página não muda de tamanho. Ruim: cobre a parte da direita da página e, na página com dúvida, os botões “aceitar o corte”, “está certo” e “próxima dúvida” ficam embaixo dele. Custo: médio (peça solta por cima).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-abre-b-por-cima.png",
+            "legenda": "Para revisar por cima: a página fica igual, mas os botões da faixa somem"
+          }
+        ],
+        "tela": "telas/15-rodada9-abre-b-por-cima.html"
+      },
+      {
+        "id": "c",
+        "nome": "Até dois ao mesmo tempo",
+        "texto": "Como o A, mas dá para abrir dois painéis, um embaixo do outro (por exemplo, Para revisar e Histórico); ao abrir um terceiro, o mais antigo fecha. Ruim: cada um fica com metade da altura (em 1280 × 657, uns 260 px) e rola mais. Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-abre-c-dois-paineis.png",
+            "legenda": "Para revisar + Histórico abertos juntos"
+          }
+        ],
+        "tela": "telas/15-rodada9-abre-c-dois-paineis.html"
+      }
+    ]
+  },
+  {
+    "id": "r9-propriedades",
+    "ordem": 402,
+    "parte": "Propriedades / Marcar como",
+    "pergunta": "Como fica o painel “Propriedades” aberto?",
+    "explicacao": "Hoje o painel só tem o “Marcar como” (gravura ou foto · letra e traço · papel); o resto da marcação fica numa linha de botões da aba Marcar, que deixa de existir (sem abas). Juntei no painel tudo o que já existe ou já foi decidido para marcar: Marcar como (com as cores de hoje: gravura laranja-avermelhado, letra azul, papel verde); os três botões novos “Pintar por cima”, “Tinta com a cor original, papel branco” e “Tinta preta, fundo original”, com copiar, colar e mover; a linha “Pedaço” com “Ajustar o pedaço à figura”; “detectar automaticamente”, “mostrar as áreas achadas”, “usar em todas” e “só nas próximas”; e a caixinha “Esta página tem foto”. Duas coisas para você me dizer: 1) pus os três botões novos num grupo próprio, “Na área marcada”, porque dizem o que acontece com a área marcada; se eles forem outra coisa (mais tipos do “Marcar como”, por exemplo), diga; 2) a pergunta antiga, se o “Marcar como” ganha iluminura/pintura e moldura, continua aberta. Girar a folha fica para a rodada dos botões embaixo da página.",
+    "exemplos": [
+      {
+        "src": "img/1-area-de-trabalho-opcao-2-completo.png",
+        "legenda": "Antes (área de trabalho 2): Propriedades dentro da sanfona"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Tudo à vista, numa coluna",
+        "texto": "Cada grupo com um título pequeno, um embaixo do outro; rola quando não cabe. Bom: nada escondido, o Kaique acha sempre no mesmo lugar. Ruim: é comprido; Foto e “levar para” ficam lá embaixo. As opções de Cortar, Endireitar e Dividir continuam sem lugar (iriam para a barra de opções, na linha dos menus, onde há pouco espaço). Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-propriedades-a-tudo-a-vista.png",
+            "legenda": "Retângulo escolhido: Marcar como no alto"
+          },
+          {
+            "src": "img/15-rodada9-propriedades-a-tudo-a-vista-rolado.png",
+            "legenda": "Rolado até o fim: marcação da página e Foto"
+          }
+        ],
+        "tela": "telas/15-rodada9-propriedades-a-tudo-a-vista.html"
+      },
+      {
+        "id": "b",
+        "nome": "Partes que abrem e fecham",
+        "texto": "Cada grupo numa linha com o nome e o que está escolhido (“sobrou papel (12%)” em laranja); clique para abrir. De começo só “Marcar como” vem aberto. Bom: cabe sem rolar e mostra o resumo. Ruim: é preciso abrir para ver os botões (o Kaique pediu poder abrir e fechar as opções, em 22/09; a sanfona do menu da direita não agradou em 05/10). Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-propriedades-b-partes.png",
+            "legenda": "De começo: só Marcar como aberto"
+          },
+          {
+            "src": "img/15-rodada9-propriedades-b-partes-pedaco.png",
+            "legenda": "Marcar como e Pedaço abertos"
+          }
+        ],
+        "tela": "telas/15-rodada9-propriedades-b-partes.html"
+      },
+      {
+        "id": "c",
+        "nome": "Muda conforme a ferramenta (como no Photoshop)",
+        "texto": "Recomendada: com uma ferramenta de marcar, o painel é o do A; com Cortar, Endireitar ou Dividir, mostra as opções delas (as que hoje ficam nas abas: “não cortar esta”, “voltar ao automático”, Espelhado, Proporção travada, ângulo com setas de 0,1°, “o do programa / o do ScanTailor”…). Bom: essas opções ganham lugar, e a linha dos menus, que tem pouco espaço, fica só com o principal. Ruim: o painel muda de conteúdo quando muda a ferramenta. Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta.png",
+            "legenda": "Com o Retângulo"
+          },
+          {
+            "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta-cortar.png",
+            "legenda": "Com o Cortar: as opções do corte"
+          }
+        ],
+        "tela": "telas/15-rodada9-propriedades-c-conforme-a-ferramenta.html"
+      }
+    ]
+  },
+  {
+    "id": "r9-filtro",
+    "ordem": 403,
+    "parte": "Filtro da página",
+    "pergunta": "Como fica o painel “Filtro da página” aberto?",
+    "explicacao": "O painel junta o que hoje está na aba Filtro e no painel “Filtro da página”: os quatro filtros com a página de verdade (tecla 1 a 4), o ajuste do filtro escolhido (Força do preto, Clareza do fundo ou Intensidade, com “normal” no meio), o “Só as letras” com os três jeitos à vista e o “Mais opções”, o limpar pontinhos com a escolha de hoje (desligado · o nosso · ScanTailor pouco · normal · muito; de fábrica “pouco”), “Mais ajustes”, o “só neste pedaço” e “Aplicar em: só nesta · todas · só nas próximas”, preso no pé. “apagar página” fica no fim, longe do resto (pedido de 18/07). Nas três telas a página 5 está em Preto e branco com “Só as letras”, e os jeitos aparecem com bolinhas (a pergunta seguinte é sobre isso). Para você me dizer: 1) “Só as letras” e o limpar pontinhos aparecem só no Preto e branco, como a “limpar poeirinha” de hoje; está certo?; 2) em “Mais ajustes” pus “Jeito do preto e branco” (no lugar do “Algoritmo: Sauvola/Otsu/Wolf”, que é jargão; é onde entrariam os jeitos do ScanTailor, cujos nomes ainda não tenho), “Letra clara em fundo escuro” e “Letras com a cor delas” (desligada); 3) o 5º cartão, “Tirar o fundo”, só aparece em PDF com fundo separado, por isso não está no exemplo.",
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Uma coluna, os quatro filtros em 2 × 2",
+        "texto": "Tudo num painel só: os quatro filtros pequenos (2 × 2) no alto, o resto embaixo; rola quando não cabe. Bom: tudo à vista e a página continua grande. Ruim: as quatro versões ficam pequenas (66 px), difícil ver a diferença; é comprido. Custo: barato a médio.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-filtro-a-uma-coluna.png",
+            "legenda": "De começo: os quatro filtros e o ajuste"
+          },
+          {
+            "src": "img/15-rodada9-filtro-a-uma-coluna-rolado.png",
+            "legenda": "Rolado: limpar pontinhos e só neste pedaço"
+          }
+        ],
+        "tela": "telas/15-rodada9-filtro-a-uma-coluna.html"
+      },
+      {
+        "id": "b",
+        "nome": "Filtros numa fila + partes que abrem e fecham",
+        "texto": "As quatro versões numa fila, sempre à vista; embaixo, cada parte numa linha com o que está escolhido (“Só as letras · Guardar a tinta forte”, “Limpar pontinhos · ScanTailor pouco”). Bom: cabe quase sem rolar e dá para ver tudo o que está escolhido de uma vez. Ruim: versões ainda menores (50 px); é preciso abrir a parte para mudar. Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-filtro-b-partes.png",
+            "legenda": "De começo: Só as letras aberto"
+          },
+          {
+            "src": "img/15-rodada9-filtro-b-partes-pontinhos.png",
+            "legenda": "Limpar pontinhos aberto"
+          }
+        ],
+        "tela": "telas/15-rodada9-filtro-b-partes.html"
+      },
+      {
+        "id": "c",
+        "nome": "As quatro versões grandes na área da página",
+        "texto": "Recomendada: enquanto o painel está aberto, a área da página mostra a mesma página nos quatro filtros, grandes, lado a lado (como a aba Filtro de hoje, que estava na lista do que “fica, é bom”); o painel fica só com os ajustes. Bom: dá para ver a diferença de verdade antes de escolher. Ruim: com o painel aberto, a página não aparece grande sozinha (fechou, ela volta). Custo: barato a médio (os cartões grandes já existem na aba Filtro).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-filtro-c-versoes-na-pagina.png",
+            "legenda": "As quatro versões na área da página; painel com os ajustes"
+          },
+          {
+            "src": "img/15-rodada9-filtro-c-versoes-na-pagina-rolado.png",
+            "legenda": "Painel rolado: limpar pontinhos e só neste pedaço"
+          }
+        ],
+        "tela": "telas/15-rodada9-filtro-c-versoes-na-pagina.html"
+      }
+    ]
+  },
+  {
+    "id": "r9-escolhas-visiveis",
+    "ordem": 404,
+    "parte": "Filtro da página",
+    "pergunta": "Como aparecem os três jeitos do “Só as letras” e os do “Limpar pontinhos”?",
+    "explicacao": "Você pediu que os três jeitos do “Só as letras” (Guardar a tinta forte, de fábrica · Tudo em preto e branco · Só o texto achado) fiquem bem visíveis. O mesmo desenho vale para o limpar pontinhos (desligado · o nosso · do ScanTailor: pouco, de fábrica · normal · muito). As frases são as do programa de hoje. As telas usam o painel Filtro no jeito A; a primeira imagem de cada opção é o “Só as letras”, a segunda o limpar pontinhos.",
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Bolinhas, uma embaixo da outra",
+        "texto": "Recomendada: cada jeito numa linha com a bolinha e, no “Só as letras”, a frase do que ele faz embaixo do nome; “de fábrica” em verde. Bom: os três (e os cinco) sempre à vista, com a explicação de todos, sem esperar nada. Ruim: ocupa mais altura. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-escolhas-a-bolinhas.png",
+            "legenda": "Só as letras: os três jeitos com a frase"
+          },
+          {
+            "src": "img/15-rodada9-escolhas-a-bolinhas-pontinhos.png",
+            "legenda": "Limpar pontinhos: os cinco jeitos"
+          }
+        ],
+        "tela": "telas/15-rodada9-escolhas-a-bolinhas.html"
+      },
+      {
+        "id": "b",
+        "nome": "Botões lado a lado",
+        "texto": "Os jeitos em botões lado a lado, o escolhido em azul, e só a frase do escolhido embaixo (é como o programa de hoje). Bom: mais curto. Ruim: a frase dos outros só aparece depois de clicar; com o painel estreito, o nome quebra em duas ou três linhas. Custo: barato (já existe).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-escolhas-b-botoes.png",
+            "legenda": "Só as letras em botões"
+          },
+          {
+            "src": "img/15-rodada9-escolhas-b-botoes-pontinhos.png",
+            "legenda": "Limpar pontinhos em botões"
+          }
+        ],
+        "tela": "telas/15-rodada9-escolhas-b-botoes.html"
+      },
+      {
+        "id": "c",
+        "nome": "Cartõezinhos com a página",
+        "texto": "Cada jeito num cartãozinho com um pedaço desta página como vai sair; nos pontinhos, um pedaço aumentado (o “ver lado a lado” que você pediu para o limpar pontinhos). Aqui os pedaços são desenhos só para mostrar a ideia. Bom: você vê antes de escolher. Ruim: o programa tem de fazer a página em cada jeito; o “Só as letras” e o limpar do ScanTailor demoram (o do ScanTailor, 1 a 2 s a mais por página grande), então os cartõezinhos aparecem devagar. Custo: caro.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-escolhas-c-cartoes.png",
+            "legenda": "Só as letras: um cartãozinho por jeito"
+          },
+          {
+            "src": "img/15-rodada9-escolhas-c-cartoes-pontinhos.png",
+            "legenda": "Limpar pontinhos: cinco pedaços aumentados, lado a lado"
+          }
+        ],
+        "tela": "telas/15-rodada9-escolhas-c-cartoes.html"
+      }
+    ]
+  },
+  {
+    "id": "r9-historico",
+    "ordem": 405,
+    "parte": "Histórico",
+    "pergunta": "Onde ficam o desfazer, o refazer e a lista do que foi feito?",
+    "explicacao": "Hoje: menu Editar, Ctrl+Z / Ctrl+Shift+Z e o painel Histórico (as 12 últimas ações, a mais recente embaixo, em azul; clicar volta o trabalho até ali). Os botões “Desfazer” e “Refazer” existem no programa, mas num cabeçalho que nunca aparece. Nas telas, a ação desfeita fica na lista em cinza, com “desfeita”, para dar para refazer clicando nela; hoje ela some da lista (prints de 08/08 ao lado). Diga qual prefere.",
+    "exemplos": [
+      {
+        "src": "img/15-rodada9-hoje-historico.png",
+        "legenda": "Hoje (08/08): o painel com três ações"
+      },
+      {
+        "src": "img/15-rodada9-hoje-historico-desfeita.png",
+        "legenda": "Hoje, depois de desfazer uma: ela some da lista"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Só o painel",
+        "texto": "O Histórico continua um dos ícones da direita; no alto do painel, “Desfazer” e “Refazer”; embaixo, a lista. Bom: nada novo na tela de trabalho. Ruim: para clicar em desfazer é preciso abrir o painel (ou saber o Ctrl+Z). Custo: barato (já existe).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-historico-a-painel.png",
+            "legenda": "Painel aberto"
+          },
+          {
+            "src": "img/15-rodada9-historico-a-painel-desfeito.png",
+            "legenda": "Duas ações desfeitas, em cinza"
+          }
+        ],
+        "tela": "telas/15-rodada9-historico-a-painel.html"
+      },
+      {
+        "id": "b",
+        "nome": "Botões na barra de baixo, com a lista",
+        "texto": "Desfazer e Refazer sempre à vista na barra de baixo, ao lado de “página 5 de 199”; o terceiro botão abre a lista para cima. O ícone Histórico sai da coluna da direita. Bom: o Kaique vê o desfazer sempre. Ruim: a lista aberta cobre parte da página por um instante. Custo: barato a médio (a lista que abre do botão é peça nova).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-historico-b-botoes-embaixo.png",
+            "legenda": "Os três botões na barra de baixo"
+          },
+          {
+            "src": "img/15-rodada9-historico-b-botoes-embaixo-lista.png",
+            "legenda": "Lista aberta, com duas desfeitas"
+          }
+        ],
+        "tela": "telas/15-rodada9-historico-b-botoes-embaixo.html"
+      },
+      {
+        "id": "c",
+        "nome": "Os dois",
+        "texto": "Recomendada: Desfazer e Refazer sempre à vista na barra de baixo E o painel Histórico na coluna da direita (o terceiro botão da barra abre o painel). Bom: desfazer sempre à mão para o Kaique e a lista completa para voltar longe. Custo: barato (as duas peças já existem).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-historico-c-os-dois.png",
+            "legenda": "Botões embaixo e painel aberto"
+          },
+          {
+            "src": "img/15-rodada9-historico-c-os-dois-fechado.png",
+            "legenda": "Painel fechado: os botões continuam"
+          }
+        ],
+        "tela": "telas/15-rodada9-historico-c-os-dois.html"
+      }
+    ]
+  },
+  {
+    "id": "r9-para-revisar",
+    "ordem": 406,
+    "parte": "Para revisar",
+    "pergunta": "Como fica o painel “Para revisar” (as páginas a olhar, com o motivo)?",
+    "explicacao": "São os alertas de hoje, com o nome e a frase do programa (Lombada incerta, Tem cor, Parece em branco, Muito torta, Ficou escura, Tinta forte fora do texto, Corte encostou no texto…). Hoje o painel junta por motivo: um botão por motivo com o total, “clicar leva à primeira” (print ao lado). Nas três telas: clicar leva à página; “está certo” (ou Espaço) tira a página da lista e vai para a próxima; Tab vai para a próxima dúvida; o número no ícone diminui. No pé, “ver as 8 em tela cheia” (o botão de tela cheia já aprovado no Conferir).",
+    "exemplos": [
+      {
+        "src": "img/15-rodada9-hoje-para-revisar.png",
+        "legenda": "Hoje (08/08): juntas por motivo"
+      },
+      {
+        "src": "img/7-paineis-da-direita-opcao-2.png",
+        "legenda": "Antes (página 7 do protótipo): lista por página, nos ícones"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Lista por página",
+        "texto": "Uma linha por página, na ordem do livro: miniatura, número, motivo em laranja e a frase. A página da vez fica marcada. Bom: vê a página e o motivo juntos. Ruim: com muitas páginas (um livro com 40 em branco, por exemplo), a lista fica comprida e os outros motivos ficam lá embaixo. Custo: médio (lista com miniaturas é nova).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-revisar-a-por-pagina.png",
+            "legenda": "Lista por página"
+          }
+        ],
+        "tela": "telas/15-rodada9-revisar-a-por-pagina.html"
+      },
+      {
+        "id": "b",
+        "nome": "Juntas pelo motivo",
+        "texto": "Um bloco por motivo, com o total e a frase; embaixo, os números das páginas. Clique no motivo: vai à primeira; num número: vai àquela. A seta fecha o bloco. É o desenho de 08/08 e o painel de hoje, com os números à vista. Bom: curto mesmo com muitas páginas. Ruim: não mostra a miniatura de cada página. Custo: barato (já existe).",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-revisar-b-por-motivo.png",
+            "legenda": "Um bloco por motivo"
+          }
+        ],
+        "tela": "telas/15-rodada9-revisar-b-por-motivo.html"
+      },
+      {
+        "id": "c",
+        "nome": "Lista por página, com os motivos em cima",
+        "texto": "Recomendada: em cima, um botão por motivo com o total (“Lombada incerta 2”, “Tem cor 1”…); embaixo, a lista por página como no A. Clicar num motivo mostra só aquelas páginas; “Todos” volta. Bom: cada página com o motivo (o que você pediu) e, com muitas páginas, dá para olhar um motivo por vez (o “juntar por motivo” de 08/08). Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/15-rodada9-revisar-c-com-motivos-em-cima.png",
+            "legenda": "Todos os motivos"
+          },
+          {
+            "src": "img/15-rodada9-revisar-c-com-motivos-em-cima-motivo.png",
+            "legenda": "Só “Lombada incerta”"
+          }
+        ],
+        "tela": "telas/15-rodada9-revisar-c-com-motivos-em-cima.html"
+      }
+    ]
+  }
+]

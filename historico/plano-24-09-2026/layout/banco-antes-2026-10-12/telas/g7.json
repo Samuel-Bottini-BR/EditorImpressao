@@ -1,0 +1,18 @@
+{
+  "grupo": "Painéis da direita",
+  "imagens": [
+    {
+      "legenda": "Paineis da direita opcao 1",
+      "src": "img/7-paineis-da-direita-opcao-1.png"
+    },
+    {
+      "legenda": "Paineis da direita opcao 2",
+      "src": "img/7-paineis-da-direita-opcao-2.png"
+    },
+    {
+      "legenda": "Paineis da direita opcao 3",
+      "src": "img/7-paineis-da-direita-opcao-3.png"
+    }
+  ],
+  "ordem": 7
+}

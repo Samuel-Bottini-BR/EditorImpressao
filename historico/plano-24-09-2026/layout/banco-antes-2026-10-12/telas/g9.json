@@ -1,0 +1,18 @@
+{
+  "grupo": "Padrão do Kaique",
+  "imagens": [
+    {
+      "legenda": "Padrao A simples",
+      "src": "img/9-padrao-A-simples.png"
+    },
+    {
+      "legenda": "Padrao B completo",
+      "src": "img/9-padrao-B-completo.png"
+    },
+    {
+      "legenda": "Padrao C pergunta",
+      "src": "img/9-padrao-C-pergunta.png"
+    }
+  ],
+  "ordem": 9
+}

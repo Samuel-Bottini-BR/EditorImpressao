@@ -1,0 +1,64 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje (print de verdade): os botões do Endireitar embaixo da página",
+      "src": "img/18-rodada12-real-endireitar-linhas.png"
+    }
+  ],
+  "explicacao": "Já está decidido (rodada 9) que o painel Propriedades muda conforme a ferramenta, como no Photoshop, e que na etapa 4 os botões que hoje ficam embaixo da página vão para lá. Falta dizer se vai só isso ou mais. Algumas escolhas que valem para o livro inteiro hoje só aparecem na tela \"O que fazer\", antes de abrir o livro: o jeito de dividir, \"Cortar a beirada da folha vizinha\" e a conta do endireitar. A folga do corte (já decidida, ainda não existe) também vale para o livro inteiro. As imagens são esquemas: os três painéis lado a lado só para comparar; no programa aparece um de cada vez.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Esquema: só os botões de hoje",
+          "src": "img/18-rodada12-propriedades-a-so-os-botoes.png"
+        }
+      ],
+      "nome": "A — Só os botões de hoje",
+      "texto": "Os mesmos botões de hoje, um embaixo do outro. O que vale para o livro inteiro continua só na tela \"O que fazer\". Bom: simples, nada novo para o Kaique aprender. Ruim: para mudar o jeito de dividir ou a conta do endireitar depois de abrir o livro, é preciso voltar à tela \"O que fazer\". Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: duas partes, página e livro todo",
+          "src": "img/18-rodada12-propriedades-b-livro-todo.png"
+        }
+      ],
+      "nome": "B — Os botões de hoje + o que vale para o livro todo",
+      "texto": "Duas partes no painel: \"Só nesta página\" (os botões de hoje) e \"Para o livro todo\" (o jeito de dividir; cortar a beirada da folha vizinha e a folga do corte; a conta do endireitar). Bom: tudo daquela etapa num lugar só, sem voltar a outra tela. Ruim: o painel fica mais comprido. Custo: médio."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Esquema: Propriedades só com os botões de hoje",
+          "src": "img/18-rodada12-propriedades-a-so-os-botoes.png"
+        },
+        {
+          "legenda": "Esquema: o painel Automático com as escolhas do livro",
+          "src": "img/18-rodada12-telas-b-automatico.png"
+        }
+      ],
+      "nome": "C — Os botões de hoje; o que vale para o livro todo vai para o painel Automático",
+      "texto": "As Propriedades ficam só com o que é desta página; as escolhas do livro inteiro moram no painel Automático (já decidido que existe, com receitas). Bom: cada painel com um papel claro. Ruim: duas paradas para mexer na mesma etapa. Custo: médio (depende do painel Automático)."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 706,
+  "parte": "Propriedades / Marcar como",
+  "pergunta": "O que vai no painel Propriedades do Dividir, do Cortar e do Endireitar?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

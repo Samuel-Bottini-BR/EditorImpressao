@@ -1,0 +1,95 @@
+{
+  "decisao": "Nomes do conjunto 2. Limpar: “Limpar a sujeira” — Sem limpeza · Limpeza bruta · Limpeza cuidadosa (leve, média, forte). Só as letras: Guardar a tinta forte (de fábrica; no lugar de “Guardar o que é escuro”, pedido seu) · Guardar tudo · Guardar só o texto.",
+  "exemplos": [
+    {
+      "legenda": "Rodada 9: os nomes de hoje (desligado · o nosso · do ScanTailor: pouco, normal, muito)",
+      "src": "img/15-rodada9-escolhas-a-bolinhas-pontinhos.png"
+    }
+  ],
+  "explicacao": "Você disse na rodada 9: “o nosso: como o Kaique vai diferenciar qual é qual. e limpar pontinhos, como ele vai saber o que é isso”. Fiz três conjuntos de nomes, cada um com uma ideia, e com a frase curta de ajuda embaixo de cada nome e um desenho simples ao lado (não é página de livro: no limpar, as palavras “fim, ali” com pontinhos de sujeira; no “Só as letras”, linhas de texto, uma gravura, música escura e uma mancha clara). Os fatos usados: “o nosso” apaga todo ponto menor que um tamanho fixo, deixa a borda da letra lisa, mas come pingo do i, vírgula e tracinho de desenho; os do ScanTailor olham se o ponto está perto de uma letra, guardam pingo e pontuação, e pouco/normal/muito é a força (de fábrica: pouco). Nenhum nome fala de programa. Hoje o programa chama a função de “limpar poeirinha”. O nome “Só as letras” ficou igual. Pode misturar: os nomes do limpar de um conjunto e os do “Só as letras” de outro; é só dizer. Cada tela mostra o painel Filtro (fila + partes, como você escolheu) com a parte aberta; o jeito de mostrar as escolhas é a pergunta seguinte. Cada opção tem o print da tela e o print aumentado do painel, para ler fácil.",
+  "imgsDecisao": [
+    {
+      "legenda": "Conjunto 2",
+      "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-ampliado.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Limpar aberto: “Tirar poeirinha”",
+          "src": "img/16-rodada10-nomes-1-palavras-de-casa.png"
+        },
+        {
+          "legenda": "Aumentado: os nomes e as frases do limpar",
+          "src": "img/16-rodada10-nomes-1-palavras-de-casa-ampliado.png"
+        },
+        {
+          "legenda": "Só as letras aberto",
+          "src": "img/16-rodada10-nomes-1-palavras-de-casa-letras.png"
+        },
+        {
+          "legenda": "Aumentado: os três jeitos do Só as letras",
+          "src": "img/16-rodada10-nomes-1-palavras-de-casa-letras-ampliado.png"
+        }
+      ],
+      "nome": "Conjunto 1: palavras de casa (“Tirar…”)",
+      "tela": "telas/16-rodada10-nomes-1-palavras-de-casa.html",
+      "texto": "Limpar: “Tirar poeirinha” (perto do “limpar poeirinha” de hoje) — Não tirar · Tirar tudo que é miúdo · Tirar e guardar os pingos (pouco, normal, muito). Só as letras: Tirar só o claro (de fábrica) · Não tirar nada · Tirar tudo, menos o texto. Bom: palavras do dia a dia, todas com o mesmo verbo. Ruim: “miúdo” e “pingos” ainda pedem a frase para entender a diferença. Custo: barato (só texto)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Limpar aberto: “Limpar a sujeira”",
+          "src": "img/16-rodada10-nomes-2-tipos-de-limpeza.png"
+        },
+        {
+          "legenda": "Aumentado: os nomes e as frases do limpar",
+          "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-ampliado.png"
+        },
+        {
+          "legenda": "Só as letras aberto",
+          "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-letras.png"
+        },
+        {
+          "legenda": "Aumentado: os três jeitos do Só as letras",
+          "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-letras-ampliado.png"
+        }
+      ],
+      "nome": "Conjunto 2: tipos de limpeza (“Limpeza…”, “Guardar…”)",
+      "tela": "telas/16-rodada10-nomes-2-tipos-de-limpeza.html",
+      "texto": "Limpar: “Limpar a sujeira” — Sem limpeza · Limpeza bruta · Limpeza cuidadosa (leve, média, forte). Só as letras: Guardar o que é escuro (de fábrica) · Guardar tudo · Guardar só o texto. Bom: nomes curtos; “bruta” × “cuidadosa” se diferenciam de longe. Ruim: “bruta” não diz o que se perde (o pingo do i); isso só está na frase. Custo: barato (só texto)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Limpar aberto: “Apagar pontos de sujeira”",
+          "src": "img/16-rodada10-nomes-3-onde-apaga.png"
+        },
+        {
+          "legenda": "Aumentado: os nomes e as frases do limpar",
+          "src": "img/16-rodada10-nomes-3-onde-apaga-ampliado.png"
+        },
+        {
+          "legenda": "Só as letras aberto",
+          "src": "img/16-rodada10-nomes-3-onde-apaga-letras.png"
+        },
+        {
+          "legenda": "Aumentado: “Fora do texto achado:” e os três jeitos",
+          "src": "img/16-rodada10-nomes-3-onde-apaga-letras-ampliado.png"
+        }
+      ],
+      "nome": "Conjunto 3: o nome diz onde apaga e o que fica",
+      "tela": "telas/16-rodada10-nomes-3-onde-apaga.html",
+      "texto": "Recomendada: o próprio nome diz a diferença, sem precisar ler a frase. Limpar: “Apagar pontos de sujeira” — Não apagar · Apagar todos os pequenos · Apagar só longe das letras (pouco, normal, muito). Só as letras, com o título “Fora do texto achado:” (as gravuras ficam sempre): Fica o escuro (de fábrica) · Fica tudo · Não fica nada. Ruim: são os nomes mais compridos (cabem no painel, mas o resumo da parte fechada sai cortado: “Apagar só lon…”). Custo: barato (só texto)."
+    }
+  ],
+  "ordem": 501,
+  "parte": "Filtro da página",
+  "pergunta": "Que nomes o Kaique entende melhor: os do limpar pontinhos e os dos três jeitos do “Só as letras”?",
+  "quando": "07/10 (rodada 10)",
+  "status": "decidida"
+}

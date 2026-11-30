@@ -1,0 +1,55 @@
+{
+  "decisao": "Miniaturas à direita ficam junto da página. Sem botões \"esquerda/direita\": a barra de miniaturas é arrastada para onde se quiser, e abre ou fecha por uma seta (dropdown).",
+  "exemplos": [
+    {
+      "legenda": "Embaixo (de fábrica, já decidido)",
+      "src": "img/13-rodada7-miniaturas-embaixo.png"
+    },
+    {
+      "legenda": "À esquerda (já decidido)",
+      "src": "img/13-rodada7-miniaturas-esquerda.png"
+    },
+    {
+      "legenda": "Como foi mostrado na Rodada 2 (05/10)",
+      "src": "img/8-novo-miniaturas.png"
+    }
+  ],
+  "explicacao": "Já decidido: as miniaturas ficam embaixo de fábrica e podem ir para a esquerda ou para a direita (botões “miniaturas: embaixo · esquerda · direita” na barra de baixo). A direita ainda não tinha desenho, e lá já fica o menu da direita: as miniaturas ficam antes ou depois dele?",
+  "imgsDecisao": [
+    {
+      "legenda": "Junto da página",
+      "src": "img/13-rodada7-miniaturas-direita-a-junto-da-pagina.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Miniaturas entre a página e o menu da direita",
+          "src": "img/13-rodada7-miniaturas-direita-a-junto-da-pagina.png"
+        }
+      ],
+      "nome": "Junto da página",
+      "tela": "telas/13-rodada7-miniaturas-direita-a-junto-da-pagina.html",
+      "texto": "Recomendada: a coluna fica colada na página, como na esquerda, e o menu da direita continua no lugar de sempre; o olho anda menos. Custo: médio (igual nas duas)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Miniaturas depois do menu da direita",
+          "src": "img/13-rodada7-miniaturas-direita-b-na-borda.png"
+        }
+      ],
+      "nome": "Na beira da janela",
+      "tela": "telas/13-rodada7-miniaturas-direita-b-na-borda.html",
+      "texto": "O menu da direita fica entre a página e as miniaturas. Bom: as miniaturas ficam na ponta da tela. Ruim: o menu da direita muda de lugar quando as miniaturas vão para a direita. Custo: médio."
+    }
+  ],
+  "ordem": 204,
+  "parte": "Miniaturas",
+  "pergunta": "Miniaturas à direita: junto da página ou na beira da janela?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Barra de opções C: flutuante sobre a página</title>
+<style>
+/* Rodada 8 (06/10) - área de trabalho em 1280 x 657 (notebook do Kaique a 150%), tema cinza (o de fábrica).
+   HTML simples: tudo aqui dentro, nada de fora. As páginas são de mentira (só cinza). */
+*{box-sizing:border-box}
+:root{--azul:#2F6FE0;--azul-h:#3B7BEA;
+  --pag:#CDCAC3;--pag-l:#8F8C86;--pag-t:#6F6C67;--pag-h:#9F9C96;--pag-g1:#7D7A74;--pag-g2:#908D87;--pag-gb:#6A6762;--pag-s:#76736E;
+  /* tema cinza (o mesmo da Rodada 7) */
+  --fora:#202020;--app:#3A3A3A;--bar:#333333;--bar2:#404040;--panel:#454545;--head:#4E4E4E;--canvas:#2B2B2B;--line:#2E2E2E;--sep:#5C5C5C;
+  --text:#EDEDED;--strong:#FFFFFF;--muted:#C4C4C4;--faint:#ABABAB;--btn:#555555;--btnh:#606060;--row:#4E4E4E;--rowb:#5E5E5E;--icon:#D0D0D0;
+  --link:#9CC2FF;--warn:#FFB672;--warnbg:#4A3E30;--warnb:#8E6A44;--ok:#8FE0A8;--sel:#475670;--rol:#6A6A6A;--rolf:#333333;--sombra:rgba(0,0,0,.45)}
+html,body{margin:0;background:var(--fora);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;font-size:13px}
+#app{width:1280px;height:657px;margin:0 auto;background:var(--app);display:flex;flex-direction:column;overflow:hidden;position:relative;user-select:none}
+button{font:inherit}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--rolf)}
+::-webkit-scrollbar-thumb{background:var(--rol);border-radius:6px;border:3px solid var(--rolf)}
+.b{border:1px solid var(--sep);background:var(--btn);color:var(--text);border-radius:6px;padding:5px 12px;cursor:pointer;white-space:nowrap;line-height:1.25}
+.b:hover{background:var(--btnh)}
+.b.az{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600}
+.b.lj{background:var(--warn);border-color:var(--warn);color:#2A1808;font-weight:600}
+.b.largo{display:block;width:100%;text-align:center;padding:7px 12px}
+/* menus do topo */
+.mb{height:30px;flex:none;display:flex;align-items:center;background:var(--bar);border-bottom:1px solid var(--line);padding:0 6px;position:relative;white-space:nowrap}
+.mb.alta{height:36px}
+.mb .m{padding:0 9px;line-height:30px;cursor:default}
+.mb .m:hover{background:var(--btnh)}
+.mb .tit{position:absolute;left:50%;transform:translateX(-50%);color:var(--muted);white-space:nowrap;pointer-events:none}
+.mb .vs{width:1px;height:20px;background:var(--sep);margin:0 12px 0 8px;flex:none}
+/* barra de opções da ferramenta */
+.op{height:36px;flex:none;display:flex;align-items:center;gap:10px;background:var(--bar2);border-bottom:1px solid var(--line);padding:0 14px;white-space:nowrap}
+.opc{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:1;min-width:0}
+.opc b{color:var(--strong);font-weight:600}
+.opc .dica{color:var(--muted)}
+.opc .dica2{color:var(--faint);font-size:12px}
+.opc .fim{margin-left:auto;display:flex;align-items:center;gap:8px}
+.mb .opc{gap:9px}
+.mb .opc .dica{font-size:12.5px}
+.seg{display:inline-flex;border:1px solid var(--sep);border-radius:6px;overflow:hidden}
+.seg span{padding:3px 11px;cursor:pointer;color:var(--text)}
+.seg span.on{background:var(--azul);color:#fff}
+.sl{display:inline-block;width:120px;height:4px;border-radius:2px;background:var(--sep);position:relative;cursor:pointer}
+.sl i{position:absolute;left:0;top:0;bottom:0;background:var(--azul);border-radius:2px}
+.sl em{position:absolute;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:7px;background:#F2F2F2;border:1px solid #888}
+.num{min-width:34px;padding:1px 6px;border:1px solid var(--sep);border-radius:4px;background:var(--app);text-align:center;font-size:12px}
+.flb{position:absolute;top:10px;left:50%;transform:translateX(-50%);height:38px;display:flex;align-items:center;padding:0 10px 0 14px;gap:8px;background:var(--bar2);border:1px solid var(--sep);border-radius:10px;box-shadow:0 6px 22px var(--sombra);z-index:6;white-space:nowrap}
+.flb .ag{color:var(--faint);display:flex;cursor:grab;padding:0 2px}
+.flb .opc{flex:none}
+.flb .opc .fim{margin-left:14px}
+/* corpo */
+.corpo{flex:1;display:flex;min-height:0;position:relative}
+.trilha{flex:none;background:var(--bar);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:7px 0;gap:2px;position:relative}
+.t{width:34px;height:30px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--icon);cursor:pointer;position:relative;flex:none}
+.t:hover{background:var(--btnh)}
+.t.on{background:var(--azul);color:#fff}
+.t .bd{position:absolute;right:-3px;top:-4px;min-width:15px;height:15px;line-height:15px;font-size:10px;padding:0 3px}
+.t .lt{font-size:9px;line-height:9px;color:var(--faint);margin-top:2px;font-weight:600}
+.t.on .lt{color:#DCE6FF}
+.tr-a .t{height:38px}
+.tr-b .t{width:58px;height:42px}
+.tr-b .t .nm{font-size:10px;line-height:11px;margin-top:3px;color:var(--muted);white-space:nowrap}
+.tr-b .t.on .nm{color:#fff}
+.t .tri{position:absolute;right:2px;bottom:2px;width:0;height:0;border-left:6px solid transparent;border-bottom:6px solid currentColor;opacity:.9}
+.trilha hr,.ib hr{width:24px;border:0;border-top:1px solid var(--sep);margin:5px 0}
+.tr-b hr{width:40px}
+.tip{position:absolute;z-index:40;background:#1E1E1E;color:#F2F2F2;border:1px solid #555;border-radius:6px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none;font-size:12.5px;line-height:1.4}
+.tip b{color:#fff}
+.tip .k{display:inline-block;border:1px solid #777;border-radius:3px;padding:0 5px;margin-left:6px;font-size:11px;color:#ddd}
+.tip small{display:block;color:#BBB}
+.voa{position:absolute;z-index:41;background:var(--panel);border:1px solid var(--sep);border-radius:8px;box-shadow:0 10px 26px var(--sombra);padding:5px;min-width:250px}
+.voa .vi{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:5px;cursor:pointer;color:var(--text)}
+.voa .vi:hover{background:var(--btnh)}
+.voa .vi.on{background:var(--sel);color:var(--strong)}
+.voa .vi .k{margin-left:auto;color:var(--faint);font-size:12px;padding-left:16px}
+.voa .vi.fut{color:var(--faint);cursor:default}
+.voa .vi.fut:hover{background:transparent}
+.voa .vi .mk{width:10px;display:inline-block;color:var(--link)}
+.voa .vt{padding:4px 10px 5px;color:var(--faint);font-size:11px;border-bottom:1px solid var(--line);margin-bottom:3px}
+.centro{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.canvas{flex:1;background:var(--canvas);display:flex;align-items:center;justify-content:center;min-height:0;position:relative;overflow:hidden}
+.canvas .fp{box-shadow:0 2px 10px var(--sombra)}
+.faixa{height:40px;flex:none;background:var(--warnbg);border-top:1px solid var(--warnb);display:flex;align-items:center;gap:8px;padding:0 10px 0 14px}
+.faixa .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:9px;min-width:0}
+.faixa .txt svg{color:var(--warn);flex:none}
+.estado{height:28px;flex:none;background:var(--bar);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 10px;white-space:nowrap;font-size:12.5px;position:relative}
+.estado .nv{display:flex;align-items:center;gap:6px}
+.estado .nv span.s{cursor:pointer;color:var(--muted);padding:0 3px}
+.estado .livro{color:var(--faint);overflow:hidden;text-overflow:ellipsis;min-width:0}
+.estado .dir{margin-left:auto;display:flex;gap:14px;color:var(--muted);align-items:center}
+/* botão das miniaturas no rodapé (jeito C) */
+.mbt{display:inline-flex;align-items:center;border:1px solid var(--sep);border-radius:5px;overflow:visible;position:relative}
+.mbt .p1{display:inline-flex;align-items:center;gap:5px;padding:1px 6px 1px 7px;cursor:pointer;color:var(--text)}
+.mbt .p1:hover,.mbt .p2:hover{background:var(--btnh)}
+.mbt .p2{display:inline-flex;align-items:center;padding:1px 3px;border-left:1px solid var(--sep);cursor:pointer;color:var(--muted)}
+.mbt.on .p1{color:var(--strong)}
+/* miniaturas: tira embaixo */
+.mwrap{flex:none;display:flex;flex-direction:column;position:relative;background:var(--bar2);border-top:1px solid var(--line)}
+.tira{height:94px;flex:none;display:flex;align-items:center;gap:6px;padding:0 6px}
+.tira .itens{flex:1;display:flex;gap:6px;overflow:hidden;align-items:flex-start;padding-top:2px;min-width:0}
+.pt{width:22px;height:70px;flex:none;border-radius:5px;border:1px solid var(--sep);background:var(--btn);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pt:hover{border-color:var(--azul)}
+.mn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border:2px solid transparent;border-radius:5px;cursor:pointer;flex:none}
+.mn:hover{background:var(--btnh)}
+.mn.sel{border-color:var(--azul);background:var(--sel)}
+.mn .pgs{display:flex}
+.mn.rev .pgs{outline:2px solid var(--warn);outline-offset:1px}
+.mn small{font-size:10.5px;color:var(--faint);line-height:1.2}
+.mn.sel small{color:var(--strong);font-weight:600}
+.mn.rev small{color:var(--warn)}
+/* miniaturas: coluna */
+.col{flex:none;background:var(--bar2);display:flex;flex-direction:column;border-right:1px solid var(--line);position:relative;min-height:0}
+.col.dir{border-right:0;border-left:1px solid var(--line)}
+.col .lst{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 10px;min-height:0}
+/* cabeçalho das miniaturas (jeito A) */
+.cab{height:24px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 2px;border-bottom:1px solid var(--line);color:var(--faint);font-size:10.5px;letter-spacing:.06em;position:relative}
+.col .cab{height:28px;gap:2px}
+.blk .alca,.blkh .alca,.fino .alca{background:var(--btn)}
+.cab .nmc{padding:0 2px;white-space:nowrap}
+.alca{display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;border-radius:4px;flex:none}
+.cab .alca{width:24px;height:18px;background:var(--btn)}
+.colf .alca{width:22px;height:24px;background:var(--btn)}
+.alca:hover{background:var(--btnh);color:var(--strong)}
+.bt{width:22px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:4px;cursor:pointer;flex:none;position:relative}
+.bt:hover{background:var(--btnh);color:var(--strong)}
+.bt.on{background:var(--sel);color:var(--strong)}
+.cab.fechado{border-bottom:0}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--faint);font-size:10.5px;letter-spacing:.08em;margin-top:6px}
+.colf{width:28px;flex:none;background:var(--bar2);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px;position:relative}
+.colf.dir{border-right:0;border-left:1px solid var(--line)}
+/* bloco na ponta (jeito B) */
+.blk{width:28px;flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-right:1px solid var(--line);margin:-0px 0 0 -6px;background:var(--head);position:relative}
+.blk .alca{width:22px;height:24px}
+.blkh{height:28px;flex:none;display:flex;align-items:center;justify-content:center;gap:4px;border-bottom:1px solid var(--line);background:var(--head);position:relative}
+.blkh .alca{width:30px;height:20px}
+.fino{height:26px;flex:none;display:flex;align-items:center;gap:4px;padding:0 6px;background:var(--head);border-top:1px solid var(--line);position:relative}
+/* beira pontilhada (jeito C) */
+.beira{height:13px;flex:none;cursor:grab;display:flex;align-items:center;justify-content:center;background:var(--head);border-bottom:1px solid var(--line);color:#CFCFCF}
+.beira i{display:block;width:44px;height:3px;border-top:1px dotted #9A9A9A;border-bottom:1px dotted #9A9A9A}
+.beira:hover{background:var(--btnh)}
+.beira.v{width:9px;height:auto;border-bottom:0}
+.beira.v i{width:3px;height:44px;border:0;border-left:1px dotted #9A9A9A;border-right:1px dotted #9A9A9A}
+/* menu dos três pontinhos */
+.m3{position:absolute;z-index:45;background:var(--panel);border:1px solid var(--sep);border-radius:8px;box-shadow:0 10px 28px var(--sombra);padding:5px;width:236px;color:var(--text);font-size:13px;letter-spacing:0;text-align:left}
+.m3 .mt{padding:5px 10px 3px;color:var(--faint);font-size:11.5px}
+.m3 .mi{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.m3 .mi:hover{background:var(--btnh)}
+.m3 .mi small{color:var(--faint);margin-left:auto;font-size:11.5px}
+.m3 hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.cx{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--faint);flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.cx.on{background:var(--azul);border-color:var(--azul)}
+.bol{width:15px;height:15px;border-radius:8px;border:1.5px solid var(--faint);flex:none;position:relative}
+.bol.on{border-color:var(--azul)}
+.bol.on:after{content:"";position:absolute;left:3px;top:3px;width:6px;height:6px;border-radius:3px;background:var(--azul)}
+/* arrastar: lugares de encaixe e a barra "fantasma" */
+.zonas{position:absolute;inset:0;z-index:30;pointer-events:none}
+.zona{position:absolute;border:2px dashed #7FA9F5;border-radius:6px;background:rgba(47,111,224,.08);display:flex;align-items:center;justify-content:center;color:#CFE0FF;font-size:12px;text-align:center;line-height:1.3}
+.zona.on{border-style:solid;border-color:#5B93F5;background:rgba(47,111,224,.32);color:#fff;font-weight:600}
+.fant{position:absolute;z-index:31;width:220px;height:64px;border:1px solid #6E9BEF;border-radius:6px;background:rgba(64,64,64,.82);box-shadow:0 10px 26px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;pointer-events:none;cursor:grabbing}
+.fant .mini{width:26px;height:36px;background:var(--pag);border-radius:2px;flex:none}
+.fant .mini+.mini{margin-left:-2px}
+.arrastando .mwrap,.arrastando .col{opacity:.45}
+.aviso-drag{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:32;background:#1E1E1E;border:1px solid #6E9BEF;color:#fff;padding:7px 14px;border-radius:7px;font-size:12.5px;pointer-events:none;white-space:nowrap}
+/* coluna de ícones da direita */
+.pd{width:300px;flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ph{height:40px;flex:none;display:flex;align-items:center;padding:0 8px 0 14px;font-weight:600;color:var(--strong);border-bottom:1px solid var(--line)}
+.ph .x{margin-left:auto;cursor:pointer;color:var(--muted);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px}
+.ph .x:hover{background:var(--btnh)}
+.pc{flex:1;overflow-y:auto;padding:12px}
+.ib{width:44px;flex:none;background:var(--bar);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px;position:relative}
+.ib .sb{width:34px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:5px;cursor:pointer;flex:none}
+.ib .sb:hover{background:var(--btnh);color:var(--strong)}
+.ib .sb.cx2{border:1px solid var(--sep);background:var(--btn)}
+.ib .rod{margin-top:auto;width:100%;height:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:-8px}
+.ibf{width:20px;flex:none;background:var(--bar);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:8px;position:relative}
+.ibf .sb{width:16px;height:40px;background:var(--btn);border:1px solid var(--sep);display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:4px;cursor:pointer}
+.ibf .sb:hover{background:var(--btnh);color:var(--strong)}
+.ibf .rod{margin-top:auto;height:28px;width:100%;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.ibf .rod .sb{height:22px}
+.bd{display:inline-block;min-width:17px;height:17px;border-radius:9px;background:var(--warn);color:#2A1808;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;padding:0 4px}
+/* conteúdo dos painéis (igual à Rodada 7) */
+.pi{margin:0 0 10px;color:var(--muted);line-height:1.45}
+.rc{display:flex;gap:10px;padding:8px;border:1px solid var(--rowb);background:var(--row);border-radius:8px;margin-bottom:8px;cursor:pointer;align-items:flex-start}
+.rc.on{border-color:var(--warn);background:var(--warnbg)}
+.rc .rm{outline:2px solid var(--warn);flex:none}
+.rc b{display:block;color:var(--strong)}
+.rc .lj{display:block;color:var(--warn);margin:1px 0 2px}
+.rc small{display:block;color:var(--muted);line-height:1.35;font-size:12px}
+.rot{color:var(--muted);margin:2px 0 6px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.rot span{color:var(--faint);font-size:11px;text-align:right}
+.lin{display:flex;gap:6px;margin-bottom:10px}
+.sel2{flex:1;border:1px solid var(--sep);background:var(--app);border-radius:6px;padding:5px 9px;display:flex;align-items:center;justify-content:space-between;color:var(--text)}
+.et{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid var(--rowb);background:var(--row);border-radius:7px;margin-bottom:5px}
+.et .al{color:var(--faint);cursor:grab;display:flex}
+.et .n{color:var(--faint);font-size:11.5px;width:9px}
+.et .tx b{display:block;color:var(--strong);font-weight:600;font-size:12.5px}
+.et .tx small{display:block;color:var(--muted);font-size:11.5px}
+.et.off .tx b{color:var(--muted);font-weight:400}
+.lk{display:block;text-align:center;color:var(--link);margin-top:8px;cursor:pointer;font-size:12.5px}
+.mc{display:block;width:100%;text-align:left;margin-bottom:5px;padding:6px 10px}
+.mc.on{border-color:var(--azul);background:var(--sel);color:var(--strong)}
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.fc>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 2px;border-radius:6px;border:1px solid transparent;cursor:pointer;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.2}
+.fc>div.on{border-color:var(--azul);color:var(--strong);font-weight:600}
+.hi{padding:6px 8px;border-radius:5px;color:var(--text);font-size:12.5px}
+.hi.on{background:var(--sel)}
+.hi small{color:var(--faint);margin-left:6px}
+/* página de mentira (1em = 1% da largura) */
+.fp{background:var(--pag);position:relative;overflow:hidden;padding:10em 11em 0;flex:none}
+.fp.vazia{background:transparent;padding:0}
+.fp .fl{height:1.5em;margin-bottom:2.3em;background:var(--pag-l);border-radius:.3em}
+.fp .ft{height:3.2em;margin:0 auto 3em;background:var(--pag-t);border-radius:.3em}
+.fp .fh{height:1.2em;margin:0 auto 5em;background:var(--pag-h);width:40%}
+.fp .fg{margin-bottom:3em;border:.7em solid var(--pag-gb);background:repeating-linear-gradient(45deg,var(--pag-g1) 0 1.3em,var(--pag-g2) 1.3em 2.6em)}
+.fp .fi{float:left;width:10em;height:10em;margin:0 2em .5em 0;background:var(--pag-gb)}
+.fp.f-pb{filter:grayscale(1) contrast(1.9) brightness(1.15)}
+.fp.f-me{filter:brightness(1.08) saturate(.7)}
+.fp.f-mp{filter:brightness(1.22) contrast(1.25) grayscale(.6)}
+.toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#2A2A2A;color:#F2F2F0;padding:10px 16px;border-radius:8px;max-width:760px;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:50}
+.toast.on{opacity:1}
+.toast b{color:#9BBDF6}
+.demo{display:none;width:1280px;margin:12px auto 30px;padding:10px 14px;border:1px dashed #6A6D74;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.55}
+.demo b{color:var(--strong)}
+.demo a{color:var(--link);margin-right:10px}
+@media (min-height:700px){.demo{display:block}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="demo" id="demo"></div>
+<script>
+var CFG = {"jeito": "c", "trilha": "a", "barra": "c", "nome": "Barra de opções C: flutuante sobre a página", "demo": "Barra de opções C: as opções flutuam no alto da área da página. Escolha outra ferramenta na trilha."};
+/* CFG.jeito:  como se desenha a seta, os três pontinhos e a alça das miniaturas
+               'a' = cabeçalho com o nome · 'b' = bloco na ponta da barra · 'c' = botão no rodapé + beira pontilhada
+   CFG.trilha: 'a' = só ícones, letra do atalho embaixo (desenho de 08/08) · 'b' = ícone com nome curto · 'c' = agrupadas (como no Photoshop)
+   CFG.barra:  'a' = faixa própria no alto · 'b' = na mesma linha dos menus · 'c' = flutuante em cima da área da página
+   Endereço com # muda o começo (para os prints): #menu #arrastando #direita #esquerda #fechada #dica #grupo #varinha #pincel (pode juntar com &) */
+var LIVRO = {nome:'Boécio — Consolação da Filosofia', pag:199, seed:3, grav:.08};
+var REV = {5:{t:'Lombada incerta', d:'Não tenho certeza de onde cortar. Confira a linha.', sug:'aceitar o corte'},
+           12:{t:'Lombada incerta', d:'Não tenho certeza de onde cortar. Confira a linha.', sug:'aceitar o corte'},
+           31:{t:'Tem cor', d:'Esta página tem cor: o preto e branco vai perder a ilustração.', sug:''}};
+
+function R(a){ var x = Math.sin(a * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+/* Página de mentira: só cinza. w = largura em px. */
+function paginaHTML(L, n, w, extra){
+  var h = Math.round(w * 1.42), s = '<div class="fp' + (extra ? ' ' + extra : '') + '" style="width:' + w + 'px;height:' + h + 'px;font-size:' + (w / 100).toFixed(3) + 'px">';
+  if (n < 1 || n > L.pag) return '<div class="fp vazia" style="width:' + w + 'px;height:' + h + 'px"></div>';
+  if (n === 1){
+    var c = function(p, cls, mb){ return '<div class="' + (cls || 'fl') + '" style="width:' + p + '%;margin:0 auto ' + (mb || 2.3) + 'em"></div>'; };
+    return s + '<div style="height:14em"></div>' + c(80, 'ft') + c(90) + c(70) + c(84) + c(60, 'fl', 6) + c(40, 'ft', 4) + c(76) + c(66) + c(50, 'fl', 9) +
+      '<div class="fg" style="width:16em;height:10em;margin:0 auto 9em"></div>' + c(46) + c(30) + '</div>';
+  }
+  var b = L.seed * 1000 + n, usado = 6.2, k = 0;
+  s += '<div class="fh"></div>';
+  if (R(b) < L.grav || n === 31){
+    var gh = Math.round(30 + R(b + 3) * 34);
+    s += '<div class="fg" style="height:' + gh + 'em;width:' + (R(b + 5) < .5 ? 100 : 70) + '%;margin-left:auto;margin-right:auto"></div>';
+    usado += gh + 4.4;
+  }
+  if (R(b + 1) < .3) s += '<div class="fi"></div>';
+  while (usado < 116){
+    k++;
+    s += '<div class="fl" style="width:' + (R(b + k * 3) < .16 ? Math.round(30 + R(b + k) * 50) : 100) + '%"></div>';
+    usado += 3.8;
+  }
+  return s + '</div>';
+}
+
+var I = function(d, t){ t = t || 18; return '<svg viewBox="0 0 24 24" width="' + t + '" height="' + t + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+var IC = {
+  dividir:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/>',
+  cortar:'<path d="M6 2v16h16M2 6h16v16"/>',
+  endireitar:'<path d="M6.5 19L8.5 5l10 1.6-2 14z"/>',
+  retangulo:'<rect x="4" y="6" width="16" height="12" rx="1" stroke-dasharray="3 2.2"/>',
+  oval:'<ellipse cx="12" cy="12" rx="8.5" ry="6.5" stroke-dasharray="3 2.2"/>',
+  laco:'<path d="M8 17c-4-2-4-8 2-10s11 0 10 5-7 5-10 4c-1.5 2-1 4 1 5"/>',
+  lacom:'<path d="M8 17c-4-2-4-8 2-10s11 0 10 5-7 5-10 4c-1.5 2-1 4 1 5"/><path d="M17 15v4h3" stroke-width="1.5"/>',
+  pontos:'<path d="M5 18l3-12 9 2 2 9z"/>',
+  pincel:'<path d="M4 20c2.5 0 4.5-1.2 4.5-3.5 0-1.2-1-2-2-2L17 4l2.8 2.8-10.3 10.3"/>',
+  rapida:'<path d="M4 20c2.5 0 4.5-1.2 4.5-3.5 0-1.2-1-2-2-2L17 4l2.8 2.8-10.3 10.3"/><circle cx="18" cy="17" r="3" stroke-dasharray="2 1.6"/>',
+  varinha:'<path d="M4 20L15 9M16 3v3M20 8h-3M19 4l-2 2M12 5l1 1"/>',
+  cor:'<path d="M14.5 4.5l5 5M17 7l-9.5 9.5L5 19l-.5-2.5L7 14z"/>',
+  zoom:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  mao:'<path d="M8 12.5V6.5a1.5 1.5 0 013 0V11m0-5.5a1.5 1.5 0 013 0V11m0-3.5a1.5 1.5 0 013 0v6.5c0 4-2.7 7-6.5 7-2.6 0-4-1.3-5.6-3.7l-2-3a1.5 1.5 0 012.3-1.9l1.8 1.6"/>',
+  revisar:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/>',
+  automatico:'<path d="M4 6h10M4 12h10M4 18h7M17 9l4 3-4 3z"/>',
+  ajustes:'<path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/>',
+  filtro:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor" stroke="none"/>',
+  historico:'<path d="M4.5 12a7.5 7.5 0 102.2-5.3M4 4v4h4M12 8v4.5l3 2"/>',
+  esq:'<path d="M15 5l-7 7 7 7"/>', dir:'<path d="M9 5l7 7-7 7"/>',
+  baixo:'<path d="M6 9l6 6 6-6"/>', cima:'<path d="M6 15l6-6 6 6"/>',
+  dEsq:'<path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/>', dDir:'<path d="M11 6l6 6-6 6M5 6l6 6-6 6"/>',
+  tres:'<circle cx="12" cy="5.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor" stroke="none"/>',
+  alca:'<circle cx="9" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.2" fill="currentColor" stroke="none"/>',
+  alcah:'<circle cx="6" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="6" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="15" r="1.2" fill="currentColor" stroke="none"/>',
+  minis:'<rect x="3" y="5" width="5" height="7" rx=".8"/><rect x="9.5" y="5" width="5" height="7" rx=".8"/><rect x="16" y="5" width="5" height="7" rx=".8"/><path d="M3 17h18"/>',
+  aviso:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.3"/>', ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+
+/* ---------- ferramentas (as 9 do programa de hoje + Dividir, Cortar, Endireitar como nas telas anteriores) ---------- */
+var FERR = {
+  dividir:   {nome:'Dividir', curto:'Dividir', tecla:'', uso:'Arraste a linha do meio da folha.', pag:true},
+  cortar:    {nome:'Cortar', curto:'Cortar', tecla:'', uso:'Arraste o retângulo para mudar o corte.', pag:true},
+  endireitar:{nome:'Endireitar', curto:'Endireitar', tecla:'', uso:'Gire a página pela alça.', pag:true},
+  retangulo: {nome:'Retângulo', curto:'Retângulo', tecla:'R', uso:'Arraste de um canto ao outro.'},
+  oval:      {nome:'Oval', curto:'Oval', tecla:'O', uso:'Arraste para desenhar um oval.'},
+  laco:      {nome:'Laço', curto:'Laço', tecla:'L', uso:'Contorne a área com o botão apertado.'},
+  pontos:    {nome:'Ponto a ponto', curto:'Ponto a ponto', tecla:'P', uso:'Clique ponto a ponto. Duplo clique fecha.'},
+  pincel:    {nome:'Pincel', curto:'Pincel', tecla:'B', uso:'Pinte por cima. A roda do mouse muda a espessura.'},
+  varinha:   {nome:'Varinha mágica', curto:'Varinha', tecla:'V', uso:'Clique numa cor e ela pega a mancha inteira.'},
+  cor:       {nome:'Pegar tudo desta cor', curto:'Pegar cor', tecla:'C', uso:'Clique numa cor e ela pega tudo daquela cor na página.'},
+  zoom:      {nome:'Zoom', curto:'Zoom', tecla:'Z', uso:'Clique para aproximar. Com Alt, afasta.'},
+  mao:       {nome:'Mão', curto:'Mão', tecla:'E', uso:'Arraste para andar pela página aproximada.'},
+  lacom:     {nome:'Laço magnético', futuro:true},
+  rapida:    {nome:'Seleção rápida', futuro:true}
+};
+var TRILHA = ['dividir', 'cortar', 'endireitar', '-', 'retangulo', 'oval', 'laco', 'pontos', 'pincel', 'varinha', 'cor', '-', 'zoom', 'mao'];
+/* jeito C: grupos que abrem segurando o botão (ou com o botão direito). Laço magnético e Seleção rápida são da Fase 3 e ainda não existem. */
+var GRUPOS = [['dividir'], ['cortar'], ['endireitar'], '-', ['retangulo', 'oval'], ['laco', 'pontos', 'lacom'], ['pincel', 'rapida'], ['varinha', 'cor'], '-', ['zoom'], ['mao']];
+var NOME_GRUPO = {retangulo:'Formas', laco:'Contornar', pincel:'Pintar', varinha:'Pegar pela cor'};
+
+var PAINEIS = [
+  {id:'revisar', nome:'Para revisar', ic:'revisar'},
+  {id:'automatico', nome:'Automático', ic:'automatico'},
+  {id:'props', nome:'Propriedades', ic:'ajustes'},
+  {id:'filtro', nome:'Filtro da página', ic:'filtro'},
+  {id:'hist', nome:'Histórico', ic:'historico'}
+];
+function painel(id){ for (var i = 0; i < PAINEIS.length; i++) if (PAINEIS[i].id === id) return PAINEIS[i]; }
+function conteudo(id){
+  if (id === 'revisar'){
+    var h = '<p class="pi">3 páginas para você olhar. Clique numa para ir até ela.</p>';
+    [5, 12, 31].forEach(function(p){
+      h += '<div class="rc' + (p === st.pag ? ' on' : '') + '" data-pg="' + p + '"><div class="rm">' + paginaHTML(LIVRO, p, 34) + '</div><div><b>Página ' + p + '</b>' +
+        '<span class="lj">' + REV[p].t + '</span><small>' + REV[p].d + '</small></div></div>';
+    });
+    return h + '<button class="b largo" data-a="Ver as 3 em tela cheia">ver as 3 em tela cheia</button>';
+  }
+  if (id === 'automatico'){
+    var et = [['Dividir folhas ao meio', 'quando a folha tem 2 páginas do livro', 1], ['Endireitar folhas tortas', 'corrige páginas inclinadas', 1],
+      ['Cortar as bordas', 'tira a borda preta e a sombra do scanner', 1], ['Limpar a folha', 'tira o amarelado · Mágico pro', 1], ['Montar cadernos', 'para imprimir, dobrar e costurar', 0]];
+    var h2 = '<div class="rot">Receita</div><div class="lin"><div class="sel2">Livro amarelado ' + I(IC.baixo, 14) + '</div><button class="b" data-a="Salvar a receita">Salvar…</button></div>' +
+      '<div class="rot">Etapas, na ordem em que rodam <span>arraste para mudar</span></div>';
+    et.forEach(function(e, i){
+      h2 += '<div class="et' + (e[2] ? '' : ' off') + '"><span class="al">' + I(IC.alca, 14) + '</span><span class="n">' + (i + 1) + '</span>' +
+        '<span class="cx' + (e[2] ? ' on' : '') + '">' + (e[2] ? I(IC.ok, 12) : '') + '</span><div class="tx"><b>' + e[0] + '</b><small>' + e[1] + '</small></div></div>';
+    });
+    return h2 + '<button class="b az largo" style="margin-top:8px" data-a="Rodar 4 etapas">Rodar 4 etapas</button>';
+  }
+  if (id === 'props'){
+    return '<div class="rot">Marcar como</div><button class="b mc on">gravura ou foto</button><button class="b mc">letra e traço</button><button class="b mc">papel</button>';
+  }
+  if (id === 'filtro'){
+    var f = [['Original', ''], ['Preto e branco', 'f-pb'], ['Melhorar', 'f-me'], ['Mágico pro', 'f-mp']], h3 = '<div class="fc">';
+    f.forEach(function(x, i){ h3 += '<div class="' + (i === 3 ? 'on' : '') + '">' + paginaHTML(LIVRO, st.pag, 46, x[1]) + x[0] + '</div>'; });
+    return h3 + '</div>';
+  }
+  return ['Abriu o livro', 'Rodou o automático <small>4 etapas</small>', 'Página 4: filtro Mágico pro', 'Página 5: marcou gravura'].map(function(t, i, a){
+    return '<div class="hi' + (i === a.length - 1 ? ' on' : '') + '">' + t + '</div>'; }).join('');
+}
+
+/* ---------- estado ---------- */
+var st = {};
+function iniciar(){
+  st = {pag:5, lugar:'embaixo', aberta:true, pares:false, menu:false, icones:true, painel:null, ferr:'retangulo', drag:null, grupo:null, dica:null, t0:0, seguir:true};
+  location.hash.replace('#', '').split('&').forEach(function(h){
+    if (h === 'menu') st.menu = true;
+    if (h === 'direita' || h === 'esquerda') st.lugar = h;
+    if (h === 'fechada'){ st.aberta = false; st.icones = false; }
+    if (h === 'pares') st.pares = true;
+    if (h === 'arrastando') st.drag = {x:178, y:300, fixo:true};
+    if (h === 'dica') st.dica = 'laco';
+    if (h === 'grupo') st.grupo = 'laco';
+    if (FERR[h]) st.ferr = h;
+  });
+  render();
+}
+window.addEventListener('hashchange', iniciar);
+
+/* ---------- medidas ---------- */
+function larguraTrilha(){ return CFG.trilha === 'b' ? 66 : 44; }
+function larguraDireita(){ return st.icones ? 44 + (st.painel ? 300 : 0) : 20; }
+function emPares(){ return st.pares; }
+function larguraColuna(){ return st.pares ? (CFG.jeito === 'a' ? 140 : 134) : (CFG.jeito === 'a' ? 134 : 106); }
+
+/* ---------- miniaturas ---------- */
+function miniHTML(n, w){
+  if (!st.pares){
+    return '<div class="mn' + (n === st.pag ? ' sel' : '') + (REV[n] ? ' rev' : '') + '" data-pg="' + n + '"><div class="pgs">' + paginaHTML(LIVRO, n, w) + '</div><small>' + n + '</small></div>';
+  }
+  var a = n % 2 ? n - 1 : n, b = a + 1, temA = a >= 1, sel = st.pag === a || st.pag === b, rev = REV[a] || REV[b];
+  return '<div class="mn' + (sel ? ' sel' : '') + (rev ? ' rev' : '') + '" data-pg="' + (temA ? a : b) + '"><div class="pgs">' + paginaHTML(LIVRO, a, w) + paginaHTML(LIVRO, b, w) + '</div><small>' + (temA ? a + '–' + b : '' + b) + '</small></div>';
+}
+function itensTira(largura){
+  var pares = emPares(), itemW = pares ? 78 : 60, n = Math.max(3, Math.floor((largura - 64) / itemW)), h = '';
+  var cur = pares ? Math.floor(st.pag / 2) : st.pag - 1, total = pares ? Math.floor(LIVRO.pag / 2) + 1 : LIVRO.pag;
+  st.nTira = n;
+  if (st.seguir && (cur < st.t0 || cur > st.t0 + n - 1)) st.t0 = Math.max(0, cur - Math.floor(n / 2));
+  st.t0 = Math.max(0, Math.min(st.t0, total - n));
+  for (var i = 0; i < n; i++){ var idx = st.t0 + i; if (idx >= total) break; h += miniHTML(pares ? (idx === 0 ? 1 : 2 * idx) : idx + 1, pares ? 30 : 44); }
+  return '<button class="pt" data-a="tAnt" title="mais para trás">' + I(IC.esq, 16) + '</button><div class="itens">' + h + '</div>' +
+    '<button class="pt" data-a="tProx" title="mais para a frente">' + I(IC.dir, 16) + '</button>';
+}
+function itensColuna(){
+  var h = '', ini = 1, fim = 26;
+  if (st.pag > 12){ ini = st.pag - 6; fim = st.pag + 20; }
+  for (var p = ini; p <= Math.min(fim, LIVRO.pag); p++){
+    if (st.pares){ if (p % 2 === 1 && p !== 1) continue; h += miniHTML(p, 48); }
+    else h += miniHTML(p, 62);
+  }
+  return '<div class="lst" id="lst">' + h + '</div>';
+}
+/* as três peças pedidas: alça, seta (abre e fecha) e três pontinhos (opções) */
+function alcaHTML(horiz, cls){ return '<span class="alca ' + (cls || '') + '" data-alca="1" title="arraste para levar as miniaturas para outro lugar">' + I(horiz ? IC.alcah : IC.alca, 16) + '</span>'; }
+function setaHTML(){ return '<span class="bt" data-a="seta" title="' + (st.aberta ? 'fechar as miniaturas' : 'abrir as miniaturas') + '">' + I(st.aberta ? IC.baixo : IC.dir, 15) + '</span>'; }
+function tresHTML(lado){ return '<span class="bt' + (st.menu ? ' on' : '') + '" data-a="tres" title="opções das miniaturas">' + I(IC.tres, 15) + (st.menu ? menu3HTML(lado) : '') + '</span>'; }
+function menu3HTML(lado){
+  /* lado: onde o menu abre em relação ao botão */
+  var pos = {direitaCima:'bottom:-28px;left:28px', cima:'bottom:26px;left:-4px', baixo:'top:24px;left:-4px', baixoE:'top:24px;right:-4px', cimaE:'bottom:26px;right:-4px', direita:'top:-6px;left:28px', esquerda:'top:-6px;right:28px'}[lado] || 'bottom:26px;left:0';
+  var lug = function(id, nome){ return '<div class="mi" data-lugar="' + id + '"><span class="bol' + (st.lugar === id ? ' on' : '') + '"></span>' + nome + '</div>'; };
+  return '<div class="m3" style="' + pos + '" data-m3="1"><div class="mi" data-a="pares"><span class="cx' + (st.pares ? ' on' : '') + '">' + (st.pares ? I(IC.ok, 12) : '') + '</span>Ver em pares</div>' +
+    '<hr><div class="mt">Lugar (ou arraste pela alça)</div>' + lug('embaixo', 'Embaixo') + lug('esquerda', 'À esquerda') + lug('direita', 'À direita, junto da página') +
+    '<hr><div class="mi" data-a="seta">' + (st.aberta ? 'Fechar as miniaturas' : 'Abrir as miniaturas') + '</div></div>';
+}
+function tiraHTML(largura){
+  var j = CFG.jeito;
+  if (j === 'a'){
+    var cab = '<div class="cab' + (st.aberta ? '' : ' fechado') + '">' + alcaHTML(true) + '<span class="nmc">PÁGINAS' + (st.pares ? ', EM PARES' : '') + '</span>' + setaHTML() + tresHTML('cima') + '</div>';
+    return '<div class="mwrap">' + cab + (st.aberta ? '<div class="tira" style="height:90px">' + itensTira(largura) + '</div>' : '') + '</div>';
+  }
+  if (j === 'b'){
+    if (!st.aberta) return '<div class="mwrap"><div class="fino">' + alcaHTML(true) + setaHTML() + tresHTML('cima') + '<span style="color:var(--faint);font-size:11.5px;margin-left:6px">miniaturas fechadas</span></div></div>';
+    var blk = '<div class="blk">' + alcaHTML(false) + setaHTML() + tresHTML('direitaCima') + '</div>';
+    return '<div class="mwrap"><div class="tira">' + blk + itensTira(largura - 28) + '</div></div>';
+  }
+  if (!st.aberta) return '';
+  return '<div class="mwrap" style="border-top:0"><div class="beira" data-alca="1" title="arraste pela beira para levar as miniaturas para outro lugar">' + I(IC.alcah, 18) + '</div><div class="tira" style="height:90px">' + itensTira(largura) + '</div></div>';
+}
+function colunaHTML(lado){
+  var j = CFG.jeito, w = larguraColuna(), dir = lado === 'dir';
+  var abre = dir ? 'baixoE' : 'baixo';
+  if (j === 'a'){
+    if (!st.aberta) return '<div class="colf' + (dir ? ' dir' : '') + '">' + alcaHTML(false) + setaHTML() + tresHTML(dir ? 'esquerda' : 'direita') + '<span class="vert">PÁGINAS</span></div>';
+    return '<div class="col' + (dir ? ' dir' : '') + '" style="width:' + w + 'px"><div class="cab">' + alcaHTML(false) + '<span class="nmc">' + (st.pares ? 'PARES' : 'PÁGINAS') + '</span>' +
+      '<span style="margin-left:auto"></span>' + setaHTML() + tresHTML(abre) + '</div>' + itensColuna() + '</div>';
+  }
+  if (j === 'b'){
+    if (!st.aberta) return '<div class="colf' + (dir ? ' dir' : '') + '">' + alcaHTML(false) + setaHTML() + tresHTML(dir ? 'esquerda' : 'direita') + '</div>';
+    return '<div class="col' + (dir ? ' dir' : '') + '" style="width:' + w + 'px"><div class="blkh">' + alcaHTML(true) + setaHTML() + tresHTML(abre) + '</div>' + itensColuna() + '</div>';
+  }
+  if (!st.aberta) return '';
+  return '<div class="col' + (dir ? ' dir' : '') + '" style="width:' + w + 'px"><div class="beira" data-alca="1" title="arraste pela beira para levar as miniaturas para outro lugar">' + I(IC.alcah, 18) + '</div>' + itensColuna() + '</div>';
+}
+function botaoRodapeHTML(){
+  if (CFG.jeito !== 'c') return '';
+  return '<span class="mbt' + (st.aberta ? ' on' : '') + '"><span class="p1" data-a="seta" title="' + (st.aberta ? 'fechar as miniaturas' : 'abrir as miniaturas') + '">' + I(IC.minis, 15) + 'Miniaturas ' + I(st.aberta ? IC.baixo : IC.dir, 13) + '</span>' +
+    '<span class="p2" data-a="tres" title="opções das miniaturas">' + I(IC.tres, 15) + (st.menu ? menu3HTML('cima') : '') + '</span></span>';
+}
+
+/* ---------- coluna de ícones da direita, com a seta que esconde e mostra ---------- */
+function direitaHTML(){
+  var j = CFG.jeito, h = '';
+  if (!st.icones){
+    var se = '<span class="sb" data-a="icones" title="mostrar os ícones">' + I(IC.dEsq, 13) + '</span>';
+    return '<div class="ibf">' + (j === 'c' ? '<div class="rod">' + se + '</div>' : se) + '</div>';
+  }
+  if (st.painel){ var P = painel(st.painel); h = '<div class="pd"><div class="ph">' + P.nome + '<span class="x" data-ic="' + st.painel + '" title="fechar">' + I(IC.x, 16) + '</span></div><div class="pc">' + conteudo(st.painel) + '</div></div>'; }
+  h += '<div class="ib">';
+  var seta = '<span class="sb' + (j === 'b' ? ' cx2' : '') + '" data-a="icones" title="esconder os ícones">' + I(IC.dDir, 14) + '</span>';
+  if (j !== 'c') h += seta + '<hr>';
+  PAINEIS.forEach(function(P){ h += '<div class="t' + (st.painel === P.id ? ' on' : '') + '" data-ic="' + P.id + '" title="' + P.nome + '">' + I(IC[P.ic], 19) + (P.id === 'revisar' ? '<span class="bd">3</span>' : '') + '</div>'; });
+  if (j === 'c') h += '<div class="rod">' + seta + '</div>';
+  return h + '</div>';
+}
+
+/* ---------- trilha de ferramentas ---------- */
+function trilhaHTML(){
+  var tr = CFG.trilha, h = '<div class="trilha tr-' + tr + '" id="trilha" style="width:' + larguraTrilha() + 'px">';
+  if (tr === 'c'){
+    GRUPOS.forEach(function(g, gi){
+      if (g === '-'){ h += '<hr>'; return; }
+      var ativa = g.indexOf(st.ferr) >= 0 ? st.ferr : (st['g' + gi] || g[0]), F = FERR[ativa];
+      h += '<div class="t' + (g.indexOf(st.ferr) >= 0 ? ' on' : '') + '" data-f="' + ativa + '" data-g="' + gi + '">' + I(IC[ativa], 18) + (g.length > 1 ? '<span class="tri"></span>' : '') + '</div>';
+    });
+  } else {
+    TRILHA.forEach(function(id){
+      if (id === '-'){ h += '<hr>'; return; }
+      var F = FERR[id];
+      h += '<div class="t' + (st.ferr === id ? ' on' : '') + '" data-f="' + id + '">' + I(IC[id], tr === 'b' ? 19 : 18) +
+        (tr === 'b' ? '<span class="nm">' + F.curto + '</span>' : (F.tecla ? '<span class="lt">' + F.tecla + '</span>' : '')) + '</div>';
+    });
+  }
+  return h + '</div>';
+}
+function dicaHTML(){
+  if (!st.dica) return '';
+  var F = FERR[st.dica], el = document.querySelector('.trilha [data-f="' + st.dica + '"]');
+  if (!el) return '';
+  var y = el.offsetTop + 2;
+  return '<div class="tip" style="left:' + (larguraTrilha() + 6) + 'px;top:' + y + 'px"><b>' + F.nome + '</b>' + (F.tecla ? '<span class="k">' + F.tecla + '</span>' : '') + '<small>' + F.uso + '</small></div>';
+}
+function voaHTML(){
+  if (st.grupo === null || st.grupo === undefined) return '';
+  var gi = -1; GRUPOS.forEach(function(g, i){ if (g !== '-' && g.indexOf(st.grupo) >= 0) gi = i; });
+  if (gi < 0) return '';
+  var el = document.querySelector('.trilha [data-g="' + gi + '"]'); if (!el) return '';
+  var h = '<div class="voa" style="left:' + (larguraTrilha() + 4) + 'px;top:' + Math.max(4, el.offsetTop - 6) + 'px"><div class="vt">' + (NOME_GRUPO[GRUPOS[gi][0]] || '') + ' · segure o botão ou clique com o direito</div>';
+  GRUPOS[gi].forEach(function(id){
+    var F = FERR[id];
+    if (F.futuro){ h += '<div class="vi fut"><span class="mk"></span>' + I(IC[id], 17) + F.nome + '<span class="k">ainda não existe (Fase 3)</span></div>'; return; }
+    h += '<div class="vi' + (st.ferr === id ? ' on' : '') + '" data-f="' + id + '"><span class="mk">' + (st.ferr === id ? '•' : '') + '</span>' + I(IC[id], 17) + F.nome + '<span class="k">' + F.tecla + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- barra de opções da ferramenta (texto igual ao do programa de hoje) ---------- */
+function deslizante(rot, v, max, txt, dica){
+  return '<span class="dica">' + rot + '</span><span class="sl" data-a="deslizante"><i style="width:' + (v / max * 100) + '%"></i><em style="left:' + (v / max * 100) + '%"></em></span><span class="num">' + txt + '</span>' +
+    (dica ? '<span class="dica2">' + dica + '</span>' : '');
+}
+function barraConteudo(curta){
+  var id = st.ferr, F = FERR[id], h = '<div class="opc"><b>' + F.nome + '</b>', marcar = !F.pag && id !== 'zoom' && id !== 'mao';
+  if (id === 'pincel') h += deslizante('tamanho', 2, 10, '2%', curta ? '' : 'a roda do mouse também muda o tamanho');
+  else if (id === 'varinha') h += deslizante('tolerância', 30, 100, '30', curta ? '' : 'a roda do mouse também muda a tolerância');
+  else if (id === 'cor') h += deslizante('variação', 30, 100, 'média', curta ? '' : 'a roda do mouse também muda a variação');
+  else if (id === 'zoom') h += deslizante('aproximar', 100, 800, '100%', '') + '<button class="b" data-a="ajustar à tela" style="padding:3px 10px">ajustar à tela</button><span class="dica2">clique na página para aproximar; com Alt, afasta</span>';
+  else if (id === 'mao') h += '<span class="dica">arraste a página para andar por ela</span>';
+  else if (F.pag) h += '<span class="dica">' + F.uso + '</span><span class="dica2">(as opções desta ferramenta ainda vão ser desenhadas)</span>';
+  else h += '<span class="dica">' + F.uso.replace(/\.$/, '') + '</span>';
+  if (marcar) h += '<span class="fim"><span class="seg"><span class="on">somar</span><span data-a="tirar">tirar</span></span></span>';
+  return h + '</div>';
+}
+
+/* ---------- desenho ---------- */
+function render(){
+  var tw = larguraTrilha(), rw = larguraDireita(), lugar = st.lugar, col = lugar !== 'embaixo';
+  var lc = col ? (st.aberta || CFG.jeito !== 'c' ? (st.aberta ? larguraColuna() : 28) : 0) : 0;
+  var largCentro = 1280 - tw - rw - lc;
+  var h = '<div class="mb' + (CFG.barra === 'b' ? ' alta' : '') + '">' + ['Arquivo', 'Editar', 'Marcar', 'Filtro', 'Página', 'Ver', 'Ajuda'].map(function(m){ return '<span class="m">' + m + '</span>'; }).join('');
+  if (CFG.barra === 'b') h += '<span class="vs"></span>' + barraConteudo(false);
+  else h += '<span class="tit">' + LIVRO.nome + ' · 31 de 199 conferidas · 3 com dúvida</span>';
+  h += '</div>';
+  if (CFG.barra === 'a') h += '<div class="op">' + barraConteudo(false) + '</div>';
+  h += '<div class="corpo' + (st.drag ? ' arrastando' : '') + '" id="corpo">' + trilhaHTML();
+  if (col && lugar === 'esquerda') h += colunaHTML('esq');
+  h += '<div class="centro"><div class="canvas" id="canvas" title="a roda do mouse aqui troca de página"><div id="folha"></div>' +
+    (CFG.barra === 'c' ? '<div class="flb">' + barraConteudo(true) + '</div>' : '') + '</div>';
+  if (REV[st.pag]){
+    var r = REV[st.pag];
+    h += '<div class="faixa"><div class="txt">' + I(IC.aviso, 17) + '<span>' + r.d + '</span></div>' + (r.sug ? '<button class="b lj" data-a="' + r.sug + '">' + r.sug + '</button>' : '') +
+      '<button class="b az" data-a="está certo">está certo</button><button class="b" data-a="proxDuvida">próxima dúvida</button></div>';
+  }
+  if (!col) h += tiraHTML(largCentro);
+  h += '<div class="estado"><div class="nv"><span class="s" data-a="ant">‹</span>página ' + st.pag + ' de ' + LIVRO.pag + '<span class="s" data-a="prox">›</span></div>' + botaoRodapeHTML() +
+    (CFG.barra === 'b' ? '<span class="livro">' + LIVRO.nome + ' · 31 de 199 conferidas · 3 com dúvida</span>' : '') +
+    '<div class="dir"><span>antes / depois</span><span>–&nbsp; 78% &nbsp;+</span><span>ajustar à tela</span></div></div></div>';
+  if (col && lugar === 'direita') h += colunaHTML('dir');
+  h += direitaHTML() + '</div><div class="toast" id="toast"></div>';
+  var lst = document.getElementById('lst'), rol = lst ? lst.scrollTop : 0;
+  document.getElementById('app').innerHTML = h;
+  /* a página ocupa a altura que sobrou */
+  var cv = document.getElementById('canvas'), alt = cv.clientHeight - 26, larg = cv.clientWidth - 60;
+  if (CFG.barra === 'c'){ alt = cv.clientHeight - 26; }
+  var pw = Math.round(alt / 1.42); if (pw > larg) pw = larg;
+  document.getElementById('folha').outerHTML = paginaHTML(LIVRO, st.pag, pw);
+  /* dica do mouse, grupo aberto, arrastar */
+  var cp = document.getElementById('corpo'), extra = dicaHTML() + voaHTML();
+  if (extra) cp.insertAdjacentHTML('beforeend', extra);
+  if (st.drag) desenharArrastar();
+  var sel = document.querySelector('#lst .mn.sel'); lst = document.getElementById('lst');
+  if (lst && sel){ lst.scrollTop = rol; var y = sel.offsetTop - lst.offsetTop; if (y < lst.scrollTop || y + sel.offsetHeight > lst.scrollTop + lst.clientHeight){
+    var ant = sel.previousElementSibling; lst.scrollTop = (ant ? ant.offsetTop : sel.offsetTop) - lst.offsetTop - 2; } }
+}
+
+/* ---------- arrastar a barra de miniaturas: aparecem os três lugares onde ela encaixa ---------- */
+function zonasGeo(){
+  var cp = document.getElementById('corpo'), H = cp.clientHeight, tw = larguraTrilha(), rw = larguraDireita();
+  var w = st.pares ? 134 : 110;
+  return {
+    esquerda:{x:tw + 4, y:4, w:w, h:H - 36, nome:'Solte aqui:<br>à esquerda'},
+    direita:{x:1280 - rw - w - 4, y:4, w:w, h:H - 36, nome:'Solte aqui:<br>à direita'},
+    embaixo:{x:tw + w + 10, y:H - 28 - 100, w:1280 - tw - rw - 2 * w - 20, h:96, nome:'Solte aqui: embaixo'}
+  };
+}
+function zonaDoMouse(x, y){
+  var Z = zonasGeo(), H = document.getElementById('corpo').clientHeight;
+  if (x < Z.esquerda.x + Z.esquerda.w + 60) return 'esquerda';
+  if (x > Z.direita.x - 60) return 'direita';
+  if (y > H - 220) return 'embaixo';
+  return null;
+}
+function desenharArrastar(){
+  var cp = document.getElementById('corpo'), Z = zonasGeo(), d = st.drag, z = zonaDoMouse(d.x, d.y), h = '<div class="zonas" id="zonas">';
+  ['esquerda', 'direita', 'embaixo'].forEach(function(k){
+    var q = Z[k]; h += '<div class="zona' + (z === k ? ' on' : '') + '" style="left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.w + 'px;height:' + q.h + 'px">' + q.nome + '</div>';
+  });
+  h += '<div class="fant" style="left:' + (d.x - 30) + 'px;top:' + (d.y - 20) + 'px">' + I(IC.alca, 16) + '<span class="mini"></span><span class="mini"></span><span class="mini"></span><span style="font-size:12px">Páginas</span></div>' +
+    '<div class="aviso-drag">Solte num dos lugares marcados. Fora deles, a barra volta para onde estava.</div></div>';
+  var velho = document.getElementById('zonas'); if (velho) velho.remove();
+  cp.insertAdjacentHTML('beforeend', h);
+}
+
+/* ---------- eventos ---------- */
+var _tt;
+function aviso(t){ var e = document.getElementById('toast'); if (!e) return; e.innerHTML = t; e.classList.add('on'); clearTimeout(_tt); _tt = setTimeout(function(){ e.classList.remove('on'); }, 3000); }
+function irPag(n){ st.pag = Math.max(1, Math.min(LIVRO.pag, n)); st.seguir = true; render(); }
+var app = document.getElementById('app');
+app.addEventListener('click', function(e){
+  if (st.drag) return;
+  var t = e.target.closest('[data-lugar],[data-ic],[data-a],[data-pg],[data-f]');
+  if (!t){ if (st.menu || st.grupo){ st.menu = false; st.grupo = null; render(); } return; }
+  var g = function(k){ return t.getAttribute(k); };
+  if (g('data-lugar')){ st.lugar = g('data-lugar'); st.menu = false; st.aberta = true; st.seguir = true; render(); return; }
+  if (g('data-ic')){ st.painel = st.painel === g('data-ic') ? null : g('data-ic'); render(); return; }
+  if (g('data-pg')){ irPag(+g('data-pg')); return; }
+  if (g('data-f')){
+    st.ferr = g('data-f'); st.grupo = null; st.dica = null;
+    var gi = g('data-g'); if (gi === null && t.closest('.voa')){ GRUPOS.forEach(function(gr, i){ if (gr !== '-' && gr.indexOf(st.ferr) >= 0) st['g' + i] = st.ferr; }); }
+    render(); return;
+  }
+  var a = g('data-a');
+  if (a === 'seta'){ st.aberta = !st.aberta; st.menu = false; render(); return; }
+  if (a === 'tres'){ if (e.target.closest('.m3')) return; st.menu = !st.menu; render(); return; }
+  if (a === 'pares'){ st.pares = !st.pares; st.seguir = true; render(); return; }
+  if (a === 'icones'){ st.icones = !st.icones; render(); return; }
+  if (a === 'ant'){ irPag(st.pag - 1); return; }
+  if (a === 'prox'){ irPag(st.pag + 1); return; }
+  if (a === 'tAnt' || a === 'tProx'){ st.seguir = false; st.t0 = Math.max(0, st.t0 + (a === 'tAnt' ? -1 : 1) * (st.nTira || 10)); render(); return; }
+  if (a === 'proxDuvida'){ var d = [5, 12, 31].filter(function(p){ return p > st.pag; }); irPag(d.length ? d[0] : 5); return; }
+  aviso('<b>' + a + ':</b> no protótipo só aparece este aviso.');
+});
+/* jeito C da trilha: segurar o botão (ou o botão direito) abre o grupo */
+var _seg;
+app.addEventListener('contextmenu', function(e){
+  var t = e.target.closest('.trilha [data-g]'); if (!t) return;
+  e.preventDefault(); var gi = +t.getAttribute('data-g'); if (GRUPOS[gi].length > 1){ st.grupo = GRUPOS[gi][0]; render(); }
+});
+app.addEventListener('mousedown', function(e){
+  var t = e.target.closest('.trilha [data-g]');
+  if (t && e.button === 0){ var gi = +t.getAttribute('data-g'); clearTimeout(_seg); if (GRUPOS[gi].length > 1) _seg = setTimeout(function(){ st.grupo = GRUPOS[gi][0]; render(); }, 450); }
+  var al = e.target.closest('[data-alca]');
+  if (al && e.button === 0){ e.preventDefault(); var r = document.getElementById('corpo').getBoundingClientRect(); st.menu = false; st.drag = {x:e.clientX - r.left, y:e.clientY - r.top}; render(); }
+});
+document.addEventListener('mouseup', function(e){
+  clearTimeout(_seg);
+  if (st.drag && !st.drag.fixo){
+    var z = zonaDoMouse(st.drag.x, st.drag.y); st.drag = null;
+    if (z){ st.lugar = z; st.aberta = true; st.seguir = true; render(); aviso('<b>Miniaturas:</b> ' + (z === 'embaixo' ? 'embaixo' : z === 'esquerda' ? 'à esquerda' : 'à direita, junto da página') + '.'); }
+    else render();
+  }
+});
+document.addEventListener('mousemove', function(e){
+  if (!st.drag || st.drag.fixo) return;
+  var r = document.getElementById('corpo').getBoundingClientRect(); st.drag.x = e.clientX - r.left; st.drag.y = e.clientY - r.top; desenharArrastar();
+});
+app.addEventListener('mouseover', function(e){
+  var t = e.target.closest('.trilha [data-f]');
+  if (t && st.dica !== t.getAttribute('data-f') && !st.grupo){ st.dica = t.getAttribute('data-f'); var v = document.querySelector('.tip'); if (v) v.remove(); document.getElementById('corpo').insertAdjacentHTML('beforeend', dicaHTML()); }
+});
+app.addEventListener('mouseout', function(e){
+  var t = e.target.closest('.trilha [data-f]');
+  if (t && !t.contains(e.relatedTarget)){ st.dica = null; var v = document.querySelector('.tip'); if (v) v.remove(); }
+});
+app.addEventListener('wheel', function(e){
+  if (!e.target.closest('#canvas') || e.target.closest('.flb')) return;
+  e.preventDefault(); irPag(st.pag + (e.deltaY > 0 ? 1 : -1));
+}, {passive:false});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){ if (st.drag){ st.drag = null; render(); } else if (st.menu || st.grupo){ st.menu = false; st.grupo = null; render(); } return; }
+  var d = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1, PageDown:10, PageUp:-10, Home:-1e9, End:1e9}[e.key];
+  if (d){ e.preventDefault(); irPag(st.pag + d); return; }
+  var k = e.key.toUpperCase();
+  for (var id in FERR) if (FERR[id].tecla === k && !e.ctrlKey){ st.ferr = id; render(); return; }
+});
+document.getElementById('demo').innerHTML = '<b>Protótipo · Rodada 8 · ' + CFG.nome + '</b><br>' + CFG.demo +
+  '<br>Ver: <a href="#">de fábrica</a><a href="#menu">três pontinhos aberto</a><a href="#arrastando">arrastando</a><a href="#esquerda">à esquerda</a><a href="#direita">à direita</a><a href="#fechada">tudo fechado</a><a href="#dica">dica da ferramenta</a><a href="#varinha">Varinha mágica</a>' +
+  '<br>Esta faixa não faz parte do programa. A tela do programa é o retângulo de cima (1280 × 657, o notebook do Kaique), no tema cinza.';
+iniciar();
+</script>
+</body>
+</html>

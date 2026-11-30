@@ -1,0 +1,227 @@
+[
+  {
+    "id": "r8-montagem",
+    "ordem": 301,
+    "parte": "Área de trabalho",
+    "pergunta": "Ficou como você imaginou? Qual destes jeitos para a seta, os três pontinhos e a alça das miniaturas?",
+    "explicacao": "Montei o que você escolheu na Rodada 7, tudo no tema cinza (de fábrica). No livro aberto: o botão “Ver lado a lado” em cima das páginas, no canto direito; ligado, os pares rolam. Na área de trabalho: a barra de miniaturas sem os botões “embaixo · esquerda · direita”; ela abre e fecha por uma seta, tem os três pontinhos ao lado da seta (Ver em pares, Lugar, Fechar) e muda de lugar quando você a arrasta pela alça: aparecem os três lugares onde ela encaixa (embaixo, à esquerda, à direita junto da página) e é só soltar. A coluna de ícones da direita tem uma seta que esconde e mostra os ícones. Os três jeitos só mudam o desenho da seta, dos três pontinhos e da alça. Duas coisas que eu entendi do meu jeito (diga se não for isso): 1) a seta da direita esconde até os ícones; de fábrica deixei os ícones à vista e os painéis fechados (o padrão D); 2) no menu dos três pontinhos pus também “Lugar”, para quem não quiser arrastar; se não quiser, ele sai. Soltar a barra em qualquer lugar, sem encaixar, fica para a “C — tudo livre” (caro, no fim). As setas nas pontas da tira (pedido de 08/08) continuam. No livro aberto a coluna de miniaturas ficou como estava.",
+    "exemplos": [
+      {
+        "src": "img/14-rodada8-montagem-livro-aberto.png",
+        "legenda": "Livro aberto, cinza: o botão “Ver lado a lado” no canto direito"
+      },
+      {
+        "src": "img/14-rodada8-montagem-livro-aberto-ligado.png",
+        "legenda": "O mesmo, com o botão ligado: os pares rolam"
+      },
+      {
+        "src": "img/13-rodada7-padrao-d-icones-fechado.png",
+        "legenda": "Rodada 7: o padrão D que você escolheu (ainda sem a seta)"
+      },
+      {
+        "src": "img/13-rodada7-miniaturas-direita-a-junto-da-pagina.png",
+        "legenda": "Rodada 7: miniaturas à direita, com os botões que agora saem"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Cabeçalho com o nome",
+        "texto": "Uma linha fina em cima das miniaturas com a alça, o nome “PÁGINAS”, a seta e os três pontinhos (na coluna, em cima dela). Bom: tudo junto e com o nome escrito, fácil de achar. Ruim: a linha gasta 24 px de altura, e a página fica um pouco menor. Custo: médio (seta e menu, baratos; encaixar arrastando, médio).",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-montagem-a-cabecalho.png",
+            "legenda": "De fábrica: miniaturas embaixo, abertas; ícones da direita à vista, painéis fechados"
+          },
+          {
+            "src": "img/14-rodada8-montagem-a-cabecalho-menu.png",
+            "legenda": "Três pontinhos aberto: Ver em pares · Lugar · Fechar"
+          },
+          {
+            "src": "img/14-rodada8-montagem-a-cabecalho-arrastando.png",
+            "legenda": "Arrastando: aparecem os 3 lugares onde a barra encaixa"
+          },
+          {
+            "src": "img/14-rodada8-montagem-a-cabecalho-direita.png",
+            "legenda": "Solta à direita, junto da página"
+          },
+          {
+            "src": "img/14-rodada8-montagem-a-cabecalho-fechada.png",
+            "legenda": "Miniaturas fechadas pela seta e ícones da direita escondidos"
+          }
+        ],
+        "tela": "telas/14-rodada8-montagem-a-cabecalho.html"
+      },
+      {
+        "id": "b",
+        "nome": "Bloquinho na ponta da barra",
+        "texto": "Alça, seta e três pontinhos empilhados num bloquinho na ponta esquerda da barra (na coluna, em cima), sem nome. Bom: não gasta altura. Ruim: só ícones, sem nome escrito; fechada, sobra uma linha fina com os três. Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-montagem-b-bloco-na-ponta.png",
+            "legenda": "De fábrica: miniaturas embaixo, abertas; ícones da direita à vista, painéis fechados"
+          },
+          {
+            "src": "img/14-rodada8-montagem-b-bloco-na-ponta-menu.png",
+            "legenda": "Três pontinhos aberto: Ver em pares · Lugar · Fechar"
+          },
+          {
+            "src": "img/14-rodada8-montagem-b-bloco-na-ponta-arrastando.png",
+            "legenda": "Arrastando: aparecem os 3 lugares onde a barra encaixa"
+          },
+          {
+            "src": "img/14-rodada8-montagem-b-bloco-na-ponta-direita.png",
+            "legenda": "Solta à direita, junto da página"
+          },
+          {
+            "src": "img/14-rodada8-montagem-b-bloco-na-ponta-fechada.png",
+            "legenda": "Miniaturas fechadas pela seta e ícones da direita escondidos"
+          }
+        ],
+        "tela": "telas/14-rodada8-montagem-b-bloco-na-ponta.html"
+      },
+      {
+        "id": "c",
+        "nome": "Botão no rodapé + beira pontilhada",
+        "texto": "Recomendada: o botão “Miniaturas” com a seta e os três pontinhos fica na barra de baixo, sempre no mesmo lugar (com a barra aberta, fechada ou de lado); a alça é a beira pontilhada da barra. Bom: não gasta altura nenhuma e, fechada, a barra some toda. Ruim: a beira chama menos atenção que uma alça; para arrastar, a barra precisa estar aberta (ou use “Lugar” no menu). Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-montagem-c-botao-no-rodape.png",
+            "legenda": "De fábrica: miniaturas embaixo, abertas; ícones da direita à vista, painéis fechados"
+          },
+          {
+            "src": "img/14-rodada8-montagem-c-botao-no-rodape-menu.png",
+            "legenda": "Três pontinhos aberto: Ver em pares · Lugar · Fechar"
+          },
+          {
+            "src": "img/14-rodada8-montagem-c-botao-no-rodape-arrastando.png",
+            "legenda": "Arrastando: aparecem os 3 lugares onde a barra encaixa"
+          },
+          {
+            "src": "img/14-rodada8-montagem-c-botao-no-rodape-direita.png",
+            "legenda": "Solta à direita, junto da página"
+          },
+          {
+            "src": "img/14-rodada8-montagem-c-botao-no-rodape-fechada.png",
+            "legenda": "Miniaturas fechadas pela seta e ícones da direita escondidos"
+          }
+        ],
+        "tela": "telas/14-rodada8-montagem-c-botao-no-rodape.html"
+      }
+    ]
+  },
+  {
+    "id": "r8-trilha",
+    "ordem": 302,
+    "parte": "Trilha de ferramentas",
+    "pergunta": "Como fica a trilha de ferramentas (a coluna da esquerda)?",
+    "explicacao": "São as 9 ferramentas do programa de hoje, com as letras e as frases de uso que ele já mostra: Retângulo (R), Oval (O), Laço (L), Ponto a ponto (P), Pincel (B), Varinha mágica (V), Pegar tudo desta cor (C), Zoom (Z) e Mão (E). Em cima, Dividir, Cortar e Endireitar, como nas telas anteriores (lugar provisório; ainda não têm tecla). Os três jeitos cabem em 1280 × 657 sem rolar. Na tela, passe o mouse nas ferramentas para ver a dica; as letras do teclado também escolhem.",
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Só ícones, com a letra do atalho embaixo",
+        "texto": "Recomendada: é o desenho aprovado em 08/08 (trilha fina, letra do atalho embaixo, nome quando o mouse para em cima) e combina com a coluna de ícones da direita que você escolheu. Ruim: o nome só aparece com o mouse em cima. Largura: 44 px. Custo: barato (a trilha de hoje já é assim).",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-trilha-a-icones-e-letra.png",
+            "legenda": "A trilha"
+          },
+          {
+            "src": "img/14-rodada8-trilha-a-icones-e-letra-dica.png",
+            "legenda": "Mouse em cima do Laço: nome, tecla e como usar"
+          }
+        ],
+        "tela": "telas/14-rodada8-trilha-a-icones-e-letra.html"
+      },
+      {
+        "id": "b",
+        "nome": "Ícone com o nome curto embaixo",
+        "texto": "Cada ferramenta com o nome escrito (nomes curtos provisórios, como “Varinha” e “Pegar cor”). Bom: o Kaique lê sem decorar ícone. Ruim: mais larga (66 px), a área da página perde um pouco de largura; a letra do atalho só aparece com o mouse. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-trilha-b-icones-e-nome.png",
+            "legenda": "A trilha"
+          },
+          {
+            "src": "img/14-rodada8-trilha-b-icones-e-nome-dica.png",
+            "legenda": "Mouse em cima do Laço"
+          }
+        ],
+        "tela": "telas/14-rodada8-trilha-b-icones-e-nome.html"
+      },
+      {
+        "id": "c",
+        "nome": "Agrupadas, como no Photoshop",
+        "texto": "Ferramentas parecidas num botão só (o triângulo no canto avisa): Retângulo e Oval; Laço e Ponto a ponto; Varinha mágica e Pegar tudo desta cor; Pincel. Segurar o botão ou clicar com o direito abre o grupo. Bom: trilha curta, com lugar para as ferramentas da Fase 3 (laço magnético, seleção rápida), que aparecem apagadas como “ainda não existe”. Ruim: algumas ferramentas ficam escondidas e é mais um gesto para aprender. Custo: médio (botão com lista que abre é peça nova).",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-trilha-c-agrupadas.png",
+            "legenda": "A trilha agrupada"
+          },
+          {
+            "src": "img/14-rodada8-trilha-c-agrupadas-grupo.png",
+            "legenda": "Grupo do Laço aberto"
+          }
+        ],
+        "tela": "telas/14-rodada8-trilha-c-agrupadas.html"
+      }
+    ]
+  },
+  {
+    "id": "r8-barra-opcoes",
+    "ordem": 303,
+    "parte": "Barra de opções",
+    "pergunta": "Onde fica a barra de opções da ferramenta?",
+    "explicacao": "É a faixa que muda conforme a ferramenta escolhida: o nome, como usar e os ajustes (Pincel: tamanho; Varinha mágica: tolerância; Pegar tudo desta cor: variação; Zoom: aproximar e “ajustar à tela”), com “somar / tirar” nas ferramentas de marcar. Os textos são os do programa de hoje. Em cada opção, a primeira imagem é o Retângulo e a segunda a Varinha mágica. Na tela, clique noutra ferramenta da trilha para ver a barra mudar. Dividir, Cortar e Endireitar ainda não têm as opções desenhadas.",
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Faixa própria no alto, embaixo dos menus",
+        "texto": "Recomendada: é como hoje e como no Photoshop; nunca cobre a página e tem lugar para os ajustes. Ruim: gasta 36 px de altura. Custo: barato (já existe).",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-barra-a-faixa-no-alto.png",
+            "legenda": "Retângulo"
+          },
+          {
+            "src": "img/14-rodada8-barra-a-faixa-no-alto-varinha.png",
+            "legenda": "Varinha mágica"
+          }
+        ],
+        "tela": "telas/14-rodada8-barra-a-faixa-no-alto.html"
+      },
+      {
+        "id": "b",
+        "nome": "Na mesma linha dos menus",
+        "texto": "Bom: a página ganha 30 px de altura. Ruim: a linha de cima fica cheia, o nome do livro desce para a barra de baixo e, numa ferramenta com muitos ajustes, pode faltar lugar. Custo: barato a médio.",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-barra-b-na-linha-dos-menus.png",
+            "legenda": "Retângulo"
+          },
+          {
+            "src": "img/14-rodada8-barra-b-na-linha-dos-menus-varinha.png",
+            "legenda": "Varinha mágica"
+          }
+        ],
+        "tela": "telas/14-rodada8-barra-b-na-linha-dos-menus.html"
+      },
+      {
+        "id": "c",
+        "nome": "Flutuante no alto da área da página",
+        "texto": "Bom: fica perto de onde se trabalha e a página ganha altura. Ruim: fica por cima do alto da página (em 18/07 ficou pedido que caixa e botões não fiquem por cima da página) e, com zoom, cobre mais. Custo: médio (peça solta por cima).",
+        "imgs": [
+          {
+            "src": "img/14-rodada8-barra-c-flutuante.png",
+            "legenda": "Retângulo"
+          },
+          {
+            "src": "img/14-rodada8-barra-c-flutuante-varinha.png",
+            "legenda": "Varinha mágica"
+          }
+        ],
+        "tela": "telas/14-rodada8-barra-c-flutuante.html"
+      }
+    ]
+  }
+]

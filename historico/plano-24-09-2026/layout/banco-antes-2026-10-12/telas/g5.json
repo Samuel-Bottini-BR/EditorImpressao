@@ -1,0 +1,18 @@
+{
+  "grupo": "Conferir",
+  "imagens": [
+    {
+      "legenda": "Conferir opcao 1",
+      "src": "img/5-conferir-opcao-1.png"
+    },
+    {
+      "legenda": "Conferir opcao 2",
+      "src": "img/5-conferir-opcao-2.png"
+    },
+    {
+      "legenda": "Conferir opcao 3",
+      "src": "img/5-conferir-opcao-3.png"
+    }
+  ],
+  "ordem": 5
+}

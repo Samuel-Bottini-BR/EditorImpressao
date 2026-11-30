@@ -1,0 +1,26 @@
+{
+  "grupo": "Rodada 3: as novas",
+  "imagens": [
+    {
+      "legenda": "Novo automatico",
+      "src": "img/8-novo-automatico.png"
+    },
+    {
+      "legenda": "Novo conferir",
+      "src": "img/8-novo-conferir.png"
+    },
+    {
+      "legenda": "Novo miniaturas",
+      "src": "img/8-novo-miniaturas.png"
+    },
+    {
+      "legenda": "Novo tela inicial",
+      "src": "img/8-novo-tela-inicial.png"
+    },
+    {
+      "legenda": "Novo todas as paginas",
+      "src": "img/8-novo-todas-as-paginas.png"
+    }
+  ],
+  "ordem": 8
+}

@@ -1,0 +1,65 @@
+{
+  "decisao": "Barra de opções da ferramenta na mesma linha dos menus (a página ganha altura).",
+  "explicacao": "É a faixa que muda conforme a ferramenta escolhida: o nome, como usar e os ajustes (Pincel: tamanho; Varinha mágica: tolerância; Pegar tudo desta cor: variação; Zoom: aproximar e “ajustar à tela”), com “somar / tirar” nas ferramentas de marcar. Os textos são os do programa de hoje. Em cada opção, a primeira imagem é o Retângulo e a segunda a Varinha mágica. Na tela, clique noutra ferramenta da trilha para ver a barra mudar. Dividir, Cortar e Endireitar ainda não têm as opções desenhadas.",
+  "imgsDecisao": [
+    {
+      "legenda": "Na linha dos menus",
+      "src": "img/14-rodada8-barra-b-na-linha-dos-menus.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Retângulo",
+          "src": "img/14-rodada8-barra-a-faixa-no-alto.png"
+        },
+        {
+          "legenda": "Varinha mágica",
+          "src": "img/14-rodada8-barra-a-faixa-no-alto-varinha.png"
+        }
+      ],
+      "nome": "Faixa própria no alto, embaixo dos menus",
+      "tela": "telas/14-rodada8-barra-a-faixa-no-alto.html",
+      "texto": "Recomendada: é como hoje e como no Photoshop; nunca cobre a página e tem lugar para os ajustes. Ruim: gasta 36 px de altura. Custo: barato (já existe)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Retângulo",
+          "src": "img/14-rodada8-barra-b-na-linha-dos-menus.png"
+        },
+        {
+          "legenda": "Varinha mágica",
+          "src": "img/14-rodada8-barra-b-na-linha-dos-menus-varinha.png"
+        }
+      ],
+      "nome": "Na mesma linha dos menus",
+      "tela": "telas/14-rodada8-barra-b-na-linha-dos-menus.html",
+      "texto": "Bom: a página ganha 30 px de altura. Ruim: a linha de cima fica cheia, o nome do livro desce para a barra de baixo e, numa ferramenta com muitos ajustes, pode faltar lugar. Custo: barato a médio."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Retângulo",
+          "src": "img/14-rodada8-barra-c-flutuante.png"
+        },
+        {
+          "legenda": "Varinha mágica",
+          "src": "img/14-rodada8-barra-c-flutuante-varinha.png"
+        }
+      ],
+      "nome": "Flutuante no alto da área da página",
+      "tela": "telas/14-rodada8-barra-c-flutuante.html",
+      "texto": "Bom: fica perto de onde se trabalha e a página ganha altura. Ruim: fica por cima do alto da página (em 18/07 ficou pedido que caixa e botões não fiquem por cima da página) e, com zoom, cobre mais. Custo: médio (peça solta por cima)."
+    }
+  ],
+  "ordem": 303,
+  "parte": "Barra de opções",
+  "pergunta": "Onde fica a barra de opções da ferramenta?",
+  "quando": "06/10 (rodada 8)",
+  "status": "decidida"
+}

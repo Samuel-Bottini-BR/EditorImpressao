@@ -1,0 +1,22 @@
+{
+  "grupo": "Área de trabalho",
+  "imagens": [
+    {
+      "legenda": "Area de trabalho opcao 1",
+      "src": "img/1-area-de-trabalho-opcao-1.png"
+    },
+    {
+      "legenda": "Area de trabalho opcao 2 completo tema claro",
+      "src": "img/1-area-de-trabalho-opcao-2-completo-tema-claro.png"
+    },
+    {
+      "legenda": "Area de trabalho opcao 2 completo",
+      "src": "img/1-area-de-trabalho-opcao-2-completo.png"
+    },
+    {
+      "legenda": "Area de trabalho opcao 2",
+      "src": "img/1-area-de-trabalho-opcao-2.png"
+    }
+  ],
+  "ordem": 1
+}

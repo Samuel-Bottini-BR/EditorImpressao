@@ -1,0 +1,68 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje, de verdade (janela mínima): \"A mesma págin\", cortada no meio",
+      "src": "img/18-rodada12-real-frase-cortada.png"
+    },
+    {
+      "legenda": "Quando cabe: a frase inteira",
+      "src": "img/18-rodada12-real-frase-inteira.png"
+    },
+    {
+      "legenda": "Esquema de hoje: cortada sem aviso",
+      "src": "img/18-rodada12-frase-hoje.png"
+    }
+  ],
+  "explicacao": "Ao lado dos menus aparece o nome da ferramenta e uma frase do que fazer, por exemplo \"Cortar as bordas: Arraste o retângulo para mudar o corte da borda.\". Quando a janela é estreita, hoje a frase é cortada no meio da palavra, sem nenhum sinal (primeira imagem, print de verdade na janela mínima: \"A mesma págin\"). No Windows, em 1280 x 657, as frases do Dividir, do Cortar e do Endireitar couberam; a dos quatro filtros e a janela mínima não. A frase inteira também aparece na faixa embaixo da página. As imagens das opções são esquemas, cada uma com a janela de 1280 px e a de 1000 px.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Esquema: termina em \"…\"",
+          "src": "img/18-rodada12-frase-a-reticencias.png"
+        }
+      ],
+      "nome": "A — Cortar com \"…\"",
+      "texto": "Recomendada. A frase é a mesma de hoje; quando não cabe, termina em \"…\", e aparece inteira ao parar o mouse em cima. Bom: o Kaique vê que tem mais texto; nada se perde. Ruim: na janela mínima sobra pouca frase. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: frases curtas",
+          "src": "img/18-rodada12-frase-b-curtas.png"
+        }
+      ],
+      "nome": "B — Encurtar as frases",
+      "texto": "Frases curtas na linha dos menus (por exemplo \"Arraste o retângulo.\"); a explicação inteira fica na faixa embaixo da página. As frases da imagem são só exemplo; o texto final você confere depois. Na janela mínima, se nem a curta couber, termina em \"…\". Bom: em 1280 cabe sempre. Ruim: a frase curta diz menos. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Esquema: só o nome",
+          "src": "img/18-rodada12-frase-c-so-o-nome.png"
+        }
+      ],
+      "nome": "C — Mostrar só o nome da ferramenta",
+      "texto": "A linha dos menus mostra só \"Cortar as bordas:\"; a frase do que fazer fica só na faixa embaixo da página. Bom: nunca corta; a linha fica limpa. Ruim: o Kaique precisa olhar embaixo para saber o que fazer. Custo: barato."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 702,
+  "parte": "Linha dos menus",
+  "pergunta": "Quando a frase da ferramenta não cabe na linha dos menus, o que o programa faz?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

@@ -1,0 +1,70 @@
+{
+  "grupo": "Rodada 5: tela inicial",
+  "imagens": [
+    {
+      "legenda": "Tela 10 painel",
+      "src": "img/11-rodada5-tela-10-painel.png"
+    },
+    {
+      "legenda": "Tela 10 vazia",
+      "src": "img/11-rodada5-tela-10-vazia.png"
+    },
+    {
+      "legenda": "Tela 10",
+      "src": "img/11-rodada5-tela-10.png"
+    },
+    {
+      "legenda": "Tela 11 painel",
+      "src": "img/11-rodada5-tela-11-painel.png"
+    },
+    {
+      "legenda": "Tela 11 vazia",
+      "src": "img/11-rodada5-tela-11-vazia.png"
+    },
+    {
+      "legenda": "Tela 11",
+      "src": "img/11-rodada5-tela-11.png"
+    },
+    {
+      "legenda": "Tela 12 painel",
+      "src": "img/11-rodada5-tela-12-painel.png"
+    },
+    {
+      "legenda": "Tela 12 vazia",
+      "src": "img/11-rodada5-tela-12-vazia.png"
+    },
+    {
+      "legenda": "Tela 12",
+      "src": "img/11-rodada5-tela-12.png"
+    },
+    {
+      "legenda": "Tela 13 escuro",
+      "src": "img/11-rodada5-tela-13-escuro.png"
+    },
+    {
+      "legenda": "Tela 13 painel",
+      "src": "img/11-rodada5-tela-13-painel.png"
+    },
+    {
+      "legenda": "Tela 13 vazia",
+      "src": "img/11-rodada5-tela-13-vazia.png"
+    },
+    {
+      "legenda": "Tela 13",
+      "src": "img/11-rodada5-tela-13.png"
+    },
+    {
+      "legenda": "Tela 9 painel",
+      "src": "img/11-rodada5-tela-9-painel.png"
+    },
+    {
+      "legenda": "Tela 9 vazia",
+      "src": "img/11-rodada5-tela-9-vazia.png"
+    },
+    {
+      "legenda": "Tela 9",
+      "src": "img/11-rodada5-tela-9.png"
+    }
+  ],
+  "ordem": 11
+}

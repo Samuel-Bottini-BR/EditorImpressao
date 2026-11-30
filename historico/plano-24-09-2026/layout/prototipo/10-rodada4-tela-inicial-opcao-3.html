@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Tela inicial — Rodada 4, tela 7 (mesa em duas metades)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#141517;color:#E4E4E1;font-family:"Segoe UI",system-ui,sans-serif;font-size:13px}
+#app{width:1280px;height:657px;background:#1E1F22;position:relative;overflow:hidden;margin:0 auto}
+button{font:inherit}
+.menu{height:28px;display:flex;align-items:center;gap:2px;padding:0 8px;border-bottom:1px solid #2C2E33;background:#1B1C1F}
+.menu span{padding:4px 10px;color:#C9CBCF;font-size:13px;border-radius:4px;cursor:default}
+.menu span:hover{background:#2A2C31}
+.btn{border:1px solid #3A3D43;background:#2C2E33;color:#E4E4E1;border-radius:6px;padding:7px 12px;cursor:pointer;text-align:left;font-size:13px;line-height:1.2}
+.btn:hover{border-color:#55595F;background:#32353A}
+.btn.azul{background:#2F6FE0;border-color:#2F6FE0;color:#fff;font-weight:600}
+.btn.azul:hover{background:#3B7BEA}
+.btn.leve{background:transparent;border-color:transparent;color:#C9CBCF;padding:6px 10px}
+.btn.leve:hover{background:#2F3237}
+.btn.verm{color:#E58C8C}
+.btn[disabled]{opacity:.42;cursor:default}
+.btn[disabled]:hover{border-color:#3A3D43;background:#2C2E33}
+.btn.leve[disabled]:hover{background:transparent;border-color:transparent}
+.busca{height:32px;border-radius:6px;border:1px solid #3A3D43;background:#26282C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23868990' stroke-width='2.2'/%3E%3Cpath d='M15 15l5 5' stroke='%23868990' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 10px 50%;color:#E4E4E1;padding:0 10px 0 31px;font:inherit;font-size:13px;outline:none}
+.busca:focus{border-color:#2F6FE0}
+.busca::placeholder{color:#7C7F86}
+.barra{height:4px;background:#3A3C41;border-radius:2px;overflow:hidden}
+.barra i{display:block;height:100%;background:#2F6FE0;border-radius:2px}
+.barra.pronto i{background:#5BBF74}
+.st{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.andando{color:#86AEF2}.st.pronto{color:#5BBF74}.st.novo{color:#A3A6AC}.st.sumiu{color:#F0A55C}
+.mudo{color:#868990}
+/* página de mentira (1em = 1% da largura) */
+.fp{background:#CDCAC3;position:relative;overflow:hidden;padding:10em 11em 0;box-shadow:0 1px 3px rgba(0,0,0,.45);flex:none}
+.fp.vazia{background:transparent;box-shadow:none;padding:0}
+.fp .fl{height:1.5em;margin-bottom:2.3em;background:#8F8C86;border-radius:.3em}
+.fp .ft{height:3.2em;margin:0 auto 3em;background:#6F6C67;border-radius:.3em}
+.fp .fh{height:1.2em;margin:0 auto 5em;background:#9F9C96;width:40%}
+.fp .fg{margin-bottom:3em;border:.7em solid #6A6762;background:repeating-linear-gradient(45deg,#7D7A74 0 1.3em,#908D87 1.3em 2.6em)}
+.fp .fi{float:left;width:10em;height:10em;margin:0 2em .5em 0;background:#6A6762}
+.fp .fs{height:7.6em;margin-bottom:3em;background:repeating-linear-gradient(to bottom,#76736E 0 .45em,transparent .45em 1.9em)}
+.fp.dim{filter:brightness(.55) grayscale(1)}
+.fp.moldura{outline:2.4em solid #77746E;outline-offset:-6em}
+/* avisos */
+.toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#3A3D43;color:#F2F2F0;padding:10px 16px;border-radius:8px;font-size:13px;max-width:760px;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{color:#9BBDF6;font-weight:600}
+.fundo{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60}
+.fundo.on{display:flex}
+.caixa{background:#2A2C30;border:1px solid #3A3D43;border-radius:10px;width:440px;padding:20px 22px 16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.caixa h3{margin:0 0 10px;font-size:16px;color:#fff}
+.caixa p{margin:0 0 16px;color:#C9CBCF;line-height:1.5}
+.caixa .bt{display:flex;justify-content:flex-end;gap:8px}
+.solta{position:absolute;inset:6px;border:2px dashed #2F6FE0;border-radius:10px;background:rgba(47,111,224,.14);display:none;align-items:center;justify-content:center;font-size:18px;color:#fff;font-weight:600;z-index:70;pointer-events:none}
+.solta.on{display:flex}
+.mais-menu{position:absolute;background:#2C2E33;border:1px solid #44474E;border-radius:8px;padding:5px;box-shadow:0 8px 28px rgba(0,0,0,.55);z-index:40;display:none;min-width:240px}
+.mais-menu.on{display:block}
+.mais-menu .btn{display:block;width:100%;border:0;background:transparent;padding:7px 10px}
+.mais-menu .btn:hover{background:#383B41}
+.mais-menu .btn[disabled]:hover{background:transparent}
+.icone{display:inline-flex;align-items:center;justify-content:center}
+/* faixa do protótipo (fora da tela do programa) */
+.demo{display:none;width:1280px;margin:12px auto 30px;padding:10px 14px;border:1px dashed #4A4D54;border-radius:8px;color:#A3A6AC;font-size:13px;align-items:center;gap:10px;flex-wrap:wrap}
+.demo b{color:#E4E4E1}
+.demo a{color:#9BBDF6;text-decoration:none;border:1px solid #3A3D43;border-radius:6px;padding:4px 10px}
+.demo a:hover{border-color:#2F6FE0}
+@media (min-height:700px){.demo{display:flex}}
+.bc{position:absolute;right:7px;bottom:7px;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid #4A4D54;background:#2C2E33;color:#E4E4E1;cursor:pointer;line-height:1.2}
+.bc:hover{border-color:#8A8E96}
+.bc.azul{background:#2F6FE0;border-color:#2F6FE0;color:#fff}
+.bc.azul:hover{background:#3B7BEA}
+.bc.laranja{background:#2A2420;border-color:#F0A55C;color:#F0A55C}
+.cartao.perdido{border-color:#8A6036}
+.cartao.perdido .capa{background:#2A221B}
+.irpara{color:#868990;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.irpara input{width:52px;height:24px;border-radius:5px;border:1px solid #3A3D43;background:#1E1F22;color:#E4E4E1;font:inherit;font-size:12px;padding:0 6px}
+.irpara input:focus{outline:none;border-color:#2F6FE0}
+/* barra de rolagem escura e mais larga (pedido antigo: preta ou cinza, mais fácil de clicar) */
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:#1A1B1E}
+::-webkit-scrollbar-thumb{background:#4A4D54;border-radius:7px;border:3px solid #1A1B1E}
+::-webkit-scrollbar-thumb:hover{background:#61656D}
+
+/* ---- tela 7: mesa em duas metades ---- */
+.mesa{display:flex;height:629px}
+.estante{width:620px;flex:none;display:flex;flex-direction:column;position:relative}
+.est-topo{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px}
+.est-topo h1{margin:0;font-size:18px;color:#fff;font-weight:600}
+.est-topo h1 span{font-size:13px;color:#868990;font-weight:400;margin-left:8px}
+.est-topo .linha{display:flex;gap:8px}
+.est-topo .busca{flex:1}
+.lista{flex:1;overflow:auto;padding:2px 16px 44px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.cartao{display:flex;gap:10px;background:#26282C;border:1px solid #303237;border-radius:8px;padding:8px;cursor:pointer;height:88px;min-width:0}
+.cartao:hover{border-color:#55595F}
+.cartao.sel{border:2px solid #2F6FE0;padding:7px;background:#263453}
+.cartao.perdido{border-color:#8A6036}
+.cartao.perdido.sel{border-color:#F0A55C;background:#2E2721}
+.cartao .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cartao b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F2F2F0}
+.cartao small{color:#868990;font-size:12px;white-space:nowrap}
+.cartao .pe{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.cartao .pe .bc{position:static;flex:none}
+.cartao .pe{justify-content:space-between}
+.cartao .pe.so{justify-content:flex-end}
+.est-rodape{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 16px;color:#868990;font-size:12px;border-top:1px solid #2A2C30;background:#1E1F22}
+.fantasma{border:1.5px dashed #3A3D43;border-radius:8px;height:88px}
+.vz-est{grid-column:1 / span 2;color:#A3A6AC;font-size:13.5px;line-height:1.5;padding:4px 2px 6px}
+.painel{flex:1;background:#26282C;border-left:1px solid #303237;display:flex;flex-direction:column;min-width:0;position:relative}
+/* painel sem livro escolhido */
+.chegar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.alvo{width:500px;height:250px;border:2px dashed #464A52;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:#222428}
+.alvo:hover{border-color:#2F6FE0}
+.alvo h2{margin:4px 0 0;font-size:19px;color:#fff;font-weight:600}
+.chegar p{margin:0;color:#A3A6AC;max-width:470px;text-align:center;line-height:1.5}
+/* painel com livro */
+.p-topo{padding:12px 18px 8px;display:flex;justify-content:space-between;gap:12px}
+.p-topo h2{margin:0;font-size:19px;color:#fff;font-weight:600}
+.p-topo .meta{color:#868990;font-size:12px;margin-top:2px}
+.p-topo .andamento{display:flex;align-items:center;gap:10px;margin-top:7px}
+.p-topo .andamento .barra{width:170px}
+.p-topo .x{display:flex;align-items:center;gap:6px}
+.p-topo .dir{display:flex;gap:6px;align-items:flex-start}
+.p-acoes{display:flex;gap:7px;padding:2px 18px 12px;align-items:center;flex-wrap:nowrap}
+.p-acoes .btn{white-space:nowrap}
+.p-acoes .btn.azul{padding:8px 18px}
+.p-topo .mais{display:flex;align-items:center;gap:6px}
+.p-acoes .explica{color:#C9CBCF;font-size:12.5px;line-height:1.4}
+.folhear{flex:1;display:flex;border-top:1px solid #303237;min-height:0;background:#202124;position:relative}
+.minis{width:88px;flex:none;overflow-y:auto;overflow-x:hidden;position:relative;border-right:1px solid #303237;background:#1D1E21}
+.minis .tm{position:absolute;left:11px;width:58px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border-radius:4px;border:1px solid transparent;cursor:pointer}
+.minis .tm:hover{background:#2C2E33}
+.minis .tm.sel{border:2px solid #2F6FE0;padding:2px;background:#263453}
+.minis .tm small{font-size:10px;color:#868990}
+.rolo{flex:1;overflow-y:auto;position:relative}
+.rolo .pg{position:absolute;left:50%;transform:translateX(-50%)}
+.nav{position:absolute;right:26px;bottom:14px;display:flex;align-items:center;gap:6px;background:rgba(38,40,44,.95);border:1px solid #3A3D43;border-radius:20px;padding:4px 6px 4px 12px;box-shadow:0 4px 16px rgba(0,0,0,.4);font-size:12.5px;color:#C9CBCF}
+.nav button{width:30px;height:30px;border-radius:50%;border:1px solid #3A3D43;background:#2C2E33;color:#E4E4E1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.nav button:hover{border-color:#2F6FE0}
+.nav button[disabled]{opacity:.3;cursor:default}
+.sumiu{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#C9CBCF;text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="menu"><span>Arquivo</span><span>Ver</span><span>Ajuda</span></div>
+  <div class="mesa"><div class="estante" id="estante"></div><div class="painel" id="painel"></div></div>
+  <div id="maisMenu" class="mais-menu"></div>
+  <div id="toast" class="toast"></div>
+  <div id="fundo" class="fundo"></div>
+  <div id="solta" class="solta">Solte o PDF para abrir o livro</div>
+</div>
+<div class="demo" id="demo"></div>
+<script>
+/* ---------- partes comuns às três telas novas (Rodada 4) ---------- */
+var LIVROS_EXEMPLO = [
+  {id:'opus',       nome:'Opus Majus',                       pag:480,  conf:0,   quando:'hoje',      est:'novo',    arq:'D:\\livros\\opus-majus.pdf',       seed:4,  grav:.15},
+  {id:'palatino2',  nome:'Palatino (2)',                     pag:120,  conf:0,   quando:'hoje',      est:'novo',    arq:'D:\livros\palatino.pdf',         seed:5,  grav:.2},
+  {id:'boecio',     nome:'Boécio — Consolação da Filosofia', pag:199,  conf:31,  quando:'ontem',     est:'andando', arq:'D:\\livros\\boecio-consolacao.pdf', seed:3,  grav:.08},
+  {id:'palatino',   nome:'Palatino',                         pag:120,  conf:72,  quando:'há 3 dias', est:'andando', arq:'D:\\livros\\palatino.pdf',         seed:5,  grav:.2},
+  {id:'siebmacher', nome:'Siebmacher',                       pag:64,   conf:12,  quando:'30/09',     est:'andando', arq:'D:\\livros\\siebmacher.pdf',       seed:8, grav:.85},
+  {id:'horas',      nome:'Livro de Horas',                   pag:96,   conf:96,  quando:'22/09',     est:'pronto',  arq:'D:\\livros\\livro-de-horas.pdf',   seed:2,  grav:.45},
+  {id:'escola',     nome:'Escola de Jesus',                  pag:240,  conf:12,  quando:'20/09',     est:'andando', arq:'D:\\livros\\escola-de-jesus.pdf',  seed:7, grav:.1},
+  {id:'marial',     nome:'Marial',                           pag:1010, conf:300, quando:'18/09',     est:'andando', arq:'D:\\livros\\marial.pdf',           seed:9, grav:.06},
+  {id:'graduale',   nome:'Graduale',                         pag:310,  conf:0,   quando:'12/07',     est:'sumiu',   arq:'E:\\pendrive\\graduale.pdf',       seed:10, grav:.05, pauta:true}
+];
+
+function R(a){ var x = Math.sin(a * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+
+/* Página de mentira: só cinza, sem nada do acervo. w = largura em px. */
+function paginaHTML(L, n, w, extra){
+  var h = Math.round(w * 1.42), s = '<div class="fp' + (extra ? ' ' + extra : '') + '" style="width:' + w + 'px;height:' + h + 'px;font-size:' + (w / 100).toFixed(3) + 'px">';
+  if (!L || n < 1 || n > L.pag) return '<div class="fp vazia" style="width:' + w + 'px;height:' + h + 'px"></div>';
+  if (n === 1){ /* capa: quatro jeitos, conforme o livro */
+    var v = L.seed % 4, c = function(w, cls, mb){ return '<div class="' + (cls || 'fl') + '" style="width:' + w + '%;margin:0 auto ' + (mb || 2.3) + 'em"></div>'; };
+    if (v === 0){
+      s += '<div style="height:12em"></div>' + c(72, 'ft') + c(52, 'ft') + c(36, 'fl', 6) +
+           '<div class="fg" style="width:52%;height:40em;margin:0 auto 8em"></div>' + c(44) + c(30);
+    } else if (v === 1){
+      s += '<div style="height:8em"></div>' + c(84, 'ft') + c(64, 'ft') + c(78) + c(58) + c(70, 'fl', 7) +
+           '<div class="fg" style="width:42em;height:42em;border-radius:50%;margin:0 auto 9em"></div>' + c(40) + c(26);
+    } else if (v === 2){
+      s = s.replace('class="fp', 'class="fp moldura');
+      s += '<div style="height:10em"></div>' + c(66, 'ft') + c(46, 'fl', 5) +
+           '<div class="fg" style="width:60%;height:52em;margin:0 auto 7em"></div>' + c(50) + c(34);
+    } else {
+      s += '<div style="height:14em"></div>' + c(80, 'ft') + c(90) + c(70) + c(84) + c(60, 'fl', 6) + c(40, 'ft', 4) +
+           c(76) + c(66) + c(50, 'fl', 9) + '<div class="fg" style="width:16em;height:10em;margin:0 auto 9em"></div>' + c(46) + c(30);
+    }
+    return s + '</div>';
+  }
+  var b = L.seed * 1000 + n, usado = 6.2, k = 0;
+  s += '<div class="fh"></div>';
+  if (R(b) < L.grav){
+    var gh = Math.round(30 + R(b + 3) * 34);
+    s += '<div class="fg" style="height:' + gh + 'em;width:' + (R(b + 5) < .5 ? 100 : 70) + '%;margin-left:auto;margin-right:auto"></div>';
+    usado += gh + 4.4;
+  }
+  if (R(b + 1) < .3){ s += '<div class="fi"></div>'; }
+  while (usado < 116){
+    k++;
+    if (L.pauta && usado < 104 && R(b + k * 7) < .45){ s += '<div class="fs"></div>'; usado += 10.6; continue; }
+    var fimPar = R(b + k * 3) < .16;
+    s += '<div class="fl" style="width:' + (fimPar ? Math.round(30 + R(b + k) * 50) : 100) + '%"></div>';
+    usado += 3.8;
+  }
+  return s + '</div>';
+}
+
+function estadoDe(L){
+  if (L.est === 'pronto') return {c:'pronto',  t:'pronto, PDF gerado', p:100};
+  if (L.est === 'sumiu')  return {c:'sumiu',   t:'o PDF saiu do lugar', p:0};
+  if (L.est === 'novo')   return {c:'novo',    t:'ainda não olhado', p:0};
+  return {c:'andando', t:L.conf + ' de ' + L.pag + ' conferidas', p:Math.max(2, Math.round(L.conf / L.pag * 100))};
+}
+function barraHTML(L){ var e = estadoDe(L); return '<div class="barra ' + e.c + '"><i style="width:' + e.p + '%"></i></div>'; }
+function stHTML(L){ var e = estadoDe(L); return '<span class="st ' + e.c + '">' + e.t + '</span>'; }
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+var ICONE = {
+  esq:  '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dir:  '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cima: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  baixo:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  x:    '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  seta: '<svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pdf: function(t){ t = t || 44; return '<svg viewBox="0 0 48 48" width="' + t + '" height="' + t + '"><path d="M12 4h17l9 9v31H12z" fill="none" stroke="#2F6FE0" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 4v9h9" fill="none" stroke="#2F6FE0" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 19v15M19 28l6 6 6-6" fill="none" stroke="#2F6FE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+};
+
+var EXPLICA = {
+  continuar: 'abre o livro na área de trabalho, na página em que parou.',
+  automatico:'abre o livro com o painel Automático aberto.',
+  todas:     'abre a grade com todas as páginas do livro.',
+  processar: 'abre a janela "Confirmar e processar" (pasta, nome do arquivo e gerar o PDF).',
+  pasta:     'abre no Windows a pasta onde ficou o PDF pronto.',
+  renomear:  'abre a caixa "Renomear". Só muda o nome aqui dentro, não o arquivo.',
+  denovo:    'abre a caixa "Começar de novo?", que pergunta antes de jogar fora os ajustes.',
+  recuperar: 'lista as cópias do trabalho guardadas antes de recomeçar, para escolher uma.',
+  procurar:  'abre a caixa "Onde está o livro de …?" para apontar onde o PDF está agora.',
+  abrir:     'abre a caixa do Windows "Escolha o PDF do livro".',
+  config:    'abre a janela "Configurações".',
+  ajuda:     'abre a "Lista de atalhos" e a ajuda.'
+};
+var NOME_ACAO = {continuar:'Continuar', automatico:'Rodar o automático', todas:'Ver todas as páginas', processar:'Confirmar e processar',
+  pasta:'Abrir a pasta', renomear:'Renomear', denovo:'Começar de novo', recuperar:'Recuperar o trabalho anterior', procurar:'Procurar o livro',
+  abrir:'Abrir um PDF', config:'Configurações', ajuda:'Ajuda'};
+
+var _tt;
+function aviso(html){
+  var t = document.getElementById('toast'); t.innerHTML = html; t.classList.add('on');
+  clearTimeout(_tt); _tt = setTimeout(function(){ t.classList.remove('on'); }, 3600);
+}
+function explicar(acao){ aviso('<b>' + NOME_ACAO[acao] + ':</b> no programa, ' + EXPLICA[acao] + ' <span class="mudo">(no protótipo só aparece este aviso)</span>'); }
+
+function perguntarTirar(L, depois){
+  var f = document.getElementById('fundo');
+  f.innerHTML = '<div class="caixa"><h3>Tirar da lista?</h3><p><b>' + esc(L.nome) + '</b> sai desta tela e a conferência feita nele se perde. ' +
+    'O livro em PDF continua onde está — ele nunca esteve guardado aqui dentro.</p><div class="bt">' +
+    '<button class="btn" data-cx="sim">Tirar da lista</button><button class="btn azul" data-cx="nao">Não, deixar</button></div></div>';
+  f.classList.add('on');
+  f.onclick = function(ev){
+    var b = ev.target.closest('[data-cx]'); if (!b) return;
+    f.classList.remove('on'); if (b.getAttribute('data-cx') === 'sim') depois();
+  };
+}
+
+function maisMenuHTML(L, comContinuar){
+  var temPdf = L.est === 'pronto', sumiu = L.est === 'sumiu', h = '';
+  if (comContinuar) h += sumiu ? '<button class="btn" data-acao="procurar">Procurar o livro…</button>' : '<button class="btn" data-acao="continuar">Continuar</button>';
+  if (!sumiu) h += '<button class="btn" data-acao="denovo">Começar de novo…</button>';
+  h += '<button class="btn" data-acao="renomear">Renomear</button>' +
+    '<button class="btn" data-acao="pasta"' + (temPdf ? '>Abrir a pasta de saída' : ' disabled>Abrir a pasta de saída <small class="mudo">· ainda não gerou PDF</small>') + '</button>' +
+    '<button class="btn" data-acao="recuperar">Recuperar o trabalho anterior…</button>' +
+    '<button class="btn verm" data-acao="tirar">Tirar da lista</button>';
+  return h;
+}
+
+/* botão principal do cartão (como no desenho aprovado de 08/08) */
+function botaoCartaoHTML(L){
+  if (L.est === 'sumiu') return '<button class="bc laranja" data-acao="procurar" data-de="' + L.id + '">procurar de novo</button>';
+  if (L.est === 'pronto') return '<button class="bc" data-acao="pasta" data-de="' + L.id + '">abrir a pasta</button>';
+  return '<button class="bc azul" data-acao="continuar" data-de="' + L.id + '">continuar</button>';
+}
+
+/* menu do botão direito / "Mais…" */
+var MENU_LIVRO = null;
+function mostrarMenu(L, html, x, y, largura){
+  var m = document.getElementById('maisMenu'), app = document.getElementById('app').getBoundingClientRect();
+  MENU_LIVRO = L; m.innerHTML = html; m.style.width = largura ? largura + 'px' : '';
+  m.classList.add('on');
+  var w = m.offsetWidth, h = m.offsetHeight, l = x - app.left, t = y - app.top;
+  if (l + w > 1274) l = 1274 - w; if (t + h > 650) t = Math.max(6, t - h);
+  m.style.left = l + 'px'; m.style.top = t + 'px';
+}
+function fecharMenu(){ var m = document.getElementById('maisMenu'); if (m) m.classList.remove('on'); }
+function menuAberto(){ return document.getElementById('maisMenu').classList.contains('on'); }
+function menuDoCartao(ev, L){ ev.preventDefault(); mostrarMenu(L, '<div class="mudo" style="padding:4px 10px 6px;font-size:11.5px">' + esc(L.nome) + '</div>' + maisMenuHTML(L, true), ev.clientX, ev.clientY); }
+
+/* teclas de folhear (pedido antigo: Page Up/Down pulam 10, Home/End vão ao começo e ao fim) */
+function passoDaTecla(k){
+  return {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1, PageDown:10, PageUp:-10, Home:-1e9, End:1e9}[k] || 0;
+}
+/* campo "ir para a página" */
+function irParaHTML(n){ return '<label class="irpara">ir para <input type="number" min="1" max="' + n + '" data-irpara="1" title="Digite o número e aperte Enter"></label>'; }
+
+/* arrastar um arquivo por cima da janela */
+(function(){
+  var n = 0;
+  function sol(){ return document.getElementById('solta'); }
+  window.addEventListener('dragenter', function(e){ e.preventDefault(); n++; sol().classList.add('on'); });
+  window.addEventListener('dragover', function(e){ e.preventDefault(); });
+  window.addEventListener('dragleave', function(){ n = Math.max(0, n - 1); if (!n) sol().classList.remove('on'); });
+  window.addEventListener('drop', function(e){ e.preventDefault(); n = 0; sol().classList.remove('on');
+    aviso('<b>PDF solto:</b> no programa, o livro abre (e ganha um cartão nesta tela). <span class="mudo">(no protótipo só aparece este aviso)</span>'); });
+})();
+
+function demoHTML(numero, nome){
+  return '<b>Protótipo · Rodada 4 · tela ' + numero + ' — ' + nome + '.</b> Ver: <a href="#livros">com livros</a> <a href="#vazia">sem nenhum livro</a> <a href="#painel">com o painel aberto</a>' +
+    '<span>Esta faixa não faz parte do programa. A tela do programa é o retângulo de cima (1280 × 657, o notebook do Kaique). Teclado: setas folheiam, Esc fecha o painel.</span>';
+}
+
+/* ---- tela 7: mesa em duas metades ---- */
+var st = {livros:[], sel:null, busca:'', pag:1};
+var PW = 300, PH = Math.round(300 * 1.42), G = 18, MW = 52, MH = Math.round(52 * 1.42) + 22;
+
+function achar(id){ for (var i = 0; i < st.livros.length; i++) if (st.livros[i].id === id) return st.livros[i]; return null; }
+function livroSel(){ return achar(st.sel); }
+
+function desenharEstante(){
+  var e = document.getElementById('estante'), q = st.busca.toLowerCase();
+  var h = '<div class="est-topo"><h1>Seus livros' + (st.livros.length ? '<span>' + st.livros.length + ' livros</span>' : '') + '</h1>' +
+    '<div class="linha"><input class="busca" id="busca" placeholder="procurar pelo nome" value="' + esc(st.busca) + '">' +
+    '<button class="btn azul" data-acao="abrir">Abrir um PDF…</button></div></div><div class="lista">';
+  if (!st.livros.length){
+    h += '<div class="vz-est">Nenhum livro ainda. Cada livro que você abrir aparece aqui, num cartão.</div>' +
+      '<div class="fantasma"></div><div class="fantasma"></div><div class="fantasma"></div><div class="fantasma"></div>';
+  } else {
+    var lv = st.livros.filter(function(L){ return !q || L.nome.toLowerCase().indexOf(q) >= 0; });
+    lv.forEach(function(L){
+      h += '<div class="cartao' + (L.id === st.sel ? ' sel' : '') + (L.est === 'sumiu' ? ' perdido' : '') + '" data-livro="' + L.id + '" title="' + esc(L.nome + '\n' + L.arq) + '">' +
+        paginaHTML(L, 1, 50, L.est === 'sumiu' ? 'dim' : '') + '<div class="t"><b>' + esc(L.nome) + '</b><small>' + L.pag + ' páginas · ' + (L.est === 'sumiu' ? '<span style="color:#F0A55C">o PDF saiu do lugar</span>' : L.quando) + '</small>' +
+        (L.est === 'sumiu' ? '<div class="pe so">' : barraHTML(L) + '<div class="pe">' + stHTML(L)) + botaoCartaoHTML(L) + '</div></div></div>';
+    });
+    if (!lv.length) h += '<div class="vz-est">Nenhum livro com “' + esc(st.busca) + '” no nome.</div>';
+  }
+  h += '</div><div class="est-rodape">' + ICONE.pdf(15) + ' Para abrir um livro novo, arraste o PDF para qualquer lugar desta janela.</div>';
+  e.innerHTML = h;
+}
+
+function desenharPainel(){
+  var p = document.getElementById('painel'), L = livroSel();
+  if (!L){
+    p.innerHTML = '<div class="chegar"><div class="alvo" data-acao="abrir">' + ICONE.pdf(50) + '<h2>Arraste aqui o PDF de um livro novo</h2>' +
+      '<span class="mudo">ou</span><button class="btn azul" data-acao="abrir">Abrir um PDF…</button></div>' +
+      '<p>' + (st.livros.length ? 'Para continuar um livro, clique no cartão dele, à esquerda: as opções e as páginas aparecem aqui.'
+                                : 'Depois de aberto, o livro ganha um cartão à esquerda. Um clique no cartão mostra aqui as opções e as páginas.') + '</p></div>';
+    return;
+  }
+  var sumiu = L.est === 'sumiu';
+  var h = '<div class="p-topo"><div><h2>' + esc(L.nome) + '</h2><div class="meta">' + L.pag + ' páginas · aberto ' + (/^\d/.test(L.quando) ? 'em ' : '') + L.quando +
+    (sumiu ? '' : ' · ' + esc(L.arq)) + '</div><div class="andamento">' + barraHTML(L) + stHTML(L) + '</div></div>' +
+    '<div class="dir"><button class="btn mais" data-acao="mais">Mais…' + ICONE.seta + '</button><button class="btn leve x" data-acao="fechar" title="Fechar (Esc)">' + ICONE.x + ' fechar</button></div></div><div class="p-acoes">';
+  if (sumiu){
+    h += '<button class="btn azul" data-acao="procurar">Procurar o livro…</button><span class="explica">O PDF não está mais em ' + esc(L.arq) +
+      '. Depois de apontar onde ele está, voltam as outras opções.</span>';
+  } else {
+    h += '<button class="btn azul" data-acao="continuar">Continuar</button><button class="btn" data-acao="automatico">Rodar o automático…</button>' +
+      '<button class="btn" data-acao="todas">Ver todas as páginas</button><button class="btn" data-acao="processar">Confirmar e processar…</button>';
+  }
+  h += '</div>';
+  if (sumiu){
+    h += '<div class="folhear"><div class="sumiu">' + paginaHTML(L, 1, 150, 'dim') + '<div>Não dá para folhear: o PDF não está no lugar.</div></div></div>';
+  } else {
+    h += '<div class="folhear"><div class="minis" id="minis"><div id="minisAlto"></div><div id="minisCam"></div></div>' +
+      '<div class="rolo" id="rolo" title="Role com a roda do mouse"><div id="roloAlto"></div><div id="roloCam"></div></div>' +
+      '<div class="nav"><span id="ondeEsta"></span>' + irParaHTML(L.pag) + '<button data-acao="ant" title="Página anterior">' + ICONE.cima + '</button>' +
+      '<button data-acao="prox" title="Próxima página">' + ICONE.baixo + '</button></div></div>';
+  }
+  p.innerHTML = h;
+  if (!sumiu){
+    document.getElementById('roloAlto').style.height = (G + L.pag * (PH + G)) + 'px';
+    document.getElementById('minisAlto').style.height = (8 + L.pag * (MH + 8)) + 'px';
+    document.getElementById('rolo').addEventListener('scroll', aoRolar);
+    document.getElementById('minis').addEventListener('scroll', function(){ desenharMinis(); });
+    irPag(st.pag, true);
+  }
+}
+
+/* só desenha as páginas que aparecem (livro de 1010 páginas continua leve) */
+function aoRolar(){
+  var L = livroSel(), r = document.getElementById('rolo'); if (!L || !r) return;
+  var topo = r.scrollTop, i0 = Math.max(0, Math.floor((topo - G) / (PH + G))), i1 = Math.min(L.pag - 1, Math.floor((topo + r.clientHeight) / (PH + G)));
+  var h = '';
+  for (var i = i0; i <= i1; i++) h += '<div class="pg" style="top:' + (G + i * (PH + G)) + 'px">' + paginaHTML(L, i + 1, PW) + '</div>';
+  document.getElementById('roloCam').innerHTML = h;
+  var atual = Math.min(L.pag, Math.max(1, Math.round((topo) / (PH + G)) + 1));
+  if (atual !== st.pag){ st.pag = atual; mostrarMiniAtual(); }
+  document.getElementById('ondeEsta').textContent = 'página ' + st.pag + ' de ' + L.pag;
+  desenharMinis();
+}
+function desenharMinis(){
+  var L = livroSel(), m = document.getElementById('minis'); if (!L || !m) return;
+  var i0 = Math.max(0, Math.floor(m.scrollTop / (MH + 8)) - 1), i1 = Math.min(L.pag - 1, Math.floor((m.scrollTop + m.clientHeight) / (MH + 8)) + 1), h = '';
+  for (var i = i0; i <= i1; i++) h += '<div class="tm' + (i + 1 === st.pag ? ' sel' : '') + '" data-pag="' + (i + 1) + '" style="top:' + (8 + i * (MH + 8)) + 'px">' + paginaHTML(L, i + 1, MW) + '<small>' + (i + 1) + '</small></div>';
+  document.getElementById('minisCam').innerHTML = h;
+}
+function mostrarMiniAtual(){ /* a miniatura da página atual nunca sai da vista */
+  var m = document.getElementById('minis'); if (!m) return;
+  var y = 8 + (st.pag - 1) * (MH + 8);
+  if (y < m.scrollTop) m.scrollTop = y - 8; else if (y + MH > m.scrollTop + m.clientHeight) m.scrollTop = y + MH - m.clientHeight + 8;
+}
+function irPag(n, sempre){
+  var L = livroSel(), r = document.getElementById('rolo'); if (!L || !r) return;
+  n = Math.max(1, Math.min(L.pag, n)); st.pag = n;
+  r.scrollTop = (n - 1) * (PH + G); mostrarMiniAtual(); aoRolar(); desenharMinis();
+}
+function desenhar(){ fecharMenu(); desenharEstante(); desenharPainel(); }
+function tirar(L){ perguntarTirar(L, function(){ st.livros = st.livros.filter(function(M){ return M !== L; }); if (st.sel === L.id) st.sel = null; desenhar(); }); }
+
+document.getElementById('app').addEventListener('click', function(e){
+  var a = e.target.closest('[data-acao]');
+  if (a){
+    if (a.disabled) return;
+    var ac = a.getAttribute('data-acao');
+    var alvo = a.getAttribute('data-de') ? achar(a.getAttribute('data-de')) : (menuAberto() && MENU_LIVRO) || livroSel();
+    if (ac === 'mais'){ if (menuAberto()) fecharMenu(); else { var r = a.getBoundingClientRect(); mostrarMenu(livroSel(), maisMenuHTML(livroSel(), false), r.right - 260, r.bottom + 4, 260); } return; }
+    fecharMenu();
+    if (ac === 'fechar'){ st.sel = null; desenhar(); return; }
+    if (ac === 'ant'){ irPag(st.pag - 1); return; }
+    if (ac === 'prox'){ irPag(st.pag + 1); return; }
+    if (ac === 'tirar'){ tirar(alvo); return; }
+    explicar(ac); return;
+  }
+  if (!e.target.closest('#maisMenu')) fecharMenu();
+  var t = e.target.closest('[data-pag]');
+  if (t){ irPag(+t.getAttribute('data-pag')); return; }
+  var c = e.target.closest('.cartao[data-livro]');
+  if (c){ var id = c.getAttribute('data-livro'); if (st.sel !== id){ st.sel = id; st.pag = 1; desenhar(); } }
+});
+document.getElementById('app').addEventListener('contextmenu', function(e){
+  var c = e.target.closest('.cartao[data-livro]'); if (c) menuDoCartao(e, achar(c.getAttribute('data-livro')));
+});
+document.getElementById('app').addEventListener('dblclick', function(e){
+  if (e.target.closest('[data-acao]')) return;
+  var c = e.target.closest('.cartao[data-livro]');
+  if (c){ var L = achar(c.getAttribute('data-livro')); explicar(L.est === 'sumiu' ? 'procurar' : 'continuar'); }
+});
+document.getElementById('app').addEventListener('input', function(e){
+  if (e.target.id === 'busca'){ st.busca = e.target.value; desenharEstante(); var b = document.getElementById('busca'); b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
+});
+document.getElementById('app').addEventListener('keydown', function(e){
+  if (e.target.getAttribute('data-irpara') && e.key === 'Enter'){ var n = parseInt(e.target.value, 10); if (n >= 1) irPag(n); }
+});
+document.addEventListener('keydown', function(e){
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'Escape'){ if (menuAberto()) fecharMenu(); else if (st.sel){ st.sel = null; desenhar(); } return; }
+  var d = passoDaTecla(e.key);
+  if (st.sel && d && document.getElementById('rolo')){ e.preventDefault(); irPag(st.pag + d); }
+});
+
+function iniciar(){
+  var h = location.hash.replace('#', '');
+  st.livros = h === 'vazia' ? [] : LIVROS_EXEMPLO.slice();
+  st.sel = h === 'painel' ? 'palatino' : null; st.pag = h === 'painel' ? 5 : 1; st.busca = '';
+  desenhar();
+}
+window.addEventListener('hashchange', iniciar);
+document.getElementById('demo').innerHTML = demoHTML(7, 'opção nova 3: mesa em duas metades');
+iniciar();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+  "decisao": "Miniaturas: cabeçalho com o nome (\"PÁGINAS\"), com a seta para abrir/fechar, os três pontinhos e a alça de arrastar.",
+  "exemplos": [
+    {
+      "legenda": "Livro aberto, cinza: o botão “Ver lado a lado” no canto direito",
+      "src": "img/14-rodada8-montagem-livro-aberto.png"
+    },
+    {
+      "legenda": "O mesmo, com o botão ligado: os pares rolam",
+      "src": "img/14-rodada8-montagem-livro-aberto-ligado.png"
+    },
+    {
+      "legenda": "Rodada 7: o padrão D que você escolheu (ainda sem a seta)",
+      "src": "img/13-rodada7-padrao-d-icones-fechado.png"
+    },
+    {
+      "legenda": "Rodada 7: miniaturas à direita, com os botões que agora saem",
+      "src": "img/13-rodada7-miniaturas-direita-a-junto-da-pagina.png"
+    }
+  ],
+  "explicacao": "Montei o que você escolheu na Rodada 7, tudo no tema cinza (de fábrica). No livro aberto: o botão “Ver lado a lado” em cima das páginas, no canto direito; ligado, os pares rolam. Na área de trabalho: a barra de miniaturas sem os botões “embaixo · esquerda · direita”; ela abre e fecha por uma seta, tem os três pontinhos ao lado da seta (Ver em pares, Lugar, Fechar) e muda de lugar quando você a arrasta pela alça: aparecem os três lugares onde ela encaixa (embaixo, à esquerda, à direita junto da página) e é só soltar. A coluna de ícones da direita tem uma seta que esconde e mostra os ícones. Os três jeitos só mudam o desenho da seta, dos três pontinhos e da alça. Duas coisas que eu entendi do meu jeito (diga se não for isso): 1) a seta da direita esconde até os ícones; de fábrica deixei os ícones à vista e os painéis fechados (o padrão D); 2) no menu dos três pontinhos pus também “Lugar”, para quem não quiser arrastar; se não quiser, ele sai. Soltar a barra em qualquer lugar, sem encaixar, fica para a “C — tudo livre” (caro, no fim). As setas nas pontas da tira (pedido de 08/08) continuam. No livro aberto a coluna de miniaturas ficou como estava.",
+  "imgsDecisao": [
+    {
+      "legenda": "Cabeçalho com o nome",
+      "src": "img/14-rodada8-montagem-a-cabecalho.png"
+    },
+    {
+      "legenda": "Menu dos três pontinhos",
+      "src": "img/14-rodada8-montagem-a-cabecalho-menu.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "De fábrica: miniaturas embaixo, abertas; ícones da direita à vista, painéis fechados",
+          "src": "img/14-rodada8-montagem-a-cabecalho.png"
+        },
+        {
+          "legenda": "Três pontinhos aberto: Ver em pares · Lugar · Fechar",
+          "src": "img/14-rodada8-montagem-a-cabecalho-menu.png"
+        },
+        {
+          "legenda": "Arrastando: aparecem os 3 lugares onde a barra encaixa",
+          "src": "img/14-rodada8-montagem-a-cabecalho-arrastando.png"
+        },
+        {
+          "legenda": "Solta à direita, junto da página",
+          "src": "img/14-rodada8-montagem-a-cabecalho-direita.png"
+        },
+        {
+          "legenda": "Miniaturas fechadas pela seta e ícones da direita escondidos",
+          "src": "img/14-rodada8-montagem-a-cabecalho-fechada.png"
+        }
+      ],
+      "nome": "Cabeçalho com o nome",
+      "tela": "telas/14-rodada8-montagem-a-cabecalho.html",
+      "texto": "Uma linha fina em cima das miniaturas com a alça, o nome “PÁGINAS”, a seta e os três pontinhos (na coluna, em cima dela). Bom: tudo junto e com o nome escrito, fácil de achar. Ruim: a linha gasta 24 px de altura, e a página fica um pouco menor. Custo: médio (seta e menu, baratos; encaixar arrastando, médio)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "De fábrica: miniaturas embaixo, abertas; ícones da direita à vista, painéis fechados",
+          "src": "img/14-rodada8-montagem-b-bloco-na-ponta.png"
+        },
+        {
+          "legenda": "Três pontinhos aberto: Ver em pares · Lugar · Fechar",
+          "src": "img/14-rodada8-montagem-b-bloco-na-ponta-menu.png"
+        },
+        {
+          "legenda": "Arrastando: aparecem os 3 lugares onde a barra encaixa",
+          "src": "img/14-rodada8-montagem-b-bloco-na-ponta-arrastando.png"
+        },
+        {
+          "legenda": "Solta à direita, junto da página",
+          "src": "img/14-rodada8-montagem-b-bloco-na-ponta-direita.png"
+        },
+        {
+          "legenda": "Miniaturas fechadas pela seta e ícones da direita escondidos",
+          "src": "img/14-rodada8-montagem-b-bloco-na-ponta-fechada.png"
+        }
+      ],
+      "nome": "Bloquinho na ponta da barra",
+      "tela": "telas/14-rodada8-montagem-b-bloco-na-ponta.html",
+      "texto": "Alça, seta e três pontinhos empilhados num bloquinho na ponta esquerda da barra (na coluna, em cima), sem nome. Bom: não gasta altura. Ruim: só ícones, sem nome escrito; fechada, sobra uma linha fina com os três. Custo: médio."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "De fábrica: miniaturas embaixo, abertas; ícones da direita à vista, painéis fechados",
+          "src": "img/14-rodada8-montagem-c-botao-no-rodape.png"
+        },
+        {
+          "legenda": "Três pontinhos aberto: Ver em pares · Lugar · Fechar",
+          "src": "img/14-rodada8-montagem-c-botao-no-rodape-menu.png"
+        },
+        {
+          "legenda": "Arrastando: aparecem os 3 lugares onde a barra encaixa",
+          "src": "img/14-rodada8-montagem-c-botao-no-rodape-arrastando.png"
+        },
+        {
+          "legenda": "Solta à direita, junto da página",
+          "src": "img/14-rodada8-montagem-c-botao-no-rodape-direita.png"
+        },
+        {
+          "legenda": "Miniaturas fechadas pela seta e ícones da direita escondidos",
+          "src": "img/14-rodada8-montagem-c-botao-no-rodape-fechada.png"
+        }
+      ],
+      "nome": "Botão no rodapé + beira pontilhada",
+      "tela": "telas/14-rodada8-montagem-c-botao-no-rodape.html",
+      "texto": "Recomendada: o botão “Miniaturas” com a seta e os três pontinhos fica na barra de baixo, sempre no mesmo lugar (com a barra aberta, fechada ou de lado); a alça é a beira pontilhada da barra. Bom: não gasta altura nenhuma e, fechada, a barra some toda. Ruim: a beira chama menos atenção que uma alça; para arrastar, a barra precisa estar aberta (ou use “Lugar” no menu). Custo: médio."
+    }
+  ],
+  "ordem": 301,
+  "parte": "Área de trabalho",
+  "pergunta": "Ficou como você imaginou? Qual destes jeitos para a seta, os três pontinhos e a alça das miniaturas?",
+  "quando": "06/10 (rodada 8)",
+  "status": "decidida"
+}

@@ -1,0 +1,575 @@
+[
+  {
+    "id": "r13-confirmar-miniaturas",
+    "ordem": 801,
+    "parte": "Confirmar e processar",
+    "pergunta": "Quando as miniaturas estão fechadas ou de lado, para onde vai o botão “Confirmar e processar”?",
+    "explicacao": "O que você está escolhendo: o lugar do botão azul “Confirmar e processar” quando as miniaturas não estão embaixo.\n\nVocê já decidiu que ele fica ao lado das miniaturas. Mas as miniaturas podem ser fechadas pela seta ou arrastadas para um dos lados, e aí o botão perde o lugar.\n\nNas imagens: em cima, as miniaturas fechadas; embaixo, as miniaturas à esquerda. O contorno amarelo só mostra o botão; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/21-rodada13-tela-decidida-fechada.png",
+        "legenda": "Como já está decidido: com as miniaturas embaixo, o botão fica ao lado delas"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Desce para a barra de baixo, no canto direito",
+        "texto": "O botão fica menor e vai para a ponta direita da barra de baixo, o mesmo canto da tela onde ele já fica. Bom: está sempre no mesmo canto, e a página não perde altura. Ruim: fica pequeno. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-confirmar-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-confirmar-a-fechadas.png",
+            "legenda": "A tela inteira, miniaturas fechadas"
+          },
+          {
+            "src": "img/21-rodada13-confirmar-a-de-lado.png",
+            "legenda": "A tela inteira, miniaturas à esquerda"
+          }
+        ],
+        "tela": "telas/21-rodada13-confirmar-a-barra-de-baixo.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Acompanha as miniaturas",
+        "texto": "Com as miniaturas fechadas, fica na linha do cabeçalho “PÁGINAS”; com elas de lado, fica no pé da coluna de miniaturas. Bom: continua junto das miniaturas. Ruim: muda de canto quando as miniaturas mudam de lado, e o Kaique tem de procurar.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-confirmar-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-confirmar-b-fechadas.png",
+            "legenda": "A tela inteira, miniaturas fechadas"
+          },
+          {
+            "src": "img/21-rodada13-confirmar-b-de-lado.png",
+            "legenda": "A tela inteira, miniaturas à esquerda"
+          }
+        ],
+        "tela": "telas/21-rodada13-confirmar-b-acompanha.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Fica no mesmo lugar, numa faixa só dele",
+        "texto": "O botão continua grande, no canto de baixo à direita, numa faixa que fica ali mesmo sem as miniaturas. Bom: não muda de lugar nem de tamanho. Ruim: a faixa gasta altura, e a página fica menor mesmo com as miniaturas fechadas.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-confirmar-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-confirmar-c-fechadas.png",
+            "legenda": "A tela inteira, miniaturas fechadas"
+          },
+          {
+            "src": "img/21-rodada13-confirmar-c-de-lado.png",
+            "legenda": "A tela inteira, miniaturas à esquerda"
+          }
+        ],
+        "tela": "telas/21-rodada13-confirmar-c-faixa-propria.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-propriedades-abre",
+    "ordem": 802,
+    "parte": "Painel Propriedades",
+    "pergunta": "Ao escolher Cortar, Endireitar ou Dividir, o painel Propriedades abre sozinho?",
+    "explicacao": "O que você está escolhendo: se o painel da direita abre sozinho quando o Kaique escolhe Cortar, Endireitar ou Dividir.\n\nOs botões dessas três ferramentas ficam dentro do painel Propriedades, e o painel vem fechado. Com ele fechado, os botões não aparecem, e a linha de cima agora só mostra o nome da ferramenta.\n\nNas imagens: em cima, o Kaique escolhe o Cortar; embaixo, o que acontece à direita.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Abre sozinho",
+        "texto": "Escolheu Cortar, Endireitar ou Dividir, o painel abre e mostra os botões. Bom: o Kaique não precisa saber onde eles estão. Ruim: a página encolhe um pouco para dar lugar ao painel. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-abre-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-abre-a-sozinho.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-abre-a-sozinho.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Não abre; o ícone do painel acende",
+        "texto": "O painel continua fechado, e o ícone Propriedades ganha um contorno azul e uma bolinha, avisando que há botões ali. Bom: a página não muda de tamanho. Ruim: o Kaique precisa perceber o ícone e clicar nele.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-abre-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-abre-b-icone-aceso.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-abre-b-icone-aceso.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Não muda nada",
+        "texto": "O painel só abre quando o Kaique clica no ícone Propriedades, como está no desenho de hoje. Bom: nada se mexe sozinho. Ruim: quem não conhece o ícone não acha os botões de cortar, endireitar e dividir.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-abre-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-abre-c-nao-muda.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-abre-c-nao-muda.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-girar-aplicar",
+    "ordem": 803,
+    "parte": "Girar a folha",
+    "pergunta": "A lista “aplicar em” do girar aparece nos dois lugares, ou só no painel?",
+    "explicacao": "O que você está escolhendo: onde fica a lista “aplicar em” do girar (ela diz se o giro vale só para esta folha, para todas, daqui em diante...).\n\nVocê pediu os botões de girar em dois lugares: pequenos, no canto de cima da página, e com nome, no painel Propriedades. Falta dizer se a lista vai junto nos dois.\n\nNas imagens: em cima, o canto da página; embaixo, o painel.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Nos dois lugares",
+        "texto": "A lista aparece no canto e no painel, sempre igual nos dois. Bom: de qualquer um dos dois dá para girar várias folhas. Ruim: no canto ela ocupa lugar e, com o painel aberto, fica por cima da página; e é fácil girar o livro inteiro sem querer, se a lista tiver ficado em “todas as folhas”.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-giraplica-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-giraplica-a-nos-dois.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-giraplica-a-nos-dois.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Só no painel",
+        "texto": "Os botões do canto giram sempre só esta folha; para girar várias de uma vez, a lista fica no painel. Bom: o canto fica pequeno, não cobre a página e não gira o livro inteiro por engano. Ruim: para girar várias folhas é preciso abrir o painel. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-giraplica-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-giraplica-b-so-no-painel.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-giraplica-b-so-no-painel.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-automatico-convite",
+    "ordem": 804,
+    "parte": "Automático",
+    "pergunta": "Num livro novo, o programa convida o Kaique a rodar o automático?",
+    "explicacao": "O que você está escolhendo: se aparece algum aviso quando o livro abre pela primeira vez e ainda não passou pelo automático.\n\nVocê decidiu que o livro abre com os painéis fechados. Assim, num livro novo, nada na tela lembra de rodar o automático (dividir, endireitar, cortar, limpar): o Kaique tem de abrir o painel Automático pelo ícone.\n\nNas imagens, o livro acabou de abrir: as páginas ainda estão amareladas.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Nada a mais",
+        "texto": "O livro abre e nada avisa. Bom: a tela fica limpa. Ruim: o Kaique pode começar a mexer página por página sem lembrar que existe o automático.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-convite-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-convite-a-nada.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-convite-a-nada.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Um aviso embaixo da página",
+        "texto": "Na faixa embaixo da página aparece “Livro novo: ainda não passou pelo automático”, com os botões “Rodar o automático…” e “agora não”. Bom: o primeiro passo fica à mão, sem abrir painel nenhum. Ruim: é mais uma faixa na tela até ele rodar ou dispensar. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-convite-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-convite-b-faixa.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-convite-b-faixa.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Uma bolinha no ícone do Automático",
+        "texto": "O ícone do Automático, à direita, ganha uma bolinha azul até o livro passar pelo automático. Bom: discreto. Ruim: é fácil não notar.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-convite-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-convite-c-bolinha.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-convite-c-bolinha.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-conta-palavra",
+    "ordem": 805,
+    "parte": "Endireitar",
+    "pergunta": "No painel do Endireitar, a palavra “programa” aparece duas vezes. A linha da conta muda de palavra?",
+    "explicacao": "O que você está escolhendo: só uma palavra, na linha pequena da conta do endireitar.\n\nVocê escolheu o nome “usar o ângulo do programa” para o botão. Logo abaixo, a linha da conta mostra os ângulos que as duas contas acharam: “ScanTailor +0,0° · programa −0,2°”. Ali, “programa” é o nome da conta mais antiga, a que já existia antes de entrar a do ScanTailor. São duas coisas diferentes com a mesma palavra.\n\nO botão não muda. O contorno amarelo só mostra a linha; no programa ele não existe.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Fica “programa”",
+        "texto": "Nada muda: “ScanTailor +0,0° · programa −0,2°”. Bom: nenhum trabalho. Ruim: o Kaique pode achar que “usar o ângulo do programa” escolhe a conta “programa”.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-conta-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-conta-a-programa.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-conta-a-programa.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — A conta vira “antiga”",
+        "texto": "A linha fica “ScanTailor +0,0° · antiga −0,2°”; na lista de cima dela, “a antiga”. Bom: diz o que ela é (a conta que o programa usava antes) e não repete a palavra do botão. Ruim: “antiga” pode parecer que não presta mais. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-conta-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-conta-b-antiga.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-conta-b-antiga.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — A conta vira “Editor”",
+        "texto": "A linha fica “ScanTailor +0,0° · Editor −0,2°” (de Editor de Impressão). Bom: dois nomes próprios, um para cada conta. Ruim: o Kaique talvez não ligue “Editor” ao programa que ele usa.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-conta-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-conta-c-editor.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-conta-c-editor.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-aplicar-palavras",
+    "ordem": 806,
+    "parte": "Aplicar em",
+    "pergunta": "“daqui em diante” e “só nas próximas” fazem a mesma coisa. Fica um nome só?",
+    "explicacao": "O que você está escolhendo: só uma palavra nas listas e nos botões de “aplicar em”.\n\nNo girar e no Endireitar, o terceiro item da lista é “daqui em diante”. No Filtro e na marcação, o botão que faz a mesma coisa (vale desta página até o fim do livro) se chama “só nas próximas”.\n\nNas imagens: as duas listas abertas e os botões do Filtro.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Ficam os dois nomes",
+        "texto": "“daqui em diante” nas listas e “só nas próximas” nos botões do Filtro e da marcação. Bom: nenhum trabalho. Ruim: o Kaique pode achar que são coisas diferentes, e “só nas próximas” parece deixar esta página de fora.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-palavras-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-palavras-a-endireitar.png",
+            "legenda": "A tela inteira, lista do Endireitar aberta"
+          },
+          {
+            "src": "img/21-rodada13-palavras-a-filtro.png",
+            "legenda": "A tela inteira, painel Filtro"
+          }
+        ],
+        "tela": "telas/21-rodada13-palavras-a-dois-nomes.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — “daqui em diante” em todos",
+        "texto": "Os botões do Filtro e da marcação passam a dizer “daqui em diante”. Bom: um nome só, que já está em dois dos lugares. Ruim: no botão do Filtro o nome fica um pouco mais comprido. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-palavras-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-palavras-b-endireitar.png",
+            "legenda": "A tela inteira, lista do Endireitar aberta"
+          },
+          {
+            "src": "img/21-rodada13-palavras-b-filtro.png",
+            "legenda": "A tela inteira, painel Filtro"
+          }
+        ],
+        "tela": "telas/21-rodada13-palavras-b-daqui-em-diante.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — “desta folha em diante” e “desta página em diante”",
+        "texto": "As listas dizem a folha ou a página também nesse item e nos pares e ímpares; no Filtro, “desta em diante”. Bom: combina com “só esta folha” e “só esta página”, que você já escolheu. Ruim: nomes mais compridos.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-palavras-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-palavras-c-endireitar.png",
+            "legenda": "A tela inteira, lista do Endireitar aberta"
+          },
+          {
+            "src": "img/21-rodada13-palavras-c-filtro.png",
+            "legenda": "A tela inteira, painel Filtro"
+          }
+        ],
+        "tela": "telas/21-rodada13-palavras-c-desta-em-diante.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-configuracoes",
+    "ordem": 807,
+    "parte": "Configurações",
+    "pergunta": "Como a tela de Configurações mostra as suas três partes?",
+    "explicacao": "O que você está escolhendo: o jeito de arrumar a tela de Configurações, que deixa de ter só os atalhos.\n\nJá está decidido o que entra nela: a troca de tema, a escolha do retângulo do corte para todos os livros e os atalhos de teclado. Chamei as partes de “Aparência”, “Para todos os livros” e “Atalhos de teclado” (os nomes são sugestão minha).\n\nNas imagens: a parte de cima da janela.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Tudo numa coluna",
+        "texto": "As três partes ficam uma embaixo da outra, e a janela rola. Bom: tudo à vista de uma vez, sem clicar. Ruim: os atalhos são muitos e, quando entrarem mais partes, a coluna fica comprida.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-config-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-config-a-coluna.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-config-a-coluna.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Lista das partes à esquerda",
+        "texto": "Os nomes das partes ficam numa lista à esquerda; clicando num, a parte aparece à direita. Bom: cabe quantas partes vierem, e cada uma aparece inteira. Ruim: é um clique para ver cada parte. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-config-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-config-b-lista-ao-lado.png",
+            "legenda": "A tela inteira"
+          },
+          {
+            "src": "img/21-rodada13-config-b-lista-ao-lado-livros.png",
+            "legenda": "A tela inteira, na parte “Para todos os livros”"
+          }
+        ],
+        "tela": "telas/21-rodada13-config-b-lista-ao-lado.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Abas no alto",
+        "texto": "Os nomes das partes viram abas em cima, como no “Para revisar”. Bom: é um jeito que o Kaique já vai conhecer. Ruim: com mais partes, as abas não cabem numa linha.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-config-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-config-c-abas.png",
+            "legenda": "A tela inteira"
+          },
+          {
+            "src": "img/21-rodada13-config-c-abas-atalhos.png",
+            "legenda": "A tela inteira, na aba “Atalhos de teclado”"
+          }
+        ],
+        "tela": "telas/21-rodada13-config-c-abas.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r13-todas-as-paginas",
+    "ordem": 808,
+    "parte": "Todas as páginas",
+    "pergunta": "Na área de trabalho, onde fica o botão que abre “Todas as páginas”?",
+    "explicacao": "O que você está escolhendo: o lugar do botão que abre a tela com todas as páginas do livro em grade.\n\nEssa tela já está aprovada, e no livro aberto o botão “Ver todas as páginas” já tem lugar. Na área de trabalho ele ainda não tem.\n\nO contorno amarelo só mostra o botão; no programa ele não existe.",
+    "exemplos": [],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — No cabeçalho das miniaturas",
+        "texto": "Um botão “ver todas” ao lado da seta e dos três pontinhos de “PÁGINAS”. Bom: fica junto das miniaturas, que são as mesmas páginas em pequeno. Ruim: com as miniaturas de lado, ele vai para uma linha logo abaixo do cabeçalho. Sugestão do agente de layout: esta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-todas-a-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-todas-a-cabecalho.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-todas-a-cabecalho.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Na barra de baixo",
+        "texto": "Ao lado de “página 5 de 199”. Bom: não muda de lugar quando as miniaturas mudam. Ruim: a barra de baixo fica mais cheia.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-todas-b-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-todas-b-barra-de-baixo.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-todas-b-barra-de-baixo.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — No alto, à direita",
+        "texto": "Na ponta da linha dos menus, como nos primeiros desenhos. Bom: sempre à vista. Ruim: divide a linha com os ajustes da ferramenta.",
+        "imgs": [
+          {
+            "src": "img/21-rodada13-todas-c-ampliado.png",
+            "legenda": "A parte que muda, ampliada"
+          },
+          {
+            "src": "img/21-rodada13-todas-c-no-alto.png",
+            "legenda": "A tela inteira"
+          }
+        ],
+        "tela": "telas/21-rodada13-todas-c-no-alto.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  }
+]

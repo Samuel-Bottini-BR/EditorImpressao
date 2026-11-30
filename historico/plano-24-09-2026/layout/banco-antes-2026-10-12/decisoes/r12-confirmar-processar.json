@@ -1,0 +1,60 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje (print de verdade): à direita das miniaturas",
+      "src": "img/18-rodada12-real-cortar-1280x657.png"
+    }
+  ],
+  "explicacao": "Hoje ele fica embaixo, à direita das miniaturas (print de verdade). Já está decidido que as miniaturas podem ser arrastadas para a esquerda ou para a direita e que abrem e fecham pela seta; quando elas saírem de baixo ou forem fechadas, o botão precisa de um lugar fixo. O desenho de 08/08 punha \"Confirmar e processar\" no canto direito da barra de baixo. Em todas as opções o botão continua azul e continua no menu Arquivo (Ctrl+Enter). As imagens B e C são esquemas.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Hoje (print de verdade)",
+          "src": "img/18-rodada12-real-cortar-1280x657.png"
+        }
+      ],
+      "nome": "A — Ao lado das miniaturas, como hoje",
+      "texto": "Bom: grande e fácil de achar. Ruim: quando as miniaturas forem para o lado ou fecharem, o botão tem de ir junto ou mudar de lugar. Custo: nenhum agora; médio quando as miniaturas mudarem."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: no canto direito da barra de baixo",
+          "src": "img/18-rodada12-confirmar-b-barra-de-baixo.png"
+        }
+      ],
+      "nome": "B — Na barra de baixo, no canto direito",
+      "texto": "Recomendada (é o lugar do desenho de 08/08). Bom: fica sempre no mesmo lugar, estejam as miniaturas onde estiverem. Ruim: fica menor que hoje. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Esquema: no alto, à direita",
+          "src": "img/18-rodada12-confirmar-c-no-alto.png"
+        }
+      ],
+      "nome": "C — No alto, na ponta da linha dos menus",
+      "texto": "Bom: sempre à vista, como o botão de exportar de muitos programas. Ruim: tira espaço da linha dos menus, onde já falta lugar para a frase da ferramenta (veja a pergunta da frase cortada). Custo: barato."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 704,
+  "parte": "Confirmar e processar",
+  "pergunta": "Onde fica o botão \"Confirmar e processar\"?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

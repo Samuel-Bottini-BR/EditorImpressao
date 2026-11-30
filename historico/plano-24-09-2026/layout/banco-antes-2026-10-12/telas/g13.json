@@ -1,0 +1,114 @@
+{
+  "grupo": "Rodada 7",
+  "imagens": [
+    {
+      "legenda": "Lado a lado botao a no alto ligado",
+      "src": "img/13-rodada7-lado-a-lado-botao-a-no-alto-ligado.png"
+    },
+    {
+      "legenda": "Lado a lado botao a no alto",
+      "src": "img/13-rodada7-lado-a-lado-botao-a-no-alto.png"
+    },
+    {
+      "legenda": "Lado a lado botao b sobre as paginas ligado",
+      "src": "img/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas-ligado.png"
+    },
+    {
+      "legenda": "Lado a lado botao b sobre as paginas",
+      "src": "img/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas.png"
+    },
+    {
+      "legenda": "Lado a lado botao c embaixo ligado",
+      "src": "img/13-rodada7-lado-a-lado-botao-c-embaixo-ligado.png"
+    },
+    {
+      "legenda": "Lado a lado botao c embaixo",
+      "src": "img/13-rodada7-lado-a-lado-botao-c-embaixo.png"
+    },
+    {
+      "legenda": "Lado a lado ligado a pares rolando",
+      "src": "img/13-rodada7-lado-a-lado-ligado-a-pares-rolando.png"
+    },
+    {
+      "legenda": "Lado a lado ligado b par grande",
+      "src": "img/13-rodada7-lado-a-lado-ligado-b-par-grande.png"
+    },
+    {
+      "legenda": "Miniaturas direita a junto da pagina",
+      "src": "img/13-rodada7-miniaturas-direita-a-junto-da-pagina.png"
+    },
+    {
+      "legenda": "Miniaturas direita b na borda",
+      "src": "img/13-rodada7-miniaturas-direita-b-na-borda.png"
+    },
+    {
+      "legenda": "Miniaturas embaixo",
+      "src": "img/13-rodada7-miniaturas-embaixo.png"
+    },
+    {
+      "legenda": "Miniaturas esquerda",
+      "src": "img/13-rodada7-miniaturas-esquerda.png"
+    },
+    {
+      "legenda": "Miniaturas pares a botao coluna",
+      "src": "img/13-rodada7-miniaturas-pares-a-botao-coluna.png"
+    },
+    {
+      "legenda": "Miniaturas pares a botao",
+      "src": "img/13-rodada7-miniaturas-pares-a-botao.png"
+    },
+    {
+      "legenda": "Miniaturas pares b posicao",
+      "src": "img/13-rodada7-miniaturas-pares-b-posicao.png"
+    },
+    {
+      "legenda": "Padrao a area1 automatico aberto",
+      "src": "img/13-rodada7-padrao-a-area1-automatico-aberto.png"
+    },
+    {
+      "legenda": "Padrao b area2 completo",
+      "src": "img/13-rodada7-padrao-b-area2-completo.png"
+    },
+    {
+      "legenda": "Padrao c abas",
+      "src": "img/13-rodada7-padrao-c-abas.png"
+    },
+    {
+      "legenda": "Padrao d icones fechado",
+      "src": "img/13-rodada7-padrao-d-icones-fechado.png"
+    },
+    {
+      "legenda": "Padrao e flutuante",
+      "src": "img/13-rodada7-padrao-e-flutuante.png"
+    },
+    {
+      "legenda": "Padrao f pergunta",
+      "src": "img/13-rodada7-padrao-f-pergunta.png"
+    },
+    {
+      "legenda": "Tema cinza livro aberto",
+      "src": "img/13-rodada7-tema-cinza-livro-aberto.png"
+    },
+    {
+      "legenda": "Tema cinza",
+      "src": "img/13-rodada7-tema-cinza.png"
+    },
+    {
+      "legenda": "Tema claro livro aberto",
+      "src": "img/13-rodada7-tema-claro-livro-aberto.png"
+    },
+    {
+      "legenda": "Tema claro",
+      "src": "img/13-rodada7-tema-claro.png"
+    },
+    {
+      "legenda": "Tema escuro livro aberto",
+      "src": "img/13-rodada7-tema-escuro-livro-aberto.png"
+    },
+    {
+      "legenda": "Tema escuro",
+      "src": "img/13-rodada7-tema-escuro.png"
+    }
+  ],
+  "ordem": 13
+}

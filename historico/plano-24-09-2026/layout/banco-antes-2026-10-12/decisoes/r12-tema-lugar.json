@@ -1,0 +1,68 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje (print de verdade): menu Ver > Tema",
+      "src": "img/18-rodada12-real-menu-ver-tema.png"
+    },
+    {
+      "legenda": "Hoje (print de verdade): Configurações, só com os atalhos",
+      "src": "img/18-rodada12-real-configuracoes.png"
+    }
+  ],
+  "explicacao": "Os três temas já estão no programa, com o cinza de fábrica. Por enquanto a troca fica no menu Ver > Tema e vale na hora (print de verdade). A tela de Configurações hoje só tem os atalhos de teclado (print de verdade, tirado no computador da nuvem, com a letra do Linux). A imagem B é um esquema.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Menu Ver > Tema (print de verdade)",
+          "src": "img/18-rodada12-real-menu-ver-tema.png"
+        }
+      ],
+      "nome": "A — No menu Ver, como hoje",
+      "texto": "Bom: já funciona, dois cliques e vale na hora. Ruim: quem procura nas Configurações não acha. Custo: nenhum."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: parte \"Aparência\" nas Configurações",
+          "src": "img/18-rodada12-tema-b-configuracoes.png"
+        }
+      ],
+      "nome": "B — Nas Configurações",
+      "texto": "Uma parte nova \"Aparência\" no alto da tela de Configurações, com as três bolinhas; o menu Ver perde o \"Tema\". Bom: é onde a maioria dos programas guarda isso. Ruim: mais cliques para trocar. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Menu Ver > Tema (print de verdade)",
+          "src": "img/18-rodada12-real-menu-ver-tema.png"
+        },
+        {
+          "legenda": "Esquema: e nas Configurações",
+          "src": "img/18-rodada12-tema-b-configuracoes.png"
+        }
+      ],
+      "nome": "C — Nos dois lugares",
+      "texto": "Fica no menu Ver e também nas Configurações, sempre iguais. Bom: acha de qualquer jeito. Ruim: dois lugares para a mesma coisa. Custo: barato."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 707,
+  "parte": "Aparência",
+  "pergunta": "Onde fica a troca de tema (escuro, cinza, claro)?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

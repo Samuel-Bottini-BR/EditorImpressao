@@ -1,0 +1,69 @@
+{
+  "decisao": "Trilha de ferramentas agrupada, como no Photoshop; ao passar o mouse numa ferramenta agrupada, mostra a letra do atalho dela.",
+  "explicacao": "São as 9 ferramentas do programa de hoje, com as letras e as frases de uso que ele já mostra: Retângulo (R), Oval (O), Laço (L), Ponto a ponto (P), Pincel (B), Varinha mágica (V), Pegar tudo desta cor (C), Zoom (Z) e Mão (E). Em cima, Dividir, Cortar e Endireitar, como nas telas anteriores (lugar provisório; ainda não têm tecla). Os três jeitos cabem em 1280 × 657 sem rolar. Na tela, passe o mouse nas ferramentas para ver a dica; as letras do teclado também escolhem.",
+  "imgsDecisao": [
+    {
+      "legenda": "Agrupadas",
+      "src": "img/14-rodada8-trilha-c-agrupadas.png"
+    },
+    {
+      "legenda": "Grupo aberto",
+      "src": "img/14-rodada8-trilha-c-agrupadas-grupo.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "A trilha",
+          "src": "img/14-rodada8-trilha-a-icones-e-letra.png"
+        },
+        {
+          "legenda": "Mouse em cima do Laço: nome, tecla e como usar",
+          "src": "img/14-rodada8-trilha-a-icones-e-letra-dica.png"
+        }
+      ],
+      "nome": "Só ícones, com a letra do atalho embaixo",
+      "tela": "telas/14-rodada8-trilha-a-icones-e-letra.html",
+      "texto": "Recomendada: é o desenho aprovado em 08/08 (trilha fina, letra do atalho embaixo, nome quando o mouse para em cima) e combina com a coluna de ícones da direita que você escolheu. Ruim: o nome só aparece com o mouse em cima. Largura: 44 px. Custo: barato (a trilha de hoje já é assim)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "A trilha",
+          "src": "img/14-rodada8-trilha-b-icones-e-nome.png"
+        },
+        {
+          "legenda": "Mouse em cima do Laço",
+          "src": "img/14-rodada8-trilha-b-icones-e-nome-dica.png"
+        }
+      ],
+      "nome": "Ícone com o nome curto embaixo",
+      "tela": "telas/14-rodada8-trilha-b-icones-e-nome.html",
+      "texto": "Cada ferramenta com o nome escrito (nomes curtos provisórios, como “Varinha” e “Pegar cor”). Bom: o Kaique lê sem decorar ícone. Ruim: mais larga (66 px), a área da página perde um pouco de largura; a letra do atalho só aparece com o mouse. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "A trilha agrupada",
+          "src": "img/14-rodada8-trilha-c-agrupadas.png"
+        },
+        {
+          "legenda": "Grupo do Laço aberto",
+          "src": "img/14-rodada8-trilha-c-agrupadas-grupo.png"
+        }
+      ],
+      "nome": "Agrupadas, como no Photoshop",
+      "tela": "telas/14-rodada8-trilha-c-agrupadas.html",
+      "texto": "Ferramentas parecidas num botão só (o triângulo no canto avisa): Retângulo e Oval; Laço e Ponto a ponto; Varinha mágica e Pegar tudo desta cor; Pincel. Segurar o botão ou clicar com o direito abre o grupo. Bom: trilha curta, com lugar para as ferramentas da Fase 3 (laço magnético, seleção rápida), que aparecem apagadas como “ainda não existe”. Ruim: algumas ferramentas ficam escondidas e é mais um gesto para aprender. Custo: médio (botão com lista que abre é peça nova)."
+    }
+  ],
+  "ordem": 302,
+  "parte": "Trilha de ferramentas",
+  "pergunta": "Como fica a trilha de ferramentas (a coluna da esquerda)?",
+  "quando": "06/10 (rodada 8)",
+  "status": "decidida"
+}

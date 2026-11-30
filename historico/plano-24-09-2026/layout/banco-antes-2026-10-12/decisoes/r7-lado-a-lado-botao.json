@@ -1,0 +1,69 @@
+{
+  "decisao": "Botão \"Ver lado a lado\": em cima das páginas, no canto direito.",
+  "explicacao": "Você pediu um botão (não o padrão) para ver as páginas lado a lado, como um livro aberto. Em cada opção, a primeira imagem é o botão desligado e a segunda é ele ligado (fica azul, com um tique). Clicar de novo desliga.",
+  "imgsDecisao": [
+    {
+      "legenda": "Desligado",
+      "src": "img/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas.png"
+    },
+    {
+      "legenda": "Ligado",
+      "src": "img/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas-ligado.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Desligado: uma página embaixo da outra",
+          "src": "img/13-rodada7-lado-a-lado-botao-a-no-alto.png"
+        },
+        {
+          "legenda": "Ligado: as páginas lado a lado",
+          "src": "img/13-rodada7-lado-a-lado-botao-a-no-alto-ligado.png"
+        }
+      ],
+      "nome": "No alto, junto do nome do livro",
+      "tela": "telas/13-rodada7-lado-a-lado-botao-a-no-alto.html",
+      "texto": "Fica na faixa de cima, ao lado de “Mais…”. Bom: fica junto das coisas do livro e nunca cobre a página. Ruim: longe das páginas e das setas de folhear. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Desligado",
+          "src": "img/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas.png"
+        },
+        {
+          "legenda": "Ligado",
+          "src": "img/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas-ligado.png"
+        }
+      ],
+      "nome": "Em cima das páginas, no canto direito",
+      "tela": "telas/13-rodada7-lado-a-lado-botao-b-sobre-as-paginas.html",
+      "texto": "Recomendada: fica onde os olhos estão quando você folheia, num canto que está sempre vazio (não cobre a página). Ruim: fica solto em cima da área das páginas. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Desligado",
+          "src": "img/13-rodada7-lado-a-lado-botao-c-embaixo.png"
+        },
+        {
+          "legenda": "Ligado",
+          "src": "img/13-rodada7-lado-a-lado-botao-c-embaixo-ligado.png"
+        }
+      ],
+      "nome": "Embaixo, logo acima das setas de folhear",
+      "tela": "telas/13-rodada7-lado-a-lado-botao-c-embaixo.html",
+      "texto": "Fica junto de “página 5 de 120”, “ir para” e das setas. Bom: tudo de folhear num lugar só. Ruim: no canto de baixo, é mais fácil passar sem ver. Custo: barato."
+    }
+  ],
+  "ordem": 201,
+  "parte": "Livro aberto",
+  "pergunta": "Onde fica o botão “Ver lado a lado” no livro aberto?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

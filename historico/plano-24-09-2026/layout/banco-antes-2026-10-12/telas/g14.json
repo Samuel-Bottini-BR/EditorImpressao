@@ -1,0 +1,122 @@
+{
+  "grupo": "Rodada 8",
+  "imagens": [
+    {
+      "legenda": "Rodada8 barra a faixa no alto varinha",
+      "src": "img/14-rodada8-barra-a-faixa-no-alto-varinha.png"
+    },
+    {
+      "legenda": "Rodada8 barra a faixa no alto",
+      "src": "img/14-rodada8-barra-a-faixa-no-alto.png"
+    },
+    {
+      "legenda": "Rodada8 barra b na linha dos menus varinha",
+      "src": "img/14-rodada8-barra-b-na-linha-dos-menus-varinha.png"
+    },
+    {
+      "legenda": "Rodada8 barra b na linha dos menus",
+      "src": "img/14-rodada8-barra-b-na-linha-dos-menus.png"
+    },
+    {
+      "legenda": "Rodada8 barra c flutuante varinha",
+      "src": "img/14-rodada8-barra-c-flutuante-varinha.png"
+    },
+    {
+      "legenda": "Rodada8 barra c flutuante",
+      "src": "img/14-rodada8-barra-c-flutuante.png"
+    },
+    {
+      "legenda": "Rodada8 montagem a cabecalho arrastando",
+      "src": "img/14-rodada8-montagem-a-cabecalho-arrastando.png"
+    },
+    {
+      "legenda": "Rodada8 montagem a cabecalho direita",
+      "src": "img/14-rodada8-montagem-a-cabecalho-direita.png"
+    },
+    {
+      "legenda": "Rodada8 montagem a cabecalho fechada",
+      "src": "img/14-rodada8-montagem-a-cabecalho-fechada.png"
+    },
+    {
+      "legenda": "Rodada8 montagem a cabecalho menu",
+      "src": "img/14-rodada8-montagem-a-cabecalho-menu.png"
+    },
+    {
+      "legenda": "Rodada8 montagem a cabecalho",
+      "src": "img/14-rodada8-montagem-a-cabecalho.png"
+    },
+    {
+      "legenda": "Rodada8 montagem b bloco na ponta arrastando",
+      "src": "img/14-rodada8-montagem-b-bloco-na-ponta-arrastando.png"
+    },
+    {
+      "legenda": "Rodada8 montagem b bloco na ponta direita",
+      "src": "img/14-rodada8-montagem-b-bloco-na-ponta-direita.png"
+    },
+    {
+      "legenda": "Rodada8 montagem b bloco na ponta fechada",
+      "src": "img/14-rodada8-montagem-b-bloco-na-ponta-fechada.png"
+    },
+    {
+      "legenda": "Rodada8 montagem b bloco na ponta menu",
+      "src": "img/14-rodada8-montagem-b-bloco-na-ponta-menu.png"
+    },
+    {
+      "legenda": "Rodada8 montagem b bloco na ponta",
+      "src": "img/14-rodada8-montagem-b-bloco-na-ponta.png"
+    },
+    {
+      "legenda": "Rodada8 montagem c botao no rodape arrastando",
+      "src": "img/14-rodada8-montagem-c-botao-no-rodape-arrastando.png"
+    },
+    {
+      "legenda": "Rodada8 montagem c botao no rodape direita",
+      "src": "img/14-rodada8-montagem-c-botao-no-rodape-direita.png"
+    },
+    {
+      "legenda": "Rodada8 montagem c botao no rodape fechada",
+      "src": "img/14-rodada8-montagem-c-botao-no-rodape-fechada.png"
+    },
+    {
+      "legenda": "Rodada8 montagem c botao no rodape menu",
+      "src": "img/14-rodada8-montagem-c-botao-no-rodape-menu.png"
+    },
+    {
+      "legenda": "Rodada8 montagem c botao no rodape",
+      "src": "img/14-rodada8-montagem-c-botao-no-rodape.png"
+    },
+    {
+      "legenda": "Rodada8 montagem livro aberto ligado",
+      "src": "img/14-rodada8-montagem-livro-aberto-ligado.png"
+    },
+    {
+      "legenda": "Rodada8 montagem livro aberto",
+      "src": "img/14-rodada8-montagem-livro-aberto.png"
+    },
+    {
+      "legenda": "Rodada8 trilha a icones e letra dica",
+      "src": "img/14-rodada8-trilha-a-icones-e-letra-dica.png"
+    },
+    {
+      "legenda": "Rodada8 trilha a icones e letra",
+      "src": "img/14-rodada8-trilha-a-icones-e-letra.png"
+    },
+    {
+      "legenda": "Rodada8 trilha b icones e nome dica",
+      "src": "img/14-rodada8-trilha-b-icones-e-nome-dica.png"
+    },
+    {
+      "legenda": "Rodada8 trilha b icones e nome",
+      "src": "img/14-rodada8-trilha-b-icones-e-nome.png"
+    },
+    {
+      "legenda": "Rodada8 trilha c agrupadas grupo",
+      "src": "img/14-rodada8-trilha-c-agrupadas-grupo.png"
+    },
+    {
+      "legenda": "Rodada8 trilha c agrupadas",
+      "src": "img/14-rodada8-trilha-c-agrupadas.png"
+    }
+  ],
+  "ordem": 14
+}

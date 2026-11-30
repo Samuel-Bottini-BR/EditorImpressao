@@ -1,0 +1,59 @@
+{
+  "decisao": "\"Para revisar\" abre sempre na aba \"Por página\".",
+  "exemplos": [
+    {
+      "legenda": "Rodada 10: as abas que você escolheu",
+      "src": "img/16-rodada10-revisar-a-abas.png"
+    }
+  ],
+  "explicacao": "Você escolheu as abas “Por página | Por motivo” na rodada 10. Falta só dizer com qual aba o painel abre. Os balões escuros nas imagens são só para explicar; no programa eles não aparecem. Nas telas, troque de aba, feche o painel (o X ou o ícone) e abra de novo para ver a diferença.",
+  "imgsDecisao": [
+    {
+      "legenda": "Sempre Por página",
+      "src": "img/17-rodada11-revisar-a-pagina.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Abre sempre em “Por página”",
+          "src": "img/17-rodada11-revisar-a-pagina.png"
+        }
+      ],
+      "nome": "A — Sempre “Por página”",
+      "tela": "telas/17-rodada11-revisar-a-pagina.html",
+      "texto": "Toda vez que o painel abre, vem em “Por página” (uma linha por página, na ordem do livro). Se o Kaique trocar para “Por motivo”, na próxima vez volta para “Por página”. Bom: sempre igual, sem surpresa; é a ordem do livro. Ruim: quem prefere “Por motivo” troca toda vez. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Abre sempre em “Por motivo”",
+          "src": "img/17-rodada11-revisar-b-motivo.png"
+        }
+      ],
+      "nome": "B — Sempre “Por motivo”",
+      "tela": "telas/17-rodada11-revisar-b-motivo.html",
+      "texto": "Toda vez que o painel abre, vem em “Por motivo” (um bloco por motivo, com os números das páginas), como no programa de hoje. Bom: sempre igual; com muitas páginas, mostra logo quantas há de cada motivo. Ruim: quem prefere ir página por página troca toda vez. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Reabriu em “Por motivo”, a última que ele usou",
+          "src": "img/17-rodada11-revisar-c-lembra.png"
+        }
+      ],
+      "nome": "C — Lembra a última (na primeira vez, “Por página”)",
+      "tela": "telas/17-rodada11-revisar-c-lembra.html",
+      "texto": "Recomendada. Na primeira vez abre em “Por página”; depois, abre na última aba que o Kaique usou. Bom: o Kaique escolhe uma vez o jeito de que gosta e não precisa trocar de novo. Ruim: se outra pessoa usar o programa no mesmo computador, encontra a aba que ficou. Sugestão minha (você decide): lembrar mesmo depois de fechar o programa, como as outras preferências. Custo: barato (guardar uma escolha)."
+    }
+  ],
+  "ordem": 602,
+  "parte": "Para revisar",
+  "pergunta": "No “Para revisar”, com qual aba o painel abre? E o programa lembra a última que o Kaique usou?",
+  "quando": "07/10 (rodada 11)",
+  "status": "decidida"
+}

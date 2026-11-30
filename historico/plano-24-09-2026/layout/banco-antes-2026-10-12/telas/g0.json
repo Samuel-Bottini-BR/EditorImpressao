@@ -1,0 +1,10 @@
+{
+  "grupo": "Mapa das partes",
+  "imagens": [
+    {
+      "legenda": "Mapa das partes",
+      "src": "img/0-mapa-das-partes.png"
+    }
+  ],
+  "ordem": 0
+}

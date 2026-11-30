@@ -1,0 +1,71 @@
+{
+  "decisao": "\"Para revisar\": ter as duas listas (por página e juntas pelo motivo), com um botão no painel para trocar entre elas.",
+  "exemplos": [
+    {
+      "legenda": "Hoje (08/08): juntas por motivo",
+      "src": "img/15-rodada9-hoje-para-revisar.png"
+    },
+    {
+      "legenda": "Antes (página 7 do protótipo): lista por página, nos ícones",
+      "src": "img/7-paineis-da-direita-opcao-2.png"
+    }
+  ],
+  "explicacao": "São os alertas de hoje, com o nome e a frase do programa (Lombada incerta, Tem cor, Parece em branco, Muito torta, Ficou escura, Tinta forte fora do texto, Corte encostou no texto…). Hoje o painel junta por motivo: um botão por motivo com o total, “clicar leva à primeira” (print ao lado). Nas três telas: clicar leva à página; “está certo” (ou Espaço) tira a página da lista e vai para a próxima; Tab vai para a próxima dúvida; o número no ícone diminui. No pé, “ver as 8 em tela cheia” (o botão de tela cheia já aprovado no Conferir).",
+  "imgsDecisao": [
+    {
+      "legenda": "Por página",
+      "src": "img/15-rodada9-revisar-a-por-pagina.png"
+    },
+    {
+      "legenda": "Pelo motivo",
+      "src": "img/15-rodada9-revisar-b-por-motivo.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Lista por página",
+          "src": "img/15-rodada9-revisar-a-por-pagina.png"
+        }
+      ],
+      "nome": "Lista por página",
+      "tela": "telas/15-rodada9-revisar-a-por-pagina.html",
+      "texto": "Uma linha por página, na ordem do livro: miniatura, número, motivo em laranja e a frase. A página da vez fica marcada. Bom: vê a página e o motivo juntos. Ruim: com muitas páginas (um livro com 40 em branco, por exemplo), a lista fica comprida e os outros motivos ficam lá embaixo. Custo: médio (lista com miniaturas é nova)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Um bloco por motivo",
+          "src": "img/15-rodada9-revisar-b-por-motivo.png"
+        }
+      ],
+      "nome": "Juntas pelo motivo",
+      "tela": "telas/15-rodada9-revisar-b-por-motivo.html",
+      "texto": "Um bloco por motivo, com o total e a frase; embaixo, os números das páginas. Clique no motivo: vai à primeira; num número: vai àquela. A seta fecha o bloco. É o desenho de 08/08 e o painel de hoje, com os números à vista. Bom: curto mesmo com muitas páginas. Ruim: não mostra a miniatura de cada página. Custo: barato (já existe)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Todos os motivos",
+          "src": "img/15-rodada9-revisar-c-com-motivos-em-cima.png"
+        },
+        {
+          "legenda": "Só “Lombada incerta”",
+          "src": "img/15-rodada9-revisar-c-com-motivos-em-cima-motivo.png"
+        }
+      ],
+      "nome": "Lista por página, com os motivos em cima",
+      "tela": "telas/15-rodada9-revisar-c-com-motivos-em-cima.html",
+      "texto": "Recomendada: em cima, um botão por motivo com o total (“Lombada incerta 2”, “Tem cor 1”…); embaixo, a lista por página como no A. Clicar num motivo mostra só aquelas páginas; “Todos” volta. Bom: cada página com o motivo (o que você pediu) e, com muitas páginas, dá para olhar um motivo por vez (o “juntar por motivo” de 08/08). Custo: médio."
+    }
+  ],
+  "ordem": 406,
+  "parte": "Para revisar",
+  "pergunta": "Como fica o painel “Para revisar” (as páginas a olhar, com o motivo)?",
+  "quando": "06/10 (rodada 9)",
+  "status": "decidida"
+}

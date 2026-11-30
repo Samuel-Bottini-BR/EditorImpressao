@@ -1,0 +1,7 @@
+{
+  "decisao": "Um clique no livro abre o livro na tela inteira, sem os outros cartões; os livros voltam ao fechar.",
+  "ordem": 10,
+  "parte": "Tela inicial",
+  "quando": "05/10 (rodada 6)",
+  "status": "decidida"
+}

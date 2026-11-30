@@ -1,0 +1,13 @@
+{
+  "decisao": "O livro aberto fica como a proposta 1, com um botão opcional para ver as páginas lado a lado, como um livro aberto (não é o padrão).",
+  "imgsDecisao": [
+    {
+      "legenda": "O livro aberto (proposta 1)",
+      "src": "img/12-rodada6-proposta-1-livro-aberto.png"
+    }
+  ],
+  "ordem": 14,
+  "parte": "Tela inicial",
+  "quando": "06/10",
+  "status": "decidida"
+}

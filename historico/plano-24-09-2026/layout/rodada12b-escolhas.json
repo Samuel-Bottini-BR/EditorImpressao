@@ -1,0 +1,777 @@
+[
+  {
+    "id": "r12-cortar-fila",
+    "ordem": 701,
+    "parte": "Cortar as bordas",
+    "pergunta": "Os botões do Cortar já têm lugar decidido: o painel Propriedades. O que fazer enquanto esse painel não fica pronto no programa?",
+    "explicacao": "Você tem razão: a pergunta anterior mostrava o programa no meio da obra, e não a tela que você escolheu. O lugar dos botões do Cortar está decidido desde a rodada 9 (você escolheu “Muda conforme a ferramenta, como no Photoshop”): com a ferramenta Cortar, os botões dela ficam no painel Propriedades, à direita, que abre pelo ícone e empurra a página (primeira imagem). Com o painel fechado, a linha dos menus avisa onde eles estão (segunda imagem). Isso não muda. A pergunta só existe porque o programa ainda não chegou lá: hoje só a trilha da esquerda e a linha dos menus estão no jeito novo; a direita e a parte de baixo ainda são as antigas, e os botões do Cortar continuam numa fila embaixo da página. No notebook do Kaique (1280 × 657) essa fila não cabe inteira: “voltar ao automático” e “Proporção travada” aparecem cortados (terceira imagem, foto do programa de hoje). Falta você dizer o que fazer até o painel ficar pronto. Três opções da versão anterior saíram: “apertar os espaços” e “letra menor só nessa fila” eram remendos que nem cabiam na janela mínima, e “a fila passa por baixo do painel da direita” mudava o desenho já decidido (o painel vai de cima a baixo e empurra a página). Se preferir uma delas, escreva no comentário. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-cortar-decidido.png",
+        "legenda": "A tela que você escolheu: os botões do Cortar no painel Propriedades (rodada 9)"
+      },
+      {
+        "src": "img/19-rodada12b-cortar-decidido-fechado.png",
+        "legenda": "A mesma tela com os painéis fechados, como vem de fábrica: o ícone Propriedades abre os botões do Cortar"
+      },
+      {
+        "src": "img/18-rodada12-real-cortar-1280x657-fila.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade): dois nomes cortados"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Fazer logo o painel Propriedades do Cortar",
+        "texto": "Recomendada: resolve de vez e nenhum trabalho vai fora, porque esse painel já ia ser feito. Pela ordem da obra, a próxima parte é a coluna de ícones da direita, e logo depois vêm os painéis Propriedades e Filtro; aqui o Propriedades do Cortar só passa na frente do Filtro. Bom: a fila cortada some e o Kaique já vê a tela que você escolheu. Ruim: o painel Filtro novo fica para um pouco depois. Custo: nenhum a mais (é trabalho já previsto, de custo médio); só muda a ordem. A recomendação é minha; quem acerta a ordem da obra é a gerente.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-cortar-decidido.png",
+            "legenda": "O jeito decidido: os botões do Cortar no painel Propriedades"
+          }
+        ],
+        "tela": "telas/19-rodada12b-cortar-a-painel-propriedades.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Segunda linha provisória, embaixo da página",
+        "texto": "Enquanto o painel não fica pronto, os botões continuam embaixo da página, onde estão hoje, mas em duas linhas (como o Endireitar já tem). Bom: cabem com folga, até com um painel aberto (segunda imagem) e na janela mínima. Ruim: a página fica um pouco menor (a segunda linha gasta de 30 a 45 px de altura); é trabalho que vai fora quando o painel ficar pronto. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-cortar-b-duas-linhas.png",
+            "legenda": "Provisório: os botões em duas linhas, embaixo da faixa de conferir"
+          },
+          {
+            "src": "img/19-rodada12b-cortar-b-duas-linhas-painel.png",
+            "legenda": "Com um painel aberto, sobra menos largura: as duas linhas são precisas"
+          }
+        ],
+        "tela": "telas/19-rodada12b-cortar-b-duas-linhas.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Deixar como está até o painel ficar pronto",
+        "texto": "Nada muda agora: os dois nomes continuam cortados (dá para clicar, mas não se lê o nome inteiro) até os botões irem para o painel Propriedades. Bom: nenhum trabalho que depois vai fora. Ruim: até lá, no notebook do Kaique, os nomes aparecem cortados. Custo: nenhum.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-real-cortar-1280x657.png",
+            "legenda": "Como está hoje no programa, no meio da obra (foto de verdade), em 1280 × 657"
+          }
+        ]
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-frase-cortada",
+    "ordem": 702,
+    "parte": "Linha dos menus",
+    "pergunta": "Quando a frase da ferramenta não cabe na linha dos menus, o que o programa faz?",
+    "explicacao": "Na tela que você escolheu (rodada 8), a barra de opções da ferramenta fica na linha dos menus: o nome da ferramenta, os ajustes e uma frase do que fazer. Na medida do notebook do Kaique (1280 × 657) todas as frases cabem (primeira imagem, com a Varinha mágica, uma das mais compridas). A frase só deixa de caber em dois casos: se o Kaique encolher a janela até o menor tamanho que o programa aceita, 1000 × 600 (segunda imagem: a frase é cortada no meio da palavra, sem nenhum sinal, que é como o programa faz hoje), ou se os botões de girar ficarem na linha dos menus (veja a pergunta do girar). A terceira imagem é a foto do programa de hoje, no meio da obra, com uma frase cortada (“A mesma págin”); essa ferramenta provisória, “Os quatro filtros”, sai quando o painel Filtro ficar pronto. Nas três opções, os ajustes (a régua, o número, “somar / tirar”) nunca são cortados: quem encolhe é a frase (detalhe meu; se não for isso, diga). As imagens das opções mostram a janela mínima desenhada dentro da medida do notebook. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-frase-inteira-1280.png",
+        "legenda": "A tela que você escolheu, em 1280 × 657: a frase da Varinha mágica cabe inteira"
+      },
+      {
+        "src": "img/19-rodada12b-frase-hoje-cortada.png",
+        "legenda": "Na janela mínima (1000 × 600), como é hoje: a frase cortada no meio, sem aviso"
+      },
+      {
+        "src": "img/18-rodada12-real-frase-cortada.png",
+        "legenda": "Hoje no programa, no meio da obra (foto de verdade): “A mesma págin”"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Cortar com “…”",
+        "texto": "Recomendada: nada se perde e o Kaique vê que há mais texto. A frase é a mesma de hoje; quando não cabe, termina em “…”, e aparece inteira ao parar o mouse em cima (segunda imagem). Ruim: na janela mínima sobra pouca frase. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-frase-a-reticencias.png",
+            "legenda": "A frase termina em “…”"
+          },
+          {
+            "src": "img/19-rodada12b-frase-a-reticencias-mouse.png",
+            "legenda": "Parando o mouse em cima, ela aparece inteira"
+          }
+        ],
+        "tela": "telas/19-rodada12b-frase-a-reticencias.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Encurtar as frases",
+        "texto": "Frases curtas na linha dos menus (por exemplo “a roda também muda”, “Arraste o retângulo.”). As frases da imagem são só exemplo; o texto final você confere depois. A explicação inteira aparece parando o mouse na ferramenta, na trilha (a dica que você aprovou na rodada 8). Na janela mínima, se nem a curta couber, termina em “…”. Bom: em 1280 cabe sempre, com folga. Ruim: a frase curta diz menos. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-frase-b-curtas.png",
+            "legenda": "Frase curta: cabe na janela mínima"
+          }
+        ],
+        "tela": "telas/19-rodada12b-frase-b-curtas.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Mostrar só o nome da ferramenta",
+        "texto": "A linha dos menus mostra só o nome e os ajustes; a frase do que fazer aparece parando o mouse na ferramenta, na trilha (segunda imagem). Bom: nunca corta; a linha fica limpa. Ruim: o Kaique precisa parar o mouse na ferramenta para saber o que fazer. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-frase-c-so-o-nome.png",
+            "legenda": "Só o nome e os ajustes"
+          },
+          {
+            "src": "img/19-rodada12b-frase-c-so-o-nome-dica.png",
+            "legenda": "A frase aparece na dica da trilha, parando o mouse"
+          }
+        ],
+        "tela": "telas/19-rodada12b-frase-c-so-o-nome.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-girar-lugar",
+    "ordem": 703,
+    "parte": "Girar a folha",
+    "pergunta": "Onde ficam os botões de girar a folha e o “aplicar em” do girar?",
+    "explicacao": "São três botões (¼ à esquerda, ¼ à direita, meia volta) e a lista “aplicar em” (só esta, todas, daqui em diante, só as pares, só as ímpares). Na tela que você escolheu eles ainda não têm lugar (primeira imagem: a tela decidida com o painel Propriedades aberto; segunda: com tudo fechado, como vem de fábrica). Você disse em 05/10: “Os botões tem que existir, mas o que vai decidir como vai ser para clicar e como vai ficar é o agente de layout comigo, mas por enquanto pode ser assim.” No programa de hoje, no meio da obra, eles estão na ponta da linha dos menus (terceira imagem, foto de verdade). Em qualquer opção, girar continua também no menu Página e nas teclas Ctrl+← e Ctrl+→. As quatro opções estão desenhadas na tela decidida. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-tela-decidida.png",
+        "legenda": "A tela que você escolheu, com o painel Propriedades aberto: os botões de girar ainda não têm lugar"
+      },
+      {
+        "src": "img/19-rodada12b-tela-decidida-fechada.png",
+        "legenda": "A mesma tela com tudo fechado, como vem de fábrica"
+      },
+      {
+        "src": "img/18-rodada12-real-girar-1280.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade): na ponta da linha dos menus"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Na ponta da linha dos menus, como hoje no programa",
+        "texto": "Bom: já funciona e está sempre à vista, em qualquer ferramenta. Ruim: divide a linha com a frase e os ajustes da ferramenta: com o Retângulo cabe, mas com uma ferramenta de frase comprida (segunda imagem, Varinha mágica) a frase já é cortada em 1280; e só cabem os desenhos, sem o nome. Custo: nenhum.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-girar-a-linha-dos-menus.png",
+            "legenda": "Com o Retângulo: cabe"
+          },
+          {
+            "src": "img/19-rodada12b-girar-a-linha-dos-menus-varinha.png",
+            "legenda": "Com a Varinha mágica: a frase da ferramenta é cortada"
+          }
+        ],
+        "tela": "telas/19-rodada12b-girar-a-linha-dos-menus.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — No painel Propriedades",
+        "texto": "Um bloco “Girar a folha” no alto do painel Propriedades, com o nome escrito em cada botão. Como girar vale em qualquer ferramenta, o bloco aparece nas Propriedades de todas (segunda imagem, com o Cortar). Bom: a linha dos menus fica só com a ferramenta, e os botões têm nome. Ruim: de fábrica os painéis vêm fechados (você escolheu “tudo fechado”), então para girar é preciso abrir o painel primeiro; o painel fica mais comprido. Custo: médio (entra junto com o painel Propriedades).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-girar-b-propriedades.png",
+            "legenda": "No alto das Propriedades, com o Retângulo"
+          },
+          {
+            "src": "img/19-rodada12b-girar-b-propriedades-cortar.png",
+            "legenda": "O mesmo bloco com o Cortar"
+          }
+        ],
+        "tela": "telas/19-rodada12b-girar-b-propriedades.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Na barra de baixo",
+        "texto": "Recomendada (palpite meu): fica sempre à vista, com qualquer ferramenta e com os painéis fechados, ao lado do desfazer e do refazer que você pôs ali na rodada 9, e não disputa lugar com a frase da ferramenta. Ruim: só os desenhos, sem o nome (o nome aparece parando o mouse); a barra de baixo fica mais cheia: com um painel aberto, o nome do livro encolhe (segunda imagem). Se o “Confirmar e processar” também for para a barra de baixo (pergunta seguinte), com um painel aberto o nome do livro e a contagem das conferidas somem (terceira imagem). Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-girar-c-barra-de-baixo.png",
+            "legenda": "Na barra de baixo, depois do desfazer e do refazer"
+          },
+          {
+            "src": "img/19-rodada12b-girar-c-barra-de-baixo-painel.png",
+            "legenda": "Com um painel aberto: o nome do livro encolhe"
+          },
+          {
+            "src": "img/19-rodada12b-barra-de-baixo-os-dois-painel.png",
+            "legenda": "Com o “Confirmar e processar” também na barra de baixo e um painel aberto"
+          }
+        ],
+        "tela": "telas/19-rodada12b-girar-c-barra-de-baixo.html"
+      },
+      {
+        "id": "d",
+        "nome": "D — Em cima da página, no canto",
+        "texto": "Pequenos, no canto de cima da área da página, como o botão “Ver lado a lado” do livro aberto. Bom: perto da página que gira e sempre à vista. Ruim: com zoom grande ficam por cima da página, e em 18/07 ficou pedido que caixa e botões não fiquem por cima da página. Custo: barato a médio.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-girar-d-canto-da-pagina.png",
+            "legenda": "No canto de cima da área da página"
+          }
+        ],
+        "tela": "telas/19-rodada12b-girar-d-canto-da-pagina.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-confirmar-processar",
+    "ordem": 704,
+    "parte": "Confirmar e processar",
+    "pergunta": "Na área de trabalho, onde fica o botão “Confirmar e processar”?",
+    "explicacao": "Uma parte já está decidida: no livro aberto (a tela que você aprovou na rodada 6) o “Confirmar e processar…” fica no alto, junto de “Continuar” e “Rodar o automático…” (segunda imagem). Isso não muda. Falta a área de trabalho: na tela que você escolheu, o botão ainda não tem lugar (primeira imagem). No programa de hoje, no meio da obra, ele está embaixo, à direita das miniaturas (terceira imagem, foto de verdade). Mas você decidiu que as miniaturas abrem e fecham pela seta e podem ser arrastadas para a esquerda ou para a direita: o botão precisa de um lugar que não dependa delas. O desenho de 08/08 punha “Confirmar e processar” no canto direito da barra de baixo. Em todas as opções ele continua azul e continua no menu Arquivo (Ctrl+Enter). Se você achar que o do livro aberto e o do menu bastam, escreva no comentário. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-tela-decidida-fechada.png",
+        "legenda": "A área de trabalho que você escolheu: o botão ainda não tem lugar nela"
+      },
+      {
+        "src": "img/14-rodada8-montagem-livro-aberto.png",
+        "legenda": "O livro aberto, já decidido: “Confirmar e processar…” no alto"
+      },
+      {
+        "src": "img/18-rodada12-real-cortar-1280x657.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade): à direita das miniaturas"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Ao lado das miniaturas, como hoje no programa",
+        "texto": "Bom: grande e fácil de achar. Ruim: fica preso às miniaturas: com elas fechadas (segunda imagem) ou de lado, o botão fica sem lugar e teria de pular para outro canto, e o Kaique teria de procurar; a tira perde três miniaturas. Custo: nenhum agora; médio quando as miniaturas ganharem a seta e a alça.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-confirmar-a-ao-lado-das-miniaturas.png",
+            "legenda": "À direita das miniaturas"
+          },
+          {
+            "src": "img/19-rodada12b-confirmar-a-miniaturas-fechadas.png",
+            "legenda": "Com as miniaturas fechadas, o botão fica sem lugar (nesta imagem ele some)"
+          }
+        ],
+        "tela": "telas/19-rodada12b-confirmar-a-ao-lado-das-miniaturas.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Na barra de baixo, no canto direito",
+        "texto": "Recomendada: é o lugar do desenho de 08/08 e não muda nunca, estejam as miniaturas onde estiverem (segunda imagem: miniaturas à esquerda). Ruim: fica menor que hoje. Se o girar também for para a barra de baixo (pergunta do girar), com um painel aberto o nome do livro e a contagem das conferidas somem (terceira imagem). Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-confirmar-b-barra-de-baixo.png",
+            "legenda": "No canto direito da barra de baixo"
+          },
+          {
+            "src": "img/19-rodada12b-confirmar-b-miniaturas-de-lado.png",
+            "legenda": "Com as miniaturas à esquerda: o botão continua no mesmo lugar"
+          },
+          {
+            "src": "img/19-rodada12b-barra-de-baixo-os-dois-painel.png",
+            "legenda": "Com o girar também na barra de baixo e um painel aberto"
+          }
+        ],
+        "tela": "telas/19-rodada12b-confirmar-b-barra-de-baixo.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — No alto, na ponta da linha dos menus",
+        "texto": "Bom: sempre à vista e no alto, como no livro aberto. Ruim: tira lugar da linha dos menus, onde ficam a frase e os ajustes da ferramenta: em 1280 ainda cabe (segunda imagem, com a Varinha mágica), mas numa janela menor a frase é cortada mais cedo. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-confirmar-c-no-alto.png",
+            "legenda": "Na ponta da linha dos menus"
+          },
+          {
+            "src": "img/19-rodada12b-confirmar-c-no-alto-varinha.png",
+            "legenda": "Com a Varinha mágica: em 1280 ainda cabe"
+          }
+        ],
+        "tela": "telas/19-rodada12b-confirmar-c-no-alto.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-marcar-como",
+    "ordem": 705,
+    "parte": "Propriedades / Marcar como",
+    "pergunta": "O “Marcar como” ganha “iluminura ou pintura” e “moldura”?",
+    "explicacao": "O “Marcar como” mora no painel Propriedades que você escolheu na rodada 9 (primeira imagem): depois de marcar uma área (com o retângulo, o laço, o pincel...), você diz o que ela é. Hoje são três jeitos: gravura ou foto, letra e traço, papel. Uma iluminura hoje é marcada como “gravura ou foto”: fica em tons, mas o papel em volta dela é clareado (o “papel de dentro das gravuras: branco”, de fábrica). Desde 28/09 está anotado que faltam dois jeitos: “iluminura ou pintura” (a área fica exatamente como no original, com todas as cores) e “moldura” (o programa passa a tratar a área como moldura; liga com manter ou tirar a moldura dourada e com as letras dentro da moldura do “Só as letras”). Na rodada 9 a pergunta ficou aberta. Isto mexe também no processamento, não só na tela: se você disser sim, entra no plano geral como item novo. Nas imagens, as cores dos dois jeitos novos (lilás e dourado) são só um exemplo meu. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-tela-decidida.png",
+        "legenda": "A tela que você escolheu: o “Marcar como” no painel Propriedades, com os três jeitos de hoje"
+      },
+      {
+        "src": "img/18-rodada12-real-marcar-como.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade): os três jeitos"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Sim, os dois: “iluminura ou pintura” e “moldura”",
+        "texto": "Recomendada pelo lado da tela (palpite meu; o custo no processamento quem sabe é a gerente): o programa já fala em “molduras e iluminuras” nas opções do “Só as letras”, e assim o Kaique pode dizer à mão o que é cada área quando o programa não achar sozinho. Cinco jeitos: gravura ou foto · iluminura ou pintura · moldura · letra e traço · papel. Ruim: lista maior (o painel fica mais comprido e o resto desce); o Kaique precisa saber a diferença entre gravura e iluminura. Custo: médio (tela) + processamento novo.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-marcar-a-cinco.png",
+            "legenda": "Cinco jeitos; “iluminura ou pintura” escolhido"
+          }
+        ],
+        "tela": "telas/19-rodada12b-marcar-a-cinco.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Só “moldura” a mais",
+        "texto": "Quatro jeitos: gravura ou foto · moldura · letra e traço · papel. A iluminura continua como “gravura ou foto”. Bom: lista menor. Ruim: a iluminura continua com o papel em volta clareado. Custo: médio (tela) + processamento novo.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-marcar-b-quatro.png",
+            "legenda": "Quatro jeitos; “moldura” escolhido"
+          }
+        ],
+        "tela": "telas/19-rodada12b-marcar-b-quatro.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Não, fica como está",
+        "texto": "Continua com três jeitos. Bom: nada muda. Ruim: não dá para dizer ao programa que uma área é moldura, nem que uma iluminura deve ficar igual ao original. Custo: nenhum.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-marcar-c-como-esta.png",
+            "legenda": "Os três jeitos de hoje, no painel decidido"
+          }
+        ],
+        "tela": "telas/19-rodada12b-marcar-c-como-esta.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-propriedades-ferramentas",
+    "ordem": 706,
+    "parte": "Propriedades / Marcar como",
+    "pergunta": "No painel Propriedades do Dividir, do Cortar e do Endireitar entra só o que é da página, ou também o que vale para o livro todo?",
+    "explicacao": "Já está decidido (rodada 9) que o painel Propriedades muda conforme a ferramenta: com Cortar, Endireitar ou Dividir, ele mostra os botões que hoje ficam embaixo da página. As três primeiras imagens mostram isso na tela que você escolheu, com os botões do programa de hoje (no Endireitar entraram os que foram feitos depois da rodada 9: a inclinação com setas de 0,1°, o “aplicar em” e a “conta” com os dois ângulos). A etiqueta lilás “novo” marca o que já foi decidido e ainda não existe no programa: em 09/10 você decidiu que a escolha do retângulo do corte (“Fica no mesmo lugar” ou “Acompanha o texto”) fica também na ferramenta Endireitar, por página. Falta dizer onde ficam as escolhas que valem para o livro todo: o jeito de dividir, “Cortar a beirada da folha vizinha”, a folga do corte (já decidida, ainda não existe) e a conta do endireitar. Hoje elas só aparecem na tela “O que fazer”, antes de abrir o livro; e em 25/09 você decidiu que o painel Automático substitui essa tela (veja a pergunta das telas). Por isso a opção “continua só na tela O que fazer”, da versão anterior, saiu. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-cortar-decidido.png",
+        "legenda": "A tela que você escolheu: Propriedades do Cortar"
+      },
+      {
+        "src": "img/19-rodada12b-propriedades-endireitar.png",
+        "legenda": "Propriedades do Endireitar, com os botões de hoje"
+      },
+      {
+        "src": "img/19-rodada12b-propriedades-dividir.png",
+        "legenda": "Propriedades do Dividir"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Propriedades só com o que é da página; o livro todo fica no Automático",
+        "texto": "Recomendada: é o mesmo jeito que você escolheu em 09/10 para o retângulo do corte (a página na ferramenta, o livro no lugar das escolhas do livro), e cada painel fica com um papel claro. As escolhas do livro aparecem no painel Automático, em cada etapa (segunda imagem), e o “ajustar ›” abre a janela grande que você já aprovou, com os ajustes daquela etapa e a página ao lado (terceira e quarta imagens). Ruim: duas paradas para mexer na mesma etapa (a página num painel, o livro no outro). Custo: médio (depende do painel Automático).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-propriedades-endireitar.png",
+            "legenda": "Propriedades: só o que é desta página"
+          },
+          {
+            "src": "img/19-rodada12b-propriedades-a-automatico-painel.png",
+            "legenda": "O livro todo no painel Automático: cada etapa mostra a escolha e tem “ajustar ›”"
+          },
+          {
+            "src": "img/19-rodada12b-propriedades-a-automatico-janela.png",
+            "legenda": "“ajustar ›” abre a janela grande: Endireitar"
+          },
+          {
+            "src": "img/19-rodada12b-propriedades-a-automatico-janela-cortar.png",
+            "legenda": "A janela grande: Cortar as bordas"
+          }
+        ],
+        "tela": "telas/19-rodada12b-propriedades-a-pagina-e-automatico.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Propriedades com duas partes: “Só nesta página” e “Para o livro todo”",
+        "texto": "No mesmo painel, embaixo dos botões da página, uma parte “Para o livro todo”. Como o Automático recebe tudo da tela “O que fazer”, essas escolhas ficam nos dois lugares, sempre iguais. Bom: tudo daquela ferramenta num lugar só, sem abrir outro painel. Ruim: o painel fica mais comprido; a mesma escolha aparece em dois lugares; é mais fácil mudar o livro inteiro querendo mudar só a página. Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-propriedades-b-endireitar.png",
+            "legenda": "Endireitar: a página em cima, o livro todo embaixo"
+          },
+          {
+            "src": "img/19-rodada12b-propriedades-b-cortar.png",
+            "legenda": "Cortar"
+          },
+          {
+            "src": "img/19-rodada12b-propriedades-b-dividir.png",
+            "legenda": "Dividir"
+          }
+        ],
+        "tela": "telas/19-rodada12b-propriedades-b-duas-partes.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-tema-lugar",
+    "ordem": 707,
+    "parte": "Aparência",
+    "pergunta": "Onde fica a troca de tema (escuro, cinza, claro)?",
+    "explicacao": "Os três temas já estão no programa, com o cinza de fábrica (decidido na rodada 7). Falta só o lugar da troca; na rodada 7 ficou anotado “nas Configurações ou no menu Ver, a decidir”. Hoje a troca fica no menu Ver > Tema e vale na hora (terceira imagem, foto de verdade). Uma coisa que já está decidida pesa aqui: a tela dos livros não tem barra de menus, só os botões “Configurações” e “Ajuda” no alto (segunda imagem). Então, se o tema ficar só no menu Ver, não dá para trocar de tema na tela dos livros; só dentro da área de trabalho. A tela de Configurações hoje só tem os atalhos de teclado (abre pelo menu Arquivo). As imagens das opções estão na tela decidida; os outros itens do menu Ver são os de hoje (a lista dos painéis nesse menu fica para a rodada dos menus). O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-tela-decidida.png",
+        "legenda": "A tela que você escolheu, no tema cinza (o de fábrica)"
+      },
+      {
+        "src": "img/12-rodada6-proposta-1-livros.png",
+        "legenda": "A tela dos livros, já decidida: sem menus, só “Configurações” e “Ajuda” no alto"
+      },
+      {
+        "src": "img/18-rodada12-real-menu-ver-tema.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade): menu Ver > Tema"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — No menu Ver, como hoje",
+        "texto": "Bom: já funciona, dois cliques e vale na hora. Ruim: na tela dos livros não há menus, então lá não dá para trocar; quem procura nas Configurações não acha. Custo: nenhum.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-tema-a-menu-ver.png",
+            "legenda": "Menu Ver > Tema, na tela decidida"
+          }
+        ],
+        "tela": "telas/19-rodada12b-tema-a-menu-ver.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Nas Configurações",
+        "texto": "Uma parte nova “Aparência” no alto da tela de Configurações, com as três bolinhas; o menu Ver perde o “Tema”. Bom: é onde a maioria dos programas guarda isso, e dá para trocar também na tela dos livros, pelo botão “Configurações”. Ruim: mais cliques para trocar. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-tema-b-configuracoes.png",
+            "legenda": "Configurações com a parte “Aparência”"
+          }
+        ],
+        "tela": "telas/19-rodada12b-tema-b-configuracoes.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Nos dois lugares",
+        "texto": "Recomendada: dá para trocar de qualquer tela (na tela dos livros, pelo botão “Configurações”; na área de trabalho, também pelo menu Ver, com dois cliques). Fica no menu Ver e nas Configurações, sempre iguais. Ruim: dois lugares para a mesma coisa. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-tema-a-menu-ver.png",
+            "legenda": "No menu Ver"
+          },
+          {
+            "src": "img/19-rodada12b-tema-b-configuracoes.png",
+            "legenda": "E nas Configurações"
+          }
+        ],
+        "tela": "telas/19-rodada12b-tema-c-os-dois.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-telas-fora",
+    "ordem": 708,
+    "parte": "Telas fora da área de trabalho",
+    "pergunta": "A tela “Ficou pronto!” continua ocupando a janela toda, ou vira uma janela por cima da área de trabalho?",
+    "explicacao": "A pergunta anterior juntava três telas (“O que fazer”, “Ficou pronto!” e Configurações). Conferindo com o que você já decidiu, duas delas não precisam de pergunta agora. 1) “O que fazer”: em 25/09 você decidiu que o painel Automático, que abre e fecha, substitui essa tela (o Kaique tinha pedido em 22/09: “Essa pagina não era mais para aparecer – nós tínhamos que abrir direto na área de trabalho”), e depois aprovou o painel com o botão que abre a janela grande. As duas primeiras imagens mostram isso na tela que você escolheu: o painel Automático (receita, etapas, “Rodar”) e a janela grande, com os ajustes de cada etapa e a página ao lado. A terceira é a tela “O que fazer” de hoje, que sai quando o Automático ficar pronto. Por isso saíram as opções “as três ficam como estão” e “O que fazer só na primeira vez”. Se você mudou de ideia e quer manter a tela “O que fazer”, escreva no comentário. 2) Configurações: vai ganhar partes de qualquer jeito, porque em 09/10 você decidiu que a escolha do retângulo do corte também fica lá (para todos os livros), e a pergunta do tema pode pôr lá a “Aparência”; o desenho dela vem numa rodada própria. Sobra a “Ficou pronto!”, que aparece depois de processar. Nas imagens das opções os textos são os do programa de hoje e os números são de exemplo. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-automatico-painel.png",
+        "legenda": "A tela que você escolheu: o painel Automático no lugar da tela “O que fazer”"
+      },
+      {
+        "src": "img/19-rodada12b-automatico-janela.png",
+        "legenda": "A janela grande do Automático (aprovada em 05/10), no tema cinza: as etapas, os ajustes e a página ao lado"
+      },
+      {
+        "src": "img/18-rodada12-real-o-que-fazer.png",
+        "legenda": "Hoje no programa (foto de verdade): a tela “O que fazer”, que o Automático substitui"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Na janela toda, como hoje",
+        "texto": "Recomendada (palpite meu): é a tela mais calma para o fim do trabalho, já existe e não custa nada; para mexer de novo no livro, o Kaique volta pela tela dos livros, onde o cartão mostra “pronto, PDF gerado”. Ruim: não há um botão para voltar direto ao livro. Custo: nenhum (as cores do tema ela já tem).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-pronto-a-tela-inteira.png",
+            "legenda": "“Ficou pronto!” na janela toda, no tema cinza"
+          }
+        ],
+        "tela": "telas/19-rodada12b-pronto-a-tela-inteira.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — Numa janela por cima da área de trabalho",
+        "texto": "A área de trabalho continua atrás, escurecida, e a janela ganha um botão a mais, “voltar ao livro”. Bom: se o Kaique vir que faltou acertar alguma página, volta com um clique. Ruim: mais um botão para ele entender; a janela tem menos lugar que a tela toda. Custo: médio.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-pronto-b-janela.png",
+            "legenda": "“Ficou pronto!” numa janela, com “voltar ao livro”"
+          }
+        ],
+        "tela": "telas/19-rodada12b-pronto-b-janela.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-aplicar-em",
+    "ordem": 709,
+    "parte": "Endireitar",
+    "pergunta": "Há duas listas “aplicar em”: a do girar conta folhas, a do Endireitar conta páginas. Como o Kaique sabe qual é qual?",
+    "explicacao": "Com a ferramenta Endireitar aparecem duas listas com o mesmo nome. Na tela que você escolheu, a do Endireitar fica no painel Propriedades (rodada 9), embaixo da inclinação (primeira imagem). A do girar fica junto dos botões de girar; nas imagens das opções eles aparecem onde estão hoje no programa, na ponta da linha dos menus (o lugar deles é a pergunta do girar; a dúvida daqui vale em qualquer lugar). A do girar conta FOLHAS (a folha escaneada inteira, antes de dividir); a do Endireitar conta PÁGINAS (cada metade, depois de dividir). Num livro de folhas duplas, “todas” na do girar são, por exemplo, 50 folhas, e na do Endireitar 100 páginas. O painel Filtro, que você já aprovou, também tem um “Aplicar em” (só nesta · todas · só nas próximas), que conta páginas. Dá para escolher a A e a B juntas: é só dizer no comentário. O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-propriedades-endireitar.png",
+        "legenda": "A tela que você escolheu: o Endireitar com o painel Propriedades; o “aplicar em” dele fica embaixo da inclinação"
+      },
+      {
+        "src": "img/18-rodada12-real-endireitar-1280x657.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade): uma lista no alto, outra embaixo, com o mesmo nome"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — O nome de cada lista diz o que ela faz",
+        "texto": "A do girar vira “girar a folha em:” e a do Endireitar “endireitar em:”. Bom: lê-se a diferença no próprio nome. Ruim: nomes mais compridos; “endireitar em:” não diz que conta páginas. Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-aplicar-a-rotulos.png",
+            "legenda": "“girar a folha em:” no alto e “endireitar em:” no painel"
+          }
+        ],
+        "tela": "telas/19-rodada12b-aplicar-a-rotulos.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — As palavras dentro da lista dizem folha ou página",
+        "texto": "Recomendada: o que está escolhido fica sempre à vista (“só esta folha” numa, “só esta página” na outra), e o nome continua igual ao “Aplicar em” do painel Filtro, que você já aprovou. As duas continuam “aplicar em:”; dentro, “só esta folha”, “todas as folhas”... na do girar, e “só esta página”, “todas as páginas”... na do Endireitar. Ruim: os itens ficam mais compridos. Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-aplicar-b-itens.png",
+            "legenda": "“só esta folha” no alto e “só esta página” no painel"
+          }
+        ],
+        "tela": "telas/19-rodada12b-aplicar-b-itens.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — Deixar como está",
+        "texto": "As duas continuam “aplicar em: só esta”. Bom: nada muda. Ruim: o Kaique pode achar que as duas são a mesma coisa. Custo: nenhum.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-aplicar-c-como-esta.png",
+            "legenda": "As duas iguais: “aplicar em: só esta”"
+          }
+        ],
+        "tela": "telas/19-rodada12b-aplicar-c-como-esta.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r12-nomes-endireitar",
+    "ordem": 710,
+    "parte": "Endireitar",
+    "pergunta": "Os nomes “não endireitar esta” e “voltar ao automático” estão bons?",
+    "explicacao": "Na tela que você escolheu, esses botões ficam no painel Propriedades do Endireitar (primeira imagem) e do Cortar (segunda). “não endireitar esta” deixa a página sem nenhum giro, como veio do scanner; “voltar ao automático” desfaz o que foi acertado à mão e volta ao ângulo que o programa achou sozinho. O Cortar tem o mesmo “voltar ao automático” (volta ao corte que o programa achou). Como o painel das receitas se chama “Automático” (o segundo ícone da direita), a palavra pode confundir: “voltar ao automático” parece “voltar ao painel Automático”. Nas opções B, C e D o que cada botão faz não muda, só o nome; o “voltar ao automático” do Cortar muda junto. A opção D é nova nesta versão (sugestão minha). O contorno amarelo tracejado nas imagens só mostra o que muda em cada opção; no programa ele não existe.",
+    "exemplos": [
+      {
+        "src": "img/19-rodada12b-propriedades-endireitar.png",
+        "legenda": "A tela que você escolheu: os dois botões no painel Propriedades do Endireitar"
+      },
+      {
+        "src": "img/19-rodada12b-cortar-decidido.png",
+        "legenda": "O “voltar ao automático” do Cortar, no mesmo painel"
+      },
+      {
+        "src": "img/18-rodada12-real-endireitar-nomes.png",
+        "legenda": "Como está hoje no programa, no meio da obra (foto de verdade)"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "A — Ficam como estão",
+        "texto": "“não endireitar esta” e “voltar ao automático”. Bom: o Kaique já conhece; “não endireitar esta” combina com “não cortar esta” e “não dividir esta”. Ruim: “automático” também é o nome do painel das receitas. Custo: nenhum.",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-propriedades-endireitar.png",
+            "legenda": "Endireitar: os nomes de hoje"
+          },
+          {
+            "src": "img/19-rodada12b-cortar-decidido.png",
+            "legenda": "Cortar: “voltar ao automático”"
+          }
+        ],
+        "tela": "telas/19-rodada12b-nomes-a-como-estao.html"
+      },
+      {
+        "id": "b",
+        "nome": "B — “deixar como veio” e “usar o ângulo do programa”",
+        "texto": "No Endireitar: “deixar como veio” e “usar o ângulo do programa”; no Cortar: “usar o corte do programa”. Bom: diz de onde vem cada coisa. Ruim: nomes mais compridos (um botão por linha); e, no mesmo painel, “programa” já é o nome de uma das duas contas (“ScanTailor +0,0° · programa −0,2°”): “usar o ângulo do programa” pode ser lido como “usar a conta do programa”. Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-nomes-b-endireitar.png",
+            "legenda": "Endireitar"
+          },
+          {
+            "src": "img/19-rodada12b-nomes-b-cortar.png",
+            "legenda": "Cortar"
+          }
+        ],
+        "tela": "telas/19-rodada12b-nomes-b-como-veio.html"
+      },
+      {
+        "id": "c",
+        "nome": "C — “não girar esta página” e “desfazer o meu ajuste”",
+        "texto": "No Endireitar: “não girar esta página” e “desfazer o meu ajuste”; no Cortar: “desfazer o meu ajuste”. Bom: diz o que acontece com o que o Kaique fez. Ruim: “desfazer” pode ser confundido com o Desfazer (Ctrl+Z) da barra de baixo, e “girar” com os botões de girar a folha. Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-nomes-c-endireitar.png",
+            "legenda": "Endireitar"
+          },
+          {
+            "src": "img/19-rodada12b-nomes-c-cortar.png",
+            "legenda": "Cortar"
+          }
+        ],
+        "tela": "telas/19-rodada12b-nomes-c-desfazer.html"
+      },
+      {
+        "id": "d",
+        "nome": "D — Só o “voltar ao automático” muda: “voltar ao ângulo achado sozinho”",
+        "texto": "Recomendada (sugestão minha, nova nesta versão): tira a palavra “automático” sem usar “programa” (nome de uma das contas) nem “desfazer” (botão da barra de baixo), e usa a palavra que o programa já usa na faixa de aviso (“Vou endireitar sozinho.”, “Vou cortar a borda sozinho.”). “não endireitar esta” fica igual, combinando com “não cortar esta” e “não dividir esta”. No Cortar: “voltar ao corte achado sozinho”. Ruim: nome comprido (um botão por linha). Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/19-rodada12b-nomes-d-endireitar.png",
+            "legenda": "Endireitar"
+          },
+          {
+            "src": "img/19-rodada12b-nomes-d-cortar.png",
+            "legenda": "Cortar"
+          }
+        ],
+        "tela": "telas/19-rodada12b-nomes-d-achado-sozinho.html"
+      },
+      {
+        "id": "z",
+        "nome": "Ainda não entendi",
+        "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens.",
+        "imgs": [
+          {
+            "src": "img/18-rodada12-ainda-nao-entendi.png",
+            "legenda": "Ainda não entendi"
+          }
+        ]
+      }
+    ]
+  }
+]

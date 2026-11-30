@@ -1,0 +1,150 @@
+{
+  "grupo": "Rodada 9",
+  "imagens": [
+    {
+      "legenda": "Rodada9 abre a empurra",
+      "src": "img/15-rodada9-abre-a-empurra.png"
+    },
+    {
+      "legenda": "Rodada9 abre b por cima",
+      "src": "img/15-rodada9-abre-b-por-cima.png"
+    },
+    {
+      "legenda": "Rodada9 abre c dois paineis",
+      "src": "img/15-rodada9-abre-c-dois-paineis.png"
+    },
+    {
+      "legenda": "Rodada9 base dica",
+      "src": "img/15-rodada9-base-dica.png"
+    },
+    {
+      "legenda": "Rodada9 base",
+      "src": "img/15-rodada9-base.png"
+    },
+    {
+      "legenda": "Rodada9 escolhas a bolinhas pontinhos",
+      "src": "img/15-rodada9-escolhas-a-bolinhas-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada9 escolhas a bolinhas",
+      "src": "img/15-rodada9-escolhas-a-bolinhas.png"
+    },
+    {
+      "legenda": "Rodada9 escolhas b botoes pontinhos",
+      "src": "img/15-rodada9-escolhas-b-botoes-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada9 escolhas b botoes",
+      "src": "img/15-rodada9-escolhas-b-botoes.png"
+    },
+    {
+      "legenda": "Rodada9 escolhas c cartoes pontinhos",
+      "src": "img/15-rodada9-escolhas-c-cartoes-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada9 escolhas c cartoes",
+      "src": "img/15-rodada9-escolhas-c-cartoes.png"
+    },
+    {
+      "legenda": "Rodada9 filtro a uma coluna rolado",
+      "src": "img/15-rodada9-filtro-a-uma-coluna-rolado.png"
+    },
+    {
+      "legenda": "Rodada9 filtro a uma coluna",
+      "src": "img/15-rodada9-filtro-a-uma-coluna.png"
+    },
+    {
+      "legenda": "Rodada9 filtro b partes pontinhos",
+      "src": "img/15-rodada9-filtro-b-partes-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada9 filtro b partes",
+      "src": "img/15-rodada9-filtro-b-partes.png"
+    },
+    {
+      "legenda": "Rodada9 filtro c versoes na pagina rolado",
+      "src": "img/15-rodada9-filtro-c-versoes-na-pagina-rolado.png"
+    },
+    {
+      "legenda": "Rodada9 filtro c versoes na pagina",
+      "src": "img/15-rodada9-filtro-c-versoes-na-pagina.png"
+    },
+    {
+      "legenda": "Rodada9 historico a painel desfeito",
+      "src": "img/15-rodada9-historico-a-painel-desfeito.png"
+    },
+    {
+      "legenda": "Rodada9 historico a painel",
+      "src": "img/15-rodada9-historico-a-painel.png"
+    },
+    {
+      "legenda": "Rodada9 historico b botoes embaixo lista",
+      "src": "img/15-rodada9-historico-b-botoes-embaixo-lista.png"
+    },
+    {
+      "legenda": "Rodada9 historico b botoes embaixo",
+      "src": "img/15-rodada9-historico-b-botoes-embaixo.png"
+    },
+    {
+      "legenda": "Rodada9 historico c os dois fechado",
+      "src": "img/15-rodada9-historico-c-os-dois-fechado.png"
+    },
+    {
+      "legenda": "Rodada9 historico c os dois",
+      "src": "img/15-rodada9-historico-c-os-dois.png"
+    },
+    {
+      "legenda": "Rodada9 hoje historico desfeita",
+      "src": "img/15-rodada9-hoje-historico-desfeita.png"
+    },
+    {
+      "legenda": "Rodada9 hoje historico",
+      "src": "img/15-rodada9-hoje-historico.png"
+    },
+    {
+      "legenda": "Rodada9 hoje para revisar",
+      "src": "img/15-rodada9-hoje-para-revisar.png"
+    },
+    {
+      "legenda": "Rodada9 propriedades a tudo a vista rolado",
+      "src": "img/15-rodada9-propriedades-a-tudo-a-vista-rolado.png"
+    },
+    {
+      "legenda": "Rodada9 propriedades a tudo a vista",
+      "src": "img/15-rodada9-propriedades-a-tudo-a-vista.png"
+    },
+    {
+      "legenda": "Rodada9 propriedades b partes pedaco",
+      "src": "img/15-rodada9-propriedades-b-partes-pedaco.png"
+    },
+    {
+      "legenda": "Rodada9 propriedades b partes",
+      "src": "img/15-rodada9-propriedades-b-partes.png"
+    },
+    {
+      "legenda": "Rodada9 propriedades c conforme a ferramenta cortar",
+      "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta-cortar.png"
+    },
+    {
+      "legenda": "Rodada9 propriedades c conforme a ferramenta",
+      "src": "img/15-rodada9-propriedades-c-conforme-a-ferramenta.png"
+    },
+    {
+      "legenda": "Rodada9 revisar a por pagina",
+      "src": "img/15-rodada9-revisar-a-por-pagina.png"
+    },
+    {
+      "legenda": "Rodada9 revisar b por motivo",
+      "src": "img/15-rodada9-revisar-b-por-motivo.png"
+    },
+    {
+      "legenda": "Rodada9 revisar c com motivos em cima motivo",
+      "src": "img/15-rodada9-revisar-c-com-motivos-em-cima-motivo.png"
+    },
+    {
+      "legenda": "Rodada9 revisar c com motivos em cima",
+      "src": "img/15-rodada9-revisar-c-com-motivos-em-cima.png"
+    }
+  ],
+  "ordem": 15
+}

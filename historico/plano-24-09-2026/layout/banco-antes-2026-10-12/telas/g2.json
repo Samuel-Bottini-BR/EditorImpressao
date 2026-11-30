@@ -1,0 +1,18 @@
+{
+  "grupo": "Tela inicial: primeiras opções",
+  "imagens": [
+    {
+      "legenda": "Tela inicial opcao 1",
+      "src": "img/2-tela-inicial-opcao-1.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 2",
+      "src": "img/2-tela-inicial-opcao-2.png"
+    },
+    {
+      "legenda": "Tela inicial opcao 3",
+      "src": "img/2-tela-inicial-opcao-3.png"
+    }
+  ],
+  "ordem": 2
+}

@@ -1,0 +1,80 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje (print de verdade): \"O que fazer\"",
+      "src": "img/18-rodada12-real-o-que-fazer.png"
+    },
+    {
+      "legenda": "Hoje (print de verdade): \"Ficou pronto!\"",
+      "src": "img/18-rodada12-real-ficou-pronto.png"
+    },
+    {
+      "legenda": "Hoje (print de verdade): Configurações",
+      "src": "img/18-rodada12-real-configuracoes.png"
+    }
+  ],
+  "explicacao": "Essas três telas ainda são as de antes; só ganharam as cores do tema. \"O que fazer\" aparece antes de abrir o livro, com as etapas (dividir, limpar, gravuras, endireitar, cortar, cadernos). \"Ficou pronto!\" aparece depois de processar, ocupando a janela toda. Configurações é uma janela com os atalhos. Já está decidido que existe um painel \"Automático\" com receitas, e o plano de layout diz que ele tem de receber tudo da tela \"O que fazer\". Falta dizer se a tela \"O que fazer\" continua existindo e como ficam as outras duas. Os prints da opção A são de verdade (\"Ficou pronto!\" e Configurações tirados no computador da nuvem, com a letra do Linux e um livro de exemplo); as imagens B são esquemas.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "\"O que fazer\" (print de verdade)",
+          "src": "img/18-rodada12-real-o-que-fazer.png"
+        },
+        {
+          "legenda": "\"Ficou pronto!\" (print de verdade)",
+          "src": "img/18-rodada12-real-ficou-pronto.png"
+        }
+      ],
+      "nome": "A — As três ficam como estão, só com as cores do tema",
+      "texto": "Bom: nada muda para o Kaique; nenhum trabalho. Ruim: \"O que fazer\" e o painel Automático vão repetir as mesmas escolhas em dois lugares. Custo: nenhum."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: o livro abre direto, com o painel Automático",
+          "src": "img/18-rodada12-telas-b-automatico.png"
+        },
+        {
+          "legenda": "Esquema: \"Ficou pronto!\" por cima da área de trabalho",
+          "src": "img/18-rodada12-telas-b-ficou-pronto.png"
+        }
+      ],
+      "nome": "B — As três entram no jeito novo",
+      "texto": "A tela \"O que fazer\" deixa de existir: o livro abre direto na área de trabalho, e as escolhas ficam no painel Automático. \"Ficou pronto!\" vira uma janela por cima da área de trabalho, com um botão a mais, \"voltar ao livro\". Configurações ganha partes (por exemplo \"Aparência\" e \"Atalhos de teclado\"). Bom: um lugar só para cada coisa. Ruim: o Kaique perde a tela de escolher tudo antes de começar. Custo: médio a caro."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Primeira vez: \"O que fazer\" (print de verdade)",
+          "src": "img/18-rodada12-real-o-que-fazer.png"
+        },
+        {
+          "legenda": "Depois: o painel Automático (esquema)",
+          "src": "img/18-rodada12-telas-b-automatico.png"
+        }
+      ],
+      "nome": "C — Meio-termo: \"O que fazer\" só na primeira vez",
+      "texto": "Na primeira vez que o livro abre, aparece a tela \"O que fazer\", como hoje, para escolher antes de começar; depois, as mesmas escolhas ficam no painel Automático. \"Ficou pronto!\" e Configurações ficam como estão. Bom: o começo continua igual para o Kaique. Ruim: as escolhas aparecem em dois lugares (são as mesmas). Custo: médio."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 708,
+  "parte": "Telas fora da área de trabalho",
+  "pergunta": "Como ficam as telas \"O que fazer\", \"Ficou pronto!\" e Configurações no jeito novo?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

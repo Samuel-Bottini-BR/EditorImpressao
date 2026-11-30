@@ -1,0 +1,75 @@
+{
+  "decisao": "Histórico: os dois (botões de desfazer/refazer sempre à mão, mais o painel com a lista).",
+  "exemplos": [
+    {
+      "legenda": "Hoje (08/08): o painel com três ações",
+      "src": "img/15-rodada9-hoje-historico.png"
+    },
+    {
+      "legenda": "Hoje, depois de desfazer uma: ela some da lista",
+      "src": "img/15-rodada9-hoje-historico-desfeita.png"
+    }
+  ],
+  "explicacao": "Hoje: menu Editar, Ctrl+Z / Ctrl+Shift+Z e o painel Histórico (as 12 últimas ações, a mais recente embaixo, em azul; clicar volta o trabalho até ali). Os botões “Desfazer” e “Refazer” existem no programa, mas num cabeçalho que nunca aparece. Nas telas, a ação desfeita fica na lista em cinza, com “desfeita”, para dar para refazer clicando nela; hoje ela some da lista (prints de 08/08 ao lado). Diga qual prefere.",
+  "imgsDecisao": [
+    {
+      "legenda": "Os dois",
+      "src": "img/15-rodada9-historico-c-os-dois.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Painel aberto",
+          "src": "img/15-rodada9-historico-a-painel.png"
+        },
+        {
+          "legenda": "Duas ações desfeitas, em cinza",
+          "src": "img/15-rodada9-historico-a-painel-desfeito.png"
+        }
+      ],
+      "nome": "Só o painel",
+      "tela": "telas/15-rodada9-historico-a-painel.html",
+      "texto": "O Histórico continua um dos ícones da direita; no alto do painel, “Desfazer” e “Refazer”; embaixo, a lista. Bom: nada novo na tela de trabalho. Ruim: para clicar em desfazer é preciso abrir o painel (ou saber o Ctrl+Z). Custo: barato (já existe)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Os três botões na barra de baixo",
+          "src": "img/15-rodada9-historico-b-botoes-embaixo.png"
+        },
+        {
+          "legenda": "Lista aberta, com duas desfeitas",
+          "src": "img/15-rodada9-historico-b-botoes-embaixo-lista.png"
+        }
+      ],
+      "nome": "Botões na barra de baixo, com a lista",
+      "tela": "telas/15-rodada9-historico-b-botoes-embaixo.html",
+      "texto": "Desfazer e Refazer sempre à vista na barra de baixo, ao lado de “página 5 de 199”; o terceiro botão abre a lista para cima. O ícone Histórico sai da coluna da direita. Bom: o Kaique vê o desfazer sempre. Ruim: a lista aberta cobre parte da página por um instante. Custo: barato a médio (a lista que abre do botão é peça nova)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Botões embaixo e painel aberto",
+          "src": "img/15-rodada9-historico-c-os-dois.png"
+        },
+        {
+          "legenda": "Painel fechado: os botões continuam",
+          "src": "img/15-rodada9-historico-c-os-dois-fechado.png"
+        }
+      ],
+      "nome": "Os dois",
+      "tela": "telas/15-rodada9-historico-c-os-dois.html",
+      "texto": "Recomendada: Desfazer e Refazer sempre à vista na barra de baixo E o painel Histórico na coluna da direita (o terceiro botão da barra abre o painel). Bom: desfazer sempre à mão para o Kaique e a lista completa para voltar longe. Custo: barato (as duas peças já existem)."
+    }
+  ],
+  "ordem": 405,
+  "parte": "Histórico",
+  "pergunta": "Onde ficam o desfazer, o refazer e a lista do que foi feito?",
+  "quando": "06/10 (rodada 9)",
+  "status": "decidida"
+}

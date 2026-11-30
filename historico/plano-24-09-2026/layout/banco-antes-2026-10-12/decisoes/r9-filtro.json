@@ -1,0 +1,65 @@
+{
+  "decisao": "Painel Filtro: filtros numa fila + partes que abrem e fecham. E um jeito de abrir os filtros em tela cheia, para ver como a página fica com cada um, com as opções de cada filtro nessa tela cheia.",
+  "explicacao": "O painel junta o que hoje está na aba Filtro e no painel “Filtro da página”: os quatro filtros com a página de verdade (tecla 1 a 4), o ajuste do filtro escolhido (Força do preto, Clareza do fundo ou Intensidade, com “normal” no meio), o “Só as letras” com os três jeitos à vista e o “Mais opções”, o limpar pontinhos com a escolha de hoje (desligado · o nosso · ScanTailor pouco · normal · muito; de fábrica “pouco”), “Mais ajustes”, o “só neste pedaço” e “Aplicar em: só nesta · todas · só nas próximas”, preso no pé. “apagar página” fica no fim, longe do resto (pedido de 18/07). Nas três telas a página 5 está em Preto e branco com “Só as letras”, e os jeitos aparecem com bolinhas (a pergunta seguinte é sobre isso). Para você me dizer: 1) “Só as letras” e o limpar pontinhos aparecem só no Preto e branco, como a “limpar poeirinha” de hoje; está certo?; 2) em “Mais ajustes” pus “Jeito do preto e branco” (no lugar do “Algoritmo: Sauvola/Otsu/Wolf”, que é jargão; é onde entrariam os jeitos do ScanTailor, cujos nomes ainda não tenho), “Letra clara em fundo escuro” e “Letras com a cor delas” (desligada); 3) o 5º cartão, “Tirar o fundo”, só aparece em PDF com fundo separado, por isso não está no exemplo.",
+  "imgsDecisao": [
+    {
+      "legenda": "Filtros numa fila + partes",
+      "src": "img/15-rodada9-filtro-b-partes.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "De começo: os quatro filtros e o ajuste",
+          "src": "img/15-rodada9-filtro-a-uma-coluna.png"
+        },
+        {
+          "legenda": "Rolado: limpar pontinhos e só neste pedaço",
+          "src": "img/15-rodada9-filtro-a-uma-coluna-rolado.png"
+        }
+      ],
+      "nome": "Uma coluna, os quatro filtros em 2 × 2",
+      "tela": "telas/15-rodada9-filtro-a-uma-coluna.html",
+      "texto": "Tudo num painel só: os quatro filtros pequenos (2 × 2) no alto, o resto embaixo; rola quando não cabe. Bom: tudo à vista e a página continua grande. Ruim: as quatro versões ficam pequenas (66 px), difícil ver a diferença; é comprido. Custo: barato a médio."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "De começo: Só as letras aberto",
+          "src": "img/15-rodada9-filtro-b-partes.png"
+        },
+        {
+          "legenda": "Limpar pontinhos aberto",
+          "src": "img/15-rodada9-filtro-b-partes-pontinhos.png"
+        }
+      ],
+      "nome": "Filtros numa fila + partes que abrem e fecham",
+      "tela": "telas/15-rodada9-filtro-b-partes.html",
+      "texto": "As quatro versões numa fila, sempre à vista; embaixo, cada parte numa linha com o que está escolhido (“Só as letras · Guardar a tinta forte”, “Limpar pontinhos · ScanTailor pouco”). Bom: cabe quase sem rolar e dá para ver tudo o que está escolhido de uma vez. Ruim: versões ainda menores (50 px); é preciso abrir a parte para mudar. Custo: médio."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "As quatro versões na área da página; painel com os ajustes",
+          "src": "img/15-rodada9-filtro-c-versoes-na-pagina.png"
+        },
+        {
+          "legenda": "Painel rolado: limpar pontinhos e só neste pedaço",
+          "src": "img/15-rodada9-filtro-c-versoes-na-pagina-rolado.png"
+        }
+      ],
+      "nome": "As quatro versões grandes na área da página",
+      "tela": "telas/15-rodada9-filtro-c-versoes-na-pagina.html",
+      "texto": "Recomendada: enquanto o painel está aberto, a área da página mostra a mesma página nos quatro filtros, grandes, lado a lado (como a aba Filtro de hoje, que estava na lista do que “fica, é bom”); o painel fica só com os ajustes. Bom: dá para ver a diferença de verdade antes de escolher. Ruim: com o painel aberto, a página não aparece grande sozinha (fechou, ela volta). Custo: barato a médio (os cartões grandes já existem na aba Filtro)."
+    }
+  ],
+  "ordem": 403,
+  "parte": "Filtro da página",
+  "pergunta": "Como fica o painel “Filtro da página” aberto?",
+  "quando": "06/10 (rodada 9)",
+  "status": "decidida"
+}

@@ -1,0 +1,13 @@
+{
+  "decisao": "Faixa fina embaixo da página + botão que abre em tela cheia as páginas que precisam de atenção.",
+  "imgsDecisao": [
+    {
+      "legenda": "Conferir (rodada 3)",
+      "src": "img/8-novo-conferir.png"
+    }
+  ],
+  "ordem": 7,
+  "parte": "Conferir",
+  "quando": "05/10",
+  "status": "decidida"
+}

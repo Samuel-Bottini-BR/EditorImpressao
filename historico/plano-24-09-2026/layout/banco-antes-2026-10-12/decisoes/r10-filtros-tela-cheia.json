@@ -1,0 +1,71 @@
+{
+  "decisao": "Tela cheia dos filtros: abre pelo ícone no título do painel Filtro; o jeito foi decidido na rodada 11 (mistura da B com a C: \"um grande\" com a chave \"Comparar com o Original\").",
+  "exemplos": [
+    {
+      "legenda": "O botão que abre: embaixo da fila de filtros (nas telas)",
+      "src": "img/16-rodada10-cheia-botao.png"
+    },
+    {
+      "legenda": "Outro lugar possível: ícone no título do painel",
+      "src": "img/16-rodada10-cheia-botao-no-titulo.png"
+    }
+  ],
+  "explicacao": "Seu pedido na rodada 9: “uma opção para conseguir abrir os filtros para ver um review de como ficaria com cada filtro, abrir em tela cheia, com as opções de cada filtro nessa tela cheia.” Nas três, a tela cheia cobre a janela toda: em cima, “Filtros da página 5”, as setas para trocar de página e Fechar (ou Esc); embaixo, “Aplicar em: só nesta · todas · só nas próximas”, “Fechar sem mudar” e “Usar <filtro>”. Teclas 1 a 4 escolhem o filtro. Onde fica o botão que abre: nas telas, um botão largo logo embaixo da fila de filtros do painel; outro lugar possível é um ícone no título do painel, ao lado do X (as duas imagens ao lado) — diga qual prefere. Bom saber: o programa de hoje já tem uma tela grande (abre clicando num cartão de filtro) com zoom e o “comparar”, que mostra dois filtros lado a lado com o zoom amarrado; o zoom dela continua, só não está desenhado aqui. Nomes do conjunto 3.",
+  "imgsDecisao": [
+    {
+      "legenda": "O botão: ícone no título do painel",
+      "src": "img/17-rodada11-cheia-botao-no-titulo.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Os quatro filtros, cada um com os ajustes",
+          "src": "img/16-rodada10-cheia-a-grade.png"
+        }
+      ],
+      "nome": "Grade 2 × 2, com os ajustes de cada filtro",
+      "tela": "telas/16-rodada10-cheia-a-grade.html",
+      "texto": "Recomendada: as quatro versões da página ao mesmo tempo, cada uma num quadro com os ajustes dela ao lado (Preto e branco: Força do preto, Só as letras e o limpar, em menus curtos; Melhorar: Clareza do fundo; Mágico pro: Intensidade). Clique num quadro para escolher. Bom: é o “ver como ficaria com cada filtro” de uma vez, com as opções de cada um, como você pediu. Ruim: cada página fica menor (uns 170 px de largura); para ver de perto, zoom. Custo: médio (as quatro prévias já existem na aba Filtro; a tela é nova)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Preto e branco grande, com as opções à direita",
+          "src": "img/16-rodada10-cheia-b-um-grande.png"
+        },
+        {
+          "legenda": "Clicou em Mágico pro na fila",
+          "src": "img/16-rodada10-cheia-b-um-grande-magico.png"
+        }
+      ],
+      "nome": "Um grande + a fila dos outros",
+      "tela": "telas/16-rodada10-cheia-b-um-grande.html",
+      "texto": "O filtro escolhido grande no meio; à esquerda, os quatro numa fila para trocar; à direita, todas as opções do filtro escolhido (as mesmas do painel, com espaço). Bom: a página grande e as opções completas. Ruim: vê um filtro grande por vez; para comparar, clica um e outro. Custo: barato a médio (é o mais perto da tela grande de hoje)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Original × Preto e branco, linha no meio",
+          "src": "img/16-rodada10-cheia-c-antes-depois.png"
+        },
+        {
+          "legenda": "Original × Mágico pro, linha arrastada",
+          "src": "img/16-rodada10-cheia-c-antes-depois-magico.png"
+        }
+      ],
+      "nome": "Antes e depois, arrastável",
+      "tela": "telas/16-rodada10-cheia-c-antes-depois.html",
+      "texto": "A mesma página grande: à esquerda o Original (antes), à direita o filtro escolhido (depois), separados por uma linha com uma bolinha branca que se arrasta para os lados. Em cima, escolhe-se o filtro do lado “depois”; à direita, as opções dele. Bom: dá para ver de perto o que o filtro mudou, no mesmo lugar da página. Ruim: compara só dois de cada vez (o Original e um filtro). Custo: médio (a linha arrastável é nova; o “comparar” de hoje mostra os dois lado a lado)."
+    }
+  ],
+  "ordem": 503,
+  "parte": "Filtro da página",
+  "pergunta": "Como fica “ver os filtros em tela cheia”?",
+  "quando": "07/10 (rodadas 10 e 11)",
+  "status": "decidida"
+}

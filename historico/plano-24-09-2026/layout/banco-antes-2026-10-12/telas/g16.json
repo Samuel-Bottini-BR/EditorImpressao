@@ -1,0 +1,138 @@
+{
+  "grupo": "Rodada 10",
+  "imagens": [
+    {
+      "legenda": "Rodada10 cheia a grade",
+      "src": "img/16-rodada10-cheia-a-grade.png"
+    },
+    {
+      "legenda": "Rodada10 cheia b um grande magico",
+      "src": "img/16-rodada10-cheia-b-um-grande-magico.png"
+    },
+    {
+      "legenda": "Rodada10 cheia b um grande",
+      "src": "img/16-rodada10-cheia-b-um-grande.png"
+    },
+    {
+      "legenda": "Rodada10 cheia botao no titulo",
+      "src": "img/16-rodada10-cheia-botao-no-titulo.png"
+    },
+    {
+      "legenda": "Rodada10 cheia botao",
+      "src": "img/16-rodada10-cheia-botao.png"
+    },
+    {
+      "legenda": "Rodada10 cheia c antes depois magico",
+      "src": "img/16-rodada10-cheia-c-antes-depois-magico.png"
+    },
+    {
+      "legenda": "Rodada10 cheia c antes depois",
+      "src": "img/16-rodada10-cheia-c-antes-depois.png"
+    },
+    {
+      "legenda": "Rodada10 como a regua pontinhos",
+      "src": "img/16-rodada10-como-a-regua-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada10 como a regua",
+      "src": "img/16-rodada10-como-a-regua.png"
+    },
+    {
+      "legenda": "Rodada10 como b menu com amostra menu",
+      "src": "img/16-rodada10-como-b-menu-com-amostra-menu.png"
+    },
+    {
+      "legenda": "Rodada10 como b menu com amostra pontinhos",
+      "src": "img/16-rodada10-como-b-menu-com-amostra-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada10 como b menu com amostra",
+      "src": "img/16-rodada10-como-b-menu-com-amostra.png"
+    },
+    {
+      "legenda": "Rodada10 como c perguntas pontinhos",
+      "src": "img/16-rodada10-como-c-perguntas-pontinhos.png"
+    },
+    {
+      "legenda": "Rodada10 como c perguntas",
+      "src": "img/16-rodada10-como-c-perguntas.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 1 palavras de casa ampliado",
+      "src": "img/16-rodada10-nomes-1-palavras-de-casa-ampliado.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 1 palavras de casa letras ampliado",
+      "src": "img/16-rodada10-nomes-1-palavras-de-casa-letras-ampliado.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 1 palavras de casa letras",
+      "src": "img/16-rodada10-nomes-1-palavras-de-casa-letras.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 1 palavras de casa",
+      "src": "img/16-rodada10-nomes-1-palavras-de-casa.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 2 tipos de limpeza ampliado",
+      "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-ampliado.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 2 tipos de limpeza letras ampliado",
+      "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-letras-ampliado.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 2 tipos de limpeza letras",
+      "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-letras.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 2 tipos de limpeza",
+      "src": "img/16-rodada10-nomes-2-tipos-de-limpeza.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 3 onde apaga ampliado",
+      "src": "img/16-rodada10-nomes-3-onde-apaga-ampliado.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 3 onde apaga letras ampliado",
+      "src": "img/16-rodada10-nomes-3-onde-apaga-letras-ampliado.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 3 onde apaga letras",
+      "src": "img/16-rodada10-nomes-3-onde-apaga-letras.png"
+    },
+    {
+      "legenda": "Rodada10 nomes 3 onde apaga",
+      "src": "img/16-rodada10-nomes-3-onde-apaga.png"
+    },
+    {
+      "legenda": "Rodada10 revisar a abas motivo",
+      "src": "img/16-rodada10-revisar-a-abas-motivo.png"
+    },
+    {
+      "legenda": "Rodada10 revisar a abas",
+      "src": "img/16-rodada10-revisar-a-abas.png"
+    },
+    {
+      "legenda": "Rodada10 revisar b chave motivo",
+      "src": "img/16-rodada10-revisar-b-chave-motivo.png"
+    },
+    {
+      "legenda": "Rodada10 revisar b chave",
+      "src": "img/16-rodada10-revisar-b-chave.png"
+    },
+    {
+      "legenda": "Rodada10 revisar c menu aberto",
+      "src": "img/16-rodada10-revisar-c-menu-aberto.png"
+    },
+    {
+      "legenda": "Rodada10 revisar c menu motivo",
+      "src": "img/16-rodada10-revisar-c-menu-motivo.png"
+    },
+    {
+      "legenda": "Rodada10 revisar c menu",
+      "src": "img/16-rodada10-revisar-c-menu.png"
+    }
+  ],
+  "ordem": 16
+}

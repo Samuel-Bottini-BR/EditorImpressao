@@ -1,0 +1,43 @@
+{
+  "decisao": "As opções das miniaturas (como \"em pares\") ficam num menu de três pontinhos, ao lado da seta que abre e fecha as miniaturas.",
+  "explicacao": "Você aprovou ver as miniaturas em pares (duas páginas juntas, como o livro aberto). Dá para fazer de dois jeitos. Olhe os botões na barra de baixo de cada imagem.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Embaixo, em pares",
+          "src": "img/13-rodada7-miniaturas-pares-a-botao.png"
+        },
+        {
+          "legenda": "À esquerda, em pares (o mesmo botão)",
+          "src": "img/13-rodada7-miniaturas-pares-a-botao-coluna.png"
+        }
+      ],
+      "nome": "Um botão de ligar e desligar, em qualquer posição",
+      "tela": "telas/13-rodada7-miniaturas-pares-a-botao.html",
+      "texto": "Recomendada: “em pares” liga e desliga e vale embaixo, à esquerda e à direita; mais jeitos com um botão só (você pede opções). Custo: médio."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Agora",
+          "src": "img/13-rodada7-miniaturas-pares-b-posicao.png"
+        },
+        {
+          "legenda": "Como foi mostrado em 28/09",
+          "src": "img/3-miniaturas-opcao-3.png"
+        }
+      ],
+      "nome": "Um lugar a mais, junto de embaixo, esquerda e direita",
+      "tela": "telas/13-rodada7-miniaturas-pares-b-posicao.html",
+      "texto": "“em pares” é a quarta posição: sempre uma coluna à esquerda com os pares, como em 28/09 e na Rodada 2. Bom: um botão a menos. Ruim: em pares só à esquerda. Custo: médio."
+    }
+  ],
+  "ordem": 205,
+  "parte": "Miniaturas",
+  "pergunta": "Miniaturas “em pares”: um botão que vale em qualquer lugar, ou um lugar a mais?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

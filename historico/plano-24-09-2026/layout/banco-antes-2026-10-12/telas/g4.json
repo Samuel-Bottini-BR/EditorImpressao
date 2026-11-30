@@ -1,0 +1,18 @@
+{
+  "grupo": "Todas as páginas",
+  "imagens": [
+    {
+      "legenda": "Todas as paginas opcao 1",
+      "src": "img/4-todas-as-paginas-opcao-1.png"
+    },
+    {
+      "legenda": "Todas as paginas opcao 2",
+      "src": "img/4-todas-as-paginas-opcao-2.png"
+    },
+    {
+      "legenda": "Todas as paginas opcao 3",
+      "src": "img/4-todas-as-paginas-opcao-3.png"
+    }
+  ],
+  "ordem": 4
+}

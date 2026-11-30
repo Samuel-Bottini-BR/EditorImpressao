@@ -1,0 +1,83 @@
+{
+  "decisao": "As escolhas aparecem num menu com amostra: fechado, uma linha com o desenho, o nome do escolhido e a seta, e a frase embaixo; clicando, abre a lista com desenho, nome e frase de cada jeito.",
+  "exemplos": [
+    {
+      "legenda": "Rodada 9, recusada: bolinhas",
+      "src": "img/15-rodada9-escolhas-a-bolinhas.png"
+    },
+    {
+      "legenda": "Rodada 9, recusada: botões lado a lado",
+      "src": "img/15-rodada9-escolhas-b-botoes.png"
+    },
+    {
+      "legenda": "Rodada 9, recusada: cartõezinhos",
+      "src": "img/15-rodada9-escolhas-c-cartoes.png"
+    }
+  ],
+  "explicacao": "A pergunta 404 de novo, com três jeitos diferentes das bolinhas, dos botões e dos cartõezinhos que você recusou (estão ao lado para comparar). As telas usam os nomes do conjunto 3 (o recomendado na pergunta anterior); se você escolher outro conjunto, os nomes trocam e o jeito fica o mesmo. Em todas, o “de fábrica” aparece em verde e a frase do que está escolhido aparece embaixo. Lembrete: em 05/10 você pediu que os três jeitos do “Só as letras” ficassem à vista.",
+  "imgsDecisao": [
+    {
+      "legenda": "Menu com amostra, aberto",
+      "src": "img/16-rodada10-como-b-menu-com-amostra-menu.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Só as letras: régua fica mais ↔ fica menos",
+          "src": "img/16-rodada10-como-a-regua.png"
+        },
+        {
+          "legenda": "Limpar: régua apaga menos ↔ apaga mais + caixinha “Apagar todos os pequenos”",
+          "src": "img/16-rodada10-como-a-regua-pontinhos.png"
+        }
+      ],
+      "nome": "Régua “menos ↔ mais” com marcas",
+      "tela": "telas/16-rodada10-como-a-regua.html",
+      "texto": "Recomendada: uma régua com uma marca por jeito e o nome embaixo de cada marca; embaixo, o desenho e a frase do escolhido. No “Só as letras” a ordem é natural: Fica tudo · Fica o escuro · Não fica nada (“fica mais ↔ fica menos”). No limpar, a régua é Não apagar · pouco · normal · muito (“apaga menos ↔ apaga mais”) e “Apagar todos os pequenos” fica numa caixinha à parte, porque funciona de outro jeito e não é um degrau da mesma régua. Bom: todos os nomes sempre à vista, e o Kaique vê a ordem num olhar. Ruim: no limpar são duas peças (régua + caixinha). Custo: barato a médio (a régua com nomes é peça nova, simples)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Só as letras: menu fechado",
+          "src": "img/16-rodada10-como-b-menu-com-amostra.png"
+        },
+        {
+          "legenda": "Só as letras: menu aberto",
+          "src": "img/16-rodada10-como-b-menu-com-amostra-menu.png"
+        },
+        {
+          "legenda": "Limpar: menu aberto, com a força dentro",
+          "src": "img/16-rodada10-como-b-menu-com-amostra-pontinhos.png"
+        }
+      ],
+      "nome": "Menu com amostra",
+      "tela": "telas/16-rodada10-como-b-menu-com-amostra.html",
+      "texto": "Fechado, uma linha só: o desenho, o nome do escolhido e a seta; embaixo, a frase. Clicando, abre a lista com o desenho, o nome e a frase de cada jeito (no limpar, a força fica dentro do item “Apagar só longe das letras”). Bom: é o mais curto no painel. Ruim: fechado, só mostra o escolhido (você pediu os três à vista); é um clique a mais para trocar. Custo: barato a médio com desenhos fixos; caro se a amostra for a própria página (o programa teria de fazer a página em cada jeito)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Só as letras: duas chaves",
+          "src": "img/16-rodada10-como-c-perguntas.png"
+        },
+        {
+          "legenda": "Limpar: duas chaves e a força",
+          "src": "img/16-rodada10-como-c-perguntas-pontinhos.png"
+        }
+      ],
+      "nome": "Perguntas de sim ou não, com chaves",
+      "tela": "telas/16-rodada10-como-c-perguntas.html",
+      "texto": "No lugar de escolher um nome, o Kaique responde perguntas com chaves de ligar e desligar. Só as letras: “Guardar o que está fora do texto” e, embaixo, “Só o que é escuro como as letras” (as duas ligadas = Fica o escuro; só a primeira = Fica tudo; a primeira desligada = Não fica nada). Limpar: “Apagar os pontos”, “Guardar pingo do i, vírgula e tracinho” e a força. Embaixo, “Fica assim:” mostra o nome do jeito. Bom: cada pergunta diz o que acontece, sem nome para decorar. Ruim: o Kaique precisa pensar em duas chaves para chegar a um jeito; a ajuda e o histórico continuam usando os nomes. Custo: barato."
+    }
+  ],
+  "ordem": 502,
+  "parte": "Filtro da página",
+  "pergunta": "Com os nomes novos, como as escolhas aparecem no painel?",
+  "quando": "07/10 (rodada 10)",
+  "status": "decidida"
+}

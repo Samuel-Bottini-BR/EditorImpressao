@@ -1,0 +1,18 @@
+{
+  "grupo": "Miniaturas",
+  "imagens": [
+    {
+      "legenda": "Miniaturas opcao 1",
+      "src": "img/3-miniaturas-opcao-1.png"
+    },
+    {
+      "legenda": "Miniaturas opcao 2",
+      "src": "img/3-miniaturas-opcao-2.png"
+    },
+    {
+      "legenda": "Miniaturas opcao 3",
+      "src": "img/3-miniaturas-opcao-3.png"
+    }
+  ],
+  "ordem": 3
+}

@@ -1,0 +1,90 @@
+{
+  "exemplos": [
+    {
+      "legenda": "Hoje, de verdade (Windows, 1280 x 657): \"voltar ao automático\" e \"Proporção travada\" cortados",
+      "src": "img/18-rodada12-real-cortar-1280x657-fila.png"
+    },
+    {
+      "legenda": "Antes, com abas (1280 x 657): a fila ia de ponta a ponta",
+      "src": "img/18-rodada12-real-cortar-1280x657-antes.png"
+    },
+    {
+      "legenda": "Hoje, janela grande: cabe tudo",
+      "src": "img/18-rodada12-real-cortar-maximizada.png"
+    }
+  ],
+  "explicacao": "No notebook do Kaique a janela tem 1280 x 657. Na tela nova (sem abas), o painel da direita vai de cima a baixo, e a fila de botões do Cortar ficou uns 50 px mais estreita: \"voltar ao automático\" e \"Proporção travada\" aparecem cortados (primeira imagem, print de verdade do Windows). No seu PC cabia porque o seu Windows aumenta tudo em 125%. Na tela antiga, com abas, a fila ia de ponta a ponta da janela, porque o painel da direita acabava antes dela (segunda imagem). Na janela grande cabe tudo (terceira imagem). Já está decidido que na etapa 4 esses botões vão para o painel Propriedades, e aí o problema some de vez; a pergunta é o que fazer até lá. As imagens de A a D são esquemas (desenhos), não a tela de verdade.",
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Esquema: os mesmos botões, mais juntos",
+          "src": "img/18-rodada12-cortar-a-apertar.png"
+        }
+      ],
+      "nome": "A — Apertar os espaços entre os botões",
+      "texto": "Menos espaço em volta do nome de cada botão e entre um botão e outro. Bom: a página não perde altura e nada muda de lugar. Ruim: os botões ficam colados (mais fácil clicar no vizinho); na janela mínima (1000 x 600) ainda não cabe. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Esquema: duas linhas de botões",
+          "src": "img/18-rodada12-cortar-b-duas-linhas.png"
+        }
+      ],
+      "nome": "B — Segunda linha de botões, como o Endireitar já tem",
+      "texto": "Recomendada (é provisório e é o mesmo jeito do Endireitar). Os quatro primeiros botões numa linha, o resto na de baixo. Bom: cabe com folga, até na janela mínima. Ruim: a página perde uns 45 px de altura (fica um pouco menor). Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Esquema: fila de ponta a ponta, painel mais curto",
+          "src": "img/18-rodada12-cortar-c-por-baixo.png"
+        }
+      ],
+      "nome": "C — A fila passa por baixo do painel da direita, como era antes",
+      "texto": "O painel da direita fica mais curto e termina acima da faixa de aviso; a faixa, a fila e as miniaturas vão de ponta a ponta da janela. Bom: cabe numa linha só. Ruim: os painéis da direita perdem altura e vão precisar rolar mais cedo; muda o desenho já decidido (painel de cima a baixo). Custo: médio."
+    },
+    {
+      "id": "d",
+      "imgs": [
+        {
+          "legenda": "Esquema: a mesma fila com letra menor",
+          "src": "img/18-rodada12-cortar-d-letra-menor.png"
+        }
+      ],
+      "nome": "D — Letra menor só nessa fila",
+      "texto": "Bom: a página não perde altura. Ruim: letra pequena para o Kaique ler, diferente do resto do programa; na janela mínima ainda não cabe. Custo: barato."
+    },
+    {
+      "id": "e",
+      "imgs": [
+        {
+          "legenda": "Como está hoje (print de verdade, 1280 x 657)",
+          "src": "img/18-rodada12-real-cortar-1280x657.png"
+        }
+      ],
+      "nome": "E — Deixar como está até a etapa 4",
+      "texto": "Nada muda agora. Os dois botões continuam cortados (dá para clicar, mas não se lê o nome inteiro) até os botões irem para o painel Propriedades. Bom: nenhum trabalho que depois vai fora. Ruim: até lá, no notebook do Kaique, os nomes aparecem cortados. Custo: nenhum."
+    },
+    {
+      "id": "z",
+      "imgs": [
+        {
+          "legenda": "Ainda não entendi",
+          "src": "img/18-rodada12-ainda-nao-entendi.png"
+        }
+      ],
+      "nome": "Ainda não entendi",
+      "texto": "Escreva no comentário o que ficou confuso. A pergunta volta explicada de outro jeito, com outras imagens."
+    }
+  ],
+  "ordem": 701,
+  "parte": "Cortar as bordas",
+  "pergunta": "A fila de botões do Cortar não cabe na janela pequena. O que fazer até ela ir para o painel Propriedades?",
+  "quando": "09/10 (rodada 12)",
+  "status": "aberta"
+}

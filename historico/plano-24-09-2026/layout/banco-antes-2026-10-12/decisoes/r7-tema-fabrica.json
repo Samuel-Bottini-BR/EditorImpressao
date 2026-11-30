@@ -1,0 +1,69 @@
+{
+  "decisao": "O tema que vem de fábrica é o cinza.",
+  "explicacao": "Os outros continuam para escolher. Em 18/07 a especificação dizia “tema claro por padrão”; as telas que você aprovou depois (os cartões da tela 1, o livro aberto) são escuras.",
+  "imgsDecisao": [
+    {
+      "legenda": "Tema cinza, livro aberto",
+      "src": "img/13-rodada7-tema-cinza-livro-aberto.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Área de trabalho",
+          "src": "img/13-rodada7-tema-escuro.png"
+        },
+        {
+          "legenda": "Livro aberto",
+          "src": "img/13-rodada7-tema-escuro-livro-aberto.png"
+        }
+      ],
+      "nome": "Escuro",
+      "tela": "telas/13-rodada7-tema-escuro.html",
+      "texto": "Recomendada: é o das telas que você aprovou, e a página do livro se destaca mais no fundo escuro. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Área de trabalho",
+          "src": "img/13-rodada7-tema-cinza.png"
+        },
+        {
+          "legenda": "Livro aberto",
+          "src": "img/13-rodada7-tema-cinza-livro-aberto.png"
+        }
+      ],
+      "nome": "Cinza",
+      "tela": "telas/13-rodada7-tema-cinza.html",
+      "texto": "Meio-termo entre o escuro e o claro. Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Área de trabalho",
+          "src": "img/13-rodada7-tema-claro.png"
+        },
+        {
+          "legenda": "Livro aberto",
+          "src": "img/13-rodada7-tema-claro-livro-aberto.png"
+        },
+        {
+          "legenda": "O desenho aprovado em 08/08 (claro)",
+          "src": "img/10-rodada4-desenho-08-08-tela-inicial.png"
+        }
+      ],
+      "nome": "Claro",
+      "tela": "telas/13-rodada7-tema-claro.html",
+      "texto": "Era o de fábrica na especificação de 18/07 e no desenho de 08/08. Ruim: a página do livro se destaca menos no fundo claro. Custo: barato."
+    }
+  ],
+  "ordem": 207,
+  "parte": "Aparência",
+  "pergunta": "Qual tema vem de fábrica (o que aparece na primeira vez)?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

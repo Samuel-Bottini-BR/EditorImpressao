@@ -1,0 +1,63 @@
+{
+  "decisao": "O painel da direita, ao abrir, empurra a página (nunca cobre a página).",
+  "exemplos": [
+    {
+      "legenda": "Tela-base: o que já foi decidido, junto (tudo fechado)",
+      "src": "img/15-rodada9-base.png"
+    },
+    {
+      "legenda": "Tela-base: mouse em cima do Laço — a letra L e, do mesmo botão, Ponto a ponto (P)",
+      "src": "img/15-rodada9-base-dica.png"
+    }
+  ],
+  "explicacao": "Montei primeiro uma tela-base com tudo o que você já escolheu: ícones na borda direita com a seta (tudo fechado), miniaturas com o cabeçalho “PÁGINAS”, trilha agrupada como no Photoshop (passando o mouse aparece a letra do atalho, também das ferramentas escondidas no mesmo botão) e a barra de opções na linha dos menus. Todas as telas desta rodada partem dela, no tema cinza. Esta primeira pergunta vale para todos os painéis: o que acontece com a página quando um painel abre. Nas três telas o painel aberto é o “Para revisar”. Nas telas das outras perguntas os painéis estão no jeito A desta.",
+  "imgsDecisao": [
+    {
+      "legenda": "Empurra a página",
+      "src": "img/15-rodada9-abre-a-empurra.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Para revisar aberto: a página encolhe para caber",
+          "src": "img/15-rodada9-abre-a-empurra.png"
+        }
+      ],
+      "nome": "Empurra a página",
+      "tela": "telas/15-rodada9-abre-a-empurra.html",
+      "texto": "Recomendada: o painel abre ao lado e a página fica um pouco menor; nunca cobre a página nem os botões da faixa laranja (pedido de 18/07). Um painel por vez. É como nas Rodadas 7 e 8. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Para revisar por cima: a página fica igual, mas os botões da faixa somem",
+          "src": "img/15-rodada9-abre-b-por-cima.png"
+        }
+      ],
+      "nome": "Por cima da página",
+      "tela": "telas/15-rodada9-abre-b-por-cima.html",
+      "texto": "O painel abre por cima, com sombra; a página não muda de tamanho. Ruim: cobre a parte da direita da página e, na página com dúvida, os botões “aceitar o corte”, “está certo” e “próxima dúvida” ficam embaixo dele. Custo: médio (peça solta por cima)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Para revisar + Histórico abertos juntos",
+          "src": "img/15-rodada9-abre-c-dois-paineis.png"
+        }
+      ],
+      "nome": "Até dois ao mesmo tempo",
+      "tela": "telas/15-rodada9-abre-c-dois-paineis.html",
+      "texto": "Como o A, mas dá para abrir dois painéis, um embaixo do outro (por exemplo, Para revisar e Histórico); ao abrir um terceiro, o mais antigo fecha. Ruim: cada um fica com metade da altura (em 1280 × 657, uns 260 px) e rola mais. Custo: médio."
+    }
+  ],
+  "ordem": 401,
+  "parte": "Painéis da direita",
+  "pergunta": "Quando você clica num ícone da direita, como o painel aparece?",
+  "quando": "06/10 (rodada 9)",
+  "status": "decidida"
+}

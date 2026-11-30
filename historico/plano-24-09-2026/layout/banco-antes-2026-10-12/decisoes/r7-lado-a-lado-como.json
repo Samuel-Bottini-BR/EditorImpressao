@@ -1,0 +1,45 @@
+{
+  "decisao": "Com o \"lado a lado\" ligado: pares rolando, um embaixo do outro, com as miniaturas em pares.",
+  "explicacao": "Nos dois jeitos as páginas ficam em pares, como um livro aberto (a página 1 fica sozinha, à direita). Muda o jeito de folhear. O botão aparece em cima das páginas, mas vale para o lugar que você escolher acima.",
+  "imgsDecisao": [
+    {
+      "legenda": "Pares rolando",
+      "src": "img/13-rodada7-lado-a-lado-ligado-a-pares-rolando.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Pares rolando, com as miniaturas em pares",
+          "src": "img/13-rodada7-lado-a-lado-ligado-a-pares-rolando.png"
+        }
+      ],
+      "nome": "Pares rolando, um embaixo do outro",
+      "tela": "telas/13-rodada7-lado-a-lado-ligado-a-pares-rolando.html",
+      "texto": "Recomendada: é o mesmo jeito de sempre (a roda do mouse rola), só que de dois em dois, e a coluna de miniaturas também fica em pares. O Kaique não precisa aprender outro jeito. As páginas ficam um pouco menores para caber as duas. Custo: médio."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Agora, com o botão ligado",
+          "src": "img/13-rodada7-lado-a-lado-ligado-b-par-grande.png"
+        },
+        {
+          "legenda": "Como foi mostrado na Rodada 6 (proposta 2)",
+          "src": "img/12-rodada6-proposta-2-livro-aberto.png"
+        }
+      ],
+      "nome": "Um par grande; a roda do mouse vira a página",
+      "tela": "telas/13-rodada7-lado-a-lado-ligado-b-par-grande.html",
+      "texto": "É a proposta 2 da Rodada 6, de que você disse “Gosto”: um par por vez, com régua para ir longe e setas. Ruim: some a coluna de miniaturas e é outro jeito de folhear. Custo: médio."
+    }
+  ],
+  "ordem": 202,
+  "parte": "Livro aberto",
+  "pergunta": "Com o “Ver lado a lado” ligado, como as páginas aparecem?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

@@ -1,0 +1,99 @@
+{
+  "decisao": "Tela cheia dos filtros: o filtro escolhido grande no meio, a fila dos quatro à esquerda, as opções à direita, e a chave \"Comparar com o Original\" que transforma a página no antes e depois com a linha arrastável.",
+  "exemplos": [
+    {
+      "legenda": "O botão que abre: o ícone no título do painel Filtro (o que você escolheu)",
+      "src": "img/17-rodada11-cheia-botao-no-titulo.png"
+    },
+    {
+      "legenda": "Rodada 10, B: um grande + a fila dos outros",
+      "src": "img/16-rodada10-cheia-b-um-grande.png"
+    },
+    {
+      "legenda": "Rodada 10, C: antes e depois, arrastável",
+      "src": "img/16-rodada10-cheia-c-antes-depois.png"
+    },
+    {
+      "legenda": "Os nomes novos no painel: “Limpar a sujeira” em menu com amostra, “Sem limpeza” de fábrica (falta você confirmar)",
+      "src": "img/17-rodada11-base-limpar-menu.png"
+    }
+  ],
+  "explicacao": "Você disse na rodada 10: “ícone no título do painel. e eu gostei da opção 2 e 3, tem como mesclar elas?”. Então o botão que abre é o ícone no título do painel Filtro (primeira imagem ao lado), e fiz três jeitos de juntar a B (o filtro grande no meio, a fila dos quatro à esquerda, as opções à direita) com a C (antes e depois na mesma página, com a linha que se arrasta). Nas três: em cima, “Filtros da página 5”, as setas para trocar de página e Fechar (ou Esc); embaixo, “Aplicar em: só nesta · todas · só nas próximas”, “Fechar sem mudar” e “Usar <filtro>”; as teclas 1 a 4 escolhem o filtro. As telas já usam o que você decidiu: os nomes novos (“Limpar a sujeira”: Sem limpeza · Limpeza bruta · Limpeza cuidadosa: leve, média, forte; “Só as letras”: Guardar a tinta forte · Guardar tudo · Guardar só o texto) e as escolhas em menu com amostra. O limpar aparece em “Sem limpeza” de fábrica, como ficou na página de escolhas (o limpar não liga sozinho com o Preto e branco) — isso ainda falta você confirmar lá. O zoom da tela grande de hoje continua, só não está desenhado.",
+  "imgsDecisao": [
+    {
+      "legenda": "A chave ligada: comparando",
+      "src": "img/17-rodada11-cheia-a-chave-comparando.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Abre como a B: Preto e branco grande, chave desligada",
+          "src": "img/17-rodada11-cheia-a-chave.png"
+        },
+        {
+          "legenda": "Chave ligada: antes e depois na mesma página",
+          "src": "img/17-rodada11-cheia-a-chave-comparando.png"
+        },
+        {
+          "legenda": "Mágico pro na fila, linha arrastada",
+          "src": "img/17-rodada11-cheia-a-chave-magico.png"
+        },
+        {
+          "legenda": "As opções à direita: o menu do “Limpar a sujeira” aberto",
+          "src": "img/17-rodada11-cheia-a-chave-menu.png"
+        }
+      ],
+      "nome": "A — A “um grande”, com a chave “Comparar com o Original”",
+      "tela": "telas/17-rodada11-cheia-a-chave.html",
+      "texto": "Recomendada. Abre igual à B: o filtro escolhido grande no meio, a fila dos quatro à esquerda e as opções dele à direita. Em cima da página, uma chave “Comparar com o Original”: ligada, a página grande vira o antes e depois da C (à esquerda o Original, à direita o filtro, com a linha que se arrasta); desligada, volta a página inteira no filtro. Bom: a página aparece inteira no filtro quando você quer ver como ficou, e o antes e depois está a um clique; é a que muda menos a tela grande de hoje. Ruim: comparar é um clique a mais; só compara com o Original. A chave começa desligada toda vez que a tela abre (detalhe meu; você pode dizer que ela lembre). Custo: médio (a fila e as opções, barato a médio; a linha que se arrasta, médio; a chave, barato)."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Abre em Original × Preto e branco",
+          "src": "img/17-rodada11-cheia-b-sempre.png"
+        },
+        {
+          "legenda": "Mágico pro na fila, linha arrastada",
+          "src": "img/17-rodada11-cheia-b-sempre-magico.png"
+        },
+        {
+          "legenda": "Clicou no Original: a página inteira, sem antes e depois",
+          "src": "img/17-rodada11-cheia-b-sempre-original.png"
+        }
+      ],
+      "nome": "B — Sempre antes e depois; a fila escolhe o lado “depois”",
+      "tela": "telas/17-rodada11-cheia-b-sempre.html",
+      "texto": "A página grande já abre em antes e depois: à esquerda sempre o Original, à direita o filtro que você clica na fila (ou nas teclas 1 a 4). As opções à direita são as do lado “depois”. Clicando no Original, a página fica inteira no Original, sem linha. Bom: a comparação está sempre à vista, sem chave nem clique a mais. Ruim: para ver a página inteira num filtro só, é preciso arrastar a linha até a ponta; o Original na fila serve pouco. Custo: médio (as mesmas peças da A, sem a chave)."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Preto e branco à esquerda × Mágico pro à direita",
+          "src": "img/17-rodada11-cheia-c-dois-lados.png"
+        },
+        {
+          "legenda": "Como abre: Original × Preto e branco",
+          "src": "img/17-rodada11-cheia-c-dois-lados-original.png"
+        },
+        {
+          "legenda": "Aba “Esquerda”: as opções do Preto e branco",
+          "src": "img/17-rodada11-cheia-c-dois-lados-opcoes-esquerda.png"
+        }
+      ],
+      "nome": "C — Antes e depois em que os dois lados se escolhem na fila",
+      "tela": "telas/17-rodada11-cheia-c-dois-lados.html",
+      "texto": "Na fila, cada filtro tem dois botões, “esquerda” e “direita”: dá para comparar Preto e branco × Mágico pro, não só com o Original. Clicar no filtro põe à direita, e o da direita é o que vai ser usado (“Usar <filtro>”, teclas 1 a 4). “⇄ trocar os lados” inverte. Em cima das opções, duas abas mostram as opções da direita ou da esquerda. Abre com o Original à esquerda e o filtro da página à direita. Bom: responde “qual dos dois fica melhor?” direto, sem passar pelo Original. Ruim: mais coisa para o Kaique entender (dois botões em cada filtro e duas abas de opções); com o mesmo filtro dos dois lados não dá para comparar dois ajustes diferentes (por exemplo, Guardar a tinta forte × Guardar tudo) — a tela avisa para escolher outro filtro. Custo: médio, um pouco mais que a A e a B (o programa faz a página em dois filtros ao mesmo tempo, como o “comparar” de hoje já faz)."
+    }
+  ],
+  "ordem": 601,
+  "parte": "Filtro da página",
+  "pergunta": "Como fica a tela cheia dos filtros, juntando a B e a C?",
+  "quando": "07/10 (rodada 11)",
+  "status": "decidida"
+}

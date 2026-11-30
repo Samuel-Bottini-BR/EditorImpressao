@@ -1,0 +1,14 @@
+{
+  "grupo": "Automático",
+  "imagens": [
+    {
+      "legenda": "Automatico completo opcao 1",
+      "src": "img/6-automatico-completo-opcao-1.png"
+    },
+    {
+      "legenda": "Automatico completo opcao 2",
+      "src": "img/6-automatico-completo-opcao-2.png"
+    }
+  ],
+  "ordem": 6
+}

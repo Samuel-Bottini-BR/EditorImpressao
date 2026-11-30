@@ -1,0 +1,75 @@
+{
+  "decisao": "Os três temas ficam: escuro, cinza e claro.",
+  "exemplos": [
+    {
+      "legenda": "Livro aberto, escuro",
+      "src": "img/13-rodada7-tema-escuro-livro-aberto.png"
+    },
+    {
+      "legenda": "Livro aberto, cinza",
+      "src": "img/13-rodada7-tema-cinza-livro-aberto.png"
+    },
+    {
+      "legenda": "Livro aberto, claro",
+      "src": "img/13-rodada7-tema-claro-livro-aberto.png"
+    }
+  ],
+  "explicacao": "Já decidido: o tema é escolhido por quem usa o programa. Falta saber quais ficam. As imagens mostram a mesma tela em cada tema; a página do livro não muda de cor. Na tela clicável, troque o tema no alto, à direita.",
+  "imgsDecisao": [
+    {
+      "legenda": "Escuro",
+      "src": "img/13-rodada7-tema-escuro.png"
+    },
+    {
+      "legenda": "Cinza",
+      "src": "img/13-rodada7-tema-cinza.png"
+    },
+    {
+      "legenda": "Claro",
+      "src": "img/13-rodada7-tema-claro.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Escuro",
+          "src": "img/13-rodada7-tema-escuro.png"
+        },
+        {
+          "legenda": "Cinza",
+          "src": "img/13-rodada7-tema-cinza.png"
+        },
+        {
+          "legenda": "Claro",
+          "src": "img/13-rodada7-tema-claro.png"
+        }
+      ],
+      "nome": "Os três: escuro, cinza e claro",
+      "tela": "telas/13-rodada7-temas-a-os-tres.html",
+      "texto": "Recomendada: custa o mesmo que dois (é só uma lista de cores) e dá mais opção, como você pede. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Escuro",
+          "src": "img/13-rodada7-tema-escuro.png"
+        },
+        {
+          "legenda": "Claro",
+          "src": "img/13-rodada7-tema-claro.png"
+        }
+      ],
+      "nome": "Só o escuro e o claro",
+      "tela": "telas/13-rodada7-temas-b-escuro-e-claro.html",
+      "texto": "Um tema a menos para conferir cada vez que uma tela mudar. Custo: barato."
+    }
+  ],
+  "ordem": 206,
+  "parte": "Aparência",
+  "pergunta": "Quais temas ficam no programa?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

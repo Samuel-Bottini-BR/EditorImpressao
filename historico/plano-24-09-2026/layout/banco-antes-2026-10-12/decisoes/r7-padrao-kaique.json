@@ -1,0 +1,113 @@
+{
+  "decisao": "Ao abrir um livro pela primeira vez: ícones na borda, tudo fechado. Com uma seta para abrir ou fechar a coluna de ícones da direita. A área de trabalho 1 continua disponível como opção.",
+  "explicacao": "Todas estas telas vão existir no programa (você decidiu ter a área de trabalho 1 e os quatro jeitos do menu da direita). Aqui você escolhe só a que aparece de fábrica. Todas estão no tamanho do notebook do Kaique e com as miniaturas embaixo (já decidido). A segunda imagem de cada uma é como ela foi mostrada antes.",
+  "imgsDecisao": [
+    {
+      "legenda": "Ícones na borda, tudo fechado",
+      "src": "img/13-rodada7-padrao-d-icones-fechado.png"
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "a",
+      "imgs": [
+        {
+          "legenda": "Agora, no tamanho do notebook do Kaique",
+          "src": "img/13-rodada7-padrao-a-area1-automatico-aberto.png"
+        },
+        {
+          "legenda": "Como foi mostrada em 28/09 (tela maior)",
+          "src": "img/1-area-de-trabalho-opcao-1.png"
+        }
+      ],
+      "nome": "Área de trabalho 1: o Automático aberto",
+      "tela": "telas/13-rodada7-padrao-a-area1-automatico-aberto.html",
+      "texto": "A primeira versão: menu da direita em sanfona, com o painel Automático aberto (receita, etapas, “Rodar 4 etapas”). Bom: o primeiro passo num livro novo já está à mão. Ruim: as outras partes ficam fechadas embaixo e, nesta tela pequena, o painel precisa rolar. Custo: barato."
+    },
+    {
+      "id": "b",
+      "imgs": [
+        {
+          "legenda": "Agora",
+          "src": "img/13-rodada7-padrao-b-area2-completo.png"
+        },
+        {
+          "legenda": "Como foi mostrada em 28/09 (tela maior)",
+          "src": "img/1-area-de-trabalho-opcao-2-completo.png"
+        }
+      ],
+      "nome": "Área de trabalho 2 “Completo”: tudo aberto em sanfona",
+      "tela": "telas/13-rodada7-padrao-b-area2-completo.html",
+      "texto": "Propriedades, Filtro da página e Para revisar abertos, um embaixo do outro. Bom: tudo à vista. Ruim: muita coisa de uma vez, o painel rola e é a sanfona que não agradou na Rodada 1 (principalmente o “Para revisar”). Custo: barato."
+    },
+    {
+      "id": "c",
+      "imgs": [
+        {
+          "legenda": "Agora",
+          "src": "img/13-rodada7-padrao-c-abas.png"
+        },
+        {
+          "legenda": "Como foi mostrada na Rodada 3",
+          "src": "img/9-padrao-B-completo.png"
+        }
+      ],
+      "nome": "Abas no alto, aberto em “Revisar”",
+      "tela": "telas/13-rodada7-padrao-c-abas.html",
+      "texto": "Recomendada: os nomes das partes ficam escritos (Revisar, Automático, Ajustes, Filtro, Histórico), então o Kaique não precisa adivinhar ícone, e a página fica do mesmo tamanho que nas outras. Custo: barato."
+    },
+    {
+      "id": "d",
+      "imgs": [
+        {
+          "legenda": "Agora",
+          "src": "img/13-rodada7-padrao-d-icones-fechado.png"
+        },
+        {
+          "legenda": "Como foi mostrada na Rodada 3",
+          "src": "img/9-padrao-A-simples.png"
+        }
+      ],
+      "nome": "Ícones na borda, tudo fechado",
+      "tela": "telas/13-rodada7-padrao-d-icones-fechado.html",
+      "texto": "Só a página e uma tira fina de ícones à direita; clicar num ícone abre o painel. Bom: a tela mais limpa. Ruim: sem nomes escritos (aparecem só ao passar o mouse), e a página não fica maior, porque o que limita é a altura da tela. Custo: médio."
+    },
+    {
+      "id": "e",
+      "imgs": [
+        {
+          "legenda": "Agora",
+          "src": "img/13-rodada7-padrao-e-flutuante.png"
+        },
+        {
+          "legenda": "Como foi mostrada em 05/10",
+          "src": "img/7-paineis-da-direita-opcao-3.png"
+        }
+      ],
+      "nome": "Painel flutuante",
+      "tela": "telas/13-rodada7-padrao-e-flutuante.html",
+      "texto": "Os botões dos painéis ficam na barra de cima; o painel abre solto, por cima da área cinza ao lado da página. Bom: a página fica no meio da tela. Ruim: o painel cobre a área em volta da página e, com zoom, pode cobrir a página. Custo: médio."
+    },
+    {
+      "id": "f",
+      "imgs": [
+        {
+          "legenda": "Agora",
+          "src": "img/13-rodada7-padrao-f-pergunta.png"
+        },
+        {
+          "legenda": "Como foi mostrada na Rodada 3",
+          "src": "img/9-padrao-C-pergunta.png"
+        }
+      ],
+      "nome": "O programa pergunta na primeira vez",
+      "tela": "telas/13-rodada7-padrao-f-pergunta.html",
+      "texto": "Na primeira vez aparece “Como você prefere a tela?”: Simples (é a D, painéis fechados) ou Completa (é a C, painéis em abas). Bom: o Kaique escolhe. Ruim: uma pergunta a mais logo no começo, antes de ver o livro. Custo: barato."
+    }
+  ],
+  "ordem": 203,
+  "parte": "Área de trabalho",
+  "pergunta": "O que o Kaique vê ao abrir um livro pela primeira vez?",
+  "quando": "06/10 (rodada 7)",
+  "status": "decidida"
+}

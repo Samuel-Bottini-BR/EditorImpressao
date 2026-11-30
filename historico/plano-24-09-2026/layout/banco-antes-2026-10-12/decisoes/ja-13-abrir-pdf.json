@@ -1,0 +1,13 @@
+{
+  "decisao": "Abrir um livro novo: cartão \"+\" no começo da grade (clicar ou arrastar o PDF em cima dele).",
+  "imgsDecisao": [
+    {
+      "legenda": "A grade com o cartão \"+\"",
+      "src": "img/12-rodada6-proposta-1-livros.png"
+    }
+  ],
+  "ordem": 13,
+  "parte": "Tela inicial",
+  "quando": "06/10",
+  "status": "decidida"
+}

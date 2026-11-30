@@ -1,0 +1,298 @@
+[
+  {
+    "id": "r10-nomes",
+    "ordem": 501,
+    "parte": "Filtro da página",
+    "pergunta": "Que nomes o Kaique entende melhor: os do limpar pontinhos e os dos três jeitos do “Só as letras”?",
+    "explicacao": "Você disse na rodada 9: “o nosso: como o Kaique vai diferenciar qual é qual. e limpar pontinhos, como ele vai saber o que é isso”. Fiz três conjuntos de nomes, cada um com uma ideia, e com a frase curta de ajuda embaixo de cada nome e um desenho simples ao lado (não é página de livro: no limpar, as palavras “fim, ali” com pontinhos de sujeira; no “Só as letras”, linhas de texto, uma gravura, música escura e uma mancha clara). Os fatos usados: “o nosso” apaga todo ponto menor que um tamanho fixo, deixa a borda da letra lisa, mas come pingo do i, vírgula e tracinho de desenho; os do ScanTailor olham se o ponto está perto de uma letra, guardam pingo e pontuação, e pouco/normal/muito é a força (de fábrica: pouco). Nenhum nome fala de programa. Hoje o programa chama a função de “limpar poeirinha”. O nome “Só as letras” ficou igual. Pode misturar: os nomes do limpar de um conjunto e os do “Só as letras” de outro; é só dizer. Cada tela mostra o painel Filtro (fila + partes, como você escolheu) com a parte aberta; o jeito de mostrar as escolhas é a pergunta seguinte. Cada opção tem o print da tela e o print aumentado do painel, para ler fácil.",
+    "exemplos": [
+      {
+        "src": "img/15-rodada9-escolhas-a-bolinhas-pontinhos.png",
+        "legenda": "Rodada 9: os nomes de hoje (desligado · o nosso · do ScanTailor: pouco, normal, muito)"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Conjunto 1: palavras de casa (“Tirar…”)",
+        "texto": "Limpar: “Tirar poeirinha” (perto do “limpar poeirinha” de hoje) — Não tirar · Tirar tudo que é miúdo · Tirar e guardar os pingos (pouco, normal, muito). Só as letras: Tirar só o claro (de fábrica) · Não tirar nada · Tirar tudo, menos o texto. Bom: palavras do dia a dia, todas com o mesmo verbo. Ruim: “miúdo” e “pingos” ainda pedem a frase para entender a diferença. Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-nomes-1-palavras-de-casa.png",
+            "legenda": "Limpar aberto: “Tirar poeirinha”"
+          },
+          {
+            "src": "img/16-rodada10-nomes-1-palavras-de-casa-ampliado.png",
+            "legenda": "Aumentado: os nomes e as frases do limpar"
+          },
+          {
+            "src": "img/16-rodada10-nomes-1-palavras-de-casa-letras.png",
+            "legenda": "Só as letras aberto"
+          },
+          {
+            "src": "img/16-rodada10-nomes-1-palavras-de-casa-letras-ampliado.png",
+            "legenda": "Aumentado: os três jeitos do Só as letras"
+          }
+        ],
+        "tela": "telas/16-rodada10-nomes-1-palavras-de-casa.html"
+      },
+      {
+        "id": "b",
+        "nome": "Conjunto 2: tipos de limpeza (“Limpeza…”, “Guardar…”)",
+        "texto": "Limpar: “Limpar a sujeira” — Sem limpeza · Limpeza bruta · Limpeza cuidadosa (leve, média, forte). Só as letras: Guardar o que é escuro (de fábrica) · Guardar tudo · Guardar só o texto. Bom: nomes curtos; “bruta” × “cuidadosa” se diferenciam de longe. Ruim: “bruta” não diz o que se perde (o pingo do i); isso só está na frase. Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-nomes-2-tipos-de-limpeza.png",
+            "legenda": "Limpar aberto: “Limpar a sujeira”"
+          },
+          {
+            "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-ampliado.png",
+            "legenda": "Aumentado: os nomes e as frases do limpar"
+          },
+          {
+            "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-letras.png",
+            "legenda": "Só as letras aberto"
+          },
+          {
+            "src": "img/16-rodada10-nomes-2-tipos-de-limpeza-letras-ampliado.png",
+            "legenda": "Aumentado: os três jeitos do Só as letras"
+          }
+        ],
+        "tela": "telas/16-rodada10-nomes-2-tipos-de-limpeza.html"
+      },
+      {
+        "id": "c",
+        "nome": "Conjunto 3: o nome diz onde apaga e o que fica",
+        "texto": "Recomendada: o próprio nome diz a diferença, sem precisar ler a frase. Limpar: “Apagar pontos de sujeira” — Não apagar · Apagar todos os pequenos · Apagar só longe das letras (pouco, normal, muito). Só as letras, com o título “Fora do texto achado:” (as gravuras ficam sempre): Fica o escuro (de fábrica) · Fica tudo · Não fica nada. Ruim: são os nomes mais compridos (cabem no painel, mas o resumo da parte fechada sai cortado: “Apagar só lon…”). Custo: barato (só texto).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-nomes-3-onde-apaga.png",
+            "legenda": "Limpar aberto: “Apagar pontos de sujeira”"
+          },
+          {
+            "src": "img/16-rodada10-nomes-3-onde-apaga-ampliado.png",
+            "legenda": "Aumentado: os nomes e as frases do limpar"
+          },
+          {
+            "src": "img/16-rodada10-nomes-3-onde-apaga-letras.png",
+            "legenda": "Só as letras aberto"
+          },
+          {
+            "src": "img/16-rodada10-nomes-3-onde-apaga-letras-ampliado.png",
+            "legenda": "Aumentado: “Fora do texto achado:” e os três jeitos"
+          }
+        ],
+        "tela": "telas/16-rodada10-nomes-3-onde-apaga.html"
+      }
+    ]
+  },
+  {
+    "id": "r10-escolhas-como",
+    "ordem": 502,
+    "parte": "Filtro da página",
+    "pergunta": "Com os nomes novos, como as escolhas aparecem no painel?",
+    "explicacao": "A pergunta 404 de novo, com três jeitos diferentes das bolinhas, dos botões e dos cartõezinhos que você recusou (estão ao lado para comparar). As telas usam os nomes do conjunto 3 (o recomendado na pergunta anterior); se você escolher outro conjunto, os nomes trocam e o jeito fica o mesmo. Em todas, o “de fábrica” aparece em verde e a frase do que está escolhido aparece embaixo. Lembrete: em 05/10 você pediu que os três jeitos do “Só as letras” ficassem à vista.",
+    "exemplos": [
+      {
+        "src": "img/15-rodada9-escolhas-a-bolinhas.png",
+        "legenda": "Rodada 9, recusada: bolinhas"
+      },
+      {
+        "src": "img/15-rodada9-escolhas-b-botoes.png",
+        "legenda": "Rodada 9, recusada: botões lado a lado"
+      },
+      {
+        "src": "img/15-rodada9-escolhas-c-cartoes.png",
+        "legenda": "Rodada 9, recusada: cartõezinhos"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Régua “menos ↔ mais” com marcas",
+        "texto": "Recomendada: uma régua com uma marca por jeito e o nome embaixo de cada marca; embaixo, o desenho e a frase do escolhido. No “Só as letras” a ordem é natural: Fica tudo · Fica o escuro · Não fica nada (“fica mais ↔ fica menos”). No limpar, a régua é Não apagar · pouco · normal · muito (“apaga menos ↔ apaga mais”) e “Apagar todos os pequenos” fica numa caixinha à parte, porque funciona de outro jeito e não é um degrau da mesma régua. Bom: todos os nomes sempre à vista, e o Kaique vê a ordem num olhar. Ruim: no limpar são duas peças (régua + caixinha). Custo: barato a médio (a régua com nomes é peça nova, simples).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-como-a-regua.png",
+            "legenda": "Só as letras: régua fica mais ↔ fica menos"
+          },
+          {
+            "src": "img/16-rodada10-como-a-regua-pontinhos.png",
+            "legenda": "Limpar: régua apaga menos ↔ apaga mais + caixinha “Apagar todos os pequenos”"
+          }
+        ],
+        "tela": "telas/16-rodada10-como-a-regua.html"
+      },
+      {
+        "id": "b",
+        "nome": "Menu com amostra",
+        "texto": "Fechado, uma linha só: o desenho, o nome do escolhido e a seta; embaixo, a frase. Clicando, abre a lista com o desenho, o nome e a frase de cada jeito (no limpar, a força fica dentro do item “Apagar só longe das letras”). Bom: é o mais curto no painel. Ruim: fechado, só mostra o escolhido (você pediu os três à vista); é um clique a mais para trocar. Custo: barato a médio com desenhos fixos; caro se a amostra for a própria página (o programa teria de fazer a página em cada jeito).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-como-b-menu-com-amostra.png",
+            "legenda": "Só as letras: menu fechado"
+          },
+          {
+            "src": "img/16-rodada10-como-b-menu-com-amostra-menu.png",
+            "legenda": "Só as letras: menu aberto"
+          },
+          {
+            "src": "img/16-rodada10-como-b-menu-com-amostra-pontinhos.png",
+            "legenda": "Limpar: menu aberto, com a força dentro"
+          }
+        ],
+        "tela": "telas/16-rodada10-como-b-menu-com-amostra.html"
+      },
+      {
+        "id": "c",
+        "nome": "Perguntas de sim ou não, com chaves",
+        "texto": "No lugar de escolher um nome, o Kaique responde perguntas com chaves de ligar e desligar. Só as letras: “Guardar o que está fora do texto” e, embaixo, “Só o que é escuro como as letras” (as duas ligadas = Fica o escuro; só a primeira = Fica tudo; a primeira desligada = Não fica nada). Limpar: “Apagar os pontos”, “Guardar pingo do i, vírgula e tracinho” e a força. Embaixo, “Fica assim:” mostra o nome do jeito. Bom: cada pergunta diz o que acontece, sem nome para decorar. Ruim: o Kaique precisa pensar em duas chaves para chegar a um jeito; a ajuda e o histórico continuam usando os nomes. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-como-c-perguntas.png",
+            "legenda": "Só as letras: duas chaves"
+          },
+          {
+            "src": "img/16-rodada10-como-c-perguntas-pontinhos.png",
+            "legenda": "Limpar: duas chaves e a força"
+          }
+        ],
+        "tela": "telas/16-rodada10-como-c-perguntas.html"
+      }
+    ]
+  },
+  {
+    "id": "r10-filtros-tela-cheia",
+    "ordem": 503,
+    "parte": "Filtro da página",
+    "pergunta": "Como fica “ver os filtros em tela cheia”?",
+    "explicacao": "Seu pedido na rodada 9: “uma opção para conseguir abrir os filtros para ver um review de como ficaria com cada filtro, abrir em tela cheia, com as opções de cada filtro nessa tela cheia.” Nas três, a tela cheia cobre a janela toda: em cima, “Filtros da página 5”, as setas para trocar de página e Fechar (ou Esc); embaixo, “Aplicar em: só nesta · todas · só nas próximas”, “Fechar sem mudar” e “Usar <filtro>”. Teclas 1 a 4 escolhem o filtro. Onde fica o botão que abre: nas telas, um botão largo logo embaixo da fila de filtros do painel; outro lugar possível é um ícone no título do painel, ao lado do X (as duas imagens ao lado) — diga qual prefere. Bom saber: o programa de hoje já tem uma tela grande (abre clicando num cartão de filtro) com zoom e o “comparar”, que mostra dois filtros lado a lado com o zoom amarrado; o zoom dela continua, só não está desenhado aqui. Nomes do conjunto 3.",
+    "exemplos": [
+      {
+        "src": "img/16-rodada10-cheia-botao.png",
+        "legenda": "O botão que abre: embaixo da fila de filtros (nas telas)"
+      },
+      {
+        "src": "img/16-rodada10-cheia-botao-no-titulo.png",
+        "legenda": "Outro lugar possível: ícone no título do painel"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Grade 2 × 2, com os ajustes de cada filtro",
+        "texto": "Recomendada: as quatro versões da página ao mesmo tempo, cada uma num quadro com os ajustes dela ao lado (Preto e branco: Força do preto, Só as letras e o limpar, em menus curtos; Melhorar: Clareza do fundo; Mágico pro: Intensidade). Clique num quadro para escolher. Bom: é o “ver como ficaria com cada filtro” de uma vez, com as opções de cada um, como você pediu. Ruim: cada página fica menor (uns 170 px de largura); para ver de perto, zoom. Custo: médio (as quatro prévias já existem na aba Filtro; a tela é nova).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-cheia-a-grade.png",
+            "legenda": "Os quatro filtros, cada um com os ajustes"
+          }
+        ],
+        "tela": "telas/16-rodada10-cheia-a-grade.html"
+      },
+      {
+        "id": "b",
+        "nome": "Um grande + a fila dos outros",
+        "texto": "O filtro escolhido grande no meio; à esquerda, os quatro numa fila para trocar; à direita, todas as opções do filtro escolhido (as mesmas do painel, com espaço). Bom: a página grande e as opções completas. Ruim: vê um filtro grande por vez; para comparar, clica um e outro. Custo: barato a médio (é o mais perto da tela grande de hoje).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-cheia-b-um-grande.png",
+            "legenda": "Preto e branco grande, com as opções à direita"
+          },
+          {
+            "src": "img/16-rodada10-cheia-b-um-grande-magico.png",
+            "legenda": "Clicou em Mágico pro na fila"
+          }
+        ],
+        "tela": "telas/16-rodada10-cheia-b-um-grande.html"
+      },
+      {
+        "id": "c",
+        "nome": "Antes e depois, arrastável",
+        "texto": "A mesma página grande: à esquerda o Original (antes), à direita o filtro escolhido (depois), separados por uma linha com uma bolinha branca que se arrasta para os lados. Em cima, escolhe-se o filtro do lado “depois”; à direita, as opções dele. Bom: dá para ver de perto o que o filtro mudou, no mesmo lugar da página. Ruim: compara só dois de cada vez (o Original e um filtro). Custo: médio (a linha arrastável é nova; o “comparar” de hoje mostra os dois lado a lado).",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-cheia-c-antes-depois.png",
+            "legenda": "Original × Preto e branco, linha no meio"
+          },
+          {
+            "src": "img/16-rodada10-cheia-c-antes-depois-magico.png",
+            "legenda": "Original × Mágico pro, linha arrastada"
+          }
+        ],
+        "tela": "telas/16-rodada10-cheia-c-antes-depois.html"
+      }
+    ]
+  },
+  {
+    "id": "r10-para-revisar-troca",
+    "ordem": 504,
+    "parte": "Para revisar",
+    "pergunta": "No “Para revisar”, como fica o botão que troca entre “por página” e “por motivo”?",
+    "explicacao": "Seu pedido na rodada 9: “Eu posso ter a opção 1 e 2 e ter algum botão que eu possa mudar nesse menu entre elas.” As duas listas são as da rodada 9 (A por página, com miniatura; B juntas pelo motivo, com os números das páginas). Nas telas o painel abre em “por página”; qual vem de fábrica, e se o programa lembra a última escolha, você diz.",
+    "exemplos": [
+      {
+        "src": "img/15-rodada9-revisar-a-por-pagina.png",
+        "legenda": "Rodada 9, opção 1: lista por página"
+      },
+      {
+        "src": "img/15-rodada9-revisar-b-por-motivo.png",
+        "legenda": "Rodada 9, opção 2: juntas pelo motivo"
+      }
+    ],
+    "opcoes": [
+      {
+        "id": "a",
+        "nome": "Abas “Por página | Por motivo”",
+        "texto": "Recomendada: duas abas no alto do painel, a escolhida sublinhada em azul. Bom: os dois nomes sempre à vista e um clique para trocar; é o jeito mais comum. Ruim: gasta uma linha de altura (uns 36 px). Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-revisar-a-abas.png",
+            "legenda": "Aba Por página"
+          },
+          {
+            "src": "img/16-rodada10-revisar-a-abas-motivo.png",
+            "legenda": "Aba Por motivo"
+          }
+        ],
+        "tela": "telas/16-rodada10-revisar-a-abas.html"
+      },
+      {
+        "id": "b",
+        "nome": "Chave “Juntar pelo motivo”",
+        "texto": "Uma chave de ligar e desligar no alto: desligada, uma linha por página; ligada, um bloco por motivo. Embaixo do nome, uma frase diz o que está valendo. Bom: parece com as outras chaves do programa. Ruim: o nome da outra lista não aparece; o Kaique precisa entender que “desligado” é por página. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-revisar-b-chave.png",
+            "legenda": "Chave desligada: por página"
+          },
+          {
+            "src": "img/16-rodada10-revisar-b-chave-motivo.png",
+            "legenda": "Chave ligada: por motivo"
+          }
+        ],
+        "tela": "telas/16-rodada10-revisar-b-chave.html"
+      },
+      {
+        "id": "c",
+        "nome": "Menu “Mostrar”",
+        "texto": "Uma linha “Mostrar: por página, na ordem do livro” com a seta; clicando, abre um menu com as duas listas e a frase de cada uma. Bom: cabe mais jeitos no futuro sem gastar espaço. Ruim: a outra lista fica escondida até abrir o menu; um clique a mais. Custo: barato.",
+        "imgs": [
+          {
+            "src": "img/16-rodada10-revisar-c-menu.png",
+            "legenda": "Menu fechado: por página"
+          },
+          {
+            "src": "img/16-rodada10-revisar-c-menu-aberto.png",
+            "legenda": "Menu aberto"
+          },
+          {
+            "src": "img/16-rodada10-revisar-c-menu-motivo.png",
+            "legenda": "Escolheu Por motivo"
+          }
+        ],
+        "tela": "telas/16-rodada10-revisar-c-menu.html"
+      }
+    ]
+  }
+]
