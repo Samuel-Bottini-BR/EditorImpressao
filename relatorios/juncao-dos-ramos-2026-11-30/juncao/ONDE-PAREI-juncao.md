@@ -139,3 +139,121 @@ Programa `scripts/juntar_a_mao.py`: lê as três versões do git (ponto comum `6
 Testes de documentos rodados aqui depois da junção (um arquivo por vez): `test_conferir_memoria.py` 11 passaram;
 `test_conferencias_pacote.py` 25 passaram, 1 falhou (o da tabela, por causa de `ferramentas/`; ver passo 7). O
 `memoria/conferir_memoria.py` diz "Tudo certo." (0 links quebrados, 0 de 285 entradas do Registro sem ficha).
+
+### Passo 9 — as cópias repetidas (feito, `3f283ffa`)
+`scripts/copias_repetidas.py` → `copias-repetidas.md`: **12 arquivos trazidos** já tinham cópia igual (mesma soma do
+git) noutro caminho da obra, em **16 pares**. O inventário mostrou só a primeira cópia de cada um; três têm mais de uma
+(`escolha-B-tamanho-do-scan.png` 2, `menus.py` 3, `base.py` 2). Nenhum outro arquivo trazido tem cópia.
+
+### Passo 10 — as provas 1 a 7 (feito; programa `scripts/conferir_juncao.py`, commit `f07a3ba9`)
+
+No commit de partida (`python conferir_juncao.py 5cebbf39`): **provas 1 a 4 FALHAM** (1: faltam 1190 e 20 com soma
+diferente; 2: 0 de 785 no repositório; 3: faltam 42, 244 e 2 linhas; 4: a ferramenta não existe). As provas 5 a 7 olham
+o que mudou desde a partida, então no próprio commit de partida passam sem nada para olhar; para mostrar que acusam,
+rodei `--partida 66a91d44 5cebbf39` (o que a obra mudou desde o ponto comum): **5, 6 e 7 FALHAM** (247 arquivos do
+programa e os `.py` da raiz; os 7 "não trazer" mexidos; 2319 fora do Dentro).
+
+Na ponta (`python conferir_juncao.py HEAD`, em `f07a3ba9`):
+
+- Prova 1: PASSA — 1210 conferidos (1200 + 10); faltam 0; soma diferente 0.
+- Prova 2: PASSA — 785 no disco, 785 no repositório; faltam 0, a mais 0, soma diferente 0 (soma pelo
+  `git hash-object --path=`, mesmo filtro do git).
+- Prova 3: PASSA — `CLAUDE.md`: 860 linhas exigidas, faltam 0 (apagadas por um lado: as 2 linhas "O que mostra" que o
+  `fase-1` trocou, e que continuam no resultado porque a obra as tem); `PLANO-DEFINITIVO.md`: 927 exigidas, faltam 0
+  (apagada por um lado: a linha de 06/10/2026 com caracteres de controle, trocada pelo `fase-1`); `2.1.md`: 115
+  exigidas, faltam 0, nenhuma apagada.
+- Prova 4: PASSA — a diferença para o original são só as 6 linhas esperadas (a raiz não tem
+  `rodar_suite_por_arquivo.py`):
+
+      -Uso: .venv\Scripts\python.exe rodar_suite_por_arquivo.py <raiz da cópia> <pasta de saída>
+      +Movido da raiz para ferramentas/ em 30/11/2026 (resposta do Samuel).
+      +
+      +Uso: .venv\Scripts\python.exe ferramentas\rodar_suite_por_arquivo.py <raiz da cópia> <pasta de saída>
+      -PY = str(Path(__file__).resolve().parent / ".venv" / "Scripts" / "python.exe")
+      +PY = str(Path(__file__).resolve().parent.parent / ".venv" / "Scripts" / "python.exe")
+
+- Prova 5: PASSA — programa no diff (`core ui tests regras_dos_agentes ganchos`): 0; `.py` da raiz no diff: 0.
+- Prova 6: PASSA — os 8 da lista: nenhum mexido; `m.txt` (procurado pela soma, em qualquer caminho): ausente;
+  `relatorios/disco-c/`: ausente; nenhum dos 7 iguais com outro nome.
+- Prova 7: PASSA — 2013 arquivos no diff (1200 + 3 + 10 + 785 + 1 + 14 da pasta `juncao/`); fora do Dentro: 0.
+
+## Entrega
+
+1. **Pronto para a conferência (item 4), com um bloqueio conhecido para o item 5:** tudo o que a ordem pede está no
+   ramo `juncao-2026-11-30` e as 7 provas passam; mas o GitHub vai acusar 1 teste (a tabela de arquivos não conhece a
+   pasta nova `ferramentas/`), cujo conserto está fora do "Dentro" desta ordem.
+
+2. **Cada parte, com as contas do programa:**
+   - **Varredura de segredo:** 785 arquivos lidos (307 texto, 477 imagem, 1 .zip com 48 nomes; 230 trechos de texto em
+     base64 decodificados). Forma de segredo: 0. Arquivos .env/.pem/.pfx/.p12/.key: 0. Palavra inteira: 74 "senha" +
+     "password"/"secret" da biblioteca React — falsos alarmes, com o motivo. Nenhum segredo de verdade.
+   - **Os 1.200 "trazer igual":** 1200 trazidos do `fase-1` (1180 novos, 20 por cima de arquivos que a obra não mexeu
+     desde o ponto comum). Prova 1: 0 faltando, 0 com soma diferente.
+   - **A triagem:** 10 trazidos de `triagem-regras-2026-11-27`. Prova 1: 0 faltando, 0 diferentes.
+   - **A cópia do plano:** 785 arquivos em `historico/plano-24-09-2026/`, mesma árvore. Prova 2: 0 a mais, 0 a menos,
+     0 com soma diferente.
+   - **A ferramenta:** `ferramentas/rodar_suite_por_arquivo.py`; 3 mudanças (linha "Movido...", "Uso:", caminho do
+     Python). Raiz sem o arquivo. Documentos que citam o caminho antigo: listados no passo 7 (histórico, linhas 2519,
+     2696, 2726; um docstring em `relatorios/quadrados-c-2026-11-10/`; e a tabela do porteiro, que é programa).
+   - **Os 3 juntados:** `CLAUDE.md` 819 → 864 linhas (42 do `fase-1` marcadas + 3 de fecho); `PLANO-DEFINITIVO.md`
+     683 → 926 linhas (= versão do `fase-1`, que já tinha a única linha nova da obra); `memoria/itens/2.1.md` 103 → 114
+     (2 do `fase-1` + 9 da obra). Prova 3: 0 linhas faltando nos três.
+   - **Os 12 pares:** 12 arquivos trazidos com cópia igual na obra, 16 pares (3 arquivos com mais de uma cópia).
+
+3. **Provas 1 a 7:** todas PASSAM na ponta; 1 a 4 falham na partida; 5 a 7 falham quando apontadas para uma mudança
+   que inclui programa (detalhe acima).
+
+4. **Prova de leitura:** no começo deste arquivo. **Decisões → como cumpri cada uma:**
+   - Condição do Samuel ("não faltar coisa ... não ser trazido coisa errada"): as listas saem do inventário por programa;
+     provas 1, 2, 3 (nada faltou), 6 e 7 (nada errado entrou).
+   - Plano, passo 0, item 3 (trazer igual copiados; juntar à mão mantendo as duas histórias; CLAUDE.md com a obra como
+     base e o trazido marcado; nenhuma limpeza além da marca): passos 4, 5, 8; prova 3; a marca está na primeira linha
+     do único pedaço só do `fase-1`; nada da obra saiu do CLAUDE.md (diff: só acréscimos, 45 linhas).
+   - Adendo 1, A1 (programa = core, ui, tests, regras_dos_agentes, ganchos, .py da raiz; os scripts chegam idênticos):
+     prova 5 (0 arquivos do programa no diff) e prova 1 (os 47 scripts estão entre os 1200, com a mesma soma).
+   - Resposta 1 (trazer a cópia do plano para o histórico, varredura antes): passos 3 e 6; prova 2.
+   - Resposta 2 (ferramenta em `ferramentas/`, caminho ajustado): passo 7; prova 4. Ressalva: o porteiro conta
+     `ferramentas/` como programa pela regra dele ("todo o resto conta como programa, inclusive pasta nova") — mas não
+     acha nada no arquivo (teste de exceções passa); e a tabela de arquivos não tem linha para ele (1 teste falha).
+   - Resposta 3 (lista dos 12 pares): passo 9, `copias-repetidas.md`.
+   - D-886 / D-605 (nenhuma linha de código muda; nada já escolhido muda): prova 5; nenhum teste antigo mudado.
+   - D-793 (sem abrir agente): nenhum agente aberto.
+
+5. **O que não deu para conferir:**
+   - O GitHub não foi disparado (é o item 5, da gerente). Rodei aqui, um arquivo por vez, só os testes que leem os
+     documentos ou a lista de arquivos do git: `test_conferencias_pacote.py` (25 passam, **1 falha**: a tabela),
+     `test_conferencias_excecoes.py` (14 passam: o porteiro no repositório inteiro não acha nada novo),
+     `test_conferir_memoria.py` (11 passam). O resto da suíte não foi rodado aqui.
+   - Nas imagens da cópia do plano só o nome foi olhado (como a ordem manda).
+   - O programa não foi aberto (nenhum arquivo dele mudou; a ordem proíbe abrir janela).
+   - Fora do projeto ficou um arquivo meu: `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py` (cópia do original do
+     `rodar_suite_por_arquivo.py`, 2366 bytes, usada para comparar). Não apaguei (regra: nada se apaga fora do projeto).
+
+   **Perguntas para o Samuel:**
+
+   *O programinha que roda os testes um arquivo por vez, agora na pasta de ferramentas.* Ele foi para a pasta
+   "ferramentas", como você pediu. O programa tem uma lista de todos os arquivos do projeto, que diz que regras cada
+   arquivo segue; essa lista ainda conhece o programinha só no lugar antigo, solto na pasta principal. Um teste do
+   GitHub confere essa lista e vai dar vermelho até ela ganhar uma linha para o lugar novo. Isso é defeito de
+   arrumação, não do programa: nada muda para o Kaique nem no livro. Mexer nessa lista é mexer no programa, e esta
+   junção não pode.
+   **O que você escolhe:** (1) *Sugestão:* a gerente acrescenta a linha do lugar novo na lista (e tira a do lugar
+   antigo), numa ordem própria, antes de rodar o GitHub — uma linha, sem mudar nada do que o programa faz; (2) o
+   programinha volta para a pasta principal, como estava (aí o teste passa, mas ele volta a contar como programa);
+   (3) só comentário.
+
+6. **Ideias e bugs vistos no caminho (sem consertar):**
+   - *Bug (30/11/2026, documentos):* sete arquivos `.md` têm caracteres de controle no lugar de barras invertidas
+     (`\f` e `\b` viraram "avanço de página" e "apagar"), o mesmo defeito que o `fase-1` consertou numa linha do plano:
+     `relatorios/brasao-2026-11-17/relatorio.md`, `relatorios/fase2-itens/ONDE-PAREI.md`,
+     `relatorios/frente-kaique-2026-11-16/disco-cheio/relatorio.md`, `terceiros/scantailor-advanced/LEIA-ME.md` e as três
+     cópias antigas do plano em `historico/plano-24-09-2026/PLANO-DEFINITIVO.antes-*.md` (estas, de propósito, iguais
+     ao original do Samuel). Achado com `git grep -P` procurando esses dois caracteres.
+   - *Ideia:* a regra do porteiro "toda pasta nova conta como programa" e a definição do Samuel no Adendo 1 ("programa"
+     = 5 pastas + `.py` da raiz) não dizem a mesma coisa para `ferramentas/`; o passo 4 (regras) pode alinhar as duas.
+   - *Ideia:* no CLAUDE.md juntado ficaram duas listas das abas da Central ("O que mostra"), a velha e a nova marcada;
+     o passo 4 fica com uma.
+
+   **Commits (ramo `juncao-2026-11-30`, todos com push):** `de286d86` varredura · `2fa5a407` os 1200 · `83fb95a1` a
+   triagem · `04815dfb` a cópia do plano · `ffdaf9da` a ferramenta · `1a05f1c3` os 3 juntados · `3f283ffa` as cópias
+   repetidas · `f07a3ba9` o programa das provas · e o commit seguinte, com este ONDE-PAREI e a entrega.
