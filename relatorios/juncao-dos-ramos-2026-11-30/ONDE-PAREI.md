@@ -35,3 +35,19 @@ Respostas do Samuel de 30/11, palavra por palavra: `respostas-do-samuel-2026-11-
 
 ## Parte do agente do inventário
 (o agente escreve daqui para baixo; não apaga a parte da gerente)
+
+### Decisões que esta tarefa precisa cumprir
+- Adendo 1, A1 (30/11): "Os 48 scripts de relatórios e da Central vêm junto, iguais, como documentos. A prova passa a ser 'nenhum arquivo do programa mudou'".
+- Passo 0, item 1: "Vai ao Samuel antes de qualquer coisa ser trazida." · D-886: "Nenhuma linha de código muda até lá." · D-605 · D-793 (não abrir agente).
+
+### Como fica para quem usa e no livro
+Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
+
+### Entrega
+1. **Pronto** para a conferência do agente novo (eu não confiro o que fiz): as contas 1 a 6 passam.
+2. Criei, só nesta pasta: `inventario.md`, `inventario.html`, `scripts/inventario.py` (gera), `scripts/conferir.py` (as contas), `scripts/gerar_html.py`. Commits: ver `git log` desta pasta (um por etapa).
+3. Conferência (fim do inventario.md): 1) tabela fase-1 = 1212 = git; triagem 10 = 10. 2) 0 sem classificação. 3) trazer igual 1200 + juntar à mão 3 + não trazer 8 + dúvida 1 = 1212. 4) 47 scripts de documentos = 47 na tabela 2 (mais `rodar_suite_por_arquivo.py` à parte). 5) 0 arquivos do programa no diff do fase-1. 6) obra: 0 arquivos fora da pasta Dentro.
+4. Cumpri A1: os 47 scripts estão como "trazer igual" (nenhum igual já existia na obra); o rodar_suite ficou como dúvida; nenhuma linha de código tocada.
+5. Não deu para conferir: o `.html` não foi aberto numa janela (regra de não abrir nada na tela dele), só a tabela está em bloco com rolagem. A obra mudou 2308 arquivos (a gerente disse 2306: os dois commits dela depois). Soltos: só os 4 de `relatorios/disco-c/` (nomes, sem abrir).
+   Achados: `.claude/m.txt` (fase-1) é mensagem de commit esquecida (proposta: não trazer). 12 arquivos "trazer igual" têm cópia de mesma soma em outro caminho da obra (anotado na linha; o Samuel decide). Na segunda cópia do plano: DECISOES.md é igual à obra e diferente do fase-1; ESTADO-ATUAL.md igual ao fase-1 e diferente da obra; PLANO-DEFINITIVO.md igual ao fase-1 e diferente da obra. Os 4 agentes (.claude/agents) e 3 relatórios mudaram nos dois ramos mas ficaram idênticos: "não trazer".
+6. Nada consertado. Sem bugs novos.
