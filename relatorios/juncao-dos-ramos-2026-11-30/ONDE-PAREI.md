@@ -121,3 +121,14 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   `conferencia-juncao/` sem commit, com os programas que começou. Nada foi gravado fora dela.
 - **Ao retomar:** continuar o mesmo agente (ele guarda o que já leu) ou, se não der, abrir um novo com a mesma ordem;
   a pasta sem commit fica como está até lá.
+
+### 30/11/2026 — conferência da junção recebida (`ffdabc97`)
+- Retomada com o mesmo agente depois da pausa ("pode continuar"). Veredito dele: **tudo o que a junção trouxe bate**
+  ((b) arquivos, os 3 juntados, (c) programa, (d) abrem, varredura, 16 pares, testes). O único "não bate" é a prova (a):
+  **25 números de decisão nunca existiram no Livro (D-502 a D-519 e D-533 a D-539)**. A gerente conferiu: não aparecem
+  em nenhum arquivo nem no histórico do git, e a auditoria de 27/10 (`relatorios/obra-auditoria-escolhas/auditoria.md`,
+  item 3) já dizia "números pulados". Não é decisão perdida: é numeração pulada em 27/10.
+- Ressalvas dele no CLAUDE.md juntado (ficam para o passo 4 limpar, como o plano manda): as duas listas das abas da
+  Central lado a lado (a nova com a marca), e 3 linhas "Fonte: ..." repetidas dentro do pedaço marcado.
+- A gerente conferiu: `git diff --name-only 118a22a0..HEAD` só mostra a pasta dele.
+- **Item 5:** rodada inteira do GitHub no ramo `juncao-2026-11-30` disparada pela gerente.
