@@ -100,7 +100,9 @@ class Prova:
         c = self.copia(ramo)
         (c / f"trabalho-{ramo}.txt").write_text("feito\n", encoding="utf-8")
         git.commit_de_tudo(c, "trabalho")
-        git._rodar(self.r.raiz, "merge", "-q", "--no-ff", "-m", "junta", ramo)
+        # O repositório de prova não tem nome de quem faz o commit (o GitHub também não): o mesmo nome de prova dos
+        # commits de prova (`_rodar_para_escrever`).
+        git._rodar_para_escrever(self.r.raiz, "merge", "-q", "--no-ff", "-m", "junta", ramo)
 
     def gravar(self, nome: str, texto: str, pasta: str = PASTA, ramo_da_copia: str | None = None) -> Path:
         """Grava a ordem (trocando {COPIA} pela cópia do ramo dela e {RAIZ} pela pasta principal de prova).
@@ -207,7 +209,11 @@ def test_ordem_mal_preenchida_e_recusada(prova, nome, base, de, para, frase):
     assert frase in _recusas(r), f"{nome}: esperava \"{frase}\" e veio:\n{_recusas(r)}"
 
 
-def test_ordem_que_nao_esta_no_git_e_ilegivel(tmp_path):
+def test_ordem_que_nao_esta_no_git_e_ilegivel(tmp_path, monkeypatch):
+    # No GitHub a pasta temporária fica DENTRO da cópia do projeto: o git subiria até ela. O teto do git
+    # (GIT_CEILING_DIRECTORIES, documentação do git) faz a pasta da prova ficar fora de qualquer repositório.
+    # O teto é a pasta de cima: o git olha a pasta da prova e não sobe para a de cima (conferido no Git Bash).
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
     fora = tmp_path / "ORDEM-solta.md"
     fora.write_text(BASES[CERTA], encoding="utf-8")
     assert "não está numa cópia do git" in _recusas(ordem.conferir(fora))
