@@ -177,13 +177,19 @@ def sem_linha(caminhos) -> list[str]:
     return [c for c in caminhos if not etiquetas_do_arquivo(c)[1]]
 
 
-def etiquetas_do_trabalho(arquivos: list[str], raiz: Path | str) -> tuple[set, list[str]]:
+def etiquetas_do_trabalho(arquivos: list[str], raiz: Path | str,
+                          pular_pasta_do_relatorio: bool = True) -> tuple[set, list[str]]:
     """As etiquetas de um trabalho (a lista de arquivos do pedido) e os avisos de arquivo fora da tabela.
 
     Arquivo novo vem com "novo:" na frente (não há conteúdo para ler ainda). Uma pasta (termina em "/") vale por todos
     os arquivos que o git conhece nela; pasta nova vale pelo próprio nome. A pasta de relatório do próprio trabalho
     (`relatorios/<trabalho>/`) não dá etiqueta: todo trabalho tem uma. O lugar único dessa conta: o montador do
-    pacote e o formulário da entrega chamam esta função.
+    pacote, o formulário da entrega e a tabela de erros (`erros.py`) chamam esta função.
+
+    `pular_pasta_do_relatorio` (padrão True, o jeito do pacote de regras): com False, a pasta do relatório conta como
+    qualquer pasta. A tabela de erros usa False, porque nela a pasta do relatório é muitas vezes o serviço inteiro
+    (pergunta, investigação) e pular apagava os erros de pergunta (conferência do passo 3, 01/12/2026). Arriscado:
+    mudar o padrão (o pacote de regras passaria a receber as regras de pergunta em todo trabalho).
 
     Arquivo que ainda não existe não tem conteúdo para ler, então vale só o nome, pela tabela (achado N8 da segunda
     volta de quem quebrou: pelo título do pedido, "desinstalar limpo" ou "publicar" não davam a etiqueta). Se o
@@ -197,7 +203,7 @@ def etiquetas_do_trabalho(arquivos: list[str], raiz: Path | str) -> tuple[set, l
     for a in arquivos:
         novo = a.startswith("novo:")
         caminho = a.removeprefix("novo:").replace("\\", "/")
-        if caminho.endswith("/") and caminho.startswith("relatorios/"):
+        if pular_pasta_do_relatorio and caminho.endswith("/") and caminho.startswith("relatorios/"):
             continue      # a pasta do relatório do próprio trabalho não conta (todo trabalho tem uma; proposta §3)
         alvos = [caminho]
         if caminho.endswith("/"):

@@ -11,7 +11,10 @@ Onde está cada coisa (um lugar só para cada uma; CLAUDE.md §11.12):
   - a lista fechada dos tipos de serviço: `TIPOS_DE_SERVICO`, aqui (regra do programa, não dado). A trava da ordem
     (passo 2) importa esta constante e `normalizar_tipo`, sem copiar;
   - o vocabulário das etiquetas de arquivo: `catalogo.ETIQUETAS`, importado (`VOCABULARIO`);
-  - "arquivos → etiquetas": `tabela_arquivos.etiquetas_do_trabalho`, chamada (a mesma conta do pacote e do formulário);
+  - "arquivos → etiquetas": `tabela_arquivos.etiquetas_do_trabalho`, chamada (a mesma conta do pacote e do formulário),
+    com `pular_pasta_do_relatorio=False`: aqui a pasta do relatório conta (ela é muitas vezes o serviço inteiro);
+  - o texto de cada etiqueta para o Samuel: `ONDE_EM_PALAVRAS`, com as mesmas chaves do vocabulário (a conferência
+    recusa se não tiver: uma etiqueta nova sem texto nunca chega à proposta);
   - "o caminho escrito de vários jeitos": `normalizar_caminho`, antes da tabela;
   - "os dados valem?": `conferir`, chamada ao carregar, no `acrescentar`, na linha de comando e no teste da lista toda;
   - "quais erros neste serviço": `erros_possiveis`.
@@ -64,7 +67,9 @@ TIPOS_DE_SERVICO = {
     "juntar ramos": "juntar as cópias do projeto",
 }
 
-# As etiquetas de arquivo em palavras, para a proposta ao Samuel (§11.13: sem palavra de dentro).
+# As etiquetas de arquivo em palavras, para a proposta ao Samuel (§11.13: sem palavra de dentro). O texto do
+# vocabulário (`catalogo.ETIQUETAS`) é para os agentes ("tela (ui/)"), por isso o texto para o Samuel mora aqui; as
+# chaves têm de ser as mesmas do vocabulário, e `conferir` recusa se não forem (achado 2 da conferência, 01/12).
 ONDE_EM_PALAVRAS = {
     "TODO": "em qualquer parte",
     "TELA": "nas telas",
@@ -114,12 +119,16 @@ def conferir(dados) -> list[str]:
     """Os motivos para recusar os dados (lista vazia = tudo certo). Confere todos os erros, sem filtro.
 
     Recusa: campo que falta ou sobra; texto vazio; erro sem etiqueta de arquivo ou de serviço; etiqueta fora do
-    vocabulário; tipo fora da lista fechada; situação diferente de "proposta"/"confirmada"; código repetido; família
+    vocabulário; vocabulário e `ONDE_EM_PALAVRAS` com chaves diferentes; tipo fora da lista fechada; situação diferente de "proposta"/"confirmada"; código repetido; família
     apontando para código que não existe.
     """
+    motivos = [f"etiqueta {t!r} sem texto para o Samuel em ONDE_EM_PALAVRAS" for t in VOCABULARIO
+               if t not in ONDE_EM_PALAVRAS]
+    motivos += [f"ONDE_EM_PALAVRAS tem {t!r}, que não está no vocabulário" for t in ONDE_EM_PALAVRAS
+                if t not in VOCABULARIO]
     if not isinstance(dados, dict):
-        return ["o arquivo não tem o formato esperado (um objeto com 'erros')"]
-    motivos = [f"campo desconhecido no topo: {k!r}" for k in dados if k not in CAMPOS_DO_TOPO]
+        return motivos + ["o arquivo não tem o formato esperado (um objeto com 'erros')"]
+    motivos += [f"campo desconhecido no topo: {k!r}" for k in dados if k not in CAMPOS_DO_TOPO]
     lista = dados.get("erros")
     if not isinstance(lista, list) or not lista:
         return motivos + ["falta a lista 'erros'"]
@@ -218,8 +227,9 @@ def erros_possiveis(arquivos: list[str], tipo: str, raiz: Path | str = RAIZ,
     """Os erros que podem acontecer num serviço (os arquivos do "Dentro" e o tipo), na ordem dos dados, e os avisos
     da tabela dos arquivos (arquivo fora da tabela recebe todas as etiquetas, e a gerente é avisada).
 
-    Arquivo novo pode vir com "novo:" na frente, como no pedido do pacote. Recusa tipo desconhecido, serviço sem
-    arquivo, caminho fora da cópia e dados que não passam na conferência.
+    Arquivo novo pode vir com "novo:" na frente (maiúscula ou minúscula), como no pedido do pacote. A pasta do
+    relatório (`relatorios/<serviço>/`) conta como qualquer pasta. Recusa tipo desconhecido, serviço sem arquivo,
+    caminho fora da cópia e dados que não passam na conferência.
     """
     tipo = normalizar_tipo(tipo)
     if not arquivos:
@@ -232,10 +242,12 @@ def erros_possiveis(arquivos: list[str], tipo: str, raiz: Path | str = RAIZ,
             raise DadosInvalidos(motivos)
     normalizados = []
     for a in arquivos:
-        novo = isinstance(a, str) and a.strip().startswith("novo:")
-        caminho = a.strip().removeprefix("novo:") if novo else a
+        # "novo:" sem ligar para maiúscula, como o resto do caminho (achado 3 da conferência, 01/12); para a tabela
+        # vai sempre minúsculo, o jeito que ela reconhece.
+        novo = isinstance(a, str) and a.strip()[:5].casefold() == "novo:"
+        caminho = a.strip()[5:] if novo else a
         normalizados.append(("novo:" if novo else "") + normalizar_caminho(caminho, raiz))
-    tags, avisos = tabela_arquivos.etiquetas_do_trabalho(normalizados, raiz)
+    tags, avisos = tabela_arquivos.etiquetas_do_trabalho(normalizados, raiz, pular_pasta_do_relatorio=False)
     lista = [e for e in dados["erros"]
              if tipo in e["servicos"] and ("TODO" in tags or "TODO" in e["arquivos"] or tags & set(e["arquivos"]))]
     return lista, avisos
@@ -258,18 +270,30 @@ def acrescentar(erro: dict, arquivo: Path | str = ARQUIVO_DOS_DADOS) -> None:
 
 
 def texto_da_proposta(dados: dict) -> str:
-    """A proposta das etiquetas para o Samuel (CLAUDE.md §11.13), contada e montada a partir dos dados."""
+    """A proposta das etiquetas para o Samuel (CLAUDE.md §11.13), contada e montada a partir dos dados.
+
+    Só roda sobre dados conferidos (recusa os outros): assim uma etiqueta sem texto nunca vira KeyError aqui.
+    """
+    motivos = conferir(dados)
+    if motivos:
+        raise DadosInvalidos(motivos)
     lista = dados["erros"]
     propostas = sum(e["etiquetas"] == "proposta" for e in lista)
     todos_os_tipos = set(TIPOS_DE_SERVICO)
     linhas = [
         "# Onde cada tipo de erro costuma acontecer: proposta para você confirmar",
         "",
-        "**Do que se trata.** É a lista dos tipos de erro que os agentes já cometeram (os da revisão de 27/11 e os "
-        "dois anotados em 30/11). Cada um ganhou uma marca dizendo em que parte do projeto e em que tipo de serviço "
-        "ele costuma acontecer. Com essa marca, um programa diz, antes de cada serviço, só os erros que podem "
-        "acontecer nele. A gerente põe essa lista na ordem do agente, e a conferência da entrega olha só esses. "
-        "No programa do Kaique nada muda.",
+        "**Do que se trata.** Esta é a lista dos erros que os agentes já cometeram. Ela vem da revisão de 27/11 e "
+        "de dois erros anotados em 30/11.",
+        "",
+        "- **De onde veio:** o plano da construção que você aprovou em 30/11 pede que cada erro diga onde costuma "
+        "acontecer, e que você confirme essas marcas de uma vez.",
+        "- **Para que serve:** antes de cada serviço, um programa vai separar só os erros que podem acontecer naquele "
+        "tipo de serviço. Um erro só é cobrado do agente quando o serviço é de um tipo marcado na linha dele.",
+        "- **Quando passa a valer:** a gerente já pode usar a lista ao escrever cada ordem. A conferência da entrega "
+        "vai olhar só esses erros quando a trava das ordens estiver pronta.",
+        "- **Você continua no controle:** dá para mudar a marca de um erro depois, a qualquer hora. No programa do "
+        "Kaique nada muda.",
         "",
         f"**Situação de agora.** São {len(lista)} tipos de erro; {propostas} estão como proposta, esperando você.",
         "",

@@ -328,9 +328,8 @@ def test_achado2_o_texto_das_etiquetas_tem_as_mesmas_chaves_do_vocabulario():
 def test_achado2_etiqueta_nova_sem_texto_e_recusada_e_nao_vira_keyerror(monkeypatch):
     """Bug de 01/12/2026 (conferência do passo 3, bug 2): uma etiqueta nova no vocabulário, usada num erro, passava na
     conferência e a proposta quebrava com KeyError. Agora a conferência recusa, com o motivo."""
-    vocabulario = dict(erros.VOCABULARIO, NOVA="etiqueta nova")
-    monkeypatch.setattr(erros, "VOCABULARIO", vocabulario)
-    dados = _dados_com(_erro_bom(arquivos=["NOVA"]))
+    dados = _dados_com(_erro_bom(arquivos=["NOVA"]))        # montado antes de a etiqueta existir
+    monkeypatch.setattr(erros, "VOCABULARIO", dict(erros.VOCABULARIO, NOVA="etiqueta nova"))
     assert any("NOVA" in m for m in erros.conferir(dados))
     with pytest.raises(erros.DadosInvalidos):
         erros.texto_da_proposta(dados)
