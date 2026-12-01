@@ -37,3 +37,32 @@ resumo, crítica, "sim") · entrega. O esforço do passo 2 espera a escolha do S
   trabalhando ao mesmo tempo, os commits deles passariam a ser barrados no meio. Na ordem do passo 1: o agente prova numa
   cópia descartável; a gerente liga depois da conferência, com o "pode". (Escolha da gerente, dita no resumo.)
 - A vistoria de segurança (D-906) continua sem lugar no plano: perguntada ao Samuel em 01/12, sem resposta.
+
+## 01/12/2026 — PAUSA (o Samuel desligou o PC)
+
+Ele: "vamos pausar, pois vou desligar o pc". Os agentes que trabalhavam receberam a ordem de parar num ponto seguro
+(commit, push e "PAUSA 01/12" no ONDE-PAREI de cada um).
+
+**Onde cada trabalho ficou:**
+- **Quadro da Central (D-916):** juntado no `obra-2026-10-26` com o "pode juntar" dele. Falta a gerente gravar o quadro
+  na Central: antes, conferir se as 4 abas que antes não tinham `id` (`juncao-inventario`, `perg-girar-pagina`,
+  `perg-mover-rotulo`, `perguntas-04-11`) já estão na Central com outro id (não criar aba repetida).
+- **Passo 3 (tabela de erros):** três voltas, a última conferida "PRONTO PARA CONFERIR" (`conferencia-volta3.md`,
+  `5688da58`; GitHub 46686073097 verde). **Não juntado.** Falta: levar a proposta das etiquetas à Central (aba nova em
+  "Conferência"), e o Samuel confirmar. Pendência com dono: as três leituras próprias do prefixo "novo:"
+  (`pedido.py:61`, `pedido.py:102`, `montar_pacote.py:96`) passam a chamar `tabela_arquivos.separar_novo` no serviço
+  que ligar os passos 2 e 3 depois de juntados (o passo 2 não pode mexer nesses arquivos agora); junto, o comentário de
+  `PREFIXO_NOVO` ("Escrito só aqui") fica verdadeiro.
+- **Passo 1 (porteiro no PC):** volta 2 (achados da conferência + D-919, os 3 testes antigos com o "pode" dele). Ver a
+  seção "PAUSA 01/12" do `passo1/ONDE-PAREI.md` no ramo `passo1-porteiro-2026-12-01`. Depois: conferência nova
+  (verificador novo), juntar, e a gerente ligar o porteiro na pasta principal com o "pode" dele.
+- **Passo 2 (trava dos agentes):** a lista campo a campo respondida (D-918); fazendo o acréscimo do resumo da Central.
+  Ver "PAUSA 01/12" no `passo2/ONDE-PAREI.md` do ramo `passo2-trava-2026-12-01`. Pergunta a levar a ele quando
+  terminar: com a trava ligada, o agente ajudante que lê páginas da internet deixa de abrir (fica assim ou abre
+  exceção?); e atualizar o Claude Code para a versão que barra quando o gancho falha.
+
+**Sobras fora do projeto, para perguntar a ele antes de apagar:** `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\`
+(do passo 1) e as pastas dos agentes no rascunho desta conversa (scratchpad).
+
+**Ainda sem resposta dele:** em que parte do plano entra a vistoria de segurança; as 4 coisas pequenas da arrumação; os
+3 testes antigos de tela (girar com a capa, folha espremida, "Livros recentes").
