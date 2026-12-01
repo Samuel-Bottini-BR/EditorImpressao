@@ -627,3 +627,51 @@ Nada muda no programa do Kaique nem no PDF. A proposta para o Samuel passa a ter
 3. Acrescentar o C1-ag-1 pelo `acrescentar` (que confere antes de gravar).
 4. A entrada no catálogo, no modelo das C0.
 5. As listas e a contagem dos testes; a proposta gerada de novo; testes no PC; rodada do GitHub.
+
+## Entrega da volta 4
+
+### 1. Pronto ou não
+Pronto: as 33 marcas estão confirmadas e o erro novo C1-ag-1 entrou, nos dados e no catálogo. `tests/test_erros.py` tem
+78 casos e passa no PC. Rodada do GitHub: item 4.
+
+### 2. As provas
+1. `python -m regras_dos_agentes.erros conferir` diz **"Tudo certo: 34 erros, todos com etiqueta."**, e todas estão
+   "confirmada" (teste `test_volta4_todas_as_marcas_estao_confirmadas`). A troca dos 33 foi gravada no mesmo formato do
+   `acrescentar` (conferi antes que o arquivo de hoje é exatamente esse formato): o diff só tem as 33 linhas
+   `"etiquetas"` trocadas.
+2. O C1-ag-1 entrou pelo comando `acrescentar` (que confere antes de gravar), com os campos da ordem: o nome, o exemplo
+   (a exceção "sem a trava, deixa passar" do porteiro, conferência do passo 1, 01/12), arquivos TELA, IMG, WIN, TESTE,
+   serviços conserto de ferramenta, função nova, windows, regras dos agentes, "confirmada", fonte "chat 01/12 (D-921);
+   relatorios/construcao-2026-12-01/passo1/conferencia.md, achado 2". Teste
+   `test_volta4_o_erro_novo_c1_ag_1_esta_nos_dados_como_o_samuel_confirmou`.
+3. O erro novo entra num conserto de ferramenta e num trabalho no Windows, e não entra num trabalho só de documentos nem
+   numa pergunta ao Samuel (`test_volta4_o_erro_novo_so_entra_…`, 4 casos). Gravados em `badf91d2` com os dados de
+   `5688da58`: **4 falharam** (o erro não existia; as marcas eram "proposta") e **2 passaram** (os dois "não entra",
+   que já eram verdade sem o erro). Depois: passam.
+4. PC, um arquivo por vez: `test_erros.py` **78 passaram**; `test_conferencias_pacote.py` **26**;
+   `test_conferir_memoria.py` **11**; `memoria/conferir_memoria.py` diz "Tudo certo.".
+
+### 3. As listas e contagens dos testes (antes → depois)
+- Lista (a), conserto do girar na tela: 24 → **25** (ganha C1-ag-1).
+- Lista (b), atualizador: 19 → **20** (ganha C1-ag-1).
+- Lista (c), só documentos: 12 → **12** (não muda).
+- `test_prova3_…`: a contagem dos erros, 33 → **34**.
+Nenhuma outra linha de teste antigo mudou. O pacote de regras não muda (o erro novo não mexe na tabela dos arquivos;
+`test_conferencias_pacote.py` passa).
+
+### 4. Catálogo e proposta
+- `memoria/catalogo-de-erros.md`: seção nova "Construção, passo 1", com a entrada `C1-ag-1` no modelo das C0 (o que foi,
+  causa, família, quem achou, gravidade, onde, o que devia ter pegado, destino, fonte, etiquetas).
+- A proposta foi gerada de novo: 34 linhas, "0 estão como proposta". `.md` e `.html` no git; `.pdf` só na cópia.
+
+### 5. Ressalvas
+- **A proposta continua com o texto de pergunta:** diz "0 estão como proposta, esperando você" e mantém "O que você
+  escolhe". O texto vem do `erros.py`, que esta ordem deixa fora. Se a gerente quiser que, com tudo confirmado, ela vire
+  só um registro, é uma mudança pequena no `texto_da_proposta`, numa próxima ordem.
+- **O exemplo diz "três testes antigos", como a ordem.** A conferência do passo 1 (`26cc2b58`) fala em "12 testes
+  antigos" numa "cópia pequena". Não sei qual número é o certo para o caso; usei o da ordem. Na entrada do catálogo não
+  pus número.
+- O "Destino" da entrada do catálogo diz só que o conserto é do passo 1; não sei em que volta.
+- O `.pdf` da proposta não foi aberto.
+- O `"explicacao"` no topo do `erros.json` ainda diz "'etiquetas' é 'proposta' até o Samuel confirmar em lote na
+  Central"; continua verdadeiro como regra e não mudei (fora do que a ordem pede).
