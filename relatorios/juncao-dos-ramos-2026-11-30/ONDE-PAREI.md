@@ -188,3 +188,20 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
 - **Não feito:** as duas cópias do Livro e do plano fora do git (`D:\programas\EditorImpressao-arquivos\plano-24-09-2026\`,
   CLAUDE.md §10.4 e §11.1) não foram atualizadas: com a cópia dele agora guardada como histórico no repositório, não está
   decidido se essa pasta continua viva. Perguntar.
+
+### 30/11/2026 — a limpeza da chave do Epidemic Sound (Adendo 1, A3; "pode")
+- Feito pela gerente com um programa que nunca imprime a chave (`scratchpad/limpar_chave.py` da conversa):
+  - `C:\Users\fotog\.claude\settings.json`: tirado o bloco `mcpServers."epidemic-sound"` (com a linha
+    `"Authorization": "Bearer …"`); o `mcpServers` ficou vazio e saiu. O JSON continua válido.
+  - `C:\Users\fotog\.claude\settings.local.json`: tiradas 2 permissões: a do PowerShell que lia a chave e mostrava
+    parte dela, e a do `Bash(timeout 15 npx -y mcp-remote ... --header "Authorization: Bearer …")`, que tinha a chave
+    inteira. O JSON continua válido. O arquivo de permissões **do projeto não existe** (nada a tirar).
+  - A chave (as duas que existiam) trocada por `[apagada]` em 5 arquivos: as conversas `e4fd3df2` (05/11) e o agente
+    `aeb3b33a` da conversa `0ea803cc` (Buscador, 23/11), e os registros do aplicativo Claude `main1.log`,
+    `mcp-server-epidemic-sound.log`, `mcp.log`. Nenhum arquivo apagado.
+  - `relatorios/disco-c/` (4 arquivos, nunca no git) apagada.
+  - Conferido depois: nenhuma das duas chaves em `C:\Users\fotog\.claude`, `.claude.json`, registros do Claude,
+    Área de trabalho, Downloads, Documentos, `relatorios/` e a cópia do plano. Esta conversa (`98e22565`) guarda só o
+    começo de uma chave (o cabeçalho, que não é secreto) e dois pedaços de 11 letras, usados na busca.
+- Aviso dado a ele: a chave continua valendo no site do Epidemic Sound até ele gerar outra; a ligação do Claude Code
+  com o Epidemic Sound deixou de existir.
