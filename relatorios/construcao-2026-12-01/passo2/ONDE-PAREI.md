@@ -79,6 +79,108 @@ inteiros quando começam com palavra de enchimento, não de remissão).
 - **N9 — gravação de um pedaço que mexe no resumo ou numa explicação:** recusada. Isto muda o que a volta 2 provou no M6
   ("`update` só das perguntas passa"): o teste `test_m6_...` muda para a regra nova (C1-ag-1, dito na Entrega).
 
+## Entrega da volta 3
+
+### 1. Pronto ou não
+
+**Pronto para a conferência** (quem diz "PRONTO PARA CONFERIR" é o verificador novo): N1 a N9 consertados pela causa,
+com as escolhas da gerente, cada um com prova; a medida do vazio não esvaziou nenhuma seção certa.
+
+### 2. Achado por achado
+
+As provas novas estão em `tests/test_ordem_volta3.py` (45 casos). **Falhou antes:** rodei o arquivo contra o código de
+`fe601e18` (tirado com `git archive` para a pasta de rascunho, com os testes e dados novos por cima): **33 falharam, 12
+passaram**. Os 12 são os vizinhos que têm de continuar certos: as 8 respostas que continuam preenchidas, os 3 enchimentos
+que a lista antiga já pegava ("N/A", "(a preencher; ...)", "- ...\n- idem") e o pedaço que não mexe em texto lido.
+**Agora os 45 passam.**
+
+| achado | causa | conserto (num lugar só) | prova |
+|---|---|---|---|
+| **N1** | `_forma` limpava só o começo e a barra invertida | `caminho_do_dentro`: barra invertida, `..`, `./`, `//` (`posixpath.normpath`), barra final mantida; caminho absoluto ou que sai da pasta do projeto é recusado ao ler o Dentro; `_forma` (minúsculas) por cima dele, para o "em comum" e a entrega | `test_n1_o_mesmo_arquivo_escrito_de_outro_jeito_e_em_comum` (3), `..._caminho_que_sai_da_pasta_do_projeto_e_recusado` (2), `..._a_limpeza_mora_num_lugar_so`: falharam antes, passam |
+| **N2** | a raiz era "o repositório onde a ordem está" e o lugar da ordem não era conferido | `pasta_principal` (o git diz a pasta comum) e `raiz_da_ordem`: a ordem tem de estar em `relatorios/` da pasta principal; o Livro, as ordens abertas e os papéis vêm dela; a entrega e o gancho usam a mesma raiz | `test_n2_ordem_fora_de_relatorios_e_recusada`, `..._ordem_dentro_da_copia_de_trabalho_e_recusada_tambem_pelo_gancho`, `..._a_pasta_principal_de_uma_copia_e_a_do_repositorio`: falharam antes, passam |
+| **N3** | as palavras valiam num `.md` citado pela linha do Livro (CLAUDE.md, ONDE-PAREI) | `_palavras_no_livro`: só a própria linha do Livro; saiu a "fonte" e o remendo pelo nome `ORDEM*` | `test_n3_frase_do_claude_md_nao_vale_mesmo_quando_o_livro_cita_o_claude_md` (a D-605 cita o CLAUDE.md), `..._nenhum_arquivo_citado_vale_como_fonte`: falharam antes, passam |
+| **N4** | vazio por lista de frases: sempre há outra | `formulario.vazio` pelo conteúdo: tira remissão, enchimento, marcas e os parênteses que começam com enchimento; precisa de `PALAVRAS_PROPRIAS_NO_MINIMO = 1` palavra (com letra ou número; o número que só marca item de lista não conta); o "não se aplica" precisa de motivo próprio (`NAO_SE_APLICA` não mudou) | `test_n4_sem_palavra_propria_e_vazio` (16; 13 falharam antes), `..._com_palavra_propria_continua_preenchido` (8), `..._a_regra_e_pelo_conteudo_e_uma_so` |
+| **N5** | a linha "Fechada" era lida em qualquer lugar, e só a primeira | `fechamento`: só fora de bloco de código (`_fora_de_bloco_de_codigo`); mais de uma linha é recusa ("deixe uma só"), como o Dentro ilegível | `test_n5_fechada_em_bloco_de_codigo_nao_fecha`, `..._duas_linhas_fechada_sao_recusadas`: falharam antes, passam |
+| **N6** | o commit da linha não era comparado com a partida | o commit tem de vir depois da partida (ela está na história dele e ele não é ela); a partida é o número do Cabeçalho ou, sem número, o commit em que a ordem entrou no ramo único | `test_n6_fechada_com_commit_anterior_a_partida_nao_fecha`, `..._com_a_propria_partida_nao_fecha`: falharam antes, passam |
+| **N7** | a tabela e o roteiro não diziam das ordens abertas no formato antigo | texto: item 3 abaixo e o roteiro da volta 1 | (texto) |
+| **N8** | três leituras escritas duas vezes | `_blocos` (de onde saem `_itens` e `_pedacos`); `ler_partida` (Cabeçalho, entrega, fechamento); `LIDO_PELO_SAMUEL`, um dicionário só (saiu `CAMPOS_DO_TEXTO_DA_ABA`; a aba gravada só com a `pergunta` agora é conferida) | `test_n8_itens_e_pedacos_saem_da_mesma_leitura`, `..._a_partida_e_lida_num_lugar_so`, `..._o_que_o_samuel_le_numa_lista_so`: falharam antes, passam |
+| **N9** | o pedaço que mexia numa explicação passava | `_pedaco_mexe_no_que_o_samuel_le`: o campo inteiro do resumo, das perguntas, dos quadros ou da pergunta, ou um caminho que passa pela `explicacao`, é recusado ("grave a aba inteira"); o resto passa | `test_n9_pedaco_que_mexe_numa_explicacao_e_recusado`: falhou antes, passa; `..._que_nao_mexe_..._passa`: passa nos dois |
+
+**Testes das voltas 1 e 2 que mudaram com a regra nova (C1-ag-1; nenhum mudou para a trava passar):**
+- `tests/test_ordem_volta2.py::test_m6_update_so_das_perguntas_passa_e_do_resumo_barra`: cobrava que o `update` das
+  perguntas com explicação **passasse**; a escolha N9 da gerente o recusa. O teste passou a cobrar a regra nova (a
+  docstring diz por quê).
+- **Ordens de prova** (`tests/ordens_de_prova/`, deste passo): seis cópias ajustadas citavam frases do plano entre aspas,
+  que só valiam pela "fonte" que o N3 tirou (as frases não estão escritas na linha do Livro). Elas perderam as aspas (o
+  texto ficou), com a nota no topo de cada uma: `conferencias/ORDEM-conferencia-passo1.md`, `-passo2.md`, `-passo3.md`,
+  `historicas/ORDEM-passo1-porteiro.md`, `ORDEM-passo2-trava.md`, `ORDEM-passo3-erros.md`.
+- **O ajudante `Prova`** guarda a ordem no ramo único ao gravá-la, antes de criar a cópia do ramo, como a gerente faz
+  (sem isso, o N6 não tem partida para conferir); a ordem de um ramo já juntado é fechada com um commit da gerente feito
+  depois dela. Os 143 testes das voltas 1 e 2 passaram com o ajudante novo antes de qualquer mudança na trava.
+
+### 3. Para a gerente: o que fazer antes de ligar a trava na pasta principal (N7)
+
+Rodei a trava nova na pasta principal, só lendo (01/12, ~17:20). **Hoje há 22 ordens abertas**, todas no formato
+antigo. Cada uma barra as outras ou é barrada:
+- **As 7 ordens já terminadas** recebem a linha "Fechada": a tabela da volta 2 (Entrega, item 5) continua valendo.
+  Conferi de novo, com a regra do N6: as 7 fecham com o commit da tabela.
+- **As 15 ordens dos passos em andamento**, abertas no formato antigo, a gerente fecha (quando o trabalho for juntado)
+  ou reescreve no formato novo antes de ligar a trava. Cinco delas têm o Dentro que a trava não lê, e essas barram toda
+  ordem nova de outro ramo:
+
+| ordem (`relatorios/construcao-2026-12-01/`) | ramo | Dentro |
+|---|---|---|
+| `ORDEM-passo1-porteiro.md` | `passo1-porteiro-2026-12-01` | **não lê** |
+| `ORDEM-passo1-volta3.md` | `passo1-porteiro-2026-12-01` | lê |
+| `ORDEM-conferencia-passo1.md`, `ORDEM-conferencia-passo1-volta2.md` | `passo1-porteiro-2026-12-01` | lê |
+| `ORDEM-passo2-trava.md`, `ORDEM-passo2-volta2.md` | `passo2-trava-2026-12-01` | **não lê** |
+| `ORDEM-passo2-volta3.md`, `ORDEM-conferencia-passo2.md`, `ORDEM-conferencia-passo2-volta2.md` | `passo2-trava-2026-12-01` | lê |
+| `ORDEM-passo3-erros.md`, `ORDEM-passo3-volta3.md` | `passo3-erros-2026-12-01` | **não lê** |
+| `ORDEM-passo3-volta4.md`, `ORDEM-conferencia-passo3.md`, `-passo3-volta2.md`, `-passo3-volta3.md` | `passo3-erros-2026-12-01` | lê |
+
+(As do quadro, `ORDEM-quadro-central.md` e `ORDEM-conferencia-quadro.md`, estão nas 7 da tabela da volta 2.) O roteiro da
+prova final (volta 1, Entrega, item 5) ganhou o passo 0 com isto.
+
+### 4. A medida do vazio (N4), antes e depois
+
+- Antes de mudar: os 213 arquivos e 2.292 seções da seção "A medida do N4 ANTES de mudar", acima. Com mínimo 1, nada muda.
+- Depois do código, a função de verdade (`formulario.vazio` de `fe601e18` contra a nova), nos mesmos lugares (162
+  ramos): **2.296 seções, nenhuma muda**. As 4 a mais são uma ordem nova que entrou num ramo nesse meio tempo.
+
+### 5. Testes no PC e GitHub
+
+PC, um arquivo por vez (01/12, depois do último conserto, `491068ad`):
+
+| arquivo | passaram |
+|---|---|
+| `tests/test_ordem.py` | 106 |
+| `tests/test_ordem_volta2.py` | 37 |
+| `tests/test_ordem_volta3.py` | 45 |
+| `tests/test_ordem_resumo.py` | 18 |
+| `tests/test_conferencias_formulario.py` | 42 (o teste antigo do "0." passa: ressalva abaixo) |
+| `tests/test_conferencias_pacote.py` | 26 |
+
+GitHub: RODADA_VOLTA3
+
+### 6. Ressalvas e o que decidi
+
+- **N4, o "0." que o teste antigo pegou:** na primeira versão só contava palavra com letra, e o teste antigo do
+  formulário (`test_trabalho_do_windows_cobra_as_falhas_e_as_perguntas_do_windows`, que já está no ramo único) falhou:
+  "0." é a resposta certa de "Perguntas do Windows que o Samuel vê". Consertei no código (número também conta; o número
+  que só marca item de lista, "1. ", sai antes de contar), o teste antigo não mudou, e medi de novo: nenhuma das 2.296
+  seções muda. A rodada do GitHub 46748124356 tinha sido disparada com o erro e foi cancelada.
+- **N4, as palavras que saem:** "na" e "todo" também são palavras comuns ("na pasta", "o livro todo"). Elas só pesam
+  quando o campo inteiro é só isso; a medida mostra que nenhuma seção de hoje cai por elas. "Nenhuma." é resposta
+  (mínimo 1, não 2).
+- **N6, a partida "sem número":** é o commit em que a ordem entrou no ramo único. Ordem ainda não guardada no ramo único
+  não pode ser fechada: fica aberta, e a recusa diz "não deu para saber a partida".
+- **N9:** trocar a lista inteira das perguntas também é recusado, mesmo quando as perguntas novas vêm sem explicação,
+  porque isso apaga as explicações que o Samuel lia.
+- **N2:** o gancho acha a pasta principal pelo git da pasta do projeto. Sem git, barra ("não deu para achar a pasta
+  principal").
+- Continua a pendência para depois da junção do passo 1: `_rodar` e `_lista_z` da `conversa_com_o_git.py`.
+- **Ao atualizar o Claude Code**, conferir se o ajudante de ler página é barrado (a ressalva do M7).
+
 # Volta 2 (escritor novo: implementador, Opus 5.5, esforço alto pela D-917; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md` (pasta principal). Partida `5a4dca80` (conferido: a
@@ -447,6 +549,9 @@ muda**. Os 4 disfarces da conferência não aparecem em nenhuma entrega de hoje.
 **46735946667: verde** (01/12): as 5 partes da suíte, os botões e prints da janela real, o juiz do porteiro e o resumo. Testou o commit `10890107` do ramo (todo o código e as provas desta volta); depois dele só mudou este ONDE-PAREI (`f937022e` e o commit que traz esta linha, `[skip ci]`). A velocidade não roda: nada em `core/` mudou.
 
 ### 5. Para a gerente juntar: as ordens antigas que recebem a linha "Fechada"
+
+**Volta 3 (N7):** além destas 7, as 15 ordens dos passos em andamento, no formato antigo, também precisam ser fechadas ou
+reescritas antes de ligar a trava: a lista está na Entrega da volta 3, item 3.
 
 Sem a linha, pela regra nova, elas contam como abertas (e as da junção têm o Dentro que a trava não lê: barrariam toda
 ordem). Conferi cada uma com a regra nova no repositório de verdade, só lendo: **sem a linha, aberta; com a linha e este
@@ -932,6 +1037,9 @@ transforma tudo em 2); o tempo esgotado deixa passar (o `onFailure: block` é da
 ### 5. O roteiro da prova final (para a gerente) e a rodada do GitHub
 
 Roteiro (depois do "sim" para ligar; nada aqui liga sozinho):
+0. **Antes de tudo (volta 3, N7):** escrever a linha "Fechada" nas 7 ordens já terminadas (tabela da volta 2, Entrega,
+   item 5) e fechar ou reescrever no formato novo as 15 ordens dos passos em andamento (lista na Entrega da volta 3,
+   item 3). Sem isso, a trava barra toda ordem nova pelas ordens antigas abertas.
 1. Juntado o ramo e com o "sim" do Samuel, o `.claude/settings.json` vai para a pasta principal; fechar e abrir de novo o
    Claude Code ali (os ganchos são lidos ao começar a sessão) e conferir com `/hooks` que aparece um PreToolUse com
    `Task|Agent|Workflow|ArtifactData`.
