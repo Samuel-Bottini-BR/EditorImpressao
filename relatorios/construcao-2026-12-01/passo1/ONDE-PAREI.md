@@ -3,8 +3,8 @@
 Agente: implementador (Opus 5.5, esforço médio). Cópia: `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1`,
 ramo `passo1-porteiro-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo1-porteiro.md`.
 
-**Situação agora (01/12/2026, manhã): PARADO no passo 2 do plano da ordem, esperando a gerente conferir o desenho
-abaixo. Nenhum código escrito ainda.**
+**Situação agora (01/12/2026, 11h): código feito, testes passando no PC, rodada do GitHub 46674401938 disparada.
+A "Entrega" está no fim deste arquivo.** (A parada do passo 2 foi conferida pela gerente; respostas mais abaixo.)
 
 ## Prova de leitura
 
@@ -216,13 +216,159 @@ Python (~1.000 arquivos), o `ganchos/`, o `.gitignore` e a lista de exceções. 
 no commit e a lista; a trava só lê código Python. O que fica de fora são imagens, PDFs e relatórios, que nenhum dos dois
 lê.
 
+### Achado no meio do código: os 12 testes antigos do gancho quebraram, e como ficou sem mudar nenhum
+
+Com o gancho chamando a trava sempre que o commit mexe em `.py`, os 12 testes de `tests/test_conferencias_antes_do_commit.py`
+quebraram: a cópia de prova deles leva só o `ganchos/pre-commit` e o pacote, sem a trava, sem o
+`ganchos/trava_dos_donos.py` e sem o pytest. Nenhum teste antigo pode mudar (D-605). A regra que resolve é de verdade,
+não um desvio para a prova: **repositório que nunca teve a trava não tem trava para rodar** (um ramo de antes de 23/11,
+uma cópia pequena). O gancho confere no git se `tests/test_trava_windows.py` está no último commit ou no índice; se não
+está em nenhum dos dois, diz "este repositório não tem a trava; não há o que rodar" e passa. Se está em um deles, a
+trava roda, e **apagá-la no commit barra** (o Python não acha o arquivo: "não deu para conferir"; prova:
+`test_apagar_a_trava_no_commit_e_barrado`). O nome do arquivo da trava mora só no gancho e vai ao Python como argumento.
+Com isso os 12 antigos voltaram a passar, iguais.
+
 ## Andamento
 
 - [x] 1. Leitura e seções do começo (este arquivo).
-- [x] 2. Desenho do teste 3 e da trava no gancho — **PARADO aqui, esperando a gerente**.
-- [ ] 3. Testes 1, 2, 4, 5 escritos e rodados na partida.
-- [ ] 4. O gancho chama a trava.
-- [ ] 5. Medida do tempo (3× só documentos, 3× com código).
-- [ ] 6. Print do commit barrado.
-- [ ] 7. Testes no PC (um arquivo por vez) e rodada do GitHub.
-- [ ] 8. Entrega.
+- [x] 2. Desenho do teste 3 e da trava no gancho (conferido pela gerente).
+- [x] 3. Testes escritos e rodados na partida (`rodada-na-partida.txt`).
+- [x] 4. O gancho chama a trava (`e95ebe90`, `a30a523b`).
+- [x] 5. Medida do tempo (`medida/medida.txt`).
+- [x] 6. Print do commit barrado (`medida/commit-barrado.png` e `.txt`).
+- [x] 7. Testes no PC, um arquivo por vez (`testes-no-pc.txt`); rodada do GitHub 46674401938.
+- [x] 8. Entrega (abaixo).
+
+## Entrega
+
+### 1. Pronto ou não pronto
+
+Pronto para a conferência: o gancho antes do commit passa a rodar o porteiro **e** a trava dos donos, e os testes provam
+que ele barra de verdade. Falta só a gerente ligar na pasta principal (o teste 3 falha até lá, de propósito).
+
+### 2. Os testes (`tests/test_porteiro_liga.py`, 9 testes)
+
+| teste | na partida (gancho antigo) | agora |
+|---|---|---|
+| 1 `test_commit_com_erro_conhecido_e_barrado` | já passava (o porteiro já barrava quando ligado) | passa |
+| 2 `test_commit_certo_passa` | falhava (só porque agora ele cobra também que a trava rodou e passou) | passa |
+| 3 `test_a_pasta_principal_tem_o_porteiro_ligado` | falhava | **falha, de propósito**: `core.hooksPath = None` até a gerente ligar |
+| 4 `test_a_rodada_do_github_tem_o_porteiro` | já passava (o arquivo da rodada já tinha `PORTEIRO_LIGADO: "1"` e o `needs`) | passa |
+| 5a `test_winreg_em_core_e_barrado` | já passava (barrado pelo porteiro, K01) | passa |
+| 5b `test_ctypes_num_arquivo_do_programa_e_barrado_pela_trava` | **falhava** (o commit acontecia) | passa (porteiro "nada novo", trava barra com o arquivo e "ctypes") |
+| 5c `test_commit_so_de_documentos_nao_roda_a_trava` | falhava (não havia a frase) | passa |
+| 5d `test_codigo_mudado_fora_do_commit_e_barrado` | falhava (o commit acontecia) | passa ("Ponha tudo no commit") |
+| 5e `test_apagar_a_trava_no_commit_e_barrado` | (escrito depois) | passa |
+
+Os que provam a mudança são o 3 e o 5 (5b, 5c, 5d, 5e). O 1, o 4 e o 5a já passavam na partida porque o gancho e o
+juiz do GitHub já existiam; o que faltava era ligar no PC e chamar a trava. Registro da partida: `rodada-na-partida.txt`.
+
+### 3. A medida do tempo (`medida/medida.txt`)
+
+SAMUEL-PC (AMD Family 25 Model 80), Windows 10.0.26300, Python 3.14.3, 01/12/2026 11:03, nenhum outro teste rodando
+(CPU 10% antes). Na cópia descartável, cada vez com arquivos diferentes:
+
+| gravação | gancho desligado (o git sozinho) | gancho ligado |
+|---|---|---|
+| só documentos (7 `.md`) | 0,1 · 0,1 · 0,1 s | **0,8 · 0,7 · 0,7 s** |
+| com código (4 `.md`, 2 `.py` novos em `core/`, 1 `.py` do programa mudado) | 0,2 · 0,1 · 0,1 s | **8,5 · 9,1 · 7,1 s** |
+
+Não passou de 10 s, mas ficou perto na gravação com código. Quase tudo é a trava (ela lê o programa inteiro: 5,8 s
+sozinha na minha cópia, `testes-no-pc.txt`); o porteiro lê só os arquivos do commit. Nenhum corte proposto agora. Se um
+dia passar de 10 s, o que pesa é a trava (ver Ideias).
+
+**A cópia inteira dos testes (pedido da gerente):** 7.186 arquivos, 1.337 MB, **528 s** (392 s copiando, 136 s no commit
+de partida), PC quieto (`medida/copia-inteira.txt`). Pesaria no GitHub: ~9 min a mais na parte da rodada que pegasse
+este arquivo, a cada rodada. Por isso os testes usam a cópia de só o que o gancho lê (`vai_na_copia`): **1.003 arquivos
+em 0,7 s, pronta em 2,7 s**; o arquivo de teste inteiro leva ~25–40 s no PC. (Com o disco disputado pelo
+`git worktree add` de outro agente, a mesma cópia pequena levou 342 s na primeira rodada: 10:45–10:51.)
+
+### 4. O print e a prova de que desligar faz o teste 1 falhar
+
+- Print: `medida/commit-barrado.png` (texto em `commit-barrado.txt`). No Git Bash, na cópia descartável com o gancho
+  ligado: `git commit -m "um erro conhecido de propósito"` → "O porteiro barrou: K01 core/novo_agendador.py:6 (agendar):
+  fala com o Windows fora da peça única: schtasks", código de saída 1, o último commit continua o mesmo.
+- E11: na mesma cópia, com o gancho desligado (`core.hooksPath` apontando para uma pasta que não existe), o mesmo
+  commit errado **aconteceu** (código 0), que é exatamente o que o teste 1 acusa (`medida/medida.txt`, "PROVA E11").
+  O teste antigo `test_sem_o_gancho_ligado_o_git_nao_avisa_nada` também cobra isso.
+
+### 5. A rodada do GitHub
+
+46674401938 (ramo `passo1-porteiro-2026-12-01`, commit `a30a523b`): RESULTADO_DA_RODADA
+
+### 6. Prova de leitura; decisões → como cumpri cada uma
+
+A prova de leitura está no começo deste arquivo.
+
+- **D-900 (2.12)**: o gancho barra (testes 1 e 5, print); tempo medido (seção 3); "porteiro ligado?" no GitHub pelo
+  teste 4 e no PC pelo teste 3. Nada foi desligado nem afrouxado; a lista de exceções não mudou.
+- **Passo 1, item 2 (medir, não desligar)**: medido três vezes cada; abaixo de 10 s; nada cortado.
+- **Passo 1, item 4 (a trava no PC, a mesma do GitHub, só nos mudados)**: o gancho roda o próprio
+  `tests/test_trava_windows.py` (nada copiado), só quando o commit mexe em `.py` (testes 5b e 5c).
+- **D-791**: o porteiro barra do mesmo jeito; os 12 testes antigos do gancho e as conferências passam sem mudar
+  (`testes-no-pc.txt`).
+- **D-830**: a trava continua perguntando "quem é o dono"; o teste 5b prova que `ctypes` fora do dono é barrado.
+- **D-605**: nenhum teste antigo mudou; os que quebraram no meio (os 12 do gancho) foram resolvidos no gancho (achado
+  acima), não no teste.
+- **D-767**: tudo de verdade: git, gancho, porteiro, lista, trava, Python (um `venv` real); nada trocado por peça falsa.
+- **D-888**: um passo só; nada "por enquanto". **D-793**: nenhum agente aberto.
+- **§11.12**: uma peça só para o git (`ler_configuracao` acrescentada em `conversa_com_o_git.py`; o gancho Python usa
+  `mudancas_sem_commit` e `raiz_do_repositorio`); o "é código Python" vem de `porteiro.e_fonte_python`; o nome da trava
+  mora só no gancho. Exceção que fica: o próprio `ganchos/pre-commit` (shell) fala com o git direto (`rev-parse`, e
+  agora `cat-file -e`), porque roda antes de achar o Python; já era assim.
+
+Caminho → função (o mesmo resultado em todos):
+
+| caminho | o que roda |
+|---|---|
+| commit no PC, gancho ligado | `ganchos/pre-commit` → `python -m regras_dos_agentes antes-do-commit` → `python -m ganchos.trava_dos_donos tests/test_trava_windows.py` → `pytest.main` na trava |
+| `git commit -a` / `git commit <arquivos>` | o mesmo; o git monta o índice com a pasta, e o gancho lê esse índice |
+| rodada do GitHub | o juiz (`porteiro_juiz.sh`) e a trava como teste comum (`tests/test_trava_windows.py`), sem mudança |
+| provas | `tests/test_porteiro_liga.py` faz commits de verdade pelo mesmo `ganchos/pre-commit` |
+
+### 7. Passo a passo para a gerente ligar na pasta principal
+
+Só depois de juntar este ramo no `obra-2026-10-26` (antes disso a pasta principal tem o gancho sem a trava; ligar
+funcionaria, mas só com o porteiro):
+
+1. Confira que ninguém está no meio de um commit. Os outros agentes passam a ser conferidos a partir da próxima gravação
+   deles; nas cópias de ramos tirados antes deste, o gancho é o antigo, só com o porteiro.
+2. No Git Bash: `git -C /d/programas/EditorImpressao config core.hooksPath ganchos`
+3. Confira: `git -C /d/programas/EditorImpressao config --get core.hooksPath` → `ganchos`; e numa cópia de agente
+   (`git -C <cópia> config --get core.hooksPath`) → `ganchos` também (a configuração é uma só).
+4. Rode `.venv\Scripts\python.exe -m pytest tests\test_porteiro_liga.py -q` na pasta principal: os 9 passam (o 3
+   deixa de falhar).
+5. Faça um commit só de documento: deve aparecer "Porteiro: nada novo" e "Trava dos donos: o commit não mexe em código
+   Python; não precisa rodar."
+
+Para desligar (só com o "pode" do Samuel; o plano proíbe desligar por "barrou coisa certa"):
+`git -C /d/programas/EditorImpressao config --unset core.hooksPath`.
+
+### 8. O que não deu para conferir, perguntas, ideias e bugs
+
+**Ressalvas:**
+- A trava roda com `--noconftest` (5 s em vez de 40 s). Se um dia ela precisar do `tests/conftest.py`, o gancho barra
+  com "não deu para conferir" (nunca passa calado), e aí é preciso rever.
+- "Ponha tudo no commit": quem faz `git add` de um `.py` e muda o arquivo de novo antes do commit é barrado (decisão B1).
+- O teste 4 faz um `git fetch` do ramo dos testes a cada vez; sem internet ele falha dizendo "não deu para conferir a
+  rodada do GitHub".
+- A cópia descartável dos testes leva só o que o gancho lê (código Python, `ganchos/`, `.gitignore`, a lista de
+  exceções). Se um dia o gancho ou a trava passarem a ler outro tipo de arquivo, `vai_na_copia` precisa acompanhar
+  (senão a prova falha por outro motivo; nunca passa à toa).
+- Se o Python não achar o `ganchos/trava_dos_donos.py` (ex.: alguém o apagou), ele sai com código 1 e o gancho diz
+  "commit barrado (código 1)": barra certo, mas a explicação fica a do Python ("No module named ...").
+- Medi o tempo na cópia descartável (1.003 arquivos), não na pasta principal; a trava sozinha na minha cópia de trabalho
+  levou 5,8 s, então na principal deve ficar parecido.
+- Não testei o gancho numa pasta com espaço no caminho (os caminhos vão entre aspas no shell; a pasta temporária do
+  Windows não tem espaço).
+
+**Perguntas para o Samuel:** nenhuma.
+
+**Ideias para a Lista de espera:**
+- Se a gravação com código passar de 10 s: rodar a trava só quando o commit mexe num `.py` que vai para o programa (o
+  que o `main.py` importa) ou no `empacotar.py`, em vez de qualquer `.py`. Precisa que a trava exponha essa lista (hoje
+  ela é um teste). Não feito: hoje está abaixo de 10 s.
+
+**Bugs para a Lista de bugs:** nenhum achado no código. Observação de ambiente (01/12, 10:33–10:51): com outro agente
+criando a cópia de trabalho dele (`git worktree add` + `git reset --hard`), o disco do PC ficou tão disputado que copiar
+1.000 arquivos levou 5,7 min (no PC quieto, 0,7 s). Vale para quem mede tempo com mais de um agente rodando (E19).

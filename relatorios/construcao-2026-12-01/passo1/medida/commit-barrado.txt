@@ -1,0 +1,7 @@
+$ git commit -m "um erro conhecido de propósito"
+O porteiro barrou:
+  K01 core/novo_agendador.py:6 (agendar): fala com o Windows fora da peça única: schtasks | return ["schtasks", "/Run", "/TN", "x"]
+Conferência antes do commit (porteiro): commit barrado (código 1). Conserte e faça o commit de novo.
+$ echo $?
+1
+(o último commit continua o mesmo: sim)

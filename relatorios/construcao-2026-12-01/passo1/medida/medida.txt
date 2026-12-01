@@ -1,0 +1,33 @@
+Máquina: SAMUEL-PC (AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD), Windows 10.0.26300, Python 3.14.3
+Início: 01/12/2026 11:03:07
+Cópia descartável: 1003 arquivos copiados em 0.7 s; pronta (com o Python e o commit) em 2.7 s.
+
+GANCHO DESLIGADO (para comparar: o tempo do git sozinho)
+  só documentos (7 arquivos .md), vez 1: 0.1 s, código 0
+  só documentos (7 arquivos .md), vez 2: 0.1 s, código 0
+  só documentos (7 arquivos .md), vez 3: 0.1 s, código 0
+  com código (4 .md, 2 .py novos em core/, 1 .py do programa mudado), vez 1: 0.2 s, código 0
+  com código (4 .md, 2 .py novos em core/, 1 .py do programa mudado), vez 2: 0.1 s, código 0
+  com código (4 .md, 2 .py novos em core/, 1 .py do programa mudado), vez 3: 0.1 s, código 0
+
+GANCHO LIGADO
+  só documentos (7 arquivos .md), vez 1: 0.8 s, código 0
+  só documentos (7 arquivos .md), vez 2: 0.7 s, código 0
+  só documentos (7 arquivos .md), vez 3: 0.7 s, código 0
+  com código (4 .md, 2 .py novos em core/, 1 .py do programa mudado), vez 1: 8.5 s, código 0
+  com código (4 .md, 2 .py novos em core/, 1 .py do programa mudado), vez 2: 9.1 s, código 0
+  com código (4 .md, 2 .py novos em core/, 1 .py do programa mudado), vez 3: 7.1 s, código 0
+
+PROVA E11: o mesmo commit errado (schtasks em core/, K01), com o gancho desligado e ligado
+  desligado: código 0; o commit ACONTECEU (o teste 1 falharia aqui)
+
+PRINT (texto do terminal):
+$ git commit -m "um erro conhecido de propósito"
+O porteiro barrou:
+  K01 core/novo_agendador.py:6 (agendar): fala com o Windows fora da peça única: schtasks | return ["schtasks", "/Run", "/TN", "x"]
+Conferência antes do commit (porteiro): commit barrado (código 1). Conserte e faça o commit de novo.
+$ echo $?
+1
+(o último commit continua o mesmo: sim)
+
+Fim: 01/12/2026 11:03:40
