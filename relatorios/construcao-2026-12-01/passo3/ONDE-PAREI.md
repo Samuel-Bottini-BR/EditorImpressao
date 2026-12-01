@@ -675,3 +675,15 @@ Nenhuma outra linha de teste antigo mudou. O pacote de regras não muda (o erro 
 - O `.pdf` da proposta não foi aberto.
 - O `"explicacao"` no topo do `erros.json` ainda diz "'etiquetas' é 'proposta' até o Samuel confirmar em lote na
   Central"; continua verdadeiro como regra e não mudei (fora do que a ordem pede).
+
+### 6. A rodada do GitHub
+Rodada **46733164832** no ramo, commit `af2ff285`. **Verde na segunda tentativa.**
+- Tentativa 1: tudo verde menos a parte 5 da suíte, por **1 teste** que não tem a ver com este passo:
+  `tests/test_publicar_versao.py::test_volta3_achado7_o_gh_que_baixa_e_fechado_pela_vigia` ("a vigia não fechou o
+  gh": levou 60 s, o limite é 20 s; é do publicar, que esta volta não tocou; o mesmo teste passou na rodada
+  46686073097 da volta 3). `test_erros.py` ali: 78 passaram.
+- Tentativa 2 (só a parte que falhou, `gh run rerun --failed`): verde; `test_publicar_versao.py` 125 passaram. Essa
+  parte rodou com a ponta `ad9a3148`, que só difere de `af2ff285` no `ONDE-PAREI.md`.
+- **Bug para a Lista de bugs (não consertado, fora do Dentro):** 01/12/2026, rodada 46733164832, tentativa 1, parte 5:
+  o teste da vigia do `gh` no publicar falhou uma vez por tempo (60 s contra o limite de 20 s) e passou na repetição.
+  Parece teste que depende da folga da máquina do GitHub.
