@@ -7,7 +7,7 @@
 - **Quando passa a valer:** a gerente já pode usar a lista ao escrever cada ordem. A conferência da entrega vai olhar só esses erros quando a trava das ordens estiver pronta.
 - **Você continua no controle:** dá para mudar a marca de um erro depois, a qualquer hora. No programa do Kaique nada muda.
 
-**Situação de agora.** São 33 tipos de erro; 33 estão como proposta, esperando você.
+**Situação de agora.** São 34 tipos de erro; 0 estão como proposta, esperando você.
 
 **O que você escolhe.** (1) Confirmar todas como estão; (2) confirmar e pedir troca em alguma linha (escreva o número da linha e o que muda); (3) só comentário. Sugestão da gerente: (1).
 
@@ -46,5 +46,6 @@
 | 31 | Duas regras que se contradizem | a cor da barra de rolagem escrita de um jeito nas regras e cobrada de outro pela conferência | no trabalho da gerente | plano, Livro de decisões, memória e relatórios; as conferências que vigiam os agentes |
 | 32 | O agente não leu inteira a leitura obrigatória da ordem | os dois agentes do inventário dos ramos pularam parte do que a ordem mandava ler (30/11) | em qualquer parte | em qualquer serviço |
 | 33 | A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora | a cópia do plano com 756 arquivos ficou fora da escolha "trazer ou não" e o resumo na Central não falou dela (30/11) | em qualquer parte | em qualquer serviço |
+| 34 | Mudar o programa para um teste antigo passar, em vez de perguntar | o porteiro ganhou a exceção "sem a trava, deixa passar" só para três testes antigos continuarem passando, e ela abria um jeito de desligar a proteção (conferência do passo 1, 01/12) | nas telas, no tratamento das páginas, no que conversa com o Windows, nos testes e conferências | consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes |
 
-Para consulta: a linha N corresponde ao erro de código 1 = E01, 2 = E02, 3 = E03, 4 = E04, 5 = E05, 6 = E06, 7 = E07, 8 = E08, 9 = E09, 10 = E10, 11 = E11, 12 = E12, 13 = E13, 14 = E14, 15 = E15, 16 = E16, 17 = E17, 18 = E18, 19 = E19, 20 = E20, 21 = E21, 22 = E22, 23 = E23, 24 = E24, 25 = E25, 26 = E26, 27 = E27, 28 = E28, 29 = E29, 30 = E30, 31 = E31, 32 = C0-ag-1, 33 = C0-ger-1.
+Para consulta: a linha N corresponde ao erro de código 1 = E01, 2 = E02, 3 = E03, 4 = E04, 5 = E05, 6 = E06, 7 = E07, 8 = E08, 9 = E09, 10 = E10, 11 = E11, 12 = E12, 13 = E13, 14 = E14, 15 = E15, 16 = E16, 17 = E17, 18 = E18, 19 = E19, 20 = E20, 21 = E21, 22 = E22, 23 = E23, 24 = E24, 25 = E25, 26 = E26, 27 = E27, 28 = E28, 29 = E29, 30 = E30, 31 = E31, 32 = C0-ag-1, 33 = C0-ger-1, 34 = C1-ag-1.

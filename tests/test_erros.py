@@ -38,10 +38,11 @@ CATALOGO_MD = RAIZ / "memoria" / "catalogo-de-erros.md"
 #     o C0-ger-1 vale para os 8 tipos por resposta dela no mesmo dia) ---
 # Volta 2 (01/12, achado 4 da conferência): o E10 e o E25 passaram a valer também para conserto de ferramenta; a (a)
 # ganhou os dois (antes 22, agora 24). A (b) e a (c) não mudaram.
+# Volta 4 (01/12, D-921): o erro novo C1-ag-1 entra na (a) (24 -> 25) e na (b) (19 -> 20); a (c) não muda (12).
 LISTA_A = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E09", "E10", "E12", "E17", "E18", "E19", "E20", "E21",
-           "E22", "E23", "E25", "E26", "E28", "E29", "E30", "C0-ag-1", "C0-ger-1"]
+           "E22", "E23", "E25", "E26", "E28", "E29", "E30", "C0-ag-1", "C0-ger-1", "C1-ag-1"]
 LISTA_B = ["E01", "E02", "E05", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E20", "E21", "E22", "E23",
-           "E29", "E30", "C0-ag-1", "C0-ger-1"]
+           "E29", "E30", "C0-ag-1", "C0-ger-1", "C1-ag-1"]
 LISTA_C = ["E20", "E21", "E22", "E23", "E24", "E27", "E28", "E29", "E30", "E31", "C0-ag-1", "C0-ger-1"]
 
 SERVICOS = {
@@ -150,7 +151,7 @@ def test_prova3_os_31_tipos_e_os_dois_erros_novos_tem_etiqueta():
     tipos = [c for c in codigos if re.fullmatch(r"E\d\d", c)]
     assert tipos == [f"E{n:02d}" for n in range(1, 32)]
     assert {"C0-ag-1", "C0-ger-1"} <= set(codigos)
-    assert len(codigos) == 33 == len(set(codigos))
+    assert len(codigos) == 34 == len(set(codigos))      # volta 4 (D-921): 33 -> 34, com o C1-ag-1
     assert all(e["arquivos"] and e["servicos"] for e in dados["erros"])
 
 

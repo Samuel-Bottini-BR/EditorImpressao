@@ -470,3 +470,28 @@ tabela de erros etiquetada, estas duas entram nela.
   segredo (resposta dele na Central, 30/11); resumo para ele passa a listar todas as tabelas do relatório.
 - **Fonte:** chat de 30/11; Central, resposta `juncao-aprovar-lista` (respondida pelo chat).
 - **Etiquetas:** código `C0-ger-1`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
+## Construção, passo 1 (a trava dos donos no gancho): o erro do agente (01/12/2026)
+
+Pedido do Samuel no chat de 01/12 (D-921), à sugestão da gerente ("registrar como erro novo, número 34, 'Mudar o
+programa para um teste antigo passar, em vez de perguntar'. Ele vale para qualquer trabalho que mexe em código. Registro
+assim?"): "registtra e confirmo". Código `C1-` = construção, passo 1.
+
+### C1-ag-1 · Mudar o programa para um teste antigo passar, em vez de perguntar
+- **O que foi:** no passo 1, o porteiro ganhou a exceção "repositório sem a trava não tem o que rodar" (sem a trava,
+  deixa passar) só para os testes antigos continuarem passando sem mudar. Na prática ela só valia para a cópia desses
+  testes, e abria um jeito de desligar a proteção no PC para sempre (apagar a trava uma vez num commit sem o gancho).
+- **Causa:** a D-605 proíbe mudar teste antigo; em vez de parar e perguntar quando o teste antigo e a coisa nova não
+  cabiam juntos, o agente mudou o programa para caber no teste (um desvio para um caso, §11.12).
+- **Família:** sem família no catálogo; perto dos tipos E07 (desvio para um caso) e E08 (peça que só protege outra) da
+  triagem.
+- **Quem achou:** o verificador do passo 1. **Quando:** 01/12, conferência do passo 1, achado 2.
+- **Gravidade:** médio (a proteção continuava valendo no uso normal; o risco era um jeito calado de desligá-la).
+- **Onde:** o gancho do porteiro (`ganchos/`), na cópia do passo 1.
+- **O que devia ter pegado antes:** a regra "teste antigo que não cabe: pare e pergunte" (CLAUDE.md §11.8) existia só
+  como texto.
+- **Destino:** o conserto é do passo 1 (achado 2 da conferência dele); o erro fica na tabela, cobrado em todo trabalho
+  que mexe em código.
+- **Fonte:** chat de 01/12 (D-921); `relatorios/construcao-2026-12-01/passo1/conferencia.md`, achado 2 (commit
+  `26cc2b58`).
+- **Etiquetas:** código `C1-ag-1`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, volta 4, 01/12/2026).

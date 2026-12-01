@@ -27,7 +27,7 @@
         "funcao nova",
         "windows"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E01"
     },
     {
@@ -45,7 +45,7 @@
         "windows",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E02"
     },
     {
@@ -60,7 +60,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E03"
     },
     {
@@ -75,7 +75,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E04"
     },
     {
@@ -94,7 +94,7 @@
         "windows",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E05"
     },
     {
@@ -108,7 +108,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E06"
     },
     {
@@ -123,7 +123,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E07"
     },
     {
@@ -139,7 +139,7 @@
         "funcao nova",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E08"
     },
     {
@@ -156,7 +156,7 @@
         "funcao nova",
         "windows"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E09"
     },
     {
@@ -176,7 +176,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E10"
     },
     {
@@ -191,7 +191,7 @@
         "windows",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E11"
     },
     {
@@ -209,7 +209,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E12"
     },
     {
@@ -224,7 +224,7 @@
         "windows",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E13"
     },
     {
@@ -239,7 +239,7 @@
         "regras dos agentes",
         "windows"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E14"
     },
     {
@@ -254,7 +254,7 @@
         "regras dos agentes",
         "windows"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E15"
     },
     {
@@ -267,7 +267,7 @@
       "servicos": [
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E16"
     },
     {
@@ -282,7 +282,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E17"
     },
     {
@@ -297,7 +297,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E18"
     },
     {
@@ -312,7 +312,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E19"
     },
     {
@@ -332,7 +332,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E20"
     },
     {
@@ -352,7 +352,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E21"
     },
     {
@@ -372,7 +372,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E22"
     },
     {
@@ -392,7 +392,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E23"
     },
     {
@@ -411,7 +411,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E24"
     },
     {
@@ -430,7 +430,7 @@
         "funcao nova",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E25"
     },
     {
@@ -448,7 +448,7 @@
         "conserto de ferramenta",
         "funcao nova"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E26"
     },
     {
@@ -465,7 +465,7 @@
         "investigacao",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E27"
     },
     {
@@ -484,7 +484,7 @@
         "documentos",
         "investigacao"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E28"
     },
     {
@@ -504,7 +504,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E29"
     },
     {
@@ -524,7 +524,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E30"
     },
     {
@@ -538,7 +538,7 @@
         "documentos",
         "regras dos agentes"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E31"
     },
     {
@@ -558,7 +558,7 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "memoria/catalogo-de-erros.md, C0-ag-1 (D-910)"
     },
     {
@@ -578,8 +578,27 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
+      "etiquetas": "confirmada",
       "fonte": "memoria/catalogo-de-erros.md, C0-ger-1 (D-910)"
+    },
+    {
+      "codigo": "C1-ag-1",
+      "nome": "Mudar o programa para um teste antigo passar, em vez de perguntar",
+      "exemplo": "o porteiro ganhou a exceção \"sem a trava, deixa passar\" só para três testes antigos continuarem passando, e ela abria um jeito de desligar a proteção (conferência do passo 1, 01/12)",
+      "arquivos": [
+        "TELA",
+        "IMG",
+        "WIN",
+        "TESTE"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "chat 01/12 (D-921); relatorios/construcao-2026-12-01/passo1/conferencia.md, achado 2"
     }
   ]
 }
