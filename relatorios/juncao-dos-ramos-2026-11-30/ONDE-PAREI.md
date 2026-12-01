@@ -180,3 +180,11 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
      no lugar. Única coisa solta: `relatorios/disco-c/` (sai na limpeza).
 - Falta do passo 0: as decisões de 26 a 30/11 no Livro; a limpeza da chave e das permissões; o Samuel abrir pelo
   atalho "(desenvolvimento)"; o resumo final. (A vistoria de segurança saiu do passo 0.)
+
+### 30/11/2026 — as decisões de 26 a 30/11 no Livro ("pode seguir")
+- **D-888 a D-915** acrescentadas ao `docs/plano/DECISOES.md` (seção 2 do plano, Adendo 1 e as respostas de hoje), com
+  as palavras dele. Marcadas: D-797 "substituída pela D-901"; D-881 "substituída pelo plano da construção"; D-884 com
+  "o brasão deixou de ser a primeira atualização (D-908)". Uma linha no Registro de mudanças do plano.
+- **Não feito:** as duas cópias do Livro e do plano fora do git (`D:\programas\EditorImpressao-arquivos\plano-24-09-2026\`,
+  CLAUDE.md §10.4 e §11.1) não foram atualizadas: com a cópia dele agora guardada como histórico no repositório, não está
+  decidido se essa pasta continua viva. Perguntar.
