@@ -445,3 +445,72 @@ Rodada do GitHub: item 4.
 - A tentativa de rodar os testes novos numa cópia de `4ad772a5` fora do git não funcionou: a coleta para no
   `conftest`. A prova de "falha antes" vem da rodada na própria cópia, no commit `9db0c710`, com o código da volta 1.
 - A proposta continua sem print (é uma tabela de texto). Fica com a gerente decidir.
+
+## Volta 3 (01/12/2026): os 4 achados pequenos da segunda conferência
+
+Implementador novo (Opus 5.5, esforço médio; não fiz as voltas 1 e 2; D-815). Cópia `.claude/worktrees/passo3`, ramo
+`passo3-erros-2026-12-01`. `git pull --ff-only origin passo3-erros-2026-12-01`: "Already up to date"; **partida
+`544808ee`** (a conferência da volta 2; nada gravado depois). Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo3-volta3.md`.
+
+### Prova de leitura
+1. `ORDEM-passo3-volta3.md` (pasta principal): li inteiro.
+2. `ORDEM-passo3-erros.md` (a ordem-mãe, pasta principal): li inteiro.
+3. `.claude/agents/implementador.md`: li inteiro (veio também como as minhas regras).
+4. `CLAUDE.md`: li inteiro (veio no pedido).
+5. `memoria/INDICE.md`: li inteiro.
+6. `passo3/conferencia-volta2.md`: li inteiro.
+7. `passo3/ONDE-PAREI.md`: li as seções "Volta 2" e "Entrega da volta 2" inteiras (linhas 326 a 447) e o começo
+   (prova de leitura, decisões, o que já está escolhido); não reli as seções da volta 1 do meio (linhas 48 a 325).
+8. `regras_dos_agentes/erros.py` e `regras_dos_agentes/tabela_arquivos.py`: li inteiros. Também `tests/test_erros.py`
+   inteiro, e as linhas que leem o prefixo em `pedido.py` (61, 102) e `montar_pacote.py` (96, 122).
+
+### Decisões que esta tarefa precisa cumprir
+- As da ordem-mãe (plano 2.10 / D-898; plano, passo 3, item 1; D-910; D-803/D-804; D-888; D-605; D-793; D-767).
+- **D-815:** o mesmo escritor por até duas voltas (por isso sou novo).
+- **D-842:** nenhum achado fica aberto sem conserto ou sem o "deixo para depois" do Samuel.
+- **CLAUDE.md §11.12:** "Uma lista (campos do filtro, etapas, opções) é escrita uma vez e importada"; a regra num lugar
+  só, sem conta copiada.
+
+### O que já está escolhido e testado aqui
+- O pacote de regras (`tests/test_conferencias_pacote.py`, 26 casos): não pode mudar para nenhuma entrada que funciona
+  hoje. Medi antes do conserto, com o código de `544808ee` (tirado por `git archive`), o SHA-256 de cinco pacotes de
+  exemplo (script na pasta temporária, `sha_pacotes.py`): implementador com conserto + pasta do relatório
+  `7351865c8edca82d…`; verificador só com a pasta `ffb3ea707a70ecdb…`; implementador com Windows, `novo:` e pasta nova
+  `a51b5b407f407349…`; `novo:core/x_novo.py` `b943952820a69486…`; `NOVO:core/x_novo.py` `d55bff52dae6ad6a…` (este é o
+  único que pode mudar).
+- Os 63 testes de `tests/test_erros.py`: nenhum muda.
+
+### Como fica para quem usa e no livro
+Nada muda no programa do Kaique nem no PDF: só mexo nas regras dos agentes. Para o Samuel, a proposta das etiquetas
+passa a dizer a regra inteira (o erro é cobrado quando o serviço é do tipo marcado **e** mexe numa das partes marcadas).
+
+### Achado por achado: causa e conserto (antes do código)
+1. **A proposta diz só metade da regra.** Causa: a frase de `texto_da_proposta` foi escrita só a partir da coluna
+   "em que serviço"; a regra de `erros_possiveis` cobra as duas colunas. Conserto: a frase passa a ser "Um erro só é
+   cobrado do agente quando o serviço é de um tipo marcado na linha dele e mexe numa das partes marcadas (ou a linha diz
+   "em qualquer parte")". Teste: a frase está no texto que o programa gera, e um erro com o tipo certo mas sem parte
+   em comum não é listado (a frase e a conta dizem a mesma coisa). A proposta é gerada de novo (`.md`, `.html`, `.pdf`).
+2. **Teste mudado depois de gravado, sem anotação.** Só anotar (abaixo, em "Entrega da volta 3").
+3. **"novo:" lido em dois lugares.** Causa: o conserto da volta 2 pôs a leitura sem maiúscula em `erros.py`, e a tabela
+   (`tabela_arquivos.etiquetas_do_trabalho`, a função que o pacote, o formulário e a tabela de erros chamam) continuou
+   com `startswith("novo:")`. Conserto: a tabela ganha `separar_novo(entrada) -> (novo, caminho)`, a única leitura do
+   prefixo (sem ligar para maiúscula; o que vem depois fica como foi escrito); `etiquetas_do_trabalho` e `erros.py`
+   chamam essa função, e `erros.py` deixa de ter a sua. Para entrada sem prefixo ou com `novo:` minúsculo o resultado
+   é idêntico ao de hoje (a mesma conta); só `NOVO:`/`Novo:` muda, e muda para o jeito certo.
+   - Leituras do prefixo fora do "Dentro" (achadas com busca; **pendência dita, não mudadas**): `pedido.py:61`
+     (`Pedido.bloco`, escreve "(novo)" só com `novo:` minúsculo), `pedido.py:102` (`coberto`, tira só `novo:`
+     minúsculo), `montar_pacote.py:96` (os lugares da lista de exceções, tira só `novo:` minúsculo). Com `NOVO:`, essas
+     três continuam tratando o texto como caminho com o prefixo (o arquivo não é achado, o bloco não diz "(novo)").
+     Quando o passo 2 puder mexer nesses arquivos, as três passam a chamar `tabela_arquivos.separar_novo`.
+4. **Etiqueta nova sem texto trava a tabela inteira.** Causa: é o lado seguro escolhido na volta 2 (a conferência
+   recusa os dados), mas ninguém que mexe no vocabulário é avisado. Conserto: comentário no cabeçalho do `erros.py` e
+   junto de `VOCABULARIO` e `ONDE_EM_PALAVRAS` (o `catalogo.py` está fora): uma etiqueta nova em `catalogo.ETIQUETAS`
+   sem texto em `ONDE_EM_PALAVRAS` faz `listar`, `conferir`, `acrescentar` e `proposta` recusarem tudo (e a trava das
+   ordens, quando ligada) até ganhar texto; por quê: nunca uma proposta sem texto, nunca lista pela metade. Teste: com
+   uma etiqueta a mais no vocabulário, `erros_possiveis` recusa, com o motivo.
+
+### O que pode falhar, e o que faço
+- O pacote mudar para uma entrada de hoje: medido por SHA-256 antes e depois (os cinco acima) e por teste que compara
+  a tabela com a leitura antiga (minúscula) nas entradas de hoje.
+- Entrada que não é texto: `erros.py` continua recusando com "caminho vazio", como hoje.
+- Caminho que começa com "novo:" de verdade (pasta chamada "Novo:"): não existe no Windows (":" é proibido no nome).
