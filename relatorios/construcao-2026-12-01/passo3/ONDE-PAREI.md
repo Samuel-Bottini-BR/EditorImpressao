@@ -322,3 +322,70 @@ funções.
 - **Ideias para a Lista de espera:** quando o passo 4 juntar as linhas de comando, `listar` pode virar subcomando de
   `python -m regras_dos_agentes`.
 - **Bugs:** nenhum visto.
+
+## Volta 2 (01/12/2026): os achados da conferência
+
+A conferência (`passo3/conferencia.md`, commit `f3b6a97a`) deu "não está pronto". A gerente mandou consertar os
+cinco achados pela causa e num lugar só. Antes do código, cada um:
+
+### Achado 1: com a pasta do relatório no "Dentro", os erros de pergunta e de relatório somem
+- **Causa:** `erros_possiveis` usa `tabela_arquivos.etiquetas_do_trabalho`. Essa função pula a pasta
+  `relatorios/<trabalho>/` de propósito, porque para o pacote de regras todo trabalho tem uma. Para a tabela de erros,
+  essa pasta é muitas vezes o serviço inteiro (pergunta, investigação). A tabela de erros herdou uma escolha que é só
+  do pacote.
+- **Opções:**
+  1. Em `erros.py`, separar as pastas de relatório e passá-las por `etiquetas_do_arquivo`. Isso exige que `erros.py`
+     saiba qual pasta a tabela pula: é a mesma condição escrita em dois lugares (E05). Rejeitada.
+  2. Em `erros.py`, abrir a pasta eu mesmo (listar os arquivos pelo git) e mandar os arquivos para a tabela. Isso
+     copia a parte de "pasta vale pelos arquivos dela" que já está na tabela. Rejeitada.
+  3. **Escolhida:** a tabela ganha um parâmetro dito, `etiquetas_do_trabalho(..., pular_pasta_do_relatorio=True)`. O
+     padrão é o de hoje, então o pacote e o formulário não mudam. A tabela de erros chama com `False`. A pasta passa
+     então pelo caminho normal das pastas, que já existe: vale pelos arquivos que o git conhece nela (PERG). Pasta nova
+     vale como um arquivo novo dentro dela; como só cai em linha de reserva, recebe todas as etiquetas, com o aviso.
+     Esse é o lado seguro: lista grande, nunca pequena demais.
+  - Mudança em `tabela_arquivos.py`: só o parâmetro, com o mesmo padrão. `test_conferencias_pacote.py` cobra que o
+    pacote não mudou. Não é "linha nova" na tabela; a gerente autorizou "um parâmetro dito".
+- **Teste novo:** "pergunta ao samuel" com só `relatorios/construcao-2026-12-01/passo3/` e "investigacao" com só
+  `relatorios/investiga-x/` recebem E24 a E28. O teste falha no código da volta 1 (8 e 9 erros, sem eles).
+
+### Achado 2: `ONDE_EM_PALAVRAS` repete as chaves do vocabulário
+- **Causa:** o texto para o Samuel de cada etiqueta mora numa segunda lista, que ninguém confere contra o vocabulário.
+  O vocabulário (`catalogo.ETIQUETAS`) está fora do "Dentro" e o texto dele é para agentes ("tela (ui/)"), então o
+  texto para o Samuel não pode morar lá.
+- **Conserto:** `conferir` passa a recusar quando o vocabulário e `ONDE_EM_PALAVRAS` não têm as mesmas chaves ("etiqueta
+  X sem texto para o Samuel"). Como `texto_da_proposta` só roda sobre dados conferidos, uma etiqueta nova sem texto é
+  recusada com o motivo, nunca vira `KeyError`. Teste: a mesma conferência com uma etiqueta a mais no vocabulário
+  (simulada) recusa, e a proposta também recusa.
+
+### Achado 3: `NOVO:` em maiúscula
+- `erros_possiveis` passa a reconhecer o prefixo sem ligar para maiúscula, do mesmo jeito do resto do caminho, e manda
+  `novo:` minúsculo para a tabela. Teste: `NOVO:core/x.py` dá a mesma lista e os mesmos avisos de `novo:core/x.py`,
+  e nenhum aviso com "NOVO:".
+
+### Achado 4: as etiquetas do E10 e do E24, e a releitura das outras
+Critério: os exemplos e a coluna "por quê" da triagem (e, para as famílias, os códigos de passo do catálogo) mostram
+o erro num tipo de serviço que não estava na etiqueta.
+- **E10:** acrescento "conserto de ferramenta" e "funcao nova" (lição A1: 57 commits "feito" nos filtros).
+- **E24:** acrescento "conserto de ferramenta" e "funcao nova" ("cantinho-outros-casos" era o relatório de um
+  conserto). Os arquivos continuam PERG e GER: num conserto, ele entra quando o "Dentro" tem a pasta do relatório
+  (com o achado 1, ela dá PERG).
+- Releitura das outras:
+  - **E25** (pergunta sem prova): "au-d-541" ("Isso não é um print da ferramenta mover") era a conferência de uma
+    ferramenta, e P0-N6 e P0-Q7 (família F6, sem print) eram do porteiro. Acrescento "conserto de ferramenta",
+    "funcao nova" e "regras dos agentes".
+  - **E27** (pergunta repetida): P0-R4 ("como você escolheu" sobre os 54 lugares) e a família F6 inteira são do
+    passo 0, o porteiro. Acrescento "regras dos agentes".
+  - As outras 27 continuam como estavam: os exemplos cabem nas etiquetas.
+- **Antes e depois das listas da prova 1:**
+  - (a) antes 22. Depois 24: ganha **E10** (os arquivos dele têm GIT, que todo serviço tem) e **E25** (TELA e IMG).
+    O E24 não entra, porque (a) não tem pasta de relatório.
+  - (b) antes 19, depois 19: não muda.
+  - (c) antes 12, depois 12: não muda.
+
+### Achado 5: a proposta para o Samuel
+Abre com quatro ou cinco frases curtas:
+- de onde veio o pedido (plano da construção, 30/11);
+- que um erro só é perguntado no tipo de serviço dele;
+- que a lista vai ser usada (no futuro) na ordem e na conferência da entrega, quando a trava estiver pronta;
+- que ele pode mudar uma etiqueta depois.
+Depois vem a tabela, com as 33 linhas.
