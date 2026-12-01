@@ -294,7 +294,7 @@ em 0,7 s, pronta em 2,7 s**; o arquivo de teste inteiro leva ~25–40 s no PC. (
 
 ### 5. A rodada do GitHub
 
-46674401938 (ramo `passo1-porteiro-2026-12-01`, commit `a30a523b`): RESULTADO_DA_RODADA
+46674401938 (ramo `passo1-porteiro-2026-12-01`, commit `a30a523b`): **verde** (success). As 5 partes da suíte, o porteiro (juiz), os botões e prints da janela real e o resumo passaram. No GitHub, `test_porteiro_liga.py`: **8 passaram, 1 pulado** (o teste 3, com o motivo escrito no resumo da rodada: "no GitHub não há commit [...] quem confere que ele está ligado é o teste da rodada"), em 19,9 s: não pesa na rodada.
 
 ### 6. Prova de leitura; decisões → como cumpri cada uma
 
