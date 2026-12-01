@@ -1,5 +1,12 @@
 # ONDE-PAREI — Passo 1 da construção: ligar o porteiro no PC
 
+## PAUSA 01/12 (o Samuel vai desligar o PC)
+
+- **Onde parou:** a volta 2 está toda feita e gravada (commit de código `3bf85766`; este commit grava a Entrega da volta 2, as medidas de 12:10 e os dois prints novos). Testes no PC: todos passam (o 3 falha de propósito).
+- **Rodada do GitHub disparada: 46687827017** (ramo `passo1-porteiro-2026-12-01`, commit `3bf85766`), ainda em andamento na hora da pausa (porteiro, botões e partes 2, 4 e 5 já verdes; partes 1 e 3 rodando).
+- **O que falta, em ordem:** (1) ver o resultado da 46687827017 (`gh run view 46687827017 -R Samuel-Bottini-BR/EditorImpressao`) e trocar os dois `RESULTADO_VOLTA2` da "Entrega da volta 2" pelo resultado; (2) commit e push; (3) responder à gerente com a Entrega da volta 2.
+- **Nada pela metade sem gravar.**
+
 Agente: implementador (Opus 5.5, esforço médio). Cópia: `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1`,
 ramo `passo1-porteiro-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo1-porteiro.md`.
 
@@ -239,7 +246,7 @@ Com isso os 12 antigos voltaram a passar, iguais.
 - [x] 7. Testes no PC, um arquivo por vez (`testes-no-pc.txt`); rodada do GitHub 46674401938.
 - [x] 8. Entrega (abaixo).
 
-## Entrega
+## Entrega (volta 1; a da volta 2 está no fim)
 
 ### 1. Pronto ou não pronto
 
@@ -326,7 +333,7 @@ Caminho → função (o mesmo resultado em todos):
 | rodada do GitHub | o juiz (`porteiro_juiz.sh`) e a trava como teste comum (`tests/test_trava_windows.py`), sem mudança |
 | provas | `tests/test_porteiro_liga.py` faz commits de verdade pelo mesmo `ganchos/pre-commit` |
 
-### 7. Passo a passo para a gerente ligar na pasta principal
+### 7. Passo a passo para a gerente ligar na pasta principal (SUBSTITUÍDO pela "Entrega da volta 2", no fim)
 
 Só depois de juntar este ramo no `obra-2026-10-26` (antes disso a pasta principal tem o gancho sem a trava; ligar
 funcionaria, mas só com o porteiro):
@@ -570,3 +577,114 @@ cópia faz. A pergunta que foi ao Samuel fala de 3 testes; com o achado 3 do jei
 **Situação desta parte no ramo:** o commit desta parte **deixa os 12 testes antigos do gancho falhando** (é o achado
 acima, à espera da escolha). Nada foi juntado; não disparei a rodada do GitHub (daria vermelho por isso). Os 3 testes
 antigos não foram mudados.
+
+
+### Volta 2 — a escolha X e a resposta do Samuel
+
+Gerente (depois do commit 2268ff1c): "X aceita. A peça vai para `regras_dos_agentes/trava_no_commit.py` (novo) e o
+`ganchos/trava_dos_donos.py`, que você criou nesta tarefa, sai." Linha nova do "Dentro" (ordem, commit 2d49b8af),
+copiada: "`regras_dos_agentes/trava_no_commit.py` (novo, volta 2, 01/12: a peça que roda a trava dos donos sobre o que
+vai no commit sai de `ganchos/` e fica no pacote das conferências, ao lado do porteiro; o gancho só chama, como já faz
+com o porteiro; o `ganchos/trava_dos_donos.py`, criado nesta tarefa, sai)". Depois: "o Samuel respondeu 'pode' (01/12)
+à mudança dos 3 testes antigos [...] Está no Livro como D-919 [...] Mude SÓ o resultado esperado desses 3".
+
+**Por que o pacote das conferências é o lugar certo, independente do teste antigo.** A peça é uma conferência antes do
+commit, irmã do porteiro: o mesmo gancho chama as duas pelo `-m` (`python -m regras_dos_agentes antes-do-commit` e
+`python -m regras_dos_agentes.trava_no_commit`), e ela usa as mesmas peças que ele (a conversa com o git e a regra "é
+código Python" do porteiro). Em `ganchos/` ela seria o único código Python fora do pacote, importando o pacote de fora,
+e o gancho deixaria de ser só "achar o Python e chamar as conferências". Que as cópias de prova dos testes antigos levem
+a peça junto (porque copiam o pacote inteiro) é consequência dessa arrumação, não o motivo dela; se fosse o único
+motivo, seria desvio, e o que a regra cobra continua igual: sem a trava, commit de código barra (D-919).
+
+## Entrega da volta 2 (achado por achado)
+
+### 1. Pronto ou não pronto
+
+Pronto para a conferência (falta só o resultado da rodada): os 7 achados estão consertados ou escritos, os testes passam no PC (o teste 3 falha de
+propósito até a gerente ligar) e a rodada do GitHub RESULTADO_VOLTA2.
+
+### 2. Achado por achado
+
+| achado | o que foi feito | prova |
+|---|---|---|
+| 1. a trava lia a pasta | a trava roda sobre uma cópia do índice do commit (`regras_dos_agentes/trava_no_commit.py`; `git.exportar_do_indice` e `git.pasta_do_git`); o "ponha tudo no commit" saiu | `test_o_que_vai_no_commit_e_conferido_mesmo_com_a_pasta_diferente` (lado 1) e `test_trabalho_fora_do_commit_nao_barra_o_commit_certo` (lado 2): **os dois falham no gancho da volta 1** (`volta2-reversao.txt`) e passam agora |
+| 2. o desvio "nunca teve a trava" | saiu; trava ausente do que vai no commit barra, código 3: "não deu para conferir: a trava (...) não está no que vai no commit" | `test_apagar_a_trava_no_commit_e_barrado`; os 3 testes antigos mudados pela D-919 (só o resultado esperado; diferença em `tres-testes-antigos.patch`) |
+| 3. falta a peça | o gancho confere `regras_dos_agentes/trava_no_commit.py` antes; se faltar, frase própria e código 3 | `test_sem_a_peca_da_trava_o_gancho_barra_e_diz_o_que_fazer` (falha no antigo: "No module named", código 1) |
+| 4. pular pelo ambiente | sem conserto no PC; escrito no "Como ligar" | — |
+| 5. o print | as duas imagens dizem com todas as letras: "não é foto da janela. É a saída de verdade do comando, copiada do terminal e montada em imagem" | `medida/commit-barrado.png` (porteiro) e `medida/commit-barrado-trava.png` (trava), refeitas às 12:11 com o gancho novo |
+| 6. o "Como ligar" | os avisos acrescentados (abaixo) | — |
+| 7. `commit -a` e `commit -- <arquivo>` | `RepositorioDeProva.commit_com_opcoes`; testes novos | `test_commit_a_confere_o_que_vai_no_commit` (passa também no antigo: no `-a` a pasta já é o índice) e `test_commit_de_um_arquivo_confere_so_esse_arquivo` (**falha no antigo**, passa agora) |
+
+### 3. Testes no PC (um arquivo por vez, `testes-no-pc-volta2.txt`)
+
+Todos passam, um arquivo por vez: trava 42 + 3 pendências; conferências 122, 2, 14, 42, 9, 21, 26, 19; `test_conferencias_antes_do_commit.py` 12 (com os 3 da D-919); `test_porteiro_liga.py` 12 passam e o 3 falha de propósito (`core.hooksPath = None`).
+
+### 4. Tempo (`medida/medida.txt`)
+
+SAMUEL-PC, 01/12/2026 12:10, CPU em 4% antes, nenhum `python` nem `git` rodando além da medida (conferido na lista de
+processos); a rodada do GitHub estava rodando, mas na nuvem. Cópia descartável de 1.006 arquivos (a cópia levou 48 s
+desta vez, contra 0,7 s às 11:03: o disco estava mais lento, sem processo visível; não sei o motivo).
+
+| gravação | sem gancho | com gancho (volta 1) | com gancho (volta 2) |
+|---|---|---|---|
+| só documentos (7 `.md`) | 0,1 s | 0,8 · 0,7 · 0,7 s | **0,8 · 0,7 · 0,6 s** |
+| com código (7 arquivos) | 0,1 s | 8,5 · 9,1 · 7,1 s | **8,0 · 9,3 · 7,9 s** |
+
+A opção B (cópia do índice) custa ~0,7 s a mais por commit de código (o protótipo mediu 0,6–0,7 s para tirar os 1.003
+`.py` do índice); fica dentro do vai-e-vem das três vezes. Abaixo de 10 s, mas perto. A opção A (estender o "ponha tudo
+no commit") custaria o tempo da volta 1, sem os 0,7 s, mas barraria trabalho em andamento.
+
+### 5. Rodada do GitHub
+
+RESULTADO_VOLTA2
+
+### 6. Decisões → como cumpri (só o que mudou na volta 2)
+
+- **D-919** ("pode" do Samuel, 01/12): só o resultado esperado dos 3 testes mudou; a D-919 está citada na mensagem do
+  commit `3bf85766` e na explicação de cada teste; os outros 9 ficaram iguais (o diff só toca esses 3).
+- **D-605**: nenhum outro teste antigo mudou.
+- **§11.12 ponto 2 (nada passa sem conferir)**: a trava confere o que vai no commit (achado 1); sem a trava ou sem a
+  peça, barra (achados 2 e 3).
+- **§11.12 ponto 1 (uma peça para o git)**: as duas conversas novas moram em `conversa_com_o_git.py`; os commits de
+  prova com opções, em `repositorio_de_prova.py`.
+
+### 7. Como ligar na pasta principal (substitui o da volta 1)
+
+Só depois de juntar este ramo no `obra-2026-10-26`.
+
+1. Confira que ninguém está no meio de um commit.
+2. No Git Bash: `git -C /d/programas/EditorImpressao config core.hooksPath ganchos`
+3. Confira: `git -C /d/programas/EditorImpressao config --get core.hooksPath` → `ganchos`; numa cópia de agente
+   (`git -C <cópia> config --get core.hooksPath`) → `ganchos` também (a configuração é uma só).
+4. Na pasta principal: `.venv\Scripts\python.exe -m pytest tests\test_porteiro_liga.py -q` → os 13 passam (o 3 deixa
+   de falhar; o 4 precisa de internet).
+5. Um commit só de documento deve mostrar "Porteiro: nada novo" e "Trava dos donos: o commit não mexe em código Python;
+   não precisa rodar."
+
+**Avisos:**
+- **Cópias de ramos sem a pasta `ganchos/` não são conferidas, e o git não avisa** (o caminho do gancho é lido do ramo
+  de cada cópia). Cópias de ramos tirados antes deste passo usam o gancho antigo, só com o porteiro.
+- **Depois de ligar, commits que mexem em código Python levam ~8 a 9 s** (a trava); commits só de documentos, menos de
+  1 s.
+- **Trabalho em andamento fora do commit não barra** (a trava confere o que vai no commit, não a pasta).
+- **Commit de código numa cópia sem a trava (`tests/test_trava_windows.py`) é barrado** ("não deu para conferir"), e
+  também todo commit numa cópia sem a peça `regras_dos_agentes/trava_no_commit.py`.
+- **Dá para pular o gancho** com `git commit --no-verify` ou trocando o `core.hooksPath` só para um comando pelo
+  ambiente (`GIT_CONFIG_COUNT`/`GIT_CONFIG_KEY_0`/`GIT_CONFIG_VALUE_0`). Não há conserto disso no PC: quem garante é a
+  rodada do GitHub (o juiz do porteiro e a trava rodam lá em toda entrega).
+
+Para desligar (só com o "pode" do Samuel): `git -C /d/programas/EditorImpressao config --unset core.hooksPath`.
+
+### 8. Ressalvas, ideias, bugs
+
+- A trava roda num processo à parte, com o Python do `.venv` (o mesmo que roda o gancho) e `--noconftest`; se um dia
+  precisar do `conftest.py`, barra com "não deu para conferir".
+- A pasta temporária da trava (`trava_dos_donos_*` na pasta temporária do Windows) é apagada no fim de cada commit; se
+  não der para apagar, o gancho avisa o caminho (não barra por isso).
+- O `GIT_INDEX_FILE` que o git passa ao gancho no `commit <arquivo>` é usado com o caminho inteiro; provado pelo teste
+  do `commit -- <arquivo>`.
+- Sobras minhas fora do projeto (não apaguei): `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\` (a gerente leva ao
+  Samuel) e as pastas `pytest-of-fotog\pytest-56xx` do pytest (ele mesmo limpa as antigas).
+- Ideia (Lista de espera): a mesma de antes (rodar a trava só quando o commit mexe no que vai para o programa), se o
+  tempo passar de 10 s.
+- Bugs: nenhum novo.
