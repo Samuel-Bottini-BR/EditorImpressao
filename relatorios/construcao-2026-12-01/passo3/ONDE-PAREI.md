@@ -573,7 +573,7 @@ GitHub: item 4.
 - PC, um arquivo por vez: `test_conferencias_pacote.py` **26 passaram**; `test_conferir_memoria.py` **11 passaram**;
   `memoria/conferir_memoria.py` diz "Tudo certo."; `python -m regras_dos_agentes.erros conferir` diz "Tudo certo: 33
   erros, todos com etiqueta."
-- GitHub: rodada **46686073097** no ramo, commit `05ca8bb2`. Resultado: (anotado abaixo quando terminar).
+- GitHub: rodada **46686073097** no ramo, commit `05ca8bb2`. Resultado: **verde (sucesso)**: as cinco partes da suíte, os botões e prints e o porteiro; velocidade e antes/depois não pedidos. As partes dizem "código trocado pelo de passo3-erros-2026-12-01 (05ca8bb2…)". De `05ca8bb2` até a ponta só muda o `ONDE-PAREI.md`.
 
 ### 5. Decisões → como cumpri
 - **§11.12 (uma lista escrita uma vez e importada):** o prefixo agora tem uma leitura no código deste passo
