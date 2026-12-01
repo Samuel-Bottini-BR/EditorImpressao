@@ -366,11 +366,17 @@ def _gravacao(acao: str, **dados) -> str:
 
 
 def test_m6_update_so_das_perguntas_passa_e_do_resumo_barra():
-    """M6: refazer uma pergunta depois de um "não entendi" (um `update` só das perguntas) não é resumo incompleto.
-    Falhava antes (barrava). Gravar só um pedaço do resumo continua barrado (não dá para conferir sem a aba antiga)."""
+    """M6 (volta 2): um `update` de uma aba que não mexe no texto que o Samuel lê não é recusado como resumo incompleto.
+
+    MUDOU NA VOLTA 3 (achado N9, escolha da gerente em `ORDEM-passo2-volta3.md`; dito na Entrega, erro C1-ag-1): a volta 2
+    deixava passar o `update` das perguntas com explicação e o `str_replace` de uma explicação; a conferência mostrou
+    que isso pode tirar a única citação de uma seção sem a trava ver. Agora os dois são recusados ("grave a aba
+    inteira"); o que não toca em texto lido passa. O teste antigo cobrava o comportamento que a gerente trocou."""
     perguntas = _aba_certa()["perguntas"]
-    assert ordem.gancho(_gravacao("update", data={"perguntas": perguntas}), RAIZ)[0] == 0
-    assert ordem.gancho(_gravacao("str_replace", field="perguntas.0.explicacao", old_str="a", new_str="b"), RAIZ)[0] == 0
+    assert ordem.gancho(_gravacao("update", data={"perguntas": perguntas}), RAIZ)[0] == 2
+    assert ordem.gancho(_gravacao("str_replace", field="perguntas.0.explicacao", old_str="a", new_str="b"), RAIZ)[0] == 2
+    assert ordem.gancho(_gravacao("update", data={"ordem": 7}), RAIZ)[0] == 0
+    assert ordem.gancho(_gravacao("str_replace", field="perguntas.0.titulo", old_str="a", new_str="b"), RAIZ)[0] == 0
     codigo, msg = ordem.gancho(_gravacao("update", data={"resumo": _aba_certa()["resumo"]}), RAIZ)
     assert codigo == 2 and "grave a aba inteira" in msg, msg
 

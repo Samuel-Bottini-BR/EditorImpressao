@@ -3,6 +3,7 @@
   - Plano: o sim cita a D-917
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
   - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
+  - volta 3 (01/12, N3): a citacao do plano que nao esta escrita na propria linha do Livro perdeu as aspas (o texto ficou; nao e mais conferido como palavra do Samuel)
 -->
 # ORDEM DE SERVIÇO — Passo 2: a ordem de serviço e a trava
 
@@ -81,13 +82,13 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (no pedido).
   01/12, D-917: "ok" à sugestão da gerente; era a pendência da seção 6 do plano, passo 2).
 
 ## Decisões
-- **Plano 2.11 (D-899):** "Trava da ordem de serviço: as duas com uma peça só. A conferência mora em
+- **Plano 2.11 (D-899):** Trava da ordem de serviço: as duas com uma peça só. A conferência mora em
   `regras_dos_agentes/`; um gancho PreToolUse do Claude Code (matcher Task) a chama sozinho toda vez que a gerente abre
   um agente. A ordem é sempre um arquivo. Antes de valer: a lista campo a campo (o que confere, como, programa ou IA)
   passa pelo Samuel; prova com ordens erradas de propósito (campo vazio e campo mal preenchido), guardada e rodando
-  sempre."
-- **Plano 2.10 (D-898):** "Pacote do pedido e formulário da entrega voltam dentro da ordem de serviço. [...] são campos
-  obrigatórios que a trava recusa sem eles, e um teste no GitHub confere que as travas estão ligadas."
+  sempre.
+- **Plano 2.10 (D-898):** Pacote do pedido e formulário da entrega voltam dentro da ordem de serviço. [...] são campos
+  obrigatórios que a trava recusa sem eles, e um teste no GitHub confere que as travas estão ligadas.
 - **Plano 2.3 (D-891):** "Só se as listas 'Dentro' não tiverem arquivo em comum; a trava recusa o segundo."
 - **Plano 2.2 (D-890):** "Conserto de imagem sem página-gabarito é recusado ('falta o passo antes')."
 - **Adendo 1, A5 (D-907):** "Só a gerente abre agentes. [...] Todo agente é aberto pelo nome do papel [...] Agente sem

@@ -3,6 +3,7 @@
   - Plano: o sim cita a D-917
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
   - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
+  - volta 3 (01/12, N3): a citacao do plano que nao esta escrita na propria linha do Livro perdeu as aspas (o texto ficou; nao e mais conferido como palavra do Samuel)
 -->
 # ORDEM DE SERVIÇO — Passo 3: a tabela de erros com etiquetas
 
@@ -78,9 +79,9 @@ Na partida, 1 a 4 falham (o módulo não existe).
 - **Modelo e esforço:** Opus 5.5, esforço médio; sobe para alto se a primeira tentativa falhar (plano 2.9).
 
 ## Decisões
-- **Plano 2.10 (D-898):** "Erros novos: cada erro da tabela ganha etiqueta (arquivos / tipo de serviço) que nasce da
+- **Plano 2.10 (D-898):** Erros novos: cada erro da tabela ganha etiqueta (arquivos / tipo de serviço) que nasce da
   investigação; erro sem etiqueta não entra; na hora do plano, um programa lista pelas etiquetas só os erros possíveis
-  daquele serviço; na entrega conferem-se só esses; a lista inteira roda no GitHub."
+  daquele serviço; na entrega conferem-se só esses; a lista inteira roda no GitHub.
 - **Plano, passo 3, item 1:** "Para os 31 existentes, a etiqueta vem da coluna '3 exemplos' (arquivos citados) —
   proposta da gerente, confirmada pelo Samuel em lote na Central."
 - **D-910** (30/11): "Anote dois erros na tabela de erros etiquetada" (C0-ag-1 e C0-ger-1).

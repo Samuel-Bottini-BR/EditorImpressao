@@ -5,6 +5,7 @@
   - Plano: "Critica do plano" com o nome inteiro; o sim cita a D-917 (a copia de prova do Livro cita o caminho desta ordem)
   - Entrega: o caminho inteiro do relatorio
   - Decisoes: o numero D-918 saiu da linha (o Livro desta copia de trabalho e de antes da D-918; a trava recusaria "nao existe no Livro"); sem numero do Livro na linha, as aspas dela nao sao conferidas
+  - volta 3 (01/12, N3): a citacao do plano que nao esta escrita na propria linha do Livro perdeu as aspas (o texto ficou; nao e mais conferido como palavra do Samuel)
 -->
 # ORDEM DE SERVIÇO — Conferência do passo 2 (a ordem de serviço e a trava)
 
@@ -80,8 +81,8 @@ Nada no programa do Kaique. Depois, com o "sim" dele, um agente recusado de verd
 - **Modelo e esforço:** Opus 5.5, esforço médio (plano 2.9, "conferir").
 
 ## Decisões
-- Plano 2.11 (D-899), 2.10 (D-898), 2.3 (D-891), 2.2 (D-890); Adendo 1, A5 (D-907); seção 3: "Ordem sem qualquer um
-  desses campos não abre agente."
+- Plano 2.11 (D-899), 2.10 (D-898), 2.3 (D-891), 2.2 (D-890); Adendo 1, A5 (D-907); seção 3: Ordem sem qualquer um
+  desses campos não abre agente.
 - A decisão do Samuel de 01/12 à lista campo a campo: "Escolho mudar a lista: fica só o programa (sem IA por enquanto), com um acréscimo. Acréscimo: o
   resumo que vem para mim na Central tem que citar todas as seções e tabelas do relatório que ele resume. Se o relatório
   tem cinco tabelas e o resumo fala de quatro, a trava recusa e mostra qual ficou de fora."

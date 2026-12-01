@@ -5,6 +5,7 @@
   - Plano: o sim cita a D-917 (o pode de 01/12, que fala da pasta desta ordem)
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
   - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
+  - volta 3 (01/12, N3): a citacao do plano que nao esta escrita na propria linha do Livro perdeu as aspas (o texto ficou; nao e mais conferido como palavra do Samuel)
 -->
 # ORDEM DE SERVIÇO — Passo 1: ligar o porteiro no PC
 
@@ -85,9 +86,9 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (a gerente escrev
 - **Modelo e esforço:** Opus 5.5, esforço médio; sobe para alto se a primeira tentativa falhar (plano 2.9).
 
 ## Decisões
-- **Plano 2.12 (D-900):** "Ligar o porteiro no PC (`git config core.hooksPath ganchos`), depois do passo 0, com prova de
+- **Plano 2.12 (D-900):** Ligar o porteiro no PC (`git config core.hooksPath ganchos`), depois do passo 0, com prova de
   que barra, medida do tempo numa gravação típica, e teste no GitHub 'porteiro ligado?'. 'Barrou coisa certa' nunca se
-  resolve desligando, só acertando a exceção (com o 'sim' do Samuel)."
+  resolve desligando, só acertando a exceção (com o 'sim' do Samuel).
 - **Plano, passo 1, item 2:** "Medir o tempo do `antes-do-commit` numa gravação típica (5–10 arquivos); se passar de ~10
   s, anotar e propor ao Samuel o que cortar — não desligar."
 - **D-791** (o porteiro e a lista de exceções; "sim" dele de 19/11). **D-807:** o conjunto inteiro dos testes roda no

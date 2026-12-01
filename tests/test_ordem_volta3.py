@@ -37,12 +37,12 @@ def prova(tmp_path):
 
 @pytest.mark.parametrize("dentro", ["- `core/../regras_dos_agentes/exemplo.py` (novo)",
                                     "- `regras_dos_agentes/./exemplo.py` (novo)",
-                                    "- `regras_dos_agentes//exemplo.py` (novo)",
-                                    "- `Regras_dos_agentes\\exemplo.py` (novo)"],
-                         ids=["ponto-ponto", "ponto-barra", "barra-dupla", "barra-invertida"])
+                                    "- `Regras_dos_agentes//exemplo.py` (novo)"],
+                         ids=["ponto-ponto", "ponto-barra", "barra-dupla-e-maiuscula"])
 def test_n1_o_mesmo_arquivo_escrito_de_outro_jeito_e_em_comum(prova, dentro):
-    """N1 (médio): o mesmo arquivo escrito com `..`, `./` ou `//` no meio passava como outro. Falhava antes (os três
-    primeiros)."""
+    """N1 (médio): o mesmo arquivo escrito com `..`, `./` ou `//` no meio passava como outro. Falhava antes. (A barra
+    invertida já era tratada; o ajudante `_outra` não aceita a barra invertida no texto, por isso a prova dela fica em
+    `test_n1_a_limpeza_mora_num_lugar_so`.)"""
     prova.gravar("ORDEM-a.md", _outra("ramo-a", EXEMPLO))
     r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", dentro)))
     assert "arquivo em comum" in _recusas(r), _recusas(r)
@@ -59,6 +59,8 @@ def test_n1_a_limpeza_mora_num_lugar_so():
     """N1: o "em comum" e a entrega comparam pelo mesmo caminho limpo (`_forma` usa `caminho_do_dentro`)."""
     assert "caminho_do_dentro(" in inspect.getsource(ordem._forma)
     assert ordem.em_comum("core/../regras_dos_agentes/x.py", "REGRAS_DOS_AGENTES/x.py")
+    assert ordem.em_comum(".\\regras_dos_agentes\\x.py", "regras_dos_agentes//x.py")
+    assert ordem.coberto("regras_dos_agentes/./sub//x.py", ["Regras_dos_agentes"])
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -246,10 +248,12 @@ def test_n9_pedaco_que_mexe_numa_explicacao_e_recusado():
     assert codigo == 2 and "grave a aba inteira" in msg, msg
     codigo, msg = ordem.gancho(_parcial("update", data={"quadros": [{"id": "q", "explicacao": ["x"]}]}), RAIZ)
     assert codigo == 2, msg
+    # Trocar a lista inteira das perguntas, mesmo sem explicação nelas, apaga as explicações que o Samuel lia.
+    assert ordem.gancho(_parcial("update", data={"perguntas": [{"id": "p", "opcoes": []}]}), RAIZ)[0] == 2
 
 
 def test_n9_pedaco_que_nao_mexe_no_que_o_samuel_le_passa():
     """N9: o que não mexe em texto que o Samuel lê continua passando."""
     assert ordem.gancho(_parcial("update", data={"ordem": 3}), RAIZ)[0] == 0
     assert ordem.gancho(_parcial("str_replace", field="perguntas.0.titulo", old_str="a", new_str="b"), RAIZ)[0] == 0
-    assert ordem.gancho(_parcial("update", data={"perguntas": [{"id": "p", "opcoes": []}]}), RAIZ)[0] == 0
+    assert ordem.gancho(_parcial("update", data={"perguntas.0.opcoes": []}), RAIZ)[0] == 0

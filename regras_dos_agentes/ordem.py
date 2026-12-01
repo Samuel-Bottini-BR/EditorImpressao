@@ -36,6 +36,7 @@ recusado.
 from __future__ import annotations
 
 import json
+import posixpath
 import re
 import sys
 import unicodedata
@@ -128,22 +129,39 @@ def e_conserto(texto: str) -> bool:
     return any(_normal(t).startswith("a regra do programa") for t in pedido.secoes(texto))
 
 
-def _itens(corpo: str) -> list[str]:
-    """Os itens de primeiro nível de uma lista Markdown; a linha recuada logo abaixo é continuação do item.
+def _blocos(corpo: str) -> list[tuple[bool, str]]:
+    """A leitura única de uma seção em blocos (volta 3, N8): (é item de lista?, o texto do bloco numa linha só).
 
-    Linha sem recuo que não começa com "-" encerra o item (é parágrafo, não parte dele).
+    Item: a linha que começa com "-" ou "*", mais as linhas recuadas logo abaixo (continuação). Parágrafo: linhas
+    seguidas sem recuo. A linha em branco encerra o bloco; a linha sem recuo depois de um item começa um parágrafo.
+    `_itens` (Dentro, cópias) e `_pedacos` (Decisões) saem daqui. Arriscado: mudar o que encerra um item (o Dentro e as
+    Decisões mudam juntos, de propósito).
     """
-    itens: list[str] = []
-    aberto = False
+    blocos: list[tuple[bool, list[str]]] = []
+    atual: list[str] | None = None
+    de_item = False
     for linha in corpo.splitlines():
         if re.match(r"^[-*]\s+", linha):
-            itens.append(linha)
-            aberto = True
-        elif aberto and linha.strip() and linha[:1] in " 	":
-            itens[-1] += " " + linha.strip()
+            atual, de_item = [linha], True
+            blocos.append((True, atual))
+        elif not linha.strip():
+            atual = None
+        elif atual is not None and (not de_item or linha[:1] in " \t"):
+            atual.append(linha.strip())
         else:
-            aberto = False
-    return itens
+            atual, de_item = [linha.strip()], False
+            blocos.append((False, atual))
+    return [(e_item, " ".join(linhas)) for e_item, linhas in blocos]
+
+
+def _itens(corpo: str) -> list[str]:
+    """Os itens de primeiro nível de uma lista Markdown (os blocos de item de `_blocos`)."""
+    return [texto for e_item, texto in _blocos(corpo) if e_item]
+
+
+def _pedacos(corpo: str) -> list[str]:
+    """A seção em pedaços: cada item e cada parágrafo (`_blocos`). Volta 2, M2: os parágrafos não eram lidos."""
+    return [texto for _, texto in _blocos(corpo)]
 
 
 def _parece_caminho(texto: str) -> bool:
@@ -157,6 +175,25 @@ class Dentro:
 
     caminhos: list[str] = field(default_factory=list)
     problemas: list[str] = field(default_factory=list)
+
+
+def caminho_do_dentro(caminho: str) -> tuple[str, str | None]:
+    """O lugar único que limpa um caminho do Dentro (volta 3, N1): (o caminho limpo, o problema ou None).
+
+    Barra invertida vira "/", e `..`, `./` e `//` no meio somem (`posixpath.normpath`); a barra do fim (pasta) fica.
+    Caminho absoluto, ou que sai da pasta do projeto depois de limpo, é problema. A maiúscula fica (o git e a cópia
+    precisam do nome como está); para comparar, `_forma` põe em minúsculas por cima disto. Arriscado: tirar a recusa
+    do caminho que sai da pasta (um "../x" ficaria fora de qualquer comparação).
+    """
+    bruto = caminho.replace("\\", "/").strip()
+    if re.match(r"^[A-Za-z]:/|^/", bruto):
+        return bruto, f"caminho do Dentro tem de ser a partir da pasta do projeto, não absoluto: {caminho}"
+    limpo = posixpath.normpath(bruto)
+    if limpo == ".." or limpo.startswith("../"):
+        return limpo, f"caminho do Dentro sai da pasta do projeto: {caminho}"
+    if bruto.endswith("/") and limpo != ".":
+        limpo += "/"
+    return limpo, None
 
 
 def ler_dentro(corpo: str | None) -> Dentro:
@@ -175,8 +212,9 @@ def ler_dentro(corpo: str | None) -> Dentro:
         if outros:
             d.problemas.append(f"item do Dentro com mais de um caminho (um por item): \"{item.strip()[:80]}\"")
             continue
-        if re.match(r"^[A-Za-z]:/|^/", caminho):
-            d.problemas.append(f"caminho do Dentro tem de ser a partir da pasta do projeto, não absoluto: {caminho}")
+        caminho, problema = caminho_do_dentro(caminho)
+        if problema:
+            d.problemas.append(problema)
             continue
         novo = bool(re.search(MARCA_DE_NOVO, item, re.I))
         d.caminhos.append(("novo:" if novo else "") + caminho)
@@ -189,6 +227,25 @@ def _valor_do_rotulo(corpo: str, rotulo: str) -> str | None:
     padrao = "".join(letras.get(ch, re.escape(ch)) for ch in _normal(rotulo))
     m = re.search(rf"\**\s*{padrao}\s*\**\s*:\s*\**\s*(.*?)(?=\s*\*\*[^*\n]{{2,40}}:\*\*|$)", corpo, re.I | re.M)
     return m.group(1).strip() if m and m.group(1).strip() else None
+
+
+@dataclass(frozen=True)
+class Partida:
+    """O "Commit de partida" do Cabeçalho lido (volta 3, N8): o número escrito, ou o ramo de "a ponta do `<ramo>`"."""
+
+    numero: str | None
+    ramo: str | None
+
+
+def ler_partida(texto: str | None) -> Partida:
+    """A leitura única do commit de partida: o primeiro número de commit, senão o ramo de "a ponta do `<ramo>`".
+
+    Usada pelo Cabeçalho (o número existe? o ramo existe?), pela entrega (desde onde contar o que mudou) e pelo
+    fechamento (o commit da linha "Fechada" vem depois da partida). Cada um diz o que faz com ela; a leitura é esta.
+    """
+    numeros = re.findall(r"\b[0-9a-f]{7,40}\b", texto or "")
+    ponta = re.search(r"ponta d[oa]\s+`([^`]+)`", texto or "")
+    return Partida(numeros[0] if numeros else None, ponta.group(1) if ponta and not numeros else None)
 
 
 def _primeiro_entre_crases(texto: str) -> str | None:
@@ -272,6 +329,35 @@ class PedidoDoAgente:
 # A conferência
 # ----------------------------------------------------------------------------------------------------------------------
 
+def pasta_principal(pasta: Path | str) -> Path:
+    """A pasta principal do repositório de `pasta` (volta 3, N2): a do git comum a todas as cópias de trabalho.
+
+    O git diz a pasta comum (`rev-parse --git-common-dir`, o `.git` da pasta principal); a pasta principal é a de cima
+    dela. Vista de uma cópia de trabalho ou da própria pasta principal, é a mesma. `GitFalhou` se o git não responde.
+    """
+    # Pendência dita (volta 1): `_rodar` vira função pública da `conversa_com_o_git.py` depois da junção do passo 1.
+    comum = git._rodar(pasta, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip()
+    return Path(comum).resolve().parent
+
+
+def raiz_da_ordem(arquivo: Path) -> tuple[Path | None, str | None]:
+    """A raiz que vale para a ordem: a pasta principal; e a ordem tem de estar em `relatorios/` dela (volta 3, N2).
+
+    Devolve (raiz, problema). Ordem fora de `relatorios/` da pasta principal (em `docs/`, ou dentro de uma cópia de
+    trabalho, onde o agente pode mudar o Livro) é recusada: ela ficaria invisível para as outras ordens. O Livro, as
+    ordens abertas, os papéis e as regras são sempre os da pasta principal. Arriscado: aceitar outro lugar.
+    """
+    try:
+        git.raiz_do_repositorio(arquivo.parent)
+        raiz = pasta_principal(arquivo.parent)
+    except git.GitFalhou as e:
+        return None, f"a ordem não está numa cópia do git: {e}"
+    if not Path(arquivo).resolve().is_relative_to((raiz / "relatorios").resolve()):
+        return raiz, (f"a ordem de serviço tem de estar em relatorios/ da pasta principal ({raiz}), e está em "
+                      f"{Path(arquivo).resolve()}")
+    return raiz, None
+
+
 def _ramo_existe(raiz: Path, ramo: str) -> str | None:
     """O nome com que o ramo existe ("ramo" ou "origin/ramo"), ou None."""
     for nome in (ramo, f"origin/{ramo}"):
@@ -336,12 +422,10 @@ class Lugares:
 
 
 def _forma(caminho: str) -> str:
-    """O caminho do jeito único de comparar: sem "novo:", com "/", sem "./" no começo e em minúsculas (no Windows,
-    maiúscula e minúscula são o mesmo arquivo; volta 2, achado M1)."""
-    c = caminho.removeprefix("novo:").replace("\\", "/").strip().lower()
-    while c.startswith("./"):
-        c = c[2:]
-    return c
+    """O caminho do jeito único de comparar: limpo por `caminho_do_dentro` (volta 3, N1: `..`, `./`, `//`, barra
+    invertida) e em minúsculas (no Windows, maiúscula e minúscula são o mesmo arquivo; volta 2, M1)."""
+    limpo, _ = caminho_do_dentro(caminho.removeprefix("novo:"))
+    return limpo.lower()
 
 
 def coberto(caminho: str, permitidos: list[str]) -> bool:
@@ -375,12 +459,35 @@ def em_comum(a: str, b: str) -> bool:
 
 @dataclass
 class OrdemAberta:
-    """Outra ordem aberta: o arquivo, o ramo, o Dentro (ou o problema de leitura) e por que conta como aberta."""
+    """Outra ordem aberta: o arquivo, o ramo, o Dentro (ou o problema de leitura), por que conta como aberta e, se a
+    linha "Fechada" está mal escrita (mais de uma), o problema dela (volta 3, N5: recusa como o Dentro ilegível)."""
 
     arquivo: Path
     ramo: str
     dentro: Dentro
     por_que: str = ""
+    fechada_mal_escrita: str = ""
+
+
+@dataclass(frozen=True)
+class Fechamento:
+    """O que `fechamento` achou: fechada?, por que não, e o problema de escrita (mais de uma linha "Fechada")."""
+
+    fechada: bool
+    por_que: str = ""
+    mal_escrita: str = ""
+
+
+def _fora_de_bloco_de_codigo(texto: str) -> str:
+    """O texto sem os blocos de código (entre linhas de três crases ou três tis): exemplo não é linha de verdade (N5)."""
+    return re.sub(r"^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", "", texto, flags=re.M | re.S)
+
+
+def _entrou_no_ramo_unico(raiz: Path, arquivo: Path) -> str | None:
+    """O commit em que o arquivo da ordem entrou no ramo único (o primeiro em que ele existe nele), ou None."""
+    rel = Path(arquivo).resolve().relative_to(Path(raiz).resolve()).as_posix()
+    saida = git._rodar(raiz, "log", "--diff-filter=A", "--format=%H", VERSAO_DE_TESTE, "--", rel).stdout.split()
+    return saida[-1] if saida else None
 
 
 # A linha que fecha a ordem (resposta da gerente à pergunta P-B da volta 2): "**Fechada:** <data> — commit <número>".
@@ -388,29 +495,47 @@ class OrdemAberta:
 FECHADA = re.compile(r"^\s*(?:[-*]\s+)?\*\*\s*Fechada\s*:\s*\*\*\s*(.*)$", re.I | re.M)
 
 
-def fechamento(raiz: Path, texto: str, ramo: str, nome_do_ramo: str) -> tuple[bool, str]:
-    """A ordem está fechada? Devolve (fechada, por que não). Volta 2, achado G1: a regra de "ordem aberta".
+def fechamento(raiz: Path, arquivo: Path, texto: str, ramo: str, nome_do_ramo: str) -> Fechamento:
+    """A ordem está fechada? Volta 2, achado G1: a regra de "ordem aberta"; volta 3, N5 e N6.
 
     O git sozinho não separa "ramo que ainda não começou" de "ramo juntado sem commit de junção" (a junção de 30/11) nem
     fecha uma ordem feita no próprio ramo único. Por isso a ordem fica aberta até ter a linha "Fechada", e a linha só
     vale se o git confirma: o commit existe, está no ramo único, e a ponta do ramo da ordem está dentro dele (o ramo não
     andou depois de fechar). Uma ordem feita no próprio ramo único não tem ponta própria: basta o commit estar nele.
+    N5: só conta a linha fora de bloco de código; mais de uma linha é problema de escrita (quem chama recusa: "deixe
+    uma só"). N6: o commit tem de vir depois da partida da ordem (a partida está na história dele, e ele não é ela). A
+    partida é o número do Cabeçalho (`ler_partida`); sem número ("a ponta do ...", "o commit desta ordem", ou sem a
+    linha), é o commit em que a ordem entrou no ramo único (a ordem é guardada lá antes de o agente abrir).
     Arriscado: aceitar a linha sem o git confirmar (volta a dar como fechado o que não foi conferido, §11.12).
     """
-    m = FECHADA.search(texto)
-    if not m:
-        return False, "não tem a linha **Fechada:** <data> — commit <número>"
-    numero = re.search(r"commit\s*`?\s*([0-9a-f]{7,40})\b", m.group(1), re.I)
+    linhas = FECHADA.findall(_fora_de_bloco_de_codigo(texto))
+    if not linhas:
+        return Fechamento(False, "não tem a linha **Fechada:** <data> — commit <número>")
+    if len(linhas) > 1:
+        return Fechamento(False, "tem mais de uma linha **Fechada:**",
+                          "tem mais de uma linha **Fechada:** (fora de bloco de código): deixe uma só")
+    numero = re.search(r"commit\s*`?\s*([0-9a-f]{7,40})\b", linhas[0], re.I)
     if not numero:
-        return False, "a linha **Fechada:** não diz o commit (\"commit <número>\")"
+        return Fechamento(False, "a linha **Fechada:** não diz o commit (\"commit <número>\")")
     commit = numero.group(1)
     if not git.existe_commit(raiz, commit):
-        return False, f"o commit {commit} da linha **Fechada:** não existe"
+        return Fechamento(False, f"o commit {commit} da linha **Fechada:** não existe")
     if not git.e_ancestral(raiz, commit, VERSAO_DE_TESTE):
-        return False, f"o commit {commit} da linha **Fechada:** não está no ramo único {VERSAO_DE_TESTE}"
+        return Fechamento(False, f"o commit {commit} da linha **Fechada:** não está no ramo único {VERSAO_DE_TESTE}")
     if ramo != VERSAO_DE_TESTE and not git.e_ancestral(raiz, nome_do_ramo, commit):
-        return False, f"o ramo {ramo} andou depois do commit {commit} da linha **Fechada:**"
-    return True, ""
+        return Fechamento(False, f"o ramo {ramo} andou depois do commit {commit} da linha **Fechada:**")
+    cab = ler_cabecalho(campos_da_ordem(texto)["Cabeçalho"])
+    lida = ler_partida(cab.partida)
+    partida = lida.numero if lida.numero and git.existe_commit(raiz, lida.numero) else (
+        None if lida.numero else _entrou_no_ramo_unico(raiz, arquivo))
+    if partida is None:
+        return Fechamento(False, "não deu para saber a partida da ordem (o número do Cabeçalho não existe, ou a ordem "
+                                 "não está guardada no ramo único)")
+    if (git.commit_completo(raiz, partida) == git.commit_completo(raiz, commit)
+            or not git.e_ancestral(raiz, partida, commit)):
+        return Fechamento(False, f"o commit {commit} da linha **Fechada:** não vem depois da partida da ordem "
+                                 f"({partida[:12]})")
+    return Fechamento(True)
 
 
 def ordens_abertas(raiz: Path, menos: Path) -> list[OrdemAberta]:
@@ -433,10 +558,11 @@ def ordens_abertas(raiz: Path, menos: Path) -> list[OrdemAberta]:
         nome = _ramo_existe(raiz, cab.ramo)
         if nome is None:
             continue
-        fechada, por_que = fechamento(raiz, texto, cab.ramo, nome)
-        if fechada:
+        f = fechamento(raiz, arquivo, texto, cab.ramo, nome)
+        if f.fechada:
             continue
-        abertas.append(OrdemAberta(arquivo, cab.ramo, ler_dentro(campos_da_ordem(texto)["Dentro"]), por_que))
+        abertas.append(OrdemAberta(arquivo, cab.ramo, ler_dentro(campos_da_ordem(texto)["Dentro"]), f.por_que,
+                                   f.mal_escrita))
     return abertas
 
 
@@ -505,6 +631,9 @@ def _conferir_em_comum(arquivo: Path, cab: Cabecalho, dentro: Dentro, raiz: Path
             continue    # mesma obra no mesmo ramo, uma depois da outra (quem fez e quem confere): não é paralela
         nome = outra.arquivo.relative_to(raiz).as_posix()
         aberta = f" (aberta porque {outra.por_que})" if outra.por_que else ""
+        if outra.fechada_mal_escrita:
+            r.recusas.append(f"a ordem {nome} {outra.fechada_mal_escrita}: acerte-a antes")
+            continue
         if outra.dentro.problemas:
             r.recusas.append(f"a ordem aberta {nome}{aberta} tem o Dentro num jeito que a trava não lê "
                              f"({outra.dentro.problemas[0]}): acerte-a ou feche-a antes")
@@ -540,17 +669,16 @@ def _conferir_cabecalho(cab: Cabecalho, raiz: Path, r: Resultado) -> None:
             if atual != cab.ramo:
                 r.recusas.append(f"Cabeçalho: a cópia {cab.copia} está no ramo {atual}, não em {cab.ramo}")
     if cab.partida:
-        numeros = [c for c in re.findall(r"\b[0-9a-f]{7,40}\b", cab.partida)]
-        ponta = re.search(r"ponta d[oa]\s+`([^`]+)`", cab.partida)
-        if numeros:
-            if not git.existe_commit(raiz, numeros[0]):
-                r.recusas.append(f"Cabeçalho: o commit de partida {numeros[0]} não existe")
+        partida = ler_partida(cab.partida)
+        if partida.numero:
+            if not git.existe_commit(raiz, partida.numero):
+                r.recusas.append(f"Cabeçalho: o commit de partida {partida.numero} não existe")
             else:
-                r.lido.append(f"commit de partida {git.commit_completo(raiz, numeros[0])}")
-        elif ponta:
-            nome = _ramo_existe(raiz, ponta.group(1))
+                r.lido.append(f"commit de partida {git.commit_completo(raiz, partida.numero)}")
+        elif partida.ramo:
+            nome = _ramo_existe(raiz, partida.ramo)
             if nome is None:
-                r.recusas.append(f"Cabeçalho: o commit de partida é a ponta de {ponta.group(1)}, que não existe")
+                r.recusas.append(f"Cabeçalho: o commit de partida é a ponta de {partida.ramo}, que não existe")
             else:
                 r.lido.append(f"commit de partida = ponta de {nome} em {datetime.now():%d/%m/%Y %H:%M}: "
                               f"{git.commit_completo(raiz, nome)}")
@@ -575,27 +703,6 @@ def _citacoes(texto: str) -> list[str]:
     return [a or b for a, b in pares if len(a or b) >= 12]
 
 
-def _pedacos(corpo: str) -> list[str]:
-    """A seção em pedaços: cada item de lista (como `_itens`, com as linhas recuadas de continuação) e cada parágrafo
-    (linhas seguidas sem recuo, até a linha em branco ou o próximo item). Volta 2, M2: os parágrafos não eram lidos."""
-    pedacos: list[str] = []
-    atual: list[str] | None = None
-    de_item = False
-    for linha in corpo.splitlines():
-        if re.match(r"^[-*]\s+", linha):
-            atual, de_item = [linha], True
-            pedacos.append(" ".join(atual))
-        elif not linha.strip():
-            atual = None
-        elif atual is not None and (not de_item or linha[:1] in " \t"):
-            atual.append(linha.strip())
-            pedacos[-1] = " ".join(atual)
-        else:
-            atual, de_item = [linha.strip()], False
-            pedacos.append(" ".join(atual))
-    return pedacos
-
-
 def _junta(texto: str) -> str:
     """Sem "*", aspas de qualquer tipo como uma só (a ordem troca " por ' ao citar dentro de aspas) e um espaço só."""
     for aspa in "\"“”‘’":
@@ -603,30 +710,19 @@ def _junta(texto: str) -> str:
     return " ".join(texto.replace("*", "").split())
 
 
-def _palavras_na_fonte(livro: Livro, numero: str, palavras: str, raiz: Path) -> bool:
-    """As palavras estão na linha da decisão, ou num arquivo `.md` que a própria linha do Livro cita como fonte?
+def _palavras_no_livro(livro: Livro, numero: str, palavras: str) -> bool:
+    """As palavras estão escritas na própria linha do Livro da decisão? (volta 3, N3, escolha da gerente)
 
-    As ordens copiam às vezes a frase inteira do documento de origem (ex.: o plano da construção), e o Livro guarda só
-    um pedaço com "[...]". A fonte vale só se é a que o Livro cita naquela decisão (o Livro continua mandando).
-
-    Uma ordem de serviço (`ORDEM*.md`) nunca é fonte das palavras do Samuel (volta 2): desde a resposta P-A, a linha do
-    "pode" no Livro cita o caminho da ordem; sem esta regra, a própria ordem validaria qualquer citação ao lado daquele
-    número. A ordem é quem cita, não de onde as palavras vêm. Arriscado: tirar esta regra (o furo volta).
+    Nenhum arquivo citado pela linha (CLAUDE.md, ONDE-PAREI, ordem, relatório) vale como fonte: só a linha. Saiu a
+    "fonte" das voltas 1 e 2 e o remendo pelo nome do arquivo. Quem quer citar um pedaço usa "[...]" (cada pedaço é
+    conferido sozinho). Arriscado: voltar a aceitar arquivo citado (a frase do CLAUDE.md passa como do Samuel).
     """
-    if _junta(palavras) in _junta(livro.linhas.get(numero, "")):
-        return True
-    for citado in re.findall(r"`([^`]+\.md)`", livro.linhas.get(numero, "")):
-        if Path(citado).name.upper().startswith("ORDEM"):
-            continue
-        fonte = Path(raiz) / citado
-        if fonte.is_file() and _junta(palavras) in _junta(fonte.read_text(encoding="utf-8", errors="replace")):
-            return True
-    return False
+    return _junta(palavras) in _junta(livro.linhas.get(numero, ""))
 
 
-def _conferir_decisoes(corpo: str, livro: Livro, raiz: Path, r: Resultado) -> None:
-    """Cada número existe no Livro; as palavras entre aspas de um pedaço (item ou parágrafo, `_pedacos`) estão na linha
-    (ou na fonte) de um dos números do mesmo pedaço. Pedaço sem número do Livro não tem as aspas conferidas."""
+def _conferir_decisoes(corpo: str, livro: Livro, r: Resultado) -> None:
+    """Cada número existe no Livro; as palavras entre aspas de um pedaço (item ou parágrafo, `_pedacos`) estão na
+    própria linha de um dos números do mesmo pedaço (N3). Pedaço sem número do Livro não tem as aspas conferidas."""
     numeros = NUMERO.findall(corpo)
     if not numeros:
         r.recusas.append("Decisões: nenhuma decisão do Livro citada (D-nnn)")
@@ -640,7 +736,7 @@ def _conferir_decisoes(corpo: str, livro: Livro, raiz: Path, r: Resultado) -> No
         for citacao in _citacoes(item):
             pedacos = [p.strip(" .,;") for p in re.split(r"\[\s*\.\.\.\s*\]|\[…\]", citacao) if len(p.strip()) >= 8]
             for p in pedacos:
-                if not any(_palavras_na_fonte(livro, n, p, raiz) for n in do_item):
+                if not any(_palavras_no_livro(livro, n, p) for n in do_item):
                     r.recusas.append(f"Decisões: as palavras \"{p[:60]}\" não estão no Livro em {', '.join(do_item)} "
                                      "(copie do Livro)")
 
@@ -777,7 +873,8 @@ def _conferir_pedido(pedido_do_agente: PedidoDoAgente, cab: Cabecalho, raiz: Pat
 def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None) -> Resultado:
     """A conferência única da ordem de serviço (todos os caminhos chamam esta função).
 
-    A raiz é a cópia do git onde a ordem está. Nada aqui grava arquivo. Falha de leitura vira recusa, nunca "passou".
+    A raiz é a pasta principal, e a ordem tem de estar em `relatorios/` dela (`raiz_da_ordem`, volta 3, N2). Nada aqui
+    grava arquivo. Falha de leitura vira recusa, nunca "passou".
     """
     arquivo = Path(arquivo)
     r = Resultado(arquivo)
@@ -786,10 +883,9 @@ def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None
     except (OSError, UnicodeDecodeError) as e:
         r.recusas.append(f"não deu para ler a ordem: {e}")
         return r
-    try:
-        raiz = git.raiz_do_repositorio(arquivo.parent)
-    except git.GitFalhou as e:
-        r.recusas.append(f"a ordem não está numa cópia do git: {e}")
+    raiz, problema = raiz_da_ordem(arquivo)
+    if problema:
+        r.recusas.append(problema)
         return r
     campos = campos_da_ordem(texto)
     conserto = e_conserto(texto)
@@ -814,7 +910,7 @@ def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None
         if preenchido("Cabeçalho"):
             _conferir_cabecalho(cab, raiz, r)
         if preenchido("Decisões"):
-            _conferir_decisoes(campos["Decisões"], livro, raiz, r)
+            _conferir_decisoes(campos["Decisões"], livro, r)
         if preenchido("O que já está escolhido e testado"):
             _conferir_testes_citados(campos["O que já está escolhido e testado"], lugares, r)
         if preenchido("Erros possíveis deste serviço"):
@@ -855,21 +951,23 @@ def conferir_entrega(arquivo: Path | str, copia: Path | str | None = None) -> Re
     arquivo = Path(arquivo)
     r = Resultado(arquivo)
     texto = arquivo.read_text(encoding="utf-8")
-    raiz = git.raiz_do_repositorio(arquivo.parent)
+    raiz, problema = raiz_da_ordem(arquivo)
+    if problema:
+        r.recusas.append(problema)
+        return r
     campos = campos_da_ordem(texto)
     cab = ler_cabecalho(campos["Cabeçalho"])
     dentro = ler_dentro(campos["Dentro"])
     r.recusas += dentro.problemas
     copia = Path(copia or cab.copia or raiz)
     try:
-        numeros = re.findall(r"\b[0-9a-f]{7,40}\b", cab.partida or "")
-        ponta = re.search(r"ponta d[oa]\s+`([^`]+)`", cab.partida or "")
-        if numeros:
-            partida = git.commit_completo(copia, numeros[0])
-        elif ponta:
-            nome = _ramo_existe(copia, ponta.group(1))
+        lida = ler_partida(cab.partida)
+        if lida.numero:
+            partida = git.commit_completo(copia, lida.numero)
+        elif lida.ramo:
+            nome = _ramo_existe(copia, lida.ramo)
             if nome is None:
-                raise git.GitFalhou(f"o ramo {ponta.group(1)} da partida não existe")
+                raise git.GitFalhou(f"o ramo {lida.ramo} da partida não existe")
             partida = git._rodar(copia, "merge-base", nome, "HEAD").stdout.strip()
         else:
             r.recusas.append("Cabeçalho: sem commit de partida, não dá para conferir a entrega")
@@ -946,8 +1044,12 @@ def gancho(entrada_json: str, pasta_do_projeto: Path) -> tuple[int, str]:
         if entrada.get("tool_name") == FERRAMENTA_DA_CENTRAL:
             return conferir_gravacao_na_central(entrada.get("tool_input"), pasta_do_projeto)
         return 0, ""
+    try:
+        raiz = pasta_principal(pasta_do_projeto)      # volta 3, N2: os papéis são os da pasta principal
+    except git.GitFalhou as e:
+        return 2, f"Trava da ordem de serviço: não deu para achar a pasta principal do projeto ({e}). O agente não abre."
     if p.ferramenta in ("Task", "Agent"):
-        problema = problema_do_papel(p.papel, pasta_do_projeto)
+        problema = problema_do_papel(p.papel, raiz)
         if problema:
             return 2, f"Trava da ordem de serviço: {problema}. O agente não abre."
     caminho, problema = _caminho_da_ordem(p.texto, pasta_do_projeto)
@@ -980,15 +1082,14 @@ FERRAMENTA_DA_CENTRAL = "ArtifactData"
 CENTRAL = "XNFrsdVR7q4K8cBcxNftZy"               # a página "Central de decisões" (CLAUDE.md §10)
 COLECAO_DAS_ABAS = "conferencias"
 CAMPO_DO_RELATORIO = "arquivo_do_relatorio"
-CAMPOS_DO_TEXTO_DA_ABA = ("resumo", "perguntas", "quadros")   # o que, gravado, muda o que o Samuel lê como resumo
 LEITURAS_DA_CENTRAL = ("get", "list", "query")
-# Gravações de um pedaço da aba (a Central junta com o que já está lá): a trava não tem a aba antiga, então só confere
-# se o pedaço mexe no resumo (volta 2, M6: o `update` só das perguntas, depois de um "não entendi", era recusado).
+# Gravações de um pedaço da aba (a Central junta com o que já está lá). A trava não tem a aba antiga: o pedaço que mexe
+# em texto que o Samuel lê é recusado ("grave a aba inteira"); o que não mexe passa (volta 3, N9, escolha da gerente).
 GRAVACOES_PARCIAIS = ("update", "str_replace")
-# O que o Samuel lê como texto na aba (volta 2, P1): o resumo inteiro e as explicações das perguntas, dos quadros e da
-# pergunta solta (a página da Central mostra `paragrafos(q.explicacao)`). `origem`, `nome`, `id`... não contam.
-LIDO_PELO_SAMUEL = ("resumo",)
-EXPLICACOES = ("perguntas", "quadros", "pergunta")
+# A lista única do que o Samuel lê como texto na aba (volta 2, P1; volta 3, N8): campo → "" (o campo inteiro) ou o
+# nome do texto dentro de cada parte dele. A página da Central mostra o resumo e `paragrafos(q.explicacao)`. `origem`,
+# `nome`, `id`, `titulo`... não contam. Usada pela conferência do resumo, pela aba gravada inteira e pelo pedaço.
+LIDO_PELO_SAMUEL = {"resumo": "", "perguntas": "explicacao", "quadros": "explicacao", "pergunta": "explicacao"}
 
 
 @dataclass(frozen=True)
@@ -1028,13 +1129,27 @@ def _textos(valor) -> list[str]:
 
 def textos_que_o_samuel_le(aba: dict) -> list[str]:
     """O lugar único de "o que conta como citado": o `resumo` e as `explicacao` de perguntas, quadros e pergunta (P1)."""
-    saida = [t for campo in LIDO_PELO_SAMUEL for t in _textos(aba.get(campo))]
-    for campo in EXPLICACOES:
+    saida: list[str] = []
+    for campo, dentro in LIDO_PELO_SAMUEL.items():
         valor = aba.get(campo)
+        if not dentro:
+            saida += _textos(valor)
+            continue
         for parte in (valor if isinstance(valor, list) else [valor]):
             if isinstance(parte, dict):
-                saida += _textos(parte.get("explicacao"))
+                saida += _textos(parte.get(dentro))
     return saida
+
+
+def _pedaco_mexe_no_que_o_samuel_le(caminho_do_campo: str) -> bool:
+    """O campo gravado por pedaço ("resumo", "perguntas", "perguntas.0.explicacao", "perguntas.0.titulo"...) mexe em
+    texto que o Samuel lê? O campo inteiro de `LIDO_PELO_SAMUEL` mexe (trocar a lista das perguntas troca as
+    explicações); dentro dele, só o caminho que passa pelo texto lido (N9)."""
+    partes = caminho_do_campo.split(".")
+    if partes[0] not in LIDO_PELO_SAMUEL:
+        return False
+    dentro = LIDO_PELO_SAMUEL[partes[0]]
+    return not dentro or len(partes) == 1 or dentro in partes[1:]
 
 
 def _cita(lido: str, trecho: str) -> bool:
@@ -1091,16 +1206,16 @@ def _conferir_uma_escrita(acao: str, escrita: dict, pasta_do_projeto: Path) -> l
                 texto = json.dumps(escrita, ensure_ascii=False)
                 return [f"{qual}: {problema}"] if "resumo" in texto.lower() else []
             campos = list(doc)
-        if any(c.split(".")[0] in LIDO_PELO_SAMUEL for c in campos):
-            return [f"{qual}: gravar um pedaço do resumo não dá para conferir; grave a aba inteira (set), com o "
-                    f"campo {CAMPO_DO_RELATORIO}"]
+        if any(_pedaco_mexe_no_que_o_samuel_le(c) for c in campos):
+            return [f"{qual}: gravar um pedaço do resumo ou de uma explicação não dá para conferir; grave a aba inteira "
+                    f"(set), com o campo {CAMPO_DO_RELATORIO}"]
         return []
     doc, problema = _documento(escrita, pasta_do_projeto)
     if doc is None:
         # Sem documento legível: só barra se a gravação fala de resumo (resposta e ordem nunca são barradas à toa).
         texto = json.dumps(escrita, ensure_ascii=False)
         return [f"{qual}: {problema}"] if "resumo" in texto.lower() else []
-    if not any(c in doc for c in CAMPOS_DO_TEXTO_DA_ABA):
+    if not any(c in doc for c in LIDO_PELO_SAMUEL):
         return []
     qual_relatorio = str(doc.get(CAMPO_DO_RELATORIO) or "").strip()
     if not qual_relatorio:
@@ -1151,13 +1266,19 @@ def texto_do_modelo() -> str:
               "", "Plano da construção, seção 3: \"Ordem sem qualquer um desses campos não abre agente.\" A trava confere "
               "cada ordem quando a gerente abre o agente; o pedido de abrir o agente leva uma linha "
               "\"Ordem de serviço: <caminho do arquivo>\" e o nome do papel.", "",
-              "Campo vazio: só espaço, \"—\", \"a fazer\", \"ver acima\", \"idem\", \"pendente\" e parecidos, ou \"Não se "
-              "aplica\" sem o motivo depois de \":\" (\"Não se aplica: <motivo>\").", "",
-              "O \"sim\" do Samuel: o número da decisão do Livro cuja linha cita **o caminho inteiro desta ordem** "
-              "(`relatorios/<pasta>/ORDEM-<nome>.md`).", "",
-              "Depois de terminada, quem fecha escreve na ordem, numa linha própria, `**Fechada:** <data> — commit "
-              "<número>`: o commit tem de estar no ramo único e conter a ponta do ramo da ordem (a trava confere no "
-              "git). Sem essa linha, a ordem continua aberta para a conferência do arquivo em comum.", ""]
+              "A ordem mora em `relatorios/` da pasta principal (a trava recusa ordem em outro lugar, inclusive dentro "
+              "de uma cópia de trabalho).", "",
+              "Campo vazio: sem nenhuma palavra própria depois de tirar a remissão e o enchimento (\"ver acima\", "
+              "\"vide\", \"conforme\", \"idem\", \"pendente\", \"a fazer\", \"em aberto\", \"N.A.\", marcas como "
+              "\"xxx\" e \"<...>\"), ou \"Não se aplica\" sem um motivo próprio depois de \":\" "
+              "(\"Não se aplica: <motivo>\").", "",
+              "As palavras do Samuel nas Decisões: copiadas da própria linha do Livro (nenhum outro arquivo vale como "
+              "fonte). O \"sim\" do Samuel: o número da decisão do Livro cuja linha cita **o caminho inteiro desta "
+              "ordem** (`relatorios/<pasta>/ORDEM-<nome>.md`).", "",
+              "Depois de terminada, quem fecha escreve na ordem, numa linha própria (uma só, fora de bloco de código), "
+              "`**Fechada:** <data> — commit <número>`: o commit tem de estar no ramo único, conter a ponta do ramo da "
+              "ordem e vir depois da partida dela (a trava confere no git). Sem essa linha, a ordem continua aberta "
+              "para a conferência do arquivo em comum.", ""]
     for campo in CAMPOS:
         titulo = " / ".join(f"## {t}" for t in campo.titulos)
         linhas += [titulo, "", campo.o_que_vai, ""]

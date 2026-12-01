@@ -126,12 +126,24 @@ CAMPOS_DE_QUEM_QUEBRA: list[tuple[str, str]] = [
     ("Q6", "Achados"),
 ]
 
-# O que só enche o campo, sem dizer nada. Usada só por `vazio` (a regra única de "vazio", também da trava da ordem de
-# serviço, `ordem.py`; passo 2 da construção, volta 2, achados M4 e P3). A palavra pode vir entre parênteses e com
-# pontuação no fim ("Ver acima.", "A fazer.", "(vazio)"). Arriscado: acrescentar palavra que pode ser resposta de
-# verdade sozinha numa linha (tudo aqui faz o campo contar como vazio, na entrega e na ordem).
-ENCHIMENTO = re.compile(r"^\s*\(?\s*(-+|—|\.\.\.|…|todo|a fazer|a preencher[^)]*|a definir|a completar|ver acima|ver abaixo|"
-                        r"idem|pendente|vazio|em branco|n/?a|tbd|\?)\s*\)?[\s.!;:]*$", re.I)
+# A regra de vazio pelo CONTEÚDO (passo 2 da construção, volta 3, N4, escolha da gerente: "não é mais lista de frases
+# proibidas"). Usadas só por `vazio`. Do texto saem as palavras de remissão e de enchimento (que não dizem nada sozinhas),
+# as marcas de lugar a preencher e os parênteses que começam com enchimento ("(a preencher; obrigatório antes de...)");
+# o que sobra precisa de PALAVRAS_PROPRIAS_NO_MINIMO palavras com letra. Medido em 01/12 em todas as entregas e ordens
+# guardadas em todos os ramos (2.292 seções): com 1, nenhuma seção muda; com 2, cinco respostas certas ("Nenhuma.")
+# virariam vazias. Seguro mexer: acrescentar palavra de remissão. Arriscado: subir o mínimo, ou pôr na lista palavra que
+# é resposta de verdade sozinha (medir de novo antes: `relatorios/construcao-2026-12-01/passo2/ONDE-PAREI.md`, volta 3).
+PALAVRAS_PROPRIAS_NO_MINIMO = 1
+# Enchimento: marca um lugar ainda por escrever (entre parênteses, some o parêntese inteiro). Remissão: aponta para
+# outro lugar sem dizer nada aqui (some só a palavra: "(ver `git log ...`)" continua com o que diz).
+_ENCHE = ("pendentes?", r"a\s+fazer", r"a\s+preencher", "preencher", r"a\s+definir", r"a\s+completar", "vazio",
+          r"em\s+branco", "todo", "tbd")
+_REMETE = (r"n[ãa]o\s+se\s+aplica", "ver", "vide", "conforme", "acima", "abaixo", "idem", r"em\s+aberto",
+           r"n\s*[./]\s*a\.?", "na")
+_REMISSAO = re.compile(
+    r"\(\s*(?:" + "|".join(_ENCHE) + r")(?!\w)[^)]*\)"        # "(a preencher; obrigatório antes de ...)"
+    r"|<[^>]*>|\.{2,}|…|—+|–+|(?<!\w)x{2,}(?!\w)"            # marcas: <preencher>, "...", travessões, xxx
+    r"|(?<!\w)(?:" + "|".join(_REMETE + _ENCHE) + r")(?!\w)", re.I)
 NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*[:,-]\s*(.{10,})", re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
@@ -170,24 +182,27 @@ class Resultado:
         return "\n".join(linhas + [fim])
 
 
+def palavras_proprias(texto: str | None) -> list[str]:
+    """As palavras com letra que sobram depois de tirar a remissão, o enchimento e as marcas (`_REMISSAO`)."""
+    limpo = _REMISSAO.sub(" ", texto or "")
+    return [p for p in re.findall(r"\w+", limpo) if re.search(r"[^\W\d_]", p)]
+
+
 def vazio(corpo: str | None) -> bool:
-    """Vazio, só enchimento ("-", "ver acima", "a preencher"...) ou "não se aplica" sem o motivo.
+    """Vazio: sem palavra própria (só remissão, enchimento ou marca), ou "não se aplica" sem motivo próprio.
 
     A regra única de "vazio": a entrega (este arquivo) e a trava da ordem de serviço (`ordem.py`) chamam esta função e
-    nenhuma outra (passo 2 da construção, volta 2, achados M4 e P3: eram duas regras). "Não se aplica" só vale com o
-    motivo depois de ":", "," ou "-" (`NAO_SE_APLICA`, que não mudou).
+    nenhuma outra (passo 2 da construção, volta 2, M4 e P3). Volta 3 (N4): pelo conteúdo, não por lista de frases.
+    "Não se aplica" só vale com o motivo depois de ":", "," ou "-" e 10 letras (`NAO_SE_APLICA`, que não mudou), e o
+    motivo também precisa de palavra própria ("Não se aplica: ver acima." é vazio).
     """
     if corpo is None:
         return True
-    linhas = [l.strip() for l in corpo.splitlines() if l.strip()]
-    if not linhas:
-        return True
-    if all(not l.lstrip("-* ") or ENCHIMENTO.match(l.lstrip("-* ")) for l in linhas):
-        return True
-    junto = " ".join(linhas)
-    if re.match(r"^\s*-?\s*n[ãa]o se aplica\b", junto, re.I) and not NAO_SE_APLICA.search(junto.lstrip("-* ")):
-        return True
-    return False
+    junto = " ".join(l.strip() for l in corpo.splitlines() if l.strip())
+    if re.match(r"^\s*[-*]?\s*n[ãa]o se aplica\b", junto, re.I):
+        motivo = NAO_SE_APLICA.search(junto.lstrip("-* "))
+        return motivo is None or len(palavras_proprias(motivo.group(1))) < PALAVRAS_PROPRIAS_NO_MINIMO
+    return len(palavras_proprias(junto)) < PALAVRAS_PROPRIAS_NO_MINIMO
 
 
 def nao_se_aplica(corpo: str) -> bool:

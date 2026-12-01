@@ -4,6 +4,7 @@
   - Cabecalho: as cinco linhas, uma por linha; a copia virou {COPIA}; a partida e a ponta do ramo
   - Plano: "Critica do plano" com o nome inteiro; o sim cita a D-917 (a copia de prova do Livro cita o caminho desta ordem)
   - Entrega: o caminho inteiro do relatorio
+  - volta 3 (01/12, N3): a citacao do plano que nao esta escrita na propria linha do Livro perdeu as aspas (o texto ficou; nao e mais conferido como palavra do Samuel)
 -->
 # ORDEM DE SERVIÇO — Conferência do passo 3 (a tabela de erros com etiquetas)
 
@@ -64,9 +65,9 @@ Nada muda no programa do Kaique. Depois, a proposta das etiquetas na Central, pa
 - **Modelo e esforço:** Opus 5.5, esforço médio (plano 2.9, "conferir").
 
 ## Decisões
-- Plano 2.10 (D-898): "cada erro da tabela ganha etiqueta [...] erro sem etiqueta não entra; na hora do plano, um
+- Plano 2.10 (D-898): cada erro da tabela ganha etiqueta [...] erro sem etiqueta não entra; na hora do plano, um
   programa lista pelas etiquetas só os erros possíveis daquele serviço; na entrega conferem-se só esses; a lista inteira
-  roda no GitHub." · Plano, passo 3, item 1: "proposta da gerente, confirmada pelo Samuel em lote na Central."
+  roda no GitHub. · Plano, passo 3, item 1: proposta da gerente, confirmada pelo Samuel em lote na Central.
 - Samuel, 01/12: "ok" às quatro ordens (D-917). Seção 0, regras 5 e 6; D-879; CLAUDE.md §11.12 e §11.13.
 
 ## O que já está escolhido e testado
