@@ -107,7 +107,7 @@ Só em comentário ou texto de regra: `regras_dos_agentes/catalogo.py` (143, 371
 `regras_dos_agentes/juiz.py:11`, `core/filtros.py:2272`, `modelos.py:856`, `ui/tela_conferir.py:4661` e docstrings de
 vários testes.
 
-**4. Rodada do GitHub:** 46662639234 — resultado na resposta à gerente.
+**4. Rodada do GitHub:** 46662639234 — **sucesso**: as 5 partes da suíte, os botões e prints da janela real e o juiz do porteiro passaram (velocidade não pedida).
 
 **5. Prova de leitura:** no topo deste arquivo. **Decisões → como cumpri cada uma:**
 - "pode concertar" (Samuel, 01/12): o conserto está feito e provado (provas 1 a 4).
