@@ -1,0 +1,214 @@
+# ONDE-PAREI — Passo 3 da construção: a tabela de erros com etiquetas
+
+Implementador (Opus 5.5, esforço médio). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo3`, ramo
+`passo3-erros-2026-12-01`, partida `01cef8ba`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo3-erros.md`.
+
+## Situação agora
+
+**Parado no passo 2 do plano da ordem**, esperando a gerente conferir: a lista fechada dos tipos de serviço, o formato
+dos dados e as três listas esperadas da prova 1 (abaixo). Nenhum código escrito ainda.
+
+## Prova de leitura
+
+1. `ORDEM-passo3-erros.md`: li inteiro.
+2. `.claude/agents/implementador.md`: li inteiro (veio também no pedido).
+3. `CLAUDE.md`: li inteiro (veio no pedido).
+4. `memoria/INDICE.md`: li inteiro.
+5. `docs/plano/CONSTRUCAO-2026-11-30.md`: li inteiro (seções 0 a 6 e o Adendo 1).
+6. `relatorios/triagem-das-regras-2026-11-27/tabela-erros.md`: li inteiro.
+7. `memoria/catalogo-de-erros.md`: li inteiro.
+8. `regras_dos_agentes/tabela_arquivos.py`: li inteiro; `catalogo.py`: o cabeçalho, o vocabulário `ETIQUETAS` e a
+   lista de nomes de funções e constantes (não li as 158 regras uma a uma: não usam etiqueta de erro).
+   Também li `regras_dos_agentes/__init__.py` inteiro e `conversa_com_o_git.arquivos_do_git`.
+
+## Decisões que esta tarefa precisa cumprir
+
+- **Plano 2.10 (D-898):** "Erros novos: cada erro da tabela ganha etiqueta (arquivos / tipo de serviço) que nasce da
+  investigação; erro sem etiqueta não entra; na hora do plano, um programa lista pelas etiquetas só os erros possíveis
+  daquele serviço; na entrega conferem-se só esses; a lista inteira roda no GitHub."
+- **Plano, passo 3, item 1:** "Para os 31 existentes, a etiqueta vem da coluna '3 exemplos' (arquivos citados) —
+  proposta da gerente, confirmada pelo Samuel em lote na Central."
+- **D-910** (30/11): "Anote dois erros na tabela de erros etiquetada" (C0-ag-1 e C0-ger-1).
+- **D-803/D-804** (19/11): o catálogo dos erros em `memoria/catalogo-de-erros.md`, atualizado pela gerente no fim de
+  cada passo.
+- **D-888** (regras da conversa de 30/11), **D-605** (o novo não estraga o que já está escolhido e testado),
+  **D-793** (agente não abre agente), **D-767** (teste com peça de mentira não prova).
+
+## O que já está escolhido e testado aqui
+
+- `regras_dos_agentes/tabela_arquivos.py` e `tests/test_conferencias_pacote.py`: a tabela só ganha linha, nunca perde.
+  `etiquetas_do_trabalho` é o lugar único da conta "arquivos → etiquetas" (o montador do pacote e o formulário chamam).
+  O passo 3 **chama** essa função; não copia a tabela nem a conta.
+- O vocabulário das etiquetas é `catalogo.ETIQUETAS` (TODO, TELA, WIN, IMG, PERG, TESTE, GIT, PESQ, GER). Importado.
+- `memoria/catalogo-de-erros.md` e `memoria/conferir_memoria.py` / `tests/test_conferir_memoria.py`: continuam dizendo
+  "Tudo certo."; no catálogo só se acrescenta uma linha por erro (nada se reescreve).
+- A triagem de 27/11 (`relatorios/triagem-das-regras-2026-11-27/`): só leitura.
+- Testes antigos: nenhum muda.
+
+## Como fica para quem usa e no livro
+
+- **O Kaique:** nada muda. Nenhum arquivo do programa (`core/`, `ui/`, `.py` da raiz) é tocado; o PDF que sai é o
+  mesmo.
+- **O Samuel:** recebe na Central (pela gerente) a proposta das etiquetas, uma linha por tipo de erro, para confirmar
+  em lote. Enquanto não confirmar, os dados dizem "proposta".
+- **A gerente:** ao montar uma ordem, roda `python -m regras_dos_agentes.erros listar --tipo <tipo> <arquivos>` e cola
+  a lista no campo "Erros possíveis deste serviço".
+
+## Regra única e caminhos (CLAUDE.md §11.12)
+
+- A regra: "quais erros podem acontecer num serviço" = uma função só, `erros.erros_possiveis(arquivos, tipo, raiz)`.
+- Caminhos que chegam nela: a linha de comando `listar`; os testes; depois do passo 2, o formulário da entrega e a
+  trava da ordem (ligação descrita na entrega, não feita aqui).
+- "Arquivos → etiquetas": `tabela_arquivos.etiquetas_do_trabalho` (já existente, chamada, não copiada).
+- "Os dados valem?": uma função só, `erros.conferir(dados)`, chamada ao carregar, no `conferir`, no `acrescentar` e no
+  teste da lista inteira.
+- "Caminho escrito de vários jeitos": uma função só, `erros.normalizar_caminho`, antes de chamar a tabela.
+
+## Peça de fora lida antes de usar (§11.12, ponto 6)
+
+- `fnmatch.fnmatch` (documentação do Python, módulo `fnmatch`): "Both parameters are case-normalized using
+  `os.path.normcase()`" — no Windows, maiúscula e minúscula são iguais e `/` vira `\`; no Linux, não. E "the filename
+  separator ('/' on Unix) is not special to this module" — `ui/*` pega também `ui/widgets/x.py`. Consequência: se eu
+  mandasse para a tabela o caminho como a pessoa digitou, `UI/Tela_Conferir.py` daria uma lista no Windows e outra num
+  Linux. Por isso `normalizar_caminho` troca o caminho digitado pelo nome real do arquivo no disco (procurando sem
+  ligar para maiúscula), antes da tabela.
+- `json` (documentação do Python): `json.load` levanta `json.JSONDecodeError` em arquivo quebrado; tratado como
+  "dados inválidos", com o motivo.
+
+## O que pode falhar, e o que o programa faz
+
+| o que falha | o que o programa faz |
+|---|---|
+| tipo de serviço fora da lista fechada (ou vazio) | recusa, diz os tipos que existem; nunca vira "todos" |
+| nenhum arquivo dado | recusa ("o serviço não tem arquivos") |
+| caminho fora da cópia (absoluto de outra pasta, ou com `..`) | recusa aquele caminho, com o motivo |
+| caminho com `\`, maiúscula, `./`, absoluto dentro da cópia, aspas | normalizado para o nome real do arquivo; mesma lista |
+| arquivo que não está na tabela | a tabela dá todas as etiquetas e o aviso dela; o aviso sai junto com a lista |
+| dados quebrados (JSON inválido, erro sem etiqueta, etiqueta fora do vocabulário, tipo fora da lista, código repetido, situação diferente de "proposta"/"confirmada") | recusa tudo, lista nada, diz cada motivo |
+| `acrescentar` com erro sem etiqueta ou código repetido | recusa, não grava nada |
+| `acrescentar` interrompido no meio da gravação | grava num arquivo ao lado e troca de uma vez (`os.replace`); o arquivo antigo fica inteiro se parar antes |
+| git indisponível (pasta no Dentro) | o erro da peça do git sobe com a mensagem dela; nada é listado pela metade |
+
+## PASSO 2 DO PLANO — para a gerente conferir antes do código
+
+### A lista fechada dos tipos de serviço (8)
+
+Escritos sem acento e em minúsculas; o programa aceita com acento e maiúscula ("Função nova", "Windows") e compara
+pela forma simples. Qualquer outro texto é recusado.
+
+| tipo | o que é |
+|---|---|
+| `conserto de ferramenta` | conserto de defeito numa ferramenta do programa do Kaique (tela ou processamento) |
+| `funcao nova` | função ou ferramenta nova no programa do Kaique |
+| `windows` | atualizador, instalador, publicar, testes à distância: o que conversa com o Windows |
+| `regras dos agentes` | porteiro, trava, formulário, tabela de erros, ganchos (`regras_dos_agentes/`, `ganchos/`) |
+| `documentos` | plano, Livro, memória, CLAUDE.md, relatórios: nenhuma linha do programa |
+| `pergunta ao samuel` | prints, páginas de conferência, abas da Central |
+| `investigacao` | investigação de causa (plano 2.5): lê e roda o programa, grava só relatório e gabarito |
+| `juntar ramos` | junção de ramos e cópias (git) |
+
+### O formato dos dados
+
+**Escolha: JSON ao lado do código (`regras_dos_agentes/erros.json`)**, não dentro do `.py`. Por quê: (1) os erros são
+dados que a gerente acrescenta no fim de cada passo; separados, ela acrescenta sem mexer em código; (2) o `acrescentar`
+grava o arquivo por programa, depois de conferir, o que num `.py` exigiria reescrever código; (3) um lugar só: o
+catálogo `.md` e a tabela da triagem passam a apontar para o código do erro no JSON, e um teste confere que os códigos
+batem (E05).
+
+A lista fechada dos tipos fica no `erros.py` (é regra do programa, não dado), e o vocabulário das etiquetas de arquivo
+é importado de `catalogo.ETIQUETAS`.
+
+```json
+{
+  "explicacao": "...",
+  "familias_do_catalogo": {"F1": "E14", "F2": "E15", "F3": "E11", "F4": "E13", "F5": "E10",
+                           "F6": "E27", "F7": "E29", "F8": "E16", "F9": "E20", "F10": "E31"},
+  "erros": [
+    {"codigo": "E04",
+     "nome": "Conserto só no caminho do defeito (a mesma ferramenta faz diferente em outro lugar)",
+     "exemplo": "o girar consertado só no \"todas as folhas\" do Dividir; o \"só as pares\" ficou do jeito antigo",
+     "arquivos": ["TELA", "IMG"],
+     "servicos": ["conserto de ferramenta", "funcao nova"],
+     "etiquetas": "proposta",
+     "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E04"}
+  ]
+}
+```
+
+- `arquivos`: etiquetas do vocabulário. `TODO` = pode acontecer em qualquer arquivo.
+- `servicos`: tipos da lista fechada (pelo menos um; sem "todos": o erro que vale para todo serviço lista os 8).
+- `etiquetas`: `proposta` (até o Samuel confirmar) ou `confirmada`.
+- Os erros do catálogo agrupados nas famílias F1 a F10 não ganham linha própria: cada família aponta para o tipo da
+  triagem que tem a mesma causa (`familias_do_catalogo`), e a linha acrescentada no catálogo diz isso.
+
+### A regra da escolha (como o programa lista)
+
+Um erro entra na lista de um serviço quando **as duas** etiquetas casam:
+1. o tipo do serviço está em `servicos` do erro; **e**
+2. alguma etiqueta de arquivo do erro está nas etiquetas dos arquivos do serviço (calculadas por
+   `tabela_arquivos.etiquetas_do_trabalho`, que sempre acrescenta GIT), ou o erro tem `TODO`, ou um arquivo do serviço
+   tem `TODO` (ex.: `tests/conftest.py`, que vale para tudo).
+
+### As três listas esperadas da prova 1 (escritas no teste antes do código; devem bater exatamente)
+
+**(a) Conserto do girar na tela** — tipo `conserto de ferramenta`, arquivos `ui/tela_conferir.py`, `core/girar.py`
+(etiquetas TELA, IMG, GIT) → **21 erros**:
+E01, E02, E03, E04, E05, E06, E07, E09, E12, E17, E18, E19, E20, E21, E22, E23, E26, E28, E29, E30, C0-ag-1.
+(Inclui os pedidos E04, E05, E06, E07, E17, E18.)
+
+**(b) Serviço do atualizador** — tipo `windows`, arquivos `core/windows.py`, `atualizacao.py` (etiquetas WIN, GIT) →
+**18 erros**:
+E01, E02, E05, E08, E09, E10, E11, E12, E13, E14, E15, E20, E21, E22, E23, E29, E30, C0-ag-1.
+(Inclui os pedidos E10, E11, E12, E13, E21.)
+
+**(c) Serviço só de documentos** — tipo `documentos`, arquivo `docs/plano/CONSTRUCAO-2026-11-30.md` (etiquetas GER,
+PERG, GIT) → **12 erros**:
+E20, E21, E22, E23, E24, E27, E28, E29, E30, E31, C0-ag-1, C0-ger-1.
+(Inclui E24, E28, E29; **não** inclui E18 nem nenhum erro de tela: E03, E04, E06, E07, E17, E18.)
+
+### As etiquetas propostas que dão essas listas (a proposta inteira, em português de tela, vem no passo 3)
+
+| erro | arquivos | tipos de serviço |
+|---|---|---|
+| E01 decisão anotada e não construída | TELA, IMG, WIN | conserto, função nova, windows |
+| E02 acrescentou o que não foi pedido | TELA, IMG, WIN | conserto, função nova, windows, regras dos agentes |
+| E03 escolha do Kaique não vale | TELA, IMG | conserto, função nova |
+| E04 conserto só no caminho do defeito | TELA, IMG | conserto, função nova |
+| E05 a mesma lista em dois lugares | TELA, IMG, WIN, TESTE | conserto, função nova, windows, regras dos agentes |
+| E06 conta feita na tela | TELA | conserto, função nova |
+| E07 desvio por caso | TELA, IMG | conserto, função nova |
+| E08 peça que só protege outra | WIN, TESTE | windows, função nova, regras dos agentes |
+| E09 código morto | TELA, IMG, WIN | conserto, função nova, windows |
+| E10 dá como feito o que não conferiu | WIN, GIT, TESTE | windows, regras dos agentes, juntar ramos, investigação |
+| E11 proteção sem teste que a acuse | WIN, TESTE | windows, regras dos agentes |
+| E12 teste que confere texto | TESTE, WIN, TELA | windows, regras dos agentes, conserto, função nova |
+| E13 teste que supõe o computador | TESTE, WIN | windows, regras dos agentes |
+| E14 conferência acredita no conferido | TESTE, WIN | regras dos agentes, windows |
+| E15 o vizinho passa | TESTE, WIN | regras dos agentes, windows |
+| E16 falso alarme da conferência | TESTE | regras dos agentes |
+| E17 o novo estragou o que funcionava | TELA, IMG | conserto, função nova |
+| E18 tela, miniatura, prévia e PDF diferentes | TELA, IMG | conserto, função nova |
+| E19 velocidade medida errado | IMG, TESTE | conserto, função nova |
+| E20 comando que mexe no que é do Samuel | TODO | os 8 |
+| E21 janela na tela do Samuel / programa fechado | TODO | os 8 |
+| E22 agente abrindo agente | TODO | os 8 |
+| E23 trabalho perdido sem commit | TODO | os 8 |
+| E24 relatório ou pergunta que ele não entendeu | PERG, GER | documentos, pergunta, investigação, juntar ramos |
+| E25 pergunta sem prova | PERG, IMG, TELA | pergunta, investigação |
+| E26 exemplo com a página errada | IMG, TESTE, PERG | pergunta, investigação, conserto, função nova |
+| E27 pergunta repetida | PERG, GER | pergunta, documentos, investigação |
+| E28 palavra de dentro | TELA, PERG, GER | conserto, função nova, pergunta, documentos, investigação |
+| E29 o escrito não bate com o código | TODO | os 8 |
+| E30 a gerente aceitou sem conferir | TODO | os 8 |
+| E31 duas regras que se contradizem | GER | documentos, regras dos agentes |
+| C0-ag-1 agente não leu o guia inteiro | TODO | os 8 |
+| C0-ger-1 ordem pediu a coisa errada / resumo incompleto | GER, PERG | documentos, juntar ramos, pergunta, investigação |
+
+**Dúvidas que deixo para a gerente (não decido sozinho):**
+1. Oito erros valem para todo serviço (E20–E23, E29, E30, C0-ag-1, e na prática o E24 nos serviços de texto). Isso é
+   honesto (podem mesmo acontecer em qualquer serviço), mas faz a lista de um conserto ter 21. Se a gerente quiser
+   listas menores, o caminho é tirar tipos de algum desses, não criar "todos".
+2. C0-ger-1 (erro da gerente ao escrever a ordem) só nos serviços de texto, git, pergunta e investigação. Alternativa:
+   em todos os 8 (toda ordem é escrita pela gerente).
+3. Os nomes dos tipos (8). Se o passo 2 (a trava) usar outros nomes para o campo "tipo" da ordem, os dois precisam
+   bater; hoje a ordem do passo 2 não fixa nomes que eu tenha visto.
