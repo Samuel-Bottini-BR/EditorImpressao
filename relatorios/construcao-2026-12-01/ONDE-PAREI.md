@@ -66,3 +66,14 @@ Ele: "vamos pausar, pois vou desligar o pc". Os agentes que trabalhavam recebera
 
 **Ainda sem resposta dele:** em que parte do plano entra a vistoria de segurança; as 4 coisas pequenas da arrumação; os
 3 testes antigos de tela (girar com a capa, folha espremida, "Livros recentes").
+
+## 01/12/2026 — pendências com dono para o serviço que liga os passos 2 e 3 (depois de juntados)
+Um serviço só, com ordem própria, depois que os passos 2 e 3 estiverem no ramo único:
+1. As três leituras próprias do prefixo "novo:" (`pedido.py:61`, `pedido.py:102`, `montar_pacote.py:96`) passam a chamar
+   `tabela_arquivos.separar_novo`; o comentário de `PREFIXO_NOVO` ("Escrito só aqui") fica verdadeiro.
+2. O texto da proposta das etiquetas (`erros.texto_da_proposta`) deixa de dizer "esperando você" e "O que você escolhe"
+   quando todas estão confirmadas (achado da volta 4 do passo 3); o `explicacao` do topo do `erros.json` também.
+3. A trava (`ordem.py`) passa a conferir o tipo de serviço com `erros.normalizar_tipo` e o campo "Erros possíveis" com
+   `erros.erros_possiveis` (pendência dita do passo 2).
+4. A trava troca `git._rodar` e `_lista_z` por funções públicas da `conversa_com_o_git.py` (depois da junção do passo 1).
+5. O jeito de achar o Python, escrito no `ganchos/pre-commit` e no gancho do `settings.json`, vira um arquivo só.
