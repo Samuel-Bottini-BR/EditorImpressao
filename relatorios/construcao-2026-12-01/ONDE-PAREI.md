@@ -77,3 +77,8 @@ Um serviço só, com ordem própria, depois que os passos 2 e 3 estiverem no ram
    `erros.erros_possiveis` (pendência dita do passo 2).
 4. A trava troca `git._rodar` e `_lista_z` por funções públicas da `conversa_com_o_git.py` (depois da junção do passo 1).
 5. O jeito de achar o Python, escrito no `ganchos/pre-commit` e no gancho do `settings.json`, vira um arquivo só.
+6. O erro C1-ag-1 ganha também o tipo "juntar ramos" (juntar ramos às vezes resolve conflito em código, e a D-921 diz
+   "vale para todo trabalho que mexe em código"); "investigacao" fica de fora (o investigador não grava código).
+   Achado 3 da conferência da volta 4 do passo 3 (`eaa44a41`).
+
+## 01/12/2026 — passo 3 conferido "PRONTO PARA CONFERIR" (volta 4, `eaa44a41`); espera o "junto?" do Samuel.
