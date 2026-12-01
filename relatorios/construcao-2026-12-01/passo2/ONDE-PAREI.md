@@ -3,10 +3,10 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
-## Situação agora (01/12/2026, ~11:30)
+## Situação agora (01/12/2026, ~12:40)
 
-**PARADO na segunda parada: o acréscimo do Samuel ao resumo da Central** (seção "Parada 2" abaixo). A gerente pediu
-parada curta antes do código do acréscimo.
+**Entregue (seção "Entrega" no fim).** A gerente respondeu à parada 2 (P1 a P5) e mandou seguir; o acréscimo está feito
+(commit `9462cd36`). O histórico abaixo fica como estava.
 
 Feito até aqui:
 - parada 1 (a lista campo a campo) entregue em `05ce6146`; o Samuel respondeu (D-918): só programa, sem IA, mais o
@@ -228,7 +228,7 @@ ordens; a gerente decide se o modelo muda ou se as ordens mudam. Estão detalhad
 5. **"Commit de partida: a ponta do obra-2026-10-26 com esta ordem (no pedido)"**: a ordem não tem o número. Proposta:
    aceitar "a ponta do `<ramo>`" se o ramo existe, e conferir o número que vier no prompt do agente, se vier.
 
-## Perguntas para o Samuel
+## Pergunta da parada 1 (já respondida pelo Samuel em 01/12, D-918)
 
 Uma só, a lista campo a campo (`lista-campo-a-campo.md`, a parte "Para o Samuel"), que a gerente leva à Central.
 
@@ -329,3 +329,171 @@ dentro.
 
 ## Bugs para a Lista de bugs
 - (nenhum ainda)
+
+## Respostas da gerente à parada 2 (01/12) e como ficaram
+
+- **P1:** a linha `deny Agent(web-fetch)` saiu do `.claude/settings.json`. O agente ajudante de buscar página é recusado
+  pela trava, com a frase "com a trava ligada, a busca de página da internet por agente ajudante não abre (...); os
+  agentes que têm a ferramenta de ler página continuam lendo" (`problema_do_papel`, o lugar único que decide o papel;
+  prova `tests/test_ordem.py::test_o_agente_de_buscar_pagina_e_recusado_em_portugues`). A pergunta ao Samuel está em
+  "Perguntas para o Samuel" abaixo.
+- **P2:** só na saída, sem arquivo. O agente que abre copia o commit lido para o ONDE-PAREI dele.
+- **P3:** o gancho pega também `ArtifactData` (matcher `Task|Agent|Workflow|ArtifactData`), lendo `action`, `url`,
+  `collection`, `doc_id`, `data` ou `file_path`, `writes` (batch) e `field` (str_replace). `Artifact` fica de fora.
+- **P4:** as duas: nome (a1) ou número (a2). **O campo novo chama-se `arquivo_do_relatorio`, não `relatorio`**: na
+  página da Central (`docs/plano/paginas-claude-ai/central/index.html`, pasta principal), `relatorio` já quer dizer "o
+  número da aba" em duas outras coleções — linha 666 (a resposta grava `relatorio: rel.id`) e linha 696 (`relDe(t)`
+  procura a aba pelo `t.relatorio` do cartão do trabalho). Nenhuma linha da página lê um campo desconhecido das abas: as
+  abas são lidas por `ouvir("conferencias", ...)` (linha 1237) e mostradas pelos campos com nome (`nome`, `resumo`,
+  `quadros`, `perguntas`, `ordem`); procurei `relatorio`, `Object.keys` e `Object.entries` no arquivo inteiro (97.527
+  bytes). Um campo a mais não quebra nada. Se a gerente preferir `relatorio` mesmo, é trocar a constante
+  `CAMPO_DO_RELATORIO`.
+- **P5:** registradas as três respostas; a cópia ajustada da junção continua dizendo no topo que o "pode" dela é
+  histórico.
+- Pendências ditas: `git._rodar` → função pública da `conversa_com_o_git.py` depois da junção do passo 1; o Python
+  procurado em dois lugares → peça única depois da junção dos dois ramos (seção seguinte).
+
+## Para quando o passo 1 for juntado (pendência dita)
+
+- Em `ordem.conferir_entrega`, a linha `git._rodar(copia, "merge-base", nome, "HEAD")` passa a chamar uma função pública
+  nova em `regras_dos_agentes/conversa_com_o_git.py`, por exemplo `ponto_de_saida(raiz, ramo, de="HEAD") -> str` ("o
+  commit em que `de` saiu de `ramo`", `git merge-base`). O teste `tests/test_ordem.py` usa `git._rodar(..., "merge",
+  ...)` só no repositório de prova; pode ganhar `juntar_ramo` na mesma peça.
+- O jeito de achar o Python (o `.venv` da pasta, o do repositório principal, depois o PATH) está no `ganchos/pre-commit`
+  e na linha do gancho em `.claude/settings.json`: juntar num arquivo só de `ganchos/` que os dois chamam.
+
+## Quantas abas de hoje seriam recusadas (P4)
+
+As 19 abas de `docs/plano/central/conferencias/*.json` (pasta principal, lidas sem mudar) têm `resumo`, `perguntas` ou
+`quadros`, e **nenhuma tem `arquivo_do_relatorio`**: gravadas de novo como estão, **as 19 seriam recusadas** pelo mesmo
+motivo, "diga qual relatório este resumo resume". Com o campo posto, a do inventário de 30/11 é recusada por cinco
+seções (tabelas 1, 2, 4 e 5 e "Resultado da conferência"); as outras 18 não deu para medir, porque nenhuma diz qual
+relatório resume (descobrir à mão seria adivinhar). Nada muda no que já está gravado na Central: a trava só olha
+gravações novas.
+
+## Entrega
+
+### 1. Pronto ou não
+**Pronto para a conferência**: a trava por programa e o acréscimo do resumo estão feitos e provados, só nesta cópia, sem
+ligar nada na pasta principal. Rodada do GitHub no item 5.
+
+### 2. As provas 1 a 6
+Na partida (`0d3ff746`) o arquivo de testes nem importa: `ImportError: cannot import name 'ordem'`.
+
+| prova | o que mostra | agora |
+|---|---|---|
+| 1 | uma ordem FALTANDO e uma VAZIA por campo (16 + 16, da lista única) e 43 mal preenchidas (`tests/ordens_de_prova/erradas.py`: Dentro com arquivo que não existe, dois caminhos num item, em prosa, absoluto; modelo sem esforço, sem modelo; Fable sem autorização; papel que não existe; sem papel; sem ramo; ramo, cópia e partida que não existem; cópia em outro ramo; partida sem número; decisão que não existe, sem as palavras do Livro, sem número; plano sem crítica, sem resumo, sem completo, "sim" sem número ou de outra coisa; conserto de imagem sem gabarito ("falta o passo antes"), conserto sem crítica, sem cópias, "onde mora" que não existe; regra e objetivo juntos; passo 9; passo sem número; tamanho sem curta/completa; entrega sem lugar; erro E99; erros sem código; guia e teste citado que não existem; prova sem nome; "a fazer", "ver acima", "—", "Não se aplica." sem motivo, só espaços) | todas recusadas com a frase certa |
+| 2 | as duas ordens certas; títulos sem acento e em maiúscula; as cópias ajustadas das ordens dos passos 1, 2, 3 e do quadro, abertas juntas | passam; a da junção é recusada só pelo "sim" (o "pode" dela não está no Livro: histórico) |
+| 3 | arquivo em comum com outra ordem aberta; padrões com "*" que se cruzam; ramo já juntado; ordem aberta ilegível | recusa a segunda; a juntada não conta; recusa a ilegível |
+| 4 | a linha de verdade do `.claude/settings.json`, rodada pelo Git Bash com a entrada da documentação | sai 2 na ordem errada (com o motivo), 0 na certa; programa quebrado → 2; sem Python → 2 com a frase |
+| 5 | arquivo mudado fora do Dentro na entrega (`conferir-entrega`) | recusa: "mexeu em core/filtros.py, que está fora do Dentro" |
+| 6 | Agent sem papel, `general-purpose`, `Explore`, `web-fetch`, papel diferente, modelo e esforço diferentes; Task sem ordem; Workflow sem ordem | recusados |
+| acréscimo | o resumo de 30/11 contra o `inventario.md`; um resumo certo; parecido não basta; gravações que não são resumo; batch; arquivo; troca de pedaço do resumo; o gancho de verdade pelo Git Bash | o de 30/11 recusado com "Tabela 5 — segunda cópia do plano" no motivo; o certo passa; respostas, ordens, leituras, apagar e outra página passam |
+
+No PC: `tests/test_ordem.py` 106 passando; `tests/test_ordem_resumo.py` 18; `tests/test_conferencias_pacote.py` 26,
+`test_conferencias_codigo.py` 122, `test_conferencias_protecao.py` 19, `test_conferencias_formulario.py` 42 (nenhum
+teste antigo mudou).
+
+### 3. A lista campo a campo
+`lista-campo-a-campo.md` (parada 1). Resposta do Samuel (D-918): só programa, sem IA, mais o acréscimo do resumo
+(feito). Espera: a parte da tabela de erros (o passo 3 juntado: `erros.normalizar_tipo` e `erros.erros_possiveis`), que
+aparece como "NÃO CONFERIDO AINDA" em toda conferência, nunca como "passou".
+
+### 4. A documentação dos ganchos
+Seções "A leitura da documentação dos ganchos" e "O que a documentação diz do Workflow e do Agent", acima: a ferramenta é
+`Agent` (`Task` ainda aceito como apelido); a entrada traz `subagent_type`, `model` e `effort`; saída 2 barra, com o
+motivo na saída de erro; qualquer outra saída, ou o gancho que nem começa, deixa passar (por isso a linha de shell
+transforma tudo em 2); o tempo esgotado deixa passar (o `onFailure: block` é da versão 2.1.295; o PC tem a 2.1.282).
+
+### 5. O roteiro da prova final (para a gerente) e a rodada do GitHub
+
+Roteiro (depois do "sim" para ligar; nada aqui liga sozinho):
+1. Juntado o ramo e com o "sim" do Samuel, o `.claude/settings.json` vai para a pasta principal; fechar e abrir de novo o
+   Claude Code ali (os ganchos são lidos ao começar a sessão) e conferir com `/hooks` que aparece um PreToolUse com
+   `Task|Agent|Workflow|ArtifactData`.
+2. **Recusa:** abrir um agente `implementador` com o pedido "Ordem de serviço: tests/ordens_de_prova/ordem-certa.md"
+   (ela tem `{COPIA}` no lugar da cópia de trabalho): o Claude Code tem de mostrar "Trava da ordem de serviço: RECUSADO
+   (...)" com "a cópia de trabalho {COPIA} não existe", e o agente **não começa**. Print dessa tela para o Samuel.
+3. **Sem papel:** pedir um agente sem `subagent_type` (ou `general-purpose`): recusa "agente sem papel".
+4. **Certa:** abrir um agente com uma ordem nova de verdade que passe antes em `python -m regras_dos_agentes.ordem
+   conferir <ordem>`: o agente abre.
+5. **Central:** gravar uma aba de conferência com `resumo` e sem `arquivo_do_relatorio`: recusa, e nada é gravado.
+6. Se alguma recusa não aparecer: tirar o `.claude/settings.json` da pasta principal e avisar o implementador.
+
+Rodada do GitHub: RODADA_AQUI.
+
+### 6. Prova de leitura e "Como cumpri cada uma"
+
+Prova de leitura: no começo deste arquivo; a documentação do Workflow e do Agent e o trecho que faltava da dos ganchos,
+na seção própria.
+
+- **D-899** ("as duas com uma peça só"): uma peça, `regras_dos_agentes/ordem.py`; o gancho só lê a entrada e chama
+  `conferir` ou `conferir_gravacao_na_central` (`gancho`); o "matcher Task" virou `Task|Agent|Workflow|ArtifactData`,
+  pela documentação e pela resposta da gerente. Provas com ordens erradas guardadas: `tests/test_ordem.py`,
+  `tests/ordens_de_prova/`.
+- **D-898** (pacote e formulário dentro da ordem): o Dentro é lido pela leitura do pacote (`pedido.lista_de_arquivos`),
+  "coberto" pelo `pedido.coberto`, "vazio" pelo `formulario.vazio`; nenhum dos três mudou. O teste no GitHub de que a
+  trava está ligada é do passo de ligar (o `settings.json` da pasta principal), depois do "sim".
+- **D-891** (arquivo em comum): `_conferir_em_comum` e `em_comum`; provas `test_arquivo_em_comum_recusa_a_segunda`,
+  `test_padroes_que_se_cruzam_contam_como_em_comum`.
+- **D-890** (conserto de imagem sem gabarito): `_conferir_gabarito`; prova `conserto-de-imagem-sem-gabarito`.
+- **D-907** (agente sem papel não abre): `problema_do_papel`; provas `test_pedido_errado_e_recusado`,
+  `test_o_agente_de_buscar_pagina_e_recusado_em_portugues`, `papel-que-nao-existe`.
+- **Plano, seção 3** (ordem sem campo não abre): `test_campo_faltando_e_recusado` e `test_campo_vazio_e_recusado`, um
+  por campo, da lista única; `test_o_modelo_tem_os_campos_da_secao_3_do_plano` cobra que nenhum campo do plano falta.
+- **D-918** (o resumo cita todas as seções): `conferir_resumo` e o gancho no `ArtifactData`; `tests/test_ordem_resumo.py`.
+- **D-917** (esforço): médio; nenhuma tentativa falhou, não subiu.
+- **D-605** (o novo não estraga o já escolhido): nenhum arquivo existente mudou (só arquivos novos); os testes antigos
+  do pacote passam.
+- **D-793**: `.claude/agents/*.md` não mudou. **D-767**: tudo provado com git de verdade, cópias de trabalho de verdade e
+  o Git Bash de verdade rodando a linha do gancho; o Claude Code de verdade barrando um agente só a gerente prova
+  (roteiro acima). **D-888**: um passo por vez, com as duas paradas.
+
+### 7. O que não deu para conferir, ressalvas, perguntas, ideias e bugs
+
+Não deu para conferir:
+- o Claude Code de verdade barrando um agente e uma gravação (só a gerente tem as ferramentas; roteiro acima);
+- se os agentes de dentro de um Workflow disparam o gancho do `Agent` (a documentação não diz);
+- o gancho que passa do tempo deixa passar (limite da versão 2.1.282);
+- a entrada do `ArtifactData` foi a descrita pela gerente, não lida da documentação (eu não tenho a ferramenta): o
+  gancho barra o que não entende só quando a gravação fala de resumo;
+- os `tests/test_decisoes*.py` (66 arquivos) são do programa do Kaique, que não foi tocado: rodam no GitHub (item 5).
+
+Ressalvas:
+- quem escreve o Livro, de onde a trava lê o "sim", é a gerente: o conferido escreve o dado (E14);
+- ordens do mesmo ramo não são comparadas entre si (quem fez e quem confere);
+- a pasta do relatório só vale no "sim" se a linha do Livro a cita inteira entre crases;
+- o Guia de leitura só confere caminhos cuja primeira pasta existe na raiz (um nome solto depois de uma pasta citada
+  antes não é conferido, para não recusar à toa);
+- a troca de um pedaço do resumo (`str_replace`) é recusada: a aba com resumo tem de ser gravada inteira.
+
+## Perguntas para o Samuel
+
+### A busca de página da internet pelos agentes, depois que a trava ligar
+
+**Do que se trata.** A trava nova é o programa que confere a ordem de serviço toda vez que a gerente abre um agente. Ela
+recusa todo agente que não seja um dos quatro papéis do projeto. Quando o Claude Code busca uma página da internet, às
+vezes ele faz isso abrindo um agente ajudante dele, que não é um dos quatro papéis.
+
+**O que acontece com a trava ligada.** Essa busca por agente ajudante deixa de funcionar: a trava a recusa e escreve "a
+busca de página da internet por agente ajudante não abre". Os agentes que têm a ferramenta de ler página continuam
+lendo (o implementador, o verificador e o pesquisador têm). É escolha, não defeito: vem da sua regra "agente sem papel
+não é aberto".
+
+**O que você escolhe:**
+- **Fica assim** (sugestão): nenhuma exceção; quando a gerente precisar ler uma página, pede a um agente com papel.
+- **Abre exceção só para esse ajudante**: ele passa sem ordem de serviço; é a única porta que fica aberta na trava.
+- **Desliga o ajudante** no Claude Code (uma linha nas permissões do projeto): o Claude Code passa a ler a página sem
+  agente nenhum; é uma permissão nova no projeto, que só entra com o seu "sim".
+- **Só comentário.**
+
+**Você continua no controle:** nada disso está ligado ainda; a trava só liga com o seu "sim", e dá para mudar a escolha
+depois. **De onde veio:** da documentação do Claude Code (a busca de página pode usar um agente ajudante) e da sua regra
+de 30/11 sobre agentes sem papel. **Situação agora:** feito e testado numa cópia à parte, esperando a sua resposta e o
+"sim" para ligar.
+
+## Decisões procuradas antes de cada pergunta
+
+### A busca de página da internet pelos agentes, depois que a trava ligar
+D-907 (agente sem papel não é aberto), D-918 (a lista campo a campo: só programa) e D-793 (os agentes sem a ferramenta de
+abrir agente). Nenhuma fala do agente ajudante de buscar página: por isso a pergunta.
