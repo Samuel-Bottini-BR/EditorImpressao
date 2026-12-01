@@ -182,6 +182,10 @@ No PC, nesta sessão, só os testes de documentos: o agente da junção rodou `t
 passaram), `test_conferencias_excecoes.py` 14 e `test_conferir_memoria.py` 11; o conferente da junção rodou os quatro de
 novo (26, 14, 11, "Tudo certo."); a gerente rodou `memoria/conferir_memoria.py` no checkpoint: "Tudo certo."
 
+## 9b. Conferência deste checkpoint
+
+Um verificador novo (Opus médio; ordem `relatorios/juncao-dos-ramos-2026-11-30/ORDEM-conferencia-checkpoint.md`; o "pode" tomado do próprio `/checkpoint` dele) achou 5 coisas (`conferencia-checkpoint/conferencia.md`, `271768dc`), todas corrigidas: perguntas abertas que tinham sumido (as 3 do começo de 30/11 e as pendências da PARTE -47, agora no §5); D-905 e D-914 como "a fazer" no Livro (agora "feita"); "D-888 a D-907" onde devia ser "a D-909"; horas trocadas; os testes do PC no §9. O quadro da Central **não foi refeito** neste checkpoint: o `para_a_central.py` confere contra o `fase-1` parado (§5); as 3 respostas da junção estão gravadas e lidas.
+
 ## 10. Próximo passo recomendado
 
 Resposta dele à pergunta do §0.4; depois, as ordens dos passos 1, 2 e 3 (podem andar juntos, listas "Dentro" sem
