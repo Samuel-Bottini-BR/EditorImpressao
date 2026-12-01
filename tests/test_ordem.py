@@ -79,8 +79,8 @@ class Prova:
 
     Volta 2 (respostas P-A e P-B da gerente, 01/12): o ajudante faz o que a gerente passa a fazer de verdade. Ao gravar
     uma ordem, anota o caminho dela na linha da D-917 da CÓPIA DE PROVA do Livro (o "sim" vale para aquela ordem, M3);
-    ao juntar um ramo, escreve "**Fechada:** <data> — commit <junção>" nas ordens desse ramo (G1). Nenhum `assert`
-    mudou por isso.
+    ao juntar um ramo, escreve "**Fechada:** <data> — commit <junção>" nas ordens desse ramo (G1). Volta 3: guarda a
+    ordem no ramo único ao gravá-la (N6). Nenhum `assert` mudou por isso.
     """
 
     def __init__(self, tmp: Path, textos: list[str]):
@@ -103,11 +103,16 @@ class Prova:
             self.copias[ramo] = self.r.criar_copia_de_trabalho(self.tmp / "copias" / ramo, ramo)
         return self.copias[ramo]
 
+    def guardar(self, mensagem: str) -> None:
+        """A gerente guarda no ramo único o que gravou (ordens, a anotação no Livro). Sem nada a guardar, não faz nada."""
+        git.commit_de_tudo(self.r.raiz, mensagem)
+
     def juntar(self, ramo: str) -> None:
         """O ramo ganha um commit e entra no ramo único (a ordem dele fica fechada)."""
         c = self.copia(ramo)
         (c / f"trabalho-{ramo}.txt").write_text("feito\n", encoding="utf-8")
         git.commit_de_tudo(c, "trabalho")
+        self.guardar("a gerente guarda o que gravou antes de juntar")
         # O repositório de prova não tem nome de quem faz o commit (o GitHub também não): o mesmo nome de prova dos
         # commits de prova (`_rodar_para_escrever`).
         git._rodar_para_escrever(self.r.raiz, "merge", "-q", "--no-ff", "-m", "junta", ramo)
@@ -139,19 +144,29 @@ class Prova:
         não podem fazer a prova criar o ramo que a ordem diz e que não devia existir).
         `anotar`: a gerente anotou o "pode" no Livro citando o caminho desta ordem (volta 2, M3). Ordem de um ramo já
         juntado sai fechada (volta 2, G1).
+        Volta 3 (N6): como a gerente, a ordem é guardada no ramo único ANTES de a cópia do ramo ser criada (a partida de
+        uma ordem "a ponta do ramo único" é o commit em que ela entrou nele); a ordem de um ramo já juntado é fechada
+        com um commit da gerente feito depois dela.
         """
         ramo = re.search(r"\*\*Ramo:\*\*\s*`([^`]+)`", texto)
+        criar = None
         if "{COPIA}" in texto:
             nome_do_ramo = ramo_da_copia or (ramo.group(1) if ramo else "sem-ramo")
-            texto = texto.replace("{COPIA}", str(self.copia(nome_do_ramo)))
+            criar = nome_do_ramo
+            pasta_da_copia = self.copias.get(nome_do_ramo, self.tmp / "copias" / nome_do_ramo)
+            texto = texto.replace("{COPIA}", str(pasta_da_copia))
         texto = texto.replace("{RAIZ}", str(self.r.raiz))
         caminho = self.r.escrever(f"{pasta}/{nome}", texto)
         if anotar:
             self.anotar_no_livro(f"{pasta}/{nome}")
+        self.guardar(f"a gerente guarda a ordem {nome}")
+        if criar:
+            self.copia(criar)
         if ramo:
             self.gravadas[caminho] = ramo.group(1)
             if ramo.group(1) in self.juntados:
-                self.fechar(caminho, self.juntados[ramo.group(1)])
+                git._rodar_para_escrever(self.r.raiz, "commit", "-q", "--allow-empty", "-m", "a gerente fecha a ordem")
+                self.fechar(caminho, git.commit_completo(self.r.raiz, "HEAD"))
         return caminho
 
 
