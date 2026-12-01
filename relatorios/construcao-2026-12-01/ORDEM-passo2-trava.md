@@ -71,9 +71,8 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (no pedido).
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`.
 - **Ramo:** `passo2-trava-2026-12-01`, tirado do `obra-2026-10-26`.
 - **Commit de partida:** a ponta do `obra-2026-10-26` com esta ordem (no pedido).
-- **Modelo e esforço:** Opus 5.5. **Esforço: espera a escolha do Samuel** (pendência da seção 6 do plano, passo 2:
-  "esforço de 'escrever o código' (médio com subida ou alto)"). Sugestão da gerente: médio, subindo para alto se a
-  primeira tentativa falhar (o que a tabela 2.9 diz).
+- **Modelo e esforço:** Opus 5.5, esforço médio, subindo para alto se a primeira tentativa falhar (escolha do Samuel,
+  01/12, D-917: "ok" à sugestão da gerente; era a pendência da seção 6 do plano, passo 2).
 
 ## Decisões
 - **Plano 2.11 (D-899):** "Trava da ordem de serviço: as duas com uma peça só. A conferência mora em
