@@ -253,8 +253,7 @@ class Resultado:
     def explicar(self) -> str:
         """Em português, uma linha por coisa; a primeira diz se a ordem passou."""
         nome = self.ordem.name
-        cabeca = (f"ORDEM RECUSADA ({nome}): {self.recusas[0]}" if self.recusas
-                  else f"A ordem {nome} passou na trava.")
+        cabeca = (f"RECUSADO ({nome}): {self.recusas[0]}" if self.recusas else f"{nome} passou na trava.")
         linhas = [cabeca] + [f"RECUSA: {r}" for r in self.recusas[1:]]
         linhas += [f"NÃO CONFERIDO AINDA: {p}" for p in self.pendentes]
         linhas += [f"LIDO: {l}" for l in self.lido]
@@ -605,14 +604,29 @@ def _conferir_gabarito(texto: str, dentro: Dentro, raiz: Path, r: Resultado) -> 
                          f"{GABARITO}, ex.: palatino_p005)")
 
 
+# O agente de fábrica que o Claude Code usa para buscar página da internet (documentação, tools-reference, WebFetch).
+AGENTE_DE_BUSCAR_PAGINA = "web-fetch"
+
+
+def problema_do_papel(papel: str | None, raiz: Path) -> str | None:
+    """O lugar único que diz se o papel pedido é um papel do projeto (A5, D-907: agente sem papel não abre)."""
+    if not papel:
+        return "agente sem papel: o pedido não diz o papel do agente (D-907: agente sem papel não abre)"
+    if papel == AGENTE_DE_BUSCAR_PAGINA:
+        return ("com a trava ligada, a busca de página da internet por agente ajudante não abre (ele não é um papel do "
+                "projeto, D-907); os agentes que têm a ferramenta de ler página continuam lendo")
+    if not (Path(raiz) / PASTA_DOS_PAPEIS / f"{papel}.md").exists():
+        return f"agente sem papel: \"{papel}\" não é um papel do projeto ({PASTA_DOS_PAPEIS}/) — D-907"
+    return None
+
+
 def _conferir_pedido(pedido_do_agente: PedidoDoAgente, cab: Cabecalho, raiz: Path, r: Resultado) -> None:
     """O pedido de abrir agente: papel que existe e é o da ordem; modelo e esforço iguais aos da ordem."""
     p = pedido_do_agente
     if p.ferramenta in ("Task", "Agent"):
-        if not p.papel:
-            r.recusas.append("agente sem papel: o pedido não diz o papel do agente (D-907: agente sem papel não abre)")
-        elif not (Path(raiz) / PASTA_DOS_PAPEIS / f"{p.papel}.md").exists():
-            r.recusas.append(f"agente sem papel: \"{p.papel}\" não é um papel do projeto ({PASTA_DOS_PAPEIS}/) — D-907")
+        problema = problema_do_papel(p.papel, raiz)
+        if problema:
+            r.recusas.append(problema)
         elif cab.papel and p.papel != cab.papel:
             r.recusas.append(f"a ordem é para {cab.papel} e o pedido abre {p.papel}")
     if p.modelo and cab.modelo and MODELOS.get(p.modelo.lower(), p.modelo.lower()) != cab.modelo:
@@ -785,10 +799,13 @@ def gancho(entrada_json: str, pasta_do_projeto: Path) -> tuple[int, str]:
     except (ValueError, TypeError, OSError) as e:
         return 2, f"Trava da ordem de serviço: não deu para ler o pedido do Claude Code ({e}); o agente não abre."
     if p is None:
+        if entrada.get("tool_name") == FERRAMENTA_DA_CENTRAL:
+            return conferir_gravacao_na_central(entrada.get("tool_input"), pasta_do_projeto)
         return 0, ""
-    if p.ferramenta in ("Task", "Agent") and not p.papel:
-        return 2, ("Trava da ordem de serviço: agente sem papel não abre (D-907). Abra pelo nome do papel "
-                   "(implementador, verificador, pesquisador, layout).")
+    if p.ferramenta in ("Task", "Agent"):
+        problema = problema_do_papel(p.papel, pasta_do_projeto)
+        if problema:
+            return 2, f"Trava da ordem de serviço: {problema}. O agente não abre."
     caminho, problema = _caminho_da_ordem(p.texto, pasta_do_projeto)
     if problema:
         return 2, f"Trava da ordem de serviço: {problema}. O agente não abre."
@@ -796,6 +813,158 @@ def gancho(entrada_json: str, pasta_do_projeto: Path) -> tuple[int, str]:
     if not r.passou:
         return 2, "Trava da ordem de serviço: " + r.explicar() + "\nO agente não abre: acerte a ordem e abra de novo."
     return 0, r.explicar()
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# O resumo da Central cita todas as seções e tabelas do relatório (acréscimo do Samuel, 01/12, D-918)
+# ----------------------------------------------------------------------------------------------------------------------
+# Palavras dele: "o resumo que vem para mim na Central tem que citar todas as seções e tabelas do relatório que ele
+# resume. Se o relatório tem cinco tabelas e o resumo fala de quatro, a trava recusa e mostra qual ficou de fora."
+#
+# Seção = cada título "##" do relatório, menos a seção "Resumo" dele. Citar = o texto da aba (tudo o que o Samuel lê
+# nela) contém o NOME da seção (o título depois do travessão, sem o que está entre parênteses e sem código entre
+# crases; sem acento e sem maiúscula) ou o NÚMERO dela ("tabela 5", quando o título começa com "Tabela 5"). Nada de
+# "parecido": o resumo errado de 30/11 tinha "cópia" e "plano" soltos e passaria (lista campo a campo, parada 2).
+#
+# A aba diz qual relatório resume no campo `arquivo_do_relatorio` (caminho do .md a partir da pasta do projeto), ou
+# "nenhum: <motivo>". Não se chama só "relatorio" porque, na página da Central, "relatorio" já quer dizer o número da
+# aba (nas respostas e nos cartões dos trabalhos): um nome para cada coisa.
+#
+# Seguro mexer: as frases. Arriscado: o que conta como seção (`secoes_do_relatorio`) e como "citou" (`conferir_resumo`).
+
+FERRAMENTA_DA_CENTRAL = "ArtifactData"
+CENTRAL = "XNFrsdVR7q4K8cBcxNftZy"               # a página "Central de decisões" (CLAUDE.md §10)
+COLECAO_DAS_ABAS = "conferencias"
+CAMPO_DO_RELATORIO = "arquivo_do_relatorio"
+CAMPOS_DO_TEXTO_DA_ABA = ("resumo", "perguntas", "quadros")   # o que, gravado, muda o que o Samuel lê como resumo
+LEITURAS_DA_CENTRAL = ("get", "list", "query")
+
+
+@dataclass(frozen=True)
+class SecaoDoRelatorio:
+    """Uma seção (com ou sem tabela) do relatório: o título como está, o nome que o resumo usa e o número, se houver."""
+
+    titulo: str
+    nome: str
+    numero: str | None
+
+
+def secoes_do_relatorio(texto: str) -> list[SecaoDoRelatorio]:
+    """As seções "##" do relatório que o resumo tem de citar (sem a seção "Resumo" do próprio relatório)."""
+    saida = []
+    for titulo in re.findall(r"^##\s+(.+?)\s*$", texto.replace("\r\n", "\n"), re.M):
+        normal = _normal(titulo)
+        if normal.startswith("resumo"):
+            continue
+        partes = re.split(r"\s+[—–-]\s+", titulo, maxsplit=1)
+        nome = partes[1] if len(partes) == 2 else titulo
+        nome = _normal(re.sub(r"`[^`]*`|\([^)]*\)", " ", nome)).strip(" .,;:")
+        numero = re.match(r"^(tabela|secao)\s+(\d+)\b", normal)
+        saida.append(SecaoDoRelatorio(titulo, nome, f"{numero.group(1)} {numero.group(2)}" if numero else None))
+    return saida
+
+
+def _textos(valor, fora: tuple[str, ...] = (CAMPO_DO_RELATORIO,)) -> list[str]:
+    """Todos os textos de um documento (dicionários e listas por dentro), menos os campos de `fora`."""
+    if isinstance(valor, str):
+        return [valor]
+    if isinstance(valor, dict):
+        return [t for k, v in valor.items() if k not in fora for t in _textos(v, fora)]
+    if isinstance(valor, list):
+        return [t for v in valor for t in _textos(v, fora)]
+    return []
+
+
+def _cita(lido: str, trecho: str) -> bool:
+    """O texto (já normalizado) tem o trecho como palavras inteiras ("tabela 5" não vale por "tabela 50")?"""
+    return bool(trecho) and re.search(rf"(?<!\w){re.escape(trecho)}(?!\w)", lido) is not None
+
+
+def conferir_resumo(relatorio: Path | str, aba: dict) -> Resultado:
+    """Recusa a aba cujo texto não cita alguma seção ou tabela do relatório, dizendo qual ficou de fora (D-918)."""
+    relatorio = Path(relatorio)
+    r = Resultado(relatorio)
+    try:
+        texto = relatorio.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        r.recusas.append(f"não deu para ler o relatório {relatorio}: {e}")
+        return r
+    lido = _normal(" ".join(_textos(aba)))
+    secoes = secoes_do_relatorio(texto)
+    if not secoes:
+        r.recusas.append(f"o relatório {relatorio.name} não tem seções \"##\": não dá para conferir o resumo")
+    for s in secoes:
+        if not (_cita(lido, s.nome) or (s.numero is not None and _cita(lido, s.numero))):
+            jeito = f"\"{s.nome}\"" + (f" ou \"{s.numero}\"" if s.numero else "")
+            r.recusas.append(f"o resumo não cita a seção \"{s.titulo}\" do relatório {relatorio.name} (cite {jeito})")
+    return r
+
+
+def _documento(escrita: dict, pasta_do_projeto: Path) -> tuple[dict | None, str | None]:
+    """O documento de uma gravação: o `data`, ou o JSON do `file_path` (objeto do topo). Problema → (None, motivo)."""
+    if isinstance(escrita.get("data"), dict):
+        return escrita["data"], None
+    caminho = escrita.get("file_path")
+    if caminho:
+        arquivo = Path(caminho) if Path(caminho).is_absolute() else Path(pasta_do_projeto) / caminho
+        try:
+            doc = json.loads(arquivo.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            return None, f"não deu para ler o arquivo da gravação {caminho}: {e}"
+        return (doc, None) if isinstance(doc, dict) else (None, f"o arquivo {caminho} não tem um objeto no topo")
+    return None, "a gravação não traz o documento (nem data, nem file_path)"
+
+
+def _conferir_uma_escrita(acao: str, escrita: dict, pasta_do_projeto: Path) -> list[str]:
+    """As recusas de uma gravação da Central (vazia = passa). Só olha as abas de conferência que mexem no resumo."""
+    if acao in LEITURAS_DA_CENTRAL or acao == "delete" or escrita.get("collection") != COLECAO_DAS_ABAS:
+        return []
+    qual = f"aba {escrita.get('doc_id') or '(sem doc_id)'}"
+    if acao == "str_replace":
+        campo = str(escrita.get("field") or "")
+        if campo.split(".")[0] in CAMPOS_DO_TEXTO_DA_ABA:
+            return [f"{qual}: troca de pedaço do resumo não dá para conferir; grave a aba inteira (set), com o "
+                    f"campo {CAMPO_DO_RELATORIO}"]
+        return []
+    doc, problema = _documento(escrita, pasta_do_projeto)
+    if doc is None:
+        # Sem documento legível: só barra se a gravação fala de resumo (resposta e ordem nunca são barradas à toa).
+        texto = json.dumps(escrita, ensure_ascii=False)
+        return [f"{qual}: {problema}"] if "resumo" in texto.lower() else []
+    if not any(c in doc for c in CAMPOS_DO_TEXTO_DA_ABA):
+        return []
+    qual_relatorio = str(doc.get(CAMPO_DO_RELATORIO) or "").strip()
+    if not qual_relatorio:
+        return [f"{qual}: diga qual relatório este resumo resume (campo {CAMPO_DO_RELATORIO}: o caminho do .md, ou "
+                "\"nenhum: <motivo>\")"]
+    if re.match(r"^nenhum\s*:\s*(.{10,})", qual_relatorio, re.I):
+        return []
+    arquivo = Path(qual_relatorio) if Path(qual_relatorio).is_absolute() else Path(pasta_do_projeto) / qual_relatorio
+    return [f"{qual}: {x}" for x in conferir_resumo(arquivo, doc).recusas]
+
+
+def conferir_gravacao_na_central(dados, pasta_do_projeto: Path) -> tuple[int, str]:
+    """O gancho sobre a gravação na Central (ArtifactData): 0 passa; 2 barra, dizendo a seção que ficou de fora.
+
+    Passa sem olhar: leitura, outra página, outra coleção, apagar, documento sem resumo (respostas, ordens, ideias...).
+    """
+    if not isinstance(dados, dict):
+        return 2, "Trava do resumo da Central: não deu para ler a gravação (sem tool_input)."
+    if CENTRAL not in str(dados.get("url") or ""):
+        return 0, ""
+    acao = str(dados.get("action") or "")
+    if acao == "batch":
+        escritas = dados.get("writes")
+        if not isinstance(escritas, list):
+            return 2, "Trava do resumo da Central: o batch não traz a lista writes."
+        recusas = [x for e in escritas if isinstance(e, dict)
+                   for x in _conferir_uma_escrita(str(e.get("op") or ""), e, pasta_do_projeto)]
+    else:
+        recusas = _conferir_uma_escrita(acao, dados, pasta_do_projeto)
+    if recusas:
+        return 2, ("Trava do resumo da Central: " + "\n".join(recusas)
+                   + "\nNada foi gravado: acerte o resumo e grave de novo.")
+    return 0, ""
 
 
 # ----------------------------------------------------------------------------------------------------------------------

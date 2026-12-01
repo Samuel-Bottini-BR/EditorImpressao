@@ -359,7 +359,7 @@ def _rodar_gancho(entrada: str, pasta_do_projeto: Path, path: str | None = None)
 
 def test_o_gancho_esta_configurado_para_as_tres_ferramentas():
     comando, entrada = _comando_do_gancho()
-    assert set(entrada["matcher"].split("|")) == {"Task", "Agent", "Workflow"}
+    assert set(entrada["matcher"].split("|")) == {"Task", "Agent", "Workflow", "ArtifactData"}
     assert "regras_dos_agentes.ordem gancho" in comando
     assert entrada["hooks"][0]["type"] == "command"
 
@@ -390,11 +390,15 @@ def test_o_gancho_barra_sem_python(tmp_path):
     assert "nao achei o Python" in r.stderr.decode("utf-8", "replace")
 
 
-def test_web_fetch_nao_passa_por_agente():
-    """A documentação (tools-reference, WebFetch): um gancho que barra o Agent barra também o agente de busca de páginas;
-    a saída documentada é a regra `Agent(web-fetch)` negada, que faz o Claude Code buscar a página sem agente."""
+def test_o_agente_de_buscar_pagina_e_recusado_em_portugues():
+    """O WebFetch pode buscar a página por um agente de fábrica, "web-fetch" (documentação, tools-reference). Ele não é
+    papel do projeto: a trava recusa (A5), dizendo em português o que deixa de funcionar (resposta P1 da gerente).
+    E nenhuma permissão nova entra no projeto sem o "sim" do Samuel."""
+    codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="web-fetch", prompt="Fetch https://exemplo.org",
+                                        description="x"), RAIZ)
+    assert codigo == 2 and "busca de página da internet por agente ajudante" in msg, msg
     config = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))
-    assert "Agent(web-fetch)" in config["permissions"]["deny"]
+    assert "permissions" not in config
 
 
 # ----------------------------------------------------------------------------------------------------------------------
