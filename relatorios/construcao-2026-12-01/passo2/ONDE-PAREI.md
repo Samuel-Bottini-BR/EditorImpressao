@@ -8,7 +8,30 @@ ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construca
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md` (pasta principal). Partida `5a4dca80` (conferido: a
 ponta local é igual à do GitHub, `git fetch`). Eu não fiz a volta 1.
 
-## Situação agora (01/12, ~16:10): PARADA antes do código, como a ordem manda
+## Situação agora (01/12, ~17:20): consertos feitos, provas no PC passando, rodada do GitHub 46735946667
+
+A gerente respondeu à parada (P-A a P-D, mais o M2 e o bug da junção) e mandou seguir. Consertos em `39a5a5a5` e
+`10890107` (no GitHub). A Entrega está no fim desta seção da volta 2 ("Entrega da volta 2").
+
+### Respostas da gerente à parada (01/12) e como ficaram
+
+- **P-A:** pode mudar o ajudante `Prova` (o arquivo é deste passo, não está no ramo único); nenhum `assert` muda; a regra
+  é o caminho inteiro da ordem. → Feito: `Prova.gravar` anota o caminho na linha da D-917 da cópia de prova do Livro;
+  `_conferir_plano` exige o caminho inteiro.
+- **P-B:** opção 2, com o nome `**Fechada:** <data> — commit <número>`; a trava confere que o commit existe, está no ramo
+  único e que a ponta do ramo da ordem está nele; sem a linha = aberta; o remendo da "mesma ponta" sai; a gerente escreve
+  a linha nas ordens antigas quando esta volta for juntada (lista exata na Entrega). → Feito: `fechamento` e
+  `ordens_abertas`. Uma coisa que a resposta não dizia e que eu decidi (ver a Entrega, G1): na ordem cujo ramo é o
+  próprio ramo único, a ponta não é conferida (ela anda sempre); basta o commit estar no ramo único.
+- **P-C:** `NAO_SE_APLICA` e os outros campos do formulário não mudam; as ordens escrevem "Não se aplica: <motivo>"; as
+  ordens de prova deste passo mudam para esse formato. → Feito: só `ENCHIMENTO` (usada só por `vazio`) e a docstring de
+  `vazio` mudaram no `formulario.py`; `ordem._vazio` saiu; as ordens de prova usam ":".
+- **P-D:** conta na cópia, no ramo ou na pasta principal. → Feito: `Lugares`.
+- **M2:** frase do CLAUDE.md não vale como decisão do Livro, sem exceção. → Feito; prova
+  `test_m2_frase_do_claude_md_nas_decisoes_e_recusada`.
+- **O bug da `ORDEM.md` da junção:** resolvido pelo P-B (ela recebe a linha "Fechada").
+
+### A parada (histórico, antes das respostas)
 
 **Parei depois das causas e escolhas**, porque três consertos pedem o que a ordem manda perguntar antes ("Pare depois
 disso só se algum conserto pedir arquivo fora do 'Dentro' ou mudar teste antigo"):
@@ -295,17 +318,125 @@ atualizar não é deste passo.
 - **P-D (G2).** Os arquivos citados contam se existirem na cópia, no ramo **ou na pasta principal** (sugestão: a ordem da
   conferência desta volta vai citar a ordem da volta, que só está na pasta principal), ou só na cópia e no ramo?
 
-## Entrega da volta 2 (parcial: parada antes do código)
+## Entrega da volta 2
 
-1. **Não pronto:** parei depois das causas e escolhas, como a ordem manda, porque o M3 muda teste antigo e o G1 precisa de
-   uma escolha. Nenhum código mudou.
-2. Achado por achado: causa, opções e escolha acima. Provas que falham antes / passam depois: ainda não escritas.
-3. Rodada do GitHub: nenhuma (nada a testar).
-4. O que não consegui: escrever os consertos e as provas sem as respostas P-A a P-D.
-5. Ideias para a Lista de espera: o "não se aplica. motivo" (com ponto) das ordens de conferência de hoje continua vazio
-   (o formulário nunca aceitou ponto); se a gerente quiser aceitar, é mudança do formulário.
-6. Bugs para a Lista de bugs (01/12, só leitura): na pasta principal, com a regra de hoje, toda ordem já é recusada pela
-   `relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md` (ramo = o próprio ramo único, Dentro ilegível) — entra no G1/P-B.
+### 1. Pronto ou não
+
+**Pronto para a conferência** (quem diz "PRONTO PARA CONFERIR" é o verificador): os 14 achados estão consertados pela
+causa, cada um com a sua prova, e um furo novo que a resposta P-A abria também está fechado. Rodada do GitHub no item 4.
+
+### 2. Achado por achado: causa, conserto e prova
+
+As provas novas estão em `tests/test_ordem_volta2.py` (37 casos). **"Falhou antes"** = rodei o arquivo contra o código de
+`5a4dca80` (tirado com `git archive` para a pasta de rascunho, com os testes e os dados novos por cima): **33 falharam lá**;
+os 4 que passaram lá são os que provam que o certo continua certo (G1 fechada pela junção, G2 arquivo que não existe,
+G2 arquivo só na pasta principal, M4 frase de verdade que não é vazio). **No código novo, os 37 passam.**
+
+| achado | causa | conserto (num lugar só) | prova (falhou antes → passa agora) |
+|---|---|---|---|
+| **G1** | "fechada = o ramo já está no ramo único": ramo sem commit também está; e o git sozinho não separa "não começou" de "juntado sem commit de junção" | `ordem.fechamento` + `ordens_abertas`: aberta até a linha `**Fechada:** <data> — commit <número>`, conferida no git (o commit existe, está no ramo único, a ponta do ramo está nele); o remendo da "mesma ponta" saiu | `test_g1_ramo_sem_commit_continua_aberto_depois_que_o_ramo_unico_anda` (o caso da conferência), `..._juntada_sem_a_linha_fechada_continua_aberta`, `..._linha_fechada_que_o_git_nao_confirma_nao_fecha`, `..._juncao_sem_commit_de_juncao`, `..._ordem_feita_no_proprio_ramo_unico`, `..._o_remendo_da_mesma_ponta_saiu`: falharam antes, passam |
+| **G2** | a trava procurava os arquivos citados só na pasta principal | `ordem.Lugares`: a cópia, o ramo (lido do git, `ls-tree`) e a pasta principal; usado pelo Dentro, "Onde mora", testes citados e Guia | `test_g2_as_conferencias_de_hoje_no_formato_novo_passam` (as 7 ordens de conferência de 01/12, cópias ajustadas em `tests/ordens_de_prova/conferencias/`, com os arquivos só nos ramos): falhou antes, passa; `..._arquivo_que_nao_existe_em_lugar_nenhum_continua_recusado` e `..._arquivo_so_na_pasta_principal_conta`: passam nos dois |
+| **M1** | `pedido.coberto` só via pasta com "/" no fim e comparava maiúscula | `ordem.coberto` (prepara o caminho: minúsculas, "\\" → "/", sem barra também vale como pasta) e chama `pedido.coberto`, que não mudou; usado pelo "em comum" e pela entrega | `test_m1_pasta_sem_barra_e_maiuscula_contam_como_em_comum` (3 casos) e `test_m1_entrega_com_pasta_sem_barra`: falharam antes, passam |
+| **M2** | só os itens de lista eram lidos; e as aspas começavam em qualquer aspa (o texto entre duas citações virava citação) | `ordem._pedacos` (itens e parágrafos) e `_citacoes` (aspas aos pares); **e o furo novo**: com a resposta P-A, a própria ordem virava "fonte" das palavras do Samuel (a linha do Livro passa a citar o caminho dela) → `_palavras_na_fonte` não aceita `ORDEM*.md` como fonte | `test_m2_palavras_trocadas_em_paragrafo_sao_recusadas`, `..._texto_entre_duas_citacoes_nao_e_citacao`, `..._frase_do_claude_md_nas_decisoes_e_recusada`, `..._a_propria_ordem_nao_e_fonte_das_palavras_do_samuel`: falharam antes, passam |
+| **M3** | a linha do Livro valia se citasse a pasta da ordem (ou só o nome) | `_conferir_plano`: a linha tem de citar o caminho inteiro (`relatorios/<pasta>/ORDEM-<nome>.md`), com limite de palavra | `test_m3_o_sim_pela_pasta_nao_vale` e `..._so_o_nome_ou_o_caminho_de_outra_ordem_nao_valem`: falharam antes, passam |
+| **M4 / P3** | duas regras de vazio (`ordem._vazio` aceitava "Não se aplica (motivo)"); o `ENCHIMENTO` não aceitava ponto, parênteses, "pendente", "vazio" | uma regra só, `formulario.vazio`; só a lista `ENCHIMENTO` (usada só por ela) mudou; `NAO_SE_APLICA` e o resto do formulário não mudaram (P-C) | `test_m4_vazio_disfarcado_conta_como_vazio` (9 casos) e `test_p3_..._a_regra_e_uma_so`: falharam antes, passam; `test_m4_o_que_tem_resposta_continua_preenchido`: passa nos dois |
+| **M5** | a entrega liberava a pasta inteira das ordens | `conferir_entrega`: só o Dentro libera | `test_m5_mexer_na_ordem_de_outro_ou_no_onde_parei_de_outro_passo_e_recusado`: falhou antes, passa |
+| **M6** | o `update` (gravação de um pedaço) era tratado como a aba inteira | `GRAVACOES_PARCIAIS` (`update`, `str_replace`): barra só se mexe no `resumo` | `test_m6_update_so_das_perguntas_passa_e_do_resumo_barra`: falhou antes, passa |
+| **M7** | a pergunta ao Samuel era sobre um ajudante que a versão do PC não tem | a pergunta saiu e virou a ressalva pedida; a frase de recusa não afirma mais o que não foi provado | `test_m7_a_recusa_do_ajudante_nao_afirma_o_que_nao_foi_provado`: falhou antes, passa |
+| **M8** | o roteiro gravava na Central sem dizer como desfazer | passo 5 do roteiro (volta 1, Entrega, item 5): o documento `teste-da-trava-resumo-2026-12-01`, `get` antes, `delete` do mesmo id se passar | texto (sem teste) |
+| **P1** | contavam todos os textos da aba, `origem` inclusive | `textos_que_o_samuel_le`: o `resumo` e as `explicacao` de perguntas, quadros e pergunta | `test_p1_nomes_so_na_origem_nao_contam`: falhou antes, passa |
+| **P2** | a entrega não olhava o que não foi guardado | `conferir_entrega` lê `git.mudancas_sem_commit` da cópia: "guarde tudo antes de entregar" | `test_p2_arquivo_mudado_e_nao_guardado_e_recusado`: falhou antes, passa |
+| **P4** | — | só anotado (a página no git é de 22/10) | — |
+
+Também: o modelo em arquivo (`docs/plano/modelo-da-ordem.md`, gerado de `ordem.py`) diz a linha "Fechada", o "Não se
+aplica: <motivo>" e o caminho da ordem no Livro (`test_o_modelo_diz_a_linha_fechada_e_o_nao_se_aplica`).
+
+**Testes antigos deste passo:** nenhum `assert` mudou. Mudaram, com o "pode" da gerente: o ajudante `Prova` de
+`tests/test_ordem.py` (anota o caminho da ordem no Livro de prova; fecha as ordens do ramo juntado) e as ordens de prova
+para o formato "Não se aplica: <motivo>" (`ordem-certa.md`, as 5 `historicas/`, com a nota no topo, e uma linha de
+`erradas.py`). A frase de recusa do "sim" continua com "não fala desta ordem", que o teste antigo cobra.
+
+### 3. Testes no PC (um arquivo por vez, 01/12)
+
+`tests/test_ordem.py` **106 passaram**; `tests/test_ordem_resumo.py` **18**; `tests/test_ordem_volta2.py` **37**;
+`tests/test_conferencias_formulario.py` **42**; `tests/test_conferencias_pacote.py` **26**. Os `tests/test_decisoes*.py` são
+do programa do Kaique, que não foi tocado: rodam no GitHub.
+
+**O "vazio" antes e depois, nas entregas que existem** (a regra nova num programinha à parte, só leitura): 114 arquivos e
+1.213 seções da pasta principal, e 186 arquivos e 1.856 seções guardados em todos os ramos locais: **nenhuma seção
+muda**. Os 4 disfarces da conferência não aparecem em nenhuma entrega de hoje.
+
+### 4. A rodada do GitHub
+
+RODADA_VOLTA2
+
+### 5. Para a gerente juntar: as ordens antigas que recebem a linha "Fechada"
+
+Sem a linha, pela regra nova, elas contam como abertas (e as da junção têm o Dentro que a trava não lê: barrariam toda
+ordem). Conferi cada uma com a regra nova no repositório de verdade, só lendo: **sem a linha, aberta; com a linha e este
+commit, fechada.**
+
+| ordem (pasta principal) | ramo dela | linha a escrever |
+|---|---|---|
+| `relatorios/construcao-2026-12-01/ORDEM-quadro-central.md` | `quadro-central-2026-12-01` | `**Fechada:** 01/12/2026 — commit 9084756f` (a junção do quadro) |
+| `relatorios/construcao-2026-12-01/ORDEM-conferencia-quadro.md` | `quadro-central-2026-12-01` | `**Fechada:** 01/12/2026 — commit 9084756f` |
+| `relatorios/juncao-dos-ramos-2026-11-30/ORDEM-juncao.md` | `juncao-2026-11-30` | `**Fechada:** 30/11/2026 — commit 8c28187e` (a ponta do ramo da junção, que entrou sem commit de junção) |
+| `relatorios/juncao-dos-ramos-2026-11-30/ORDEM-conferencia-juncao.md` | `juncao-2026-11-30` | `**Fechada:** 30/11/2026 — commit 8c28187e` |
+| `relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md` | `obra-2026-10-26` | `**Fechada:** 30/11/2026 — commit 0610b857` (o inventário) |
+| `relatorios/juncao-dos-ramos-2026-11-30/ORDEM-conferencia.md` | `obra-2026-10-26` | `**Fechada:** 30/11/2026 — commit ba4a03f8` (a conferência do inventário) |
+| `relatorios/juncao-dos-ramos-2026-11-30/ORDEM-conferencia-checkpoint.md` | `obra-2026-10-26` | `**Fechada:** 30/11/2026 — commit 271768dc` (a conferência do checkpoint) |
+
+A sétima não estava na minha conta da parada (a busca por "**Ramo:**" não a achava; a trava acha). Cada linha em linha
+própria, com o rótulo em negrito. Ao juntar esta volta, e a cada junção daqui em diante, a gerente escreve a linha na ordem
+juntada (e nas conferências dela) com o commit da junção. **E, para a trava valer na pasta principal, as ordens novas
+precisam do formato novo** (um caminho por item no Dentro; as cinco linhas do Cabeçalho; "Crítica do plano"; "Não se
+aplica: <motivo>"; a linha do "pode" no Livro com o caminho da ordem).
+
+### 6. Prova de leitura e "Como cumpri cada uma"
+
+Prova de leitura: no começo da seção "Volta 2".
+- **D-918** (o resumo cita todas as seções): continua; P1 e M6 mudaram só o que conta como texto lido e as gravações de
+  um pedaço (as 18 provas de `tests/test_ordem_resumo.py` passam sem mudança).
+- **D-917** (esforço): esta volta com esforço alto, como a regra dele manda depois da primeira tentativa.
+- **D-842** (nenhum achado aberto): os 14 achados têm conserto e prova (o P4 é só anotação, como a ordem pede); o furo
+  novo também.
+- **D-815:** escritor novo; quem confere será outro, novo.
+- **D-605:** nada do ramo único mudou de comportamento: o formulário mudou só na lista de enchimento, e a medida mostra
+  que nenhuma entrega de hoje muda; `tests/test_conferencias_formulario.py` (42) e `test_conferencias_pacote.py` (26)
+  passam sem mudança.
+- **D-819:** a opção mais simples veio primeiro em cada achado (seção "Achado por achado"); no G1 a mais simples (só git)
+  erra, e a gerente escolheu a outra.
+- **CLAUDE.md §11.12:** cada regra num lugar só (seção "Caminhos que chegam em cada regra"); nada dá como fechado o que o
+  git não confirmou; nenhum desvio para um caso, a não ser o que digo abaixo.
+- **D-899, D-891, D-907, D-890:** continuam; as provas antigas passam.
+
+### 7. O que não deu, ressalvas, ideias e bugs
+
+**O que eu decidi sem estar na resposta (para a gerente e o verificador olharem):**
+- **G1, ordem no próprio ramo único:** a resposta P-B pede "a ponta do ramo da ordem está no commit"; numa ordem cujo
+  ramo é o ramo único, a ponta anda sempre, e a linha nunca fecharia (as 3 ordens da junção de 30/11 ficariam abertas
+  para sempre). Ali a trava confere só que o commit está no ramo único. É um caso dito na docstring de `fechamento` e com
+  prova (`test_g1_ordem_feita_no_proprio_ramo_unico`); se a gerente preferir outra regra, é uma linha.
+- **G1, ramo que não existe:** como antes, ordem cujo ramo não existe (ainda não criado, ou apagado) não conta como
+  aberta: nenhum agente trabalha nela. Assim, duas ordens escritas antes de abrir agente não se barram uma à outra.
+- **M2, a ordem não é fonte:** é uma regra a mais em `_palavras_na_fonte`, nascida da resposta P-A.
+
+**Ressalvas:**
+- O "sim" e a linha "Fechada" vêm de quem escreve o Livro e a ordem (a gerente); a trava confere que batem com o git e
+  com o Livro, não que são verdade (E14, como na volta 1).
+- O `update` que troca a explicação de uma pergunta pode tirar a única citação de uma seção sem a trava ver (ela não tem
+  a aba antiga).
+- Citação num pedaço sem número do Livro não é conferida (como antes nos itens).
+- Duas ordens de conferência ajustadas tiveram o número da decisão tirado (D-918 e D-919 são de depois do Livro desta
+  cópia; está na nota do topo de cada uma).
+- A trava usa duas funções internas da `conversa_com_o_git.py` (`_rodar`, `_lista_z`): pendência para depois da junção
+  do passo 1, como na volta 1.
+- **Quando o Claude Code for atualizado, conferir se o ajudante de ler página é barrado pela trava** (M7).
+
+**Ideia para a Lista de espera:** "Não se aplica. motivo" (com ponto), como as ordens de conferência de hoje escrevem,
+continua vazio (o formulário nunca aceitou ponto, e a gerente mandou não mexer).
+
+**Bugs para a Lista de bugs:** nenhum novo além do da `ORDEM.md` da junção, resolvido pelo G1 (linha "Fechada").
 
 # Volta 1
 
