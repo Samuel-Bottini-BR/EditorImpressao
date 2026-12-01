@@ -286,7 +286,7 @@ def texto_da_proposta(dados: dict) -> str:
         "**Do que se trata.** Esta é a lista dos erros que os agentes já cometeram. Ela vem da revisão de 27/11 e "
         "de dois erros anotados em 30/11.",
         "",
-        "- **De onde veio:** o plano da construção que você aprovou em 30/11 pede que cada erro diga onde costuma "
+        "- **De onde veio:** o plano da construção, de 30/11, pede que cada erro diga onde costuma "
         "acontecer, e que você confirme essas marcas de uma vez.",
         "- **Para que serve:** antes de cada serviço, um programa vai separar só os erros que podem acontecer naquele "
         "tipo de serviço. Um erro só é cobrado do agente quando o serviço é de um tipo marcado na linha dele.",
