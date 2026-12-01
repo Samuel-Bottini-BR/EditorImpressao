@@ -145,3 +145,12 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   tests regras_dos_agentes ganchos '*.py'` sem relatórios, histórico, docs e memória: vazio). A junção não mexeu no
   programa (conferência da junção, prova c).
 - Pergunta ao Samuel no chat: aceitar como prova do item 5, ou outra coisa. Sem resposta ainda.
+
+### 30/11/2026 — item 5: a rodada aceita como prova ("1")
+- O Samuel perguntou por que falhou ("porque falhou, dá para saber?") e se seria consertado na raiz ("Essas coisas não
+  vão ser consertadas depois? na raiz?"); respondido (passo 7). Escolha dele: **"1"** — a rodada 46535351439 vale como
+  prova do item 5 (código do programa idêntico ao da rodada verde de 26/11), e as duas falhas entram na Lista de bugs
+  como candidatas do passo 7. Feito: duas linhas de 30/11 na Lista de bugs do `PLANO-DEFINITIVO.md` deste ramo.
+- **Não feito:** a cópia do plano do Samuel (`plano-24-09-2026`, CLAUDE.md §10.4) não foi atualizada com essas duas
+  linhas nem com o plano juntado; a regra das duas cópias depois da junção ainda não foi decidida.
+- Falta do item 5: o programa abrindo. Pergunta ao Samuel no chat (como fazer a prova).
