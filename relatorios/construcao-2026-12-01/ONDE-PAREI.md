@@ -82,3 +82,10 @@ Um serviço só, com ordem própria, depois que os passos 2 e 3 estiverem no ram
    Achado 3 da conferência da volta 4 do passo 3 (`eaa44a41`).
 
 ## 01/12/2026 — passo 3 conferido "PRONTO PARA CONFERIR" (volta 4, `eaa44a41`); espera o "junto?" do Samuel.
+7. Em `tests/test_porteiro_liga.py`, a explicação de `test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava`
+   diz "Fica por último neste arquivo", e já não fica (achado D da conferência da volta 3 do passo 1, `4d3ebbda`); e a
+   frase da peça ausente ganha o "se nunca existiu neste ramo..." da frase da trava (observação da mesma conferência).
+
+## 01/12/2026 — passo 1 conferido "PRONTO PARA CONFERIR" (volta 3, `4d3ebbda`). Ligar o porteiro na pasta principal só
+depois que o passo 2 terminar: com ele ligado, os commits do agente do passo 2 (ramo com o gancho antigo) passam a ser
+conferidos pelo porteiro no meio do trabalho.
