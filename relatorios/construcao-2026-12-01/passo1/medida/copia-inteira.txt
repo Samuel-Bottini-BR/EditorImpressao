@@ -1,0 +1,1 @@
+Cópia descartável INTEIRA (todos os arquivos do git), 01/12/2026 11:03-11:12, SAMUEL-PC, sem outro teste pesado: 7186 arquivos, 1337 MB, copiados em 391.8 s, commit de partida em 136.1 s, total 527.9 s. A cópia de só código (a que os testes usam): 1003 arquivos em 0.7 s, pronta em 2.7 s.

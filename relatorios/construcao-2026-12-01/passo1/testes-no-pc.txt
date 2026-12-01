@@ -1,0 +1,28 @@
+== tests/test_trava_windows.py
+.sss.........................................                            [100%]
+42 passed, 3 skipped in 5.80s
+== tests/test_conferencias_codigo.py
+........................................................................ [ 59%]
+..................................................                       [100%]
+122 passed in 4.30s
+== tests/test_conferencias_copia_inteira.py
+..                                                                       [100%]
+2 passed in 9.87s
+== tests/test_conferencias_excecoes.py
+..............                                                           [100%]
+14 passed in 47.19s
+== tests/test_conferencias_formulario.py
+..........................................                               [100%]
+42 passed in 82.48s (0:01:22)
+== tests/test_conferencias_juiz.py
+.........                                                                [100%]
+9 passed in 8.51s
+== tests/test_conferencias_mudancas.py
+.....................                                                    [100%]
+21 passed in 14.81s
+== tests/test_conferencias_pacote.py
+..........................                                               [100%]
+26 passed in 4.88s
+== tests/test_conferencias_protecao.py
+...................                                                      [100%]
+19 passed in 22.16s

@@ -1,0 +1,24 @@
+== tests/test_porteiro_liga.py (01/12/2026 15:32)
+                                    "'ganchos'; quem liga é a gerente, na pasta principal)")
+E       AssertionError: o porteiro não está ligado neste repositório: core.hooksPath = None (devia ser 'ganchos'; quem liga é a gerente, na pasta principal)
+E       assert None == 'ganchos'
+
+tests\test_porteiro_liga.py:183: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_porteiro_liga.py::test_a_pasta_principal_tem_o_porteiro_ligado
+1 failed, 13 passed in 74.90s (0:01:14)
+== tests/test_conferencias_antes_do_commit.py
+............                                                             [100%]
+12 passed in 27.18s
+== tests/test_trava_windows.py
+.sss.........................................                            [100%]
+42 passed, 3 skipped in 5.86s
+
+---- depois do conserto da frase da peÃ§a ausente (01/12/2026 16:03)
+== tests/test_porteiro_liga.py
+FAILED tests/test_porteiro_liga.py::test_a_pasta_principal_tem_o_porteiro_ligado
+1 failed, 14 passed in 87.13s (0:01:27)
+== tests/test_conferencias_antes_do_commit.py
+12 passed in 26.62s
+== tests/test_trava_windows.py
+42 passed, 3 skipped in 5.50s

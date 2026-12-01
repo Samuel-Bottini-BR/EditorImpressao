@@ -14,7 +14,12 @@
 # O que pode falhar e o que acontece (nunca passa sem conferir):
 #   - sem o Python do projeto: o commit é barrado e a mensagem diz onde o Python foi procurado;
 #   - o git não responde, ou a lista de exceções está fora do formato: barrado, com o motivo (código 3);
-#   - um erro novo no que vai no commit: barrado, com o arquivo, a linha e o que está errado (código 1).
+#   - um erro novo no que vai no commit: barrado, com o arquivo, a linha e o que está errado (código 1);
+#   - depois do porteiro, a trava dos donos (regras_dos_agentes/trava_no_commit.py), só quando o commit mexe em
+#     código Python:
+#     ela confere o que vai no commit (uma cópia do índice), não a pasta; capacidade fora do dono barra (código 1);
+#     trava ausente, peça da trava ausente, pytest ausente ou interrompido barram com código 3 ("não deu para
+#     conferir"). Provas em tests/test_porteiro_liga.py.
 #
 # Seguro mexer: as mensagens. Arriscado: o jeito de achar o Python (a cópia não tem .venv própria; ela fica no
 # repositório principal) e o código de saída (diferente de 0 barra o commit: githooks, pre-commit).
@@ -43,5 +48,31 @@ PYTHONUTF8=1 "$python" -m regras_dos_agentes antes-do-commit
 codigo=$?
 if [ "$codigo" -ne 0 ]; then
     echo "Conferência antes do commit (porteiro): commit barrado (código $codigo). Conserte e faça o commit de novo." >&2
+    exit "$codigo"
+fi
+
+# A trava dos donos (passo 1 da construção, 01/12/2026; D-830): a mesma do GitHub (tests/test_trava_windows.py), só
+# quando o commit mexe em código Python. Quem decide quando roda e como é a peça do pacote das conferências,
+# regras_dos_agentes/trava_no_commit.py (lugar único); este gancho só chama, como faz com o porteiro.
+# O nome do arquivo da trava mora só aqui e vai para o Python como argumento. A trava roda sobre o que vai no commit
+# (uma cópia do índice), e trava ausente num commit de código barra ("não deu para conferir"): ver o Python.
+# Sem a peça (regras_dos_agentes/trava_no_commit.py), não dá nem para saber se o commit mexe em código: barra tudo,
+# com o que fazer (volta 2, achado 3; antes, saía o "No module named" do Python com o código 1, o mesmo de "barrou").
+# O comando de recuperar (volta 3): o mesmo de COMANDO_PARA_RECUPERAR em regras_dos_agentes/trava_no_commit.py, para
+# outro arquivo. Recupera do último commit que ainda tem a peça (o --diff-filter=d tira o commit que a apagou), e não
+# do HEAD: apagada no último commit com --no-verify, o HEAD já não a tem e "git checkout HEAD -- ..." falha. Não dá
+# para ser um lugar só: aqui a peça Python está ausente, então o gancho não tem de onde ler a constante dela. Mudou
+# um, mude o outro. Prova: test_a_frase_da_peca_ausente_manda_um_comando_que_recupera_a_peca (tests/test_porteiro_liga.py).
+# Entre aspas simples, para o "$(...)" sair escrito na frase e não rodar aqui.
+trava="tests/test_trava_windows.py"
+recuperar_a_peca='git checkout "$(git log -n 1 --format=%H --diff-filter=d -- regras_dos_agentes/trava_no_commit.py)" -- regras_dos_agentes/trava_no_commit.py'
+if [ ! -f "regras_dos_agentes/trava_no_commit.py" ]; then
+    echo "Trava dos donos: não deu para conferir: a peça da trava sumiu (regras_dos_agentes/trava_no_commit.py). Recupere-a do último commit que a tem e faça o commit de novo: $recuperar_a_peca" >&2
+    exit 3
+fi
+PYTHONUTF8=1 "$python" -m regras_dos_agentes.trava_no_commit "$trava"
+codigo=$?
+if [ "$codigo" -ne 0 ]; then
+    echo "Conferência antes do commit (trava dos donos): commit barrado (código $codigo). Conserte e faça o commit de novo." >&2
 fi
 exit "$codigo"

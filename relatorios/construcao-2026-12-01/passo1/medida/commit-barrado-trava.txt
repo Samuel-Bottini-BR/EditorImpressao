@@ -1,0 +1,18 @@
+$ git commit -m "ctypes em core/aquecimento.py, de propósito"
+Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).
+Fsss.........................................                            [100%]
+================================== FAILURES ===================================
+_____________________ test_cada_capacidade_so_no_seu_dono _____________________
+tests\test_trava_windows.py:594: in test_cada_capacidade_so_no_seu_dono
+    assert not queixas, f"{len(queixas)} queixas da catraca:\n" + "\n".join(queixas)
+E   AssertionError: 1 queixas da catraca:
+E     LUGAR NOVO (a capacidade vai para o dono, nunca para a lista): core/aquecimento.py | (fora de função) | ctypes | import ctypes  [core/aquecimento.py:74: ctypes (import ctypes)]
+E   assert not ['LUGAR NOVO (a capacidade vai para o dono, nunca para a lista): core/aquecimento.py | (fora de função) | ctypes | import ctypes  [core/aquecimento.py:74: ctypes (import ctypes)]']
+=========================== short test summary info ===========================
+FAILED tests/test_trava_windows.py::test_cada_capacidade_so_no_seu_dono - Ass...
+1 failed, 41 passed, 3 skipped in 6.16s
+Trava dos donos: o commit foi barrado (uma capacidade fora do dono, ou a catraca acusou).
+Conferência antes do commit (trava dos donos): commit barrado (código 1). Conserte e faça o commit de novo.
+$ echo $?
+1
+(o último commit continua o mesmo: sim)

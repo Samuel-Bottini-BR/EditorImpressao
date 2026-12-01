@@ -95,22 +95,31 @@ def test_o_gancho_barra_o_mesmo_erro_uma_vez_a_mais_no_arquivo_que_tem_excecao(r
     assert feito.returncode != 0 and "K02" in feito.stdout + feito.stderr
 
 
-def test_o_gancho_deixa_passar_o_commit_certo(repo):
-    """Arquivo certo: o commit acontece."""
+def test_o_porteiro_deixa_passar_o_certo_e_sem_a_trava_o_gancho_barra(repo):
+    """Arquivo certo: o porteiro deixa passar ("Porteiro: nada novo"). Passo 1 da construção, volta 2 (01/12/2026,
+    D-919, "pode" do Samuel): esta cópia de prova não tem a trava dos donos (`tests/test_trava_windows.py`), e
+    commit de código sem a trava não é conferido; o gancho barra com "não deu para conferir" (antes, a trava ausente
+    deixava passar)."""
     repo.escrever("core/certo.py", CERTO)
     feito = repo.tentar_commit("certo")
-    assert feito.returncode == 0, feito.stdout + feito.stderr
+    saida = feito.stdout + feito.stderr
+    assert "Porteiro: nada novo" in saida, saida
+    assert feito.returncode != 0 and "não está no que vai no commit" in saida, saida
 
 
-def test_o_gancho_le_o_que_vai_no_commit_e_nao_a_pasta(repo):
-    """O que conta é o índice: o erro só na pasta (fora do commit) não barra; o erro no commit barra."""
+def test_o_porteiro_le_o_indice_e_sem_a_trava_o_gancho_barra(repo):
+    """O que conta é o índice: o erro só na pasta (fora do commit) não é acusado pelo porteiro; o erro no commit é.
+    Passo 1 da construção, volta 2 (01/12/2026, D-919, "pode" do Samuel): sem a trava dos donos nesta cópia de prova, o
+    commit de código é barrado depois do porteiro ("não deu para conferir"); o porteiro continua lendo o índice."""
     repo.escrever("core/a.py", CERTO)
     repo.adicionar("core/a.py")
     repo.escrever("core/a.py", DEFEITO_1)              # mudou a pasta depois do add: não vai no commit
     feito = repo.commit_do_indice("só o certo")
-    assert feito.returncode == 0, feito.stdout + feito.stderr
+    saida = feito.stdout + feito.stderr
+    assert "Porteiro: nada novo" in saida and "K02" not in saida, saida
+    assert feito.returncode != 0 and "não está no que vai no commit" in saida, saida
     feito = repo.tentar_commit("agora o erro vai junto")
-    assert feito.returncode != 0
+    assert feito.returncode != 0 and "K02" in feito.stdout + feito.stderr
 
 
 def test_sem_o_python_o_gancho_barra_em_vez_de_passar_calado(repo):
@@ -129,13 +138,16 @@ def test_sem_o_gancho_ligado_o_git_nao_avisa_nada(repo):
     assert feito.returncode == 0 and "K02" not in feito.stdout + feito.stderr
 
 
-def test_com_a_lista_ainda_proposta_o_gancho_nao_barra_e_diz_isso(tmp_path):
-    """Enquanto o Samuel não disser "sim", a lista não vale: o gancho avisa o que barraria e deixa passar."""
+def test_com_a_lista_proposta_o_porteiro_so_avisa_e_sem_a_trava_o_gancho_barra(tmp_path):
+    """Enquanto o Samuel não disser "sim", a lista não vale: o porteiro avisa o que barraria e deixa passar.
+    Passo 1 da construção, volta 2 (01/12/2026, D-919, "pode" do Samuel): sem a trava dos donos nesta cópia de prova, o
+    commit de código é barrado depois do porteiro ("não deu para conferir")."""
     repo = fazer_repo(tmp_path, "proposta")
     repo.escrever("core/novo.py", DEFEITO_1)
     feito = repo.tentar_commit("erro com a lista proposta")
-    assert feito.returncode == 0
-    assert "proposta" in feito.stdout + feito.stderr and "K02" in feito.stdout + feito.stderr
+    saida = feito.stdout + feito.stderr
+    assert "proposta" in saida and "K02" in saida
+    assert feito.returncode != 0 and "não está no que vai no commit" in saida, saida
 
 
 def test_o_gancho_e_o_github_acham_o_mesmo_no_mesmo_arquivo(repo):

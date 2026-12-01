@@ -63,6 +63,14 @@ class RepositorioDeProva:
         """Tenta o commit só do que está no índice e devolve o resultado (o gancho pode barrar)."""
         return git.commit_do_indice(self.raiz, mensagem)
 
+    def commit_com_opcoes(self, mensagem: str, *opcoes: str):
+        """Tenta `git commit -m <mensagem> <opcoes>` e devolve o resultado (o gancho pode barrar), sem `add` antes.
+
+        Para os dois jeitos de gravar em que o git monta um índice só para o commit: `"-a"` (tudo o que o git já
+        conhece, como está na pasta) e `"--", <arquivo>` (só aquele arquivo). Passo 1 da construção, volta 2
+        (01/12/2026): as provas de que o gancho confere o que vai no commit nesses dois casos."""
+        return git._rodar_para_escrever(self.raiz, "commit", "-q", "-m", mensagem, *opcoes, aceitar=tuple(range(256)))
+
     def tentar_commit(self, mensagem: str):
         """Tenta o commit e devolve o resultado (código, saída): o gancho pode barrar."""
         return git.commit_de_tudo(self.raiz, mensagem)
