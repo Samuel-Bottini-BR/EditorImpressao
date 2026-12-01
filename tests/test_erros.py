@@ -36,8 +36,10 @@ CATALOGO_MD = RAIZ / "memoria" / "catalogo-de-erros.md"
 
 # --- Prova 1: as três listas, escritas antes do código (ONDE-PAREI do passo 3, conferidas pela gerente em 01/12;
 #     o C0-ger-1 vale para os 8 tipos por resposta dela no mesmo dia) ---
-LISTA_A = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E09", "E12", "E17", "E18", "E19", "E20", "E21", "E22",
-           "E23", "E26", "E28", "E29", "E30", "C0-ag-1", "C0-ger-1"]
+# Volta 2 (01/12, achado 4 da conferência): o E10 e o E25 passaram a valer também para conserto de ferramenta; a (a)
+# ganhou os dois (antes 22, agora 24). A (b) e a (c) não mudaram.
+LISTA_A = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E09", "E10", "E12", "E17", "E18", "E19", "E20", "E21",
+           "E22", "E23", "E25", "E26", "E28", "E29", "E30", "C0-ag-1", "C0-ger-1"]
 LISTA_B = ["E01", "E02", "E05", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E20", "E21", "E22", "E23",
            "E29", "E30", "C0-ag-1", "C0-ger-1"]
 LISTA_C = ["E20", "E21", "E22", "E23", "E24", "E27", "E28", "E29", "E30", "E31", "C0-ag-1", "C0-ger-1"]
@@ -291,3 +293,70 @@ def test_proposta_conta_pelo_programa():
     texto = erros.texto_da_proposta(erros.carregar())
     n = len(erros.carregar()["erros"])
     assert f"{n} " in texto and texto.count("\n| ") >= n
+
+
+# --- Volta 2: os achados da conferência de 01/12 (relatorios/construcao-2026-12-01/passo3/conferencia.md) ---
+
+ERROS_DE_PERGUNTA = {"E24", "E25", "E26", "E27", "E28"}
+
+
+@pytest.mark.parametrize("tipo, pasta", [
+    ("pergunta ao samuel", "relatorios/construcao-2026-12-01/passo3/"),
+    ("investigacao", "relatorios/investiga-x/"),
+])
+def test_achado1_so_a_pasta_do_relatorio_no_dentro_recebe_os_erros_de_pergunta(tipo, pasta):
+    """Bug de 01/12/2026 (conferência do passo 3, prova 6): com o "Dentro" = só a pasta do relatório, os erros de
+    pergunta e de relatório (E24 a E28) sumiam, porque a tabela dos arquivos pula essa pasta (certo para o pacote).
+    No código da volta 1 este teste falha (8 e 9 erros, sem eles)."""
+    assert ERROS_DE_PERGUNTA <= set(_codigos([pasta], tipo))
+
+
+def test_achado1_o_pacote_de_regras_continua_pulando_a_pasta_do_relatorio():
+    """O conserto não muda o pacote: por padrão a tabela dos arquivos continua pulando a pasta do relatório."""
+    from regras_dos_agentes import tabela_arquivos
+    so_pasta, _ = tabela_arquivos.etiquetas_do_trabalho(["relatorios/construcao-2026-12-01/passo3/"], RAIZ)
+    assert so_pasta == {"GIT"}
+    com_pasta, _ = tabela_arquivos.etiquetas_do_trabalho(["relatorios/construcao-2026-12-01/passo3/"], RAIZ,
+                                                        pular_pasta_do_relatorio=False)
+    assert "PERG" in com_pasta
+
+
+def test_achado2_o_texto_das_etiquetas_tem_as_mesmas_chaves_do_vocabulario():
+    assert set(erros.ONDE_EM_PALAVRAS) == set(erros.VOCABULARIO)
+
+
+def test_achado2_etiqueta_nova_sem_texto_e_recusada_e_nao_vira_keyerror(monkeypatch):
+    """Bug de 01/12/2026 (conferência do passo 3, bug 2): uma etiqueta nova no vocabulário, usada num erro, passava na
+    conferência e a proposta quebrava com KeyError. Agora a conferência recusa, com o motivo."""
+    vocabulario = dict(erros.VOCABULARIO, NOVA="etiqueta nova")
+    monkeypatch.setattr(erros, "VOCABULARIO", vocabulario)
+    dados = _dados_com(_erro_bom(arquivos=["NOVA"]))
+    assert any("NOVA" in m for m in erros.conferir(dados))
+    with pytest.raises(erros.DadosInvalidos):
+        erros.texto_da_proposta(dados)
+
+
+@pytest.mark.parametrize("prefixo", ["NOVO:", "Novo:", " novo:"])
+def test_achado3_novo_em_maiuscula_vale_como_novo(prefixo):
+    """Observação de 01/12/2026 (conferência do passo 3): "NOVO:" não era lido como arquivo novo."""
+    certo = erros.erros_possiveis(["novo:core/x_novo.py"], "funcao nova", RAIZ)
+    outro = erros.erros_possiveis([prefixo + "core/x_novo.py"], "funcao nova", RAIZ)
+    assert [e["codigo"] for e in outro[0]] == [e["codigo"] for e in certo[0]]
+    assert outro[1] == certo[1]            # os mesmos avisos: nenhum com o prefixo na frente do caminho
+
+
+def test_achado4_e10_e24_e25_valem_em_conserto_de_ferramenta():
+    """Conferência de 01/12 (prova 5): os exemplos da triagem mostram o E10 e o E24 também em consertos."""
+    dados = {e["codigo"]: e for e in erros.carregar()["erros"]}
+    for codigo in ("E10", "E24", "E25"):
+        assert {"conserto de ferramenta", "funcao nova"} <= set(dados[codigo]["servicos"]), codigo
+    assert "regras dos agentes" in dados["E27"]["servicos"] and "regras dos agentes" in dados["E25"]["servicos"]
+    com_relatorio = _codigos(["core/filtros.py", "relatorios/conserto-x/"], "conserto de ferramenta")
+    assert {"E10", "E24", "E25"} <= set(com_relatorio)
+
+
+def test_achado5_a_proposta_diz_de_onde_veio_que_pode_mudar_e_que_vale_so_no_tipo():
+    texto = erros.texto_da_proposta(erros.carregar())
+    inicio = texto.split("| nº |")[0]
+    assert "30/11" in inicio and "mudar" in inicio and "só" in inicio
+    assert "olha só esses" not in texto      # o que só vale depois da trava não vai no presente
