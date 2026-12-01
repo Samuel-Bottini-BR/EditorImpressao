@@ -3,6 +3,311 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
+# Volta 2 (escritor novo: implementador, Opus 5.5, esforço alto pela D-917; 01/12/2026)
+
+Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md` (pasta principal). Partida `5a4dca80` (conferido: a
+ponta local é igual à do GitHub, `git fetch`). Eu não fiz a volta 1.
+
+## Situação agora (01/12, ~16:10): PARADA antes do código, como a ordem manda
+
+**Parei depois das causas e escolhas**, porque três consertos pedem o que a ordem manda perguntar antes ("Pare depois
+disso só se algum conserto pedir arquivo fora do 'Dentro' ou mudar teste antigo"):
+1. **M3 muda teste antigo** (certeza): as duas ordens certas de prova e as cinco cópias ajustadas tiram o "sim" da D-917,
+   cuja linha no Livro cita só a pasta. Com o M3, nenhuma delas passa sem que a cópia de prova do Livro cite o arquivo de
+   cada ordem: muda o `Prova` de `tests/test_ordem.py` (ou os dados de prova). Ver pergunta P-A.
+2. **G1 não tem regra certa só com o git** (achado novo, com prova no repositório de verdade): o git não distingue "ramo
+   que ainda não começou" de "ramo juntado sem commit de junção" (a junção de 30/11 foi assim). A regra certa precisa de
+   uma escolha da gerente. Ver pergunta P-B.
+3. **M4/P3 e G2 têm uma leitura da ordem que eu não posso escolher sozinho** (P-C, P-D).
+
+**Nada de código mudou nesta volta.** Só este arquivo: a análise abaixo e os dois consertos que são só texto, já feitos
+(M7: a pergunta ao Samuel saiu e virou ressalva, seção "Perguntas para o Samuel" da volta 1; M8: o passo 5 do roteiro,
+seção "Entrega" da volta 1, item 5). As medidas que fiz foram com programinhas de leitura na pasta de
+rascunho da sessão (`...\scratchpad\impl-p2v2\`), fora do repositório.
+
+## Prova de leitura (volta 2)
+
+1. `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md` (pasta principal) — li inteira.
+2. `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md` (a ordem-mãe, pasta principal) — li inteira.
+3. `.claude/agents/implementador.md` (o desta cópia) — li inteiro.
+4. `CLAUDE.md` — li inteiro (o da pasta principal, que veio no começo da conversa).
+5. `memoria/INDICE.md` — li inteiro. Fichas: não há ficha da trava; não abri outras (ressalva).
+6. `passo2/conferencia.md` — li inteiro (188 linhas).
+7. `passo2/ONDE-PAREI.md` da volta 1 — li inteiro (510 linhas).
+8. `regras_dos_agentes/ordem.py` — li inteiro (1.028 linhas). `tests/test_ordem.py` — li inteiro (448).
+   `tests/test_ordem_resumo.py` — li inteiro (170). `tests/ordens_de_prova/ordem-certa.md` e `erradas.py` — li inteiros.
+   `regras_dos_agentes/formulario.py`: `ENCHIMENTO`, `NAO_SE_APLICA`, `vazio`, `nao_se_aplica`, `_conferir_campos`,
+   `conferir_relatorio_de_quem_quebra`, `_conferir_f20`, `_conferir_procuradas` e o começo de `conferir` (linhas 100–200,
+   270–300, 500–660) e, por busca, todas as linhas que chamam `vazio` e `nao_se_aplica` (165, 284, 352, 373, 388, 396,
+   512, 573, 591). `pedido.py`: `lista_de_arquivos`, `ler`, `coberto`. `conversa_com_o_git.py`: as funções que a trava
+   usa. `repositorio_de_prova.py` — li inteiro. `.claude/settings.json` da cópia — li inteiro.
+9. Peça de fora (git): `https://git-scm.com/docs/git-rev-list` (`--first-parent`, `--ancestry-path`) e
+   `https://git-scm.com/docs/git-merge` (`--ff`, `--no-ff`, `--ff-only`, `merge.ff`), lidos em 01/12. Não li o resto.
+
+## Decisões que esta tarefa precisa cumprir
+
+- **D-918:** "Escolho mudar a lista: fica só o programa (sem IA por enquanto), com um acréscimo. Acréscimo: o resumo que
+  vem para mim na Central tem que citar todas as seções e tabelas do relatório que ele resume. Se o relatório tem cinco
+  tabelas e o resumo fala de quatro, a trava recusa e mostra qual ficou de fora."
+- **D-917:** "Posso abrir os quatro? No passo 2, uso o esforço médio, subindo para alto se a primeira tentativa errar,
+  que é a minha sugestão." → "ok" (esta volta: esforço alto).
+- **D-842:** "'só coisa pequena' não é critério. [...] Zero itens abertos antes da prova."
+- **D-815:** quem confere é sempre um agente novo; quem escreve pode ser o mesmo por até duas voltas (aqui é um novo).
+- **D-605:** "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está
+  escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam
+  ler".
+- **D-819:** "nova regra, sempre se deve se ver se é a coisa mais simples, ou melhor de se fazer, tem vezes que o mais
+  simples é melhor e tem vezes que o mais complicado é melhor".
+- **CLAUDE.md §11.12** (sem gambiarra, em tudo): a regra num lugar só; nada dá como feito o que não conferiu.
+- As da ordem-mãe: **D-899** ("as duas com uma peça só"), **D-898**, **D-891** ("Só se as listas 'Dentro' não tiverem
+  arquivo em comum; a trava recusa o segundo."), **D-890**, **D-907** ("Agente sem papel não é aberto."), plano seção 3.
+
+## O que já está escolhido e testado aqui
+
+- `tests/test_ordem.py` (106 casos) e `tests/test_ordem_resumo.py` (18): passam em `5a4dca80`. **Não mudam** (D-605);
+  o M3 pede mudar o ajudante `Prova` deles — pergunta P-A.
+- `tests/test_conferencias_formulario.py` (42) e `tests/test_conferencias_pacote.py` (26): não mudam. O teste
+  `test_campo_so_com_enchimento_volta_ao_agente` cobra que "-", "ver acima", "(a preencher)", "TODO" e "Não se aplica."
+  são vazios: continuam.
+- `formulario.vazio` é usado pela entrega em 4 lugares (campos do formulário, relatório de quem quebra, F23) e
+  `formulario.nao_se_aplica` em 5 (F5, F7, F15, F20, F21).
+- D-918 (a lista só por programa), D-899, D-891, D-907: não mudam.
+
+## Como fica para quem usa e no livro
+
+- **Kaique:** nada muda. Nenhum arquivo do programa dele é tocado; o PDF que sai é o mesmo.
+- **Samuel:** nada muda hoje (a trava só existe nesta cópia). A pergunta do ajudante de ler página **sai** da lista
+  dele (M7).
+- **Gerente, depois de ligada:** menos recusas à toa (G2, M2 com as aspas lidas aos pares), mais recusas certas (G1, M1,
+  M3, M4, M5, P2). Duas coisas passam a depender dela, conforme as respostas: anotar no Livro o caminho do arquivo de
+  cada ordem na linha do "sim" (M3) e, se escolher a opção 2 do G1, uma linha "Juntada" na ordem depois de juntar.
+
+## A peça de fora: o git (o que ele faz nos casos que a trava usa; fonte)
+
+- `git rev-list --first-parent <ramo>`: "When finding commits to include, follow only the first parent commit upon
+  seeing a merge commit" (git-rev-list). Dá a linha do próprio ramo único, sem o que entrou por junção.
+- `git merge`: "`--ff` is the default"; "By default, Git does not create an extra merge commit when merging a commit
+  that is a descendant of the current commit. Instead, the tip of the current branch is fast-forwarded" (git-merge,
+  `merge.ff`). Quer dizer: **uma junção pode não deixar commit de junção**, e aí os commits do ramo passam a ser a linha
+  do próprio ramo único. A página não diz com todas as letras que o primeiro pai é o ramo em que se estava; **conferi no
+  repositório**: as 15 junções mais novas do `obra-2026-10-26` têm o ramo único como primeiro pai, e o ramo do quadro
+  (juntado em `9084756f`) não está na linha do ramo único.
+- `git merge-base --is-ancestor A B`: sai 0 se A está na história de B (já usado pela trava, `git.e_ancestral`).
+
+## O que pode falhar (nas peças novas) e o que a trava faz
+
+| caso | o que a trava faz |
+|---|---|
+| o git não responde à lista da linha do ramo único, à árvore do ramo ou ao `status` da cópia | recusa, "não deu para conferir ..." (nunca "passou") |
+| a ordem cita uma cópia de trabalho que não existe e um ramo que não existe | uma recusa só para os arquivos ("não deu para conferir os arquivos citados: a cópia e o ramo da ordem não existem"), além das do Cabeçalho |
+| a outra ordem aberta não tem ramo ou o ramo sumiu | não conta como aberta (como hoje: ordem sem ramo ainda não abriu agente) |
+| a entrega com arquivo mudado e não guardado | recusa, com o nome do arquivo (P2) |
+| uma gravação parcial da Central (`update`, `str_replace`) que mexe no `resumo` | recusa: "grave a aba inteira" (como hoje no `str_replace`) |
+
+## Achado por achado: a causa, as opções (a mais simples primeiro, D-819) e a escolha
+
+### G1 — duas ordens com o mesmo arquivo passam juntas
+
+**Causa.** `ordens_abertas` diz "fechada = o último commit do ramo já está na história do ramo único". Um ramo recém-criado
+(sem commit) aponta para um commit do próprio ramo único: pelo git, ele "já está lá". A volta 1 tratou só o caso em que
+o ramo único não andou ("mesma ponta"); quando a gerente grava qualquer coisa no ramo único, a ordem vira "fechada".
+
+**O que achei a mais (medido no repositório de verdade, só leitura):** a regra que parecia certa — "fechada = o trabalho
+do ramo entrou por um commit de junção" (opção 1 abaixo) — **também erra**, por dois casos que existem hoje:
+- o ramo `juncao-2026-11-30` entrou no ramo único **sem commit de junção** (avançou a ponta; o git chama de
+  "fast-forward"): os commits dele são a linha do próprio ramo único. Pela opção 1, as ordens da junção (`ORDEM-juncao.md`,
+  `ORDEM-conferencia-juncao.md`) contariam como **abertas para sempre** (a regra de hoje as dá como fechadas);
+- duas ordens da pasta da junção (`ORDEM.md`, `ORDEM-conferencia.md`) têm como ramo o **próprio** `obra-2026-10-26`:
+  abertas para sempre, com a regra de hoje e com a opção 1. E o Dentro de `ORDEM.md` é ilegível para a trava: **hoje, na
+  pasta principal, toda ordem já é recusada por causa dela** ("a ordem aberta relatorios/juncao-dos-ramos-2026-11-30/
+  ORDEM.md tem o Dentro num jeito que a trava não lê") — parte do G2, que a conferência não separou.
+
+O git, sozinho, não tem a informação "este ramo já começou?": um ramo que ainda não começou e um ramo juntado por
+fast-forward são iguais para ele. **Qualquer regra só com o git é palpite num dos dois lados.**
+
+**Opções:**
+1. *(mais simples, só git)* Fechada = o último commit do ramo está na história do ramo único **e não é um commit da linha
+   do próprio ramo único** (entrou por commit de junção). Sai o remendo da "mesma ponta"; o G1 é recusado. Erra para o
+   lado seguro (falso alarme) nos dois casos acima, que hoje barrariam toda ordem até a gerente apagar o ramo da junção e
+   resolver as duas ordens do `obra` (apagar ramo é apagar: pergunta ao Samuel).
+2. *(a regra certa, com uma linha nova)* **Aberta até a gerente fechar, e o fechamento é conferido pelo git:** a ordem
+   continua aberta enquanto o ramo existir e ela não tiver a linha `**Juntada:** commit \`<número>\`` (a gerente escreve
+   depois de juntar); a trava confere que esse commit está no ramo único e que o último commit do ramo está dentro dele.
+   Nada é adivinhado: vale para junção com e sem commit de junção e para ordem feita no próprio ramo único. Custo: uma
+   linha por junção (escrita por quem junta) e as seis ordens antigas de `relatorios/` que já foram juntadas recebem a
+   linha uma vez (ou saem da conta por outra escolha da gerente). Esquecer a linha = falso alarme (lado seguro), com a
+   recusa dizendo qual ordem ficou aberta e como fechá-la.
+3. *(1 + 2)* Fecha sozinha pela opção 1 e, nos outros casos, pela linha. Duas regras para a mesma coisa (§11.12): não
+   sugiro.
+
+**Escolha sugerida: opção 2.** Muda o modelo da ordem (uma linha nova, fora dos 16 campos, só depois de juntar): por
+isso pergunto (P-B). Em qualquer opção, o teste novo cobre o caso da conferência (ordem A com ramo sem commit; o ramo
+único anda um commit; ordem B com o mesmo arquivo → recusada) e o remendo da "mesma ponta" sai.
+
+### G2 — a trava procura na pasta principal arquivos que só existem no ramo
+
+**Causa.** Todas as conferências de "o arquivo existe" (`_existe`) olham só a raiz do repositório onde a ordem está
+(a pasta principal). Os arquivos de uma volta ou de uma conferência existem na cópia de trabalho e no ramo da ordem.
+
+**Opções:**
+1. *(mais simples)* Um lugar só de "existe": a cópia de trabalho do Cabeçalho, o ramo do Cabeçalho (lido do git) **e a
+   pasta principal**; vale para Dentro, Onde mora, testes citados e Guia de leitura.
+2. Só a cópia e o ramo, **sem** a pasta principal (a letra da ordem: "não na pasta principal").
+
+**O que pesa:** a ordem de conferência desta volta vai citar `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md`,
+que está na pasta principal (commit `5421701a` do ramo único) e **não** está no ramo `passo2-trava-2026-12-01` (tirado
+antes). Pela opção 2, seria recusada à toa (E16). Os arquivos de regra (Livro, tabela de erros, gabarito, papéis) continuam
+lidos da pasta principal nas duas opções: é lá que mora a autoridade.
+**Escolha sugerida: opção 1** (leio "não na pasta principal" como "não só na pasta principal"). Pergunta P-D.
+
+### M1 — pasta sem a barra final e maiúscula trocada escapam
+
+**Causa.** `em_comum` e a entrega usam `pedido.coberto`, que só trata como pasta o caminho que termina em "/" e compara
+letra por letra (no Windows, maiúscula e minúscula são o mesmo arquivo).
+**Opções:** (1) *(escolhida)* um lugar só em `ordem.py` que prepara o caminho antes de chamar o `pedido.coberto` (sem
+mudar o `pedido.py`): minúsculas, "\\" vira "/", e caminho sem "*" e sem "/" no fim vale também como pasta (`x` e `x/`);
+usado pelo "em comum" (D-891) e pela entrega (fora do Dentro). (2) Mudar o `pedido.coberto`: fora do Dentro.
+
+### M2 — palavras do Samuel só conferidas em item de lista
+
+**Causa.** `_conferir_decisoes` percorre só `_itens(corpo)`; parágrafo não entra. **Achei uma segunda causa junto:**
+`_citacoes` acha "texto entre aspas" começando em qualquer aspa, então em `"pode": os 3 testes antigos esperam
+"barrado"` ela pega `: os 3 testes antigos esperam ` (o texto **entre** duas citações) e recusa à toa (é isso que hoje
+recusa a `ORDEM-conferencia-passo1.md` da pasta principal).
+**Opções:** (1) *(escolhida)* a seção é lida em pedaços — cada item de lista e cada parágrafo — e o mesmo conferidor vale
+para os dois; as aspas lidas aos pares (abre, fecha) e só depois filtradas pelo tamanho. (2) Conferir a seção inteira
+de uma vez contra todos os números dela: mais frouxo (uma citação valeria pelo número de outra linha).
+**Medido (só leitura):** nas 7 ordens de prova (certas e históricas) nada muda. Nas da pasta principal: a
+`ORDEM-conferencia-passo1.md` deixa de ser recusada à toa; a `ORDEM-passo3-volta3.md` passa a ser recusada por um
+parágrafo que mistura D-815/D-842 com uma citação do CLAUDE.md ("Uma lista [...] é escrita uma vez e importada"), que
+não é palavra do Samuel no Livro — recusa certa pela regra; aviso a gerente para escrever essa citação numa linha sem
+número do Livro.
+**Ressalva que fica:** citação num pedaço **sem** número do Livro não é conferida (como hoje nos itens): é o caso do
+"Plano, seção 3: '...'" das ordens reais, que seria recusado à toa.
+
+### M3 — o "sim" pela pasta vale para qualquer ordem futura da pasta
+
+**Causa.** `_conferir_plano` aceita a linha do Livro que cita a pasta da ordem (`relatorios/x/`).
+**Opções:** (1) *(escolhida)* a linha do Livro tem de citar **o caminho inteiro do arquivo da ordem** (`relatorios/x/
+ORDEM-y.md`); só o nome não basta (há `ORDEM.md` em mais de uma pasta). (2) Nome ou caminho: o nome repetido em outra
+pasta valeria.
+**Consequência:** nenhuma linha do Livro de hoje cita um arquivo de ordem (procurei "ORDEM" no `DECISOES.md`). Todas as
+ordens reais e **todas as ordens de prova dos testes antigos** (as duas certas e as cinco históricas, "sim" pela D-917)
+passam a ser recusadas. Para os testes antigos voltarem a passar sem mudar nenhum `assert`, o ajudante `Prova` de
+`tests/test_ordem.py` teria de acrescentar, na **cópia de prova** do Livro, o caminho das ordens de prova na linha da
+D-917 (o que a gerente passa a fazer no Livro de verdade). É mudar teste antigo: **pergunta P-A**.
+
+### M4 / P3 — duas regras de "vazio"; vazio disfarçado passa
+
+**Causa.** `ordem._vazio` = `formulario.vazio` + "Não se aplica (motivo)". E o `ENCHIMENTO` do formulário compara a linha
+inteira: "Ver acima." (com ponto), "A fazer.", "Idem." não casam; "pendente" e "(vazio)" não estão na lista.
+**Opções:**
+1. *(mais simples)* Só o `formulario.vazio`, com a lista do enchimento aceitando parênteses em volta e pontuação no fim, e
+   com "pendente", "vazio", "a definir", "a completar", "ver abaixo", "em branco"; `ordem._vazio` sai. **Mas** as ordens
+   (de prova e reais) escrevem "Não se aplica (motivo)", que o formulário não aceita: ficariam vazias — muda teste antigo
+   (`ordem-certa.md`, as históricas) e o jeito das ordens.
+2. *(escolhida)* Como a 1, e o "não se aplica com motivo" passa a aceitar também "(" depois do "não se aplica" — na
+   constante única `NAO_SE_APLICA`, que o `vazio` usa. **Isso muda também a `formulario.nao_se_aplica`** (F5, F7, F15, F20,
+   F21): "Não se aplica (motivo)" passa a valer como "não se aplica: motivo" nesses campos. É a mesma coisa dita do outro
+   jeito, mas é mais que "só a função de vazio": **pergunta P-C**.
+**Medido antes e depois (só leitura, a regra nova num programinha à parte):** todas as seções de todos os `ONDE-PAREI*.md`
+e relatórios de quem quebra da pasta principal — **114 arquivos, 1.213 seções: nenhuma muda** (nem "vazio", nem "não se
+aplica"). Nenhum campo das ordens de prova e reais muda. A medida nas cópias de trabalho (203 pastas) ainda rodava quando
+parei; o resultado vai na Entrega se terminar.
+
+### M5 — na entrega, a pasta inteira das ordens fica liberada
+
+**Causa.** `conferir_entrega` libera tudo debaixo da pasta da ordem (`relatorios/construcao-2026-12-01/`), que é a pasta
+de todas as ordens.
+**Opções:** (1) *(escolhida, mais simples)* só o Dentro libera; a pasta do relatório do agente já é item do Dentro nas
+ordens (`relatorios/construcao-2026-12-01/passo2/`). Mexer em ORDEM de outro ou ONDE-PAREI de outro passo: recusa.
+(2) Liberar a pasta citada no campo Entrega: uma segunda fonte para a mesma coisa.
+
+### M6 — `update` só nas perguntas é recusado como resumo incompleto
+
+**Causa.** `_conferir_uma_escrita` trata o `update` (gravação parcial) como se fosse a aba inteira: um `update` com só
+`perguntas` não tem o `resumo` nem o `arquivo_do_relatorio`, e é recusado.
+**Opção escolhida:** uma regra para as gravações parciais (`update` e `str_replace`): se mexe no `resumo`, recusa ("grave
+a aba inteira"); se não mexe, passa (o resumo não mudou). O `set` continua conferido inteiro.
+**Ressalva:** pelo P1, as explicações das perguntas também contam como citação; um `update` que troca a explicação de
+uma pergunta pode tirar a única citação de uma seção sem a trava ver (ela não tem a aba antiga).
+
+### M7 — a pergunta do ajudante de ler página
+
+**Causa.** A volta 1 perguntou sobre um ajudante que a versão do Claude Code do PC (2.1.282) ainda não tem (só a partir
+da 2.1.287, pela conferência).
+**Conserto (feito, texto):** a pergunta saiu da seção "Perguntas para o Samuel"; ficou a ressalva "quando o Claude Code for atualizado,
+conferir se o ajudante de ler página é barrado pela trava". No código, (depois das respostas) tiro da frase de recusa do `web-fetch` a parte não
+provada ("os agentes que têm a ferramenta de ler página continuam lendo"); o teste antigo cobra só "busca de página da
+internet por agente ajudante", que fica.
+
+### M8 — o passo 5 do roteiro grava na Central sem dizer como desfazer
+
+**Conserto (feito, texto, no item 5 do roteiro da volta 1):** o passo 5 usa o documento `teste-da-trava-resumo-2026-12-01` da coleção `conferencias` (procurei o
+nome nas cópias de `docs/plano/central/` e de `central-banco`: não existe); antes, a gerente lê esse id (`get`) e confere
+que não existe; se a gravação **não** for barrada, apaga na hora com o `delete` do mesmo id e tira o `.claude/settings.json`
+da pasta principal.
+
+### P1 — nomes escritos em `origem` contam como citados
+
+**Causa.** `_textos` junta todos os textos da aba, menos `arquivo_do_relatorio`.
+**Conserto:** contam só o `resumo` (título e parágrafos) e as `explicacao` das perguntas, dos quadros e da `pergunta`
+(é o que a página da Central mostra como texto: `paragrafos(q.explicacao)`, linhas 922, 942 e 967 da cópia de 22/10).
+
+### P2 — arquivo mudado e não guardado não é visto na entrega
+
+**Conserto:** a entrega pergunta também `git status` da cópia (`git.mudancas_sem_commit`); qualquer coisa não guardada é
+recusa: "guarde tudo antes de entregar: <arquivo>".
+
+### P4 — a cópia da página da Central no git é antiga
+
+Só anoto: a página em `docs/plano/paginas-claude-ai/central/index.html` é de 22/10 (e a de 17/11 em `central-banco`);
+atualizar não é deste passo.
+
+## Caminhos que chegam em cada regra (CLAUDE.md §11.12) — como vai ficar
+
+- "ordem aberta": `ordens_abertas` (uma função) ← `_conferir_em_comum` ← `conferir` ← linha de comando, gancho, testes.
+- "o arquivo existe": uma função de lugares (cópia, ramo e, se P-D = opção 1, pasta principal) ← Dentro, Onde mora,
+  testes citados, Guia de leitura.
+- "coberto / em comum": uma função que prepara o caminho e chama `pedido.coberto` ← "em comum" (D-891) e a entrega.
+- "vazio": `formulario.vazio` ← campos da ordem, campos do formulário, relatório de quem quebra, F23.
+- "citação do Livro": um conferidor por pedaço (item ou parágrafo), aspas aos pares ← Decisões.
+- "o que o Samuel lê na aba": uma função ← `conferir_resumo` ← gancho do `ArtifactData`, linha de comando, testes.
+- "gravação parcial": uma regra para `update` e `str_replace`.
+
+## Perguntas para a gerente (a parada da volta 2)
+
+- **P-A (M3 muda teste antigo).** Com o M3, as ordens de prova dos testes antigos (`ordem-certa.md`,
+  `ordem-certa-conserto.md`, as cinco `historicas/`) deixam de passar, porque a D-917 cita só a pasta. Proposta: o
+  ajudante `Prova` de `tests/test_ordem.py` (só ele) acrescenta, **na cópia de prova do Livro**, os caminhos das ordens
+  de prova na linha da D-917, com um comentário dizendo que é o que a gerente passa a fazer no Livro de verdade; nenhum
+  `assert` e nenhuma ordem de prova mudam. Pode? E a regra fica "o caminho inteiro do arquivo da ordem" na linha do
+  "sim" (não só o nome)?
+- **P-B (G1).** Opção 1 (só git, junção com commit de junção; falso alarme na junção sem commit de junção e nas ordens
+  feitas no próprio ramo único) ou opção 2 (sugestão: aberta até a linha `**Juntada:** commit \`<número>\``, conferida
+  pelo git)? Na opção 2: as seis ordens antigas já juntadas (`ORDEM-quadro-central.md`, `ORDEM-conferencia-quadro.md` e
+  as quatro de `relatorios/juncao-dos-ramos-2026-11-30/`) recebem a linha pela gerente, ou a trava só olha ordens com o
+  Cabeçalho do modelo novo? (Hoje, na pasta principal, a `ORDEM.md` da junção já barra toda ordem.)
+- **P-C (M4/P3).** O "não se aplica (motivo)" entra na constante única do formulário (`NAO_SE_APLICA`), mudando também a
+  `nao_se_aplica` (F5, F7, F15, F20, F21), ou as ordens passam a escrever "Não se aplica: motivo" (e aí as ordens de prova
+  antigas mudam)? Sugestão: a primeira (uma definição só; medido: nenhuma seção de entrega de hoje muda).
+- **P-D (G2).** Os arquivos citados contam se existirem na cópia, no ramo **ou na pasta principal** (sugestão: a ordem da
+  conferência desta volta vai citar a ordem da volta, que só está na pasta principal), ou só na cópia e no ramo?
+
+## Entrega da volta 2 (parcial: parada antes do código)
+
+1. **Não pronto:** parei depois das causas e escolhas, como a ordem manda, porque o M3 muda teste antigo e o G1 precisa de
+   uma escolha. Nenhum código mudou.
+2. Achado por achado: causa, opções e escolha acima. Provas que falham antes / passam depois: ainda não escritas.
+3. Rodada do GitHub: nenhuma (nada a testar).
+4. O que não consegui: escrever os consertos e as provas sem as respostas P-A a P-D.
+5. Ideias para a Lista de espera: o "não se aplica. motivo" (com ponto) das ordens de conferência de hoje continua vazio
+   (o formulário nunca aceitou ponto); se a gerente quiser aceitar, é mudança do formulário.
+6. Bugs para a Lista de bugs (01/12, só leitura): na pasta principal, com a regra de hoje, toda ordem já é recusada pela
+   `relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md` (ramo = o próprio ramo único, Dentro ilegível) — entra no G1/P-B.
+
+# Volta 1
+
 ## PAUSA 01/12
 
 - **Onde parou:** a Entrega está completa e enviada à gerente. Último commit de conteúdo: `da8f732d`, já no GitHub.
@@ -428,7 +733,13 @@ Roteiro (depois do "sim" para ligar; nada aqui liga sozinho):
 3. **Sem papel:** pedir um agente sem `subagent_type` (ou `general-purpose`): recusa "agente sem papel".
 4. **Certa:** abrir um agente com uma ordem nova de verdade que passe antes em `python -m regras_dos_agentes.ordem
    conferir <ordem>`: o agente abre.
-5. **Central:** gravar uma aba de conferência com `resumo` e sem `arquivo_do_relatorio`: recusa, e nada é gravado.
+5. **Central** (grava de verdade na Central do Samuel: siga a ordem; volta 2, achado M8): (a) ler (`get`) o documento
+   `teste-da-trava-resumo-2026-12-01` da coleção `conferencias` e conferir que **não existe** (o nome não aparece nas
+   cópias de `docs/plano/central/` nem de `central-banco`; se existir, parar e escolher outro nome que não exista);
+   (b) gravar (`set`) esse documento, e só ele, com um `resumo` e sem `arquivo_do_relatorio`: a recusa tem de aparecer e
+   nada é gravado; (c) ler de novo o mesmo id e conferir que continua não existindo; (d) **se a gravação passou**
+   (a recusa não apareceu ou o `get` acha o documento): apagar na hora com o `delete` do mesmo id, conferir com outro
+   `get` que sumiu, e seguir para o passo 6.
 6. Se alguma recusa não aparecer: tirar o `.claude/settings.json` da pasta principal e avisar o implementador.
 
 Rodada do GitHub: **46686497632: verde** (as 5 partes da suíte, os botões e prints da janela real e o juiz do porteiro; a velocidade não roda porque nada em core/ mudou). A rodada anterior, 46680573207, falhou em 3 testes MEUS que dependiam do PC (o repositório de prova sem nome de quem faz o commit; a pasta temporária do GitHub fica dentro da cópia do projeto); consertados no commit seguinte. No PC, também: tests/test_decisoes.py 27 passando.
@@ -480,31 +791,7 @@ Ressalvas:
 
 ## Perguntas para o Samuel
 
-### A busca de página da internet pelos agentes, depois que a trava ligar
-
-**Do que se trata.** A trava nova é o programa que confere a ordem de serviço toda vez que a gerente abre um agente. Ela
-recusa todo agente que não seja um dos quatro papéis do projeto. Quando o Claude Code busca uma página da internet, às
-vezes ele faz isso abrindo um agente ajudante dele, que não é um dos quatro papéis.
-
-**O que acontece com a trava ligada.** Essa busca por agente ajudante deixa de funcionar: a trava a recusa e escreve "a
-busca de página da internet por agente ajudante não abre". Os agentes que têm a ferramenta de ler página continuam
-lendo (o implementador, o verificador e o pesquisador têm). É escolha, não defeito: vem da sua regra "agente sem papel
-não é aberto".
-
-**O que você escolhe:**
-- **Fica assim** (sugestão): nenhuma exceção; quando a gerente precisar ler uma página, pede a um agente com papel.
-- **Abre exceção só para esse ajudante**: ele passa sem ordem de serviço; é a única porta que fica aberta na trava.
-- **Desliga o ajudante** no Claude Code (uma linha nas permissões do projeto): o Claude Code passa a ler a página sem
-  agente nenhum; é uma permissão nova no projeto, que só entra com o seu "sim".
-- **Só comentário.**
-
-**Você continua no controle:** nada disso está ligado ainda; a trava só liga com o seu "sim", e dá para mudar a escolha
-depois. **De onde veio:** da documentação do Claude Code (a busca de página pode usar um agente ajudante) e da sua regra
-de 30/11 sobre agentes sem papel. **Situação agora:** feito e testado numa cópia à parte, esperando a sua resposta e o
-"sim" para ligar.
-
-## Decisões procuradas antes de cada pergunta
-
-### A busca de página da internet pelos agentes, depois que a trava ligar
-D-907 (agente sem papel não é aberto), D-918 (a lista campo a campo: só programa) e D-793 (os agentes sem a ferramenta de
-abrir agente). Nenhuma fala do agente ajudante de buscar página: por isso a pergunta.
+Nenhuma. **A pergunta da volta 1 sobre a busca de página da internet pelos agentes saiu na volta 2 (achado M7 da
+conferência):** o agente ajudante de ler página só existe a partir do Claude Code 2.1.287, e o PC tem a 2.1.282; hoje ele
+não é usado. Fica a ressalva: **quando o Claude Code for atualizado, conferir se o ajudante de ler página é barrado pela
+trava.**
