@@ -3,13 +3,67 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
-## Situação agora (01/12/2026)
+## Situação agora (01/12/2026, ~11:30)
 
-**PARADO na parada do passo 2 do plano da ordem** (a lista campo a campo, `lista-campo-a-campo.md` nesta pasta).
-Feito: passo 1 do plano da ordem (leitura, as seções abaixo, a leitura da documentação dos ganchos, a lista do que pode
-falhar) e passo 2 (a lista). **Nenhum código escrito ainda.** Próximo: passo 3 (ordens erradas de propósito e os
-testes), só com os campos de forma e os de realidade que não dependem de escolha do Samuel, quando a gerente mandar
-seguir.
+**PARADO na segunda parada: o acréscimo do Samuel ao resumo da Central** (seção "Parada 2" abaixo). A gerente pediu
+parada curta antes do código do acréscimo.
+
+Feito até aqui:
+- parada 1 (a lista campo a campo) entregue em `05ce6146`; o Samuel respondeu (D-918): só programa, sem IA, mais o
+  acréscimo do resumo;
+- a trava por programa: `regras_dos_agentes/ordem.py`, o gancho em `.claude/settings.json` (só nesta cópia), o modelo em
+  arquivo `docs/plano/modelo-da-ordem.md` (gerado da lista única), as provas em `tests/test_ordem.py` e
+  `tests/ordens_de_prova/` — **106 casos passando** no PC (`tests/test_ordem.py`), commit `c74b9294`, enviado;
+  `tests/test_conferencias_pacote.py` 26 passando (a tabela dos arquivos cobre os arquivos novos);
+- na partida (`0d3ff746`, cópia tirada com `git archive` no rascunho) o `tests/test_ordem.py` falha:
+  `ImportError: cannot import name 'ordem' from 'regras_dos_agentes'`.
+
+Falta (depois da parada 2): o acréscimo do resumo; rodar `tests/test_decisoes*.py` e os testes do pacote no PC; a
+rodada do GitHub; o roteiro da prova final; a "Entrega".
+
+Linha do Cabeçalho da ordem na pasta principal (corrigida pela gerente, `7bdb2bae`): "**Modelo e esforço:** Opus 5.5,
+esforço médio, subindo para alto se a primeira tentativa falhar (escolha do Samuel, 01/12, D-917: "ok" à sugestão da
+gerente; era a pendência da seção 6 do plano, passo 2)."
+
+## Respostas da gerente às perguntas da parada 1 (01/12) e como ficaram
+
+1. "Sim" pelo número do Livro cuja linha fala da ordem ou da pasta dela: feito (`_conferir_plano`). A pasta conta só como
+   caminho inteiro entre crases (`relatorios/x/`), para um arquivo de dentro dela não valer por acaso. **Ressalva (E14):
+   quem escreve o Livro é a gerente; o conferido escreve o dado.**
+2. Dentro um caminho por item, o primeiro entre crases, no começo do item: feito (`ler_dentro`, que usa
+   `pedido.lista_de_arquivos`). Item sem caminho no começo, ou com segundo caminho entre crases, é recusado (não é lido
+   pela metade). As cinco ordens reais ficaram como estão; os testes usam cópias ajustadas em
+   `tests/ordens_de_prova/historicas/`, cada uma com a nota do que foi ajustado no topo.
+3. (a) A linha de shell transforma qualquer saída diferente de 0 em 2 (provado: `test_o_gancho_barra_quando_o_programa_quebra`,
+   `test_o_gancho_barra_sem_python`). Ressalva do tempo esgotado continua. (b) Matcher `Task|Agent|Workflow`; Workflow
+   sem "Ordem de serviço:" é recusado; com ela, a ordem é conferida.
+4. `conferir-entrega` no `ordem.py`: feito (prova 5).
+5. "a ponta do `<ramo>`" aceito; a trava devolve o commit exato que leu (`LIDO: commit de partida = ponta de ... em
+   <data hora>: <40 letras>`). **Não grava arquivo**: devolve na saída. Ver pergunta P2 à gerente.
+6. Copiada acima.
+
+## O que a documentação diz do Workflow e do Agent (lido em 01/12/2026)
+
+- `https://code.claude.com/docs/en/agent-sdk/typescript.md`, seção "Agent": "**Tool name:** `Agent`. The previous name
+  `Task` is still accepted as an alias when this tool is available to the session." Entrada: `description`, `prompt`,
+  `subagent_type?`, `model?: "sonnet" | "opus" | "haiku" | "fable"`, **`effort?: "low" | "medium" | "high" | "xhigh" |
+  "max"`**, `run_in_background?`, `name?`, `isolation?`. **O esforço vem na entrada**: a trava confere o esforço contra a
+  ordem (a parada 1 dizia que não dava; a documentação do SDK corrige isso).
+- Mesma página, "Workflow": entrada `script?`, `name?`, `scriptPath?`, `args?`, `resumeFromRunId?`, `title?` e
+  `description?` (estes dois ignorados); "At least one of `script`, `name`, or `scriptPath` is required." **Não há papel
+  nem prompt de agente na entrada**: a trava procura a linha "Ordem de serviço:" no texto da entrada inteira (e no arquivo
+  do `scriptPath`, se existir) e confere a ordem; o papel de cada agente de dentro do Workflow não dá para conferir (fica
+  como "não conferido" na saída).
+- `https://code.claude.com/docs/en/workflows`: "The keyword only chooses how Claude structures the work: the agents' tool
+  calls receive the same permission checks [...] as any other tool call in the session." **Não diz** se os agentes de
+  dentro do Workflow disparam o PreToolUse do `Agent`. Ressalva.
+- `https://code.claude.com/docs/en/hooks` (o trecho de 200 a 300 mil caracteres): nada sobre Agent/Task/Workflow além do
+  `SubagentStart` ("Runs when Claude spawns a subagent with the Agent tool"); sobre falhas, só o que já estava. Não li os
+  últimos ~1.900 caracteres.
+- `https://code.claude.com/docs/en/tools-reference`, WebFetch: **o WebFetch pode buscar a página por um agente de fábrica
+  (`web-fetch`) aberto pelo `Agent`**; "A `PreToolUse` hook that blocks `Agent` calls | Claude starts the subagent with the
+  `Agent` tool, so the page isn't fetched | Turn the subagent off", com `"permissions": {"deny": ["Agent(web-fetch)"]}`.
+  Pus essa linha no `.claude/settings.json` da cópia (sem ela, a trava barraria o WebFetch da gerente). Ver pergunta P1.
 
 ## Prova de leitura
 
@@ -178,8 +232,100 @@ ordens; a gerente decide se o modelo muda ou se as ordens mudam. Estão detalhad
 
 Uma só, a lista campo a campo (`lista-campo-a-campo.md`, a parte "Para o Samuel"), que a gerente leva à Central.
 
+## Parada 2 — o acréscimo do Samuel: o resumo da Central cita todas as seções e tabelas (D-918)
+
+Palavras dele (01/12, 11:16): "o resumo que vem para mim na Central tem que citar todas as seções e tabelas do
+relatório que ele resume. Se o relatório tem cinco tabelas e o resumo fala de quatro, a trava recusa e mostra qual ficou
+de fora."
+
+**O que olhei (só leitura):** `relatorios/juncao-dos-ramos-2026-11-30/inventario.md` tem 2.144 linhas: as seções `##`
+"Resumo", "Tabela 1 — fase-1", "Tabela 2 — scripts de documentos (...)", "Tabela 3 — triagem (...)", "Tabela 4 — soltos
+fora do git na pasta principal (só os nomes)", "Tabela 5 — segunda cópia do plano (`plano-24-09-2026`, fora do git)",
+"Resultado da conferência (scripts/conferir.py)", e subtítulos `###` dentro do Resumo. A aba da Central
+(`docs/plano/central/conferencias/juncao-inventario.json`) tem `nome`, `ordem`, `origem`, `trabalho`, `quadros` (vazio),
+`resumo` (`titulo` + `paragrafos`) e `perguntas`. **Ela não diz qual relatório resume** (só `trabalho:
+"juncao-dos-ramos"`). Contei no texto inteiro dela: "tabela" 0 vezes, "segunda" 0, "cópia do plano" 0, "plano-24" 0,
+"fase-1" 0, "scripts de documentos" 0, "soltos" 0, "triagem" 1. O resumo fala das tabelas 1, 2 e 3 **com outras palavras**
+("1.200 vêm iguais", "47 programinhas", "a pasta da triagem"), como manda a regra de falar com o Samuel sem palavra de
+dentro.
+
+### (a) Como o programa sabe que o resumo cita uma seção ou tabela — proposta
+
+- **O que conta como "seção ou tabela":** cada título `##` do relatório (as tabelas desses relatórios já moram cada uma
+  sob o seu `##`). Ficam de fora só o título do relatório (`#`) e a seção "Resumo" do próprio relatório. Subtítulos `###`
+  não contam (são partes da seção de cima). Tabela solta, sem `##` em cima: conta como "a tabela N da seção X".
+- **O que conta como "citou":** o resumo (título + parágrafos + as explicações das perguntas da mesma aba, que é tudo o
+  que o Samuel lê ali) contém **o nome da seção** ou **o número dela**:
+  - o nome = o título depois do travessão, sem o que está entre parênteses e sem código entre crases, comparado sem
+    acento e sem maiúscula (ex.: "Tabela 5 — segunda cópia do plano (`plano-24-09-2026`, fora do git)" → "segunda cópia
+    do plano");
+  - ou o número, quando o título começa com "Tabela N" ou "Seção N" ("tabela 5").
+- **Por que não "parecido":** testei de cabeça o "pelo menos metade das palavras": o resumo errado de 30/11 tem "cópia"
+  (das configurações) e "plano" (o plano antigo), e passaria. Só o nome inteiro pega o caso que originou o acréscimo.
+- **O que isso pede de quem escreve relatório (consequência, não escolhi sozinho):** o nome de cada seção tem de ser em
+  palavras de tela (o resumo não pode dizer "fase-1"). Com essa regra, o resumo de 30/11 seria recusado por **cinco**
+  seções, não só pela tabela 5: "fase-1" (tabela 1), "scripts de documentos" (tabela 2: o resumo diz "47 programinhas"),
+  "soltos fora do git na pasta principal" (tabela 4) e "Resultado da conferência", além de "segunda cópia do plano"
+  (tabela 5). As quatro primeiras **são citadas com outras palavras**, então seria recusa à toa se o nome não mudar.
+  Duas saídas: **(a1)** o relatório põe o nome de tela no título ("Tabela 1 — o que vem igual"; "Tabela 2 — os
+  programinhas de relatório") e o resumo usa esse nome; **(a2)** o resumo pode citar pelo número ("tabela 2") entre
+  parênteses depois da frase em palavras de tela ("os 47 programinhas (tabela 2)"). Sugestão: aceitar os dois (o
+  programa já aceita nome ou número); quem escreve escolhe.
+
+### (b) Quando a conferência roda — proposta
+
+- **Não na ordem.** O "Resumo (para o Samuel)" da ordem resume o plano da ordem, não um relatório; o caso de 30/11 foi o
+  resumo de um relatório **gravado na Central**.
+- **Na hora de gravar na Central**, pela mesma peça (`ordem.py`, função nova `conferir_resumo(relatorio, texto)`), em
+  dois lugares que chamam a mesma função:
+  1. **o gancho** sobre a ferramenta que grava na Central, só quando a gravação é na página da Central
+     (`XNFrsdVR7q4K8cBcxNftZy`), na coleção `conferencias`, e o documento tem `resumo`;
+  2. **uma linha de comando** `python -m regras_dos_agentes.ordem conferir-resumo <relatorio.md> <aba.json>`, para a
+     gerente conferir antes de gravar (e para os testes).
+- **Como a gravação diz qual relatório resume:** um campo novo no documento da aba, `relatorio` (o caminho do `.md`,
+  ex. `relatorios/juncao-dos-ramos-2026-11-30/inventario.md`). Documento de `conferencias` com `resumo` e sem
+  `relatorio` é recusado ("diga qual relatório este resumo resume"); aba que não resume relatório diz
+  `"relatorio": "nenhum: <motivo>"` (com motivo de 10 letras ou mais, a mesma regra do "não se aplica").
+- **O que eu não sei e preciso da gerente:** o nome exato e a entrada da ferramenta que grava na Central (Artifact /
+  ArtifactData; o `batch` manda o documento inteiro ou o caminho de um arquivo do `central-banco`?). Eu não tenho essa
+  ferramenta nem a documentação dela. Sem isso o gancho não dá para escrever direito (E13). Pergunta P3.
+
+### (c) As gravações na Central que não são resumo
+
+- Passam sem conferir nada: respostas, ordens, ideias, `config`, testes, e qualquer gravação noutra página que não a
+  Central. O gancho só age quando as **três** coisas são verdade: página da Central, coleção `conferencias`, documento
+  com `resumo`.
+- Se a entrada da ferramenta vier num formato que o programa não entende **e** o texto tiver "resumo": barra, com a frase
+  "não deu para ler a gravação" (nunca passa sem conferir). Sem "resumo": passa. Assim, uma resposta ou ordem nunca é
+  barrada à toa; um resumo nunca passa sem ser lido.
+
+### A prova (para depois do "pode")
+
+- O resumo de 30/11 (`juncao-inventario.json`, só leitura) contra o `inventario.md`: recusado, com "Tabela 5 — segunda
+  cópia do plano" no motivo (e, se valer a regra (a) sem mudar os títulos, também as outras quatro).
+- Um resumo certo do mesmo relatório (escrito no teste, citando as seis seções pelo nome ou pelo número): passa.
+- Uma resposta e uma ordem gravadas na Central: passam; um resumo sem `relatorio`: recusado.
+
+## Perguntas para a gerente (parada 2)
+
+- **P1.** A linha `"permissions": {"deny": ["Agent(web-fetch)"]}` no `.claude/settings.json` (a saída que a documentação
+  dá para o WebFetch continuar funcionando com um gancho que barra o `Agent`) fica? É permissão nova no projeto.
+- **P2.** O "commit exato que leu" (resposta 5): hoje a trava devolve na saída (o Claude Code guarda no registro da
+  conversa) e não grava arquivo nenhum. Quer que grave um arquivo ao lado da ordem (ex.: `ORDEM-x.trava.txt`)? Isso deixa
+  arquivo novo sem commit na pasta principal a cada abertura.
+- **P3.** O nome e a entrada da ferramenta que grava na Central (para o gancho do acréscimo), de preferência com um
+  exemplo de entrada de verdade de uma gravação de aba de conferência.
+- **P4.** Para o acréscimo: (a1), (a2) ou os dois (sugestão: os dois). E o campo novo `relatorio` nas abas de
+  conferência (muda o formato do arquivo da aba, que é da Central).
+- **P5.** Achados das cinco ordens reais (as originais não mudaram): a D-830 citada na ordem do passo 1 entre aspas não
+  está no Livro nem na fonte que o Livro cita (é resumo, não palavras dele); o "pode" da ordem da junção não está no
+  Livro; as pastas de relatório dos passos 2, 3 e do quadro não têm "(nova)" e ainda não existiam quando o agente abriu.
+
 ## Ideias para a Lista de espera
-- (nenhuma ainda)
+- O jeito de achar o Python do projeto está escrito duas vezes: no `ganchos/pre-commit` (passo 1) e na linha do gancho em
+  `.claude/settings.json` (este passo). Juntar numa peça só no passo 4 (E05).
+- A `conversa_com_o_git.py` não tem "o ponto em que um ramo saiu de outro" (`merge-base`); o `ordem.py` chama a função
+  interna `_rodar` dela para isso. Acrescentar a função lá quando o passo 1 (dono do arquivo) puder.
 
 ## Bugs para a Lista de bugs
 - (nenhum ainda)
