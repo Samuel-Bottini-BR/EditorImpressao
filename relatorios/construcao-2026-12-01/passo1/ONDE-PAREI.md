@@ -864,7 +864,7 @@ da peça ausente em `ganchos/pre-commit` [...] o mesmo jeito do achado B". O tes
 - Testes no PC, um arquivo por vez (`testes-no-pc-volta3.txt`, segunda parte): `test_porteiro_liga.py` **14 passaram**,
   1 falhou (o 3, de propósito); `test_conferencias_antes_do_commit.py` **12**; `test_trava_windows.py` **42 + 3
   pulados**.
-- Rodada do GitHub deste conserto: RESULTADO_PECA.
+- Rodada do GitHub deste conserto: **46733781062** (commit `c86b2e7b`): **verde na segunda tentativa**. Na primeira, tudo verde menos a parte 5 da suíte, por um teste de tela sem relação com o porteiro (`tests/test_decisoes_so_as_letras.py::test_d148_desfazer_o_automatico_devolve_o_so_as_letras_do_livro`, "não aconteceu a tempo: o projeto.json com o 'Só as letras' desfeito"); esse teste passou na rodada 46727962586 e nenhum arquivo do programa mudou nesta volta (só `ganchos/`, `regras_dos_agentes/trava_no_commit.py`, dois arquivos de `tests/` e o relatório). Rodei de novo só a parte que falhou (`gh run rerun --failed`, uma vez): verde. Parece instável por tempo; vai como observação para a Lista de bugs, a critério da gerente.
 - Com isso o item 7 acima está consertado. No "Como ligar", o passo 4 passa a "os 15 passam".
 
 ### 8. Ideias e bugs
