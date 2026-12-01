@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": ["Agent(web-fetch)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Task|Agent|Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d=\"$CLAUDE_PROJECT_DIR\"; cd \"$d\" || { echo 'Trava da ordem de servico: a pasta do projeto nao abre; o agente nao abre.' >&2; exit 2; }; c=\"$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)\"; p=''; for x in \"$d/.venv/Scripts/python.exe\" \"${c%/.git}/.venv/Scripts/python.exe\" \"$d/.venv/bin/python\" \"${c%/.git}/.venv/bin/python\"; do if [ -f \"$x\" ]; then p=\"$x\"; break; fi; done; if [ -z \"$p\" ] && command -v python >/dev/null 2>&1; then p=python; fi; if [ -z \"$p\" ]; then echo 'Trava da ordem de servico: nao achei o Python do projeto; nada foi conferido e o agente nao abre.' >&2; exit 2; fi; PYTHONUTF8=1 \"$p\" -m regras_dos_agentes.ordem gancho; r=$?; [ \"$r\" -eq 0 ] || exit 2",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,438 @@
+"""As provas da trava da ordem de serviço (plano da construção, passo 2; D-899, D-898, D-891, D-890, D-907).
+
+Tudo roda num repositório git DE VERDADE numa pasta temporária (`RepositorioDeProva`), com cópias de trabalho de
+verdade (`git worktree`), o Livro de decisões de verdade, a tabela de erros de verdade e os papéis de verdade
+(`.claude/agents/`), copiados do projeto. Nada toca o repositório do projeto (D-767: nada de peça de mentira).
+
+Provas (numeradas como na ordem `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`):
+  1. ordens erradas de propósito: uma FALTANDO e uma VAZIA por campo (da lista única `ordem.CAMPOS`) e as mal
+     preenchidas de `tests/ordens_de_prova/erradas.py`; cada uma recusada com a frase certa;
+  2. ordens certas passam: as duas de prova e as cópias ajustadas das cinco ordens reais (`historicas/`);
+  3. arquivo em comum com outra ordem aberta: a segunda é recusada; ordem de ramo já juntado não conta;
+  4. o gancho de verdade (`.claude/settings.json`, rodado pelo Git Bash como o Claude Code roda): sai 2 e barra a ordem
+     errada, sai 0 com a certa; Python ausente ou programa quebrado também barram;
+  5. "fora do Dentro" na entrega é recusa;
+  6. agente sem papel é recusado (Agent sem `subagent_type`, papel de fábrica, papel que não existe).
+Mais: o modelo em arquivo (`docs/plano/modelo-da-ordem.md`) é igual ao gerado da lista única (E05).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from regras_dos_agentes import conversa_com_o_git as git
+from regras_dos_agentes import ordem
+from regras_dos_agentes.livro import VERSAO_DE_TESTE
+from regras_dos_agentes.repositorio_de_prova import RepositorioDeProva
+
+RAIZ = Path(__file__).resolve().parents[1]
+PROVAS = RAIZ / "tests" / "ordens_de_prova"
+PASTA = "relatorios/construcao-2026-12-01"
+SEMPRE = ["docs/plano/DECISOES.md", "docs/plano/CONSTRUCAO-2026-11-30.md", ordem.TABELA_DE_ERROS, ordem.GABARITO,
+          "core/filtros.py"]
+
+import sys  # noqa: E402
+
+sys.path.insert(0, str(PROVAS))
+from erradas import CERTA, CONSERTO, ERRADAS  # noqa: E402
+
+BASES = {CERTA: (PROVAS / "ordem-certa.md").read_text(encoding="utf-8"),
+         CONSERTO: (PROVAS / "ordem-certa-conserto.md").read_text(encoding="utf-8")}
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# O repositório de prova
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _copiar(caminho: str, destino: Path) -> None:
+    """Copia do projeto um arquivo (ou cria a pasta, com um arquivo dentro para o git guardar)."""
+    origem = RAIZ / caminho
+    alvo = destino / caminho
+    if origem.is_file():
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(origem, alvo)
+    elif origem.is_dir():
+        alvo.mkdir(parents=True, exist_ok=True)
+        (alvo / ".existe").write_text("pasta copiada para a prova\n", encoding="utf-8")
+
+
+def _citados(texto: str) -> set[str]:
+    """Os caminhos entre crases de um texto que existem no projeto (para o repositório de prova ter os mesmos)."""
+    saida = set()
+    for c in re.findall(r"`([^`\n]+)`", texto):
+        c = c.replace("\\", "/").strip().rstrip(".,;")
+        if c and not re.match(r"^[A-Za-z]:|^/", c) and "*" not in c and " " not in c and "{" not in c:
+            if (RAIZ / c).exists():
+                saida.add(c)
+    return saida
+
+
+class Prova:
+    """Um repositório de prova com o ramo único, as cópias de trabalho e as ordens gravadas."""
+
+    def __init__(self, tmp: Path, textos: list[str]):
+        self.tmp = tmp
+        self.r = RepositorioDeProva.novo(tmp)
+        for c in set(SEMPRE) | {f".claude/agents/{p.name}" for p in (RAIZ / ".claude/agents").glob("*.md")} | {
+                c for t in textos for c in _citados(t)}:
+            _copiar(c, self.r.raiz)
+        self.r.commit("base da prova")
+        git.criar_e_ir_para_o_ramo(self.r.raiz, VERSAO_DE_TESTE)
+        self.r.escrever("ponta.txt", "a ponta do ramo único\n")
+        self.r.commit("ponta do ramo único")
+        self.copias: dict[str, Path] = {}
+
+    def copia(self, ramo: str) -> Path:
+        """A cópia de trabalho do ramo (criada uma vez, num ramo novo tirado da ponta do ramo único)."""
+        if ramo not in self.copias:
+            self.copias[ramo] = self.r.criar_copia_de_trabalho(self.tmp / "copias" / ramo, ramo)
+        return self.copias[ramo]
+
+    def juntar(self, ramo: str) -> None:
+        """O ramo ganha um commit e entra no ramo único (a ordem dele fica fechada)."""
+        c = self.copia(ramo)
+        (c / f"trabalho-{ramo}.txt").write_text("feito\n", encoding="utf-8")
+        git.commit_de_tudo(c, "trabalho")
+        git._rodar(self.r.raiz, "merge", "-q", "--no-ff", "-m", "junta", ramo)
+
+    def gravar(self, nome: str, texto: str, pasta: str = PASTA, ramo_da_copia: str | None = None) -> Path:
+        """Grava a ordem (trocando {COPIA} pela cópia do ramo dela e {RAIZ} pela pasta principal de prova).
+
+        `ramo_da_copia`: a cópia é a deste ramo, não a do ramo escrito na ordem (as ordens erradas que trocam o ramo
+        não podem fazer a prova criar o ramo que a ordem diz e que não devia existir).
+        """
+        ramo = re.search(r"\*\*Ramo:\*\*\s*`([^`]+)`", texto)
+        if "{COPIA}" in texto:
+            nome_do_ramo = ramo_da_copia or (ramo.group(1) if ramo else "sem-ramo")
+            texto = texto.replace("{COPIA}", str(self.copia(nome_do_ramo)))
+        texto = texto.replace("{RAIZ}", str(self.r.raiz))
+        return self.r.escrever(f"{pasta}/{nome}", texto)
+
+
+def _recusas(resultado: ordem.Resultado) -> str:
+    return "\n".join(resultado.recusas)
+
+
+@pytest.fixture
+def prova(tmp_path):
+    return Prova(tmp_path, list(BASES.values()))
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Prova 2 — as ordens certas passam
+# ----------------------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("base", [CERTA, CONSERTO])
+def test_ordem_certa_passa(prova, base):
+    r = ordem.conferir(prova.gravar("ORDEM-prova.md", BASES[base]))
+    assert r.passou, _recusas(r)
+    assert any("commit de partida = ponta de" in l for l in r.lido)    # o commit exato que leu (resposta 5 da gerente)
+
+
+def test_titulos_com_acento_e_maiuscula_diferentes_passam(prova):
+    """E15: o título é lido de um jeito só (sem acento, sem maiúscula)."""
+    texto = BASES[CERTA].replace("## Cabeçalho", "## CABECALHO").replace("## Decisões", "## decisoes")
+    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto))
+    assert r.passou, _recusas(r)
+
+
+HISTORICAS = sorted((PROVAS / "historicas").glob("ORDEM-*.md"))
+
+
+def test_as_cinco_ordens_reais_ajustadas(tmp_path):
+    """As cópias ajustadas das cinco ordens reais, todas abertas juntas no mesmo repositório (sem arquivo em comum).
+
+    A da junção é recusada por um motivo só, verdadeiro: o "pode" dela não está no Livro (nota na cópia). A junção fica
+    com o ramo já juntado, como na vida real (assim ela não conta como aberta para as outras).
+    """
+    textos = [p.read_text(encoding="utf-8") for p in HISTORICAS]
+    p = Prova(tmp_path, textos)
+    p.juntar("juncao-2026-11-30")
+    caminhos = {}
+    for arq, texto in zip(HISTORICAS, textos):
+        pasta = "relatorios/juncao-dos-ramos-2026-11-30" if "juncao" in arq.name else PASTA
+        caminhos[arq.name] = p.gravar(arq.name, texto, pasta)
+    for nome, caminho in caminhos.items():
+        r = ordem.conferir(caminho)
+        if nome == "ORDEM-juncao.md":
+            assert r.recusas == [r.recusas[0]] and "\"sim\" do Samuel não cita" in r.recusas[0], _recusas(r)
+        else:
+            assert r.passou, f"{nome}:\n{_recusas(r)}"
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Prova 1 — as ordens erradas de propósito
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _sem_o_campo(texto: str, campo: ordem.Campo) -> str:
+    """A ordem sem a seção do campo (o título e o texto até o próximo título)."""
+    padrao = "|".join(re.escape(t) for t in campo.titulos)
+    return re.sub(rf"^## (?:{padrao})\b.*?(?=^## |\Z)", "", texto, flags=re.M | re.S)
+
+
+def _campo_vazio(texto: str, campo: ordem.Campo) -> str:
+    padrao = "|".join(re.escape(t) for t in campo.titulos)
+    return re.sub(rf"^(## (?:{padrao})\b[^\n]*\n).*?(?=^## |\Z)", r"\1—\n\n", texto, flags=re.M | re.S)
+
+
+@pytest.mark.parametrize("campo", ordem.CAMPOS, ids=[c.nome for c in ordem.CAMPOS])
+def test_campo_faltando_e_recusado(prova, campo):
+    texto = _sem_o_campo(BASES[CERTA], campo)
+    assert texto != BASES[CERTA]
+    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto))
+    assert f"falta o campo \"{campo.nome}\"" in _recusas(r), _recusas(r)
+
+
+@pytest.mark.parametrize("campo", ordem.CAMPOS, ids=[c.nome for c in ordem.CAMPOS])
+def test_campo_vazio_e_recusado(prova, campo):
+    texto = _campo_vazio(BASES[CERTA], campo)
+    assert texto != BASES[CERTA]
+    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto))
+    assert f"o campo \"{campo.nome}\" está vazio" in _recusas(r), _recusas(r)
+
+
+@pytest.mark.parametrize("nome,base,de,para,frase", ERRADAS, ids=[e[0] for e in ERRADAS])
+def test_ordem_mal_preenchida_e_recusada(prova, nome, base, de, para, frase):
+    assert de in BASES[base], f"{nome}: o trecho a trocar não está na base (a prova ficou velha)"
+    texto = BASES[base].replace(de, para, 1)
+    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto, ramo_da_copia="prova-2026-12-01"))
+    assert not r.passou, f"{nome}: passou e devia ser recusada"
+    assert frase in _recusas(r), f"{nome}: esperava \"{frase}\" e veio:\n{_recusas(r)}"
+
+
+def test_ordem_que_nao_esta_no_git_e_ilegivel(tmp_path):
+    fora = tmp_path / "ORDEM-solta.md"
+    fora.write_text(BASES[CERTA], encoding="utf-8")
+    assert "não está numa cópia do git" in _recusas(ordem.conferir(fora))
+    ruim = tmp_path / "ORDEM-ruim.md"
+    ruim.write_bytes(b"\xff\xfe\x00 nao e utf-8 \x80")
+    assert "não deu para ler a ordem" in _recusas(ordem.conferir(ruim))
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Prova 3 — arquivo em comum com outra ordem aberta (D-891)
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _outra(ramo: str, dentro: str) -> str:
+    texto = BASES[CERTA].replace("`prova-2026-12-01`", f"`{ramo}`")
+    return re.sub(r"(## Dentro\n).*?(?=\n## )", rf"\1{dentro}\n", texto, flags=re.S)
+
+
+def test_arquivo_em_comum_recusa_a_segunda(prova):
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `regras_dos_agentes/exemplo.py` (novo)"))
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `regras_dos_agentes/`")))
+    assert "arquivo em comum com a ordem aberta relatorios/construcao-2026-12-01/ORDEM-a.md" in _recusas(r), _recusas(r)
+
+
+def test_padroes_que_se_cruzam_contam_como_em_comum(prova):
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `tests/test_ordem*.py` (novos)"))
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `tests/test_ordem_gancho.py` (novo)")))
+    assert "arquivo em comum" in _recusas(r)
+    r = ordem.conferir(prova.gravar("ORDEM-c.md", _outra("ramo-c", "- `tests/test_erros*.py` (novos)")))
+    assert r.passou, _recusas(r)
+
+
+def test_ordem_de_ramo_ja_juntado_nao_conta(prova):
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `regras_dos_agentes/exemplo.py` (novo)"))
+    prova.juntar("ramo-a")
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `regras_dos_agentes/exemplo.py` (novo)")))
+    assert r.passou, _recusas(r)
+
+
+def test_ordem_aberta_ilegivel_recusa(prova):
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- os arquivos do inventário"))
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `regras_dos_agentes/exemplo.py` (novo)")))
+    assert "num jeito que a trava não lê" in _recusas(r), _recusas(r)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Provas 6 e o pedido de abrir agente (a entrada do Claude Code, como a documentação descreve)
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _entrada(ferramenta: str, **dados) -> str:
+    return json.dumps({"session_id": "x", "cwd": "x", "hook_event_name": "PreToolUse", "tool_name": ferramenta,
+                       "tool_input": dados, "tool_use_id": "toolu_1"})
+
+
+def _pedido_com(caminho: Path) -> str:
+    return f"Você é o implementador.\nOrdem de serviço: {caminho}\nLeia antes de tudo."
+
+
+def test_agente_certo_abre(prova):
+    caminho = prova.gravar("ORDEM-prova.md", BASES[CERTA])
+    codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
+                                        description="x", model="opus", effort="medium"), RAIZ)
+    assert codigo == 0, msg
+    codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
+                                        description="x", effort="high"), RAIZ)
+    assert codigo == 0, msg          # "médio; sobe para alto": os dois valem
+
+
+@pytest.mark.parametrize("dados,frase", [
+    ({}, "agente sem papel"),
+    ({"subagent_type": "general-purpose"}, "não é um papel do projeto"),
+    ({"subagent_type": "Explore"}, "não é um papel do projeto"),
+    ({"subagent_type": "verificador"}, "a ordem é para implementador e o pedido abre verificador"),
+    ({"subagent_type": "implementador", "model": "sonnet"}, "o modelo opus e o pedido abre sonnet"),
+    ({"subagent_type": "implementador", "effort": "low"}, "e o pedido abre low"),
+], ids=["sem-papel", "papel-de-fabrica", "explore", "papel-diferente", "modelo-diferente", "esforco-diferente"])
+def test_pedido_errado_e_recusado(prova, dados, frase):
+    caminho = prova.gravar("ORDEM-prova.md", BASES[CERTA])
+    codigo, msg = ordem.gancho(_entrada("Agent", prompt=_pedido_com(caminho), description="x", **dados), RAIZ)
+    assert codigo == 2 and frase in msg, msg
+
+
+def test_task_o_nome_antigo_tambem_e_conferido(prova):
+    codigo, msg = ordem.gancho(_entrada("Task", prompt="sem ordem", description="x", subagent_type="implementador"),
+                               RAIZ)
+    assert codigo == 2 and "não cita a ordem de serviço" in msg
+
+
+@pytest.mark.parametrize("prompt,frase", [
+    ("faça o passo 2", "não cita a ordem de serviço"),
+    ("Ordem de serviço: relatorios/nao-existe/ORDEM-x.md", "não existe"),
+], ids=["sem-ordem", "ordem-que-nao-existe"])
+def test_pedido_sem_ordem_e_recusado(prova, prompt, frase):
+    codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=prompt, description="x"), RAIZ)
+    assert codigo == 2 and frase in msg, msg
+
+
+def test_pedido_com_duas_ordens_e_recusado(prova):
+    a = prova.gravar("ORDEM-a.md", BASES[CERTA])
+    b = prova.gravar("ORDEM-b.md", BASES[CERTA])
+    prompt = f"Ordem de serviço: {a}\nOrdem de serviço: {b}"
+    codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=prompt, description="x"), RAIZ)
+    assert codigo == 2 and "mais de uma ordem" in msg, msg
+
+
+def test_workflow_sem_ordem_e_recusado_e_com_ordem_conferido(prova):
+    codigo, msg = ordem.gancho(_entrada("Workflow", script="export const meta = {name: 'x', description: 'y'}"), RAIZ)
+    assert codigo == 2 and "não cita a ordem de serviço" in msg
+    caminho = prova.gravar("ORDEM-prova.md", BASES[CERTA])
+    codigo, msg = ordem.gancho(_entrada("Workflow", name="x", args={"pedido": f"Ordem de serviço: {caminho}"}), RAIZ)
+    assert codigo == 0, msg
+    errada = prova.gravar("ORDEM-errada.md", BASES[CERTA].replace("## Fora", "## Outra coisa"))
+    codigo, msg = ordem.gancho(_entrada("Workflow", script=f"// Ordem de serviço: {errada}\nexport const meta = {{}}"),
+                               RAIZ)
+    assert codigo == 2 and "falta o campo \"Fora\"" in msg, msg
+
+
+def test_outra_ferramenta_passa_e_entrada_estragada_barra():
+    assert ordem.gancho(_entrada("Bash", command="ls"), RAIZ)[0] == 0
+    assert ordem.gancho("isto não é json", RAIZ)[0] == 2
+    assert ordem.gancho(json.dumps({"tool_name": "Agent"}), RAIZ)[0] == 2
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Prova 4 — o gancho de verdade: a linha do .claude/settings.json, rodada pelo Git Bash
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _comando_do_gancho() -> tuple[str, dict]:
+    config = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    entradas = config["hooks"]["PreToolUse"]
+    assert len(entradas) == 1 and len(entradas[0]["hooks"]) == 1
+    return entradas[0]["hooks"][0]["command"], entradas[0]
+
+
+def _bash() -> str:
+    for c in (shutil.which("bash"), r"C:\Program Files\Git\bin\bash.exe"):
+        if c and Path(c).exists() and "System32" not in c:
+            return c
+    pytest.fail("Git Bash não encontrado: o Claude Code roda o gancho por ele no Windows")
+
+
+def _rodar_gancho(entrada: str, pasta_do_projeto: Path, path: str | None = None) -> subprocess.CompletedProcess:
+    comando, _ = _comando_do_gancho()
+    ambiente = dict(os.environ, CLAUDE_PROJECT_DIR=str(pasta_do_projeto).replace("\\", "/"))
+    if path is not None:
+        ambiente["PATH"] = path
+    return subprocess.run([_bash(), "-c", comando], input=entrada.encode("utf-8"), capture_output=True, env=ambiente,
+                          timeout=120)
+
+
+def test_o_gancho_esta_configurado_para_as_tres_ferramentas():
+    comando, entrada = _comando_do_gancho()
+    assert set(entrada["matcher"].split("|")) == {"Task", "Agent", "Workflow"}
+    assert "regras_dos_agentes.ordem gancho" in comando
+    assert entrada["hooks"][0]["type"] == "command"
+
+
+def test_o_gancho_de_verdade_barra_a_errada_e_deixa_a_certa(prova):
+    certa = prova.gravar("ORDEM-prova.md", BASES[CERTA])
+    errada = prova.gravar("ORDEM-errada.md", BASES[CERTA].replace("`implementador`", "`pintor`"))
+    r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(certa), description="x"),
+                      RAIZ)
+    assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
+    r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(errada), description="x"),
+                      RAIZ)
+    assert r.returncode == 2
+    assert "o papel \"pintor\" não existe" in r.stderr.decode("utf-8", "replace")
+
+
+def test_o_gancho_barra_quando_o_programa_quebra(tmp_path):
+    """A pasta do projeto sem o programa da trava: o Python sai com erro (1), a linha do gancho transforma em 2."""
+    r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt="x", description="x"), tmp_path)
+    assert r.returncode == 2, (r.returncode, r.stderr)
+
+
+def test_o_gancho_barra_sem_python(tmp_path):
+    """Sem Python nenhum (nem .venv, nem no PATH): barra, com a frase em português, e não deixa passar."""
+    r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt="x", description="x"), tmp_path,
+                      path="/usr/bin")
+    assert r.returncode == 2, (r.returncode, r.stderr)
+    assert "nao achei o Python" in r.stderr.decode("utf-8", "replace")
+
+
+def test_web_fetch_nao_passa_por_agente():
+    """A documentação (tools-reference, WebFetch): um gancho que barra o Agent barra também o agente de busca de páginas;
+    a saída documentada é a regra `Agent(web-fetch)` negada, que faz o Claude Code buscar a página sem agente."""
+    config = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    assert "Agent(web-fetch)" in config["permissions"]["deny"]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Prova 5 — fora do Dentro na entrega é recusa
+# ----------------------------------------------------------------------------------------------------------------------
+
+def test_fora_do_dentro_na_entrega_e_recusa(prova):
+    caminho = prova.gravar("ORDEM-prova.md", BASES[CERTA])
+    copia = prova.copia("prova-2026-12-01")
+    (copia / "regras_dos_agentes").mkdir(exist_ok=True)
+    (copia / "regras_dos_agentes" / "exemplo.py").write_text("X = 1\n", encoding="utf-8")
+    (copia / PASTA / "prova").mkdir(parents=True, exist_ok=True)
+    (copia / PASTA / "prova" / "ONDE-PAREI.md").write_text("ok\n", encoding="utf-8")
+    git.commit_de_tudo(copia, "dentro do Dentro")
+    r = ordem.conferir_entrega(caminho)
+    assert r.passou, _recusas(r)
+    (copia / "core").mkdir(exist_ok=True)
+    (copia / "core" / "filtros.py").write_text("# mexido\n", encoding="utf-8")
+    git.commit_de_tudo(copia, "fora do Dentro")
+    r = ordem.conferir_entrega(caminho)
+    assert "mexeu em core/filtros.py, que está fora do Dentro" in _recusas(r), _recusas(r)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# O modelo em arquivo (E05)
+# ----------------------------------------------------------------------------------------------------------------------
+
+def test_o_modelo_em_arquivo_e_o_gerado_da_lista_unica():
+    escrito = (RAIZ / ordem.MODELO_EM_ARQUIVO).read_text(encoding="utf-8").replace("\r\n", "\n")
+    assert escrito == ordem.texto_do_modelo(), "rode: python -m regras_dos_agentes.ordem modelo"
+
+
+def test_o_modelo_tem_os_campos_da_secao_3_do_plano():
+    """A lista única tem todos os campos da tabela da seção 3 do plano da construção (nenhum esquecido)."""
+    plano = (RAIZ / "docs/plano/CONSTRUCAO-2026-11-30.md").read_text(encoding="utf-8")
+    secao = plano.split("## 3. O modelo da ordem de serviço")[1].split("## 4.")[0]
+    do_plano = re.findall(r"^\| \*\*(.+?)\*\*", secao, re.M)
+    nomes = {ordem._normal(t) for c in ordem.CAMPOS for t in c.titulos}
+    for campo in do_plano:
+        partes = [ordem._normal(p) for p in re.split(r"\*\* \(serviços de conserto\) ou \*\*|\*\* ou \*\*", campo)]
+        assert any(p in nomes for p in partes), f"o campo \"{campo}\" do plano não está em ordem.CAMPOS"
