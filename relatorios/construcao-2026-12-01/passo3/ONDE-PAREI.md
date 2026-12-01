@@ -268,7 +268,7 @@ pedir e rodar `python -m regras_dos_agentes.erros conferir`.
   evitou: <nome>", com resposta obrigatória e prova citada (teste ou commit). O prefixo `novo:` e a pasta do
   relatório já são aceitos como no pedido.
 - **A lista inteira no GitHub:** já roda (`tests/test_erros.py`, prova 4).
-- **Rodada do GitHub:** 46665835469, no ramo `passo3-erros-2026-12-01`. Resultado: RESULTADO-DA-RODADA.
+- **Rodada do GitHub:** 46665835469, no ramo `passo3-erros-2026-12-01`. Resultado: verde, as 7 partes (suíte em 5 partes, botões e prints, porteiro). No GitHub, `test_erros.py`: 53 passaram. Os commits depois do disparo (a proposta e este ONDE-PAREI) só mudam relatórios.
 
 ### 5. Prova de leitura e decisões
 A prova de leitura está no topo deste arquivo. Como cumpri cada decisão:
