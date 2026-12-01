@@ -8,7 +8,7 @@ ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construca
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md` (pasta principal). Partida `5a4dca80` (conferido: a
 ponta local é igual à do GitHub, `git fetch`). Eu não fiz a volta 1.
 
-## Situação agora (01/12, ~17:20): consertos feitos, provas no PC passando, rodada do GitHub 46735946667
+## Situação agora (01/12, ~17:50): entregue; provas no PC passando; rodada do GitHub 46735946667 verde
 
 A gerente respondeu à parada (P-A a P-D, mais o M2 e o bug da junção) e mandou seguir. Consertos em `39a5a5a5` e
 `10890107` (no GitHub). A Entrega está no fim desta seção da volta 2 ("Entrega da volta 2").
@@ -368,7 +368,7 @@ muda**. Os 4 disfarces da conferência não aparecem em nenhuma entrega de hoje.
 
 ### 4. A rodada do GitHub
 
-RODADA_VOLTA2
+**46735946667: verde** (01/12): as 5 partes da suíte, os botões e prints da janela real, o juiz do porteiro e o resumo. Testou o commit `10890107` do ramo (todo o código e as provas desta volta); depois dele só mudou este ONDE-PAREI (`f937022e` e o commit que traz esta linha, `[skip ci]`). A velocidade não roda: nada em `core/` mudou.
 
 ### 5. Para a gerente juntar: as ordens antigas que recebem a linha "Fechada"
 
