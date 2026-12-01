@@ -25,6 +25,9 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\construcao-pa
 - `regras_dos_agentes/porteiro.py`, `regras_dos_agentes/porteiro_mudancas.py`, `regras_dos_agentes/excecoes.py`
   (só se a medida de tempo ou a trava dos donos pedir; mudança na lista de exceções só com o "sim" do Samuel);
 - `tests/test_porteiro_liga.py` (novo);
+- `regras_dos_agentes/conversa_com_o_git.py`, **só para acrescentar `ler_configuracao`** (`git config --get`, só
+  leitura), para o teste 3 falar com o git pela peça única (acrescentado pela gerente em 01/12, a pedido do agente na
+  parada; nenhuma outra ordem cita esse arquivo);
 - a pasta do relatório: `relatorios/construcao-2026-12-01/passo1/`.
 - **O arquivo da rodada do GitHub** (`.github/workflows/testes-windows.yml`) mora em outro ramo,
   `claude/list-server-files-gkos8v`. Só se a prova pedir mudança nele: escrever a mudança como proposta no relatório,
