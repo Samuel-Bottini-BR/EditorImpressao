@@ -5,8 +5,8 @@ Implementador (Opus 5.5, esforço médio). Cópia `D:\programas\EditorImpressao\
 
 ## Situação agora
 
-Passo 2 do plano conferido pela gerente em 01/12 ("Pode seguir com o resto do plano da ordem"). Respostas dela às três
-dúvidas no fim desta seção. Seguindo nos passos 3 a 8.
+Passos 1 a 8 do plano da ordem feitos (a gerente conferiu o passo 2 em 01/12: "Pode seguir com o resto do plano da
+ordem"). A entrega está no fim deste arquivo, com a rodada do GitHub.
 
 ## Prova de leitura
 
@@ -222,3 +222,103 @@ E20, E21, E22, E23, E24, E27, E28, E29, E30, E31, C0-ag-1, C0-ger-1.
    não têm essas etiquetas de arquivo). As listas esperadas (a) e (b) ganharam o C0-ger-1: (a) 21 → 22, (b) 18 → 19;
    (c) não muda (já o tinha).
 3. "A lista dos 8 tipos é sua e mora só no erros.py." A trava do passo 2 importa a constante e a função ditas na entrega.
+
+## Entrega
+
+### 1. Pronto ou não
+Feito: a tabela de erros com etiquetas existe, recusa erro sem etiqueta e lista os erros possíveis de um serviço.
+Todas as etiquetas continuam "proposta" até o Samuel confirmar. Rodada do GitHub: item 4.
+
+### 2. As provas 1 a 4 (`tests/test_erros.py`, 53 casos)
+- **Na partida (commit `2ae0fcbc`, testes escritos antes do código):** todas falham; a coleta para com
+  `ImportError: cannot import name 'erros' from 'regras_dos_agentes'`.
+- **Agora:** 53 passaram no PC.
+- As três listas devolvidas, iguais às escritas no teste antes do código:
+  - (a) conserto do girar (`ui/tela_conferir.py`, `core/girar.py`; conserto de ferramenta) → 22: E01, E02, E03, E04,
+    E05, E06, E07, E09, E12, E17, E18, E19, E20, E21, E22, E23, E26, E28, E29, E30, C0-ag-1, C0-ger-1.
+  - (b) atualizador (`core/windows.py`, `atualizacao.py`; windows) → 19: E01, E02, E05, E08, E09, E10, E11, E12, E13,
+    E14, E15, E20, E21, E22, E23, E29, E30, C0-ag-1, C0-ger-1.
+  - (c) só documentos (`docs/plano/CONSTRUCAO-2026-11-30.md`; documentos) → 12: E20, E21, E22, E23, E24, E27, E28,
+    E29, E30, E31, C0-ag-1, C0-ger-1. Sem o E18 e sem nenhum erro só de tela.
+- Prova 2: erro sem `arquivos`, sem `servicos`, com a lista vazia ou sem a chave é recusado, e o motivo diz o código
+  do erro e o campo. O `acrescentar` recusa e o arquivo fica igual, byte a byte. Com dados recusados,
+  `erros_possiveis` não lista nada.
+- Prova 3: 33 erros (E01 a E31 em ordem, mais C0-ag-1 e C0-ger-1), todos com as duas etiquetas. Os 31 códigos batem
+  com a tabela da triagem, e o catálogo aponta só para códigos que existem.
+- Prova 4: `conferir` de todos os erros, sem filtro, não acha nada. Etiqueta fora do vocabulário e tipo fora da lista
+  são recusados. Roda no GitHub junto com o resto.
+
+### 3. A proposta das etiquetas
+`relatorios/construcao-2026-12-01/passo3/proposta-das-etiquetas.md` e `.html`. O `.pdf` também foi gerado, mas o
+`.gitignore` deixa PDF de relatório fora do git: ele está só na cópia. A proposta é gerada dos dados por
+`python -m regras_dos_agentes.erros proposta`, então as contagens saem do programa. **33 linhas, as 33 "proposta"**,
+esperando o Samuel. Depois do "sim" dele: trocar `"proposta"` por `"confirmada"` no `erros.json`, aplicar o que ele
+pedir e rodar `python -m regras_dos_agentes.erros conferir`.
+
+### 4. Como ligar no formulário e na trava, depois do passo 2; a rodada do GitHub
+- **O que o passo 2 importa (sem copiar):** a constante `regras_dos_agentes.erros.TIPOS_DE_SERVICO` (as chaves são
+  os 8 nomes) e a função `regras_dos_agentes.erros.normalizar_tipo(texto)`. A função devolve o nome na forma da
+  lista, ou levanta `erros.Recusado` com os tipos que existem na mensagem.
+- **Na trava da ordem:** o campo "tipo de serviço" passa por `normalizar_tipo`. A trava chama
+  `erros.erros_possiveis(dentro, tipo, raiz)` e confere que o campo "Erros possíveis deste serviço" tem todos os
+  códigos devolvidos; se faltar algum, barra.
+- **No formulário da entrega:** em `formulario.py`, perto da linha 676, que já chama
+  `tabela_arquivos.etiquetas_do_trabalho(pedido.arquivos, raiz)`, chamar
+  `erros.erros_possiveis(pedido.arquivos, tipo_da_ordem, raiz)`. Para cada erro devolvido, a pergunta "como você
+  evitou: <nome>", com resposta obrigatória e prova citada (teste ou commit). O prefixo `novo:` e a pasta do
+  relatório já são aceitos como no pedido.
+- **A lista inteira no GitHub:** já roda (`tests/test_erros.py`, prova 4).
+- **Rodada do GitHub:** 46665835469, no ramo `passo3-erros-2026-12-01`. Resultado: RESULTADO-DA-RODADA.
+
+### 5. Prova de leitura e decisões
+A prova de leitura está no topo deste arquivo. Como cumpri cada decisão:
+- **Plano 2.10 (D-898):**
+  - cada erro tem etiqueta de arquivos e de tipo (`erros.json`);
+  - erro sem etiqueta não entra (`conferir`, prova 2);
+  - um programa lista só os possíveis (`erros_possiveis`, prova 1);
+  - a lista inteira roda no GitHub (prova 4);
+  - "na entrega conferem-se só esses": a ligação no formulário está descrita no item 4 e depende do passo 2, como a
+    ordem manda.
+- **Passo 3, item 1:** etiquetas tiradas da coluna "3 exemplos" (onde cada exemplo aconteceu: tela, atualizador,
+  porteiro, Central…), marcadas "proposta", com a proposta em lote para a Central.
+- **D-910:** C0-ag-1 e C0-ger-1 estão na tabela, com etiqueta (prova 3).
+- **D-803/D-804:** o catálogo ganhou só uma linha por família e por erro novo, apontando para o código; nada foi
+  reescrito. `conferir_memoria.py` diz "Tudo certo." e `test_conferir_memoria.py` passa (11).
+- **D-605:** nenhum teste antigo mudou. `tabela_arquivos.py` não precisou de linha nova: `erros.json`, `erros.py` e
+  `tests/test_erros.py` já caem em `regras_dos_agentes/*` e `tests/*`. `test_conferencias_pacote.py` passa (26).
+- **D-793:** nenhum agente aberto.
+- **D-767:** os testes não usam peça de mentira; leem o disco e o git de verdade.
+- **D-888:** só a cópia `passo3`; nada fora do "Dentro"; nenhuma janela; nada gravado na Central.
+
+Os erros possíveis deste serviço (da ordem) e como evitei cada um:
+- **E05:** os dados ficam num lugar só (`erros.json`). O vocabulário é importado (teste:
+  `VOCABULARIO is catalogo.ETIQUETAS`). A conta "arquivos → etiquetas" é a da tabela, chamada. O catálogo e a triagem
+  são conferidos contra os dados por teste.
+- **E12:** os testes chamam `erros_possiveis`, `conferir` e `acrescentar` e conferem o que eles devolvem.
+- **E14:** tipo fora da lista é recusado, inclusive "todos" (teste).
+- **E15:** uma função só, `normalizar_caminho`, com teste para barra invertida, maiúscula, `./`, aspas, barra
+  dobrada, caminho absoluto dentro da cópia (também em maiúsculas), espaço, `..`, outro disco e `/d/...`.
+- **E16:** teste de que o serviço de documentos não recebe nenhum erro só de tela.
+- **E29:** as contagens da proposta saem dos dados (teste).
+- **E10 e E20 a E23:** nada dado como feito sem rodar; nada apagado; nenhuma janela; nenhum agente; commit e push a
+  cada parte.
+
+Caminho → função: `listar` (linha de comando) → `erros_possiveis`; `conferir` → `carregar` → `conferir`;
+`acrescentar` → `acrescentar` → `carregar` + `conferir`; `proposta` → `texto_da_proposta`. Os testes chamam as mesmas
+funções.
+
+### 6. O que não deu para conferir, perguntas, ideias e bugs
+- **Ressalvas:**
+  - As etiquetas são proposta minha, tirada dos exemplos da triagem; o Samuel ainda não viu.
+  - A proposta não tem print: é uma tabela de texto, sem tela do programa. Pela regra do print (§11.13, regra 3), a
+    gerente decide se precisa de imagem.
+  - Os exemplos da proposta vêm da tabela da triagem e do catálogo, reescritos em palavras simples. Não reabri cada
+    fonte original.
+  - `normalizar_caminho` recusa caminho de outro disco no Windows. Num Linux, "C:\..." viraria caminho relativo. O
+    projeto só roda no Windows; fica anotado.
+  - O PC está lento: importar `regras_dos_agentes` leva cerca de 7 s, e a primeira rodada destes testes levou 2 min,
+    com outros agentes no computador; a segunda levou 14 s.
+- **Perguntas para o Samuel:** nenhuma além da proposta das etiquetas, que a gerente leva à Central.
+- **Ideias para a Lista de espera:** quando o passo 4 juntar as linhas de comando, `listar` pode virar subcomando de
+  `python -m regras_dos_agentes`.
+- **Bugs:** nenhum visto.
