@@ -82,8 +82,10 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (a gerente escrev
   s, anotar e propor ao Samuel o que cortar — não desligar."
 - **D-791** (o porteiro e a lista de exceções; "sim" dele de 19/11). **D-807:** o conjunto inteiro dos testes roda no
   GitHub antes de juntar.
-- **D-830** (a trava dos donos, 23/11): "a trava não pergunta 'este import é permitido?', pergunta 'quem é o dono desta
-  capacidade?'".
+- **D-830** (o atualizador refeito num desenho simples, 23/11). A trava dos donos veio dessa obra; a frase "a trava não
+  pergunta 'este import é permitido?', pergunta 'quem é o dono desta capacidade?'" é do Fable, colada pelo Samuel, e
+  está registrada no cabeçalho de `tests/test_trava_windows.py`, não no Livro (corrigido pela gerente em 01/12, achado
+  do agente do passo 2: a ordem dava a frase como se fosse da D-830).
 - **D-888**, regras desta conversa (30/11): "Um passo por vez. Nada 'por enquanto'." · "Toda pergunta para mim: curta,
   sem código nem número de decisão no texto, com 'o que você escolhe' no fim."
 - **D-605** (03/11): "nenhuma função nova [...] pode alterar o que já está escolhido e testado". **D-793:** sem
