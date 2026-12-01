@@ -3,6 +3,17 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
+## PAUSA 01/12
+
+- **Onde parou:** a Entrega está completa e enviada à gerente. Último commit de conteúdo: `da8f732d`, já no GitHub.
+  A rodada do GitHub 46686497632 terminou verde. Nenhuma rodada está disparada.
+- **O que falta, em ordem:** nada deste passo. Depois, conforme a gerente:
+  1. a conferência por um verificador novo;
+  2. a resposta do Samuel à pergunta da busca de página;
+  3. o "sim" para ligar e a prova final da gerente (roteiro na Entrega, item 5);
+  4. as pendências para depois das junções dos passos 1 e 3.
+- **Pela metade sem gravar:** nada. A cópia está limpa.
+
 ## Situação agora (01/12/2026, ~12:40)
 
 **Entregue (seção "Entrega" no fim).** A gerente respondeu à parada 2 (P1 a P5) e mandou seguir; o acréscimo está feito
