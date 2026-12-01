@@ -205,3 +205,17 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
     começo de uma chave (o cabeçalho, que não é secreto) e dois pedaços de 11 letras, usados na busca.
 - Aviso dado a ele: a chave continua valendo no site do Epidemic Sound até ele gerar outra; a ligação do Claude Code
   com o Epidemic Sound deixou de existir.
+
+### 30/11/2026 — o programa abriu pelo atalho "(desenvolvimento)"; resumo final do passo 0
+- O Samuel abriu pelo atalho "(desenvolvimento)" (pasta principal, ramo único) e respondeu "sim" a "veja se o
+  programa abre e mostra os seus livros". O Livro (até a D-915) foi conferido pela gerente.
+- **Resumo do passo 0:** trazidos do `fase-1` 1.200 arquivos iguais e 3 juntados à mão (CLAUDE.md, plano antigo,
+  ficha 2.1 da memória); os 10 da triagem; a cópia do plano dele (785 arquivos) em `historico/plano-24-09-2026/`, sem
+  segredo. Não trazidos: 7 já iguais, `.claude/m.txt`, `relatorios/disco-c/` (apagada), `rodar_suite_por_arquivo.py`
+  (passo 4). Provas: inventário conferido por outro agente; a junção conferida por um agente novo (tudo bate; 25
+  números do Livro pulados desde 27/10); nenhum arquivo do programa mudou; GitHub 46535351439 aceito; o programa
+  abriu. A pasta principal no `obra-2026-10-26`; o `fase-1` guardado em `0c2ad709`. Decisões D-888 a D-915 no Livro.
+- **Pendências pequenas (para perguntar ao Samuel, uma por vez):** o lugar da vistoria de segurança no plano; apagar o
+  `abrir.vbs` do atalho antigo e a pasta `dados-teste-rodada-de-consertos`; apagar o arquivo do agente da junção fora
+  do projeto (`C:\Users\fotog\AppData\Local\Temp\orig_rodar.py`); se a pasta `plano-24-09-2026` fora do git continua
+  viva (CLAUDE.md §10.4 e §11.1); tirar as cópias de trabalho `juncao` e `obra-juncao` (a segunda já fora do ramo).
