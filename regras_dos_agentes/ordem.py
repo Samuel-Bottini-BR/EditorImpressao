@@ -608,10 +608,16 @@ def _palavras_na_fonte(livro: Livro, numero: str, palavras: str, raiz: Path) -> 
 
     As ordens copiam às vezes a frase inteira do documento de origem (ex.: o plano da construção), e o Livro guarda só
     um pedaço com "[...]". A fonte vale só se é a que o Livro cita naquela decisão (o Livro continua mandando).
+
+    Uma ordem de serviço (`ORDEM*.md`) nunca é fonte das palavras do Samuel (volta 2): desde a resposta P-A, a linha do
+    "pode" no Livro cita o caminho da ordem; sem esta regra, a própria ordem validaria qualquer citação ao lado daquele
+    número. A ordem é quem cita, não de onde as palavras vêm. Arriscado: tirar esta regra (o furo volta).
     """
     if _junta(palavras) in _junta(livro.linhas.get(numero, "")):
         return True
     for citado in re.findall(r"`([^`]+\.md)`", livro.linhas.get(numero, "")):
+        if Path(citado).name.upper().startswith("ORDEM"):
+            continue
         fonte = Path(raiz) / citado
         if fonte.is_file() and _junta(palavras) in _junta(fonte.read_text(encoding="utf-8", errors="replace")):
             return True
