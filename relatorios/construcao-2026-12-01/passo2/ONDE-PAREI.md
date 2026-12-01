@@ -212,8 +212,9 @@ inteira: "Ver acima." (com ponto), "A fazer.", "Idem." não casam; "pendente" e 
    jeito, mas é mais que "só a função de vazio": **pergunta P-C**.
 **Medido antes e depois (só leitura, a regra nova num programinha à parte):** todas as seções de todos os `ONDE-PAREI*.md`
 e relatórios de quem quebra da pasta principal — **114 arquivos, 1.213 seções: nenhuma muda** (nem "vazio", nem "não se
-aplica"). Nenhum campo das ordens de prova e reais muda. A medida nas cópias de trabalho (203 pastas) ainda rodava quando
-parei; o resultado vai na Entrega se terminar.
+aplica"). E em **todos os ramos locais** (os `ONDE-PAREI*.md` e relatórios de quem quebra guardados em commit em
+qualquer ramo, cada conteúdo uma vez): **186 arquivos, 1.856 seções: nenhuma muda**. Nenhum campo das ordens de prova
+e reais muda. (O que está só nas pastas das cópias, sem commit, não medi: as 203 cópias demoravam demais.)
 
 ### M5 — na entrega, a pasta inteira das ordens fica liberada
 
