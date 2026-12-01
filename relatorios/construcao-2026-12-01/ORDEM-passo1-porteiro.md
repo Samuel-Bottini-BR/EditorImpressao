@@ -20,7 +20,7 @@ configuração do git `core.hooksPath = ganchos` (hoje vazia, conferido em 01/12
 Não se aplica (não é conserto de raiz).
 
 ## Dentro
-Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\passo1`, ramo `passo1-porteiro-2026-12-01`:
+Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1`, ramo `passo1-porteiro-2026-12-01`:
 - `ganchos/` (o `pre-commit` e o que precisar ao lado dele);
 - `regras_dos_agentes/porteiro.py`, `regras_dos_agentes/porteiro_mudancas.py`, `regras_dos_agentes/excecoes.py`
   (só se a medida de tempo ou a trava dos donos pedir; mudança na lista de exceções só com o "sim" do Samuel);
@@ -41,7 +41,7 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\passo1`, ramo
   barrados no meio do serviço. **O agente prova tudo numa cópia descartável** (um `git clone` numa pasta temporária,
   ou o `regras_dos_agentes/repositorio_de_prova.py`) e **não liga na pasta principal**. A gerente liga depois da
   conferência, com o "pode" do Samuel.
-- Git: só na cópia `passo1`. Proibido `switch`, `reset`, `merge`, `rebase`, `stash`, `clean`, `worktree add/remove`,
+- Git: só na cópia `construcao-passo1`. Proibido `switch`, `reset`, `merge`, `rebase`, `stash`, `clean`, `worktree add/remove`,
   `push --force`, `--no-verify`. Nenhuma janela na tela do Samuel. Não abre outros agentes.
 
 ## Prova que falha antes e passa depois
@@ -66,7 +66,7 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (a gerente escrev
 
 ## Cabeçalho
 - **Papel do agente:** `implementador` (aberto pelo nome do papel; sem a ferramenta de abrir agente, D-793).
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo1`.
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1`.
 - **Ramo:** `passo1-porteiro-2026-12-01`, tirado do `obra-2026-10-26`.
 - **Commit de partida:** a ponta do `obra-2026-10-26` com esta ordem (no pedido).
 - **Modelo e esforço:** Opus 5.5, esforço médio; sobe para alto se a primeira tentativa falhar (plano 2.9).

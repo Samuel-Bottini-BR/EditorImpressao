@@ -24,7 +24,7 @@ Não se aplica (não é conserto de raiz). As peças antigas que ficaram sem uso
 (`pedido.py`, `montar_pacote.py`) e o formulário da entrega (`formulario.py`) (plano 2.10).
 
 ## Dentro
-Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\passo2`, ramo `passo2-trava-2026-12-01`:
+Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`, ramo `passo2-trava-2026-12-01`:
 - `regras_dos_agentes/ordem.py` (novo; com a própria linha de comando: `python -m regras_dos_agentes.ordem conferir
   <arquivo>`, para não mexer no `__main__.py`, que é ponto comum com os passos 1 e 3);
 - `.claude/settings.json` (novo) e, se preciso, um arquivo chamado pelo gancho em `.claude/` (ex.: `.claude/ganchos/`);
@@ -38,9 +38,9 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\passo2`, ramo
   arquivos `pedido.py`, `montar_pacote.py`, `formulario.py`, `tabela_arquivos.py`: **só leitura** (importar pode). Se
   precisar mudar um deles: parar e perguntar à gerente.
 - **O `.claude/settings.json` da pasta principal e o do usuário** (`C:\Users\fotog\.claude\`): não se cria nem se mexe.
-  O gancho só existe na cópia `passo2` até a lista campo a campo ser aprovada e a gerente juntar.
+  O gancho só existe na cópia `construcao-passo2` até a lista campo a campo ser aprovada e a gerente juntar.
 - `.claude/agents/*.md`: não muda (é do passo 4).
-- Git: só na cópia `passo2`. Proibido `switch`, `reset`, `merge`, `rebase`, `stash`, `clean`, `worktree add/remove`,
+- Git: só na cópia `construcao-passo2`. Proibido `switch`, `reset`, `merge`, `rebase`, `stash`, `clean`, `worktree add/remove`,
   `push --force`, `--no-verify`. Nenhuma janela na tela do Samuel. Não abre outros agentes.
 
 ## Prova que falha antes e passa depois
@@ -68,7 +68,7 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (no pedido).
 
 ## Cabeçalho
 - **Papel do agente:** `implementador` (aberto pelo nome do papel; sem a ferramenta de abrir agente, D-793).
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2`.
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`.
 - **Ramo:** `passo2-trava-2026-12-01`, tirado do `obra-2026-10-26`.
 - **Commit de partida:** a ponta do `obra-2026-10-26` com esta ordem (no pedido).
 - **Modelo e esforço:** Opus 5.5. **Esforço: espera a escolha do Samuel** (pendência da seção 6 do plano, passo 2:
