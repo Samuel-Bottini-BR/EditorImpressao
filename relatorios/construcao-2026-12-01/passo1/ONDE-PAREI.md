@@ -3,7 +3,7 @@
 Agente: implementador (Opus 5.5, esforço médio). Cópia: `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1`,
 ramo `passo1-porteiro-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo1-porteiro.md`.
 
-**Situação agora (01/12/2026, 11h): código feito, testes passando no PC, rodada do GitHub 46674401938 disparada.
+**Situação agora (01/12/2026, ~12h): VOLTA 2 — PARADO antes do código, esperando a gerente (seção "VOLTA 2", no fim). A volta 1:
 A "Entrega" está no fim deste arquivo.** (A parada do passo 2 foi conferida pela gerente; respostas mais abaixo.)
 
 ## Prova de leitura
@@ -372,3 +372,145 @@ Para desligar (só com o "pode" do Samuel; o plano proíbe desligar por "barrou 
 **Bugs para a Lista de bugs:** nenhum achado no código. Observação de ambiente (01/12, 10:33–10:51): com outro agente
 criando a cópia de trabalho dele (`git worktree add` + `git reset --hard`), o disco do PC ficou tão disputado que copiar
 1.000 arquivos levou 5,7 min (no PC quieto, 0,7 s). Vale para quem mede tempo com mais de um agente rodando (E19).
+
+
+## VOLTA 2 (01/12/2026, depois da conferência `conferencia.md`, commit 26cc2b58: "NÃO ESTÁ PRONTO")
+
+Pedido da gerente: "Volta 2, mesmo escritor (D-815), mesma ordem e mesmo 'Dentro'. Pela D-842, todo achado sai
+consertado. Antes do código, escreva no ONDE-PAREI, achado por achado, a causa, as opções (a mais simples primeiro,
+D-819) e a escolha."
+
+**Situação: PARADO antes do código.** Os achados 1 e 2 pedem arquivo fora do meu "Dentro" ou mudança em teste antigo;
+a gerente pediu para parar e dizer qual arquivo e por quê. Os achados 3 a 7 cabem no "Dentro" e esperam junto, para
+entrar no mesmo conserto.
+
+### Achado 1 (médio) — a trava lê a pasta; o commit é o índice
+
+**Causa.** `tests/test_trava_windows.py` lê a lista do git (`git ls-files`, que dentro do gancho já é o índice do commit)
+mas lê o TEXTO de cada arquivo da pasta (`_ler_da_pasta`: `(RAIZ / caminho).read_text`). A minha conferência B1 só
+olhava os arquivos que estão no commit; um `.py` mudado só na pasta (fora do commit) muda o que a trava lê. Daí os dois
+lados que o conferente provou: grava `ctypes` que a trava não viu (o `main.py` da pasta já não importava o arquivo), e
+barra um commit certo por causa de um `ctypes` em andamento noutro arquivo.
+
+**Opções (a mais simples primeiro):**
+- **A. Estender o "ponha tudo no commit" a qualquer `.py` mudado na pasta**, esteja ou não no commit (e também `.py`
+  apagado só na pasta). Mais simples: só muda a conta em `ganchos/trava_dos_donos.py` (Dentro). Nunca grava o que não
+  conferiu (com a pasta igual ao índice para todo `.py`, a trava lê exatamente o commit). **Mas barra trabalho certo à
+  toa**: o agente que grava um `.md` não é afetado (a trava nem roda), porém o que grava um `.py` certo com outro `.py`
+  em andamento fora do commit é barrado e tem de guardar a mudança antes. Tempo: o de hoje (6 a 9 s).
+- **B. Rodar a trava sobre uma cópia do que vai no commit.** O gancho tira do índice (o do commit, inclusive no
+  `commit -a` e no `commit <arquivo>`, porque o git passa o índice certo ao gancho) todos os `.py`/`.pyw` para uma
+  pasta temporária (`git checkout-index --stdin --prefix=<pasta>/`), e roda a mesma trava ali, com
+  `GIT_DIR` = o repositório e `GIT_WORK_TREE` = a pasta temporária (assim o `git ls-files` da trava lista o índice do
+  commit, e o texto vem da cópia do índice). Nada da trava muda. Nunca grava o que não conferiu e não barra trabalho em
+  andamento fora do commit. A B1 sai (fica sem razão: a trava passa a ler o índice). Protótipo feito agora, na minha
+  cópia: 1.003 arquivos tirados do índice em **0,6 a 0,7 s**; a trava rodando assim: **42 passaram, 3 pendências
+  puladas** (igual à pasta). Tempo total: o de hoje + ~0,7 s.
+- (A trava ler o índice por conta própria: mudaria `tests/test_trava_windows.py`, teste antigo; fora.)
+
+**Escolha: B** (é a que a gerente pediu: "nunca grava o que não conferiu e não barra trabalho certo à toa").
+
+**O que B precisa fora do meu Dentro:** duas conversas novas com o git, que pela regra de uma peça só (§11.12, ponto 1)
+moram em `regras_dos_agentes/conversa_com_o_git.py`:
+1. `exportar_do_indice(raiz, caminhos, destino)`: `git checkout-index -z --stdin --prefix=<destino>/` (só lê o índice e
+   escreve na pasta nova; não mexe no índice: sem `-u`);
+2. `pasta_do_git(raiz)`: `git rev-parse --absolute-git-dir` (para o `GIT_DIR` da trava; numa cópia de trabalho é
+   `.git/worktrees/<nome>`).
+A outra saída seria o shell do gancho chamar esses dois comandos direto (ele já fala com o git direto, por rodar antes
+de achar o Python), mas aí a lógica fica metade no shell e metade no Python; prefiro a peça única. **Pergunta 1 à
+gerente: posso acrescentar essas duas funções (só elas) em `conversa_com_o_git.py`?**
+
+A pasta temporária: criada com `tempfile.mkdtemp` (nova, nunca junção) e apagada no fim pelo próprio gancho (é do
+programa, como a pasta temporária do pytest). Se não der para criar ou tirar do índice: código 3, "não deu para
+conferir".
+
+**Testes (falham no código de agora, passam depois):** os dois lados do conferente, numa cópia descartável:
+(i) `ctypes` no `core/aquecimento.py` no commit + o import dele tirado do `main.py` só na pasta → **barrado**;
+(ii) um `.py` certo no commit + `ctypes` em andamento no `core/aquecimento.py` fora do commit → **passa**. E o 5d de
+hoje (B1) muda de sentido: passa a provar que o commit certo com o arquivo mudado de novo na pasta **passa** e que a
+trava leu o que foi gravado. (O 5d é meu, desta tarefa, ainda não aceito: não é teste antigo.)
+
+### Achado 2 (médio) — "repositório que nunca teve a trava não tem o que rodar" é desvio
+
+**Causa.** Pus essa regra para os 12 testes antigos de `tests/test_conferencias_antes_do_commit.py` voltarem a passar.
+O conferente mostrou que, na prática, ela só dispara na cópia pequena deles e num repositório em que a trava foi
+apagada com `--no-verify` (aí desliga a trava para sempre, só com uma frase).
+
+**Tirar o desvio (trava ausente barra, código 3) quebra 3 dos 12 testes antigos**, conferido lendo o arquivo:
+`test_o_gancho_deixa_passar_o_commit_certo` (grava `core/certo.py` e espera passar),
+`test_o_gancho_le_o_que_vai_no_commit_e_nao_a_pasta` (grava `core/a.py` certo e espera passar) e
+`test_com_a_lista_ainda_proposta_o_gancho_nao_barra_e_diz_isso` (grava `core/novo.py` com a lista proposta e espera
+código 0). Os outros 9 continuam (barram pelo porteiro antes, ou só gravam `.md`/`.json`).
+
+**Onde a cópia de prova deles é montada:** no próprio arquivo de teste, `fazer_repo` (em
+`tests/test_conferencias_antes_do_commit.py`): copia `regras_dos_agentes/` e só o `ganchos/pre-commit`, cria um `.venv`
+sem bibliotecas (sem pytest) e grava `atualizacao.py`, `docs/plano/DECISOES.md` e a lista. Usa
+`RepositorioDeProva.novo` (`regras_dos_agentes/repositorio_de_prova.py`) só para o `git init` e o remoto.
+
+**Opções:**
+- **A. Mudar o `fazer_repo` dos 12 testes antigos** para a cópia deles levar a trava e um Python com pytest. Não
+  resolve sozinho: com a trava de verdade numa cópia pequena, a catraca falha (os 34 lugares da lista congelada não
+  existem lá) e o commit certo é barrado do mesmo jeito. Teria de levar o programa inteiro, como o
+  `test_porteiro_liga.py` faz. E é mudar teste antigo (D-605; a K11 cobra a decisão citada no commit).
+- **B. Mudar `regras_dos_agentes/repositorio_de_prova.py`** (fora do Dentro) para montar a trava junto: mesmo problema
+  da catraca, e faria toda prova que usa o repositório de prova (as do porteiro, do juiz, do formulário) carregar a
+  trava; mexe em peça de outras provas. Descartada.
+- **C. Os 3 testes antigos passam a esperar "barrado: não deu para conferir (a trava não existe)"** em vez de "passa".
+  É a mudança mínima e diz a verdade: numa cópia sem a trava, commit de código não é conferido. Mas é mudar teste antigo
+  (D-605): precisa do "pode" (da gerente/Samuel) e do commit citando a decisão.
+- **D. O gancho só chamar a trava quando o commit mexe em código que vai para o programa** (o fechamento a partir do
+  `main.py`): na cópia pequena não há `main.py`, então não há o que conferir. Mas é o mesmo desvio com outro nome (apagar
+  o `main.py` com `--no-verify` desliga), e a conta do fechamento mora na trava (teste). Descartada.
+
+**Minha sugestão: C**, com a frase "não deu para conferir: a trava dos donos não existe nesta cópia". **Pergunta 2 à
+gerente: posso mudar esses 3 testes antigos (só o resultado esperado), citando no commit a decisão que autoriza? Ou
+prefere outro caminho?** Arquivo fora do meu Dentro: `tests/test_conferencias_antes_do_commit.py`.
+
+### Achado 3 (pequeno) — falta `ganchos/trava_dos_donos.py`
+
+**Causa.** O gancho chama `python -m ganchos.trava_dos_donos` sem conferir que o arquivo existe; o Python sai com o
+código 1 dele e "No module named ...". **Opção única (simples):** o shell confere `[ -f ganchos/trava_dos_donos.py ]`
+antes; se faltar, "Trava dos donos: não deu para conferir: a peça da trava sumiu (ganchos/trava_dos_donos.py);
+recupere-a do último commit (git checkout HEAD -- ganchos/trava_dos_donos.py)" e código 3. Barra também commit de
+documento (sem a peça não dá para decidir se precisa); escrito na mensagem. Teste: apagar a peça na cópia descartável →
+código 3 e a frase. Dentro.
+
+### Achado 4 (observação) — pular pelo ambiente (`GIT_CONFIG_*`)
+
+Sem conserto no PC (como o `--no-verify`). Vai no "Como ligar": quem garante é o GitHub.
+
+### Achado 5 (pequeno) — o print
+
+A legenda do `medida/commit-barrado.png` (e a do relatório) passa a dizer: "imagem montada a partir da saída de verdade
+do terminal (texto copiado do comando), não é foto da janela". Refaço o print depois do conserto, com o gancho novo.
+
+### Achado 6 — o "Como ligar"
+
+Acrescento: (1) cópias de ramos sem a pasta `ganchos/` não são conferidas e o git não avisa; (2) depois de ligar,
+commits de código levam ~6 a 10 s; com a escolha B do achado 1, trabalho em andamento fora do commit NÃO barra; (3) o
+pulo pelo ambiente (achado 4) e o `--no-verify`: quem garante é o GitHub.
+
+### Achado 7 — `git commit -a` e `git commit <arquivo>`
+
+Testes novos na cópia descartável: `commit -a` com `ctypes` no `core/aquecimento.py` → barrado; `commit <arquivo>` de um
+`.py` certo com `ctypes` em andamento noutro arquivo → passa (com B, a trava lê o índice temporário que o git monta).
+Uso `git commit -a` e `git commit -- <arquivo>` pelo git do sistema no teste (a peça do git não tem essas duas formas;
+`commit_de_tudo` faz `add -A` + `commit`, que não é o mesmo caminho). **Pergunta 3 à gerente:** posso acrescentar à peça
+`conversa_com_o_git.py` (ou ao `repositorio_de_prova.py`) uma função `commit_com_opcoes(raiz, mensagem, *opcoes)` para
+esses dois commits, ou o teste chama o git direto (a K25 aceita `git commit`)? Sugestão: a função no
+`repositorio_de_prova.py` (é ali que moram os commits de prova), se a gerente puser o arquivo no Dentro; se não, junto
+das outras duas em `conversa_com_o_git.py`.
+
+### Perguntas para a gerente (resumo)
+
+1. Achado 1, escolha B: posso acrescentar `exportar_do_indice` e `pasta_do_git` em `regras_dos_agentes/conversa_com_o_git.py`?
+2. Achado 2: posso mudar o resultado esperado de 3 testes antigos de `tests/test_conferencias_antes_do_commit.py`
+   (opção C), citando a decisão no commit? Ou outro caminho?
+3. Achado 7: onde mora o commit com `-a` e com `-- <arquivo>` (`repositorio_de_prova.py` ou `conversa_com_o_git.py`)?
+
+Nada disso é pergunta para o Samuel, a não ser que a gerente ache que a opção C do achado 2 (mudar teste antigo) precise
+do "sim" dele (D-605).
+
+**Sobra minha fora do projeto (não apaguei, regra de 29/09):** `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\`
+(1.003 `.py` tirados do índice da minha cópia, para o protótipo de tempo do achado 1; criada por mim às ~11:55). Pode ser
+apagada; quem decide é a gerente. O outro protótipo ficou no scratchpad da sessão.
