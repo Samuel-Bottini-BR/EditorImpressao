@@ -32,7 +32,7 @@ do git de todos os ramos e da Central lida às ~02h UTC de 01/12. Relógio do PC
 3. **Regras desta conversa, dele (30/11), que continuam:** "Um passo por vez. Nada 'por enquanto'." · "Toda pergunta
    para mim: curta, sem código nem número de decisão no texto, com 'o que você escolhe' no fim." · nenhum agente sem
    ordem de serviço em arquivo e o "pode" dele ao resumo dela (A5, D-907).
-4. **Pergunta aberta no chat, sem resposta** (01/12 ~02h01 UTC; ele perguntou se o checkpoint funcionava e pediu o
+4. **Pergunta aberta no chat, sem resposta** (01/12 02h02 UTC; ele perguntou se o checkpoint funcionava e pediu o
    checkpoint): **"O que você escolhe: faço assim?"** — a proposta: enquanto ele dorme, a gerente escreve as ordens de
    serviço dos passos 1, 2 e 3 (sem abrir agente, sem mudar o programa) e amanhã ele lê e responde tudo de uma vez (o
    "pode" de cada ordem e as 5 coisas pequenas do §5).
@@ -102,7 +102,7 @@ crítico (Opus alto, proposta), camada de IA na trava; Central — os 2 itens qu
   Python 0xC0000005 em `test_decisoes_par_escolhe_e_arrasta.py`, nova); o código do programa é idêntico ao da rodada
   verde de 26/11 (`0e186cc9`). Aceita como prova (D-913); as duas na Lista de bugs (30/11) como candidatas do passo 7.
 - **Troca:** `obra-2026-10-26` avançou direto para a junção; a cópia `obra-juncao` saiu do ramo (`--detach`, guardada);
-  a pasta principal passou para o `obra-2026-10-26`. Um `.git/index.lock` vazio das 15:45 (de um `git status --ignored`
+  a pasta principal passou para o `obra-2026-10-26`. Um `.git/index.lock` vazio das 15:45 locais (19:45 UTC; de um `git status --ignored`
   da gerente, interrompido por ela) travou a 1ª tentativa; sem git rodando, ela o tirou. O atalho "rodada de consertos"
   foi apagado (D-915). **Ele abriu o programa pelo atalho "(desenvolvimento)": abriu.**
 - **Livro:** D-888 a D-915; D-797 "substituída pela D-901"; D-881 "substituída pelo plano da construção"; D-884 com "o
@@ -124,7 +124,7 @@ Code com o Epidemic Sound deixou de existir.
 ## 5. Perguntas em aberto e pendências (nenhuma é conserto)
 
 - **A do §0.4** (as ordens dos passos 1 a 3 enquanto ele dorme).
-- **As 5 coisas pequenas** (ditas a ele às ~01h59 UTC): (1) em que parte do plano entra a vistoria de segurança; (2)
+- **As 5 coisas pequenas** (ditas a ele às 02h00 UTC): (1) em que parte do plano entra a vistoria de segurança; (2)
   apagar `D:\programas\EditorImpressao-arquivos\atalho-rodada-de-consertos\abrir.vbs` e a pasta
   `dados-teste-rodada-de-consertos`; (3) apagar `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py` (do agente da junção);
   (4) se a pasta do plano fora do git (`plano-24-09-2026`) continua sendo onde ele edita (CLAUDE.md §10.4 e §11.1 dizem
@@ -136,6 +136,15 @@ Code com o Epidemic Sound deixou de existir.
   conserto?" (os dois defeitos da caixinha "Testes à distância" na 1.1.0 viraram candidatos do passo 7, D-909, mas o
   aviso ao Kaique não foi respondido).
 - O Livro tem duas cópias pelo CLAUDE.md §11.1: a de `plano-24-09-2026` **não foi atualizada** (ver a coisa pequena 4).
+- **Perguntas do resumo de abertura (30/11 18:53 UTC) que ele não respondeu** (achadas pelo conferente do checkpoint):
+  "A regra 'nesta entrega a senha não liga nada' vale também para essa caixinha das Configurações? Ainda não tinha sido
+  perguntado a você." · "O Kaique já instalou a versão 1.1.0?" · "Quando você refez o passo 1, em 26/11, a pergunta do
+  Windows do programa veio no meio da tela?"
+- **De antes (PARTE -47 §0.5), continuam abertos:** os testes que esperam ele (girar com a capa aberta; a folha
+  espremida com a Mão; "Livros recentes" depois do F1); a arrumação (`C:\EditorImpressaoProva`, 8,5 GB; as worktrees
+  velhas); os 4 problemas do "Tirar o fundo" (14/11). **Atenção:** esses testes eram feitos pelo atalho "rodada de
+  consertos", que saiu (D-915); o "(desenvolvimento)" usa a pasta de dados de verdade dele. Onde testar agora ainda
+  não foi decidido (perguntar quando o teste vier). Pelo plano da construção, os defeitos entram no passo 7.
 
 ## 6. Decisões desta sessão
 
@@ -168,8 +177,10 @@ rascunho da conversa. Nada solto na pasta principal (`relatorios/disco-c/` foi a
 
 Nenhum arquivo do programa mudou nesta sessão. Última rodada inteira: GitHub 46535351439 (30/11, ramo da junção,
 código igual a `0e186cc9`): 2 falhas instáveis, aceitas por ele. Antes: GitHub 45776649687 (26/11, verde).
-No PC, nesta sessão, só os testes de documentos: `test_conferencias_pacote.py` 26, `test_conferencias_excecoes.py` 14,
-`test_conferir_memoria.py` 11, `memoria/conferir_memoria.py` "Tudo certo." (rodados pelo conferente da junção).
+No PC, nesta sessão, só os testes de documentos: o agente da junção rodou `test_conferencias_pacote.py` (25 passaram,
+1 falhou: a tabela dos arquivos não conhecia `ferramentas/`; resolvido pela D-911, e a gerente rodou de novo: 26
+passaram), `test_conferencias_excecoes.py` 14 e `test_conferir_memoria.py` 11; o conferente da junção rodou os quatro de
+novo (26, 14, 11, "Tudo certo."); a gerente rodou `memoria/conferir_memoria.py` no checkpoint: "Tudo certo."
 
 ## 10. Próximo passo recomendado
 
