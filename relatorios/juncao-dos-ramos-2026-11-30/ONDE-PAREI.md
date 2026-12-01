@@ -163,3 +163,20 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
   para o passo 4, junto da reescrita das regras (o nome está em `regras_dos_agentes/livro.py` e no workflow dos testes).
 - Pergunta aberta no chat: o atalho "rodada de consertos" depois da troca (abrir a pasta principal com a pasta de
   dados separada, ou sair).
+
+### 30/11/2026 — a troca de ramo feita (item 6, primeira parte; "po0de")
+- Atalho "rodada de consertos": o Samuel escolheu **"2" (o atalho sai)**.
+- Feito pela gerente, nesta ordem:
+  1. `obra-2026-10-26` avançou direto (fast-forward) até a junção: `8c28187e`, no GitHub.
+  2. A cópia `.claude/worktrees/obra-juncao` saiu do ramo (`git switch --detach`), para liberá-lo; fica guardada.
+  3. A pasta principal passou de `fase-1` para `obra-2026-10-26`. Um `.git/index.lock` vazio, das 15:45, impedia a
+     troca: sobra de um `git status --ignored` da gerente, interrompido por ela; sem git rodando, ela o tirou.
+     O `fase-1` ficou intacto em `0c2ad709` (local e GitHub).
+  4. O atalho `Desktop\Editor de Impressao (rodada de consertos).lnk` foi apagado. Ficam, esperando o "sim" dele:
+     `D:\programas\EditorImpressao-arquivos\atalho-rodada-de-consertos\abrir.vbs` e a pasta de dados
+     `D:\programas\EditorImpressao-arquivos\dados-teste-rodada-de-consertos`.
+  5. Conferido: a pasta principal no `obra-2026-10-26` com o `CLAUDE.md` juntado (864 linhas), a cópia do plano em
+     `historico/plano-24-09-2026/`, a triagem; nenhum arquivo do programa diferente da 1.1.0 (`0e186cc9`); `modelos/`
+     no lugar. Única coisa solta: `relatorios/disco-c/` (sai na limpeza).
+- Falta do passo 0: as decisões de 26 a 30/11 no Livro; a limpeza da chave e das permissões; o Samuel abrir pelo
+  atalho "(desenvolvimento)"; o resumo final. (A vistoria de segurança saiu do passo 0.)
