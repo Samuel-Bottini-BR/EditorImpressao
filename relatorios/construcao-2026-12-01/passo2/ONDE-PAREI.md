@@ -160,7 +160,7 @@ PC, um arquivo por vez (01/12, depois do último conserto, `491068ad`):
 | `tests/test_conferencias_formulario.py` | 42 (o teste antigo do "0." passa: ressalva abaixo) |
 | `tests/test_conferencias_pacote.py` | 26 |
 
-GitHub: RODADA_VOLTA3
+GitHub: **46749451938: verde** (01/12): as 5 partes da suíte, os botões e prints da janela real, o juiz do porteiro e o resumo. Testou o commit `491068ad` (todo o código e as provas desta volta); depois dele só mudou este ONDE-PAREI (commits `[skip ci]`). A velocidade não roda: nada em `core/` mudou.
 
 ### 6. Ressalvas e o que decidi
 
