@@ -154,3 +154,12 @@ Nada muda: nenhum arquivo do programa foi tocado, nenhum programa foi aberto.
 - **Não feito:** a cópia do plano do Samuel (`plano-24-09-2026`, CLAUDE.md §10.4) não foi atualizada com essas duas
   linhas nem com o plano juntado; a regra das duas cópias depois da junção ainda não foi decidida.
 - Falta do item 5: o programa abrindo. Pergunta ao Samuel no chat (como fazer a prova).
+
+### 30/11/2026 — a vistoria de segurança sai do passo 0
+- O Samuel, à lista do que falta no passo 0: "a parte 7 pode ficar para outra parte do plano". A vistoria de
+  segurança (Adendo 1, A4: "no fim do passo 0, antes do passo 1") **sai do passo 0**; o lugar novo no plano ainda não
+  foi dito (perguntar quando o passo 0 fechar). Muda o A4 nesse ponto; entra no Livro com as decisões de 26 a 30/11.
+- Também decidido: o ramo único **mantém o nome `obra-2026-10-26`** ("1 - mas depois trocamos"); a troca de nome fica
+  para o passo 4, junto da reescrita das regras (o nome está em `regras_dos_agentes/livro.py` e no workflow dos testes).
+- Pergunta aberta no chat: o atalho "rodada de consertos" depois da troca (abrir a pasta principal com a pasta de
+  dados separada, ou sair).
