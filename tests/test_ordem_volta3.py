@@ -126,19 +126,24 @@ def test_n3_nenhum_arquivo_citado_vale_como_fonte():
 
 VAZIOS = ["Vide acima.", "Conforme acima.", "Em aberto.", "(em aberto)", "N.A.", "xxx", "<preencher>", "ver acima…",
           "Não se aplica: ver acima.", "Não se aplica: a preencher", "Não se aplica: ..........", "conforme abaixo",
-          "N/A", "(a preencher; obrigatório antes de ir ao agente que tenta quebrar)", "- ...\n- idem"]
+          "N/A", "(a preencher; obrigatório antes de ir ao agente que tenta quebrar)", "- ...\n- idem",
+          "- 1. ver acima\n- 2. idem"]
 
 
 @pytest.mark.parametrize("texto", VAZIOS)
 def test_n4_sem_palavra_propria_e_vazio(texto):
-    """N4 (médio): os disfarces da conferência e vizinhos. Falhavam antes (menos os dois últimos, que a lista pegava)."""
+    """N4 (médio): os disfarces da conferência e vizinhos. Falhavam antes (menos os que a lista pegava). O número que só
+    marca item de lista não conta como palavra ("- 1. ver acima")."""
     assert formulario.vazio(texto), texto
 
 
 @pytest.mark.parametrize("texto", ["Nenhuma.", "(nenhuma)", "(ver `git log 27b4c52..`)", "Ver acima a lista do passo 1.",
-                                   "Não se aplica: é conferência, não conserto.", "Pendente de resposta do Samuel."])
+                                   "Não se aplica: é conferência, não conserto.", "Pendente de resposta do Samuel.",
+                                   "0.", "46735946667"])
 def test_n4_com_palavra_propria_continua_preenchido(texto):
-    """N4: o outro lado (E16): respostas certas de hoje (tiradas das entregas guardadas) continuam preenchidas."""
+    """N4: o outro lado (E16): respostas certas de hoje (tiradas das entregas guardadas) continuam preenchidas. O
+    número é resposta ("0." perguntas do Windows: o teste antigo `test_conferencias_formulario.py::test_trabalho_do_
+    windows_...` pegou isso na volta 3, antes da entrega)."""
     assert not formulario.vazio(texto), texto
 
 

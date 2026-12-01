@@ -183,9 +183,14 @@ class Resultado:
 
 
 def palavras_proprias(texto: str | None) -> list[str]:
-    """As palavras com letra que sobram depois de tirar a remissão, o enchimento e as marcas (`_REMISSAO`)."""
-    limpo = _REMISSAO.sub(" ", texto or "")
-    return [p for p in re.findall(r"\w+", limpo) if re.search(r"[^\W\d_]", p)]
+    """As palavras (com letra ou número) que sobram depois de tirar a remissão, o enchimento e as marcas (`_REMISSAO`).
+
+    Número é resposta ("0." perguntas do Windows; teste antigo `test_trabalho_do_windows_cobra_as_falhas_...`); o
+    número que só marca um item de lista ("1. ver acima") sai antes, junto com a remissão.
+    """
+    sem_marcador = re.sub(r"(?m)^\s*(?:[-*]\s+)?\d+[.)]\s+", " ", texto or "")
+    limpo = _REMISSAO.sub(" ", sem_marcador)
+    return [p for p in re.findall(r"\w+", limpo) if p.strip("_")]
 
 
 def vazio(corpo: str | None) -> bool:
@@ -202,7 +207,7 @@ def vazio(corpo: str | None) -> bool:
     if re.match(r"^\s*[-*]?\s*n[ãa]o se aplica\b", junto, re.I):
         motivo = NAO_SE_APLICA.search(junto.lstrip("-* "))
         return motivo is None or len(palavras_proprias(motivo.group(1))) < PALAVRAS_PROPRIAS_NO_MINIMO
-    return len(palavras_proprias(junto)) < PALAVRAS_PROPRIAS_NO_MINIMO
+    return len(palavras_proprias(corpo)) < PALAVRAS_PROPRIAS_NO_MINIMO
 
 
 def nao_se_aplica(corpo: str) -> bool:
