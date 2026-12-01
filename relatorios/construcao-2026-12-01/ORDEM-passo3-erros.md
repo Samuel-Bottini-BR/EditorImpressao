@@ -28,7 +28,9 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\passo3`, ramo
 - `regras_dos_agentes/erros.py` (novo, com a própria linha de comando: `python -m regras_dos_agentes.erros ...`, para
   não mexer no `__main__.py`, ponto comum com os passos 1 e 2) e os dados dele;
 - `regras_dos_agentes/tabela_arquivos.py`, **só se faltar etiqueta de arquivo** para algum erro (acrescentar linha;
-  nunca tirar);
+  nunca tirar); **volta 2 (01/12, autorizado pela gerente na mensagem ao escritor, "um parâmetro dito"):** o parâmetro
+  `pular_pasta_do_relatorio` de `etiquetas_do_trabalho`, com o padrão de hoje; **volta 3 (01/12):** a leitura do
+  prefixo "novo:" sem ligar para maiúscula, num lugar só;
 - `memoria/catalogo-de-erros.md`: só acrescentar, em cada erro, a linha das etiquetas (nada se reescreve);
 - `tests/test_erros*.py` (novos);
 - a pasta do relatório: `relatorios/construcao-2026-12-01/passo3/` (inclui a proposta das etiquetas para o Samuel).
