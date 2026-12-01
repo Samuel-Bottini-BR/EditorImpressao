@@ -191,6 +191,29 @@ def ler_configuracao(raiz: Path | str, chave: str) -> str | None:
     return r.stdout.rstrip("\r\n")
 
 
+def pasta_do_git(raiz: Path | str) -> Path:
+    """A pasta `.git` desta cópia, com o caminho inteiro (`git rev-parse --absolute-git-dir`).
+
+    Numa cópia de trabalho (worktree) é `.git/worktrees/<nome>` do repositório principal, onde mora o índice dela.
+    Passo 1 da construção, volta 2 (01/12/2026): a trava dos donos roda sobre o que vai no commit apontando o git para
+    esta pasta (`GIT_DIR`) e para uma cópia do índice (`GIT_WORK_TREE`)."""
+    return Path(_rodar(raiz, "rev-parse", "--absolute-git-dir").stdout.strip())
+
+
+def exportar_do_indice(raiz: Path | str, caminhos: list[str], destino: Path | str) -> None:
+    """Escreve em `destino` os `caminhos` como estão no índice (o que vai no próximo commit), mantendo as pastas.
+
+    `git checkout-index -z --stdin --prefix=<destino>/` (https://git-scm.com/docs/git-checkout-index): lê o índice
+    (o de `GIT_INDEX_FILE` quando o git o passa ao gancho, como no `commit -a` e no `commit <arquivo>`) e só escreve na
+    pasta nova; sem `-u`, não mexe no índice. Caminho que não está no índice faz o git recusar → `GitFalhou`.
+    Passo 1 da construção, volta 2 (01/12/2026). Arriscado: pôr `-u` (gravaria no índice no meio do commit) ou
+    `--prefix` sem a barra no fim (o git colaria o nome do arquivo no nome da pasta)."""
+    if not caminhos:
+        return
+    prefixo = Path(destino).resolve().as_posix().rstrip("/") + "/"
+    _rodar(raiz, "checkout-index", "-z", "--stdin", f"--prefix={prefixo}", entrada="\0".join(caminhos) + "\0")
+
+
 def mudancas_sem_commit(raiz: Path | str) -> list[str]:
     """O que está mudado na pasta e não foi para um commit (inclui arquivo novo fora do git e não ignorado)."""
     return _lista_z(_rodar(raiz, "status", "--porcelain", "-z", "--untracked-files=all").stdout)

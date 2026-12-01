@@ -16,8 +16,9 @@
 #   - o git não responde, ou a lista de exceções está fora do formato: barrado, com o motivo (código 3);
 #   - um erro novo no que vai no commit: barrado, com o arquivo, a linha e o que está errado (código 1);
 #   - depois do porteiro, a trava dos donos (ganchos/trava_dos_donos.py), só quando o commit mexe em código Python:
-#     capacidade fora do dono barra (código 1); pytest ausente, interrompido, ou código do commit mudado de novo na
-#     pasta barra com código 3 ("não deu para conferir"). Provas em tests/test_porteiro_liga.py.
+#     ela confere o que vai no commit (uma cópia do índice), não a pasta; capacidade fora do dono barra (código 1);
+#     trava ausente, peça da trava ausente, pytest ausente ou interrompido barram com código 3 ("não deu para
+#     conferir"). Provas em tests/test_porteiro_liga.py.
 #
 # Seguro mexer: as mensagens. Arriscado: o jeito de achar o Python (a cópia não tem .venv própria; ela fica no
 # repositório principal) e o código de saída (diferente de 0 barra o commit: githooks, pre-commit).
@@ -51,14 +52,14 @@ fi
 
 # A trava dos donos (passo 1 da construção, 01/12/2026; D-830): a mesma do GitHub (tests/test_trava_windows.py), só
 # quando o commit mexe em código Python. Quem decide quando roda e como é ganchos/trava_dos_donos.py (lugar único).
-# O nome do arquivo da trava mora só aqui e vai para o Python como argumento.
-# Repositório que nunca teve a trava (nem no último commit, nem no que vai no commit: um ramo de antes de 23/11, ou uma
-# cópia de prova pequena) não tem trava para rodar, e o gancho diz isso. Se ela está no último commit ou no índice, ela
-# roda; apagá-la no commit faz o Python não achar o arquivo e barrar ("não deu para conferir").
+# O nome do arquivo da trava mora só aqui e vai para o Python como argumento. A trava roda sobre o que vai no commit
+# (uma cópia do índice), e trava ausente num commit de código barra ("não deu para conferir"): ver o Python.
+# Sem a peça do Python (ganchos/trava_dos_donos.py), não dá nem para saber se o commit mexe em código: barra tudo, com
+# o que fazer (volta 2, achado 3; antes, saía o "No module named" do Python com o código 1, o mesmo de "barrou").
 trava="tests/test_trava_windows.py"
-if ! git cat-file -e "HEAD:$trava" 2>/dev/null && ! git cat-file -e ":$trava" 2>/dev/null; then
-    echo "Trava dos donos: este repositório não tem a trava ($trava); não há o que rodar."
-    exit 0
+if [ ! -f "ganchos/trava_dos_donos.py" ]; then
+    echo "Trava dos donos: não deu para conferir: a peça da trava sumiu (ganchos/trava_dos_donos.py). Recupere-a do último commit (git checkout HEAD -- ganchos/trava_dos_donos.py) e faça o commit de novo." >&2
+    exit 3
 fi
 PYTHONUTF8=1 "$python" -m ganchos.trava_dos_donos "$trava"
 codigo=$?

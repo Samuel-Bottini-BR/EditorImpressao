@@ -3,7 +3,7 @@
 Agente: implementador (Opus 5.5, esforço médio). Cópia: `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1`,
 ramo `passo1-porteiro-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo1-porteiro.md`.
 
-**Situação agora (01/12/2026, ~12h): VOLTA 2 — PARADO antes do código, esperando a gerente (seção "VOLTA 2", no fim). A volta 1:
+**Situação agora (01/12/2026, tarde): VOLTA 2 — código feito; PARADO de novo por um achado (os 12 testes antigos, não 3; seção "PARADA da volta 2", no fim). A volta 1:
 A "Entrega" está no fim deste arquivo.** (A parada do passo 2 foi conferida pela gerente; respostas mais abaixo.)
 
 ## Prova de leitura
@@ -514,3 +514,59 @@ do "sim" dele (D-605).
 **Sobra minha fora do projeto (não apaguei, regra de 29/09):** `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\`
 (1.003 `.py` tirados do índice da minha cópia, para o protótipo de tempo do achado 1; criada por mim às ~11:55). Pode ser
 apagada; quem decide é a gerente. O outro protótipo ficou no scratchpad da sessão.
+
+
+### Volta 2 — respostas da gerente (01/12/2026, depois do commit e8dd6530) e o que foi feito
+
+Linhas novas do "Dentro" (ordem atualizada, commit f0a67ba1), copiadas: "`regras_dos_agentes/conversa_com_o_git.py` [...]
+**volta 2 (01/12):** também `exportar_do_indice` e `pasta_do_git` (achado 1 da conferência: a trava roda sobre o que vai
+no commit)"; "`regras_dos_agentes/repositorio_de_prova.py`, **só para acrescentar `commit_com_opcoes`** (volta 2, achado
+7: os testes de `git commit -a` e `git commit <arquivo>`; conferido em 01/12 que o passo 2 não toca nesse arquivo)".
+Respostas: 1. sim (opção B). 3. `commit_com_opcoes` no `repositorio_de_prova.py`. 2. "Mudar o resultado esperado de 3
+testes antigos é mudar escolha já testada (D-605): vai ao Samuel, agora. NÃO mude esses 3 testes até eu voltar com a
+resposta dele. [...] escreva o código como se a resposta fosse 'sim' (trava ausente barra), mas não faça commit da
+mudança desses 3 testes". A sobra `prova_trava_yxhV`: "deixe; levo ao Samuel junto com as outras".
+
+**Feito (commit desta parte):**
+- Achado 1, opção B: `ganchos/trava_dos_donos.py` tira os `.py` do índice do commit para uma pasta temporária
+  (`git.exportar_do_indice`) e roda a trava ali, num processo à parte, com `GIT_DIR` = `git.pasta_do_git` e
+  `GIT_WORK_TREE` = a pasta (o `GIT_INDEX_FILE` do commit vai com o caminho inteiro). O "ponha tudo no commit" saiu.
+- Achado 2 (código como se fosse "sim"): o desvio saiu do gancho; trava ausente do que vai no commit barra com "não deu
+  para conferir: a trava (...) não está no que vai no commit".
+- Achado 3: o gancho confere `ganchos/trava_dos_donos.py` antes; se faltar, frase própria e código 3.
+- Achado 7: `RepositorioDeProva.commit_com_opcoes`; testes de `commit -a` e `commit -- <arquivo>`.
+- Testes novos em `tests/test_porteiro_liga.py` (13 no total). Na minha cópia: **11 passam, o 3 falha de propósito**
+  (e o de `commit -- <arquivo>` passou depois de eu corrigir uma chamada no próprio teste).
+- **Reversão** (o mesmo arquivo de teste com o gancho do commit anterior, `454bd8b2`, um teste por vez, para não haver
+  arrasto): o lado 1 do conferente (`test_o_que_vai_no_commit_e_conferido_mesmo_com_a_pasta_diferente`) **falha no
+  antigo**: o commit foi gravado, com "Trava dos donos: cada capacidade só no seu dono"; o lado 2
+  (`test_trabalho_fora_do_commit_nao_barra_o_commit_certo`) **falha no antigo** (barrado pela trava);
+  `test_commit_de_um_arquivo_confere_so_esse_arquivo` **falha no antigo** (barrado); `test_commit_a_confere...`
+  **passa no antigo também** (no `commit -a` a pasta já é o índice: não é teste de reversão, é a cobertura pedida no
+  achado 7); `test_sem_a_peca...` falha no antigo ("No module named", código 1).
+
+### PARADA da volta 2 — achado novo: com o achado 3, quebram os 12 testes antigos, não só 3
+
+Rodei `tests/test_conferencias_antes_do_commit.py` com o código novo: **2 falharam e 10 deram erro (os 12)**, não só os
+3 previstos. Causa: a cópia de prova deles (`fazer_repo`, linha 58) copia só o `ganchos/pre-commit`, não o
+`ganchos/trava_dos_donos.py`; a conferência do achado 3 ("sem a peça da trava, barra tudo, até commit de documento,
+porque sem ela não dá nem para saber se o commit mexe em código") barra até o commit de `.md` que a própria montagem da
+cópia faz. A pergunta que foi ao Samuel fala de 3 testes; com o achado 3 do jeito que está, são 12.
+
+**Opções:**
+- **X. A peça da trava sai de `ganchos/` e vai para o pacote**, `regras_dos_agentes/trava_no_commit.py` (arquivo novo,
+  fora do meu Dentro), chamada `python -m regras_dos_agentes.trava_no_commit tests/test_trava_windows.py`. O
+  `fazer_repo` antigo já copia o pacote inteiro, então a peça vai junto, e só os 3 testes que gravam `.py` certo numa
+  cópia sem a trava mudam (a pergunta ao Samuel fica como está). A frase do achado 3 passa a valer para esse arquivo.
+  Peça no mesmo lugar do porteiro (o gancho chama as duas do pacote). **Minha sugestão.**
+- **Y. Mudar também o `fazer_repo`** (uma linha: copiar a pasta `ganchos/` inteira em vez de só o `pre-commit`): mais um
+  pedaço de teste antigo mudado (a montagem dos 12), além dos 3.
+- **Z. Afrouxar o achado 3** (sem a peça, o shell decide sozinho se o commit mexe em `.py`): seria a regra "é código
+  Python" escrita de novo no shell (cópia da `porteiro.e_fonte_python`). Descartada (§11.12).
+
+**Pergunta à gerente:** posso criar `regras_dos_agentes/trava_no_commit.py` (opção X) e apagar o
+`ganchos/trava_dos_donos.py` (criado por mim nesta tarefa)? Se sim, a pergunta ao Samuel continua com os 3 testes.
+
+**Situação desta parte no ramo:** o commit desta parte **deixa os 12 testes antigos do gancho falhando** (é o achado
+acima, à espera da escolha). Nada foi juntado; não disparei a rodada do GitHub (daria vermelho por isso). Os 3 testes
+antigos não foram mudados.

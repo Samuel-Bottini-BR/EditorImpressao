@@ -24,6 +24,9 @@ O que cada teste prova:
 5. a trava dos donos roda no gancho: `winreg` em `core/` é barrado (pelo porteiro, K01); `ctypes` num arquivo de
    `core/` que o programa importa é barrado só pela trava; commit só de documentos não roda a trava; arquivo de código
    mudado fora do commit é barrado ("ponha tudo no commit"); apagar a trava no commit é barrado.
+   Volta 2 (01/12): a trava confere o que vai no commit, não a pasta (os dois lados que a conferência provou, mais
+   `git commit -a` e `git commit -- <arquivo>`); o "ponha tudo no commit" saiu (ficou sem razão); sem a peça
+   `ganchos/trava_dos_donos.py` o gancho barra com frase própria.
 
 Seguro mexer: as frases das falhas. Arriscado: ligar o gancho em outro repositório que não a cópia descartável (a
 configuração do projeto vale para todas as cópias e barraria os outros agentes no meio do serviço); trocar a cópia
@@ -247,29 +250,121 @@ def test_commit_so_de_documentos_nao_roda_a_trava(copia):
     assert trava.FRASE_NAO_PRECISA in _saida(feito) and trava.FRASE_PASSOU not in _saida(feito)
 
 
-def test_codigo_mudado_fora_do_commit_e_barrado(copia):
-    """Teste 5d (decisão da gerente na parada, "B1": nada passa sem conferir): a trava lê a pasta; se um arquivo de
-    código do commit mudou de novo na pasta depois do `git add`, o commit é barrado com "ponha tudo no commit"."""
-    antes = git.commit_completo(copia.raiz, "HEAD")
-    with _mudanca(copia, {"core/meio_add.py": CERTO}):
-        copia.adicionar("core/meio_add.py")
-        copia.escrever("core/meio_add.py", CERTO + "\nimport ctypes\n")
-        feito = copia.commit_do_indice("meio add")
-        assert feito.returncode != 0 and "Ponha tudo no commit" in _saida(feito), _saida(feito)
-        assert git.commit_completo(copia.raiz, "HEAD") == antes
-
-
 def test_apagar_a_trava_no_commit_e_barrado(copia):
     """Teste 5e (E11, a proteção que se desliga sozinha): apagar `tests/test_trava_windows.py` num commit não desliga a
-    trava; ela está no último commit, então o gancho tenta rodá-la, não acha o arquivo e barra ("não deu para conferir")."""
+    trava: ela não está no que vai no commit, e o gancho barra ("não deu para conferir")."""
     antes = git.commit_completo(copia.raiz, "HEAD")
     trava_na_copia = copia.raiz / "tests" / "test_trava_windows.py"
     conteudo = trava_na_copia.read_bytes()
     trava_na_copia.unlink()
     try:
         feito = copia.tentar_commit("apaga a trava")
-        assert feito.returncode != 0 and "não existe nesta cópia" in _saida(feito), _saida(feito)
+        assert feito.returncode != 0 and "não está no que vai no commit" in _saida(feito), _saida(feito)
         assert git.commit_completo(copia.raiz, "HEAD") == antes
     finally:
         trava_na_copia.write_bytes(conteudo)
         git.adicionar(copia.raiz, "tests/test_trava_windows.py")
+
+
+# ------------------------------------------------------------------ volta 2: a trava confere o que vai no commit
+
+_IMPORTA_O_AQUECIMENTO = re.compile(r"^(\s*)(from core\.aquecimento import .*|from core import aquecimento\b.*|"
+                                    r"import core\.aquecimento\b.*)$")
+
+
+def _sem_importar_o_aquecimento(copia: RepositorioDeProva) -> dict[str, str]:
+    """Os arquivos `.py` da cópia (fora de tests/) que importam o `core/aquecimento.py`, com essas linhas trocadas por
+    `pass`: na pasta, o arquivo deixa de fazer parte do programa (a trava, lendo a pasta, não o olharia)."""
+    novos = {}
+    for caminho in git.arquivos_do_git(copia.raiz):
+        if not caminho.endswith(".py") or caminho.startswith("tests/") or caminho == DO_PROGRAMA:
+            continue
+        texto = (copia.raiz / caminho).read_text(encoding="utf-8")
+        linhas = texto.split("\n")
+        trocadas = [(_IMPORTA_O_AQUECIMENTO.sub(r"\1pass  # prova: sem o aquecimento", l)) for l in linhas]
+        if trocadas != linhas:
+            novos[caminho] = "\n".join(trocadas)
+    assert novos, "nenhum arquivo importa o core/aquecimento.py: a prova precisa de outro arquivo do programa"
+    return novos
+
+
+def test_o_que_vai_no_commit_e_conferido_mesmo_com_a_pasta_diferente(copia):
+    """Volta 2, achado 1 da conferência de 01/12, lado 1 (passava o que não foi conferido): `ctypes` no
+    `core/aquecimento.py` NO commit, e o import dele tirado do `main.py` (e de quem mais o importa) SÓ NA PASTA. A trava
+    lia a pasta, não via o arquivo no programa, dizia "cada capacidade só no seu dono" e o commit era gravado com o
+    `main.py` do commit ainda importando o arquivo com `ctypes`. Agora a trava confere a cópia do índice: barrado."""
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    original = (copia.raiz / DO_PROGRAMA).read_text(encoding="utf-8")
+    sem_import = _sem_importar_o_aquecimento(copia)
+    with _mudanca(copia, {DO_PROGRAMA: original + "\nimport ctypes\n", **{c: (copia.raiz / c).read_text(
+            encoding="utf-8") for c in sem_import}}):
+        copia.adicionar(DO_PROGRAMA)
+        for caminho, texto in sem_import.items():          # só na pasta, fora do commit
+            copia.escrever(caminho, texto)
+        feito = copia.commit_do_indice("ctypes no commit, a pasta diferente")
+        assert feito.returncode != 0, _saida(feito)
+        assert trava.FRASE_BARROU in _saida(feito) and DO_PROGRAMA in _saida(feito) and "ctypes" in _saida(feito)
+        assert git.commit_completo(copia.raiz, "HEAD") == antes
+
+
+def test_trabalho_fora_do_commit_nao_barra_o_commit_certo(copia):
+    """Volta 2, achado 1, lado 2 (falso alarme, E16): um `.py` certo no commit e um `import ctypes` em andamento no
+    `core/aquecimento.py` FORA do commit. A trava lia a pasta e barrava o commit certo. Agora passa, e o que foi
+    gravado não tem o `ctypes`."""
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    original = (copia.raiz / DO_PROGRAMA).read_text(encoding="utf-8")
+    with _mudanca(copia, {DO_PROGRAMA: original + "\nimport ctypes\n"}):
+        copia.escrever("core/limpo_volta2.py", CERTO)
+        copia.adicionar("core/limpo_volta2.py")
+        feito = copia.commit_do_indice("um arquivo certo, com trabalho em andamento fora do commit")
+        assert feito.returncode == 0, _saida(feito)
+        assert trava.FRASE_PASSOU in _saida(feito)
+        assert git.commit_completo(copia.raiz, "HEAD") != antes
+        assert "import ctypes" not in git.conteudo_no_commit(copia.raiz, "HEAD", DO_PROGRAMA)
+
+
+def test_commit_a_confere_o_que_vai_no_commit(copia):
+    """Volta 2, achado 7: `git commit -a` (o git monta um índice só para o commit, com tudo o que ele conhece como está
+    na pasta) com `ctypes` no `core/aquecimento.py`: barrado pela trava."""
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    original = (copia.raiz / DO_PROGRAMA).read_text(encoding="utf-8")
+    with _mudanca(copia, {DO_PROGRAMA: original + "\nimport ctypes\n"}):
+        feito = copia.commit_com_opcoes("commit -a com ctypes", "-a")
+        assert feito.returncode != 0 and trava.FRASE_BARROU in _saida(feito), _saida(feito)
+        assert git.commit_completo(copia.raiz, "HEAD") == antes
+
+
+def test_commit_de_um_arquivo_confere_so_esse_arquivo(copia):
+    """Volta 2, achado 7: `git commit -- <arquivo>` de um `.py` certo, com `ctypes` no `core/aquecimento.py` posto no
+    índice mas fora deste commit (o git monta um índice temporário com o último commit e só esse arquivo): passa, e o
+    `ctypes` não é gravado."""
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    original = (copia.raiz / DO_PROGRAMA).read_text(encoding="utf-8")
+    copia.escrever("core/so_este_volta2.py", CERTO)          # fica gravado (é certo)
+    with _mudanca(copia, {DO_PROGRAMA: original + "\nimport ctypes\n"}):
+        git.adicionar(copia.raiz, DO_PROGRAMA, "core/so_este_volta2.py")
+        feito = copia.commit_com_opcoes("só um arquivo", "--", "core/so_este_volta2.py")
+        assert feito.returncode == 0, _saida(feito)
+        assert trava.FRASE_PASSOU in _saida(feito)
+        assert git.commit_completo(copia.raiz, "HEAD") != antes
+        assert "import ctypes" not in git.conteudo_no_commit(copia.raiz, "HEAD", DO_PROGRAMA)
+
+
+def test_sem_a_peca_da_trava_o_gancho_barra_e_diz_o_que_fazer(copia):
+    """Volta 2, achado 3: sem `ganchos/trava_dos_donos.py`, o gancho barra com código 3 e uma frase própria (antes:
+    o "No module named" do Python, com o código 1, o mesmo de "a trava barrou")."""
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    peca = copia.raiz / "ganchos" / "trava_dos_donos.py"
+    conteudo = peca.read_bytes()
+    peca.unlink()
+    try:
+        copia.escrever("relatorios/prova/sem_a_peca.md", "x\n")
+        copia.adicionar("relatorios/prova/sem_a_peca.md")
+        feito = copia.commit_do_indice("sem a peça")
+        assert feito.returncode != 0, _saida(feito)
+        assert "a peça da trava sumiu" in _saida(feito) and "No module named" not in _saida(feito)
+        assert git.commit_completo(copia.raiz, "HEAD") == antes
+    finally:
+        peca.write_bytes(conteudo)
+        (copia.raiz / "relatorios" / "prova" / "sem_a_peca.md").unlink(missing_ok=True)
+        git.adicionar(copia.raiz, "relatorios/prova/sem_a_peca.md")
