@@ -420,7 +420,7 @@ Roteiro (depois do "sim" para ligar; nada aqui liga sozinho):
 5. **Central:** gravar uma aba de conferência com `resumo` e sem `arquivo_do_relatorio`: recusa, e nada é gravado.
 6. Se alguma recusa não aparecer: tirar o `.claude/settings.json` da pasta principal e avisar o implementador.
 
-Rodada do GitHub: RODADA_AQUI.
+Rodada do GitHub: **46686497632: verde** (as 5 partes da suíte, os botões e prints da janela real e o juiz do porteiro; a velocidade não roda porque nada em core/ mudou). A rodada anterior, 46680573207, falhou em 3 testes MEUS que dependiam do PC (o repositório de prova sem nome de quem faz o commit; a pasta temporária do GitHub fica dentro da cópia do projeto); consertados no commit seguinte. No PC, também: tests/test_decisoes.py 27 passando.
 
 ### 6. Prova de leitura e "Como cumpri cada uma"
 
