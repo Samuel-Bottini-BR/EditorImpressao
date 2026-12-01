@@ -1,7 +1,8 @@
 """A trava dos donos antes do commit (passo 1 da construção, 01/12/2026; plano 2.12 e passo 1, item 4; D-830).
 
-Chamado por `ganchos/pre-commit`, depois que o porteiro passou, com a raiz da cópia como pasta atual:
-    python -m ganchos.trava_dos_donos
+Chamado por `ganchos/pre-commit`, depois que o porteiro passou, com a raiz da cópia como pasta atual e o arquivo da
+trava como argumento (o nome mora só no gancho):
+    python -m ganchos.trava_dos_donos tests/test_trava_windows.py
 
 O que faz: quando o commit mexe em código Python, roda **a mesma trava que o GitHub roda**, o arquivo
 `tests/test_trava_windows.py` (D-830: "a trava não pergunta 'este import é permitido?', pergunta 'quem é o dono desta
@@ -40,7 +41,6 @@ from regras_dos_agentes import conversa_com_o_git as git
 from regras_dos_agentes.porteiro import e_fonte_python
 
 PASSOU, BARROU, NAO_CONFERIU = 0, 1, 3
-ARQUIVO_DA_TRAVA = "tests/test_trava_windows.py"
 OPCOES_DO_PYTEST = ["-q", "--tb=short", "-p", "no:cacheprovider", "--noconftest"]
 
 # As frases (os testes de `tests/test_porteiro_liga.py` procuram estas, daqui).
@@ -90,17 +90,17 @@ def _escrever(texto: str) -> None:
     print(texto, flush=True)
 
 
-def rodar_a_trava(raiz: Path) -> int:
+def rodar_a_trava(raiz: Path, arquivo_da_trava: str) -> int:
     """Roda `tests/test_trava_windows.py` pelo pytest, em processo; devolve PASSOU, BARROU ou NAO_CONFERIU."""
-    if not (raiz / ARQUIVO_DA_TRAVA).exists():
-        _escrever(f"Trava dos donos: não deu para conferir: {ARQUIVO_DA_TRAVA} não existe nesta cópia.")
+    if not (raiz / arquivo_da_trava).exists():
+        _escrever(f"Trava dos donos: não deu para conferir: {arquivo_da_trava} não existe nesta cópia (foi apagada?).")
         return NAO_CONFERIU
     try:
         import pytest
     except ImportError:
         _escrever("Trava dos donos: não deu para conferir: o pytest não está no Python do projeto (.venv).")
         return NAO_CONFERIU
-    codigo = pytest.main([str(raiz / ARQUIVO_DA_TRAVA), *OPCOES_DO_PYTEST])
+    codigo = pytest.main([str(raiz / arquivo_da_trava), *OPCOES_DO_PYTEST])
     sys.stdout.flush()
     if codigo == pytest.ExitCode.OK:
         _escrever(FRASE_PASSOU)
@@ -113,8 +113,15 @@ def rodar_a_trava(raiz: Path) -> int:
     return NAO_CONFERIU
 
 
-def principal() -> int:
-    """Decide se a trava precisa rodar, confere que a pasta é o commit para o código, e roda."""
+def principal(argv: list[str] | None = None) -> int:
+    """Decide se a trava precisa rodar, confere que a pasta é o commit para o código, e roda.
+
+    `argv` = [o arquivo da trava], passado pelo `ganchos/pre-commit` (o nome mora só lá)."""
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 1:
+        _escrever("Trava dos donos: não deu para conferir: o gancho não disse qual é o arquivo da trava.")
+        return NAO_CONFERIU
+    arquivo_da_trava = argv[0]
     try:
         raiz = git.raiz_do_repositorio(Path.cwd())
         entradas = _entradas_do_status(git.mudancas_sem_commit(raiz))
@@ -128,7 +135,7 @@ def principal() -> int:
     if fora:
         _escrever(FRASE_PONHA_TUDO.format(arquivos=", ".join(fora)))
         return NAO_CONFERIU
-    return rodar_a_trava(raiz)
+    return rodar_a_trava(raiz, arquivo_da_trava)
 
 
 if __name__ == "__main__":

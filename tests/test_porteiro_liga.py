@@ -23,7 +23,7 @@ O que cada teste prova:
 4. o arquivo da rodada do GitHub, lido do ramo dos testes como está no GitHub agora, tem o juiz do porteiro ligado;
 5. a trava dos donos roda no gancho: `winreg` em `core/` é barrado (pelo porteiro, K01); `ctypes` num arquivo de
    `core/` que o programa importa é barrado só pela trava; commit só de documentos não roda a trava; arquivo de código
-   mudado fora do commit é barrado ("ponha tudo no commit").
+   mudado fora do commit é barrado ("ponha tudo no commit"); apagar a trava no commit é barrado.
 
 Seguro mexer: as frases das falhas. Arriscado: ligar o gancho em outro repositório que não a cópia descartável (a
 configuração do projeto vale para todas as cópias e barraria os outros agentes no meio do serviço); trocar a cópia
@@ -257,3 +257,19 @@ def test_codigo_mudado_fora_do_commit_e_barrado(copia):
         feito = copia.commit_do_indice("meio add")
         assert feito.returncode != 0 and "Ponha tudo no commit" in _saida(feito), _saida(feito)
         assert git.commit_completo(copia.raiz, "HEAD") == antes
+
+
+def test_apagar_a_trava_no_commit_e_barrado(copia):
+    """Teste 5e (E11, a proteção que se desliga sozinha): apagar `tests/test_trava_windows.py` num commit não desliga a
+    trava; ela está no último commit, então o gancho tenta rodá-la, não acha o arquivo e barra ("não deu para conferir")."""
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    trava_na_copia = copia.raiz / "tests" / "test_trava_windows.py"
+    conteudo = trava_na_copia.read_bytes()
+    trava_na_copia.unlink()
+    try:
+        feito = copia.tentar_commit("apaga a trava")
+        assert feito.returncode != 0 and "não existe nesta cópia" in _saida(feito), _saida(feito)
+        assert git.commit_completo(copia.raiz, "HEAD") == antes
+    finally:
+        trava_na_copia.write_bytes(conteudo)
+        git.adicionar(copia.raiz, "tests/test_trava_windows.py")
