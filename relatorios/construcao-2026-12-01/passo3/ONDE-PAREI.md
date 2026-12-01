@@ -389,3 +389,59 @@ Abre com quatro ou cinco frases curtas:
 - que a lista vai ser usada (no futuro) na ordem e na conferência da entrega, quando a trava estiver pronta;
 - que ele pode mudar uma etiqueta depois.
 Depois vem a tabela, com as 33 linhas.
+
+## Entrega da volta 2
+
+### 1. Pronto ou não
+Os cinco achados da conferência foram consertados pela causa. `tests/test_erros.py` tem agora 63 casos e passa no PC.
+Rodada do GitHub: item 4.
+
+### 2. Achado por achado
+- **Achado 1 (pasta do relatório):** `tabela_arquivos.etiquetas_do_trabalho` ganhou o parâmetro
+  `pular_pasta_do_relatorio`. O padrão é `True`, o jeito do pacote, que não muda. `erros_possiveis` chama com
+  `False`. Resultado:
+  - "pergunta ao samuel" só com `relatorios/construcao-2026-12-01/passo3/`: 13 erros, com E24 a E28 (antes, 8);
+  - "investigacao" só com `relatorios/investiga-x/` (pasta nova): recebe todos os erros do tipo, com o aviso da
+    tabela (antes, 9).
+  - Testes: `test_achado1_*`. Um deles cobra que o pacote continua pulando a pasta.
+- **Achado 2 (texto das etiquetas):** `conferir` recusa quando o vocabulário e `ONDE_EM_PALAVRAS` não têm as mesmas
+  chaves. `texto_da_proposta` só roda sobre dados conferidos, então uma etiqueta nova sem texto é recusada com o
+  motivo e nunca vira `KeyError`. Testes: `test_achado2_*`.
+- **Achado 3 (`NOVO:`):** o prefixo é lido sem ligar para maiúscula e vai minúsculo para a tabela. A lista e os avisos
+  saem iguais aos de `novo:`. Testes: `test_achado3_*`.
+- **Achado 4 (etiquetas):** novos tipos de serviço em quatro erros:
+  - E10: + conserto de ferramenta, função nova;
+  - E24: + conserto de ferramenta, função nova;
+  - E25: + conserto de ferramenta, função nova, regras dos agentes;
+  - E27: + regras dos agentes.
+  - As outras 29 não mudaram. Os motivos de cada mudança estão na seção "Volta 2", acima.
+  - Listas da prova 1: (a) passou de 22 para 24, ganhando E10 e E25; (b) continua com 19; (c) continua com 12.
+  - Um conserto com a pasta do relatório no "Dentro" recebe E10, E24 e E25 (teste `test_achado4_*`).
+- **Achado 5 (proposta):**
+  - abre com quatro frases curtas: de onde veio (o plano da construção, de 30/11); para que serve (um erro só é
+    cobrado no tipo de serviço dele); quando passa a valer (a conferência da entrega "vai olhar" só esses quando a
+    trava estiver pronta); e que ele pode mudar uma marca depois;
+  - a tabela continua com as 33 linhas;
+  - nada no presente sobre o que depende do passo 2 (teste `test_achado5_*`);
+  - foi gerada de novo (`.md`, `.html`; o `.pdf` só na cópia).
+
+### 3. Testes que falham antes e passam depois
+- Os testes novos foram gravados antes do conserto, no commit `9db0c710`.
+- Rodados contra o código da volta 1, falharam 9: a lista (a), os dois do achado 1, o pacote com o parâmetro, a
+  etiqueta nova sem texto, `NOVO:` e `Novo:`, o achado 4 e o achado 5.
+- Passaram já no código antigo: as chaves iguais (já eram) e o " novo:" com espaço (já era tratado).
+- Depois do conserto: 63 passaram.
+
+### 4. A rodada e os outros testes no PC
+- PC: `test_conferencias_pacote.py` 26 passaram; `test_conferir_memoria.py` 11 passaram; `conferir_memoria.py` diz
+  "Tudo certo."; `python -m regras_dos_agentes.erros conferir` diz "Tudo certo: 33 erros".
+- GitHub: rodada 46675049393 no ramo, commit `0cb2b7cd`. Resultado: RESULTADO-DA-RODADA-2.
+
+### 5. Ressalvas
+- `tabela_arquivos.py` mudou (o parâmetro), não só ganhou linha. Quem autorizou foi a gerente ("ou um parâmetro dito").
+  O padrão não muda.
+- O `erros.json` foi regravado pelo mesmo jeito do `acrescentar` (uma etiqueta por linha). Por isso o diff é grande;
+  o conteúdo só mudou nos quatro erros acima.
+- A tentativa de rodar os testes novos numa cópia de `4ad772a5` fora do git não funcionou: a coleta para no
+  `conftest`. A prova de "falha antes" vem da rodada na própria cópia, no commit `9db0c710`, com o código da volta 1.
+- A proposta continua sem print (é uma tabela de texto). Fica com a gerente decidir.
