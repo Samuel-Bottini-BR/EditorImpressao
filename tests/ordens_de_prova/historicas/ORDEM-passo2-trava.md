@@ -2,6 +2,7 @@
   - Dentro: um caminho por item, sem o comando e o __main__.py entre crases; ordens_de_prova num item proprio; a pasta do relatorio com o caminho no comeco
   - Plano: o sim cita a D-917
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
+  - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
 -->
 # ORDEM DE SERVIÇO — Passo 2: a ordem de serviço e a trava
 
@@ -25,7 +26,7 @@ Módulo novo `regras_dos_agentes/ordem.py` (a conferência), reaproveitando sem 
 projeto (arquivo novo), que chama o `ordem.py`.
 
 ## Todas as cópias conhecidas
-Não se aplica (não é conserto de raiz). As peças antigas que ficaram sem uso e voltam aqui: o pacote do pedido
+Não se aplica: não é conserto de raiz. As peças antigas que ficaram sem uso e voltam aqui: o pacote do pedido
 (`pedido.py`, `montar_pacote.py`) e o formulário da entrega (`formulario.py`) (plano 2.10).
 
 ## Dentro

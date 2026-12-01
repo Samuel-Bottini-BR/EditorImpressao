@@ -4,6 +4,7 @@
   - Decisoes: a frase da D-830 sem aspas (nao esta no Livro nem na fonte que ele cita: e resumo, nao palavras dele)
   - Plano: o sim cita a D-917 (o pode de 01/12, que fala da pasta desta ordem)
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
+  - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
 -->
 # ORDEM DE SERVIÇO — Passo 1: ligar o porteiro no PC
 
@@ -24,7 +25,7 @@ por teste guardado, que ele barra de verdade e que continua ligado.
 configuração do git `core.hooksPath = ganchos` (hoje vazia, conferido em 01/12).
 
 ## Todas as cópias conhecidas
-Não se aplica (não é conserto de raiz).
+Não se aplica: não é conserto de raiz.
 
 ## Dentro
 Na cópia própria `{COPIA}`, ramo `passo1-porteiro-2026-12-01`:

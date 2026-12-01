@@ -69,7 +69,7 @@ ERRADAS = [
     ("conserto-sem-critica", CONSERTO, "feita por um agente crítico (Opus alto): achou um caminho a mais; o plano passou "
      "a cobri-lo.", "não é conserto.", "conserto sem crítica do plano"),
     ("conserto-sem-copias", CONSERTO, "- FILT-01 `core/filtros.py` (exemplo da vistoria).",
-     "Não se aplica (não achei nenhuma na vistoria).", "conserto sem a lista das cópias"),
+     "Não se aplica: não achei nenhuma na vistoria.", "conserto sem a lista das cópias"),
     ("conserto-onde-mora-que-nao-existe", CONSERTO, "`core/filtros.py`, função de exemplo.",
      "`core/nao_existe.py`, função de exemplo.", "Onde mora: core/nao_existe.py não existe"),
     ("regra-e-objetivo-juntos", CONSERTO, "## Onde mora", "## O objetivo\nOutro objetivo.\n\n## Onde mora",

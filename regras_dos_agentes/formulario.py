@@ -126,8 +126,12 @@ CAMPOS_DE_QUEM_QUEBRA: list[tuple[str, str]] = [
     ("Q6", "Achados"),
 ]
 
-ENCHIMENTO = re.compile(r"^\s*(-|—|\.\.\.|…|todo|a fazer|a preencher.*|ver acima|idem|n/?a|tbd|\?|\(a preencher.*\))\s*$",
-                        re.I)
+# O que só enche o campo, sem dizer nada. Usada só por `vazio` (a regra única de "vazio", também da trava da ordem de
+# serviço, `ordem.py`; passo 2 da construção, volta 2, achados M4 e P3). A palavra pode vir entre parênteses e com
+# pontuação no fim ("Ver acima.", "A fazer.", "(vazio)"). Arriscado: acrescentar palavra que pode ser resposta de
+# verdade sozinha numa linha (tudo aqui faz o campo contar como vazio, na entrega e na ordem).
+ENCHIMENTO = re.compile(r"^\s*\(?\s*(-+|—|\.\.\.|…|todo|a fazer|a preencher[^)]*|a definir|a completar|ver acima|ver abaixo|"
+                        r"idem|pendente|vazio|em branco|n/?a|tbd|\?)\s*\)?[\s.!;:]*$", re.I)
 NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*[:,-]\s*(.{10,})", re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
@@ -167,7 +171,12 @@ class Resultado:
 
 
 def vazio(corpo: str | None) -> bool:
-    """Vazio, só enchimento ("-", "ver acima", "a preencher"...) ou "não se aplica" sem o motivo."""
+    """Vazio, só enchimento ("-", "ver acima", "a preencher"...) ou "não se aplica" sem o motivo.
+
+    A regra única de "vazio": a entrega (este arquivo) e a trava da ordem de serviço (`ordem.py`) chamam esta função e
+    nenhuma outra (passo 2 da construção, volta 2, achados M4 e P3: eram duas regras). "Não se aplica" só vale com o
+    motivo depois de ":", "," ou "-" (`NAO_SE_APLICA`, que não mudou).
+    """
     if corpo is None:
         return True
     linhas = [l.strip() for l in corpo.splitlines() if l.strip()]

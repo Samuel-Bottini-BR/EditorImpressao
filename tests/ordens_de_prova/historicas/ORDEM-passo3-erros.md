@@ -2,6 +2,7 @@
   - Dentro: sem o comando e o __main__.py entre crases; a pasta do relatorio com o caminho no comeco
   - Plano: o sim cita a D-917
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
+  - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
 -->
 # ORDEM DE SERVIÇO — Passo 3: a tabela de erros com etiquetas
 
@@ -23,7 +24,7 @@ do `.py`: o agente escolhe e diz por quê). As etiquetas de arquivo usam o mesmo
 (`tabela_arquivos.py`: TESTE, GER, WIN, TELA, ...), para não haver duas listas de etiquetas (erro E05).
 
 ## Todas as cópias conhecidas
-Não se aplica (não é conserto de raiz). As fontes dos erros:
+Não se aplica: não é conserto de raiz. As fontes dos erros:
 1. `relatorios/triagem-das-regras-2026-11-27/tabela-erros.md`: os 31 tipos (E01 a E31), com a coluna "3 exemplos".
 2. `memoria/catalogo-de-erros.md`: as famílias F1 a F10 dos passos 0 e 1 do plano do Windows e os erros novos da
    construção (C0-ag-1, C0-ger-1, de 30/11).

@@ -2,6 +2,7 @@
   - Dentro: a pasta do relatorio com o caminho no comeco e "(nova)" (ela ainda nao existe quando o agente abre)
   - Plano: o sim cita a D-916 e a D-917
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
+  - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
 -->
 # ORDEM DE SERVIÇO — O quadro da Central confere o ramo único
 

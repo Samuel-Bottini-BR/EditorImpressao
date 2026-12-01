@@ -75,7 +75,13 @@ def _citados(texto: str) -> set[str]:
 
 
 class Prova:
-    """Um repositório de prova com o ramo único, as cópias de trabalho e as ordens gravadas."""
+    """Um repositório de prova com o ramo único, as cópias de trabalho e as ordens gravadas.
+
+    Volta 2 (respostas P-A e P-B da gerente, 01/12): o ajudante faz o que a gerente passa a fazer de verdade. Ao gravar
+    uma ordem, anota o caminho dela na linha da D-917 da CÓPIA DE PROVA do Livro (o "sim" vale para aquela ordem, M3);
+    ao juntar um ramo, escreve "**Fechada:** <data> — commit <junção>" nas ordens desse ramo (G1). Nenhum `assert`
+    mudou por isso.
+    """
 
     def __init__(self, tmp: Path, textos: list[str]):
         self.tmp = tmp
@@ -88,6 +94,8 @@ class Prova:
         self.r.escrever("ponta.txt", "a ponta do ramo único\n")
         self.r.commit("ponta do ramo único")
         self.copias: dict[str, Path] = {}
+        self.juntados: dict[str, str] = {}      # ramo → commit da junção (para fechar as ordens dele)
+        self.gravadas: dict[Path, str] = {}     # ordem gravada → o ramo dela
 
     def copia(self, ramo: str) -> Path:
         """A cópia de trabalho do ramo (criada uma vez, num ramo novo tirado da ponta do ramo único)."""
@@ -103,19 +111,48 @@ class Prova:
         # O repositório de prova não tem nome de quem faz o commit (o GitHub também não): o mesmo nome de prova dos
         # commits de prova (`_rodar_para_escrever`).
         git._rodar_para_escrever(self.r.raiz, "merge", "-q", "--no-ff", "-m", "junta", ramo)
+        self.juntados[ramo] = git.commit_completo(self.r.raiz, "HEAD")
+        for ordem_gravada, dela in self.gravadas.items():
+            if dela == ramo:
+                self.fechar(ordem_gravada, self.juntados[ramo])
 
-    def gravar(self, nome: str, texto: str, pasta: str = PASTA, ramo_da_copia: str | None = None) -> Path:
+    def fechar(self, ordem_gravada: Path, commit: str) -> None:
+        """A gerente fecha a ordem depois de terminada: a linha "**Fechada:**" com o commit (resposta P-B)."""
+        texto = ordem_gravada.read_text(encoding="utf-8").rstrip("\n")
+        ordem_gravada.write_text(f"{texto}\n\n**Fechada:** 01/12/2026 — commit `{commit}`\n", encoding="utf-8",
+                                 newline="\n")
+
+    def anotar_no_livro(self, caminho: str, numero: str = "D-917") -> None:
+        """A gerente anota o "pode": a linha da decisão, na cópia de prova do Livro, passa a citar o caminho da ordem."""
+        livro = self.r.raiz / "docs/plano/DECISOES.md"
+        linhas = livro.read_text(encoding="utf-8").split("\n")
+        achou = [i for i, l in enumerate(linhas) if l.startswith(f"| {numero} |")]
+        assert achou, f"{numero} não está na cópia de prova do Livro"
+        linhas[achou[0]] = linhas[achou[0]].rstrip().removesuffix("|").rstrip() + f" `{caminho}` |"
+        livro.write_text("\n".join(linhas), encoding="utf-8", newline="\n")
+
+    def gravar(self, nome: str, texto: str, pasta: str = PASTA, ramo_da_copia: str | None = None,
+               anotar: bool = True) -> Path:
         """Grava a ordem (trocando {COPIA} pela cópia do ramo dela e {RAIZ} pela pasta principal de prova).
 
         `ramo_da_copia`: a cópia é a deste ramo, não a do ramo escrito na ordem (as ordens erradas que trocam o ramo
         não podem fazer a prova criar o ramo que a ordem diz e que não devia existir).
+        `anotar`: a gerente anotou o "pode" no Livro citando o caminho desta ordem (volta 2, M3). Ordem de um ramo já
+        juntado sai fechada (volta 2, G1).
         """
         ramo = re.search(r"\*\*Ramo:\*\*\s*`([^`]+)`", texto)
         if "{COPIA}" in texto:
             nome_do_ramo = ramo_da_copia or (ramo.group(1) if ramo else "sem-ramo")
             texto = texto.replace("{COPIA}", str(self.copia(nome_do_ramo)))
         texto = texto.replace("{RAIZ}", str(self.r.raiz))
-        return self.r.escrever(f"{pasta}/{nome}", texto)
+        caminho = self.r.escrever(f"{pasta}/{nome}", texto)
+        if anotar:
+            self.anotar_no_livro(f"{pasta}/{nome}")
+        if ramo:
+            self.gravadas[caminho] = ramo.group(1)
+            if ramo.group(1) in self.juntados:
+                self.fechar(caminho, self.juntados[ramo.group(1)])
+        return caminho
 
 
 def _recusas(resultado: ordem.Resultado) -> str:

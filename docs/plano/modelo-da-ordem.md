@@ -4,6 +4,12 @@ Gerado por `python -m regras_dos_agentes.ordem modelo` a partir da lista única 
 
 Plano da construção, seção 3: "Ordem sem qualquer um desses campos não abre agente." A trava confere cada ordem quando a gerente abre o agente; o pedido de abrir o agente leva uma linha "Ordem de serviço: <caminho do arquivo>" e o nome do papel.
 
+Campo vazio: só espaço, "—", "a fazer", "ver acima", "idem", "pendente" e parecidos, ou "Não se aplica" sem o motivo depois de ":" ("Não se aplica: <motivo>").
+
+O "sim" do Samuel: o número da decisão do Livro cuja linha cita **o caminho inteiro desta ordem** (`relatorios/<pasta>/ORDEM-<nome>.md`).
+
+Depois de terminada, quem fecha escreve na ordem, numa linha própria, `**Fechada:** <data> — commit <número>`: o commit tem de estar no ramo único e conter a ponta do ramo da ordem (a trava confere no git). Sem essa linha, a ordem continua aberta para a conferência do arquivo em comum.
+
 ## Passo do plano
 
 número e nome do passo do plano (ou "fora dos passos" e o porquê)
@@ -18,7 +24,7 @@ arquivo e função (no conserto, um arquivo que existe), ou "a decidir no plano"
 
 ## Todas as cópias conhecidas
 
-conserto: os achados da vistoria (código, arquivo, função); fora do conserto: "Não se aplica" com o motivo
+conserto: os achados da vistoria (código, arquivo, função); fora do conserto: "Não se aplica: <motivo>"
 
 ## Dentro
 

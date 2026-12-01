@@ -13,7 +13,7 @@ Uma ordem que passa na trava, para as ordens erradas saírem dela.
 Módulo novo `regras_dos_agentes/exemplo.py`.
 
 ## Todas as cópias conhecidas
-Não se aplica (não é conserto de raiz).
+Não se aplica: não é conserto de raiz.
 
 ## Dentro
 - `regras_dos_agentes/exemplo.py` (novo)

@@ -2,6 +2,7 @@
   - Dentro: um caminho por item; os 1.200 e os 10 da triagem viram uma lista em arquivo (o item em prosa nao se le)
   - Plano: NAO ajustado. O pode desta ordem nao esta no Livro (nenhuma decisao cita a ordem ou a pasta dela): o teste espera esta recusa
   - a copia de trabalho virou {COPIA} (o teste poe a copia de prova)
+  - volta 2 (01/12): "Nao se aplica (motivo)" virou "Nao se aplica: motivo" (o formato unico do vazio, resposta P-C da gerente); o sim pela D-917 vale porque a copia de prova do Livro cita o caminho desta ordem (resposta P-A)
 -->
 # ORDEM DE SERVIÇO — A junção dos ramos (passo 0, itens 2 e 3)
 
@@ -26,7 +27,7 @@ própria `{COPIA}` (a gerente cria antes de abrir o agente). Assim o
 `obra-2026-10-26` só recebe a junção depois da conferência e do GitHub verde (itens 4 e 5).
 
 ## Todas as cópias conhecidas
-Não se aplica (não é conserto de raiz). As fontes, todas já listadas no inventário:
+Não se aplica: não é conserto de raiz. As fontes, todas já listadas no inventário:
 1. `fase-1` em `0c2ad709` (tabela 1 do inventário: 1.200 "trazer igual", 3 "juntar à mão", 8 "não trazer", 1 dúvida
    já respondida).
 2. `triagem-regras-2026-11-27` em `3fbea37c` (tabela 3: 10 arquivos em `relatorios/triagem-das-regras-2026-11-27/`).
