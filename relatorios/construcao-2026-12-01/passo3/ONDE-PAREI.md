@@ -514,3 +514,79 @@ passa a dizer a regra inteira (o erro é cobrado quando o serviço é do tipo ma
   a tabela com a leitura antiga (minúscula) nas entradas de hoje.
 - Entrada que não é texto: `erros.py` continua recusando com "caminho vazio", como hoje.
 - Caminho que começa com "novo:" de verdade (pasta chamada "Novo:"): não existe no Windows (":" é proibido no nome).
+
+## Entrega da volta 3
+
+### 1. Pronto ou não
+Os quatro achados pequenos da segunda conferência foram consertados (três no código e no texto, um só anotado), cada um
+num lugar só. `tests/test_erros.py` tem agora 72 casos (63 antigos, nenhum mudado, e 9 novos) e passa no PC. Rodada do
+GitHub: item 4.
+
+### 2. Achado por achado
+- **Achado 1 (a proposta diz só metade da regra):** a frase gerada por `texto_da_proposta` passou a ser "Um erro só é
+  cobrado do agente quando o serviço é de um tipo marcado na linha dele e mexe numa das partes marcadas (ou a linha diz
+  "em qualquer parte")". A proposta foi gerada de novo (`.md` e `.html` no git; `.pdf` só na cópia, porque o
+  `.gitignore` não guarda PDF). O `.md` gravado é igual, letra por letra, ao texto que o programa gera.
+  Prova: `test_volta3_achado1_…` confere a frase no texto gerado e que a conta faz o que ela diz (um erro de tela com o
+  tipo "documentos" não entra num serviço só de documentos, e entra quando o serviço mexe numa tela).
+- **Achado 2 (teste mudado depois de gravado, sem anotação):** anoto aqui. O teste
+  `test_achado2_etiqueta_nova_sem_texto_e_recusada_e_nao_vira_keyerror` foi gravado em `9db0c710` (antes do conserto da
+  volta 2) e mudou depois, no commit do conserto: **só a montagem**. Na versão de `9db0c710` ele trocava o vocabulário
+  antes de montar os dados, e o `carregar` novo já recusava ali; a versão final monta os dados antes ("montado antes de
+  a etiqueta existir") e troca o vocabulário depois. **A afirmação é a mesma** (a conferência recusa com o motivo, a
+  proposta levanta `DadosInvalidos`, nada de `KeyError`). O verificador da volta 2 rodou as duas versões: a antiga falha
+  no código antigo pelo motivo certo, e no código novo só ela falha, pela montagem. Daqui em diante nenhum teste da
+  volta 3 mudou depois do commit `b7752058` onde foi gravado.
+- **Achado 3 ("novo:" lido em dois lugares):** a leitura passou para `tabela_arquivos.separar_novo(entrada) ->
+  (novo, caminho)`, com a constante `PREFIXO_NOVO`, sem ligar para maiúscula. `etiquetas_do_trabalho` (a função que o
+  pacote, o formulário e a tabela de erros chamam) usa essa função; `erros.py` perdeu a sua e chama a mesma.
+  - Provas: `NOVO:`, `Novo:` e `nOvO:` dão as mesmas etiquetas e os mesmos avisos na tabela e a mesma lista de erros
+    que `novo:` (`test_volta3_achado3_a_tabela_dos_arquivos_…`); a tabela de erros passa pela função da tabela
+    (`test_volta3_achado3_a_tabela_de_erros_usa_…`, com um espião); e, para três listas de hoje, a tabela e o pacote
+    inteiro saem iguais aos da leitura antiga (`test_volta3_achado3_o_pacote_nao_muda_…`).
+  - **Pacote igual (SHA-256), antes (`544808ee`) e depois (`05ca8bb2`):** implementador com conserto + pasta do
+    relatório `7351865c8edca82d…` = igual; verificador só com a pasta `ffb3ea707a70ecdb…` = igual; implementador com
+    Windows, `novo:` e pasta nova `a51b5b407f407349…` = igual; `novo:core/x_novo.py` `b943952820a69486…` = igual.
+    Só `NOVO:core/x_novo.py` mudou (`d55bff52…` → `82d4ed8a…`), como a ordem permite: agora recebe as etiquetas de
+    arquivo novo, como `novo:`.
+  - **Pendência dita (fora do "Dentro", não mudada):** três lugares do passo 2 ainda leem o prefixo por conta própria,
+    só em minúscula: `pedido.py:61` (`Pedido.bloco`: com `NOVO:` escreve `` `NOVO:core/x_novo.py` `` em vez de
+    `` `core/x_novo.py` (novo) ``), `pedido.py:102` (`coberto`) e `montar_pacote.py:96` (lugares da lista de
+    exceções). Conferi: entre o pacote de `novo:core/x_novo.py` e o de `NOVO:core/x_novo.py`, a única linha diferente
+    agora é a do bloco do pedido. Quando o passo 2 puder, as três passam a chamar `tabela_arquivos.separar_novo`.
+- **Achado 4 (etiqueta nova sem texto trava tudo):** escrito no cabeçalho do `erros.py` (parágrafo em negrito), junto
+  de `VOCABULARIO` e de `ONDE_EM_PALAVRAS`: quem acrescenta etiqueta em `catalogo.ETIQUETAS` põe o texto em
+  `ONDE_EM_PALAVRAS` no mesmo commit; sem isso `listar`, `conferir`, `acrescentar`, `proposta` e a trava das ordens
+  param, com o motivo; por quê (o lado seguro da volta 2) e o que é arriscado ("consertar" ignorando a etiqueta). O
+  `catalogo.py` está fora e não foi tocado. Prova de que o comentário diz a verdade:
+  `test_volta3_achado4_etiqueta_nova_sem_texto_trava_a_tabela_inteira` (`erros_possiveis` e `conferir` recusam).
+
+### 3. Testes que falham antes e passam depois
+- Os 9 testes novos foram gravados no commit `b7752058`, com o código ainda o de `544808ee`. Lá: **8 falharam, 1
+  passou**. Falharam o do achado 1 (a frase), os três de maiúscula na tabela (as etiquetas diferiam), o do espião e os
+  três do pacote igual (estes porque `separar_novo` não existia: provam o "depois", não o "antes"; o "antes" do pacote
+  é a medida SHA-256 acima). Passou já antes o do achado 4: ele prova um comportamento que já existia e que só faltava
+  escrever.
+- Depois do conserto (`05ca8bb2`): `tests/test_erros.py` **72 passaram**.
+
+### 4. Os outros testes no PC e a rodada
+- PC, um arquivo por vez: `test_conferencias_pacote.py` **26 passaram**; `test_conferir_memoria.py` **11 passaram**;
+  `memoria/conferir_memoria.py` diz "Tudo certo."; `python -m regras_dos_agentes.erros conferir` diz "Tudo certo: 33
+  erros, todos com etiqueta."
+- GitHub: rodada **46686073097** no ramo, commit `05ca8bb2`. Resultado: (anotado abaixo quando terminar).
+
+### 5. Decisões → como cumpri
+- **§11.12 (uma lista escrita uma vez e importada):** o prefixo agora tem uma leitura no código deste passo
+  (`separar_novo`), provada pelo espião; as três leituras de fora do "Dentro" estão listadas como pendência.
+- **D-605:** nenhum teste antigo mudou (os 63 passam como estavam); o pacote saiu igual por SHA-256 e por teste.
+- **D-842:** os quatro achados fechados; a única coisa que fica é a pendência dita do achado 3, fora do "Dentro", que
+  a ordem manda listar e não mudar.
+- **D-815:** escritor novo. **D-793:** não abri agente. Nenhuma janela, nada na Central, nenhum `git config`.
+
+### 6. Ressalvas, ideias e bugs
+- O `.pdf` da proposta foi gerado de novo, mas não o abri para olhar.
+- A frase do achado 1 tem um parêntese a mais que a sugestão do verificador ("ou a linha diz "em qualquer parte"") para
+  cobrir as linhas com essa marca; não cobre o caso raro de um arquivo do serviço valer para tudo (`tests/conftest.py`),
+  que está no comentário do `erros.py`.
+- O PC estava lento (um arquivo de teste levou 2 min 44 s; gerar a proposta, mais de 2 min).
+- Ideias: nenhuma nova. Bugs: nenhum além da pendência do achado 3.
