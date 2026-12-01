@@ -3,6 +3,82 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
+# Volta 3 (o mesmo escritor da volta 2, D-815: até duas voltas; Opus 5.5, esforço alto; 01/12/2026)
+
+Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta3.md` (pasta principal). Partida `fe601e18` (o `git pull
+--ff-only` trouxe a conferência da volta 2).
+
+## Prova de leitura (volta 3)
+
+1. `ORDEM-passo2-volta3.md` — li inteira.
+2. `passo2/conferencia-volta2.md` — li inteira (o veredito, as 10 provas, os achados N1 a N9).
+3. A minha seção "# Volta 2" deste arquivo — escrita por mim nesta conversa; reli a Entrega e as escolhas sem resposta.
+
+## Decisões que esta tarefa precisa cumprir
+
+As da volta 2 (D-918, D-917, D-842, D-815, D-605, D-819, CLAUDE.md §11.12, D-899, D-891, D-907, D-890), mais as escolhas
+da gerente nesta ordem (N1 a N9), copiadas abaixo em cada achado.
+
+## O que já está escolhido e testado aqui
+
+Os 161 testes de `test_ordem.py` (106), `test_ordem_resumo.py` (18) e `test_ordem_volta2.py` (37); o formulário (42) e o
+pacote (26). C1-ag-1: se um teste das voltas 1 e 2 ficar errado com a regra nova, a Entrega diz qual e por quê (a trava
+não muda para um teste passar).
+
+## Como fica para quem usa e no livro
+
+Kaique e PDF: nada muda. Gerente: as ordens têm de morar em `relatorios/` da pasta principal (N2); as palavras do Samuel
+nas Decisões têm de estar na própria linha do Livro (N3: acaba a "fonte"); a linha "Fechada" é uma só, fora de bloco de
+código, com commit depois da partida (N5, N6); gravar um pedaço da aba que mexe no resumo ou numa explicação é recusado
+(N9: grave a aba inteira).
+
+## A medida do N4 ANTES de mudar (só leitura; programinha `medir_n4.py` na pasta de rascunho)
+
+Todas as seções dos `ONDE-PAREI*.md`, relatórios de quem quebra e ordens (`ORDEM*.md`, pelos campos da trava) guardados
+em commit em **todos os 162 ramos locais**, cada conteúdo uma vez: **213 arquivos, 2.292 seções**. A regra nova:
+tira as palavras de remissão e de enchimento (ver, vide, conforme, acima, abaixo, idem, pendente, a fazer, em aberto,
+a preencher, a definir, a completar, vazio, em branco, todo, tbd, N.A./N/A/na, "não se aplica"), as marcas (`<...>`,
+`xxx`, "..", "…", travessões) e os parênteses que começam com enchimento ("(a preencher; obrigatório antes de...)"), e
+conta as palavras com letra que sobram.
+
+| mínimo de palavras próprias | seções que mudam | certas de hoje que virariam vazias |
+|---|---|---|
+| **1** | **0** | **0** |
+| 2 | 5 | 5 ("Nenhuma.", "(nenhuma)" em "Perguntas para o Samuel": resposta certa) |
+| 3 | 13 | 13 |
+
+**Escolha: 1 palavra própria** — a maior que não esvazia nenhuma seção certa de hoje; "Nenhuma." é resposta completa. Ao
+longo da medida achei e corrigi dois erros da minha primeira versão (antes de escrever o código): os parênteses que
+começam com "a preencher" (os pacotes em branco, 63 seções que a regra de hoje dá como vazias e a primeira versão dava
+como preenchidas) e "(ver `git log ...`)" (uma seção certa que a segunda versão esvaziava: os parênteses só somem
+inteiros quando começam com palavra de enchimento, não de remissão).
+
+## Achado por achado: causa e escolha (as escolhas são as da gerente)
+
+- **N1 — `..`, `./`, `//` no meio.** Causa: `_forma` limpava só o começo e a barra invertida. Conserto: um lugar só,
+  `caminho_do_dentro` (o caminho limpo com `posixpath.normpath`, a barra final mantida) usado ao ler o Dentro; `_forma`
+  (minúsculas) por cima dele para comparar. Caminho que sai da raiz (`..` no começo depois de limpo) é recusado ao ler.
+- **N2 — ordem fora de `relatorios/` da pasta principal.** Causa: a raiz era "o repositório onde a ordem está" (a cópia,
+  se a ordem estava na cópia) e o lugar da ordem não era conferido. Conserto: `pasta_principal` (o git diz a pasta comum:
+  `rev-parse --git-common-dir`); a ordem tem de estar em `relatorios/` dela; o Livro, as ordens abertas e os papéis vêm
+  dela; o gancho usa a mesma raiz.
+- **N3 — "fonte".** Causa: as palavras valiam se estivessem num `.md` citado pela linha do Livro. Conserto: só a própria
+  linha do Livro vale; sai o remendo pelo nome (`ORDEM*`).
+- **N4 — vazio por lista.** Conserto: `formulario.vazio` pelo conteúdo (acima). `NAO_SE_APLICA` não muda: o "não se
+  aplica" continua precisando de ":" e de 10 letras, e agora o motivo também precisa de palavra própria.
+- **N5 — "Fechada" em bloco de código / duas linhas.** Conserto: só conta fora de bloco de código; mais de uma linha é
+  recusa ("deixe uma só"), como o Dentro ilegível.
+- **N6 — commit da "Fechada" depois da partida.** Partida: o número do Cabeçalho; sem número ("a ponta do ...", "o commit
+  desta ordem", sem a linha), o commit em que a ordem entrou no ramo único (o primeiro em que o arquivo existe nele). As
+  7 ordens antigas: conferido abaixo, na Entrega.
+- **N7 — texto:** a tabela e o roteiro dizem quais ordens abertas, no formato antigo, a gerente fecha ou reescreve antes
+  de ligar.
+- **N8 — três leituras num lugar só:** `_blocos` (itens e parágrafos; `_itens` e `_pedacos` saem dele); `ler_partida`
+  (o Cabeçalho, a entrega e o fechamento); `LIDO_PELO_SAMUEL` (um dicionário só: o que o Samuel lê em cada campo da aba;
+  `CAMPOS_DO_TEXTO_DA_ABA` sai dele).
+- **N9 — gravação de um pedaço que mexe no resumo ou numa explicação:** recusada. Isto muda o que a volta 2 provou no M6
+  ("`update` só das perguntas passa"): o teste `test_m6_...` muda para a regra nova (C1-ag-1, dito na Entrega).
+
 # Volta 2 (escritor novo: implementador, Opus 5.5, esforço alto pela D-917; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta2.md` (pasta principal). Partida `5a4dca80` (conferido: a
