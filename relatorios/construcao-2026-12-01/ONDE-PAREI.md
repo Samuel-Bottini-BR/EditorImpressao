@@ -53,7 +53,7 @@ Ele: "vamos pausar, pois vou desligar o pc". Os agentes que trabalhavam recebera
   (`pedido.py:61`, `pedido.py:102`, `montar_pacote.py:96`) passam a chamar `tabela_arquivos.separar_novo` no serviço
   que ligar os passos 2 e 3 depois de juntados (o passo 2 não pode mexer nesses arquivos agora); junto, o comentário de
   `PREFIXO_NOVO` ("Escrito só aqui") fica verdadeiro.
-- **Passo 1 (porteiro no PC):** volta 2 (achados da conferência + D-919, os 3 testes antigos com o "pode" dele). Ver a
+- **Passo 1 (porteiro no PC):** volta 2 feita e enviada (`16db7d13`; achados da conferência + D-919, os 3 testes antigos com o "pode" dele). Falta ler o resultado da rodada do GitHub 46687827017 (na pausa, as partes 1 e 3 ainda rodavam) e anotar nos dois `RESULTADO_VOLTA2` da Entrega. Ver a
   seção "PAUSA 01/12" do `passo1/ONDE-PAREI.md` no ramo `passo1-porteiro-2026-12-01`. Depois: conferência nova
   (verificador novo), juntar, e a gerente ligar o porteiro na pasta principal com o "pode" dele.
 - **Passo 2 (trava dos agentes):** entregue (`da8f732d`; pausa anotada em `6ecacfd4`; GitHub 46686497632 verde), com o acréscimo do resumo (D-918; o campo novo das abas chama-se `arquivo_do_relatorio`, porque `relatorio` já é usado na página). **Falta a conferência por um verificador novo.** Nada ligado na pasta principal.
