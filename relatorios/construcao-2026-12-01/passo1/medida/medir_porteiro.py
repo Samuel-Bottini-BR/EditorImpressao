@@ -108,6 +108,22 @@ def main():
         anotar()
         anotar("PRINT (texto do terminal):")
         anotar(texto)
+        # O segundo print: a trava dos donos barrando o `ctypes` num arquivo que o programa importa.
+        (r.raiz / "core/novo_agendador.py").unlink()
+        git.adicionar(r.raiz, "core/novo_agendador.py")
+        original = (r.raiz / t.DO_PROGRAMA).read_text(encoding="utf-8")
+        r.escrever(t.DO_PROGRAMA, original + "\nimport ctypes\n")
+        git.adicionar(r.raiz, t.DO_PROGRAMA)
+        comando = f'git commit -m "ctypes em {t.DO_PROGRAMA}, de propósito"'
+        feito = subprocess.run([bash, "-lc", f"cd '{r.raiz.as_posix()}' && {comando}"], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+        texto = (f"$ {comando}\n{feito.stdout}{feito.stderr}"
+                 f"$ echo $?\n{feito.returncode}\n"
+                 f"(o último commit continua o mesmo: {'sim' if git.commit_completo(r.raiz, 'HEAD') == antes else 'NÃO'})\n")
+        (SAIDA / "commit-barrado-trava.txt").write_text(texto, encoding="utf-8")
+        anotar()
+        anotar("PRINT 2 (texto do terminal, a trava dos donos):")
+        anotar(texto)
     anotar(f"Fim: {datetime.now():%d/%m/%Y %H:%M:%S}")
     (SAIDA / "medida.txt").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 

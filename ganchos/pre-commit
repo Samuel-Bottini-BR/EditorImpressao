@@ -15,7 +15,8 @@
 #   - sem o Python do projeto: o commit é barrado e a mensagem diz onde o Python foi procurado;
 #   - o git não responde, ou a lista de exceções está fora do formato: barrado, com o motivo (código 3);
 #   - um erro novo no que vai no commit: barrado, com o arquivo, a linha e o que está errado (código 1);
-#   - depois do porteiro, a trava dos donos (ganchos/trava_dos_donos.py), só quando o commit mexe em código Python:
+#   - depois do porteiro, a trava dos donos (regras_dos_agentes/trava_no_commit.py), só quando o commit mexe em
+#     código Python:
 #     ela confere o que vai no commit (uma cópia do índice), não a pasta; capacidade fora do dono barra (código 1);
 #     trava ausente, peça da trava ausente, pytest ausente ou interrompido barram com código 3 ("não deu para
 #     conferir"). Provas em tests/test_porteiro_liga.py.
@@ -51,17 +52,18 @@ if [ "$codigo" -ne 0 ]; then
 fi
 
 # A trava dos donos (passo 1 da construção, 01/12/2026; D-830): a mesma do GitHub (tests/test_trava_windows.py), só
-# quando o commit mexe em código Python. Quem decide quando roda e como é ganchos/trava_dos_donos.py (lugar único).
+# quando o commit mexe em código Python. Quem decide quando roda e como é a peça do pacote das conferências,
+# regras_dos_agentes/trava_no_commit.py (lugar único); este gancho só chama, como faz com o porteiro.
 # O nome do arquivo da trava mora só aqui e vai para o Python como argumento. A trava roda sobre o que vai no commit
 # (uma cópia do índice), e trava ausente num commit de código barra ("não deu para conferir"): ver o Python.
-# Sem a peça do Python (ganchos/trava_dos_donos.py), não dá nem para saber se o commit mexe em código: barra tudo, com
-# o que fazer (volta 2, achado 3; antes, saía o "No module named" do Python com o código 1, o mesmo de "barrou").
+# Sem a peça (regras_dos_agentes/trava_no_commit.py), não dá nem para saber se o commit mexe em código: barra tudo,
+# com o que fazer (volta 2, achado 3; antes, saía o "No module named" do Python com o código 1, o mesmo de "barrou").
 trava="tests/test_trava_windows.py"
-if [ ! -f "ganchos/trava_dos_donos.py" ]; then
-    echo "Trava dos donos: não deu para conferir: a peça da trava sumiu (ganchos/trava_dos_donos.py). Recupere-a do último commit (git checkout HEAD -- ganchos/trava_dos_donos.py) e faça o commit de novo." >&2
+if [ ! -f "regras_dos_agentes/trava_no_commit.py" ]; then
+    echo "Trava dos donos: não deu para conferir: a peça da trava sumiu (regras_dos_agentes/trava_no_commit.py). Recupere-a do último commit (git checkout HEAD -- regras_dos_agentes/trava_no_commit.py) e faça o commit de novo." >&2
     exit 3
 fi
-PYTHONUTF8=1 "$python" -m ganchos.trava_dos_donos "$trava"
+PYTHONUTF8=1 "$python" -m regras_dos_agentes.trava_no_commit "$trava"
 codigo=$?
 if [ "$codigo" -ne 0 ]; then
     echo "Conferência antes do commit (trava dos donos): commit barrado (código $codigo). Conserte e faça o commit de novo." >&2

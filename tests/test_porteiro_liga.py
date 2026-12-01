@@ -26,7 +26,7 @@ O que cada teste prova:
    mudado fora do commit é barrado ("ponha tudo no commit"); apagar a trava no commit é barrado.
    Volta 2 (01/12): a trava confere o que vai no commit, não a pasta (os dois lados que a conferência provou, mais
    `git commit -a` e `git commit -- <arquivo>`); o "ponha tudo no commit" saiu (ficou sem razão); sem a peça
-   `ganchos/trava_dos_donos.py` o gancho barra com frase própria.
+   `regras_dos_agentes/trava_no_commit.py` o gancho barra com frase própria.
 
 Seguro mexer: as frases das falhas. Arriscado: ligar o gancho em outro repositório que não a cópia descartável (a
 configuração do projeto vale para todas as cópias e barraria os outros agentes no meio do serviço); trocar a cópia
@@ -46,7 +46,7 @@ from pathlib import Path
 
 import pytest
 
-from ganchos import trava_dos_donos as trava
+from regras_dos_agentes import trava_no_commit as trava
 from regras_dos_agentes import conversa_com_o_git as git
 from regras_dos_agentes.porteiro import e_fonte_python
 from regras_dos_agentes.repositorio_de_prova import RepositorioDeProva
@@ -351,10 +351,10 @@ def test_commit_de_um_arquivo_confere_so_esse_arquivo(copia):
 
 
 def test_sem_a_peca_da_trava_o_gancho_barra_e_diz_o_que_fazer(copia):
-    """Volta 2, achado 3: sem `ganchos/trava_dos_donos.py`, o gancho barra com código 3 e uma frase própria (antes:
+    """Volta 2, achado 3: sem `regras_dos_agentes/trava_no_commit.py`, o gancho barra com código 3 e uma frase própria (antes:
     o "No module named" do Python, com o código 1, o mesmo de "a trava barrou")."""
     antes = git.commit_completo(copia.raiz, "HEAD")
-    peca = copia.raiz / "ganchos" / "trava_dos_donos.py"
+    peca = copia.raiz / "regras_dos_agentes" / "trava_no_commit.py"
     conteudo = peca.read_bytes()
     peca.unlink()
     try:

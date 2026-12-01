@@ -3,8 +3,9 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 texto = Path(sys.argv[1]).read_text(encoding="utf-8").rstrip("\n").splitlines()
-titulo = ["Cópia descartável do projeto, porteiro ligado só nela (Git Bash, 01/12/2026):",
-          "um commit com um erro já conhecido (schtasks em core/, K01) é BARRADO e nada é gravado."]
+titulo = [sys.argv[3] if len(sys.argv) > 3 else "Cópia descartável do projeto, porteiro ligado só nela (Git Bash, 01/12/2026).",
+          "ATENÇÃO: não é foto da janela. É a saída de verdade do comando, copiada do terminal e montada em imagem.",
+          sys.argv[4] if len(sys.argv) > 4 else ""]
 fonte = ImageFont.truetype("C:/Windows/Fonts/consola.ttf", 20)
 negrito = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 22)
 alt = 28; larg = 1500

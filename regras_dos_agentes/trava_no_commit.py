@@ -2,11 +2,18 @@
 
 Chamado por `ganchos/pre-commit`, depois que o porteiro passou, com a raiz da cópia como pasta atual e o arquivo da
 trava como argumento (o nome mora só no gancho):
-    python -m ganchos.trava_dos_donos tests/test_trava_windows.py
+    python -m regras_dos_agentes.trava_no_commit tests/test_trava_windows.py
 
 O que faz: quando o commit mexe em código Python, roda **a mesma trava que o GitHub roda**, o arquivo
 `tests/test_trava_windows.py` (D-830: "a trava não pergunta 'este import é permitido?', pergunta 'quem é o dono desta
 capacidade?'"), **sobre o que vai no commit**, e barra o commit se ela acusar. Nada da trava é copiado para cá.
+
+Por que mora aqui, no pacote das conferências (volta 2, 01/12; nasceu em `ganchos/trava_dos_donos.py`): é uma
+conferência antes do commit, irmã do porteiro (`python -m regras_dos_agentes antes-do-commit`), e usa as mesmas peças
+dele (a conversa com o git, `conversa_com_o_git`; a regra de "é código Python", `porteiro.e_fonte_python`). O gancho
+(`ganchos/pre-commit`) fica só com o que é dele: achar o Python e chamar as duas conferências pelo `-m`, na ordem. Em
+`ganchos/`, a peça seria o único código Python fora do pacote e importaria o pacote "de fora". Consequência, não motivo:
+toda cópia que leva o pacote (inclusive as cópias de prova dos testes antigos do gancho) leva também esta peça.
 
 Quando roda (`precisa_da_trava`): o commit acrescenta, muda, renomeia ou apaga algum arquivo de código Python, em
 qualquer pasta (a definição é a do porteiro, `porteiro.e_fonte_python`, lugar único). Commit só de documentos não roda.
@@ -47,8 +54,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from regras_dos_agentes import conversa_com_o_git as git
-from regras_dos_agentes.porteiro import e_fonte_python
+from . import conversa_com_o_git as git
+from .porteiro import e_fonte_python
 
 PASSOU, BARROU, NAO_CONFERIU = 0, 1, 3
 OPCOES_DO_PYTEST = ["-q", "--tb=short", "-p", "no:cacheprovider", "--noconftest"]
@@ -109,9 +116,6 @@ def _ambiente_da_trava(pasta_do_git: Path, copia: Path) -> dict[str, str]:
 
 def rodar_a_trava(raiz: Path, arquivo_da_trava: str) -> int:
     """Tira os `.py` do índice para uma pasta temporária e roda a trava ali; devolve PASSOU, BARROU ou NAO_CONFERIU."""
-    if importlib.util.find_spec("pytest") is None:
-        _escrever("Trava dos donos: não deu para conferir: o pytest não está no Python do projeto (.venv).")
-        return NAO_CONFERIU
     try:
         no_indice = git.arquivos_do_git(raiz)
     except git.GitFalhou as erro:
@@ -119,6 +123,9 @@ def rodar_a_trava(raiz: Path, arquivo_da_trava: str) -> int:
         return NAO_CONFERIU
     if arquivo_da_trava not in no_indice:
         _escrever(FRASE_SEM_A_TRAVA.format(arquivo=arquivo_da_trava))
+        return NAO_CONFERIU
+    if importlib.util.find_spec("pytest") is None:
+        _escrever("Trava dos donos: não deu para conferir: o pytest não está no Python do projeto (.venv).")
         return NAO_CONFERIU
     try:
         copia = Path(tempfile.mkdtemp(prefix="trava_dos_donos_"))
