@@ -9,6 +9,13 @@ Como manter: quando ele responder, registre no plano (as duas cópias) e na fich
 daqui** (ou mova para "Respondidas recentemente" com a data). O `conferir_memoria.py` avisa quando uma pergunta desta
 lista com nome entre crases já aparece como decidida no Registro.
 
+## 0000000f. Atualização de 01/12/2026, madrugada (vale sobre o resto; [PARTE -48](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §0 e §5)
+
+- **"O que você escolhe: faço assim?"** (chat, 01/12 ~02h01 UTC): a gerente escreve as ordens dos passos 1, 2 e 3 do plano da construção enquanto ele dorme (sem abrir agente) e ele responde tudo de uma vez depois.
+- **As 5 coisas pequenas** (chat, 01/12 ~01h59 UTC): o lugar da vistoria de segurança no plano; apagar o `abrir.vbs` e a pasta `dados-teste-rodada-de-consertos`; apagar `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py`; se a pasta `plano-24-09-2026` fora do git continua viva (as duas cópias do plano e do Livro); tirar as cópias `juncao` e `obra-juncao`.
+- **De 28/11, ainda sem resposta:** "Quer que eu avise o Kaique para não marcar essa caixinha até o conserto?"
+- **Respondidas em 30/11 (não perguntar de novo):** o plano da construção e o Adendo 1 (D-888 a D-907); o brasão (D-908); os testes à distância (D-909); o inventário e a junção (D-910 a D-914); o nome do ramo (D-901); o atalho (D-915); a vistoria de segurança fora do passo 0 (D-906).
+
 ## 0000000e. Atualização de 22/11/2026, noite (vale sobre o resto; [PARTE -44](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §5)
 
 - **"Autoriza essa mudança nos 3 testes?"** (chat, 22/11): os 3 testes da volta 1 dos consertos do atualizador cobram o jeito antigo da pergunta do Windows (uma janela que não existe); a mudança faz a janela de mentira contar como "na frente". A proteção do Claude Code barrou a mudança pelo agente.

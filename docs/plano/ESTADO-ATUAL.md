@@ -8,6 +8,14 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 01/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -48](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O plano que manda agora é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`, com o Adendo 1; D-888 a D-907): troca regras por travas, depois conserta raiz por raiz. Onde ele e o CLAUDE.md divergem, vale o plano até o passo 4.
+> - **Passo 0 feito: os dois ramos viraram um.** A pasta principal usa o `obra-2026-10-26` (D-901), com o programa e todos os documentos; o `fase-1` ficou guardado em `0c2ad709`. O programa abriu pelo atalho "(desenvolvimento)". O atalho "rodada de consertos" saiu (D-915).
+> - **Nenhuma linha do programa mudou.** A chave do Epidemic Sound foi tirada do PC (D-905).
+> - **Próximo:** os passos 1, 2 e 3 (porteiro no PC, a trava da ordem de serviço, a tabela de erros com etiquetas), cada um com ordem em arquivo e o "pode" dele. Pergunta aberta: escrever as ordens enquanto ele dorme e ele responder tudo depois.
+> - A vistoria de segurança saiu do passo 0; o lugar no plano ainda não foi dito (D-906).
+>
+> **Antes (28/11, madrugada), já superado:**
 > **Onde o projeto está em 28/11/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -47](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **A vistoria do programa inteiro terminou (D-886), só de leitura:** 259 achados (81 da tela + 178 do resto), 38 graves, 31 raízes. A pasta para o Fable está em `relatorios/vistoria-gambiarras-2026-11-26/para-o-fable/` no `obra-2026-10-26` (resumo das raízes em duas páginas, a lista, a Central lida de novo item por item).
 > - **A triagem das regras e dos erros foi entregue (D-887), só de leitura:** 158 regras e 31 tipos de erro, com o destino de cada um, os 10 fiscais e 12 dúvidas para o Samuel, em `relatorios/triagem-das-regras-2026-11-27/` no ramo `triagem-regras-2026-11-27`.

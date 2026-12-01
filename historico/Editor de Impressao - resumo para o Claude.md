@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 28/11/2026, madrugada (PARTE -47; a anterior, PARTE -46, é da madrugada de 27/11). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 01/12/2026, madrugada (PARTE -48; a anterior, PARTE -47, é da madrugada de 28/11). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,170 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -48 — Checkpoint de 30/11-01/12/2026: o plano da construção adotado; o passo 0 (os dois ramos viram um) feito; a chave do Epidemic Sound tirada do PC; D-888 a D-915 (leia isto primeiro)
+
+Conversa `98e22565`, aberta pelo `/projeto` em 30/11 (~18h UTC) e fechada com este checkpoint (01/12, ~02h UTC). Sem
+resumo automático no meio. Escrita a partir das falas salvas (`falas_da_conversa.py --todas --desde 2026-11-28T04:11`),
+do git de todos os ramos e da Central lida às ~02h UTC de 01/12. Relógio do PC: UTC-4 (commits em -0400, falas em UTC).
+
+## 0. Para recomeçar
+
+1. **A pasta principal agora está no ramo `obra-2026-10-26`** (o "ramo único", D-901), ponta deste checkpoint. O
+   `fase-1` ficou guardado, intocado, em `0c2ad709` (PC e GitHub). Não há mais "versão de teste" e "versão oficial":
+   é um ramo só. O CLAUDE.md, o Livro, o plano, a memória e o handoff estão todos nele.
+2. **O plano que manda agora é `docs/plano/CONSTRUCAO-2026-11-30.md`** (gravado sem mudar uma palavra em `95a4ffd1`,
+   com o Adendo 1 em `209786d3`). Leia a seção 0 (12 regras), a seção 3 (o modelo da ordem de serviço) e o passo
+   seguinte. Onde ele e o CLAUDE.md divergem, vale o plano (seção 0, regra 10) até o passo 4 reescrever o CLAUDE.md.
+   As divergências já vistas estão no `relatorios/juncao-dos-ramos-2026-11-30/ONDE-PAREI.md` (parte da gerente).
+3. **Regras desta conversa, dele (30/11), que continuam:** "Um passo por vez. Nada 'por enquanto'." · "Toda pergunta
+   para mim: curta, sem código nem número de decisão no texto, com 'o que você escolhe' no fim." · nenhum agente sem
+   ordem de serviço em arquivo e o "pode" dele ao resumo dela (A5, D-907).
+4. **Pergunta aberta no chat, sem resposta** (01/12 ~02h01 UTC; ele perguntou se o checkpoint funcionava e pediu o
+   checkpoint): **"O que você escolhe: faço assim?"** — a proposta: enquanto ele dorme, a gerente escreve as ordens de
+   serviço dos passos 1, 2 e 3 (sem abrir agente, sem mudar o programa) e amanhã ele lê e responde tudo de uma vez (o
+   "pode" de cada ordem e as 5 coisas pequenas do §5).
+5. Nenhum agente nem teste rodando (conferido no checkpoint).
+
+## 1. As falas dele desde o último checkpoint (UTC) e o destino de cada uma
+
+| hora | fala | destino |
+|---|---|---|
+| 30/11 13:36–13:40 (conversa `fd0b0e68`) | "https://gallica.bnf.fr/ark:/12148/btv1b72000271/f12.item.zoom" · "ta mas usa a api deles, quero baixar esse livro" · "não entendi da onde vem esse bloqueio?" | outra conversa (baixar um livro da Gallica; assunto do Buscador e Baixador); nada aqui |
+| 30/11 ~18:4x | `/projeto` → "Editor de Impressão" | resumo do começo da sessão (18 itens numerados) |
+| 30/11 18:53 | o pedido de gravar o PLANO DA CONSTRUÇÃO e responder a), b), c), com as "Regras desta conversa" (texto inteiro na conversa e na D-888); a 1ª colagem veio sem o plano, e ele mandou o arquivo `14 - PLANO DA CONSTRUCAO (30-11-2026) - para a gerente.md` | **D-888**; plano gravado `95a4ffd1` (conferido byte a byte com o arquivo da Área de trabalho dele) |
+| 30/11 19:36 | as respostas a), b), c) + pedido novo 1 (vistoria de segurança) + pedido novo 2 (agentes) + "PODE" ao resumo do passo 0 (a 1ª colagem veio cortada; a 2ª inteira) | **D-903 a D-909**; guardadas palavra por palavra em `respostas-do-samuel-2026-11-30.md` |
+| 30/11 19:42 | o ADENDO 1 | acrescentado ao plano `209786d3` (o corpo conferido igual) |
+| 30/11 19:49 | "ok" (abrir o agente do inventário) | inventário feito (`0610b857`) |
+| 30/11 19:57 | "ok" (abrir o conferente do inventário) | conferência "bate tudo" (`ba4a03f8`); publicado na Central, aba `juncao-inventario` |
+| 30/11 20:20 | a crítica (dele com o Fable): o furo foi da gerente (a ordem mandou só ler a cópia do plano dele; o resumo da Central não a citou); anotar os dois erros; marcar "Quero mudar algo" | erros **C0-ag-1** e **C0-ger-1** em `memoria/catalogo-de-erros.md`; resposta gravada na Central "respondida pelo chat" |
+| 30/11 20:22 | respostas 1, 2 e 3 do inventário + "Pode seguir com a ordem da junção. Antes de trazer, quero ver o resumo da ordem" | **D-910, D-912** (e a 2 virou D-911 depois); Central atualizada |
+| 30/11 20:28 | "qual agente tu vai usar para fazer esse trabalho?" | respondido (implementador, Opus médio) |
+| 30/11 20:29 | "ok" | agente da junção aberto; entregou `251dd00e` |
+| 30/11 22:06 / 22:12 | "o tal programinha não vai ter um lugar depois?" → "1" | **D-911**: `rodar_suite_por_arquivo.py` fica fora e entra no passo 4; tirado do ramo `287665a6` |
+| 30/11 22:19 | "ele vai verificar se foi feito o passo anterior? isso demorar muito?" | respondido (sim; 20 a 40 min estimados) |
+| 30/11 22:30 | "pode" (conferente da junção) | aberto |
+| 30/11 22:48 | "pode pausar o agente por um momento, vou ter que trocar de escritorio e vou ficar sem internet" | agente parado; anotado `118a22a0` |
+| 30/11 23:07 | "pode continuar" | o mesmo agente retomado; entregou `ffdabc97` |
+| 30/11 23:59 / 01/12 00:10 | "porque falhou, dá para saber?" · "Essas coisas não vão ser consertadas depois? na raiz?" | respondido (as duas falhas do GitHub; passo 7) |
+| 01/12 00:11 | "1" (a rodada vale como prova) | **D-913**; Lista de bugs (30/11, duas linhas) |
+| 01/12 00:12 | "1" (troca primeiro, ele abre pelo atalho depois) | **D-914** |
+| 01/12 00:25 | "1 - mas depois trocamos, isso pode dar muito trabalho, trocar o nome?" | **D-901** (o nome fica; a troca no passo 4); respondido |
+| 01/12 00:33 / 00:34 | "isso ai é só o que a gente tem que fazer para fazer o passo 0?" · "a parte 7 pode ficar para outra parte do plano" | **D-906**: a vistoria de segurança sai do passo 0; o lugar novo ainda não foi dito |
+| 01/12 00:35 | "e eu escolho 2" (o atalho "rodada de consertos" sai) | **D-915**; o atalho apagado |
+| 01/12 00:36 | "po0de" (a troca de ramo) | feita (`8c28187e`, `e9ba44c0`) |
+| 01/12 00:41 | "pode seguir" (registrar no Livro) | **D-888 a D-915** (`a909950e`) |
+| 01/12 01:08 / 01:11 | "perder que conversas?" · "porque a chave do epidemic sound está nessas conversas?" | respondido (as duas conversas; os agentes leram o settings.json) |
+| 01/12 01:12 | "pode" (a limpeza da chave) | feita (`3417cd61`, §4) |
+| 01/12 01:58 / 02:00 | "tem dois atalhos? qual eu uso? é o do icone né?" · "não entendi, estou abrindo o programa" · "sim" (abriu) | **o programa abriu pelo atalho "(desenvolvimento)"** no ramo único |
+| 01/12 02:01 | "qual delas eu vou ter que dar menos respostas durante o processo, pois vou dormir e não posso ficar respondendo" | respondido; **pergunta sem resposta** (§0.4) |
+| 01/12 02:02 | "o check point ainda está funcionando?" → `/checkpoint` | respondido (sim; o `para_a_central.py` confere contra o `fase-1`, §5); este checkpoint |
+
+## 2. O plano da construção (D-888 a D-902)
+
+Escrito pelo Fable a partir das decisões dele de 26 a 30/11 (docs 12 e 13 do Projeto no claude.ai). Troca regras por
+travas, e só depois ataca as raízes da vistoria. **Passos:** 0 juntar os ramos (**feito**) · 1 ligar o porteiro no PC ·
+2 a ordem de serviço + a trava (gancho PreToolUse do Claude Code) · 3 a tabela de erros etiquetada (1, 2 e 3 podem
+andar juntos) · 4 skills + encolher o CLAUDE.md e os agentes (um agente só) · 5 os agentes novos: investigador e crítico
+· 6 fiscais novos + investigação porteiro × Semgrep/pre-commit · 7 consertos, raiz a raiz. **Pendências da seção 6 do
+plano para quando o passo chegar:** passo 2 — esforço de "escrever o código" (médio com subida ou alto), modelo do
+crítico (Opus alto, proposta), camada de IA na trava; Central — os 2 itens que não são defeito saem da fila?
+
+## 3. O passo 0, como foi feito (tudo em `relatorios/juncao-dos-ramos-2026-11-30/`)
+
+- **Inventário** (verificador, Sonnet baixo; ordem `ORDEM.md`): 1.212 arquivos mudados no `fase-1` desde `66a91d44`
+  (26/10); 1.200 trazer igual, 3 juntar à mão, 8 não trazer, 1 dúvida. Conferido por outro agente novo (verificador,
+  Sonnet baixo, `ORDEM-conferencia.md`): bate tudo. **Erro da gerente:** a ordem mandou só *olhar* a cópia do plano dele
+  (`plano-24-09-2026`, 785 arquivos, 756 em nenhum ramo) e a aba da Central não falou dela; ele e o Fable acharam
+  (C0-ger-1).
+- **Junção** (implementador, Opus médio; `ORDEM-juncao.md`; ramo `juncao-2026-11-30` numa cópia própria): varredura de
+  segredo na cópia do plano (nenhum segredo; 74 "senha" são texto da tela de senha); 1.200 do `fase-1`; 10 da triagem;
+  785 da cópia do plano em `historico/plano-24-09-2026/`; os 3 juntados à mão sem perder linha (CLAUDE.md 819 → 864,
+  com o pedaço "(trazido do fase-1 em 30/11)"; PLANO-DEFINITIVO = a versão do `fase-1`; `memoria/itens/2.1.md`);
+  16 pares de cópias repetidas em `juncao/copias-repetidas.md`. O `rodar_suite_por_arquivo.py` foi para `ferramentas/`
+  e saiu de novo (D-911), porque a tabela dos arquivos (`regras_dos_agentes/tabela_arquivos.py`) não conhece a pasta.
+- **Conferência da junção** (verificador novo, Opus médio; `ORDEM-conferencia-juncao.md`; pausada e retomada): tudo o
+  que veio bate. O único "não bate": **25 números do Livro nunca existiram (D-502 a D-519, D-533 a D-539)**, já
+  dito pela auditoria de 27/10 ("números pulados"); não é decisão perdida.
+- **GitHub 46535351439** (ramo da junção): 2 falhas instáveis (o teste da gravura à mão "procurou: [0]"; queda do
+  Python 0xC0000005 em `test_decisoes_par_escolhe_e_arrasta.py`, nova); o código do programa é idêntico ao da rodada
+  verde de 26/11 (`0e186cc9`). Aceita como prova (D-913); as duas na Lista de bugs (30/11) como candidatas do passo 7.
+- **Troca:** `obra-2026-10-26` avançou direto para a junção; a cópia `obra-juncao` saiu do ramo (`--detach`, guardada);
+  a pasta principal passou para o `obra-2026-10-26`. Um `.git/index.lock` vazio das 15:45 (de um `git status --ignored`
+  da gerente, interrompido por ela) travou a 1ª tentativa; sem git rodando, ela o tirou. O atalho "rodada de consertos"
+  foi apagado (D-915). **Ele abriu o programa pelo atalho "(desenvolvimento)": abriu.**
+- **Livro:** D-888 a D-915; D-797 "substituída pela D-901"; D-881 "substituída pelo plano da construção"; D-884 com "o
+  brasão deixou de ser a primeira atualização (D-908)". Uma linha no Registro de mudanças.
+
+## 4. A chave do Epidemic Sound (D-905; "pode" às 01:12 UTC)
+
+Programa da gerente que nunca imprime a chave. Tirados: do `C:\Users\fotog\.claude\settings.json` o bloco
+`mcpServers."epidemic-sound"` (o `mcpServers` ficou vazio e saiu); do `settings.local.json` do usuário 2 permissões (a
+do PowerShell que lia e mostrava parte da chave; a do `npx mcp-remote ... --header "Authorization: Bearer …"`, com a
+chave inteira). O do projeto não existe. A chave (duas diferentes) virou `[apagada]` em 5 arquivos, sem apagar nenhum:
+as conversas `e4fd3df2` (05/11) e o agente `aeb3b33a` da conversa `0ea803cc` (Buscador, 23/11), e os registros do
+aplicativo Claude (`main1.log`, `mcp-server-epidemic-sound.log`, `mcp.log`). Como entrou nas conversas: agentes leram o
+`settings.json` (05/11, procurando o aviso no celular; 23/11, os ajustes de modelo). `relatorios/disco-c/` apagada.
+Busca depois: nenhuma das duas chaves sobra. Esta conversa guarda só o cabeçalho de uma chave (não é secreto) e dois
+pedaços de 11 letras da busca. **Avisado:** a chave continua valendo no site até ele gerar outra; a ligação do Claude
+Code com o Epidemic Sound deixou de existir.
+
+## 5. Perguntas em aberto e pendências (nenhuma é conserto)
+
+- **A do §0.4** (as ordens dos passos 1 a 3 enquanto ele dorme).
+- **As 5 coisas pequenas** (ditas a ele às ~01h59 UTC): (1) em que parte do plano entra a vistoria de segurança; (2)
+  apagar `D:\programas\EditorImpressao-arquivos\atalho-rodada-de-consertos\abrir.vbs` e a pasta
+  `dados-teste-rodada-de-consertos`; (3) apagar `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py` (do agente da junção);
+  (4) se a pasta do plano fora do git (`plano-24-09-2026`) continua sendo onde ele edita (CLAUDE.md §10.4 e §11.1 dizem
+  duas cópias; hoje ela difere do repositório no Livro e no plano); (5) tirar as cópias de trabalho `juncao` e
+  `obra-juncao`.
+- **O `docs/plano/para_a_central.py` confere "no programa" contra o `fase-1`** (parado): os avisos do quadro da Central
+  sairão errados. Conserto com ordem própria (dito a ele).
+- **Do checkpoint de 28/11, ainda sem resposta:** "Quer que eu avise o Kaique para não marcar essa caixinha até o
+  conserto?" (os dois defeitos da caixinha "Testes à distância" na 1.1.0 viraram candidatos do passo 7, D-909, mas o
+  aviso ao Kaique não foi respondido).
+- O Livro tem duas cópias pelo CLAUDE.md §11.1: a de `plano-24-09-2026` **não foi atualizada** (ver a coisa pequena 4).
+
+## 6. Decisões desta sessão
+
+D-888 a D-915 (no Livro, com as palavras dele). Escolhas da gerente, não dele: Sonnet (e não Haiku) no inventário;
+o ramo à parte `juncao-2026-11-30` com cópia própria; a pasta `historico/plano-24-09-2026/`; a varredura de segredo como
+1º passo do mesmo agente; o programa da limpeza da chave; trocar a chave por `[apagada]` em vez de apagar as conversas
+(aceito por ele com "pode").
+
+## 7. Erros da gerente nesta sessão (não repetir)
+
+- **C0-ger-1 (grave):** a ordem do inventário pediu a coisa errada (só olhar a cópia do plano dele) e o resumo da
+  Central omitiu uma tabela inteira. Lição dele e do Fable: "A ordem pode estar perfeita nos 16 campos e mesmo assim
+  pedir a coisa errada [...] O que pega é [...] alguém ler o relatório inteiro, não só o resumo."
+- Disse "48 scripts de relatórios e da Central": eram 47 + 1 na raiz (que é "programa"). Corrigido no chat.
+- Sugeriu pôr o programinha em `relatorios/ferramentas/`, lugar provisório ("por enquanto" é proibido); retirou ao ele
+  perguntar "não vai ter um lugar depois?".
+- Comandos de `git status --ignored` e `grep` longos interrompidos por ela deixaram um `.git/index.lock`; ao interromper
+  um git, conferir a trava. Usar `--untracked-files=all`, nunca `--ignored`, neste repositório.
+- Ao mostrar onde a chave estava nas conversas, uma busca imprimiu o cabeçalho de uma chave nesta conversa: mascarar
+  **antes** de cortar o texto.
+- Dois agentes (inventário e seu conferente) não leram o guia inteiro (C0-ag-1); a ordem seguinte pediu prova de
+  leitura, e os dois agentes seguintes cumpriram.
+
+## 8. Fora do git, de propósito
+
+`gabarito/`, `modelos/`, `dist/`, `_tmp/`, `saida_teste/`, `build/`, `*.pdf` (`.gitignore`). A Central lida está no
+rascunho da conversa. Nada solto na pasta principal (`relatorios/disco-c/` foi apagada).
+
+## 9. Testes
+
+Nenhum arquivo do programa mudou nesta sessão. Última rodada inteira: GitHub 46535351439 (30/11, ramo da junção,
+código igual a `0e186cc9`): 2 falhas instáveis, aceitas por ele. Antes: GitHub 45776649687 (26/11, verde).
+No PC, nesta sessão, só os testes de documentos: `test_conferencias_pacote.py` 26, `test_conferencias_excecoes.py` 14,
+`test_conferir_memoria.py` 11, `memoria/conferir_memoria.py` "Tudo certo." (rodados pelo conferente da junção).
+
+## 10. Próximo passo recomendado
+
+Resposta dele à pergunta do §0.4; depois, as ordens dos passos 1, 2 e 3 (podem andar juntos, listas "Dentro" sem
+arquivo em comum), cada uma com o resumo e o "pode" dele antes de abrir o agente.
 
 ---
 
