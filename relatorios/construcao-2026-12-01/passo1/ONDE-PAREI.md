@@ -1,5 +1,7 @@
 # ONDE-PAREI — Passo 1 da construção: ligar o porteiro no PC
 
+**Situação agora (01/12/2026, ~17h): VOLTA 3 entregue** (escritor novo; seção "VOLTA 3" e "Entrega da volta 3" no fim; rodada 46727962586 verde). A "PAUSA" abaixo é da volta 2 e já foi cumprida.
+
 ## PAUSA 01/12 (o Samuel vai desligar o PC)
 
 - **Onde parou:** a volta 2 está toda feita e gravada (commit de código `3bf85766`; este commit grava a Entrega da volta 2, as medidas de 12:10 e os dois prints novos). Testes no PC: todos passam (o 3 falha de propósito).
@@ -782,13 +784,13 @@ numa volta seguinte ou o "deixo para depois" do Samuel).
 
 - `36179dcf`: prova de leitura, plano, os dois `RESULTADO_VOLTA2` trocados pelo resultado.
 - `d9d47b5f`: os 4 itens (código: só comentário, a frase e o teste novo; nomes dos 3 testes).
-- Rodada do GitHub **46727962586** disparada às 16:35 (hora de Brasília), no commit `d9d47b5f`. Falta o resultado.
+- Rodada do GitHub **46727962586** disparada às 16:35 (hora de Brasília), no commit `d9d47b5f`: verde.
 
 ## Entrega da volta 3 (item por item)
 
 ### 1. Pronto ou não pronto
 
-Pronto para a conferência curta, se a rodada 46727962586 vier verde (resultado na seção 4). Nenhum comportamento mudou:
+Pronto para a conferência curta: a rodada 46727962586 deu verde. Nenhum comportamento mudou:
 só um comentário, uma frase, um cabeçalho de teste, três nomes de teste e um teste novo.
 
 ### 2. Item por item
@@ -808,7 +810,7 @@ só um comentário, uma frase, um cabeçalho de teste, três nomes de teste e um
 
 ### 4. Rodada do GitHub
 
-46727962586 (ramo `passo1-porteiro-2026-12-01`, commit `d9d47b5f`): RESULTADO_VOLTA3.
+46727962586 (ramo `passo1-porteiro-2026-12-01`, commit `d9d47b5f`): **verde (success)**: as 5 partes da suíte, o porteiro (juiz), os botões e prints da janela e o resumo; velocidade pulada (não pedida).
 
 ### 5. Decisões → como cumpri
 
