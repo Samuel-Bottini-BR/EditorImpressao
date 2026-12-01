@@ -359,3 +359,74 @@ def test_achado5_a_proposta_diz_de_onde_veio_que_pode_mudar_e_que_vale_so_no_tip
     inicio = texto.split("| nº |")[0]
     assert "30/11" in inicio and "mudar" in inicio and "só" in inicio
     assert "olha só esses" not in texto      # o que só vale depois da trava não vai no presente
+
+
+# --- Volta 3: os achados da segunda conferência de 01/12 (relatorios/construcao-2026-12-01/passo3/conferencia-volta2.md) ---
+
+def test_volta3_achado1_a_proposta_diz_a_regra_inteira_e_a_conta_segue_a_frase():
+    """Achado 1 da segunda conferência (01/12/2026): a proposta dizia só "quando o serviço é de um tipo marcado na
+    linha dele", e o programa cobra também que o serviço mexa numa das partes marcadas. A frase gerada diz as duas
+    metades, e a conta faz o que a frase diz: tipo certo sem parte em comum não é listado."""
+    inicio = erros.texto_da_proposta(erros.carregar()).split("| nº |")[0]
+    assert "quando o serviço é de um tipo marcado na linha dele e mexe numa das partes marcadas" in inicio
+    so_de_tela = _dados_com(_erro_bom(arquivos=["TELA"], servicos=["documentos"]))
+    assert "X99" not in _codigos(["docs/plano/CONSTRUCAO-2026-11-30.md"], "documentos", so_de_tela)
+    assert "X99" in _codigos(["ui/tela_conferir.py"], "documentos", so_de_tela)
+
+
+@pytest.mark.parametrize("prefixo", ["NOVO:", "Novo:", "nOvO:"])
+def test_volta3_achado3_a_tabela_dos_arquivos_le_novo_sem_ligar_para_maiuscula(prefixo):
+    """Achado 3 da segunda conferência (01/12/2026): só a tabela de erros entendia "NOVO:"; a tabela dos arquivos (a
+    função que o pacote, o formulário e a tabela de erros chamam) lia só "novo:" minúsculo. Agora a leitura é uma só,
+    na tabela: as mesmas etiquetas e os mesmos avisos."""
+    from regras_dos_agentes import tabela_arquivos
+    certo = tabela_arquivos.etiquetas_do_trabalho(["novo:core/x_novo.py"], RAIZ)
+    assert tabela_arquivos.etiquetas_do_trabalho([prefixo + "core/x_novo.py"], RAIZ) == certo
+    assert tabela_arquivos.separar_novo(prefixo + "core/x_novo.py") == (True, "core/x_novo.py")
+    assert _codigos([prefixo + "core/x_novo.py"], "funcao nova") == _codigos(["novo:core/x_novo.py"], "funcao nova")
+
+
+def test_volta3_achado3_a_tabela_de_erros_usa_a_leitura_da_tabela_dos_arquivos(monkeypatch):
+    """E05: a tabela de erros não tem leitura própria do prefixo; ela chama `tabela_arquivos.separar_novo`."""
+    from regras_dos_agentes import tabela_arquivos
+    vistos = []
+    original = tabela_arquivos.separar_novo
+
+    def espiao(entrada):
+        vistos.append(entrada)
+        return original(entrada)
+
+    monkeypatch.setattr(tabela_arquivos, "separar_novo", espiao)
+    erros.erros_possiveis(["NOVO:core/x_novo.py", "ui/tela_conferir.py"], "funcao nova", RAIZ)
+    assert "NOVO:core/x_novo.py" in vistos and "ui/tela_conferir.py" in vistos
+
+
+@pytest.mark.parametrize("arquivos", [
+    ["ui/tela_conferir.py", "core/girar.py", "relatorios/construcao-2026-12-01/passo3/"],
+    ["relatorios/construcao-2026-12-01/passo3/"],
+    ["core/windows.py", "novo:core/x_novo.py", "relatorios/investiga-x/", "docs\\plano\\"],
+])
+def test_volta3_achado3_o_pacote_nao_muda_para_as_entradas_de_hoje(arquivos, monkeypatch):
+    """D-605: para entrada sem prefixo ou com "novo:" minúsculo (as que já funcionam), a tabela dos arquivos dá o mesmo
+    que dava com a leitura antiga (`startswith("novo:")`), e o pacote de regras sai igual, letra por letra."""
+    from regras_dos_agentes import montar_pacote, tabela_arquivos
+
+    def montar():
+        return (tabela_arquivos.etiquetas_do_trabalho(arquivos, RAIZ),
+                montar_pacote.montar("implementador", "exemplo", ["D-605"], arquivos, RAIZ, "544808ee", "ramo"))
+
+    hoje = montar()
+    monkeypatch.setattr(tabela_arquivos, "separar_novo",
+                        lambda a: (a.startswith("novo:"), a.removeprefix("novo:")))      # a leitura de antes
+    assert montar() == hoje
+
+
+def test_volta3_achado4_etiqueta_nova_sem_texto_trava_a_tabela_inteira(monkeypatch):
+    """Achado 4 da segunda conferência (01/12/2026): uma etiqueta nova no vocabulário sem texto para o Samuel faz a
+    tabela inteira recusar (não só a proposta), com o motivo, até ganhar texto. É o lado seguro, escrito no cabeçalho
+    do `erros.py`; este teste prova o que o comentário diz."""
+    monkeypatch.setattr(erros, "VOCABULARIO", dict(erros.VOCABULARIO, NOVAETQ="etiqueta nova"))
+    with pytest.raises(erros.DadosInvalidos) as recusa:
+        erros.erros_possiveis(["ui/tela_conferir.py"], "conserto de ferramenta", RAIZ)
+    assert "NOVAETQ" in str(recusa.value) and "ONDE_EM_PALAVRAS" in str(recusa.value)
+    assert erros.main(["conferir"]) != 0
