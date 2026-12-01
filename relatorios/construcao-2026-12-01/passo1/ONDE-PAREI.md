@@ -600,8 +600,8 @@ motivo, seria desvio, e o que a regra cobra continua igual: sem a trava, commit 
 
 ### 1. Pronto ou não pronto
 
-Pronto para a conferência (falta só o resultado da rodada): os 7 achados estão consertados ou escritos, os testes passam no PC (o teste 3 falha de
-propósito até a gerente ligar) e a rodada do GitHub RESULTADO_VOLTA2.
+Pronto para a conferência: os 7 achados estão consertados ou escritos, os testes passam no PC (o teste 3 falha de
+propósito até a gerente ligar) e a rodada do GitHub passou (46687827017, verde).
 
 ### 2. Achado por achado
 
@@ -636,7 +636,7 @@ no commit") custaria o tempo da volta 1, sem os 0,7 s, mas barraria trabalho em 
 
 ### 5. Rodada do GitHub
 
-RESULTADO_VOLTA2
+46687827017, verde, no commit `3bf85766` (conferido de novo pelo escritor da volta 3 com `gh run view`: "conclusion: success").
 
 ### 6. Decisões → como cumpri (só o que mudou na volta 2)
 
@@ -688,3 +688,87 @@ Para desligar (só com o "pode" do Samuel): `git -C /d/programas/EditorImpressao
 - Ideia (Lista de espera): a mesma de antes (rodar a trava só quando o commit mexe no que vai para o programa), se o
   tempo passar de 10 s.
 - Bugs: nenhum novo.
+
+
+## VOLTA 3 (01/12/2026, escritor novo; ordem `ORDEM-passo1-volta3.md`, depois da `conferencia-volta2.md`, `ed66fdb8`)
+
+Agente: implementador novo (Opus 5.5, esforço médio); não fiz as voltas 1 e 2. Cópia `construcao-passo1`, ramo
+`passo1-porteiro-2026-12-01`, partida `ed66fdb8` (o `git pull --ff-only origin passo1-porteiro-2026-12-01` disse "Already
+up to date"; o ramo não tem "upstream" e eu não o configurei, para não rodar `git config`). **Nenhum `git config` no
+repositório principal nem nesta cópia**; a prova com o gancho ligado é a cópia descartável do próprio teste (pasta
+temporária do pytest, configuração só dela).
+
+### Prova de leitura
+
+1. `ORDEM-passo1-volta3.md`: li inteiro.
+2. `ORDEM-passo1-porteiro.md`: li inteiro.
+3. `.claude/agents/implementador.md`: li inteiro (vem no meu papel).
+4. `CLAUDE.md`: li inteiro.
+5. `memoria/INDICE.md`: li o começo (as regras de leitura e a tabela "qual arquivo ler"); nenhuma ficha é deste assunto.
+6. `passo1/conferencia-volta2.md`: li inteiro.
+7. `passo1/ONDE-PAREI.md`: li a "PAUSA 01/12", a "VOLTA 2" inteira e a "Entrega da volta 2" inteira; da volta 1, só os
+   títulos.
+8. `regras_dos_agentes/trava_no_commit.py` e `ganchos/pre-commit`: inteiros. Também, por precisar: o cabeçalho e os
+   testes 5 e da volta 2 de `tests/test_porteiro_liga.py`; os 3 testes da D-919 em
+   `tests/test_conferencias_antes_do_commit.py`; a lista de funções de `conversa_com_o_git.py` e `repositorio_de_prova.py`.
+
+### Decisões que esta tarefa precisa cumprir
+
+- **D-919** (Samuel, 01/12, "pode"): os 3 testes antigos esperam "barrado" sem a trava. Nesta volta, só o nome deles
+  muda, para dizer isso; o corpo, igual byte a byte.
+- **D-842**: nenhum achado fica aberto sem conserto ou sem o "deixo para depois" dele.
+- **D-815**: escritor novo.
+- **D-605** (03/11): "nenhuma função nova [...] pode alterar o que já está escolhido e testado". Nenhum comportamento muda.
+- **CLAUDE.md §11.12**: comentário que deixou de ser verdade se conserta na hora; ponto 6, ler a peça de fora (o git) antes
+  de usar.
+
+### O que já está escolhido e testado aqui
+
+Tudo o que a conferência da volta 2 provou: os dois lados da trava sobre o que vai no commit, a trava ausente barrando,
+a peça ausente barrando, o tempo. Testes: `tests/test_porteiro_liga.py` (13), `tests/test_conferencias_antes_do_commit.py`
+(12), `tests/test_trava_windows.py` (42 + 3 pendências). Nada disso muda de comportamento.
+
+### Como fica para quem usa e no livro
+
+O Kaique não vê nada: nada do programa muda, nem o PDF. Quem vê é quem grava no git: só muda o texto da frase quando a
+trava falta (passa a mandar um comando que funciona também quando a trava foi apagada no último commit).
+
+### O que muda em cada item (antes do código)
+
+- **Achado A** (`trava_no_commit.py`, cabeçalho): troco "Todo o código que confere (a trava e o pacote
+  `regras_dos_agentes`) é o do commit, não o da pasta" pela verdade: só a trava (`tests/test_trava_windows.py`) roda sobre
+  a cópia do que vai no commit; a própria peça e o porteiro rodam da pasta, como o gancho. Mudar uma delas só na pasta
+  (fora do commit) faz o gancho dizer "passou" sem conferir, uma saída do mesmo tipo do `--no-verify`; quem garante é o
+  GitHub. No "Como ligar" da Entrega da volta 2 (seção 7), um aviso a mais com isso.
+- **Achado B** (a frase da trava ausente): hoje manda `git checkout HEAD -- tests/test_trava_windows.py`, que falha quando
+  a trava foi apagada no último commit (o `HEAD` não a tem). Passa a mandar recuperar do último commit que a tem:
+  `git checkout "$(git log -n 1 --format=%H --diff-filter=d -- tests/test_trava_windows.py)" -- tests/test_trava_windows.py`.
+  Leitura da peça de fora (§11.12, ponto 6), na documentação do git instalado (2.53.0,
+  `C:\Program Files\Git\mingw64\share\doc\git-doc\git-log.html`, `--diff-filter`): "these upper-case letters can be
+  downcased to exclude", isto é, `d` minúsculo tira os commits em que o arquivo foi apagado; com `-n 1` e o caminho, sobra
+  o último commit que acrescentou ou mudou o arquivo, onde ele existe com o último texto. Conferido à mão numa pasta de
+  rascunho (fora do projeto, no scratchpad): com o arquivo apagado no último commit, `git checkout HEAD -- x` falha
+  ("did not match any file(s) known to git") e o comando novo recupera o texto certo, no Git Bash e no PowerShell (o
+  `"$(...)"` funciona nos dois). Quando a trava está no `HEAD` e só foi tirada do índice, o último commit que a mudou tem
+  o mesmo texto do `HEAD`. Se ela nunca existiu no ramo, o comando falha (não há de onde tirar); a frase diz para trazer
+  do ramo de onde a cópia saiu. **Teste novo** (falha antes, passa depois): na cópia descartável com o gancho ligado,
+  apagar a trava num commit com `--no-verify`, tentar gravar um `.py` certo (barrado), pegar da saída do gancho o
+  comando que a frase manda, rodá-lo de verdade (no `sh` do Git, como o agente faria no Git Bash) e conferir que o
+  arquivo voltou igual ao original e que o commit seguinte passa pela trava. Onde mora: no fim de
+  `tests/test_porteiro_liga.py`, ao lado do `test_apagar_a_trava_no_commit_e_barrado` (precisa da mesma cópia descartável
+  inteira; a ordem pede o teste novo no item 2 da prova e roda este arquivo no item 5, mas o "Dentro" diz "só o
+  comentário do cabeçalho" para este arquivo: **ressalva para a gerente**, escrita também na Entrega).
+- **Achado C** (`tests/test_porteiro_liga.py`, cabeçalho, item 5): sai "arquivo de código mudado fora do commit é
+  barrado ('ponha tudo no commit')"; fica a lista do que é verdade hoje, com o teste novo do achado B.
+- **Nomes dos 3 testes da D-919**:
+  `test_o_gancho_deixa_passar_o_commit_certo` → `test_o_porteiro_deixa_passar_o_certo_e_sem_a_trava_o_gancho_barra`;
+  `test_o_gancho_le_o_que_vai_no_commit_e_nao_a_pasta` → `test_o_porteiro_le_o_indice_e_sem_a_trava_o_gancho_barra`;
+  `test_com_a_lista_ainda_proposta_o_gancho_nao_barra_e_diz_isso` →
+  `test_com_a_lista_proposta_o_porteiro_so_avisa_e_sem_a_trava_o_gancho_barra`. Só a linha `def` muda.
+
+### Visto e não consertado (fora do "Dentro" desta volta)
+
+A frase do `ganchos/pre-commit` para a **peça** ausente (`regras_dos_agentes/trava_no_commit.py`) tem o mesmo defeito do
+achado B: manda `git checkout HEAD -- regras_dos_agentes/trava_no_commit.py`, que falha se a peça foi apagada no último
+commit com `--no-verify`. `ganchos/` não está no "Dentro" da volta 3; não mexi. Vai para a gerente (D-842: consertar
+numa volta seguinte ou o "deixo para depois" do Samuel).
