@@ -590,3 +590,40 @@ GitHub: item 4.
   que está no comentário do `erros.py`.
 - O PC estava lento (um arquivo de teste levou 2 min 44 s; gerar a proposta, mais de 2 min).
 - Ideias: nenhuma nova. Bugs: nenhum além da pendência do achado 3.
+
+## Volta 4 (01/12/2026): as 33 marcas confirmadas e o erro novo
+
+O mesmo implementador da volta 3 (D-815). `git pull --ff-only origin passo3-erros-2026-12-01`: "Already up to date",
+**partida `5688da58`** (a conferência da volta 3). Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo3-volta4.md`.
+
+### Prova de leitura
+1. `ORDEM-passo3-volta4.md` (pasta principal): li inteiro.
+2. `ORDEM-passo3-erros.md`: li inteiro (na volta 3; reli o "Dentro", o "Fora" e as provas).
+3. `passo3/ONDE-PAREI.md`, a "Volta 3": fui eu que escrevi; reli a entrega. Li também o fim de
+   `passo3/conferencia-volta3.md` (os dois achados dela, que esta ordem não pede para consertar).
+4. `memoria/catalogo-de-erros.md`: li as entradas C0-ag-1 e C0-ger-1 inteiras (linhas 432 a 472) e o índice das
+   seções; não reli as famílias F1 a F10.
+5. Para o exemplo do erro novo: `relatorios/construcao-2026-12-01/passo1/conferencia.md` do commit `26cc2b58` (não está
+   nesta cópia), achado 2 e a prova 4; e as linhas D-920 e D-921 do Livro da pasta principal.
+
+### Decisões que esta tarefa precisa cumprir
+- **D-920** (Samuel, 01/12): "registtra e confirmo" (as marcas dos 33 erros).
+- **D-921** (Samuel, 01/12): "registtra e confirmo" (o erro novo número 34, "Mudar o programa para um teste antigo
+  passar, em vez de perguntar").
+- **D-842**, **D-815**.
+
+### O que já está escolhido e testado aqui
+- Os 72 testes de `tests/test_erros.py`. Só mudam, como a ordem permite, as listas e contagens que o erro novo muda
+  (abaixo, antes e depois). O pacote de regras não muda: o erro novo não mexe na tabela dos arquivos.
+- `erros.py` e `tabela_arquivos.py` não mudam.
+
+### Como fica para quem usa e no livro
+Nada muda no programa do Kaique nem no PDF. A proposta para o Samuel passa a ter 34 linhas, todas confirmadas.
+
+### Plano
+1. Teste da prova 3 (o erro novo nos serviços certos e só neles), gravado antes, falhando.
+2. Trocar "proposta" por "confirmada" nos 33 erros, gravando no mesmo formato do `acrescentar` (JSON com 2 espaços,
+   sem escapar acento, uma linha no fim).
+3. Acrescentar o C1-ag-1 pelo `acrescentar` (que confere antes de gravar).
+4. A entrada no catálogo, no modelo das C0.
+5. As listas e a contagem dos testes; a proposta gerada de novo; testes no PC; rodada do GitHub.

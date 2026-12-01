@@ -430,3 +430,33 @@ def test_volta3_achado4_etiqueta_nova_sem_texto_trava_a_tabela_inteira(monkeypat
         erros.erros_possiveis(["ui/tela_conferir.py"], "conserto de ferramenta", RAIZ)
     assert "NOVAETQ" in str(recusa.value) and "ONDE_EM_PALAVRAS" in str(recusa.value)
     assert erros.main(["conferir"]) != 0
+
+
+# --- Volta 4: as marcas confirmadas (D-920) e o erro novo C1-ag-1 (D-921), 01/12/2026 ---
+
+def test_volta4_o_erro_novo_c1_ag_1_esta_nos_dados_como_o_samuel_confirmou():
+    """D-921: o erro novo "Mudar o programa para um teste antigo passar, em vez de perguntar", com as marcas ditas."""
+    dados = {e["codigo"]: e for e in erros.carregar()["erros"]}
+    e = dados["C1-ag-1"]
+    assert e["nome"] == "Mudar o programa para um teste antigo passar, em vez de perguntar"
+    assert e["arquivos"] == ["TELA", "IMG", "WIN", "TESTE"]
+    assert e["servicos"] == ["conserto de ferramenta", "funcao nova", "windows", "regras dos agentes"]
+    assert e["etiquetas"] == "confirmada"
+
+
+@pytest.mark.parametrize("tipo, arquivos, entra", [
+    ("conserto de ferramenta", ["ui/tela_conferir.py", "core/girar.py"], True),
+    ("windows", ["core/windows.py", "atualizacao.py"], True),
+    ("documentos", ["docs/plano/CONSTRUCAO-2026-11-30.md"], False),
+    ("pergunta ao samuel", ["relatorios/construcao-2026-12-01/passo3/"], False),
+])
+def test_volta4_o_erro_novo_so_entra_nos_servicos_que_mexem_em_codigo(tipo, arquivos, entra):
+    """D-921 (prova 3 da ordem da volta 4): o C1-ag-1 entra num conserto de ferramenta e num trabalho no Windows, e não
+    entra num trabalho só de documentos nem numa pergunta ao Samuel. Falha antes (o erro não existia)."""
+    assert ("C1-ag-1" in _codigos(arquivos, tipo)) is entra
+
+
+def test_volta4_todas_as_marcas_estao_confirmadas():
+    """D-920: as marcas dos 33 erros passaram de "proposta" para "confirmada"; o erro novo já entra confirmado."""
+    lista = erros.carregar()["erros"]
+    assert len(lista) == 34 and all(e["etiquetas"] == "confirmada" for e in lista)
