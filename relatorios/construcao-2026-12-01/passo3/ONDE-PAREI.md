@@ -5,8 +5,8 @@ Implementador (Opus 5.5, esforço médio). Cópia `D:\programas\EditorImpressao\
 
 ## Situação agora
 
-**Parado no passo 2 do plano da ordem**, esperando a gerente conferir: a lista fechada dos tipos de serviço, o formato
-dos dados e as três listas esperadas da prova 1 (abaixo). Nenhum código escrito ainda.
+Passo 2 do plano conferido pela gerente em 01/12 ("Pode seguir com o resto do plano da ordem"). Respostas dela às três
+dúvidas no fim desta seção. Seguindo nos passos 3 a 8.
 
 ## Prova de leitura
 
@@ -152,13 +152,13 @@ Um erro entra na lista de um serviço quando **as duas** etiquetas casam:
 ### As três listas esperadas da prova 1 (escritas no teste antes do código; devem bater exatamente)
 
 **(a) Conserto do girar na tela** — tipo `conserto de ferramenta`, arquivos `ui/tela_conferir.py`, `core/girar.py`
-(etiquetas TELA, IMG, GIT) → **21 erros**:
-E01, E02, E03, E04, E05, E06, E07, E09, E12, E17, E18, E19, E20, E21, E22, E23, E26, E28, E29, E30, C0-ag-1.
+(etiquetas TELA, IMG, GIT) → **22 erros**:
+E01, E02, E03, E04, E05, E06, E07, E09, E12, E17, E18, E19, E20, E21, E22, E23, E26, E28, E29, E30, C0-ag-1, C0-ger-1.
 (Inclui os pedidos E04, E05, E06, E07, E17, E18.)
 
 **(b) Serviço do atualizador** — tipo `windows`, arquivos `core/windows.py`, `atualizacao.py` (etiquetas WIN, GIT) →
-**18 erros**:
-E01, E02, E05, E08, E09, E10, E11, E12, E13, E14, E15, E20, E21, E22, E23, E29, E30, C0-ag-1.
+**19 erros**:
+E01, E02, E05, E08, E09, E10, E11, E12, E13, E14, E15, E20, E21, E22, E23, E29, E30, C0-ag-1, C0-ger-1.
 (Inclui os pedidos E10, E11, E12, E13, E21.)
 
 **(c) Serviço só de documentos** — tipo `documentos`, arquivo `docs/plano/CONSTRUCAO-2026-11-30.md` (etiquetas GER,
@@ -202,7 +202,7 @@ E20, E21, E22, E23, E24, E27, E28, E29, E30, E31, C0-ag-1, C0-ger-1.
 | E30 a gerente aceitou sem conferir | TODO | os 8 |
 | E31 duas regras que se contradizem | GER | documentos, regras dos agentes |
 | C0-ag-1 agente não leu o guia inteiro | TODO | os 8 |
-| C0-ger-1 ordem pediu a coisa errada / resumo incompleto | GER, PERG | documentos, juntar ramos, pergunta, investigação |
+| C0-ger-1 ordem pediu a coisa errada / resumo incompleto | TODO | os 8 (mudou em 01/12, resposta 2 da gerente) |
 
 **Dúvidas que deixo para a gerente (não decido sozinho):**
 1. Oito erros valem para todo serviço (E20–E23, E29, E30, C0-ag-1, e na prática o E24 nos serviços de texto). Isso é
@@ -212,3 +212,13 @@ E20, E21, E22, E23, E24, E27, E28, E29, E30, E31, C0-ag-1, C0-ger-1.
    em todos os 8 (toda ordem é escrita pela gerente).
 3. Os nomes dos tipos (8). Se o passo 2 (a trava) usar outros nomes para o campo "tipo" da ordem, os dois precisam
    bater; hoje a ordem do passo 2 não fixa nomes que eu tenha visto.
+
+### Respostas da gerente (01/12/2026), e o que mudou
+
+1. Os sete erros que valem para qualquer serviço ficam como estão ("Está certo: eles podem acontecer em qualquer
+   serviço. Nada de 'todos'.").
+2. "O C0-ger-1 passa a valer para os 8 tipos (toda ordem é escrita pela gerente)." **Mudança feita:** C0-ger-1 passou de
+   arquivos GER, PERG / 4 tipos para arquivos TODO / os 8 tipos (com GER, PERG ele não entraria em (a) nem em (b), que
+   não têm essas etiquetas de arquivo). As listas esperadas (a) e (b) ganharam o C0-ger-1: (a) 21 → 22, (b) 18 → 19;
+   (c) não muda (já o tinha).
+3. "A lista dos 8 tipos é sua e mora só no erros.py." A trava do passo 2 importa a constante e a função ditas na entrega.
