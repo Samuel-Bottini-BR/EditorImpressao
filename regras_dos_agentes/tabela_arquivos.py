@@ -155,6 +155,26 @@ RESERVA = {"core/*", "*.md", "docs/plano/*", "teste_*.py", "relatorios/*"}
 
 TODAS = ["TODO", "TELA", "WIN", "IMG", "PERG", "TESTE", "GIT", "PESQ"]
 
+# O prefixo que marca arquivo novo na lista de arquivos de um trabalho ("novo:core/x.py"). Escrito só aqui.
+PREFIXO_NOVO = "novo:"
+
+
+def separar_novo(entrada: str) -> tuple[bool, str]:
+    """Lê o prefixo de arquivo novo de uma entrada da lista: (é novo?, o caminho sem o prefixo).
+
+    A única leitura do prefixo (conferência do passo 3, volta 2, achado 3, 01/12/2026: havia duas, uma em `erros.py`
+    sem ligar para maiúscula e esta, só minúscula). Aceita "novo:", "NOVO:", "Novo:"...; o caminho depois do prefixo
+    fica como foi escrito, e espaço antes do prefixo não é tirado aqui (quem quer tirar, tira antes de chamar).
+    Seguro: para entrada sem prefixo ou com "novo:" minúsculo, o resultado é o mesmo do `startswith("novo:")` antigo
+    (o pacote de regras não muda; `tests/test_erros.py` confere). Arriscado: aceitar mais coisas como prefixo (ex.:
+    "new:"), porque mudaria o pacote de entradas que hoje caem no lado seguro.
+    Ainda leem o prefixo por conta própria, fora deste passo: `pedido.Pedido.bloco`, `pedido.coberto` e
+    `montar_pacote` (lugares da lista de exceções); pendência dita no ONDE-PAREI do passo 3, volta 3.
+    """
+    if entrada[:len(PREFIXO_NOVO)].casefold() == PREFIXO_NOVO:
+        return True, entrada[len(PREFIXO_NOVO):]
+    return False, entrada
+
 
 def etiquetas_do_arquivo(caminho: str, conteudo: str = "") -> tuple[set, list]:
     """As etiquetas de um arquivo e as linhas da tabela que casaram. Sem linha nenhuma: todas, e aviso."""
@@ -181,8 +201,8 @@ def etiquetas_do_trabalho(arquivos: list[str], raiz: Path | str,
                           pular_pasta_do_relatorio: bool = True) -> tuple[set, list[str]]:
     """As etiquetas de um trabalho (a lista de arquivos do pedido) e os avisos de arquivo fora da tabela.
 
-    Arquivo novo vem com "novo:" na frente (não há conteúdo para ler ainda). Uma pasta (termina em "/") vale por todos
-    os arquivos que o git conhece nela; pasta nova vale pelo próprio nome. A pasta de relatório do próprio trabalho
+    Arquivo novo vem com "novo:" na frente, com ou sem maiúscula (`separar_novo`; não há conteúdo para ler ainda).
+    Uma pasta (termina em "/") vale por todos os arquivos que o git conhece nela; pasta nova vale pelo próprio nome. A pasta de relatório do próprio trabalho
     (`relatorios/<trabalho>/`) não dá etiqueta: todo trabalho tem uma. O lugar único dessa conta: o montador do
     pacote, o formulário da entrega e a tabela de erros (`erros.py`) chamam esta função.
 
@@ -201,8 +221,8 @@ def etiquetas_do_trabalho(arquivos: list[str], raiz: Path | str,
     avisos: list[str] = []
     conhecidos: list[str] | None = None
     for a in arquivos:
-        novo = a.startswith("novo:")
-        caminho = a.removeprefix("novo:").replace("\\", "/")
+        novo, caminho = separar_novo(a)       # a única leitura do prefixo (com ou sem maiúscula)
+        caminho = caminho.replace("\\", "/")
         if pular_pasta_do_relatorio and caminho.endswith("/") and caminho.startswith("relatorios/"):
             continue      # a pasta do relatório do próprio trabalho não conta (todo trabalho tem uma; proposta §3)
         alvos = [caminho]

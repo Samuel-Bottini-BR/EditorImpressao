@@ -15,7 +15,16 @@ Onde está cada coisa (um lugar só para cada uma; CLAUDE.md §11.12):
     com `pular_pasta_do_relatorio=False`: aqui a pasta do relatório conta (ela é muitas vezes o serviço inteiro);
   - o texto de cada etiqueta para o Samuel: `ONDE_EM_PALAVRAS`, com as mesmas chaves do vocabulário (a conferência
     recusa se não tiver: uma etiqueta nova sem texto nunca chega à proposta);
+  - o prefixo "novo:" (com ou sem maiúscula): `tabela_arquivos.separar_novo`, chamada (a única leitura);
   - "o caminho escrito de vários jeitos": `normalizar_caminho`, antes da tabela;
+
+**Quem acrescenta uma etiqueta ao vocabulário (`catalogo.ETIQUETAS`, em outro passo) precisa pôr o texto dela em
+`ONDE_EM_PALAVRAS`, no mesmo commit.** Sem o texto, a tabela de erros INTEIRA recusa até ele chegar: `listar`,
+`conferir`, `acrescentar`, `proposta` e quem chama `erros_possiveis` (a trava das ordens, quando o passo 2 a ligar)
+param todos, com o motivo "etiqueta X sem texto para o Samuel em ONDE_EM_PALAVRAS". Por quê: é o lado seguro, escolhido
+na volta 2 (01/12/2026) — nunca uma proposta ao Samuel com uma linha sem texto, nunca uma lista calculada com dados
+que não passaram na conferência. O teste das chaves iguais acusa no GitHub (`tests/test_erros.py`, achado 2 e volta 3,
+achado 4). Arriscado: "consertar" isso ignorando a etiqueta sem texto (a lista sairia pela metade, calada).
   - "os dados valem?": `conferir`, chamada ao carregar, no `acrescentar`, na linha de comando e no teste da lista toda;
   - "quais erros neste serviço": `erros_possiveis`.
 
@@ -51,7 +60,8 @@ from . import catalogo, tabela_arquivos
 RAIZ = Path(__file__).resolve().parent.parent
 ARQUIVO_DOS_DADOS = Path(__file__).with_name("erros.json")
 
-# O vocabulário das etiquetas de arquivo: o mesmo objeto do catálogo das regras (nunca uma cópia; E05).
+# O vocabulário das etiquetas de arquivo: o mesmo objeto do catálogo das regras (nunca uma cópia; E05). Etiqueta nova
+# lá sem texto em `ONDE_EM_PALAVRAS`, aqui, trava a tabela inteira até ganhar texto (ver o cabeçalho deste arquivo).
 VOCABULARIO = catalogo.ETIQUETAS
 
 # A lista fechada dos tipos de serviço (conferida pela gerente em 01/12/2026). O nome é a forma simples (sem acento,
@@ -69,7 +79,8 @@ TIPOS_DE_SERVICO = {
 
 # As etiquetas de arquivo em palavras, para a proposta ao Samuel (§11.13: sem palavra de dentro). O texto do
 # vocabulário (`catalogo.ETIQUETAS`) é para os agentes ("tela (ui/)"), por isso o texto para o Samuel mora aqui; as
-# chaves têm de ser as mesmas do vocabulário, e `conferir` recusa se não forem (achado 2 da conferência, 01/12).
+# chaves têm de ser as mesmas do vocabulário, e `conferir` recusa se não forem (achado 2 da conferência, 01/12). Essa
+# recusa para a tabela inteira (listar, conferir, acrescentar, proposta), não só a proposta: ver o cabeçalho.
 ONDE_EM_PALAVRAS = {
     "TODO": "em qualquer parte",
     "TELA": "nas telas",
@@ -227,7 +238,8 @@ def erros_possiveis(arquivos: list[str], tipo: str, raiz: Path | str = RAIZ,
     """Os erros que podem acontecer num serviço (os arquivos do "Dentro" e o tipo), na ordem dos dados, e os avisos
     da tabela dos arquivos (arquivo fora da tabela recebe todas as etiquetas, e a gerente é avisada).
 
-    Arquivo novo pode vir com "novo:" na frente (maiúscula ou minúscula), como no pedido do pacote. A pasta do
+    Arquivo novo pode vir com "novo:" na frente (maiúscula ou minúscula; lido por `tabela_arquivos.separar_novo`,
+    a mesma leitura do pacote). A pasta do
     relatório (`relatorios/<serviço>/`) conta como qualquer pasta. Recusa tipo desconhecido, serviço sem arquivo,
     caminho fora da cópia e dados que não passam na conferência.
     """
@@ -242,11 +254,10 @@ def erros_possiveis(arquivos: list[str], tipo: str, raiz: Path | str = RAIZ,
             raise DadosInvalidos(motivos)
     normalizados = []
     for a in arquivos:
-        # "novo:" sem ligar para maiúscula, como o resto do caminho (achado 3 da conferência, 01/12); para a tabela
-        # vai sempre minúsculo, o jeito que ela reconhece.
-        novo = isinstance(a, str) and a.strip()[:5].casefold() == "novo:"
-        caminho = a.strip()[5:] if novo else a
-        normalizados.append(("novo:" if novo else "") + normalizar_caminho(caminho, raiz))
+        # O prefixo de arquivo novo é lido pela tabela dos arquivos (`separar_novo`, a única leitura; volta 3, 01/12);
+        # aqui só se tira o espaço em volta antes e se escreve o caminho do jeito único (`normalizar_caminho`).
+        novo, caminho = tabela_arquivos.separar_novo(a.strip()) if isinstance(a, str) else (False, "")
+        normalizados.append((tabela_arquivos.PREFIXO_NOVO if novo else "") + normalizar_caminho(caminho, raiz))
     tags, avisos = tabela_arquivos.etiquetas_do_trabalho(normalizados, raiz, pular_pasta_do_relatorio=False)
     lista = [e for e in dados["erros"]
              if tipo in e["servicos"] and ("TODO" in tags or "TODO" in e["arquivos"] or tags & set(e["arquivos"]))]
@@ -289,7 +300,8 @@ def texto_da_proposta(dados: dict) -> str:
         "- **De onde veio:** o plano da construção, de 30/11, pede que cada erro diga onde costuma "
         "acontecer, e que você confirme essas marcas de uma vez.",
         "- **Para que serve:** antes de cada serviço, um programa vai separar só os erros que podem acontecer naquele "
-        "tipo de serviço. Um erro só é cobrado do agente quando o serviço é de um tipo marcado na linha dele.",
+        "tipo de serviço. Um erro só é cobrado do agente quando o serviço é de um tipo marcado na linha dele e mexe "
+        "numa das partes marcadas (ou a linha diz \"em qualquer parte\").",
         "- **Quando passa a valer:** a gerente já pode usar a lista ao escrever cada ordem. A conferência da entrega "
         "vai olhar só esses erros quando a trava das ordens estiver pronta.",
         "- **Você continua no controle:** dá para mudar a marca de um erro depois, a qualquer hora. No programa do "
