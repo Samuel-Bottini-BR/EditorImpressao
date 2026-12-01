@@ -1,6 +1,6 @@
 # ONDE-PAREI — Passo 1 da construção: ligar o porteiro no PC
 
-**Situação agora (01/12/2026, ~17h): VOLTA 3 entregue** (escritor novo; seção "VOLTA 3" e "Entrega da volta 3" no fim; rodada 46727962586 verde). A "PAUSA" abaixo é da volta 2 e já foi cumprida.
+**Situação agora (01/12/2026, ~16h no relógio do PC): VOLTA 3 entregue, com o conserto da frase da peça ausente pedido pela gerente** (escritor novo; seção "VOLTA 3" e "Entrega da volta 3" no fim; rodada 46727962586 verde). A "PAUSA" abaixo é da volta 2 e já foi cumprida.
 
 ## PAUSA 01/12 (o Samuel vai desligar o PC)
 
@@ -658,7 +658,7 @@ Só depois de juntar este ramo no `obra-2026-10-26`.
 2. No Git Bash: `git -C /d/programas/EditorImpressao config core.hooksPath ganchos`
 3. Confira: `git -C /d/programas/EditorImpressao config --get core.hooksPath` → `ganchos`; numa cópia de agente
    (`git -C <cópia> config --get core.hooksPath`) → `ganchos` também (a configuração é uma só).
-4. Na pasta principal: `.venv\Scripts\python.exe -m pytest tests\test_porteiro_liga.py -q` → os 14 passam (13 até a volta 2, mais o teste da frase da volta 3; o 3 deixa
+4. Na pasta principal: `.venv\Scripts\python.exe -m pytest tests\test_porteiro_liga.py -q` → os 15 passam (13 até a volta 2, mais os dois testes das frases da volta 3; o 3 deixa
    de falhar; o 4 precisa de internet).
 5. Um commit só de documento deve mostrar "Porteiro: nada novo" e "Trava dos donos: o commit não mexe em código Python;
    não precisa rodar."
@@ -784,7 +784,7 @@ numa volta seguinte ou o "deixo para depois" do Samuel).
 
 - `36179dcf`: prova de leitura, plano, os dois `RESULTADO_VOLTA2` trocados pelo resultado.
 - `d9d47b5f`: os 4 itens (código: só comentário, a frase e o teste novo; nomes dos 3 testes).
-- Rodada do GitHub **46727962586** disparada às 16:35 (hora de Brasília), no commit `d9d47b5f`: verde.
+- Rodada do GitHub **46727962586** disparada às 19:35 UTC (hora do GitHub), no commit `d9d47b5f`: verde.
 
 ## Entrega da volta 3 (item por item)
 
@@ -843,7 +843,31 @@ só um comentário, uma frase, um cabeçalho de teste, três nomes de teste e um
   `--no-verify`. `ganchos/` não está no "Dentro" da volta 3. O conserto seria o mesmo comando (o último commit que tem
   a peça).
 
+### 7b. O conserto da frase da peça ausente (pedido da gerente depois da entrega, mesma volta)
+
+Gerente: "Pela D-842, o que você viu e não consertou tem de ser consertado: conserte agora, nesta mesma volta, a frase
+da peça ausente em `ganchos/pre-commit` [...] o mesmo jeito do achado B". O teste novo do achado B fica em
+`tests/test_porteiro_liga.py` (aceito), e a gerente atualiza a linha da D-919 no Livro.
+
+- `ganchos/pre-commit`: a frase da peça ausente agora manda
+  `git checkout "$(git log -n 1 --format=%H --diff-filter=d -- regras_dos_agentes/trava_no_commit.py)" -- regras_dos_agentes/trava_no_commit.py`
+  (o último commit que ainda tem a peça). O comando fica numa variável entre aspas simples (`recuperar_a_peca`), para
+  o `$(...)` sair escrito na frase e não rodar no gancho.
+- Os dois lugares dizem no comentário que é o mesmo comando para arquivos diferentes, e por que não dá para ser um
+  lugar só: quando a peça falta, o gancho (shell) não tem de onde ler a constante `COMANDO_PARA_RECUPERAR` do Python.
+  "Mudou um, mude o outro."
+- Teste novo, no mesmo molde: `test_a_frase_da_peca_ausente_manda_um_comando_que_recupera_a_peca` (apaga a peça com
+  `--no-verify` na cópia descartável, um commit de documento é barrado, o comando sai da saída de verdade do gancho e
+  roda no `sh` do Git, a peça volta com o mesmo texto, o commit seguinte passa pela trava). **Falhou no gancho de antes**
+  ("git checkout HEAD -- regras_dos_agentes/trava_no_commit.py ... did not match any file(s) known to git",
+  `volta3-reversao.txt`) e passa agora.
+- Testes no PC, um arquivo por vez (`testes-no-pc-volta3.txt`, segunda parte): `test_porteiro_liga.py` **14 passaram**,
+  1 falhou (o 3, de propósito); `test_conferencias_antes_do_commit.py` **12**; `test_trava_windows.py` **42 + 3
+  pulados**.
+- Rodada do GitHub deste conserto: RESULTADO_PECA.
+- Com isso o item 7 acima está consertado. No "Como ligar", o passo 4 passa a "os 15 passam".
+
 ### 8. Ideias e bugs
 
 - Ideias: nenhuma nova.
-- Bugs: só o do item 7.
+- Bugs: nenhum aberto (o do item 7 foi consertado, item 7b).

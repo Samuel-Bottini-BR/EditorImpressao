@@ -27,7 +27,7 @@ O que cada teste prova:
    a pasta diferente; trabalho em andamento fora do commit não barra o commit certo; o mesmo no `git commit -a` e no
    `git commit -- <arquivo>`. Sem a peça `regras_dos_agentes/trava_no_commit.py` o gancho barra com frase própria.
    Volta 3: com a trava apagada no último commit (`--no-verify`), o comando que a frase manda rodar recupera a trava de
-   verdade.
+   verdade; o mesmo com a peça `regras_dos_agentes/trava_no_commit.py` (a frase do gancho).
 
 Seguro mexer: as frases das falhas. Arriscado: ligar o gancho em outro repositório que não a cópia descartável (a
 configuração do projeto vale para todas as cópias e barraria os outros agentes no meio do serviço); trocar a cópia
@@ -421,5 +421,41 @@ def test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava(copia):
     assert git.conteudo_no_indice(copia.raiz, caminho) == texto_de_antes, "a trava voltou com outro texto"
 
     gravou = copia.tentar_commit("a trava de volta, com o código certo")
+    assert gravou.returncode == 0 and trava.FRASE_PASSOU in _saida(gravou), _saida(gravou)
+    assert git.conteudo_no_commit(copia.raiz, "HEAD", caminho) == texto_de_antes
+
+
+def test_a_frase_da_peca_ausente_manda_um_comando_que_recupera_a_peca(copia):
+    """Volta 3, o mesmo defeito do achado B na outra frase (visto pelo escritor da volta 3, consertado a pedido da
+    gerente, 01/12/2026): a peça `regras_dos_agentes/trava_no_commit.py` apagada no último commit (com `--no-verify`).
+    O gancho barra o commit seguinte e a frase dele (em `ganchos/pre-commit`) mandava
+    `git checkout HEAD -- regras_dos_agentes/trava_no_commit.py`, que falha nesse caso (o `HEAD` já não tem a peça).
+    Prova no mesmo molde do teste anterior: o comando é tirado da saída de verdade do gancho e rodado de verdade no `sh`
+    do Git; a peça volta com o texto de antes, e o commit seguinte passa pela trava.
+
+    Fica por último neste arquivo: termina com a peça de volta no último commit da cópia."""
+    caminho = "regras_dos_agentes/trava_no_commit.py"
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    texto_de_antes = git.conteudo_no_commit(copia.raiz, antes, caminho)
+    assert texto_de_antes, "a cópia descartável não tem a peça no último commit"
+    (copia.raiz / caminho).unlink()
+    apagou = copia.commit_com_opcoes("apaga a peça sem conferir (só na cópia descartável)", "--no-verify", "-a")
+    assert apagou.returncode == 0, _saida(apagou)
+    assert git.conteudo_no_commit(copia.raiz, "HEAD", caminho) is None, "a peça continuou no último commit"
+
+    copia.escrever("relatorios/prova/sem_a_peca_volta3.md", "x\n")
+    copia.adicionar("relatorios/prova/sem_a_peca_volta3.md")
+    barrado = copia.commit_do_indice("um documento, com a peça apagada no último commit")
+    assert barrado.returncode != 0 and "a peça da trava sumiu" in _saida(barrado), _saida(barrado)
+
+    achado = re.search(r"(git checkout .+ -- regras_dos_agentes/trava_no_commit\.py)", _saida(barrado))
+    assert achado, "a frase não diz o comando para recuperar a peça: " + _saida(barrado)
+    comando = achado.group(1)
+    rodou = subprocess.run([_sh(), "-c", comando], cwd=str(copia.raiz), capture_output=True, text=True)
+    assert rodou.returncode == 0, f"o comando da frase falhou: {comando}\n{rodou.stdout}{rodou.stderr}"
+    assert (copia.raiz / caminho).is_file(), "o comando rodou mas a peça não voltou para a pasta"
+    assert git.conteudo_no_indice(copia.raiz, caminho) == texto_de_antes, "a peça voltou com outro texto"
+
+    gravou = copia.tentar_commit("a peça de volta, com o documento")
     assert gravou.returncode == 0 and trava.FRASE_PASSOU in _saida(gravou), _saida(gravou)
     assert git.conteudo_no_commit(copia.raiz, "HEAD", caminho) == texto_de_antes

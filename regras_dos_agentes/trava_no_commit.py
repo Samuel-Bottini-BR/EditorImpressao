@@ -80,6 +80,8 @@ FRASE_BARROU = "Trava dos donos: o commit foi barrado (uma capacidade fora do do
 # O comando que a frase manda rodar (volta 3, achado B): recupera do último commit que tem a trava, mesmo quando ela foi
 # apagada no último commit. Prova: `test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava`, que tira o
 # comando da saída do gancho e roda de verdade. Arriscado: voltar ao `HEAD` (falha no caso do `--no-verify`).
+# O `ganchos/pre-commit` tem o mesmo comando para a própria peça (`recuperar_a_peca`): lá a peça está ausente e o
+# gancho, que é shell, não tem de onde ler esta constante; por isso são dois lugares. Mudou um, mude o outro.
 COMANDO_PARA_RECUPERAR = 'git checkout "$(git log -n 1 --format=%H --diff-filter=d -- {arquivo})" -- {arquivo}'
 FRASE_SEM_A_TRAVA = ("Trava dos donos: não deu para conferir: a trava ({arquivo}) não está no que vai no commit. "
                      "Recupere-a do último commit que a tem, antes de gravar código (se ela nunca existiu neste ramo, "
