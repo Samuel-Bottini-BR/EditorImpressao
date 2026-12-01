@@ -435,7 +435,7 @@ Rodada do GitHub: item 4.
 ### 4. A rodada e os outros testes no PC
 - PC: `test_conferencias_pacote.py` 26 passaram; `test_conferir_memoria.py` 11 passaram; `conferir_memoria.py` diz
   "Tudo certo."; `python -m regras_dos_agentes.erros conferir` diz "Tudo certo: 33 erros".
-- GitHub: rodada 46675049393 no ramo, commit `0cb2b7cd`. Resultado: RESULTADO-DA-RODADA-2.
+- GitHub: rodada 46675049393 no ramo, commit `0cb2b7cd`. Resultado: verde (sucesso), todas as partes.
 
 ### 5. Ressalvas
 - `tabela_arquivos.py` mudou (o parâmetro), não só ganhou linha. Quem autorizou foi a gerente ("ou um parâmetro dito").
