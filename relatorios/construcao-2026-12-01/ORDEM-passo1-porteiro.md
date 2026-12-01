@@ -29,6 +29,9 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\construcao-pa
   leitura), para o teste 3 falar com o git pela peça única (acrescentado pela gerente em 01/12, a pedido do agente na
   parada; nenhuma outra ordem cita esse arquivo); **volta 2 (01/12):** também `exportar_do_indice` e `pasta_do_git`
   (achado 1 da conferência: a trava roda sobre o que vai no commit);
+- `regras_dos_agentes/trava_no_commit.py` (novo, volta 2, 01/12: a peça que roda a trava dos donos sobre o que vai no
+  commit sai de `ganchos/` e fica no pacote das conferências, ao lado do porteiro; o gancho só chama, como já faz com o
+  porteiro; o `ganchos/trava_dos_donos.py`, criado nesta tarefa, sai);
 - `regras_dos_agentes/repositorio_de_prova.py`, **só para acrescentar `commit_com_opcoes`** (volta 2, achado 7: os
   testes de `git commit -a` e `git commit <arquivo>`; conferido em 01/12 que o passo 2 não toca nesse arquivo);
 - a pasta do relatório: `relatorios/construcao-2026-12-01/passo1/`.
