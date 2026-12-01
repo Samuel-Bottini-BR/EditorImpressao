@@ -100,6 +100,8 @@ passo 0, e "v2-N" a segunda volta do passo 1.
 
 #### F1 · A conferência acredita num dado que não prova nada
 
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E14`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
 **A causa:** o dado que decide vem do próprio conferido (o ramo do agente, o que ele escreve no ONDE-PAREI, um texto
 que ele pode copiar) ou já estava lá antes (o arquivo da vez anterior, a pasta criada por outra conta).
 
@@ -129,6 +131,8 @@ que ele pode copiar) ou já estava lá antes (o arquivo da vez anterior, a pasta
   regra para este caso.**
 
 #### F2 · A conferência olha o jeito mais comum, e o vizinho passa
+
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E15`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
 
 **A causa:** a conferência compara o texto (uma palavra, uma pasta, uma extensão, um jeito de escrever o caminho, o
 título do pedido) em vez da coisa de verdade, e não lista antes todos os jeitos que o Python ou o Windows aceitam.
@@ -164,6 +168,8 @@ título do pedido) em vez da coisa de verdade, e não lista antes todos os jeito
 
 #### F3 · Proteção ou caminho que nenhum teste percorre
 
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E11`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
 **A causa:** a proteção foi escrita e o teste não a cobra (desligada numa cópia, todos os testes passam), ou o ensaio
 só percorreu os caminhos fáceis.
 
@@ -185,6 +191,8 @@ só percorreu os caminhos fáceis.
 
 #### F4 · O teste supõe o computador, a língua ou o estado de hoje
 
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E13`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
 **A causa:** o teste foi escrito olhando o PC do Samuel (Windows em português, sem a licença ligada, pasta temporária
 no C:) ou o estado do dia (a lista ainda "proposta"), e quebra noutro lugar.
 
@@ -202,6 +210,8 @@ no C:) ou o estado do dia (a lista ainda "proposta"), e quebra noutro lugar.
 - **Regra que já existia:** nenhuma diz como o Windows do GitHub é diferente do PC. → **não havia regra.**
 
 #### F5 · Dá como feito o que não conferiu, ou deixa pela metade
+
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E10`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
 
 **A causa:** depois de pedir algo ao Windows, a peça não lê de volta o que aconteceu, ou para no meio sem desfazer, ou
 a frase diz mais do que se sabe.
@@ -226,6 +236,8 @@ a frase diz mais do que se sabe.
 
 #### F6 · O que se diz ao Samuel foge do combinado
 
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E27`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
 **A causa:** o texto para ele não segue a lista do CLAUDE.md §11.13, ou diz que ele decidiu o que não decidiu, ou
 pergunta de novo o que ele já respondeu.
 
@@ -244,6 +256,8 @@ pergunta de novo o que ele já respondeu.
 
 #### F7 · O escrito não bate com o código
 
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E29`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
 **A causa:** o docstring, o ONDE-PAREI ou o formulário dizem uma coisa que o código não faz (ou citam um arquivo que
 ainda não existe).
 
@@ -261,6 +275,8 @@ ainda não existe).
 
 #### F8 · Falso alarme da conferência
 
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E16`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
+
 **A causa:** a conferência acusa o que está certo (e, se ninguém vê, isso faz a lista de exceções crescer à toa).
 
 | Código | O que foi | Quem achou | Destino |
@@ -275,6 +291,8 @@ ainda não existe).
   virou teste com o exemplo certo. → **o jeito que existe já resolve cada caso.**
 
 #### F9 · Comando que muda o que é do Samuel sem ele ver
+
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E20`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
 
 **A causa:** um comando rodado como se fosse numa cópia isolada mexe no repositório ou no Windows do PC dele, por
 baixo.
@@ -292,6 +310,8 @@ baixo.
   agente divide o `.git` com o PC. → **não havia regra para o git.**
 
 #### F10 · Duas regras que se atrapalham
+
+- **Etiquetas:** as do tipo de erro da revisão de 27/11 com a mesma causa: código `E31`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
 
 | Código | O que foi | Quem achou | Destino |
 |---|---|---|---|
@@ -428,6 +448,7 @@ tabela de erros etiquetada, estas duas entram nela.
 - **O que devia ter pegado antes:** nenhuma conferência; a regra existia só como texto da ordem.
 - **Destino:** anotado; vai para o passo 2 (a trava da ordem) e o passo 4 (o que é leitura obrigatória vira skill).
 - **Fonte:** `ONDE-PAREI.md` (entrega do inventário) e `conferencia/conferencia.md`, ramo `obra-2026-10-26`.
+- **Etiquetas:** código `C0-ag-1`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
 
 ### C0-ger-1 · A ordem mandou só olhar a cópia do plano do Samuel, e o resumo da Central não falou dela
 - **O que foi:** a ordem do inventário pôs a segunda cópia do plano (`plano-24-09-2026`, 785 arquivos, 756 que não
@@ -448,3 +469,4 @@ tabela de erros etiquetada, estas duas entram nela.
 - **Destino:** a cópia do plano entra inteira numa pasta de histórico da versão única, depois de varrer procurando
   segredo (resposta dele na Central, 30/11); resumo para ele passa a listar todas as tabelas do relatório.
 - **Fonte:** chat de 30/11; Central, resposta `juncao-aprovar-lista` (respondida pelo chat).
+- **Etiquetas:** código `C0-ger-1`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, 01/12/2026).
