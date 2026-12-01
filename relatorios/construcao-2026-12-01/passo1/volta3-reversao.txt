@@ -1,0 +1,14 @@
+Volta 3, achado B: o teste novo rodado com o codigo ANTIGO (trava_no_commit.py da ponta ed66fdb8, so o teste novo
+acrescentado em tests/test_porteiro_liga.py), 01/12/2026 ~15:25, SAMUEL-PC:
+
+pytest "tests/test_porteiro_liga.py::test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava"
+
+>       assert rodou.returncode == 0, f"o comando da frase falhou: {comando}\n{rodou.stdout}{rodou.stderr}"
+E       AssertionError: o comando da frase falhou: git checkout HEAD -- tests/test_trava_windows.py
+E         error: pathspec 'tests/test_trava_windows.py' did not match any file(s) known to git
+E       assert 1 == 0
+(sh usado: C:\Program Files\Git\usr\bin\sh.EXE)
+FAILED tests/test_porteiro_liga.py::test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava
+1 failed in 11.68s
+
+Com o codigo novo: passa (ver testes-no-pc-volta3.txt: test_porteiro_liga.py 13 passed, o teste 3 falha de proposito).

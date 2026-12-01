@@ -22,11 +22,12 @@ O que cada teste prova:
    descartável do GitHub (onde não há commit; lá quem garante é o teste 4);
 4. o arquivo da rodada do GitHub, lido do ramo dos testes como está no GitHub agora, tem o juiz do porteiro ligado;
 5. a trava dos donos roda no gancho: `winreg` em `core/` é barrado (pelo porteiro, K01); `ctypes` num arquivo de
-   `core/` que o programa importa é barrado só pela trava; commit só de documentos não roda a trava; arquivo de código
-   mudado fora do commit é barrado ("ponha tudo no commit"); apagar a trava no commit é barrado.
-   Volta 2 (01/12): a trava confere o que vai no commit, não a pasta (os dois lados que a conferência provou, mais
-   `git commit -a` e `git commit -- <arquivo>`); o "ponha tudo no commit" saiu (ficou sem razão); sem a peça
-   `regras_dos_agentes/trava_no_commit.py` o gancho barra com frase própria.
+   `core/` que o programa importa é barrado só pela trava; commit só de documentos não roda a trava; apagar a trava no
+   commit é barrado. A trava confere o que vai no commit, não a pasta (volta 2): `ctypes` no commit é barrado mesmo com
+   a pasta diferente; trabalho em andamento fora do commit não barra o commit certo; o mesmo no `git commit -a` e no
+   `git commit -- <arquivo>`. Sem a peça `regras_dos_agentes/trava_no_commit.py` o gancho barra com frase própria.
+   Volta 3: com a trava apagada no último commit (`--no-verify`), o comando que a frase manda rodar recupera a trava de
+   verdade.
 
 Seguro mexer: as frases das falhas. Arriscado: ligar o gancho em outro repositório que não a cópia descartável (a
 configuração do projeto vale para todas as cópias e barraria os outros agentes no meio do serviço); trocar a cópia
@@ -368,3 +369,57 @@ def test_sem_a_peca_da_trava_o_gancho_barra_e_diz_o_que_fazer(copia):
         peca.write_bytes(conteudo)
         (copia.raiz / "relatorios" / "prova" / "sem_a_peca.md").unlink(missing_ok=True)
         git.adicionar(copia.raiz, "relatorios/prova/sem_a_peca.md")
+
+
+# ------------------------------------------------------------------ volta 3: a frase da trava ausente
+
+def _sh() -> str:
+    """O `sh` do Git (o mesmo tipo de terminal em que o gancho roda e em que o agente trabalha, o Git Bash).
+
+    Fora do Windows, o `sh` do sistema. No Windows, se ele não estiver no PATH, o que vem com o Git para Windows: o
+    `git.exe` do PATH fica em `<Git>/cmd` e o `sh.exe` em `<Git>/bin`. Sem nenhum dos dois, o teste falha dizendo isso
+    (não pula: a prova não pode sumir calada)."""
+    achado = shutil.which("sh")
+    if achado:
+        return achado
+    git_exe = shutil.which("git")
+    if git_exe:
+        candidato = Path(git_exe).resolve().parent.parent / "bin" / "sh.exe"
+        if candidato.is_file():
+            return str(candidato)
+    pytest.fail("não achei o sh do Git para rodar o comando da frase")
+
+
+def test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava(copia):
+    """Volta 3, achado B da conferência da volta 2 (01/12/2026): a trava apagada no último commit (com `--no-verify`,
+    o caso em que alguém pula o gancho). O gancho barra o commit seguinte de código e a frase manda recuperar a trava.
+    A frase antiga mandava `git checkout HEAD -- tests/test_trava_windows.py`, que falha nesse caso (o `HEAD` já não tem
+    o arquivo). Prova: o comando é tirado da saída de verdade do gancho e rodado de verdade no `sh` do Git, na cópia
+    descartável; o arquivo volta com o texto de antes, e o commit seguinte passa pela trava.
+
+    Fica por último neste arquivo: termina com a trava de volta no último commit da cópia."""
+    caminho = "tests/test_trava_windows.py"
+    antes = git.commit_completo(copia.raiz, "HEAD")
+    texto_de_antes = git.conteudo_no_commit(copia.raiz, antes, caminho)
+    assert texto_de_antes, "a cópia descartável não tem a trava no último commit"
+    (copia.raiz / caminho).unlink()
+    apagou = copia.commit_com_opcoes("apaga a trava sem conferir (só na cópia descartável)", "--no-verify", "-a")
+    assert apagou.returncode == 0, _saida(apagou)
+    assert git.conteudo_no_commit(copia.raiz, "HEAD", caminho) is None, "a trava continuou no último commit"
+
+    copia.escrever("core/certo_volta3.py", CERTO)
+    copia.adicionar("core/certo_volta3.py")
+    barrado = copia.commit_do_indice("código certo, com a trava apagada no último commit")
+    assert barrado.returncode != 0 and "não está no que vai no commit" in _saida(barrado), _saida(barrado)
+
+    achado = re.search(r"(git checkout .+ -- tests/test_trava_windows\.py)", _saida(barrado))
+    assert achado, "a frase não diz o comando para recuperar a trava: " + _saida(barrado)
+    comando = achado.group(1)
+    rodou = subprocess.run([_sh(), "-c", comando], cwd=str(copia.raiz), capture_output=True, text=True)
+    assert rodou.returncode == 0, f"o comando da frase falhou: {comando}\n{rodou.stdout}{rodou.stderr}"
+    assert (copia.raiz / caminho).is_file(), "o comando rodou mas a trava não voltou para a pasta"
+    assert git.conteudo_no_indice(copia.raiz, caminho) == texto_de_antes, "a trava voltou com outro texto"
+
+    gravou = copia.tentar_commit("a trava de volta, com o código certo")
+    assert gravou.returncode == 0 and trava.FRASE_PASSOU in _saida(gravou), _saida(gravou)
+    assert git.conteudo_no_commit(copia.raiz, "HEAD", caminho) == texto_de_antes

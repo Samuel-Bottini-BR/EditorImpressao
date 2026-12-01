@@ -24,11 +24,24 @@ foi conferido e barraria commit certo por trabalho em andamento. Por isso todos 
 no `commit -a` e no `commit <arquivo>` o git passa ao gancho o índice montado para aquele commit, em `GIT_INDEX_FILE`)
 são tirados para uma pasta temporária nova (`git.exportar_do_indice`), e a trava roda ali, num processo à parte, com o
 git apontado para o repositório (`GIT_DIR`) e para essa pasta (`GIT_WORK_TREE`): o `git ls-files` dela lista o índice
-do commit e o texto vem da cópia do índice. Todo o código que confere (a trava e o pacote `regras_dos_agentes`) é o do
-commit, não o da pasta. A pasta temporária é apagada no fim (é nova, criada aqui; nunca é atalho de pasta).
+do commit e o texto vem da cópia do índice. A pasta temporária é apagada no fim (é nova, criada aqui; nunca é atalho de
+pasta).
+
+O que roda da pasta, e não do commit (volta 3, achado A da conferência da volta 2): só a trava
+(`tests/test_trava_windows.py`) roda sobre a cópia do que vai no commit. O gancho (`ganchos/pre-commit`), o porteiro e
+esta própria peça rodam da pasta da cópia, como estão no disco. Quem mudar uma delas só na pasta, fora do commit (por
+exemplo, esta peça devolvendo "passou" sem rodar a trava), faz o gancho dizer "passou" sem conferir: é uma saída do
+mesmo tipo do `--no-verify` (alguém mexe de propósito na conferência). Não há conserto disso no PC; quem garante é a
+rodada do GitHub (o juiz do porteiro e a trava rodam lá sobre o código do ramo).
 
 Trava ausente (volta 2, achado 2): se o commit mexe em código e o arquivo da trava não está no que vai no commit, o
-commit é barrado com "não deu para conferir". Não há caso em que ela falte e o commit de código passe.
+commit é barrado com "não deu para conferir". Não há caso em que ela falte e o commit de código passe. A frase manda
+recuperar a trava do último commit que a tem (volta 3, achado B; `COMANDO_PARA_RECUPERAR`), e não do `HEAD`: quando ela
+foi apagada no último commit (com `--no-verify`), o `HEAD` já não a tem e `git checkout HEAD -- <arquivo>` falha. Leitura
+do git (2.53.0, git-log, `--diff-filter`: "these upper-case letters can be downcased to exclude"): `--diff-filter=d`
+tira os commits que apagaram o arquivo; com `-n 1` e o caminho sobra o último que o acrescentou ou mudou, com o último
+texto dele. Se a trava está no `HEAD` e só saiu do índice, esse commit tem o mesmo texto do `HEAD`. O `"$(...)"` funciona
+no Git Bash e no PowerShell. Se a trava nunca existiu no ramo, o comando falha; a frase diz de onde trazer então.
 
 Como roda o pytest: `--noconftest`. O `tests/conftest.py` carrega o Qt para os outros testes e leva ~35 s no PC; a trava
 não usa nada dele (medido em 01/12: 40 s com ele, 5 s sem). Se um dia a trava precisar do `conftest.py`, ela falha
@@ -39,7 +52,7 @@ barrou; 3 = não deu para conferir (git sem resposta, trava ausente, pytest ause
 pasta temporária). Qualquer coisa diferente de 0 barra o commit (githooks, pre-commit: "Exiting with a non-zero status
 from this script causes the git commit command to abort before creating a commit").
 
-Seguro mexer: as frases. Arriscado: rodar a trava na pasta da cópia em vez da cópia do índice (volta o achado 1);
+Seguro mexer: as frases (menos o comando de recuperar, `COMANDO_PARA_RECUPERAR`, que tem prova própria). Arriscado: rodar a trava na pasta da cópia em vez da cópia do índice (volta o achado 1);
 tirar o `--noconftest`; aceitar outro código do pytest como "passou" (o 5, "nenhum teste rodou", passaria calado);
 deixar passar quando a trava falta; deixar de olhar os apagados ou os renomeados em `precisa_da_trava`.
 """
@@ -64,8 +77,13 @@ OPCOES_DO_PYTEST = ["-q", "--tb=short", "-p", "no:cacheprovider", "--noconftest"
 FRASE_NAO_PRECISA = "Trava dos donos: o commit não mexe em código Python; não precisa rodar."
 FRASE_PASSOU = "Trava dos donos: cada capacidade só no seu dono (conferido o que vai no commit)."
 FRASE_BARROU = "Trava dos donos: o commit foi barrado (uma capacidade fora do dono, ou a catraca acusou)."
+# O comando que a frase manda rodar (volta 3, achado B): recupera do último commit que tem a trava, mesmo quando ela foi
+# apagada no último commit. Prova: `test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava`, que tira o
+# comando da saída do gancho e roda de verdade. Arriscado: voltar ao `HEAD` (falha no caso do `--no-verify`).
+COMANDO_PARA_RECUPERAR = 'git checkout "$(git log -n 1 --format=%H --diff-filter=d -- {arquivo})" -- {arquivo}'
 FRASE_SEM_A_TRAVA = ("Trava dos donos: não deu para conferir: a trava ({arquivo}) não está no que vai no commit. "
-                     "Recupere-a do último commit (git checkout HEAD -- {arquivo}) antes de gravar código.")
+                     "Recupere-a do último commit que a tem, antes de gravar código (se ela nunca existiu neste ramo, "
+                     "traga-a do ramo de onde esta cópia saiu): " + COMANDO_PARA_RECUPERAR)
 
 
 def _entradas_do_status(itens: list[str]) -> list[tuple[str, str, list[str]]]:
