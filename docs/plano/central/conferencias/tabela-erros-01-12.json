@@ -1,0 +1,80 @@
+{
+ "nome": "Tabela de erros: onde cada erro costuma acontecer (01/12)",
+ "ordem": -12,
+ "origem": "Passo 3 do plano da construção (arrumar a casa), 01/12. Feita por um agente, conferida por três conferentes novos, um depois do outro; o último deu pronto. Nada do programa do Kaique muda.",
+ "trabalho": "construcao-passo3",
+ "quadros": [],
+ "resumo": {
+  "titulo": "Os 33 erros que os agentes já cometeram, cada um com onde costuma acontecer",
+  "paragrafos": [
+   "Do que se trata: é a lista dos erros que os agentes e a gerente já cometeram (da revisão de 27/11 e dois de 30/11). Cada erro ganhou uma marca: em que parte do projeto e em que tipo de trabalho ele costuma acontecer.",
+   "Para que serve: antes de cada trabalho, um programa separa só os erros que podem acontecer nele. Um erro só é cobrado do agente quando o trabalho é de um tipo marcado na linha dele e mexe numa das partes marcadas (ou a linha diz \"em qualquer parte\"). Exemplo: num trabalho de escrever uma pergunta para você, entra \"pergunta que você não entendeu\"; não entra \"tela diferente do PDF\".",
+   "Quando passa a valer: já agora, quando a gerente escreve cada ordem. A conferência de cada entrega vai usar só esses erros quando a trava dos agentes estiver ligada.",
+   "Você continua no controle: dá para mudar a marca de qualquer erro depois. Esta lista não tem imagem porque é só texto: não há tela do programa envolvida.",
+   "Situação de agora: os 33 estão como proposta, esperando você."
+  ]
+ },
+ "perguntas": [
+  {
+   "id": "tabela-erros-confirmar",
+   "titulo": "Confirma as marcas dos 33 erros?",
+   "explicacao": [
+    "O que você escolhe: confirmar todas como estão, ou confirmar e pedir troca em alguma linha (escreva no comentário o número da linha e o que muda).",
+    "As 33 linhas:",
+    "1. Decisão anotada e não construída, ou feita só na aparência. Exemplo: \"Uma única tela com todas as ferramentas\" foi feita só no desenho: por baixo, a regra antiga continuava escondendo ferramentas. Onde costuma acontecer: nas telas, no tratamento das páginas, no que conversa com o Windows. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância.",
+    "2. O agente acrescentou o que não foi pedido, ou mudou o que você decidiu. Exemplo: a revisão de 27/10 achou 17 coisas acrescentadas sem pedido (\"quando foi que eu pedi para fazer isso?\"). Onde costuma acontecer: nas telas, no tratamento das páginas, no que conversa com o Windows. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes.",
+    "3. O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada). Exemplo: no Automático, desmarcar \"Montar cadernos\" não impedia a montagem. Onde costuma acontecer: nas telas, no tratamento das páginas. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "4. Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar). Exemplo: o Girar consertado só no \"todas as folhas\" do Dividir; o \"só as pares\" continuou do jeito antigo. Onde costuma acontecer: nas telas, no tratamento das páginas. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "5. A mesma conta ou lista escrita em mais de um lugar, que fica diferente. Exemplo: a lista do que é do filtro estava escrita em seis lugares e já divergia. Onde costuma acontecer: nas telas, no tratamento das páginas, no que conversa com o Windows, nos testes e conferências. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes.",
+    "6. Conta ou decisão feita na tela, em vez do processamento. Exemplo: a regra de quais páginas giram morava no código da tela, não no processamento. Onde costuma acontecer: nas telas. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "7. Desvio por caso (\"se veio de tal lugar, faz diferente\"). Exemplo: o Girar escolhia entre seis jeitos pelo modo de ver a tela (\"Uma página\" ou \"Duas lado a lado\"). Onde costuma acontecer: nas telas, no tratamento das páginas. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "8. Peça que só existe para proteger outra peça. Exemplo: o atualizador antigo tinha ajudante, dois scripts, vigia e três cadeados só para proteger a troca de versão. Onde costuma acontecer: no que conversa com o Windows, nos testes e conferências. Em que trabalho: atualizador, instalador, publicar e testes à distância; fazer uma função nova no programa; as conferências que vigiam os agentes.",
+    "9. Código que ninguém usa. Exemplo: a tela antiga \"O que fazer\" continuou no programa sem nunca abrir. Onde costuma acontecer: nas telas, no tratamento das páginas, no que conversa com o Windows. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância.",
+    "10. Dá como feito o que não conferiu (a tela mostra o que o programa anotou). Exemplo: os testes à distância apareciam \"Desligado\" e continuavam ligados. Onde costuma acontecer: no que conversa com o Windows, ao guardar e juntar o trabalho, nos testes e conferências. Em que trabalho: atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes; juntar as cópias do projeto; investigar a causa de um defeito; consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "11. Proteção que nenhum teste acusa quando é desligada. Exemplo: nove proteções do atualizador podiam ser desligadas e todos os testes continuavam passando. Onde costuma acontecer: no que conversa com o Windows, nos testes e conferências. Em que trabalho: atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes.",
+    "12. Teste que confere o texto e não o que acontece, ou que usa peça de mentira. Exemplo: o clique simulado no teste passou e o clique de verdade falhou (duas vezes em setembro). Onde costuma acontecer: nos testes e conferências, no que conversa com o Windows, nas telas. Em que trabalho: atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes; consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "13. Teste que supõe o computador, a língua ou o estado de hoje. Exemplo: o Windows do GitHub em inglês escreveu \"Everyone\" e o teste procurava \"Todos\". Onde costuma acontecer: nos testes e conferências, no que conversa com o Windows. Em que trabalho: atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes.",
+    "14. A conferência acredita no que o próprio conferido escreve. Exemplo: o seu \"sim\" podia ser imitado copiando doze letras de uma decisão. Onde costuma acontecer: nos testes e conferências, no que conversa com o Windows. Em que trabalho: as conferências que vigiam os agentes; atualizador, instalador, publicar e testes à distância.",
+    "15. A recusa olha o jeito mais comum, e o vizinho passa. Exemplo: a busca conhecia 13 palavras do Windows; o mesmo pedido escrito com outra palavra passava. Onde costuma acontecer: nos testes e conferências, no que conversa com o Windows. Em que trabalho: as conferências que vigiam os agentes; atualizador, instalador, publicar e testes à distância.",
+    "16. Falso alarme da conferência. Exemplo: abrir um programa sem a janela preta era acusado como conversa com o Windows. Onde costuma acontecer: nos testes e conferências. Em que trabalho: as conferências que vigiam os agentes.",
+    "17. O novo estragou o que já funcionava. Exemplo: os quadrados brancos nas páginas começaram com duas mudanças de 26/10. Onde costuma acontecer: nas telas, no tratamento das páginas. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "18. Tela, miniatura, prévia e PDF saem diferentes. Exemplo: \"O pdf está saindo diferente da tela\"; a miniatura não acompanhava a página. Onde costuma acontecer: nas telas, no tratamento das páginas. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "19. Velocidade medida do jeito errado. Exemplo: a velocidade foi medida com o computador ocupado por outros trabalhos. Onde costuma acontecer: no tratamento das páginas, nos testes e conferências. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "20. Comando que mexe no que é seu (pastas, cópias, git). Exemplo: a pasta D:\\d foi apagada inteira sem conferir o que havia dentro. Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "21. Janela ou caixa na sua tela, ou programa seu fechado. Exemplo: uma caixa de prova abriu na sua tela e o Explorador foi fechado (25/11). Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "22. Agente abrindo agente, ou agentes demais no computador. Exemplo: \"pera ai, tem 5 agentes trabalhando\" (10/11). Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "23. Trabalho perdido: sem guardar, o agente parou no meio. Exemplo: o limite de uso da conta derrubou agentes três vezes com trabalho sem guardar. Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "24. Relatório ou pergunta que você não entendeu. Exemplo: \"Um monte de texto e não consigo saber o que era para saber realmente\". Onde costuma acontecer: nas perguntas e relatórios para você, no trabalho da gerente. Em que trabalho: plano, Livro de decisões, memória e relatórios; prints e perguntas para você na Central; investigar a causa de um defeito; juntar as cópias do projeto; consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "25. Pergunta sem prova, ou print que não prova o que o texto diz. Exemplo: \"como eu vou responder algo sem provas ou exemplos?\". Onde costuma acontecer: nas perguntas e relatórios para você, no tratamento das páginas, nas telas. Em que trabalho: prints e perguntas para você na Central; investigar a causa de um defeito; consertar uma ferramenta do programa; fazer uma função nova no programa; as conferências que vigiam os agentes.",
+    "26. Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade). Exemplo: \"essa lombada de couro não seria impressa nunca\". Onde costuma acontecer: no tratamento das páginas, nos testes e conferências, nas perguntas e relatórios para você. Em que trabalho: prints e perguntas para você na Central; investigar a causa de um defeito; consertar uma ferramenta do programa; fazer uma função nova no programa.",
+    "27. Pergunta repetida, ou \"como você escolheu\" sobre o que você não escolheu. Exemplo: \"eu já respondi, não deveria estar aqui como não respondido\". Onde costuma acontecer: nas perguntas e relatórios para você, no trabalho da gerente. Em que trabalho: prints e perguntas para você na Central; plano, Livro de decisões, memória e relatórios; investigar a causa de um defeito; as conferências que vigiam os agentes.",
+    "28. Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta. Exemplo: \"Não se deve usar código na nomeação de coisas\" (um nome de etapa apareceu na tela). Onde costuma acontecer: nas telas, nas perguntas e relatórios para você, no trabalho da gerente. Em que trabalho: consertar uma ferramenta do programa; fazer uma função nova no programa; prints e perguntas para você na Central; plano, Livro de decisões, memória e relatórios; investigar a causa de um defeito.",
+    "29. O escrito não bate com o que o programa faz. Exemplo: um registro dizia \"corrigido\" e outro, do mesmo dia, dizia o contrário (o menu Abrir). Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "30. A gerente aceitou sem conferir. Exemplo: a gerente aceitou o \"Fica\" de duas proteções sem perguntar por que ficavam. Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "31. Duas regras que se contradizem. Exemplo: a cor da barra de rolagem escrita de um jeito nas regras e cobrada de outro pela conferência. Onde costuma acontecer: no trabalho da gerente. Em que trabalho: plano, Livro de decisões, memória e relatórios; as conferências que vigiam os agentes.",
+    "32. O agente não leu inteira a leitura obrigatória da ordem. Exemplo: os dois agentes do inventário dos ramos pularam parte do que a ordem mandava ler (30/11). Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço.",
+    "33. A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora. Exemplo: a cópia do plano com 756 arquivos ficou fora da escolha \"trazer ou não\" e o resumo na Central não falou dela (30/11). Onde costuma acontecer: em qualquer parte. Em que trabalho: em qualquer serviço."
+   ],
+   "opcoes": [
+    {
+     "id": "sim",
+     "nome": "Confirmo todas (recomendo)",
+     "texto": "As 33 passam de proposta para confirmadas."
+    },
+    {
+     "id": "mudar",
+     "nome": "Confirmo, mas mudo algumas",
+     "texto": "Escrevo no comentário o número da linha e o que muda."
+    },
+    {
+     "id": "comentario",
+     "nome": "Só comentário",
+     "texto": "Tenho uma dúvida antes de decidir."
+    }
+   ],
+   "sugestao": "Confirmar todas. Cada marca veio dos exemplos reais de cada erro, e três conferentes novos conferiram a lista.",
+   "exemplos": [],
+   "historico": []
+  }
+ ]
+}
