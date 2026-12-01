@@ -56,7 +56,7 @@ Ele: "vamos pausar, pois vou desligar o pc". Os agentes que trabalhavam recebera
 - **Passo 1 (porteiro no PC):** volta 2 (achados da conferência + D-919, os 3 testes antigos com o "pode" dele). Ver a
   seção "PAUSA 01/12" do `passo1/ONDE-PAREI.md` no ramo `passo1-porteiro-2026-12-01`. Depois: conferência nova
   (verificador novo), juntar, e a gerente ligar o porteiro na pasta principal com o "pode" dele.
-- **Passo 2 (trava dos agentes):** a lista campo a campo respondida (D-918); fazendo o acréscimo do resumo da Central.
+- **Passo 2 (trava dos agentes):** entregue (`da8f732d`; pausa anotada em `6ecacfd4`; GitHub 46686497632 verde), com o acréscimo do resumo (D-918; o campo novo das abas chama-se `arquivo_do_relatorio`, porque `relatorio` já é usado na página). **Falta a conferência por um verificador novo.** Nada ligado na pasta principal.
   Ver "PAUSA 01/12" no `passo2/ONDE-PAREI.md` do ramo `passo2-trava-2026-12-01`. Pergunta a levar a ele quando
   terminar: com a trava ligada, o agente ajudante que lê páginas da internet deixa de abrir (fica assim ou abre
   exceção?); e atualizar o Claude Code para a versão que barra quando o gancho falha.
