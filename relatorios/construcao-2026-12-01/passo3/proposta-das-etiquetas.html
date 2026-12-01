@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde cada tipo de erro costuma acontecer</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Onde cada tipo de erro costuma acontecer: proposta para você confirmar</h1>
+<p><strong>Do que se trata.</strong> É a lista dos tipos de erro que os agentes já cometeram (os da revisão de 27/11 e os dois anotados em 30/11). Cada um ganhou uma marca dizendo em que parte do projeto e em que tipo de serviço ele costuma acontecer. Com essa marca, um programa diz, antes de cada serviço, só os erros que podem acontecer nele. A gerente põe essa lista na ordem do agente, e a conferência da entrega olha só esses. No programa do Kaique nada muda.</p>
+<p><strong>Situação de agora.</strong> São 33 tipos de erro; 33 estão como proposta, esperando você.</p>
+<p><strong>O que você escolhe.</strong> (1) Confirmar todas como estão; (2) confirmar e pedir troca em alguma linha (escreva o número da linha e o que muda); (3) só comentário. Sugestão da gerente: (1).</p>
+<table>
+<thead>
+<tr>
+<th>nº</th>
+<th>o erro</th>
+<th>um exemplo que aconteceu</th>
+<th>onde costuma acontecer</th>
+<th>em que serviço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Decisão anotada e não construída, ou feita só na aparência</td>
+<td>"Uma única tela com todas as ferramentas" foi feita só no desenho: por baixo, a regra antiga continuava escondendo ferramentas</td>
+<td>nas telas, no tratamento das páginas, no que conversa com o Windows</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância</td>
+</tr>
+<tr>
+<td>2</td>
+<td>O agente acrescentou o que não foi pedido, ou mudou o que você decidiu</td>
+<td>a revisão de 27/10 achou 17 coisas acrescentadas sem pedido ("quando foi que eu pedi para fazer isso?")</td>
+<td>nas telas, no tratamento das páginas, no que conversa com o Windows</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada)</td>
+<td>no Automático, desmarcar "Montar cadernos" não impedia a montagem</td>
+<td>nas telas, no tratamento das páginas</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar)</td>
+<td>o Girar consertado só no "todas as folhas" do Dividir; o "só as pares" continuou do jeito antigo</td>
+<td>nas telas, no tratamento das páginas</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A mesma conta ou lista escrita em mais de um lugar, que fica diferente</td>
+<td>a lista do que é do filtro estava escrita em seis lugares e já divergia</td>
+<td>nas telas, no tratamento das páginas, no que conversa com o Windows, nos testes e conferências</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Conta ou decisão feita na tela, em vez do processamento</td>
+<td>a regra de quais páginas giram morava no código da tela, não no processamento</td>
+<td>nas telas</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Desvio por caso ("se veio de tal lugar, faz diferente")</td>
+<td>o Girar escolhia entre seis jeitos pelo modo de ver a tela ("Uma página" ou "Duas lado a lado")</td>
+<td>nas telas, no tratamento das páginas</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Peça que só existe para proteger outra peça</td>
+<td>o atualizador antigo tinha ajudante, dois scripts, vigia e três cadeados só para proteger a troca de versão</td>
+<td>no que conversa com o Windows, nos testes e conferências</td>
+<td>atualizador, instalador, publicar e testes à distância; fazer uma função nova no programa; as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Código que ninguém usa</td>
+<td>a tela antiga "O que fazer" continuou no programa sem nunca abrir</td>
+<td>nas telas, no tratamento das páginas, no que conversa com o Windows</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa; atualizador, instalador, publicar e testes à distância</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Dá como feito o que não conferiu (a tela mostra o que o programa anotou)</td>
+<td>os testes à distância apareciam "Desligado" e continuavam ligados</td>
+<td>no que conversa com o Windows, ao guardar e juntar o trabalho, nos testes e conferências</td>
+<td>atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes; juntar as cópias do projeto; investigar a causa de um defeito</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Proteção que nenhum teste acusa quando é desligada</td>
+<td>nove proteções do atualizador podiam ser desligadas e todos os testes continuavam passando</td>
+<td>no que conversa com o Windows, nos testes e conferências</td>
+<td>atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Teste que confere o texto e não o que acontece, ou que usa peça de mentira</td>
+<td>o clique simulado no teste passou e o clique de verdade falhou (duas vezes em setembro)</td>
+<td>nos testes e conferências, no que conversa com o Windows, nas telas</td>
+<td>atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes; consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Teste que supõe o computador, a língua ou o estado de hoje</td>
+<td>o Windows do GitHub em inglês escreveu "Everyone" e o teste procurava "Todos"</td>
+<td>nos testes e conferências, no que conversa com o Windows</td>
+<td>atualizador, instalador, publicar e testes à distância; as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>14</td>
+<td>A conferência acredita no que o próprio conferido escreve</td>
+<td>o seu "sim" podia ser imitado copiando doze letras de uma decisão</td>
+<td>nos testes e conferências, no que conversa com o Windows</td>
+<td>as conferências que vigiam os agentes; atualizador, instalador, publicar e testes à distância</td>
+</tr>
+<tr>
+<td>15</td>
+<td>A recusa olha o jeito mais comum, e o vizinho passa</td>
+<td>a busca conhecia 13 palavras do Windows; o mesmo pedido escrito com outra palavra passava</td>
+<td>nos testes e conferências, no que conversa com o Windows</td>
+<td>as conferências que vigiam os agentes; atualizador, instalador, publicar e testes à distância</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Falso alarme da conferência</td>
+<td>abrir um programa sem a janela preta era acusado como conversa com o Windows</td>
+<td>nos testes e conferências</td>
+<td>as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>17</td>
+<td>O novo estragou o que já funcionava</td>
+<td>os quadrados brancos nas páginas começaram com duas mudanças de 26/10</td>
+<td>nas telas, no tratamento das páginas</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Tela, miniatura, prévia e PDF saem diferentes</td>
+<td>"O pdf está saindo diferente da tela"; a miniatura não acompanhava a página</td>
+<td>nas telas, no tratamento das páginas</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Velocidade medida do jeito errado</td>
+<td>a velocidade foi medida com o computador ocupado por outros trabalhos</td>
+<td>no tratamento das páginas, nos testes e conferências</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Comando que mexe no que é seu (pastas, cópias, git)</td>
+<td>a pasta D:\d foi apagada inteira sem conferir o que havia dentro</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Janela ou caixa na sua tela, ou programa seu fechado</td>
+<td>uma caixa de prova abriu na sua tela e o Explorador foi fechado (25/11)</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Agente abrindo agente, ou agentes demais no computador</td>
+<td>"pera ai, tem 5 agentes trabalhando" (10/11)</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Trabalho perdido: sem guardar, o agente parou no meio</td>
+<td>o limite de uso da conta derrubou agentes três vezes com trabalho sem guardar</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Relatório ou pergunta que você não entendeu</td>
+<td>"Um monte de texto e não consigo saber o que era para saber realmente"</td>
+<td>nas perguntas e relatórios para você, no trabalho da gerente</td>
+<td>plano, Livro de decisões, memória e relatórios; prints e perguntas para você na Central; investigar a causa de um defeito; juntar as cópias do projeto</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Pergunta sem prova, ou print que não prova o que o texto diz</td>
+<td>"como eu vou responder algo sem provas ou exemplos?"</td>
+<td>nas perguntas e relatórios para você, no tratamento das páginas, nas telas</td>
+<td>prints e perguntas para você na Central; investigar a causa de um defeito</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)</td>
+<td>"essa lombada de couro não seria impressa nunca"</td>
+<td>no tratamento das páginas, nos testes e conferências, nas perguntas e relatórios para você</td>
+<td>prints e perguntas para você na Central; investigar a causa de um defeito; consertar uma ferramenta do programa; fazer uma função nova no programa</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu</td>
+<td>"eu já respondi, não deveria estar aqui como não respondido"</td>
+<td>nas perguntas e relatórios para você, no trabalho da gerente</td>
+<td>prints e perguntas para você na Central; plano, Livro de decisões, memória e relatórios; investigar a causa de um defeito</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta</td>
+<td>"Não se deve usar código na nomeação de coisas" (um nome de etapa apareceu na tela)</td>
+<td>nas telas, nas perguntas e relatórios para você, no trabalho da gerente</td>
+<td>consertar uma ferramenta do programa; fazer uma função nova no programa; prints e perguntas para você na Central; plano, Livro de decisões, memória e relatórios; investigar a causa de um defeito</td>
+</tr>
+<tr>
+<td>29</td>
+<td>O escrito não bate com o que o programa faz</td>
+<td>um registro dizia "corrigido" e outro, do mesmo dia, dizia o contrário (o menu Abrir)</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>30</td>
+<td>A gerente aceitou sem conferir</td>
+<td>a gerente aceitou o "Fica" de duas proteções sem perguntar por que ficavam</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Duas regras que se contradizem</td>
+<td>a cor da barra de rolagem escrita de um jeito nas regras e cobrada de outro pela conferência</td>
+<td>no trabalho da gerente</td>
+<td>plano, Livro de decisões, memória e relatórios; as conferências que vigiam os agentes</td>
+</tr>
+<tr>
+<td>32</td>
+<td>O agente não leu inteira a leitura obrigatória da ordem</td>
+<td>os dois agentes do inventário dos ramos pularam parte do que a ordem mandava ler (30/11)</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+<tr>
+<td>33</td>
+<td>A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora</td>
+<td>a cópia do plano com 756 arquivos ficou fora da escolha "trazer ou não" e o resumo na Central não falou dela (30/11)</td>
+<td>em qualquer parte</td>
+<td>em qualquer serviço</td>
+</tr>
+</tbody>
+</table>
+<p>Para consulta: a linha N corresponde ao erro de código 1 = E01, 2 = E02, 3 = E03, 4 = E04, 5 = E05, 6 = E06, 7 = E07, 8 = E08, 9 = E09, 10 = E10, 11 = E11, 12 = E12, 13 = E13, 14 = E14, 15 = E15, 16 = E16, 17 = E17, 18 = E18, 19 = E19, 20 = E20, 21 = E21, 22 = E22, 23 = E23, 24 = E24, 25 = E25, 26 = E26, 27 = E27, 28 = E28, 29 = E29, 30 = E30, 31 = E31, 32 = C0-ag-1, 33 = C0-ger-1.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 01/12/2026 às 10:15</p>
+</body>
+</html>
