@@ -196,6 +196,26 @@ segunda conversa com o git, contra o §11.12).
 
 Nenhuma pergunta para o Samuel por enquanto: são escolhas de como fazer, dentro do que ele mandou.
 
+### Respostas da gerente (01/12/2026, depois do commit c3fc373f)
+
+"conferi a parada (c3fc373f). Pode seguir com o resto do plano da ordem." 1. Sim (linha nova no "Dentro", copiada da
+ordem atualizada, commit 42655182): "`regras_dos_agentes/conversa_com_o_git.py`, **só para acrescentar
+`ler_configuracao`** (`git config --get`, só leitura), para o teste 3 falar com o git pela peça única (acrescentado pela
+gerente em 01/12, a pedido do agente na parada; nenhuma outra ordem cita esse arquivo)". 2. "B1: o gancho barra com
+'ponha tudo no commit'. Nada passa sem conferir." 3. Sim, pulado só no GitHub pelos três sinais. 4. Sim, `--noconftest`,
+com o código 3 e a ressalva no relatório. 5. Sim, os dois casos. 6. "Buscar o ramo dos testes a cada vez [...] Sem
+internet: 'não deu para conferir', dito com clareza." E: "Sobre os testes 1, 2 e 4 já passarem na partida: certo, não
+force falha. [...] Meça o tempo da cópia inteira (7.200 arquivos) por rodada e diga se pesa no GitHub."
+
+### Mudança feita depois das respostas: a cópia descartável leva só o que o gancho lê
+
+A cópia inteira (os ~7.200 arquivos do git) não terminou: em 18 minutos (10:33 a 10:51, PC com o agente do passo 2
+criando a cópia dele ao mesmo tempo, `git worktree add` e `git reset --hard` rodando) tinha copiado 2.689 arquivos, e
+eu a parei (só o meu próprio pytest). Troquei por "tudo o que o gancho lê" (`vai_na_copia` no teste): todo o código
+Python (~1.000 arquivos), o `ganchos/`, o `.gitignore` e a lista de exceções. O porteiro antes do commit só lê o que vai
+no commit e a lista; a trava só lê código Python. O que fica de fora são imagens, PDFs e relatórios, que nenhum dos dois
+lê.
+
 ## Andamento
 
 - [x] 1. Leitura e seções do começo (este arquivo).
