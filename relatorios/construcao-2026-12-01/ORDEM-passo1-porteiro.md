@@ -27,7 +27,10 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\construcao-pa
 - `tests/test_porteiro_liga.py` (novo);
 - `regras_dos_agentes/conversa_com_o_git.py`, **só para acrescentar `ler_configuracao`** (`git config --get`, só
   leitura), para o teste 3 falar com o git pela peça única (acrescentado pela gerente em 01/12, a pedido do agente na
-  parada; nenhuma outra ordem cita esse arquivo);
+  parada; nenhuma outra ordem cita esse arquivo); **volta 2 (01/12):** também `exportar_do_indice` e `pasta_do_git`
+  (achado 1 da conferência: a trava roda sobre o que vai no commit);
+- `regras_dos_agentes/repositorio_de_prova.py`, **só para acrescentar `commit_com_opcoes`** (volta 2, achado 7: os
+  testes de `git commit -a` e `git commit <arquivo>`; conferido em 01/12 que o passo 2 não toca nesse arquivo);
 - a pasta do relatório: `relatorios/construcao-2026-12-01/passo1/`.
 - **O arquivo da rodada do GitHub** (`.github/workflows/testes-windows.yml`) mora em outro ramo,
   `claude/list-server-files-gkos8v`. Só se a prova pedir mudança nele: escrever a mudança como proposta no relatório,
