@@ -11,7 +11,7 @@ Antes de começar juntei o ramo único neste ramo (`git merge obra-2026-10-26`, 
 
 ## Situação agora
 
-Em andamento: código e provas feitos; testes no PC e rodada do GitHub a seguir. Ver a Entrega no fim desta seção.
+Entregue à gerente (01/12): testes no PC passando (487) e GitHub 46785823762 verde. Uma parte PARADA (o número sozinho no vazio, pergunta 1). Ver a Entrega no fim desta seção.
 
 ## Prova de leitura (volta 4)
 
@@ -359,7 +359,7 @@ Nenhuma falha (487 casos).
 
 ### 7. GitHub
 
-RESULTADO_GITHUB
+**46785823762: verde.** Testou o código deste ramo em `eca79261` (o registro diz "codigo trocado pelo de passo2-trava-2026-12-01 (eca79261...)"): as 5 partes da suíte, os botões e prints da janela real, o juiz do porteiro e o resumo. A velocidade não rodou (nada em `core/` mudou). Depois de `eca79261` só mudou este ONDE-PAREI (commits `[skip ci]`).
 
 ### 8. Decisões → como cumpri cada uma
 
