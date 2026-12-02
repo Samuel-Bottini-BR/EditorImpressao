@@ -3,6 +3,62 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
+# Volta 4 (implementador NOVO, D-815; Opus 5.5, esforço alto, D-917; 01/12/2026)
+
+Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta4.md` (commit `503a767a` do ramo único). Partida `7a6d5149`.
+Antes de começar juntei o ramo único neste ramo (`git merge obra-2026-10-26`, sem conflito: commit `057cc5f2`; trouxe
+`regras_dos_agentes/erros.py` do passo 3). Nenhum `git config`.
+
+## Situação agora
+
+Em andamento (começo). Ver as seções abaixo.
+
+## Prova de leitura (volta 4)
+
+1. `ORDEM-passo2-volta4.md` — li inteira.
+2. `ORDEM-passo2-trava.md` — li inteira (e `ORDEM-passo2-volta2.md` e `ORDEM-passo2-volta3.md`, que o "Dentro" cita).
+3. `passo2/conferencia-volta3.md` — li inteira (veredito, provas 1 a 9, M1 a M4, P1 a P5).
+4. `passo2/conferencia-volta2.md` e `passo2/conferencia.md` — li os achados (N1 a N9; G1, G2, M1 a M8, P1 a P4).
+5. `.claude/agents/implementador.md` — li inteiro (veio no começo da conversa; conferi o fim no disco).
+6. `CLAUDE.md` — li inteiro (veio no começo da conversa).
+7. `memoria/INDICE.md` — li inteiro (122 linhas); não há ficha da trava.
+8. `docs/plano/CONSTRUCAO-2026-11-30.md` — li as seções 2.10, 2.11, 3 e o passo 2.
+9. `regras_dos_agentes/ordem.py` (inteiro, 1.325 linhas), `regras_dos_agentes/erros.py` (inteiro),
+   `regras_dos_agentes/tabela_arquivos.py` (inteiro); e, por precisar: `livro.py`, `pedido.py`, a regra de vazio de
+   `formulario.py`, `tests/test_ordem*.py` e `tests/ordens_de_prova/`.
+
+## Decisões que esta tarefa precisa cumprir
+
+- **D-923** (Samuel, 01/12): "já não era para ser assim, com campos fixos?" · "mas como vão ser textos fixos sempre?" ·
+  "ta mas e essa questão do objetivo e do texto livre e porque vai ser os codigos?" · "ata , mas vai estar explicito que
+  ele vai ter que ir na d 917 para elr?" · "ok" (à resposta: "Antes de o agente abrir a ordem, o programa já escreveu as
+  suas palavras dentro dela, ao lado do número.").
+- **D-917** (Samuel, 01/12): "ok" à ordem-mãe do passo 2, com o esforço médio subindo para alto.
+- **D-918**: o resumo da Central cita todas as seções e tabelas (continua; `conferir_resumo` não muda).
+- **D-815** (quem confere nunca é quem fez), **D-842** (nenhum achado aberto), **D-605** (o novo não estraga o que já
+  está testado), CLAUDE.md §11.12 (uma regra, um lugar).
+- As escolhas da gerente 1 a 10 da ordem (a forma de cada campo), copiadas na seção "A forma de cada campo", abaixo.
+
+## O que já está escolhido e testado aqui
+
+- O resumo que cita todas as seções (D-918): `tests/test_ordem_resumo.py` (18) — `conferir_resumo` não muda.
+- O formulário da entrega e o pacote: `tests/test_conferencias_formulario.py` (42, **não muda**, D-605) e
+  `tests/test_conferencias_pacote.py` (26).
+- Os 34 erros da tabela (D-920, D-921): `tests/test_erros.py`; `erros.py`, `erros.json` e `tabela_arquivos.py` não mudam.
+- O teste antigo do ramo único `test_trabalho_do_windows_cobra_as_falhas_e_as_perguntas_do_windows` passa sem mudança.
+- Os testes das voltas 1 a 3 (`test_ordem.py` 106, `test_ordem_volta2.py` 37, `test_ordem_volta3.py` 45): os que liam
+  texto livre mudam porque o formato mudou (D-923), um por um na seção "Os testes que mudam", com o teste novo que prova
+  a mesma proteção.
+
+## Como fica para quem usa e no livro
+
+- **Kaique e PDF:** nada muda (nada em `core/` nem em `ui/`).
+- **Samuel:** nada muda na Central nesta volta.
+- **Gerente (quem escreve a ordem):** escreve cada campo na forma fixa do modelo (`docs/plano/modelo-da-ordem.md`); nas
+  Decisões e no "sim", só os números; depois roda `python -m regras_dos_agentes.ordem montar <ordem>`, que escreve as
+  palavras do Samuel ao lado de cada número e a lista dos erros possíveis; ao terminar o serviço, fecha a ordem com
+  `python -m regras_dos_agentes.ordem fechar <ordem> <commit>` (a última linha do arquivo).
+
 # Volta 3 (o mesmo escritor da volta 2, D-815: até duas voltas; Opus 5.5, esforço alto; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta3.md` (pasta principal). Partida `fe601e18` (o `git pull
