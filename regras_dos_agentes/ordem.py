@@ -172,11 +172,12 @@ FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
 # escrita à mão). São três regras, montadas uma vez aqui, a partir do próprio Unicode:
 #   1. todo caractere das categorias de aspa de abertura e de fechamento (Pi e Pf);
 #   2. todo caractere cujo nome Unicode tem "QUOTATION" (as retas, as de baixo, as de largura cheia, as ornamentais ❝❞);
-#   3. os que fazem papel de aspa e não entram nas duas: a reta simples (o nome é APOSTROPHE) e os que a conferência da
-#      volta 4 achou (´ acento agudo solto, ˮ, ʺ, ‴, 〃, ״, 《, 》), mais os sinais de minuto e segundo (′ ″ ‵ ‶).
+#   3. os que fazem papel de aspa e não entram nas duas: a reta simples e a de largura cheia (o nome é APOSTROPHE), os
+#      que a conferência da volta 4 achou (´ acento agudo solto, ˮ, ʺ, ‴, 〃, ״, 《, 》) e os sinais de minuto e
+#      segundo (′ ″ ‵ ‶).
 # A crase (`) não é aspa: ela marca caminho e nome de teste. Num lugar só: os campos de texto livre, o começo da ordem e
 # o motivo do "Não se aplica" passam por `tem_aspas`. Arriscado: pôr aqui caractere que é letra (recusaria texto certo).
-_ASPAS_A_MAIS = "'´ˮʺ‴〃״《》′″‵‶"
+_ASPAS_A_MAIS = "'＇´ˮʺ‴〃״《》′″‵‶"
 
 
 def _todas_as_aspas() -> frozenset[str]:

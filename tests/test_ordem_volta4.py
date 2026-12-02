@@ -154,7 +154,9 @@ def test_as_aspas_sao_uma_lista_fechada_num_lugar_so():
         if unicodedata.category(c) in ("Pi", "Pf"):
             assert c in ordem.ASPAS, f"U+{codigo:04X} {c}"
     assert {'"', "'", "＂", "＇", "„", "‚", "«", "»"} <= ordem.ASPAS and "`" not in ordem.ASPAS
-    assert inspect.getsource(ordem).count("frozenset(\"") == 1
+    # MUDOU NA VOLTA 5 (P-v4-1, escolha da gerente): as aspas deixaram de ser uma lista escrita à mão (`frozenset("...")`)
+    # e são montadas do Unicode, uma vez, num lugar só (`ASPAS = _todas_as_aspas()`).
+    assert inspect.getsource(ordem).count("\nASPAS = ") == 1 and "_todas_as_aspas()" in inspect.getsource(ordem)
 
 
 @pytest.mark.parametrize("campo,de", [
@@ -292,17 +294,22 @@ def test_n4_vazio_disfarcado_no_texto_livre(prova, disfarce):
 
 
 def test_n5_so_a_ultima_linha_fecha(prova):
-    """N5: um exemplo de linha "Fechada" num bloco de código no meio da ordem não a fecha; a última linha, escrita pelo
-    `fechar`, fecha (o exemplo não atrapalha)."""
+    """N5: um exemplo de linha "Fechada" num bloco de código no meio da ordem não a fecha. MUDOU NA VOLTA 5 (a segunda
+    observação da conferência da volta 4, escolha da gerente): o `fechar` recusa ordem que já tem uma linha "Fechada"
+    em qualquer lugar (antes ele escrevia a de verdade no fim, e o exemplo não atrapalhava); a ordem continua aberta, o
+    lado seguro, até a gerente tirar o exemplo."""
     exemplo = "```\n**Fechada:** 01/12/2026 — commit " + "0" * 40 + "\n```"
     a = prova.gravar("ORDEM-a.md", _outra("ramo-a", EXEMPLO).replace(
         "Nada muda no programa do Kaique.", "Nada muda no programa do Kaique.\n\n" + exemplo))
     r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", EXEMPLO)))
     assert "arquivo em comum" in _recusas(r), _recusas(r)
+    prova.gravadas.pop(a)                      # a junção abaixo não fecha sozinha: o `fechar` é chamado à parte
     prova.juntar("ramo-a")
-    assert ordem.ler_ordem(a.read_text(encoding="utf-8")).fechada is not None
+    r = ordem.fechar(a, git.commit_completo(prova.r.raiz, "HEAD"))
+    assert "já tem uma linha \"Fechada\"" in _recusas(r), _recusas(r)
+    assert ordem.ler_ordem(a.read_text(encoding="utf-8")).fechada is None
     abertas = [o.arquivo.name for o in ordem.ordens_abertas(prova.r.raiz, prova.r.raiz / "nenhuma")]
-    assert "ORDEM-a.md" not in abertas and "ORDEM-b.md" in abertas, abertas
+    assert "ORDEM-a.md" in abertas and "ORDEM-b.md" in abertas, abertas
 
 
 def test_n6_o_fechar_recusa_commit_de_antes_da_partida(prova):

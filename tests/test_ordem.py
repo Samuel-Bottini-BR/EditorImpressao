@@ -184,6 +184,7 @@ class Prova:
             texto = texto.replace("{COPIA}", str(pasta_da_copia))
         texto = texto.replace("{RAIZ}", str(self.r.raiz))
         texto = texto.replace("{PARTIDA}", self.partida(ramo.group(1) if ramo else None))
+        nova = bool(criar) and criar not in self.copias
         if criar:
             self.copia(criar)       # volta 5 (P-v4-6): o montar lê os arquivos na cópia, que já existe antes dele
         caminho = self.r.escrever(f"{pasta}/{nome}", texto)
@@ -192,6 +193,10 @@ class Prova:
         if montar:
             ordem.montar(caminho)
         self.guardar(f"a gerente guarda a ordem {nome}")
+        if nova:
+            # A cópia recém-criada (ainda sem trabalho) avança até a ordem guardada, como se fosse tirada depois dela (o
+            # jeito das voltas 1 a 4, de que alguns testes dependem, ex.: a junção sem commit de junção).
+            git._rodar_para_escrever(self.copias[criar], "merge", "-q", "--ff-only", VERSAO_DE_TESTE)
         if ramo:
             self.gravadas[caminho] = ramo.group(1)
             if ramo.group(1) in self.juntados:
