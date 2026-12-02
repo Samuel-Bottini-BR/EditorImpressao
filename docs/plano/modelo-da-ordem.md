@@ -9,7 +9,7 @@ Plano da construção, seção 3: Ordem sem qualquer um desses campos não abre 
 1. A gerente copia o exemplo abaixo para `relatorios/<pasta>/ORDEM-<nome>.md` da pasta principal (a trava recusa ordem em outro lugar e arquivo com outro nome) e preenche cada campo na forma dele. Nas Decisões e no Sim do Samuel, só os números; os Erros possíveis ficam vazios.
 2. `python -m regras_dos_agentes.ordem montar <ordem>`: o programa escreve ao lado de cada número as palavras do Samuel, copiadas da linha do Livro, e a lista dos erros possíveis. Ninguém escreve isso à mão (a trava refaz a cópia e recusa o que não for igual).
 3. `python -m regras_dos_agentes.ordem conferir <ordem>`: a mesma conferência que o gancho faz ao abrir o agente; o pedido de abrir o agente leva a linha `Ordem de serviço: <caminho>` e o nome do papel.
-4. Terminado o serviço (o ramo juntado no ramo único): `python -m regras_dos_agentes.ordem fechar <ordem> <commit>`. O programa confere no git (o commit está no ramo único, contém a ponta do ramo da ordem e vem depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número inteiro>`. Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.
+4. Terminado o serviço (o ramo juntado no ramo único): `python -m regras_dos_agentes.ordem fechar <ordem> <commit>`. O programa confere no git (o commit está no ramo único, contém a ponta do ramo da ordem e vem depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número>` (o número inteiro do commit). Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.
 
 As listas fechadas (passos do plano, papéis, tipos de serviço, modelos, esforços, tamanhos): `python -m regras_dos_agentes.ordem listas`.
 
@@ -53,7 +53,7 @@ As listas fechadas (passos do plano, papéis, tipos de serviço, modelos, esfor�
 
 ## Cabeçalho
 
-**Forma:** linhas fixas. As sete linhas abaixo, nesta ordem, uma por linha ("- **Rótulo:** valor"; o valor pode vir entre crases).
+**Forma:** linhas fixas. Sete linhas, nesta ordem, uma por linha ("- **Rótulo:** valor"; o valor pode vir entre crases): Papel do agente (um papel de `.claude/agents/`), Tipo de serviço (a lista do passo 3), Cópia de trabalho (a pasta, que existe e está no ramo), Ramo (que existe), Commit de partida (o número, na história do ramo), Modelo (opus, sonnet ou haiku) e Esforço (baixo, médio, alto ou máximo).
 
 ## Decisões
 

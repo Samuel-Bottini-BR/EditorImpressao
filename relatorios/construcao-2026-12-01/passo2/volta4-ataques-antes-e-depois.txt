@@ -1,0 +1,30 @@
+Ataques da conferência da volta 3 que não dependem do formato da ordem (M2 na Central, M4, P3, P4).
+Script: ataques_no_antigo.py (pasta de rascunho da sessão). 01/12/2026.
+
+== código de 7a6d5149 (ordem.py e formulario.py da partida)
+M2 update perguntas.0: PASSA (0)
+M2 update quadros.2: PASSA (0)
+M2 str_replace perguntas.0: PASSA (0)
+M2 update perguntas[0].explicacao: PASSA (0)
+P3 update file_path ilegivel: PASSA (0)
+M4/P4 vazio('O mesmo de cima.'): PREENCHIDO
+M4/P4 vazio('Ver o acima.'): PREENCHIDO
+M4/P4 vazio('Idem ao anterior.'): PREENCHIDO
+M4/P4 vazio('a preencher depois'): PREENCHIDO
+M4/P4 vazio('TODO: depois'): PREENCHIDO
+M4/P4 vazio('N�o se aplica: idem ao de cima'): PREENCHIDO
+M4/P4 vazio('x'): PREENCHIDO
+
+== código da volta 4
+M2 update perguntas.0: barrado (2)
+M2 update quadros.2: barrado (2)
+M2 str_replace perguntas.0: barrado (2)
+M2 update perguntas[0].explicacao: barrado (2)
+P3 update file_path ilegivel: barrado (2)
+M4/P4 vazio('O mesmo de cima.'): vazio
+M4/P4 vazio('Ver o acima.'): vazio
+M4/P4 vazio('Idem ao anterior.'): vazio
+M4/P4 vazio('a preencher depois'): vazio
+M4/P4 vazio('TODO: depois'): vazio
+M4/P4 vazio('N�o se aplica: idem ao de cima'): vazio
+M4/P4 vazio('x'): vazio

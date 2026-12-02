@@ -115,7 +115,10 @@ CAMPOS: list[Campo] = [
           "antes e depois, passo a passo; o que muda (ou não) no PDF; sem aspas",
           "Nada muda no programa do Kaique nem no PDF."),
     Campo("Cabeçalho", ("Cabeçalho",), CABECALHO,
-          "as sete linhas abaixo, nesta ordem, uma por linha (\"- **Rótulo:** valor\"; o valor pode vir entre crases)",
+          "sete linhas, nesta ordem, uma por linha (\"- **Rótulo:** valor\"; o valor pode vir entre crases): Papel do "
+          "agente (um papel de `.claude/agents/`), Tipo de serviço (a lista do passo 3), Cópia de trabalho (a pasta, "
+          "que existe e está no ramo), Ramo (que existe), Commit de partida (o número, na história do ramo), Modelo "
+          "(opus, sonnet ou haiku) e Esforço (baixo, médio, alto ou máximo)",
           "- **Papel do agente:** implementador\n- **Tipo de serviço:** regras dos agentes\n"
           "- **Cópia de trabalho:** `D:\\programas\\EditorImpressao\\.claude\\worktrees\\exemplo`\n"
           "- **Ramo:** `exemplo-2026-12-01`\n- **Commit de partida:** `503a767a`\n- **Modelo:** opus\n"
@@ -506,21 +509,25 @@ def _pasta_principal_da_ordem(arquivo: Path) -> Path:
 
 def _ler_a_ordem(arquivo: Path, r: Resultado) -> tuple[Path, str] | None:
     """A pasta principal e o texto da ordem (a quebra de linha do Windows vira "\\n"), ou None com a recusa em `r`:
-    fora do git, não é ordem (`e_ordem`), ou não deu para ler. Usada pelos quatro comandos que leem uma ordem."""
+    não deu para ler, fora do git, ou não é ordem (`e_ordem`, que também diz "não existe"). Usada pelos quatro comandos
+    que leem uma ordem."""
+    bruto = None
+    if Path(arquivo).is_file():
+        try:
+            bruto = Path(arquivo).read_bytes().decode("utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            r.recusas.append(f"não deu para ler a ordem: {e}")
+            return None
     try:
         raiz = _pasta_principal_da_ordem(arquivo)
     except git.GitFalhou as e:
         r.recusas.append(f"a ordem não está numa cópia do git: {e}")
         return None
     problema = e_ordem(arquivo, raiz)
-    if problema:
-        r.recusas.append(problema)
+    if problema or bruto is None:
+        r.recusas.append(problema or f"a ordem de serviço citada não existe: {arquivo}")
         return None
-    try:
-        return raiz, arquivo.read_bytes().decode("utf-8")
-    except (OSError, UnicodeDecodeError) as e:
-        r.recusas.append(f"não deu para ler a ordem: {e}")
-        return None
+    return raiz, bruto
 
 
 NOME_DE_ORDEM = re.compile(r"^ORDEM-.+\.md$")
@@ -1649,8 +1656,8 @@ def texto_do_modelo() -> str:
               "agente; o pedido de abrir o agente leva a linha `Ordem de serviço: <caminho>` e o nome do papel.",
               "4. Terminado o serviço (o ramo juntado no ramo único): `python -m regras_dos_agentes.ordem fechar <ordem> "
               "<commit>`. O programa confere no git (o commit está no ramo único, contém a ponta do ramo da ordem e vem "
-              "depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número>` (o número inteiro do commit). "
-              "Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.",
+              "depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número>` (o "
+              "número inteiro do commit). Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.",
               "",
               "As listas fechadas (passos do plano, papéis, tipos de serviço, modelos, esforços, tamanhos): "
               "`python -m regras_dos_agentes.ordem listas`.",

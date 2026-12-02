@@ -11,7 +11,7 @@ Antes de começar juntei o ramo único neste ramo (`git merge obra-2026-10-26`, 
 
 ## Situação agora
 
-Em andamento (começo). Ver as seções abaixo.
+Em andamento: código e provas feitos; testes no PC e rodada do GitHub a seguir. Ver a Entrega no fim desta seção.
 
 ## Prova de leitura (volta 4)
 
@@ -83,6 +83,144 @@ mas o teste antigo do ramo único `test_trabalho_do_windows_cobra_as_falhas_e_as
 seja resposta preenchida (o campo "Perguntas do Windows que o Samuel vê" é um número, "mesmo 0"). Com uma regra só de
 vazio, "1" e "0." não têm como ser diferentes. O teste antigo não muda (D-605); o número continua contando. Pergunta
 para a gerente no fim.
+
+## A causa comum (por que o formato mudou)
+
+As três conferências acharam furos vizinhos porque a trava lia a ordem como texto livre e tentava adivinhar o que foi
+escrito (citação entre aspas, "Fechada" em qualquer linha, "ordem" pelo pedaço do nome, vazio por lista de frases). A
+volta 4 troca a leitura: cada campo tem uma forma fixa (escolhas 1 a 10 da gerente), a trava confere a forma, e o que
+não está na forma é recusado. A regra de cada coisa mora num lugar só (CLAUDE.md §11.12).
+
+## A forma de cada campo (as escolhas da gerente → como ficou → a prova)
+
+| campo | forma | o que a trava recusa | prova (testes) |
+|---|---|---|---|
+| Passo do plano | escolha, uma linha | o que não é um título "### Passo N — ..." do plano da construção ou "### FASE N — ..." do PLANO-DEFINITIVO, lidos do arquivo (`passos_do_plano`) | `test_a_lista_dos_passos_e_lida_do_arquivo_do_plano`; erradas `passo-*` |
+| A regra do programa / O objetivo | texto livre | vazio; aspas; os dois juntos | erradas `objetivo-*`, `regra-e-objetivo-juntos` |
+| Onde mora | texto livre | vazio; aspas; no conserto, o primeiro caminho entre crases que não existe | `conserto-onde-mora-que-nao-existe` |
+| Todas as cópias conhecidas | lista: "- \`arquivo\`: função" (o arquivo existe) ou a linha única "Não se aplica: <motivo>" | outra forma; arquivo que não existe; no conserto, "Não se aplica" | `conserto-sem-copias`, `conserto-copia-*` |
+| Dentro | lista: "- \`caminho\`" ou "- \`novo:caminho\`" | outra forma; caminho fora da regra (`caminho_da_lista`, P1); arquivo que não existe sem "novo:"; "novo:" que já existe; caminho que passa por atalho | erradas `dentro-*`; `test_p1_*` |
+| Fora | lista: caminho ou "- D-nnn" | outra forma; caminho que não existe; número fora do Livro | `fora-*` |
+| Prova que falha antes e passa depois | texto livre | vazio; aspas; sem nome entre crases | `prova-sem-nome-de-teste` |
+| O que o Samuel vê | texto livre | vazio; aspas | `samuel-ve-so-espacos`; `test_m3_*` |
+| Cabeçalho | sete linhas fixas, nesta ordem: Papel do agente, **Tipo de serviço** (novo), Cópia de trabalho, Ramo, Commit de partida, Modelo, Esforço | linha que falta, sobra, repetida ou fora de ordem; papel fora de `.claude/agents/`; tipo fora de `erros.TIPOS_DE_SERVICO`; modelo fora de opus/sonnet/haiku; esforço fora de baixo/médio/alto/máximo; ramo que não existe; cópia que não existe ou em outro ramo; partida que não é número, não existe ou não está na história do ramo (escolha 5) | erradas do Cabeçalho; `test_partida_fora_da_historia_do_ramo_e_recusada` |
+| Decisões | "- D-nnn"; o `montar` escreve "- D-nnn: <palavras>" | linha fora da forma; número fora do Livro; sem as palavras; palavras diferentes da coluna das palavras da linha do Livro (`palavras_do_livro`) | `test_o_montar_copia_*`, `decisao-*`, `test_n3_*`, `test_m3_palavras_inventadas_ao_lado_do_numero` |
+| O que já está escolhido e testado | lista: caminho que existe ou "- D-nnn" (**forma escolhida por mim**: a ordem não deu; pergunta 2) | outra forma; caminho que não existe; "novo:"; número fora do Livro | `teste-citado-que-nao-existe`, `escolhido-com-arquivo-novo`, `test_o_que_ja_esta_escolhido_*` |
+| Erros possíveis deste serviço | vazio na ordem da gerente; o `montar` escreve "- Ennn: <nome>" por `erros.erros_possiveis(Dentro, tipo)` | lista diferente da que a tabela dá (`linhas_dos_erros`, a mesma conta no montar e na trava) | `test_o_montar_escreve_os_erros_*`, `erros-mexidos-a-mao` |
+| Guia de leitura | lista de caminhos (existe ou "novo:") | outra forma; caminho que não existe | `guia-*`, `test_g2_*` |
+| Tamanho da conferência | escolha: curta / completa | qualquer outra coisa | `tamanho-fora-da-lista` |
+| Plano | quatro partes "- **Parte:**" nesta ordem: Completo, Resumo, Crítica do plano (texto livre), Sim do Samuel ("D-nnn", o `montar` escreve as palavras) | parte que falta, repetida ou fora de ordem; texto livre vazio ou com aspas; conserto com crítica que começa por "não"; o "sim" sem número, fora do Livro, com palavras diferentes ou cuja linha do Livro não cita o caminho inteiro desta ordem (M3 da volta 2) | `plano-*` |
+| Entrega | texto livre | vazio; aspas; sem dizer onde gravar | `entrega-sem-lugar` |
+| linha "Fechada" | só o `fechar` escreve; a última linha; `**Fechada:** dd/mm/aaaa — commit <40 letras>` | ordem fechada não abre agente; linha "Fechada" em outro lugar; só fecha se o git confirma (`_conferir_o_fechamento`, a mesma no `fechar` e na leitura) | `test_fechar_*`, `test_n5_*`, `test_n6_*`, `test_p2_*` |
+| o começo da ordem e as seções | só os 16 campos, cada um uma vez; nenhuma aspa antes do primeiro | seção que não é campo; seção repetida | `secao-a-mais`, `secao-repetida`, `comeco-com-aspas` |
+
+Também mudou (escolhas 7 e 8):
+- **O que é uma ordem** (escolha 7): `e_ordem`, uma função só: arquivo de verdade (não atalho), nome **no disco**
+  `ORDEM-<algo>.md`, dentro de `relatorios/` da pasta principal. O gancho (pelo `conferir`) e a busca das ordens abertas
+  chamam a mesma. Qualquer outro arquivo é recusado pelo gancho e não é visto pela busca (M1).
+- **Gravação parcial na Central** (escolha 8): só passa se todos os campos estão em `PERMITIDOS_NA_GRAVACAO_PARCIAL`
+  (`ordem`, `nome`, `origem`, `trabalho`, `arquivo_do_relatorio`), com o nome exato; o resto pede a aba inteira (M2).
+  Documento ilegível: sempre recusado (`_documento` chamado uma vez, P3). Ação que não está na lista das conhecidas, na
+  coleção das abas: recusada.
+- **Vazio** (escolha 9): `formulario.vazio`, a regra única, com as palavras de ligação e a letra sozinha (ver a medida,
+  acima). O número sozinho ficou como estava (PAREI nessa parte; pergunta 1).
+
+## Caminhos que chegam em cada regra (CLAUDE.md §11.12) → a função
+
+| regra | função (num lugar só) | quem chama |
+|---|---|---|
+| o que é uma ordem | `e_ordem` | `_ler_a_ordem` (usada por `conferir`, logo pelo gancho e pela linha de comando; `montar`; `fechar`; `conferir_entrega`) e `ordens_abertas` |
+| a leitura da ordem | `ler_ordem` | `conferir`, `montar`, `fechar`, `conferir_entrega`, `ordens_abertas` |
+| um caminho de lista | `caminho_da_lista` | `ler_lista` (Dentro, Fora, Guia, O que já está escolhido), Todas as cópias, Onde mora, `_forma` (o "em comum" e a entrega) |
+| o Cabeçalho (inclui a partida) | `ler_cabecalho` | `conferir`, `montar`, `fechamento`, `fechar`, `conferir_entrega`, `ordens_abertas` (a `ler_partida` saiu) |
+| as palavras do Samuel | `palavras_do_livro` / `linha_da_decisao` | `montar` (Decisões e o "sim") e `conferir` (`_conferir_decisoes`, `_conferir_plano`) |
+| os erros possíveis | `linhas_dos_erros` → `erros.erros_possiveis` | `montar` e `conferir` |
+| o git confirma o fechamento | `_conferir_o_fechamento` | `fechar` (ao escrever) e `fechamento` (ao ler; usada por `ordens_abertas`) |
+| vazio | `formulario.vazio` | `conferir` (todo campo), `_texto_livre` (partes do Plano, motivo do "Não se aplica") e a entrega (`formulario`) |
+| aspas | `ASPAS` / `tem_aspas` | `_texto_livre` e `ler_ordem` (o começo da ordem) |
+| escolha de lista fechada | `_uma_escolha` (Passo, Tamanho); o Cabeçalho compara com as listas (`papeis`, `erros.normalizar_tipo`, `MODELOS`, `ESFORCOS`) | `conferir` |
+| gravação da Central | `_conferir_uma_escrita` (documento lido uma vez) | `set`, `update`, `str_replace` e cada item do `batch` |
+
+## As peças de fora (o que fazem nos casos que usamos; CLAUDE.md §11.12, ponto 6)
+
+- **git** (as mesmas da volta 3, `conversa_com_o_git.py`): `merge-base --is-ancestor A B` sai 0 se A está na história
+  de B e 1 se não (documentação do `git merge-base`, "--is-ancestor"); `merge-base A B` imprime o ancestral comum;
+  `rev-parse --git-common-dir` diz a pasta `.git` comum às cópias. Qualquer outra saída vira `GitFalhou` e recusa.
+- **Python, `pathlib.Path.is_junction`** (desde 3.12; documentação de `pathlib`: "Return True if the path points to a
+  junction, and False for any other type of file. Currently only Windows supports junctions."): usada com
+  `is_symlink` para achar atalho no caminho do Dentro. Em outro sistema, sempre False (sem junção, nada a achar).
+- **`os.listdir`**: devolve os nomes como estão no disco; com ele `e_ordem` lê o nome de verdade do arquivo (no Windows,
+  abrir `ORDEM-a.md` acha `ordem-a.md`).
+- **`os.replace`** (documentação de `os`: troca o destino se ele existe): o `montar` e o `fechar` gravam num arquivo ao
+  lado e trocam de uma vez; parar no meio deixa a ordem antiga inteira (pode sobrar o `.gravando` ao lado).
+
+## O que pode falhar e o que a trava faz (nunca "passou sem conferir")
+
+| caso | o que acontece |
+|---|---|
+| a ordem citada não existe, não é `ORDEM-*.md` no disco, é atalho, ou está fora de `relatorios/` da pasta principal | recusa, dizendo qual (`e_ordem`) |
+| arquivo que não é UTF-8 | recusa ("não deu para ler a ordem") |
+| fora do git, ou o git não responde | recusa |
+| número que não está no Livro | o `montar` recusa e **não grava nada**; a trava recusa |
+| a tabela de erros recusa (tipo desconhecido, dados que não passam, caminho fora) | o `montar` e a trava recusam, com o motivo do passo 3 |
+| o `montar` ou o `fechar` param no meio | `os.replace`: a ordem fica a de antes |
+| o commit do `fechar` não fecha (não está no ramo único, o ramo andou, antes da partida) | recusa sem gravar |
+| a ordem já fechada | `montar` e `fechar` recusam; a trava recusa abrir agente |
+| ordem com quebra de linha do Windows | lida e regravada com a mesma quebra |
+| outra ordem aberta no formato antigo (ou ilegível) | a trava a vê e recusa a nova até ela ser acertada ou fechada (nunca a ignora) |
+| a pasta principal com as 23 ordens antigas de hoje | todas barram (ver pergunta 5) |
+
+## Os testes que mudam (D-923; nenhum para a trava passar, erro C1-ag-1)
+
+Cada um tem no próprio texto "MUDOU NA VOLTA 4" e o porquê. A proteção que ele dava continua provada.
+
+**`tests/test_ordem.py`**
+1. O ajudante `Prova`: troca `{PARTIDA}` pelo commit (a partida agora é número, escolha 5), roda o `montar` (escolhas 3
+   e 4) e fecha pelo `fechar` (escolha 6); ganhou `escrever_fechada` (linha à mão, para provar que a trava confere no
+   git) e `trocar` (mexer na ordem já montada). Copia o plano (os passos vêm dele) em vez da tabela de erros antiga.
+2. `test_ordem_certa_passa`: o "lido" diz "commit de partida <número>" (era "= ponta de"): a mesma prova (o commit exato
+   que leu), com a partida em número.
+3. `test_as_cinco_ordens_reais_ajustadas`: a junção é recusada por dois motivos (já fechada, escolha 6; o "sim" não fala
+   dela) em vez de um; as outras quatro passam, como antes.
+4. `test_campo_faltando_e_recusado` e `test_campo_vazio_e_recusado`: o campo some ou fica vazio **depois** do `montar`
+   (senão o montar reescreveria a lista dos erros); as frases cobradas são as mesmas.
+5. `test_ordem_mal_preenchida_e_recusada` e `tests/ordens_de_prova/erradas.py`: as ordens erradas no formato novo
+   (eram 44, agora 82), cada uma com "antes" ou "depois" do montar. As antigas que liam texto livre viraram as do
+   formato novo que provam a mesma recusa (ex.: "decisão sem as palavras dele" → palavras trocadas ao lado do número,
+   depois do montar; "Dentro com dois caminhos num item" → a linha fora da forma).
+6. Os testes de arquivo em comum: o Dentro escrito "- \`novo:caminho\`" (era "(novo)" depois do caminho).
+7. `test_agente_certo_abre`: o pedido com outro esforço ("high" numa ordem "médio") passou a ser **recusado** (era
+   aceito por "médio; sobe para alto"): o esforço é uma escolha só (escolha 1).
+8. `test_o_gancho_de_verdade_barra_a_errada_e_deixa_a_certa`: a ordem errada troca o papel na linha nova do Cabeçalho
+   (o papel não tem mais crases).
+
+**`tests/test_ordem_volta2.py`**
+1. `_fechar` escreve a linha à mão (`escrever_fechada`): o `fechar` recusa os commits que esses testes provam que não
+   fecham.
+2. `test_g1_linha_fechada_que_o_git_nao_confirma_nao_fecha`: o commit inventado tem 40 letras (o formato único).
+3. `test_g2_arquivo_que_nao_existe_*` e `test_g2_arquivo_so_na_pasta_principal_conta`: o Guia um caminho por linha; o
+   documento da gerente chama-se `nota-da-volta.md` (todo `ORDEM-*.md` em `relatorios/` é ordem, escolha 7).
+4. M1: o Dentro com "novo:".
+5. M2, os quatro: as palavras do Samuel só ao lado do número (o `montar`); parágrafo nas Decisões é recusado; a frase do
+   CLAUDE.md ao lado da D-605 é recusada; e no texto livre a aspa é recusada.
+6. M4: o disfarce vai no Fora em lista.
+7. `test_m6_*`: o `str_replace` do título de uma pergunta passou a ser **recusado** (escolha 8); o do nome da aba passa.
+
+**`tests/test_ordem_volta3.py`**
+1. N1: o Dentro com "novo:"; `test_n1_a_limpeza_mora_num_lugar_so` procura `caminho_da_lista` (o nome novo da mesma
+   limpeza, que vale agora para todas as listas).
+2. N3, os dois: as palavras só ao lado do número; `palavras_do_livro` no lugar de `_palavras_no_livro`.
+3. N4: o disfarce no Fora em lista.
+4. N5, os dois: só a última linha conta; o exemplo no meio não atrapalha a linha de verdade (a ordem fecha), e a própria
+   ordem com a linha fora do fim é recusada.
+5. N6, os dois: a linha escrita à mão (o `fechar` recusa); a partida é o número do Cabeçalho.
+6. N8, os dois: `_itens`, `_pedacos`, `_blocos` e `ler_partida` saíram; as listas por `ler_lista`, a partida por
+   `ler_cabecalho`.
+7. `test_n9_pedaco_que_nao_mexe_*`: o título e as opções de uma pergunta passaram a ser **recusados** (escolha 8);
+   `ordem` e `origem` passam.
+
+**Não mudaram:** `tests/test_ordem_resumo.py` (18), `tests/test_conferencias_formulario.py` (42, D-605, inclusive o
+teste antigo do Windows), `tests/test_conferencias_pacote.py`, `tests/test_erros.py`.
 
 # Volta 3 (o mesmo escritor da volta 2, D-815: até duas voltas; Opus 5.5, esforço alto; 01/12/2026)
 
