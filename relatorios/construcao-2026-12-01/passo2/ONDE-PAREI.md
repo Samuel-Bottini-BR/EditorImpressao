@@ -10,7 +10,7 @@ A resposta 6 da volta 4 (a entrega desde o `merge-base`) fica desfeita (o grave 
 
 ## Situação agora
 
-Em andamento (começo).
+Entregue à gerente (01/12): testes no PC passando (530); GitHub na Entrega desta seção.
 
 ## Prova de leitura (volta 5)
 
@@ -97,6 +97,37 @@ função de `2c13d396` contra a de agora, nos 162 ramos locais: **240 arquivos, 
 | onde ler os arquivos dos erros | `pasta_dos_erros` | `montar` e `_conferir_erros` |
 | texto livre: palavra com letras | `_texto_livre` | todos os campos de texto livre, as partes do Plano e o motivo do "Não se aplica" |
 | comentário HTML | `ler_ordem` (problema) | `conferir` (recusa) e `ordens_abertas` (não lê) |
+
+## Entrega da volta 5
+
+1. **Pronto para a conferência** (quem diz "PRONTO PARA CONFERIR" é o verificador novo): o grave, os 4 médios, os 7
+   pequenos e as duas observações consertados pela escolha da gerente, cada um com a regra num lugar só e com prova
+   (tabela "Achado por achado", acima). A resposta 6 da volta 4 está desfeita.
+2. **Falham em `2c13d396`:** 31 de 39 (os 8 que passam lá são os do outro lado, que têm de passar nos dois);
+   `passo2/volta5-provas-no-codigo-de-2c13d396.txt`.
+3. **A medida do vazio:** `formulario.py` não mudou nesta volta; nos 162 ramos locais, 240 arquivos, 2.635 seções,
+   nenhuma muda.
+4. **Testes no PC** (um arquivo por vez, no código de `d9ad44e8`; depois dele só mudou este ONDE-PAREI):
+
+| arquivo | passaram |
+|---|---|
+| `tests/test_ordem.py` | 144 |
+| `tests/test_ordem_volta2.py` | 37 |
+| `tests/test_ordem_volta3.py` | 45 |
+| `tests/test_ordem_volta4.py` | 101 (um a menos: a lista dos não lidos tem 4 campos, o `nome` saiu) |
+| `tests/test_ordem_volta5.py` | 39 (novo) |
+| `tests/test_ordem_resumo.py` | 18 |
+| `tests/test_conferencias_formulario.py` | 42 (não mudou, D-605) |
+| `tests/test_conferencias_pacote.py` | 26 |
+| `tests/test_erros.py` | 78 |
+
+   Nenhuma falha (530).
+5. **GitHub:** 46797394709 disparada para `cde449ff`; na hora da entrega estava "in_progress " (o resultado vai na resposta à gerente).
+6. **O que não deu para conferir:** o Claude Code de verdade barrando um agente sem modelo ou sem esforço (o gancho pelo
+   Git Bash está nos testes); se a Central aceita outra ação além das cinco conhecidas (ação desconhecida é recusada).
+   A rodada 46794714226 foi disparada antes de dois consertos de teste e eu a cancelei; a que vale é a do item 5.
+7. **Ressalva:** com a entrega pelo ramo, a cópia de trabalho tem de estar no ramo da ordem na hora da entrega (senão,
+   recusa dizendo em que ramo ela está). As 24 ordens antigas da pasta principal continuam com a gerente (resposta 5).
 
 # Volta 4 (implementador NOVO, D-815; Opus 5.5, esforço alto, D-917; 01/12/2026)
 
