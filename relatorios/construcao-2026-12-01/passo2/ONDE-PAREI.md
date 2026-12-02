@@ -222,6 +222,161 @@ Cada um tem no próprio texto "MUDOU NA VOLTA 4" e o porquê. A proteção que e
 **Não mudaram:** `tests/test_ordem_resumo.py` (18), `tests/test_conferencias_formulario.py` (42, D-605, inclusive o
 teste antigo do Windows), `tests/test_conferencias_pacote.py`, `tests/test_erros.py`.
 
+## Perguntas para a gerente (as escolhas que não couberam ou que a ordem não deu)
+
+Nenhuma delas muda o programa do Kaique nem o PDF. Em cada uma, o que eu fiz até a resposta.
+
+1. **O número sozinho no vazio (escolha 9) — PAREI nesta parte.** A escolha diz que um número sozinho não conta como
+   palavra própria. Mas o teste antigo do ramo único `test_trabalho_do_windows_cobra_as_falhas_e_as_perguntas_do_windows`
+   exige que "0." seja resposta preenchida (o campo "Perguntas do Windows que o Samuel vê" é um número, "mesmo 0"), e a
+   regra de vazio é uma só: "0." e "1" não têm como sair diferentes. O teste antigo não muda (D-605).
+   **O que você escolhe:** (a) o número continua contando (como fiz: "1" sozinho num campo de texto livre da ordem passa,
+   e o conferente julga, D-923); (b) uma regra de vazio por campo (o campo das perguntas do Windows aceita número) — é um
+   desvio para um caso (§11.12), eu não faria sem o "sim" do Samuel; (c) mudar o teste antigo — só o Samuel.
+   **Sugestão:** (a).
+2. **A forma do campo "O que já está escolhido e testado".** A ordem dá a forma de 15 campos; este ficou sem. Fiz como o
+   Fora: um item por linha, caminho que existe (sem "novo:", porque é o que já existe) ou número do Livro (só o número,
+   porque palavra do Samuel só entra nas Decisões). **Sugestão:** confirmar assim.
+3. **O Fable fora da lista dos modelos.** A lista fechada ficou opus, sonnet, haiku. Antes a trava aceitava o Fable com
+   uma decisão do Livro citada no texto (leitura de texto livre, que saiu). Para usar o Fable, a lista muda com o "sim"
+   do Samuel. **Sugestão:** confirmar assim.
+4. **Quatro disfarces de vazio continuam preenchidos** com a lista da escolha 9: "A ser preenchido." ("ser"), "Mesma
+   coisa." ("coisa"), "Igual à ordem anterior." ("ordem") e "Ver ONDE-PAREI." Acrescentar "ser", "coisa" e "coisas" à
+   lista de ligação não muda nenhuma das 2.576 seções medidas e fecha os dois primeiros; os outros dois não fecham sem
+   tirar palavra de verdade ("ordem", nome de arquivo). Pela D-923 o texto livre é julgado pelo conferente.
+   **Sugestão:** deixar como a escolha 9 disse (não acrescentei nada fora dela).
+5. **A passagem das ordens de hoje para o formato novo (vai pesar quando a trava ligar).** Rodei a trava nova na pasta
+   principal, só lendo: as **23 ordens** de `relatorios/` estão no formato antigo, e a trava não as lê (o Cabeçalho não
+   está nas sete linhas). Ordem que a trava não lê não fica invisível: ela barra toda ordem nova de outro ramo. E para
+   fechar uma ordem o `fechar` precisa do ramo e da partida no Cabeçalho novo. **O que você escolhe:** (a) reescrever o
+   Cabeçalho das 23 nas sete linhas (o resto pode ficar) e fechar com o `fechar` as já terminadas; (b) uma lista única,
+   escrita uma vez, das ordens antigas que a trava não confere (lista de exceções que só diminui; precisa do "sim" do
+   Samuel); (c) renomear as antigas terminadas. **Sugestão:** (a), antes de ligar a trava.
+   A lista: `relatorios/construcao-2026-12-01/` — `ORDEM-conferencia-passo1.md`, `-passo1-volta2.md`, `-passo2.md`,
+   `-passo2-volta2.md`, `-passo2-volta3.md`, `-passo3.md`, `-passo3-volta2.md`, `-passo3-volta3.md`, `-quadro.md`,
+   `ORDEM-passo1-porteiro.md`, `ORDEM-passo1-volta3.md`, `ORDEM-passo2-trava.md`, `ORDEM-passo2-volta2.md`,
+   `ORDEM-passo2-volta3.md`, `ORDEM-passo2-volta4.md`, `ORDEM-passo3-erros.md`, `ORDEM-passo3-volta3.md`,
+   `ORDEM-passo3-volta4.md`, `ORDEM-quadro-central.md`; `relatorios/juncao-dos-ramos-2026-11-30/` —
+   `ORDEM-conferencia-checkpoint.md`, `ORDEM-conferencia-juncao.md`, `ORDEM-conferencia.md`, `ORDEM-juncao.md`. (O
+   `ORDEM.md` da junção não é ordem pela escolha 7: o nome não tem o traço.)
+6. **A entrega conta desde onde o ramo saiu do ramo único, não desde o número da partida.** Com a partida sempre em
+   número, entre ela e a saída do ramo ficam commits da gerente (a própria ordem, a anotação no Livro), e a entrega os
+   acusaria como "fora do Dentro" (o teste antigo `test_fora_do_dentro_na_entrega_e_recusa` pegou isso). É o que a
+   volta 3 fazia para "a ponta do ramo único" (`git merge-base`). Ordem do próprio ramo único: desde a partida.
+   **Sugestão:** confirmar assim.
+7. **"novo:" num arquivo que já existe é recusado** (acrescentei ao conferir cada linha da lista, escolha 2): a lista
+   dos erros lê o conteúdo do que não é novo (o que fala com o Windows ganha a etiqueta do Windows), e um "novo:" errado
+   tiraria erros da lista calado. **Sugestão:** confirmar.
+8. **Esforço "xhigh" saiu** da lista (a escolha 1 dá baixo, médio, alto, máximo). Nada a escolher; só aviso.
+
+## Ideias para a Lista de espera
+
+- Um comando que reescreve só o Cabeçalho de uma ordem antiga nas sete linhas (lendo o ramo e a partida do texto
+  antigo, para a gerente conferir), para a passagem da pergunta 5. Não fiz: não foi pedido.
+- `git merge-base` como função pública da `conversa_com_o_git.py` (hoje a trava chama `git._rodar`; pendência que vem da
+  volta 1, porque o arquivo é de outro passo).
+
+## Bugs para a Lista de bugs
+
+Nenhum no programa. (Da ferramenta, não do projeto: o terminal desta sessão junta duas barras invertidas em uma dentro
+de texto colado direto no comando; por isso as mudanças longas foram feitas por arquivos de rascunho.)
+
+## Entrega da volta 4
+
+### 1. Pronto ou não
+
+**Pronto para a conferência** (quem diz "PRONTO PARA CONFERIR" é o verificador novo), com uma parte PARADA: o número
+sozinho no vazio (escolha 9) não mudou, porque o teste antigo do Windows não deixa (pergunta 1).
+
+### 2. Campo por campo: a forma e a prova
+
+A tabela "A forma de cada campo", acima. As provas: `tests/test_ordem_volta4.py` (97 casos: a forma de cada campo, o
+`montar`, o `fechar` e cada furo), as 82 ordens erradas de propósito (`tests/ordens_de_prova/erradas.py`) e uma vazia
+e uma faltando por campo (`tests/test_ordem.py`), e a ordem certa completa montada pelo `montar`
+(`tests/ordens_de_prova/ordem-certa-completa.md`, `test_a_ordem_certa_completa_montada_pelo_montar_passa`).
+
+### 3. Achado por achado: o teste no formato novo
+
+| achado | o teste (em `tests/test_ordem_volta4.py`) |
+|---|---|
+| G1 | `test_g1_ramo_sem_commit_e_o_ramo_unico_anda` |
+| G2 | `test_g2_arquivo_so_no_ramo_conta_e_o_que_nao_existe_em_lugar_nenhum_nao` (e as 7 conferências de hoje em `test_ordem_volta2.py::test_g2_*`) |
+| N1 | `test_n1_o_mesmo_arquivo_escrito_de_outro_jeito` (4) |
+| N2 | `test_n2_ordem_fora_de_relatorios_e_dentro_da_copia` |
+| N3 | `test_n3_palavras_que_nao_sao_da_linha_do_livro` |
+| N4 | `test_n4_vazio_disfarcado_no_texto_livre` (8) |
+| N5 | `test_n5_so_a_ultima_linha_fecha` |
+| N6 | `test_n6_o_fechar_recusa_commit_de_antes_da_partida` |
+| N7 | `test_n7_ordem_no_formato_antigo_e_vista_e_barra` (e a pergunta 5, com a lista das 23) |
+| N8 | `test_n8_uma_leitura_para_cada_coisa` |
+| N9 | `test_n9_pedaco_que_mexe_numa_explicacao` |
+| M1 | `test_m1_o_que_nao_se_chama_ordem_nao_e_ordem` (5), `test_m1_o_nome_conta_como_esta_no_disco`, `test_m1_gancho_e_busca_usam_a_mesma_regra` |
+| M2 | `test_m2_pedaco_fora_da_lista_do_permitido_e_recusado` (7), `test_m2_no_batch_tambem`, `test_m2_o_que_e_permitido_passa` (5) |
+| M3 | `test_m3_palavras_inventadas_entre_aspas_de_qualquer_tipo` (6), `test_m3_palavras_inventadas_ao_lado_do_numero` |
+| M4 | `test_m4_vazio_com_palavra_de_ligacao` (7), `test_m4_o_que_tem_resposta_continua_preenchido` (5) |
+| P1 | `test_p1_caminho_que_o_windows_iguala` (6), `test_p1_caminho_que_passa_por_um_atalho` (uma junção de verdade) |
+| P2 | `test_p2_fechada_que_nao_e_linha_de_verdade` (3) |
+| P3 | `test_p3_documento_ilegivel_e_sempre_recusado` |
+| P4 | `test_p4_letra_sozinha_e_vazio` (o número: pergunta 1) |
+| P5 | `test_p5_o_ataque_da_volta_2_com_o_livro_da_copia_anotado` (o Livro da cópia anotado; recusada só pelo lugar) |
+
+**Falham no código de `7a6d5149`:** tirei para a pasta de rascunho os arquivos do ramo com o `ordem.py` e o
+`formulario.py` de `7a6d5149` por cima, e rodei `tests/test_ordem_volta4.py` lá: **os 97 falham** (a coleta para: o
+código antigo não tem `montar`, `fechar`, as listas fechadas nem `ARQUIVOS_DO_PLANO`). Como isso prova pouco sozinho,
+rodei também, contra o código antigo e o novo, os ataques que não dependem do formato da ordem
+(`passo2/volta4-ataques-antes-e-depois.txt`): no antigo, os 4 de M2 e o de P3 **passam** na Central e os 7 disfarces de
+M4/P4 são **preenchidos**; no novo, os 5 são barrados e os 7 são vazios. Os furos que dependem da ordem (M1, M3, P1, P2,
+P5) a conferência da volta 3 já mostrou passando no código antigo (tabela da prova 2 dela).
+
+### 4. Os testes que mudaram e por quê
+
+A seção "Os testes que mudam", acima: cada um com o que testava e o teste novo que prova a mesma proteção. Nenhuma
+proteção ficou sem teste. Três comportamentos ficaram mais estritos por escolha da gerente, não por teste: o esforço
+(uma escolha só), o título e as opções de uma pergunta na Central (fora da lista do permitido) e a ordem fechada (não
+abre agente).
+
+### 5. A medida do vazio
+
+Antes de mudar: 237 arquivos, 2.576 seções, 162 ramos: a regra candidata não muda nenhuma. Depois do código (a função de
+verdade, `formulario.vazio` de `7a6d5149` contra a nova, nos mesmos 162 ramos): **238 arquivos, 2.599 seções, nenhuma
+muda** (as seções a mais são deste ONDE-PAREI, guardado nesse meio tempo). `tests/test_conferencias_formulario.py` não
+mudou e passa (42).
+
+### 6. Testes no PC (um arquivo por vez, na ponta `PONTA_PC`)
+
+RESULTADOS_PC
+
+### 7. GitHub
+
+RESULTADO_GITHUB
+
+### 8. Decisões → como cumpri cada uma
+
+- **D-923** (campos fixos; as palavras escritas pelo programa ao lado do número): a forma de cada campo (tabela acima);
+  o `montar` escreve as palavras copiadas da linha do Livro e a trava refaz e compara
+  (`test_o_montar_copia_as_palavras_da_linha_do_livro_letra_por_letra`, `test_sem_montar_a_trava_pede_o_montar`); o
+  texto livre fica livre, só sem aspas e não vazio.
+- **D-917** (esforço alto): Opus 5.5, esforço alto.
+- **D-918** (o resumo cita todas as seções): `conferir_resumo` não mudou; `tests/test_ordem_resumo.py` (18) passa sem
+  mudança.
+- **D-815** (quem confere não é quem fez): sou escritor novo; a conferência é de um verificador novo.
+- **D-842** (nenhum achado aberto): cada um dos 20 achados tem teste (tabela do item 3); o que não coube está nas
+  perguntas, não escondido.
+- **D-605** (o novo não estraga o que já está testado): `test_conferencias_formulario.py`, `test_conferencias_pacote.py`,
+  `test_erros.py` e `test_ordem_resumo.py` não mudaram e passam; o teste antigo do Windows passa sem mudança (e por
+  ele a parte do número parou).
+- **CLAUDE.md §11.12** (uma regra, um lugar): a tabela "Caminhos que chegam em cada regra".
+
+### 9. O que não deu para conferir
+
+- O Claude Code de verdade barrando um agente (não tenho a ferramenta de abrir agente): o gancho pelo Git Bash está nos
+  testes de `test_ordem.py` (prova 4), que passaram.
+- Se a Central aceita um nome de campo com colchetes num `update`: agora tanto faz (só passa o nome exato da lista).
+- A medida do vazio nas cópias de trabalho sem commit (só nos ramos guardados).
+- A pasta `antigo` na pasta de rascunho desta sessão (cópia do ramo com o código de `7a6d5149`, para a prova de falha;
+  ficou com 2,2 GB porque o `git archive` trouxe o ramo inteiro). Está fora do projeto: não apaguei (regra de 29/09);
+  a gerente decide.
+
 # Volta 3 (o mesmo escritor da volta 2, D-815: até duas voltas; Opus 5.5, esforço alto; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta3.md` (pasta principal). Partida `fe601e18` (o `git pull
