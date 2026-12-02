@@ -221,15 +221,21 @@ class Ordem:
 def ler_ordem(texto: str) -> Ordem:
     """A leitura única da ordem de serviço (todos os caminhos chamam esta).
 
-    A última linha (sem as linhas em branco do fim) é a linha "Fechada" se estiver no formato do `fechar`; ela sai do
-    corpo. O corpo se divide nas seções "## Título"; o título é comparado com os de `CAMPOS` por `_normal` (sem acento,
-    sem maiúscula). Seção que não é campo, seção repetida, os dois de "A regra do programa" e "O objetivo", e aspas no
-    texto antes da primeira seção são problemas. Nada aqui lê o git nem o disco.
+    A última linha (sem as linhas em branco do fim) é a linha "Fechada" se estiver no formato do `fechar` e for uma linha
+    de verdade: fora de um bloco de código ou de um comentário HTML que ficou aberto antes dela (P2 da volta 3; o
+    `fechar` nunca escreve dentro de um). Ela sai do corpo. O corpo se divide nas seções "## Título"; o título é comparado
+    com os de `CAMPOS` por `_normal` (sem acento, sem maiúscula). Seção que não é campo, seção repetida, os dois de "A
+    regra do programa" e "O objetivo", e aspas no texto antes da primeira seção são problemas. Nada aqui lê o git nem o
+    disco.
     """
     texto = texto.replace("\r\n", "\n")
     linhas = texto.rstrip().split("\n")
     fechada = None
     m = LINHA_FECHADA.match(linhas[-1]) if linhas else None
+    antes = "\n".join(linhas[:-1])
+    cercas = len(re.findall(r"^[ \t]*(?:```|~~~)", antes, re.M))
+    if m and (cercas % 2 or antes.count("<!--") > antes.count("-->")):
+        m = None                        # a última linha está dentro de um bloco ou comentário aberto: não é de verdade
     if m:
         fechada = (m.group(1), m.group(2))
         linhas = linhas[:-1]
@@ -1293,8 +1299,11 @@ def fechar(arquivo: Path | str, commit: str, hoje: datetime | None = None) -> Re
         r.recusas.append(f"o commit não fecha a ordem: {problema}")
         return r
     linha = f"**Fechada:** {(hoje or datetime.now()):%d/%m/%Y} — commit {inteiro}"
-    assert LINHA_FECHADA.match(linha)
-    _gravar_inteiro(arquivo, texto.rstrip("\n") + "\n\n" + linha + "\n", crlf)
+    novo = texto.rstrip("\n") + "\n\n" + linha + "\n"
+    if ler_ordem(novo).fechada is None:
+        r.recusas.append("a ordem tem um bloco de código ou um comentário aberto no fim: feche-o antes de fechar a ordem")
+        return r
+    _gravar_inteiro(arquivo, novo, crlf)
     r.lido.append(f"fechada: {linha}")
     return r
 
@@ -1360,7 +1369,7 @@ def _caminho_da_ordem(texto: str, pasta_do_projeto: Path) -> tuple[Path | None, 
     """
     achados = []
     for linha in texto.splitlines():
-        m = re.search(r"ordem de servi[çc]o\**\s*:\s*\**\s*(?:`([^`]+\.md)`|([^\s\"'`]+\.md))", linha, re.I)
+        m = re.search(r"ordem de servi[çc]o\**\s*:\s*\**\s*(?:`([^`]+)`|([^\s\"'`{}]+))", linha, re.I)
         if m:
             p = Path((m.group(1) or m.group(2)).strip("\"'.,;"))
             achados.append((p if p.is_absolute() else pasta_do_projeto / p).resolve())
