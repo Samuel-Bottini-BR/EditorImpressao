@@ -3,6 +3,41 @@
 Agente: implementador (Opus 5.5, esforço médio; D-917). Cópia `D:\programas\EditorImpressao\.claude\worktrees\construcao-passo2`,
 ramo `passo2-trava-2026-12-01`, partida `0d3ff746`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-trava.md`.
 
+# Volta 5 (o escritor da volta 4, D-815: até duas voltas; Opus 5.5, esforço alto, D-917; 01/12/2026)
+
+Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta5.md` (commit `6fb19eb2` do ramo único). Partida `2c13d396`.
+A resposta 6 da volta 4 (a entrega desde o `merge-base`) fica desfeita (o grave G-v4-1 nasceu dela).
+
+## Situação agora
+
+Em andamento (começo).
+
+## Prova de leitura (volta 5)
+
+1. `ORDEM-passo2-volta5.md` — li inteira.
+2. `passo2/conferencia-volta4.md` — li inteira (veredito, provas 1 a 9, G-v4-1, M-v4-1 a M-v4-4, P-v4-1 a P-v4-7, as
+   duas observações).
+3. A minha seção "# Volta 4" deste arquivo — escrita por mim; reli a forma de cada campo, as respostas da gerente e a
+   Entrega.
+
+## Decisões que esta tarefa precisa cumprir
+
+D-923 (a ordem com campos de forma fixa: "ok"), D-918 (o resumo cita todas as seções), D-917 (esforço alto), D-815,
+D-842 (nenhum achado aberto), D-605 (`tests/test_conferencias_formulario.py` não muda), D-921 (erro C1-ag-1: não mudar a
+trava para um teste passar), CLAUDE.md §11.12; e as escolhas da gerente desta ordem, uma por achado (abaixo).
+
+## O que já está escolhido e testado aqui
+
+Os testes das voltas 1 a 4 (`test_ordem.py` 144, `test_ordem_volta2.py` 37, `test_ordem_volta3.py` 45,
+`test_ordem_volta4.py` 102, `test_ordem_resumo.py` 18); o formulário (42) e o pacote (26); a tabela de erros (78).
+Teste que mudar por escolha desta ordem diz "MUDOU NA VOLTA 5" e o porquê.
+
+## Como fica para quem usa e no livro
+
+Kaique e PDF: nada muda. Gerente: o pedido de abrir agente tem de levar o modelo e o esforço da ordem (M-v4-2); o nome de
+uma aba da Central só se troca gravando a aba inteira (M-v4-3); a entrega conta o que o ramo da ordem mudou depois da
+partida e que não veio do ramo único (G-v4-1).
+
 # Volta 4 (implementador NOVO, D-815; Opus 5.5, esforço alto, D-917; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta4.md` (commit `503a767a` do ramo único). Partida `7a6d5149`.
