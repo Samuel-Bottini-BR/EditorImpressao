@@ -404,7 +404,9 @@ def test_m6_update_so_das_perguntas_passa_e_do_resumo_barra():
     # MUDOU NA VOLTA 4 (escolha 8 da gerente, M2 da volta 3): o pedaço só passa nos campos da lista do que é permitido;
     # o título de uma pergunta está fora dela (grave a aba inteira). O nome da aba está na lista e passa.
     assert ordem.gancho(_gravacao("str_replace", field="perguntas.0.titulo", old_str="a", new_str="b"), RAIZ)[0] == 2
-    assert ordem.gancho(_gravacao("str_replace", field="nome", old_str="a", new_str="b"), RAIZ)[0] == 0
+    # MUDOU NA VOLTA 5 (M-v4-3): o nome da aba é lido pelo Samuel (é o título); só a `origem` passa por pedaço.
+    assert ordem.gancho(_gravacao("str_replace", field="nome", old_str="a", new_str="b"), RAIZ)[0] == 2
+    assert ordem.gancho(_gravacao("str_replace", field="origem", old_str="a", new_str="b"), RAIZ)[0] == 0
     codigo, msg = ordem.gancho(_gravacao("update", data={"resumo": _aba_certa()["resumo"]}), RAIZ)
     assert codigo == 2 and "grave a aba inteira" in msg, msg
 

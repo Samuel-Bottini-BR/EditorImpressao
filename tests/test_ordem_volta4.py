@@ -401,7 +401,7 @@ def test_m2_no_batch_tambem(prova):
     assert ordem.gancho(json.dumps({"tool_name": "ArtifactData", "tool_input": entrada}), RAIZ)[0] == 2
 
 
-@pytest.mark.parametrize("campo", ordem.PERMITIDOS_NA_GRAVACAO_PARCIAL)
+@pytest.mark.parametrize("campo", ordem.NAO_LIDOS_PELO_SAMUEL)    # volta 5: a lista única dos não lidos (M-v4-3)
 def test_m2_o_que_e_permitido_passa(campo):
     """M2, o outro lado (E16): os campos da lista passam por pedaço."""
     assert ordem.gancho(_parcial("update", data={campo: "x"}), RAIZ)[0] == 0
@@ -484,16 +484,22 @@ def test_p1_caminho_que_passa_por_um_atalho(prova):
 @pytest.mark.parametrize("fim", ["```\n", "<!--\n", "    "],
                          ids=["bloco-sem-fim", "comentario-html", "recuada"])
 def test_p2_fechada_que_nao_e_linha_de_verdade(prova, fim):
-    """P2: a linha "Fechada" num bloco de código sem fim, num comentário HTML ou recuada não fecha."""
+    """P2: a linha "Fechada" num bloco de código sem fim, num comentário HTML ou recuada não fecha. MUDOU NA VOLTA 5
+    (P-v4-2, escolha da gerente): o comentário HTML em qualquer parte é um problema da ordem (texto escondido); a busca
+    das ordens abertas não a lê e barra as outras (o lado seguro), em vez de olhar a última linha."""
     a = prova.gravar("ORDEM-a.md", _outra("ramo-a", EXEMPLO))
     prova.juntar("ramo-a")
     texto = a.read_text(encoding="utf-8").rstrip()
     linhas = texto.splitlines()
     novo = "\n".join(linhas[:-1]) + "\n\n" + fim + linhas[-1] + "\n"
     a.write_text(novo, encoding="utf-8", newline="\n")
-    assert ordem.ler_ordem(novo).fechada is None
     r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", EXEMPLO)))
-    assert "arquivo em comum" in _recusas(r), _recusas(r)
+    if fim.startswith("<!--"):
+        assert "comentário HTML" in ordem.ler_ordem(novo).problemas[0]
+        assert "ORDEM-a.md" in _recusas(r) and "não lê" in _recusas(r), _recusas(r)
+    else:
+        assert ordem.ler_ordem(novo).fechada is None
+        assert "arquivo em comum" in _recusas(r), _recusas(r)
 
 
 def test_p3_documento_ilegivel_e_sempre_recusado():

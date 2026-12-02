@@ -33,7 +33,7 @@ Livro, a tabela de erros, as outras ordens abertas). **Não vê se o texto livre
 conferente novo (D-923). E (E14): o Livro, onde a trava confere as palavras e o "sim", quem escreve é a gerente.
 
 Seguro mexer: as frases das recusas. Arriscado: `CAMPOS`, `caminho_da_lista`, `ler_ordem`, `ler_cabecalho`,
-`palavras_do_livro`, `linhas_dos_erros`, `e_ordem`, `fechamento`, `PERMITIDOS_NA_GRAVACAO_PARCIAL` e `ASPAS`: cada um
+`palavras_do_livro`, `linhas_dos_erros`, `e_ordem`, `fechamento`, `NAO_LIDOS_PELO_SAMUEL` e `ASPAS`: cada um
 decide o que é recusado, e todos os caminhos passam por eles.
 """
 
@@ -168,12 +168,29 @@ PASTA_DOS_PAPEIS = ".claude/agents"
 GABARITO = "gabarito/lista.json"
 FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
 
-# A lista fechada das aspas (escolha 3: "nenhuma aspa de nenhum tipo"). Num lugar só: os campos de texto livre, o
-# começo da ordem e o motivo do "Não se aplica" passam por `tem_aspas`. Inclui todas as aspas de abrir e de fechar do
-# Unicode (categorias Pi e Pf; um teste confere que nenhuma ficou de fora), as retas, as de baixo, as de largura cheia,
-# as dos teclados asiáticos e os sinais de minuto e segundo, que às vezes fazem o papel de aspa. A crase (`) não é aspa:
-# ela marca caminho e nome de teste.
-ASPAS = frozenset("\"'“”„‟‘’‚‛«»‹›⹂「」『』＂＇〝〞〟″′‶‵⸂⸃⸄⸅⸉⸊⸌⸍⸜⸝⸠⸡")
+# As aspas proibidas no texto livre (escolha 3: "nenhuma aspa de nenhum tipo"; volta 5, P-v4-1: deixam de ser lista
+# escrita à mão). São três regras, montadas uma vez aqui, a partir do próprio Unicode:
+#   1. todo caractere das categorias de aspa de abertura e de fechamento (Pi e Pf);
+#   2. todo caractere cujo nome Unicode tem "QUOTATION" (as retas, as de baixo, as de largura cheia, as ornamentais ❝❞);
+#   3. os que fazem papel de aspa e não entram nas duas: a reta simples (o nome é APOSTROPHE) e os que a conferência da
+#      volta 4 achou (´ acento agudo solto, ˮ, ʺ, ‴, 〃, ״, 《, 》), mais os sinais de minuto e segundo (′ ″ ‵ ‶).
+# A crase (`) não é aspa: ela marca caminho e nome de teste. Num lugar só: os campos de texto livre, o começo da ordem e
+# o motivo do "Não se aplica" passam por `tem_aspas`. Arriscado: pôr aqui caractere que é letra (recusaria texto certo).
+_ASPAS_A_MAIS = "'´ˮʺ‴〃״《》′″‵‶"
+
+
+def _todas_as_aspas() -> frozenset[str]:
+    """As aspas das três regras (acima), lidas do Unicode da versão do Python que roda (uma vez, ao carregar)."""
+    saida = set(_ASPAS_A_MAIS)
+    for codigo in range(sys.maxunicode + 1):
+        c = chr(codigo)
+        if unicodedata.category(c) in ("Pi", "Pf") or "QUOTATION" in unicodedata.name(c, ""):
+            saida.add(c)
+    saida.discard("`")
+    return frozenset(saida)
+
+
+ASPAS = _todas_as_aspas()
 
 # O prefixo de arquivo novo (`novo:`) é lido por `tabela_arquivos.separar_novo` (a regra que já existe, escolha 2).
 # Os caracteres que um caminho pode ter: letras (com acento), números, "_", "-", ".", "/", "\" (vira "/"), "*" (padrão)
@@ -225,26 +242,27 @@ def ler_ordem(texto: str) -> Ordem:
     """A leitura única da ordem de serviço (todos os caminhos chamam esta).
 
     A última linha (sem as linhas em branco do fim) é a linha "Fechada" se estiver no formato do `fechar` e for uma linha
-    de verdade: fora de um bloco de código ou de um comentário HTML que ficou aberto antes dela (P2 da volta 3; o
-    `fechar` nunca escreve dentro de um). Ela sai do corpo. O corpo se divide nas seções "## Título"; o título é comparado
-    com os de `CAMPOS` por `_normal` (sem acento, sem maiúscula). Seção que não é campo, seção repetida, os dois de "A
-    regra do programa" e "O objetivo", e aspas no texto antes da primeira seção são problemas. Nada aqui lê o git nem o
-    disco.
+    de verdade: fora de um bloco de código que ficou aberto antes dela (P2 da volta 3). Ela sai do corpo. O corpo se
+    divide nas seções "## Título"; o título é comparado com os de `CAMPOS` por `_normal` (sem acento, sem maiúscula).
+    São problemas: seção que não é campo, seção repetida, os dois de "A regra do programa" e "O objetivo", aspas no texto
+    antes da primeira seção e (volta 5, P-v4-2) comentário HTML em qualquer parte: é texto escondido de quem lê, e era o
+    que impedia a ordem de fechar. Nada aqui lê o git nem o disco.
     """
     texto = texto.replace("\r\n", "\n")
     linhas = texto.rstrip().split("\n")
     fechada = None
     m = LINHA_FECHADA.match(linhas[-1]) if linhas else None
     antes = "\n".join(linhas[:-1])
-    cercas = len(re.findall(r"^[ \t]*(?:```|~~~)", antes, re.M))
-    if m and (cercas % 2 or antes.count("<!--") > antes.count("-->")):
-        m = None                        # a última linha está dentro de um bloco ou comentário aberto: não é de verdade
+    if m and len(re.findall(r"^[ \t]*(?:```|~~~)", antes, re.M)) % 2:
+        m = None                        # a última linha está dentro de um bloco de código aberto: não é de verdade
     if m:
         fechada = (m.group(1), m.group(2))
         linhas = linhas[:-1]
     corpo = "\n".join(linhas).rstrip() + "\n"
     partes = re.split(r"^##[ \t]+(.+?)[ \t]*$", corpo, flags=re.M)
     problemas: list[str] = []
+    if "<!--" in texto:
+        problemas.append("a ordem tem comentário HTML (<!--): é texto escondido de quem lê; tire-o")
     achados: dict[str, str | None] = {c.nome: None for c in CAMPOS}
     titulos_dos_campos = {_normal(t): c.nome for c in CAMPOS for t in c.titulos}
     vistos: dict[str, str] = {}
@@ -414,17 +432,33 @@ def _ramo_valido(valor: str | None) -> bool:
 
 # --- Decisões e erros (escolhas 3 e 4): o que o `montar` escreve e a trava refaz --------------------------------------
 
+# As colunas de uma linha do Livro (número, data, palavras, na prática, onde toca, prova, situação, dono, fonte).
+COLUNAS_DO_LIVRO = 9
+
+
+def problema_da_decisao(livro: Livro, numero: str) -> str | None:
+    """O que impede copiar as palavras desta decisão, ou None: o número não está no Livro, ou a linha dele não tem as
+    `COLUNAS_DO_LIVRO` colunas (volta 5, P-v4-4: um " | " dentro das palavras cortava a coluna, e o `montar` e a trava
+    aceitavam o corte, porque leem igual). A regra única para o `montar` e para a trava."""
+    if not livro.existe(numero):
+        return f"{numero} não existe no Livro de decisões"
+    n = len(livro.colunas(numero))
+    if n != COLUNAS_DO_LIVRO:
+        return (f"a linha da {numero} no Livro tem {n} colunas, e não {COLUNAS_DO_LIVRO} (algum \" | \" dentro do texto): "
+                "a gerente acerta a linha antes")
+    return None
+
+
 def palavras_do_livro(livro: Livro, numero: str) -> str | None:
-    """As palavras do Samuel da decisão: a coluna "palavras" da linha do Livro, como está (None se não existe).
+    """As palavras do Samuel da decisão: a coluna "palavras" da linha do Livro, como está (None se `problema_da_decisao`).
 
     O lugar único da cópia (escolha 3): o `montar` escreve isto ao lado do número e a trava compara letra por letra.
     """
-    colunas = livro.colunas(numero)
-    return colunas[2] if len(colunas) > 2 else None
+    return None if problema_da_decisao(livro, numero) else livro.colunas(numero)[2]
 
 
 def linha_da_decisao(numero: str, livro: Livro) -> str | None:
-    """A linha que o `montar` escreve nas Decisões: "- D-nnn: <palavras>" (None se o número não está no Livro)."""
+    """A linha que o `montar` escreve nas Decisões: "- D-nnn: <palavras>" (None se `problema_da_decisao`)."""
     palavras = palavras_do_livro(livro, numero)
     return None if palavras is None else f"- {numero}: {palavras}"
 
@@ -433,13 +467,37 @@ ITEM_DECISAO = re.compile(r"^- (D-\d{3,})(?:: (.*))?$")
 SEM_ERROS = "- Nenhum erro da tabela para este Dentro e este tipo de serviço."
 
 
-def linhas_dos_erros(dentro: list[str], tipo: str, raiz: Path) -> tuple[list[str], list[str]]:
+def ler_decisoes(corpo: str | None) -> tuple[list[tuple[str, str, str | None]], list[str]]:
+    """A leitura única do campo Decisões, para o `montar` e para a trava: ([(linha, número, palavras escritas ou None)],
+    problemas de forma). Linha fora da forma "- D-nnn" e número repetido (volta 5, P-v4-5) são problemas."""
+    itens: list[tuple[str, str, str | None]] = []
+    problemas: list[str] = []
+    for linha in _linhas(corpo):
+        m = ITEM_DECISAO.match(linha)
+        if not m:
+            problemas.append(f"Decisões: a linha \"{linha.strip()[:80]}\" não está na forma \"- D-nnn\"")
+        elif any(n == m.group(1) for _, n, _ in itens):
+            problemas.append(f"Decisões: {m.group(1)} está repetida (uma linha por decisão)")
+        else:
+            itens.append((linha, m.group(1), m.group(2)))
+    return itens, problemas
+
+
+def pasta_dos_erros(cab: "Cabecalho") -> Path | None:
+    """Onde ler o conteúdo dos arquivos do Dentro para a lista dos erros: a cópia de trabalho do Cabeçalho (volta 5,
+    P-v4-6: o arquivo que só existe no ramo também conta, pelo que ele tem dentro). None se a cópia não existe."""
+    if cab.copia and Path(cab.copia).is_absolute() and Path(cab.copia).is_dir():
+        return Path(cab.copia)
+    return None
+
+
+def linhas_dos_erros(dentro: list[str], tipo: str, pasta: Path) -> tuple[list[str], list[str]]:
     """As linhas que o `montar` escreve em "Erros possíveis" e a trava refaz: (linhas, avisos da tabela dos arquivos).
 
-    Chama `erros.erros_possiveis` (o passo 3; não copia a regra). A pasta é a principal (`raiz`), a mesma nos dois.
-    `erros.Recusado` sobe para quem chama (tipo desconhecido, Dentro vazio, dados que não passam).
+    Chama `erros.erros_possiveis` (o passo 3; não copia a regra), na pasta de `pasta_dos_erros` (a mesma no `montar` e
+    na trava). `erros.Recusado` sobe para quem chama (tipo desconhecido, Dentro vazio, dados que não passam).
     """
-    lista, avisos = erros.erros_possiveis(dentro, tipo, raiz)
+    lista, avisos = erros.erros_possiveis(dentro, tipo, pasta)
     return ([f"- {e['codigo']}: {e['nome']}" for e in lista] or [SEM_ERROS]), avisos
 
 
@@ -757,6 +815,9 @@ def ordens_abertas(raiz: Path, menos: Path) -> list[OrdemAberta]:
         except (OSError, UnicodeDecodeError) as e:
             abertas.append(OrdemAberta(arquivo, "", Lista(), nao_le=f"não deu para ler: {e}"))
             continue
+        if lida.problemas:          # ex.: comentário HTML (P-v4-2): a trava não sabe o que está escondido
+            abertas.append(OrdemAberta(arquivo, "", Lista(), nao_le=lida.problemas[0]))
+            continue
         cab = ler_cabecalho(lida.campos["Cabeçalho"])
         if not _ramo_valido(cab.ramo):
             abertas.append(OrdemAberta(arquivo, "", Lista(), nao_le="o Cabeçalho não está na forma do modelo (ramo)"))
@@ -807,9 +868,14 @@ def _uma_escolha(nome: str, corpo: str | None, opcoes: list[str] | tuple[str, ..
 
 
 def _texto_livre(nome: str, corpo: str | None, r: Resultado) -> bool:
-    """Texto livre (escolha 9 e escolha 3): não vazio (`formulario.vazio`) e sem aspas (`ASPAS`). True se passou."""
+    """Texto livre (escolhas 3 e 9): não vazio (`formulario.vazio`, a regra única), com pelo menos uma palavra com
+    letras (volta 5, P-v4-3: é a FORMA do campo da ordem, D-923, não uma segunda regra de vazio; a regra de vazio do
+    formulário da entrega não muda e o "0." das perguntas do Windows continua valendo lá) e sem aspas (`ASPAS`)."""
     if formulario.vazio(corpo):
         r.recusas.append(f"o campo \"{nome}\" está vazio (sem palavra própria: só remissão, enchimento ou ligação)")
+        return False
+    if not any(re.search(r"[^\W\d_]", p) for p in formulario.palavras_proprias(corpo)):
+        r.recusas.append(f"o campo \"{nome}\" não tem nenhuma palavra com letras (só número): texto livre é frase")
         return False
     aspas = tem_aspas(corpo or "")
     if aspas:
@@ -938,19 +1004,16 @@ def _conferir_cabecalho(cab: Cabecalho, raiz: Path, r: Resultado) -> None:
 
 
 def _conferir_decisoes(corpo: str | None, livro: Livro, r: Resultado) -> None:
-    """Decisões (escolha 3): uma por linha, "- D-nnn: <palavras>", as palavras iguais à linha do Livro (o `montar`)."""
-    linhas = _linhas(corpo)
-    if not linhas:
+    """Decisões (escolha 3): uma por linha, "- D-nnn: <palavras>", as palavras iguais à linha do Livro (o `montar`);
+    sem número repetido (P-v4-5). A leitura é `ler_decisoes`, a mesma do `montar`."""
+    itens, problemas = ler_decisoes(corpo)
+    r.recusas += problemas
+    if not itens and not problemas:
         r.recusas.append("o campo \"Decisões\" está vazio")
-    for linha in linhas:
-        m = ITEM_DECISAO.match(linha)
-        if not m:
-            r.recusas.append(f"Decisões: a linha \"{linha.strip()[:80]}\" não está na forma \"- D-nnn\"")
-            continue
-        numero, escrito = m.group(1), m.group(2)
+    for linha, numero, escrito in itens:
         certa = linha_da_decisao(numero, livro)
         if certa is None:
-            r.recusas.append(f"Decisões: {numero} não existe no Livro de decisões")
+            r.recusas.append(f"Decisões: {problema_da_decisao(livro, numero)}")
         elif escrito is None:
             r.recusas.append(f"Decisões: {numero} sem as palavras do Samuel (rode o montar)")
         elif linha != certa:
@@ -958,13 +1021,16 @@ def _conferir_decisoes(corpo: str | None, livro: Livro, r: Resultado) -> None:
                              "ninguém escreve as palavras à mão)")
 
 
-def _conferir_erros(corpo: str | None, dentro: Lista, tipo: str | None, raiz: Path, r: Resultado) -> None:
-    """Erros possíveis (escolha 4): iguais, linha por linha, aos que `linhas_dos_erros` dá para este Dentro e tipo."""
-    if dentro.problemas or not dentro.caminhos or tipo is None:
-        r.recusas.append("Erros possíveis deste serviço: não dá para conferir sem o Dentro e o Tipo de serviço certos")
+def _conferir_erros(corpo: str | None, dentro: Lista, cab: Cabecalho, r: Resultado) -> None:
+    """Erros possíveis (escolha 4): iguais, linha por linha, aos que `linhas_dos_erros` dá para este Dentro e tipo,
+    lendo os arquivos na cópia de trabalho do Cabeçalho (`pasta_dos_erros`, a mesma do `montar`)."""
+    pasta = pasta_dos_erros(cab)
+    if dentro.problemas or not dentro.caminhos or cab.tipo is None or pasta is None:
+        r.recusas.append("Erros possíveis deste serviço: não dá para conferir sem o Dentro, o Tipo de serviço e a cópia "
+                         "de trabalho certos")
         return
     try:
-        certas, avisos = linhas_dos_erros(dentro.caminhos, tipo, raiz)
+        certas, avisos = linhas_dos_erros(dentro.caminhos, cab.tipo, pasta)
     except erros.Recusado as e:
         r.recusas.append(f"Erros possíveis deste serviço: a tabela de erros recusou ({e})")
         return
@@ -1026,7 +1092,7 @@ def _conferir_plano(corpo: str | None, conserto: bool, arquivo: Path, raiz: Path
         return
     palavras = palavras_do_livro(livro, numero)
     if palavras is None:
-        r.recusas.append(f"Plano: a decisão {numero} do \"sim\" não existe no Livro")
+        r.recusas.append(f"Plano: o \"sim\": {problema_da_decisao(livro, numero)}")
         return
     if escrito is None:
         r.recusas.append(f"Plano: o \"sim\" {numero} sem as palavras do Samuel (rode o montar)")
@@ -1092,7 +1158,9 @@ def problema_do_papel(papel: str | None, raiz: Path) -> str | None:
 
 
 def _conferir_pedido(pedido_do_agente: PedidoDoAgente, cab: Cabecalho, raiz: Path, r: Resultado) -> None:
-    """O pedido de abrir agente: papel que existe e é o da ordem; modelo e esforço iguais aos da ordem."""
+    """O pedido de abrir agente: papel que existe e é o da ordem; modelo e esforço **ditos no pedido** e iguais aos da
+    ordem (volta 5, M-v4-2: sem eles o agente abre com o modelo e o esforço da conversa da gerente, documentação dos
+    subagentes do Claude Code, e não com os da ordem; nenhum papel de `.claude/agents/` diz modelo nem esforço)."""
     p = pedido_do_agente
     if p.ferramenta in ("Task", "Agent"):
         problema = problema_do_papel(p.papel, raiz)
@@ -1100,11 +1168,15 @@ def _conferir_pedido(pedido_do_agente: PedidoDoAgente, cab: Cabecalho, raiz: Pat
             r.recusas.append(problema)
         elif cab.papel and p.papel != cab.papel:
             r.recusas.append(f"a ordem é para {cab.papel} e o pedido abre {p.papel}")
-    if p.modelo and cab.modelo and _normal(p.modelo) != _normal(cab.modelo):
-        r.recusas.append(f"a ordem diz o modelo {cab.modelo} e o pedido abre {p.modelo}")
-    esforco = next((v for k, v in ESFORCOS.items() if cab.esforco and _normal(k) == _normal(cab.esforco)), None)
-    if p.esforco and esforco and p.esforco != esforco:
-        r.recusas.append(f"a ordem diz o esforço {cab.esforco} ({esforco}) e o pedido abre {p.esforco}")
+        esforco = next((v for k, v in ESFORCOS.items() if cab.esforco and _normal(k) == _normal(cab.esforco)), None)
+        if not p.modelo:
+            r.recusas.append(f"o pedido não diz o modelo (model): diga o da ordem, {cab.modelo}")
+        elif cab.modelo and _normal(p.modelo) != _normal(cab.modelo):
+            r.recusas.append(f"a ordem diz o modelo {cab.modelo} e o pedido abre {p.modelo}")
+        if not p.esforco:
+            r.recusas.append(f"o pedido não diz o esforço (effort): diga o da ordem, {esforco}")
+        elif esforco and p.esforco != esforco:
+            r.recusas.append(f"a ordem diz o esforço {cab.esforco} ({esforco}) e o pedido abre {p.esforco}")
     if p.ferramenta == "Workflow":
         r.pendentes.append("o papel de cada agente de dentro do Workflow (a entrada do Workflow não diz; só a ordem é "
                            "conferida)")
@@ -1176,7 +1248,7 @@ def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None
         if presente("Decisões"):
             _conferir_decisoes(campos["Decisões"], livro, r)
         if presente("Erros possíveis deste serviço"):
-            _conferir_erros(campos["Erros possíveis deste serviço"], dentro, cab.tipo, raiz, r)
+            _conferir_erros(campos["Erros possíveis deste serviço"], dentro, cab, r)
         if presente("Tamanho da conferência"):
             _uma_escolha("Tamanho da conferência", campos["Tamanho da conferência"], TAMANHOS, r)
         if presente("Plano"):
@@ -1234,13 +1306,12 @@ def montar(arquivo: Path | str) -> Resultado:
         return r
     livro = Livro.do_repositorio(raiz)
     novas: list[str] = []
-    for linha in _linhas(lida.campos["Decisões"]):
-        m = ITEM_DECISAO.match(linha)
-        certa = linha_da_decisao(m.group(1), livro) if m else None
-        if m is None:
-            r.recusas.append(f"Decisões: a linha \"{linha.strip()[:80]}\" não está na forma \"- D-nnn\"")
-        elif certa is None:
-            r.recusas.append(f"Decisões: {m.group(1)} não existe no Livro de decisões")
+    itens, problemas = ler_decisoes(lida.campos["Decisões"])
+    r.recusas += problemas
+    for _, numero_da_linha, _ in itens:
+        certa = linha_da_decisao(numero_da_linha, livro)
+        if certa is None:
+            r.recusas.append(f"Decisões: {problema_da_decisao(livro, numero_da_linha)}")
         else:
             novas.append(certa)
     if not novas and not r.recusas:
@@ -1248,17 +1319,22 @@ def montar(arquivo: Path | str) -> Resultado:
     partes, problemas = _partes_do_plano(lida.campos["Plano"])
     numero, _ = _sim_do_samuel(partes.get("Sim do Samuel", ""))
     palavras = palavras_do_livro(livro, numero) if numero else None
-    if palavras is None:
+    if numero is None:
         r.recusas.append("Plano: o \"Sim do Samuel\" tem de ser o número de uma decisão do Livro (D-nnn)")
+    elif palavras is None:
+        r.recusas.append(f"Plano: o \"sim\": {problema_da_decisao(livro, numero)}")
     cab = ler_cabecalho(lida.campos["Cabeçalho"])
     dentro = ler_dentro(lida.campos["Dentro"])
     r.recusas += dentro.problemas
     linhas_de_erros: list[str] = []
+    pasta = pasta_dos_erros(cab)
     if cab.tipo is None:
         r.recusas.append("Cabeçalho: falta a linha \"Tipo de serviço\" (a lista dos erros depende dela)")
+    elif pasta is None:
+        r.recusas.append("Cabeçalho: a cópia de trabalho não existe (a lista dos erros lê os arquivos nela)")
     elif not dentro.problemas:
         try:
-            linhas_de_erros, avisos = linhas_dos_erros(dentro.caminhos, cab.tipo, raiz)
+            linhas_de_erros, avisos = linhas_dos_erros(dentro.caminhos, cab.tipo, pasta)
             r.lido += [f"aviso da tabela dos arquivos: {a}" for a in avisos]
         except erros.Recusado as e:
             r.recusas.append(f"Erros possíveis deste serviço: a tabela de erros recusou ({e})")
@@ -1297,6 +1373,10 @@ def fechar(arquivo: Path | str, commit: str, hoje: datetime | None = None) -> Re
     if lida.fechada is not None:
         r.recusas.append(f"a ordem já está fechada (commit {lida.fechada[1][:12]})")
         return r
+    if PARECE_FECHADA.search(lida.corpo):
+        r.recusas.append("a ordem já tem uma linha \"Fechada\" (fora do fim ou fora do formato): acerte-a antes; o "
+                         "fechar não escreve uma segunda")
+        return r
     try:
         problema = _conferir_o_fechamento(raiz, ler_cabecalho(lida.campos["Cabeçalho"]), commit)
         inteiro = git.commit_completo(raiz, commit) if problema is None else ""
@@ -1308,7 +1388,7 @@ def fechar(arquivo: Path | str, commit: str, hoje: datetime | None = None) -> Re
     linha = f"**Fechada:** {(hoje or datetime.now()):%d/%m/%Y} — commit {inteiro}"
     novo = texto.rstrip("\n") + "\n\n" + linha + "\n"
     if ler_ordem(novo).fechada is None:
-        r.recusas.append("a ordem tem um bloco de código ou um comentário aberto no fim: feche-o antes de fechar a ordem")
+        r.recusas.append("a ordem tem um bloco de código aberto no fim: feche-o antes de fechar a ordem")
         return r
     _gravar_inteiro(arquivo, novo, crlf)
     r.lido.append(f"fechada: {linha}")
@@ -1319,15 +1399,42 @@ def fechar(arquivo: Path | str, commit: str, hoje: datetime | None = None) -> Re
 # A entrega: fora do Dentro é recusa (passo 2, item 5)
 # ----------------------------------------------------------------------------------------------------------------------
 
-def conferir_entrega(arquivo: Path | str, copia: Path | str | None = None) -> Resultado:
-    """Os arquivos mudados no ramo da ordem desde a partida e fora do Dentro: recusa. E o que não foi guardado: recusa.
+def arquivos_do_trabalho(raiz: Path, cab: Cabecalho) -> list[str]:
+    """Os arquivos que o trabalho da ordem mudou: a regra única da entrega (volta 5, G-v4-1 e M-v4-1, escolhas da gerente).
 
-    Desde onde contar: o ponto em que o ramo da cópia saiu do ramo único (`git merge-base`), lido do git na hora, como a
-    volta 3 fazia para "a ponta do ramo único". Volta 4: a partida do Cabeçalho é sempre um número, e entre ela e a saída
-    do ramo ficam commits da gerente (a própria ordem, a anotação no Livro), que não são do agente; o ramo único juntado
-    no ramo do agente também não é dele. Ordem do próprio ramo único: desde a partida do Cabeçalho. Só o Dentro libera
-    (volta 2, M5); "Dentro" pela mesma regra do "em comum" (`coberto`). Arquivo mudado e não guardado em commit na
-    cópia também é recusa (volta 2, P2).
+    São os commits que estão **no ramo escrito na ordem** (lido no git da pasta principal, nunca o `HEAD` de uma pasta),
+    **depois do commit de partida do Cabeçalho** e que **não estão no ramo único** `obra-2026-10-26`. Assim ficam de fora
+    o trabalho de outra ordem feito antes da partida (a volta anterior ainda não juntada) e os commits da gerente que
+    chegaram pelo ramo único (a própria ordem, a anotação no Livro, o ramo único juntado no ramo). Ordem do próprio ramo
+    único: só "depois da partida". Commit de junção: só o que ele muda além dos dois lados (`--diff-merges=
+    dense-combined`, o "combinado denso" da documentação do `git log`), para a junção não esconder mudança do agente.
+    `GitFalhou` se o ramo não existe ou o git não responde. Arriscado: trocar o ramo pelo `HEAD` (volta o M-v4-1) ou a
+    partida pelo `merge-base` (volta o G-v4-1, a resposta 6 da volta 4, desfeita).
+    """
+    nome = _ramo_existe(raiz, cab.ramo) if _ramo_valido(cab.ramo) else None
+    if nome is None:
+        raise git.GitFalhou(f"o ramo {cab.ramo} da ordem não existe")
+    excluir = [f"^{cab.partida}"]
+    if cab.ramo != VERSAO_DE_TESTE:
+        unico = _ramo_existe(raiz, VERSAO_DE_TESTE)
+        if unico is None:
+            raise git.GitFalhou(f"o ramo único {VERSAO_DE_TESTE} não existe neste repositório")
+        excluir.append(f"^{unico}")
+    saida = git._rodar(raiz, "log", "--format=%x1e%H", "--name-only", "--no-renames", "--diff-merges=dense-combined",
+                       nome, *excluir, "--").stdout
+    arquivos: list[str] = []
+    for bloco in saida.split("\x1e"):
+        for linha in bloco.strip().splitlines()[1:]:
+            if linha.strip() and linha.strip() not in arquivos:
+                arquivos.append(linha.strip())
+    return arquivos
+
+
+def conferir_entrega(arquivo: Path | str, copia: Path | str | None = None) -> Resultado:
+    """A entrega: arquivo mudado pelo trabalho da ordem (`arquivos_do_trabalho`) e fora do Dentro é recusa; o que está
+    mudado e não guardado em commit na cópia de trabalho também (volta 2, P2), e a cópia tem de estar no ramo da ordem
+    (volta 5, M-v4-1). "Dentro" pela mesma regra do "em comum" (`coberto`); só o Dentro libera (volta 2, M5).
+    `copia`: a pasta onde olhar o que não foi guardado (padrão: a do Cabeçalho).
     """
     arquivo = Path(arquivo)
     r = Resultado(arquivo)
@@ -1339,18 +1446,19 @@ def conferir_entrega(arquivo: Path | str, copia: Path | str | None = None) -> Re
     cab = ler_cabecalho(lida.campos["Cabeçalho"])
     dentro = ler_dentro(lida.campos["Dentro"])
     r.recusas += dentro.problemas
-    if not _e_numero_de_commit(cab.partida):
-        r.recusas.append("Cabeçalho: sem o número do commit de partida, não dá para conferir a entrega")
+    if not _e_numero_de_commit(cab.partida) or not _ramo_valido(cab.ramo):
+        r.recusas.append("Cabeçalho: sem o ramo e o número do commit de partida, não dá para conferir a entrega")
         return r
-    copia = Path(copia or cab.copia or raiz)
+    pasta = Path(copia or cab.copia or "")
     try:
-        if cab.ramo == VERSAO_DE_TESTE:
-            partida = git.commit_completo(copia, cab.partida)
-        else:
-            partida = git._rodar(copia, "merge-base", VERSAO_DE_TESTE, "HEAD").stdout.strip()
-        r.lido.append(f"partida da entrega: {partida}")
-        mudados = git.mudados_entre(copia, partida, "HEAD")
-        sem_commit = git.mudancas_sem_commit(copia)
+        mudados = arquivos_do_trabalho(raiz, cab)
+        r.lido.append(f"trabalho da ordem: {cab.ramo} depois de {cab.partida}, fora de {VERSAO_DE_TESTE}")
+        if not pasta.is_absolute() or not pasta.is_dir():
+            raise git.GitFalhou(f"a cópia de trabalho {pasta} não existe")
+        atual = git.ramo_atual(pasta)
+        if atual != cab.ramo:
+            r.recusas.append(f"a cópia {pasta} está no ramo {atual}, não no ramo da ordem {cab.ramo}")
+        sem_commit = git.mudancas_sem_commit(pasta)
     except git.GitFalhou as e:
         r.recusas.append(f"não deu para conferir a entrega: {e}")
         return r
@@ -1451,13 +1559,19 @@ def gancho(entrada_json: str, pasta_do_projeto: Path) -> tuple[int, str]:
 # A aba diz qual relatório resume no campo `arquivo_do_relatorio` (caminho do .md a partir da pasta do projeto), ou
 # "nenhum: <motivo>".
 #
-# Volta 4 (escolha 8 da gerente; M2 e P3 da volta 3): a gravação de um PEDAÇO da aba (`update`, `str_replace`) só passa
-# se mexe apenas nos campos da lista do que é permitido (`PERMITIDOS_NA_GRAVACAO_PARCIAL`: os que o Samuel não lê);
-# todo o resto exige gravar a aba inteira (`set`). Documento que a trava não lê é sempre recusado (uma regra só). Ação
-# que não está na lista das conhecidas é recusada na coleção das abas.
+# Volta 5 (M-v4-3, escolha da gerente): UMA lista, num lugar só, dos campos de uma aba que o Samuel NÃO lê
+# (`NAO_LIDOS_PELO_SAMUEL`); todo o resto conta como lido (o `nome` é o título da aba; as `ressalvas` aparecem para
+# ele). A gravação de um pedaço (`update`, `str_replace`) e a da aba inteira (`set`) decidem pela mesma lista: o pedaço
+# só passa se mexe apenas nos não lidos; a aba inteira que tem algum campo lido passa pela conferência inteira (o
+# relatório dito e o resumo que cita todas as seções, D-918). "nenhum: <motivo>" vale só se o motivo não é vazio pela
+# regra única (`formulario.vazio`; M-v4-4: saiu a conta de 10 letras). Documento que a trava não lê e ação desconhecida:
+# recusa (uma regra só para cada um).
+#
+# Onde o resumo CITA as seções (D-918) é outra pergunta, que não mudou: o `resumo` e as explicações
+# (`ONDE_O_RESUMO_CITA`, volta 2, P1).
 #
 # Seguro mexer: as frases. Arriscado: o que conta como seção (`secoes_do_relatorio`), como "citou" (`conferir_resumo`)
-# e a lista do que é permitido no pedaço.
+# e a lista dos não lidos.
 
 FERRAMENTA_DA_CENTRAL = "ArtifactData"
 CENTRAL = "XNFrsdVR7q4K8cBcxNftZy"               # a página "Central de decisões" (CLAUDE.md §10)
@@ -1467,12 +1581,12 @@ LEITURAS_DA_CENTRAL = ("get", "list", "query")
 GRAVACOES_PARCIAIS = ("update", "str_replace")
 GRAVACAO_INTEIRA = "set"
 APAGAR = "delete"
-# A lista do que é permitido gravar por pedaço numa aba (escolha 8): os campos que o Samuel não lê. O nome do campo tem
-# de ser exatamente um destes (nada de "ordem.x", "perguntas.0", "perguntas[0]").
-PERMITIDOS_NA_GRAVACAO_PARCIAL = ("ordem", "nome", "origem", "trabalho", CAMPO_DO_RELATORIO)
-# O que o Samuel lê como texto na aba (volta 2, P1; volta 3, N8): campo → "" (o campo inteiro) ou o nome do texto
-# dentro de cada parte dele. Usada pela conferência do resumo e pela aba gravada inteira.
-LIDO_PELO_SAMUEL = {"resumo": "", "perguntas": "explicacao", "quadros": "explicacao", "pergunta": "explicacao"}
+# Os campos de uma aba que o Samuel NÃO lê (M-v4-3; a lista única). O nome do campo tem de ser exatamente um destes
+# (nada de "ordem.x", "perguntas.0", "perguntas[0]"); o resto é lido.
+NAO_LIDOS_PELO_SAMUEL = ("ordem", "origem", "trabalho", CAMPO_DO_RELATORIO)
+# Onde o resumo cita as seções do relatório (D-918; volta 2, P1): campo → "" (o campo inteiro) ou o nome do texto dentro
+# de cada parte dele. Só a conferência do resumo usa.
+ONDE_O_RESUMO_CITA = {"resumo": "", "perguntas": "explicacao", "quadros": "explicacao", "pergunta": "explicacao"}
 
 
 @dataclass(frozen=True)
@@ -1510,10 +1624,11 @@ def _textos(valor) -> list[str]:
     return []
 
 
-def textos_que_o_samuel_le(aba: dict) -> list[str]:
-    """O lugar único de "o que conta como citado": o `resumo` e as `explicacao` de perguntas, quadros e pergunta (P1)."""
+def textos_do_resumo(aba: dict) -> list[str]:
+    """O lugar único de "o que conta como citado" (D-918): o `resumo` e as `explicacao` de perguntas, quadros e pergunta
+    (volta 2, P1)."""
     saida: list[str] = []
-    for campo, dentro in LIDO_PELO_SAMUEL.items():
+    for campo, dentro in ONDE_O_RESUMO_CITA.items():
         valor = aba.get(campo)
         if not dentro:
             saida += _textos(valor)
@@ -1538,7 +1653,7 @@ def conferir_resumo(relatorio: Path | str, aba: dict) -> Resultado:
     except (OSError, UnicodeDecodeError) as e:
         r.recusas.append(f"não deu para ler o relatório {relatorio}: {e}")
         return r
-    lido = _normal(" ".join(textos_que_o_samuel_le(aba)))
+    lido = _normal(" ".join(textos_do_resumo(aba)))
     secoes = secoes_do_relatorio(texto)
     if not secoes:
         r.recusas.append(f"o relatório {relatorio.name} não tem seções \"##\": não dá para conferir o resumo")
@@ -1567,9 +1682,9 @@ def _documento(escrita: dict, pasta_do_projeto: Path) -> tuple[dict | None, str 
 def _conferir_uma_escrita(acao: str, escrita: dict, pasta_do_projeto: Path) -> list[str]:
     """As recusas de uma gravação da Central (vazia = passa). Só a coleção das abas de conferência é conferida.
 
-    Leitura e apagar passam. Pedaço (`update`, `str_replace`): só os campos de `PERMITIDOS_NA_GRAVACAO_PARCIAL`. Aba
-    inteira (`set`): se tem texto que o Samuel lê, diz o relatório e cita todas as seções (D-918). Documento ilegível e
-    ação desconhecida: recusa (uma regra só para cada um).
+    Leitura e apagar passam. Pedaço (`update`, `str_replace`): só os campos de `NAO_LIDOS_PELO_SAMUEL`. Aba inteira
+    (`set`): se tem algum campo fora dessa lista (lido), diz o relatório e cita todas as seções (D-918), ou diz
+    "nenhum: <motivo>" com motivo que não é vazio (`formulario.vazio`). Documento ilegível e ação desconhecida: recusa.
     """
     if acao in LEITURAS_DA_CENTRAL or acao == APAGAR or escrita.get("collection") != COLECAO_DAS_ABAS:
         return []
@@ -1585,19 +1700,22 @@ def _conferir_uma_escrita(acao: str, escrita: dict, pasta_do_projeto: Path) -> l
             return [f"{qual}: {problema}"]
         campos = list(doc)
     if acao in GRAVACOES_PARCIAIS:
-        fora = [c for c in campos if c not in PERMITIDOS_NA_GRAVACAO_PARCIAL]
+        fora = [c for c in campos if c not in NAO_LIDOS_PELO_SAMUEL]
         if fora:
-            return [f"{qual}: gravar um pedaço da aba só vale para {', '.join(PERMITIDOS_NA_GRAVACAO_PARCIAL)}; "
+            return [f"{qual}: gravar um pedaço da aba só vale para {', '.join(NAO_LIDOS_PELO_SAMUEL)}; "
                     f"{', '.join(repr(c) for c in fora)} não: grave a aba inteira ({GRAVACAO_INTEIRA}), com o campo "
                     f"{CAMPO_DO_RELATORIO}"]
         return []
-    if not any(c in doc for c in LIDO_PELO_SAMUEL):
+    if all(c in NAO_LIDOS_PELO_SAMUEL for c in campos):
         return []
     qual_relatorio = str(doc.get(CAMPO_DO_RELATORIO) or "").strip()
     if not qual_relatorio:
         return [f"{qual}: diga qual relatório este resumo resume (campo {CAMPO_DO_RELATORIO}: o caminho do .md, ou "
                 "\"nenhum: <motivo>\")"]
-    if re.match(r"^nenhum\s*:\s*(.{10,})", qual_relatorio, re.I):
+    nenhum = re.match(r"^nenhum\s*:(.*)$", qual_relatorio, re.I | re.S)
+    if nenhum:
+        if formulario.vazio(nenhum.group(1)):
+            return [f"{qual}: \"nenhum:\" sem um motivo de verdade ({CAMPO_DO_RELATORIO}: \"nenhum: <motivo>\")"]
         return []
     arquivo = Path(qual_relatorio) if Path(qual_relatorio).is_absolute() else Path(pasta_do_projeto) / qual_relatorio
     return [f"{qual}: {x}" for x in conferir_resumo(arquivo, doc).recusas]

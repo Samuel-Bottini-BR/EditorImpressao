@@ -171,9 +171,9 @@ class Prova:
         não podem fazer a prova criar o ramo que a ordem diz e que não devia existir).
         `anotar`: a gerente anotou o "pode" no Livro citando o caminho desta ordem (volta 2, M3). Ordem de um ramo já
         juntado sai fechada (volta 2, G1).
-        Volta 3 (N6): como a gerente, a ordem é guardada no ramo único ANTES de a cópia do ramo ser criada (a partida de
-        uma ordem "a ponta do ramo único" é o commit em que ela entrou nele); a ordem de um ramo já juntado é fechada
-        com um commit da gerente feito depois dela.
+        Volta 3 (N6): a ordem de um ramo já juntado é fechada com um commit da gerente feito depois dela. Volta 5
+        (P-v4-6): a cópia do ramo é criada ANTES do `montar`, porque a lista dos erros lê os arquivos nela (a partida
+        continua sendo a ponta do ramo único de antes da ordem, que é de onde a cópia sai).
         """
         ramo = re.search(r"\*\*Ramo:\*\*\s*`([^`]+)`", texto)
         criar = None
@@ -184,14 +184,14 @@ class Prova:
             texto = texto.replace("{COPIA}", str(pasta_da_copia))
         texto = texto.replace("{RAIZ}", str(self.r.raiz))
         texto = texto.replace("{PARTIDA}", self.partida(ramo.group(1) if ramo else None))
+        if criar:
+            self.copia(criar)       # volta 5 (P-v4-6): o montar lê os arquivos na cópia, que já existe antes dele
         caminho = self.r.escrever(f"{pasta}/{nome}", texto)
         if anotar:
             self.anotar_no_livro(f"{pasta}/{nome}")
         if montar:
             ordem.montar(caminho)
         self.guardar(f"a gerente guarda a ordem {nome}")
-        if criar:
-            self.copia(criar)
         if ramo:
             self.gravadas[caminho] = ramo.group(1)
             if ramo.group(1) in self.juntados:
@@ -373,9 +373,12 @@ def test_agente_certo_abre(prova):
     codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
                                         description="x", model="opus", effort="medium"), RAIZ)
     assert codigo == 0, msg
+    # MUDOU NA VOLTA 5 (M-v4-2, escolha da gerente): o pedido sem modelo e sem esforço é RECUSADO. A volta 4 tinha posto
+    # aqui que ele passava ("o Claude Code usa o do papel"), mas nenhum papel de .claude/agents/ diz modelo nem esforço,
+    # e então o agente abria com os da conversa da gerente, não com os da ordem (documentação dos subagentes).
     codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
                                         description="x"), RAIZ)
-    assert codigo == 0, msg          # sem modelo e sem esforço no pedido: o Claude Code usa o do papel
+    assert codigo == 2 and "não diz o modelo" in msg and "não diz o esforço" in msg, msg
     # Volta 4 (escolha 1): o esforço é uma escolha só da lista; "médio; sobe para alto" deixou de existir, e o pedido com
     # outro esforço é recusado (antes, "high" passava numa ordem "médio; sobe para alto").
     codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
@@ -476,8 +479,9 @@ def test_o_gancho_de_verdade_barra_a_errada_e_deixa_a_certa(prova):
     certa = prova.gravar("ORDEM-prova.md", BASES[CERTA])
     errada = prova.gravar("ORDEM-errada.md", BASES[CERTA].replace("**Papel do agente:** implementador",
                                                                   "**Papel do agente:** pintor"))
-    r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(certa), description="x"),
-                      RAIZ)
+    # Volta 5 (M-v4-2): o pedido diz o modelo e o esforço da ordem (sem eles, é recusado).
+    r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(certa), description="x",
+                               model="opus", effort="medium"), RAIZ)
     assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
     r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(errada), description="x"),
                       RAIZ)

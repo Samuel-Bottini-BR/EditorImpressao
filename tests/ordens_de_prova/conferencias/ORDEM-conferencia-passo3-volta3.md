@@ -1,5 +1,6 @@
-<!-- Copia AJUSTADA (testes da trava, passo 2 da construcao) de relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3-volta3.md (pasta principal). A original nao muda. Volta 4 (D-923, 01/12/2026): passada ao formato de campos fixos a partir da copia da volta 3; o texto livre perdeu as aspas, as listas ficaram um caminho por linha (so os que existem no projeto, ou novo:), as Decisoes so os numeros (o montar escreve as palavras), o Sim cita a D-917. -->
 # ORDEM DE SERVIÇO — Conferência do passo 3, volta 3
+
+Copia AJUSTADA (testes da trava, passo 2 da construcao) de relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3-volta3.md (pasta principal). A original nao muda. Volta 4 (D-923, 01/12/2026): passada ao formato de campos fixos a partir da copia da volta 3; o texto livre perdeu as aspas, as listas ficaram um caminho por linha (so os que existem no projeto, ou novo:), as Decisoes so os numeros (o montar escreve as palavras), o Sim cita a D-917. Volta 5 (P-v4-2): esta nota deixou de ser comentário HTML, que a trava recusa.
 
 Montada pela gerente em 01/12/2026. Confere a volta 3 (`ORDEM-passo3-volta3.md`: os 4 achados pequenos da segunda
 conferência, por um escritor novo). Verificador **novo** (D-815). Vale tudo o que a `ORDEM-conferencia-passo3.md` diz,

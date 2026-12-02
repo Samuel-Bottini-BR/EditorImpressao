@@ -132,11 +132,13 @@ def test_batch_com_resposta_e_aba():
     {"action": "set", "url": URL, "collection": "conferencias", "doc_id": "c", "data": {"ordem": 3}},
     {"action": "get", "url": URL, "collection": "conferencias", "doc_id": "c"},
     {"action": "delete", "url": URL, "collection": "conferencias", "doc_id": "c"},
-    {"action": "str_replace", "url": URL, "collection": "conferencias", "doc_id": "c", "field": "nome",
+    # MUDOU NA VOLTA 5 (M-v4-3, escolha da gerente): o `nome` é o título da aba, que o Samuel lê; trocar só ele passou a
+    # pedir a aba inteira. O pedaço que passa é o de um campo que ele não lê (a `origem`).
+    {"action": "str_replace", "url": URL, "collection": "conferencias", "doc_id": "c", "field": "origem",
      "old_str": "a", "new_str": "b"},
     {"action": "set", "url": "https://claude.ai/artifact/outra", "collection": "conferencias", "doc_id": "c",
      "data": {"resumo": {"titulo": "x"}}},
-], ids=["resposta", "ordem", "aba-sem-resumo", "leitura", "apagar", "trocar-o-nome", "outra-pagina"])
+], ids=["resposta", "ordem", "aba-sem-resumo", "leitura", "apagar", "trocar-a-origem", "outra-pagina"])
 def test_o_que_nao_e_resumo_passa(dados):
     codigo, msg = ordem.gancho(json.dumps({"tool_name": "ArtifactData", "tool_input": dados}), RAIZ)
     assert codigo == 0, msg
