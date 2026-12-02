@@ -435,7 +435,18 @@ def test_m4_vazio_com_palavra_de_ligacao(disfarce):
     assert formulario.vazio(disfarce), disfarce
 
 
+@pytest.mark.parametrize("disfarce", ["A ser preenchido.", "Mesma coisa.", "Mesmas coisas."])
+def test_m4_ser_e_coisa_sao_palavras_de_ligacao(disfarce, prova):
+    """M4 (resposta 4 da gerente à volta 4): "ser", "coisa" e "coisas" entram na lista de ligação; "A ser preenchido." e
+    "Mesma coisa." são vazios, também num campo de texto livre da ordem. Falhava antes (sobrava "ser" ou "coisa")."""
+    assert formulario.vazio(disfarce), disfarce
+    texto = BASES[CERTA].replace("Nada muda no programa do Kaique.", disfarce)
+    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto))
+    assert "o campo \"O que o Samuel vê\" está vazio" in _recusas(r), _recusas(r)
+
+
 @pytest.mark.parametrize("resposta", ["Nenhum.", "Nenhuma.", "0.", "Ver acima a lista do passo 1.",
+                                      "Ser preenchido pela gerente no fim do passo 4.", "A coisa mais lenta é o git.",
                                       "Igual ao passo 1, com o arquivo novo `x.py`."])
 def test_m4_o_que_tem_resposta_continua_preenchido(resposta):
     """M4, o outro lado (E16): "Nenhum." e "Nenhuma." são respostas; o número continua contando (teste antigo do

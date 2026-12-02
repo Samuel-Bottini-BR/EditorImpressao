@@ -149,8 +149,11 @@ _REMISSAO = re.compile(
     r"|<[^>]*>|\.{2,}|…|—+|–+|(?<!\w)x{2,}(?!\w)"            # marcas: <preencher>, "...", travessões, xxx
     r"|(?<!\w)(?:" + "|".join(_REMETE + _ENCHE) + r")(?!\w)", re.I)
 # As palavras de ligação (volta 4, escolha 9 da gerente): artigos, preposições e as contrações delas, "e", "ou", "nem",
-# e as que só apontam para outro lugar: "mesmo", "igual", "anterior", "cima", "depois", "todo". Comparadas sem
-# maiúscula. Uma palavra só aqui não faz o campo preenchido ("O mesmo de cima.", "Idem ao anterior." são vazios).
+# e as que só apontam para outro lugar: "mesmo", "igual", "anterior", "cima", "depois", "todo"; e (resposta 4 da
+# gerente à volta 4) "ser", "coisa", "coisas" ("A ser preenchido.", "Mesma coisa." são vazios; medido: nenhuma das
+# 2.601 seções guardadas muda). Comparadas sem maiúscula. Uma palavra só aqui não faz o campo preenchido ("O mesmo de
+# cima.", "Idem ao anterior." são vazios). "Igual à ordem anterior." e "Ver ONDE-PAREI." continuam preenchidos (sobra
+# palavra de verdade): o conferente julga o texto livre (D-923).
 LIGACAO = frozenset("""
     o a os as um uma uns umas
     de do da dos das em no na nos nas num numa nuns numas dum duma duns dumas ao aos à às
@@ -160,6 +163,7 @@ LIGACAO = frozenset("""
     àqueles àquelas
     e ou nem
     mesmo mesma mesmos mesmas igual iguais anterior anteriores cima depois todo
+    ser coisa coisas
 """.split())
 NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*[:,-]\s*(.{10,})", re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),

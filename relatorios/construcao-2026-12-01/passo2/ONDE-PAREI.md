@@ -269,6 +269,24 @@ Nenhuma delas muda o programa do Kaique nem o PDF. Em cada uma, o que eu fiz at�
    tiraria erros da lista calado. **Sugestão:** confirmar.
 8. **Esforço "xhigh" saiu** da lista (a escolha 1 dá baixo, médio, alto, máximo). Nada a escolher; só aviso.
 
+## Respostas da gerente (01/12, às 7 perguntas; escolhas de detalhe técnico, D-014) e como ficaram
+
+1. **Número sozinho no vazio: continua contando, uma regra só** (escolha da gerente). Ficou como estava: o "0." das
+   perguntas do Windows e um "1" sozinho contam como palavra própria; o teste antigo não mudou.
+2. **"O que já está escolhido e testado" como o Fora:** confirmado (caminho que existe ou número do Livro).
+3. **Fable fora da lista dos modelos:** confirmado (plano 2.9: só com autorização do Samuel; se ele autorizar, a lista
+   muda).
+4. **"ser", "coisa" e "coisas" na lista de ligação: FEITO.** `formulario.LIGACAO` ganhou as três. Medido de novo (a
+   função de verdade de `7a6d5149` contra a nova, todos os 162 ramos locais): **238 arquivos, 2.601 seções, nenhuma
+   muda**. "A ser preenchido." e "Mesma coisa." viraram vazios (eram preenchidos no código de antes desta resposta:
+   conferido). "Igual à ordem anterior." e "Ver ONDE-PAREI." ficam para o conferente julgar (D-923). Prova:
+   `tests/test_ordem_volta4.py::test_m4_ser_e_coisa_sao_palavras_de_ligacao` (3 casos; vazios na regra e num campo de
+   texto livre da ordem) e dois casos novos em `test_m4_o_que_tem_resposta_continua_preenchido` ("Ser preenchido pela
+   gerente no fim do passo 4.", "A coisa mais lenta é o git.": continuam preenchidos).
+5. **A passagem das 23 ordens é trabalho da gerente**, antes de ligar a trava. Não mexi nelas.
+6. **A entrega desde o `merge-base` com o ramo único:** confirmado.
+7. **"novo:" em arquivo que já existe recusado:** confirmado.
+
 ## Ideias para a Lista de espera
 
 - Um comando que reescreve só o Cabeçalho de uma ordem antiga nas sete linhas (lendo o ramo e a partida do texto
