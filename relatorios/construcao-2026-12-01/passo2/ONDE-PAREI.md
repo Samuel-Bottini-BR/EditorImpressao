@@ -10,7 +10,7 @@ A resposta 6 da volta 4 (a entrega desde o `merge-base`) fica desfeita (o grave 
 
 ## Situação agora
 
-Entregue à gerente (01/12): testes no PC passando (530); GitHub na Entrega desta seção.
+Entregue à gerente (01/12): testes no PC passando (530); GitHub 46797394709 verde.
 
 ## Prova de leitura (volta 5)
 
@@ -122,7 +122,7 @@ função de `2c13d396` contra a de agora, nos 162 ramos locais: **240 arquivos, 
 | `tests/test_erros.py` | 78 |
 
    Nenhuma falha (530).
-5. **GitHub:** 46797394709 disparada para `cde449ff`; na hora da entrega estava "in_progress " (o resultado vai na resposta à gerente).
+5. **GitHub:** **46797394709: verde** (testou o código de `cde449ff`; depois dele só mudou este ONDE-PAREI).
 6. **O que não deu para conferir:** o Claude Code de verdade barrando um agente sem modelo ou sem esforço (o gancho pelo
    Git Bash está nos testes); se a Central aceita outra ação além das cinco conhecidas (ação desconhecida é recusada).
    A rodada 46794714226 foi disparada antes de dois consertos de teste e eu a cancelei; a que vale é a do item 5.
