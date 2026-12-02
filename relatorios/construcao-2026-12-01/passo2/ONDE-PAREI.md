@@ -68,13 +68,17 @@ nada (já recusado), o "nenhum" com motivo (passa), a regra de vazio do formulá
   desfeito: agora é recusado (M-v4-2).
 - `tests/test_ordem.py::test_o_gancho_de_verdade_barra_a_errada_e_deixa_a_certa`: o pedido certo leva o modelo e o
   esforço da ordem (M-v4-2).
-- `tests/test_ordem.py`, o ajudante `Prova`: a cópia do ramo é criada antes do `montar` (P-v4-6: os erros leem a cópia).
+- `tests/test_ordem.py`, o ajudante `Prova`: a cópia do ramo é criada antes do `montar` (P-v4-6: os erros leem a cópia)
+  e, se acabou de ser criada, avança até a ordem guardada (`merge --ff-only`), o mesmo desenho das voltas 1 a 4 (o teste
+  antigo `test_g1_juncao_sem_commit_de_juncao` depende dele e passa sem mudar).
 - `tests/test_ordem_resumo.py::test_o_que_nao_e_resumo_passa`: o caso "trocar o nome" virou "trocar a origem" (o nome é
   lido, M-v4-3).
 - `tests/test_ordem_volta2.py::test_m6_*`: o `str_replace` do nome passou a ser recusado; o da origem passa (M-v4-3).
 - `tests/test_ordem_volta4.py::test_m2_o_que_e_permitido_passa`: a lista é `NAO_LIDOS_PELO_SAMUEL` (M-v4-3);
   `test_p2_fechada_que_nao_e_linha_de_verdade`, o caso do comentário HTML: a ordem com comentário não é lida e barra
-  (P-v4-2).
+  (P-v4-2); `test_as_aspas_sao_uma_lista_fechada_num_lugar_so`: as aspas não são mais `frozenset("...")` escrito à mão,
+  e sim `ASPAS = _todas_as_aspas()` (P-v4-1); `test_n5_so_a_ultima_linha_fecha`: o `fechar` recusa a ordem que já tem
+  uma linha "Fechada" de exemplo no meio, e ela fica aberta (a observação 2).
 - `tests/ordens_de_prova/` (as 12 cópias ajustadas): a nota do topo deixou de ser comentário HTML (P-v4-2).
 - Não mudaram: `tests/test_conferencias_formulario.py` (D-605), `tests/test_conferencias_pacote.py`, `tests/test_erros.py`.
 
