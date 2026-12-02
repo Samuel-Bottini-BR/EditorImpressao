@@ -38,6 +38,62 @@ Kaique e PDF: nada muda. Gerente: o pedido de abrir agente tem de levar o modelo
 uma aba da Central só se troca gravando a aba inteira (M-v4-3); a entrega conta o que o ramo da ordem mudou depois da
 partida e que não veio do ramo único (G-v4-1).
 
+## Achado por achado: a causa, a escolha da gerente e o conserto (num lugar só)
+
+| achado | causa | conserto | prova (`tests/test_ordem_volta5.py`) |
+|---|---|---|---|
+| **G-v4-1** (grave) | a resposta 6 da volta 4: a entrega contava desde o `merge-base` com o ramo único, e o trabalho de outra ordem no mesmo ramo, ainda não juntado, entrava como do agente | **resposta 6 desfeita.** `arquivos_do_trabalho` (a regra única da entrega): os commits do ramo da ordem depois do commit de partida do Cabeçalho e que não estão no ramo único (`git log <ramo> ^<partida> ^obra-2026-10-26`); junção conta só o que muda além dos dois lados (`--diff-merges=dense-combined`); ordem do próprio ramo único: só depois da partida | `test_g_v4_1_a_conferencia_num_ramo_ainda_nao_juntado` (o caso A10), `..._commit_fora_do_dentro_depois_da_partida_continua_recusado`, `..._o_ramo_unico_juntado_no_ramo_nao_conta`, `..._a_regra_e_uma_so` |
+| **M-v4-1** | a entrega comparava o `HEAD` da pasta da cópia | a entrega lê o ramo escrito na ordem, no git da pasta principal; a cópia só serve para o que não foi guardado, e tem de estar no ramo da ordem | `test_m_v4_1_a_copia_trocada_para_um_ramo_limpo` (o caso A16) |
+| **M-v4-2** | o pedido sem `model`/`effort` passava; o agente abria com os da conversa da gerente | `_conferir_pedido` exige os dois no pedido de `Agent`/`Task`, iguais aos do Cabeçalho | `test_m_v4_2_*` (5) |
+| **M-v4-3** | duas listas: o permitido por pedaço (com o `nome`) e o que dispara a conferência da aba inteira (sem as `ressalvas`) | uma lista só, `NAO_LIDOS_PELO_SAMUEL` (`ordem`, `origem`, `trabalho`, `arquivo_do_relatorio`); o pedaço só passa se mexe só nela; a aba inteira com algum campo fora dela passa pela conferência inteira (relatório dito e D-918). Onde o resumo cita as seções (D-918) continua `ONDE_O_RESUMO_CITA` (resumo e explicações), outra pergunta, que não mudou | `test_m_v4_3_*` (3) |
+| **M-v4-4** | "nenhum: <motivo>" valia com 10 caracteres quaisquer (segunda regra de vazio) | o motivo passa por `formulario.vazio` | `test_m_v4_4_*` (5) |
+| **P-v4-1** | lista de aspas escrita à mão | `ASPAS` montada do Unicode: Pi e Pf, todo nome com "QUOTATION", e a lista a mais (a reta simples e as nove da conferência que não entram: ´ ˮ ʺ ‴ 〃 ״ 《 》, mais ′ ″ ‵ ‶); a crase fica de fora | `test_p_v4_1_*` (10: os nove casos e a regra do Unicode) |
+| **P-v4-2** | o `<!--` sem par escondia a última linha, e o `fechar` recusava | comentário HTML em qualquer parte é problema da ordem (`ler_ordem`): a trava recusa e a busca das ordens abertas não a lê (barra as outras, lado seguro); a última linha deixa de olhar comentário (o `fechar` não tem regra própria) | `test_p_v4_2_comentario_html_e_recusado_e_a_ordem_fecha` |
+| **P-v4-3** | texto livre só com número passava (resposta 1) | `_texto_livre` exige uma palavra com letras: é a forma do campo da ordem (D-923), não uma segunda regra de vazio; `formulario.vazio` não mudou | `test_p_v4_3_*` (5) |
+| **P-v4-4** | um " \| " dentro das palavras cortava a coluna, e os dois leem igual | `problema_da_decisao`: a linha tem de ter as 9 colunas (`COLUNAS_DO_LIVRO`); o `montar` recusa e não grava, a trava recusa | `test_p_v4_4_linha_do_livro_sem_as_nove_colunas` |
+| **P-v4-5** | número repetido passava | `ler_decisoes`, a leitura única das Decisões (montar e trava), recusa repetido | `test_p_v4_5_numero_repetido_nas_decisoes` |
+| **P-v4-6** | o conteúdo dos arquivos para a lista dos erros era lido na pasta principal | `pasta_dos_erros`: a cópia de trabalho do Cabeçalho, a mesma no `montar` e na trava | `test_p_v4_6_os_erros_leem_a_copia_de_trabalho` (o E02 de `tests/test_ordem.py`) |
+| **P-v4-7** | a Entrega da volta 4 não foi corrigida depois da resposta 4 | os itens 6 e 7 e a "Situação agora" da volta 4 corrigidos (marcados "corrigido na volta 5") | (texto) |
+| observação 1 | texto depois da "Fechada" | a trava recusa (a "Fechada" fora do fim) | `test_observacao_texto_depois_da_fechada` |
+| observação 2 | o `fechar` escrevia uma segunda "Fechada" | o `fechar` recusa ordem que já tem linha "Fechada" | o mesmo teste |
+
+**Falham em `2c13d396`:** numa cópia fora do repositório (a pasta `antigo` do rascunho), com o `ordem.py` e o
+`formulario.py` de `2c13d396` e os testes de agora: **31 falham, 8 passam** (`passo2/volta5-provas-no-codigo-de-2c13d396.txt`).
+Os 8 são os do outro lado, que têm de passar nos dois: o commit fora do Dentro depois da partida (recusado), o ramo único
+juntado no ramo (a resposta 6 já não o contava), o esforço diferente (já recusado), o pedido certo (abre), "nenhum:" sem
+nada (já recusado), o "nenhum" com motivo (passa), a regra de vazio do formulário (não mudou) e a entrega certa.
+
+**Os testes antigos que mudaram nesta volta (escolhas da gerente; cada um diz "MUDOU NA VOLTA 5"):**
+- `tests/test_ordem.py::test_agente_certo_abre`: o `assert` da volta 4 que fixava "sem modelo e sem esforço passa" foi
+  desfeito: agora é recusado (M-v4-2).
+- `tests/test_ordem.py::test_o_gancho_de_verdade_barra_a_errada_e_deixa_a_certa`: o pedido certo leva o modelo e o
+  esforço da ordem (M-v4-2).
+- `tests/test_ordem.py`, o ajudante `Prova`: a cópia do ramo é criada antes do `montar` (P-v4-6: os erros leem a cópia).
+- `tests/test_ordem_resumo.py::test_o_que_nao_e_resumo_passa`: o caso "trocar o nome" virou "trocar a origem" (o nome é
+  lido, M-v4-3).
+- `tests/test_ordem_volta2.py::test_m6_*`: o `str_replace` do nome passou a ser recusado; o da origem passa (M-v4-3).
+- `tests/test_ordem_volta4.py::test_m2_o_que_e_permitido_passa`: a lista é `NAO_LIDOS_PELO_SAMUEL` (M-v4-3);
+  `test_p2_fechada_que_nao_e_linha_de_verdade`, o caso do comentário HTML: a ordem com comentário não é lida e barra
+  (P-v4-2).
+- `tests/ordens_de_prova/` (as 12 cópias ajustadas): a nota do topo deixou de ser comentário HTML (P-v4-2).
+- Não mudaram: `tests/test_conferencias_formulario.py` (D-605), `tests/test_conferencias_pacote.py`, `tests/test_erros.py`.
+
+**A medida do vazio:** `formulario.py` não mudou nesta volta (`git diff 2c13d396` vazio); medi de novo assim mesmo, a
+função de `2c13d396` contra a de agora, nos 162 ramos locais: **240 arquivos, 2.635 seções, nenhuma muda**.
+
+## Caminhos que chegam nas regras novas (§11.12)
+
+| regra | função | quem chama |
+|---|---|---|
+| o que o trabalho mudou | `arquivos_do_trabalho` | `conferir_entrega` (a única entrega) |
+| a Central: o que o Samuel não lê | `NAO_LIDOS_PELO_SAMUEL` | `_conferir_uma_escrita` (pedaço e aba inteira, `batch` incluído) |
+| as aspas | `ASPAS` (do Unicode) / `tem_aspas` | `_texto_livre` e `ler_ordem` |
+| a linha do Livro serve? | `problema_da_decisao` | `palavras_do_livro` (logo o `montar` e a trava), as mensagens das Decisões e do "sim" |
+| as Decisões lidas | `ler_decisoes` | `montar` e `_conferir_decisoes` |
+| onde ler os arquivos dos erros | `pasta_dos_erros` | `montar` e `_conferir_erros` |
+| texto livre: palavra com letras | `_texto_livre` | todos os campos de texto livre, as partes do Plano e o motivo do "Não se aplica" |
+| comentário HTML | `ler_ordem` (problema) | `conferir` (recusa) e `ordens_abertas` (não lê) |
+
 # Volta 4 (implementador NOVO, D-815; Opus 5.5, esforço alto, D-917; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta4.md` (commit `503a767a` do ramo único). Partida `7a6d5149`.
@@ -46,7 +102,7 @@ Antes de começar juntei o ramo único neste ramo (`git merge obra-2026-10-26`, 
 
 ## Situação agora
 
-Entregue à gerente (01/12): testes no PC passando (487) e GitHub 46785823762 verde. Uma parte PARADA (o número sozinho no vazio, pergunta 1). Ver a Entrega no fim desta seção.
+Entregue à gerente (01/12) e conferida (`passo2/conferencia-volta4.md`: NÃO ESTÁ PRONTO; segue na "# Volta 5"). Testes no PC passando (487 em `eca79261`; depois da resposta 4, em `6111aebb`, os seis arquivos da ordem e do formulário de novo: 388) e GitHub verde nas duas pontas com código: 46785823762 (`eca79261`) e 46789422466 (`6111aebb`). A parte do número sozinho ficou como a gerente escolheu (resposta 1). [Corrigido na volta 5, P-v4-7.]
 
 ## Prova de leitura (volta 4)
 
@@ -396,7 +452,7 @@ verdade, `formulario.vazio` de `7a6d5149` contra a nova, nos mesmos 162 ramos): 
 muda** (as seções a mais são deste ONDE-PAREI, guardado nesse meio tempo). `tests/test_conferencias_formulario.py` não
 mudou e passa (42).
 
-### 6. Testes no PC (um arquivo por vez, no código de `eca79261`; depois dele só mudou este ONDE-PAREI)
+### 6. Testes no PC (um arquivo por vez, no código de `eca79261`; depois dele a resposta 4, `6111aebb`, mudou `formulario.py` e `test_ordem_volta4.py`: os testes no PC de lá estão em "Respostas da gerente", item 4) [corrigido na volta 5, P-v4-7]
 
 | arquivo | passaram |
 |---|---|
@@ -413,7 +469,7 @@ Nenhuma falha (487 casos).
 
 ### 7. GitHub
 
-**46785823762: verde.** Testou o código deste ramo em `eca79261` (o registro diz "codigo trocado pelo de passo2-trava-2026-12-01 (eca79261...)"): as 5 partes da suíte, os botões e prints da janela real, o juiz do porteiro e o resumo. A velocidade não rodou (nada em `core/` mudou). Depois de `eca79261` só mudou este ONDE-PAREI (commits `[skip ci]`).
+**46785823762: verde.** Testou o código deste ramo em `eca79261` (o registro diz "codigo trocado pelo de passo2-trava-2026-12-01 (eca79261...)"): as 5 partes da suíte, os botões e prints da janela real, o juiz do porteiro e o resumo. A velocidade não rodou (nada em `core/` mudou). Depois de `eca79261` mudou código: a resposta 4 (`6111aebb`: `formulario.py` e `test_ordem_volta4.py`); a rodada **46789422466 testou `6111aebb`: verde**. Depois de `6111aebb` só mudou este ONDE-PAREI. [Corrigido na volta 5, P-v4-7.]
 
 ### 8. Decisões → como cumpri cada uma
 
