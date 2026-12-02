@@ -1,7 +1,7 @@
 {
  "nome": "Trava dos agentes: a lista enxuta (02/12)",
  "ordem": -13,
- "origem": "Passo 2 do plano da construção (arrumar a casa), a investigação que você mandou fazer em 02/12. Feita por um agente novo, só de leitura. Um conferente novo está conferindo (seu pode de 02/12). Nada do programa do Kaique muda.",
+ "origem": "Passo 2 do plano da construção (arrumar a casa), a investigação que você mandou fazer em 02/12. Feita por um agente só de leitura e conferida por outro, novo, que disse: não está pronto. Nada do programa do Kaique muda.",
  "trabalho": "construcao-passo2",
  "arquivo_do_relatorio": "relatorios/construcao-2026-12-01/passo2-enxuto/lista-enxuta.md",
  "quadros": [],
@@ -9,7 +9,12 @@
   "titulo": "A trava pode cair de 1.869 para perto de 1.140 linhas, com 20 conferências",
   "paragrafos": [
    "Do que se trata: a trava é o programa que confere a ordem de serviço antes de um agente abrir. Você mandou parar os consertos e perguntou: qual é o menor conjunto de conferências que pega os erros da tabela de erros? Esta aba traz a resposta. É só texto: não há tela do programa envolvida, por isso não há imagem.",
-   "Situação de agora: relatório pronto, com um conferente novo trabalhando desde 02/12 (você mandou acrescentar a prova 10: aplicar as 20 conferências a três ordens reais). A trava está parada, desligada, e nada foi mudado nela. A pergunta do seu \"sim\" à lista entra aqui depois da conferência.",
+   "Situação de agora: o conferente disse que NÃO ESTÁ PRONTO (1 achado grave, 11 médios e 12 pequenos). O relatório precisa de uma volta, que só abre com o seu pode. A trava está parada e desligada; nada foi mudado nela. A pergunta do seu \"sim\" à lista só entra depois.",
+   "RESULTADO DA CONFERÊNCIA. O que bate: as contas, as linhas do código, os testes citados, os comandos do git, a contagem dos 60 achados e dos 34 erros, e quase todas as citações dos três projetos.",
+   "O grave: a conferência 14 (nenhum arquivo em comum com outra ordem aberta) recusaria toda conferência e toda volta de conserto, porque elas mexem nos mesmos arquivos da ordem que conferem ou consertam. É defeito da lista. A pergunta 1, abaixo, foi refeita por causa dele: a sugestão de antes se contradizia.",
+   "A sua prova 10: as três ordens reais seriam recusadas. Boa parte é justa: são do formato antigo. Mas três recusas são de coisa certa e continuariam no formato novo: a conferência 14 (o grave); a 7 (a ordem manda ler um arquivo que só existe em outro ramo); e a 11 (não existe tipo de serviço para conferência). No formato antigo, a 1 e a 5 também recusaram coisa certa na ordem do inventário.",
+   "Os médios, em resumo: a seção 2 manda tirar pedaços de que a seção 1 precisa, e chama de \"só truque\" quatro blocos que a seção 3 chama de erro; três exemplos não são pegos pela conferência deles; o furo da junção ganhou uma exceção que você não disse; seis das 15 trapaças podem ser descuido; faltam quatro definições na lista; a conta da parte da Central dá perto de 130 linhas, e não 90 (o total iria para perto de 1.180); o pedido de vários agentes de uma vez passa a não abrir sem isso ter virado pergunta; três leituras dos projetos públicos estão erradas; e a lista não diz o que fazer quando se grava só um pedaço do resumo. O texto abaixo é o do relatório: onde ele disser diferente, vale isto.",
+   "Duas dessas coisas você já decidiu, e vão assim para a volta: o furo da junção fica sem exceção (\"qualquer commit de junção no ramo do agente depois da partida\", 02/12), salvo o que você responder na pergunta 2; e o pedido de vários agentes de uma vez não abre (\"Todo agente é aberto pelo nome do papel [...] Agente sem papel não é aberto.\", 30/11).",
    "A resposta: 20 conferências. Elas pegam, no todo ou em parte, 10 dos 34 erros. Os outros 24 não são da trava: quem pega é o conferente, um teste, o porteiro, o formulário da entrega ou ninguém. O tamanho é estimativa do agente e pode errar uns 15%.",
    "SEÇÃO 1, a lista campo a campo, enxuta. Tabela 1, ao abrir o agente (4 conferências): 1. o pedido cita uma ordem, e só uma, guardada na pasta principal; 2. o papel do agente existe e é o da ordem; 3. o modelo e o esforço são os da ordem; 4. o que a trava não consegue ler não passa.",
    "Tabela 2, na ordem (9): 5. os 16 campos existem e nenhum está vazio; 6. conserto tem a regra do programa, a lista das cópias e a crítica do plano; 7. todo arquivo citado existe; 8. o Dentro tem um caminho por linha; 9. o Cabeçalho tem as sete linhas, a cópia está no ramo certo e a partida está na história do ramo; 10. as suas palavras são as do Livro; 11. os erros possíveis são os que a tabela dá para aquele serviço; 12. o seu \"sim\" é o desta ordem, e não de outra; 13. conserto de imagem cita uma página do gabarito.",
@@ -30,24 +35,42 @@
  "perguntas": [
   {
    "id": "enxuta-ordem-aberta",
-   "titulo": "Quando uma ordem deixa de estar aberta?",
+   "titulo": "Como a conferência e a volta abrem, se a ordem que elas conferem ainda está aberta?",
    "explicacao": [
-    "Do que se trata: você pediu que a trava recuse uma segunda ordem aberta na mesma cópia de trabalho (a pasta onde o agente trabalha).",
-    "O que acontece hoje: a ordem só fecha depois que o trabalho é juntado na versão única. No passo 2 houve dez ordens na mesma pasta: uma de construir, quatro voltas e cinco conferências. Com o seu pedido, já a primeira conferência seria recusada, porque a ordem de construir ainda estaria aberta. É uma escolha, não um defeito.",
-    "O que você escolhe: quando a pasta fica livre para a próxima ordem.",
-    "Nos dois primeiros casos, os arquivos da ordem continuam reservados até juntar, para nenhum outro trabalho mexer neles.",
-    "Um cuidado com a opção 2, conferido no código: a volta de conserto mexe nos mesmos arquivos da ordem anterior. Hoje a trava deixa passar porque as duas estão no mesmo ramo. Em ramos separados, ela recusaria a volta. A opção 2 serve para conferência, mas para a volta precisaria de mais uma regra.",
-    "Você continua no controle: quem abre e fecha ordem é a gerente, com o seu pode. De onde veio: o seu pedido de 02/12. Situação: só ideia; a trava está desligada."
+    "Do que se trata: a trava vai recusar uma ordem que divida a pasta de trabalho ou algum arquivo com outra ordem aberta. Uma ordem fica aberta até o trabalho ser juntado na versão única.",
+    "O que acontece na lista como está: a conferência grava dentro da pasta do trabalho que ela confere, e a volta de conserto mexe nos mesmos arquivos. As duas seriam recusadas sempre. Caso real: no passo 2 houve dez ordens seguidas (uma de construir, quatro voltas e cinco conferências), e já a segunda seria recusada. É defeito da lista, achado pelo conferente.",
+    "O que você já disse (30/11): \"Agentes em paralelo: sem número fixo. Só se as listas 'Dentro' não tiverem arquivo em comum; a trava recusa o segundo.\" A regra é para agentes em paralelo. A conferência e a volta vêm depois, uma por vez.",
+    "O que você escolhe: como a trava sabe que uma ordem é continuação da outra, e não um trabalho paralelo.",
+    "Opção 1: a ordem de conferência ou de volta diz qual ordem ela continua. Ela pode dividir arquivos e pasta só com as ordens desse mesmo trabalho, e só depois que a entrega da anterior passou. Para qualquer outro trabalho, os arquivos continuam reservados até juntar. Exemplo: a volta 2 da trava abre; um agente de outro trabalho que mexa na trava, não.",
+    "Opção 2: a ordem fecha quando a entrega passa, e os arquivos ficam livres para todos. É mais simples, mas outro trabalho pode mudar os mesmos arquivos antes da junção, e os dois se atrapalham na hora de juntar.",
+    "Opção 3: só depois de juntar. Aí nada é conferido antes de entrar na versão única.",
+    "Você continua no controle: cada conferência e cada volta continua precisando do seu pode. De onde veio: o seu pedido de 02/12 e o achado do conferente; a opção 1 é sugestão minha. Situação: só ideia; a trava está desligada."
    ],
    "exemplos": [],
    "historico": [],
    "opcoes": [
-    {"id": "entrega", "nome": "Quando a entrega passa na conferência da entrega (sugestão)", "texto": "A conferência e a volta abrem na mesma pasta, uma por vez."},
-    {"id": "pasta-propria", "nome": "Cada conferência e cada volta na própria pasta e no próprio ramo", "texto": "Ninguém divide pasta; a gerente junta os ramos antes de cada uma. Para as voltas, precisa de mais uma regra."},
-    {"id": "juntar", "nome": "Só depois de juntar, como hoje", "texto": "Nenhuma conferência abre antes de o trabalho entrar na versão única."},
-    {"id": "comentario", "nome": "Só comentário", "texto": "Tenho uma dúvida antes de decidir."}
+    {
+     "id": "continua",
+     "nome": "A ordem diz qual ela continua (sugestão)",
+     "texto": "Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma por vez. O resto continua barrado até juntar."
+    },
+    {
+     "id": "entrega",
+     "nome": "Fecha quando a entrega passa",
+     "texto": "Os arquivos ficam livres para todos, mesmo antes de juntar."
+    },
+    {
+     "id": "juntar",
+     "nome": "Só depois de juntar",
+     "texto": "Nenhuma conferência abre antes de o trabalho entrar na versão única."
+    },
+    {
+     "id": "comentario",
+     "nome": "Só comentário",
+     "texto": "Tenho uma dúvida antes de decidir."
+    }
    ],
-   "sugestao": "Quando a entrega passa. Cada pasta tem uma ordem por vez, e a conferência e a volta continuam possíveis."
+   "sugestao": "A ordem diz qual ela continua. Cumpre a sua frase de 30/11 (a recusa é para trabalhos em paralelo) e não deixa outro trabalho mexer nos arquivos antes de juntar."
   },
   {
    "id": "enxuta-juntar-ramos",
@@ -55,15 +78,28 @@
    "explicacao": [
     "Do que se trata: juntar ramos é trazer o trabalho de uma versão do projeto para dentro de outra. Você pediu que a entrega recuse qualquer junção feita no ramo do agente depois da partida.",
     "O que acontece hoje: a tabela de erros que você confirmou tem um tipo de serviço chamado \"juntar ramos\". Um agente juntou por ordem em 30/11, e outro atualizou o ramo dele por ordem em 01/12. Com o seu pedido, as duas entregas seriam recusadas.",
+    "O que o conferente achou: a lista do agente abria uma exceção que você não disse (junção vinda da versão única). Com ela, numa ordem que trabalha direto na versão única, a conferência não acharia nada. Ela sai, seja qual for a sua escolha aqui.",
     "O que você escolhe: se o seu pedido vale sem exceção, ou se o serviço de juntar ramos fica de fora dele. É uma escolha, não um defeito.",
     "De onde veio: o seu pedido de 02/12 e o tipo de serviço da tabela de erros. Situação: só ideia; a trava está desligada."
    ],
    "exemplos": [],
    "historico": [],
    "opcoes": [
-    {"id": "nunca", "nome": "Agente nunca junta; quem junta é a gerente (sugestão)", "texto": "É o seu pedido ao pé da letra. A gerente junta antes de abrir o agente."},
-    {"id": "so-juntar", "nome": "Só o serviço \"juntar ramos\" pode", "texto": "Uma exceção só, e a junção é conferida pelo conferente."},
-    {"id": "comentario", "nome": "Só comentário", "texto": "Tenho uma dúvida antes de decidir."}
+    {
+     "id": "nunca",
+     "nome": "Agente nunca junta; quem junta é a gerente (sugestão)",
+     "texto": "É o seu pedido ao pé da letra. A gerente junta antes de abrir o agente."
+    },
+    {
+     "id": "so-juntar",
+     "nome": "Só o serviço \"juntar ramos\" pode",
+     "texto": "Uma exceção só, e a junção é conferida pelo conferente."
+    },
+    {
+     "id": "comentario",
+     "nome": "Só comentário",
+     "texto": "Tenho uma dúvida antes de decidir."
+    }
    ],
    "sugestao": "Agente nunca junta. É o que você pediu, e a trava fica sem exceção."
   },
@@ -80,9 +116,21 @@
    "exemplos": [],
    "historico": [],
    "opcoes": [
-    {"id": "saem", "nome": "Saem como forma; os campos continuam obrigatórios (sugestão)", "texto": "A trava só confere que não estão vazios."},
-    {"id": "ficam", "nome": "Ficam as três", "texto": "A trava cresce umas 60 linhas (estimativa do agente)."},
-    {"id": "comentario", "nome": "Só comentário", "texto": "Tenho uma dúvida antes de decidir."}
+    {
+     "id": "saem",
+     "nome": "Saem como forma; os campos continuam obrigatórios (sugestão)",
+     "texto": "A trava só confere que não estão vazios."
+    },
+    {
+     "id": "ficam",
+     "nome": "Ficam as três",
+     "texto": "A trava cresce umas 60 linhas (estimativa do agente)."
+    },
+    {
+     "id": "comentario",
+     "nome": "Só comentário",
+     "texto": "Tenho uma dúvida antes de decidir."
+    }
    ],
    "sugestao": "Saem. É a sua regra de 02/12: a trava confere os erros da tabela."
   }
