@@ -1,4 +1,4 @@
-<!-- Copia AJUSTADA (testes da trava, passo 2 da construcao) de `relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3-volta3.md` (pasta principal). A original nao muda. Volta 4 (D-923, 01/12/2026): passada ao formato de campos fixos a partir da copia da volta 3; o texto livre perdeu as aspas, as listas ficaram um caminho por linha (so os que existem no projeto, ou novo:), as Decisoes so os numeros (o montar escreve as palavras), o Sim cita a D-917. -->
+<!-- Copia AJUSTADA (testes da trava, passo 2 da construcao) de relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3-volta3.md (pasta principal). A original nao muda. Volta 4 (D-923, 01/12/2026): passada ao formato de campos fixos a partir da copia da volta 3; o texto livre perdeu as aspas, as listas ficaram um caminho por linha (so os que existem no projeto, ou novo:), as Decisoes so os numeros (o montar escreve as palavras), o Sim cita a D-917. -->
 # ORDEM DE SERVIÇO — Conferência do passo 3, volta 3
 
 Montada pela gerente em 01/12/2026. Confere a volta 3 (`ORDEM-passo3-volta3.md`: os 4 achados pequenos da segunda
@@ -23,7 +23,7 @@ Não se aplica: A leitura do prefixo novo:: agora `tabela_arquivos.separar_novo`
 - `relatorios/construcao-2026-12-01/passo3/conferencia-volta3.md`
 
 ## Fora
-- `relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3.md`
+- `core/`
 
 ## Prova que falha antes e passa depois
 1. A frase da proposta diz a regra inteira e bate com o que a conta faz (refazer com um erro de tela num serviço de
@@ -60,8 +60,6 @@ Nada no programa do Kaique.
 ## Erros possíveis deste serviço
 
 ## Guia de leitura
-- `relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3.md`
-- `relatorios/construcao-2026-12-01/ORDEM-passo3-volta3.md`
 - `.claude/agents/verificador.md`
 - `CLAUDE.md`
 - `memoria/INDICE.md`

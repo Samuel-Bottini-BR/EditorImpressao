@@ -1640,7 +1640,7 @@ def texto_do_modelo() -> str:
               "agente; o pedido de abrir o agente leva a linha `Ordem de serviço: <caminho>` e o nome do papel.",
               "4. Terminado o serviço (o ramo juntado no ramo único): `python -m regras_dos_agentes.ordem fechar <ordem> "
               "<commit>`. O programa confere no git (o commit está no ramo único, contém a ponta do ramo da ordem e vem "
-              "depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número inteiro>`. "
+              "depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número>` (o número inteiro do commit). "
               "Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.",
               "",
               "As listas fechadas (passos do plano, papéis, tipos de serviço, modelos, esforços, tamanhos): "

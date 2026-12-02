@@ -1,4 +1,4 @@
-<!-- Copia AJUSTADA (testes da trava, passo 2 da construcao) de `relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3-volta2.md` (pasta principal). A original nao muda. Volta 4 (D-923, 01/12/2026): passada ao formato de campos fixos a partir da copia da volta 3; o texto livre perdeu as aspas, as listas ficaram um caminho por linha (so os que existem no projeto, ou novo:), as Decisoes so os numeros (o montar escreve as palavras), o Sim cita a D-917. -->
+<!-- Copia AJUSTADA (testes da trava, passo 2 da construcao) de relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3-volta2.md (pasta principal). A original nao muda. Volta 4 (D-923, 01/12/2026): passada ao formato de campos fixos a partir da copia da volta 3; o texto livre perdeu as aspas, as listas ficaram um caminho por linha (so os que existem no projeto, ou novo:), as Decisoes so os numeros (o montar escreve as palavras), o Sim cita a D-917. -->
 # ORDEM DE SERVIÇO — Conferência do passo 3, volta 2 (os achados da primeira conferência)
 
 Montada pela gerente em 01/12/2026. A primeira conferência (`passo3/conferencia.md`, `f3b6a97a`) deu NÃO ESTÁ PRONTO
@@ -25,7 +25,7 @@ Não se aplica: é conferência, não conserto de raiz.
 - `relatorios/construcao-2026-12-01/passo3/conferencia-volta2.md`
 
 ## Fora
-- `relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3.md`
+- `core/`
 
 ## Prova que falha antes e passa depois
 1. **Achado 1 (pasta do relatório):** pergunta ao samuel e investigacao só com uma pasta `relatorios/<x>/` recebem
@@ -65,7 +65,6 @@ Nada no programa do Kaique. Depois, a proposta das etiquetas na Central.
 ## Erros possíveis deste serviço
 
 ## Guia de leitura
-- `relatorios/construcao-2026-12-01/ORDEM-conferencia-passo3.md`
 - `.claude/agents/verificador.md`
 - `CLAUDE.md`
 - `memoria/INDICE.md`
