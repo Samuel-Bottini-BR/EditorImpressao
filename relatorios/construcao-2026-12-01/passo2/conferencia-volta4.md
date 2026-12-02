@@ -169,7 +169,9 @@ ONDE-PAREI; a Entrega do ONDE-PAREI ainda diz "depois de `eca79261` só mudou es
 (6111aebb...)"; `TESTADO_SHA` `6111aebb`): as 5 partes da suíte, os botões e prints da janela real e o juiz do porteiro;
 nenhuma linha "failed" no registro; `test_ordem.py` 144, `test_ordem_volta2.py` 37, `test_ordem_volta3.py` 45,
 `test_ordem_volta4.py` 102, `test_ordem_resumo.py` 18. A velocidade não rodou (nada em `core/` mudou). Depois de
-`6111aebb` só entrou este relatório.
+`6111aebb` (aviso da gerente: o escritor gravou `93d48d0b` na mesma cópia): entre `6111aebb` e `93d48d0b` mudaram só o
+meu relatório (`6e399187`) e uma linha do `passo2/ONDE-PAREI.md` (resposta 4: os testes no PC depois dela e a rodada
+46789422466 verde); nenhum código. A ponta deste relatório vem depois de `93d48d0b`.
 
 **9. O modelo (máquina).** O exemplo de `docs/plano/modelo-da-ordem.md`, só com a cópia, o ramo e a partida trocados
 pelos do repositório de prova, montado pelo `montar`: **passa**, e o gancho deixa abrir o implementador (opus, high).
@@ -238,8 +240,10 @@ apagar fora do projeto; não apaguei mais nada.
   existe no ramo, dá a lista sem o E02 pela pasta principal e com o E02 pelo ramo. Na prática a pasta nova do relatório
   no Dentro costuma trazer todas as etiquetas e cobrir (A11), mas a regra "o que fala com o Windows ganha o erro do
   Windows" (resposta 7) não vale para arquivo que só existe no ramo.
-- **P-v4-7 — a Entrega do ONDE-PAREI está desatualizada:** diz que depois de `eca79261` só mudou o ONDE-PAREI, mas
-  `6111aebb` mudou `formulario.py` e `test_ordem_volta4.py`; os testes do PC da Entrega são de `eca79261`.
+- **P-v4-7 — a Entrega do ONDE-PAREI se contradiz:** os itens 6 e 7 dela (linhas 364 e 381) ainda dizem que depois de
+  `eca79261` só mudou o ONDE-PAREI, mas `6111aebb` mudou `formulario.py` e `test_ordem_volta4.py`. O `93d48d0b`
+  acrescentou, na resposta 4 (linha 286), os testes no PC e a rodada verde de `6111aebb`, mas não corrigiu os itens 6 e 7
+  nem a "Situação agora".
 
 **Observações (não são achados):** duas ordens abertas no mesmo ramo, com o mesmo arquivo, passam (por desenho: "quem
 fez e quem confere"); uma linha escrita depois da "Fechada" reabre a ordem (lado seguro), e fechar de novo deixa duas
