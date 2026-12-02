@@ -89,7 +89,7 @@ Nada muda no programa do Kaique nem no PDF.
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto` (criada pela gerente em
   02/12/2026).
 - **Ramo:** `passo2-enxuto-2026-12-02`, saindo da ponta do `obra-2026-10-26`.
-- **Commit de partida:** `@@PARTIDA@@`. (Esta ordem, com o número, está no commit seguinte do ramo único; o agente a lê na
+- **Commit de partida:** `50751184`. (Esta ordem, com o número, está no commit seguinte do ramo único; o agente a lê na
   pasta principal, `D:\programas\EditorImpressao`, só leitura.)
 - **Modelo e esforço:** Opus 5.5, esforço alto (pedido do Samuel, D-924).
 
