@@ -165,7 +165,11 @@ Nenhuma falha (492). Os ataques só rodaram depois, sozinhos.
 trocado pelo de passo2-trava-2026-12-01 (eca79261...)"). **Depois de `eca79261` mudou código:** `6111aebb` trocou
 `regras_dos_agentes/formulario.py` (8 linhas: "ser", "coisa", "coisas") e `tests/test_ordem_volta4.py` (+11), além do
 ONDE-PAREI; a Entrega do ONDE-PAREI ainda diz "depois de `eca79261` só mudou este ONDE-PAREI" (P-v4-7).
-**46789422466** testa `6111aebb`: RESULTADO_DA_RODADA.
+**46789422466: verde**, deste ramo, testou `6111aebb` (o registro diz "codigo trocado pelo de passo2-trava-2026-12-01
+(6111aebb...)"; `TESTADO_SHA` `6111aebb`): as 5 partes da suíte, os botões e prints da janela real e o juiz do porteiro;
+nenhuma linha "failed" no registro; `test_ordem.py` 144, `test_ordem_volta2.py` 37, `test_ordem_volta3.py` 45,
+`test_ordem_volta4.py` 102, `test_ordem_resumo.py` 18. A velocidade não rodou (nada em `core/` mudou). Depois de
+`6111aebb` só entrou este relatório.
 
 **9. O modelo (máquina).** O exemplo de `docs/plano/modelo-da-ordem.md`, só com a cópia, o ramo e a partida trocados
 pelos do repositório de prova, montado pelo `montar`: **passa**, e o gancho deixa abrir o implementador (opus, high).
@@ -178,7 +182,6 @@ O modelo é o gerado da lista única (teste `test_o_modelo_em_arquivo_e_o_gerado
 - O formato de verdade das gravações da Central (`action`, `op`, `collection`, `url`): não tenho a documentação da
   ferramenta; a página no ar não li (só a cópia do git).
 - A medida do vazio nas cópias de trabalho sem commit (só nos ramos guardados).
-- O resultado final da rodada 46789422466, se ainda não estiver acima.
 
 **Do meu procedimento, dito para a gerente:** (1) para saber como o git desta máquina trata o fim de linha, rodei uma
 leitura `git config --global --get core.autocrlf` e `--system --get` (só leitura, nada gravado); (2) os testes do
