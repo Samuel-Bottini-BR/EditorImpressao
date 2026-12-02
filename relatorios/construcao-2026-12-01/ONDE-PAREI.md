@@ -94,7 +94,8 @@ conferidos pelo porteiro no meio do trabalho.
 As voltas 4 e 5 (D-923) foram conferidas "NÃO ESTÁ PRONTO" (`passo2/conferencia-volta4.md`, `-volta5.md`). O grave da volta 4
 veio de uma resposta da gerente (a entrega contada desde o `merge-base`) e o da volta 5, do conserto dela. Nenhuma volta 6.
 O ramo `passo2-trava-2026-12-01` fica em `18e37637`.
-- **Falta o "pode"** à `ORDEM-passo2-investigacao.md` (a gerente manda o resumo no chat e só abre depois).
+- **"Pode" dado em 02/12 (D-927)**, com a ordem ajustada (cinco seções, testes em cópia descartável, partida escrita). Agente
+  `pesquisador` aberto depois de mandar a ordem a ele. O conferente do relatório e a tabela de erros têm ordem e "pode" à parte.
 - **Depois da lista enxuta:** o "sim" dele, um escritor novo, um conferente novo que confere só contra a lista. Cada volta com "pode"
   próprio (D-926). As ordens das voltas 2 a 5 e das conferências usaram o "ok" à ordem-mãe ou a D-923: é o erro da D-926.
 - **Serviço da tabela de erros (D-925, D-926), com ordem e "pode" próprios, depois da investigação:** os truques com a etiqueta
