@@ -1,7 +1,7 @@
 # ORDEM DE SERVIÇO — Conferência do relatório da lista enxuta (passo 2)
 
 Montada pela gerente em 02/12/2026 (D-927: "o conferente do relatório" vai em ordem separada, com "pode" do Samuel).
-**Ainda não aberta: espera o "pode" dele a esta ordem.** Só conferência: nada se conserta.
+"Pode" dado em 02/12/2026, 18:15 (D-928), com a prova 10 a mais. Só conferência: nada se conserta.
 
 ## Passo do plano
 Passo 2 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`) — conferência da investigação, antes do "sim" à lista.
@@ -41,6 +41,9 @@ Não se aplica: nenhum código muda. O conferente refaz, por conta dele:
 7. **A falta no resumo da Central** (`secoes_do_relatorio`): provar com a leitura do código se é como o relatório diz.
 8. **Contas que não batem:** a gerente contou 27 ordens no git na pasta principal, todas com aspas; o relatório diz 28. Conferir.
 9. **O escrito:** o que for dedução está dito como dedução; alguma frase afirma o que não foi conferido?
+10. **Recusa de coisa certa (pedida pelo Samuel, D-928):** aplicar, por leitura, as 20 conferências da lista a três ordens reais
+   (a da investigação, esta de conferência e a do inventário de 30/11) e dizer qual seria recusada e por qual conferência. As
+   três: `ORDEM-passo2-investigacao.md`, esta, e `relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md`, todas na pasta principal.
 
 ## O que o Samuel vê
 Nada no programa. Na Central, a gerente atualiza a aba "Trava dos agentes: a lista enxuta" com o resultado, e põe a pergunta
@@ -49,8 +52,8 @@ do "sim" à lista.
 ## Cabeçalho
 - **Papel do agente:** `verificador` (novo; não fez nem conferiu nada do passo 2).
 - **Tipo de serviço:** conferencia.
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-conferencia` (a gerente cria depois do
-  "pode"; pasta própria, para não haver duas ordens na mesma cópia).
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-conferencia` (criada em 02/12
+  depois do "pode"; pasta própria, para não haver duas ordens na mesma cópia).
 - **Ramo:** `passo2-enxuto-conferencia-2026-12-02`.
 - **Commit de partida:** `25edeca4`.
 - **Modelo e esforço:** Opus 5.5, esforço médio.
@@ -60,6 +63,9 @@ do "sim" à lista.
 - **D-924** (Samuel, 02/12): "qual é o menor conjunto de conferências que pega os erros da tabela de erros?" · "Com os três furos
   reais já no desenho, não como remendo: a entrega recusa qualquer commit de junção no ramo do agente depois da partida;
   confere que a partida continua na história do ramo; e recusa segunda ordem aberta na mesma cópia."
+- **D-928** (Samuel, 02/12, 18:15): "Pode abrir a conferência da lista enxuta, com uma prova a mais na ordem (prova 10): aplicar,
+  por leitura, as 20 conferências da lista a três ordens reais (a da investigação, esta de conferência e a do inventário de
+  30/11) e dizer qual seria recusada e por qual conferência."
 - **D-925** (Samuel, 02/12): "A trava confere os erros da tabela de erros. Trapaça de propósito é trabalho do conferente, que lê
   a entrega."
 - **D-815**, **D-842**: quem confere é um agente novo; nenhum achado fica aberto.
@@ -80,9 +86,9 @@ E10, E20, E21, E22, E23, E24, E25, E27, E29, E30, C0-ag-1, C0-ger-1.
 Curta.
 
 ## Plano
-**Completo:** ler → provas 1 a 9 → `conferencia.md` → commit e push no ramo próprio → entrega.
+**Completo:** ler → provas 1 a 10 → `conferencia.md` → commit e push no ramo próprio → entrega.
 **Resumo (para o Samuel):** um conferente novo refaz as contas e as classificações do relatório antes do seu "sim" à lista.
-**Crítica do plano:** não se aplica: é conferência. **"Sim" do Samuel:** **falta o "pode" dele a esta ordem** (D-926).
+**Crítica do plano:** não se aplica: é conferência. **"Sim" do Samuel:** D-928.
 
 ## Entrega
 `conferencia.md` e a resposta à gerente: o veredito em uma frase; prova por prova; os achados (grave, médio ou pequeno), sem

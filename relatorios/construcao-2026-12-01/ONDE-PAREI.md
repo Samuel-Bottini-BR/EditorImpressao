@@ -96,7 +96,7 @@ veio de uma resposta da gerente (a entrega contada desde o `merge-base`) e o da 
 O ramo `passo2-trava-2026-12-01` fica em `18e37637`.
 - **Investigação entregue em 02/12** (ramo `passo2-enxuto-2026-12-02`, ponta `25edeca4`): 20 conferências, 10 dos 34 erros, de 1.869 para
   perto de 1.140 linhas; 60 achados, 15 trapaças. Aba `lista-enxuta-02-12` na Central, com 3 perguntas. A 4ª pergunta do agente (citar
-  tabelas) não foi: a D-918 já responde. **Falta o "pode"** à `ORDEM-conferencia-passo2-investigacao.md`; o "sim" à lista só depois dela.
+  tabelas) não foi: a D-918 já responde. "Pode" à `ORDEM-conferencia-passo2-investigacao.md` em 02/12 (D-928, prova 10); o "sim" à lista só depois dela.
 - **Bug para a lista (do `relatorio.py`):** em tabela de mais de duas páginas do PDF, a faixa cinza do cabeçalho atravessa o texto.
 - **Pastas para perguntar antes de apagar:** `scratchpad\leitura` e `scratchpad\investigacao-prints` desta sessão.
 - **"Pode" dado em 02/12 (D-927)**, com a ordem ajustada (cinco seções, testes em cópia descartável, partida escrita). Agente
