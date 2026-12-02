@@ -342,9 +342,20 @@ verdade, `formulario.vazio` de `7a6d5149` contra a nova, nos mesmos 162 ramos): 
 muda** (as seções a mais são deste ONDE-PAREI, guardado nesse meio tempo). `tests/test_conferencias_formulario.py` não
 mudou e passa (42).
 
-### 6. Testes no PC (um arquivo por vez, na ponta `PONTA_PC`)
+### 6. Testes no PC (um arquivo por vez, no código de `eca79261`; depois dele só mudou este ONDE-PAREI)
 
-RESULTADOS_PC
+| arquivo | passaram |
+|---|---|
+| `tests/test_ordem.py` | 144 |
+| `tests/test_ordem_volta2.py` | 37 |
+| `tests/test_ordem_volta3.py` | 45 |
+| `tests/test_ordem_volta4.py` | 97 (novo) |
+| `tests/test_ordem_resumo.py` | 18 (não mudou) |
+| `tests/test_conferencias_formulario.py` | 42 (não mudou; o teste antigo do Windows passa) |
+| `tests/test_conferencias_pacote.py` | 26 (não mudou) |
+| `tests/test_erros.py` | 78 (não mudou) |
+
+Nenhuma falha (487 casos).
 
 ### 7. GitHub
 
