@@ -52,7 +52,7 @@ from pathlib import Path
 
 from . import conversa_com_o_git as git
 from . import erros, formulario, pedido, tabela_arquivos
-from .livro import NUMERO, VERSAO_DE_TESTE, Livro
+from .livro import VERSAO_DE_TESTE, Livro
 
 
 # ----------------------------------------------------------------------------------------------------------------------
