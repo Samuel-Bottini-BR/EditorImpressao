@@ -1,0 +1,40 @@
+PASSED tests/test_ordem_volta5.py::test_g_v4_1_commit_fora_do_dentro_depois_da_partida_continua_recusado
+PASSED tests/test_ordem_volta5.py::test_g_v4_1_o_ramo_unico_juntado_no_ramo_nao_conta
+PASSED tests/test_ordem_volta5.py::test_m_v4_2_sem_modelo_ou_esforco_e_recusado[esforco-diferente]
+PASSED tests/test_ordem_volta5.py::test_m_v4_2_com_os_dois_iguais_abre
+PASSED tests/test_ordem_volta5.py::test_m_v4_4_nenhum_sem_motivo_de_verdade[nenhum:]
+PASSED tests/test_ordem_volta5.py::test_m_v4_4_nenhum_com_motivo_passa
+PASSED tests/test_ordem_volta5.py::test_p_v4_3_a_regra_de_vazio_do_formulario_nao_muda
+PASSED tests/test_ordem_volta5.py::test_a_entrega_do_modelo_ainda_passa
+FAILED tests/test_ordem_volta5.py::test_g_v4_1_a_conferencia_num_ramo_ainda_nao_juntado
+FAILED tests/test_ordem_volta5.py::test_g_v4_1_a_regra_e_uma_so - assert ('ar...
+FAILED tests/test_ordem_volta5.py::test_m_v4_1_a_copia_trocada_para_um_ramo_limpo
+FAILED tests/test_ordem_volta5.py::test_m_v4_2_sem_modelo_ou_esforco_e_recusado[sem-os-dois]
+FAILED tests/test_ordem_volta5.py::test_m_v4_2_sem_modelo_ou_esforco_e_recusado[sem-esforco]
+FAILED tests/test_ordem_volta5.py::test_m_v4_2_sem_modelo_ou_esforco_e_recusado[sem-modelo]
+FAILED tests/test_ordem_volta5.py::test_m_v4_3_aba_inteira_so_com_ressalvas_pede_o_relatorio
+FAILED tests/test_ordem_volta5.py::test_m_v4_3_o_nome_e_lido - AttributeError...
+FAILED tests/test_ordem_volta5.py::test_m_v4_3_uma_lista_so_para_pedaco_e_aba_inteira
+FAILED tests/test_ordem_volta5.py::test_m_v4_4_nenhum_sem_motivo_de_verdade[nenhum: ..........]
+FAILED tests/test_ordem_volta5.py::test_m_v4_4_nenhum_sem_motivo_de_verdade[nenhum: ver acima.]
+FAILED tests/test_ordem_volta5.py::test_m_v4_4_nenhum_sem_motivo_de_verdade[nenhum: a preencher depois]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\xb4]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u02ee]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u02ba]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u275d\u275e]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u275b\u275c]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u2034]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u300a\u300b]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u3003]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_nove_aspas_da_conferencia[\u05f4]
+FAILED tests/test_ordem_volta5.py::test_p_v4_1_as_aspas_saem_do_unicode - Ass...
+FAILED tests/test_ordem_volta5.py::test_p_v4_2_comentario_html_e_recusado_e_a_ordem_fecha
+FAILED tests/test_ordem_volta5.py::test_p_v4_3_texto_livre_so_com_numero[objetivo]
+FAILED tests/test_ordem_volta5.py::test_p_v4_3_texto_livre_so_com_numero[samuel-ve]
+FAILED tests/test_ordem_volta5.py::test_p_v4_3_texto_livre_so_com_numero[plano]
+FAILED tests/test_ordem_volta5.py::test_p_v4_3_texto_livre_so_com_numero[nao-se-aplica]
+FAILED tests/test_ordem_volta5.py::test_p_v4_4_linha_do_livro_sem_as_nove_colunas
+FAILED tests/test_ordem_volta5.py::test_p_v4_5_numero_repetido_nas_decisoes
+FAILED tests/test_ordem_volta5.py::test_p_v4_6_os_erros_leem_a_copia_de_trabalho
+FAILED tests/test_ordem_volta5.py::test_observacao_texto_depois_da_fechada - ...
+31 failed, 8 passed in 31.52s
