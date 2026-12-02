@@ -2,82 +2,153 @@
 
 Gerado por `python -m regras_dos_agentes.ordem modelo` a partir da lista única dos campos (`regras_dos_agentes/ordem.py`, `CAMPOS`). **Não edite à mão**: um teste compara este arquivo com a lista.
 
-Plano da construção, seção 3: "Ordem sem qualquer um desses campos não abre agente." A trava confere cada ordem quando a gerente abre o agente; o pedido de abrir o agente leva uma linha "Ordem de serviço: <caminho do arquivo>" e o nome do papel.
+Plano da construção, seção 3: Ordem sem qualquer um desses campos não abre agente. Desde a volta 4 do passo 2 (D-923), **cada campo tem uma forma fixa**, e a trava confere a forma.
 
-A ordem mora em `relatorios/` da pasta principal (a trava recusa ordem em outro lugar, inclusive dentro de uma cópia de trabalho).
+## Como se usa
 
-Campo vazio: sem nenhuma palavra própria depois de tirar a remissão e o enchimento ("ver acima", "vide", "conforme", "idem", "pendente", "a fazer", "em aberto", "N.A.", marcas como "xxx" e "<...>"), ou "Não se aplica" sem um motivo próprio depois de ":" ("Não se aplica: <motivo>").
+1. A gerente copia o exemplo abaixo para `relatorios/<pasta>/ORDEM-<nome>.md` da pasta principal (a trava recusa ordem em outro lugar e arquivo com outro nome) e preenche cada campo na forma dele. Nas Decisões e no Sim do Samuel, só os números; os Erros possíveis ficam vazios.
+2. `python -m regras_dos_agentes.ordem montar <ordem>`: o programa escreve ao lado de cada número as palavras do Samuel, copiadas da linha do Livro, e a lista dos erros possíveis. Ninguém escreve isso à mão (a trava refaz a cópia e recusa o que não for igual).
+3. `python -m regras_dos_agentes.ordem conferir <ordem>`: a mesma conferência que o gancho faz ao abrir o agente; o pedido de abrir o agente leva a linha `Ordem de serviço: <caminho>` e o nome do papel.
+4. Terminado o serviço (o ramo juntado no ramo único): `python -m regras_dos_agentes.ordem fechar <ordem> <commit>`. O programa confere no git (o commit está no ramo único, contém a ponta do ramo da ordem e vem depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número inteiro>`. Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.
 
-As palavras do Samuel nas Decisões: copiadas da própria linha do Livro (nenhum outro arquivo vale como fonte). O "sim" do Samuel: o número da decisão do Livro cuja linha cita **o caminho inteiro desta ordem** (`relatorios/<pasta>/ORDEM-<nome>.md`).
+As listas fechadas (passos do plano, papéis, tipos de serviço, modelos, esforços, tamanhos): `python -m regras_dos_agentes.ordem listas`.
 
-Depois de terminada, quem fecha escreve na ordem, numa linha própria (uma só, fora de bloco de código), `**Fechada:** <data> — commit <número>`: o commit tem de estar no ramo único, conter a ponta do ramo da ordem e vir depois da partida dela (a trava confere no git). Sem essa linha, a ordem continua aberta para a conferência do arquivo em comum.
+## As regras de cada forma
+
+- **Texto livre:** tem de ter palavra própria (não vale só remissão, enchimento ou ligação: "ver acima", "o mesmo de cima", "a preencher") e **não leva aspa de nenhum tipo**: palavra do Samuel só entra pelas Decisões.
+- **Caminho:** entre crases, a partir da pasta do projeto, com "/"; arquivo ou pasta que ainda não existe começa por `novo:`; pasta termina em "/"; pode ter "*" (padrão), mas não no começo. Recusado: caminho absoluto, com letra de disco, que sai da pasta do projeto, que é a pasta inteira (`./`), com nome terminado em ponto ou espaço, com ":", "~", "?" ou aspas, e (no Dentro) que passa por um atalho.
+- **Escolha:** uma linha só, igual a uma das opções (sem diferença de acento e maiúscula).
 
 ## Passo do plano
 
-número e nome do passo do plano (ou "fora dos passos" e o porquê)
+**Forma:** escolha de uma lista fechada. Uma linha: um dos passos do plano da construção ou uma das fases do PLANO-DEFINITIVO, como está no título dele (sem o que está entre parênteses no fim); a lista: `python -m regras_dos_agentes.ordem listas`.
 
 ## A regra do programa / ## O objetivo
 
-conserto: "A regra do programa", uma frase; construção: "O objetivo", uma frase
+**Forma:** texto livre. Conserto: "## A regra do programa"; construção: "## O objetivo" (um dos dois); uma frase, sem aspas.
 
 ## Onde mora
 
-arquivo e função (no conserto, um arquivo que existe), ou "a decidir no plano" com o porquê
+**Forma:** texto livre. Arquivo e função; no conserto, o primeiro caminho entre crases tem de existir (ou "a decidir no plano" e o porquê); sem aspas.
 
 ## Todas as cópias conhecidas
 
-conserto: os achados da vistoria (código, arquivo, função); fora do conserto: "Não se aplica: <motivo>"
+**Forma:** lista, um item por linha. Conserto: uma linha por cópia achada na vistoria, "- `arquivo`: função" (o arquivo existe); fora do conserto: a linha única "Não se aplica: <motivo>".
 
 ## Dentro
 
-os arquivos e pastas que podem mudar: **um caminho por item, entre crases, no começo do item**; arquivo que ainda não existe leva "(novo)" ou "(nova)"
+**Forma:** lista, um item por linha. Um caminho por linha, "- `caminho`", a partir da pasta do projeto; arquivo ou pasta que ainda não existe: "- `novo:caminho`"; pasta termina em "/".
 
 ## Fora
 
-o que não pode mudar: pastas, telas, decisões, testes antigos
+**Forma:** lista, um item por linha. Um item por linha: "- `caminho`" (que existe, ou "novo:") ou "- D-nnn" (uma decisão do Livro).
 
 ## Prova que falha antes e passa depois
 
-o nome do teste ou do programa entre crases, e o commit de partida
+**Forma:** texto livre. O nome do teste ou do programa entre crases; sem aspas.
 
 ## O que o Samuel vê
 
-antes e depois, passo a passo; o que muda (ou não) no PDF
+**Forma:** texto livre. Antes e depois, passo a passo; o que muda (ou não) no PDF; sem aspas.
 
 ## Cabeçalho
 
-as linhas "Papel do agente", "Cópia de trabalho", "Ramo", "Commit de partida" e "Modelo e esforço"
-
-- **Papel do agente:** ...
-- **Cópia de trabalho:** ...
-- **Ramo:** ...
-- **Commit de partida:** ...
-- **Modelo e esforço:** ...
+**Forma:** linhas fixas. As sete linhas abaixo, nesta ordem, uma por linha ("- **Rótulo:** valor"; o valor pode vir entre crases).
 
 ## Decisões
 
-os números do Livro e as palavras do Samuel, copiadas do Livro
+**Forma:** só os números do Livro (o montar escreve as palavras). Uma decisão por linha, "- D-nnn"; o `montar` escreve ao lado as palavras do Samuel copiadas da linha do Livro ("- D-nnn: <palavras>"), e a trava recusa se não estiverem iguais.
 
 ## O que já está escolhido e testado
 
-decisões e testes que já existem ali (D-605)
+**Forma:** lista, um item por linha. Um item por linha: "- `caminho`" de um teste ou arquivo que existe, ou "- D-nnn" (D-605).
 
 ## Erros possíveis deste serviço
 
-os erros da tabela (E01 a E31) que podem acontecer neste serviço, e como evitar cada um
+**Forma:** escrito pelo programa (montar). Deixe vazio: o `montar` escreve a lista da tabela de erros para este Dentro e este tipo de serviço (`erros.erros_possiveis`), e a trava refaz e recusa se estiver diferente.
 
 ## Guia de leitura
 
-o que ler antes (D-709), com os caminhos entre crases
+**Forma:** lista, um item por linha. O que ler antes (D-709), na ordem: um caminho por linha, "- `caminho`" (que existe, ou "novo:").
 
 ## Tamanho da conferência
 
-"curta" (do tamanho da mudança) ou "completa"
+**Forma:** escolha de uma lista fechada. Uma linha: "curta" (do tamanho da mudança) ou "completa".
 
 ## Plano
 
-completo (para o agente) e resumo (para o Samuel); "Crítica do plano" (quem, o que achou, o que mudou); "Sim do Samuel" com o número da decisão do Livro em que a gerente anotou o "pode"
+**Forma:** quatro partes fixas. As quatro partes, nesta ordem, cada uma começando numa linha "- **Parte:**": Completo, Resumo e Crítica do plano em texto livre (sem aspas); Sim do Samuel com o número da decisão do Livro em que a gerente anotou o "pode" (a linha dela cita o caminho inteiro desta ordem); o `montar` escreve ao lado as palavras dele.
 
 ## Entrega
 
-o formulário da entrega e onde gravar (o ONDE-PAREI em `relatorios/`)
+**Forma:** texto livre. O formulário da entrega e onde gravar (o ONDE-PAREI em `relatorios/`); sem aspas.
+
+## Exemplo preenchido (o que a gerente escreve, antes do montar)
+
+```markdown
+# ORDEM DE SERVIÇO — exemplo
+
+## Passo do plano
+Passo 2 — A ordem de serviço + a trava
+
+## O objetivo
+Uma ordem que passa na trava, para mostrar a forma de cada campo.
+
+## Onde mora
+Módulo novo `regras_dos_agentes/exemplo.py`.
+
+## Todas as cópias conhecidas
+Não se aplica: não é conserto de raiz.
+
+## Dentro
+- `novo:regras_dos_agentes/exemplo.py`
+- `novo:tests/test_exemplo.py`
+- `novo:relatorios/construcao-2026-12-01/exemplo/`
+
+## Fora
+- `core/`
+- `ui/`
+- D-605
+
+## Prova que falha antes e passa depois
+`tests/test_exemplo.py`: falha no commit de partida e passa no novo.
+
+## O que o Samuel vê
+Nada muda no programa do Kaique nem no PDF.
+
+## Cabeçalho
+- **Papel do agente:** implementador
+- **Tipo de serviço:** regras dos agentes
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\exemplo`
+- **Ramo:** `exemplo-2026-12-01`
+- **Commit de partida:** `503a767a`
+- **Modelo:** opus
+- **Esforço:** alto
+
+## Decisões
+- D-891
+- D-605
+
+## O que já está escolhido e testado
+- `tests/test_conferencias_pacote.py`
+- D-605
+
+## Erros possíveis deste serviço
+
+## Guia de leitura
+- `.claude/agents/implementador.md`
+- `docs/plano/CONSTRUCAO-2026-11-30.md`
+
+## Tamanho da conferência
+completa
+
+## Plano
+- **Completo:** 1. Escrever o exemplo. 2. Testar.
+- **Resumo:** um exemplo da forma da ordem.
+- **Crítica do plano:** não é conserto; o plano 2.8 vale para os consertos.
+- **Sim do Samuel:** D-917
+
+## Entrega
+No fim de `relatorios/construcao-2026-12-01/exemplo/ONDE-PAREI.md`.
+
+```

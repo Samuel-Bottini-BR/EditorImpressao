@@ -129,14 +129,18 @@ CAMPOS_DE_QUEM_QUEBRA: list[tuple[str, str]] = [
 # A regra de vazio pelo CONTEÚDO (passo 2 da construção, volta 3, N4, escolha da gerente: "não é mais lista de frases
 # proibidas"). Usadas só por `vazio`. Do texto saem as palavras de remissão e de enchimento (que não dizem nada sozinhas),
 # as marcas de lugar a preencher e os parênteses que começam com enchimento ("(a preencher; obrigatório antes de...)");
-# o que sobra precisa de PALAVRAS_PROPRIAS_NO_MINIMO palavras com letra. Medido em 01/12 em todas as entregas e ordens
-# guardadas em todos os ramos (2.292 seções): com 1, nenhuma seção muda; com 2, cinco respostas certas ("Nenhuma.")
-# virariam vazias. Seguro mexer: acrescentar palavra de remissão. Arriscado: subir o mínimo, ou pôr na lista palavra que
-# é resposta de verdade sozinha (medir de novo antes: `relatorios/construcao-2026-12-01/passo2/ONDE-PAREI.md`, volta 3).
+# o que sobra precisa de PALAVRAS_PROPRIAS_NO_MINIMO palavras próprias. Volta 4 (escolha 9 da gerente, M4/P4 da
+# conferência da volta 3): também não contam as palavras de ligação (`LIGACAO`) nem uma letra sozinha. Um número
+# sozinho CONTINUA contando: "0." é a resposta certa de "Perguntas do Windows que o Samuel vê" (teste antigo do ramo
+# único `test_trabalho_do_windows_cobra_as_falhas_e_as_perguntas_do_windows`, D-605); pergunta à gerente no ONDE-PAREI.
+# Medido em 01/12 (volta 4) em todas as entregas e ordens guardadas em todos os 162 ramos (2.576 seções): nenhuma seção
+# muda. Seguro mexer: acrescentar palavra de remissão. Arriscado: subir o mínimo, ou pôr na lista palavra que é resposta
+# de verdade sozinha ("Nenhum.", "Nenhuma."): medir de novo antes (`relatorios/construcao-2026-12-01/passo2/ONDE-PAREI.md`,
+# volta 4, "A medida do vazio").
 PALAVRAS_PROPRIAS_NO_MINIMO = 1
 # Enchimento: marca um lugar ainda por escrever (entre parênteses, some o parêntese inteiro). Remissão: aponta para
 # outro lugar sem dizer nada aqui (some só a palavra: "(ver `git log ...`)" continua com o que diz).
-_ENCHE = ("pendentes?", r"a\s+fazer", r"a\s+preencher", "preencher", r"a\s+definir", r"a\s+completar", "vazio",
+_ENCHE = ("pendentes?", r"a\s+fazer", r"a\s+preencher", r"preench\w*", r"a\s+definir", r"a\s+completar", "vazio",
           r"em\s+branco", "todo", "tbd")
 _REMETE = (r"n[ãa]o\s+se\s+aplica", "ver", "vide", "conforme", "acima", "abaixo", "idem", r"em\s+aberto",
            r"n\s*[./]\s*a\.?", "na")
@@ -144,6 +148,19 @@ _REMISSAO = re.compile(
     r"\(\s*(?:" + "|".join(_ENCHE) + r")(?!\w)[^)]*\)"        # "(a preencher; obrigatório antes de ...)"
     r"|<[^>]*>|\.{2,}|…|—+|–+|(?<!\w)x{2,}(?!\w)"            # marcas: <preencher>, "...", travessões, xxx
     r"|(?<!\w)(?:" + "|".join(_REMETE + _ENCHE) + r")(?!\w)", re.I)
+# As palavras de ligação (volta 4, escolha 9 da gerente): artigos, preposições e as contrações delas, "e", "ou", "nem",
+# e as que só apontam para outro lugar: "mesmo", "igual", "anterior", "cima", "depois", "todo". Comparadas sem
+# maiúscula. Uma palavra só aqui não faz o campo preenchido ("O mesmo de cima.", "Idem ao anterior." são vazios).
+LIGACAO = frozenset("""
+    o a os as um uma uns umas
+    de do da dos das em no na nos nas num numa nuns numas dum duma duns dumas ao aos à às
+    por pelo pela pelos pelas para pra pro pros pras com sem sob sobre até entre após ante desde contra perante trás
+    deste desta destes destas disto neste nesta nestes nestas nisto desse dessa desses dessas disso nesse nessa nesses
+    nessas nisso daquele daquela daqueles daquelas daquilo naquele naquela naqueles naquelas naquilo àquele àquela
+    àqueles àquelas
+    e ou nem
+    mesmo mesma mesmos mesmas igual iguais anterior anteriores cima depois todo
+""".split())
 NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*[:,-]\s*(.{10,})", re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
@@ -183,14 +200,16 @@ class Resultado:
 
 
 def palavras_proprias(texto: str | None) -> list[str]:
-    """As palavras (com letra ou número) que sobram depois de tirar a remissão, o enchimento e as marcas (`_REMISSAO`).
+    """As palavras (com letra ou número) que sobram depois de tirar a remissão, o enchimento e as marcas (`_REMISSAO`),
+    menos as de ligação (`LIGACAO`) e a letra sozinha (volta 4, escolha 9).
 
     Número é resposta ("0." perguntas do Windows; teste antigo `test_trabalho_do_windows_cobra_as_falhas_...`); o
     número que só marca um item de lista ("1. ver acima") sai antes, junto com a remissão.
     """
     sem_marcador = re.sub(r"(?m)^\s*(?:[-*]\s+)?\d+[.)]\s+", " ", texto or "")
     limpo = _REMISSAO.sub(" ", sem_marcador)
-    return [p for p in re.findall(r"\w+", limpo) if p.strip("_")]
+    return [p for p in re.findall(r"\w+", limpo)
+            if p.strip("_") and p.casefold() not in LIGACAO and not (len(p) == 1 and p.isalpha())]
 
 
 def vazio(corpo: str | None) -> bool:

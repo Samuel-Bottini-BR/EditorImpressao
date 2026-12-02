@@ -14,6 +14,11 @@ Provas (numeradas como na ordem `relatorios/construcao-2026-12-01/ORDEM-passo2-t
   5. "fora do Dentro" na entrega é recusa;
   6. agente sem papel é recusado (Agent sem `subagent_type`, papel de fábrica, papel que não existe).
 Mais: o modelo em arquivo (`docs/plano/modelo-da-ordem.md`) é igual ao gerado da lista única (E05).
+
+Volta 4 (D-923, campos de forma fixa): as ordens de prova estão no formato novo; o ajudante `Prova` roda o `montar`
+(como a gerente fará) e fecha as ordens pelo comando `fechar`. Os testes que mudaram por causa do formato estão listados,
+um por um, no ONDE-PAREI do passo 2, seção "# Volta 4", "Os testes que mudam"; as provas novas, em
+`tests/test_ordem_volta4.py`.
 """
 
 from __future__ import annotations
@@ -35,13 +40,13 @@ from regras_dos_agentes.repositorio_de_prova import RepositorioDeProva
 RAIZ = Path(__file__).resolve().parents[1]
 PROVAS = RAIZ / "tests" / "ordens_de_prova"
 PASTA = "relatorios/construcao-2026-12-01"
-SEMPRE = ["docs/plano/DECISOES.md", "docs/plano/CONSTRUCAO-2026-11-30.md", ordem.TABELA_DE_ERROS, ordem.GABARITO,
+SEMPRE = ["docs/plano/DECISOES.md", *ordem.ARQUIVOS_DO_PLANO, ordem.GABARITO,
           "core/filtros.py"]
 
 import sys  # noqa: E402
 
 sys.path.insert(0, str(PROVAS))
-from erradas import CERTA, CONSERTO, ERRADAS  # noqa: E402
+from erradas import ANTES, CERTA, CONSERTO, ERRADAS  # noqa: E402
 
 BASES = {CERTA: (PROVAS / "ordem-certa.md").read_text(encoding="utf-8"),
          CONSERTO: (PROVAS / "ordem-certa-conserto.md").read_text(encoding="utf-8")}
@@ -79,8 +84,9 @@ class Prova:
 
     Volta 2 (respostas P-A e P-B da gerente, 01/12): o ajudante faz o que a gerente passa a fazer de verdade. Ao gravar
     uma ordem, anota o caminho dela na linha da D-917 da CÓPIA DE PROVA do Livro (o "sim" vale para aquela ordem, M3);
-    ao juntar um ramo, escreve "**Fechada:** <data> — commit <junção>" nas ordens desse ramo (G1). Volta 3: guarda a
-    ordem no ramo único ao gravá-la (N6). Nenhum `assert` mudou por isso.
+    ao juntar um ramo, fecha as ordens desse ramo com o commit da junção (G1). Volta 3: guarda a ordem no ramo único ao
+    gravá-la (N6). Volta 4 (D-923): troca {PARTIDA} pelo commit de partida, roda o `montar` (as palavras do Samuel e os
+    erros possíveis) e fecha pelo comando `fechar` (a última linha do arquivo).
     """
 
     def __init__(self, tmp: Path, textos: list[str]):
@@ -122,10 +128,23 @@ class Prova:
                 self.fechar(ordem_gravada, self.juntados[ramo])
 
     def fechar(self, ordem_gravada: Path, commit: str) -> None:
-        """A gerente fecha a ordem depois de terminada: a linha "**Fechada:**" com o commit (resposta P-B)."""
+        """A gerente fecha a ordem depois de terminada, pelo comando `fechar` (volta 4, escolha 6), que confere no git."""
+        r = ordem.fechar(ordem_gravada, commit)
+        assert r.passou, r.explicar()
+
+    def escrever_fechada(self, ordem_gravada: Path, commit: str) -> None:
+        """Escreve à mão uma última linha "Fechada" no formato do `fechar`, SEM a conferência do git: para provar que a
+        trava confere no git ao ler (uma linha escrita por outro caminho não fecha a ordem sozinha)."""
         texto = ordem_gravada.read_text(encoding="utf-8").rstrip("\n")
-        ordem_gravada.write_text(f"{texto}\n\n**Fechada:** 01/12/2026 — commit `{commit}`\n", encoding="utf-8",
+        ordem_gravada.write_text(f"{texto}\n\n**Fechada:** 01/12/2026 — commit {commit}\n", encoding="utf-8",
                                  newline="\n")
+
+    def trocar(self, ordem_gravada: Path, de: str, para: str) -> None:
+        """Troca um trecho da ordem já gravada (e montada) e guarda no ramo único (o ataque de quem mexe à mão)."""
+        texto = ordem_gravada.read_text(encoding="utf-8")
+        assert de in texto, f"o trecho a trocar não está na ordem montada: {de[:60]!r}"
+        ordem_gravada.write_text(texto.replace(de, para, 1), encoding="utf-8", newline="\n")
+        self.guardar("a ordem mexida à mão")
 
     def anotar_no_livro(self, caminho: str, numero: str = "D-917") -> None:
         """A gerente anota o "pode": a linha da decisão, na cópia de prova do Livro, passa a citar o caminho da ordem."""
@@ -136,9 +155,17 @@ class Prova:
         linhas[achou[0]] = linhas[achou[0]].rstrip().removesuffix("|").rstrip() + f" `{caminho}` |"
         livro.write_text("\n".join(linhas), encoding="utf-8", newline="\n")
 
+    def partida(self, ramo: str | None) -> str:
+        """O commit de partida de uma ordem nova: o ponto em que o ramo dela saiu do ramo único (se já existe), senão a
+        ponta do ramo único agora (o ramo será tirado dela, depois de a ordem ser guardada)."""
+        if ramo and git.existe_commit(self.r.raiz, ramo):
+            return git._rodar(self.r.raiz, "merge-base", VERSAO_DE_TESTE, ramo).stdout.strip()
+        return git.commit_completo(self.r.raiz, VERSAO_DE_TESTE)
+
     def gravar(self, nome: str, texto: str, pasta: str = PASTA, ramo_da_copia: str | None = None,
-               anotar: bool = True) -> Path:
-        """Grava a ordem (trocando {COPIA} pela cópia do ramo dela e {RAIZ} pela pasta principal de prova).
+               anotar: bool = True, montar: bool = True) -> Path:
+        """Grava a ordem (trocando {COPIA} pela cópia do ramo dela, {RAIZ} pela pasta principal de prova e {PARTIDA}
+        pelo commit de partida) e roda o `montar` (a recusa do montar não para a prova: a conferência diz o motivo).
 
         `ramo_da_copia`: a cópia é a deste ramo, não a do ramo escrito na ordem (as ordens erradas que trocam o ramo
         não podem fazer a prova criar o ramo que a ordem diz e que não devia existir).
@@ -156,9 +183,12 @@ class Prova:
             pasta_da_copia = self.copias.get(nome_do_ramo, self.tmp / "copias" / nome_do_ramo)
             texto = texto.replace("{COPIA}", str(pasta_da_copia))
         texto = texto.replace("{RAIZ}", str(self.r.raiz))
+        texto = texto.replace("{PARTIDA}", self.partida(ramo.group(1) if ramo else None))
         caminho = self.r.escrever(f"{pasta}/{nome}", texto)
         if anotar:
             self.anotar_no_livro(f"{pasta}/{nome}")
+        if montar:
+            ordem.montar(caminho)
         self.guardar(f"a gerente guarda a ordem {nome}")
         if criar:
             self.copia(criar)
@@ -187,7 +217,7 @@ def prova(tmp_path):
 def test_ordem_certa_passa(prova, base):
     r = ordem.conferir(prova.gravar("ORDEM-prova.md", BASES[base]))
     assert r.passou, _recusas(r)
-    assert any("commit de partida = ponta de" in l for l in r.lido)    # o commit exato que leu (resposta 5 da gerente)
+    assert any(l.startswith("commit de partida ") for l in r.lido)    # o commit exato que leu (resposta 5 da gerente)
 
 
 def test_titulos_com_acento_e_maiuscula_diferentes_passam(prova):
@@ -203,8 +233,9 @@ HISTORICAS = sorted((PROVAS / "historicas").glob("ORDEM-*.md"))
 def test_as_cinco_ordens_reais_ajustadas(tmp_path):
     """As cópias ajustadas das cinco ordens reais, todas abertas juntas no mesmo repositório (sem arquivo em comum).
 
-    A da junção é recusada por um motivo só, verdadeiro: o "pode" dela não está no Livro (nota na cópia). A junção fica
-    com o ramo já juntado, como na vida real (assim ela não conta como aberta para as outras).
+    A da junção é recusada por dois motivos, verdadeiros: o "pode" dela não está no Livro (nota na cópia) e, volta 4, ela
+    já está fechada (o ramo dela foi juntado e a gerente a fechou pelo `fechar`; ordem fechada não abre agente: escolha 6).
+    A junção fica com o ramo já juntado, como na vida real (assim ela não conta como aberta para as outras).
     """
     textos = [p.read_text(encoding="utf-8") for p in HISTORICAS]
     p = Prova(tmp_path, textos)
@@ -216,7 +247,8 @@ def test_as_cinco_ordens_reais_ajustadas(tmp_path):
     for nome, caminho in caminhos.items():
         r = ordem.conferir(caminho)
         if nome == "ORDEM-juncao.md":
-            assert r.recusas == [r.recusas[0]] and "\"sim\" do Samuel não cita" in r.recusas[0], _recusas(r)
+            assert len(r.recusas) == 2 and "a ordem já está fechada" in r.recusas[0], _recusas(r)
+            assert "do \"sim\" não fala desta ordem" in r.recusas[1], _recusas(r)
         else:
             assert r.passou, f"{nome}:\n{_recusas(r)}"
 
@@ -236,27 +268,40 @@ def _campo_vazio(texto: str, campo: ordem.Campo) -> str:
     return re.sub(rf"^(## (?:{padrao})\b[^\n]*\n).*?(?=^## |\Z)", r"\1—\n\n", texto, flags=re.M | re.S)
 
 
+def _gravar_e_trocar(prova: Prova, troca) -> Path:
+    """Grava a ordem certa (montada) e troca o texto dela por `troca(texto)` (volta 4: o campo some ou fica vazio
+    DEPOIS do montar, senão o montar escreveria de novo a lista dos erros)."""
+    caminho = prova.gravar("ORDEM-prova.md", BASES[CERTA])
+    antes = caminho.read_text(encoding="utf-8")
+    depois = troca(antes)
+    assert depois != antes
+    caminho.write_text(depois, encoding="utf-8", newline="\n")
+    prova.guardar("o campo mexido")
+    return caminho
+
+
 @pytest.mark.parametrize("campo", ordem.CAMPOS, ids=[c.nome for c in ordem.CAMPOS])
 def test_campo_faltando_e_recusado(prova, campo):
-    texto = _sem_o_campo(BASES[CERTA], campo)
-    assert texto != BASES[CERTA]
-    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto))
+    r = ordem.conferir(_gravar_e_trocar(prova, lambda t: _sem_o_campo(t, campo)))
     assert f"falta o campo \"{campo.nome}\"" in _recusas(r), _recusas(r)
 
 
 @pytest.mark.parametrize("campo", ordem.CAMPOS, ids=[c.nome for c in ordem.CAMPOS])
 def test_campo_vazio_e_recusado(prova, campo):
-    texto = _campo_vazio(BASES[CERTA], campo)
-    assert texto != BASES[CERTA]
-    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto))
+    r = ordem.conferir(_gravar_e_trocar(prova, lambda t: _campo_vazio(t, campo)))
     assert f"o campo \"{campo.nome}\" está vazio" in _recusas(r), _recusas(r)
 
 
-@pytest.mark.parametrize("nome,base,de,para,frase", ERRADAS, ids=[e[0] for e in ERRADAS])
-def test_ordem_mal_preenchida_e_recusada(prova, nome, base, de, para, frase):
-    assert de in BASES[base], f"{nome}: o trecho a trocar não está na base (a prova ficou velha)"
-    texto = BASES[base].replace(de, para, 1)
-    r = ordem.conferir(prova.gravar("ORDEM-prova.md", texto, ramo_da_copia="prova-2026-12-01"))
+@pytest.mark.parametrize("nome,base,de,para,frase,quando", ERRADAS, ids=[e[0] for e in ERRADAS])
+def test_ordem_mal_preenchida_e_recusada(prova, nome, base, de, para, frase, quando):
+    if quando == ANTES:
+        assert de in BASES[base], f"{nome}: o trecho a trocar não está na base (a prova ficou velha)"
+        caminho = prova.gravar("ORDEM-prova.md", BASES[base].replace(de, para, 1), ramo_da_copia="prova-2026-12-01")
+    else:
+        caminho = prova.gravar("ORDEM-prova.md", BASES[base], ramo_da_copia="prova-2026-12-01")
+        assert ordem.conferir(caminho).passou, f"{nome}: a base montada devia passar"
+        prova.trocar(caminho, de, para)
+    r = ordem.conferir(caminho)
     assert not r.passou, f"{nome}: passou e devia ser recusada"
     assert frase in _recusas(r), f"{nome}: esperava \"{frase}\" e veio:\n{_recusas(r)}"
 
@@ -284,29 +329,29 @@ def _outra(ramo: str, dentro: str) -> str:
 
 
 def test_arquivo_em_comum_recusa_a_segunda(prova):
-    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `regras_dos_agentes/exemplo.py` (novo)"))
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `novo:regras_dos_agentes/exemplo.py`"))
     r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `regras_dos_agentes/`")))
     assert "arquivo em comum com a ordem aberta relatorios/construcao-2026-12-01/ORDEM-a.md" in _recusas(r), _recusas(r)
 
 
 def test_padroes_que_se_cruzam_contam_como_em_comum(prova):
-    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `tests/test_ordem*.py` (novos)"))
-    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `tests/test_ordem_gancho.py` (novo)")))
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `novo:tests/test_ordem*.py`"))
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `novo:tests/test_ordem_gancho.py`")))
     assert "arquivo em comum" in _recusas(r)
-    r = ordem.conferir(prova.gravar("ORDEM-c.md", _outra("ramo-c", "- `tests/test_erros*.py` (novos)")))
+    r = ordem.conferir(prova.gravar("ORDEM-c.md", _outra("ramo-c", "- `novo:tests/test_erros*.py`")))
     assert r.passou, _recusas(r)
 
 
 def test_ordem_de_ramo_ja_juntado_nao_conta(prova):
-    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `regras_dos_agentes/exemplo.py` (novo)"))
+    prova.gravar("ORDEM-a.md", _outra("ramo-a", "- `novo:regras_dos_agentes/exemplo.py`"))
     prova.juntar("ramo-a")
-    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `regras_dos_agentes/exemplo.py` (novo)")))
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `novo:regras_dos_agentes/exemplo.py`")))
     assert r.passou, _recusas(r)
 
 
 def test_ordem_aberta_ilegivel_recusa(prova):
     prova.gravar("ORDEM-a.md", _outra("ramo-a", "- os arquivos do inventário"))
-    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `regras_dos_agentes/exemplo.py` (novo)")))
+    r = ordem.conferir(prova.gravar("ORDEM-b.md", _outra("ramo-b", "- `novo:regras_dos_agentes/exemplo.py`")))
     assert "num jeito que a trava não lê" in _recusas(r), _recusas(r)
 
 
@@ -329,8 +374,13 @@ def test_agente_certo_abre(prova):
                                         description="x", model="opus", effort="medium"), RAIZ)
     assert codigo == 0, msg
     codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
+                                        description="x"), RAIZ)
+    assert codigo == 0, msg          # sem modelo e sem esforço no pedido: o Claude Code usa o do papel
+    # Volta 4 (escolha 1): o esforço é uma escolha só da lista; "médio; sobe para alto" deixou de existir, e o pedido com
+    # outro esforço é recusado (antes, "high" passava numa ordem "médio; sobe para alto").
+    codigo, msg = ordem.gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(caminho),
                                         description="x", effort="high"), RAIZ)
-    assert codigo == 0, msg          # "médio; sobe para alto": os dois valem
+    assert codigo == 2 and "e o pedido abre high" in msg, msg
 
 
 @pytest.mark.parametrize("dados,frase", [
@@ -424,7 +474,8 @@ def test_o_gancho_esta_configurado_para_as_tres_ferramentas():
 
 def test_o_gancho_de_verdade_barra_a_errada_e_deixa_a_certa(prova):
     certa = prova.gravar("ORDEM-prova.md", BASES[CERTA])
-    errada = prova.gravar("ORDEM-errada.md", BASES[CERTA].replace("`implementador`", "`pintor`"))
+    errada = prova.gravar("ORDEM-errada.md", BASES[CERTA].replace("**Papel do agente:** implementador",
+                                                                  "**Papel do agente:** pintor"))
     r = _rodar_gancho(_entrada("Agent", subagent_type="implementador", prompt=_pedido_com(certa), description="x"),
                       RAIZ)
     assert r.returncode == 0, r.stderr.decode("utf-8", "replace")

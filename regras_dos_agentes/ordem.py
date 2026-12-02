@@ -1,41 +1,46 @@
-"""A trava da ordem de serviço (plano da construção, passo 2; D-899, D-898, D-891, D-890, D-907).
+"""A trava da ordem de serviço (plano da construção, passo 2; D-899, D-898, D-891, D-890, D-907; volta 4: D-923).
 
 Palavras do Samuel (plano 2.11, D-899): "Trava da ordem de serviço: as duas com uma peça só. A conferência mora em
 `regras_dos_agentes/`; um gancho PreToolUse do Claude Code (matcher Task) a chama sozinho toda vez que a gerente abre
 um agente. A ordem é sempre um arquivo." E (A5, D-907): "Agente sem papel não é aberto."
 
-Uma peça só (erro E08): este arquivo tem
-  - a lista única dos campos da ordem (`CAMPOS`; o `docs/plano/modelo-da-ordem.md` é gerado dela, erro E05);
-  - a conferência única (`conferir`), chamada por todos os caminhos: a linha de comando `conferir`, o gancho do
-    Claude Code (`gancho`, que só lê a entrada e chama `conferir`) e os testes;
-  - a conferência da entrega (`conferir_entrega`): arquivo mudado fora do Dentro é recusa (passo 2, item 5);
-  - a linha de comando: `python -m regras_dos_agentes.ordem conferir <ordem>` · `conferir-entrega <ordem>` ·
-    `gancho` (lê o JSON do Claude Code na entrada) · `modelo` (escreve o modelo em arquivo).
+Volta 4 (D-923, 01/12): "já não era para ser assim, com campos fixos?" · "ok". A ordem continua com os mesmos 16
+campos, mas **cada campo tem uma forma fixa**, e a trava confere a forma em vez de adivinhar o texto:
+  - escolha de uma lista fechada: Passo do plano (lido do arquivo do plano), Tamanho, e no Cabeçalho o papel, o tipo de
+    serviço, o modelo e o esforço;
+  - lista com um item por linha, cada linha conferida: Dentro, Fora, Todas as cópias, Guia de leitura e O que já está
+    escolhido e testado (um caminho por linha, entre crases, pela regra única `caminho_da_lista`; o Fora e o
+    "escolhido" aceitam também o número de uma decisão do Livro);
+  - Decisões e o "sim" do Samuel: a gerente escreve só os números; o comando `montar` escreve ao lado as palavras dele,
+    copiadas da linha do Livro (`palavras_do_livro`), e a trava refaz a cópia e recusa o que não for igual;
+  - Erros possíveis: o `montar` preenche por `erros.erros_possiveis(Dentro, tipo)`, e a trava refaz e compara;
+  - texto livre (objetivo, onde mora, o que o Samuel vê, as três partes do plano, prova, entrega): não vazio
+    (`formulario.vazio`, a regra única) e **nenhuma aspa** (`ASPAS`, a lista fechada): palavra do Samuel só entra pelas
+    Decisões;
+  - a linha "Fechada": só o comando `fechar` escreve, sempre como última linha do arquivo, num formato só
+    (`LINHA_FECHADA`); a trava lê só a última linha e confere no git.
 
-Só programa, nenhuma IA (a lista campo a campo ainda espera o Samuel; `relatorios/construcao-2026-12-01/passo2/
-lista-campo-a-campo.md`). O programa vê se o campo está lá, se não está vazio e se bate com o que existe (arquivos,
-ramos, o Livro, as outras ordens abertas). **Não vê se o texto é bom nem verdadeiro.** Em especial (E14): o "sim" do
-Samuel é conferido no Livro de decisões, que quem escreve é a gerente — o conferido escreve o dado.
+Uma peça só (erro E08): este arquivo tem a lista única dos campos (`CAMPOS`; o `docs/plano/modelo-da-ordem.md` é gerado
+dela, E05), a leitura única da ordem (`ler_ordem`), a conferência única (`conferir`, chamada pela linha de comando,
+pelo gancho e pelos testes), "o que é uma ordem" (`e_ordem`, usada pelo gancho e pela busca das ordens abertas), a
+entrega (`conferir_entrega`), o gancho e a conferência das gravações da Central.
 
-Leituras feitas de um jeito só:
-  - título de campo: sem diferença de maiúscula, acento e espaço sobrando (`_normal`); o título pode continuar depois
-    do nome ("## Plano (completo)" vale como "Plano");
-  - campo vazio: `formulario.vazio`, a regra única (volta 2, M4/P3: a trava tinha uma segunda regra, que saiu; o "não
-    se aplica" vale com o motivo depois de ":", como no formulário: "Não se aplica: <motivo>");
-  - o Dentro: um caminho por item, o primeiro entre crases, no começo do item (`pedido.lista_de_arquivos`, a leitura
-    do pacote do pedido); "coberto" e "em comum" saem de `coberto`, que prepara o caminho e chama `pedido.coberto`;
-  - "o arquivo existe": `Lugares.existe` (a cópia de trabalho, o ramo e a pasta principal; volta 2, G2);
-  - "ordem aberta": `ordens_abertas` (aberta até a linha "**Fechada:** <data> — commit <número>", conferida no git;
-    volta 2, G1).
+Linha de comando: `python -m regras_dos_agentes.ordem conferir <ordem>` · `montar <ordem>` · `fechar <ordem> <commit>`
+· `conferir-entrega <ordem> [cópia]` · `gancho` (lê o JSON do Claude Code) · `modelo [pasta]` · `listas [pasta]`.
 
-Seguro mexer: as frases das recusas. Arriscado: `CAMPOS` (todas as ordens usam os títulos), `ler_dentro`, `coberto`,
-`em_comum`, `Lugares` e o que conta como "ordem aberta" (`ordens_abertas`, `fechamento`): cada um decide o que é
-recusado.
+Só programa, nenhuma IA (D-918). O programa vê a forma e confere o que dá para conferir (arquivos, ramos, commits, o
+Livro, a tabela de erros, as outras ordens abertas). **Não vê se o texto livre é bom nem verdadeiro**: quem julga é o
+conferente novo (D-923). E (E14): o Livro, onde a trava confere as palavras e o "sim", quem escreve é a gerente.
+
+Seguro mexer: as frases das recusas. Arriscado: `CAMPOS`, `caminho_da_lista`, `ler_ordem`, `ler_cabecalho`,
+`palavras_do_livro`, `linhas_dos_erros`, `e_ordem`, `fechamento`, `PERMITIDOS_NA_GRAVACAO_PARCIAL` e `ASPAS`: cada um
+decide o que é recusado, e todos os caminhos passam por eles.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import posixpath
 import re
 import sys
@@ -46,62 +51,132 @@ from fnmatch import fnmatch
 from pathlib import Path
 
 from . import conversa_com_o_git as git
-from . import formulario, pedido, tabela_arquivos
+from . import erros, formulario, pedido, tabela_arquivos
 from .livro import NUMERO, VERSAO_DE_TESTE, Livro
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# As listas fechadas e as formas (escritas uma vez; o modelo em arquivo sai daqui)
+# ----------------------------------------------------------------------------------------------------------------------
+
+# As formas de campo (D-923). Cada campo de `CAMPOS` tem uma; a conferência de cada forma é uma função só.
+ESCOLHA = "escolha de uma lista fechada"
+LISTA = "lista, um item por linha"
+NUMEROS = "só os números do Livro (o montar escreve as palavras)"
+DO_PROGRAMA = "escrito pelo programa (montar)"
+CABECALHO = "linhas fixas"
+LIVRE = "texto livre"
+PLANO = "quatro partes fixas"
 
 
 @dataclass(frozen=True)
 class Campo:
-    """Um campo obrigatório da ordem: o nome que se mostra, os títulos aceitos e o que vai nele (seção 3 do plano)."""
+    """Um campo obrigatório da ordem: o nome, os títulos aceitos, a forma, o que vai nele e um exemplo preenchido
+    (o exemplo é o que a gerente escreve; o que o `montar` escreve aparece como comentário)."""
 
     nome: str
     titulos: tuple[str, ...]
+    forma: str
     o_que_vai: str
+    exemplo: str
 
 
-# A lista única dos campos (seção 3 do plano da construção). "A regra do programa" é dos consertos; "O objetivo", dos
-# serviços de construção: um dos dois. Mudar um título aqui muda o que todas as ordens precisam ter.
+# A lista única dos campos (seção 3 do plano da construção), na ordem em que a ordem os escreve. "A regra do programa"
+# é dos consertos; "O objetivo", das construções: um dos dois. Mudar um título aqui muda o que todas as ordens precisam
+# ter, e o modelo em arquivo (um teste compara).
 CAMPOS: list[Campo] = [
-    Campo("Passo do plano", ("Passo do plano",), "número e nome do passo do plano (ou \"fora dos passos\" e o porquê)"),
-    Campo("A regra do programa / O objetivo", ("A regra do programa", "O objetivo"),
-          "conserto: \"A regra do programa\", uma frase; construção: \"O objetivo\", uma frase"),
-    Campo("Onde mora", ("Onde mora",), "arquivo e função (no conserto, um arquivo que existe), ou \"a decidir no plano\" "
-          "com o porquê"),
-    Campo("Todas as cópias conhecidas", ("Todas as cópias conhecidas",),
-          "conserto: os achados da vistoria (código, arquivo, função); fora do conserto: \"Não se aplica: <motivo>\""),
-    Campo("Dentro", ("Dentro",), "os arquivos e pastas que podem mudar: **um caminho por item, entre crases, no começo "
-          "do item**; arquivo que ainda não existe leva \"(novo)\" ou \"(nova)\""),
-    Campo("Fora", ("Fora",), "o que não pode mudar: pastas, telas, decisões, testes antigos"),
-    Campo("Prova que falha antes e passa depois", ("Prova que falha antes e passa depois",),
-          "o nome do teste ou do programa entre crases, e o commit de partida"),
-    Campo("O que o Samuel vê", ("O que o Samuel vê",), "antes e depois, passo a passo; o que muda (ou não) no PDF"),
-    Campo("Cabeçalho", ("Cabeçalho",), "as linhas \"Papel do agente\", \"Cópia de trabalho\", \"Ramo\", \"Commit de "
-          "partida\" e \"Modelo e esforço\""),
-    Campo("Decisões", ("Decisões",), "os números do Livro e as palavras do Samuel, copiadas do Livro"),
-    Campo("O que já está escolhido e testado", ("O que já está escolhido e testado",),
-          "decisões e testes que já existem ali (D-605)"),
-    Campo("Erros possíveis deste serviço", ("Erros possíveis deste serviço",), "os erros da tabela (E01 a E31) que "
-          "podem acontecer neste serviço, e como evitar cada um"),
-    Campo("Guia de leitura", ("Guia de leitura",), "o que ler antes (D-709), com os caminhos entre crases"),
-    Campo("Tamanho da conferência", ("Tamanho da conferência",), "\"curta\" (do tamanho da mudança) ou \"completa\""),
-    Campo("Plano", ("Plano",), "completo (para o agente) e resumo (para o Samuel); \"Crítica do plano\" (quem, o que "
-          "achou, o que mudou); \"Sim do Samuel\" com o número da decisão do Livro em que a gerente anotou o \"pode\""),
-    Campo("Entrega", ("Entrega",), "o formulário da entrega e onde gravar (o ONDE-PAREI em `relatorios/`)"),
+    Campo("Passo do plano", ("Passo do plano",), ESCOLHA,
+          "uma linha: um dos passos do plano da construção ou uma das fases do PLANO-DEFINITIVO, como está no título "
+          "dele (sem o que está entre parênteses no fim); a lista: `python -m regras_dos_agentes.ordem listas`",
+          "Passo 2 — A ordem de serviço + a trava"),
+    Campo("A regra do programa / O objetivo", ("A regra do programa", "O objetivo"), LIVRE,
+          "conserto: \"## A regra do programa\"; construção: \"## O objetivo\" (um dos dois); uma frase, sem aspas",
+          "Uma ordem que passa na trava, para mostrar a forma de cada campo."),
+    Campo("Onde mora", ("Onde mora",), LIVRE,
+          "arquivo e função; no conserto, o primeiro caminho entre crases tem de existir (ou \"a decidir no plano\" e o "
+          "porquê); sem aspas",
+          "Módulo novo `regras_dos_agentes/exemplo.py`."),
+    Campo("Todas as cópias conhecidas", ("Todas as cópias conhecidas",), LISTA,
+          "conserto: uma linha por cópia achada na vistoria, \"- `arquivo`: função\" (o arquivo existe); fora do "
+          "conserto: a linha única \"Não se aplica: <motivo>\"",
+          "Não se aplica: não é conserto de raiz."),
+    Campo("Dentro", ("Dentro",), LISTA,
+          "um caminho por linha, \"- `caminho`\", a partir da pasta do projeto; arquivo ou pasta que ainda não existe: "
+          "\"- `novo:caminho`\"; pasta termina em \"/\"",
+          "- `novo:regras_dos_agentes/exemplo.py`\n- `novo:tests/test_exemplo.py`\n"
+          "- `novo:relatorios/construcao-2026-12-01/exemplo/`"),
+    Campo("Fora", ("Fora",), LISTA,
+          "um item por linha: \"- `caminho`\" (que existe, ou \"novo:\") ou \"- D-nnn\" (uma decisão do Livro)",
+          "- `core/`\n- `ui/`\n- D-605"),
+    Campo("Prova que falha antes e passa depois", ("Prova que falha antes e passa depois",), LIVRE,
+          "o nome do teste ou do programa entre crases; sem aspas",
+          "`tests/test_exemplo.py`: falha no commit de partida e passa no novo."),
+    Campo("O que o Samuel vê", ("O que o Samuel vê",), LIVRE,
+          "antes e depois, passo a passo; o que muda (ou não) no PDF; sem aspas",
+          "Nada muda no programa do Kaique nem no PDF."),
+    Campo("Cabeçalho", ("Cabeçalho",), CABECALHO,
+          "as sete linhas abaixo, nesta ordem, uma por linha (\"- **Rótulo:** valor\"; o valor pode vir entre crases)",
+          "- **Papel do agente:** implementador\n- **Tipo de serviço:** regras dos agentes\n"
+          "- **Cópia de trabalho:** `D:\\programas\\EditorImpressao\\.claude\\worktrees\\exemplo`\n"
+          "- **Ramo:** `exemplo-2026-12-01`\n- **Commit de partida:** `503a767a`\n- **Modelo:** opus\n"
+          "- **Esforço:** alto"),
+    Campo("Decisões", ("Decisões",), NUMEROS,
+          "uma decisão por linha, \"- D-nnn\"; o `montar` escreve ao lado as palavras do Samuel copiadas da linha do "
+          "Livro (\"- D-nnn: <palavras>\"), e a trava recusa se não estiverem iguais",
+          "- D-891\n- D-605"),
+    Campo("O que já está escolhido e testado", ("O que já está escolhido e testado",), LISTA,
+          "um item por linha: \"- `caminho`\" de um teste ou arquivo que existe, ou \"- D-nnn\" (D-605)",
+          "- `tests/test_conferencias_pacote.py`\n- D-605"),
+    Campo("Erros possíveis deste serviço", ("Erros possíveis deste serviço",), DO_PROGRAMA,
+          "deixe vazio: o `montar` escreve a lista da tabela de erros para este Dentro e este tipo de serviço "
+          "(`erros.erros_possiveis`), e a trava refaz e recusa se estiver diferente",
+          ""),
+    Campo("Guia de leitura", ("Guia de leitura",), LISTA,
+          "o que ler antes (D-709), na ordem: um caminho por linha, \"- `caminho`\" (que existe, ou \"novo:\")",
+          "- `.claude/agents/implementador.md`\n- `docs/plano/CONSTRUCAO-2026-11-30.md`"),
+    Campo("Tamanho da conferência", ("Tamanho da conferência",), ESCOLHA,
+          "uma linha: \"curta\" (do tamanho da mudança) ou \"completa\"", "completa"),
+    Campo("Plano", ("Plano",), PLANO,
+          "as quatro partes, nesta ordem, cada uma começando numa linha \"- **Parte:**\": Completo, Resumo e Crítica do "
+          "plano em texto livre (sem aspas); Sim do Samuel com o número da decisão do Livro em que a gerente anotou o "
+          "\"pode\" (a linha dela cita o caminho inteiro desta ordem); o `montar` escreve ao lado as palavras dele",
+          "- **Completo:** 1. Escrever o exemplo. 2. Testar.\n- **Resumo:** um exemplo da forma da ordem.\n"
+          "- **Crítica do plano:** não é conserto; o plano 2.8 vale para os consertos.\n- **Sim do Samuel:** D-917"),
+    Campo("Entrega", ("Entrega",), LIVRE,
+          "o formulário da entrega e onde gravar (o ONDE-PAREI em `relatorios/`); sem aspas",
+          "No fim de `relatorios/construcao-2026-12-01/exemplo/ONDE-PAREI.md`."),
 ]
 
-# As linhas do Cabeçalho, na ordem em que o modelo as mostra.
-LINHAS_DO_CABECALHO = ("Papel do agente", "Cópia de trabalho", "Ramo", "Commit de partida", "Modelo e esforço")
+# As linhas do Cabeçalho, na ordem (rótulo → atributo de `Cabecalho`).
+LINHAS_DO_CABECALHO = (("Papel do agente", "papel"), ("Tipo de serviço", "tipo"), ("Cópia de trabalho", "copia"),
+                       ("Ramo", "ramo"), ("Commit de partida", "partida"), ("Modelo", "modelo"), ("Esforço", "esforco"))
+# As partes do Plano, na ordem. As três primeiras são texto livre; a última é o número do "sim".
+PARTES_DO_PLANO = ("Completo", "Resumo", "Crítica do plano", "Sim do Samuel")
 
-MODELOS = {"opus": "opus", "sonnet": "sonnet", "haiku": "haiku", "fable": "fable"}
-# Esforço na ordem (português) → o valor do Claude Code (o campo `effort` do pedido de abrir agente).
-ESFORCOS = {"baixo": "low", "medio": "medium", "alto": "high", "xhigh": "xhigh", "maximo": "max"}
-PASSOS_DO_PLANO = range(0, 8)          # passos 0 a 7 do plano da construção
+# Listas fechadas (escolha 1 da gerente). O valor escrito é comparado sem acento e sem maiúscula (`_normal`).
+MODELOS = ("opus", "sonnet", "haiku")
+# Esforço na ordem → o valor do Claude Code (o campo `effort` do pedido de abrir agente).
+ESFORCOS = {"baixo": "low", "médio": "medium", "alto": "high", "máximo": "max"}
+TAMANHOS = ("curta", "completa")
+# Os arquivos do plano de onde sai a lista dos passos (escolha 1: "lidos do arquivo do plano, não escritos à mão").
+ARQUIVOS_DO_PLANO = ("docs/plano/CONSTRUCAO-2026-11-30.md", "docs/plano/PLANO-DEFINITIVO.md")
+TITULO_DE_PASSO = re.compile(r"^###\s+((?:Passo|FASE)\s+\d+\s+—\s+.+?)(?:\s+\([^()]*\))?\s*$", re.M)
 PASTA_DOS_PAPEIS = ".claude/agents"
-TABELA_DE_ERROS = "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md"
 GABARITO = "gabarito/lista.json"
 FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
-# "(novo)", "(nova)", "(novos; ...)", "(a pasta do relatório; nova)": arquivo ou pasta que ainda não existe.
-MARCA_DE_NOVO = r"\([^)]*\bnov[oa]s?\b"
+
+# A lista fechada das aspas (escolha 3: "nenhuma aspa de nenhum tipo"). Num lugar só: os campos de texto livre, o
+# começo da ordem e o motivo do "Não se aplica" passam por `tem_aspas`. Inclui todas as aspas de abrir e de fechar do
+# Unicode (categorias Pi e Pf; um teste confere que nenhuma ficou de fora), as retas, as de baixo, as de largura cheia,
+# as dos teclados asiáticos e os sinais de minuto e segundo, que às vezes fazem o papel de aspa. A crase (`) não é aspa:
+# ela marca caminho e nome de teste.
+ASPAS = frozenset("\"'“”„‟‘’‚‛«»‹›⹂「」『』＂＇〝〞〟″′‶‵⸂⸃⸄⸅⸉⸊⸌⸍⸜⸝⸠⸡")
+
+# O prefixo de arquivo novo (`novo:`) é lido por `tabela_arquivos.separar_novo` (a regra que já existe, escolha 2).
+# Os caracteres que um caminho pode ter: letras (com acento), números, "_", "-", ".", "/", "\" (vira "/"), "*" (padrão)
+# e espaço no meio do nome. Fora disso (":" de letra de disco ou de fluxo do Windows, "~" de nome curto, "?", "[", aspas)
+# o caminho é recusado: no Windows eles fazem o mesmo arquivo ter outro nome (P1).
+CARACTERES_DO_CAMINHO = re.compile(r"^[\w\-./\\* ]+$")
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -109,182 +184,254 @@ MARCA_DE_NOVO = r"\([^)]*\bnov[oa]s?\b"
 # ----------------------------------------------------------------------------------------------------------------------
 
 def _normal(texto: str) -> str:
-    """Sem acento, sem maiúscula, sem "*" e com um espaço só: o jeito único de comparar títulos e rótulos (E15)."""
+    """Sem acento, sem maiúscula, sem "*" e com um espaço só: o jeito único de comparar títulos e escolhas (E15)."""
     sem_acento = "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c))
     return " ".join(sem_acento.replace("*", " ").replace("\"", " ").lower().split())
 
 
-def campos_da_ordem(texto: str) -> dict[str, str | None]:
-    """Nome de cada campo de `CAMPOS` → o texto da seção (None se não há). Para "A regra / O objetivo", o primeiro."""
-    secoes = [(_normal(t), corpo) for t, corpo in pedido.secoes(texto).items()]
-    achados: dict[str, str | None] = {}
-    for campo in CAMPOS:
-        achados[campo.nome] = next((corpo for t, corpo in secoes for titulo in campo.titulos
-                                    if t.startswith(_normal(titulo))), None)
-    return achados
+def tem_aspas(texto: str) -> list[str]:
+    """As aspas (da lista fechada `ASPAS`) que o texto tem, na ordem em que aparecem, sem repetir."""
+    return list(dict.fromkeys(c for c in texto if c in ASPAS))
 
 
-def e_conserto(texto: str) -> bool:
-    """A ordem é de conserto (tem "A regra do programa")?"""
-    return any(_normal(t).startswith("a regra do programa") for t in pedido.secoes(texto))
+def _sem_crases(valor: str) -> str:
+    """O valor sem um par de crases em volta (`x` → x)."""
+    m = re.fullmatch(r"`([^`]*)`", valor.strip())
+    return m.group(1) if m else valor.strip()
 
 
-def _blocos(corpo: str) -> list[tuple[bool, str]]:
-    """A leitura única de uma seção em blocos (volta 3, N8): (é item de lista?, o texto do bloco numa linha só).
-
-    Item: a linha que começa com "-" ou "*", mais as linhas recuadas logo abaixo (continuação). Parágrafo: linhas
-    seguidas sem recuo. A linha em branco encerra o bloco; a linha sem recuo depois de um item começa um parágrafo.
-    `_itens` (Dentro, cópias) e `_pedacos` (Decisões) saem daqui. Arriscado: mudar o que encerra um item (o Dentro e as
-    Decisões mudam juntos, de propósito).
-    """
-    blocos: list[tuple[bool, list[str]]] = []
-    atual: list[str] | None = None
-    de_item = False
-    for linha in corpo.splitlines():
-        if re.match(r"^[-*]\s+", linha):
-            atual, de_item = [linha], True
-            blocos.append((True, atual))
-        elif not linha.strip():
-            atual = None
-        elif atual is not None and (not de_item or linha[:1] in " \t"):
-            atual.append(linha.strip())
-        else:
-            atual, de_item = [linha.strip()], False
-            blocos.append((False, atual))
-    return [(e_item, " ".join(linhas)) for e_item, linhas in blocos]
-
-
-def _itens(corpo: str) -> list[str]:
-    """Os itens de primeiro nível de uma lista Markdown (os blocos de item de `_blocos`)."""
-    return [texto for e_item, texto in _blocos(corpo) if e_item]
-
-
-def _pedacos(corpo: str) -> list[str]:
-    """A seção em pedaços: cada item e cada parágrafo (`_blocos`). Volta 2, M2: os parágrafos não eram lidos."""
-    return [texto for _, texto in _blocos(corpo)]
-
-
-def _parece_caminho(texto: str) -> bool:
-    """Um texto entre crases que parece caminho de arquivo (tem "/" ou termina numa extensão, sem espaço)."""
-    return " " not in texto and ("/" in texto or "\\" in texto or bool(re.search(r"\.\w{1,5}$", texto)))
+# A linha "Fechada" (escolha 6): só o comando `fechar` a escreve, sempre como última linha, neste formato só.
+LINHA_FECHADA = re.compile(r"^\*\*Fechada:\*\* (\d{2}/\d{2}/\d{4}) — commit ([0-9a-f]{40})$")
+# Uma linha que parece "Fechada" em qualquer outro lugar (recusa: só o programa escreve, e só no fim).
+PARECE_FECHADA = re.compile(r"^[\s>*_\-+]*fechad[ao]\s*\**\s*:", re.I | re.M)
 
 
 @dataclass
-class Dentro:
-    """O Dentro lido: os caminhos (com "novo:" na frente dos que ainda não existem) e os problemas da leitura."""
+class Ordem:
+    """A ordem lida (`ler_ordem`): o corpo (sem a linha "Fechada"), os campos, a linha "Fechada" e os problemas de forma
+    geral (seção que não é campo, seção repetida, aspas no começo)."""
 
-    caminhos: list[str] = field(default_factory=list)
+    corpo: str
+    campos: dict[str, str | None]
+    conserto: bool
+    fechada: tuple[str, str] | None = None
     problemas: list[str] = field(default_factory=list)
 
 
-def caminho_do_dentro(caminho: str) -> tuple[str, str | None]:
-    """O lugar único que limpa um caminho do Dentro (volta 3, N1): (o caminho limpo, o problema ou None).
+def ler_ordem(texto: str) -> Ordem:
+    """A leitura única da ordem de serviço (todos os caminhos chamam esta).
 
-    Barra invertida vira "/", e `..`, `./` e `//` no meio somem (`posixpath.normpath`); a barra do fim (pasta) fica.
-    Caminho absoluto, ou que sai da pasta do projeto depois de limpo, é problema. A maiúscula fica (o git e a cópia
-    precisam do nome como está); para comparar, `_forma` põe em minúsculas por cima disto. Arriscado: tirar a recusa
-    do caminho que sai da pasta (um "../x" ficaria fora de qualquer comparação).
+    A última linha (sem as linhas em branco do fim) é a linha "Fechada" se estiver no formato do `fechar`; ela sai do
+    corpo. O corpo se divide nas seções "## Título"; o título é comparado com os de `CAMPOS` por `_normal` (sem acento,
+    sem maiúscula). Seção que não é campo, seção repetida, os dois de "A regra do programa" e "O objetivo", e aspas no
+    texto antes da primeira seção são problemas. Nada aqui lê o git nem o disco.
     """
-    bruto = caminho.replace("\\", "/").strip()
-    if re.match(r"^[A-Za-z]:/|^/", bruto):
-        return bruto, f"caminho do Dentro tem de ser a partir da pasta do projeto, não absoluto: {caminho}"
+    texto = texto.replace("\r\n", "\n")
+    linhas = texto.rstrip().split("\n")
+    fechada = None
+    m = LINHA_FECHADA.match(linhas[-1]) if linhas else None
+    if m:
+        fechada = (m.group(1), m.group(2))
+        linhas = linhas[:-1]
+    corpo = "\n".join(linhas).rstrip() + "\n"
+    partes = re.split(r"^##[ \t]+(.+?)[ \t]*$", corpo, flags=re.M)
+    problemas: list[str] = []
+    achados: dict[str, str | None] = {c.nome: None for c in CAMPOS}
+    titulos_dos_campos = {_normal(t): c.nome for c in CAMPOS for t in c.titulos}
+    vistos: dict[str, str] = {}
+    for antes in tem_aspas(partes[0]):
+        problemas.append(f"o começo da ordem (antes do primeiro campo) tem a aspa {antes}: palavra do Samuel só entra "
+                         "pelo campo Decisões")
+        break
+    for i in range(1, len(partes) - 1, 2):
+        titulo, corpo_da_secao = partes[i].strip(), partes[i + 1].strip("\n")
+        nome = titulos_dos_campos.get(_normal(titulo))
+        if nome is None:
+            problemas.append(f"a seção \"## {titulo}\" não é um campo da ordem (veja o modelo)")
+            continue
+        if nome in vistos:
+            if vistos[nome] == _normal(titulo):
+                problemas.append(f"a seção \"## {titulo}\" está repetida")
+            else:
+                problemas.append("a ordem tem \"A regra do programa\" e \"O objetivo\": é conserto ou construção? (um só)")
+            continue
+        vistos[nome] = _normal(titulo)
+        achados[nome] = corpo_da_secao.strip()
+    conserto = vistos.get("A regra do programa / O objetivo") == _normal("A regra do programa")
+    return Ordem(corpo, achados, conserto, fechada, problemas)
+
+
+def _linhas(corpo: str | None) -> list[str]:
+    """As linhas não vazias de um campo, sem o espaço do fim."""
+    return [l.rstrip() for l in (corpo or "").split("\n") if l.strip()]
+
+
+# --- caminhos (escolha 2; P1; volta 3, N1) ---------------------------------------------------------------------------
+
+def caminho_da_lista(texto: str) -> tuple[str, bool, str | None]:
+    """A regra única de um caminho escrito numa lista da ordem: (o caminho limpo, é novo?, o problema ou None).
+
+    O prefixo "novo:" é lido por `tabela_arquivos.separar_novo` (a regra que já existe). Depois: só os caracteres de
+    `CARACTERES_DO_CAMINHO`; nada de espaço no começo ou no fim; nenhum nome (pasta ou arquivo) terminado em ponto ou
+    espaço (no Windows, `x.py.` e `pasta /` são o mesmo que `x.py` e `pasta/`, P1); barra invertida vira "/"; `..`,
+    `./` e `//` no meio somem (`posixpath.normpath`, N1); a barra do fim (pasta) fica. É problema: caminho absoluto ou
+    com letra de disco, caminho que sai da pasta do projeto, caminho que é a pasta inteira (`./`, P1) e padrão que
+    começa por "*" (vale para o projeto inteiro). A maiúscula fica (o git e a cópia precisam do nome como está); para
+    comparar, `_forma` põe em minúsculas por cima disto.
+    """
+    novo, bruto = tabela_arquivos.separar_novo(texto)
+    if not bruto or bruto != bruto.strip():
+        return bruto, novo, f"caminho vazio ou com espaço no começo ou no fim: \"{texto}\""
+    if re.match(r"^[A-Za-z]:", bruto):
+        return bruto, novo, f"caminho com letra de disco: \"{texto}\" (escreva a partir da pasta do projeto)"
+    if not CARACTERES_DO_CAMINHO.match(bruto):
+        ruins = "".join(dict.fromkeys(c for c in bruto if not CARACTERES_DO_CAMINHO.match(c)))
+        return bruto, novo, f"caminho com caractere que não pode ({ruins}): \"{texto}\""
+    bruto = bruto.replace("\\", "/")
+    if bruto.startswith("/"):
+        return bruto, novo, f"caminho absoluto: \"{texto}\" (escreva a partir da pasta do projeto)"
+    for nome in bruto.split("/"):
+        if nome not in ("", ".", "..") and nome != nome.rstrip(". "):
+            return bruto, novo, (f"o nome \"{nome}\" termina em ponto ou espaço (no Windows é outro nome do mesmo "
+                                 f"arquivo): \"{texto}\"")
     limpo = posixpath.normpath(bruto)
     if limpo == ".." or limpo.startswith("../"):
-        return limpo, f"caminho do Dentro sai da pasta do projeto: {caminho}"
-    if bruto.endswith("/") and limpo != ".":
+        return limpo, novo, f"caminho que sai da pasta do projeto: \"{texto}\""
+    if limpo == ".":
+        return limpo, novo, f"caminho que é a pasta inteira do projeto: \"{texto}\""
+    if limpo.startswith("*"):
+        return limpo, novo, f"padrão que começa por \"*\" vale para o projeto inteiro: \"{texto}\""
+    if bruto.endswith("/"):
         limpo += "/"
-    return limpo, None
-
-
-def ler_dentro(corpo: str | None) -> Dentro:
-    """O Dentro: um caminho por item, o primeiro entre crases e no começo do item (`pedido.lista_de_arquivos`).
-
-    Item sem caminho no começo, ou com um segundo caminho entre crases, é problema (não é lido pela metade, E15).
-    """
-    d = Dentro()
-    for item in _itens(corpo or ""):
-        lidos = pedido.lista_de_arquivos(item.split("\n")[0])
-        if not lidos:
-            d.problemas.append(f"item do Dentro sem caminho entre crases no começo: \"{item.strip()[:80]}\"")
-            continue
-        caminho = lidos[0]
-        outros = [c for c in re.findall(r"`([^`]+)`", item)[1:] if _parece_caminho(c)]
-        if outros:
-            d.problemas.append(f"item do Dentro com mais de um caminho (um por item): \"{item.strip()[:80]}\"")
-            continue
-        caminho, problema = caminho_do_dentro(caminho)
-        if problema:
-            d.problemas.append(problema)
-            continue
-        novo = bool(re.search(MARCA_DE_NOVO, item, re.I))
-        d.caminhos.append(("novo:" if novo else "") + caminho)
-    return d
-
-
-def _valor_do_rotulo(corpo: str, rotulo: str) -> str | None:
-    """O texto depois de "**Rótulo:**" no Cabeçalho, até o fim da linha ou o próximo rótulo em negrito."""
-    letras = {"a": "[aáàâã]", "e": "[eéê]", "i": "[ií]", "o": "[oóôõ]", "u": "[uú]", "c": "[cç]"}
-    padrao = "".join(letras.get(ch, re.escape(ch)) for ch in _normal(rotulo))
-    m = re.search(rf"\**\s*{padrao}\s*\**\s*:\s*\**\s*(.*?)(?=\s*\*\*[^*\n]{{2,40}}:\*\*|$)", corpo, re.I | re.M)
-    return m.group(1).strip() if m and m.group(1).strip() else None
-
-
-@dataclass(frozen=True)
-class Partida:
-    """O "Commit de partida" do Cabeçalho lido (volta 3, N8): o número escrito, ou o ramo de "a ponta do `<ramo>`"."""
-
-    numero: str | None
-    ramo: str | None
-
-
-def ler_partida(texto: str | None) -> Partida:
-    """A leitura única do commit de partida: o primeiro número de commit, senão o ramo de "a ponta do `<ramo>`".
-
-    Usada pelo Cabeçalho (o número existe? o ramo existe?), pela entrega (desde onde contar o que mudou) e pelo
-    fechamento (o commit da linha "Fechada" vem depois da partida). Cada um diz o que faz com ela; a leitura é esta.
-    """
-    numeros = re.findall(r"\b[0-9a-f]{7,40}\b", texto or "")
-    ponta = re.search(r"ponta d[oa]\s+`([^`]+)`", texto or "")
-    return Partida(numeros[0] if numeros else None, ponta.group(1) if ponta and not numeros else None)
-
-
-def _primeiro_entre_crases(texto: str) -> str | None:
-    m = re.search(r"`([^`]+)`", texto)
-    return m.group(1).strip() if m else None
+    return limpo, novo, None
 
 
 @dataclass
+class Lista:
+    """Uma lista da ordem lida: os caminhos (com "novo:" na frente dos novos), os números do Livro e os problemas."""
+
+    caminhos: list[str] = field(default_factory=list)
+    numeros: list[str] = field(default_factory=list)
+    problemas: list[str] = field(default_factory=list)
+
+
+ITEM_CAMINHO = re.compile(r"^- `([^`]+)`$")
+ITEM_NUMERO = re.compile(r"^- (D-\d{3,})$")
+
+
+def ler_lista(nome: str, corpo: str | None, aceita_numero: bool = False) -> Lista:
+    """A leitura única das listas de caminhos (Dentro, Fora, Guia, O que já está escolhido): um item por linha.
+
+    Cada linha é "- `caminho`" (pela regra `caminho_da_lista`) ou, se `aceita_numero`, "- D-nnn". Qualquer outra linha,
+    ou um segundo caminho na mesma linha, é problema (nada é lido pela metade).
+    """
+    lista = Lista()
+    for linha in _linhas(corpo):
+        m = ITEM_CAMINHO.match(linha)
+        n = ITEM_NUMERO.match(linha) if aceita_numero else None
+        if n:
+            lista.numeros.append(n.group(1))
+        elif m:
+            caminho, novo, problema = caminho_da_lista(m.group(1))
+            if problema:
+                lista.problemas.append(f"{nome}: {problema}")
+            else:
+                lista.caminhos.append((tabela_arquivos.PREFIXO_NOVO if novo else "") + caminho)
+        else:
+            jeito = "\"- `caminho`\" ou \"- D-nnn\"" if aceita_numero else "\"- `caminho`\""
+            lista.problemas.append(f"{nome}: a linha \"{linha.strip()[:80]}\" não está na forma {jeito}")
+    return lista
+
+
+def ler_dentro(corpo: str | None) -> Lista:
+    """O Dentro (`ler_lista`, sem números)."""
+    return ler_lista("Dentro", corpo)
+
+
+# --- o Cabeçalho (escolhas 1 e 5) -------------------------------------------------------------------------------------
+
+@dataclass
 class Cabecalho:
-    """As cinco linhas do Cabeçalho, como estão escritas (None = faltou)."""
+    """As sete linhas do Cabeçalho, como estão escritas (sem as crases), e os problemas de forma."""
 
     papel: str | None = None
+    tipo: str | None = None
     copia: str | None = None
     ramo: str | None = None
     partida: str | None = None
     modelo: str | None = None
-    esforcos: list[str] = field(default_factory=list)
-    texto_do_modelo: str = ""
+    esforco: str | None = None
+    problemas: list[str] = field(default_factory=list)
+
+
+ITEM_ROTULO = re.compile(r"^- \*\*(.+?):\*\* (.+)$")
 
 
 def ler_cabecalho(corpo: str | None) -> Cabecalho:
-    """Lê o Cabeçalho (os rótulos em negrito, numa linha cada ou na mesma linha)."""
+    """O Cabeçalho: as sete linhas "- **Rótulo:** valor", nesta ordem, nenhuma outra (a leitura única; o fechamento, a
+    entrega e as ordens abertas também leem por aqui). O valor só é limpo das crases em volta."""
     c = Cabecalho()
-    corpo = corpo or ""
-    papel = _valor_do_rotulo(corpo, "Papel do agente")
-    if papel:
-        c.papel = (_primeiro_entre_crases(papel) or papel.split()[0]).strip(" .,;").lower()
-    copia = _valor_do_rotulo(corpo, "Cópia de trabalho")
-    c.copia = _primeiro_entre_crases(copia) if copia else None
-    ramo = _valor_do_rotulo(corpo, "Ramo")
-    c.ramo = _primeiro_entre_crases(ramo) if ramo else None
-    c.partida = _valor_do_rotulo(corpo, "Commit de partida")
-    modelo = _valor_do_rotulo(corpo, "Modelo e esforço")
-    if modelo:
-        c.texto_do_modelo = modelo
-        n = _normal(modelo)
-        c.modelo = next((v for k, v in MODELOS.items() if re.search(rf"\b{k}\b", n)), None)
-        c.esforcos = [v for k, v in ESFORCOS.items() if re.search(rf"\b{k}\b", n)]
+    linhas = _linhas(corpo)
+    esperados = [rotulo for rotulo, _ in LINHAS_DO_CABECALHO]
+    lidos = []
+    for linha in linhas:
+        m = ITEM_ROTULO.match(linha)
+        rotulo = next((r for r, _ in LINHAS_DO_CABECALHO if m and _normal(m.group(1)) == _normal(r)), None)
+        if rotulo is None:
+            c.problemas.append(f"Cabeçalho: a linha \"{linha.strip()[:80]}\" não é uma das sete (veja o modelo)")
+            continue
+        atributo = dict(LINHAS_DO_CABECALHO)[rotulo]
+        if getattr(c, atributo) is not None:
+            c.problemas.append(f"Cabeçalho: a linha \"{rotulo}\" está repetida")
+            continue
+        setattr(c, atributo, _sem_crases(m.group(2)))
+        lidos.append(rotulo)
+    for rotulo in esperados:
+        if rotulo not in lidos:
+            c.problemas.append(f"Cabeçalho: falta a linha \"{rotulo}\"")
+    if lidos != [r for r in esperados if r in lidos]:
+        c.problemas.append("Cabeçalho: as linhas fora da ordem do modelo")
     return c
+
+
+def _e_numero_de_commit(valor: str | None) -> bool:
+    return bool(valor) and re.fullmatch(r"[0-9a-f]{7,40}", valor) is not None
+
+
+def _ramo_valido(valor: str | None) -> bool:
+    """O texto pode ser nome de ramo? (sem espaço, sem crase, sem aspas; a existência é o git que diz)."""
+    return bool(valor) and re.fullmatch(r"[\w./-]+", valor) is not None and not valor.endswith((".", "/"))
+
+
+# --- Decisões e erros (escolhas 3 e 4): o que o `montar` escreve e a trava refaz --------------------------------------
+
+def palavras_do_livro(livro: Livro, numero: str) -> str | None:
+    """As palavras do Samuel da decisão: a coluna "palavras" da linha do Livro, como está (None se não existe).
+
+    O lugar único da cópia (escolha 3): o `montar` escreve isto ao lado do número e a trava compara letra por letra.
+    """
+    colunas = livro.colunas(numero)
+    return colunas[2] if len(colunas) > 2 else None
+
+
+def linha_da_decisao(numero: str, livro: Livro) -> str | None:
+    """A linha que o `montar` escreve nas Decisões: "- D-nnn: <palavras>" (None se o número não está no Livro)."""
+    palavras = palavras_do_livro(livro, numero)
+    return None if palavras is None else f"- {numero}: {palavras}"
+
+
+ITEM_DECISAO = re.compile(r"^- (D-\d{3,})(?:: (.*))?$")
+SEM_ERROS = "- Nenhum erro da tabela para este Dentro e este tipo de serviço."
+
+
+def linhas_dos_erros(dentro: list[str], tipo: str, raiz: Path) -> tuple[list[str], list[str]]:
+    """As linhas que o `montar` escreve em "Erros possíveis" e a trava refaz: (linhas, avisos da tabela dos arquivos).
+
+    Chama `erros.erros_possiveis` (o passo 3; não copia a regra). A pasta é a principal (`raiz`), a mesma nos dois.
+    `erros.Recusado` sobe para quem chama (tipo desconhecido, Dentro vazio, dados que não passam).
+    """
+    lista, avisos = erros.erros_possiveis(dentro, tipo, raiz)
+    return ([f"- {e['codigo']}: {e['nome']}" for e in lista] or [SEM_ERROS]), avisos
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -293,7 +440,7 @@ def ler_cabecalho(corpo: str | None) -> Cabecalho:
 
 @dataclass
 class Resultado:
-    """O que a conferência achou. `recusas` barram; `pendentes` não barram (ditos sempre); `lido` = o que leu do git."""
+    """O que a conferência achou. `recusas` barram; `pendentes` não barram (ditos sempre); `lido` = o que leu."""
 
     ordem: Path
     recusas: list[str] = field(default_factory=list)
@@ -326,7 +473,7 @@ class PedidoDoAgente:
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# A conferência
+# Onde as coisas estão (a pasta principal, "o que é uma ordem", "o arquivo existe")
 # ----------------------------------------------------------------------------------------------------------------------
 
 def pasta_principal(pasta: Path | str) -> Path:
@@ -335,27 +482,76 @@ def pasta_principal(pasta: Path | str) -> Path:
     O git diz a pasta comum (`rev-parse --git-common-dir`, o `.git` da pasta principal); a pasta principal é a de cima
     dela. Vista de uma cópia de trabalho ou da própria pasta principal, é a mesma. `GitFalhou` se o git não responde.
     """
-    # Pendência dita (volta 1): `_rodar` vira função pública da `conversa_com_o_git.py` depois da junção do passo 1.
+    # Pendência dita (volta 1): `_rodar` vira função pública da `conversa_com_o_git.py`, que é de outro passo.
     comum = git._rodar(pasta, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip()
     return Path(comum).resolve().parent
 
 
-def raiz_da_ordem(arquivo: Path) -> tuple[Path | None, str | None]:
-    """A raiz que vale para a ordem: a pasta principal; e a ordem tem de estar em `relatorios/` dela (volta 3, N2).
+def _pasta_principal_da_ordem(arquivo: Path) -> Path:
+    """A pasta principal do repositório onde a ordem está: a primeira pasta que existe, subindo a partir dela (a ordem
+    que não existe também é julgada por `e_ordem`, que diz "não existe"). `GitFalhou` fora de um repositório.
+    A leitura única do lugar da ordem para `conferir`, `montar`, `fechar` e `conferir_entrega`."""
+    pasta = Path(arquivo).absolute().parent
+    while not pasta.is_dir() and pasta != pasta.parent:
+        pasta = pasta.parent
+    git.raiz_do_repositorio(pasta)
+    return pasta_principal(pasta)
 
-    Devolve (raiz, problema). Ordem fora de `relatorios/` da pasta principal (em `docs/`, ou dentro de uma cópia de
-    trabalho, onde o agente pode mudar o Livro) é recusada: ela ficaria invisível para as outras ordens. O Livro, as
-    ordens abertas, os papéis e as regras são sempre os da pasta principal. Arriscado: aceitar outro lugar.
-    """
+
+def _ler_a_ordem(arquivo: Path, r: Resultado) -> tuple[Path, str] | None:
+    """A pasta principal e o texto da ordem (a quebra de linha do Windows vira "\\n"), ou None com a recusa em `r`:
+    fora do git, não é ordem (`e_ordem`), ou não deu para ler. Usada pelos quatro comandos que leem uma ordem."""
     try:
-        git.raiz_do_repositorio(arquivo.parent)
-        raiz = pasta_principal(arquivo.parent)
+        raiz = _pasta_principal_da_ordem(arquivo)
     except git.GitFalhou as e:
-        return None, f"a ordem não está numa cópia do git: {e}"
-    if not Path(arquivo).resolve().is_relative_to((raiz / "relatorios").resolve()):
-        return raiz, (f"a ordem de serviço tem de estar em relatorios/ da pasta principal ({raiz}), e está em "
-                      f"{Path(arquivo).resolve()}")
-    return raiz, None
+        r.recusas.append(f"a ordem não está numa cópia do git: {e}")
+        return None
+    problema = e_ordem(arquivo, raiz)
+    if problema:
+        r.recusas.append(problema)
+        return None
+    try:
+        return raiz, arquivo.read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        r.recusas.append(f"não deu para ler a ordem: {e}")
+        return None
+
+
+NOME_DE_ORDEM = re.compile(r"^ORDEM-.+\.md$")
+
+
+def _nome_no_disco(arquivo: Path) -> str | None:
+    """O nome do arquivo como está no disco (no Windows, `ordem-a.md` e `ORDEM-a.md` abrem o mesmo arquivo)."""
+    try:
+        nomes = os.listdir(arquivo.parent)
+    except OSError:
+        return None
+    if arquivo.name in nomes:
+        return arquivo.name
+    iguais = [n for n in nomes if n.casefold() == arquivo.name.casefold()]
+    return iguais[0] if len(iguais) == 1 else None
+
+
+def e_ordem(arquivo: Path | str, raiz: Path) -> str | None:
+    """"O que é uma ordem" (escolha 7; achado M1 da volta 3): None se é, senão o porquê.
+
+    Uma função só, usada pelo gancho (o arquivo que o pedido cita) e pela busca das ordens abertas: um arquivo de
+    verdade (não atalho), com o nome **no disco** `ORDEM-<algo>.md`, dentro de `relatorios/` da pasta principal
+    (`raiz`). Qualquer outro arquivo não é ordem: o gancho recusa e a busca não o vê (e por isso não há como uma ordem
+    ficar invisível para as outras).
+    """
+    arquivo = Path(arquivo)
+    if not arquivo.is_file():
+        return f"a ordem de serviço citada não existe: {arquivo}"
+    if arquivo.is_symlink():
+        return f"a ordem de serviço é um atalho, não um arquivo: {arquivo}"
+    nome = _nome_no_disco(arquivo)
+    if nome is None or not NOME_DE_ORDEM.match(nome):
+        return f"o arquivo {nome or arquivo.name} não é uma ordem de serviço (o nome tem de ser ORDEM-<nome>.md)"
+    if not arquivo.resolve().is_relative_to((Path(raiz) / "relatorios").resolve()):
+        return (f"a ordem de serviço tem de estar em relatorios/ da pasta principal ({raiz}), e está em "
+                f"{arquivo.resolve()}")
+    return None
 
 
 def _ramo_existe(raiz: Path, ramo: str) -> str | None:
@@ -375,15 +571,11 @@ def _existe_na_pasta(pasta: Path, caminho: str) -> bool:
 
 @dataclass
 class Lugares:
-    """Onde um arquivo citado pela ordem pode existir (volta 2, achado G2): o lugar único de "o arquivo existe".
+    """Onde um arquivo citado pela ordem pode existir (volta 2, G2): o lugar único de "o arquivo existe".
 
-    São três: a pasta principal (onde as ordens e os documentos da gerente moram), a cópia de trabalho do Cabeçalho e o
-    ramo do Cabeçalho (lido do git: os arquivos de uma volta ou de uma conferência existem lá, e não na pasta
-    principal). Basta um. Lugar que não existe (cópia ou ramo ainda não criados) fica de fora, sem recusa aqui: o
-    Cabeçalho já recusa. Usado pelo Dentro, pelo "Onde mora", pelos testes citados e pelo Guia de leitura.
-
-    Arriscado: tirar um dos três lugares (volta a recusar à toa) ou acrescentar outro (aceita arquivo que o agente não
-    vai achar).
+    São três: a pasta principal, a cópia de trabalho do Cabeçalho e o ramo do Cabeçalho (lido do git: os arquivos de uma
+    volta ou de uma conferência existem lá, e não na pasta principal). Basta um. Lugar que não existe fica de fora, sem
+    recusa aqui (o Cabeçalho já recusa). Arriscado: tirar um dos três (recusa à toa) ou acrescentar outro.
     """
 
     raiz: Path
@@ -392,23 +584,21 @@ class Lugares:
     _do_ramo: list[str] | None = field(default=None, repr=False)
 
     @classmethod
-    def da_ordem(cls, raiz: Path, cab: "Cabecalho") -> "Lugares":
+    def da_ordem(cls, raiz: Path, cab: Cabecalho) -> "Lugares":
         """Os lugares que o Cabeçalho da ordem diz (só os que existem)."""
-        copia = Path(cab.copia) if cab.copia and Path(cab.copia).is_dir() else None
-        ramo = _ramo_existe(raiz, cab.ramo) if cab.ramo else None
+        copia = Path(cab.copia) if cab.copia and Path(cab.copia).is_absolute() and Path(cab.copia).is_dir() else None
+        ramo = _ramo_existe(raiz, cab.ramo) if _ramo_valido(cab.ramo) else None
         return cls(Path(raiz), copia, ramo)
 
     def _arquivos_do_ramo(self) -> list[str]:
         """Todos os arquivos do ramo, lidos do git uma vez (`git ls-tree -r`). `GitFalhou` se o git não responde."""
         if self._do_ramo is None:
-            # Pendência dita (volta 1): `_rodar` vira função pública da `conversa_com_o_git.py` quando o passo 1, dono
-            # do arquivo, for juntado.
             self._do_ramo = git._lista_z(git._rodar(self.raiz, "ls-tree", "-r", "--name-only", "-z", self.ramo).stdout)
         return self._do_ramo
 
     def existe(self, caminho: str) -> bool:
         """O caminho (arquivo, pasta ou padrão com "*") existe em algum dos três lugares?"""
-        caminho = caminho.removeprefix("novo:")
+        caminho = tabela_arquivos.separar_novo(caminho)[1]
         if not caminho.endswith("*"):
             caminho = caminho.rstrip("/")
         if any(p is not None and _existe_na_pasta(p, caminho) for p in (self.raiz, self.copia)):
@@ -420,11 +610,27 @@ class Lugares:
             return any(fnmatch(n, caminho) for n in nomes)
         return any(n == caminho or n.startswith(caminho + "/") for n in nomes)
 
+    def atalho_no_caminho(self, caminho: str) -> str | None:
+        """O pedaço do caminho que é atalho (junção ou link) na pasta principal ou na cópia, ou None (P1).
+
+        Por um atalho, o mesmo arquivo tem dois nomes, e o "em comum" não vê. Só o Dentro é conferido (é o que se
+        compara); `modelos/` e `gabarito/paginas/` das cópias são junções e podem estar no Guia de leitura.
+        """
+        partes = [p for p in tabela_arquivos.separar_novo(caminho)[1].split("/") if p and "*" not in p]
+        for base in (self.raiz, self.copia):
+            if base is None:
+                continue
+            for i in range(1, len(partes) + 1):
+                p = Path(base, *partes[:i])
+                if p.is_symlink() or (hasattr(p, "is_junction") and p.is_junction()):
+                    return "/".join(partes[:i])
+        return None
+
 
 def _forma(caminho: str) -> str:
-    """O caminho do jeito único de comparar: limpo por `caminho_do_dentro` (volta 3, N1: `..`, `./`, `//`, barra
-    invertida) e em minúsculas (no Windows, maiúscula e minúscula são o mesmo arquivo; volta 2, M1)."""
-    limpo, _ = caminho_do_dentro(caminho.removeprefix("novo:"))
+    """O caminho do jeito único de comparar: limpo por `caminho_da_lista` e em minúsculas (no Windows, maiúscula e
+    minúscula são o mesmo arquivo; volta 2, M1)."""
+    limpo, _, _ = caminho_da_lista(caminho.removeprefix(tabela_arquivos.PREFIXO_NOVO))
     return limpo.lower()
 
 
@@ -432,7 +638,7 @@ def coberto(caminho: str, permitidos: list[str]) -> bool:
     """O lugar único de "este arquivo está dentro desta lista" da trava (o "em comum" e a entrega).
 
     Prepara os dois lados (`_forma`) e chama `pedido.coberto`, a regra do pacote (que não muda). Um caminho da lista
-    sem "*" e sem "/" no fim vale também como pasta: `regras_dos_agentes` cobre `regras_dos_agentes/x.py` (achado M1).
+    sem "*" e sem "/" no fim vale também como pasta: `regras_dos_agentes` cobre `regras_dos_agentes/x.py` (M1).
     """
     lista = []
     for p in permitidos:
@@ -447,7 +653,7 @@ def em_comum(a: str, b: str) -> bool:
     """Dois caminhos do Dentro podem ser o mesmo arquivo? (mesmo arquivo; pasta que contém; padrão com "*").
 
     Dois padrões com "*" contam como em comum quando a parte fixa de um começa com a do outro: prefere o falso alarme ao
-    arquivo partilhado por dois agentes (D-891). Os dois lados passam por `coberto` (maiúscula e barra final, M1).
+    arquivo partilhado por dois agentes (D-891).
     """
     a, b = _forma(a), _forma(b)
     if coberto(a, [b]) or coberto(b, [a]):
@@ -457,169 +663,382 @@ def em_comum(a: str, b: str) -> bool:
         fixo_a.startswith(fixo_b) or fixo_b.startswith(fixo_a))
 
 
-@dataclass
-class OrdemAberta:
-    """Outra ordem aberta: o arquivo, o ramo, o Dentro (ou o problema de leitura), por que conta como aberta e, se a
-    linha "Fechada" está mal escrita (mais de uma), o problema dela (volta 3, N5: recusa como o Dentro ilegível)."""
-
-    arquivo: Path
-    ramo: str
-    dentro: Dentro
-    por_que: str = ""
-    fechada_mal_escrita: str = ""
-
+# ----------------------------------------------------------------------------------------------------------------------
+# A linha "Fechada" e as ordens abertas
+# ----------------------------------------------------------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class Fechamento:
-    """O que `fechamento` achou: fechada?, por que não, e o problema de escrita (mais de uma linha "Fechada")."""
+    """O que `fechamento` achou: fechada?, e por que não."""
 
     fechada: bool
     por_que: str = ""
-    mal_escrita: str = ""
 
 
-def _fora_de_bloco_de_codigo(texto: str) -> str:
-    """O texto sem os blocos de código (entre linhas de três crases ou três tis): exemplo não é linha de verdade (N5)."""
-    return re.sub(r"^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", "", texto, flags=re.M | re.S)
+def _conferir_o_fechamento(raiz: Path, cab: Cabecalho, commit: str) -> str | None:
+    """As regras do git para um commit fechar a ordem (volta 2, G1; volta 3, N6): None se fecha, senão o porquê.
+
+    O commit existe; está no ramo único; a ponta do ramo da ordem está dentro dele (o ramo não andou depois); a partida
+    do Cabeçalho vem antes dele e não é ele. Usada pela trava (`fechamento`) e pelo comando `fechar` (a mesma regra).
+    """
+    if not _ramo_valido(cab.ramo) or not _e_numero_de_commit(cab.partida):
+        return "o Cabeçalho não diz o ramo e o commit de partida na forma do modelo"
+    if not git.existe_commit(raiz, commit):
+        return f"o commit {commit} não existe"
+    if not git.existe_commit(raiz, VERSAO_DE_TESTE):
+        return f"o ramo único {VERSAO_DE_TESTE} não existe neste repositório"
+    if not git.e_ancestral(raiz, commit, VERSAO_DE_TESTE):
+        return f"o commit {commit} não está no ramo único {VERSAO_DE_TESTE}"
+    nome_do_ramo = _ramo_existe(raiz, cab.ramo)
+    if nome_do_ramo is None:
+        return f"o ramo {cab.ramo} da ordem não existe"
+    if cab.ramo != VERSAO_DE_TESTE and not git.e_ancestral(raiz, nome_do_ramo, commit):
+        return f"o ramo {cab.ramo} andou depois do commit {commit}"
+    if not git.existe_commit(raiz, cab.partida):
+        return f"o commit de partida {cab.partida} não existe"
+    if (git.commit_completo(raiz, cab.partida) == git.commit_completo(raiz, commit)
+            or not git.e_ancestral(raiz, cab.partida, commit)):
+        return f"o commit {commit} não vem depois da partida da ordem ({cab.partida})"
+    return None
 
 
-def _entrou_no_ramo_unico(raiz: Path, arquivo: Path) -> str | None:
-    """O commit em que o arquivo da ordem entrou no ramo único (o primeiro em que ele existe nele), ou None."""
-    rel = Path(arquivo).resolve().relative_to(Path(raiz).resolve()).as_posix()
-    saida = git._rodar(raiz, "log", "--diff-filter=A", "--format=%H", VERSAO_DE_TESTE, "--", rel).stdout.split()
-    return saida[-1] if saida else None
+def fechamento(raiz: Path, ordem_lida: Ordem) -> Fechamento:
+    """A ordem está fechada? Só a última linha conta (escolha 6), e só se o git confirma (`_conferir_o_fechamento`).
 
-
-# A linha que fecha a ordem (resposta da gerente à pergunta P-B da volta 2): "**Fechada:** <data> — commit <número>".
-# Em linha própria (pode ser item de lista), com o rótulo em negrito: a palavra "fechada" no meio de um texto não conta.
-FECHADA = re.compile(r"^\s*(?:[-*]\s+)?\*\*\s*Fechada\s*:\s*\*\*\s*(.*)$", re.I | re.M)
-
-
-def fechamento(raiz: Path, arquivo: Path, texto: str, ramo: str, nome_do_ramo: str) -> Fechamento:
-    """A ordem está fechada? Volta 2, achado G1: a regra de "ordem aberta"; volta 3, N5 e N6.
-
-    O git sozinho não separa "ramo que ainda não começou" de "ramo juntado sem commit de junção" (a junção de 30/11) nem
-    fecha uma ordem feita no próprio ramo único. Por isso a ordem fica aberta até ter a linha "Fechada", e a linha só
-    vale se o git confirma: o commit existe, está no ramo único, e a ponta do ramo da ordem está dentro dele (o ramo não
-    andou depois de fechar). Uma ordem feita no próprio ramo único não tem ponta própria: basta o commit estar nele.
-    N5: só conta a linha fora de bloco de código; mais de uma linha é problema de escrita (quem chama recusa: "deixe
-    uma só"). N6: o commit tem de vir depois da partida da ordem (a partida está na história dele, e ele não é ela). A
-    partida é o número do Cabeçalho (`ler_partida`); sem número ("a ponta do ...", "o commit desta ordem", ou sem a
-    linha), é o commit em que a ordem entrou no ramo único (a ordem é guardada lá antes de o agente abrir).
     Arriscado: aceitar a linha sem o git confirmar (volta a dar como fechado o que não foi conferido, §11.12).
     """
-    linhas = FECHADA.findall(_fora_de_bloco_de_codigo(texto))
-    if not linhas:
-        return Fechamento(False, "não tem a linha **Fechada:** <data> — commit <número>")
-    if len(linhas) > 1:
-        return Fechamento(False, "tem mais de uma linha **Fechada:**",
-                          "tem mais de uma linha **Fechada:** (fora de bloco de código): deixe uma só")
-    numero = re.search(r"commit\s*`?\s*([0-9a-f]{7,40})\b", linhas[0], re.I)
-    if not numero:
-        return Fechamento(False, "a linha **Fechada:** não diz o commit (\"commit <número>\")")
-    commit = numero.group(1)
-    if not git.existe_commit(raiz, commit):
-        return Fechamento(False, f"o commit {commit} da linha **Fechada:** não existe")
-    if not git.e_ancestral(raiz, commit, VERSAO_DE_TESTE):
-        return Fechamento(False, f"o commit {commit} da linha **Fechada:** não está no ramo único {VERSAO_DE_TESTE}")
-    if ramo != VERSAO_DE_TESTE and not git.e_ancestral(raiz, nome_do_ramo, commit):
-        return Fechamento(False, f"o ramo {ramo} andou depois do commit {commit} da linha **Fechada:**")
-    cab = ler_cabecalho(campos_da_ordem(texto)["Cabeçalho"])
-    lida = ler_partida(cab.partida)
-    partida = lida.numero if lida.numero and git.existe_commit(raiz, lida.numero) else (
-        None if lida.numero else _entrou_no_ramo_unico(raiz, arquivo))
-    if partida is None:
-        return Fechamento(False, "não deu para saber a partida da ordem (o número do Cabeçalho não existe, ou a ordem "
-                                 "não está guardada no ramo único)")
-    if (git.commit_completo(raiz, partida) == git.commit_completo(raiz, commit)
-            or not git.e_ancestral(raiz, partida, commit)):
-        return Fechamento(False, f"o commit {commit} da linha **Fechada:** não vem depois da partida da ordem "
-                                 f"({partida[:12]})")
-    return Fechamento(True)
+    if ordem_lida.fechada is None:
+        return Fechamento(False, "não tem a linha **Fechada:** no fim (escrita pelo comando fechar)")
+    cab = ler_cabecalho(ordem_lida.campos["Cabeçalho"])
+    problema = _conferir_o_fechamento(raiz, cab, ordem_lida.fechada[1])
+    return Fechamento(problema is None, problema or "")
+
+
+@dataclass
+class OrdemAberta:
+    """Outra ordem aberta: o arquivo, o ramo, o Dentro, por que conta como aberta e, se a trava não a lê, o problema."""
+
+    arquivo: Path
+    ramo: str
+    dentro: Lista
+    por_que: str = ""
+    nao_le: str = ""
 
 
 def ordens_abertas(raiz: Path, menos: Path) -> list[OrdemAberta]:
-    """As ordens `ORDEM*.md` de `relatorios/` que estão abertas: o ramo existe e a ordem não está fechada (`fechamento`).
+    """As ordens (`e_ordem`) de `relatorios/` da pasta principal que estão abertas, menos a própria (`menos`).
 
-    A própria ordem (`menos`) fica de fora. Ordem sem ramo no Cabeçalho, ou cujo ramo não existe (ainda não foi criado,
-    ou foi apagado), não tem agente trabalhando: não conta. Ramo único ausente: `GitFalhou` (quem chama recusa, nunca
-    "passou"). Volta 2 (G1): saiu o "fechada = o ramo já entrou no ramo único" e o remendo da "mesma ponta".
+    Aberta: o ramo do Cabeçalho existe e a ordem não está fechada (`fechamento`). Ordem cujo ramo não existe (ainda não
+    criado, ou apagado) não tem agente trabalhando: não conta. Ordem cujo Cabeçalho ou Dentro a trava não lê (inclusive
+    as do formato antigo) conta como aberta e ilegível: quem chama recusa (nunca "passou" por não ter lido). Ramo único
+    ausente: `GitFalhou`.
     """
     if not git.existe_commit(raiz, VERSAO_DE_TESTE):
         raise git.GitFalhou(f"o ramo único {VERSAO_DE_TESTE} não existe neste repositório")
     abertas = []
-    for arquivo in sorted((Path(raiz) / "relatorios").rglob("ORDEM*.md")):
-        if arquivo.resolve() == Path(menos).resolve():
+    for arquivo in sorted((Path(raiz) / "relatorios").rglob("*.md")):
+        if arquivo.resolve() == Path(menos).resolve() or e_ordem(arquivo, raiz) is not None:
             continue
-        texto = arquivo.read_text(encoding="utf-8", errors="replace")
-        cab = ler_cabecalho(campos_da_ordem(texto)["Cabeçalho"])
-        if not cab.ramo:
+        try:
+            lida = ler_ordem(arquivo.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError) as e:
+            abertas.append(OrdemAberta(arquivo, "", Lista(), nao_le=f"não deu para ler: {e}"))
             continue
-        nome = _ramo_existe(raiz, cab.ramo)
-        if nome is None:
+        cab = ler_cabecalho(lida.campos["Cabeçalho"])
+        if not _ramo_valido(cab.ramo):
+            abertas.append(OrdemAberta(arquivo, "", Lista(), nao_le="o Cabeçalho não está na forma do modelo (ramo)"))
             continue
-        f = fechamento(raiz, arquivo, texto, cab.ramo, nome)
+        if _ramo_existe(raiz, cab.ramo) is None:
+            continue
+        f = fechamento(raiz, lida)
         if f.fechada:
             continue
-        abertas.append(OrdemAberta(arquivo, cab.ramo, ler_dentro(campos_da_ordem(texto)["Dentro"]), f.por_que,
-                                   f.mal_escrita))
+        dentro = ler_dentro(lida.campos["Dentro"])
+        nao_le = dentro.problemas[0] if dentro.problemas else ("" if dentro.caminhos else "o Dentro está vazio")
+        abertas.append(OrdemAberta(arquivo, cab.ramo, dentro, f.por_que, nao_le))
     return abertas
 
 
-def _conferir_campos(campos: dict[str, str | None], r: Resultado) -> None:
-    """Forma: cada campo existe e não está vazio (E15: "—", "a fazer", "ver acima" contam como vazio)."""
-    for campo in CAMPOS:
-        corpo = campos[campo.nome]
-        if corpo is None:
-            r.recusas.append(f"falta o campo \"{campo.nome}\"")
-        elif formulario.vazio(corpo):
-            r.recusas.append(f"o campo \"{campo.nome}\" está vazio (ou só com \"—\", \"a fazer\", \"ver acima\", ou "
-                             "\"não se aplica\" sem o motivo)")
+# ----------------------------------------------------------------------------------------------------------------------
+# A conferência de cada forma
+# ----------------------------------------------------------------------------------------------------------------------
+
+def passos_do_plano(raiz: Path) -> list[str]:
+    """A lista fechada do "Passo do plano" (escolha 1): os títulos "### Passo N — ..." e "### FASE N — ..." dos
+    arquivos do plano da pasta principal, sem o que está entre parênteses no fim. Lida do arquivo, não escrita à mão."""
+    saida: list[str] = []
+    for nome in ARQUIVOS_DO_PLANO:
+        caminho = Path(raiz) / nome
+        if caminho.exists():
+            saida += [m.group(1).strip() for m in TITULO_DE_PASSO.finditer(caminho.read_text(encoding="utf-8"))]
+    return saida
 
 
-def _conferir_passo(corpo: str, r: Resultado) -> None:
-    n = _normal(corpo)
-    passos = [int(x) for x in re.findall(r"\bpasso\s+(\d+)", n)]
-    if passos and passos[0] not in PASSOS_DO_PLANO:
-        r.recusas.append(f"Passo do plano: o passo {passos[0]} não existe no plano da construção (0 a 7)")
-    elif not passos and "fora dos passos" not in n:
-        r.recusas.append("Passo do plano: diga \"Passo N\" (0 a 7) ou \"fora dos passos\" com o porquê")
+def papeis(raiz: Path) -> list[str]:
+    """Os papéis de agente que existem (os arquivos de `.claude/agents/` da pasta principal)."""
+    return sorted(p.stem for p in (Path(raiz) / PASTA_DOS_PAPEIS).glob("*.md"))
 
 
-def _conferir_regra_ou_objetivo(texto: str, r: Resultado) -> None:
-    titulos = [_normal(t) for t in pedido.secoes(texto)]
-    tem = [t for t in titulos if t.startswith("a regra do programa") or t.startswith("o objetivo")]
-    if len(tem) > 1:
-        r.recusas.append("a ordem tem \"A regra do programa\" e \"O objetivo\": é conserto ou construção? (um só)")
+def _uma_escolha(nome: str, corpo: str | None, opcoes: list[str] | tuple[str, ...], r: Resultado) -> str | None:
+    """Escolha de uma lista fechada: uma linha só, igual (sem acento e sem maiúscula) a uma das opções."""
+    linhas = _linhas(corpo)
+    if len(linhas) != 1:
+        r.recusas.append(f"{nome}: escreva uma linha só, uma das opções (veja `listas`)")
+        return None
+    valor = _sem_crases(linhas[0])
+    certa = next((o for o in opcoes if _normal(o) == _normal(valor)), None)
+    if certa is None:
+        mostra = "; ".join(opcoes) if len(opcoes) <= 10 else f"{len(opcoes)} opções; veja `listas`"
+        r.recusas.append(f"{nome}: \"{valor}\" não está na lista ({mostra})")
+    return certa
+
+
+def _texto_livre(nome: str, corpo: str | None, r: Resultado) -> bool:
+    """Texto livre (escolha 9 e escolha 3): não vazio (`formulario.vazio`) e sem aspas (`ASPAS`). True se passou."""
+    if formulario.vazio(corpo):
+        r.recusas.append(f"o campo \"{nome}\" está vazio (sem palavra própria: só remissão, enchimento ou ligação)")
+        return False
+    aspas = tem_aspas(corpo or "")
+    if aspas:
+        r.recusas.append(f"o campo \"{nome}\" tem aspas ({' '.join(aspas)}): no texto livre não vai aspa nenhuma; "
+                         "palavra do Samuel só entra pelo campo Decisões")
+        return False
+    return True
 
 
 def _conferir_onde_mora(corpo: str, conserto: bool, lugares: Lugares, r: Resultado) -> None:
-    """No conserto, o arquivo de "Onde mora" existe (`Lugares`)."""
+    """No conserto, o primeiro caminho entre crases de "Onde mora" existe (`Lugares`), ou "a decidir no plano"."""
     if not conserto:
         return
-    citado = _primeiro_entre_crases(corpo)
-    if citado and _parece_caminho(citado) and not lugares.existe(citado):
-        r.recusas.append(f"Onde mora: {citado} não existe")
-    elif not citado and "a decidir no plano" not in _normal(corpo):
+    m = re.search(r"`([^`]+)`", corpo)
+    if m:
+        caminho, _, problema = caminho_da_lista(m.group(1))
+        if problema:
+            r.recusas.append(f"Onde mora: {problema}")
+        elif not lugares.existe(caminho):
+            r.recusas.append(f"Onde mora: {caminho} não existe")
+    elif "a decidir no plano" not in _normal(corpo):
         r.recusas.append("Onde mora: no conserto, diga o arquivo (entre crases) ou \"a decidir no plano\" com o porquê")
 
 
-def _conferir_copias(corpo: str, conserto: bool, r: Resultado) -> None:
-    if conserto and (re.match(r"^\s*n[ãa]o se aplica", corpo, re.I) or not _itens(corpo)):
-        r.recusas.append("Todas as cópias conhecidas: conserto sem a lista das cópias (os achados da vistoria)")
+ITEM_COPIA = re.compile(r"^- `([^`]+)`: ([\w.]+(?:\(\))?)$")
+NAO_SE_APLICA_EM_LINHA = re.compile(r"^Não se aplica: (.+)$")
 
 
-def _conferir_dentro(dentro: Dentro, lugares: Lugares, r: Resultado) -> None:
-    """Cada caminho do Dentro existe (`Lugares`), menos os marcados como novos."""
-    r.recusas += dentro.problemas
-    if not dentro.caminhos and not dentro.problemas:
-        r.recusas.append("Dentro: nenhum caminho entre crases")
+def _conferir_copias(corpo: str | None, conserto: bool, lugares: Lugares, r: Resultado) -> None:
+    """Todas as cópias (escolha 2): "- `arquivo`: função" por linha (o arquivo existe), ou a linha única
+    "Não se aplica: <motivo>" (o motivo é texto livre). No conserto, "Não se aplica" é recusa."""
+    linhas = _linhas(corpo)
+    nao = NAO_SE_APLICA_EM_LINHA.match(linhas[0]) if len(linhas) == 1 else None
+    if nao:
+        if conserto:
+            r.recusas.append("Todas as cópias conhecidas: conserto sem a lista das cópias (os achados da vistoria)")
+        else:
+            _texto_livre("Todas as cópias conhecidas", nao.group(1), r)
+        return
+    if not linhas:
+        r.recusas.append("o campo \"Todas as cópias conhecidas\" está vazio")
+        return
+    for linha in linhas:
+        m = ITEM_COPIA.match(linha)
+        if not m:
+            r.recusas.append(f"Todas as cópias conhecidas: a linha \"{linha.strip()[:80]}\" não está na forma "
+                             "\"- `arquivo`: função\" (ou a linha única \"Não se aplica: <motivo>\")")
+            continue
+        caminho, novo, problema = caminho_da_lista(m.group(1))
+        if problema or novo:
+            r.recusas.append(f"Todas as cópias conhecidas: {problema or 'uma cópia achada não é arquivo novo'}")
+        elif not lugares.existe(caminho):
+            r.recusas.append(f"Todas as cópias conhecidas: {caminho} não existe")
+
+
+def _conferir_lista(nome: str, lista: Lista, lugares: Lugares, livro: Livro, r: Resultado,
+                    aceita_novo: bool = True) -> None:
+    """Uma lista lida (`ler_lista`): os problemas de forma, cada caminho existe (ou é novo), cada número está no Livro."""
+    r.recusas += lista.problemas
+    if not lista.caminhos and not lista.numeros and not lista.problemas:
+        r.recusas.append(f"o campo \"{nome}\" está vazio")
+    for c in lista.caminhos:
+        novo, caminho = tabela_arquivos.separar_novo(c)
+        if novo and not aceita_novo:
+            r.recusas.append(f"{nome}: {caminho} está como novo, mas aqui só vale o que já existe")
+        elif novo and lugares.existe(caminho):
+            r.recusas.append(f"{nome}: {caminho} está como novo e já existe (tire o \"novo:\")")
+        elif not novo and not lugares.existe(caminho):
+            r.recusas.append(f"{nome}: {caminho} não existe (se é arquivo novo, escreva \"novo:\" antes do caminho)")
+    for n in lista.numeros:
+        if not livro.existe(n):
+            r.recusas.append(f"{nome}: {n} não existe no Livro de decisões")
+
+
+def _conferir_dentro(dentro: Lista, lugares: Lugares, livro: Livro, r: Resultado) -> None:
+    """O Dentro: a lista (`_conferir_lista`) e nenhum caminho que passa por um atalho (P1)."""
+    _conferir_lista("Dentro", dentro, lugares, livro, r)
     for c in dentro.caminhos:
-        if not c.startswith("novo:") and not lugares.existe(c):
-            r.recusas.append(f"Dentro: {c} não existe (se é arquivo novo, escreva \"(novo)\" depois do caminho)")
+        atalho = lugares.atalho_no_caminho(c)
+        if atalho:
+            r.recusas.append(f"Dentro: {c} passa pelo atalho {atalho} (o mesmo arquivo teria dois nomes): escreva o "
+                             "caminho de verdade")
 
 
-def _conferir_em_comum(arquivo: Path, cab: Cabecalho, dentro: Dentro, raiz: Path, r: Resultado) -> None:
+def _conferir_cabecalho(cab: Cabecalho, raiz: Path, r: Resultado) -> None:
+    """As sete linhas, cada uma contra a lista fechada ou contra o git (papel, tipo, cópia no ramo, ramo, partida
+    ancestral da ponta do ramo, modelo, esforço)."""
+    r.recusas += cab.problemas
+    if cab.papel is not None and cab.papel not in papeis(raiz):  # o nome do arquivo do papel, exato (D-907)
+        r.recusas.append(f"Cabeçalho: o papel \"{cab.papel}\" não existe em {PASTA_DOS_PAPEIS}/ (D-907: agente sem papel "
+                         "não abre)")
+    if cab.tipo is not None:
+        try:
+            erros.normalizar_tipo(cab.tipo)
+        except erros.Recusado as e:
+            r.recusas.append(f"Cabeçalho: {e}")
+    if cab.modelo is not None and _normal(cab.modelo) not in MODELOS:
+        r.recusas.append(f"Cabeçalho: o modelo \"{cab.modelo}\" não está na lista ({', '.join(MODELOS)})")
+    if cab.esforco is not None and _normal(cab.esforco) not in {_normal(e) for e in ESFORCOS}:
+        r.recusas.append(f"Cabeçalho: o esforço \"{cab.esforco}\" não está na lista ({', '.join(ESFORCOS)})")
+    nome_do_ramo = None
+    if cab.ramo is not None:
+        nome_do_ramo = _ramo_existe(raiz, cab.ramo) if _ramo_valido(cab.ramo) else None
+        if nome_do_ramo is None:
+            r.recusas.append(f"Cabeçalho: o ramo {cab.ramo} não existe")
+    if cab.copia is not None:
+        pasta = Path(cab.copia)
+        if not pasta.is_absolute() or not pasta.is_dir():
+            r.recusas.append(f"Cabeçalho: a cópia de trabalho {cab.copia} não existe")
+        elif nome_do_ramo is not None:
+            try:
+                atual = git.ramo_atual(pasta)
+            except git.GitFalhou as e:
+                atual = f"(não deu para ler: {e})"
+            if atual != cab.ramo:
+                r.recusas.append(f"Cabeçalho: a cópia {cab.copia} está no ramo {atual}, não em {cab.ramo}")
+    if cab.partida is not None:
+        if not _e_numero_de_commit(cab.partida):
+            r.recusas.append(f"Cabeçalho: o commit de partida tem de ser o número do commit, não \"{cab.partida}\"")
+        elif not git.existe_commit(raiz, cab.partida):
+            r.recusas.append(f"Cabeçalho: o commit de partida {cab.partida} não existe")
+        elif nome_do_ramo is not None and not git.e_ancestral(raiz, cab.partida, nome_do_ramo):
+            r.recusas.append(f"Cabeçalho: o commit de partida {cab.partida} não está na história do ramo {cab.ramo}")
+        else:
+            r.lido.append(f"commit de partida {git.commit_completo(raiz, cab.partida)}")
+
+
+def _conferir_decisoes(corpo: str | None, livro: Livro, r: Resultado) -> None:
+    """Decisões (escolha 3): uma por linha, "- D-nnn: <palavras>", as palavras iguais à linha do Livro (o `montar`)."""
+    linhas = _linhas(corpo)
+    if not linhas:
+        r.recusas.append("o campo \"Decisões\" está vazio")
+    for linha in linhas:
+        m = ITEM_DECISAO.match(linha)
+        if not m:
+            r.recusas.append(f"Decisões: a linha \"{linha.strip()[:80]}\" não está na forma \"- D-nnn\"")
+            continue
+        numero, escrito = m.group(1), m.group(2)
+        certa = linha_da_decisao(numero, livro)
+        if certa is None:
+            r.recusas.append(f"Decisões: {numero} não existe no Livro de decisões")
+        elif escrito is None:
+            r.recusas.append(f"Decisões: {numero} sem as palavras do Samuel (rode o montar)")
+        elif linha != certa:
+            r.recusas.append(f"Decisões: as palavras ao lado de {numero} não são as da linha do Livro (rode o montar; "
+                             "ninguém escreve as palavras à mão)")
+
+
+def _conferir_erros(corpo: str | None, dentro: Lista, tipo: str | None, raiz: Path, r: Resultado) -> None:
+    """Erros possíveis (escolha 4): iguais, linha por linha, aos que `linhas_dos_erros` dá para este Dentro e tipo."""
+    if dentro.problemas or not dentro.caminhos or tipo is None:
+        r.recusas.append("Erros possíveis deste serviço: não dá para conferir sem o Dentro e o Tipo de serviço certos")
+        return
+    try:
+        certas, avisos = linhas_dos_erros(dentro.caminhos, tipo, raiz)
+    except erros.Recusado as e:
+        r.recusas.append(f"Erros possíveis deste serviço: a tabela de erros recusou ({e})")
+        return
+    r.lido += [f"aviso da tabela dos arquivos: {a}" for a in avisos]
+    if _linhas(corpo) != certas:
+        r.recusas.append("Erros possíveis deste serviço: a lista não é a que a tabela de erros dá para este Dentro e "
+                         "este tipo de serviço (rode o montar)")
+
+
+def _partes_do_plano(corpo: str | None) -> tuple[dict[str, str], list[str]]:
+    """As quatro partes do Plano (rótulo → texto, as linhas de continuação juntas) e os problemas de forma."""
+    partes: dict[str, str] = {}
+    problemas: list[str] = []
+    atual: str | None = None
+    for linha in _linhas(corpo):
+        m = ITEM_ROTULO.match(linha) or re.match(r"^- \*\*(.+?):\*\*()$", linha)
+        rotulo = next((p for p in PARTES_DO_PLANO if m and _normal(m.group(1)) == _normal(p)), None)
+        if rotulo is not None:
+            if rotulo in partes:
+                problemas.append(f"Plano: a parte \"{rotulo}\" está repetida")
+            partes[rotulo] = m.group(2).strip()
+            atual = rotulo
+        elif atual is None:
+            problemas.append(f"Plano: a linha \"{linha.strip()[:80]}\" vem antes da primeira parte")
+        else:
+            partes[atual] += "\n" + linha
+    lidas = [p for p in PARTES_DO_PLANO if p in partes]
+    for p in PARTES_DO_PLANO:
+        if p not in partes:
+            problemas.append(f"Plano: falta a parte \"{p}\"")
+    if list(partes) != lidas:
+        problemas.append("Plano: as partes fora da ordem do modelo")
+    return partes, problemas
+
+
+def _sim_do_samuel(texto: str) -> tuple[str | None, str | None]:
+    """A parte "Sim do Samuel": (o número, as palavras escritas ao lado ou None)."""
+    m = re.fullmatch(r"(D-\d{3,})(?:: (.*))?", texto.strip(), re.S)
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
+def _conferir_plano(corpo: str | None, conserto: bool, arquivo: Path, raiz: Path, livro: Livro,
+                    r: Resultado) -> None:
+    """O Plano: as quatro partes; as três de texto livre; a crítica no conserto; o "sim" com as palavras do Livro e a
+    linha do Livro citando o caminho desta ordem (volta 2, M3; E14: quem escreve o Livro é a gerente)."""
+    partes, problemas = _partes_do_plano(corpo)
+    r.recusas += problemas
+    for p in PARTES_DO_PLANO[:3]:
+        if p in partes:
+            _texto_livre(f"Plano: {p}", partes[p], r)
+    critica = partes.get("Crítica do plano", "")
+    if conserto and re.match(r"^\s*n[ãa]o\b", critica, re.I):
+        r.recusas.append("Plano: conserto sem crítica do plano (o plano 2.8 vale para todo conserto)")
+    if "Sim do Samuel" not in partes:
+        return
+    numero, escrito = _sim_do_samuel(partes["Sim do Samuel"])
+    if numero is None:
+        r.recusas.append("Plano: o \"Sim do Samuel\" tem de ser o número da decisão do Livro (D-nnn)")
+        return
+    palavras = palavras_do_livro(livro, numero)
+    if palavras is None:
+        r.recusas.append(f"Plano: a decisão {numero} do \"sim\" não existe no Livro")
+        return
+    if escrito is None:
+        r.recusas.append(f"Plano: o \"sim\" {numero} sem as palavras do Samuel (rode o montar)")
+    elif escrito != palavras:
+        r.recusas.append(f"Plano: as palavras ao lado do \"sim\" {numero} não são as da linha do Livro (rode o montar)")
+    rel = arquivo.resolve().relative_to(Path(raiz).resolve()).as_posix()
+    marca = re.compile(rf"(?<![\w./-]){re.escape(rel)}(?![\w.-])")
+    if not marca.search(livro.linhas[numero]):
+        r.recusas.append(f"Plano: a decisão {numero} do \"sim\" não fala desta ordem: a linha do Livro não cita o "
+                         f"caminho {rel} (a pasta só não basta)")
+
+
+def _conferir_gabarito(texto: str, dentro: Lista, raiz: Path, r: Resultado) -> None:
+    """D-890: conserto de imagem (Dentro com etiqueta de imagem) sem página do gabarito citada é recusado."""
+    tags, _ = tabela_arquivos.etiquetas_do_trabalho(dentro.caminhos, raiz)
+    if "IMG" not in tags:
+        return
+    caminho = Path(raiz) / GABARITO
+    paginas = json.loads(caminho.read_text(encoding="utf-8")).get("paginas", {}) if caminho.exists() else {}
+    if not any(re.search(rf"\b{re.escape(p)}\b", texto) for p in paginas):
+        r.recusas.append("falta o passo antes: conserto de imagem sem página do gabarito (D-890; cite a página de "
+                         f"{GABARITO}, ex.: palatino_p005)")
+
+
+def _conferir_em_comum(arquivo: Path, cab: Cabecalho, dentro: Lista, raiz: Path, r: Resultado) -> None:
     """D-891: nenhum arquivo em comum com outra ordem aberta (de outro ramo); ordem aberta ilegível também recusa."""
     try:
         abertas = ordens_abertas(raiz, arquivo)
@@ -631,209 +1050,16 @@ def _conferir_em_comum(arquivo: Path, cab: Cabecalho, dentro: Dentro, raiz: Path
             continue    # mesma obra no mesmo ramo, uma depois da outra (quem fez e quem confere): não é paralela
         nome = outra.arquivo.relative_to(raiz).as_posix()
         aberta = f" (aberta porque {outra.por_que})" if outra.por_que else ""
-        if outra.fechada_mal_escrita:
-            r.recusas.append(f"a ordem {nome} {outra.fechada_mal_escrita}: acerte-a antes")
-            continue
-        if outra.dentro.problemas:
-            r.recusas.append(f"a ordem aberta {nome}{aberta} tem o Dentro num jeito que a trava não lê "
-                             f"({outra.dentro.problemas[0]}): acerte-a ou feche-a antes")
+        if outra.nao_le:
+            r.recusas.append(f"a ordem {nome}{aberta} está num jeito que a trava não lê ({outra.nao_le}): acerte-a ou "
+                             "feche-a antes")
             continue
         for meu in dentro.caminhos:
             for dela in outra.dentro.caminhos:
                 if em_comum(meu, dela):
-                    r.recusas.append(f"arquivo em comum com a ordem aberta {nome}{aberta}: {meu.removeprefix('novo:')}"
-                                     f" × {dela.removeprefix('novo:')} (D-891: a segunda é recusada)")
-
-
-def _conferir_cabecalho(cab: Cabecalho, raiz: Path, r: Resultado) -> None:
-    """As cinco linhas, e cada uma contra o que existe (papel, cópia no ramo, ramo, partida, modelo e esforço)."""
-    faltam = [nome for nome, valor in zip(LINHAS_DO_CABECALHO, (cab.papel, cab.copia, cab.ramo, cab.partida,
-                                                                  cab.texto_do_modelo or None)) if not valor]
-    for nome in faltam:
-        r.recusas.append(f"Cabeçalho: falta a linha \"{nome}\"")
-    if cab.papel and not (Path(raiz) / PASTA_DOS_PAPEIS / f"{cab.papel}.md").exists():
-        r.recusas.append(f"Cabeçalho: o papel \"{cab.papel}\" não existe em {PASTA_DOS_PAPEIS}/ (D-907: agente sem papel "
-                         "não abre)")
-    nome_do_ramo = _ramo_existe(raiz, cab.ramo) if cab.ramo else None
-    if cab.ramo and nome_do_ramo is None:
-        r.recusas.append(f"Cabeçalho: o ramo {cab.ramo} não existe")
-    if cab.copia:
-        pasta = Path(cab.copia)
-        if not pasta.is_dir():
-            r.recusas.append(f"Cabeçalho: a cópia de trabalho {cab.copia} não existe")
-        elif cab.ramo:
-            try:
-                atual = git.ramo_atual(pasta)
-            except git.GitFalhou as e:
-                atual = f"(não deu para ler: {e})"
-            if atual != cab.ramo:
-                r.recusas.append(f"Cabeçalho: a cópia {cab.copia} está no ramo {atual}, não em {cab.ramo}")
-    if cab.partida:
-        partida = ler_partida(cab.partida)
-        if partida.numero:
-            if not git.existe_commit(raiz, partida.numero):
-                r.recusas.append(f"Cabeçalho: o commit de partida {partida.numero} não existe")
-            else:
-                r.lido.append(f"commit de partida {git.commit_completo(raiz, partida.numero)}")
-        elif partida.ramo:
-            nome = _ramo_existe(raiz, partida.ramo)
-            if nome is None:
-                r.recusas.append(f"Cabeçalho: o commit de partida é a ponta de {partida.ramo}, que não existe")
-            else:
-                r.lido.append(f"commit de partida = ponta de {nome} em {datetime.now():%d/%m/%Y %H:%M}: "
-                              f"{git.commit_completo(raiz, nome)}")
-        else:
-            r.recusas.append("Cabeçalho: o commit de partida tem de ser um número de commit ou \"a ponta do `<ramo>`\"")
-    if cab.texto_do_modelo:
-        if cab.modelo is None:
-            r.recusas.append("Cabeçalho: \"Modelo e esforço\" não diz o modelo (Opus, Sonnet, Haiku ou Fable)")
-        if not cab.esforcos:
-            r.recusas.append("Cabeçalho: \"Modelo e esforço\" não diz o esforço (baixo, médio, alto, xhigh ou máximo)")
-        if cab.modelo == "fable" and not NUMERO.search(cab.texto_do_modelo):
-            r.recusas.append("Cabeçalho: Fable só com a autorização do Samuel (cite a decisão do Livro, D-726)")
-
-
-def _citacoes(texto: str) -> list[str]:
-    """Os trechos entre aspas retas ou curvas com 12 letras ou mais (as palavras do Samuel).
-
-    As aspas são lidas aos pares, na ordem (abre, fecha), e só depois filtradas pelo tamanho (volta 2, M2): antes, a
-    busca começava em qualquer aspa e, em `"pode": os 3 testes esperam "barrado"`, pegava o texto ENTRE as duas citações.
-    """
-    pares = re.findall(r"\"([^\"]*)\"|“([^”]*)”", texto)
-    return [a or b for a, b in pares if len(a or b) >= 12]
-
-
-def _junta(texto: str) -> str:
-    """Sem "*", aspas de qualquer tipo como uma só (a ordem troca " por ' ao citar dentro de aspas) e um espaço só."""
-    for aspa in "\"“”‘’":
-        texto = texto.replace(aspa, "'")
-    return " ".join(texto.replace("*", "").split())
-
-
-def _palavras_no_livro(livro: Livro, numero: str, palavras: str) -> bool:
-    """As palavras estão escritas na própria linha do Livro da decisão? (volta 3, N3, escolha da gerente)
-
-    Nenhum arquivo citado pela linha (CLAUDE.md, ONDE-PAREI, ordem, relatório) vale como fonte: só a linha. Saiu a
-    "fonte" das voltas 1 e 2 e o remendo pelo nome do arquivo. Quem quer citar um pedaço usa "[...]" (cada pedaço é
-    conferido sozinho). Arriscado: voltar a aceitar arquivo citado (a frase do CLAUDE.md passa como do Samuel).
-    """
-    return _junta(palavras) in _junta(livro.linhas.get(numero, ""))
-
-
-def _conferir_decisoes(corpo: str, livro: Livro, r: Resultado) -> None:
-    """Cada número existe no Livro; as palavras entre aspas de um pedaço (item ou parágrafo, `_pedacos`) estão na
-    própria linha de um dos números do mesmo pedaço (N3). Pedaço sem número do Livro não tem as aspas conferidas."""
-    numeros = NUMERO.findall(corpo)
-    if not numeros:
-        r.recusas.append("Decisões: nenhuma decisão do Livro citada (D-nnn)")
-    for n in sorted(set(numeros)):
-        if not livro.existe(n):
-            r.recusas.append(f"Decisões: {n} não existe no Livro de decisões")
-    for item in _pedacos(corpo):
-        do_item = [n for n in NUMERO.findall(item) if livro.existe(n)]
-        if not do_item:
-            continue
-        for citacao in _citacoes(item):
-            pedacos = [p.strip(" .,;") for p in re.split(r"\[\s*\.\.\.\s*\]|\[…\]", citacao) if len(p.strip()) >= 8]
-            for p in pedacos:
-                if not any(_palavras_no_livro(livro, n, p) for n in do_item):
-                    r.recusas.append(f"Decisões: as palavras \"{p[:60]}\" não estão no Livro em {', '.join(do_item)} "
-                                     "(copie do Livro)")
-
-
-def _conferir_testes_citados(corpo: str, lugares: Lugares, r: Resultado) -> None:
-    """Os testes citados em "O que já está escolhido e testado" existem (`Lugares`)."""
-    for t in re.findall(r"`(tests/[^`\s]+?\.py)(?:::[^`]*)?`", corpo):
-        if not lugares.existe(t):
-            r.recusas.append(f"O que já está escolhido e testado: o teste {t} não existe")
-
-
-def _conferir_erros(corpo: str, raiz: Path, r: Resultado) -> None:
-    codigos = sorted(set(re.findall(r"\bE\d{2}\b", corpo)))
-    if not codigos:
-        r.recusas.append("Erros possíveis deste serviço: nenhum erro da tabela citado (E01 a E31)")
-        return
-    tabela = Path(raiz) / TABELA_DE_ERROS
-    if not tabela.exists():
-        r.recusas.append(f"não deu para conferir os erros citados: {TABELA_DE_ERROS} não existe")
-        return
-    existentes = set(re.findall(r"^\|\s*(E\d{2})\s*\|", tabela.read_text(encoding="utf-8"), re.M))
-    for c in codigos:
-        if c not in existentes:
-            r.recusas.append(f"Erros possíveis deste serviço: {c} não existe na tabela de erros")
-    r.pendentes.append("os erros que o programa do passo 3 lista para este Dentro e este tipo de serviço (espera a "
-                       "junção do passo 3: `erros.erros_possiveis`)")
-
-
-def _conferir_guia(corpo: str, lugares: Lugares, r: Resultado) -> None:
-    """Os caminhos citados no Guia de leitura existem (`Lugares`), menos os marcados como novos."""
-    for item in re.split(r"\n|(?<=\.)\s+(?=\d+\.)", corpo):
-        if re.search(MARCA_DE_NOVO, item, re.I):
-            continue
-        for c in re.findall(r"`([^`]+)`", item):
-            # Só o caminho a partir da pasta do projeto (a primeira pasta existe num dos lugares): "conferencia/x.md",
-            # escrito depois de uma pasta citada antes, não dá para saber onde fica, e não é recusado (E16).
-            primeira = c.split("/")[0]
-            if ("/" in c and _parece_caminho(c) and not re.match(r"^[A-Za-z]:", c)
-                    and lugares.existe(primeira) and not lugares.existe(c)):
-                r.recusas.append(f"Guia de leitura: {c} não existe")
-
-
-def _conferir_prova(corpo: str, r: Resultado) -> None:
-    if not re.search(r"`[^`]+`", corpo):
-        r.recusas.append("Prova que falha antes e passa depois: diga o nome do teste ou do programa, entre crases")
-
-
-def _conferir_tamanho(corpo: str, r: Resultado) -> None:
-    if not re.search(r"\b(curta|completa)\b", _normal(corpo)):
-        r.recusas.append("Tamanho da conferência: diga \"curta\" ou \"completa\"")
-
-
-def _conferir_plano(corpo: str, conserto: bool, arquivo: Path, raiz: Path, livro: Livro, r: Resultado) -> None:
-    """Completo, resumo, crítica e o "sim" (o número do Livro cuja linha fala desta ordem ou da pasta dela; E14)."""
-    n = _normal(corpo)
-    if "completo" not in n:
-        r.recusas.append("Plano: falta o plano completo (para o agente)")
-    if "resumo" not in n:
-        r.recusas.append("Plano: falta o resumo (para o Samuel)")
-    critica = re.search(r"cr[íi]tica do plano\**\s*:?\**\s*(.*)", corpo, re.I)
-    if not critica:
-        r.recusas.append("Plano: falta a \"Crítica do plano\"")
-    elif conserto and re.match(r"^\s*n[ãa]o\b", critica.group(1), re.I):
-        r.recusas.append("Plano: conserto sem crítica do plano (o plano 2.8 vale para todo conserto)")
-    # O "sim" vai do rótulo até o fim do campo (pode quebrar a linha antes do número da decisão).
-    sim = re.search(r"\"?sim\"?\s+do\s+samuel\**\s*:?\**\s*(.*)", corpo, re.I | re.S)
-    if not sim:
-        r.recusas.append("Plano: falta o \"Sim do Samuel\"")
-        return
-    numeros = [x for x in NUMERO.findall(sim.group(1)) if livro.existe(x)]
-    if not numeros:
-        r.recusas.append("Plano: o \"sim\" do Samuel não cita a decisão do Livro em que a gerente anotou o \"pode\"")
-        return
-    # Volta 2, M3: o "sim" vale para AQUELA ordem: a linha do Livro cita o caminho inteiro do arquivo dela, a partir da
-    # pasta do projeto (há ORDEM.md em mais de uma pasta; a pasta sozinha valeria para qualquer ordem futura dela).
-    rel = arquivo.resolve().relative_to(Path(raiz).resolve()).as_posix()
-    marca = re.compile(rf"(?<![\w./-]){re.escape(rel)}(?![\w.-])")
-    if not any(marca.search(livro.linhas[x]) for x in numeros):
-        r.recusas.append(f"Plano: a decisão {', '.join(numeros)} do \"sim\" não fala desta ordem: a linha do Livro não "
-                         f"cita o caminho {rel} (a pasta só não basta)")
-
-
-def _conferir_entrega_escrita(corpo: str, r: Resultado) -> None:
-    if not re.search(r"relatorios/|ONDE-PAREI", corpo):
-        r.recusas.append("Entrega: diga onde gravar (o ONDE-PAREI em relatorios/)")
-
-
-def _conferir_gabarito(texto: str, dentro: Dentro, raiz: Path, r: Resultado) -> None:
-    """D-890: conserto de imagem (Dentro com etiqueta de imagem) sem página do gabarito citada é recusado."""
-    tags, _ = tabela_arquivos.etiquetas_do_trabalho([c.removeprefix("novo:") for c in dentro.caminhos], raiz)
-    if "IMG" not in tags:
-        return
-    caminho = Path(raiz) / GABARITO
-    paginas = json.loads(caminho.read_text(encoding="utf-8")).get("paginas", {}) if caminho.exists() else {}
-    if not any(re.search(rf"\b{re.escape(p)}\b", texto) for p in paginas):
-        r.recusas.append("falta o passo antes: conserto de imagem sem página do gabarito (D-890; cite a página de "
-                         f"{GABARITO}, ex.: palatino_p005)")
+                    r.recusas.append(f"arquivo em comum com a ordem aberta {nome}{aberta}: "
+                                     f"{tabela_arquivos.separar_novo(meu)[1]} × {tabela_arquivos.separar_novo(dela)[1]}"
+                                     " (D-891: a segunda é recusada)")
 
 
 # O agente de fábrica que o Claude Code usa para buscar página da internet (documentação, tools-reference, WebFetch).
@@ -847,7 +1073,7 @@ def problema_do_papel(papel: str | None, raiz: Path) -> str | None:
     if papel == AGENTE_DE_BUSCAR_PAGINA:
         return ("com a trava ligada, a busca de página da internet por agente ajudante não abre (ele não é um papel do "
                 "projeto, D-907)")
-    if not (Path(raiz) / PASTA_DOS_PAPEIS / f"{papel}.md").exists():
+    if papel not in papeis(raiz):
         return f"agente sem papel: \"{papel}\" não é um papel do projeto ({PASTA_DOS_PAPEIS}/) — D-907"
     return None
 
@@ -861,10 +1087,11 @@ def _conferir_pedido(pedido_do_agente: PedidoDoAgente, cab: Cabecalho, raiz: Pat
             r.recusas.append(problema)
         elif cab.papel and p.papel != cab.papel:
             r.recusas.append(f"a ordem é para {cab.papel} e o pedido abre {p.papel}")
-    if p.modelo and cab.modelo and MODELOS.get(p.modelo.lower(), p.modelo.lower()) != cab.modelo:
+    if p.modelo and cab.modelo and _normal(p.modelo) != _normal(cab.modelo):
         r.recusas.append(f"a ordem diz o modelo {cab.modelo} e o pedido abre {p.modelo}")
-    if p.esforco and cab.esforcos and p.esforco not in cab.esforcos:
-        r.recusas.append(f"a ordem diz o esforço {', '.join(cab.esforcos)} e o pedido abre {p.esforco}")
+    esforco = next((v for k, v in ESFORCOS.items() if cab.esforco and _normal(k) == _normal(cab.esforco)), None)
+    if p.esforco and esforco and p.esforco != esforco:
+        r.recusas.append(f"a ordem diz o esforço {cab.esforco} ({esforco}) e o pedido abre {p.esforco}")
     if p.ferramenta == "Workflow":
         r.pendentes.append("o papel de cada agente de dentro do Workflow (a entrada do Workflow não diz; só a ordem é "
                            "conferida)")
@@ -873,57 +1100,75 @@ def _conferir_pedido(pedido_do_agente: PedidoDoAgente, cab: Cabecalho, raiz: Pat
 def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None) -> Resultado:
     """A conferência única da ordem de serviço (todos os caminhos chamam esta função).
 
-    A raiz é a pasta principal, e a ordem tem de estar em `relatorios/` dela (`raiz_da_ordem`, volta 3, N2). Nada aqui
-    grava arquivo. Falha de leitura vira recusa, nunca "passou".
+    A ordem tem de ser uma ordem (`e_ordem`: `relatorios/**/ORDEM-*.md` da pasta principal); o Livro, os papéis, o
+    plano e as outras ordens são os da pasta principal. Nada aqui grava arquivo. Falha de leitura vira recusa, nunca
+    "passou". Ordem já fechada não abre agente.
     """
     arquivo = Path(arquivo)
     r = Resultado(arquivo)
-    try:
-        texto = arquivo.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as e:
-        r.recusas.append(f"não deu para ler a ordem: {e}")
+    lido = _ler_a_ordem(arquivo, r)
+    if lido is None:
         return r
-    raiz, problema = raiz_da_ordem(arquivo)
-    if problema:
-        r.recusas.append(problema)
-        return r
-    campos = campos_da_ordem(texto)
-    conserto = e_conserto(texto)
-    _conferir_campos(campos, r)
-    _conferir_regra_ou_objetivo(texto, r)
-    cab = ler_cabecalho(campos["Cabeçalho"])
-    dentro = ler_dentro(campos["Dentro"])
+    raiz, texto = lido
+    lida = ler_ordem(texto)
+    if lida.fechada is not None:
+        r.recusas.append(f"a ordem já está fechada (commit {lida.fechada[1][:12]}): não abre agente")
+    r.recusas += lida.problemas
+    if PARECE_FECHADA.search(lida.corpo):
+        r.recusas.append("a ordem tem uma linha \"Fechada\" fora do fim ou fora do formato: só o comando fechar "
+                         "escreve essa linha, e só como a última do arquivo")
+    campos = dict(lida.campos)
+    for campo in CAMPOS:
+        if campos[campo.nome] is None:
+            r.recusas.append(f"falta o campo \"{campo.nome}\"")
+        elif formulario.vazio(campos[campo.nome]):
+            # A regra única de vazio vale para todo campo; o campo vazio não passa pelas outras conferências.
+            dica = " (o montar escreve a lista)" if campo.forma == DO_PROGRAMA else ""
+            r.recusas.append(f"o campo \"{campo.nome}\" está vazio{dica}")
+            campos[campo.nome] = None
     try:
         livro = Livro.do_repositorio(raiz)
+        cab = ler_cabecalho(campos["Cabeçalho"])
         lugares = Lugares.da_ordem(raiz, cab)
-        preenchido = lambda nome: campos[nome] is not None and not formulario.vazio(campos[nome])  # noqa: E731
-        if preenchido("Passo do plano"):
-            _conferir_passo(campos["Passo do plano"], r)
-        if preenchido("Onde mora"):
-            _conferir_onde_mora(campos["Onde mora"], conserto, lugares, r)
-        if campos["Todas as cópias conhecidas"] is not None:
-            _conferir_copias(campos["Todas as cópias conhecidas"], conserto, r)
-        if preenchido("Dentro"):
-            _conferir_dentro(dentro, lugares, r)
-        if preenchido("Prova que falha antes e passa depois"):
-            _conferir_prova(campos["Prova que falha antes e passa depois"], r)
-        if preenchido("Cabeçalho"):
+        dentro = ler_dentro(campos["Dentro"])
+        presente = lambda nome: campos[nome] is not None  # noqa: E731 — presente e não vazio
+        if presente("Passo do plano"):
+            _uma_escolha("Passo do plano", campos["Passo do plano"], passos_do_plano(raiz), r)
+        for nome in ("A regra do programa / O objetivo", "Onde mora", "Prova que falha antes e passa depois",
+                     "O que o Samuel vê", "Entrega"):
+            if presente(nome):
+                _texto_livre(nome, campos[nome], r)
+        if presente("Onde mora"):
+            _conferir_onde_mora(campos["Onde mora"], lida.conserto, lugares, r)
+        if presente("Prova que falha antes e passa depois") and not re.search(r"`[^`]+`",
+                                                                             campos["Prova que falha antes e passa depois"]):
+            r.recusas.append("Prova que falha antes e passa depois: diga o nome do teste ou do programa, entre crases")
+        if presente("Entrega") and not re.search(r"relatorios/|ONDE-PAREI", campos["Entrega"]):
+            r.recusas.append("Entrega: diga onde gravar (o ONDE-PAREI em relatorios/)")
+        if presente("Todas as cópias conhecidas"):
+            _conferir_copias(campos["Todas as cópias conhecidas"], lida.conserto, lugares, r)
+        if presente("Dentro"):
+            _conferir_dentro(dentro, lugares, livro, r)
+        if presente("Fora"):
+            _conferir_lista("Fora", ler_lista("Fora", campos["Fora"], aceita_numero=True), lugares, livro, r)
+        if presente("O que já está escolhido e testado"):
+            _conferir_lista("O que já está escolhido e testado",
+                            ler_lista("O que já está escolhido e testado", campos["O que já está escolhido e testado"],
+                                      aceita_numero=True), lugares, livro, r, aceita_novo=False)
+        if presente("Guia de leitura"):
+            _conferir_lista("Guia de leitura", ler_lista("Guia de leitura", campos["Guia de leitura"]), lugares,
+                            livro, r)
+        if presente("Cabeçalho"):
             _conferir_cabecalho(cab, raiz, r)
-        if preenchido("Decisões"):
+        if presente("Decisões"):
             _conferir_decisoes(campos["Decisões"], livro, r)
-        if preenchido("O que já está escolhido e testado"):
-            _conferir_testes_citados(campos["O que já está escolhido e testado"], lugares, r)
-        if preenchido("Erros possíveis deste serviço"):
-            _conferir_erros(campos["Erros possíveis deste serviço"], raiz, r)
-        if preenchido("Guia de leitura"):
-            _conferir_guia(campos["Guia de leitura"], lugares, r)
-        if preenchido("Tamanho da conferência"):
-            _conferir_tamanho(campos["Tamanho da conferência"], r)
-        if preenchido("Plano"):
-            _conferir_plano(campos["Plano"], conserto, arquivo, raiz, livro, r)
-        if preenchido("Entrega"):
-            _conferir_entrega_escrita(campos["Entrega"], r)
-        if conserto and dentro.caminhos:
+        if presente("Erros possíveis deste serviço"):
+            _conferir_erros(campos["Erros possíveis deste serviço"], dentro, cab.tipo, raiz, r)
+        if presente("Tamanho da conferência"):
+            _uma_escolha("Tamanho da conferência", campos["Tamanho da conferência"], TAMANHOS, r)
+        if presente("Plano"):
+            _conferir_plano(campos["Plano"], lida.conserto, arquivo, raiz, livro, r)
+        if lida.conserto and dentro.caminhos:
             _conferir_gabarito(texto, dentro, raiz, r)
         if dentro.caminhos and not dentro.problemas:
             _conferir_em_comum(arquivo, cab, dentro, raiz, r)
@@ -931,7 +1176,126 @@ def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None
             _conferir_pedido(pedido_do_agente, cab, raiz, r)
     except git.GitFalhou as e:
         r.recusas.append(f"o git não respondeu, nada foi conferido até o fim: {e}")
-    r.pendentes.append("o campo \"Tipo de serviço\" (espera a junção do passo 3 e a resposta do Samuel à lista)")
+    return r
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# O montar e o fechar: os dois únicos que escrevem na ordem
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _gravar_inteiro(arquivo: Path, texto: str, crlf: bool) -> None:
+    """Grava num arquivo ao lado e troca de uma vez (`os.replace`): se parar no meio, a ordem antiga fica inteira."""
+    temporario = arquivo.with_name(arquivo.name + ".gravando")
+    temporario.write_bytes((texto.replace("\n", "\r\n") if crlf else texto).encode("utf-8"))
+    os.replace(temporario, arquivo)
+
+
+def _trocar_secao(texto: str, nome: str, linhas_novas: list[str]) -> str:
+    """O texto com o corpo da seção do campo `nome` trocado por `linhas_novas` (o resto fica igual, letra por letra)."""
+    titulos = [t for c in CAMPOS if c.nome == nome for t in c.titulos]
+    for m in re.finditer(r"^##[ \t]+(.+?)[ \t]*$", texto, re.M):
+        if any(_normal(m.group(1)) == _normal(t) for t in titulos):
+            fim = re.search(r"^##[ \t]", texto[m.end():], re.M)
+            ate = m.end() + fim.start() if fim else len(texto)
+            meio = "\n" + "\n".join(linhas_novas) + "\n" + ("\n" if fim else "")
+            return texto[:m.end()] + meio + texto[ate:]
+    return texto
+
+
+def montar(arquivo: Path | str) -> Resultado:
+    """O comando `montar` (escolhas 3 e 4): escreve, na ordem que a gerente escreveu, as palavras do Samuel ao lado de
+    cada número (Decisões e "Sim do Samuel") e a lista dos erros possíveis. Só grava se tudo der certo (nunca pela
+    metade). Recusa: ordem fechada, número que não está no Livro, Decisões ou "sim" fora da forma, Dentro ou tipo que a
+    tabela de erros recusa. Não confere o resto (isso é a `conferir`, que se roda depois)."""
+    arquivo = Path(arquivo)
+    r = Resultado(arquivo)
+    lido = _ler_a_ordem(arquivo, r)
+    if lido is None:
+        return r
+    raiz, bruto = lido
+    crlf = "\r\n" in bruto
+    texto = bruto.replace("\r\n", "\n")
+    lida = ler_ordem(texto)
+    if lida.fechada is not None:
+        r.recusas.append("a ordem já está fechada: o montar não mexe nela")
+        return r
+    livro = Livro.do_repositorio(raiz)
+    novas: list[str] = []
+    for linha in _linhas(lida.campos["Decisões"]):
+        m = ITEM_DECISAO.match(linha)
+        certa = linha_da_decisao(m.group(1), livro) if m else None
+        if m is None:
+            r.recusas.append(f"Decisões: a linha \"{linha.strip()[:80]}\" não está na forma \"- D-nnn\"")
+        elif certa is None:
+            r.recusas.append(f"Decisões: {m.group(1)} não existe no Livro de decisões")
+        else:
+            novas.append(certa)
+    if not novas and not r.recusas:
+        r.recusas.append("Decisões: nenhuma decisão (uma por linha, \"- D-nnn\")")
+    partes, problemas = _partes_do_plano(lida.campos["Plano"])
+    numero, _ = _sim_do_samuel(partes.get("Sim do Samuel", ""))
+    palavras = palavras_do_livro(livro, numero) if numero else None
+    if palavras is None:
+        r.recusas.append("Plano: o \"Sim do Samuel\" tem de ser o número de uma decisão do Livro (D-nnn)")
+    cab = ler_cabecalho(lida.campos["Cabeçalho"])
+    dentro = ler_dentro(lida.campos["Dentro"])
+    r.recusas += dentro.problemas
+    linhas_de_erros: list[str] = []
+    if cab.tipo is None:
+        r.recusas.append("Cabeçalho: falta a linha \"Tipo de serviço\" (a lista dos erros depende dela)")
+    elif not dentro.problemas:
+        try:
+            linhas_de_erros, avisos = linhas_dos_erros(dentro.caminhos, cab.tipo, raiz)
+            r.lido += [f"aviso da tabela dos arquivos: {a}" for a in avisos]
+        except erros.Recusado as e:
+            r.recusas.append(f"Erros possíveis deste serviço: a tabela de erros recusou ({e})")
+    if r.recusas:
+        return r
+    plano = []
+    for linha in (lida.campos["Plano"] or "").split("\n"):
+        m = ITEM_ROTULO.match(linha.rstrip())
+        if m and _normal(m.group(1)) == _normal("Sim do Samuel"):
+            linha = f"- **{m.group(1)}:** {numero}: {palavras}"
+        plano.append(linha)
+    texto = _trocar_secao(texto, "Decisões", novas)
+    texto = _trocar_secao(texto, "Erros possíveis deste serviço", linhas_de_erros)
+    texto = _trocar_secao(texto, "Plano", plano)
+    if texto != bruto.replace("\r\n", "\n"):
+        _gravar_inteiro(arquivo, texto, crlf)
+        r.lido.append("montada: as palavras do Samuel e os erros possíveis escritos")
+    else:
+        r.lido.append("já estava montada: nada mudou")
+    return r
+
+
+def fechar(arquivo: Path | str, commit: str, hoje: datetime | None = None) -> Resultado:
+    """O comando `fechar` (escolha 6): escreve a linha "**Fechada:** <data> — commit <número inteiro>" como última linha
+    da ordem, só se o git confirma (`_conferir_o_fechamento`, a mesma regra que a trava usa ao ler). Recusa: o arquivo
+    não é ordem, a ordem já está fechada, ou o commit não fecha."""
+    arquivo = Path(arquivo)
+    r = Resultado(arquivo)
+    lido = _ler_a_ordem(arquivo, r)
+    if lido is None:
+        return r
+    raiz, bruto = lido
+    crlf = "\r\n" in bruto
+    texto = bruto.replace("\r\n", "\n")
+    lida = ler_ordem(texto)
+    if lida.fechada is not None:
+        r.recusas.append(f"a ordem já está fechada (commit {lida.fechada[1][:12]})")
+        return r
+    try:
+        problema = _conferir_o_fechamento(raiz, ler_cabecalho(lida.campos["Cabeçalho"]), commit)
+        inteiro = git.commit_completo(raiz, commit) if problema is None else ""
+    except git.GitFalhou as e:
+        problema = f"o git não respondeu: {e}"
+    if problema:
+        r.recusas.append(f"o commit não fecha a ordem: {problema}")
+        return r
+    linha = f"**Fechada:** {(hoje or datetime.now()):%d/%m/%Y} — commit {inteiro}"
+    assert LINHA_FECHADA.match(linha)
+    _gravar_inteiro(arquivo, texto.rstrip("\n") + "\n\n" + linha + "\n", crlf)
+    r.lido.append(f"fechada: {linha}")
     return r
 
 
@@ -942,36 +1306,32 @@ def conferir(arquivo: Path | str, pedido_do_agente: PedidoDoAgente | None = None
 def conferir_entrega(arquivo: Path | str, copia: Path | str | None = None) -> Resultado:
     """Os arquivos mudados no ramo da ordem desde a partida e fora do Dentro: recusa. E o que não foi guardado: recusa.
 
-    A partida é o commit do Cabeçalho, ou, se ele diz "a ponta do `<ramo>`", o ponto em que o ramo da ordem saiu
-    daquele ramo (`git merge-base`), lido do git na hora. Só o Dentro libera (volta 2, M5: antes a pasta inteira da
-    ordem ficava liberada, e ela é a pasta de todas as ordens; a pasta do relatório do agente é item do Dentro). Arquivo
-    mudado e não guardado em commit na cópia também é recusa (volta 2, P2): a entrega é o que está guardado.
-    "Dentro" pela mesma regra do "em comum" (`coberto`: maiúscula e barra final, M1).
+    Desde onde contar: o ponto em que o ramo da cópia saiu do ramo único (`git merge-base`), lido do git na hora, como a
+    volta 3 fazia para "a ponta do ramo único". Volta 4: a partida do Cabeçalho é sempre um número, e entre ela e a saída
+    do ramo ficam commits da gerente (a própria ordem, a anotação no Livro), que não são do agente; o ramo único juntado
+    no ramo do agente também não é dele. Ordem do próprio ramo único: desde a partida do Cabeçalho. Só o Dentro libera
+    (volta 2, M5); "Dentro" pela mesma regra do "em comum" (`coberto`). Arquivo mudado e não guardado em commit na
+    cópia também é recusa (volta 2, P2).
     """
     arquivo = Path(arquivo)
     r = Resultado(arquivo)
-    texto = arquivo.read_text(encoding="utf-8")
-    raiz, problema = raiz_da_ordem(arquivo)
-    if problema:
-        r.recusas.append(problema)
+    lido = _ler_a_ordem(arquivo, r)
+    if lido is None:
         return r
-    campos = campos_da_ordem(texto)
-    cab = ler_cabecalho(campos["Cabeçalho"])
-    dentro = ler_dentro(campos["Dentro"])
+    raiz, texto = lido
+    lida = ler_ordem(texto)
+    cab = ler_cabecalho(lida.campos["Cabeçalho"])
+    dentro = ler_dentro(lida.campos["Dentro"])
     r.recusas += dentro.problemas
+    if not _e_numero_de_commit(cab.partida):
+        r.recusas.append("Cabeçalho: sem o número do commit de partida, não dá para conferir a entrega")
+        return r
     copia = Path(copia or cab.copia or raiz)
     try:
-        lida = ler_partida(cab.partida)
-        if lida.numero:
-            partida = git.commit_completo(copia, lida.numero)
-        elif lida.ramo:
-            nome = _ramo_existe(copia, lida.ramo)
-            if nome is None:
-                raise git.GitFalhou(f"o ramo {lida.ramo} da partida não existe")
-            partida = git._rodar(copia, "merge-base", nome, "HEAD").stdout.strip()
+        if cab.ramo == VERSAO_DE_TESTE:
+            partida = git.commit_completo(copia, cab.partida)
         else:
-            r.recusas.append("Cabeçalho: sem commit de partida, não dá para conferir a entrega")
-            return r
+            partida = git._rodar(copia, "merge-base", VERSAO_DE_TESTE, "HEAD").stdout.strip()
         r.lido.append(f"partida da entrega: {partida}")
         mudados = git.mudados_entre(copia, partida, "HEAD")
         sem_commit = git.mudancas_sem_commit(copia)
@@ -990,24 +1350,25 @@ def conferir_entrega(arquivo: Path | str, copia: Path | str | None = None) -> Re
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# O gancho do Claude Code (PreToolUse, matcher "Task|Agent|Workflow")
+# O gancho do Claude Code (PreToolUse, matcher "Task|Agent|Workflow|ArtifactData")
 # ----------------------------------------------------------------------------------------------------------------------
 
 def _caminho_da_ordem(texto: str, pasta_do_projeto: Path) -> tuple[Path | None, str | None]:
-    """A ordem que o pedido cita numa linha "Ordem de serviço: <caminho>" (um só caminho; relativo = do projeto)."""
+    """O arquivo que o pedido cita numa linha "Ordem de serviço: <caminho>" (um só; relativo = da pasta do projeto).
+
+    Só acha o caminho; se ele é uma ordem, quem diz é `e_ordem` (escolha 7: a regra única).
+    """
     achados = []
     for linha in texto.splitlines():
-        m = re.search(r"ordem de servi[çc]o\**\s*:\s*\**\s*`?([^\s`]*ORDEM[^\s`]*\.md)", linha, re.I)
+        m = re.search(r"ordem de servi[çc]o\**\s*:\s*\**\s*(?:`([^`]+\.md)`|([^\s\"'`]+\.md))", linha, re.I)
         if m:
-            p = Path(m.group(1).strip("\"'"))
+            p = Path((m.group(1) or m.group(2)).strip("\"'.,;"))
             achados.append((p if p.is_absolute() else pasta_do_projeto / p).resolve())
     distintos = sorted(set(achados))
     if not distintos:
         return None, "o pedido não cita a ordem de serviço (uma linha \"Ordem de serviço: <caminho do ORDEM-....md>\")"
     if len(distintos) > 1:
         return None, f"o pedido cita mais de uma ordem de serviço ({', '.join(p.name for p in distintos)})"
-    if not distintos[0].exists():
-        return None, f"a ordem de serviço citada não existe: {distintos[0]}"
     return distintos[0], None
 
 
@@ -1038,7 +1399,7 @@ def gancho(entrada_json: str, pasta_do_projeto: Path) -> tuple[int, str]:
     try:
         entrada = json.loads(entrada_json)
         p = pedido_do_gancho(entrada)
-    except (ValueError, TypeError, OSError) as e:
+    except (ValueError, TypeError, OSError, AttributeError) as e:
         return 2, f"Trava da ordem de serviço: não deu para ler o pedido do Claude Code ({e}); o agente não abre."
     if p is None:
         if entrada.get("tool_name") == FERRAMENTA_DA_CENTRAL:
@@ -1069,26 +1430,32 @@ def gancho(entrada_json: str, pasta_do_projeto: Path) -> tuple[int, str]:
 #
 # Seção = cada título "##" do relatório, menos a seção "Resumo" dele. Citar = o texto da aba (tudo o que o Samuel lê
 # nela) contém o NOME da seção (o título depois do travessão, sem o que está entre parênteses e sem código entre
-# crases; sem acento e sem maiúscula) ou o NÚMERO dela ("tabela 5", quando o título começa com "Tabela 5"). Nada de
-# "parecido": o resumo errado de 30/11 tinha "cópia" e "plano" soltos e passaria (lista campo a campo, parada 2).
+# crases; sem acento e sem maiúscula) ou o NÚMERO dela ("tabela 5", quando o título começa com "Tabela 5").
 #
 # A aba diz qual relatório resume no campo `arquivo_do_relatorio` (caminho do .md a partir da pasta do projeto), ou
-# "nenhum: <motivo>". Não se chama só "relatorio" porque, na página da Central, "relatorio" já quer dizer o número da
-# aba (nas respostas e nos cartões dos trabalhos): um nome para cada coisa.
+# "nenhum: <motivo>".
 #
-# Seguro mexer: as frases. Arriscado: o que conta como seção (`secoes_do_relatorio`) e como "citou" (`conferir_resumo`).
+# Volta 4 (escolha 8 da gerente; M2 e P3 da volta 3): a gravação de um PEDAÇO da aba (`update`, `str_replace`) só passa
+# se mexe apenas nos campos da lista do que é permitido (`PERMITIDOS_NA_GRAVACAO_PARCIAL`: os que o Samuel não lê);
+# todo o resto exige gravar a aba inteira (`set`). Documento que a trava não lê é sempre recusado (uma regra só). Ação
+# que não está na lista das conhecidas é recusada na coleção das abas.
+#
+# Seguro mexer: as frases. Arriscado: o que conta como seção (`secoes_do_relatorio`), como "citou" (`conferir_resumo`)
+# e a lista do que é permitido no pedaço.
 
 FERRAMENTA_DA_CENTRAL = "ArtifactData"
 CENTRAL = "XNFrsdVR7q4K8cBcxNftZy"               # a página "Central de decisões" (CLAUDE.md §10)
 COLECAO_DAS_ABAS = "conferencias"
 CAMPO_DO_RELATORIO = "arquivo_do_relatorio"
 LEITURAS_DA_CENTRAL = ("get", "list", "query")
-# Gravações de um pedaço da aba (a Central junta com o que já está lá). A trava não tem a aba antiga: o pedaço que mexe
-# em texto que o Samuel lê é recusado ("grave a aba inteira"); o que não mexe passa (volta 3, N9, escolha da gerente).
 GRAVACOES_PARCIAIS = ("update", "str_replace")
-# A lista única do que o Samuel lê como texto na aba (volta 2, P1; volta 3, N8): campo → "" (o campo inteiro) ou o
-# nome do texto dentro de cada parte dele. A página da Central mostra o resumo e `paragrafos(q.explicacao)`. `origem`,
-# `nome`, `id`, `titulo`... não contam. Usada pela conferência do resumo, pela aba gravada inteira e pelo pedaço.
+GRAVACAO_INTEIRA = "set"
+APAGAR = "delete"
+# A lista do que é permitido gravar por pedaço numa aba (escolha 8): os campos que o Samuel não lê. O nome do campo tem
+# de ser exatamente um destes (nada de "ordem.x", "perguntas.0", "perguntas[0]").
+PERMITIDOS_NA_GRAVACAO_PARCIAL = ("ordem", "nome", "origem", "trabalho", CAMPO_DO_RELATORIO)
+# O que o Samuel lê como texto na aba (volta 2, P1; volta 3, N8): campo → "" (o campo inteiro) ou o nome do texto
+# dentro de cada parte dele. Usada pela conferência do resumo e pela aba gravada inteira.
 LIDO_PELO_SAMUEL = {"resumo": "", "perguntas": "explicacao", "quadros": "explicacao", "pergunta": "explicacao"}
 
 
@@ -1141,17 +1508,6 @@ def textos_que_o_samuel_le(aba: dict) -> list[str]:
     return saida
 
 
-def _pedaco_mexe_no_que_o_samuel_le(caminho_do_campo: str) -> bool:
-    """O campo gravado por pedaço ("resumo", "perguntas", "perguntas.0.explicacao", "perguntas.0.titulo"...) mexe em
-    texto que o Samuel lê? O campo inteiro de `LIDO_PELO_SAMUEL` mexe (trocar a lista das perguntas troca as
-    explicações); dentro dele, só o caminho que passa pelo texto lido (N9)."""
-    partes = caminho_do_campo.split(".")
-    if partes[0] not in LIDO_PELO_SAMUEL:
-        return False
-    dentro = LIDO_PELO_SAMUEL[partes[0]]
-    return not dentro or len(partes) == 1 or dentro in partes[1:]
-
-
 def _cita(lido: str, trecho: str) -> bool:
     """O texto (já normalizado) tem o trecho como palavras inteiras ("tabela 5" não vale por "tabela 50")?"""
     return bool(trecho) and re.search(rf"(?<!\w){re.escape(trecho)}(?!\w)", lido) is not None
@@ -1193,28 +1549,32 @@ def _documento(escrita: dict, pasta_do_projeto: Path) -> tuple[dict | None, str 
 
 
 def _conferir_uma_escrita(acao: str, escrita: dict, pasta_do_projeto: Path) -> list[str]:
-    """As recusas de uma gravação da Central (vazia = passa). Só olha as abas de conferência que mexem no resumo."""
-    if acao in LEITURAS_DA_CENTRAL or acao == "delete" or escrita.get("collection") != COLECAO_DAS_ABAS:
+    """As recusas de uma gravação da Central (vazia = passa). Só a coleção das abas de conferência é conferida.
+
+    Leitura e apagar passam. Pedaço (`update`, `str_replace`): só os campos de `PERMITIDOS_NA_GRAVACAO_PARCIAL`. Aba
+    inteira (`set`): se tem texto que o Samuel lê, diz o relatório e cita todas as seções (D-918). Documento ilegível e
+    ação desconhecida: recusa (uma regra só para cada um).
+    """
+    if acao in LEITURAS_DA_CENTRAL or acao == APAGAR or escrita.get("collection") != COLECAO_DAS_ABAS:
         return []
     qual = f"aba {escrita.get('doc_id') or '(sem doc_id)'}"
+    if acao not in GRAVACOES_PARCIAIS and acao != GRAVACAO_INTEIRA:
+        return [f"{qual}: a ação \"{acao}\" não está na lista das que a trava conhece ({', '.join(LEITURAS_DA_CENTRAL)}, "
+                f"{GRAVACAO_INTEIRA}, {', '.join(GRAVACOES_PARCIAIS)}, {APAGAR})"]
+    if acao == "str_replace":
+        campos = [str(escrita.get("field") or "")]
+    else:
+        doc, problema = _documento(escrita, pasta_do_projeto)
+        if doc is None:
+            return [f"{qual}: {problema}"]
+        campos = list(doc)
     if acao in GRAVACOES_PARCIAIS:
-        if acao == "str_replace":
-            campos = [str(escrita.get("field") or "")]
-        else:
-            doc, problema = _documento(escrita, pasta_do_projeto)
-            if doc is None:
-                texto = json.dumps(escrita, ensure_ascii=False)
-                return [f"{qual}: {problema}"] if "resumo" in texto.lower() else []
-            campos = list(doc)
-        if any(_pedaco_mexe_no_que_o_samuel_le(c) for c in campos):
-            return [f"{qual}: gravar um pedaço do resumo ou de uma explicação não dá para conferir; grave a aba inteira "
-                    f"(set), com o campo {CAMPO_DO_RELATORIO}"]
+        fora = [c for c in campos if c not in PERMITIDOS_NA_GRAVACAO_PARCIAL]
+        if fora:
+            return [f"{qual}: gravar um pedaço da aba só vale para {', '.join(PERMITIDOS_NA_GRAVACAO_PARCIAL)}; "
+                    f"{', '.join(repr(c) for c in fora)} não: grave a aba inteira ({GRAVACAO_INTEIRA}), com o campo "
+                    f"{CAMPO_DO_RELATORIO}"]
         return []
-    doc, problema = _documento(escrita, pasta_do_projeto)
-    if doc is None:
-        # Sem documento legível: só barra se a gravação fala de resumo (resposta e ordem nunca são barradas à toa).
-        texto = json.dumps(escrita, ensure_ascii=False)
-        return [f"{qual}: {problema}"] if "resumo" in texto.lower() else []
     if not any(c in doc for c in LIDO_PELO_SAMUEL):
         return []
     qual_relatorio = str(doc.get(CAMPO_DO_RELATORIO) or "").strip()
@@ -1228,9 +1588,9 @@ def _conferir_uma_escrita(acao: str, escrita: dict, pasta_do_projeto: Path) -> l
 
 
 def conferir_gravacao_na_central(dados, pasta_do_projeto: Path) -> tuple[int, str]:
-    """O gancho sobre a gravação na Central (ArtifactData): 0 passa; 2 barra, dizendo a seção que ficou de fora.
+    """O gancho sobre a gravação na Central (ArtifactData): 0 passa; 2 barra, dizendo o motivo.
 
-    Passa sem olhar: leitura, outra página, outra coleção, apagar, documento sem resumo (respostas, ordens, ideias...).
+    Passa sem olhar: leitura, outra página, outra coleção, apagar.
     """
     if not isinstance(dados, dict):
         return 2, "Trava do resumo da Central: não deu para ler a gravação (sem tool_input)."
@@ -1243,16 +1603,17 @@ def conferir_gravacao_na_central(dados, pasta_do_projeto: Path) -> tuple[int, st
             return 2, "Trava do resumo da Central: o batch não traz a lista writes."
         recusas = [x for e in escritas if isinstance(e, dict)
                    for x in _conferir_uma_escrita(str(e.get("op") or ""), e, pasta_do_projeto)]
+        recusas += ["um item do batch não é uma gravação legível" for e in escritas if not isinstance(e, dict)]
     else:
         recusas = _conferir_uma_escrita(acao, dados, pasta_do_projeto)
     if recusas:
         return 2, ("Trava do resumo da Central: " + "\n".join(recusas)
-                   + "\nNada foi gravado: acerte o resumo e grave de novo.")
+                   + "\nNada foi gravado: acerte e grave de novo.")
     return 0, ""
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# O modelo em arquivo (gerado de CAMPOS: E05)
+# O modelo em arquivo (gerado de CAMPOS: E05) e as listas fechadas
 # ----------------------------------------------------------------------------------------------------------------------
 
 MODELO_EM_ARQUIVO = "docs/plano/modelo-da-ordem.md"
@@ -1263,28 +1624,57 @@ def texto_do_modelo() -> str:
     linhas = ["# Modelo da ordem de serviço", "",
               "Gerado por `python -m regras_dos_agentes.ordem modelo` a partir da lista única dos campos "
               "(`regras_dos_agentes/ordem.py`, `CAMPOS`). **Não edite à mão**: um teste compara este arquivo com a lista.",
-              "", "Plano da construção, seção 3: \"Ordem sem qualquer um desses campos não abre agente.\" A trava confere "
-              "cada ordem quando a gerente abre o agente; o pedido de abrir o agente leva uma linha "
-              "\"Ordem de serviço: <caminho do arquivo>\" e o nome do papel.", "",
-              "A ordem mora em `relatorios/` da pasta principal (a trava recusa ordem em outro lugar, inclusive dentro "
-              "de uma cópia de trabalho).", "",
-              "Campo vazio: sem nenhuma palavra própria depois de tirar a remissão e o enchimento (\"ver acima\", "
-              "\"vide\", \"conforme\", \"idem\", \"pendente\", \"a fazer\", \"em aberto\", \"N.A.\", marcas como "
-              "\"xxx\" e \"<...>\"), ou \"Não se aplica\" sem um motivo próprio depois de \":\" "
-              "(\"Não se aplica: <motivo>\").", "",
-              "As palavras do Samuel nas Decisões: copiadas da própria linha do Livro (nenhum outro arquivo vale como "
-              "fonte). O \"sim\" do Samuel: o número da decisão do Livro cuja linha cita **o caminho inteiro desta "
-              "ordem** (`relatorios/<pasta>/ORDEM-<nome>.md`).", "",
-              "Depois de terminada, quem fecha escreve na ordem, numa linha própria (uma só, fora de bloco de código), "
-              "`**Fechada:** <data> — commit <número>`: o commit tem de estar no ramo único, conter a ponta do ramo da "
-              "ordem e vir depois da partida dela (a trava confere no git). Sem essa linha, a ordem continua aberta "
-              "para a conferência do arquivo em comum.", ""]
+              "",
+              "Plano da construção, seção 3: Ordem sem qualquer um desses campos não abre agente. Desde a volta 4 do passo "
+              "2 (D-923), **cada campo tem uma forma fixa**, e a trava confere a forma.",
+              "",
+              "## Como se usa",
+              "",
+              "1. A gerente copia o exemplo abaixo para `relatorios/<pasta>/ORDEM-<nome>.md` da pasta principal (a trava "
+              "recusa ordem em outro lugar e arquivo com outro nome) e preenche cada campo na forma dele. Nas Decisões e "
+              "no Sim do Samuel, só os números; os Erros possíveis ficam vazios.",
+              "2. `python -m regras_dos_agentes.ordem montar <ordem>`: o programa escreve ao lado de cada número as "
+              "palavras do Samuel, copiadas da linha do Livro, e a lista dos erros possíveis. Ninguém escreve isso à mão "
+              "(a trava refaz a cópia e recusa o que não for igual).",
+              "3. `python -m regras_dos_agentes.ordem conferir <ordem>`: a mesma conferência que o gancho faz ao abrir o "
+              "agente; o pedido de abrir o agente leva a linha `Ordem de serviço: <caminho>` e o nome do papel.",
+              "4. Terminado o serviço (o ramo juntado no ramo único): `python -m regras_dos_agentes.ordem fechar <ordem> "
+              "<commit>`. O programa confere no git (o commit está no ramo único, contém a ponta do ramo da ordem e vem "
+              "depois da partida) e escreve a última linha do arquivo, `**Fechada:** <data> — commit <número inteiro>`. "
+              "Só essa linha, só no fim, fecha a ordem; até lá ela conta como aberta para o arquivo em comum.",
+              "",
+              "As listas fechadas (passos do plano, papéis, tipos de serviço, modelos, esforços, tamanhos): "
+              "`python -m regras_dos_agentes.ordem listas`.",
+              "",
+              "## As regras de cada forma",
+              "",
+              "- **Texto livre:** tem de ter palavra própria (não vale só remissão, enchimento ou ligação: \"ver "
+              "acima\", \"o mesmo de cima\", \"a preencher\") e **não leva aspa de nenhum tipo**: palavra do Samuel só "
+              "entra pelas Decisões.",
+              "- **Caminho:** entre crases, a partir da pasta do projeto, com \"/\"; arquivo ou pasta que ainda não "
+              "existe começa por `novo:`; pasta termina em \"/\"; pode ter \"*\" (padrão), mas não no começo. Recusado: "
+              "caminho absoluto, com letra de disco, que sai da pasta do projeto, que é a pasta inteira (`./`), com nome "
+              "terminado em ponto ou espaço, com \":\", \"~\", \"?\" ou aspas, e (no Dentro) que passa por um atalho.",
+              "- **Escolha:** uma linha só, igual a uma das opções (sem diferença de acento e maiúscula).",
+              ""]
     for campo in CAMPOS:
         titulo = " / ".join(f"## {t}" for t in campo.titulos)
-        linhas += [titulo, "", campo.o_que_vai, ""]
-        if campo.nome == "Cabeçalho":
-            linhas += [f"- **{nome}:** ..." for nome in LINHAS_DO_CABECALHO] + [""]
+        linhas += [titulo, "", f"**Forma:** {campo.forma}. {campo.o_que_vai[0].upper()}{campo.o_que_vai[1:]}.", ""]
+    linhas += ["## Exemplo preenchido (o que a gerente escreve, antes do montar)", "", "```markdown",
+               "# ORDEM DE SERVIÇO — exemplo", ""]
+    for campo in CAMPOS:
+        linhas += [f"## {campo.titulos[-1] if campo.nome.startswith('A regra') else campo.titulos[0]}"]
+        linhas += [campo.exemplo, ""] if campo.exemplo else [""]
+    linhas += ["```", ""]
     return "\n".join(linhas)
+
+
+def texto_das_listas(raiz: Path) -> str:
+    """As listas fechadas da ordem, para a gerente escolher (comando `listas`)."""
+    secoes = [("Passo do plano", passos_do_plano(raiz)), ("Papel do agente", papeis(raiz)),
+              ("Tipo de serviço", list(erros.TIPOS_DE_SERVICO)), ("Modelo", list(MODELOS)),
+              ("Esforço", list(ESFORCOS)), ("Tamanho da conferência", list(TAMANHOS))]
+    return "\n".join(f"{nome}:\n" + "\n".join(f"  {o}" for o in opcoes) for nome, opcoes in secoes) + "\n"
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -1292,13 +1682,24 @@ def texto_do_modelo() -> str:
 # ----------------------------------------------------------------------------------------------------------------------
 
 def principal(argumentos: list[str]) -> int:
-    """`conferir <ordem>` · `conferir-entrega <ordem> [cópia]` · `gancho` · `modelo [raiz]`. Saída 0 passou, 1 recusou."""
+    """`conferir <ordem>` · `montar <ordem>` · `fechar <ordem> <commit>` · `conferir-entrega <ordem> [cópia]` ·
+    `gancho` · `modelo [pasta]` · `listas [pasta]`. Saída 0 deu certo, 1 recusou."""
+    for fluxo in (sys.stdout, sys.stderr):
+        if hasattr(fluxo, "reconfigure"):
+            try:
+                fluxo.reconfigure(encoding="utf-8")
+            except (ValueError, OSError):
+                pass
     if not argumentos:
         print(principal.__doc__)
         return 1
     comando, resto = argumentos[0], argumentos[1:]
-    if comando == "conferir" and len(resto) == 1:
-        r = conferir(resto[0])
+    if comando in ("conferir", "montar") and len(resto) == 1:
+        r = conferir(resto[0]) if comando == "conferir" else montar(resto[0])
+        print(r.explicar())
+        return 0 if r.passou else 1
+    if comando == "fechar" and len(resto) == 2:
+        r = fechar(resto[0], resto[1])
         print(r.explicar())
         return 0 if r.passou else 1
     if comando == "conferir-entrega" and resto:
@@ -1316,6 +1717,14 @@ def principal(argumentos: list[str]) -> int:
         destino = Path(resto[0] if resto else ".") / MODELO_EM_ARQUIVO
         destino.write_text(texto_do_modelo(), encoding="utf-8", newline="\n")
         print(f"gravado: {destino}")
+        return 0
+    if comando == "listas":
+        try:
+            raiz = pasta_principal(Path(resto[0] if resto else "."))
+        except git.GitFalhou as e:
+            print(f"não deu para achar a pasta principal: {e}", file=sys.stderr)
+            return 1
+        print(texto_das_listas(raiz), end="")
         return 0
     print(principal.__doc__)
     return 1
