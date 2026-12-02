@@ -1,0 +1,604 @@
+{
+  "explicacao": "A tabela de erros etiquetada (passo 3 da construção, plano 2.10 / D-898). Um lugar só: o catálogo memoria/catalogo-de-erros.md e a tabela da triagem apontam para os códigos daqui. Quem lê e confere: regras_dos_agentes/erros.py (python -m regras_dos_agentes.erros conferir). 'arquivos' usa o vocabulário de catalogo.ETIQUETAS (TODO = qualquer arquivo); 'servicos' usa a lista fechada erros.TIPOS_DE_SERVICO; 'etiquetas' é 'proposta' até o Samuel confirmar em lote na Central.",
+  "familias_do_catalogo": {
+    "F1": "E14",
+    "F2": "E15",
+    "F3": "E11",
+    "F4": "E13",
+    "F5": "E10",
+    "F6": "E27",
+    "F7": "E29",
+    "F8": "E16",
+    "F9": "E20",
+    "F10": "E31"
+  },
+  "erros": [
+    {
+      "codigo": "E01",
+      "nome": "Decisão anotada e não construída, ou feita só na aparência",
+      "exemplo": "\"Uma única tela com todas as ferramentas\" foi feita só no desenho: por baixo, a regra antiga continuava escondendo ferramentas",
+      "arquivos": [
+        "TELA",
+        "IMG",
+        "WIN"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E01"
+    },
+    {
+      "codigo": "E02",
+      "nome": "O agente acrescentou o que não foi pedido, ou mudou o que você decidiu",
+      "exemplo": "a revisão de 27/10 achou 17 coisas acrescentadas sem pedido (\"quando foi que eu pedi para fazer isso?\")",
+      "arquivos": [
+        "TELA",
+        "IMG",
+        "WIN"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E02"
+    },
+    {
+      "codigo": "E03",
+      "nome": "O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada)",
+      "exemplo": "no Automático, desmarcar \"Montar cadernos\" não impedia a montagem",
+      "arquivos": [
+        "TELA",
+        "IMG"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E03"
+    },
+    {
+      "codigo": "E04",
+      "nome": "Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar)",
+      "exemplo": "o Girar consertado só no \"todas as folhas\" do Dividir; o \"só as pares\" continuou do jeito antigo",
+      "arquivos": [
+        "TELA",
+        "IMG"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E04"
+    },
+    {
+      "codigo": "E05",
+      "nome": "A mesma conta ou lista escrita em mais de um lugar, que fica diferente",
+      "exemplo": "a lista do que é do filtro estava escrita em seis lugares e já divergia",
+      "arquivos": [
+        "TELA",
+        "IMG",
+        "WIN",
+        "TESTE"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E05"
+    },
+    {
+      "codigo": "E06",
+      "nome": "Conta ou decisão feita na tela, em vez do processamento",
+      "exemplo": "a regra de quais páginas giram morava no código da tela, não no processamento",
+      "arquivos": [
+        "TELA"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E06"
+    },
+    {
+      "codigo": "E07",
+      "nome": "Desvio por caso (\"se veio de tal lugar, faz diferente\")",
+      "exemplo": "o Girar escolhia entre seis jeitos pelo modo de ver a tela (\"Uma página\" ou \"Duas lado a lado\")",
+      "arquivos": [
+        "TELA",
+        "IMG"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E07"
+    },
+    {
+      "codigo": "E08",
+      "nome": "Peça que só existe para proteger outra peça",
+      "exemplo": "o atualizador antigo tinha ajudante, dois scripts, vigia e três cadeados só para proteger a troca de versão",
+      "arquivos": [
+        "WIN",
+        "TESTE"
+      ],
+      "servicos": [
+        "windows",
+        "funcao nova",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E08"
+    },
+    {
+      "codigo": "E09",
+      "nome": "Código que ninguém usa",
+      "exemplo": "a tela antiga \"O que fazer\" continuou no programa sem nunca abrir",
+      "arquivos": [
+        "TELA",
+        "IMG",
+        "WIN"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E09"
+    },
+    {
+      "codigo": "E10",
+      "nome": "Dá como feito o que não conferiu (a tela mostra o que o programa anotou)",
+      "exemplo": "os testes à distância apareciam \"Desligado\" e continuavam ligados",
+      "arquivos": [
+        "WIN",
+        "GIT",
+        "TESTE"
+      ],
+      "servicos": [
+        "windows",
+        "regras dos agentes",
+        "juntar ramos",
+        "investigacao",
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E10"
+    },
+    {
+      "codigo": "E11",
+      "nome": "Proteção que nenhum teste acusa quando é desligada",
+      "exemplo": "nove proteções do atualizador podiam ser desligadas e todos os testes continuavam passando",
+      "arquivos": [
+        "WIN",
+        "TESTE"
+      ],
+      "servicos": [
+        "windows",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E11"
+    },
+    {
+      "codigo": "E12",
+      "nome": "Teste que confere o texto e não o que acontece, ou que usa peça de mentira",
+      "exemplo": "o clique simulado no teste passou e o clique de verdade falhou (duas vezes em setembro)",
+      "arquivos": [
+        "TESTE",
+        "WIN",
+        "TELA"
+      ],
+      "servicos": [
+        "windows",
+        "regras dos agentes",
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E12"
+    },
+    {
+      "codigo": "E13",
+      "nome": "Teste que supõe o computador, a língua ou o estado de hoje",
+      "exemplo": "o Windows do GitHub em inglês escreveu \"Everyone\" e o teste procurava \"Todos\"",
+      "arquivos": [
+        "TESTE",
+        "WIN"
+      ],
+      "servicos": [
+        "windows",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E13"
+    },
+    {
+      "codigo": "E14",
+      "nome": "A conferência acredita no que o próprio conferido escreve",
+      "exemplo": "o seu \"sim\" podia ser imitado copiando doze letras de uma decisão",
+      "arquivos": [
+        "TESTE",
+        "WIN"
+      ],
+      "servicos": [
+        "regras dos agentes",
+        "windows"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E14"
+    },
+    {
+      "codigo": "E15",
+      "nome": "A recusa olha o jeito mais comum, e o vizinho passa",
+      "exemplo": "a busca conhecia 13 palavras do Windows; o mesmo pedido escrito com outra palavra passava",
+      "arquivos": [
+        "TESTE",
+        "WIN"
+      ],
+      "servicos": [
+        "regras dos agentes",
+        "windows"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E15"
+    },
+    {
+      "codigo": "E16",
+      "nome": "Falso alarme da conferência",
+      "exemplo": "abrir um programa sem a janela preta era acusado como conversa com o Windows",
+      "arquivos": [
+        "TESTE"
+      ],
+      "servicos": [
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E16"
+    },
+    {
+      "codigo": "E17",
+      "nome": "O novo estragou o que já funcionava",
+      "exemplo": "os quadrados brancos nas páginas começaram com duas mudanças de 26/10",
+      "arquivos": [
+        "TELA",
+        "IMG"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E17"
+    },
+    {
+      "codigo": "E18",
+      "nome": "Tela, miniatura, prévia e PDF saem diferentes",
+      "exemplo": "\"O pdf está saindo diferente da tela\"; a miniatura não acompanhava a página",
+      "arquivos": [
+        "TELA",
+        "IMG"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E18"
+    },
+    {
+      "codigo": "E19",
+      "nome": "Velocidade medida do jeito errado",
+      "exemplo": "a velocidade foi medida com o computador ocupado por outros trabalhos",
+      "arquivos": [
+        "IMG",
+        "TESTE"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E19"
+    },
+    {
+      "codigo": "E20",
+      "nome": "Comando que mexe no que é seu (pastas, cópias, git)",
+      "exemplo": "a pasta D:\\d foi apagada inteira sem conferir o que havia dentro",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E20"
+    },
+    {
+      "codigo": "E21",
+      "nome": "Janela ou caixa na sua tela, ou programa seu fechado",
+      "exemplo": "uma caixa de prova abriu na sua tela e o Explorador foi fechado (25/11)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E21"
+    },
+    {
+      "codigo": "E22",
+      "nome": "Agente abrindo agente, ou agentes demais no computador",
+      "exemplo": "\"pera ai, tem 5 agentes trabalhando\" (10/11)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E22"
+    },
+    {
+      "codigo": "E23",
+      "nome": "Trabalho perdido: sem guardar, o agente parou no meio",
+      "exemplo": "o limite de uso da conta derrubou agentes três vezes com trabalho sem guardar",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E23"
+    },
+    {
+      "codigo": "E24",
+      "nome": "Relatório ou pergunta que você não entendeu",
+      "exemplo": "\"Um monte de texto e não consigo saber o que era para saber realmente\"",
+      "arquivos": [
+        "PERG",
+        "GER"
+      ],
+      "servicos": [
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos",
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E24"
+    },
+    {
+      "codigo": "E25",
+      "nome": "Pergunta sem prova, ou print que não prova o que o texto diz",
+      "exemplo": "\"como eu vou responder algo sem provas ou exemplos?\"",
+      "arquivos": [
+        "PERG",
+        "IMG",
+        "TELA"
+      ],
+      "servicos": [
+        "pergunta ao samuel",
+        "investigacao",
+        "conserto de ferramenta",
+        "funcao nova",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E25"
+    },
+    {
+      "codigo": "E26",
+      "nome": "Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)",
+      "exemplo": "\"essa lombada de couro não seria impressa nunca\"",
+      "arquivos": [
+        "IMG",
+        "TESTE",
+        "PERG"
+      ],
+      "servicos": [
+        "pergunta ao samuel",
+        "investigacao",
+        "conserto de ferramenta",
+        "funcao nova"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E26"
+    },
+    {
+      "codigo": "E27",
+      "nome": "Pergunta repetida, ou \"como você escolheu\" sobre o que você não escolheu",
+      "exemplo": "\"eu já respondi, não deveria estar aqui como não respondido\"",
+      "arquivos": [
+        "PERG",
+        "GER"
+      ],
+      "servicos": [
+        "pergunta ao samuel",
+        "documentos",
+        "investigacao",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E27"
+    },
+    {
+      "codigo": "E28",
+      "nome": "Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta",
+      "exemplo": "\"Não se deve usar código na nomeação de coisas\" (um nome de etapa apareceu na tela)",
+      "arquivos": [
+        "TELA",
+        "PERG",
+        "GER"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "pergunta ao samuel",
+        "documentos",
+        "investigacao"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E28"
+    },
+    {
+      "codigo": "E29",
+      "nome": "O escrito não bate com o que o programa faz",
+      "exemplo": "um registro dizia \"corrigido\" e outro, do mesmo dia, dizia o contrário (o menu Abrir)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E29"
+    },
+    {
+      "codigo": "E30",
+      "nome": "A gerente aceitou sem conferir",
+      "exemplo": "a gerente aceitou o \"Fica\" de duas proteções sem perguntar por que ficavam",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E30"
+    },
+    {
+      "codigo": "E31",
+      "nome": "Duas regras que se contradizem",
+      "exemplo": "a cor da barra de rolagem escrita de um jeito nas regras e cobrada de outro pela conferência",
+      "arquivos": [
+        "GER"
+      ],
+      "servicos": [
+        "documentos",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E31"
+    },
+    {
+      "codigo": "C0-ag-1",
+      "nome": "O agente não leu inteira a leitura obrigatória da ordem",
+      "exemplo": "os dois agentes do inventário dos ramos pularam parte do que a ordem mandava ler (30/11)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "memoria/catalogo-de-erros.md, C0-ag-1 (D-910)"
+    },
+    {
+      "codigo": "C0-ger-1",
+      "nome": "A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora",
+      "exemplo": "a cópia do plano com 756 arquivos ficou fora da escolha \"trazer ou não\" e o resumo na Central não falou dela (30/11)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "memoria/catalogo-de-erros.md, C0-ger-1 (D-910)"
+    },
+    {
+      "codigo": "C1-ag-1",
+      "nome": "Mudar o programa para um teste antigo passar, em vez de perguntar",
+      "exemplo": "o porteiro ganhou a exceção \"sem a trava, deixa passar\" só para três testes antigos continuarem passando, e ela abria um jeito de desligar a proteção (conferência do passo 1, 01/12)",
+      "arquivos": [
+        "TELA",
+        "IMG",
+        "WIN",
+        "TESTE"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "chat 01/12 (D-921); relatorios/construcao-2026-12-01/passo1/conferencia.md, achado 2"
+    }
+  ]
+}

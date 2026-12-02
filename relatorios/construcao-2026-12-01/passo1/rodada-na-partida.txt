@@ -1,0 +1,49 @@
+ regras_dos_agentes/conversa_com_o_git.py | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+Tue Dec  1 10:45:41 HPBC 2026
+      
+    assert 0 != 0
+     +  where 0 = CompletedProcess(args=['git', '-c', 'core.quotepath=false', 'commit', '-q', '-m', 'ctypes fora do dono'], returncode=0, stdout='', stderr='Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).\n').returncode
+
+During handling of the above exception, another exception occurred:
+E   AssertionError: a cópia não voltou ao normal
+    assert not ['M  core/aquecimento.py']
+D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1\tests\test_porteiro_liga.py:130: AssertionError: a cópia não voltou ao normal
+E   AssertionError: assert ('Trava dos donos: o commit não mexe em código Python; não precisa rodar.' in 'Porteiro: nada novo (2 arquivos lidos; a lista deixa 135 lugares).\n')
+     +  where 'Trava dos donos: o commit não mexe em código Python; não precisa rodar.' = trava.FRASE_NAO_PRECISA
+     +  and   'Porteiro: nada novo (2 arquivos lidos; a lista deixa 135 lugares).\n' = _saida(CompletedProcess(args=['git', '-c', 'core.quotepath=false', 'commit', '-q', '-m', 'só um documento'], returncode=0, stdout='', stderr='Porteiro: nada novo (2 arquivos lidos; a lista deixa 135 lugares).\n'))
+D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1\tests\test_porteiro_liga.py:247: AssertionError: assert ('Trava dos donos: o commit não mexe em código Python; não precisa rodar.' in 'Porteiro: nada novo (2 arquivos lidos; a lista deixa 135 lugares).\n')
+E   AssertionError: Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).
+      
+    assert (0 != 0)
+     +  where 0 = CompletedProcess(args=['git', '-c', 'core.quotepath=false', 'commit', '-q', '-m', 'meio add'], returncode=0, stdout='', stderr='Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).\n').returncode
+
+During handling of the above exception, another exception occurred:
+E   AssertionError: a cópia não voltou ao normal
+    assert not ['D  core/meio_add.py']
+D:\programas\EditorImpressao\.claude\worktrees\construcao-passo1\tests\test_porteiro_liga.py:130: AssertionError: a cópia não voltou ao normal
+============================ slowest 12 durations =============================
+341.72s setup    tests/test_porteiro_liga.py::test_commit_com_erro_conhecido_e_barrado
+3.86s call     tests/test_porteiro_liga.py::test_a_rodada_do_github_tem_o_porteiro
+1.86s call     tests/test_porteiro_liga.py::test_commit_com_erro_conhecido_e_barrado
+0.62s call     tests/test_porteiro_liga.py::test_ctypes_num_arquivo_do_programa_e_barrado_pela_trava
+0.60s call     tests/test_porteiro_liga.py::test_winreg_em_core_e_barrado
+0.57s call     tests/test_porteiro_liga.py::test_codigo_mudado_fora_do_commit_e_barrado
+0.50s call     tests/test_porteiro_liga.py::test_commit_certo_passa
+0.48s call     tests/test_porteiro_liga.py::test_commit_so_de_documentos_nao_roda_a_trava
+0.30s call     tests/test_porteiro_liga.py::test_a_pasta_principal_tem_o_porteiro_ligado
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+FAILED tests/test_porteiro_liga.py::test_commit_certo_passa - AssertionError:...
+FAILED tests/test_porteiro_liga.py::test_a_pasta_principal_tem_o_porteiro_ligado
+FAILED tests/test_porteiro_liga.py::test_ctypes_num_arquivo_do_programa_e_barrado_pela_trava
+FAILED tests/test_porteiro_liga.py::test_commit_so_de_documentos_nao_roda_a_trava
+FAILED tests/test_porteiro_liga.py::test_codigo_mudado_fora_do_commit_e_barrado
+5 failed, 3 passed in 354.33s (0:05:54)
+
+real	7m16.956s
+user	0m0.453s
+sys	0m0.608s
+
+[exited with code 0]

@@ -37,3 +37,55 @@ resumo, crítica, "sim") · entrega. O esforço do passo 2 espera a escolha do S
   trabalhando ao mesmo tempo, os commits deles passariam a ser barrados no meio. Na ordem do passo 1: o agente prova numa
   cópia descartável; a gerente liga depois da conferência, com o "pode". (Escolha da gerente, dita no resumo.)
 - A vistoria de segurança (D-906) continua sem lugar no plano: perguntada ao Samuel em 01/12, sem resposta.
+
+## 01/12/2026 — PAUSA (o Samuel desligou o PC)
+
+Ele: "vamos pausar, pois vou desligar o pc". Os agentes que trabalhavam receberam a ordem de parar num ponto seguro
+(commit, push e "PAUSA 01/12" no ONDE-PAREI de cada um).
+
+**Onde cada trabalho ficou:**
+- **Quadro da Central (D-916):** juntado no `obra-2026-10-26` com o "pode juntar" dele. Falta a gerente gravar o quadro
+  na Central: antes, conferir se as 4 abas que antes não tinham `id` (`juncao-inventario`, `perg-girar-pagina`,
+  `perg-mover-rotulo`, `perguntas-04-11`) já estão na Central com outro id (não criar aba repetida).
+- **Passo 3 (tabela de erros):** três voltas, a última conferida "PRONTO PARA CONFERIR" (`conferencia-volta3.md`,
+  `5688da58`; GitHub 46686073097 verde). **Não juntado.** Falta: levar a proposta das etiquetas à Central (aba nova em
+  "Conferência"), e o Samuel confirmar. Pendência com dono: as três leituras próprias do prefixo "novo:"
+  (`pedido.py:61`, `pedido.py:102`, `montar_pacote.py:96`) passam a chamar `tabela_arquivos.separar_novo` no serviço
+  que ligar os passos 2 e 3 depois de juntados (o passo 2 não pode mexer nesses arquivos agora); junto, o comentário de
+  `PREFIXO_NOVO` ("Escrito só aqui") fica verdadeiro.
+- **Passo 1 (porteiro no PC):** volta 2 feita e enviada (`16db7d13`; achados da conferência + D-919, os 3 testes antigos com o "pode" dele). Falta ler o resultado da rodada do GitHub 46687827017 (na pausa, as partes 1 e 3 ainda rodavam) e anotar nos dois `RESULTADO_VOLTA2` da Entrega. Ver a
+  seção "PAUSA 01/12" do `passo1/ONDE-PAREI.md` no ramo `passo1-porteiro-2026-12-01`. Depois: conferência nova
+  (verificador novo), juntar, e a gerente ligar o porteiro na pasta principal com o "pode" dele.
+- **Passo 2 (trava dos agentes):** entregue (`da8f732d`; pausa anotada em `6ecacfd4`; GitHub 46686497632 verde), com o acréscimo do resumo (D-918; o campo novo das abas chama-se `arquivo_do_relatorio`, porque `relatorio` já é usado na página). **Falta a conferência por um verificador novo.** Nada ligado na pasta principal.
+  Ver "PAUSA 01/12" no `passo2/ONDE-PAREI.md` do ramo `passo2-trava-2026-12-01`. Pergunta a levar a ele quando
+  terminar: com a trava ligada, o agente ajudante que lê páginas da internet deixa de abrir (fica assim ou abre
+  exceção?); e atualizar o Claude Code para a versão que barra quando o gancho falha.
+
+**Sobras fora do projeto, para perguntar a ele antes de apagar:** `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\`
+(do passo 1) e as pastas dos agentes no rascunho desta conversa (scratchpad).
+
+**Ainda sem resposta dele:** em que parte do plano entra a vistoria de segurança; as 4 coisas pequenas da arrumação; os
+3 testes antigos de tela (girar com a capa, folha espremida, "Livros recentes").
+
+## 01/12/2026 — pendências com dono para o serviço que liga os passos 2 e 3 (depois de juntados)
+Um serviço só, com ordem própria, depois que os passos 2 e 3 estiverem no ramo único:
+1. As três leituras próprias do prefixo "novo:" (`pedido.py:61`, `pedido.py:102`, `montar_pacote.py:96`) passam a chamar
+   `tabela_arquivos.separar_novo`; o comentário de `PREFIXO_NOVO` ("Escrito só aqui") fica verdadeiro.
+2. O texto da proposta das etiquetas (`erros.texto_da_proposta`) deixa de dizer "esperando você" e "O que você escolhe"
+   quando todas estão confirmadas (achado da volta 4 do passo 3); o `explicacao` do topo do `erros.json` também.
+3. A trava (`ordem.py`) passa a conferir o tipo de serviço com `erros.normalizar_tipo` e o campo "Erros possíveis" com
+   `erros.erros_possiveis` (pendência dita do passo 2).
+4. A trava troca `git._rodar` e `_lista_z` por funções públicas da `conversa_com_o_git.py` (depois da junção do passo 1).
+5. O jeito de achar o Python, escrito no `ganchos/pre-commit` e no gancho do `settings.json`, vira um arquivo só.
+6. O erro C1-ag-1 ganha também o tipo "juntar ramos" (juntar ramos às vezes resolve conflito em código, e a D-921 diz
+   "vale para todo trabalho que mexe em código"); "investigacao" fica de fora (o investigador não grava código).
+   Achado 3 da conferência da volta 4 do passo 3 (`eaa44a41`).
+
+## 01/12/2026 — passo 3 conferido "PRONTO PARA CONFERIR" (volta 4, `eaa44a41`); espera o "junto?" do Samuel.
+7. Em `tests/test_porteiro_liga.py`, a explicação de `test_a_frase_da_trava_ausente_manda_um_comando_que_recupera_a_trava`
+   diz "Fica por último neste arquivo", e já não fica (achado D da conferência da volta 3 do passo 1, `4d3ebbda`); e a
+   frase da peça ausente ganha o "se nunca existiu neste ramo..." da frase da trava (observação da mesma conferência).
+
+## 01/12/2026 — passo 1 conferido "PRONTO PARA CONFERIR" (volta 3, `4d3ebbda`). Ligar o porteiro na pasta principal só
+depois que o passo 2 terminar: com ele ligado, os commits do agente do passo 2 (ramo com o gancho antigo) passam a ser
+conferidos pelo porteiro no meio do trabalho.

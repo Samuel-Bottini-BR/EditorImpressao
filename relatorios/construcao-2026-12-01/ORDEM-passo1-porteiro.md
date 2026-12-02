@@ -25,6 +25,15 @@ Na cópia própria `D:\programas\EditorImpressao\.claude\worktrees\construcao-pa
 - `regras_dos_agentes/porteiro.py`, `regras_dos_agentes/porteiro_mudancas.py`, `regras_dos_agentes/excecoes.py`
   (só se a medida de tempo ou a trava dos donos pedir; mudança na lista de exceções só com o "sim" do Samuel);
 - `tests/test_porteiro_liga.py` (novo);
+- `regras_dos_agentes/conversa_com_o_git.py`, **só para acrescentar `ler_configuracao`** (`git config --get`, só
+  leitura), para o teste 3 falar com o git pela peça única (acrescentado pela gerente em 01/12, a pedido do agente na
+  parada; nenhuma outra ordem cita esse arquivo); **volta 2 (01/12):** também `exportar_do_indice` e `pasta_do_git`
+  (achado 1 da conferência: a trava roda sobre o que vai no commit);
+- `regras_dos_agentes/trava_no_commit.py` (novo, volta 2, 01/12: a peça que roda a trava dos donos sobre o que vai no
+  commit sai de `ganchos/` e fica no pacote das conferências, ao lado do porteiro; o gancho só chama, como já faz com o
+  porteiro; o `ganchos/trava_dos_donos.py`, criado nesta tarefa, sai);
+- `regras_dos_agentes/repositorio_de_prova.py`, **só para acrescentar `commit_com_opcoes`** (volta 2, achado 7: os
+  testes de `git commit -a` e `git commit <arquivo>`; conferido em 01/12 que o passo 2 não toca nesse arquivo);
 - a pasta do relatório: `relatorios/construcao-2026-12-01/passo1/`.
 - **O arquivo da rodada do GitHub** (`.github/workflows/testes-windows.yml`) mora em outro ramo,
   `claude/list-server-files-gkos8v`. Só se a prova pedir mudança nele: escrever a mudança como proposta no relatório,
@@ -79,8 +88,10 @@ Commit de partida: a ponta do `obra-2026-10-26` com esta ordem (a gerente escrev
   s, anotar e propor ao Samuel o que cortar — não desligar."
 - **D-791** (o porteiro e a lista de exceções; "sim" dele de 19/11). **D-807:** o conjunto inteiro dos testes roda no
   GitHub antes de juntar.
-- **D-830** (a trava dos donos, 23/11): "a trava não pergunta 'este import é permitido?', pergunta 'quem é o dono desta
-  capacidade?'".
+- **D-830** (o atualizador refeito num desenho simples, 23/11). A trava dos donos veio dessa obra; a frase "a trava não
+  pergunta 'este import é permitido?', pergunta 'quem é o dono desta capacidade?'" é do Fable, colada pelo Samuel, e
+  está registrada no cabeçalho de `tests/test_trava_windows.py`, não no Livro (corrigido pela gerente em 01/12, achado
+  do agente do passo 2: a ordem dava a frase como se fosse da D-830).
 - **D-888**, regras desta conversa (30/11): "Um passo por vez. Nada 'por enquanto'." · "Toda pergunta para mim: curta,
   sem código nem número de decisão no texto, com 'o que você escolhe' no fim."
 - **D-605** (03/11): "nenhuma função nova [...] pode alterar o que já está escolhido e testado". **D-793:** sem

@@ -1,0 +1,15 @@
+== pasta_diferente
+E   AssertionError: Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).
+      42 passed, 3 skipped in 7.15s
+     +  where 0 = CompletedProcess(args=['git', '-c', 'core.quotepath=false', 'commit', '-q', '-m', 'ctypes no commit, a pasta diferente...                            [100%]\n42 passed, 3 skipped in 7.15s\nTrava dos donos: cada capacidade só no seu dono.\n').returncode
+E   AssertionError: a cópia não voltou ao normal
+== trabalho_fora_do_commit
+E   AssertionError: Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).
+      1 failed, 41 passed, 3 skipped in 8.46s
+1 failed, 12 deselected in 19.97s
+== commit_a_confere
+1 passed, 12 deselected in 15.86s
+== um_arquivo_confere
+E   AssertionError: Porteiro: nada novo (1 arquivos lidos; a lista deixa 135 lugares).
+      1 failed, 41 passed, 3 skipped in 7.61s
+1 failed, 12 deselected in 14.18s
