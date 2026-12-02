@@ -59,6 +59,31 @@ Em andamento (começo). Ver as seções abaixo.
   palavras do Samuel ao lado de cada número e a lista dos erros possíveis; ao terminar o serviço, fecha a ordem com
   `python -m regras_dos_agentes.ordem fechar <ordem> <commit>` (a última linha do arquivo).
 
+## A medida do vazio ANTES de mudar (escolha 9; só leitura; `medir_vazio.py` na pasta de rascunho da sessão)
+
+Todas as seções `##` dos `ONDE-PAREI*.md`, `ORDEM*.md` e relatórios de quem quebra guardados em commit em **todos os
+162 ramos locais**, cada conteúdo uma vez: **237 arquivos, 2.576 seções**. A regra de hoje (`formulario.vazio` da
+partida) contra a candidata: tira também as palavras de ligação (artigos; preposições e as contrações delas; "e", "ou",
+"nem"; "mesmo/mesma/mesmos/mesmas", "igual/iguais", "anterior/anteriores", "cima", "depois", "todo"), o "preench..." em
+qualquer forma (a lista já tinha "preencher") e a letra sozinha.
+
+| regra | seções que mudam | certas de hoje que virariam vazias |
+|---|---|---|
+| candidata (a lista da gerente) | **0** | **0** |
+| candidata + "ser", "coisa", "coisas" (só para medir) | 0 | 0 |
+
+Os disfarces da conferência da volta 3 na candidata: **6 de 10 viram vazios** ("O mesmo de cima.", "Ver o acima.",
+"Idem ao anterior.", "a preencher depois", "TODO: depois", "Não se aplica: idem ao de cima"); **4 continuam
+preenchidos**, porque sobra uma palavra que não está na lista da gerente: "A ser preenchido." ("ser"), "Mesma coisa."
+("coisa"), "Igual à ordem anterior." ("ordem"), "Ver ONDE-PAREI." ("ONDE", "PAREI"). "x" sozinho vira vazio;
+"Nenhum." e "Nenhuma." continuam preenchidos.
+
+**O número sozinho NÃO muda (PAREI nesta parte, como a ordem manda):** a escolha 9 diz que um número sozinho não conta,
+mas o teste antigo do ramo único `test_trabalho_do_windows_cobra_as_falhas_e_as_perguntas_do_windows` exige que "0."
+seja resposta preenchida (o campo "Perguntas do Windows que o Samuel vê" é um número, "mesmo 0"). Com uma regra só de
+vazio, "1" e "0." não têm como ser diferentes. O teste antigo não muda (D-605); o número continua contando. Pergunta
+para a gerente no fim.
+
 # Volta 3 (o mesmo escritor da volta 2, D-815: até duas voltas; Opus 5.5, esforço alto; 01/12/2026)
 
 Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-volta3.md` (pasta principal). Partida `fe601e18` (o `git pull
