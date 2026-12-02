@@ -89,3 +89,16 @@ Um serviço só, com ordem própria, depois que os passos 2 e 3 estiverem no ram
 ## 01/12/2026 — passo 1 conferido "PRONTO PARA CONFERIR" (volta 3, `4d3ebbda`). Ligar o porteiro na pasta principal só
 depois que o passo 2 terminar: com ele ligado, os commits do agente do passo 2 (ramo com o gancho antigo) passam a ser
 conferidos pelo porteiro no meio do trabalho.
+
+## 02/12/2026 — passo 2: PARADO pelo Samuel (D-924, D-925, D-926)
+As voltas 4 e 5 (D-923) foram conferidas "NÃO ESTÁ PRONTO" (`passo2/conferencia-volta4.md`, `-volta5.md`). O grave da volta 4
+veio de uma resposta da gerente (a entrega contada desde o `merge-base`) e o da volta 5, do conserto dela. Nenhuma volta 6.
+O ramo `passo2-trava-2026-12-01` fica em `18e37637`.
+- **Falta o "pode"** à `ORDEM-passo2-investigacao.md` (a gerente manda o resumo no chat e só abre depois).
+- **Depois da lista enxuta:** o "sim" dele, um escritor novo, um conferente novo que confere só contra a lista. Cada volta com "pode"
+  próprio (D-926). As ordens das voltas 2 a 5 e das conferências usaram o "ok" à ordem-mãe ou a D-923: é o erro da D-926.
+- **Serviço da tabela de erros (D-925, D-926), com ordem e "pode" próprios, depois da investigação:** os truques com a etiqueta
+  "trapaça: confere o conferente" (a lista sai da seção 3 da investigação) e o erro "cinco voltas num dia com ok à ordem-mãe". A
+  etiqueta é nova no vocabulário e `tests/test_erros.py` fixa 34 erros: é código, com agente.
+- **Pastas temporárias para perguntar a ele antes de apagar:** `scratchpad\antigo`, `scratchpad\v4`, `scratchpad\v5` desta sessão e
+  `C:\Users\fotog\AppData\Local\Temp\claude\v5`.
