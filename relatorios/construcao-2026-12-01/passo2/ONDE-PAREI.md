@@ -283,6 +283,7 @@ Nenhuma delas muda o programa do Kaique nem o PDF. Em cada uma, o que eu fiz at�
    `tests/test_ordem_volta4.py::test_m4_ser_e_coisa_sao_palavras_de_ligacao` (3 casos; vazios na regra e num campo de
    texto livre da ordem) e dois casos novos em `test_m4_o_que_tem_resposta_continua_preenchido` ("Ser preenchido pela
    gerente no fim do passo 4.", "A coisa mais lenta é o git.": continuam preenchidos).
+   Testes no PC depois desta resposta: formulário 42, ordem 144, volta 2 37, volta 3 45, volta 4 102, resumo 18 (nenhuma falha). **GitHub 46789422466: verde** (código de `6111aebb`).
 5. **A passagem das 23 ordens é trabalho da gerente**, antes de ligar a trava. Não mexi nelas.
 6. **A entrega desde o `merge-base` com o ramo único:** confirmado.
 7. **"novo:" em arquivo que já existe recusado:** confirmado.
