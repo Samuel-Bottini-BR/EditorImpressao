@@ -9,9 +9,9 @@
 ## 0. Como ler este plano (regras que valem em todos os passos)
 
 1. **O Samuel decide; nada se fecha sem o "sim" dele.** Pergunta nova vai para a Central (CLAUDE.md §10) no formato do §11.13 (sem código, sem número de decisão no texto, com print quando houver imagem).
-2. **Um passo por vez, na ordem abaixo**, salvo onde o plano diz "podem andar juntos". Dois serviços só andam juntos se as listas "Dentro" não tiverem arquivo em comum.
+2. **Um passo por vez, na ordem abaixo**, salvo onde o plano diz "podem andar juntos". Dois serviços só andam juntos se as listas "Pode mexer" não tiverem arquivo em comum.
 3. **Todo serviço tem uma ordem de serviço em ARQUIVO** (modelo na seção 3), montada pela gerente a partir do que o Samuel disse. Enquanto a trava automática (passo 2) não existe, a gerente confere a ordem à mão contra o modelo antes de abrir o agente — e anota no ONDE-PAREI que conferiu.
-4. **Nenhum agente grava código fora do "Dentro" da sua ordem.** Quem precisar, para e pergunta.
+4. **Nenhum agente grava código fora do "Pode mexer" da sua ordem.** Quem precisar, para e pergunta.
 5. **Nada se dá como feito sem prova** (CLAUDE.md §11.12, ponto 2). Cada passo termina com a prova escrita neste plano. "Conferido" sem a prova = não feito.
 6. **Toda entrega passa por um agente que não a fez** ("quem tenta quebrar", D-815: sempre agente novo), antes de chegar ao Samuel.
 7. **Resumo para o Samuel em português de tela**, curto, no formato do §11.13.7 (do que se trata · o que acontece hoje · o que você escolhe). O plano completo fica no arquivo; o resumo vai no chat e na Central.
@@ -35,9 +35,9 @@
 
 2.2. **Antes/depois só nas páginas-gabarito do tipo do problema.** A varredura de todos os livros fica para o GitHub. O gabarito (`gabarito/lista.json`, parado desde 26/09) passa a crescer sozinho: cada "pode consertar" do Samuel a um defeito de imagem gera uma entrada com (1) a página (livro + número), (2) o caminho do usuário (lido do Histórico; o que falta, perguntado), (3) a imagem refeita no programa de verdade, (4) a causa. Conserto de imagem sem página-gabarito é recusado ("falta o passo antes").
 
-2.3. **Agentes em paralelo: sem número fixo.** Só se as listas "Dentro" não tiverem arquivo em comum; a trava recusa o segundo. O teto é a fila de "deu certo" do Samuel e o peso no PC.
+2.3. **Agentes em paralelo: sem número fixo.** Só se as listas "Pode mexer" não tiverem arquivo em comum; a trava recusa o segundo. O teto é a fila de "deu certo" do Samuel e o peso no PC.
 
-2.4. **O agente lê primeiro a ordem de serviço.** Nela já vêm as decisões do Livro que tocam o serviço (com as palavras do Samuel), as cópias, Dentro/Fora e o "onde parei". Dúvida que a ordem não responde: o serviço para, a pergunta vai pronta no ONDE-PAREI, a gerente leva à Central.
+2.4. **O agente lê primeiro a ordem de serviço.** Nela já vêm as decisões do Livro que tocam o serviço (com as palavras do Samuel), as cópias, "Pode mexer"/"Não pode mexer" e o "onde parei". Dúvida que a ordem não responde: o serviço para, a pergunta vai pronta no ONDE-PAREI, a gerente leva à Central.
 
 2.5. **Todo problema começa pela INVESTIGAÇÃO, antes de qualquer código.** Feita por um **agente novo, só de investigação, impedido de gravar código** (Opus 5.5, esforço alto). Passos: página → caminho do usuário → refazer o defeito numa cópia do livro no programa de verdade (não reproduziu = não conserta, volta ao Samuel) → causa (função + achado da vistoria; **daqui sai a etiqueta do erro**) → gaveta (defeito simples · gambiarra · capacidade que falta) → na terceira gaveta, as **soluções possíveis, das mais simples às maiores**, cada uma com custo e o que o Kaique ganha. **Ninguém ganha gaveta antes da investigação** (nem moldura, nem Mover/Mão espremida). O resultado vai **inteiro para a Central**, pelo caminho que já existe, só acrescentando: print no modelo do girar, causa em português de tela, gaveta com todas as letras, soluções em "O que você escolhe". O Samuel escolhe a solução ali. A investigação não espera "sim" para começar.
 
@@ -62,7 +62,7 @@
 
 Fixados no cabeçalho de cada agente (`model:`, `effort:`); nenhum subagente herda o modelo da sessão por acidente. "Máximo" só por pedido do Samuel.
 
-2.10. **Pacote do pedido e formulário da entrega voltam dentro da ordem de serviço.** O "Dentro" é a lista "arquivos que vou mexer" do pacote (`regras_dos_agentes/pedido.py`, `montar_pacote.py`); a "Entrega" é o formulário (`formulario.py`), enxugado para a conferência do tamanho da mudança. Contra sumirem de novo: são campos obrigatórios que a trava recusa sem eles, e um teste no GitHub confere que as travas estão ligadas. **Erros novos:** cada erro da tabela ganha **etiqueta** (arquivos / tipo de serviço) que nasce da investigação; erro sem etiqueta não entra; na hora do plano, **um programa** lista pelas etiquetas só os erros possíveis daquele serviço; na entrega conferem-se só esses; a lista inteira roda no GitHub.
+2.10. **Pacote do pedido e formulário da entrega voltam dentro da ordem de serviço.** O "Pode mexer" é a lista "arquivos que vou mexer" do pacote (`regras_dos_agentes/pedido.py`, `montar_pacote.py`); a "Entrega" é o formulário (`formulario.py`), enxugado para a conferência do tamanho da mudança. Contra sumirem de novo: são campos obrigatórios que a trava recusa sem eles, e um teste no GitHub confere que as travas estão ligadas. **Erros novos:** cada erro da tabela ganha **etiqueta** (arquivos / tipo de serviço) que nasce da investigação; erro sem etiqueta não entra; na hora do plano, **um programa** lista pelas etiquetas só os erros possíveis daquele serviço; na entrega conferem-se só esses; a lista inteira roda no GitHub.
 
 2.11. **Trava da ordem de serviço: as duas com uma peça só.** A conferência mora em `regras_dos_agentes/`; um gancho PreToolUse do Claude Code (matcher Task) a chama sozinho toda vez que a gerente abre um agente. A ordem é sempre um arquivo. Antes de valer: a lista campo a campo (o que confere, como, programa ou IA) passa pelo Samuel; prova com ordens erradas de propósito (campo vazio e campo mal preenchido), guardada e rodando sempre.
 
@@ -84,8 +84,8 @@ Arquivo em `relatorios/<serviço>/ORDEM.md`. Campos obrigatórios:
 | **A regra do programa** (serviços de conserto) ou **o objetivo** (serviços de construção) | uma frase |
 | **Onde mora** | arquivo e função em `core/`, ou "a decidir no plano, com o porquê" |
 | **Todas as cópias conhecidas** | os achados da vistoria (código, arquivo, função) — só nos consertos |
-| **Dentro** | arquivos e pastas que podem mudar (lista que se confere) |
-| **Fora** | o que não pode mudar: pastas, telas, decisões, testes antigos |
+| **Pode mexer** | arquivos e pastas que podem mudar (lista que se confere) |
+| **Não pode mexer** | o que não pode mudar: pastas, telas, decisões, testes antigos |
 | **Prova que falha antes e passa depois** | nome do teste e commit de partida |
 | **O que o Samuel vê** | antes e depois, passo a passo; o que muda (ou não) no PDF |
 | **Cabeçalho** | papel do agente, cópia de trabalho, ramo, commit de partida, **modelo e esforço** |
@@ -109,7 +109,7 @@ Ordem sem qualquer um desses campos **não abre agente**.
 **Condição do Samuel:** "bem visto para não ter problema; não faltar coisa, não esquecer de nada, ser bem verificado tudo que vai ser trazido, não ser trazido coisa errada."
 **Como (cada item é uma prova):**
 1. **Inventário** por agente só de leitura (Haiku ou Sonnet, baixo/médio): `git diff --name-status` entre o ponto comum (26/10) e cada ramo; cada arquivo classificado em *trazer igual* (só existe/mudou no `fase-1`) · *juntar à mão* (mudou nos dois: CLAUDE.md, DECISOES.md, memória, plano, agentes, bugs) · *não trazer* (lixo, cópias, `relatorios/disco-c/`). Entrega: tabela em `relatorios/juncao-dos-ramos-2026-11-30/inventario.md` (+ .html). **Vai ao Samuel antes de qualquer coisa ser trazida.** Ele aprova a lista (na Central).
-2. **Ordem de serviço** com Dentro = só os arquivos da lista aprovada (nenhum `.py` do programa); Fora = `core/`, `ui/`, `tests/`, `regras_dos_agentes/`, `ganchos/`.
+2. **Ordem de serviço** com "Pode mexer" = só os arquivos da lista aprovada (nenhum `.py` do programa); "Não pode mexer" = `core/`, `ui/`, `tests/`, `regras_dos_agentes/`, `ganchos/`.
 3. **Junção**, por um agente (Opus médio): os "trazer igual" copiados; os "juntar à mão" mesclados mantendo as duas histórias (no Livro: todas as decisões numeradas, sem duplicar; no CLAUDE.md: a versão da obra como base + o que só o `fase-1` tem, marcado "trazido do fase-1 em 30/11" para o passo 4 limpar).
 4. **Conferência por outro agente** (Opus médio), com prova objetiva: **(a)** cada decisão D-001…D-886 aparece uma vez só no Livro único, com as palavras do Samuel — conferido por programa (lista numerada, contagem); **(b)** cada arquivo do inventário está no destino previsto; **(c)** nenhum `.py` mudou (`git diff --stat` vazio fora de docs); **(d)** o checkpoint de 28/11 e os relatórios da vistoria e da triagem abrem.
 5. **Prova de que o programa não mudou:** rodada do GitHub verde no ramo único; o programa abre no PC pelo atalho de desenvolvimento.
@@ -118,7 +118,7 @@ Ordem sem qualquer um desses campos **não abre agente**.
 **Não faz:** nenhuma mudança no programa; nenhum conserto; nenhuma limpeza do CLAUDE.md além de marcar o trazido.
 
 ### Passo 1 — Ligar o porteiro no PC (pode andar junto com 2 e 3)
-Dentro: `ganchos/`, `regras_dos_agentes/porteiro*.py`, `excecoes.py`, `.github/workflows/`. 
+Pode mexer: `ganchos/`, `regras_dos_agentes/porteiro*.py`, `excecoes.py`, `.github/workflows/`. 
 1. `git config core.hooksPath ganchos` na pasta principal (vale para as cópias).
 2. **Medir o tempo** do `antes-do-commit` numa gravação típica (5–10 arquivos); se passar de ~10 s, anotar e propor ao Samuel o que cortar — não desligar.
 3. **Prova de que barra:** teste guardado (`tests/test_porteiro_liga.py`) que faz um commit numa cópia descartável com um erro conhecido (ex.: K01) e confere que o commit **não** acontece; e outro que confere `core.hooksPath` = `ganchos` e `PORTEIRO_LIGADO` = 1 no workflow. Rodam no GitHub a cada envio ("as travas estão ligadas?").
@@ -126,33 +126,33 @@ Dentro: `ganchos/`, `regras_dos_agentes/porteiro*.py`, `excecoes.py`, `.github/w
 **Prova:** os testes acima verdes; um commit errado de propósito barrado no PC, com print do terminal para o Samuel.
 
 ### Passo 2 — A ordem de serviço + a trava (pode andar junto com 1 e 3)
-Dentro: `regras_dos_agentes/` (novo módulo `ordem.py`; reaproveitar `pedido.py`, `montar_pacote.py`, `formulario.py`, `tabela_arquivos.py`), `.claude/settings.json` do projeto (novo), `tests/`.
+Pode mexer: `regras_dos_agentes/` (novo módulo `ordem.py`; reaproveitar `pedido.py`, `montar_pacote.py`, `formulario.py`, `tabela_arquivos.py`), `.claude/settings.json` do projeto (novo), `tests/`.
 1. Modelo da ordem (seção 3) como arquivo que um programa lê e valida.
-2. **Conferência** `python -m regras_dos_agentes conferir-ordem <arquivo>`: forma (campos presentes e preenchidos) e realidade (arquivos do Dentro existem; nenhum em outra ordem aberta; uma regra só; conserto de imagem tem gabarito; plano com crítica e "sim" datado; modelo e esforço).
+2. **Conferência** `python -m regras_dos_agentes conferir-ordem <arquivo>`: forma (campos presentes e preenchidos) e realidade (arquivos do "Pode mexer" existem; nenhum em outra ordem aberta; uma regra só; conserto de imagem tem gabarito; plano com crítica e "sim" datado; modelo e esforço).
 3. **Gancho** PreToolUse com matcher `Task` em `.claude/settings.json` do projeto, tipo `command`, que acha a ordem (caminho passado no prompt do Task ou arquivo `ORDEM-ATUAL` na raiz) e chama a conferência; saída 2 barra, com o motivo em uma frase. Os ganchos disparam também para ferramentas chamadas por subagentes.
 4. **Antes de valer — exigências do Samuel:** (a) **a lista campo a campo** (o que confere, como, programa ou IA) vai ao Samuel na Central; (b) com a resposta dele, decide-se onde entra IA (gancho tipo `prompt` ou `agent` — possível pela documentação); (c) **prova** com ordens erradas de propósito — pelo menos uma por campo, **vazias e mal preenchidas** —, testes guardados e rodando sempre; mais a prova de que o gancho barra de verdade (abrir um Task com ordem inválida e conferir que o agente não começa — houve bug nisso em 2026, fechado).
-5. "Fora do Dentro" na entrega passa de avisar (K14) para barrar.
+5. "Fora do Pode mexer" na entrega passa de avisar (K14) para barrar.
 **Prova:** os testes verdes; vídeo/print de um Task recusado; a lista campo a campo aprovada pelo Samuel.
 
 ### Passo 3 — A tabela de erros etiquetada (pode andar junto com 1 e 2)
-Dentro: `memoria/catalogo-de-erros.md` (ou novo `regras_dos_agentes/erros.py` + dados), `tabela_arquivos.py`, `tests/`.
+Pode mexer: `memoria/catalogo-de-erros.md` (ou novo `regras_dos_agentes/erros.py` + dados), `tabela_arquivos.py`, `tests/`.
 1. Cada tipo de erro da `tabela-erros.md` (E01–E31) ganha **etiquetas**: arquivos/pastas e tipo de serviço onde pode acontecer. Para os 31 existentes, a etiqueta vem da coluna "3 exemplos" (arquivos citados) — proposta da gerente, confirmada pelo Samuel em lote na Central.
 2. Programa que **recusa** erro novo sem etiqueta.
-3. Programa que, dada uma ordem (Dentro + tipo), **lista os erros possíveis**; a gerente cola no campo da ordem; o plano diz como evita cada um.
+3. Programa que, dada uma ordem ("Pode mexer" + tipo), **lista os erros possíveis**; a gerente cola no campo da ordem; o plano diz como evita cada um.
 4. Na entrega, o formulário pergunta só por esses; a lista inteira roda no GitHub.
 **Prova:** teste que, para três ordens de exemplo, devolve as listas esperadas; teste que recusa erro sem etiqueta.
 
 ### Passo 4 — Skills + encolher CLAUDE.md e agentes (depois de 1–3; **um agente só**, porque toca os arquivos dos agentes)
-Dentro: `CLAUDE.md`, `.claude/agents/*.md`, `.claude/skills/` (novas), `docs/plano/`.
+Pode mexer: `CLAUDE.md`, `.claude/agents/*.md`, `.claude/skills/` (novas), `docs/plano/`.
 1. Das 158 regras da triagem, cada uma vai para o seu destino: fiscal rápido (porteiro) · fiscal GitHub · **skill** (6–8, não 46: como perguntar ao Samuel · pilotar a janela · a Central (com os dois pedidos novos, 2.14) · testes de imagem/gabarito · investigação · ordem de serviço/entrega · publicar) · permissão (`settings.json`) · gancho · fica no CLAUDE.md (só o que é contexto) · apagar.
-2. CLAUDE.md reescrito **sem blocos datados**, com as 11 contradições resolvidas pelas respostas do Samuel (D-785 a D-798 e seção 2). Meta: menos de 300 linhas. Os agentes: cabeçalho com `model:` e `effort:` (2.9), papel, Dentro/Fora por padrão, e nada mais que a skill não cubra.
+2. CLAUDE.md reescrito **sem blocos datados**, com as 11 contradições resolvidas pelas respostas do Samuel (D-785 a D-798 e seção 2). Meta: menos de 300 linhas. Os agentes: cabeçalho com `model:` e `effort:` (2.9), papel, "Pode mexer"/"Não pode mexer" por padrão, e nada mais que a skill não cubra.
 3. Lista do que saiu e para onde foi, para o Samuel conferir que nenhuma decisão dele sumiu (programa: toda frase com data e palavras dele tem destino).
 **Prova:** a lista acima; o porteiro e os testes continuam verdes; um agente novo lê só a ordem + skill e cumpre um serviço de teste sem precisar do CLAUDE.md antigo.
 
 ### Passo 5 — Os agentes novos: investigador e crítico do plano (depois de 4; um agente só)
-Dentro: `.claude/agents/investigador.md`, `.claude/agents/critico.md`, `.claude/skills/investigacao/`, `settings.json` (permissões: investigador sem Edit/Write em `core/`, `ui/`, `tests/`).
+Pode mexer: `.claude/agents/investigador.md`, `.claude/agents/critico.md`, `.claude/skills/investigacao/`, `settings.json` (permissões: investigador sem Edit/Write em `core/`, `ui/`, `tests/`).
 1. **Investigador** (Opus alto): só lê e roda o programa; grava apenas em `relatorios/` e `gabarito/`; segue os passos de 2.5; entrega no formato da Central.
-2. **Crítico do plano** (Opus alto): recebe o plano completo e a ordem; lista definida do que procurar (peça que só vigia outra; jeito mais simples não comparado; arquivo fora do Dentro; erro possível sem defesa; prova que não prova); uma rodada; devolve achados numerados.
+2. **Crítico do plano** (Opus alto): recebe o plano completo e a ordem; lista definida do que procurar (peça que só vigia outra; jeito mais simples não comparado; arquivo fora do "Pode mexer"; erro possível sem defesa; prova que não prova); uma rodada; devolve achados numerados.
 3. **Prova** da trava do investigador: tentativa de gravar em `core/` recusada pela permissão (teste guardado).
 **Prova:** uma investigação de teste de ponta a ponta num item já conhecido da Central (sugestão: "a miniatura não fica branca depois de deixar em branco", raiz 9), com o resultado na Central no formato combinado.
 
@@ -202,3 +202,12 @@ A gerente gravou o plano (`95a4ffd1`), leu, e devolveu três dúvidas (a), três
 **C — O resumo do passo 0 feito pela gerente:** **aprovado** ("pode"), com os acréscimos A1–A5 acima. A gerente acertou por conta própria duas coisas que o plano não dizia e que ficam valendo: a prova de que o agente do inventário só gravou na pasta dele, e perguntar o nome do ramo único antes de trocar.
 
 **Mudanças que este adendo faz no corpo do plano:** seção 0 ganha a regra 11 (toda decisão nova entra no Livro na hora) e a regra 12 (só a gerente abre agentes; todo agente tem papel; nenhum agente sem ordem com plano aprovado; sem teto numérico); seção 2 ganha 2.15 (primeira atualização decidida depois, pelo que for mais grave) e 2.16 (segurança); passo 0 ganha a definição de "programa", a conferência de que os 48 scripts chegaram idênticos, o registro das decisões de 26–30/11 no Livro, a limpeza da chave e das permissões, e a vistoria de segurança como item 7; passo 2 ganha "recusa Task sem papel"; passo 4 e passo 5 ganham "tools: sem Task, K23 confere"; passo 7 ganha os dois defeitos dos testes à distância como candidatos.
+
+## ADENDO 2 — respostas do Samuel às três perguntas da lista enxuta (03/12/2026, 11:45)
+
+Respostas dadas no chat, com as palavras dele (D-929 a D-932). Onde este adendo e o corpo do plano disserem coisas diferentes, vale o adendo.
+
+1. **Ordem que continua outra (D-929):** "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma por vez, e só depois que a entrega da anterior passou. Acréscimo: a filha continua em cópia e ramo próprios; o que divide é só a pasta do relatório. Quem escreve "continua a ordem X" é a gerente, na ordem, antes de abrir; a trava confere no git que a ordem continuada existe, é do mesmo trabalho e está entregue."
+2. **Juntar ramos (D-930):** "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o serviço "juntar ramos"."
+3. **As três formas (D-931):** "As três formas saem (passo do plano, tamanho da conferência e "Fora" um por linha). Os campos continuam obrigatórios, em texto; a trava só confere que não estão vazios."
+4. **Os nomes dos campos (D-932):** ""Dentro" passa a se chamar "Pode mexer" e "Fora", "Não pode mexer". Vale no modelo da ordem, no plano e na trava refeita. Nenhuma regra muda, só o nome." Por isso, em 03/12/2026, a gerente trocou os dois nomes no corpo deste plano (seções 0, 2, 3 e 4), sem mudar mais nenhuma palavra. O Adendo 1 ficou como estava, porque é o registro das palavras de 30/11.
