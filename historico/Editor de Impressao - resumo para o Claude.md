@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 01/12/2026, madrugada (PARTE -48; a anterior, PARTE -47, é da madrugada de 28/11). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 03/12/2026, madrugada (PARTE -49; a anterior, PARTE -48, é da madrugada de 01/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -13,6 +13,203 @@ o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
 
 ---
+
+# PARTE -49 — Checkpoint de 01-02/12/2026: passos 1 e 3 da construção juntados; o quadro da Central consertado; o passo 2 (trava dos agentes) parado depois de 5 voltas; a investigação da "lista enxuta" e a conferência dela (NÃO ESTÁ PRONTO); D-916 a D-928 (leia isto primeiro)
+
+Conversa `736de3dd`, aberta em 01/12 ~13h UTC e resumida automaticamente pelo menos uma vez. **Escrita a partir das
+fontes, não do resumo:** `falas_da_conversa.py --todas --desde 2026-12-01T02:13` (e `--com-respostas`), `git log --all`
+desde `84f00236` (171 commits) e a Central lida em 03/12 ~01h UTC. Relógio do PC: UTC-4 (commits em -0400, falas em
+UTC). Ponta do ramo único antes deste checkpoint: `34a206f2` (com push, pasta limpa).
+
+## 0. Para recomeçar
+
+1. **Leia primeiro** `relatorios/construcao-2026-12-01/ONDE-PAREI.md` (a parte da gerente; seção "02/12/2026 — passo 2:
+   PARADO") e `docs/plano/CONSTRUCAO-2026-11-30.md` (o plano que manda). Pasta principal no ramo `obra-2026-10-26`.
+2. **Ler a Central** (aba Conferência > "Trava dos agentes: a lista enxuta", id `lista-enxuta-02-12`, versão 3) e a
+   coleção `respostas` com `relatorio == "lista-enxuta-02-12"`. Em 03/12 ~01h UTC **ainda não havia resposta**. Ele
+   disse (02/12, 22:13 UTC): "As quatro perguntas do agente eu respondo na Central em seguida" · "eu pego as três
+   perguntas da Central, uma por vez, começando pela primeira: quando uma ordem deixa de estar aberta. É a que mais muda
+   o desenho."
+3. Quando ele responder: registrar no Livro (número novo, palavras exatas) e no Registro de mudanças; gravar `gerente`,
+   `gerenteEm` e `lida: true` na resposta; **depois** escrever a ordem da volta 2 da investigação (não antes: ordem com
+   campo "espera a escolha" é o erro E30) e mandá-la a ele com o resumo, esperando o "pode" (D-926).
+4. **Nenhum agente rodando** (conferido no checkpoint: nenhum subagente desta conversa ativo). Outra janela do Claude
+   Code, `editorimpressao-4f`, estava "esperando" (aberta ~22h UTC de 02/12); o texto que ele colou às 22:13 ("Antes de
+   qualquer 'pode', vou ler o relatório inteiro [...] no seu PC") parece ter saído de uma leitura feita fora desta
+   conversa. Não é ordem para a gerente; só o que ele cola aqui vale.
+
+## 1. As falas dele desde o último checkpoint (UTC) e o destino de cada uma
+
+| hora | fala | destino |
+|---|---|---|
+| 01/12 20:28, 21:38 (conversa `a3cf2f6c`) | "coloquei uma nova edição de breviario em uma pasta de novas referencias, da uma olhada" · "coloquei outro tomo para você olhar" | **outro projeto** (Breviário Romano 1960), aberto nesta pasta; nada aqui |
+| 01/12 13:11 | "onde paramos ontem" | respondido (o passo 0 feito; a pergunta da PARTE -48 §0.4 sem resposta) |
+| 01/12 13:27 | "a lista não estavam listadas assim" | a gerente admitiu: as "5 coisas pequenas" estavam espalhadas no resumo; refeito |
+| 01/12 13:28 | "não é isso, os proximos passos que podem ser feitos" | respondido com os passos do plano |
+| 01/12 13:29 | "não me parece estar na ordem certa, você verificou o plano?" | a gerente conferiu no arquivo do plano: 1, 2 e 3 juntos, depois 4, 5, 6 com o 1º conserto do 7 |
+| 01/12 13:30 / 13:31 | "que quadro?" · "pode concertar, mas e o restante do plano, tem mais alguma coisa que pode ser feita junto?" | **D-916** (o quadro da Central confere o ramo único); juntado `9084756f`, D-916 feita `aac68333` |
+| 01/12 13:31 | "como vai ser feito passo 3?" | respondido |
+| 01/12 13:32 | "esse tipo de erro foi porque o agente foi no problema local e não na raiz lembra?" | respondido: sim, e parte da culpa foi do pedido da gerente (citava só um item) |
+| 01/12 13:33 / 13:43 | "ok, então vamos para o proximo passo" · "ok" (às quatro ordens, com o esforço do passo 2) | **D-917**; os quatro agentes abertos (passos 1, 2, 3 e o quadro). Respondeu também, na prática, a pergunta da PARTE -48 §0.4 |
+| 01/12 14:55 | "onde estamos?" · "algum agente está usando fable?" | respondido (nenhum usa o Fable; todos Opus médio) |
+| 01/12 14:55 | "você está falando ingles comigo, eu falo portugues" | **correção da gerente**; memória `sempre-portugues.md` do usuário. A gerente escorregou de novo às 19:57 ("Now the short order...") |
+| 01/12 14:56 | "verifique se algum agente está escrevendo em ingles em coisas que deviam ser em portugues" | conferido: nenhum; o inglês só em nomes de código, comandos e mensagens de ferramentas |
+| 01/12 15:03 / 15:08 | "não entendi o que aconteceu" · "consertou ou criou gambiarra?" | respondido (o achado do conferente do passo 3; a gerente leu o código: conserto na causa) |
+| 01/12 15:13 | "a trava dos agentes explica" · "isso não ia ser feito depois da tabela de erros?" | respondido (o plano põe 1, 2 e 3 juntos) |
+| 01/12 15:17 | o texto colado "Escolho mudar a lista: fica só o programa (sem IA por enquanto), com um acréscimo [...] o resumo que vem para mim na Central tem que citar todas as seções e tabelas do relatório" | **D-918**; passado ao agente do passo 2 (`9462cd36`) |
+| 01/12 15:17 | "eu confesso que estou totalmente perdido e não sei o que estamos fazendo" | respondido no chat com o resumo curto |
+| 01/12 15:19 / 15:22 | "pode juntar, mas essa tabela onde eu vou conferir?" · "aonde?" (print) | o quadro juntado; a tabela de erros foi para a Central depois (aba `tabela-erros-01-12`, `89b85153`) |
+| 01/12 15:25 | "que construção?" | respondido (o plano de 30/11, "arrumar a casa") |
+| 01/12 16:04 / 16:05 / 16:07 | "porque a peça vai para o mesmo lugar?" · "agora o que tem o tres testes antigos, não entendi" · "pode" | **D-919** (sem a trava dos donos, o porteiro barra; os 3 testes antigos mudam) |
+| 01/12 16:24 / 16:25 | "Se eu ficar sem internet agora, os agentes vão fechar?" · "vamos pausar, pois vou desligar o pc" | respondido; **pausa** anotada (`94ad8d07`, `6ecacfd4`, `16db7d13`) |
+| 01/12 19:13 | "vamos continuar o trabalho" | retomado |
+| 01/12 19:20 | "o jeito como a tabela está lá, está muito ruim para eu visualizar pode explicar pra mim aqui no chat ponto por ponto bem resumido" | explicado no chat em grupos. **A aba da Central não mudou de forma:** queixa sem destino (ver §6) |
+| 01/12 19:39 / 19:53 | "Só existem esses tipos de erros?" · "certeza que ele cabe no 7?" | respondido; a gerente voltou atrás ("Não tenho certeza. Pensando melhor, encaixa só em parte.") e sugeriu o erro 34 |
+| 01/12 19:56 | "registtra e confirmo" | **D-920** (33 marcas confirmadas) e **D-921** (erro 34, C1-ag-1); resposta gravada na Central |
+| 01/12 21:35 / 21:37 | "que porteiro e que tabela?" · "1- ok 2- ok" | **D-922**: passos 1 e 3 juntados (`6d6ca287`, `be57553c`, `bc05a603`); GitHub 46751927724 verde (`cd87185f`) |
+| 02/12 00:11–00:22 | "já não era para ser assim, com campos fixos?" · "quais vão ser esses campos?" · "mas como vão ser textos fixos sempre?" · "ta mas e essa questão do objetivo e do texto livre e porque vai ser os codigos?" · "ata , mas vai estar explicito que ele vai ter que ir na d 917 para elr?" · "ok" | **D-923** (a ordem com campos de forma fixa); voltas 4 e 5 do passo 2 abertas com esse "ok" (o "sim emprestado" que a D-926 depois proibiu) |
+| 02/12 20:30 | texto colado "Sobre a volta 5 do passo 2: parar e enxugar [...]" | **D-924, D-925, D-926**; passo 2 parado em `18e37637`; a ordem da investigação escrita (`18338a92`) |
+| 02/12 21:34 | "Pode abrir a investigação (ORDEM-passo2-investigacao.md), depois de fazer estes ajustes [...]" (5 ajustes) | **D-927**; ordem ajustada (`50751184`, partida escrita em `941ae7e5`); investigação entregue (`25edeca4`) |
+| 02/12 22:13 | "Pode abrir a conferência da lista enxuta, com uma prova a mais na ordem (prova 10) [...]" | **D-928**; conferência entregue: **NÃO ESTÁ PRONTO** (`e68ed802`); Central v3 (`34a206f2`) |
+| 03/12 00:52 | `/checkpoint` | este checkpoint |
+
+## 2. Os trabalhos, pelo git
+
+Todos em `relatorios/construcao-2026-12-01/` (ordens `ORDEM-*.md`; os ONDE-PAREI de cada agente nas subpastas).
+
+- **Quadro da Central (D-916): feito e juntado** (`9084756f`, 01/12 11:19 local). O `para_a_central.py` confere "no
+  programa" contra o ramo único (lido de `regras_dos_agentes/livro.py`) e não para mais com `KeyError 'id'`. **O quadro
+  da Central não foi regravado depois** (faltava conferir as 4 abas sem `id` antes de gravar; ver o ONDE-PAREI).
+- **Passo 1, o porteiro antes de cada commit: feito e juntado** (`6d6ca287`; 3 voltas; última conferência PRONTO PARA
+  CONFERIR `4d3ebbda`). **Ainda desligado na pasta principal** (`git config core.hooksPath ganchos` só pela gerente, com
+  o "pode" dele; D-922 diz depois do passo 2). Um teste falha de propósito no PC até ligar: o que confere se o porteiro
+  está ligado.
+- **Passo 3, a tabela de erros com etiquetas: feito e juntado** (`be57553c`; 4 voltas; conferência PRONTO PARA CONFERIR
+  `eaa44a41`). `regras_dos_agentes/erros.json`: 34 erros, marcas confirmadas (D-920), o 34 = C1-ag-1 (D-921).
+- **Passo 2, a trava das ordens de serviço: PARADO** (D-924). Ramo `passo2-trava-2026-12-01`, ponta `18e37637`, cópia
+  `.claude/worktrees/construcao-passo2`; nada gravado depois. Cinco voltas em 01-02/12, cada uma conferida por um
+  verificador novo: volta 1 NÃO (2 graves, 8 médios, 4 pequenos, `5a4dca80`); volta 2 NÃO (0/4/5, `fe601e18`); volta 3
+  NÃO (0/4/5, `7a6d5149`); D-923 (campos de forma fixa); volta 4 NÃO (1/4/7, `6e399187`; o grave veio de uma resposta da
+  gerente: a entrega contada desde o `merge-base`); volta 5 NÃO (1/2/7, `18e37637`; o grave veio do conserto da 4). O
+  `ordem.py` tem 1.869 linhas. Nada ligado na pasta principal.
+- **Investigação da lista enxuta (D-924, D-927): entregue.** Ramo `passo2-enxuto-2026-12-02`, ponta `25edeca4`, partida
+  `50751184`, agente `pesquisador` (Opus 5.5 alto; id `a1201a56c9848c472`). Relatório
+  `passo2-enxuto/lista-enxuta.md/.html/.pdf` (5 seções, 26 tabelas): 20 conferências pegam 10 dos 34 erros; o
+  `ordem.py` iria de 1.869 para ~1.140 linhas; 60 achados das cinco conferências: 32 erro, 15 trapaça, 9 recusa à toa,
+  4 nem um nem outro. Quatro perguntas do agente; a 4ª não foi à Central (a D-918/D-928 já respondem).
+- **Conferência da lista enxuta (D-928): entregue, NÃO ESTÁ PRONTO.** Ramo `passo2-enxuto-conferencia-2026-12-02`,
+  ponta `e68ed802`, partida `25edeca4`, `verificador` novo (Opus 5.5 médio). `passo2-enxuto/conferencia.md` (264 linhas;
+  mandado a ele por SendUserFile). **G1:** a conferência 14 (nenhum arquivo em comum com outra ordem aberta) recusaria
+  toda conferência e toda volta. **M1–M11** (a seção 2 tira peças de que a seção 1 precisa; 4 dos 14 blocos "só truque"
+  têm achados chamados erro; exemplos das conferências 5, 7, 11 não pegos; o furo 1 ganhou exceção que ele não disse;
+  seis "trapaças" podem ser descuido; a 7 recusa arquivo que só existe em outro ramo; faltam definições; a conta da
+  Central ~130 e não 90 linhas, total ~1.180; o Workflow recusado sem ter virado pergunta; três leituras erradas da seção
+  5; a 20 não diz das gravações parciais do resumo) e **P1–P12**. **Prova 10:** as três ordens reais seriam recusadas;
+  de coisa certa, no formato novo, pelas conferências 7, 11 e 14. 27 ou 28 ordens: as duas contas certas (28 inclui
+  `ORDEM.md`).
+- **Não começados:** a volta 2 da investigação (espera as 3 respostas + "pode"); o serviço da tabela de erros (D-925,
+  D-926: os truques com a etiqueta "trapaça: confere o conferente" e o erro "cinco voltas num dia com ok à ordem-mãe";
+  depois de a lista assentar); o escritor novo da trava e o conferente novo (depois do "sim" dele à lista); a linha
+  "Fechada" nas ordens antigas; ligar o porteiro; o serviço que liga os passos 2 e 3 (itens 1–7 no ONDE-PAREI da
+  gerente); os passos 4 a 7 do plano.
+
+## 3. Decisões fechadas nesta sessão (D-916 a D-928, no Livro com as palavras dele)
+
+- **D-916** quadro no ramo único · **D-917** os quatro serviços juntos; passo 2 com esforço médio subindo para alto ·
+  **D-918** a trava só por programa; o resumo da Central cita todas as seções e tabelas · **D-919** sem a trava dos
+  donos o porteiro barra; 3 testes antigos mudam · **D-920** 33 marcas confirmadas · **D-921** erro 34 · **D-922**
+  passos 1 e 3 juntados · **D-923** ordem com campos de forma fixa · **D-924** parar e enxugar ("Nenhuma volta 6") ·
+  **D-925** "A trava confere os erros da tabela de erros. Trapaça de propósito é trabalho do conferente, que lê a
+  entrega." · **D-926** "Voltas de conserto não têm 'sim' emprestado. Cada volta é um serviço: resumo para mim, 'pode'
+  meu, depois abre." · **D-927** o "pode" à investigação, com a quinta seção (três projetos públicos: "é régua, não
+  cópia. Nenhuma linha de código deles entra no nosso repositório") · **D-928** o "pode" à conferência, com a prova 10;
+  títulos "Tabela" contam em qualquer lugar e o resumo pode citar pelo número.
+- **Escolhas da gerente, não dele:** os nomes de pasta e ramo de cada serviço; ligar o porteiro só depois do passo 2;
+  as respostas técnicas às paradas dos agentes do passo 2 (uma delas, o `merge-base`, causou o grave da volta 4); a
+  pergunta 1 da Central refeita depois do G1, com a opção "a ordem diz qual ela continua" como **sugestão dela**.
+
+## 4. Perguntas em aberto (texto exato e onde)
+
+- **Central, aba `lista-enxuta-02-12` (gravada 02/12 ~22h UTC, versão 3):**
+  1. `enxuta-ordem-aberta`: "Como a conferência e a volta abrem, se a ordem que elas conferem ainda está aberta?"
+     Opções: "A ordem diz qual ela continua (sugestão)" · "Fecha quando a entrega passa" · "Só depois de juntar" · "Só
+     comentário".
+  2. `enxuta-juntar-ramos` (o furo da junção: nunca [sugestão] / só juntar / comentário). A exceção que ele não disse
+     sai em qualquer escolha.
+  3. `enxuta-tres-formas` (os três formatos do relatório: saem [sugestão] / ficam / comentário).
+- **No chat, 02/12 22:31 UTC (fim da mensagem da gerente):** "A pergunta 1 agora é: a ordem de conferência ou de volta
+  diz qual ordem ela continua, e só essas dividem arquivos e pasta, uma por vez? Minha sugestão é sim." Sem resposta.
+- **Pastas para perguntar antes de apagar** (nada apagado): `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\` (do
+  passo 1); `C:\Users\fotog\AppData\Local\Temp\claude\v5`; no rascunho desta conversa
+  (`C:\Users\fotog\AppData\Local\Temp\claude\b9ca076ad002e817\736de3dd-0f1a-47f5-bbd2-43b2aea257eb\scratchpad`):
+  `antigo` (~2,2 GB), `v4`, `v5`, `leitura`, `investigacao-prints`, `conf-enxuta` e as pastas de verificação.
+- **Continuam de antes (PARTE -48 §5), sem resposta:** em que parte do plano entra a vistoria de segurança (D-906); as
+  coisas pequenas da arrumação (o `abrir.vbs` e `dados-teste-rodada-de-consertos`; `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py`;
+  se a pasta `plano-24-09-2026` continua viva; as cópias `juncao` e `obra-juncao`); avisar o Kaique sobre a caixinha
+  "Testes à distância" da 1.1.0; as três perguntas do começo de 30/11; os 3 testes antigos de tela e onde testar agora.
+  A pergunta da PARTE -48 §0.4 ("faço assim?") foi respondida na prática pelo "ok" de 01/12 13:43 (D-917).
+- Do passo 2 (a levar quando a trava for refeita): o agente ajudante que lê páginas da internet deixa de abrir com a
+  trava ligada; atualizar o Claude Code para a versão que barra quando o gancho falha.
+
+## 5. Descobertas e caminhos descartados
+
+- **Consertar a trava em cima, volta após volta, foi descartado por ele** (D-924): "É conserto que quebra, remendo em
+  cima de remendo". Cada conferente achava furos "vizinhos" dos fechados; a D-923 (campos fixos) não resolveu.
+- **A trava de hoje só lê títulos de seção, não tabelas** (achado da investigação): o resumo sem a tabela 5 teria
+  passado mesmo com a D-918. A lista enxuta corrige (conferência 20).
+- **A trava pega 10 dos 34 erros, e só em parte**; o resto é do conferente, dos testes e do porteiro.
+- **Uma regra de "nada em comum com outra ordem aberta" barra a própria conferência e a volta** (G1): a regra de 30/11 é
+  para agentes em paralelo, não para o trabalho que continua o mesmo.
+- Na prática do Windows: comando `python` solto pendurou; usar `.venv/Scripts/python.exe -I` e caminhos `C:/...` dentro
+  do Python; heredoc longo com aspas falhou (usar arquivo de script no rascunho).
+
+## 6. Erros da gerente nesta sessão (não repetir)
+
+- **Inglês com ele** (01/12 14:55; de novo às 19:57). Toda mensagem em português, inclusive os avisos curtos.
+- **Respostas técnicas que viraram defeito grave:** a entrega contada desde o `merge-base` (volta 4) e o conserto dela
+  (volta 5). Lição dele: escolha de desenho vai a ele, não à gerente.
+- **"Sim" emprestado:** as voltas 2 a 5 e as conferências abriram com o "ok" à ordem-mãe ou a D-923 (D-926 transforma
+  isso em erro da tabela).
+- **Certeza sem conferir:** "cabe no 7" → "Não tenho certeza. Pensando melhor, encaixa só em parte."
+- **O resumo da Central repetiu erros do relatório** antes da conferência (a sugestão da pergunta 1 se contradizia); a
+  aba ganhou o bloco "Resultado da conferência".
+- **Lista bagunçada no começo do dia** ("a lista não estavam listadas assim").
+- **Queixa sem destino:** "o jeito como a tabela está lá, está muito ruim para eu visualizar" — explicado no chat, mas a
+  forma das abas de tabela na Central não mudou. Perguntar se ele quer que mude (é tela da Central, não do programa).
+
+## 7. Fora do git, de propósito
+
+`gabarito/`, `modelos/`, `dist/`, `_tmp/`, `saida_teste/`, `build/`, `*.pdf` (`.gitignore`; por isso o
+`lista-enxuta.pdf` e o PDF da tabela de erros ficam só no disco). A Central lida fica no rascunho da conversa.
+
+## 8. Testes
+
+Nenhum arquivo do programa do Kaique mudou. **Última rodada inteira:** GitHub 46751927724 (01/12, com os passos 1 e 3
+juntados no ramo único): verde (`cd87185f`). Depois disso, o ramo único só recebeu documentos (conferido:
+`git diff --name-only cd87185f HEAD` só tem `relatorios/` e `docs/`). As rodadas do passo 2 (46680573207 a 46797394709)
+rodaram no ramo dele, parado; o resultado de cada uma está na Entrega da volta. No PC, a gerente rodou os testes dos passos 1 e 3 ao juntar (passaram; um falha
+de propósito: o porteiro ainda desligado). `memoria/conferir_memoria.py` rodado neste checkpoint (resultado no §9).
+
+## 9. Conferência deste checkpoint
+
+(preenchida depois da conferência)
+
+## 10. Próximo passo recomendado
+
+As respostas dele às três perguntas da aba "Trava dos agentes: a lista enxuta"; depois a ordem da volta 2 da
+investigação (o mesmo agente), com resumo e "pode" próprios.
+
+## 11. Como rodar
+
+```
+.venv\Scripts\python.exe main.py
+.venv\Scripts\python.exe -m pytest tests\<arquivo> -q
+.venv\Scripts\python.exe -I memoria\conferir_memoria.py
+.venv\Scripts\python.exe -I C:\Users\fotog\.claude\scripts\falas_da_conversa.py --todas --desde <UTC>
+```
+
+---
+
 
 # PARTE -48 — Checkpoint de 30/11-01/12/2026: o plano da construção adotado; o passo 0 (os dois ramos viram um) feito; a chave do Epidemic Sound tirada do PC; D-888 a D-915 (leia isto primeiro)
 

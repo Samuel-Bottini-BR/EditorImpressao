@@ -9,6 +9,14 @@ Como manter: quando ele responder, registre no plano (as duas cópias) e na fich
 daqui** (ou mova para "Respondidas recentemente" com a data). O `conferir_memoria.py` avisa quando uma pergunta desta
 lista com nome entre crases já aparece como decidida no Registro.
 
+## 00000010. Atualização de 03/12/2026, madrugada (vale sobre o resto; [PARTE -49](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
+
+- **Central, aba `lista-enxuta-02-12` (02/12/2026), três perguntas sem resposta:** `enxuta-ordem-aberta` ("Como a conferência e a volta abrem, se a ordem que elas conferem ainda está aberta?"; sugestão da gerente: "A ordem diz qual ela continua"); `enxuta-juntar-ramos`; `enxuta-tres-formas`. Ele: "eu pego as três perguntas da Central, uma por vez, começando pela primeira". A ordem da volta 2 da investigação só depois das respostas.
+- **Pastas para apagar, esperando o "sim" dele:** `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\`, `C:\Users\fotog\AppData\Local\Temp\claude\v5` e as pastas de trabalho no rascunho da conversa `736de3dd` (lista na PARTE -49 §4).
+- **Queixa sem destino (01/12):** "o jeito como a tabela está lá, está muito ruim para eu visualizar" (a aba da tabela de erros na Central). Perguntar se ele quer outra forma para as abas de tabela.
+- **Respondida (não perguntar de novo):** a do §0.4 da PARTE -48 ("faço assim?"), pelo "ok" de 01/12 às quatro ordens (D-917).
+- Continuam as de 01/12 abaixo (vistoria de segurança, as coisas pequenas, avisar o Kaique, os testes antigos de tela).
+
 ## 0000000f. Atualização de 01/12/2026, madrugada (vale sobre o resto; [PARTE -48](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §0 e §5)
 
 - **"O que você escolhe: faço assim?"** (chat, 01/12 02h02 UTC): a gerente escreve as ordens dos passos 1, 2 e 3 do plano da construção enquanto ele dorme (sem abrir agente) e ele responde tudo de uma vez depois.

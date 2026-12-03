@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 03/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -49](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O plano que manda é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`). Ramo único `obra-2026-10-26`. Nenhuma linha do programa do Kaique mudou; última rodada inteira verde: GitHub 46751927724 (01/12).
+> - **Feitos e juntados (01/12):** o quadro da Central no ramo único (D-916); o passo 1, o porteiro antes de cada commit (ainda **desligado** na pasta principal); o passo 3, a tabela de 34 erros com etiquetas (D-920, D-921, D-922).
+> - **Passo 2, a trava das ordens de serviço: parado** depois de cinco voltas "NÃO ESTÁ PRONTO" (D-924: "Nenhuma volta 6"). Cada volta de conserto e cada conferência agora é serviço próprio, com o "pode" dele (D-926).
+> - **A investigação da "lista enxuta"** (o menor conjunto de conferências que pega os erros da tabela) foi entregue e conferida: **NÃO ESTÁ PRONTO** (1 grave, 11 médios, 12 pequenos; D-927, D-928).
+> - **Esperando ele:** as 3 perguntas da Central, aba "Trava dos agentes: a lista enxuta" (começando pela 1). Depois: a ordem da volta 2 da investigação, com "pode"; a conferência dela; o "sim" dele à lista; só então a trava é refeita.
+> - Continuam esperando: o lugar da vistoria de segurança (D-906), as coisas pequenas da arrumação, as pastas temporárias para apagar, avisar o Kaique, os testes antigos de tela.
+>
+> **Antes (01/12, madrugada), já superado:**
 > **Onde o projeto está em 01/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -48](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O plano que manda agora é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`, com o Adendo 1; D-888 a D-909): troca regras por travas, depois conserta raiz por raiz. Onde ele e o CLAUDE.md divergem, vale o plano até o passo 4.
 > - **Passo 0 feito: os dois ramos viraram um.** A pasta principal usa o `obra-2026-10-26` (D-901), com o programa e todos os documentos; o `fase-1` ficou guardado em `0c2ad709`. O programa abriu pelo atalho "(desenvolvimento)". O atalho "rodada de consertos" saiu (D-915).
