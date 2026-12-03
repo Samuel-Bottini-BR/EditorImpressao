@@ -14,7 +14,7 @@ O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que val
 > - **Passo 2, a trava das ordens de serviço: parado** depois de cinco voltas "NÃO ESTÁ PRONTO" (D-924: "Nenhuma volta 6"). Cada volta de conserto e cada conferência agora é serviço próprio, com o "pode" dele (D-926).
 > - **A investigação da "lista enxuta"** (o menor conjunto de conferências que pega os erros da tabela) foi entregue e conferida: **NÃO ESTÁ PRONTO** (1 grave, 11 médios, 12 pequenos; D-927, D-928).
 > - **Esperando ele:** as 3 perguntas da Central, aba "Trava dos agentes: a lista enxuta" (começando pela 1). Depois: a ordem da volta 2 da investigação, com "pode"; a conferência dela; o "sim" dele à lista; só então a trava é refeita.
-> - Continuam esperando: o lugar da vistoria de segurança (D-906), as coisas pequenas da arrumação, as pastas temporárias para apagar, avisar o Kaique, os testes antigos de tela.
+> - Continuam esperando: o lugar da vistoria de segurança (D-906), as coisas pequenas da arrumação, as pastas temporárias para apagar, avisar o Kaique, as três perguntas do começo de 30/11, os testes antigos de tela e os 4 problemas do "Tirar o fundo". O topo e o quadro da Central estão velhos (de 18/11).
 >
 > **Antes (01/12, madrugada), já superado:**
 > **Onde o projeto está em 01/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -48](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**

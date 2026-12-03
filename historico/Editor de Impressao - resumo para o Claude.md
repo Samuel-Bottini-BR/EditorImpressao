@@ -19,24 +19,27 @@ o backup). Repositório git ligado a
 Conversa `736de3dd`, aberta em 01/12 ~13h UTC e resumida automaticamente pelo menos uma vez. **Escrita a partir das
 fontes, não do resumo:** `falas_da_conversa.py --todas --desde 2026-12-01T02:13` (e `--com-respostas`), `git log --all`
 desde `84f00236` (171 commits) e a Central lida em 03/12 ~01h UTC. Relógio do PC: UTC-4 (commits em -0400, falas em
-UTC). Ponta do ramo único antes deste checkpoint: `34a206f2` (com push, pasta limpa).
+UTC). Ponta do ramo único antes deste checkpoint: `34a206f2` (com push, pasta limpa). Desde `84f00236` até `34a206f2`:
+170 commits novos, em todos os ramos.
 
 ## 0. Para recomeçar
 
 1. **Leia primeiro** `relatorios/construcao-2026-12-01/ONDE-PAREI.md` (a parte da gerente; seção "02/12/2026 — passo 2:
    PARADO") e `docs/plano/CONSTRUCAO-2026-11-30.md` (o plano que manda). Pasta principal no ramo `obra-2026-10-26`.
 2. **Ler a Central** (aba Conferência > "Trava dos agentes: a lista enxuta", id `lista-enxuta-02-12`, versão 3) e a
-   coleção `respostas` com `relatorio == "lista-enxuta-02-12"`. Em 03/12 ~01h UTC **ainda não havia resposta**. Ele
-   disse (02/12, 22:13 UTC): "As quatro perguntas do agente eu respondo na Central em seguida" · "eu pego as três
-   perguntas da Central, uma por vez, começando pela primeira: quando uma ordem deixa de estar aberta. É a que mais muda
-   o desenho."
+   coleção `respostas` com `relatorio == "lista-enxuta-02-12"`. Em 03/12 ~01h UTC **ainda não havia resposta**. No
+   trecho "Cole para a gerente" do texto que ele colou (02/12, 22:13 UTC): "As quatro perguntas do agente eu respondo na
+   Central em seguida". Fora desse trecho, a mesma colagem diz "Depois que você colar, eu pego as três perguntas da
+   Central, uma por vez, começando pela primeira: quando uma ordem deixa de estar aberta. É a que mais muda o desenho."
+   Essa frase é de quem o ajudou a ler (fala com ele, não com a gerente): não é ordem dele.
 3. Quando ele responder: registrar no Livro (número novo, palavras exatas) e no Registro de mudanças; gravar `gerente`,
    `gerenteEm` e `lida: true` na resposta; **depois** escrever a ordem da volta 2 da investigação (não antes: ordem com
    campo "espera a escolha" é o erro E30) e mandá-la a ele com o resumo, esperando o "pode" (D-926).
-4. **Nenhum agente rodando** (conferido no checkpoint: nenhum subagente desta conversa ativo). Outra janela do Claude
-   Code, `editorimpressao-4f`, estava "esperando" (aberta ~22h UTC de 02/12); o texto que ele colou às 22:13 ("Antes de
-   qualquer 'pode', vou ler o relatório inteiro [...] no seu PC") parece ter saído de uma leitura feita fora desta
-   conversa. Não é ordem para a gerente; só o que ele cola aqui vale.
+4. **Nenhum agente rodando** depois do conferente deste checkpoint (conferido pelos avisos de fim de cada agente desta
+   conversa). A lista de sessões mostrou outra janela do Claude Code no PC, "esperando" (aberta umas 3 horas antes do
+   checkpoint); não se sabe se é a conversa `d8883215` (02/12, 21:25 UTC). O texto que ele colou às 22:13 ("Antes de
+   qualquer 'pode', vou ler o relatório inteiro [...] no seu PC") veio de uma leitura feita fora desta conversa; só vale
+   o que ele manda à gerente.
 
 ## 1. As falas dele desde o último checkpoint (UTC) e o destino de cada uma
 
@@ -82,7 +85,9 @@ Todos em `relatorios/construcao-2026-12-01/` (ordens `ORDEM-*.md`; os ONDE-PAREI
   da Central não foi regravado depois** (faltava conferir as 4 abas sem `id` antes de gravar; ver o ONDE-PAREI).
 - **Passo 1, o porteiro antes de cada commit: feito e juntado** (`6d6ca287`; 3 voltas; última conferência PRONTO PARA
   CONFERIR `4d3ebbda`). **Ainda desligado na pasta principal** (`git config core.hooksPath ganchos` só pela gerente, com
-  o "pode" dele; D-922 diz depois do passo 2). Um teste falha de propósito no PC até ligar: o que confere se o porteiro
+  o "pode" dele). Ligar depois do passo 2 foi **proposta da gerente**, aceita na pergunta da D-922 ("Ligar o porteiro de
+  verdade no seu PC fica para depois que a trava dos agentes terminar" → "1- ok 2- ok"). Com o passo 2 parado, isso
+  quer dizer: depois da trava refeita, salvo se ele disser outra coisa. Um teste falha de propósito no PC até ligar: o que confere se o porteiro
   está ligado.
 - **Passo 3, a tabela de erros com etiquetas: feito e juntado** (`be57553c`; 4 voltas; conferência PRONTO PARA CONFERIR
   `eaa44a41`). `regras_dos_agentes/erros.json`: 34 erros, marcas confirmadas (D-920), o 34 = C1-ag-1 (D-921).
@@ -124,9 +129,14 @@ Todos em `relatorios/construcao-2026-12-01/` (ordens `ORDEM-*.md`; os ONDE-PAREI
   meu, depois abre." · **D-927** o "pode" à investigação, com a quinta seção (três projetos públicos: "é régua, não
   cópia. Nenhuma linha de código deles entra no nosso repositório") · **D-928** o "pode" à conferência, com a prova 10;
   títulos "Tabela" contam em qualquer lugar e o resumo pode citar pelo número.
-- **Escolhas da gerente, não dele:** os nomes de pasta e ramo de cada serviço; ligar o porteiro só depois do passo 2;
-  as respostas técnicas às paradas dos agentes do passo 2 (uma delas, o `merge-base`, causou o grave da volta 4); a
-  pergunta 1 da Central refeita depois do G1, com a opção "a ordem diz qual ela continua" como **sugestão dela**.
+- **Escolhas da gerente, não dele:** os nomes de pasta e ramo de cada serviço; o `regras_dos_agentes/__main__.py` fora
+  dos três passos (cada um com a própria linha de comando); ligar o porteiro só depois do passo 2 (proposta aceita na
+  D-922); no passo 1, a peça da trava no commit em `regras_dos_agentes/trava_no_commit.py` ("eu decidi", 15:57 UTC;
+  `2d49b8af`), `conversa_com_o_git.py` no Dentro (`42655182`) e as duas funções novas nele (`f0a67ba1`); no passo 3, as
+  respostas às três dúvidas (`26b7f21f`), o erro "a ordem pediu a coisa errada" valendo para todo tipo de serviço (13:59
+  UTC) e a autorização do parâmetro escrita na ordem-mãe (`cb58a0a3`); as respostas técnicas às paradas dos agentes do
+  passo 2 (uma delas, o `merge-base`, causou o grave da volta 4); a pergunta 1 da Central refeita depois do G1, com a
+  opção "a ordem diz qual ela continua" como **sugestão dela**.
 
 ## 4. Perguntas em aberto (texto exato e onde)
 
@@ -134,22 +144,37 @@ Todos em `relatorios/construcao-2026-12-01/` (ordens `ORDEM-*.md`; os ONDE-PAREI
   1. `enxuta-ordem-aberta`: "Como a conferência e a volta abrem, se a ordem que elas conferem ainda está aberta?"
      Opções: "A ordem diz qual ela continua (sugestão)" · "Fecha quando a entrega passa" · "Só depois de juntar" · "Só
      comentário".
-  2. `enxuta-juntar-ramos` (o furo da junção: nunca [sugestão] / só juntar / comentário). A exceção que ele não disse
-     sai em qualquer escolha.
-  3. `enxuta-tres-formas` (os três formatos do relatório: saem [sugestão] / ficam / comentário).
+  2. `enxuta-juntar-ramos`: "Agente pode juntar ramos em algum caso?" Opções: "Agente nunca junta; quem junta é a
+     gerente (sugestão)" · "Só o serviço 'juntar ramos' pode" · "Só comentário". A exceção que ele não disse sai em
+     qualquer escolha.
+  3. `enxuta-tres-formas`: "As três formas que não pegam erro nenhum saem?" (formas fixas da ordem de serviço que não
+     pegam erro da tabela, não os três formatos do relatório). Opções: "Saem como forma; os campos continuam
+     obrigatórios (sugestão)" · "Ficam as três" · "Só comentário".
 - **No chat, 02/12 22:31 UTC (fim da mensagem da gerente):** "A pergunta 1 agora é: a ordem de conferência ou de volta
   diz qual ordem ela continua, e só essas dividem arquivos e pasta, uma por vez? Minha sugestão é sim." Sem resposta.
 - **Pastas para perguntar antes de apagar** (nada apagado): `C:\Users\fotog\AppData\Local\Temp\prova_trava_yxhV\` (do
   passo 1); `C:\Users\fotog\AppData\Local\Temp\claude\v5`; no rascunho desta conversa
   (`C:\Users\fotog\AppData\Local\Temp\claude\b9ca076ad002e817\736de3dd-0f1a-47f5-bbd2-43b2aea257eb\scratchpad`):
-  `antigo` (~2,2 GB), `v4`, `v5`, `leitura`, `investigacao-prints`, `conf-enxuta` e as pastas de verificação.
+  `antigo` (~2,2 GB), `v4`, `v5`, `leitura`, `investigacao-prints`, `conf-enxuta`, `confck` (do conferente deste
+  checkpoint) e muitas outras pastas de agentes (`v1`, `v2`, `v4antes*`, `velho`, `volta1`, `atq1` a `atq3`, `central*`,
+  `ck-central`, `conf-passo3`, `conf-v3`, `impl-p2v2`, `sonda-*`, `verif *` e outras). Perguntar sobre o rascunho
+  inteiro de uma vez.
 - **Continuam de antes (PARTE -48 §5), sem resposta:** em que parte do plano entra a vistoria de segurança (D-906); as
   coisas pequenas da arrumação (o `abrir.vbs` e `dados-teste-rodada-de-consertos`; `C:\Users\fotog\AppData\Local\Temp\orig_rodar.py`;
   se a pasta `plano-24-09-2026` continua viva; as cópias `juncao` e `obra-juncao`); avisar o Kaique sobre a caixinha
   "Testes à distância" da 1.1.0; as três perguntas do começo de 30/11; os 3 testes antigos de tela e onde testar agora.
   A pergunta da PARTE -48 §0.4 ("faço assim?") foi respondida na prática pelo "ok" de 01/12 13:43 (D-917).
-- Do passo 2 (a levar quando a trava for refeita): o agente ajudante que lê páginas da internet deixa de abrir com a
-  trava ligada; atualizar o Claude Code para a versão que barra quando o gancho falha.
+  Também continuam da PARTE -48: `C:\EditorImpressaoProva` (8,5 GB) e as worktrees velhas; os 4 problemas do "Tirar o
+  fundo" (14/11); do plano (seção 6), o modelo do crítico e se os 2 itens da Central que não são defeito saem da fila.
+- Do passo 2: a pergunta do agente ajudante que lê páginas da internet **saiu da lista** (01/12, 19:32 UTC: ele só
+  existe a partir do Claude Code 2.1.287 e o PC tem a 2.1.282; fica a ressalva "ao atualizar, conferir"). Continua só
+  a lembrança de atualizar o Claude Code para a versão que barra quando o gancho falha.
+- **O topo da Central (texto do alto e quadro) está velho** (`geral/resumo` com `atualizado: 2026-11-18`). Em 01/12,
+  15:22 UTC, a gerente prometeu: "Vou atualizar o texto do alto e o quadro com o que está acontecendo agora." Não fez.
+  Antes de gravar o quadro, conferir as 4 abas sem `id` (ONDE-PAREI da gerente).
+- **Lista de bugs, entradas novas (01-02/12):** a vigia do `gh` no publicar, instável (`44b684d1`); o teste do desfazer
+  do "Só as letras" falhou de novo por tempo (`8eb0f716`); no PDF do `relatorio.py`, em tabela de mais de duas páginas,
+  a faixa cinza do cabeçalho atravessa o texto (`126b2c42`). Pelo plano, candidatos do passo 7.
 
 ## 5. Descobertas e caminhos descartados
 
@@ -165,9 +190,14 @@ Todos em `relatorios/construcao-2026-12-01/` (ordens `ORDEM-*.md`; os ONDE-PAREI
 
 ## 6. Erros da gerente nesta sessão (não repetir)
 
-- **Inglês com ele** (01/12 14:55; de novo às 19:57). Toda mensagem em português, inclusive os avisos curtos.
+- **Inglês com ele:** 17 avisos em inglês, de 01/12 13:46 a 14:55 UTC (às 14:55 ele reclamou); de novo às 19:57. Toda
+  mensagem em português, inclusive os avisos curtos.
 - **Respostas técnicas que viraram defeito grave:** a entrega contada desde o `merge-base` (volta 4) e o conserto dela
-  (volta 5). Lição dele: escolha de desenho vai a ele, não à gerente.
+  (volta 5). Palavras dele (D-924): "a 4 quebrou por uma escolha sua, e a 5 pelo conserto da 4". Lição tirada pela
+  gerente (não é frase dele): escolha de desenho vai a ele.
+- **Um conferente do passo 2 apagou uma pasta fora do projeto sem perguntar** (avisado a ele em 02/12, 02:13 UTC): uma
+  pasta temporária que ele mesmo criou minutos antes, no rascunho da conversa. Quebra da regra de apagar (CLAUDE.md
+  §10.9). A partir das 02:46 UTC, toda ordem diz que nada fora do projeto se apaga, nem o que o agente criou.
 - **"Sim" emprestado:** as voltas 2 a 5 e as conferências abriram com o "ok" à ordem-mãe ou a D-923 (D-926 transforma
   isso em erro da tabela).
 - **Certeza sem conferir:** "cabe no 7" → "Não tenho certeza. Pensando melhor, encaixa só em parte."
@@ -186,13 +216,24 @@ Todos em `relatorios/construcao-2026-12-01/` (ordens `ORDEM-*.md`; os ONDE-PAREI
 
 Nenhum arquivo do programa do Kaique mudou. **Última rodada inteira:** GitHub 46751927724 (01/12, com os passos 1 e 3
 juntados no ramo único): verde (`cd87185f`). Depois disso, o ramo único só recebeu documentos (conferido:
-`git diff --name-only cd87185f HEAD` só tem `relatorios/` e `docs/`). As rodadas do passo 2 (46680573207 a 46797394709)
+`git diff --name-only cd87185f 34a206f2` só tem `relatorios/` e `docs/`; o checkpoint acrescenta `historico/` e
+`memoria/`, também só documentos). As rodadas do passo 2 (46680573207 a 46797394709)
 rodaram no ramo dele, parado; o resultado de cada uma está na Entrega da volta. No PC, a gerente rodou os testes dos passos 1 e 3 ao juntar (passaram; um falha
 de propósito: o porteiro ainda desligado). `memoria/conferir_memoria.py` rodado neste checkpoint (resultado no §9).
 
 ## 9. Conferência deste checkpoint
 
-(preenchida depois da conferência)
+`memoria/conferir_memoria.py`: "Tudo certo." (rodado pela gerente e de novo pelo conferente). Um verificador novo (Opus
+médio; ordem `relatorios/construcao-2026-12-01/ORDEM-conferencia-checkpoint.md`; o "pode" é o próprio `/checkpoint`
+dele) conferiu a PARTE -49 e o topo do ESTADO-ATUAL (`conferencia-checkpoint/conferencia.md`, `68552829`): todas as 47
+falas na tabela com hora e texto certos; todos os commits citados existem. **17 achados (7 médios, 10 pequenos), todos
+corrigidos:** a pergunta `enxuta-tres-formas` descrita errado; a frase "eu pego as três perguntas" atribuída a ele (é de
+quem o ajudou a ler); a pergunta do ajudante da internet que já tinha saído da lista; três entradas da Lista de bugs;
+o conferente que apagou uma pasta; a "lição" dada como dele; a promessa do topo da Central; pendências antigas que
+tinham sumido; escolhas da gerente que faltavam; a contradição sobre ligar o porteiro; 170 e não 171 commits; o §9
+vazio; o `git diff` com o HEAD; a hora do inglês; a janela `editorimpressao-4f` sem fonte; as pastas do rascunho; e o
+Livro atrasado (D-917 a D-921, D-924, D-927, D-928 com a situação de hoje). Não conferiu (sem fonte para ele): a versão
+3 da aba, o envio do arquivo e "nenhum agente rodando".
 
 ## 10. Próximo passo recomendado
 
