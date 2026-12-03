@@ -153,3 +153,75 @@ A trava ainda não está ligada: nenhuma das quatro muda nada hoje. Não há tel
 
 - **Bug (do `relatorio.py`, fora do meu Dentro):** numa tabela que passa de duas páginas do PDF, a faixa cinza do cabeçalho se
   repete atravessando o texto. É parecido com o bug de 25/09. Contornei partindo as tabelas em duas.
+
+
+---
+
+# Volta 2 (03/12/2026) — a lista enxuta corrigida
+
+Agente: pesquisador **novo** (Opus 5.5, esforço alto; D-924, D-933). Não fiz a volta 1 nem a conferência; começo por esta
+ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta2`, ramo
+`passo2-enxuto-volta2-2026-12-03`, partida `30acaf20`. Ordem: `relatorios/construcao-2026-12-01/ORDEM-passo2-investigacao-volta2.md`
+(lida na pasta principal, só leitura). Continua a ordem `ORDEM-passo2-investigacao.md`. Nada de código muda.
+
+## Situação agora (volta 2)
+
+Em andamento: leitura feita (itens 1 a 8 do guia); falta a leitura dos trechos (itens 9 e 10) e a correção do relatório.
+
+## Prova de leitura (volta 2)
+
+| arquivo | linhas | quanto li |
+|---|---|---|
+| `ORDEM-passo2-investigacao-volta2.md` (pasta principal) | 187 | inteira |
+| `ORDEM-passo2-investigacao.md` (volta 1) | 144 | inteira |
+| `.claude/agents/pesquisador.md` | 136 | inteiro |
+| `CLAUDE.md` | 864 | inteiro, em três partes (1-80, 80-479, 480-864) |
+| `memoria/INDICE.md` | 122 | inteiro |
+| `passo2-enxuto/lista-enxuta.md` | 487 | inteiro |
+| `passo2-enxuto/ONDE-PAREI.md` (volta 1) | 155 | inteiro |
+| `passo2-enxuto/conferencia.md` | 264 | inteiro |
+| `regras_dos_agentes/ordem.py` em `18e37637` (por `git show`) | 1.869 | inteiro, em quatro partes |
+| `regras_dos_agentes/erros.json` | 604 | inteiro (34 erros) |
+| `regras_dos_agentes/erros.py` | 383 | `normalizar_tipo` e `erros_possiveis` (60-264, com `TIPOS_DE_SERVICO`) |
+| `docs/plano/CONSTRUCAO-2026-11-30.md` | 213 | inteiro (pede as seções 0, 2.3 a 2.11, 3, o passo 2 e os Adendos 1 e 2) |
+| `docs/plano/DECISOES.md` (pasta principal) | 1.223 | D-815, D-907, D-917 a D-933, as linhas inteiras |
+
+## Decisões que esta tarefa precisa cumprir (palavras dele, copiadas da ordem e do Livro)
+
+- **D-929** (03/12): "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma
+  por vez, e só depois que a entrega da anterior passou. Acréscimo: a filha continua em cópia e ramo próprios; o que divide
+  é só a pasta do relatório. Quem escreve "continua a ordem X" é a gerente, na ordem, antes de abrir; a trava confere no git
+  que a ordem continuada existe, é do mesmo trabalho e está entregue."
+- **D-930** (03/12): "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o
+  serviço "juntar ramos"."
+- **D-931** (03/12): "As três formas saem (passo do plano, tamanho da conferência e "Fora" um por linha). Os campos
+  continuam obrigatórios, em texto; a trava só confere que não estão vazios."
+- **D-932** (03/12): "Nomes dos campos: "Dentro" passa a se chamar "Pode mexer" e "Fora", "Não pode mexer". Vale no modelo
+  da ordem, no plano e na trava refeita. Nenhuma regra muda, só o nome."
+- **D-924** (02/12): "Um agente novo, de investigação, não de código (Opus 5.5, esforço alto; só leitura, grava só em
+  relatorios/). [...] qual é o menor conjunto de conferências que pega os erros da tabela de erros?"
+- **D-925** (02/12): "A trava confere os erros da tabela de erros. Trapaça de propósito é trabalho do conferente, que lê a
+  entrega."
+- **D-926** (02/12): "Voltas de conserto não têm "sim" emprestado. Cada volta é um serviço: resumo para mim, "pode" meu,
+  depois abre."
+- **D-918** (01/12): "fica só o programa (sem IA por enquanto), com um acréscimo. Acréscimo: o resumo que vem para mim na
+  Central tem que citar todas as seções e tabelas do relatório que ele resume."
+- **D-928** (02/12): "títulos que começam com "Tabela" contam, em qualquer lugar do relatório, e o resumo pode citar pelo
+  número."
+- **D-927** (02/12): "é régua, não cópia. Nenhuma linha de código deles entra no nosso repositório. O agente diz o que o
+  desenho deles ensina; a decisão de trazer qualquer ideia é minha, na Central."
+- **D-907** (30/11): "Todo agente é aberto pelo nome do papel [...] Agente sem papel não é aberto. [...] O que impede abrir
+  agente é não ter ordem de serviço em arquivo com plano aprovado por mim."
+- **D-933** (03/12): "pode" (a esta ordem).
+
+## O que já está escolhido e testado aqui
+
+A tabela dos 34 erros confirmada (D-920, D-921; `regras_dos_agentes/erros.json`, conferida por `tests/test_erros.py`); o
+resumo que cita todas as seções e tabelas (D-918, D-928); a lista campo a campo respondida em 01/12
+(`passo2/lista-campo-a-campo.md` em `18e37637`); as respostas de 03/12 (D-929 a D-932). Nada disso muda aqui: só esta pasta
+é gravada. Onde a volta 1 e uma resposta de 03/12 dizem coisas diferentes, vale a resposta.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
+Samuel vê: depois da conferência desta volta, a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente.
