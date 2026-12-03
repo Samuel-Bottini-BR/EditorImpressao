@@ -225,3 +225,20 @@ resumo que cita todas as seções e tabelas (D-918, D-928); a lista campo a camp
 
 Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
 Samuel vê: depois da conferência desta volta, a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente.
+
+### Andamento 1 (03/12): leitura dos trechos e dos três projetos
+
+- Lidos por `git show 18e37637:` (cópias na pasta temporária): `passo2/lista-campo-a-campo.md` (121, inteira: é o que ele
+  aprovou em 01/12), `regras_dos_agentes/formulario.py` do ramo único (`vazio`, 120-187).
+- Ordens da prova 10, inteiras: `ORDEM-conferencia-passo2-investigacao.md` (96) e `juncao-dos-ramos-2026-11-30/ORDEM.md` (176).
+- `memoria/catalogo-de-erros.md` 432-476 (C0-ag-1 e C0-ger-1).
+- Livro: D-879, D-888, D-890, D-891, D-897, D-898, D-899 (linhas inteiras) e buscas por "tipo de serviço", "ramo próprio",
+  "outro ramo", "git show", "trecho", "xhigh".
+- Documentação dos subagentes do Claude Code (code.claude.com/docs/en/sub-agents, até o caractere 100.000): o `model` do
+  pedido aceita só o apelido (`sonnet`, `opus`, `haiku`, `fable`); o `effort` vai de `low` a `max`, com `xhigh`.
+- Três projetos (gh api, nos commits da volta 1; nada rodado, nada no projeto), só os trechos de M10, P4, P5, P12:
+  Contrato `skills/guardrails-init/template/.agent/hooks/stop-check.sh` (52, inteiro), `.../hooks/write-guard.sh` 1-45,
+  `.../bin/guard-lib.sh` 1-30, `bin/approve-head` 175-216, `tests/smoke.sh` 280-300; Ganchos `hooks/goal-guard.mjs`
+  860-912, `bin/agent-guardrails.mjs` 436-450 e 755-780; Gates `plugins/gates/hooks/lib/hook-io.mjs` 520-580 e 600-705.
+- Programas meus, só leitura: a lista dos erros possíveis (`erros.erros_possiveis`) para as quatro ordens da prova 10; as
+  31 ordens da pasta principal com o ramo e se ele está no ramo único; as 908 linhas do Livro com 9 colunas (nenhuma fora).
