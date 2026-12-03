@@ -166,7 +166,7 @@ ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enx
 
 ## Situação agora (volta 2)
 
-Em andamento: leitura feita (itens 1 a 8 do guia); falta a leitura dos trechos (itens 9 e 10) e a correção do relatório.
+Entregue à gerente: ver "Situação (fim da volta 2)", no fim desta seção.
 
 ## Prova de leitura (volta 2)
 
@@ -242,3 +242,135 @@ Samuel vê: depois da conferência desta volta, a aba "Trava dos agentes: a list
   860-912, `bin/agent-guardrails.mjs` 436-450 e 755-780; Gates `plugins/gates/hooks/lib/hook-io.mjs` 520-580 e 600-705.
 - Programas meus, só leitura: a lista dos erros possíveis (`erros.erros_possiveis`) para as quatro ordens da prova 10; as
   31 ordens da pasta principal com o ramo e se ele está no ramo único; as 908 linhas do Livro com 9 colunas (nenhuma fora).
+
+### Situação (fim da volta 2)
+
+Pronto para a gerente: `lista-enxuta.md` e `.html` regravados por `relatorio.gravar` (commit `a4ae7eed`); o `.pdf` (38
+páginas, olhadas como imagem) fica na pasta da cópia, fora do git. O relatório tem as cinco seções da volta 1 e a seção 6
+nova, com as Tabelas 27 (os 24 achados) e 28 (as quatro respostas), e a prova 10 refeita (Tabelas 29 e 30). Títulos que
+o resumo da Central tem de citar: as seis seções "##" e as Tabelas 1 a 30 (mais as "continuação" das Tabelas 9, 12, 19 e
+29, que têm o mesmo número).
+
+## Como cumpri cada decisão (volta 2)
+
+- **D-929:** conferência 14 reescrita (Tabela 3); a 9 confere cópia e ramo próprios; Tabela 6 com o comando do git de cada
+  uma das três coisas (existe: `git ls-tree`; mesmo trabalho: `git show <ramo único>:<ordem>`; entregue: `git rev-list
+  --count` e `git merge-base --is-ancestor`, mais a 17, a 18 e a 19), o que faz quando dá certo e quando falha (rodei os
+  casos de falha), e a fonte na documentação do git 2.53 deste PC. As definições que são escolha viraram a pergunta 1.
+- **D-930:** a 17 e a 18 sem exceção (`<partida>..<ramo>`); dito o que acontece com a ordem no ramo único (recusada na
+  entrega quase sempre; a 9 recusa ao abrir); dito, sem mexer na tabela, o que muda no tipo "juntar ramos".
+- **D-931:** Tabela 7 atualizada; "vazio" é a regra da lista de 01/12, que aceita "Não se aplica (motivo)" (a forma de 16
+  das 29 ordens que a conferência contou). Não virou pergunta: a lista aprovada já diz.
+- **D-932:** os nomes novos em todo o relatório; os nomes de função do código parado ficam como estão.
+- **D-924, D-925, D-926, D-927, D-918, D-928, D-907:** a pergunta continua a mesma; trapaça só "de propósito" (seis saíram);
+  nada da tabela de erros mexido; régua e não cópia (nada dos três projetos no repositório); o resumo cita seções e
+  "Tabela"; o Workflow fica recusado sem pergunta (D-907).
+- **E27 (não perguntar de novo):** procurei no Livro antes de cada pergunta. Três dúvidas da conferência já estavam
+  respondidas (modelo e esforço: D-897 e a lista de 01/12; trecho das palavras: D-923; um número no "sim": a lista de
+  01/12 e a D-926) e não viraram pergunta.
+- **Prova de comportamento em `tests/test_decisoes.py`:** não se aplica: nenhum código mudou; a prova desta ordem é o
+  relatório (campo "Prova" da ordem).
+
+## Ressalvas (volta 2)
+
+- O tamanho (perto de 1.330 linhas) é estimativa bloco a bloco, com 15% de folga; a da Central foi refeita função por
+  função (163).
+- "Só o campo `resumo` conta como citação" (conferência 20) é leitura minha da sua palavra "o resumo"; a volta 2 do passo
+  2 tinha escolhido "o resumo e as explicações". Se a gerente achar que é escolha dele, vira pergunta.
+- O campo "Continua a ordem" ficou opcional (sem ele, a ordem não divide nada): dedução minha; a D-929 não diz se é
+  obrigatório em toda ordem.
+- A K18 (o que não foi guardado) só roda quando alguém confere o formulário da entrega; não sei se as ordens de conferência
+  e de investigação passam por ele (dúvida da conferência, prova 1f). Fica escrito na Tabela 19 (E23).
+- Não rodei nenhum teste e não fiz a cópia descartável: não precisei (os nomes e a leitura do código bastaram).
+- Os pedidos de abrir os agentes das quatro ordens não consigo ver; a prova 10 julga a 1, a 2 e a 3 pelo que a ordem diz.
+
+## Perguntas para o Samuel (volta 2)
+
+A trava ainda não está ligada: nenhuma das quatro muda nada hoje, nem no programa do Kaique, nem no PDF. Não há tela para
+print: a prova de cada uma é a tabela citada do relatório, com o caso real. Situação das quatro: só ideia, para a trava
+refeita depois do seu "sim" à lista.
+
+### Pergunta 1 — Como a trava confere que a ordem continuada é do mesmo trabalho e está entregue?
+
+- **Do que se trata:** é a trava que confere a ordem de serviço antes de a gerente abrir um agente. Você respondeu hoje que a
+  conferência e a volta dizem qual ordem continuam, e que a trava confere no git que a continuada "existe, é do mesmo
+  trabalho e está entregue". "Existe" é simples: o arquivo da ordem está guardado no ramo único. Os outros dois têm mais de
+  um jeito de ver.
+- **O caso real:** esta volta continua a investigação de 02/12. A investigação andou dois passos depois do começo, a
+  gerente a juntou hoje, e a conferência da entrega dela passa (conferi). Já a conferência da investigação abriu em 02/12,
+  antes da junção.
+- **O que você escolhe:** o que conta como "do mesmo trabalho" e "entregue".
+  1. **Do mesmo trabalho:** seguindo "continua a ordem" de uma em uma, as duas chegam à mesma primeira ordem, e o que dividem
+     fica dentro da pasta do relatório dela. **Entregue:** o ramo dela andou depois do começo, a gerente já o juntou, e a
+     conferência da entrega dela passa de novo. Com isso, a gerente junta antes de abrir a filha, como fez nesta volta
+     (sugestão: é o que a sua regra de hoje, "quem junta é a gerente, antes de abrir", já pede).
+  2. **O mesmo, sem exigir a junção:** a filha pode abrir antes de a gerente juntar. Ela abre mais cedo, mas tem de ler o
+     trabalho da mãe no ramo da mãe (o caso da pergunta 2).
+  3. Só comentário.
+- **Você continua no controle:** quem escreve "continua a ordem" é a gerente; a trava só confere. Nada muda no que já
+  funciona. Origem: a sua resposta de hoje; você ainda não disse como se confere (procurei no Livro).
+- Prova: Tabelas 3, 6 e 29 do relatório.
+
+### Pergunta 2 — O que a lista de leitura de uma ordem pode citar, além de arquivo da cópia?
+
+- **Do que se trata:** a ordem tem uma lista do que o agente lê antes de começar. A trava confere que cada arquivo da lista
+  existe na cópia do agente ou na pasta principal.
+- **O caso real:** a investigação, a conferência dela e esta volta mandam ler o código da trava que está no ramo parado do
+  passo 2; a ordem do porteiro mandava ler o arquivo da rodada do GitHub, que mora noutro ramo; a investigação e esta
+  volta mandam ler três projetos públicos da internet. Hoje a trava recusaria as três ordens, com o conteúdo certo.
+- **O que você escolhe:**
+  1. **A lista aceita também "commit:caminho" (o arquivo como está num commit ou num ramo, que a trava confere no git) e
+     endereço da internet (a trava só confere que é um endereço)** (sugestão: as três ordens passam, e o que dá para
+     conferir é conferido).
+  2. **Só arquivo da cópia ou da pasta principal.** O que está noutro ramo ou na internet vai escrito em texto, fora da
+     lista, e ninguém confere que existe.
+  3. Só comentário.
+- **Você continua no controle:** a gerente escreve a lista; nada muda no que já funciona. Origem: achado da conferência da
+  lista enxuta; não achei resposta sua no Livro.
+- Prova: Tabela 2 (a 7) e Tabela 30.
+
+### Pergunta 3 — Qual tipo de serviço uma conferência usa?
+
+- **Do que se trata:** toda ordem diz o tipo de serviço, de uma lista de oito (consertar ferramenta, função nova, Windows,
+  regras dos agentes, documentos, pergunta a você, investigação, juntar ramos). Pelo tipo, a tabela de erros diz quais
+  erros podem acontecer naquele serviço. Nenhum dos oito é "conferir".
+- **O caso real:** a ordem da conferência de 02/12 escreveu "conferencia", que não existe na lista; a trava recusaria. Com
+  "investigação", a tabela dá 14 erros possíveis, e a ordem tinha listado 12 à mão.
+- **O que você escolhe:**
+  1. **A conferência usa o tipo do trabalho que ela confere** (conferência de uma investigação, "investigação"; de um
+     conserto, "consertar ferramenta"). A tabela não muda (sugestão).
+  2. **Um tipo novo, "conferência", na tabela de erros.** É mexer na tabela: serviço próprio, com ordem e "pode" seus, como a
+     etiqueta das trapaças.
+  3. Só comentário.
+- **Você continua no controle:** a lista dos tipos foi conferida pela gerente em 01/12; você não falou de conferência (procurei
+  no Livro). Na opção 1, nada do que já funciona muda.
+- Prova: Tabela 2 (a 9 e a 11) e Tabela 29.
+
+### Pergunta 4 — O que fazer com as 31 ordens antigas quando a trava ligar?
+
+- **Do que se trata:** a trava recusa uma ordem nova que tenha arquivo em comum com outra ordem ainda aberta, e recusa
+  também quando não consegue ler a outra. A ordem só fica fechada quando a gerente roda o programa de fechar, e ele só fecha
+  ordem escrita no jeito novo.
+- **O caso real:** hoje há 31 ordens na pasta principal, escritas à mão; nenhuma está fechada. Em 19 o trabalho já foi
+  juntado, mas nenhuma está no jeito novo. Dez são do passo 2 parado, cujo ramo você mandou deixar como está: essas nunca
+  fecham. Ligada assim, a trava recusa toda ordem nova; e o escritor que vai refazer a trava mexe no mesmo arquivo que essas
+  dez têm na lista delas.
+- **O que você escolhe:**
+  1. **A trava só conta as ordens gravadas depois de ligada** (o git diz quando cada ordem entrou); as antigas ficam como
+     registro. A gerente passa ao jeito novo só a ordem antiga que uma volta for continuar (sugestão: nada a reescrever à mão
+     além disso, e o ramo parado fica como está).
+  2. **A gerente passa as 31 ao jeito novo e fecha uma por uma.** As dez do ramo parado precisam de um jeito novo de fechar
+     "sem juntar", com o número da sua decisão que parou o trabalho.
+  3. Só comentário.
+- **Você continua no controle:** ligar a trava é depois do seu "sim" à lista e da trava refeita. Nada do que já funciona
+  muda. Origem: achado da conferência (o fechar não lê as ordens antigas); a volta 1 dizia "precisam ser fechadas antes de
+  ligar" sem dizer como. Não achei resposta sua no Livro.
+- Prova: parágrafo depois da Tabela 8 e Tabela 30.
+
+## Pastas deixadas fora do projeto (volta 2; nada apaguei)
+
+- `C:\Users\fotog\AppData\Local\Temp\claude\b9ca076ad002e817\d8883215-720d-4c38-af43-7cbe9c655a23\scratchpad\volta2\`:
+  `leitura\` (cópias de leitura do ramo parado: `ordem.py`, as cinco conferências, o ONDE-PAREI do passo 2, a lista campo
+  a campo, os dois `formulario.py`), `pub\` (os trechos lidos dos três projetos; só texto, nada rodado), `paginas\` (as
+  páginas do PDF como imagem), os programinhas de leitura (`ordens.py`, `caminhos.py`, `tamanhos.py`, `anexar.py`) e o
+  rascunho do relatório.
