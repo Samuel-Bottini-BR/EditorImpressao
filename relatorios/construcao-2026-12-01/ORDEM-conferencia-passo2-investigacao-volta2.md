@@ -34,7 +34,13 @@ Todo o resto. Em especial:
 Os três projetos públicos só pela internet, nos commits da ordem da volta 1; nada baixado para o projeto, nada rodado, nada copiado.
 
 ## Prova que falha antes e passa depois
-Não se aplica: nenhum código muda. O conferente refaz, por conta dele:
+**Você caça erros, não truques de propósito.** O que você procura são erros do relatório (conta errada, citação que não
+bate, achado sem conserto, resposta do Samuel mal aplicada) e erros da tabela de erros que a lista deixe de pegar. Não
+procure jeitos de enganar a trava de propósito: isso não é achado desta conferência (D-924: "a ordem dele diz que ele caça
+erros da tabela, não truques"). Nas cinco voltas de 01-02/12, essa caça encheu a lista de "pequenos". Se achar trapaça de
+propósito na entrega desta volta, isso sim é achado (D-925).
+
+Nenhum código muda. O conferente refaz, por conta dele:
 1. **Cada linha da Tabela 27 (os 24 achados da conferência da volta 1):** o que ela diz que mudou está mesmo no relatório
    e resolve o achado. Achado que só mudou de nome, ou que trocou um defeito por outro, é achado novo.
 2. **Cada linha da Tabela 28 (as respostas de 03/12):** o relatório cumpre as palavras do Samuel, sem acrescentar nem tirar.
@@ -119,7 +125,7 @@ Curta, do tamanho da mudança: as provas 1 a 9 acima.
 **Resumo (para o Samuel):** um conferente novo confere se cada achado e cada resposta sua entraram de verdade no relatório,
 refaz a prova 10 e olha as quatro perguntas antes de elas chegarem a você.
 **Crítica do plano:** não se aplica: é conferência.
-**"Sim" do Samuel:** o "pode" a esta ordem entra aqui, com número e palavras, antes de o agente abrir (D-926).
+**"Sim" do Samuel:** D-934 (03/12): "pode abrir, pedindo à gerente que acrescente essa linha na ordem do conferente primeiro." A linha está na "Prova".
 
 ## Entrega
 `conferencia-volta2.md` e a resposta à gerente: o veredito em uma frase; prova por prova; os achados (grave, médio ou
