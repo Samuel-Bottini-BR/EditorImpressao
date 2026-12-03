@@ -1,64 +1,69 @@
-# A lista enxuta da trava (passo 2 da construção, investigação)
+# A lista enxuta da trava (passo 2 da construção, investigação) — volta 2
+
+Volta 1: 02/12/2026. Volta 2: 03/12/2026, por um pesquisador novo, com as suas respostas de 03/12 e os 24 achados da
+conferência. O que mudou está na seção 6.
 
 ## Resumo
 
 **A pergunta:** qual é o menor conjunto de conferências que pega os erros da tabela de erros?
 
-**A resposta: 20 conferências, que tocam 10 dos 34 erros da tabela.** Quatro ao abrir o agente, nove na ordem, três com as outras ordens abertas, três na entrega e uma na Central. Os três furos estão entre elas (15, 18 e 19). A trava não pega nada sozinha nos outros 24 erros: quem pega é o conferente, um teste, o porteiro, o formulário da entrega, ou ninguém.
+**A resposta: 20 conferências, que tocam 11 dos 34 erros da tabela.** Quatro ao abrir o agente, nove na ordem, três com as outras ordens abertas, três na entrega e uma na Central. Os três furos estão entre elas (15, 18 e 19). A conferência 14 foi reescrita pela sua resposta de 03/12: a conferência e a volta dizem qual ordem continuam e dividem só a pasta do relatório. Nos outros 23 erros, a trava não pega nada sozinha: quem pega é o conferente, um teste, o porteiro, o formulário da entrega, ou ninguém.
 
-**O tamanho:** de 1.869 linhas para perto de 1.140 (conta na Tabela 12; é estimativa). Saem 14 blocos que só caçavam truque.
+**O tamanho:** de 1.869 linhas para perto de 1.330 (conta nas Tabelas 12; é estimativa). A volta 1 dizia 1.140: a conferência mostrou que ela tirava pedaços de que a própria lista precisa, e a continuação de uma ordem (sua resposta de 03/12) acrescenta perto de 55 linhas.
 
-**Os achados das cinco conferências:** 60, com as observações. 32 são erro da tabela, 15 são trapaça de propósito, 9 são recusa à toa e 4 não são nem um nem outro.
+**Os achados das cinco conferências:** 60, com as observações. 38 são erro da tabela, 9 são trapaça de propósito, 9 são recusa à toa e 4 não são nem um nem outro. A volta 1 dizia 15 trapaças: seis delas podem acontecer sem querer, e pela sua regra ("trapaça de propósito") viraram erro.
 
-**O que é fato e o que é dedução.** As linhas são do `ordem.py` em `18e37637` (o ramo parado). Onde está "dedução" ou "não sei", é isso mesmo. Nada foi mudado no código, e nenhum teste foi rodado: li os testes para saber a que conferência pertencem.
+**A prova nas quatro ordens reais (Tabelas 29 e 30):** no jeito novo, nenhuma recusa de coisa certa fica sem explicação. As que sobram dependem de três das quatro perguntas abaixo; as outras somem com as correções desta volta.
+
+**O que é fato e o que é dedução.** As linhas são do `ordem.py` em `18e37637` (o ramo parado). Onde está "dedução" ou "não sei", é isso mesmo. Nada foi mudado no código, e nenhum teste foi rodado. Os comandos do git citados foram rodados só para ler.
 
 ### As perguntas para o Samuel
 
-São quatro, inteiras no `ONDE-PAREI.md` desta pasta: (1) quando uma ordem deixa de estar aberta, porque o furo 3, com o fechamento de hoje, barra toda conferência e toda volta; (2) o serviço que existe para juntar ramos, porque o furo 1 recusa toda junção de agente; (3) se saem as três formas que você aprovou e que não pegam erro (passo, tamanho e Fora); (4) se o resumo cita cada tabela, e não só cada seção.
+São quatro, inteiras no `ONDE-PAREI.md` desta pasta (seção "Volta 2"): (1) o que a trava confere para dizer que a ordem continuada é do mesmo trabalho e está entregue; (2) o que a lista de leitura de uma ordem pode citar além de arquivo da cópia (outro ramo, internet); (3) qual tipo de serviço uma conferência usa; (4) o que fazer com as 31 ordens antigas quando a trava ligar.
 
 ## 1. A lista campo a campo, enxuta
 
-**Cada conferência abaixo pega pelo menos um erro da tabela; a que não pegava nenhum saiu.** Nada usa IA (D-918). Os três furos são conferências da lista, e não remendos.
+**Cada conferência abaixo pega pelo menos um erro da tabela, ou é exigência sua, e isso está dito.** Nada usa IA (D-918). Os três furos são conferências da lista, e não remendos. Os campos têm os nomes novos (D-932): "Pode mexer" e "Não pode mexer".
 
-Como ler: "erro" é o código do `erros.json`. O exemplo é um caso que já aconteceu; quando não sei de nenhum, está dito.
+Como ler: "erro" é o código do `erros.json`. O exemplo é um caso que já aconteceu; quando não sei de nenhum, está dito, e a conferência fica pela exigência que está citada.
 
 ### Tabela 1 — Ao abrir o agente
 
 | nº | o que confere | o que recusa | erro | exemplo |
 |---|---|---|---|---|
-| 1 | O pedido cita uma ordem, e só uma: um arquivo `ORDEM-….md` dentro de `relatorios/` da pasta principal. | Pedido sem ordem, com duas, ou com arquivo em outro lugar. | **E02** acrescentou o que não foi pedido | 27/10: 17 coisas acrescentadas sem pedido. O lugar importa: hoje esta ordem existe em dois lugares com textos diferentes (a da minha cópia ainda diz `@@PARTIDA@@`). |
-| 2 | O papel do agente existe em `.claude/agents/` e é o da ordem. O Workflow, que não diz o papel, não abre. | Sem papel, papel que não existe ou papel diferente. | **E22** agente abrindo agente | 10/11: "pera ai, tem 5 agentes trabalhando". Aberto sem o nome do papel, o agente não fica preso à lista de ferramentas do papel (ressalva da D-793). |
-| 3 | O pedido diz o modelo e o esforço, iguais aos da ordem. | Pedido sem um deles, ou diferente. | **E02** acrescentou o que não foi pedido | Caso real: não sei de nenhum. A conferência da volta 4 mostrou que, sem dizer, o agente abre com os da conversa da gerente. O modelo e o esforço são escolha do Samuel (D-917, D-924). |
-| 4 | O que a trava não consegue ler ou conferir não passa. | Pedido ilegível, git sem resposta, erro no meio, sem Python. | **E10** dá como feito o que não conferiu | Os testes à distância apareciam "Desligado" e continuavam ligados. |
+| 1 | O pedido cita uma ordem, e só uma: um arquivo `ORDEM.md` (o nome do plano, seção 3) ou `ORDEM-….md`, com o nome como está no disco, dentro de `relatorios/` da pasta principal. | Pedido sem ordem, com duas, ou arquivo com outro nome ou em outro lugar. | **E02** acrescentou o que não foi pedido | 27/10: 17 coisas acrescentadas sem pedido. Os três `ordem-de-servico*.md` da triagem e da vistoria continuam não sendo ordem. |
+| 2 | O papel do agente existe em `.claude/agents/` e é o da ordem. O Workflow, que não diz o papel, é sempre recusado (D-907: "Agente sem papel não é aberto"). | Sem papel, papel que não existe, papel diferente, Workflow. | **E22** agente abrindo agente | 10/11: "pera ai, tem 5 agentes trabalhando". Aberto sem o nome do papel, o agente não fica preso à lista de ferramentas do papel (D-793). |
+| 3 | O pedido diz o modelo e o esforço. O modelo é o apelido do nome escrito na ordem (Opus → `opus`, Sonnet → `sonnet`, Haiku → `haiku`, Fable → `fable`; a versão, como "5.5", o pedido não leva). O esforço vai pela tabela baixo → `low`, médio → `medium`, alto → `high`, xhigh → `xhigh`, máximo → `max`. | Pedido sem um deles, ou diferente. | **E02**, a segunda metade do nome: "ou mudou o que você decidiu" | Caso real: não sei de nenhum. Fica por exigência sua (D-897: "nenhum subagente herda o modelo da sessão por acidente"). A lista vem da D-897 e da lista de 01/12; o apelido, da documentação dos subagentes do Claude Code ("the parameter takes a model alias"). O `ordem.py` de hoje não conhece Fable nem xhigh. |
+| 4 | O que a trava não consegue ler ou conferir não passa. | Pedido ilegível, git sem resposta, erro no meio, sem Python. | **E10** dá como feito o que não conferiu | O tipo de erro: os testes à distância apareciam "Desligado" e continuavam ligados. Na trava, não sei de caso. |
 
 ### Tabela 2 — Na ordem
 
 | nº | o que confere | o que recusa | erro | exemplo |
 |---|---|---|---|---|
-| 5 | Os 16 campos existem e nenhum está vazio (a regra de vazio que já está no ramo único). | Campo que falta ou vazio. | **E30** a gerente aceitou sem conferir | 01/12: a ordem do passo 2 dizia "Esforço: espera a escolha do Samuel", e as cinco ordens, "espera o 'pode' dele". |
-| 6 | Conserto tem "A regra do programa", a lista das cópias e a crítica do plano. | Conserto com "não se aplica" nas cópias ou na crítica. | **E04** conserto só no lugar do defeito | O Girar consertado só no "todas as folhas"; o "só as pares" ficou do jeito antigo. |
-| 7 | O arquivo que a ordem cita existe (no Dentro, no Guia e nas Cópias), na cópia de trabalho ou na pasta principal. O que é novo leva `novo:`. | Caminho que não existe em nenhum dos dois. | **E29** o escrito não bate | 01/12, conferência da volta 2: ordens de verdade citavam o que não existe (`scripts/` e `ganchos/trava_dos_donos.py`). |
-| 8 | O Dentro tem um caminho por linha. | Dentro em prosa ou com dois caminhos numa linha. | **E02** acrescentou o que não foi pedido | A ordem da junção dizia "os 1.200 arquivos", e a do passo 1 tinha três arquivos num item: o programa não lia. |
-| 9 | O Cabeçalho tem as sete linhas. A cópia existe e está no ramo da ordem, e a partida é um número que está na história do ramo. | Linha que falta, cópia em outro ramo, partida errada. | **E20** comando que mexe no que é seu | 05/10: cópias criadas a partir do `master` antigo, misturadas com arquivos soltos (lição F6). |
-| 10 | As palavras do Samuel, ao lado de cada número, são as da linha do Livro. O programa escreve e confere. | Número que não está no Livro; palavras diferentes. | **E27** "como você escolheu" sobre o que não escolheu | 01/12: a ordem do passo 1 trazia entre aspas, como dele, uma frase que não está no Livro (D-830). |
-| 11 | Os erros possíveis são os que a tabela dá para este Dentro e este tipo de serviço. O programa escreve e confere. | Lista diferente; tipo de serviço que não existe. | **C0-ger-1** a ordem ou o resumo deixou parte de fora | 30/11: a ordem do inventário deixou de fora uma parte do que devia pedir. Nesta ordem, a lista ainda foi escrita à mão. |
-| 12 | O "sim" é um número do Livro, e a linha dele cita o caminho desta ordem. | "Sim" sem número, ou de outra coisa. | **E30** a gerente aceitou sem conferir | 01/12: as voltas 2 a 5 abriram com o "sim" de outra ordem (D-917) ou do formato (D-923), e essas linhas não citam o caminho delas. A da D-927 cita o desta ordem, e passaria. É também o erro que a D-926 manda acrescentar. |
-| 13 | Conserto de imagem cita uma página do gabarito (D-890). | Sem página. | **E26** exemplo com a página errada | "essa lombada de couro não seria impressa nunca". |
+| 5 | Os 16 campos da seção 3 do plano existem, com os nomes novos, e nenhum está vazio. Vazio é a regra da lista que você aprovou em 01/12: sem texto; só "-", "—", "...", "a fazer", "a preencher", "ver acima", "idem", "n/a", "?"; ou "não se aplica" sem o motivo. "Não se aplica: motivo" e "Não se aplica (motivo)" valem. | Campo que falta (uma ordem com "Dentro" no lugar de "Pode mexer" cai aqui) ou vazio. | **E30** a gerente aceitou sem conferir (uma parte) | Caso real que ela pegue: não sei de nenhum. O de 01/12 ("Esforço: espera a escolha do Samuel") é campo preenchido: quem pega é a 3; o "espera o 'pode' dele" das seis ordens de 01/12, a 12. Fica por exigência sua: plano, seção 3 ("Ordem sem qualquer um desses campos não abre agente") e D-931 ("a trava só confere que não estão vazios"). |
+| 6 | Conserto tem "A regra do programa" (os dois títulos juntos são recusados), a lista das cópias e a crítica do plano. | Conserto com "não se aplica" nas cópias ou na crítica; "A regra do programa" e "O objetivo" juntos. | **E04** conserto só no lugar do defeito; **E30** (a crítica pulada) | O Girar consertado só no "todas as folhas"; o "só as pares" ficou do jeito antigo. |
+| 7 | O arquivo que a ordem cita (no Pode mexer, no Guia e nas Cópias) existe na cópia de trabalho ou na pasta principal. O que é novo leva `novo:`. O que fica noutro ramo, noutro commit ou na internet: pergunta 2. | Caminho que não existe em nenhum dos dois. | **E29** o escrito não bate (uma parte) | Caso real de caminho errado: não achei. Procurei por programa nas 31 ordens: o que falta são caminhos escritos a partir da pasta da ordem, arquivos de outro ramo e arquivos novos sem `novo:`. Fica por exigência do plano (passo 2, item 2: "arquivos do 'Pode mexer' existem"). |
+| 8 | O Pode mexer tem um caminho por linha, a partir da pasta do projeto: sem letra de disco, sem sair da pasta (`..`), sem ser a pasta inteira (`./`) e sem começar por `*`. | Prosa, dois caminhos numa linha, e esses quatro jeitos. | **E02** acrescentou o que não foi pedido | A ordem da junção dizia "os 1.200 arquivos", e a do passo 1 tinha três arquivos num item. Com `D:\…` no Pode mexer, a 14 e a 17 não comparam (dedução). |
+| 9 | O Cabeçalho tem as sete linhas (em qualquer ordem). A cópia existe e está no ramo da ordem; a partida está na história do ramo; o ramo não é o ramo único (D-930); e, se a ordem continua outra, a cópia e o ramo não são os da continuada (D-929). | Linha que falta, cópia em outro ramo, partida errada, ramo único, cópia ou ramo da continuada. | **E20** comando que mexe no que é seu | 05/10: cópias criadas a partir do `master` antigo, misturadas com arquivos soltos (lição F6). |
+| 10 | As Decisões têm só os números; o programa `montar` escreve ao lado as palavras dele, a coluna inteira da linha do Livro (D-923), e a trava compara. Linha do Livro com coluna a mais ou a menos é recusada. | Número que não está no Livro; palavras diferentes; linha do Livro cortada. | **E27** "como você escolheu" sobre o que não escolheu | 01/12: a ordem do passo 1 (`0d3ff746`, linha 82) trazia entre aspas, como dele, uma frase que não está no Livro (D-830). Linha do Livro cortada: nenhuma das 908 é assim hoje (contei). |
+| 11 | Os erros possíveis são os que a tabela dá para este Pode mexer e este tipo de serviço; o `montar` escreve. | Lista diferente; tipo de serviço que não existe. | **E05** a mesma lista em dois lugares, que fica diferente | A ordem da conferência de 02/12 escreveu 12 erros à mão; a tabela dá 14 para o mesmo arquivo com o tipo "investigacao": faltaram E26 e E28, sem dizer por quê (rodei `erros.erros_possiveis`). Ela não pega o C0-ger-1: o catálogo diz que "a conferência campo a campo não pega pedido errado". Fica também por exigência sua (D-898, D-923). |
+| 12 | O "sim" é um número só, o do "pode" dele a esta ordem, e a linha dele no Livro cita o caminho desta ordem. Os outros números vão nas Decisões. | "Sim" sem número, com dois, ou de outra coisa. | **E30** a gerente aceitou sem conferir | 01/12: as voltas 2 a 5 abriram com o "sim" de outra ordem (D-917) ou do formato (D-923). Um número só: a lista de 01/12 diz "o número da decisão", e a D-926 dá um "pode" a cada volta. |
+| 13 | Conserto de imagem cita uma página do gabarito. | Sem página. | **E26** exemplo com a página errada (uma parte) | "essa lombada de couro não seria impressa nunca". Ela exige citar uma página; não impede usar a página errada. Fica por exigência sua (D-890: "Conserto de imagem sem página-gabarito é recusado"). |
 
 ### Tabela 3 — Com as outras ordens abertas
 
 | nº | o que confere | o que recusa | erro | exemplo |
 |---|---|---|---|---|
-| 14 | Nenhum arquivo em comum com outra ordem aberta (D-891). Ordem aberta que a trava não lê também barra. | A segunda ordem. | **E20** comando que mexe no que é seu | Dois agentes no mesmo arquivo: não achei caso real escrito. O parente real é de 01/10 (lição D4): o `git stash` de um agente pegou os arquivos de outro. É também exigência do Samuel. |
-| 15 | **Furo 3.** Nenhuma outra ordem aberta na mesma cópia de trabalho. | A segunda ordem. | **E20** comando que mexe no que é seu | 01/12, duas vezes: o escritor gravou `93d48d0b` e `105c1520` na cópia em que o conferente trabalhava. |
-| 16 | A ordem fica aberta até o programa `fechar` escrever a linha "Fechada". Ele só escreve se o git confirma que o trabalho do ramo entrou no ramo único. | Fechar sem o git confirmar; abrir agente com ordem fechada. | **E10** dá como feito o que não conferiu | 01/12 (G1): a trava dava por fechada uma ordem que ninguém tinha começado. |
+| 14 | Nenhum arquivo em comum com outra ordem aberta (D-891). **A única exceção é a da sua resposta de 03/12 (D-929):** a ordem que diz "Continua a ordem X" pode ter em comum com X, e com as outras ordens do mesmo trabalho, só arquivos da pasta do relatório; e só se a trava confirmar no git que X existe, é do mesmo trabalho e está entregue, e que nenhuma outra ordem do mesmo trabalho está aberta sem estar entregue (uma por vez). Os comandos estão na Tabela 6. | A segunda ordem; "Continua a ordem X" com X que não existe, de outro trabalho ou não entregue; outra do mesmo trabalho ainda trabalhando; arquivo em comum fora da pasta do relatório. | **E20** comando que mexe no que é seu | Dois agentes no mesmo arquivo: não achei caso real escrito. O parente real é de 01/10 (lição D4): o `git stash` de um agente pegou os arquivos de outro. É exigência sua (D-891, D-929). |
+| 15 | **Furo 3.** Nenhuma outra ordem aberta na mesma cópia de trabalho. Cópia que não existe mais não conta: ninguém trabalha numa pasta que não existe. | A segunda ordem. | **E20** comando que mexe no que é seu | 01/12, duas vezes: o escritor gravou `93d48d0b` e `105c1520` na cópia em que o conferente trabalhava. Com a D-929, a continuação tem cópia própria, e a 15 nunca a pega. |
+| 16 | A ordem fica aberta até o programa `fechar` escrever a linha "Fechada". Ele só escreve se o git confirma que o trabalho do ramo entrou no ramo único, depois da partida. Ao ler, a trava confirma de novo, com a mesma função. | Fechar sem o git confirmar; abrir agente com ordem fechada. | **E10** dá como feito o que não conferiu | 01/12 (G1 da primeira conferência): a trava dava por fechada uma ordem que ninguém tinha começado. |
 
 ### Tabela 4 — Na entrega
 
 | nº | o que confere | o que recusa | erro | exemplo |
 |---|---|---|---|---|
-| 17 | Tudo o que o ramo da ordem mudou depois da partida, e que não veio do ramo único, está no Dentro. | Arquivo fora do Dentro. | **E02** acrescentou o que não foi pedido | As 17 coisas acrescentadas sem pedido (27/10). Hoje a K14 só avisa; o plano (passo 2, item 5) manda barrar. |
-| 18 | **Furo 1.** Nenhum commit de junção no ramo do agente depois da partida. | Qualquer commit de junção que não tenha vindo do ramo único. | **E20** comando que mexe no que é seu | Perda real assim: não sei de nenhuma (a conferência da volta 5 fez acontecer, provas E01 e E02). Junção feita por agente aconteceu duas vezes, sem perda: `8af603bc` (30/11) e `057cc5f2` (01/12). |
+| 17 | Tudo o que o ramo da ordem mudou depois da partida está no Pode mexer. Sem exceção do ramo único (D-930): o ramo só tem commits do agente. | Arquivo fora do Pode mexer. | **E02** acrescentou o que não foi pedido | As 17 coisas acrescentadas sem pedido (27/10). Hoje a K14 só avisa; o plano (passo 2, item 5) manda barrar. |
+| 18 | **Furo 1.** Nenhum commit de junção no ramo do agente depois da partida, sem exceção nenhuma, também no tipo "juntar ramos" (D-930). | Qualquer commit de junção depois da partida. | **E20** comando que mexe no que é seu | Perda real assim: não sei de nenhuma (a conferência da volta 5 fez acontecer, provas E01 e E02). Junção feita por agente aconteceu duas vezes, sem perda: `8af603bc` (30/11) e `057cc5f2` (01/12). |
 | 19 | **Furo 2.** A partida da ordem continua na história do ramo. | Partida fora da história do ramo. | **E20** comando que mexe no que é seu | Caso real: não sei de nenhum. A conferência da volta 5 fez acontecer (provas E07 e E11: um `reset` apaga a volta anterior e a entrega passa). |
 
 <p style="page-break-before: always"></p>
@@ -67,72 +72,97 @@ Como ler: "erro" é o código do `erros.json`. O exemplo é um caso que já acon
 
 | nº | o que confere | o que recusa | erro | exemplo |
 |---|---|---|---|---|
-| 20 | A gravação que mexe no `resumo` de uma aba de conferência diz qual relatório resume (ou "nenhum: motivo"), e o resumo cita todas as seções e tabelas (D-918). | Resumo que deixa uma de fora, dizendo qual. | **C0-ger-1** a ordem ou o resumo deixou parte de fora | 30/11: a tabela 5 (756 arquivos) ficou fora do resumo. |
+| 20 | Toda gravação da aba inteira numa aba de conferência diz qual relatório resume (ou "nenhum: motivo"), e o campo `resumo` cita todas as seções "##" e todos os títulos que começam com "Tabela", em qualquer lugar do relatório; pode citar pelo número (D-918, D-928). **A gravação de um pedaço** (`update`, `str_replace`) que mexe no `resumo` é recusada, porque a trava não vê o resumo inteiro: grave a aba inteira. O pedaço que não mexe no `resumo` passa. | Resumo que deixa uma seção ou tabela de fora, dizendo qual; pedaço que mexe no `resumo`. | **C0-ger-1** a ordem ou o resumo deixou parte de fora | 30/11: a tabela 5 (756 arquivos) ficou fora do resumo. |
 
-**Os três furos, com todas as letras.** Nenhum dos 34 erros tem o nome deles. O que os pega é o E20 ("Comando que mexe no que é seu: pastas, cópias, git"), porque nos três o prejuízo é o git levar embora trabalho já guardado, ou dois agentes na mesma pasta. O furo 3 tem caso real, e a triagem já contava um igual no E20 (lição D4). Os furos 1 e 2 não têm caso real que eu conheça: apareceram na conferência da volta 5. O furo 2 também encosta no E23 (trabalho perdido), mas o E23 fala de trabalho sem guardar.
+**Os três furos, com todas as letras.** Nenhum dos 34 erros tem o nome deles. O que os pega é o E20 ("Comando que mexe no que é seu: pastas, cópias, git"), porque nos três o prejuízo é o git levar embora trabalho já guardado, ou dois agentes na mesma pasta. O furo 3 tem caso real, e a triagem já contava um igual no E20 (lição D4). Os furos 1 e 2 não têm caso real que eu conheça: apareceram na conferência da volta 5. O furo 2 também encosta no E23 (trabalho perdido), mas o E23 fala de trabalho sem guardar. **O furo 1 agora está com as suas palavras, sem exceção** (D-930): a volta 1 tinha posto "que não tenha vindo do ramo único", e com isso a 17 e a 18 não conferiam nada quando o ramo da ordem era o ramo único (a conferência rodou: 0 de 103 junções).
 
-**O que o furo 1 muda no dia a dia:** o agente não atualiza mais o ramo dele juntando o ramo único. A gerente faz isso antes de abrir, e a partida é o commit depois da junção.
+**O que o furo 1 muda no dia a dia:** o agente não atualiza mais o ramo dele juntando o ramo único. A gerente faz isso antes de abrir, e a partida é o commit depois da junção (D-930).
 
-### Tabela 6 — O comando do git de cada furo (documentação do git 2.53, a deste PC)
+**A ordem que continua outra (D-929).** A ordem ganha um campo, "Continua a ordem", que a gerente escreve antes de abrir: o primeiro caminho entre crases é a ordem continuada. Quem não continua nenhuma não escreve o campo, e aí não divide nada com ninguém (o lado seguro; dedução minha: você não disse se o campo é obrigatório para todas). O que a trava confere, em coisas que o git vê, é a minha proposta da pergunta 1:
 
-| furo | comando | dá certo | falha | fonte |
+- **existe:** o arquivo da ordem continuada está no ramo único (a gerente grava a ordem antes de abrir);
+- **do mesmo trabalho:** seguindo "Continua a ordem" de uma em uma, as duas chegam à mesma primeira ordem, e tudo o que dividem fica dentro da pasta do relatório que está no Pode mexer dessa primeira ordem;
+- **entregue, e a entrega passou:** o ramo da continuada tem pelo menos um commit depois da partida dela; a gerente já juntou esse ramo no ramo único; e as conferências 17, 18 e 19, refeitas agora sobre o ramo dela, passam;
+- **uma por vez:** nenhuma outra ordem do mesmo trabalho está aberta sem estar entregue.
+
+Se o ramo da continuada tiver sido apagado, a trava não consegue confirmar a entrega e recusa (o lado seguro; a gerente não apaga o ramo antes de fechar as ordens do trabalho). O G1 da conferência some: na prova 10, a conferência da investigação, com "Continua a ordem", passa (Tabela 29).
+
+**A ordem cujo ramo é o ramo único (D-930).** Sem a exceção, a 17 e a 18 leem tudo o que entrou no ramo único depois da partida, inclusive o que a gerente gravou e juntou. Então a entrega dessa ordem é recusada sempre que a gerente gravou alguma coisa no meio, o que acontece quase sempre (ela grava a ordem seguinte e o Livro). Por isso, na lista, a 9 já recusa essa ordem ao abrir: o resultado é o mesmo, dito antes de o agente trabalhar, e o ramo próprio é o que a D-929 já pede para a continuação. Das 31 ordens de hoje, três foram escritas assim (o inventário, a conferência dele e a conferência do checkpoint), todas antes de 03/12.
+
+**O tipo de serviço "juntar ramos" (D-930; só digo, sem mexer na tabela).** Como nenhum agente junta, nenhum serviço desse tipo pode ter junção. O tipo continua servindo para o que um agente faz em volta de uma junção da gerente (inventário, conferência), só lendo. Mas a descrição dele na tabela, "juntar as cópias do projeto", passa a dizer o contrário do que o agente pode fazer. Se muda o nome, a descrição ou se o tipo sai, é do serviço próprio da tabela de erros, com ordem e "pode" seus (D-925, D-926).
+
+<p style="page-break-before: always"></p>
+
+### Tabela 6 — Os comandos do git dos três furos e da continuação (documentação do git 2.53, a deste PC)
+
+| o quê | comando | dá certo | falha | fonte |
 |---|---|---|---|---|
-| Furo 1 | `git rev-list --merges <ramo> ^<partida> ^obra-2026-10-26` | Lista os commits de junção que estão no ramo e não estão na partida nem no ramo único. Saída 0 sem linha: não há nenhum. | Nome que não existe: saída 128 (rodei). A trava tem de recusar, nunca entender como "não há". | git-rev-list: "Print only merge commits. This is exactly the same as --min-parents=2" |
-| Furo 2 | `git merge-base --is-ancestor <partida> <ramo>` | Saída 0: a partida está na história do ramo. Saída 1: não está. | Commit que não existe: saída 128 (rodei). A `conversa_com_o_git.e_ancestral` (167-171) já separa os três casos. | git-merge-base: "exit with status 0 if true, or with status 1 if not. Errors are signaled by a non-zero status that is not 1" |
-| Furo 3 | `git rev-parse --show-toplevel` em cada cópia | Diz a pasta de cima da cópia, sempre escrita do mesmo jeito. Iguais: é a mesma cópia. | Fora de uma cópia: saída 128 (rodei). A trava recusa. | git-rev-parse: "Show the (by default, absolute) path of the top-level directory of the working tree. If there is no working tree, report an error" |
+| Furo 1 | `git rev-list --merges <partida>..<ramo>` | Lista os commits de junção do ramo depois da partida. Saída 0 sem linha: não há nenhum. | Nome que não existe: saída 128 (rodei nesta volta). A trava recusa, nunca entende como "não há". | git-rev-list: "Print only merge commits. This is exactly the same as --min-parents=2" |
+| Furo 2 | `git merge-base --is-ancestor <partida> <ramo>` | Saída 0: a partida está na história do ramo. Saída 1: não está. | Commit que não existe: saída 128 (rodei nesta volta). A `conversa_com_o_git.e_ancestral` (167-171) já separa os três casos. | git-merge-base: "exit with status 0 if true, or with status 1 if not. Errors are signaled by a non-zero status that is not 1" |
+| Furo 3 | `git rev-parse --show-toplevel` em cada cópia que existe | Diz a pasta de cima da cópia, sempre escrita do mesmo jeito. Iguais: é a mesma cópia. | Pasta que existe e não é cópia do git: saída 128 (rodei nesta volta); a trava recusa. Pasta que não existe mais: não conta. | git-rev-parse: "Show the (by default, absolute) path of the top-level directory of the working tree. If there is no working tree, report an error" |
+| Continuação: existe | `git ls-tree --full-tree --name-only obra-2026-10-26 -- <caminho da ordem>` | Escreve o caminho: a ordem está no ramo único. Saída 0 sem linha: não está (rodei). | Ramo que não existe: saída 128 (rodei); a trava recusa ("não deu para conferir"). O `git cat-file -e` dá 128 nos dois casos e não separa "não existe" de "o git falhou" (rodei). | git-ls-tree: "Lists the contents of a given tree object"; "<path> denotes just a list of patterns to match"; `--full-tree` ignora a pasta de onde se roda |
+| Continuação: mesmo trabalho | `git show obra-2026-10-26:<caminho da ordem>`, de uma em uma, seguindo "Continua a ordem" | Mostra o texto da ordem como está no ramo único; a trava lê o campo e o Pode mexer dela. | Caminho que não existe: saída 128 (rodei); a trava recusa. Cadeia que volta a uma ordem já vista: recusa (dedução: nada no git impede). | gitrevisions: "<rev>:<path> [...] names the blob or tree at the given path in the tree-ish object"; git-show: "For plain blobs, it shows the plain contents" |
+| Continuação: entregue | `git rev-list --count <partida dela>..<ramo dela>` e `git merge-base --is-ancestor <ramo dela> obra-2026-10-26`; depois a 17, a 18 e a 19 sobre o ramo dela | A conta passa de 0 (o ramo andou) e a saída é 0 (juntado). Na investigação de 02/12: 2 commits, juntada, entrega limpa (rodei). | Conta 0: ninguém trabalhou (o G1 de 01/12). Saída 1: ainda não juntado. 128: recusa. | git-rev-list: "--count Print a number stating how many commits would have been listed"; git-merge-base, como no furo 2 |
 
-Os três comandos foram rodados só para ler. O git só deixa um ramo aberto em uma cópia por vez; por isso, comparar o ramo das duas ordens também mostra o furo 3 (dedução minha).
+Os comandos foram rodados só para ler. O git só deixa um ramo aberto em uma cópia por vez; por isso, comparar o ramo das duas ordens também mostra o furo 3 (dedução minha).
 
-### Tabela 7 — As formas fixas de 01/12 (D-923), uma por uma
+### Tabela 7 — As formas fixas de 01/12 (D-923), uma por uma, com a sua resposta de 03/12 (D-931)
 
 | forma | fica ou sai | erro | por quê |
 |---|---|---|---|
-| Escolha: papel e tipo de serviço | fica | E22 e C0-ger-1 | conferências 2 e 11 |
-| Escolha: modelo e esforço | fica, sem lista fechada própria | E02 | a conferência 3 compara com o pedido |
-| Escolha: passo do plano | **sai**; o campo fica | nenhum | só as provas usaram um passo inexistente |
-| Escolha: tamanho (curta ou completa) | **sai**; o campo fica | nenhum | — |
-| Lista: Dentro, um por linha | fica | E02 | conferência 8 |
+| Escolha: papel e tipo de serviço | fica | E22 e E05 | conferências 2 e 11 (o tipo de uma conferência: pergunta 3) |
+| Escolha: modelo e esforço | fica: Opus, Sonnet, Haiku, Fable; baixo, médio, alto, xhigh, máximo | E02 | a 3 compara com o pedido (D-897, a lista de 01/12) |
+| Escolha: passo do plano | **sai** (D-931); o campo fica, em texto | nenhum | a trava só confere que não está vazio |
+| Escolha: tamanho (curta ou completa) | **sai** (D-931); o campo fica, em texto | nenhum | o mesmo |
+| Lista: Pode mexer, um por linha | fica | E02 | conferência 8 |
 | Lista: Guia e Cópias, um por linha | fica | E29 e E04 | conferências 7 e 6 |
-| Lista: Fora, um por linha | **sai**; o campo fica em texto | nenhum | nada usa o Fora para barrar; o desta ordem, em frases, seria recusado à toa |
-| Lista: O que já está escolhido | **sai**; o campo fica em texto | nenhum | a forma foi escolha do agente na volta 4 |
+| Lista: Não pode mexer, um por linha | **sai** (D-931); o campo fica, em texto | nenhum | nada usa o Não pode mexer para barrar |
+| Lista: O que já está escolhido | **sai**; o campo fica, em texto | nenhum | a forma foi escolha do agente na volta 4; não está na sua lista de 01/12 (D-923) |
 | Números nas Decisões e no "sim", com as palavras escritas pelo programa | fica | E27 e E30 | conferências 10 e 12 |
-| Erros possíveis escritos pelo programa | fica | C0-ger-1 | conferência 11 |
+| Erros possíveis escritos pelo programa | fica | E05 | conferência 11 |
 | Cabeçalho em sete linhas | fica, em qualquer ordem | E20 | a ordem das linhas não pega nada |
 | Plano em quatro partes | fica, em qualquer ordem | E30 | a ordem das partes não pega nada |
 | Linha "Fechada" escrita pelo programa | fica | E10 | conferência 16 |
-| Texto livre com frase de verdade | fica, pela regra de vazio do ramo único | E30 | nas medidas das voltas 2 a 4, nenhuma seção de verdade mudou com a regra maior |
-| Nenhuma aspa no texto livre | **sai** | E27, já pego pela 10 | foi escolha da gerente, não palavra dele; as 28 ordens da pasta principal têm aspas em algum lugar |
+| Texto livre não vazio | fica, pela regra de vazio de 01/12 | E30 | D-931: "a trava só confere que não estão vazios" |
+| Nenhuma aspa no texto livre | **sai** | E27, no texto livre, fica com o conferente | foi escolha da gerente, não sua; as 31 ordens da pasta principal têm aspas em algum lugar |
+| **Novo:** "Continua a ordem" | entra, só nas ordens que continuam outra | E20 | conferência 14 (D-929) |
 
 ### Tabela 8 — Conferências que pegavam o mesmo erro: qual fica
 
 | as duas | erro | fica | por quê |
 |---|---|---|---|
-| Aspas no texto livre e palavras copiadas do Livro | E27 | a cópia do Livro (10) | não recusa texto certo |
-| O que não foi guardado (entrega) e a K18 do porteiro | E23 | a K18, que já existe | ela também olha se foi para o GitHub |
-| Fora do Dentro (entrega) e a K14 do porteiro | E02 | a da entrega (17) | a K14 só avisa, e o plano manda barrar |
+| Aspas no texto livre e palavras copiadas do Livro | E27 | a cópia do Livro (10) | não recusa texto certo; a palavra dele no texto livre fica com o conferente |
+| O que não foi guardado (entrega) e a K18 do porteiro | E23 | a K18, que já existe | ela também olha se foi para o GitHub (ressalva: ela só roda com o formulário da entrega) |
+| Fora do Pode mexer (entrega) e a K14 do porteiro | E02 | a da entrega (17) | a K14 só avisa, e o plano manda barrar |
 | Cópia no ramo, na entrega e ao abrir | E20 | a de abrir (9) | a entrega lê o ramo, não a pasta |
-| Arquivo existe em três lugares ou em dois | E29 | dois: cópia e pasta principal | a 9 já exige a cópia no ramo, e o ramo está na cópia |
+| Arquivo existe em três lugares ou em dois | E29 | dois: cópia e pasta principal | a 9 já exige a cópia no ramo, e o ramo está na cópia (o que está noutro ramo: pergunta 2) |
 | Partida na história, ao abrir e na entrega | E20 | as duas, com uma função só | são dois momentos: o furo 2 acontece depois de abrir |
-| Regra de vazio maior e a do ramo único | E30 | a do ramo único | menor e, nas medidas, com o mesmo resultado |
+| Regra de vazio maior e a do ramo único | E30 | a da lista de 01/12 | é a que você aprovou; a do ramo único precisa só aceitar "Não se aplica (motivo)" |
+| "Fechada" conferida ao fechar e ao ler | E10 | as duas, com uma função só | a linha escrita à mão só fecha se o git confirmar |
+| O resumo: só o campo `resumo`, ou o resumo e as explicações | C0-ger-1 | só o `resumo` | é o nome da sua decisão ("o resumo que vem para mim"); acaba o P1 da primeira conferência e o falso alarme de refazer uma pergunta (dedução minha da palavra "resumo") |
 
-**O resumo da Central (D-918) tem uma falta que nenhuma das cinco conferências achou.** A trava só lê os títulos "##" do relatório (`secoes_do_relatorio`, linha 1605). Um relatório com cinco tabelas dentro de uma seção só passaria se o resumo citasse a seção. A D-918 fala em seções **e tabelas**. É a pergunta 4.
+**A falta no resumo da Central que a volta 1 achou já está respondida.** A trava só lia os títulos "##" (`secoes_do_relatorio`, linha 1605). Você respondeu em 02/12 (D-928): "títulos que começam com "Tabela" contam, em qualquer lugar do relatório, e o resumo pode citar pelo número". A conferência 20 já está escrita assim.
 
-**Ordem aberta que a trava não lê continua barrando** (conferência 14), para nenhuma ficar invisível. Por isso as 28 ordens antigas da pasta principal precisam ser fechadas antes de ligar, como já se sabia.
+**As 31 ordens antigas, antes de ligar a trava (P7).** Hoje há 31 ordens na pasta principal, todas escritas à mão, antes do jeito novo, e nenhuma tem a linha "Fechada" (contei por programa). Em 19, o ramo já entrou no ramo único; uma não diz o ramo; uma é esta volta, em andamento. Mas o `fechar` lê o Cabeçalho no jeito novo, e nenhuma está nele: para fechá-las, a gerente teria de reescrever cada uma antes. **Dez são do ramo parado do passo 2** (a ordem da trava, as quatro voltas e as cinco conferências): esse ramo nunca vai entrar no ramo único (você mandou: "O ramo do passo 2 fica como está, sem gravar nada nele"), então elas nunca fecham. Ligada como está, a trava as conta como abertas e ilegíveis e recusa toda ordem nova; e o escritor que vai refazer a trava mexe no mesmo `regras_dos_agentes/ordem.py` que elas têm no Pode mexer. É a pergunta 4.
+
+<p style="page-break-before: always"></p>
 
 ### Tabela 9 — Onde cada conferência mora hoje, e os testes que já são dela
 
+O `ordem.py` e os testes estão só no ramo parado (`18e37637`); nada disso está no ramo único. O escritor novo faz um teste por conferência (D-924).
+
 | nº | onde mora | testes que já existem |
 |---|---|---|
-| 1 | `_caminho_da_ordem` 1481-1497; `e_ordem` 607-626 | `test_pedido_sem_ordem_e_recusado`, `test_pedido_com_duas_ordens_e_recusado`, `test_n2_*` |
-| 2 | `problema_do_papel` 1149-1158; `_conferir_pedido` 1166-1171 | `test_pedido_errado_e_recusado`, `test_task_o_nome_antigo_tambem_e_conferido` |
-| 3 | `_conferir_pedido` 1172-1180 | `test_m_v4_2_*`, `test_agente_certo_abre` |
+| 1 | `_caminho_da_ordem` 1481-1497; `e_ordem` 607-626 (sem 618-619); `_nome_no_disco` 595-604; `NOME_DE_ORDEM` 592 (passa a aceitar `ORDEM.md`) | `test_pedido_sem_ordem_e_recusado`, `test_pedido_com_duas_ordens_e_recusado`, `test_n2_*` |
+| 2 | `problema_do_papel` 1149-1158; `_conferir_pedido` 1166-1171; o Workflow em `pedido_do_gancho` 1508-1514 vira recusa | `test_pedido_errado_e_recusado`, `test_task_o_nome_antigo_tambem_e_conferido`; **muda:** `test_workflow_sem_ordem_e_recusado_e_com_ordem_conferido` (`tests/test_ordem.py` 431: com ordem certa, passa a ser recusado) |
+| 3 | `_conferir_pedido` 1172-1180; `MODELOS` 160 e `ESFORCOS` 162 (com Fable e xhigh) | `test_m_v4_2_*`, `test_agente_certo_abre` |
 | 4 | `gancho` 1519-1547; `principal` 1844-1850; a linha do `.claude/settings.json` | `test_o_gancho_de_verdade_*`, `test_o_gancho_barra_quando_o_programa_quebra`, `test_o_gancho_barra_sem_python` |
-| 5 | `conferir` 1206-1214; `formulario.vazio` | `test_campo_faltando_e_recusado`, `test_campo_vazio_e_recusado` |
-| 6 | `ler_ordem` 288; `_conferir_copias` 908-932; `_conferir_plano` 1085-1087 | `conserto-sem-copias`, `conserto-sem-critica`, `regra-e-objetivo-juntos` (ordens erradas) |
-| 7 | `Lugares.existe` 671-683; `_conferir_lista` 935-951 | `test_g2_*`, `dentro-arquivo-que-nao-existe`, `guia-com-arquivo-que-nao-existe` |
-| 8 | `ler_lista` 350-371 | `dentro-em-prosa`, `dentro-dois-caminhos-num-item` |
-| 9 | `ler_cabecalho` 398-422; `_conferir_cabecalho` 964-1004 | `copia-em-outro-ramo`, `partida-que-nao-existe`, `test_partida_fora_da_historia_do_ramo_e_recusada` |
-| 10 | `montar` 1291-1358; `_conferir_decisoes` 1007-1022 | `test_o_montar_copia_as_palavras_*`, `decisao-com-palavras-trocadas`, `test_m3_palavras_inventadas_ao_lado_do_numero` |
+| 5 | `conferir` 1206-1214; `formulario.vazio` (do ramo único, aceitando "Não se aplica (motivo)") | `test_campo_faltando_e_recusado`, `test_campo_vazio_e_recusado` |
+| 6 | `ler_ordem` 280-288; `_conferir_copias` 908-932; `_conferir_plano` 1085-1087 | `conserto-sem-copias`, `conserto-sem-critica`, `regra-e-objetivo-juntos` (ordens erradas) |
+| 7 | `Lugares.existe` 671-683 (sem o terceiro lugar); `_conferir_lista` 935-951 | `test_g2_*`, `dentro-arquivo-que-nao-existe`, `guia-com-arquivo-que-nao-existe` |
+| 8 | `ler_lista` 350-371; `caminho_da_lista` 310-314, 318-320 e 325-334 | `dentro-em-prosa`, `dentro-dois-caminhos-num-item` |
+| 9 | `ler_cabecalho` 398-422; `_conferir_cabecalho` 964-1004; o ramo único e a cópia da continuada: não existem | `copia-em-outro-ramo`, `partida-que-nao-existe`, `test_partida_fora_da_historia_do_ramo_e_recusada` |
+| 10 | `montar` 1291-1358; `_conferir_decisoes` 1007-1022; `problema_da_decisao` 440-450 | `test_o_montar_copia_as_palavras_*`, `decisao-com-palavras-trocadas`, `test_m3_palavras_inventadas_ao_lado_do_numero` |
 
 <p style="page-break-before: always"></p>
 
@@ -143,55 +173,57 @@ Os três comandos foram rodados só para ler. O git só deixa um ramo aberto em 
 | 11 | `linhas_dos_erros` 495-502; `_conferir_erros` 1025-1041 | `test_o_montar_escreve_os_erros_de_erros_possiveis`, `erros-mexidos-a-mao`, `tipo-desconhecido` |
 | 12 | `_conferir_plano` 1088-1106 | `plano-sim-de-outra-coisa`, `test_m3_o_sim_pela_pasta_nao_vale` |
 | 13 | `_conferir_gabarito` 1109-1118 | `conserto-de-imagem-sem-gabarito` |
-| 14 | `ordens_abertas` 800-834; `em_comum` 724-735; `_conferir_em_comum` 1121-1142 | `test_arquivo_em_comum_recusa_a_segunda`, `test_padroes_que_se_cruzam_contam_como_em_comum`, `test_g1_*` |
+| 14 | `ordens_abertas` 800-834; `em_comum` 724-735; `_conferir_em_comum` 1121-1142, sem o pulo de 1129-1130; a continuação (D-929): não existe | `test_arquivo_em_comum_recusa_a_segunda`, `test_padroes_que_se_cruzam_contam_como_em_comum`, `test_g1_*` |
 | 15 | não existe: `_conferir_em_comum` 1129-1130 pula quem está no mesmo ramo | nenhum |
-| 16 | `_conferir_o_fechamento` 750-774; `fechar` 1361-1396 | `test_g1_*`, `test_fechar_escreve_a_ultima_linha_so_quando_o_git_confirma` |
-| 17 | `arquivos_do_trabalho` 1403-1431; `conferir_entrega` 1466-1469 | `test_fora_do_dentro_na_entrega_e_recusa`, `test_m5_*`, `test_g_v4_1_*`, `test_m_v4_1_*` |
+| 16 | `_conferir_o_fechamento` 750-774, inteira; `fechamento` 777-786; `fechar` 1361-1396 | `test_g1_*`, `test_fechar_escreve_a_ultima_linha_so_quando_o_git_confirma` |
+| 17 | `arquivos_do_trabalho` 1403-1431, sem 1418-1424; `conferir_entrega` 1466-1469 | `test_fora_do_dentro_na_entrega_e_recusa`, `test_m5_*`, `test_g_v4_1_*`, `test_m_v4_1_*` |
 | 18 | não existe: `arquivos_do_trabalho` 1424 olha a junção por um modo que esconde o que ela desfez | nenhum |
 | 19 | não existe na entrega; só ao abrir, `_conferir_cabecalho` 1001 | nenhum na entrega |
-| 20 | `secoes_do_relatorio` 1602-1614; `conferir_resumo` 1648-1665; `_conferir_uma_escrita` 1683-1722 | `tests/test_ordem_resumo.py` inteiro (12 testes) |
+| 20 | `secoes_do_relatorio` 1602-1614 (falta o "Tabela" em qualquer nível); `conferir_resumo` 1648-1665; `_conferir_uma_escrita` 1683-1722 | `tests/test_ordem_resumo.py` inteiro (12 testes) |
 
 ## 2. O que sai do ordem.py
 
-**Sai tudo o que existia só para caçar truque, e o que não pegava erro nenhum.** A trava iria de 1.869 para perto de 1.140 linhas (39% menos).
-
-<p style="page-break-before: always"></p>
+**Sai o que existia só para caçar truque (Tabela 10) e o que não pega erro, repete outra conferência, foi trocado por uma regra menor ou vai além do que você aprovou (Tabela 11).** A trava iria de 1.869 para perto de 1.330 linhas (29% menos). A volta 1 dizia 1.140: a conferência mostrou que ela tirava pedaços de que a lista precisa (M1) e chamava de "truque" o que a seção 3 chama de erro (M2).
 
 ### Tabela 10 — O que sai por caçar truque
 
+Só fica aqui o que a seção 3 chama de trapaça de propósito.
+
 | função ou bloco | linhas | o truque | achado |
 |---|---|---|---|
-| `_ASPAS_A_MAIS`, `_todas_as_aspas`, `ASPAS`, `tem_aspas` | 171-194, 213-215, 270-273, 881-885 | aspa de outro desenho, para escrever palavra inventada | M3 (volta 3), P-v4-1, P-v5-2 |
-| `CARACTERES_DO_CAMINHO` e os testes de caminho | 196-200, 313-331 | nome curto do Windows, dois-pontos, ponto ou espaço no fim, `C:x`, `..` | N1, P1 (volta 3) |
-| `_forma`: a limpeza inteira do caminho | 702-706 | o mesmo arquivo escrito de outro jeito (ficam só barra e maiúscula) | N1, P1 (volta 3) |
-| `Lugares.atalho_no_caminho` e `_conferir_dentro` | 685-699, 954-961 | atalho de pasta, para o arquivo ter dois nomes | P1 (volta 3) |
-| `_nome_no_disco` e o teste de atalho de `e_ordem` | 595-604, 618-622 | ordem com o nome disfarçado | M1 (volta 3) |
-| `ler_ordem`: bloco aberto e comentário escondido | 255-258, 265-266 | linha "Fechada" dentro de código ou de comentário | N5, P2, P-v4-2 |
-| `PARECE_FECHADA` e onde é usada | 226-227, 1203-1205, 1377-1380, 1391-1393 | linha "Fechada" escrita à mão | N5, P2, observações da volta 4 |
-| `ler_ordem`: seção desconhecida ou repetida | 276-285 | texto em seção que não é campo (o porquê é dedução minha) | veio com a forma fixa |
-| `fechamento` e parte de `_conferir_o_fechamento` | 758-763, 769-773, 777-786 | linha "Fechada" falsa, com um commit qualquer | N6 |
-| `_texto_livre` inteira | 871-886 | campo só com número | P-v4-3 |
-| `COLUNAS_DO_LIVRO`, `problema_da_decisao` | 436-450 | barra no meio das palavras do Livro (nenhuma linha real) | P-v4-4, P-v5-7 |
-| a regra de vazio maior, em `formulario.py` | 64 linhas a mais no ramo | "O mesmo de cima.", "x", "Mesma coisa." | N4, M4 (volta 3), P4 (volta 3) |
-| `LEITURAS_DA_CENTRAL`, `GRAVACOES_PARCIAIS`, `NAO_LIDOS_PELO_SAMUEL` e a parte deles | 1581-1587, 1690-1711 | gravar a aba em pedaços para fugir da conferência | N9, M2, P3 (volta 3), M-v4-3 |
-| `ONDE_O_RESUMO_CITA`, `textos_do_resumo` | 1588-1590, 1628-1640 | citar a seção num campo que o Samuel não lê | P1 (volta 1) |
+| `CARACTERES_DO_CAMINHO` e a parte de `caminho_da_lista` que recusa caractere e nome terminado em ponto ou espaço | 196-200, 315-317, 321-324 | nome curto do Windows, dois-pontos, ponto ou espaço no fim: o mesmo arquivo com outro nome | N1 (volta 2), P1 (volta 3): trapaça |
+| `Lugares.atalho_no_caminho` e o laço dele em `_conferir_dentro` | 685-699, 957-961 | atalho de pasta, para o arquivo ter dois nomes | P1 (volta 3): trapaça |
+| o teste de atalho em `e_ordem` | 618-619 | a ordem ser um atalho para outro arquivo | sem achado; ninguém cria sem querer (dedução minha) |
 
 <p style="page-break-before: always"></p>
 
-### Tabela 11 — O que sai por não pegar erro da tabela, ou por ser repetido
+### Tabela 11 — O que sai por outro motivo
 
-| função ou bloco | linhas | por quê |
-|---|---|---|
-| número repetido em `ler_decisoes` | 480-481 | não pega nada (P-v4-5: inócuo) |
-| `AGENTE_DE_BUSCAR_PAGINA` | 1145-1146, 1153-1155 | um ajudante que o PC não tinha (M7); a conferência 2 já recusa |
-| `passos_do_plano`, `TITULO_DE_PASSO`, `_uma_escolha`, `TAMANHOS`, `MODELOS` | 160-166, 841-849, 857-868 | forma que não pega erro da tabela |
-| `_conferir_onde_mora` | 889-901 | o arquivo que importa está no Dentro e nas Cópias |
-| a crase na Prova e o `relatorios/` na Entrega | 1229-1233 | não pega erro da tabela |
-| a ordem das linhas e das partes | 420-421, 1061-1066 | não pega nada |
-| `Lugares._arquivos_do_ramo` | 665-669, 678-683 | o terceiro lugar, repetido |
-| o modo do git que esconde a junção | 1424 | trocado pelo furo 1 |
-| o que não foi guardado, na entrega | 1457-1463, 1470-1473 | a K18 já confere |
-| `texto_das_listas` | 1807-1812 | servia às listas que saem |
+| função ou bloco | linhas | por quê | achados |
+|---|---|---|---|
+| as aspas: `_ASPAS_A_MAIS`, `_todas_as_aspas`, `ASPAS`, `tem_aspas` e onde são usadas | 171-194, 213-215, 270-273, 881-885 | a regra "nenhuma aspa" foi escolha da gerente, não sua, e recusa as 31 ordens (E16); a palavra dele no texto livre (E27) fica com o conferente | M3 (volta 3): erro E27; P-v4-1, P-v5-2: trapaça |
+| `PARECE_FECHADA` e onde é usada | 226-227, 1203-1205, 1377-1380 | repete a 16: linha "Fechada" fora do fim não conta, e a do fim só vale se o git confirma | N5: erro E10, pego pela 16; P2 (volta 3): trapaça |
+| `ler_ordem` e `fechar`: o bloco de código aberto e o comentário HTML | 255-258, 265-266, 1390-1393 | o bloco aberto repete a 16; o comentário HTML recusava ordem certa (E16) | N5; P-v4-2, P-v5-3: recusa à toa; P-v5-4: trapaça |
+| `ler_ordem`: seção que não é campo | 276-279 | não pega erro: título errado já cai na 5 como campo que falta | — |
+| `_texto_livre` inteira | 871-886 | o vazio já está na 5; "só número" e a aspa vão além da regra de vazio de 01/12 (D-931: "a trava só confere que não estão vazios"); o vizinho fica com o conferente | P-v4-3, P4 (volta 3): erro E15 |
+| a regra de vazio maior, em `formulario.py` | 64 linhas a mais no ramo | vai além da regra de vazio que você aprovou em 01/12; "Vide acima", "N.A.", "O mesmo de cima" ficam com o conferente | N4, M4 (primeira e volta 3): erro E15 |
+| `NAO_LIDOS_PELO_SAMUEL` e a regra dos pedaços por ela | 1585-1587, 1703-1711 | trocada por uma regra menor que pega o mesmo erro: só o `resumo` conta, e pedaço que mexe nele é recusado; acaba o falso alarme de refazer uma pergunta | N9, M2 (volta 3), M-v4-3: erro C0-ger-1; M6 (primeira) e a nota da volta 4: E16; P3 (volta 3): E05 |
+| `ONDE_O_RESUMO_CITA`, `textos_do_resumo` | 1588-1590, 1628-1640 | trocada: só o campo `resumo` conta como citação | P1 (primeira): erro C0-ger-1, que a troca pega |
+| número repetido em `ler_decisoes` | 480-481 | não pega nada (inócuo) | P-v4-5 |
+| `AGENTE_DE_BUSCAR_PAGINA` | 1145-1146, 1153-1155 | a 2 já recusa: não é papel do projeto | M7 (primeira) |
+| o Workflow conferido pela ordem | 1508-1514, 1181-1183 | a D-907 manda: agente sem papel não abre; o gancho passa a recusar o Workflow numa linha | M9 (conferência) |
+| `passos_do_plano`, `TITULO_DE_PASSO`, `ARQUIVOS_DO_PLANO`, `_uma_escolha`, `TAMANHOS` | 163, 165-166, 841-849, 857-868 | as formas que a D-931 tira; `MODELOS` e `ESFORCOS` ficam (conferência 3) | — |
+| `_conferir_onde_mora` | 889-901 | o arquivo que importa está no Pode mexer e nas Cópias | — |
+| a crase na Prova e o `relatorios/` na Entrega | 1229-1233 | não pega erro da tabela | — |
+| a ordem das linhas e das partes | 420-421, 1065-1066 | não pega nada | — |
+| `Lugares._arquivos_do_ramo` | 665-669, 678-683 | o terceiro lugar, repetido | — |
+| o jeito da entrega que tira o ramo único e esconde a junção | 1418-1424 | trocado pela D-930: `<partida>..<ramo>`, e a junção é recusada pela 18 | M4 (conferência), G-v5-1 |
+| o que não foi guardado, na entrega, e a cópia no ramo | 1457-1463, 1470-1473 | a K18 já confere; a cópia no ramo é a 9 | P2 (primeira) |
+| `texto_das_listas` | 1807-1812 | servia às listas que saem | — |
+
+**O que a volta 1 tirava e agora fica:** `_conferir_o_fechamento` inteira e o `fechamento` (M1a: são o "o git confirma" da 16); a seção repetida e os dois títulos em `ler_ordem` (M1b, a 6); a regra do nome da ordem e o nome no disco (M1c, a 1; o M1 da volta 3 é erro E05); letra de disco, absoluto, `..`, `./` e `*` no começo em `caminho_da_lista` e o `_forma` (M1d, a 8); a lista dos esforços (M1e, a 3); as nove colunas do Livro (`COLUNAS_DO_LIVRO`, `problema_da_decisao`: erro E27 que pode acontecer sem querer, a 10).
+
+<p style="page-break-before: always"></p>
 
 ### Tabela 12 — A conta do tamanho
 
@@ -200,52 +232,73 @@ A coluna "hoje" soma 1.869 exatos (blocos seguidos do arquivo, com linhas em bra
 | bloco (linhas) | hoje | enxuta | por quê |
 |---|---|---|---|
 | explicação do arquivo e importações (1-55) | 55 | 40 | encolhe com o resto |
-| os 16 campos, o modelo de cada um, as listas fechadas (56-170) | 115 | 95 | saem as listas de passo, modelo, esforço e tamanho |
-| as aspas proibidas (171-195) | 25 | 0 | só truque |
-| as letras que um caminho pode ter (196-201) | 6 | 0 | só truque |
-| leitura da ordem (202-296) | 95 | 45 | saem os disfarces da linha "Fechada" e a seção a mais |
-| caminhos e listas (297-377) | 81 | 35 | saem os disfarces de caminho do Windows |
+| os campos, o modelo de cada um, as listas fechadas (56-170) | 115 | 95 | saem passo e tamanho; modelo ganha Fable e esforço ganha xhigh; entra "Continua a ordem" |
+| as aspas proibidas (171-195) | 25 | 0 | Tabela 11 |
+| as letras que um caminho pode ter (196-201) | 6 | 0 | Tabela 10 |
+| leitura da ordem (202-296) | 95 | 55 | saem o bloco aberto, o comentário, a aspa do começo e a seção desconhecida |
+| caminhos e listas (297-377) | 81 | 50 | saem os disfarces do Windows; ficam letra de disco, absoluto, `..`, `./` e `*` |
 | leitura do Cabeçalho (378-433) | 56 | 45 | sai a ordem das linhas |
-| Decisões e erros, lidos do Livro e da tabela (434-504) | 71 | 45 | saem as nove colunas e o número repetido |
+| Decisões e erros, lidos do Livro e da tabela (434-504) | 71 | 55 | sai o número repetido; ficam as nove colunas |
 | o resultado e o pedido (505-542) | 38 | 30 | — |
-| achar a ordem e a pasta principal (543-641) | 99 | 50 | saem o nome no disco e o atalho |
-| onde o arquivo existe (642-700) | 59 | 15 | dois lugares em vez de três; sai o atalho |
-| a comparação do arquivo em comum (701-737) | 37 | 25 | — |
-| "Fechada" e ordens abertas (738-836) | 99 | 55 | o git confirma ao fechar; ao ler, só se o ramo não andou depois |
+| achar a ordem e a pasta principal (543-641) | 99 | 60 | sai o atalho; fica o nome no disco |
+| onde o arquivo existe (642-700) | 59 | 15 | dois lugares; sai o atalho (com a pergunta 2, opção 1: mais 10) |
+| a comparação do arquivo em comum (701-737) | 37 | 30 | fica o `_forma` |
+| "Fechada" e ordens abertas (738-836) | 99 | 85 | o git confirma ao fechar e ao ler; entra o corte das ordens antigas (pergunta 4) |
 | passo, escolha, texto livre, onde mora (837-903) | 67 | 5 | fica só a lista dos papéis |
-| Cópias, listas e Dentro (904-963) | 60 | 35 | — |
-| conferência do Cabeçalho (964-1006) | 43 | 40 | — |
-| conferência das Decisões e dos erros (1007-1043) | 37 | 28 | — |
+| Cópias, listas e Pode mexer (904-963) | 60 | 35 | sai o atalho |
+| conferência do Cabeçalho (964-1006) | 43 | 45 | entram o ramo único e a cópia da continuada |
+| conferência das Decisões e dos erros (1007-1043) | 37 | 30 | — |
 | conferência do Plano (1044-1108) | 65 | 45 | sai a ordem das partes |
 | gabarito (1109-1120) | 12 | 12 | igual |
-| arquivo em comum com as abertas (1121-1144) | 24 | 30 | entra o furo 3 |
-| papel, modelo e esforço do pedido (1145-1185) | 41 | 28 | sai o aviso do ajudante de página |
+| arquivo em comum com as abertas (1121-1144) | 24 | 80 | entram o furo 3 e a continuação (D-929) |
+| papel, modelo e esforço do pedido (1145-1185) | 41 | 26 | saem o ajudante de página e o Workflow |
 | a conferência inteira (1186-1267) | 82 | 55 | menos campos para chamar |
 | o programa que monta a ordem (1268-1360) | 93 | 65 | — |
-| o programa que fecha a ordem (1361-1398) | 38 | 25 | — |
-| a entrega (1399-1476) | 78 | 65 | entram os furos 1 e 2 |
-| o gancho (1477-1549) | 73 | 60 | — |
-| o resumo da Central (1550-1749) | 200 | 90 | saem as gravações de pedaço |
+| o programa que fecha a ordem (1361-1398) | 38 | 25 | sai o disfarce da linha |
+| a entrega (1399-1476) | 78 | 55 | sem a exceção e sem o que não foi guardado; os furos 1 e 2 numa função que a continuação também usa |
+| o gancho (1477-1549) | 73 | 52 | o Workflow vira uma recusa |
+| o resumo da Central (1550-1749) | 200 | 163 | função por função, na continuação |
 | o modelo em arquivo e as listas (1750-1814) | 65 | 35 | sai o comando das listas |
 | linha de comando (1815-1869) | 55 | 40 | — |
-| **Soma** | **1.869** | **1.138** |  |
+| **Soma** | **1.869** | **1.328** |  |
 
-Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a regra de vazio maior) também saem, e o formulário volta a ser o do ramo único. Os testes: hoje são 384 casos da trava (144 + 37 + 45 + 101 + 39 + 18, contados pela conferência da volta 5). Um teste por conferência, com o par "barra" e "não barra", daria perto de 40.
+<p style="page-break-before: always"></p>
+
+**Tabela 12, continuação — a parte da Central, função por função (M8)**
+
+| função ou bloco | linhas | hoje | enxuta | por quê |
+|---|---|---|---|---|
+| a explicação (comentário) | 1550-1576 | 27 | 12 | menos regras para explicar |
+| as constantes | 1577-1592 | 16 | 11 | saem `NAO_LIDOS_PELO_SAMUEL` e `ONDE_O_RESUMO_CITA`; entra o nome do campo `resumo`; ficam leitura, aba inteira, pedaço e apagar |
+| `SecaoDoRelatorio` | 1593-1601 | 9 | 9 | igual |
+| `secoes_do_relatorio` | 1602-1616 | 15 | 20 | entra o "Tabela" em qualquer nível (D-928) |
+| `_textos` | 1617-1627 | 11 | 11 | igual |
+| `textos_do_resumo` | 1628-1642 | 15 | 0 | o resumo é só o campo `resumo` |
+| `_cita` | 1643-1647 | 5 | 5 | igual |
+| `conferir_resumo` | 1648-1667 | 20 | 21 | lê só o `resumo` |
+| `_documento` | 1668-1682 | 15 | 15 | igual |
+| `_conferir_uma_escrita` | 1683-1724 | 42 | 34 | pedaço: recusa só o que mexe no `resumo`; aba inteira: sempre o relatório e o resumo |
+| `conferir_gravacao_na_central` | 1725-1749 | 25 | 25 | igual |
+| **Soma** |  | **200** | **163** | a volta 1 dizia 90; a conferência estimou perto de 130 sem comentário nem linha em branco |
+
+Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a regra de vazio maior) também saem, e o formulário volta a ser o do ramo único, com uma mudança de uma linha: aceitar "Não se aplica (motivo)", como a lista de 01/12 diz. Os testes: hoje são 384 casos da trava (144 + 37 + 45 + 101 + 39 + 18, contados pela conferência da volta 5). Um teste por conferência, com o par "barra" e "não barra", mais os casos da continuação e dos três furos, daria perto de 50.
 
 ## 3. Todos os achados das cinco conferências, um por um
 
-**De 60 achados e observações, 15 são trapaça de propósito e são do conferente (D-925).** Usei uma regra só: é **erro** quando pode acontecer sem ninguém querer enganar; é **trapaça** quando só passa se quem escreve quiser enganar, ou quando foi inventado pelo conferente e ninguém escreveria num dia comum; é **recusa à toa** quando a trava barra coisa certa (é o E16 da tabela).
+**De 60 achados e observações, 9 são trapaça de propósito e são do conferente (D-925).** A regra agora é a das suas palavras, "trapaça de propósito": é **erro** quando pode acontecer sem ninguém querer enganar; é **trapaça** quando só passa se quem escreve quiser enganar; é **recusa à toa** quando a trava barra coisa certa (é o E16 da tabela). A volta 1 tinha posto também "ou quando foi inventado pelo conferente", que é mais largo que a sua regra; por isso seis trapaças viraram erro (achado M5 da conferência).
 
 ### Tabela 13 — A contagem
 
 | conferência | achados | erro | trapaça | recusa à toa | outros |
 |---|---|---|---|---|---|
-| primeira | 14 | 11 | 1 | 2 | 0 |
-| volta 2 | 9 | 5 | 3 | 1 | 0 |
-| volta 3 | 10 | 5 | 4 | 0 | 1 |
-| volta 4 | 15 | 7 | 3 | 3 | 2 |
+| primeira | 14 | 12 | 0 | 2 | 0 |
+| volta 2 | 9 | 7 | 1 | 1 | 0 |
+| volta 3 | 10 | 7 | 2 | 0 | 1 |
+| volta 4 | 15 | 8 | 2 | 3 | 2 |
 | volta 5 | 12 | 4 | 4 | 3 | 1 |
-| **todas** | **60** | **32** | **15** | **9** | **4** |
+| **todas** | **60** | **38** | **9** | **9** | **4** |
+
+Contei só os achados e as "Observações" de cada conferência. A conferência da volta 4 também diz, nas respostas às perguntas da ordem (resposta 5), que as ordens antigas barram toda ordem nova; não contei de novo porque é o mesmo fato do N7 e da observação 2 da volta 5.
 
 <p style="page-break-before: always"></p>
 
@@ -256,14 +309,14 @@ Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a re
 | G1 | Duas ordens com o mesmo arquivo passavam se o ramo da primeira ainda não tinha commit | erro **E10** | É a sequência de todo dia da gerente: a trava dava por fechada o que não conferiu. |
 | G2 | Todas as ordens de conferência eram recusadas (arquivo que só existe no ramo) | recusa à toa (E16) | Ordem certa barrada. |
 | M1 | Pasta sem a barra final, ou com maiúscula, escapava do arquivo em comum | erro **E15** | Escrever a pasta sem barra é descuido comum. |
-| M2 | Palavras do Samuel só conferidas em item de lista | erro **E27** | Aconteceu: frase entre aspas que não era dele, na ordem do passo 1. |
+| M2 | Palavras do Samuel só conferidas em item de lista | erro **E27** | Pode acontecer sem querer: frase entre aspas que não era dele já aconteceu em item de lista (D-830, 01/12); em parágrafo, não sei de caso. |
 | M3 | O "sim" pela pasta valia para qualquer ordem dela | erro **E30** | Aconteceu: as voltas 2 a 5 abriram com "sim" emprestado. |
-| M4 | "Ver acima.", "pendente", "(vazio)" passavam como preenchidos | erro **E15** | Descuido possível, nunca visto nas seções medidas; no desenho enxuto fica com o conferente. |
+| M4 | "Ver acima.", "pendente", "(vazio)" passavam como preenchidos | erro **E15** | Descuido possível; no desenho enxuto fica com o conferente. |
 | M5 | A entrega liberava a pasta de todas as ordens | erro **E02** | Um agente mexe sem querer no arquivo de outro. |
 | M6 | Refazer uma pergunta da Central era recusado | recusa à toa (E16) | Gravação certa barrada. |
 | M7 | Pergunta ao Samuel sem print, sobre um ajudante que o PC não tem | erro **E25** | Pergunta sem prova. |
 | M8 | O roteiro gravava na Central sem dizer como desfazer | erro **E20** | Mexe no que é dele. |
-| P1 | Nomes de seção escritos na `origem` contavam como citados | **trapaça** | Ninguém escreve os nomes ali a não ser para passar. |
+| P1 | Nomes de seção escritos na `origem` contavam como citados | erro **C0-ger-1** | Escrever "tabelas 1 a 5" na origem é natural; o resumo passava sem citar. (Era "trapaça" na volta 1.) |
 | P2 | Arquivo mudado e não guardado não era visto na entrega | erro **E23** | Esquecer de guardar já aconteceu; a K18 confere. |
 | P3 | Duas regras de vazio; o jeito de achar o Python em dois lugares | erro **E05** | A mesma regra escrita duas vezes. |
 | P4 | A cópia da página da Central no git era de 22/10 | erro **E29** | O escrito não batia com o que está no ar. |
@@ -273,27 +326,29 @@ Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a re
 | achado | o que era | o que é | por quê |
 |---|---|---|---|
 | N1 | Ponto, dois pontos ou barra dupla no meio do caminho escapavam | **trapaça** | Ninguém escreve um caminho assim num dia comum. |
-| N2 | Ordem fora de `relatorios/`, ou dentro da cópia, era lida no lugar errado | erro **E29** | Acontece sem querer: hoje esta ordem está na minha cópia com o texto velho. |
+| N2 | Ordem fora de `relatorios/`, ou dentro da cópia, era lida no lugar errado | erro **E29** | Acontece sem querer: na volta 1, a ordem estava na cópia com o texto velho. |
 | N3 | Frase do CLAUDE.md passava como palavra do Samuel | erro **E27** | Aconteceu: um parágrafo da ordem da volta 3 do passo 3 misturava as duas. |
-| N4 | Vazio com outras palavras ("Vide acima.", "N.A.", `<preencher>`) | erro **E15** | Descuido possível, nunca visto; fica com o conferente. |
-| N5 | Linha "Fechada" dentro de bloco de código fechava a ordem | **trapaça** | Só quem quer fechar à força põe ali. (A outra metade, o exemplo que deixava aberta para sempre, era recusa à toa.) |
-| N6 | "Fechada" com qualquer commit antigo | **trapaça** | Quem escreve a linha escolhe o commit; já estava declarado. |
-| N7 | Ordens antigas abertas barravam toda ordem nova | recusa à toa (E16) | Ordem certa barrada. |
+| N4 | Vazio com outras palavras ("Vide acima.", "N.A.", `<preencher>`) | erro **E15** | Descuido possível; fica com o conferente. |
+| N5 | Linha "Fechada" dentro de bloco de código fechava a ordem | erro **E10** | Uma ordem sobre a trava escreveria um exemplo assim sem querer; a 16 pega, porque o git confirma ao ler. (Era "trapaça" na volta 1.) |
+| N6 | "Fechada" com qualquer commit antigo | erro **E10** | A gerente pode digitar um commit errado; a 16 pega, ao fechar e ao ler. (Era "trapaça" na volta 1.) |
+| N7 | Ordens antigas abertas barravam toda ordem nova | recusa à toa (E16) | Ordem certa barrada (pergunta 4). |
 | N8 | A mesma leitura escrita duas vezes no código da trava | erro **E05** | Lista repetida que já divergia. |
-| N9 | Gravar um pedaço podia tirar a única citação de uma seção | erro **C0-ger-1** | Descuido possível, nunca visto. |
+| N9 | Gravar um pedaço podia tirar a única citação de uma seção | erro **C0-ger-1** | Descuido possível, nunca visto; a 20 recusa o pedaço que mexe no resumo. |
+
+<p style="page-break-before: always"></p>
 
 ### Tabela 16 — Conferência da volta 3
 
 | achado | o que era | o que é | por quê |
 |---|---|---|---|
-| M1 | Ordem com nome que não começa por "ORDEM" ficava invisível | erro **E05** | Duas regras para "o que é uma ordem"; há nomes assim de verdade (`ordem-de-servico-da-triagem.md`). |
-| M2 | Gravar a pergunta inteira (`perguntas.0`) passava | erro **C0-ger-1** | Pedaço gravado sem conferir; descuido possível, nunca visto. |
-| M3 | Palavras inventadas com aspas trocadas ou curtas | **trapaça** | Só quem inventa a palavra faz isso. |
-| M4 | Vazio com artigo ("O mesmo de cima.") | erro **E15** | Descuido possível, nunca visto; fica com o conferente. |
+| M1 | Ordem com nome que não começa por "ORDEM" ficava invisível | erro **E05** | Duas regras para "o que é uma ordem"; há nomes assim de verdade (`ordem-de-servico-da-triagem.md`). O nome no disco fica na 1. |
+| M2 | Gravar a pergunta inteira (`perguntas.0`) passava | erro **C0-ger-1** | Pedaço gravado sem conferir; com só o `resumo` contando, o pedaço da pergunta não tira citação. |
+| M3 | Palavras inventadas com aspas trocadas ou curtas | erro **E27** | Aspa de outro desenho e citação curta acontecem sem querer; a palavra no texto livre fica com o conferente. (Era "trapaça" na volta 1.) |
+| M4 | Vazio com artigo ("O mesmo de cima.") | erro **E15** | Descuido possível; fica com o conferente. |
 | P1 | Caminhos que o Windows trata como iguais (ponto no fim, junção, `C:x`) | **trapaça** | Ninguém escreve assim sem querer. |
 | P2 | "Fechada" em bloco sem fim, recuada ou em comentário | **trapaça** | Disfarce da linha. |
 | P3 | "Sem documento legível" escrito duas vezes; um caso passava | erro **E05** | Regra repetida; sem efeito, porque a Central também não leria. |
-| P4 | Campo só com "1" ou "x" | **trapaça** | Preencher por preencher. |
+| P4 | Campo só com "1" ou "x" | erro **E15** | É o mesmo descuido dos vazios: deixar um "x" para trás. (Era "trapaça" na volta 1.) |
 | P5 | Um teste não refazia o ataque que dizia refazer | erro **E12** | Teste que confere a mensagem e não o que acontece. |
 | obs. | Ordens dos passos 1 e 3 já podiam ser fechadas (prova 8) | **nem um nem outro** | Era um aviso à gerente. |
 
@@ -304,18 +359,20 @@ Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a re
 | G-v4-1 | A entrega de toda conferência num ramo não juntado era recusada | recusa à toa (E16) | Entrega certa barrada. |
 | M-v4-1 | A entrega olhava a pasta, não o ramo da ordem | erro **E10** | Dava por conferido um ramo que não olhou. |
 | M-v4-2 | O pedido sem modelo e esforço abria com os da gerente | erro **E02** | Esquecer de dizer muda a escolha dele. |
-| M-v4-3 | Aba só com ressalvas passava sem relatório; o nome é lido | erro **C0-ger-1** | Parte do que ele lê ficava sem conferir; nunca visto. |
+| M-v4-3 | Aba só com ressalvas passava sem relatório; o nome é lido | erro **C0-ger-1** | Parte do que ele lê ficava sem conferir; agora toda aba inteira diz o relatório. |
 | M-v4-4 | "nenhum: .........." livrava o resumo | **trapaça** | Motivo vazio de propósito. |
 | P-v4-1 | Nove aspas de outro desenho | **trapaça** | Disfarce. |
 | P-v4-2 | Ordem com `<!--` no texto nunca fechava | recusa à toa (E16) | Ordem certa barrada. |
-| P-v4-3 | Textos livres só com número | **trapaça** | Preencher por preencher. |
-| P-v4-4 | Barra nas palavras do Livro cortava a cópia | erro **E27** | Pode ser sem querer; nenhuma linha real é assim. |
+| P-v4-3 | Textos livres só com número | erro **E15** | O mesmo descuido do "x" deixado para trás. (Era "trapaça" na volta 1.) |
+| P-v4-4 | Barra nas palavras do Livro cortava a cópia | erro **E27** | Pode ser sem querer; nenhuma das 908 linhas é assim hoje. |
 | P-v4-5 | Número repetido nas Decisões | **nem um nem outro** | Inócuo. |
 | P-v4-6 | A lista dos erros lia o arquivo no lugar errado | erro **E10** | Dava como certa uma lista feita sem ler o arquivo. |
 | P-v4-7 | A entrega da volta 4 se contradizia | erro **E29** | O escrito não batia. |
-| nota | Refazer uma pergunta passou a exigir a aba inteira (prova 6) | recusa à toa (E16) | Consequência da regra dos pedaços. |
+| nota | Refazer uma pergunta passou a exigir a aba inteira (prova 6) | recusa à toa (E16) | Consequência da regra dos pedaços; some com a 20 nova. |
 | obs. 1 | Duas ordens abertas no mesmo ramo, com o mesmo arquivo | erro **E20** | É o furo 3; aconteceu. |
 | obs. 2 | Uma linha depois da "Fechada" reabria a ordem | **nem um nem outro** | Fica do lado seguro. |
+
+<p style="page-break-before: always"></p>
 
 ### Tabela 18 — Conferência da volta 5
 
@@ -325,24 +382,24 @@ Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a re
 | M-v5-1 | A entrega não conferia a partida | erro **E20** | É o furo 2: um `reset` apaga trabalho. |
 | M-v5-2 | Commit de outro agente no mesmo ramo contava como meu | recusa à toa (E16) | Aconteceu duas vezes; a causa é o furo 3. |
 | P-v5-1 | Etiqueta com o nome do ramo único | **trapaça** | Só quem quer enganar cria. |
-| P-v5-2 | 13 aspas disfarçadas passavam; comando com aspas e "Sant'Ana" eram recusados | **trapaça** | Disfarce. (A outra metade é recusa à toa, E16.) |
+| P-v5-2 | 13 aspas disfarçadas passavam; comando com aspas e "Sant'Ana" eram recusados | **trapaça** | Disfarce. (A outra metade é recusa à toa, E16, e some com a regra das aspas.) |
 | P-v5-3 | A ordem com `<!--`, fechada, barrava todas | recusa à toa (E16) | Ordem certa barrada. |
 | P-v5-4 | Texto escondido que não é comentário | **trapaça** | Disfarce. |
 | P-v5-5 | "A cópia existe" escrito quatro vezes | erro **E05** | Regra repetida. |
 | P-v5-6 | "nenhum: ok" aceito | **trapaça** | Motivo de fachada; quem escreve é a gerente. |
 | P-v5-7 | Barra nas palavras, com uma coluna a menos | erro **E27** | Pode ser sem querer; nenhuma linha real é assim. |
 | obs. 1 | "MEDIUM" recusado e "Opus" aceito | **nem um nem outro** | Diferença de maiúscula, sem consequência. |
-| obs. 2 | 26 ordens antigas barram toda ordem nova | recusa à toa (E16) | O mesmo do N7. |
+| obs. 2 | 26 ordens antigas barram toda ordem nova | recusa à toa (E16) | O mesmo do N7 (pergunta 4). |
 
-**As 15 trapaças que vão para a tabela de erros com a etiqueta "trapaça: confere o conferente":** P1 (primeira); N1 (volta 2); N5 (volta 2); N6 (volta 2); M3 (volta 3); P1 (volta 3); P2 (volta 3); P4 (volta 3); M-v4-4 (volta 4); P-v4-1 (volta 4); P-v4-3 (volta 4); P-v5-1 (volta 5); P-v5-2 (volta 5); P-v5-4 (volta 5); P-v5-6 (volta 5).
+**As 9 trapaças que vão para a tabela de erros com a etiqueta "trapaça: confere o conferente":** N1 (volta 2); P1 (volta 3); P2 (volta 3); M-v4-4 (volta 4); P-v4-1 (volta 4); P-v5-1 (volta 5); P-v5-2 (volta 5); P-v5-4 (volta 5); P-v5-6 (volta 5).
 
-**Os três vazios (M4, N4 e o M4 da volta 3)** ficaram como E15, e não como trapaça, porque deixar um "pendente" ou um `<preencher>` para trás é descuido. Mas nunca apareceu um de verdade nas medidas, e no desenho enxuto eles ficam com o conferente, como a D-923 já diz do texto livre. Se você preferir, entram na lista das trapaças.
+**Os seis que saíram das trapaças:** P1 da primeira (C0-ger-1), N5 e N6 da volta 2 (E10), M3 e P4 da volta 3 (E27 e E15), P-v4-3 da volta 4 (E15). Na dúvida eu teria posto "não sei"; nestes seis, o descuido tem um caso comum, dito na tabela.
 
-Não houve achado que eu não soubesse classificar.
+**Os vazios (M4 e N4, o M4 da volta 3, e agora P4 da volta 3 e P-v4-3)** são erro E15: deixar um "pendente", um `<preencher>` ou um "x" para trás é descuido. Campo por preencher já aconteceu: "Esforço: espera a escolha do Samuel" (01/12), que nenhuma regra de vazio pega; quem pega esse é a 3. No desenho enxuto, os vizinhos do vazio ficam com o conferente, porque a sua regra é "a trava só confere que não estão vazios" (D-931), e "vazio" é a lista de 01/12.
 
 ## 4. Os erros da tabela que a trava não pega
 
-**A trava enxuta toca 10 dos 34 erros, e em todos só uma parte; nos outros 24, nada.** "Ninguém por programa" quer dizer que só uma pessoa ou um agente que lê pega.
+**A trava enxuta toca 11 dos 34 erros, e em todos só uma parte; nos outros 23, nada.** "Ninguém por programa" quer dizer que só uma pessoa ou um agente que lê pega.
 
 K é conferência do porteiro; F é campo do formulário da entrega; os números são as conferências da seção 1. Os testes e as conferências do porteiro eu listei pelo que o código diz que fazem; não rodei.
 
@@ -351,52 +408,54 @@ K é conferência do porteiro; F é campo do formulário da entrega; os números
 | erro | nome | trava | quem pega |
 |---|---|---|---|
 | E01 | Decisão anotada e não construída, ou feita só na aparência | não | Testes (`tests/test_decisoes*.py`) e conferente, que compara com o Livro |
-| E02 | O agente acrescentou o que não foi pedido, ou mudou o que você decidiu | uma parte (1, 3, 8, 17) | Trava: arquivo fora da lista. Dentro da lista: conferente |
+| E02 | O agente acrescentou o que não foi pedido, ou mudou o que você decidiu | uma parte (1, 3, 8, 17) | Trava: arquivo fora da lista; modelo e esforço. Arquivo que está na lista: conferente |
 | E03 | O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada) | não | Testes das decisões, onde existem; conferente |
 | E04 | Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar) | uma parte (6) | Trava: conserto sem a lista das cópias. Se a lista está lá, conferente |
-| E05 | A mesma conta ou lista escrita em mais de um lugar, que fica diferente | não | Conferente. Programa: ninguém (a K01 a K03 só olham o Windows; o passo 6 prevê um) |
+| E05 | A mesma conta ou lista escrita em mais de um lugar, que fica diferente | uma parte (11) | Trava: só a lista dos erros copiada na ordem. No programa: ninguém (a K01 a K03 só olham o Windows; o passo 6 prevê um); conferente |
 | E06 | Conta ou decisão feita na tela, em vez do processamento | não | Conferente. Programa: ninguém (a K06 olha o contrário) |
 | E07 | Desvio por caso ("se veio de tal lugar, faz diferente") | não | Conferente. Programa: ninguém |
 | E08 | Peça que só existe para proteger outra peça | não | Conferente (plano 2.6). Programa: ninguém |
 | E09 | Código que ninguém usa | não | Conferente, se procurar. Programa: ninguém |
-| E10 | Dá como feito o que não conferiu (a tela mostra o que o programa anotou) | uma parte (4, 16) | Trava: só no que ela mesma confere. No programa: formulário (prova de verdade, só Windows) e conferente |
+| E10 | Dá como feito o que não conferiu (a tela mostra o que o programa anotou) | uma parte (4, 14, 16) | Trava: só no que ela mesma confere (a ordem fechada, a continuada entregue). No programa: formulário (prova de verdade, só Windows) e conferente |
 | E11 | Proteção que nenhum teste acusa quando é desligada | não | Formulário F21 (só Windows). O resto: ninguém até o passo 6 |
 | E12 | Teste que confere o texto e não o que acontece, ou que usa peça de mentira | não | Conferente; formulário (prova de verdade, só Windows). No resto, ninguém por programa |
 | E13 | Teste que supõe o computador, a língua ou o estado de hoje | não | A rodada do GitHub (outro computador), cobrada pela K21 |
-| E14 | A conferência acredita no que o próprio conferido escreve | não | Formulário F22 e conferente |
-| E15 | A recusa olha o jeito mais comum, e o vizinho passa | não | Conferente |
+| E14 | A conferência acredita no que o próprio conferido escreve | não | Formulário F22, que só vale em trabalho do Windows e das regras dos agentes; conferente |
+| E15 | A recusa olha o jeito mais comum, e o vizinho passa | não | Conferente (os vizinhos do vazio, Tabela 18) |
 | E16 | Falso alarme da conferência | não | Conferente; cada falso alarme vira teste |
 | E17 | O novo estragou o que já funcionava | não | Testes no GitHub; a K11 acusa teste antigo mudado; conferente |
+
+<p style="page-break-before: always"></p>
 
 **Tabela 19, continuação**
 
 | erro | nome | trava | quem pega |
 |---|---|---|---|
 | E18 | Tela, miniatura, prévia e PDF saem diferentes | não | Testes (achei `test_corte_previa_igual_pdf.py` e `test_graves_d649_miniatura_igual_ao_pdf.py`; não sei se cobrem tudo); conferente |
-| E19 | Velocidade medida do jeito errado | não | Formulário F15 e o filtro de velocidade do GitHub |
-| E20 | Comando que mexe no que é seu (pastas, cópias, git) | uma parte (9, 14, 15, 18, 19) | Trava: cópia, ramo e junção. Comando que apaga, em script: K25. Digitado na hora: conferente |
+| E19 | Velocidade medida do jeito errado | não | Formulário F15 (só em trabalho de imagem) e o filtro de velocidade do GitHub |
+| E20 | Comando que mexe no que é seu (pastas, cópias, git) | uma parte (9, 14, 15, 18, 19) | Trava: cópia, ramo, continuação e junção. Comando que apaga, em script: K25. Digitado na hora: conferente |
 | E21 | Janela ou caixa na sua tela, ou programa seu fechado | não | Teste `test_sem_janela_na_tela.py` e K24; no resto, conferente |
-| E22 | Agente abrindo agente, ou agentes demais no computador | uma parte (2) | Trava (papel) e K23 (os agentes não têm a ferramenta). Agentes demais: ninguém por programa (não há teto, D-891) |
-| E23 | Trabalho perdido: sem guardar, o agente parou no meio | não | K18 (sem commit ou sem GitHub) |
+| E22 | Agente abrindo agente, ou agentes demais no computador | uma parte (2) | Trava (papel; Workflow recusado) e K23 (os agentes não têm a ferramenta). Agentes demais: ninguém por programa (não há teto, D-891) |
+| E23 | Trabalho perdido: sem guardar, o agente parou no meio | não | K18 (sem commit ou sem GitHub), só quando alguém confere o formulário da entrega |
 | E24 | Relatório ou pergunta que você não entendeu | não | Formulário (o formato da pergunta); gerente |
 | E25 | Pergunta sem prova, ou print que não prova o que o texto diz | não | Formulário (o print que prova, só tela); gerente |
 | E26 | Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade) | uma parte (13) | Trava: conserto de imagem sem gabarito. No resto: formulário (páginas conferidas) e conferente |
-| E27 | Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu | uma parte (10) | Trava: palavras na ordem. Pergunta repetida: formulário F23. Palavras na entrega: K20 |
+| E27 | Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu | uma parte (10) | Trava: palavras nas Decisões e no "sim". No texto livre da ordem: conferente. Pergunta repetida: formulário F23. Palavras na entrega: K20 |
 | E28 | Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta | não | K04 (tela) e formulário (perguntas). Relatório: gerente |
 | E29 | O escrito não bate com o que o programa faz | uma parte (7) | Trava: arquivo que não existe. Na entrega: formulário (teste citado existe). O resto: conferente |
 | E30 | A gerente aceitou sem conferir | uma parte (5, 6, 12) | Trava: campos, crítica e "sim". O resto: Samuel (D-842) |
 | E31 | Duas regras que se contradizem | não | Ninguém por programa; gerente e Samuel |
 | C0-ag-1 | O agente não leu inteira a leitura obrigatória da ordem | não | Ninguém por programa (a 7 só confere que o arquivo do Guia existe). Gerente e conferente leem a prova de leitura |
-| C0-ger-1 | A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora | uma parte (11, 20) | Trava: seção fora do resumo e lista dos erros. Pedido errado: o crítico do plano (passo 5) e quem lê o relatório inteiro |
+| C0-ger-1 | A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora | uma parte (20) | Trava: seção ou tabela fora do resumo. Pedido errado: o crítico do plano (passo 5) e quem lê o relatório inteiro |
 | C1-ag-1 | Mudar o programa para um teste antigo passar, em vez de perguntar | não | Conferente (a K11 vê o teste mudado, não o programa mudado para ele) |
 
-**Onde hoje ninguém pega por programa, no todo ou em parte:** E05, E06, E07, E08, E09, E11, E12, E22, E31, C0-ag-1 (10). O passo 6 do plano prevê programa para a cópia repetida (E05) e para a proteção sem teste (E11).
+**Onde hoje ninguém pega por programa, no todo ou em parte:** E05 (fora a lista dos erros na ordem), E06, E07, E08, E09, E11, E12, E22 (agentes demais), E31, C0-ag-1 (10). O passo 6 do plano prevê programa para a cópia repetida (E05) e para a proteção sem teste (E11).
 
 ## 5. Comparação com três projetos públicos
 
 **O que os três ensinam em uma frase:** peças pequenas, uma regra por peça, cada regra provada com um caso que tem que barrar e um parecido que não pode barrar; e nenhum deles promete segurar quem quer enganar. É régua, não cópia: nenhuma linha deles entrou aqui, nada foi baixado para o projeto nem rodado. O que aparece abaixo como candidato é decisão do Samuel e **não muda as seções 1 e 2**.
 
-Nomes curtos: **Gates** = DevRik99/claude-gates (`3daaecb1b40d`); **Contrato** = senoldogann/agent-guardrails (`323b4178cb93`); **Ganchos** = bram-wq/agent-guardrails (`550dcb8d8835`). O que cada um diz de si mesmo é dado, e não prova.
+Nomes curtos: **Gates** = DevRik99/claude-gates (`3daaecb1b40d`); **Contrato** = senoldogann/agent-guardrails (`323b4178cb93`); **Ganchos** = bram-wq/agent-guardrails (`550dcb8d8835`). O que cada um diz de si mesmo é dado, e não prova. Nos Gates, a peça comum `lib/hook-io.mjs` fica em `plugins/gates/hooks/lib/`. No Contrato, os arquivos citados como `.agent/...` ficam em `skills/guardrails-init/template/.agent/...` (o modelo que ele instala no projeto); `bin/`, `tests/` e `hooks-global/` ficam na raiz (acertado nesta volta).
 
 <p style="page-break-before: always"></p>
 
@@ -434,21 +493,21 @@ O nosso usa a saída 2 com o motivo na saída de erro, como o Contrato. Pelo que
 |---|---|---|---|
 | Gates | cada trava tem `test.mjs` com os dois lados (`brief-before-delegate/test.mjs` 21-60) e um `edge.test.mjs` com os truques (38-47) | `smoke` dá a cada trava uma violação conhecida e espera a recusa (`cli/smoke.mjs` 70-121; `README.md` 367-377). São 44 violações; 18 ficam de fora por precisarem de estado. Um teste acusa trava sem violação (`smoke-coverage.test.mjs` 16-27) | achados de auditoria (`test.mjs` 91). Há um programa que desliga cada trava e exige que um teste acuse (`scripts/mutate-gates.mjs` 1-48) |
 | Contrato | tabela de comandos "permite" e "barra" (`tests/hooks-global.sh` 35-70) e "passa" e "falha" do contrato (`tests/spec-lock.sh` 25-47) | `tests/smoke.sh`, 647 linhas, com o gancho de verdade (195-292) | o contrato inteiro, e muitos disfarces (letra parecida, ligação de arquivo: 235-279) |
-| Ganchos | cada trava tem "MUST FIRE" e "MUST NOT FIRE" (`scope-guard.test.mjs` 144-178, 257-315) | `doctor` manda um pedido certo e um errado a cada trava (`bin/agent-guardrails.mjs` 729-777) | o incidente, palavra por palavra, e o parecido certo (`docs/writing-a-guard.md` 91-104). O conserto que a recusa manda fazer também tem de passar (98-101) |
+| Ganchos | cada trava tem "MUST FIRE" e "MUST NOT FIRE" (`scope-guard.test.mjs` 144-178, 257-315) | `doctor` manda um pedido certo a cada trava, e o errado só às seis que têm um incidente guardado (`bin/agent-guardrails.mjs` 439-447, 764-776); as outras passam com o pedido certo só | o incidente, palavra por palavra, e o parecido certo (`docs/writing-a-guard.md` 91-104). O conserto que a recusa manda fazer também tem de passar (98-101) |
 
 O nosso tem casos que barram e que passam, mas não um par por conferência. O mais perto do teste de fumaça são as 82 ordens erradas de `erradas.py`; elas não rodam ao abrir a conversa.
+
+<p style="page-break-before: always"></p>
 
 ### Tabela 24 — (d) Quando a trava quebra
 
 | projeto | aberta (deixa passar) ou fechada (barra) | aviso ao abrir a conversa |
 |---|---|---|
-| Gates | erro dentro da regra: fechada (`hook-io.mjs` 618-624, 698-700). Pedido que não dá para ler: aberta (664; e 338-345 com 673, por dedução) | confere a versão do Node e se os arquivos existem (`doctor.mjs` 217-247; `wiring-check.mjs` 202-221). Não manda pedido errado |
-| Contrato | fechada em tudo: só passa quem chega ao fim (`write-guard.sh` 15-28; testes em `smoke.sh` 225-231) | não achei |
+| Gates | erro dentro da regra: fechada só na trava que barra; a que só avisa deixa passar (`hook-io.mjs` 618-624; o aviso sai do programa em 554-565). Pedido que não dá para ler: aberta (664; e 338-345 com 673, por dedução) | confere a versão do Node e se os arquivos existem (`doctor.mjs` 217-247; `wiring-check.mjs` 202-221). Não manda pedido errado |
+| Contrato | o gancho de escrita: fechada em tudo, inclusive erro interno (`write-guard.sh` 15-28; testes em `smoke.sh` 225-231). O de fim de conversa: barra três vezes e solta na quarta, com um aviso (`stop-check.sh` 9 e 40-47; `smoke.sh` 293), e solta quando o agente pede para parar e perguntar (`stop-check.sh` 16-19) | não achei |
 | Ganchos | erro: aberta (`scope-guard.mjs` 325-330; `docs/DOCTRINE.md` 19-23); pedido grande demais: fechada (`docs/writing-a-guard.md` 66-75) | mostra uma marca dos arquivos das travas, para ver se mudaram (`config-tamper-guard.mjs` 72-77, 664-687). Não manda pedido errado |
 
 **Nenhum dos três tem o canário** (um pedido errado de propósito ao abrir a conversa). O mais perto é o `smoke` e o `doctor`, rodados à mão. O nosso falha fechado, menos quando o gancho passa do tempo: aí o Claude Code deixa passar (documentação lida na volta 1).
-
-<p style="page-break-before: always"></p>
 
 ### Tabela 25 — (e) O que eles conferem e nós não (candidatos a entrar)
 
@@ -460,28 +519,128 @@ O nosso tem casos que barram e que passam, mas não um par por conferência. O m
 | Edição fora da lista, na hora de editar | Contrato: `write-guard.sh` 164-184; Ganchos: `scope-guard.mjs` 305-321; Gates só para arquivo de outro agente: `file-ownership/index.mjs` 114-151 | hoje só vemos na entrega |
 | A mesma delegação repetida sem mudança | Gates: `circuit-breaker/index.mjs` 371-406 | no segundo pedido parecido, para e manda perguntar ao dono. Encosta na D-926 |
 | Dúvida em aberto barra o pedido | Gates: `intent-flow/index.mjs` 120-122 | só em assunto sensível |
-| "Pronto" sem prova | Ganchos: `goal-guard.mjs` 876-899; Contrato: `stop-check.sh` 35-52 | não deixa terminar sem o comando da prova ter passado |
+| "Pronto" sem prova, em parte | Ganchos: `goal-guard.mjs` 876-899, só com um objetivo armado e quando a mensagem diz que terminou, e o segundo fim seguido passa (877); Contrato: `stop-check.sh` 35-52, que solta na quarta vez | barra o fim da conversa sem o comando da prova ter passado, mas os dois deixam terminar em algum caso |
 | Teste que desliga a trava | Gates: `scripts/mutate-gates.mjs` | é o passo 6 do nosso plano |
 
-**Dois pontos que confirmam o que já está decidido.** O Contrato recusa junção com o mesmo comando do furo 1 (`guard-lib.sh` 20-26). E os Ganchos dizem de si mesmos que seguram engano, não má intenção (`docs/THREAT-MODEL.md` 3-7; o Contrato diz parecido no `README.md` 371-372): é a D-925.
+**Dois pontos que confirmam o que já está decidido.** O Contrato recusa junção com `git rev-list --merges base..ponta`, sem exceção (`guard-lib.sh` 20-26). Com a sua resposta de 03/12, o nosso furo 1 ficou igual: `<partida>..<ramo>`, sem exceção. A volta 1 dizia "o mesmo comando" quando o nosso ainda tinha a exceção do ramo único. E os Ganchos dizem de si mesmos que seguram engano, não má intenção (`docs/THREAT-MODEL.md` 3-7; o Contrato diz parecido no `README.md` 371-372): é a D-925.
 
 **Um aviso contra copiar o resto.** O Contrato e os Gates também gastam muita linha com disfarce (`bash-guard.sh` tem 749). E nos Ganchos achei um escrito que não bate: o começo do `scope-guard.mjs` (17-18) diz que arquivo ilegível passa, e o código (272-281) recusa.
 
-### Tabela 26 — O que nós conferimos e nenhum deles confere (candidatos a sair)
+### Tabela 26 — O que nós conferimos e eu não achei nos trechos que li dos três (candidatos a sair)
 
-Procurei nos arquivos que li; o resto dos três projetos não li.
+Não li os três inteiros (o que não li está no fim desta seção). "Não achei" vale só para o que li.
 
 | o que | o que a lista enxuta faz |
 |---|---|
-| Passo do plano e tamanho da conferência, de lista fechada | saem |
+| Passo do plano e tamanho da conferência, de lista fechada | saem (D-931) |
 | Aspas no texto livre | saem |
-| Forma do Fora e do "já escolhido" | saem |
+| Forma do Não pode mexer e do "já escolhido" | saem (D-931 e Tabela 7) |
 | Palavras do Samuel copiadas do Livro | fica (D-923, E27). Os Gates pedem uma frase do dono no arquivo, sem conferir de onde veio (`brief-approved/index.mjs` 73-90) |
 | Erros possíveis do serviço | fica (D-898) |
 | Modelo, esforço e papel iguais aos da ordem | fica (E02, E22) |
-| Commit de partida e cópia no ramo certo | fica (E20) |
+| Commit de partida e cópia no ramo certo | fica (E20). O Contrato confere coisa parecida: a base e a ponta exatas do pedido de junção, antes de aprovar (`approve-head` 208-214) |
 | Duas ordens com arquivo em comum, ao abrir | fica (D-891). Os Gates fazem parecido, mas ao editar |
 | Página do gabarito | fica (D-890, E26) |
-| O resumo que cita todas as seções | fica (D-918) |
+| O resumo que cita todas as seções e tabelas | fica (D-918, D-928) |
 
-**O que não li nos três:** nos Gates, as outras 40 e poucas travas e o plugin de tarefas; no Contrato, o aplicativo de Mac, os mapas de linguagem e a maior parte dos testes; nos Ganchos, as sete travas que não aparecem acima e o adaptador do Codex. A lista do que li está no `ONDE-PAREI.md`.
+**O que não li nos três:** nos Gates, as outras 40 e poucas travas e o plugin de tarefas; no Contrato, o aplicativo de Mac, os mapas de linguagem e a maior parte dos testes; nos Ganchos, as sete travas que não aparecem acima e o adaptador do Codex. A lista do que li está no `ONDE-PAREI.md` (volta 1 e volta 2).
+
+## 6. O que mudou nesta volta
+
+**Os 24 achados da conferência têm uma linha cada na Tabela 27; as suas quatro respostas de 03/12, na Tabela 28. A prova 10 foi refeita nas quatro ordens (Tabelas 29 e 30).**
+
+### Tabela 27 — O que mudou por cada achado da conferência
+
+| achado | o que a conferência disse | o que mudou, e onde |
+|---|---|---|
+| G1 (grave) | a 14 recusava toda conferência e toda volta | A 14 foi reescrita pela sua resposta de 03/12 (Tabela 3): a ordem diz qual continua; divide só a pasta do relatório, com cópia e ramo próprios (a 9 confere); uma por vez, depois de a anterior estar entregue. Os comandos do git, na Tabela 6. O que é "do mesmo trabalho" e "entregue": pergunta 1. Na prova 10, a conferência da investigação passa (Tabela 29) |
+| M1 | a seção 2 tirava o que a seção 1 precisa | Voltam para a lista: (a) `_conferir_o_fechamento` inteira e o `fechamento`; (b) a seção repetida e os dois títulos; (c) a regra do nome e o nome no disco; (d) letra de disco, absoluto, `..`, `./` e `*`; (e) a lista dos esforços. Parágrafo depois da Tabela 11; Tabelas 9 e 12 refeitas |
+| M2 | "só caçava truque" contradizia a seção 3 | A Tabela 10 ficou só com trapaça (3 linhas). A regra de vazio maior e as gravações da Central foram para a Tabela 11 com o motivo certo; o nome no disco e as nove colunas do Livro voltaram para a lista |
+| M3 | três exemplos não eram pegos pela conferência deles | 5: não sei de caso real, e fica pela sua exigência. 7: os dois exemplos saíram; procurei nas 31 ordens e não achei caminho errado de verdade; fica pelo plano. 11: pega o E05, não o C0-ger-1, com um caso real conferido por programa. Tabela 2 e Tabela 19 |
+| M4 | o furo 1 tinha uma exceção; ordem com a pasta tirada barrava todas | A exceção saiu pela sua resposta (Tabelas 4 e 6). A ordem no ramo único: parágrafo depois da Tabela 5, e a 9 recusa ao abrir. No furo 3, cópia que não existe mais não conta (Tabelas 3 e 6) |
+| M5 | seis "trapaças" podiam ser descuido | Reclassificadas pela sua palavra "de propósito": N5 e N6 viraram E10; M3 e P4 da volta 3, E27 e E15; P-v4-3, E15; P1 da primeira, C0-ger-1. Trapaças: 15 → 9 (Tabelas 13 a 18) |
+| M6 | a 7 recusa arquivo de outro ramo | O Livro não responde: pergunta 2 (com o caso dos três projetos da internet, que também não são arquivo da cópia). Arquivo que o serviço apaga: a 7 só roda ao abrir; quando a ordem seguinte manda lê-lo, é o mesmo caso de outro commit (Tabela 2, a 7) |
+| M7 | quatro coisas que a lista não dizia | Tipo da conferência: pergunta 3. Modelo e esforço: já respondido (D-897, a lista de 01/12, a documentação); Tabela 1, a 3. Trecho nas palavras: já respondido (D-923, o programa escreve a coluna); Tabela 2, a 10. Dois números no "sim": já respondido (a lista de 01/12 diz "o número"; D-926); Tabela 2, a 12 |
+| M8 | a conta da Central não fechava | Refeita função por função: 200 → perto de 163 (Tabela 12, continuação). Total: perto de 1.330 |
+| M9 | o Workflow passava a ser recusado sem pergunta | Já está decidido (D-907, 30/11): não virou pergunta. As linhas na Tabela 11; o teste na Tabela 9, como teste que muda |
+| M10 | três leituras erradas na seção 5 | Tabela 24 (o Contrato solta o fim na quarta vez), Tabela 25 (os Ganchos deixam o segundo fim passar) e o parágrafo "Dois pontos" (o comando do Contrato não tem exceção, e agora o nosso também não). Acertei também o caminho dos arquivos do Contrato |
+| M11 | a 20 não dizia o que faz com um pedaço do resumo | Tabela 5: pedaço que mexe no `resumo` é recusado ("grave a aba inteira"); o resto passa |
+| P1 | o M2 da primeira dizia "Aconteceu" | Tabela 14: "pode acontecer; o caso de 01/12 foi em item de lista" |
+| P2 | a F22 só vale em dois tipos de trabalho | Tabela 19, E14 |
+| P3 | o E30 citava a 6 e a Tabela 2 não | Tabela 2, a 6: E04 e E30 |
+| P4 | o `doctor` manda o pedido errado só a seis travas | Tabela 23, Ganchos |
+| P5 | "nenhum deles confere" afirmava mais do que foi lido | Tabela 26: título novo e a linha da partida (o Contrato confere a base e a ponta) |
+| P6 | as "28 ordens" incluíam o `ORDEM.md`, que a 1 não aceitava | A 1 aceita `ORDEM.md`, o nome do plano (seção 3). Hoje são 31 (Tabelas 1 e 7) |
+| P7 | o `fechar` recusa as ordens antigas | Parágrafo depois da Tabela 8: 31 ordens, 19 com o ramo juntado, 10 do ramo parado que nunca fecham. Pergunta 4 |
+| P8 | "as cinco ordens" eram seis | O exemplo saiu da 5 (achado M3); onde a frase ficou, diz seis (Tabela 2, a 5) |
+| P9 | as linhas da Central levavam junto o que fica | Tabela 11: só `NAO_LIDOS_PELO_SAMUEL` e a regra dos pedaços (1585-1587, 1703-1711); leitura, apagar e aba inteira ficam (Tabela 12, continuação) |
+| P10 | a 13 não impede a lombada | Tabela 2, a 13: dito, e que ela fica pela D-890 |
+| P11 | "Não se aplica (motivo)" era vazio | Tabela 2, a 5: a regra de vazio de 01/12 aceita; o formulário do ramo único precisa de uma linha a mais (Tabela 12) |
+| P12 | nos Gates, a trava que só avisa deixa passar | Tabela 24, Gates |
+
+<p style="page-break-before: always"></p>
+
+### Tabela 28 — As respostas de 03/12, aplicadas
+
+| resposta | as palavras | onde entrou |
+|---|---|---|
+| D-929 | "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma por vez, e só depois que a entrega da anterior passou. Acréscimo: a filha continua em cópia e ramo próprios; o que divide é só a pasta do relatório. [...] a trava confere no git que a ordem continuada existe, é do mesmo trabalho e está entregue." | Tabela 3 (a 14 reescrita); Tabela 2 (a 9: cópia e ramo diferentes dos da continuada); Tabela 6 (três linhas, com o comando, o que faz quando dá certo e quando falha, e a fonte); parágrafo "A ordem que continua outra"; Tabela 7 (o campo "Continua a ordem"); pergunta 1; Tabela 29 (a conferência e esta volta) |
+| D-930 | "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o serviço "juntar ramos"." | Tabela 4 (17 e 18 sem exceção); Tabela 6 (furo 1); parágrafo "A ordem cujo ramo é o ramo único" e Tabela 2 (a 9); parágrafo "O tipo de serviço juntar ramos" (só dito, sem mexer na tabela); Tabela 11 (o jeito antigo da entrega sai); Tabela 25 ("Dois pontos") |
+| D-931 | "As três formas saem (passo do plano, tamanho da conferência e "Fora" um por linha). Os campos continuam obrigatórios, em texto; a trava só confere que não estão vazios." | Tabela 7 (as três saem); Tabela 2 (a 5: o que conta como vazio, inclusive "Não se aplica (motivo)"); Tabela 11 (as listas fechadas de passo e tamanho); Tabela 12 |
+| D-932 | ""Dentro" passa a se chamar "Pode mexer" e "Fora", "Não pode mexer". [...] Nenhuma regra muda, só o nome." | Todo o relatório usa os nomes novos; Tabela 2, a 5 (ordem com "Dentro" no lugar é recusada por campo faltando). Os nomes das funções do código (`ler_dentro`, `_conferir_dentro`) ficam como estão no `ordem.py` parado |
+
+**Achados a mais desta volta (meus, fora dos 24):**
+
+- Os arquivos do Contrato citados como `.agent/...` ficam em `skills/guardrails-init/template/.agent/...` (E29 na volta 1; acertado na seção 5).
+- O `ordem.py` não conhece o modelo Fable nem o esforço xhigh, que a D-897 e a lista de 01/12 permitem: recusaria ordem certa. Entrou na conferência 3.
+- O nome `ORDEM.md` é o do plano (seção 3), e a trava o recusava. Entrou na conferência 1.
+- As dez ordens do ramo parado nunca fecham, e a do escritor da trava refeita teria arquivo em comum com elas (pergunta 4).
+
+### A prova 10, refeita: as 20 conferências em quatro ordens reais
+
+As quatro: **A** = a investigação (`ORDEM-passo2-investigacao.md`); **B** = a conferência dela (`ORDEM-conferencia-passo2-investigacao.md`); **C** = o inventário de 30/11 (`juncao-dos-ramos-2026-11-30/ORDEM.md`); **D** = esta volta (`ORDEM-passo2-investigacao-volta2.md`). Como se a gerente abrisse cada uma hoje (03/12), com o git de hoje, e com as respostas recomendadas nas quatro perguntas. Nas conferências 14 a 19, as outras ordens são lidas como se estivessem no jeito novo; as ordens antigas de fora destas quatro ficam pela pergunta 4.
+
+"passa" = a ordem passa. "forma" = recusa justa de forma: a ordem foi escrita à mão antes do jeito novo (sem o `montar`). "justa" = a ordem está errada para a regra. "coisa certa" = o conteúdo está certo e a trava recusaria; cada uma está explicada na Tabela 30. A 4, a 6, a 13 e a 20 não se aplicam: a 4 é sobre falha da própria trava, nenhuma das quatro é conserto, e a 20 é sobre a Central. Os pedidos de abrir os agentes eu não vejo; a 1, a 2 e a 3 estão julgadas pelo que a ordem diz.
+
+### Tabela 29 — As 20 conferências nas quatro ordens
+
+| nº | A (investigação) | B (conferência) | C (inventário) | D (esta volta) |
+|---|---|---|---|---|
+| 1 | passa | passa | passa: `ORDEM.md` é o nome do plano | passa |
+| 2 | passa (`pesquisador`) | passa (`verificador`) | passa (`verificador`) | passa (`pesquisador`) |
+| 3 | compara `opus` e `high` | compara `opus` e `medium` | compara `sonnet` e `low` | compara `opus` e `high` |
+| 5 | forma: "Dentro" e "Fora" com os nomes velhos | forma: o mesmo | forma: o mesmo; o "Não se aplica (…)" passa | passa |
+| 7 | forma (caminhos a partir da pasta da ordem); coisa certa (o código da trava só no ramo parado; os três projetos) | forma (`conferencia.md` sem `novo:`); coisa certa (o código da trava no ramo parado) | forma (Cópias em texto; `inventario.md` a partir da pasta) | forma (`lista-enxuta.pdf` sem `novo:`; caminhos a partir da pasta); coisa certa (o código e o `ONDE-PAREI` no ramo parado; os três projetos) |
+| 8 | forma: a pasta e três nomes numa frase | forma: "(novo), na cópia do conferente" | forma: texto e lista dentro | forma: duas linhas com texto depois do caminho e uma frase solta |
+| 9 | forma: modelo e esforço numa linha; texto depois do papel | forma: o mesmo; e o tipo "conferencia" (pergunta 3) | justa: o ramo é o ramo único (D-930); forma: sem tipo, partida sem número; hoje a cópia `obra-juncao` está fora do ramo | forma: o mesmo de A; o resto passa (cópia e ramo próprios, partida na história, diferentes dos de A) |
+| 10 | forma: palavras escritas à mão, em trechos | forma; justa: "D-815, D-842" sem palavras | justa: três decisões sem número | forma |
+| 11 | forma: 13 à mão; a tabela dá 14 (falta o E26, com motivo) | justa: 12 à mão; faltam E26 e E28 sem motivo | justa: sem tipo, lista à mão | forma: os 14 certos, numa frase, e não nas linhas do `montar` |
+| 12 | forma: dois números numa frase; o do "pode" (D-927) cita o caminho e passa | forma: o "sim" na linha da crítica; D-928 cita o caminho | justa: "sim" do chat, sem número | forma: em frase; D-933 cita o caminho |
+
+<p style="page-break-before: always"></p>
+
+**Tabela 29, continuação**
+
+| nº | A (investigação) | B (conferência) | C (inventário) | D (esta volta) |
+|---|---|---|---|---|
+| 14 | passa: nenhuma outra divide arquivo | sem "Continua a ordem": justa (divide a pasta com A). Com "Continua a ordem A": passa hoje (A existe, mesmo trabalho, entregue e juntada em `30acaf20`); no dia 02/12, justa: A ainda não tinha sido juntada | passa | passa: continua A; A existe no ramo único, é do mesmo trabalho (divide só `passo2-enxuto/`), está entregue (2 commits, juntada, entrega limpa); B não divide arquivo com D |
+| 15 | passa (cópia `passo2-enxuto`) | passa (`passo2-enxuto-conferencia`) | passa (`obra-juncao`) | passa (`passo2-enxuto-volta2`) |
+| 16 | passa (aberta) | passa | passa | passa |
+| 17 | passa: só `passo2-enxuto/` (rodei) | passa: só `conferencia.md` (rodei) | justa: no ramo único, pega tudo o que a gerente gravou (e sem partida em número, não roda) | passa até agora: só o `ONDE-PAREI.md` (rodei); na entrega, mais `lista-enxuta.md` e `.html` |
+| 18 | passa: nenhuma junção (rodei) | passa (rodei) | justa: as junções da gerente no ramo único | passa até agora (rodei) |
+| 19 | passa (rodei) | passa (rodei) | sem partida em número: não dá para conferir | passa (rodei: `30acaf20` na história) |
+
+**Em resumo:** as quatro seriam recusadas hoje, quase só por forma, porque foram escritas à mão antes do jeito novo (sem o `montar`, com os nomes velhos e com texto depois dos caminhos). Por falta justa: B pela 10, 11 e 14 (sem "Continua a ordem"); C pela 9, 10, 11, 12, 17 e 18 (o ramo único e os números que faltam). Por coisa certa: A, B e D pela 7, e as quatro pela 14 por causa das ordens antigas; tudo isso depende das perguntas 2, 3 e 4 (Tabela 30). **As recusas de coisa certa da conferência (B pela 14; C pela 1 e pela 5) somem com as correções desta volta.**
+
+### Tabela 30 — As recusas de coisa certa, e o que as tira
+
+| ordem | conferência | por que é coisa certa | o que tira |
+|---|---|---|---|
+| A, B, D | 7 | a leitura obrigatória só existe noutro ramo (o código da trava no ramo parado, lido por `git show 18e37637:`) | pergunta 2, opção 1 (`commit:caminho`, conferido no git). Na opção 2, a ordem escreve essas leituras em texto, fora da lista, e ninguém confere |
+| A, D | 7 | os três projetos públicos são endereços da internet, não arquivos | pergunta 2, opção 1 (endereço aceito, só a forma conferida) |
+| B | 9 e 11 | o tipo "conferencia" não existe na lista dos oito | pergunta 3. Na opção 1, a gerente escreve "investigacao" e a recusa vira justa |
+| B | 14 | a conferência grava na pasta da investigação aberta (o G1 da conferência) | some: "Continua a ordem" (D-929), com a gerente juntando antes de abrir (D-930) |
+| C | 1 | `ORDEM.md` é o nome do plano | some: a 1 aceita `ORDEM.md` |
+| C | 5 | "Não se aplica (motivo)" contava como vazio | some: a regra de vazio de 01/12 aceita |
+| A, B, C, D | 14 | as 31 ordens antigas, que a trava não lê, barram todas | pergunta 4. Na opção 1, as antigas não contam |
+| D | 14 | se A ficar no jeito antigo, a trava não lê o Pode mexer dela e não confirma a entrega | pergunta 4: na opção 1, a gerente passa ao jeito novo só a ordem antiga que uma volta continua, antes de abrir; na opção 2, todas |
