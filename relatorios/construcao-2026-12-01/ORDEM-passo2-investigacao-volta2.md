@@ -178,8 +178,7 @@ de hoje e acerta cada um dos 24 achados da conferência, dizendo em uma tabela o
 conferente novo confere, com o seu "pode".
 **Crítica do plano:** não se aplica: o agente crítico só existe a partir do passo 5 da construção.
 **"Sim" do Samuel:** o pedido desta ordem está nas palavras dele de 03/12 ("Pode montar a ordem da volta da lista enxuta e
-me mandar o resumo para o "pode""). O "pode" a esta ordem entra aqui, com número e palavras, antes de o agente abrir
-(D-926).
+me mandar o resumo para o "pode""). **"Pode" dado: D-933** (Samuel, 03/12, à pergunta "Posso abrir o agente?"): "pode".
 
 ## Entrega
 O relatório nos três formatos e a resposta à gerente: o que mudou (as duas tabelas da seção 6), a prova 10 refeita, o que
