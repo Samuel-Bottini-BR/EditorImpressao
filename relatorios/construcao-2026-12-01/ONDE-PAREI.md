@@ -125,3 +125,14 @@ O ramo `passo2-trava-2026-12-01` fica em `18e37637`.
   tipo investigacao). Cópia `.claude/worktrees/passo2-enxuto-volta2`, ramo `passo2-enxuto-volta2-2026-12-03`, partida
   `30acaf20`. **Espera o "pode" dele (D-926).**
 - O agente da volta 1 (outra conversa) não pode ser retomado: vai um `pesquisador` novo (D-815 permite; dito a ele no resumo).
+
+## 03/12/2026 — volta 2 da lista enxuta entregue; ordem da conferência escrita
+- "Pode" à volta 2 (D-933). `pesquisador` novo entregou em `47aeca45` (ramo `passo2-enxuto-volta2-2026-12-03`).
+  Conferido pela gerente: desde `30acaf20` só mudaram `lista-enxuta.md`, `.html` e `ONDE-PAREI.md` (4 commits, nenhuma
+  junção); seção 6 com as Tabelas 27 a 30; 4 perguntas novas no ONDE-PAREI ("Perguntas para o Samuel (volta 2)").
+- Números da volta 2: 20 conferências, 11 dos 34 erros; perto de 1.330 linhas; 60 achados = 38 erros, 9 trapaças, 9 recusas
+  à toa, 4 outros.
+- Ordem `ORDEM-conferencia-passo2-investigacao-volta2.md` escrita (partida `47aeca45`; cópia e ramo criados só depois do
+  "pode"). **Espera o "pode" dele (D-926).** As 4 perguntas vão à Central depois da conferência, junto do "sim" à lista
+  (como diz a ordem da volta 2, aprovada).
+- Pasta fora do projeto a perguntar antes de apagar: `scratchpad\volta2\` desta conversa.
