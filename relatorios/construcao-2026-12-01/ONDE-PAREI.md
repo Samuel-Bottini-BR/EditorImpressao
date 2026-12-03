@@ -111,3 +111,17 @@ O ramo `passo2-trava-2026-12-01` fica em `18e37637`.
   etiqueta é nova no vocabulário e `tests/test_erros.py` fixa 34 erros: é código, com agente.
 - **Pastas temporárias para perguntar a ele antes de apagar:** `scratchpad\antigo`, `scratchpad\v4`, `scratchpad\v5` desta sessão e
   `C:\Users\fotog\AppData\Local\Temp\claude\v5`.
+
+## 03/12/2026 — as três perguntas da lista enxuta respondidas (D-929 a D-932); ordem da volta 2 escrita
+- Ele respondeu no chat (11:45), com um item 4 a mais (os nomes dos campos). Gravado: Livro D-929 a D-932, Registro do
+  plano, Central (`respostas/enxuta-ordem-aberta`, `-juntar-ramos`, `-tres-formas`, "respondida pelo chat", lida) e
+  o plano da construção com os nomes novos ("Pode mexer" e "Não pode mexer") e o Adendo 2 (`d71b835f`).
+- **Divergência anotada (plano, regra 10):** o plano tinha sido gravado "sem mudar uma palavra" (D-888); a troca dos dois
+  nomes no corpo dele é ordem dele (D-932), registrada no Adendo 2. O Adendo 1 ficou como estava.
+- Junção feita pela gerente antes de abrir (D-930): o ramo `passo2-enxuto-conferencia-2026-12-02` (que traz o da
+  investigação) no ramo único, só documentos da pasta `passo2-enxuto/` (`30acaf20`).
+- Ordem `ORDEM-passo2-investigacao-volta2.md` escrita; conferida à mão contra o modelo (seção 3 do plano): os 16 campos,
+  com os nomes novos, mais o "Continua a ordem" (D-929). Erros possíveis tirados pelo programa (`erros.erros_possiveis`,
+  tipo investigacao). Cópia `.claude/worktrees/passo2-enxuto-volta2`, ramo `passo2-enxuto-volta2-2026-12-03`, partida
+  `30acaf20`. **Espera o "pode" dele (D-926).**
+- O agente da volta 1 (outra conversa) não pode ser retomado: vai um `pesquisador` novo (D-815 permite; dito a ele no resumo).
