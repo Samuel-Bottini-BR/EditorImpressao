@@ -136,3 +136,14 @@ O ramo `passo2-trava-2026-12-01` fica em `18e37637`.
   "pode"). **Espera o "pode" dele (D-926).** As 4 perguntas vão à Central depois da conferência, junto do "sim" à lista
   (como diz a ordem da volta 2, aprovada).
 - Pasta fora do projeto a perguntar antes de apagar: `scratchpad\volta2\` desta conversa.
+
+## 03/12/2026 — conferência da volta 2: NÃO ESTÁ PRONTO (1 grave, 4 médios, 5 pequenos)
+- "Pode" (D-934, com a linha "caça erros, não truques"). `verificador` novo entregou `conferencia-volta2.md` em `2945bdd1`
+  (ramo `passo2-enxuto-volta2-conferencia-2026-12-03`). Conferido pela gerente: só esse arquivo, nenhuma junção.
+- **Grave G-v2-1 (conferido pela gerente):** a opção sugerida na pergunta 1 da volta 2 define "entregue" como "já juntada pela
+  gerente"; toda conferência vem antes da junção do que confere, então ela seria recusada (esta foi aberta com `47aeca45`
+  fora do ramo único). A sugestão ainda se apoia na D-930, que não diz isso. A opção 2 da mesma pergunta não tem o defeito.
+- Médios: Fable e "máximo" sem as condições dele (D-897); a pergunta 2 já respondida pelo que ele fez (D-924, D-927);
+  "só o campo resumo conta" é escolha; "a pasta do relatório" (D-929) sem definição que a trava veja.
+- Proposta ao Samuel (sugestão da gerente, sem resposta): as perguntas refeitas com os achados antes de qualquer volta 3.
+- Pasta fora do projeto a perguntar: `scratchpad\conf-volta2\`.
