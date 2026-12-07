@@ -79,8 +79,8 @@ Nada muda no programa do Kaique nem no PDF.
 ## Cabeçalho
 - **Papel do agente:** `pesquisador` (novo). Começa pelo ONDE-PAREI das voltas 1 a 3 (D-815).
 - **Tipo de serviço:** investigacao.
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta4` (a gerente cria depois do
-  "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta4` (criada pela gerente em
+  07/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta4-2026-12-07`, saindo de `b74f0799` (a ponta da conferência da volta 3).
 - **Commit de partida:** `b74f0799`.
 - **Modelo e esforço:** Opus 5.5, esforço alto (investigar, D-897).
@@ -123,7 +123,7 @@ sobrarem (só escolha de verdade, sem resposta no Livro, no formato do CLAUDE.md
 ordem entregue ou parada herda os arquivos dela, código também) e com os 9 problemas da conferência. Depois, um conferente
 novo confere, com o seu "pode".
 **Crítica do plano:** não se aplica: o agente crítico só existe a partir do passo 5 da construção.
-**"Sim" do Samuel:** o pedido desta ordem vem da D-945. **"Pode": ainda não dado.**
+**"Sim" do Samuel:** o pedido desta ordem vem da D-945. **"Pode" dado: D-946** (Samuel, 07/12, à pergunta "Posso abrir o agente?"): "pode".
 
 ## Entrega
 O relatório nos três formatos e a resposta à gerente: as duas tabelas da seção 8, os três casos novos da prova 10, o que
