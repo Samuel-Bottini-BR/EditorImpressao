@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A lista enxuta da trava (passo 2 da construção, investigação) — volta 3</title>
+<title>A lista enxuta da trava (passo 2 da construção, investigação) — volta 4</title>
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -62,18 +62,20 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </style>
 </head>
 <body>
-<h1>A lista enxuta da trava (passo 2 da construção, investigação) — volta 3</h1>
-<p>Volta 1: 02/12/2026. Volta 2: 03/12/2026. Volta 3: 07/12/2026, por um pesquisador novo, com as suas cinco respostas de
-07/12 e os 10 achados da conferência da volta 2. O que mudou na volta 2 está na seção 6; o que mudou na volta 3, na seção 7.</p>
+<h1>A lista enxuta da trava (passo 2 da construção, investigação) — volta 4</h1>
+<p>Volta 1: 02/12/2026. Volta 2: 03/12/2026. Volta 3: 07/12/2026, com as suas cinco respostas de 07/12 e os 10 achados da
+conferência da volta 2. Volta 4: 07/12/2026, por um pesquisador novo, com a sua resposta de 07/12 sobre quem continua uma
+ordem (D-945) e os 9 achados da conferência da volta 3. O que mudou na volta 2 está na seção 6; na volta 3, na seção 7; na
+volta 4, na seção 8.</p>
 <h2>Resumo</h2>
 <p><strong>A pergunta:</strong> qual é o menor conjunto de conferências que pega os erros da tabela de erros?</p>
-<p><strong>A resposta: 20 conferências, que tocam 11 dos 34 erros da tabela.</strong> Quatro ao abrir o agente, nove na ordem, três com as outras ordens abertas, três na entrega e uma na Central. Os três furos estão entre elas (15, 18 e 19). Com as suas respostas de 07/12: a volta e a conferência continuam uma ordem que tem a marca de "entregue", escrita pela própria trava, sem precisar de junção; o trabalho é a pasta onde mora a ordem; a ordem tem três estados (aberta, fechada, parada); as ordens antigas não contam; e o resumo da Central conta o resumo do alto e as explicações. As suas condições para o Fable e o "máximo" voltaram (conferências 3 e 15). Nos outros 23 erros, a trava não pega nada sozinha: quem pega é o conferente, um teste, o porteiro, o formulário da entrega, ou ninguém.</p>
-<p><strong>O tamanho:</strong> de 1.869 linhas para perto de 1.440 (conta na Tabela 12; é estimativa). A volta 2 dizia 1.330: as marcas de "entregue" e "parada", o resumo com as explicações (que volta a ficar) e as condições do Fable acrescentam perto de 110.</p>
-<p><strong>Os achados das cinco conferências:</strong> 60, com as observações. 42 são erro da tabela, 2 são trapaça de propósito, 9 são recusa à toa, 4 não são nem um nem outro e 3 ficam "não sei". A volta 2 dizia 9 trapaças: pelo mesmo critério nas nove (achado da conferência), quatro viraram erro e três "não sei".</p>
-<p><strong>A prova nas quatro ordens reais (Tabelas 33 e 34):</strong> a da volta 2, a conferência dela, o inventário de 30/11 e esta. Nenhuma recusa de coisa certa sobra: as quatro seriam recusadas por forma (escritas à mão, antes do jeito novo) e, duas delas, também por falta justa.</p>
+<p><strong>A resposta: 20 conferências, que tocam 11 dos 34 erros da tabela.</strong> Quatro ao abrir o agente, nove na ordem, três com as outras ordens abertas, três na entrega e uma na Central. Os três furos estão entre elas (15, 18 e 19). Com as suas respostas de 07/12: quem continua uma ordem (a volta, a conferência, ou o agente novo que retoma um trabalho parado) herda os arquivos dela, código também, e parte da ponta do ramo dela, quando ela tem a marca de "entregue", escrita só pelo programa da trava, ou está "parada" por decisão sua; só um mexe por vez, e nada precisa ser juntado para continuar; o trabalho é a pasta onde mora a ordem; a ordem tem três estados (aberta, fechada, parada); as ordens antigas não contam; e o resumo da Central conta o resumo do alto e as explicações. As suas condições para o Fable e o "máximo" voltaram (conferências 3 e 15). Nos outros 23 erros, a trava não pega nada sozinha: quem pega é o conferente, um teste, o porteiro, o formulário da entrega, ou ninguém.</p>
+<p><strong>O tamanho:</strong> de 1.869 linhas para perto de 1.490 (conta na Tabela 12; é estimativa). A volta 3 dizia 1.440: a continuação de uma ordem parada, os arquivos de código herdados, o selo da marca "Entregue", a citação pelo número e o começo da trava lido sem depender de texto acrescentam perto de 50.</p>
+<p><strong>Os achados das cinco conferências:</strong> 60, com as observações. 43 são erro da tabela, 2 são trapaça de propósito, 9 são recusa à toa, 4 não são nem um nem outro e 2 ficam "não sei". A volta 2 dizia 9 trapaças: pelo mesmo critério nas nove, cinco viraram erro e duas "não sei" (na volta 4, as aspas de P-v5-2 passaram de "não sei" a erro, como as de P-v4-1).</p>
+<p><strong>A prova nas quatro ordens reais (Tabelas 33 e 34):</strong> a da volta 2, a conferência dela, o inventário de 30/11 e a da volta 3. Nenhuma recusa de coisa certa sobra: as quatro seriam recusadas por forma (escritas à mão, antes do jeito novo) e uma delas (o inventário) também por falta justa. <strong>Os três casos novos (Tabela 37):</strong> a volta de um conserto que mexe de novo em <code>core/filtros.py</code> passa sem junção; o agente novo que continua uma ordem parada passa com "Continua a ordem"; duas filhas da mesma ordem ao mesmo tempo, a segunda é recusada.</p>
 <p><strong>O que é fato e o que é dedução.</strong> As linhas são do <code>ordem.py</code> em <code>18e37637</code> (o ramo parado). Onde está "dedução" ou "não sei", é isso mesmo. Nada foi mudado no código, e nenhum teste foi rodado. Os comandos do git citados foram rodados só para ler.</p>
 <h3>As perguntas para o Samuel</h3>
-<p>Nenhuma nova. As quatro da volta 2 e a quinta da conferência foram respondidas em 07/12 (D-935 a D-939). O que estas respostas deixaram para decidir é detalhe técnico do que você mandou e está dito como dedução, com o porquê (seções 1 e 7).</p>
+<p>Nenhuma nova. As quatro da volta 2 e a quinta da conferência foram respondidas em 07/12 (D-935 a D-939); as duas que a conferência da volta 3 pedia (a volta de um conserto e o trabalho parado), também em 07/12 (D-945). O que estas respostas deixaram para decidir é detalhe técnico do que você mandou e está dito como dedução, com o porquê (seções 1, 7 e 8; a seção 8 repete esta frase, para nada morar só neste resumo).</p>
 <h2>1. A lista campo a campo, enxuta</h2>
 <p><strong>Cada conferência abaixo pega pelo menos um erro da tabela, ou é exigência sua, e isso está dito.</strong> Nada usa IA (D-918). Os três furos são conferências da lista, e não remendos. Os campos têm os nomes novos (D-932): "Pode mexer" e "Não pode mexer".</p>
 <p>Como ler: "erro" é o código do <code>erros.json</code>. O exemplo é um caso que já aconteceu; quando não sei de nenhum, está dito, e a conferência fica pela exigência que está citada.</p>
@@ -108,7 +110,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td>O pedido diz o modelo e o esforço. O modelo é o apelido do nome escrito na ordem (Opus → <code>opus</code>, Sonnet → <code>sonnet</code>, Haiku → <code>haiku</code>, Fable → <code>fable</code>; a versão, como "5.5", o pedido não leva). O esforço vai pela tabela baixo → <code>low</code>, médio → <code>medium</code>, alto → <code>high</code>, xhigh → <code>xhigh</code>, máximo → <code>max</code>. <strong>Com Fable ou com "máximo"</strong>, a linha do Cabeçalho traz o número da decisão em que você autorizou o Fable ou pediu o máximo, e a linha dela no Livro cita o caminho desta ordem (o mesmo jeito da 12).</td>
 <td>Pedido sem um deles, ou diferente. Fable ou máximo sem o número, com número que não está no Livro, ou cuja linha não cita esta ordem.</td>
 <td><strong>E02</strong>, a segunda metade do nome: "ou mudou o que você decidiu"</td>
-<td>Caso real: não sei de nenhum. Fica por exigência sua: D-897 ("nenhum subagente herda o modelo da sessão por acidente"; "Fable 5.2 só com autorização dele"; "'Máximo' só por pedido do Samuel"). A lista de 01/12, que você aprovou, já recusava "Fable sem o número da autorização dele"; para o máximo, o mesmo jeito é dedução minha (a lista não fala dele). O "quando o Opus empacar" do plano (2.9) a trava não vê: fica com a gerente e o conferente. O apelido vem da documentação dos subagentes do Claude Code ("the parameter takes a model alias"). O <code>ordem.py</code> de hoje não conhece Fable nem xhigh.</td>
+<td>Caso real: não sei de nenhum. Fica por exigência sua: D-897, com as palavras do plano que você aprovou (2.9): "nenhum subagente herda o modelo da sessão por acidente"; para o Fable 5.2, "só com autorização do Samuel, quando o Opus empacar; nunca em paralelo com outro agente"; "'Máximo' só por pedido do Samuel". A lista de 01/12, que você aprovou, já recusava "Fable sem o número da autorização dele"; para o máximo, o mesmo jeito é dedução minha (a lista não fala dele). O "quando o Opus empacar" do plano (2.9) a trava não vê: fica com a gerente e o conferente. O apelido vem da documentação dos subagentes do Claude Code ("the parameter takes a model alias"). O <code>ordem.py</code> de hoje não conhece Fable nem xhigh.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -161,8 +163,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>9</td>
-<td>O Cabeçalho tem as sete linhas (em qualquer ordem), uma delas o tipo de serviço. A cópia existe e está no ramo da ordem; a partida está na história do ramo; o ramo não é o ramo único (D-930); e, se a ordem continua outra, a cópia e o ramo não são os da continuada (D-929).</td>
-<td>Linha que falta, cópia em outro ramo, partida errada, ramo único, cópia ou ramo da continuada.</td>
+<td>O Cabeçalho tem as sete linhas (em qualquer ordem), uma delas o tipo de serviço. A cópia existe e está no ramo da ordem; a partida está na história do ramo; o ramo não é o ramo único (D-930); e, se a ordem continua outra, a cópia e o ramo não são os da continuada (D-929). <strong>Ordem que não diz "Continua a ordem":</strong> a partida está na história do ramo único, porque quem junta é a gerente, antes de abrir (D-930; dedução minha, achado a mais da volta 4, seção 8). A partida de quem continua, a 14 confere.</td>
+<td>Linha que falta, cópia em outro ramo, partida errada, ramo único, cópia ou ramo da continuada; ordem sem "Continua a ordem" que parte de um commit fora do ramo único (por exemplo, da ponta de uma ordem parada).</td>
 <td><strong>E20</strong> comando que mexe no que é seu</td>
 <td>05/10: cópias criadas a partir do <code>master</code> antigo, misturadas com arquivos soltos (lição F6).</td>
 </tr>
@@ -210,21 +212,21 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tbody>
 <tr>
 <td>14</td>
-<td>Nenhum arquivo em comum com outra ordem aberta (D-891). Só contam as ordens gravadas depois de a trava ligar, e ordem parada não reserva arquivo (D-938). <strong>A única exceção é a da continuação (D-929, D-935, D-936):</strong> a ordem que diz "Continua a ordem X" pode ter em comum com X, e com as outras ordens do mesmo trabalho, só arquivos da pasta do trabalho; e só se: X existe no ramo único; o arquivo desta ordem está na mesma pasta que o de X (é o "mesmo trabalho"); X tem a marca "Entregue" e a trava a confirma de novo (não precisa estar juntada); e nenhuma outra ordem dessa pasta está aberta sem a marca (uma por vez). <strong>Ordem que não diz que continua outra, numa pasta que já tem ordem aberta:</strong> recusada (trabalho novo, pasta nova; D-936). Os comandos estão na Tabela 6.</td>
-<td>A segunda ordem; "Continua a ordem X" com X que não existe, noutra pasta ou sem a marca "Entregue" confirmada; outra da mesma pasta ainda trabalhando; arquivo em comum fora da pasta do trabalho; trabalho novo numa pasta ocupada.</td>
-<td><strong>E20</strong> comando que mexe no que é seu; <strong>E10</strong> (a marca "Entregue" confirmada de novo, nunca só lida)</td>
-<td>Dois agentes no mesmo arquivo: não achei caso real escrito. O parente real é de 01/10 (lição D4): o <code>git stash</code> de um agente pegou os arquivos de outro. É exigência sua (D-891, D-929, D-935, D-936).</td>
+<td>Nenhum arquivo em comum com outra ordem aberta (D-891). Só contam as ordens gravadas depois de a trava ligar, e ordem parada não reserva arquivo (D-938). <strong>A única exceção é a da continuação (D-929, D-935, D-936, D-945):</strong> a ordem que diz "Continua a ordem X" herda os arquivos de X e das outras ordens do mesmo trabalho, <strong>código também</strong> (D-945); e só se: X existe no ramo único; o arquivo desta ordem está na mesma pasta que o de X (é o "mesmo trabalho"); X tem a marca "Entregue" escrita pelo programa da entrega (o selo confere) e confirmada de novo, <strong>ou</strong> X está "Parada" por decisão sua no Livro (D-945); a 17, a 18 e a 19 passam de novo no ramo de X, até a ponta dele; a partida desta ordem tem a ponta de X na história e é um commit já conferido: a ponta de X (D-945: "parte da ponta do ramo dela"), a ponta marcada de outra ordem entregue da mesma pasta (a conferência de X, como esta volta, que parte da ponta da conferência da volta 3; essa ordem também passa pela 17, 18 e 19 de novo), ou um commit do ramo único (quando a gerente já juntou X, como a volta 2 fez em 03/12); e nenhuma outra ordem dessa pasta está trabalhando (uma por vez; "trabalhando" é a função da 15). Na entrega desta ordem, a trava confere de novo que o ramo de X não andou. Não precisa de junção nenhuma. <strong>Ordem que não diz que continua outra, numa pasta que já tem ordem aberta:</strong> recusada (trabalho novo, pasta nova; D-936). Os comandos estão na Tabela 6.</td>
+<td>A segunda ordem; "Continua a ordem X" com X que não existe, noutra pasta, sem a marca "Entregue" do programa e sem "Parada" sua; X cujo ramo tem junção, arquivo fora do Pode mexer dela ou perdeu a partida; partida sem a ponta de X na história, ou que não é a ponta de X, nem a ponta marcada de outra ordem entregue da mesma pasta, nem um commit do ramo único; o ramo de X que andou (na abertura ou na entrega da filha); outra da mesma pasta ainda trabalhando (duas filhas ao mesmo tempo); arquivo em comum com ordem de outro trabalho; trabalho novo numa pasta ocupada.</td>
+<td><strong>E20</strong> comando que mexe no que é seu; <strong>E10</strong> (a marca "Entregue" e a "Parada" confirmadas de novo, nunca só lidas)</td>
+<td>Dois agentes no mesmo arquivo: não achei caso real escrito. O parente real é de 01/10 (lição D4): o <code>git stash</code> de um agente pegou os arquivos de outro. É exigência sua (D-891, D-929, D-935, D-936, D-945). Os três casos de papel da D-945 estão na Tabela 37.</td>
 </tr>
 <tr>
 <td>15</td>
 <td><strong>Furo 3.</strong> Nenhuma outra ordem aberta na mesma cópia de trabalho. Cópia que não existe mais não conta: ninguém trabalha numa pasta que não existe. <strong>E o Fable trabalha sozinho:</strong> se esta ordem é Fable, nenhuma outra está trabalhando; se uma das que estão trabalhando é Fable, esta é recusada. "Trabalhando" = aberta, sem a marca "Entregue" e não parada.</td>
 <td>A segunda ordem; Fable junto de outra ordem que trabalha.</td>
 <td><strong>E20</strong> comando que mexe no que é seu; <strong>E22</strong> agentes demais (o Fable junto de outro)</td>
-<td>01/12, duas vezes: o escritor gravou <code>93d48d0b</code> e <code>105c1520</code> na cópia em que o conferente trabalhava. Com a D-929, a continuação tem cópia própria, e a 15 nunca a pega. Fable junto: não sei de caso; fica por exigência sua (D-897: "nunca junto de outro agente"; D-891 e Adendo 1, B3: "Fable junto com outro agente" continua proibido). "Trabalhando" é dedução minha: a trava não vê o agente, vê a ordem.</td>
+<td>01/12, duas vezes: o escritor gravou <code>93d48d0b</code> e <code>105c1520</code> na cópia em que o conferente trabalhava. Com a D-929, a continuação tem cópia própria, e a 15 nunca a pega. Fable junto: não sei de caso; fica por exigência sua, com as palavras do plano: "nunca em paralelo com outro agente" (2.9, D-897) e, no que "continua proibido", "Fable junto com outro agente" (Adendo 1, B3; D-891). "Trabalhando" é dedução minha: a trava não vê o agente, vê a ordem; é a mesma função que a 14 usa para "uma por vez" (uma regra só, §11.12).</td>
 </tr>
 <tr>
 <td>16</td>
-<td><strong>A ordem tem três estados (D-938): aberta, fechada e parada.</strong> Fechada: o programa <code>fechar</code> escreve a linha "Fechada" só se o git confirma que o trabalho do ramo entrou no ramo único, depois da partida; ao ler, a trava confirma de novo, com a mesma função. Parada: a linha "Parada" diz a data e o número da sua decisão; vale só se o Livro tem essa decisão, com essa data, e a linha dela cita o caminho desta ordem. Parada não reserva arquivo e não abre agente (para retomar, a gerente lhe pergunta e abre uma ordem nova). A marca "Parada" sem a sua decisão não vale: a ordem continua aberta, reservando, e a trava diz por quê.</td>
+<td><strong>A ordem tem três estados (D-938): aberta, fechada e parada.</strong> Fechada: o programa <code>fechar</code> escreve a linha "Fechada" só se o git confirma que o trabalho do ramo entrou no ramo único, depois da partida; ao ler, a trava confirma de novo, com a mesma função. Parada: a linha "Parada" diz a data e o número da sua decisão; vale só se o Livro tem essa decisão, com essa data, e a linha dela cita o caminho desta ordem. Parada não reserva arquivo e não abre agente (para retomar, a gerente lhe pergunta e abre uma ordem nova, que diz "Continua a ordem X" e herda os arquivos e o ramo da parada, D-945). A marca "Parada" sem a sua decisão não vale: a ordem continua aberta, reservando, e a trava diz por quê.</td>
 <td>Fechar sem o git confirmar; abrir agente com ordem fechada ou parada; "Parada" sem decisão sua no Livro que cite a ordem.</td>
 <td><strong>E10</strong> dá como feito o que não conferiu; <strong>E27</strong> "como você escolheu" sobre o que não escolheu (a parada sem a sua decisão)</td>
 <td>01/12 (G1 da primeira conferência): a trava dava por fechada uma ordem que ninguém tinha começado. Parada: as dez do passo 2 (D-938); são antigas e já não contam (o parágrafo depois da Tabela 8).</td>
@@ -282,39 +284,64 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tbody>
 <tr>
 <td>20</td>
-<td>Toda gravação da aba inteira numa aba de conferência diz qual relatório resume (ou "nenhum: motivo", com o motivo pela regra única de vazio), e <strong>tudo o que você lê na aba</strong> cita, junto, todas as seções "##" e todos os títulos que começam com "Tabela", em qualquer lugar do relatório; pode citar pelo número (D-918, D-928). "Tudo o que você lê" são quatro lugares (D-939): o resumo do alto e as explicações de cada pergunta e de cada quadro (os campos <code>resumo</code>, <code>perguntas</code>, <code>quadros</code> e <code>pergunta</code> da trava parada, <code>ONDE_O_RESUMO_CITA</code>). Uma lista só diz esses quatro lugares, e a usam as duas regras abaixo. <strong>A gravação de um pedaço</strong> (<code>update</code>, <code>str_replace</code>) que mexe num dos quatro é recusada, porque a trava não vê a aba inteira: grave a aba inteira. O nome do campo é lido até o primeiro ponto ou colchete (<code>perguntas.0</code> é <code>perguntas</code>). O pedaço que não mexe em nenhum dos quatro passa.</td>
+<td>Toda gravação da aba inteira numa aba de conferência diz qual relatório resume (ou "nenhum: motivo", com o motivo pela regra única de vazio), e <strong>tudo o que você lê na aba</strong> cita, junto, todas as seções "##" (menos a "## Resumo" do próprio relatório) e todos os títulos que começam com "Tabela", em qualquer lugar do relatório; pode citar pelo número (D-918, D-928). <strong>O que conta como citar pelo número</strong> (volta 4, achado P-v3-5; o parágrafo depois desta tabela): "Tabela 5", ou "Tabelas 3, 5 e 29" (cada número escrito conta); "seção 1", "seções 1, 2 e 3" (a seção "## 1. …" tem o número 1); ou o nome do título. <strong>Não conta:</strong> o intervalo "Tabelas 1 a 34" ou "seções 1 a 7" vale só pelos números escritos (1 e 34; 1 e 7). "Tudo o que você lê" são quatro lugares (D-939): o resumo do alto e as explicações de cada pergunta e de cada quadro (os campos <code>resumo</code>, <code>perguntas</code>, <code>quadros</code> e <code>pergunta</code> da trava parada, <code>ONDE_O_RESUMO_CITA</code>). Uma lista só diz esses quatro lugares, e a usam as duas regras abaixo. <strong>A gravação de um pedaço</strong> (<code>update</code>, <code>str_replace</code>) que mexe num dos quatro é recusada, porque a trava não vê a aba inteira: grave a aba inteira. O nome do campo é lido até o primeiro ponto ou colchete (<code>perguntas.0</code> é <code>perguntas</code>). O pedaço que não mexe em nenhum dos quatro passa.</td>
 <td>Aba cujos quatro textos, juntos, deixam uma seção ou tabela de fora, dizendo qual; pedaço que mexe num dos quatro.</td>
 <td><strong>C0-ger-1</strong> a ordem ou o resumo deixou parte de fora</td>
 <td>30/11: a tabela 5 (756 arquivos) ficou fora do resumo.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Citar pelo número: o que conta (volta 4, achado P-v3-5).</strong> A D-928 diz "pode citar pelo número". A conferência da volta 3 mostrou que o código parado só aceita um número em título que começa com "Tabela" ou "Seção" (<code>secoes_do_relatorio</code> e <code>_cita</code>, 1602-1647), e que "tabela 5" é procurada como palavras inteiras; as seções deste relatório começam por "1.", "2."…, e por isso hoje só contariam pelo nome inteiro, com o número junto. O que a lista enxuta passa a dizer, como <strong>dedução minha</strong> das suas palavras:</p>
+<ul>
+<li><strong>uma tabela conta quando o número dela está escrito:</strong> "Tabela 5", ou numa lista que começa com "Tabelas" ("Tabelas 3, 5 e 29"). É o que "pelo número" diz ao pé da letra.</li>
+<li><strong>o intervalo não conta pelos números do meio:</strong> "Tabelas 1 a 34" cita a 1 e a 34. O motivo é o da sua regra: em 30/11 o resumo deixou a tabela 5 inteira de fora (D-918); com o intervalo valendo por todas, "tabelas 1 a 5" passaria sem ninguém falar da 5, e a regra não pegaria o caso que a criou. A consequência: o texto da aba precisa escrever cada número (para este relatório, as Tabelas 1 a 37 uma por uma, numa lista).</li>
+<li><strong>as seções contam pelo número do começo do título:</strong> a "## 1. A lista campo a campo, enxuta" é a seção 1; "seção 1" ou "seções 1, 2 e 3" contam. Também conta o nome do título sem o número ("a lista campo a campo, enxuta"). O intervalo, como nas tabelas.</li>
+<li><strong>a "## Resumo" fica fora:</strong> ela é o resumo do relatório inteiro, e não uma parte dele; o texto da aba resume as partes. Para isso valer, nada pode morar só no Resumo: neste relatório, as perguntas para você e o "o que é fato e o que é dedução" estão repetidos na seção 8, e o resto do Resumo são números das seções 1 a 8. O código parado já pulava a "## Resumo".</li>
+<li><strong>os outros títulos "###" que não começam com "Tabela"</strong> (como "A prova 10, refeita…") não contam: a D-928 fala só dos que começam com "Tabela".</li>
+</ul>
+<p>Se a gerente ou o conferente acharem que o intervalo é escolha sua, e não consequência do motivo da D-918, vira pergunta.</p>
 <p><strong>Os três furos, com todas as letras.</strong> Nenhum dos 34 erros tem o nome deles. O que os pega é o E20 ("Comando que mexe no que é seu: pastas, cópias, git"), porque nos três o prejuízo é o git levar embora trabalho já guardado, ou dois agentes na mesma pasta. O furo 3 tem caso real, e a triagem já contava um igual no E20 (lição D4). Os furos 1 e 2 não têm caso real que eu conheça: apareceram na conferência da volta 5. O furo 2 também encosta no E23 (trabalho perdido), mas o E23 fala de trabalho sem guardar. <strong>O furo 1 agora está com as suas palavras, sem exceção</strong> (D-930): a volta 1 tinha posto "que não tenha vindo do ramo único", e com isso a 17 e a 18 não conferiam nada quando o ramo da ordem era o ramo único (a conferência rodou: 0 de 103 junções).</p>
-<p><strong>O que o furo 1 muda no dia a dia:</strong> o agente não atualiza mais o ramo dele juntando o ramo único. A gerente faz isso antes de abrir, e a partida é o commit depois da junção (D-930). Para continuar uma ordem, nada precisa ser juntado (D-935): o ramo da filha pode sair da ponta marcada da continuada, como esta volta, que saiu da ponta da conferência da volta 2 (dedução minha: é o jeito mais simples de o agente ler o trabalho da continuada no ramo dela, como a D-935 diz).</p>
-<p><strong>A ordem que continua outra (D-929, D-935, D-936).</strong> A ordem ganha um campo, "Continua a ordem", que a gerente escreve antes de abrir: o primeiro caminho entre crases é a ordem continuada. Quem não continua nenhuma não escreve o campo, e aí não divide nada com ninguém (o lado seguro; dedução minha: você não disse se o campo é obrigatório para todas). O que a trava confere, em coisas que ela vê:</p>
+<p><strong>O que o furo 1 muda no dia a dia:</strong> o agente não atualiza mais o ramo dele juntando o ramo único. A gerente faz isso antes de abrir, e a partida é o commit depois da junção (D-930). Para continuar uma ordem, nada precisa ser juntado, <strong>também quando a volta mexe de novo no mesmo arquivo de código</strong> (D-935, D-945): a filha herda os arquivos da continuada e parte da ponta do ramo dela, ou da ponta marcada da conferência dela, como esta volta, que saiu da ponta da conferência da volta 3. (Na volta 3 isso só valia para a pasta do relatório, e a frase "nada precisa ser juntado" dizia mais do que a regra: achado M-v3-1, resolvido pela sua resposta de 07/12. Partir da ponta da conferência, e não só da ponta da continuada, é dedução minha: é o que as ordens das voltas 3 e 4 fazem, com o seu "pode" (D-940, D-946), e a conferência é uma ordem do mesmo trabalho, entregue, cuja ponta tem a da continuada na história.)</p>
+<p><strong>A ordem que continua outra (D-929, D-935, D-936, D-945).</strong> A ordem ganha um campo, "Continua a ordem", que a gerente escreve antes de abrir: o primeiro caminho entre crases é a ordem continuada. Quem não continua nenhuma não escreve o campo, e aí não divide nada com ninguém e parte do ramo único (a 9; o lado seguro; dedução minha: você não disse se o campo é obrigatório para todas). Quem continua pode ser a volta, a conferência, ou o agente novo que retoma um trabalho parado (D-945). O que a trava confere, em coisas que ela vê:</p>
 <ul>
 <li><strong>existe:</strong> o arquivo da ordem continuada está no ramo único (a gerente grava a ordem antes de abrir), e conta (gravada depois de a trava ligar; a antiga que uma volta for continuar, a gerente passa ao jeito novo antes, D-938);</li>
-<li><strong>do mesmo trabalho (D-936):</strong> o arquivo desta ordem está na mesma pasta que o da continuada. Essa pasta é "a pasta do relatório" da D-929, e tudo o que as duas dividem fica dentro dela. Não há campo novo: a trava vê a pasta no próprio caminho das duas ordens. (A volta 2 propunha seguir a cadeia de "Continua a ordem" até a primeira; saiu, porque a sua resposta é mais simples e pega o mesmo.)</li>
-<li><strong>entregue (D-935):</strong> a continuada tem a marca "Entregue", que a própria trava escreve quando a entrega dela passa, e a trava confirma a marca de novo ao ler (o parágrafo seguinte). Não precisa estar juntada no ramo único.</li>
-<li><strong>uma por vez:</strong> nenhuma outra ordem da mesma pasta está aberta sem a marca "Entregue".</li>
+<li><strong>do mesmo trabalho (D-936):</strong> o arquivo desta ordem está na mesma pasta que o da continuada. A trava vê a pasta no próprio caminho das duas ordens; não há campo novo. (A volta 2 propunha seguir a cadeia de "Continua a ordem" até a primeira; saiu, porque a sua resposta é mais simples e pega o mesmo.)</li>
+<li><strong>o que herda (D-945):</strong> os arquivos da continuada e das outras ordens do mesmo trabalho, <strong>código também</strong>. A D-929 dizia "o que divide é só a pasta do relatório"; a D-945 amplia isso. Com ordens de outro trabalho, a regra geral vale: arquivo em comum é recusado.</li>
+<li><strong>entregue ou parada (D-935, D-938, D-945):</strong> a continuada tem a marca "Entregue" escrita pelo programa da entrega (o parágrafo seguinte), <strong>ou</strong> a marca "Parada" com a sua decisão no Livro (a 16). Nos dois casos, a trava refaz a 17, a 18 e a 19 no ramo da continuada, da partida dela até a ponta, com a mesma função da entrega: uma junção ou um arquivo fora do Pode mexer da continuada não chega ao ramo único escondido no ramo da filha (é a D-930 sem exceção; dedução minha para a parada, que nunca teve a entrega conferida). Não precisa estar juntada.</li>
+<li><strong>a partida:</strong> tem a ponta da continuada na história e é a ponta dela (D-945), ou a ponta marcada de outra ordem entregue da mesma pasta (a conferência dela), ou um commit do ramo único (quando a gerente já juntou a continuada; a volta 2 partiu assim, de <code>30acaf20</code>). Assim, nenhum commit entre a continuada e a filha fica sem ser conferido (dedução minha).</li>
+<li><strong>uma por vez (D-929, D-945: "só um mexe por vez"):</strong> nenhuma outra ordem da mesma pasta está trabalhando (aberta, sem "Entregue", não parada e não fechada; a mesma função da 15). Duas filhas da mesma ordem ao mesmo tempo: a segunda é recusada.</li>
+<li><strong>o agente anterior parou:</strong> o ramo da continuada não andou depois da partida da filha. A trava confere ao abrir e de novo na entrega da filha (o parágrafo "A marca Entregue" diz o que ela vê disso e o que não vê).</li>
 </ul>
-<p>Se o ramo da continuada tiver sido apagado, a trava não consegue confirmar a marca e recusa (o lado seguro; a gerente não apaga o ramo antes de fechar as ordens do trabalho). O G1 da primeira conferência e o G-v2-1 da conferência da volta 2 somem: na prova 10, a conferência da volta 2 passa sem a junção (Tabela 33).</p>
+<p>Se o ramo da continuada tiver sido apagado, a trava não consegue confirmar e recusa (o lado seguro; a gerente não apaga o ramo antes de fechar as ordens do trabalho). O G1 da primeira conferência, o G-v2-1 da conferência da volta 2 e o M-v3-1 da conferência da volta 3 somem: a conferência e a volta abrem sem junção, também quando a volta mexe no mesmo arquivo de código (Tabelas 33 e 37).</p>
 <p><strong>A marca "Entregue" (D-935).</strong> É como você decidiu: "a trava confere isso pela marca que ela mesma escreve na ordem quando a entrega passa". Proposta minha para o resto, que é detalhe técnico das suas palavras:</p>
 <ul>
-<li><strong>como é:</strong> uma linha no fim da ordem, <code>**Entregue:** dd/mm/aaaa — commit &lt;o número inteiro do commit&gt;</code>, com o commit em que a entrega foi conferida (a ponta do ramo da ordem). As linhas do fim são no máximo duas, nesta ordem: "Entregue", se a entrega passou, e depois "Fechada" ou "Parada" (a 16). Uma função só lê e escreve as linhas do fim, para as três (uma regra só, §11.12).</li>
+<li><strong>como é:</strong> uma linha no fim da ordem, <code>**Entregue:** dd/mm/aaaa — commit &lt;o número inteiro do commit&gt; — selo &lt;12 caracteres&gt;</code>, com o commit em que a entrega foi conferida (a ponta do ramo da ordem). As linhas do fim são no máximo duas, nesta ordem: "Entregue", se a entrega passou, e depois "Fechada" ou "Parada" (a 16). Uma função só lê e escreve as linhas do fim, para as três (uma regra só, §11.12).</li>
+<li><strong>o selo (volta 4, achado M-v3-3):</strong> são os 12 primeiros caracteres da impressão digital (sha256) de três coisas juntas: o caminho da ordem, o número do commit e a data. Quem calcula é uma função só, a mesma que escreve e lê as linhas do fim. Ao ler, a trava calcula de novo e compara. (O jeito do selo é dedução minha, detalhe técnico da D-935: é a coisa mais simples que deixa a trava ver, no texto, quem escreveu a linha.)</li>
 <li><strong>onde fica:</strong> no arquivo da ordem, na pasta principal. A gerente guarda a ordem com a marca no ramo único, como faz com a linha "Fechada"; a trava lê a continuada no ramo único (<code>git show</code>, Tabela 6), e por isso a marca que ainda não foi guardada não conta (D-929: "a trava confere no git").</li>
 <li><strong>quem escreve:</strong> só o programa da entrega da trava (<code>conferir-entrega</code>), e só quando a 17, a 18 e a 19 passam naquele commit. Nem o agente nem a gerente escrevem à mão. Se o agente volta a trabalhar e a entrega é conferida de novo, a marca é trocada pela nova (uma só).</li>
-<li><strong>como a 14 confere:</strong> lê a marca e refaz a 17, a 18 e a 19 no ramo da continuada, da partida dela até o commit da marca, com a mesma função da entrega; e confere que o ramo da continuada não andou depois desse commit. Se algo falha, a marca não vale e a filha é recusada ("a ordem X não está entregue"). Uma marca escrita à mão que passa nas três é igual à da trava; a que não passa, não vale. É o mesmo jeito da "Fechada" (a 16) e é por isso que a 14 também pega o E10.</li>
+<li><strong>como a trava distingue a marca do programa da marca escrita à mão:</strong> pelo selo. A linha digitada à mão não tem selo, ou tem um que não bate; a linha copiada de outra ordem traz o selo daquela ordem, que não bate com este caminho; a linha com o commit ou a data trocados também não bate. Em todos esses casos a marca não vale, <strong>mesmo que a 17, a 18 e a 19 passem naquele commit</strong>, e a trava diz por quê ("a marca 'Entregue' da ordem X não foi escrita pelo programa da entrega"). É a sua palavra: "a marca que ela mesma escreve" (D-935). (A volta 3 dizia que a marca escrita à mão que passa nas três valia igual: estava errado, achado M-v3-3.) <strong>O que o selo não faz, com todas as letras:</strong> não segura quem quer enganar, porque a conta é pública e qualquer um pode rodar a função; isso é trapaça de propósito, e fica com o conferente (D-925). Ele segura o descuido, que é o erro da tabela.</li>
+<li><strong>como a 14 confere:</strong> confere o selo; refaz a 17, a 18 e a 19 no ramo da continuada, da partida dela até o commit da marca, com a mesma função da entrega; e confere que o ramo da continuada não andou depois desse commit. Se algo falha, a marca não vale e a filha é recusada ("a ordem X não está entregue"). Por confirmar de novo em vez de acreditar, a 14 também pega o E10. A "Fechada" continua sem selo: quem decide é o git (a 16); a "Parada" também: quem decide é a sua decisão no Livro. Cada marca é conferida pela coisa que a decide; a leitura das três é uma função só.</li>
+</ul>
+<p><strong>A marca e o fim do agente (D-935: "o agente anterior terminou").</strong> A lista liga a marca ao fim do agente por uma regra da gerente e por duas coisas que a trava vê:</p>
+<ul>
+<li><strong>a regra da gerente:</strong> ela só roda o programa da entrega depois que o agente devolveu o trabalho (a resposta final dele chegou). Para a "Parada", a D-945 diz o mesmo: antes de lhe pedir a parada, a gerente confere que o agente parou mesmo.</li>
+<li><strong>o que a trava vê:</strong> só commits. (1) O commit da marca é a ponta do ramo naquele momento. (2) Quando a filha abre, e de novo na entrega da filha, a ponta do ramo da continuada ainda é a mesma: se o agente anterior continuou gravando, o ramo andou, e a filha é recusada ("o ramo da ordem X andou depois da marca: o agente anterior não tinha terminado").</li>
+<li><strong>o que a trava não vê, com todas as letras:</strong> se o agente ainda está rodando; se a resposta final dele já chegou; e arquivos que ele mudou na cópia dele sem gravar commit. Se a gerente rodar a entrega cedo demais e o agente continuar sem gravar nada, a trava não sabe, e a filha abre com o anterior ainda mexendo. Os arquivos soltos na cópia dele quem vê é a K18 do porteiro, e só quando alguém confere o formulário da entrega. Por isso "terminou" depende de quando a gerente roda a entrega.</li>
 </ul>
 <p><strong>A pasta do trabalho (D-936).</strong> Cada trabalho tem a sua pasta em <code>relatorios/</code>, e a ordem fica nela: <code>relatorios/&lt;serviço&gt;/ORDEM.md</code>, como o plano diz (seção 3); a conferência e a volta guardam a delas na mesma pasta, com outro nome (<code>ORDEM-&lt;nome&gt;.md</code>, como esta volta: <code>relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta3.md</code>). Por isso a 1 aceita os dois nomes (o código parado pedia <code>ORDEM-.+\.md</code> e recusava o <code>ORDEM.md</code> do plano; a lista de 01/12 dizia <code>ORDEM*.md</code>). <strong>O que acontece com uma ordem guardada fora de uma pasta de trabalho:</strong></p>
 <ul>
 <li><strong>solta em <code>relatorios/</code>, sem pasta, ou fora de <code>relatorios/</code>:</strong> a 1 recusa;</li>
 <li><strong>numa pasta que já tem outra ordem aberta, sem dizer que a continua:</strong> a 14 recusa ("esta pasta é do trabalho da ordem X: trabalho novo, pasta nova; a volta e a conferência dizem que continuam");</li>
 <li><strong>numa pasta só com ordens antigas</strong> (como <code>relatorios/construcao-2026-12-01/</code>, que guarda 27 ordens de vários trabalhos): as antigas não contam (D-938), então a trava não vê a mistura; daqui em diante a gerente não guarda mais assim (D-936);</li>
-<li><strong>a pasta inclui as pastas de dentro:</strong> uma ordem guardada numa pasta de cima dividiria com a filha também o que está nas pastas de dentro. O arquivo que outro trabalho reservou ali continua protegido (a outra ordem não é do mesmo trabalho, e a regra geral da 14 vale para ela), mas por isso cada trabalho ganha uma pasta própria (dedução minha).</li>
+<li><strong>a pasta de dentro é outro trabalho:</strong> "mesmo trabalho" é a mesma pasta, exata; uma ordem guardada numa pasta de dentro (ou de cima) é de outro trabalho, e a regra geral da 14 vale entre as duas. (Volta 4: a volta 3 dizia que a pasta dividida incluía as pastas de dentro; com a D-945, o que se divide são os arquivos da continuada, não a pasta, e esse caso deixou de existir. Dedução minha.)</li>
 </ul>
-<p><strong>Retomar uma ordem parada (D-938).</strong> Quando você pedir para retomar, a gerente lê o ONDE-PAREI dela e lhe pergunta se continuam de onde parou ou refazem. Nos dois casos é uma ordem nova, com o seu "pode" (D-926). Como a parada não reserva arquivo, a ordem nova pode ficar na mesma pasta e mexer nos mesmos arquivos. Ela não escreve "Continua a ordem X" com a parada: a continuação existe para dividir arquivo com uma ordem que ainda reserva, e a parada não reserva nada; além disso, quase sempre a parada não teve a entrega aprovada (D-929, D-935). Se escrever, a 14 recusa e diz isso. A ordem nova manda ler o ONDE-PAREI da parada no Guia. (Dedução minha das suas palavras; muda só como a gerente escreve a ordem, nada do que você vê.)</p>
-<p><strong>A ordem cujo ramo é o ramo único (D-930).</strong> Sem a exceção, a 17 e a 18 leem tudo o que entrou no ramo único depois da partida, inclusive o que a gerente gravou e juntou. Então a entrega dessa ordem é recusada sempre que a gerente gravou alguma coisa no meio, o que acontece quase sempre (ela grava a ordem seguinte e o Livro). Por isso, na lista, a 9 já recusa essa ordem ao abrir: o resultado é o mesmo, dito antes de o agente trabalhar, e o ramo próprio é o que a D-929 já pede para a continuação. Das 33 ordens de hoje (07/12), quatro foram escritas assim: o inventário, a conferência dele e as duas conferências de checkpoint (a de 30/11 e a montada em 03/12). Todas são antigas e não contam (D-938).</p>
+<p><strong>Retomar uma ordem parada (D-938, D-945).</strong> Quando você pedir para retomar, a gerente lê o ONDE-PAREI dela e lhe pergunta se continuam de onde parou ou refazem (D-938). Nos dois casos é uma ordem nova, com o seu "pode" (D-926), na mesma pasta (é o mesmo trabalho, D-936).</p>
+<ul>
+<li><strong>Continuar de onde parou:</strong> a ordem nova diz "Continua a ordem X" com a parada, herda os arquivos dela (código também) e parte da ponta do ramo dela (D-945: "A ordem nova diz 'Continua a ordem X' também quando X está parada"). A 14 confere a parada no Livro, refaz a 17, a 18 e a 19 no ramo dela e confere que o ramo não andou. A ordem nova manda ler o ONDE-PAREI da parada no Guia.</li>
+<li><strong>Refazer:</strong> a ordem nova não herda o ramo da parada. Se a parada continuava uma ordem anterior do mesmo trabalho, a ordem nova continua essa anterior (parte da ponta marcada dela, como se a parada não existisse); se a parada era a primeira do trabalho, a ordem nova não diz "Continua" e parte do ramo único (a 9). Como a parada não reserva nada, a 14 não a vê como ocupando a pasta. (Dedução minha das suas palavras "refazemos" e "herda": muda só como a gerente escreve a ordem.)</li>
+</ul>
+<p>(Volta 4: a volta 3 dizia que a ordem nova não escrevia "Continua a ordem X" com a parada, e que a 14 recusava se escrevesse. Era escolha do agente da volta 3, não consequência das suas palavras (achado M-v3-2); a sua resposta de 07/12, D-945, decidiu o contrário.)</p>
+<p><strong>A ordem cujo ramo é o ramo único (D-930).</strong> Sem a exceção, a 17 e a 18 leem tudo o que entrou no ramo único depois da partida, inclusive o que a gerente gravou e juntou. Então a entrega dessa ordem é recusada sempre que a gerente gravou alguma coisa no meio, o que acontece quase sempre (ela grava a ordem seguinte e o Livro). Por isso, na lista, a 9 já recusa essa ordem ao abrir: o resultado é o mesmo, dito antes de o agente trabalhar, e o ramo próprio é o que a D-929 já pede para a continuação. Das 33 ordens contadas na volta 3 (07/12), quatro foram escritas assim: o inventário e a conferência dele (montadas em 30/11), e as duas conferências de checkpoint, a de 01/12 (na pasta da junção, montada em 01/12) e a de 03/12 (montada em 03/12). (Volta 4: a volta 3 dizia "a de 30/11", achado P-v3-3.) Todas são antigas e não contam (D-938).</p>
 <p><strong>O tipo de serviço "juntar ramos" (D-930; só digo, sem mexer na tabela).</strong> Como nenhum agente junta, nenhum serviço desse tipo pode ter junção. O tipo continua servindo para o que um agente faz em volta de uma junção da gerente (inventário, conferência), só lendo. Mas a descrição dele na tabela, "juntar as cópias do projeto", passa a dizer o contrário do que o agente pode fazer. Se muda o nome, a descrição ou se o tipo sai, é do serviço próprio da tabela de erros, com ordem e "pode" seus (D-925, D-926).</p>
 <p style="page-break-before: always"></p>
 
@@ -366,18 +393,25 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td>gitrevisions: "<rev>:<path> [...] names the blob or tree at the given path in the tree-ish object"; git-show: "For plain blobs, it shows the plain contents"</td>
 </tr>
 <tr>
-<td>Continuação: entregue (D-935)</td>
-<td>a marca "Entregue" lida no texto acima; a 17, a 18 e a 19 refeitas de <code>&lt;partida dela&gt;..&lt;commit da marca&gt;</code> (os comandos dos furos 1 e 2 e o da entrega); <code>git rev-parse &lt;ramo dela&gt;</code> igual ao commit da marca</td>
-<td>As três passam e o ramo dela não andou depois da marca: entregue. Na volta 2 de 03/12 (rodei agora): de <code>30acaf20</code> a <code>47aeca45</code>, 4 commits, só os três arquivos do Pode mexer dela, nenhuma junção, a partida na história, e o ramo parado em <code>47aeca45</code>; não está juntada, e não precisa.</td>
-<td>Sem marca, marca que não passa nas três, ou ramo que andou depois: recusa ("não está entregue"). Saída 128 em qualquer comando: recusa.</td>
+<td>Continuação: entregue ou parada (D-935, D-938, D-945)</td>
+<td>"Entregue": a marca lida no texto acima e o selo calculado de novo (sem comando do git); "Parada": a linha da decisão no Livro (a linha "Parada" abaixo). Nos dois: <code>git rev-parse &lt;ramo dela&gt;</code> (a ponta); a 17, a 18 e a 19 refeitas de <code>&lt;partida dela&gt;..&lt;ponta&gt;</code> (os comandos dos furos 1 e 2 e o da entrega); na "Entregue", a ponta igual ao commit da marca</td>
+<td>Selo certo (ou parada válida), as três passam e, na "Entregue", o ramo dela não andou depois da marca. Na volta 2 de 03/12 (rodado na volta 3): de <code>30acaf20</code> a <code>47aeca45</code>, 4 commits, só os três arquivos do Pode mexer dela, nenhuma junção, a partida na história, e o ramo parado em <code>47aeca45</code>; não está juntada, e não precisa.</td>
+<td>Sem marca, selo que não bate, parada sem a sua decisão, marca que não passa nas três, ou ramo que andou depois: recusa ("não está entregue" ou "não está parada"). Saída 128 em qualquer comando: recusa.</td>
 <td>as do furo 1 e do furo 2; git-rev-parse (a ponta do ramo)</td>
 </tr>
 <tr>
+<td>Continuação: a partida da filha e o ramo que não andou (D-945)</td>
+<td><code>git merge-base --is-ancestor &lt;ponta da continuada&gt; &lt;partida da filha&gt;</code>; se a partida não é a própria ponta, ela é o commit da marca de outra ordem entregue da mesma pasta (comparação de números, sem comando) ou está no ramo único (<code>git merge-base --is-ancestor &lt;partida&gt; obra-2026-10-26</code>); na entrega da filha, o primeiro <code>merge-base</code> de novo, com a ponta de agora</td>
+<td>Saída 0: a ponta da continuada está na história da partida, e o ramo dela não andou.</td>
+<td>Saída 1 (o ramo da continuada andou depois, ou a filha partiu de outro lugar): recusa ("o agente anterior não tinha terminado" ou "a partida não é a ponta da ordem X"). Saída 128: recusa.</td>
+<td>git-merge-base (o do furo 2)</td>
+</tr>
+<tr>
 <td>Ordem antiga (D-938)</td>
-<td>o commit da ligação: o primeiro de <code>git log --reverse --format=%H -S'&lt;a linha do gancho&gt;' obra-2026-10-26 -- .claude/settings.json</code>; a ordem: <code>git ls-tree --full-tree --object-only &lt;ligação&gt; -- &lt;caminho&gt;</code> comparado com <code>git hash-object &lt;arquivo da ordem&gt;</code></td>
-<td>Sem linha (a ordem não existia na ligação) ou número diferente (foi reescrita depois): conta. Número igual: antiga, não conta. No ramo parado, o <code>-S</code> acha o commit <code>c74b9294</code>, o que pôs o gancho no <code>.claude/settings.json</code> (rodei); no ramo único, esse arquivo ainda não existe (rodei: sem linha).</td>
-<td>Sem commit de ligação (a trava ainda não ligada): todas contam (o lado seguro; só acontece antes de ligar). Saída 128: recusa.</td>
-<td>git-log: "-S<string> Look for differences that change the number of occurrences of the specified <string>"; "--reverse Output the commits chosen to be shown [...] in reverse order"; git-ls-tree: "--object-only List only names of the objects, one per line"; git-hash-object: "Computes the object ID value for an object [...] with the contents of the named file" (o <code>--no-filters</code> "ignoring any input filter [...] including the end-of-line conversion" diz que, sem ele, o fim de linha do Windows é tratado como no git: rodei, os dois números batem)</td>
+<td>o commit da ligação: o primeiro de <code>git log --reverse --format=%H obra-2026-10-26 -- .claude/settings.json</code> cujo arquivo, lido como JSON por <code>git show &lt;commit&gt;:.claude/settings.json</code>, tem um gancho <code>PreToolUse</code> cujo <code>matcher</code> pega o nome <code>Agent</code> (lido como o Claude Code lê: lista de nomes exatos separados por barra vertical ou vírgula, ou expressão regular); a ordem: <code>git ls-tree --full-tree --object-only &lt;ligação&gt; -- &lt;caminho&gt;</code> comparado com <code>git hash-object &lt;arquivo da ordem&gt;</code></td>
+<td>Sem linha (a ordem não existia na ligação) ou número diferente (foi reescrita depois): conta. Número igual: antiga, não conta. No ramo parado, o <code>.claude/settings.json</code> mudou em dois commits, <code>c74b9294</code> (pôs o gancho) e <code>9462cd36</code> (trocou a linha do gancho); os dois têm o gancho, e a ligação é <code>c74b9294</code> (rodei). No ramo único, esse arquivo ainda não existe (rodei: nenhum commit).</td>
+<td>Sem commit de ligação (a trava ainda não ligada): todas contam (o lado seguro; só acontece antes de ligar). Arquivo que não abre como JSON num commit: nesse commit a trava não estava ligada (o Claude Code também não o leria; dedução minha). Saída 128: recusa.</td>
+<td>git-log: "--reverse Output the commits chosen to be shown [...] in reverse order"; documentação dos ganchos do Claude Code: o matcher só com letras, números, barra vertical e vírgula é "Exact string, or list of exact strings separated by [barra vertical] or <code>,</code>", e com outro caractere é "JavaScript regular expression, unanchored"; git-ls-tree: "--object-only List only names of the objects, one per line"; git-hash-object: "Computes the object ID value for an object [...] with the contents of the named file" (o <code>--no-filters</code> "ignoring any input filter [...] including the end-of-line conversion" diz que, sem ele, o fim de linha do Windows é tratado como no git: rodado na volta 3, os dois números batem)</td>
 </tr>
 <tr>
 <td>Parada (D-938)</td>
@@ -389,6 +423,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tbody>
 </table>
 <p>Os comandos foram rodados só para ler. O git só deixa um ramo aberto em uma cópia por vez; por isso, comparar o ramo das duas ordens também mostra o furo 3 (dedução minha). A volta 2 tinha nesta tabela "entregue = o ramo andou e a gerente já o juntou"; saiu pela sua resposta de 07/12 (D-935: "não precisa estar juntado"), e com ela o <code>git rev-list --count</code> e o <code>merge-base</code> contra o ramo único.</p>
+<p><strong>O começo da trava, sem depender de texto (volta 4, achado P-v3-6).</strong> A volta 3 achava o commit da ligação com <code>git log -S'&lt;a linha do gancho&gt;'</code>, sem dizer o texto. O <code>-S</code> acha os commits que mudam quantas vezes um texto aparece. Com a linha inteira do gancho, ele anda junto com a linha: no ramo parado, a linha foi trocada em <code>9462cd36</code> (mudaram as mensagens), e o <code>-S</code> com a linha de hoje acha <code>9462cd36</code>, e não <code>c74b9294</code>, o commit que ligou a trava (rodei). As ordens gravadas entre os dois passariam a ser "antigas" e deixariam de reservar arquivo. Com um texto curto que não muda, <code>regras_dos_agentes.ordem gancho</code>, o <code>-S</code> acha <code>c74b9294</code> (rodei); mas, se esse texto um dia mudar (o passo 4 trocar o nome do módulo ou do comando), o mesmo defeito volta. Por isso a lista troca o <code>-S</code> pela leitura do arquivo como JSON: conta o primeiro commit em que há um gancho <code>PreToolUse</code> que pega <code>Agent</code>, qualquer que seja a linha. O que acontece quando a linha muda: nada, o gancho continua lá e o primeiro commit continua o mesmo. Quando o gancho sai e volta: o primeiro continua o mesmo, e as ordens do meio contam (o lado seguro: reservam). Quando aparece um gancho em <code>Agent</code> que não é a trava, antes dela: a ligação fica mais cedo e mais ordens contam (o lado seguro). (Dedução minha: é detalhe técnico da D-938, "o git diz quando cada uma entrou".)</p>
 <h3>Tabela 7 — As formas fixas de 01/12 (D-923), uma por uma, com a sua resposta de 03/12 (D-931)</h3>
 <table>
 <thead>
@@ -474,9 +509,9 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>As linhas do fim, escritas pelo programa: "Fechada" e, novas, "Entregue" (D-935) e "Parada" (D-938)</td>
-<td>fica a "Fechada"; entram as duas</td>
+<td>fica a "Fechada"; entram as duas; a "Entregue" com selo (volta 4)</td>
 <td>E10 e E27</td>
-<td>conferências 14 e 16; uma função só lê e escreve as três</td>
+<td>conferências 14 e 16; uma função só lê e escreve as três; cada uma conferida pelo que a decide (o selo e as três da entrega; o git; o Livro)</td>
 </tr>
 <tr>
 <td>Texto livre não vazio</td>
@@ -492,9 +527,9 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td><strong>Novo:</strong> "Continua a ordem"</td>
-<td>entra, só nas ordens que continuam outra; a ordem fica na mesma pasta da continuada (D-936)</td>
+<td>entra, só nas ordens que continuam outra, entregue ou parada (D-945); a ordem fica na mesma pasta da continuada (D-936)</td>
 <td>E20</td>
-<td>conferência 14 (D-929)</td>
+<td>conferência 14 (D-929, D-945)</td>
 </tr>
 </tbody>
 </table>
@@ -623,7 +658,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>9</td>
-<td><code>ler_cabecalho</code> 398-422; <code>_conferir_cabecalho</code> 964-1004; o ramo único e a cópia da continuada: não existem</td>
+<td><code>ler_cabecalho</code> 398-422; <code>_conferir_cabecalho</code> 964-1004; o ramo único, a cópia da continuada e a partida no ramo único para quem não continua (volta 4): não existem</td>
 <td><code>copia-em-outro-ramo</code>, <code>partida-que-nao-existe</code>, <code>test_partida_fora_da_historia_do_ramo_e_recusada</code></td>
 </tr>
 <tr>
@@ -662,7 +697,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>14</td>
-<td><code>ordens_abertas</code> 800-834; <code>em_comum</code> 724-735; <code>_conferir_em_comum</code> 1121-1142, sem o pulo de 1129-1130; a continuação (D-929), a marca "Entregue" (D-935) e a pasta do trabalho (D-936): não existem</td>
+<td><code>ordens_abertas</code> 800-834; <code>em_comum</code> 724-735; <code>_conferir_em_comum</code> 1121-1142, sem o pulo de 1129-1130; a continuação (D-929), a marca "Entregue" com o selo (D-935), a pasta do trabalho (D-936), a continuação de uma parada, os arquivos herdados, a partida da filha e o ramo que não andou (D-945): não existem</td>
 <td><code>test_arquivo_em_comum_recusa_a_segunda</code>, <code>test_padroes_que_se_cruzam_contam_como_em_comum</code>, <code>test_g1_*</code></td>
 </tr>
 <tr>
@@ -672,12 +707,12 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>16</td>
-<td><code>_conferir_o_fechamento</code> 750-774, inteira; <code>fechamento</code> 777-786; <code>fechar</code> 1361-1396; a "Parada" (D-938) e o corte das ordens antigas: não existem</td>
+<td><code>_conferir_o_fechamento</code> 750-774, inteira; <code>fechamento</code> 777-786; <code>fechar</code> 1361-1396; a "Parada" (D-938) e o corte das ordens antigas (o commit da ligação lido no JSON, volta 4): não existem</td>
 <td><code>test_g1_*</code>, <code>test_fechar_escreve_a_ultima_linha_so_quando_o_git_confirma</code></td>
 </tr>
 <tr>
 <td>17</td>
-<td><code>arquivos_do_trabalho</code> 1403-1431, sem 1419-1423 e sem o <code>--diff-merges=dense-combined</code> de 1424 (o <code>^partida</code> de 1418 e a leitura de 1424-1425 ficam); <code>conferir_entrega</code> 1466-1469; a marca "Entregue" escrita quando a 17, a 18 e a 19 passam (D-935): não existe</td>
+<td><code>arquivos_do_trabalho</code> 1403-1431, sem 1419-1423 e sem o <code>--diff-merges=dense-combined</code> de 1424 (o <code>^partida</code> de 1418 e a leitura de 1424-1425 ficam); <code>conferir_entrega</code> 1466-1469; a marca "Entregue" com o selo, escrita quando a 17, a 18 e a 19 passam (D-935), e o ramo da continuada conferido de novo na entrega da filha (D-945): não existem</td>
 <td><code>test_fora_do_dentro_na_entrega_e_recusa</code>, <code>test_m5_*</code>, <code>test_g_v4_1_*</code>, <code>test_m_v4_1_*</code></td>
 </tr>
 <tr>
@@ -692,13 +727,13 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>20</td>
-<td><code>secoes_do_relatorio</code> 1602-1614 (falta o "Tabela" em qualquer nível); <code>ONDE_O_RESUMO_CITA</code> 1590 e <code>textos_do_resumo</code> 1628-1640 (ficam, D-939); <code>conferir_resumo</code> 1648-1665; <code>_conferir_uma_escrita</code> 1683-1722</td>
+<td><code>secoes_do_relatorio</code> 1602-1614 (falta o "Tabela" em qualquer nível, e o número do começo de um título "##" como "1."); <code>_cita</code> 1643-1647 (falta a lista "Tabelas 3, 5 e 29"); <code>ONDE_O_RESUMO_CITA</code> 1590 e <code>textos_do_resumo</code> 1628-1640 (ficam, D-939); <code>conferir_resumo</code> 1648-1665; <code>_conferir_uma_escrita</code> 1683-1722</td>
 <td><code>tests/test_ordem_resumo.py</code> inteiro (12 testes)</td>
 </tr>
 </tbody>
 </table>
 <h2>2. O que sai do ordem.py</h2>
-<p><strong>Sai o que existia só para caçar truque (Tabela 10) e o que não pega erro, repete outra conferência, foi trocado por uma regra menor ou vai além do que você aprovou (Tabela 11).</strong> A trava iria de 1.869 para perto de 1.440 linhas (23% menos). A volta 1 dizia 1.140: a conferência mostrou que ela tirava pedaços de que a lista precisa (M1) e chamava de "truque" o que a seção 3 chama de erro (M2). A volta 2 dizia 1.330: as suas respostas de 07/12 trazem as marcas "Entregue" e "Parada" e devolvem as explicações ao resumo da Central, e as suas condições do Fable e do máximo voltaram.</p>
+<p><strong>Sai o que existia só para caçar truque (Tabela 10) e o que não pega erro, repete outra conferência, foi trocado por uma regra menor ou vai além do que você aprovou (Tabela 11).</strong> A trava iria de 1.869 para perto de 1.490 linhas (20% menos). A volta 1 dizia 1.140: a conferência mostrou que ela tirava pedaços de que a lista precisa (M1) e chamava de "truque" o que a seção 3 chama de erro (M2). A volta 2 dizia 1.330: as suas respostas de 07/12 trazem as marcas "Entregue" e "Parada" e devolvem as explicações ao resumo da Central, e as suas condições do Fable e do máximo voltaram. A volta 3 dizia 1.440: a sua resposta de 07/12 sobre quem continua uma ordem (D-945) e os achados da conferência da volta 3 acrescentam perto de 50 (Tabela 12).</p>
 <h3>Tabela 10 — O que sai por caçar truque</h3>
 <p>Só fica aqui o que a seção 3 chama de trapaça de propósito.</p>
 <table>
@@ -748,7 +783,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td>as aspas: <code>_ASPAS_A_MAIS</code>, <code>_todas_as_aspas</code>, <code>ASPAS</code>, <code>tem_aspas</code> e onde são usadas</td>
 <td>171-194, 213-215, 270-273, 881-885</td>
 <td>a regra "nenhuma aspa" foi escolha da gerente, não sua, e recusa as 31 ordens contadas em 03/12 (E16); a palavra dele no texto livre (E27) fica com o conferente</td>
-<td>M3 (volta 3) e P-v4-1: erro E27; P-v5-2: não sei</td>
+<td>M3 (volta 3), P-v4-1 e P-v5-2: erro E27 (P-v5-2 era "não sei" até a volta 3; achado P-v3-1)</td>
 </tr>
 <tr>
 <td><code>PARECE_FECHADA</code> e onde é usada</td>
@@ -896,8 +931,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>leitura da ordem (202-296)</td>
 <td>95</td>
-<td>65</td>
-<td>saem o bloco aberto, o comentário, a aspa do começo e a seção desconhecida; entram as linhas do fim ("Entregue", "Fechada", "Parada"), lidas por uma função só</td>
+<td>70</td>
+<td>saem o bloco aberto, o comentário, a aspa do começo e a seção desconhecida; entram as linhas do fim ("Entregue", "Fechada", "Parada"), lidas por uma função só, e o selo da "Entregue" (volta 4: 65 → 70)</td>
 </tr>
 <tr>
 <td>caminhos e listas (297-377)</td>
@@ -944,8 +979,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>"Fechada" e ordens abertas (738-836)</td>
 <td>99</td>
-<td>105</td>
-<td>o git confirma ao fechar e ao ler; entram o corte das ordens antigas e a "Parada" conferida no Livro (D-938)</td>
+<td>108</td>
+<td>o git confirma ao fechar e ao ler; entram o corte das ordens antigas e a "Parada" conferida no Livro (D-938); o commit da ligação lido no JSON, e não pelo <code>-S</code> (volta 4: 105 → 108)</td>
 </tr>
 <tr>
 <td>passo, escolha, texto livre, onde mora (837-903)</td>
@@ -962,8 +997,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>conferência do Cabeçalho (964-1006)</td>
 <td>43</td>
-<td>55</td>
-<td>entram o ramo único, a cópia da continuada e o número do Fable e do máximo, conferido no Livro como o do "sim"</td>
+<td>58</td>
+<td>entram o ramo único, a cópia da continuada e o número do Fable e do máximo, conferido no Livro como o do "sim"; e a partida no ramo único para quem não continua (volta 4: 55 → 58)</td>
 </tr>
 <tr>
 <td>conferência das Decisões e dos erros (1007-1043)</td>
@@ -986,8 +1021,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>arquivo em comum com as abertas (1121-1144)</td>
 <td>24</td>
-<td>85</td>
-<td>entram o furo 3, o Fable sozinho e a continuação (D-929, D-935, D-936: a pasta, mais simples que a cadeia da volta 2; a marca confirmada pela função da entrega; a pasta ocupada)</td>
+<td>100</td>
+<td>entram o furo 3, o Fable sozinho e a continuação (D-929, D-935, D-936: a pasta, mais simples que a cadeia da volta 2; a marca confirmada pela função da entrega; a pasta ocupada); e, pela D-945, a continuação de uma parada, os arquivos herdados (código também), a partida da filha e o ramo que não andou (volta 4: 85 → 100)</td>
 </tr>
 <tr>
 <td>papel, modelo e esforço do pedido (1145-1185)</td>
@@ -1016,8 +1051,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>a entrega (1399-1476)</td>
 <td>78</td>
-<td>65</td>
-<td>sem a exceção e sem o que não foi guardado; os furos 1 e 2 numa função que a continuação também usa; entra a marca "Entregue" (D-935)</td>
+<td>75</td>
+<td>sem a exceção e sem o que não foi guardado; os furos 1 e 2 numa função que a continuação também usa; entra a marca "Entregue" (D-935), com o selo; e o ramo da continuada conferido de novo na entrega da filha (volta 4: 65 → 75)</td>
 </tr>
 <tr>
 <td>o gancho (1477-1549)</td>
@@ -1028,8 +1063,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>o resumo da Central (1550-1749)</td>
 <td>200</td>
-<td>183</td>
-<td>função por função, na continuação</td>
+<td>198</td>
+<td>função por função, na continuação (volta 4: 183 → 198, a citação pelo número)</td>
 </tr>
 <tr>
 <td>o modelo em arquivo e as listas (1750-1814)</td>
@@ -1046,8 +1081,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td><strong>Soma</strong></td>
 <td><strong>1.869</strong></td>
-<td><strong>1.435</strong></td>
-<td>a volta 2 dizia 1.328</td>
+<td><strong>1.486</strong></td>
+<td>a volta 2 dizia 1.328; a volta 3, 1.435</td>
 </tr>
 </tbody>
 </table>
@@ -1090,8 +1125,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td><code>secoes_do_relatorio</code></td>
 <td>1602-1616</td>
 <td>15</td>
-<td>20</td>
-<td>entra o "Tabela" em qualquer nível (D-928)</td>
+<td>28</td>
+<td>entra o "Tabela" em qualquer nível (D-928); e o número do começo de um título "##" ("1."), com o nome sem o número (volta 4: 20 → 28)</td>
 </tr>
 <tr>
 <td><code>_textos</code></td>
@@ -1111,8 +1146,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td><code>_cita</code></td>
 <td>1643-1647</td>
 <td>5</td>
-<td>5</td>
-<td>igual</td>
+<td>12</td>
+<td>a lista "Tabelas 3, 5 e 29" e "seções 1 e 2" (cada número escrito conta; o intervalo, só as pontas) (volta 4: 5 → 12)</td>
 </tr>
 <tr>
 <td><code>conferir_resumo</code></td>
@@ -1146,14 +1181,14 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td><strong>Soma</strong></td>
 <td></td>
 <td><strong>200</strong></td>
-<td><strong>183</strong></td>
-<td>a volta 1 dizia 90; a volta 2, 163 (só o campo <code>resumo</code>); a D-939 devolve as explicações</td>
+<td><strong>198</strong></td>
+<td>a volta 1 dizia 90; a volta 2, 163 (só o campo <code>resumo</code>); a D-939 devolve as explicações (183); a citação pelo número, 198</td>
 </tr>
 </tbody>
 </table>
 <p>Fora do <code>ordem.py</code>: as 64 linhas que o ramo acrescentou ao <code>formulario.py</code> (a regra de vazio maior) também saem, e o formulário volta a ser o do ramo único, com uma mudança de uma linha: aceitar "Não se aplica (motivo)", como a lista de 01/12 diz. Os testes: hoje são 384 casos da trava (144 + 37 + 45 + 101 + 39 + 18, contados pela conferência da volta 5). Um teste por conferência, com o par "barra" e "não barra", mais os casos da continuação, das marcas "Entregue" e "Parada", do Fable e dos três furos, daria perto de 60.</p>
 <h2>3. Todos os achados das cinco conferências, um por um</h2>
-<p><strong>De 60 achados e observações, 2 são trapaça de propósito e são do conferente (D-925); 3 ficam "não sei".</strong> A regra é a das suas palavras, "trapaça de propósito": é <strong>erro</strong> quando pode acontecer sem ninguém querer enganar; é <strong>trapaça</strong> quando só passa se quem escreve quiser enganar; é <strong>recusa à toa</strong> quando a trava barra coisa certa (é o E16 da tabela); na dúvida, <strong>não sei</strong>, com a dúvida. A volta 1 tinha posto também "ou quando foi inventado pelo conferente", que é mais largo que a sua regra; por isso, na volta 2, seis trapaças viraram erro (achado M5 da primeira conferência). Na volta 3, o mesmo critério foi passado nas nove que tinham ficado (achado P-v2-5 da conferência da volta 2): quatro têm um caso comum de descuido e viraram erro (N1, P2, M-v4-4, P-v4-1), três ficaram "não sei" (P-v5-2, P-v5-4, P-v5-6) e duas continuam trapaça (P1 da volta 3, P-v5-1).</p>
+<p><strong>De 60 achados e observações, 2 são trapaça de propósito e são do conferente (D-925); 2 ficam "não sei".</strong> A regra é a das suas palavras, "trapaça de propósito": é <strong>erro</strong> quando pode acontecer sem ninguém querer enganar; é <strong>trapaça</strong> quando só passa se quem escreve quiser enganar; é <strong>recusa à toa</strong> quando a trava barra coisa certa (é o E16 da tabela); na dúvida, <strong>não sei</strong>, com a dúvida. A volta 1 tinha posto também "ou quando foi inventado pelo conferente", que é mais largo que a sua regra; por isso, na volta 2, seis trapaças viraram erro (achado M5 da primeira conferência). Na volta 3, o mesmo critério foi passado nas nove que tinham ficado (achado P-v2-5 da conferência da volta 2): quatro têm um caso comum de descuido e viraram erro (N1, P2, M-v4-4, P-v4-1), três ficaram "não sei" (P-v5-2, P-v5-4, P-v5-6) e duas continuam trapaça (P1 da volta 3, P-v5-1). Na volta 4, a conferência mostrou que P-v4-1 e P-v5-2 são o mesmo caso com dois resultados (achado P-v3-1): nos dois, algumas das aspas disfarçadas saem sem querer (o acento agudo numa; o ",," e o <code>&amp;ldquo;</code> na outra). Pela regra, "erro quando pode acontecer sem ninguém querer enganar", os dois são erro E27; P-v5-2 deixou de ser "não sei".</p>
 <h3>Tabela 13 — A contagem</h3>
 <table>
 <thead>
@@ -1207,20 +1242,20 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>volta 5</td>
 <td>12</td>
-<td>4</td>
+<td>5</td>
 <td>1</td>
 <td>3</td>
 <td>1</td>
-<td>3</td>
+<td>2</td>
 </tr>
 <tr>
 <td><strong>todas</strong></td>
 <td><strong>60</strong></td>
-<td><strong>42</strong></td>
+<td><strong>43</strong></td>
 <td><strong>2</strong></td>
 <td><strong>9</strong></td>
 <td><strong>4</strong></td>
-<td><strong>3</strong></td>
+<td><strong>2</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1609,8 +1644,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>P-v5-2</td>
 <td>13 aspas disfarçadas passavam; comando com aspas e "Sant'Ana" eram recusados</td>
-<td><strong>não sei</strong></td>
-<td>A dúvida: o ",," e o <code>&amp;ldquo;</code> podem vir de digitação ou de texto copiado, sem querer; as outras onze só vêm de propósito. (A outra metade é recusa à toa, E16, e some com a regra das aspas.) (Era "trapaça" na volta 2; volta 3, P-v2-5.)</td>
+<td>erro <strong>E27</strong></td>
+<td>O ",," e o <code>&amp;ldquo;</code> podem vir de digitação ou de texto copiado, sem querer; as outras onze só vêm de propósito. É o mesmo caso do P-v4-1 (uma em nove sai sem querer, e lá é erro): basta uma sair sem querer para ser erro. Na lista enxuta, a palavra dele no texto livre fica com o conferente. (A outra metade é recusa à toa, E16, e some com a regra das aspas.) (Era "trapaça" na volta 2; "não sei" na volta 3; erro na volta 4, achado P-v3-1.)</td>
 </tr>
 <tr>
 <td>P-v5-3</td>
@@ -1656,8 +1691,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>As 2 trapaças que vão para a tabela de erros com a etiqueta "trapaça: confere o conferente":</strong> P1 (volta 3) e P-v5-1 (volta 5). <strong>As 3 "não sei"</strong> (P-v5-2, P-v5-4, P-v5-6) vão para o mesmo serviço da tabela de erros com a dúvida escrita, para lá decidirem (D-925, D-926); não mexi na tabela.</p>
-<p><strong>Os que saíram das trapaças:</strong> na volta 2, seis: P1 da primeira (C0-ger-1), N5 e N6 da volta 2 (E10), M3 e P4 da volta 3 (E27 e E15), P-v4-3 da volta 4 (E15). Na volta 3, pelo mesmo critério, quatro: N1 da volta 2 (E15), P2 da volta 3 (E10), M-v4-4 (E05) e P-v4-1 (E27); e três viraram "não sei". Em cada um, o caso comum de descuido (ou a dúvida) está dito na tabela. As duas que ficaram não têm caso comum: ponto ou espaço logo antes da barra, dois-pontos depois da letra ou uma junção feita para o arquivo ter dois nomes (P1), e uma etiqueta com o nome do ramo único (P-v5-1), ninguém faz sem querer.</p>
+<p><strong>As 2 trapaças que vão para a tabela de erros com a etiqueta "trapaça: confere o conferente":</strong> P1 (volta 3) e P-v5-1 (volta 5). <strong>As 2 "não sei"</strong> (P-v5-4, P-v5-6) vão para o mesmo serviço da tabela de erros com a dúvida escrita, para lá decidirem (D-925, D-926); não mexi na tabela. (Até a volta 3 eram três; P-v5-2 virou erro na volta 4, achado P-v3-1.)</p>
+<p><strong>Os que saíram das trapaças:</strong> na volta 2, seis: P1 da primeira (C0-ger-1), N5 e N6 da volta 2 (E10), M3 e P4 da volta 3 (E27 e E15), P-v4-3 da volta 4 (E15). Na volta 3, pelo mesmo critério, quatro: N1 da volta 2 (E15), P2 da volta 3 (E10), M-v4-4 (E05) e P-v4-1 (E27); e três viraram "não sei". Na volta 4, P-v5-2 passou de "não sei" a erro (E27), igual ao P-v4-1. Em cada um, o caso comum de descuido (ou a dúvida) está dito na tabela. As duas que ficaram não têm caso comum: ponto ou espaço logo antes da barra, dois-pontos depois da letra ou uma junção feita para o arquivo ter dois nomes (P1), e uma etiqueta com o nome do ramo único (P-v5-1), ninguém faz sem querer.</p>
 <p><strong>Os vazios (M4 e N4, o M4 da volta 3, e agora P4 da volta 3 e P-v4-3)</strong> são erro E15: deixar um "pendente", um <code>&lt;preencher&gt;</code> ou um "x" para trás é descuido. Campo por preencher já aconteceu: "Esforço: espera a escolha do Samuel" (01/12), que nenhuma regra de vazio pega; quem pega esse é a 3. No desenho enxuto, os vizinhos do vazio ficam com o conferente, porque a sua regra é "a trava só confere que não estão vazios" (D-931), e "vazio" é a lista de 01/12.</p>
 <h2>4. Os erros da tabela que a trava não pega</h2>
 <p><strong>A trava enxuta toca 11 dos 34 erros, e em todos só uma parte; nos outros 23, nada.</strong> "Ninguém por programa" quer dizer que só uma pessoa ou um agente que lê pega.</p>
@@ -1731,7 +1766,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td>E10</td>
 <td>Dá como feito o que não conferiu (a tela mostra o que o programa anotou)</td>
 <td>uma parte (4, 14, 16)</td>
-<td>Trava: só no que ela mesma confere (a linha "Fechada", a marca "Entregue" da continuada, confirmadas de novo ao ler). No programa: formulário (prova de verdade, só Windows) e conferente</td>
+<td>Trava: só no que ela mesma confere (a linha "Fechada", a marca "Entregue" com o selo e a "Parada" da continuada, confirmadas de novo ao ler). No programa: formulário (prova de verdade, só Windows) e conferente</td>
 </tr>
 <tr>
 <td>E11</td>
@@ -2329,7 +2364,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <p><strong>Achados a mais desta volta (meus, fora dos 24):</strong></p>
 <ul>
 <li>Os arquivos do Contrato citados como <code>.agent/...</code> ficam em <code>skills/guardrails-init/template/.agent/...</code> (E29 na volta 1; acertado na seção 5).</li>
-<li>O <code>ordem.py</code> não conhece o modelo Fable nem o esforço xhigh, que a D-897 e a lista de 01/12 permitem: recusaria ordem certa. Entrou na conferência 3. (Volta 3: "permitem" estava pela metade, achado M-v2-1. A D-897 diz "Fable 5.2 só com autorização dele e nunca junto de outro agente" e "'Máximo' só por pedido do Samuel"; a 3 confere a autorização e o pedido, e a 15, o "nunca junto".)</li>
+<li>O <code>ordem.py</code> não conhece o modelo Fable nem o esforço xhigh, que a D-897 e a lista de 01/12 permitem: recusaria ordem certa. Entrou na conferência 3. (Volta 3: "permitem" estava pela metade, achado M-v2-1. O plano que a D-897 registra diz, para o Fable 5.2, "só com autorização do Samuel, quando o Opus empacar; nunca em paralelo com outro agente" (2.9), e "'Máximo' só por pedido do Samuel"; a 3 confere a autorização e o pedido, e a 15, o "nunca em paralelo". Volta 4: as palavras entre aspas eram o resumo da coluna do Livro, e não as do plano, achado P-v3-4.)</li>
 <li>O nome <code>ORDEM.md</code> é o do plano (seção 3), e a trava o recusava. Entrou na conferência 1.</li>
 <li>As dez ordens do ramo parado nunca fecham, e a do escritor da trava refeita teria arquivo em comum com elas (pergunta 4). (Volta 3: respondida em 07/12, D-938: são antigas e estão paradas, e não reservam arquivo.)</li>
 </ul>
@@ -2507,7 +2542,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <td>B</td>
 <td>9 e 11</td>
 <td>o tipo "conferencia" não existe na lista dos oito</td>
-<td>pergunta 3. Na opção 1, a gerente escreve "investigacao" e a recusa vira justa. (Volta 3: respondida, D-937.)</td>
+<td>pergunta 3. Na opção 1, a gerente escreve "investigacao" e a recusa vira justa. (Volta 3: respondida, D-937. Volta 4: como B foi escrita antes da resposta, a recusa é de forma, e não justa, achado P-v3-2.)</td>
 </tr>
 <tr>
 <td>B</td>
@@ -2563,7 +2598,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>M-v2-1</td>
 <td>o Fable e o "máximo" entravam sem as suas condições</td>
-<td>Voltaram com as suas palavras (D-897): "Fable 5.2 só com autorização dele e nunca junto de outro agente" e "'Máximo' só por pedido do Samuel". <strong>A autorização do Fable e o pedido do máximo:</strong> a 3 (Tabela 1), pelo número da sua decisão na linha do Cabeçalho, conferido no Livro como o do "sim" (a lista de 01/12 já recusava "Fable sem o número da autorização dele"). <strong>O "nunca junto":</strong> a 15 (Tabela 3), que recusa o Fable com outra ordem trabalhando. O "quando o Opus empacar" do plano (2.9) nenhuma conferência pega: a trava não vê se o Opus empacou (dito na 3). Saiu o "a D-897 permite" (seção 6, achados a mais). Tabelas 7, 9, 12 e 19 (E02 e E22) acertadas</td>
+<td>Voltaram com as suas palavras (D-897, plano 2.9): para o Fable 5.2, "só com autorização do Samuel, quando o Opus empacar; nunca em paralelo com outro agente", e "'Máximo' só por pedido do Samuel"; e, no Adendo 1, B3 (D-891), "Fable junto com outro agente" entre o que "continua proibido". (Volta 4: a volta 3 punha entre aspas o resumo da coluna do Livro, "Fable 5.2 só com autorização dele e nunca junto de outro agente", achado P-v3-4.) <strong>A autorização do Fable e o pedido do máximo:</strong> a 3 (Tabela 1), pelo número da sua decisão na linha do Cabeçalho, conferido no Livro como o do "sim" (a lista de 01/12 já recusava "Fable sem o número da autorização dele"). <strong>O "nunca junto":</strong> a 15 (Tabela 3), que recusa o Fable com outra ordem trabalhando. O "quando o Opus empacar" do plano (2.9) nenhuma conferência pega: a trava não vê se o Opus empacou (dito na 3). Saiu o "a D-897 permite" (seção 6, achados a mais). Tabelas 7, 9, 12 e 19 (E02 e E22) acertadas</td>
 </tr>
 <tr>
 <td>M-v2-2</td>
@@ -2588,7 +2623,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>P-v2-2</td>
 <td>as ordens do ramo único eram quatro, não três; 20 com o ramo juntado, nenhuma sem ramo</td>
-<td>Contado de novo por programa nas 33 de hoje: quatro com o ramo único (o inventário, a conferência dele e as duas de checkpoint, a de 03/12 montada em 03/12); 20 com o ramo juntado; todas dizem o ramo, uma numa frase. Parágrafos "A ordem cujo ramo é o ramo único" e "As ordens antigas"</td>
+<td>Contado de novo por programa nas 33 de hoje: quatro com o ramo único (o inventário, a conferência dele e as duas de checkpoint, a de 01/12 e a de 03/12; volta 4: estava "a de 03/12 montada em 03/12", cortado, achado P-v3-3); 20 com o ramo juntado; todas dizem o ramo, uma numa frase. Parágrafos "A ordem cujo ramo é o ramo único" e "As ordens antigas"</td>
 </tr>
 <tr>
 <td>P-v2-3</td>
@@ -2603,7 +2638,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>P-v2-5</td>
 <td>o "ok" deixado como motivo ficou trapaça, e o "x" deixado para trás virou erro</td>
-<td>O mesmo critério passado nas nove trapaças (seção 3): P-v5-6 virou "não sei", como a conferência pediu; e, pelo mesmo critério, N1 (E15), P2 (E10), M-v4-4 (E05) e P-v4-1 (E27) viraram erro, e P-v5-2 e P-v5-4, "não sei". Ficam duas trapaças: P1 da volta 3 e P-v5-1. Tabela 13 com a coluna "não sei"; Tabelas 10, 11 e 15 a 18 acertadas</td>
+<td>O mesmo critério passado nas nove trapaças (seção 3): P-v5-6 virou "não sei", como a conferência pediu; e, pelo mesmo critério, N1 (E15), P2 (E10), M-v4-4 (E05) e P-v4-1 (E27) viraram erro, e P-v5-2 e P-v5-4, "não sei". Ficam duas trapaças: P1 da volta 3 e P-v5-1. Tabela 13 com a coluna "não sei"; Tabelas 10, 11 e 15 a 18 acertadas. (Volta 4: P-v5-2 virou erro E27, como P-v4-1, achado P-v3-1; "não sei" ficam dois)</td>
 </tr>
 </tbody>
 </table>
@@ -2632,7 +2667,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>D-937</td>
 <td>"Fica a 1. E anota para o serviço da tabela de erros: entram os erros de quem confere (caçar truque em vez de erro; acreditar no conferido; falso alarme; dar como conferido sem prova), marcados para todos os tipos."</td>
-<td>Tabela 2 (a 9: a linha do tipo; a 11: um dos oito, sem "conferencia", e o mesmo da continuada); Tabela 7; Tabela 9 (a 11); Tabela 12; parágrafo depois da Tabela 19 (os quatro erros, ditos para o serviço da tabela de erros, com os parentes E14, E16 e E10 que já existem; a tabela não foi mexida); Tabela 33 (B recusada pela 11, com justiça). A pergunta 3 da volta 2 saiu</td>
+<td>Tabela 2 (a 9: a linha do tipo; a 11: um dos oito, sem "conferencia", e o mesmo da continuada); Tabela 7; Tabela 9 (a 11); Tabela 12; parágrafo depois da Tabela 19 (os quatro erros, ditos para o serviço da tabela de erros, com os parentes E14, E16 e E10 que já existem; a tabela não foi mexida); Tabela 33 (B recusada pela 11; volta 4: por forma, e não "com justiça", porque B foi escrita antes da D-937, achado P-v3-2). A pergunta 3 da volta 2 saiu</td>
 </tr>
 <tr>
 <td>D-938</td>
@@ -2656,7 +2691,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <li><strong>A pasta <code>relatorios/construcao-2026-12-01/</code> guarda 27 ordens de vários trabalhos.</strong> Como são antigas, a trava não vê a mistura; pela D-936, as próximas ficam cada uma na pasta do seu trabalho, como esta volta.</li>
 </ul>
 <h3>A prova 10, refeita na volta 3: as 20 conferências em quatro ordens reais</h3>
-<p>As quatro: <strong>A</strong> = a volta 2 (<code>relatorios/construcao-2026-12-01/ORDEM-passo2-investigacao-volta2.md</code>); <strong>B</strong> = a conferência da volta 2 (<code>relatorios/construcao-2026-12-01/ORDEM-conferencia-passo2-investigacao-volta2.md</code>); <strong>C</strong> = o inventário de 30/11 (<code>relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md</code>); <strong>D</strong> = esta volta (<code>relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta3.md</code>).</p>
+<p>As quatro: <strong>A</strong> = a volta 2 (<code>relatorios/construcao-2026-12-01/ORDEM-passo2-investigacao-volta2.md</code>); <strong>B</strong> = a conferência da volta 2 (<code>relatorios/construcao-2026-12-01/ORDEM-conferencia-passo2-investigacao-volta2.md</code>); <strong>C</strong> = o inventário de 30/11 (<code>relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md</code>); <strong>D</strong> = esta volta (<code>relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta3.md</code>). (Volta 4: "esta volta", aqui e nas Tabelas 33 e 34, é a volta 3. Pela D-945, a regra da 14 mudou para código e para as paradas; nas quatro ordens, que só mexem na pasta do relatório e continuam ordens entregues, nenhuma célula da 14 muda. Os casos que mudam estão na Tabela 37.)</p>
 <p><strong>Como apliquei.</strong> Pela D-938, as quatro foram gravadas antes de a trava ligar e não reservariam nada; a prova as trata como novas. Cada uma é julgada como se a trava já estivesse ligada quando a gerente a abriu: com as ordens que existiam naquele momento entre estas quatro, e com a ordem continuada passada ao jeito novo, como a D-938 manda (A continua a volta 1; B continua A; D continua A). Na entrega (17, 18 e 19), o git como está hoje (rodei). As respostas de 07/12 valem em todas.</p>
 <p>"passa" = a ordem passa. "forma" = recusa justa de forma: a ordem foi escrita à mão antes do jeito novo (sem o <code>montar</code>, ou antes da resposta que mudou o modelo). "justa" = a ordem está errada para a regra. "coisa certa" = o conteúdo está certo e a trava recusaria. A 4, a 6, a 13 e a 20 não se aplicam: a 4 é sobre falha da própria trava, nenhuma das quatro é conserto, e a 20 é sobre a Central. Os pedidos de abrir os agentes eu não vejo; a 1, a 2 e a 3 estão julgadas pelo que a ordem diz.</p>
 <h3>Tabela 33 — As 20 conferências nas quatro ordens (volta 3)</h3>
@@ -2730,7 +2765,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>11</td>
 <td>forma: os 14 certos de <code>investigacao</code>, numa frase; o tipo é o da continuada</td>
-<td><strong>justa:</strong> o tipo "conferencia" não existe (D-937); com <code>investigacao</code>, o tipo de A, os 14 que ela escreveu estão certos</td>
+<td>forma: o tipo "conferencia" não existe (D-937); B foi escrita em 03/12, antes da resposta que mudou o modelo; com <code>investigacao</code>, o tipo de A, os 14 que ela escreveu estão certos (volta 4: estava "justa", achado P-v3-2)</td>
 <td>justa: sem tipo, lista à mão</td>
 <td>forma: os 14 certos, numa frase; o tipo é o de A</td>
 </tr>
@@ -2801,7 +2836,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Em resumo:</strong> as quatro seriam recusadas, quase só por forma, porque foram escritas à mão antes do jeito novo (sem o <code>montar</code>, com frases onde a lista pede um caminho por linha; C também com os nomes velhos). <strong>Por falta justa:</strong> B pela 11 (o tipo "conferencia", que a sua resposta de 07/12 tirou); C pela 9, 10, 11, 12, 17, 18 e 19 (o ramo único e os números que faltam). <strong>Por coisa certa: nenhuma.</strong> As recusas de coisa certa da volta 2 somem todas com as suas respostas e com o que já estava no Livro (Tabela 34). A única recusa que parece de coisa certa, a de D pela 14, é de forma: vem de a continuada estar guardada no lugar antigo, e some quando a gerente a passa ao jeito novo na pasta do trabalho, como as D-936 e D-938 mandam.</p>
+<p><strong>Em resumo:</strong> as quatro seriam recusadas, quase só por forma, porque foram escritas à mão antes do jeito novo (sem o <code>montar</code>, com frases onde a lista pede um caminho por linha; C também com os nomes velhos). <strong>Por falta justa:</strong> C pela 9, 10, 11, 12, 17, 18 e 19 (o ramo único e os números que faltam). (Volta 4: a volta 3 punha aqui também B pela 11; é forma, porque B foi escrita antes da D-937, achado P-v3-2.) <strong>Por coisa certa: nenhuma.</strong> As recusas de coisa certa da volta 2 somem todas com as suas respostas e com o que já estava no Livro (Tabela 34). A única recusa que parece de coisa certa, a de D pela 14, é de forma: vem de a continuada estar guardada no lugar antigo, e some quando a gerente a passa ao jeito novo na pasta do trabalho, como as D-936 e D-938 mandam.</p>
 <h3>Tabela 34 — As recusas justas, a de D pela 14, e as de coisa certa da volta 2</h3>
 <table>
 <thead>
@@ -2816,8 +2851,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>B</td>
 <td>11</td>
-<td>justa</td>
-<td>O tipo "conferencia" não existe (D-937). A gerente escreve <code>investigacao</code>, o tipo de A, e passa. Na volta 2 era coisa certa, pendente da pergunta 3</td>
+<td>forma</td>
+<td>O tipo "conferencia" não existe (D-937). B foi escrita em 03/12, antes dessa resposta, que mudou o modelo: pela definição da própria tabela, é forma (C pela 5, escrita antes da D-932, já estava assim). A gerente escreve <code>investigacao</code>, o tipo de A, e passa. Na volta 2 era coisa certa, pendente da pergunta 3. (Volta 4: estava "justa", achado P-v3-2)</td>
 </tr>
 <tr>
 <td>C</td>
@@ -2857,6 +2892,203 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 </tbody>
 </table>
-<p class="rodape">Editor de Impressão &middot; gerado em 07/12/2026 às 17:01</p>
+<p style="page-break-before: always"></p>
+
+<h2>8. O que mudou na volta 4</h2>
+<p><strong>Os 9 achados da conferência da volta 3 têm uma linha cada na Tabela 35; a sua resposta de 07/12 sobre quem continua uma ordem (D-945), na Tabela 36. A prova 10 ganhou os três casos de papel que a D-945 pede (Tabela 37).</strong></p>
+<p><strong>O que é fato e o que é dedução (repetido do Resumo).</strong> As linhas são do <code>ordem.py</code> em <code>18e37637</code> (o ramo parado). Onde está "dedução" ou "não sei", é isso mesmo. Nada foi mudado no código, e nenhum teste foi rodado. Os comandos do git citados foram rodados só para ler.</p>
+<p><strong>As perguntas para você (repetido do Resumo).</strong> Nenhuma nova. As duas que a conferência da volta 3 pedia (a volta de um conserto de código e o trabalho parado que outro agente continua) você respondeu em 07/12 (D-945). O resto é detalhe técnico do que você mandou, dito como dedução, com o porquê.</p>
+<h3>Tabela 35 — O que mudou por cada achado da conferência da volta 3</h3>
+<table>
+<thead>
+<tr>
+<th>achado</th>
+<th>o que a conferência disse</th>
+<th>o que mudou, e onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-v3-1</td>
+<td>a volta de um conserto que mexe no mesmo arquivo de código só abria depois de a gerente juntar a anterior, e o relatório dizia que nada precisava ser juntado</td>
+<td>Resolvido pela sua resposta (D-945: "herda os arquivos dela", "Vale para código também"). A 14 (Tabela 3) deixa a filha herdar os arquivos da continuada e das ordens do mesmo trabalho, código também. Parágrafo "O que o furo 1 muda no dia a dia": a frase "nada precisa ser juntado" agora vale também para código, e diz que na volta 3 não valia. Parágrafo "A ordem que continua outra": o item "o que herda". Tabela 6 (as linhas da continuação), Tabelas 7, 9 e 12. Prova: Tabela 37, caso 1</td>
+</tr>
+<tr>
+<td>M-v3-2</td>
+<td>"retomar uma parada sem 'Continua a ordem', e a 14 recusa se disser" era escolha, não consequência</td>
+<td>Resolvido pela sua resposta (D-945: "A ordem nova diz 'Continua a ordem X' também quando X está parada"). Parágrafo "Retomar uma ordem parada" reescrito (continuar de onde parou; refazer). A 14 aceita a parada como continuada, refaz a 17, a 18 e a 19 no ramo dela e confere que ele não andou (Tabela 3); a 16 diz que quem retoma escreve "Continua". Prova: Tabela 37, caso 2</td>
+</tr>
+<tr>
+<td>M-v3-3</td>
+<td>a marca "Entregue" não dizia que o agente terminou, e a escrita à mão que passasse nas três valia</td>
+<td>Consequência da D-935 ("a marca que ela mesma escreve"). Parágrafo "A marca Entregue": a marca ganha um selo, calculado só pela função das linhas do fim; a marca escrita à mão (sem selo, com selo que não bate, copiada de outra ordem) é recusada, mesmo que passe nas três; e está dito o que o selo não segura (quem quer enganar, D-925). Parágrafo novo "A marca e o fim do agente": a regra da gerente (só roda a entrega depois de o agente devolver o trabalho), o que a trava vê (só commits: o ramo que não anda, conferido ao abrir e de novo na entrega da filha) e o que não vê (o agente rodando sem gravar, os arquivos soltos na cópia dele). Tabelas 3, 6, 7, 9 e 12</td>
+</tr>
+<tr>
+<td>P-v3-1</td>
+<td>pelo mesmo critério, P-v4-1 virou erro e P-v5-2 "não sei"</td>
+<td>P-v5-2 virou erro E27, como P-v4-1: basta uma aspa que sai sem querer (Tabela 18). Tabela 13: volta 5 com 5 erros e 2 "não sei"; todas, 43 e 2. A introdução da seção 3, o parágrafo das "não sei" e o dos que saíram das trapaças; Tabela 11 (as aspas); o Resumo; na seção 7, a linha do P-v2-5 marcada</td>
+</tr>
+<tr>
+<td>P-v3-2</td>
+<td>B pela 11 estava "justa", mas foi escrita antes da D-937</td>
+<td>Tabelas 33 e 34: "forma", pela definição da própria tabela (como C pela 5, escrita antes da D-932). O "Em resumo" depois da Tabela 33; as Tabelas 30 e 32 marcadas; o Resumo: "uma delas (o inventário) também por falta justa"</td>
+</tr>
+<tr>
+<td>P-v3-3</td>
+<td>"a de 30/11" era de 01/12; "a de 03/12 montada em 03/12" estava cortado</td>
+<td>Parágrafo "A ordem cujo ramo é o ramo único": o inventário e a conferência dele (montadas em 30/11), a conferência do checkpoint de 01/12 (montada em 01/12, na pasta da junção) e a de 03/12. Tabela 31, a linha do P-v2-2. Conferido por programa: as quatro ordens cujo ramo é <code>obra-2026-10-26</code>, com a linha "Montada" de cada uma</td>
+</tr>
+<tr>
+<td>P-v3-4</td>
+<td>as aspas da D-897 eram o resumo do Livro, e não as palavras que você aprovou</td>
+<td>Trocadas pelas palavras do plano: 2.9, para o Fable 5.2, "só com autorização do Samuel, quando o Opus empacar; nunca em paralelo com outro agente", e "'Máximo' só por pedido do Samuel"; Adendo 1, B3, "Fable junto com outro agente". Na Tabela 1 (a 3), na Tabela 3 (a 15), na Tabela 31 (M-v2-1) e na seção 6 (os achados a mais). A frase da lista de 01/12, "Fable sem o número da autorização dele", fica: é da lista que você aprovou</td>
+</tr>
+<tr>
+<td>P-v3-5</td>
+<td>a 20 não dizia se "Tabelas 1 a 34" e "seções 1 a 7" contam, nem por que a "## Resumo" fica fora</td>
+<td>Tabela 5 (a 20) e o parágrafo novo "Citar pelo número: o que conta", como dedução: cada número escrito conta, sozinho ou em lista; o intervalo vale só pelas pontas (o motivo da D-918: a tabela 5 de 30/11); as seções contam pelo número do começo do título; a "## Resumo" fica fora, e nada mora só nela. Tabelas 9 e 12 (<code>secoes_do_relatorio</code> e <code>_cita</code>; a Central: 183 → 198)</td>
+</tr>
+<tr>
+<td>P-v3-6</td>
+<td>não dizia o texto que o <code>-S</code> procura, nem o que acontece se a linha do gancho mudar</td>
+<td>Tabela 6 (a linha "Ordem antiga") e o parágrafo novo "O começo da trava, sem depender de texto": o texto que o <code>-S</code> procuraria (<code>regras_dos_agentes.ordem gancho</code>); o caso real do ramo parado (a linha mudou em <code>9462cd36</code>, e o <code>-S</code> com a linha inteira acha <code>9462cd36</code>, e não <code>c74b9294</code>; rodei); a troca do <code>-S</code> pela leitura do arquivo como JSON, que não depende de texto; o que acontece em cada mudança. Tabelas 9 e 12</td>
+</tr>
+</tbody>
+</table>
+<p style="page-break-before: always"></p>
+
+<h3>Tabela 36 — A resposta de 07/12 (D-945), aplicada</h3>
+<p>As palavras: à pergunta da volta de um conserto de código, "e os que não terminaram ainda mas precisam continuar com outro agente?"; à proposta "quem continua uma ordem herda os arquivos dela e parte do ramo dela, quando ela estiver: entregue [...]; parada [...]. Nos dois casos, só um mexe por vez, e nada é juntado antes de passar na conferência. Antes de pedir a sua 'parada', a gerente confere que o agente anterior parou mesmo.": "ok".</p>
+<table>
+<thead>
+<tr>
+<th>o que a resposta diz</th>
+<th>onde entrou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quem continua pode ser a volta, a conferência ou o agente novo que retoma um trabalho não terminado</td>
+<td>Parágrafo "A ordem que continua outra" (a primeira frase); Tabela 7 ("Continua a ordem")</td>
+</tr>
+<tr>
+<td>"herda os arquivos dela", código também</td>
+<td>A 14 (Tabela 3): a exceção da continuação vale para qualquer arquivo da continuada e das ordens do mesmo trabalho; com ordem de outro trabalho, a regra geral. Item "o que herda"; parágrafo "O que o furo 1 muda no dia a dia". Tabela 37, caso 1</td>
+</tr>
+<tr>
+<td>"e parte do ramo dela"</td>
+<td>A 14: a partida tem a ponta da continuada na história e é a ponta dela, a ponta marcada da conferência dela ou um commit do ramo único (item "a partida"; Tabela 6, a linha "a partida da filha"). E a 9: a ordem que não diz "Continua" parte do ramo único (achado a mais desta volta, abaixo)</td>
+</tr>
+<tr>
+<td>"quando ela estiver: entregue"</td>
+<td>A 14: a marca "Entregue" com o selo do programa, e a 17, a 18 e a 19 refeitas até o commit dela (parágrafo "A marca Entregue"; Tabela 6)</td>
+</tr>
+<tr>
+<td>"parada"</td>
+<td>A 14 aceita a parada com a sua decisão no Livro como continuada, e refaz as três no ramo dela (D-930 sem exceção); a 16; parágrafo "Retomar uma ordem parada". Tabela 37, caso 2</td>
+</tr>
+<tr>
+<td>"A ordem nova diz 'Continua a ordem X' também quando X está parada"</td>
+<td>Parágrafo "Retomar uma ordem parada" (a frase contrária da volta 3 saiu e está marcada); a 16; Tabela 7</td>
+</tr>
+<tr>
+<td>"só um mexe por vez"</td>
+<td>A 14: nenhuma outra ordem da mesma pasta trabalhando, pela mesma função da 15 ("trabalhando" = aberta, sem "Entregue", não parada e não fechada). Duas filhas ao mesmo tempo: a segunda é recusada. Tabela 37, caso 3</td>
+</tr>
+<tr>
+<td>"nada é juntado antes de passar na conferência"</td>
+<td>A 14 não pede junção nenhuma para continuar. <strong>O que a trava não vê:</strong> a junção é feita pela gerente, fora dos pedidos que a trava confere (abrir agente, entregar, gravar na Central); se a gerente juntasse antes da conferência, a trava não saberia. Fica com a gerente e com o seu "sim" à junção. Dito no parágrafo "A ordem que continua outra" e aqui</td>
+</tr>
+<tr>
+<td>"Antes de pedir a sua 'parada', a gerente confere que o agente anterior parou mesmo"</td>
+<td>Regra da gerente. O que a trava vê: o ramo da parada não anda depois da partida da filha, conferido ao abrir e de novo na entrega da filha. O que não vê: o agente rodando sem gravar commit. Parágrafo "A marca e o fim do agente"</td>
+</tr>
+<tr>
+<td>amplia a D-929 ("o que divide é só a pasta do relatório") e a D-936 ("só ela é dividida")</td>
+<td>Dito no item "o que herda" e no parágrafo "A pasta do trabalho" (a pasta de dentro é outro trabalho; o que se divide são os arquivos, não a pasta). O "mesmo trabalho" continua sendo a pasta da ordem (D-936)</td>
+</tr>
+</tbody>
+</table>
+<h3>Tabela 37 — A prova 10: os três casos novos (de papel)</h3>
+<p>Os três são de papel: nenhum aconteceu ainda, porque a trava não está ligada. Os nomes das pastas e das ordens são inventados para o exemplo; os commits são letras. Em todos, as ordens estão no jeito novo (escritas pelo <code>montar</code>, gravadas depois de a trava ligar), e as conferências 1 a 13 passam; aqui só aparecem as que decidem o caso.</p>
+<table>
+<thead>
+<tr>
+<th>caso</th>
+<th>as ordens</th>
+<th>o que a trava confere</th>
+<th>resultado</th>
+<th>na volta 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. A volta de um conserto que mexe de novo em <code>core/filtros.py</code></td>
+<td><strong>X</strong> = <code>relatorios/conserto-filtro/ORDEM.md</code> (conserto; Pode mexer: <code>core/filtros.py</code>, <code>tests/test_filtros.py</code>, <code>relatorios/conserto-filtro/relatorio.md</code>), com a marca "Entregue" do programa no commit <code>x</code>. <strong>C</strong> = <code>relatorios/conserto-filtro/ORDEM-conferencia.md</code>, continua X, entregue no commit <code>c</code> (achou defeito). <strong>V</strong> = <code>relatorios/conserto-filtro/ORDEM-volta2.md</code>, "Continua a ordem" X, com os mesmos três arquivos no Pode mexer, partida <code>c</code>, cópia e ramo próprios</td>
+<td>14: X existe no ramo único; mesma pasta; o selo de X bate; a 17, a 18 e a 19 passam no ramo de X até <code>x</code>, e o ramo de X está em <code>x</code>; a partida <code>c</code> é a ponta marcada de C (entregue, mesma pasta, as três passam) e tem <code>x</code> na história; nenhuma ordem da pasta trabalhando; <code>core/filtros.py</code> em comum com X: herdado (D-945); nenhuma ordem de outro trabalho aberta com esse arquivo. 9: cópia e ramo diferentes dos de X e de C. 15: ninguém mais na cópia de V. Na entrega de V: 17 (só os três), 18, 19, e o ramo de X ainda em <code>x</code></td>
+<td><strong>passa, sem junção</strong></td>
+<td>recusada pela 14 (<code>core/filtros.py</code> fora da pasta do relatório) até a gerente juntar X: é o M-v3-1</td>
+</tr>
+<tr>
+<td>1, variante</td>
+<td>o mesmo, mas uma ordem de <strong>outro trabalho</strong>, aberta, tem <code>core/filtros.py</code> no Pode mexer</td>
+<td>14: arquivo em comum com ordem de outro trabalho</td>
+<td>recusada (a regra geral, D-891)</td>
+<td>recusada</td>
+</tr>
+<tr>
+<td>2. Um agente novo que continua uma ordem parada</td>
+<td><strong>V</strong> (do caso 1) ficou <strong>parada</strong>: a linha "Parada" com a data e o número da sua decisão, que está no Livro com a mesma data e cita o caminho de V; o ramo de V está em <code>p</code>; a gerente conferiu que o agente de V parou. <strong>R</strong> = <code>relatorios/conserto-filtro/ORDEM-volta3.md</code>, "Continua a ordem" V, com os mesmos três arquivos, partida <code>p</code></td>
+<td>14: V existe; mesma pasta; a parada vale (a decisão no Livro, a data, o caminho); a 17, a 18 e a 19 passam no ramo de V até <code>p</code>; a partida é a ponta <code>p</code>; nenhuma ordem da pasta trabalhando (V parada; X e C entregues); herda os arquivos de V e de X. Na entrega de R: o ramo de V ainda em <code>p</code> (se andou: "o agente anterior não tinha terminado")</td>
+<td><strong>passa, com "Continua a ordem"</strong></td>
+<td>recusada pela 14 dos dois jeitos: com "Continua" (a parada não tinha a marca "Entregue") e sem (a pasta tinha X e C abertas). O trabalho não continuava: é o M-v3-2</td>
+</tr>
+<tr>
+<td>2, variante a</td>
+<td>a parada é a <strong>primeira</strong> ordem do trabalho, sozinha na pasta (<code>relatorios/outro-conserto/ORDEM.md</code>, ponta <code>q</code>), e a retomada, na mesma pasta, <strong>não</strong> diz "Continua a ordem", com partida <code>q</code></td>
+<td>14: a pasta não está ocupada (a parada não conta) e a parada não reserva arquivo: passaria sem refazer as três no ramo da parada. 9: a partida <code>q</code> não está no ramo único</td>
+<td>recusada pela 9 (achado a mais desta volta). Com "Continua a ordem", passa como no caso 2</td>
+<td>passava, sem conferir o ramo da parada (era o jeito que a volta 3 mandava)</td>
+</tr>
+<tr>
+<td>2, variante b</td>
+<td>R <strong>sem</strong> "Continua a ordem" e com partida <code>p</code>, na pasta do caso 1</td>
+<td>14: a pasta está ocupada (X e C abertas, entregues); 9: a partida não está no ramo único</td>
+<td>recusada</td>
+<td>recusada pela 14</td>
+</tr>
+<tr>
+<td>2, variante c</td>
+<td>a linha "Parada" de V sem a sua decisão no Livro</td>
+<td>16: a marca não vale, V continua aberta e trabalhando; 14: V não está entregue nem parada, e "uma por vez"</td>
+<td>recusada, dizendo por quê</td>
+<td>recusada</td>
+</tr>
+<tr>
+<td>3. Duas filhas da mesma ordem ao mesmo tempo</td>
+<td>X entregue (caso 1). <strong>C</strong> (a conferência) aberta e trabalhando, sem marca. <strong>V</strong> (a volta) tenta abrir, "Continua a ordem" X</td>
+<td>14: C, da mesma pasta, está trabalhando (aberta, sem "Entregue", não parada e não fechada)</td>
+<td><strong>V recusada</strong> ("a ordem <code>ORDEM-conferencia.md</code> deste trabalho ainda está trabalhando: só um mexe por vez")</td>
+<td>recusada (era o "uma por vez" da D-929)</td>
+</tr>
+<tr>
+<td>3, variante</td>
+<td>o mesmo com X <strong>parada</strong>, e duas retomadas ao mesmo tempo</td>
+<td>14: a primeira retomada está trabalhando</td>
+<td>a segunda recusada</td>
+<td>não se aplicava (a volta 3 não deixava continuar a parada)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Em resumo:</strong> a volta de um conserto que mexe no mesmo arquivo de código passa sem junção; o agente novo que continua uma ordem parada passa com "Continua a ordem", e é recusado sem ele; duas filhas da mesma ordem ao mesmo tempo, a segunda é recusada. É o que a D-945 diz na prova dela ("a volta de um conserto que mexe no mesmo arquivo de código da ordem entregue abre sem junção; o agente que continua uma ordem parada, com 'Continua a ordem X', abre e herda os arquivos; duas filhas da mesma ordem ao mesmo tempo, recusadas"). Nas quatro ordens reais das Tabelas 33 e 34 nenhuma célula muda: elas só mexem na pasta do relatório e continuam ordens entregues; a volta 2 partiu de <code>30acaf20</code>, um commit do ramo único com a volta 1 na história (rodei), e a nova regra da partida aceita.</p>
+<p><strong>Achados a mais desta volta (meus, fora dos 9):</strong></p>
+<ul>
+<li><strong>A partida de quem não continua nenhuma ordem (a 9).</strong> Sem isso, a gerente que esquecesse de escrever "Continua a ordem" ao retomar a primeira ordem de um trabalho, parada e sozinha na pasta, abriria o agente a partir do ramo da parada sem a trava refazer as três nele, e uma junção esquecida ali chegaria ao ramo único escondida (Tabela 37, caso 2, variante a). A 9 passa a recusar a ordem sem "Continua" cuja partida não está no ramo único (D-930: "Quem junta é a gerente, antes de abrir"). Dedução minha; se for escolha sua, vira pergunta.</li>
+<li><strong>A partida de quem continua pode ser um commit do ramo único.</strong> A volta 2 partiu de <code>30acaf20</code>, a junção que a gerente fez da volta 1 e da conferência dela (rodei: está no ramo único e tem as duas na história). A regra da partida aceita, junto da ponta da continuada e da ponta marcada da conferência dela.</li>
+<li><strong>A linha do gancho já mudou uma vez no próprio ramo parado</strong> (<code>9462cd36</code>, rodei). É o caso real do P-v3-6, e por isso a lista troca o <code>-S</code> pela leitura do JSON.</li>
+<li><strong>A trava refaz a 17, a 18 e a 19 também na parada</strong>, e não só na entregue: a parada nunca teve a entrega conferida, e a filha leva o ramo dela até o ramo único (a D-930, sem exceção).</li>
+<li><strong>O programa que grava os três formatos parte a tabela em toda barra vertical,</strong> mesmo escapada; por isso, nas tabelas deste relatório, a barra vertical está escrita por extenso. Não mexi no programa (fora do Pode mexer).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 07/12/2026 às 17:54</p>
 </body>
 </html>
