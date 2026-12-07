@@ -959,3 +959,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 07/12/2026 | **"Pode" à conferência da volta 3 da lista enxuta (D-944).** Ele: "ok". | chat | Samuel |
 | 07/12/2026 | **Quem continua uma ordem entregue ou parada herda os arquivos dela e parte do ramo dela, também em código (D-945).** Ele: "e os que não terminaram ainda mas precisam continuar com outro agente?" · "ok". | chat | Samuel |
 | 07/12/2026 | **"Pode" à volta 4 da lista enxuta (D-946).** Ele: "pode". | chat | Samuel |
+| 07/12/2026 | **A lista das tabelas citadas vai num bloco que abre e fecha na aba da Central, fechado (D-947).** Ele: "Essa lista pode ser uma informação oculta com dropdows que eu abro e leio se quiser conferir, mas não fica explicito na resposta, mas fica em um dropdowns dentro daquela leitura." | chat | Samuel |
