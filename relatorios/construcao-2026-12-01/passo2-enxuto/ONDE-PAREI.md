@@ -678,7 +678,7 @@ ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enx
 
 ## Situação agora (volta 5)
 
-Em andamento: leitura feita; falta aplicar a D-947, os 5 achados, o caso novo da Tabela 37, a célula de D e a seção 9.
+Entregue à gerente: ver "Situação (fim da volta 5)", no fim desta seção.
 
 ## Prova de leitura (volta 5)
 
@@ -740,3 +740,62 @@ disso muda aqui: só esta pasta é gravada. Onde a volta 4 e a D-947 dizem coisa
 Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
 Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente,
 com o bloco que abre e fecha (D-947) e o pedido do "sim" dele à lista.
+
+### Situação (fim da volta 5)
+
+Pronto para a gerente: `lista-enxuta.md` e `.html` regravados por `relatorio.gravar`; o `.pdf` (72 páginas; olhei como
+imagem as páginas 59, 67, 69 e 71: a célula de D, o caso 4 da Tabela 37 e as Tabelas 38 e 39) fica na pasta da cópia, fora
+do git. O relatório tem o Resumo e as seções 1 a 9; a seção 9 é nova, com as Tabelas 38 (os 5 achados) e 39 (os 7 itens da
+D-947). Conferido por programa: Tabelas 1 a 39 sem buraco; todas as tabelas com o mesmo número de colunas em cada linha; as
+somas da Tabela 12 (1.869 e 1.480; a Central, 200 e 189).
+
+**Atenção para o bloco da aba (D-947; troca a atenção da volta 4, que fica como registro).** A citação mora só no bloco que
+abre e fecha; o resumo do alto e as explicações ficam livres. O bloco tem uma linha por seção e por tabela, com o número e o
+que ela mostra (a leitura da gerente na linha da D-947): as seções 1 a 9 e as Tabelas 1 a 39, uma por uma (as
+"continuação" das Tabelas 9, 12, 19, 29 e 33 têm o mesmo número e não precisam de linha própria). A "## Resumo" fica fora.
+
+## Como cumpri cada decisão (volta 5)
+
+- **D-947 (o bloco que abre e fecha):** a 20 confere só o bloco (Tabela 5); a lista única com um lugar só; a regra dos
+  pedaços (o pedaço que mexe no bloco ou no campo do relatório é recusado; o que refaz uma pergunta passa); o intervalo dito
+  como linha do Livro, e não como palavra dele; o "fechado por padrão" dito como coisa da página; Tabelas 8, 9, 11, 12, 14,
+  16, 17 e 19, o Resumo e as Tabelas 31 e 32 acompanham. Prova: Tabela 39, uma linha por item da conferência.
+- **D-945 e D-929 (só um mexe por vez; a ordem diz qual continua):** a regra de uma filha só, como dedução, com o caso real
+  das ordens das voltas 3 e 4 e o caso 4 de papel (Tabela 37). Prova: Tabela 38, M-v4c-2.
+- **D-938 (antigas não contam; "a gerente passa só essa"; continuar ou refazer):** a célula de D refeita, passando só B; a
+  parada não conta como filha, para o refazer continuar possível, e o que a trava não vê disso dito. Prova: Tabelas 33 e 38.
+- **D-918, D-928, D-939:** continuam valendo no bloco (a D-947 amplia a D-939); o "pelo número" e a "## Resumo" fora.
+- **D-930, D-926, D-949:** nenhuma junção; esta volta abriu com o "pode" próprio (D-949).
+- **D-815:** sou agente novo; comecei por esta ficha.
+- **E27 (não perguntar de novo):** nenhuma pergunta nova. Procurei no Livro (D-815, D-891, D-897, D-907, D-917 a D-949)
+  antes de cada dedução; a ordem já diz que a regra da fila e o "só o bloco conta" são consequência das palavras dele.
+- **E29 (o escrito bate com o código e o git):** as partidas e pontas usadas na célula de D rodadas de novo nesta volta; a
+  documentação dos ganchos lida de novo; os testes da 20 que mudam, pelo que li do arquivo.
+- **Prova de comportamento em `tests/test_decisoes.py`:** não se aplica: nenhum código mudou; a prova desta ordem é o
+  relatório (seção 9, Tabelas 33 e 37).
+- **Nenhum commit fora do meu ramo; todos com `[skip ci]`; nenhuma junção; nada apagado; nenhuma janela aberta.**
+
+## Ressalvas (volta 5)
+
+- São deduções minhas, ditas no relatório: só o bloco conta (e não também o resumo); uma filha só; a parada não conta como
+  filha; a partida sem a saída da ponta de outra ordem da mesma pasta; "e das outras ordens do mesmo trabalho" no que se
+  herda; o pedaço que mexe no campo do relatório recusado (achado a mais); "a '## Resumo' fica fora".
+- **A mais discutível é a parada não contar como filha.** É o que deixa o "refazer" da D-938 abrir; o preço é que a trava
+  não distingue "refazer" de um engano da gerente que erre o nome e a partida juntos (dito no relatório). Se a gerente ou o
+  conferente acharem que é escolha do Samuel, vira pergunta.
+- O nome do campo do bloco não existe ainda: é da página da Central, que a gerente monta quando a trava ligar (D-947).
+- Os testes da 20 que mudam: pelo que li de `tests/test_ordem_resumo.py` (1-56, 88-100, 118-156); não li o corpo de
+  `test_gravar_por_arquivo` nem o do gancho de verdade.
+- O tamanho (perto de 1.480) continua estimativa bloco a bloco, com 15% de folga.
+- Não rodei nenhum teste: nenhum achado desta volta precisou.
+
+## Perguntas para o Samuel (volta 5)
+
+Nenhuma. A D-947 respondeu a do bloco; a regra da fila e o "só o bloco conta" são consequência das palavras dele (a ordem
+já disse); o resto é detalhe técnico, dito como dedução no relatório.
+
+## Pastas deixadas fora do projeto (volta 5; nada apaguei)
+
+- `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\volta5\`: `leitura\` (`ordem.py` de `18e37637`, cópia
+  de leitura), `prog\` (`conferir.py`, `gravar.py`, `paginas.py`) e `paginas\` (páginas do PDF como imagem). As pastas
+  `volta3\`, `volta4\`, `conf-volta3\` e `conf-volta4\` ao lado são de outros agentes: não mexi.
