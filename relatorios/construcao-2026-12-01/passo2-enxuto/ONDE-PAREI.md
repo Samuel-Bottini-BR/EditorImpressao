@@ -388,7 +388,7 @@ por esta ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\p
 
 ## Situação agora (volta 3)
 
-Em andamento: leitura feita; aplicando as cinco respostas de 07/12 e os 10 achados no relatório.
+Entregue à gerente: ver "Situação (fim da volta 3)", no fim desta seção.
 
 ## Prova de leitura (volta 3)
 
@@ -452,3 +452,65 @@ diferentes, vale a resposta.
 Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
 Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente,
 com a pergunta do "sim" dele à lista.
+
+### Situação (fim da volta 3)
+
+Pronto para a gerente: `lista-enxuta.md` e `.html` regravados por `relatorio.gravar`; o `.pdf` (53 páginas; olhei como
+imagem as páginas 1, 4, 46, 49, 51 e 53) fica na pasta da cópia, fora do git (o `.gitignore` tira `*.pdf`). O relatório
+tem o Resumo e as seções 1 a 7; a seção 7 é nova, com as Tabelas 31 (os 10 achados) e 32 (as cinco respostas), e a prova
+10 refeita (Tabelas 33 e 34). **Títulos que o texto da aba da Central tem de citar:** as sete seções "##" (1 a 7) e as
+Tabelas 1 a 34 (mais as "continuação" das Tabelas 9, 12, 19, 29 e 33, que têm o mesmo número). Conferido por programa:
+Tabelas 1 a 34 sem buraco.
+
+## Como cumpri cada decisão (volta 3)
+
+- **D-935 ("entregue" é a marca da trava, sem junção):** a 14 reescrita (Tabela 3); o parágrafo "A marca Entregue" diz
+  como é, onde fica, quem escreve (só o programa da entrega, quando a 17, a 18 e a 19 passam) e como a 14 confere (refaz as
+  três e confere que o ramo não andou); a linha da Tabela 6 trocada; o "juntada" corrigido no parágrafo depois da Tabela 5,
+  nas Tabelas 3, 6 e 29, na recusa de B "justa em 02/12" e no resumo. Prova: Tabela 33, B e D passam na 14 sem junção.
+- **D-936 (a pasta da ordem):** a 1 e a 14; o parágrafo "A pasta do trabalho" diz o que acontece com uma ordem guardada fora
+  de uma pasta de trabalho (solta, numa pasta ocupada, numa pasta só com antigas, a pasta de cima); o modelo
+  `relatorios/<serviço>/ORDEM*.md` (aceita `ORDEM.md` e `ORDEM-….md`). Sem campo novo. Prova: Tabela 33, D pela 14.
+- **D-937 (o tipo do trabalho conferido):** a 9 (a linha do tipo) e a 11 (um dos oito, sem "conferencia", igual ao da
+  continuada). Os quatro erros de quem confere ditos para o serviço da tabela de erros, com os parentes E14, E16 e E10;
+  `erros.json` e o catálogo não foram tocados. Prova: Tabela 33, B recusada pela 11.
+- **D-938 (antigas não contam; três estados):** a 14 e a 16; o parágrafo "As ordens antigas" diz como o git diz quando cada
+  ordem entrou (o commit da ligação pelo `-S` no `.claude/settings.json`; `ls-tree --object-only` contra `hash-object`,
+  rodados); a marca "Parada" ligada ao número no Livro (existe, mesma data, a linha cita a ordem); a marca sem decisão dele
+  não vale (a ordem continua aberta e a trava diz por quê); retomar = ordem nova. As dez do passo 2: paradas e antigas.
+  A pergunta 4 saiu.
+- **D-939 (o resumo e as explicações):** a 20 reescrita com os quatro lugares de `ONDE_O_RESUMO_CITA`, uma lista só para o
+  que conta e para o pedaço recusado; Tabelas 8, 9, 11 e 12 (a Central: 183).
+- **D-897 (as condições do Fable e do máximo):** a 3 (autorização e pedido pelo número da decisão, como o "sim") e a 15 (o
+  Fable trabalhando sozinho). O "quando o Opus empacar" dito como o que a trava não vê.
+- **D-924, D-927 (achado M-v2-2):** a pergunta 2 saiu; a 7 aceita `commit:caminho` e endereço no Guia.
+- **D-926, D-930, D-934:** nenhum "sim" emprestado; nenhuma junção; só caça a erro, nada de truque. Nenhum commit fora do
+  meu ramo; todos com `[skip ci]`.
+- **E27 (não perguntar de novo):** nenhuma pergunta nova. Antes de cada dedução, procurei no Livro (D-815, D-891, D-897,
+  D-907, D-917 a D-941) e na lista de 01/12; onde as palavras dele já decidiam (as leituras do Guia, o Fable), não virou
+  pergunta.
+- **Prova de comportamento em `tests/test_decisoes.py`:** não se aplica: nenhum código mudou; a prova desta ordem é o
+  relatório (seção 7 e a prova 10).
+
+## Ressalvas (volta 3)
+
+- O tamanho (perto de 1.440) continua estimativa bloco a bloco, com 15% de folga.
+- São deduções minhas, ditas no relatório: o formato das marcas "Entregue" e "Parada" e quem as escreve; "trabalhando" para
+  o Fable (aberta, sem "Entregue", não parada); o mesmo jeito do Fable para o máximo; o tipo igual ao da continuada; a ordem
+  antiga reescrita passar a contar; retomar a parada sem "Continua a ordem"; julgar cada ordem da prova 10 no momento em
+  que foi aberta. Nenhuma muda o que o Samuel vê; se a gerente achar que alguma é escolha dele, vira pergunta.
+- Três achados ficaram "não sei" (P-v5-2, P-v5-4, P-v5-6), com a dúvida escrita; vão para o serviço da tabela de erros.
+- Não rodei nenhum teste e não fiz a cópia descartável: nenhum achado desta volta precisou.
+- Os pedidos de abrir os agentes das quatro ordens não consigo ver; a prova 10 julga a 1, a 2 e a 3 pelo que a ordem diz.
+
+## Perguntas para o Samuel (volta 3)
+
+Nenhuma. As cinco perguntas da volta 2 foram respondidas em 07/12 (D-935 a D-939), e o que sobrou é detalhe técnico das
+palavras dele, dito como dedução no relatório.
+
+## Pastas deixadas fora do projeto (volta 3; nada apaguei)
+
+- `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\volta3\`: `leitura\` (cópias de leitura do ramo
+  parado: `ordem.py`, a lista de 01/12 e as conferências das voltas 2 a 5 do passo 2), `prog\` (os programinhas de leitura
+  e de troca de texto: `ordens.py`, `trocar.py`, `trocas1.py` a `trocas4.py`, `secao7.md`, `gravar.py`) e `paginas\`
+  (páginas do PDF como imagem).
