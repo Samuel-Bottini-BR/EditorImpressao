@@ -955,3 +955,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 07/12/2026 | **O Kaique já instalou a versão 1.1.0** (pergunta aberta desde 30/11). Ele: "sim". | chat | Samuel |
 | 07/12/2026 | **A caixinha "Testes à distância" das Configurações também não liga nada até o conserto (D-943).** Ele: "sim, não deve ligar nada." | chat | Samuel |
 | 07/12/2026 | **A aba da tabela de erros na Central fica como está por enquanto** (é uma lista, não uma tabela). Ele: "o que tem ali não é uma tabela, e sim uma lista, mas pode continuar assim por enquanto". | chat | Samuel |
+| 07/12/2026 | **"Pode" à conferência da volta 3 da lista enxuta (D-944).** Ele: "ok". | chat | Samuel |
