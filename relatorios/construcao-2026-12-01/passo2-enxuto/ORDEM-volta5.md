@@ -71,8 +71,8 @@ enxuta" da Central e pergunta o "sim" dele à lista. Nada muda no programa do Ka
 ## Cabeçalho
 - **Papel do agente:** `pesquisador` (novo). Começa pelo ONDE-PAREI das voltas 1 a 4 (D-815).
 - **Tipo de serviço:** investigacao.
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta5` (a gerente cria depois do
-  "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta5` (criada pela gerente em
+  07/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta5-2026-12-07`, saindo de `ee2d3849` (a ponta da conferência da volta 4).
 - **Commit de partida:** `ee2d3849`.
 - **Modelo e esforço:** Opus 5.5, esforço alto (investigar, D-897).
@@ -113,7 +113,7 @@ sobrarem (só escolha de verdade, sem resposta no Livro, no formato do CLAUDE.md
 **Resumo (para o Samuel):** um agente novo, só lendo, põe no relatório o bloco que abre e fecha na Central e conserta os 5
 problemas da conferência. Depois, um conferente novo confere, com o seu "pode".
 **Crítica do plano:** não se aplica: o agente crítico só existe a partir do passo 5 da construção.
-**"Sim" do Samuel:** o pedido desta ordem vem da D-947. **"Pode": ainda não dado.**
+**"Sim" do Samuel:** o pedido desta ordem vem da D-947. **"Pode" dado: D-949** (Samuel, 07/12): "Pode. E se a conferência da volta 5 achar só pequenos, não abre volta 6: vai para a Central com o pedido do meu sim, e os pequenos vão para a ordem do escritor."
 
 ## Entrega
 O relatório nos três formatos e a resposta à gerente: as duas tabelas da seção 9, o caso novo e a célula de D, o que leu
