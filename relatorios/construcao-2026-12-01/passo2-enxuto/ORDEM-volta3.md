@@ -104,8 +104,8 @@ enxuta" da Central, com um texto que cita todas as seções e tabelas (D-918, D-
 ## Cabeçalho
 - **Papel do agente:** `pesquisador` (novo). Começa pelo ONDE-PAREI das voltas 1 e 2 (D-815).
 - **Tipo de serviço:** investigacao.
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta3` (a gerente cria depois do
-  "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta3` (criada pela gerente em
+  07/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta3-2026-12-07`, saindo de `2945bdd1` (a ponta da conferência da volta 2).
 - **Commit de partida:** `2945bdd1`.
 - **Modelo e esforço:** Opus 5.5, esforço alto (investigar, D-897; o mesmo das voltas 1 e 2).
@@ -166,7 +166,7 @@ formatos (`relatorio.gravar`) → commit e push no ramo próprio a cada passo �
 hoje e com os 10 achados da conferência, e devolve as suas regras do Fable e do "máximo". Depois, um conferente novo
 confere, com o seu "pode".
 **Crítica do plano:** não se aplica: o agente crítico só existe a partir do passo 5 da construção.
-**"Sim" do Samuel:** o pedido desta ordem vem das respostas dele de 07/12 (D-935 a D-939). **"Pode": ainda não dado.**
+**"Sim" do Samuel:** o pedido desta ordem vem das respostas dele de 07/12 (D-935 a D-939). **"Pode" dado: D-940** (Samuel, 07/12, à pergunta "Posso abrir o agente?"): "pode abrir".
 
 ## Entrega
 O relatório nos três formatos e a resposta à gerente: o que mudou (as duas tabelas da seção 7), a prova 10 refeita, o que
