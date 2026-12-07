@@ -528,7 +528,7 @@ ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enx
 
 ## Situação agora (volta 4)
 
-Em andamento: leitura feita; aplicando a D-945 e os 9 achados no relatório.
+Entregue à gerente: ver "Situação (fim da volta 4)", no fim desta seção.
 
 ## Prova de leitura (volta 4)
 
@@ -592,3 +592,75 @@ pasta é gravada. Onde a volta 3 e a D-945 dizem coisas diferentes, vale a D-945
 Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
 Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente,
 com a pergunta do "sim" dele à lista.
+
+### Situação (fim da volta 4)
+
+Pronto para a gerente: `lista-enxuta.md` e `.html` regravados por `relatorio.gravar`; o `.pdf` (62 páginas; olhei como
+imagem as páginas 1, 8, 13, 52, 57, 58, 59 e 61) fica na pasta da cópia, fora do git (o `.gitignore` tira `*.pdf`). O
+relatório tem o Resumo e as seções 1 a 8; a seção 8 é nova, com as Tabelas 35 (os 9 achados), 36 (a D-945) e 37 (os três
+casos novos da prova 10). **Títulos que o texto da aba da Central tem de citar:** as oito seções "##" (1 a 8) e as Tabelas
+1 a 37 (mais as "continuação" das Tabelas 9, 12, 19, 29 e 33, que têm o mesmo número). Conferido por programa: Tabelas 1 a
+37 sem buraco; todas as tabelas com o mesmo número de colunas em cada linha; as somas da Tabela 12 (1.869 e 1.486; a
+Central, 200 e 198). **Atenção para o texto da aba (P-v3-5):** pela dedução desta volta, o intervalo "Tabelas 1 a 37" só
+cita a 1 e a 37; o texto precisa escrever os números (uma lista "Tabelas 1, 2, 3, …, 37" vale).
+
+## Como cumpri cada decisão (volta 4)
+
+- **D-945 (quem continua herda os arquivos e o ramo; entregue ou parada; um por vez; nada juntado antes da conferência;
+  a gerente confere que o anterior parou):** a 14 reescrita (Tabela 3), com os arquivos herdados (código também), a
+  parada como continuada, a partida da filha e o ramo que não anda, conferido ao abrir e na entrega da filha; os
+  parágrafos "O que o furo 1 muda no dia a dia", "A ordem que continua outra", "A marca e o fim do agente" e "Retomar uma
+  ordem parada"; a 16; Tabelas 6, 7, 9 e 12. O que a trava não vê (a junção da gerente; o agente rodando sem gravar)
+  está dito. Prova: Tabela 36 (cada parte da resposta e onde entrou) e Tabela 37 (os três casos de papel, com variantes).
+- **D-935 ("a marca que ela mesma escreve"; achado M-v3-3):** o selo, e a marca escrita à mão recusada mesmo passando nas
+  três; o que o selo não segura dito com todas as letras. Prova: parágrafo "A marca Entregue" e Tabela 35.
+- **D-936 (a pasta da ordem):** continua sendo o "mesmo trabalho"; dito que a D-945 amplia o que se divide (os arquivos,
+  não a pasta). Parágrafo "A pasta do trabalho".
+- **D-938 (antigas não contam; parada):** o começo da trava lido no JSON, sem depender do texto do gancho (P-v3-6), com o
+  caso real de `9462cd36` (rodei); a parada como continuada (D-945).
+- **D-918, D-928, D-939 (o resumo cita tudo, pelo número):** o que conta como citar pelo número, como dedução (P-v3-5);
+  as seções e as Tabelas 1 a 37 que o texto da aba tem de citar estão acima.
+- **D-897, D-891 (Fable e máximo):** as palavras do plano entre aspas, no lugar do resumo do Livro (P-v3-4).
+- **D-930 (agente nunca junta):** nenhuma junção nesta volta; a trava refaz a 17, a 18 e a 19 também no ramo da parada,
+  para nenhuma junção chegar escondida.
+- **D-926, D-946:** esta volta abriu com o "pode" próprio (D-946); nenhum "sim" emprestado.
+- **D-815:** sou agente novo; comecei pelo ONDE-PAREI das voltas 1 a 3.
+- **E27 (não perguntar de novo):** nenhuma pergunta nova. As duas que a conferência da volta 3 pedia foram respondidas
+  pela D-945. Antes de cada dedução, procurei no Livro (D-815, D-891, D-897, D-907, D-917 a D-946).
+- **Prova de comportamento em `tests/test_decisoes.py`:** não se aplica: nenhum código mudou; a prova desta ordem é o
+  relatório (seção 8, Tabelas 35 a 37).
+- **Nenhum commit fora do meu ramo; todos com `[skip ci]`; nenhuma junção; nada apagado; nenhuma janela aberta.**
+
+## Ressalvas (volta 4)
+
+- São deduções minhas, ditas no relatório: o selo da marca "Entregue"; a partida de quem continua (a ponta da continuada,
+  a ponta marcada da conferência dela ou um commit do ramo único); a partida no ramo único para quem não continua (a 9,
+  achado a mais); refazer as três no ramo da parada; "refazer" uma parada como continuar a ordem anterior a ela; o começo
+  da trava lido no JSON em vez do `-S`; o que conta como citar pelo número (o intervalo só pelas pontas; as seções pelo
+  número do começo do título; a "## Resumo" fora). **A mais discutível é o intervalo:** se a gerente ou o conferente
+  acharem que é escolha do Samuel, e não consequência do motivo da D-918, vira pergunta (o texto está pronto para isso no
+  relatório).
+- O tamanho (perto de 1.490) continua estimativa bloco a bloco, com 15% de folga.
+- Os três casos da Tabela 37 são de papel: nomes e commits inventados. Nas quatro ordens reais das Tabelas 33 e 34, a
+  única coisa que conferi de novo no git foi a partida da volta 2 (`30acaf20`: no ramo único, com a volta 1 e a
+  conferência dela na história).
+- O selo segura descuido, não má intenção (D-925): dito no relatório.
+- Não rodei nenhum teste: nenhum achado desta volta precisou.
+
+## Perguntas para o Samuel (volta 4)
+
+Nenhuma. As duas que a conferência da volta 3 pedia foram respondidas em 07/12 (D-945); o resto é detalhe técnico das
+palavras dele, dito como dedução no relatório.
+
+## Pastas deixadas fora do projeto (volta 4; nada apaguei)
+
+- `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\volta4\`: `leitura\` (cópias de leitura do ramo
+  parado: `ordem.py`, `settings.json`, `linha.txt`), `prog\` (os programinhas de leitura e de gravação: `ligacao.py`,
+  `conferir.py`, `gravar.py`, `paginas.py`) e `paginas\` (páginas do PDF como imagem). As pastas `volta3\` e
+  `conf-volta3\` ao lado são dos agentes da volta 3 e da conferência dela: não mexi.
+
+## Ideias para a Lista de espera / Bugs para a Lista de bugs (volta 4)
+
+- **Bug (do `relatorio.py`, fora do meu Pode mexer):** a tabela é partida em toda barra vertical, mesmo escapada (`\|`),
+  porque o programa separa as células com um `split("|")` simples (linhas 105 e 111). Uma célula com barra vertical
+  dentro de código quebra a tabela no `.html` e no `.pdf`. Contornei escrevendo "barra vertical" por extenso.
