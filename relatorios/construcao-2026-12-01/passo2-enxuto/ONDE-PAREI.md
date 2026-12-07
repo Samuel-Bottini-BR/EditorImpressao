@@ -514,3 +514,81 @@ palavras dele, dito como dedução no relatório.
   parado: `ordem.py`, a lista de 01/12 e as conferências das voltas 2 a 5 do passo 2), `prog\` (os programinhas de leitura
   e de troca de texto: `ordens.py`, `trocar.py`, `trocas1.py` a `trocas4.py`, `secao7.md`, `gravar.py`) e `paginas\`
   (páginas do PDF como imagem).
+
+
+---
+
+# Volta 4 (07/12/2026) — a lista enxuta com a D-945 e os 9 achados da conferência da volta 3
+
+Agente: pesquisador **novo** (Opus 5.5, esforço alto; D-946). Não fiz as voltas 1 a 3 nem as conferências; começo por esta
+ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta4`, ramo
+`passo2-enxuto-volta4-2026-12-07`, partida `b74f0799` (a ponta da conferência da volta 3). Ordem:
+`relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta4.md` (lida na pasta principal, só leitura). Continua a ordem
+`passo2-enxuto/ORDEM-volta3.md`. Nada de código muda; nenhuma junção; nada apagado.
+
+## Situação agora (volta 4)
+
+Em andamento: leitura feita; aplicando a D-945 e os 9 achados no relatório.
+
+## Prova de leitura (volta 4)
+
+| arquivo | linhas | quanto li |
+|---|---|---|
+| `passo2-enxuto/ORDEM-volta4.md` (pasta principal) | 131 | inteira |
+| `passo2-enxuto/ORDEM-volta3.md` (pasta principal) | 175 | inteira |
+| `.claude/agents/pesquisador.md` | 136 | inteiro |
+| `CLAUDE.md` | 864 | inteiro (veio no começo da conversa) |
+| `memoria/INDICE.md` | 122 | inteiro |
+| `passo2-enxuto/lista-enxuta.md` em `b74f0799` | 763 | inteiro, em três partes (1-259, 260-519, 520-763) |
+| `passo2-enxuto/ONDE-PAREI.md` em `b74f0799` | 516 | inteiro, em duas partes (1-259, 260-516) |
+| `passo2-enxuto/conferencia-volta3.md` em `b74f0799` | 237 | inteira |
+| `regras_dos_agentes/ordem.py` em `18e37637` (por `git show`) | 1.869 | só os trechos que os achados pedem: `_normal` 207-211, `ONDE_O_RESUMO_CITA` até `conferir_resumo` 1590-1666 |
+| `.claude/settings.json` em `18e37637` | 16 | inteiro (a linha do gancho, para o P-v3-6) |
+| `docs/plano/CONSTRUCAO-2026-11-30.md` | 213 | as linhas com "Fable", "empacar" e "B3" (18, 54, 61, 200) e a 2.9 inteira (52-64), para o P-v3-4 |
+| `docs/plano/DECISOES.md` (pasta principal) | 1.236 | D-815, D-891, D-897, D-907, D-917 a D-946, as linhas inteiras |
+
+A mais, por precisar: o Cabeçalho e a linha "Montada" das ordens `ORDEM*.md` da pasta principal cujo ramo é o ramo único
+(por programa, para o P-v3-3); o `git log` do `.claude/settings.json` em `18e37637` e no ramo único, e o `-S` com dois textos
+(rodei, para o P-v3-6); a documentação dos ganchos do Claude Code (code.claude.com/docs/en/hooks, até o caractere 100.000:
+como o `matcher` é lido); o `relatorio.gravar` da cópia (346-370).
+
+**Não li:** `conferencia.md` e `conferencia-volta2.md` (nenhum achado desta volta os cita); o resto do `ordem.py` (as voltas
+2 e 3 e as conferências leram; nenhum achado pede mais); o `erros.json` (nenhum achado desta volta mexe nos erros); as
+conferências do passo 2 (o P-v3-1 se resolve com o que as Tabelas 17 e 18 já citam); os três projetos públicos (a ordem
+diz que não precisam).
+
+## Decisões que esta tarefa precisa cumprir (palavras dele, copiadas da ordem e do Livro)
+
+- **D-945** (07/12): à pergunta da volta de um conserto de código, "e os que não terminaram ainda mas precisam continuar
+  com outro agente?"; à proposta "quem continua uma ordem herda os arquivos dela e parte do ramo dela, quando ela estiver:
+  entregue [...]; parada [...]. Nos dois casos, só um mexe por vez, e nada é juntado antes de passar na conferência. Antes
+  de pedir a sua 'parada', a gerente confere que o agente anterior parou mesmo.": "ok".
+- **D-935** (07/12): "Fica a 1. Entregue = o agente anterior terminou e a trava aprovou a entrega dele; não precisa estar
+  juntado. A trava confere isso pela marca que ela mesma escreve na ordem quando a entrega passa."
+- **D-936** (07/12), à opção "É a pasta onde está guardado o arquivo da ordem. [...]": "opção 1".
+- **D-937** (07/12): "Fica a 1. E anota para o serviço da tabela de erros: [...]".
+- **D-938** (07/12): "Fica a 1, com um acréscimo. A ordem ganha um terceiro estado: 'parada', que só eu dou (registrado
+  no Livro, com data). Ordem parada não reserva arquivo. Quando eu pedir para retomar, a gerente lê o onde-parei daquela
+  ordem e me pergunta se continuamos de onde parou ou refazemos; eu decido. As dez ordens do passo 2 ficam 'paradas', não
+  abertas."
+- **D-939** (07/12), à opção "Contam o resumo e as explicações, ou seja, tudo o que você lê na aba": "1".
+- **D-929** (03/12): "A ordem diz qual ela continua. [...] o que divide é só a pasta do relatório. [...] a trava confere
+  no git que a ordem continuada existe, é do mesmo trabalho e está entregue." (a D-945 amplia o "só a pasta do relatório").
+- **D-930** (03/12): "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o
+  serviço "juntar ramos"."
+- **D-931, D-932** (03/12), **D-924, D-925, D-926, D-927** (02/12), **D-918** (01/12), **D-928** (02/12: "títulos que
+  começam com "Tabela" contam, em qualquer lugar do relatório, e o resumo pode citar pelo número."), **D-907** (30/11),
+  **D-897** (30/11), **D-891** (30/11), **D-815** (20/11): as linhas inteiras no Livro.
+- **D-946** (07/12): "pode" (a esta ordem).
+
+## O que já está escolhido e testado aqui
+
+A tabela dos 34 erros (D-920, D-921); o resumo que cita todas as seções e tabelas (D-918, D-928, D-939); a lista campo a
+campo de 01/12; as respostas de 03/12 (D-929 a D-932) e as de 07/12 (D-935 a D-939, D-945). Nada disso muda aqui: só esta
+pasta é gravada. Onde a volta 3 e a D-945 dizem coisas diferentes, vale a D-945.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
+Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente,
+com a pergunta do "sim" dele à lista.
