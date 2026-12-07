@@ -664,3 +664,79 @@ palavras dele, dito como dedução no relatório.
 - **Bug (do `relatorio.py`, fora do meu Pode mexer):** a tabela é partida em toda barra vertical, mesmo escapada (`\|`),
   porque o programa separa as células com um `split("|")` simples (linhas 105 e 111). Uma célula com barra vertical
   dentro de código quebra a tabela no `.html` e no `.pdf`. Contornei escrevendo "barra vertical" por extenso.
+
+
+---
+
+# Volta 5 (07/12/2026) — a lista enxuta com a D-947 e os 5 achados da conferência da volta 4
+
+Agente: pesquisador **novo** (Opus 5.5, esforço alto; D-949). Não fiz as voltas 1 a 4 nem as conferências; começo por esta
+ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta5`, ramo
+`passo2-enxuto-volta5-2026-12-07`, partida `ee2d3849` (a ponta da conferência da volta 4). Ordem:
+`relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta5.md` (lida na pasta principal, só leitura). Continua a ordem
+`passo2-enxuto/ORDEM-conferencia-volta4.md`, a última da fila. Nada de código muda; nenhuma junção; nada apagado.
+
+## Situação agora (volta 5)
+
+Em andamento: leitura feita; falta aplicar a D-947, os 5 achados, o caso novo da Tabela 37, a célula de D e a seção 9.
+
+## Prova de leitura (volta 5)
+
+| arquivo | linhas | quanto li |
+|---|---|---|
+| `passo2-enxuto/ORDEM-volta5.md` (pasta principal) | 120 | inteira |
+| `passo2-enxuto/ORDEM-volta4.md` (pasta principal) | 131 | inteira |
+| `.claude/agents/pesquisador.md` | 136 | inteiro |
+| `CLAUDE.md` | 864 | inteiro (veio no começo da conversa) |
+| `memoria/INDICE.md` | 122 | inteiro |
+| `passo2-enxuto/lista-enxuta.md` em `ee2d3849` | 862 | inteiro, em quatro partes (1-219, 220-439, 440-659, 660-862) |
+| `passo2-enxuto/ONDE-PAREI.md` em `ee2d3849` | 666 | inteiro, em duas partes (1-259, 260-666) |
+| `passo2-enxuto/conferencia-volta4.md` em `ee2d3849` | 215 | inteira |
+| `regras_dos_agentes/ordem.py` em `18e37637` (por `git show`) | 1.869 | só 1550-1749 (a parte da Central: o que a D-947 muda) |
+| `docs/plano/DECISOES.md` (pasta principal) | 1.239 | D-815, D-891, D-897, D-907, D-917 a D-949, as linhas inteiras |
+
+A mais, por precisar: `tests/test_ordem_resumo.py` em `18e37637` (172: 1-56, 88-100, 118-156, e os nomes dos 12 testes),
+para dizer quais testes da 20 mudam com a D-947; a documentação dos ganchos do Claude Code (code.claude.com/docs/en/hooks,
+até o caractere 100.000: a tabela "Matcher patterns"), para o P-v4c-2; o campo "Continua a ordem" das sete ordens do
+trabalho (as voltas 2 a 5 e as conferências das voltas 2 a 4, por programa), para o M-v4c-1 e o M-v4c-2; e, rodados só
+para ler, `git merge-base --is-ancestor` (`47aeca45` em `2945bdd1`: sim; `2945bdd1` e `47aeca45` no ramo único: não;
+`25edeca4` em `30acaf20`: sim; `30acaf20` no ramo único: sim) e `git rev-parse` das pontas dos ramos das voltas 2 a 4 e das
+conferências delas.
+
+**Não li:** `docs/plano/ESTADO-ATUAL.md` e `PLANO-DEFINITIVO.md` (o papel pede; a ordem não, e nada aqui é imagem nem tela);
+`conferencia.md`, `conferencia-volta2.md` e `conferencia-volta3.md` (nenhum achado desta volta os cita); o resto do
+`ordem.py` (as voltas 2 e 3 e as conferências leram; nenhum achado pede mais); o `erros.json` (nenhum achado mexe nos
+erros); `docs/plano/CONSTRUCAO-2026-11-30.md` (nenhum achado pede); os três projetos públicos (a ordem diz que não precisam).
+
+## Decisões que esta tarefa precisa cumprir (palavras dele, copiadas da ordem e do Livro)
+
+- **D-947** (07/12): "Essa lista pode ser uma informação oculta com dropdows que eu abro e leio se quiser conferir, mas não
+  fica explicito na resposta, mas fica em um dropdowns dentro daquela leitura."
+- **D-945** (07/12): "e os que não terminaram ainda mas precisam continuar com outro agente?"; à proposta "quem continua uma
+  ordem herda os arquivos dela e parte do ramo dela, quando ela estiver: entregue [...]; parada [...]. Nos dois casos, só
+  um mexe por vez, e nada é juntado antes de passar na conferência. Antes de pedir a sua 'parada', a gerente confere que o
+  agente anterior parou mesmo.": "ok".
+- **D-929** (03/12): "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma
+  por vez, e só depois que a entrega da anterior passou. [...]"
+- **D-938** (07/12): "Fica a 1, com um acréscimo. [...] Ordem parada não reserva arquivo. Quando eu pedir para retomar, a
+  gerente lê o onde-parei daquela ordem e me pergunta se continuamos de onde parou ou refazemos; eu decido. [...]" (à
+  opção "[...] Se uma volta for continuar uma ordem antiga, a gerente passa só essa para o jeito novo.").
+- **D-939** (07/12), à opção "Contam o resumo e as explicações, ou seja, tudo o que você lê na aba": "1".
+- **D-918** (01/12) e **D-928** (02/12): "o resumo que vem para mim na Central tem que citar todas as seções e tabelas do
+  relatório que ele resume" · "títulos que começam com "Tabela" contam, em qualquer lugar do relatório, e o resumo pode
+  citar pelo número."
+- **D-935, D-936, D-937** (07/12), **D-930 a D-932** (03/12), **D-897**, **D-907**, **D-924 a D-927**, **D-891**, **D-815**:
+  as linhas inteiras no Livro.
+- **D-949** (07/12): "Pode. E se a conferência da volta 5 achar só pequenos, não abre volta 6: vai para a Central com o
+  pedido do meu sim, e os pequenos vão para a ordem do escritor." (o "pode" a esta ordem).
+
+## O que já está escolhido e testado aqui
+
+A tabela dos 34 erros (D-920, D-921); as respostas de 03/12 e de 07/12 (D-929 a D-932, D-935 a D-939, D-945, D-947). Nada
+disso muda aqui: só esta pasta é gravada. Onde a volta 4 e a D-947 dizem coisas diferentes, vale a D-947.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
+Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente,
+com o bloco que abre e fecha (D-947) e o pedido do "sim" dele à lista.
