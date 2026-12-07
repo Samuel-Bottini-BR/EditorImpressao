@@ -142,7 +142,7 @@ Os comandos foram rodados só para ler. O git só deixa um ramo aberto em uma c�
 | Plano em quatro partes | fica, em qualquer ordem | E30 | a ordem das partes não pega nada |
 | As linhas do fim, escritas pelo programa: "Fechada" e, novas, "Entregue" (D-935) e "Parada" (D-938) | fica a "Fechada"; entram as duas | E10 e E27 | conferências 14 e 16; uma função só lê e escreve as três |
 | Texto livre não vazio | fica, pela regra de vazio de 01/12 | E30 | D-931: "a trava só confere que não estão vazios" |
-| Nenhuma aspa no texto livre | **sai** | E27, no texto livre, fica com o conferente | foi escolha da gerente, não sua; as 31 ordens da pasta principal têm aspas em algum lugar |
+| Nenhuma aspa no texto livre | **sai** | E27, no texto livre, fica com o conferente | foi escolha da gerente, não sua; as 31 ordens contadas em 03/12 têm aspas em algum lugar |
 | **Novo:** "Continua a ordem" | entra, só nas ordens que continuam outra; a ordem fica na mesma pasta da continuada (D-936) | E20 | conferência 14 (D-929) |
 
 ### Tabela 8 — Conferências que pegavam o mesmo erro: qual fica
@@ -221,7 +221,7 @@ Só fica aqui o que a seção 3 chama de trapaça de propósito.
 
 | função ou bloco | linhas | por quê | achados |
 |---|---|---|---|
-| as aspas: `_ASPAS_A_MAIS`, `_todas_as_aspas`, `ASPAS`, `tem_aspas` e onde são usadas | 171-194, 213-215, 270-273, 881-885 | a regra "nenhuma aspa" foi escolha da gerente, não sua, e recusa as 31 ordens (E16); a palavra dele no texto livre (E27) fica com o conferente | M3 (volta 3) e P-v4-1: erro E27; P-v5-2: não sei |
+| as aspas: `_ASPAS_A_MAIS`, `_todas_as_aspas`, `ASPAS`, `tem_aspas` e onde são usadas | 171-194, 213-215, 270-273, 881-885 | a regra "nenhuma aspa" foi escolha da gerente, não sua, e recusa as 31 ordens contadas em 03/12 (E16); a palavra dele no texto livre (E27) fica com o conferente | M3 (volta 3) e P-v4-1: erro E27; P-v5-2: não sei |
 | `PARECE_FECHADA` e onde é usada | 226-227, 1203-1205, 1377-1380 | repete a 16: linha "Fechada" fora do fim não conta, e a do fim só vale se o git confirma | N5 e P2 (volta 3): erro E10, pegos pela 16 |
 | `ler_ordem` e `fechar`: o bloco de código aberto e o comentário HTML | 255-258, 265-266, 1390-1393 | o bloco aberto repete a 16; o comentário HTML recusava ordem certa (E16) | N5; P-v4-2, P-v5-3: recusa à toa; P-v5-4: não sei |
 | `ler_ordem`: seção que não é campo | 277-279 (a 276, o `nome`, fica: 280-288 usam) | não pega erro: título errado já cai na 5 como campo que falta | — |
@@ -566,22 +566,24 @@ Não li os três inteiros (o que não li está no fim desta seção). "Não ache
 
 **O que não li nos três:** nos Gates, as outras 40 e poucas travas e o plugin de tarefas; no Contrato, o aplicativo de Mac, os mapas de linguagem e a maior parte dos testes; nos Ganchos, as sete travas que não aparecem acima e o adaptador do Codex. A lista do que li está no `ONDE-PAREI.md` (volta 1 e volta 2).
 
-## 6. O que mudou nesta volta
+## 6. O que mudou na volta 2
 
 **Os 24 achados da conferência têm uma linha cada na Tabela 27; as suas quatro respostas de 03/12, na Tabela 28. A prova 10 foi refeita nas quatro ordens (Tabelas 29 e 30).**
+
+Esta seção é o registro da volta 2. Na volta 3, as frases que a conferência da volta 2 achou erradas foram acertadas aqui mesmo, marcadas "(volta 3: …)"; o resto ficou como a volta 2 escreveu. As perguntas citadas aqui foram respondidas em 07/12 (D-935 a D-939); o que mudou por elas está na seção 7.
 
 ### Tabela 27 — O que mudou por cada achado da conferência
 
 | achado | o que a conferência disse | o que mudou, e onde |
 |---|---|---|
-| G1 (grave) | a 14 recusava toda conferência e toda volta | A 14 foi reescrita pela sua resposta de 03/12 (Tabela 3): a ordem diz qual continua; divide só a pasta do relatório, com cópia e ramo próprios (a 9 confere); uma por vez, depois de a anterior estar entregue. Os comandos do git, na Tabela 6. O que é "do mesmo trabalho" e "entregue": pergunta 1. Na prova 10, a conferência da investigação passa (Tabela 29) |
+| G1 (grave) | a 14 recusava toda conferência e toda volta | A 14 foi reescrita pela sua resposta de 03/12 (Tabela 3): a ordem diz qual continua; divide só a pasta do relatório, com cópia e ramo próprios (a 9 confere); uma por vez, depois de a anterior estar entregue. Os comandos do git, na Tabela 6. O que é "do mesmo trabalho" e "entregue": pergunta 1. Na prova 10, a conferência da investigação passa (Tabela 29). (Volta 3: as duas definições vieram das suas respostas de 07/12, D-935 e D-936; Tabela 3 e os parágrafos depois da Tabela 5.) |
 | M1 | a seção 2 tirava o que a seção 1 precisa | Voltam para a lista: (a) `_conferir_o_fechamento` inteira e o `fechamento`; (b) a seção repetida e os dois títulos; (c) a regra do nome e o nome no disco; (d) letra de disco, absoluto, `..`, `./` e `*`; (e) a lista dos esforços. Parágrafo depois da Tabela 11; Tabelas 9 e 12 refeitas |
 | M2 | "só caçava truque" contradizia a seção 3 | A Tabela 10 ficou só com trapaça (3 linhas). A regra de vazio maior e as gravações da Central foram para a Tabela 11 com o motivo certo; o nome no disco e as nove colunas do Livro voltaram para a lista |
 | M3 | três exemplos não eram pegos pela conferência deles | 5: não sei de caso real, e fica pela sua exigência. 7: os dois exemplos saíram; procurei nas 31 ordens e não achei caminho errado de verdade; fica pelo plano. 11: pega o E05, não o C0-ger-1, com um caso real conferido por programa. Tabela 2 e Tabela 19 |
 | M4 | o furo 1 tinha uma exceção; ordem com a pasta tirada barrava todas | A exceção saiu pela sua resposta (Tabelas 4 e 6). A ordem no ramo único: parágrafo depois da Tabela 5, e a 9 recusa ao abrir. No furo 3, cópia que não existe mais não conta (Tabelas 3 e 6) |
 | M5 | seis "trapaças" podiam ser descuido | Reclassificadas pela sua palavra "de propósito": N5 e N6 viraram E10; M3 e P4 da volta 3, E27 e E15; P-v4-3, E15; P1 da primeira, C0-ger-1. Trapaças: 15 → 9 (Tabelas 13 a 18) |
-| M6 | a 7 recusa arquivo de outro ramo | O Livro não responde: pergunta 2 (com o caso dos três projetos da internet, que também não são arquivo da cópia). Arquivo que o serviço apaga: a 7 só roda ao abrir; quando a ordem seguinte manda lê-lo, é o mesmo caso de outro commit (Tabela 2, a 7) |
-| M7 | quatro coisas que a lista não dizia | Tipo da conferência: pergunta 3. Modelo e esforço: já respondido (D-897, a lista de 01/12, a documentação); Tabela 1, a 3. Trecho nas palavras: já respondido (D-923, o programa escreve a coluna); Tabela 2, a 10. Dois números no "sim": já respondido (a lista de 01/12 diz "o número"; D-926); Tabela 2, a 12 |
+| M6 | a 7 recusa arquivo de outro ramo | O Livro não responde: pergunta 2 (com o caso dos três projetos da internet, que também não são arquivo da cópia). (Volta 3: o Livro já respondia, D-924 e D-927, achado M-v2-2; a pergunta saiu, e a 7 aceita os dois casos no Guia: Tabela 2.) Arquivo que o serviço apaga: a 7 só roda ao abrir; quando a ordem seguinte manda lê-lo, é o mesmo caso de outro commit (Tabela 2, a 7) |
+| M7 | quatro coisas que a lista não dizia | Tipo da conferência: pergunta 3. Modelo e esforço: já respondido (D-897, a lista de 01/12, a documentação); Tabela 1, a 3. Trecho nas palavras: já respondido (D-923, o programa escreve a coluna); Tabela 2, a 10. Dois números no "sim": já respondido (a lista de 01/12 diz "o número"; D-926); Tabela 2, a 12. (Volta 3: o tipo foi respondido em 07/12, D-937; no modelo e esforço faltavam as suas condições do Fable e do máximo, achado M-v2-1, e elas voltaram na 3 e na 15; "dois números no sim" é dedução minha, não resposta sua, achado P-v2-4.) |
 | M8 | a conta da Central não fechava | Refeita função por função: 200 → perto de 163 (Tabela 12, continuação). Total: perto de 1.330 |
 | M9 | o Workflow passava a ser recusado sem pergunta | Já está decidido (D-907, 30/11): não virou pergunta. As linhas na Tabela 11; o teste na Tabela 9, como teste que muda |
 | M10 | três leituras erradas na seção 5 | Tabela 24 (o Contrato solta o fim na quarta vez), Tabela 25 (os Ganchos deixam o segundo fim passar) e o parágrafo "Dois pontos" (o comando do Contrato não tem exceção, e agora o nosso também não). Acertei também o caminho dos arquivos do Contrato |
@@ -592,7 +594,7 @@ Não li os três inteiros (o que não li está no fim desta seção). "Não ache
 | P4 | o `doctor` manda o pedido errado só a seis travas | Tabela 23, Ganchos |
 | P5 | "nenhum deles confere" afirmava mais do que foi lido | Tabela 26: título novo e a linha da partida (o Contrato confere a base e a ponta) |
 | P6 | as "28 ordens" incluíam o `ORDEM.md`, que a 1 não aceitava | A 1 aceita `ORDEM.md`, o nome do plano (seção 3). Hoje são 31 (Tabelas 1 e 7) |
-| P7 | o `fechar` recusa as ordens antigas | Parágrafo depois da Tabela 8: 31 ordens, 19 com o ramo juntado, 10 do ramo parado que nunca fecham. Pergunta 4 |
+| P7 | o `fechar` recusa as ordens antigas | Parágrafo depois da Tabela 8: 31 ordens, 19 com o ramo juntado, 10 do ramo parado que nunca fecham. Pergunta 4. (Volta 3: eram 20 com o ramo juntado e todas diziam o ramo, achado P-v2-2; a pergunta foi respondida em 07/12, D-938, e o parágrafo foi refeito.) |
 | P8 | "as cinco ordens" eram seis | O exemplo saiu da 5 (achado M3); onde a frase ficou, diz seis (Tabela 2, a 5) |
 | P9 | as linhas da Central levavam junto o que fica | Tabela 11: só `NAO_LIDOS_PELO_SAMUEL` e a regra dos pedaços (1585-1587, 1703-1711); leitura, apagar e aba inteira ficam (Tabela 12, continuação) |
 | P10 | a 13 não impede a lombada | Tabela 2, a 13: dito, e que ela fica pela D-890 |
@@ -605,7 +607,7 @@ Não li os três inteiros (o que não li está no fim desta seção). "Não ache
 
 | resposta | as palavras | onde entrou |
 |---|---|---|
-| D-929 | "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma por vez, e só depois que a entrega da anterior passou. Acréscimo: a filha continua em cópia e ramo próprios; o que divide é só a pasta do relatório. [...] a trava confere no git que a ordem continuada existe, é do mesmo trabalho e está entregue." | Tabela 3 (a 14 reescrita); Tabela 2 (a 9: cópia e ramo diferentes dos da continuada); Tabela 6 (três linhas, com o comando, o que faz quando dá certo e quando falha, e a fonte); parágrafo "A ordem que continua outra"; Tabela 7 (o campo "Continua a ordem"); pergunta 1; Tabela 29 (a conferência e esta volta) |
+| D-929 | "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma por vez, e só depois que a entrega da anterior passou. Acréscimo: a filha continua em cópia e ramo próprios; o que divide é só a pasta do relatório. [...] a trava confere no git que a ordem continuada existe, é do mesmo trabalho e está entregue." | Tabela 3 (a 14 reescrita); Tabela 2 (a 9: cópia e ramo diferentes dos da continuada); Tabela 6 (três linhas, com o comando, o que faz quando dá certo e quando falha, e a fonte); parágrafo "A ordem que continua outra"; Tabela 7 (o campo "Continua a ordem"); pergunta 1; Tabela 29 (a conferência e esta volta). (Volta 3: a pergunta 1 foi respondida em 07/12, D-935 e D-936.) |
 | D-930 | "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o serviço "juntar ramos"." | Tabela 4 (17 e 18 sem exceção); Tabela 6 (furo 1); parágrafo "A ordem cujo ramo é o ramo único" e Tabela 2 (a 9); parágrafo "O tipo de serviço juntar ramos" (só dito, sem mexer na tabela); Tabela 11 (o jeito antigo da entrega sai); Tabela 25 ("Dois pontos") |
 | D-931 | "As três formas saem (passo do plano, tamanho da conferência e "Fora" um por linha). Os campos continuam obrigatórios, em texto; a trava só confere que não estão vazios." | Tabela 7 (as três saem); Tabela 2 (a 5: o que conta como vazio, inclusive "Não se aplica (motivo)"); Tabela 11 (as listas fechadas de passo e tamanho); Tabela 12 |
 | D-932 | ""Dentro" passa a se chamar "Pode mexer" e "Fora", "Não pode mexer". [...] Nenhuma regra muda, só o nome." | Todo o relatório usa os nomes novos; Tabela 2, a 5 (ordem com "Dentro" no lugar é recusada por campo faltando). Os nomes das funções do código (`ler_dentro`, `_conferir_dentro`) ficam como estão no `ordem.py` parado |
@@ -613,11 +615,13 @@ Não li os três inteiros (o que não li está no fim desta seção). "Não ache
 **Achados a mais desta volta (meus, fora dos 24):**
 
 - Os arquivos do Contrato citados como `.agent/...` ficam em `skills/guardrails-init/template/.agent/...` (E29 na volta 1; acertado na seção 5).
-- O `ordem.py` não conhece o modelo Fable nem o esforço xhigh, que a D-897 e a lista de 01/12 permitem: recusaria ordem certa. Entrou na conferência 3.
+- O `ordem.py` não conhece o modelo Fable nem o esforço xhigh, que a D-897 e a lista de 01/12 permitem: recusaria ordem certa. Entrou na conferência 3. (Volta 3: "permitem" estava pela metade, achado M-v2-1. A D-897 diz "Fable 5.2 só com autorização dele e nunca junto de outro agente" e "'Máximo' só por pedido do Samuel"; a 3 confere a autorização e o pedido, e a 15, o "nunca junto".)
 - O nome `ORDEM.md` é o do plano (seção 3), e a trava o recusava. Entrou na conferência 1.
-- As dez ordens do ramo parado nunca fecham, e a do escritor da trava refeita teria arquivo em comum com elas (pergunta 4).
+- As dez ordens do ramo parado nunca fecham, e a do escritor da trava refeita teria arquivo em comum com elas (pergunta 4). (Volta 3: respondida em 07/12, D-938: são antigas e estão paradas, e não reservam arquivo.)
 
 ### A prova 10, refeita: as 20 conferências em quatro ordens reais
+
+(Volta 3: esta é a prova 10 da volta 2, com as perguntas ainda abertas. A da volta 3, com as respostas de 07/12, está na seção 7, Tabelas 33 e 34.)
 
 As quatro: **A** = a investigação (`ORDEM-passo2-investigacao.md`); **B** = a conferência dela (`ORDEM-conferencia-passo2-investigacao.md`); **C** = o inventário de 30/11 (`juncao-dos-ramos-2026-11-30/ORDEM.md`); **D** = esta volta (`ORDEM-passo2-investigacao-volta2.md`). Como se a gerente abrisse cada uma hoje (03/12), com o git de hoje, e com as respostas recomendadas nas quatro perguntas. Nas conferências 14 a 19, as outras ordens são lidas como se estivessem no jeito novo; as ordens antigas de fora destas quatro ficam pela pergunta 4.
 
@@ -644,24 +648,116 @@ As quatro: **A** = a investigação (`ORDEM-passo2-investigacao.md`); **B** = a 
 
 | nº | A (investigação) | B (conferência) | C (inventário) | D (esta volta) |
 |---|---|---|---|---|
-| 14 | passa: nenhuma outra divide arquivo | sem "Continua a ordem": justa (divide a pasta com A). Com "Continua a ordem A": passa hoje (A existe, mesmo trabalho, entregue e juntada em `30acaf20`); no dia 02/12, justa: A ainda não tinha sido juntada | passa | passa: continua A; A existe no ramo único, é do mesmo trabalho (divide só `passo2-enxuto/`), está entregue (2 commits, juntada, entrega limpa); B não divide arquivo com D |
+| 14 | passa: nenhuma outra divide arquivo | sem "Continua a ordem": justa (divide a pasta com A). Com "Continua a ordem A": passa hoje (A existe, mesmo trabalho, entregue). (Volta 3: a volta 2 escrevia aqui "e juntada em `30acaf20`; no dia 02/12, justa: A ainda não tinha sido juntada". Estava errado, achado G-v2-1: conferir antes de juntar é o jeito certo. Pela D-935, "entregue" não precisa de junção, e B passava também em 02/12.) | passa | passa: continua A; A existe no ramo único, é do mesmo trabalho (divide só `passo2-enxuto/`), está entregue (2 commits, entrega limpa; volta 3: a junção não conta, D-935); B não divide arquivo com D |
 | 15 | passa (cópia `passo2-enxuto`) | passa (`passo2-enxuto-conferencia`) | passa (`obra-juncao`) | passa (`passo2-enxuto-volta2`) |
 | 16 | passa (aberta) | passa | passa | passa |
 | 17 | passa: só `passo2-enxuto/` (rodei) | passa: só `conferencia.md` (rodei) | justa: no ramo único, pega tudo o que a gerente gravou (e sem partida em número, não roda) | passa até agora: só o `ONDE-PAREI.md` (rodei); na entrega, mais `lista-enxuta.md` e `.html` |
 | 18 | passa: nenhuma junção (rodei) | passa (rodei) | justa: as junções da gerente no ramo único | passa até agora (rodei) |
 | 19 | passa (rodei) | passa (rodei) | sem partida em número: não dá para conferir | passa (rodei: `30acaf20` na história) |
 
-**Em resumo:** as quatro seriam recusadas hoje, quase só por forma, porque foram escritas à mão antes do jeito novo (sem o `montar`, com os nomes velhos e com texto depois dos caminhos). Por falta justa: B pela 10, 11 e 14 (sem "Continua a ordem"); C pela 9, 10, 11, 12, 17 e 18 (o ramo único e os números que faltam). Por coisa certa: A, B e D pela 7, e as quatro pela 14 por causa das ordens antigas; tudo isso depende das perguntas 2, 3 e 4 (Tabela 30). **As recusas de coisa certa da conferência (B pela 14; C pela 1 e pela 5) somem com as correções desta volta.**
+**Em resumo:** as quatro seriam recusadas hoje, quase só por forma, porque foram escritas à mão antes do jeito novo (sem o `montar`, com os nomes velhos e com texto depois dos caminhos). Por falta justa: B pela 10, 11 e 14 (sem "Continua a ordem"); C pela 9, 10, 11, 12, 17 e 18 (o ramo único e os números que faltam). Por coisa certa: A, B e D pela 7, e as quatro pela 14 por causa das ordens antigas; tudo isso depende das perguntas 2, 3 e 4 (Tabela 30). (Volta 3: dependia também da pergunta 1, achado G-v2-1. As cinco foram respondidas em 07/12; na prova 10 da volta 3, nenhuma recusa de coisa certa sobra: Tabelas 33 e 34.) **As recusas de coisa certa da conferência (B pela 14; C pela 1 e pela 5) somem com as correções desta volta.**
 
 ### Tabela 30 — As recusas de coisa certa, e o que as tira
 
 | ordem | conferência | por que é coisa certa | o que tira |
 |---|---|---|---|
-| A, B, D | 7 | a leitura obrigatória só existe noutro ramo (o código da trava no ramo parado, lido por `git show 18e37637:`) | pergunta 2, opção 1 (`commit:caminho`, conferido no git). Na opção 2, a ordem escreve essas leituras em texto, fora da lista, e ninguém confere |
-| A, D | 7 | os três projetos públicos são endereços da internet, não arquivos | pergunta 2, opção 1 (endereço aceito, só a forma conferida) |
-| B | 9 e 11 | o tipo "conferencia" não existe na lista dos oito | pergunta 3. Na opção 1, a gerente escreve "investigacao" e a recusa vira justa |
-| B | 14 | a conferência grava na pasta da investigação aberta (o G1 da conferência) | some: "Continua a ordem" (D-929), com a gerente juntando antes de abrir (D-930) |
+| A, B, D | 7 | a leitura obrigatória só existe noutro ramo (o código da trava no ramo parado, lido por `git show 18e37637:`) | pergunta 2, opção 1 (`commit:caminho`, conferido no git). Na opção 2, a ordem escreve essas leituras em texto, fora da lista, e ninguém confere. (Volta 3: já respondido no Livro, D-924 e D-927; a 7 aceita `commit:caminho` no Guia.) |
+| A, D | 7 | os três projetos públicos são endereços da internet, não arquivos | pergunta 2, opção 1 (endereço aceito, só a forma conferida). (Volta 3: já respondido, D-927; a 7 aceita o endereço no Guia.) |
+| B | 9 e 11 | o tipo "conferencia" não existe na lista dos oito | pergunta 3. Na opção 1, a gerente escreve "investigacao" e a recusa vira justa. (Volta 3: respondida, D-937.) |
+| B | 14 | a conferência grava na pasta da investigação aberta (o G1 da conferência) | some: "Continua a ordem" (D-929), com a gerente juntando antes de abrir (D-930). (Volta 3: "juntando antes de abrir" estava errado, achado G-v2-1; some pela marca "Entregue", sem junção, D-935.) |
 | C | 1 | `ORDEM.md` é o nome do plano | some: a 1 aceita `ORDEM.md` |
 | C | 5 | "Não se aplica (motivo)" contava como vazio | some: a regra de vazio de 01/12 aceita |
-| A, B, C, D | 14 | as 31 ordens antigas, que a trava não lê, barram todas | pergunta 4. Na opção 1, as antigas não contam |
-| D | 14 | se A ficar no jeito antigo, a trava não lê o Pode mexer dela e não confirma a entrega | pergunta 4: na opção 1, a gerente passa ao jeito novo só a ordem antiga que uma volta continua, antes de abrir; na opção 2, todas |
+| A, B, C, D | 14 | as 31 ordens antigas, que a trava não lê, barram todas | pergunta 4. Na opção 1, as antigas não contam. (Volta 3: respondida, D-938.) |
+| D | 14 | se A ficar no jeito antigo, a trava não lê o Pode mexer dela e não confirma a entrega | pergunta 4: na opção 1, a gerente passa ao jeito novo só a ordem antiga que uma volta continua, antes de abrir; na opção 2, todas. (Volta 3: respondida, D-938; e, pela D-936, a reescrita fica na pasta do trabalho.) |
+
+<p style="page-break-before: always"></p>
+
+## 7. O que mudou na volta 3
+
+**Os 10 achados da conferência da volta 2 têm uma linha cada na Tabela 31; as suas cinco respostas de 07/12, na Tabela 32. A prova 10 foi refeita nas quatro ordens que a ordem desta volta pede (Tabelas 33 e 34).**
+
+### Tabela 31 — O que mudou por cada achado da conferência da volta 2
+
+| achado | o que a conferência disse | o que mudou, e onde |
+|---|---|---|
+| G-v2-1 (grave) | com a resposta recomendada, a 14 recusava toda conferência de trabalho ainda não juntado | Some pela sua resposta de 07/12 (D-935): "entregue" é a marca que a trava escreve quando a entrega passa, e não precisa de junção. A 14 reescrita (Tabela 3); os parágrafos "A ordem que continua outra" e "A marca Entregue" depois da Tabela 5; a linha "Continuação: entregue" da Tabela 6 trocada (saíram o `rev-list --count` e o `merge-base` contra o ramo único). Na seção 6, a recusa de B "justa em 02/12" e o "juntada" das Tabelas 29 e 30 ficaram marcados como errados. O resumo não diz mais "dependem só das perguntas 2, 3 e 4". Na prova 10 desta volta, a conferência da volta 2 passa na 14 sem junção (Tabela 33) |
+| M-v2-1 | o Fable e o "máximo" entravam sem as suas condições | Voltaram com as suas palavras (D-897): "Fable 5.2 só com autorização dele e nunca junto de outro agente" e "'Máximo' só por pedido do Samuel". **A autorização do Fable e o pedido do máximo:** a 3 (Tabela 1), pelo número da sua decisão na linha do Cabeçalho, conferido no Livro como o do "sim" (a lista de 01/12 já recusava "Fable sem o número da autorização dele"). **O "nunca junto":** a 15 (Tabela 3), que recusa o Fable com outra ordem trabalhando. O "quando o Opus empacar" do plano (2.9) nenhuma conferência pega: a trava não vê se o Opus empacou (dito na 3). Saiu o "a D-897 permite" (seção 6, achados a mais). Tabelas 7, 9, 12 e 19 (E02 e E22) acertadas |
+| M-v2-2 | a pergunta 2 perguntava de novo o que já estava decidido | A pergunta saiu. Como consequência das suas palavras (a D-924 mandou ler o código do ramo parado; a D-927 pôs os três projetos no guia, "só leitura, pela internet"), a 7 aceita no Guia `commit:caminho`, conferido no git, e o endereço `https://…`, só pela forma (Tabela 2, a 7; Tabela 8; Tabela 12). Não é escolha nova: o Livro não tinha outra saída que deixasse as suas leituras na lista |
+| M-v2-3 | "só o campo `resumo` conta" era escolha, não consequência | Virou a sua pergunta 5 e foi respondida (D-939): contam o resumo do alto e as explicações de cada pergunta e de cada quadro. A 20 reescrita (Tabela 5), a Tabela 8, a Tabela 11 (`ONDE_O_RESUMO_CITA` e `textos_do_resumo` ficam) e a Tabela 12 (a Central: 163 → 183) |
+| M-v2-4 | "a pasta do relatório" não estava definida em coisa que o programa vê | Virou a sua pergunta 2 e foi respondida (D-936): é a pasta onde mora o arquivo da ordem. O parágrafo "A pasta do trabalho" (depois da Tabela 5): o que acontece com uma ordem guardada fora de uma pasta de trabalho; a 1 aceita `ORDEM.md` e `ORDEM-….md` numa pasta (Tabela 1); a 14 compara as pastas (Tabelas 3 e 6) |
+| P-v2-1 | a Tabela 19 ligava a 14 ao E10, e a Tabela 3 não | Agora bate pela razão certa: a 14 confirma a marca "Entregue" de novo, em vez de acreditar nela, e isso é o E10. A Tabela 3 liga a 14 ao E20 e ao E10 |
+| P-v2-2 | as ordens do ramo único eram quatro, não três; 20 com o ramo juntado, nenhuma sem ramo | Contado de novo por programa nas 33 de hoje: quatro com o ramo único (o inventário, a conferência dele e as duas de checkpoint, a de 03/12 montada em 03/12); 20 com o ramo juntado; todas dizem o ramo, uma numa frase. Parágrafos "A ordem cujo ramo é o ramo único" e "As ordens antigas" |
+| P-v2-3 | intervalos da Tabela 11 levavam linhas que ficam | Tabela 11: o jeito da entrega sai só em 1419-1423 e no `--diff-merges=dense-combined` de 1424 (ficam 1418 e 1424-1425); o que não foi guardado sai em 1457-1462 e 1470-1473 (fica o `except` de 1463-1465); a seção que não é campo sai em 277-279 (fica a 276). Tabela 9, a 17, acertada do mesmo jeito. A conta da Tabela 12 é por bloco e não muda por isso |
+| P-v2-4 | "um número no 'sim'" era dedução, dita como resposta sua | Tabela 2, a 12: dito como dedução minha, com o porquê (a lista de 01/12 diz "o número", no singular; nada proíbe dois). Na seção 6, a linha do M7 marcada |
+| P-v2-5 | o "ok" deixado como motivo ficou trapaça, e o "x" deixado para trás virou erro | O mesmo critério passado nas nove trapaças (seção 3): P-v5-6 virou "não sei", como a conferência pediu; e, pelo mesmo critério, N1 (E15), P2 (E10), M-v4-4 (E05) e P-v4-1 (E27) viraram erro, e P-v5-2 e P-v5-4, "não sei". Ficam duas trapaças: P1 da volta 3 e P-v5-1. Tabela 13 com a coluna "não sei"; Tabelas 10, 11 e 15 a 18 acertadas |
+
+<p style="page-break-before: always"></p>
+
+### Tabela 32 — As respostas de 07/12, aplicadas
+
+| resposta | as palavras | onde entrou |
+|---|---|---|
+| D-935 | "Fica a 1. Entregue = o agente anterior terminou e a trava aprovou a entrega dele; não precisa estar juntado. A trava confere isso pela marca que ela mesma escreve na ordem quando a entrega passa." | Tabela 3 (a 14: a marca "Entregue", confirmada de novo); parágrafo "A marca Entregue" (como é, onde fica, quem escreve, como a 14 confere); Tabela 6 (a linha "Continuação: entregue" trocada); Tabela 7 (as linhas do fim); Tabela 9 (a 14 e a 17); Tabela 12 (a entrega e a leitura da ordem); seção 6 (o "juntada" das Tabelas 29 e 30 e do G1 marcado como errado); Tabela 33 (B e D passam na 14 sem junção). A pergunta 1 da volta 2 saiu |
+| D-936 | à opção "É a pasta onde está guardado o arquivo da ordem. Cada trabalho tem a sua pasta dentro de relatorios, e a ordem fica nela. A conferência e a volta guardam a ordem delas na mesma pasta.": "opção 1" | Tabela 1 (a 1: ordem numa pasta de trabalho, `ORDEM.md` ou `ORDEM-….md`); Tabela 3 (a 14: mesmo trabalho = mesma pasta; trabalho novo em pasta ocupada é recusado); parágrafo "A pasta do trabalho" (o que acontece com uma ordem guardada fora de uma pasta de trabalho); Tabela 6 (a linha "mesmo trabalho", sem comando do git); Tabela 7 ("Continua a ordem"); Tabela 33 (D, cuja continuada está na pasta antiga). Sem campo novo na ordem |
+| D-937 | "Fica a 1. E anota para o serviço da tabela de erros: entram os erros de quem confere (caçar truque em vez de erro; acreditar no conferido; falso alarme; dar como conferido sem prova), marcados para todos os tipos." | Tabela 2 (a 9: a linha do tipo; a 11: um dos oito, sem "conferencia", e o mesmo da continuada); Tabela 7; Tabela 9 (a 11); Tabela 12; parágrafo depois da Tabela 19 (os quatro erros, ditos para o serviço da tabela de erros, com os parentes E14, E16 e E10 que já existem; a tabela não foi mexida); Tabela 33 (B recusada pela 11, com justiça). A pergunta 3 da volta 2 saiu |
+| D-938 | "Fica a 1, com um acréscimo. A ordem ganha um terceiro estado: 'parada', que só eu dou (registrado no Livro, com data). Ordem parada não reserva arquivo. Quando eu pedir para retomar, a gerente lê o onde-parei daquela ordem e me pergunta se continuamos de onde parou ou refazemos; eu decido. As dez ordens do passo 2 ficam 'paradas', não abertas." | Tabela 3 (a 14: só contam as gravadas depois de ligar, e a parada não reserva; a 16: os três estados, e a marca "Parada" ligada ao número no Livro, com data, citando a ordem; sem a sua decisão, a marca não vale e a ordem continua aberta); parágrafos "Retomar uma ordem parada" e "As ordens antigas" (como o git diz quando cada uma entrou; as 33 de hoje; as dez paradas); Tabela 6 (as linhas "Ordem antiga" e "Parada"); Tabelas 7, 9, 12 e 19 (E27 pela 16). A pergunta 4 da volta 2 saiu |
+| D-939 | à opção "Contam o resumo e as explicações, ou seja, tudo o que você lê na aba": "1" | Tabela 5 (a 20: os quatro lugares, a lista única, o pedaço que mexe num deles); Tabela 8 (a última linha); Tabela 9 (a 20); Tabela 11 (sai só `NAO_LIDOS_PELO_SAMUEL`); Tabela 12 (a Central: 163 → 183); Tabelas 14, 16 e 17 (M6, M2 e a nota: refazer uma pergunta só por um pedaço continua recusado, a aba inteira passa) |
+
+**Achados a mais desta volta (meus, fora dos 10):**
+
+- **A linha da D-938 não cita os dez caminhos por inteiro** (a pasta vem uma vez, e seis nomes aparecem como "a `-volta5.md`"). Hoje não importa, porque as dez são antigas e não contam; nas paradas que vierem, a linha do Livro precisa citar cada ordem pelo caminho, ou a 16 não reconhece a parada (parágrafo "As ordens antigas").
+- **A Tabela 10 citava o N1 da volta 2 num bloco que não o pega.** O N1 (`..`, `./`, `//`) é pego pelo `normpath` (linha 325), que fica na 8; o bloco que sai (caracteres e ponto no fim) é só do P1 da volta 3. Acertado (Tabela 10).
+- **Três dos quatro erros de quem confere já têm parente na tabela** (E14, E16, E10), marcados só para alguns tipos (parágrafo depois da Tabela 19). Dito para o serviço da tabela de erros não escrever a mesma coisa duas vezes.
+- **"Passar ao jeito novo" é reescrever a ordem.** Com a regra "conta se não existia na ligação, ou se mudou depois", a ordem antiga reescrita passa a contar sem mudar de nome; e uma antiga mexida por engano também, o que a trava mostra dizendo qual (parágrafo "As ordens antigas"; dedução minha).
+- **O `.claude/settings.json` com o gancho ainda não existe no ramo único** (rodei: `git ls-tree` sem linha). Até ele entrar, não há commit de ligação, e a trava conta todas as ordens: é o lado seguro, e só vale antes de ligar.
+- **A pasta `relatorios/construcao-2026-12-01/` guarda 27 ordens de vários trabalhos.** Como são antigas, a trava não vê a mistura; pela D-936, as próximas ficam cada uma na pasta do seu trabalho, como esta volta.
+
+### A prova 10, refeita na volta 3: as 20 conferências em quatro ordens reais
+
+As quatro: **A** = a volta 2 (`relatorios/construcao-2026-12-01/ORDEM-passo2-investigacao-volta2.md`); **B** = a conferência da volta 2 (`relatorios/construcao-2026-12-01/ORDEM-conferencia-passo2-investigacao-volta2.md`); **C** = o inventário de 30/11 (`relatorios/juncao-dos-ramos-2026-11-30/ORDEM.md`); **D** = esta volta (`relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta3.md`).
+
+**Como apliquei.** Pela D-938, as quatro foram gravadas antes de a trava ligar e não reservariam nada; a prova as trata como novas. Cada uma é julgada como se a trava já estivesse ligada quando a gerente a abriu: com as ordens que existiam naquele momento entre estas quatro, e com a ordem continuada passada ao jeito novo, como a D-938 manda (A continua a volta 1; B continua A; D continua A). Na entrega (17, 18 e 19), o git como está hoje (rodei). As respostas de 07/12 valem em todas.
+
+"passa" = a ordem passa. "forma" = recusa justa de forma: a ordem foi escrita à mão antes do jeito novo (sem o `montar`, ou antes da resposta que mudou o modelo). "justa" = a ordem está errada para a regra. "coisa certa" = o conteúdo está certo e a trava recusaria. A 4, a 6, a 13 e a 20 não se aplicam: a 4 é sobre falha da própria trava, nenhuma das quatro é conserto, e a 20 é sobre a Central. Os pedidos de abrir os agentes eu não vejo; a 1, a 2 e a 3 estão julgadas pelo que a ordem diz.
+
+### Tabela 33 — As 20 conferências nas quatro ordens (volta 3)
+
+| nº | A (volta 2) | B (conferência da volta 2) | C (inventário) | D (esta volta) |
+|---|---|---|---|---|
+| 1 | passa (`ORDEM-….md` numa pasta) | passa | passa: `ORDEM.md`, na pasta do trabalho | passa: `ORDEM-volta3.md`, na pasta do trabalho (D-936) |
+| 2 | passa (`pesquisador`) | passa (`verificador`) | passa (`verificador`) | passa (`pesquisador`) |
+| 3 | compara `opus` e `high`; sem Fable nem máximo | compara `opus` e `medium` | compara `sonnet` e `low` | compara `opus` e `high`; sem Fable nem máximo |
+| 5 | passa: os 16 campos com os nomes novos, mais "Continua a ordem" | passa: o mesmo | forma: "Dentro" e "Fora" com os nomes velhos (antes da D-932); o "Não se aplica (…)" passa | passa: o mesmo de A |
+| 7 | forma: o Guia em frases; o `ordem.py` "em `18e37637`" em texto, e não como `18e37637:regras_dos_agentes/ordem.py`; os três projetos sem endereço; `lista-enxuta.pdf` (fora do git) sem `novo:` | forma: `conferencia-volta2.md` "(novo)" em texto, sem `novo:`; o Guia em frases; o código "em `18e37637`" em texto | forma: Cópias em texto; `inventario.md` sem `novo:` e a partir da pasta | forma: o Guia em frases e com caminhos a partir da pasta ("Em `2945bdd1`: `passo2-enxuto/…`"); o código "em `18e37637`" em texto; `lista-enxuta.pdf` sem `novo:` |
+| 8 | forma: duas linhas com texto depois do caminho e uma frase solta | forma: "(novo), na cópia do conferente" depois do caminho | forma: texto e lista dentro | forma: o mesmo de A |
+| 9 | forma: modelo e esforço numa linha; texto depois do papel. O resto passa: tipo `investigacao`; cópia e ramo próprios, diferentes dos da volta 1; partida `30acaf20` na história | forma: o mesmo. O resto passa: cópia e ramo próprios, diferentes dos de A; partida `47aeca45` na história | justa: o ramo é o ramo único (D-930); forma: sem a linha do tipo, partida sem número | forma: o mesmo de A. O resto passa: tipo `investigacao`; cópia `passo2-enxuto-volta3` no ramo dela, diferentes das de A; partida `2945bdd1` na história (rodei) |
+| 10 | forma: palavras escritas à mão, em trechos | forma: o mesmo | justa: três decisões sem número | forma: palavras à mão; dois grupos de números sem as palavras ("as linhas inteiras no Livro"), que o `montar` escreveria |
+| 11 | forma: os 14 certos de `investigacao`, numa frase; o tipo é o da continuada | **justa:** o tipo "conferencia" não existe (D-937); com `investigacao`, o tipo de A, os 14 que ela escreveu estão certos | justa: sem tipo, lista à mão | forma: os 14 certos, numa frase; o tipo é o de A |
+| 12 | forma: o "pode" (D-933) numa frase; a linha da D-933 cita o caminho de A | forma: o "sim" (D-934) numa frase; a linha cita o caminho de B | justa: "sim" do chat, sem número | forma: em frase, com D-935 a D-939 ao lado; o "pode" é a D-940, e a linha dela cita o caminho de D |
+
+<p style="page-break-before: always"></p>
+
+**Tabela 33, continuação**
+
+| nº | A (volta 2) | B (conferência da volta 2) | C (inventário) | D (esta volta) |
+|---|---|---|---|---|
+| 14 | passa: continua a volta 1 (`ORDEM-passo2-investigacao.md`), que está na mesma pasta e tem a marca "Entregue" confirmada (de `50751184` a `25edeca4`: 2 commits, só a pasta `passo2-enxuto/`, nenhuma junção, ramo parado na marca; rodei). O que dividem (`lista-enxuta.*`, `ONDE-PAREI.md`) está na pasta. Não foi juntada, e não precisa | passa: continua A, na mesma pasta; A tem a marca confirmada (de `30acaf20` a `47aeca45`: 4 commits, só os três arquivos do Pode mexer dela, nenhuma junção, ramo parado em `47aeca45`; rodei). Não divide arquivo com A. O G-v2-1 some: sem junção | passa: nenhuma outra ordem na pasta | **forma:** A está na pasta antiga (`relatorios/construcao-2026-12-01/`) e D na do trabalho (`…/passo2-enxuto/`): pastas diferentes, e a 14 recusa. A foi escrita antes da D-936; passada ao jeito novo na pasta `passo2-enxuto/` (D-938: "a gerente passa só essa"), passa: A entregue pela marca; B, a outra ordem que continua A, também entregue (de `47aeca45` a `2945bdd1`: só `conferencia-volta2.md`; rodei) e sem arquivo em comum com D |
+| 15 | passa (cópia `passo2-enxuto-volta2`; sem Fable) | passa (`passo2-enxuto-volta2-conferencia`) | passa (`obra-juncao`) | passa (`passo2-enxuto-volta3`; sem Fable) |
+| 16 | passa (aberta) | passa | passa | passa |
+| 17 | passa: só os três arquivos do Pode mexer (rodei) | passa: só `conferencia-volta2.md` (rodei) | justa: no ramo único, pega tudo o que a gerente gravou (e, sem partida em número, não roda) | passa até agora: só `ONDE-PAREI.md` e `lista-enxuta.md` (rodei); na entrega, mais `lista-enxuta.html` |
+| 18 | passa: nenhuma junção (rodei) | passa (rodei) | justa: as junções da gerente no ramo único | passa até agora: nenhuma junção (rodei) |
+| 19 | passa (rodei) | passa (rodei) | recusa: sem partida em número, não dá para conferir (a mesma falta da 9) | passa (rodei: `2945bdd1` na história) |
+
+**Em resumo:** as quatro seriam recusadas, quase só por forma, porque foram escritas à mão antes do jeito novo (sem o `montar`, com frases onde a lista pede um caminho por linha; C também com os nomes velhos). **Por falta justa:** B pela 11 (o tipo "conferencia", que a sua resposta de 07/12 tirou); C pela 9, 10, 11, 12, 17, 18 e 19 (o ramo único e os números que faltam). **Por coisa certa: nenhuma.** As recusas de coisa certa da volta 2 somem todas com as suas respostas e com o que já estava no Livro (Tabela 34). A única recusa que parece de coisa certa, a de D pela 14, é de forma: vem de a continuada estar guardada no lugar antigo, e some quando a gerente a passa ao jeito novo na pasta do trabalho, como as D-936 e D-938 mandam.
+
+### Tabela 34 — As recusas justas, a de D pela 14, e as de coisa certa da volta 2
+
+| ordem | conferência | o que é | por quê, e o que tira |
+|---|---|---|---|
+| B | 11 | justa | O tipo "conferencia" não existe (D-937). A gerente escreve `investigacao`, o tipo de A, e passa. Na volta 2 era coisa certa, pendente da pergunta 3 |
+| C | 9, 10, 11, 12, 17, 18, 19 | justa | O ramo é o ramo único (D-930), e faltam o tipo, a partida em número, os números das decisões e do "sim". O mesmo da volta 2 |
+| D | 14 | forma | A continuada está na pasta antiga (escrita antes da D-936). Some quando a gerente a passa ao jeito novo na pasta do trabalho (D-938). Não é coisa certa: a regra da sua resposta (mesma pasta) está certa, e a ordem antiga não a cumpre por ser antiga |
+| A, B, D | 7 (o código no ramo parado) | era coisa certa na volta 2 | Some: a 7 aceita `commit:caminho` no Guia, pelo que você já tinha decidido (D-924, D-927). Fica só a forma (as quatro escreveram em texto) |
+| A, D | 7 (os três projetos) | era coisa certa na volta 2 | Some: a 7 aceita o endereço da internet no Guia (D-927). Fica a forma (sem endereço) |
+| B | 14 | era justa na volta 2 "em 02/12"; era coisa certa | Some: a marca "Entregue" sem junção (D-935). O erro da volta 2 está marcado na seção 6 |
+| A, B, C, D | 14 (as ordens antigas) | era coisa certa na volta 2 | Some: as antigas não contam (D-938) |
