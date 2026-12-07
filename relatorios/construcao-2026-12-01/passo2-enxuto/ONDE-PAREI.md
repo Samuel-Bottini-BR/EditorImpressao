@@ -374,3 +374,81 @@ refeita depois do seu "sim" à lista.
   a campo, os dois `formulario.py`), `pub\` (os trechos lidos dos três projetos; só texto, nada rodado), `paginas\` (as
   páginas do PDF como imagem), os programinhas de leitura (`ordens.py`, `caminhos.py`, `tamanhos.py`, `anexar.py`) e o
   rascunho do relatório.
+
+
+---
+
+# Volta 3 (07/12/2026) — a lista enxuta com as respostas de 07/12
+
+Agente: pesquisador **novo** (Opus 5.5, esforço alto; D-924, D-940). Não fiz as voltas 1 e 2 nem as conferências; começo
+por esta ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta3`, ramo
+`passo2-enxuto-volta3-2026-12-07`, partida `2945bdd1` (a ponta da conferência da volta 2). Ordem:
+`relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta3.md` (lida na pasta principal, só leitura). Continua a ordem
+`ORDEM-passo2-investigacao-volta2.md`. Nada de código muda; nenhuma junção; nada apagado.
+
+## Situação agora (volta 3)
+
+Em andamento: leitura feita; aplicando as cinco respostas de 07/12 e os 10 achados no relatório.
+
+## Prova de leitura (volta 3)
+
+| arquivo | linhas | quanto li |
+|---|---|---|
+| `passo2-enxuto/ORDEM-volta3.md` (pasta principal) | 176 | inteira |
+| `ORDEM-passo2-investigacao-volta2.md` (pasta principal) | 187 | inteira |
+| `.claude/agents/pesquisador.md` | 136 | inteiro |
+| `CLAUDE.md` | 864 | inteiro (veio no começo da conversa) |
+| `memoria/INDICE.md` | 122 | inteiro |
+| `passo2-enxuto/lista-enxuta.md` em `2945bdd1` | 646 | inteiro, em duas partes (1-369, 370-646) |
+| `passo2-enxuto/ONDE-PAREI.md` em `2945bdd1` | 376 | inteiro |
+| `passo2-enxuto/conferencia-volta2.md` em `2945bdd1` | 235 | inteira |
+| `passo2-enxuto/conferencia.md` (volta 1) | 264 | só os trechos que a conferência da volta 2 cita: G1 (186-192), M6 e M7 (216-221), P3 (238), P9 (245) |
+| `regras_dos_agentes/ordem.py` em `18e37637` (por `git show`) | 1.869 | os trechos que os achados e as respostas pedem: 155-170, 194-201, 220-230, 250-290, 297-377, 588-630, 738-836, 1399-1476, 1550-1749, 1815-1869 (531 linhas) |
+| `regras_dos_agentes/erros.json` | 604 | inteiro (34 erros) |
+| `regras_dos_agentes/erros.py` | 383 | `TIPOS_DE_SERVICO` e `normalizar_tipo` (60-127), `carregar`, `normalizar_caminho` e `erros_possiveis` (182-266) |
+| `docs/plano/CONSTRUCAO-2026-11-30.md` | 213 | inteiro |
+| `docs/plano/DECISOES.md` (pasta principal) | 1.231 | D-815, D-891, D-897, D-907 e D-917 a D-941, as linhas inteiras |
+
+A mais, por precisar: `passo2/lista-campo-a-campo.md` em `18e37637` (121, inteira: a lista aprovada em 01/12, para o
+Fable e o vazio); `ORDEM-conferencia-passo2-investigacao-volta2.md` (132, inteira) e `juncao-dos-ramos-2026-11-30/ORDEM.md`
+(175: 1-8, 20-55, 70-175), para a prova 10; o Cabeçalho das 36 ordens da pasta principal (por programa); das conferências
+do passo 2 em `18e37637`, só os achados N1 (volta 2), P1 e P2 (volta 3), M-v4-4 e P-v4-1 (volta 4), P-v5-1, P-v5-2, P-v5-4
+e P-v5-6 (volta 5), para refazer as nove trapaças pelo mesmo critério (P-v2-5); a documentação do git 2.53 deste PC
+(`git-log` -S e --reverse, `git-ls-tree` --object-only, `git-hash-object`), só esses trechos.
+
+**Não li:** as cinco conferências do passo 2 inteiras e o `passo2/ONDE-PAREI.md` (as voltas 1 e 2 leram; nenhum achado
+pediu mais que os trechos acima); o resto do `ordem.py` (1.338 linhas; a volta 2 e a conferência dela o leram inteiro);
+os três projetos públicos (nenhum achado desta volta pede).
+
+## Decisões que esta tarefa precisa cumprir (palavras dele, copiadas da ordem e do Livro)
+
+- **D-935** (07/12): "Fica a 1. Entregue = o agente anterior terminou e a trava aprovou a entrega dele; não precisa estar
+  juntado. A trava confere isso pela marca que ela mesma escreve na ordem quando a entrega passa."
+- **D-936** (07/12), à opção "É a pasta onde está guardado o arquivo da ordem. Cada trabalho tem a sua pasta dentro de
+  relatorios, e a ordem fica nela. A conferência e a volta guardam a ordem delas na mesma pasta.": "opção 1".
+- **D-937** (07/12): "Fica a 1. E anota para o serviço da tabela de erros: entram os erros de quem confere (caçar truque
+  em vez de erro; acreditar no conferido; falso alarme; dar como conferido sem prova), marcados para todos os tipos."
+- **D-938** (07/12): "Fica a 1, com um acréscimo. A ordem ganha um terceiro estado: 'parada', que só eu dou (registrado
+  no Livro, com data). Ordem parada não reserva arquivo. Quando eu pedir para retomar, a gerente lê o onde-parei daquela
+  ordem e me pergunta se continuamos de onde parou ou refazemos; eu decido. As dez ordens do passo 2 ficam 'paradas', não
+  abertas."
+- **D-939** (07/12), à opção "Contam o resumo e as explicações, ou seja, tudo o que você lê na aba": "1".
+- **D-897** (30/11): "Fable 5.2 só com autorização dele e nunca junto de outro agente" · "'Máximo' só por pedido do
+  Samuel".
+- **D-929, D-930, D-931, D-932** (03/12), **D-924, D-925, D-926, D-927, D-928, D-918, D-907**: as linhas inteiras no Livro,
+  como na ordem da volta 2.
+- **D-934** (03/12): o conferente "caça erros, não truques de propósito".
+- **D-940** (07/12): "pode abrir" (a esta ordem).
+
+## O que já está escolhido e testado aqui
+
+A tabela dos 34 erros (D-920, D-921; `regras_dos_agentes/erros.json`); o resumo que cita todas as seções e tabelas
+(D-918, D-928, agora com a D-939); a lista campo a campo de 01/12; as respostas de 03/12 (D-929 a D-932) e as de 07/12
+(D-935 a D-939). Nada disso muda aqui: só esta pasta é gravada. Onde a volta 2 e uma resposta de 07/12 dizem coisas
+diferentes, vale a resposta.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa do Kaique nem no PDF: é um relatório sobre a trava dos agentes, que ainda não está ligada. O que o
+Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela gerente,
+com a pergunta do "sim" dele à lista.
