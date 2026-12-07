@@ -300,22 +300,22 @@ A coluna "hoje" soma 1.869 exatos (blocos seguidos do arquivo, com linhas em bra
 | `conferir_gravacao_na_central` | 1725-1749 | 25 | 25 | igual |
 | **Soma** |  | **200** | **183** | a volta 1 dizia 90; a volta 2, 163 (só o campo `resumo`); a D-939 devolve as explicações |
 
-Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a regra de vazio maior) também saem, e o formulário volta a ser o do ramo único, com uma mudança de uma linha: aceitar "Não se aplica (motivo)", como a lista de 01/12 diz. Os testes: hoje são 384 casos da trava (144 + 37 + 45 + 101 + 39 + 18, contados pela conferência da volta 5). Um teste por conferência, com o par "barra" e "não barra", mais os casos da continuação e dos três furos, daria perto de 50.
+Fora do `ordem.py`: as 64 linhas que o ramo acrescentou ao `formulario.py` (a regra de vazio maior) também saem, e o formulário volta a ser o do ramo único, com uma mudança de uma linha: aceitar "Não se aplica (motivo)", como a lista de 01/12 diz. Os testes: hoje são 384 casos da trava (144 + 37 + 45 + 101 + 39 + 18, contados pela conferência da volta 5). Um teste por conferência, com o par "barra" e "não barra", mais os casos da continuação, das marcas "Entregue" e "Parada", do Fable e dos três furos, daria perto de 60.
 
 ## 3. Todos os achados das cinco conferências, um por um
 
-**De 60 achados e observações, 9 são trapaça de propósito e são do conferente (D-925).** A regra agora é a das suas palavras, "trapaça de propósito": é **erro** quando pode acontecer sem ninguém querer enganar; é **trapaça** quando só passa se quem escreve quiser enganar; é **recusa à toa** quando a trava barra coisa certa (é o E16 da tabela). A volta 1 tinha posto também "ou quando foi inventado pelo conferente", que é mais largo que a sua regra; por isso seis trapaças viraram erro (achado M5 da conferência).
+**De 60 achados e observações, 2 são trapaça de propósito e são do conferente (D-925); 3 ficam "não sei".** A regra é a das suas palavras, "trapaça de propósito": é **erro** quando pode acontecer sem ninguém querer enganar; é **trapaça** quando só passa se quem escreve quiser enganar; é **recusa à toa** quando a trava barra coisa certa (é o E16 da tabela); na dúvida, **não sei**, com a dúvida. A volta 1 tinha posto também "ou quando foi inventado pelo conferente", que é mais largo que a sua regra; por isso, na volta 2, seis trapaças viraram erro (achado M5 da primeira conferência). Na volta 3, o mesmo critério foi passado nas nove que tinham ficado (achado P-v2-5 da conferência da volta 2): quatro têm um caso comum de descuido e viraram erro (N1, P2, M-v4-4, P-v4-1), três ficaram "não sei" (P-v5-2, P-v5-4, P-v5-6) e duas continuam trapaça (P1 da volta 3, P-v5-1).
 
 ### Tabela 13 — A contagem
 
-| conferência | achados | erro | trapaça | recusa à toa | outros |
-|---|---|---|---|---|---|
-| primeira | 14 | 12 | 0 | 2 | 0 |
-| volta 2 | 9 | 7 | 1 | 1 | 0 |
-| volta 3 | 10 | 7 | 2 | 0 | 1 |
-| volta 4 | 15 | 8 | 2 | 3 | 2 |
-| volta 5 | 12 | 4 | 4 | 3 | 1 |
-| **todas** | **60** | **38** | **9** | **9** | **4** |
+| conferência | achados | erro | trapaça | recusa à toa | outros | não sei |
+|---|---|---|---|---|---|---|
+| primeira | 14 | 12 | 0 | 2 | 0 | 0 |
+| volta 2 | 9 | 8 | 0 | 1 | 0 | 0 |
+| volta 3 | 10 | 8 | 1 | 0 | 1 | 0 |
+| volta 4 | 15 | 10 | 0 | 3 | 2 | 0 |
+| volta 5 | 12 | 4 | 1 | 3 | 1 | 3 |
+| **todas** | **60** | **42** | **2** | **9** | **4** | **3** |
 
 Contei só os achados e as "Observações" de cada conferência. A conferência da volta 4 também diz, nas respostas às perguntas da ordem (resposta 5), que as ordens antigas barram toda ordem nova; não contei de novo porque é o mesmo fato do N7 e da observação 2 da volta 5.
 
@@ -332,7 +332,7 @@ Contei só os achados e as "Observações" de cada conferência. A conferência 
 | M3 | O "sim" pela pasta valia para qualquer ordem dela | erro **E30** | Aconteceu: as voltas 2 a 5 abriram com "sim" emprestado. |
 | M4 | "Ver acima.", "pendente", "(vazio)" passavam como preenchidos | erro **E15** | Descuido possível; no desenho enxuto fica com o conferente. |
 | M5 | A entrega liberava a pasta de todas as ordens | erro **E02** | Um agente mexe sem querer no arquivo de outro. |
-| M6 | Refazer uma pergunta da Central era recusado | recusa à toa (E16) | Gravação certa barrada. |
+| M6 | Refazer uma pergunta da Central era recusado | recusa à toa (E16) | Gravação certa barrada. Na 20 nova continua só para o pedaço: pela sua resposta de 07/12 (D-939) a explicação da pergunta conta, e a pergunta refeita passa gravando a aba inteira. |
 | M7 | Pergunta ao Samuel sem print, sobre um ajudante que o PC não tem | erro **E25** | Pergunta sem prova. |
 | M8 | O roteiro gravava na Central sem dizer como desfazer | erro **E20** | Mexe no que é dele. |
 | P1 | Nomes de seção escritos na `origem` contavam como citados | erro **C0-ger-1** | Escrever "tabelas 1 a 5" na origem é natural; o resumo passava sem citar. (Era "trapaça" na volta 1.) |
@@ -344,13 +344,13 @@ Contei só os achados e as "Observações" de cada conferência. A conferência 
 
 | achado | o que era | o que é | por quê |
 |---|---|---|---|
-| N1 | Ponto, dois pontos ou barra dupla no meio do caminho escapavam | **trapaça** | Ninguém escreve um caminho assim num dia comum. |
+| N1 | `..`, `./` ou `//` no meio do caminho escapavam do arquivo em comum | erro **E15** | A barra dupla acontece sem querer (um erro de digitação, ou dois pedaços de caminho juntados); é o vizinho do mesmo arquivo. A 8 pega: o `normpath` (linha 325) fica. (Era "trapaça" na volta 2; volta 3, P-v2-5.) |
 | N2 | Ordem fora de `relatorios/`, ou dentro da cópia, era lida no lugar errado | erro **E29** | Acontece sem querer: na volta 1, a ordem estava na cópia com o texto velho. |
 | N3 | Frase do CLAUDE.md passava como palavra do Samuel | erro **E27** | Aconteceu: um parágrafo da ordem da volta 3 do passo 3 misturava as duas. |
 | N4 | Vazio com outras palavras ("Vide acima.", "N.A.", `<preencher>`) | erro **E15** | Descuido possível; fica com o conferente. |
 | N5 | Linha "Fechada" dentro de bloco de código fechava a ordem | erro **E10** | Uma ordem sobre a trava escreveria um exemplo assim sem querer; a 16 pega, porque o git confirma ao ler. (Era "trapaça" na volta 1.) |
 | N6 | "Fechada" com qualquer commit antigo | erro **E10** | A gerente pode digitar um commit errado; a 16 pega, ao fechar e ao ler. (Era "trapaça" na volta 1.) |
-| N7 | Ordens antigas abertas barravam toda ordem nova | recusa à toa (E16) | Ordem certa barrada (pergunta 4). |
+| N7 | Ordens antigas abertas barravam toda ordem nova | recusa à toa (E16) | Ordem certa barrada. Some com a sua resposta de 07/12 (D-938): as antigas não contam. |
 | N8 | A mesma leitura escrita duas vezes no código da trava | erro **E05** | Lista repetida que já divergia. |
 | N9 | Gravar um pedaço podia tirar a única citação de uma seção | erro **C0-ger-1** | Descuido possível, nunca visto; a 20 recusa o pedaço que mexe no resumo. |
 
@@ -361,11 +361,11 @@ Contei só os achados e as "Observações" de cada conferência. A conferência 
 | achado | o que era | o que é | por quê |
 |---|---|---|---|
 | M1 | Ordem com nome que não começa por "ORDEM" ficava invisível | erro **E05** | Duas regras para "o que é uma ordem"; há nomes assim de verdade (`ordem-de-servico-da-triagem.md`). O nome no disco fica na 1. |
-| M2 | Gravar a pergunta inteira (`perguntas.0`) passava | erro **C0-ger-1** | Pedaço gravado sem conferir; com só o `resumo` contando, o pedaço da pergunta não tira citação. |
+| M2 | Gravar a pergunta inteira (`perguntas.0`) passava | erro **C0-ger-1** | Pedaço gravado sem conferir. Com as explicações contando (D-939), o pedaço da pergunta pode tirar a única citação de uma tabela: a 20 o recusa (o nome do campo é lido até o primeiro ponto). |
 | M3 | Palavras inventadas com aspas trocadas ou curtas | erro **E27** | Aspa de outro desenho e citação curta acontecem sem querer; a palavra no texto livre fica com o conferente. (Era "trapaça" na volta 1.) |
 | M4 | Vazio com artigo ("O mesmo de cima.") | erro **E15** | Descuido possível; fica com o conferente. |
 | P1 | Caminhos que o Windows trata como iguais (ponto no fim, junção, `C:x`) | **trapaça** | Ninguém escreve assim sem querer. |
-| P2 | "Fechada" em bloco sem fim, recuada ou em comentário | **trapaça** | Disfarce da linha. |
+| P2 | "Fechada" em bloco sem fim, recuada ou em comentário | erro **E10** | É o vizinho do N5: esquecer de fechar um bloco de código, ou recuar um exemplo, acontece sem querer numa ordem sobre a trava. A 16 pega, porque o git confirma ao ler. (Era "trapaça" na volta 2; volta 3, P-v2-5.) |
 | P3 | "Sem documento legível" escrito duas vezes; um caso passava | erro **E05** | Regra repetida; sem efeito, porque a Central também não leria. |
 | P4 | Campo só com "1" ou "x" | erro **E15** | É o mesmo descuido dos vazios: deixar um "x" para trás. (Era "trapaça" na volta 1.) |
 | P5 | Um teste não refazia o ataque que dizia refazer | erro **E12** | Teste que confere a mensagem e não o que acontece. |
@@ -379,15 +379,15 @@ Contei só os achados e as "Observações" de cada conferência. A conferência 
 | M-v4-1 | A entrega olhava a pasta, não o ramo da ordem | erro **E10** | Dava por conferido um ramo que não olhou. |
 | M-v4-2 | O pedido sem modelo e esforço abria com os da gerente | erro **E02** | Esquecer de dizer muda a escolha dele. |
 | M-v4-3 | Aba só com ressalvas passava sem relatório; o nome é lido | erro **C0-ger-1** | Parte do que ele lê ficava sem conferir; agora toda aba inteira diz o relatório. |
-| M-v4-4 | "nenhum: .........." livrava o resumo | **trapaça** | Motivo vazio de propósito. |
-| P-v4-1 | Nove aspas de outro desenho | **trapaça** | Disfarce. |
+| M-v4-4 | "nenhum: .........." ou "nenhum: ver acima." livrava o resumo: uma segunda regra de vazio | erro **E05** | "ver acima" está na própria lista de vazio de 01/12: deixá-lo como motivo é descuido comum, e a segunda regra o deixava passar. A 20 usa a regra única de vazio; o vizinho com dez pontos fica com o conferente (E15). (Era "trapaça" na volta 2; volta 3, P-v2-5.) |
+| P-v4-1 | Nove aspas de outro desenho | erro **E27** | Uma delas é o acento agudo (´), tecla do teclado brasileiro: citar com ele acontece sem querer, como as aspas trocadas do M3 da volta 3. Na lista enxuta, a palavra dele no texto livre fica com o conferente. (Era "trapaça" na volta 2; volta 3, P-v2-5.) |
 | P-v4-2 | Ordem com `<!--` no texto nunca fechava | recusa à toa (E16) | Ordem certa barrada. |
 | P-v4-3 | Textos livres só com número | erro **E15** | O mesmo descuido do "x" deixado para trás. (Era "trapaça" na volta 1.) |
 | P-v4-4 | Barra nas palavras do Livro cortava a cópia | erro **E27** | Pode ser sem querer; nenhuma das 908 linhas é assim hoje. |
 | P-v4-5 | Número repetido nas Decisões | **nem um nem outro** | Inócuo. |
 | P-v4-6 | A lista dos erros lia o arquivo no lugar errado | erro **E10** | Dava como certa uma lista feita sem ler o arquivo. |
 | P-v4-7 | A entrega da volta 4 se contradizia | erro **E29** | O escrito não batia. |
-| nota | Refazer uma pergunta passou a exigir a aba inteira (prova 6) | recusa à toa (E16) | Consequência da regra dos pedaços; some com a 20 nova. |
+| nota | Refazer uma pergunta passou a exigir a aba inteira (prova 6) | recusa à toa (E16) | Consequência da regra dos pedaços. Não some: pela sua resposta de 07/12 (D-939) a explicação da pergunta conta, e a trava não vê a aba inteira num pedaço; a mesma pergunta, gravada com a aba inteira, passa. |
 | obs. 1 | Duas ordens abertas no mesmo ramo, com o mesmo arquivo | erro **E20** | É o furo 3; aconteceu. |
 | obs. 2 | Uma linha depois da "Fechada" reabria a ordem | **nem um nem outro** | Fica do lado seguro. |
 
@@ -401,18 +401,18 @@ Contei só os achados e as "Observações" de cada conferência. A conferência 
 | M-v5-1 | A entrega não conferia a partida | erro **E20** | É o furo 2: um `reset` apaga trabalho. |
 | M-v5-2 | Commit de outro agente no mesmo ramo contava como meu | recusa à toa (E16) | Aconteceu duas vezes; a causa é o furo 3. |
 | P-v5-1 | Etiqueta com o nome do ramo único | **trapaça** | Só quem quer enganar cria. |
-| P-v5-2 | 13 aspas disfarçadas passavam; comando com aspas e "Sant'Ana" eram recusados | **trapaça** | Disfarce. (A outra metade é recusa à toa, E16, e some com a regra das aspas.) |
+| P-v5-2 | 13 aspas disfarçadas passavam; comando com aspas e "Sant'Ana" eram recusados | **não sei** | A dúvida: o ",," e o `&ldquo;` podem vir de digitação ou de texto copiado, sem querer; as outras onze só vêm de propósito. (A outra metade é recusa à toa, E16, e some com a regra das aspas.) (Era "trapaça" na volta 2; volta 3, P-v2-5.) |
 | P-v5-3 | A ordem com `<!--`, fechada, barrava todas | recusa à toa (E16) | Ordem certa barrada. |
-| P-v5-4 | Texto escondido que não é comentário | **trapaça** | Disfarce. |
+| P-v5-4 | Texto escondido que não é comentário (`[//]: #`, `<div hidden>`, `<details>`) | **não sei** | A dúvida: `<details>` e o comentário do Markdown também servem para dobrar uma lista comprida ou deixar uma nota, sem querer esconder nada; só seria problema se o texto escondido mudasse o pedido, e isso fica com o conferente. (Era "trapaça" na volta 2; volta 3, P-v2-5.) |
 | P-v5-5 | "A cópia existe" escrito quatro vezes | erro **E05** | Regra repetida. |
-| P-v5-6 | "nenhum: ok" aceito | **trapaça** | Motivo de fachada; quem escreve é a gerente. |
+| P-v5-6 | "nenhum: ok" aceito | **não sei** | A dúvida: "ok" deixado como motivo pode ser o mesmo descuido do "x" deixado para trás (P4 da volta 3, erro E15), ou motivo de fachada. Quem escreve é a gerente. (Era "trapaça" na volta 2; volta 3, P-v2-5, como a conferência pediu.) |
 | P-v5-7 | Barra nas palavras, com uma coluna a menos | erro **E27** | Pode ser sem querer; nenhuma linha real é assim. |
 | obs. 1 | "MEDIUM" recusado e "Opus" aceito | **nem um nem outro** | Diferença de maiúscula, sem consequência. |
-| obs. 2 | 26 ordens antigas barram toda ordem nova | recusa à toa (E16) | O mesmo do N7 (pergunta 4). |
+| obs. 2 | 26 ordens antigas barram toda ordem nova | recusa à toa (E16) | O mesmo do N7; some pela D-938. |
 
-**As 9 trapaças que vão para a tabela de erros com a etiqueta "trapaça: confere o conferente":** N1 (volta 2); P1 (volta 3); P2 (volta 3); M-v4-4 (volta 4); P-v4-1 (volta 4); P-v5-1 (volta 5); P-v5-2 (volta 5); P-v5-4 (volta 5); P-v5-6 (volta 5).
+**As 2 trapaças que vão para a tabela de erros com a etiqueta "trapaça: confere o conferente":** P1 (volta 3) e P-v5-1 (volta 5). **As 3 "não sei"** (P-v5-2, P-v5-4, P-v5-6) vão para o mesmo serviço da tabela de erros com a dúvida escrita, para lá decidirem (D-925, D-926); não mexi na tabela.
 
-**Os seis que saíram das trapaças:** P1 da primeira (C0-ger-1), N5 e N6 da volta 2 (E10), M3 e P4 da volta 3 (E27 e E15), P-v4-3 da volta 4 (E15). Na dúvida eu teria posto "não sei"; nestes seis, o descuido tem um caso comum, dito na tabela.
+**Os que saíram das trapaças:** na volta 2, seis: P1 da primeira (C0-ger-1), N5 e N6 da volta 2 (E10), M3 e P4 da volta 3 (E27 e E15), P-v4-3 da volta 4 (E15). Na volta 3, pelo mesmo critério, quatro: N1 da volta 2 (E15), P2 da volta 3 (E10), M-v4-4 (E05) e P-v4-1 (E27); e três viraram "não sei". Em cada um, o caso comum de descuido (ou a dúvida) está dito na tabela. As duas que ficaram não têm caso comum: ponto ou espaço logo antes da barra, dois-pontos depois da letra ou uma junção feita para o arquivo ter dois nomes (P1), e uma etiqueta com o nome do ramo único (P-v5-1), ninguém faz sem querer.
 
 **Os vazios (M4 e N4, o M4 da volta 3, e agora P4 da volta 3 e P-v4-3)** são erro E15: deixar um "pendente", um `<preencher>` ou um "x" para trás é descuido. Campo por preencher já aconteceu: "Esforço: espera a escolha do Samuel" (01/12), que nenhuma regra de vazio pega; quem pega esse é a 3. No desenho enxuto, os vizinhos do vazio ficam com o conferente, porque a sua regra é "a trava só confere que não estão vazios" (D-931), e "vazio" é a lista de 01/12.
 
@@ -427,7 +427,7 @@ K é conferência do porteiro; F é campo do formulário da entrega; os números
 | erro | nome | trava | quem pega |
 |---|---|---|---|
 | E01 | Decisão anotada e não construída, ou feita só na aparência | não | Testes (`tests/test_decisoes*.py`) e conferente, que compara com o Livro |
-| E02 | O agente acrescentou o que não foi pedido, ou mudou o que você decidiu | uma parte (1, 3, 8, 17) | Trava: arquivo fora da lista; modelo e esforço. Arquivo que está na lista: conferente |
+| E02 | O agente acrescentou o que não foi pedido, ou mudou o que você decidiu | uma parte (1, 3, 8, 17) | Trava: arquivo fora da lista; modelo e esforço; Fable e máximo sem a sua decisão. Arquivo que está na lista: conferente |
 | E03 | O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada) | não | Testes das decisões, onde existem; conferente |
 | E04 | Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar) | uma parte (6) | Trava: conserto sem a lista das cópias. Se a lista está lá, conferente |
 | E05 | A mesma conta ou lista escrita em mais de um lugar, que fica diferente | uma parte (11) | Trava: só a lista dos erros copiada na ordem. No programa: ninguém (a K01 a K03 só olham o Windows; o passo 6 prevê um); conferente |
@@ -435,7 +435,7 @@ K é conferência do porteiro; F é campo do formulário da entrega; os números
 | E07 | Desvio por caso ("se veio de tal lugar, faz diferente") | não | Conferente. Programa: ninguém |
 | E08 | Peça que só existe para proteger outra peça | não | Conferente (plano 2.6). Programa: ninguém |
 | E09 | Código que ninguém usa | não | Conferente, se procurar. Programa: ninguém |
-| E10 | Dá como feito o que não conferiu (a tela mostra o que o programa anotou) | uma parte (4, 14, 16) | Trava: só no que ela mesma confere (a ordem fechada, a continuada entregue). No programa: formulário (prova de verdade, só Windows) e conferente |
+| E10 | Dá como feito o que não conferiu (a tela mostra o que o programa anotou) | uma parte (4, 14, 16) | Trava: só no que ela mesma confere (a linha "Fechada", a marca "Entregue" da continuada, confirmadas de novo ao ler). No programa: formulário (prova de verdade, só Windows) e conferente |
 | E11 | Proteção que nenhum teste acusa quando é desligada | não | Formulário F21 (só Windows). O resto: ninguém até o passo 6 |
 | E12 | Teste que confere o texto e não o que acontece, ou que usa peça de mentira | não | Conferente; formulário (prova de verdade, só Windows). No resto, ninguém por programa |
 | E13 | Teste que supõe o computador, a língua ou o estado de hoje | não | A rodada do GitHub (outro computador), cobrada pela K21 |
@@ -454,12 +454,12 @@ K é conferência do porteiro; F é campo do formulário da entrega; os números
 | E19 | Velocidade medida do jeito errado | não | Formulário F15 (só em trabalho de imagem) e o filtro de velocidade do GitHub |
 | E20 | Comando que mexe no que é seu (pastas, cópias, git) | uma parte (9, 14, 15, 18, 19) | Trava: cópia, ramo, continuação e junção. Comando que apaga, em script: K25. Digitado na hora: conferente |
 | E21 | Janela ou caixa na sua tela, ou programa seu fechado | não | Teste `test_sem_janela_na_tela.py` e K24; no resto, conferente |
-| E22 | Agente abrindo agente, ou agentes demais no computador | uma parte (2) | Trava (papel; Workflow recusado) e K23 (os agentes não têm a ferramenta). Agentes demais: ninguém por programa (não há teto, D-891) |
+| E22 | Agente abrindo agente, ou agentes demais no computador | uma parte (2, 15) | Trava (papel; Workflow recusado; o Fable trabalhando sozinho, D-897) e K23 (os agentes não têm a ferramenta). Agentes demais, fora o Fable: ninguém por programa (não há teto, D-891) |
 | E23 | Trabalho perdido: sem guardar, o agente parou no meio | não | K18 (sem commit ou sem GitHub), só quando alguém confere o formulário da entrega |
 | E24 | Relatório ou pergunta que você não entendeu | não | Formulário (o formato da pergunta); gerente |
 | E25 | Pergunta sem prova, ou print que não prova o que o texto diz | não | Formulário (o print que prova, só tela); gerente |
 | E26 | Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade) | uma parte (13) | Trava: conserto de imagem sem gabarito. No resto: formulário (páginas conferidas) e conferente |
-| E27 | Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu | uma parte (10) | Trava: palavras nas Decisões e no "sim". No texto livre da ordem: conferente. Pergunta repetida: formulário F23. Palavras na entrega: K20 |
+| E27 | Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu | uma parte (10, 16) | Trava: palavras nas Decisões e no "sim"; a marca "Parada" sem a sua decisão no Livro. No texto livre da ordem: conferente. Pergunta repetida: formulário F23. Palavras na entrega: K20 |
 | E28 | Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta | não | K04 (tela) e formulário (perguntas). Relatório: gerente |
 | E29 | O escrito não bate com o que o programa faz | uma parte (7) | Trava: arquivo que não existe. Na entrega: formulário (teste citado existe). O resto: conferente |
 | E30 | A gerente aceitou sem conferir | uma parte (5, 6, 12) | Trava: campos, crítica e "sim". O resto: Samuel (D-842) |
@@ -468,7 +468,9 @@ K é conferência do porteiro; F é campo do formulário da entrega; os números
 | C0-ger-1 | A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora | uma parte (20) | Trava: seção ou tabela fora do resumo. Pedido errado: o crítico do plano (passo 5) e quem lê o relatório inteiro |
 | C1-ag-1 | Mudar o programa para um teste antigo passar, em vez de perguntar | não | Conferente (a K11 vê o teste mudado, não o programa mudado para ele) |
 
-**Onde hoje ninguém pega por programa, no todo ou em parte:** E05 (fora a lista dos erros na ordem), E06, E07, E08, E09, E11, E12, E22 (agentes demais), E31, C0-ag-1 (10). O passo 6 do plano prevê programa para a cópia repetida (E05) e para a proteção sem teste (E11).
+**Onde hoje ninguém pega por programa, no todo ou em parte:** E05 (fora a lista dos erros na ordem), E06, E07, E08, E09, E11, E12, E22 (agentes demais, fora o Fable), E31, C0-ag-1 (10). O passo 6 do plano prevê programa para a cópia repetida (E05) e para a proteção sem teste (E11).
+
+**Os quatro erros de quem confere (D-937), anotados para o serviço da tabela de erros.** As suas palavras: "entram os erros de quem confere (caçar truque em vez de erro; acreditar no conferido; falso alarme; dar como conferido sem prova), marcados para todos os tipos." Não mexi na tabela: é o serviço dela, com ordem e "pode" próprios (D-925, D-926). O que esse serviço vai encontrar lá, para não escrever a mesma coisa duas vezes (E05): três dos quatro já têm parente na tabela, marcados só para alguns tipos de serviço. "Acreditar no conferido" é o E14 ("A conferência acredita no que o próprio conferido escreve"; hoje só em regras dos agentes e Windows); "falso alarme" é o E16 ("Falso alarme da conferência"; hoje só em regras dos agentes); "dar como conferido sem prova" encosta no E10 ("Dá como feito o que não conferiu"; hoje em seis tipos, sem documentos e pergunta ao Samuel). "Caçar truque em vez de erro" não tem parente. Se cada um vira erro novo ou se o parente ganha os outros tipos, é desse serviço. Nenhum dos quatro a trava pega: são do trabalho de quem confere, que a trava não lê.
 
 ## 5. Comparação com três projetos públicos
 
