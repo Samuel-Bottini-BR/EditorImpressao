@@ -951,3 +951,5 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 07/12/2026 | **"Pode" à volta 3 da lista enxuta (D-940).** Um agente novo, só lendo, corrige o relatório pelas respostas de 07/12 e pelos 10 achados da conferência da volta 2. Ele: "pode abrir". | chat | Samuel |
 | 07/12/2026 | **O crítico do plano usa Opus, esforço alto (D-941).** Ele: "concordo". | chat | Samuel |
 | 07/12/2026 | **O Kaique já foi avisado sobre a caixinha "Testes à distância" das Configurações** (a pergunta aberta desde 28/11, "Quer que eu avise o Kaique para não marcar essa caixinha até o conserto?"). Ele: "eu já avisei". Os dois defeitos da caixinha continuam na Lista de bugs, para o passo 7. | chat | Samuel |
+| 07/12/2026 | **A vistoria de segurança entra na fase de consertar o programa, depois de arrumar a casa (D-942).** Ele: "Não, eu quero colocar isso depois que tivermos arrumado a casa [...] na fase de arrumar o que tem errado do programa isso de segurança vai entrar". | chat | Samuel |
+| 07/12/2026 | **O Kaique já instalou a versão 1.1.0** (pergunta aberta desde 30/11). Ele: "sim". | chat | Samuel |
