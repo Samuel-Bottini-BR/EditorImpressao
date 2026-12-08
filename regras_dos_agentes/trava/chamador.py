@@ -4,12 +4,13 @@ Pega o E11 (peça esquecida, que ninguém vê desligada). Teste: tests/test_trav
 from __future__ import annotations
 
 import importlib
+import os
 import pkgutil
 from pathlib import Path
 
 from .. import conversa_com_o_git as git
 from . import pecas
-from .comum import agentes, ordem_lida
+from .comum import agentes, marcas, ordem_lida
 from .comum import entrada_do_gancho as eg
 from .comum.contexto import Contexto
 from .comum.recusa import Recusa
@@ -75,6 +76,16 @@ def contexto_do_comando(momento: str, arquivo: Path | str, **extra) -> Contexto:
     ctx.extra.setdefault("ordens_citadas", [Path(arquivo).resolve()])
     carregar_ordem(ctx, Path(arquivo))
     return ctx
+
+
+def escrever_marca(ctx: Contexto, nome: str, *valores: str) -> None:
+    """Escreve a marca no arquivo da ordem, na pasta principal (D-964: a trava escreve, a gerente guarda depois).
+    Só depois de nenhuma peça recusar; a troca do arquivo é inteira."""
+    arquivo = Path(ctx.arquivo_da_ordem)
+    novo = marcas.escrever(arquivo.read_bytes().decode("utf-8"), ctx.ordem.caminho, nome, *valores)
+    temporario = arquivo.with_name(arquivo.name + ".trava")
+    temporario.write_text(novo, encoding="utf-8", newline="\n")
+    os.replace(temporario, arquivo)
 
 
 def nomes_das_pecas() -> list[str]:

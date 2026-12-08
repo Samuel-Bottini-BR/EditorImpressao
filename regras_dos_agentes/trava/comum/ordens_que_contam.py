@@ -87,6 +87,15 @@ def pode_mexer_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> li
     return saida
 
 
+def pode_mexer_com_herdados(raiz: Path | str, ordem, ligacao: str | None) -> list[str]:
+    """O Pode mexer da ordem e, se ela continua outra, o das ordens do mesmo trabalho (D-945). A regra única para a
+    entrega (17) e para a edição na hora (22)."""
+    lista = ordem.lista("Pode mexer").caminhos
+    if ordem.continua():
+        lista = lista + pode_mexer_da_pasta(raiz, ordem.caminho.rsplit("/", 1)[0], ligacao)
+    return lista
+
+
 def todas_as_pastas_com_ordem(raiz: Path | str) -> list[str]:
     """As pastas de `relatorios/` (de qualquer fundura) que têm ordem no ramo único."""
     nomes = git.arquivos_do_commit(raiz, RAMO_UNICO, "relatorios/")
