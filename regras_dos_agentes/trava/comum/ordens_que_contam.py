@@ -78,6 +78,15 @@ def ordens_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[O
     return saida
 
 
+def pode_mexer_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[str]:
+    """Os Pode mexer de todas as ordens que contam da pasta: o que a ordem que continua outra herda (D-945)."""
+    from . import ordem_lida                                       # (só aqui: ordem_lida não precisa deste módulo)
+    saida: list[str] = []
+    for g in ordens_da_pasta(raiz, pasta, ligacao):
+        saida += ordem_lida.ler(g.texto, g.caminho).lista("Pode mexer").caminhos
+    return saida
+
+
 def todas_as_pastas_com_ordem(raiz: Path | str) -> list[str]:
     """As pastas de `relatorios/` (de qualquer fundura) que têm ordem no ramo único."""
     nomes = git.arquivos_do_commit(raiz, RAMO_UNICO, "relatorios/")
