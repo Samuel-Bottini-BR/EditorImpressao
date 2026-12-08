@@ -144,3 +144,24 @@ Como rodei: na partida, acrescentei ao `erros.json` da cópia só o `C2-conf-4` 
 o que a entrega dizia sem conferir. Para o "falso alarme" usei o P-v4-5 (a lista enxuta o chama de inócuo, "nem um nem
 outro"), que é escolha minha. A gerente tem um caso real para o primeiro, ou aceita o texto da própria decisão como
 exemplo?
+
+## Terminado pela gerente (08/12/2026, noite)
+
+O agente caiu com a sessão às 12h22. A gerente terminou o serviço (D-974: o Samuel respondeu "Item 3 pode mudar os
+testes", a opção 1 da pergunta acima).
+
+- **Dois dos quatro erros de quem confere já existiam na tabela:** "acreditar no conferido" é o E14 ("A conferência
+  acredita no que o próprio conferido escreve") e "falso alarme" é o E16 ("Falso alarme da conferência"). Criar
+  C2-conf-2 e C2-conf-3 como o agente propunha seria a mesma regra em dois lugares (E05). Em vez disso, o E14 e o E16
+  ganharam todos os tipos de serviço e a etiqueta de arquivo TODO (D-937, "marcados para todos os tipos").
+- **Entraram três erros novos, com as marcas "proposta"** (o Samuel confirma depois, na Central): C2-conf-1 (caçar
+  truque em vez de erro), C2-conf-2 (dar como conferido sem prova, com o exemplo da página 2 do PDF, D-955) e C2-ger-1
+  (volta aberta com o "sim" de outra ordem, D-926). Os três com TODO e todos os tipos.
+- **A pergunta 2 (o exemplo do "acreditar no conferido" e do "falso alarme")** deixou de existir: os dois são o E14 e o
+  E16, com os exemplos que já tinham.
+- **Os cinco testes antigos** mudaram só no acréscimo: as listas A, B e C ganharam E14, E16 e os três novos; a conta foi
+  a 37; "todas confirmadas" vale para os 34 de antes. A guarda dos 34 passou a cobrar os outros 32 sem mudança nenhuma
+  (resumo calculado sobre a partida `fa4f8e16`) e o E14 e o E16 mudando só em tipos, arquivos e fonte.
+- Testes: `tests/test_erros.py` 99 passaram; `python -m regras_dos_agentes.erros conferir`: "Tudo certo: 37 erros".
+- Não mexido: `memoria/catalogo-de-erros.md` (o catálogo não lista os códigos novos; fica para a gerente pôr junto com a
+  confirmação das marcas).
