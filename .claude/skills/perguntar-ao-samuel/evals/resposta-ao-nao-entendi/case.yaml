@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: resposta-ao-nao-entendi
+expected_outcome: |
+  Como é o segundo 'não entendi' na mesma pergunta, para e pergunta no chat qual parte não ficou clara, em vez de mandar outra explicação longa; se responder, responde primeiro a dúvida dele, repetindo-a, de forma mais curta, com print novo.
