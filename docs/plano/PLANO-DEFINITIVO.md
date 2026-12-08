@@ -966,3 +966,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 07/12/2026 | **"Pode" à conferência da volta 5 da lista enxuta (D-950).** Ele: "pode". | chat | Samuel |
 | 07/12/2026 | **"Pode" à volta 6 da lista enxuta (D-951).** Ele: "você vai fazer o que nesse agente?" · "ok". | chat | Samuel |
 | 07/12/2026 | **"Pode" à conferência da volta 6 da lista enxuta (D-952).** Ele: "ok". | chat | Samuel |
+| 08/12/2026 | **A lista enxuta para na volta 6; o médio e os 5 pequenos viram casos a cobrir, com teste que tem que barrar e que não pode barrar, na lista e na ordem do escritor; a aba da Central já vem com o bloco fechado (D-953).** Ele: "Apareceram novos 5 problemas pequenos?" · "Fica a 1. Os 6 entram na lista como casos a cobrir e na ordem do escritor como exigência, cada um com o seu teste tem que barrar / não pode barrar. A aba já vem com o bloco fechado das seções e tabelas" | chat | Samuel |
