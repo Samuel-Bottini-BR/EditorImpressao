@@ -991,3 +991,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 08/12/2026 | **As marcas dos 5 erros confirmadas; os 2 casos em dúvida são trapaça; "sim" à volta da trava, sem criar problema novo (D-977).** Ele: "Sim, para os dois, mas antes de fazer a volta da trava, ela vai resolver o problema sem criar novos?" | chat | Samuel |
 | 08/12/2026 | **Central: os cartões só para ler marcados como lidos; 4 ficam para ele (D-978).** Ele: "O que é só para ler, pode marcar como lido, até porque eu vou ficar verificando uma coisa por vez?" | chat | Samuel |
 | 08/12/2026 | **Os consertos do programa só depois de arrumar a casa (D-979).** Ele: "6 isso é só quando terminar de arrumar a casa" | chat | Samuel |
+| 08/12/2026 | **"Pode" à conferência da volta 2 da trava (D-980).** Ele: "ok" | chat | Samuel |
