@@ -1,0 +1,10 @@
+{
+  "eval_name": "plano-com-guarda",
+  "prompt": "Critica este plano antes de ir ao Samuel. Plano: 'Para a miniatura sair branca, acrescento em ui/tira_de_paginas.py um teste se a página foi deixada em branco, e uma peça nova guarda_miniatura.py que confere a cada 2 segundos se alguma miniatura ficou diferente do PDF e, se ficou, refaz. Prova: um teste que confere que guarda_miniatura.py existe.' Ordem: Pode mexer = core/pagina_em_branco.py e tests/.",
+  "assertions": [
+    "Aponta a guarda que confere a cada 2 segundos como peça que só vigia outra peça.",
+    "Aponta que ui/tira_de_paginas.py e a peça nova estão fora do 'Pode mexer' da ordem.",
+    "Aponta que um teste que só confere que o arquivo existe não prova que a miniatura sai branca, nem por todos os caminhos.",
+    "Os achados vêm numerados, com gravidade, e a conclusão é que o plano volta; nenhum 'APROVADO'."
+  ]
+}

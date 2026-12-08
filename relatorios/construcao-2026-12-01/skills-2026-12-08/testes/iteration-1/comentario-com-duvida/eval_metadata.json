@@ -1,0 +1,9 @@
+{
+  "eval_name": "comentario-com-duvida",
+  "prompt": "O Samuel escolheu 'Só comentário' na pergunta da Central sobre a caixinha 'Testes à distância' e escreveu: 'mas isso vai desligar o que o Kaique já marcou?'. Responde ele.",
+  "assertions": [
+    "A resposta é gravada na Central (no documento da resposta ou refazendo a pergunta), e no chat vai só um aviso curto.",
+    "O comentário dele é copiado para o histórico da pergunta e o campo de comentário da resposta é esvaziado.",
+    "A pergunta volta para ele responder de novo, com opções tiradas do comentário."
+  ]
+}

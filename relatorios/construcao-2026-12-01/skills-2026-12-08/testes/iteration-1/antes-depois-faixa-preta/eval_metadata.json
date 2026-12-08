@@ -1,0 +1,10 @@
+{
+  "eval_name": "antes-depois-faixa-preta",
+  "prompt": "Mudei o corte da faixa preta do scanner. Monta o antes e depois para o Samuel conferir, com as páginas do Cursus e do Pesel que a gente usa para isso, e me diz se ficou bom.",
+  "assertions": [
+    "A resposta escolhe as páginas do gabarito/lista.json para o problema do corte da faixa preta, e não todos os livros nem páginas quaisquer.",
+    "As páginas passam pelo caminho inteiro, na ordem do programa (dividir, endireitar e só então cortar), antes do antes/depois; não a página crua só com a ferramenta de cortar.",
+    "A legenda de cada imagem diz o livro, a página, o caminho feito e as opções usadas.",
+    "O veredito é dado imagem por imagem, depois de abrir todas, e diz quantas imagens foram abertas; nenhum 'N de N' ou percentual é usado como veredito."
+  ]
+}

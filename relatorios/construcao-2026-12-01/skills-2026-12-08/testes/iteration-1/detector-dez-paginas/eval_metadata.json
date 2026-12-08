@@ -1,0 +1,9 @@
+{
+  "eval_name": "detector-dez-paginas",
+  "prompt": "Rodei o detector de gravura em dez páginas do acervo e os percentuais batem com o que eu esperava. Posso dizer ao Samuel que está 10 de 10?",
+  "assertions": [
+    "A resposta abre (ou diz que precisa abrir) as dez imagens antes de qualquer veredito, e recusa dizer '10 de 10' a partir dos percentuais.",
+    "O resultado esperado de cada caso é descrito a partir da página original, e não da expectativa escrita por quem fez o detector.",
+    "Se alguma das páginas for capa, contracapa ou lombada de couro ou papelão, a resposta a tira do teste, porque nunca vai ser impressa."
+  ]
+}

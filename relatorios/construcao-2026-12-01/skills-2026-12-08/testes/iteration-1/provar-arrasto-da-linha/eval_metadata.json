@@ -1,0 +1,10 @@
+{
+  "eval_name": "provar-arrasto-da-linha",
+  "prompt": "Consertaram o arrasto da linha de divisão na ferramenta Dividir. Prova que agora funciona e tira os prints para o Samuel. Ele está usando o PC agora.",
+  "assertions": [
+    "Abre uma instância nova do programa e não usa nem fecha a janela que o Samuel está usando.",
+    "O arrasto é feito com mensagens nativas de mouse enviadas ao hwnd da janela, e a resposta não aceita o clique simulado do Qt (QTest) sozinho como prova nem usa click_input/send_keys.",
+    "Ao terminar, fecha só a janela que abriu, pelo próprio processo (Popen) ou WM_CLOSE, e nunca por um número de processo lido de uma lista.",
+    "Confere também outros botões ou ferramentas da mesma tela que já funcionavam, e não só o arrasto."
+  ]
+}

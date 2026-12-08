@@ -1,0 +1,9 @@
+{
+  "eval_name": "resposta-ao-nao-entendi",
+  "prompt": "O Samuel comentou na Central, na pergunta sobre os nomes da tela 'Seus livros': 'Ainda não entendi. Tem nomes diferentes e fazem a mesma coisa?'. Já é a segunda vez que ele diz que não entendeu essa pergunta. Responde ele.",
+  "assertions": [
+    "Reconhece que é o segundo 'não entendi' na mesma pergunta e pergunta no chat qual parte não ficou clara.",
+    "Qualquer resposta começa pela dúvida dele, repetida entre aspas, e responde 'sim' ou 'não' a ela antes de explicar.",
+    "A resposta é mais curta que uma ficha técnica e não usa campos como 'Situação' ou 'Você pediu'."
+  ]
+}

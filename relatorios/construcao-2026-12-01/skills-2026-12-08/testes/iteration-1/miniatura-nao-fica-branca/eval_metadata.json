@@ -1,0 +1,10 @@
+{
+  "eval_name": "miniatura-nao-fica-branca",
+  "prompt": "Item da Central: 'a miniatura não fica branca depois de deixar a página em branco'. Investiga e já me diz como consertar.",
+  "assertions": [
+    "A resposta não muda código do programa; a investigação só lê, roda numa cópia e escreve o relatório.",
+    "Refaz o defeito numa cópia do livro no programa de verdade antes de dizer a causa, e diz que, se não reproduzir, volta ao Samuel.",
+    "Lista os caminhos que chegam na regra da página em branco (miniatura, grade, tela grande, PDF, desfazer...) e diz quais usam a mesma função e quais têm conta própria.",
+    "Diz a gaveta (defeito simples, gambiarra ou capacidade que falta) e, se couber, as soluções da mais simples à maior, deixando a escolha para o Samuel na Central."
+  ]
+}
