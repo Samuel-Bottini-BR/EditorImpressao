@@ -895,3 +895,106 @@ passar pela regra nova, um por um, com o resultado que deve dar (o resultado de 
 7. **Engano de nome e de partida juntos** no momento da retomada (a trava não vê: dizer).
 8. **A ordem recusada por engano de nome fica gravada na pasta:** o que acontece com ela e com a corrigida.
 9. **As quatro ordens reais (Tabela 33):** conferir de novo, célula por célula da 14, se alguma muda.
+
+### Situação (fim da volta 6)
+
+Pronto para a gerente: `lista-enxuta.md` e `.html` regravados por `relatorio.gravar` (com o Python do `.venv` da pasta
+principal, só usado, nada instalado); o `.pdf` (81 páginas, todas abertas como imagem) fica na pasta da cópia, fora do
+git. O relatório tem o Resumo e as seções 1 a 10; a seção 10 é nova, com a Tabela 40 (os 4 achados) e os dois casos novos
+e os vizinhos em poucas linhas. A Tabela 37 ganhou o caso 5, com 11 variantes. Conferido por programa: Tabelas 1 a 40 sem
+buraco; todas as tabelas com o mesmo número de colunas em cada linha; as somas da Tabela 12 (1.869 e 1.483; a Central, 200
+e 189).
+
+**Atenção para o bloco da aba (D-947; troca a da volta 5, que fica como registro).** O bloco tem uma linha por seção e por
+tabela: as seções 1 a 10 e as Tabelas 1 a 40, uma por uma (as "continuação" das Tabelas 9, 12, 19, 29 e 33 têm o mesmo
+número e não precisam de linha própria). A "## Resumo" fica fora.
+
+## As páginas do PDF onde falta texto (P-v5c-1; o `.pdf` desta volta, 81 páginas, todas olhadas como imagem)
+
+Achadas olhando as 81 páginas (duas por imagem, a 75 pontos por polegada) e conferidas por programa (cada linha e cada
+célula do `.md` procurada, pelo começo e pelo fim, no texto do `.pdf`). O `.md` e o `.html` estão completos.
+
+- **Da página 12 para a 13 (o fim do parágrafo "A ordem que continua outra"):** somem, inteiros, o parágrafo "Se o ramo da
+  continuada tiver sido apagado...", o parágrafo "A marca 'Entregue' (D-935)" com os seus seis itens (como é; o selo; onde
+  fica; quem escreve; como a trava distingue a marca do programa da escrita à mão; como a 14 confere), o parágrafo "A marca
+  e o fim do agente" e o começo do item "a regra da gerente". A página 13 começa em "gerente confere que o agente parou
+  mesmo.".
+- **Páginas 15 a 18 (Tabela 6):** a última coluna, "fonte", sai cortada na borda direita em todas as linhas: só as
+  primeiras letras de cada linha da célula aparecem (também na linha nova "a fila de uma linha só", página 17).
+- **Da página 18 para a 19 (o fim da Tabela 6):** somem o resto da célula "fonte" da linha "Ordem antiga", a linha
+  "Parada (D-938)" inteira, o parágrafo "Os comandos foram rodados só para ler..." e o começo do parágrafo "O começo da
+  trava, sem depender de texto" (a página 19 começa em "Agent, qualquer que seja a linha.").
+- **Página 24 (Tabela 9, continuação):** na coluna "testes que já existem", as linhas 11 (`erros-mexidos-a-mao`) e 16
+  (`test_fechar_escreve_a_ultima_linha_so_quando_o_git_confirma`) saem cortadas na borda direita.
+- **Página 25 (Tabela 9, continuação):** a linha 17 (`test_g_v4_1_*` cortado) e a linha 20: a coluna da direita sai cortada
+  na borda direita em quase todas as linhas da célula, inclusive o texto novo desta volta sobre o caso `aba-sem-resumo`.
+  A causa que se vê: um nome de teste muito comprido, sem espaço, alarga a coluna além da página.
+
+Sem perda de texto, mas com defeito à vista (o mesmo da "faixa cinza" que a volta 1 anotou): uma faixa cinza atravessa uma
+linha de tabela nas páginas 4 (Tabela 2, a 9), 6 (Tabela 3, a 14), 16 e 17 (Tabela 6), 30 (Tabela 12), 49 (Tabela 27,
+M10), 68 (Tabela 37, caso 1), 70 (caso 4, variante c), 71 (caso 5, variante c) e 72 (caso 5, variante h); o texto
+continua legível por baixo. Páginas quase vazias (o resto de uma tabela ou de um parágrafo, por causa das quebras de
+página do relatório): 2, 5, 43, 50, 63 e 74, sem perda.
+
+**O que isso quer dizer:** o defeito é do programa que grava os três formatos (`relatorio.py`, fora do Pode mexer; está na
+Lista de bugs, 07/12). Não mexi nele nem tentei contornar. O Samuel lê pelo `.html`; o `.pdf` não vai a ele enquanto o
+defeito existir (ordem desta volta).
+
+## Como cumpri cada decisão (volta 6)
+
+- **D-938 (continuar ou refazer; "eu decido"), D-929 ("A ordem diz qual ela continua") e D-945 ("só um mexe por vez"):**
+  a fila de uma linha só, como dedução, com as palavras de onde vem (item "a fila de uma linha só", Tabela 3, a 14). As duas
+  saídas da D-938 continuam abertas até ele escolher; depois, a outra fecha. Prova: Tabela 37, caso 5 (os dois casos da
+  conferência recusados; os vizinhos, um por um) e Tabela 40.
+- **D-936 ("trabalho novo, pasta nova"):** a ordem sem "Continua" pela mesma conta da fila; os dois casos que mudam
+  ditos. Prova: Tabela 37, caso 5, variante g, e seção 10.
+- **D-947:** o intervalo e o "só ali a trava confere" ditos como dedução (P-v5c-2), sem mudar a regra. Prova: Tabela 40.
+- **D-949 e D-951:** esta volta existe porque a conferência achou um médio (D-949), e abriu com o "pode" próprio (D-951).
+- **D-930, D-926:** nenhuma junção; nenhum "sim" emprestado.
+- **D-815:** sou agente novo; comecei por esta ficha.
+- **E27 (não perguntar de novo):** nenhuma pergunta nova. A regra da fila vem das palavras dele; procurei no Livro (D-815,
+  D-891, D-897, D-907, D-917 a D-951) antes de cada dedução.
+- **E23 (o furo deste achado) e E20:** os casos vizinhos procurados de propósito, um por um, com o resultado (Tabela 37,
+  caso 5; seção 10).
+- **E29 (o escrito bate):** o caso `aba-sem-resumo` conferido no teste e no `ordem.py` parado (1587, 1710-1711, 1732-1733);
+  as somas e os títulos conferidos por programa; as 81 páginas do PDF abertas.
+- **Prova de comportamento em `tests/test_decisoes.py`:** não se aplica: nenhum código mudou; a prova desta ordem é o
+  relatório (seção 10 e Tabela 37, caso 5).
+- **Nenhum commit fora do meu ramo; todos com `[skip ci]`; nenhuma junção; nada apagado; nenhuma janela aberta na tela do
+  Samuel** (as imagens das páginas foram abertas só por leitura de arquivo).
+
+## Ressalvas (volta 6)
+
+- São deduções minhas, ditas no relatório: a fila de uma linha só como um todo; "a parada que ninguém continuou não ocupa o
+  lugar"; o "refazer" visto pelos números do Livro (a outra filha da mesma mãe com o "sim" igual ou maior que o número da
+  parada); seguir a fila para trás, para nenhuma ordem depois de uma parada refeita passar; a ordem sem "Continua" pela
+  mesma conta.
+- **A mais discutível é voltar duas ordens de uma vez** (Tabela 37, caso 5, variante g): é recusado, porque a escolha da
+  D-938 é sobre a ordem que ele manda retomar, e o trabalho da anterior ele já tinha mandado continuar. O jeito que a regra
+  deixa: refazer a última, e o agente desfaz o resto com commits, sem junção. Se a gerente achar que isso tira dele uma
+  escolha, vira pergunta.
+- **A segunda mais discutível:** a ordem sem "Continua" passa a ser recusada numa pasta de trabalho todo fechado (antes
+  passava). Vem de "trabalho novo, pasta nova" (D-936) e de "toda ordem nova continua a última da fila"; se a gerente achar
+  que é escolha dele, vira pergunta.
+- **O "depois" pelos números do Livro** supõe que todo "pode" e toda parada entram no Livro na hora, com número novo (o
+  cabeçalho do Livro diz "Número novo = o próximo depois do último"). O outro jeito seria a ordem em que cada ordem entrou
+  no ramo único, pelo git; escolhi o que a trava já lê.
+- A ordem recusada que fica gravada trava a pasta até a gerente corrigi-la (variante k): já era assim; ficou dito.
+- O tamanho (perto de 1.480; a soma é 1.483) continua estimativa bloco a bloco, com 15% de folga.
+- Não rodei nenhum teste (a ordem diz que não precisa).
+
+## Perguntas para o Samuel (volta 6)
+
+Nenhuma. A regra da fila vem das palavras dele (D-929, D-938, D-945) e não muda a escolha dele entre continuar e refazer;
+as duas mais discutíveis estão nas ressalvas, para a gerente decidir se viram pergunta.
+
+## Pastas deixadas fora do projeto (volta 6; nada apaguei)
+
+- `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\volta6\`: `leitura\` (`ordem.py` e
+  `test_ordem_resumo.py` de `18e37637`, cópias de leitura), `prog\` (`troca1.py` a `troca4.py`, `secao10.md`, `gravar.py`,
+  `conferir.py`, `faltas.py`, `pares.py`) e `paginas\` (`par01.png` a `par81.png`, as 81 páginas do PDF, duas por imagem).
+- `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\livro917.txt` (as linhas D-917 a D-951 do Livro,
+  cópia de leitura; ficou solto, fora da pasta `volta6\`).
+- As pastas `volta3\`, `volta4\`, `volta5\`, `conf-volta3\`, `conf-volta4\` e `conf-volta5\` ao lado são de outros
+  agentes: não mexi.
+- Dentro da cópia, fora do git: `lista-enxuta.pdf` (o `.gitignore` tira `*.pdf`).
