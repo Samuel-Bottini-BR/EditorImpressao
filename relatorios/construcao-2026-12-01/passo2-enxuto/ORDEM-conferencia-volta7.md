@@ -85,8 +85,8 @@ pergunta 1; com grave ou médio, uma volta 8, com resumo e "pode" próprios.
 ## Cabeçalho
 - **Papel do agente:** `verificador` (novo; não fez nem conferiu nada do passo 2).
 - **Tipo de serviço:** investigacao (o tipo do trabalho conferido, D-937).
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta7-conferencia` (a gerente cria
-  depois do "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta7-conferencia` (criada pela gerente
+  em 08/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta7-conferencia-2026-12-08`, saindo da ponta da volta 7.
 - **Commit de partida:** `80f69ee6`.
 - **Modelo e esforço:** Opus 5.5, esforço médio (conferir, D-897).
@@ -102,6 +102,10 @@ pergunta 1; com grave ou médio, uma volta 8, com resumo e "pode" próprios.
   peça"), a linha inteira no Livro.
 - **D-949**, **D-947**, **D-945**, **D-935 a D-939** (07/12), **D-929 a D-932** (03/12), **D-897**, **D-918**, **D-925**,
   **D-926**, **D-927**, **D-928**, **D-934**: as linhas inteiras no Livro.
+
+**Decisão nova, depois da entrega da volta 7 (não é defeito dela):** D-961 (Samuel, 08/12): "a explicação no começo de
+cada arquivo tem no máximo 3 linhas: o que confere, qual erro pega, onde está o teste". Na prova 3, diga também quanto a
+conta muda com isso (a volta 7 estimava perto de 360 linhas de cabeça nos 36 arquivos).
 
 ## O que já está escolhido e testado
 A tabela dos 34 erros (D-920, D-921); as respostas de 03/12, 07/12 e 08/12 (D-929 a D-932, D-935 a D-939, D-945, D-947,
@@ -133,7 +137,7 @@ Completa: a estrutura da lista mudou (de um arquivo para peças) e entraram trê
 do tamanho, lê ele mesmo a documentação do Claude Code para conferir as três ideias novas, e diz se alguma dedução do
 agente devia ser pergunta para você.
 **Crítica do plano:** não se aplica: é conferência.
-**"Sim" do Samuel:** ainda não dado.
+**"Sim" do Samuel:** D-960 (08/12, à pergunta "Posso abrir o conferente da sétima rodada?"): "Pode abrir o conferente."
 
 ## Entrega
 `conferencia-volta7.md` e a resposta à gerente: o veredito em uma frase; prova por prova; os achados (grave, médio ou
