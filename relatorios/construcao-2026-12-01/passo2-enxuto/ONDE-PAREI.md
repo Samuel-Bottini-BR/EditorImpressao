@@ -799,3 +799,99 @@ já disse); o resto é detalhe técnico, dito como dedução no relatório.
 - `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\volta5\`: `leitura\` (`ordem.py` de `18e37637`, cópia
   de leitura), `prog\` (`conferir.py`, `gravar.py`, `paginas.py`) e `paginas\` (páginas do PDF como imagem). As pastas
   `volta3\`, `volta4\`, `conf-volta3\` e `conf-volta4\` ao lado são de outros agentes: não mexi.
+
+
+---
+
+# Volta 6 (07/12/2026) — a fila de uma linha só e os achados da conferência da volta 5
+
+Agente: pesquisador **novo** (Opus 5.5, esforço alto; D-951). Não fiz as voltas 1 a 5 nem as conferências; começo por esta
+ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta6`, ramo
+`passo2-enxuto-volta6-2026-12-07`, partida `0592512b` (a ponta da conferência da volta 5). Ordem:
+`relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta6.md` (lida na pasta principal, só leitura). Continua a ordem
+`passo2-enxuto/ORDEM-conferencia-volta5.md`, a última da fila. Nada de código muda; nenhuma junção; nada apagado.
+
+## Situação agora (volta 6)
+
+Lendo e escrevendo: ver "Situação (fim da volta 6)", no fim desta seção, quando houver.
+
+## Prova de leitura (volta 6)
+
+Linhas contadas com `wc -l` (o número de quebras de linha).
+
+| arquivo | linhas | quanto li |
+|---|---|---|
+| `passo2-enxuto/ORDEM-volta6.md` (pasta principal) | 114 | inteira |
+| `passo2-enxuto/ORDEM-volta5.md` (pasta principal) | 120 | inteira |
+| `.claude/agents/pesquisador.md` | 136 | inteiro |
+| `CLAUDE.md` | 864 | inteiro (veio no começo da conversa) |
+| `memoria/INDICE.md` | 122 | inteiro |
+| `passo2-enxuto/lista-enxuta.md` em `0592512b` | 918 | inteiro, em cinco partes (1-200, 200-399, 400-619, 620-769, 770-918) |
+| `passo2-enxuto/ONDE-PAREI.md` em `0592512b` | 801 | inteiro, em três partes (1-259, 260-539, 540-801) |
+| `passo2-enxuto/conferencia-volta5.md` em `0592512b` | 189 | inteira |
+| `docs/plano/DECISOES.md` (pasta principal) | 1.241 | o cabeçalho (1-30); D-815, D-891, D-897, D-907 e D-917 a D-951, as linhas inteiras |
+
+A mais, por precisar: `tests/test_ordem_resumo.py` em `18e37637` (172: 1-60 e 118-160, para o P-v5c-3: o caso
+`aba-sem-resumo` e a lista do `parametrize`); `regras_dos_agentes/ordem.py` em `18e37637` (1.869: só 1577-1592, as
+constantes da Central, e 1683-1724, `_conferir_uma_escrita`, para confirmar que a aba inteira só com `ordem` passa hoje);
+`relatorio.py` da cópia (só a lista das funções e `gravar_pdf`, 292-345, sem mexer).
+
+**Não li:** `docs/plano/ESTADO-ATUAL.md` e `PLANO-DEFINITIVO.md` (o papel pede; a ordem não, e nada aqui é imagem nem
+tela); `conferencia.md` e as conferências das voltas 2 a 4 (nenhum achado desta volta as cita); o resto do `ordem.py` (as
+voltas 2 e 3 e as conferências leram; nenhum achado pede mais); `erros.json` e o catálogo (nenhum achado mexe nos erros);
+o plano da construção (nenhum achado pede); os três projetos públicos.
+
+## Decisões que esta tarefa precisa cumprir (palavras dele, copiadas da ordem e do Livro)
+
+- **D-951** (07/12), à pergunta "Posso abrir o agente?": "ok" (o "pode" a esta ordem).
+- **D-949** (07/12): "Pode. E se a conferência da volta 5 achar só pequenos, não abre volta 6: vai para a Central com o
+  pedido do meu sim, e os pequenos vão para a ordem do escritor." (a conferência achou um médio: por isso esta volta).
+- **D-938** (07/12): "Fica a 1, com um acréscimo. A ordem ganha um terceiro estado: 'parada', que só eu dou (registrado
+  no Livro, com data). Ordem parada não reserva arquivo. Quando eu pedir para retomar, a gerente lê o onde-parei daquela
+  ordem e me pergunta se continuamos de onde parou ou refazemos; eu decido. As dez ordens do passo 2 ficam 'paradas', não
+  abertas."
+- **D-945** (07/12): "e os que não terminaram ainda mas precisam continuar com outro agente?"; à proposta "quem continua
+  uma ordem herda os arquivos dela e parte do ramo dela, quando ela estiver: entregue [...]; parada [...]. Nos dois
+  casos, só um mexe por vez, e nada é juntado antes de passar na conferência. Antes de pedir a sua 'parada', a gerente
+  confere que o agente anterior parou mesmo.": "ok".
+- **D-929** (03/12): "A ordem diz qual ela continua. Só conferência e volta do mesmo trabalho dividem arquivos e pasta, uma
+  por vez, e só depois que a entrega da anterior passou. [...]"
+- **D-936** (07/12), à opção "É a pasta onde está guardado o arquivo da ordem. Cada trabalho tem a sua pasta dentro de
+  relatorios, e a ordem fica nela. A conferência e a volta guardam a ordem delas na mesma pasta. [...]": "opção 1".
+- **D-947** (07/12): "Essa lista pode ser uma informação oculta com dropdows que eu abro e leio se quiser conferir, mas não
+  fica explicito na resposta, mas fica em um dropdowns dentro daquela leitura."
+- **D-935, D-937, D-939** (07/12), **D-930 a D-932** (03/12), **D-897**, **D-907**, **D-918**, **D-924 a D-928**,
+  **D-891**, **D-815**: as linhas inteiras no Livro.
+
+## O que já está escolhido e testado aqui
+
+A tabela dos 34 erros (D-920, D-921); as respostas de 03/12 e de 07/12 (D-929 a D-932, D-935 a D-939, D-945, D-947,
+D-949). Nada disso muda aqui: só esta pasta é gravada. A regra da fila muda só o que a volta 5 deduziu ("a parada não
+conta como filha"), e não o que ele escolheu: as duas saídas da D-938 (continuar ou refazer) continuam abertas até ele
+escolher uma.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa do Kaique nem no PDF dos livros: é um relatório sobre a trava dos agentes, que ainda não está
+ligada. O que o Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central
+regravada pela gerente e o pedido do "sim" dele (D-949). Ele lê pelo `.html`; o `.pdf` não vai a ele enquanto o defeito do
+`relatorio.py` existir (ordem desta volta, P-v5c-1).
+
+## Antes de escrever: os casos vizinhos que vou procurar (pedido da gerente)
+
+Nas duas últimas voltas, o conserto de um furo abriu o furo do lado. Antes de mexer no texto, a lista dos casos que vou
+passar pela regra nova, um por um, com o resultado que deve dar (o resultado de cada um fica na seção 10 do relatório):
+
+1. **Parada no meio, continuar:** a parada continuada por R; depois, por engano, a mãe da parada (deve recusar) e a própria
+   parada de novo (deve recusar); o jeito certo, R (deve passar).
+2. **Parada no meio, refazer:** a mãe da parada continuada por R; depois, por engano, a parada (deve recusar) e a mãe de
+   novo (deve recusar); o jeito certo, R (deve passar).
+3. **Refazer e a refeita também para:** refazer de novo (deve passar) e continuar a segunda parada (deve passar, mesmo com a
+   primeira parada pendurada na mesma mãe); continuar a primeira (deve recusar).
+4. **Duas paradas seguidas** (a parada continuada também para): continuar a segunda, refazer a segunda (deve passar);
+   voltar duas de uma vez (decidir).
+5. **A primeira ordem do trabalho parada e refeita sem "Continua":** depois, por engano, continuar a parada (deve recusar).
+6. **Engano de partida** em cada saída (deve recusar).
+7. **Engano de nome e de partida juntos** no momento da retomada (a trava não vê: dizer).
+8. **A ordem recusada por engano de nome fica gravada na pasta:** o que acontece com ela e com a corrigida.
+9. **As quatro ordens reais (Tabela 33):** conferir de novo, célula por célula da 14, se alguma muda.
