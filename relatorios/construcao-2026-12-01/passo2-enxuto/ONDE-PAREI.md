@@ -1012,7 +1012,7 @@ ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enx
 
 ## Situação agora (volta 7)
 
-Lendo e escrevendo: ver "Situação (fim da volta 7)", no fim desta seção, quando houver.
+Entregue à gerente: ver "Situação (fim da volta 7)", no fim desta seção.
 
 ## Prova de leitura (volta 7)
 
@@ -1140,3 +1140,153 @@ Nada muda no programa do Kaique nem no PDF dos livros: é um relatório sobre a 
 O que o Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela
 gerente, com o bloco fechado das seções e tabelas, o que mudou desde o "sim" (D-954) e a pergunta desta volta. Ele lê pelo
 `.html`; o `.pdf` não vai a ele enquanto o defeito do `relatorio.py` existir.
+
+### Situação (fim da volta 7)
+
+Pronto para a gerente: `lista-enxuta.md` e `.html` regravados por `relatorio.gravar` (com o Python do `.venv` da pasta
+principal, só usado, nada instalado); o `.pdf` (95 páginas, todas abertas como imagem) fica na pasta da cópia, fora do
+git. O relatório tem o Resumo e as seções 1 a 11; a seção 11 é nova, com as Tabelas 41 (as decisões D-953 a D-957), 42
+(onde mora cada peça, com o par de testes, o chamador e o teste dele), 43 (as peças comuns), 44 (as três peças novas) e
+45 (os casos 1 a 4), e a pergunta 1. A Tabela 12 foi refeita peça por peça, com uma continuação nova dos testes, teste por
+teste. Conferido por programa: as seções 1 a 11 e as Tabelas 1 a 45 sem buraco nem repetição; todas as tabelas com o mesmo
+número de colunas em cada linha; as somas da Tabela 12 (as peças 1.080, as comuns 766, o chamador e os programas 245,
+soma 2.091; os testes 2.035).
+
+**Atenção para o bloco da aba (D-947, D-953; troca a da volta 6, que fica como registro).** O bloco tem uma linha por
+seção e por tabela: as seções 1 a 11 e as Tabelas 1 a 45, uma por uma (as "continuação" das Tabelas 9, 12, 19, 29 e 33 têm
+o mesmo número e não precisam de linha própria; a Tabela 12 agora tem duas). A "## Resumo" fica fora. O título que a
+Central usa muda: "de 1.869 para perto de 2.090" (antes, "perto de 1.480"): **em peças a trava fica maior que hoje**, e
+isso precisa estar dito na aba com todas as letras (Tabela 12, "O que a conta quer dizer").
+
+## As páginas do PDF onde falta texto (o `.pdf` desta volta, 95 páginas, todas olhadas como imagem)
+
+Olhadas como imagem, seis páginas por imagem a 55 pontos por polegada (16 imagens), e conferidas por programa (cada linha e
+cada célula do `.md` procurada, pelo começo e pelo fim, no texto do `.pdf`: 2.448 pedaços, 49 com falta). Depois de abrir
+as 95, mudei uma frase da seção 11 e gravei de novo: o programa deu as mesmas 95 páginas e as mesmas 49 faltas, e abri de
+novo como imagem as páginas 85 a 90 (a da frase mudada). O `.md` e o `.html` estão completos.
+
+- **Páginas 17 a 21 (Tabela 6):** a última coluna, "fonte", sai cortada na borda direita em todas as linhas (só as
+  primeiras letras de cada linha da célula); e, da página 20 para a 21, somem a linha "Parada (D-938)" inteira e o
+  parágrafo "Os comandos foram rodados só para ler..." (o mesmo defeito que a volta 6 achou, uma página mais adiante).
+- **Páginas 26 e 27 (Tabela 9, continuação):** na coluna "testes que já existem", as linhas 16 e 17 e a célula da 20 saem
+  cortadas na borda direita (nomes de teste compridos, sem espaço).
+- **Páginas 87 e 88 (Tabela 42, nova):** a coluna "não barrar" sai cortada na borda direita, e a coluna "erro ou
+  exigência" some inteira (nem o título aparece). A causa que se vê: os nomes das peças entre crases, compridos e sem
+  espaço, alargam a tabela além da página.
+- **Páginas 93 e 94 (Tabela 45, nova):** as colunas "tem que barrar" e "não pode barrar" saem cortadas na borda direita
+  (só as primeiras letras); o título das duas aparece cortado na página 92.
+
+Sem perda de texto: faixas cinzas atravessando uma linha de tabela aparecem em várias tabelas (vi, por exemplo, nas
+páginas 7 e 9); a esta resolução não as contei todas. **Páginas quase vazias** (o texto acaba antes de um terço da
+página; contadas por programa e vistas na imagem): 6, 25, 46, 53, 66, 77, 79 e 84, sem perda (o resto de uma tabela ou de
+uma seção, antes de uma quebra de página forçada). Com o texto acabando antes da metade, também sem perda: 9, 19, 57, 59,
+63, 68 e 91.
+
+**O que isso quer dizer:** o defeito é do programa que grava os três formatos (`relatorio.py`, fora do Pode mexer; está na
+Lista de bugs, 07/12). Não mexi nele nem tentei contornar. O Samuel lê pelo `.html`; o `.pdf` não vai a ele enquanto o
+defeito existir.
+
+## Como cumpri cada decisão (volta 7)
+
+- **D-957 (uma peça por conferência; o chamador; o teste do chamador; refazer a conta e o "onde mora"):** a pasta
+  proposta, com o porquê (seção 11); a Tabela 42, uma linha por peça (as 20 e as três novas), com o arquivo da peça, o
+  arquivo do par de testes, um exemplo de cada lado e o erro ou a exigência; o chamador (o que faz, onde mora) e o teste
+  dele (o que barra, o que não barra, e por que compara o disco com o que o chamador fez); a Tabela 43, as peças comuns, com
+  quem usa cada uma (ler a ordem, as marcas, o Livro, o git, a regra de vazio, os caminhos, as ordens que contam, a fila, o
+  ramo, a entrada do gancho, a recusa): nenhuma peça tem cópia delas; a Tabela 12 refeita peça por peça e teste por teste,
+  com o "hoje" (1.869 e 2.317) como comparação, a soma e a margem; a Tabela 9 com o título "no código antigo" e a frase
+  logo abaixo; o Resumo e a seção 2. Prova: Tabelas 12, 42 e 43.
+- **D-956 (as três ideias, cada uma como peça):** as peças 21, 22 e 23 na Tabela 44, no formato das 20 (o que confere, o
+  que recusa, o erro, o exemplo) e com o par de testes na Tabela 42. A 21 diz quem grava a marca e quando, onde fica e o que
+  acontece ao corrigir de verdade; a 22, como o gancho sabe de qual agente e de qual ordem é a edição, e que a 17 fica; a
+  23, o que a linha confere de verdade e o que acontece com a trava desligada. A documentação dos ganchos foi lida (acima,
+  com os endereços). **A 22 é "pela metade" pela documentação: parei essa peça e escrevi a pergunta 1** (abaixo). Prova:
+  Tabela 44 e a pergunta 1.
+- **D-953 e D-955 (os casos 1 a 4 nas peças; os 5 e 6 na tabela de erros):** a Tabela 45, um caso por linha, com a regra,
+  onde ela mora, o arquivo do par de testes e os dois lados; o caso 1 muda a variante k da Tabela 37 e o "Em resumo" depois
+  dela; os casos 2, 3 e 4 acertam os parágrafos da seção 1 que diziam outra coisa. Os casos 5 e 6: uma linha na Tabela 41 e
+  outra no começo da Tabela 45. Prova: Tabelas 37, 41 e 45.
+- **D-954 (o "sim" à lista):** as 20 conferências e as regras da fila não mudaram o que conferem (só a variante k, pelo
+  caso 1); o Resumo diz o que mudou desde o "sim".
+- **D-927 (régua, não cópia):** nenhuma linha dos três projetos públicos entrou; não li nada novo deles (as três ideias
+  já estavam descritas na Tabela 25).
+- **D-947 (o bloco da aba):** o parágrafo "Citar pelo número" e a 20 com as seções 1 a 11 e as Tabelas 1 a 45; a "##
+  Resumo" fica fora, e o que está no Resumo também está na seção 11 (o fato e a dedução, a pergunta).
+- **D-930, D-926, D-958:** nenhuma junção; esta volta abriu com o "pode" próprio (D-958).
+- **D-815:** sou agente novo; comecei por esta ficha.
+- **E13 (ler a documentação antes de usar peça de fora):** a documentação dos ganchos e dos subagentes lida, com o que ela
+  diz em cada caso e a fonte (acima); a versão deste PC conferida (2.1.282) e o que ela muda (o `onFailure` só da 2.1.295).
+- **E29 (o escrito bate):** as somas e a numeração conferidas por programa; os tamanhos dos testes de hoje contados com `wc
+  -l` em `18e37637`; as 95 páginas do PDF abertas.
+- **C0-ag-1 (a leitura obrigatória inteira):** a prova de leitura no começo desta seção, arquivo por arquivo.
+- **Prova de comportamento em `tests/test_decisoes.py`:** não se aplica: nenhum código mudou; a prova desta ordem é o
+  relatório (seção 11 e as Tabelas 12, 41 a 45).
+- **Nenhum commit fora do meu ramo; todos com `[skip ci]`; nenhuma junção; nada apagado; nenhuma janela aberta na tela do
+  Samuel** (as imagens das páginas foram abertas só por leitura de arquivo; nenhum outro agente aberto).
+
+## Ressalvas (volta 7)
+
+- **A conta mostra a trava em peças maior que hoje** (perto de 2.090 contra 1.869). É estimativa, com 15% de folga (1.780 a
+  2.400); a cabeça de cada arquivo (perto de 10 linhas, que o CLAUDE.md §10, item 5, pede) é a maior parte do aumento.
+  Mesmo no lado de baixo da folga, fica perto do tamanho de hoje, e não perto dos 1.480 da volta 6. A gerente precisa dizer
+  isso ao Samuel com todas as letras, porque o motivo da D-924 era o tamanho ("1.869 linhas para conferir 16 campos").
+- **São deduções minhas, ditas no relatório:** a pasta e os nomes; os testes em `tests/` com o nome da peça (por causa da
+  rodada do GitHub); a peça 4 como a que roda as outras; as peças comuns novas e o que cada uma junta; a marca "Pode" nas
+  linhas do fim, escrita por um comando `pode`; "depois de aberta, a ordem não muda mais"; a ligação agente → ordem pelo
+  `SubagentStart`, com a segunda abertura do mesmo papel recusada até a primeira nascer; a 23 também no nascimento de cada
+  agente ("toda conversa"); a trava guardar ela mesma a marca "Aberta" no ramo único (o vizinho do caso 1).
+- **A mais discutível: a trava gravar um commit** (a marca "Aberta", só aquele arquivo) no ramo único, antes de deixar o
+  agente abrir. Sem isso, a ordem aberta não é vista por "uma por vez" até a gerente guardar a marca. Não é junção, mas é a
+  trava mexendo no ramo da gerente; se a gerente achar que é escolha do Samuel, vira pergunta. A outra saída seria a gerente
+  guardar a ordem já com uma marca de "vai abrir" antes do pedido, e a trava só confirmar.
+- **Corrigir uma ordem depois do "pode" pede um "pode" novo** (pela D-956 ao pé da letra, com a D-926). O custo: todo
+  conserto de ordem, até um erro de digitação achado pela trava, volta ao Samuel. Dito como consequência, e não perguntado,
+  porque as palavras dele dizem "recusa a ordem que mudou depois".
+- **Não confirmei na versão deste PC (2.1.282)** que o gancho de antes da ferramenta recebe o `agent_id` dentro do agente
+  e que o `SubagentStart` existe: a documentação lida é a de hoje (cita versões até a 2.1.329) e não diz desde quando. Não
+  rodei nada que mexesse na configuração. O escritor da peça 22 e da 23 precisa conferir rodando de verdade (CLAUDE.md
+  §11.12, item 4), ou pedir a atualização do Claude Code antes.
+- Os tamanhos dos testes são estimativa, com a mesma folga; o número de funções de teste (perto de 110) também.
+- O `.pdf` perde texto em quatro lugares (acima); o `.html` está completo.
+- Não rodei nenhum teste (a ordem diz que não precisa).
+
+## Perguntas para o Samuel (volta 7)
+
+### Pergunta 1 — A peça que barra na hora o arquivo fora do "Pode mexer" só vê parte das gravações
+
+- **Do que se trata:** é a trava dos agentes, o programa que confere o trabalho de cada agente antes de ele abrir e na
+  entrega. Em 08/12 você pediu uma peça nova: barrar o arquivo fora da lista "Pode mexer" na hora em que o agente tenta
+  mexer, e não só na entrega.
+- **O que acontece:** o Claude Code avisa a trava antes de cada mudança feita pelas ferramentas de editar arquivo, com o
+  caminho do arquivo; essas dá para barrar na hora. Mas o agente também grava arquivos rodando programas. Exemplo real:
+  esta volta gravou o relatório nos três formatos rodando o programa de relatórios, e não pela ferramenta de editar. Para
+  isso, o Claude Code mostra só o texto do comando, e não quais arquivos ele vai mudar; e o aviso de "um arquivo mudou"
+  chega depois, sem poder barrar (documentação do Claude Code, página dos ganchos). Não é defeito: é o limite do Claude
+  Code.
+- **O que você escolhe:** até onde vai o "barrado na hora".
+  1. **Na hora, só nas ferramentas de editar; o que vem por programa continua barrado na entrega, como hoje (sugestão).**
+     O agente que erra pela ferramenta de editar é parado no primeiro arquivo; o que erra por programa, só na entrega.
+     Nada do que já funciona muda.
+  2. **Também barrar programas.** A trava não sabe o que um programa grava; teria de proibir aos agentes todo programa fora
+     de uma lista curta. Os agentes que rodam testes e o programa de relatórios parariam. Muda muito o trabalho deles.
+  3. **Deixar esta ideia de fora:** só a entrega barra, como na lista do seu "sim".
+  4. Só comentário.
+- **Você continua no controle:** a lista "Pode mexer" é a da ordem, que você aprova pelo "pode"; a trava só lê. Onde
+  aparece: só nos agentes, a cada mudança de arquivo; a gerente não é conferida aqui.
+- **De onde veio:** a ideia que você escolheu em 08/12, tirada de dois dos três projetos públicos (o Contrato e os Ganchos
+  barram na hora as ferramentas de editar; o Contrato tem também um programa de 749 linhas que tenta adivinhar o que um
+  comando grava, que a lista chamou de caça a disfarce).
+- **Situação:** só ideia; nada construído. As outras duas peças novas não dependem desta resposta.
+- **Prova:** a trava não tem tela, então não há print; a prova é a documentação do Claude Code (ONDE-PAREI, "A
+  documentação dos ganchos") e o exemplo real desta volta.
+
+## Pastas deixadas fora do projeto (volta 7; nada apaguei)
+
+- `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\volta7\`: `leitura\` (`ordem.py` de `18e37637` e
+  `livro.txt`, as linhas do Livro lidas: cópias de leitura), `doc\` (`hooks.md`, `hooks-guide.md`, `sub-agents.md`: a
+  documentação do Claude Code baixada como texto, só lida), `prog\` (`gravar.py`, `faltas.py` copiado da volta 6,
+  `paginas.py`), `paginas\` (`g01_p01-06.png` a `g16_p91-95.png`, as 95 páginas do PDF, seis por imagem) e os pedaços do
+  texto (`onde1.md`, `onde2.md`, `secao11.md`, `tabela12.md`, `testes12.md`, `aplicar.py`).
+- As pastas `volta3\` a `volta6\` e `conf-volta3\` a `conf-volta6\` ao lado, e o `livro917.txt`, são de outros agentes: não
+  mexi (só copiei o `faltas.py` da `volta6\prog\` para a minha pasta).
+- Dentro da cópia, fora do git: `lista-enxuta.pdf` (o `.gitignore` tira `*.pdf`).

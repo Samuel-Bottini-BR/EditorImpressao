@@ -3615,7 +3615,7 @@ de testes ao lado (D-957): Tabela 42, na seção 11. As linhas abaixo dizem de o
 <li><code>pecas/</code>: só as 23 peças, uma conferência por arquivo (<code>c01_ordem_citada.py</code> a <code>c23_aviso_ao_abrir_a_conversa.py</code>). Só peça mora ali: é a pasta que o teste do chamador lista (D-957: "todas as peças da pasta"), e uma peça comum ali dentro seria contada como conferência.</li>
 <li><code>comum/</code>: as peças comuns que ainda não existem no projeto (Tabela 43).</li>
 <li><code>chamador.py</code>, <code>__main__.py</code> (a linha de comando), <code>montar.py</code> (o programa que monta a ordem, como hoje) e <code>modelo.py</code> (o modelo da ordem em arquivo).</li>
-<li><strong>Os testes ficam em <code>tests/</code>, com o mesmo nome da peça:</strong> <code>tests/test_trava_c01_ordem_citada.py</code> e assim por diante. Dedução minha, e não escolha nova: a rodada do GitHub roda <code>tests/test_*.py</code> (li a linha da rodada), e um teste dentro de <code>regras_dos_agentes/trava/</code> ou numa pasta <code>tests/trava/</code> ficaria fora dela. O "do lado" vira o mesmo nome, e o teste do chamador cobra que cada peça tenha o seu arquivo de teste (abaixo).</li>
+<li><strong>Os testes ficam em <code>tests/</code>, com o mesmo nome da peça:</strong> <code>tests/test_trava_c01_ordem_citada.py</code> e assim por diante. Dedução minha, e não escolha nova: a rodada do GitHub roda <code>tests/test_*.py</code> (li o comentário do arquivo da rodada, <code>.github/workflows/testes-windows.yml</code>, no ramo <code>claude/list-server-files-gkos8v</code>, que diz isso), e um teste dentro de <code>regras_dos_agentes/trava/</code> ou numa pasta <code>tests/trava/</code> ficaria fora dela. O "do lado" vira o mesmo nome, e o teste do chamador cobra que cada peça tenha o seu arquivo de teste (abaixo).</li>
 </ul>
 <p><strong>O chamador (<code>regras_dos_agentes/trava/chamador.py</code>).</strong> Cada peça diz em que momentos roda (abrir agente; editar arquivo; marcar o "pode"; entregar; fechar ou parar; gravar na Central; começo da conversa ou nascimento de um agente) e tem uma função só, que recebe a ordem já lida e o que o Claude Code mandou, e devolve as recusas (uma lista vazia é "passou"). O chamador:</p>
 <ol>
@@ -3999,6 +3999,6 @@ de testes ao lado (D-957): Tabela 42, na seção 11. As linhas abaixo dizem de o
 <li><strong>De onde veio:</strong> a ideia que você escolheu em 08/12, tirada de dois dos três projetos públicos (o Contrato e os Ganchos barram na hora as ferramentas de editar; o Contrato tem também um programa de 749 linhas que tenta adivinhar o que um comando grava, que a lista chamou de caça a disfarce).</li>
 <li><strong>Situação:</strong> só ideia; nada construído. As outras duas peças novas não dependem desta resposta.</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 08/12/2026 às 11:03</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 08/12/2026 às 11:06</p>
 </body>
 </html>
