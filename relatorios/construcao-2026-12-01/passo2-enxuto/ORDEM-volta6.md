@@ -67,8 +67,8 @@ agentes: a lista enxuta" da Central e pede o "sim" dele (D-949). Nada muda no pr
 ## Cabeçalho
 - **Papel do agente:** `pesquisador` (novo). Começa pelo ONDE-PAREI das voltas 1 a 5 (D-815).
 - **Tipo de serviço:** investigacao.
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta6` (a gerente cria depois do
-  "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta6` (criada pela gerente em
+  07/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta6-2026-12-07`, saindo de `0592512b` (a ponta da conferência da volta 5).
 - **Commit de partida:** `0592512b`.
 - **Modelo e esforço:** Opus 5.5, esforço alto (investigar, D-897).
@@ -106,7 +106,7 @@ agente novo, com ordem e "pode" próprios (D-926).
 **Resumo (para o Samuel):** um agente novo, só lendo, fecha o último furo da fila (com um trabalho parado no meio, uma
 segunda volta ainda passava) e acerta 3 coisas pequenas. Depois, um conferente novo confere, com o seu "pode".
 **Crítica do plano:** não se aplica: o agente crítico só existe a partir do passo 5 da construção.
-**"Sim" do Samuel:** o pedido desta ordem vem da D-949 (o médio pede volta). **"Pode": ainda não dado.**
+**"Sim" do Samuel:** o pedido desta ordem vem da D-949 (o médio pede volta). **"Pode" dado: D-951** (Samuel, 07/12, à pergunta "Posso abrir o agente?"): "ok".
 
 ## Entrega
 O relatório nos três formatos e a resposta à gerente: a tabela da seção 10, os dois casos novos, as páginas do PDF onde
