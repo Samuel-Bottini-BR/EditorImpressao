@@ -66,8 +66,8 @@ novos com as marcas propostas, para ele confirmar. A trava refeita (passo 2) pas
 ## Cabeçalho
 - **Papel do agente:** `implementador` (novo).
 - **Tipo de serviço:** regras dos agentes.
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\tabela-erros-2026-12-08` (a gerente cria depois do
-  "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\tabela-erros-2026-12-08` (criada pela gerente em
+  08/12/2026, depois do "pode").
 - **Ramo:** `tabela-erros-2026-12-08`, saindo da ponta do ramo único `obra-2026-10-26` no momento do "pode".
 - **Commit de partida:** (a gerente escreve depois do "pode").
 - **Modelo e esforço:** Opus 5.5, esforço médio (escrever código, D-897).

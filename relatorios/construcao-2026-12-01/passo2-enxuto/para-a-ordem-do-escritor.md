@@ -24,6 +24,9 @@ exigência, com as palavras do Samuel. Nada aqui substitui o Livro: cada linha c
 7. **Os testes "do lado"** (D-957) ficam em `tests/`, com o mesmo nome da peça: a rodada do GitHub só roda `tests/test_*.py`
    (dedução da volta 7, conferida pela conferência da volta 7). Dito ao Samuel na Central em 08/12.
 8. **A receita é o relatório da volta 7** (`lista-enxuta.md`, ponta `80f69ee6`, ramo `passo2-enxuto-volta7-2026-12-08`),
-   com a resposta do Samuel à pergunta 1 (a peça 22) quando vier.
+   com a resposta do Samuel à pergunta 1 (a peça 22): **D-965**, "sim a todos" à sugestão "Ela só consegue barrar quando o
+   agente usa a ferramenta de editar. Quando ele grava rodando um programa, só pega na entrega. Sugestão: aceitar assim."
+   A peça 22 barra na hora só as ferramentas de editar; o resto fica com a 17, na entrega.
 9. **Os papéis (D-962, Adendo 4):** o escritor é um agente de "trabalho"; o papel que a peça 2 confere segue o que o
-   passo 4 deixar (até lá, os nomes de hoje).
+   passo 4 deixar (até lá, os nomes de hoje, D-967). Cada volta do escritor precisa de resumo e "pode" do Samuel (D-967);
+   o plano do escritor é criticado por um conferente novo, Opus 5.5 com esforço alto, antes do "sim" dele (D-962, D-967).
