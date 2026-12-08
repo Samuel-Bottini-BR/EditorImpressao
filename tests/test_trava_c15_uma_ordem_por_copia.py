@@ -30,3 +30,10 @@ def test_nao_pode_barrar_copia_que_nao_existe_mais_e_ordem_sozinha(p):
     assert c15.conferir(p.ctx_abrir()) == []
     _outra_trabalhando(p, **{"Cópia de trabalho": "`C:/nao/existe/mais`"})
     assert c15.conferir(p.ctx_abrir()) == []
+
+
+def test_tem_que_barrar_g1_a_outra_aberta_e_ainda_nao_guardada_na_mesma_copia(p):
+    """Conferência da trava, G1 (08/12): a outra ordem aberta, com a marca só no arquivo, já ocupa a cópia (D-964)."""
+    t = marcas.escrever(p.ordem(**{"Pode mexer": "- `docs/`"}), OUTRA, "Aberta", "08/12/2026 10:00")
+    p.gravar_ordem(t, OUTRA, guardar=False)
+    assert any("mesma cópia" in r.motivo for r in c15.conferir(p.ctx_abrir()))

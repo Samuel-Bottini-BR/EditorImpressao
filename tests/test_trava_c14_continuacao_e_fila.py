@@ -84,3 +84,14 @@ def test_tem_que_barrar_arquivo_em_comum_com_ordem_aberta_de_outro_trabalho(p):
     t = marcas.escrever(p.ordem(), outro, "Aberta", "08/12/2026 10:00")
     p.gravar_ordem(t, outro)
     assert any("arquivo em comum" in r.motivo for r in c14.conferir(p.ctx_abrir()))
+
+
+def test_tem_que_barrar_g1_a_marca_aberta_vale_antes_de_guardar(p):
+    """Conferência da trava, G1 (08/12): a marca "Aberta" escrita no arquivo vale na hora (D-964), antes de a gerente
+    guardar: a segunda ordem da mesma pasta é recusada."""
+    t = marcas.escrever(p.ordem_texto, CAMINHO, "Aberta", "08/12/2026 10:00")
+    p.gravar_ordem(t, guardar=False)
+    p.decisao("D-970", f"| D-970 | 08/12/2026 | \"pode\" à ordem `{VOLTA}` | x | x | x | x | x | x |")
+    p.gravar_ordem(p.ordem(Plano="- **Completo:** x\n- **Sim do Samuel:** D-970"), VOLTA)
+    r = c14.conferir(p.ctx_abrir(prompt=f"Ordem de serviço: `{VOLTA}`"))
+    assert any("trabalhando" in x.motivo for x in r)

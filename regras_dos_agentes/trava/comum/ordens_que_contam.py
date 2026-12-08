@@ -5,6 +5,7 @@ tests/test_trava_comum_ordens_que_contam.py."""
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -54,42 +55,48 @@ def commit_da_ligacao(raiz: Path | str) -> str | None:
 
 
 def conta(raiz: Path | str, caminho: str, ligacao: str | None) -> bool:
-    """A ordem `caminho` conta? Antiga = existia na ligação com o mesmo conteúdo do ramo único de agora."""
+    """A ordem `caminho` conta? Antiga = existia na ligação com o mesmo conteúdo do arquivo de agora (Tabela 6)."""
     if ligacao is None:
         return True
     antes = git.objeto_no_commit(raiz, ligacao, caminho)
-    return antes is None or antes != git.objeto_no_commit(raiz, RAMO_UNICO, caminho)
+    return antes is None or antes != git.objeto_do_arquivo(raiz, Path(raiz) / caminho)
 
 
 @dataclass(frozen=True)
-class OrdemGuardada:
-    """Uma ordem como está no ramo único: o caminho e o texto."""
+class OrdemNaPasta:
+    """Uma ordem como está no arquivo da pasta principal: o caminho e o texto (as marcas valem na hora, D-964)."""
 
     caminho: str
     texto: str
 
 
-def ordens_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[OrdemGuardada]:
-    """As ordens que contam de uma pasta de trabalho, lidas no ramo único (`git show`), em ordem de nome."""
+def ordens_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[OrdemNaPasta]:
+    """As ordens que contam de uma pasta de trabalho, lidas do arquivo na pasta principal, em ordem de nome. A marca
+    "Aberta" que a trava escreveu vale na hora, antes de a gerente guardar (D-964; conferência da trava, G1)."""
+    base = Path(raiz) / pasta
     saida = []
-    for caminho in sorted(git.arquivos_da_pasta_no_commit(raiz, RAMO_UNICO, pasta)):
-        if NOME_DE_ORDEM.match(caminho.rsplit("/", 1)[-1]) and conta(raiz, caminho, ligacao):
-            saida.append(OrdemGuardada(caminho, git.conteudo_no_commit(raiz, RAMO_UNICO, caminho) or ""))
+    for arquivo in sorted(base.iterdir()) if base.is_dir() else []:
+        caminho = f"{pasta.rstrip('/')}/{arquivo.name}"
+        if arquivo.is_file() and NOME_DE_ORDEM.match(arquivo.name) and conta(raiz, caminho, ligacao):
+            saida.append(OrdemNaPasta(caminho, arquivo.read_bytes().decode("utf-8")))
     return saida
 
 
 def pode_mexer_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[str]:
-    """Os Pode mexer de todas as ordens que contam da pasta: o que a ordem que continua outra herda (D-945)."""
+    """Os Pode mexer das ordens da pasta que a trava abriu: o que a ordem que continua outra herda (D-945). A ordem que a
+    trava recusou fica sem efeito (caso 1; conferência da trava, P2)."""
     from . import ordem_lida                                       # (só aqui: ordem_lida não precisa deste módulo)
     saida: list[str] = []
     for g in ordens_da_pasta(raiz, pasta, ligacao):
-        saida += ordem_lida.ler(g.texto, g.caminho).lista("Pode mexer").caminhos
+        o = ordem_lida.ler(g.texto, g.caminho)
+        if o.marcas.tem("Aberta"):
+            saida += o.lista("Pode mexer").caminhos
     return saida
 
 
 def pode_mexer_com_herdados(raiz: Path | str, ordem, ligacao: str | None) -> list[str]:
     """O Pode mexer da ordem e, se ela continua outra, o das ordens do mesmo trabalho (D-945). A regra única para a
-    entrega (17) e para a edição na hora (22)."""
+    entrega (17), a edição na hora (22) e o ramo da continuada (14)."""
     lista = ordem.lista("Pode mexer").caminhos
     if ordem.continua():
         lista = lista + pode_mexer_da_pasta(raiz, ordem.caminho.rsplit("/", 1)[0], ligacao)
@@ -97,6 +104,10 @@ def pode_mexer_com_herdados(raiz: Path | str, ordem, ligacao: str | None) -> lis
 
 
 def todas_as_pastas_com_ordem(raiz: Path | str) -> list[str]:
-    """As pastas de `relatorios/` (de qualquer fundura) que têm ordem no ramo único."""
-    nomes = git.arquivos_do_commit(raiz, RAMO_UNICO, "relatorios/")
-    return sorted({n.rsplit("/", 1)[0] for n in nomes if NOME_DE_ORDEM.match(n.rsplit("/", 1)[-1])})
+    """As pastas de `relatorios/` (de qualquer fundura) que têm ordem, na pasta principal."""
+    base = Path(raiz) / "relatorios"
+    saida = set()
+    for pasta, _, arquivos in os.walk(base):
+        if any(NOME_DE_ORDEM.match(a) for a in arquivos):
+            saida.add(Path(pasta).relative_to(raiz).as_posix())
+    return sorted(saida)
