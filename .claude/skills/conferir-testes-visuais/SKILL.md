@@ -1,6 +1,6 @@
 ---
 name: conferir-testes-visuais
-description: Use SEMPRE que for julgar o resultado de qualquer teste que produza imagem — detecção de regiões, comparação antes/depois de filtro, máscara, recorte, prévia. Obriga a abrir cada imagem gerada antes de dar veredito, e proíbe concluir a partir de percentuais. Dispara com "testar detector", "comparar filtro", "gerar prints", "ver resultado", "quantas acertou", ou qualquer relatório do tipo "N de N corretas".
+description: Use SEMPRE que for preparar ou julgar qualquer teste que produza imagem no Editor de Impressão — antes/depois de filtro, detecção de regiões, máscara, recorte, divisão, prévia, cadernos, ou uma mudança no processamento da imagem. Diz quais páginas usar, por qual caminho a página passa antes do teste, o que cada foto tem de dizer, e obriga a abrir cada imagem antes de dar veredito (percentual não é veredito). Dispara com "testar detector", "comparar filtro", "gerar prints", "antes e depois", "ver resultado", "quantas acertou", ou qualquer relatório do tipo "N de N corretas".
 ---
 
 # Conferir teste visual antes de dizer que funcionou
@@ -95,6 +95,51 @@ que não entregar.
 
 A pasta precisa se explicar sozinha daqui a seis meses, sem ninguém para
 perguntar.
+
+## Antes de gerar as imagens: quais páginas e por qual caminho
+
+### Só as páginas-gabarito do tipo do problema
+
+O antes/depois usa as páginas-gabarito daquele tipo de problema (`gabarito/lista.json`); a varredura de todos os livros
+fica para o GitHub (D-890, 30/11/2026). Cada "pode consertar" do Samuel a um defeito de imagem ganha uma entrada nova no
+gabarito: a página (livro + número), o caminho de quem usa, a imagem refeita no programa de verdade e a causa.
+
+### Só páginas que vão ser impressas
+
+Nunca lombada, capa ou contracapa de couro ou papelão (o lado de fora do livro). Folha de rosto e guardas impressas
+valem. O Samuel, 21/10/2026: "essa lombada de couro não seria impressa nunca, então não existe motivo para fazer teste
+nela e ficou muito ruim, não faça mais testes com lombadas de livros".
+
+### O caminho inteiro, na ordem do programa
+
+Uma ferramenta depende da outra (ex.: a faixa preta só sai bem cortada depois de a folha ser endireitada). Por isso a
+página passa pelo caminho inteiro, na ordem do livro novo — dividir → endireitar → cortar → filtro —, com os ajustes de
+fábrica, até a ferramenta testada. A ferramenta sozinha, na página crua, só serve para achar a causa de um defeito, nunca
+na conferência. O Samuel, 21/10/2026: "as vezes o resultado de uma funcionalidade depende de ter passado por outra [...]
+e você faz os testes sem pensar nisso".
+
+### Cada foto diz por onde a página passou
+
+Na legenda de cada imagem: o livro, a página, o caminho e as opções (ex.: "Gradus, p. 19 — endireitada, cortada, Preto e
+branco + Só as letras"). Sem isso, ninguém sabe se o defeito é do programa ou da escolha feita.
+
+## Mudança no processamento da imagem: medir, mudar uma coisa, medir de novo
+
+1. Medir antes (a régua `avaliar.py` e o antes/depois nas páginas-gabarito).
+2. Mudar **uma** coisa.
+3. Medir de novo, nas mesmas páginas.
+4. Se qualquer número piorar, voltar atrás — ou, se parecer valer a pena mesmo assim, não voltar sozinho: guardar os dois
+   resultados e mostrar ao Samuel.
+5. Tudo o que foi tentado, inclusive o que falhou, vai para `relatorios/melhorias.md`, para ninguém repetir caminho
+   fechado.
+
+Número que não pega o pior defeito não dá veredito: a régua já deu número bom enquanto a mancha do verso piorava.
+
+## O que funcionava ao redor
+
+Ao conferir uma mudança, confira também o que já funcionava perto dela (as outras páginas, os outros filtros, a tela e o
+PDF), não só o item novo. Regra do Samuel, 03/11/2026: "nenhuma função nova, ou nova escolha dentro do programa pode
+alterar o que já está escolhido e testado".
 
 ## Vale também para
 
