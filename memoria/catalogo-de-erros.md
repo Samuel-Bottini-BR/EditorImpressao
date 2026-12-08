@@ -495,3 +495,43 @@ assim?"): "registtra e confirmo". Código `C1-` = construção, passo 1.
 - **Fonte:** chat de 01/12 (D-921); `relatorios/construcao-2026-12-01/passo1/conferencia.md`, achado 2 (commit
   `26cc2b58`).
 - **Etiquetas:** código `C1-ag-1`, em `regras_dos_agentes/erros.json` (o lugar único; acrescentado no passo 3 da construção, volta 4, 01/12/2026).
+
+## Construção, acréscimo de 08/12/2026: os erros de quem confere e da gerente (D-937, D-926, D-955, D-974)
+
+Os quatro erros de quem confere que o Samuel mandou anotar em 07/12 (D-937: "caçar truque em vez de erro; acreditar no
+conferido; falso alarme; dar como conferido sem prova") valem para todos os tipos de serviço. Dois já existiam: o
+`E14` (acreditar no conferido) e o `E16` (falso alarme), que passaram a valer para todos os tipos e arquivos. Os outros
+dois e o erro da gerente de 02/12 entraram como códigos novos, com as marcas "proposta" até o Samuel confirmar.
+
+### C2-conf-1 · Quem confere caça truque de propósito em vez de erro
+- **O que foi:** nas cinco voltas da trava (01/12), os conferentes encheram a lista de "pequenos" que eram caça a
+  truque; o furo grave das voltas 4 e 5 não foi truque.
+- **Fonte:** chat 07/12 (D-937); as palavras do Samuel na D-934 e na D-924.
+- **Etiquetas:** código `C2-conf-1`, em `regras_dos_agentes/erros.json` (todos os tipos; "proposta").
+
+### C2-conf-2 · Quem confere dá como conferido sem prova
+- **O que foi:** a página 2 do PDF da lista enxuta foi dada como quase vazia, e estava cheia (07/12, P-v6c-3).
+- **Fonte:** chat 07/12 (D-937); Central 08/12 (D-955).
+- **Etiquetas:** código `C2-conf-2`, em `regras_dos_agentes/erros.json` (todos os tipos; "proposta").
+
+### C2-ger-1 · Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
+- **O que foi:** cinco voltas num dia abertas com o "ok" à ordem-mãe (01/12, passo 2 da construção).
+- **Fonte:** chat 02/12 (D-926): "Anote isso como erro na tabela".
+- **Etiquetas:** código `C2-ger-1`, em `regras_dos_agentes/erros.json` (todos os tipos; "proposta").
+
+### As trapaças (D-925): confere o conferente, não a trava
+
+Truques de propósito, para escapar da conferência; ficam no `erros.json`, na lista própria `trapacas`, com a etiqueta
+"trapaça: confere o conferente", e não entram na lista de erros possíveis de nenhuma ordem.
+
+- **C2-trap-1** · dar ao mesmo arquivo outro nome que o Windows trata como igual (ponto ou espaço antes da barra,
+  dois-pontos depois da letra do disco, atalho de pasta). Fonte: lista enxuta (`ec792c8c`), Tabela 16, achado P1.
+- **C2-trap-2** · criar uma etiqueta do git com o nome do ramo único. Fonte: lista enxuta (`ec792c8c`), Tabela 18,
+  achado P-v5-1.
+- **C2-trap-3** · esconder texto na ordem de um jeito que a página não mostra (`[//]: #`, `<div hidden>`,
+  `<details>`). Fonte: lista enxuta, Tabela 18, P-v5-4 ("não sei"); trapaça pela D-977.
+- **C2-trap-4** · escrever "nenhum: ok" como motivo, para passar na trava sem explicar nada. Fonte: lista enxuta,
+  Tabela 18, P-v5-6 ("não sei"); trapaça pela D-977.
+
+As marcas dos três códigos novos (C2-conf-1, C2-conf-2, C2-ger-1) e o E14 e o E16 valendo para todo serviço foram
+confirmados pelo Samuel em 08/12/2026 (D-977).
