@@ -78,7 +78,7 @@ manda a ele a página de resultado (arquivo), para comentar. A prova final de ca
 real e a skill, sem o `CLAUDE.md` antigo, cumpre o serviço — D-963, item 6) vem depois, com a gerente.
 
 ## Cabeçalho
-- **Papel do agente:** `implementador` (novo). Até o passo 4 terminar, os agentes de hoje continuam (D-967).
+- **Quem faz:** a gerente, nesta conversa (D-971: "eu acho que você pode fazer aqui mesmo, e depois pode seguir para construção da trava"). Onde a ordem diz "o agente", leia "a gerente".
 - **Tipo de serviço:** regras dos agentes.
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\skills-2026-12-08` (a gerente cria depois do
   "pode").
@@ -132,7 +132,7 @@ ordem e "pode" próprios.
 jeito de fazer que hoje está espalhado pelas regras. As regras antigas continuam como estão. Ele não abre agente nem
 mexe no programa. Depois eu rodo os testes das skills e te mando o resultado.
 **Crítica do plano:** sem nova crítica (o jeito de testar é o da própria criadora).
-**"Sim" do Samuel:** espera o "pode".
+**"Sim" do Samuel:** D-971 (08/12): "eu acho que você pode fazer aqui mesmo, e depois pode seguir para construção da trava".
 
 ## Entrega
 O ONDE-PAREI e a resposta à gerente: as sete skills (caminho e a descrição de cada uma); a lista "de onde veio cada
