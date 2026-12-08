@@ -135,12 +135,6 @@ branco + Só as letras"). Sem isso, ninguém sabe se o defeito é do programa ou
 
 Número que não pega o pior defeito não dá veredito: a régua já deu número bom enquanto a mancha do verso piorava.
 
-## O que funcionava ao redor
-
-Ao conferir uma mudança, confira também o que já funcionava perto dela (as outras páginas, os outros filtros, a tela e o
-PDF), não só o item novo. Regra do Samuel, 03/11/2026: "nenhuma função nova, ou nova escolha dentro do programa pode
-alterar o que já está escolhido e testado".
-
 ## Vale também para
 
 Comparação antes/depois de filtro, prévia de página, recorte de bordas,

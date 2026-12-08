@@ -81,11 +81,6 @@ Modelo aprovado por ele em 10/11/2026 ("ficou rapido de identificar o que precis
   desmentia).
 - Se ele disse "não entendi" duas vezes na mesma pergunta, pare e pergunte no chat qual parte não ficou clara.
 
-## Relatório
-
-Todo relatório de teste ou conferência sai em três formatos, com `relatorio.gravar(texto, destino)`: `.md`, `.html` e
-`.pdf`. Ele não abre `.md`. (Arquivos de controle do repositório, como o plano e o Livro, não contam.)
-
 ## Antes de mandar, confira a lista
 
 1. A primeira frase diz o que é e onde fica.

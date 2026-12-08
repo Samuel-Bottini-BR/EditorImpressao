@@ -65,4 +65,3 @@ Teste com peça de mentira não prova o que mexe no Windows: só conta rodando d
 - **A interface nunca congela:** processamento em `QThread`, com barra de progresso e cancelar que funciona.
 - **Português do Brasil, sem jargão** (o Kaique vê "Força do preto", nunca "Sauvola"); textos com acento; **nenhum
   emoji em rótulo** (quebrou no Windows numa versão anterior). PySide6, nunca tkinter nem customtkinter.
-- Mudar uma tela, acrescentar ou tirar um controle, ou mudar um nome que ele vê: só com o "sim" dele, perguntado antes.
