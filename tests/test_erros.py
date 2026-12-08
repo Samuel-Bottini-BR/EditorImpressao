@@ -464,10 +464,9 @@ def test_volta4_o_erro_novo_so_entra_nos_servicos_que_mexem_em_codigo(tipo, arqu
 
 def test_volta4_todas_as_marcas_estao_confirmadas():
     """D-920: as marcas dos 33 erros passaram de "proposta" para "confirmada"; o erro novo já entra confirmado.
-    Acréscimo de 08/12 (D-974): vale para os 34 de antes; os três novos ficam "proposta" até o Samuel confirmar."""
+    Acréscimo de 08/12: os três novos entraram "proposta" (D-974) e o Samuel confirmou (D-977): todos confirmados."""
     lista = erros.carregar()["erros"]
-    assert all(e["etiquetas"] == "confirmada" for e in lista[:34])
-    assert [e["etiquetas"] for e in lista[34:]] == ["proposta"] * 3
+    assert len(lista) == 37 and all(e["etiquetas"] == "confirmada" for e in lista)
 
 
 # --- Acréscimo de 08/12/2026 (ordem relatorios/construcao-2026-12-01/tabela-erros-2026-12-08/ORDEM.md; "pode" D-966) ---
@@ -511,17 +510,19 @@ def test_d925_as_duas_trapacas_estao_na_tabela_com_a_etiqueta():
     conferência da volta 3 e P-v5-1 da conferência da volta 5. Falha na partida (não havia trapaça na tabela)."""
     dados = erros.carregar()
     lista = erros.trapacas(dados)
-    assert [t["codigo"] for t in lista] == ["C2-trap-1", "C2-trap-2"]
+    assert [t["codigo"] for t in lista][:2] == ["C2-trap-1", "C2-trap-2"]     # e os dois "não sei" depois (D-977)
     assert all(t["etiqueta"] == ETIQUETA_DA_TRAPACA for t in lista)
     fontes = {t["codigo"]: t["fonte"] for t in lista}
     assert "P1" in fontes["C2-trap-1"] and "volta 3" in fontes["C2-trap-1"]
     assert "P-v5-1" in fontes["C2-trap-2"]
 
 
-def test_d925_os_nao_sei_ficam_fora_das_trapacas():
-    """A ordem de 08/12: os achados que a lista enxuta deixou em "não sei" (P-v5-4 e P-v5-6) ficam fora."""
-    texto = json.dumps(erros.trapacas(erros.carregar()), ensure_ascii=False)
-    assert "P-v5-4" not in texto and "P-v5-6" not in texto
+def test_d977_os_dois_nao_sei_viraram_trapaca():
+    """A ordem de 08/12 deixava fora os dois "não sei" da lista enxuta (P-v5-4 e P-v5-6); o Samuel decidiu que são
+    trapaça (D-977, "Sim, para os dois"): entram com a etiqueta, e são quatro trapaças ao todo."""
+    lista = erros.trapacas(erros.carregar())
+    texto = json.dumps(lista, ensure_ascii=False)
+    assert "P-v5-4" in texto and "P-v5-6" in texto and len(lista) == 4
 
 
 def test_d925_quem_le_a_tabela_separa_trapaca_de_erro():

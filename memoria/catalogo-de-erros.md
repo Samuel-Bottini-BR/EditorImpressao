@@ -528,3 +528,10 @@ Truques de propósito, para escapar da conferência; ficam no `erros.json`, na l
   dois-pontos depois da letra do disco, atalho de pasta). Fonte: lista enxuta (`ec792c8c`), Tabela 16, achado P1.
 - **C2-trap-2** · criar uma etiqueta do git com o nome do ramo único. Fonte: lista enxuta (`ec792c8c`), Tabela 18,
   achado P-v5-1.
+- **C2-trap-3** · esconder texto na ordem de um jeito que a página não mostra (`[//]: #`, `<div hidden>`,
+  `<details>`). Fonte: lista enxuta, Tabela 18, P-v5-4 ("não sei"); trapaça pela D-977.
+- **C2-trap-4** · escrever "nenhum: ok" como motivo, para passar na trava sem explicar nada. Fonte: lista enxuta,
+  Tabela 18, P-v5-6 ("não sei"); trapaça pela D-977.
+
+As marcas dos três códigos novos (C2-conf-1, C2-conf-2, C2-ger-1) e o E14 e o E16 valendo para todo serviço foram
+confirmados pelo Samuel em 08/12/2026 (D-977).

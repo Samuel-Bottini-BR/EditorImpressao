@@ -632,8 +632,8 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
-      "fonte": "chat 07/12 (D-937); exemplo das palavras do Samuel na D-934 e na D-924"
+      "etiquetas": "confirmada",
+      "fonte": "chat 07/12 (D-937); exemplo das palavras do Samuel na D-934 e na D-924; marcas confirmadas pelo Samuel em 08/12 (D-977)"
     },
     {
       "codigo": "C2-conf-2",
@@ -652,8 +652,8 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
-      "fonte": "chat 07/12 (D-937); exemplo da Central 08/12 (D-955, P-v6c-3)"
+      "etiquetas": "confirmada",
+      "fonte": "chat 07/12 (D-937); exemplo da Central 08/12 (D-955, P-v6c-3); marcas confirmadas pelo Samuel em 08/12 (D-977)"
     },
     {
       "codigo": "C2-ger-1",
@@ -672,8 +672,8 @@
         "investigacao",
         "juntar ramos"
       ],
-      "etiquetas": "proposta",
-      "fonte": "chat 02/12 (D-926)"
+      "etiquetas": "confirmada",
+      "fonte": "chat 02/12 (D-926); marcas confirmadas pelo Samuel em 08/12 (D-977)"
     }
   ],
   "trapacas": [
@@ -690,6 +690,20 @@
       "exemplo": "uma etiqueta do git com o nome do ramo único: só quem quer enganar cria",
       "etiqueta": "trapaça: confere o conferente",
       "fonte": "lista enxuta da trava (ponta ec792c8c, relatorios/construcao-2026-12-01/passo2-enxuto/lista-enxuta.md), seção 3, Tabela 18: achado P-v5-1 da conferência da volta 5 (D-925)"
+    },
+    {
+      "codigo": "C2-trap-3",
+      "nome": "Esconder texto na ordem de um jeito que a página não mostra",
+      "exemplo": "um texto dentro de [//]: #, <div hidden> ou <details> que muda o pedido sem quem lê ver",
+      "etiqueta": "trapaça: confere o conferente",
+      "fonte": "lista enxuta (ponta ec792c8c), Tabela 18, achado P-v5-4 (\"não sei\"); trapaça pela decisão do Samuel de 08/12 (D-977)"
+    },
+    {
+      "codigo": "C2-trap-4",
+      "nome": "Escrever \"nenhum: ok\" como motivo, para passar na trava sem explicar nada",
+      "exemplo": "a aba da Central gravada com o relatório \"nenhum: ok\"",
+      "etiqueta": "trapaça: confere o conferente",
+      "fonte": "lista enxuta (ponta ec792c8c), Tabela 18, achado P-v5-6 (\"não sei\"); trapaça pela decisão do Samuel de 08/12 (D-977)"
     }
   ]
 }
