@@ -24,7 +24,37 @@ porteiro está desligado de propósito na pasta principal (D-922), igual antes d
 no ramo único (e não contra o arquivo do disco, como a Tabela 6 dizia): a ordem que conta é a guardada (Tabela 44,
 a 21), e assim as duas leituras vêm do mesmo lugar.
 
-**Próximas:** a peça 4 e o chamador (com o teste do chamador); depois as peças 1 a 3 e 5 a 23.
+## Situação em 08/12/2026, fim da tarde: escrita inteira, falta conferir e testar
+
+**Feito:** as 11 peças comuns, as 23 peças (cada uma com o seu `tests/test_trava_<nome>.py`, com "tem que barrar" e "não
+pode barrar"), o chamador e o teste dele, a linha de comando (`python -m regras_dos_agentes.trava gancho | pode |
+montar | entregar | fechar | parar`), e a configuração do gancho guardada à parte, **sem ligar**
+(`regras_dos_agentes/trava/ganchos-para-ligar.json`; um teste confere que o `.claude/settings.json` não a tem).
+Testes da trava no PC: todos passam (mais de 170), inclusive o caminho inteiro pela linha de comando de verdade
+(`tests/test_trava_linha_de_comando.py`). A cabeça de cada arquivo tem no máximo 3 linhas (D-961), conferido por
+programa. Rodada do GitHub: 48148086331 (disparada antes do `montar`).
+
+**Diferenças da receita, ditas:**
+- A ordem "antiga" é comparada pelo objeto no commit da ligação contra o do ramo único (não o arquivo do disco).
+- Os nomes dos campos da Central que a 20 lê: `arquivo_do_relatorio` e `resumo.blocos` (`[{titulo, linhas}]`). A
+  gerente confere na página quando a trava for ligada (D-947 diz que o nome é da página).
+- A ligação agente → ordem fica em `trava-agentes.json` no `.git` comum (fora do que vai em commit).
+- O `montar` ficou num arquivo só (`montar.py`), chamando as mesmas funções que as peças 10 e 11 conferem.
+
+**Ressalvas (o que não está provado):**
+1. **Nada rodou dentro do Claude Code de verdade.** O gancho foi rodado como o Claude Code o roda (o comando, com o JSON
+   da documentação na entrada), mas só a ligação mostra se o Claude Code o chama em cada caso. Isso é o teste do Samuel.
+2. **Versão do Claude Code (item 4 da receita):** este PC tem a 2.1.282. Pela documentação, gancho que passa do prazo
+   deixa passar, e o `"onFailure": "block"` só existe da 2.1.295 em diante. A linha de comando transforma toda falha em
+   saída 2, mas o prazo vencido (120 s) continua passando; a 17 pega na entrega. Atualizar o Claude Code e pôr o
+   `onFailure` é decisão do Samuel.
+3. **O caminho da ordem tem vários "guarde no ramo único"** (depois do `montar`, do `pode`, da marca Aberta, da entrega):
+   é o desenho da D-964 (a trava escreve, a gerente guarda), e custa passos à gerente.
+4. O teste antigo `test_a_pasta_principal_tem_o_porteiro_ligado` continua falhando no PC, como antes: o porteiro está
+   desligado de propósito (D-922).
+
+**Falta:** a rodada do GitHub verde; um conferente novo (ordem e "pode" próprios, D-962, D-967); o teste do Samuel; só
+então ligar a trava e o porteiro.
 
 Cuidado aprendido: arquivo Python com barra invertida se escreve com a ferramenta de escrever arquivo, não com
 `cat <<'EOF'` no Bash deste PC (ele junta `\\` em `\`).
