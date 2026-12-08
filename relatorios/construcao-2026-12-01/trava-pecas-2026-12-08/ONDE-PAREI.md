@@ -12,8 +12,19 @@ texto; as marcas que já estão são mantidas como estão, nunca recalculadas), 
 `ordem_lida` (os 16 campos, o Cabeçalho em qualquer ordem, as listas, Decisões, "sim", "Continua a ordem"). Ajudante
 dos testes: `tests/trava_ordem_de_exemplo.py` (uma ordem certa; cada teste muda só o que prova).
 
-**Próximas:** `entrada_do_gancho`, o número inteiro em `livro.py` (caso 3), os comandos do git que faltam (Tabela 6),
-`ordens_que_contam`, `fila`, `ramo_da_ordem`, `agentes`; depois a peça 4 e o chamador.
+**As 11 peças comuns estão prontas** (08/12, tarde): também `entrada_do_gancho` (os momentos; abrir agente, editar,
+Central nos nomes antigo e novo da ferramenta), `livro.numero` (caso 3), os pedidos ao git da Tabela 6 e a pasta
+principal na `conversa_com_o_git.py`, `ordens_que_contam` (a ligação lida como JSON pelas regras do `matcher`),
+`ramo_da_ordem` (os três furos numa função), `fila` (os casos 1 a 4, testados em git de verdade) e `agentes` (o arquivo
+`trava-agentes.json` no `.git` comum). Todos os testes `tests/test_trava_*.py` passam (104). Os testes antigos que usam
+`conversa_com_o_git` e `livro` passam (279), menos `test_a_pasta_principal_tem_o_porteiro_ligado`, que falha porque o
+porteiro está desligado de propósito na pasta principal (D-922), igual antes desta mudança.
+
+**Diferença da receita, dita:** a ordem "antiga" é comparada pelo objeto do arquivo no commit da ligação contra o objeto
+no ramo único (e não contra o arquivo do disco, como a Tabela 6 dizia): a ordem que conta é a guardada (Tabela 44,
+a 21), e assim as duas leituras vêm do mesmo lugar.
+
+**Próximas:** a peça 4 e o chamador (com o teste do chamador); depois as peças 1 a 3 e 5 a 23.
 
 Cuidado aprendido: arquivo Python com barra invertida se escreve com a ferramenta de escrever arquivo, não com
 `cat <<'EOF'` no Bash deste PC (ele junta `\\` em `\`).
