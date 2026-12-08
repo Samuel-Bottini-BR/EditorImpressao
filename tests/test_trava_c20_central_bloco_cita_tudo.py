@@ -45,3 +45,34 @@ def test_nao_pode_barrar_bloco_que_cita_tudo_e_nenhum_com_motivo(p):
     assert _gravar(p, _aba([], relatorio="nenhum: a aba só tem perguntas soltas")) == []
     assert _gravar(p, {"old_str": "o resumo do alto", "new_str": "y"},
                    ferramenta="mcp__claude-artifacts__db_str_replace") == []
+
+
+def _entrada(p, ferramenta, dados):
+    entrada = {"hook_event_name": "PreToolUse", "tool_name": ferramenta,
+               "tool_input": {"slug": "f5e9efcb-3ac3-4e35-845a-ea51f84f7c04", **dados}}
+    return c20.conferir(chamador.contexto_do_gancho(json.dumps(entrada), p.raiz))
+
+
+def test_tem_que_barrar_g3_os_jeitos_reais_de_gravar_a_central(p, tmp_path):
+    """Conferência da trava, G3 (08/12): a aba sem a Tabela 5 passava quando gravada em lote (`ops`, como as
+    ferramentas de hoje gravam), com `collection`+`doc_id`, ou no `batch` antigo com `file_path` (para_a_central.py)."""
+    aba = _aba(["seções 1 e 2", "Tabelas 1, 2, 3 e 4"])["data"]
+    lote = {"ops": [{"op": "set", "path": "conferencias/aba", "data": aba}]}
+    assert "tabela 5" in _entrada(p, "mcp__claude-artifacts__db_write", lote)[0].motivo
+    antigo = {"action": "set", "collection": "conferencias", "doc_id": "aba", "data": aba}
+    assert "tabela 5" in _entrada(p, "ArtifactData", antigo)[0].motivo
+    arquivo = tmp_path / "aba.json"
+    arquivo.write_text(json.dumps(aba), encoding="utf-8")
+    batch = {"action": "batch", "ops": [{"op": "set", "collection": "conferencias", "doc_id": "aba",
+                                         "file_path": str(arquivo)}]}
+    assert "tabela 5" in _entrada(p, "ArtifactData", batch)[0].motivo
+    sem_motivo = {"ops": [{"op": "set", "path": "conferencias/aba", "data": {"arquivo_do_relatorio": "nenhum:"}}]}
+    assert _entrada(p, "mcp__claude-artifacts__db_write", sem_motivo)
+
+
+def test_nao_pode_barrar_g3_o_lote_certo_e_outra_colecao(p):
+    aba = _aba(["Seção 1", "Seção 2", "Tabelas 1, 2, 3, 4 e 5"])["data"]
+    lote = {"ops": [{"op": "set", "path": "conferencias/aba", "data": aba},
+                    {"op": "merge", "path": "respostas/x", "ifVersion": 2, "data": {"lida": True}}]}
+    assert _entrada(p, "mcp__claude-artifacts__db_write", lote) == []
+

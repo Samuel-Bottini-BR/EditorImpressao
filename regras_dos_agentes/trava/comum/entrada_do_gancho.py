@@ -88,6 +88,48 @@ def ler(entrada_json: str) -> Entrada:
     return Entrada(GRAVAR_NA_CENTRAL, ferramenta, dados=dados, **agente)
 
 
+@dataclass
+class Gravacao:
+    """Uma gravação na Central: o documento, os dados quando ela troca o documento inteiro, ou o texto do pedaço."""
+
+    caminho: str
+    inteira: dict | None = None
+    pedaco: str | None = None
+    problema: str | None = None
+
+
+def _uma_gravacao(op: dict, acao_padrao: str) -> Gravacao | None:
+    caminho = op.get("path") or "/".join(str(op[k]) for k in ("collection", "doc_id") if op.get(k))
+    if not caminho and op.get("collection") and op.get("id"):
+        caminho = f"{op['collection']}/{op['id']}"
+    acao = (op.get("op") or op.get("action") or acao_padrao or "").lower()
+    if acao == "delete":
+        return None
+    if acao not in ("set", "write"):
+        return Gravacao(caminho, pedaco=json.dumps(op, ensure_ascii=False))
+    if isinstance(op.get("data"), dict):
+        return Gravacao(caminho, inteira=op["data"])
+    arquivo = op.get("file_path")
+    try:
+        dados = json.loads(Path(arquivo).read_text(encoding="utf-8")) if arquivo else None
+    except (OSError, ValueError) as e:
+        return Gravacao(caminho, problema=f"não deu para ler o arquivo da gravação ({e})")
+    return Gravacao(caminho, inteira=dados if isinstance(dados, dict) else None,
+                    problema=None if isinstance(dados, dict) else "a gravação não traz os dados do documento")
+
+
+def gravacoes_na_central(dados: dict, ferramenta: str) -> list[Gravacao]:
+    """Todas as gravações de um pedido à Central, nos jeitos que existem: o lote (`ops`, das ferramentas de hoje e do
+    `batch` antigo, com `data` ou `file_path`), a gravação de um documento (`path` ou `collection`+`doc_id`) e o pedaço
+    (`str_replace`, `merge`, `update`). Conferência da trava, G3."""
+    if isinstance(dados.get("ops"), list):
+        saida = [_uma_gravacao(op, "set") for op in dados["ops"] if isinstance(op, dict)]
+    else:
+        padrao = "str_replace" if ferramenta.endswith("str_replace") else ("set" if "data" in dados else "")
+        saida = [_uma_gravacao(dados, padrao)]
+    return [g for g in saida if g is not None]
+
+
 LINHA_DA_ORDEM = re.compile(r"ordem de servi[çc]o\**\s*:\s*\**\s*(?:`([^`]+)`|([^\s\"'`{}]+))", re.I)
 
 
