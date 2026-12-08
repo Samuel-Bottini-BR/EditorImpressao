@@ -31,7 +31,9 @@ def test_tem_que_barrar_juncao_depois_da_partida_e_nome_que_nao_existe(repo):
         git.juncoes_depois(repo.raiz, repo.partida, "ramo-que-nao-existe")
 
 
-def test_nao_pode_barrar_ramo_sem_juncao_e_as_leituras(repo, tmp_path):
+def test_nao_pode_barrar_ramo_sem_juncao_e_as_leituras(repo, tmp_path, monkeypatch):
+    # O git não procura repositório acima da pasta temporária (no Windows do GitHub ela fica dentro de um; erro E13).
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
     assert git.juncoes_depois(repo.raiz, repo.partida, "HEAD") == []
     assert git.existe_no_commit(repo.raiz, "HEAD", "a.txt")
     assert not git.existe_no_commit(repo.raiz, "HEAD", "nao.txt")

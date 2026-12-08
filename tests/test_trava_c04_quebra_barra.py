@@ -22,7 +22,7 @@ class Peca:
 
 def test_tem_que_barrar_a_quebra_e_o_git_que_falha_e_a_leitura_que_falhou(tmp_path):
     ctx = Contexto(tmp_path, eg.ABRIR_AGENTE)
-    r = c04.rodar(Peca(lambda c: git.commit_completo(c.raiz, "HEAD")), ctx)     # tmp_path não é git: o git falha
+    r = c04.rodar(Peca(lambda c: git.commit_completo(c.raiz, "ramo-que-nao-existe-em-lugar-nenhum")), ctx)  # o git falha
     assert r[0].peca == 9 and "quebrou" in r[0].motivo
     assert c04.rodar(Peca(lambda c: 1 / 0), ctx)[0].peca == 9
     assert c04.rodar(Peca(lambda c: "passou"), ctx)[0].peca == 4
