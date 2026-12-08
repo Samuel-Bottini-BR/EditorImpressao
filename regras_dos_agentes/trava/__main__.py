@@ -34,8 +34,12 @@ def gancho(entrada_json: str, pasta: Path | str) -> tuple[int, str, str]:
         if recusas:
             return 2, "", mensagem(recusas)
         if ctx.momento == eg.ABRIR_AGENTE and ctx.ordem is not None:
-            chamador.escrever_marca(ctx, "Aberta", datetime.now().strftime("%d/%m/%Y %H:%M"))
-            agentes.anotar_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)
+            agentes.anotar_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)   # primeiro a anotação (M2)
+            try:
+                chamador.escrever_marca(ctx, "Aberta", datetime.now().strftime("%d/%m/%Y %H:%M"))
+            except Exception:
+                agentes.desfazer_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)
+                raise
         return 0, "", ""
     except Exception as erro:                                       # noqa: BLE001 — nada passa sem conferir
         if "ctx" in locals() and ctx.momento == eg.COMECO:

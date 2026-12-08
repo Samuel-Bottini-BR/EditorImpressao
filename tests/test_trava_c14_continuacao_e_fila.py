@@ -95,3 +95,33 @@ def test_tem_que_barrar_g1_a_marca_aberta_vale_antes_de_guardar(p):
     p.gravar_ordem(p.ordem(Plano="- **Completo:** x\n- **Sim do Samuel:** D-970"), VOLTA)
     r = c14.conferir(p.ctx_abrir(prompt=f"Ordem de serviço: `{VOLTA}`"))
     assert any("trabalhando" in x.motivo for x in r)
+
+
+def test_nao_pode_barrar_m1_a_conferencia_da_volta_que_mexeu_no_arquivo_herdado(p):
+    """Conferência da trava, M1 (08/12): a volta que muda de novo o arquivo de código herdado (D-945) passa na entrega
+    (a 17 conta os herdados); a conferência dessa volta não pode ser recusada ao abrir por isso (a 14 usa a mesma regra)."""
+    ponta_c = _entregar_a_primeira(p)
+    copia_v = (p.raiz.parent / "volta").resolve()
+    git._rodar_para_escrever(p.raiz, "worktree", "add", "-q", "-b", "volta", str(copia_v), ponta_c)
+    p.decisao("D-969", f"| D-969 | 08/12/2026 | \"pode\" à ordem `{VOLTA}` | x | x | x | x | x | x |")
+    tv = p.ordem(cabecalho={"Cópia de trabalho": f"`{copia_v.as_posix()}`", "Ramo": "`volta`",
+                            "Commit de partida": f"`{ponta_c[:8]}`"},
+                 Plano="- **Completo:** x\n- **Sim do Samuel:** D-969", Continua_a_ordem=f"`{CAMINHO}`",
+                 **{"Pode mexer": "- `relatorios/trabalho-de-prova/`"})
+    (copia_v / "regras_dos_agentes" / "exemplo.py").write_text("X = 9\n", encoding="utf-8")
+    git.adicionar(copia_v, "regras_dos_agentes/exemplo.py")
+    git.commit_do_indice(copia_v, "a volta conserta o arquivo herdado")
+    ponta_v = git.commit_completo(copia_v, "HEAD")
+    tv = marcas.escrever(marcas.escrever(tv, VOLTA, "Aberta", "08/12/2026 11:00"), VOLTA, "Entregue", "08/12/2026", ponta_v)
+    p.gravar_ordem(tv, VOLTA)
+    conf = f"{PASTA}/ORDEM-conferencia2.md"
+    copia_k = (p.raiz.parent / "conf2").resolve()
+    git._rodar_para_escrever(p.raiz, "worktree", "add", "-q", "-b", "conf2", str(copia_k), ponta_v)
+    p.decisao("D-971", f"| D-971 | 08/12/2026 | \"pode\" à ordem `{conf}` | x | x | x | x | x | x |")
+    tk = p.ordem(cabecalho={"Cópia de trabalho": f"`{copia_k.as_posix()}`", "Ramo": "`conf2`",
+                            "Commit de partida": f"`{ponta_v[:8]}`"},
+                 Plano="- **Completo:** x\n- **Sim do Samuel:** D-971", Continua_a_ordem=f"`{VOLTA}`",
+                 **{"Pode mexer": "- `relatorios/trabalho-de-prova/conferencia2.md`"})
+    p.gravar_ordem(tk, conf)
+    assert c14.conferir(p.ctx_abrir(prompt=f"Ordem de serviço: `{conf}`")) == []
+

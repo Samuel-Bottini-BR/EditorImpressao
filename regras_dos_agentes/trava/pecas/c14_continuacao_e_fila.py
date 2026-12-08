@@ -65,8 +65,9 @@ def _continuada(ctx, o) -> tuple[ordem_lida.Ordem | None, list[Recusa]]:
         return xo, [Recusa(NUMERO, f"o ramo da ordem {x} andou depois da marca Entregue: o agente anterior não tinha "
                                    "terminado")]
     recusas = [Recusa(NUMERO, f"na ordem continuada: {p}")
-               for p in ramo_da_ordem.problemas(ctx.raiz, cab.partida, ponta, xo.lista("Pode mexer").caminhos,
-                                                quem=f"o ramo da ordem {x}")]
+               for p in ramo_da_ordem.problemas(ctx.raiz, cab.partida, ponta,
+                                                ordens_que_contam.pode_mexer_com_herdados(ctx.raiz, xo, ctx.ligacao()),
+                                                quem=f"o ramo da ordem {x}")]       # a mesma regra da 17 (M1)
     return xo, recusas
 
 
