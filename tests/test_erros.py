@@ -471,19 +471,18 @@ def test_volta4_todas_as_marcas_estao_confirmadas():
 
 
 # --- Acréscimo de 08/12/2026 (ordem relatorios/construcao-2026-12-01/tabela-erros-2026-12-08/ORDEM.md; "pode" D-966) ---
-# Escritos antes das entradas: na partida `fa4f8e16` falham os testes das trapaças (D-925) e do exemplo do E27 (D-955);
-# o dos 34 erros que não mudam (D-605) passa nos dois, de propósito: é a guarda do que já existe.
+# Escritos antes das entradas: na partida `fa4f8e16` falham os testes das trapaças (D-925) e do exemplo do E27 (D-955).
+# A guarda dos erros de antes (D-605) cobra os 32 que não mudam e o que mudou no E14 e no E16 (D-937); por isso ela
+# também falha na partida (lá o E14 e o E16 ainda não valiam para todos os tipos; conferência de 08/12, achado 4).
 # Os quatro erros de quem confere (D-937) e o das voltas com "ok" emprestado (D-926): testes no fim do arquivo, com os
 # cinco testes antigos ajustados só no acréscimo (D-974, "Item 3 pode mudar os testes").
 
 ETIQUETA_DA_TRAPACA = "trapaça: confere o conferente"
 
-# O resumo dos 34 erros da partida `fa4f8e16`: código, nome, marcas e fonte (sem o exemplo, que pode ganhar caso a mais).
-# Conta: sha256 de json.dumps([{codigo, nome, arquivos, servicos, etiquetas, fonte} dos 34], ensure_ascii=False,
-# sort_keys=True), em UTF-8. Mudar este número só com o "sim" do Samuel (D-920, D-921).
-RESUMO_DOS_34 = "98f3b1ee7611e655d8389e382c6b74eaebef9b8bb8ba08c196dc6e7ef0fa9d9c"   # na partida (histórico)
-# Depois de 08/12 (D-937, D-974) o E14 e o E16 ganham todos os tipos e arquivos; os outros 32 não mudam. O resumo dos 32,
-# calculado da mesma forma sobre o `erros.json` da partida `fa4f8e16`:
+# O resumo dos 32 erros de antes que não mudam (os 34 menos o E14 e o E16, que ganharam todos os tipos e arquivos em
+# 08/12, D-937): código, nome, marcas e fonte (sem o exemplo, que pode ganhar caso a mais). Conta: sha256 de
+# json.dumps([{codigo, nome, arquivos, servicos, etiquetas, fonte} dos 32], ensure_ascii=False, sort_keys=True), em
+# UTF-8, calculada sobre o `erros.json` da partida `fa4f8e16`. Mudar este número só com o "sim" do Samuel.
 RESUMO_DOS_OUTROS_32 = "0209413cbb71ab54a361c2a56e961f9706a54c2f8d3d98eb3c82f599116dd761"
 
 

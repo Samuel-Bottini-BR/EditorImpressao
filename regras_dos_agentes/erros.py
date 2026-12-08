@@ -350,8 +350,8 @@ def texto_da_proposta(dados: dict) -> str:
     linhas = [
         "# Onde cada tipo de erro costuma acontecer: proposta para você confirmar",
         "",
-        "**Do que se trata.** Esta é a lista dos erros que os agentes já cometeram. Ela vem da revisão de 27/11 e "
-        "de dois erros anotados em 30/11.",
+        "**Do que se trata.** Esta é a lista dos erros que os agentes e a gerente já cometeram. Ela vem da revisão de "
+        "27/11 e dos erros anotados depois, com a data de cada um na fonte.",
         "",
         "- **De onde veio:** o plano da construção, de 30/11, pede que cada erro diga onde costuma "
         "acontecer, e que você confirme essas marcas de uma vez.",

@@ -163,5 +163,8 @@ testes", a opção 1 da pergunta acima).
   a 37; "todas confirmadas" vale para os 34 de antes. A guarda dos 34 passou a cobrar os outros 32 sem mudança nenhuma
   (resumo calculado sobre a partida `fa4f8e16`) e o E14 e o E16 mudando só em tipos, arquivos e fonte.
 - Testes: `tests/test_erros.py` 99 passaram; `python -m regras_dos_agentes.erros conferir`: "Tudo certo: 37 erros".
-- Não mexido: `memoria/catalogo-de-erros.md` (o catálogo não lista os códigos novos; fica para a gerente pôr junto com a
-  confirmação das marcas).
+- O catálogo (`memoria/catalogo-de-erros.md`) ganhou a seção dos três códigos novos e, depois da conferência, a das duas trapaças (commits `10bc333e` e seguinte).
+
+## Depois da conferência (08/12, noite): NÃO ESTÁ PRONTO, 0 graves, 2 médios, 4 pequenos
+
+Conferência: ramo `tabela-erros-conferencia-2026-12-08`, `51f4da3c`. Os pequenos foram acertados pela gerente: o comentário e a constante sem uso em `tests/test_erros.py` (achado 4), esta linha do catálogo (achado 5), as trapaças no catálogo e o texto da proposta em `erros.py` (achado 6); o Livro, na D-974, ganhou a nota de que foram 3 novos e 2 alargados (achado 3). Os dois médios esperam o Samuel: confirmar as marcas dos 5 (os 3 novos e o E14 e o E16 alargados; achado 1) e dizer se os dois casos em dúvida da lista enxuta, P-v5-4 e P-v5-6, são trapaça ou não (achado 2).

@@ -518,3 +518,13 @@ dois e o erro da gerente de 02/12 entraram como códigos novos, com as marcas "p
 - **O que foi:** cinco voltas num dia abertas com o "ok" à ordem-mãe (01/12, passo 2 da construção).
 - **Fonte:** chat 02/12 (D-926): "Anote isso como erro na tabela".
 - **Etiquetas:** código `C2-ger-1`, em `regras_dos_agentes/erros.json` (todos os tipos; "proposta").
+
+### As trapaças (D-925): confere o conferente, não a trava
+
+Truques de propósito, para escapar da conferência; ficam no `erros.json`, na lista própria `trapacas`, com a etiqueta
+"trapaça: confere o conferente", e não entram na lista de erros possíveis de nenhuma ordem.
+
+- **C2-trap-1** · dar ao mesmo arquivo outro nome que o Windows trata como igual (ponto ou espaço antes da barra,
+  dois-pontos depois da letra do disco, atalho de pasta). Fonte: lista enxuta (`ec792c8c`), Tabela 16, achado P1.
+- **C2-trap-2** · criar uma etiqueta do git com o nome do ramo único. Fonte: lista enxuta (`ec792c8c`), Tabela 18,
+  achado P-v5-1.
