@@ -985,3 +985,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 08/12/2026 | **As skills escritas pela gerente, aqui, e depois a trava (D-971).** Ele: "eu acho que você pode fazer aqui mesmo, e depois pode seguir para construção da trava" | chat | Samuel |
 | 08/12/2026 | **Os testes das skills com 2 agentes (com e sem as skills), e a trava começa enquanto eles rodam (D-972).** Ele: "Não dá para fazer os testes todos com o mesmo agente?" · "ok" | chat | Samuel |
 | 08/12/2026 | **Central: as etiquetas "registrado — só ler" e "responda de novo" no lugar de "a gerente respondeu" (D-973).** Ele: "fica ambiguo porque minha resposta anterior continua lá embaixo" · "ok" | chat | Samuel |
+| 08/12/2026 | **Os 5 testes antigos da tabela de erros mudam só no acréscimo (D-974); "pode" à conferência da trava (D-975).** Ele: "Item 3 pode mudar os testes" · "Pode conferir a trava" | chat | Samuel |
