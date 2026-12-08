@@ -69,7 +69,8 @@ novos com as marcas propostas, para ele confirmar. A trava refeita (passo 2) pas
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\tabela-erros-2026-12-08` (criada pela gerente em
   08/12/2026, depois do "pode").
 - **Ramo:** `tabela-erros-2026-12-08`, saindo da ponta do ramo único `obra-2026-10-26` no momento do "pode".
-- **Commit de partida:** (a gerente escreve depois do "pode").
+- **Commit de partida:** `fa4f8e16` (a ponta do ramo único quando a gerente criou a cópia; esta linha é gravada logo depois, no
+  ramo único, e não muda nada do que o agente lê).
 - **Modelo e esforço:** Opus 5.5, esforço médio (escrever código, D-897).
 
 ## Decisões
@@ -118,7 +119,8 @@ confere, o erro das voltas com "ok" emprestado, as trapaças das cinco rodadas c
 dois enganos de hoje como exemplos. Nada do que já existe na tabela muda. Depois, um conferente novo confere, e as marcas
 dos erros novos vão a você na Central.
 **Crítica do plano:** não se aplica: o agente crítico só existe a partir do passo 5 da construção.
-**"Sim" do Samuel:** o pedido vem das D-925, D-926, D-937 e D-955. **"Pode": ainda não dado.**
+**"Sim" do Samuel:** o pedido vem das D-925, D-926, D-937 e D-955. **"Pode" dado: D-966** (Samuel, 08/12, à pergunta "Abro o agente que atualiza a tabela de
+erros? Sugestão: sim."): "sim a todos".
 
 ## Entrega
 O ONDE-PAREI e a resposta à gerente: cada entrada nova (código, nome, exemplo, marcas, de onde veio); as trapaças e as
