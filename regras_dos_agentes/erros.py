@@ -26,7 +26,10 @@ na volta 2 (01/12/2026) — nunca uma proposta ao Samuel com uma linha sem texto
 que não passaram na conferência. O teste das chaves iguais acusa no GitHub (`tests/test_erros.py`, achado 2 e volta 3,
 achado 4). Arriscado: "consertar" isso ignorando a etiqueta sem texto (a lista sairia pela metade, calada).
   - "os dados valem?": `conferir`, chamada ao carregar, no `acrescentar`, na linha de comando e no teste da lista toda;
-  - "quais erros neste serviço": `erros_possiveis`.
+  - "quais erros neste serviço": `erros_possiveis`;
+  - as trapaças de propósito (D-925, acréscimo de 08/12/2026): a lista `trapacas` do mesmo `erros.json`, conferida por
+    `conferir` e lida por `trapacas()`. Ficam fora de `erros_possiveis`: a trava confere os erros; a trapaça é do
+    conferente, que lê a entrega (palavras dele na D-925).
 
 A regra da escolha: um erro entra na lista de um serviço quando (1) o tipo do serviço está em `servicos` do erro **e**
 (2) alguma etiqueta de `arquivos` do erro está nas etiquetas dos arquivos do serviço, ou o erro tem TODO (pode
@@ -95,7 +98,15 @@ ONDE_EM_PALAVRAS = {
 
 SITUACOES = ("proposta", "confirmada")
 CAMPOS = ("codigo", "nome", "exemplo", "arquivos", "servicos", "etiquetas", "fonte")
-CAMPOS_DO_TOPO = ("explicacao", "familias_do_catalogo", "erros")
+CAMPOS_DO_TOPO = ("explicacao", "familias_do_catalogo", "erros", "trapacas")
+
+# As trapaças de propósito (D-925, Samuel 02/12/2026: "A trava confere os erros da tabela de erros. Trapaça de propósito é
+# trabalho do conferente, que lê a entrega."). Moram no mesmo `erros.json`, numa lista própria (`trapacas`), e nunca
+# entram em `erros_possiveis` (a lista que a trava usa): quem as lê é o conferente, por `trapacas()`. Não têm marcas de
+# arquivo nem de serviço; a etiqueta é sempre o texto exato abaixo, que é o que ele mandou escrever. Arriscado: pôr
+# trapaça dentro de `erros` (a trava passaria a cobrá-la) ou aceitar outra etiqueta (deixaria de ser separável).
+ETIQUETA_DA_TRAPACA = "trapaça: confere o conferente"
+CAMPOS_DA_TRAPACA = ("codigo", "nome", "exemplo", "etiqueta", "fonte")
 
 
 class Recusado(ValueError):
@@ -131,7 +142,7 @@ def conferir(dados) -> list[str]:
 
     Recusa: campo que falta ou sobra; texto vazio; erro sem etiqueta de arquivo ou de serviço; etiqueta fora do
     vocabulário; vocabulário e `ONDE_EM_PALAVRAS` com chaves diferentes; tipo fora da lista fechada; situação diferente de "proposta"/"confirmada"; código repetido; família
-    apontando para código que não existe.
+    apontando para código que não existe; e trapaça mal escrita (`_conferir_trapacas`).
     """
     motivos = [f"etiqueta {t!r} sem texto para o Samuel em ONDE_EM_PALAVRAS" for t in VOCABULARIO
                if t not in ONDE_EM_PALAVRAS]
@@ -176,7 +187,52 @@ def conferir(dados) -> list[str]:
         motivos.append("'familias_do_catalogo' não tem o formato esperado")
     else:
         motivos += [f"família {f}: aponta para {c!r}, que não existe" for f, c in familias.items() if c not in vistos]
+    motivos += _conferir_trapacas(dados.get("trapacas", []), vistos)
     return motivos
+
+
+def _conferir_trapacas(lista, codigos_dos_erros: set[str]) -> list[str]:
+    """Os motivos para recusar a lista das trapaças (D-925). Lista ausente vale como vazia (a tabela antes de 08/12).
+
+    Recusa: campo que falta ou sobra (trapaça não tem marcas de arquivo nem de serviço: não é a trava que a confere);
+    texto vazio; etiqueta diferente do texto exato `ETIQUETA_DA_TRAPACA`; código repetido, entre elas ou com um erro.
+    """
+    if not isinstance(lista, list):
+        return ["'trapacas' não tem o formato esperado (uma lista)"]
+    motivos: list[str] = []
+    vistos = set(codigos_dos_erros)
+    for i, trapaca in enumerate(lista, 1):
+        if not isinstance(trapaca, dict):
+            motivos.append(f"o item {i} das trapaças não é uma trapaça")
+            continue
+        codigo = trapaca.get("codigo")
+        nome = codigo if isinstance(codigo, str) and codigo.strip() else f"(trapaça {i}, sem código)"
+        motivos += [f"{nome}: campo desconhecido numa trapaça {k!r}" for k in trapaca if k not in CAMPOS_DA_TRAPACA]
+        for campo in CAMPOS_DA_TRAPACA:
+            if not isinstance(trapaca.get(campo), str) or not trapaca[campo].strip():
+                motivos.append(f"{nome}: falta o campo {campo!r}")
+        if trapaca.get("etiqueta") != ETIQUETA_DA_TRAPACA:
+            motivos.append(f"{nome}: a etiqueta de trapaça tem de ser {ETIQUETA_DA_TRAPACA!r}, "
+                           f"não {trapaca.get('etiqueta')!r}")
+        if isinstance(codigo, str) and codigo.strip():
+            if codigo in vistos:
+                motivos.append(f"{nome}: código repetido")
+            vistos.add(codigo)
+    return motivos
+
+
+def trapacas(dados: dict | None = None) -> list[dict]:
+    """As trapaças de propósito da tabela (D-925), na ordem dos dados: o que o conferente lê, separado dos erros.
+
+    Só sai de dados conferidos (recusa os outros, como `erros_possiveis`). A trava não chama esta função.
+    """
+    if dados is None:
+        dados = carregar()
+    else:
+        motivos = conferir(dados)
+        if motivos:
+            raise DadosInvalidos(motivos)
+    return list(dados.get("trapacas", []))
 
 
 def carregar(arquivo: Path | str = ARQUIVO_DOS_DADOS) -> dict:
@@ -363,7 +419,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{len(lista)} erros possíveis")
         elif args.comando == "conferir":
             dados = carregar(args.dados)
-            print(f"Tudo certo: {len(dados['erros'])} erros, todos com etiqueta.")
+            print(f"Tudo certo: {len(dados['erros'])} erros, todos com etiqueta; "
+                  f"{len(dados.get('trapacas', []))} trapaças, com a etiqueta \"{ETIQUETA_DA_TRAPACA}\".")
         elif args.comando == "proposta":
             print(texto_da_proposta(carregar(args.dados)), end="")
         elif args.comando == "acrescentar":
