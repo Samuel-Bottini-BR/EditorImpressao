@@ -5,11 +5,76 @@ from __future__ import annotations
 
 import importlib
 import pkgutil
+from pathlib import Path
 
+from .. import conversa_com_o_git as git
 from . import pecas
+from .comum import agentes, ordem_lida
 from .comum import entrada_do_gancho as eg
+from .comum.contexto import Contexto
 from .comum.recusa import Recusa
 from .pecas import c04_quebra_barra as c04
+
+
+def carregar_ordem(ctx: Contexto, arquivo: Path) -> None:
+    """Lê do disco a ordem citada para `ctx` (a quebra de linha do Windows vira "\\n"); o que falhar vai para
+    `erros_de_leitura`. Se o arquivo é uma ordem válida, quem diz é a peça 1."""
+    ctx.arquivo_da_ordem = Path(arquivo)
+    if not Path(arquivo).is_file():
+        return
+    try:
+        texto = Path(arquivo).read_bytes().decode("utf-8")
+        caminho = Path(arquivo).resolve().relative_to(ctx.raiz.resolve()).as_posix()
+    except (OSError, UnicodeDecodeError) as erro:
+        ctx.erros_de_leitura.append(f"não deu para ler a ordem {arquivo}: {erro}")
+        return
+    except ValueError:
+        return                                                       # fora da pasta principal: a peça 1 recusa
+    ctx.ordem = ordem_lida.ler(texto, caminho)
+
+
+def contexto_do_gancho(entrada_json: str, pasta: Path | str) -> Contexto:
+    """O contexto de um pedido do Claude Code: a entrada lida, a pasta principal e, conforme o momento, a ordem citada
+    no pedido (abrir agente) ou a ordem do agente (editar arquivo)."""
+    try:
+        entrada = eg.ler(entrada_json)
+    except eg.EntradaIlegivel as erro:
+        return Contexto(Path(pasta), eg.ABRIR_AGENTE, erros_de_leitura=[str(erro)])
+    try:
+        raiz = git.pasta_principal(pasta)
+    except git.GitFalhou as erro:
+        return Contexto(Path(pasta), entrada.momento or eg.ABRIR_AGENTE, entrada,
+                        erros_de_leitura=[f"não deu para achar a pasta principal do projeto ({erro})"])
+    ctx = Contexto(raiz, entrada.momento, entrada)
+    if entrada.momento == eg.ABRIR_AGENTE:
+        citadas = eg.ordens_citadas(entrada.texto, raiz)
+        ctx.extra["ordens_citadas"] = citadas
+        if len(citadas) == 1:
+            carregar_ordem(ctx, citadas[0])
+    elif entrada.momento == eg.EDITAR and entrada.agent_id:
+        try:
+            caminho = agentes.ordem_do_agente(raiz, entrada.agent_id)
+        except ValueError as erro:
+            ctx.erros_de_leitura.append(str(erro))
+            caminho = None
+        if caminho:
+            carregar_ordem(ctx, raiz / caminho)
+    return ctx
+
+
+def contexto_do_comando(momento: str, arquivo: Path | str, **extra) -> Contexto:
+    """O contexto de um comando da trava que a gerente roda sobre uma ordem (o "pode", a entrega, fechar, parar)."""
+    pasta = Path(arquivo).absolute().parent
+    while not pasta.is_dir() and pasta != pasta.parent:
+        pasta = pasta.parent
+    try:
+        raiz = git.pasta_principal(pasta)
+    except git.GitFalhou as erro:
+        return Contexto(pasta, momento, erros_de_leitura=[f"a ordem não está numa cópia do git ({erro})"], extra=extra)
+    ctx = Contexto(raiz, momento, extra=extra)
+    ctx.extra.setdefault("ordens_citadas", [Path(arquivo).resolve()])
+    carregar_ordem(ctx, Path(arquivo))
+    return ctx
 
 
 def nomes_das_pecas() -> list[str]:
