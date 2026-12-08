@@ -1,0 +1,103 @@
+"""O que o Claude Code manda ao gancho: em que momento estamos, o pedido de abrir agente, o arquivo editado, a gravação
+na Central, e as ordens que o pedido cita. Pega o E10 (o que não se lê não passa). Teste:
+tests/test_trava_comum_entrada_do_gancho.py."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+# Os momentos em que as peças rodam (cada peça declara os seus). Os quatro primeiros vêm do Claude Code; os outros, dos
+# comandos da trava que a gerente roda.
+ABRIR_AGENTE = "abrir agente"
+EDITAR = "editar arquivo"
+GRAVAR_NA_CENTRAL = "gravar na Central"
+COMECO = "começo da conversa ou nascimento de agente"
+PODE = "marcar o pode"
+ENTREGAR = "entregar"
+FECHAR_OU_PARAR = "fechar ou parar"
+MOMENTOS = (ABRIR_AGENTE, EDITAR, GRAVAR_NA_CENTRAL, COMECO, PODE, ENTREGAR, FECHAR_OU_PARAR)
+
+FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
+FERRAMENTAS_DE_EDITAR = ("Edit", "Write", "NotebookEdit", "MultiEdit")
+# A Central (CLAUDE.md §10.10): a ferramenta antiga e as de hoje, e os dois nomes da página.
+FERRAMENTAS_DA_CENTRAL = ("ArtifactData", "mcp__claude-artifacts__db_write", "mcp__claude-artifacts__db_str_replace")
+PAGINAS_DA_CENTRAL = ("XNFrsdVR7q4K8cBcxNftZy", "f5e9efcb-3ac3-4e35-845a-ea51f84f7c04")
+
+
+class EntradaIlegivel(ValueError):
+    """O que o Claude Code mandou não deu para ler: a trava recusa (nunca "passou")."""
+
+
+@dataclass
+class Entrada:
+    """A entrada do gancho lida. `momento` None = nada que a trava confira (o gancho deixa passar)."""
+
+    momento: str | None
+    ferramenta: str = ""
+    papel: str | None = None
+    modelo: str | None = None
+    esforco: str | None = None
+    texto: str = ""                                # o pedido ao agente (o prompt), ou o Workflow inteiro
+    arquivo: str | None = None                     # o arquivo que a ferramenta de editar vai mudar
+    agent_id: str | None = None                    # presente quando quem chama é um agente (documentação dos ganchos)
+    agent_type: str | None = None
+    dados: dict = field(default_factory=dict)      # o tool_input inteiro
+
+
+def ler(entrada_json: str) -> Entrada:
+    """Lê o JSON do gancho (documentação dos ganchos do Claude Code: `hook_event_name`, `tool_name`, `tool_input`,
+    `agent_id`, `agent_type`). `EntradaIlegivel` se não for JSON, ou se faltar o que aquele momento precisa."""
+    try:
+        e = json.loads(entrada_json)
+    except (TypeError, ValueError) as erro:
+        raise EntradaIlegivel(f"a entrada do gancho não é JSON ({erro})") from erro
+    if not isinstance(e, dict):
+        raise EntradaIlegivel("a entrada do gancho não é um objeto JSON")
+    evento = e.get("hook_event_name")
+    agente = {"agent_id": e.get("agent_id"), "agent_type": e.get("agent_type")}
+    if evento in ("SessionStart", "SubagentStart"):
+        return Entrada(COMECO, ferramenta=evento, **agente)
+    ferramenta = e.get("tool_name") or ""
+    dados = e.get("tool_input")
+    if ferramenta in FERRAMENTAS_DE_ABRIR_AGENTE + FERRAMENTAS_DE_EDITAR + FERRAMENTAS_DA_CENTRAL:
+        if not isinstance(dados, dict):
+            raise EntradaIlegivel(f"o pedido de {ferramenta} veio sem tool_input")
+    else:
+        return Entrada(None, ferramenta=ferramenta, **agente)
+    if ferramenta == "Workflow":
+        texto = json.dumps(dados, ensure_ascii=False)
+        script = dados.get("scriptPath")
+        if script and Path(script).is_file():
+            texto += "\n" + Path(script).read_text(encoding="utf-8", errors="replace")
+        return Entrada(ABRIR_AGENTE, ferramenta, texto=texto.replace("\\n", "\n"), dados=dados, **agente)
+    if ferramenta in FERRAMENTAS_DE_ABRIR_AGENTE:
+        return Entrada(ABRIR_AGENTE, ferramenta, papel=(dados.get("subagent_type") or "").strip() or None,
+                       modelo=dados.get("model"), esforco=dados.get("effort"), texto=dados.get("prompt") or "",
+                       dados=dados, **agente)
+    if ferramenta in FERRAMENTAS_DE_EDITAR:
+        arquivo = dados.get("file_path") or dados.get("notebook_path")
+        if not isinstance(arquivo, str) or not arquivo.strip():
+            raise EntradaIlegivel(f"o pedido de {ferramenta} veio sem o caminho do arquivo")
+        return Entrada(EDITAR, ferramenta, arquivo=arquivo, dados=dados, **agente)
+    pagina = dados.get("slug") or dados.get("artifact") or dados.get("id") or ""
+    if not any(p in str(pagina) for p in PAGINAS_DA_CENTRAL):
+        return Entrada(None, ferramenta=ferramenta, dados=dados, **agente)
+    return Entrada(GRAVAR_NA_CENTRAL, ferramenta, dados=dados, **agente)
+
+
+LINHA_DA_ORDEM = re.compile(r"ordem de servi[çc]o\**\s*:\s*\**\s*(?:`([^`]+)`|([^\s\"'`{}]+))", re.I)
+
+
+def ordens_citadas(texto: str, pasta_do_projeto: Path) -> list[Path]:
+    """Os arquivos que o pedido cita em linhas "Ordem de serviço: <caminho>", sem repetir (relativo = da pasta do
+    projeto). Quantas e quais valem, quem diz é a peça 1."""
+    achados = []
+    for linha in texto.splitlines():
+        m = LINHA_DA_ORDEM.search(linha)
+        if m:
+            p = Path((m.group(1) or m.group(2)).strip("\"'.,;"))
+            achados.append((p if p.is_absolute() else Path(pasta_do_projeto) / p).resolve())
+    return sorted(set(achados))

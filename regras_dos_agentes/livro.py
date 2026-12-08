@@ -21,6 +21,15 @@ NUMERO = re.compile(r"\bD-\d{3,}\b")
 VERSAO_DE_TESTE = "obra-2026-10-26"     # D-797: a versão de teste, onde só a gerente junta (e escreve o Livro)
 
 
+def numero(codigo: str) -> int:
+    """O número de uma decisão como número inteiro ("D-1000" → 1000): a única comparação de "antes" e "depois" entre
+    decisões (caso 3 da lista enxuta: comparado como texto, D-1000 viria antes de D-999). ValueError se não é número."""
+    m = re.fullmatch(r"\s*D-(\d{3,})\s*", codigo)
+    if not m:
+        raise ValueError(f"não é número de decisão: {codigo!r}")
+    return int(m.group(1))
+
+
 class Livro:
     """O Livro lido uma vez: as linhas de cada decisão."""
 
