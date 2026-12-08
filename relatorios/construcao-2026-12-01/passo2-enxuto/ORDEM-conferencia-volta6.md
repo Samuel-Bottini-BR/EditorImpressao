@@ -76,8 +76,8 @@ uma volta 7, com resumo e "pode" próprios.
 ## Cabeçalho
 - **Papel do agente:** `verificador` (novo; não fez nem conferiu nada do passo 2).
 - **Tipo de serviço:** investigacao (o tipo do trabalho conferido, D-937).
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta6-conferencia` (a gerente cria
-  depois do "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta6-conferencia` (criada pela gerente
+  em 07/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta6-conferencia-2026-12-07`, saindo da ponta da volta 6.
 - **Commit de partida:** `1c8f64b4`.
 - **Modelo e esforço:** Opus 5.5, esforço médio (conferir, D-897).
@@ -115,7 +115,7 @@ Curta, do tamanho da mudança: as provas 1 a 7 acima.
 **Resumo (para o Samuel):** um conferente novo confere se o furo da fila fechou sem abrir outro, procura ele mesmo casos
 vizinhos, e diz se as duas deduções mais discutíveis deviam ser pergunta para você.
 **Crítica do plano:** não se aplica: é conferência.
-**"Sim" do Samuel:** ainda não dado.
+**"Sim" do Samuel:** D-952 (07/12, à pergunta "Posso abrir o conferente?"): "ok".
 
 ## Entrega
 `conferencia-volta6.md` e a resposta à gerente: o veredito em uma frase; prova por prova; os achados (grave, médio ou

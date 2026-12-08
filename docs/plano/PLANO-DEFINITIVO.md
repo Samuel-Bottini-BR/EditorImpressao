@@ -965,3 +965,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 07/12/2026 | **"Pode" à volta 5 da lista enxuta; se a conferência dela achar só pequenos, vai direto à Central para o "sim" dele, e os pequenos vão para a ordem do escritor (D-949).** Ele: "Pode. E se a conferência da volta 5 achar só pequenos, não abre volta 6: vai para a Central com o pedido do meu sim, e os pequenos vão para a ordem do escritor." | chat | Samuel |
 | 07/12/2026 | **"Pode" à conferência da volta 5 da lista enxuta (D-950).** Ele: "pode". | chat | Samuel |
 | 07/12/2026 | **"Pode" à volta 6 da lista enxuta (D-951).** Ele: "você vai fazer o que nesse agente?" · "ok". | chat | Samuel |
+| 07/12/2026 | **"Pode" à conferência da volta 6 da lista enxuta (D-952).** Ele: "ok". | chat | Samuel |
