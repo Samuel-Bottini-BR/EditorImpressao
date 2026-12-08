@@ -128,7 +128,8 @@ CAMPOS_DE_QUEM_QUEBRA: list[tuple[str, str]] = [
 
 ENCHIMENTO = re.compile(r"^\s*(-|—|\.\.\.|…|todo|a fazer|a preencher.*|ver acima|idem|n/?a|tbd|\?|\(a preencher.*\))\s*$",
                         re.I)
-NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*[:,-]\s*(.{10,})", re.I | re.M)
+# "Não se aplica: motivo" e "Não se aplica (motivo)" valem (a trava das ordens, peça 5, lista enxuta Tabela 12).
+NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*(?:[:,-]\s*(.{10,})|\((.{10,})\))", re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
                   ("desligar no meio", r"desligar no meio")]
