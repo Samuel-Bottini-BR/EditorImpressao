@@ -72,8 +72,8 @@ médio, uma volta 6, com resumo e "pode" próprios.
 ## Cabeçalho
 - **Papel do agente:** `verificador` (novo; não fez nem conferiu nada do passo 2).
 - **Tipo de serviço:** investigacao (o tipo do trabalho conferido, D-937).
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta5-conferencia` (a gerente cria
-  depois do "pode").
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta5-conferencia` (criada pela gerente
+  em 07/12/2026, depois do "pode").
 - **Ramo:** `passo2-enxuto-volta5-conferencia-2026-12-07`, saindo da ponta da volta 5.
 - **Commit de partida:** `19dc1161`.
 - **Modelo e esforço:** Opus 5.5, esforço médio (conferir, D-897).
@@ -112,7 +112,7 @@ Curta, do tamanho da mudança: as provas 1 a 7 acima.
 **Resumo (para o Samuel):** um conferente novo confere se o bloco que abre e fecha e os 5 problemas entraram de verdade no
 relatório, refaz o caso das duas voltas seguidas e diz se "a parada não conta como filha" devia ser pergunta para você.
 **Crítica do plano:** não se aplica: é conferência.
-**"Sim" do Samuel:** ainda não dado.
+**"Sim" do Samuel:** D-950 (07/12, à pergunta "Posso abrir o conferente?"): "pode".
 
 ## Entrega
 `conferencia-volta5.md` e a resposta à gerente: o veredito em uma frase; prova por prova; os achados (grave, médio ou
