@@ -293,6 +293,41 @@ _QUEM_FAZ_O_COMMIT_DE_PROVA = {"GIT_AUTHOR_NAME": "prova do porteiro", "GIT_AUTH
                                "GIT_COMMITTER_EMAIL": "prova@porteiro.invalid"}
 
 
+# --- os pedidos da trava das ordens (Tabela 6 da lista enxuta, volta 7; só leitura) ---------------------------------
+
+def juncoes_depois(raiz: Path | str, partida: str, ramo: str) -> list[str]:
+    """Os commits de junção de `ramo` depois de `partida` (`rev-list --merges`; vazio = nenhum). Furo 1."""
+    return _rodar(raiz, "rev-list", "--merges", f"{partida}..{ramo}").stdout.split()
+
+
+def pasta_da_copia(pasta: Path | str) -> Path:
+    """A pasta de cima da cópia que contém `pasta`, sempre escrita do mesmo jeito (furo 3); `GitFalhou` se `pasta` não é
+    cópia do git."""
+    return Path(raiz_do_repositorio(pasta)).resolve()
+
+
+def existe_no_commit(raiz: Path | str, ref: str, caminho: str) -> bool:
+    """`caminho` está no commit ou ramo `ref`? (`ls-tree --full-tree`: separa "não está" de "o git falhou", que o
+    `cat-file -e` não separa)."""
+    return bool(_rodar(raiz, "ls-tree", "--full-tree", "--name-only", ref, "--", caminho).stdout.strip())
+
+
+def commits_do_arquivo(raiz: Path | str, ref: str, caminho: str) -> list[str]:
+    """Os commits de `ref` que mudaram `caminho`, do mais velho ao mais novo (`log --reverse`)."""
+    return _rodar(raiz, "log", "--reverse", "--format=%H", ref, "--", caminho).stdout.split()
+
+
+def objeto_no_commit(raiz: Path | str, ref: str, caminho: str) -> str | None:
+    """O número do objeto de `caminho` no commit `ref` (`ls-tree --object-only`), ou None se não está lá."""
+    saida = _rodar(raiz, "ls-tree", "--full-tree", "--object-only", ref, "--", caminho).stdout.split()
+    return saida[0] if saida else None
+
+
+def objeto_do_arquivo(raiz: Path | str, arquivo: Path | str) -> str:
+    """O número que o git daria ao arquivo do disco (`hash-object`, com o fim de linha tratado como no git)."""
+    return _rodar(raiz, "hash-object", str(arquivo)).stdout.strip()
+
+
 def _rodar_para_escrever(raiz: Path | str, *args: str, aceitar: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
     """Como `_rodar`, com um nome de autor de prova (o repositório de prova não tem o nome do Samuel configurado)."""
     return _rodar(raiz, *args, aceitar=aceitar, ambiente_extra=_QUEM_FAZ_O_COMMIT_DE_PROVA)
