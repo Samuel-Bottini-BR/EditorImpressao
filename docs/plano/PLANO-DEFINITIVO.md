@@ -992,3 +992,8 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 08/12/2026 | **Central: os cartões só para ler marcados como lidos; 4 ficam para ele (D-978).** Ele: "O que é só para ler, pode marcar como lido, até porque eu vou ficar verificando uma coisa por vez?" | chat | Samuel |
 | 08/12/2026 | **Os consertos do programa só depois de arrumar a casa (D-979).** Ele: "6 isso é só quando terminar de arrumar a casa" | chat | Samuel |
 | 08/12/2026 | **"Pode" à conferência da volta 2 da trava (D-980).** Ele: "ok" | chat | Samuel |
+| 08/12/2026 | **Grade "Todas as páginas": o "girar ¼" fica como hoje (D-981).** Ele: "Não: fica como hoje" | Central | Samuel |
+| 08/12/2026 | **"Usar em todas" no Marcar, Filtro, Endireitar e Girar faz como o Cortar, deixando de fora o que foi mexido à mão (D-982).** Ele: "Sim: as quatro fazem como o Cortar (recomendo)" | Central | Samuel |
+| 08/12/2026 | **Folhas do caderno: só a numeração, sem escrever o lugar em branco (D-983).** Ele: "Só o número: "frente: página 61"" | Central | Samuel |
+| 08/12/2026 | **O cartão do livro que já virou PDF fica como está, "N de M conferidas" (D-984).** Ele: "Como está: "32 de 134 conferidas" (recomendo)" | Central | Samuel |
+| 08/12/2026 | **Janela "Antes de processar": nomes que dizem o que acontece; o quinto botão também muda (D-985).** Ele: "Nomes que dizem o que acontece (recomendo)" · "Está bom nas marcadas devia ser mudado também é um nome muito ruim," | Central | Samuel |

@@ -239,6 +239,37 @@ Um agente novo conferiu esta parte contra as falas (16:17 a 22:54 UTC), o git, a
 Com o "pode" dele, abrir o conferente novo da volta 2 da trava; enquanto ele roda, ler e responder as 9 respostas da
 Central, se ele disser "respondi".
 
+## 12. Depois do checkpoint (08/12, 23:00 a 23:30 UTC)
+
+- **"ok" ao conferente da volta 2 da trava → D-980.** Ordem `relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/ORDEM-conferencia-volta2.md`
+  (`0ff126f3`). Resultado (ramo `trava-pecas-conferencia-volta2-2026-12-08`, `2c279f4e`, `conferencia-volta2.md`):
+  **NÃO ESTÁ PRONTO, por pouco.** 14 dos 15 consertos certos (abrir agente de 7,2 s para 0,5 s). Médios: **M3 pela
+  metade** (sem o gancho de editar, a linha do começo diz "Trava ligada"; `c23` 66-71, só procura "Edit") e **N1** (o
+  teste novo do G1 na peça 14 passa também no código de antes; `tests/test_trava_c14_continuacao_e_fila.py` 89-97).
+  Pequenos N2 a N7 (P2 sem teste de reversão; o motivo do "nenhum" com regra própria em `c20` 70-72 em vez de
+  `formulario.vazio`; formas de gravar a Central não conferidas em `entrada_do_gancho.py` 102-104; `os.walk` pula pasta
+  que não abre; `bash_do_git` pode achar o bash do WSL; o ONDE-PAREI sem a lista das falhas do M2). **N8, pergunta para
+  ele:** a mesma ordem pode ser aberta de novo com o agente ainda trabalhando (só a espera de 10 min da 22 segura).
+  O relatório saiu só em `.md`. Rascunho do conferente fora do projeto: `...\scratchpad\conf-volta2\` (não apagado).
+  **Pergunta aberta no chat:** "Posso fazer a volta 3, consertando os 2 médios e os 6 pequenos?"
+- **"ok" a responder as 9 respostas da Central.** Um agente só de leitura fez o rascunho
+  (`C:\Users\fotog\AppData\Local\Temp\claude\s\687365839121\scratchpad\respostas-central\rascunho.md`, com as
+  referências de código). Feito: **D-981 a D-985** no Livro e no Registro; na Central (23:25 UTC) registradas
+  `rev-girar-grade`, `rev-usar-em-todas`, `n0411-caderno-pagina-em-branco`, `b-pdf-desatualizado` (`lida: true`), e
+  respondidas e reabertas `rev-dividir-grade-linha` e `rev-letra-clara-todas` (as duas são **defeitos de verdade**:
+  o "dividir" da grade ignora a linha arrastada, `ui/tela_conferir.py` 7411-7441; a caixinha "Letra clara em fundo
+  escuro" falta em `_campos_do_aplicar_em`, 9133-9163). **Faltam 3, com `lida: false`:**
+  - `n0411-inverter-letra-clara`: precisa de print de uma página de livro de verdade (a da pergunta é montada) e da
+    pergunta nova (os dois jeitos dele, ou mais o automático das partes escuras);
+  - `nm-antes-de-processar`: precisa da simulação da janela com os cinco nomes e da pergunta do nome do quinto botão
+    (sugestão "tirar o aviso das marcadas");
+  - `v-capa-aviso`: precisa trocar as opções da pergunta na conferência `acrescentei-27-10` (o campo `perguntas` é uma
+    lista: só se troca regravando a lista inteira) e contradiz a D-693 ("Mas tem que dar um aviso né").
+  Os textos prontos estão no rascunho, partes B3, B4 e B5.
+- **Ressalvas das escolhas, para o conserto (passo 7):** a D-983 muda a prova antiga
+  `tests/test_decisoes_caderno_numeros.py` (153-161 e ~222) e deixa um caso sem resposta (o lado da folha sem nenhuma
+  página); a D-982 muda a D-035 (a página virada à mão deixa de acompanhar) e vale em todo "aplicar em" (D-667).
+
 ## 11. Como rodar
 
 - Testes da trava: `.venv\Scripts\python.exe -m pytest tests -q -k trava` na cópia `trava-pecas-2026-12-08`.
