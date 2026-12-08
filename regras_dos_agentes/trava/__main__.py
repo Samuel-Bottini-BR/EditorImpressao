@@ -69,6 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("ordem"), a.add_argument("numero")
     sub.add_parser("entregar", help="confere a entrega e escreve a marca Entregue").add_argument("ordem")
     sub.add_parser("fechar", help="fecha a ordem, se o git confirma").add_argument("ordem")
+    sub.add_parser("montar", help="escreve as palavras das Decisões e a lista dos erros na ordem").add_argument("ordem")
     a = sub.add_parser("parar", help="a parada do Samuel (D-nnn, data da decisão)")
     a.add_argument("ordem"), a.add_argument("numero"), a.add_argument("data")
     args = p.parse_args(argv)
@@ -81,6 +82,11 @@ def main(argv: list[str] | None = None) -> int:
             print(erro, file=sys.stderr)
         return codigo
     try:
+        if args.qual == "montar":
+            from .montar import montar
+            Path(args.ordem).write_text(montar(args.ordem), encoding="utf-8", newline="\n")
+            print(f"Montada: {args.ordem}. Confira e guarde a ordem; depois, o \"pode\" do Samuel.")
+            return 0
         if args.qual == "pode":
             return comando(eg.PODE, args.ordem, "Pode", lambda c: (hoje, args.numero), numero=args.numero)
         if args.qual == "entregar":
