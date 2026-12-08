@@ -143,6 +143,7 @@ Pode mexer: `memoria/catalogo-de-erros.md` (ou novo `regras_dos_agentes/erros.py
 **Prova:** teste que, para três ordens de exemplo, devolve as listas esperadas; teste que recusa erro sem etiqueta.
 
 ### Passo 4 — Skills + encolher CLAUDE.md e agentes (depois de 1–3; **um agente só**, porque toca os arquivos dos agentes)
+**Ler antes de abrir este passo: o Adendo 5 (08/12/2026, D-963), as instruções do Samuel para ele.**
 Pode mexer: `CLAUDE.md`, `.claude/agents/*.md`, `.claude/skills/` (novas), `docs/plano/`.
 1. Das 158 regras da triagem, cada uma vai para o seu destino: fiscal rápido (porteiro) · fiscal GitHub · **skill** (6–8, não 46: como perguntar ao Samuel · pilotar a janela · a Central (com os dois pedidos novos, 2.14) · testes de imagem/gabarito · investigação · ordem de serviço/entrega · publicar) · permissão (`settings.json`) · gancho · fica no CLAUDE.md (só o que é contexto) · apagar.
 2. CLAUDE.md reescrito **sem blocos datados**, com as 11 contradições resolvidas pelas respostas do Samuel (D-785 a D-798 e seção 2). Meta: menos de 300 linhas. Os agentes: cabeçalho com `model:` e `effort:` (2.9), papel, "Pode mexer"/"Não pode mexer" por padrão, e nada mais que a skill não cubra.
@@ -158,6 +159,7 @@ Pode mexer: `.claude/agents/investigador.md`, `.claude/agents/critico.md`, `.cla
 **Prova:** uma investigação de teste de ponta a ponta num item já conhecido da Central (sugestão: "a miniatura não fica branca depois de deixar em branco", raiz 9), com o resultado na Central no formato combinado.
 
 ### Passo 6 — Fiscais novos + investigação porteiro × ferramenta pronta (junto com a primeira raiz do passo 7)
+**Candidato anotado (Adendo 5, item 8, D-963):** o Graphify, só em código (`--code-only`) e com versão travada, depois da casa arrumada; não antes deste passo.
 1. **Porta única** (fiscal nº 1 da triagem = raiz nº 1 da vistoria): cada dado da página gravado por uma porta só; a segunda cópia é acusada.
 2. **Mutação automática** no GitHub: cada proteção desligada numa cópia faz um teste falhar; proteção que não faz nada falhar é acusada (defesa 2 do 2.6).
 3. **Texto para o Samuel conferido antes** (lista do §11.13 por programa onde der).
@@ -232,3 +234,25 @@ Texto colado pelo Samuel no chat da gerente em 08/12/2026, palavra por palavra (
 > 6. O passo 5 do plano (criar o investigador e o crítico) sai; vira skills no passo 4. Registra no Livro e no plano. O passo 2 não para: pode seguir com o conferente da sétima rodada.
 
 **O que muda no corpo deste plano:** o passo 5 sai (marcado acima); o passo 4 passa a criar também as skills de investigar, planejar, criticar plano, layout e Central, e a deixar só dois arquivos de agente (trabalho e conferente). O passo 2 continua. Os pontos que a mudança deixa em aberto (a gerente leva ao Samuel, um por vez) estão na linha da D-962 no Livro.
+
+## ADENDO 5 — instruções do Samuel para o passo 4 (08/12/2026)
+
+Texto colado pelo Samuel no chat da gerente em 08/12/2026, palavra por palavra (Livro, D-963). Usar quando o passo 4 abrir:
+
+> Para o passo 4 da construção (skills + encolher CLAUDE.md e agentes). Guardar junto com o plano; usar quando o passo 4 abrir. Decisão minha de 08/12.
+>
+> 1. Ferramenta: a criadora de skills oficial da Anthropic ("skill-creator"). Só a versão cujo dono é "anthropics" (loja oficial claude-plugins-official ou o repositório anthropics/skills). Existem muitas cópias com o mesmo nome de outras pessoas: nenhuma delas. Antes de instalar, me mostrar de onde vem e esperar o meu "pode". Depois de instalar, ler a skill inteira e me dizer em uma frase o que ela faz e o que ela grava no PC.
+>
+> 2. O que ela faz e o que não faz: ela cuida do FORMATO das skills (nome, descrição de quando usar, instruções, testes). O CONTEÚDO vem das 158 regras da triagem de 27/11 e das minhas decisões no Livro. Nenhuma regra nova nasce no passo 4.
+>
+> 3. Papéis: só dois agentes, "trabalho" e "conferente" (Adendo 4). Tudo o que hoje é agente com nome (layout, central, investigador, crítico, e os demais) vira skill. O agente de trabalho carrega as skills do serviço dele; o conferente carrega a skill de conferir e a de criticar plano.
+>
+> 4. As skills (6 a 8, não 46): como perguntar a mim · pilotar a janela do programa · a Central (com os dois pedidos novos do plano, 2.14) · testes de imagem e gabarito · investigação · ordem de serviço e entrega · publicar · criticar plano. Cada skill pequena; o que não cabe numa frase de "quando usar" não é skill.
+>
+> 5. Limites duros não viram skill: ficam na trava (passo 2) e no porteiro. Skill diz como fazer; trava diz o que não pode.
+>
+> 6. Prova de cada skill, usando o jeito de testar da própria criadora: uma ordem real de serviço, um agente novo lendo só a ordem e a skill, sem o CLAUDE.md antigo, cumpre o serviço. Skill que precisa do CLAUDE.md antigo para funcionar não está pronta.
+>
+> 7. Lista do que saiu e para onde foi: toda frase do CLAUDE.md com data e palavras minhas tem destino escrito (skill, trava, porteiro, fica, ou apagada). Vem para mim na Central antes de apagar qualquer coisa.
+>
+> 8. Anotar como candidato para o passo 6, não antes: o Graphify (mapa do projeto para o agente não reler tudo). Mexe no CLAUDE.md e nos ganchos, teve dois furos de segurança já corrigidos, e a economia anunciada não foi medida. Se entrar, só em código (--code-only) e com versão travada, depois da casa arrumada.

@@ -14,4 +14,16 @@ exigência, com as palavras do Samuel. Nada aqui substitui o Livro: cada linha c
    quebra ou passa do prazo deixa passar, salvo `"onFailure": "block"`, que só existe a partir da 2.1.295; este PC tinha a
    2.1.282 em 08/12. O escritor confere rodando de verdade (CLAUDE.md §11.12, ponto 4) e diz o que precisa ser atualizado.
 5. **Os pequenos das conferências** que a regra da D-949 manda para o escritor: os da conferência da volta 6 estão nos
-   casos a cobrir; os da volta 7, quando ela voltar.
+   casos a cobrir; **os 10 da conferência da volta 7 (P-v7c-1 a P-v7c-10)** estão em
+   `passo2-enxuto/conferencia-volta7.md`, ramo `passo2-enxuto-volta7-conferencia-2026-12-08`, commit `3aaaa916` (D-964:
+   "os 10 pequenos vão para a ordem do escritor").
+6. **A marca "aberta"** (D-964, Samuel, 08/12: "Fica a 1, sem oitava rodada."; a opção 1: "A trava escreve a marca no
+   arquivo da ordem, aqui no PC, e eu guardo na versão única depois"): a trava escreve a marca no arquivo da ordem na pasta
+   principal e a lê direto do arquivo; a gerente guarda na versão única depois, como a marca de "entregue". **A trava não
+   grava commit.** No relatório da volta 7 (Tabela 45, "vizinho do caso 1") está o contrário: vale esta linha.
+7. **Os testes "do lado"** (D-957) ficam em `tests/`, com o mesmo nome da peça: a rodada do GitHub só roda `tests/test_*.py`
+   (dedução da volta 7, conferida pela conferência da volta 7). Dito ao Samuel na Central em 08/12.
+8. **A receita é o relatório da volta 7** (`lista-enxuta.md`, ponta `80f69ee6`, ramo `passo2-enxuto-volta7-2026-12-08`),
+   com a resposta do Samuel à pergunta 1 (a peça 22) quando vier.
+9. **Os papéis (D-962, Adendo 4):** o escritor é um agente de "trabalho"; o papel que a peça 2 confere segue o que o
+   passo 4 deixar (até lá, os nomes de hoje).
