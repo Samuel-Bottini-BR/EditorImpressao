@@ -328,6 +328,21 @@ def objeto_do_arquivo(raiz: Path | str, arquivo: Path | str) -> str:
     return _rodar(raiz, "hash-object", str(arquivo)).stdout.strip()
 
 
+def arquivos_da_pasta_no_commit(raiz: Path | str, ref: str, pasta: str) -> list[str]:
+    """Os arquivos que estão direto dentro de `pasta` (sem descer) no commit ou ramo `ref`, com "/"."""
+    pasta = pasta.rstrip("/") + "/"
+    saida = _lista_z(_rodar(raiz, "ls-tree", "--full-tree", "--name-only", "-z", ref, "--", pasta).stdout)
+    tipos = _rodar(raiz, "ls-tree", "--full-tree", "-z", ref, "--", pasta).stdout
+    blobs = {l.split("\t", 1)[1] for l in _lista_z(tipos) if " blob " in l.split("\t", 1)[0]}
+    return [c for c in saida if c in blobs]
+
+
+def arquivos_do_commit(raiz: Path | str, ref: str, pasta: str) -> list[str]:
+    """Todos os arquivos de `pasta`, descendo nas pastas de dentro, no commit ou ramo `ref`, com "/"."""
+    return _lista_z(_rodar(raiz, "ls-tree", "-r", "--full-tree", "--name-only", "-z", ref, "--",
+                           pasta.rstrip("/") + "/").stdout)
+
+
 def _rodar_para_escrever(raiz: Path | str, *args: str, aceitar: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
     """Como `_rodar`, com um nome de autor de prova (o repositório de prova não tem o nome do Samuel configurado)."""
     return _rodar(raiz, *args, aceitar=aceitar, ambiente_extra=_QUEM_FAZ_O_COMMIT_DE_PROVA)
