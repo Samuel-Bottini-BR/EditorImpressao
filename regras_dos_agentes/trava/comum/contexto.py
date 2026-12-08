@@ -26,6 +26,7 @@ class Contexto:
     extra: dict = field(default_factory=dict)      # o que os comandos da trava passam (o número do "pode", a ponta...)
     _livro: livro_.Livro | None = None
     _ligacao: tuple[str | None] | None = None
+    _ordens: list | None = None
 
     def livro(self) -> livro_.Livro:
         """O Livro como está no ramo único (o que a gerente guardou). `GitFalhou` sobe."""
@@ -39,3 +40,12 @@ class Contexto:
         if self._ligacao is None:
             self._ligacao = (ordens_que_contam.commit_da_ligacao(self.raiz),)
         return self._ligacao[0]
+
+    def todas_as_ordens(self) -> list:
+        """Todas as ordens que contam, de todas as pastas, lidas uma vez por pedido (a 14 e a 15 usam; P7)."""
+        if self._ordens is None:
+            from . import ordem_lida
+            self._ordens = [ordem_lida.ler(g.texto, g.caminho)
+                            for pasta in ordens_que_contam.todas_as_pastas_com_ordem(self.raiz)
+                            for g in ordens_que_contam.ordens_da_pasta(self.raiz, pasta, self.ligacao())]
+        return self._ordens

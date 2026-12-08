@@ -30,14 +30,8 @@ def conferir(ctx) -> list[Recusa]:
     if o is None:
         return []
     minha = _pasta_da_copia(o.cabecalho().copia)
-    trabalhando = []
-    for pasta in ordens_que_contam.todas_as_pastas_com_ordem(ctx.raiz):
-        for g in ordens_que_contam.ordens_da_pasta(ctx.raiz, pasta, ctx.ligacao()):
-            if g.caminho == o.caminho:
-                continue
-            outra = ordem_lida.ler(g.texto, g.caminho)
-            if fila.trabalhando(fila.da_ordem(outra, ctx.livro())):
-                trabalhando.append(outra)
+    trabalhando = [x for x in ctx.todas_as_ordens()
+                   if x.caminho != o.caminho and fila.trabalhando(fila.da_ordem(x, ctx.livro()))]
     recusas = []
     for outra in trabalhando:
         if minha is not None and _pasta_da_copia(outra.cabecalho().copia) == minha:

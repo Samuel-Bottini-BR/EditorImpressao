@@ -67,6 +67,11 @@ class Livro:
         linha = self.linhas.get(numero)
         return [c.strip() for c in linha.split(" | ")] if linha else []
 
+    def cita(self, numero: str, caminho: str) -> bool:
+        """A linha da decisão existe e cita o caminho (a regra única: o "sim" da 12, a autorização da 3, a parada).
+        """
+        return numero in self.linhas and caminho in self.linhas[numero]
+
     def tem_as_palavras(self, numero: str, citacao: str) -> bool:
         """A citação está na linha da decisão, letra por letra (os espaços contam como um só)?"""
         linha = self.linhas.get(numero, "")

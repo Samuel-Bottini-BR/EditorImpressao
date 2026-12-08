@@ -15,7 +15,7 @@ MOMENTOS = (eg.ABRIR_AGENTE, eg.PODE)
 def conferir(ctx) -> list[Recusa]:
     if ctx.ordem is None:
         return []
-    recusas = []
+    recusas = [Recusa(NUMERO, f"a seção \"## {t}\" está repetida (vale uma só)") for t in ctx.ordem.secoes_repetidas]
     for campo in CAMPOS:
         corpo = ctx.ordem.campos[campo]
         if corpo is None:

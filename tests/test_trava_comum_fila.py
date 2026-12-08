@@ -1,8 +1,5 @@
-"""A fila de uma linha só e os casos a cobrir 1 a 4 da lista enxuta (D-953, D-955), com as ordens, as marcas e o Livro
-em arquivos de um repositório git de verdade (casos-a-cobrir.md: nada de peça de mentira para o git ou o Livro).
-
-C é uma ordem entregue; V1 continua C e foi parada; R continua V1 (continuar) ou C (refazer); V3 foi recusada pela trava
-(sem a marca "Aberta")."""
+"""A fila de uma linha só e os casos a cobrir 1 a 4 (D-953, D-955), em git e Livro de verdade. C é entregue; V1
+continua C e foi parada; R continua V1 ou C; V3 foi recusada pela trava (sem "Aberta")."""
 
 import pytest
 
@@ -138,3 +135,14 @@ def test_caso4_trabalho_fechado_e_a_ultima(t):
     assert fila.trabalho_fechado(f) and fila.ultima(f).caminho == _caminho("V1")
     t2 = [o for o in f if o.caminho == _caminho("C")]
     assert not fila.trabalho_fechado(t2 + [fila.NaFila("x", None, True, False, False, None, 1)])
+
+
+def test_tem_que_barrar_m4_ordem_da_fila_mudada_depois_do_pode(t):
+    """Conferência da trava, M4 (08/12): a fila confere a marca do "pode" das outras ordens sempre que as lê (a 21)."""
+    t.ordem("C", sim=900, entregue=True)
+    caminho = _caminho("C")
+    texto = (t.repo.raiz / caminho).read_text(encoding="utf-8")
+    com_pode = marcas.escrever(texto, caminho, "Pode", DATA, "D-900")
+    t.repo.escrever(caminho, com_pode.replace("Uma ordem de prova, certa em tudo.", "Mudou depois."))
+    assert "mudou depois" in fila.recusa_da_nova(t.fila(), _caminho("N"), caminho, 901)
+

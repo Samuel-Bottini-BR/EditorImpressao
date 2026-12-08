@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ... import livro as livro_
-from . import ordem_lida, ordens_que_contam
+from . import marcas, ordem_lida, ordens_que_contam
 
 
 @dataclass
@@ -22,6 +22,7 @@ class NaFila:
     fechada: bool
     parada: int | None              # o número da decisão que parou, só se a parada vale (a 16 diz o porquê)
     sim: int | None                 # o número do "pode" desta ordem
+    mudou_depois_do_pode: bool = False   # o texto não é o da marca do "pode" (a 21, lida na fila; M4)
 
 
 def parada_vale(livro: livro_.Livro, caminho: str, data: str, numero: str) -> str | None:
@@ -31,7 +32,7 @@ def parada_vale(livro: livro_.Livro, caminho: str, data: str, numero: str) -> st
         return f"a decisão {numero} da parada não está no Livro"
     if livro.colunas(numero)[1] != data:
         return f"a data da parada ({data}) não é a da decisão {numero} no Livro"
-    if caminho not in livro.linhas[numero]:
+    if not livro.cita(numero, caminho):
         return f"a linha da decisão {numero} no Livro não cita esta ordem ({caminho})"
     return None
 
@@ -43,12 +44,13 @@ def da_ordem(o: ordem_lida.Ordem, livro: livro_.Livro) -> NaFila:
     if "Parada" in v and parada_vale(livro, o.caminho, *v["Parada"]) is None:
         parada = livro_.numero(v["Parada"][1])
     sims = o.sim()
+    mudou = "Pode" in v and v["Pode"][2] != marcas.marca_do_texto(o.corpo)
     return NaFila(o.caminho, o.continua(), "Aberta" in v, "Entregue" in v, "Fechada" in v, parada,
-                  livro_.numero(sims[0]) if len(sims) == 1 else None)
+                  livro_.numero(sims[0]) if len(sims) == 1 else None, mudou)
 
 
 def ler(raiz: Path | str, pasta: str, ligacao: str | None, livro: livro_.Livro) -> list[NaFila]:
-    """As ordens que contam da pasta, lidas no ramo único, do jeito da fila. `GitFalhou` sobe."""
+    """As ordens que contam da pasta, lidas do arquivo na pasta principal, do jeito da fila. `GitFalhou` sobe."""
     return [da_ordem(ordem_lida.ler(g.texto, g.caminho), livro)
             for g in ordens_que_contam.ordens_da_pasta(raiz, pasta, ligacao)]
 
@@ -77,6 +79,9 @@ def _refeita_por(fila: list[NaFila], p: NaFila) -> NaFila | None:
 def recusa_da_nova(fila: list[NaFila], nova: str, continua: str | None, sim: int | None) -> str | None:
     """None se a ordem `nova` pode entrar na fila; senão o porquê. Regra única da fila (a 14 chama)."""
     fila = [o for o in fila if o.caminho != nova]
+    mudada = next((o for o in fila if o.aberta and o.mudou_depois_do_pode), None)
+    if mudada:
+        return f"a ordem {mudada.caminho} mudou depois do \"pode\": a fila não confia nela"
     ocupada = next((o for o in fila if trabalhando(o)), None)
     if ocupada:
         return f"a ordem {ocupada.caminho} ainda está trabalhando nesta pasta: uma por vez"

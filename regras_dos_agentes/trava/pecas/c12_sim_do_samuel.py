@@ -21,7 +21,7 @@ def conferir(ctx) -> list[Recusa]:
     livro = ctx.livro()
     if not livro.existe(sims[0]):
         return [Recusa(NUMERO, f"o \"sim\" {sims[0]} não está no Livro")]
-    if o.caminho not in livro.linhas[sims[0]]:
+    if not livro.cita(sims[0], o.caminho):
         return [Recusa(NUMERO, f"a linha de {sims[0]} no Livro não cita esta ordem ({o.caminho}): é o \"sim\" de outra "
                                "coisa", "cada serviço tem o seu \"pode\" (D-926)")]
     return []

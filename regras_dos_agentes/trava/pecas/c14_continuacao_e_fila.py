@@ -26,18 +26,16 @@ def _pasta(caminho: str) -> str:
 def _em_comum_com_outros_trabalhos(ctx, o) -> list[Recusa]:
     meus = o.lista("Pode mexer").caminhos
     recusas = []
-    for pasta in ordens_que_contam.todas_as_pastas_com_ordem(ctx.raiz):
-        if pasta == _pasta(o.caminho):
+    for outra in ctx.todas_as_ordens():
+        if _pasta(outra.caminho) == _pasta(o.caminho):
             continue
-        for g in ordens_que_contam.ordens_da_pasta(ctx.raiz, pasta, ctx.ligacao()):
-            outra = ordem_lida.ler(g.texto, g.caminho)
-            v = outra.marcas.valores
-            if "Aberta" not in v or "Fechada" in v or "Parada" in v:
-                continue                                  # só a aberta reserva; a parada não reserva (D-938)
-            comuns = [a for a in meus for b in outra.lista("Pode mexer").caminhos if caminhos.em_comum(a, b)]
-            if comuns:
-                recusas.append(Recusa(NUMERO, f"arquivo em comum com a ordem aberta {g.caminho}: {comuns[0]}",
-                                      "dois agentes não mexem no mesmo arquivo"))
+        v = outra.marcas.valores
+        if "Aberta" not in v or "Fechada" in v or "Parada" in v:
+            continue                                      # só a aberta reserva; a parada não reserva (D-938)
+        comuns = [a for a in meus for b in outra.lista("Pode mexer").caminhos if caminhos.em_comum(a, b)]
+        if comuns:
+            recusas.append(Recusa(NUMERO, f"arquivo em comum com a ordem aberta {outra.caminho}: {comuns[0]}",
+                                  "dois agentes não mexem no mesmo arquivo"))
     return recusas
 
 

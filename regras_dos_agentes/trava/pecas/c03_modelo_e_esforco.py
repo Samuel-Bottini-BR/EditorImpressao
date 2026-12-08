@@ -37,7 +37,7 @@ def conferir(ctx) -> list[Recusa]:
         linha = cab.modelo if modelo == "fable" else cab.esforco
         numeros = re.findall(r"D-\d{3,}", linha or "")
         livro = ctx.livro()
-        if len(numeros) != 1 or not livro.existe(numeros[0]) or o.caminho not in livro.linhas[numeros[0]]:
+        if len(numeros) != 1 or not livro.cita(numeros[0], o.caminho):
             recusas.append(Recusa(NUMERO, "Fable ou máximo sem o número da autorização do Samuel no Cabeçalho, com a "
                                           "linha do Livro citando esta ordem"))
     return recusas

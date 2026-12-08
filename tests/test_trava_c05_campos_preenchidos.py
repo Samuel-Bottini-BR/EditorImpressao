@@ -22,3 +22,10 @@ def test_nao_pode_barrar_ordem_certa_e_nao_se_aplica_com_motivo(tmp_path):
     assert c05.conferir(_ctx(ordem(), tmp_path)) == []
     t = ordem(**{"Todas as cópias conhecidas": "Não se aplica (não é conserto de raiz)."})
     assert c05.conferir(_ctx(t, tmp_path)) == []
+
+
+def test_tem_que_barrar_p4_secao_repetida(tmp_path):
+    """Conferência da trava, P4 (08/12): a seção repetida não é mais ignorada em silêncio."""
+    t = ordem() + "\n## Entrega\nOutra entrega.\n"
+    assert any("repetida" in r.motivo for r in c05.conferir(_ctx(t, tmp_path)))
+

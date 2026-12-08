@@ -9,7 +9,7 @@ from pathlib import Path
 from ... import conversa_com_o_git as git
 from ... import erros
 from ..comum import entrada_do_gancho as eg
-from ..comum import ordem_lida
+from ..comum import ordem_lida, ramo_da_ordem
 from ..comum.ordens_que_contam import RAMO_UNICO
 from ..comum.recusa import Recusa
 
@@ -39,7 +39,7 @@ def conferir(ctx) -> list[Recusa]:
     if cab.partida and cab.ramo and not recusas:
         if not git.existe_commit(ctx.raiz, cab.partida):
             recusas.append(Recusa(NUMERO, f"o commit de partida {cab.partida} não existe"))
-        elif not git.e_ancestral(ctx.raiz, cab.partida, cab.ramo):
+        elif not ramo_da_ordem.partida_na_historia(ctx.raiz, cab.partida, cab.ramo):
             recusas.append(Recusa(NUMERO, f"a partida {cab.partida} não está na história do ramo {cab.ramo}"))
         elif ctx.ordem.continua() is None and not git.e_ancestral(ctx.raiz, cab.partida, RAMO_UNICO):
             recusas.append(Recusa(NUMERO, f"a ordem não continua outra, e a partida {cab.partida} não está no ramo único",
