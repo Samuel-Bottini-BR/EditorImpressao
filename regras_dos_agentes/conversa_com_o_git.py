@@ -343,6 +343,16 @@ def arquivos_do_commit(raiz: Path | str, ref: str, pasta: str) -> list[str]:
                            pasta.rstrip("/") + "/").stdout)
 
 
+def pasta_comum_do_git(pasta: Path | str) -> Path:
+    """O `.git` da pasta principal, comum a todas as cópias de trabalho (`rev-parse --git-common-dir`)."""
+    return Path(_rodar(pasta, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip()).resolve()
+
+
+def pasta_principal(pasta: Path | str) -> Path:
+    """A pasta principal do repositório, vista de qualquer cópia de trabalho (a de cima do `.git` comum)."""
+    return pasta_comum_do_git(pasta).parent
+
+
 def _rodar_para_escrever(raiz: Path | str, *args: str, aceitar: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
     """Como `_rodar`, com um nome de autor de prova (o repositório de prova não tem o nome do Samuel configurado)."""
     return _rodar(raiz, *args, aceitar=aceitar, ambiente_extra=_QUEM_FAZ_O_COMMIT_DE_PROVA)
