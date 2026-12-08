@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 03/12/2026, madrugada (PARTE -49; a anterior, PARTE -48, é da madrugada de 01/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 08/12/2026 (PARTE -50; a anterior, PARTE -49, é da madrugada de 03/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,275 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -50 — Checkpoint de 03-08/12/2026: a lista enxuta da trava em sete rodadas e o "sim" dele (D-954); a trava em peças (D-957); o Adendo 4 (dois papéis de agente) e o Adendo 5 (instruções do passo 4); a gerente vai escrever a trava ela mesma (D-968); D-929 a D-968 (leia isto primeiro)
+
+Conversas `d8883215` (03/12) e `cb560fc5` (07-08/12, resumida automaticamente ao menos uma vez). **Escrita a partir das
+fontes, não do resumo:** `falas_da_conversa.py --todas --desde 2026-12-03T01:11`, `git log --all` desde o checkpoint
+`656294d2`, e a Central lida em 08/12. A conversa `a3cf2f6c` (03-08/12) é de **outro projeto** (o Breviário, aberta nesta
+pasta por acaso): não entra aqui.
+
+## 0. Para recomeçar
+
+1. Ler o `CLAUDE.md`, o Livro (`docs/plano/DECISOES.md`, **D-929 a D-968**), o plano da construção
+   (`docs/plano/CONSTRUCAO-2026-11-30.md`, com os **Adendos 4 e 5** no fim) e esta parte.
+2. **O trabalho seguinte, decidido (D-968, 08/12): a gerente escreve a trava em peças ela mesma**, sem subagente e sem nova
+   crítica do plano. Palavras dele: "vamos escrever a trava já, de vez um subagente escrever ela, você mesmo esceve".
+   - Cópia e ramo já criados, **nada escrito ainda**: `.claude/worktrees/trava-pecas-2026-12-08`, ramo
+     `trava-pecas-2026-12-08`, partida `f5551401` (enviado ao GitHub).
+   - **A receita:**
+     - o relatório da volta 7: `relatorios/construcao-2026-12-01/passo2-enxuto/lista-enxuta.md` na ponta `80f69ee6`
+       (ramo `passo2-enxuto-volta7-2026-12-08`; ler por `git show`);
+     - `relatorios/construcao-2026-12-01/passo2-enxuto/para-a-ordem-do-escritor.md`, com os 9 itens que a escrita leva;
+     - `casos-a-cobrir.md`, na mesma pasta;
+     - os 10 pequenos da conferência da volta 7 (`conferencia-volta7.md`, ramo
+       `passo2-enxuto-volta7-conferencia-2026-12-08`, `3aaaa916`).
+   - **Como trabalhar:** guardar e enviar a cada peça, com um ONDE-PAREI em
+     `relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/` (a pasta do trabalho, D-936).
+   - **Depois:** um conferente novo confere a entrega (verificador, Opus médio). A trava e o porteiro só são ligados depois
+     do teste do Samuel.
+3. **O agente da tabela de erros** (implementador novo, D-966; ordem
+   `relatorios/construcao-2026-12-01/tabela-erros-2026-12-08/ORDEM.md`; ramo `tabela-erros-2026-12-08`, partida
+   `fa4f8e16`) **estava rodando na hora do checkpoint, sem nenhum commit ainda.** O agente em segundo plano morre com a
+   conversa. Ao abrir:
+   - ver o ramo no GitHub (`git log fa4f8e16..origin/tabela-erros-2026-12-08`);
+   - se não entregou, contar ao Samuel onde parou e perguntar se outro agente continua do ONDE-PAREI (D-938, D-967).
+4. **Regras novas desta sessão que mudam o `CLAUDE.md`** (o `CLAUDE.md` só é reescrito no passo 4):
+   - D-962 (Adendo 4): só dois papéis de agente, "trabalho" e "conferente". O resto vira skill no passo 4. Até lá,
+     os agentes de hoje continuam (D-967).
+   - D-967: cada volta do mesmo agente precisa do "pode" dele. O conferente que critica plano usa Opus alto.
+   - D-968: a gerente escreve a trava, no lugar do §10.1, só para esse trabalho.
+   - D-961: nos arquivos da trava, a explicação no começo tem no máximo 3 linhas, no lugar do §10.5.
+
+## 1. As falas dele desde o último checkpoint (UTC) e o destino de cada uma
+
+- **03/12 15:46** (colado), as respostas às três perguntas da lista enxuta e os nomes dos campos → D-929 a D-932.
+- **03/12 16:34** "pode" → D-933 (volta 2).
+- **03/12 17:32** (colado), a recomendação de acrescentar "caça erros, não truques" na ordem do conferente → D-934.
+- **03/12 19:47** "faz as perguntas e pode fazer aqui no chat mesmo" → as perguntas da conferência da volta 2 foram feitas
+  no chat e respondidas em 07/12.
+- **07/12 18:22** "pode fazer a primeira pergunta" → perguntas feitas uma por uma.
+- **07/12 18:56** "Fica a 1. Entregue = [...]" → D-935.
+- **07/12 19:43** "opção 1" → D-936.
+- **07/12 19:55** "Fica a 1. E anota para o serviço da tabela de erros: [...]" → D-937.
+- **07/12 20:02** "Fica a 1, com um acréscimo. A ordem ganha um terceiro estado: 'parada' [...]" → D-938.
+- **07/12 20:30** "1" → D-939.
+- **07/12 20:33 a 20:36** "que problemas?" · "onde esses problemas mexem?" · "como ele vai resolver esses problemas?" →
+  explicados no chat.
+- **07/12 20:37** "pode abrir" → D-940 (volta 3).
+- **07/12 20:41 a 21:03** "que outros itens tem?" e as respostas numeradas → D-941 a D-943. Destinos:
+  - o crítico do plano Opus alto (depois virou skill, D-962);
+  - "eu já avisei": o Kaique já sabe da caixinha;
+  - a vistoria de segurança fica no passo 7;
+  - a caixinha dos testes à distância não liga nada até o conserto;
+  - **correção dele à gerente: "tu não consegue ver isso olhando o historico"**, sobre a pergunta "meio da tela" de 30/11,
+    que ele já tinha respondido em 26/11;
+  - a "Tabela de erros" da Central é uma lista: "pode continuar assim por enquanto".
+- **07/12 21:07** "ok" → D-944.
+- **07/12 21:29 e 21:31** "e os que não terminaram ainda mas precisam continuar com outro agente?" · "ok" → D-945.
+- **07/12 21:33 e 21:34** "que 6 problemas?" · "pode" → D-946.
+- **07/12 22:13 a 22:30** "qual a necessidade dessa lista aparecer?" · "Essa lista pode ser uma informação oculta com
+  dropdows [...]" → D-947.
+- **07/12 22:34** "ok" → D-948.
+- **07/12 23:33** "Pode. E se a conferência da volta 5 achar só pequenos, não abre volta 6 [...]" → D-949.
+- **08/12 00:13** "pode" → D-950.
+- **08/12 00:59 e 01:21** "você vai fazer o que nesse agente?" · "ok" → D-951.
+- **08/12 02:20** "ok" → D-952.
+- **08/12 13:21** "Apareceram novos 5 problemas pequenos?" → explicado: são novos.
+- **08/12 13:27** "Fica a 1. Os 6 entram na lista como casos a cobrir [...]" → D-953.
+- **08/12 13:42** "já respondi" (Central) → D-954 ("Sim à lista") e D-955 ("Vão para a tabela de erros").
+- **08/12 13:56 e 13:57** "ele vai usar aquelas travas que eu vi no fable [...]?" · "manda essas ideias aqui para eu ver"
+  → explicado (D-927: régua, não cópia) e as 8 ideias listadas.
+- **08/12 14:31** (colado) "Coloca as três ideias: 1, 3 e 8. Uma mudança em relação ao relatório: [...] uma peça por
+  conferência [...]" → D-956 e D-957.
+- **08/12 14:45** "pode" → D-958 (volta 7).
+- **08/12 14:48 e 14:49** "enquanto se faz isso, a gente pode fazer alguma outra coisa?" · "ok" → D-959.
+- **08/12 15:34** "Pode abrir o conferente. E anota para a ordem do escritor: a explicação no começo de cada arquivo tem
+  no máximo 3 linhas [...]" → D-960 e D-961.
+- **08/12 15:58 e 15:59** "Eu quero o [...] negócio para colar lá o prompt, pô. Cadê?" e depois (colado) o Adendo 4 →
+  D-962.
+- **08/12 16:04** (colado) as instruções do passo 4 e "Fica a 1, sem oitava rodada. Leva a lista à Central; os 10 pequenos
+  vão para a ordem do escritor." → D-963 e D-964.
+- **08/12 16:09 a 16:11** "estou perdido, o que eu tenho que decidir, fale de forma simples." · "não entendi a 1" · "sim
+  a todos" → D-965 a D-967.
+- **08/12 16:14 e 16:15** "o que vai ser o proximo passo agora?" · "estamos entrando em looping de novo nessa questão de
+  criticar o plano" · "em que fase do plano de ajeitar a casa estamos?" → explicados; a crítica do plano sai para a
+  trava (D-968).
+- **08/12 16:17** "vamos escrever a trava já, de vez um subagente escrever ela, você mesmo esceve" → D-968.
+- **08/12 16:17** "Vamos fazer um checkpoint então, e continuar em outra conversa" → este checkpoint.
+
+## 2. Os trabalhos, pelo git
+
+**Ramo único `obra-2026-10-26`:** só documentos mudaram desde o último checkpoint. Foram 45+ commits: Livro, plano,
+ordens, Central e o arquivo de consertos. **Nenhuma linha do programa do Kaique nem de `regras_dos_agentes/` mudou.**
+
+**A lista enxuta, sete rodadas.** Nenhuma foi juntada, de propósito (D-935, D-945). Cada uma tem cópia e ramo próprios,
+enviados ao GitHub.
+
+| rodada | ramo | ponta | resultado |
+|---|---|---|---|
+| volta 2 e a conferência dela | (juntadas em 03/12, `30acaf20`) | `474f3862` | NÃO ESTÁ PRONTO, 1 grave |
+| volta 3 | `passo2-enxuto-volta3-2026-12-07` | `ddb6b7c0` | — |
+| conferência da volta 3 | `passo2-enxuto-volta3-conferencia-2026-12-07` | `b74f0799` | NÃO ESTÁ PRONTO |
+| volta 4 e a conferência | `...-volta4-...` | `19154d13` · `ee2d3849` | 0 graves, 2 médios, 3 pequenos |
+| volta 5 e a conferência | `...-volta5-...` | `19dc1161` · `0592512b` | 0 graves, 1 médio, 3 pequenos |
+| volta 6 e a conferência | `...-volta6-...` | `1c8f64b4` · `ec792c8c` | 0 graves, 1 médio, 5 pequenos → D-953 parou aqui |
+| **volta 7** (a trava em peças) | `passo2-enxuto-volta7-2026-12-08` | **`80f69ee6`** | a receita que vale |
+| **conferência da volta 7** | `passo2-enxuto-volta7-conferencia-2026-12-08` | **`3aaaa916`** | 0 graves, 1 médio (resolvido pela D-964), 10 pequenos → ordem do escritor |
+
+**A conta da volta 7, conferida:**
+- 23 peças, um chamador e o teste dele.
+- Perto de 2.090 linhas sem a D-961; com a D-961, perto de 1.950 a 1.980. A trava de hoje tem 1.869.
+- Testes, um arquivo por peça: perto de 2.035.
+
+**Em andamento:**
+- O agente da tabela de erros (item 0.3).
+- A trava em peças: só a cópia criada (item 0.2).
+
+**Parados, como antes:**
+- O ramo da trava antiga, `passo2-trava-2026-12-01`, em `18e37637`. Serve só para ler, porque a trava vai ser refeita
+  (D-957).
+- O girar com a capa aberta.
+- Os 4 problemas do "Tirar o fundo".
+- Os 40 consertos que esperam o olho dele.
+- Os dois defeitos da caixinha "Testes à distância". Vão para o passo 7 (D-943); a caixinha não liga nada até lá.
+
+## 3. Decisões fechadas nesta sessão (no Livro, com as palavras dele)
+
+- **D-929 a D-939, a ordem de serviço** (resumo):
+  - a ordem diz qual ela continua;
+  - agente nunca junta ramos;
+  - os nomes "Pode mexer" e "Não pode mexer";
+  - "entregue" = a trava aprovou e marcou a ordem;
+  - o trabalho é a pasta da ordem;
+  - a conferência usa o tipo do trabalho conferido;
+  - ordens antigas não contam;
+  - três estados da ordem (aberta, fechada, parada), e "parada" só ele dá;
+  - as dez ordens do passo 2 ficaram paradas.
+- **D-941 a D-943:**
+  - o crítico com Opus alto (virou skill pela D-962);
+  - a vistoria de segurança no passo 7;
+  - a caixinha dos testes à distância não liga nada até o conserto.
+- **D-945:** quem continua uma ordem entregue ou parada herda os arquivos (código também) e o ramo dela.
+- **D-947:** a citação das seções e tabelas fica num bloco que abre e fecha na aba da Central.
+- **D-949:** conferência com só pequenos → direto à Central, e os pequenos vão para a ordem do escritor.
+- **D-953 a D-957:**
+  - os 6 achados da volta 6 viram casos a cobrir, cada um com o seu par de testes;
+  - "Sim à lista";
+  - os 2 enganos de anotação vão para a tabela de erros;
+  - as ideias 1, 3 e 8 dos projetos públicos entram como peças 21, 22 e 23;
+  - **a trava em peças, uma por conferência, com o chamador e o teste dele.**
+- **D-961:** cabeça de no máximo 3 linhas em cada arquivo da trava.
+- **D-962 (Adendo 4):**
+  - dois papéis de agente, trabalho e conferente;
+  - o agente de trabalho faz o serviço inteiro;
+  - o conferente é sempre novo e confere o plano e a entrega;
+  - sai o passo 5.
+- **D-963 (Adendo 5):** as instruções para o passo 4. A criadora de skills oficial da Anthropic, só com o "pode" dele
+  depois de mostrar a origem; de 6 a 8 skills; a prova com agente novo sem o CLAUDE.md antigo; o Graphify fica para o
+  passo 6.
+- **D-964:** a trava escreve a marca "aberta" no arquivo da ordem, e a gerente guarda depois. Sem volta 8.
+- **D-965:** a peça 22 barra na hora só o que passa pelas ferramentas de editar. O que é gravado por programa continua
+  sendo pego na entrega.
+- **D-966:** "pode" à tabela de erros.
+- **D-967:**
+  - cada volta precisa de "pode";
+  - o conferente de plano usa Opus alto;
+  - os agentes de hoje continuam até o passo 4.
+- **D-968:** a gerente escreve a trava, sem nova crítica do plano.
+- **Pedidos de serviço** ("pode", "ok"): D-933, D-934, D-940, D-944, D-946, D-948, D-950 a D-952, D-958 a D-960.
+
+## 4. Perguntas em aberto
+
+**Na trava, nenhuma.** As que restam estão na Central, todas sobre o programa do Kaique, sem pressa ("nada muda no
+programa antes da construção terminar"):
+- "O que acrescentamos sem você pedir": faltam 2 de 37 (`b-pdf-desatualizado`, `v-capa-aviso`), reabertas em 17/11.
+- "Revisão dos nomes": faltam 18 de 20.
+- "Perguntas de 04/11": faltam 2 (`n0411-inverter-letra-clara`, `n0411-caderno-pagina-em-branco`).
+- "Rótulo do antes / depois no Mover": falta 1 (`mover-rotulo-antes`).
+
+## 5. Descobertas e caminhos descartados
+
+**A documentação dos ganchos do Claude Code**, lida em 08/12 pela volta 7 e confirmada pela conferência dela
+(`https://code.claude.com/docs/en/hooks.md` e `sub-agents.md`):
+- Os ganchos do `settings.json` rodam também dentro dos agentes, com `agent_id` e `agent_type` na entrada.
+- A saída 2 barra.
+- **Quebra ou prazo vencido deixam passar**, salvo `"onFailure": "block"`, que só existe a partir da 2.1.295. **Este PC
+  tem a 2.1.282.**
+- O `SessionStart` não barra.
+- O `SubagentStart` recebe o `agent_id` e não barra.
+- Para `Bash` e `PowerShell`, o gancho recebe só o texto do comando, e não os arquivos que ele vai mudar.
+- Não está confirmado, rodando, que a 2.1.282 já traz o `agent_id` e o `SubagentStart`. Quem escrever a trava confere.
+
+**Defeitos do `relatorio.py`** (na Lista de bugs desde 07/12):
+- o PDF perde texto e corta tabela larga;
+- uma barra vertical escapada parte a tabela;
+- no `.html`, um texto como `<a última>` sem crase some.
+
+O PDF de relatório grande não vai ao Samuel sem conferir.
+
+**A Central:**
+- A página ganhou, em 08/12, o bloco que abre e fecha no resumo das abas da Conferência: `resumo.blocos` = `[{titulo,
+  linhas}]`, só texto, fechado de início.
+- O caminho `fonte.json` → `para_a_central.py` → `batch` está parado desde 26/10. A Central se edita direto no banco
+  (`geral/resumo`, `trabalhos/<id>`, `conferencias/<id>`, `respostas/<id>`).
+- O `novidades` é uma lista: para acrescentar uma notícia, é preciso regravar a lista inteira. Em 08/12 o texto do alto
+  (`frase`) foi atualizado, e as novidades não.
+
+**Caminhos descartados (não propor de novo):**
+- continuar o `ordem.py` antigo, cortando: a trava é refeita do zero (D-957);
+- a trava gravar um commit da marca "aberta" (D-964);
+- uma oitava rodada da lista (D-964);
+- uma nova crítica do plano da trava (D-968);
+- barrar programas na hora, que pararia os testes dos agentes (D-965);
+- as ideias 2, 4, 5 e 6 dos projetos públicos (não escolhidas). A 7 já é o passo 6;
+- copiar código dos três projetos públicos (D-927).
+
+## 6. Erros da gerente nesta sessão (não repetir)
+
+- **Disse que a pergunta "meio da tela" de 30/11 estava aberta.** Ele já tinha respondido em 26/11. Ele: "tu não consegue
+  ver isso olhando o historico". Antes de listar pendência, procurar no Livro e no histórico.
+- **Falou da "aba de tabela da Central" sem dizer onde fica.** Ele: "Não faço a minima ideia de onde fica essa tabela de
+  erros". Toda menção da Central diz o caminho: aba e título.
+- **Mandou explicações longas, com muitos pontos de uma vez.** Ele: "estou perdido, o que eu tenho que decidir, fale de
+  forma simples." O que funcionou: lista numerada curta, uma linha por decisão, com a sugestão, e "sim a todos".
+- **Pôs de novo uma crítica do plano depois de sete rodadas de conferência.** Ele: "estamos entrando em looping de novo
+  nessa questão de criticar o plano". Rodada que já foi conferida não volta a ser criticada.
+- **Prometeu volta e conferência sem fim.** Ele aceitou parar (D-953), e depois mudou a estrutura (D-957), o que pediu
+  mais uma volta. Dizer cedo quando as rodadas só acham casos vizinhos.
+
+## 7. Fora do git, de propósito
+
+- Os `.pdf` da lista enxuta, nas cópias das voltas, porque saem pelo `relatorio.py` com defeito.
+- O rascunho da gerente e dos agentes em
+  `C:\Users\fotog\AppData\Local\Temp\claude\s\121224566853\scratchpad\` (`volta3` a `volta7`, `conf-volta3` a
+  `conf-volta7`, `livro917.txt`, `livro2.txt`, `lista-v6.md`, `lista-v7.md`, `falas.txt`). Apagar só com o "sim" dele.
+- A cópia do plano no HD (`D:\programas\EditorImpressao-arquivos\plano-24-09-2026\`) ficou igual à do git em 08/12. Os
+  três arquivos de lá eram cópias exatas de versões antigas do git, sem mudança dele.
+
+## 8. Testes
+
+Nada do programa mudou, e nenhuma suíte rodou nesta sessão. A última rodada inteira verde foi a do GitHub 46751927724
+(01/12).
+
+## 9. Conferência deste checkpoint
+
+(ver abaixo, preenchida depois da conferência por um agente novo)
+
+## 10. Próximo passo recomendado
+
+Escrever a trava em peças na cópia `trava-pecas-2026-12-08`. Começar pelas peças comuns e pelo chamador com o teste dele,
+e seguir peça por peça, cada uma com o seu par de testes, guardando a cada peça.
+
+## 11. Como rodar
+
+- Testes de um arquivo: `.venv\Scripts\python.exe -m pytest tests\<arquivo> -q`.
+- A tabela de erros: `.venv\Scripts\python.exe -m regras_dos_agentes.erros conferir`; os erros de um serviço:
+  `... erros listar --tipo "<tipo>" <arquivos>`.
+- O GitHub: `gh workflow run "Testes no Windows" -R Samuel-Bottini-BR/EditorImpressao --ref claude/list-server-files-gkos8v -f ramo=<ramo>`.
+- As falas: `python -I C:\Users\fotog\.claude\scripts\falas_da_conversa.py --todas --desde <UTC>`.
 
 ---
 

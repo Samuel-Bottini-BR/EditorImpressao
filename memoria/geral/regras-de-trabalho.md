@@ -177,3 +177,24 @@ filtro, mudar tela, pôr ou tirar controle, mudar formato dos dados, mexer no de
 
 - **Antes de qualquer conserto, a vistoria do programa inteiro (D-886):** "Decisão do Samuel: a vistoria continua pelo programa inteiro, antes de qualquer conserto." · "Nenhuma linha de código muda até lá." Feita: 259 achados, 31 raízes; o Fable lê antes de qualquer conserto começar.
 - **A triagem das regras e dos erros (D-887), só de leitura:** "SÓ LEITURA: nenhuma regra nova, nenhum arquivo do projeto muda, nenhuma skill ou gancho é criado ainda." Entregue: 158 regras com o destino de cada uma (skill, fiscal, gancho, permissão, CLAUDE.md, regra por pasta, apagar, dúvida), 31 tipos de erro e 12 dúvidas. Achados dela: o porteiro tem 25 conferências (K01 a K25); o gancho antes do commit nunca foi ligado; não existe `.claude/settings.json` no projeto; 20 decisões de 16 a 25/11 sobre o jeito de trabalhar não estão no CLAUDE.md nem nos arquivos dos agentes. **Nada disso virou regra ainda:** espera a leitura do Fable e do Samuel.
+
+## 07/12 e 08/12/2026: as ordens de serviço, a trava em peças e os dois papéis de agente ([PARTE -50](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §3)
+
+- **As ordens (07/12/2026, D-935 a D-939, D-945):** "entregue" = a trava aprovou a entrega e marcou a ordem, sem precisar
+  juntar; o trabalho é a pasta onde mora a ordem; a conferência usa o tipo do trabalho que confere; ordens antigas não
+  contam; três estados (aberta, fechada, parada), "parada" só ele dá; quem continua uma ordem entregue ou parada herda os
+  arquivos e o ramo dela. O resumo da Central conta o resumo do alto e as explicações (D-939); a citação das seções e
+  tabelas fica num bloco que abre e fecha (D-947).
+- **Os serviços da lista enxuta (07/12/2026, D-940, D-944, D-946, D-948 a D-952):** cada volta e cada conferência com o
+  "pode" próprio dele; conferência com só pequenos vai direto à Central (D-949). O crítico do plano com Opus alto (D-941);
+  a vistoria de segurança no passo 7 (D-942); a caixinha "Testes à distância" não liga nada até o conserto (D-943); o
+  Kaique já foi avisado e já instalou a 1.1.0; a aba da tabela de erros da Central fica como lista, por enquanto.
+- **A trava (08/12/2026, D-953 a D-961, D-964, D-965):** "sim" à lista (D-954); uma peça por conferência, com chamador e
+  teste do chamador (D-957); as peças novas 21, 22 e 23 (D-956); os casos a cobrir com o par de testes (D-953); a cabeça de
+  cada arquivo com no máximo 3 linhas (D-961); a marca "aberta" escrita pela trava no arquivo da ordem (D-964); a peça 22
+  só nas ferramentas de editar (D-965).
+- **Dois papéis de agente (08/12/2026, D-962, Adendo 4; D-967):** "Ficam só dois papéis de agente: "trabalho" e
+  "conferente"." O resto vira skill no passo 4; o passo 5 sai. Até o passo 4, os agentes de hoje continuam; cada volta
+  precisa do "pode" dele; o conferente que critica plano usa Opus alto. As instruções do passo 4 estão no Adendo 5 (D-963).
+- **A gerente escreve a trava (08/12/2026, D-968):** "vamos escrever a trava já, de vez um subagente escrever ela, você
+  mesmo esceve". Vale para esse trabalho no lugar do CLAUDE.md §10.1.

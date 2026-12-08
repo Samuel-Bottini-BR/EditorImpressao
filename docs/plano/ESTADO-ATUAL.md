@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 08/12/2026 (vale sobre tudo abaixo; detalhe na [PARTE -50](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O plano que manda é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`, agora com os Adendos 4 e 5). Ramo único `obra-2026-10-26`. Nenhuma linha do programa do Kaique nem de `regras_dos_agentes/` mudou desde 01/12; última rodada inteira verde: GitHub 46751927724 (01/12).
+> - **Passo 2, a trava: a receita está pronta e aprovada.** A lista enxuta passou por sete rodadas, cada uma conferida por agente novo; ele deu o "sim" (D-954) e mudou para **uma peça por conferência**, com chamador e teste do chamador (D-957), mais três peças novas (D-956). A receita é a volta 7 (`80f69ee6`) com `passo2-enxuto/para-a-ordem-do-escritor.md`.
+> - **Próximo: a gerente escreve a trava ela mesma (D-968)**, sem nova crítica do plano, na cópia `.claude/worktrees/trava-pecas-2026-12-08` (ramo `trava-pecas-2026-12-08`, nada escrito ainda). Depois, um conferente novo; a trava e o porteiro só ligam depois do teste dele.
+> - **Em andamento na hora do checkpoint:** o agente da tabela de erros (D-966, ramo `tabela-erros-2026-12-08`, sem commit ainda); o agente morre com a conversa: conferir o ramo ao abrir.
+> - **Regras novas:** só dois papéis de agente, trabalho e conferente, a partir do passo 4 (D-962, Adendo 4); o passo 5 saiu; as instruções do passo 4 no Adendo 5 (D-963); cada volta com o "pode" dele (D-967).
+> - **Esperam ele, sem pressa:** na Central, 4 cartões de perguntas do programa (nomes 18, acrescentadas 2, 04/11 2, Mover 1). Continuam parados: o girar com a capa aberta, os 4 do "Tirar o fundo", os 40 consertos esperando o olho dele, os dois defeitos da caixinha "Testes à distância" (passo 7), e a arrumação das pastas temporárias (só com o "sim" dele).
+>
+> **Antes (03/12, madrugada), já superado:**
 > **Onde o projeto está em 03/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -49](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O plano que manda é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`). Ramo único `obra-2026-10-26`. Nenhuma linha do programa do Kaique mudou; última rodada inteira verde: GitHub 46751927724 (01/12).
 > - **Feitos e juntados (01/12):** o quadro da Central no ramo único (D-916); o passo 1, o porteiro antes de cada commit (ainda **desligado** na pasta principal); o passo 3, a tabela de 34 erros com etiquetas (D-920, D-921, D-922).

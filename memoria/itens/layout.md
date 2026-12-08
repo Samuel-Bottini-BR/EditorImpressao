@@ -285,3 +285,5 @@ Testes de tela (rodam sem janela, `tests/conftest.py`):
   JUNTADO, velocidade igual); 19/10/2026 (agente de layout liberado: "rodada 14 e etapas 4 a 7 do layout").
 
 - 20/10/2026 — Registro "Layout, rodada 14" e "Conserto do corte ... JUNTADO" (rodada 14b); 21/10/2026 — Registro "Pausa pedida pelo Samuel"; [PARTE -17](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §2, §3, §4, §5.
+
+**08/12/2026 (D-962, Adendo 4 do plano da construção):** o agente de layout deixa de existir como agente; vira skill no passo 4 da construção. O agente de trabalho carrega a skill de layout quando o serviço for de tela.
