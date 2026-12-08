@@ -7,7 +7,16 @@ da conferência da volta 7 (`3aaaa916`).
 
 ## Situação
 
-Começando. Nada de código escrito ainda.
+**Peças comuns prontas (com testes, 27 passando):** `recusa`, `marcas` (as cinco linhas do fim, o selo, a marca do
+texto; as marcas que já estão são mantidas como estão, nunca recalculadas), `caminhos` (a forma, `coberto`, `em_comum`),
+`ordem_lida` (os 16 campos, o Cabeçalho em qualquer ordem, as listas, Decisões, "sim", "Continua a ordem"). Ajudante
+dos testes: `tests/trava_ordem_de_exemplo.py` (uma ordem certa; cada teste muda só o que prova).
+
+**Próximas:** `entrada_do_gancho`, o número inteiro em `livro.py` (caso 3), os comandos do git que faltam (Tabela 6),
+`ordens_que_contam`, `fila`, `ramo_da_ordem`, `agentes`; depois a peça 4 e o chamador.
+
+Cuidado aprendido: arquivo Python com barra invertida se escreve com a ferramenta de escrever arquivo, não com
+`cat <<'EOF'` no Bash deste PC (ele junta `\\` em `\`).
 
 ## A receita, lida até aqui
 
