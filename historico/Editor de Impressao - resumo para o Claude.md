@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 08/12/2026 (PARTE -50; a anterior, PARTE -49, é da madrugada de 03/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 08/12/2026, noite (PARTE -51; a anterior, PARTE -50, é da tarde de 08/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,241 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -51 — Checkpoint de 08/12/2026, tarde e noite: as 7 skills escritas e testadas (não juntadas); a trava em peças escrita, conferida (NÃO ESTÁ PRONTO) e consertada na volta 2; a tabela de erros juntada; a Central com etiquetas sem ambiguidade e 94 cartões marcados como lidos; D-969 a D-979 (leia isto primeiro)
+
+Conversa `bb3da271` (08/12, 16:25 a 22:47 UTC, resumida automaticamente uma vez). **Escrita a partir das fontes, não do
+resumo:** `falas_da_conversa.py --todas --desde 2026-12-08T16:16` (com e sem respostas), `git log --all` desde o
+checkpoint `0d303686`, e a Central lida na hora deste checkpoint (respostas de 08/12, ordens, testes, ideias).
+
+## 0. Para recomeçar
+
+1. Ler o `CLAUDE.md`, o Livro (`docs/plano/DECISOES.md`, **D-969 a D-979**), o plano da construção
+   (`docs/plano/CONSTRUCAO-2026-11-30.md`, **Adendo 6** no fim) e esta parte.
+2. **Pergunta aberta no chat, sem resposta dele (08/12, depois das 21:11 UTC):** "Anotei. Agora só falta o seu 'pode'
+   para o conferente novo da trava. Posso abrir?" (o conferente da volta 2 da trava). Antes, ele tinha perguntado "Se a
+   gente já sabe que falha para que fazer teste de novo no que já sabemos que falha?", e a gerente explicou que os testes
+   que repetem as provas do conferente ficam para sempre, para o defeito não voltar escondido (CLAUDE.md §4.7).
+   - **Se ele disser "pode":** anotar no Livro (D-980); escrever
+     `relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/ORDEM-conferencia-volta2.md`; criar cópia e ramo saindo de
+     `6d69b1a3`; abrir um verificador novo (Opus 5.5, esforço médio). O pedido manda ler o arquivo dele em
+     `.claude/agents/`, o `CLAUDE.md` inteiro e `memoria/INDICE.md`, e diz "não abra outros agentes" e "nunca abra janela
+     na tela do Samuel". Ele confere os 15 consertos da volta 2 e procura problema novo (a condição da D-977: "resolver o
+     problema sem criar novos").
+   - Depois: o teste do Samuel; só então ligar a trava e o porteiro (D-968).
+3. **As skills** (`skills-2026-12-08`, ponta `70402b19`, não juntadas): falta o conferente novo e a prova final (agente
+   novo, só com a ordem e a skill, sem o `CLAUDE.md` antigo; D-963 item 6). Cada um precisa do "pode" dele. A página do
+   resultado dos testes está em
+   `.claude/worktrees/skills-2026-12-08/relatorios/construcao-2026-12-01/skills-2026-12-08/testes/resultado-dos-testes.html`;
+   ele não comentou. As regras antigas (`CLAUDE.md`, `.claude/agents/`) só encolhem depois da trava ligada (D-969).
+4. **A Central:** 9 respostas dele de 08/12 esperam a gerente (lista na seção 4). A gerente disse que lê e registra
+   "quando você me disser 'respondi'"; ele ainda não disse.
+5. **Os consertos do programa (passo 7) só depois de arrumar a casa** (D-979: "6 isso é só quando terminar de arrumar a
+   casa").
+
+## 1. As falas dele desde o último checkpoint (UTC) e o destino de cada uma
+
+O checkpoint anterior (PARTE -50) foi escrito pela conversa `cb560fc5` antes de cair, às 16:17; esta conversa o guardou
+como estava às 20:27, a pedido dele. As falas abaixo são as que a PARTE -50 não cobre.
+
+- **16:25** "Olha, estamos rodando em circulos faz muito tempo, com a nova coisa de por a casa em ordem, eu quero pular
+  tudo e ir direto para questão de arrumar a casa [...]" · "na verdade, vamos ver onde estamos no plano de por a casa em
+  ordem, o que falta para criarmos as skilss e as travas?" → explicado.
+- **16:27 e 16:28** "Se a gente pular direto para as skills o que acontece?" · "da para escrever a trava e as skills
+  junto?" · "no caso, ao mesmo tempo" → **D-969** (Adendo 6).
+- **16:29** "não precisa mostrar da onde vem, só pega a oficial da atropic e está tudo bem" → **D-970**.
+- **16:34** "É porque não vamos mais ter agentes de layout e planejador" → o que esses agentes sabiam vai para dentro das
+  skills (escrito na ordem das skills; segue a D-962).
+- **16:36** "eu acho que você pode fazer aqui mesmo, e depois pode seguir para construção da trava" → **D-971**.
+- **18:28** "skill da tela? / regras antigas encolherem? como assim, vão para onde? / 1- Não dá para fazer os testes
+  todos com o mesmo agente?" → explicado; **18:30** "ok" → **D-972**.
+- **18:35** "eu gostaria de saber por onde começar a resolver as questões não respondidas lá na central" → a gerente
+  sugeriu a ordem (acrescentadas 2, 04/11 2, Mover 1, nomes 18); ele foi responder direto na Central.
+- **18:43** "consegue fazer 1 e 2 ao mesmo tempo, eu estou respondendo as perguntas lá na central mesmo" → feitos os
+  acertos das skills (`70402b19`) e seguida a trava.
+- **19:00** "continua fazendo as peças?" · **19:14** "pode seguir" → a trava continuou.
+- **19:16 a 19:21** (com 2 prints) "aqui está aparecendo que a gerente respondeu, isso quer dizer que eu tenho que
+  responder de volta? [...]" · "não entendi, está respondida, ou eu tenho que responder de novo?" · "quantas perguntas
+  estão lá que estão respondidas e não precisam mais de respostas minhas? [...]" · "porque lá diz a gerente respondeu,
+  [...] fica ambiguo porque minha resposta anterior continua lá embaixo" → **19:42** "sim sobre o que?" · "ok" →
+  **D-973** (feita na página às 19:47).
+- **19:43** "e sobre o resto? o programa" → explicado: nada mudou no programa desde 01/12; os consertos vêm depois da
+  trava e das skills.
+- **19:49** "está mexendo na trava?" → sim.
+- **20:25** "3 mas dá para mudar isso? Ou já está escrito? Onde estamos agora?" → explicado (a marca escrita pela trava,
+  D-964; fica como está).
+- **20:27** "3 esssa resposta já foi dada / 5 pode guardar / 6 isso é só quando terminar de arrumar a casa / O que
+  estamos fazendo agora? / 4 não entendi" → o 5 virou o commit `0d303686`; o 6 virou **D-979**; o 4 explicado de novo
+  (as etiquetas da Central já trocadas); o 3, ver a correção na seção 6.
+- **20:29** "Item 3 pode mudar os testes / Pode conferir a trava / Que tabelas de erro?" → **D-974** e **D-975**; a
+  tabela de erros explicada.
+- **20:36** "Pode terminar a tabela" → **D-976**.
+- **20:39** "Me dá o link da central" → https://claude.ai/artifact/XNFrsdVR7q4K8cBcxNftZy
+- **20:43 a 20:47** "O que é só para ler, pode marcar como lido, [...]?" · "As a questão é, você não fez confusão no que
+  já está decidido [...]?" · "Tem coisas que você mandou resposta que eu tenho que ler e ainda dar veredito né?" →
+  **D-978** (94 marcados como lidos; ficaram 4).
+- **20:51** "Quais foram esses erros pequenos e médios?" → explicados (os da conferência da tabela e da trava).
+- **20:57** "Sim, para os dois, mas antes de fazer a volta da trava, ela vai resolver o problema sem criar novos?" →
+  **D-977**. A gerente respondeu que não dá para garantir, e disse como reduz o risco.
+- **21:11** "Se a gente já sabe que falha para que fazer teste de novo no que já sabemos que falha?" → explicado (teste
+  de reversão, §4.7); a pergunta "Posso abrir?" ficou sem resposta (item 0.2).
+- **22:47** "nosso contexto já está cheio, não é bom fazer checkpoint e compactar contexto antes?" → este checkpoint.
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | ramo | ponta | situação |
+|---|---|---|---|
+| ramo único | `obra-2026-10-26` | `e333e638` | D-969 a D-979, ordens, Adendo 6, Lista de bugs; **a tabela de erros juntada** (`02870c41`) |
+| as 7 skills (D-969, D-971, D-972) | `skills-2026-12-08` | `70402b19` | escritas e testadas com 2 agentes; **não juntadas**; falta conferente e prova final |
+| a trava em peças (D-968) | `trava-pecas-2026-12-08` | `6d69b1a3` | escrita inteira e volta 2 feita; **não juntada, não ligada**; falta o conferente da volta 2 |
+| conferência da trava (D-975) | `trava-pecas-conferencia-2026-12-08` | `6359f15a` | NÃO ESTÁ PRONTO: 4 graves, 4 médios, 7 pequenos, com provas → todos consertados na volta 2 |
+| a tabela de erros (D-966, D-974, D-976, D-977) | `tabela-erros-2026-12-08` | `7fcd835a` | juntada no ramo único (`02870c41`) |
+| conferência da tabela (D-976) | `tabela-erros-conferencia-2026-12-08` | `51f4da3c` | NÃO ESTÁ PRONTO: 0 graves, 2 médios (decididos na D-977), 4 pequenos (consertados, `a76bed0f`) |
+
+**As skills (7):** `perguntar-ao-samuel`, `tela-do-programa`, `central`, `conferir-testes-visuais` (a de antes,
+ampliada), `investigar-e-planejar`, `publicar`, `criticar-plano`, em `.claude/skills/`, cada uma com 2 casos em
+`evals/`, todas passando no `quick_validate.py` da criadora oficial (`anthropic-skills:skill-creator`, a cópia da conta
+dele, de 07/12). A skill "ordem de serviço e entrega" fica para depois da trava (D-969).
+
+**A trava em peças:** `regras_dos_agentes/trava/` com 11 peças comuns em `comum/`, 23 conferências em `pecas/`
+(`cNN_*.py`), o chamador, a linha de comando (`python -m regras_dos_agentes.trava gancho | pode | montar | entregar |
+fechar | parar`), o `montar.py` e a configuração do gancho guardada à parte (`ganchos-para-ligar.json`, gerada de
+`comum/comando_do_gancho.py`), **sem ligar**: um teste confere que o `.claude/settings.json` não a tem. Fora da pasta da
+trava, mudaram `regras_dos_agentes/livro.py` (`numero`, `Livro.cita`), `conversa_com_o_git.py` (os pedidos da Tabela
+6) e `formulario.py` ("Não se aplica (motivo)"). O ONDE-PAREI dela tem as ressalvas e a seção "Volta 2".
+
+**Nenhuma linha do programa do Kaique mudou.** No ramo único só mudaram documentos e a tabela de erros
+(`regras_dos_agentes/erros.json`, `erros.py`, `tests/test_erros.py`, `memoria/catalogo-de-erros.md`).
+
+**Parados, como antes:** o ramo da trava antiga (`18e37637`, só para ler); o girar com a capa aberta; os 4 problemas do
+"Tirar o fundo"; os 40 consertos que esperam o olho dele; os 2 defeitos da caixinha "Testes à distância" (passo 7).
+
+**Nada rodando** na hora deste checkpoint: nenhum agente nem rodada do GitHub em andamento.
+
+## 3. Decisões fechadas nesta sessão (no Livro, com as palavras dele)
+
+- **D-969:** a trava (passo 2) e as skills (passo 4) ao mesmo tempo (Adendo 6). Proposta da gerente, a que ele
+  respondeu: a skill da ordem de serviço fica para depois da trava, e as regras antigas não encolhem até a trava ligada.
+- **D-970:** "não precisa mostrar da onde vem, só pega a oficial da atropic e está tudo bem" (muda o item 1 do Adendo 5).
+- **D-971:** a gerente escreve as skills nesta conversa, e depois a trava.
+- **D-972:** os testes das skills com 2 agentes (um com e um sem as skills).
+- **D-973:** na Central, "registrado — só ler" e "responda de novo" no lugar de "a gerente respondeu".
+- **D-974:** os 5 testes antigos da tabela de erros mudam só no que foi acrescentado.
+- **D-975:** "pode" à conferência da trava.
+- **D-976:** "pode" ao fim da tabela de erros (catálogo, GitHub, conferência, marcas, junção).
+- **D-977:** as marcas dos 5 erros confirmadas; os 2 casos em dúvida da lista enxuta são trapaça; "sim" à volta da
+  trava, com a condição de resolver sem criar problema novo.
+- **D-978:** os cartões só para ler da Central marcados como lidos (94); 4 ficam para ele.
+- **D-979:** os consertos do programa só depois de arrumar a casa.
+
+## 4. O que espera ele
+
+**No chat:** "Posso abrir?" (o conferente da volta 2 da trava; item 0.2).
+
+**Na Central, aba "Para você ler", 4 cartões (D-978):**
+- `k0711-inclinacao-conferida` precisa de resposta: "Quer que mexer na inclinação não tire o aviso da lombada?"
+- Três pedem só um "ok": os números que mudaram sozinhos; a página que saiu deitada; a prova dos quadrados brancos.
+
+**Respostas dele de 08/12 esperando a gerente** (coleção `respostas`, `lida: false`; texto exato):
+- `rev-dividir-grade-linha` (Só comentário): "Eu não entendi, você quer dizer que o programa não respeita onde eu
+  delimitei para dividir as páginas?seja mais simples na resposta."
+- `rev-letra-clara-todas` (Só comentário): "No caso quando eu escolho a opção letra clara em fundo escuro e aplico para
+  todas as paginas, essa opção não é aplicada para todas as paginas?"
+- `rev-girar-grade`: "Não: fica como hoje".
+- `rev-usar-em-todas`: "Sim: as quatro fazem como o Cortar (recomendo)".
+- `n0411-caderno-pagina-em-branco`: "Só o número: \"frente: página 61\"".
+- `n0411-inverter-letra-clara` (Só comentário): "No caso se é uma função nova, ela tem que ser bem pensada, porque eu
+  queria poder fazer ela só em paginas inteiras, mas também só onde eu marcar  ou fazer com gravura marcadas para não
+  ser mexida."
+- `b-pdf-desatualizado`: "Como está: \"32 de 134 conferidas\" (recomendo)".
+- `v-capa-aviso` (Só comentário): "Eu acho que esse aviso como o falando uma vez por livro, é meio ruim, eu não consegui
+  pensar em que vezes ele pode aparecer, e nós não temos um jeito automatico de resolver isso né? no caso só temos o
+  jeito manual de adicionar uma pagina a direita da pagina que foi para o lado errado né?"
+- `nm-antes-de-processar`: "Nomes que dizem o que acontece (recomendo)" e o comentário "Está bom nas marcadas devia ser
+  mudado também é um nome muito ruim,".
+
+As 5 escolhas (contando a do `nm-antes-de-processar`) viram decisão no Livro; os 5 comentários (o do `nm-antes-de-processar` e os 4 "Só comentário") pedem resposta na página (CLAUDE.md §10.10 e §11.13), com
+pergunta refeita quando for o caso. Nenhuma muda o programa antes do passo 7 (D-979).
+
+**Ainda na Central, sem pressa:** cerca de 36 cartões "responda de novo" ou sem resposta, todos do programa.
+
+**Ressalva para ele decidir quando ligar a trava:** este PC tem o Claude Code 2.1.282. Nele, um gancho que passa do
+prazo deixa a chamada passar, e o `"onFailure": "block"` só existe a partir da 2.1.295. Atualizar é escolha dele.
+
+## 5. Descobertas e caminhos descartados
+
+- **O gancho do Claude Code:** só a saída 2 barra; o comando da trava (`comum/comando_do_gancho.py`) entra na pasta do
+  projeto pelo `CLAUDE_PROJECT_DIR`, acha o Python da `.venv` (da cópia ou da pasta principal) e transforma qualquer
+  saída diferente de 0 em 2. Roda no Git Bash, como o Claude Code roda.
+- **No Windows do GitHub, a pasta temporária fica dentro de um repositório git** (erro E13). Teste que precisa de "fora
+  de um repositório" usa `GIT_CEILING_DIRECTORIES` e uma referência que não pode existir.
+- **A saída de erro em UTF-8 no Windows** precisa de `reconfigure` no `__main__`, senão a conferência da peça 23 falha.
+- **No Bash deste PC, `cat <<'EOF'` estraga barra invertida** (`\\` vira `\`, `\b` vira backspace). Arquivo Python com
+  barra invertida se escreve com a ferramenta de escrever arquivo ou com um `.py` no rascunho.
+- **Os testes das skills (D-972):** o agente sem skills foi quase tão bem quanto o com skills, porque os dois leram o
+  `CLAUDE.md`, que tem o mesmo conteúdo. Esse teste não mostra a skill sozinha; quem mostra é a prova final. O caso
+  `resposta-pelo-chat` do agente sem skill ficou sujo (viu a resposta esperada). O caso do girar nas pares estava mal
+  escolhido (já respondido, D-666).
+- **A criadora de skills:** a cópia da conta dele no claude.ai (07/12, 517 linhas) é mais nova que a da loja oficial
+  `claude-plugins-official` (03/12, 485 linhas, não instalada).
+- **Editar a página da Central** com `edit_version`: o texto a trocar precisa ser único; trocas grandes falharam, e
+  deram certo partidas em trocas de uma linha.
+- **A peça 20 da trava** lê os campos da Central `arquivo_do_relatorio` e `resumo.blocos`, e confere os três jeitos de
+  gravar (lote `ops`, `collection`+`doc_id`, `batch` com `file_path`).
+- **Teste instável do programa no GitHub:** `test_decisoes_gravura_a_mao[original]` falhou uma vez na rodada 48162359820 e
+  passou ao repetir; anotado na Lista de bugs (`e333e638`), vai para o passo 7.
+- **Descartado:** a trava gravar commit sozinha (D-964 continua: ela escreve, a gerente guarda); repetir E14 e E16 como
+  erros novos (foram ampliados para todo serviço, para não duplicar, E05).
+
+## 6. Erros da gerente e dos agentes nesta sessão (não repetir)
+
+- **Disse que não achava no Livro a resposta dele sobre mudar os testes da tabela, e tomou a D-937 como resposta.** Ele:
+  "3 esssa resposta já foi dada", e depois deu a resposta direta: "Item 3 pode mudar os testes". Procurar na Central e
+  no histórico antes de dizer que falta a resposta.
+- **Falou de "tabela de erros" sem dizer o que é.** Ele: "Que tabelas de erro?". Toda coisa citada vem com uma frase do
+  que é.
+- **Item 4 da lista "Onde estamos" não foi entendido** ("4 não entendi"): era um aviso de que as etiquetas da Central já
+  tinham sido trocadas. Aviso de coisa feita não vai numerado no meio das perguntas.
+- **O conferente da tabela apagou uma pasta fora do projeto** (uma cópia que ele mesmo criou minutos antes, no rascunho
+  da conversa). Contado ao Samuel; a regra (CLAUDE.md §10.9) vai repetida no próximo pedido de conferente.
+- **Um caso de teste das skills mandava perguntar o que ele já tinha respondido** (o girar nas pares, D-666). Caso de
+  teste também se confere no Livro.
+
+## 7. Fora do git, de propósito
+
+- O rascunho desta conversa: `C:\Users\fotog\AppData\Local\Temp\claude\s\687365839121\scratchpad\` (scripts de edição,
+  `falas.txt`, `falas-resp.txt`, `parte51.md`). Apagar só com o "sim" dele.
+- Os rascunhos das conversas anteriores, listados na PARTE -50, continuam lá.
+- A cópia do plano no HD (`D:\programas\EditorImpressao-arquivos\plano-24-09-2026\`) foi igualada à do git neste
+  checkpoint (o `ESTADO-ATUAL.md` de lá estava atrás desde a manhã de 08/12).
+
+## 8. Testes
+
+- **A trava:** 186 testes da trava passam no PC (`tests/test_trava_*.py`). GitHub da ponta `6d69b1a3`: 48162359820
+  verde na segunda tentativa (a primeira falhou no teste instável do programa, seção 5). Antes: 48148086331 falhou em 2
+  testes (E13, consertados em `1354458c`) e 48153556291 passou.
+- **A tabela de erros:** GitHub 48156018209 e 48160289954 verdes; juntada.
+- **O programa:** não mudou. No PC, `test_a_pasta_principal_tem_o_porteiro_ligado` continua falhando de propósito (o
+  porteiro está desligado, D-922).
+
+## 9. Conferência deste checkpoint
+
+Um agente novo conferiu esta parte contra as falas (16:17 a 22:54 UTC), o git, as pontas dos ramos, o Livro (D-960 a D-979), o Adendo 6 e a Lista de bugs. Achou 1 erro, corrigido: a contagem das respostas da seção 4 (eram 5 escolhas e 5 comentários, não 4 e 4). Não pôde conferir os textos das 9 respostas (lidos pela gerente direto no banco da Central) nem a versão do `onFailure` (vem da leitura da documentação dos ganchos, PARTE -50 §5).
+
+## 10. Próximo passo recomendado
+
+Com o "pode" dele, abrir o conferente novo da volta 2 da trava; enquanto ele roda, ler e responder as 9 respostas da
+Central, se ele disser "respondi".
+
+## 11. Como rodar
+
+- Testes da trava: `.venv\Scripts\python.exe -m pytest tests -q -k trava` na cópia `trava-pecas-2026-12-08`.
+- A trava pela linha de comando: `.venv\Scripts\python.exe -m regras_dos_agentes.trava <gancho|pode|montar|entregar|fechar|parar>`.
+- A tabela de erros: `.venv\Scripts\python.exe -m regras_dos_agentes.erros conferir`.
+- O GitHub: `gh workflow run "Testes no Windows" -R Samuel-Bottini-BR/EditorImpressao --ref claude/list-server-files-gkos8v -f ramo=<ramo>`.
+- As falas: `python -I C:\Users\fotog\.claude\scripts\falas_da_conversa.py --todas --desde <UTC>`.
 
 ---
 

@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 08/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -51](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O plano que manda é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`, com os Adendos 4, 5 e 6). Ramo único `obra-2026-10-26` (`e333e638`). Nenhuma linha do programa do Kaique mudou desde 01/12; os consertos dele só depois de arrumar a casa (D-979).
+> - **A trava em peças (passo 2) está escrita** pela gerente (D-968) no ramo `trava-pecas-2026-12-08` (`6d69b1a3`): 23 conferências, 11 peças comuns, 186 testes passando, GitHub 48162359820 verde. A conferência (`6359f15a`) deu NÃO ESTÁ PRONTO (4 graves, 4 médios, 7 pequenos); todos consertados na volta 2 (D-977). **Falta:** o conferente novo da volta 2 (esperando o "pode" dele no chat), o teste dele, e só então ligar a trava e o porteiro.
+> - **As 7 skills (passo 4) estão escritas e testadas** (D-969 a D-972) no ramo `skills-2026-12-08` (`70402b19`), não juntadas. Falta o conferente e a prova final. As regras antigas só encolhem depois da trava ligada.
+> - **A tabela de erros foi juntada** (`02870c41`): 37 erros e 4 trapaças, marcas confirmadas (D-974, D-976, D-977).
+> - **A Central:** etiquetas "registrado — só ler" e "responda de novo" (D-973); 94 cartões só para ler marcados como lidos, 4 ficam para ele (D-978); 9 respostas dele de 08/12 esperam a gerente.
+> - Continuam parados: o girar com a capa aberta, os 4 do "Tirar o fundo", os 40 consertos esperando o olho dele, os 2 defeitos da caixinha "Testes à distância" (passo 7), e as pastas temporárias (só com o "sim" dele).
+>
+> **Antes (08/12, tarde), já superado:**
 > **Onde o projeto está em 08/12/2026 (vale sobre tudo abaixo; detalhe na [PARTE -50](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O plano que manda é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`, agora com os Adendos 4 e 5). Ramo único `obra-2026-10-26`. Nenhuma linha do programa do Kaique nem de `regras_dos_agentes/` mudou desde 01/12; última rodada inteira verde: GitHub 46751927724 (01/12).
 > - **Passo 2, a trava: a receita está pronta e aprovada.** A lista enxuta passou por sete rodadas, cada uma conferida por agente novo; ele deu o "sim" (D-954) e mudou para **uma peça por conferência**, com chamador e teste do chamador (D-957), mais três peças novas (D-956). A receita é a volta 7 (`80f69ee6`) com `passo2-enxuto/para-a-ordem-do-escritor.md`.

@@ -198,3 +198,12 @@ filtro, mudar tela, pôr ou tirar controle, mudar formato dos dados, mexer no de
   precisa do "pode" dele; o conferente que critica plano usa Opus alto. As instruções do passo 4 estão no Adendo 5 (D-963).
 - **A gerente escreve a trava (08/12/2026, D-968):** "vamos escrever a trava já, de vez um subagente escrever ela, você
   mesmo esceve". Vale para esse trabalho no lugar do CLAUDE.md §10.1.
+
+## 08/12/2026, tarde e noite: trava e skills ao mesmo tempo, a tabela de erros, a Central ([PARTE -51](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §3)
+
+- **Trava e skills ao mesmo tempo (D-969, Adendo 6):** "da para escrever a trava e as skills junto?" · "no caso, ao mesmo tempo". A skill da ordem de serviço fica para depois da trava; o `CLAUDE.md` e `.claude/agents/` não encolhem até a trava ligada.
+- **A criadora de skills (D-970):** "não precisa mostrar da onde vem, só pega a oficial da atropic e está tudo bem". As skills escritas pela gerente (D-971) e testadas com 2 agentes, com e sem as skills (D-972).
+- **A Central (D-973, D-978):** etiquetas "registrado — só ler" e "responda de novo"; os cartões só para ler são marcados como lidos pela gerente, e os que têm pergunta da gerente ficam para ele.
+- **A tabela de erros (D-974, D-976, D-977):** testes antigos mudam só no acréscimo; os 5 erros com marca confirmada; os 2 casos em dúvida da lista enxuta são trapaça.
+- **A volta da trava (D-977):** "ela vai resolver o problema sem criar novos?" A gerente: não dá para garantir; reduz com teste que repete cada prova do conferente antes do conserto, conserto na causa num lugar só, todos os testes e o GitHub, e um conferente novo que procura problema novo.
+- **Os consertos do programa só depois de arrumar a casa (D-979):** "6 isso é só quando terminar de arrumar a casa".
