@@ -934,7 +934,7 @@ Sem perda de texto, mas com defeito à vista (o mesmo da "faixa cinza" que a vol
 linha de tabela nas páginas 4 (Tabela 2, a 9), 6 (Tabela 3, a 14), 16 e 17 (Tabela 6), 30 (Tabela 12), 49 (Tabela 27,
 M10), 68 (Tabela 37, caso 1), 70 (caso 4, variante c), 71 (caso 5, variante c) e 72 (caso 5, variante h); o texto
 continua legível por baixo. Páginas quase vazias (o resto de uma tabela ou de um parágrafo, por causa das quebras de
-página do relatório): 2, 5, 43, 50, 63 e 74, sem perda.
+página do relatório, ou de uma linha de tabela que não coube): 2, 8, 43, 50, 63 e 74, sem perda.
 
 **O que isso quer dizer:** o defeito é do programa que grava os três formatos (`relatorio.py`, fora do Pode mexer; está na
 Lista de bugs, 07/12). Não mexi nele nem tentei contornar. O Samuel lê pelo `.html`; o `.pdf` não vai a ele enquanto o
