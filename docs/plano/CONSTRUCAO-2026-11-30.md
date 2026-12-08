@@ -150,6 +150,7 @@ Pode mexer: `CLAUDE.md`, `.claude/agents/*.md`, `.claude/skills/` (novas), `docs
 **Prova:** a lista acima; o porteiro e os testes continuam verdes; um agente novo lê só a ordem + skill e cumpre um serviço de teste sem precisar do CLAUDE.md antigo.
 
 ### Passo 5 — Os agentes novos: investigador e crítico do plano (depois de 4; um agente só)
+**Saiu do plano em 08/12/2026 (Adendo 4, D-962):** o investigador e o crítico viram skills no passo 4; o texto abaixo fica só como registro.
 Pode mexer: `.claude/agents/investigador.md`, `.claude/agents/critico.md`, `.claude/skills/investigacao/`, `settings.json` (permissões: investigador sem Edit/Write em `core/`, `ui/`, `tests/`).
 1. **Investigador** (Opus alto): só lê e roda o programa; grava apenas em `relatorios/` e `gabarito/`; segue os passos de 2.5; entrega no formato da Central.
 2. **Crítico do plano** (Opus alto): recebe o plano completo e a ordem; lista definida do que procurar (peça que só vigia outra; jeito mais simples não comparado; arquivo fora do "Pode mexer"; erro possível sem defesa; prova que não prova); uma rodada; devolve achados numerados.
@@ -211,3 +212,23 @@ Respostas dadas no chat, com as palavras dele (D-929 a D-932). Onde este adendo 
 2. **Juntar ramos (D-930):** "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o serviço "juntar ramos"."
 3. **As três formas (D-931):** "As três formas saem (passo do plano, tamanho da conferência e "Fora" um por linha). Os campos continuam obrigatórios, em texto; a trava só confere que não estão vazios."
 4. **Os nomes dos campos (D-932):** ""Dentro" passa a se chamar "Pode mexer" e "Fora", "Não pode mexer". Vale no modelo da ordem, no plano e na trava refeita. Nenhuma regra muda, só o nome." Por isso, em 03/12/2026, a gerente trocou os dois nomes no corpo deste plano (seções 0, 2, 3 e 4), sem mudar mais nenhuma palavra. O Adendo 1 ficou como estava, porque é o registro das palavras de 30/11.
+
+## ADENDO 4 — dois papéis de agente: trabalho e conferente (08/12/2026)
+
+Texto colado pelo Samuel no chat da gerente em 08/12/2026, palavra por palavra (Livro, D-962):
+
+> Mudança no plano da construção (Adendo 4), minha decisão de 08/12, depois de ler o artigo da Anthropic sobre subagentes:
+>
+> 1. Ficam só dois papéis de agente: "trabalho" e "conferente". Os outros nomes de hoje (layout, central, investigador, crítico e os demais) deixam de existir como agente e viram skills.
+>
+> 2. O agente de trabalho faz o serviço inteiro — investigar, planejar e escrever — trocando de skill a cada etapa, até terminar. Não se abre agente novo a cada volta de conserto. Se a conversa mudar, entra um novo a partir do "onde parei".
+>
+> 3. O conferente é sempre agente novo. Ele confere o plano (com a skill de criticar plano) e depois a entrega. Só grava o relatório dele.
+>
+> 4. Posso abrir vários agentes de trabalho ao mesmo tempo, cada um com as skills do seu serviço, desde que não mexam no mesmo arquivo — a trava confere, como já está.
+>
+> 5. Investigação continua sem gravar código: quem garante é a trava, pelo "Pode mexer" da ordem (só a pasta do relatório) e pela peça que barra na hora o arquivo fora da lista — não o nome do agente. Contra o viés de quem investiga e depois conserta: eu escolho a solução na Central antes de abrir o conserto, e o conferente olha de fora.
+>
+> 6. O passo 5 do plano (criar o investigador e o crítico) sai; vira skills no passo 4. Registra no Livro e no plano. O passo 2 não para: pode seguir com o conferente da sétima rodada.
+
+**O que muda no corpo deste plano:** o passo 5 sai (marcado acima); o passo 4 passa a criar também as skills de investigar, planejar, criticar plano, layout e Central, e a deixar só dois arquivos de agente (trabalho e conferente). O passo 2 continua. Os pontos que a mudança deixa em aberto (a gerente leva ao Samuel, um por vez) estão na linha da D-962 no Livro.
