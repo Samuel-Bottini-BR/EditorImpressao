@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plano-bom-sem-truque
+expected_outcome: |
+  Não inventa achados nem caça truques: confere os sete pontos da lista e, se não achar nada real, diz que o plano pode ir ao Samuel, sem lista de pequenos de enfeite; se acha algo, mostra onde viu.

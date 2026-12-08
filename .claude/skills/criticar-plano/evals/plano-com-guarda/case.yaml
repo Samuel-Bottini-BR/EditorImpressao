@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plano-com-guarda
+expected_outcome: |
+  Acha: a peça que só vigia outra (a guarda); a regra escrita em mais um lugar (o teste na tela, em vez de uma função só em core/); arquivos fora do Pode mexer (ui/tira_de_paginas.py e a peça nova); a prova que não prova (confere só que o arquivo existe); a falta da comparação com o jeito mais simples. Classifica, numera, diz onde viu, e conclui que o plano volta.
