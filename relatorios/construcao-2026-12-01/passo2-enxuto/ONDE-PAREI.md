@@ -998,3 +998,145 @@ as duas mais discutíveis estão nas ressalvas, para a gerente decidir se viram 
 - As pastas `volta3\`, `volta4\`, `volta5\`, `conf-volta3\`, `conf-volta4\` e `conf-volta5\` ao lado são de outros
   agentes: não mexi.
 - Dentro da cópia, fora do git: `lista-enxuta.pdf` (o `.gitignore` tira `*.pdf`).
+
+
+---
+
+# Volta 7 (08/12/2026) — a trava em peças, as três ideias novas e os casos a cobrir
+
+Agente: pesquisador **novo** (Opus 5.5, esforço alto; D-958). Não fiz as voltas 1 a 6 nem as conferências; começo por esta
+ficha (D-815). Cópia `D:\programas\EditorImpressao\.claude\worktrees\passo2-enxuto-volta7`, ramo
+`passo2-enxuto-volta7-2026-12-08`, partida `ec792c8c` (a ponta da conferência da volta 6). Ordem:
+`relatorios/construcao-2026-12-01/passo2-enxuto/ORDEM-volta7.md` (lida na pasta principal, só leitura). Continua a ordem
+`passo2-enxuto/ORDEM-conferencia-volta6.md`, a última da fila. Nada de código muda; nenhuma junção; nada apagado.
+
+## Situação agora (volta 7)
+
+Lendo e escrevendo: ver "Situação (fim da volta 7)", no fim desta seção, quando houver.
+
+## Prova de leitura (volta 7)
+
+Linhas contadas com `wc -l`.
+
+| arquivo | linhas | quanto li |
+|---|---|---|
+| `passo2-enxuto/ORDEM-volta7.md` (pasta principal) | 159 | inteira |
+| `passo2-enxuto/ORDEM-volta6.md` (pasta principal) | 114 | inteira |
+| `passo2-enxuto/casos-a-cobrir.md` (pasta principal) | 108 | inteiro |
+| `.claude/agents/pesquisador.md` | 136 | inteiro |
+| `CLAUDE.md` | 864 | inteiro (veio no começo da conversa; conferi os títulos no arquivo) |
+| `memoria/INDICE.md` | 122 | inteiro |
+| `passo2-enxuto/lista-enxuta.md` em `ec792c8c` | 983 | inteiro, em cinco partes (1-160, 160-359, 359-618, 619-818, 819-983) |
+| `passo2-enxuto/ONDE-PAREI.md` em `ec792c8c` | 1.000 | inteiro, em três partes (1-400, 400-809, 810-1000) |
+| `passo2-enxuto/conferencia-volta6.md` em `ec792c8c` | 222 | inteira |
+| `regras_dos_agentes/ordem.py` em `18e37637` (por `git show`) | 1.869 | os trechos que as peças comuns e as ideias pedem: as importações (40-62), a lista das funções e constantes (por busca), o `Resultado` e o `PedidoDoAgente` (505-546), o gancho (1477-1549) |
+| `.claude/settings.json` em `18e37637` | 16 | inteiro (o gancho de hoje: `PreToolUse`, `Task\|Agent\|Workflow\|ArtifactData`, prazo de 60 s, sem `onFailure`) |
+| `docs/plano/DECISOES.md` (pasta principal) | 1.248 | o cabeçalho (1-30); D-815, D-891, D-894, D-897, D-907 e D-910 a D-958, as linhas inteiras |
+
+A mais, por precisar: no ramo único (`obra-2026-10-26`), a lista das funções de `regras_dos_agentes/livro.py` (75, e o
+comentário do começo, 1-20), `conversa_com_o_git.py` (340) e `repositorio_de_prova.py`, e a linha de `formulario.vazio`:
+as peças comuns que já existem; a linha do `pytest` da rodada do GitHub (`.github/workflows/testes-windows.yml` no ramo
+`claude/list-server-files-gkos8v`: a suíte é `tests/test_*.py`), para saber onde os testes das peças precisam morar; o
+tamanho dos arquivos de teste da trava em `18e37637` (`tests/test_ordem*.py`); a versão do Claude Code deste PC
+(`claude --version`: 2.1.282). E a documentação do Claude Code (abaixo).
+
+**Não li:** `docs/plano/ESTADO-ATUAL.md` e `PLANO-DEFINITIVO.md` (o papel pede; a ordem não, e nada aqui é imagem nem tela);
+`conferencia.md` e as conferências das voltas 2 a 5 (nenhum ponto desta volta as cita; as voltas anteriores as leram); o
+resto do `ordem.py` (as voltas 2 e 3 e as conferências leram inteiro; a conta nova parte da Tabela 12, que já é bloco a
+bloco); `erros.json` e o catálogo (a ordem não pede mexer nos erros; as três peças novas citam erros pelo nome da Tabela
+19); os três projetos públicos (a ordem diz "só se uma das três ideias pedir": as três já estão descritas na Tabela 25 com
+as linhas deles, e nenhuma linha deles entra, D-927).
+
+### A documentação dos ganchos do Claude Code (CLAUDE.md §11.12, ponto 6)
+
+Lida em 08/12/2026, baixada como texto para a pasta temporária (nada no projeto): `https://code.claude.com/docs/en/hooks.md`
+(a referência inteira; li as partes "Hook lifecycle", "Hook locations", "Matcher patterns", "Hooks in skills and agents",
+"Disable or remove hooks", "Common input fields", "Exit code output" inteira, "Timeouts", "Block the action when a hook
+fails", "Failed hooks on Windows without Git Bash", "Exit code 2 behavior per event", "JSON output", "SessionStart",
+"PreToolUse" com as entradas de `Write`, `Edit` e `Agent` e a "decision control", "SubagentStart", "SubagentStop",
+"ConfigChange") e `https://code.claude.com/docs/en/sub-agents.md` (as partes do diretório de trabalho, dos ganchos nos
+subagentes e de "Let subagents spawn their own subagents"). A documentação é a de hoje: cita versões até a 2.1.329; **este
+PC tem a 2.1.282**. O que está marcado "versão" abaixo pede uma versão mais nova do que a deste PC.
+
+**O gancho antes de cada ferramenta (`PreToolUse`), para abrir agente e para editar arquivo (peças 1 a 21 e 22):**
+
+- **Deu certo (passa):** saída 0. A ferramenta segue.
+- **Recusou:** saída 2; a saída de erro vai ao Claude como o motivo ("Exit code 2": "Blocks the tool call"; "Claude sees
+  the stderr message as the denial reason"). Ou saída 0 com o JSON `permissionDecision: "deny"`. Se vários ganchos
+  respondem, "deny" vence ("precedence is `deny` > `defer` > `ask` > `allow`").
+- **Falhou (o programa quebrou, saída 1, não achou o Python, JSON inválido):** a ferramenta **segue** ("Non-blocking error:
+  [...] The action proceeds"). Por isso o comando de hoje transforma toda saída diferente de 0 em 2 (o `[ "$r" -eq 0 ] ||
+  exit 2` do `.claude/settings.json` parado). **Versão 2.1.295 ou mais nova:** com `"onFailure": "block"`, a falha barra
+  ("With "block" set, a failure does what exit code 2 does"). No Windows **sem** Git Bash, a falha de um gancho escrito
+  como linha de comando barra mesmo sem o campo.
+- **Passou do prazo:** a ferramenta **segue** ("a timed-out [...] hook doesn't block the tool call, except for hooks whose
+  failure blocks the action"). O prazo padrão é 600 s; o de hoje é 60 s. Só com `onFailure: "block"` (versão) o prazo
+  vencido barra. **Neste PC (2.1.282) o prazo vencido deixa passar.**
+- **Agente de dentro de outro agente:** os ganchos do `settings.json` do projeto "also run inside subagents", e a entrada
+  traz `agent_id` e `agent_type` ("the input carries the `agent_id` and `agent_type` [...] that identify the subagent"). O
+  gancho da conversa principal não traz `agent_id`. Por padrão um subagente pode abrir subagentes "up to three layers
+  below the main conversation" (sub-agents, "Let subagents spawn"); os nossos papéis não têm a ferramenta (D-793). Se um
+  tiver, o pedido de abrir dele chega ao mesmo gancho, com o `agent_id` dele.
+- **O que o gancho de editar recebe:** `tool_input.file_path`, "always absolute", e no Windows "with backslash separators"
+  (Write e Edit; o `NotebookEdit` existe, a documentação o cita entre as ferramentas que editam, sem tabela de campos).
+- **O que ele NÃO vê:** o que o `Bash` e o `PowerShell` gravam. Para esses, o gancho recebe só o texto do comando; a
+  documentação manda usar `FileChanged` para "a specific file changes on disk, whatever wrote it", e diz que ele roda
+  "after the change" e "can't block the write". **Por isso a peça 22 só barra na hora o que passa pelas ferramentas de
+  editar: é "pela metade" (pergunta 1 da volta 7).**
+- **De qual ordem é a edição:** a entrada não diz. O subagente "starts in the main conversation's current working
+  directory" (sub-agents): o `cwd` do gancho não aponta a cópia do agente. O que a documentação dá é o `agent_id`; e o
+  gancho `SubagentStart` recebe o mesmo `agent_id` e o `agent_type` quando o agente nasce ("SubagentStart hooks receive
+  `agent_id` [...] and `agent_type`"), mas "can't block subagent creation". A ligação "este `agent_id` é da ordem X" a trava
+  tem de fazer sozinha (seção 11 do relatório, peça 22).
+
+**O gancho do começo da conversa (`SessionStart`; peça 23):**
+
+- **Quando roda:** "When a session begins or resumes": no começo, ao retomar, depois de `/clear` e depois de compactar
+  (matcher `startup`, `resume`, `clear`, `compact`, `fork`). **Não roda nos agentes:** para eles há o `SubagentStart`.
+- **Deu certo:** o texto que ele escreve vai ao Claude ("adds plain-text stdout as context that Claude can see and act
+  on"), e o `systemMessage` do JSON aparece para quem usa ("Warning message shown to the user").
+- **Recusou ou falhou:** não barra nada ("SessionStart | No | Shows stderr to user only"; "If a `SessionStart` [...] hook
+  exits with code 2, the session [...] proceeds"). Ele só avisa.
+- **Ganchos desligados:** `"disableAllHooks": true` desliga todos, e aí ele também não roda; o que o administrador põe
+  (`allowManagedHooksOnly`) barra os ganchos do projeto todos juntos. Dedução minha disso: se o `SessionStart` do projeto
+  rodou, os ganchos do projeto estão ligados nesta conversa.
+- **Mudança no meio da conversa:** "Direct edits to hooks in settings files are normally picked up automatically by the
+  file watcher": quem apagar o gancho no meio da conversa o desliga dali em diante, e a linha do começo não vê isso. Um
+  gancho `ConfigChange` pode barrar essa releitura ("exit with code 2 or return `"decision": "block"`"), mas isso não foi
+  pedido (fica dito, não proposto).
+- **No agente:** o `SubagentStart` "can't block", e o que ele devolve em `additionalContext` vai ao contexto do agente.
+
+**O gancho de abrir agente, o que ele recebe (`Agent`):** `prompt`, `description`, `subagent_type`, `model`. Não recebe o
+`agent_id` que o agente vai ter (esse só aparece no `SubagentStart` e depois).
+
+## Decisões que esta tarefa precisa cumprir (palavras dele, copiadas da ordem e do Livro)
+
+- **D-958** (08/12), à pergunta "Posso abrir o agente?": "pode" (o "pode" a esta ordem).
+- **D-957** (08/12): "Uma mudança em relação ao relatório: até aqui a lista enxuta foi planejada como uma trava só, um
+  arquivo (ordem.py menor). Decidi que não: a trava nova é uma peça por conferência — cada conferência num arquivo pequeno
+  e separado, com o seu teste tem que barrar / não pode barrar do lado, mais um chamador que chama todas, com um teste
+  próprio que confere que o chamador chama todas as peças da pasta. [...] Isso muda a conta do tamanho (hoje feita bloco a
+  bloco de um arquivo só) e o 'onde mora' de cada conferência. Refaz as duas no relatório antes de levar à Central, e a
+  ordem do escritor já nasce com essa divisão"
+- **D-956** (08/12): "Coloca as três ideias: 1, 3 e 8." · "As três ideias novas são três peças a mais, do mesmo jeito."
+  (as três, pela linha do Livro: a ordem não muda depois do "pode"; arquivo fora do "Pode mexer" barrado na hora; toda
+  conversa começa com uma linha provando que a trava está ligada).
+- **D-953** (08/12): "Fica a 1. Os 6 entram na lista como casos a cobrir e na ordem do escritor como exigência, cada um com
+  o seu teste tem que barrar / não pode barrar. A aba já vem com o bloco fechado das seções e tabelas"
+- **D-954** (08/12): "Sim à lista (sugestão)". **D-955** (08/12): "Vão para a tabela de erros (sugestão)".
+- **D-927** (02/12): "é régua, não cópia. Nenhuma linha de código deles entra no nosso repositório."
+- **D-947, D-949, D-945, D-935 a D-939, D-929 a D-932, D-924, D-925, D-894, D-897, D-918, D-928, D-891, D-907, D-815:** as
+  linhas inteiras no Livro (lidas).
+
+## O que já está escolhido e testado aqui
+
+A tabela dos 34 erros (D-920, D-921); as respostas de 03/12, 07/12 e 08/12 (D-929 a D-932, D-935 a D-939, D-945, D-947,
+D-949, D-953 a D-957). As 20 conferências e as regras da fila ficam como estão: esta volta muda **onde** moram e quanto
+medem, e não **o que** conferem, salvo a variante k (caso 1, D-953). Nada disso muda aqui: só esta pasta é gravada.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa do Kaique nem no PDF dos livros: é um relatório sobre a trava dos agentes, que ainda não está ligada.
+O que o Samuel vê, depois da conferência desta volta: a aba "Trava dos agentes: a lista enxuta" da Central regravada pela
+gerente, com o bloco fechado das seções e tabelas, o que mudou desde o "sim" (D-954) e a pergunta desta volta. Ele lê pelo
+`.html`; o `.pdf` não vai a ele enquanto o defeito do `relatorio.py` existir.
