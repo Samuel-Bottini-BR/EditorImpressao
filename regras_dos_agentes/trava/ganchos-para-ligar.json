@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task|Workflow|Edit|Write|NotebookEdit|MultiEdit|ArtifactData|mcp__claude-artifacts__db_write|mcp__claude-artifacts__db_str_replace",
+        "hooks": [
+          {"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" -m regras_dos_agentes.trava gancho", "timeout": 120}
+        ]
+      }
+    ],
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" -m regras_dos_agentes.trava gancho", "timeout": 180}]}
+    ],
+    "SubagentStart": [
+      {"hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" -m regras_dos_agentes.trava gancho", "timeout": 180}]}
+    ]
+  }
+}

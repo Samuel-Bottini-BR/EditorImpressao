@@ -28,6 +28,7 @@ class Projeto:
         self.repo.escrever(".claude/agents/implementador.md", "---\nname: implementador\n---\n")
         self.repo.escrever(".claude/agents/verificador.md", "---\nname: verificador\n---\n")
         self.repo.escrever("regras_dos_agentes/exemplo.py", "X = 1\n")
+        self.repo.escrever("CLAUDE.md", "# regras de prova\n")
         self._gravar_livro()
         self.partida = self.repo.commit("base")
         git._rodar_para_escrever(self.raiz, "branch", "-M", ordens_que_contam.RAMO_UNICO)
