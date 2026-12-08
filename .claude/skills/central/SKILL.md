@@ -54,10 +54,14 @@ está parado desde 26/10/2026; hoje se grava direto no banco, documento por docu
 - **"Ainda não entendi" não é resposta**, mas conta como respondida por ele enquanto espera a gerente (fica verde e sai
   do número da aba). Quando a gerente grava `gerente`/`gerenteEm` mais novos que o `em` dele, a pergunta volta sozinha
   como "responder de novo". Refaça também a pergunta e os prints na Conferência.
+- **No segundo "não entendi" na mesma pergunta**, não mande outra explicação: pergunte no chat qual parte não
+  ficou clara (CLAUDE.md §11.13; o mesmo da skill `perguntar-ao-samuel`).
 
 ## Quando ele responde no chat uma pergunta da Central
 
-Grave no item, com as palavras exatas dele, marcado `respondidaPeloChat: true` e uma linha em `conversa`
+Grave no documento da resposta (`respostas/<id da pergunta>`), com as palavras exatas dele em `comentario`, marcado
+`respondidaPeloChat: true`, com uma linha em `conversa` e com `gerente`, `gerenteEm` e `lida: true` como numa resposta
+qualquer
 ("Respondida pelo chat do Claude Code (data): ..."), e diga a ele numa linha onde gravou (plano da construção, 2.14).
 
 ## Quando ele pede "me ajuda a responder as perguntas paradas da Central"

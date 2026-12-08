@@ -110,3 +110,20 @@ chat, o detector "10 de 10" de 30/07, a publicação que parou depois de liberar
 ## Perguntas para o Samuel
 
 Nenhuma.
+
+## Depois dos testes (08/12, D-972)
+
+Os 14 casos rodaram com 2 agentes (com e sem as skills); a página do resultado é `testes/resultado-dos-testes.html`.
+O agente sem skills foi quase tão bem, porque os dois leram o `CLAUDE.md`, que tem o mesmo conteúdo: este teste não
+mostra a skill sozinha; a prova final (D-963, item 6) mostra. O caso `resposta-pelo-chat` do agente sem skill ficou
+sujo (ele viu sem querer a resposta esperada) e não conta. O caso `pergunta-do-girar-nas-pares` estava mal escolhido
+pela gerente: a pergunta já tinha resposta (D-666), e a skill fez o agente não perguntar.
+
+Acertos feitos pelo que os testes acharam:
+- `central`: no segundo "não entendi", perguntar no chat (era contradição com a `perguntar-ao-samuel`); e onde gravar a
+  resposta dada no chat (o documento em `respostas/`).
+- `tela-do-programa`: a pasta de dados separada (regra de 29/09/2026, `pasta_de_dados_dos_scripts.py`).
+
+Ficou de fora, sem fonte (não vira regra nova, D-963 item 2): como evitar que a janela pisque na tela do Samuel ao
+abrir, antes de ir para fora da tela. Se for preciso, vira pergunta. Também anotado: nenhuma página de faixa preta está
+em `gabarito/lista.json` (as páginas estão em `memoria/bugs.md`); é do gabarito, não da skill.

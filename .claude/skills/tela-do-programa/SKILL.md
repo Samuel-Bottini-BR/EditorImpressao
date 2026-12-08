@@ -25,6 +25,10 @@ Teste com peça de mentira não prova o que mexe no Windows: só conta rodando d
 ## Como pilotar sem atrapalhar o Samuel
 
 - **Abra uma instância nova** do programa (`.venv\Scripts\pythonw.exe main.py`). Nunca use a janela que ele está usando.
+- **Pasta de dados separada:** o teste nunca grava na pasta de dados de verdade do Samuel
+  (`%LOCALAPPDATA%\EditorImpressao`: os livros abertos, o histórico, as configurações, o `erros.log`; regra de
+  29/09/2026). O pytest já cuida disso (`tests/conftest.py`); script de teste que abre a janela chama
+  `isolar_pasta_de_dados("<nome>")` (de `pasta_de_dados_dos_scripts.py`) antes de abrir qualquer coisa.
 - **Só feche o que você mesmo abriu**, pelo identificador do seu próprio processo (o `Popen`) ou por um grupo do Windows
   criado na hora. Nunca por um número lido de uma lista de processos, nem pela lista de quem abriu quem: o Windows
   reaproveita números, e foi assim que o Explorador dele foi fechado em 25/11/2026. Ao terminar, feche a sua janela com
