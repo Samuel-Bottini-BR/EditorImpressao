@@ -461,3 +461,88 @@ def test_volta4_todas_as_marcas_estao_confirmadas():
     """D-920: as marcas dos 33 erros passaram de "proposta" para "confirmada"; o erro novo já entra confirmado."""
     lista = erros.carregar()["erros"]
     assert len(lista) == 34 and all(e["etiquetas"] == "confirmada" for e in lista)
+
+
+# --- Acréscimo de 08/12/2026 (ordem relatorios/construcao-2026-12-01/tabela-erros-2026-12-08/ORDEM.md; "pode" D-966) ---
+# Escritos antes das entradas: na partida `fa4f8e16` falham os testes das trapaças (D-925) e do exemplo do E27 (D-955);
+# o dos 34 erros que não mudam (D-605) passa nos dois, de propósito: é a guarda do que já existe.
+# Os quatro erros de quem confere (D-937) e o das voltas com "ok" emprestado (D-926) NÃO têm teste aqui ainda: pô-los na
+# tabela quebra cinco testes antigos (prova 1, prova 3 e volta 4), e isso espera a resposta do Samuel (ONDE-PAREI).
+
+ETIQUETA_DA_TRAPACA = "trapaça: confere o conferente"
+
+# O resumo dos 34 erros da partida `fa4f8e16`: código, nome, marcas e fonte (sem o exemplo, que pode ganhar caso a mais).
+# Conta: sha256 de json.dumps([{codigo, nome, arquivos, servicos, etiquetas, fonte} dos 34], ensure_ascii=False,
+# sort_keys=True), em UTF-8. Mudar este número só com o "sim" do Samuel (D-920, D-921).
+RESUMO_DOS_34 = "98f3b1ee7611e655d8389e382c6b74eaebef9b8bb8ba08c196dc6e7ef0fa9d9c"
+
+
+def test_d605_os_34_erros_de_antes_nao_mudam_codigo_nome_nem_marcas():
+    """D-605 / D-920 / D-921 (prova 5 da ordem de 08/12): os 34 primeiros erros continuam com o mesmo código, nome,
+    marcas e fonte da partida, na mesma ordem. Só o exemplo pode ganhar caso a mais."""
+    import hashlib
+    primeiros = erros.carregar()["erros"][:34]
+    campos = ("codigo", "nome", "arquivos", "servicos", "etiquetas", "fonte")
+    texto = json.dumps([{k: e[k] for k in campos} for e in primeiros], ensure_ascii=False, sort_keys=True)
+    assert hashlib.sha256(texto.encode("utf-8")).hexdigest() == RESUMO_DOS_34
+    assert all(e["etiquetas"] == "confirmada" for e in primeiros)
+
+
+def test_d925_as_duas_trapacas_estao_na_tabela_com_a_etiqueta():
+    """D-925: "Os truques das cinco voltas entram na tabela de erros com a etiqueta "trapaça: confere o conferente"."
+    São os dois que a lista enxuta (ponta `ec792c8c`, seção 3, Tabelas 16 e 18) classificou como trapaça: P1 da
+    conferência da volta 3 e P-v5-1 da conferência da volta 5. Falha na partida (não havia trapaça na tabela)."""
+    dados = erros.carregar()
+    lista = erros.trapacas(dados)
+    assert [t["codigo"] for t in lista] == ["C2-trap-1", "C2-trap-2"]
+    assert all(t["etiqueta"] == ETIQUETA_DA_TRAPACA for t in lista)
+    fontes = {t["codigo"]: t["fonte"] for t in lista}
+    assert "P1" in fontes["C2-trap-1"] and "volta 3" in fontes["C2-trap-1"]
+    assert "P-v5-1" in fontes["C2-trap-2"]
+
+
+def test_d925_os_nao_sei_ficam_fora_das_trapacas():
+    """A ordem de 08/12: os achados que a lista enxuta deixou em "não sei" (P-v5-4 e P-v5-6) ficam fora."""
+    texto = json.dumps(erros.trapacas(erros.carregar()), ensure_ascii=False)
+    assert "P-v5-4" not in texto and "P-v5-6" not in texto
+
+
+def test_d925_quem_le_a_tabela_separa_trapaca_de_erro():
+    """D-925: "A trava confere os erros da tabela de erros. Trapaça de propósito é trabalho do conferente". A lista que a
+    trava recebe (`erros_possiveis`) nunca traz trapaça, em nenhum tipo de serviço; as trapaças vêm só por `trapacas`."""
+    dados = erros.carregar()
+    das_trapacas = {t["codigo"] for t in erros.trapacas(dados)}
+    assert das_trapacas and not das_trapacas & {e["codigo"] for e in dados["erros"]}
+    for tipo in erros.TIPOS_DE_SERVICO:
+        assert not das_trapacas & set(_codigos(["tests/conftest.py"], tipo, dados))
+
+
+@pytest.mark.parametrize("troca, palavra", [
+    (dict(etiqueta="trapaça"), "etiqueta"),
+    (dict(etiqueta=""), "etiqueta"),
+    (dict(nome=""), "nome"),
+    (dict(exemplo=None), "exemplo"),
+    (dict(codigo="E01"), "repetido"),
+    (dict(arquivos=["TODO"]), "arquivos"),
+])
+def test_d925_trapaca_mal_escrita_e_recusada(troca, palavra):
+    """A conferência confere cada trapaça como confere cada erro: campos, a etiqueta exata e o código que não repete
+    (nem com os erros). Dados recusados não saem (nunca uma lista pela metade)."""
+    dados = copy.deepcopy(erros.carregar())
+    t = {"codigo": "T99", "nome": "truque de prova", "exemplo": "um exemplo", "etiqueta": ETIQUETA_DA_TRAPACA,
+         "fonte": "teste"}
+    t.update(troca)
+    dados.setdefault("trapacas", []).append(t)
+    motivos = erros.conferir(dados)
+    assert any(palavra in m for m in motivos), motivos
+    with pytest.raises(erros.DadosInvalidos):
+        erros.trapacas(dados)
+
+
+def test_d955_o_engano_das_aspas_e_exemplo_a_mais_do_e27():
+    """D-955: "pôr entre aspas palavras que não são do Samuel" ("trabalho novo, pasta nova", quando ele respondeu
+    "opção 1"; achado P-v6c-4 da conferência da volta 6 da lista enxuta) vai à tabela. O erro já existe (E27), então
+    entra como exemplo a mais; o exemplo antigo continua. Falha na partida."""
+    e27 = {e["codigo"]: e for e in erros.carregar()["erros"]}["E27"]
+    assert "eu já respondi, não deveria estar aqui como não respondido" in e27["exemplo"]
+    assert "trabalho novo, pasta nova" in e27["exemplo"] and "opção 1" in e27["exemplo"]
