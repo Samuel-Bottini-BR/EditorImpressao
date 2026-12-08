@@ -101,5 +101,8 @@ conferência da trava os pega, e um teste "tem que barrar / não pode barrar" na
 - **P-v6c-4 — Aspas em palavras que não são do Samuel.** O ONDE-PAREI põe entre aspas, como da D-936, "trabalho novo, pasta
   nova". As palavras dele na D-936 são "opção 1". Tipo de erro: citar como dele o que ele não disse.
 
-**Proposta da gerente (espera o Samuel):** os dois vão para o serviço da tabela de erros, como exemplos reais desses dois
-tipos de erro, em vez de virar teste da trava.
+**Decidido (D-955, Samuel, 08/12/2026, na Central):** "Vão para a tabela de erros (sugestão)". Os dois vão para o serviço
+da tabela de erros, como exemplos reais desses dois tipos de erro, e não viram teste da trava. Os testes "tem que barrar /
+não pode barrar" ficam nos casos 1 a 4.
+
+**"Sim" à lista (D-954, Samuel, 08/12/2026, na Central):** "Sim à lista (sugestão)".
