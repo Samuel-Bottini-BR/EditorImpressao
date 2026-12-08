@@ -32,10 +32,10 @@ ramo único. O `CLAUDE.md` e `.claude/agents/` não mudaram (D-969).
 
 | pasta | quando usar (resumo da descrição) | linhas |
 |---|---|---|
-| `perguntar-ao-samuel` | tudo o que o Samuel vai ler: pergunta, resposta, resumo, relatório, Central | 96 |
+| `perguntar-ao-samuel` | tudo o que o Samuel vai ler: pergunta, resposta, resumo, relatório, Central | 97 |
 | `tela-do-programa` | abrir, clicar, tirar print ou mexer na janela e nas telas | 67 |
 | `central` | ler e gravar na Central | 98 |
-| `conferir-testes-visuais` (ampliada) | preparar e julgar teste que produz imagem | 141 |
+| `conferir-testes-visuais` (ampliada) | preparar e julgar teste que produz imagem | 142 |
 | `investigar-e-planejar` | investigar causa, estudar código de fora, escrever plano | 91 |
 | `publicar` | publicar, provar ou apagar uma versão para o Kaique | 67 |
 | `criticar-plano` | conferir um plano antes de ir ao Samuel | 62 |
