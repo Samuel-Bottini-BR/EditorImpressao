@@ -256,3 +256,9 @@ Texto colado pelo Samuel no chat da gerente em 08/12/2026, palavra por palavra (
 > 7. Lista do que saiu e para onde foi: toda frase do CLAUDE.md com data e palavras minhas tem destino escrito (skill, trava, porteiro, fica, ou apagada). Vem para mim na Central antes de apagar qualquer coisa.
 >
 > 8. Anotar como candidato para o passo 6, não antes: o Graphify (mapa do projeto para o agente não reler tudo). Mexe no CLAUDE.md e nos ganchos, teve dois furos de segurança já corrigidos, e a economia anunciada não foi medida. Se entrar, só em código (--code-only) e com versão travada, depois da casa arrumada.
+
+## ADENDO 6 — a trava e as skills ao mesmo tempo (08/12/2026)
+
+Decisão do Samuel no chat de 08/12/2026 (Livro, D-969): "da para escrever a trava e as skills junto?" · "no caso, ao mesmo tempo".
+
+O passo 4 não espera mais o passo 2 terminar: a gerente escreve a trava (D-968) e um agente faz as skills ao mesmo tempo. Condições (proposta da gerente, a que ele respondeu): a skill "ordem de serviço e entrega" fica para depois da trava; o `CLAUDE.md` e os arquivos dos agentes não encolhem até a trava e o porteiro estarem ligados. O resto do Adendo 5 continua valendo.
