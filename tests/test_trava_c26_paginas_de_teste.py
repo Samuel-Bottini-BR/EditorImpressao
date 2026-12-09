@@ -13,12 +13,14 @@ from tests.trava_ordem_de_exemplo import CAMINHO, ordem
 
 @pytest.fixture
 def raiz(tmp_path):
+    """Uma pasta com o gabarito de prova."""
     (tmp_path / "gabarito").mkdir()
     (tmp_path / "gabarito" / "lista.json").write_text(json.dumps({"paginas": {"palatino_p005": {}}}), encoding="utf-8")
     return tmp_path
 
 
 def _ctx(raiz, pode_mexer="- `regras_dos_agentes/exemplo.py`", paginas=None):
+    """O contexto de uma ordem de exemplo, para a peça."""
     trocas = {"Pode mexer": pode_mexer}
     if paginas is not None:
         trocas["Páginas de teste"] = paginas
@@ -34,6 +36,7 @@ def test_tem_que_barrar_d997_ordem_que_muda_o_programa_sem_paginas_de_teste(raiz
 
 
 def test_nao_pode_barrar_d997_com_as_paginas_ou_sem_mudar_o_programa(raiz):
+    """Não pode barrar: d997 com as paginas ou sem mudar o programa."""
     from regras_dos_agentes.trava.pecas import c26_paginas_de_teste as c26
     assert c26.conferir(_ctx(raiz, paginas="- palatino_p005: não deve mudar")) == []
     assert c26.conferir(_ctx(raiz, pode_mexer="- `relatorios/trabalho-de-prova/`")) == []
@@ -44,5 +47,6 @@ def test_nao_pode_barrar_d997_com_as_paginas_ou_sem_mudar_o_programa(raiz):
                                        ("relatorios/x/", False), ("requirements-dev.txt", False),
                                        (".github/workflows/", False)])
 def test_nao_pode_barrar_o_que_e_arquivo_do_programa(item, muda):
+    """Não pode barrar: o que e arquivo do programa."""
     from regras_dos_agentes.trava.comum import programa
     assert programa.muda_o_programa([item]) is muda

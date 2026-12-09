@@ -71,6 +71,7 @@ def caminhos_fora_da_copia(comando: str, raiz, copia: str | None) -> list[str]:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas do comando de um agente (o push ao ramo único; a pasta principal fora da cópia)."""
     e = ctx.entrada
     if e is None or not e.agent_id:
         return []                                           # a gerente não é conferida aqui

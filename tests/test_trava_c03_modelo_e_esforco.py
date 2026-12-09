@@ -35,6 +35,7 @@ def test_tem_que_barrar_d1000_ordem_de_conferencia_sem_esforco_alto(p):
 
 
 def test_nao_pode_barrar_d1000_conferencia_de_esforco_alto_e_trabalho_de_esforco_medio(p):
+    """Não pode barrar: d1000 conferencia de esforco alto e trabalho de esforco medio."""
     p.gravar_ordem(p.ordem(cabecalho={"Papel do agente": "verificador", "Esforço": "alto"}))
     assert c03.conferir(p.ctx_abrir(papel="verificador", esforco="high")) == []
     p.gravar_ordem(p.ordem())

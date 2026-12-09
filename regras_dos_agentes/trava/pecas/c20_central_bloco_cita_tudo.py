@@ -86,6 +86,7 @@ def _aba(ctx, g) -> list[Recusa]:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas de cada gravação na Central: caminho que não se lê, ou aba da Conferência incompleta."""
     e = ctx.entrada
     if e is None:
         return []

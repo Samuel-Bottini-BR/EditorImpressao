@@ -26,6 +26,7 @@ def imagens_gravadas(ctx, o) -> list[str]:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """A recusa da entrega com imagem gravada que nenhum agente da ordem abriu."""
     o = ctx.ordem
     if o is None:
         return []

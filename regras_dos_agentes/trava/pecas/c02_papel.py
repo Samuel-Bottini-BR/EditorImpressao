@@ -63,6 +63,7 @@ def problemas_das_skills(raiz, papel: str) -> list[str]:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas do papel do pedido (existe, é o da ordem, tem as skills obrigatórias)."""
     e = ctx.entrada
     if e is None:
         return []

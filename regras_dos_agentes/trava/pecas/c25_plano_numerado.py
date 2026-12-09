@@ -11,6 +11,7 @@ MOMENTOS = (eg.ABRIR_AGENTE, eg.PODE)
 
 
 def conferir(ctx) -> list[Recusa]:
+    """A recusa do Plano sem itens numerados, ou com número repetido."""
     o = ctx.ordem
     if o is None or o.campos["Plano"] is None:
         return []                                         # campo que falta: a peça 5

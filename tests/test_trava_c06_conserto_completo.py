@@ -20,6 +20,7 @@ def _conserto(**trocas):
 
 
 def test_tem_que_barrar_conserto_sem_copias_sem_critica_e_os_dois_titulos(tmp_path):
+    """Tem que barrar: conserto sem copias sem critica e os dois titulos."""
     motivos = " | ".join(r.motivo for r in c06.conferir(_ctx(_conserto(), tmp_path)))
     assert "lista das cópias" in motivos                  # a crítica do plano saiu (D-1000)
     juntos = ordem().replace("## Onde mora", "## A regra do programa\nOutra.\n\n## Onde mora")

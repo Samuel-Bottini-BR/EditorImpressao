@@ -12,6 +12,7 @@ TIPOS = ("print", "teste", "texto")
 
 
 def conferir(ctx) -> list[Recusa]:
+    """A recusa da prova sem o tipo, ou com um tipo que não existe."""
     o = ctx.ordem
     if o is None or o.campos["Prova que falha antes e passa depois"] is None:
         return []                                         # campo que falta: a peça 5

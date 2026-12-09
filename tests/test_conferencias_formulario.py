@@ -497,6 +497,7 @@ def test_tem_que_barrar_d1002_sem_a_lista_dos_testes_com_peca_de_mentira(entrega
 
 
 def test_nao_pode_barrar_d1002_a_lista_com_a_prova_de_verdade(entrega):
+    """Não pode barrar: d1002 a lista com a prova de verdade."""
     r, base, commit = entrega
     s = secoes_certas(base, commit)
     s["Testes com peça de mentira"] = ("- `tests/test_x.py::test_novo`: finge o disco cheio. Prova de verdade: o disco "

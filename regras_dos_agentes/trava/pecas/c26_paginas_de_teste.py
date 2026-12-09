@@ -25,6 +25,7 @@ def paginas_do_gabarito(raiz) -> set[str]:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas da ordem que muda o programa sem as páginas de teste certas."""
     o = ctx.ordem
     if o is None or not programa.muda_o_programa(o.lista("Pode mexer").caminhos):
         return []

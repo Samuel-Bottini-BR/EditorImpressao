@@ -27,6 +27,7 @@ def lista_ao_redor(o) -> str | None:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """A recusa da ordem de quem confere sem a lista ao redor, ou com a lista que não existe."""
     o = ctx.ordem
     if o is None or normal(o.cabecalho().papel or "") not in QUEM_CONFERE:
         return []

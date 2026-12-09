@@ -16,16 +16,19 @@ RELATORIO = [f"{PASTA}/conferencia{e}" for e in (".md", ".html", ".pdf")]
 
 
 def _retomar(agente, ordem):
+    """O pedido de retomar o agente na ordem."""
     return json.dumps({"hook_event_name": "PreToolUse", "tool_name": "SendMessage",
                        "tool_input": {"to": agente, "message": f"Continue.\nOrdem de serviço: `{ordem}`"}})
 
 
 def _nascer(p, agente, papel):
+    """O nascimento do agente, pela linha de comando."""
     nasce = json.dumps({"hook_event_name": "SubagentStart", "agent_id": agente, "agent_type": papel})
     assert _rodar(p, "gancho", entrada=nasce).returncode == 0
 
 
 def _gravar_no_ramo(copia, arquivos, mensagem):
+    """Grava e guarda arquivos no ramo."""
     for caminho, texto in arquivos.items():
         (copia / caminho).parent.mkdir(parents=True, exist_ok=True)
         (copia / caminho).write_text(texto, encoding="utf-8")
@@ -107,6 +110,7 @@ def test_tem_que_barrar_d1001_volta_2_com_o_mesmo_agente(p):
 
 
 def test_tem_que_barrar_d1001_retomar_agente_sem_ligacao_ou_fora_da_volta_1(p):
+    """Tem que barrar: d1001 retomar agente sem ligacao ou fora da volta 1."""
     _cadeia(p)
     codigo, _, erro = trava.gancho(_retomar("ag-que-nao-existe", VOLTA1), p.raiz)
     assert codigo == 2 and "conferência 28" in erro and "não está ligado" in erro, erro
@@ -115,6 +119,7 @@ def test_tem_que_barrar_d1001_retomar_agente_sem_ligacao_ou_fora_da_volta_1(p):
 
 
 def test_nao_pode_barrar_o_recado_sem_ordem_e_o_nascimento_de_quem_ja_esta_ligado(p):
+    """Não pode barrar: o recado sem ordem e o nascimento de quem ja esta ligado."""
     recado = json.dumps({"hook_event_name": "PreToolUse", "tool_name": "SendMessage",
                          "tool_input": {"to": "ag-1", "message": "Lembre de rodar o teste."}})
     assert trava.gancho(recado, p.raiz)[0] == 0

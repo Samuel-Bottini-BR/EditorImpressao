@@ -13,6 +13,7 @@ MOMENTOS = (eg.ABRIR_AGENTE, eg.PODE)
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas da ordem de conserto: os dois títulos juntos, ou sem a lista das cópias."""
     o = ctx.ordem
     if o is None:
         return []

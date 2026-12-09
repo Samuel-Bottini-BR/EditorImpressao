@@ -147,6 +147,7 @@ def caminho_lido(op: dict) -> str | None:
 
 
 def _uma_gravacao(op: dict, acao_padrao: str) -> Gravacao | None:
+    """Uma gravação lida de um pedido (ou de um item do lote); None se ela apaga."""
     acao = (op.get("op") or op.get("action") or acao_padrao or "").lower()
     if acao == "delete":
         return None

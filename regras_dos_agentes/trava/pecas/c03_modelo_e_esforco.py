@@ -23,6 +23,7 @@ def _primeira_palavra(valor: str | None) -> str:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas do modelo e do esforço do pedido (ou do agente retomado) contra os da ordem."""
     e, o = ctx.entrada, ctx.ordem
     if e is None or o is None:
         return []

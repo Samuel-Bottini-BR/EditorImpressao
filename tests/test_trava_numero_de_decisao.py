@@ -19,6 +19,7 @@ def test_tem_que_barrar_b22_numero_de_quatro_algarismos_na_pergunta():
 
 
 def test_nao_pode_barrar_b22_o_numero_no_fim_entre_parenteses_e_o_de_tres_algarismos():
+    """Não pode barrar: b22 o numero no fim entre parenteses e o de tres algarismos."""
     assert formulario.PALAVRAS_DE_DENTRO.search("O conferente é novo (D-1000)") is None
     assert formulario.PALAVRAS_DE_DENTRO.search("Como na D-999, sim.").group(0) == "D-999"
     assert livro.numero("D-1000") == 1000 and livro.numero(" D-999 ") == 999

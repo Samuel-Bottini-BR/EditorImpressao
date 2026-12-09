@@ -20,6 +20,7 @@ def dar_as_skills(pr):
 
 @pytest.fixture
 def p(tmp_path):
+    """O projeto de prova deste teste."""
     pr = Projeto(tmp_path)
     dar_as_skills(pr)
     return pr
@@ -48,5 +49,6 @@ def test_tem_que_barrar_d998_papel_sem_a_skill_obrigatoria_ou_com_skill_que_nao_
 
 
 def test_nao_pode_barrar_d998_conferente_com_as_duas_skills(p):
+    """Não pode barrar: d998 conferente com as duas skills."""
     p.gravar_ordem(p.ordem(cabecalho={"Papel do agente": "verificador"}))
     assert c02.conferir(p.ctx_abrir(papel="verificador")) == []

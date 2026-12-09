@@ -14,6 +14,7 @@ from tests.trava_projeto_de_prova import RAMO, Projeto
 
 @pytest.fixture
 def p(tmp_path):
+    """O projeto de prova deste teste."""
     pr = Projeto(tmp_path)
     agentes.anotar_abertura(pr.raiz, CAMINHO, "implementador")
     agentes.ligar_nascimento(pr.raiz, "ag-1", "implementador")
@@ -21,6 +22,7 @@ def p(tmp_path):
 
 
 def _comando(p, comando, ferramenta="Bash", agente="ag-1"):
+    """O comando de um agente (ou da gerente), pelo gancho de verdade."""
     entrada = {"hook_event_name": "PreToolUse", "tool_name": ferramenta, "tool_input": {"command": comando}}
     if agente:
         entrada.update(agent_id=agente, agent_type="implementador")
@@ -58,6 +60,7 @@ def test_tem_que_barrar_d991_comando_que_grava_na_pasta_principal(p):
 
 
 def test_nao_pode_barrar_d991_o_push_do_proprio_ramo_a_copia_o_python_e_a_gerente(p):
+    """Não pode barrar: d991 o push do proprio ramo a copia o python e a gerente."""
     copia = str(p.copia)
     for comando in (f"git push origin {RAMO}", f"git push -u origin HEAD:{RAMO}", "git push",
                     f"cd \"{copia}\" && git commit -qm x && git push -q", f"git log {RAMO_UNICO} -1",

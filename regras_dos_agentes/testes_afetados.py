@@ -156,6 +156,7 @@ def _nome_ligado_no_import(texto: str, linha: int, nome: str) -> tuple[int, int]
 
 
 def _e_import(texto: str, linha: int) -> bool:
+    """A linha é um `import` ou `from ... import`?"""
     return bool(re.match(r"^\s*(?:from\s+\S+\s+)?import\b", texto.splitlines()[linha - 1]))
 
 
@@ -170,11 +171,13 @@ def quem_chama(raiz: Path, fontes: dict[str, str], mudadas: list[tuple[str, ast.
     scripts: dict[str, object] = {}
 
     def script(caminho: str):
+        """O `jedi.Script` do arquivo, feito uma vez por arquivo."""
         if caminho not in scripts:
             scripts[caminho] = jedi.Script(path=str(raiz / caminho), project=projeto)
         return scripts[caminho]
 
     def relativo(p) -> str | None:
+        """O caminho a partir da pasta do projeto, ou None se é de fora."""
         try:
             return Path(p).resolve().relative_to(raiz.resolve()).as_posix()
         except ValueError:

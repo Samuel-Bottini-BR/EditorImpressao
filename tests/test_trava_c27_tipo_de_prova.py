@@ -10,6 +10,7 @@ CAMPO = "Prova que falha antes e passa depois"
 
 
 def _ctx(prova, tmp_path):
+    """O contexto de uma ordem de exemplo, para a peça."""
     return Contexto(tmp_path, eg.PODE, ordem=ordem_lida.ler(ordem(**{CAMPO: prova}), CAMINHO))
 
 
@@ -21,6 +22,7 @@ def test_tem_que_barrar_d1005_prova_sem_o_tipo_ou_com_tipo_que_nao_existe(tmp_pa
 
 
 def test_nao_pode_barrar_d1005_um_ou_mais_tipos(tmp_path):
+    """Não pode barrar: d1005 um ou mais tipos."""
     from regras_dos_agentes.trava.pecas import c27_tipo_de_prova as c27
     for linha in ("- **Tipo de prova:** teste", "- **Tipo de prova:** print | teste", "- **Tipo de prova:** texto e print"):
         assert c27.conferir(_ctx(f"{linha}\n- `tests/test_exemplo.py`", tmp_path)) == [], linha

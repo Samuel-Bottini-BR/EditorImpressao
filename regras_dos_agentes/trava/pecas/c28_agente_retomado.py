@@ -20,6 +20,7 @@ def _ler(ctx, caminho: str) -> ordem_lida.Ordem | None:
 
 
 def _e_conferencia(o: ordem_lida.Ordem) -> bool:
+    """A ordem é de quem confere (papel de `QUEM_CONFERE`)?"""
     return ordem_lida.normal(o.cabecalho().papel or "") in QUEM_CONFERE
 
 
@@ -34,6 +35,7 @@ def conferencias_na_fila(ctx, o: ordem_lida.Ordem) -> int:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """A recusa do agente retomado fora da volta 1 (sem ligação, sem conferência no meio, ou volta 2 em diante)."""
     e, o = ctx.entrada, ctx.ordem
     if e is None or e.retomado is None or o is None:
         return []

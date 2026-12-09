@@ -65,4 +65,5 @@ def test_tem_que_barrar_d999_conferente_que_grava_no_arquivo_de_quem_construiu(p
 
 
 def test_nao_pode_barrar_d999_conferente_que_grava_so_o_relatorio(p):
+    """Não pode barrar: d999 conferente que grava so o relatorio."""
     assert c17.conferir(_conferencia(p, {"relatorios/trabalho-de-prova/conferencia.md": "# c\n"})) == []

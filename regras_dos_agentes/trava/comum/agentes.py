@@ -133,6 +133,7 @@ IMAGENS = (".png", ".jpg", ".jpeg")        # o que a peça 31 confere (D-1003: "
 
 
 def e_imagem(caminho: str) -> bool:
+    """O arquivo é uma imagem que a peça 31 confere?"""
     return caminho.lower().endswith(IMAGENS)
 
 

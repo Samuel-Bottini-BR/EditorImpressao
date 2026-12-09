@@ -28,6 +28,7 @@ def _rodar(p, *args, entrada=""):
 
 @pytest.fixture
 def p(tmp_path):
+    """O projeto de prova deste teste."""
     pr = Projeto(tmp_path)
     ctx = pr.ctx_abrir()
     decisoes = "\n".join(c10.linha_certa(ctx.livro(), n) for n in ("D-605", "D-957"))

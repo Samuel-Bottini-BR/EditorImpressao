@@ -99,6 +99,7 @@ def test_tem_que_barrar_n4_gravacao_com_caminho_que_nao_se_le(p):
 
 
 def test_nao_pode_barrar_n3_n4_nenhum_com_motivo_de_verdade_e_caminho_com_barra(p):
+    """Não pode barrar: n3 n4 nenhum com motivo de verdade e caminho com barra."""
     assert _gravar(p, _aba([], relatorio="nenhum (a aba só tem as perguntas soltas)")) == []
     aba = _aba(["Seção 1", "Seção 2", "Tabelas 1, 2, 3, 4 e 5"])["data"]
     assert _entrada(p, "mcp__claude-artifacts__db_write", {"ops": [{"op": "set", "path": "/conferencias/aba/",

@@ -19,6 +19,7 @@ IMAGENS = (f"{PASTA}/antes.png", f"{PASTA}/depois.jpg")
 
 @pytest.fixture
 def p(tmp_path):
+    """O projeto de prova deste teste."""
     pr = Projeto(tmp_path)
     pr.gravar_ordem(pr.ordem(**{"Pode mexer": f"- `{PASTA}/`"}))           # a 17 não recusa as imagens
     agentes.anotar_abertura(pr.raiz, CAMINHO, "implementador")
@@ -32,6 +33,7 @@ def p(tmp_path):
 
 
 def _ler(p, caminho, agente="ag-1"):
+    """A leitura da imagem, pelo gancho de depois do Read."""
     entrada = {"hook_event_name": "PostToolUse", "tool_name": "Read", "agent_id": agente,
                "tool_input": {"file_path": str(p.copia / caminho).replace("/", "\\")}, "tool_response": {}}
     return trava.gancho(json.dumps(entrada), p.raiz)
@@ -47,6 +49,7 @@ def test_tem_que_barrar_d1003_entrega_com_imagem_que_o_agente_nao_abriu(p):
 
 
 def test_nao_pode_barrar_d1003_todas_as_imagens_abertas(p):
+    """Não pode barrar: d1003 todas as imagens abertas."""
     from regras_dos_agentes.trava.pecas import c31_imagens_abertas as c31
     for imagem in IMAGENS:
         assert _ler(p, imagem)[0] == 0

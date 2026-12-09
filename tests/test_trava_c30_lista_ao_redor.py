@@ -12,6 +12,7 @@ CAB = ("- **Papel do agente:** verificador\n- **Tipo de serviço:** regras dos a
 
 
 def _ctx(tmp_path, guia, cabecalho=CAB):
+    """O contexto de uma ordem de exemplo, para a peça."""
     return Contexto(tmp_path, eg.PODE, ordem=ordem_lida.ler(ordem(**{"Guia de leitura": guia, "Cabeçalho": cabecalho}),
                                                            CAMINHO))
 
@@ -25,6 +26,7 @@ def test_tem_que_barrar_d1015_conferencia_sem_a_lista_ao_redor_ou_com_lista_que_
 
 
 def test_nao_pode_barrar_d1015_com_a_lista_e_a_ordem_de_trabalho(tmp_path):
+    """Não pode barrar: d1015 com a lista e a ordem de trabalho."""
     from regras_dos_agentes.trava.pecas import c30_lista_ao_redor as c30
     (tmp_path / LISTA).parent.mkdir(parents=True)
     (tmp_path / LISTA).write_text("x\n", encoding="utf-8")

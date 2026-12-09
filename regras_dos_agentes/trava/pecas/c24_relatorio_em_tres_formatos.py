@@ -13,6 +13,7 @@ MOMENTOS = (eg.ABRIR_AGENTE, eg.PODE)
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas de cada relatório do Pode mexer sem o `.html` ou o `.pdf` ao lado."""
     o = ctx.ordem
     if o is None or o.campos["Pode mexer"] is None:
         return []

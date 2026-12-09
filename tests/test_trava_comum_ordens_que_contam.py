@@ -94,4 +94,5 @@ def test_tem_que_barrar_n5_pasta_de_relatorios_que_nao_se_abre(repo):
 
 
 def test_nao_pode_barrar_sem_a_pasta_relatorios_nao_ha_ordem(tmp_path):
+    """Não pode barrar: sem a pasta relatorios nao ha ordem."""
     assert oc.todas_as_pastas_com_ordem(tmp_path) == []

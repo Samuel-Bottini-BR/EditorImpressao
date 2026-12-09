@@ -12,6 +12,7 @@ PASTA = "relatorios/trabalho-de-prova"
 
 
 def _ctx(pode_mexer, tmp_path):
+    """O contexto de uma ordem de exemplo, para a peça."""
     return Contexto(tmp_path, eg.PODE, ordem=ordem_lida.ler(ordem(**{"Pode mexer": pode_mexer}), CAMINHO))
 
 
@@ -24,6 +25,7 @@ def test_tem_que_barrar_d995_relatorio_no_pode_mexer_sem_o_html_e_o_pdf(tmp_path
 
 
 def test_nao_pode_barrar_d995_os_tres_a_ordem_e_o_onde_parei(tmp_path):
+    """Não pode barrar: d995 os tres a ordem e o onde parei."""
     from regras_dos_agentes.trava.pecas import c24_relatorio_em_tres_formatos as c24
     tres = "\n".join(f"- `{PASTA}/conferencia{e}`" for e in (".md", ".html", ".pdf"))
     assert c24.conferir(_ctx(tres, tmp_path)) == []
@@ -45,6 +47,7 @@ def test_tem_que_barrar_d995_na_entrega_sem_o_html_ou_sem_o_pdf_e_sem_a_frase(tm
 
 
 def test_nao_pode_barrar_d995_pdf_nao_gerado_com_o_erro(tmp_path):
+    """Não pode barrar: d995 pdf nao gerado com o erro."""
     r = RepositorioDeProva.novo(tmp_path)
     r.escrever(f"{PASTA}/conferencia.md", "# x\n")
     r.escrever(f"{PASTA}/conferencia.html", "<p>x</p>")

@@ -23,6 +23,7 @@ G = ("import json\n\n\ndef grava():\n    open('lista.json', 'w').write(json.dump
 
 @pytest.fixture
 def exemplo(tmp_path):
+    """O código de exemplo, com a partida e a mudança guardadas."""
     r = RepositorioDeProva.novo(tmp_path)
     git.configurar(r.raiz, "user.name", "prova")
     git.configurar(r.raiz, "user.email", "prova@exemplo")
@@ -42,6 +43,7 @@ def exemplo(tmp_path):
 
 
 def _rodar(raiz, partida, pasta):
+    """Roda o comando pela linha de comando de verdade."""
     ambiente = dict(os.environ, PYTHONPATH=os.pathsep.join([str(RAIZ_DO_CODIGO), os.environ.get("PYTHONPATH", "")]))
     return subprocess.run([sys.executable, "-m", "regras_dos_agentes", "testes-afetados", "--partida", partida,
                            "--pasta", str(pasta)], cwd=str(raiz), capture_output=True, text=True, encoding="utf-8",
@@ -69,6 +71,7 @@ def test_tem_que_barrar_d1015_o_comando_acha_todos_os_que_chamam_e_nao_a_de_nome
 
 
 def test_nao_pode_barrar_d993_partida_que_nao_existe_e_nao_deu_para_conferir(exemplo, tmp_path):
+    """Não pode barrar: d993 partida que nao existe e nao deu para conferir."""
     r, _ = exemplo
     saida = _rodar(r.raiz, "0" * 40, tmp_path / "ordem")
     assert saida.returncode == 3 and "Não deu para conferir" in saida.stdout, saida.stdout + saida.stderr

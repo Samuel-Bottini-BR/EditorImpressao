@@ -26,6 +26,7 @@ NOME = ('def test_tem_que_barrar_por_nome():\n    assert nao_existe() == 1\n')
 
 
 def _exemplo(tmp_path, novos):
+    """O código de exemplo: a partida com o defeito, e o conserto com os testes novos."""
     r = RepositorioDeProva.novo(tmp_path)
     git.configurar(r.raiz, "user.name", "prova")
     git.configurar(r.raiz, "user.email", "prova@exemplo")
@@ -41,6 +42,7 @@ def _exemplo(tmp_path, novos):
 
 
 def _rodar(raiz, partida):
+    """Roda o comando pela linha de comando de verdade."""
     ambiente = dict(os.environ, PYTHONPATH=str(RAIZ_DO_CODIGO))
     return subprocess.run([sys.executable, "-m", "regras_dos_agentes", "falha-na-partida", "--partida", partida],
                           cwd=str(raiz), capture_output=True, text=True, encoding="utf-8", env=ambiente)
@@ -62,6 +64,7 @@ def test_tem_que_barrar_d1007_teste_novo_que_falha_por_import_por_nome_ou_que_pa
 
 
 def test_nao_pode_barrar_d1007_teste_que_falha_por_uma_conferencia_e_sem_teste_novo(tmp_path):
+    """Não pode barrar: d1007 teste que falha por uma conferencia e sem teste novo."""
     r, partida = _exemplo(tmp_path, {"tests/test_conta.py": TESTES})
     s = _rodar(r.raiz, partida)
     assert s.returncode == 0 and s.stdout.strip().endswith("FALHA NA PARTIDA: PASSOU"), s.stdout + s.stderr
@@ -71,6 +74,7 @@ def test_nao_pode_barrar_d1007_teste_que_falha_por_uma_conferencia_e_sem_teste_n
 
 
 def test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela():
+    """Não pode barrar: d1007 a marca lida so no trabalho dela."""
     jobs = [{"name": "Suite (parte 1 de 5)", "databaseId": 1}, {"name": github.TRABALHO_DA_FALHA, "databaseId": 2}]
     registros = {1: "FALHA NA PARTIDA: PASSOU\n",
                  2: "Falha na partida\tRodar\t2026-12-09T10:00:00.0Z FALHA NA PARTIDA: BARROU\n"}
