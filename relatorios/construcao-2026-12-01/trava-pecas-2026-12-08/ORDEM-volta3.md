@@ -229,7 +229,7 @@ Completa: cada item de A e B, e o que eles tocam ao redor.
   Qualquer dúvida: pare e devolva a pergunta à gerente, pronta (D-1017).
 - **Resumo:** um agente novo conserta os 8 achados da conferência da trava e constrói as conferências que o Samuel
   decidiu em 09/12, cada uma com os seus testes; a trava continua desligada.
-- **Sim do Samuel:** a preencher pela gerente com o número do "pode" dele a esta ordem.
+- **Sim do Samuel:** D-1022
 
 ## Entrega
 O ONDE-PAREI da trava atualizado (seção "Volta 3"), com o formulário da entrega, os testes que falharam no `6d69b1a3` e

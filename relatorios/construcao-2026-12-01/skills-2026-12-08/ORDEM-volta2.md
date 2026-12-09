@@ -197,7 +197,7 @@ Completa: cada skill mexida, e a busca de cada regra num lugar só.
   Qualquer dúvida: pare e devolva a pergunta à gerente, pronta (D-1017).
 - **Resumo:** um agente novo põe nas skills as regras que o Samuel decidiu em 09/12 e cria as três que faltam
   (conferir a entrega, sem gambiarra, ordem de serviço).
-- **Sim do Samuel:** a preencher pela gerente com o número do "pode" dele a esta ordem.
+- **Sim do Samuel:** D-1022
 
 ## Entrega
 O ONDE-PAREI desta pasta (seção "Volta 2"), com o formulário da entrega e "Perguntas para o Samuel" vazia (ou o trabalho
