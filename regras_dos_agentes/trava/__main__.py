@@ -90,6 +90,7 @@ def comando(momento: str, ordem: str, marca: str | None, valores, antes_da_marca
 
 
 def main(argv: list[str] | None = None) -> int:
+    """A linha de comando: o gancho (a entrada vem pela entrada padrão) e os comandos da gerente."""
     for fluxo in (sys.stdout, sys.stderr):              # o Windows escreveria no código da página; o Claude Code lê UTF-8
         if hasattr(fluxo, "reconfigure"):
             fluxo.reconfigure(encoding="utf-8")

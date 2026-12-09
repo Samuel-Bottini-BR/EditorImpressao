@@ -31,6 +31,7 @@ def fechamento_confirmado(ctx, ordem) -> str | None:
 
 
 def conferir(ctx) -> list[Recusa]:
+    """As recusas do estado da ordem: ao abrir (já aberta, fechada, parada) e ao fechar ou parar."""
     o = ctx.ordem
     if o is None:
         return []
