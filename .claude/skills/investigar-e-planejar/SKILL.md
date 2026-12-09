@@ -11,8 +11,8 @@ problema começa pela investigação, antes de qualquer código**, e o plano vem
 
 ## Investigar um defeito
 
-A investigação não grava código: só lê, roda o programa numa cópia e escreve na pasta do relatório. Ela não espera o
-"sim" para começar. Os passos (plano da construção, 2.5):
+A investigação não grava código: só lê, roda o programa numa cópia e escreve na pasta do relatório. Ela espera o
+"pode" do Samuel, como toda ordem (skill `ordem-de-servico`). Os passos (plano da construção, 2.5):
 
 1. **A página:** o livro e o número.
 2. **O caminho de quem usa:** o que foi clicado, ligado e escolhido, à mão ou pelo Automático (lido do Histórico; o
@@ -59,7 +59,9 @@ A pergunta e o conserto são sempre sobre **a ferramenta inteira**, nunca sobre 
 ## Planejar o conserto
 
 Depois que o Samuel escolhe a solução, o plano vem antes de qualquer código (D-709). Duas versões: **completa** (para
-quem vai escrever: cada passo exatamente) e **resumida** (para o Samuel: como vai ser feito). O plano diz:
+quem vai escrever: cada passo exatamente) e **resumida** (para o Samuel: como vai ser feito), no formato do campo
+"Plano" da skill `ordem-de-servico` (itens numerados, D-996); quando o conserto muda o programa, com o campo "Páginas de
+teste" da mesma skill (D-997). O plano diz:
 
 - **por que** o erro acontece (remendo, conta repetida, falta de processamento, duas regras que se cruzam...);
 - o conserto sem gambiarra: como ele evita cada um dos 13 tipos da skill `sem-gambiarra`;
@@ -72,18 +74,21 @@ quem vai escrever: cada passo exatamente) e **resumida** (para o Samuel: como va
   internet, disco cheio, a pessoa clica "Não", outro programa segura o arquivo, desligar no meio) e o que o programa faz
   em cada caso, sem deixar nada pela metade;
 - **as provas:** o teste que falha antes e passa depois (escrito antes do código quando der; em conserto de defeito, o
-  teste cita o defeito e prova que falha no código antigo); toda proteção com um teste que falha quando ela é
+  teste cita o defeito e falha no código do commit de partida; o que conta como falhar: skill `conferir-a-entrega`); toda proteção com um teste que falha quando ela é
   desligada; a prova que cobra o mesmo resultado por todos os caminhos;
 - **como fica para quem usa e no livro:** o que o Kaique vê e faz, passo a passo, antes e depois, e o que muda (ou não)
   no PDF (D-637);
 - **o que já está escolhido e testado ali:** as decisões do Livro e os testes que já existem (regra do Samuel de
   03/11/2026). Se a coisa nova mudaria uma delas, pare e pergunte. Nunca "por enquanto".
 
-O plano passa por um conferente novo, com a skill `criticar-plano`, antes de chegar ao Samuel; o resumo diz o que o
-crítico achou e o que mudou. **O plano espera o "sim" do Samuel, sempre.** Mexer em estrutura ou em tela, criar ou
+Não há crítica do plano (D-1000). **O plano espera o "sim" do Samuel, sempre.** Mexer em estrutura ou em tela, criar ou
 tirar filtro, trocar biblioteca, mudar desfazer ou o formato dos arquivos de dados: só com o "sim" dele.
 
-## A sequência de uma raiz
+## A sequência de uma raiz (D-1000)
 
-investigação → o Samuel escolhe a solução → plano → crítica → resumo → "sim" do Samuel → ordem de serviço → código →
-conferência de quem não fez → GitHub → o Samuel testa e diz "deu certo".
+investigação → ele escolhe a solução → o agente faz o plano → ele lê o resumo e dá o "sim" → o agente faz → um
+conferente novo confere a entrega → ele testa.
+
+## Na dúvida
+
+Qualquer dúvida: pare e devolva a pergunta à gerente, pronta para o Samuel (D-1017; a regra mora no arquivo do agente).

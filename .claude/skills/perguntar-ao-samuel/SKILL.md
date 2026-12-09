@@ -1,6 +1,6 @@
 ---
 name: perguntar-ao-samuel
-description: Use SEMPRE que for escrever qualquer coisa que o Samuel vai ler no projeto Editor de Impressão — pergunta, resposta, resumo no chat, relatório, cartão ou explicação na Central, "Perguntas para o Samuel" do ONDE-PAREI, ou a resposta a um "não entendi" dele. Diz como começar, que palavras evitar, que prova em imagem mandar, como montar as opções e a lista para conferir antes de mandar.
+description: Use SEMPRE que for escrever qualquer coisa que o Samuel vai ler no projeto Editor de Impressão — pergunta, resposta, resumo no chat, relatório, cartão ou explicação na Central, "Perguntas para o Samuel" do ONDE-PAREI, ou a resposta a um "não entendi" dele. Diz como começar, que palavras evitar, que prova mandar (e de que tipo), como montar as opções, quando vale uma lista de perguntas, e a lista para conferir antes de mandar.
 ---
 
 # Perguntar e responder ao Samuel
@@ -15,10 +15,11 @@ mensagem, coloque isso nas regras, eu preciso de clareza e direto".
 - **Poucas linhas, uma ideia por frase.** Primeiro a frase que se entende, depois o número ("O programa estava
   estragando a capa dos livros", e só depois "o ruído foi de 5,5 para 17,5"). O essencial no chat; o detalhe em arquivo.
 - **Os nomes que ele vê na tela.** Nada de tabela, número de decisão ou nome de arquivo no meio da explicação.
-- **No máximo uma pergunta por mensagem**, de preferência "sim ou não", com a sugestão já feita.
-- **Lista numerada curta quando há várias decisões**, uma linha por decisão, com a sugestão em cada uma. Foi o que
-  funcionou em 08/12/2026, depois de "estou perdido, o que eu tenho que decidir, fale de forma simples": ele respondeu
-  "sim a todos".
+- **Uma pergunta por mensagem (D-1012)**, de preferência "sim ou não", com a sugestão já feita. Lista só quando todas
+  valem: cada item cabe numa linha sem explicação; cada item já traz a sugestão; nenhum precisa de print; a resposta de
+  um não muda os outros; no máximo 5; ele não pediu "uma por uma". "Não entendi" num item tira ele da lista e o faz
+  voltar sozinho, explicado. (A lista curta funcionou em 08/12/2026, depois de "estou perdido, o que eu tenho que
+  decidir, fale de forma simples": ele respondeu "sim a todos".)
 - **Se ele disser "não entendi", encurte**; não explique mais.
 - **Seja honesto.** Se ele estiver enganado ou correndo um risco, diga. Não concorde só para agradar, e não invente
   detalhe que ele não deu.
@@ -31,12 +32,15 @@ mensagem, coloque isso nas regras, eu preciso de clareza e direto".
 2. **Nenhuma palavra de dentro.** Nada de número de decisão, código (G2, 2.11), nome de etapa, de agente, de arquivo ou
    de função, nem "escolha da gerente". Use o nome da tela, o livro e a página. O número da decisão só no fim, entre
    parênteses, para consulta. (Ele: "Que Obra?" · "Não se deve usar código na nomeação de coisas".)
-3. **Toda pergunta e todo "está feito" têm prova em imagem, e a imagem prova exatamente o que o texto diz.** Quando as
-   opções dão resultados diferentes, uma imagem para cada opção. "Já funciona" também vem com print. (Ele: "como eu vou
-   responder algo sem provas ou exemplos?")
+3. **Toda pergunta tem prova em imagem, e a imagem prova exatamente o que o texto diz.** Quando as opções dão
+   resultados diferentes, uma imagem para cada opção. (Ele: "como eu vou responder algo sem provas ou exemplos?")
+   **Todo "está feito" vem com prova, e o tipo depende do que foi feito (D-1005):** o que aparece na tela ou no livro,
+   print no modelo do girar; o que muda o comportamento sem aparecer na tela, o teste que falhava antes e passa depois
+   e a rodada do GitHub; o que é só texto, a frase exata e o lugar dela. O tipo de cada trabalho vem escrito na ordem
+   (skill `ordem-de-servico`).
 4. **O exemplo é o caso que o Kaique encontra, e o print é conferido antes de mandar.** O livro e a página onde o
-   problema acontece de verdade, no estado em que o Kaique os teria; nunca página que não vai ser impressa; o caminho
-   inteiro, na ordem em que o Kaique faria. Abra o print e confira que ele mostra o que a frase diz.
+   problema acontece de verdade, no estado em que o Kaique os teria; as páginas que valem e o caminho que a página faz
+   seguem a skill `conferir-testes-visuais` (D-1013, D-1004). Abra o print e confira que ele mostra o que a frase diz.
 5. **Diga o caminho e se é defeito ou escolha.** O livro, a página, o que foi ligado, o filtro e as caixinhas, à mão ou
    pelo Automático. E com todas as letras: **defeito do programa**, **efeito de uma escolha**, ou "ainda não se sabe;
    vou investigar".
@@ -85,7 +89,7 @@ Modelo aprovado por ele em 10/11/2026 ("ficou rapido de identificar o que precis
 
 1. A primeira frase diz o que é e onde fica.
 2. Nenhum código nem palavra de dentro.
-3. Há print que prova, no modelo do girar.
+3. Há a prova do tipo certo (print no modelo do girar, quando a coisa se vê).
 4. O exemplo é o caso real, e o print foi aberto e conferido.
 5. Há o caminho e se é defeito ou escolha.
 6. Há "O que você escolhe" e o que muda em cada opção.

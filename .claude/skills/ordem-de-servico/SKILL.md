@@ -80,8 +80,7 @@ páginas são as do gabarito do tipo do problema (D-890). O que o agente faz com
 - `- **Resumo:**` para o Samuel, como vai ser executado;
 - `- **Sim do Samuel:** D-nnn`, um número só: o do "pode" a esta ordem.
 
-Não há crítica do plano (D-1000): a sequência é investigação → ele escolhe a solução → o agente faz o plano → ele lê o
-resumo e dá o "sim" → o agente faz → um conferente novo confere a entrega → ele testa.
+Não há crítica do plano (D-1000; a sequência de uma raiz: skill `investigar-e-planejar`).
 
 **As Decisões e os Erros possíveis, pelo `montar`.** Escreva as Decisões só com os números e rode
 `python -m regras_dos_agentes.trava montar <ordem>`: ele escreve, ao lado de cada número, as palavras do Samuel da
