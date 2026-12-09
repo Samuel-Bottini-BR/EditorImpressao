@@ -666,3 +666,31 @@ arquivo, que continua livre. O Python da pasta principal continua liberado.
   a resposta do GitHub é fixa (`ler_rodada`). Prova de verdade: a leitura da marca no registro de um trabalho
   (`test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela`) e a rodada do GitHub de verdade, quando a gerente puser
   o trabalho "Falha na partida" no workflow (até lá, não provado).
+
+## Testes
+
+- **No PC, um arquivo por vez:** os 52 arquivos `tests/test_trava_*.py` e `tests/test_erros.py` passam (353 testes;
+  o `test_trava_testes_afetados.py` com a Jedi do rascunho no `PYTHONPATH`); os 9 `tests/test_conferencias_*.py` passam;
+  o porteiro do repositório inteiro: "nada novo".
+- **Falha na partida, rodada de verdade nesta entrega** (`python -m regras_dos_agentes falha-na-partida --partida
+  6d69b1a3`): todos os testes novos "tem que barrar" falham no código de `6d69b1a3` por uma conferência (`AssertionError`),
+  depois dos acertos do item 9. Os de reversão N1 e P2 falham no `1354458c` (provado no rascunho).
+- **GitHub, rodada 48400667881** (commit `0753b3ca`, o último com código): **falhou em dois testes, nenhum por defeito
+  do código desta entrega:**
+  1. `tests/test_trava_testes_afetados.py::test_tem_que_barrar_d1015_o_comando_acha_todos_os_que_chamam_e_nao_a_de_nome_igual`:
+     "a Jedi não está instalada" (o workflow não instala o `requirements-dev.txt`; ver o arquivo para a gerente). Falha
+     até a gerente acrescentar a instalação.
+  2. `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`:
+     **intermitente**, de fora desta entrega (nenhum arquivo do programa mudou desde a partida): passou na rodada
+     48396508442 e em 3 de 4 vezes no PC com o código desta entrega; falhou 1 vez no PC e nesta rodada. No código de
+     `6d69b1a3` passou 3 de 3 no PC. Vai para "Ideias e bugs".
+- Rodada anterior, 48396508442 (commit `951f0779`): a parte 5 falhou só pela Jedi, e mostrou um defeito meu, consertado
+  em `0753b3ca` (sem a Jedi, o comando dava erro cru em vez de "não deu para conferir").
+
+## Commit
+
+Último commit com código: `0753b3ca` (testado pela rodada 48400667881). Depois dele, só este ONDE-PAREI.
+
+**Bug para a Lista de bugs (09/12/2026):** o teste `test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`
+(`tests/test_decisoes_gravura_a_mao.py`) falha às vezes ("procurou: [0]") quando o arquivo inteiro roda: registro na
+rodada 48400667881, parte 3 do GitHub. Não achei a causa; nenhum arquivo do programa mudou nesta volta.
