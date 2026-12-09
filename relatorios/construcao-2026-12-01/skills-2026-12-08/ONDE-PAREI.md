@@ -127,3 +127,90 @@ Acertos feitos pelo que os testes acharam:
 Ficou de fora, sem fonte (não vira regra nova, D-963 item 2): como evitar que a janela pisque na tela do Samuel ao
 abrir, antes de ir para fora da tela. Se for preciso, vira pergunta. Também anotado: nenhuma página de faixa preta está
 em `gabarito/lista.json` (as páginas estão em `memoria/bugs.md`); é do gabarito, não da skill.
+
+---
+
+# Volta 2 (09/12/2026)
+
+Ordem: `ORDEM-volta2.md` (na pasta principal, ramo único, `3ef4322d`; "pode" D-1022). Agente: implementador novo
+(Opus 5.5, esforço médio). Cópia `.claude/worktrees/skills-2026-12-08`, ramo `skills-2026-12-08`, partida `70402b19`.
+
+## Situação
+
+Item 1 do plano feito (leitura e as duas seções abaixo). Próximo: item 2 (`sem-gambiarra`).
+
+## Plano (copiado da ordem, com os mesmos números)
+
+1. Ler o guia; anotar "Decisões que esta tarefa precisa cumprir" e "O que já está escolhido e testado aqui".
+2. `sem-gambiarra` (nova), e as outras skills passam a apontar para ela.
+3. `criticar-plano` → `conferir-a-entrega`.
+4. `ordem-de-servico` (nova), com os nomes dos campos iguais aos da ordem da volta 3 da trava.
+5. `conferir-testes-visuais`, `perguntar-ao-samuel`, `investigar-e-planejar`.
+6. Conferir `tela-do-programa`, `central` e `publicar` contra as decisões de 09/12.
+7. `evals/` das skills novas; `quick_validate.py` em todas; a lista "de onde veio cada regra"; a busca "cada regra num
+   lugar só".
+8. ONDE-PAREI com "Como cumpri cada uma" e o formulário da entrega.
+
+## Prova de leitura
+
+| arquivo | lido |
+|---|---|
+| `ORDEM-volta2.md` | inteira |
+| `.claude/agents/implementador.md`, `CLAUDE.md`, `memoria/INDICE.md` | inteiros |
+| Livro (`docs/plano/DECISOES.md`, ramo único) | D-962 a D-973 e D-988 a D-1022, inteiras; D-925, D-934, D-937, D-955 (para o conferente) |
+| `docs/plano/CONSTRUCAO-2026-11-30.md` | inteiro (seção 3, Adendos 4 a 7) |
+| as sete skills e os casos delas; o ONDE-PAREI da volta 1 | inteiros (`SKILL.md`); os casos, a lista de arquivos e um caso inteiro |
+| `trava-pecas-2026-12-08/ORDEM-volta3.md` | inteira |
+| `regras_dos_agentes/formulario.py` (ramo da trava, `6d69b1a3`) | linhas 1-280 (os campos `CAMPOS`, `vazio`, as conferências por campo pelo nome) |
+| trava, `comum/ordem_lida.py`, peças 3, 5, 6, 9, 12, 13, 14, `montar.py`, `__main__.py`, `comum/marcas.py` | o começo de cada (os nomes dos campos e das linhas que a trava lê) |
+| criadora: `SKILL.md` (517 linhas) e `references/schemas.md` (514) | inteiros |
+| `regras-duplicadas-2026-12-08:listas.md` | a lista 2 inteira (os textos propostos de A1 a A31) |
+| `regras_dos_agentes/erros.json` (ramo único) | nomes e exemplos dos erros (os exemplos da `sem-gambiarra`) |
+
+## Decisões que esta tarefa precisa cumprir
+
+Copiadas da ordem (palavras do Samuel). O texto de cada regra que vai para as skills é a coluna "o que quer dizer" da
+linha do Livro, que é o texto que ele aprovou ("ok").
+
+- D-962: "Ficam só dois papéis de agente: "trabalho" e "conferente". [...] viram skills." (Adendo 4)
+- D-963: "ela cuida do FORMATO das skills [...] O CONTEÚDO vem das 158 regras da triagem de 27/11 e das minhas decisões
+  no Livro. Nenhuma regra nova nasce no passo 4." · "Cada skill pequena".
+- D-967, D-969, D-970, D-971: os agentes de hoje até o passo 4; trava e skills ao mesmo tempo; a criadora oficial; as
+  sete skills da volta 1.
+- D-989: "ok" (o commit de partida é o número).
+- D-992: "ok" (toda ordem, inclusive de investigação, só abre com o "pode").
+- D-994: "ok" (teste enfraquecido por fora fica com o conferente).
+- D-995: "ok" (os três arquivos do relatório no Pode mexer).
+- D-996: "ok" (plano numerado; um commit "Item N do plano" por item).
+- D-997: "ok" (o passo a passo de conferir o PDF; "Páginas de teste").
+- D-998: "ok, mas esse teste vai ser feito por uma trava?" (as skills do papel no arquivo do agente: é da gerente).
+- D-999: "ok" (onde o conferente grava).
+- D-1000: "não vai ter mais conferente de plano" · "esforço pode ser alto, e ele tem que procurar problemas que alteram
+  o resultado do que foi pedido [...] ver se ele realmente entrega o que foi pedido" · "ok".
+- D-1001: "sua sugestão" (as voltas).
+- D-1002: "ok" (duas regras: onde roda; de verdade ou de mentira).
+- D-1003, D-1004, D-1005: "ok" (abrir cada imagem; o caminho da página; o tipo de prova).
+- D-1007, D-1008: "ok" (o teste que falha antes; a prova de cada decisão).
+- D-1010, D-1011, D-1012, D-1013: "ok" (número que piorou; sem medida; uma pergunta por mensagem; as páginas que valem).
+- D-1014: "A" (a skill "sem gambiarra", os 13 tipos).
+- D-1015: "a opção 2, mas eu ainda vou querer usar o graphify no futuro" (o "ao redor" calculado).
+- D-1017: "qualquer duvida ele para e te avisa" · "ok".
+- D-1018, D-1020, D-1021: "ok" · "vamos fazer do seu jeito, assim que estiver tudo ligado".
+
+## O que já está escolhido e testado aqui
+
+- As sete skills da volta 1 (`70402b19`), que passam no `quick_validate.py`, e os 14 casos de teste delas, rodados com e
+  sem skill (`testes/resultado-dos-testes.html`, D-972). O que as decisões de 09/12 não tocam fica como está.
+- A lista "de onde veio cada regra" da volta 1 (acima): continua valendo; a desta volta vem abaixo, à parte.
+- Os nomes dos campos que a trava lê (`ordem_lida.CAMPOS`, `formulario.CAMPOS`, ramo da trava): a skill da ordem de
+  serviço usa esses nomes, sem mudar nenhum.
+- Nenhum teste em `tests/` toca as skills (não há o que rodar no PC; a prova desta ordem é de texto).
+
+## Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa mudou (só `.claude/skills/` e esta pasta de relatório).
+As skills só valem para os agentes quando a gerente as juntar ao projeto, depois do teste do Samuel (D-1021).
+
+## Perguntas para o Samuel
+
+Nenhuma.
