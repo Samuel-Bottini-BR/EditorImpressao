@@ -20,6 +20,7 @@ IMAGENS = (f"{PASTA}/antes.png", f"{PASTA}/depois.jpg")
 @pytest.fixture
 def p(tmp_path):
     pr = Projeto(tmp_path)
+    pr.gravar_ordem(pr.ordem(**{"Pode mexer": f"- `{PASTA}/`"}))           # a 17 não recusa as imagens
     agentes.anotar_abertura(pr.raiz, CAMINHO, "implementador")
     agentes.ligar_nascimento(pr.raiz, "ag-1", "implementador")
     for caminho in IMAGENS + (f"{PASTA}/notas.txt",):
@@ -41,7 +42,7 @@ def test_tem_que_barrar_d1003_entrega_com_imagem_que_o_agente_nao_abriu(p):
     31 é nova). A imagem aberta por outro agente não conta."""
     assert _ler(p, IMAGENS[0])[0] == 0
     assert _ler(p, IMAGENS[1], agente="outro")[0] == 0
-    r = [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR)) if "depois.jpg" in x.motivo]
+    r = [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR)) if "depois.jpg" in x.motivo and "não abriu" in x.motivo]
     assert r, "a entrega passou com uma imagem que o agente não abriu"
 
 
