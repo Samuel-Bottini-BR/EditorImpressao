@@ -16,7 +16,9 @@ CAMPOS = ("Passo do plano", "A regra do programa / O objetivo", "Onde mora", "To
           "Não pode mexer", "Prova que falha antes e passa depois", "O que o Samuel vê", "Cabeçalho", "Decisões",
           "O que já está escolhido e testado", "Erros possíveis deste serviço", "Guia de leitura",
           "Tamanho da conferência", "Plano", "Entrega")
-OPCIONAIS = ("Continua a ordem",)          # só a ordem que continua outra (D-929)
+# Só a ordem que continua outra (D-929); só a ordem que muda arquivo do programa (D-997, a peça 26 cobra).
+OPCIONAIS = ("Continua a ordem", "Páginas de teste")
+ITEM_DO_PLANO = re.compile(r"^\s*(\d+)\.\s+\S")
 LINHAS_DO_CABECALHO = (("Papel do agente", "papel"), ("Tipo de serviço", "tipo"), ("Cópia de trabalho", "copia"),
                        ("Ramo", "ramo"), ("Commit de partida", "partida"), ("Modelo", "modelo"), ("Esforço", "esforco"))
 
@@ -143,6 +145,20 @@ class Ordem:
             if m and normal(m.group(1)) == "sim do samuel":
                 return NUMERO.findall(m.group(2))
         return []
+
+    def itens_do_plano(self) -> list[int]:
+        """Os números dos itens do Plano ("1.", "2."..., no começo da linha, com ou sem recuo), na ordem em que aparecem
+        (D-996: um commit "Item N do plano" por número). A peça 25 confere que há algum e que nenhum se repete."""
+        return [int(m.group(1)) for l in linhas(self.campos.get("Plano")) if (m := ITEM_DO_PLANO.match(l))]
+
+    def tipos_de_prova(self) -> list[str] | None:
+        """Os tipos da linha "- **Tipo de prova:** print | teste | texto" do campo da prova (D-1005), em minúsculas e sem
+        acento; None se a linha não existe. Quais valem, a peça 27 diz."""
+        for l in linhas(self.campos.get("Prova que falha antes e passa depois")):
+            m = ITEM_ROTULO.match(l.strip())
+            if m and normal(m.group(1)) == "tipo de prova":
+                return [normal(t) for t in re.split(r"\s*(?:\||,|\be\b)\s*", m.group(2).replace("`", "")) if t.strip()]
+        return None
 
 
 def ler(texto: str, caminho: str) -> Ordem:

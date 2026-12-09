@@ -258,3 +258,22 @@ verificador) e que o arquivo existe. Nenhum dos dois estava feito ainda: serão 
 **Ressalva do B13:** o F19 (etapa "prova") ainda procura o relatório de quem quebrou na cópia de quem construiu
 (`relatorios/<trabalho>/quem-quebrou/`), e o porteiro (K10) ainda aceita o rótulo de pronto lá. Com a D-999, esse
 relatório fica no ramo do conferente; a ordem mandou tirar só a frase. Fica para a gerente decidir se o F19 muda.
+
+### Item 5 do plano: B10, B11, B18, B20 (campos da ordem) — feito pela metade
+
+- **B10 ao abrir (D-996):** peça nova 25: o Plano tem itens numerados ("1.", com ou sem recuo), sem repetir.
+  `Ordem.itens_do_plano()` é a leitura única (a entrega vai usar a mesma).
+- **B11, o campo (D-997):** peça nova 26: a ordem que muda arquivo do programa tem a seção `## Páginas de teste` (o nome
+  do recado da gerente), uma página do `gabarito/lista.json` por linha, dizendo se muda
+  (`- palatino_p005: não deve mudar`). "Arquivo do programa" é uma lista só: `trava/comum/programa.py`.
+- **B18 (D-1005):** peça nova 27: a linha `- **Tipo de prova:** print | teste | texto` (um ou mais).
+- **B11, a comparação dos PDFs: não construída** (a ordem manda parar). Procurei: não existe comando que processe uma
+  página pelo caminho dela. O `gabarito/lista.json` não tem o campo "caminho" em nenhuma página, e o `conferencia.py`
+  processa as páginas do gabarito com um filtro só (`--filtro`), não pelo caminho de cada página. Virou pergunta.
+- **B10 na entrega (um commit "Item N do plano" por número) e B20 (D-1008, a prova de cada decisão): parados**, porque
+  o teste antigo `test_nao_pode_barrar_o_caminho_inteiro_de_uma_ordem_certa` grava o trabalho do agente num commit
+  "o trabalho do agente" e não tem `tests/test_decisoes*.py`: com as duas peças, ele falha. Virou pergunta.
+- O ajudante (`fixture`) desse teste, que monta a "ordem certa", ganhou os três campos novos (Plano numerado, tipo de
+  prova, páginas de teste, e o `gabarito/lista.json` do projeto de prova). A função de teste não mudou.
+- **Aviso:** a própria `ORDEM-volta3.md` seria recusada pela peça 26 (muda `regras_dos_agentes/` e `tests/` e não tem
+  `## Páginas de teste`). As peças 24, 25 e 27 a deixam passar.

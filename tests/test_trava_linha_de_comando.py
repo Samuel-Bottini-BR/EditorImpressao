@@ -31,7 +31,13 @@ def p(tmp_path):
     ctx = pr.ctx_abrir()
     decisoes = "\n".join(c10.linha_certa(ctx.livro(), n) for n in ("D-605", "D-957"))
     erros = "\n".join(c11.linhas_dos_erros(ctx.ordem.lista("Pode mexer").caminhos, "regras dos agentes", pr.copia))
-    pr.ordem_texto = pr.ordem(**{"Decisões": decisoes, "Erros possíveis deste serviço": erros})
+    # A ordem certa da volta 3 (D-996, D-997, D-1005): o Plano numerado, o tipo de prova e as páginas de teste.
+    pr.repo.escrever("gabarito/lista.json", json.dumps({"paginas": {"palatino_p005": {}}}))
+    pr.ordem_texto = pr.ordem(**{"Decisões": decisoes, "Erros possíveis deste serviço": erros,
+                                 "Prova que falha antes e passa depois": "- **Tipo de prova:** teste\n- `tests/test_exemplo.py`",
+                                 "Plano": "- **Completo:**\n  1. escrever e testar.\n- **Resumo:** x\n"
+                                          "- **Sim do Samuel:** D-968",
+                                 "Páginas de teste": "- palatino_p005: não deve mudar"})
     pr.gravar_ordem(pr.ordem_texto)
     return pr
 
