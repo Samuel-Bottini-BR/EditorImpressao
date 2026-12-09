@@ -38,7 +38,10 @@ planos; abrindo cada um, os passos com a situação e o link para a fonte.
 
 - `e1edb271`: a prova (`tests/test_mapa_do_projeto.py`) e este ONDE-PAREI. A prova falha (o script não existe).
 - `8f41bbd9`: o script `docs/plano/mapa/montar_mapa.py` e a página gerada `docs/plano/mapa/mapa.html`. A prova passa.
-- GitHub, rodada inteira: 48199833184 (resultado no fim desta página).
+- GitHub, rodada inteira: 48199833184. Na 1ª tentativa, as partes 1, 2, 4 e 5, os botões e o porteiro passaram; a
+  parte 3 falhou num teste que este serviço não toca (`tests/test_decisoes_gravura_a_mao.py::
+  test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`, "procurou: [0]"). Rodada de
+  novo só a parte 3: passou. Tudo verde. A falha parece ocasional (vai na seção de bugs da entrega).
 
 ## A prova: falha antes, passa depois
 
