@@ -75,3 +75,28 @@ def test_nao_pode_barrar_d993_partida_que_nao_existe_e_nao_deu_para_conferir(exe
     r, _ = exemplo
     saida = _rodar(r.raiz, "0" * 40, tmp_path / "ordem")
     assert saida.returncode == 3 and "Não deu para conferir" in saida.stdout, saida.stdout + saida.stderr
+
+
+def test_tem_que_barrar_d1015_a_entrega_da_trava_grava_a_lista_ao_redor(tmp_path):
+    """D-1015 (09/12/2026): "Na entrega, a trava roda o comando, que grava a lista com o número da versão". A entrega
+    pela linha de comando da trava grava `ao-redor-<commit>.txt` na pasta da ordem; antes, não gravava nada."""
+    from regras_dos_agentes.trava.comum import marcas
+    from tests import test_trava_linha_de_comando as lc
+    from tests.trava_ordem_de_exemplo import CAMINHO
+    p = lc.p.__wrapped__(tmp_path) if hasattr(lc.p, "__wrapped__") else None
+    assert p is not None, "o ajudante do projeto de prova mudou"
+    assert lc._rodar(p, "pode", CAMINHO, "D-968").returncode == 0
+    p.repo.commit("guarda o pode")
+    assert lc._rodar(p, "gancho", entrada=lc._abrir_json()).returncode == 0
+    p.repo.commit("guarda a marca aberta")
+    (p.copia / "regras_dos_agentes" / "exemplo.py").write_text("X = 2\n", encoding="utf-8")
+    (p.copia / lc.PROVA).parent.mkdir(exist_ok=True)
+    (p.copia / lc.PROVA).write_text("def test_d605():\n    '''D-605 e D-957.'''\n", encoding="utf-8")
+    git.adicionar(p.copia, "regras_dos_agentes/exemplo.py", lc.PROVA)
+    git.commit_do_indice(p.copia, "Item 1 do plano: o trabalho")
+    r = lc._rodar(p, "entregar", CAMINHO)
+    ponta = git.commit_completo(p.copia, "HEAD")
+    lista = p.raiz / "relatorios" / "trabalho-de-prova" / f"ao-redor-{ponta[:8]}.txt"
+    assert lista.is_file(), f"a entrega não gravou a lista ao redor ({r.returncode}: {r.stderr})"
+    assert f"Versão: {ponta}" in lista.read_text(encoding="utf-8")
+    assert marcas.ler((p.raiz / CAMINHO).read_text(encoding="utf-8"), CAMINHO).tem("Entregue")

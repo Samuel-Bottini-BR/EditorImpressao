@@ -57,13 +57,32 @@ def gancho(entrada_json: str, pasta: Path | str) -> tuple[int, str, str]:
         return 2, "", f"Trava: falha inesperada ({type(erro).__name__}: {erro}); nada passa sem conferir."
 
 
-def comando(momento: str, ordem: str, marca: str | None, valores, **extra) -> int:
-    """Roda as peças do momento sobre a ordem; só se nenhuma recusar, escreve a marca. Diz o resultado."""
+def gravar_ao_redor(ctx) -> str:
+    """Na entrega, a lista dos testes afetados e do "ao redor" do ramo da ordem (D-1015: "Na entrega, a trava roda o
+    comando, que grava a lista com o número da versão"): calculada na cópia da ordem, desde a partida, e gravada na
+    pasta da ordem, na pasta principal (a gerente guarda, como as marcas, D-964). Devolve o arquivo gravado."""
+    from ..testes_afetados import gravar
+    cab = ctx.ordem.cabecalho()
+    if not cab.copia or not Path(cab.copia).is_dir():
+        raise OSError(f"a cópia de trabalho da ordem não existe: {cab.copia}")
+    pasta = ctx.raiz / ctx.ordem.caminho.rsplit("/", 1)[0]
+    return str(gravar(Path(cab.copia), git.commit_completo(ctx.raiz, cab.partida), pasta))
+
+
+def comando(momento: str, ordem: str, marca: str | None, valores, antes_da_marca=None, **extra) -> int:
+    """Roda as peças do momento sobre a ordem; só se nenhuma recusar, roda `antes_da_marca` (se dado) e escreve a marca.
+    Se `antes_da_marca` falha, nada é marcado (saída 2). Diz o resultado."""
     ctx = chamador.contexto_do_comando(momento, ordem, **extra)
     recusas = chamador.rodar(ctx)
     if recusas:
         print(mensagem(recusas), file=sys.stderr)
         return 2
+    if antes_da_marca:
+        try:
+            print(f"Gravada: {antes_da_marca(ctx)}")
+        except Exception as erro:                                    # noqa: BLE001 — nada é marcado sem conferir
+            print(f"Trava: não deu para conferir ({type(erro).__name__}: {erro}); nada foi marcado.", file=sys.stderr)
+            return 2
     if marca:
         chamador.escrever_marca(ctx, marca, *valores(ctx))
         print(f"Passou: a marca \"{marca}\" foi escrita em {ctx.ordem.caminho}. Guarde a ordem no ramo único.")
@@ -105,7 +124,8 @@ def main(argv: list[str] | None = None) -> int:
             return comando(eg.PODE, args.ordem, "Pode", lambda c: (hoje, args.numero), numero=args.numero)
         if args.qual == "entregar":
             return comando(eg.ENTREGAR, args.ordem, "Entregue",
-                           lambda c: (hoje, git.commit_completo(c.raiz, c.ordem.cabecalho().ramo)))
+                           lambda c: (hoje, git.commit_completo(c.raiz, c.ordem.cabecalho().ramo)),
+                           antes_da_marca=gravar_ao_redor)
         if args.qual == "fechar":
             return comando(eg.FECHAR_OU_PARAR, args.ordem, "Fechada",
                            lambda c: (hoje, git.commit_completo(c.raiz, c.ordem.cabecalho().ramo)), acao="fechar")
