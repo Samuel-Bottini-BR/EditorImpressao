@@ -191,9 +191,12 @@ def _testes_de(fonte: str | None, todas: bool = False) -> dict[str, str]:
 
 
 def _autorizado(raiz: Path, base: str, caminho: str, nome: str, livro: Livro) -> bool:
-    """Algum commit que mexeu no arquivo cita o nome do teste e uma decisão que existe no Livro (ex.: a D-774)?"""
+    """Algum commit que mexeu no arquivo cita o nome do teste e uma decisão do Livro cuja linha fala daquele teste pelo
+    nome (D-994: "a autorização no commit tem que citar uma decisão do Livro que fale daquele teste pelo nome"; antes,
+    bastava citar qualquer número que existisse)."""
+    pelo_nome = re.compile(rf"(?<!\w){re.escape(nome.split('.')[-1])}(?!\w)")     # o nome inteiro, não um pedaço
     for _, msg in git.mensagens_dos_commits(raiz, base, caminho):
-        if nome.split(".")[-1] in msg and any(livro.existe(d) for d in NUMERO.findall(msg)):
+        if pelo_nome.search(msg) and any(pelo_nome.search(livro.linhas.get(d, "")) for d in NUMERO.findall(msg)):
             return True
     return False
 
