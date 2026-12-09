@@ -149,12 +149,14 @@ def linhas_novas(raiz: Path | str, base: str) -> dict[str, list[tuple[int, str]]
     return resultado
 
 
-def mensagens_dos_commits(raiz: Path | str, base: str, caminho: str | None = None) -> list[tuple[str, str]]:
-    """(código, mensagem inteira) de cada commit depois de `base` até o atual (só os que mexem em `caminho`, se dado)."""
+def mensagens_dos_commits(raiz: Path | str, base: str, caminho: str | None = None,
+                          ate: str = "HEAD") -> list[tuple[str, str]]:
+    """(código, mensagem inteira) de cada commit depois de `base` até `ate` (o atual, ou a ponta do ramo de uma ordem;
+    só os que mexem em `caminho`, se dado)."""
     if not existe_commit(raiz, base):
         raise GitFalhou(f"o commit de partida {base} não existe neste repositório")
     filtro = ["--", caminho] if caminho else []
-    saida = _rodar(raiz, "log", "--format=%H%x1f%B%x1e", f"{base}..HEAD", *filtro).stdout
+    saida = _rodar(raiz, "log", "--format=%H%x1f%B%x1e", f"{base}..{ate}", *filtro).stdout
     resultado = []
     for bloco in saida.split("\x1e"):
         bloco = bloco.strip("\n")

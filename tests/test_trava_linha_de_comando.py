@@ -18,6 +18,7 @@ from tests.test_trava_c02_papel import dar_as_skills
 from tests.trava_projeto_de_prova import Projeto
 
 RAIZ_DO_CODIGO = Path(__file__).resolve().parents[1]
+PROVA = "tests/test_decisoes_exemplo.py"
 
 
 def _rodar(p, *args, entrada=""):
@@ -32,7 +33,8 @@ def p(tmp_path):
     pr = Projeto(tmp_path)
     ctx = pr.ctx_abrir()
     decisoes = "\n".join(c10.linha_certa(ctx.livro(), n) for n in ("D-605", "D-957"))
-    erros = "\n".join(c11.linhas_dos_erros(ctx.ordem.lista("Pode mexer").caminhos, "regras dos agentes", pr.copia))
+    pode_mexer = ctx.ordem.lista("Pode mexer").caminhos + [f"novo:{PROVA}"]      # a prova das decisões (D-1008)
+    erros = "\n".join(c11.linhas_dos_erros(pode_mexer, "regras dos agentes", pr.copia))
     # A ordem certa da volta 3 (D-996, D-997, D-1005): o Plano numerado, o tipo de prova e as páginas de teste.
     pr.repo.escrever("gabarito/lista.json", json.dumps({"paginas": {"palatino_p005": {}}}))
     dar_as_skills(pr)                                                # o papel com as skills obrigatórias (D-998)
@@ -40,7 +42,8 @@ def p(tmp_path):
                                  "Prova que falha antes e passa depois": "- **Tipo de prova:** teste\n- `tests/test_exemplo.py`",
                                  "Plano": "- **Completo:**\n  1. escrever e testar.\n- **Resumo:** x\n"
                                           "- **Sim do Samuel:** D-968",
-                                 "Páginas de teste": "- palatino_p005: não deve mudar"})
+                                 "Páginas de teste": "- palatino_p005: não deve mudar",
+                                 "Pode mexer": "\n".join(f"- `{c}`" for c in pode_mexer)})
     pr.gravar_ordem(pr.ordem_texto)
     return pr
 
@@ -52,6 +55,9 @@ def _abrir_json(papel="implementador"):
 
 
 def test_nao_pode_barrar_o_caminho_inteiro_de_uma_ordem_certa(p):
+    """O caminho inteiro de uma ordem certa passa. Mudado pela D-1023 (09/12/2026): o trabalho do agente é guardado no
+    commit "Item 1 do plano" (D-996) e traz a prova de cada decisão da ordem (D-1008); e a entrega grava a lista "ao
+    redor" (D-1015)."""
     r = _rodar(p, "pode", CAMINHO, "D-968")
     assert r.returncode == 0, r.stderr
     p.repo.commit("guarda o pode")
@@ -65,10 +71,15 @@ def test_nao_pode_barrar_o_caminho_inteiro_de_uma_ordem_certa(p):
                          "tool_input": {"file_path": str(p.copia / "regras_dos_agentes" / "exemplo.py")}})
     assert _rodar(p, "gancho", entrada=editar).returncode == 0
     (p.copia / "regras_dos_agentes" / "exemplo.py").write_text("X = 2\n", encoding="utf-8")
-    git.adicionar(p.copia, "regras_dos_agentes/exemplo.py")
-    git.commit_do_indice(p.copia, "o trabalho do agente")
+    (p.copia / PROVA).parent.mkdir(exist_ok=True)
+    (p.copia / PROVA).write_text("def test_d605():\n    \"\"\"D-605.\"\"\"\n\n\ndef test_d957():\n    \"\"\"D-957.\"\"\"\n",
+                                 encoding="utf-8")
+    git.adicionar(p.copia, "regras_dos_agentes/exemplo.py", PROVA)
+    git.commit_do_indice(p.copia, "Item 1 do plano: o trabalho do agente")
     r = _rodar(p, "entregar", CAMINHO)
     assert r.returncode == 0, r.stderr
+    ponta = git.commit_completo(p.copia, "HEAD")
+    assert (p.raiz / "relatorios" / "trabalho-de-prova" / f"ao-redor-{ponta[:8]}.txt").is_file()
     p.repo.commit("guarda a entrega")
     git._rodar_para_escrever(p.raiz, "merge", "-q", "--no-edit", "prova-2026-12-08")
     r = _rodar(p, "fechar", CAMINHO)

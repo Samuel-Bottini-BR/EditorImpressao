@@ -7,7 +7,7 @@ from regras_dos_agentes import conversa_com_o_git as git
 from regras_dos_agentes.trava import __main__ as trava
 from regras_dos_agentes.trava.comum import agentes, marcas
 from regras_dos_agentes.trava.pecas import c11_erros_possiveis as c11
-from tests.test_trava_linha_de_comando import _abrir_json, _rodar, p  # noqa: F401 — `p` é o projeto de prova certo
+from tests.test_trava_linha_de_comando import PROVA, _abrir_json, _rodar, p  # noqa: F401 — `p` é o projeto de prova certo
 from tests.trava_ordem_de_exemplo import CAMINHO
 
 PASTA = "relatorios/trabalho-de-prova"
@@ -71,7 +71,9 @@ def test_nao_pode_barrar_d1001_a_volta_1_com_o_mesmo_agente_e_ele_passa_a_ordem_
     assert _rodar(p, "gancho", entrada=_abrir_json()).returncode == 0
     p.repo.commit("guarda a marca aberta")
     _nascer(p, "ag-1", "implementador")
-    ponta = _gravar_no_ramo(p.copia, {"regras_dos_agentes/exemplo.py": "X = 2\n"}, "Item 1 do plano: o trabalho")
+    ponta = _gravar_no_ramo(p.copia, {"regras_dos_agentes/exemplo.py": "X = 2\n",
+                                      PROVA: "def test_d605():\n    '''D-605.'''\n\n\ndef test_d957():\n    '''D-957.'''\n"},
+                            "Item 1 do plano: o trabalho")             # com a prova de cada decisão (D-1008)
     assert _rodar(p, "entregar", CAMINHO).returncode == 0
     p.repo.commit("guarda a entrega")
     conf = _ordem_filha(p, CONF, "conf", ponta, "D-969", "verificador", "alto", ["novo:" + c for c in RELATORIO], CAMINHO)

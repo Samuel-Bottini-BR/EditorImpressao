@@ -1,5 +1,5 @@
 """O que é "arquivo do programa" (D-997): `core/`, `ui/`, `tests/`, `regras_dos_agentes/`, `ganchos/` e os `.py` da raiz.
-A lista única (peças 26 e 29, e o comando dos testes afetados). Pega o E05. Teste: tests/test_trava_c26_paginas_de_teste.py."""
+A lista única (peças 26 e 33). Pega o E05. Teste: tests/test_trava_c26_paginas_de_teste.py."""
 
 from __future__ import annotations
 
