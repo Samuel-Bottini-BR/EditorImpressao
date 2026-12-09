@@ -116,6 +116,12 @@ este `CLAUDE.md`, `PEDIDOS.md` ou o handoff em `historico/`.
   (PySide6 6.11, PyMuPDF, OpenCV, numpy, Pillow, doxapy, scikit-image).
   **Não sugerir rebaixar a versão do Python.**
 - **GPU: GTX 1650 4 GB, sem tensor cores** — nada que dependa de float16 rápido.
+- **O notebook do Kaique (onde o programa tem que rodar; print dele de 30/11/2026, conferido pelo Samuel em
+  09/12/2026, D-1025):** Samsung Galaxy Book2, Intel i5-1235U, 32 GB de memória, Windows 11 Home 26H2, disco de
+  1,78 TB (822 GB usados em 30/11). Vídeo **Intel Iris Xe embutido, que usa a memória do computador** (128 MB fixos e,
+  pelo Windows, até cerca de metade dos 32 GB): pode rodar modelo pequeno que só aponta, por um caminho que funcione em
+  placa Intel; **não é NVIDIA, então nada que exija CUDA**. Estes dados dos dois computadores ficam só aqui; as skills
+  apontam para cá.
 - **Erro nunca aparece como stack trace.** `sys.excepthook` grava em `erros.log`
   e mostra "Aconteceu um problema inesperado, mas o programa continua
   funcionando."

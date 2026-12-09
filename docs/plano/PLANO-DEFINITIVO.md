@@ -1035,3 +1035,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 09/12/2026 | **"Pode" à volta 3 da trava e à volta 2 das skills, com subagentes, ao mesmo tempo (D-1022).** Ele: "pode fazer isso com subagentes?" · "ok" | chat | Samuel |
 | 09/12/2026 | **Três testes antigos da trava passam a cobrar as decisões de hoje (D-1023).** Ele: "o que tem que mudar" · "ok" | chat | Samuel |
 | 09/12/2026 | **As skills testadas no uso real, sem teste separado (D-1024).** Ele: "é só a gente usar sem o claude.md e ver se vai funcionar" · "ok" | chat | Samuel |
+| 09/12/2026 | **A comparação dos PDFs vira trabalho à parte; o agente não usa a pasta principal nem para ler por comando; a Jedi no PC; os dados dos computadores só no CLAUDE.md, com o notebook do Kaique atualizado (D-1025).** Ele: "me da uma coisa só para eu decidir agora" · "tem uma placa grafica que funciona integrada com a ram" · "ok" | chat | Samuel |
