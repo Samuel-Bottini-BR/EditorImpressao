@@ -301,3 +301,22 @@ uma existe em `.claude/skills/<nome>/SKILL.md` (e não tem `disable-model-invoca
 usa; todo outro papel é de trabalho. A gerente confere essa leitura. Hoje, ligada, a trava recusaria o
 `implementador` e o `verificador` da pasta principal até a gerente escrever o `skills:` neles e a skill
 `sem-gambiarra` existir (é da outra ordem). Os ajudantes dos testes da 2 e do caminho inteiro ganharam o `skills:`.
+
+**B15 (D-1001), o agente retomado:**
+- O `SendMessage` entra no gancho (família nova `FERRAMENTAS_DE_RETOMAR`). Com uma linha "Ordem de serviço:", é abrir
+  aquele agente (o `to`) na ordem nova: passa por todas as peças de abrir, como um `Agent`; sem ela, é recado e passa.
+- O papel do agente retomado é o `agent_type` com que ele nasceu (guardado no `SubagentStart`); o modelo e o esforço são
+  os da ordem a que ele está ligado (a peça 3 compara com os da ordem nova: retomado, o agente não muda de modelo).
+- **Peça nova 28:** o agente tem de estar ligado a uma ordem; a ordem nova continua uma conferência que continua a ordem
+  dele (a volta 1); com mais de uma conferência na fila para trás (volta 2 em diante), recusa.
+- Ao passar, a ligação do agente passa para a ordem nova (`agentes.religar`), e a marca "Aberta" é escrita; se a marca
+  falha, a ligação volta à de antes.
+- **Problema achado e consertado junto:** o `SubagentStart` roda também ao retomar (documentação); antes, o agente
+  retomado podia tomar a espera de outro agente do mesmo papel. Agora o agente já ligado fica com a ligação dele.
+- Prova: `tests/test_trava_c28_agente_retomado.py`, o caminho inteiro pela linha de comando (a ordem, a conferência
+  entregue, a volta 1 pelo `SendMessage` do mesmo agente, que fica ligado à volta 1) e as recusas (volta 2 com o mesmo
+  agente; agente sem ligação; ordem que não é volta 1).
+- **Ressalvas:** (1) o nome do campo da mensagem do `SendMessage` não está na documentação: a trava lê o texto de todo o
+  `tool_input`; (2) a gerente pode retomar um agente com um recado sem "Ordem de serviço:" e mandar trabalho novo: a
+  trava não distingue recado de trabalho; (3) retomar pelo nome do agente (e não pelo número) é recusado, porque a
+  ligação guarda o número; (4) nada disso rodou dentro do Claude Code.

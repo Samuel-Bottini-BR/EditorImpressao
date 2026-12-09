@@ -93,19 +93,42 @@ def desfazer_abertura(raiz: Path | str, ordem: str, papel: str) -> None:
 
 
 def ligar_nascimento(raiz: Path | str, agent_id: str, papel: str | None) -> str | None:
-    """Liga o agente que nasceu à ordem que abriu o papel dele. Devolve a ordem, ou None se ninguém o esperava (agente
-    aberto sem a trava, ou por outro agente)."""
+    """Liga o agente que nasceu à ordem que abriu o papel dele, e guarda o papel dele. Devolve a ordem, ou None se
+    ninguém o esperava (agente aberto sem a trava, ou por outro agente). O agente já ligado é um agente retomado (o
+    `SubagentStart` roda também ao retomar, pela documentação): fica com a ligação que tem, e não toma a espera de
+    outro agente do mesmo papel."""
     with _trancado(raiz):
         dados = _ler(raiz)
+        if agent_id in dados["agentes"]:
+            return dados["agentes"][agent_id]
         i = next((k for k, e in enumerate(dados["esperando"]) if e["papel"] == papel), None)
         if i is None:
             return None
         ordem = dados["esperando"].pop(i)["ordem"]
         dados["agentes"][agent_id] = ordem
+        dados.setdefault("papeis", {})[agent_id] = papel
         _gravar(raiz, dados)
         return ordem
+
+
+def religar(raiz: Path | str, agent_id: str, ordem_nova: str) -> str:
+    """Passa o agente retomado na volta 1 para a ordem nova (D-1001). Devolve a ordem de antes (para desfazer, se a
+    marca "Aberta" não se gravar). `ValueError` se o agente não tem ligação."""
+    with _trancado(raiz):
+        dados = _ler(raiz)
+        antes = dados["agentes"].get(agent_id)
+        if antes is None:
+            raise ValueError(f"o agente {agent_id} não está ligado a nenhuma ordem")
+        dados["agentes"][agent_id] = ordem_nova
+        _gravar(raiz, dados)
+        return antes
 
 
 def ordem_do_agente(raiz: Path | str, agent_id: str) -> str | None:
     """A ordem do agente, ou None se ele não tem ligação."""
     return _ler(raiz)["agentes"].get(agent_id)
+
+
+def papel_do_agente(raiz: Path | str, agent_id: str) -> str | None:
+    """O papel com que o agente nasceu (o `agent_type` do `SubagentStart`), ou None."""
+    return (_ler(raiz).get("papeis") or {}).get(agent_id)

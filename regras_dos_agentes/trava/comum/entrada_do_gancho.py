@@ -21,12 +21,16 @@ FECHAR_OU_PARAR = "fechar ou parar"
 MOMENTOS = (ABRIR_AGENTE, EDITAR, GRAVAR_NA_CENTRAL, COMECO, PODE, ENTREGAR, FECHAR_OU_PARAR)
 
 FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
+# Retomar um agente que já trabalhou (documentação dos agentes, "Resume subagents": `SendMessage` com o `to`); com uma
+# linha "Ordem de serviço:", é abrir esse agente numa ordem nova (a volta 1, D-1001); sem ela, é recado e passa.
+FERRAMENTAS_DE_RETOMAR = ("SendMessage",)
 FERRAMENTAS_DE_EDITAR = ("Edit", "Write", "NotebookEdit", "MultiEdit")
 # A Central (CLAUDE.md §10.10): a ferramenta antiga e as de hoje, e os dois nomes da página.
 FERRAMENTAS_DA_CENTRAL = ("ArtifactData", "mcp__claude-artifacts__db_write", "mcp__claude-artifacts__db_str_replace")
 PAGINAS_DA_CENTRAL = ("XNFrsdVR7q4K8cBcxNftZy", "f5e9efcb-3ac3-4e35-845a-ea51f84f7c04")
 # Todas as ferramentas que a trava confere (o `matcher` do gancho é feito daqui; a peça 23 prova cada família).
-FERRAMENTAS_CONFERIDAS = FERRAMENTAS_DE_ABRIR_AGENTE + FERRAMENTAS_DE_EDITAR + FERRAMENTAS_DA_CENTRAL
+FERRAMENTAS_CONFERIDAS = (FERRAMENTAS_DE_ABRIR_AGENTE + FERRAMENTAS_DE_RETOMAR + FERRAMENTAS_DE_EDITAR
+                          + FERRAMENTAS_DA_CENTRAL)
 
 
 class EntradaIlegivel(ValueError):
@@ -46,6 +50,7 @@ class Entrada:
     arquivo: str | None = None                     # o arquivo que a ferramenta de editar vai mudar
     agent_id: str | None = None                    # presente quando quem chama é um agente (documentação dos ganchos)
     agent_type: str | None = None
+    retomado: str | None = None                    # o agente que o SendMessage retoma (o `to`), na volta 1 (D-1001)
     dados: dict = field(default_factory=dict)      # o tool_input inteiro
 
 
@@ -64,11 +69,17 @@ def ler(entrada_json: str) -> Entrada:
         return Entrada(COMECO, ferramenta=evento, **agente)
     ferramenta = e.get("tool_name") or ""
     dados = e.get("tool_input")
-    if ferramenta in FERRAMENTAS_DE_ABRIR_AGENTE + FERRAMENTAS_DE_EDITAR + FERRAMENTAS_DA_CENTRAL:
+    if ferramenta in FERRAMENTAS_CONFERIDAS:
         if not isinstance(dados, dict):
             raise EntradaIlegivel(f"o pedido de {ferramenta} veio sem tool_input")
     else:
         return Entrada(None, ferramenta=ferramenta, **agente)
+    if ferramenta in FERRAMENTAS_DE_RETOMAR:
+        texto = json.dumps(dados, ensure_ascii=False).replace("\\n", "\n")
+        if not any(LINHA_DA_ORDEM.search(l) for l in texto.splitlines()):
+            return Entrada(None, ferramenta=ferramenta, dados=dados, **agente)        # recado: não abre nada
+        return Entrada(ABRIR_AGENTE, ferramenta, texto=texto, dados=dados, retomado=str(dados.get("to") or ""),
+                       **agente)
     if ferramenta == "Workflow":
         texto = json.dumps(dados, ensure_ascii=False)
         script = dados.get("scriptPath")

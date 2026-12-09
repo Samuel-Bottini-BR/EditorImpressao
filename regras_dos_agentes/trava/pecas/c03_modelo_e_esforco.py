@@ -33,7 +33,16 @@ def conferir(ctx) -> list[Recusa]:
         recusas.append(Recusa(NUMERO, f"a ordem não diz um modelo e um esforço conhecidos ({cab.modelo}; {cab.esforco})"))
     elif normal(cab.papel or "") in QUEM_CONFERE and esforco != ESFORCOS["alto"]:
         recusas.append(Recusa(NUMERO, f"a ordem de conferência é de esforço alto, e esta diz {cab.esforco} (D-1000)"))
-    if not e.modelo or not e.esforco:
+    if e.retomado is not None:                     # o agente retomado tem o modelo e o esforço da ordem anterior (D-1001)
+        anterior = ctx.extra.get("ordem_anterior")
+        if anterior is None:
+            return recusas                                            # agente sem ligação: a peça 28 recusa
+        a = anterior.cabecalho()
+        pedido = (MODELOS.get(_primeira_palavra(a.modelo)), ESFORCOS.get(_primeira_palavra(a.esforco)))
+        if pedido != (modelo, esforco):
+            recusas.append(Recusa(NUMERO, f"o agente retomado trabalha com {a.modelo}, {a.esforco}, e esta ordem pede "
+                                          f"{cab.modelo}, {cab.esforco}", "retomado, o agente não muda de modelo"))
+    elif not e.modelo or not e.esforco:
         recusas.append(Recusa(NUMERO, "o pedido não diz o modelo e o esforço",
                               "nenhum agente herda o modelo da sessão por acidente"))
     elif (e.modelo, e.esforco) != (modelo, esforco):

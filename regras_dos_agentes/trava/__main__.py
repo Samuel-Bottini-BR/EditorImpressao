@@ -34,11 +34,17 @@ def gancho(entrada_json: str, pasta: Path | str) -> tuple[int, str, str]:
         if recusas:
             return 2, "", mensagem(recusas)
         if ctx.momento == eg.ABRIR_AGENTE and ctx.ordem is not None:
-            agentes.anotar_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)   # primeiro a anotação (M2)
+            retomado = ctx.entrada.retomado
+            if retomado:                                 # a volta 1 com o mesmo agente: ele passa à ordem nova (D-1001)
+                antes = agentes.religar(ctx.raiz, retomado, ctx.ordem.caminho)
+                desfazer = lambda: agentes.religar(ctx.raiz, retomado, antes)                   # noqa: E731
+            else:
+                agentes.anotar_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)   # primeiro a anotação (M2)
+                desfazer = lambda: agentes.desfazer_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)  # noqa
             try:
                 chamador.escrever_marca(ctx, "Aberta", datetime.now().strftime("%d/%m/%Y %H:%M"))
             except Exception:
-                agentes.desfazer_abertura(ctx.raiz, ctx.ordem.caminho, ctx.entrada.papel)
+                desfazer()
                 raise
         return 0, "", ""
     except Exception as erro:                                       # noqa: BLE001 — nada passa sem conferir

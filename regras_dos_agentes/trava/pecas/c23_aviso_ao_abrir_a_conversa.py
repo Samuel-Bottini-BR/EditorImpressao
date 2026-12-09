@@ -23,6 +23,12 @@ def pedido_errado(raiz, ferramenta: str) -> dict:
             "tool_input": {"subagent_type": "implementador", "prompt": "prova da trava: pedido sem ordem"}}
 
 
+def retomada_de_prova(raiz, ferramenta: str) -> dict:
+    """Retomar um agente numa ordem que não existe: a peça 1 tem de recusar."""
+    return {"hook_event_name": "PreToolUse", "tool_name": ferramenta,
+            "tool_input": {"to": "prova-da-trava", "message": "Ordem de serviço: `relatorios/prova-da-trava/ORDEM.md`"}}
+
+
 def edicao_de_prova(raiz, ferramenta: str = "Edit") -> dict:
     """Uma edição de um agente que nenhuma ordem abriu: a peça 22 tem de recusar."""
     return {"hook_event_name": "PreToolUse", "tool_name": ferramenta, "agent_id": "prova-da-trava-sem-ligacao",
@@ -37,7 +43,8 @@ def gravacao_de_prova(raiz, ferramenta: str) -> dict:
 
 # Cada família de ferramentas que a trava confere, o pedido de prova e a peça que tem de recusá-lo. Toda ferramenta do
 # `matcher` da configuração única está numa família (o teste confere): ferramenta nova sem prova não passa calada.
-PROVAS = [(eg.FERRAMENTAS_DE_ABRIR_AGENTE, pedido_errado, 1), (eg.FERRAMENTAS_DE_EDITAR, edicao_de_prova, 22),
+PROVAS = [(eg.FERRAMENTAS_DE_ABRIR_AGENTE, pedido_errado, 1), (eg.FERRAMENTAS_DE_RETOMAR, retomada_de_prova, 1),
+          (eg.FERRAMENTAS_DE_EDITAR, edicao_de_prova, 22),
           (eg.FERRAMENTAS_DA_CENTRAL, gravacao_de_prova, 20)]
 
 

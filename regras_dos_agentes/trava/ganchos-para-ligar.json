@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Task|Agent|Workflow|Edit|Write|NotebookEdit|MultiEdit|ArtifactData|mcp__claude-artifacts__db_write|mcp__claude-artifacts__db_str_replace",
+        "matcher": "Task|Agent|Workflow|SendMessage|Edit|Write|NotebookEdit|MultiEdit|ArtifactData|mcp__claude-artifacts__db_write|mcp__claude-artifacts__db_str_replace",
         "hooks": [
           {
             "type": "command",

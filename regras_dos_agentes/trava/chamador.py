@@ -34,6 +34,24 @@ def carregar_ordem(ctx: Contexto, arquivo: Path) -> None:
     ctx.ordem = ordem_lida.ler(texto, caminho)
 
 
+def carregar_anterior(ctx: Contexto, entrada) -> None:
+    """O agente retomado (D-1001): o papel com que nasceu vai para a entrada (as peças 2 e 22 o leem como o de um pedido
+    de abrir), e a ordem a que ele está ligado vai para `extra["ordem_anterior"]` (a 3 e a 28 a leem). O que não se lê
+    vai para `erros_de_leitura`; agente sem ligação, a peça 28 recusa."""
+    try:
+        caminho = agentes.ordem_do_agente(ctx.raiz, entrada.retomado)
+        entrada.papel = agentes.papel_do_agente(ctx.raiz, entrada.retomado)
+    except ValueError as erro:
+        ctx.erros_de_leitura.append(str(erro))
+        return
+    ctx.extra["ordem_anterior"] = None
+    if caminho:
+        try:
+            ctx.extra["ordem_anterior"] = ordem_lida.ler((ctx.raiz / caminho).read_bytes().decode("utf-8"), caminho)
+        except (OSError, UnicodeDecodeError) as erro:
+            ctx.erros_de_leitura.append(f"não deu para ler a ordem {caminho} do agente retomado: {erro}")
+
+
 def contexto_do_gancho(entrada_json: str, pasta: Path | str) -> Contexto:
     """O contexto de um pedido do Claude Code: a entrada lida, a pasta principal e, conforme o momento, a ordem citada
     no pedido (abrir agente) ou a ordem do agente (editar arquivo)."""
@@ -52,6 +70,8 @@ def contexto_do_gancho(entrada_json: str, pasta: Path | str) -> Contexto:
         ctx.extra["ordens_citadas"] = citadas
         if len(citadas) == 1:
             carregar_ordem(ctx, citadas[0])
+        if entrada.retomado is not None:
+            carregar_anterior(ctx, entrada)
     elif entrada.momento == eg.EDITAR and entrada.agent_id:
         try:
             caminho = agentes.ordem_do_agente(raiz, entrada.agent_id)
