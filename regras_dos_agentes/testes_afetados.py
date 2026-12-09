@@ -252,8 +252,8 @@ def calcular(raiz: Path | str, partida: str) -> Resultado:
 
 def gravar(raiz: Path | str, partida: str, pasta: Path | str) -> Path:
     """Calcula e grava `<pasta>/ao-redor-<8 letras do commit>.txt`. Devolve o arquivo."""
-    import jedi                                                   # (calcular já confirmou que ela existe)
-    r = calcular(raiz, partida)
+    r = calcular(raiz, partida)                                   # sem a Jedi, `SemJedi` sobe daqui (nunca um erro cru)
+    import jedi                                                   # (calcular acabou de usá-la: ela existe)
     destino = Path(pasta) / f"ao-redor-{r.versao[:8]}.txt"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(r.texto(jedi.__version__), encoding="utf-8", newline="\n")
