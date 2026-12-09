@@ -76,3 +76,30 @@ def test_nao_pode_barrar_g3_o_lote_certo_e_outra_colecao(p):
                     {"op": "merge", "path": "respostas/x", "ifVersion": 2, "data": {"lida": True}}]}
     assert _entrada(p, "mcp__claude-artifacts__db_write", lote) == []
 
+
+
+def test_tem_que_barrar_n3_nenhum_com_motivo_que_e_enchimento(p):
+    """Conferência da volta 2 da trava, N3 (08/12/2026): o motivo do "nenhum" tinha regra própria (4 letras bastavam);
+    agora é a regra única do motivo (`formulario.motivo_vazio`): "idem" e "abcd" não são motivo."""
+    for motivo in ("nenhum: idem", "nenhum: abcd", "nenhum (ver acima)"):
+        r = _gravar(p, _aba([], relatorio=motivo))
+        assert any("sem o motivo" in x.motivo for x in r), f"\"{motivo}\" passou como motivo: {r}"
+
+
+def test_tem_que_barrar_n4_gravacao_com_caminho_que_nao_se_le(p):
+    """Conferência da volta 2 da trava, N4 (08/12/2026): "/conferencias/aba" e `collection` sem o documento passavam sem
+    conferir. O primeiro agora é lido (sem as barras das pontas) e conferido; o que não se lê é recusado."""
+    aba = _aba(["seções 1 e 2", "Tabelas 1, 2, 3 e 4"])["data"]
+    r = _entrada(p, "mcp__claude-artifacts__db_write", {"ops": [{"op": "set", "path": "/conferencias/aba", "data": aba}]})
+    assert any("tabela 5" in x.motivo for x in r), f"\"/conferencias/aba\" passou sem conferir: {r}"
+    for dados in ({"action": "set", "collection": "conferencias", "data": aba},
+                  {"ops": [{"op": "set", "path": "", "data": aba}]}):
+        r = _entrada(p, "ArtifactData", dados)
+        assert any("caminho" in x.motivo for x in r), f"gravação sem caminho que se lê passou: {dados} → {r}"
+
+
+def test_nao_pode_barrar_n3_n4_nenhum_com_motivo_de_verdade_e_caminho_com_barra(p):
+    assert _gravar(p, _aba([], relatorio="nenhum (a aba só tem as perguntas soltas)")) == []
+    aba = _aba(["Seção 1", "Seção 2", "Tabelas 1, 2, 3, 4 e 5"])["data"]
+    assert _entrada(p, "mcp__claude-artifacts__db_write", {"ops": [{"op": "set", "path": "/conferencias/aba/",
+                                                                     "data": aba}]}) == []

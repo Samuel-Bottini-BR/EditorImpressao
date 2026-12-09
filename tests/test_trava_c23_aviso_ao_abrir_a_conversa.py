@@ -42,3 +42,29 @@ def test_nao_pode_barrar_a_configuracao_de_verdade_liga_a_trava(p):
     _configurar(p, cg.configuracao())                    # a mesma do ganchos-para-ligar.json, com o $CLAUDE_PROJECT_DIR
     texto = c23.linha(Contexto(p.raiz, eg.COMECO))
     assert texto.startswith("Trava ligada") and "conferência 22" in texto, texto
+
+
+def _so_com(matcher):
+    """A configuração de verdade, mas com o `matcher` do PreToolUse trocado."""
+    dados = cg.configuracao()
+    dados["hooks"]["PreToolUse"][0]["matcher"] = matcher
+    return dados
+
+
+def test_tem_que_barrar_m3_sem_o_gancho_de_editar_ou_sem_o_write_a_linha_diz_desligada(p):
+    """Conferência da volta 2 da trava, M3 (08/12/2026): sem o gancho de editar na configuração, ou com um `matcher` que
+    pega o Edit e não o Write, a linha dizia "Trava ligada". Tem de dizer "desligada" nos dois casos."""
+    ctx = Contexto(p.raiz, eg.COMECO)
+    _configurar(p, _so_com("Agent|Task|Workflow|ArtifactData|mcp__claude-artifacts__db_write|"
+                           "mcp__claude-artifacts__db_str_replace"))
+    texto = c23.linha(ctx)
+    assert texto.startswith("TRAVA DESLIGADA") and "Edit" in texto, f"sem o gancho de editar, a linha diz: {texto}"
+    _configurar(p, _so_com(cg.MATCHER.replace("|Write", "")))
+    texto = c23.linha(ctx)
+    assert texto.startswith("TRAVA DESLIGADA") and "Write" in texto, f"sem o Write no matcher, a linha diz: {texto}"
+
+
+def test_nao_pode_barrar_toda_ferramenta_conferida_tem_a_sua_prova():
+    """E11: ferramenta nova no gancho sem pedido de prova na 23 passaria sem ninguém ver a trava desligada para ela."""
+    familias = [f for familia, _, _ in c23.PROVAS for f in familia]
+    assert sorted(cg.MATCHER.split("|")) == sorted(familias)

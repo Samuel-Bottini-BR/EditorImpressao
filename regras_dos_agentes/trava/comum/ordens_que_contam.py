@@ -104,10 +104,18 @@ def pode_mexer_com_herdados(raiz: Path | str, ordem, ligacao: str | None) -> lis
 
 
 def todas_as_pastas_com_ordem(raiz: Path | str) -> list[str]:
-    """As pastas de `relatorios/` (de qualquer fundura) que têm ordem, na pasta principal."""
+    """As pastas de `relatorios/` (de qualquer fundura) que têm ordem, na pasta principal. Sem `relatorios/`, nenhuma.
+    Pasta que não se abre é `OSError` "não deu para conferir" (a peça 4 recusa): nunca pulada calada (conferência da
+    trava, N5)."""
     base = Path(raiz) / "relatorios"
+    if not base.exists():
+        return []
+
+    def _nao_abre(erro: OSError) -> None:
+        raise OSError(f"não deu para conferir: a pasta {erro.filename} não se abre ({erro.strerror or erro})") from erro
+
     saida = set()
-    for pasta, _, arquivos in os.walk(base):
+    for pasta, _, arquivos in os.walk(base, onerror=_nao_abre):
         if any(NOME_DE_ORDEM.match(a) for a in arquivos):
             saida.add(Path(pasta).relative_to(raiz).as_posix())
     return sorted(saida)

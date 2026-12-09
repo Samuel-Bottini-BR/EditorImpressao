@@ -185,3 +185,33 @@ Pode mexer que o ramo único mudou depois de `f5551401`, a partida da trava). Fi
 Nada muda para o Kaique nem no PDF: nenhum arquivo do programa dele muda (`core/`, `ui/`, `.py` da raiz,
 `requirements.txt`). Muda só o que a gerente e os agentes veem quando a trava for ligada: mais recusas, cada uma dizendo
 a conferência e o que fazer.
+
+### Item 2 do plano: os achados da volta 2 (A1 a A4)
+
+- **A1 (M3):** a 23 tira a lista dos ganchos da configuração única (`comando_do_gancho.configuracao()`): cada evento e
+  cada ferramenta do `matcher` tem de estar no `.claude/settings.json`, senão "TRAVA DESLIGADA" dizendo quais faltam.
+  O `matcher` agora é feito das listas de `entrada_do_gancho` (`FERRAMENTAS_CONFERIDAS`, o lugar único). Cada família
+  (abrir agente, editar, Central) é provada com o comando de verdade (conferências 1, 22 e 20); um teste confere que
+  toda ferramenta do `matcher` tem a sua prova (E11).
+- **A2 (N1):** teste novo `test_tem_que_barrar_n1_a_marca_aberta_so_no_disco_vale_antes_de_guardar` (a decisão e a
+  segunda ordem guardadas antes; a "Aberta" só no disco). Falha em `1354458c` (o código de antes do G1), passa agora. O
+  teste antigo do G1 ficou como estava (não mudo teste antigo).
+- **A3:** N2: teste do P2 (`test_tem_que_barrar_p2_a_ordem_recusada_nao_empresta_o_pode_mexer`, falha em `1354458c`).
+  N3: o motivo do "nenhum" na 20 usa a regra única `formulario.motivo_vazio` (a mesma do "não se aplica"). N4: o caminho
+  da gravação na Central é lido por uma função só (`entrada_do_gancho.caminho_lido`); o que falta ou não se lê é
+  recusado. N5: pasta de `relatorios/` que não se abre vira "não deu para conferir" (OSError, recusa da peça 4). N6:
+  `bash_do_git` nunca devolve o `bash` do PATH. N7: a lista abaixo.
+- **A4 (N8): parado, virou pergunta** (ver "Perguntas para o Samuel"): o teste antigo
+  `test_nao_pode_barrar_parar_ordem_aberta_com_a_decisao_e_abrir_ordem_aberta` cobra o contrário (abrir a ordem já
+  aberta passa na 16). Desfiz a mudança.
+
+**N7 — a lista das falhas da abertura do agente (o M2), e o que a trava faz em cada uma:**
+- a tranca da ligação não vem em 10 s (outra abertura ao mesmo tempo): `TimeoutError`, saída 2, nada escrito;
+- tranca velha, de quem caiu no meio: vale por 30 s, depois é tirada;
+- o arquivo `trava-agentes.json` quebrado ou fora da forma: `ValueError`, saída 2;
+- outro agente do mesmo papel ainda não nasceu (menos de 10 minutos): a 22 recusa; a gerente espera ele nascer;
+- a anotação foi feita e a marca "Aberta" não se grava: a anotação é desfeita, saída 2, nada fica pela metade;
+- **o agente não nasce** (o Claude Code não o abriu, ou caiu antes do `SubagentStart`; ou o PC desligou no meio): a
+  anotação vence em 10 minutos, mas a marca "Aberta" fica escrita e a pasta fica ocupada (a 14 e a 15 contam a ordem
+  como trabalhando). Hoje a saída é abrir a mesma ordem de novo depois dos 10 minutos; se o N8 entrar, a saída passa a
+  ser a "Parada" do Samuel (D-938) e uma ordem nova que a continua.

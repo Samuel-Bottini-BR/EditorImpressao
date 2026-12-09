@@ -25,6 +25,8 @@ FERRAMENTAS_DE_EDITAR = ("Edit", "Write", "NotebookEdit", "MultiEdit")
 # A Central (CLAUDE.md §10.10): a ferramenta antiga e as de hoje, e os dois nomes da página.
 FERRAMENTAS_DA_CENTRAL = ("ArtifactData", "mcp__claude-artifacts__db_write", "mcp__claude-artifacts__db_str_replace")
 PAGINAS_DA_CENTRAL = ("XNFrsdVR7q4K8cBcxNftZy", "f5e9efcb-3ac3-4e35-845a-ea51f84f7c04")
+# Todas as ferramentas que a trava confere (o `matcher` do gancho é feito daqui; a peça 23 prova cada família).
+FERRAMENTAS_CONFERIDAS = FERRAMENTAS_DE_ABRIR_AGENTE + FERRAMENTAS_DE_EDITAR + FERRAMENTAS_DA_CENTRAL
 
 
 class EntradaIlegivel(ValueError):
@@ -98,13 +100,28 @@ class Gravacao:
     problema: str | None = None
 
 
+CAMINHO_DA_CENTRAL = re.compile(r"^[^/\s]+(?:/[^/\s]+)+$")       # "coleção/documento" (e subcoleções)
+
+
+def caminho_lido(op: dict) -> str | None:
+    """O caminho "coleção/documento" de uma gravação (`path`, sem as barras das pontas; ou `collection` com `doc_id` ou
+    `id`), ou None se ele falta ou não se lê (conferência da trava, N4: "/conferencias/aba" e `collection` sem o
+    documento passavam sem conferir)."""
+    if op.get("path") is not None:
+        bruto = str(op.get("path")).strip().strip("/")
+    else:
+        doc = op.get("doc_id") or op.get("id")
+        bruto = f"{op['collection']}/{doc}" if op.get("collection") and doc else ""
+    return bruto if CAMINHO_DA_CENTRAL.match(bruto) else None
+
+
 def _uma_gravacao(op: dict, acao_padrao: str) -> Gravacao | None:
-    caminho = op.get("path") or "/".join(str(op[k]) for k in ("collection", "doc_id") if op.get(k))
-    if not caminho and op.get("collection") and op.get("id"):
-        caminho = f"{op['collection']}/{op['id']}"
     acao = (op.get("op") or op.get("action") or acao_padrao or "").lower()
     if acao == "delete":
         return None
+    caminho = caminho_lido(op)
+    if caminho is None:
+        return Gravacao("", problema=f"caminho vazio ou que não se lê: {json.dumps(op, ensure_ascii=False)[:80]}")
     if acao not in ("set", "write"):
         return Gravacao(caminho, pedaco=json.dumps(op, ensure_ascii=False))
     if isinstance(op.get("data"), dict):

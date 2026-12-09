@@ -9,6 +9,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from . import entrada_do_gancho as eg
+
 # Qualquer saída diferente de 0 vira 2 (a que barra): Python ausente, módulo quebrado, pasta que não abre. Na cópia de
 # trabalho, o Python é o da pasta principal (o `.venv` só existe lá). Escrito uma vez aqui; o `ganchos-para-ligar.json`
 # é gerado daqui (o teste confere que os dois são iguais).
@@ -20,8 +22,8 @@ COMANDO = (
     'if [ -z "$p" ]; then echo "Trava: nao achei o Python do projeto; nada foi conferido e o pedido foi barrado." >&2; '
     'exit 2; fi; PYTHONUTF8=1 "$p" -m regras_dos_agentes.trava gancho; r=$?; [ "$r" -eq 0 ] || exit 2'
 )
-MATCHER = ("Agent|Task|Workflow|Edit|Write|NotebookEdit|MultiEdit|ArtifactData|mcp__claude-artifacts__db_write|"
-           "mcp__claude-artifacts__db_str_replace")
+# As ferramentas que o gancho pega: as listas de `entrada_do_gancho` (o lugar único), juntas.
+MATCHER = "|".join(eg.FERRAMENTAS_CONFERIDAS)
 
 
 def configuracao() -> dict:
@@ -37,13 +39,14 @@ def texto_da_configuracao() -> str:
 
 
 def bash_do_git() -> str | None:
-    """O Git Bash (o shell que o Claude Code usa no Windows), achado pela pasta do git; nunca o bash do WSL."""
+    """O Git Bash (o shell que o Claude Code usa no Windows), achado só pela pasta do git; None sem ele. Nunca o `bash`
+    do PATH: no Windows ele pode ser o do WSL (conferência da trava, N6), e aí a 23 diz "desligada" (o lado seguro)."""
     git = shutil.which("git")
     for pasta in Path(git).resolve().parents if git else []:
         candidato = pasta / "bin" / "bash.exe"
         if candidato.is_file():
             return str(candidato)
-    return shutil.which("bash")
+    return None
 
 
 def rodar(comando: str, raiz: Path | str, entrada: str, prazo: float = 120) -> subprocess.CompletedProcess:

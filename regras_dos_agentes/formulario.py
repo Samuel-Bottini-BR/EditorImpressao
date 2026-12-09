@@ -128,8 +128,12 @@ CAMPOS_DE_QUEM_QUEBRA: list[tuple[str, str]] = [
 
 ENCHIMENTO = re.compile(r"^\s*(-|—|\.\.\.|…|todo|a fazer|a preencher.*|ver acima|idem|n/?a|tbd|\?|\(a preencher.*\))\s*$",
                         re.I)
-# "Não se aplica: motivo" e "Não se aplica (motivo)" valem (a trava das ordens, peça 5, lista enxuta Tabela 12).
-NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*(?:[:,-]\s*(.{10,})|\((.{10,})\))", re.I | re.M)
+# "Não se aplica: motivo" e "Não se aplica (motivo)" valem (a trava das ordens, peça 5, lista enxuta Tabela 12). O
+# motivo tem pelo menos `MOTIVO_MINIMO` letras e não é só enchimento (`motivo_vazio`, a regra única do motivo, que a peça
+# 20 da trava usa também no "nenhum: motivo"; conferência da trava, N3).
+MOTIVO_MINIMO = 10
+NAO_SE_APLICA = re.compile(rf"^\s*n[ãa]o se aplica\s*(?:[:,-]\s*(.{{{MOTIVO_MINIMO},}})|\((.{{{MOTIVO_MINIMO},}})\))",
+                           re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
                   ("desligar no meio", r"desligar no meio")]
@@ -177,14 +181,21 @@ def vazio(corpo: str | None) -> bool:
     if all(not l.lstrip("-* ") or ENCHIMENTO.match(l.lstrip("-* ")) for l in linhas):
         return True
     junto = " ".join(linhas)
-    if re.match(r"^\s*-?\s*n[ãa]o se aplica\b", junto, re.I) and not NAO_SE_APLICA.search(junto.lstrip("-* ")):
+    if re.match(r"^\s*-?\s*n[ãa]o se aplica\b", junto, re.I) and not nao_se_aplica(junto):
         return True
     return False
 
 
+def motivo_vazio(motivo: str | None) -> bool:
+    """O motivo de um "não se aplica" ou de um "nenhum" falta: menos de `MOTIVO_MINIMO` letras, ou só enchimento."""
+    m = (motivo or "").strip()
+    return len(m) < MOTIVO_MINIMO or bool(ENCHIMENTO.match(m))
+
+
 def nao_se_aplica(corpo: str) -> bool:
-    """O campo diz "não se aplica: motivo" (com o motivo)."""
-    return bool(NAO_SE_APLICA.search(corpo.lstrip("-* ")))
+    """O campo diz "não se aplica: motivo" (com o motivo que não é vazio, pela `motivo_vazio`)."""
+    m = NAO_SE_APLICA.search(corpo.lstrip("-* "))
+    return bool(m) and not motivo_vazio(m.group(1) or m.group(2))
 
 
 def _itens(corpo: str) -> list[str]:

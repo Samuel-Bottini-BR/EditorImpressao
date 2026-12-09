@@ -68,7 +68,8 @@ def _aba(ctx, g) -> list[Recusa]:
     if not isinstance(relatorio, str) or formulario.vazio(relatorio):
         return [Recusa(NUMERO, "a aba não diz qual relatório resume", "escreva o caminho, ou \"nenhum: motivo\"")]
     if re.match(r"^\s*nenhum\b", relatorio, re.I):
-        if not re.match(r"^\s*nenhum\s*[:(]\s*\S.{3,}", relatorio, re.I):
+        m = re.match(r"^\s*nenhum\s*(?::(.*)|\((.*)\))\s*$", relatorio, re.I | re.S)
+        if not m or formulario.motivo_vazio(m.group(1) or m.group(2)):     # a regra única do motivo (N3)
             return [Recusa(NUMERO, "\"nenhum\" sem o motivo", "escreva \"nenhum: motivo\"")]
         return []
     arquivo = ctx.raiz / relatorio
@@ -90,6 +91,9 @@ def conferir(ctx) -> list[Recusa]:
         return []
     recusas = []
     for g in eg.gravacoes_na_central(e.dados, e.ferramenta):
-        if g.caminho.startswith(COLECAO_DAS_ABAS + "/"):
+        if not g.caminho:                         # não se sabe se é aba da Conferência: não passa sem conferir (N4)
+            recusas.append(Recusa(NUMERO, f"a gravação na Central não diz um caminho que se leia ({g.problema})",
+                                  "escreva o caminho \"coleção/documento\""))
+        elif g.caminho.startswith(COLECAO_DAS_ABAS + "/"):
             recusas += _aba(ctx, g)
     return recusas

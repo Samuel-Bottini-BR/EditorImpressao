@@ -1,6 +1,8 @@
 """A ligação da trava e as ordens que contam (D-938; Tabela 6, "Ordem antiga"): git de verdade."""
 
 import json
+import subprocess
+import sys
 
 import pytest
 
@@ -53,3 +55,42 @@ def test_nao_pode_barrar_configuracao_que_nao_e_json_nao_liga(repo):
     repo.escrever(oc.CONFIGURACAO, "{ quebrado")
     repo.commit("json quebrado")
     assert oc.commit_da_ligacao(repo.raiz) is None
+
+
+def test_tem_que_barrar_p2_a_ordem_recusada_nao_empresta_o_pode_mexer(tmp_path):
+    """Conferência da volta 2 da trava, N2 (08/12/2026): o conserto do P2 não tinha teste. A ordem que a trava recusou
+    (sem a marca "Aberta") não empresta o Pode mexer dela à ordem que continua outra da mesma pasta."""
+    from regras_dos_agentes.trava.comum import marcas, ordem_lida
+    from tests.trava_ordem_de_exemplo import CAMINHO
+    from tests.trava_projeto_de_prova import Projeto
+    p = Projeto(tmp_path)
+    p.gravar_ordem(marcas.escrever(p.ordem_texto, CAMINHO, "Aberta", "08/12/2026 10:00"))
+    recusada = "relatorios/trabalho-de-prova/ORDEM-recusada.md"
+    p.gravar_ordem(p.ordem(**{"Pode mexer": "- `core/filtros.py`"}), recusada)
+    volta = ordem_lida.ler(p.ordem(Continua_a_ordem=f"`{CAMINHO}`"), "relatorios/trabalho-de-prova/ORDEM-volta.md")
+    herdados = oc.pode_mexer_com_herdados(p.raiz, volta, None)
+    assert "core/filtros.py" not in herdados, f"a ordem recusada emprestou o Pode mexer: {herdados}"
+    assert "regras_dos_agentes/exemplo.py" in herdados                 # a aberta empresta
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="a permissão de pasta usada aqui é a do Windows")
+def test_tem_que_barrar_n5_pasta_de_relatorios_que_nao_se_abre(repo):
+    """Conferência da volta 2 da trava, N5 (08/12/2026): o `os.walk` engolia o erro de leitura, e as ordens de uma pasta
+    que não se abre não contavam (a 14 e a 15 passavam sem ver). Agora é "não deu para conferir". Prova de verdade: a
+    pasta ganha no Windows a proibição de listar (icacls), tirada no fim."""
+    trancada = repo.raiz / "relatorios" / "trancada"
+    (trancada / "dentro").mkdir(parents=True)
+    (trancada / "dentro" / "ORDEM.md").write_text("x\n", encoding="utf-8")
+    subprocess.run(["icacls", str(trancada), "/deny", "*S-1-1-0:(RD)"], check=True, capture_output=True)
+    try:
+        try:
+            pastas, erro = oc.todas_as_pastas_com_ordem(repo.raiz), ""
+        except OSError as e:
+            pastas, erro = None, str(e)
+        assert "não deu para conferir" in erro, f"a pasta que não se abre foi pulada calada: {pastas}"
+    finally:
+        subprocess.run(["icacls", str(trancada), "/remove:d", "*S-1-1-0"], check=True, capture_output=True)
+
+
+def test_nao_pode_barrar_sem_a_pasta_relatorios_nao_ha_ordem(tmp_path):
+    assert oc.todas_as_pastas_com_ordem(tmp_path) == []
