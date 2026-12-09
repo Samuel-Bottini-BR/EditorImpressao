@@ -1034,3 +1034,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 09/12/2026 | **As cópias repetidas das regras saem quando skills, trava e porteiro estiverem todos ligados (D-1021).** Ele: "vamos fazer do seu jeito, assim que estiver tudo ligado" | chat | Samuel |
 | 09/12/2026 | **"Pode" à volta 3 da trava e à volta 2 das skills, com subagentes, ao mesmo tempo (D-1022).** Ele: "pode fazer isso com subagentes?" · "ok" | chat | Samuel |
 | 09/12/2026 | **Três testes antigos da trava passam a cobrar as decisões de hoje (D-1023).** Ele: "o que tem que mudar" · "ok" | chat | Samuel |
+| 09/12/2026 | **As skills testadas no uso real, sem teste separado (D-1024).** Ele: "é só a gente usar sem o claude.md e ver se vai funcionar" · "ok" | chat | Samuel |
