@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As regras repetidas e as regras ambíguas: as duas listas</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>As regras repetidas e as regras ambíguas: as duas listas</h1>
+<p>Para o Samuel aprovar uma por uma. Feito em 08/12/2026 por um conferente novo, só lendo. <strong>Nada foi apagado nem mudado</strong>:
+as cópias só saem quando as skills entrarem no projeto e a trava e o porteiro estiverem ligados, seguindo o que você
+aprovar aqui.</p>
+<h2>A conta</h2>
+<ul>
+<li><strong>Cerca de 505 regras diferentes</strong> para os agentes (as cerca de 500 da conferência anterior, mais umas 5 que só estão
+  nos lugares novos: o plano da construção com os Adendos 4 a 6 e o alto do "estado atual"). A tabela de erros tem mais
+  41 itens (37 erros e 4 trapaças): não contei como regra, porque cada erro é o avesso de uma regra (veja o fim da lista 1).</li>
+<li><strong>72 regras estão escritas em mais de um lugar.</strong></li>
+<li><strong>Cerca de 272 cópias saem</strong> se você aprovar tudo. Em cada regra fica um lugar só.</li>
+<li><strong>Em 26 das 72, as cópias dizem coisas diferentes.</strong> Em cada uma há o texto único proposto, ou o número do item da lista 2 que o traz.</li>
+<li><strong>31 regras ambíguas</strong>: as 28 da conferência anterior e 3 novas, dos lugares novos.</li>
+<li><strong>Para onde vai o lugar que fica:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>destino</th>
+<th>regras repetidas (lista 1)</th>
+<th>regras ambíguas (lista 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trava (inclui o porteiro, o formulário da entrega e as permissões)</td>
+<td>34</td>
+<td>11</td>
+</tr>
+<tr>
+<td>skill</td>
+<td>21</td>
+<td>12</td>
+</tr>
+<tr>
+<td>CLAUDE.md</td>
+<td>10</td>
+<td>5</td>
+</tr>
+<tr>
+<td>teste no GitHub</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>sai de todo lugar (vencida ou repetida dentro de outra)</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>espera você decidir</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td><strong>72</strong></td>
+<td><strong>31</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A conta das cópias é à mão, arquivo por arquivo; a margem é de uns 5%. Cada linha diz o arquivo e a linha de cada cópia.</p>
+<h2>Como ler</h2>
+<p><strong>O que "fica" quer dizer.</strong> Segui o destino que a triagem de 27/11 deu a cada regra. Quando o destino é a trava ou um
+teste, o que fica é a conferência por programa, e todas as cópias escritas saem (você decidiu, no Adendo 5: "Skill diz
+como fazer; trava diz o que não pode"). Quando o destino é skill, fica a frase da skill. Quando é o CLAUDE.md, fica uma
+frase lá.</p>
+<p><strong>O que não conto como cópia que sai:</strong>
+- <strong>O plano da construção, o Livro de decisões e o "estado atual"</strong>: são o registro das suas decisões, e só você muda o
+  plano. Aparecem nas linhas como "registro".
+- <strong>O código da trava, do porteiro e do formulário</strong>: é o lugar que fica, quando o destino é a trava.
+- <strong>A pergunta do conferente na skill de criticar plano</strong> ("o teste falha mesmo antes?"): é a mesma regra vista por quem
+  confere, não uma cópia dela.</p>
+<p><strong>A ordem de apagar (sua decisão de 08/12):</strong> primeiro as skills entram no projeto; o CLAUDE.md e os arquivos dos agentes
+só encolhem depois da trava e do porteiro ligados. Quando o lugar que fica ainda não existe (marcado "a fazer"), a cópia
+escrita continua até ele existir.</p>
+<p><strong>Os nomes dos lugares</strong> (coluna "onde"):</p>
+<table>
+<thead>
+<tr>
+<th>abreviação</th>
+<th>arquivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CL</td>
+<td><code>CLAUDE.md</code> (ramo único, 864 linhas)</td>
+</tr>
+<tr>
+<td>imp, ver, lay, pes</td>
+<td><code>.claude/agents/implementador.md</code>, <code>verificador.md</code>, <code>layout.md</code>, <code>pesquisador.md</code></td>
+</tr>
+<tr>
+<td>RT</td>
+<td><code>memoria/geral/regras-de-trabalho.md</code> (o resumo das regras na memória)</td>
+</tr>
+<tr>
+<td>PC</td>
+<td><code>docs/plano/CONSTRUCAO-2026-11-30.md</code> (o plano da construção) — registro</td>
+</tr>
+<tr>
+<td>EA</td>
+<td><code>docs/plano/ESTADO-ATUAL.md</code> — registro</td>
+</tr>
+<tr>
+<td>sk perguntar, sk central, sk tela, sk conferir, sk investigar, sk criticar, sk publicar</td>
+<td>as 7 skills (<code>.claude/skills/&lt;nome&gt;/SKILL.md</code>, ramo <code>skills-2026-12-08</code>, <code>70402b19</code>)</td>
+</tr>
+<tr>
+<td>c01 a c23</td>
+<td>as peças da trava (<code>regras_dos_agentes/trava/pecas/</code>, ramo <code>trava-pecas-2026-12-08</code>, <code>6d69b1a3</code>)</td>
+</tr>
+<tr>
+<td>form</td>
+<td><code>regras_dos_agentes/formulario.py</code> (ramo da trava) — o formulário da entrega</td>
+</tr>
+<tr>
+<td>port</td>
+<td><code>regras_dos_agentes/porteiro.py</code> (ramo único) — as conferências K01 a K25</td>
+</tr>
+<tr>
+<td>erros</td>
+<td><code>regras_dos_agentes/erros.json</code> (ramo único)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Lista 1 — As regras repetidas: qual cópia fica e quais saem</h2>
+<p>As mais arriscadas primeiro (palavras diferentes, ou já deu errado). "Saem" é o número de cópias escritas que saem.</p>
+<h3>As cinco mais arriscadas</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>Onde está (todas as cópias)</th>
+<th>Fica</th>
+<th>Saem</th>
+<th>As cópias dizem coisas diferentes? Texto único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Todo conserto ganha um teste que falha no código de antes e passa no novo</td>
+<td>CL:247-251 · imp:104-107 · lay:104-107 · ver:131-133 · RT:68-70 · RT:139 · sk investigar:76-77 · (sk criticar:25, pergunta do conferente) · (PC:89, registro)</td>
+<td><strong>teste no GitHub</strong> que roda o teste novo no commit de partida (a fazer) + a frase de sk investigar:76-77</td>
+<td>6</td>
+<td>Sim: CL diz "mostra que ele acusa o defeito"; os agentes só dizem "falhou lá". Já houve "falhou" porque o botão nem existia. Texto único: o do item A1 da lista 2.</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Nunca "APROVADO"; só você aprova; quem escreve "PRONTO PARA CONFERIR"</td>
+<td>CL:181-183 · CL:435-437 · CL:501-503 · imp:36-37 · ver:20-21 · ver:80 · RT:16-17 · RT:23-24 · sk criticar:62 · port:70-71 (K10)</td>
+<td><strong>trava</strong>: K10 (port:70-71)</td>
+<td>9</td>
+<td>Sim: CL:181 diz "o Claude Code pode escrever PRONTO"; imp:36-37 diz "quem escreve isso é o verificador" (sua decisão de 19/11). Texto único: "Só o Samuel aprova. 'PRONTO PARA CONFERIR' só quem confere escreve, no ramo dele."</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Onde rodam os testes: o conjunto inteiro só no GitHub; no PC, um arquivo de teste por vez</td>
+<td>CL:209-243 · CL:426 · imp:27-29 · imp:89-95 · lay:58 · lay:89-95 · ver:27-28 · ver:116-122 · pes:75-81 · RT:62-63 · RT:76-77 · RT:137 · port:91 (K21)</td>
+<td><strong>trava</strong>: K21 (port:91) + permissão "o conjunto inteiro não roda no PC" (a fazer). O jeito de disparar a rodada vai para a skill da ordem de serviço e entrega (a fazer)</td>
+<td>12</td>
+<td>Sim: imp:27-29, ver:27-28 e lay:58 ainda mandam rodar o conjunto inteiro no PC; os blocos de 19/10 do mesmo arquivo dizem o contrário. Texto único: "No PC, um arquivo de teste por vez. O conjunto inteiro roda no GitHub; a entrega traz o número da rodada."</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Velocidade: o filtro do GitHub; a medida que vale é da gerente, no fim da fase</td>
+<td>CL:217 · CL:221 · CL:229-238 · CL:427-429 · imp:30-32 · imp:96-98 · lay:96-98 · ver:29-31 · ver:123-125 · pes:82-84 · RT:64-67 · RT:138 · form:88 (campo "Velocidade")</td>
+<td><strong>teste no GitHub</strong> (a rodada de velocidade antes e depois) + o campo do formulário</td>
+<td>10</td>
+<td>Sim: imp:30-32 e ver:29-31 mandam rodar o teste de velocidade; os blocos de 19/10 dizem "não rode completo no PC". Texto único: o do item A25 da lista 2.</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Em que ramo se trabalha, e quem junta</td>
+<td>CL:514-517 · imp:43-44 · lay:39-41 · RT:10-11 · RT:82-84 · c09:31 · c18:22 · (PC:71 e PC:214, registro)</td>
+<td><strong>trava</strong>: peças 9 e 18</td>
+<td>5</td>
+<td>Sim: "master" (CL, imp, lay), "fase-1" (RT) e "ramo único" (plano e trava). Texto único: o do item A9 da lista 2.</td>
+</tr>
+</tbody>
+</table>
+<h3>Testes, conferência e entrega</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>Onde está</th>
+<th>Fica</th>
+<th>Saem</th>
+<th>Diferem? Texto único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D6</td>
+<td>À vista ou escondido</td>
+<td>CL:777 · RT:93-94 · RT:171 · sk tela:12-23 · sk publicar:17-19 e 59-62</td>
+<td><strong>skill</strong> tela-do-programa (sk tela:12-23)</td>
+<td>3</td>
+<td>Sim: CL:777 "nada em área escondida"; a skill tem a lista do que pode ficar escondido. Texto único: o do item A6.</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Ideia nova vai para a Lista de espera; bug que não impede vai para a Lista de bugs; bug que impede é consertado</td>
+<td>CL:510-513 · imp:49-56 · lay:67-68 · ver:95 · RT:36 · RT:41-42 · form:89 ("Ideias e bugs") · (PC:14, registro)</td>
+<td><strong>trava</strong>: o campo "Ideias e bugs" + as peças 17 e 22 (nada fora do "Pode mexer")</td>
+<td>6</td>
+<td>Sim: "bug que impede, conserte" (CL, imp, RT) contra "nada fora do Pode mexer" (plano e trava). Texto único: o do item A3.</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Quais páginas no antes e depois</td>
+<td>CL:169 · CL:430-431 · ver:32-34 · RT:71-72 · sk conferir:101-105 · c13:28 · (PC:36, registro)</td>
+<td><strong>skill</strong> conferir-testes-visuais (sk conferir:101-105) + peça 13</td>
+<td>4</td>
+<td>Sim: CL:169 "todos os PDFs"; os outros "só as páginas-gabarito". Fica o da skill (sua decisão de 30/11).</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Abrir todas as imagens</td>
+<td>CL:170 · CL:431 · CL:501-503 · ver:35-40 · RT:15-17 · RT:71-72 · sk conferir:25-32 e 64-71</td>
+<td><strong>skill</strong> conferir-testes-visuais</td>
+<td>6</td>
+<td>Sim: a skill (linhas 31-32) deixa abrir "alguma imagem de cada caso". Texto único: o do item A7.</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>O caminho inteiro do programa até a ferramenta testada</td>
+<td>CL:283-288 · imp:110-112 · lay:110-112 · ver:137-139 · RT:151-153 · sk conferir:113-119 · (sk perguntar:37-39, o mesmo para o print da pergunta)</td>
+<td><strong>skill</strong> conferir-testes-visuais (sk conferir:113-119)</td>
+<td>5</td>
+<td>Não (as cópias são iguais; a frase é que é ambígua: item A8).</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Cada foto diz por onde a página passou e com quais opções</td>
+<td>CL:289-290 · imp:113 · lay:113 · ver:140 · RT:154 · sk conferir:121-124</td>
+<td><strong>skill</strong> conferir-testes-visuais</td>
+<td>5</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Só páginas que vão ser impressas</td>
+<td>CL:291-293 · imp:114 · lay:114 · ver:141 · RT:155 · sk conferir:107-111</td>
+<td><strong>skill</strong> conferir-testes-visuais</td>
+<td>5</td>
+<td>Sim: os agentes e a memória não dizem "folha de rosto e guardas impressas valem". Texto único: o do item A18.</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>Relatório em três formatos</td>
+<td>CL:79-94 · CL:433-434 · ver:49-51 · RT:73-74 · sk conferir:91-94 · port:68 (K09)</td>
+<td><strong>trava</strong>: K09 + o "como" em sk conferir:91-94</td>
+<td>4</td>
+<td>Não, mas a ordem de serviço pode mandar o contrário (item A14).</td>
+</tr>
+<tr>
+<td>D14</td>
+<td>Dizer se foi conferido por máquina ou por olho</td>
+<td>CL:185 · ver:23 · ver:90 · RT:24 · form:86</td>
+<td><strong>trava</strong>: o campo "Máquina ou olho"</td>
+<td>4</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D15</td>
+<td>Ressalva escrita, nunca escondida</td>
+<td>CL:174-177 · imp:66-67 · ver:49 · ver:83 · ver:93 · lay:66-68 · form:87</td>
+<td><strong>trava</strong>: o campo "Ressalvas"</td>
+<td>6</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D16</td>
+<td>Entregar sempre à gerente; nunca passar trabalho a outro agente</td>
+<td>CL:260-261 · imp:99 · lay:99 · ver:126 · pes:85 · RT:28 · RT:140 · port:93 (K23)</td>
+<td><strong>trava</strong>: os agentes não têm a ferramenta de abrir agente; K23 confere</td>
+<td>7</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D17</td>
+<td>Agente não abre agente</td>
+<td>CL:715 · RT:173 · port:93 (K23) · o comentário no alto dos 4 agentes (linha 5)</td>
+<td><strong>trava</strong>: K23 (o comentário fica: explica a trava)</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D18</td>
+<td>Ler a memória antes de começar</td>
+<td>CL:272-274 · imp:100-101 · lay:100-101 · ver:127-128 · pes:86-87 · RT:116</td>
+<td><strong>trava</strong>: um gancho que entrega o índice e as fichas ao abrir o agente (a fazer)</td>
+<td>6</td>
+<td>Sim: os agentes dizem "se a pasta já existir no fase-1" (vencido). Texto único: "Antes de começar, leia o índice da memória e as fichas do seu assunto."</td>
+</tr>
+<tr>
+<td>D19</td>
+<td>Guardar (commit) e enviar (push) a cada passo, e manter o ONDE-PAREI</td>
+<td>imp:102-103 · lay:102-103 · ver:129-130 · pes:88-89 · RT:85-86 · RT:144 · port:86 (K18)</td>
+<td><strong>trava</strong>: K18</td>
+<td>6</td>
+<td>Sim: CL:438-441 manda "commit na hora, se aprovado", o que pode ser lido como "só depois de aprovado". Texto único: o do item A21.</td>
+</tr>
+<tr>
+<td>D20</td>
+<td>Ler o Livro; escrever "Decisões que esta tarefa precisa cumprir" e, na entrega, "Como cumpri cada uma"</td>
+<td>CL:680-682 · imp:118-124 · lay:118-124 · ver:145-151 · pes:93-99 · form:71 e 83 · c10</td>
+<td><strong>trava</strong>: os campos do formulário + a peça 10 (as decisões vão na ordem)</td>
+<td>5</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D21</td>
+<td>Cada decisão tem a sua prova de comportamento; aparência não é prova</td>
+<td>CL:683-685 · imp:125-126 · lay:125-126 · ver:152-153 · pes:100-101</td>
+<td><strong>teste no GitHub</strong> (as provas das decisões)</td>
+<td>5</td>
+<td>Sim: "o arquivo de provas" (um só) contra "os arquivos que começam com esse nome"; CL:684 ainda diz "fase-1". Texto único: o do item A12.</td>
+</tr>
+<tr>
+<td>D22</td>
+<td>Na dúvida, pare e pergunte</td>
+<td>CL:689-692 · imp:127-128 · lay:127-128 · ver:154-155 · pes:102-103 · (PC:40, registro)</td>
+<td><strong>CLAUDE.md</strong> (CL:689-692)</td>
+<td>4</td>
+<td>Sim, no "parar o quê": item A4.</td>
+</tr>
+<tr>
+<td>D23</td>
+<td>O novo não estraga o que já está escolhido e testado</td>
+<td>CL:700-703 · imp:130-135 · lay:130-135 · ver:160-165 · pes:105-110 · sk investigar:81-82 · form:72 · port:73 (K11) · (sk criticar:30-32, pergunta do conferente)</td>
+<td><strong>trava</strong>: K11 e o campo "O que já está escolhido e testado aqui" + sk investigar:81-82 (no plano)</td>
+<td>5</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D24</td>
+<td>Quem confere olha também o que já funcionava ao redor</td>
+<td>CL:704 · imp:136 · lay:136 · ver:166 · pes:111 · sk tela:57-58</td>
+<td><strong>skill</strong> tela-do-programa</td>
+<td>5</td>
+<td>Sim: só a skill diz o que é "ao redor". Texto único: o do item A22.</td>
+</tr>
+<tr>
+<td>D25</td>
+<td>Como fica para quem usa e no livro</td>
+<td>CL:706-708 · imp:138 · lay:138 · ver:168 · pes:113 · sk investigar:79-80 · form:73</td>
+<td><strong>trava</strong>: o campo do formulário + sk investigar:79-80 (no plano)</td>
+<td>5</td>
+<td>Não (a frase é ambígua em trabalho que não muda o programa: item A23).</td>
+</tr>
+<tr>
+<td>D26</td>
+<td>Sem gambiarra: a causa, a regra, todos os caminhos, um lugar só</td>
+<td>CL:710-713 · CL:732-760 · imp:140-143 · lay:140-143 · ver:170-173 · pes:115-118 · RT:161 · sk investigar:31-42 e 64-66 · form:74 e 85 · (sk tela:63-65 e sk criticar:28-29 ficam: são a aplicação na tela e a pergunta do conferente)</td>
+<td><strong>trava</strong>: os campos "A causa, a regra e todos os caminhos" e "Caminho e função" + <strong>skill</strong> investigar-e-planejar (o como)</td>
+<td>7</td>
+<td>Não (cada agente resume pelo seu papel, de propósito). A história de 10/11 e 18/11 (CL:719-730 e 766-771) pode ficar no CLAUDE.md como contexto.</td>
+</tr>
+<tr>
+<td>D27</td>
+<td>"Sem gambiarra vale para tudo" e os seis pontos de 18/11</td>
+<td>CL:764-779 · imp:145 · lay:145 · ver:175 · pes:120 · RT:169</td>
+<td><strong>sai</strong> o "vale para tudo" (a regra D26 já diz "em tudo"); cada ponto fica no seu lugar: (1) K01 a K03, port:53-58; (2) teste que desliga a proteção (a fazer, passo 6); (3) o campo "O que pode falhar", form:75, + sk investigar:73-75; (4) teste no Windows de verdade + sk tela:23; (5) K19 e K21; (6) o campo "O que li da peça de fora", form:80, + sk investigar:54-56</td>
+<td>6</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D28</td>
+<td>As dez regras de como perguntar e responder</td>
+<td>CL:781-858 · imp:147-161 · lay:147-161 · ver:177-191 · pes:122-136 · RT:162 · RT:174 · sk perguntar:26-97 · form:599-625 (confere print e "O que você escolhe")</td>
+<td><strong>skill</strong> perguntar-ao-samuel</td>
+<td>7</td>
+<td>Sim: RT:174 "uma pergunta por vez" contra sk perguntar:19-21 "lista numerada curta". Texto único: o do item A17.</td>
+</tr>
+<tr>
+<td>D29</td>
+<td>O jeito de falar com você: primeiro a frase, depois o número; conciso; claro e direto; honesto; não inventar</td>
+<td>CL:65-68 · CL:69 · CL:70-74 · CL:75-77 · imp:60-61 · ver:87 · pes:49 · sk perguntar:13-24 · port:89 (K20)</td>
+<td><strong>skill</strong> perguntar-ao-samuel (frase, conciso, claro). "Honesto" fica no CLAUDE.md (CL:75-76); "não inventar" fica na K20, que só cobre as suas palavras citadas</td>
+<td>8</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D30</td>
+<td>O modelo de print do girar</td>
+<td>CL:588-603 · sk perguntar:63-74 · (CL:789-794 conta em D28)</td>
+<td><strong>skill</strong> perguntar-ao-samuel</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+</tbody>
+</table>
+<h3>A Central</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>Onde está</th>
+<th>Fica</th>
+<th>Saem</th>
+<th>Diferem? Texto único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D31</td>
+<td>Os procedimentos da Central: a aba Respostas, responder de novo guardando a antiga, celular, atualizar sempre, ler as ordens primeiro, aviso no celular, aba Conferência, abrir no navegador, comentário fixado</td>
+<td>CL:562-568 · CL:569-574 · CL:575-587 · CL:604-611 · CL:612-613 · CL:614-620 · CL:621 · CL:634-640 · CL:642-649 · CL:651-662 · RT:101-103 · RT:104-107 · RT:108-109 · sk central (todo)</td>
+<td><strong>skill</strong> central</td>
+<td>14</td>
+<td>Sim: CL:563-566 e CL:609-613 mandam gravar "pelo arquivo-fonte e o script"; sk central:31-32 diz que esse caminho está parado desde 26/10. E o próprio CLAUDE.md repete trechos (562-566 com 567-568; 563-566 com 609-611). Fica o da skill.</td>
+</tr>
+<tr>
+<td>D32</td>
+<td>Pergunta de agente vai à Central na hora</td>
+<td>CL:622-628 · sk central:74-76 · (os 4 agentes: conta em D22)</td>
+<td><strong>trava</strong>: um gancho que avisa a gerente quando a seção de perguntas muda (a fazer) + sk central:74-76</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D33</td>
+<td>Agente não grava na Central</td>
+<td>CL:630 · RT:163 · sk central:10 · port:93 (K23)</td>
+<td><strong>trava</strong>: K23</td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D34</td>
+<td>No segundo "não entendi", perguntar no chat qual parte não ficou clara</td>
+<td>CL:847 · sk perguntar:82 · sk central:57-58</td>
+<td><strong>skill</strong> perguntar-ao-samuel (sk perguntar:82)</td>
+<td>1</td>
+<td>Não (a skill da Central diz "o mesmo da skill perguntar-ao-samuel": é cópia declarada).</td>
+</tr>
+<tr>
+<td>D35</td>
+<td>Ler a versão atual logo antes de gravar e usar o horário de verdade</td>
+<td>CL:632 · CL:846 · sk central:92-93</td>
+<td><strong>skill</strong> central</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D36</td>
+<td>Antes de perguntar, procurar no Livro se você já respondeu</td>
+<td>CL:691-692 · CL:836-839 · sk perguntar:58-61 · form:94</td>
+<td><strong>trava</strong>: o campo "Decisões procuradas antes de cada pergunta" + sk perguntar:58-61</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D37</td>
+<td>Toda decisão sua entra na hora no Livro</td>
+<td>CL:676-677 · sk central:38-39 · (PC:191, registro)</td>
+<td><strong>CLAUDE.md</strong> (CL:676-677)</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+</tbody>
+</table>
+<h3>A tela do programa</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>Onde está</th>
+<th>Fica</th>
+<th>Saem</th>
+<th>Diferem? Texto único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D38</td>
+<td>Pilotar a janela sem atrapalhar você; fechar só o que se abriu</td>
+<td>CL:431-432 · imp:47 · ver:41-42 · ver:53-76 · lay:59-62 · RT:72 · sk tela:25-52 · port:95 (K24)</td>
+<td><strong>skill</strong> tela-do-programa + K24 + permissão de não fechar programa alheio (a fazer)</td>
+<td>6</td>
+<td>Sim: ver:58-61 "nunca feche à força a janela que ele está usando"; sk tela:32-35 "só feche o que você mesmo abriu, pelo seu próprio processo" (a regra nova, de 25/11). Fica o da skill.</td>
+</tr>
+<tr>
+<td>D39</td>
+<td>Teste nunca grava na pasta de dados de verdade</td>
+<td>RT:93-94 · sk tela:28-31</td>
+<td><strong>skill</strong> tela-do-programa</td>
+<td>1</td>
+<td>Sim: RT diz também "nem abrem janela na tela dele", o que contradiz a lista do que vai à vista (item A6).</td>
+</tr>
+<tr>
+<td>D45</td>
+<td>PySide6, nunca tkinter</td>
+<td>CL:100 · lay:45 · sk tela:71 · RT:124 · port:65 (K07)</td>
+<td><strong>trava</strong>: K07 (CL:100 fica como contexto)</td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D46</td>
+<td>Nenhum emoji em texto de tela</td>
+<td>CL:108-109 · lay:50 · sk tela:70-71 · RT:125 · port:63 (K05)</td>
+<td><strong>trava</strong>: K05</td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D47</td>
+<td>Texto com acento, caminho de disco sem acento</td>
+<td>CL:110 · sk tela:70 · RT:125 · port:66 (K08)</td>
+<td><strong>trava</strong>: K08 (só cobre o caminho; o texto sem acento não tem conferência)</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D48</td>
+<td>A janela nunca congela</td>
+<td>CL:104-105 · lay:46-47 · sk tela:69 · RT:124</td>
+<td><strong>teste no GitHub</strong></td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D49</td>
+<td>Português do Brasil, sem jargão</td>
+<td>CL:34-36 · lay:48-49 · sk tela:70</td>
+<td><strong>CLAUDE.md</strong> (quem é o Kaique)</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D50</td>
+<td>Toda área de clicar ou arrastar tem pista visual</td>
+<td>lay:51-52 · sk tela:66-67</td>
+<td><strong>skill</strong> tela-do-programa</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D51</td>
+<td>Toda função automática tem ligar e desligar</td>
+<td>imp:20-22 · lay:53 · RT:43 · sk tela:68</td>
+<td><strong>skill</strong> tela-do-programa</td>
+<td>3</td>
+<td>Não (a frase é ambígua: item A28).</td>
+</tr>
+</tbody>
+</table>
+<h3>Código, imagem e pesquisa</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>Onde está</th>
+<th>Fica</th>
+<th>Saem</th>
+<th>Diferem? Texto único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D40</td>
+<td>O acervo e os originais são só para ler</td>
+<td>CL:404-406 · imp:38-40 · ver:82</td>
+<td><strong>trava</strong>: permissão de não gravar nessas pastas (a fazer); CL:404-406 fica (diz onde o acervo está)</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D41</td>
+<td>Apagar: fora do projeto nada; dentro só o que você criou; junções</td>
+<td>CL:542-550 · imp:70-83 · lay:70-83 · ver:97-110 · pes:56-69 · RT:89-90 · RT:91-92 · RT:147 · port:99 (K25, em parte)</td>
+<td><strong>trava</strong>: permissão (a fazer) + K25</td>
+<td>8</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D42</td>
+<td>Comentário explicando todo arquivo e função tocados</td>
+<td>CL:523-526 · imp:25-26 · lay:54 · port:75 (K12)</td>
+<td><strong>trava</strong>: K12</td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D43</td>
+<td>Nenhum modelo que desenha</td>
+<td>CL:112-114 · imp:41 · pes:42-44 · sk investigar:57 · RT:126 · port:82 (K16)</td>
+<td><strong>trava</strong>: K16 (CL:112-114 fica: o porquê)</td>
+<td>4</td>
+<td>Sim, pouco: CL e imp falam só de "pixel"; pes e a skill acrescentam "ou invente texto". Texto único: "Nenhum modelo que desenhe pixel ou invente texto; rede neural aqui só aponta onde está a coisa."</td>
+</tr>
+<tr>
+<td>D44</td>
+<td>O processamento não usa nada da tela</td>
+<td>CL:347 · imp:42 · RT:127 · port:64 (K06)</td>
+<td><strong>trava</strong>: K06 (CL:347 fica como contexto)</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D59</td>
+<td>O que precisa perguntar antes (criar filtro, mudar tela, trocar biblioteca...)</td>
+<td>CL:318-320 · imp:45-46 · RT:132-133 · sk investigar:85-86 · port:80 (K15)</td>
+<td><strong>trava</strong>: K15 (só cobre a lista de bibliotecas) + a lista inteira em sk investigar:85-86</td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D60</td>
+<td>O que se decide sozinho na imagem; algoritmo consagrado</td>
+<td>CL:111 · CL:314-316 · RT:126 · RT:131-132</td>
+<td><strong>CLAUDE.md</strong> por enquanto. A triagem deu "regra por pasta", que não tem lugar no plano do passo 4: <strong>pergunta</strong> — vai para a skill de testes de imagem?</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D61</td>
+<td>Mudar a imagem: medir, mudar uma coisa, medir de novo</td>
+<td>CL:297-308 · sk conferir:126-136 · (CL:427-429 conta em D4)</td>
+<td><strong>skill</strong> conferir-testes-visuais</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D62</td>
+<td>Número que não pega o pior defeito não dá veredito</td>
+<td>CL:164-165 · sk conferir:58-62 e 136</td>
+<td><strong>skill</strong> conferir-testes-visuais</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D63</td>
+<td>A máquina: Python 3.14, a placa de vídeo, o notebook do Kaique</td>
+<td>CL:115-118 · imp:45 · pes:30-32 · RT:126-127 · sk investigar:51-52</td>
+<td><strong>CLAUDE.md</strong> (CL:115-118)</td>
+<td>3</td>
+<td>Não. <strong>Pergunta:</strong> a skill de investigar precisa desses números para dizer "roda aqui?"; fica nela também, ou ela aponta para o CLAUDE.md?</td>
+</tr>
+<tr>
+<td>D64</td>
+<td>Licença: código GPL pode entrar desde 17/09</td>
+<td>CL:123-133 · pes:26-29 · sk investigar:49-50</td>
+<td><strong>CLAUDE.md</strong> (CL:123-133); "diga a licença de cada coisa" fica na skill</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D65</td>
+<td>Pesquisa: não repetir caminho fechado, resumir com as próprias palavras, separar o lido do deduzido</td>
+<td>pes:15-18, 24-25, 33, 45 · sk investigar:44-57</td>
+<td><strong>skill</strong> investigar-e-planejar</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D58</td>
+<td>Planejar antes de escrever código</td>
+<td>CL:61 · sk investigar:59-62 · (PC:48, registro)</td>
+<td><strong>skill</strong> investigar-e-planejar</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+</tbody>
+</table>
+<h3>Quem manda, papéis e ordens</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>Onde está</th>
+<th>Fica</th>
+<th>Saem</th>
+<th>Diferem? Texto único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D52</td>
+<td>Qual documento manda quando dois discordam</td>
+<td>CL:9-23 · CL:860-864 · imp:11-15 · lay:20-27 · ver:12-16 · pes:11-18 · RT:3-5 · (EA:3-7, EA:12, PC:20, registro)</td>
+<td><strong>CLAUDE.md</strong> (uma linha)</td>
+<td>5</td>
+<td>Sim: item A24.</td>
+</tr>
+<tr>
+<td>D53</td>
+<td>O PEDIDOS.md e o resumo antigo viraram histórico</td>
+<td>CL:22-23 · CL:412-415 · (EA:9, registro)</td>
+<td><strong>CLAUDE.md</strong> (CL:22-23)</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D54</td>
+<td>Quem confere nunca é quem construiu, e confere do zero</td>
+<td>CL:686-688 · ver:156-158 · sk tela:59 · port:70-71 (K10) · (PC:16 e PC:228, registro)</td>
+<td><strong>trava</strong>: K10 + agente novo a cada conferência (gancho, a fazer); "do zero" em sk tela:59</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D55</td>
+<td>Cada ordem, e cada volta, com o seu próprio "pode"</td>
+<td>RT:189 · RT:197-198 · c12:19-25 · c21:24-35 · (PC:13 e PC:48, registro)</td>
+<td><strong>trava</strong>: peças 12 e 21</td>
+<td>2</td>
+<td>Sim: contradiz sk investigar:14-15 (item A10) e o Adendo 4 (item A29).</td>
+</tr>
+<tr>
+<td>D56</td>
+<td>Quantos agentes ao mesmo tempo</td>
+<td>CL:715 · RT:87 · RT:156 · c14:37 · (PC:12, 38, 197, 203, 230, registro)</td>
+<td><strong>trava</strong>: peça 14 (só sem arquivo em comum)</td>
+<td>3</td>
+<td>Sim: "no máximo dois" (CL), "3 a 4" (RT:87), "dois implementadores e o verificador" (RT:156), "sem número fixo" (plano, sua decisão de 29/11). Texto único: "Sem número fixo: dois serviços só andam juntos se não mexem no mesmo arquivo (a trava confere)."</td>
+</tr>
+<tr>
+<td>D57</td>
+<td>O esforço do conferente</td>
+<td>sk criticar:9-10 · c03 · (PC:50-63, registro)</td>
+<td><strong>trava</strong>: peça 3</td>
+<td>1</td>
+<td>Sim: item A27.</td>
+</tr>
+<tr>
+<td>D66</td>
+<td>Os papéis dos agentes e o que cada um pode mexer</td>
+<td>CL:495-509 · RT:12-21 · lay:36-38 · sk tela:64-65 · port:77 (K13)</td>
+<td><strong>trava</strong>: os dois papéis do Adendo 4 + K13</td>
+<td>2</td>
+<td>Sim: lay:36-38 "não escreva em core/"; sk tela:64-65 "só os arquivos de core/ nomeados na ordem" (sua decisão de 19/11). Fica o da skill.</td>
+</tr>
+<tr>
+<td>D67</td>
+<td>O agente de tela só começa com o plano de layout</td>
+<td>lay:11-18 · CL:507-509</td>
+<td><strong>sai de todo lugar</strong> (vencida; a triagem deu "apagar")</td>
+<td>2</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D68</td>
+<td>As duas cópias do plano nunca ficam diferentes</td>
+<td>CL:518-522 · RT:46-49</td>
+<td><strong>trava</strong>: uma conferência que compara as duas (a fazer); até lá, CL:518-522</td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D69</td>
+<td>Plano novo não apaga pendência; item resolvido guarda o seu pedido</td>
+<td>CL:527-536 · RT:44-45</td>
+<td><strong>CLAUDE.md</strong></td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D70</td>
+<td>Recados de outras janelas do Claude Code</td>
+<td>CL:262-268 · RT:29-32</td>
+<td><strong>CLAUDE.md</strong></td>
+<td>1</td>
+<td>Não.</td>
+</tr>
+<tr>
+<td>D71</td>
+<td>Uma mudança por vez; uma fase por vez</td>
+<td>CL:57-60 · CL:421-425 · CL:510 · imp:23-24 · RT:36 · RT:60-61 · (PC:12, registro)</td>
+<td><strong>espera você</strong>: a triagem deixou como dúvida (a obra de 26/10 suspendeu; o plano diz "um passo por vez")</td>
+<td>0</td>
+<td>Sim: item A5.</td>
+</tr>
+<tr>
+<td>D72</td>
+<td>Quem confere não conserta código; só grava o relatório dele</td>
+<td>ver:27-28 · ver:81 · sk criticar:10 · port:77 (K13) · c22 · (PC:228, registro)</td>
+<td><strong>trava</strong>: K13 e peça 22 (pelo "Pode mexer")</td>
+<td>3</td>
+<td>Não.</td>
+</tr>
+</tbody>
+</table>
+<h3>O que a tabela de erros repete (não sai nada)</h3>
+<p>Cada erro de <code>regras_dos_agentes/erros.json</code> é o avesso de uma regra acima, dito como "o que deu errado" (ex.: o erro E05,
+"A mesma conta ou lista escrita em mais de um lugar", é a regra D26; o C2-ger-1, "Volta de conserto aberta com o 'sim'
+de outra ordem", é a D55; o E23, "trabalho perdido", é a D19; o E26, "página errada", são a D10 e a D12). Não chamei
+isso de cópia: o erro tem outro serviço (vai na ordem como "o que pode dar errado aqui", D-898) e o texto é outro. Nada
+dali sai.</p>
+<p><strong>Uma coisa estranha:</strong> o ramo da trava tem uma tabela de erros mais velha (34 erros, sem os 3 do conferente e as 4
+trapaças) que a do ramo único (37 erros e 4 trapaças). O formulário também difere numa linha (o "Não se aplica (motivo)"
+só existe no ramo da trava). Se a trava for juntada sem cuidado, um dos dois volta atrás. Não é regra duplicada; é para
+a gerente olhar na hora de juntar.</p>
+<hr />
+<h2>Lista 2 — As regras ambíguas, para a lista de transformar</h2>
+<p>As 28 da conferência anterior (A1 a A28, na mesma ordem e com o mesmo número de lá) e 3 novas (A29 a A31). O detalhe
+de cada uma das 28 (o caso do projeto, se um programa pode conferir) está na conferência anterior, ramo
+<code>regras-ambiguas-2026-12-08</code>, <code>conferencia.md</code>; aqui vai o que serve para decidir: os dois jeitos de ler, o texto único,
+um exemplo do certo e um do errado, e o destino. O texto único é sugestão: nada muda sem você escolher.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra (onde)</th>
+<th>Jeito 1</th>
+<th>Jeito 2</th>
+<th>Texto único proposto</th>
+<th>Certo · Errado</th>
+<th>Destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Provar que o teste "falha no código de antes" (D1)</td>
+<td>Volto ao commit antigo e rodo; "arquivo não encontrado" conta como "falhou"</td>
+<td>Numa cópia do código antigo ponho só o teste novo; vale só se ele falhar numa conferência que fala do defeito</td>
+<td>"Numa cópia do commit de partida, ponha só o teste novo e rode só ele. Vale se falhar numa conferência que descreve o defeito. Não vale: arquivo não encontrado, nenhum teste rodou, erro ao carregar, função que não existe. Cole a linha da falha."</td>
+<td>Certo: "1 falhou — 'a página 19 deitou junto com a 18; esperado: só a 19'". Errado: "falhou (arquivo não encontrado)"</td>
+<td>teste</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>"Commit de partida" no modelo da ordem (PC:89 e 91; c09:41)</td>
+<td>Uma descrição ("a ponta do ramo na hora de abrir")</td>
+<td>O número do commit</td>
+<td>"Commit de partida: o número do commit (7 letras ou mais) de onde o ramo sai."</td>
+<td>Certo: "bd9f6e88". Errado: "a ponta do ramo na hora de abrir"</td>
+<td>trava (peça 9)</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Bug que impede a tarefa (D7)</td>
+<td>Conserto, mesmo fora do "Pode mexer", e conto na entrega</td>
+<td>Paro e peço uma ordem nova</td>
+<td>"Bug que impede a tarefa: pare, escreva o bug com o print, guarde e avise a gerente. Nada fora do 'Pode mexer', nem para destravar."</td>
+<td>Certo: "Parei: o arquivo Y, fora da minha lista, impede o teste X". Errado: "Consertei de passagem o arquivo Y"</td>
+<td>trava (peças 17 e 22)</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>"Na dúvida, pare e pergunte" (D22)</td>
+<td>Escrevo a pergunta e continuo até a entrega</td>
+<td>Paro e aviso a gerente já</td>
+<td>"Se a dúvida muda o que você vai fazer: escreva a pergunta pronta, guarde e avise a gerente agora; continue só o que não depende dela. Dúvida que não muda nada, decida e anote."</td>
+<td>Certo: "Avisei a gerente às 14h; segui só os testes". Errado: "A pergunta está no ONDE-PAREI" (e nada até a entrega)</td>
+<td>CLAUDE.md</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Durante a obra, "não valem" as regras de 19/10 (CL:860-863)</td>
+<td>Saem só "conferir item a item" e "uma fase por vez"</td>
+<td>Saem também os testes no GitHub e o teste de reversão</td>
+<td>"Durante a obra sai só: conferir cada item antes do próximo; uma fase por vez. Todo o resto continua, inclusive o teste de reversão e a rodada do GitHub." (depende da sua resposta sobre se a obra ainda vale)</td>
+<td>Certo: "É obra, mas a rodada do GitHub está aqui". Errado: "É obra, dispensei o teste de reversão"</td>
+<td>CLAUDE.md</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>À vista ou escondido (D6)</td>
+<td>"Nada escondido" vale para tudo</td>
+<td>Escondido é o normal; à vista só o que mexe no Windows</td>
+<td>Pôr no lugar da frase do CLAUDE.md a lista da skill: escondidos os testes, os prints e as imagens; à vista instalar, atualizar, a pergunta do Windows, publicar e as janelas do Windows. "O que está na lista à vista nunca vai escondido."</td>
+<td>Certo: "Prova do atualizador à vista, com o Samuel avisado às 10h". Errado: "Prova do atualizador escondida, para não atrapalhar"</td>
+<td>skill (tela-do-programa)</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Abrir todas as imagens (D9)</td>
+<td>Folha de contato e uma de cada caso</td>
+<td>Cada imagem</td>
+<td>"Abra cada imagem, uma por uma. Folha de contato serve para comparar, nunca no lugar. Escreva 'Abri N de N'."</td>
+<td>Certo: "Abri as 12 de 12; erradas: 3 e 7". Errado: "Abri a folha de contato e duas de cada livro"</td>
+<td>skill (conferir-testes-visuais)</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>"O caminho inteiro, com os ajustes de fábrica, até a ferramenta testada" (D10)</td>
+<td>Paro logo depois da ferramenta; "de fábrica" é nada marcado</td>
+<td>Vou até o fim, como sai no PDF, com o que o programa liga sozinho</td>
+<td>"Leve a página pelo caminho do livro novo, com o que o programa liga sozinho ao abrir, até o fim (como sai no PDF). Se precisa preparar o livro (dividir à mão), faça na tela, como o Kaique faria, e diga na legenda."</td>
+<td>Certo: "Gradus p. 19 — dividida à mão, endireitada, cortada, Preto e branco". Errado: a foto do cortar sem o filtro, sem dizer</td>
+<td>skill (conferir-testes-visuais)</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>"Nunca no master"; "só a gerente junta" (D5)</td>
+<td>A proibição é do ramo com o nome "master"</td>
+<td>É do ramo comum, seja qual for o nome</td>
+<td>"Você trabalha só no ramo da sua ordem. O ramo comum só a gerente mexe. O fase-1 é histórico: ninguém mexe."</td>
+<td>Certo: "Guardei no regras-duplicadas-2026-12-08". Errado: "Guardei direto no obra-2026-10-26, que não é o master"</td>
+<td>trava (peças 9 e 18)</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>A investigação espera o "sim"? (sk investigar:14-15; PC:42 × PC:197; c12)</td>
+<td>Abro a investigação sem pedir</td>
+<td>Toda ordem precisa do "pode"</td>
+<td>Se você escolher o que a trava já faz: "Toda ordem, inclusive de investigação, abre com o seu 'pode' para aquela ordem."</td>
+<td>Certo: ordem de investigação com a linha do Livro que a cita. Errado: "Investigação não espera o sim; abri"</td>
+<td>trava (peça 12)</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>"Todo 'está feito' tem prova em imagem" (D28)</td>
+<td>Print só quando o assunto aparece na tela ou no livro</td>
+<td>Print sempre, até de texto</td>
+<td>"Assunto que se vê na tela ou no livro: print, no modelo do girar. Assunto só de texto: a frase literal e o lugar dela valem como prova."</td>
+<td>Certo: "O texto diz 'falha' (implementador, linha 105)". Errado: um print do editor mostrando a mesma frase</td>
+<td>skill (perguntar-ao-samuel)</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>"Cada decisão tocada tem a sua prova de comportamento" (D21)</td>
+<td>Só as decisões que a ordem lista; um arquivo só</td>
+<td>Toda decisão cujo assunto passa pelos arquivos mexidos; vários arquivos</td>
+<td>"Cada decisão listada na sua ordem tem um teste nas provas de decisão que cita o número dela e confere o que acontece, não o texto da tela. Trabalho que não muda o programa: não se aplica."</td>
+<td>Certo: "a prova da decisão do girar abre a página e confere que só a 19 deitou". Errado: "a prova confere que o botão se chama Girar"</td>
+<td>teste</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>"Rode os testes dos arquivos que tocou" (CL:703 e os 4 agentes)</td>
+<td>O arquivo de teste com o mesmo nome</td>
+<td>Todo teste que usa o arquivo mexido</td>
+<td>"Rode a lista de testes que o comando dá para os seus arquivos (todos os que usam o que você mexeu), um arquivo de teste por vez."</td>
+<td>Certo: "Mexi no corte; rodei os 4 testes que o comando listou". Errado: "Mexi no corte; rodei só o teste do corte"</td>
+<td>trava (o comando que dá a lista, a fazer)</td>
+</tr>
+<tr>
+<td>A14</td>
+<td>Relatório em três formatos × o "Pode mexer" da ordem (D13)</td>
+<td>Gravo os três (e a trava barra os dois a mais)</td>
+<td>Gravo só o que a ordem lista</td>
+<td>"Ordem que pede relatório lista no 'Pode mexer' os três arquivos (texto, página e PDF)."</td>
+<td>Certo: o "Pode mexer" com <code>listas.md</code>, <code>listas.html</code>, <code>listas.pdf</code>. Errado: o "Pode mexer" só com <code>listas.md</code></td>
+<td>trava (modelo da ordem)</td>
+</tr>
+<tr>
+<td>A15</td>
+<td>"Se qualquer número piorar, volta atrás — ou não volta sozinho" (CL:299-303; sk conferir:131-132)</td>
+<td>Volto sempre</td>
+<td>Eu decido que vale a pena e mostro os dois</td>
+<td>"Se algum número piorou, nunca entregue calado: mostre os dois resultados e diga qual piorou. Quem decide se fica é o Samuel."</td>
+<td>Certo: "O ruído piorou de 5 para 7; os dois resultados estão lado a lado". Errado: "Um número piorou, mas valia a pena; ficou"</td>
+<td>skill (conferir-testes-visuais)</td>
+</tr>
+<tr>
+<td>A16</td>
+<td>"Sem medida possível, escreva a ressalva" (CL:252-254; imp e lay:106-107)</td>
+<td>Tentei e não achei; escrevo a ressalva</td>
+<td>Só quando a medida é impossível de verdade, e digo por quê</td>
+<td>"Sem medida, a ressalva diz as medidas que você tentou e por que nenhuma pega o defeito; a conferência passa a ser de olho, com a página do gabarito."</td>
+<td>Certo: "Tentei mm de preto e área cinza; nenhuma pega a letra apagada; conferir de olho na p. 19". Errado: "Não há medida; ressalva"</td>
+<td>skill (conferir-testes-visuais)</td>
+</tr>
+<tr>
+<td>A17</td>
+<td>Uma pergunta por mensagem, ou lista? (D28)</td>
+<td>Uma pergunta, e espero</td>
+<td>Várias, numeradas</td>
+<td>"Uma pergunta por mensagem. Exceção: várias decisões pequenas, já com a sugestão, numa lista curta, uma por linha, para ele responder 'sim a todos' ou por número."</td>
+<td>Certo: "1. ... (sugiro sim) 2. ... (sugiro não)". Errado: três perguntas grandes misturadas num parágrafo</td>
+<td>skill (perguntar-ao-samuel)</td>
+</tr>
+<tr>
+<td>A18</td>
+<td>"Nunca lombada, capa ou contracapa de couro/papelão" (D12)</td>
+<td>Nenhuma capa</td>
+<td>Só a de couro, pano ou papelão; capa de papel impressa vale</td>
+<td>"Vale toda página que sai no livro novo, inclusive capa de papel impressa. Não vale o que é de couro, pano ou papelão. Na dúvida, a marca do gabarito decide."</td>
+<td>Certo: a capa de papel azul do livro de teste. Errado: a lombada de couro</td>
+<td>skill (conferir-testes-visuais)</td>
+</tr>
+<tr>
+<td>A19</td>
+<td>Grave ou pequeno: "regra em dois lugares" (sk criticar:48-52)</td>
+<td>Só aparece lendo o código: pequeno</td>
+<td>Regra em dois lugares: grave</td>
+<td>"Pequeno é o que o Kaique nunca veria <strong>e</strong> não é nenhum dos graves acima."</td>
+<td>Certo: "regra em dois lugares: grave". Errado: "regra em dois lugares, mas o Kaique não vê: pequeno"</td>
+<td>skill (criticar-plano)</td>
+</tr>
+<tr>
+<td>A20</td>
+<td>"Rodada já conferida não volta a ser criticada" (sk criticar:41-42)</td>
+<td>Nem a versão mudada depois</td>
+<td>Só o mesmo texto</td>
+<td>"O mesmo texto que teve o 'sim' dele não volta. O que mudou depois do 'sim' é criticado, só na parte que mudou."</td>
+<td>Certo: "critiquei só o passo 3, que mudou". Errado: "a lista teve sim em 07/12; não critiquei a versão nova"</td>
+<td>skill (criticar-plano)</td>
+</tr>
+<tr>
+<td>A21</td>
+<td>"Commit e push a cada passo" (D19)</td>
+<td>A cada passo do plano (horas)</td>
+<td>A cada arquivo pronto</td>
+<td>"Guarde e envie sempre que um arquivo ficar pronto, e nunca mais de 30 minutos sem."</td>
+<td>Certo: três envios em uma hora. Errado: um envio no fim de três horas</td>
+<td>trava (K18)</td>
+</tr>
+<tr>
+<td>A22</td>
+<td>"Confira também o que já funcionava ao redor" (D24)</td>
+<td>Não diz o quê</td>
+<td>Os outros botões da tela, o desfazer, a prévia</td>
+<td>Copiar a lista da skill: "os outros botões da mesma tela, o desfazer e a prévia".</td>
+<td>Certo: "Cliquei em Girar, Desfazer e vi a prévia". Errado: "Testei o botão novo"</td>
+<td>skill (tela-do-programa)</td>
+</tr>
+<tr>
+<td>A23</td>
+<td>"Confira clicando e olhando o PDF", em trabalho que não muda o programa (D25)</td>
+<td>Abro o programa mesmo assim</td>
+<td>"Não se aplica"</td>
+<td>"Trabalho que não muda nenhum arquivo do programa escreve 'nada muda para quem usa nem no PDF: nenhum arquivo do programa mudou' — e um programa confere que nenhum mudou."</td>
+<td>Certo: esta entrega. Errado: abrir o programa para conferir uma lista de regras</td>
+<td>trava (formulário)</td>
+</tr>
+<tr>
+<td>A24</td>
+<td>Quem manda quando dois textos discordam (D52). <strong>Novo lugar:</strong> o "estado atual" diz em EA:3-7 "este documento, depois o plano definitivo, depois o CLAUDE.md", e em EA:12 "o plano que manda é o da construção"</td>
+<td>Vale o plano definitivo (CL:15-18, EA:6)</td>
+<td>Vale o plano da construção (PC:20, EA:12); e o resumo da memória perde para o CLAUDE.md (RT:5)</td>
+<td>Uma linha, num lugar só: "Em conflito, vale nesta ordem: a ordem de serviço; a sua decisão mais nova no Livro; o plano da construção; o plano definitivo; o CLAUDE.md."</td>
+<td>Certo: "O CLAUDE.md diz master; o plano da construção diz ramo único; vale o ramo único". Errado: "Vale o CLAUDE.md, que a memória manda seguir"</td>
+<td>CLAUDE.md</td>
+</tr>
+<tr>
+<td>A25</td>
+<td>"Não rode o teste de velocidade completo no PC" (D4)</td>
+<td>Um pedaço dele no PC pode</td>
+<td>Nada de velocidade no PC</td>
+<td>"Velocidade só no GitHub, pelo filtro. No PC, nenhuma medida de velocidade; quem mede é a gerente, no fim da fase."</td>
+<td>Certo: "Velocidade: rodada do GitHub tal, antes e depois". Errado: "Rodei metade do teste de velocidade no PC"</td>
+<td>teste</td>
+</tr>
+<tr>
+<td>A26</td>
+<td>Onde o conferente grava o relatório (form:28-31 × PC:213, PC:228, c09:47-55)</td>
+<td>No ramo de quem construiu</td>
+<td>No ramo dele, na mesma pasta</td>
+<td>"Quem confere grava só o relatório dele, na pasta do trabalho, no ramo próprio."</td>
+<td>Certo: esta entrega (ramo próprio). Errado: gravar no ramo do agente que construiu</td>
+<td>trava (peça 9 e formulário)</td>
+</tr>
+<tr>
+<td>A27</td>
+<td>O esforço do conferente: médio ou alto? E é o mesmo conferente para o plano e para a entrega? (sk criticar:9-10; PC:56 e 58; PC:228 "O conferente é sempre agente novo. Ele confere o plano [...] e depois a entrega")</td>
+<td>Um conferente só, que confere o plano e depois a entrega</td>
+<td>Cada conferência é um agente novo, com o seu esforço</td>
+<td>"Conferir plano e conferir entrega são duas ordens, cada uma com um agente novo e o seu esforço (plano: alto; entrega: médio)."</td>
+<td>Certo: duas ordens, dois agentes. Errado: o conferente que aprovou o plano julga a entrega feita por esse plano</td>
+<td>trava (peça 3)</td>
+</tr>
+<tr>
+<td>A28</td>
+<td>"Toda função automática tem ligar e desligar" (D51)</td>
+<td>Cada etapa do Automático</td>
+<td>Tudo o que o programa faz sozinho, até o que só calcula para mostrar</td>
+<td>"Toda etapa que muda a página sem o Kaique clicar nela tem caixinha de ligar e desligar."</td>
+<td>Certo: o "Endireitar" do Automático com caixinha. Errado: caixinha para "achar o ângulo" que só mostra um número</td>
+<td>skill (tela-do-programa)</td>
+</tr>
+<tr>
+<td><strong>A29 (nova)</strong></td>
+<td><strong>A volta de conserto: o mesmo agente, ou uma ordem nova?</strong> O Adendo 4 diz "Não se abre agente novo a cada volta de conserto" (PC:226). O resumo da memória diz "cada volta precisa do 'pode' dele" (RT:189 e 197-198), e a trava liga cada agente a uma ordem só (trava/comum/agentes.py:1-2; c22:30) e não deixa a ordem mudar depois do "pode" (c21:24)</td>
+<td>A volta continua no mesmo agente e na mesma ordem, sem "pode" novo</td>
+<td>A volta é uma ordem nova, com o seu "pode", e por isso um agente novo (a trava não liga um agente já aberto a outra ordem)</td>
+<td>"Volta de conserto é uma ordem nova, que diz 'Continua a ordem X', com o seu 'pode'. Se o agente da volta anterior ainda está vivo, ele continua só se a trava o ligar à ordem nova; senão, entra um agente novo pelo ONDE-PAREI." (a segunda parte depende de você: o Adendo 4 quer o mesmo agente)</td>
+<td>Certo: "Volta 2: ordem nova com o 'pode' de hoje; continua a ordem da volta 1". Errado: "Volta 2 no mesmo agente, com o 'ok' da ordem-mãe" (o erro de 01/12, cinco voltas num dia)</td>
+<td>trava (peças 12, 21 e 22)</td>
+</tr>
+<tr>
+<td><strong>A30 (nova)</strong></td>
+<td><strong>"Enquanto a trava automática não existe, a gerente confere a ordem à mão"</strong> (PC:13). Hoje a trava está escrita, mas não ligada (EA:13)</td>
+<td>"Existe" = escrita: a gerente já pode parar de conferir à mão</td>
+<td>"Existe" = ligada e barrando: a gerente confere à mão até lá</td>
+<td>"Até a trava estar ligada no PC e barrar um pedido errado de prova, a gerente confere cada ordem à mão contra o modelo e anota no ONDE-PAREI que conferiu."</td>
+<td>Certo: "Conferi esta ordem à mão contra o modelo (a trava ainda não está ligada)". Errado: "A trava já está escrita; não conferi a ordem"</td>
+<td>CLAUDE.md</td>
+</tr>
+<tr>
+<td><strong>A31 (nova)</strong></td>
+<td><strong>Quando as cópias antigas das regras saem.</strong> D-988: "as cópias só são apagadas quando as skills entrarem no projeto". Adendo 6 e D-969: o CLAUDE.md e os agentes não encolhem "até a trava e o porteiro estarem ligados" (PC:264). O "estado atual" e a memória dizem só "depois da trava ligada" (EA:14, RT:204)</td>
+<td>Apaga quando as skills forem juntadas</td>
+<td>Apaga só quando a trava <strong>e</strong> o porteiro estiverem ligados</td>
+<td>"As cópias saem quando as três coisas valem: as skills juntadas, a trava ligada e o porteiro ligado; e só as que você aprovou nesta lista."</td>
+<td>Certo: "skills juntadas em tal dia, trava e porteiro ligados em tal dia; apaguei as linhas aprovadas". Errado: "as skills entraram; apaguei as cópias" (com a trava ainda desligada)</td>
+<td>CLAUDE.md</td>
+</tr>
+</tbody>
+</table>
+<h3>Achados que pareciam ambíguos e não são (para não dar falso alarme)</h3>
+<ul>
+<li><strong>"Peça que só vigia outra peça"</strong> está na skill de planejar (sk investigar:67-69) e na de criticar (sk criticar:16-18):
+  um diz como escrever o plano, o outro o que o conferente procura. Não é cópia a apagar, e as duas frases dizem o mesmo.</li>
+<li><strong>"Nunca dê como conferido o que não abriu"</strong> (sk criticar:44) e <strong>"Nada dá como feito o que não conferiu"</strong>
+  (CL:775) parecem a mesma regra, mas não são: a primeira é de quem confere; a segunda é do programa (conferir o
+  resultado no Windows). Não as juntei.</li>
+<li><strong>"Fable só com a sua autorização e sozinho"</strong> está no plano (PC:18, 61, 203) e na trava (c03:41, c15:40): o plano é
+  registro e a trava é o lugar que fica. Nada a apagar.</li>
+<li><strong>Os resumos de "sem gambiarra" em cada agente</strong> são diferentes de propósito (quem escreve, quem confere, quem
+  pesquisa): não contei como "palavras diferentes".</li>
+<li><strong>A tabela de erros</strong> repete as regras pelo avesso (fim da lista 1): não é cópia.</li>
+</ul>
+<h2>O que não consegui ler ou decidir</h2>
+<ul>
+<li><strong>Não rodei nada</strong>: é só leitura. Onde digo "a trava faz", li o código ou a frase de recusa da peça.</li>
+<li><strong>Da trava, li as frases de recusa das 23 peças, a cabeça das 11 peças comuns e o formulário.</strong> Não li o corpo de
+  todas as peças comuns: uma exigência escrita só no meio delas pode ter ficado de fora.</li>
+<li><strong>A skill "ordem de serviço e entrega" ainda não existe</strong> (fica para depois da trava). Várias linhas mandam o "como"
+  para ela (D3, D4): até ela existir, essas cópias continuam.</li>
+<li><strong>Do "estado atual" li só o alto (linhas 1-70)</strong>, como a ordem pede. Do plano definitivo e do Livro não li nada: a
+  ordem não os pôs na lista (o Livro é onde as decisões ficam, não uma cópia a apagar).</li>
+<li><strong>A conta das 505 regras diferentes é a da conferência anterior mais as novas</strong>, não uma recontagem inteira; a das
+  72 repetidas e das 272 cópias fiz à mão, linha por linha, com margem de uns 5%. Uma frase com duas regras (ex.:
+  CL:430-432) conta como cópia de cada uma.</li>
+<li><strong>Três linhas dependem de você antes de valer</strong>: D60 (o "regra por pasta" não tem lugar no plano do passo 4), D63
+  (a skill fica com os números da máquina ou aponta para o CLAUDE.md?) e D71 (uma mudança por vez: a obra ainda vale?).</li>
+<li><strong>Só o arquivo de texto</strong>: a ordem deixa gravar só ele e o ONDE-PAREI (é o próprio caso A14); você não o abre no
+  Acrobat até alguém gerar a página e o PDF.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 08/12/2026 às 21:18</p>
+</body>
+</html>
