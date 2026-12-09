@@ -41,8 +41,29 @@ duas listas para aprovar uma por uma; as cópias só saem quando as skills entra
   (tabela-regras); `regras_dos_agentes/erros.json` (ramo único, 37 erros + 4 trapaças); a trava (`trava-pecas-2026-12-08`,
   `6d69b1a3`): as frases de recusa das 23 peças, as cabeças das 11 peças comuns (`trava/comum/`), o formulário e a lista
   das conferências K01-K25 do porteiro.
-- [ ] listas.md (lista 1, lista 2, a conta)
-- [ ] commit e push final
+- [x] listas.md: a conta, a lista 1 (72 regras repetidas, 272 cópias saem, 26 com palavras diferentes) e a lista 2
+  (31 ambíguas: as 28 de antes e 3 novas). Conferido por programa só a soma das tabelas (linhas D1-D72, coluna "Saem",
+  destinos); cada linha e cada arquivo:linha foram conferidos à mão.
+- [x] commit e push final (ver git log do ramo).
+
+## Como cumpri cada uma
+
+- **D-988:** as duas listas estão no `listas.md`, cobrindo os lugares de "Onde mora" (CLAUDE.md, 4 agentes, 7 skills,
+  plano da construção com os Adendos, trava com as peças comuns, formulário, porteiro, erros.json, resumo da memória,
+  alto do estado atual). Cada linha tem as cópias com arquivo:linha, a que fica (pelo destino da triagem) e quantas saem.
+  Nada foi apagado.
+- **D-986:** parti da conferência anterior: os 28 itens mantêm o número (A1-A28) e ganharam texto único com certo,
+  errado e destino; as 14 repetidas com palavras diferentes (R1-R14) estão nas linhas D da lista 1.
+- **D-969:** a lista diz, no alto, que nada sai antes das skills juntadas e da trava e do porteiro ligados; a
+  divergência entre os textos sobre isso virou o item A31.
+- **Falso alarme:** a seção "Achados que pareciam ambíguos e não são" lista o que descartei; a tabela de erros não foi
+  contada como cópia.
+
+## Ressalvas
+
+- Só li; não rodei a trava nem testes. Não li o corpo de todas as peças comuns da trava, nem o plano definitivo.
+- O relatório saiu só em texto: a ordem só deixa gravar o `listas.md` e este arquivo (é o caso A14).
+- Três linhas dependem dele antes de valer: D60, D63, D71.
 
 ## Perguntas para o Samuel
 
