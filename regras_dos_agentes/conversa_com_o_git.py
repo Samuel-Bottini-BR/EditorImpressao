@@ -183,6 +183,26 @@ def mudados_desde(raiz: Path | str, partida: str) -> list[str]:
     return _lista_z(_rodar(raiz, "diff", "--name-only", "-z", "--no-renames", f"{partida}...HEAD").stdout)
 
 
+def exportar_commit(raiz: Path | str, ref: str, destino: Path | str, sem: tuple[str, ...] = ()) -> None:
+    """Os arquivos do commit `ref` numa pasta (`git archive`), sem as pastas de `sem` (D-1007: o código da partida).
+    `GitFalhou` se o commit não existe ou o git recusa; nada é escrito fora de `destino`."""
+    import io
+    import tarfile
+    if not existe_commit(raiz, ref):
+        raise GitFalhou(f"o commit {ref} não existe neste repositório")
+    filtros = [f":(exclude){p}" for p in sem]
+    try:
+        r = subprocess.run(["git", "archive", "--format=tar", ref, "--", ".", *filtros], cwd=str(raiz),
+                           capture_output=True, creationflags=_SEM_JANELA)
+    except OSError as erro:
+        raise GitFalhou(f"não deu para rodar o git em {raiz}: {erro}") from erro
+    if r.returncode != 0:
+        raise GitFalhou(f"o git recusou o archive de {ref}: {r.stderr.decode('utf-8', 'replace').strip()[:300]}")
+    Path(destino).mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tar:
+        tar.extractall(destino, filter="data")
+
+
 def ler_configuracao(raiz: Path | str, chave: str) -> str | None:
     """O valor que vale para `chave` no repositório de `raiz` (`git config --get`), ou `None` se ela não existe.
 

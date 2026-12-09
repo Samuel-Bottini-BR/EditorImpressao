@@ -31,7 +31,10 @@ LUGAR_DO_GH = Path(r"C:\Program Files\GitHub CLI\gh.exe")
 # só vale lida ali (achado Q1 da quarta volta de quem quebrou: os trabalhos da suíte e dos botões rodam o código do
 # agente, que pode escrever uma marca falsa antes).
 TRABALHO_DO_JUIZ = "Porteiro (juiz da versao de teste)"
+# O trabalho que roda os testes novos no código da partida (D-1007; `falha_na_partida.py`), e a marca dele.
+TRABALHO_DA_FALHA = "Falha na partida"
 MARCA_DO_PORTEIRO = re.compile(r"^PORTEIRO: (CONFERIDO|BARROU|NAO CONFERIDO[^\r\n]*)$")
+MARCA_DA_FALHA = re.compile(r"^FALHA NA PARTIDA: (PASSOU|BARROU|NAO CONFERIDO[^\r\n]*)$")
 CARIMBO_DE_HORA = re.compile(r"^\d{4}-\d{2}-\d{2}T[\d:.]+Z ")
 LINHA_DO_COMMIT = re.compile(r"codigo trocado pelo de \S+ \(([0-9a-f]{40})\)|testando o proprio commit ([0-9a-f]{40})")
 
@@ -72,6 +75,7 @@ class Rodada:
     titulo: str
     commit_testado: str
     porteiro: str | None = None     # a marca do juiz (`juiz.py`) no registro; None = a rodada não tem o juiz
+    falha_na_partida: str | None = None   # a marca do trabalho "Falha na partida" (D-1007); None = não tem
 
 
 def commit_do_registro(registro: str) -> str | None:
@@ -91,31 +95,45 @@ def ler_rodada(numero: str, repositorio: str) -> Rodada:
                                            str(job["databaseId"])))
         if commit:
             break
-    porteiro = marca_do_juiz(dados.get("jobs", []), lambda job: _rodar("run", "view", numero, "-R", repositorio,
-                                                                       "--log", "--job", str(job["databaseId"])))
+    registro_de = lambda job: _rodar("run", "view", numero, "-R", repositorio, "--log", "--job",  # noqa: E731
+                                     str(job["databaseId"]))
+    porteiro = marca_do_juiz(dados.get("jobs", []), registro_de)
+    falha = marca_do_trabalho(dados.get("jobs", []), registro_de, TRABALHO_DA_FALHA, MARCA_DA_FALHA)
     if commit is None:
         raise GitHubFalhou(f"o registro da rodada {numero} não diz qual commit foi testado")
     return Rodada(numero, dados.get("status") == "completed", dados.get("conclusion") == "success",
-                  dados.get("displayTitle", ""), commit, porteiro)
+                  dados.get("displayTitle", ""), commit, porteiro, falha)
 
 
-def marca_do_porteiro(registro: str) -> str | None:
-    """A ÚLTIMA marca que o juiz deixou no registro de um trabalho ("CONFERIDO", "BARROU" ou "NAO CONFERIDO (motivo)").
+def ultima_marca(registro: str, padrao: re.Pattern = MARCA_DO_PORTEIRO) -> str | None:
+    """A ÚLTIMA marca `padrao` que um trabalho deixou no registro (a do juiz: "CONFERIDO", "BARROU" ou "NAO CONFERIDO
+    (motivo)"; a da falha na partida: "PASSOU", "BARROU" ou "NAO CONFERIDO (motivo)").
 
     Só conta a linha que É a marca (depois do nome do trabalho, do passo e da hora que o GitHub põe na frente), não um
-    texto que a contenha no meio; e vale a última, que o juiz escreve no fim.
+    texto que a contenha no meio; e vale a última, que o trabalho escreve no fim. A leitura única das marcas.
     """
     achada = None
     for linha in registro.splitlines():
         texto = CARIMBO_DE_HORA.sub("", linha.rsplit("\t", 1)[-1]).strip()
-        m = MARCA_DO_PORTEIRO.match(texto)
+        m = padrao.match(texto)
         if m:
             achada = m.group(1).strip()
     return achada
 
 
+def marca_do_porteiro(registro: str) -> str | None:
+    """A última marca do juiz no registro de um trabalho (`ultima_marca` com a marca do porteiro)."""
+    return ultima_marca(registro, MARCA_DO_PORTEIRO)
+
+
+def marca_do_trabalho(jobs: list[dict], registro_de, nome: str, padrao: re.Pattern) -> str | None:
+    """A última marca `padrao` do registro do trabalho `nome` da rodada (None se não há esse trabalho, ou nenhuma
+    marca). Lida só naquele trabalho, como a do juiz (achado Q1: os outros trabalhos rodam o código do agente)."""
+    job = next((j for j in jobs if j.get("name") == nome and j.get("conclusion") != "skipped"), None)
+    return ultima_marca(registro_de(job), padrao) if job else None
+
+
 def marca_do_juiz(jobs: list[dict], registro_de) -> str | None:
     """A marca do juiz, lida só no trabalho de nome `TRABALHO_DO_JUIZ` (None se a rodada não tem esse trabalho ou ele
     não deixou marca). `registro_de(job)` devolve o registro de um trabalho."""
-    juiz = next((j for j in jobs if j.get("name") == TRABALHO_DO_JUIZ and j.get("conclusion") != "skipped"), None)
-    return marca_do_porteiro(registro_de(juiz)) if juiz else None
+    return marca_do_trabalho(jobs, registro_de, TRABALHO_DO_JUIZ, MARCA_DO_PORTEIRO)

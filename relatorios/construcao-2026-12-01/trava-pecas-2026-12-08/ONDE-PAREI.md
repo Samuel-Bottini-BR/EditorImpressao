@@ -381,3 +381,22 @@ chamada pelo nome novo não: o comando segue o nome ligado no import.
 3. **"A trava roda o comando na entrega" (D-1015) não está ligado ao `entregar`:** sem a Jedi no `.venv`, toda entrega
    seria "não deu para conferir", e o teste antigo do caminho inteiro quebraria. Quando a Jedi estiver instalada, é
    chamar `testes_afetados.gravar` no `entregar` (a pasta da ordem, a partida e a cópia da ordem).
+
+### Item 9 do plano: B19 (D-1007, o teste novo falha na partida) e B17 (D-1003, as imagens abertas)
+
+**B19.** Comando `python -m regras_dos_agentes falha-na-partida --partida <commit>` (`regras_dos_agentes/falha_na_partida.py`):
+- quais testes: as funções `test_tem_que_barrar*` (o "tem que barrar" do par, D-957) de `tests/test_*.py` que estão no
+  código testado e não estavam na partida (mesmo arquivo, mesmo nome);
+- como: o código da partida (`git archive`, peça nova `conversa_com_o_git.exportar_commit`) numa pasta à parte, com a
+  pasta `tests/` atual por cima; um pytest por arquivo de teste (um arquivo que não carrega derrubaria os outros); um
+  ajudante do pytest anota o tipo do erro de cada teste, lido pelo próprio pytest;
+- vale só `AssertionError` na hora de rodar; não vale passar, ser pulado, outro erro (ImportError, NameError...),
+  quebrar na preparação, nem não rodar. Marca na última linha: `FALHA NA PARTIDA: PASSOU | BARROU | NAO CONFERIDO
+  (motivo)`; sem teste novo, "NAO CONFERIDO" (nunca "passou" sem rodar);
+- a K21 do formulário, com `--ordem <ORDEM.md>` de conserto ("## A regra do programa", lido pela `ordem_lida`), cobra a
+  marca "PASSOU" lida só no trabalho "Falha na partida" da rodada (sem o trabalho: pendente; BARROU: volta). A leitura
+  das marcas virou uma função só (`conversa_com_o_github.ultima_marca`), usada pelo juiz e pela falha na partida;
+- o trabalho do GitHub: o texto a copiar está em `.github/workflows/PARA-A-GERENTE-volta3-da-trava.md` (o workflow mora
+  no ramo `claude/list-server-files-gkos8v`, fora do meu Pode mexer). Ali também vai a instalação da Jedi;
+- a pasta `gabarito/` e `modelos/` só são copiadas para a partida se não têm junção nem atalho (no PC elas apontam para
+  os originais do Samuel; regra de 29/09).

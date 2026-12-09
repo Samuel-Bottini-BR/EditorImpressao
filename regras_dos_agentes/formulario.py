@@ -501,11 +501,13 @@ def _problema_da_rodada(rodada: github.Rodada, raiz: Path) -> str | None:
     return None
 
 
-def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Resultado) -> None:
+def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Resultado,
+                     conserto: bool = False) -> None:
     """F11 e K21: alguma rodada citada terminou, passou e testou o último commit (ou só .md mudou depois dela).
 
     Todas as rodadas citadas em "Testes" são lidas: uma rodada antiga citada (de um commit do meio) não atrapalha, e
-    a ordem em que elas aparecem não importa.
+    a ordem em que elas aparecem não importa. Na ordem de conserto (`conserto`), a rodada também tem de trazer a marca
+    "FALHA NA PARTIDA: PASSOU" (D-1007: os testes novos falham por uma conferência no código da partida).
     """
     f11 = campos.get("F11")
     if f11 is None:
@@ -538,6 +540,16 @@ def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Res
                 r.pendentes.append(f"o juiz do porteiro da rodada {numero} não conferiu: {rodada.porteiro} (K21)")
             elif rodada.porteiro == "BARROU":
                 r.problemas.append(f"o juiz do porteiro barrou a rodada {numero} (K21)")
+            if conserto:                                   # D-1007: o teste do conserto falha na partida
+                f = rodada.falha_na_partida
+                if f is None:
+                    r.pendentes.append(f"a rodada {numero} não tem o trabalho \"Falha na partida\" (a mudança do "
+                                       "workflow ainda não foi aplicada) (D-1007, K21)")
+                elif f.startswith("NAO CONFERIDO"):
+                    r.pendentes.append(f"a falha na partida da rodada {numero} não conferiu: {f} (D-1007, K21)")
+                elif f != "PASSOU":
+                    r.problemas.append(f"na rodada {numero}, os testes novos do conserto não falham por uma "
+                                       "conferência no código da partida (D-1007, K21)")
             return
         motivos.append(motivo)
     if pendentes:
@@ -672,13 +684,23 @@ def _conferir_perguntas(campos: dict[str, str], s: dict[str, str], livro: Livro,
             r.problemas.append(f"pergunta \"{titulo}\": sem a sugestão (F17)")
 
 
+def _e_conserto(ordem: Path | None) -> bool:
+    """A ordem é de conserto? (a leitura única da ordem, a da trava)"""
+    if ordem is None:
+        return False
+    from .trava.comum import ordem_lida
+    return ordem_lida.ler(Path(ordem).read_bytes().decode("utf-8"), Path(ordem).name).conserto
+
+
 def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = None, consultar_github: bool = True,
-             olhar_o_github_do_ramo: bool = True) -> Resultado:
+             olhar_o_github_do_ramo: bool = True, ordem: Path | None = None) -> Resultado:
     """Confere o formulário do ONDE-PAREI na etapa pedida; roda junto o porteiro das mudanças.
 
     `pacote`: o pacote que a gerente mandou; o pedido do ONDE-PAREI tem de ser igual ao dele (D-796).
     `consultar_github`: lê a rodada no GitHub (K21); sem isso, a K21 fica pendente (nunca passa calada).
     `olhar_o_github_do_ramo`: confere que o ramo está no GitHub (K18); os testes com repositório sem GitHub desligam.
+    `ordem`: o arquivo da ordem de serviço; se ela é de conserto ("## A regra do programa"), a K21 cobra a falha na
+    partida (D-1007). A leitura da ordem é a da trava (`ordem_lida`), a única.
     """
     if etapa not in ETAPAS:
         raise ValueError(f"etapa desconhecida: {etapa}")
@@ -728,7 +750,7 @@ def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = Non
     _conferir_conteudo(campos, tags, repo, r)
     _conferir_arquivos(campos, git.arquivos_mudados(raiz, pedido.partida), pasta_rel, r)
     _conferir_commit(campos, raiz, pasta_rel, r)
-    _conferir_github(campos, raiz, consultar_github, r)
+    _conferir_github(campos, raiz, consultar_github, r, conserto=_e_conserto(ordem))
     _conferir_perguntas(campos, s, livro, pasta, raiz, r)
     if ETAPAS.index(etapa) >= ETAPAS.index("prova"):
         _conferir_f19(campos, pasta, raiz, r)
