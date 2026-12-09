@@ -277,3 +277,27 @@ relatório fica no ramo do conferente; a ordem mandou tirar só a frase. Fica pa
   prova, páginas de teste, e o `gabarito/lista.json` do projeto de prova). A função de teste não mudou.
 - **Aviso:** a própria `ORDEM-volta3.md` seria recusada pela peça 26 (muda `regras_dos_agentes/` e `tests/` e não tem
   `## Páginas de teste`). As peças 24, 25 e 27 a deixam passar.
+
+### Item 6 do plano: B12 (as skills do papel) e B15 (o agente retomado)
+
+**O que li da documentação do Claude Code (09/12/2026, `code.claude.com/docs/en/sub-agents.md`, `hooks.md`,
+`tools-reference.md`):**
+- `skills:` na frente do arquivo do agente é uma lista YAML (exemplo `skills:\n  - api-conventions`); "If a listed
+  skill is missing or disabled [...] Claude Code skips it and logs a warning to the debug log"; "You can't preload
+  skills that set `disable-model-invocation: true`".
+- Retomar: "Claude uses the `SendMessage` tool with the agent's ID or name as the `to` field to resume it"; "Resuming
+  starts a new run of the agent under the same ID". O nome do campo da mensagem não está na documentação (só `to` e
+  `summary`): a trava lê o texto de todo o `tool_input`.
+- `SubagentStart` "Runs when Claude spawns a subagent with the Agent tool, when Claude resumes a subagent [...]", com
+  `agent_id` e `agent_type`. Então, ao retomar, o mesmo `agent_id` passa de novo pelo `SubagentStart`.
+- PreToolUse: `agent_id` vem quando o gancho dispara dentro de um subagente; `Read` traz `tool_input.file_path`
+  absoluto (no Windows com barra invertida); `Bash` e `PowerShell` trazem `tool_input.command`; "Match `Bash|PowerShell`
+  in hooks that inspect shell commands".
+
+**B12 (D-998):** a peça 2 confere também que o arquivo do papel lista no `skills:` as skills obrigatórias e que cada
+uma existe em `.claude/skills/<nome>/SKILL.md` (e não tem `disable-model-invocation: true`). A tabela fica na peça 2
+(`SKILLS_OBRIGATORIAS`): trabalho = `sem-gambiarra`; conferente = `sem-gambiarra` e `conferir-a-entrega`. **Quem é
+"conferente":** os papéis de `porteiro_mudancas.QUEM_CONFERE` (verificador, quebrador), a lista única que a peça 3 já
+usa; todo outro papel é de trabalho. A gerente confere essa leitura. Hoje, ligada, a trava recusaria o
+`implementador` e o `verificador` da pasta principal até a gerente escrever o `skills:` neles e a skill
+`sem-gambiarra` existir (é da outra ordem). Os ajudantes dos testes da 2 e do caminho inteiro ganharam o `skills:`.

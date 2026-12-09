@@ -14,6 +14,7 @@ from regras_dos_agentes.trava.comum import marcas
 from regras_dos_agentes.trava.pecas import c10_decisoes_do_livro as c10
 from regras_dos_agentes.trava.pecas import c11_erros_possiveis as c11
 from tests.trava_ordem_de_exemplo import CAMINHO
+from tests.test_trava_c02_papel import dar_as_skills
 from tests.trava_projeto_de_prova import Projeto
 
 RAIZ_DO_CODIGO = Path(__file__).resolve().parents[1]
@@ -33,6 +34,7 @@ def p(tmp_path):
     erros = "\n".join(c11.linhas_dos_erros(ctx.ordem.lista("Pode mexer").caminhos, "regras dos agentes", pr.copia))
     # A ordem certa da volta 3 (D-996, D-997, D-1005): o Plano numerado, o tipo de prova e as páginas de teste.
     pr.repo.escrever("gabarito/lista.json", json.dumps({"paginas": {"palatino_p005": {}}}))
+    dar_as_skills(pr)                                                # o papel com as skills obrigatórias (D-998)
     pr.ordem_texto = pr.ordem(**{"Decisões": decisoes, "Erros possíveis deste serviço": erros,
                                  "Prova que falha antes e passa depois": "- **Tipo de prova:** teste\n- `tests/test_exemplo.py`",
                                  "Plano": "- **Completo:**\n  1. escrever e testar.\n- **Resumo:** x\n"
