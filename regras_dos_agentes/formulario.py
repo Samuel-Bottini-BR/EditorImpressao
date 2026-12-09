@@ -137,7 +137,9 @@ NAO_SE_APLICA = re.compile(rf"^\s*n[ãa]o se aplica\s*(?:[:,-]\s*(.{{{MOTIVO_MIN
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
                   ("desligar no meio", r"desligar no meio")]
-PALAVRAS_DE_DENTRO = re.compile(r"\bD-\d{3}\b(?!\))|\.py\b|\betapa \d|\bimplementador\b|\bverificador\b|"
+# O número de decisão é o da regra única (`livro.NUMERO`, D-1000 também; volta 3 da trava, B22); no fim, entre
+# parênteses, pode (CLAUDE.md §11.13, regra 2).
+PALAVRAS_DE_DENTRO = re.compile(rf"{NUMERO.pattern}(?!\))|\.py\b|\betapa \d|\bimplementador\b|\bverificador\b|"
                                 r"\bpesquisador\b|\bobra\b|\bK\d\d\b|\bF\d{1,2}\b", re.I)
 RODADA = re.compile(r"\b\d{9,12}\b")
 COMMIT = re.compile(r"\b[0-9a-f]{7,40}\b")

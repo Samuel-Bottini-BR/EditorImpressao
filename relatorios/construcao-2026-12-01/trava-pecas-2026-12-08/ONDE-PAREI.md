@@ -215,3 +215,18 @@ a conferência e o que fazer.
   anotação vence em 10 minutos, mas a marca "Aberta" fica escrita e a pasta fica ocupada (a 14 e a 15 contam a ordem
   como trabalhando). Hoje a saída é abrir a mesma ordem de novo depois dos 10 minutos; se o N8 entrar, a saída passa a
   ser a "Parada" do Samuel (D-938) e uma ordem nova que a continua.
+
+### Item 3 do plano: B22 (o número de 4 algarismos) e B14 (a crítica do plano sai)
+
+- **B22:** todo lugar que procura número de decisão usa `livro.NUMERO` (`\bD-\d{3,}\b`): `formulario.PALAVRAS_DE_DENTRO`
+  (era `\d{3}\b`: o D-1000 passava), `ordem_lida` (Decisões e "sim"), `marcas` (o "Pode" e a "Parada"), peças 3 e 10,
+  e o próprio `livro.numero` e a leitura das linhas. Teste `tests/test_trava_numero_de_decisao.py`: o D-1000 é pego na
+  pergunta, e nenhum `.py` do pacote tem padrão próprio. **Cópia que ficou:** `porteiro.PADRAO_DO_NUMERO_DE_DECISAO`
+  (igual, `\bD-\d{3,}\b`), que é PROTEGIDA (`protecao.py` a compara com o ramo único): só a gerente muda.
+- **B14:** a peça 6 não exige mais a crítica do plano (D-1000). A peça 3 recusa a ordem de conferência (papel em
+  `porteiro_mudancas.QUEM_CONFERE`, a lista única de quem confere) com esforço diferente de alto. Teste antigo mudado,
+  como a ordem manda (D-1000): `test_tem_que_barrar_conserto_sem_copias_sem_critica_e_os_dois_titulos` perdeu só a
+  cobrança da crítica (o nome ficou). Ressalva: pela regra nova da K11 (D-994, item 4), a D-1000 não cita esse teste
+  pelo nome; o formulário vai acusar a mudança (ver Perguntas).
+- O "modelo da ordem" (seção 3 do plano da construção) não está no meu Pode mexer: a frase da crítica sai de lá pela
+  gerente.

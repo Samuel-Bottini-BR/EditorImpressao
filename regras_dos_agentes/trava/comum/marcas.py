@@ -8,14 +8,17 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
+from ...livro import NUMERO
+
 # A ordem das linhas do fim (no máximo uma de cada; Fechada e Parada não andam juntas).
 ORDEM_DAS_MARCAS = ("Pode", "Aberta", "Entregue", "Fechada", "Parada")
 FORMAS = {
-    "Pode": re.compile(r"^\*\*Pode:\*\* (\d{2}/\d{2}/\d{4}) — (D-\d{3,}) — texto ([0-9a-f]{12}) — selo ([0-9a-f]{12})$"),
+    "Pode": re.compile(rf"^\*\*Pode:\*\* (\d{{2}}/\d{{2}}/\d{{4}}) — ({NUMERO.pattern}) — texto ([0-9a-f]{{12}}) — "
+                       rf"selo ([0-9a-f]{{12}})$"),
     "Aberta": re.compile(r"^\*\*Aberta:\*\* (\d{2}/\d{2}/\d{4} \d{2}:\d{2}) — selo ([0-9a-f]{12})$"),
     "Entregue": re.compile(r"^\*\*Entregue:\*\* (\d{2}/\d{2}/\d{4}) — commit ([0-9a-f]{40}) — selo ([0-9a-f]{12})$"),
     "Fechada": re.compile(r"^\*\*Fechada:\*\* (\d{2}/\d{2}/\d{4}) — commit ([0-9a-f]{40})$"),
-    "Parada": re.compile(r"^\*\*Parada:\*\* (\d{2}/\d{2}/\d{4}) — (D-\d{3,})$"),
+    "Parada": re.compile(rf"^\*\*Parada:\*\* (\d{{2}}/\d{{2}}/\d{{4}}) — ({NUMERO.pattern})$"),
 }
 # Uma linha que parece marca, em qualquer jeito de escrever (recusa: só a trava escreve, e só no fim).
 PARECE_MARCA = re.compile(r"^[\s>*_\-+]*(pode|aberta|entregue|fechad[ao]|parad[ao])\s*\**\s*:", re.I)

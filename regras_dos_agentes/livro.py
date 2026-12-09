@@ -17,6 +17,8 @@ from pathlib import Path
 from . import conversa_com_o_git as git
 
 CAMINHO = "docs/plano/DECISOES.md"
+# O número de uma decisão (3 algarismos ou mais: D-1000 também). A regra única: todo lugar que procura número de decisão
+# usa este padrão (volta 3 da trava, B22; a única outra cópia é a PROTEGIDA do porteiro, igual, que só a gerente muda).
 NUMERO = re.compile(r"\bD-\d{3,}\b")
 VERSAO_DE_TESTE = "obra-2026-10-26"     # D-797: a versão de teste, onde só a gerente junta (e escreve o Livro)
 
@@ -24,10 +26,10 @@ VERSAO_DE_TESTE = "obra-2026-10-26"     # D-797: a versão de teste, onde só a 
 def numero(codigo: str) -> int:
     """O número de uma decisão como número inteiro ("D-1000" → 1000): a única comparação de "antes" e "depois" entre
     decisões (caso 3 da lista enxuta: comparado como texto, D-1000 viria antes de D-999). ValueError se não é número."""
-    m = re.fullmatch(r"\s*D-(\d{3,})\s*", codigo)
+    m = re.fullmatch(rf"\s*({NUMERO.pattern})\s*", codigo)
     if not m:
         raise ValueError(f"não é número de decisão: {codigo!r}")
-    return int(m.group(1))
+    return int(m.group(1)[2:])
 
 
 class Livro:
@@ -37,7 +39,7 @@ class Livro:
         """Guarda a linha de cada decisão (a primeira, se o número aparecer duas vezes)."""
         self.linhas: dict[str, str] = {}
         for l in texto.splitlines():
-            m = re.match(r"^\|\s*(D-\d{3,})\s*\|", l)
+            m = re.match(rf"^\|\s*({NUMERO.pattern})\s*\|", l)
             if m:
                 self.linhas.setdefault(m.group(1), l)
 

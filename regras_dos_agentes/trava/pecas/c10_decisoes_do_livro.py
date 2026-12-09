@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 
+from ...livro import NUMERO as NUMERO_DE_DECISAO
 from ..comum import entrada_do_gancho as eg
 from ..comum.ordem_lida import linhas
 from ..comum.recusa import Recusa
@@ -13,7 +14,7 @@ from ..comum.recusa import Recusa
 NUMERO = 10
 MOMENTOS = (eg.ABRIR_AGENTE, eg.PODE)
 COLUNAS_DO_LIVRO = 9
-ITEM = re.compile(r"^- (D-\d{3,})(?:: (.*))?$")
+ITEM = re.compile(rf"^- ({NUMERO_DE_DECISAO.pattern})(?:: (.*))?$")
 
 
 def palavras(livro, numero: str) -> str | None:

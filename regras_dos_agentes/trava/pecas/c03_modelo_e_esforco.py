@@ -1,10 +1,13 @@
-"""Peça 3: o pedido diz o modelo e o esforço da ordem; Fable ou "máximo" só com o número da autorização do Samuel no
-Cabeçalho, cuja linha no Livro cita esta ordem (D-897). Pega o E02. Teste: tests/test_trava_c03_modelo_e_esforco.py."""
+"""Peça 3: o pedido diz o modelo e o esforço da ordem; a ordem de conferência é de esforço alto (D-1000); Fable ou "máximo"
+só com a autorização do Samuel no Cabeçalho, cuja linha no Livro cita esta ordem (D-897). Pega o E02. Teste:
+tests/test_trava_c03_modelo_e_esforco.py."""
 
 from __future__ import annotations
 
 import re
 
+from ...livro import NUMERO as NUMERO_DE_DECISAO
+from ...porteiro_mudancas import QUEM_CONFERE
 from ..comum import entrada_do_gancho as eg
 from ..comum.ordem_lida import normal
 from ..comum.recusa import Recusa
@@ -28,6 +31,8 @@ def conferir(ctx) -> list[Recusa]:
     recusas = []
     if modelo is None or esforco is None:
         recusas.append(Recusa(NUMERO, f"a ordem não diz um modelo e um esforço conhecidos ({cab.modelo}; {cab.esforco})"))
+    elif normal(cab.papel or "") in QUEM_CONFERE and esforco != ESFORCOS["alto"]:
+        recusas.append(Recusa(NUMERO, f"a ordem de conferência é de esforço alto, e esta diz {cab.esforco} (D-1000)"))
     if not e.modelo or not e.esforco:
         recusas.append(Recusa(NUMERO, "o pedido não diz o modelo e o esforço",
                               "nenhum agente herda o modelo da sessão por acidente"))
@@ -35,7 +40,7 @@ def conferir(ctx) -> list[Recusa]:
         recusas.append(Recusa(NUMERO, f"o pedido ({e.modelo}, {e.esforco}) não é o da ordem ({modelo}, {esforco})"))
     if modelo == "fable" or esforco == "max":
         linha = cab.modelo if modelo == "fable" else cab.esforco
-        numeros = re.findall(r"D-\d{3,}", linha or "")
+        numeros = NUMERO_DE_DECISAO.findall(linha or "")
         livro = ctx.livro()
         if len(numeros) != 1 or not livro.cita(numeros[0], o.caminho):
             recusas.append(Recusa(NUMERO, "Fable ou máximo sem o número da autorização do Samuel no Cabeçalho, com a "

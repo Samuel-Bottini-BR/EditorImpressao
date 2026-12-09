@@ -7,6 +7,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+from ...livro import NUMERO
 from . import caminhos, marcas
 
 # Os 16 campos da seção 3 do plano da construção, com os nomes de 03/12 (D-932). "A regra do programa" é dos consertos;
@@ -18,7 +19,6 @@ CAMPOS = ("Passo do plano", "A regra do programa / O objetivo", "Onde mora", "To
 OPCIONAIS = ("Continua a ordem",)          # só a ordem que continua outra (D-929)
 LINHAS_DO_CABECALHO = (("Papel do agente", "papel"), ("Tipo de serviço", "tipo"), ("Cópia de trabalho", "copia"),
                        ("Ramo", "ramo"), ("Commit de partida", "partida"), ("Modelo", "modelo"), ("Esforço", "esforco"))
-NUMERO_DO_LIVRO = re.compile(r"\bD-(\d{3,})\b")
 
 
 def normal(texto: str) -> str:
@@ -125,7 +125,7 @@ class Ordem:
         """Os números das Decisões, na ordem, um por linha ("- D-nnn" ou "- D-nnn: palavras")."""
         saida = []
         for l in linhas(self.campos.get("Decisões")):
-            m = re.match(r"^- (D-\d{3,})\b", l)
+            m = re.match(rf"^- ({NUMERO.pattern})", l)
             if m:
                 saida.append(m.group(1))
         return saida
@@ -141,7 +141,7 @@ class Ordem:
         for l in linhas(self.campos.get("Plano")):
             m = ITEM_ROTULO.match(l)
             if m and normal(m.group(1)) == "sim do samuel":
-                return [f"D-{n}" for n in NUMERO_DO_LIVRO.findall(m.group(2))]
+                return NUMERO.findall(m.group(2))
         return []
 
 

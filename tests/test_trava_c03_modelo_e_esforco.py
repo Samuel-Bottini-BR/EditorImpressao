@@ -24,3 +24,18 @@ def test_nao_pode_barrar_o_modelo_da_ordem_e_fable_autorizado(p):
     p.decisao("D-970", f"| D-970 | 08/12/2026 | \"pode usar o Fable\" em `{CAMINHO}` | x | x | x | x | x | x |")
     p.gravar_ordem(p.ordem(cabecalho={"Modelo": "Fable (D-970)"}))
     assert c03.conferir(p.ctx_abrir(modelo="fable", esforco="medium")) == []
+
+
+def test_tem_que_barrar_d1000_ordem_de_conferencia_sem_esforco_alto(p):
+    """D-1000 (09/12/2026): "esforço pode ser alto" para o conferente da entrega. A ordem de conferência (papel de quem
+    confere) com esforço médio é recusada."""
+    p.gravar_ordem(p.ordem(cabecalho={"Papel do agente": "verificador", "Esforço": "médio"}))
+    r = c03.conferir(p.ctx_abrir(papel="verificador", esforco="medium"))
+    assert any("esforço alto" in x.motivo for x in r), f"a conferência de esforço médio abriu: {r}"
+
+
+def test_nao_pode_barrar_d1000_conferencia_de_esforco_alto_e_trabalho_de_esforco_medio(p):
+    p.gravar_ordem(p.ordem(cabecalho={"Papel do agente": "verificador", "Esforço": "alto"}))
+    assert c03.conferir(p.ctx_abrir(papel="verificador", esforco="high")) == []
+    p.gravar_ordem(p.ordem())
+    assert c03.conferir(p.ctx_abrir(esforco="medium")) == []
