@@ -90,6 +90,10 @@ on:
         description: "Filtro: rodadas de CADA versao (1 a 10; cada uma leva 10 a 20 min)"
         required: false
         default: "3"
+      partida:
+        description: "Commit de partida da ordem (para o trabalho Falha na partida, D-1007); vazio = nao roda"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -149,6 +153,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r .github/requisitos-windows.txt
+          # requirements-dev.txt: so do desenvolvimento (a Jedi do comando testes-afetados, D-1015), vem do ramo testado
+          if (Test-Path requirements-dev.txt) { python -m pip install -r requirements-dev.txt }
           python -m pip list
 
       - name: Pastas temporarias e de dados dentro da pasta de trabalho
@@ -364,12 +370,47 @@ jobs:
           done
           echo "nao consegui gravar os prints no ramo prints-testes"; exit 1
 
+  falha_na_partida:
+    # D-1007 (Samuel, 09/12/2026): os testes "tem que barrar" novos da entrega rodam no codigo do commit de partida e
+    # tem de falhar por AssertionError (nunca por erro de import, de nome ou de coleta). Nome exato: a K21 le a marca no
+    # registro deste trabalho (regras_dos_agentes/conversa_com_o_github.py, TRABALHO_DA_FALHA). So roda com "partida".
+    # Ressalva: roda o regras_dos_agentes do ramo testado; trocar para o do ramo unico depois da volta 3 juntada.
+    name: Falha na partida
+    if: ${{ inputs.ramo != '' && inputs.partida != '' && !inputs.velocidade && !inputs.antes_depois && !inputs.so_janela && !inputs.velocidade_ab }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Codigo do programa (este commit)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                       # o commit de partida tem de estar no repositorio
+      - name: Trocar o codigo pelo do ramo pedido
+        shell: bash
+        env:
+          RAMO_PEDIDO: ${{ inputs.ramo }}
+        run: bash .github/scripts/trocar_codigo.sh "$RAMO_PEDIDO"
+      - name: Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          allow-prereleases: true
+      - name: Bibliotecas
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r .github/requisitos-windows.txt
+          if (Test-Path requirements-dev.txt) { python -m pip install -r requirements-dev.txt }
+      - name: Os testes novos no codigo da partida
+        shell: bash
+        env:
+          PARTIDA: ${{ inputs.partida }}       # por variavel, nunca colado no comando
+        run: python -m regras_dos_agentes falha-na-partida --partida "$PARTIDA"
+
   resumo:
     # Junta os relatorios das partes e da janela num texto so, no log deste job
     # (.github/scripts/resumir.py). Existe porque os "artifacts" nao baixam de
     # todo lugar; o log sempre se le. Roda mesmo se alguma parte falhou.
     name: Resumo
-    needs: [suite, janela, porteiro]
+    needs: [suite, janela, porteiro, falha_na_partida]
     if: ${{ always() && !inputs.velocidade && !inputs.antes_depois && !inputs.velocidade_ab }}
     runs-on: ubuntu-latest
     steps:
