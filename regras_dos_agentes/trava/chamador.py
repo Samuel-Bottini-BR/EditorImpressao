@@ -72,7 +72,7 @@ def contexto_do_gancho(entrada_json: str, pasta: Path | str) -> Contexto:
             carregar_ordem(ctx, citadas[0])
         if entrada.retomado is not None:
             carregar_anterior(ctx, entrada)
-    elif entrada.momento == eg.EDITAR and entrada.agent_id:
+    elif entrada.momento in (eg.EDITAR, eg.COMANDO) and entrada.agent_id:
         try:
             caminho = agentes.ordem_do_agente(raiz, entrada.agent_id)
         except ValueError as erro:

@@ -320,3 +320,23 @@ usa; todo outro papel é de trabalho. A gerente confere essa leitura. Hoje, liga
   `tool_input`; (2) a gerente pode retomar um agente com um recado sem "Ordem de serviço:" e mandar trabalho novo: a
   trava não distingue recado de trabalho; (3) retomar pelo nome do agente (e não pelo número) é recusado, porque a
   ligação guarda o número; (4) nada disso rodou dentro do Claude Code.
+
+### Item 7 do plano: B5 (D-991), a peça contra o push ao ramo único e a gravação na pasta principal
+
+- O gancho pega também `Bash` e `PowerShell` (documentação: "Match `Bash|PowerShell` in hooks that inspect shell
+  commands"; `tool_input.command`). Momento novo "rodar comando". Só o comando de um agente (com `agent_id`) é conferido.
+- **Peça nova 29.** A lista do que barra está escrita na própria peça (`BARRA`) e nos testes, um caso por linha:
+  1. `git push` (também dentro de `sh -c`/`bash -c`/`powershell -Command`, com `git -C`/`git -c` antes, ou `git.exe`)
+     com `--all`, `--mirror`, ou destino = ramo único (`obra-2026-10-26`, `HEAD:obra-...`, `x:obra-...`, `:obra-...`,
+     `refs/heads/obra-...`, com ou sem `+`);
+  2. um caminho da pasta principal no comando (`D:\...`, `D:/...`, `/d/...`, `/mnt/d/...`, qualquer caixa) fora da
+     cópia da ordem do agente; só o `.venv/` da pasta principal passa (o Python que os agentes usam).
+- Não barra: o push do próprio ramo (`git push origin <ramo>`, `HEAD:<ramo>`, `git push` sozinho), comandos na cópia,
+  o Python da pasta principal, a pasta `EditorImpressao-arquivos` (o nome começa igual), e qualquer comando da gerente.
+- A 23 prova esta família também (o pedido de prova é um push ao ramo único de um agente sem ligação).
+- **Escolha que pode ser falso alarme (está nas Perguntas):** o item 2 barra também o comando que só **lê** a pasta
+  principal (separar ler de gravar num comando qualquer não tem jeito exato; o agente lê com as ferramentas de ler).
+- **O que a peça não vê:** um programa que grava na pasta principal sem o caminho estar escrito no comando (ex.: um
+  script que monta o caminho, ou um comando relativo rodado com a pasta atual na principal). Esse continua só para a
+  gerente ver no `git status` da pasta principal; a 17 olha o ramo do agente, não a pasta principal.
+- Custo: todo comando de agente passa a rodar o gancho (um Python de ~0,5 s, medida da conferência da volta 2).

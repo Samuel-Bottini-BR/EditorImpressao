@@ -18,19 +18,22 @@ COMECO = "começo da conversa ou nascimento de agente"
 PODE = "marcar o pode"
 ENTREGAR = "entregar"
 FECHAR_OU_PARAR = "fechar ou parar"
-MOMENTOS = (ABRIR_AGENTE, EDITAR, GRAVAR_NA_CENTRAL, COMECO, PODE, ENTREGAR, FECHAR_OU_PARAR)
+COMANDO = "rodar comando"
+MOMENTOS = (ABRIR_AGENTE, EDITAR, GRAVAR_NA_CENTRAL, COMECO, PODE, ENTREGAR, FECHAR_OU_PARAR, COMANDO)
 
 FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
 # Retomar um agente que já trabalhou (documentação dos agentes, "Resume subagents": `SendMessage` com o `to`); com uma
 # linha "Ordem de serviço:", é abrir esse agente numa ordem nova (a volta 1, D-1001); sem ela, é recado e passa.
 FERRAMENTAS_DE_RETOMAR = ("SendMessage",)
 FERRAMENTAS_DE_EDITAR = ("Edit", "Write", "NotebookEdit", "MultiEdit")
+# Os comandos (documentação dos ganchos: "Match `Bash|PowerShell` in hooks that inspect shell commands").
+FERRAMENTAS_DE_COMANDO = ("Bash", "PowerShell")
 # A Central (CLAUDE.md §10.10): a ferramenta antiga e as de hoje, e os dois nomes da página.
 FERRAMENTAS_DA_CENTRAL = ("ArtifactData", "mcp__claude-artifacts__db_write", "mcp__claude-artifacts__db_str_replace")
 PAGINAS_DA_CENTRAL = ("XNFrsdVR7q4K8cBcxNftZy", "f5e9efcb-3ac3-4e35-845a-ea51f84f7c04")
 # Todas as ferramentas que a trava confere (o `matcher` do gancho é feito daqui; a peça 23 prova cada família).
 FERRAMENTAS_CONFERIDAS = (FERRAMENTAS_DE_ABRIR_AGENTE + FERRAMENTAS_DE_RETOMAR + FERRAMENTAS_DE_EDITAR
-                          + FERRAMENTAS_DA_CENTRAL)
+                          + FERRAMENTAS_DE_COMANDO + FERRAMENTAS_DA_CENTRAL)
 
 
 class EntradaIlegivel(ValueError):
@@ -46,7 +49,7 @@ class Entrada:
     papel: str | None = None
     modelo: str | None = None
     esforco: str | None = None
-    texto: str = ""                                # o pedido ao agente (o prompt), ou o Workflow inteiro
+    texto: str = ""                                # o pedido ao agente (o prompt), o Workflow inteiro, ou o comando
     arquivo: str | None = None                     # o arquivo que a ferramenta de editar vai mudar
     agent_id: str | None = None                    # presente quando quem chama é um agente (documentação dos ganchos)
     agent_type: str | None = None
@@ -74,6 +77,11 @@ def ler(entrada_json: str) -> Entrada:
             raise EntradaIlegivel(f"o pedido de {ferramenta} veio sem tool_input")
     else:
         return Entrada(None, ferramenta=ferramenta, **agente)
+    if ferramenta in FERRAMENTAS_DE_COMANDO:
+        comando = dados.get("command")
+        if not isinstance(comando, str):
+            raise EntradaIlegivel(f"o pedido de {ferramenta} veio sem o comando")
+        return Entrada(COMANDO, ferramenta, texto=comando, dados=dados, **agente)
     if ferramenta in FERRAMENTAS_DE_RETOMAR:
         texto = json.dumps(dados, ensure_ascii=False).replace("\\n", "\n")
         if not any(LINHA_DA_ORDEM.search(l) for l in texto.splitlines()):

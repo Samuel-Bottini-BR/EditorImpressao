@@ -35,6 +35,13 @@ def edicao_de_prova(raiz, ferramenta: str = "Edit") -> dict:
             "agent_type": "implementador", "tool_input": {"file_path": str(raiz / "prova-da-trava.txt")}}
 
 
+def comando_de_prova(raiz, ferramenta: str) -> dict:
+    """Um agente mandando trabalho para o ramo único: a peça 29 tem de recusar."""
+    return {"hook_event_name": "PreToolUse", "tool_name": ferramenta, "agent_id": "prova-da-trava-sem-ligacao",
+            "agent_type": "implementador",
+            "tool_input": {"command": f"git push origin HEAD:{ordens_que_contam.RAMO_UNICO}"}}
+
+
 def gravacao_de_prova(raiz, ferramenta: str) -> dict:
     """Uma aba da Conferência gravada sem dizer qual relatório resume: a peça 20 tem de recusar."""
     return {"hook_event_name": "PreToolUse", "tool_name": ferramenta,
@@ -44,7 +51,7 @@ def gravacao_de_prova(raiz, ferramenta: str) -> dict:
 # Cada família de ferramentas que a trava confere, o pedido de prova e a peça que tem de recusá-lo. Toda ferramenta do
 # `matcher` da configuração única está numa família (o teste confere): ferramenta nova sem prova não passa calada.
 PROVAS = [(eg.FERRAMENTAS_DE_ABRIR_AGENTE, pedido_errado, 1), (eg.FERRAMENTAS_DE_RETOMAR, retomada_de_prova, 1),
-          (eg.FERRAMENTAS_DE_EDITAR, edicao_de_prova, 22),
+          (eg.FERRAMENTAS_DE_EDITAR, edicao_de_prova, 22), (eg.FERRAMENTAS_DE_COMANDO, comando_de_prova, 29),
           (eg.FERRAMENTAS_DA_CENTRAL, gravacao_de_prova, 20)]
 
 
