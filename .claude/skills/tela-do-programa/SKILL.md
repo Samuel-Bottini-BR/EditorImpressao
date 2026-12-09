@@ -20,7 +20,8 @@ tarefas do Windows; qualquer coisa que mude o Windows; publicar uma versão; as 
 programa quando o teste é sobre elas ("Abrir", "Salvar como", arrastar o arquivo, imprimir). Isso só se faz com ele
 avisado, na prova à vista, nunca por conta própria. **Na dúvida, vale "à vista" e se pergunta antes.**
 
-Teste com peça de mentira não prova o que mexe no Windows: só conta rodando de verdade, à vista, e funcionando (D-767).
+Teste com peça de mentira nunca é prova (skill `sem-gambiarra`): o que está na lista "sempre à vista" só conta rodando
+de verdade, à vista, e funcionando (D-767).
 
 ## Como pilotar sem atrapalhar o Samuel
 
@@ -60,9 +61,9 @@ Teste com peça de mentira não prova o que mexe no Windows: só conta rodando d
 
 ## Quem mexe numa tela
 
-- **A tela não faz conta própria.** Botões, menus, teclas e painéis que fazem a mesma coisa chamam a mesma função, de
-  preferência em `core/`; nada de desvio na tela para um caso (CLAUDE.md §11.12). Se a regra precisa ir para `core/`,
-  só os arquivos de `core/` nomeados na ordem de serviço (D-796).
+- **A tela não faz conta própria** (erro E06): a conta mora em `core/` e a tela só chama, sem gambiarra (skill
+  `sem-gambiarra`, tipos 1 e 2). Se a regra precisa ir para `core/`, só os arquivos de `core/` nomeados na ordem de
+  serviço (D-796).
 - **Toda área de clicar ou arrastar tem pista visual** (cursor, alça, contorno): em 22/09/2026 um arrasto "não
   funcionava" só porque ninguém via onde clicar.
 - **Toda função automática tem botão de ligar e desligar.**

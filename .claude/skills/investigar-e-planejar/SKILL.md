@@ -20,8 +20,8 @@ A investigação não grava código: só lê, roda o programa numa cópia e escr
 3. **Refazer o defeito** numa cópia do livro, no programa de verdade. Não reproduziu: não se conserta; volta ao Samuel.
 4. **A causa:** a função onde nasce, e o achado da vistoria ligado a ela (`relatorios/vistoria-gambiarras-2026-11-26/`).
    Daqui sai também a etiqueta do erro na tabela de erros.
-5. **A gaveta**, com todas as letras: **defeito simples**, **gambiarra** (a mesma regra escrita em mais de um lugar,
-   desvio para um caso) ou **capacidade que falta**. Ninguém ganha gaveta antes da investigação.
+5. **A gaveta**, com todas as letras: **defeito simples**, **gambiarra** (um dos 13 tipos da skill `sem-gambiarra`)
+   ou **capacidade que falta**. Ninguém ganha gaveta antes da investigação.
 6. Na terceira gaveta, **as soluções possíveis, da mais simples à maior**, cada uma com o custo e o que o Kaique ganha.
 
 O resultado vai inteiro para a Central, no jeito da skill `perguntar-ao-samuel`: print no modelo do girar, a causa em
@@ -62,11 +62,9 @@ Depois que o Samuel escolhe a solução, o plano vem antes de qualquer código (
 quem vai escrever: cada passo exatamente) e **resumida** (para o Samuel: como vai ser feito). O plano diz:
 
 - **por que** o erro acontece (remendo, conta repetida, falta de processamento, duas regras que se cruzam...);
-- o conserto: **uma regra, num lugar só**, de preferência em `core/`, e todos os caminhos chamando a mesma função; um
-  dado da página lido e gravado por uma função só; uma lista escrita uma vez e importada;
-- **cada peça nova e para que serve**, comparada ao **jeito mais simples** (D-819: "às vezes o mais simples é o
-  melhor, às vezes o mais complicado"), com a pergunta "esta peça faz o serviço pedido ou só vigia outra peça?" (peça
-  que só protege outra é erro de programação: o caso do atualizador antigo);
+- o conserto sem gambiarra: como ele evita cada um dos 13 tipos da skill `sem-gambiarra`;
+- **cada peça nova e para que serve**, comparada ao **jeito mais simples**, com a pergunta da peça que só vigia outra
+  (skill `sem-gambiarra`, tipo 8);
 - os arquivos que muda;
 - **os erros possíveis daquele serviço**, tirados da tabela de erros pelo programa
   (`python -m regras_dos_agentes.erros listar --tipo "<tipo>" <arquivos>`), e como evitar cada um;
