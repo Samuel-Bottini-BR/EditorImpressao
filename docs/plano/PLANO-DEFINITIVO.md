@@ -1027,3 +1027,7 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 09/12/2026 | **"Ao redor" calculado pelo código, com a Jedi (D-1015).** Ele: "a opção 2, mas eu ainda vou querer usar o graphify no futuro" | chat | Samuel |
 | 09/12/2026 | **A regra da caixinha de ligar e desligar sai das regras dos agentes (D-1016).** Ele: "ok, e agora não precisa dessa regra" | chat | Samuel |
 | 09/12/2026 | **Qualquer dúvida, o agente para e avisa (D-1017).** Ele: "qualquer duvida ele para e te avisa" | chat | Samuel |
+| 09/12/2026 | **Quando dois textos discordam, vale primeiro a decisão mais nova dele no Livro (D-1018).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **O "Livro em vigor", montado por programa; o Livro completo fica como histórico (D-1019).** Ele: "no livro nós vamos tirar as coisas que são ambiguas e que não valem mais e deixar só no historico né?" · "ok" | chat | Samuel |
+| 09/12/2026 | **A gerente confere as ordens à mão até a trava estar ligada e provada (D-1020).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **As cópias repetidas das regras saem quando skills, trava e porteiro estiverem todos ligados (D-1021).** Ele: "vamos fazer do seu jeito, assim que estiver tudo ligado" | chat | Samuel |
