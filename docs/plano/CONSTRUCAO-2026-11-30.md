@@ -262,3 +262,12 @@ Texto colado pelo Samuel no chat da gerente em 08/12/2026, palavra por palavra (
 Decisão do Samuel no chat de 08/12/2026 (Livro, D-969): "da para escrever a trava e as skills junto?" · "no caso, ao mesmo tempo".
 
 O passo 4 não espera mais o passo 2 terminar: a gerente escreve a trava (D-968) e um agente faz as skills ao mesmo tempo. Condições (proposta da gerente, a que ele respondeu): a skill "ordem de serviço e entrega" fica para depois da trava; o `CLAUDE.md` e os arquivos dos agentes não encolhem até a trava e o porteiro estarem ligados. O resto do Adendo 5 continua valendo.
+
+## ADENDO 7 — as regras ambíguas que vão para a trava (09/12/2026)
+
+Decisões do Samuel no chat de 09/12/2026, uma por uma (Livro, D-989 a D-1001, com as palavras dele). Onde este adendo e o corpo do plano disserem coisas diferentes, vale o adendo.
+
+1. **Não há mais conferente de plano (D-1000).** Ele: "essa maneira de ficar criticando o plano, eu já vi que não funciona, ficamos em looping quase eterno, não vai ter mais conferente de plano". Saem a crítica do plano da sequência de 2.8 (fica: investigação → ele escolhe a solução → plano → resumo → "sim" → código → conferente da entrega → GitHub → ele testa), a linha "criticar o plano" da tabela 2.9 e a crítica do campo "Plano" do modelo da ordem (seção 3). O conferente da entrega usa Opus 5.5, esforço alto, e confere primeiro se a entrega faz o que foi pedido. A skill "criticar plano" vira "conferir a entrega".
+2. **Toda ordem, inclusive de investigação, só abre com o "pode" dele (D-992):** sai de 2.5 a frase "A investigação não espera 'sim' para começar".
+3. **"Commit de partida" (seção 3) é o número do commit, 7 letras ou mais (D-989).**
+4. **A volta 3 da trava** leva, além dos 8 achados da conferência da volta 2: a peça contra mandar trabalho para a versão principal por comando (D-991), o comando dos testes afetados (D-993), a autorização do teste antigo pelo nome (D-994), os três arquivos do relatório (D-995), um commit por item do plano (D-996), as skills obrigatórias do papel (D-998), a frase do formulário que sai (D-999), a crítica do plano que sai da peça 6 e o esforço alto do conferente (D-1000), e o agente retomado na volta 1 (D-1001). Cada uma com o "pode" dele à volta 3 (D-926).

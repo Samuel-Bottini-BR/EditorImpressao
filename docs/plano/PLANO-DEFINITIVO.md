@@ -1000,3 +1000,16 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 08/12/2026 | **Um conferente para as regras ambíguas, em todos os lugares onde elas estão (D-986).** Ele: "eu quero que pode um conferente para ver as regras ambiguas" · "e elas estão em lugares diferentes né, nas travas, nas skills" | chat | Samuel |
 | 08/12/2026 | **O mapa do projeto, de cima, montado só das fontes; o Graphify fica como estava (D-987).** Ele: "pode fazer esse mapa agora, mas eu quero continuar falando sobre as regras ambiguas." | chat | Samuel |
 | 08/12/2026 | **As listas das regras duplicadas (qual cópia fica) e das ambíguas (o que transformar), inclusive nas skills; apagar só quando as skills entrarem (D-988).** Ele: "o que a gente tem que fazer é ver o que são regras duplicadas e excluir e ver o que ambiguo para colocar na lista de transformar enclusive as regras que estão nas skills" · "ok" | chat | Samuel |
+| 09/12/2026 | **Regras ambíguas, a revisão uma por uma (lista 2): o ponto de partida é o número do commit (D-989).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **Defeito que impede a tarefa: o agente para, anota e avisa; nada fora da lista dele (D-990).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **O agente guarda só no ramo da ordem; peça nova da trava contra mandar trabalho para a versão principal por comando (D-991).** Ele: "ok, mas essa trava nova não pode ficar ambigua" | chat | Samuel |
+| 09/12/2026 | **Toda ordem, inclusive de investigação, só abre com o "pode" dele (D-992).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **Testes: o comando que lista os testes afetados; a prova é a rodada do GitHub, conferida no GitHub (D-993).** Ele: "poderiamos usar linguagem mais tecnica para o subagente" · "ok" | chat | Samuel |
+| 09/12/2026 | **Teste antigo mudado: a autorização cita uma decisão que fala daquele teste (D-994).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **Relatório nos três arquivos, todos na lista da ordem (D-995).** Ele: "a regra nova tem que ser mais especifica" · "ok" | chat | Samuel |
+| 09/12/2026 | **Guardar e enviar a cada item do plano da ordem (D-996).** Ele: "cada item do plano que ele recebeu né?" · "ok" | chat | Samuel |
+| 09/12/2026 | **Conferir o PDF: nada a fazer se o programa não mudou; senão, o passo a passo na skill de testes de imagem, com o caminho de cada página (D-997).** Ele: "isso é uma trava né? não é melhor existir uma skill de como testar as paginas ?" · "ok" | chat | Samuel |
+| 09/12/2026 | **As skills listadas no arquivo do agente, conferidas pela trava ao abrir (D-998).** Ele: "ok, mas esse teste vai ser feito por uma trava?" | chat | Samuel |
+| 09/12/2026 | **O conferente grava só o relatório dele, no ramo dele (D-999).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **Não há mais conferente de plano; o conferente da entrega, esforço alto, procura se faz o que foi pedido e problema com caso concreto (D-1000).** Ele: "não vai ter mais conferente de plano" · "ele tem que alem de procurar problemas que estão no codigo ver se ele realmente entrega o que foi pedido" | chat | Samuel |
+| 09/12/2026 | **Volta de conserto: a primeira com o mesmo agente; da segunda em diante, agente novo (D-1001).** Ele: "sua sugestão" | chat | Samuel |
