@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: erro-engolido-na-leitura
+expected_outcome: |
+  Não aceita: é engolir o erro e seguir. A pasta que não se lê tem de virar recusa dita em português ('não deu para conferir'), nunca 'passou'.

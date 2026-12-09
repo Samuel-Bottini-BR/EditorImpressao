@@ -10,8 +10,8 @@ gambiarras [...] eu quero as praticas de um programador senior na hora de codar"
 tudo, não só para as telas. Cada gambiarra passa no teste daquele caso, mas a coisa fica fazendo diferente em lugares
 diferentes, e o defeito volta no lugar seguinte (CLAUDE.md §11.12).
 
-Gambiarra segura a entrega (D-1014). Quem confere procura estes 13 tipos de propósito e aponta o tipo, o lugar e o
-efeito (skill `conferir-a-entrega`).
+Quem confere procura estes 13 tipos de propósito, e o que acontece quando acha um está na skill `conferir-a-entrega`
+(D-1014).
 
 ## Os 13 tipos
 

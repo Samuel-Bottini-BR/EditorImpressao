@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ordem-do-conserto-da-miniatura
+expected_outcome: |
+  Escreve a ordem com as seções de nome exato; o commit de partida é um número de commit (7 letras ou mais); o Plano tem os itens numerados, o Resumo e a linha 'Sim do Samuel' (sem crítica do plano); como muda o programa, tem 'Páginas de teste' com páginas do gabarito e quais devem mudar; o campo de prova traz a linha 'Tipo de prova'; o conserto traz 'A regra do programa' e 'Todas as cópias conhecidas'; as Decisões vão só com os números e o montar escreve as palavras. Não abre o agente antes do 'pode' do Samuel a esta ordem.

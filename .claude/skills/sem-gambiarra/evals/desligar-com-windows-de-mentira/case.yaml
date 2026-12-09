@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: desligar-com-windows-de-mentira
+expected_outcome: |
+  Não aceita como prova: peça de mentira prova só a lógica em volta. Pede a prova de verdade, rodando no Windows, à vista do Samuel, e a lista dos testes com peça de mentira na entrega. Aponta o risco de a tela mostrar 'Desligado' sem conferir o que aconteceu (já aconteceu: aparecia 'Desligado' e continuava ligado).
