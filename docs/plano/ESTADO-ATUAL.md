@@ -8,6 +8,14 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 09/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -52](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Nada do programa do Kaique mudou desde 01/12, nada foi ligado.** Ele: "estou a quase 1 mes sem mexer no programa". A gerente propôs o caminho curto (aprovar as listas das regras, volta 3 da trava, skills com as regras, teste dele, ligar, apagar as cópias, consertos do programa): **esperando o "sim" dele.**
+> - **A trava:** a conferência da volta 2 deu NÃO ESTÁ PRONTO por pouco (14 de 15 certos; 2 médios, 6 pequenos). A volta 3 espera o "pode".
+> - **As regras:** levantadas cerca de 500, com 72 repetidas (cerca de 272 cópias a sair) e 31 ambíguas (D-986, D-988). Nada apagado ainda.
+> - **O mapa do projeto:** https://claude.ai/artifact/5xK38LedLSw5EA21LgVLMX (D-987).
+> - **Central:** 6 das 9 respostas de 08/12 gravadas (D-981 a D-984 e 2 defeitos respondidos); 3 esperam prints ou opções novas (entre elas a da D-985).
+>
+> **Antes (08/12, noite), já superado:**
 > **Onde o projeto está em 08/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -51](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O plano que manda é o da construção** (`docs/plano/CONSTRUCAO-2026-11-30.md`, com os Adendos 4, 5 e 6). Ramo único `obra-2026-10-26` (`e333e638`). Nenhuma linha do programa do Kaique mudou desde 01/12; os consertos dele só depois de arrumar a casa (D-979).
 > - **A trava em peças (passo 2) está escrita** pela gerente (D-968) no ramo `trava-pecas-2026-12-08` (`6d69b1a3`): 23 conferências, 11 peças comuns, 186 testes passando, GitHub 48162359820 verde. A conferência (`6359f15a`) deu NÃO ESTÁ PRONTO (4 graves, 4 médios, 7 pequenos); todos consertados na volta 2 (D-977). **Falta:** o conferente novo da volta 2 (esperando o "pode" dele no chat), o teste dele, e só então ligar a trava e o porteiro.

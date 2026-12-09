@@ -207,3 +207,9 @@ filtro, mudar tela, pôr ou tirar controle, mudar formato dos dados, mexer no de
 - **A tabela de erros (D-974, D-976, D-977):** testes antigos mudam só no acréscimo; os 5 erros com marca confirmada; os 2 casos em dúvida da lista enxuta são trapaça.
 - **A volta da trava (D-977):** "ela vai resolver o problema sem criar novos?" A gerente: não dá para garantir; reduz com teste que repete cada prova do conferente antes do conserto, conserto na causa num lugar só, todos os testes e o GitHub, e um conferente novo que procura problema novo.
 - **Os consertos do programa só depois de arrumar a casa (D-979):** "6 isso é só quando terminar de arrumar a casa".
+
+## 08-09/12/2026, noite: as regras ambíguas e repetidas ([PARTE -52](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md))
+
+- **Prova de agente se confere rodando, não lendo o relato (08/12).** Ele: "como tu sabe que ele entendeu certo isso daqui?" Ex.: o teste de reversão: pegar o código de antes, pôr só o arquivo do teste novo, rodar, ver falhar no ponto do defeito (não por falta de arquivo), rodar no de depois e ver passar.
+- **As regras ambíguas e repetidas (D-986, D-988):** "o que a gente tem que fazer é ver o que são regras duplicadas e excluir e ver o que ambiguo para colocar na lista de transformar enclusive as regras que estão nas skills". Levantadas; esperam a aprovação dele. As cópias só saem depois (o momento exato é pergunta aberta).
+- **Não abrir frente nova sem ele pedir (09/12).** Ele: "eu estou a 3 semanas consertando a maneira de como mexer no programa e não mexi em nenhum arquivo do programa".

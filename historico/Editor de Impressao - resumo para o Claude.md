@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 08/12/2026, noite (PARTE -51; a anterior, PARTE -50, é da tarde de 08/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 09/12/2026, madrugada (PARTE -52; a anterior, PARTE -51, é da noite de 08/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,144 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -52 — Checkpoint de 08-09/12/2026, noite: a conferência da volta 2 da trava (quase pronta), 6 das 9 respostas da Central, as regras ambíguas e duplicadas levantadas, o mapa do projeto publicado; D-980 a D-988 (leia isto primeiro)
+
+Conversa `bb3da271`, depois do checkpoint `09d8a446` (22:55 UTC de 08/12) até 01:42 UTC de 09/12. **Escrita das fontes:**
+`falas_da_conversa.py --todas --desde 2026-12-08T22:55`, `git log --all` e os relatórios dos agentes. A PARTE -51 (logo
+abaixo) continua valendo; a seção 12 dela já conta a conferência da volta 2 e as respostas da Central em detalhe.
+
+## 0. Para recomeçar
+
+1. Ler o `CLAUDE.md`, o Livro (**D-969 a D-988**), esta parte e a PARTE -51.
+2. **O caminho que a gerente propôs por último (01:41 UTC), sem "sim" dele ainda** (ele respondeu "ok, faça check point",
+   que é o "sim" só ao checkpoint):
+   1. ele aprova as listas das regras, só as 6 que dependem dele, em perguntas curtas de sim ou não (D60, D63, D71 da
+      lista 1; A29, A30, A31 da lista 2); o resto segue como o agente propôs;
+   2. a volta 3 da trava: os 8 achados da conferência da volta 2 (2 médios, 6 pequenos) e as regras que vão para a trava
+      (o teste no código antigo como conferência automática na entrega e as outras ambíguas que um programa confere);
+   3. as skills recebem as regras delas, com o texto único e o exemplo do certo e do errado;
+   4. o teste dele da trava; ligar a trava e o porteiro; juntar as skills;
+   5. apagar as cópias e encolher o CLAUDE.md;
+   6. os consertos do programa.
+   **Comece perguntando se esse caminho fica.** Ele se queixou: "eu estou a 3 semanas consertando a maneira de como
+   mexer no programa e não mexi em nenhum arquivo do programa estou a quase 1 mes sem mexer no programa". Não abrir
+   frente nova sem ele pedir.
+3. **Perguntas abertas no chat, sem resposta:**
+   - "Posso fazer a volta 3, consertando os 2 médios e os 6 pequenos?" (23:22 UTC, repetida às 23:25; às 23:42, "Posso consertar os 8?") e depois "Faço a volta 3 com essa
+     conferência automática dentro?" (23:46): ele fez perguntas em vez de responder.
+   - "apago as cópias das regras quando as skills entrarem **e** a trava estiver ligada, as duas coisas juntas?" (01:18 UTC,
+     repetida às 01:36). Motivo: a gerente escreveu três momentos diferentes (D-969: "trava e porteiro ligados"; D-988: "quando as
+     skills entrarem"; o resumo: "quando a trava for ligada"), e o agente das listas achou (A31).
+4. **As 3 respostas da Central que faltam** (`n0411-inverter-letra-clara`, `nm-antes-de-processar`, `v-capa-aviso`):
+   textos prontos em `C:\Users\fotog\AppData\Local\Temp\claude\s\687365839121\scratchpad\respostas-central\rascunho.md`
+   (partes B3 a B5); faltam os prints (as duas primeiras) e trocar as opções da pergunta (a terceira; o campo `perguntas`
+   da conferência `acrescentei-27-10` só se troca regravando a lista inteira).
+
+## 1. As falas dele desde o último checkpoint (UTC) e o destino de cada uma
+
+- **23:04** "beleza e agora vamos continuar da onde?" → a gerente disse que dava para limpar a conversa e propôs o
+  conferente da volta 2; **23:05** "ok" → **D-980** (aberto e terminado: NÃO ESTÁ PRONTO por pouco, PARTE -51 §12).
+- **23:16** "ok" (a responder as 9 respostas da Central) → 6 gravadas na Central (D-981 a D-984 e os 2 defeitos respondidos); a **D-985** foi registrada no Livro, mas a resposta
+  dela na Central ficou pendente (item 0.4) (PARTE -51 §12).
+- **23:42 a 23:46** "que volta 3? que problemas?" · "porque todas essas coisas faltaram e não deram certo?" · "como
+  assim minha regra manda falhar no teste?" · "mas como isso é falado para um subagente ?" · "eu falei como e não onde" ·
+  "Rode o teste no código de antes do conserto (commit 6d69b1a3). Ele tem que falhar. Copie a saída. - cara como assim?
+  como tu sabe que ele entendeu certo isso daqui?" · "quantas coisas tem parecidas assim que podem dar errado?" →
+  explicados: os 8 achados; as três causas (não conferi o teste no código antigo, consertei só onde apareceu, pensei só
+  no caminho feliz, com a pressa por trás); o teste de reversão (§4.7); o texto que o agente recebe; a resposta honesta
+  "não sei se ele entendeu: confiro rodando eu mesma"; a proposta de pôr essa conferência na trava; a tabela de erros
+  (37 tipos; a trava pega 12 em parte; 10 ninguém pega por programa).
+- **00:04 e 00:10** "estou falando exactamente dessa regra que é ambigua [...]" · "Será que todas as nossas regras são
+  ambiguas ou pelo menos a maior parte?" → explicado; a gerente propôs uma amostra de 20.
+- **00:11** "eu estou a 3 semanas consertando a maneira de como mexer no programa e não mexi em nenhum arquivo do
+  programa estou a quase 1 mes sem mexer no programa" → a gerente propôs o caminho curto (volta 3, teste, juntar as
+  skills, começar o programa; a revisão das regras para a Lista de espera). **Sem resposta a esse caminho.**
+- **00:12 e 00:13** "eu quero que pode um conferente para ver as regras ambiguas" · "e elas estão em lugares diferentes
+  né, nas travas, nas skills" · "no claude md" → **D-986** (feito: ~500 regras diferentes, 28 ambíguas, 16 que um
+  programa confere, 9 pares que se contradizem; ramo `regras-ambiguas-2026-12-08`, `d06f70c5`, página `72d8d56d`).
+- **00:33** "ta mas pera ai, hoje, a gente transformou regras em skills e travas né, tem mais coisas [...] que podem ser
+  ambiguas na nossa documentação?" → explicado: ficaram de fora a tabela de erros, o Livro (a coluna "na prática"), as
+  ordens de hoje, o plano da construção. A tabela e o plano entraram na D-988; **o Livro e as ordens não foram
+  conferidos** (pendência).
+- **00:37 a 00:41** "Graphify vamos usar ele para fazer um mapa desse projeto [...]" · "é que já entramos em tanta
+  bifurcações que eu queria pode olhar o programa de cima , tem algum outro que seja mais confiavel que ele?" · "pode
+  fazer esse mapa agora, mas eu quero continuar falando sobre as regras ambiguas." → **D-987** (o mapa montado só das
+  fontes; o Graphify fica como a D-963 item 8 disse).
+- **00:43 a 00:46** "você não disse que eram mais de 500 regras/" · "eu quero ver como elas são mostradas para o
+  subagente que lê ela" · "Se a gente tem 500 regras, por que só temos 8 skills?" → explicados (o texto literal da regra
+  do teste de reversão nos 4 lugares; skill é manual de tarefa e junta muitas regras; a triagem de 27/11 contou 158).
+- **00:59 e 01:05** "Tá o que a gente tem que fazer é ver o que são regras duplicadas e excluir e ver o que ambiguo para
+  colocar na lista de transformar enclusive as regras que estão nas skills" · "ok" → **D-988** (feito: ramo
+  `regras-duplicadas-2026-12-08`, `837e221f`, página `5355cfe2`).
+- **01:08** "o mapa ficou prontow" · "?" → aberto no navegador dele.
+- **01:12** "publica na central" → publicado como página própria (https://claude.ai/artifact/5xK38LedLSw5EA21LgVLMX,
+  só ele vê) e o link posto no texto do alto da Central (`geral/resumo`, campos `frase` e `mapa`); a gerente disse que uma
+  aba própria pede mudar a página da Central.
+- **01:41** "ta já mapeamos as regras e agora?" → o caminho do item 0.2.
+- **01:42** "ok, faça check point" → este checkpoint.
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | ramo | ponta | situação |
+|---|---|---|---|
+| ramo único | `obra-2026-10-26` | este checkpoint | D-980 a D-988, as ordens dos serviços abaixo |
+| conferência da volta 2 da trava (D-980) | `trava-pecas-conferencia-volta2-2026-12-08` | `2c279f4e` | NÃO ESTÁ PRONTO por pouco: 14 de 15 certos; M3 pela metade e N1 (médios); N2 a N7 (pequenos); N8 pergunta |
+| a trava em peças | `trava-pecas-2026-12-08` | `6d69b1a3` | parada esperando o "pode" da volta 3 |
+| as skills | `skills-2026-12-08` | `70402b19` | paradas; recebem as regras das listas |
+| regras ambíguas (D-986) | `regras-ambiguas-2026-12-08` | `72d8d56d` | entregue: `conferencia.md` e `.html` |
+| regras duplicadas e ambíguas (D-988) | `regras-duplicadas-2026-12-08` | `5355cfe2` | entregue: `listas.md` e `.html` (72 repetidas, ~272 cópias a sair, 26 com textos diferentes; 31 ambíguas) |
+| mapa do projeto (D-987) | `mapa-do-projeto-2026-12-08` | `7fa87027` | entregue e publicado; não juntado no ramo único |
+
+**Nada do programa do Kaique mudou. Nada foi ligado. Nenhum ramo novo foi juntado.** Nada rodando na hora deste
+checkpoint.
+
+**Ressalvas do mapa:** o passo 1 da construção aparece "feito" (o porteiro foi juntado mas não ligado); 5 etapas da obra
+de 26/10 saem "as fontes não dizem" (o plano dela ficou fora do git); 49 decisões saem "as fontes não dizem" (a situação
+escrita de um jeito que o script não reconhece). Os links levam ao GitHub.
+
+**Achado do agente das listas, para a junção da trava:** o ramo da trava tem a tabela de erros velha (34) e o ramo único
+a nova (37 e 4 trapaças); o `formulario.py` difere numa linha ("Não se aplica (motivo)" só no ramo da trava). Juntar com
+cuidado para nenhum dos dois voltar atrás.
+
+## 3. Decisões fechadas (no Livro)
+
+D-980 (conferência da volta 2), D-981 a D-985 (as 5 escolhas da Central), D-986 (as regras ambíguas), D-987 (o mapa),
+D-988 (as listas das duplicadas e ambíguas; apagar as cópias só depois, seguindo a lista aprovada por ele).
+
+## 4. Erros da gerente nesta parte (não repetir)
+
+- **Abrir frente nova a cada passo.** Ele: "eu estou a 3 semanas consertando a maneira de como mexer no programa [...]".
+  A gerente mesma ia abrir a revisão das regras antes de ele pedir; depois ele pediu, e foi feita. Propor o caminho mais
+  curto e esperar.
+- **Explicar "onde" quando ele perguntou "como".** Ele: "eu falei como e não onde". Mostrar o texto literal que o agente
+  recebe.
+- **Escrever o mesmo prazo de três jeitos** (quando apagar as cópias: D-969, D-988 e o resumo). O agente das listas
+  achou (A31). Antes de escrever uma condição no Livro, procurar se já existe outra para a mesma coisa.
+- **"O que já está escrito" não é "o que o agente entendeu".** Ele: "como tu sabe que ele entendeu certo isso daqui?".
+  Prova de agente se confere rodando, não lendo o relato dele.
+
+## 5. Fora do git, de propósito
+
+- O rascunho: `C:\Users\fotog\AppData\Local\Temp\claude\s\687365839121\scratchpad\` (inclui `respostas-central\`,
+  `conf-volta2\` com cópias de código e projetos de prova do conferente da trava, três com `.venv`, e `conf-checkpoint\`).
+  Apagar só com o "sim" dele.
+- Os `.pdf` gerados das listas e das regras ambíguas ficaram fora do git (o `relatorio.py` tem defeito no PDF, Lista de
+  bugs desde 07/12).
+
+## 6. Testes
+
+Nada do programa mudou. O mapa: 4 testes novos (falham antes, passam depois); GitHub 48199833184 verde na segunda
+tentativa (a primeira falhou de novo no teste instável da gravura à mão, já na Lista de bugs). A trava: como na PARTE
+-51.
+
+## 7. Conferência deste checkpoint
+
+Um agente novo conferiu esta parte contra as falas desde 22:55 UTC, o git, as pontas dos ramos e o Livro (D-980 a
+D-988). Achou 3 erros, corrigidos: dois horários de perguntas abertas e a D-985 dada como gravada na Central. Não pôde
+conferir o `geral/resumo` da Central nem o conteúdo da página do mapa.
 
 ---
 
