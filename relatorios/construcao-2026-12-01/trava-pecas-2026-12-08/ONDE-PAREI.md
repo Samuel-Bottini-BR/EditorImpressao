@@ -121,3 +121,67 @@ código de antes e falhou lá). Consertos na causa, num lugar só:
 `.claude/settings.json` ganhar o gancho (ele existe para isso); nesse dia ele muda, com o "sim" do Samuel (D-605).
 
 Testes da trava no PC: todos passam. Falta: a rodada do GitHub e um conferente novo.
+
+
+## Volta 3 (09/12/2026; "pode" do Samuel D-1022): ordem `ORDEM-volta3.md`
+
+Implementador novo (Opus 5.5, esforço alto), cópia `.claude/worktrees/trava-pecas-2026-12-08`, ramo
+`trava-pecas-2026-12-08`, partida `6d69b1a3`. Lidos inteiros: o meu papel, o `CLAUDE.md`, `memoria/INDICE.md`, a ordem;
+no Livro (ramo único), as linhas das decisões da ordem e D-989 a D-1022; `CONSTRUCAO-2026-11-30.md` §3 e Adendos 4 a 7;
+`2c279f4e:.../conferencia-volta2.md` (as provas dele ficam no rascunho do conferente, fora do projeto: não as copiei,
+refiz cada uma como teste); este ONDE-PAREI. O Python é o da pasta principal (`D:\programas\EditorImpressao\.venv`): a
+cópia não tem `.venv`.
+
+**A tabela de erros do ramo único, trazida por cópia** (sem junção): `regras_dos_agentes/erros.json`,
+`regras_dos_agentes/erros.py` e `tests/test_erros.py` copiados de `obra-2026-10-26` (eram os três únicos arquivos do
+Pode mexer que o ramo único mudou depois de `f5551401`, a partida da trava). Ficou de fora `memoria/catalogo-de-erros.md`
+(também veio no `02870c41`), porque não está no Pode mexer; a trava não o lê. `tests/test_erros.py`: 99 passam;
+`tests/test_trava_c11_erros_possiveis.py`: 2 passam.
+
+### Decisões que esta tarefa precisa cumprir (copiadas da ordem, que as copiou do Livro)
+
+- D-926: "Voltas de conserto não têm "sim" emprestado. Cada volta é um serviço: resumo para mim, "pode" meu, depois abre."
+- D-929: "A ordem diz qual ela continua. [...] a trava confere no git que a ordem continuada existe, é do mesmo trabalho e está entregue."
+- D-930: "Agente nunca junta. Quem junta é a gerente, antes de abrir o agente. Sem exceção na trava, nem para o serviço "juntar ramos"."
+- D-938: "A trava só conta as ordens feitas depois de ela ligar. [...] Ordem parada não reserva arquivo."
+- D-945: "quem continua uma ordem herda os arquivos dela e parte do ramo dela, quando ela estiver: entregue [...]; parada [...]. Nos dois casos, só um mexe por vez" · "ok"
+- D-957: "a trava nova é uma peça por conferência — cada conferência num arquivo pequeno e separado, com o seu teste tem que barrar / não pode barrar do lado, mais um chamador que chama todas"
+- D-961: "a explicação no começo de cada arquivo tem no máximo 3 linhas: o que confere, qual erro pega, onde está o teste"
+- D-965: "sim a todos" (o alarme na hora só pelas ferramentas de editar; o resto pego na entrega)
+- D-968: "vamos escrever a trava já"
+- D-977: "ela vai resolver o problema sem criar novos?"
+- D-989: "ok" (o commit de partida é um número)
+- D-991: "ok, mas essa trava nova não pode ficar ambigua"
+- D-993: "ok" (o comando dos testes afetados; a prova é a rodada do GitHub)
+- D-994: "ok" (teste antigo mudado: a decisão citada fala dele pelo nome)
+- D-995: "ok" (relatório em três formatos no Pode mexer)
+- D-996: "ok" (um commit "Item N do plano" por item)
+- D-997: "ok" (o campo "Páginas de teste"; a comparação dos PDFs)
+- D-998: "ok, mas esse teste vai ser feito por uma trava?" e "consulta na documentação"
+- D-999: "ok" (o conferente grava só o relatório dele, no ramo dele)
+- D-1000: "não vai ter mais conferente de plano" · "esforço pode ser alto"
+- D-1001: "sua sugestão" (a volta 1 pelo mesmo agente, retomado)
+- D-1002: "ok" (a lista das peças de mentira na entrega)
+- D-1003: "ok" (abrir cada imagem)
+- D-1005: "ok" (o tipo de prova na ordem)
+- D-1007: "ok" (o teste falha na partida por uma conferência)
+- D-1008: "ok" (cada decisão com o seu teste)
+- D-1014: "A" (a skill "sem gambiarra")
+- D-1015: "a opção 2, mas eu ainda vou querer usar o graphify no futuro"
+- D-1017: "qualquer duvida ele para e te avisa [...]" · "ok"
+- D-1020: "ok" (a gerente confere cada ordem à mão até a trava estar ligada)
+- D-1021: "vamos fazer do seu jeito, assim que estiver tudo ligado"
+
+### O que já está escolhido e testado aqui
+
+- A receita aprovada (D-954, D-957; `80f69ee6:.../lista-enxuta.md`), que não se critica de novo (D-968).
+- As 23 peças, as 11 comuns, o chamador e os 186 testes da volta 2 (`tests/test_trava_*.py`), que continuam passando,
+  salvo o que esta ordem manda mudar (a exigência da crítica do plano, D-1000).
+- O formulário da entrega e o porteiro das mudanças (`tests/test_conferencias_*.py`), que continuam passando.
+- A trava continua desligada: `.claude/settings.json` sem o gancho (o teste `test_tem_que_barrar_nao_esta_ligada_ainda`).
+
+### Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa dele muda (`core/`, `ui/`, `.py` da raiz,
+`requirements.txt`). Muda só o que a gerente e os agentes veem quando a trava for ligada: mais recusas, cada uma dizendo
+a conferência e o que fazer.

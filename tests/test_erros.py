@@ -39,11 +39,16 @@ CATALOGO_MD = RAIZ / "memoria" / "catalogo-de-erros.md"
 # Volta 2 (01/12, achado 4 da conferência): o E10 e o E25 passaram a valer também para conserto de ferramenta; a (a)
 # ganhou os dois (antes 22, agora 24). A (b) e a (c) não mudaram.
 # Volta 4 (01/12, D-921): o erro novo C1-ag-1 entra na (a) (24 -> 25) e na (b) (19 -> 20); a (c) não muda (12).
-LISTA_A = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E09", "E10", "E12", "E17", "E18", "E19", "E20", "E21",
-           "E22", "E23", "E25", "E26", "E28", "E29", "E30", "C0-ag-1", "C0-ger-1", "C1-ag-1"]
-LISTA_B = ["E01", "E02", "E05", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E20", "E21", "E22", "E23",
-           "E29", "E30", "C0-ag-1", "C0-ger-1", "C1-ag-1"]
-LISTA_C = ["E20", "E21", "E22", "E23", "E24", "E27", "E28", "E29", "E30", "E31", "C0-ag-1", "C0-ger-1"]
+# Acréscimo de 08/12 (D-974, "Item 3 pode mudar os testes"): os erros de quem confere e da gerente valem para todos os
+# tipos e arquivos (D-937, D-926): o E14 e o E16 passam a entrar nas três listas, e os três novos (C2-conf-1,
+# C2-conf-2, C2-ger-1) também. Nada mais mudou nas listas.
+LISTA_A = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E09", "E10", "E12", "E14", "E16", "E17", "E18", "E19",
+           "E20", "E21", "E22", "E23", "E25", "E26", "E28", "E29", "E30", "C0-ag-1", "C0-ger-1", "C1-ag-1", "C2-conf-1",
+           "C2-conf-2", "C2-ger-1"]
+LISTA_B = ["E01", "E02", "E05", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E20", "E21", "E22",
+           "E23", "E29", "E30", "C0-ag-1", "C0-ger-1", "C1-ag-1", "C2-conf-1", "C2-conf-2", "C2-ger-1"]
+LISTA_C = ["E14", "E16", "E20", "E21", "E22", "E23", "E24", "E27", "E28", "E29", "E30", "E31", "C0-ag-1", "C0-ger-1",
+           "C2-conf-1", "C2-conf-2", "C2-ger-1"]
 
 SERVICOS = {
     "a": ("conserto de ferramenta", ["ui/tela_conferir.py", "core/girar.py"], LISTA_A),
@@ -151,7 +156,7 @@ def test_prova3_os_31_tipos_e_os_dois_erros_novos_tem_etiqueta():
     tipos = [c for c in codigos if re.fullmatch(r"E\d\d", c)]
     assert tipos == [f"E{n:02d}" for n in range(1, 32)]
     assert {"C0-ag-1", "C0-ger-1"} <= set(codigos)
-    assert len(codigos) == 34 == len(set(codigos))      # volta 4 (D-921): 33 -> 34, com o C1-ag-1
+    assert len(codigos) == 37 == len(set(codigos))      # volta 4 (D-921): 34; acréscimo de 08/12 (D-974): 37
     assert all(e["arquivos"] and e["servicos"] for e in dados["erros"])
 
 
@@ -458,6 +463,130 @@ def test_volta4_o_erro_novo_so_entra_nos_servicos_que_mexem_em_codigo(tipo, arqu
 
 
 def test_volta4_todas_as_marcas_estao_confirmadas():
-    """D-920: as marcas dos 33 erros passaram de "proposta" para "confirmada"; o erro novo já entra confirmado."""
+    """D-920: as marcas dos 33 erros passaram de "proposta" para "confirmada"; o erro novo já entra confirmado.
+    Acréscimo de 08/12: os três novos entraram "proposta" (D-974) e o Samuel confirmou (D-977): todos confirmados."""
     lista = erros.carregar()["erros"]
-    assert len(lista) == 34 and all(e["etiquetas"] == "confirmada" for e in lista)
+    assert len(lista) == 37 and all(e["etiquetas"] == "confirmada" for e in lista)
+
+
+# --- Acréscimo de 08/12/2026 (ordem relatorios/construcao-2026-12-01/tabela-erros-2026-12-08/ORDEM.md; "pode" D-966) ---
+# Escritos antes das entradas: na partida `fa4f8e16` falham os testes das trapaças (D-925) e do exemplo do E27 (D-955).
+# A guarda dos erros de antes (D-605) cobra os 32 que não mudam e o que mudou no E14 e no E16 (D-937); por isso ela
+# também falha na partida (lá o E14 e o E16 ainda não valiam para todos os tipos; conferência de 08/12, achado 4).
+# Os quatro erros de quem confere (D-937) e o das voltas com "ok" emprestado (D-926): testes no fim do arquivo, com os
+# cinco testes antigos ajustados só no acréscimo (D-974, "Item 3 pode mudar os testes").
+
+ETIQUETA_DA_TRAPACA = "trapaça: confere o conferente"
+
+# O resumo dos 32 erros de antes que não mudam (os 34 menos o E14 e o E16, que ganharam todos os tipos e arquivos em
+# 08/12, D-937): código, nome, marcas e fonte (sem o exemplo, que pode ganhar caso a mais). Conta: sha256 de
+# json.dumps([{codigo, nome, arquivos, servicos, etiquetas, fonte} dos 32], ensure_ascii=False, sort_keys=True), em
+# UTF-8, calculada sobre o `erros.json` da partida `fa4f8e16`. Mudar este número só com o "sim" do Samuel.
+RESUMO_DOS_OUTROS_32 = "0209413cbb71ab54a361c2a56e961f9706a54c2f8d3d98eb3c82f599116dd761"
+
+
+def test_d605_os_34_erros_de_antes_nao_mudam_codigo_nome_nem_marcas():
+    """D-605 / D-920 / D-921 (prova 5 da ordem de 08/12): os 34 primeiros erros continuam com o mesmo código, nome,
+    marcas e fonte da partida, na mesma ordem. Só o exemplo pode ganhar caso a mais."""
+    import hashlib
+    primeiros = erros.carregar()["erros"][:34]
+    campos = ("codigo", "nome", "arquivos", "servicos", "etiquetas", "fonte")
+    outros = [e for e in primeiros if e["codigo"] not in ("E14", "E16")]
+    texto = json.dumps([{k: e[k] for k in campos} for e in outros], ensure_ascii=False, sort_keys=True)
+    assert hashlib.sha256(texto.encode("utf-8")).hexdigest() == RESUMO_DOS_OUTROS_32
+    assert all(e["etiquetas"] == "confirmada" for e in primeiros)
+    antes = {"E14": (["TESTE", "WIN"], "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E14"),
+             "E16": (["TESTE"], "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E16")}
+    for e in primeiros:
+        if e["codigo"] in antes:
+            arquivos, fonte = antes[e["codigo"]]
+            assert e["arquivos"] == arquivos + ["TODO"] and e["fonte"].startswith(fonte)
+            assert e["servicos"] == list(erros.TIPOS_DE_SERVICO)
+
+
+def test_d925_as_duas_trapacas_estao_na_tabela_com_a_etiqueta():
+    """D-925: "Os truques das cinco voltas entram na tabela de erros com a etiqueta "trapaça: confere o conferente"."
+    São os dois que a lista enxuta (ponta `ec792c8c`, seção 3, Tabelas 16 e 18) classificou como trapaça: P1 da
+    conferência da volta 3 e P-v5-1 da conferência da volta 5. Falha na partida (não havia trapaça na tabela)."""
+    dados = erros.carregar()
+    lista = erros.trapacas(dados)
+    assert [t["codigo"] for t in lista][:2] == ["C2-trap-1", "C2-trap-2"]     # e os dois "não sei" depois (D-977)
+    assert all(t["etiqueta"] == ETIQUETA_DA_TRAPACA for t in lista)
+    fontes = {t["codigo"]: t["fonte"] for t in lista}
+    assert "P1" in fontes["C2-trap-1"] and "volta 3" in fontes["C2-trap-1"]
+    assert "P-v5-1" in fontes["C2-trap-2"]
+
+
+def test_d977_os_dois_nao_sei_viraram_trapaca():
+    """A ordem de 08/12 deixava fora os dois "não sei" da lista enxuta (P-v5-4 e P-v5-6); o Samuel decidiu que são
+    trapaça (D-977, "Sim, para os dois"): entram com a etiqueta, e são quatro trapaças ao todo."""
+    lista = erros.trapacas(erros.carregar())
+    texto = json.dumps(lista, ensure_ascii=False)
+    assert "P-v5-4" in texto and "P-v5-6" in texto and len(lista) == 4
+
+
+def test_d925_quem_le_a_tabela_separa_trapaca_de_erro():
+    """D-925: "A trava confere os erros da tabela de erros. Trapaça de propósito é trabalho do conferente". A lista que a
+    trava recebe (`erros_possiveis`) nunca traz trapaça, em nenhum tipo de serviço; as trapaças vêm só por `trapacas`."""
+    dados = erros.carregar()
+    das_trapacas = {t["codigo"] for t in erros.trapacas(dados)}
+    assert das_trapacas and not das_trapacas & {e["codigo"] for e in dados["erros"]}
+    for tipo in erros.TIPOS_DE_SERVICO:
+        assert not das_trapacas & set(_codigos(["tests/conftest.py"], tipo, dados))
+
+
+@pytest.mark.parametrize("troca, palavra", [
+    (dict(etiqueta="trapaça"), "etiqueta"),
+    (dict(etiqueta=""), "etiqueta"),
+    (dict(nome=""), "nome"),
+    (dict(exemplo=None), "exemplo"),
+    (dict(codigo="E01"), "repetido"),
+    (dict(arquivos=["TODO"]), "arquivos"),
+])
+def test_d925_trapaca_mal_escrita_e_recusada(troca, palavra):
+    """A conferência confere cada trapaça como confere cada erro: campos, a etiqueta exata e o código que não repete
+    (nem com os erros). Dados recusados não saem (nunca uma lista pela metade)."""
+    dados = copy.deepcopy(erros.carregar())
+    t = {"codigo": "T99", "nome": "truque de prova", "exemplo": "um exemplo", "etiqueta": ETIQUETA_DA_TRAPACA,
+         "fonte": "teste"}
+    t.update(troca)
+    dados.setdefault("trapacas", []).append(t)
+    motivos = erros.conferir(dados)
+    assert any(palavra in m for m in motivos), motivos
+    with pytest.raises(erros.DadosInvalidos):
+        erros.trapacas(dados)
+
+
+def test_d955_o_engano_das_aspas_e_exemplo_a_mais_do_e27():
+    """D-955: "pôr entre aspas palavras que não são do Samuel" ("trabalho novo, pasta nova", quando ele respondeu
+    "opção 1"; achado P-v6c-4 da conferência da volta 6 da lista enxuta) vai à tabela. O erro já existe (E27), então
+    entra como exemplo a mais; o exemplo antigo continua. Falha na partida."""
+    e27 = {e["codigo"]: e for e in erros.carregar()["erros"]}["E27"]
+    assert "eu já respondi, não deveria estar aqui como não respondido" in e27["exemplo"]
+    assert "trabalho novo, pasta nova" in e27["exemplo"] and "opção 1" in e27["exemplo"]
+
+
+# --- D-937 e D-926 (acréscimo de 08/12, D-974) ---
+
+ERROS_DE_QUEM_CONFERE = ("E14", "E16", "C2-conf-1", "C2-conf-2")
+
+
+@pytest.mark.parametrize("tipo", list(erros.TIPOS_DE_SERVICO))
+def test_d937_os_erros_de_quem_confere_aparecem_em_todos_os_tipos(tipo):
+    """D-937: caçar truque em vez de erro (C2-conf-1); acreditar no conferido (o E14, que já existia); falso alarme (o
+    E16, que já existia); dar como conferido sem prova (C2-conf-2): na lista de qualquer tipo de serviço."""
+    codigos = _codigos(["docs/plano/CONSTRUCAO-2026-11-30.md"], tipo)
+    assert set(ERROS_DE_QUEM_CONFERE) <= set(codigos)
+
+
+def test_d926_o_erro_das_voltas_com_ok_emprestado_aparece_em_todos_os_tipos():
+    """D-926: "cinco voltas num dia com 'ok à ordem-mãe'" vira erro da tabela, com esse exemplo real."""
+    e = next(x for x in erros.carregar()["erros"] if x["codigo"] == "C2-ger-1")
+    assert "cinco voltas" in e["exemplo"] and "D-926" in e["fonte"]
+    for tipo in erros.TIPOS_DE_SERVICO:
+        assert "C2-ger-1" in _codigos(["ui/tela_conferir.py"], tipo)
+
+
+def test_d955_o_engano_da_pagina_vazia_e_exemplo_do_dar_como_conferido_sem_prova():
+    e = next(x for x in erros.carregar()["erros"] if x["codigo"] == "C2-conf-2")
+    assert "página 2" in e["exemplo"] and "D-955" in e["fonte"]

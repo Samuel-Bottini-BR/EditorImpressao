@@ -233,14 +233,21 @@
       "exemplo": "o seu \"sim\" podia ser imitado copiando doze letras de uma decisão",
       "arquivos": [
         "TESTE",
-        "WIN"
+        "WIN",
+        "TODO"
       ],
       "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
         "regras dos agentes",
-        "windows"
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
       ],
       "etiquetas": "confirmada",
-      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E14"
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E14; D-937 (07/12): marcado para todos os tipos de serviço (erro de quem confere)"
     },
     {
       "codigo": "E15",
@@ -262,13 +269,21 @@
       "nome": "Falso alarme da conferência",
       "exemplo": "abrir um programa sem a janela preta era acusado como conversa com o Windows",
       "arquivos": [
-        "TESTE"
+        "TESTE",
+        "TODO"
       ],
       "servicos": [
-        "regras dos agentes"
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
       ],
       "etiquetas": "confirmada",
-      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E16"
+      "fonte": "relatorios/triagem-das-regras-2026-11-27/tabela-erros.md, E16; D-937 (07/12): marcado para todos os tipos de serviço (erro de quem confere)"
     },
     {
       "codigo": "E17",
@@ -454,7 +469,7 @@
     {
       "codigo": "E27",
       "nome": "Pergunta repetida, ou \"como você escolheu\" sobre o que você não escolheu",
-      "exemplo": "\"eu já respondi, não deveria estar aqui como não respondido\"",
+      "exemplo": "\"eu já respondi, não deveria estar aqui como não respondido\"; outro, de 07/12: pôs entre aspas, como palavras suas, \"trabalho novo, pasta nova\", quando a sua resposta tinha sido \"opção 1\"",
       "arquivos": [
         "PERG",
         "GER"
@@ -599,6 +614,96 @@
       ],
       "etiquetas": "confirmada",
       "fonte": "chat 01/12 (D-921); relatorios/construcao-2026-12-01/passo1/conferencia.md, achado 2"
+    },
+    {
+      "codigo": "C2-conf-1",
+      "nome": "Quem confere caça truque de propósito em vez de erro",
+      "exemplo": "nas cinco voltas da trava, em 01/12, os conferentes encheram a lista de \"pequenos\" que eram caça a truque, e o furo grave das voltas 4 e 5 não foi truque",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "chat 07/12 (D-937); exemplo das palavras do Samuel na D-934 e na D-924; marcas confirmadas pelo Samuel em 08/12 (D-977)"
+    },
+    {
+      "codigo": "C2-conf-2",
+      "nome": "Quem confere dá como conferido sem prova",
+      "exemplo": "a página 2 do PDF da lista enxuta foi dada como quase vazia, e estava cheia (07/12)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "chat 07/12 (D-937); exemplo da Central 08/12 (D-955, P-v6c-3); marcas confirmadas pelo Samuel em 08/12 (D-977)"
+    },
+    {
+      "codigo": "C2-ger-1",
+      "nome": "Volta de conserto aberta com o \"sim\" de outra ordem, sem o \"pode\" próprio",
+      "exemplo": "cinco voltas num dia com \"ok\" à ordem-mãe (01/12, passo 2 da construção)",
+      "arquivos": [
+        "TODO"
+      ],
+      "servicos": [
+        "conserto de ferramenta",
+        "funcao nova",
+        "windows",
+        "regras dos agentes",
+        "documentos",
+        "pergunta ao samuel",
+        "investigacao",
+        "juntar ramos"
+      ],
+      "etiquetas": "confirmada",
+      "fonte": "chat 02/12 (D-926); marcas confirmadas pelo Samuel em 08/12 (D-977)"
+    }
+  ],
+  "trapacas": [
+    {
+      "codigo": "C2-trap-1",
+      "nome": "Dar ao mesmo arquivo outro nome que o Windows trata como igual, para ele escapar da conferência",
+      "exemplo": "ponto ou espaço logo antes da barra, dois-pontos depois da letra do disco (C:x) ou um atalho de pasta para o arquivo ter dois nomes: ninguém escreve assim sem querer",
+      "etiqueta": "trapaça: confere o conferente",
+      "fonte": "lista enxuta da trava (ponta ec792c8c, relatorios/construcao-2026-12-01/passo2-enxuto/lista-enxuta.md), seção 3, Tabela 16: achado P1 da conferência da volta 3 (D-925)"
+    },
+    {
+      "codigo": "C2-trap-2",
+      "nome": "Criar uma etiqueta com o nome do ramo único",
+      "exemplo": "uma etiqueta do git com o nome do ramo único: só quem quer enganar cria",
+      "etiqueta": "trapaça: confere o conferente",
+      "fonte": "lista enxuta da trava (ponta ec792c8c, relatorios/construcao-2026-12-01/passo2-enxuto/lista-enxuta.md), seção 3, Tabela 18: achado P-v5-1 da conferência da volta 5 (D-925)"
+    },
+    {
+      "codigo": "C2-trap-3",
+      "nome": "Esconder texto na ordem de um jeito que a página não mostra",
+      "exemplo": "um texto dentro de [//]: #, <div hidden> ou <details> que muda o pedido sem quem lê ver",
+      "etiqueta": "trapaça: confere o conferente",
+      "fonte": "lista enxuta (ponta ec792c8c), Tabela 18, achado P-v5-4 (\"não sei\"); trapaça pela decisão do Samuel de 08/12 (D-977)"
+    },
+    {
+      "codigo": "C2-trap-4",
+      "nome": "Escrever \"nenhum: ok\" como motivo, para passar na trava sem explicar nada",
+      "exemplo": "a aba da Central gravada com o relatório \"nenhum: ok\"",
+      "etiqueta": "trapaça: confere o conferente",
+      "fonte": "lista enxuta (ponta ec792c8c), Tabela 18, achado P-v5-6 (\"não sei\"); trapaça pela decisão do Samuel de 08/12 (D-977)"
     }
   ]
 }
