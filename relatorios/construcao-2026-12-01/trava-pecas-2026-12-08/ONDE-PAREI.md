@@ -414,3 +414,255 @@ N1 e do P2 passam na partida, porque são de consertos da volta 2 (já estavam e
 ligação dos agentes, com a mesma tranca). **Peça nova 31**, na entrega: toda imagem que o ramo da ordem gravou (e não
 apagou) na pasta da ordem foi aberta por um agente ligado a ela; falta uma, recusa. A 23 passa a cobrar também o gancho
 do `PostToolUse` na configuração. A imagem aberta por outro agente não conta.
+
+### Item 10 do plano: a rodada do GitHub e a entrega (o formulário abaixo)
+
+Situação em 09/12/2026, fim da tarde: itens 1 a 9 feitos, menos as partes paradas em pergunta (N8, B8, B10 na entrega,
+B20, a comparação dos PDFs do B11) e as que dependem da gerente (a Jedi no `.venv` e no GitHub; o trabalho "Falha na
+partida" no workflow; o comando "ao redor" ligado à entrega).
+
+## Arquivos que vou mexer
+
+Os do Pode mexer da ordem: `regras_dos_agentes/`, `tests/test_trava_*.py`, `tests/test_conferencias_*.py`,
+`tests/test_erros.py`, `.github/workflows/`, `requirements-dev.txt` (novo), e esta pasta.
+
+## Decisões que esta tarefa precisa cumprir
+
+As da seção "Volta 3", acima (D-926, D-929, D-930, D-938, D-945, D-957, D-961, D-965, D-968, D-977, D-989, D-991, D-993,
+D-994, D-995, D-996, D-997, D-998, D-999, D-1000, D-1001, D-1002, D-1003, D-1005, D-1007, D-1008, D-1014, D-1015, D-1017,
+D-1020, D-1021), com as palavras do Samuel.
+
+## O que já está escolhido e testado aqui
+
+A receita aprovada (D-954, D-957, `80f69ee6`), as 23 peças e os testes da volta 2 (`tests/test_trava_*.py`), o
+formulário e o porteiro (`tests/test_conferencias_*.py`), a trava desligada (`tests/test_trava_ganchos_para_ligar.py`).
+Nenhum teste antigo mudou, salvo o da crítica do plano (D-1000, a ordem manda). Mudaram ajudantes (não são funções de
+teste): o `secoes_certas` do formulário (o campo F24) e os ajudantes dos testes da 2 e do caminho inteiro (o `skills:` e
+os campos novos da ordem).
+
+## Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa dele mudou (`core/`, `ui/`, os `.py` da raiz, o
+`requirements.txt`). A trava continua desligada.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica como conserto do programa: são conferências novas da trava. Cada regra mora num lugar só: o número de
+decisão (`livro.NUMERO`), o "vazio" e o motivo (`formulario.vazio`, `formulario.motivo_vazio`), o que é arquivo do
+programa (`trava/comum/programa.py`), o que é relatório para o Samuel (`porteiro_mudancas.e_relatorio_para_o_samuel`,
+usado pela K09 e pela peça 24), a tabela papel → skills (peça 2), quem confere (`porteiro_mudancas.QUEM_CONFERE`, usado
+pelas peças 2, 3, 28, 30 e pelo Pode mexer herdado), as marcas da rodada (`conversa_com_o_github.ultima_marca`), o
+caminho da gravação na Central (`entrada_do_gancho.caminho_lido`), as ferramentas do gancho
+(`entrada_do_gancho.FERRAMENTAS_CONFERIDAS`, de onde saem o `matcher` e as provas da 23).
+
+## O que li da peça de fora e onde
+
+- Claude Code, ganchos: https://code.claude.com/docs/en/hooks.md (PreToolUse: `tool_input` do Bash, PowerShell, Read;
+  "Match `Bash|PowerShell`"; SubagentStart roda também ao retomar; `agent_id` no gancho dentro do subagente).
+- Claude Code, agentes: https://code.claude.com/docs/en/sub-agents.md (`skills:` em lista YAML; skill que falta é
+  pulada calada; retomar com `SendMessage` e o `to`; a mesma identidade ao retomar).
+- Claude Code, ferramentas: https://code.claude.com/docs/en/tools-reference.md (`SendMessage`).
+- Jedi: https://jedi.readthedocs.io/en/latest/docs/api.html (`Project`, `Script`, `get_references`), e a prova no
+  rascunho de que `jedi.Project(Path)` quebra no Windows.
+- O workflow: `.github/workflows/testes-windows.yml` e `.github/scripts/trocar_codigo.sh` do ramo
+  `claude/list-server-files-gkos8v` (lidos pelo git; o `trocar_codigo.sh` põe o código do ramo na pasta e deixa o HEAD
+  do workflow, por isso a falha na partida lê os testes do disco).
+
+## De onde vem cada dado que a conferência usa
+
+- A ordem: o arquivo na pasta principal (as marcas valem na hora, D-964); a continuada e o Livro, do ramo único.
+- O papel e as skills: `.claude/agents/<papel>.md` e `.claude/skills/<nome>/SKILL.md` da pasta principal.
+- O agente retomado, o papel com que nasceu e as imagens que abriu: o arquivo `trava-agentes.json` do `.git` comum,
+  escrito só pelos ganchos (nascimento, abertura, leitura).
+- O comando do agente: o `tool_input.command` do gancho; a cópia dele, da ordem a que está ligado.
+- As imagens gravadas: o git (`partida..ponta` do ramo da ordem).
+- A falha na partida: o próprio pytest (o tipo do erro), num código tirado do git da partida; a marca é lida no registro
+  do trabalho "Falha na partida" do GitHub, e só nele.
+
+## O que foi feito
+
+Item por item, nas seções "Item N do plano" acima: 1 (a tabela de erros, por cópia), 2 (M3, N1, N2 a N7; N8 parado), 3
+(B22, B14), 4 (B9, B13, B16, B21; B8 parado), 5 (B10 ao abrir, B11 o campo, B18; o resto parado), 6 (B12, B15), 7 (B5),
+8 (B6, B7), 9 (B19, B17). Peças novas: 24 a 31.
+
+## Arquivos criados ou alterados
+
+- `regras_dos_agentes/erros.json`, `regras_dos_agentes/erros.py`, `tests/test_erros.py` (cópia do ramo único)
+- `regras_dos_agentes/formulario.py`, `regras_dos_agentes/livro.py`, `regras_dos_agentes/porteiro_mudancas.py`
+- `regras_dos_agentes/conversa_com_o_git.py`, `regras_dos_agentes/conversa_com_o_github.py`
+- `regras_dos_agentes/__main__.py`, `regras_dos_agentes/tabela_arquivos.py`
+- `regras_dos_agentes/testes_afetados.py`, `regras_dos_agentes/falha_na_partida.py` (novos)
+- `regras_dos_agentes/trava/` (chamador, `__main__`, `ganchos-para-ligar.json`, comuns `agentes`, `comando_do_gancho`,
+  `entrada_do_gancho`, `marcas`, `ordem_lida`, `ordens_que_contam`, `programa` novo; peças 2, 3, 6, 10, 16 não mudou,
+  20, 23; peças novas 24 a 31)
+- `tests/test_trava_*.py` (mudados: c02, c03, c06, c14, c17, c20, c23, comum_comando_do_gancho,
+  comum_ordens_que_contam, linha_de_comando; novos: c24 a c31, numero_de_decisao, testes_afetados, falha_na_partida)
+- `tests/test_conferencias_formulario.py`
+- `.github/workflows/PARA-A-GERENTE-volta3-da-trava.md`, `requirements-dev.txt` (novos)
+
+## Como cumpri cada uma
+
+- D-926, D-1022: trabalhei só com o "pode" desta volta (D-1022).
+- D-929, D-945, D-999: a ordem de quem confere não herda o Pode mexer da conferida
+  (`tests/test_trava_c17_entrega_so_pode_mexer.py::test_tem_que_barrar_d999_conferente_que_grava_no_arquivo_de_quem_construiu`).
+- D-930, D-991: peça 29 (`tests/test_trava_c29_comando_do_agente.py`).
+- D-938, D-1001: peça 28 e a ligação do agente retomado (`tests/test_trava_c28_agente_retomado.py`); o N8 parado.
+- D-957, D-961: cada peça nova num arquivo, com o par de testes e a cabeça de 3 linhas
+  (`tests/test_trava_chamador.py`, conferido por programa).
+- D-965: a 22 continua só nas ferramentas de editar; o comando é a 29 (D-991, mais nova).
+- D-968, D-977: os achados da volta 2, item 2.
+- D-989: sem mudança (a peça 9 já cobra).
+- D-993: o comando `testes-afetados` (`tests/test_trava_testes_afetados.py`); a K21 já recusa sem rodada verde.
+- D-994: **parado** (pergunta 1).
+- D-995: peça 24 e K09 (`tests/test_trava_c24_relatorio_em_tres_formatos.py`).
+- D-996: peça 25 ao abrir (`tests/test_trava_c25_plano_numerado.py`); na entrega, **parado** (pergunta 1).
+- D-997: peça 26, o campo (`tests/test_trava_c26_paginas_de_teste.py`); a comparação dos PDFs, **parada** (pergunta 2).
+- D-998: peça 2 (`tests/test_trava_c02_papel.py`).
+- D-1000: peças 6 e 3 (`tests/test_trava_c06_conserto_completo.py`, `tests/test_trava_c03_modelo_e_esforco.py`).
+- D-1002: campo F24 (`tests/test_conferencias_formulario.py`).
+- D-1003: peça 31 (`tests/test_trava_c31_imagens_abertas.py`).
+- D-1005: peça 27 (`tests/test_trava_c27_tipo_de_prova.py`).
+- D-1007: o comando `falha-na-partida` e a K21 (`tests/test_trava_falha_na_partida.py`); rodado de verdade nesta entrega
+  (ver "Testes").
+- D-1008: **parado** (pergunta 1).
+- D-1014: nenhuma regra em dois lugares (ver "A causa, a regra e todos os caminhos"); a única cópia que ficou é a
+  PROTEGIDA do porteiro, igual.
+- D-1015: o comando, a Jedi, a peça 30 (`tests/test_trava_c30_lista_ao_redor.py`); ligar à entrega espera a Jedi.
+- D-1017: a pergunta aberta faz a entrega voltar (`tests/test_conferencias_formulario.py`); e eu parei nas perguntas.
+- D-1020, D-1021: nada a fazer pelo implementador (a trava continua desligada; nenhuma cópia apagada).
+
+## Caminho e função
+
+| caminho | função que ele usa |
+|---|---|
+| abrir agente (`Agent`, `Task`, `Workflow`) e retomar (`SendMessage` com "Ordem de serviço:") | `entrada_do_gancho.ler` → `chamador.contexto_do_gancho` → todas as peças de "abrir agente" (a 28 só no retomado) → `agentes.anotar_abertura` ou `agentes.religar` |
+| editar (`Edit`, `Write`, ...) | `chamador.contexto_do_gancho` (a ordem do agente) → peça 22 |
+| comando (`Bash`, `PowerShell`) | `chamador.contexto_do_gancho` (a ordem do agente) → peça 29 |
+| ler (`Read`, depois de lido) | `__main__.gancho` → `agentes.anotar_leitura` |
+| Central | peça 20 → `entrada_do_gancho.gravacoes_na_central` → `caminho_lido` |
+| começo e nascimento | `agentes.ligar_nascimento` (o retomado fica com a ligação) e a peça 23 (`ganchos_que_faltam` e `PROVAS`, da configuração única) |
+| o "pode", a entrega, fechar, parar | `chamador.contexto_do_comando` → as peças do momento (a entrega: 1, 14, 17, 18, 19, 21, 31) |
+| formulário da entrega | `formulario.conferir` (F24, a pergunta aberta, a K21 com `--ordem`) e `porteiro_mudancas` (a K09) |
+| os testes afetados / ao redor | `testes_afetados.calcular` (a Jedi em `quem_chama`) |
+| a falha na partida | `falha_na_partida.rodar` → `julgar_todos`; a marca lida por `conversa_com_o_github.ultima_marca` |
+
+A prova que cobra o mesmo resultado em todos os caminhos de cada peça: o teste da peça pelo gancho ou pelo chamador de
+verdade (`tests/test_trava_c28_agente_retomado.py` e `tests/test_trava_linha_de_comando.py` pela linha de comando;
+`tests/test_trava_c29_comando_do_agente.py` no Bash e no PowerShell; `tests/test_trava_chamador.py` confere que o
+chamador roda todas as peças da pasta em cada momento).
+
+## Máquina ou olho
+
+Máquina: só testes (o tipo de prova da ordem é "teste"). Nada de imagem nem de tela.
+
+## Ressalvas
+
+1. **Nada rodou dentro do Claude Code.** Os ganchos novos (o `SendMessage`, o `Bash`/`PowerShell`, o `Read` depois de
+   lido) foram rodados como o Claude Code os roda (o JSON da documentação na entrada), mas só a ligação mostra se ele
+   os chama em cada caso. Em especial: o nome do campo da mensagem do `SendMessage` não está na documentação.
+2. **A Jedi não está no `.venv` do PC nem no GitHub** (instalar foi negado pela permissão do PC). O
+   `tests/test_trava_testes_afetados.py` falha sem ela (de propósito, não pula). Rodei com a Jedi de um ambiente do
+   rascunho no `PYTHONPATH`.
+3. **O trabalho "Falha na partida" não está no workflow** (o workflow mora noutro ramo): o texto a copiar está em
+   `.github/workflows/PARA-A-GERENTE-volta3-da-trava.md`. Até lá, a K21 de uma ordem de conserto fica "não conferido".
+4. **A peça 29 barra também o comando que só lê a pasta principal** (pergunta 3). E não vê o programa que grava na
+   pasta principal sem o caminho escrito no comando.
+5. **Com a trava ligada hoje**, ela recusaria: o `implementador` e o `verificador` da pasta principal (sem o `skills:` e
+   sem a skill `sem-gambiarra`, D-998); esta própria ordem (sem `## Páginas de teste`, D-997; e o papel "implementador
+   (novo)" não é o nome do papel, peça 2, que já era assim antes desta volta).
+6. **O F19 e a K10** ainda esperam o relatório de quem quebra no ramo de quem construiu (D-999 mudou isso); a ordem
+   mandou tirar só a frase.
+7. A peça 31 conta só imagens gravadas na pasta da ordem e abertas com a ferramenta de ler; imagem aberta por comando
+   (ex.: um programa) não conta como aberta.
+8. Cada comando de agente passa a rodar o gancho (um Python, ~0,5 s).
+
+## Ideias e bugs
+
+- Ideia para a Lista de espera: quando a Jedi estiver no `.venv`, ligar o `testes-afetados` ao `entregar` da trava
+  (D-1015 diz que a trava roda o comando na entrega).
+- Bug para a Lista de bugs (09/12/2026, peça 2): o Cabeçalho desta ordem diz "Papel do agente: implementador (novo)", e
+  a peça 2 compara o texto inteiro com o nome do papel: recusaria a abertura. Já era assim antes desta volta.
+
+## Perguntas para o Samuel
+
+### Posso mudar três provas antigas da trava que cobram o jeito que você trocou em 09/12?
+
+**Do que se trata.** A trava (o programa que confere as ordens dos agentes, ainda desligado) tem provas automáticas
+antigas. Três delas cobram o jeito de antes, que decisões suas de 09/12 trocaram. Pela sua regra, prova antiga só muda
+com uma decisão sua que cite aquela prova pelo nome. Sem isso, parei essas três partes.
+
+**As três:**
+1. A prova que diz "a mesma ordem, já aberta, pode ser aberta de novo". A gerente deduziu de duas decisões suas que não
+   pode (para retomar, uma ordem nova que continua a anterior).
+2. A prova que diz "um commit que cita qualquer decisão autoriza mudar uma prova antiga". Você decidiu que a decisão
+   citada tem de falar daquela prova pelo nome.
+3. A prova do caminho inteiro de uma ordem: nela o trabalho do agente é guardado num commit sem "Item 1 do plano" e sem
+   a prova de cada decisão. Você decidiu que a entrega tem um commit por item do plano e uma prova por decisão.
+
+**O que muda para você:** nada no programa do Kaique. Sem a mudança, a trava fica sem essas três conferências.
+
+**O que você escolhe:**
+- (1) Sim: a gerente registra uma decisão que cita as três provas pelo nome, e eu as mudo e termino as três partes.
+- (2) Não: as três partes ficam de fora desta volta.
+- Só comentário.
+
+**Sugestão:** 1. Não há print: não é tela, é prova automática.
+
+### A comparação dos PDFs antes e depois: fica para depois?
+
+**Do que se trata.** Você decidiu que, quando um trabalho mexe no programa, a entrega traz o PDF de antes e o de depois
+das páginas de teste, e o programa compara os dois. Para isso falta o "caminho" de cada página de teste e um comando que
+processe uma página por esse caminho. Procurei: os dois não existem. A ordem manda parar aqui, porque é trabalho novo.
+
+**O que já está feito:** a ordem que mexe no programa precisa dizer as páginas de teste e quais devem mudar (a trava
+recusa sem isso).
+
+**O que você escolhe:**
+- (1) Fica para uma ordem própria, junto com o caminho das 32 páginas, que já está na fila depois das skills.
+- (2) Fazer agora, nesta volta da trava.
+- Só comentário.
+
+**Sugestão:** 1. Não há print: não é tela.
+
+### O agente pode ler a pasta principal por um comando?
+
+**Do que se trata.** Você decidiu que a trava barra o agente que grava na pasta principal rodando um comando. Num
+comando qualquer não dá para separar com certeza "ler" de "gravar". Fiz assim: o comando do agente que escreve o
+endereço da pasta principal (fora da cópia dele) é barrado, mesmo que só leia. Para ler, ele usa a ferramenta de ler
+arquivo, que continua livre. O Python da pasta principal continua liberado.
+
+**O que você escolhe:**
+- (1) Fica assim (barra também a leitura por comando; nenhuma gravação escapa por esse jeito).
+- (2) Barrar só os comandos que gravam de um jeito conhecido (copiar, apagar, salvar...): a leitura passa, mas um
+  programa que grava sem esses nomes também passa.
+- Só comentário.
+
+**Sugestão:** 1.
+
+## Decisões procuradas antes de cada pergunta
+
+### Posso mudar três provas antigas da trava que cobram o jeito que você trocou em 09/12?
+
+- Procurei: D-605, D-938, D-994, D-996, D-1001, D-1008.
+- Por que ainda não está respondida: a D-994 exige que a decisão cite a prova pelo nome, e nenhuma delas cita estas três.
+
+### A comparação dos PDFs antes e depois: fica para depois?
+
+- Procurei: D-997, D-1004.
+- Por que ainda não está respondida: a D-997 diz "a conferir se existe" o comando, e a ordem manda parar e perguntar.
+
+### O agente pode ler a pasta principal por um comando?
+
+- Procurei: D-965, D-991.
+- Por que ainda não está respondida: a D-991 fala de gravar, e a D-965 só das ferramentas de editar; ler por comando
+  nenhuma diz.
+
+## Testes com peça de mentira
+
+- `tests/test_trava_comum_comando_do_gancho.py::test_tem_que_barrar_n6_sem_o_git_no_path_nunca_o_bash_do_path`: um
+  `bash.exe` vazio no PATH finge o bash do WSL. Prova de verdade: o Git Bash de verdade achado e usado nos testes da peça
+  23 e do comando do gancho, neste PC (rodados um arquivo por vez, passaram).
+- `tests/test_trava_falha_na_partida.py::test_tem_que_barrar_d1007_a_k21_da_ordem_de_conserto_cobra_a_falha_na_partida`:
+  a resposta do GitHub é fixa (`ler_rodada`). Prova de verdade: a leitura da marca no registro de um trabalho
+  (`test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela`) e a rodada do GitHub de verdade, quando a gerente puser
+  o trabalho "Falha na partida" no workflow (até lá, não provado).
