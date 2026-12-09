@@ -340,3 +340,44 @@ usa; todo outro papel é de trabalho. A gerente confere essa leitura. Hoje, liga
   script que monta o caminho, ou um comando relativo rodado com a pasta atual na principal). Esse continua só para a
   gerente ver no `git status` da pasta principal; a 17 olha o ramo do agente, não a pasta principal.
 - Custo: todo comando de agente passa a rodar o gancho (um Python de ~0,5 s, medida da conferência da volta 2).
+
+### Item 8 do plano: B6 e B7 (o comando dos testes afetados e do "ao redor"; a prova é a rodada do GitHub)
+
+**O que li da Jedi** (https://jedi.readthedocs.io/en/latest/docs/api.html, 09/12/2026): `jedi.Project(path)`;
+`Script(path=..., project=...)` ("Provide a Project to make sure finding references works well");
+`Script.get_references(line, column, scope='project')` (linha a partir de 1, coluna a partir de 0);
+`Name.parent()` dá a função em volta. **Roda no Python 3.14.3** (jedi 0.20.2, parso 0.8.8, instalados num ambiente
+separado no rascunho). **Achado na prova:** no Windows, `jedi.Project(Path)` quebra com `KeyError` no cache do parso
+ao procurar referências; com o caminho em texto funciona (provado com quatro jeitos de passar o caminho). O código
+passa sempre texto, e a cabeça do arquivo diz isso. A referência pelo `import ... as` aparece na linha do import, e a
+chamada pelo nome novo não: o comando segue o nome ligado no import.
+
+- **Comando:** `python -m regras_dos_agentes testes-afetados --partida <commit> --pasta <pasta da ordem>`
+  (`regras_dos_agentes/testes_afetados.py`). Lê `git diff --name-only <partida>...HEAD` (função nova
+  `conversa_com_o_git.mudados_desde`, a peça única do git) e grava `<pasta>/ao-redor-<8 letras>.txt`, com "Versão:
+  <commit>". `.txt` e não `.md`: não é relatório para o Samuel (a K09/peça 24 o cobrariam em três formatos).
+  (a) os testes: `tests/test_*.py` que importam, direta ou indiretamente, um `.py` mudado (pelas linhas de import,
+  `leitura_do_codigo.importacoes`), que citam o nome de um arquivo de dados mudado, ou que mudaram;
+  (b) quem chama (Jedi, de verdade, com o `as` seguido e passando por outra) e quem lê os dados (as funções que citam o
+  mesmo nome de arquivo de dados que a função mudada cita).
+- **Teste:** `tests/test_trava_testes_afetados.py`: num código de exemplo (git de verdade), acha `chama_direto` (pelo
+  `as`), `chama_de_novo` (passando por outra), `pelo_modulo` (`a.mudada`), o teste `test_b`, e quem lê `lista.json`; não
+  acha a `mudada` de mesmo nome em `pac/c.py`, nem `nao_chama`, nem o teste de `c`.
+- **Peça nova 30 (o recado da gerente):** a ordem de quem confere (papel de `QUEM_CONFERE`) tem no Guia de leitura
+  `- **Lista ao redor:** <caminho>`, e o arquivo existe (na pasta principal ou na cópia).
+- **B7 (D-993):** a K21 do formulário já recusa a entrega sem rodada verde do último commit; os testes antigos
+  `test_k21_*` de `tests/test_conferencias_formulario.py` continuam passando. Nada mudou nela.
+- `requirements-dev.txt` novo (jedi e parso travados). O projeto não tinha outro lugar de dependências de
+  desenvolvimento (só `requirements.txt` e, no ramo do workflow, `.github/requisitos-windows.txt`).
+
+**Não feito, e por quê (precisa da gerente):**
+1. **Instalar a Jedi no `.venv` do PC foi negado** pela permissão do Claude Code (o `.venv` é da pasta principal). Os
+   testes rodaram com a Jedi de um ambiente do rascunho posto no `PYTHONPATH`. Sem a Jedi, o comando diz "Não deu para
+   conferir" (saída 3) e `tests/test_trava_testes_afetados.py` falha (de propósito: não pula). A gerente instala:
+   `.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`.
+2. **No GitHub** o workflow instala só `.github/requisitos-windows.txt` (do ramo do workflow, fora do meu Pode mexer):
+   o teste falha lá até a gerente acrescentar a instalação do `requirements-dev.txt` (ver o arquivo
+   `.github/workflows/PARA-A-GERENTE-testes-windows.md` que deixo no item 9).
+3. **"A trava roda o comando na entrega" (D-1015) não está ligado ao `entregar`:** sem a Jedi no `.venv`, toda entrega
+   seria "não deu para conferir", e o teste antigo do caminho inteiro quebraria. Quando a Jedi estiver instalada, é
+   chamar `testes_afetados.gravar` no `entregar` (a pasta da ordem, a partida e a cópia da ordem).

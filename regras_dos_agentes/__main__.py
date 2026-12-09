@@ -9,6 +9,8 @@ Comandos:
 - `tabela`: os arquivos do git sem linha na tabela de etiquetas.
 - `pacote`: monta o pacote de regras de um pedido.
 - `entrega`: confere o formulário da entrega de um agente (o ONDE-PAREI) numa das três etapas.
+- `testes-afetados --partida <commit> --pasta <pasta da ordem>`: os testes afetados e o "ao redor" (D-993, D-1015;
+  ver `testes_afetados.py`); grava `ao-redor-<commit>.txt` na pasta. Sem a Jedi, código 3.
 - `juiz --conferido <pasta>`: o porteiro desta pasta (tirada da versão de teste) julga a cópia de um ramo (a rodada do
   GitHub roda assim; ver `juiz.py`).
 
@@ -149,6 +151,9 @@ def principal(argv: list[str] | None = None) -> int:
     f.add_argument("--etapa", required=True, choices=["quebrar", "prova", "pronto"])
     f.add_argument("--pacote", help="o pacote que a gerente mandou (para comparar o pedido)")
     f.add_argument("--sem-github", action="store_true", help="não consultar a rodada do GitHub (K21 fica pendente)")
+    t = sub.add_parser("testes-afetados", help="os testes afetados e o que está ao redor desde a partida (D-993, D-1015)")
+    t.add_argument("--partida", required=True, help="o commit de partida da ordem")
+    t.add_argument("--pasta", required=True, help="a pasta da ordem, onde a lista é gravada")
     j = sub.add_parser("juiz", help="o porteiro desta pasta (a versão de teste) julgando a cópia de um ramo")
     j.add_argument("--conferido", required=True, help="a pasta da cópia do ramo a julgar (um repositório git)")
     args = analisador.parse_args(argv)
@@ -182,6 +187,16 @@ def principal(argv: list[str] | None = None) -> int:
             if args.saida:
                 Path(args.saida).write_text(texto, encoding="utf-8", newline="\n")
             _escrever(texto)
+            return PASSOU
+        if args.comando == "testes-afetados":
+            from . import testes_afetados
+            try:
+                destino = testes_afetados.gravar(raiz, args.partida, Path(args.pasta))
+            except testes_afetados.SemJedi as erro:
+                _escrever(f"Não deu para conferir: {erro}")
+                return NAO_CONFERIU
+            _escrever(destino.read_text(encoding="utf-8"))
+            _escrever(f"Gravada: {destino}")
             return PASSOU
         if args.comando == "entrega":
             from . import formulario

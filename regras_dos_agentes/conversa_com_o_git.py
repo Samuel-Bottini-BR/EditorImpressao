@@ -176,6 +176,13 @@ def mudados_entre(raiz: Path | str, antes: str, depois: str = "HEAD") -> list[st
     return _lista_z(_rodar(raiz, "diff", "--name-only", "-z", "--no-renames", antes, depois).stdout)
 
 
+def mudados_desde(raiz: Path | str, partida: str) -> list[str]:
+    """O que o ramo mudou desde a partida: `git diff --name-only <partida>...HEAD` (desde o ponto em comum, D-993)."""
+    if not existe_commit(raiz, partida):
+        raise GitFalhou(f"o commit de partida {partida} não existe neste repositório")
+    return _lista_z(_rodar(raiz, "diff", "--name-only", "-z", "--no-renames", f"{partida}...HEAD").stdout)
+
+
 def ler_configuracao(raiz: Path | str, chave: str) -> str | None:
     """O valor que vale para `chave` no repositório de `raiz` (`git config --get`), ou `None` se ela não existe.
 

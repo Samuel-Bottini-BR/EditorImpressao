@@ -40,6 +40,10 @@ def _ordem_filha(p, caminho, ramo, ponta, sim, papel, esforco, pode_mexer, conti
     git._rodar_para_escrever(p.raiz, "worktree", "add", "-q", "-b", ramo, str(copia), ponta)
     p.decisao(sim, f"| {sim} | 09/12/2026 | \"pode\" à ordem `{caminho}` | x | x | x | x | x | x |")
     base = marcas.ler(p.ordem_texto, CAMINHO).corpo
+    guia = "- `CLAUDE.md`"
+    if papel == "verificador":                       # a lista "ao redor" do conferente (D-1015, peça 30)
+        p.repo.escrever(f"{PASTA}/ao-redor-{ponta[:8]}.txt", "a lista\n")
+        guia += f"\n- **Lista ao redor:** `{PASTA}/ao-redor-{ponta[:8]}.txt`"
     erros = "\n".join(c11.linhas_dos_erros(pode_mexer, "regras dos agentes", p.raiz))
     texto = p.ordem(cabecalho={"Papel do agente": papel, "Esforço": esforco, "Cópia de trabalho": f"`{copia.as_posix()}`",
                                "Ramo": f"`{ramo}`", "Commit de partida": f"`{ponta[:8]}`"},
@@ -47,7 +51,7 @@ def _ordem_filha(p, caminho, ramo, ponta, sim, papel, esforco, pode_mexer, conti
                        "Erros possíveis deste serviço": erros,
                        "Prova que falha antes e passa depois": "- **Tipo de prova:** teste\n- `tests/test_exemplo.py`",
                        "Plano": f"- **Completo:**\n  1. fazer.\n- **Resumo:** x\n- **Sim do Samuel:** {sim}",
-                       "Páginas de teste": "- palatino_p005: não deve mudar",
+                       "Páginas de teste": "- palatino_p005: não deve mudar", "Guia de leitura": guia,
                        "Pode mexer": "\n".join(f"- `{c}`" for c in pode_mexer), "Continua a ordem": f"`{continua}`"})
     p.gravar_ordem(texto, caminho)
     r = _rodar(p, "pode", caminho, sim)
