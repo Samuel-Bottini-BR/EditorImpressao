@@ -506,17 +506,17 @@ Item por item, nas seções "Item N do plano" acima: 1 (a tabela de erros, por c
 - D-929, D-945, D-999: a ordem de quem confere não herda o Pode mexer da conferida
   (`tests/test_trava_c17_entrega_so_pode_mexer.py::test_tem_que_barrar_d999_conferente_que_grava_no_arquivo_de_quem_construiu`).
 - D-930, D-991: peça 29 (`tests/test_trava_c29_comando_do_agente.py`).
-- D-938, D-1001: peça 28 e a ligação do agente retomado (`tests/test_trava_c28_agente_retomado.py`); o N8 parado.
+- D-938, D-1001: peça 28 e a ligação do agente retomado (`tests/test_trava_c28_agente_retomado.py`); o N8 na peça 16 (`tests/test_trava_c16_estado_da_ordem.py`).
 - D-957, D-961: cada peça nova num arquivo, com o par de testes e a cabeça de 3 linhas
   (`tests/test_trava_chamador.py`, conferido por programa).
 - D-965: a 22 continua só nas ferramentas de editar; o comando é a 29 (D-991, mais nova).
 - D-968, D-977: os achados da volta 2, item 2.
 - D-989: sem mudança (a peça 9 já cobra).
 - D-993: o comando `testes-afetados` (`tests/test_trava_testes_afetados.py`); a K21 já recusa sem rodada verde.
-- D-994: **parado** (pergunta 1).
+- D-994: K11 (`tests/test_conferencias_mudancas.py`), depois da D-1023.
 - D-995: peça 24 e K09 (`tests/test_trava_c24_relatorio_em_tres_formatos.py`).
-- D-996: peça 25 ao abrir (`tests/test_trava_c25_plano_numerado.py`); na entrega, **parado** (pergunta 1).
-- D-997: peça 26, o campo (`tests/test_trava_c26_paginas_de_teste.py`); a comparação dos PDFs, **parada** (pergunta 2).
+- D-996: peça 25 ao abrir e peça 32 na entrega (`tests/test_trava_c25_plano_numerado.py`, `tests/test_trava_c32_commit_por_item.py`).
+- D-997: peça 26, o campo (`tests/test_trava_c26_paginas_de_teste.py`); a comparação dos PDFs saiu desta ordem (D-1025).
 - D-998: peça 2 (`tests/test_trava_c02_papel.py`).
 - D-1000: peças 6 e 3 (`tests/test_trava_c06_conserto_completo.py`, `tests/test_trava_c03_modelo_e_esforco.py`).
 - D-1002: campo F24 (`tests/test_conferencias_formulario.py`).
@@ -524,10 +524,10 @@ Item por item, nas seções "Item N do plano" acima: 1 (a tabela de erros, por c
 - D-1005: peça 27 (`tests/test_trava_c27_tipo_de_prova.py`).
 - D-1007: o comando `falha-na-partida` e a K21 (`tests/test_trava_falha_na_partida.py`); rodado de verdade nesta entrega
   (ver "Testes").
-- D-1008: **parado** (pergunta 1).
+- D-1008: peça 33 (`tests/test_trava_c33_prova_de_cada_decisao.py`).
 - D-1014: nenhuma regra em dois lugares (ver "A causa, a regra e todos os caminhos"); a única cópia que ficou é a
   PROTEGIDA do porteiro, igual.
-- D-1015: o comando, a Jedi, a peça 30 (`tests/test_trava_c30_lista_ao_redor.py`); ligar à entrega espera a Jedi.
+- D-1015: o comando, a Jedi, a peça 30 (`tests/test_trava_c30_lista_ao_redor.py`) e a entrega que grava a lista (`tests/test_trava_testes_afetados.py`).
 - D-1017: a pergunta aberta faz a entrega voltar (`tests/test_conferencias_formulario.py`); e eu parei nas perguntas.
 - D-1020, D-1021: nada a fazer pelo implementador (a trava continua desligada; nenhuma cópia apagada).
 
@@ -560,10 +560,10 @@ Máquina: só testes (o tipo de prova da ordem é "teste"). Nada de imagem nem d
 1. **Nada rodou dentro do Claude Code.** Os ganchos novos (o `SendMessage`, o `Bash`/`PowerShell`, o `Read` depois de
    lido) foram rodados como o Claude Code os roda (o JSON da documentação na entrada), mas só a ligação mostra se ele
    os chama em cada caso. Em especial: o nome do campo da mensagem do `SendMessage` não está na documentação.
-2. **A Jedi não está no `.venv` do PC nem no GitHub** (instalar foi negado pela permissão do PC). O
+2. **(Resolvido em 09/12, D-1025: a gerente instalou.) A Jedi não estava no `.venv` do PC nem no GitHub** (instalar foi negado pela permissão do PC). O
    `tests/test_trava_testes_afetados.py` falha sem ela (de propósito, não pula). Rodei com a Jedi de um ambiente do
    rascunho no `PYTHONPATH`.
-3. **O trabalho "Falha na partida" não está no workflow** (o workflow mora noutro ramo): o texto a copiar está em
+3. **(Resolvido em 09/12, `f04ca143`.) O trabalho "Falha na partida" não estava no workflow** (o workflow mora noutro ramo): o texto a copiar está em
    `.github/workflows/PARA-A-GERENTE-volta3-da-trava.md`. Até lá, a K21 de uma ordem de conserto fica "não conferido".
 4. **A peça 29 barra também o comando que só lê a pasta principal** (pergunta 3). E não vê o programa que grava na
    pasta principal sem o caminho escrito no comando.
@@ -585,112 +585,65 @@ Máquina: só testes (o tipo de prova da ordem é "teste"). Nada de imagem nem d
 
 ## Perguntas para o Samuel
 
-### Posso mudar três provas antigas da trava que cobram o jeito que você trocou em 09/12?
-
-**Do que se trata.** A trava (o programa que confere as ordens dos agentes, ainda desligado) tem provas automáticas
-antigas. Três delas cobram o jeito de antes, que decisões suas de 09/12 trocaram. Pela sua regra, prova antiga só muda
-com uma decisão sua que cite aquela prova pelo nome. Sem isso, parei essas três partes.
-
-**As três:**
-1. A prova que diz "a mesma ordem, já aberta, pode ser aberta de novo". A gerente deduziu de duas decisões suas que não
-   pode (para retomar, uma ordem nova que continua a anterior).
-2. A prova que diz "um commit que cita qualquer decisão autoriza mudar uma prova antiga". Você decidiu que a decisão
-   citada tem de falar daquela prova pelo nome.
-3. A prova do caminho inteiro de uma ordem: nela o trabalho do agente é guardado num commit sem "Item 1 do plano" e sem
-   a prova de cada decisão. Você decidiu que a entrega tem um commit por item do plano e uma prova por decisão.
-
-**O que muda para você:** nada no programa do Kaique. Sem a mudança, a trava fica sem essas três conferências.
-
-**O que você escolhe:**
-- (1) Sim: a gerente registra uma decisão que cita as três provas pelo nome, e eu as mudo e termino as três partes.
-- (2) Não: as três partes ficam de fora desta volta.
-- Só comentário.
-
-**Sugestão:** 1. Não há print: não é tela, é prova automática.
-
-### A comparação dos PDFs antes e depois: fica para depois?
-
-**Do que se trata.** Você decidiu que, quando um trabalho mexe no programa, a entrega traz o PDF de antes e o de depois
-das páginas de teste, e o programa compara os dois. Para isso falta o "caminho" de cada página de teste e um comando que
-processe uma página por esse caminho. Procurei: os dois não existem. A ordem manda parar aqui, porque é trabalho novo.
-
-**O que já está feito:** a ordem que mexe no programa precisa dizer as páginas de teste e quais devem mudar (a trava
-recusa sem isso).
-
-**O que você escolhe:**
-- (1) Fica para uma ordem própria, junto com o caminho das 32 páginas, que já está na fila depois das skills.
-- (2) Fazer agora, nesta volta da trava.
-- Só comentário.
-
-**Sugestão:** 1. Não há print: não é tela.
-
-### O agente pode ler a pasta principal por um comando?
-
-**Do que se trata.** Você decidiu que a trava barra o agente que grava na pasta principal rodando um comando. Num
-comando qualquer não dá para separar com certeza "ler" de "gravar". Fiz assim: o comando do agente que escreve o
-endereço da pasta principal (fora da cópia dele) é barrado, mesmo que só leia. Para ler, ele usa a ferramenta de ler
-arquivo, que continua livre. O Python da pasta principal continua liberado.
-
-**O que você escolhe:**
-- (1) Fica assim (barra também a leitura por comando; nenhuma gravação escapa por esse jeito).
-- (2) Barrar só os comandos que gravam de um jeito conhecido (copiar, apagar, salvar...): a leitura passa, mas um
-  programa que grava sem esses nomes também passa.
-- Só comentário.
-
-**Sugestão:** 1.
+Nenhuma. As três de 09/12 foram respondidas pelo Samuel no mesmo dia (D-1023 e D-1025; ver "Volta 3, continuação").
 
 ## Decisões procuradas antes de cada pergunta
 
-### Posso mudar três provas antigas da trava que cobram o jeito que você trocou em 09/12?
-
-- Procurei: D-605, D-938, D-994, D-996, D-1001, D-1008.
-- Por que ainda não está respondida: a D-994 exige que a decisão cite a prova pelo nome, e nenhuma delas cita estas três.
-
-### A comparação dos PDFs antes e depois: fica para depois?
-
-- Procurei: D-997, D-1004.
-- Por que ainda não está respondida: a D-997 diz "a conferir se existe" o comando, e a ordem manda parar e perguntar.
-
-### O agente pode ler a pasta principal por um comando?
-
-- Procurei: D-965, D-991.
-- Por que ainda não está respondida: a D-991 fala de gravar, e a D-965 só das ferramentas de editar; ler por comando
-  nenhuma diz.
+Não se aplica: não há pergunta aberta nesta entrega.
 
 ## Testes com peça de mentira
 
 - `tests/test_trava_comum_comando_do_gancho.py::test_tem_que_barrar_n6_sem_o_git_no_path_nunca_o_bash_do_path`: um
-  `bash.exe` vazio no PATH finge o bash do WSL. Prova de verdade: o Git Bash de verdade achado e usado nos testes da peça
-  23 e do comando do gancho, neste PC (rodados um arquivo por vez, passaram).
+  `bash.exe` vazio no PATH finge o bash do WSL. Prova de verdade: o Git Bash de verdade, achado e usado nos testes da
+  peça 23 e do comando do gancho, aqui e no GitHub.
 - `tests/test_trava_falha_na_partida.py::test_tem_que_barrar_d1007_a_k21_da_ordem_de_conserto_cobra_a_falha_na_partida`:
-  a resposta do GitHub é fixa (`ler_rodada`). Prova de verdade: a leitura da marca no registro de um trabalho
-  (`test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela`) e a rodada do GitHub de verdade, quando a gerente puser
-  o trabalho "Falha na partida" no workflow (até lá, não provado).
+  a resposta do GitHub é fixa (`ler_rodada`). Prova de verdade: o trabalho "Falha na partida" da rodada 48426258453
+  (marca "FALHA NA PARTIDA: PASSOU" no registro dele) e a leitura da marca só no trabalho dela
+  (`test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela`).
 
 ## Testes
 
-- **No PC, um arquivo por vez:** os 52 arquivos `tests/test_trava_*.py` e `tests/test_erros.py` passam (353 testes;
-  o `test_trava_testes_afetados.py` com a Jedi do rascunho no `PYTHONPATH`); os 9 `tests/test_conferencias_*.py` passam;
-  o porteiro do repositório inteiro: "nada novo".
-- **Falha na partida, rodada de verdade nesta entrega** (`python -m regras_dos_agentes falha-na-partida --partida
-  6d69b1a3`): todos os testes novos "tem que barrar" falham no código de `6d69b1a3` por uma conferência (`AssertionError`),
-  depois dos acertos do item 9. Os de reversão N1 e P2 falham no `1354458c` (provado no rascunho).
-- **GitHub, rodada 48400667881** (commit `0753b3ca`, o último com código): **falhou em dois testes, nenhum por defeito
-  do código desta entrega:**
-  1. `tests/test_trava_testes_afetados.py::test_tem_que_barrar_d1015_o_comando_acha_todos_os_que_chamam_e_nao_a_de_nome_igual`:
-     "a Jedi não está instalada" (o workflow não instala o `requirements-dev.txt`; ver o arquivo para a gerente). Falha
-     até a gerente acrescentar a instalação.
-  2. `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`:
-     **intermitente**, de fora desta entrega (nenhum arquivo do programa mudou desde a partida): passou na rodada
-     48396508442 e em 3 de 4 vezes no PC com o código desta entrega; falhou 1 vez no PC e nesta rodada. No código de
-     `6d69b1a3` passou 3 de 3 no PC. Vai para "Ideias e bugs".
-- Rodada anterior, 48396508442 (commit `951f0779`): a parte 5 falhou só pela Jedi, e mostrou um defeito meu, consertado
-  em `0753b3ca` (sem a Jedi, o comando dava erro cru em vez de "não deu para conferir").
+- **GitHub, rodada 48426258453** (commit `97058b62`, `-f partida=6d69b1a3`): **verde em tudo**, inclusive o trabalho
+  "Falha na partida": os 31 testes novos "tem que barrar" falham no código de `6d69b1a3` por uma conferência, e a marca
+  é `FALHA NA PARTIDA: PASSOU`. O juiz do porteiro: conferido.
+- No PC, um arquivo por vez: todos os `tests/test_trava_*.py`, `tests/test_erros.py` e `tests/test_conferencias_*.py`
+  passam, com a Jedi instalada pela gerente no `.venv`.
+- Os de reversão N1 e P2 falham no `1354458c` (código de antes daqueles consertos), provado no rascunho.
+- Rodadas antes desta: 48396508442 e 48400667881 (vermelhas só pela Jedi que faltava no GitHub e pelo teste
+  intermitente da gravura, de fora desta entrega; ver "Ideias e bugs").
 
 ## Commit
 
-Último commit com código: `0753b3ca` (testado pela rodada 48400667881). Depois dele, só este ONDE-PAREI.
+Último commit com código: `97058b62` (testado pela rodada 48426258453). Depois dele, só este ONDE-PAREI.
 
-**Bug para a Lista de bugs (09/12/2026):** o teste `test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`
-(`tests/test_decisoes_gravura_a_mao.py`) falha às vezes ("procurou: [0]") quando o arquivo inteiro roda: registro na
-rodada 48400667881, parte 3 do GitHub. Não achei a causa; nenhum arquivo do programa mudou nesta volta.
+## Volta 3, continuação (09/12/2026, noite): as respostas do Samuel (D-1023, D-1025)
+
+- **D-1023 ("ok"):** mudei os três testes antigos, cada commit citando a D-1023 e o nome do teste:
+  `test_nao_pode_barrar_parar_ordem_aberta_com_a_decisao_e_abrir_ordem_aberta` (N8: a peça 16 recusa abrir de novo a
+  ordem já aberta; teste novo `test_tem_que_barrar_n8_*`); `test_k11_aceita_a_mudanca_autorizada_e_o_teste_novo` (B8: a
+  K11 só aceita a autorização se a decisão citada fala do teste pelo nome, palavra inteira; teste novo
+  `test_tem_que_barrar_d994_*`); `test_nao_pode_barrar_o_caminho_inteiro_de_uma_ordem_certa` (o trabalho do agente no
+  commit "Item 1 do plano", com a prova das decisões, e a entrega que grava a lista ao redor).
+- **Item 5 terminado:** peça 32 (na entrega, um commit "Item N do plano: ..." por número do Plano, lido do ramo da
+  ordem da partida à ponta; `conversa_com_o_git.mensagens_dos_commits` ganhou o "até") e peça 33 (na entrega da ordem
+  que muda o programa, cada decisão das Decisões citada, pelo número inteiro, num `tests/test_decisoes*.py` da ponta do
+  ramo; ordem que não muda o programa: não se aplica).
+- **D-1025 (1):** a comparação dos PDFs saiu desta ordem; não construí. A peça 26 fica.
+- **D-1025 (2):** a peça 29 continua barrando também a leitura da pasta principal por comando.
+- **D-1025 (3):** a gerente instalou a Jedi no `.venv` e pôs no workflow a instalação do `requirements-dev.txt` e o
+  trabalho "Falha na partida" (`f04ca143`). Apaguei o `.github/workflows/PARA-A-GERENTE-volta3-da-trava.md` (criado por
+  mim nesta ordem).
+- **D-1015, ligado à entrega:** o `entregar` da trava roda o `testes-afetados` na cópia da ordem, desde a partida, e
+  grava `ao-redor-<commit>.txt` na pasta da ordem, na pasta principal (a gerente guarda, como as marcas). Se falhar
+  (sem a cópia, sem a Jedi, o git), nada é marcado (saída 2).
+- Peça 2 (o nome do papel) e F19/K10 (D-999): não mexi, como mandado.
+
+**Ressalvas desta continuação:**
+- A K11 (regra nova) acusa o teste antigo da crítica do plano (`test_tem_que_barrar_conserto_sem_copias_sem_critica_e_os_dois_titulos`),
+  mudado pela D-1000, que não cita esse teste pelo nome; e dois testes de `tests/test_erros.py`, que vieram assim do
+  ramo único. Fica para a gerente (uma linha no Livro que os cite, ou a aceitação na conferência).
+- A peça 33 se aplica também às ordens da trava (o `regras_dos_agentes/` e o `tests/` são arquivo do programa, D-997): a
+  ordem desta volta, entregue pela trava ligada, seria recusada (não há `tests/test_decisoes*.py` citando as decisões
+  dela, e esses arquivos não estão no meu Pode mexer).
+- A lista ao redor é calculada na cópia da ordem: se a cópia tiver mudança sem commit, ela conta também (o `git diff
+  <partida>...HEAD` olha os commits; os arquivos soltos não entram, mas a Jedi lê o arquivo do disco).
