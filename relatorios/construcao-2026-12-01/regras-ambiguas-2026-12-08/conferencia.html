@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regras que os agentes podem entender de dois jeitos</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Regras que os agentes podem entender de dois jeitos</h1>
+<p>Conferência de 08/12/2026, feita por um verificador novo, só lendo. Nada mudou em regra, skill, trava ou programa.</p>
+<h2>A conta</h2>
+<ul>
+<li><strong>Li cerca de 730 regras</strong>, contando as repetidas (são cerca de 500 diferentes). Regra aqui é cada frase ou item que
+  manda fazer alguma coisa. Contei à mão, arquivo por arquivo; a margem é de uns 10% (a lista está no fim).</li>
+<li><strong>28 delas podem ser entendidas de dois jeitos razoáveis.</strong> Em cada uma eu mostro os dois jeitos.</li>
+<li><strong>Um programa pode conferir 16 das 28</strong> sozinho (em 3 delas, a maior parte, não tudo); <strong>6, só em parte</strong>; <strong>6, não</strong>
+  (dependem de julgamento).</li>
+<li><strong>14 regras estão escritas em mais de um lugar com palavras diferentes</strong>: 9 já eram conhecidas (a triagem de 27/11
+  achou, ou ele já decidiu e o texto velho ficou), 1 é parecida com uma conhecida e 4 são novas.</li>
+<li><strong>9 pares de regras se contradizem</strong>: 3 já eram conhecidas e 6 são novas.</li>
+</ul>
+<p>O caso que deu origem: "rode o teste no código de antes do conserto; ele tem que falhar". Ela é ambígua, sim, e é a
+mais perigosa: está escrita em 9 lugares, com 4 palavras diferentes, e já houve uma entrega que contou como "falhou"
+um teste que só falhou porque o botão ainda não existia (item 1).</p>
+<h2>Como ler cada item</h2>
+<p>Cada item traz: a frase como está escrita (com o arquivo e a linha na coluna da direita), os dois jeitos de ler, o
+que dá errado no jeito mais fraco (com o caso do projeto, quando há), se um programa pode conferir, e uma redação
+nova curta com um exemplo do certo e do errado. A redação nova é sugestão: nada muda sem ele decidir, uma por uma.</p>
+<p>Os lugares: "CLAUDE" é o arquivo de regras gerais; "implementador", "verificador", "layout" e "pesquisador" são os
+arquivos dos quatro agentes; "regras de trabalho" é o resumo da memória; "plano da construção" é o plano de 30/11;
+"skill ..." são as 7 skills do ramo das skills; "trava, peça N" e "formulário" são os do ramo da trava.</p>
+<hr />
+<h2>As 28 regras ambíguas, das mais perigosas para as menos</h2>
+<h3>1. Provar que o teste "falha antes do conserto"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Todo bug consertado ganha um teste em <code>tests/</code> que <strong>falha no código antigo e passa no novo</strong>." · "O verificador prova: roda o teste no código antigo (antes do conserto) e mostra que ele acusa o defeito. Teste que passa nos dois não vale."</td>
+<td>CLAUDE.md:247-251</td>
+</tr>
+<tr>
+<td>"Rode-o no código antigo e diga na entrega que ele falhou lá."</td>
+<td>implementador.md:105-106; layout.md:105-106</td>
+</tr>
+<tr>
+<td>"rode o teste novo no código antigo (antes do conserto, numa cópia/worktree à parte) e confira que ele <strong>falha</strong> lá [...] Teste que passa nos dois não vale: é ressalva grave."</td>
+<td>verificador.md:131-133</td>
+</tr>
+<tr>
+<td>"falha no código antigo, passa no novo [...] o verificador prova no código antigo"</td>
+<td>memoria/geral/regras-de-trabalho.md:68-70 e 139</td>
+</tr>
+<tr>
+<td>"em conserto de defeito, o teste cita o defeito e prova que falha no código antigo"</td>
+<td>skill investigar-e-planejar, SKILL.md:76-77</td>
+</tr>
+<tr>
+<td>"O teste falha mesmo antes e passa depois?"</td>
+<td>skill criticar-plano, SKILL.md:25</td>
+</tr>
+<tr>
+<td>Campo da ordem "Prova que falha antes e passa depois": "nome do teste e commit de partida"</td>
+<td>docs/plano/CONSTRUCAO-2026-11-30.md:89</td>
+</tr>
+<tr>
+<td>O formulário da entrega não tem campo para esta prova; o campo "Testes" só cobra o número da rodada do GitHub.</td>
+<td>trava: regras_dos_agentes/formulario.py:84 e 461-503</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1 (o fraco):</strong> volto o programa para o commit antigo e rodo "o teste". Como o arquivo do teste novo não
+  existe lá, o resultado é "arquivo não encontrado" ou "nenhum teste rodou", e eu escrevo "falhou". Ou: copio o teste,
+  ele quebra porque a função nova ainda não existe, e eu escrevo "falhou".</li>
+<li><strong>Jeito 2 (o certo):</strong> numa cópia do código antigo, ponho <strong>só</strong> o arquivo do teste novo e rodo. Vale só se ele
+  falhar <strong>numa conferência que fala do defeito</strong> ("a página 19 gira junto com a 18"). A frase do CLAUDE diz isso
+  ("mostra que ele acusa o defeito"); as dos agentes só dizem "falha".</li>
+<li><strong>O que já deu errado:</strong> em 31/10 uma entrega registrou "as duas do botão falharam antes de existir" (o teste falhou
+  porque o botão ainda não existia; isso não prova que o teste pega o defeito). Dois dias antes, em 29/10, outra entrega
+  fez do jeito certo: copiou só o teste para uma cópia do commit antigo, guardou a saída e citou a frase da falha. Os
+  dois jeitos já foram usados. (relatorios/automatico-cadernos/ONDE-PAREI.md:198-199 e
+  relatorios/automatico-marcacoes/ONDE-PAREI.md:102-104, no ramo da trava; erros E12 e C2-conf-2)</li>
+<li><strong>Mais um problema:</strong> a peça 22 da trava barra, na hora, a gravação pelas ferramentas de editar fora da cópia de
+  trabalho da ordem. A cópia do código antigo fica fora dela. Quem seguir o jeito 2 com as ferramentas de editar é
+  barrado; quem copiar por comando passa. A regra e a trava empurram para jeitos diferentes. (contradição nova; ver C6)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim.</strong> Um comando faz a cópia no commit de partida, põe só os testes novos, roda, e
+  só aceita "falhou numa conferência"; "não encontrado", "nenhum teste rodou" e "erro ao carregar" contam como
+  "não provou". A saída fica guardada na pasta do relatório.</li>
+<li><strong>Redação nova:</strong> "Prova de que o teste pega o defeito: numa cópia do código do commit de partida, ponha só o
+  arquivo do teste novo e rode só ele. Vale se ele falhar numa conferência que descreve o defeito. Não vale: arquivo
+  não encontrado, nenhum teste rodou, erro ao carregar, função que não existe (em função nova, diga isso com todas as
+  letras). Cole a linha da falha na entrega."</li>
+<li>Certo: "No commit de partida, só com o teste novo: 1 falhou — 'a página 19 deitou junto com a 18; esperado: só a
+    19'."</li>
+<li>Errado: "Rodei no commit de partida: falhou (arquivo não encontrado)." · "Falhou: a função de juntar não existe."</li>
+</ul>
+<h3>2. "Commit de partida" no modelo da ordem</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Prova que falha antes e passa depois — nome do teste e commit de partida" · Cabeçalho: "papel do agente, cópia de trabalho, ramo, commit de partida"</td>
+<td>docs/plano/CONSTRUCAO-2026-11-30.md:89 e 91</td>
+</tr>
+<tr>
+<td>Nesta mesma ordem: "Commit de partida: a ponta do ramo único na hora de abrir"</td>
+<td>relatorios/construcao-2026-12-01/regras-ambiguas-2026-12-08/ORDEM.md:55</td>
+</tr>
+<tr>
+<td>A trava exige um commit que existe: "o commit de partida ... não existe"</td>
+<td>trava, peça 9 (c09_cabecalho_copia_ramo.py:39-46)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> escrever uma descrição ("a ponta do ramo na hora de abrir"). <strong>Jeito 2:</strong> escrever o número do commit.
+  No campo da prova há mais uma dúvida: o teste roda <strong>no</strong> commit de partida (onde ele ainda não existe; é o item 1)
+  ou o commit de partida é só <strong>o código antigo</strong> onde se copia o teste?</li>
+<li><strong>O que já deu errado:</strong> esta própria ordem usa o jeito 1. Pela leitura do código da peça 9, a trava ligada
+  recusaria esta ordem. Não rodei a trava para confirmar.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim.</strong> A peça 9 já exige o número; falta o modelo dizer isso.</li>
+<li><strong>Redação nova:</strong> "Commit de partida: o número do commit (7 letras ou mais) de onde o ramo sai. Na prova, ele é o
+  'código antigo' onde se copia o teste novo."</li>
+<li>Certo: "Commit de partida: bd9f6e88". Errado: "Commit de partida: a ponta do ramo na hora de abrir".</li>
+</ul>
+<h3>3. Bug que impede a tarefa: consertar ou parar?</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Bug que <strong>impede</strong> a tarefa é consertado na hora"</td>
+<td>CLAUDE.md:511-512; regras de trabalho:41</td>
+</tr>
+<tr>
+<td>"<strong>Bug que impede a tarefa</strong>: conserte, como parte dela, e diga no relatório."</td>
+<td>implementador.md:53</td>
+</tr>
+<tr>
+<td>"Nenhum agente grava código fora do 'Pode mexer' da sua ordem. Quem precisar, para e pergunta."</td>
+<td>CONSTRUCAO-2026-11-30.md:14</td>
+</tr>
+<tr>
+<td>A trava recusa na entrega todo arquivo fora do "Pode mexer": "o agente acrescentou o que não foi pedido"</td>
+<td>trava, peça 17 (c17:23-25) e peça 22 (c22:36-38)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim (e é uma contradição).</li>
+<li><strong>Jeito 1:</strong> o bug me impede; conserto, mesmo num arquivo fora da lista, e conto na entrega. <strong>Jeito 2:</strong> paro e peço
+  uma ordem nova.</li>
+<li><strong>O que dá errado no jeito 1:</strong> a peça 22 só barra na hora o que é gravado pelas ferramentas de editar. O que é
+  gravado por comando só aparece na entrega, e aí a entrega inteira volta, com o trabalho já feito. Não achei um caso
+  com a trava ligada (ela ainda não está ligada). (erro E02)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (a trava já barra). O texto é que precisa acompanhar.</li>
+<li><strong>Redação nova:</strong> "Bug que impede a tarefa: pare. Escreva o bug em 'Ideias e bugs', com o print, faça commit e avise
+  a gerente. Nada fora do 'Pode mexer', nem para destravar."</li>
+<li>Certo: "Parei: o teste X não roda por causa de um defeito no arquivo Y, que não está no meu 'Pode mexer'."</li>
+<li>Errado: "Consertei de passagem o arquivo Y, que estava quebrado."</li>
+</ul>
+<h3>4. "Na dúvida, pare e pergunte"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<strong>Na dúvida, pare e pergunte</strong> (seção 'Perguntas para o Samuel' do ONDE-PAREI; a gerente leva à Central na hora)."</td>
+<td>implementador.md:127; verificador.md:154; layout.md:127; pesquisador.md:102</td>
+</tr>
+<tr>
+<td>"o agente para e a pergunta vai ao Samuel pela Central"</td>
+<td>CLAUDE.md:689-690</td>
+</tr>
+<tr>
+<td>"Dúvida que a ordem não responde: o serviço para, a pergunta vai pronta no ONDE-PAREI"</td>
+<td>CONSTRUCAO-2026-11-30.md:40</td>
+</tr>
+<tr>
+<td>"<strong>Ir até o fim dentro da alçada.</strong> [...] em vez de parar a cada passo."</td>
+<td>CLAUDE.md:62-64</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> escrevo a pergunta no ONDE-PAREI e continuo o resto até a entrega. <strong>Jeito 2:</strong> paro o serviço e
+  entrego já à gerente, com a pergunta. A frase "ir até o fim dentro da alçada" empurra para o jeito 1, e não diz o que
+  é "a alçada".</li>
+<li><strong>O que já deu errado:</strong> em 22/10, as 8 perguntas de um agente ficaram no ONDE-PAREI dele até a entrega, e o Samuel
+  perguntou "tem alguma coisa para responder já?" (jeito 1). (CLAUDE.md:622-624)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Em parte.</strong> Um aviso automático à gerente quando a seção "Perguntas para o Samuel"
+  muda (a triagem já pôs isso como gancho). Se a dúvida "muda o que vai ser feito" é julgamento.</li>
+<li><strong>Redação nova:</strong> "Se a dúvida muda o que você vai fazer: escreva a pergunta pronta, faça commit e avise a gerente
+  agora. Continue só a parte que não depende da resposta. Dúvida que não muda nada (um nome de variável, a ordem dos
+  passos) você decide e anota."</li>
+<li>Certo: "Avisei a gerente às 14h com a pergunta; continuei só os testes, que não dependem dela."</li>
+<li>Errado: "A pergunta está no ONDE-PAREI" (e nada mais até a entrega, dois dias depois).</li>
+</ul>
+<h3>5. A obra: quais regras ficam suspensas</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Durante essa obra <strong>não valem</strong> as regras de conferir cada item antes do próximo e de uma fase por vez (§10, item 2; regras de 19/10)"</td>
+<td>CLAUDE.md:860-863</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> saem só as duas regras nomeadas (conferir item a item e uma fase por vez). <strong>Jeito 2:</strong> saem também "as
+  regras de 19/10", e as regras de 19/10 nos arquivos dos agentes são: testes no GitHub, um arquivo de teste por vez,
+  velocidade, memória, commit a cada passo <strong>e o teste de reversão</strong>.</li>
+<li><strong>O que dá errado no jeito 2:</strong> o agente dispensa o teste de reversão e a rodada do GitHub "porque é obra". E se a
+  obra ainda vale é outra dúvida, já achada na triagem e ainda sem resposta (contradição X9).</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Não.</strong></li>
+<li><strong>Redação nova:</strong> nomear uma por uma o que sai e o que fica. Ex.: "Durante a obra sai só: conferir cada item antes do
+  próximo; uma fase por vez. Todas as outras continuam, inclusive o teste de reversão e a rodada do GitHub."</li>
+</ul>
+<h3>6. À vista ou escondido</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O que mexe no Windows [...] só conta como pronto quando roda de verdade, à vista, e funciona. <strong>Nada em área de trabalho escondida.</strong>"</td>
+<td>CLAUDE.md:777</td>
+</tr>
+<tr>
+<td>"Podem ficar escondidos: [...] os prints das telas para a Central, o teste que clica em todos os botões, os testes de imagem" · "Caixa ou janela de verdade numa prova escondida: só com o processo inteiro nascido dentro de uma área de trabalho separada"</td>
+<td>skill tela-do-programa, SKILL.md:14-21 e 43-45</td>
+</tr>
+<tr>
+<td>"Testes nunca [...] abrem janela na tela dele"</td>
+<td>regras de trabalho:93-94</td>
+</tr>
+<tr>
+<td>"Print sem aparecer na tela: mover a janela para fora da tela"</td>
+<td>verificador.md:72-74</td>
+</tr>
+<tr>
+<td>Na minha ordem: "nenhuma janela na tela do Samuel"</td>
+<td>ORDEM.md:40</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> "nada escondido" vale para tudo. <strong>Jeito 2:</strong> escondido é o normal; à vista só o que mexe no Windows
+  (a lista da skill). As duas frases convivem, e a do CLAUDE não tem a lista.</li>
+<li><strong>O que já deu errado:</strong> em 25/11 uma prova "escondida" abriu uma caixa na tela dele e o Explorador foi fechado.
+  (erro E21)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Em parte.</strong> A lista do que vai à vista pode ser fechada; decidir se uma prova "mexe
+  no Windows" é julgamento.</li>
+<li><strong>Redação nova:</strong> copiar no CLAUDE a lista da skill (escondido: testes, prints, imagens; à vista: instalar, atualizar,
+  pergunta do Windows, publicar, as janelas do próprio Windows) e trocar "nada escondido" por "o que é da lista à
+  vista nunca vai escondido".</li>
+<li>Certo: "Prova do atualizador à vista, com o Samuel avisado às 10h." Errado: "Prova do atualizador numa área
+    escondida, para não atrapalhar."</li>
+</ul>
+<h3>7. Abrir todas as imagens</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Abra todas as imagens geradas, uma por uma [...] Nunca olhe 'uma amostra'"</td>
+<td>verificador.md:35-38</td>
+</tr>
+<tr>
+<td>"Se são muitas para abrir uma a uma, gere uma folha de contato com todas juntas e abra essa — mas <strong>alguma imagem de cada caso</strong> tem de passar pelos seus olhos."</td>
+<td>skill conferir-testes-visuais, SKILL.md:31-32</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> abro a folha de contato e "alguma imagem de cada caso" (uma amostra). <strong>Jeito 2:</strong> abro cada imagem.
+  A skill, que existe para impedir a amostra, deixa a porta aberta.</li>
+<li><strong>O que já deu errado:</strong> em 30/07, "10 de 10 corretas" olhando uma imagem; seis estavam erradas. Em 07/12, a página 2
+  de um PDF foi dada como quase vazia e estava cheia. (erro C2-conf-2)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim, em parte.</strong> O registro das ferramentas mostra cada imagem aberta; um programa
+  compara com a lista das imagens geradas e diz "abriu 7 de 10". Se a pessoa olhou de verdade, não.</li>
+<li><strong>Redação nova:</strong> "Abra cada imagem, uma por uma. Folha de contato serve para comparar, nunca no lugar. Escreva
+  'Abri N de N'."</li>
+<li>Certo: "Abri as 12 de 12; erradas: 3 e 7." Errado: "Abri a folha de contato e duas de cada livro; parecem certas."</li>
+</ul>
+<h3>8. "O caminho inteiro, com os ajustes de fábrica, até a ferramenta testada"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"levam a página pelo <strong>caminho inteiro do programa</strong>, na ordem do livro novo (dividir → endireitar → cortar → filtro), com os ajustes de fábrica, <strong>até a ferramenta testada</strong>"</td>
+<td>CLAUDE.md:286-288; implementador.md e layout.md:110-112; verificador.md:137-139 (o pesquisador não tem este bloco); skill conferir-testes-visuais:115-119</td>
+</tr>
+<tr>
+<td>"Abra o programa <strong>do zero</strong>, sem caixinhas pré-marcadas nem livro preparado"</td>
+<td>skill tela-do-programa:59; verificador.md:157</td>
+</tr>
+<tr>
+<td>"no estado em que o Kaique os teria (dividido, se o caso pede dividido)"</td>
+<td>CLAUDE.md:796</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim, em dois pontos.</li>
+<li><strong>"Até a ferramenta testada":</strong> jeito 1, paro logo depois dela (ex.: testo o cortar e a foto sai sem filtro); jeito 2,
+  vou até o fim, como sai no PDF.</li>
+<li><strong>"Ajustes de fábrica" e "do zero":</strong> jeito 1, nada marcado; jeito 2, o que o Automático liga de fábrica. E "sem livro
+  preparado" choca com "dividido, se o caso pede".</li>
+<li><strong>O que já deu errado:</strong> a regra nasceu de testes com a folha sem dividir e com o cortar sem endireitar antes
+  (21/10). (erro E26)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Em parte.</strong> Um comando só que leva a página pelo caminho do livro novo, e a legenda
+  de cada foto com o caminho (o formulário hoje só cobra "página" e um número).</li>
+<li><strong>Redação nova:</strong> "Leve a página pelo caminho do livro novo, com o que o programa liga sozinho ao abrir, até o fim
+  (como sai no PDF). Se precisa preparar o livro (dividir à mão), faça na tela, como o Kaique faria, e diga na legenda."</li>
+</ul>
+<h3>9. Em qual ramo se trabalha e onde se junta</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Nunca faz commit no <code>master</code>, a não ser que a gerente peça."</td>
+<td>implementador.md:43-44</td>
+</tr>
+<tr>
+<td>"Antes de começar, confira <code>git log</code> do <code>master</code>" · "<strong>Nunca</strong> junte no <code>master</code>"</td>
+<td>layout.md:39-41</td>
+</tr>
+<tr>
+<td>"<strong>Só a gerente junta as frentes</strong> no <code>master</code>."</td>
+<td>CLAUDE.md:516-517</td>
+</tr>
+<tr>
+<td>"Nada se junta ao <code>fase-1</code> se a prova [...] falhar" · "Antes de qualquer trabalho entrar no <code>fase-1</code>"</td>
+<td>CLAUDE.md:684 e 219</td>
+</tr>
+<tr>
+<td>"junta no <code>fase-1</code>" · "só a gerente junta no <code>fase-1</code>"</td>
+<td>regras de trabalho:11 e 82</td>
+</tr>
+<tr>
+<td>"a pasta principal passa a usar <code>obra-2026-10-26</code>; <code>fase-1</code> fica guardado, intocado, como histórico"</td>
+<td>CONSTRUCAO-2026-11-30.md:71</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> a proibição é do ramo com aquele nome ("master"); no ramo comum de hoje, que tem outro nome, posso.
+  <strong>Jeito 2:</strong> a proibição é do ramo comum, seja qual for o nome. E "juntar no fase-1" hoje mandaria mexer no histórico
+  que ele mandou deixar intocado.</li>
+<li><strong>O que já deu errado:</strong> os dois ramos divergiram por semanas (o passo 0 da construção existe por isso). (erro E20)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (as peças 9 e 18 da trava já barram o ramo comum e a junção).</li>
+<li><strong>Redação nova:</strong> "Você trabalha só no ramo da sua ordem. O ramo comum só a gerente mexe. O fase-1 é histórico:
+  ninguém mexe."</li>
+</ul>
+<h3>10. A investigação espera o "sim" dele?</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"A investigação não grava código [...] Ela <strong>não espera o 'sim'</strong> para começar."</td>
+<td>skill investigar-e-planejar:14-15; CONSTRUCAO-2026-11-30.md:42</td>
+</tr>
+<tr>
+<td>"nenhum agente abre sem ordem de serviço em arquivo <strong>com plano aprovado por ele</strong>"</td>
+<td>CONSTRUCAO-2026-11-30.md:197</td>
+</tr>
+<tr>
+<td>A trava exige em toda ordem um "sim" com a linha do Livro citando a ordem</td>
+<td>trava, peça 12 (c12:17-26)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim (contradição).</li>
+<li><strong>Jeito 1:</strong> abro a investigação sem pedir. <strong>Jeito 2:</strong> toda ordem, inclusive de investigação, precisa do "pode".</li>
+<li><strong>O que dá errado:</strong> com a trava ligada, o jeito 1 é recusado na hora de abrir.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (a peça 12 decide). Falta ele dizer qual vale; o texto acompanha.</li>
+<li><strong>Redação nova (se ele escolher o que a trava faz):</strong> "Toda ordem, inclusive de investigação, abre com o 'pode' dele
+  para aquela ordem."</li>
+</ul>
+<h3>11. "Todo 'está feito' tem prova em imagem"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<strong>Toda pergunta e todo 'está feito' têm prova em imagem</strong>, e a imagem prova exatamente o que o texto diz."</td>
+<td>CLAUDE.md:789; skill perguntar-ao-samuel:34-36</td>
+</tr>
+<tr>
+<td>O formulário recusa toda pergunta sem print</td>
+<td>trava: formulario.py:620-622</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>Jeito 1:</strong> print só quando o assunto aparece na tela ou no livro. <strong>Jeito 2:</strong> print sempre, mesmo quando o assunto
+  é só texto (uma regra, um ramo do git), o que leva a prints que não provam nada (um print de um arquivo de texto).</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (o formulário já confere; é preciso dizer qual dos dois ele cobra).</li>
+<li><strong>Redação nova:</strong> "Quando o assunto se vê na tela ou no livro: print, no modelo do girar. Quando é só texto: a frase
+  literal e o lugar dela valem como prova."</li>
+<li>Certo (regra): "O texto diz 'falha' (arquivo do implementador, linha 105)." Errado: um print do editor de texto
+    mostrando a mesma frase.</li>
+</ul>
+<h3>12. "Cada decisão tocada tem a sua prova de comportamento"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Cada decisão tocada precisa da sua prova de comportamento em <code>tests/test_decisoes.py</code> passando"</td>
+<td>implementador.md:125-126; verificador.md:152-153; layout.md:125-126; pesquisador.md:100-101; CLAUDE.md:683-685</td>
+</tr>
+<tr>
+<td>"rode as provas das decisões (<code>tests/test_decisoes*.py</code>)"</td>
+<td>CLAUDE.md:703 e os 4 agentes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim.</li>
+<li><strong>"Tocada":</strong> jeito 1, as decisões que a ordem lista; jeito 2, toda decisão cujo assunto passa pelos arquivos mexidos.
+  <strong>Onde:</strong> um arquivo só ou qualquer arquivo que comece com esse nome. <strong>Para quem:</strong> o pesquisador não escreve código,
+  mas recebe a mesma frase.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim, em parte:</strong> cada número da seção "Decisões" da ordem tem de aparecer num teste
+  das provas de decisão. Se o teste prova o comportamento, não.</li>
+<li><strong>Redação nova:</strong> "Cada decisão listada na sua ordem tem um teste nas provas de decisão que cita o número dela e
+  confere o que acontece (não o texto da tela). Trabalho que não muda o programa: não se aplica."</li>
+</ul>
+<h3>13. "Rode os testes dos arquivos que tocou"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Antes de entregar, rode as provas das decisões [...] e os testes dos arquivos que tocou"</td>
+<td>CLAUDE.md:703; implementador.md:135; verificador.md:165; layout.md:135; pesquisador.md:110</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. <strong>Jeito 1:</strong> o arquivo de teste com o mesmo nome. <strong>Jeito 2:</strong> todo teste que usa o arquivo
+  mexido. O jeito 1 deixa de fora o teste de outra tela que usa a mesma função (o caso do "novo estragou o que
+  funcionava", erro E17).</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim:</strong> ele acha quais testes usam cada arquivo mexido e dá a lista.</li>
+<li><strong>Redação nova:</strong> "Rode a lista de testes que o comando dá para os seus arquivos (todos os que usam o que você
+  mexeu), um arquivo de teste por vez."</li>
+</ul>
+<h3>14. Relatório em três formatos</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Nunca gravar só o <code>.md</code>. Isso vale para qualquer relatório de teste/conferência"</td>
+<td>CLAUDE.md:92-94; verificador.md:49-51; skill conferir-testes-visuais:91-94</td>
+</tr>
+<tr>
+<td>"Pode mexer: <code>conferencia.md</code> (novo)"</td>
+<td>ORDEM.md:35-36</td>
+</tr>
+<tr>
+<td>"O conferente [...] Só grava o relatório dele."</td>
+<td>CONSTRUCAO-2026-11-30.md:228</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim (contradição). <strong>Jeito 1:</strong> gravo os três (e a trava barra os dois que não estão no "Pode mexer").
+  <strong>Jeito 2:</strong> gravo só o que a ordem lista.</li>
+<li><strong>Caso:</strong> esta conferência. Segui a ordem e gravei só o arquivo de texto, então ele não abre este relatório no
+  Acrobat até alguém gerar os outros dois.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (o "Pode mexer" da ordem de relatório pode trazer os três).</li>
+<li><strong>Redação nova:</strong> "Ordem que pede relatório lista no 'Pode mexer' os três arquivos (texto, página e PDF)."</li>
+</ul>
+<h3>15. "Se qualquer número piorar, volta atrás — ou não volta sozinho"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"reverter se qualquer número piorar. Se parecer valer a pena mesmo assim, <strong>não reverter sozinho</strong>"</td>
+<td>CLAUDE.md:299-303 e 427-429; skill conferir-testes-visuais:131-132</td>
+</tr>
+<tr>
+<td>"Número que não pega o pior defeito não pode dar veredito."</td>
+<td>CLAUDE.md:164-165</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. <strong>Jeito 1:</strong> volto atrás sempre que um número piora. <strong>Jeito 2:</strong> eu decido que vale a pena e
+  mostro os dois. Quem decide "vale a pena", e quais números contam, não está escrito.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Em parte:</strong> se algum número piorou e os dois resultados estão no relatório, sim.
+  Se valia a pena, não.</li>
+<li><strong>Redação nova:</strong> "Se algum número piorou, nunca entregue calado: mostre os dois resultados e diga qual piorou.
+  Quem decide se fica é ele."</li>
+</ul>
+<h3>16. "Bug de imagem: sem medida possível, escreva a ressalva"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Se não existir medida possível, isso vira <strong>ressalva escrita</strong>, nunca silêncio."</td>
+<td>CLAUDE.md:252-254; implementador.md:106-107; layout.md:106-107</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. <strong>Jeito 1:</strong> tentei e não achei medida, então escrevo a ressalva (saída fácil). <strong>Jeito 2:</strong> só
+  quando a medida é impossível de verdade, e digo por quê.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Não.</strong></li>
+<li><strong>Redação nova:</strong> "Sem medida, a ressalva diz as medidas que você tentou e por que nenhuma pega o defeito, e a
+  conferência dele passa a ser de olho, com a página do gabarito."</li>
+</ul>
+<h3>17. Uma pergunta por mensagem, ou lista?</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"no máximo uma pergunta, de preferência 'sim ou não'"</td>
+<td>CLAUDE.md:72; skill perguntar-ao-samuel:18</td>
+</tr>
+<tr>
+<td>"<strong>Lista numerada curta quando há várias decisões</strong>, uma linha por decisão"</td>
+<td>skill perguntar-ao-samuel:19-21</td>
+</tr>
+<tr>
+<td>"uma pergunta por vez"</td>
+<td>regras de trabalho:174; skill central:69-70</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim (duas linhas seguidas da mesma skill dizem coisas diferentes). <strong>Jeito 1:</strong> uma pergunta, espero.
+  <strong>Jeito 2:</strong> várias numeradas de uma vez.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Não.</strong></li>
+<li><strong>Redação nova:</strong> "Uma pergunta por mensagem. Exceção: quando há várias decisões pequenas já com a sugestão, uma
+  lista numerada curta, uma por linha, para ele responder 'sim a todos' ou por número."</li>
+</ul>
+<h3>18. "Nunca lombada, capa ou contracapa de couro/papelão"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<strong>Só páginas que vão ser impressas:</strong> nunca lombada, capa ou contracapa de couro/papelão."</td>
+<td>implementador.md:114; verificador.md:141; layout.md:114</td>
+</tr>
+<tr>
+<td>"Fora: lombada, capa e contracapa de couro ou papelão (o lado de fora do livro). Folha de rosto e guardas impressas valem."</td>
+<td>CLAUDE.md:291-293; skill conferir-testes-visuais:109-111</td>
+</tr>
+<tr>
+<td>O filtro "estraga capas coloridas [...] o título azul virou vermelho no livro de teste"</td>
+<td>CLAUDE.md:463-466</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. <strong>Jeito 1:</strong> nenhuma capa. <strong>Jeito 2:</strong> só capa de couro ou papelão; a capa de papel impressa (que
+  é justamente o caso do título azul) vale. O "de couro/papelão" pode ser lido como valendo só para a contracapa.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim:</strong> uma marca "não se imprime" em cada página do gabarito, e o comando recusa.</li>
+<li><strong>Redação nova:</strong> "Vale toda página que sai no livro novo, inclusive capa de papel impressa. Não vale: o que é de
+  couro, pano ou papelão (lombada, capa dura). Na dúvida, a marca do gabarito decide."</li>
+</ul>
+<h3>19. Grave ou pequeno: "regra em dois lugares"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<strong>Grave:</strong> [...] deixa a regra em dois lugares." · "<strong>Pequeno:</strong> só o que o Kaique nunca veria (aparece só lendo o código)."</td>
+<td>skill criticar-plano:48-52</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim (contradição dentro da skill). Regra escrita em dois lugares só aparece lendo o código: pela
+  segunda frase é pequeno, pela primeira é grave.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Não.</strong></li>
+<li><strong>Redação nova:</strong> "Pequeno é o que o Kaique nunca veria <strong>e</strong> não é nenhum dos graves acima."</li>
+</ul>
+<h3>20. "Rodada já conferida não volta a ser criticada"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Uma lista ou receita que já passou por conferência e teve o 'sim' dele não volta a ser criticada"</td>
+<td>skill criticar-plano:41-42</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. <strong>Jeito 1:</strong> nem a versão nova, mudada depois, é criticada. <strong>Jeito 2:</strong> só o mesmo texto, sem
+  mudança.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim:</strong> a marca do texto, como a trava já faz com a ordem depois do "pode" (peça 21).</li>
+<li><strong>Redação nova:</strong> "O mesmo texto que teve o 'sim' dele não volta. O que mudou depois do 'sim' é criticado, só na
+  parte que mudou."</li>
+</ul>
+<h3>21. "Commit e push a cada passo"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<strong>Commit e push a cada passo</strong> no seu ramo, e mantenha um <code>ONDE-PAREI.md</code>"</td>
+<td>implementador.md:102-103; verificador.md:129-130; layout.md:102-103; pesquisador.md:88-89; regras de trabalho:85</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim, pouco. "Passo" pode ser cada passo do plano (às vezes horas) ou cada arquivo terminado.</li>
+<li><strong>O que já deu errado:</strong> o limite de uso derrubou agentes três vezes com trabalho sem guardar. (erro E23)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim, em parte</strong> (o porteiro já acusa trabalho sem commit e push no fim; o intervalo
+  pode ser cobrado pelo tempo entre os commits).</li>
+<li><strong>Redação nova:</strong> "Commit e push sempre que um arquivo ficar pronto, e nunca mais de 30 minutos sem."</li>
+</ul>
+<h3>22. "Confira também o que já funcionava ao redor"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O verificador confere também o que já funcionava <strong>ao redor</strong> (clicando, nos trabalhos de tela)"</td>
+<td>CLAUDE.md:704; os 4 agentes (verificador.md:166)</td>
+</tr>
+<tr>
+<td>"(os outros botões da mesma tela, o desfazer, a prévia)"</td>
+<td>skill tela-do-programa:57-58</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. Só a skill diz o que é "ao redor"; o CLAUDE e os agentes não.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Não.</strong></li>
+<li><strong>Redação nova:</strong> copiar a lista da skill para onde a regra aparece.</li>
+</ul>
+<h3>23. "Confira clicando no programa e olhando o PDF" em trabalho que não muda o programa</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"na entrega, confira clicando e olhando o PDF, e diga se criou problema novo"</td>
+<td>CLAUDE.md:706-708; os 4 agentes (verificador.md:168)</td>
+</tr>
+<tr>
+<td>O formulário exige que a seção fale do PDF e do antes e depois, ou diga "nada muda", em todo trabalho</td>
+<td>trava: formulario.py:73 e 367-372</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. Em trabalho de regras, de pesquisa ou de Central: jeito 1, abro o programa mesmo assim; jeito 2,
+  "não se aplica". O formulário aceita qualquer texto com as palavras certas. (erro E12: confere o texto, não o que
+  acontece)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Em parte.</strong></li>
+<li><strong>Redação nova:</strong> "Trabalho que não muda nenhum arquivo do programa escreve 'nada muda para quem usa nem no PDF:
+  nenhum arquivo do programa mudou' — e um programa confere que nenhum mudou."</li>
+</ul>
+<h3>24. Quem manda quando dois textos discordam</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O que ele [o CLAUDE] disser em contrário ao plano, vale o plano."</td>
+<td>CLAUDE.md:17-18</td>
+</tr>
+<tr>
+<td>"Se este plano e o CLAUDE.md disserem coisas diferentes, vale este plano"</td>
+<td>CONSTRUCAO-2026-11-30.md:20</td>
+</tr>
+<tr>
+<td>"Se este arquivo e o CLAUDE.md discordarem, vale o CLAUDE.md." (e este arquivo tem as decisões mais novas)</td>
+<td>regras de trabalho:5</td>
+</tr>
+<tr>
+<td>"Quando duas decisões dele se contradizem, vale a mais recente."</td>
+<td>CLAUDE.md:863-864</td>
+</tr>
+<tr>
+<td>Cada bloco datado dos agentes: "valem sobre o que estiver diferente acima"</td>
+<td>ex.: implementador.md:85</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. Entre o plano definitivo e o plano da construção, nenhum texto diz quem manda; e o resumo da
+  memória, que tem o mais novo, perde para o CLAUDE, que tem o mais velho. (já achada pela triagem, contradição X10,
+  sem resposta)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Não.</strong></li>
+<li><strong>Redação nova:</strong> uma linha só, num lugar só: "Em conflito, vale nesta ordem: a ordem de serviço; a decisão mais nova
+  do Livro; o plano da construção; o plano definitivo; o CLAUDE."</li>
+</ul>
+<h3>25. "Não rode o teste de velocidade completo no PC"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Não rode o <code>teste_velocidade.py</code> <strong>completo</strong> no PC"</td>
+<td>implementador.md:96-98; verificador.md:123-125; layout.md:96-98; pesquisador.md:82-84</td>
+</tr>
+<tr>
+<td>"rode o teste de velocidade [...] e compare com a última medição guardada"</td>
+<td>verificador.md:29-31; CLAUDE.md:427</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. <strong>Jeito 1:</strong> um pedaço dele no PC pode. <strong>Jeito 2:</strong> nada de velocidade no PC; só o filtro do
+  GitHub. (o texto velho é da contradição X1, que ele já resolveu)</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (uma permissão que não deixa o agente rodar esse arquivo no PC).</li>
+<li><strong>Redação nova:</strong> "Velocidade só no GitHub, pelo filtro. No PC, nenhuma medida de velocidade: quem mede é a gerente,
+  no fim da fase."</li>
+</ul>
+<h3>26. Onde o conferente grava o relatório dele</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O relatório dele vai para o ramo de quem construiu, numa subpasta da pasta do trabalho"</td>
+<td>trava: formulario.py:28-31</td>
+</tr>
+<tr>
+<td>"a filha continua em cópia e ramo próprios; o que divide é só a pasta do relatório"</td>
+<td>CONSTRUCAO-2026-11-30.md:213; trava, peça 9 (c09:47-55)</td>
+</tr>
+<tr>
+<td>"O conferente é sempre agente novo. [...] Só grava o relatório dele."</td>
+<td>CONSTRUCAO-2026-11-30.md:228</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim (contradição). <strong>Jeito 1:</strong> gravo no ramo de quem construiu. <strong>Jeito 2:</strong> gravo no meu ramo, na
+  mesma pasta. A peça 9 recusa o jeito 1.</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (as peças 9 e 17 decidem; o formulário é que diz o contrário).</li>
+<li><strong>Redação nova:</strong> "O conferente grava só o relatório dele, na pasta do trabalho, no ramo próprio."</li>
+</ul>
+<h3>27. O esforço do conferente: médio ou alto?</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O conferente usa Opus 5.5 com esforço alto quando critica plano"</td>
+<td>skill criticar-plano:9-10</td>
+</tr>
+<tr>
+<td>"conferir (verificador) — Opus 5.5 — médio" · "criticar o plano — alto"</td>
+<td>CONSTRUCAO-2026-11-30.md:56 e 58</td>
+</tr>
+<tr>
+<td>"O conferente [...] confere o plano [...] e depois a entrega."</td>
+<td>CONSTRUCAO-2026-11-30.md:228</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim. Se o mesmo conferente faz as duas coisas, com qual esforço ele abre? O esforço é fixado na hora de
+  abrir (a trava confere, peça 3).</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Sim</strong> (peça 3).</li>
+<li><strong>Redação nova:</strong> "Conferir plano e conferir entrega são duas ordens, cada uma com o seu esforço (plano: alto;
+  entrega: médio)."</li>
+</ul>
+<h3>28. "Toda função automática tem botão de ligar e desligar"</h3>
+<table>
+<thead>
+<tr>
+<th>O que está escrito</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<strong>Toda função automática tem botão de ligar e desligar</strong> (regra 8 do plano)."</td>
+<td>layout.md:53; regras de trabalho:43; skill tela-do-programa:68</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ambígua?</strong> Sim, pouco. <strong>Jeito 1:</strong> cada etapa do Automático. <strong>Jeito 2:</strong> tudo o que o programa faz sozinho,
+  inclusive o que só calcula para mostrar (ex.: achar o ângulo na análise).</li>
+<li><strong>Um programa pode conferir?</strong> <strong>Em parte</strong> (já há um teste que cobra uma promessa para cada botão; falta a lista do
+  que é "automático").</li>
+<li><strong>Redação nova:</strong> "Toda etapa que muda a página sem o Kaique clicar nela tem caixinha de ligar e desligar."</li>
+</ul>
+<hr />
+<h2>As regras escritas em mais de um lugar, com palavras diferentes</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>A regra</th>
+<th>O que muda de um lugar para outro</th>
+<th>Onde</th>
+<th>Já conhecida?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Teste de reversão</td>
+<td>"falha" (agentes) × "acusa o defeito" (CLAUDE) × campo da ordem com "commit de partida" × nenhum campo no formulário</td>
+<td>item 1</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Páginas do antes e depois</td>
+<td>"todos os PDFs" × "páginas-gabarito daquele item" × "do tipo do problema"</td>
+<td>CLAUDE.md:169 e 430-431; verificador.md:32-34; skill conferir-testes-visuais:103-105; CONSTRUCAO:36</td>
+<td>X3; ele respondeu depois (30/11); texto velho ficou</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Quantos agentes ao mesmo tempo</td>
+<td>"no máximo dois" × "3 a 4" × "dois implementadores + verificador" × "sem número fixo"</td>
+<td>CLAUDE.md:715; regras de trabalho:87 e 156; CONSTRUCAO:38 e 203</td>
+<td>X6; resolvida (30/11, Adendo 1); texto velho ficou</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>O ramo comum</td>
+<td>"master" × "fase-1" × "ramo único"</td>
+<td>item 9</td>
+<td>X5 em parte; o ramo único é novo</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Velocidade no PC</td>
+<td>"rode o teste de velocidade" × "não rode completo no PC"</td>
+<td>item 25</td>
+<td>X1; resolvida; texto velho</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Conjunto inteiro dos testes</td>
+<td>"rode <code>pytest tests -q</code>" × "só um arquivo por vez no PC"</td>
+<td>verificador.md:27; implementador.md:28; layout.md:58 × blocos de 19/10</td>
+<td>X2; resolvida; texto velho</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Como se grava na Central</td>
+<td>"fonte → script → gravação em lote" e "atualizar sempre por esse caminho" × "esse caminho está parado desde 26/10"</td>
+<td>CLAUDE.md:563-566 e 612-613 × skill central:31-32</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Arquivo das provas de decisão</td>
+<td>um arquivo só × "todos com esse começo de nome"</td>
+<td>item 12</td>
+<td>nova (pequena)</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Agente de tela mexe no processamento?</td>
+<td>"só mexe em ui/; não escreva em core/" × "só os arquivos de core/ nomeados na ordem"</td>
+<td>layout.md:36-38 × skill tela-do-programa:64-65</td>
+<td>resolvida por ele em 19/11; texto velho</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Uma pergunta ou lista</td>
+<td>item 17</td>
+<td>item 17</td>
+<td>parecida com a X11 da triagem</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>À vista ou escondido</td>
+<td>item 6</td>
+<td>item 6</td>
+<td>X8; resolvida; o CLAUDE ficou com o texto velho</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Quem investiga</td>
+<td>"agente novo, só de investigação" × "o agente de trabalho faz o serviço inteiro"</td>
+<td>CONSTRUCAO:42 × CONSTRUCAO:226</td>
+<td>o Adendo 4 tirou o passo 5, mas o 2.5 ficou com o texto velho; nova</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Quem escreve "pronto para conferir"</td>
+<td>"o Claude Code pode escrever" × "quem escreve isso é o verificador"</td>
+<td>CLAUDE.md:181 × implementador.md:36-37</td>
+<td>resolvida por ele em 19/11; texto velho</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>Quando o agente de tela começa</td>
+<td>"só começa quando o Samuel entregar o plano de layout"</td>
+<td>layout.md:13-18; CLAUDE.md:508-509</td>
+<td>vencida (V1 da triagem)</td>
+</tr>
+</tbody>
+</table>
+<h2>As regras que se contradizem</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Uma diz</th>
+<th>A outra diz</th>
+<th>Itens</th>
+<th>Já conhecida?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>conserte na hora o bug que impede a tarefa</td>
+<td>nada fora do "Pode mexer"; a trava recusa</td>
+<td>3</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>a investigação não espera o "sim"</td>
+<td>nenhuma ordem sem o "sim"; a trava recusa</td>
+<td>10</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>todo relatório em três formatos</td>
+<td>a ordem deixa gravar só o texto</td>
+<td>14</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>nada em área escondida</td>
+<td>prova escondida numa área separada; print fora da tela</td>
+<td>6</td>
+<td>X8 (resolvida; texto velho)</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>no máximo dois agentes</td>
+<td>sem número fixo</td>
+<td>R3</td>
+<td>X6 (resolvida; texto velho)</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>rode o teste novo numa cópia à parte do código antigo</td>
+<td>a trava barra gravar, pelas ferramentas de editar, fora da cópia da ordem</td>
+<td>1</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>o relatório do conferente vai no ramo de quem construiu</td>
+<td>cada ordem tem ramo próprio; a trava recusa o ramo da outra</td>
+<td>26</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>regra em dois lugares é grave</td>
+<td>o que só aparece lendo o código é pequeno</td>
+<td>19</td>
+<td>nova</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>durante a obra, não valem as regras de 19/10</td>
+<td>um passo por vez; teste de reversão sempre</td>
+<td>5</td>
+<td>X9 (sem resposta)</td>
+</tr>
+</tbody>
+</table>
+<p>Fora destas, a triagem já tinha a X10 (quem manda; item 24) e a V2 (o aviso da moldura dourada "até a Fase 1 ficar
+pronta", verificador.md:43-48, que pode estar vencido). Não refiz a triagem.</p>
+<h2>Regras que pareciam ambíguas e não são (descartadas, para não dar falso alarme)</h2>
+<ul>
+<li>"Memória: leia [...] se a pasta já existir no fase-1" (os 4 agentes): o nome do ramo é velho, mas os dois jeitos de
+  ler levam a ler a memória. Não dá erro.</li>
+<li>"Nunca 'APROVADO'": um jeito só.</li>
+<li>"'Não se aplica: motivo' vale": o programa diz o que é motivo (10 letras ou mais) e a "trapaça" já está na tabela de
+  erros.</li>
+<li>"Agente não abre agente": um jeito só, e a ferramenta já foi tirada dos agentes.</li>
+<li>"Apagar só o que você criou nesta tarefa": um jeito só; o cuidado com as ligações de pasta está escrito.</li>
+<li>"Publicar só com o 'sim' dele àquela publicação" (skill publicar): um jeito só; o comando confere o resto sozinho.</li>
+</ul>
+<h2>O que não consegui ler ou decidir</h2>
+<ul>
+<li><strong>Não rodei nada</strong>: é conferência só de leitura. Onde digo "a trava recusaria", li o código da peça; não rodei a
+  trava (ela ainda não está ligada).</li>
+<li><strong>Da trava, li as 23 peças e o formulário da entrega.</strong> Não li as partes comuns que elas usam (a leitura da ordem, as
+  marcas, a fila, o porteiro, o pacote do pedido): uma exigência escrita só lá pode ter ficado de fora.</li>
+<li><strong>A skill "ordem de serviço e entrega" ainda não existe</strong> (ficou para depois da trava, Adendo 6). Não deu para ler.</li>
+<li><strong>Não li o estado atual e o plano definitivo</strong>, que o arquivo do verificador manda ler primeiro: a ordem limitou a
+  leitura aos lugares da lista. Uma regra que só esteja lá ficou de fora.</li>
+<li><strong>A conta é à mão</strong> (lista abaixo); a margem é de uns 10%. As 28 ambíguas e as listas de repetidas e de
+  contradições foram conferidas uma por uma no arquivo e na linha.</li>
+<li><strong>Sem prints</strong>: o assunto é texto, então usei a frase literal e o lugar como prova (é o jeito 1 do item 11; se ele
+  escolher o jeito 2, este relatório volta).</li>
+<li><strong>Só o arquivo de texto</strong>: a ordem deixa gravar só ele (item 14). Também não mantive um "onde parei" à parte, pelo
+  mesmo motivo; o andamento está nos commits.</li>
+<li><strong>Não decidi nenhuma das 28.</strong> A redação nova de cada uma é sugestão; quem escolhe é ele.</li>
+</ul>
+<h2>Como contei (regras lidas por lugar)</h2>
+<table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>Regras lidas (cerca de)</th>
+<th>Ambíguas que aparecem ali</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLAUDE (864 linhas)</td>
+<td>160</td>
+<td>1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 22, 23, 24, 25</td>
+</tr>
+<tr>
+<td>implementador</td>
+<td>48</td>
+<td>1, 3, 4, 8, 9, 12, 13, 16, 18, 21, 22, 23, 24, 25</td>
+</tr>
+<tr>
+<td>verificador</td>
+<td>55</td>
+<td>1, 4, 6, 7, 8, 12, 13, 14, 18, 21, 22, 23, 24, 25</td>
+</tr>
+<tr>
+<td>layout</td>
+<td>44</td>
+<td>1, 4, 8, 9, 12, 13, 16, 18, 21, 22, 23, 24, 25, 28</td>
+</tr>
+<tr>
+<td>pesquisador</td>
+<td>38</td>
+<td>4, 12, 13, 21, 22, 23, 24, 25</td>
+</tr>
+<tr>
+<td>regras de trabalho (memória)</td>
+<td>70</td>
+<td>1, 3, 6, 9, 17, 21, 24, 28</td>
+</tr>
+<tr>
+<td>7 skills</td>
+<td>172</td>
+<td>1, 6, 7, 8, 10, 11, 14, 15, 17, 18, 19, 20, 22, 27, 28</td>
+</tr>
+<tr>
+<td>modelo da ordem e regras do plano da construção</td>
+<td>42</td>
+<td>1, 2, 3, 4, 9, 10, 24, 26, 27</td>
+</tr>
+<tr>
+<td>trava: 23 peças (91 frases de recusa)</td>
+<td>60</td>
+<td>1, 2, 3, 9, 10, 26, 27</td>
+</tr>
+<tr>
+<td>trava: formulário da entrega</td>
+<td>43</td>
+<td>1, 11, 23, 26</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>cerca de 730</strong> (cerca de 500 sem as cópias)</td>
+<td><strong>28</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Os quatro arquivos de agente repetem os mesmos blocos datados (cerca de 30 regras cada); o resumo da memória e as
+skills repetem boa parte do CLAUDE. Por isso a diferença entre 730 e 500.</p>
+<h2>Decisões que esta conferência cumpre, e como</h2>
+<ul>
+<li><strong>D-986</strong> — "eu quero que pode um conferente para ver as regras ambiguas" · "e elas estão em lugares diferentes né,
+  nas travas, nas skills". Cumprida: li o CLAUDE, os quatro agentes, as 7 skills, o modelo da ordem, as 23 peças e o
+  formulário da trava, e as regras de trabalho; cada achado tem a frase literal, o arquivo e a linha, os dois jeitos, o
+  caso, se um programa confere e a redação nova; a mesma regra em vários lugares está nas tabelas R e C.</li>
+<li><strong>D-937 e D-977</strong> (os erros de quem confere: caçar truque, dar como conferido sem prova, acreditar no que o texto diz,
+  falso alarme). Como evitei: procurei erro de leitura, não truque; cada "conferido" tem o lugar; onde não rodei, disse
+  que não rodei; as regras que pareciam ambíguas e não são estão listadas à parte.</li>
+<li><strong>D-962 e D-963</strong> (regras viram skill, trava ou teste): a coluna "um programa pode conferir?" de cada item diz qual
+  das três serve.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 08/12/2026 às 20:25</p>
+</body>
+</html>
