@@ -1013,3 +1013,7 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 09/12/2026 | **O conferente grava só o relatório dele, no ramo dele (D-999).** Ele: "ok" | chat | Samuel |
 | 09/12/2026 | **Não há mais conferente de plano; o conferente da entrega, esforço alto, procura se faz o que foi pedido e problema com caso concreto (D-1000).** Ele: "não vai ter mais conferente de plano" · "ele tem que alem de procurar problemas que estão no codigo ver se ele realmente entrega o que foi pedido" | chat | Samuel |
 | 09/12/2026 | **Volta de conserto: a primeira com o mesmo agente; da segunda em diante, agente novo (D-1001).** Ele: "sua sugestão" | chat | Samuel |
+| 09/12/2026 | **Rodar escondido e testar com peça de mentira são duas regras; peça de mentira nunca é prova (D-1002).** Ele: "no caso são duas coisas diferentes, rodar o programa escondido é uma coisas, e não rodar as coisas de mentira é outra né" · "ok" | chat | Samuel |
+| 09/12/2026 | **Abrir cada imagem, e a trava conta as que foram abertas (D-1003).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **A foto da página faz o caminho escrito para ela (D-1004).** Ele: "ok" | chat | Samuel |
+| 09/12/2026 | **Todo "está feito" com prova; a ordem diz qual tipo de prova (D-1005).** Ele: "mas onde vai especificar qual a prova que precisa?" · "ok" | chat | Samuel |
