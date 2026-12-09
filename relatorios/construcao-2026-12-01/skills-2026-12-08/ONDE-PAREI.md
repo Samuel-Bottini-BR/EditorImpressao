@@ -257,7 +257,7 @@ D-1004), `provar-arrasto-da-linha` (o "ao redor", D-1015).
 | D-1000 (o texto aprovado) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:14` |
 | D-1000 (sem crítica; a sequência) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:84` e `:87` |
 | D-1000 (sem crítica, aponta) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:83` |
-| D-1000 (conferente com esforço alto) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:106` |
+| D-1000 (conferente com esforço alto) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:108` |
 | D-1001 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:89` |
 | D-1002, regra 1 | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:12` |
 | D-1002, regra 2 | `sem-gambiarra` | `.claude/skills/sem-gambiarra/SKILL.md:96` |
@@ -277,7 +277,7 @@ D-1004), `provar-arrasto-da-linha` (o "ao redor", D-1015).
 | D-1014 (gambiarra segura a entrega) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:41` |
 | D-1015 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:43` |
 | D-1015 (aponta) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:59` |
-| D-1015 (na ordem do conferente) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:105` |
+| D-1015 (na ordem do conferente; D-1025: a linha "Lista ao redor" no Guia de leitura) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:106` |
 | D-1016 (saiu o liga e desliga) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:62` (a seção, sem a linha) |
 | D-1017 ("Perguntas" vazia) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:151` |
 | D-1017 (escolha não mandada) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:47` |
@@ -357,10 +357,10 @@ conferente e para o Samuel.
 
 ## Ressalvas
 
-1. **"Páginas de teste" como seção `## Páginas de teste`.** A ordem da volta 3 da trava (B11) diz "o campo 'Páginas de
+1. **(Resolvida em 09/12, D-1025: é a seção `## Páginas de teste`.) "Páginas de teste" como seção.** A ordem da volta 3 da trava (B11) diz "o campo 'Páginas de
    teste'", sem dizer se é seção ou linha. Escrevi como seção, igual aos outros campos. Se a trava ler de outro jeito, a
    skill tem de mudar (a skill diz que vale o programa).
-2. **Onde vai o caminho da lista "ao redor" na ordem do conferente (D-1015):** nem o Livro nem a ordem da trava dizem
+2. **(Resolvida em 09/12, D-1025: linha `- **Lista ao redor:** <caminho>` dentro de `## Guia de leitura`, peça 30 da trava.) Onde vai o caminho da lista "ao redor" (D-1015):** nem o Livro nem a ordem da trava dizem
    o campo. A skill diz só "o caminho da lista", sem campo. A gerente precisa acertar isso com a trava.
 3. **O tipo 13 da gambiarra ("esperar um tempo fixo") não tem caso no projeto.** A ordem pede "cada um com o exemplo
    do projeto que a decisão traz", mas a linha da D-1014 não traz exemplos; os outros 12 vieram de casos anotados (com
@@ -395,6 +395,15 @@ conferente e para o Samuel.
 ## Commit
 
 `60cf0716` (item 7) e o commit deste item 8 (o último do ramo `skills-2026-12-08`).
+
+## Item 9 do plano (acertos da gerente, D-1025, 09/12)
+
+1. `investigar-e-planejar`: saíram as linhas com os dados do computador (Python 3.14, GTX 1650, notebook do Kaique);
+   no lugar, o apontador para o CLAUDE.md §3 (linha 51).
+2. `ordem-de-servico`: "Páginas de teste" confirmada como seção própria; na ordem do conferente, a lista "ao redor" vai
+   na linha `- **Lista ao redor:** <caminho do arquivo>` dentro de `## Guia de leitura` (peça 30 da trava); "Papel do
+   agente" leva só o nome do papel, sem "(novo)" (a trava compara o nome inteiro) (linha 73).
+3. `quick_validate`: "Skill is valid!" nas duas.
 
 ## Perguntas para o Samuel
 

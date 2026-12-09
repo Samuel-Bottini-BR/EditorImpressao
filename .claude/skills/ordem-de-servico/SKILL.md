@@ -38,7 +38,7 @@ motivo" vale.
 | `## Pode mexer` | um caminho por linha, `` - `caminho` `` (explicação depois, se quiser), a partir da pasta do projeto (sem disco, sem `..`, sem `*` no começo); arquivo que ainda não existe com `novo:` na frente |
 | `## Não pode mexer` | pastas, telas, decisões e testes antigos que não podem mudar |
 | `## Prova que falha antes e passa depois` | o nome do teste, o commit de partida e a linha do tipo de prova (abaixo) |
-| `## Páginas de teste` | só quando a ordem muda arquivo do programa: as páginas e quais devem mudar (abaixo) |
+| `## Páginas de teste` | uma seção própria, só quando a ordem muda arquivo do programa: as páginas e quais devem mudar (abaixo) |
 | `## O que o Samuel vê` | antes e depois, passo a passo; o que muda (ou não) no PDF |
 | `## Cabeçalho` | as sete linhas (abaixo) |
 | `## Decisões` | uma por linha, `- D-nnn`; as palavras dele quem escreve é o `montar` (abaixo) |
@@ -70,7 +70,8 @@ páginas são as do gabarito do tipo do problema (D-890). O que o agente faz com
 
 **O Cabeçalho**, uma linha cada, `- **Rótulo:** valor`, em qualquer ordem:
 
-- **Papel do agente**, **Tipo de serviço**, **Cópia de trabalho** (o caminho inteiro), **Ramo** (o ramo próprio do
+- **Papel do agente** (só o nome do papel, ex.: `implementador`, sem "(novo)" nem outra coisa: a trava compara o nome
+  inteiro), **Tipo de serviço**, **Cópia de trabalho** (o caminho inteiro), **Ramo** (o ramo próprio do
   agente, nunca o ramo único: D-930), **Modelo**, **Esforço** (tabela 2.9 do plano da construção);
 - **Commit de partida:** o número do commit (7 letras ou mais) de onde o ramo sai (D-989).
 
@@ -102,7 +103,8 @@ e guarda só no ramo da linha "Ramo:" da ordem dele (D-999). A gerente preenche:
 - `## Continua a ordem`: a ordem do trabalho conferido;
 - `## Pode mexer`: os três arquivos do relatório, com o caminho inteiro;
 - **Ramo:** um ramo próprio do conferente, nunca o de quem construiu;
-- o caminho da lista "ao redor" que a trava gravou na entrega (D-1015; a trava recusa sem ela);
+- a lista "ao redor" que a trava gravou na entrega (D-1015), numa linha dentro de `## Guia de leitura`:
+  `- **Lista ao redor:** <caminho do arquivo>` (a trava confere essa linha, peça 30);
 - **Papel do agente:** `verificador`; **Modelo:** Opus 5.5; **Esforço:** alto (D-1000);
 - **Tipo de serviço:** o do trabalho conferido (D-937).
 

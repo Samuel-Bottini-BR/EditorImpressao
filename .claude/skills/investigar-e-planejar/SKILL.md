@@ -48,8 +48,8 @@ A pergunta e o conserto são sempre sobre **a ferramenta inteira**, nunca sobre 
 - **Resuma com as próprias palavras.** Pode citar arquivo, função e trecho curto para localizar.
 - **Diga a licença** de cada coisa (GPL, AGPL, LGPL, Apache, BSD, MIT...) e o que ela obriga. Desde 17/09/2026 o
   Samuel liberou incorporar GPL, mas a licença tem de estar escrita.
-- **Diga se roda aqui e no notebook do Kaique:** Windows, Python 3.14 (nunca sugerir outra versão), GTX 1650 de 4 GB
-  sem tensor cores; o notebook do Kaique é um i5-1235U com 32 GB e vídeo integrado Iris Xe, sem placa dedicada.
+- Os dados dos dois computadores (o do Samuel e o notebook do Kaique, onde o programa tem que rodar) estão no
+  CLAUDE.md, §3: confira se a solução roda nos dois.
 - **Separe o que foi lido na fonte do que é dedução sua.**
 - **Peça de fora que vamos usar** (Velopack, uma função do Windows, o PowerShell, uma biblioteca): leia a documentação
   e, se não bastar, o código dela, e escreva o que ela faz em cada caso que usamos (deu certo, falhou, a pessoa disse
