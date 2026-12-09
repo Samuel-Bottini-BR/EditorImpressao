@@ -55,8 +55,8 @@ de verdade, à vista, e funcionando (D-767).
 ## Item de tela: a prova
 
 - Pilote a **janela real** e tire prints; o print mostra exatamente o que a frase diz.
-- Confira também o que já funcionava ao redor (os outros botões da mesma tela, o desfazer, a prévia), não só o item
-  novo (regra do Samuel de 03/11/2026, "coisas novas não podem criar novos problemas").
+- Confira também o que já funcionava ao redor, não só o item novo (regra do Samuel de 03/11/2026, "coisas novas não
+  podem criar novos problemas"); o que é "ao redor" e como se confere: skill `conferir-a-entrega` (D-1015).
 - Abra o programa **do zero**, sem caixinhas pré-marcadas nem livro preparado, como o Kaique abriria.
 
 ## Quem mexe numa tela
@@ -66,7 +66,6 @@ de verdade, à vista, e funcionando (D-767).
   serviço (D-796).
 - **Toda área de clicar ou arrastar tem pista visual** (cursor, alça, contorno): em 22/09/2026 um arrasto "não
   funcionava" só porque ninguém via onde clicar.
-- **Toda função automática tem botão de ligar e desligar.**
 - **A interface nunca congela:** processamento em `QThread`, com barra de progresso e cancelar que funciona.
 - **Português do Brasil, sem jargão** (o Kaique vê "Força do preto", nunca "Sauvola"); textos com acento; **nenhum
   emoji em rótulo** (quebrou no Windows numa versão anterior). PySide6, nunca tkinter nem customtkinter.

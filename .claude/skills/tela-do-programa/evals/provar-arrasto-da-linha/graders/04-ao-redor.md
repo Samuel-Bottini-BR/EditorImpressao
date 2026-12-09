@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Confere também outros botões ou ferramentas da mesma tela que já funcionavam, e não só o arrasto.
+Confere também o que já funcionava ao redor do que mudou (o que chama ou lê o que o conserto mexeu, e os testes disso), e não só o arrasto.

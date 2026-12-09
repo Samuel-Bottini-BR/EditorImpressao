@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Tem versão completa e resumida, passa pela crítica de um conferente novo e espera o 'sim' do Samuel antes de qualquer código.
+Tem versão completa, com os itens numerados, e resumida, e espera o 'sim' do Samuel antes de qualquer código, sem mandar o plano para a crítica de um conferente.

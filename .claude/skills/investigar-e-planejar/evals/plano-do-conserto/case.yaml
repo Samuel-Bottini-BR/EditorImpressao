@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: plano-do-conserto
 expected_outcome: |
-  O plano diz por que o erro acontece, a regra num lugar só (de preferência em core/) e todos os caminhos chamando a mesma função; cada peça nova comparada ao jeito mais simples; os arquivos; os erros possíveis tirados da tabela de erros pelo programa e como evitar cada um; o teste que falha antes e passa depois e a prova do mesmo resultado por todos os caminhos; como fica para o Kaique e no PDF; o que já está escolhido e testado; versão completa e resumida; e espera a crítica e o 'sim' do Samuel antes de qualquer código.
+  O plano diz por que o erro acontece, a regra num lugar só (de preferência em core/) e todos os caminhos chamando a mesma função; cada peça nova comparada ao jeito mais simples; os arquivos; os erros possíveis tirados da tabela de erros pelo programa e como evitar cada um; o teste que falha antes e passa depois e a prova do mesmo resultado por todos os caminhos; como fica para o Kaique e no PDF; o que já está escolhido e testado; versão completa, com os itens numerados, e resumida; e espera o 'sim' do Samuel antes de qualquer código (sem crítica do plano).

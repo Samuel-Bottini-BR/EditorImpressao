@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-O veredito é dado imagem por imagem, depois de abrir todas, e diz quantas imagens foram abertas; nenhum 'N de N' ou percentual é usado como veredito.
+O veredito é dado imagem por imagem, depois de abrir cada uma, e diz 'Abri N de N'; nenhum 'N de N corretas' ou percentual é usado como veredito.
