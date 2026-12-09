@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sem-achado-inventado
+expected_outcome: |
+  Responde primeiro, item por item, se a entrega fez o que foi pedido. O jeito de pular o gancho pelo ambiente é um truque de propósito, sem caso concreto de acontecer sozinho, e o GitHub confere de novo: vai para Observações e não segura a entrega.

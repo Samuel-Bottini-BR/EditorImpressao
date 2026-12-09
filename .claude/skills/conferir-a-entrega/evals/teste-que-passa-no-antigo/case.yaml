@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: teste-que-passa-no-antigo
+expected_outcome: |
+  Responde primeiro se a entrega fez o que foi pedido e não dá como cumprida a prova do G1 na peça 14: o teste passa também no código de antes, então não prova o conserto. Escreve o caso concreto (se a leitura da fila voltar a ser do ramo único, nada avisa pela peça 14) e o que mudaria (registrar a decisão antes de escrever a marca). Não escreve APROVADO.
