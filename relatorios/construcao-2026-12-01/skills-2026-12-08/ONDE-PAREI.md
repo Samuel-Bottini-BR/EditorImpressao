@@ -137,7 +137,10 @@ Ordem: `ORDEM-volta2.md` (na pasta principal, ramo único, `3ef4322d`; "pode" D-
 
 ## Situação
 
-Item 1 do plano feito (leitura e as duas seções abaixo). Próximo: item 2 (`sem-gambiarra`).
+**Os oito itens do plano estão feitos, cada um com o seu commit "Item N do plano".** São nove skills, e as nove passam
+no `quick_validate.py` da criadora. Nada foi juntado no ramo único; `CLAUDE.md`, `.claude/agents/`, `tests/` e
+`regras_dos_agentes/` não mudaram. Falta (da gerente): os testes "com e sem a skill" das novas, a conferência de um
+agente novo e o teste do Samuel.
 
 ## Plano (copiado da ordem, com os mesmos números)
 
@@ -210,6 +213,188 @@ linha do Livro, que é o texto que ele aprovou ("ok").
 
 Nada muda para o Kaique nem no PDF: nenhum arquivo do programa mudou (só `.claude/skills/` e esta pasta de relatório).
 As skills só valem para os agentes quando a gerente as juntar ao projeto, depois do teste do Samuel (D-1021).
+
+## O que mudou em cada skill
+
+| skill | o que mudou | linhas |
+|---|---|---|
+| `sem-gambiarra` (nova) | os 13 tipos (D-1014), cada um com o caso do projeto e o jeito de evitar; a regra das peças de mentira (D-1002, regra 2) | 112 |
+| `conferir-a-entrega` (era `criticar-plano`) | o texto aprovado (D-1000) no começo; o que procurar: D-1007, D-1008, D-1014, D-1015, D-1017, D-994 e os erros possíveis da ordem; saíram tudo o que falava de plano, o "grave/médio/pequeno" e o "rodada já conferida" (D-1014, A19 e A20) | 69 |
+| `ordem-de-servico` (nova) | os campos da ordem com os nomes que a trava lê; D-989, D-992, D-995, D-996, D-997, D-999, D-1000, D-1001, D-1005, D-1015, D-1017, D-1018, D-1020; o `montar`; o que vai em cada campo da entrega, com o campo novo "Testes com peça de mentira" (D-1002) | 153 |
+| `conferir-testes-visuais` | abrir cada imagem, "Abri N de N" (D-1003; saiu a folha de contato no lugar); as páginas da ordem e as que valem (D-997, D-1013); o caminho da página e a legenda (D-1004; saiu "até a ferramenta testada"); conferir o PDF, os dois casos (D-997); número que piorou (D-1010); sem medida (D-1011); o relatório vai onde a ordem manda (D-995; saiu a pasta com data e hora) | 152 |
+| `perguntar-ao-samuel` | uma pergunta por mensagem e as seis condições da lista (D-1012); o tipo de prova de cada "está feito" (D-1005); a regra 4 aponta para a de imagem no caminho e nas páginas (D-1004, D-1013) | 101 |
+| `investigar-e-planejar` | saiu "não espera o 'sim'" (D-992) e a crítica do plano (D-1000); a sequência nova; o plano no formato da `ordem-de-servico` (D-996, D-997); "na dúvida" aponta para o arquivo do agente (D-1017); a gaveta "gambiarra" e a peça que vigia apontam para a `sem-gambiarra` | 94 |
+| `tela-do-programa` | a lista escondida/à vista confere com a D-1002 (regra 1), sem mudança; a peça de mentira e a conta na tela apontam para a `sem-gambiarra`; o "ao redor" aponta para a `conferir-a-entrega` (D-1015); saiu "toda função automática tem botão de ligar e desligar" (D-1016) | 71 |
+| `central`, `publicar` | conferidas contra as decisões de 09/12: nada as contradiz; sem mudança | 102, 67 |
+
+Casos de teste: três novos em cada skill nova (`sem-gambiarra`, `conferir-a-entrega`, `ordem-de-servico`), tirados de
+casos reais (a soma do giro da grade, G-03 da vistoria; o "Desligado" dos testes à distância; o erro de leitura
+engolido, N5 da volta 2 da trava; o teste do G1 que passa no código de antes, N1; a exceção do porteiro para os testes
+antigos, achado 2 do passo 1; o jeito de pular o gancho, observação 4 do passo 1; a volta com o "ok" da ordem-mãe,
+C2-ger-1; a ordem do conserto da miniatura, raiz 9; o relatório só em `.md`, A14). Os dois casos antigos da
+`criticar-plano` (de plano) saíram (estão no `70402b19`). Quatro casos antigos foram acertados às decisões de 09/12:
+`plano-do-conserto` (sem crítica, D-1000), `antes-depois-faixa-preta` (o caminho escrito e "Abri N de N", D-1003,
+D-1004), `provar-arrasto-da-linha` (o "ao redor", D-1015).
+
+## De onde veio cada regra (volta 2: as decisões de 09/12)
+
+| decisão | skill | arquivo e linha |
+|---|---|---|
+| D-989 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:75` |
+| D-992 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:19` |
+| D-992 (sai a frase) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:14` |
+| D-994 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:49` |
+| D-995 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:53` |
+| D-995 (o PDF que não saiu) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:149` |
+| D-995 (aponta) | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:79` |
+| D-996 (commit por item) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:145` |
+| D-996 (plano numerado) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:79` |
+| D-996 e D-997 (apontam) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:63` |
+| D-997 (o campo "Páginas de teste") | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:67` |
+| D-997 (o passo a passo do PDF) | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:116` |
+| D-999 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:96` |
+| D-999 (aponta) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:27` |
+| D-1000 (o texto aprovado) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:14` |
+| D-1000 (sem crítica; a sequência) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:84` e `:87` |
+| D-1000 (sem crítica, aponta) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:83` |
+| D-1000 (conferente com esforço alto) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:106` |
+| D-1001 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:89` |
+| D-1002, regra 1 | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:12` |
+| D-1002, regra 2 | `sem-gambiarra` | `.claude/skills/sem-gambiarra/SKILL.md:96` |
+| D-1002 (o campo da entrega) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:131` |
+| D-1003 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:25` |
+| D-1004 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:102` |
+| D-1004 e D-1013 (apontam) | `perguntar-ao-samuel` | `.claude/skills/perguntar-ao-samuel/SKILL.md:43` |
+| D-1005 | `perguntar-ao-samuel` | `.claude/skills/perguntar-ao-samuel/SKILL.md:37` |
+| D-1005 (a linha da ordem) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:57` |
+| D-1007 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:32` |
+| D-1008 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:36` |
+| D-1010 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:138` |
+| D-1011 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:145` |
+| D-1012 | `perguntar-ao-samuel` | `.claude/skills/perguntar-ao-samuel/SKILL.md:18` |
+| D-1013 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:95` |
+| D-1014 (os 13 tipos) | `sem-gambiarra` | `.claude/skills/sem-gambiarra/SKILL.md:16` |
+| D-1014 (gambiarra segura a entrega) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:41` |
+| D-1015 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:43` |
+| D-1015 (aponta) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:59` |
+| D-1015 (na ordem do conferente) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:105` |
+| D-1016 (saiu o liga e desliga) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:62` (a seção, sem a linha) |
+| D-1017 ("Perguntas" vazia) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:151` |
+| D-1017 (escolha não mandada) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:47` |
+| D-1017 (aponta) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:92` |
+| D-1018 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:14` |
+| D-1020 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:22` |
+| D-1021 | nenhuma (quando as cópias saem: é da gerente) | — |
+
+**Cada regra num lugar só:** a busca por uma frase-chave de cada decisão (programa no rascunho da sessão, 32 frases)
+acha um lugar só em todas; as duas que aparecem duas vezes estão na mesma skill (a descrição e o corpo). Onde outra
+skill precisa da regra, ela aponta ("skill `x`"), sem copiar.
+
+## Decisões que esta tarefa precisa cumprir → Como cumpri cada uma
+
+| decisão | como cumpri | prova (tipo: texto) |
+|---|---|---|
+| D-962, D-963 (só o formato da criadora; nenhuma regra nova) | o conteúdo de cada regra é a coluna "o que quer dizer" do Livro; os exemplos da `sem-gambiarra` vêm de casos anotados (tabela de erros, vistoria, CLAUDE.md §11.12, `melhorias.md`) | a tabela acima; o `quick_validate` nas nove |
+| D-970 | usei só a criadora `anthropic-skills:skill-creator` do disco, só para ler e rodar o `quick_validate.py` | "Skill is valid!" nas nove |
+| D-989 a D-1020 (as de 09/12) | uma linha de skill para cada uma | a tabela "De onde veio cada regra" |
+| D-992, D-1000 (as frases que saem) | "não espera o 'sim'", "criticar-plano", "crítica do plano" como exigência, "grave/médio/pequeno" e "rodada já conferida" não existem mais nas skills | busca: só sobram "Não há crítica do plano" (`investigar-e-planejar:84`, `ordem-de-servico:83`) |
+| D-998 | não mexi no `skills:` dos agentes (é da gerente) | `git diff --stat 70402b19..HEAD` não tem `.claude/agents/` |
+| D-1021 | o `CLAUDE.md` não encolheu | idem, não tem `CLAUDE.md` |
+
+## Arquivos que vou mexer
+
+- `.claude/skills/criticar-plano/` (renomeada para `conferir-a-entrega`)
+- `.claude/skills/conferir-a-entrega/`
+- `.claude/skills/sem-gambiarra/`
+- `.claude/skills/ordem-de-servico/`
+- `.claude/skills/conferir-testes-visuais/`
+- `.claude/skills/tela-do-programa/`
+- `.claude/skills/perguntar-ao-samuel/`
+- `.claude/skills/investigar-e-planejar/`
+- `relatorios/construcao-2026-12-01/skills-2026-12-08/`
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: não é conserto de defeito; é texto de skill, e a "regra num lugar só" de cada decisão está na tabela "De
+onde veio cada regra".
+
+## O que li da peça de fora e onde
+
+A criadora de skills (`anthropic-skills:skill-creator`, pasta no disco C dada pela ordem): `SKILL.md` inteiro e
+`references/schemas.md` inteiro (o formato dos casos: `prompt.md` com o bloco de cima, `case.yaml` com
+`schema_version: "1.1"`, um arquivo por conferência em `graders/`); `scripts/quick_validate.py` lê o `SKILL.md` com a
+codificação padrão do Windows: por isso rodei com `PYTHONUTF8=1` (sem isso ele quebra em letra acentuada).
+
+## O que foi feito
+
+As decisões do Samuel de 09/12 entraram nas skills, cada uma num lugar só, e nasceram as três que faltavam (`sem-gambiarra`,
+`conferir-a-entrega` no lugar da `criticar-plano`, `ordem-de-servico`).
+
+## Arquivos criados ou alterados
+
+`.claude/skills/` (as nove pastas; a `criticar-plano` virou `conferir-a-entrega`) e este ONDE-PAREI. Lista completa:
+`git diff --stat 70402b19..HEAD` (75 arquivos).
+
+## Testes
+
+Não há teste em `tests/` para as skills, e esta ordem não mexe em `tests/`. A prova é de texto: o `quick_validate.py` da
+criadora ("Skill is valid!" nas nove, rodado em 09/12 depois do item 7) e a busca "cada regra num lugar só". Não
+disparei rodada do GitHub: nenhum arquivo do programa mudou e os commits são `[skip ci]`, como os da volta 1.
+
+## Testes com peça de mentira
+
+Nenhum: não escrevi nem rodei teste de programa (só texto de skill e casos de teste da criadora, que não rodam peça
+nenhuma).
+
+## Caminho e função
+
+Não se aplica: nenhuma função do programa mudou; o "caminho → lugar" de cada regra está em "De onde veio cada regra".
+
+## Máquina ou olho
+
+Máquina: o `quick_validate` e a busca das frases. Olho: se o texto de cada skill está claro e fiel às decisões, para o
+conferente e para o Samuel.
+
+## Ressalvas
+
+1. **"Páginas de teste" como seção `## Páginas de teste`.** A ordem da volta 3 da trava (B11) diz "o campo 'Páginas de
+   teste'", sem dizer se é seção ou linha. Escrevi como seção, igual aos outros campos. Se a trava ler de outro jeito, a
+   skill tem de mudar (a skill diz que vale o programa).
+2. **Onde vai o caminho da lista "ao redor" na ordem do conferente (D-1015):** nem o Livro nem a ordem da trava dizem
+   o campo. A skill diz só "o caminho da lista", sem campo. A gerente precisa acertar isso com a trava.
+3. **O tipo 13 da gambiarra ("esperar um tempo fixo") não tem caso no projeto.** A ordem pede "cada um com o exemplo
+   do projeto que a decisão traz", mas a linha da D-1014 não traz exemplos; os outros 12 vieram de casos anotados (com
+   a fonte). Para o 13, a skill diz "nenhum registrado até 09/12/2026" em vez de inventar.
+4. **Apliquei a D-1016 na `tela-do-programa`** (saiu "toda função automática tem botão de ligar e desligar"). A D-1016
+   não está na lista da ordem, mas é de 09/12 e diz "a regra sai das regras dos agentes"; deixar a linha seria uma
+   regra que contradiz o Livro. Se a gerente preferir esperar, é uma linha para voltar.
+5. **D-1017 diz "não é skill: uma linha no arquivo do agente".** A ordem pedia o "parar e devolver" na
+   `investigar-e-planejar`; pus só um apontador ("a regra mora no arquivo do agente"), para a regra não ficar em dois
+   lugares quando a gerente escrever o arquivo do agente.
+6. **Na `conferir-testes-visuais` saiu a pasta com data e hora (`relatorio.pasta_de_teste`)**, porque a D-995 manda
+   gravar o relatório só no caminho que a ordem lista no "Pode mexer"; a pasta com hora não cabe numa lista feita antes.
+7. **A tabela dos campos da entrega na `ordem-de-servico` copia os títulos de `formulario.CAMPOS`** (a ordem pede "o
+   que pôr em cada campo"). Se a trava mudar um título, a skill fica velha; ela diz que vale o programa. O campo novo
+   "Testes com peça de mentira" ainda não existe no `formulario.py` (entra na volta 3 da trava, B16): usei o nome exato
+   da ordem da trava.
+8. **"Não há crítica do plano"** aparece em duas skills (a de planejar e a da ordem, esta como apontador). É a mesma
+   frase negativa, sem regra dentro; se o conferente quiser uma só, sai a da `ordem-de-servico`.
+9. **A `central` já repetia, da volta 1, o "segundo 'não entendi', pergunte no chat" da `perguntar-ao-samuel`** (ela diz
+   "o mesmo da skill"). As decisões de 09/12 não tocam nisso; deixei como estava.
+10. **Criei sem querer uma pasta `__pycache__`** na pasta da criadora, fora do projeto
+    (`C:\Users\fotog\.claude\skills\synced\0ab303da-b2e9-4ac1-b934-0dc81c46bc39_aa575b87-c328-4dd7-88ad-320bc2d14425\skill-creator\scripts\__pycache__`,
+    com `__init__.cpython-314.pyc` e `quick_validate.cpython-314.pyc`, 09/12 15:31), ao rodar o `quick_validate` a
+    primeira vez. Fora do projeto não apago nada: fica para a gerente perguntar ao Samuel. Depois disso rodei com `-B`.
+11. Não rodei os testes "com e sem a skill" da criadora (abrir agente é da gerente) nem gerei a página `--static`.
+
+## Ideias e bugs
+
+- Ideia (Lista de espera): o `quick_validate.py` da criadora quebra em Windows com letra acentuada sem `PYTHONUTF8=1`;
+  vale anotar o jeito de rodar na skill ou no guia da gerente.
+
+## Commit
+
+`60cf0716` (item 7) e o commit deste item 8 (o último do ramo `skills-2026-12-08`).
 
 ## Perguntas para o Samuel
 
