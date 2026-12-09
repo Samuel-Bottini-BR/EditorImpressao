@@ -230,3 +230,31 @@ a conferência e o que fazer.
   pelo nome; o formulário vai acusar a mudança (ver Perguntas).
 - O "modelo da ordem" (seção 3 do plano da construção) não está no meu Pode mexer: a frase da crítica sai de lá pela
   gerente.
+
+### Recado da gerente (09/12, no meio do item 3)
+
+"Páginas de teste" é uma seção própria da ordem (`## Páginas de teste`); na ordem do conferente, a lista "ao redor"
+vai numa linha do Guia de leitura: `- **Lista ao redor:** <caminho>`, e a trava confere que a linha existe (papel
+verificador) e que o arquivo existe. Nenhum dos dois estava feito ainda: serão feitos assim.
+
+### Item 4 do plano: B8, B9, B13, B16, B21 (formulário e porteiro)
+
+- **B9 (D-995):** a regra "qual `.md` é relatório para o Samuel" num lugar só
+  (`porteiro_mudancas.e_relatorio_para_o_samuel`: `.md` de `relatorios/`, menos `ORDEM*.md` e `ONDE-PAREI.md`). Usam:
+  a K09 na entrega (agora `.html` obrigatório, e `.pdf` ou, no ONDE-PAREI, uma linha que cita o relatório com "o PDF
+  não foi gerado: <o erro>"; e a ordem deixou de ser cobrada) e a **peça nova 24** ao abrir (o `X.md` no Pode mexer
+  sem o `X.html` e o `X.pdf`).
+- **B13 (D-999):** saiu do `formulario.py` a frase do relatório de quem quebra no ramo de quem construiu. E a ordem de
+  quem confere (papel em `QUEM_CONFERE`) não herda mais o Pode mexer da ordem que confere
+  (`ordens_que_contam.pode_mexer_com_herdados`, a regra única da 14, 17 e 22): a D-999, mais nova, diz que ele grava só
+  os arquivos do Pode mexer dele. Teste na 17.
+- **B16 (D-1002):** campo F24 "Testes com peça de mentira" (todo trabalho): "nenhum: motivo", ou uma lista com o teste
+  citado e "prova de verdade: ..." em cada item. O "formulário certo" dos testes antigos (`secoes_certas`, ajudante, não
+  é função de teste) ganhou o campo.
+- **B21 (D-1017):** pergunta aberta (um "###" em "Perguntas para o Samuel") faz a entrega voltar.
+- **B8 (D-994): parado, virou pergunta.** O teste antigo `test_k11_aceita_a_mudanca_autorizada_e_o_teste_novo` cobra o
+  jeito de antes (um commit citando a D-774, cuja linha não fala do teste, autoriza). Com a D-994 ele falha. Não mudei.
+
+**Ressalva do B13:** o F19 (etapa "prova") ainda procura o relatório de quem quebrou na cópia de quem construiu
+(`relatorios/<trabalho>/quem-quebrou/`), e o porteiro (K10) ainda aceita o rótulo de pronto lá. Com a D-999, esse
+relatório fica no ramo do conferente; a ordem mandou tirar só a frase. Fica para a gerente decidir se o F19 muda.

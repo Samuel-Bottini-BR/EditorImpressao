@@ -50,20 +50,51 @@ def _fora_das_aspas(linha: str) -> str:
     return re.sub(r"\"[^\"\n]*\"|“[^”\n]*”|`[^`\n]*`|«[^»\n]*»|'[^'\n]*'", " ", linha)
 
 
-def k09(pasta_do_relatorio: Path, raiz: Path) -> list[Achado]:
-    """K09: cada relatório `.md` da pasta do trabalho tem o `.html` e o `.pdf` ao lado (relatorio.gravar).
+def e_relatorio_para_o_samuel(caminho: str) -> bool:
+    """O `.md` é um relatório para o Samuel, que vai em três formatos (D-995)? Todo `.md` de `relatorios/`, menos as
+    ordens (`ORDEM*.md`) e o `ONDE-PAREI.md`, que ficam só em `.md`. A regra única: a K09 (na entrega) e a peça 24 da trava
+    (ao abrir, o Pode mexer) usam esta função."""
+    from .trava.comum.ordens_que_contam import NOME_DE_ORDEM         # o nome da ordem, escrito num lugar só
+    nome = caminho.replace("\\", "/").rsplit("/", 1)[-1]
+    return (caminho.replace("\\", "/").startswith("relatorios/") and nome.lower().endswith(".md")
+            and nome.upper() != "ONDE-PAREI.MD" and not NOME_DE_ORDEM.match(nome))
 
-    O ONDE-PAREI é controle, não relatório; anexos ficam numa subpasta (não são cobrados). O `.pdf` fica fora do git
-    (`.gitignore`), então a conferência olha a pasta da cópia.
+
+FRASE_SEM_PDF = re.compile(r"o PDF n[ãa]o foi gerado", re.I)
+
+
+def pdf_nao_gerado_dito(texto_da_entrega: str, nome: str) -> bool:
+    """A entrega diz, numa linha que cita o relatório (`nome`, sem a extensão), "o PDF não foi gerado" e o erro depois de
+    ":" (o erro pela regra única do motivo, `formulario.motivo_vazio`)? (D-995)"""
+    from .formulario import motivo_vazio
+    for linha in texto_da_entrega.splitlines():
+        m = FRASE_SEM_PDF.search(linha)
+        if m and nome.lower() in linha.lower():
+            depois = linha[m.end():]
+            if ":" in depois and not motivo_vazio(depois.split(":", 1)[1].strip(" `*")):
+                return True
+    return False
+
+
+def k09(pasta_do_relatorio: Path, raiz: Path) -> list[Achado]:
+    """K09 (com a D-995): cada relatório `.md` da pasta do trabalho (`e_relatorio_para_o_samuel`) tem o `.html` ao lado,
+    e o `.pdf` ou, no ONDE-PAREI, a frase "o PDF não foi gerado" com o erro (`pdf_nao_gerado_dito`).
+
+    Anexos ficam numa subpasta (não são cobrados). O `.pdf` fica fora do git (`.gitignore`), então a conferência olha a
+    pasta da cópia.
     """
     saida = []
+    onde = pasta_do_relatorio / "ONDE-PAREI.md"
+    entrega = onde.read_text(encoding="utf-8", errors="replace") if onde.is_file() else ""
     for md in sorted(pasta_do_relatorio.glob("*.md")):
-        if md.name.upper() == "ONDE-PAREI.MD":
+        rel = md.relative_to(raiz).as_posix()
+        if not e_relatorio_para_o_samuel(rel):
             continue
-        faltam = [ext for ext in (".html", ".pdf") if not md.with_suffix(ext).exists()]
+        faltam = [] if md.with_suffix(".html").exists() else [".html"]
+        if not md.with_suffix(".pdf").exists() and not pdf_nao_gerado_dito(entrega, md.stem):
+            faltam.append(".pdf (ou, no ONDE-PAREI, \"o PDF não foi gerado: <o erro>\")")
         if faltam:
-            rel = md.relative_to(raiz).as_posix()
-            saida.append(Achado("K09", rel, 0, md.name, f"relatório só em .md: falta {' e '.join(faltam)} "
+            saida.append(Achado("K09", rel, 0, md.name, f"relatório sem os três formatos: falta {' e '.join(faltam)} "
                                 f"(use relatorio.gravar, que grava os três)"))
     return saida
 

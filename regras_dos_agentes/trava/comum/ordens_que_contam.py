@@ -96,9 +96,12 @@ def pode_mexer_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> li
 
 def pode_mexer_com_herdados(raiz: Path | str, ordem, ligacao: str | None) -> list[str]:
     """O Pode mexer da ordem e, se ela continua outra, o das ordens do mesmo trabalho (D-945). A regra única para a
-    entrega (17), a edição na hora (22) e o ramo da continuada (14)."""
+    entrega (17), a edição na hora (22) e o ramo da continuada (14). A ordem de quem confere não herda nada: o
+    conferente grava só os arquivos do Pode mexer dele (D-999, mais nova que a D-945)."""
+    from ...porteiro_mudancas import QUEM_CONFERE                   # a lista única de quem confere
+    from .ordem_lida import normal
     lista = ordem.lista("Pode mexer").caminhos
-    if ordem.continua():
+    if ordem.continua() and normal(ordem.cabecalho().papel or "") not in QUEM_CONFERE:
         lista = lista + pode_mexer_da_pasta(raiz, ordem.caminho.rsplit("/", 1)[0], ligacao)
     return lista
 

@@ -26,9 +26,11 @@ GitHub. **Não vê se a resposta é boa nem verdadeira**: isso é de quem tenta 
 Junto, em toda etapa, roda o porteiro das mudanças (`porteiro_mudancas.py`: K09 a K15, K17, K18).
 
 Quem tenta quebrar (papel "quebrador") preenche, no lugar do formulário, os seis campos do relatório dele
-(`CAMPOS_DE_QUEM_QUEBRA`); o mesmo programa confere. O relatório dele vai para o ramo de quem construiu, numa subpasta
-da pasta do trabalho (`relatorios/<trabalho>/quem-quebrou/`), e o F19 cita esse arquivo: assim o formulário de quem
-construiu acha o relatório, e ele não conta como arquivo mexido pelo trabalho.
+(`CAMPOS_DE_QUEM_QUEBRA`); o mesmo programa confere. Ele grava só os arquivos do Pode mexer da ordem dele, no ramo dele
+(D-999; a trava confere, peças 9 e 17).
+
+Volta 3 da trava (09/12/2026): o campo "Testes com peça de mentira" (F24, D-1002) e a entrega com pergunta aberta para o
+Samuel recusada (D-1017: "qualquer duvida ele para e te avisa").
 
 Resultado: `problemas` (devolve ao agente), `avisos` (não barram; vão para quem quebra) e `pendentes` (o que não deu
 para conferir, ex.: o GitHub sem resposta). Com pendente, o código de saída é 3 ("não conferiu"), nunca 0.
@@ -92,6 +94,9 @@ CAMPOS: list[tuple[str, str, str, str | tuple[str, ...]]] = [
     # há pergunta para o Samuel (`SO_COM_PERGUNTAS`); fica numa seção à parte porque a pergunta dele não leva número de
     # decisão (§11.13, regra 2).
     ("F23", "Decisões procuradas antes de cada pergunta", "quebrar", "*"),
+    # D-1002 (09/12): "na entrega, a lista dos testes com peça de mentira e a prova de verdade de cada coisa fingida";
+    # "nenhum: motivo" vale.
+    ("F24", "Testes com peça de mentira", "quebrar", "*"),
     ("F18", "Commit", "quebrar", "*"),
     ("F19", "O que o agente que tentou quebrar achou", "prova", "*"),
     ("F20", "A prova de verdade", "pronto", "WIN"),
@@ -375,6 +380,30 @@ def _conferir_protecoes(campos: dict[str, str], r: Resultado) -> None:
                                f"{item.strip()[:70]} (F21)")
 
 
+PROVA_DE_VERDADE = re.compile(r"prova de verdade\s*:\s*(.+)", re.I)
+
+
+def _conferir_pecas_de_mentira(f24: str | None, r: Resultado) -> None:
+    """F24 (D-1002): "nenhum: motivo" (o motivo pela regra única), ou uma lista, um teste por item, cada um com o teste
+    citado (`tests/x.py::test_y`) e "prova de verdade: <onde a coisa fingida foi provada de verdade>"."""
+    if f24 is None:
+        return
+    nenhum = re.match(r"^\s*-?\s*nenhum\b\s*(?::(.*)|\((.*)\))?", f24, re.I | re.S)
+    if nenhum:
+        if motivo_vazio(nenhum.group(1) or nenhum.group(2)):
+            r.problemas.append("\"Testes com peça de mentira\" diz \"nenhum\" sem o motivo (\"nenhum: motivo\") (F24)")
+        return
+    itens = _itens(f24)
+    if not itens:
+        r.problemas.append("\"Testes com peça de mentira\" tem de ser \"nenhum: motivo\" ou uma lista, um teste por item "
+                           "(F24)")
+    for item in itens:
+        prova = PROVA_DE_VERDADE.search(item)
+        if not _testes_citados(item) or not prova or motivo_vazio(prova.group(1)):
+            r.problemas.append(f"teste com peça de mentira sem o teste citado (`tests/x.py::test_y`) ou sem \"prova de "
+                               f"verdade: ...\": {item.strip()[:70]} (F24)")
+
+
 def _conferir_conteudo(campos: dict[str, str], tags: set, repo: _Repositorio, r: Resultado) -> None:
     """O que cada campo precisa ter dentro (F4, F5, F6, F7, F11, F12, F14, F15, E-WIN, E-TELA, E-IMG)."""
     f4 = campos.get("F4")
@@ -403,6 +432,7 @@ def _conferir_conteudo(campos: dict[str, str], tags: set, repo: _Repositorio, r:
         for item in _itens(f7):
             if not re.search(r"https?://|[\w./-]+\.\w+:\d+|[\w./-]+\.\w+`?,? linhas? \d+", item):
                 r.problemas.append(f"peça de fora sem fonte (endereço ou arquivo:linha): {item.strip()[:70]} (F7)")
+    _conferir_pecas_de_mentira(campos.get("F24"), r)
     f14 = campos.get("F14")
     if f14 is not None and re.match(r"^\s*-?\s*nenhuma\b", f14, re.I):
         r.avisos.append("\"Ressalvas\" diz \"nenhuma\": quem tenta quebrar olha com mais cuidado (F14)")
@@ -622,6 +652,8 @@ def _conferir_perguntas(campos: dict[str, str], s: dict[str, str], livro: Livro,
     if not blocos:
         r.problemas.append("cada pergunta para o Samuel vai num \"###\" próprio (F17)")
     else:
+        r.problemas.append(f"há {len(blocos)} pergunta(s) aberta(s) para o Samuel: a entrega não passa com pergunta "
+                           "aberta; o agente para e devolve a pergunta à gerente, e volta quando ela responder (D-1017)")
         _conferir_procuradas(s, [b.splitlines()[0] for b in blocos], livro, r)
     for bloco in blocos:
         titulo = bloco.splitlines()[0][:60]

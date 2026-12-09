@@ -50,6 +50,8 @@ def secoes_certas(base: str, commit: str, arquivos: str = "- `tests/test_x.py`\n
         "Ressalvas": "O teste só cobre o caso simples.",
         "Ideias e bugs": "Nenhum.",
         "Perguntas para o Samuel": "Nenhuma.",
+        # D-1002 (09/12/2026, volta 3 da trava): campo novo do formulário certo.
+        "Testes com peça de mentira": "Nenhum: o teste novo roda o código de verdade, sem fingir nada de fora.",
         "Commit": f"Último commit do trabalho: {commit}.",
     }
 
@@ -473,3 +475,43 @@ def test_volta2_achado_3_protecao_escrita_sem_traco_tambem_e_cobrada(entrega):
     assert any("proteção sem o teste" in p and "licença" in p for p in conferir(r, s).problemas)
     s["Cada proteção e o teste que falha sem ela"] = PROTECOES + "\n  (continuação do item de cima, com espaço.)"
     assert not any("F21" in p for p in conferir(r, s).problemas)
+
+
+# ---------------------------------------------------------------- volta 3 da trava (09/12/2026)
+
+def test_tem_que_barrar_d1002_sem_a_lista_dos_testes_com_peca_de_mentira(entrega):
+    """D-1002 (09/12/2026): a entrega traz a lista dos testes com peça de mentira e a prova de verdade de cada coisa
+    fingida ("nenhum" com o motivo vale). Sem o campo, com "nenhum" sem motivo, ou com um item sem a prova, volta."""
+    r, base, commit = entrega
+    s = secoes_certas(base, commit)
+    titulo = "Testes com peça de mentira"
+    casos = {None: "falta a seção", "Nenhum.": "sem o motivo",
+             "- `tests/test_x.py::test_novo` finge o disco cheio.": "prova de"}
+    for corpo, falta in casos.items():
+        if corpo is None:
+            s.pop(titulo, None)
+        else:
+            s[titulo] = corpo
+        problemas = conferir(r, s).problemas
+        assert any(falta in p and (titulo in p or "F24" in p) for p in problemas), f"{corpo!r} passou: {problemas}"
+
+
+def test_nao_pode_barrar_d1002_a_lista_com_a_prova_de_verdade(entrega):
+    r, base, commit = entrega
+    s = secoes_certas(base, commit)
+    s["Testes com peça de mentira"] = ("- `tests/test_x.py::test_novo`: finge o disco cheio. Prova de verdade: o disco "
+                                       "de prova cheio de verdade, rodada 44202459161.")
+    assert not any("F24" in p for p in conferir(r, s).problemas)
+
+
+def test_tem_que_barrar_d1017_entrega_com_pergunta_aberta_para_o_samuel(entrega):
+    """D-1017 (09/12/2026): "qualquer duvida ele para e te avisa"; a entrega com a seção "Perguntas para o Samuel" não
+    vazia é recusada, mesmo com a pergunta bem escrita e as decisões procuradas."""
+    r, base, commit = entrega
+    r.escrever(f"{PASTA}/prova.png", "imagem")
+    s = secoes_certas(base, commit)
+    s["Perguntas para o Samuel"] = PERGUNTA_CERTA
+    s["Decisões procuradas antes de cada pergunta"] = ("### Onde fica o aviso\n\n- Procurei: D-605.\n- Por que ainda não "
+                                                       "está respondida: a D-605 é sobre testes.")
+    problemas = conferir(r, s).problemas
+    assert any("pergunta" in p and "D-1017" in p for p in problemas), f"a entrega com pergunta aberta passou: {problemas}"
