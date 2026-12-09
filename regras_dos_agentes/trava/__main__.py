@@ -33,6 +33,10 @@ def gancho(entrada_json: str, pasta: Path | str) -> tuple[int, str, str]:
         recusas = chamador.rodar(ctx)
         if recusas:
             return 2, "", mensagem(recusas)
+        if ctx.momento == eg.LEITURA:                      # a imagem que o agente abriu (D-1003; a peça 31 confere)
+            if ctx.entrada.agent_id:
+                agentes.anotar_leitura(ctx.raiz, ctx.entrada.agent_id, ctx.entrada.arquivo)
+            return 0, "", ""
         if ctx.momento == eg.ABRIR_AGENTE and ctx.ordem is not None:
             retomado = ctx.entrada.retomado
             if retomado:                                 # a volta 1 com o mesmo agente: ele passa à ordem nova (D-1001)

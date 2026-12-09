@@ -400,3 +400,17 @@ chamada pelo nome novo não: o comando segue o nome ligado no import.
   no ramo `claude/list-server-files-gkos8v`, fora do meu Pode mexer). Ali também vai a instalação da Jedi;
 - a pasta `gabarito/` e `modelos/` só são copiadas para a partida se não têm junção nem atalho (no PC elas apontam para
   os originais do Samuel; regra de 29/09).
+
+**B19, rodado de verdade nesta entrega** (o comando no meu ramo, partida `6d69b1a3`): na primeira vez achou três
+problemas meus, consertados: (1) os testes com parâmetros (`parametrize`) apareciam como "não rodou" (o pytest os anota
+como `teste[caso]`): agora cada caso tem de falhar por uma conferência; (2) o teste da K21 falhava na partida por
+`TypeError` (o parâmetro novo): agora ele confere antes, com um assert, que o formulário recebe a ordem; (3) os testes do
+N1 e do P2 passam na partida, porque são de consertos da volta 2 (já estavam em `6d69b1a3`): viraram
+`test_reversao_*` (o nome que o projeto já usa para teste de reversão), provados no código de antes do conserto
+(`1354458c`), e não entram na falha na partida.
+
+**B17 (D-1003).** O gancho de depois do `Read` (PostToolUse, `matcher` "Read"; na configuração única) anota cada
+**imagem** (.png, .jpg, .jpeg) que um agente abre, com o número dele (`agentes.anotar_leitura`, no mesmo arquivo da
+ligação dos agentes, com a mesma tranca). **Peça nova 31**, na entrega: toda imagem que o ramo da ordem gravou (e não
+apagou) na pasta da ordem foi aberta por um agente ligado a ela; falta uma, recusa. A 23 passa a cobrar também o gancho
+do `PostToolUse` na configuração. A imagem aberta por outro agente não conta.

@@ -30,6 +30,7 @@ def configuracao() -> dict:
     """Os ganchos que ligam a trava (o conteúdo do `ganchos-para-ligar.json`)."""
     gancho = [{"type": "command", "command": COMANDO, "timeout": 120}]
     return {"hooks": {"PreToolUse": [{"matcher": MATCHER, "hooks": gancho}],
+                      "PostToolUse": [{"matcher": "|".join(eg.FERRAMENTAS_DE_LER), "hooks": gancho}],
                       "SessionStart": [{"hooks": [dict(gancho[0], timeout=180)]}],
                       "SubagentStart": [{"hooks": [dict(gancho[0], timeout=180)]}]}}
 

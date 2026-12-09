@@ -15,7 +15,9 @@ from regras_dos_agentes.repositorio_de_prova import RepositorioDeProva
 RAIZ_DO_CODIGO = Path(__file__).resolve().parents[1]
 ERRADO = "def soma(a, b):\n    return a - b\n"
 CERTO = "def soma(a, b):\n    return a + b\n"
-TESTES = ('from pac.conta import soma\n\n\n'
+TESTES = ('import pytest\n\nfrom pac.conta import soma\n\n\n'
+          '@pytest.mark.parametrize("a", [1, 2])\ndef test_tem_que_barrar_soma_de_varios(a):\n'
+          '    assert soma(a, a) == 2 * a, "a soma subtraía"\n\n\n'
           'def test_tem_que_barrar_soma_errada():\n    assert soma(2, 2) == 4, "a soma subtraía"\n\n\n'
           'def test_nao_pode_barrar_soma_de_zero():\n    assert soma(0, 0) == 0\n')
 RUINS = ('import pac.novo\n\n\ndef test_tem_que_barrar_por_import():\n    assert pac.novo.X == 1\n')
@@ -84,6 +86,9 @@ def test_tem_que_barrar_d1007_a_k21_da_ordem_de_conserto_cobra_a_falha_na_partid
     from regras_dos_agentes import formulario
     from tests.test_conferencias_formulario import PASTA, gravar_pacote, pacote_de, secoes_certas, texto_de
     from tests.trava_ordem_de_exemplo import ordem
+    import inspect
+    assert "ordem" in inspect.signature(formulario.conferir).parameters, (
+        "o formulário não recebe a ordem: não sabe se ela é de conserto, e a K21 não cobra a falha na partida")
     r, base, commit = _entrega(tmp_path)
     s = secoes_certas(base, commit)
     s["Testes"] = "GitHub: rodada 111111111, passou."

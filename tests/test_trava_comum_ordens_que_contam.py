@@ -57,8 +57,9 @@ def test_nao_pode_barrar_configuracao_que_nao_e_json_nao_liga(repo):
     assert oc.commit_da_ligacao(repo.raiz) is None
 
 
-def test_tem_que_barrar_p2_a_ordem_recusada_nao_empresta_o_pode_mexer(tmp_path):
-    """Conferência da volta 2 da trava, N2 (08/12/2026): o conserto do P2 não tinha teste. A ordem que a trava recusou
+def test_reversao_p2_a_ordem_recusada_nao_empresta_o_pode_mexer(tmp_path):
+    """Teste de reversão de um conserto anterior à partida desta volta (o P2 da volta 2): falha no código `1354458c`, e
+    não entra na falha na partida (D-1007). Conferência da volta 2 da trava, N2 (08/12/2026): o P2 não tinha teste. A ordem que a trava recusou
     (sem a marca "Aberta") não empresta o Pode mexer dela à ordem que continua outra da mesma pasta."""
     from regras_dos_agentes.trava.comum import marcas, ordem_lida
     from tests.trava_ordem_de_exemplo import CAMINHO

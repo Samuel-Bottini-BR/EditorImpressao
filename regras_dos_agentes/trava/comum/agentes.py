@@ -129,6 +129,35 @@ def ordem_do_agente(raiz: Path | str, agent_id: str) -> str | None:
     return _ler(raiz)["agentes"].get(agent_id)
 
 
+IMAGENS = (".png", ".jpg", ".jpeg")        # o que a peça 31 confere (D-1003: "toda imagem (.png, .jpg)")
+
+
+def e_imagem(caminho: str) -> bool:
+    return caminho.lower().endswith(IMAGENS)
+
+
+def anotar_leitura(raiz: Path | str, agent_id: str, arquivo: str) -> bool:
+    """Anota que o agente abriu a imagem `arquivo` (o caminho absoluto, do jeito único: resolvido, com "/"). Só imagem
+    (o resto não é conferido, e o arquivo não cresce à toa). Devolve se anotou."""
+    if not e_imagem(arquivo):
+        return False
+    caminho = Path(arquivo).resolve().as_posix()
+    with _trancado(raiz):
+        dados = _ler(raiz)
+        lidas = dados.setdefault("leituras", {}).setdefault(agent_id, [])
+        if caminho not in lidas:
+            lidas.append(caminho)
+            _gravar(raiz, dados)
+    return True
+
+
+def imagens_lidas(raiz: Path | str, ordem: str) -> set[str]:
+    """As imagens que os agentes ligados à `ordem` abriram (caminhos absolutos, resolvidos, com "/")."""
+    dados = _ler(raiz)
+    deles = [a for a, o in dados["agentes"].items() if o == ordem]
+    return {c for a in deles for c in (dados.get("leituras") or {}).get(a, [])}
+
+
 def papel_do_agente(raiz: Path | str, agent_id: str) -> str | None:
     """O papel com que o agente nasceu (o `agent_type` do `SubagentStart`), ou None."""
     return (_ler(raiz).get("papeis") or {}).get(agent_id)

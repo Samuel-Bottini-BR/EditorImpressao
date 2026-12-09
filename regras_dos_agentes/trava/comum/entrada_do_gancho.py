@@ -19,7 +19,11 @@ PODE = "marcar o pode"
 ENTREGAR = "entregar"
 FECHAR_OU_PARAR = "fechar ou parar"
 COMANDO = "rodar comando"
-MOMENTOS = (ABRIR_AGENTE, EDITAR, GRAVAR_NA_CENTRAL, COMECO, PODE, ENTREGAR, FECHAR_OU_PARAR, COMANDO)
+LEITURA = "arquivo lido"
+MOMENTOS = (ABRIR_AGENTE, EDITAR, GRAVAR_NA_CENTRAL, COMECO, PODE, ENTREGAR, FECHAR_OU_PARAR, COMANDO, LEITURA)
+# A leitura de um arquivo, depois de lida (PostToolUse do Read; documentação dos ganchos: `tool_input.file_path`
+# absoluto): a trava anota a imagem que o agente abriu (D-1003, peça 31).
+FERRAMENTAS_DE_LER = ("Read",)
 
 FERRAMENTAS_DE_ABRIR_AGENTE = ("Task", "Agent", "Workflow")
 # Retomar um agente que já trabalhou (documentação dos agentes, "Resume subagents": `SendMessage` com o `to`); com uma
@@ -68,6 +72,14 @@ def ler(entrada_json: str) -> Entrada:
         raise EntradaIlegivel("a entrada do gancho não é um objeto JSON")
     evento = e.get("hook_event_name")
     agente = {"agent_id": e.get("agent_id"), "agent_type": e.get("agent_type")}
+    if evento == "PostToolUse":
+        dados = e.get("tool_input")
+        if e.get("tool_name") not in FERRAMENTAS_DE_LER:
+            return Entrada(None, ferramenta=e.get("tool_name") or "", **agente)
+        arquivo = dados.get("file_path") if isinstance(dados, dict) else None
+        if not isinstance(arquivo, str) or not arquivo.strip():
+            raise EntradaIlegivel("a leitura veio sem o caminho do arquivo")
+        return Entrada(LEITURA, e["tool_name"], arquivo=arquivo, dados=dados, **agente)
     if evento in ("SessionStart", "SubagentStart"):
         return Entrada(COMECO, ferramenta=evento, **agente)
     ferramenta = e.get("tool_name") or ""

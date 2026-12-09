@@ -127,8 +127,10 @@ def test_nao_pode_barrar_m1_a_conferencia_da_volta_que_mexeu_no_arquivo_herdado(
 
 
 
-def test_tem_que_barrar_n1_a_marca_aberta_so_no_disco_vale_antes_de_guardar(p):
-    """Conferência da volta 2 da trava, N1 (08/12/2026): o teste do G1 acima passava também no código de antes, porque
+def test_reversao_n1_a_marca_aberta_so_no_disco_vale_antes_de_guardar(p):
+    """Teste de reversão de um conserto anterior à partida desta volta (o G1 da volta 2): falha no código `1354458c`, de
+    antes do conserto, e não entra na falha na partida (D-1007), que é só dos consertos da ordem.
+    Conferência da volta 2 da trava, N1 (08/12/2026): o teste do G1 acima passava também no código de antes, porque
     o `p.decisao` guarda tudo (a marca junto). Aqui a decisão e a segunda ordem são guardadas antes, e a marca "Aberta"
     fica só no disco (o `git status` mostra a ordem mudada): a segunda ordem da mesma pasta tem de ser recusada."""
     p.decisao("D-970", f"| D-970 | 08/12/2026 | \"pode\" à ordem `{VOLTA}` | x | x | x | x | x | x |")

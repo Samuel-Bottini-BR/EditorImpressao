@@ -29,6 +29,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import warnings
 from pathlib import Path
 
 from . import conversa_com_o_git as git
@@ -61,7 +62,9 @@ def _testes_de(texto: str | None) -> set[str]:
     if not texto:
         return set()
     try:
-        arvore = ast.parse(texto.removeprefix("﻿"))
+        with warnings.catch_warnings():                         # aviso de texto antigo do arquivo não interessa aqui
+            warnings.simplefilter("ignore")
+            arvore = ast.parse(texto.removeprefix("﻿"))
     except (SyntaxError, ValueError):
         return set()
     return {n.name for n in arvore.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
@@ -82,6 +85,15 @@ def testes_novos(raiz: Path | str, partida: str) -> list[str]:
         antes = _testes_de(git.conteudo_no_commit(raiz, partida, caminho))
         saida += [f"{caminho}::{n}" for n in sorted(agora - antes)]
     return saida
+
+
+def julgar_todos(teste: str, vistos: dict) -> str | None:
+    """O teste e, se ele tem parâmetros (`@pytest.mark.parametrize`), cada caso dele (`teste[...]`): todos têm de falhar
+    por uma conferência. None se todos falham; senão o primeiro porquê."""
+    casos = [v for k, v in vistos.items() if k == teste or k.startswith(teste + "[")]
+    if not casos:
+        return julgar(teste, None)
+    return next((m for m in (julgar(teste, v) for v in casos) if m), None)
 
 
 def julgar(teste: str, visto: dict | None) -> str | None:
@@ -140,7 +152,7 @@ def _rodar_em(raiz: Path, partida: str, testes: list[str], base: Path) -> tuple[
             vistos.update(json.loads(saida.read_text(encoding="utf-8")))
     linhas, ruins = [], 0
     for t in testes:
-        motivo = julgar(t, vistos.get(t))
+        motivo = julgar_todos(t, vistos)
         ruins += motivo is not None
         linhas.append(f"{'certo' if motivo is None else 'ERRADO'}: {t}" + (f": {motivo}" if motivo else
                                                                          ": falha por uma conferência na partida"))
