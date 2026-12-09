@@ -46,7 +46,22 @@ def test_tem_que_barrar_ordem_fechada_ou_com_marca_a_mao_nao_abre(p):
 
 
 def test_nao_pode_barrar_parar_ordem_aberta_com_a_decisao_e_abrir_ordem_aberta(p):
+    """Parar a ordem aberta, com a decisão, passa. Mudado pela D-1023 (09/12/2026): abrir de novo a mesma ordem já
+    aberta passou a ser recusado (N8; para retomar, uma ordem nova que continua esta, D-938 e D-1001)."""
     p.gravar_ordem(marcas.escrever(p.ordem_texto, CAMINHO, "Aberta", "08/12/2026 10:00"))
     p.decisao("D-971", f"| D-971 | 08/12/2026 | parar a ordem `{CAMINHO}` | x | x | x | x | x | x |")
     assert c16.conferir(_parar(p, data="08/12/2026", numero="D-971")) == []
+    assert any("já foi aberta" in x.motivo for x in c16.conferir(p.ctx_abrir()))
+
+
+def test_tem_que_barrar_n8_a_mesma_ordem_ja_aberta_nao_abre_de_novo(p):
+    """Conferência da volta 2 da trava, N8 (08/12/2026; D-1023): a mesma ordem, já aberta e com o agente trabalhando,
+    abria de novo (dois agentes na mesma cópia). Para retomar, vale uma ordem nova que diz "Continua a ordem"."""
+    p.gravar_ordem(marcas.escrever(p.ordem_texto, CAMINHO, "Aberta", "08/12/2026 10:00"))
+    r = c16.conferir(p.ctx_abrir())
+    assert any("já foi aberta" in x.motivo for x in r), f"a ordem já aberta abriu de novo: {r}"
+
+
+def test_nao_pode_barrar_n8_a_ordem_que_ainda_nao_abriu(p):
+    """A ordem com o "pode" e sem a marca Aberta abre."""
     assert c16.conferir(p.ctx_abrir()) == []

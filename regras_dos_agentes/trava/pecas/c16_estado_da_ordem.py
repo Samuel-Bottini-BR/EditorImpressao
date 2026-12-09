@@ -1,6 +1,6 @@
-"""Peça 16: os três estados (D-938). Ordem fechada ou parada não abre agente; "Fechada" só se o git confirma que o ramo
-entrou no ramo único; "Parada" só com a decisão do Samuel no Livro, e só de ordem que a trava abriu (caso 1); marca à
-mão não vale. Pega o E10 e o E27. Teste: tests/test_trava_c16_estado_da_ordem.py."""
+"""Peça 16: os três estados (D-938): ordem já aberta (N8, D-1023), fechada ou parada não abre agente; "Fechada" só com o
+git, "Parada" só com a decisão do Samuel no Livro e de ordem que a trava abriu; marca à mão não vale. Pega o E10 e o
+E27. Teste: tests/test_trava_c16_estado_da_ordem.py."""
 
 from __future__ import annotations
 
@@ -37,6 +37,9 @@ def conferir(ctx) -> list[Recusa]:
     recusas = [Recusa(NUMERO, p) for p in o.marcas.problemas]
     v = o.marcas.valores
     if ctx.momento == eg.ABRIR_AGENTE:
+        if "Aberta" in v and "Fechada" not in v and "Parada" not in v:     # a mesma ordem não abre duas vezes (N8)
+            recusas.append(Recusa(NUMERO, "a ordem já foi aberta: não abre de novo",
+                                  "para retomar o trabalho, uma ordem nova que diz \"Continua a ordem\" (D-938, D-1001)"))
         if "Fechada" in v:
             motivo = fechamento_confirmado(ctx, o)
             recusas.append(Recusa(NUMERO, "a ordem está fechada: não abre agente") if motivo is None
