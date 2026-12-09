@@ -115,6 +115,7 @@ TABELA = [
     ("rodar_suite_por_arquivo.py", ["TESTE"], "roda a suíte um arquivo por vez"),
     ("pasta_de_dados_dos_scripts.py", ["TESTE"], "pasta de dados dos scripts de teste"),
     ("requirements.txt", ["TODO", "PESQ"], "trocar ou acrescentar biblioteca pede pergunta (§6)"),
+    ("requirements-dev.txt", ["TESTE", "GER"], "bibliotecas só do desenvolvimento, nunca do programa (a Jedi, D-1015)"),
     # --- o pacote de regras, o porteiro e os testes no GitHub ---
     ("regras_dos_agentes/*", ["TESTE", "GER"], "o pacote de regras, o porteiro e o formulário (D-784, D-791, D-792)"),
     ("ganchos/*", ["TESTE", "GIT", "GER"], "a conferência antes do commit (a gerente liga, core.hooksPath)"),
