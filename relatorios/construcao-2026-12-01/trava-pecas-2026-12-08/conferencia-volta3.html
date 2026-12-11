@@ -117,6 +117,207 @@ uso estão nos achados). A lista ao redor <code>ao-redor-b9c3b643.txt</code> (53
 <li><strong>K11 (teste antigo mudado), rodada por mim desde <code>6d69b1a3</code> com o Livro do ramo único:</strong> nenhum achado (os três da
   D-1023 e os três da D-1026 têm a licença pelo nome).</li>
 </ul>
+<h2>Item 3 do plano — Pergunta 1: faz o que foi pedido? (cada decisão da ordem)</h2>
+<p>"Livro" = a coluna "o que quer dizer" da linha da decisão. "Teste" = arquivo que rodei e passou; "GitHub" = o teste
+falha na partida, lido no registro da rodada 48818529366.</p>
+<table>
+<thead>
+<tr>
+<th>decisão</th>
+<th>o que ele disse</th>
+<th>situação</th>
+<th>prova</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-926</td>
+<td>"Cada volta é um serviço: resumo para mim, 'pode' meu, depois abre."</td>
+<td>cumprida</td>
+<td>a volta 3 abriu com a D-1022, o ajuste com a D-1027, esta conferência com a D-1034</td>
+</tr>
+<tr>
+<td>D-930</td>
+<td>"Agente nunca junta."</td>
+<td>cumprida</td>
+<td>nenhum commit de junção em <code>6d69b1a3..b9c3b643</code> (<code>git log --merges</code>: 0); peça 18 sem mudança, <code>test_trava_c18_*</code> passa</td>
+</tr>
+<tr>
+<td>D-938</td>
+<td>"Ordem parada não reserva arquivo."</td>
+<td>cumprida</td>
+<td>peça 16 (<code>c16_estado_da_ordem.py:41-43</code>, a ordem já aberta não abre de novo); <code>test_trava_c16_*</code> passa; GitHub: <code>test_tem_que_barrar_n8_*</code></td>
+</tr>
+<tr>
+<td>D-957</td>
+<td>"uma peça por conferência [...] com o seu teste tem que barrar / não pode barrar do lado, mais um chamador que chama todas"</td>
+<td>cumprida</td>
+<td>peças novas 24 a 33, cada uma num arquivo, com pelo menos um "tem que barrar" e um "não pode barrar" (contei); <code>test_trava_chamador.py</code> passa</td>
+</tr>
+<tr>
+<td>D-961</td>
+<td>"a explicação no começo de cada arquivo tem no máximo 3 linhas"</td>
+<td>cumprida</td>
+<td>contei por programa os 53 <code>.py</code> mudados da trava e dos testes dela: todos com 3 linhas ou menos (os 3 maiores são <code>test_conferencias_formulario.py</code>, <code>test_conferencias_mudancas.py</code> e <code>test_erros.py</code>, que não são arquivos da trava)</td>
+</tr>
+<tr>
+<td>D-989</td>
+<td>"ok" (a partida é o número do commit)</td>
+<td>cumprida</td>
+<td>peça 9 sem mudança; <code>test_trava_c09_*</code> passa</td>
+</tr>
+<tr>
+<td>D-991</td>
+<td>"ok, mas essa trava nova não pode ficar ambigua"</td>
+<td><strong>pela metade</strong></td>
+<td>peça 29 barra o push ao ramo único e o caminho da pasta principal escrito no comando (<code>test_trava_c29_*</code> passa; GitHub); <strong>não barra o comando sem o caminho escrito, que é o jeito normal de um agente cair na pasta principal</strong> → achado 1; e o push pelo caminho inteiro do <code>git.exe</code> → achado 5</td>
+</tr>
+<tr>
+<td>D-993</td>
+<td>"ok" (o comando dos testes afetados; a prova é a rodada do GitHub)</td>
+<td>cumprida, com o achado 2</td>
+<td><code>testes_afetados.py</code>; <code>test_trava_testes_afetados.py</code> passa; a K21 recusa sem rodada verde (<code>test_k21_*</code> passam). A parte (a) segue a letra da decisão, mas o nome <code>ONDE-PAREI.md</code> puxa 12 testes do programa que não têm nada com a mudança → achado 2</td>
+</tr>
+<tr>
+<td>D-994</td>
+<td>"ok" (teste antigo mudado: a decisão citada fala dele pelo nome)</td>
+<td>cumprida</td>
+<td><code>porteiro_mudancas.py:193-200</code> (<code>_autorizado</code>, nome inteiro na linha da decisão); <code>test_tem_que_barrar_d994_*</code> passa e falha na partida (GitHub); K11 rodada por mim: nenhum achado</td>
+</tr>
+<tr>
+<td>D-995</td>
+<td>"ok" (relatório em três formatos no Pode mexer)</td>
+<td>cumprida</td>
+<td>peça 24 e K09 com a regra única <code>e_relatorio_para_o_samuel</code> (<code>porteiro_mudancas.py:53-60</code>); <code>test_trava_c24_*</code> passa; GitHub</td>
+</tr>
+<tr>
+<td>D-996</td>
+<td>"ok" (plano numerado; um commit "Item N do plano")</td>
+<td>cumprida</td>
+<td>peça 25 (ao abrir) e peça 32 (na entrega); testes passam; GitHub. A própria volta 3 tem os commits Item 1 a Item 12</td>
+</tr>
+<tr>
+<td>D-997</td>
+<td>"ok" (o campo "Páginas de teste"; a comparação dos PDFs)</td>
+<td>cumprida (como mudada pela D-1025 e pela D-1030)</td>
+<td>peça 26 cobra o campo; a comparação automática saiu (D-1030: "não vai existir"); nenhuma peça compara PDF</td>
+</tr>
+<tr>
+<td>D-998</td>
+<td>"ok, mas esse teste vai ser feito por uma trava?"</td>
+<td>cumprida no que se confere lendo</td>
+<td>peça 2 (<code>c02_papel.py:20</code>, a tabela num lugar só); rodei a peça contra os quatro arquivos dos agentes de <code>9eb740fe</code>: "OK" nos quatro. A prova "abrindo o agente pela ferramenta" (o Livro diz que falta) não é desta entrega</td>
+</tr>
+<tr>
+<td>D-999</td>
+<td>"ok" (o conferente grava só o relatório dele, no ramo dele)</td>
+<td>cumprida no que a ordem pediu</td>
+<td>a frase saiu do <code>formulario.py</code>; a ordem de quem confere não herda o Pode mexer (<code>ordens_que_contam.py:101-104</code>); <code>test_tem_que_barrar_d999_*</code> passa e falha na partida. Fica a Observação 2 (o F19 e a K10)</td>
+</tr>
+<tr>
+<td>D-1000</td>
+<td>"não vai ter mais conferente de plano" · "esforço pode ser alto"</td>
+<td>cumprida</td>
+<td>peça 6 sem a crítica (<code>test_nao_pode_barrar_d1000_*</code>); peça 3 recusa conferência sem esforço alto (<code>test_tem_que_barrar_d1000_*</code>, GitHub)</td>
+</tr>
+<tr>
+<td>D-1001</td>
+<td>"sua sugestão" (a volta 1 pelo mesmo agente, retomado)</td>
+<td>cumprida nos testes; não rodada no Claude Code</td>
+<td>peça 28 e <code>agentes.religar</code>; <code>test_trava_c28_agente_retomado.py</code> passa (o caminho inteiro pela linha de comando); a documentação confirma que o nascimento roda também ao retomar ("when Claude resumes a subagent", página dos ganchos, lida hoje)</td>
+</tr>
+<tr>
+<td>D-1002</td>
+<td>"ok" (a lista das peças de mentira na entrega)</td>
+<td>cumprida</td>
+<td>campo F24 (<code>formulario.py</code>, <code>_conferir_pecas_de_mentira</code>); <code>test_tem_que_barrar_d1002_*</code> passa e falha na partida</td>
+</tr>
+<tr>
+<td>D-1003</td>
+<td>"ok" (abrir cada imagem)</td>
+<td><strong>pela metade</strong></td>
+<td>peça 31 e o gancho de depois da leitura; <code>test_trava_c31_*</code> passa; <strong>não vê as imagens da ferramenta de antes e depois que a skill manda usar</strong> → achado 4</td>
+</tr>
+<tr>
+<td>D-1005</td>
+<td>"ok" (o tipo de prova na ordem)</td>
+<td>cumprida</td>
+<td>peça 27; testes passam; GitHub</td>
+</tr>
+<tr>
+<td>D-1007</td>
+<td>"ok" (o teste falha na partida por uma conferência)</td>
+<td><strong>pela metade</strong></td>
+<td>o comando <code>falha-na-partida</code> funciona (rodada 48818529366); <strong>a cobrança na entrega só acontece se a gerente lembrar de duas coisas que nenhum texto manda</strong> → achado 3</td>
+</tr>
+<tr>
+<td>D-1008</td>
+<td>"ok" (cada decisão com o seu teste)</td>
+<td>cumprida</td>
+<td>peça 33; testes passam; GitHub. Ver Observação 1</td>
+</tr>
+<tr>
+<td>D-1014</td>
+<td>"A" (a skill "sem gambiarra")</td>
+<td>cumprida no que é da trava</td>
+<td>as regras únicas da volta estão num lugar só (<code>livro.NUMERO</code>, <code>formulario.motivo_vazio</code>, <code>programa.py</code>, <code>e_relatorio_para_o_samuel</code>, <code>QUEM_CONFERE</code>, <code>entrada_do_gancho.FERRAMENTAS_CONFERIDAS</code>); uma leitura repetida achada, sem efeito hoje (Observação 3)</td>
+</tr>
+<tr>
+<td>D-1015</td>
+<td>"a opção 2, mas eu ainda vou querer usar o graphify no futuro"</td>
+<td><strong>pela metade</strong></td>
+<td>a Jedi acha quem chama (<code>test_tem_que_barrar_d1015_*</code> passa e falha na partida); <strong>"quem lê os dados que elas gravam" é calculado de outro jeito</strong>: lista quem só cita o mesmo nome de arquivo num comentário e não acha quem lê de verdade → achado 2</td>
+</tr>
+<tr>
+<td>D-1016</td>
+<td>"ok, e agora não precisa dessa regra"</td>
+<td>cumprida</td>
+<td>item 5, achado 3 das instruções</td>
+</tr>
+<tr>
+<td>D-1017</td>
+<td>"qualquer duvida ele para e te avisa"</td>
+<td>cumprida</td>
+<td>formulário: pergunta aberta faz a entrega voltar (<code>formulario.py:667-668</code>; <code>test_tem_que_barrar_d1017_*</code>); a linha dos quatro arquivos dos agentes (item 5)</td>
+</tr>
+<tr>
+<td>D-1023</td>
+<td>"ok" (mudar os três testes antigos)</td>
+<td>cumprida</td>
+<td>os três commits citam a D-1023 e o nome do teste (<code>1f912426</code>, <code>ee3521f3</code>, <code>41d520e1</code>); K11 não acusa</td>
+</tr>
+<tr>
+<td>D-1025</td>
+<td>(1) a comparação dos PDFs à parte · (2) barrar também a leitura · (3) a Jedi · (4) os dados do computador</td>
+<td>cumprida</td>
+<td>(1) nenhuma peça compara PDF; (2) <code>cat</code> e <code>Get-Content</code> com o caminho da pasta principal são barrados (rodei); (3) a Jedi 0.20.2 está no Python do PC (<code>import jedi</code>); (4) é das instruções, não da trava</td>
+</tr>
+<tr>
+<td>D-1026</td>
+<td>"ok" (a licença pelo nome dos 3 testes)</td>
+<td>cumprida</td>
+<td>commit <code>45a136dd</code> cita os três nomes e a D-1026; K11: nenhum achado</td>
+</tr>
+<tr>
+<td>D-1027</td>
+<td>"ok" (o ajuste)</td>
+<td>cumprida</td>
+<td>peça 33 aceita a prova nos testes da trava só no trabalho das regras (<code>c33_prova_de_cada_decisao.py:25-28</code>); <code>test_tem_que_barrar_d1027_*</code> falha na partida (GitHub) e passa</td>
+</tr>
+<tr>
+<td>D-1029</td>
+<td>"ok" (a ferramenta <code>Skill</code>)</td>
+<td>cumprida</td>
+<td>item 5</td>
+</tr>
+<tr>
+<td>D-1030</td>
+<td>"não vai existir"</td>
+<td>cumprida</td>
+<td>item 5</td>
+</tr>
+</tbody>
+</table>
 <p><em>(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)</em></p>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 13:57</p>
 </body>
