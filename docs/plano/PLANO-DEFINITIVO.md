@@ -1039,3 +1039,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 11/12/2026 | **A licença pelo nome para os três testes antigos já mudados (D-1026).** Ele: "No caso tu vai mudar 3 testes, porque eles não servem mais?" · "ok" | chat | Samuel |
 | 11/12/2026 | **"Pode" ao ajuste da trava (a prova da decisão aceita nos testes da trava; a licença dos três testes no registro) e à parte da gerente (as skills nos arquivos dos agentes; o modelo da ordem no plano) (D-1027).** Ele: "pode conferir que tudo que decidimos nessa conversa [...] vai ser feito" · "ok" | chat | Samuel |
 | 11/12/2026 | **"Pode" ao conferente das skills e ao agente do caminho das 32 páginas (D-1028).** Ele: "bota 1 e 2 e pode me passar uma por da lista repetida" | chat | Samuel |
+| 11/12/2026 | **Os agentes ganham a ferramenta "Skill" (D-1029).** Ele: "não entendi" · "ok" | chat | Samuel |
