@@ -19,10 +19,10 @@ ligada ou desligada; o Samuel confirma na Central depois. Nada é gravado no `ga
 Não se aplica: não é conserto.
 
 ## Pode mexer
-- relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md
-- relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.html
-- relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.pdf
-- relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/ONDE-PAREI.md
+- `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md`
+- `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.html`
+- `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.pdf`
+- `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/ONDE-PAREI.md`
 
 ## Não pode mexer
 Todo o resto, em especial `gabarito/lista.json`, as imagens do gabarito, os livros do acervo (somente leitura), o
@@ -49,10 +49,10 @@ Nada muda no programa. Depois, a gerente leva a proposta à Central, página por
 - **Esforço:** médio
 
 ## Decisões
-- D-997
-- D-1004
-- D-1013
-- D-1025
+- D-997: Chat 09/12, regra 8 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A23 ("confira clicando e olhando o PDF"), depois de "não entendi, do que estamos falando", "mas eu não entendi como funciona esse de olhar o pdf, isso é bem ambiguo, como vai ser olhado o pdf", "no caso ele não precisa mostrar que o pdf ficou identico porque ele nem mexeu", "tem paginas que não precisam do passo dividir ou cortar, mas na lista você diz para passar por todos os passos.", "confira se a regra 8 o texto que vai para o agente não ficou ambiguo e ficou bem exacto" e "isso é uma trava né? não é melhor existir uma skill de como testar as paginas ?": "ok"
+- D-1004: Chat 09/12, regra 14 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A8 ("o caminho inteiro, com os ajustes de fábrica, até a ferramenta testada"), depois de "não entendi": "ok"
+- D-1013: Chat 09/12, regra 22 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A18 ("nunca lombada, capa ou contracapa de couro/papelão"): "ok"
+- D-1025: Chat 09/12, às perguntas do agente da volta 3 da trava e à que ficou aberta da lista das repetidas (D63), uma por vez ("me da uma coisa só para eu decidir agora"): (1) comparar os PDFs de antes e depois na entrega, trabalho à parte depois da trava ligada e antes dos consertos do programa: "ok"; (2) a peça que barra os comandos do agente na pasta principal barra também a leitura, depois de "não entendi" e "isso é pratica boa? os programadores seniors fazem isso?": "ok"; (3) instalar a Jedi no PC: "pode"; (4) os dados do computador só no CLAUDE.md, a skill de investigar apontando para lá, depois de "como assim? copiar o que?", "para que serve dizer em que computador roda?", o print do PC do Kaique ("na verdade essas são as configurações do pc do kaique"), "tem uma placa grafica que funciona integrada com a ram" e "porque ter uma skill se só tem apontamento, e para que essa skil serve?": "ok"
 
 ## O que já está escolhido e testado
 A lista das páginas de teste (`gabarito/lista.json`, 32 páginas, conferidas pelo Samuel em 25/09 e depois). A ordem das
@@ -60,7 +60,25 @@ etapas do livro novo (CLAUDE.md §7: dividir → endireitar → cortar → filtr
 `g6-endireitar-antes`).
 
 ## Erros possíveis deste serviço
-(preenchido pelo montar)
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`, `CLAUDE.md` e `memoria/INDICE.md`, inteiros.
