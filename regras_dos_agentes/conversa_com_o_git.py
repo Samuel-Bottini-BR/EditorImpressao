@@ -86,6 +86,12 @@ def commit_completo(raiz: Path | str, ref: str) -> str:
     return _rodar(raiz, "rev-parse", "--verify", f"{ref}^{{commit}}").stdout.strip()
 
 
+def hora_do_commit(raiz: Path | str, ref: str) -> float:
+    """A hora do commit `ref` (a de quem fez o commit, em segundos desde 1970, como a do disco); `GitFalhou` se ele não
+    existe. A peça 31 compara com a hora em que as imagens do antes e depois foram criadas."""
+    return float(_rodar(raiz, "log", "-1", "--format=%ct", f"{ref}^{{commit}}").stdout.strip())
+
+
 def conteudo_no_commit(raiz: Path | str, ref: str, caminho: str) -> str | None:
     """O texto de `caminho` no commit `ref`, ou `None` se o arquivo não existe naquele commit."""
     if _rodar(raiz, "cat-file", "-e", f"{ref}:{caminho}", aceitar=(0, 1, 128)).returncode != 0:

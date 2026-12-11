@@ -55,3 +55,54 @@ def test_nao_pode_barrar_d1003_todas_as_imagens_abertas(p):
         assert _ler(p, imagem)[0] == 0
     assert c31.conferir(p.ctx_comando(eg.ENTREGAR)) == []
     assert not agentes.anotar_leitura(p.raiz, "ag-1", str(p.copia / PASTA / "notas.txt"))   # só imagem é anotada
+
+
+# Volta 4 (D-1035; conferência da volta 3, achado 4): as imagens que a ferramenta de antes e depois (`conferencia.py`,
+# D-1030) grava em `relatorios/conferir/<item>-<data>/` da cópia, fora do git e fora da pasta da ordem.
+GERADAS = ("relatorios/conferir/6.7-2026-12-11-1000/resultado/palatino_p005.png",
+           "relatorios/conferir/6.7-2026-12-11-1000/paineis/palatino_p005-resultado.jpg")
+
+
+def _antes_e_depois(p):
+    """As imagens que o `conferencia.py` grava numa rodada (fora do git), escritas agora na cópia da ordem."""
+    for caminho in GERADAS:
+        (p.copia / caminho).parent.mkdir(parents=True, exist_ok=True)
+        (p.copia / caminho).write_bytes(b"x")
+
+
+def test_tem_que_barrar_volta4_imagem_do_antes_e_depois_que_o_agente_nao_abriu(p):
+    """Conferência da volta 3, achado 4 (D-1003, 11/12/2026): a peça 31 só contava as imagens guardadas no git dentro da
+    pasta da ordem, e não via as do antes e depois (`relatorios/conferir/`, fora do git): o agente abria 3 de 20 e a
+    entrega passava."""
+    _antes_e_depois(p)
+    for imagem in IMAGENS + (GERADAS[0],):
+        assert _ler(p, imagem)[0] == 0
+    r = [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR))
+         if "palatino_p005-resultado.jpg" in x.motivo and "não abriu" in x.motivo]
+    assert r, "a entrega passou com uma imagem do antes e depois (relatorios/conferir/) que o agente não abriu"
+
+
+def test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida(p):
+    """Não pode barrar: todas as imagens do antes e depois abertas; e as que já estavam na cópia antes do commit de
+    partida (de outra entrega) não contam."""
+    from regras_dos_agentes.trava.pecas import c31_imagens_abertas as c31
+    _antes_e_depois(p)
+    for imagem in IMAGENS + GERADAS:
+        assert _ler(p, imagem)[0] == 0
+    assert c31.conferir(p.ctx_comando(eg.ENTREGAR)) == []
+    # Outra entrega: a partida é um commit feito depois das imagens (a hora do commit no futuro, para não depender do
+    # relógio); nenhuma imagem é desta entrega, e nada é cobrado, mesmo sem abrir.
+    agentes.religar(p.raiz, "ag-1", "relatorios/outra/ORDEM.md")
+    git._rodar(p.copia, "commit", "-q", "--allow-empty", "-m", "Item 1 do plano: nada",
+               ambiente_extra={**git._QUEM_FAZ_O_COMMIT_DE_PROVA, "GIT_COMMITTER_DATE": "2099-01-01T00:00:00"})
+    nova = git.commit_completo(p.copia, "HEAD")
+    p.gravar_ordem(p.ordem(cabecalho={"Commit de partida": f"`{nova[:8]}`"}, **{"Pode mexer": f"- `{PASTA}/`"}))
+    assert c31.conferir(p.ctx_comando(eg.ENTREGAR)) == []
+
+
+def test_tem_que_barrar_volta4_a_copia_da_ordem_que_nao_existe(p):
+    """Achado 4: sem a cópia da ordem, as imagens do antes e depois não se contam; a entrega não passa calada (E10)."""
+    p.gravar_ordem(p.ordem(cabecalho={"Cópia de trabalho": "`D:/nao/existe/copia`"}, **{"Pode mexer": f"- `{PASTA}/`"}))
+    r = [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR))
+         if x.peca == 31 and "cópia da ordem não existe" in x.motivo]
+    assert r, "a entrega passou sem a cópia da ordem: as imagens do antes e depois não foram contadas"

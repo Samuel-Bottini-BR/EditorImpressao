@@ -1,6 +1,6 @@
-"""Peça 31: na entrega, toda imagem (.png, .jpg) que o ramo gravou na pasta da ordem foi aberta pelo agente da ordem com a
-ferramenta de ler (os ganchos anotam cada leitura com o número do agente) (D-1003). Pega o E14. Teste:
-tests/test_trava_c31_imagens_abertas.py."""
+"""Peça 31: na entrega, toda imagem (.png, .jpg) que o ramo gravou na pasta da ordem, ou que o antes e depois gerou na
+cópia depois da partida (`relatorios/conferir/`), foi aberta por um agente da ordem com a ferramenta de ler (D-1003).
+Pega o E14. Teste: tests/test_trava_c31_imagens_abertas.py."""
 
 from __future__ import annotations
 
@@ -14,6 +14,28 @@ from ..comum.recusa import Recusa
 
 NUMERO = 31
 MOMENTOS = (eg.ENTREGAR,)
+
+
+# Onde a ferramenta de antes e depois grava (`conferencia.py`: `PASTA_CONFERIR`, "relatorios\\conferir\\<item>-<data>\\";
+# D-1030: o antes e depois é ela, como sempre foi). As imagens dali ficam fora do git (`.gitignore`), então a peça as
+# conta no disco da cópia da ordem (conferência da volta 3, achado 4). Se o `conferencia.py` mudar de pasta, muda aqui.
+PASTA_DO_ANTES_E_DEPOIS = "relatorios/conferir"
+
+
+def _hora_em_que_nasceu(arquivo: Path) -> float:
+    """A hora em que o arquivo foi criado no disco (no Windows, `st_birthtime`; sem ela, `st_ctime`)."""
+    st = arquivo.stat()
+    return getattr(st, "st_birthtime", None) or st.st_ctime
+
+
+def imagens_do_antes_e_depois(copia: Path, desde: float) -> list[str]:
+    """As imagens de `relatorios/conferir/` da cópia criadas depois de `desde` (a hora do commit de partida): as que o
+    antes e depois desta entrega gerou. Caminhos a partir da cópia, com "/". `OSError` sobe (a peça recusa)."""
+    base = copia / PASTA_DO_ANTES_E_DEPOIS
+    if not base.is_dir():
+        return []
+    return sorted(a.relative_to(copia).as_posix() for a in base.rglob("*")
+                  if a.is_file() and agentes.e_imagem(a.name) and _hora_em_que_nasceu(a) > desde)
 
 
 def imagens_gravadas(ctx, o) -> list[str]:
@@ -30,14 +52,23 @@ def conferir(ctx) -> list[Recusa]:
     o = ctx.ordem
     if o is None:
         return []
-    imagens = imagens_gravadas(ctx, o)
+    cab = o.cabecalho()
+    copia = Path(cab.copia or "")
+    if not cab.copia or not copia.is_dir():
+        return [Recusa(NUMERO, f"não deu para contar as imagens do antes e depois: a cópia da ordem não existe "
+                               f"({cab.copia})")]
+    copia = copia.resolve()
+    try:
+        imagens = imagens_gravadas(ctx, o) + imagens_do_antes_e_depois(
+            copia, git.hora_do_commit(ctx.raiz, cab.partida))
+    except OSError as erro:
+        return [Recusa(NUMERO, f"não deu para contar as imagens do antes e depois ({erro})")]
     if not imagens:
         return []
-    copia = Path(o.cabecalho().copia or "").resolve()
     lidas = agentes.imagens_lidas(ctx.raiz, o.caminho)
-    faltam = [m for m in imagens if (copia / m).resolve().as_posix() not in lidas]
+    faltam = [m for m in dict.fromkeys(imagens) if (copia / m).resolve().as_posix() not in lidas]
     if faltam:
-        return [Recusa(NUMERO, f"o agente não abriu {len(faltam)} de {len(imagens)} imagens que gravou: "
-                               f"{', '.join(faltam[:5])}" + (" e outras" if len(faltam) > 5 else ""),
+        return [Recusa(NUMERO, f"o agente não abriu {len(faltam)} de {len(set(imagens))} imagens que gravou ou que o "
+                               f"antes e depois gerou: {', '.join(faltam[:5])}" + (" e outras" if len(faltam) > 5 else ""),
                        "abrir cada imagem, uma por uma, com a ferramenta de ler arquivo (D-1003)")]
     return []

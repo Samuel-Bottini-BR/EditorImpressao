@@ -809,3 +809,22 @@ pasta sem ordem (só o aviso).
 **Ressalva:** esta própria ordem (`ORDEM-volta4.md`) tem "## O objetivo", e não "## A regra do programa": pela regra de
 hoje ela não é "de conserto", e a K21 não cobraria dela a falha na partida (a rodada desta volta é disparada com
 `-f partida=b9c3b643` assim mesmo, como a ordem pede).
+
+### Item 5 do plano: achado 4, a peça 31 vê as imagens do antes e depois
+
+**A causa:** a peça 31 só contava as imagens guardadas no git dentro da pasta da ordem; a ferramenta de antes e depois
+(`conferencia.py`, D-1030) grava em `relatorios/conferir/<item>-<data>/` da pasta onde roda (a cópia), e o `.gitignore`
+deixa as imagens dali fora do git.
+
+**O conserto (sem mexer no `conferencia.py`):** a peça 31 conta também as imagens (`.png`, `.jpg`, `.jpeg`, a lista
+única de `agentes.e_imagem`) de `relatorios/conferir/` da cópia da ordem criadas no disco depois do commit de partida
+(`imagens_do_antes_e_depois`; a hora do commit por `conversa_com_o_git.hora_do_commit`, a peça única do git; a do disco,
+`st_birthtime` do Windows). Olhei a hora de cada imagem, e não só a da pasta: numa cópia nova todas as pastas antigas de
+`relatorios/conferir/` nascem na hora do checkout (só com os `.md`), e a pasta `_referencias` pode ganhar imagem nova
+numa rodada; a imagem é o que a D-1003 conta. A pasta fica num lugar só na peça (`PASTA_DO_ANTES_E_DEPOIS`), com o
+comentário de que vem do `conferencia.PASTA_CONFERIR` (não importo o `conferencia.py`: ele carrega o OpenCV e o numpy, e
+o gancho roda a cada leitura). Sem a cópia da ordem no disco, a peça recusa ("não deu para contar"), em vez de passar.
+
+**Testes** (`tests/test_trava_c31_imagens_abertas.py`, gancho de verdade): tem que barrar a imagem do antes e depois que
+o agente não abriu; tem que barrar a cópia que não existe; não pode barrar todas abertas, nem as imagens de antes da
+partida (partida com a hora no futuro, para não depender do relógio).
