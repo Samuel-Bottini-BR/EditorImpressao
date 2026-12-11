@@ -54,3 +54,28 @@ entrada que a documentação descreve. Scripts no rascunho do conferente: `conf-
 | **3 (médio)** — a cobrança do "teste que falha antes" dependia do `--ordem` e do `-f partida=` | **consertado** para a ordem de conserto (ver Observação 3 sobre as voltas da trava) | O formulário acha a ordem sozinho pela linha "Ramo:" (`formulario.conserto_da_entrega`, que usa `ordens_que_contam.ordens_do_ramo`, a leitura da trava). Rodei no projeto de verdade: para os ramos da volta 4, desta conferência e da volta 3, a ordem é achada (uma por ramo); para um ramo sem ordem na pasta, "não deu para saber" (pendente, nunca passa). A rodada sem o trabalho "Falha na partida" fica pendente e diz o comando com `-f partida=<partida>` (`formulario.py:548-549`). A prova da volta 3 (`prova_d1007.py`: "sem `--ordem`: NADA COBRADO") virou o teste `test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo`, que falha em `b9c3b643` (item 4) |
 | **4 (médio)** — a peça 31 não via as imagens do antes e depois | **consertado no caso pedido, mas criou um problema novo grave** (achado novo 1) | A peça conta agora as imagens de `relatorios/conferir/` da cópia criadas depois do commit de partida (`c31_imagens_abertas.py:31-38`); o teste novo barra a imagem do antes e depois não aberta. **Mas** numa cópia nova ela conta também as 269 imagens antigas guardadas no git ali, e recusa a entrega de quem não gerou imagem nenhuma |
 | **5 (pequeno)** — o push com o caminho do `git.exe` entre aspas passava | **consertado** | Barrados (na cópia): `"C:\Program Files\Git\cmd\git.exe" push origin HEAD:obra-2026-10-26` (Bash), o mesmo com `&` no PowerShell, com barras normais, e `git.exe push ...`. O push do próprio ramo com o caminho entre aspas passa. Código: `c29_comando_do_agente.py:37` (`GIT_PUSH` aceita a aspa depois do nome) |
+
+## Item 4 do plano — a mensagem da falha de cada teste novo "tem que barrar", no código de antes
+
+Como rodei: o código de `b9c3b643` tirado do git (`git archive`, com `core/`, `ui/`, `tests/`, `regras_dos_agentes/` e os
+`.py` da raiz) numa pasta do rascunho (`conf-v4/antigo-b9c3/`), com os 4 arquivos de teste de `caba772d` por cima; um
+arquivo por vez, só os testes `tem_que_barrar_volta4`. **Todos os 10 falham por uma conferência (assert), e nenhum por
+arquivo que falta, nome que não existe ou erro ao carregar.** A mensagem de cada um (a primeira linha `AssertionError`;
+os parametrizados, uma por caso):
+
+| teste novo | mensagem da falha em `b9c3b643` | descreve o defeito? |
+|---|---|---|
+| `c29::..._comando_sem_cd_rodando_na_pasta_principal` (5 casos) | "o agente rodou 'git add -A && git commit -m x' na pasta principal (cwd), fora da cópia dele, e a trava deixou: 0" — e o mesmo para `git push`, `echo x > core/filtros.py`, `Set-Content -Path core\filtros.py -Value x`, `python -m pip install --upgrade numpy` | **sim**: é o achado 1, com o comando |
+| `c29::..._os_vizinhos_do_cd_que_voltam_para_a_pasta_principal` (5) | "'pushd "<cópia>" && popd && git commit -qm x' termina rodando na pasta principal e a trava deixou: 0" — idem para o subshell, `cd -`, `bash -c "git commit -qm x"` e `Push-Location`/`Pop-Location` | **sim** (achado 1, os vizinhos) |
+| `c29::..._saindo_da_copia_por_caminho_relativo_ou_para_pasta_que_nao_se_sabe` | "'cd ../copia && git commit -qm x' (cwd na cópia) passou: 0" (`copia` é o nome da pasta principal no projeto de prova; o laço para no primeiro caso) | **sim** |
+| `c29::..._push_com_o_caminho_do_git_entre_aspas` (3) | "o push ao ramo único com o git entre aspas passou: '"C:\Program Files\Git\cmd\git.exe" push origin HEAD:obra-2026-10-26' → 0" — idem com `&` e aspas duplas e simples (`--all`) | **sim**: é o achado 5 |
+| `c29::..._a_pasta_do_comando_que_nao_se_le` | "a pasta 123 que não se lê passou: 0" | **sim** (comportamento novo: o `cwd` ilegível não passa como se fosse a cópia) |
+| `c31::..._imagem_do_antes_e_depois_que_o_agente_nao_abriu` | "a entrega passou com uma imagem do antes e depois (relatorios/conferir/) que o agente não abriu" | **sim**: é o achado 4 |
+| `c31::..._a_copia_da_ordem_que_nao_existe` | "a entrega passou sem a cópia da ordem: as imagens do antes e depois não foram contadas" | **sim** (comportamento novo) |
+| `falha_na_partida::..._a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo` (4) | "conserto do ramo, rodada sem a falha na partida: o formulário, sem o --ordem, não cobrou a falha na partida do conserto (D-1007): O formulário passa na etapa ..." — idem "numa volta, ao lado de outra ordem", "entregue numa cópia de trabalho" e "ordens na pasta, nenhuma do ramo" | **sim**: é o achado 3 |
+| `testes_afetados::..._quem_le_o_dado_gravado_por_uma_constante` | "faltou quem lê o dado gravado pela constante: pac/estado.py::le_no_modulo (estado.json)", seguida da lista inteira, onde se vê o ruído de antes (`cita_md (CLAUDE.md)`, `so_comenta (lista.json)`) | **sim**: é o achado 2 (a parte que faltava) |
+| `testes_afetados::..._o_ao_redor_sem_comentario_sem_md_e_sem_exemplo_de_teste` | "a lista ao redor traz ruído: so_comenta", com a lista (a função que só cita o dado numa docstring e num comentário) | **sim**: é o achado 2 (o ruído) |
+
+O GitHub (rodada 48854080643) diz o mesmo tipo de falha ("falha por uma conferência na partida") para os mesmos 10
+testes; as mensagens acima eu li no PC, porque o registro do GitHub ainda não as mostra (D-1036, na Lista de espera).
+Registros: `conf-v4/antigo_test_*.log` no rascunho do conferente.

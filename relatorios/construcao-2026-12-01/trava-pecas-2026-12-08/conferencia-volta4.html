@@ -141,6 +141,76 @@ entrada que a documentação descreve. Scripts no rascunho do conferente: <code>
 </tr>
 </tbody>
 </table>
+<h2>Item 4 do plano — a mensagem da falha de cada teste novo "tem que barrar", no código de antes</h2>
+<p>Como rodei: o código de <code>b9c3b643</code> tirado do git (<code>git archive</code>, com <code>core/</code>, <code>ui/</code>, <code>tests/</code>, <code>regras_dos_agentes/</code> e os
+<code>.py</code> da raiz) numa pasta do rascunho (<code>conf-v4/antigo-b9c3/</code>), com os 4 arquivos de teste de <code>caba772d</code> por cima; um
+arquivo por vez, só os testes <code>tem_que_barrar_volta4</code>. <strong>Todos os 10 falham por uma conferência (assert), e nenhum por
+arquivo que falta, nome que não existe ou erro ao carregar.</strong> A mensagem de cada um (a primeira linha <code>AssertionError</code>;
+os parametrizados, uma por caso):</p>
+<table>
+<thead>
+<tr>
+<th>teste novo</th>
+<th>mensagem da falha em <code>b9c3b643</code></th>
+<th>descreve o defeito?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c29::..._comando_sem_cd_rodando_na_pasta_principal</code> (5 casos)</td>
+<td>"o agente rodou 'git add -A &amp;&amp; git commit -m x' na pasta principal (cwd), fora da cópia dele, e a trava deixou: 0" — e o mesmo para <code>git push</code>, <code>echo x &gt; core/filtros.py</code>, <code>Set-Content -Path core\filtros.py -Value x</code>, <code>python -m pip install --upgrade numpy</code></td>
+<td><strong>sim</strong>: é o achado 1, com o comando</td>
+</tr>
+<tr>
+<td><code>c29::..._os_vizinhos_do_cd_que_voltam_para_a_pasta_principal</code> (5)</td>
+<td>"'pushd "<cópia>" &amp;&amp; popd &amp;&amp; git commit -qm x' termina rodando na pasta principal e a trava deixou: 0" — idem para o subshell, <code>cd -</code>, <code>bash -c "git commit -qm x"</code> e <code>Push-Location</code>/<code>Pop-Location</code></td>
+<td><strong>sim</strong> (achado 1, os vizinhos)</td>
+</tr>
+<tr>
+<td><code>c29::..._saindo_da_copia_por_caminho_relativo_ou_para_pasta_que_nao_se_sabe</code></td>
+<td>"'cd ../copia &amp;&amp; git commit -qm x' (cwd na cópia) passou: 0" (<code>copia</code> é o nome da pasta principal no projeto de prova; o laço para no primeiro caso)</td>
+<td><strong>sim</strong></td>
+</tr>
+<tr>
+<td><code>c29::..._push_com_o_caminho_do_git_entre_aspas</code> (3)</td>
+<td>"o push ao ramo único com o git entre aspas passou: '"C:\Program Files\Git\cmd\git.exe" push origin HEAD:obra-2026-10-26' → 0" — idem com <code>&amp;</code> e aspas duplas e simples (<code>--all</code>)</td>
+<td><strong>sim</strong>: é o achado 5</td>
+</tr>
+<tr>
+<td><code>c29::..._a_pasta_do_comando_que_nao_se_le</code></td>
+<td>"a pasta 123 que não se lê passou: 0"</td>
+<td><strong>sim</strong> (comportamento novo: o <code>cwd</code> ilegível não passa como se fosse a cópia)</td>
+</tr>
+<tr>
+<td><code>c31::..._imagem_do_antes_e_depois_que_o_agente_nao_abriu</code></td>
+<td>"a entrega passou com uma imagem do antes e depois (relatorios/conferir/) que o agente não abriu"</td>
+<td><strong>sim</strong>: é o achado 4</td>
+</tr>
+<tr>
+<td><code>c31::..._a_copia_da_ordem_que_nao_existe</code></td>
+<td>"a entrega passou sem a cópia da ordem: as imagens do antes e depois não foram contadas"</td>
+<td><strong>sim</strong> (comportamento novo)</td>
+</tr>
+<tr>
+<td><code>falha_na_partida::..._a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo</code> (4)</td>
+<td>"conserto do ramo, rodada sem a falha na partida: o formulário, sem o --ordem, não cobrou a falha na partida do conserto (D-1007): O formulário passa na etapa ..." — idem "numa volta, ao lado de outra ordem", "entregue numa cópia de trabalho" e "ordens na pasta, nenhuma do ramo"</td>
+<td><strong>sim</strong>: é o achado 3</td>
+</tr>
+<tr>
+<td><code>testes_afetados::..._quem_le_o_dado_gravado_por_uma_constante</code></td>
+<td>"faltou quem lê o dado gravado pela constante: pac/estado.py::le_no_modulo (estado.json)", seguida da lista inteira, onde se vê o ruído de antes (<code>cita_md (CLAUDE.md)</code>, <code>so_comenta (lista.json)</code>)</td>
+<td><strong>sim</strong>: é o achado 2 (a parte que faltava)</td>
+</tr>
+<tr>
+<td><code>testes_afetados::..._o_ao_redor_sem_comentario_sem_md_e_sem_exemplo_de_teste</code></td>
+<td>"a lista ao redor traz ruído: so_comenta", com a lista (a função que só cita o dado numa docstring e num comentário)</td>
+<td><strong>sim</strong>: é o achado 2 (o ruído)</td>
+</tr>
+</tbody>
+</table>
+<p>O GitHub (rodada 48854080643) diz o mesmo tipo de falha ("falha por uma conferência na partida") para os mesmos 10
+testes; as mensagens acima eu li no PC, porque o registro do GitHub ainda não as mostra (D-1036, na Lista de espera).
+Registros: <code>conf-v4/antigo_test_*.log</code> no rascunho do conferente.</p>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:19</p>
 </body>
 </html>
