@@ -63,7 +63,15 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </head>
 <body>
 <h1>Conferência da volta 4 da trava (11/12/2026)</h1>
-<p><em>(em andamento: item 1 do plano feito; os outros itens entram nos próximos commits)</em></p>
+<p><strong>Em uma frase, para o Samuel:</strong> a trava dos agentes agora barra o erro mais comum, o agente que esquece de entrar na
+própria cópia e grava ou manda trabalho direto da versão principal, e os outros quatro buracos da conferência anterior
+foram fechados; mas o conserto da conferência das imagens abertas criou um problema novo: ligada como está, a trava
+recusaria a entrega de todo agente, porque passou a cobrar que ele abra 269 imagens antigas de outubro que já estão
+guardadas no projeto.</p>
+<p><strong>Veredito: NÃO ESTÁ PRONTO.</strong> Os 5 achados da volta 3 estão consertados (o 4, com defeito novo). Dois achados novos com
+caso concreto: um grave (a peça das imagens recusaria toda entrega numa cópia nova) e um pequeno (gravar na pasta
+principal por um caminho relativo, rodando na cópia, passa). Todos os testes passam no PC e no GitHub; os 10 testes novos
+falham no código de antes por uma conferência que descreve o defeito. Nada do que o Kaique usa mudou.</p>
 <h2>Quem conferiu, o quê e como</h2>
 <ul>
 <li><strong>Ordem:</strong> <code>relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/ORDEM-conferencia-volta4.md</code> ("pode": D-1036).
@@ -72,6 +80,11 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
   <code>trava-pecas-conferencia-volta4-2026-12-11</code>, partida <code>caba772d</code>. Só leitura: gravo só os três arquivos deste relatório.</li>
 <li><strong>Conferido:</strong> a volta 4 da trava, de <code>b9c3b643</code> a <code>caba772d</code> (ramo <code>trava-pecas-volta4-2026-12-11</code>; último commit com
   código <code>b2241e7d</code>; depois dele só o ONDE-PAREI muda, <code>git diff --stat b2241e7d caba772d</code>).</li>
+<li><strong>Tipo de prova da ordem:</strong> teste. Cada decisão com o teste que a cobra (rodado por mim, um arquivo por vez) ou o
+  arquivo e a linha; cada achado com o caso concreto, rodado de verdade.</li>
+<li><strong>Máquina ou olho:</strong> tudo por <strong>máquina</strong> (testes, scripts de prova pelo gancho de verdade, leitura do código e do
+  registro do GitHub). Não há imagem nem tela nesta entrega: abri 0 de 0 imagens (não gerei nenhuma).</li>
+<li><strong>Velocidade:</strong> não se aplica (nenhum arquivo do programa do Kaique mudou).</li>
 </ul>
 <h2>Item 1 do plano — a leitura</h2>
 <p>Lidos inteiros: <code>.claude/agents/verificador.md</code>, <code>CLAUDE.md</code>, <code>memoria/INDICE.md</code> e a ordem. As skills
@@ -394,6 +407,67 @@ Registros: <code>conf-v4/antigo_test_*.log</code> no rascunho do conferente.</p>
   contra outra); C0-ag-1 (o ONDE-PAREI tem a leitura); C1-ag-1 (nenhum teste antigo mudou: só linhas novas nos 4
   arquivos de teste); C2-conf-1, C2-conf-2 (cada achado tem caso rodado).</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:20</p>
+<h2>Observações (não seguram a entrega)</h2>
+<ol>
+<li><strong>A entrada sem <code>cwd</code> confere só o texto</strong> (escolha do agente, ressalva 2 dele). Sem caso concreto, porque a
+   documentação diz que o <code>cwd</code> sempre vem; mas, se um dia não vier, o achado 1 da volta 3 volta inteiro (rodei: <code>git
+   add -A &amp;&amp; git commit -m x</code> e <code>git push</code> sem <code>cwd</code> passam). Decisão da gerente com o Samuel: barrar sem <code>cwd</code> muda um
+   teste antigo (D-605).</li>
+<li><strong>A pasta sem nenhuma ordem passa com aviso</strong> (escolha do agente, ressalva 5 dele). Sem caso concreto com as ordens
+   de hoje.</li>
+<li><strong>As voltas de conserto da própria trava não são "conserto" para a K21.</strong> A <code>ORDEM-volta4.md</code> usa "## O objetivo"
+   (o campo das construções, D-932), e a K21 só cobra a falha na partida de ordem com "## A regra do programa". Rodei
+   <code>conserto_da_entrega</code> no projeto de verdade: para os ramos da volta 4, desta conferência e da volta 3, "não é
+   conserto". A cobrança automática da D-1007 vale para os consertos do programa, não para uma próxima volta da trava
+   escrita do mesmo jeito (a rodada desta foi disparada com <code>-f partida=</code> porque a ordem pediu). Cabe à gerente: escrever
+   as voltas da trava como conserto, ou a regra olhar o campo "Prova que falha antes e passa depois" (ressalva 6 e ideia
+   do agente).</li>
+<li><strong>O <code>cd</code> para uma variável é barrado</strong> ("não deu para saber"), mesmo quando a variável é a cópia
+   (<code>S=&lt;cópia&gt;; cd "$S" &amp;&amp; ...</code>). Segue o isolamento do próprio Claude Code ("whose working directory it can't verify");
+   a mensagem diz o que fazer. Também: <code>cd &lt;cópia&gt;/nao-existe; git commit</code> (o <code>cd</code> falha e o <code>;</code> segue) passa, porque a
+   peça supõe que o <code>cd</code> deu certo; caso sem jeito concreto de acontecer.</li>
+<li><strong>A pasta do antes e depois está escrita duas vezes</strong> (<code>c31:22</code> e <code>conferencia.PASTA_CONFERIR</code>), sem teste que ligue
+   as duas: se o <code>conferencia.py</code> mudar de pasta, a peça 31 deixa de ver as imagens sem nenhum teste acusar.</li>
+<li><strong>"Quem lê" segue a função inteira:</strong> mudar só o texto de ajuda de <code>__main__.principal</code> pôs 45 linhas de leitores do
+   <code>conferencias_excecoes.json</code> na lista (a função chama quem grava o arquivo). Segue a letra da D-1015. E o nome de
+   arquivo montado em f-string (<code>f"ao-redor-{x}.txt"</code>) não é visto (ressalva 8 do agente); nesta entrega nenhuma função
+   mudada grava assim.</li>
+<li><strong>A peça 31 recusa a entrega quando a cópia da ordem não existe no disco</strong>, mesmo sem imagem nenhuma (antes passava).
+   Segue o "o que não se lê não passa"; a entrega é feita com a cópia existindo.</li>
+<li><strong>O F19 e a K10 (D-999)</strong> e as observações da conferência da volta 3 ficaram como estavam (fora dos 5 achados), como
+   o agente disse.</li>
+<li><strong>O porteiro não está ligado no PC hoje</strong> (<code>core.hooksPath</code> vazio; <code>test_porteiro_liga.py::test_a_pasta_principal_tem_o_porteiro_ligado</code>
+   falha no PC). Não é desta entrega. Os meus commits desta conferência não passaram pelo porteiro por isso.</li>
+</ol>
+<h2>Ressalvas (o que não conferi, e o que eu fiz que preciso dizer)</h2>
+<ul>
+<li><strong>Nada rodou dentro do Claude Code com a trava ligada</strong> (ela está desligada e não é minha para ligar). O <code>cwd</code> que o
+  Claude Code manda de fato no gancho de um agente não foi visto; as provas usam a entrada que a documentação descreve.</li>
+<li><strong>O conjunto inteiro dos testes eu li na rodada do GitHub</strong> (48854080643, do <code>b2241e7d</code>); no PC rodei os 63 arquivos da
+  trava, das conferências e dos erros, e os 3 da lista ao redor que faltavam, um por vez.</li>
+<li><strong>Não rodei o comando <code>testes-afetados</code> inteiro</strong> (a Jedi leva ~3,5 min); rodei as funções dele que mudaram
+  (<code>quem_le_os_dados</code>, <code>testes_afetados</code>) no projeto de verdade.</li>
+<li><strong>O código de antes</strong> (<code>b9c3b643</code>) foi tirado com <code>git archive</code> para uma pasta do rascunho (fora do projeto), sem
+  criar cópia de trabalho nem mexer no <code>.git</code>.</li>
+<li><strong>O <code>python</code> dos meus comandos</strong> é o do PC (o caminho do sistema aponta para o Python da pasta principal); não escrevi o
+  caminho.</li>
+<li><strong>O <code>.pdf</code> deste relatório não vai ao git</strong> (o <code>.gitignore</code> ignora todo PDF); fica na cópia, ao lado do <code>.md</code> e do
+  <code>.html</code>.</li>
+<li><strong>Não citei a pasta principal em nenhum comando</strong>; o que só existe lá (as duas ordens e a lista ao redor), li com a
+  ferramenta de ler. O código Python das provas lê a pasta principal por dentro (<code>git.pasta_principal</code>), como a trava faz.</li>
+</ul>
+<h2>Onde estão as provas</h2>
+<p>Rascunho do conferente, fora do projeto (não apaguei nada):
+<code>C:\Users\fotog\AppData\Local\Temp\claude\s\633623748120\scratchpad\conf-v4\</code> — <code>provas\prova_c29_v4.py</code>
+(achados 1 e 5 da volta 3 e o achado novo 2), <code>provas\prova_c31_copia_nova.py</code> (achado novo 1), <code>testes\</code> (o registro
+de cada arquivo de teste e o <code>resumo.txt</code>), <code>antigo-b9c3\</code> (o código de antes com os testes novos) e
+<code>antigo_test_*.log</code> (as mensagens da falha), <code>rodada.log</code> (o registro da rodada 48854080643).</p>
+<h2>Fim</h2>
+<p><strong>NÃO ESTÁ PRONTO</strong>, porque o conserto da peça das imagens abertas faria a trava, quando ligada, recusar a entrega de todo
+agente numa cópia nova (269 imagens antigas guardadas no projeto contadas como geradas pelo trabalho; achado novo 1); e
+gravar na pasta principal por um caminho relativo, rodando na cópia, ainda passa (achado novo 2, pequeno). Os 5 achados
+da volta 3 estão consertados, os 10 testes novos falham no código de antes por uma conferência que descreve o defeito, e
+todos os testes passam no PC e no GitHub. Quem aprova é só o Samuel.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:21</p>
 </body>
 </html>
