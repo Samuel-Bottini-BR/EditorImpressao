@@ -12,7 +12,7 @@ O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que val
 > - **A trava, as 9 skills e o porteiro foram juntados ao ramo único e LIGADOS** (`268c7e07`), a pedido dele: "liga tudo e vamos testar direto na 4 no uso de verdade". **A trava só vale a partir da conversa seguinte** (o Claude Code lê os ganchos ao abrir a conversa).
 > - **O próximo passo:** na conversa nova, ver a linha da trava no começo e abrir um agente com uma ordem pequena; o primeiro erro esperado é a peça 31 (cobra 269 imagens antigas de `relatorios/conferir/`). A conferência da volta 4 deu NÃO ESTÁ PRONTO por isso e pelo `../../../`.
 > - **As 31 regras ambíguas foram decididas uma por uma** (D-989 a D-1021): sem conferente de plano, conferente com esforço alto, qualquer dúvida o agente para, skills listadas no arquivo do agente, comparação automática dos PDFs não existe.
-> - **Esperam ele:** a volta 5 da trava (o `../../../` e a conferência do resultado na entrega), a licença para mudar o teste que cobra a trava desligada, a lista das repetidas (1 de 72), 6 respostas da Central de 11/12 em nomes, o filtro de 10 páginas de teste (quando houver teste nelas).
+> - **Esperam ele:** a volta 5 da trava (o `../../../` e a conferência do resultado na entrega), a licença para mudar o teste que cobra a trava desligada, a lista das repetidas (4 de 72 resolvidas; a 2 sem resposta), 6 respostas da Central de 11/12 em nomes, o filtro de 10 páginas de teste (quando houver teste nelas).
 > - Nada do programa do Kaique mudou. Os consertos do programa vêm depois de arrumar a casa (D-979).
 >
 > **Antes (09/12, madrugada), já superado:**
