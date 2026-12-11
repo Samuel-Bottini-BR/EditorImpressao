@@ -101,6 +101,46 @@ redor <code>ao-redor-caba772d.txt</code> (172 linhas).</p>
   registro: os 10 testes novos "tem que barrar", cada um "certo: ... falha por uma conferência na partida", e a marca
   <code>FALHA NA PARTIDA: PASSOU</code>. O porteiro da rodada: sucesso.</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:18</p>
+<h2>Item 3 do plano — os 5 achados da volta 3, com a prova repetida no código novo</h2>
+<p>As provas foram rodadas por mim pelo gancho de verdade, num projeto de prova (o mesmo ajudante dos testes), com a
+entrada que a documentação descreve. Scripts no rascunho do conferente: <code>conf-v4/provas/prova_c29_v4.py</code> (a
+<code>prova_c29.py</code> da volta 3, agora com o <code>cwd</code>) e <code>prova_c31_copia_nova.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>achado da volta 3</th>
+<th>situação na volta 4</th>
+<th>prova</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 (grave)</strong> — o agente que esquece de entrar na cópia grava e manda trabalho direto da pasta principal</td>
+<td><strong>consertado</strong> no caso que a conferência mostrou; sobra um vizinho (achado novo 2)</td>
+<td>Com o <code>cwd</code> na pasta principal, os 5 comandos da prova da volta 3 agora são <strong>barrados</strong> ("Trava, conferência 29: o comando do agente roda na pasta principal, fora da cópia dele"): <code>git add -A &amp;&amp; git commit -m x</code>, <code>git push</code>, <code>echo x &gt; core/filtros.py</code>, <code>Set-Content -Path core\filtros.py -Value x</code> (PowerShell), <code>python -m pip install --upgrade numpy</code>. Os mesmos, com <code>cd "&lt;cópia&gt;" &amp;&amp;</code> (ou <code>Set-Location "&lt;cópia&gt;";</code>, ou o <code>cwd</code> já na cópia), <strong>passam</strong>. Também barrados: <code>pushd</code>/<code>popd</code>, o fim do subshell, <code>cd -</code>, <code>bash -c</code>, <code>Push-Location</code>/<code>Pop-Location</code>, <code>cd ../../..</code> e <code>git -C ../../..</code> com os caminhos de verdade (<code>D:/programas/EditorImpressao/.claude/worktrees/x</code>), e o <code>cd</code> para variável. Código: <code>pasta_do_comando.py</code> (<code>pastas_onde_roda</code>, a regra num lugar só) e <code>c29_comando_do_agente.py:75-85</code> (<code>pasta_fora_da_copia</code>) e <code>:88-115</code> (<code>conferir</code>)</td>
+</tr>
+<tr>
+<td><strong>2 (médio)</strong> — a lista "ao redor" com ruído e sem quem lê</td>
+<td><strong>consertado</strong></td>
+<td>Rodei <code>quem_le_os_dados</code> no projeto de verdade com a partida da volta 3 (<code>6d69b1a3</code>): 66 linhas (eram 145); nenhuma por <code>CLAUDE.md</code> nem por <code>lista.json</code>; as leitoras do <code>trava-agentes.json</code> (citado pela constante <code>agentes.py:16</code>) aparecem: <code>agentes._ler</code>, <code>ordem_do_agente</code>, <code>esperando_nascer</code>, <code>anotar_abertura</code>... Nos testes afetados do diff da volta 3: 58, e só 3 fora da trava (os que importam um módulo das regras); o <code>test_decisoes_girar_capa.py</code> saiu. Código: <code>testes_afetados.py</code> (<code>dados_citados</code>, <code>grava</code>, <code>quem_le_os_dados</code>); <code>.md</code> saiu de <code>DADOS</code></td>
+</tr>
+<tr>
+<td><strong>3 (médio)</strong> — a cobrança do "teste que falha antes" dependia do <code>--ordem</code> e do <code>-f partida=</code></td>
+<td><strong>consertado</strong> para a ordem de conserto (ver Observação 3 sobre as voltas da trava)</td>
+<td>O formulário acha a ordem sozinho pela linha "Ramo:" (<code>formulario.conserto_da_entrega</code>, que usa <code>ordens_que_contam.ordens_do_ramo</code>, a leitura da trava). Rodei no projeto de verdade: para os ramos da volta 4, desta conferência e da volta 3, a ordem é achada (uma por ramo); para um ramo sem ordem na pasta, "não deu para saber" (pendente, nunca passa). A rodada sem o trabalho "Falha na partida" fica pendente e diz o comando com <code>-f partida=&lt;partida&gt;</code> (<code>formulario.py:548-549</code>). A prova da volta 3 (<code>prova_d1007.py</code>: "sem <code>--ordem</code>: NADA COBRADO") virou o teste <code>test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo</code>, que falha em <code>b9c3b643</code> (item 4)</td>
+</tr>
+<tr>
+<td><strong>4 (médio)</strong> — a peça 31 não via as imagens do antes e depois</td>
+<td><strong>consertado no caso pedido, mas criou um problema novo grave</strong> (achado novo 1)</td>
+<td>A peça conta agora as imagens de <code>relatorios/conferir/</code> da cópia criadas depois do commit de partida (<code>c31_imagens_abertas.py:31-38</code>); o teste novo barra a imagem do antes e depois não aberta. <strong>Mas</strong> numa cópia nova ela conta também as 269 imagens antigas guardadas no git ali, e recusa a entrega de quem não gerou imagem nenhuma</td>
+</tr>
+<tr>
+<td><strong>5 (pequeno)</strong> — o push com o caminho do <code>git.exe</code> entre aspas passava</td>
+<td><strong>consertado</strong></td>
+<td>Barrados (na cópia): <code>"C:\Program Files\Git\cmd\git.exe" push origin HEAD:obra-2026-10-26</code> (Bash), o mesmo com <code>&amp;</code> no PowerShell, com barras normais, e <code>git.exe push ...</code>. O push do próprio ramo com o caminho entre aspas passa. Código: <code>c29_comando_do_agente.py:37</code> (<code>GIT_PUSH</code> aceita a aspa depois do nome)</td>
+</tr>
+</tbody>
+</table>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:19</p>
 </body>
 </html>
