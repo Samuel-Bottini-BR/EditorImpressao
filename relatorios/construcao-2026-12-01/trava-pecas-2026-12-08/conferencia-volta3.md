@@ -204,4 +204,16 @@ fim). "Pasta principal" = `D:\programas\EditorImpressao`, a versão principal, o
   PowerShell quando ele não está no caminho. (O `git --git-dir .git push ...` é barrado.)
 - **O que mudaria:** aceitar a aspa depois do nome do programa.
 
+## Item 5 do plano — os 4 achados da conferência das instruções dos agentes
+
+Conferido no ramo `skills-2026-12-08`, ponta `9eb740fe` (commits `dbe4a9b9`, `a952df5a`, `9eb740fe`), contra a
+conferência `c2dae810`.
+
+| achado | o que ele disse | situação | prova (arquivo:linha em `9eb740fe`) |
+|---|---|---|---|
+| 1 — os agentes não abrem skill que não veio carregada | D-1029: "ok" (dar a ferramenta `Skill`) | **consertado** | `implementador.md:4`, `layout.md:4`, `pesquisador.md:4`, `verificador.md:4`: `tools:` termina em `Skill`, com a linha da D-1029 embaixo. Rodei, contra os quatro arquivos, a K23 do porteiro (nenhum achado: `Skill` não é ferramenta de abrir agente nem da Central) e a peça 2 da trava ("OK" nos quatro). A documentação: "Subagents can still invoke unlisted project [...] skills through the Skill tool" |
+| 2 — "qualquer dúvida, pare" mais fraca | D-1017: "qualquer duvida ele para e te avisa" | **consertado** | `implementador.md:19`, `layout.md:20`, `pesquisador.md:19`, `verificador.md:20`: "pare o trabalho na hora (guarde e envie o que já fez) e devolva a pergunta à gerente [...] Termine aí; não siga para os próximos itens. A gerente leva a pergunta ao Samuel e te retoma com a resposta." = o Livro. A versão antiga ("Na dúvida, pare e pergunte...", linhas 137/137/112/164) continua; sai com as cópias (D-1021) — Observação 6 |
+| 3 — a regra do "ligar e desligar" no agente de tela | D-1016: "ok, e agora não precisa dessa regra" | **consertado** | a linha saiu de `layout.md` (diff `1756fd6f..9eb740fe`); busca por "ligar e desligar" nos quatro arquivos: nada |
+| 4 — a skill fala de comparação automática dos PDFs | D-1030: "não vai existir" | **consertado** | `conferir-testes-visuais/SKILL.md:126-131`: o antes e depois pelo `conferencia.py`, "Abri N de N", uma linha por página, "Não há comparação automática dos dois PDFs (D-1030: 'não vai existir')". Busca nas nove skills e nos quatro arquivos por "pixel a pixel", "programa confere", "comparação automática": só a frase nova. **Mas o conserto criou o achado 4 da trava** |
+
 *(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)*

@@ -423,6 +423,45 @@ fim). "Pasta principal" = <code>D:\programas\EditorImpressao</code>, a versão p
   PowerShell quando ele não está no caminho. (O <code>git --git-dir .git push ...</code> é barrado.)</li>
 <li><strong>O que mudaria:</strong> aceitar a aspa depois do nome do programa.</li>
 </ul>
+<h2>Item 5 do plano — os 4 achados da conferência das instruções dos agentes</h2>
+<p>Conferido no ramo <code>skills-2026-12-08</code>, ponta <code>9eb740fe</code> (commits <code>dbe4a9b9</code>, <code>a952df5a</code>, <code>9eb740fe</code>), contra a
+conferência <code>c2dae810</code>.</p>
+<table>
+<thead>
+<tr>
+<th>achado</th>
+<th>o que ele disse</th>
+<th>situação</th>
+<th>prova (arquivo:linha em <code>9eb740fe</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — os agentes não abrem skill que não veio carregada</td>
+<td>D-1029: "ok" (dar a ferramenta <code>Skill</code>)</td>
+<td><strong>consertado</strong></td>
+<td><code>implementador.md:4</code>, <code>layout.md:4</code>, <code>pesquisador.md:4</code>, <code>verificador.md:4</code>: <code>tools:</code> termina em <code>Skill</code>, com a linha da D-1029 embaixo. Rodei, contra os quatro arquivos, a K23 do porteiro (nenhum achado: <code>Skill</code> não é ferramenta de abrir agente nem da Central) e a peça 2 da trava ("OK" nos quatro). A documentação: "Subagents can still invoke unlisted project [...] skills through the Skill tool"</td>
+</tr>
+<tr>
+<td>2 — "qualquer dúvida, pare" mais fraca</td>
+<td>D-1017: "qualquer duvida ele para e te avisa"</td>
+<td><strong>consertado</strong></td>
+<td><code>implementador.md:19</code>, <code>layout.md:20</code>, <code>pesquisador.md:19</code>, <code>verificador.md:20</code>: "pare o trabalho na hora (guarde e envie o que já fez) e devolva a pergunta à gerente [...] Termine aí; não siga para os próximos itens. A gerente leva a pergunta ao Samuel e te retoma com a resposta." = o Livro. A versão antiga ("Na dúvida, pare e pergunte...", linhas 137/137/112/164) continua; sai com as cópias (D-1021) — Observação 6</td>
+</tr>
+<tr>
+<td>3 — a regra do "ligar e desligar" no agente de tela</td>
+<td>D-1016: "ok, e agora não precisa dessa regra"</td>
+<td><strong>consertado</strong></td>
+<td>a linha saiu de <code>layout.md</code> (diff <code>1756fd6f..9eb740fe</code>); busca por "ligar e desligar" nos quatro arquivos: nada</td>
+</tr>
+<tr>
+<td>4 — a skill fala de comparação automática dos PDFs</td>
+<td>D-1030: "não vai existir"</td>
+<td><strong>consertado</strong></td>
+<td><code>conferir-testes-visuais/SKILL.md:126-131</code>: o antes e depois pelo <code>conferencia.py</code>, "Abri N de N", uma linha por página, "Não há comparação automática dos dois PDFs (D-1030: 'não vai existir')". Busca nas nove skills e nos quatro arquivos por "pixel a pixel", "programa confere", "comparação automática": só a frase nova. <strong>Mas o conserto criou o achado 4 da trava</strong></td>
+</tr>
+</tbody>
+</table>
 <p><em>(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)</em></p>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 13:57</p>
 </body>
