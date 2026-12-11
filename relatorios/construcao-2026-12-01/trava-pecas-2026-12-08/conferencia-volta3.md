@@ -38,4 +38,24 @@ As skills `conferir-a-entrega` e `sem-gambiarra` de `9eb740fe` (o meu jeito de c
 commits) e o diff das instruções. A documentação do Claude Code sobre ganchos e agentes, lida hoje (as frases que
 uso estão nos achados). A lista ao redor `ao-redor-b9c3b643.txt` (535 linhas).
 
+## Item 2 do plano — os testes
+
+- **No PC, um arquivo por vez** (os 63 arquivos `tests/test_trava_*.py`, `tests/test_conferencias_*.py` e
+  `tests/test_erros.py`, na ponta `b9c3b643`): **os 63 passam**, 633 testes passaram e 3 foram pulados (os 3 de
+  `test_trava_windows.py`, que esperam peças do programa que ainda não existem, D-830; não são desta entrega).
+- **GitHub, rodada 48818529366** (commit `45a136dd`, ramo `trava-pecas-2026-12-08`, `partida=6d69b1a3`): **verde em
+  todos os trabalhos** (as 5 partes da bateria, os botões e prints, o porteiro "CONFERIDO", o resumo). No trabalho
+  "Falha na partida", li no registro: 32 testes novos "tem que barrar", cada um "falha por uma conferência na partida",
+  e a marca `FALHA NA PARTIDA: PASSOU`.
+- **Os testes de reversão da volta 2** (N1 e P2), rodados por mim no código de antes daqueles consertos (`1354458c`,
+  com os testes de hoje por cima): os dois **falham por uma conferência** ("a marca Aberta só no disco não foi vista";
+  "`core/filtros.py` herdado da ordem recusada"), e passam na ponta.
+- **As provas da conferência da volta 2, repetidas no código de hoje** (os scripts do conferente anterior, rodados de
+  novo): M3 — sem o gancho de editar, a linha diz "TRAVA DESLIGADA" e lista o que falta; N8 — abrir de novo a ordem já
+  aberta é recusado pela peça 16; N3 — "nenhum: idem", "nenhum: abcd" e "nenhum:" são recusados; N4 — caminho com
+  barra no começo e `collection` sem documento são recusados; P2 — a filha não herda mais da recusada; G1 — a "Aberta"
+  só no disco é vista pela 14. **Os oito achados da volta 2 estão consertados.**
+- **K11 (teste antigo mudado), rodada por mim desde `6d69b1a3` com o Livro do ramo único:** nenhum achado (os três da
+  D-1023 e os três da D-1026 têm a licença pelo nome).
+
 *(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)*

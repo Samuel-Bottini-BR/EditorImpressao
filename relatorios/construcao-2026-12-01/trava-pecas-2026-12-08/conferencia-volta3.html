@@ -97,6 +97,26 @@ As skills <code>conferir-a-entrega</code> e <code>sem-gambiarra</code> de <code>
 <code>ordens_que_contam.py</code>. As duas conferências anteriores (<code>2c279f4e</code> e <code>c2dae810</code>). <code>git log 1756fd6f..9eb740fe</code> (3
 commits) e o diff das instruções. A documentação do Claude Code sobre ganchos e agentes, lida hoje (as frases que
 uso estão nos achados). A lista ao redor <code>ao-redor-b9c3b643.txt</code> (535 linhas).</p>
+<h2>Item 2 do plano — os testes</h2>
+<ul>
+<li><strong>No PC, um arquivo por vez</strong> (os 63 arquivos <code>tests/test_trava_*.py</code>, <code>tests/test_conferencias_*.py</code> e
+  <code>tests/test_erros.py</code>, na ponta <code>b9c3b643</code>): <strong>os 63 passam</strong>, 633 testes passaram e 3 foram pulados (os 3 de
+  <code>test_trava_windows.py</code>, que esperam peças do programa que ainda não existem, D-830; não são desta entrega).</li>
+<li><strong>GitHub, rodada 48818529366</strong> (commit <code>45a136dd</code>, ramo <code>trava-pecas-2026-12-08</code>, <code>partida=6d69b1a3</code>): <strong>verde em
+  todos os trabalhos</strong> (as 5 partes da bateria, os botões e prints, o porteiro "CONFERIDO", o resumo). No trabalho
+  "Falha na partida", li no registro: 32 testes novos "tem que barrar", cada um "falha por uma conferência na partida",
+  e a marca <code>FALHA NA PARTIDA: PASSOU</code>.</li>
+<li><strong>Os testes de reversão da volta 2</strong> (N1 e P2), rodados por mim no código de antes daqueles consertos (<code>1354458c</code>,
+  com os testes de hoje por cima): os dois <strong>falham por uma conferência</strong> ("a marca Aberta só no disco não foi vista";
+  "<code>core/filtros.py</code> herdado da ordem recusada"), e passam na ponta.</li>
+<li><strong>As provas da conferência da volta 2, repetidas no código de hoje</strong> (os scripts do conferente anterior, rodados de
+  novo): M3 — sem o gancho de editar, a linha diz "TRAVA DESLIGADA" e lista o que falta; N8 — abrir de novo a ordem já
+  aberta é recusado pela peça 16; N3 — "nenhum: idem", "nenhum: abcd" e "nenhum:" são recusados; N4 — caminho com
+  barra no começo e <code>collection</code> sem documento são recusados; P2 — a filha não herda mais da recusada; G1 — a "Aberta"
+  só no disco é vista pela 14. <strong>Os oito achados da volta 2 estão consertados.</strong></li>
+<li><strong>K11 (teste antigo mudado), rodada por mim desde <code>6d69b1a3</code> com o Livro do ramo único:</strong> nenhum achado (os três da
+  D-1023 e os três da D-1026 têm a licença pelo nome).</li>
+</ul>
 <p><em>(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)</em></p>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 13:57</p>
 </body>
