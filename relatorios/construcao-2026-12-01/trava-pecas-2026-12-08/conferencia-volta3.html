@@ -318,6 +318,111 @@ falha na partida, lido no registro da rodada 48818529366.</p>
 </tr>
 </tbody>
 </table>
+<h2>Item 4 do plano — Pergunta 2: tem problema que muda o resultado? (os achados)</h2>
+<p>Cada achado foi rodado de verdade: os scripts de prova estão no rascunho do conferente (fora do projeto, lista no
+fim). "Pasta principal" = <code>D:\programas\EditorImpressao</code>, a versão principal, onde só a gerente mexe.</p>
+<h3>Achado 1 (grave) — O agente que esquece de entrar na cópia grava e manda trabalho direto para a versão principal, e a trava deixa</h3>
+<ul>
+<li><strong>O que ele decidiu (D-991):</strong> "na versão principal (o ramo único) só a gerente mexe [...] barra o agente que mande
+  trabalho para a versão principal no GitHub por comando ou grave na pasta principal rodando um programa". A prova
+  pedida no Livro: "Tem que barrar: <code>git push origin HEAD:&lt;ramo único&gt;</code> e gravação na pasta principal por comando,
+  vindos de um agente."</li>
+<li><strong>Por que é o caso comum, e não um canto:</strong> a documentação do Claude Code (página dos agentes, lida hoje): "A
+  subagent starts in the main conversation's current working directory. Within a subagent, <code>cd</code> commands don't persist
+  between Bash or PowerShell tool calls". Ou seja: todo comando de agente começa na pasta principal, e o agente tem de
+  escrever <code>cd &lt;cópia&gt; &amp;&amp;</code> em <strong>cada</strong> comando. Conferi em mim mesmo: o meu comando sem <code>cd</code> roda em
+  <code>/d/programas/EditorImpressao</code>, no ramo <code>obra-2026-10-26</code>.</li>
+<li><strong>Caso concreto (rodado pelo gancho de verdade, <code>prova_c29.py</code>):</strong> um agente ligado a uma ordem, com a pasta atual na
+  principal, roda:</li>
+<li><code>git add -A &amp;&amp; git commit -m x</code> → <strong>passou</strong> (guarda na versão principal);</li>
+<li><code>git push</code> → <strong>passou</strong> (manda a versão principal para o GitHub);</li>
+<li><code>echo x &gt; core/filtros.py</code> e, no PowerShell, <code>Set-Content -Path core\filtros.py -Value x</code> → <strong>passaram</strong>;</li>
+<li><code>python -m pip install --upgrade numpy</code> → <strong>passou</strong> (o <code>python</code> do PC é o da pasta principal: muda as
+    bibliotecas de todos);</li>
+<li>o mesmo com o caminho escrito (<code>cd &lt;principal&gt; &amp;&amp; git commit -am x</code>) → barrado. A peça só olha o texto do comando.</li>
+<li><strong>Onde:</strong> <code>regras_dos_agentes/trava/pecas/c29_comando_do_agente.py:73-88</code> olha só <code>e.texto</code>;
+  <code>regras_dos_agentes/trava/comum/entrada_do_gancho.py:92-96</code> não lê o <code>cwd</code>. A documentação dos ganchos diz que toda
+  entrada traz <code>cwd</code> ("Current working directory when the hook is invoked").</li>
+<li><strong>O ONDE-PAREI da trava sabia</strong> (ressalva 4: "não vê [...] um comando relativo rodado com a pasta atual na
+  principal") e tratou como canto; pela documentação, é o começo de todo comando. É o erro E15 da ordem ("a recusa olha
+  o jeito mais comum, e o vizinho passa"), aqui ao contrário: o vizinho (caminho escrito) é barrado e o comum passa.</li>
+<li><strong>O que mudaria:</strong> a peça 29 usar também o <code>cwd</code> da entrada (a pasta em que o comando roda) e o <code>cd</code> do começo do
+  comando, para saber onde ele grava; ou cada papel nascer na própria cópia (a documentação cita a opção
+  <code>isolation: worktree</code> do arquivo do agente). A escolha é da gerente com o Samuel.</li>
+</ul>
+<h3>Achado 2 (médio) — A lista "ao redor" traz dezenas de lugares sem relação e deixa de fora quem lê de verdade</h3>
+<ul>
+<li><strong>O que ele decidiu (D-1015):</strong> "'Ao redor' é calculado, não escolhido: quem chama as funções mudadas (direto ou
+  passando por outra), quem lê os dados que elas gravam, e os testes que dependem disso." (D-993, para os testes:
+  "cita o nome de um arquivo de dados mudado".)</li>
+<li><strong>O que o comando faz:</strong> "quem lê os dados" = toda função de qualquer arquivo que cite, em qualquer lugar (comentário
+  inclusive), o mesmo nome de arquivo que uma função mudada cita (<code>testes_afetados.py:214-237</code>, <code>quem_le_os_dados</code>).
+  E <code>.md</code> conta como dado (<code>testes_afetados.py:35</code>).</li>
+<li><strong>Caso concreto (a lista desta conferência, <code>ao-redor-b9c3b643.txt</code>):</strong></li>
+<li>A função mudada <code>erros.py::texto_da_proposta</code> cita "CLAUDE.md" num texto, e por isso a lista manda conferir 40
+    lugares que só citam o CLAUDE.md num comentário: <code>ui/brasao_girando.py::pintar</code>, <code>ui/dialogo_impressao.py::run</code>,
+    <code>core/pipeline.py::converter_zonas_do_livro</code>, <code>teste_botoes.py::redimensionar_sem_quebrar</code>... Nenhuma mudança da
+    trava grava o CLAUDE.md.</li>
+<li>Um teste da trava usa "lista.json" num código de exemplo (<code>test_trava_testes_afetados.py::exemplo</code>), e por isso
+    entram 30 scripts velhos de <code>relatorios/</code> e o <code>conferencia.py</code>.</li>
+<li>Na parte dos testes, 12 dos 70 são testes do programa que só citam algum <code>ONDE-PAREI.md</code> de outro trabalho
+    (<code>test_decisoes_girar_capa.py</code>, <code>test_memoria_nao_cresce_com_o_livro.py</code>, <code>test_etapa10b_imagem.py</code>...), porque
+    esta entrega mudou o seu próprio ONDE-PAREI.</li>
+<li><strong>E falta o que importa:</strong> <code>agentes.religar</code> e <code>agentes.anotar_leitura</code> (mudadas) gravam o arquivo
+    <code>trava-agentes.json</code>; o nome está numa constante do módulo (<code>agentes.py:16</code>), então nenhuma leitora dele aparece em
+    "quem lê" (busquei "trava-agentes" na lista: nenhuma linha).</li>
+<li><strong>Efeito:</strong> o conferente recebe 145 linhas de "quem lê", das quais a maior parte não tem relação, e a peça que lê de
+  verdade os dados mudados não está nelas; um agente que siga a D-993 roda 12 testes pesados do programa num trabalho
+  que não mexeu nele. É o erro E29 ("o escrito não bate com o que o programa faz").</li>
+<li><strong>O que mudaria:</strong> "quem lê" seguir o dado gravado (o nome ou a constante que a função mudada usa para gravar), não
+  qualquer citação do nome; e não contar como dado o <code>ONDE-PAREI.md</code> e o <code>CLAUDE.md</code>.</li>
+</ul>
+<h3>Achado 3 (médio) — A cobrança do "teste que falha antes" só acontece se a gerente lembrar de duas coisas que nenhum texto manda</h3>
+<ul>
+<li><strong>O que ele decidiu (D-1007):</strong> "O teste de um conserto só vale se, no código do commit de partida, falhar por uma
+  conferência [...]. O GitHub roda o teste novo no código da partida e confere o tipo da falha"; a ordem da volta 3
+  (B19): "A K21 passa a exigir esse resultado também, quando a ordem é de conserto."</li>
+<li><strong>O que precisa acontecer para a cobrança valer:</strong> (1) a rodada do GitHub ser disparada com <code>-f partida=&lt;commit&gt;</code>
+  (sem isso, o trabalho "Falha na partida" nem roda: <code>testes-windows.yml:379</code>, <code>if: ... inputs.partida != ''</code>); e (2) o
+  formulário da entrega ser rodado com <code>--ordem &lt;ORDEM.md&gt;</code> (sem isso, a K21 não sabe que é conserto:
+  <code>formulario.py:753</code>, <code>conserto=_e_conserto(ordem)</code>, e <code>_e_conserto(None)</code> é falso). O comando do GitHub escrito no
+  CLAUDE.md §4.6 e nos arquivos dos agentes não tem o <code>partida</code>; nenhum texto (skills de <code>9eb740fe</code>, plano da
+  construção, CLAUDE.md) fala do <code>--ordem</code> (busquei).</li>
+<li><strong>Caso concreto (<code>prova_d1007.py</code>, o formulário de verdade com uma ordem de conserto):</strong> rodada sem o trabalho
+  "Falha na partida" → com <code>--ordem</code>: "a rodada não tem o trabalho Falha na partida" (pendente); <strong>sem <code>--ordem</code>: nada
+  cobrado</strong>. Ou seja: um conserto cujo teste novo passa também no código antigo (não guarda o defeito) entrega sem
+  aviso, se a rodada foi disparada do jeito escrito no CLAUDE.md e o formulário rodado como antes da volta 3.</li>
+<li><strong>O que mudaria:</strong> a entrega achar sozinha a ordem (a trava já sabe qual é a ordem do trabalho) e o conserto sem o
+  trabalho "Falha na partida" ficar pendente, em vez de depender de um parâmetro opcional.</li>
+</ul>
+<h3>Achado 4 (médio) — A trava das imagens abertas não vê as imagens da ferramenta de antes e depois</h3>
+<ul>
+<li><strong>O que ele decidiu (D-1003):</strong> "Peça nova da trava: conta as imagens da pasta do relatório contra as que o agente
+  abriu de verdade [...] e recusa a entrega se faltar alguma." E a D-1030: o antes e depois "fica como sempre foi: a
+  ferramenta de antes e depois das páginas de teste (<code>conferencia.py</code>, desde 25/09)".</li>
+<li><strong>O conserto das instruções (achado 4 delas, <code>conferir-testes-visuais/SKILL.md:126-127</code>) manda o agente usar o
+  <code>conferencia.py</code>.</strong> Ele grava em <code>relatorios/conferir/&lt;item&gt;-&lt;data&gt;/</code> (<code>conferencia.py:29</code>), fora da pasta da ordem,
+  e o <code>.gitignore</code> (linhas 31-33) deixa fora do git tudo dali menos os <code>.md</code> (<code>git check-ignore</code> confirma para
+  <code>relatorios/conferir/.../pagina-01.png</code>).</li>
+<li><strong>A peça 31 conta só as imagens que o ramo guardou no git, dentro da pasta da ordem</strong>
+  (<code>c31_imagens_abertas.py:19-25</code>).</li>
+<li><strong>Caso concreto:</strong> um agente conserta um filtro, roda o <code>conferencia.py</code> como a instrução manda, abre 3 das 20
+  imagens e escreve "Abri 20 de 20". A peça 31 acha zero imagens gravadas e deixa a entrega passar. É exatamente o caso
+  do "10 de 10 corretas" que a D-1003 existe para barrar. É um problema novo, que nasceu do encontro do conserto das
+  instruções (D-1030, 11/12) com a peça 31 (09/12).</li>
+<li><strong>O que mudaria:</strong> a peça 31 contar também as imagens que o trabalho gerou fora da pasta da ordem (ou a ferramenta
+  gravar na pasta da ordem). A escolha é da gerente.</li>
+</ul>
+<h3>Achado 5 (pequeno) — O push para a versão principal pelo caminho inteiro do <code>git.exe</code> passa</h3>
+<ul>
+<li><strong>Onde:</strong> <code>c29_comando_do_agente.py:29</code>, o padrão exige espaço logo depois de <code>git</code>/<code>git.exe</code>; com o caminho entre
+  aspas, vem a aspa.</li>
+<li><strong>Caso concreto (<code>prova_c29.py</code>):</strong> <code>"C:\Program Files\Git\cmd\git.exe" push origin HEAD:obra-2026-10-26</code> no Bash e
+  <code>&amp; "C:\Program Files\Git\cmd\git.exe" push origin HEAD:obra-2026-10-26</code> no PowerShell → <strong>passaram</strong>. A cabeça da
+  peça promete barrar "um <code>git push</code> em qualquer lugar do comando [...] ou <code>git.exe</code>". É o jeito de chamar o git no
+  PowerShell quando ele não está no caminho. (O <code>git --git-dir .git push ...</code> é barrado.)</li>
+<li><strong>O que mudaria:</strong> aceitar a aspa depois do nome do programa.</li>
+</ul>
 <p><em>(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)</em></p>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 13:57</p>
 </body>
