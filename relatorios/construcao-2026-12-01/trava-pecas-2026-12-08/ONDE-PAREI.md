@@ -647,3 +647,22 @@ Não se aplica: não há pergunta aberta nesta entrega.
   dela, e esses arquivos não estão no meu Pode mexer).
 - A lista ao redor é calculada na cópia da ordem: se a cópia tiver mudança sem commit, ela conta também (o `git diff
   <partida>...HEAD` olha os commits; os arquivos soltos não entram, mas a Jedi lê o arquivo do disco).
+
+## Volta 3, ajuste (11/12/2026; "pode" D-1027)
+
+- **Item 11 (D-1027):** a peça 33 passou a aceitar, quando o trabalho da ordem é nas regras dos agentes (algum caminho do
+  Pode mexer começa por `regras_dos_agentes/` ou `ganchos/`), a prova da decisão também em `tests/test_trava_*.py`,
+  `tests/test_conferencias_*.py` ou `tests/test_erros.py`, citando o número inteiro da decisão. Nos outros trabalhos,
+  continua só `tests/test_decisoes*.py`. A regra fica num lugar só (`onde_vale_a_prova`, na própria peça). Par novo:
+  `test_tem_que_barrar_d1027_prova_nos_testes_da_trava_so_vale_no_trabalho_das_regras` (falha no `6d69b1a3`) e
+  `test_nao_pode_barrar_d1027_nas_regras_a_prova_vale_nos_testes_delas`.
+- **Item 12 (D-1026):** um commit (`45a136dd`) que toca os três testes e cuja mensagem cita os três nomes e a D-1026. A
+  docstring de cada um ganhou só "Licença pelo nome: D-1026"; nada do que eles conferem mudou. A K11, rodada desde
+  `6d69b1a3` com o Livro do ramo único, não acusa mais nenhum teste. A K12 acusa só
+  `test_d955_o_engano_da_pagina_vazia_e_exemplo_do_dar_como_conferido_sem_prova`, de `tests/test_erros.py`, que veio
+  sem docstring do ramo único e não foi mexido aqui.
+- **GitHub, rodada 48818529366** (commit `45a136dd`, `-f partida=6d69b1a3`): **verde em todos os trabalhos**. A
+  "Falha na partida" deu `FALHA NA PARTIDA: PASSOU`, com 32 testes novos "tem que barrar" falhando no `6d69b1a3` por
+  uma conferência.
+
+Último commit com código: `45a136dd` (testado pela rodada 48818529366). Depois dele, só este ONDE-PAREI.
