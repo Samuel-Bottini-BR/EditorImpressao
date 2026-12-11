@@ -85,6 +85,28 @@ Acrescentado em 25/09/2026 pelo item 0.4 (a página de antes/depois):
   conferido olhando os quatro cantos ampliados. Serve para comparar a cor e o
   branco do papel, não o detalhe.
 
+Acrescentado em 11/12/2026 (o "caminho" de cada página; decisões do Samuel D-997, D-1004, D-1032 e D-1033):
+
+- `caminho` (em cada página, logo depois do `detalhe`): por onde a página passa no programa em toda foto de teste, na
+  ordem do livro novo. Regra de 09/12: a página faz exatamente esse caminho, nem passo a mais nem a menos. Partes:
+  - `etapas`: as seis etapas do painel Automático, com os nomes da tela (`core/automatico.py`, `NOMES`): "Dividir
+    folhas ao meio", "Endireitar folhas tortas", "Cortar as bordas", "Limpar a folha", "Gravuras e fotos", "Margens
+    iguais". Cada uma vale `"ligada"` ou `"desligada"`. Os ajustes não citados ficam os de fábrica.
+  - `filtro`: o filtro da "Limpar a folha", com o nome da tela ("Original", "Preto e branco", "Melhorar", "Mágico
+    pro", "Tirar o fundo").
+  - `opcoes`: as opções a mais, com o nome da tela (ex.: `["Só as letras", "Guardar tudo"]`,
+    `["Esta página tem foto"]`). Lista vazia = nenhuma.
+  - `fonte_do_filtro`: de onde veio o filtro: `quem` ("lista" quando já estava no `para_que`; "Samuel" quando ele
+    escolheu ou aprovou numa conferência), `data`, `onde` (o arquivo) e `palavras` (as dele, entre aspas, ou o
+    `para_que`).
+  - `fonte_das_etapas`: de onde vem a regra das etapas, com o arquivo onde está o motivo de cada uma.
+  - `ressalva`: o que ainda há para saber sobre esse caminho (texto vazio = nada).
+- **22 páginas têm o campo; 10 não têm, de propósito:** Palatino 57, Horas 14, Boécio 3, 7 e 22, Marial 7, Siebmacher
+  7 e 9, Rhetorica 18 e 73. O filtro delas espera a escolha do Samuel (D-1032). Sem o campo, quem for testar com uma
+  delas para e pergunta, não inventa (D-1004).
+- A proposta que deu origem ao campo, com a fonte de cada página, está em
+  `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md`.
+
 ## Como usar o `conferencia.py` (item 0.4)
 
 É o script que gera a página de antes/depois de qualquer item (regra 4 do

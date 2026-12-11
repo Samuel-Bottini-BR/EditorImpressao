@@ -45,6 +45,26 @@
         0.68,
         0.63
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Mágico pro",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "02/10/2026 e 05/10/2026",
+          "onde": "relatorios/conferencia-samuel-2026-10-02.md (N2) e relatorios/conferencia-samuel-2026-10-05-b.md (EX2)",
+          "palavras": "\"N2 Palatino 5 no Mágico pro: BOM\" · \"Se eu quiser preto eu escolho o preto e branco, simples.\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": "Também aprovada no Preto e branco (N1, 02/10)."
+      },
       "origem": "Vamos recapitular; teste do ScanTailor 24/09/2026",
       "a_confirmar": false,
       "observacao": "",
@@ -89,6 +109,26 @@
         0.8,
         0.71
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "21/10/2026",
+          "onde": "Central, quadro \"Preto e branco (2.8)\", relatorios/conferencia-samuel-2026-10-21-central.md",
+          "palavras": "\"Texto comum (Palatino 7 e Opus Majus 11): Está bom\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -133,6 +173,29 @@
         0.5,
         0.48
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [
+          "Só as letras",
+          "Guardar tudo"
+        ],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "05/10/2026",
+          "onde": "conferência 8, relatorios/conferencia-samuel-2026-10-05-f.md",
+          "palavras": "\"P9 Palatino 9: a capitular Q e as hachuras dela: B - Tudo em preto e branco\" (B = hoje \"Guardar tudo\")"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular; teste do ScanTailor 24/09/2026",
       "a_confirmar": false,
       "observacao": "",
@@ -177,6 +240,26 @@
         0.93,
         0.44
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "30/09/2026",
+          "onde": "relatorios/conferencia-samuel-2026-09-30.md (F4)",
+          "palavras": "\"Na do meio em preto e branco, é aceitavel.\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -265,6 +348,26 @@
         0.9,
         0.8
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "21/10/2026",
+          "onde": "Central, quadro \"Preto e branco (2.8)\", relatorios/conferencia-samuel-2026-10-21-central.md",
+          "palavras": "\"Palatino 66 e 67: a mancha de ferrugem: Está bom\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -309,6 +412,26 @@
         0.85,
         0.37
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "21/10/2026",
+          "onde": "Central, quadro \"Preto e branco (2.8)\", relatorios/conferencia-samuel-2026-10-21-central.md",
+          "palavras": "\"Palatino 66 e 67: a mancha de ferrugem: Está bom\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular (citada como 'Pagina 76')",
       "a_confirmar": false,
       "observacao": "Escolhida pelo Samuel em 25/09/2026: é a página do print marcado 'Pagina 76' no Vamos recapitular. A p. 76 do PDF saiu do gabarito.",
@@ -381,6 +504,26 @@
         0.62,
         0.63
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "21/10/2026",
+          "onde": "Central, quadro \"Preto e branco (2.8)\", relatorios/conferencia-samuel-2026-10-21-central.md",
+          "palavras": "\"Graduale (221 e 222): música: Está bom\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -417,6 +560,29 @@
         1.0,
         0.62
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "ligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [
+          "Só as letras",
+          "Guardar a tinta forte"
+        ],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "05/10/2026",
+          "onde": "conferência 8, relatorios/conferencia-samuel-2026-10-05-f.md",
+          "palavras": "\"G222 Graduale 222: notas e pautas: A - Guardar a tinta forte\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": "A margem maior do lado da costura é do Montar para imprimir (D-318), não das Margens iguais."
+      },
       "origem": "Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -453,6 +619,26 @@
         0.4,
         0.62
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "ligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "01/10/2026",
+          "onde": "relatorios/conferencia-samuel-2026-10-01.md (V3)",
+          "palavras": "\"V3 Graduale 223: as palavras vermelhas: BOM\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": "A margem maior do lado da costura é do Montar para imprimir (D-318), não das Margens iguais."
+      },
       "origem": "Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -489,6 +675,29 @@
         0.7,
         0.54
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "ligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [
+          "Só as letras",
+          "Guardar a tinta forte"
+        ],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "05/10/2026",
+          "onde": "conferência 8, relatorios/conferencia-samuel-2026-10-05-f.md",
+          "palavras": "\"H11 Horas 11: a iluminura: A - Guardar a tinta forte\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular; teste do ScanTailor 24/09/2026",
       "a_confirmar": false,
       "observacao": "No teste do ScanTailor: ruim (áreas da iluminura viraram preto sólido).",
@@ -525,6 +734,29 @@
         0.62,
         0.3
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "ligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [
+          "Só as letras",
+          "Guardar a tinta forte"
+        ],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "05/10/2026",
+          "onde": "conferência 8, relatorios/conferencia-samuel-2026-10-05-f.md",
+          "palavras": "\"H13 Horas 13: a moldura dourada: A - Guardar a tinta forte - mas ainda tem que melhora\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "Vamos recapitular; teste do ScanTailor 24/09/2026",
       "a_confirmar": false,
       "observacao": "No teste do ScanTailor: ruim na cor (vermelho e azul viraram preto, moldura dourada sumiu).",
@@ -597,6 +829,26 @@
         0.82,
         0.36
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Mágico pro",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "CamScanner: calendário NOVEMBRE (comparar com o Mágico Pro)"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "fotos do CamScanner 24/09/2026",
       "a_confirmar": false,
       "observacao": "",
@@ -633,6 +885,26 @@
         0.66,
         0.36
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Mágico pro",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "CamScanner: calendário DECEMBRE (comparar com o Mágico Pro)"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "fotos do CamScanner 24/09/2026",
       "a_confirmar": false,
       "observacao": "",
@@ -669,6 +941,26 @@
         0.6,
         0.42
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "ligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "21/10/2026",
+          "onde": "Central, quadro \"Preto e branco (2.8)\", relatorios/conferencia-samuel-2026-10-21-central.md",
+          "palavras": "\"Livro de Horas (13 e 47): letra fina e colorida: Está bom\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": "Também aprovada no Mágico pro antes (MP3, 01/10); vale a mais recente."
+      },
       "origem": "Vamos recapitular; teste do ScanTailor 24/09/2026",
       "a_confirmar": false,
       "observacao": "No teste do ScanTailor: muito bom (borrão preto no canto inferior direito).",
@@ -705,6 +997,26 @@
         1.0,
         1.0
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "ligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "Samuel",
+          "data": "21/10/2026 e 05/10/2026",
+          "onde": "docs/plano/central/conferencias/respondidas/p211.json (\"Outras páginas\") e relatorios/conferencia-samuel-2026-10-05-e.md (S1)",
+          "palavras": "\"Outras páginas: música, texto comum, gravura: Está bom\" · \"S1 Escola de Jesus 7: a pintura do Paraíso: BOM\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": "O endereço do site (para_que) fica fora: a ferramenta ainda não existe (D-125)."
+      },
       "origem": "Vamos recapitular; teste do ScanTailor 24/09/2026",
       "a_confirmar": false,
       "observacao": "No teste do ScanTailor: ótimo.",
@@ -741,6 +1053,26 @@
         0.66,
         0.53
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Mágico pro",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "CamScanner: é a página das fotos 'escola_p037'"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "fotos do CamScanner 24/09/2026 (citada como p. 37, o número impresso)",
       "a_confirmar": false,
       "observacao": "É a página das fotos do CamScanner (número impresso 37). Decidido pela gerente em 25/09/2026: é fato, não escolha - as fotos mostram esta página (pergunta 30, Adão e Eva).",
@@ -1025,6 +1357,26 @@
         0.62,
         0.46
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "ligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Preto e branco",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "R9/preto e branco: letras perdendo qualidade no preto e branco"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "TESTE 1 do Boécio (16/09/2026); Vamos recapitular",
       "a_confirmar": false,
       "observacao": "",
@@ -1105,6 +1457,26 @@
         0.56,
         0.28
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "desligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "desligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Tirar o fundo",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "Fase 1.1 (tirar o fundo de PDF com camadas)"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "plano, item 0.3 (página pedida pelo Samuel)",
       "a_confirmar": false,
       "observacao": "",
@@ -1149,6 +1521,26 @@
         1.0,
         0.27
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "desligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Tirar o fundo",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "Fase 1.1 (tirar o fundo de PDF com camadas)"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "candidata escolhida pelo implementador",
       "a_confirmar": false,
       "observacao": "Aprovada pelo Samuel em 25/09/2026.",
@@ -1193,6 +1585,28 @@
         0.7,
         0.42
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "desligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Tirar o fundo",
+        "opcoes": [
+          "Esta página tem foto"
+        ],
+        "fonte_do_filtro": {
+          "quem": "lista e Samuel",
+          "data": "25/09/2026; 30/09/2026 e 01/10/2026",
+          "onde": "gabarito/lista.json (para_que); Livro de decisões D-213 e D-224 (relatorios/conferencia-samuel-2026-10-01.md, A3)",
+          "palavras": "para_que \"Fase 1.1\" · \"Quero poder trocar também só numa página (ex.: só a página da estátua do Opus Majus)\" · \"ESTE LIVRO TEM FOTOS É A MELHOR ESCOLHA ATÉ AGORA\""
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": "A conferir rodando: pelo código (core/filtros.py) o Tirar o fundo não usa a gravura achada; a opção pode não mudar o PDF."
+      },
       "origem": "candidata escolhida pelo implementador",
       "a_confirmar": false,
       "observacao": "Aprovada pelo Samuel em 25/09/2026.",
@@ -1237,6 +1651,26 @@
         0.86,
         0.58
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "desligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Tirar o fundo",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "Fase 1.1 (tirar o fundo de PDF com camadas)"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "candidata escolhida pelo implementador",
       "a_confirmar": false,
       "observacao": "Aprovada pelo Samuel em 25/09/2026.",
@@ -1281,6 +1715,26 @@
         0.8,
         0.46
       ],
+      "caminho": {
+        "etapas": {
+          "Dividir folhas ao meio": "desligada",
+          "Endireitar folhas tortas": "ligada",
+          "Cortar as bordas": "desligada",
+          "Limpar a folha": "ligada",
+          "Gravuras e fotos": "ligada",
+          "Margens iguais": "desligada"
+        },
+        "filtro": "Tirar o fundo",
+        "opcoes": [],
+        "fonte_do_filtro": {
+          "quem": "lista",
+          "data": "25/09/2026",
+          "onde": "gabarito/lista.json, campo para_que",
+          "palavras": "Fase 1.1 (tirar o fundo de PDF com camadas)"
+        },
+        "fonte_das_etapas": "Samuel, 09/12/2026, chat (Livro de decisões, D-997): \"tem paginas que não precisam do passo dividir ou cortar\"; regra decidida: cada página faz exatamente o seu caminho, nem passo a mais nem a menos. Motivo de cada etapa em relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md",
+        "ressalva": ""
+      },
       "origem": "candidata escolhida pelo implementador",
       "a_confirmar": false,
       "observacao": "Aprovada pelo Samuel em 25/09/2026.",
