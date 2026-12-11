@@ -83,6 +83,24 @@ D-993, D-1001, D-1003, D-1007, D-1015, D-1025, D-1030, D-1035 e D-1036. A <code>
 the hook is invoked", campo comum de toda entrada) e dos agentes ("A subagent starts in the main conversation's current
 working directory. Within a subagent, <code>cd</code> commands don't persist between Bash or PowerShell tool calls"). A lista ao
 redor <code>ao-redor-caba772d.txt</code> (172 linhas).</p>
-<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:09</p>
+<h2>Item 2 do plano — os testes</h2>
+<ul>
+<li><strong>No PC, um arquivo por vez</strong>, na ponta <code>caba772d</code> (o código é o de <code>b2241e7d</code>): os 63 arquivos
+  <code>tests/test_trava_*.py</code>, <code>tests/test_conferencias_*.py</code> e <code>tests/test_erros.py</code> <strong>passam todos</strong>: 668 testes passaram
+  e 3 foram pulados (os 3 de <code>test_trava_windows.py</code>, como na volta 3). Registro de cada arquivo:
+  <code>conf-v4/testes/</code> no rascunho do conferente.</li>
+<li><strong>Os três arquivos da lista ao redor que não estão entre os 63</strong> (<code>ao-redor-caba772d.txt</code>, linhas 32 a 34), também um
+  por vez: <code>test_para_a_central.py</code> 7 passaram; <code>test_pasta_das_ferramentas.py</code> 17 passaram;
+  <code>test_porteiro_liga.py</code> 14 passaram e <strong>1 falhou</strong>: <code>test_a_pasta_principal_tem_o_porteiro_ligado</code> ("o porteiro não está
+  ligado neste repositório: core.hooksPath = None"). Esse teste lê a configuração do git do PC, não o código da entrega:
+  hoje o porteiro <strong>não está ligado no PC</strong> (<code>git config --get core.hooksPath</code> não devolve nada). Não é desta entrega
+  (falharia igual em <code>b9c3b643</code>), mas a gerente precisa saber (Observação 9).</li>
+<li><strong>GitHub, rodada 48854080643</strong> (<code>-f ramo=trava-pecas-volta4-2026-12-11 -f partida=b9c3b643</code>): lida por mim no GitHub,
+  <strong>verde em todos os trabalhos</strong> (tentativa 2: a parte 3 da bateria foi rodada de novo, como o ONDE-PAREI diz); o
+  código testado é <code>TESTADO_SHA: b2241e7d...</code> (o último commit com código). No trabalho "Falha na partida", li no
+  registro: os 10 testes novos "tem que barrar", cada um "certo: ... falha por uma conferência na partida", e a marca
+  <code>FALHA NA PARTIDA: PASSOU</code>. O porteiro da rodada: sucesso.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 16:18</p>
 </body>
 </html>

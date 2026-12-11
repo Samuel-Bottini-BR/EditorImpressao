@@ -22,3 +22,21 @@ D-993, D-1001, D-1003, D-1007, D-1015, D-1025, D-1030, D-1035 e D-1036. A `ORDEM
 the hook is invoked", campo comum de toda entrada) e dos agentes ("A subagent starts in the main conversation's current
 working directory. Within a subagent, `cd` commands don't persist between Bash or PowerShell tool calls"). A lista ao
 redor `ao-redor-caba772d.txt` (172 linhas).
+
+## Item 2 do plano — os testes
+
+- **No PC, um arquivo por vez**, na ponta `caba772d` (o código é o de `b2241e7d`): os 63 arquivos
+  `tests/test_trava_*.py`, `tests/test_conferencias_*.py` e `tests/test_erros.py` **passam todos**: 668 testes passaram
+  e 3 foram pulados (os 3 de `test_trava_windows.py`, como na volta 3). Registro de cada arquivo:
+  `conf-v4/testes/` no rascunho do conferente.
+- **Os três arquivos da lista ao redor que não estão entre os 63** (`ao-redor-caba772d.txt`, linhas 32 a 34), também um
+  por vez: `test_para_a_central.py` 7 passaram; `test_pasta_das_ferramentas.py` 17 passaram;
+  `test_porteiro_liga.py` 14 passaram e **1 falhou**: `test_a_pasta_principal_tem_o_porteiro_ligado` ("o porteiro não está
+  ligado neste repositório: core.hooksPath = None"). Esse teste lê a configuração do git do PC, não o código da entrega:
+  hoje o porteiro **não está ligado no PC** (`git config --get core.hooksPath` não devolve nada). Não é desta entrega
+  (falharia igual em `b9c3b643`), mas a gerente precisa saber (Observação 9).
+- **GitHub, rodada 48854080643** (`-f ramo=trava-pecas-volta4-2026-12-11 -f partida=b9c3b643`): lida por mim no GitHub,
+  **verde em todos os trabalhos** (tentativa 2: a parte 3 da bateria foi rodada de novo, como o ONDE-PAREI diz); o
+  código testado é `TESTADO_SHA: b2241e7d...` (o último commit com código). No trabalho "Falha na partida", li no
+  registro: os 10 testes novos "tem que barrar", cada um "certo: ... falha por uma conferência na partida", e a marca
+  `FALHA NA PARTIDA: PASSOU`. O porteiro da rodada: sucesso.
