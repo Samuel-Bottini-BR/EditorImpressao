@@ -79,6 +79,26 @@ D-997 (3), D-213 com D-224.
 "Melhorar" era a resposta dele ao quadro (as opções eram "Está bom / Está pior / Melhorar"), não o filtro
 (`relatorios/conferencia-samuel-2026-10-12.md`). Saiu da proposta.
 
+## Volta 2 (11/12/2026, "pode" do Samuel na D-1033: "Sim")
+
+Pode mexer a mais: `gabarito/lista.json` e `gabarito/LEIA-ME.md`.
+
+- [x] Item 7: campo novo `caminho` nas 22 páginas acertadas, logo depois do `detalhe`, num formato só:
+      `etapas` (as seis, pelos nomes de `NOMES`, "ligada"/"desligada"), `filtro`, `opcoes`, `fonte_do_filtro`
+      (`quem`, `data`, `onde`, `palavras`), `fonte_das_etapas`, `ressalva`. As 10 da D-1032 ficam sem o campo.
+      Conferido por programa: tirando o campo, o arquivo é igual ao de partida; o diff só acrescenta linhas
+      (454 inserções, 0 remoções); quebra de linha e acentos mantidos.
+- [x] Item 8: explicação do campo no `gabarito/LEIA-ME.md` (seção "Acrescentado em 11/12/2026").
+- [x] Testes, um por vez, na cópia:
+  - `tests/test_conferencia.py`: 55 passaram.
+  - `tests/test_dividir_scantailor.py`: 11 passaram e 2 foram pulados, porque a cópia não tem as imagens do gabarito
+    (`paginas/siebmacher_p009.png`, `paginas/opusmajus_p256.png`, fora do git).
+  - `tests/test_ocr_tesseract.py`: 29 passaram e 7 foram pulados (`saida_teste/ocr-1.3`, fora do git).
+- [x] Rodada inteira do GitHub: 48838859269. Na primeira tentativa, a parte 5 caiu num teste só:
+      `tests/test_decisoes_so_as_letras.py::test_d148_desfazer_o_automatico_devolve_o_so_as_letras_do_livro`,
+      com o aviso "não aconteceu a tempo". O teste não lê o gabarito, e na cópia passou (5 de 5).
+      Repeti só a parte que falhou e a rodada terminou **verde** (todas as partes, botões e porteiro passaram).
+
 ## Perguntas para o Samuel
 
 As 4 perguntas da primeira versão (passo que a página não precisa, margem da costura, o que fica fora das etapas, forma
