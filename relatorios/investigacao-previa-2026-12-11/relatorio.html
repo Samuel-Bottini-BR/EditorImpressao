@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A prévia que não acompanha o PDF: investigação (11/12/2026)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>A prévia que não acompanha o PDF: investigação (11/12/2026)</h1>
+<p>Feita pela gerente, a pedido do Samuel ("faça você mesmo a investigação"). Só leitura do código e o programa de verdade rodando escondido, numa cópia do livro e com uma pasta de dados separada. Nenhum arquivo do programa mudou.</p>
+<h2>O que se descobriu, em uma frase</h2>
+<p><strong>As miniaturas (a tira de baixo e a grade "Todas as páginas") mostram a folha como veio do PDF, só girada e dividida.</strong> Elas só mostram "como sai" quando a página foi movida ou redimensionada. Filtro, "Tirar o fundo", corte, endireitar, margens e "deixar em branco" nunca aparecem nelas.</p>
+<h2>A prova (refeito no programa)</h2>
+<p>Siebmacher, cópia do livro, livro novo, sem o Automático. Na página 11 foi clicado o cartão "Preto e branco"; na página 13, "Tirar o fundo". Nos dois casos a prévia grande (que é a imagem do PDF reduzida) mudou, e a miniatura continuou com o papel velho.</p>
+<p><img alt="" src="prints/resumo-siebmacher-p11-pb.png" /></p>
+<p><img alt="" src="prints/resumo-siebmacher-p13-fundo.png" /></p>
+<p>Abri 10 de 10 imagens: as 8 de <code>prints/</code> (prévia e miniatura, antes e depois, nas duas páginas) e os 2 resumos.</p>
+<h2>A causa</h2>
+<ul>
+<li>A tira guarda a folha crua de cada página e só a troca pela página pronta numa condição: "a página sai movida, redimensionada ou numa folha escolhida".</li>
+<li>O conserto de 07/11 (Lusíadas, página 5) fez exatamente isso: ligou a página pronta <strong>só para a página movida</strong>. Os outros caminhos (filtro, fundo, corte, endireitar, margens, em branco) ficaram com a folha crua. Por isso o mesmo defeito voltou em 14/11 com o "Tirar o fundo".</li>
+<li>A grade "Todas as páginas" usa a mesma imagem da tira: o mesmo defeito.</li>
+<li><strong>Gaveta: gambiarra</strong> (conserto só no caminho onde o defeito apareceu) <strong>e capacidade que falta</strong> (a miniatura nunca foi feita para mostrar a página pronta).</li>
+</ul>
+<h2>O que mais a vistoria leu no código e ainda não foi refeito</h2>
+<ul>
+<li><strong>As figurinhas dos filtros e o "comparar" da tela grande</strong> usam uma conta mais simples que a do PDF: não mostram a gravura marcada nem o "Só as letras".</li>
+<li><strong>O filtro aceso</strong> na tela é o gravado, não o que vale no PDF (em uns 20 lugares).</li>
+<li><strong>A prévia grande</strong> se refaz por uma lista à mão de umas 25 opções, mais uma limpeza à parte. Toda mudança feita numa página passa por uma peça só, que limpa a prévia daquela página; por isso, nos casos refeitos, a prévia grande acompanhou. O risco fica nos caminhos que não passam por essa peça.</li>
+</ul>
+<h2>Os seus 6 casos</h2>
+<ol>
+<li>Margens iguais no Automático (30/10): consertado em 02/11; o "depois" do Automático usa o mesmo caminho do "Rodar".</li>
+<li>Caderno da etapa 7 sem divisão (02/11): consertado em 04/11, pela lista das páginas depois do pedido.</li>
+<li>Lusíadas 5 (07/11): consertado só para a página movida (ver a causa).</li>
+<li>Siebmacher, miniaturas com papel velho (14/11): <strong>refeito hoje: acontece</strong>.</li>
+<li>O "antes" do Automático com o papel velho (14/11): <strong>é escolha, não defeito.</strong> Em 30/10 você decidiu "o antes é sem filtro e sem cortar sem nada". Pergunta: continua assim?</li>
+<li>Marcações por cima na prévia do Automático (29/10): não refeito hoje.</li>
+</ol>
+<h2>O que você escolhe</h2>
+<ol>
+<li><strong>Pequena:</strong> a miniatura passa a usar a prévia grande quando ela já existe (páginas que você visitou). As páginas não visitadas continuam cruas. Custo baixo; resolve só em parte.</li>
+<li><strong>Média (minha sugestão):</strong> a miniatura de toda página passa a ser a página como sai, desenhada pequena, por trás, pela mesma conta do PDF, para qualquer mudança (filtro, fundo, corte, endireitar, margens, em branco, movida). É uma regra só, num lugar só, no lugar da regra "só a movida". A tira e a grade ficam iguais ao PDF. Custo médio; precisa medir para não deixar o programa mais lento.</li>
+<li><strong>Grande (a raiz inteira):</strong> uma receita por página, um desenhista só e a comparação da receita inteira, como os programas de imagem fazem. Junta a prévia, as miniaturas, as figurinhas, o "comparar", o Automático e o PDF numa conta só. Fecha também os outros pontos acima. Custo alto e mexe em muita coisa.</li>
+</ol>
+<p>Nada do que já funciona muda nesta investigação.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 17:54</p>
+</body>
+</html>
