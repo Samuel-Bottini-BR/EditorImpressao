@@ -990,3 +990,6 @@ antes e depois; (2) o "ao redor" segue o dado gravado, sem comentário, sem `.md
 
 **Rodada do GitHub, resultado final:** 48854080643 verde em todos os trabalhos depois de `gh run rerun --failed` (só a
 parte 3, que tinha falhado no teste intermitente da gravura). "Falha na partida": `FALHA NA PARTIDA: PASSOU`.
+
+**Situação da volta 4 (11/12/2026, noite):** itens 1 a 8 feitos; entregue à gerente. Último commit com código: `b2241e7d`
+(rodada 48854080643 verde). "Perguntas para o Samuel": nenhuma; duas escolhas minhas para a gerente conferir (ressalvas 2 e 5).
