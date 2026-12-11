@@ -69,3 +69,21 @@ contadas no arquivo da ponta `1756fd6f`.
 | D-1024 (sem teste separado das skills) | cumprida | nenhuma skill manda fazer o teste "com e sem"; as pastas `evals/` são só o formato da criadora |
 | D-1025 (dados do computador; a comparação dos PDFs à parte) | **pela metade** | (4) `investigar-e-planejar:51-52` aponta para o CLAUDE.md §3; (1) `conferir-testes-visuais:130-131` não foi acertada → achado 4 |
 | D-1027 (a parte da gerente) | cumprida, com o texto do achado 2 | `skills:` e a linha da D-1017 nos quatro arquivos (diff `40f3372c..1756fd6f`); o plano da construção, §3, com os mesmos nomes de campo da trava e da skill |
+
+## Item 3 do plano — regra em dois lugares e regra que nenhuma decisão pediu
+
+- **Regra repetida que já diverge:** a da D-1017 está em seis lugares — os quatro arquivos de agente (de propósito: "uma
+  linha no arquivo do agente"), `investigar-e-planejar:94` e `ordem-de-servico:153` — e o texto dos arquivos não é o
+  das skills (achado 2). Cada arquivo de agente ainda tem também a versão antiga, "Na dúvida, pare e pergunte (seção
+  'Perguntas para o Samuel' do ONDE-PAREI...)" (`implementador.md:136`, `layout.md:137`, `pesquisador.md:111`,
+  `verificador.md:163`), que só sai com as cópias (D-1021).
+- **Repetidas sem divergência** (não seguram a entrega; Observação 6): "Opus 5.5, esforço alto" em
+  `conferir-a-entrega:12` e `ordem-de-servico:108`; "não há crítica do plano" em `conferir-a-entrega:8`,
+  `investigar-e-planejar:84` e `ordem-de-servico:84`; o "segundo 'não entendi', pergunte no chat" em
+  `central:57-58` e `perguntar-ao-samuel:86` (da volta 1, a central diz "o mesmo da skill").
+- **As demais regras de 09/12 estão num lugar só:** busca por frase-chave de cada uma ("Abri N de N", "por mensagem",
+  "Item N do plano", "Lista ao redor", "150 DPI", "lombada", "peça de mentira", "D-1007", "D-1004"); onde aparece em
+  outra skill, é apontador ("skill `x`").
+- **Regra que nenhuma decisão pediu:** nenhuma que mude o que o Samuel decidiu. Os "Evitar" dos 13 tipos da
+  `sem-gambiarra` foram pedidos pela ordem da volta 2 ("e como evitar"); dois deles vão um pouco além da fonte
+  (Observação 5).
