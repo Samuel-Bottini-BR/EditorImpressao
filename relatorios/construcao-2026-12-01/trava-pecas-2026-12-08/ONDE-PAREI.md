@@ -828,3 +828,34 @@ o gancho roda a cada leitura). Sem a cópia da ordem no disco, a peça recusa ("
 **Testes** (`tests/test_trava_c31_imagens_abertas.py`, gancho de verdade): tem que barrar a imagem do antes e depois que
 o agente não abriu; tem que barrar a cópia que não existe; não pode barrar todas abertas, nem as imagens de antes da
 partida (partida com a hora no futuro, para não depender do relógio).
+
+### Item 6 do plano: achado 2, a lista do "ao redor" sem ruído e sem esquecer quem lê
+
+**A causa:** "quem lê os dados" era toda função de qualquer arquivo que tivesse, em qualquer lugar (comentário
+inclusive), o mesmo nome de arquivo que uma função mudada tinha, mesmo que a mudada só lesse o dado; `.md` contava como
+dado; o nome guardado numa constante (`ARQUIVO = "trava-agentes.json"`) não era visto pela função que a usa por outra
+(`religar` → `_gravar` → `_arquivo` → `ARQUIVO`).
+
+**A regra, num lugar só (`testes_afetados.py`):**
+- `dados_citados(módulo, função)`: o arquivo de dados citado **no código** da função: num texto entre aspas (sem
+  comentário e sem docstring, pela leitura única `leitura_do_codigo.textos_do_codigo`), numa constante do módulo, numa
+  constante importada de outro módulo (`from m import X as Y`, `m.X`, pela leitura única dos imports
+  `leitura_do_codigo.nomes_importados`, que divide com `importacoes` a conta do import relativo), ou numa função do
+  mesmo módulo que ela chama. A mesma regra vale para os testes afetados (a) ("cita um arquivo de dados mudado").
+- `DADOS` sem `.md` (o `CLAUDE.md` e os `ONDE-PAREI.md` são texto para gente).
+- `grava(módulo, função)`: a função grava algum arquivo (`open` com w/a/x/+, `.write_text`, `.write_bytes`,
+  `os.replace`, `os.rename`, `shutil.copy`/`copy2`/`copyfile`/`move`), ela ou uma do mesmo módulo que ela chama. Só a
+  função mudada que grava, e de fora de `tests/`, diz quais dados "foram gravados" (D-1015: "quem lê os dados que
+  elas gravam"); a que só lê (ex.: a peça 26 lendo o `gabarito/lista.json`) não puxa quem também lê.
+
+**Prova no projeto de verdade** (o comando rodado nesta cópia, partida `6d69b1a3`, a mesma da conferência da volta 3;
+212 s, quase tudo da Jedi): "quem lê" caiu de 145 linhas para 63; saíram o CLAUDE.md, o `lista.json` (os 30 scripts
+velhos e o `conferencia.py`); entraram as leitoras do `trava-agentes.json` (`agentes._ler`, `ordem_do_agente`,
+`esperando_nascer`...); nos testes afetados, saíram os 12 do programa que só citavam algum `ONDE-PAREI.md` (ficaram 3
+do programa, que importam um módulo mudado das regras).
+
+**Testes** (`tests/test_trava_testes_afetados.py`, git e Jedi de verdade num código de exemplo): tem que achar quem lê o
+dado gravado por uma constante (no mesmo módulo, pela constante importada com `as`, pelo `modulo.CONSTANTE`, e a função
+de ajuda que a usa); tem que não listar o comentário/docstring, o `.md`, o nome de um código de exemplo dentro de um
+teste, a função que só lê um dado, e o teste que cita um `ONDE-PAREI.md`; não pode barrar: o teste mudado continua nos
+afetados, quem lê outro dado e a própria mudada não entram.

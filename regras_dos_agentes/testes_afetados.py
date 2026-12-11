@@ -3,11 +3,15 @@
 
 O que ele faz, a partir de `git diff --name-only <partida>...HEAD` (o que o ramo mudou desde a partida):
 (a) os testes afetados: todo `tests/test_*.py` que importa, direta ou indiretamente, um módulo mudado (pelas linhas de
-    `import` de cada arquivo, a mesma leitura do porteiro, `leitura_do_codigo.importacoes`), que cita o nome de um arquivo
-    de dados mudado, ou que mudou;
+    `import` de cada arquivo, a mesma leitura do porteiro, `leitura_do_codigo.importacoes`), que cita no código o nome
+    de um arquivo de dados mudado, ou que mudou;
 (b) "ao redor": quem chama as funções mudadas, direto ou passando por outra (pela Jedi, D-1015, que acha a função de
-    verdade e não outra de nome igual noutro arquivo), e quem lê os dados que elas gravam (as funções que citam o mesmo
-    nome de arquivo de dados que a função mudada cita).
+    verdade e não outra de nome igual noutro arquivo), e quem lê os dados que elas gravam (as funções que citam no
+    código o mesmo arquivo de dados que uma função mudada de fora de `tests/` que grava algum arquivo cita).
+"Citar um dado no código" é uma regra só (`dados_citados`): o nome do arquivo num texto entre aspas do código (nunca
+num comentário nem numa docstring), numa constante do módulo (`ARQUIVO = "trava-agentes.json"`) ou importada de outro
+módulo que a função usa, ou numa função do mesmo módulo que ela chama (`religar` → `_gravar` → `_arquivo` → `ARQUIVO`).
+`.md` não é dado (o `CLAUDE.md` e o `ONDE-PAREI.md` são texto para gente). Conferência da volta 3 da trava, achado 2.
 Grava a lista em `<pasta>/ao-redor-<8 letras do commit>.txt`, com o número da versão de onde saiu (`.txt`, e não `.md`:
 não é relatório para o Samuel, D-995).
 
@@ -31,8 +35,9 @@ from . import conversa_com_o_git as git
 from . import leitura_do_codigo as leitura
 from .porteiro import FORA_DO_PROJETO, e_fonte_python
 
-# O nome de um arquivo de dados escrito no código (o que "grava os dados" e o que "lê os dados" citam igual).
-DADOS = re.compile(r"[\w.-]+\.(?:json|jsonl|txt|md|csv|yml|yaml|ini|toml|log)\b")
+# O nome de um arquivo de dados escrito no código (o que "grava os dados" e o que "lê os dados" citam igual). Sem `.md`:
+# é texto para gente (o CLAUDE.md, os ONDE-PAREI), não dado que o programa grava e lê (volta 4, achado 2).
+DADOS = re.compile(r"[\w.-]+\.(?:json|jsonl|txt|csv|yml|yaml|ini|toml|log)\b")
 
 
 class SemJedi(RuntimeError):
@@ -101,7 +106,7 @@ def testes_afetados(fontes: dict[str, str], mudados: list[str]) -> list[str]:
     modulos = {_modulo(c): c for c in fontes}
     importa = {c: _importados(c, t, modulos) for c, t in fontes.items()}
     py = {m for m in mudados if m in fontes}
-    dados = {m.rsplit("/", 1)[-1] for m in mudados if not m.endswith(".py")}
+    dados = {m.rsplit("/", 1)[-1] for m in mudados if DADOS.fullmatch(m.rsplit("/", 1)[-1])}
     saida = []
     for c in sorted(fontes):
         nome = c.rsplit("/", 1)[-1]
@@ -113,9 +118,18 @@ def testes_afetados(fontes: dict[str, str], mudados: list[str]) -> list[str]:
                 if x not in vistos:
                     vistos.add(x)
                     fila.append(x)
-        if c in mudados or vistos & py or any(d in fontes[c] for d in dados):
+        if c in mudados or vistos & py or (dados and dados & _citados_no_arquivo(fontes[c])):
             saida.append(c)
     return saida
+
+
+def _citados_no_arquivo(texto: str) -> set[str]:
+    """Os dados citados nos textos do código de um arquivo inteiro (sem comentário nem docstring)."""
+    try:
+        arvore = leitura.arvore(texto)
+    except leitura.CodigoIlegivel:
+        return set()
+    return {d for n in leitura.textos_do_codigo(arvore) for d in DADOS.findall(n.value)}
 
 
 def funcoes_mudadas(raiz: Path, partida: str, fontes: dict[str, str]) -> list[tuple[str, ast.AST]]:
@@ -211,29 +225,125 @@ def quem_chama(raiz: Path, fontes: dict[str, str], mudadas: list[tuple[str, ast.
     return sorted(achados)
 
 
+@dataclass
+class _Modulo:
+    """Um arquivo lido para saber que dados cada função cita: as constantes do módulo que citam dado, as funções de cima,
+    e o que cada nome importado é."""
+
+    caminho: str
+    arvore: ast.Module
+    constantes: dict[str, set[str]]
+    funcoes: dict[str, ast.AST]
+    importados: dict[str, str]
+
+
+def _ler_modulo(caminho: str, texto: str) -> _Modulo | None:
+    """O `_Modulo` do arquivo, ou None se ele não é Python que se leia."""
+    try:
+        arvore = leitura.arvore(texto)
+    except leitura.CodigoIlegivel:
+        return None
+    constantes: dict[str, set[str]] = {}
+    for no in arvore.body:
+        alvos = no.targets if isinstance(no, ast.Assign) else [no.target] if isinstance(no, ast.AnnAssign) else []
+        if not alvos or getattr(no, "value", None) is None:
+            continue
+        dados = {d for n in leitura.textos_do_codigo(no.value) for d in DADOS.findall(n.value)}
+        for alvo in alvos:
+            if isinstance(alvo, ast.Name) and dados:
+                constantes[alvo.id] = dados
+    funcoes = {n.name: n for n in arvore.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    pacote = _modulo(caminho) if caminho.endswith("__init__.py") else _modulo(caminho).rpartition(".")[0]
+    return _Modulo(caminho, arvore, constantes, funcoes, leitura.nomes_importados(arvore, pacote))
+
+
+def dados_citados(mod: _Modulo, funcao: ast.AST, modulos: dict[str, _Modulo | None],
+                  _vistas: set | None = None) -> set[str]:
+    """Os arquivos de dados que a função cita no código: num texto entre aspas (sem comentário nem docstring), numa
+    constante do módulo ou importada de outro módulo (`from m import X`, `m.X`), ou numa função do mesmo módulo que ela
+    chama (direto ou passando por outra). A regra única de "citar um dado" (D-993, D-1015; volta 4, achado 2)."""
+    vistas = set() if _vistas is None else _vistas
+    if (mod.caminho, funcao.lineno) in vistas:
+        return set()
+    vistas.add((mod.caminho, funcao.lineno))
+    saida = {d for n in leitura.textos_do_codigo(funcao) for d in DADOS.findall(n.value)}
+
+    def constante_de(inteiro: str) -> set[str]:
+        """Os dados de `<módulo>.<NOME>`, se o módulo é do projeto e o nome é uma constante dele."""
+        nome_do_modulo, _, nome = inteiro.rpartition(".")
+        outro = modulos.get(nome_do_modulo)
+        return outro.constantes.get(nome, set()) if outro else set()
+
+    for no in ast.walk(funcao):
+        if isinstance(no, ast.Name):
+            saida |= mod.constantes.get(no.id, set())
+            if no.id in mod.importados:
+                saida |= constante_de(mod.importados[no.id])
+        elif isinstance(no, ast.Attribute) and isinstance(no.value, ast.Name) and no.value.id in mod.importados:
+            saida |= constante_de(f"{mod.importados[no.value.id]}.{no.attr}")
+        if isinstance(no, ast.Call) and isinstance(no.func, ast.Name) and no.func.id in mod.funcoes:
+            saida |= dados_citados(mod, mod.funcoes[no.func.id], modulos, vistas)
+    return saida
+
+
+# O que conta como gravar um arquivo (D-1015: "quem lê os dados que elas GRAVAM"): `open(..., "w"/"a"/"x"/"+")` (também
+# `caminho.open("w")`), `.write_text`, `.write_bytes`, e trocar ou copiar um arquivo por cima de outro (`os.replace`,
+# `os.rename`, `shutil.copy`, `copy2`, `copyfile`, `move`). Seguro mexer: acrescentar um jeito de gravar.
+GRAVA_PELO_METODO = {"write_text", "write_bytes"}
+GRAVA_PELO_MODULO = {("os", "replace"), ("os", "rename"), ("shutil", "copy"), ("shutil", "copy2"),
+                     ("shutil", "copyfile"), ("shutil", "move")}
+
+
+def _abre_para_gravar(no: ast.Call) -> bool:
+    """`open(x, "w")`, `open(x, mode="a")` ou `caminho.open("w")`: o modo tem w, a, x ou +."""
+    nome = no.func.id if isinstance(no.func, ast.Name) else no.func.attr if isinstance(no.func, ast.Attribute) else ""
+    if nome != "open":
+        return False
+    posicao = 1 if isinstance(no.func, ast.Name) else 0
+    modos = [a for a in no.args[posicao:posicao + 1]] + [k.value for k in no.keywords if k.arg == "mode"]
+    return any(isinstance(m, ast.Constant) and isinstance(m.value, str) and set(m.value) & set("wax+") for m in modos)
+
+
+def grava(mod: _Modulo, funcao: ast.AST, _vistas: set | None = None) -> bool:
+    """A função grava algum arquivo, ela mesma ou numa função do mesmo módulo que ela chama (`GRAVA_*`)?"""
+    vistas = set() if _vistas is None else _vistas
+    if (mod.caminho, funcao.lineno) in vistas:
+        return False
+    vistas.add((mod.caminho, funcao.lineno))
+    for no in ast.walk(funcao):
+        if not isinstance(no, ast.Call):
+            continue
+        f = no.func
+        if _abre_para_gravar(no) or isinstance(f, ast.Attribute) and (
+                f.attr in GRAVA_PELO_METODO or isinstance(f.value, ast.Name) and (f.value.id, f.attr) in GRAVA_PELO_MODULO):
+            return True
+        if isinstance(f, ast.Name) and f.id in mod.funcoes and grava(mod, mod.funcoes[f.id], vistas):
+            return True
+    return False
+
+
 def quem_le_os_dados(fontes: dict[str, str], mudadas: list[tuple[str, ast.AST]]) -> list[str]:
-    """(b), quem lê os dados: as funções de outro lugar que citam o mesmo nome de arquivo de dados que uma função mudada
-    cita (o mesmo texto: o nome escrito no código)."""
-    dados = set()
+    """(b), quem lê os dados: as funções (fora as mudadas) que citam no código um arquivo de dados (`dados_citados`, a
+    regra única) que uma função mudada grava: a função mudada, de fora de `tests/`, que grava algum arquivo (`grava`) e
+    cita aquele dado. A função mudada que só lê um dado não puxa quem também o lê (conferência da volta 3, achado 2:
+    `gabarito/lista.json`). As funções de teste não gravam os dados do projeto (só numa pasta de prova), e o nome de
+    arquivo num código de exemplo dentro de um teste não é o dado de ninguém."""
+    modulos = {_modulo(c): _ler_modulo(c, texto) for c, texto in fontes.items()}
+    por_caminho = {m.caminho: m for m in modulos.values() if m is not None}
+    gravados = set()
     for caminho, d in mudadas:
-        dados |= set(DADOS.findall(ast.get_source_segment(fontes[caminho], d) or ""))
-    if not dados:
+        mod = por_caminho.get(caminho)
+        if mod is not None and not caminho.startswith("tests/") and grava(mod, d):
+            gravados |= dados_citados(mod, d, modulos)
+    if not gravados:
         return []
     mudadas_ids = {(c, d.lineno) for c, d in mudadas}
     saida = set()
-    for caminho, texto in fontes.items():
-        if not any(x in texto for x in dados):
-            continue
-        try:
-            arvore = leitura.arvore(texto)
-        except leitura.CodigoIlegivel:
-            continue
-        for d in ast.walk(arvore):
+    for caminho, mod in por_caminho.items():
+        for d in ast.walk(mod.arvore):
             if isinstance(d, (ast.FunctionDef, ast.AsyncFunctionDef)) and (caminho, d.lineno) not in mudadas_ids:
-                trecho = ast.get_source_segment(texto, d) or ""
-                for x in sorted(dados):
-                    if x in trecho:
-                        saida.add(f"{caminho}::{d.name} ({x})")
+                for x in sorted(dados_citados(mod, d, modulos) & gravados):
+                    saida.add(f"{caminho}::{d.name} ({x})")
     return sorted(saida)
 
 

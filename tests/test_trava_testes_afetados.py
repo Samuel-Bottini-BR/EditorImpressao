@@ -100,3 +100,82 @@ def test_tem_que_barrar_d1015_a_entrega_da_trava_grava_a_lista_ao_redor(tmp_path
     assert lista.is_file(), f"a entrega não gravou a lista ao redor ({r.returncode}: {r.stderr})"
     assert f"Versão: {ponta}" in lista.read_text(encoding="utf-8")
     assert marcas.ler((p.raiz / CAMINHO).read_text(encoding="utf-8"), CAMINHO).tem("Entregue")
+
+
+# Volta 4 (D-1035; conferência da volta 3, achado 2): "quem lê os dados" segue o dado citado no código (texto, constante
+# do módulo ou importada, função do mesmo módulo que se chama), nunca o comentário; `.md` não é dado; o nome de arquivo
+# num código de exemplo dentro de um teste não é dado de ninguém.
+ESTADO = ('ARQUIVO = "estado.json"\n\n\ndef _arquivo():\n    return ARQUIVO\n\n\n'
+          'def _gravar(x):\n    open(_arquivo(), "w").write(x)\n\n\n'
+          'def grava_mudada(x):\n    _gravar(x)\n    return "CLAUDE.md"\n\n\n'
+          'def le_no_modulo():\n    return open(_arquivo()).read()\n')
+USA = ('from pac import estado\nfrom pac.estado import ARQUIVO as NOME\n\n\n'
+       'def le_pela_constante_importada():\n    return open(NOME).read()\n\n\n'
+       'def le_pelo_modulo():\n    return open(estado.ARQUIVO).read()\n\n\n'
+       'def le_outro():\n    return open("outro.json").read()\n')
+RUIDO = ('def so_comenta():\n    """Fala de estado.json e de lista.json só na docstring."""\n'
+         '    # grava em estado.json\n    return 1\n\n\n'
+         'def cita_md():\n    return open("CLAUDE.md").read()\n\n\n'
+         'def le_lista():\n    return open("lista.json").read()\n')
+SO_LE = 'def le_mudada():\n    return open("lista.json").read()\n'
+TESTE_COM_EXEMPLO = ('EXEMPLO = "def grava():\\n    open(\'lista.json\', \'w\')\\n"\n\n\n'
+                     'def test_exemplo():\n    assert "lista.json" in EXEMPLO\n')
+
+
+@pytest.fixture
+def exemplo_dados(tmp_path):
+    """O código de exemplo dos dados: a partida e a mudança (a função que grava pela constante, a que só lê, um teste
+    com código de exemplo, e o ONDE-PAREI), guardadas."""
+    r = RepositorioDeProva.novo(tmp_path)
+    git.configurar(r.raiz, "user.name", "prova")
+    git.configurar(r.raiz, "user.email", "prova@exemplo")
+    for caminho, texto in {"pac/__init__.py": "", "pac/estado.py": ESTADO, "pac/usa.py": USA, "pac/ruido.py": RUIDO,
+                           "pac/so_le.py": SO_LE, "tests/__init__.py": "", "tests/test_exemplo.py": TESTE_COM_EXEMPLO,
+                           "tests/test_onde.py": "def test_onde():\n    assert 'ONDE-PAREI.md'\n",
+                           "relatorios/x/ONDE-PAREI.md": "antes\n"}.items():
+        r.escrever(caminho, texto)
+    partida = r.commit("partida")
+    r.escrever("pac/estado.py", ESTADO.replace("_gravar(x)\n    return", "_gravar(x + 1)\n    return"))
+    r.escrever("tests/test_exemplo.py", TESTE_COM_EXEMPLO.replace("in EXEMPLO", "in EXEMPLO, 'o exemplo'"))
+    r.escrever("pac/so_le.py", SO_LE.replace(".read()", ".read().strip()"))
+    r.escrever("relatorios/x/ONDE-PAREI.md", "depois\n")
+    r.commit("a mudança")
+    return r, partida
+
+
+def _lista(r, partida, tmp_path):
+    """O arquivo que o comando grava, pela linha de comando de verdade."""
+    saida = _rodar(r.raiz, partida, tmp_path / "ordem")
+    assert saida.returncode == 0, f"o comando não rodou: {saida.stdout}{saida.stderr}"
+    return (tmp_path / "ordem" / f"ao-redor-{git.commit_completo(r.raiz, 'HEAD')[:8]}.txt").read_text(encoding="utf-8")
+
+
+def test_tem_que_barrar_volta4_quem_le_o_dado_gravado_por_uma_constante(exemplo_dados, tmp_path):
+    """Conferência da volta 3, achado 2 (D-1015, 11/12/2026): "quem lê os dados" não achava quem lê o arquivo citado
+    por uma constante (o `trava-agentes.json` de `agentes.py`, que `religar` grava por `_gravar` → `_arquivo` →
+    `ARQUIVO`)."""
+    r, partida = exemplo_dados
+    texto = _lista(r, partida, tmp_path)
+    for esperado in ("pac/estado.py::le_no_modulo (estado.json)", "pac/estado.py::_arquivo (estado.json)",
+                     "pac/usa.py::le_pela_constante_importada (estado.json)", "pac/usa.py::le_pelo_modulo (estado.json)"):
+        assert esperado in texto, f"faltou quem lê o dado gravado pela constante: {esperado}\n{texto}"
+
+
+def test_tem_que_barrar_volta4_o_ao_redor_sem_comentario_sem_md_e_sem_exemplo_de_teste(exemplo_dados, tmp_path):
+    """Conferência da volta 3, achado 2 (D-1015, D-993, 11/12/2026): a lista "ao redor" trazia quem só cita o nome num
+    comentário, contava `.md` como dado (o `CLAUDE.md`; os testes que citam algum `ONDE-PAREI.md`), o nome de arquivo
+    de um código de exemplo dentro de um teste puxava todos os que leem aquele nome, e a função mudada que só LÊ um dado
+    (o `gabarito/lista.json`) puxava todos os que também o leem."""
+    r, partida = exemplo_dados
+    texto = _lista(r, partida, tmp_path)
+    for errado in ("so_comenta", "cita_md", "CLAUDE.md)", "le_lista", "- tests/test_onde.py"):
+        assert errado not in texto, f"a lista ao redor traz ruído: {errado}\n{texto}"
+
+
+def test_nao_pode_barrar_volta4_o_teste_mudado_e_quem_le_outro_dado_ficam_onde_estavam(exemplo_dados, tmp_path):
+    """Não pode barrar: o teste que mudou continua nos testes afetados; quem lê outro dado e a própria função mudada não
+    entram em "quem lê"."""
+    r, partida = exemplo_dados
+    texto = _lista(r, partida, tmp_path)
+    assert "- tests/test_exemplo.py" in texto, texto
+    assert "le_outro" not in texto and "grava_mudada (estado.json)" not in texto, texto
