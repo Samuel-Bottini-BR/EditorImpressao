@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O caminho das 32 páginas de teste: a proposta</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>O caminho de cada uma das 32 páginas de teste: a proposta</h1>
+<p>Pesquisador, 11/12/2026. Só proposta: nada foi gravado na lista das páginas de teste nem no programa. O Samuel confirma
+ou corrige na Central, página por página.</p>
+<h2>Em poucas linhas</h2>
+<ul>
+<li><strong>O que é:</strong> para cada página de teste, quais etapas do painel Automático ela atravessa, na ordem do livro novo
+  (Dividir folhas ao meio → Endireitar folhas tortas → Cortar as bordas → Limpar a folha, com qual filtro → Gravuras e
+  fotos → Margens iguais), e por quê. É o "caminho" que cada foto de teste vai seguir daqui em diante.</li>
+<li><strong>Dividir:</strong> desligado nas 32. Cada imagem já é uma página só (inclusive as duas do Siebmacher, deitadas, e a tabela
+  dobrável do Opus Majus, que o Dividir partiria ao meio).</li>
+<li><strong>Endireitar e Cortar:</strong> ligados nas 32, como vêm de fábrica. Quase todas têm beirada do livro, lombada ou fundo
+  escuro para cortar e um pouco de inclinação.</li>
+<li><strong>Margens iguais:</strong> ligado só nas 11 páginas cuja finalidade fala de margem ou de centralizar.</li>
+<li><strong>Filtro:</strong> só 9 páginas têm o filtro dito na lista ou numa resposta do Samuel (3 páginas do CamScanner = Mágico pro;
+  5 do Opus Majus = Tirar o fundo; Boécio 8 = Preto e branco). Nas outras 23 o filtro é <strong>pergunta ao Samuel</strong>: a lista
+  diz o que a página precisa ("papel branco", "manter as cores"), mas não o filtro.</li>
+<li><strong>Abri 32 de 32</strong> imagens, uma por uma.</li>
+</ul>
+<h2>A tabela (uma linha por página)</h2>
+<p>L = ligada · D = desligada · "?" = pergunta ao Samuel. Filtro de fábrica do programa = Original (não limpa nada).</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Dividir</th>
+<th>Endireitar</th>
+<th>Cortar</th>
+<th>Limpar a folha (filtro)</th>
+<th>Gravuras e fotos</th>
+<th>Margens iguais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palatino 5</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ? (sugestão: Mágico pro)</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 9</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ? (sugestão: Preto e branco)</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 10</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 57</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Palatino 66</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 67</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Marial 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ? (sugestão: Melhorar)</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Graduale 221</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Graduale 222</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Graduale 223</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 11</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 13</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 14</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 26</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Horas 27</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Horas 47</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Escola 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Escola 35</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Siebmacher 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Siebmacher 9</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Rhetorica 18</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Rhetorica 73</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Boécio 3</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Boécio 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Boécio 8</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Boécio 22</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Opus Majus 3</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Tirar o fundo</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 11</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Tirar o fundo</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 20</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Tirar o fundo</td>
+<td>L · ? (forma)</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 165</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Tirar o fundo</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 256</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Tirar o fundo</td>
+<td>L</td>
+<td>D</td>
+</tr>
+</tbody>
+</table>
+<p>Todas as etapas ligadas ficam com os ajustes de fábrica (regra de 09/12: "o caminho inteiro, com os ajustes de
+fábrica"). Onde um ajuste diferente parece preciso, está escrito na página, como pergunta.</p>
+<h2>O motivo, página por página</h2>
+<p>De onde vem cada motivo: <strong>[imagem]</strong> = o que se vê ao abrir a imagem da página; <strong>[lista]</strong> = a finalidade escrita na
+lista das páginas de teste; <strong>[ficha]</strong> = a ficha da página na memória do projeto; <strong>[Samuel]</strong> = palavras dele, com a
+data. O que é dedução minha está marcado <strong>[dedução]</strong>.</p>
+<h3>Palatino 5 (folha de rosto com retrato gravado)</h3>
+<ul>
+<li>Dividir D: uma página só [imagem].</li>
+<li>Endireitar L: gira 0,5° [ficha].</li>
+<li>Cortar L: faixa escura da beirada do livro à esquerda e papel cinza no pé [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: a lista pede "papel branco, letras e gravura (retrato) intactas" [lista]; não diz o filtro.
+  Sugestão Mágico pro, porque em 05/10 ele disse "Se eu quiser preto eu escolho o preto e branco, simples" [Samuel] (o
+  preto e branco é escolha, não o caminho normal) [dedução]. O livro tem camadas, então o "Tirar o fundo" também
+  existe, mas ele deixa esta página amarela [ficha].</li>
+<li>Gravuras L: o retrato é gravura, e o papel dentro dele tem de sair branco [lista, ficha].</li>
+<li>Margens D: a finalidade não fala de margem [lista].</li>
+</ul>
+<h3>Palatino 7 (texto com a caixa "PAVLVS PAPA III" e mancha de outra página)</h3>
+<ul>
+<li>Dividir D: uma página só [imagem]. Endireitar L: fábrica. Cortar L: beirada fina no pé e à direita [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "papel branco, letras intactas; tem mancha de outra página" [lista].</li>
+<li>Gravuras L: a capitular "V" e a caixa do título são o que o detector costuma errar aqui [ficha].</li>
+<li>Margens D [lista].</li>
+</ul>
+<h3>Palatino 9 (texto em moldura de dois fios, capitular "Q" gravada)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica. Cortar L: papel fora da moldura; a moldura não pode ser cortada [imagem,
+  ficha].</li>
+<li>Limpar L, filtro <strong>?</strong>, sugestão Preto e branco: no estudo do "Só as letras" ele escolheu "B - Tudo em preto e branco"
+  (05/10) [Samuel]; era a pergunta de outra ferramenta, por isso fica para ele confirmar [dedução].</li>
+<li>Gravuras L: capitular "Q" com hachuras [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Palatino 10 (só letras, moldura de fios, sombra do verso)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira -0,12° [ficha]. Cortar L: beirada clara em volta da moldura [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "sumir com a sombra do verso" [lista]. Em 30/09 ele disse do cinza ao lado da moldura: "Na do
+  meio em preto e branco, é aceitavel. Na ultima se puder tirar esse cinza, é melhor" [Samuel] (a "última" era o
+  Mágico pro [ficha]).</li>
+<li>Gravuras L: a moldura é o que a manda para revisar à toa [ficha]. Margens D [lista].</li>
+</ul>
+<h3>Palatino 57 (texto à esquerda, moldura com floreios e laços)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: o nosso acerta, o ScanTailor entorta um pouco (ele concordou em 05/10) [ficha].
+  Cortar L: papel fora da moldura [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong> [lista não diz].</li>
+<li>Gravuras L: "o laço deve ser tratado como gravura" (30/09) [Samuel].</li>
+<li><strong>Margens L:</strong> "margens iguais / centralizar" [lista].</li>
+</ul>
+<h3>Palatino 66 (título gótico, manchas cor de ferrugem)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica. Cortar L: beirada à direita e papel fora da moldura [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "tirar as manchas vermelhas sem mexer no título" [lista].</li>
+<li>Gravuras L: floreios do título e as letras ornamentais "M." e "D." do rodapé [imagem, ficha]. Margens D [lista].</li>
+</ul>
+<h3>Palatino 67 ("LETTERA FORMATA", capitular "M" gravada, manchas)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica. Cortar L: papel fora da moldura [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: manchas no papel amarelado, "mesmo problema da anterior" [lista].</li>
+<li>Gravuras L: o "M" com fundo desenhado [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Marial 7 ("APPROVAÇOENS", o verso aparece invertido)</h3>
+<ul>
+<li>Dividir D: uma página só; a faixa escura à esquerda é a lombada, não outra página [imagem].</li>
+<li>Endireitar L: gira 1,19°, "linhas tortas" [ficha, lista]. Cortar L: sombra da lombada à esquerda [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>, sugestão Melhorar: a foto do 12/10 que ele aprovou ("Está bom") era no Melhorar [ficha]; em
+  05/10 ele disse "o original ainda fica melhor para ler" [Samuel].</li>
+<li>Gravuras L: fábrica; é o lugar onde o detector toma o canto manchado por gravura, o que o teste tem de ver [ficha].</li>
+<li>Margens D: a lista cita centralizar e margens só entre parênteses, como coisa do documento de 12/09; o item desta
+  página é a mancha do verso [lista]. Se ele quiser testar as margens aqui também, liga.</li>
+</ul>
+<h3>Graduale 221 (partitura torta, pautas vermelhas)</h3>
+<ul>
+<li>Dividir D: a faixa à esquerda é a beirada das outras folhas [imagem].</li>
+<li><strong>Endireitar L:</strong> "endireitar a partitura torta" [lista]; gira 0,75° [ficha].</li>
+<li>Cortar L: beirada das folhas à esquerda; o número "Cvij" no alto à direita não pode sair [imagem, ficha].</li>
+<li>Limpar L, filtro <strong>?</strong>: "manter as linhas vermelhas e os neumas, papel branco, tirar manchas" [lista].</li>
+<li>Gravuras L: fábrica (capitulares desenhadas) [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Graduale 222 (partitura; "aumentar a margem do lado direito")</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira -0,88° [ficha]. Cortar L: beirada das folhas à direita [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>. Gravuras L: fábrica.</li>
+<li><strong>Margens L:</strong> "aumentar a margem do lado direito" [lista]. Ressalva: a etapa Margens iguais põe, de fábrica, a mesma
+  margem dos dois lados e centraliza; não achei nela um jeito de dar mais margem do lado da costura nas páginas pares e
+  outro nas ímpares [dedução, lida no topo de <code>core/margens_scantailor.py</code> e numa busca por "costura" e "espelh" sem
+  resultado]. Ver a pergunta 3.</li>
+</ul>
+<h3>Graduale 223 (partitura; "mais margem do lado esquerdo")</h3>
+<ul>
+<li>Igual à 222, espelhada: beirada à esquerda, gira 0,75° [imagem, ficha]; <strong>Margens L</strong> com a mesma ressalva.</li>
+</ul>
+<h3>Horas 11 (frontispício iluminado)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica; o nosso entortava esta página reta, e é isso que o teste confere [ficha].
+  Cortar L: lombada à esquerda [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "letras nas cores originais no meio da iluminura, papel branco, gravura intacta" [lista].</li>
+<li>Gravuras L: a iluminura [imagem]. <strong>Margens L:</strong> "pôr ou tirar margem" [lista].</li>
+</ul>
+<h3>Horas 13 (índice em moldura dourada)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira 0,62° [ficha]. Cortar L: lombada à esquerda [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "manter o texto, as cores (vermelho e azul) e a borda dourada" [lista].</li>
+<li>Gravuras L: a moldura dourada [imagem]. <strong>Margens L:</strong> "centralizar" [lista].</li>
+</ul>
+<h3>Horas 14 (tabela em moldura dourada, margem muito à esquerda)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica. Cortar L: lombada à direita; a moldura e o título "TABLE" não podem sair
+  [imagem, ficha].</li>
+<li>Limpar L, filtro <strong>?</strong>. Gravuras L: a moldura dourada [ficha].</li>
+<li><strong>Margens L:</strong> "centralizar (margem muito à esquerda)" [lista].</li>
+</ul>
+<h3>Horas 26 (calendário NOVEMBRE)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica. Cortar L: lombada à direita [imagem].</li>
+<li><strong>Limpar L · Mágico pro:</strong> "comparar com o Mágico Pro" do CamScanner [lista].</li>
+<li>Gravuras L: moldura dourada [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Horas 27 (calendário DECEMBRE)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica; a página já está reta, e o teste confere que ela não gira à toa [ficha].
+  Cortar L: lombada à esquerda [imagem].</li>
+<li><strong>Limpar L · Mágico pro</strong> [lista]. Gravuras L: moldura dourada e os "A" dourados [ficha]. Margens D [lista].</li>
+</ul>
+<h3>Horas 47 (gravura pintada em volta do texto)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: o nosso deixava torta [ficha]. Cortar L: lombada à esquerda [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "gravura e texto, papel branco ... sem perder qualidade" [lista].</li>
+<li>Gravuras L: a moldura pintada e as paisagens [imagem]. <strong>Margens L:</strong> "tirar margem da esquerda" [lista].</li>
+</ul>
+<h3>Escola 7 (Paraíso, título "CRISTÃ", endereço do site no pé)</h3>
+<ul>
+<li>Dividir D [imagem]. <strong>Endireitar L:</strong> "endireitar as linhas tortas" [lista]. Cortar L: faixa escura em cima [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "papel branco mantendo a cor das letras e da gravura" [lista].</li>
+<li>Gravuras L: a pintura [imagem]. <strong>Margens L:</strong> "mais margem à esquerda" [lista].</li>
+<li>Fora das seis etapas: "tirar o endereço do site" [lista] é outra ferramenta. Ver a pergunta 4.</li>
+</ul>
+<h3>Escola 35 (Adão e Eva, a página das fotos do CamScanner)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira -0,81° [ficha]. Cortar L: beirada em volta [imagem].</li>
+<li><strong>Limpar L · Mágico pro:</strong> é a página das fotos do CamScanner [lista].</li>
+<li>Gravuras L: a pintura do anjo [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Siebmacher 7 (página deitada, moldura de ornamentos)</h3>
+<ul>
+<li><strong>Dividir D:</strong> "o certo é não dividir" [ficha].</li>
+<li>Endireitar L: fábrica. Cortar L: lombada à esquerda e fundo escuro em volta; ele disse em 05/10 "ele só teria que
+  cortar em cima e embaixo e do lado esquerdo par atirar a lombada" [Samuel].</li>
+<li>Limpar L, filtro <strong>?</strong>: página do teste do ScanTailor, sem finalidade de filtro [lista].</li>
+<li>Gravuras L: a moldura de ornamentos [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Siebmacher 9 (página deitada, assinada "J. Sibmacher")</h3>
+<ul>
+<li><strong>Dividir D</strong> [ficha]. Endireitar L: gira 0,75° [ficha]. Cortar L: lombada e fundo escuro; o nome no rodapé não pode
+  sair [ficha].</li>
+<li>Limpar L, filtro <strong>?</strong>. Gravuras L: a moldura.</li>
+<li><strong>Margens L:</strong> "margem certa para encadernar" [lista]. O "tamanho final A4" não é etapa do Automático: o tamanho da
+  folha é outra escolha do programa [dedução, lida em <code>core/folha.py</code>]. Ver a pergunta 4.</li>
+</ul>
+<h3>Rhetorica 18 ("Præfatio", notas na margem, moldura de fios)</h3>
+<ul>
+<li><strong>Dividir D:</strong> "no PDF, cada página já está separada" [lista]. Endireitar L: fábrica. Cortar L: papel fora da
+  moldura [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: "papel branco com o texto 'o mais vivo possível'" [lista]. Gravuras L: fábrica (moldura).
+  Margens D [lista].</li>
+</ul>
+<h3>Rhetorica 73 ("Pars secunda", esquema com chaves e dois ornamentos)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira -0,25° [ficha]. Cortar L: faixa amarelada da beirada à direita [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>. Gravuras L: os dois ornamentos de traço fino [lista]. Margens D [lista].</li>
+</ul>
+<h3>Boécio 3 (folha de rosto com o "IHS" e carimbo da biblioteca)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira 0,75° [ficha]. Cortar L: fábrica; o scan já vem rente ao papel [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>. A lista não diz se o carimbo da biblioteca deve sair [lista].</li>
+<li><strong>Gravuras L:</strong> "o marcador não separa direito letra e gravura" [lista]. Margens D [lista].</li>
+<li>Esta página é da fase da seleção à mão; a seleção à mão não é etapa do Automático. Ver a pergunta 4.</li>
+</ul>
+<h3>Boécio 7 (poema com a capitular "Q")</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: fábrica. Cortar L: beirada e mancha do verso à direita [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>. Gravuras L: capitular "Q" [imagem].</li>
+<li><strong>Margens L:</strong> "a margem não aumenta para o lado direito" [lista].</li>
+</ul>
+<h3>Boécio 8 (texto com a capitular "O")</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira -1,12°, "linhas retas" [ficha]. Cortar L: canto dobrado no alto à direita
+  [imagem].</li>
+<li><strong>Limpar L · Preto e branco:</strong> "letras perdendo qualidade no preto e branco" [lista].</li>
+<li>Gravuras L: capitular "O" [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Boécio 22 (texto com duas capitulares "Q", escrita do verso)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L: gira -0,19° [ficha]. Cortar L: beirada à direita [imagem].</li>
+<li>Limpar L, filtro <strong>?</strong>: em 05/10, "Nesta folha o original continua guanhando" [Samuel].</li>
+<li>Gravuras L: as capitulares; "marcador que não seleciona exatamente as letras" [lista].</li>
+<li><strong>Margens L:</strong> "quantos cm vão para cada lado da borda" [lista].</li>
+</ul>
+<h3>Opus Majus 3 (folha de rosto, título vermelho, carimbo)</h3>
+<ul>
+<li>Dividir D [imagem]. Endireitar L e Cortar L: fábrica; página limpa, com margem de papel em volta [imagem].</li>
+<li><strong>Limpar L · Tirar o fundo:</strong> "ao tirar o fundo, o carimbo some e as letras têm de continuar vermelhas" [lista].</li>
+<li>Gravuras L: fábrica (o emblema) [imagem]. Margens D [lista].</li>
+</ul>
+<h3>Opus Majus 11 (texto corrido, capitular "C")</h3>
+<ul>
+<li>Dividir D. Endireitar L: gira -0,25° [ficha]. Cortar L: fábrica; o corte já partiu o número de página uma vez [ficha].</li>
+<li><strong>Limpar L · Tirar o fundo:</strong> "o caso normal" do tirar o fundo [lista]. Gravuras L: fábrica. Margens D.</li>
+</ul>
+<h3>Opus Majus 20 (foto da estátua de Roger Bacon)</h3>
+<ul>
+<li>Dividir D. Endireitar L: gira 0,31° [ficha]. Cortar L: fábrica.</li>
+<li><strong>Limpar L · Tirar o fundo:</strong> "caso que o programa precisa perceber para não estragar a foto" [lista].</li>
+<li>Gravuras L, forma <strong>?</strong>: de fábrica a forma é "livre"; a ficha diz que a "livre" estraga a foto e que "Este livro tem
+  fotos" acerta; em 01/10 ele escreveu "ESTE LIVRO TEM FOTOS É A MELHOR ESCOLHA ATÉ AGORA" [Samuel]. Ver a pergunta 5.</li>
+<li>Margens D.</li>
+</ul>
+<h3>Opus Majus 165 (texto com dois diagramas de traço fino)</h3>
+<ul>
+<li>Dividir D. Endireitar L e Cortar L: fábrica.</li>
+<li><strong>Limpar L · Tirar o fundo</strong> [lista]. Gravuras L: os diagramas; as letrinhas deles são letras (30/09) [Samuel].
+  Margens D.</li>
+</ul>
+<h3>Opus Majus 256 (tabela numa folha dobrável deitada)</h3>
+<ul>
+<li><strong>Dividir D:</strong> o dividir parte a tabela em duas [ficha].</li>
+<li>Endireitar L: fábrica. Cortar L: fábrica (o "corte da sobra", que corta colunas, já vem desligado de fábrica) [ficha,
+  lida em <code>modelos.py</code>].</li>
+<li><strong>Limpar L · Tirar o fundo</strong> [lista]. Gravuras L: fábrica.</li>
+<li>Margens D: a lista não pede; e, se ligada, esta folha fica fora da conta do tamanho, por decisão dele de 13/10
+  [ficha].</li>
+</ul>
+<h2>O que ficou em aberto</h2>
+<ol>
+<li>O filtro de 23 páginas (pergunta 1).</li>
+<li>Se as etapas que a página não precisa ficam ligadas, como o Kaique deixaria (pergunta 2).</li>
+<li>A margem do lado da costura no Graduale 222 e 223 (pergunta 3).</li>
+<li>O que a página pede fora das seis etapas: endereço do site (Escola 7), folha A4 (Siebmacher 9), seleção à mão
+   (as quatro do Boécio) (pergunta 4).</li>
+<li>A forma da gravura no Opus Majus 20 (pergunta 5).</li>
+<li>A conferir antes de gravar: com o filtro "Tirar o fundo" o programa não usa a gravura achada (lido em
+   <code>core/filtros.py</code>: o "Tirar o fundo" está fora da lista dos filtros que respeitam as gravuras). Então, nas cinco
+   páginas do Opus Majus, a etapa Gravuras pode não mudar nada no PDF. Não testei rodando; quem gravar o caminho confere.</li>
+</ol>
+<p>As perguntas, já no jeito de perguntar ao Samuel, estão no ONDE-PAREI desta pasta.</p>
+<h2>O que li</h2>
+<ul>
+<li>A ordem de serviço, o papel do pesquisador, o CLAUDE.md e o índice da memória.</li>
+<li><code>gabarito/LEIA-ME.md</code> e <code>gabarito/lista.json</code> (as 32 páginas, campos "para_que", "observacao", "camadas").</li>
+<li><code>core/automatico.py</code> (os nomes das etapas), <code>modelos.py</code> (os ajustes de fábrica do livro novo), <code>core/filtros.py</code>,
+  o topo de <code>core/margens_scantailor.py</code> e de <code>core/folha.py</code>.</li>
+<li>As linhas do Livro de decisões citadas na ordem (09/12 e 11/12) e a do Opus Majus 256 (13/10).</li>
+<li>As 32 fichas das páginas em <code>memoria/paginas-de-teste/</code>.</li>
+<li>As 32 imagens de <code>gabarito/paginas/</code> (Abri 32 de 32).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 12:00</p>
+</body>
+</html>
