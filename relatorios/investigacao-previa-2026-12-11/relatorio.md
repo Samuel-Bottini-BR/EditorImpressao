@@ -59,6 +59,44 @@ Cada lugar da tela ganhou o seu jeito de desenhar, um de cada vez, e cada conser
 3. **A miniatura tirada do próprio PDF:** sempre certo, mas lento (cada mudança desenharia a página grande).
 4. **Um motor de desenho só (o jeito grande):** o desenho do PDF vira a função única; cada lugar da lista acima troca o seu desenho próprio por ela, um por vez; o motor descobre sozinho quando um desenho ficou velho, olhando tudo o que a página tem, em vez da lista à mão.
 
+## Como construir o motor: os jeitos (pedido do Samuel: "você não investigou as formas de fazer o desenhista")
+
+### Como o nosso programa guarda os desenhos hoje
+
+O processamento já guarda pedaços prontos para não refazer tudo: a geometria da página, o ângulo medido, o conteúdo achado, a página desentortada, as linhas do texto, o tamanho da página pronta. São uns **oito guardados**, e **cada um tem a sua própria lista à mão** do que faz ele ficar velho. A tela tem mais uma lista, a de 25 opções. A vistoria achou que essas listas já discordam entre si: uma esquece a borda preta, outra o "cortar pelo conteúdo", outra o tamanho do livro.
+
+**Um cuidado que muda tudo:** a página desenhada pequena nem sempre sai igual à grande. O "Preto e branco" e a procura de gravura decidem diferente conforme o tamanho (já medido: em 89 páginas, 13 decidiam diferente entre a prévia rápida e o PDF). Foi por isso que, em outubro, a página grande passou a ser trocada pela imagem do PDF diminuída. Uma miniatura desenhada pequena pode mentir do mesmo jeito.
+
+### Os jeitos de montar o motor
+
+1. **Desenhar sempre do zero, sem guardar nada.** Uma função só, que recebe a página e o tamanho. O mais simples e o mais seguro: não existe "desenho velho". Mas é lento: de 1 a 4 segundos por página no tamanho do PDF, a cada mudança.
+
+2. **Uma impressão digital da receita inteira.** A função única guarda cada desenho junto com uma "impressão digital" de tudo o que a página tem (calculada sozinha, de todos os campos, sem lista à mão). Se qualquer coisa mudar, a impressão digital muda e a página é desenhada de novo, inteira. É o jeito do ScanTailor para o arquivo final: ele guarda as escolhas de todas as etapas junto com cada página pronta e refaz quando elas mudam.
+
+3. **A receita em etapas, com um guardado por etapa.** A página passa pelas etapas em ordem (girar e dividir → endireitar → cortar → filtro → margens e mover), e cada etapa guarda o seu resultado com a impressão digital de tudo o que veio antes dela. Trocar só o filtro reaproveita a página já endireitada e cortada e refaz só o filtro. É o jeito do darktable (programa aberto de fotos): cada passo tem a sua impressão digital "de cima para baixo". É mais rápido nas mudanças do dia a dia, e é o que o nosso processamento já tenta fazer, só que hoje com listas à mão.
+
+4. **Um contador por página.** Toda mudança numa página soma 1 num número dela; cada desenho guarda o número com que foi feito; número diferente, desenho velho. É o jeito do PhotoCraft (os contadores alimentam o guardado das miniaturas). É barato e simples, mas tem o mesmo risco de hoje: uma mudança que esqueça de somar 1 deixa o desenho velho. Só é seguro se toda mudança passar por uma porta só (a da página e a do Automático).
+
+5. **Ladrilhos e versões diminuídas.** Desenhar só o pedaço que aparece na tela, no tamanho do zoom (GIMP e PhotoCraft). Ganha muita velocidade no zoom de páginas grandes, mas é uma obra grande e não resolve o "igual ao PDF". Fica para a fase de velocidade, se precisar.
+
+6. **Um grafo de passos ligados (o motor do GIMP).** Cada ajuste é uma caixa ligada à seguinte, em qualquer arranjo. Serve para programas em que a pessoa monta a ordem dos ajustes; no nosso, a ordem é sempre a mesma. Seria complicação sem ganho.
+
+### De onde vem a miniatura
+
+- **Desenhada pequena pelo motor:** rápida, mas pode mentir no "Preto e branco" e na gravura (o cuidado acima).
+- **Diminuída do desenho do tamanho do PDF:** sempre igual ao PDF, mas pesada (1 a 4 segundos por página; de 5 a 20 minutos por trás num livro de 300 páginas). Pode ficar guardada no disco, para não refazer ao reabrir o livro (é o que uma versão nova do ScanTailor, em Python, passou a fazer).
+- **As duas juntas:** a pequena aparece logo, com uma marca de "provisória", e é trocada pela do tamanho do PDF quando ela fica pronta. É o que a página grande já faz desde outubro.
+
+### Comparação
+
+- **Garante igual ao PDF:** 1 e 2 sempre; 3 sempre, se a impressão digital for calculada sozinha; 4 só se toda mudança passar por uma porta só.
+- **Velocidade nas mudanças do dia a dia:** 3 é a melhor; 2 refaz a página inteira; 1 é a pior.
+- **Tamanho da obra:** 2 é a menor das que garantem; 3 é maior, mas aproveita o que o processamento já tem; 5 e 6 são grandes e não precisamos agora.
+
+### A minha sugestão para o motor
+
+O jeito 3 (etapas, cada uma com a impressão digital calculada sozinha de tudo o que veio antes), começando pelo 2 (uma impressão digital só, da página inteira) para ter logo a garantia, e partindo em etapas depois, quando a velocidade pedir. Para as miniaturas, as duas juntas: a pequena provisória e a do tamanho do PDF guardada no disco. Assim as oito listas à mão e a de 25 opções somem: quem decide que um desenho ficou velho é a própria receita.
+
 ## O que um programador sênior faria (a minha sugestão)
 
 1. **Primeiro a prova:** um teste que faz cada tipo de mudança (filtro, fundo, corte, endireitar, margens, em branco, mover, Automático) e confere que a miniatura, a grade, as figurinhas e o "comparar" ficam iguais ao PDF diminuído. Hoje ele falha e mostra todos os buracos de uma vez; depois, impede que voltem.
@@ -74,4 +112,4 @@ A trava, ligada hoje, barrou o ajudante que lê páginas da internet (ele não �
 
 ## O que você escolhe
 
-O jeito 4 com a prova primeiro, um lugar por vez (minha sugestão), ou outro dos jeitos acima. Depois da escolha vem o plano completo, com a sua aprovação antes de qualquer código. Nada do que já funciona muda nesta investigação.
+Para consertar: o jeito 4 (um motor só) com a prova primeiro, um lugar por vez. Para montar o motor: o jeito 3, começando pelo 2, e as miniaturas pelas duas juntas (minhas sugestões), ou outro dos jeitos acima. Depois da escolha vem o plano completo, com a sua aprovação antes de qualquer código. Nada do que já funciona muda nesta investigação.
