@@ -93,6 +93,165 @@ principal: não está no ramo das skills) e o ONDE-PAREI das skills, seção "Vo
 inteiro, <code>formulario.py</code> (linhas 1-200, os <code>CAMPOS</code>), as peças 2, 3, 24, 26, 27, 30, 31 e 32, <code>comum/programa.py</code>,
 <code>falha_na_partida.py</code> (o começo) e o <code>__main__.py</code> (o comando <code>montar</code>); o plano da construção, seção 3; a
 documentação do Claude Code sobre subagentes (campo <code>skills</code> e <code>tools</code>), lida hoje.</p>
+<h2>Item 2 do plano — Pergunta 1: faz o que foi pedido? (cada decisão da ordem)</h2>
+<p>"Livro" = a coluna "o que quer dizer" da linha da decisão, o texto que o Samuel aprovou com "ok". Linhas das skills
+contadas no arquivo da ponta <code>1756fd6f</code>.</p>
+<table>
+<thead>
+<tr>
+<th>decisão</th>
+<th>situação</th>
+<th>prova (arquivo:linha)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-963 (formato da criadora; nenhuma regra nova; skills pequenas)</td>
+<td>cumprida</td>
+<td><code>quick_validate.py</code>: "Skill is valid!" nas nove (máquina, rodado hoje); a maior <code>SKILL.md</code> tem 155 linhas; são nove, e a D-1014 autoriza a nona; nenhuma regra sem decisão achada (ver Observação 5)</td>
+</tr>
+<tr>
+<td>D-989 (commit de partida é o número)</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:76</code> "o número do commit (7 letras ou mais) de onde o ramo sai" = Livro</td>
+</tr>
+<tr>
+<td>D-992 (toda ordem só abre com o "pode")</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:19-21</code>; <code>investigar-e-planejar:14-15</code> "Ela espera o 'pode' do Samuel, como toda ordem"; a frase antiga "não espera o 'sim'" não existe mais (busca nas nove)</td>
+</tr>
+<tr>
+<td>D-995 (relatório em três arquivos no Pode mexer)</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:53-55</code> = Livro; <code>:151</code> ("o PDF não foi gerado"); <code>conferir-testes-visuais:81-83</code> aponta</td>
+</tr>
+<tr>
+<td>D-996 (plano numerado; commit "Item N do plano")</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:78-82</code> e <code>:147-149</code> = Livro; o mesmo formato que a peça 32 procura (<code>^Item (\d+) do plano:</code>)</td>
+</tr>
+<tr>
+<td>D-997 (conferir o PDF; "Páginas de teste")</td>
+<td>cumprida, com o achado 4</td>
+<td><code>conferir-testes-visuais:116-131</code> (os dois casos e os cinco passos = Livro); <code>ordem-de-servico:67-69</code></td>
+</tr>
+<tr>
+<td>D-998 (skills no arquivo do papel)</td>
+<td>cumprida no que se confere lendo; falta a prova rodando</td>
+<td>os quatro arquivos têm <code>skills:</code> (linhas 7-9/10); a peça 2 da trava passa nos quatro (máquina); a prova "abrindo o agente pela ferramenta" que o Livro diz que falta não foi feita; ver achado 1</td>
+</tr>
+<tr>
+<td>D-999 (onde o conferente grava)</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:99-101</code> = Livro; <code>conferir-a-entrega:27-28</code> aponta</td>
+</tr>
+<tr>
+<td>D-1000 (sem conferente de plano; o texto do conferente)</td>
+<td>cumprida</td>
+<td><code>conferir-a-entrega:16-25</code> = texto aprovado, inteiro; <code>:8-12</code> (Opus 5.5, esforço alto); a pasta <code>criticar-plano</code> não existe; <code>investigar-e-planejar:84-91</code> (a sequência nova)</td>
+</tr>
+<tr>
+<td>D-1001 (as voltas)</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:92-95</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1002 (onde roda; peça de mentira)</td>
+<td>cumprida</td>
+<td>regra 1: <code>tela-do-programa:14-21</code>, a lista item a item igual à do Livro; regra 2: <code>sem-gambiarra:96-105</code>, os cinco pontos = Livro; o campo da entrega: <code>ordem-de-servico:133</code> = <code>formulario.CAMPOS</code> F24</td>
+</tr>
+<tr>
+<td>D-1003 (abrir cada imagem, "Abri N de N")</td>
+<td>cumprida</td>
+<td><code>conferir-testes-visuais:27-32</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1004 (o caminho da página e a legenda)</td>
+<td>cumprida</td>
+<td><code>conferir-testes-visuais:104-107</code> = Livro; <code>perguntar-ao-samuel:41-43</code> aponta</td>
+</tr>
+<tr>
+<td>D-1005 (o tipo de prova)</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:57-62</code> (a linha "- <strong>Tipo de prova:</strong> print | teste | texto", igual à peça 27); <code>perguntar-ao-samuel:37-40</code> (os três tipos)</td>
+</tr>
+<tr>
+<td>D-1007 (o teste que falha antes)</td>
+<td>cumprida</td>
+<td><code>conferir-a-entrega:32-35</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1008 (a prova de cada decisão)</td>
+<td>cumprida</td>
+<td><code>conferir-a-entrega:36-40</code> = Livro, com o exemplo certo e o errado</td>
+</tr>
+<tr>
+<td>D-1010 (número que piorou)</td>
+<td>cumprida</td>
+<td><code>conferir-testes-visuais:138-139</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1011 (sem medida)</td>
+<td>cumprida</td>
+<td><code>conferir-testes-visuais:145-146</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1012 (uma pergunta por mensagem; a lista)</td>
+<td>cumprida</td>
+<td><code>perguntar-ao-samuel:18-22</code>, as seis condições = Livro</td>
+</tr>
+<tr>
+<td>D-1013 (as páginas que valem)</td>
+<td>cumprida</td>
+<td><code>conferir-testes-visuais:97-98</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1014 (a skill sem-gambiarra; gambiarra segura a entrega)</td>
+<td>cumprida</td>
+<td><code>sem-gambiarra:16-91</code>, os 13 tipos na ordem e com os nomes do Livro; <code>conferir-a-entrega:41-42</code> (tipo, lugar e efeito); os quatro arquivos listam <code>sem-gambiarra</code>; "rodada já conferida" e "grave/pequeno" não existem mais (busca)</td>
+</tr>
+<tr>
+<td>D-1015 (o "ao redor" calculado)</td>
+<td>cumprida</td>
+<td><code>conferir-a-entrega:43-46</code> = Livro; <code>ordem-de-servico:106-107</code>, a linha "Lista ao redor" igual à peça 30</td>
+</tr>
+<tr>
+<td>D-1016 (sai o "ligar e desligar")</td>
+<td><strong>pela metade</strong></td>
+<td>saiu de <code>tela-do-programa</code> (diff <code>70402b19..1756fd6f</code>); continua em <code>layout.md:63</code> → achado 3</td>
+</tr>
+<tr>
+<td>D-1017 (qualquer dúvida, para e devolve)</td>
+<td><strong>pela metade</strong></td>
+<td><code>conferir-a-entrega:47-48</code> e <code>ordem-de-servico:153-155</code> seguem o Livro; a linha dos quatro arquivos diz "pare o que depende dela" → achado 2</td>
+</tr>
+<tr>
+<td>D-1018 (quem manda quando dois textos discordam)</td>
+<td>cumprida (a parte que vai para skill)</td>
+<td><code>ordem-de-servico:14-15</code></td>
+</tr>
+<tr>
+<td>D-1020 (a gerente confere a ordem à mão até a trava ligada)</td>
+<td>cumprida</td>
+<td><code>ordem-de-servico:22-23</code> = Livro</td>
+</tr>
+<tr>
+<td>D-1024 (sem teste separado das skills)</td>
+<td>cumprida</td>
+<td>nenhuma skill manda fazer o teste "com e sem"; as pastas <code>evals/</code> são só o formato da criadora</td>
+</tr>
+<tr>
+<td>D-1025 (dados do computador; a comparação dos PDFs à parte)</td>
+<td><strong>pela metade</strong></td>
+<td>(4) <code>investigar-e-planejar:51-52</code> aponta para o CLAUDE.md §3; (1) <code>conferir-testes-visuais:130-131</code> não foi acertada → achado 4</td>
+</tr>
+<tr>
+<td>D-1027 (a parte da gerente)</td>
+<td>cumprida, com o texto do achado 2</td>
+<td><code>skills:</code> e a linha da D-1017 nos quatro arquivos (diff <code>40f3372c..1756fd6f</code>); o plano da construção, §3, com os mesmos nomes de campo da trava e da skill</td>
+</tr>
+</tbody>
+</table>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 12:06</p>
 </body>
 </html>

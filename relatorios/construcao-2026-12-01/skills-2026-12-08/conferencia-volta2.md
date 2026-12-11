@@ -32,3 +32,40 @@ principal: não está no ramo das skills) e o ONDE-PAREI das skills, seção "Vo
 inteiro, `formulario.py` (linhas 1-200, os `CAMPOS`), as peças 2, 3, 24, 26, 27, 30, 31 e 32, `comum/programa.py`,
 `falha_na_partida.py` (o começo) e o `__main__.py` (o comando `montar`); o plano da construção, seção 3; a
 documentação do Claude Code sobre subagentes (campo `skills` e `tools`), lida hoje.
+
+## Item 2 do plano — Pergunta 1: faz o que foi pedido? (cada decisão da ordem)
+
+"Livro" = a coluna "o que quer dizer" da linha da decisão, o texto que o Samuel aprovou com "ok". Linhas das skills
+contadas no arquivo da ponta `1756fd6f`.
+
+| decisão | situação | prova (arquivo:linha) |
+|---|---|---|
+| D-963 (formato da criadora; nenhuma regra nova; skills pequenas) | cumprida | `quick_validate.py`: "Skill is valid!" nas nove (máquina, rodado hoje); a maior `SKILL.md` tem 155 linhas; são nove, e a D-1014 autoriza a nona; nenhuma regra sem decisão achada (ver Observação 5) |
+| D-989 (commit de partida é o número) | cumprida | `ordem-de-servico:76` "o número do commit (7 letras ou mais) de onde o ramo sai" = Livro |
+| D-992 (toda ordem só abre com o "pode") | cumprida | `ordem-de-servico:19-21`; `investigar-e-planejar:14-15` "Ela espera o 'pode' do Samuel, como toda ordem"; a frase antiga "não espera o 'sim'" não existe mais (busca nas nove) |
+| D-995 (relatório em três arquivos no Pode mexer) | cumprida | `ordem-de-servico:53-55` = Livro; `:151` ("o PDF não foi gerado"); `conferir-testes-visuais:81-83` aponta |
+| D-996 (plano numerado; commit "Item N do plano") | cumprida | `ordem-de-servico:78-82` e `:147-149` = Livro; o mesmo formato que a peça 32 procura (`^Item (\d+) do plano:`) |
+| D-997 (conferir o PDF; "Páginas de teste") | cumprida, com o achado 4 | `conferir-testes-visuais:116-131` (os dois casos e os cinco passos = Livro); `ordem-de-servico:67-69` |
+| D-998 (skills no arquivo do papel) | cumprida no que se confere lendo; falta a prova rodando | os quatro arquivos têm `skills:` (linhas 7-9/10); a peça 2 da trava passa nos quatro (máquina); a prova "abrindo o agente pela ferramenta" que o Livro diz que falta não foi feita; ver achado 1 |
+| D-999 (onde o conferente grava) | cumprida | `ordem-de-servico:99-101` = Livro; `conferir-a-entrega:27-28` aponta |
+| D-1000 (sem conferente de plano; o texto do conferente) | cumprida | `conferir-a-entrega:16-25` = texto aprovado, inteiro; `:8-12` (Opus 5.5, esforço alto); a pasta `criticar-plano` não existe; `investigar-e-planejar:84-91` (a sequência nova) |
+| D-1001 (as voltas) | cumprida | `ordem-de-servico:92-95` = Livro |
+| D-1002 (onde roda; peça de mentira) | cumprida | regra 1: `tela-do-programa:14-21`, a lista item a item igual à do Livro; regra 2: `sem-gambiarra:96-105`, os cinco pontos = Livro; o campo da entrega: `ordem-de-servico:133` = `formulario.CAMPOS` F24 |
+| D-1003 (abrir cada imagem, "Abri N de N") | cumprida | `conferir-testes-visuais:27-32` = Livro |
+| D-1004 (o caminho da página e a legenda) | cumprida | `conferir-testes-visuais:104-107` = Livro; `perguntar-ao-samuel:41-43` aponta |
+| D-1005 (o tipo de prova) | cumprida | `ordem-de-servico:57-62` (a linha "- **Tipo de prova:** print \| teste \| texto", igual à peça 27); `perguntar-ao-samuel:37-40` (os três tipos) |
+| D-1007 (o teste que falha antes) | cumprida | `conferir-a-entrega:32-35` = Livro |
+| D-1008 (a prova de cada decisão) | cumprida | `conferir-a-entrega:36-40` = Livro, com o exemplo certo e o errado |
+| D-1010 (número que piorou) | cumprida | `conferir-testes-visuais:138-139` = Livro |
+| D-1011 (sem medida) | cumprida | `conferir-testes-visuais:145-146` = Livro |
+| D-1012 (uma pergunta por mensagem; a lista) | cumprida | `perguntar-ao-samuel:18-22`, as seis condições = Livro |
+| D-1013 (as páginas que valem) | cumprida | `conferir-testes-visuais:97-98` = Livro |
+| D-1014 (a skill sem-gambiarra; gambiarra segura a entrega) | cumprida | `sem-gambiarra:16-91`, os 13 tipos na ordem e com os nomes do Livro; `conferir-a-entrega:41-42` (tipo, lugar e efeito); os quatro arquivos listam `sem-gambiarra`; "rodada já conferida" e "grave/pequeno" não existem mais (busca) |
+| D-1015 (o "ao redor" calculado) | cumprida | `conferir-a-entrega:43-46` = Livro; `ordem-de-servico:106-107`, a linha "Lista ao redor" igual à peça 30 |
+| D-1016 (sai o "ligar e desligar") | **pela metade** | saiu de `tela-do-programa` (diff `70402b19..1756fd6f`); continua em `layout.md:63` → achado 3 |
+| D-1017 (qualquer dúvida, para e devolve) | **pela metade** | `conferir-a-entrega:47-48` e `ordem-de-servico:153-155` seguem o Livro; a linha dos quatro arquivos diz "pare o que depende dela" → achado 2 |
+| D-1018 (quem manda quando dois textos discordam) | cumprida (a parte que vai para skill) | `ordem-de-servico:14-15` |
+| D-1020 (a gerente confere a ordem à mão até a trava ligada) | cumprida | `ordem-de-servico:22-23` = Livro |
+| D-1024 (sem teste separado das skills) | cumprida | nenhuma skill manda fazer o teste "com e sem"; as pastas `evals/` são só o formato da criadora |
+| D-1025 (dados do computador; a comparação dos PDFs à parte) | **pela metade** | (4) `investigar-e-planejar:51-52` aponta para o CLAUDE.md §3; (1) `conferir-testes-visuais:130-131` não foi acertada → achado 4 |
+| D-1027 (a parte da gerente) | cumprida, com o texto do achado 2 | `skills:` e a linha da D-1017 nos quatro arquivos (diff `40f3372c..1756fd6f`); o plano da construção, §3, com os mesmos nomes de campo da trava e da skill |
