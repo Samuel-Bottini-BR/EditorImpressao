@@ -1,0 +1,172 @@
+# Testes afetados e o que está ao redor
+
+Versão: caba772de79e19c4a493b90e88f157a6edbfac8d (partida b9c3b64338e17841ade7ce5639040bfdf62897bc)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- regras_dos_agentes/__main__.py
+- regras_dos_agentes/conversa_com_o_git.py
+- regras_dos_agentes/formulario.py
+- regras_dos_agentes/leitura_do_codigo.py
+- regras_dos_agentes/testes_afetados.py
+- regras_dos_agentes/trava/comum/entrada_do_gancho.py
+- regras_dos_agentes/trava/comum/ordens_que_contam.py
+- regras_dos_agentes/trava/comum/pasta_do_comando.py
+- regras_dos_agentes/trava/pecas/c29_comando_do_agente.py
+- regras_dos_agentes/trava/pecas/c31_imagens_abertas.py
+- relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/ONDE-PAREI.md
+- tests/test_trava_c29_comando_do_agente.py
+- tests/test_trava_c31_imagens_abertas.py
+- tests/test_trava_falha_na_partida.py
+- tests/test_trava_testes_afetados.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- tests/test_conferencias_antes_do_commit.py
+- tests/test_conferencias_copia_inteira.py
+- tests/test_conferencias_excecoes.py
+- tests/test_conferencias_formulario.py
+- tests/test_conferencias_juiz.py
+- tests/test_conferencias_mudancas.py
+- tests/test_conferencias_pacote.py
+- tests/test_conferencias_protecao.py
+- tests/test_para_a_central.py
+- tests/test_pasta_das_ferramentas.py
+- tests/test_porteiro_liga.py
+- tests/test_trava_c01_ordem_citada.py
+- tests/test_trava_c02_papel.py
+- tests/test_trava_c03_modelo_e_esforco.py
+- tests/test_trava_c04_quebra_barra.py
+- tests/test_trava_c05_campos_preenchidos.py
+- tests/test_trava_c06_conserto_completo.py
+- tests/test_trava_c07_arquivos_citados_existem.py
+- tests/test_trava_c08_pode_mexer_um_por_linha.py
+- tests/test_trava_c09_cabecalho_copia_ramo.py
+- tests/test_trava_c10_decisoes_do_livro.py
+- tests/test_trava_c11_erros_possiveis.py
+- tests/test_trava_c12_sim_do_samuel.py
+- tests/test_trava_c13_pagina_do_gabarito.py
+- tests/test_trava_c14_continuacao_e_fila.py
+- tests/test_trava_c15_uma_ordem_por_copia.py
+- tests/test_trava_c16_estado_da_ordem.py
+- tests/test_trava_c17_entrega_so_pode_mexer.py
+- tests/test_trava_c18_entrega_sem_juncao.py
+- tests/test_trava_c19_entrega_partida_na_historia.py
+- tests/test_trava_c20_central_bloco_cita_tudo.py
+- tests/test_trava_c21_ordem_nao_muda_depois_do_pode.py
+- tests/test_trava_c22_edicao_fora_do_pode_mexer.py
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py
+- tests/test_trava_c24_relatorio_em_tres_formatos.py
+- tests/test_trava_c25_plano_numerado.py
+- tests/test_trava_c26_paginas_de_teste.py
+- tests/test_trava_c27_tipo_de_prova.py
+- tests/test_trava_c28_agente_retomado.py
+- tests/test_trava_c29_comando_do_agente.py
+- tests/test_trava_c30_lista_ao_redor.py
+- tests/test_trava_c31_imagens_abertas.py
+- tests/test_trava_c32_commit_por_item.py
+- tests/test_trava_c33_prova_de_cada_decisao.py
+- tests/test_trava_chamador.py
+- tests/test_trava_comum_agentes.py
+- tests/test_trava_comum_fila.py
+- tests/test_trava_comum_git.py
+- tests/test_trava_comum_ordens_que_contam.py
+- tests/test_trava_comum_ramo_da_ordem.py
+- tests/test_trava_falha_na_partida.py
+- tests/test_trava_linha_de_comando.py
+- tests/test_trava_montar.py
+- tests/test_trava_testes_afetados.py
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- regras_dos_agentes/__main__.py::(no corpo do arquivo, linha 239)
+- regras_dos_agentes/formulario.py::conferir
+- regras_dos_agentes/formulario.py::conserto_da_entrega
+- regras_dos_agentes/leitura_do_codigo.py::importacoes
+- regras_dos_agentes/leitura_do_codigo.py::nomes_importados
+- regras_dos_agentes/porteiro.py::(no corpo do arquivo, linha 1043)
+- regras_dos_agentes/porteiro.py::k06
+- regras_dos_agentes/porteiro.py::k07
+- regras_dos_agentes/porteiro.py::k16_codigo
+- regras_dos_agentes/porteiro.py::k24
+- regras_dos_agentes/testes_afetados.py::_citados_no_arquivo
+- regras_dos_agentes/testes_afetados.py::_importados
+- regras_dos_agentes/testes_afetados.py::_ler_modulo
+- regras_dos_agentes/testes_afetados.py::calcular
+- regras_dos_agentes/testes_afetados.py::dados_citados
+- regras_dos_agentes/testes_afetados.py::grava
+- regras_dos_agentes/testes_afetados.py::gravar
+- regras_dos_agentes/testes_afetados.py::quem_le_os_dados
+- regras_dos_agentes/testes_afetados.py::testes_afetados
+- regras_dos_agentes/trava/comum/pasta_do_comando.py::_destino
+- regras_dos_agentes/trava/comum/pasta_do_comando.py::_pasta_do_git
+- regras_dos_agentes/trava/comum/pasta_do_comando.py::_pastas
+- regras_dos_agentes/trava/comum/pasta_do_comando.py::dentro
+- regras_dos_agentes/trava/comum/pasta_do_comando.py::partes
+- regras_dos_agentes/trava/comum/pasta_do_comando.py::pastas_onde_roda
+- regras_dos_agentes/trava/pecas/c29_comando_do_agente.py::conferir
+- regras_dos_agentes/trava/pecas/c29_comando_do_agente.py::pasta_fora_da_copia
+- regras_dos_agentes/trava/pecas/c31_imagens_abertas.py::conferir
+- regras_dos_agentes/trava/pecas/c31_imagens_abertas.py::imagens_do_antes_e_depois
+- tests/test_trava_c29_comando_do_agente.py::test_nao_pode_barrar_d991_a_copia_dentro_da_pasta_principal
+- tests/test_trava_c29_comando_do_agente.py::test_nao_pode_barrar_volta4_o_que_so_parece_mudar_de_pasta
+- tests/test_trava_c29_comando_do_agente.py::test_nao_pode_barrar_volta4_os_mesmos_comandos_na_copia_da_ordem
+- tests/test_trava_c29_comando_do_agente.py::test_nao_pode_barrar_volta4_push_do_proprio_ramo_com_o_caminho_do_git_entre_aspas
+- tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_volta4_comando_sem_cd_rodando_na_pasta_principal
+- tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_volta4_os_vizinhos_do_cd_que_voltam_para_a_pasta_principal
+- tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_volta4_push_com_o_caminho_do_git_entre_aspas
+- tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_volta4_saindo_da_copia_por_caminho_relativo_ou_para_pasta_que_nao_se_sabe
+- tests/test_trava_c31_imagens_abertas.py::test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida
+- tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_volta4_imagem_do_antes_e_depois_que_o_agente_nao_abriu
+- tests/test_trava_falha_na_partida.py::_conserto
+- tests/test_trava_falha_na_partida.py::_construcao
+- tests/test_trava_falha_na_partida.py::test_nao_pode_barrar_volta4_a_k21_sem_conserto_ou_com_a_falha_na_partida_certa
+- tests/test_trava_falha_na_partida.py::test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo
+- tests/test_trava_testes_afetados.py::test_nao_pode_barrar_volta4_o_teste_mudado_e_quem_le_outro_dado_ficam_onde_estavam
+- tests/test_trava_testes_afetados.py::test_tem_que_barrar_volta4_o_ao_redor_sem_comentario_sem_md_e_sem_exemplo_de_teste
+- tests/test_trava_testes_afetados.py::test_tem_que_barrar_volta4_quem_le_o_dado_gravado_por_uma_constante
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- regras_dos_agentes/__main__.py::comando_excecoes (conferencias_excecoes.json)
+- regras_dos_agentes/__main__.py::comando_porteiro (conferencias_excecoes.json)
+- regras_dos_agentes/excecoes.py::gravar (conferencias_excecoes.json)
+- regras_dos_agentes/excecoes.py::ler (conferencias_excecoes.json)
+- regras_dos_agentes/juiz.py::julgar (conferencias_excecoes.json)
+- regras_dos_agentes/montar_pacote.py::lugares_da_lista (conferencias_excecoes.json)
+- regras_dos_agentes/montar_pacote.py::montar (conferencias_excecoes.json)
+- regras_dos_agentes/porteiro_mudancas.py::conferir_mudancas (conferencias_excecoes.json)
+- regras_dos_agentes/porteiro_mudancas.py::k17 (conferencias_excecoes.json)
+- regras_dos_agentes/protecao.py::comparar (conferencias_excecoes.json)
+- regras_dos_agentes/tabela_arquivos.py::etiquetas_do_arquivo (conferencias_excecoes.json)
+- regras_dos_agentes/tabela_arquivos.py::etiquetas_do_trabalho (conferencias_excecoes.json)
+- regras_dos_agentes/tabela_arquivos.py::sem_linha (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::_lista (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::fazer_repo (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::repo (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::test_com_a_lista_proposta_o_porteiro_so_avisa_e_sem_a_trava_o_gancho_barra (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::test_na_versao_de_teste_a_gerente_liga_a_lista (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::test_o_gancho_barra_mexer_na_situacao_ou_no_sim_num_ramo_de_agente (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::test_o_gancho_barra_o_agente_que_poe_o_proprio_erro_na_lista_no_mesmo_commit (conferencias_excecoes.json)
+- tests/test_conferencias_antes_do_commit.py::test_o_gancho_barra_o_sim_forjado_num_item_novo (conferencias_excecoes.json)
+- tests/test_conferencias_copia_inteira.py::_versao_de_teste_com_historia (conferencias_excecoes.json)
+- tests/test_conferencias_copia_inteira.py::test_buscar_ramo_numa_copia_inteira_deixa_a_copia_inteira (conferencias_excecoes.json)
+- tests/test_conferencias_copia_inteira.py::test_o_script_do_juiz_numa_copia_inteira_deixa_a_copia_inteira (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::escrever_o_minimo (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::ramo (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_com_a_lista_valendo_o_ramo_certo_e_conferido (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_erro_novo_no_ramo_barra (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_item_novo_ou_ligar_no_ramo_barra_mesmo_antes_do_sim (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_lista_ainda_proposta_mostra_nao_conferido_e_nao_passa_calado (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_o_script_do_workflow_busca_o_juiz_da_versao_de_teste_e_barra_o_erro_novo (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_q6_antes_do_sim_tirar_da_lista_sem_consertar_barra (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_r3_afrouxar_o_porteiro_do_ramo_nao_tira_lugar_da_lista (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::test_ramo_que_apagou_a_lista_barra (conferencias_excecoes.json)
+- tests/test_conferencias_juiz.py::versao_de_teste (conferencias_excecoes.json)
+- tests/test_conferencias_mudancas.py::repo (conferencias_excecoes.json)
+- tests/test_conferencias_mudancas.py::test_k17_barra_mexer_nas_regras_e_acrescentar_item_na_lista (conferencias_excecoes.json)
+- tests/test_conferencias_mudancas.py::test_k17_barra_mexer_no_porteiro_mudar_o_passo_e_trocar_a_situacao (conferencias_excecoes.json)
+- tests/test_conferencias_pacote.py::test_as_linhas_novas_do_plano_da_parte_do_windows_estao_na_tabela (conferencias_excecoes.json)
+- tests/test_conferencias_protecao.py::repo (conferencias_excecoes.json)
+- tests/test_conferencias_protecao.py::test_a_lista_so_diminui_e_a_situacao_o_sim_e_o_passo_nao_mudam (conferencias_excecoes.json)
+- tests/test_conferencias_protecao.py::test_item_novo_com_o_sim_forjado_e_acusado (conferencias_excecoes.json)
+- tests/test_conferencias_protecao.py::test_item_novo_com_qualquer_sim_e_acusado_e_tirar_item_e_livre (conferencias_excecoes.json)
+- tests/test_conferencias_protecao.py::test_o_livro_do_ramo_nao_vale_so_o_da_versao_de_teste (conferencias_excecoes.json)
+- tests/test_porteiro_liga.py::vai_na_copia (conferencias_excecoes.json)
