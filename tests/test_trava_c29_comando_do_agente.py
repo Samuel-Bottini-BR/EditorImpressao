@@ -175,3 +175,13 @@ def test_nao_pode_barrar_volta4_push_do_proprio_ramo_com_o_caminho_do_git_entre_
                                 (f"& \"{GIT_COM_CAMINHO}\" push -u origin {RAMO}", "PowerShell")):
         codigo, _, erro = _comando_em(p, comando, p.copia, ferramenta)
         assert codigo == 0, f"{comando!r} foi barrado: {erro}"
+
+
+def test_tem_que_barrar_volta4_a_pasta_do_comando_que_nao_se_le(p):
+    """Achado 1 (E10): a pasta (`cwd`) que veio na entrada e não se lê (não é texto, ou vazia) não passa como se fosse
+    a cópia: a trava recusa ("o que não se lê não passa")."""
+    for cwd in (123, "", ["x"]):
+        entrada = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": "git status"},
+                   "agent_id": "ag-1", "agent_type": "implementador", "cwd": cwd}
+        codigo, _, erro = trava.gancho(json.dumps(entrada), p.raiz)
+        assert codigo == 2 and "cwd" in erro, f"a pasta {cwd!r} que não se lê passou: {codigo} {erro}"
