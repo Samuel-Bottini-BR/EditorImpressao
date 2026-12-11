@@ -123,12 +123,12 @@ muda para o Kaique nem no PDF: nenhum arquivo do programa mudou", e a trava conf
 1. as páginas que a ordem lista no campo "Páginas de teste", com as que devem mudar;
 2. cada página faz exatamente o campo "caminho" dela em `gabarito/lista.json`, nem passo a mais nem a menos (sem o
    campo: para e pergunta);
-3. PDF pelo comando de processar do programa, antes (cópia do commit de partida) e depois;
-4. PNG a 150 DPI, abrir cada um, "Abri N de N", legenda com o caminho;
-5. uma linha por página, "igual" ou "mudou: <o quê>", "esperado" ou "NÃO esperado".
+3. o antes e depois pela ferramenta que já existe, `conferencia.py` (desde 25/09/2026), que monta a página como era e
+   como ficou, lado a lado;
+4. abrir cada imagem, uma por uma, "Abri N de N", com a legenda do caminho.
 
-O programa confere: mesmo número de páginas, as que não devem mudar idênticas pixel a pixel, toda página que mudou com a
-sua linha. Em 09/12/2026 ainda falta conferir se existe o comando que processa uma página pelo caminho dela (D-997).
+Depois, uma linha por página: "igual" ou "mudou: <o quê>", "esperado" ou "NÃO esperado". Quem decide é o Samuel,
+olhando. Não há comparação automática dos dois PDFs (D-1030: "não vai existir").
 
 ## Mudança no processamento da imagem: medir, mudar uma coisa, medir de novo
 

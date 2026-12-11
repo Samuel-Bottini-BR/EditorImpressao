@@ -139,8 +139,9 @@ Ordem: `ORDEM-volta2.md` (na pasta principal, ramo único, `3ef4322d`; "pode" D-
 
 **Os oito itens do plano estão feitos, cada um com o seu commit "Item N do plano".** São nove skills, e as nove passam
 no `quick_validate.py` da criadora. Nada foi juntado no ramo único; `CLAUDE.md`, `.claude/agents/`, `tests/` e
-`regras_dos_agentes/` não mudaram. Falta (da gerente): os testes "com e sem a skill" das novas, a conferência de um
-agente novo e o teste do Samuel.
+`regras_dos_agentes/` não mudaram (os arquivos dos agentes, só a gerente: `1756fd6f`, `dbe4a9b9`, `a952df5a`). A
+conferência de um agente novo já foi feita (ramo `skills-conferencia-2026-12-11`). Não há teste separado "com e sem a
+skill" (D-1024: o teste é o uso real, depois de apagar as cópias). Falta: o teste do Samuel.
 
 ## Plano (copiado da ordem, com os mesmos números)
 
@@ -236,32 +237,32 @@ C2-ger-1; a ordem do conserto da miniatura, raiz 9; o relatório só em `.md`, A
 `plano-do-conserto` (sem crítica, D-1000), `antes-depois-faixa-preta` (o caminho escrito e "Abri N de N", D-1003,
 D-1004), `provar-arrasto-da-linha` (o "ao redor", D-1015).
 
-## De onde veio cada regra (volta 2: as decisões de 09/12)
+## De onde veio cada regra (volta 2: as decisões de 09/12; linhas conferidas de novo em 11/12, depois dos itens 9 e 10)
 
 | decisão | skill | arquivo e linha |
 |---|---|---|
-| D-989 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:75` |
+| D-989 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:76` |
 | D-992 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:19` |
 | D-992 (sai a frase) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:14` |
 | D-994 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:49` |
 | D-995 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:53` |
-| D-995 (o PDF que não saiu) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:149` |
+| D-995 (o PDF que não saiu) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:151` |
 | D-995 (aponta) | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:79` |
-| D-996 (commit por item) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:145` |
-| D-996 (plano numerado) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:79` |
+| D-996 (commit por item) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:147` |
+| D-996 (plano numerado) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:80` |
 | D-996 e D-997 (apontam) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:63` |
 | D-997 (o campo "Páginas de teste") | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:67` |
-| D-997 (o passo a passo do PDF) | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:116` |
-| D-999 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:96` |
+| D-997 e D-1030 (conferir o PDF; sem comparação automática) | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:116` e `:131` |
+| D-999 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:97` |
 | D-999 (aponta) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:27` |
 | D-1000 (o texto aprovado) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:14` |
 | D-1000 (sem crítica; a sequência) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:84` e `:87` |
-| D-1000 (sem crítica, aponta) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:83` |
+| D-1000 (sem crítica, aponta) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:84` |
 | D-1000 (conferente com esforço alto) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:108` |
-| D-1001 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:89` |
+| D-1001 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:90` |
 | D-1002, regra 1 | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:12` |
 | D-1002, regra 2 | `sem-gambiarra` | `.claude/skills/sem-gambiarra/SKILL.md:96` |
-| D-1002 (o campo da entrega) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:131` |
+| D-1002 (o campo da entrega) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:133` |
 | D-1003 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:25` |
 | D-1004 | `conferir-testes-visuais` | `.claude/skills/conferir-testes-visuais/SKILL.md:102` |
 | D-1004 e D-1013 (apontam) | `perguntar-ao-samuel` | `.claude/skills/perguntar-ao-samuel/SKILL.md:43` |
@@ -277,13 +278,15 @@ D-1004), `provar-arrasto-da-linha` (o "ao redor", D-1015).
 | D-1014 (gambiarra segura a entrega) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:41` |
 | D-1015 | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:43` |
 | D-1015 (aponta) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:59` |
-| D-1015 (na ordem do conferente; D-1025: a linha "Lista ao redor" no Guia de leitura) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:106` |
-| D-1016 (saiu o liga e desliga) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:62` (a seção, sem a linha) |
-| D-1017 ("Perguntas" vazia) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:151` |
+| D-1015 e D-1025 (a linha "Lista ao redor" na ordem do conferente) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:107` |
+| D-1016 (saiu o liga e desliga) | `tela-do-programa` | `.claude/skills/tela-do-programa/SKILL.md:62` |
+| D-1017 ("Perguntas" vazia) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:153` |
 | D-1017 (escolha não mandada) | `conferir-a-entrega` | `.claude/skills/conferir-a-entrega/SKILL.md:47` |
 | D-1017 (aponta) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:92` |
 | D-1018 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:14` |
 | D-1020 | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:22` |
+| D-1025 (os dados dos computadores apontam para o CLAUDE.md) | `investigar-e-planejar` | `.claude/skills/investigar-e-planejar/SKILL.md:52` |
+| D-1025 (Papel do agente só com o nome) | `ordem-de-servico` | `.claude/skills/ordem-de-servico/SKILL.md:73` |
 | D-1021 | nenhuma (quando as cópias saem: é da gerente) | — |
 
 **Cada regra num lugar só:** a busca por uma frase-chave de cada decisão (programa no rascunho da sessão, 32 frases)
@@ -385,7 +388,7 @@ conferente e para o Samuel.
     (`C:\Users\fotog\.claude\skills\synced\0ab303da-b2e9-4ac1-b934-0dc81c46bc39_aa575b87-c328-4dd7-88ad-320bc2d14425\skill-creator\scripts\__pycache__`,
     com `__init__.cpython-314.pyc` e `quick_validate.cpython-314.pyc`, 09/12 15:31), ao rodar o `quick_validate` a
     primeira vez. Fora do projeto não apago nada: fica para a gerente perguntar ao Samuel. Depois disso rodei com `-B`.
-11. Não rodei os testes "com e sem a skill" da criadora (abrir agente é da gerente) nem gerei a página `--static`.
+11. Não há testes "com e sem a skill" a rodar (D-1024: o teste é o uso real) nem a página `--static`.
 
 ## Ideias e bugs
 
@@ -404,6 +407,19 @@ conferente e para o Samuel.
    na linha `- **Lista ao redor:** <caminho do arquivo>` dentro de `## Guia de leitura` (peça 30 da trava); "Papel do
    agente" leva só o nome do papel, sem "(novo)" (a trava compara o nome inteiro) (linha 73).
 3. `quick_validate`: "Skill is valid!" nas duas.
+
+## Item 10 do plano (D-1030, 11/12)
+
+1. `conferir-testes-visuais`, "Conferir o PDF": saiu a parte em que o programa conferia sozinho (o mesmo número de
+   páginas, as páginas idênticas pixel a pixel, toda página que mudou com a sua linha) e o "falta conferir se existe o
+   comando". Ficam os passos 1 a 4 da D-997, com o antes e depois pela `conferencia.py`, que já existe; depois, a linha
+   por página ("igual" / "mudou: <o quê>", "esperado" / "NÃO esperado") e o Samuel decide olhando. A skill diz que a
+   comparação automática "não vai existir".
+2. Nenhuma outra skill falava da comparação automática (busca por "compar", "idêntic", "pixel", "confere sozinho":
+   só a `publicar`, que fala do comando de publicar, nada a ver).
+3. Observações 1 e 8 da conferência: a tabela "De onde veio cada regra" refeita com as linhas de hoje (por programa,
+   cada frase achada uma vez só); a "Situação" e a ressalva 11 não falam mais dos testes "com e sem a skill" (D-1024).
+4. `quick_validate`: "Skill is valid!".
 
 ## Perguntas para o Samuel
 
