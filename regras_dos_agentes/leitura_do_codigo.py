@@ -190,6 +190,14 @@ def funcao_em_volta(raiz: ast.Module, numero_da_linha: int) -> str:
     return melhor
 
 
+def _modulo_do_from(no: ast.ImportFrom, partes: list[str]) -> str:
+    """O módulo de um `from ... import` com o relativo feito absoluto (`partes`: o pacote do arquivo, em pedaços)."""
+    if not no.level:
+        return no.module or ""
+    base = partes[: len(partes) - (no.level - 1)] if no.level - 1 <= len(partes) else []
+    return ".".join(base + ([no.module] if no.module else []))
+
+
 def importacoes(raiz: ast.Module, pacote_do_arquivo: str = "") -> list[tuple[int, str]]:
     """(linha, nome do módulo importado) de cada `import x` e `from x import y`; o relativo vira absoluto.
 
@@ -202,16 +210,39 @@ def importacoes(raiz: ast.Module, pacote_do_arquivo: str = "") -> list[tuple[int
         if isinstance(no, ast.Import):
             saida += [(no.lineno, a.name) for a in no.names]
         elif isinstance(no, ast.ImportFrom):
-            if no.level:
-                base = partes[: len(partes) - (no.level - 1)] if no.level - 1 <= len(partes) else []
-                nome = ".".join(base + ([no.module] if no.module else []))
-                if not no.module:
-                    saida += [(no.lineno, ".".join(base + [a.name])) for a in no.names]
-                    continue
-            else:
-                nome = no.module or ""
+            nome = _modulo_do_from(no, partes)
+            if no.level and not no.module:
+                saida += [(no.lineno, f"{nome}.{a.name}" if nome else a.name) for a in no.names]
+                continue
             saida.append((no.lineno, nome))
     return saida
+
+
+def nomes_importados(raiz: ast.Module, pacote_do_arquivo: str = "") -> dict[str, str]:
+    """O nome que cada import liga no arquivo → o que ele é, por inteiro: `import a.b as c` → c: "a.b"; `import a.b`
+    → a: "a"; `from .m import X as Y` → Y: "<pacote>.m.X" (módulo ou nome de dentro dele; quem chama separa). A mesma
+    conta do relativo de `importacoes` (`_modulo_do_from`)."""
+    saida = {}
+    partes = [p for p in pacote_do_arquivo.split(".") if p]
+    for no in ast.walk(raiz):
+        if isinstance(no, ast.Import):
+            for a in no.names:
+                saida[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
+        elif isinstance(no, ast.ImportFrom):
+            modulo = _modulo_do_from(no, partes)
+            for a in no.names:
+                if a.name != "*":
+                    saida[a.asname or a.name] = f"{modulo}.{a.name}" if modulo else a.name
+    return saida
+
+
+def textos_do_codigo(raiz: ast.AST) -> list[ast.Constant]:
+    """Os textos entre aspas do código (também os pedaços de um f-string), menos as docstrings e os textos soltos numa
+    linha só (que são comentário). Os comentários `#` não estão na árvore. D-1015: quem lê um dado é o código, nunca o
+    comentário (conferência da volta 3 da trava, achado 2)."""
+    soltos = {id(n.value) for n in ast.walk(raiz) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+    return [n for n in ast.walk(raiz) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+            and id(n) not in soltos]
 
 
 # ----------------------------------------------------------------------------------------------------------------

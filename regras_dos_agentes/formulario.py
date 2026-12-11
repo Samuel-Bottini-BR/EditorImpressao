@@ -26,9 +26,11 @@ GitHub. **Não vê se a resposta é boa nem verdadeira**: isso é de quem tenta 
 Junto, em toda etapa, roda o porteiro das mudanças (`porteiro_mudancas.py`: K09 a K15, K17, K18).
 
 Quem tenta quebrar (papel "quebrador") preenche, no lugar do formulário, os seis campos do relatório dele
-(`CAMPOS_DE_QUEM_QUEBRA`); o mesmo programa confere. O relatório dele vai para o ramo de quem construiu, numa subpasta
-da pasta do trabalho (`relatorios/<trabalho>/quem-quebrou/`), e o F19 cita esse arquivo: assim o formulário de quem
-construiu acha o relatório, e ele não conta como arquivo mexido pelo trabalho.
+(`CAMPOS_DE_QUEM_QUEBRA`); o mesmo programa confere. Ele grava só os arquivos do Pode mexer da ordem dele, no ramo dele
+(D-999; a trava confere, peças 9 e 17).
+
+Volta 3 da trava (09/12/2026): o campo "Testes com peça de mentira" (F24, D-1002) e a entrega com pergunta aberta para o
+Samuel recusada (D-1017: "qualquer duvida ele para e te avisa").
 
 Resultado: `problemas` (devolve ao agente), `avisos` (não barram; vão para quem quebra) e `pendentes` (o que não deu
 para conferir, ex.: o GitHub sem resposta). Com pendente, o código de saída é 3 ("não conferiu"), nunca 0.
@@ -92,6 +94,9 @@ CAMPOS: list[tuple[str, str, str, str | tuple[str, ...]]] = [
     # há pergunta para o Samuel (`SO_COM_PERGUNTAS`); fica numa seção à parte porque a pergunta dele não leva número de
     # decisão (§11.13, regra 2).
     ("F23", "Decisões procuradas antes de cada pergunta", "quebrar", "*"),
+    # D-1002 (09/12): "na entrega, a lista dos testes com peça de mentira e a prova de verdade de cada coisa fingida";
+    # "nenhum: motivo" vale.
+    ("F24", "Testes com peça de mentira", "quebrar", "*"),
     ("F18", "Commit", "quebrar", "*"),
     ("F19", "O que o agente que tentou quebrar achou", "prova", "*"),
     ("F20", "A prova de verdade", "pronto", "WIN"),
@@ -128,11 +133,18 @@ CAMPOS_DE_QUEM_QUEBRA: list[tuple[str, str]] = [
 
 ENCHIMENTO = re.compile(r"^\s*(-|—|\.\.\.|…|todo|a fazer|a preencher.*|ver acima|idem|n/?a|tbd|\?|\(a preencher.*\))\s*$",
                         re.I)
-NAO_SE_APLICA = re.compile(r"^\s*n[ãa]o se aplica\s*[:,-]\s*(.{10,})", re.I | re.M)
+# "Não se aplica: motivo" e "Não se aplica (motivo)" valem (a trava das ordens, peça 5, lista enxuta Tabela 12). O
+# motivo tem pelo menos `MOTIVO_MINIMO` letras e não é só enchimento (`motivo_vazio`, a regra única do motivo, que a peça
+# 20 da trava usa também no "nenhum: motivo"; conferência da trava, N3).
+MOTIVO_MINIMO = 10
+NAO_SE_APLICA = re.compile(rf"^\s*n[ãa]o se aplica\s*(?:[:,-]\s*(.{{{MOTIVO_MINIMO},}})|\((.{{{MOTIVO_MINIMO},}})\))",
+                           re.I | re.M)
 CASOS_DE_FALHA = [("sem licença", r"licen[çc]a"), ("sem internet", r"internet"), ("disco cheio", r"disco cheio"),
                   ("a pessoa diz \"Não\"", r"[\"“']n[ãa]o[\"”']"), ("arquivo preso", r"arquivo preso"),
                   ("desligar no meio", r"desligar no meio")]
-PALAVRAS_DE_DENTRO = re.compile(r"\bD-\d{3}\b(?!\))|\.py\b|\betapa \d|\bimplementador\b|\bverificador\b|"
+# O número de decisão é o da regra única (`livro.NUMERO`, D-1000 também; volta 3 da trava, B22); no fim, entre
+# parênteses, pode (CLAUDE.md §11.13, regra 2).
+PALAVRAS_DE_DENTRO = re.compile(rf"{NUMERO.pattern}(?!\))|\.py\b|\betapa \d|\bimplementador\b|\bverificador\b|"
                                 r"\bpesquisador\b|\bobra\b|\bK\d\d\b|\bF\d{1,2}\b", re.I)
 RODADA = re.compile(r"\b\d{9,12}\b")
 COMMIT = re.compile(r"\b[0-9a-f]{7,40}\b")
@@ -176,14 +188,21 @@ def vazio(corpo: str | None) -> bool:
     if all(not l.lstrip("-* ") or ENCHIMENTO.match(l.lstrip("-* ")) for l in linhas):
         return True
     junto = " ".join(linhas)
-    if re.match(r"^\s*-?\s*n[ãa]o se aplica\b", junto, re.I) and not NAO_SE_APLICA.search(junto.lstrip("-* ")):
+    if re.match(r"^\s*-?\s*n[ãa]o se aplica\b", junto, re.I) and not nao_se_aplica(junto):
         return True
     return False
 
 
+def motivo_vazio(motivo: str | None) -> bool:
+    """O motivo de um "não se aplica" ou de um "nenhum" falta: menos de `MOTIVO_MINIMO` letras, ou só enchimento."""
+    m = (motivo or "").strip()
+    return len(m) < MOTIVO_MINIMO or bool(ENCHIMENTO.match(m))
+
+
 def nao_se_aplica(corpo: str) -> bool:
-    """O campo diz "não se aplica: motivo" (com o motivo)."""
-    return bool(NAO_SE_APLICA.search(corpo.lstrip("-* ")))
+    """O campo diz "não se aplica: motivo" (com o motivo que não é vazio, pela `motivo_vazio`)."""
+    m = NAO_SE_APLICA.search(corpo.lstrip("-* "))
+    return bool(m) and not motivo_vazio(m.group(1) or m.group(2))
 
 
 def _itens(corpo: str) -> list[str]:
@@ -361,6 +380,30 @@ def _conferir_protecoes(campos: dict[str, str], r: Resultado) -> None:
                                f"{item.strip()[:70]} (F21)")
 
 
+PROVA_DE_VERDADE = re.compile(r"prova de verdade\s*:\s*(.+)", re.I)
+
+
+def _conferir_pecas_de_mentira(f24: str | None, r: Resultado) -> None:
+    """F24 (D-1002): "nenhum: motivo" (o motivo pela regra única), ou uma lista, um teste por item, cada um com o teste
+    citado (`tests/x.py::test_y`) e "prova de verdade: <onde a coisa fingida foi provada de verdade>"."""
+    if f24 is None:
+        return
+    nenhum = re.match(r"^\s*-?\s*nenhum\b\s*(?::(.*)|\((.*)\))?", f24, re.I | re.S)
+    if nenhum:
+        if motivo_vazio(nenhum.group(1) or nenhum.group(2)):
+            r.problemas.append("\"Testes com peça de mentira\" diz \"nenhum\" sem o motivo (\"nenhum: motivo\") (F24)")
+        return
+    itens = _itens(f24)
+    if not itens:
+        r.problemas.append("\"Testes com peça de mentira\" tem de ser \"nenhum: motivo\" ou uma lista, um teste por item "
+                           "(F24)")
+    for item in itens:
+        prova = PROVA_DE_VERDADE.search(item)
+        if not _testes_citados(item) or not prova or motivo_vazio(prova.group(1)):
+            r.problemas.append(f"teste com peça de mentira sem o teste citado (`tests/x.py::test_y`) ou sem \"prova de "
+                               f"verdade: ...\": {item.strip()[:70]} (F24)")
+
+
 def _conferir_conteudo(campos: dict[str, str], tags: set, repo: _Repositorio, r: Resultado) -> None:
     """O que cada campo precisa ter dentro (F4, F5, F6, F7, F11, F12, F14, F15, E-WIN, E-TELA, E-IMG)."""
     f4 = campos.get("F4")
@@ -389,6 +432,7 @@ def _conferir_conteudo(campos: dict[str, str], tags: set, repo: _Repositorio, r:
         for item in _itens(f7):
             if not re.search(r"https?://|[\w./-]+\.\w+:\d+|[\w./-]+\.\w+`?,? linhas? \d+", item):
                 r.problemas.append(f"peça de fora sem fonte (endereço ou arquivo:linha): {item.strip()[:70]} (F7)")
+    _conferir_pecas_de_mentira(campos.get("F24"), r)
     f14 = campos.get("F14")
     if f14 is not None and re.match(r"^\s*-?\s*nenhuma\b", f14, re.I):
         r.avisos.append("\"Ressalvas\" diz \"nenhuma\": quem tenta quebrar olha com mais cuidado (F14)")
@@ -457,11 +501,15 @@ def _problema_da_rodada(rodada: github.Rodada, raiz: Path) -> str | None:
     return None
 
 
-def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Resultado) -> None:
+def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Resultado,
+                     conserto: bool = False, pedido_partida: str | None = None) -> None:
     """F11 e K21: alguma rodada citada terminou, passou e testou o último commit (ou só .md mudou depois dela).
 
     Todas as rodadas citadas em "Testes" são lidas: uma rodada antiga citada (de um commit do meio) não atrapalha, e
-    a ordem em que elas aparecem não importa.
+    a ordem em que elas aparecem não importa. Na ordem de conserto (`conserto`), a rodada também tem de trazer a marca
+    "FALHA NA PARTIDA: PASSOU" (D-1007: os testes novos falham por uma conferência no código da partida); sem o
+    trabalho "Falha na partida" (a rodada disparada sem `-f partida=`), fica pendente e diz o comando com a partida
+    do pedido (`pedido_partida`).
     """
     f11 = campos.get("F11")
     if f11 is None:
@@ -494,6 +542,16 @@ def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Res
                 r.pendentes.append(f"o juiz do porteiro da rodada {numero} não conferiu: {rodada.porteiro} (K21)")
             elif rodada.porteiro == "BARROU":
                 r.problemas.append(f"o juiz do porteiro barrou a rodada {numero} (K21)")
+            if conserto:                                   # D-1007: o teste do conserto falha na partida
+                f = rodada.falha_na_partida
+                if f is None:
+                    r.pendentes.append(f"a rodada {numero} não tem o trabalho \"Falha na partida\": dispare a rodada com "
+                                       f"`-f partida={pedido_partida or '<o commit de partida>'}` (D-1007, K21)")
+                elif f.startswith("NAO CONFERIDO"):
+                    r.pendentes.append(f"a falha na partida da rodada {numero} não conferiu: {f} (D-1007, K21)")
+                elif f != "PASSOU":
+                    r.problemas.append(f"na rodada {numero}, os testes novos do conserto não falham por uma "
+                                       "conferência no código da partida (D-1007, K21)")
             return
         motivos.append(motivo)
     if pendentes:
@@ -608,6 +666,8 @@ def _conferir_perguntas(campos: dict[str, str], s: dict[str, str], livro: Livro,
     if not blocos:
         r.problemas.append("cada pergunta para o Samuel vai num \"###\" próprio (F17)")
     else:
+        r.problemas.append(f"há {len(blocos)} pergunta(s) aberta(s) para o Samuel: a entrega não passa com pergunta "
+                           "aberta; o agente para e devolve a pergunta à gerente, e volta quando ela responder (D-1017)")
         _conferir_procuradas(s, [b.splitlines()[0] for b in blocos], livro, r)
     for bloco in blocos:
         titulo = bloco.splitlines()[0][:60]
@@ -626,13 +686,50 @@ def _conferir_perguntas(campos: dict[str, str], s: dict[str, str], livro: Livro,
             r.problemas.append(f"pergunta \"{titulo}\": sem a sugestão (F17)")
 
 
+def _e_conserto(ordem: Path | None) -> bool:
+    """A ordem é de conserto? (a leitura única da ordem, a da trava)"""
+    if ordem is None:
+        return False
+    from .trava.comum import ordem_lida
+    return ordem_lida.ler(Path(ordem).read_bytes().decode("utf-8"), Path(ordem).name).conserto
+
+
+def conserto_da_entrega(raiz: Path, pasta_rel: str, ramo: str, dada: Path | None) -> tuple[bool | None, str | None]:
+    """(a ordem da entrega é de conserto?, o porquê de não saber). A ordem é a dada (`--ordem`) ou, sem ela, a achada
+    sozinha: a ordem da pasta do ONDE-PAREI ligada ao ramo do pedido, pela regra da trava
+    (`ordens_que_contam.ordens_do_ramo`; conferência da volta 3 da trava, achado 3: a cobrança da D-1007 dependia do
+    `--ordem`, que ninguém ensina). None = não deu para saber: a K21 fica pendente, nunca passa.
+
+    Pasta sem ordem nenhuma (trabalho de antes das ordens de serviço, como os testes antigos do formulário): não é
+    conserto, com aviso. Seguro mexer: as frases. Arriscado: o que vira "não sei" (None)."""
+    if dada is not None:
+        return _e_conserto(dada), None
+    from .trava.comum import ordens_que_contam
+    pasta = pasta_rel.rstrip("/")
+    try:
+        todas = ordens_que_contam.ordens_da_pasta(git.pasta_principal(raiz), pasta, None)
+        minhas = ordens_que_contam.ordens_do_ramo(raiz, pasta, ramo)
+    except (git.GitFalhou, OSError, UnicodeDecodeError) as erro:
+        return None, f"não deu para achar a ordem do ramo {ramo} ({erro})"
+    if not todas:
+        return False, f"nenhuma ordem de serviço na pasta {pasta}: a K21 não cobra a falha na partida (D-1007)"
+    if len(minhas) != 1:
+        quantas = "nenhuma ordem" if not minhas else f"{len(minhas)} ordens"
+        return None, (f"{quantas} da pasta {pasta} com a linha \"Ramo:\" {ramo}: não deu para saber se a entrega é de "
+                      "conserto")
+    return minhas[0].conserto, None
+
+
 def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = None, consultar_github: bool = True,
-             olhar_o_github_do_ramo: bool = True) -> Resultado:
+             olhar_o_github_do_ramo: bool = True, ordem: Path | None = None) -> Resultado:
     """Confere o formulário do ONDE-PAREI na etapa pedida; roda junto o porteiro das mudanças.
 
     `pacote`: o pacote que a gerente mandou; o pedido do ONDE-PAREI tem de ser igual ao dele (D-796).
     `consultar_github`: lê a rodada no GitHub (K21); sem isso, a K21 fica pendente (nunca passa calada).
     `olhar_o_github_do_ramo`: confere que o ramo está no GitHub (K18); os testes com repositório sem GitHub desligam.
+    `ordem`: o arquivo da ordem de serviço; sem ele, a ordem é achada sozinha pelo ramo do pedido
+    (`conserto_da_entrega`). Se ela é de conserto ("## A regra do programa"), a K21 cobra a falha na partida (D-1007).
+    A leitura da ordem é a da trava (`ordem_lida`), a única.
     """
     if etapa not in ETAPAS:
         raise ValueError(f"etapa desconhecida: {etapa}")
@@ -682,7 +779,10 @@ def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = Non
     _conferir_conteudo(campos, tags, repo, r)
     _conferir_arquivos(campos, git.arquivos_mudados(raiz, pedido.partida), pasta_rel, r)
     _conferir_commit(campos, raiz, pasta_rel, r)
-    _conferir_github(campos, raiz, consultar_github, r)
+    conserto, porque = conserto_da_entrega(raiz, pasta_rel, pedido.ramo, ordem)
+    if porque:
+        (r.avisos if conserto is False else r.pendentes).append(f"{porque} (D-1007, K21)")
+    _conferir_github(campos, raiz, consultar_github, r, conserto=bool(conserto), pedido_partida=pedido.partida)
     _conferir_perguntas(campos, s, livro, pasta, raiz, r)
     if ETAPAS.index(etapa) >= ETAPAS.index("prova"):
         _conferir_f19(campos, pasta, raiz, r)

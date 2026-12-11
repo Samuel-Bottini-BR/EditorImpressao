@@ -86,6 +86,12 @@ def commit_completo(raiz: Path | str, ref: str) -> str:
     return _rodar(raiz, "rev-parse", "--verify", f"{ref}^{{commit}}").stdout.strip()
 
 
+def hora_do_commit(raiz: Path | str, ref: str) -> float:
+    """A hora do commit `ref` (a de quem fez o commit, em segundos desde 1970, como a do disco); `GitFalhou` se ele não
+    existe. A peça 31 compara com a hora em que as imagens do antes e depois foram criadas."""
+    return float(_rodar(raiz, "log", "-1", "--format=%ct", f"{ref}^{{commit}}").stdout.strip())
+
+
 def conteudo_no_commit(raiz: Path | str, ref: str, caminho: str) -> str | None:
     """O texto de `caminho` no commit `ref`, ou `None` se o arquivo não existe naquele commit."""
     if _rodar(raiz, "cat-file", "-e", f"{ref}:{caminho}", aceitar=(0, 1, 128)).returncode != 0:
@@ -149,12 +155,14 @@ def linhas_novas(raiz: Path | str, base: str) -> dict[str, list[tuple[int, str]]
     return resultado
 
 
-def mensagens_dos_commits(raiz: Path | str, base: str, caminho: str | None = None) -> list[tuple[str, str]]:
-    """(código, mensagem inteira) de cada commit depois de `base` até o atual (só os que mexem em `caminho`, se dado)."""
+def mensagens_dos_commits(raiz: Path | str, base: str, caminho: str | None = None,
+                          ate: str = "HEAD") -> list[tuple[str, str]]:
+    """(código, mensagem inteira) de cada commit depois de `base` até `ate` (o atual, ou a ponta do ramo de uma ordem;
+    só os que mexem em `caminho`, se dado)."""
     if not existe_commit(raiz, base):
         raise GitFalhou(f"o commit de partida {base} não existe neste repositório")
     filtro = ["--", caminho] if caminho else []
-    saida = _rodar(raiz, "log", "--format=%H%x1f%B%x1e", f"{base}..HEAD", *filtro).stdout
+    saida = _rodar(raiz, "log", "--format=%H%x1f%B%x1e", f"{base}..{ate}", *filtro).stdout
     resultado = []
     for bloco in saida.split("\x1e"):
         bloco = bloco.strip("\n")
@@ -174,6 +182,33 @@ def e_ancestral(raiz: Path | str, ref: str, de: str = "HEAD") -> bool:
 def mudados_entre(raiz: Path | str, antes: str, depois: str = "HEAD") -> list[str]:
     """Os arquivos diferentes entre dois commits."""
     return _lista_z(_rodar(raiz, "diff", "--name-only", "-z", "--no-renames", antes, depois).stdout)
+
+
+def mudados_desde(raiz: Path | str, partida: str) -> list[str]:
+    """O que o ramo mudou desde a partida: `git diff --name-only <partida>...HEAD` (desde o ponto em comum, D-993)."""
+    if not existe_commit(raiz, partida):
+        raise GitFalhou(f"o commit de partida {partida} não existe neste repositório")
+    return _lista_z(_rodar(raiz, "diff", "--name-only", "-z", "--no-renames", f"{partida}...HEAD").stdout)
+
+
+def exportar_commit(raiz: Path | str, ref: str, destino: Path | str, sem: tuple[str, ...] = ()) -> None:
+    """Os arquivos do commit `ref` numa pasta (`git archive`), sem as pastas de `sem` (D-1007: o código da partida).
+    `GitFalhou` se o commit não existe ou o git recusa; nada é escrito fora de `destino`."""
+    import io
+    import tarfile
+    if not existe_commit(raiz, ref):
+        raise GitFalhou(f"o commit {ref} não existe neste repositório")
+    filtros = [f":(exclude){p}" for p in sem]
+    try:
+        r = subprocess.run(["git", "archive", "--format=tar", ref, "--", ".", *filtros], cwd=str(raiz),
+                           capture_output=True, creationflags=_SEM_JANELA)
+    except OSError as erro:
+        raise GitFalhou(f"não deu para rodar o git em {raiz}: {erro}") from erro
+    if r.returncode != 0:
+        raise GitFalhou(f"o git recusou o archive de {ref}: {r.stderr.decode('utf-8', 'replace').strip()[:300]}")
+    Path(destino).mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tar:
+        tar.extractall(destino, filter="data")
 
 
 def ler_configuracao(raiz: Path | str, chave: str) -> str | None:
@@ -291,6 +326,66 @@ def repositorio_no_github(raiz: Path | str) -> str:
 _QUEM_FAZ_O_COMMIT_DE_PROVA = {"GIT_AUTHOR_NAME": "prova do porteiro", "GIT_AUTHOR_EMAIL": "prova@porteiro.invalid",
                                "GIT_COMMITTER_NAME": "prova do porteiro",
                                "GIT_COMMITTER_EMAIL": "prova@porteiro.invalid"}
+
+
+# --- os pedidos da trava das ordens (Tabela 6 da lista enxuta, volta 7; só leitura) ---------------------------------
+
+def juncoes_depois(raiz: Path | str, partida: str, ramo: str) -> list[str]:
+    """Os commits de junção de `ramo` depois de `partida` (`rev-list --merges`; vazio = nenhum). Furo 1."""
+    return _rodar(raiz, "rev-list", "--merges", f"{partida}..{ramo}").stdout.split()
+
+
+def pasta_da_copia(pasta: Path | str) -> Path:
+    """A pasta de cima da cópia que contém `pasta`, sempre escrita do mesmo jeito (furo 3); `GitFalhou` se `pasta` não é
+    cópia do git."""
+    return Path(raiz_do_repositorio(pasta)).resolve()
+
+
+def existe_no_commit(raiz: Path | str, ref: str, caminho: str) -> bool:
+    """`caminho` está no commit ou ramo `ref`? (`ls-tree --full-tree`: separa "não está" de "o git falhou", que o
+    `cat-file -e` não separa)."""
+    return bool(_rodar(raiz, "ls-tree", "--full-tree", "--name-only", ref, "--", caminho).stdout.strip())
+
+
+def commits_do_arquivo(raiz: Path | str, ref: str, caminho: str) -> list[str]:
+    """Os commits de `ref` que mudaram `caminho`, do mais velho ao mais novo (`log --reverse`)."""
+    return _rodar(raiz, "log", "--reverse", "--format=%H", ref, "--", caminho).stdout.split()
+
+
+def objeto_no_commit(raiz: Path | str, ref: str, caminho: str) -> str | None:
+    """O número do objeto de `caminho` no commit `ref` (`ls-tree --object-only`), ou None se não está lá."""
+    saida = _rodar(raiz, "ls-tree", "--full-tree", "--object-only", ref, "--", caminho).stdout.split()
+    return saida[0] if saida else None
+
+
+def objeto_do_arquivo(raiz: Path | str, arquivo: Path | str) -> str:
+    """O número que o git daria ao arquivo do disco (`hash-object`, com o fim de linha tratado como no git)."""
+    return _rodar(raiz, "hash-object", str(arquivo)).stdout.strip()
+
+
+def arquivos_da_pasta_no_commit(raiz: Path | str, ref: str, pasta: str) -> list[str]:
+    """Os arquivos que estão direto dentro de `pasta` (sem descer) no commit ou ramo `ref`, com "/"."""
+    pasta = pasta.rstrip("/") + "/"
+    saida = _lista_z(_rodar(raiz, "ls-tree", "--full-tree", "--name-only", "-z", ref, "--", pasta).stdout)
+    tipos = _rodar(raiz, "ls-tree", "--full-tree", "-z", ref, "--", pasta).stdout
+    blobs = {l.split("\t", 1)[1] for l in _lista_z(tipos) if " blob " in l.split("\t", 1)[0]}
+    return [c for c in saida if c in blobs]
+
+
+def arquivos_do_commit(raiz: Path | str, ref: str, pasta: str) -> list[str]:
+    """Todos os arquivos de `pasta`, descendo nas pastas de dentro, no commit ou ramo `ref`, com "/"."""
+    return _lista_z(_rodar(raiz, "ls-tree", "-r", "--full-tree", "--name-only", "-z", ref, "--",
+                           pasta.rstrip("/") + "/").stdout)
+
+
+def pasta_comum_do_git(pasta: Path | str) -> Path:
+    """O `.git` da pasta principal, comum a todas as cópias de trabalho (`rev-parse --git-common-dir`)."""
+    return Path(_rodar(pasta, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip()).resolve()
+
+
+def pasta_principal(pasta: Path | str) -> Path:
+    """A pasta principal do repositório, vista de qualquer cópia de trabalho (a de cima do `.git` comum)."""
+    return pasta_comum_do_git(pasta).parent
 
 
 def _rodar_para_escrever(raiz: Path | str, *args: str, aceitar: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:

@@ -22,7 +22,8 @@ from regras_dos_agentes.repositorio_de_prova import RepositorioDeProva
 
 LIVRO = ("| D-605 | 03/11/2026 | \"A partir de agora, nenhuma função nova\" | o novo não estraga | x | x | x | x | x |\n"
          "| D-774 | 18/11/2026 | \"ok\" | os testes antigos que cobram o jeito errado mudam | x | x | x | x | x |\n"
-         "| D-900 | 19/11/2026 | \"pode pôr a biblioteca\" | entra a biblioteca nova no requirements | x | x | x | x | x |\n")
+         "| D-900 | 19/11/2026 | \"pode pôr a biblioteca\" | entra a biblioteca nova no requirements | x | x | x | x | x |\n"
+         "| D-901 | 09/12/2026 | \"ok\" | o test_dois passa a cobrar o jeito certo | x | x | x | x | x |\n")
 TESTE_VELHO = ('"""Teste antigo."""\n\n\ndef test_um():\n    """Um."""\n    assert 1 == 1\n\n\n'
                'def test_dois():\n    """Dois."""\n    assert 2 == 2\n')
 LISTA = {"situacao": "valendo", "sim_do_samuel": {"decisao": "D-774", "em": "19/11/2026",
@@ -154,11 +155,13 @@ def test_k11_olha_tambem_os_testes_soltos_da_raiz(repo):
 
 
 def test_k11_aceita_a_mudanca_autorizada_e_o_teste_novo(repo):
-    """O commit que cita o nome do teste e a decisão do Livro (a D-774) passa; teste novo e espaço no fim, também."""
+    """O commit que cita o nome do teste e uma decisão do Livro que fala dele pelo nome (a D-901) passa; teste novo e
+    espaço no fim, também. Mudado pela D-1023 (09/12/2026): antes, qualquer decisão que existisse (a D-774) autorizava;
+    pela D-994, a decisão citada tem de falar do teste pelo nome."""
     r, base = repo
     r.escrever("tests/test_velho.py", TESTE_VELHO.replace("assert 2 == 2", "assert 2 == 2 + 0  ") +
                '\n\ndef test_novo():\n    """Novo."""\n    assert 3\n')
-    r.commit("test_dois passa a cobrar o jeito certo (D-774)")
+    r.commit("test_dois passa a cobrar o jeito certo (D-901)")
     assert pm.k11(r.raiz, base, livro(r)) == []
     r.escrever("tests/test_velho.py", TESTE_VELHO.replace("assert 1 == 1", "assert 0 == 0"))
     r.commit("muda test_um (D-999, que não existe no Livro)")
@@ -318,3 +321,13 @@ def test_k10_o_rotulo_so_vale_na_quem_quebrou_do_proprio_trabalho(repo):
     r.escrever("relatorios/quem-quebrou/relatorio.md", QUEBRA)
     r.commit("rótulo solto")
     assert conferencias(pm.k10(r.raiz, base, "implementador", "relatorios/x/")) == ["K10", "K10"]
+
+
+def test_tem_que_barrar_d994_teste_antigo_mudado_com_decisao_que_nao_fala_dele(repo):
+    """D-994 (09/12/2026): "a autorização no commit tem que citar uma decisão do Livro que fale daquele teste pelo nome
+    (hoje basta citar qualquer número que exista)". A D-774 existe e não fala do `test_dois`: a mudança é acusada."""
+    r, base = repo
+    r.escrever("tests/test_velho.py", TESTE_VELHO.replace("assert 2 == 2", "assert True"))
+    r.commit("test_dois passa a cobrar o jeito certo (D-774)")
+    achados = [a.texto for a in pm.k11(r.raiz, base, livro(r))]
+    assert achados == ["test_dois"], f"a decisão que não fala do teste autorizou a mudança: {achados}"

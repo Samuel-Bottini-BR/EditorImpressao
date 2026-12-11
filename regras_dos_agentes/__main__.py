@@ -9,6 +9,10 @@ Comandos:
 - `tabela`: os arquivos do git sem linha na tabela de etiquetas.
 - `pacote`: monta o pacote de regras de um pedido.
 - `entrega`: confere o formulário da entrega de um agente (o ONDE-PAREI) numa das três etapas.
+- `falha-na-partida --partida <commit>`: os testes novos "tem que barrar" rodam no código da partida e têm de falhar por
+  uma conferência (D-1007; ver `falha_na_partida.py`); a marca `FALHA NA PARTIDA: ...` na última linha.
+- `testes-afetados --partida <commit> --pasta <pasta da ordem>`: os testes afetados e o "ao redor" (D-993, D-1015;
+  ver `testes_afetados.py`); grava `ao-redor-<commit>.txt` na pasta. Sem a Jedi, código 3.
 - `juiz --conferido <pasta>`: o porteiro desta pasta (tirada da versão de teste) julga a cópia de um ramo (a rodada do
   GitHub roda assim; ver `juiz.py`).
 
@@ -149,6 +153,13 @@ def principal(argv: list[str] | None = None) -> int:
     f.add_argument("--etapa", required=True, choices=["quebrar", "prova", "pronto"])
     f.add_argument("--pacote", help="o pacote que a gerente mandou (para comparar o pedido)")
     f.add_argument("--sem-github", action="store_true", help="não consultar a rodada do GitHub (K21 fica pendente)")
+    f.add_argument("--ordem", help="a ordem de serviço (sem ela, a ordem da pasta ligada ao ramo do pedido); a de "
+                   "conserto cobra a falha na partida na K21 (D-1007)")
+    t = sub.add_parser("testes-afetados", help="os testes afetados e o que está ao redor desde a partida (D-993, D-1015)")
+    t.add_argument("--partida", required=True, help="o commit de partida da ordem")
+    t.add_argument("--pasta", required=True, help="a pasta da ordem, onde a lista é gravada")
+    fp = sub.add_parser("falha-na-partida", help="os testes novos falham por uma conferência na partida? (D-1007)")
+    fp.add_argument("--partida", required=True, help="o commit de partida da ordem")
     j = sub.add_parser("juiz", help="o porteiro desta pasta (a versão de teste) julgando a cópia de um ramo")
     j.add_argument("--conferido", required=True, help="a pasta da cópia do ramo a julgar (um repositório git)")
     args = analisador.parse_args(argv)
@@ -183,11 +194,32 @@ def principal(argv: list[str] | None = None) -> int:
                 Path(args.saida).write_text(texto, encoding="utf-8", newline="\n")
             _escrever(texto)
             return PASSOU
+        if args.comando == "falha-na-partida":
+            from . import falha_na_partida as fnp
+            try:
+                marca, linhas = fnp.rodar(raiz, args.partida)
+            except git.GitFalhou as erro:
+                marca, linhas = f"{fnp.NAO_CONFERIDO} (o git falhou: {erro})", []
+            for linha in linhas:
+                _escrever(linha)
+            _escrever(marca)
+            return PASSOU if marca == fnp.PASSOU else BARROU if marca == fnp.BARROU else NAO_CONFERIU
+        if args.comando == "testes-afetados":
+            from . import testes_afetados
+            try:
+                destino = testes_afetados.gravar(raiz, args.partida, Path(args.pasta))
+            except testes_afetados.SemJedi as erro:
+                _escrever(f"Não deu para conferir: {erro}")
+                return NAO_CONFERIU
+            _escrever(destino.read_text(encoding="utf-8"))
+            _escrever(f"Gravada: {destino}")
+            return PASSOU
         if args.comando == "entrega":
             from . import formulario
             resultado = formulario.conferir(Path(args.onde_parei).resolve(), args.etapa, raiz,
                                             pacote=Path(args.pacote) if args.pacote else None,
-                                            consultar_github=not args.sem_github)
+                                            consultar_github=not args.sem_github,
+                                            ordem=Path(args.ordem) if args.ordem else None)
             _escrever(resultado.explicar())
             return resultado.codigo_de_saida
     except git.GitFalhou as erro:

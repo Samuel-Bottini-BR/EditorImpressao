@@ -1,0 +1,5 @@
+# Bibliotecas só do ambiente de desenvolvimento (nunca do programa do Kaique; o dele é o requirements.txt).
+# jedi: o comando "python -m regras_dos_agentes testes-afetados" acha quem chama as funções mudadas (D-1015, escolha do
+# Samuel em 09/12/2026: "a opção 2"). Versões travadas: as que foram provadas no Python 3.14.3 (volta 3 da trava).
+jedi==0.20.2
+parso==0.8.8
