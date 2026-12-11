@@ -82,6 +82,17 @@ def ordens_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[O
     return saida
 
 
+def ordens_do_ramo(raiz: Path | str, pasta: str, ramo: str) -> list:
+    """As ordens da pasta de trabalho `pasta` cuja linha "Ramo:" do Cabeçalho é `ramo`, lidas do arquivo na pasta
+    principal (como a trava lê; `raiz` pode ser qualquer cópia). É a ligação ramo → ordem (cada ordem tem ramo próprio,
+    peça 9). Todas as ordens da pasta contam aqui, também as de antes de a trava ligar: quem pergunta é a entrega (o
+    formulário, D-1007), não a fila. `GitFalhou` e `OSError` sobem (quem chama diz "não deu para conferir")."""
+    from . import ordem_lida                                       # (só aqui: ordem_lida não precisa deste módulo)
+    alvo = ordem_lida.normal(ramo)
+    lidas = [ordem_lida.ler(g.texto, g.caminho) for g in ordens_da_pasta(git.pasta_principal(raiz), pasta, None)]
+    return [o for o in lidas if ordem_lida.normal(o.cabecalho().ramo or "") == alvo]
+
+
 def pode_mexer_da_pasta(raiz: Path | str, pasta: str, ligacao: str | None) -> list[str]:
     """Os Pode mexer das ordens da pasta que a trava abriu: o que a ordem que continua outra herda (D-945). A ordem que a
     trava recusou fica sem efeito (caso 1; conferência da trava, P2)."""

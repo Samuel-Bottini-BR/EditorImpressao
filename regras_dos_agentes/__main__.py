@@ -153,7 +153,8 @@ def principal(argv: list[str] | None = None) -> int:
     f.add_argument("--etapa", required=True, choices=["quebrar", "prova", "pronto"])
     f.add_argument("--pacote", help="o pacote que a gerente mandou (para comparar o pedido)")
     f.add_argument("--sem-github", action="store_true", help="não consultar a rodada do GitHub (K21 fica pendente)")
-    f.add_argument("--ordem", help="a ordem de serviço; a de conserto cobra a falha na partida na K21 (D-1007)")
+    f.add_argument("--ordem", help="a ordem de serviço (sem ela, a ordem da pasta ligada ao ramo do pedido); a de "
+                   "conserto cobra a falha na partida na K21 (D-1007)")
     t = sub.add_parser("testes-afetados", help="os testes afetados e o que está ao redor desde a partida (D-993, D-1015)")
     t.add_argument("--partida", required=True, help="o commit de partida da ordem")
     t.add_argument("--pasta", required=True, help="a pasta da ordem, onde a lista é gravada")

@@ -780,3 +780,32 @@ mudaria esses testes antigos; não mudei. Fica como ressalva.
 (simples ou dupla) que fecha o nome do programa conta como fim dele, no mesmo padrão (um lugar só). Testes: tem que
 barrar o push ao ramo único com o caminho entre aspas duplas no Bash, com `&` e aspas duplas e simples no PowerShell
 (inclusive `--all`); não pode barrar o push do próprio ramo com o caminho entre aspas, na cópia.
+
+### Item 4 do plano: achado 3, o formulário acha a ordem sozinho
+
+**A causa:** a K21 só sabia que a entrega era de conserto se a gerente passasse `--ordem` (`_e_conserto(None)` é falso),
+e nenhum texto ensina isso; e a rodada sem `-f partida=` não tem o trabalho "Falha na partida".
+
+**A regra, num lugar só:** a ligação ramo → ordem é a linha "Ramo:" do Cabeçalho (cada ordem tem ramo próprio, peça 9),
+lida do arquivo da ordem na pasta principal, como a trava lê (`ordens_que_contam.ordens_da_pasta`). Função nova
+`ordens_que_contam.ordens_do_ramo(raiz, pasta, ramo)` (aceita qualquer cópia: acha a pasta principal pelo git). O
+formulário (`formulario.conserto_da_entrega`) usa a ordem dada (`--ordem`, continua valendo) ou, sem ela, a ordem da pasta
+do ONDE-PAREI ligada ao ramo do pedido (o do pacote da gerente):
+- uma ordem do ramo: conserto se tem "## A regra do programa" (a leitura única, `ordem_lida`); a K21 cobra a marca;
+- ordens na pasta e nenhuma (ou mais de uma) com esse ramo, ou o git/disco falha: **pendente** (não conferido), nunca
+  passa;
+- pasta sem ordem nenhuma (trabalho de antes das ordens, como os testes antigos do formulário): não é conserto, com um
+  **aviso** que diz que a K21 não cobra a falha na partida. Escolha minha, para não mudar os testes antigos (D-605); a
+  gerente confere.
+- A rodada sem o trabalho "Falha na partida" já ficava pendente; a frase dizia "a mudança do workflow ainda não foi
+  aplicada" (velha desde `f04ca143`) e agora diz o comando: "dispare a rodada com `-f partida=<a partida do pedido>`".
+
+**Testes** (`tests/test_trava_falha_na_partida.py`, o formulário de verdade, sem `ordem=`; a resposta do GitHub é fixa):
+tem que barrar: o conserto do ramo com a rodada sem a falha na partida (pendente); a volta 2 de conserto ao lado de outra
+ordem, com BARROU (problema); o conserto entregue numa cópia de trabalho, com a ordem só na pasta principal (pendente);
+ordens na pasta e nenhuma do ramo (pendente). Não pode barrar: a ordem de construção do ramo; o conserto com PASSOU; a
+pasta sem ordem (só o aviso).
+
+**Ressalva:** esta própria ordem (`ORDEM-volta4.md`) tem "## O objetivo", e não "## A regra do programa": pela regra de
+hoje ela não é "de conserto", e a K21 não cobraria dela a falha na partida (a rodada desta volta é disparada com
+`-f partida=b9c3b643` assim mesmo, como a ordem pede).

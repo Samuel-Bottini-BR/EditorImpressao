@@ -125,3 +125,90 @@ def _entrega(tmp_path):
     r.enviar("obra-2026-10-26")
     r.escrever("tests/test_x.py", tf.TESTE_NOVO)
     return r, base, r.commit("o teste novo")
+
+
+# Volta 4 (D-1035; conferência da volta 3, achado 3): o formulário acha a ordem sozinho, pelo ramo do pedido, lida da
+# pasta principal como a trava lê; não depende mais do `--ordem`, que ninguém ensinava.
+def _cabecalho(ramo):
+    from tests.trava_ordem_de_exemplo import CAMPOS
+    return CAMPOS["Cabeçalho"].replace("`prova-2026-12-08`", f"`{ramo}`")
+
+
+def _conserto(ramo):
+    from tests.trava_ordem_de_exemplo import ordem
+    return ordem(O_objetivo=None, Cabeçalho=_cabecalho(ramo)).replace(
+        "## Onde mora", "## A regra do programa\nA soma soma.\n\n## Onde mora")
+
+
+def _construcao(ramo):
+    from tests.trava_ordem_de_exemplo import ordem
+    return ordem(Cabeçalho=_cabecalho(ramo))
+
+
+def _k21_sem_dizer_a_ordem(tmp_path, monkeypatch, ordens, marca, na_copia=False):
+    """A entrega do ramo `trabalho-x` conferida SEM `ordem=` (como a gerente roda hoje), com a rodada do GitHub fixa
+    (peça de mentira: só a resposta do GitHub; a leitura de verdade é a do registro, nos testes acima). `ordens` vão para
+    a pasta do ONDE-PAREI na pasta principal; `na_copia`: a entrega é feita numa cópia de trabalho (como no PC), onde a
+    ordem não está. Devolve os achados da D-1007 e o resultado."""
+    from regras_dos_agentes import formulario
+    from tests.test_conferencias_formulario import PASTA, gravar_pacote, pacote_de, secoes_certas, texto_de
+    r, base, commit = _entrega(tmp_path)
+    raiz = r.raiz
+    if na_copia:
+        raiz = r.criar_copia_de_trabalho(tmp_path / "copia-w", "trabalho-x")
+    for nome, texto in ordens.items():
+        (r.raiz / PASTA).mkdir(parents=True, exist_ok=True)
+        (r.raiz / PASTA / nome).write_text(texto, encoding="utf-8")
+    if ordens and not na_copia:
+        r.commit("as ordens")
+    s = secoes_certas(base, commit)
+    s["Testes"] = "GitHub: rodada 111111111, passou."
+    (raiz / PASTA).mkdir(parents=True, exist_ok=True)
+    (raiz / PASTA / "ONDE-PAREI.md").write_text(texto_de(s), encoding="utf-8")
+    git.commit_de_tudo(raiz, "ONDE-PAREI")
+    monkeypatch.setattr(github, "ler_rodada",
+                        lambda numero, repositorio: github.Rodada(numero, True, True, "x", commit, "CONFERIDO", marca))
+    monkeypatch.setattr(formulario.git, "repositorio_no_github", lambda raiz: "dono/nome")
+    resultado = formulario.conferir(raiz / PASTA / "ONDE-PAREI.md", "quebrar", raiz,
+                                    pacote=gravar_pacote(r, pacote_de(s)), consultar_github=True,
+                                    olhar_o_github_do_ramo=False)
+    return {"pendentes": [p for p in resultado.pendentes if "D-1007" in p],
+            "problemas": [p for p in resultado.problemas if "D-1007" in p]}, resultado
+
+
+@pytest.mark.parametrize("caso, onde", [
+    ("conserto do ramo, rodada sem a falha na partida", "pendentes"),
+    ("conserto do ramo numa volta, ao lado de outra ordem", "problemas"),
+    ("conserto do ramo, entregue numa cópia de trabalho", "pendentes"),
+    ("ordens na pasta, nenhuma do ramo", "pendentes"),
+])
+def test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo(tmp_path, monkeypatch, caso, onde):
+    """Conferência da volta 3, achado 3 (D-1007, 11/12/2026): a cobrança do teste que falha na partida dependia do
+    `--ordem` no formulário, que ninguém ensina; sem ele, um conserto entregava sem a "Falha na partida" e nada era
+    cobrado. Agora o formulário acha a ordem pelo ramo (a linha "Ramo:" do Cabeçalho, lida na pasta principal)."""
+    ordens, marca, na_copia = {
+        "conserto do ramo, rodada sem a falha na partida": ({"ORDEM.md": _conserto("trabalho-x")}, None, False),
+        "conserto do ramo numa volta, ao lado de outra ordem": (
+            {"ORDEM.md": _construcao("outro-ramo"), "ORDEM-volta2.md": _conserto("trabalho-x")}, "BARROU", False),
+        "conserto do ramo, entregue numa cópia de trabalho": ({"ORDEM.md": _conserto("trabalho-x")}, None, True),
+        "ordens na pasta, nenhuma do ramo": ({"ORDEM.md": _conserto("outro-ramo")}, "PASSOU", False),
+    }[caso]
+    achados, resultado = _k21_sem_dizer_a_ordem(tmp_path, monkeypatch, ordens, marca, na_copia)
+    assert achados[onde], (f"{caso}: o formulário, sem o --ordem, não cobrou a falha na partida do conserto "
+                           f"(D-1007): {resultado.explicar()}")
+
+
+@pytest.mark.parametrize("caso", ["construção do ramo, rodada sem a falha na partida",
+                                  "conserto do ramo, falha na partida que passou", "pasta sem ordem nenhuma"])
+def test_nao_pode_barrar_volta4_a_k21_sem_conserto_ou_com_a_falha_na_partida_certa(tmp_path, monkeypatch, caso):
+    """Não pode barrar: a ordem de construção (não é conserto), o conserto com "FALHA NA PARTIDA: PASSOU", e a pasta
+    sem ordem nenhuma (trabalho de antes das ordens: só um aviso, como os testes antigos do formulário)."""
+    ordens, marca = {
+        "construção do ramo, rodada sem a falha na partida": ({"ORDEM.md": _construcao("trabalho-x")}, None),
+        "conserto do ramo, falha na partida que passou": ({"ORDEM.md": _conserto("trabalho-x")}, "PASSOU"),
+        "pasta sem ordem nenhuma": ({}, None),
+    }[caso]
+    achados, resultado = _k21_sem_dizer_a_ordem(tmp_path, monkeypatch, ordens, marca)
+    assert not achados["pendentes"] and not achados["problemas"], resultado.explicar()
+    if not ordens:
+        assert any("nenhuma ordem de serviço na pasta" in a for a in resultado.avisos), resultado.explicar()

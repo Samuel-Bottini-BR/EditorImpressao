@@ -502,12 +502,14 @@ def _problema_da_rodada(rodada: github.Rodada, raiz: Path) -> str | None:
 
 
 def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Resultado,
-                     conserto: bool = False) -> None:
+                     conserto: bool = False, pedido_partida: str | None = None) -> None:
     """F11 e K21: alguma rodada citada terminou, passou e testou o último commit (ou só .md mudou depois dela).
 
     Todas as rodadas citadas em "Testes" são lidas: uma rodada antiga citada (de um commit do meio) não atrapalha, e
     a ordem em que elas aparecem não importa. Na ordem de conserto (`conserto`), a rodada também tem de trazer a marca
-    "FALHA NA PARTIDA: PASSOU" (D-1007: os testes novos falham por uma conferência no código da partida).
+    "FALHA NA PARTIDA: PASSOU" (D-1007: os testes novos falham por uma conferência no código da partida); sem o
+    trabalho "Falha na partida" (a rodada disparada sem `-f partida=`), fica pendente e diz o comando com a partida
+    do pedido (`pedido_partida`).
     """
     f11 = campos.get("F11")
     if f11 is None:
@@ -543,8 +545,8 @@ def _conferir_github(campos: dict[str, str], raiz: Path, consultar: bool, r: Res
             if conserto:                                   # D-1007: o teste do conserto falha na partida
                 f = rodada.falha_na_partida
                 if f is None:
-                    r.pendentes.append(f"a rodada {numero} não tem o trabalho \"Falha na partida\" (a mudança do "
-                                       "workflow ainda não foi aplicada) (D-1007, K21)")
+                    r.pendentes.append(f"a rodada {numero} não tem o trabalho \"Falha na partida\": dispare a rodada com "
+                                       f"`-f partida={pedido_partida or '<o commit de partida>'}` (D-1007, K21)")
                 elif f.startswith("NAO CONFERIDO"):
                     r.pendentes.append(f"a falha na partida da rodada {numero} não conferiu: {f} (D-1007, K21)")
                 elif f != "PASSOU":
@@ -692,6 +694,32 @@ def _e_conserto(ordem: Path | None) -> bool:
     return ordem_lida.ler(Path(ordem).read_bytes().decode("utf-8"), Path(ordem).name).conserto
 
 
+def conserto_da_entrega(raiz: Path, pasta_rel: str, ramo: str, dada: Path | None) -> tuple[bool | None, str | None]:
+    """(a ordem da entrega é de conserto?, o porquê de não saber). A ordem é a dada (`--ordem`) ou, sem ela, a achada
+    sozinha: a ordem da pasta do ONDE-PAREI ligada ao ramo do pedido, pela regra da trava
+    (`ordens_que_contam.ordens_do_ramo`; conferência da volta 3 da trava, achado 3: a cobrança da D-1007 dependia do
+    `--ordem`, que ninguém ensina). None = não deu para saber: a K21 fica pendente, nunca passa.
+
+    Pasta sem ordem nenhuma (trabalho de antes das ordens de serviço, como os testes antigos do formulário): não é
+    conserto, com aviso. Seguro mexer: as frases. Arriscado: o que vira "não sei" (None)."""
+    if dada is not None:
+        return _e_conserto(dada), None
+    from .trava.comum import ordens_que_contam
+    pasta = pasta_rel.rstrip("/")
+    try:
+        todas = ordens_que_contam.ordens_da_pasta(git.pasta_principal(raiz), pasta, None)
+        minhas = ordens_que_contam.ordens_do_ramo(raiz, pasta, ramo)
+    except (git.GitFalhou, OSError, UnicodeDecodeError) as erro:
+        return None, f"não deu para achar a ordem do ramo {ramo} ({erro})"
+    if not todas:
+        return False, f"nenhuma ordem de serviço na pasta {pasta}: a K21 não cobra a falha na partida (D-1007)"
+    if len(minhas) != 1:
+        quantas = "nenhuma ordem" if not minhas else f"{len(minhas)} ordens"
+        return None, (f"{quantas} da pasta {pasta} com a linha \"Ramo:\" {ramo}: não deu para saber se a entrega é de "
+                      "conserto")
+    return minhas[0].conserto, None
+
+
 def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = None, consultar_github: bool = True,
              olhar_o_github_do_ramo: bool = True, ordem: Path | None = None) -> Resultado:
     """Confere o formulário do ONDE-PAREI na etapa pedida; roda junto o porteiro das mudanças.
@@ -699,8 +727,9 @@ def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = Non
     `pacote`: o pacote que a gerente mandou; o pedido do ONDE-PAREI tem de ser igual ao dele (D-796).
     `consultar_github`: lê a rodada no GitHub (K21); sem isso, a K21 fica pendente (nunca passa calada).
     `olhar_o_github_do_ramo`: confere que o ramo está no GitHub (K18); os testes com repositório sem GitHub desligam.
-    `ordem`: o arquivo da ordem de serviço; se ela é de conserto ("## A regra do programa"), a K21 cobra a falha na
-    partida (D-1007). A leitura da ordem é a da trava (`ordem_lida`), a única.
+    `ordem`: o arquivo da ordem de serviço; sem ele, a ordem é achada sozinha pelo ramo do pedido
+    (`conserto_da_entrega`). Se ela é de conserto ("## A regra do programa"), a K21 cobra a falha na partida (D-1007).
+    A leitura da ordem é a da trava (`ordem_lida`), a única.
     """
     if etapa not in ETAPAS:
         raise ValueError(f"etapa desconhecida: {etapa}")
@@ -750,7 +779,10 @@ def conferir(onde_parei: Path, etapa: str, raiz: Path, pacote: Path | None = Non
     _conferir_conteudo(campos, tags, repo, r)
     _conferir_arquivos(campos, git.arquivos_mudados(raiz, pedido.partida), pasta_rel, r)
     _conferir_commit(campos, raiz, pasta_rel, r)
-    _conferir_github(campos, raiz, consultar_github, r, conserto=_e_conserto(ordem))
+    conserto, porque = conserto_da_entrega(raiz, pasta_rel, pedido.ramo, ordem)
+    if porque:
+        (r.avisos if conserto is False else r.pendentes).append(f"{porque} (D-1007, K21)")
+    _conferir_github(campos, raiz, consultar_github, r, conserto=bool(conserto), pedido_partida=pedido.partida)
     _conferir_perguntas(campos, s, livro, pasta, raiz, r)
     if ETAPAS.index(etapa) >= ETAPAS.index("prova"):
         _conferir_f19(campos, pasta, raiz, r)
