@@ -79,3 +79,130 @@ os parametrizados, uma por caso):
 O GitHub (rodada 48854080643) diz o mesmo tipo de falha ("falha por uma conferência na partida") para os mesmos 10
 testes; as mensagens acima eu li no PC, porque o registro do GitHub ainda não as mostra (D-1036, na Lista de espera).
 Registros: `conf-v4/antigo_test_*.log` no rascunho do conferente.
+
+## Item 5 do plano — problema novo, gambiarra, o que está ao redor e as duas escolhas do agente
+
+### Pergunta 1: faz o que foi pedido? (cada decisão da ordem)
+
+| decisão | o que ele disse | situação | prova |
+|---|---|---|---|
+| D-991 | "ok, mas essa trava nova não pode ficar ambigua" | **pela metade** | o caso comum (sem `cd`, rodando na pasta principal) e o push com o `git.exe` entre aspas agora barram (item 3); **o comando que roda na cópia e grava na pasta principal por um caminho relativo passa** → achado novo 2 |
+| D-993 | "ok" (os testes afetados; a prova é a rodada do GitHub) | cumprida | (a) só conta o dado citado no código (`testes_afetados.py:121`, `_citados_no_arquivo`); no diff da volta 3, os 12 testes do programa que só citavam um `ONDE-PAREI.md` saíram (item 3); a rodada 48854080643 lida no GitHub |
+| D-1001 | "sua sugestão" (da volta 2 em diante, agente novo) | cumprida no que se confere lendo | a volta 4 saiu de `b9c3b643` num ramo e cópia próprios (`trava-pecas-volta4-2026-12-11`); o ONDE-PAREI diz agente novo. Quem era o agente eu não tenho como conferir |
+| D-1003 | "ok" (abrir cada imagem; a trava conta as imagens) | **pela metade** | a peça 31 vê agora as imagens do antes e depois (item 3); **mas, numa cópia nova, recusa toda entrega por 269 imagens antigas que ninguém gerou** → achado novo 1 |
+| D-1007 | "ok" (o teste falha na partida por uma conferência) | cumprida para a ordem de conserto | os 10 testes novos falham em `b9c3b643` por uma conferência que descreve o defeito (item 4); o formulário cobra a marca sem `--ordem` (item 3). Ver Observação 3 (as voltas da trava são escritas como "O objetivo", e não são cobradas) |
+| D-1015 | "a opção 2, mas eu ainda vou querer usar o graphify no futuro" | cumprida | "quem lê" segue o dado gravado (item 3); a Jedi continua achando quem chama (`test_tem_que_barrar_d1015_*` passa) |
+| D-1025 (2) | "ok" (barrar também a leitura) | cumprida | `cat "<principal>/CLAUDE.md"` (caminho escrito) e `git log -1` sem `cd` (rodando na principal) são barrados (`prova_c29_v4.py`); o vizinho relativo é o achado novo 2 |
+| D-1030 | "não vai existir" (o antes e depois é o `conferencia.py`) | cumprida | o `conferencia.py` não mudou (`git diff --stat b9c3b643 caba772d`: não está); a peça 31 olha a pasta onde ele grava |
+| D-1035 | "ok" (a volta 4: os 5 achados) | cumprida, com os dois achados novos | os 5 tratados (item 3); a trava continua desligada (`.claude/settings.json` fora do diff; `test_trava_ganchos_para_ligar.py` passa) |
+| D-1036 | "pode abrir o conferente já [...] tem que mostrar a prova do erro?" | cumprida nesta conferência | a mensagem da falha de cada teste novo está no item 4, lida no código de antes |
+
+### Pergunta 2: tem problema que muda o resultado? (achados novos)
+
+#### Achado novo 1 (grave) — Com a trava ligada, a peça das imagens abertas recusaria toda entrega feita numa cópia nova
+
+- **O que ele decidiu (D-1003):** "conta as imagens da pasta do relatório contra as que o agente abriu de verdade [...] e
+  recusa a entrega se faltar alguma." Só as imagens que o trabalho gerou.
+- **O que a volta 4 fez:** a peça 31 conta as imagens de `relatorios/conferir/` da cópia "criadas depois do commit de
+  partida" (`c31_imagens_abertas.py:31-38`), supondo que as dali ficam fora do git (comentário em `:19-21`; e o
+  ONDE-PAREI, item 5: "numa cópia nova todas as pastas antigas de `relatorios/conferir/` nascem na hora do checkout
+  (só com os `.md`)").
+- **Isso não é verdade:** **269 imagens** de `relatorios/conferir/` estão guardadas no git (10 conferências de 05 e
+  06/10/2026, por exemplo `relatorios/conferir/consertos-janela-2026-10-05/verificador/prints/01b-inicio-vazia.png`;
+  `git ls-files relatorios/conferir`). Toda cópia nova é criada depois do commit de partida, e o git escreve essas 269
+  imagens na hora da criação: para o disco, todas "nasceram depois da partida".
+- **Caso concreto:**
+  - Nesta minha cópia (criada hoje às 15h59; partida `caba772d` das 15h47): `imagens_do_antes_e_depois(cópia, hora de
+    caba772d)` devolve **269 imagens**; com a partida `b9c3b643`, as mesmas 269.
+  - Pelo chamador da entrega de verdade (`prova_c31_copia_nova.py`): projeto de prova com um print antigo guardado no
+    git em `relatorios/conferir/`, ordem nova com cópia nova, o agente não gerou imagem nenhuma → **"o agente não abriu
+    1 de 1 imagens que gravou ou que o antes e depois gerou: relatorios/conferir/consertos-2026-10-05/prints/01.png"**.
+  - No projeto de verdade, com a trava ligada: o agente de qualquer ordem (até uma que não mexe em imagem) roda
+    `entregar` e é recusado por não ter aberto 269 prints de outubro. Ou abre os 269 para passar, o que tira o sentido
+    da D-1003.
+- **Por que os testes não pegaram (E13):** o projeto de prova dos testes da peça 31 não tem imagem antiga guardada em
+  `relatorios/conferir/`; o projeto de verdade tem 269. A frase do ONDE-PAREI que dá isso como certo é o erro E29, e o
+  comentário da peça é o tipo 11 da `sem-gambiarra`.
+- **O que mudaria:** contar só as imagens de `relatorios/conferir/` que o git não guarda (as que não estão em
+  `git ls-files`), e criadas depois da partida; e um teste "não pode barrar" com uma imagem antiga guardada no git ali,
+  numa cópia criada depois da partida.
+
+#### Achado novo 2 (pequeno) — Gravar na pasta principal por um caminho relativo, rodando na cópia, passa
+
+- **O que ele decidiu:** D-991, "barra o agente que [...] grave na pasta principal rodando um programa"; D-1025 (2),
+  "barra todo comando do agente que cite a pasta principal fora da cópia dele, inclusive só para ler".
+- **Caso concreto** (pelo gancho de verdade, `prova_c29_v4.py`; e pela peça com os caminhos de verdade do PC, cópia em
+  `D:/programas/EditorImpressao/.claude/worktrees/x`): começando o comando na cópia, como manda a regra,
+  - `cd <cópia> && echo x > ../../../core/filtros.py` → **passou** (grava o arquivo do programa na pasta principal);
+  - `cd <cópia> && cp nota.html ../../../relatorios/y/` → **passou**;
+  - `cd <cópia> && cat ../../../relatorios/y/ORDEM.md` → **passou** (lê a pasta principal por comando);
+  - também passaram, no projeto de prova: `Set-Content -Path ..\<principal>\core\filtros.py` (PowerShell),
+    `git --work-tree=../<principal> checkout -- .` e `tar -xf x.tar -C ../<principal>`.
+  - Já `cd ../../.. && git commit` e `git -C ../../.. push` são barrados (o próprio teste da volta 4 cobra esses dois).
+- **Por que é pequeno:** o agente tem de escrever `../../../` de propósito; o caso comum (esquecer o `cd`) está barrado.
+  É o erro E15 ("a recusa olha o jeito mais comum, e o vizinho passa"): o teste novo cobre a saída relativa pelo `cd` e
+  pelo `git -C`, e não pelo destino da gravação ou da leitura.
+- **Onde:** `c29_comando_do_agente.py:59-72` (`caminhos_fora_da_copia`) só procura o caminho absoluto da pasta
+  principal no texto; `pastas_onde_roda` só segue a pasta onde o comando roda.
+- **O que mudaria:** tratar como "cita a pasta principal" também o caminho relativo do comando que, a partir da pasta
+  onde aquela parte roda, cai na pasta principal fora da cópia (a mesma conta de `_destino`, usada nas palavras do
+  comando, e não só no `cd`).
+
+### Gambiarra (os 13 tipos da `sem-gambiarra`)
+
+- **Regra num lugar só:** confere. "A pasta onde o comando roda" é `pasta_do_comando.pastas_onde_roda`; `forma` e
+  `dentro` mudaram para lá e a peça 29 perdeu o `_forma` dela; "qual é a ordem do ramo" usa `ordens_da_pasta`, a leitura
+  da trava; `nomes_importados` e `importacoes` dividem `_modulo_do_from`. Conferi que a mudança de `importacoes` não muda
+  nada: comparei a função de antes com a de agora em todos os `.py` do projeto, com 4 pacotes diferentes (4.444
+  comparações, nenhuma diferença).
+- **Tipo 11 (comentário que diz uma coisa e o código faz outra):** o comentário da peça 31 (`:19-21`, "As imagens dali
+  ficam fora do git") — é a causa do achado novo 1.
+- **Tipo 7 (fazer só o teste passar):** as duas escolhas do agente têm essa forma (abaixo); nenhuma das duas tem caso
+  concreto hoje, por isso estão em Observações.
+- **Tipo 1, sem efeito hoje:** `PASTA_DO_ANTES_E_DEPOIS = "relatorios/conferir"` (`c31:22`) é cópia do
+  `conferencia.PASTA_CONFERIR`, sem teste que ligue os dois (Observação 5).
+- Nenhum desvio para um caso, nenhum erro engolido: a cópia que não existe e o `cwd` ilegível viram recusa.
+
+### As duas escolhas do agente (a ordem pediu para dizer se deixam passar algum erro da tabela)
+
+1. **A entrada sem `cwd` confere só o texto** (`c29:75-85`, `entrada_do_gancho.py` docstring). Deixaria passar o E15 e o
+   E20 inteiros (é o achado 1 da volta 3 de volta: `git add -A && git commit -m x` e `git push` sem `cwd` **passam**,
+   rodei). Mas só se o Claude Code mandar o comando sem o `cwd`, e a documentação dos ganchos diz que o `cwd` é campo
+   comum de toda entrada ("Current working directory when the hook is invoked"; todos os exemplos de entrada trazem).
+   Sem caso concreto: Observação 1. A forma é a do tipo 7 ("para não mudar os testes antigos da peça"); o lado seguro
+   (barrar sem `cwd`) faz falhar o teste antigo `test_nao_pode_barrar_d991_o_push_do_proprio_ramo_a_copia_o_python_e_a_gerente`
+   (manda o comando sem `cwd`), e mudar teste antigo pede o "sim" do Samuel (D-605).
+2. **A pasta sem nenhuma ordem passa com aviso** (`formulario.py`, `conserto_da_entrega`). Deixaria passar o E10/E11 (um
+   conserto entregue sem cobrar a falha na partida) só se o ONDE-PAREI de um conserto estiver numa pasta sem nenhuma
+   ordem. Com as ordens de hoje, o ONDE-PAREI fica no Pode mexer, na pasta da ordem (como nesta e na volta 4); não achei
+   caso concreto. Observação 2.
+
+### O que está ao redor (a lista da gerente contra a do agente)
+
+- A lista da gerente (`ao-redor-caba772d.txt`): 54 testes afetados, 46 lugares que chamam, 45 que leem. A do agente é a
+  tabela "Caminho e função" (5 caminhos). A do agente não cita o porteiro, e a da gerente cita (`porteiro.py::k06`,
+  `k07`, `k16_codigo`, `k24`, que usam `importacoes`, refeita): conferi que `importacoes` dá o mesmo resultado (acima) e
+  `test_conferencias_codigo.py` passa (122).
+- Testei cada arquivo de teste da lista, um por vez (item 2): todos passam, menos o do porteiro ligado no PC
+  (Observação 9).
+- "Quem lê": os 45 lugares são todos por `conferencias_excecoes.json`, puxados porque `__main__.principal` mudou (só o
+  texto de ajuda do `--ordem`) e ela chama a função que grava esse arquivo. Os leitores (`excecoes`, `juiz`,
+  `montar_pacote`, `porteiro_mudancas`, `protecao`, `tabela_arquivos`) têm os testes `test_conferencias_*`, que passam.
+  Observação 6.
+- **Teste antigo enfraquecido por fora (D-994):** procurei nas peças mudadas. Os testes antigos da peça 29 mandam o
+  comando sem `cwd` e continuam conferindo o texto, como antes; os do formulário, sem ordem na pasta, continuam sem
+  cobrar a falha na partida, como antes; os da peça 31 continuam com as imagens da pasta da ordem. Nenhum ficou mais
+  fraco.
+
+### Os erros possíveis da ordem, conferidos na entrega
+
+- **Achados:** E16, E13, E29 e o tipo 11 (achado novo 1); E15 (achado novo 2).
+- **Não achados:** E02 (nada além dos 5; a recusa da cópia que não existe e do `cwd` ilegível seguem o "o que não se lê
+  não passa" que a trava já usa); E05 (as regras num lugar só; a pasta do `conferencia.py` copiada é Observação 5); E08
+  (nenhuma peça só vigia outra); E10 e E11 (cada proteção nova tem um "tem que barrar" que falha se ela for desligada:
+  item 4); E12 (os testes usam o gancho, o git e a Jedi de verdade; a resposta do GitHub fixa nos testes da K21 está na
+  lista de peças de mentira, com a prova de verdade na rodada); E14 (não acreditei no ONDE-PAREI: repeti as provas,
+  rodei os testes no código de antes, li a rodada no GitHub; foi assim que achei o achado novo 1); E20, E21, E22 (nenhuma
+  janela, nenhum agente; ver Ressalvas); E23 (os 8 commits "Item N do plano"); E27 (nenhuma pergunta); E31 (nenhuma regra
+  contra outra); C0-ag-1 (o ONDE-PAREI tem a leitura); C1-ag-1 (nenhum teste antigo mudou: só linhas novas nos 4
+  arquivos de teste); C2-conf-1, C2-conf-2 (cada achado tem caso rodado).
