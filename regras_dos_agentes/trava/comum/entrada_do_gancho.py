@@ -58,12 +58,15 @@ class Entrada:
     agent_id: str | None = None                    # presente quando quem chama é um agente (documentação dos ganchos)
     agent_type: str | None = None
     retomado: str | None = None                    # o agente que o SendMessage retoma (o `to`), na volta 1 (D-1001)
+    cwd: str | None = None                         # a pasta de quem chama, no comando (documentação dos ganchos: `cwd`)
     dados: dict = field(default_factory=dict)      # o tool_input inteiro
 
 
 def ler(entrada_json: str) -> Entrada:
     """Lê o JSON do gancho (documentação dos ganchos do Claude Code: `hook_event_name`, `tool_name`, `tool_input`,
-    `agent_id`, `agent_type`). `EntradaIlegivel` se não for JSON, ou se faltar o que aquele momento precisa."""
+    `agent_id`, `agent_type`, e, no comando, `cwd`). `EntradaIlegivel` se não for JSON, ou se faltar o que aquele
+    momento precisa. O `cwd` que falta fica None (a peça 29 confere então só o texto do comando, como antes da volta 4:
+    a documentação diz que o Claude Code sempre o manda; ressalva da volta 4)."""
     try:
         e = json.loads(entrada_json)
     except (TypeError, ValueError) as erro:
@@ -93,7 +96,10 @@ def ler(entrada_json: str) -> Entrada:
         comando = dados.get("command")
         if not isinstance(comando, str):
             raise EntradaIlegivel(f"o pedido de {ferramenta} veio sem o comando")
-        return Entrada(COMANDO, ferramenta, texto=comando, dados=dados, **agente)
+        cwd = e.get("cwd")                         # "Current working directory when the hook is invoked" (D-991, volta 4)
+        if cwd is not None and (not isinstance(cwd, str) or not cwd.strip()):
+            raise EntradaIlegivel(f"o pedido de {ferramenta} veio com a pasta (cwd) que não se lê")
+        return Entrada(COMANDO, ferramenta, texto=comando, dados=dados, cwd=cwd, **agente)
     if ferramenta in FERRAMENTAS_DE_RETOMAR:
         texto = json.dumps(dados, ensure_ascii=False).replace("\\n", "\n")
         if not any(LINHA_DA_ORDEM.search(l) for l in texto.splitlines()):

@@ -77,3 +77,79 @@ def test_nao_pode_barrar_d991_a_copia_dentro_da_pasta_principal():
     raiz, copia = "D:/programas/EditorImpressao", "D:/programas/EditorImpressao/.claude/worktrees/x"
     assert c29.caminhos_fora_da_copia("cd /d/programas/EditorImpressao/.claude/worktrees/x && ls", raiz, copia) == []
     assert c29.caminhos_fora_da_copia("cd /d/programas/EditorImpressao/.claude/worktrees/y && ls", raiz, copia)
+
+
+# Volta 4 (D-1035; conferência da volta 3, achado 1): a pasta onde o comando roda. O agente começa na pasta da conversa
+# principal e o `cd` não dura de um comando para o outro (documentação dos agentes); o gancho traz essa pasta no `cwd`.
+COMANDOS_DO_CONFERENTE = [("Bash", "git add -A && git commit -m x"), ("Bash", "git push"),
+                          ("Bash", "echo x > core/filtros.py"),
+                          ("PowerShell", "Set-Content -Path core\\filtros.py -Value x"),
+                          ("Bash", "python -m pip install --upgrade numpy")]
+
+
+def _comando_em(p, comando, cwd, ferramenta="Bash"):
+    """O comando de um agente pelo gancho de verdade, com o `cwd` que o Claude Code manda (documentação dos ganchos)."""
+    entrada = {"hook_event_name": "PreToolUse", "tool_name": ferramenta, "tool_input": {"command": comando},
+               "agent_id": "ag-1", "agent_type": "implementador", "cwd": str(cwd)}
+    return trava.gancho(json.dumps(entrada), p.raiz)
+
+
+@pytest.mark.parametrize("ferramenta,comando", COMANDOS_DO_CONFERENTE)
+def test_tem_que_barrar_volta4_comando_sem_cd_rodando_na_pasta_principal(p, ferramenta, comando):
+    """Conferência da volta 3, achado 1 (D-991, 11/12/2026): o agente que esquece de entrar na cópia grava e manda trabalho
+    direto da pasta principal sem ser barrado, porque a peça 29 só olhava o texto do comando."""
+    codigo, _, erro = _comando_em(p, comando, p.raiz, ferramenta)
+    assert codigo == 2 and "conferência 29" in erro and "roda na pasta principal" in erro, (
+        f"o agente rodou {comando!r} na pasta principal (cwd), fora da cópia dele, e a trava deixou: {codigo} {erro}")
+
+
+@pytest.mark.parametrize("ferramenta,comando", COMANDOS_DO_CONFERENTE)
+def test_nao_pode_barrar_volta4_os_mesmos_comandos_na_copia_da_ordem(p, ferramenta, comando):
+    """Os mesmos comandos, rodando na cópia da ordem: com o `cd` no começo (o agente começa na pasta principal), ou com o
+    `cwd` já na cópia."""
+    entrar = f"cd \"{p.copia}\" && " if ferramenta == "Bash" else f"Set-Location \"{p.copia}\"; "
+    for texto, cwd in ((entrar + comando, p.raiz), (comando, p.copia)):
+        codigo, _, erro = _comando_em(p, texto, cwd, ferramenta)
+        assert codigo == 0, f"{texto!r} (cwd {cwd}) foi barrado: {erro}"
+
+
+@pytest.mark.parametrize("comando,ferramenta", [
+    ("pushd \"{copia}\" && popd && git commit -qm x", "Bash"),
+    ("(cd \"{copia}\" && git status) && git commit -qm x", "Bash"),
+    ("cd \"{copia}\" && cd - && git commit -qm x", "Bash"),
+    ("bash -c \"git commit -qm x\"", "Bash"),
+    ("Push-Location \"{copia}\"; Pop-Location; Set-Content a.txt x", "PowerShell"),
+])
+def test_tem_que_barrar_volta4_os_vizinhos_do_cd_que_voltam_para_a_pasta_principal(p, comando, ferramenta):
+    """Achado 1, os vizinhos (E15): o comando que entra na cópia e volta para a pasta principal (`popd`, o fim do
+    subshell, `cd -`), ou um shell de dentro rodando lá, também é barrado."""
+    texto = comando.format(copia=p.copia)
+    codigo, _, erro = _comando_em(p, texto, p.raiz, ferramenta)
+    assert codigo == 2 and "roda na pasta principal" in erro, (
+        f"{texto!r} termina rodando na pasta principal e a trava deixou: {codigo} {erro}")
+
+
+def test_tem_que_barrar_volta4_saindo_da_copia_por_caminho_relativo_ou_para_pasta_que_nao_se_sabe(p):
+    """Achado 1: saindo da cópia para a pasta principal por um caminho relativo (`cd ../<principal>`, `git -C`), e o `cd`
+    para uma pasta que não dá para saber (variável, conta): barrados, como o Claude Code faz no isolamento das cópias
+    ("whose working directory it can't verify")."""
+    relativo = f"../{p.raiz.name}"
+    for texto, motivo in ((f"cd {relativo} && git commit -qm x", "roda na pasta principal"),
+                          (f"git -C {relativo} commit -qm x", "roda na pasta principal"),
+                          ("cd \"$(git rev-parse --show-toplevel)\" && git push", "não deu para saber"),
+                          ("cd $PASTA && git push", "não deu para saber")):
+        codigo, _, erro = _comando_em(p, texto, p.copia)
+        assert codigo == 2 and motivo in erro, f"{texto!r} (cwd na cópia) passou: {codigo} {erro}"
+
+
+def test_nao_pode_barrar_volta4_o_que_so_parece_mudar_de_pasta(p, tmp_path):
+    """Não pode barrar: o texto de um heredoc (não é comando), uma pasta fora da pasta principal, e a pasta vizinha de
+    nome parecido (`copia-prova` não está dentro de `copia`)."""
+    fora = tmp_path / "rascunho"
+    fora.mkdir()
+    for texto, cwd in ((f"cat > nota.txt <<'FIM'\ncd ../{p.raiz.name}\nFIM\ngit commit -qm x", p.copia),
+                       (f"cd \"{fora}\" && python prova.py", p.raiz),
+                       ("git status", p.copia)):
+        codigo, _, erro = _comando_em(p, texto, cwd)
+        assert codigo == 0, f"{texto!r} (cwd {cwd}) foi barrado: {erro}"
+

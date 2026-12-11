@@ -721,3 +721,54 @@ Nada muda para o Kaique nem no PDF: nenhum arquivo do programa dele muda. Muda s
 quando a trava for ligada: o comando de agente rodando fora da cópia dele passa a ser barrado; a entrega de conserto
 passa a cobrar a falha na partida sem precisar de opção; as imagens do antes e depois passam a contar; a lista "ao redor"
 fica menor e certa.
+
+### Item 2 do plano: achado 1 (o grave), a peça 29 olha a pasta onde o comando roda
+
+**O que li da documentação (11/12/2026):**
+- Ganchos (https://code.claude.com/docs/en/hooks), campos comuns da entrada: "`cwd` | Current working directory when
+  the hook is invoked"; e "`cwd` follows Claude: the `cwd` field in the hook's input JSON is the worktree root after
+  Claude enters a worktree, and the new directory after Claude runs `cd`." O exemplo de entrada do PreToolUse do Bash
+  traz `"cwd"` ao lado de `tool_input.command`. A página não diz, com todas as letras, qual `cwd` vem no gancho de um
+  agente; diz que os ganchos de ferramenta de um agente rodam "the same configured hooks as in the main conversation",
+  com o `agent_id` e o `agent_type`. PowerShell: "The fields match the Bash tool, with the command string in `command`".
+- Agentes (https://code.claude.com/docs/en/sub-agents): "A subagent starts in the main conversation's current working
+  directory. Within a subagent, `cd` commands don't persist between Bash or PowerShell tool calls". Então, no gancho
+  de um agente, o `cwd` é a pasta da conversa principal (no PC, a pasta principal), e só o `cd` do próprio comando muda
+  onde ele roda.
+- Cópias de trabalho (https://code.claude.com/docs/en/worktrees, "How Claude Code enforces isolation"): o próprio Claude
+  Code, num agente isolado, barra "a Bash, PowerShell, or Monitor command whose working directory resolves to the main
+  checkout, or whose working directory it can't verify stays outside it", e o `git -C`/`cd` para a pasta principal; e
+  diz o que escapa: "Without git: the command writes files there, such as with `cp`", e "inside a script, or when the
+  command works out the path as it runs". Segui a mesma regra (a pasta que não se sabe barra).
+
+**A causa:** a peça 29 só olhava o texto do comando (`e.texto`); a entrada do gancho não lia o `cwd`. A ordem de antes
+mandou barrar o comando que cita a pasta principal, sem pensar que o agente começa dentro dela (D-1035).
+
+**A regra, num lugar só:** `trava/comum/pasta_do_comando.py`, `pastas_onde_roda(comando, cwd)`: a pasta onde roda cada
+parte do comando que faz alguma coisa, começando no `cwd` e mudada por cada `cd`, `chdir`, `pushd`/`popd`,
+`Set-Location`/`sl`/`Push-Location`/`Pop-Location`, `cd -`, o fim de um subshell `( ... )`, o shell de dentro
+(`bash -c`, `sh -c`, `powershell -Command`, `cmd /c`) e o `git -C <pasta>`. O texto de um heredoc (`<<FIM`) e de um
+texto do PowerShell (`@'`...`'@`) não conta como comando. `cd` para variável ou conta (`$X`, `$(...)`, `%X%`) = pasta que
+não se sabe. A regra "caminho dentro de pasta" (`dentro`) e a forma do caminho (`forma`) mudaram para lá; a peça 29
+usa as duas (o `_forma` dela saiu: era a mesma conta).
+
+**A peça 29** (item 3 de `BARRA`): barra o comando de agente com alguma parte rodando na pasta principal e fora da
+cópia da ordem dele (a outra cópia em `.claude/worktrees/` também), e o que não dá para saber onde roda. Não separa
+"grava" de "lê": um comando rodando na pasta principal é barrado mesmo que só leia, como a D-1025 (2) já decidiu para o
+comando que cita a pasta (separar ler de gravar num comando qualquer não tem jeito exato; o Claude Code também não
+separa). A mensagem diz o que fazer: "comece o comando com `cd "<a cópia>" &&`".
+
+**Escolha minha, para a gerente conferir:** se a entrada vem **sem** `cwd`, a pasta de antes do primeiro `cd` não se sabe
+e não conta (a peça confere o texto e as pastas depois de um `cd` com caminho escrito). Por quê: a documentação diz que
+o Claude Code sempre manda o `cwd` (é campo comum de toda entrada), e os testes antigos da peça (D-605) mandam o
+comando sem `cwd` e esperam que o push do próprio ramo passe. Barrar a entrada sem `cwd` seria o lado seguro, mas
+mudaria esses testes antigos; não mudei. Fica como ressalva.
+
+**Testes (em `tests/test_trava_c29_comando_do_agente.py`, pelo gancho de verdade, com o `cwd` na entrada):**
+- tem que barrar: os 5 comandos da prova do conferente rodando na pasta principal (`git add -A && git commit -m x`,
+  `git push`, `echo x > core/filtros.py`, `Set-Content -Path core\filtros.py -Value x` no PowerShell,
+  `python -m pip install --upgrade numpy`); os vizinhos que entram na cópia e voltam (`pushd`/`popd`, o subshell,
+  `cd -`, `bash -c`, `Push-Location`/`Pop-Location`); a saída da cópia por caminho relativo (`cd ../<principal>`,
+  `git -C ../<principal>`); o `cd` para pasta que não se sabe;
+- não pode barrar: os mesmos 5 comandos na cópia (com `cd "<cópia>" &&`, com `Set-Location "<cópia>";`, ou com o `cwd`
+  já na cópia); o heredoc com `cd` no texto; uma pasta fora da pasta principal; a pasta de nome parecido.
