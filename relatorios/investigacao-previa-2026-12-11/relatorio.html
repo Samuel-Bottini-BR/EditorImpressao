@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A prévia que não acompanha o PDF: investigação (11/12/2026)</title>
+<title>A prévia que não acompanha o PDF: investigação completa (11/12/2026)</title>
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -62,44 +62,108 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </style>
 </head>
 <body>
-<h1>A prévia que não acompanha o PDF: investigação (11/12/2026)</h1>
-<p>Feita pela gerente, a pedido do Samuel ("faça você mesmo a investigação"). Só leitura do código e o programa de verdade rodando escondido, numa cópia do livro e com uma pasta de dados separada. Nenhum arquivo do programa mudou.</p>
-<h2>O que se descobriu, em uma frase</h2>
-<p><strong>As miniaturas (a tira de baixo e a grade "Todas as páginas") mostram a folha como veio do PDF, só girada e dividida.</strong> Elas só mostram "como sai" quando a página foi movida ou redimensionada. Filtro, "Tirar o fundo", corte, endireitar, margens e "deixar em branco" nunca aparecem nelas.</p>
-<h2>A prova (refeito no programa)</h2>
-<p>Siebmacher, cópia do livro, livro novo, sem o Automático. Na página 11 foi clicado o cartão "Preto e branco"; na página 13, "Tirar o fundo". Nos dois casos a prévia grande (que é a imagem do PDF reduzida) mudou, e a miniatura continuou com o papel velho.</p>
+<h1>A prévia que não acompanha o PDF: investigação completa (11/12/2026)</h1>
+<p>Feita pela gerente, a pedido do Samuel ("faça você mesmo a investigação"; depois "Ok, pode fazer a investigação aí"). Foi lido o código e o programa de verdade rodou escondido, numa cópia do Siebmacher, com uma pasta de dados separada. <strong>Nenhum arquivo do programa mudou.</strong></p>
+<h2>Em uma frase</h2>
+<p><strong>O programa desenha a mesma página em nove lugares, e só dois deles usam a mesma conta do PDF.</strong> Os outros mostram a folha crua ou usam uma conta mais simples. Por isso a tela "às vezes" não bate com o PDF: depende de onde você está olhando.</p>
+<h2>Os nove lugares que desenham a página</h2>
+<table>
+<thead>
+<tr>
+<th>onde você vê</th>
+<th>o que mostra hoje</th>
+<th>igual ao PDF?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A página grande da área de trabalho</td>
+<td>a página pela conta do PDF (e depois a própria imagem do PDF diminuída)</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>O PDF que sai</td>
+<td>a conta do PDF</td>
+<td>é a régua</td>
+</tr>
+<tr>
+<td>A tela cheia dos filtros</td>
+<td>a conta do PDF</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>As miniaturas da tira de baixo</td>
+<td>a folha crua, só girada e dividida; a página pronta só se ela foi movida</td>
+<td><strong>não</strong> (refeito hoje)</td>
+</tr>
+<tr>
+<td>A grade "Todas as páginas"</td>
+<td>a mesma imagem das miniaturas</td>
+<td><strong>não</strong> (refeito hoje)</td>
+</tr>
+<tr>
+<td>As figurinhas dos outros filtros no painel Filtro</td>
+<td>uma conta mais simples, sem corte, sem marcação e sem várias caixinhas</td>
+<td><strong>não</strong> (refeito hoje)</td>
+</tr>
+<tr>
+<td>O "comparar" da tela grande</td>
+<td>a mesma conta simples das figurinhas</td>
+<td><strong>não</strong> (lido no código)</td>
+</tr>
+<tr>
+<td>A imagem da ferramenta Cortar</td>
+<td>a página sem filtro, de propósito (para o corte não andar sozinho)</td>
+<td>escolha antiga</td>
+</tr>
+<tr>
+<td>O "antes" do Automático</td>
+<td>a folha crua, de propósito: você decidiu em 30/10 "o antes é sem filtro e sem cortar sem nada"</td>
+<td>escolha sua</td>
+</tr>
+</tbody>
+</table>
+<p>Ficam de fora, porque mostram o PDF de entrada de propósito: o livro aberto na tela inicial e o folhear ao lado das opções.</p>
+<h2>O que foi refeito no programa (com print)</h2>
+<p><strong>1. As miniaturas e a grade.</strong> Siebmacher, página 11 ("Preto e branco") e página 13 ("Tirar o fundo"): a página grande mudou e a miniatura continuou com o papel velho.</p>
 <p><img alt="" src="prints/resumo-siebmacher-p11-pb.png" /></p>
 <p><img alt="" src="prints/resumo-siebmacher-p13-fundo.png" /></p>
-<p>Abri 10 de 10 imagens: as 8 de <code>prints/</code> (prévia e miniatura, antes e depois, nas duas páginas) e os 2 resumos.</p>
-<h2>A causa</h2>
+<p><strong>2. As figurinhas dos filtros.</strong> Siebmacher, página 11, com "Igualar a luz" ligado. A figurinha do "Melhorar" promete uma página; ao clicar nela, sai outra (sem o corte da borda e com o desenho diferente).</p>
+<p><img alt="" src="prints/resumo-figurinha-melhorar.png" /></p>
+<p>Abri 14 de 14 imagens: as 8 da prévia e da miniatura, as 3 das figurinhas e os 3 resumos.</p>
+<h2>O que ainda é só leitura do código (não refeito hoje)</h2>
 <ul>
-<li>A tira guarda a folha crua de cada página e só a troca pela página pronta numa condição: "a página sai movida, redimensionada ou numa folha escolhida".</li>
-<li>O conserto de 07/11 (Lusíadas, página 5) fez exatamente isso: ligou a página pronta <strong>só para a página movida</strong>. Os outros caminhos (filtro, fundo, corte, endireitar, margens, em branco) ficaram com a folha crua. Por isso o mesmo defeito voltou em 14/11 com o "Tirar o fundo".</li>
-<li>A grade "Todas as páginas" usa a mesma imagem da tira: o mesmo defeito.</li>
-<li><strong>Gaveta: gambiarra</strong> (conserto só no caminho onde o defeito apareceu) <strong>e capacidade que falta</strong> (a miniatura nunca foi feita para mostrar a página pronta).</li>
+<li><strong>O filtro aceso:</strong> em uns 20 lugares a tela mostra o filtro gravado na página, e o PDF usa o que vale de verdade (sem "Limpar a folha" e sem filtro escolhido à mão, a página sai em Original).</li>
+<li><strong>A página grande velha:</strong> ela só se refaz quando uma lista feita à mão, de umas 25 opções, muda, ou quando uma limpeza à parte é chamada. Toda mudança feita numa página passa por uma peça só, que faz essa limpeza; nos casos refeitos ela acompanhou. O risco fica nos caminhos que não passam por essa peça.</li>
+<li><strong>As marcações por cima na prévia do Automático (29/10):</strong> não refeito.</li>
 </ul>
-<h2>O que mais a vistoria leu no código e ainda não foi refeito</h2>
+<h2>Por que acontece (a causa)</h2>
+<p>Cada lugar da tela ganhou o seu jeito de desenhar, um de cada vez, e cada conserto tapou o lugar onde o defeito apareceu. O conserto de 07/11 (Lusíadas 5) ligou a página pronta só para a página movida; o defeito voltou em 14/11 com o "Tirar o fundo". <strong>Gaveta: gambiarra</strong> (a mesma regra escrita em vários lugares e consertos só no caminho do defeito) <strong>e capacidade que falta</strong> (as miniaturas nunca foram feitas para mostrar a página pronta).</p>
+<h2>Como outros programas fazem</h2>
 <ul>
-<li><strong>As figurinhas dos filtros e o "comparar" da tela grande</strong> usam uma conta mais simples que a do PDF: não mostram a gravura marcada nem o "Só as letras".</li>
-<li><strong>O filtro aceso</strong> na tela é o gravado, não o que vale no PDF (em uns 20 lugares).</li>
-<li><strong>A prévia grande</strong> se refaz por uma lista à mão de umas 25 opções, mais uma limpeza à parte. Toda mudança feita numa página passa por uma peça só, que limpa a prévia daquela página; por isso, nos casos refeitos, a prévia grande acompanhou. O risco fica nos caminhos que não passam por essa peça.</li>
+<li><strong>PhotoCraft</strong> (cópia aberta do Photoshop, escrita em Rust, licença MIT/Apache, ainda instável): um motor de desenho só; os ajustes ficam como camadas que não estragam a imagem; cada camada guarda o seu resultado, e só o que mudou é desenhado de novo; as miniaturas pegam a imagem desse mesmo motor, por um contador que diz quando ela ficou velha; arquivos grandes usam uma versão diminuída para as miniaturas.</li>
+<li><strong>GIMP</strong> (motor GEGL, código aberto): cada ajuste é um passo de uma corrente; a tela usa versões diminuídas da mesma imagem, e o motor sabe qual pedaço ficou velho.</li>
+<li><strong>O que os dois têm em comum:</strong> um motor só desenha tudo; a tela é uma versão menor do mesmo desenho; o programa sabe sozinho o que ficou velho. É o oposto do nosso (nove lugares, lista à mão).</li>
 </ul>
-<h2>Os seus 6 casos</h2>
+<h2>Os jeitos de consertar</h2>
 <ol>
-<li>Margens iguais no Automático (30/10): consertado em 02/11; o "depois" do Automático usa o mesmo caminho do "Rodar".</li>
-<li>Caderno da etapa 7 sem divisão (02/11): consertado em 04/11, pela lista das páginas depois do pedido.</li>
-<li>Lusíadas 5 (07/11): consertado só para a página movida (ver a causa).</li>
-<li>Siebmacher, miniaturas com papel velho (14/11): <strong>refeito hoje: acontece</strong>.</li>
-<li>O "antes" do Automático com o papel velho (14/11): <strong>é escolha, não defeito.</strong> Em 30/10 você decidiu "o antes é sem filtro e sem cortar sem nada". Pergunta: continua assim?</li>
-<li>Marcações por cima na prévia do Automático (29/10): não refeito hoje.</li>
+<li><strong>Consertar caminho por caminho:</strong> tapar as miniaturas agora, as figurinhas depois. Barato, mas é o que já falhou: o próximo buraco aparece noutro lugar.</li>
+<li><strong>Avisar em vez de desenhar:</strong> marcar a miniatura que não acompanha. Honesto, mas não conserta.</li>
+<li><strong>A miniatura tirada do próprio PDF:</strong> sempre certo, mas lento (cada mudança desenharia a página grande).</li>
+<li><strong>Um motor de desenho só (o jeito grande):</strong> o desenho do PDF vira a função única; cada lugar da lista acima troca o seu desenho próprio por ela, um por vez; o motor descobre sozinho quando um desenho ficou velho, olhando tudo o que a página tem, em vez da lista à mão.</li>
 </ol>
+<h2>O que um programador sênior faria (a minha sugestão)</h2>
+<ol>
+<li><strong>Primeiro a prova:</strong> um teste que faz cada tipo de mudança (filtro, fundo, corte, endireitar, margens, em branco, mover, Automático) e confere que a miniatura, a grade, as figurinhas e o "comparar" ficam iguais ao PDF diminuído. Hoje ele falha e mostra todos os buracos de uma vez; depois, impede que voltem.</li>
+<li><strong>Depois o jeito 4, um lugar por vez:</strong> primeiro o motor nasce do desenho do PDF (o PDF tem de sair idêntico); depois as miniaturas e a grade (o defeito que você mais vê); depois as figurinhas e o "comparar"; depois o filtro aceso; por último o Automático. Cada troca com o PDF idêntico, a velocidade medida, um conferente novo e o seu teste.</li>
+<li><strong>Python</strong>, como o resto do programa: a conta pesada já é feita pelo OpenCV por dentro.</li>
+<li><strong>O ponto delicado é a velocidade:</strong> desenhar as miniaturas de 300 páginas por trás. Como o PhotoCraft, o desenho das miniaturas seria pequeno, em fila, e guardado, para não pesar.</li>
+</ol>
+<p><strong>Ficam como estão (escolhas antigas, a confirmar com você no plano):</strong> a imagem do Cortar sem filtro e o "antes" do Automático cru.</p>
+<h2>Achado à parte: a trava</h2>
+<p>A trava, ligada hoje, barrou o ajudante que lê páginas da internet (ele não é agente do projeto e não tem ordem de serviço). A leitura foi feita pela busca. Anotado na Lista de bugs, para o conserto da trava.</p>
 <h2>O que você escolhe</h2>
-<ol>
-<li><strong>Pequena:</strong> a miniatura passa a usar a prévia grande quando ela já existe (páginas que você visitou). As páginas não visitadas continuam cruas. Custo baixo; resolve só em parte.</li>
-<li><strong>Média (minha sugestão):</strong> a miniatura de toda página passa a ser a página como sai, desenhada pequena, por trás, pela mesma conta do PDF, para qualquer mudança (filtro, fundo, corte, endireitar, margens, em branco, movida). É uma regra só, num lugar só, no lugar da regra "só a movida". A tira e a grade ficam iguais ao PDF. Custo médio; precisa medir para não deixar o programa mais lento.</li>
-<li><strong>Grande (a raiz inteira):</strong> uma receita por página, um desenhista só e a comparação da receita inteira, como os programas de imagem fazem. Junta a prévia, as miniaturas, as figurinhas, o "comparar", o Automático e o PDF numa conta só. Fecha também os outros pontos acima. Custo alto e mexe em muita coisa.</li>
-</ol>
-<p>Nada do que já funciona muda nesta investigação.</p>
-<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 17:54</p>
+<p>O jeito 4 com a prova primeiro, um lugar por vez (minha sugestão), ou outro dos jeitos acima. Depois da escolha vem o plano completo, com a sua aprovação antes de qualquer código. Nada do que já funciona muda nesta investigação.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 18:28</p>
 </body>
 </html>
