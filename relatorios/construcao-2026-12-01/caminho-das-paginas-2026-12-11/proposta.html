@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O caminho das 32 páginas de teste: a proposta (volta 1)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>O caminho de cada uma das 32 páginas de teste: a proposta (volta 1)</h1>
+<p>Pesquisador, 11/12/2026. Só proposta: nada foi gravado na lista das páginas de teste nem no programa. A volta 1 refaz a
+primeira versão depois de o Samuel dizer "não estão prontas já? a gente milhares eu acho de testes com folhas": antes de
+perguntar, procurei o que ele já respondeu sobre cada página.</p>
+<h2>Em poucas linhas</h2>
+<ul>
+<li><strong>O que é:</strong> para cada página de teste, quais etapas do painel Automático ela atravessa, na ordem do livro novo
+  (Dividir folhas ao meio → Endireitar folhas tortas → Cortar as bordas → Limpar a folha, com qual filtro → Gravuras e
+  fotos → Margens iguais), cada uma com a fonte.</li>
+<li><strong>Filtro:</strong> 9 páginas já tinham o filtro escrito na lista. Das outras 23, <strong>achei resposta dele em 17</strong>: em 4 ele
+  escolheu entre opções, em 9 ele aprovou a página num filtro ("Está bom" / "BOM"), e em 4 há o indício de que o
+  projeto dele daquele livro estava em Preto e branco. <strong>Ficam 6 sem nada</strong> (Palatino 57, Horas 14, Boécio 3, 7 e 22,
+  Marial 7): essas vão como pergunta, com a sugestão tirada da regra do próprio Kaique.</li>
+<li><strong>Passo que a página não precisa:</strong> ele já respondeu em 09/12 ("tem paginas que não precisam do passo dividir ou
+  cortar"; regra decidida: "nem passo a mais nem a menos"). Por isso o Dividir sai das 32 e o Cortar sai das 6 páginas
+  sem borda nem sombra de scanner (as 5 do Opus Majus e o Boécio 3).</li>
+<li><strong>Margem da costura (Graduale 222 e 223):</strong> já respondido. A costura de cada lado é feita em "Montar para imprimir"
+  (decisão de 14/10); o caminho fica com Margens iguais, que ele aprovou em 22/10.</li>
+<li><strong>O que fica fora das etapas</strong> (endereço do site, folha A4, seleção à mão): já resolvido pelos fatos; fica fora do
+  caminho (ver no fim).</li>
+<li><strong>A forma da gravura do Opus Majus 20:</strong> já respondido em 30/09 e 01/10: a página da estátua usa "foto" (contorno
+  retangular).</li>
+<li><strong>Abri 32 de 32</strong> imagens na primeira versão (cada uma com a ferramenta de ler arquivo).</li>
+</ul>
+<h2>A tabela (uma linha por página)</h2>
+<p>L = ligada · D = desligada · "?" = pergunta ao Samuel. A letra entre colchetes diz de onde veio o filtro:
+<strong>[lista]</strong> escrito na lista das páginas de teste; <strong>[escolheu]</strong> ele escolheu entre opções; <strong>[aprovou]</strong> ele aprovou
+a página nesse filtro; <strong>[indício]</strong> o projeto dele daquele livro estava nesse filtro.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Dividir</th>
+<th>Endireitar</th>
+<th>Cortar</th>
+<th>Limpar a folha (filtro)</th>
+<th>Gravuras e fotos</th>
+<th>Margens iguais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palatino 5</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro [aprovou]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 9</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco + Só as letras, "Guardar tudo" [escolheu]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 10</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 57</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Palatino 66</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Palatino 67</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Marial 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>D</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Graduale 221</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Graduale 222</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco + Só as letras, "Guardar a tinta forte" [escolheu]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Graduale 223</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 11</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco + Só as letras, "Guardar a tinta forte" [escolheu]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 13</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco + Só as letras, "Guardar a tinta forte" [escolheu]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 14</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Horas 26</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Horas 27</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Horas 47</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Escola 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [aprovou]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Escola 35</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Mágico pro [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Siebmacher 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [indício]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Siebmacher 9</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [indício]</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Rhetorica 18</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [indício]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Rhetorica 73</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [indício]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Boécio 3</td>
+<td>D</td>
+<td>L</td>
+<td>D</td>
+<td>L · ?</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Boécio 7</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Boécio 8</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · Preto e branco [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Boécio 22</td>
+<td>D</td>
+<td>L</td>
+<td>L</td>
+<td>L · ?</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Opus Majus 3</td>
+<td>D</td>
+<td>L</td>
+<td>D</td>
+<td>L · Tirar o fundo [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 11</td>
+<td>D</td>
+<td>L</td>
+<td>D</td>
+<td>L · Tirar o fundo [lista]</td>
+<td>D</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 20</td>
+<td>D</td>
+<td>L</td>
+<td>D</td>
+<td>L · Tirar o fundo [lista]</td>
+<td>L · "foto" (retangular)</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 165</td>
+<td>D</td>
+<td>L</td>
+<td>D</td>
+<td>L · Tirar o fundo [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Opus Majus 256</td>
+<td>D</td>
+<td>L</td>
+<td>D</td>
+<td>L · Tirar o fundo [lista]</td>
+<td>L</td>
+<td>D</td>
+</tr>
+</tbody>
+</table>
+<p>Os ajustes que a tabela não cita ficam os de fábrica (regra de 09/12: "o caminho inteiro, com os ajustes de fábrica").</p>
+<h2>As regras que valem para todas as páginas, com a fonte</h2>
+<ul>
+<li><strong>Dividir: desligado nas 32.</strong> Cada imagem é uma página só (abri as 32). Siebmacher 7 e 9 e Opus Majus 256 são
+  folhas deitadas que o Dividir partiria (ver as fichas das páginas). Palavras dele, 09/12: "tem paginas que não
+  precisam do passo dividir ou cortar, mas na lista você diz para passar por todos os passos." (Livro de decisões,
+  D-997; a regra decidida: "cada página faz exatamente o campo 'caminho' dela, nem passo a mais nem a menos").</li>
+<li><strong>Cortar: ligado só onde há borda.</strong> "Cortar as bordas" tira "a borda preta e a sombra do scanner" (o texto da
+  própria etapa no programa, <code>core/automatico.py</code>). 26 páginas têm lombada, beirada das outras folhas ou fundo escuro
+  na imagem; as 5 do Opus Majus e o Boécio 3 não têm (abri as imagens), e ficam sem o Cortar pela mesma frase dele de
+  09/12. Há também um motivo a mais no Opus Majus: o corte já partiu o número da página 11 (ficha da página, 28/09).</li>
+<li><strong>Endireitar: ligado nas 32.</strong> A frase dele de 09/12 fala só de "dividir ou cortar". O Endireitar mede sozinho e não
+  mexe em página reta. A página reta da lista (Horas 27) ele já viu passar pelo endireitar e aprovou como "página de
+  controle": "porque a pagina não gira?", depois "Está bom" (12/10, <code>relatorios/conferencia-samuel-2026-10-12.md</code>).</li>
+<li><strong>Limpar a folha: ligado nas 32</strong>; o filtro, página por página, abaixo.</li>
+<li><strong>Gravuras e fotos: ligado em 30, desligado em 2 páginas só de texto</strong> (Opus Majus 11 e Marial 7), pela mesma regra
+  "nem passo a mais". Ver as duas abaixo.</li>
+<li><strong>Margens iguais: ligado nas 11 páginas que pedem margem ou centralizar</strong> (as finalidades da lista). Ele aprovou a
+  etapa nessas páginas em 22/10: quadro "2.4 Margens iguais" da Central com Graduale 221 a 223, Horas 11, 13, 14 e 47
+  e Palatino, "Está bom" e "Mas se eu quiser redimensionar isso dentro do programa eu vou conseguir né?" (Livro de
+  decisões, D-075 e D-008; <code>docs/plano/central/conferencias/fr22.json</code>).</li>
+<li><strong>A costura (Graduale 222 e 223, Boécio 7 e 22, Siebmacher 9):</strong> a margem maior do lado da costura não é das Margens
+  iguais; é do "Montar para imprimir": "O lado de dentro (costura) também é 1 cm: página par → direita, página ímpar →
+  esquerda." (14/10, Livro de decisões, D-318; construída). O próprio quadro de 22/10 já avisava: "Os pedidos de 'mais
+  margem à esquerda' (Graduale 223) e 'centralizar' (Horas 14) não ficam resolvidos só com as margens iguais."</li>
+</ul>
+<h2>O filtro, página por página, com a fonte</h2>
+<h3>Ele escolheu entre opções (4)</h3>
+<p>Conferência 8 de 05/10 (<code>relatorios/conferencia-samuel-2026-10-05-f.md</code>): três jeitos do Preto e branco com "Só as
+letras", lado a lado. A era "Guardar a tinta forte" e B era "Tudo em preto e branco", hoje chamado "Guardar tudo"
+(nomes novos de 07/10, <code>memoria/itens/1.5.md</code>).
+- <strong>Palatino 9:</strong> "B - Tudo em preto e branco - mas eu vou ter como escolher qual eu quero dentro do programa?"
+- <strong>Graduale 222:</strong> "A - Guardar a tinta forte". (Também: "Graduale 222 no Preto e branco: BOM", 02/10.)
+- <strong>Horas 11:</strong> "A - Guardar a tinta forte".
+- <strong>Horas 13:</strong> "A - Guardar a tinta forte - mas ainda tem que melhora, ainda fica cortando algumas letras como o E de
+  Exercisse".</p>
+<h3>Ele aprovou a página num filtro (9)</h3>
+<ul>
+<li><strong>Palatino 5 → Mágico pro.</strong> Aprovou nos dois: "N1 Palatino 5 no Preto e branco: BOM" e "N2 Palatino 5 no Mágico
+  pro: BOM" (02/10, <code>relatorios/conferencia-samuel-2026-10-02.md</code>). Desempata a frase de 05/10: "Se eu quiser preto eu
+  escolho o preto e branco, simples." (<code>relatorios/conferencia-samuel-2026-10-05-b.md</code>). Ou seja, o preto é escolha à
+  parte; o caminho normal fica no Mágico pro.</li>
+<li><strong>Palatino 7 → Preto e branco.</strong> "Texto comum (Palatino 7 e Opus Majus 11): Está bom" no quadro do Preto e branco
+  (21/10, <code>relatorios/conferencia-samuel-2026-10-21-central.md</code>, seção "Preto e branco (2.8)").</li>
+<li><strong>Palatino 10 → Preto e branco.</strong> "Na do meio em preto e branco, é aceitavel. Na ultima se puder tirar esse cinza, é
+  melhor, mas não seria um grande problema." (30/09, <code>relatorios/conferencia-samuel-2026-09-30.md</code>, F4). A "última" era
+  o Mágico pro (ficha da página).</li>
+<li><strong>Palatino 66 e 67 → Preto e branco.</strong> "Palatino 66 e 67: a mancha de ferrugem: Está bom" (21/10, mesmo arquivo,
+  "Preto e branco (2.8)").</li>
+<li><strong>Graduale 221 → Preto e branco.</strong> "Graduale (221 e 222): música: Está bom" (21/10, idem).</li>
+<li><strong>Graduale 223 → Preto e branco.</strong> "V3 Graduale 223: as palavras vermelhas: BOM" (01/10,
+  <code>relatorios/conferencia-samuel-2026-10-01.md</code>). As palavras vermelhas saindo pretas é a regra do Preto e branco.</li>
+<li><strong>Horas 47 → Preto e branco.</strong> "Livro de Horas (13 e 47): letra fina e colorida: Está bom" (21/10, "Preto e branco
+  (2.8)"). Também aprovou no Mágico pro antes ("MP3 Horas 47: a faixa cinza embaixo de 'pitié de nous': BOM", 01/10).
+  Fica o mais recente. Ressalva: a mesma página no Preto e branco ainda tinha "pixels apagados no meio das letras"
+  (05/10, A1b).</li>
+<li><strong>Escola 7 → Preto e branco.</strong> "Outras páginas: música, texto comum, gravura: Está bom" (21/10, quadro das cores,
+  com a Escola 7 no Preto e branco, <code>docs/plano/central/conferencias/respondidas/p211.json</code>); e "S1 Escola de Jesus 7:
+  a pintura do Paraíso: BOM" (05/10, <code>relatorios/conferencia-samuel-2026-10-05-e.md</code>), que era o "só neste pedaço" no
+  Preto e branco (ficha do livro).</li>
+</ul>
+<h3>Indício: o projeto dele daquele livro estava em Preto e branco (4)</h3>
+<ul>
+<li><strong>Siebmacher 7 e 9, Rhetorica 18 e 73 → Preto e branco.</strong> O verificador de 29/09 achou que "os projetos salvos do
+  Samuel (Palatino, Rhetorica, Siebmacher em Preto e branco)" mudariam ao reabrir (<code>docs/plano/PLANO-DEFINITIVO.md</code>,
+  Registro de 29/09). É o que ele mesmo escolheu ao usar o programa, mas não é resposta a uma pergunta. Bate com a
+  regra do Kaique para "folha amarelada com texto preto" (ver abaixo). Sugiro mostrar na Central só para confirmar.</li>
+</ul>
+<h3>Sem resposta em lugar nenhum (6): vão como pergunta</h3>
+<ul>
+<li><strong>Palatino 57, Horas 14, Boécio 3, Boécio 7, Boécio 22, Marial 7.</strong></li>
+<li>O que ele disse sobre elas não é filtro:</li>
+<li>Palatino 57: floreios e laços (30/09).</li>
+<li>Horas 14: centralizar.</li>
+<li>Boécio 3: zonas.</li>
+<li>Boécio 7: "Não precisa" (06/10), sobre o aviso do "Para revisar".</li>
+<li>Boécio 22 e Marial 7: ele recusou as três opções do "Só as letras" ("Nenhuma - o original ainda fica melhor para
+  ler", 05/10). Mas são páginas da mancha do verso, e o Original não limpa nada.</li>
+<li>Sugestão, tirada da regra do próprio Kaique de 18/07 (<code>memoria/geral/kaique.md</code>):</li>
+<li>para "Folha amarelada com texto preto", ele disse "remover o amarelo e deixar as letras" (Preto e branco);</li>
+<li>para "imagens coloridas", "ele vai remover o fundo amarelo e vai deixar as partes coloridas" (Melhorar, Mágico pro).</li>
+<li>Com essa regra:</li>
+<li>Preto e branco para Palatino 57, Boécio 3, 7 e 22 e Marial 7;</li>
+<li>Mágico pro para Horas 14 (moldura dourada e tabela colorida).</li>
+</ul>
+<p>Onde procurei, além das fichas: <code>memoria/conferencias.md</code>; <code>memoria/itens/1.5.md</code>; <code>memoria/livros/</code>;
+<code>memoria/geral/kaique.md</code>; <code>relatorios/conferencia-samuel-*.md</code> (30/09 a 21/10); <code>relatorios/decisoes-samuel-*.md</code>;
+os formulários <code>relatorios/conferir-aqui-*.html</code> (busca pelo nome de cada página junto do nome de um filtro);
+<code>docs/plano/DECISOES.md</code>; o Registro do plano; <code>docs/plano/central/conferencias/</code> (inclusive <code>respondidas/</code>). Fora do
+git, só com a ferramenta de busca: a pasta da cópia do banco da Central e a pasta do plano onde ele edita.</p>
+<h2>As outras etapas, página por página (só o que muda da regra geral)</h2>
+<ul>
+<li><strong>Marial 7, Gravuras D:</strong> a página é só texto. O detector toma o canto manchado por gravura e "a mancha sai em cor"
+  (ficha da página). Com Gravuras ligada, ela faria um passo a mais que estraga.</li>
+<li><strong>Opus Majus 11, Gravuras D:</strong> só texto; a capitular "C" é letra impressa.</li>
+<li><strong>Opus Majus 20, Gravuras L, com "foto" (contorno retangular):</strong> "Todo livro começa no contorno 'livre', com a
+  caixinha 'Este livro tem fotos' para trocar para 'retangular'. Quero poder trocar também só numa página (ex.: só a
+  página da estátua do Opus Majus), sem mudar o livro inteiro." (30/09) e "ESTE LIVRO TEM FOTOS É A MELHOR ESCOLHA ATÉ
+  AGORA" (01/10) (Livro de decisões, D-213 e D-224). Ressalva: aquele teste foi no Preto e branco, e pelo código o
+  "Tirar o fundo" não usa a gravura achada (<code>core/filtros.py</code>). Então nesta página a escolha pode não mudar o PDF. Quem
+  gravar o caminho confere rodando.</li>
+<li><strong>Opus Majus 3, 165 e 256, Gravuras L:</strong> emblema, diagramas e tabela. Fica a mesma ressalva do "Tirar o fundo".</li>
+<li><strong>Boécio 3, Cortar D:</strong> o scan já vem rente ao papel, sem borda escura (imagem).</li>
+</ul>
+<p>O motivo de cada etapa nas outras páginas (lombada à esquerda ou à direita, fundo escuro, inclinação medida, gravura,
+moldura) é o da primeira versão, que continua valendo. Em resumo, por página:
+- <strong>Palatino:</strong> beirada do livro e papel fora da moldura; retrato, capitulares, molduras e floreios.
+- <strong>Marial:</strong> sombra da lombada; gira 1,19°.
+- <strong>Graduale:</strong> beirada das folhas; gira 0,75° e -0,88°; capitulares pintadas.
+- <strong>Horas:</strong> lombada; iluminura e molduras douradas.
+- <strong>Escola:</strong> faixa escura em cima e beirada; pinturas.
+- <strong>Siebmacher:</strong> lombada e fundo escuro; moldura de ornamentos.
+- <strong>Rhetorica:</strong> papel fora da moldura e beirada amarelada; moldura e ornamentos.
+- <strong>Boécio 7, 8 e 22:</strong> beirada e canto dobrado à direita; capitulares.</p>
+<h2>O que fica fora das seis etapas (resolvido pelos fatos, sem pergunta)</h2>
+<ul>
+<li><strong>Escola 7, "tirar o endereço do site":</strong> a ferramenta que tira texto repetido em todas as páginas ainda não existe
+  (Livro de decisões, D-125, "não construída", fase 6). Fica fora até existir.</li>
+<li><strong>Siebmacher 9, "tamanho final A4":</strong> é do "Montar para imprimir" (decisões de 14/10, D-316 e D-318). O caminho das
+  páginas de teste compara o PDF do comando de processar (regra de 09/12, D-997, item 3), não o livreto.</li>
+<li><strong>As quatro do Boécio, seleção à mão:</strong> a seleção à mão não é etapa do Automático. O caminho é o do Automático; a
+  marcação à mão entra só quando o trabalho for sobre ela.</li>
+</ul>
+<h2>O que ainda fica em aberto</h2>
+<ol>
+<li>O filtro de 6 páginas (pergunta no ONDE-PAREI).</li>
+<li>A conferir rodando, por quem gravar o caminho: se a escolha de gravura muda alguma coisa nas páginas com "Tirar o
+   fundo" (Opus Majus).</li>
+<li>Na Central, a gerente pode mostrar as 17 páginas achadas só para ele confirmar, sem perguntar de novo. As 4 do
+   indício são as mais fracas.</li>
+</ol>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 12:39</p>
+</body>
+</html>
