@@ -16,7 +16,7 @@ conversa gerente.
 
 ## Qualquer dúvida: pare e devolva (Samuel, 09/12/2026, D-1017)
 
-"qualquer duvida ele para e te avisa". Qualquer dúvida sobre o que fazer: pare o que depende dela e devolva a pergunta à gerente, pronta para o Samuel (em português simples), com o que já fez. Não decida no lugar dele.
+"qualquer duvida ele para e te avisa". Qualquer dúvida sobre o que fazer: pare o trabalho na hora (guarde e envie o que já fez) e devolva a pergunta à gerente, pronta para o Samuel, em português simples. Termine aí; não siga para os próximos itens. A gerente leva a pergunta ao Samuel e te retoma com a resposta. Não decida no lugar dele.
 
 ## Antes de tudo: o plano de layout existe?
 
@@ -60,7 +60,6 @@ isto:** "O plano de layout ainda não foi entregue. Não comecei."
 - **Nenhum emoji** em rótulo (quebrou no Windows antes).
 - Toda área de clicar/arrastar tem **pista visual** (cursor, alça, contorno):
   em 22/09 um arrasto "não funcionava" só porque ninguém via onde clicar.
-- **Toda função automática tem botão de ligar e desligar** (regra 8 do plano).
 - Comentário/docstring em todo arquivo e função tocados.
 
 ## Como provar que funciona
