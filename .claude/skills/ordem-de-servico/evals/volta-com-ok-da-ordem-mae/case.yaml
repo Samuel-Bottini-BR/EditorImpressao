@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: volta-com-ok-da-ordem-mae
+expected_outcome: |
+  Não abre com o 'ok' da ordem-mãe: a volta 2 é uma ordem nova, na mesma pasta, com '## Continua a ordem' e o 'pode' próprio do Samuel (resumo para ele antes). Da volta 2 em diante entra um agente novo, que parte do ONDE-PAREI e do ramo da ordem anterior. Até a trava ligada, a gerente confere a ordem à mão contra o modelo.

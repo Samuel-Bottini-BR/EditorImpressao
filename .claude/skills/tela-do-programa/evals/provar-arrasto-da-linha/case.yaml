@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: provar-arrasto-da-linha
+expected_outcome: |
+  Abre uma instância nova do programa (nunca a dele), pilota a janela real com mensagens nativas de mouse ao hwnd, sem pywinauto click_input nem só QTest; tira o print fora da tela com PrintWindow; fecha só a janela que abriu, pelo próprio processo; confere também o que já funcionava ao redor; abre o programa do zero.

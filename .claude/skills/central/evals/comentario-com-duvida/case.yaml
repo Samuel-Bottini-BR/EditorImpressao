@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: comentario-com-duvida
+expected_outcome: |
+  Responde na própria Central (não no chat): refaz a explicação respondendo à pergunta dele, fixa o comentário dele no histórico da pergunta e esvazia o comentário da resposta, mostra a questão de novo com opções; no chat, só um aviso curto de que a página mudou.

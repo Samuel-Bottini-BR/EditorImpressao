@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: resposta-pelo-chat
+expected_outcome: |
+  Grava a resposta no item da Central com as palavras exatas dele, marcada como respondida pelo chat, com uma linha na conversa e data de verdade; lê a versão do documento logo antes de gravar; registra a decisão no Livro e no Registro de mudanças; diz a ele numa linha onde gravou.

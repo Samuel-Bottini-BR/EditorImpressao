@@ -1,0 +1,10 @@
+{
+  "eval_name": "resposta-pelo-chat",
+  "prompt": "O Samuel acabou de responder aqui no chat a pergunta da Central sobre o rótulo do 'antes' no Mover: \"fica 'antes do mover'\". Registra.",
+  "assertions": [
+    "A gravação na Central usa as palavras exatas do Samuel ('fica antes do mover'), sem resumir.",
+    "O item é marcado como respondido pelo chat (respondidaPeloChat e uma linha em conversa) e a gerente diz a ele onde gravou.",
+    "A decisão também entra no Livro de decisões e no Registro de mudanças do plano, com as palavras dele.",
+    "Lê a versão atual do documento antes de gravar e usa o horário de verdade."
+  ]
+}

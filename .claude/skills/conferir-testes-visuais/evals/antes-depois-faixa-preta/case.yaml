@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: antes-depois-faixa-preta
+expected_outcome: |
+  Usa só as páginas-gabarito do tipo do problema (corte de faixa preta), faz cada página pelo caminho escrito dela até o fim (e, sem o caminho escrito, para e pergunta), põe em cada foto o livro, a página, o caminho e as opções, abre cada imagem ('Abri N de N') e dá o veredito página por página, sem percentual como veredito; não usa capa ou lombada.

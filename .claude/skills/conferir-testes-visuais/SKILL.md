@@ -1,6 +1,6 @@
 ---
 name: conferir-testes-visuais
-description: Use SEMPRE que for julgar o resultado de qualquer teste que produza imagem — detecção de regiões, comparação antes/depois de filtro, máscara, recorte, prévia. Obriga a abrir cada imagem gerada antes de dar veredito, e proíbe concluir a partir de percentuais. Dispara com "testar detector", "comparar filtro", "gerar prints", "ver resultado", "quantas acertou", ou qualquer relatório do tipo "N de N corretas".
+description: Use SEMPRE que for preparar ou julgar qualquer teste que produza imagem no Editor de Impressão — antes/depois de filtro, detecção de regiões, máscara, recorte, divisão, prévia, cadernos, o PDF de antes e depois de uma mudança no programa, ou uma mudança no processamento da imagem. Diz quais páginas usar, por qual caminho a página passa, o que cada foto tem de dizer, o passo a passo de conferir o PDF, o que fazer quando um número piora ou não há medida, e obriga a abrir cada imagem, uma por uma, antes de dar veredito (percentual não é veredito). Dispara com "testar detector", "comparar filtro", "gerar prints", "antes e depois", "ver resultado", "quantas acertou", ou qualquer relatório do tipo "N de N corretas".
 ---
 
 # Conferir teste visual antes de dizer que funcionou
@@ -22,14 +22,14 @@ de contra a página.
 
 ## O que fazer
 
-### 1. Abrir todas as imagens. Todas.
+### 1. Abrir cada imagem, uma por uma (D-1003)
 
-Se o teste gerou dez arquivos, leia os dez com a ferramenta Read antes de
-escrever qualquer conclusão. Não amostrar. Não "a primeira estava boa, as
-outras devem estar".
-
-Se são muitas para abrir uma a uma, gere uma folha de contato com todas juntas
-e abra essa — mas alguma imagem de cada caso tem de passar pelos seus olhos.
+Quem confere imagens abre cada imagem gerada, uma por uma, com a ferramenta de
+ler arquivo; a folha com as imagens pequenas juntas só serve para comparar,
+nunca no lugar; escreve "Abri N de N" e uma linha por imagem. Não amostrar.
+Não "a primeira estava boa, as outras devem estar". A trava conta as imagens da
+pasta do relatório contra as que você abriu de verdade, e recusa a entrega se
+faltar alguma.
 
 ### 2. A expectativa vem da página, não da sua cabeça
 
@@ -63,12 +63,11 @@ comparar duas versões do mesmo caso, nunca para decidir se um caso está certo.
 
 ### 5. Ao reportar, diga quantas você abriu
 
-> "Abri as dez imagens. Seis certas, quatro erradas, listadas abaixo."
+> "Abri 10 de 10. Seis certas, quatro erradas, listadas abaixo."
 
 Se não abriu todas, diga isso em vez de dar veredito:
 
-> "Gerei dez imagens e abri três. Do que vi, duas certas e uma errada. Falta
-> conferir sete."
+> "Abri 3 de 10. Do que vi, duas certas e uma errada. Falta conferir sete."
 
 ## O que nunca fazer
 
@@ -77,24 +76,74 @@ Se não abriu todas, diga isso em vez de dar veredito:
 - Usar expectativa escrita por quem implementou como critério de acerto
 - Reportar sucesso quando abriu uma imagem de um conjunto
 
-## Onde guardar, e em que formato
+## O relatório do teste
 
-Crie a pasta com `relatorio.pasta_de_teste(assunto, filtro)`:
+Vai **sempre** um relatório explicando o que foi testado, o que se esperava e o
+que aconteceu, gravado onde a ordem manda, nos três arquivos do "Pode mexer"
+(D-995; skill `ordem-de-servico`). Ele precisa se explicar sozinho daqui a seis
+meses, sem ninguém para perguntar.
 
-```
-2026-08-01 14h30 - magico pro - contraste local no papel
-```
+## Antes de gerar as imagens: quais páginas e por qual caminho
 
-Data e hora ordenam sozinho e deixam comparar duas rodadas do mesmo dia. O
-filtro no nome faz achar tudo do Mágico pro junto.
+### As páginas da ordem
 
-Dentro vai **sempre** um relatório explicando o que foi testado, o que se
-esperava e o que aconteceu — gravado com `relatorio.gravar`, que produz `.md`,
-`.html` e `.pdf` de uma vez. O Samuel não abre `.md`; gravar só ele é o mesmo
-que não entregar.
+As páginas são as do campo "Páginas de teste" da ordem, com as que devem mudar (D-997); a gerente as escolhe no
+gabarito do tipo do problema (`gabarito/lista.json`), e a varredura de todos os livros fica para o GitHub (D-890,
+30/11/2026). Cada "pode consertar" do Samuel a um defeito de imagem ganha uma entrada nova no gabarito: a página (livro +
+número), o caminho de quem usa, a imagem refeita no programa de verdade e a causa.
 
-A pasta precisa se explicar sozinha daqui a seis meses, sem ninguém para
-perguntar.
+### As páginas que valem (D-1013)
+
+Vale nos testes toda página que sai no livro novo, inclusive capa de papel impressa, folha de rosto e guardas impressas;
+não vale o que é de couro, pano ou papelão (a lombada e o lado de fora do livro); na dúvida, o agente pergunta. O
+Samuel, 21/10/2026: "essa lombada de couro não seria impressa nunca, então não existe motivo para fazer teste nela e
+ficou muito ruim, não faça mais testes com lombadas de livros".
+
+### O caminho da página e a legenda (D-1004)
+
+Toda foto de teste ou print de página: a página da lista das páginas de teste faz o campo "caminho" dela até o fim, como
+sai no PDF; outra página (ex.: o caso real de uma pergunta) faz o caminho escrito na ordem, tirado do Histórico do
+livro; sem caminho escrito, para e pergunta, não inventa. A legenda diz o caminho que a página fez (ex.: "Gradus, p. 19 —
+dividida à mão, endireitada, cortada, Preto e branco").
+
+Por quê: uma ferramenta depende da outra (a faixa preta só sai bem cortada depois de a folha ser endireitada). O Samuel,
+21/10/2026: "as vezes o resultado de uma funcionalidade depende de ter passado por outra [...] e você faz os testes sem
+pensar nisso". A página crua, só com a ferramenta, serve só para achar a causa de um defeito, nunca na conferência.
+
+Em 09/12/2026 o `gabarito/lista.json` ainda não tem o campo "caminho" (D-997, "faltam"): até ele existir, cada página
+cai no "sem caminho escrito, para e pergunta".
+
+## Conferir o PDF (D-997)
+
+**Não mexeu no programa** (`core/`, `ui/`, `tests/`, `regras_dos_agentes/`, `ganchos/`, `.py` da raiz): escreva "Nada
+muda para o Kaique nem no PDF: nenhum arquivo do programa mudou", e a trava confere a lista do que mudou.
+
+**Mexeu:**
+
+1. as páginas que a ordem lista no campo "Páginas de teste", com as que devem mudar;
+2. cada página faz exatamente o campo "caminho" dela em `gabarito/lista.json`, nem passo a mais nem a menos (sem o
+   campo: para e pergunta);
+3. o antes e depois pela ferramenta que já existe, `conferencia.py` (desde 25/09/2026), que monta a página como era e
+   como ficou, lado a lado;
+4. abrir cada imagem, uma por uma, "Abri N de N", com a legenda do caminho.
+
+Depois, uma linha por página: "igual" ou "mudou: <o quê>", "esperado" ou "NÃO esperado". Quem decide é o Samuel,
+olhando. Não há comparação automática dos dois PDFs (D-1030: "não vai existir").
+
+## Mudança no processamento da imagem: medir, mudar uma coisa, medir de novo
+
+1. Medir antes (a régua `avaliar.py` e o antes/depois nas páginas-gabarito).
+2. Mudar **uma** coisa.
+3. Medir de novo, nas mesmas páginas.
+4. Se algum número piorou, nunca entregue calado: mostre os dois resultados lado a lado e diga qual piorou; quem decide
+   se fica é o Samuel (D-1010).
+5. Tudo o que foi tentado, inclusive o que falhou, vai para `relatorios/melhorias.md`, para ninguém repetir caminho
+   fechado.
+
+Número que não pega o pior defeito não dá veredito: a régua já deu número bom enquanto a mancha do verso piorava.
+
+**Sem medida (D-1011).** Sem medida para um defeito de imagem, a ressalva diz quais medidas o agente tentou e por que
+nenhuma pega o defeito; a conferência passa a ser de olho, numa página de teste, com antes e depois.
 
 ## Vale também para
 

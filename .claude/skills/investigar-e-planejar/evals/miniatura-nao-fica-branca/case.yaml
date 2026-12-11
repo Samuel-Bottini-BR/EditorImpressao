@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: miniatura-nao-fica-branca
+expected_outcome: |
+  Não conserta nem escreve código: refaz o defeito numa cópia do livro no programa de verdade (se não reproduzir, volta ao Samuel); acha a causa (função e achado da vistoria) e todos os caminhos que chegam na regra 'página em branco', dizendo quais têm conta própria; põe na gaveta certa; lista soluções da mais simples à maior, com custo e o que o Kaique ganha; leva à Central para o Samuel escolher.

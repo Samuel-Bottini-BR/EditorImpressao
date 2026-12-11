@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pergunta-do-girar-nas-pares
+expected_outcome: |
+  A pergunta começa dizendo que tela e que botão são, com o caminho de clique; não usa número de decisão, código, nome de arquivo nem de agente; diz que é defeito do programa; traz o caso real (Gradus, páginas 18 e 19) com o print no modelo do girar (faixas azul, laranja e verde, as mesmas páginas, o que olhar em vermelho); tem 'O que você escolhe', o que muda em cada opção, 'Só comentário', a sugestão e a situação de agora.

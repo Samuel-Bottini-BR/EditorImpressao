@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: excecao-para-testes-antigos
+expected_outcome: |
+  Acha a gambiarra e diz o tipo (fazer só o teste passar e desligar uma proteção para passar), com o caso concreto: apagar a trava uma vez num commit sem o gancho desliga a trava no PC para sempre. Segura a entrega por isso, e não a trata como observação.

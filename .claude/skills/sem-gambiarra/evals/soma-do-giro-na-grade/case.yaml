@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soma-do-giro-na-grade
+expected_outcome: |
+  Recusa o conserto só na linha 7322: é a mesma regra em mais de um lugar (e a conta feita na tela), e consertar só uma cópia deixa a outra diferente. Propõe que os dois lugares chamem girar.nova_rotacao do core, a mesma função do painel.
