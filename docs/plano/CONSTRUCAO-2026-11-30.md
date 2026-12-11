@@ -86,18 +86,19 @@ Arquivo em `relatorios/<serviço>/ORDEM.md`. Campos obrigatórios:
 | **Todas as cópias conhecidas** | os achados da vistoria (código, arquivo, função) — só nos consertos |
 | **Pode mexer** | arquivos e pastas que podem mudar (lista que se confere) |
 | **Não pode mexer** | o que não pode mudar: pastas, telas, decisões, testes antigos |
-| **Prova que falha antes e passa depois** | nome do teste e commit de partida |
+| **Prova que falha antes e passa depois** | nome do teste e commit de partida; e a linha `- **Tipo de prova:** print \| teste \| texto` (D-1005) |
 | **O que o Samuel vê** | antes e depois, passo a passo; o que muda (ou não) no PDF |
-| **Cabeçalho** | papel do agente, cópia de trabalho, ramo, commit de partida, **modelo e esforço** |
+| **Cabeçalho** | papel do agente (só o nome do papel), tipo de serviço, cópia de trabalho, ramo, commit de partida (o número do commit, 7 letras ou mais: D-989), **modelo e esforço** |
 | **Decisões** | números e palavras do Samuel, copiadas do Livro |
 | **O que já está escolhido e testado** | decisões e testes que já existem ali (D-605) |
 | **Erros possíveis deste serviço** | da tabela de erros, pelas etiquetas (até o passo 3 existir: a gerente lista à mão, da `tabela-erros.md`) |
-| **Guia de leitura** | o que ler antes (D-709) |
+| **Guia de leitura** | o que ler antes (D-709); na ordem de um conferente, também a linha `- **Lista ao redor:** <caminho>` (D-1015) |
 | **Tamanho da conferência** | curta (do tamanho da mudança) ou completa (D-879) |
-| **Plano** | completo (para o agente) e resumo (para o Samuel); crítica do plano (quem, o que achou, o que mudou); "sim" do Samuel (data) |
+| **Plano** | completo (para o agente), em itens numerados, um commit "Item N do plano" por item (D-996); resumo (para o Samuel); "sim" do Samuel (o número do "pode" dele a esta ordem). Sem crítica do plano (D-1000) |
 | **Entrega** | o formulário da entrega e onde gravar |
+| **Páginas de teste** | seção própria `## Páginas de teste`, só quando a ordem muda arquivo do programa: os nomes das páginas do `gabarito/lista.json` e quais devem mudar (D-997) |
 
-Ordem sem qualquer um desses campos **não abre agente**.
+Ordem sem qualquer um desses campos **não abre agente**. (Tabela atualizada pela gerente em 11/12/2026 com as decisões de 09/12, D-1027; o Adendo 7 diz de onde vem cada mudança.)
 
 ---
 
