@@ -1042,3 +1042,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 11/12/2026 | **Os agentes ganham a ferramenta "Skill" (D-1029).** Ele: "não entendi" · "ok" | chat | Samuel |
 | 11/12/2026 | **A comparação automática dos PDFs não vai existir; fica o antes e depois de sempre, com o olho (D-1030).** Ele: "não vai existir, como nós faziamos isso antes e para que isso vai servir?" | chat | Samuel |
 | 11/12/2026 | **O caminho das 32 páginas: antes de perguntar, procurar o que ele já aprovou (D-1031).** Ele: "não estão prontas já? a gente milhares eu acho de testes com folhas" · "ok" | chat | Samuel |
+| 11/12/2026 | **O filtro de 10 páginas de teste fica para quando houver teste nelas (D-1032).** Ele: "isso fica para ser respondido quando formos fazer testes em paginas por enquanto ficamos só com o que tenos acertado ok? é só deixar anotado." | chat | Samuel |

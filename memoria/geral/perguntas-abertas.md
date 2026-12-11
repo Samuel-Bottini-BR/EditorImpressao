@@ -404,3 +404,5 @@ Ficha [layout](../itens/layout.md).
 - **Chat (de 14/11, madrugada):** arquivar as conferências antigas que funcionam (89) e as para depois (10).
 - **Central, novas:** `perg-14-11-fundo-capa-girar` (6: fundo-pedaco, fundo-frase, fundo-menu, capa-preta, capa-nome, girar-ferramenta); `perg-14-11-palavra-cor` (2: cor-mesma-tinta, cor-so-letras); `perg-14-11-lusiadas-provas` (13 cartões; escolha de verdade no erro 7 e no erro 13).
 
+
+- **11/12/2026 — o filtro de 10 páginas de teste (D-1032).** Palatino 57, Horas 14, Boécio 3, 7 e 22, Marial 7 (sem resposta dele em lugar nenhum) e Siebmacher 7 e 9, Rhetorica 18 e 73 (só por indício). Fica para quando houver teste numa delas; a gerente pergunta ao abrir a ordem do teste, com a imagem da página. A proposta com as sugestões: `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md` no ramo `caminho-das-paginas-2026-12-11` (`36a3df26`). Palavras dele: "isso fica para ser respondido quando formos fazer testes em paginas por enquanto ficamos só com o que tenos acertado ok? é só deixar anotado."
