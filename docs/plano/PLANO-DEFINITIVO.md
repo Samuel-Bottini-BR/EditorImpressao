@@ -626,6 +626,7 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 11/12/2026 | **O registro do GitHub mostra a mensagem da falha de cada teste novo no código de antes** (a linha que diz o que era esperado e o que aconteceu), e não só "falha por uma conferência" (D-1036). Ele: "tem que ficar anotado a linha de erro é isso? [...] tem que mostrar a prova do erro?" | Samuel | a próxima volta de código da trava |
 | 11/12/2026 | **Pôr a ferramenta Monitor no gancho dos comandos da trava** (ela também roda comandos e hoje não passa pela peça 29). Ideia do agente da volta 4 da trava, sem pedido do Samuel. | implementador (11/12) | a definir |
 | 11/12/2026 | **O formulário tratar como conserto também a volta de conserto escrita com "## O objetivo"** (hoje só cobra o teste na partida de ordem com "## A regra do programa"). Ideia do agente da volta 4 da trava, sem pedido do Samuel. | implementador (11/12) | a definir |
+| 11/12/2026 | **Trocar "o 'pode' do Samuel" por "a aprovação do Samuel" em todas as regras** (skills, agentes, plano, CLAUDE.md, mensagens e comando da trava); o campo "Pode mexer" não muda (D-1037). Ele: "minha aprovação é melhor que meu pode" · "não troca nada agora, deixa isso anotado nas coisas para se fazer" | Samuel | depois de terminar a trava e as skills |
 
 ## 7. Registro de mudanças
 
@@ -1050,3 +1051,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 11/12/2026 | **"Pode" ao conferente da trava, que confere também os consertos das skills (D-1034).** Ele: "pode abrir o conferente" | chat | Samuel |
 | 11/12/2026 | **"Pode" à volta 4 da trava, com um agente novo, para os 5 achados da conferência (D-1035).** Ele: "que comando? porque esse erro foi comedito?" · "ok" | chat | Samuel |
 | 11/12/2026 | **"Pode" ao conferente da volta 4; a mensagem da falha no registro do GitHub anotada para depois (D-1036).** Ele: "pode abrir o conferente já, só deixa isso anotado [...] tem que mostrar a prova do erro?" | chat | Samuel |
+| 11/12/2026 | **"Aprovação" no lugar de "pode", anotado para depois da trava e das skills (D-1037).** Ele: "não troca nada agora, deixa isso anotado nas coisas para se fazer, eu quero só terminar essas travas e essas skills logo" | chat | Samuel |
