@@ -151,6 +151,7 @@ def test_acrescentar_um_erro_bom_grava_e_ele_passa_a_ser_listado(tmp_path):
 # --- Prova 3: todos os erros têm etiqueta, contados ---
 
 def test_prova3_os_31_tipos_e_os_dois_erros_novos_tem_etiqueta():
+    """Os tipos e os erros novos da tabela têm etiqueta. Licença pelo nome: D-1026."""
     dados = erros.carregar()
     codigos = [e["codigo"] for e in dados["erros"]]
     tipos = [c for c in codigos if re.fullmatch(r"E\d\d", c)]
@@ -464,7 +465,7 @@ def test_volta4_o_erro_novo_so_entra_nos_servicos_que_mexem_em_codigo(tipo, arqu
 
 def test_volta4_todas_as_marcas_estao_confirmadas():
     """D-920: as marcas dos 33 erros passaram de "proposta" para "confirmada"; o erro novo já entra confirmado.
-    Acréscimo de 08/12: os três novos entraram "proposta" (D-974) e o Samuel confirmou (D-977): todos confirmados."""
+    Acréscimo de 08/12: os três novos entraram "proposta" (D-974) e o Samuel confirmou (D-977): todos confirmados. Licença pelo nome: D-1026."""
     lista = erros.carregar()["erros"]
     assert len(lista) == 37 and all(e["etiquetas"] == "confirmada" for e in lista)
 
