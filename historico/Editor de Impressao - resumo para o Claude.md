@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 09/12/2026, madrugada (PARTE -52; a anterior, PARTE -51, é da noite de 08/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 11/12/2026, noite (PARTE -53; a anterior, PARTE -52, é da madrugada de 09/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,162 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -53 — Checkpoint de 09 e 11/12/2026: as 31 regras ambíguas revistas uma por uma; a trava (voltas 3 e 4) e as skills (volta 2) feitas e conferidas; o caminho de 22 páginas no gabarito; a trava, as skills e o porteiro JUNTADOS e LIGADOS (a trava só vale numa conversa nova); D-989 a D-1039 (leia isto primeiro)
+
+Conversa `c9bc5772` (a mesma desde 09/12 14:09 UTC até 11/12 21:08 UTC), depois do checkpoint `0038c18a` (01:45 UTC de
+09/12). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-09T01:45` (205 mensagens dele, todas nesta
+conversa; as outras "conversas" da lista são as rodadas de teste da skill que a gerente abriu com `claude -p`, sem fala
+dele), `git log`, as entregas dos agentes e a Central lida em 11/12. A PARTE -52 continua valendo como fundo.
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Abrir a conversa nova NESTA pasta** (`D:\programas\EditorImpressao`). A trava foi ligada em 11/12 (`268c7e07`,
+   `.claude/settings.json`), mas o Claude Code só lê os ganchos quando a conversa começa: nesta conversa ela não valeu
+   (a gerente abriu um agente sem ordem como prova, e ele abriu). **Na conversa nova, logo no começo, tem de aparecer a
+   linha da trava** (peça 23: "Trava ligada (...)" ou "TRAVA DESLIGADA: faltam..."). Diga ao Samuel o que apareceu.
+2. **O teste dele, no uso de verdade (pedido dele: "liga tudo e vamos testar direto na 4 no uso de verdade"):** a
+   gerente abre um agente com uma ordem pequena e de verdade (montada pela skill `ordem-de-servico`, com o `montar`) e
+   vê onde a trava erra. **O primeiro erro esperado:** a peça 31 (imagens abertas) recusa a entrega, cobrando 269
+   imagens antigas de outubro guardadas no git em `relatorios/conferir/` (achado grave da conferência da volta 4,
+   `357431b2`). Esse vira o primeiro conserto ("vamos pegar um problema e tentar consertar").
+3. **Antes de mandar qualquer coisa a ele:** a regra nova de falar "a sua aprovação" e nunca "o seu pode" (memória
+   `dizer-aprovacao-nao-pode`); o "aprovação" nas regras fica para depois (D-1037).
+4. **Se a trava barrar até a gerente:** o Samuel desliga apagando o bloco `"hooks"` de
+   `D:\programas\EditorImpressao\.claude\settings.json` (a gerente testou em 11/12 que as ações dela passam: Bash,
+   Edit, PowerShell, a Central e a leitura saem com 0).
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta deste checkpoint.** Entraram em 11/12: a trava em peças (voltas 2 a 4,
+  `f0f9bf62`, do ramo `trava-pecas-volta4-2026-12-11`, `caba772d`), as 9 skills e os arquivos dos agentes com `skills:` e
+  a ferramenta `Skill` (`8d1ad547`, do ramo `skills-2026-12-08`, `9eb740fe`), o caminho de 22 páginas no
+  `gabarito/lista.json` (`7f71376a`, do ramo `caminho-das-paginas-2026-12-11`), e **a trava e o porteiro ligados**
+  (`268c7e07`: `.claude/settings.json` com os ganchos; `git config core.hooksPath ganchos`, que já conferiu o commit).
+- **Nada do programa do Kaique mudou** (`core/`, `ui/`, os `.py` da raiz do programa).
+- **Testes:** rodada 48854080643 (volta 4 da trava, `b2241e7d`) verde em tudo, com a "Falha na partida"; rodada
+  48838859269 (caminho das páginas) verde. **Depois das junções não houve rodada inteira do ramo único.** No PC, com a
+  trava ligada, **falha de propósito** `tests/test_trava_ganchos_para_ligar.py::test_tem_que_barrar_nao_esta_ligada_ainda`
+  (ele confere que a trava está DESLIGADA). Mudar esse teste antigo pede a licença dele pelo nome (D-994): **pergunta a
+  fazer** (seção 6).
+- **A Jedi 0.20.2 (e parso 0.8.8)** instalada no `.venv` do PC pela gerente (D-1025) e no GitHub (workflow do ramo
+  `claude/list-server-files-gkos8v`, `f04ca143`: `requirements-dev.txt` na suíte e o trabalho novo "Falha na partida",
+  com o input `partida`).
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | ramo | ponta | situação |
+|---|---|---|---|
+| trava, volta 3 + ajuste | `trava-pecas-2026-12-08` | `b9c3b643` | conferida (`ec953582`): NÃO ESTÁ PRONTO (1 grave, 3 médios, 1 pequeno) |
+| trava, volta 4 | `trava-pecas-volta4-2026-12-11` | `caba772d` | conferida (`357431b2`): NÃO ESTÁ PRONTO: os 5 consertados, mas a peça 31 nova recusa toda entrega (269 imagens antigas no git) e o "três pastas acima" (`../../../`) passa. **Juntada e ligada assim, a pedido dele.** |
+| skills, volta 2 + acertos | `skills-2026-12-08` | `9eb740fe` | conferida (`c2dae810`): NÃO ESTÁ PRONTO (4 achados), todos consertados (a gerente nos arquivos dos agentes; o agente na skill); a conferência da trava volta 3 confirmou os 4. **Juntada.** |
+| caminho das 32 páginas | `caminho-das-paginas-2026-12-11` | `da9c4126` | 22 páginas com o campo `caminho` no gabarito, juntado; 10 esperam a escolha dele (D-1032) |
+| conserto da volta 5 (peça 31, `../../../`, conferir o resultado) | — | — | **não começou**: a pergunta da opção C ficou sem resposta (seção 6); ele preferiu ligar e testar |
+
+## 3. As falas dele (09/12 14:09 a 11/12 21:08 UTC) e o destino
+
+- **14:09–18:57 (09/12): as 31 regras ambíguas, uma por uma** ("você não disse que iamos ver regra por regra?"). Destino:
+  D-989 a D-1021 (as 11 da trava, depois 12 a 31), com as perguntas dele em cada linha do Livro. Destaques: "não vai ter
+  mais conferente de plano" (D-1000); "esforço pode ser alto [...] ver se ele realmente entrega o que foi pedido"
+  (D-1000); "qualquer duvida ele para e te avisa" (D-1017); a regra da caixinha sai ("ok, e agora não precisa dessa
+  regra", D-1016); o modo "sem pausas" na Lista de espera (D-1006); o "Livro em vigor" (D-1019).
+- **19:00–19:09: as repetidas e o "fazer tudo de uma vez"** ("pode" à lista; 1 de 72 aprovada; "consegue fazer tudo isso
+  de uma vez as travas e as skills" · "pode fazer isso com subagentes?" → D-1022).
+- **19:42:** "apague você mesmo e não o subagente" → a gerente apagou o `__pycache__` que o agente das skills criou na
+  pasta da criadora de skills.
+- **20:35–21:27: os testes das skills** ("as skills foram testadas?", "é assim que a documentação da antropic manda testar
+  skills?", "faz e uma skil só primeiro para eu ver", "refaz isso com este primeiro", "gastamos quantos tokens") → o
+  teste da `sem-gambiarra` fora do projeto (com a skill o agente recusou o remendo; sem ela, disse "Pode"); D-1024 ("é
+  só a gente usar sem o claude.md e ver se vai funcionar": as skills se testam no uso real).
+- **21:34–22:56: as perguntas do agente da trava** → D-1023 (três testes antigos), D-1025 (PDFs à parte, pasta principal
+  barrada, Jedi, os dados do notebook do Kaique: "na verdade essas são as configurações do pc do kaique", "tem uma placa
+  grafica que funciona integrada com a ram").
+- **11/12 13:58–15:47:** "oi, onde paramos?"; os três testes antigos (D-1026); a prova de decisão nos testes da trava
+  (escolha da gerente depois de "Não sei o que essa pergunta significa"); "pode conferir que tudo que decidimos [...] vai
+  ser feito" → a gerente conferiu decisão por decisão (2 furos achados e consertados) → D-1027.
+- **15:50–17:38:** "bota 1 e 2" (D-1028: conferente das skills + caminho das 32); a comparação automática dos PDFs
+  ("não vai existir", D-1030; a ideia era da gerente, de 09/12); "não estão prontas já? a gente milhares eu acho de testes
+  com folhas" (D-1031: o agente achou 13 das 23 respostas antigas); "fica para ser respondido quando formos fazer
+  testes em paginas" (D-1032); "Sim" às 22 no gabarito (D-1033); "pode abrir o conferente" (D-1034).
+- **18:27–20:15:** "que comando? porque esse erro foi comedito?" (D-1035, volta 4); "pera ai a prova é só uma palavra?" →
+  a mensagem da falha no GitHub vai para a Lista de espera (D-1036); "do meu pode? cara isso é bem ambiguo" → "não troca
+  nada agora, deixa isso anotado" (D-1037).
+- **20:26–21:05:** "Nós acabamos de ter um erro sobre essa questão de pasta principal, e criamos outro no mesmo lugar" →
+  a gerente explicou a causa (adivinhar pelo texto do comando) e pesquisou: o sandbox do Claude Code **não roda no
+  Windows nativo** (só macOS, Linux e WSL2); proposta A + C (seção 6), sem resposta; "vamos ligar e ver o que da errado"
+  · "liga tudo e vamos testar direto na 4 no uso de verdade" → junções e ligar (seção 1).
+- **21:08:** "faz um check point" → este checkpoint.
+
+## 4. Decisões fechadas (no Livro)
+
+D-989 a D-1039. O Adendo 7 do plano da construção junta o que mudou no plano (sem conferente de plano; investigação com
+aprovação; o modelo da ordem na seção 3 atualizado: número da partida, tipo de prova, páginas de teste, "Lista ao
+redor"; a comparação automática não existe). Lista de espera nova: modo "sem pausas" (D-1006), skill "mexer na imagem",
+a mensagem da falha no GitHub (D-1036), "aprovação" no lugar de "pode" (D-1037), a ferramenta Monitor no gancho e o
+formulário tratar como conserto a volta com "## O objetivo" (ideias do agente da trava).
+
+## 5. Descobertas de comportamento real (caras de redescobrir)
+
+- **Os ganchos do Claude Code só valem a partir da conversa seguinte** a quem os pôs em `.claude/settings.json`.
+- **Todo subagente começa na pasta da conversa principal, e o `cd` não dura de um comando para o outro**
+  (documentação). Por isso a peça 29 olha o `cwd` da entrada do gancho; e toda ordem manda "comece cada comando com cd
+  para a sua cópia".
+- **O sandbox do Claude Code não roda no Windows nativo** (só macOS, Linux, WSL2); `isolation: worktree` só confere a
+  pasta de trabalho e o git, não tranca gravação. Fontes: code.claude.com/docs/en/sandboxing e /sub-agents.
+- **Skill listada no `skills:` do agente entra inteira ao nascer; se não existir, é pulada calada** (documentação). Sem a
+  ferramenta `Skill` no `tools:`, o agente não abre outra skill.
+- **O CLAUDE.md entra sozinho em todo subagente da conversa:** teste "sem o CLAUDE.md" só fora da pasta, com
+  `claude -p` numa pasta de rascunho.
+- **O `montar` da trava lê o Livro do ramo único guardado:** decisão nova tem de ser commitada antes; e o "Pode mexer"
+  precisa dos caminhos entre crases.
+- **Teste com o código inteiro custa 0,6 a 1 milhão de tokens por rodada** (85% releitura barata).
+
+## 6. Perguntas em aberto (o texto exato)
+
+- **A volta 5 da trava (chat, 11/12 ~20:57 UTC):** "Fica assim: o conserto do 'três pastas acima', a conferência do
+  resultado na entrega, e o ambiente trancado na Lista de espera?" (opção A: reconhecer o `../../../`; opção C: na
+  entrega, a trava confere se a pasta principal ganhou mudança que não seja da gerente; o WSL2/Docker na Lista de
+  espera). Ele respondeu com outras perguntas e depois "vamos ligar e ver o que da errado": **sem resposta a esta.** O
+  conserto da peça 31 (contar só as imagens que o git não guarda) também espera a aprovação.
+- **A fazer:** a licença pelo nome para mudar `test_tem_que_barrar_nao_esta_ligada_ainda` (agora a trava está ligada).
+- **Lista das repetidas:** 1 de 72 aprovada (D1 da lista 1); a D2 ("só você aprova") ficou sem resposta.
+- **Central, 8 respostas dele de 11/12 em `nomes-28-10`, sem leitura da gerente** (2 viraram D-1038 e D-1039; as outras
+  esperam): `nm-folha-pagina` "Como outros aplicativos resolvem esse problema?"; `nm-jeito-pb` "No caso vai tirar a
+  caixinha do automatico onde eu posso slecionar o que vai?"; `nm-tela-livros` "continua sendo confuso [...] Por favor
+  refaça a pergunta."; `nm-montar-frases` "não entendi o que eu estou tirando e o que eu estou deixando ou mudando.";
+  `nm-montar-nomes` "Esse realmente ficou bem dificil de entender [...] preciso que esteja mais claro o que está sendo
+  trocado nos nomes, eu fiquei bem confuso."; `nm-montar-dois` "Cara, isso está super confuso de entender.".
+- **O filtro de 10 páginas de teste** (D-1032): perguntar quando houver teste numa delas e gravar no gabarito.
+- **As 3 respostas antigas da Central** (`n0411-inverter-letra-clara`, `nm-antes-de-processar`, `v-capa-aviso`) e os 4
+  cartões "para você ler" da PARTE -52 continuam.
+
+## 7. Erros da gerente nesta parte (não repetir)
+
+- **A ordem da peça 29 mandava barrar o comando que CITA a pasta principal**, sem pensar que o agente começa nela: o
+  erro grave da conferência da volta 3 nasceu da ordem, e a documentação não foi lida antes (§11.12.6). Depois, o
+  conserto ainda adivinhava pelo texto ("criamos outro no mesmo lugar", disse ele).
+- **Escrevi a regra da dúvida mais fraca do que ele disse** ("pare o que depende dela" contra "ele para"), e deixei a
+  regra da caixinha no `layout.md`: achados da conferência das skills.
+- **A comparação automática dos PDFs foi ideia minha** apresentada como parte da regra dele; ele tirou ("não vai existir").
+- **O agente do caminho perguntou o que ele já tinha respondido** (só procurou em 4 decisões): pergunta de agente passa
+  pela busca nas conferências antigas antes de ir a ele (§11.13.10).
+- **Mandei 4 regras juntas quando tinha dito "uma por uma"**; e usei "o seu pode" (ele: "isso é bem ambiguo").
+
+## 8. Fora do git, de propósito
+
+- O rascunho da sessão (`C:\Users\fotog\AppData\Local\Temp\claude\s\633623748120\scratchpad\`): as provas dos
+  conferentes (`prova_c29.py`, `prova_d1007.py`, `conf-v4\`), os testes da skill (`teste-skill\`), `falas.txt`. Apagar só
+  com o "sim" dele.
+- Os `.pdf` dos relatórios dos conferentes ficam só nas cópias (o `.gitignore` deixa PDF de fora).
+- As cópias de trabalho (worktrees) de 09 e 11/12 continuam (trava, skills, conferências, caminho): apagar só com o
+  "sim" dele.
+
+## 9. Próximo passo recomendado
+
+Abrir a conversa nova, ver a linha da trava, e fazer o teste de uso de verdade com uma ordem pequena; o primeiro conserto
+é a peça 31.
 
 ---
 

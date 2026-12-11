@@ -8,6 +8,14 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 11/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -53](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **A trava, as 9 skills e o porteiro foram juntados ao ramo único e LIGADOS** (`268c7e07`), a pedido dele: "liga tudo e vamos testar direto na 4 no uso de verdade". **A trava só vale a partir da conversa seguinte** (o Claude Code lê os ganchos ao abrir a conversa).
+> - **O próximo passo:** na conversa nova, ver a linha da trava no começo e abrir um agente com uma ordem pequena; o primeiro erro esperado é a peça 31 (cobra 269 imagens antigas de `relatorios/conferir/`). A conferência da volta 4 deu NÃO ESTÁ PRONTO por isso e pelo `../../../`.
+> - **As 31 regras ambíguas foram decididas uma por uma** (D-989 a D-1021): sem conferente de plano, conferente com esforço alto, qualquer dúvida o agente para, skills listadas no arquivo do agente, comparação automática dos PDFs não existe.
+> - **Esperam ele:** a volta 5 da trava (o `../../../` e a conferência do resultado na entrega), a licença para mudar o teste que cobra a trava desligada, a lista das repetidas (1 de 72), 6 respostas da Central de 11/12 em nomes, o filtro de 10 páginas de teste (quando houver teste nelas).
+> - Nada do programa do Kaique mudou. Os consertos do programa vêm depois de arrumar a casa (D-979).
+>
+> **Antes (09/12, madrugada), já superado:**
 > **Onde o projeto está em 09/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -52](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **Nada do programa do Kaique mudou desde 01/12, nada foi ligado.** Ele: "estou a quase 1 mes sem mexer no programa". A gerente propôs o caminho curto (aprovar as listas das regras, volta 3 da trava, skills com as regras, teste dele, ligar, apagar as cópias, consertos do programa): **esperando o "sim" dele.**
 > - **A trava:** a conferência da volta 2 deu NÃO ESTÁ PRONTO por pouco (14 de 15 certos; 2 médios, 6 pequenos). A volta 3 espera o "pode".
