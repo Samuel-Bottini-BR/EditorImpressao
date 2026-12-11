@@ -56,54 +56,49 @@ Central, o caminho de cada página de teste; depois disso alguém grava o campo 
   de lá; a trava ainda não está ligada, mas fica registrado.)
 - Nenhum arquivo fora do "Pode mexer" foi gravado. Nenhum teste rodado: nenhuma linha do programa mudou.
 
+## Volta 1 (11/12/2026, "pode" do Samuel na D-1031)
+
+Pedido da gerente: o Samuel disse "não estão prontas já? a gente milhares eu acho de testes com folhas". Antes de
+perguntar, procurar o que ele já respondeu (CLAUDE.md §11.13, regra 10), com a fonte.
+
+- [x] Item 5: procurei em `memoria/` (conferencias, itens, livros, kaique, fichas), `relatorios/conferencia-samuel-*.md`,
+      `relatorios/decisoes-samuel-*.md`, `relatorios/conferir-aqui-*.html`, `docs/plano/DECISOES.md`, Registro do plano,
+      `docs/plano/central/conferencias/` (com `respondidas/`); fora do git, só pela ferramenta de busca, a cópia do
+      banco da Central e a pasta do plano. Nenhum comando citou a pasta principal nesta volta.
+- [x] Item 6: proposta refeita com a fonte de cada filtro e de cada etapa; três formatos; commit e push.
+
+**Achados:** das 23 páginas sem filtro na lista, 17 têm fonte:
+- 4 escolhidas por ele: Palatino 9, Graduale 222, Horas 11 e 13 (conferência 8, 05/10);
+- 9 aprovadas num filtro: Palatino 5, 7, 10, 66 e 67, Graduale 221 e 223, Horas 47, Escola 7;
+- 4 por indício (projeto dele em Preto e branco, Registro de 29/09): Siebmacher 7 e 9, Rhetorica 18 e 73.
+
+Sobram 6. As perguntas 2 a 5 da primeira versão já estavam respondidas: D-997, D-318 com D-075, D-125 com D-316 e
+D-997 (3), D-213 com D-224.
+
+**Erro meu corrigido:** na primeira versão escrevi que a foto do Marial 7 aprovada em 12/10 "era no Melhorar". Errado:
+"Melhorar" era a resposta dele ao quadro (as opções eram "Está bom / Está pior / Melhorar"), não o filtro
+(`relatorios/conferencia-samuel-2026-10-12.md`). Saiu da proposta.
+
 ## Perguntas para o Samuel
 
-Todas sobre a mesma coisa: **o caminho que cada página de teste vai seguir nas fotos de teste daqui em diante** (as
-etapas do painel Automático, à direita da área de trabalho: Dividir folhas ao meio, Endireitar folhas tortas, Cortar as
-bordas, Limpar a folha, Gravuras e fotos, Margens iguais). Situação: só proposta; nada muda no programa nem no PDF do
-Kaique; o caminho só é gravado depois da resposta. A tabela página por página e as imagens estão em `proposta.html`
-(a gerente monta os prints no modelo do girar para a Central: a página de teste, com o nome em cima).
+As 4 perguntas da primeira versão (passo que a página não precisa, margem da costura, o que fica fora das etapas, forma
+da gravura do Opus Majus 20) **saíram**: ele já tinha respondido (fontes na proposta). Sobra uma.
 
-**1. O filtro de 23 páginas.**
-- Do que se trata: a lista das páginas de teste diz o que cada página precisa ("papel branco", "manter as cores",
-  "sumir com a sombra do verso"), mas não diz o filtro. Em 9 páginas o filtro já está dito (as três do CamScanner =
-  Mágico pro; as cinco do Opus Majus = Tirar o fundo; Boécio 8 = Preto e branco).
-- O que você escolhe: o filtro de cada uma das 23 (Palatino 5, 7, 9, 10, 57, 66, 67; Marial 7; Graduale 221, 222, 223;
-  Horas 11, 13, 14, 47; Escola 7; Siebmacher 7, 9; Rhetorica 18, 73; Boécio 3, 7, 22).
-- Sugestão do pesquisador: Mágico pro nas que pedem "manter as cores" ou "papel branco" com gravura; Preto e branco no
-  Palatino 9 (você escolheu "Tudo em preto e branco" para ela em 05/10, no estudo do "Só as letras"); Melhorar no Marial 7
-  (a foto que você aprovou em 12/10 era no Melhorar). Nas outras, sem sugestão.
+**1. O filtro de 6 páginas de teste que nunca passaram por uma escolha de filtro.**
+- Do que se trata: são páginas que o programa usa para conferir cada mudança. Para as outras 26 o filtro já está
+  escrito ou foi escolhido ou aprovado por você numa conferência. Estas 6 nunca foram mostradas num filtro para você
+  escolher: Palatino 57 (texto em moldura de floreios), Livro de Horas 14 (tabela colorida em moldura dourada), Boécio
+  3 (folha de rosto com gravura), Boécio 7 e 22 (poema com capitular), Marial 7 (a página com as letras do verso
+  aparecendo).
+- O que você escolhe: o filtro de cada uma.
+- Sugestão (da regra do Kaique de 18/07: "Folha amarelada com texto preto: remover o amarelo e deixar as letras" e
+  "imagens coloridas: [...] deixar as partes coloridas"):
+  - Preto e branco nas cinco de texto preto;
+  - Mágico pro no Livro de Horas 14.
+- No Boécio 22 e no Marial 7 você disse em 05/10 "o original ainda fica melhor para ler". Mas são as páginas da mancha
+  do verso, e no Original nada é limpo.
+- O que muda: nada no programa nem no livro do Kaique; só o filtro com que essas 6 páginas aparecem nas fotos de teste.
+- Situação: proposta; nada gravado.
 - Opção "só comentário" também vale.
 
-**2. Etapa que a página não precisa: fica ligada?**
-- Do que se trata: em 09/12 você disse "tem paginas que não precisam do passo dividir ou cortar". O Dividir já fica
-  desligado nas 32. Mas o Endireitar, o Cortar e o Gravuras e fotos vêm ligados de fábrica, e algumas páginas não
-  precisam deles (o Horas 27 já está reto; o Opus Majus 11 é só texto, sem gravura).
-- Opção A (sugestão): ligadas nas 32, como o Kaique deixaria. A foto mostra também se a etapa estraga uma página que não
-  precisava dela (o nosso endireitar já entortou a Horas 11, que era reta).
-- Opção B: desligadas onde a página não precisa. A foto mostra só o que a página precisa; um defeito numa página reta
-  não aparece.
-
-**3. Margem maior do lado da costura (Graduale 222 e 223).**
-- Do que se trata: a lista pede "aumentar a margem do lado direito" na 222 e "mais margem do lado esquerdo" na 223. A
-  etapa Margens iguais, de fábrica, põe 10 mm dos dois lados e centraliza; não achei nela um jeito de trocar o lado da
-  costura entre páginas pares e ímpares (só li o código, não rodei).
-- Opção A (sugestão): o caminho dessas duas fica com Margens iguais de fábrica, e o lado da costura vira um defeito
-  anotado para a fila de consertos.
-- Opção B: o caminho já pede uma margem diferente em cada página (dita por você, em mm).
-
-**4. O que a página pede fora das seis etapas.**
-- Do que se trata: três páginas pedem coisa que não é etapa do Automático: Escola 7 "tirar o endereço do site" (outra
-  ferramenta); Siebmacher 9 "tamanho final A4" (o tamanho da folha é outra escolha); as quatro do Boécio são da seleção
-  à mão.
-- Opção A (sugestão): o caminho fica só com as seis etapas; essas coisas entram no caminho só quando o trabalho for
-  sobre elas.
-- Opção B: o caminho já leva essas coisas como passo a mais, depois das etapas.
-
-**5. A forma da gravura no Opus Majus 20 (a foto da estátua).**
-- Do que se trata: na etapa Gravuras e fotos a forma de fábrica é "livre"; a ficha da página diz que a "livre" estraga a
-  foto e "Este livro tem fotos" acerta; em 01/10 você escreveu "ESTE LIVRO TEM FOTOS É A MELHOR ESCOLHA ATÉ AGORA".
-  Ressalva: com o filtro "Tirar o fundo" o programa não usa a gravura achada (lido no código), então talvez a forma nem
-  mude o PDF desta página; não rodei para ver.
-- Opção A (sugestão): forma de fábrica ("livre"), como o Kaique deixaria.
-- Opção B: "Este livro tem fotos".
+(Para a gerente: as 17 achadas podem ir à Central só para ele confirmar de uma vez. As 4 do indício são as mais fracas.)
