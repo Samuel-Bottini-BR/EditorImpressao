@@ -1,7 +1,8 @@
 ---
 name: layout
 description: Mexe só nos arquivos de tela do Editor de Impressão (ui/), na própria cópia do projeto (git worktree, ramo layout). Só começa quando o Samuel tiver entregado o plano de layout (Fase 4 do PLANO-DEFINITIVO). Chamado pela conversa gerente.
-tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Monitor, TaskStop
+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Monitor, TaskStop, Skill
+# Skill: abrir uma skill do projeto quando outra manda (Samuel, 11/12/2026, D-1029); não abre agente nem grava na Central.
 # Sem a ferramenta de abrir outro agente nem as da Central (D-793, Samuel 18/11/2026).
 # As skills que este papel usa sempre entram inteiras quando ele nasce (D-998); a trava confere (peça 2).
 skills:

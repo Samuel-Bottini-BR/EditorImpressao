@@ -1,7 +1,8 @@
 ---
 name: implementador
 description: Escreve o código de processamento do Editor de Impressão (core/) e os scripts de apoio (gabarito, conferência, teste de velocidade). Uma mudança por vez, com comentário explicando o que o código faz e o que é arriscado mudar. Chamado pela conversa gerente, nunca decide sozinho o que fazer.
-tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Monitor, TaskStop
+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Monitor, TaskStop, Skill
+# Skill: abrir uma skill do projeto quando outra manda (Samuel, 11/12/2026, D-1029); não abre agente nem grava na Central.
 # Sem a ferramenta de abrir outro agente nem as da Central (D-793, Samuel 18/11/2026).
 # As skills que este papel usa sempre entram inteiras quando ele nasce (D-998); a trava confere (peça 2).
 skills:
