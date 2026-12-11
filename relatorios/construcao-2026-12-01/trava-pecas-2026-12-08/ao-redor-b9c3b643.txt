@@ -1,0 +1,535 @@
+# Testes afetados e o que está ao redor
+
+Versão: b9c3b64338e17841ade7ce5639040bfdf62897bc (partida 6d69b1a3d9d31326cfacbca65655e2d3e6bfb48e)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- regras_dos_agentes/__main__.py
+- regras_dos_agentes/conversa_com_o_git.py
+- regras_dos_agentes/conversa_com_o_github.py
+- regras_dos_agentes/erros.json
+- regras_dos_agentes/erros.py
+- regras_dos_agentes/falha_na_partida.py
+- regras_dos_agentes/formulario.py
+- regras_dos_agentes/livro.py
+- regras_dos_agentes/porteiro_mudancas.py
+- regras_dos_agentes/tabela_arquivos.py
+- regras_dos_agentes/testes_afetados.py
+- regras_dos_agentes/trava/__main__.py
+- regras_dos_agentes/trava/chamador.py
+- regras_dos_agentes/trava/comum/agentes.py
+- regras_dos_agentes/trava/comum/comando_do_gancho.py
+- regras_dos_agentes/trava/comum/entrada_do_gancho.py
+- regras_dos_agentes/trava/comum/marcas.py
+- regras_dos_agentes/trava/comum/ordem_lida.py
+- regras_dos_agentes/trava/comum/ordens_que_contam.py
+- regras_dos_agentes/trava/comum/programa.py
+- regras_dos_agentes/trava/ganchos-para-ligar.json
+- regras_dos_agentes/trava/pecas/c02_papel.py
+- regras_dos_agentes/trava/pecas/c03_modelo_e_esforco.py
+- regras_dos_agentes/trava/pecas/c06_conserto_completo.py
+- regras_dos_agentes/trava/pecas/c10_decisoes_do_livro.py
+- regras_dos_agentes/trava/pecas/c16_estado_da_ordem.py
+- regras_dos_agentes/trava/pecas/c20_central_bloco_cita_tudo.py
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py
+- regras_dos_agentes/trava/pecas/c24_relatorio_em_tres_formatos.py
+- regras_dos_agentes/trava/pecas/c25_plano_numerado.py
+- regras_dos_agentes/trava/pecas/c26_paginas_de_teste.py
+- regras_dos_agentes/trava/pecas/c27_tipo_de_prova.py
+- regras_dos_agentes/trava/pecas/c28_agente_retomado.py
+- regras_dos_agentes/trava/pecas/c29_comando_do_agente.py
+- regras_dos_agentes/trava/pecas/c30_lista_ao_redor.py
+- regras_dos_agentes/trava/pecas/c31_imagens_abertas.py
+- regras_dos_agentes/trava/pecas/c32_commit_por_item.py
+- regras_dos_agentes/trava/pecas/c33_prova_de_cada_decisao.py
+- relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/ONDE-PAREI.md
+- requirements-dev.txt
+- tests/test_conferencias_formulario.py
+- tests/test_conferencias_mudancas.py
+- tests/test_erros.py
+- tests/test_trava_c02_papel.py
+- tests/test_trava_c03_modelo_e_esforco.py
+- tests/test_trava_c06_conserto_completo.py
+- tests/test_trava_c14_continuacao_e_fila.py
+- tests/test_trava_c16_estado_da_ordem.py
+- tests/test_trava_c17_entrega_so_pode_mexer.py
+- tests/test_trava_c20_central_bloco_cita_tudo.py
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py
+- tests/test_trava_c24_relatorio_em_tres_formatos.py
+- tests/test_trava_c25_plano_numerado.py
+- tests/test_trava_c26_paginas_de_teste.py
+- tests/test_trava_c27_tipo_de_prova.py
+- tests/test_trava_c28_agente_retomado.py
+- tests/test_trava_c29_comando_do_agente.py
+- tests/test_trava_c30_lista_ao_redor.py
+- tests/test_trava_c31_imagens_abertas.py
+- tests/test_trava_c32_commit_por_item.py
+- tests/test_trava_c33_prova_de_cada_decisao.py
+- tests/test_trava_comum_comando_do_gancho.py
+- tests/test_trava_comum_ordens_que_contam.py
+- tests/test_trava_falha_na_partida.py
+- tests/test_trava_linha_de_comando.py
+- tests/test_trava_numero_de_decisao.py
+- tests/test_trava_testes_afetados.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- tests/test_conferencias_antes_do_commit.py
+- tests/test_conferencias_copia_inteira.py
+- tests/test_conferencias_excecoes.py
+- tests/test_conferencias_formulario.py
+- tests/test_conferencias_juiz.py
+- tests/test_conferencias_mudancas.py
+- tests/test_conferencias_pacote.py
+- tests/test_conferencias_protecao.py
+- tests/test_decisoes_9b2.py
+- tests/test_decisoes_automatico_ver_como_fica.py
+- tests/test_decisoes_filtro_automatico.py
+- tests/test_decisoes_girar_capa.py
+- tests/test_decisoes_girar_paginas_aplicar_em.py
+- tests/test_decisoes_marcacoes.py
+- tests/test_decisoes_mover_lado.py
+- tests/test_decisoes_nucleo2.py
+- tests/test_decisoes_so_as_letras.py
+- tests/test_erros.py
+- tests/test_etapa10b_imagem.py
+- tests/test_livros_recentes_depois_do_f1.py
+- tests/test_memoria_nao_cresce_com_o_livro.py
+- tests/test_para_a_central.py
+- tests/test_pasta_das_ferramentas.py
+- tests/test_porteiro_liga.py
+- tests/test_trava_c01_ordem_citada.py
+- tests/test_trava_c02_papel.py
+- tests/test_trava_c03_modelo_e_esforco.py
+- tests/test_trava_c04_quebra_barra.py
+- tests/test_trava_c05_campos_preenchidos.py
+- tests/test_trava_c06_conserto_completo.py
+- tests/test_trava_c07_arquivos_citados_existem.py
+- tests/test_trava_c08_pode_mexer_um_por_linha.py
+- tests/test_trava_c09_cabecalho_copia_ramo.py
+- tests/test_trava_c10_decisoes_do_livro.py
+- tests/test_trava_c11_erros_possiveis.py
+- tests/test_trava_c12_sim_do_samuel.py
+- tests/test_trava_c13_pagina_do_gabarito.py
+- tests/test_trava_c14_continuacao_e_fila.py
+- tests/test_trava_c15_uma_ordem_por_copia.py
+- tests/test_trava_c16_estado_da_ordem.py
+- tests/test_trava_c17_entrega_so_pode_mexer.py
+- tests/test_trava_c18_entrega_sem_juncao.py
+- tests/test_trava_c19_entrega_partida_na_historia.py
+- tests/test_trava_c20_central_bloco_cita_tudo.py
+- tests/test_trava_c21_ordem_nao_muda_depois_do_pode.py
+- tests/test_trava_c22_edicao_fora_do_pode_mexer.py
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py
+- tests/test_trava_c24_relatorio_em_tres_formatos.py
+- tests/test_trava_c25_plano_numerado.py
+- tests/test_trava_c26_paginas_de_teste.py
+- tests/test_trava_c27_tipo_de_prova.py
+- tests/test_trava_c28_agente_retomado.py
+- tests/test_trava_c29_comando_do_agente.py
+- tests/test_trava_c30_lista_ao_redor.py
+- tests/test_trava_c31_imagens_abertas.py
+- tests/test_trava_c32_commit_por_item.py
+- tests/test_trava_c33_prova_de_cada_decisao.py
+- tests/test_trava_chamador.py
+- tests/test_trava_comum_agentes.py
+- tests/test_trava_comum_comando_do_gancho.py
+- tests/test_trava_comum_fila.py
+- tests/test_trava_comum_git.py
+- tests/test_trava_comum_ordens_que_contam.py
+- tests/test_trava_comum_ramo_da_ordem.py
+- tests/test_trava_falha_na_partida.py
+- tests/test_trava_ganchos_para_ligar.py
+- tests/test_trava_linha_de_comando.py
+- tests/test_trava_montar.py
+- tests/test_trava_numero_de_decisao.py
+- tests/test_trava_testes_afetados.py
+- tests/test_trava_windows.py
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- regras_dos_agentes/__main__.py::(no corpo do arquivo, linha 238)
+- regras_dos_agentes/conversa_com_o_github.py::ler_rodada
+- regras_dos_agentes/conversa_com_o_github.py::marca_do_juiz
+- regras_dos_agentes/conversa_com_o_github.py::marca_do_porteiro
+- regras_dos_agentes/conversa_com_o_github.py::marca_do_trabalho
+- regras_dos_agentes/erros.py::(no corpo do arquivo, linha 440)
+- regras_dos_agentes/erros.py::acrescentar
+- regras_dos_agentes/erros.py::carregar
+- regras_dos_agentes/erros.py::conferir
+- regras_dos_agentes/erros.py::erros_possiveis
+- regras_dos_agentes/erros.py::main
+- regras_dos_agentes/erros.py::texto_da_proposta
+- regras_dos_agentes/erros.py::trapacas
+- regras_dos_agentes/falha_na_partida.py::_rodar_em
+- regras_dos_agentes/falha_na_partida.py::julgar_todos
+- regras_dos_agentes/falha_na_partida.py::rodar
+- regras_dos_agentes/falha_na_partida.py::testes_novos
+- regras_dos_agentes/formulario.py::_conferir_campos
+- regras_dos_agentes/formulario.py::_conferir_conteudo
+- regras_dos_agentes/formulario.py::_conferir_f19
+- regras_dos_agentes/formulario.py::_conferir_f20
+- regras_dos_agentes/formulario.py::_conferir_github
+- regras_dos_agentes/formulario.py::_conferir_pecas_de_mentira
+- regras_dos_agentes/formulario.py::_conferir_perguntas
+- regras_dos_agentes/formulario.py::_conferir_procuradas
+- regras_dos_agentes/formulario.py::_conferir_protecoes
+- regras_dos_agentes/formulario.py::conferir
+- regras_dos_agentes/formulario.py::conferir_relatorio_de_quem_quebra
+- regras_dos_agentes/formulario.py::nao_se_aplica
+- regras_dos_agentes/formulario.py::vazio
+- regras_dos_agentes/porteiro_mudancas.py::_autorizado
+- regras_dos_agentes/porteiro_mudancas.py::conferir_mudancas
+- regras_dos_agentes/porteiro_mudancas.py::k09
+- regras_dos_agentes/porteiro_mudancas.py::k11
+- regras_dos_agentes/porteiro_mudancas.py::k15
+- regras_dos_agentes/porteiro_mudancas.py::pdf_nao_gerado_dito
+- regras_dos_agentes/testes_afetados.py::_importados
+- regras_dos_agentes/testes_afetados.py::calcular
+- regras_dos_agentes/testes_afetados.py::gravar
+- regras_dos_agentes/testes_afetados.py::quem_chama
+- regras_dos_agentes/testes_afetados.py::testes_afetados
+- regras_dos_agentes/testes_afetados.py::texto
+- regras_dos_agentes/trava/__main__.py::(no corpo do arquivo, linha 141)
+- regras_dos_agentes/trava/__main__.py::<lambda>
+- regras_dos_agentes/trava/__main__.py::gancho
+- regras_dos_agentes/trava/__main__.py::main
+- regras_dos_agentes/trava/chamador.py::carregar_anterior
+- regras_dos_agentes/trava/chamador.py::contexto_do_gancho
+- regras_dos_agentes/trava/comum/agentes.py::anotar_leitura
+- regras_dos_agentes/trava/comum/comando_do_gancho.py::rodar
+- regras_dos_agentes/trava/comum/comando_do_gancho.py::texto_da_configuracao
+- regras_dos_agentes/trava/comum/contexto.py::todas_as_ordens
+- regras_dos_agentes/trava/comum/entrada_do_gancho.py::_uma_gravacao
+- regras_dos_agentes/trava/comum/entrada_do_gancho.py::gravacoes_na_central
+- regras_dos_agentes/trava/comum/ordens_que_contam.py::todas_as_pastas_com_ordem
+- regras_dos_agentes/trava/comum/programa.py::muda_o_programa
+- regras_dos_agentes/trava/montar.py::montar
+- regras_dos_agentes/trava/pecas/c02_papel.py::conferir
+- regras_dos_agentes/trava/pecas/c02_papel.py::problemas_das_skills
+- regras_dos_agentes/trava/pecas/c06_conserto_completo.py::conferir
+- regras_dos_agentes/trava/pecas/c11_erros_possiveis.py::conferir
+- regras_dos_agentes/trava/pecas/c11_erros_possiveis.py::linhas_dos_erros
+- regras_dos_agentes/trava/pecas/c14_continuacao_e_fila.py::_continuada
+- regras_dos_agentes/trava/pecas/c14_continuacao_e_fila.py::conferir
+- regras_dos_agentes/trava/pecas/c17_entrega_so_pode_mexer.py::conferir
+- regras_dos_agentes/trava/pecas/c20_central_bloco_cita_tudo.py::_aba
+- regras_dos_agentes/trava/pecas/c20_central_bloco_cita_tudo.py::conferir
+- regras_dos_agentes/trava/pecas/c22_edicao_fora_do_pode_mexer.py::conferir
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py::(no corpo do arquivo, linha 53)
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py::(no corpo do arquivo, linha 54)
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py::(no corpo do arquivo, linha 55)
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py::ganchos_que_faltam
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py::linha
+- regras_dos_agentes/trava/pecas/c24_relatorio_em_tres_formatos.py::conferir
+- regras_dos_agentes/trava/pecas/c26_paginas_de_teste.py::conferir
+- regras_dos_agentes/trava/pecas/c28_agente_retomado.py::conferencias_na_fila
+- regras_dos_agentes/trava/pecas/c28_agente_retomado.py::conferir
+- regras_dos_agentes/trava/pecas/c29_comando_do_agente.py::caminhos_fora_da_copia
+- regras_dos_agentes/trava/pecas/c29_comando_do_agente.py::conferir
+- regras_dos_agentes/trava/pecas/c30_lista_ao_redor.py::conferir
+- regras_dos_agentes/trava/pecas/c31_imagens_abertas.py::conferir
+- regras_dos_agentes/trava/pecas/c31_imagens_abertas.py::imagens_gravadas
+- regras_dos_agentes/trava/pecas/c32_commit_por_item.py::conferir
+- regras_dos_agentes/trava/pecas/c32_commit_por_item.py::itens_guardados
+- regras_dos_agentes/trava/pecas/c33_prova_de_cada_decisao.py::conferir
+- tests/test_conferencias_formulario.py::test_a_marca_do_juiz_e_lida_no_registro_da_rodada
+- tests/test_conferencias_formulario.py::test_achado_6_so_conta_como_teste_um_def_test_do_codigo
+- tests/test_conferencias_formulario.py::test_achado_7_nenhuma_com_pergunta_embaixo_nao_desliga_a_conferencia
+- tests/test_conferencias_formulario.py::test_antes_da_prova_a_vista_exige_o_relatorio_de_quem_quebrou
+- tests/test_conferencias_formulario.py::test_arquivos_declarados_tem_de_bater_com_o_git
+- tests/test_conferencias_formulario.py::test_as_perguntas_novas_nao_valem_para_o_trabalho_so_de_testes
+- tests/test_conferencias_formulario.py::test_campo_que_falta_volta_ao_agente
+- tests/test_conferencias_formulario.py::test_campo_so_com_enchimento_volta_ao_agente
+- tests/test_conferencias_formulario.py::test_commit_citado_tem_de_ser_o_ultimo_do_trabalho
+- tests/test_conferencias_formulario.py::test_d811_trabalho_do_windows_sem_as_protecoes_e_os_testes_volta
+- tests/test_conferencias_formulario.py::test_d812_trabalho_que_confere_tem_de_dizer_de_onde_vem_cada_dado
+- tests/test_conferencias_formulario.py::test_d814_pergunta_ao_samuel_sem_as_decisoes_procuradas_volta
+- tests/test_conferencias_formulario.py::test_decisao_pedida_sem_como_cumpri_volta
+- tests/test_conferencias_formulario.py::test_k20_as_palavras_citadas_tem_de_estar_no_livro
+- tests/test_conferencias_formulario.py::test_k21_o_juiz_do_porteiro_tem_de_ter_conferido
+- tests/test_conferencias_formulario.py::test_k21_vale_a_rodada_do_ultimo_commit_mesmo_citada_antes_de_uma_antiga
+- tests/test_conferencias_formulario.py::test_nao_pode_barrar_d1002_a_lista_com_a_prova_de_verdade
+- tests/test_conferencias_formulario.py::test_o_formulario_certo_passa_e_o_github_nao_consultado_fica_pendente
+- tests/test_conferencias_formulario.py::test_o_papel_que_vale_e_o_do_pacote
+- tests/test_conferencias_formulario.py::test_o_pedido_tem_de_ser_o_do_pacote_da_gerente
+- tests/test_conferencias_formulario.py::test_pergunta_para_o_samuel_fora_do_jeito_dele_volta
+- tests/test_conferencias_formulario.py::test_pronto_no_windows_exige_a_prova_de_verdade
+- tests/test_conferencias_formulario.py::test_q1_a_marca_so_vale_lida_no_trabalho_do_juiz
+- tests/test_conferencias_formulario.py::test_rotulo_de_pronto_no_formulario_de_quem_construiu_volta
+- tests/test_conferencias_formulario.py::test_sem_o_pacote_da_gerente_o_formulario_volta
+- tests/test_conferencias_formulario.py::test_tem_que_barrar_d1002_sem_a_lista_dos_testes_com_peca_de_mentira
+- tests/test_conferencias_formulario.py::test_tem_que_barrar_d1017_entrega_com_pergunta_aberta_para_o_samuel
+- tests/test_conferencias_formulario.py::test_teste_citado_que_nao_existe_volta
+- tests/test_conferencias_formulario.py::test_trabalho_do_windows_cobra_as_falhas_e_as_perguntas_do_windows
+- tests/test_conferencias_formulario.py::test_volta2_achado_3_protecao_escrita_sem_traco_tambem_e_cobrada
+- tests/test_conferencias_mudancas.py::test_git_que_nao_responde_nunca_vira_passou
+- tests/test_conferencias_mudancas.py::test_k09_relatorio_so_em_md_e_barrado
+- tests/test_conferencias_mudancas.py::test_k11_aceita_a_mudanca_autorizada_e_o_teste_novo
+- tests/test_conferencias_mudancas.py::test_k11_barra_teste_antigo_mudado_ou_apagado
+- tests/test_conferencias_mudancas.py::test_k11_olha_tambem_os_testes_soltos_da_raiz
+- tests/test_conferencias_mudancas.py::test_k15_requirements_so_muda_com_o_sim_citado_no_commit
+- tests/test_conferencias_mudancas.py::test_tem_que_barrar_d994_teste_antigo_mudado_com_decisao_que_nao_fala_dele
+- tests/test_conferencias_pacote.py::test_os_campos_em_branco_do_pacote_sao_os_que_o_formulario_cobra
+- tests/test_erros.py::_codigos
+- tests/test_erros.py::test_achado1_so_a_pasta_do_relatorio_no_dentro_recebe_os_erros_de_pergunta
+- tests/test_erros.py::test_achado2_etiqueta_nova_sem_texto_e_recusada_e_nao_vira_keyerror
+- tests/test_erros.py::test_achado3_novo_em_maiuscula_vale_como_novo
+- tests/test_erros.py::test_achado4_e10_e24_e25_valem_em_conserto_de_ferramenta
+- tests/test_erros.py::test_achado5_a_proposta_diz_de_onde_veio_que_pode_mudar_e_que_vale_so_no_tipo
+- tests/test_erros.py::test_acrescentar_um_erro_bom_grava_e_ele_passa_a_ser_listado
+- tests/test_erros.py::test_arquivo_fora_da_tabela_vem_com_o_aviso_da_tabela
+- tests/test_erros.py::test_d925_as_duas_trapacas_estao_na_tabela_com_a_etiqueta
+- tests/test_erros.py::test_d925_quem_le_a_tabela_separa_trapaca_de_erro
+- tests/test_erros.py::test_d925_trapaca_mal_escrita_e_recusada
+- tests/test_erros.py::test_d926_o_erro_das_voltas_com_ok_emprestado_aparece_em_todos_os_tipos
+- tests/test_erros.py::test_d937_os_erros_de_quem_confere_aparecem_em_todos_os_tipos
+- tests/test_erros.py::test_d977_os_dois_nao_sei_viraram_trapaca
+- tests/test_erros.py::test_e14_tipo_desconhecido_e_recusado_e_nao_vira_todos
+- tests/test_erros.py::test_e15_o_mesmo_caminho_escrito_de_varios_jeitos_da_a_mesma_lista
+- tests/test_erros.py::test_e16_o_servico_de_documentos_nao_recebe_erro_de_tela
+- tests/test_erros.py::test_proposta_conta_pelo_programa
+- tests/test_erros.py::test_prova1_as_listas_incluem_os_erros_pedidos_na_ordem
+- tests/test_erros.py::test_prova1_tres_servicos_de_exemplo_devolvem_a_lista_esperada
+- tests/test_erros.py::test_prova2_com_dados_recusados_o_programa_nao_lista_nada
+- tests/test_erros.py::test_servico_sem_arquivos_e_recusado
+- tests/test_erros.py::test_tipo_com_maiuscula_ou_espaco_vale_o_mesmo
+- tests/test_erros.py::test_volta3_achado1_a_proposta_diz_a_regra_inteira_e_a_conta_segue_a_frase
+- tests/test_erros.py::test_volta3_achado3_a_tabela_de_erros_usa_a_leitura_da_tabela_dos_arquivos
+- tests/test_erros.py::test_volta3_achado3_a_tabela_dos_arquivos_le_novo_sem_ligar_para_maiuscula
+- tests/test_erros.py::test_volta3_achado4_etiqueta_nova_sem_texto_trava_a_tabela_inteira
+- tests/test_erros.py::test_volta4_o_erro_novo_so_entra_nos_servicos_que_mexem_em_codigo
+- tests/test_trava_c01_ordem_citada.py::test_tem_que_barrar_sem_ordem_com_duas_e_fora_do_lugar
+- tests/test_trava_c02_papel.py::p
+- tests/test_trava_c02_papel.py::test_tem_que_barrar_d998_papel_sem_a_skill_obrigatoria_ou_com_skill_que_nao_existe
+- tests/test_trava_c02_papel.py::test_tem_que_barrar_papel_que_nao_existe_diferente_ou_workflow
+- tests/test_trava_c03_modelo_e_esforco.py::test_tem_que_barrar_pedido_sem_esforco_diferente_ou_fable_sem_autorizacao
+- tests/test_trava_c07_arquivos_citados_existem.py::test_tem_que_barrar_caminho_que_nao_existe_e_commit_que_o_git_nao_acha
+- tests/test_trava_c09_cabecalho_copia_ramo.py::test_tem_que_barrar_ramo_unico_copia_noutro_ramo_e_partida_fora
+- tests/test_trava_c10_decisoes_do_livro.py::test_tem_que_barrar_numero_fora_do_livro_palavras_trocadas_e_linha_cortada
+- tests/test_trava_c11_erros_possiveis.py::test_nao_pode_barrar_a_lista_que_a_tabela_da
+- tests/test_trava_c11_erros_possiveis.py::test_tem_que_barrar_lista_escrita_a_mao_e_tipo_conferencia
+- tests/test_trava_c12_sim_do_samuel.py::test_tem_que_barrar_sim_de_outra_ordem_sem_numero_ou_com_dois
+- tests/test_trava_c13_pagina_do_gabarito.py::test_tem_que_barrar_conserto_de_imagem_sem_pagina
+- tests/test_trava_c14_continuacao_e_fila.py::_volta
+- tests/test_trava_c14_continuacao_e_fila.py::test_nao_pode_barrar_a_volta_que_continua_a_ordem_entregue
+- tests/test_trava_c14_continuacao_e_fila.py::test_tem_que_barrar_caso4_trabalho_fechado_sem_o_ramo
+- tests/test_trava_c14_continuacao_e_fila.py::test_tem_que_barrar_continuar_ordem_nao_entregue_e_ramo_que_andou
+- tests/test_trava_c14_continuacao_e_fila.py::test_tem_que_barrar_o_ramo_da_continuada_que_andou_depois_da_marca
+- tests/test_trava_c15_uma_ordem_por_copia.py::test_tem_que_barrar_segunda_ordem_na_mesma_copia_e_fable_junto
+- tests/test_trava_c16_estado_da_ordem.py::test_tem_que_barrar_ordem_fechada_ou_com_marca_a_mao_nao_abre
+- tests/test_trava_c17_entrega_so_pode_mexer.py::test_nao_pode_barrar_d999_conferente_que_grava_so_o_relatorio
+- tests/test_trava_c17_entrega_so_pode_mexer.py::test_tem_que_barrar_d999_conferente_que_grava_no_arquivo_de_quem_construiu
+- tests/test_trava_c20_central_bloco_cita_tudo.py::_entrada
+- tests/test_trava_c20_central_bloco_cita_tudo.py::_gravar
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_nao_pode_barrar_bloco_que_cita_tudo_e_nenhum_com_motivo
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_nao_pode_barrar_g3_o_lote_certo_e_outra_colecao
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_nao_pode_barrar_n3_n4_nenhum_com_motivo_de_verdade_e_caminho_com_barra
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_tem_que_barrar_bloco_sem_a_tabela_5_intervalo_e_pedaco
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_tem_que_barrar_g3_os_jeitos_reais_de_gravar_a_central
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_tem_que_barrar_n3_nenhum_com_motivo_que_e_enchimento
+- tests/test_trava_c20_central_bloco_cita_tudo.py::test_tem_que_barrar_n4_gravacao_com_caminho_que_nao_se_le
+- tests/test_trava_c21_ordem_nao_muda_depois_do_pode.py::test_tem_que_barrar_palavra_mudada_depois_do_pode
+- tests/test_trava_c22_edicao_fora_do_pode_mexer.py::_editar
+- tests/test_trava_c22_edicao_fora_do_pode_mexer.py::p
+- tests/test_trava_c22_edicao_fora_do_pode_mexer.py::test_nao_pode_barrar_o_pode_mexer_na_propria_copia_e_a_gerente
+- tests/test_trava_c22_edicao_fora_do_pode_mexer.py::test_tem_que_barrar_fora_do_pode_mexer_fora_da_copia_e_agente_sem_ligacao
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::_so_com
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::test_nao_pode_barrar_a_configuracao_de_verdade_liga_a_trava
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::test_tem_que_barrar_m3_sem_o_gancho_de_editar_ou_sem_o_write_a_linha_diz_desligada
+- tests/test_trava_c24_relatorio_em_tres_formatos.py::test_nao_pode_barrar_d995_os_tres_a_ordem_e_o_onde_parei
+- tests/test_trava_c24_relatorio_em_tres_formatos.py::test_nao_pode_barrar_d995_pdf_nao_gerado_com_o_erro
+- tests/test_trava_c24_relatorio_em_tres_formatos.py::test_tem_que_barrar_d995_na_entrega_sem_o_html_ou_sem_o_pdf_e_sem_a_frase
+- tests/test_trava_c24_relatorio_em_tres_formatos.py::test_tem_que_barrar_d995_relatorio_no_pode_mexer_sem_o_html_e_o_pdf
+- tests/test_trava_c25_plano_numerado.py::test_nao_pode_barrar_d996_plano_com_itens_numerados
+- tests/test_trava_c25_plano_numerado.py::test_tem_que_barrar_d996_plano_sem_itens_numerados_ou_repetidos
+- tests/test_trava_c26_paginas_de_teste.py::test_nao_pode_barrar_d997_com_as_paginas_ou_sem_mudar_o_programa
+- tests/test_trava_c26_paginas_de_teste.py::test_nao_pode_barrar_o_que_e_arquivo_do_programa
+- tests/test_trava_c26_paginas_de_teste.py::test_tem_que_barrar_d997_ordem_que_muda_o_programa_sem_paginas_de_teste
+- tests/test_trava_c27_tipo_de_prova.py::test_nao_pode_barrar_d1005_um_ou_mais_tipos
+- tests/test_trava_c27_tipo_de_prova.py::test_tem_que_barrar_d1005_prova_sem_o_tipo_ou_com_tipo_que_nao_existe
+- tests/test_trava_c28_agente_retomado.py::_cadeia
+- tests/test_trava_c28_agente_retomado.py::_ordem_filha
+- tests/test_trava_c28_agente_retomado.py::test_nao_pode_barrar_d1001_a_volta_1_com_o_mesmo_agente_e_ele_passa_a_ordem_nova
+- tests/test_trava_c28_agente_retomado.py::test_nao_pode_barrar_o_recado_sem_ordem_e_o_nascimento_de_quem_ja_esta_ligado
+- tests/test_trava_c28_agente_retomado.py::test_tem_que_barrar_d1001_retomar_agente_sem_ligacao_ou_fora_da_volta_1
+- tests/test_trava_c28_agente_retomado.py::test_tem_que_barrar_d1001_volta_2_com_o_mesmo_agente
+- tests/test_trava_c29_comando_do_agente.py::p
+- tests/test_trava_c29_comando_do_agente.py::test_nao_pode_barrar_d991_a_copia_dentro_da_pasta_principal
+- tests/test_trava_c29_comando_do_agente.py::test_nao_pode_barrar_d991_o_push_do_proprio_ramo_a_copia_o_python_e_a_gerente
+- tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_d991_comando_que_grava_na_pasta_principal
+- tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_d991_push_para_o_ramo_unico
+- tests/test_trava_c30_lista_ao_redor.py::test_nao_pode_barrar_d1015_com_a_lista_e_a_ordem_de_trabalho
+- tests/test_trava_c30_lista_ao_redor.py::test_tem_que_barrar_d1015_conferencia_sem_a_lista_ao_redor_ou_com_lista_que_nao_existe
+- tests/test_trava_c31_imagens_abertas.py::p
+- tests/test_trava_c31_imagens_abertas.py::test_nao_pode_barrar_d1003_todas_as_imagens_abertas
+- tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_d1003_entrega_com_imagem_que_o_agente_nao_abriu
+- tests/test_trava_c32_commit_por_item.py::test_nao_pode_barrar_d996_um_commit_por_item
+- tests/test_trava_c32_commit_por_item.py::test_tem_que_barrar_d996_item_do_plano_sem_o_seu_commit
+- tests/test_trava_c33_prova_de_cada_decisao.py::test_nao_pode_barrar_d1008_cada_decisao_com_o_seu_teste_e_trabalho_sem_programa
+- tests/test_trava_c33_prova_de_cada_decisao.py::test_nao_pode_barrar_d1027_nas_regras_a_prova_vale_nos_testes_delas
+- tests/test_trava_c33_prova_de_cada_decisao.py::test_tem_que_barrar_d1008_decisao_sem_o_seu_teste
+- tests/test_trava_c33_prova_de_cada_decisao.py::test_tem_que_barrar_d1027_prova_nos_testes_da_trava_so_vale_no_trabalho_das_regras
+- tests/test_trava_comum_agentes.py::test_nao_pode_barrar_o_agente_ligado_a_ordem_vista_de_qualquer_copia
+- tests/test_trava_comum_agentes.py::test_tem_que_barrar_agente_sem_ligacao_e_arquivo_quebrado
+- tests/test_trava_comum_comando_do_gancho.py::test_nao_pode_barrar_o_arquivo_que_liga_e_o_gerado_daqui
+- tests/test_trava_comum_comando_do_gancho.py::test_tem_que_barrar_n6_sem_o_git_no_path_nunca_o_bash_do_path
+- tests/test_trava_comum_ordens_que_contam.py::test_nao_pode_barrar_sem_a_pasta_relatorios_nao_ha_ordem
+- tests/test_trava_comum_ordens_que_contam.py::test_reversao_p2_a_ordem_recusada_nao_empresta_o_pode_mexer
+- tests/test_trava_comum_ordens_que_contam.py::test_tem_que_barrar_a_ordem_antiga_nao_conta_depois_da_ligacao
+- tests/test_trava_comum_ordens_que_contam.py::test_tem_que_barrar_n5_pasta_de_relatorios_que_nao_se_abre
+- tests/test_trava_falha_na_partida.py::test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela
+- tests/test_trava_falha_na_partida.py::test_nao_pode_barrar_d1007_teste_que_falha_por_uma_conferencia_e_sem_teste_novo
+- tests/test_trava_falha_na_partida.py::test_tem_que_barrar_d1007_a_k21_da_ordem_de_conserto_cobra_a_falha_na_partida
+- tests/test_trava_falha_na_partida.py::test_tem_que_barrar_d1007_teste_novo_que_falha_por_import_por_nome_ou_que_passa_na_partida
+- tests/test_trava_linha_de_comando.py::p
+- tests/test_trava_linha_de_comando.py::test_nao_pode_barrar_o_caminho_inteiro_de_uma_ordem_certa
+- tests/test_trava_montar.py::test_nao_pode_barrar_a_ordem_montada_passa_nas_pecas_10_e_11
+- tests/test_trava_testes_afetados.py::test_nao_pode_barrar_d993_partida_que_nao_existe_e_nao_deu_para_conferir
+- tests/test_trava_testes_afetados.py::test_tem_que_barrar_d1015_o_comando_acha_todos_os_que_chamam_e_nao_a_de_nome_igual
+- tests/trava_projeto_de_prova.py::ctx_abrir
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- atualizacao.py::versao_do_visual_c_do_pacote (CLAUDE.md)
+- conferencia.py::_ler_argumentos (lista.json)
+- conferencia.py::ler_lista (lista.json)
+- conferencia.py::main (lista.json)
+- conferir.py::terminar (CLAUDE.md)
+- conferir_gravura_scantailor.py::paginas_obrigatorias (lista.json)
+- core/automatico.py::folha_do_caderno (CLAUDE.md)
+- core/borda_preta.py::so_o_preto (ONDE-PAREI.md)
+- core/camadas.py::_branquear_papel (CLAUDE.md)
+- core/desentortar_scantailor.py::caixa_do_conteudo (ONDE-PAREI.md)
+- core/impressao.py::_linha_de_comando (CLAUDE.md)
+- core/pipeline.py::converter_zonas_do_livro (CLAUDE.md)
+- core/recortar.py::alargar_para_o_giro (CLAUDE.md)
+- core/testes_a_distancia.py::_comando_preparar_o_desfazer (CLAUDE.md)
+- core/testes_a_distancia.py::plano_de_desfazer (CLAUDE.md)
+- empacotar.py::conferir_o_visual_c (CLAUDE.md)
+- modelos.py::nome_de_saida_sugerido (CLAUDE.md)
+- montar_motor_kraken.py::tirar_dlls_do_python (CLAUDE.md)
+- publicar_versao_kaique.py::_gh (CLAUDE.md)
+- publicar_versao_kaique.py::_ver (CLAUDE.md)
+- regras_dos_agentes/montar_pacote.py::montar (CLAUDE.md)
+- regras_dos_agentes/montar_pacote.py::montar (ONDE-PAREI.md)
+- regras_dos_agentes/porteiro_mudancas.py::e_teste_antigo (CLAUDE.md)
+- regras_dos_agentes/porteiro_mudancas.py::k10 (DECISOES.md)
+- regras_dos_agentes/trava/pecas/c01_ordem_citada.py::_nome_no_disco (ORDEM.md)
+- regras_dos_agentes/trava/pecas/c01_ordem_citada.py::conferir (ORDEM.md)
+- regras_dos_agentes/trava/pecas/c01_ordem_citada.py::problema_da_ordem (ORDEM.md)
+- relatorios/automatico-pintura/medir_gabarito.py::carregar (lista.json)
+- relatorios/automatico-pintura/medir_gabarito.py::main (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/antes_depois_gabarito.py::paginas (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/comparar_dll_anterior.py::main (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/medir.py::medir_pagina (lista.json)
+- relatorios/central-reescrita-2026-11-13/scripts/parte1.py::fixar (CLAUDE.md)
+- relatorios/central-reescrita-2026-11-13/scripts/parte3.py::montar (lista.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/lado_a_lado.py::main (lista.json)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/conserto-corte-g6/scripts/medir.py::main (lista.json)
+- relatorios/corte-crista-2026-10-01/medir_corte_gabarito.py::main (lista.json)
+- relatorios/corte-folga-1mm-2026-10-01/medir_folga.py::main (lista.json)
+- relatorios/fase1-1.3-comparacao-ocr-2026-09-28/scripts/comum.py::info_lista (lista.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/comparar_d3.py::main (lista.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/medir_torto.py::main (lista.json)
+- relatorios/fase2-misto-2026-10-05/scripts/comum.py::todas_as_paginas (lista.json)
+- relatorios/fase2-misto-2026-10-05/scripts/medir_ocr.py::main (lista.json)
+- relatorios/fase2-misto-2026-10-05/scripts/rodada_misto.py::main (lista.json)
+- relatorios/frente-kaique-2026-11-16/etapa3/ensaio_velopack.py::main (resultado.json)
+- relatorios/juncao-dos-ramos-2026-11-30/conferencia-juncao/scripts/conferir.py::main (DECISOES.md)
+- relatorios/juncao-dos-ramos-2026-11-30/conferencia-juncao/scripts/conferir.py::main (resultado.json)
+- relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/conferir_juncao.py::prova3 (CLAUDE.md)
+- relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/copiar_plano.py::main (CLAUDE.md)
+- relatorios/juncao-dos-ramos-2026-11-30/juncao/scripts/juntar_a_mao.py::juntar_claude (CLAUDE.md)
+- relatorios/obra-etapa10a/scripts/cortes_do_gabarito.py::main (lista.json)
+- relatorios/obra-etapa10b/scripts/somas_da_imagem.py::main (lista.json)
+- relatorios/revisar-criterios-2026-10-06/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-1/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-2/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-3/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-4/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-5/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/vistoria-gambiarras-2026-11-26/campos_que_gravam.py::montar (CLAUDE.md)
+- rodada_gravura_1_2.py::montar_lista (lista.json)
+- teste_botoes.py::redimensionar_sem_quebrar (CLAUDE.md)
+- tests/test_atualizador_volta3.py::test_m2_a_conferencia_do_reiniciar_agora_roda_por_tras (CLAUDE.md)
+- tests/test_conferencia.py::_gabarito_de_mentira (lista.json)
+- tests/test_conferencias_antes_do_commit.py::fazer_repo (DECISOES.md)
+- tests/test_conferencias_codigo.py::test_arquivo_ilegivel_vira_achado_e_nunca_passa (CLAUDE.md)
+- tests/test_conferencias_codigo.py::test_k23_acusa_agente_com_ferramenta_de_abrir_agente_ou_da_central (implementador.md)
+- tests/test_conferencias_excecoes.py::test_d802_lugar_novo_que_ninguem_classificou_continua_fora_do_plano_a_perguntar (CLAUDE.md)
+- tests/test_conferencias_excecoes.py::test_o_texto_para_o_samuel_sai_da_lista_e_nao_tem_palavra_de_dentro (CLAUDE.md)
+- tests/test_conferencias_formulario.py::conferir (ONDE-PAREI.md)
+- tests/test_conferencias_formulario.py::entrega (DECISOES.md)
+- tests/test_conferencias_formulario.py::test_k21_o_juiz_do_porteiro_tem_de_ter_conferido (ONDE-PAREI.md)
+- tests/test_conferencias_formulario.py::test_k21_vale_a_rodada_do_ultimo_commit_mesmo_citada_antes_de_uma_antiga (ONDE-PAREI.md)
+- tests/test_conferencias_juiz.py::escrever_o_minimo (implementador.md)
+- tests/test_conferencias_mudancas.py::repo (DECISOES.md)
+- tests/test_conferencias_mudancas.py::test_k09_relatorio_so_em_md_e_barrado (ONDE-PAREI.md)
+- tests/test_conferencias_mudancas.py::test_k10_barra_aprovado_e_x_no_plano_e_aceita_a_citacao_entre_aspas (ONDE-PAREI.md)
+- tests/test_conferencias_mudancas.py::test_k10_barra_o_rotulo_de_pronto_no_ramo_de_quem_construiu (ONDE-PAREI.md)
+- tests/test_conferencias_mudancas.py::test_k10_o_rotulo_como_linha_de_situacao_conta_e_no_meio_da_frase_ou_no_codigo_nao (ONDE-PAREI.md)
+- tests/test_conferencias_mudancas.py::test_k11_olha_tambem_os_testes_soltos_da_raiz (CLAUDE.md)
+- tests/test_conferencias_mudancas.py::test_k13_o_agente_de_tela_e_barrado_em_tudo_fora_de_ui_que_o_pedido_nao_nomeou (ONDE-PAREI.md)
+- tests/test_conferencias_mudancas.py::test_k14_so_avisa_arquivo_fora_da_lista (ONDE-PAREI.md)
+- tests/test_conferencias_mudancas.py::test_k17_barra_mexer_nas_regras_e_acrescentar_item_na_lista (DECISOES.md)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (CLAUDE.md)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (DECISOES.md)
+- tests/test_conferencias_pacote.py::test_as_secoes_do_claude_md_citadas_pelo_catalogo_existem (CLAUDE.md)
+- tests/test_conferencias_pacote.py::test_d809_d810_d812_as_regras_novas_vao_aos_trabalhos_certos (DECISOES.md)
+- tests/test_conferencias_protecao.py::repo (DECISOES.md)
+- tests/test_conferencias_protecao.py::test_o_livro_do_ramo_nao_vale_so_o_da_versao_de_teste (DECISOES.md)
+- tests/test_decisoes.py::test_d008_folha_do_tamanho_do_corte_arredondada_nao_joga_o_mover_fora (CLAUDE.md)
+- tests/test_decisoes_9b2.py::test_d473_d064_a_tela_troca_pela_imagem_do_pdf_e_a_bolinha_da_pagina (ONDE-PAREI.md)
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_fechar_o_programa_com_a_conta_rodando_para_e_espera_a_conta (CLAUDE.md)
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_o_antes_nao_muda_ao_trocar_o_filtro_nem_na_pagina_mexida (ONDE-PAREI.md)
+- tests/test_decisoes_caderno_tela_grande.py::test_d574_a_tela_nao_para_enquanto_monta_a_folha (CLAUDE.md)
+- tests/test_decisoes_dividir_linha.py::test_d602_dividir_todas_parar_nao_muda_nada (CLAUDE.md)
+- tests/test_decisoes_livreto_ver.py::test_d574_a_tela_nao_para_com_a_montagem_de_verdade (CLAUDE.md)
+- tests/test_decisoes_livreto_ver.py::test_d574_janela_nao_congela_enquanto_monta (CLAUDE.md)
+- tests/test_decisoes_livreto_ver.py::test_d574_uma_folha_por_vez_na_memoria (CLAUDE.md)
+- tests/test_decisoes_mover.py::test_letra_f_com_o_foco_na_pagina_de_marcar_chega_a_ferramenta (CLAUDE.md)
+- tests/test_dividir_scantailor.py::_pagina (lista.json)
+- tests/test_erros.py::test_e16_o_servico_de_documentos_nao_recebe_erro_de_tela (CONSTRUCAO-2026-11-30.md)
+- tests/test_erros.py::test_linha_de_comando_listar (CONSTRUCAO-2026-11-30.md)
+- tests/test_erros.py::test_volta3_achado1_a_proposta_diz_a_regra_inteira_e_a_conta_segue_a_frase (CONSTRUCAO-2026-11-30.md)
+- tests/test_memoria_nao_cresce_com_o_livro.py::_limite (CLAUDE.md)
+- tests/test_ocr_kraken.py::test_leitor_de_importacoes_de_dll (CLAUDE.md)
+- tests/test_pasta_das_ferramentas.py::test_volta11_baixo3_quem_decide_o_pode_gravar_da_montagem_do_visual_c_e_a_regra (CLAUDE.md)
+- tests/test_publicar_versao.py::test_o_github_sem_resposta_nunca_vira_nao_publicada (CLAUDE.md)
+- tests/test_publicar_versao.py::test_volta6_a_mesma_conferencia_da_pasta_em_todos_os_caminhos (CLAUDE.md)
+- tests/test_publicar_versao.py::test_volta8_baixo6_a_versao_do_visual_c_e_lida_por_uma_funcao_so (CLAUDE.md)
+- tests/test_publicar_versao.py::test_volta8_defeito2_o_caminho_de_erro_usa_a_mesma_frase_do_apagar (CLAUDE.md)
+- tests/test_trava_c01_ordem_citada.py::test_nao_pode_barrar_ORDEM_e_ORDEM_volta_na_pasta_de_trabalho (ORDEM-volta2.md)
+- tests/test_trava_c01_ordem_citada.py::test_tem_que_barrar_sem_ordem_com_duas_e_fora_do_lugar (ORDEM.md)
+- tests/test_trava_c07_arquivos_citados_existem.py::test_nao_pode_barrar_novo_commit_caminho_e_endereco (DECISOES.md)
+- tests/test_trava_c13_pagina_do_gabarito.py::p (lista.json)
+- tests/test_trava_c14_continuacao_e_fila.py::test_tem_que_barrar_arquivo_em_comum_com_ordem_aberta_de_outro_trabalho (ORDEM.md)
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::test_nao_pode_barrar_a_configuracao_de_verdade_liga_a_trava (ganchos-para-ligar.json)
+- tests/test_trava_comum_agentes.py::test_nao_pode_barrar_m2_a_espera_do_agente_que_nao_nasceu_vence (ORDEM.md)
+- tests/test_trava_comum_agentes.py::test_nao_pode_barrar_o_agente_ligado_a_ordem_vista_de_qualquer_copia (ORDEM.md)
+- tests/test_trava_comum_agentes.py::test_tem_que_barrar_m2_a_segunda_abertura_do_mesmo_papel_enquanto_a_primeira_espera (ORDEM.md)
+- tests/test_trava_comum_comando_do_gancho.py::test_nao_pode_barrar_o_arquivo_que_liga_e_o_gerado_daqui (ganchos-para-ligar.json)
+- tests/test_trava_comum_entrada_do_gancho.py::test_nao_pode_barrar_as_ordens_citadas_sem_repetir (ORDEM.md)
+- tests/test_trava_comum_entrada_do_gancho.py::test_nao_pode_barrar_cada_pedido_no_seu_momento (ORDEM.md)
+- tests/test_trava_comum_fila.py::fila (DECISOES.md)
+- tests/test_trava_comum_marcas.py::test_tem_que_barrar_marca_copiada_de_outra_ordem (ORDEM.md)
+- tests/test_trava_comum_ordens_que_contam.py::repo (ORDEM.md)
+- tests/test_trava_comum_ordens_que_contam.py::test_nao_pode_barrar_sem_ligacao_todas_contam (ORDEM.md)
+- tests/trava_projeto_de_prova.py::__init__ (CLAUDE.md)
+- tests/trava_projeto_de_prova.py::__init__ (implementador.md)
+- tests/trava_projeto_de_prova.py::_gravar_livro (DECISOES.md)
+- ui/automatico.py::wheelEvent (ONDE-PAREI.md)
+- ui/brasao_girando.py::pintar (CLAUDE.md)
+- ui/desfazer_nesta_pagina.py::acrescentar_ao_menu (CLAUDE.md)
+- ui/desfazer_nesta_pagina.py::pedido (CLAUDE.md)
+- ui/dialogo_impressao.py::_previa_pronta (CLAUDE.md)
+- ui/dialogo_impressao.py::run (CLAUDE.md)
+- ui/janela_confirmar.py::__init__ (ONDE-PAREI.md)
+- ui/tela_conferir.py::_campos_do_aplicar_em (CLAUDE.md)
+- ui/tela_conferir.py::_montar_aba_filtro (ONDE-PAREI.md)
+- ui/tela_conferir.py::_montar_aba_marcar (ONDE-PAREI.md)
+- ui/tela_conferir.py::_mostrar_gravuras_em_cinza (ONDE-PAREI.md)
+- ui/tela_opcoes.py::__init__ (ONDE-PAREI.md)
+- ui/widgets/folhas_do_caderno.py::_chegou (CLAUDE.md)
+- ui/widgets/folhas_do_caderno.py::run (CLAUDE.md)
+- ui/widgets/tira_miniaturas.py::_pintar_o_tique (CLAUDE.md)
+- ui/widgets/trilha_ferramentas.py::_desenhar_icone (CLAUDE.md)
