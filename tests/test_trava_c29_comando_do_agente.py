@@ -153,3 +153,25 @@ def test_nao_pode_barrar_volta4_o_que_so_parece_mudar_de_pasta(p, tmp_path):
         codigo, _, erro = _comando_em(p, texto, cwd)
         assert codigo == 0, f"{texto!r} (cwd {cwd}) foi barrado: {erro}"
 
+
+GIT_COM_CAMINHO = "C:\\Program Files\\Git\\cmd\\git.exe"
+
+
+@pytest.mark.parametrize("comando,ferramenta", [
+    (f"\"{GIT_COM_CAMINHO}\" push origin HEAD:{RAMO_UNICO}", "Bash"),
+    (f"& \"{GIT_COM_CAMINHO}\" push origin HEAD:{RAMO_UNICO}", "PowerShell"),
+    (f"& '{GIT_COM_CAMINHO}' push --all origin", "PowerShell"),
+])
+def test_tem_que_barrar_volta4_push_com_o_caminho_do_git_entre_aspas(p, comando, ferramenta):
+    """Conferência da volta 3, achado 5 (D-991, 11/12/2026): o push ao ramo único pelo caminho inteiro do `git.exe` entre
+    aspas passava (o padrão pedia espaço logo depois do nome do programa, e vinha a aspa)."""
+    codigo, _, erro = _comando_em(p, comando, p.copia, ferramenta)
+    assert codigo == 2 and "ramo único" in erro, f"o push ao ramo único com o git entre aspas passou: {comando!r} → {codigo}"
+
+
+def test_nao_pode_barrar_volta4_push_do_proprio_ramo_com_o_caminho_do_git_entre_aspas(p):
+    """Não pode barrar: o push do próprio ramo da ordem, com o caminho do git entre aspas, rodando na cópia."""
+    for comando, ferramenta in ((f"\"{GIT_COM_CAMINHO}\" push origin HEAD:{RAMO}", "Bash"),
+                                (f"& \"{GIT_COM_CAMINHO}\" push -u origin {RAMO}", "PowerShell")):
+        codigo, _, erro = _comando_em(p, comando, p.copia, ferramenta)
+        assert codigo == 0, f"{comando!r} foi barrado: {erro}"

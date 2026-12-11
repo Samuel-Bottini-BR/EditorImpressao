@@ -772,3 +772,11 @@ mudaria esses testes antigos; não mudei. Fica como ressalva.
   `git -C ../<principal>`); o `cd` para pasta que não se sabe;
 - não pode barrar: os mesmos 5 comandos na cópia (com `cd "<cópia>" &&`, com `Set-Location "<cópia>";`, ou com o `cwd`
   já na cópia); o heredoc com `cd` no texto; uma pasta fora da pasta principal; a pasta de nome parecido.
+
+### Item 3 do plano: achado 5 (o pequeno), o push com o caminho do `git.exe` entre aspas
+
+**A causa:** o padrão `GIT_PUSH` da peça 29 pedia espaço logo depois de `git`/`git.exe`; com o caminho entre aspas
+(`"C:\Program Files\Git\cmd\git.exe" push ...`, o jeito do PowerShell com `&`), vinha a aspa. **O conserto:** a aspa
+(simples ou dupla) que fecha o nome do programa conta como fim dele, no mesmo padrão (um lugar só). Testes: tem que
+barrar o push ao ramo único com o caminho entre aspas duplas no Bash, com `&` e aspas duplas e simples no PowerShell
+(inclusive `--all`); não pode barrar o push do próprio ramo com o caminho entre aspas, na cópia.

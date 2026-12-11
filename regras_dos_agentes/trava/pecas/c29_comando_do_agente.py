@@ -32,7 +32,10 @@ BARRA = (
     "`Set-Location`, subshell, `bash -c`, `git -C`); a pasta que não dá para saber (um `cd` para variável) também barra. "
     "O agente começa cada comando com `cd <a cópia dele> &&`.",
 )
-GIT_PUSH = re.compile(r"\bgit(?:\.exe)?\b(?:\s+(?:-C\s+\S+|-c\s+\S+|--[\w-]+(?:=\S+)?))*\s+push\b([^;&|\n]*)", re.I)
+# O `git` pode vir com o caminho inteiro entre aspas (`"C:\Program Files\Git\cmd\git.exe" push`): a aspa que fecha o
+# nome do programa conta como fim dele (conferência da volta 3, achado 5).
+GIT_PUSH = re.compile(r"\bgit(?:\.exe)?\b[\"']?(?:\s+(?:-C\s+\S+|-c\s+\S+|--[\w-]+(?:=\S+)?))*\s+push\b([^;&|\n]*)",
+                      re.I)
 FIM_DO_CAMINHO = r"(?=$|[/\s\"'`;|&<>)(,])"
 
 
