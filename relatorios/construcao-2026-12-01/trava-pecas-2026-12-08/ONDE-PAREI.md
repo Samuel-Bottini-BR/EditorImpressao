@@ -666,3 +666,58 @@ Não se aplica: não há pergunta aberta nesta entrega.
   uma conferência.
 
 Último commit com código: `45a136dd` (testado pela rodada 48818529366). Depois dele, só este ONDE-PAREI.
+
+
+## Volta 4 (11/12/2026; "pode" do Samuel D-1035): ordem `ORDEM-volta4.md`
+
+Implementador novo (Opus 5.5, esforço alto; D-1001: a conferência da volta 3 deu NÃO ESTÁ PRONTO de novo), cópia
+`.claude/worktrees/trava-pecas-volta4`, ramo `trava-pecas-volta4-2026-12-11`, partida `b9c3b643`. Lidos inteiros: o meu
+papel, o `CLAUDE.md`, `memoria/INDICE.md`, a ordem, a conferência da volta 3 (`ec953582`), as skills `sem-gambiarra` e
+`ordem-de-servico` (`skills-2026-12-08`), este ONDE-PAREI (Volta 3, continuação e ajuste), as linhas inteiras das
+decisões da ordem no Livro (ramo único), as provas do conferente (`prova_c29.py`, `prova_d1007.py`, `dados_citados.py`,
+no rascunho), e a documentação dos ganchos, dos agentes e das cópias de trabalho (worktrees) do Claude Code.
+
+### Plano (copiado da ordem, com os mesmos números)
+
+1. Ler o guia; anotar no ONDE-PAREI (seção "Volta 4") as decisões e o que já está escolhido e testado.
+2. Achado 1 (o grave): ler a documentação do `cwd`; a peça 29 com a pasta onde o comando roda; o par de testes com os
+   comandos da prova do conferente.
+3. Achado 5 (o pequeno), na mesma peça.
+4. Achado 3 (o formulário acha a ordem sozinho).
+5. Achado 4 (a peça 31 e as imagens do antes e depois).
+6. Achado 2 (a lista do "ao redor").
+7. Rodar, um arquivo por vez, os testes mexidos; rodada inteira do GitHub com `-f partida=b9c3b643`.
+8. ONDE-PAREI com o formulário da entrega, "Como cumpri cada uma" e a lista "caminho → função".
+
+### Decisões que esta tarefa precisa cumprir (copiadas da ordem, que as copiou do Livro)
+
+- D-991: "ok, mas essa trava nova não pode ficar ambigua" (o agente guarda só no ramo da ordem; barra o agente que
+  mande trabalho para a versão principal por comando ou grave na pasta principal rodando um programa)
+- D-993: "ok" (o comando dos testes afetados: "cita o nome de um arquivo de dados mudado"; a prova é a rodada do GitHub)
+- D-1001: "sua sugestão" (da volta 2 em diante, um agente novo, que parte do ONDE-PAREI)
+- D-1003: "ok" (peça da trava que conta as imagens contra as que o agente abriu de verdade)
+- D-1007: "ok" (o teste de conserto só vale se falhar na partida por uma conferência; o GitHub confere)
+- D-1015: "a opção 2, mas eu ainda vou querer usar o graphify no futuro" ("ao redor" calculado: quem chama, quem lê os
+  dados que elas gravam, os testes que dependem disso)
+- D-1025: (2) "ok" (a peça 29 barra todo comando do agente que cite a pasta principal fora da cópia dele, inclusive só
+  para ler)
+- D-1030: "não vai existir, como nós faziamos isso antes e para que isso vai servir?" (o antes e depois é o
+  `conferencia.py`, como sempre)
+- D-1035: "ok" (a volta 4: a peça 29 passa a olhar a pasta onde o comando roda; os outros quatro achados)
+
+### O que já está escolhido e testado aqui
+
+- As 33 peças e os 633 testes da volta 3 (`b9c3b643`), a rodada 48818529366 verde; os 8 achados da volta 2 e os 4 das
+  skills, confirmados consertados pela conferência da volta 3: não mexo neles além do que os 5 achados exigem.
+- Peça 29: `tests/test_trava_c29_comando_do_agente.py` (12 casos: push ao ramo único em 9 formas, gravação com o caminho
+  escrito em 5 formas, o push do próprio ramo, a cópia, o `.venv/`, a pasta `-arquivos`, a gerente).
+- K21 e falha na partida: `tests/test_trava_falha_na_partida.py`, `tests/test_conferencias_formulario.py` (`test_k21_*`).
+- Peça 31: `tests/test_trava_c31_imagens_abertas.py`. Ao redor: `tests/test_trava_testes_afetados.py`.
+- A trava continua desligada (`tests/test_trava_ganchos_para_ligar.py`); nenhum teste antigo muda (D-605).
+
+### Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa dele muda. Muda só o que a gerente e os agentes veem
+quando a trava for ligada: o comando de agente rodando fora da cópia dele passa a ser barrado; a entrega de conserto
+passa a cobrar a falha na partida sem precisar de opção; as imagens do antes e depois passam a contar; a lista "ao redor"
+fica menor e certa.
