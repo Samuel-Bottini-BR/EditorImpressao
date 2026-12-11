@@ -87,3 +87,18 @@ contadas no arquivo da ponta `1756fd6f`.
 - **Regra que nenhuma decisão pediu:** nenhuma que mude o que o Samuel decidiu. Os "Evitar" dos 13 tipos da
   `sem-gambiarra` foram pedidos pela ordem da volta 2 ("e como evitar"); dois deles vão um pouco além da fonte
   (Observação 5).
+
+## Item 4 do plano — os campos da ordem e da entrega, e o `skills:` dos papéis
+
+- **Nomes dos campos da ordem (máquina):** os 18 títulos da skill `ordem-de-servico` (`:34-51`) são exatamente os 16
+  de `ordem_lida.CAMPOS` mais os 2 de `OPCIONAIS` ("Continua a ordem", "Páginas de teste"); nada sobra de um lado nem
+  do outro.
+- **As sete linhas do Cabeçalho (máquina):** iguais a `ordem_lida.LINHAS_DO_CABECALHO`.
+- **Os campos da entrega (máquina):** os 22 títulos da tabela (`:118-141`) e os 5 citados depois (`:143-145`) são
+  exatamente os 27 de `formulario.CAMPOS`, inclusive o novo "Testes com peça de mentira" (F24).
+- **O `skills:` de cada papel (máquina, peça 2 da trava rodada contra a cópia):** implementador, layout e pesquisador
+  ("trabalho": exige `sem-gambiarra`) e verificador ("conferente": exige `sem-gambiarra` e `conferir-a-entrega`) —
+  "OK" nos quatro; toda skill listada existe em `.claude/skills/<nome>/SKILL.md` e nenhuma tem
+  `disable-model-invocation`.
+- **O formato de duas linhas da ordem** não está na skill (Observação 2): testado contra a trava, a linha do Pode
+  mexer com explicação entre parênteses e a linha de "Páginas de teste" sem os dois-pontos são recusadas.

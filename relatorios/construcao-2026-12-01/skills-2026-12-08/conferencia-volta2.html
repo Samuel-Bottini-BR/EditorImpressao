@@ -270,6 +270,21 @@ contadas no arquivo da ponta <code>1756fd6f</code>.</p>
   <code>sem-gambiarra</code> foram pedidos pela ordem da volta 2 ("e como evitar"); dois deles vão um pouco além da fonte
   (Observação 5).</li>
 </ul>
+<h2>Item 4 do plano — os campos da ordem e da entrega, e o <code>skills:</code> dos papéis</h2>
+<ul>
+<li><strong>Nomes dos campos da ordem (máquina):</strong> os 18 títulos da skill <code>ordem-de-servico</code> (<code>:34-51</code>) são exatamente os 16
+  de <code>ordem_lida.CAMPOS</code> mais os 2 de <code>OPCIONAIS</code> ("Continua a ordem", "Páginas de teste"); nada sobra de um lado nem
+  do outro.</li>
+<li><strong>As sete linhas do Cabeçalho (máquina):</strong> iguais a <code>ordem_lida.LINHAS_DO_CABECALHO</code>.</li>
+<li><strong>Os campos da entrega (máquina):</strong> os 22 títulos da tabela (<code>:118-141</code>) e os 5 citados depois (<code>:143-145</code>) são
+  exatamente os 27 de <code>formulario.CAMPOS</code>, inclusive o novo "Testes com peça de mentira" (F24).</li>
+<li><strong>O <code>skills:</code> de cada papel (máquina, peça 2 da trava rodada contra a cópia):</strong> implementador, layout e pesquisador
+  ("trabalho": exige <code>sem-gambiarra</code>) e verificador ("conferente": exige <code>sem-gambiarra</code> e <code>conferir-a-entrega</code>) —
+  "OK" nos quatro; toda skill listada existe em <code>.claude/skills/&lt;nome&gt;/SKILL.md</code> e nenhuma tem
+  <code>disable-model-invocation</code>.</li>
+<li><strong>O formato de duas linhas da ordem</strong> não está na skill (Observação 2): testado contra a trava, a linha do Pode
+  mexer com explicação entre parênteses e a linha de "Páginas de teste" sem os dois-pontos são recusadas.</li>
+</ul>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 12:06</p>
 </body>
 </html>
