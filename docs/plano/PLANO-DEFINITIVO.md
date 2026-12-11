@@ -1040,3 +1040,5 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 11/12/2026 | **"Pode" ao ajuste da trava (a prova da decisão aceita nos testes da trava; a licença dos três testes no registro) e à parte da gerente (as skills nos arquivos dos agentes; o modelo da ordem no plano) (D-1027).** Ele: "pode conferir que tudo que decidimos nessa conversa [...] vai ser feito" · "ok" | chat | Samuel |
 | 11/12/2026 | **"Pode" ao conferente das skills e ao agente do caminho das 32 páginas (D-1028).** Ele: "bota 1 e 2 e pode me passar uma por da lista repetida" | chat | Samuel |
 | 11/12/2026 | **Os agentes ganham a ferramenta "Skill" (D-1029).** Ele: "não entendi" · "ok" | chat | Samuel |
+| 11/12/2026 | **A comparação automática dos PDFs não vai existir; fica o antes e depois de sempre, com o olho (D-1030).** Ele: "não vai existir, como nós faziamos isso antes e para que isso vai servir?" | chat | Samuel |
+| 11/12/2026 | **O caminho das 32 páginas: antes de perguntar, procurar o que ele já aprovou (D-1031).** Ele: "não estão prontas já? a gente milhares eu acho de testes com folhas" · "ok" | chat | Samuel |
