@@ -481,11 +481,15 @@ caminho da gravação na Central (`entrada_do_gancho.caminho_lido`), as ferramen
 
 ## O que foi feito
 
+**Volta 4 (11/12/2026, D-1035):** os 5 achados da conferência da volta 3 (seção "Volta 4", itens 2 a 6).
+
 Item por item, nas seções "Item N do plano" acima: 1 (a tabela de erros, por cópia), 2 (M3, N1, N2 a N7; N8 parado), 3
 (B22, B14), 4 (B9, B13, B16, B21; B8 parado), 5 (B10 ao abrir, B11 o campo, B18; o resto parado), 6 (B12, B15), 7 (B5),
 8 (B6, B7), 9 (B19, B17). Peças novas: 24 a 31.
 
 ## Arquivos criados ou alterados
+
+**Volta 4 (11/12/2026, D-1035):** a lista está na seção "Volta 4 — o formulário da entrega".
 
 - `regras_dos_agentes/erros.json`, `regras_dos_agentes/erros.py`, `tests/test_erros.py` (cópia do ramo único)
 - `regras_dos_agentes/formulario.py`, `regras_dos_agentes/livro.py`, `regras_dos_agentes/porteiro_mudancas.py`
@@ -501,6 +505,8 @@ Item por item, nas seções "Item N do plano" acima: 1 (a tabela de erros, por c
 - `.github/workflows/PARA-A-GERENTE-volta3-da-trava.md`, `requirements-dev.txt` (novos)
 
 ## Como cumpri cada uma
+
+**Volta 4 (11/12/2026, D-1035):** D-991, D-1025 (2), D-1007, D-1003, D-1030, D-1015, D-993, D-1001 e D-1035, cada uma com o teste, na seção "Volta 4 — o formulário da entrega".
 
 - D-926, D-1022: trabalhei só com o "pode" desta volta (D-1022).
 - D-929, D-945, D-999: a ordem de quem confere não herda o Pode mexer da conferida
@@ -533,6 +539,8 @@ Item por item, nas seções "Item N do plano" acima: 1 (a tabela de erros, por c
 
 ## Caminho e função
 
+**Volta 4 (11/12/2026, D-1035):** a tabela dos caminhos mudados está na seção "Volta 4 — o formulário da entrega".
+
 | caminho | função que ele usa |
 |---|---|
 | abrir agente (`Agent`, `Task`, `Workflow`) e retomar (`SendMessage` com "Ordem de serviço:") | `entrada_do_gancho.ler` → `chamador.contexto_do_gancho` → todas as peças de "abrir agente" (a 28 só no retomado) → `agentes.anotar_abertura` ou `agentes.religar` |
@@ -556,6 +564,8 @@ chamador roda todas as peças da pasta em cada momento).
 Máquina: só testes (o tipo de prova da ordem é "teste"). Nada de imagem nem de tela.
 
 ## Ressalvas
+
+**Volta 4 (11/12/2026, D-1035):** as 9 ressalvas da volta 4 estão na seção "Volta 4 — o formulário da entrega" (a principal: nada rodou dentro do Claude Code com a trava ligada; a entrada sem `cwd` confere só o texto).
 
 1. **Nada rodou dentro do Claude Code.** Os ganchos novos (o `SendMessage`, o `Bash`/`PowerShell`, o `Read` depois de
    lido) foram rodados como o Claude Code os roda (o JSON da documentação na entrada), mas só a ligação mostra se ele
@@ -593,6 +603,8 @@ Não se aplica: não há pergunta aberta nesta entrega.
 
 ## Testes com peça de mentira
 
+**Volta 4 (11/12/2026, D-1035):** `tests/test_trava_falha_na_partida.py::test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo` e `::test_nao_pode_barrar_volta4_a_k21_sem_conserto_ou_com_a_falha_na_partida_certa` (a resposta do GitHub fixa). Prova de verdade: a leitura da marca no registro e a rodada 48854080643 ("FALHA NA PARTIDA: PASSOU").
+
 - `tests/test_trava_comum_comando_do_gancho.py::test_tem_que_barrar_n6_sem_o_git_no_path_nunca_o_bash_do_path`: um
   `bash.exe` vazio no PATH finge o bash do WSL. Prova de verdade: o Git Bash de verdade, achado e usado nos testes da
   peça 23 e do comando do gancho, aqui e no GitHub.
@@ -602,6 +614,8 @@ Não se aplica: não há pergunta aberta nesta entrega.
   (`test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela`).
 
 ## Testes
+
+**Volta 4 (11/12/2026, D-1035):** GitHub, rodada 48854080643 (commit `b2241e7d`, `-f partida=b9c3b643`): **verde em todos os trabalhos** depois de rodar de novo só a parte 3 da bateria (na primeira vez falhou o teste intermitente da gravura, `tests/test_decisoes_gravura_a_mao.py`, de fora desta entrega; passou no PC e na segunda vez). A "Falha na partida" deu `FALHA NA PARTIDA: PASSOU`, com os 10 testes novos "tem que barrar" falhando no `b9c3b643` por uma conferência; o porteiro, CONFERIDO. No PC, um arquivo por vez: os 63 arquivos da trava, das conferências e dos erros passam (668 testes, 3 pulados). Detalhe na seção "Volta 4", item 7.
 
 - **GitHub, rodada 48426258453** (commit `97058b62`, `-f partida=6d69b1a3`): **verde em tudo**, inclusive o trabalho
   "Falha na partida": os 31 testes novos "tem que barrar" falham no código de `6d69b1a3` por uma conferência, e a marca
@@ -613,6 +627,8 @@ Não se aplica: não há pergunta aberta nesta entrega.
   intermitente da gravura, de fora desta entrega; ver "Ideias e bugs").
 
 ## Commit
+
+**Volta 4 (11/12/2026, D-1035):** último commit com código: `b2241e7d` (testado pela rodada 48854080643). Depois dele, só este ONDE-PAREI.
 
 Último commit com código: `97058b62` (testado pela rodada 48426258453). Depois dele, só este ONDE-PAREI.
 
@@ -859,3 +875,118 @@ dado gravado por uma constante (no mesmo módulo, pela constante importada com `
 de ajuda que a usa); tem que não listar o comentário/docstring, o `.md`, o nome de um código de exemplo dentro de um
 teste, a função que só lê um dado, e o teste que cita um `ONDE-PAREI.md`; não pode barrar: o teste mudado continua nos
 afetados, quem lê outro dado e a própria mudada não entram.
+
+### Item 7 do plano: os testes
+
+- **Os testes novos "tem que barrar" falham no `b9c3b643` por uma conferência** (rodado no PC com
+  `python -m regras_dos_agentes falha-na-partida --partida b9c3b643`, ponta `b2241e7d`): os 10 testes novos, todos
+  "certo: falha por uma conferência na partida", marca `FALHA NA PARTIDA: PASSOU`:
+  - `test_trava_c29_comando_do_agente.py`: `..._comando_sem_cd_rodando_na_pasta_principal` (5 casos),
+    `..._os_vizinhos_do_cd_que_voltam_para_a_pasta_principal` (5), `..._saindo_da_copia_por_caminho_relativo_ou_para_pasta_que_nao_se_sabe`,
+    `..._a_pasta_do_comando_que_nao_se_le`, `..._push_com_o_caminho_do_git_entre_aspas` (3);
+  - `test_trava_falha_na_partida.py`: `..._a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo` (4);
+  - `test_trava_c31_imagens_abertas.py`: `..._imagem_do_antes_e_depois_que_o_agente_nao_abriu`,
+    `..._a_copia_da_ordem_que_nao_existe`;
+  - `test_trava_testes_afetados.py`: `..._quem_le_o_dado_gravado_por_uma_constante`,
+    `..._o_ao_redor_sem_comentario_sem_md_e_sem_exemplo_de_teste`.
+- **No PC, um arquivo por vez**, os 63 arquivos `tests/test_trava_*.py`, `tests/test_conferencias_*.py` e
+  `tests/test_erros.py` na ponta `b2241e7d`: **os 63 passam**, 668 testes passaram e 3 pulados (os 3 de
+  `test_trava_windows.py`, como antes). Também `tests/test_decisoes_gravura_a_mao.py` (ver a rodada): 15 passam.
+- **GitHub, rodada 48854080643** (`-f ramo=trava-pecas-volta4-2026-12-11 -f partida=b9c3b643`, commit `b2241e7d`):
+  a "Falha na partida" verde, com os 10 testes novos "certo" e `FALHA NA PARTIDA: PASSOU`; o porteiro "CONFERIDO";
+  botões e prints, partes 1, 2, 4 e 5 da bateria verdes. **A parte 3 falhou na primeira vez** num teste do programa,
+  `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`
+  ("procurou: [0]"), que não importa nada do que mudei (só `core/` e `ui/`; nenhum arquivo do programa mudou nesta
+  volta), passa no PC, e é o mesmo teste intermitente da gravura que já tinha falhado nas rodadas da volta 3. Mandei
+  rodar de novo só o trabalho que falhou (`gh run rerun --failed`); o resultado está no "Testes" do formulário abaixo.
+
+## Volta 4 — o formulário da entrega
+
+### Item 8 do plano: o formulário
+
+**O que foi feito.** Os 5 achados da conferência da volta 3, cada um na causa e num lugar só: (1) a peça 29 olha a
+pasta onde o comando roda (o `cwd` do gancho e cada `cd` do comando); (5) o push com o `git.exe` entre aspas é barrado;
+(3) o formulário acha sozinho a ordem do ramo e cobra a falha na partida no conserto; (4) a peça 31 conta as imagens do
+antes e depois; (2) o "ao redor" segue o dado gravado, sem comentário, sem `.md`, achando a constante.
+
+**Arquivos criados ou alterados (volta 4):**
+- `regras_dos_agentes/trava/comum/pasta_do_comando.py` (novo)
+- `regras_dos_agentes/trava/comum/entrada_do_gancho.py` (o `cwd`), `regras_dos_agentes/trava/pecas/c29_comando_do_agente.py`
+- `regras_dos_agentes/trava/comum/ordens_que_contam.py` (`ordens_do_ramo`), `regras_dos_agentes/formulario.py`
+  (`conserto_da_entrega`, a frase da rodada sem a falha na partida), `regras_dos_agentes/__main__.py` (a ajuda do `--ordem`)
+- `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`, `regras_dos_agentes/conversa_com_o_git.py` (`hora_do_commit`)
+- `regras_dos_agentes/testes_afetados.py`, `regras_dos_agentes/leitura_do_codigo.py` (`textos_do_codigo`,
+  `nomes_importados`, `_modulo_do_from`)
+- `tests/test_trava_c29_comando_do_agente.py`, `tests/test_trava_falha_na_partida.py`,
+  `tests/test_trava_c31_imagens_abertas.py`, `tests/test_trava_testes_afetados.py` (só testes novos; nenhum antigo mudou)
+- este ONDE-PAREI
+
+**Como cumpri cada uma:**
+- D-991 ("essa trava nova não pode ficar ambigua"): a peça 29 barra o comando de agente que roda na pasta principal fora
+  da cópia, em qualquer jeito de chegar lá, e o push ao ramo único com o `git.exe` entre aspas
+  (`tests/test_trava_c29_comando_do_agente.py::test_tem_que_barrar_volta4_*`; os mesmos comandos na cópia passam,
+  `test_nao_pode_barrar_volta4_*`). A lista do que barra está escrita na peça (`BARRA`, item 3).
+- D-1025 (2) (barrar também a leitura): o comando rodando na pasta principal é barrado mesmo que só leia, como o que
+  cita a pasta (o mesmo item 3 de `BARRA`).
+- D-1007 (o teste falha na partida): o formulário acha a ordem sozinho e cobra a marca
+  (`tests/test_trava_falha_na_partida.py::test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo`);
+  a rodada sem o trabalho "Falha na partida" fica pendente e diz o `-f partida=`.
+- D-1003 (abrir cada imagem): a peça 31 conta as imagens do antes e depois
+  (`tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_volta4_*`).
+- D-1030 (o antes e depois é o `conferencia.py`, como sempre): a peça 31 olha onde ele grava; o `conferencia.py` não mudou.
+- D-1015 e D-993 ("ao redor" calculado; "cita o nome de um arquivo de dados mudado"):
+  `tests/test_trava_testes_afetados.py::test_tem_que_barrar_volta4_*` e a lista do projeto de verdade (item 6).
+- D-1001 (agente novo na volta 2 em diante): sou um agente novo, que partiu deste ONDE-PAREI e do `b9c3b643`.
+- D-1035 ("ok"): os 5 achados, só eles; a trava continua desligada (`tests/test_trava_ganchos_para_ligar.py` passa).
+
+**Caminho e função (volta 4):**
+
+| caminho | função que ele usa |
+|---|---|
+| comando de agente (`Bash`, `PowerShell`) | `entrada_do_gancho.ler` (o `cwd`) → `chamador.contexto_do_gancho` → peça 29 → `pasta_do_comando.pastas_onde_roda` e `dentro`/`forma` (os mesmos para o caminho escrito, `caminhos_fora_da_copia`) |
+| a prova da peça 23 (aviso ao abrir) | a mesma peça 29, pelo push ao ramo único (sem mudança) |
+| formulário da entrega (`python -m regras_dos_agentes entrega`) | `formulario.conferir` → `conserto_da_entrega` → `ordens_que_contam.ordens_do_ramo` → `ordens_da_pasta` (a leitura da trava) e `ordem_lida.ler(...).conserto` → `_conferir_github` |
+| a entrega da trava (`entregar`) | peça 31 → `imagens_gravadas` (git) e `imagens_do_antes_e_depois` (disco da cópia), `agentes.imagens_lidas` |
+| testes afetados e "ao redor" (o comando e o `entregar`) | `testes_afetados.calcular` → `testes_afetados` (a), `quem_le_os_dados` → `grava` e `dados_citados` (a regra única de "citar um dado") |
+
+**Testes com peça de mentira (volta 4):**
+- `tests/test_trava_falha_na_partida.py::test_tem_que_barrar_volta4_a_k21_acha_sozinha_a_ordem_de_conserto_do_ramo` e
+  `::test_nao_pode_barrar_volta4_a_k21_sem_conserto_ou_com_a_falha_na_partida_certa`: a resposta do GitHub
+  (`ler_rodada`) é fixa. Prova de verdade: a leitura da marca no registro da rodada (`test_nao_pode_barrar_d1007_a_marca_lida_so_no_trabalho_dela`)
+  e a rodada 48854080643, cujo trabalho "Falha na partida" deu `FALHA NA PARTIDA: PASSOU`.
+- Os testes da peça 29 mandam ao gancho de verdade a entrada que a documentação descreve (com o `cwd`); o que o Claude
+  Code manda de fato só se vê com a trava ligada (ressalva 1).
+
+**Ressalvas (volta 4):**
+1. **Nada rodou dentro do Claude Code com a trava ligada.** Em especial: a documentação não diz com todas as letras
+   qual `cwd` vem no gancho de um agente; pela página dos agentes é a pasta da conversa principal. Se viesse a pasta do
+   próprio agente depois de um `cd` antigo, a peça continua certa (ela olha a pasta que vier e os `cd` do comando).
+2. **Entrada sem `cwd`** (a documentação diz que sempre vem): a pasta de antes do primeiro `cd` não conta; a peça
+   confere o texto e as pastas depois de um `cd` com caminho escrito. Escolhi assim para não mudar os testes antigos da
+   peça (D-605), que mandam o comando sem `cwd`. Barrar a entrada sem `cwd` seria o lado mais seguro: a gerente decide.
+3. **A peça 29 não vê** (como o próprio Claude Code diz do isolamento dele): um programa ou script que monta o caminho
+   da pasta principal enquanto roda; `GIT_DIR`/`--git-dir`/`--work-tree` relativos; a ferramenta `Monitor`, que também
+   roda comando e não está no gancho (ver "Ideias"); caminho com junção ou nome curto do Windows.
+4. **Barrar o comando que só lê na pasta principal** (ex.: `git log` sem `cd`): o agente tem de começar todo comando
+   com `cd <cópia> &&`, que é o que as ordens já mandam.
+5. **A pasta sem ordem nenhuma** (achado 3) passa sem cobrar a falha na partida, com um aviso (trabalho de antes das
+   ordens, como os testes antigos do formulário). Escolha minha, para a gerente conferir.
+6. **Esta ordem (`ORDEM-volta4.md`) tem "## O objetivo"**: pela regra de hoje não é "de conserto", e a K21 não cobraria
+   dela a falha na partida (a rodada foi disparada com `-f partida=b9c3b643` assim mesmo).
+7. **A hora do disco** (achado 4): a imagem conta se nasceu depois da hora do commit de partida. Uma cópia reaproveitada,
+   com imagens de antes, fica de fora por isso; o relógio do PC errado mudaria a conta.
+8. **"Grava" é uma lista de jeitos** (`GRAVA_PELO_METODO`, `GRAVA_PELO_MODULO`, `open` com w/a/x/+): a função mudada que
+   grava por outro jeito (ex.: por uma função de outro módulo, como `relatorio.gravar`) não puxa quem lê. E o mesmo nome
+   de arquivo em pastas diferentes (ex.: `resultado.json`) ainda junta leitoras de arquivos diferentes.
+9. **O F19 e a K10** (D-999) e as observações 1, 3, 8, 10 e 11 da conferência da volta 3 ficaram como estavam (fora dos
+   5 achados).
+
+**Ideias e bugs (volta 4):**
+- Ideia para a Lista de espera: pôr a ferramenta `Monitor` no gancho dos comandos (ela também roda comando; o Claude
+  Code a confere junto com o Bash no isolamento das cópias).
+- Ideia: a K21 tratar como conserto também a volta de conserto escrita com "## O objetivo" (como esta).
+
+**Perguntas para o Samuel:** nenhuma.
+
+**Rodada do GitHub, resultado final:** 48854080643 verde em todos os trabalhos depois de `gh run rerun --failed` (só a
+parte 3, que tinha falhado no teste intermitente da gravura). "Falha na partida": `FALHA NA PARTIDA: PASSOU`.
