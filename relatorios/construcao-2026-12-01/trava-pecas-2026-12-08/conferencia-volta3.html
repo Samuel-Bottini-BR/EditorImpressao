@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência da volta 3 da trava e dos consertos das instruções dos agentes (11/12/2026)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Conferência da volta 3 da trava e dos consertos das instruções dos agentes (11/12/2026)</h1>
+<p><strong>Em uma frase, para o Samuel:</strong> a trava dos agentes faz quase tudo o que você decidiu em 09 e 11/12 e passa em todos
+os testes, mas ainda deixa passar o erro mais comum que ela existe para barrar: um agente que esquece de entrar na
+própria cópia e grava (ou manda para o GitHub) direto na versão principal; e três outras conferências novas têm um
+buraco do mesmo tipo. Os quatro consertos das instruções dos agentes estão feitos.</p>
+<p><strong>Veredito: NÃO ESTÁ PRONTO.</strong> Cinco achados com caso concreto (um grave, três médios, um pequeno), todos na trava;
+nenhum nas instruções dos agentes. Nada do que o Kaique usa mudou: nenhum arquivo do programa dele está nesta entrega.</p>
+<h2>Quem conferiu, o quê e como</h2>
+<ul>
+<li><strong>Ordem:</strong> <code>relatorios/construcao-2026-12-01/trava-pecas-2026-12-08/ORDEM-conferencia-volta3.md</code> ("pode": D-1034).
+  Continua a <code>ORDEM-volta3.md</code> (a volta 3 da trava e o ajuste da D-1027).</li>
+<li><strong>Conferente:</strong> verificador novo, Opus 5.5, esforço alto; cópia <code>.claude/worktrees/trava-conferencia-volta3</code>, ramo
+  <code>trava-pecas-conferencia-volta3-2026-12-11</code>, partida <code>b9c3b643</code> (a ponta da trava). Só leitura: gravei só os três
+  arquivos deste relatório.</li>
+<li><strong>Conferido:</strong> a trava de <code>6d69b1a3</code> a <code>b9c3b643</code> (o último commit com código é <code>45a136dd</code>; o <code>b9c3b643</code> só muda o
+  ONDE-PAREI); as instruções dos agentes de <code>1756fd6f</code> a <code>9eb740fe</code> (ramo <code>skills-2026-12-08</code>).</li>
+<li><strong>Tipo de prova da ordem:</strong> teste. Cada decisão com o teste que a cobra (rodado por mim, um arquivo por vez) ou o
+  arquivo e a linha; cada achado com o caso concreto, rodado de verdade num projeto de prova.</li>
+<li><strong>Máquina ou olho:</strong> tudo por <strong>máquina</strong> (testes, scripts de prova, leitura de código e do registro do GitHub), mais
+  a leitura do texto das instruções contra as palavras do Livro (<strong>olho</strong>, item 5). Não há imagem nem tela nesta
+  entrega: nada para abrir.</li>
+<li><strong>Velocidade:</strong> não se aplica (nenhum arquivo do programa do Kaique mudou).</li>
+</ul>
+<h2>Item 1 do plano — a leitura</h2>
+<p>Lidos inteiros: <code>.claude/agents/verificador.md</code> (o da pasta principal, com o qual fui aberto: ele ainda não tem a
+ferramenta <code>Skill</code> nem o <code>skills:</code>, então li as skills pelo arquivo), <code>CLAUDE.md</code>, <code>memoria/INDICE.md</code> e a ordem.
+As skills <code>conferir-a-entrega</code> e <code>sem-gambiarra</code> de <code>9eb740fe</code> (o meu jeito de conferir). No Livro (ramo único,
+<code>obra-2026-10-26</code>): as linhas inteiras de D-926, D-930, D-938, D-954, D-957, D-961, D-968 e de D-989 a D-1034.
+<code>ORDEM-volta3.md</code> e o ONDE-PAREI da trava (seções "Volta 3", "Volta 3, continuação" e "Volta 3, ajuste").
+<code>git log 6d69b1a3..b9c3b643</code> (26 commits) e <code>git diff 6d69b1a3 b9c3b643</code> (67 arquivos) — li inteiras as peças novas
+24 a 33, <code>entrada_do_gancho.py</code>, <code>testes_afetados.py</code>, <code>c02</code>, <code>c13</code>, e os trechos mudados de <code>formulario.py</code>,
+<code>porteiro_mudancas.py</code>, <code>livro.py</code>, <code>c03</code>, <code>c06</code>, <code>c16</code>, <code>c20</code>, <code>c23</code>, <code>comando_do_gancho.py</code> e
+<code>ordens_que_contam.py</code>. As duas conferências anteriores (<code>2c279f4e</code> e <code>c2dae810</code>). <code>git log 1756fd6f..9eb740fe</code> (3
+commits) e o diff das instruções. A documentação do Claude Code sobre ganchos e agentes, lida hoje (as frases que
+uso estão nos achados). A lista ao redor <code>ao-redor-b9c3b643.txt</code> (535 linhas).</p>
+<p><em>(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)</em></p>
+<p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 13:57</p>
+</body>
+</html>
