@@ -462,7 +462,78 @@ conferência <code>c2dae810</code>.</p>
 </tr>
 </tbody>
 </table>
-<p><em>(conferência em andamento: as seções seguintes vêm nos próximos itens do plano)</em></p>
+<h2>Os erros possíveis da ordem, conferidos na entrega</h2>
+<ul>
+<li><strong>Achados:</strong> E15 (achados 1 e 5); E29 (achado 2: o comando calcula outra coisa que a decisão); E10 e E11 (achado 3:
+  a proteção da D-1007 fica desligada sem aviso quando falta o parâmetro; achado 4: a peça 31 diz "todas abertas" sem
+  ter visto as imagens); E31 (achado 4: a instrução manda gravar onde a peça não olha; Observação 2).</li>
+<li><strong>Não achados:</strong> E02 (nada acrescentado que mude decisão; a regra do agente retomado não mudar de modelo, na peça 3,
+  segue a documentação: retomado, ele é o mesmo agente); E05 (as regras únicas estão num lugar só; a leitura repetida
+  do gabarito é Observação 3); E08 (nenhuma peça só vigia outra); E12 (os testes das peças conferem o que acontece,
+  pelo gancho ou pelo chamador de verdade; as duas peças de mentira estão listadas no ONDE-PAREI com a prova de verdade);
+  E13 (nenhum teste supõe o PC: os testes usam projeto de prova); E14 (não acreditei no ONDE-PAREI: repeti as provas,
+  rodei a K11, li o registro do GitHub); E16 (cada achado rodado ou lido no arquivo); E20, E21, E22 (nenhuma janela,
+  nenhum agente; ver Ressalvas sobre o que eu fiz); E23 (um commit "Item N do plano" por item, 1 a 12); E27 (nenhuma
+  pergunta repetida); E30 (Observação 4); C0-ag-1 (o ONDE-PAREI tem a leitura); C1-ag-1 (o programa não mudou para um
+  teste passar; os testes antigos mudados têm a licença pelo nome); C2-conf-1, C2-conf-2 (cada achado tem caso
+  concreto rodado).</li>
+</ul>
+<h2>Observações (não seguram a entrega)</h2>
+<ol>
+<li><strong>A peça 33 pede um teste para decisões que não têm comportamento.</strong> A própria <code>ORDEM-volta3.md</code> lista D-961,
+   D-989, D-1014, D-1020 e D-1021, e nenhum teste da trava cita esses números (busquei): ligada, a trava recusaria a
+   entrega dela. Para a D-1020 ("a gerente confere à mão") não há teste possível; a saída seria escrever um teste só
+   para citar o número (tipo 7 da <code>sem-gambiarra</code>). Cabe à gerente pôr na ordem só as decisões que o trabalho toca.</li>
+<li><strong>O F19 e a K10 ainda procuram o relatório de quem quebra no ramo de quem construiu</strong>, o que a D-999 tirou (ressalva
+   6 do ONDE-PAREI). A ordem mandou tirar só a frase; a contradição continua para a gerente decidir.</li>
+<li><strong>Duas leituras da lista de páginas do gabarito</strong> (<code>c13_pagina_do_gabarito.py:25-26</code> e
+   <code>c26_paginas_de_teste.py:22-24</code>), com falha diferente quando o arquivo falta (uma vira lista vazia, a outra recusa).
+   Hoje o arquivo sempre existe na pasta principal: sem efeito. Tipo 1 da <code>sem-gambiarra</code>.</li>
+<li><strong>A ordem desta conferência</strong> foi conferida à mão (D-1020); não vi nada que a trava recusaria nela.</li>
+<li><strong>A peça 29 deixa passar o Python da pasta principal (<code>.venv/</code>)</strong> — escolha do agente da trava, porque as cópias não
+   têm Python; a D-1025 (2) não fala dela. Ela deixa passar o <code>pip install</code> no ambiente de todos (achado 1).</li>
+<li><strong>Os arquivos dos agentes ainda têm a versão antiga da regra da dúvida</strong> (ver item 5) e outras regras que as
+   decisões de 09/12 trocaram; saem com as cópias (D-1021).</li>
+<li><strong>A skill <code>conferir-testes-visuais:113</code></strong> diz que o <code>gabarito/lista.json</code> "ainda não tem o campo 'caminho'"; com a
+   D-1033 (22 páginas), a frase fica velha quando o trabalho do caminho for juntado.</li>
+<li><strong><code>QUEM_CONFERE</code> tem "quebrador"</strong>, e não existe arquivo desse papel: a peça 2 recusaria abrir um (Observação 7 da
+   conferência das instruções, ainda aberta).</li>
+<li><strong>Cada leitura de arquivo, de qualquer agente, passa a rodar o gancho</strong> (o Python da trava, ~0,5 s), para anotar as
+   imagens.</li>
+<li><strong>Retomar um agente pelo nome é recusado</strong> (a ligação guarda o número; a documentação aceita os dois). A gerente tem
+    de retomar pelo número (ressalva 3 do ONDE-PAREI).</li>
+<li><strong>Mudar a versão principal pelo <code>gh api</code></strong> (e não por <code>git push</code>) não é visto pela peça 29; não achei caso de agente
+    fazendo isso.</li>
+</ol>
+<h2>Ressalvas (o que não conferi, e o que eu fiz que preciso dizer)</h2>
+<ul>
+<li><strong>Nada rodou dentro do Claude Code com a trava ligada</strong> (ela está desligada e não é minha para ligar). Os ganchos
+  foram rodados pelo comando de verdade, com a entrada que a documentação descreve.</li>
+<li><strong>Não testei um por um os 535 lugares da lista ao redor:</strong> os testes listados passaram na rodada inteira do GitHub
+  (48818529366) e os da trava, um por vez, no PC; os lugares do programa da lista eu classifiquei como sem relação
+  (achado 2) em vez de rodá-los.</li>
+<li><strong>Uma vez, citei a pasta principal num comando</strong> (um <code>grep</code> só de leitura no arquivo <code>ao-redor-b9c3b643.txt</code>, que só
+  existe lá), contra a regra da ordem; as outras leituras dela foram pela ferramenta de ler. Não gravei nada lá.</li>
+<li><strong>Rodei <code>git fetch origin claude/list-server-files-gkos8v</code></strong> para ler o arquivo do GitHub Actions; isso atualiza a
+  referência daquele ramo remoto no <code>.git</code> comum (nenhum ramo local mudou).</li>
+<li><strong>O <code>python</code> dos meus comandos</strong> é o do PC (o caminho do sistema aponta para o Python da pasta principal); não escrevi
+  o caminho.</li>
+<li><strong>O <code>.pdf</code> deste relatório não vai ao git</strong> (o <code>.gitignore</code>, linha 13, ignora todo PDF); fica na cópia, ao lado do
+  <code>.md</code> e do <code>.html</code>.</li>
+</ul>
+<h2>Onde estão as provas</h2>
+<p>Rascunho do conferente, fora do projeto (não apaguei nada):
+<code>C:\Users\fotog\AppData\Local\Temp\claude\s\633623748120\scratchpad\</code> — <code>prova_c29.py</code> (achados 1 e 5, e a leitura da
+D-1025), <code>prova_d1007.py</code> (achado 3), <code>dados_citados.py</code> (achado 2), <code>prova_skills.py</code> (K23 e peça 2 contra os
+arquivos dos agentes), <code>antigo1354\</code> (o código de <code>1354458c</code> com os testes de hoje: N1 e P2), <code>repete-v2\</code> (as provas da
+volta 2 repetidas), <code>testes\</code> (o registro de cada arquivo de teste), <code>falha_partida.log</code> (o registro do trabalho "Falha
+na partida" da rodada 48818529366).</p>
+<h2>Fim</h2>
+<p><strong>NÃO ESTÁ PRONTO</strong>, porque a trava ainda deixa um agente que esquece de entrar na cópia gravar e mandar trabalho
+direto para a versão principal (achado 1), e três conferências novas têm buraco que muda o resultado: a lista "ao
+redor" (achado 2), o "teste que falha antes" (achado 3) e as imagens abertas (achado 4); mais um pequeno (achado 5).
+Os oito achados da volta 2 e os quatro das instruções dos agentes estão consertados, e todos os testes passam no PC e no
+GitHub. Quem aprova é só o Samuel.</p>
 <p class="rodape">Editor de Impressão &middot; gerado em 11/12/2026 às 13:57</p>
 </body>
 </html>
