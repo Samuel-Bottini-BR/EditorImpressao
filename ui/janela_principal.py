@@ -975,7 +975,7 @@ class JanelaPrincipal(QMainWindow):
         aplicar(self.projeto, acao, acao.depois)
         self.acoes.registrar(acao)
         if conferir.previas is not None:
-            for indice in indices:
+            for indice in indices:             # o desenho a caminho é de antes desta ação
                 conferir.previas.invalidar(indice)
         conferir.atualizar()
 
@@ -1414,7 +1414,7 @@ class JanelaPrincipal(QMainWindow):
             self.acoes.registrar(resultado.acao)
         conferir = self.tela_conferir
         if conferir.previas is not None:
-            conferir.previas.invalidar()
+            conferir.previas.invalidar()       # os desenhos a caminho são de antes do Automático
         conferir.lista_de_paginas_mudou()
         if automatico.DIVIDIR in pedido.etapas and not pedido.desligar:
             # D-007 (obra etapa 4): "quando eu escolher para começar no
@@ -1535,6 +1535,7 @@ class JanelaPrincipal(QMainWindow):
         if tarefa.isRunning():
             self._tarefas_saindo.append(tarefa)
         if medidas and self.tela_conferir.previas is not None:
+            # o tamanho do livro não é um campo do projeto: sai destas medidas
             self.tela_conferir.previas.invalidar()
             self.tela_conferir.atualizar()
 

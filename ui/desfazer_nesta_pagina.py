@@ -226,7 +226,7 @@ def desfazer(tela, indice: int, etapas) -> bool:
     aplicar(projeto, acao, acao.depois)
     tela.acoes.registrar(acao)
     if tela.previas is not None:
-        tela.previas.invalidar(indice)
+        tela.previas.invalidar(indice)     # o desenho a caminho é de antes desta ação
     tela.atualizar()
     return True
 
