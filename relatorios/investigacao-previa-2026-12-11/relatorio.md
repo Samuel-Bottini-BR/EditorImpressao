@@ -2,15 +2,43 @@
 
 Feita pela gerente, a pedido do Samuel ("faça você mesmo a investigação"; depois "Ok, pode fazer a investigação aí"). Foi lido o código e o programa de verdade rodou escondido, numa cópia do Siebmacher, com uma pasta de dados separada. **Nenhum arquivo do programa mudou.**
 
+## Correção de 12/12/2026: o maior problema é a página grande
+
+Samuel: "o problema é o preview [...] a miniatura não tem tanta importancia estar errada, mas o preview sim, ele precisa estar sincronizado com as funções usadas para editar o pdf" (D-1043). **A primeira versão deste relatório dizia que a página grande acompanhava o PDF. Estava errado.**
+
+![](prints/resumo-pagina-grande.png)
+
+**O que foi medido:** 7 páginas de 4 livros (cópias), livro recém-aberto, com três filtros cada uma (Preto e branco, Melhorar, Mágico pro), sem "Só as letras". A página grande foi guardada depois de a tela assentar e comparada com o PDF gerado de verdade. **Em nenhuma das 21 a tela trocou o desenho pela imagem do PDF.** Foram abertas as 7 folhas de comparação (`prints/grande/`), que juntam as 21 tela e PDF, inteiras e com o pedaço mais diferente ampliado.
+
+| página | o que se vê | diferença (Preto e branco / Melhorar / Mágico pro) |
+|---|---|---|
+| Na escola de Jesus, 5 | no Melhorar e no Mágico pro faltam letras miúdas na tela ("Nihil", "São Paulo"); no PDF estão lá | 0,16% / 0,29% / 0,29% |
+| Na escola de Jesus, 41 | no Melhorar e no Mágico pro faltam acentos, hífens e letras na tela; no PDF estão lá | 0,76% / 0,21% / 0,21% |
+| Palatino, 66 | o enfeite da esquerda aparece quebrado na tela; no PDF, inteiro | 4,26% / 2,01% / 2,10% |
+| Palatino, 67 | o desenho dentro do M quase some na tela no Melhorar e no Mágico pro; no PDF está lá | 3,28% / 2,10% / 1,99% |
+| Siebmacher, 9 | letras apagadas na tela, menos no PDF; a faixa preta da beirada é mais grossa na tela | 4,45% / 2,92% / 2,92% |
+| Siebmacher, 11 | o bordado aparece falhado na tela; no PDF, quase inteiro | 22,81% / 23,21% / 21,43% |
+| Marial, 7 | o contrário: a tela esconde pontos e letras da folha de trás que saem no PDF | 8,74% / 2,42% / 2,37% |
+
+A porcentagem engana: na Escola 41 ela é pequena (0,21%) e faltam letras que se veem a olho.
+
+**Por que acontece:** (1) a tela desenha a 110 pontos por polegada e o PDF a 300, e os filtros decidem diferente conforme o tamanho; (2) a troca pela imagem do PDF só é pedida no "Preto e branco" com "Só as letras" (`core/pipeline.py`, `precisa_medir_para_revisar`); (3) tela e PDF são duas funções escritas em paralelo (`renderizar_pagina` e `_pagina_pronta`), não uma só.
+
+**Isto já estava decidido.** 23/10: "precisamos que o pdf saia que nem está na tela" (D-066); D-473: "quando a página fica pronta, a tela mostra a mesma imagem que vai para o PDF". Foi construído só para um caso, e a prova também só olhava esse caso.
+
+**Como o PhotoCraft faz a prévia:** roda o mesmo comando do botão OK numa cópia do documento (`color_picker_preview.rs`: "so the preview is exactly what OK commits"; `filter_dialog.rs`, `preview_document_for_target`). Para ser rápido, pode usar uma cópia diminuída, nunca mais grossa que a tela, e não a usa em filtros que mudam com o tamanho. Num caminho mais rápido, os testes cobram diferença de no máximo 1 em 255 (`adjust_preview.rs`).
+
+**O que não foi medido:** a prévia do Automático (desenha a 180, pela leitura do código, e também não troca pela do PDF), a página grande com zoom, e as outras opções (luz, margens, mover, girar à mão, marcações).
+
 ## Em uma frase
 
-**O programa desenha a mesma página em nove lugares, e só dois deles usam a mesma conta do PDF.** Os outros mostram a folha crua ou usam uma conta mais simples. Por isso a tela "às vezes" não bate com o PDF: depende de onde você está olhando.
+**O programa desenha a mesma página em nove lugares, e só o próprio PDF usa sempre a conta do PDF** (corrigido em 12/12). Os outros mostram a folha crua ou usam uma conta mais simples. Por isso a tela "às vezes" não bate com o PDF: depende de onde você está olhando.
 
 ## Os nove lugares que desenham a página
 
 | onde você vê | o que mostra hoje | igual ao PDF? |
 |---|---|---|
-| A página grande da área de trabalho | a página pela conta do PDF (e depois a própria imagem do PDF diminuída) | sim |
+| A página grande da área de trabalho | um desenho menor, feito por uma função parecida com a do PDF; só no "Preto e branco" com "Só as letras" é trocado pela imagem do PDF diminuída | **não** (corrigido e medido em 12/12) |
 | O PDF que sai | a conta do PDF | é a régua |
 | A tela cheia dos filtros | a conta do PDF | sim |
 | As miniaturas da tira de baixo | a folha crua, só girada e dividida; a página pronta só se ela foi movida | **não** (refeito hoje) |
