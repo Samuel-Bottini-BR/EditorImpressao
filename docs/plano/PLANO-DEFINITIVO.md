@@ -631,6 +631,7 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 11/12/2026 | **Pôr a ferramenta Monitor no gancho dos comandos da trava** (ela também roda comandos e hoje não passa pela peça 29). Ideia do agente da volta 4 da trava, sem pedido do Samuel. | implementador (11/12) | a definir |
 | 11/12/2026 | **O formulário tratar como conserto também a volta de conserto escrita com "## O objetivo"** (hoje só cobra o teste na partida de ordem com "## A regra do programa"). Ideia do agente da volta 4 da trava, sem pedido do Samuel. | implementador (11/12) | a definir |
 | 11/12/2026 | **Trocar "o 'pode' do Samuel" por "a aprovação do Samuel" em todas as regras** (skills, agentes, plano, CLAUDE.md, mensagens e comando da trava); o campo "Pode mexer" não muda (D-1037). Ele: "minha aprovação é melhor que meu pode" · "não troca nada agora, deixa isso anotado nas coisas para se fazer" | Samuel | depois de terminar a trava e as skills |
+| 12/12/2026 | **Usar a placa de vídeo para a prévia e o PDF ficarem mais rápidos**, depois do motor da prévia (D-1044). Ele: "quer dizer que não vou boter botar opção de conseguir usar placa de video mais para frente?" (e em 02/11, na D-065: "já esgotamos os recursos do programa de ele uar placa de video e puxar mais processamento do pc?"). Cuidados ditos a ele: a tela e o PDF têm de usar a mesma conta; com e sem placa o livro tem de sair igual; e tem de funcionar também sem placa (notebook do Kaique). Nada decidido, nada medido. | Samuel | Fase 5 (desempenho), a confirmar |
 
 ## 7. Registro de mudanças
 
