@@ -17,7 +17,7 @@ import numpy as np
 import shiboken6
 from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Signal
 
-from core import desentortar_scantailor, fundo_tirado
+from core import desentortar_scantailor, etapas, fundo_tirado
 from core.motor_da_pagina import Fotografia, Guardados, anotando, diminuir, usando
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
