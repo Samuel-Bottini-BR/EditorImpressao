@@ -9,6 +9,13 @@ Como manter: quando ele responder, registre no plano (as duas cópias) e na fich
 daqui** (ou mova para "Respondidas recentemente" com a data). O `conferir_memoria.py` avisa quando uma pergunta desta
 lista com nome entre crases já aparece como decidida no Registro.
 
+## 00000011. Atualização de 12/12/2026, madrugada (vale sobre o resto; [PARTE -54](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §0 e §6)
+
+- **No chat (12/12 00:11 UTC), depois do segundo "que motor?":** "Era isso que você queria saber, ou ficou outra parte sem entender?" Segundo "não entendi": esperar ele dizer qual parte, sem nova explicação longa.
+- **No chat (11/12 22:47 UTC), por baixo:** "Quer que eu monte o plano com esse motor, para você aprovar?" (o conserto da prévia, D-1041 e D-1042; relatório em `relatorios/investigacao-previa-2026-12-11/`).
+- **Central:** 9 respostas dele sem `lida` (as 6 de nomes de 11/12 e `n0411-inverter-letra-clara`, `nm-antes-de-processar`, `v-capa-aviso`); texto exato na PARTE -53 §6 e na PARTE -54 §6.
+- **Continuam da PARTE -53 §6:** a volta 5 da trava (peça 31, `../../../`, e agora o ajudante da internet barrado), a licença para mudar `test_tem_que_barrar_nao_esta_ligada_ainda`, a regra repetida 2 de 72, o filtro de 10 páginas de teste.
+
 ## 00000010. Atualização de 03/12/2026, madrugada (vale sobre o resto; [PARTE -49](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §4)
 
 - **Central, aba `lista-enxuta-02-12` (02/12/2026), três perguntas sem resposta:** `enxuta-ordem-aberta` ("Como a conferência e a volta abrem, se a ordem que elas conferem ainda está aberta?"; sugestão da gerente: "A ordem diz qual ela continua"); `enxuta-juntar-ramos` ("Agente pode juntar ramos em algum caso?"); `enxuta-tres-formas` ("As três formas que não pegam erro nenhum saem?"). Ele (no trecho "Cole para a gerente", 02/12): "As quatro perguntas do agente eu respondo na Central em seguida". A ordem da volta 2 da investigação só depois das respostas.

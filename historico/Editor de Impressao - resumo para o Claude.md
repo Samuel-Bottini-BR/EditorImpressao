@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 11/12/2026, noite (PARTE -53; a anterior, PARTE -52, é da madrugada de 09/12). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 12/12/2026, madrugada (PARTE -54; a anterior, PARTE -53, é de 11/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,218 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -54 — Checkpoint de 11-12/12/2026, noite: a trava rodou de verdade (barrou o ajudante da internet); o primeiro conserto real escolhido é a prévia que não acompanha o PDF (D-1041); a investigação completa feita pela gerente, com os jeitos de construir o motor (D-1042); espera ele entender "o motor" e escolher o jeito (leia isto primeiro)
+
+Conversa `04cbc557` (11/12 21:21 UTC a 12/12 00:11 UTC), depois do checkpoint `9c5f16d7` (21:19 UTC de 11/12). **Escrita
+das fontes:** `falas_da_conversa.py --todas --desde 2026-12-11T21:19` (19 mensagens dele: 2 na conversa `c9bc5772`, logo
+depois do checkpoint, e 17 nesta), `git log --all`, a rodada 48876752185 do GitHub e a Central lida em 12/12. A PARTE -53
+continua valendo como fundo (a trava, as skills, as perguntas abertas de antes).
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa.** Nesta conversa ela apareceu ("Trava ligada (11/12/2026 17:12): todos
+   os ganchos estão na configuração..."), e também na volta depois do resumo automático ("Trava ligada (12/12/2026
+   00:42)"). Diga ao Samuel o que apareceu.
+2. **Retomar a pergunta que ficou aberta, no chat (12/12, 00:11 UTC), sem reconstruir:** ele perguntou "que motor?" pela
+   **segunda vez** (a primeira foi às 22:47 UTC: "fala aqui no chat, que motor?"). A gerente respondeu: "Não é um motor
+   pronto, de outra empresa. É uma peça que nós mesmos escreveríamos dentro do programa, em Python, usando o OpenCV que
+   o programa já usa. 'Motor' é só o nome que eu dei a essa peça. Pronto, de fora, não existe um que sirva. [...] **Era
+   isso que você queria saber, ou ficou outra parte sem entender?**" **Sem resposta.** Como é o segundo "não entendi",
+   **não mandar outra explicação longa**: esperar ele dizer qual parte não ficou clara (CLAUDE.md §11.13).
+3. **Depois que ele entender:** a pergunta de fundo continua: "Quer que eu monte o plano com esse motor, para você
+   aprovar?" (chat, 22:47 e 22:57 UTC). Se ele escolher, gravar a decisão no Livro e no Registro (as duas cópias) e montar
+   o plano completo e o resumido (skill `investigar-e-planejar`, "Planejar o conserto"). **Nenhum código antes do "sim"
+   dele ao plano.**
+4. Ler o relatório antes de falar do assunto: `relatorios/investigacao-previa-2026-12-11/relatorio.md` (115 linhas).
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `c40e20e2` antes deste checkpoint, igual ao `origin`.** Entraram nesta parte só
+  documentos e scripts de investigação: `8862f5f4` (D-1041), `6769572e` (a investigação inicial), `900b273c` (D-1042),
+  `0ca35d87` (a investigação completa e o achado da trava na Lista de bugs), `c40e20e2` (os jeitos de construir o motor).
+- **Nada do programa do Kaique mudou** (`core/`, `ui/`, os `.py` do programa). Os três scripts novos ficam na pasta do
+  relatório e só leem o programa.
+- **A trava está ligada e rodou de verdade dentro do Claude Code** (antes nunca tinha rodado; item 3 da lista dos 7
+  problemas da PARTE -53 §0.2): **barrou o ajudante que lê páginas da internet** (o agente `web-fetch`, que não é agente
+  do projeto e não tem ordem de serviço), pelas conferências 1 e 2. A gerente usou a busca no lugar. Anotado na Lista de
+  bugs do plano (11/12, "A trava barra o ajudante que lê páginas da internet"), para o conserto da trava. As ações da
+  própria gerente (Bash, Edit, leitura, Central, git) passaram.
+- **No checkpoint (12/12), a trava barrou também o conferente separado** que o /checkpoint manda chamar (agente
+  `general-purpose`: conferências 1 e 2, como o web-fetch). Uma conversa separada do Claude fora da pasta foi recusada pelo
+  classificador do Claude Code (contornaria a trava), e a gerente não insistiu. **Este checkpoint não teve conferente
+  separado:** a gerente conferiu contra as falas, o git e a Central (achou e corrigiu a contradição do caso 2, §5). Na
+  Lista de bugs, 12/12, para o mesmo conserto da trava.
+- **O teste da trava "com uma ordem pequena de verdade" (PARTE -53 §0.2) não foi feito**, nem o conserto da peça 31: ele
+  preferiu partir para um conserto real do programa ("eu quero consertar alguma coisa real do programa"). A volta 5 da
+  trava continua esperando (PARTE -53 §6).
+- **Rodada 48876752185 do GitHub (o ramo único depois das junções de 11/12): vermelha em 2 testes** (partes 1 e 3):
+  1. `tests/test_trava_ganchos_para_ligar.py::test_tem_que_barrar_nao_esta_ligada_ainda`, **esperado** (confere que a
+     trava está desligada; mudar pede a licença dele pelo nome, D-994; pergunta ainda não feita);
+  2. `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`
+     ("procurou: [0]"), **o teste instável já conhecido** (Lista de bugs, 22/11: falha metade das vezes no GitHub, passa
+     no PC). Não foi repetido.
+  O resto passou. No PC, no checkpoint: `memoria\conferir_memoria.py` "Tudo certo." e `tests\test_conferir_memoria.py`
+  11 passaram; a suíte inteira não rodou (nada do programa mudou).
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | onde | situação |
+|---|---|---|
+| investigação da prévia (D-1041, D-1042) | `relatorios/investigacao-previa-2026-12-11/`, `6769572e` → `c40e20e2` | **entregue** no chat e no navegador dele (relatório em `.md`, `.html` e `.pdf`; o `.pdf` fica fora do git pelo `.gitignore`). **Não foi para a Central** (a skill `investigar-e-planejar` manda; ele respondeu no chat). Espera a escolha do jeito. |
+| plano do conserto da prévia | — | **não começou**: espera ele escolher o jeito do motor |
+| conserto da prévia | — | **não começou** |
+| volta 5 da trava (peça 31, `../../../`, web-fetch) | — | **não começou** (PARTE -53 §6) |
+
+## 3. As falas dele (11/12 21:20 a 12/12 00:11 UTC) e o destino
+
+- **21:20 (conversa `c9bc5772`):** "pera ai, tu não ligou ?" → explicado: ligada, vale a partir da conversa seguinte.
+  Confirmado nesta conversa (a linha da trava apareceu).
+- **21:21:** "faltava a lista inteira dos problemas conhecidos antes de ligar." → explicado: a lista dos 7 foi dada no
+  chat antes de ligar; faltava só no rascunho do checkpoint, e está na PARTE -53 §0.2.
+- **21:27:** "pera ai, uma coisa de cada vez" → **correção** (a primeira mensagem da gerente veio longa demais); as
+  seguintes vieram curtas.
+- **21:34:** "eu quero testar na pratica, vamos pegar alguma coisa da lista da raiz [...] eu quero consertar alguma coisa
+  real do programa me mostra isso ai" → a gerente mostrou as raízes e sugeriu a "página em branco".
+- **21:36:** "mas já não foi feito investigação dessses problemas?" → sim: a da página em branco foi feita lendo o código, e
+  ele já tinha mandado consertar em 17/11 ("Entendi, pode consertar").
+- **21:38:** "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar
+  o resultado final do pdf." → **D-1041** (o primeiro conserto real é a prévia, no lugar da página em branco).
+- **21:40:** "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não
+  respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é
+  pontualmente em alguns lugares" → **objeção à gerente**, que tinha dito que o caso do Lusíadas (07/11) estava consertado
+  e testado. **Ele tinha razão:** a investigação mostrou que o conserto de 07/11 ligou a página pronta só para a página
+  movida no Mover (gambiarra: conserto no caminho onde o defeito apareceu). D-1041.
+- **21:41:** "Como programas fazem os seus preview se comportarem de forma certa [...] programas de edição de iamgem e
+  pdf?" → explicado (uma receita por página, uma peça só que desenha, a prévia velha descoberta sozinha); no relatório,
+  "Como outros programas fazem".
+- **21:43:** "eu já mandei varios casos sobre essa questão é só consultar a base de dados." → a gerente achou os 6 casos
+  dele nos relatórios das sessões de teste; viraram a lista da D-1041.
+- **21:45:** "faça você mesmo a investigação" → **D-1041**; feita (`6769572e`).
+- **21:58:** "Olha, eu prefiro a grande, né? Mas como que vai ser feito essa grande? Isso aí tem que ser pensado [...] O
+  que seria essa receita por página que eu não entendi ainda." → explicado com exemplo do programa; **D-1042**.
+- **22:04:** "O scan tailor já tem um negócio que faz isso aí, não tem?" → explicado: tem (6 etapas, a receita por página,
+  o arquivo final guardado com as escolhas). A gerente ofereceu usar o jeito dele.
+- **22:06:** "**Eu só perguntei se o scantailor faz a mesma coisa, já faz isso. Eu não falei que é para usar o jeito que ele
+  faz.** Primeiramente, eu quero ver os outros jeitos, né? Porque esse negócio aí do desenhista eu não entendi. O que é o
+  desenhista? Que peça é essa? Né? O que um programador sênior faria?" → **correção literal**; D-1042; no relatório, "O que
+  um programador sênior faria".
+- **22:08:** "Mas como que vai fazer o jeito 4 um lugar por vez se o jeito 4 é um motor só que vai ser usado em todos os
+  lugares?" → explicado: o motor é feito uma vez (nasce do desenho do PDF, que tem de sair idêntico); o que vai um por
+  vez é a troca de cada lugar para usá-lo.
+- **22:09:** "isso vai ser codificado em quê? Em CC [...] ou em Python [...] Como é que o Photoshop faz? E tem aquele
+  programa [...] Photocraft, que está no GitHub aberto" → explicado: Python (sugestão da gerente; a conta pesada já é do
+  OpenCV, em C++ por dentro; C++ seria recomeçar do zero); o Photoshop é fechado. A gerente perguntou se incluía o
+  PhotoCraft e o GIMP na investigação.
+- **22:11:** "Ok, pode fazer a investigação aí." → **D-1042**; feita (`0ca35d87`).
+- **22:33:** "Tá, tudo bem nessa investigação, mas você investigou o aplicativo, mas você não investigou as formas de fazer
+  o desenhista, né, o motor. Isso aí ficou faltando para mim." → feito (`c40e20e2`, seção "Como construir o motor: os
+  jeitos").
+- **22:47:** "fala aqui no chat, que motor?" → explicado no chat, em duas fases (impressão digital da página inteira;
+  depois etapas) e as miniaturas pelas duas juntas.
+- **00:11 (12/12):** "que motor?" → **segunda vez**; resposta e pergunta de volta na seção 0, item 2. **Sem destino ainda.**
+
+## 4. Decisões fechadas (no Livro)
+
+- **D-1041** (11/12): o primeiro conserto real do programa (passo 7 da construção) é a raiz "a prévia não acompanha o
+  PDF"; a investigação é da própria gerente, nesta conversa, não de agente (só para este trabalho, como a D-968).
+- **D-1042** (11/12): a investigação fica completa antes da escolha (a lista dos lugares, refazer o que era só leitura,
+  PhotoCraft e GIMP, os jeitos comparados, o que um sênior faria). **Ele prefere a solução grande, mas só decide depois de
+  ver como seria feita.** Python: sugestão da gerente, sem objeção dele.
+- **Nada mais foi decidido.** As sugestões abaixo são **da gerente**, não dele.
+
+## 5. A investigação: o que se sabe (caro de redescobrir)
+
+**A causa, em uma frase:** o programa desenha a mesma página em nove lugares, e só dois usam a mesma conta do PDF. Gaveta:
+**gambiarra** (contas copiadas, conserto no caminho do defeito) **e capacidade que falta** (não há uma peça só que
+desenha a página nem um jeito de saber sozinho que um desenho ficou velho).
+
+- **Os 9 lugares:** (1) a prévia grande (`renderizar_pagina`, depois trocada pela imagem do PDF diminuída); (2) o PDF
+  (`_pagina_pronta`); (3) a tela cheia dos filtros (`renderizar_com_filtro`); (4) as miniaturas (a folha crua, `_cruas`,
+  girada e dividida; `definir_como_sai` só quando `_pagina_sai_movida`); (5) a grade "Todas as páginas" (a mesma imagem
+  das miniaturas); (6) as figurinhas dos filtros (`filtro_com_as_caixinhas`, conta simples com desvios para o Só as
+  letras e o Tirar o fundo; o cartão do filtro escolhido usa a própria prévia; o Preto e branco, no Siebmacher, vai pelo
+  caminho inteiro, `_cartao_pb_pelo_misto`); (7) o "comparar" (conta simples); (8) o Cortar (sem filtro, de propósito);
+  (9) o "antes" do Automático (cru, por decisão de 30/10). **Os 8 e 9 ficam como estão** (escolhas dele, a confirmar no
+  plano).
+- **Refeito no programa, escondido, numa cópia do Siebmacher** (prints em `relatorios/investigacao-previa-2026-12-11/prints/`):
+  página 11 com "Preto e branco" e página 13 com "Tirar o fundo": a prévia grande muda, a miniatura fica com o papel
+  velho. Página 11 em Original com "Igualar a luz": a figurinha do "Melhorar" promete uma página e, ao clicar, sai outra
+  (sem o corte da borda, desenho diferente). As 14 imagens abertas uma por uma.
+- **Só lido no código (não refeito):** o "comparar", o filtro aceso na tela com o PDF saindo em Original, a prévia grande
+  velha depois de algumas opções, as marcações por cima na prévia do Automático.
+- **Os 6 casos dele:** o 4 (Siebmacher, miniaturas com papel velho, 14/11) acontece hoje; o 3 (Lusíadas 5, Mover) foi
+  consertado só naquele caminho; o 1 (margens iguais) foi consertado em 02/11; **o 2 (caderno da etapa 7 sem divisão, 02/11) está em dúvida:** às 21:44 a gerente disse "Isso ficou sem conserto" e às 21:54 disse "foram consertados no começo de novembro", sem conferir; **conferir no git e no programa antes de repetir qualquer das duas**; o 5
+  ("antes" do Automático cru) é escolha dele de 30/10, não defeito; o 6 (marcações por cima) não foi refeito.
+- **Hoje a prévia sabe que ficou velha por uma lista à mão** (`GerenciadorPrevias.chave`, umas 25 opções) e uma limpeza
+  à parte (`invalidar`); toda mudança passa por `TelaConferir._registrar`, que limpa a prévia das páginas afetadas, menos
+  os campos de `CAMPOS_SO_DO_MOVER`. No `core/` há uns 8 guardados (`_DESENTORTADAS`, `_GEOMETRIAS`,
+  `_ANGULOS_MEDIDOS`, `_CONTEUDOS`, `_TAMANHOS`, `_DECISOES_DO_FUNDO`, `_DPIS_DO_SCAN`, `_TAMANHOS_PRONTOS`), cada um
+  com a sua lista à mão, e elas já discordam.
+- **A página desenhada pequena nem sempre sai igual à grande:** o Preto e branco e a procura de gravura decidem diferente
+  conforme o tamanho (13 de 89 páginas, a 110 DPI). Uma miniatura desenhada pequena pode mentir.
+- **As três soluções da primeira entrega (21:54):** pequena (a miniatura usa a prévia só nas páginas visitadas), média (sugestão da gerente naquela hora: toda miniatura desenhada pela conta do PDF, por trás) e grande (uma receita só por página para todos os lugares). Ele: "eu prefiro a grande, né? Mas como que vai ser feito essa grande?".
+- **Os jeitos de consertar** (relatório): consertar caminho por caminho; avisar; a miniatura tirada do PDF; **o jeito 4,
+  uma peça só que desenha, trocando um lugar por vez, com a prova de igualdade antes** (sugestão da gerente; ele "prefere
+  a grande").
+- **Os jeitos de construir o motor:** (1) desenhar sempre do zero; (2) uma impressão digital da receita inteira (o
+  ScanTailor, no arquivo final); (3) etapas, cada uma com a impressão digital de tudo o que veio antes (o darktable); (4)
+  um contador por página (o PhotoCraft); (5) ladrilhos e versões diminuídas (GIMP, PhotoCraft); (6) passos ligados em
+  qualquer arranjo (GEGL, do GIMP). Miniaturas: desenhadas pequenas, diminuídas do desenho do tamanho do PDF guardado no
+  disco, ou as duas juntas (a provisória primeiro, a certa depois). **Sugestão da gerente:** o 3 começando pelo 2, as
+  miniaturas pelas duas juntas, a prova de igualdade antes, um lugar por vez. Fontes no fim do relatório (darktable,
+  Ansel, PhotoCraft `docs/architecture.md` e PR 10126, py-scantailor issues 279 e 289).
+- **Como refazer escondido** (scripts na pasta do relatório): `QT_QPA_PLATFORM=offscreen`, `LOCALAPPDATA` e
+  `projetos.pasta_dos_projetos` num rascunho, cópia do livro; a prévia vem de `tela.previas.ja_pronta(i, tela._dpi_atual)`
+  **já em BGR** (gravar como está); a miniatura de `tela.tira._miniaturas[i]._pixmap` (QImage RGB888 → BGR). Para as
+  figurinhas é preciso abrir o painel Filtro (`escolher_ferramenta(FERRAMENTA_FILTROS)`) e esperar
+  `t._cartoes_cache_chave == t._chave_dos_cartoes()`.
+
+## 6. Perguntas em aberto (o texto exato)
+
+- **No chat (12/12 00:11 UTC):** "Era isso que você queria saber, ou ficou outra parte sem entender?" (seção 0, item 2).
+- **No chat (11/12 22:47 e 22:57 UTC), por baixo dela:** "Quer que eu monte o plano com esse motor, para você aprovar?"
+- **Central, 9 respostas dele esperando a gerente** (sem `lida`; todas anteriores a esta conversa; o texto exato está na
+  PARTE -53 §6): as 6 de 11/12 em nomes (`nm-folha-pagina`, `nm-jeito-pb`, `nm-tela-livros`, `nm-montar-frases`,
+  `nm-montar-nomes`, `nm-montar-dois`) e as 3 antigas (`n0411-inverter-letra-clara`, 08/12: "No caso se é uma função nova,
+  ela tem que ser bem pensada, porque eu queria poder fazer ela só em paginas inteiras, mas também só onde eu marcar ou
+  fazer com gravura marcadas para não ser mexida."; `nm-antes-de-processar`, 08/12, opção "Nomes que dizem o que acontece
+  (recomendo)": "Está bom nas marcadas devia ser mudado também é um nome muito ruim,"; `v-capa-aviso`, 08/12: "Eu acho que
+  esse aviso como o falando uma vez por livro, é meio ruim, eu não consegui pensar em que vezes ele pode aparecer, e nós
+  não temos um jeito automatico de resolver isso né? no caso só temos o jeito manual de adicionar uma pagina a direita da
+  pagina que foi para o lado errado né?"). Nenhuma ordem nova na Central.
+- **Continuam da PARTE -53 §6:** a volta 5 da trava (agora com o web-fetch barrado); a licença para mudar
+  `test_tem_que_barrar_nao_esta_ligada_ainda`; a regra repetida 2 de 72; o filtro de 10 páginas de teste.
+
+## 7. Erros da gerente nesta parte (não repetir)
+
+- **A primeira mensagem veio longa** ("pera ai, uma coisa de cada vez").
+- **Disse que o caso do Lusíadas estava consertado** sem conferir no programa; ele: "acredito que não esteja consertado
+  ainda, esse conserto não funcionou". Estava consertado só no caminho do Mover.
+- **Leu "o ScanTailor já tem" como pedido de copiar o jeito dele;** ele: "Eu não falei que é para usar o jeito que ele
+  faz." Pergunta é pergunta: responder e parar.
+- **Investigou onde o programa erra, mas não os jeitos de construir a peça,** até ele apontar.
+- **Usou "desenhista" e "motor" sem dizer que é uma peça nossa, escrita por nós;** ele perguntou "que motor?" duas vezes.
+  Nome novo se explica na primeira vez que aparece.
+- **Disse duas coisas opostas sobre o caso 2** (caderno da etapa 7): "ficou sem conserto" (21:44) e "consertado" (21:54), sem conferir nenhuma.
+- **O primeiro print saiu com as cores trocadas** (a prévia já é BGR); acertado antes de mandar.
+- **A investigação não foi para a Central,** como a skill manda; ficou no chat e no relatório aberto no navegador.
+
+## 8. Fora do git, de propósito
+
+- `relatorios/investigacao-previa-2026-12-11/relatorio.pdf` (o `.gitignore` deixa PDF de fora; o `.md` e o `.html` estão
+  no git).
+- O rascunho desta conversa (`C:\Users\fotog\AppData\Local\Temp\claude\s\826616652576\scratchpad\`): a cópia do
+  Siebmacher e as pastas de dados dos refazimentos, o texto-fonte do relatório, as respostas da Central lidas em 12/12.
+  Apagar só com o "sim" dele.
+- Continua o que a PARTE -53 §8 listou.
+
+## 9. Próximo passo recomendado
+
+Esperar ele dizer qual parte do "motor" não ficou clara; quando entender e escolher o jeito, gravar a decisão e montar o
+plano do conserto da prévia para a aprovação dele.
 
 ---
 

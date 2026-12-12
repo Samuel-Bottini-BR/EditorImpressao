@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 12/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -54](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O primeiro conserto real do programa é a prévia que não acompanha o PDF** (D-1041): ele escolheu no lugar da página em branco ("tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf").
+> - **A investigação foi feita pela própria gerente e está completa** (D-1042, `relatorios/investigacao-previa-2026-12-11/`): o programa desenha a página em nove lugares e só dois usam a conta do PDF; as miniaturas e a grade mostram a folha crua; as figurinhas usam conta simples. Os jeitos de construir a peça única ("o motor") foram comparados.
+> - **Espera ele:** disse "que motor?" duas vezes; a gerente perguntou qual parte não ficou clara. Depois, a escolha do jeito (ele "prefere a grande"; a sugestão da gerente é impressão digital da página inteira, depois etapas, miniaturas provisória e certa) e o "sim" ao plano. **Nenhum código antes.**
+> - **A trava rodou de verdade:** barrou o ajudante da internet (Lista de bugs, 11/12). O teste com uma ordem pequena e a volta 5 (peça 31, `../../../`) não começaram.
+> - **GitHub 48876752185:** vermelha só no teste que cobra a trava desligada (esperado; falta a licença dele) e no instável `test_d659_g...[original]`.
+> - Continuam: 9 respostas da Central esperando a gerente, a regra repetida 2 de 72, o filtro de 10 páginas de teste. Nada do programa do Kaique mudou.
+>
+> **Antes (11/12, noite), já superado:**
 > **Onde o projeto está em 11/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -53](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **A trava, as 9 skills e o porteiro foram juntados ao ramo único e LIGADOS** (`268c7e07`), a pedido dele: "liga tudo e vamos testar direto na 4 no uso de verdade". **A trava só vale a partir da conversa seguinte** (o Claude Code lê os ganchos ao abrir a conversa).
 > - **O próximo passo:** na conversa nova, ver a linha da trava no começo e abrir um agente com uma ordem pequena; o primeiro erro esperado é a peça 31 (cobra 269 imagens antigas de `relatorios/conferir/`). A conferência da volta 4 deu NÃO ESTÁ PRONTO por isso e pelo `../../../`.
