@@ -345,3 +345,13 @@ def test_d1053_mover_nao_refaz_a_pagina(tela, filtradas):
     _assentar(tela)
     assert not filtradas, f"mover refez a página: {filtradas}"
     assert tela._assinatura_do_como_sai(0) != composta
+
+
+def test_d1053_trocar_ou_fechar_o_livro_solta_as_imagens(tela):
+    """Ao parar (livro trocado ou fechado), o gerenciador não fica com nenhuma imagem: ele pode durar até a janela
+    fechar, e cada livro aberto deixaria centenas de MB para trás."""
+    previas = tela.previas
+    assert previas._cache and previas._em_tamanho_real
+    previas.parar()
+    assert not previas._cache and not previas._em_tamanho_real and previas._guardados is None
+    assert previas.ja_pronta(0, tela._dpi_atual) is None

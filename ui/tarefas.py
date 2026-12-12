@@ -1458,10 +1458,7 @@ class GerenciadorPrevias(QObject):
         if desenho.em_tamanho_real is not None:
             self._em_tamanho_real[depois] = desenho.em_tamanho_real
             self._em_tamanho_real.move_to_end(depois)
-        if pedido.prioridade > PRIORIDADE_ADIANTADA:
-            # o que foi so adiantado nao mexe no livro: vai para a pagina quando a
-            # pessoa chegar nela (_achar)
-            self._por_na_pagina(guardada)
+        self._por_na_pagina(guardada)
         self._enxugar()
         self._chegou = pedido
         self.pronta.emit(chave, desenho.imagem)
@@ -1695,6 +1692,12 @@ class GerenciadorPrevias(QObject):
         self._pool.waitForDone(3000)
         self._pool_cartoes.waitForDone(3000)
         self._pool_desentortar.waitForDone(10000)
+        # As imagens deste livro saem da memoria agora: este objeto pode durar
+        # ate a janela fechar (centenas de MB por livro aberto)
+        self._cache.clear()
+        self._em_tamanho_real.clear()
+        self._mesma_imagem.clear()
+        self._guardados = None
         # O servidor de paginas fecha este livro na hora (senao, em meio
         # segundo): a pessoa pode mover ou renomear o PDF logo depois de
         # fechar ou trocar de livro (core/paginas_em_outro_processo.py).
