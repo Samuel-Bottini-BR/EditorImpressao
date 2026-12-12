@@ -148,7 +148,7 @@ Os caminhos, com a função de cada um, estão em "Caminho e função".
 
 ### 1. Posso acertar 16 provas antigas que ainda cobram a tela do jeito de antes?
 
-**Do que se trata.** O programa tem cerca de 2.600 provas automáticas, que conferem sozinhas se nada do que já funcionava
+**Do que se trata.** O programa tem milhares de provas automáticas, que conferem sozinhas se nada do que já funcionava
 quebrou. Você aprovou mudar doze delas junto com a página grande nova. Ao rodar todas, apareceram mais 16 fora dessa lista.
 Parei sem mexer em nenhuma.
 
@@ -170,7 +170,7 @@ ele que dez das provas comparam a tela. Em verde, a página do PDF, que a tela p
 **O que você escolhe:** se essas 16 provas podem mudar.
 
 - **A. Pode mudar (a sugestão).** As 10 passam a comparar a tela com a página do PDF. As 4 esperam a página aparecer. As 2
-  esperam o programa terminar antes de conferir. Cada uma continua cobrando a mesma coisa que você decidiu.
+  só começam a conferir quando o programa acaba o que estava desenhando. Cada uma continua cobrando a mesma coisa que você decidiu.
 - **B. Não mudar.** O trabalho fica parado: para essas provas passarem, a tela teria de voltar ao desenho pequeno.
 
 Nada muda para o Kaique nem no PDF com essa escolha. A página grande nova está escrita, mas ainda não está no programa que
