@@ -1074,3 +1074,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 12/12/2026 | **As réguas do filtro usam o motor: a página muda a cada parada do dedo e vai mudando aos poucos enquanto ele anda (D-1052).** Ele: "a cada parada do dedo, se eu mover tem que mudar gradualmente" | chat | Samuel |
 | 12/12/2026 | **Plano do motor da prévia aprovado, em três partes; cada parte ainda precisa da ordem e da aprovação dele (D-1053).** Ele, a "Você aprova o plano do motor?": "ok" | chat | Samuel |
 | 12/12/2026 | **Aprovada a ordem da primeira parte do motor da prévia, com a mudança de doze testes antigos (D-1054).** Ele: "ok" | chat | Samuel |
+| 12/12/2026 | **Dezesseis testes antigos podem ser acertados para a página grande nova, e a ordem que termina a primeira parte do motor pode ser escrita; ela volta para a aprovação dele (D-1055).** Ele: "pode, só gostaria de saber se as skills e as travas estão funcionando?" | chat | Samuel |
