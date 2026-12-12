@@ -355,3 +355,26 @@ def test_d1053_trocar_ou_fechar_o_livro_solta_as_imagens(tela):
     previas.parar()
     assert not previas._cache and not previas._em_tamanho_real and previas._guardados is None
     assert previas.ja_pronta(0, tela._dpi_atual) is None
+
+
+def test_d621_cortar_marcar_e_desfazer_sem_esperar_a_pagina_nova(tela):
+    """Como a pessoa faz, com a página à vista e sem esperar nenhum desenho: corta, marca uma gravura à mão por cima da
+    página de antes (que continua na tela, D-1046) e já desfaz o corte só nesta página. Nada pede para esperar as
+    marcações, e a marca continua lá, sobre a página."""
+    from core import etapas
+    from core.selecao import GRAVURA, MAO, retangulo
+    from core.zonas_na_folha import paginas_por_converter
+
+    tela.escolher_ferramenta("mao")
+    _assentar(tela)
+    tela._mover_recorte((0.06, 0.05, 0.86, 0.88))
+    assert tela.editor_selecao._img is not None, "a página sumiu ao cortar"
+    tela.editor_selecao.selecao.acrescentar(retangulo(0.2, 0.2, 0.5, 0.5, tipo=GRAVURA, origem=MAO))
+    tela._selecao_mudou()
+    assert paginas_por_converter(tela.projeto) == []
+    assert tela.desfazer_nesta_pagina(0, [etapas.CORTAR]), "pediu para esperar"
+    _assentar(tela)
+    pagina = tela.projeto.paginas[0]
+    assert pagina.recorte == (0.0, 0.0, 1.0, 1.0) or list(pagina.recorte) == [0.0, 0.0, 1.0, 1.0]
+    assert [r for r in pagina.obter_selecao().regioes if r.origem == MAO]
+
