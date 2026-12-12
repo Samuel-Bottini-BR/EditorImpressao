@@ -119,6 +119,20 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <p><strong>Isto já estava decidido.</strong> 23/10: "precisamos que o pdf saia que nem está na tela" (D-066); D-473: "quando a página fica pronta, a tela mostra a mesma imagem que vai para o PDF". Foi construído só para um caso, e a prova também só olhava esse caso.</p>
 <p><strong>Como o PhotoCraft faz a prévia:</strong> roda o mesmo comando do botão OK numa cópia do documento (<code>color_picker_preview.rs</code>: "so the preview is exactly what OK commits"; <code>filter_dialog.rs</code>, <code>preview_document_for_target</code>). Para ser rápido, pode usar uma cópia diminuída, nunca mais grossa que a tela, e não a usa em filtros que mudam com o tamanho. Num caminho mais rápido, os testes cobram diferença de no máximo 1 em 255 (<code>adjust_preview.rs</code>).</p>
 <p><strong>O que não foi medido:</strong> a prévia do Automático (desenha a 180, pela leitura do código, e também não troca pela do PDF), a página grande com zoom, e as outras opções (luz, margens, mover, girar à mão, marcações).</p>
+<h2>As letras que somem na tela: o filtro faz limpezas que não aparecem como opção (12/12/2026, tarde)</h2>
+<p>Hipótese do Samuel: "quando as letras somem, acredito que seja porque o filtro que está sendo aplicado coisas a mais que não está selecionado". <strong>Confirmada, nas duas páginas testadas, no filtro Melhorar.</strong></p>
+<p><img alt="" src="prints/letras-que-somem-p41.png" /></p>
+<p><img alt="" src="prints/letras-que-somem-p5.png" /></p>
+<p><strong>O teste:</strong> cópia do <em>Na escola de Jesus</em>, páginas 41 e 5, livro recém-aberto, só o Melhorar escolhido, pelo caminho inteiro do programa, escondido. O desenho de 110 pontos por polegada saiu igual ao da tela. Depois, o mesmo desenho com as limpezas desligadas só no teste. Nenhum arquivo do programa mudou.</p>
+<p><strong>As duas limpezas que não aparecem na tela como opção:</strong></p>
+<ol>
+<li>A que apaga a mancha do verso: pedacinho de tinta pequeno e longe de letra grande vira branco (<code>core/filtros.py</code>, <code>_limpar_o_papel_de_verdade</code>).</li>
+<li>A que acha sozinha os blocos de texto e pinta de branco tudo o que, dentro deles, não reconhece como traço (<code>core/filtros.py</code>, <code>aplicar_filtro_com_selecao</code>, com <code>refinar_para_tinta</code> de <code>core/detectar_regioes.py</code>).</li>
+</ol>
+<p>Desligar só a 1 não devolve as letras. Com as duas desligadas, as letras voltam na tela (um dos dois pontos de "vencerás:" continua faltando nela).</p>
+<p><strong>Por que na tela e não no PDF:</strong> as limpezas rodam nos dois. A tela tem a página pequena, a letra fina fica com poucos pontos e é tomada por sujeira. No PDF, com a página grande, quase tudo se salva. <strong>Quase:</strong> na página 41 o PDF também perde um ponto ("vencerás:" saiu "vencerás."). A frase deste relatório de que no PDF "estão lá" vale para as letras, não para todo sinal.</p>
+<p><strong>O que isso muda no conserto:</strong> o motor faz a tela mostrar o que sai no PDF, e as letras voltam na tela. O ponto perdido no PDF é outro defeito, das limpezas, e não se resolve com o motor.</p>
+<p><strong>Não testado:</strong> outros livros e os outros filtros. O Mágico pro usa as mesmas duas limpezas (só lido no código). Programas: <code>letras_que_somem.py</code> e <code>letras_que_somem_print.py</code>.</p>
 <h2>Em uma frase</h2>
 <p><strong>O programa desenha a mesma página em nove lugares, e só o próprio PDF usa sempre a conta do PDF</strong> (corrigido em 12/12). Os outros mostram a folha crua ou usam uma conta mais simples. Por isso a tela "às vezes" não bate com o PDF: depende de onde você está olhando.</p>
 <h2>Os nove lugares que desenham a página</h2>
@@ -298,6 +312,6 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <p>A trava, ligada hoje, barrou o ajudante que lê páginas da internet (ele não é agente do projeto e não tem ordem de serviço). A leitura foi feita pela busca. Anotado na Lista de bugs, para o conserto da trava.</p>
 <h2>O que você escolhe</h2>
 <p>Para consertar: o jeito 4 (um motor só) com a prova primeiro, um lugar por vez. Para montar o motor: o jeito 3, começando pelo 2, e as miniaturas pelas duas juntas (minhas sugestões), ou outro dos jeitos acima. Depois da escolha vem o plano completo, com a sua aprovação antes de qualquer código. Nada do que já funciona muda nesta investigação.</p>
-<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 11:04</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 11:53</p>
 </body>
 </html>

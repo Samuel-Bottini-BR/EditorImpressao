@@ -30,6 +30,29 @@ A porcentagem engana: na Escola 41 ela é pequena (0,21%) e faltam letras que se
 
 **O que não foi medido:** a prévia do Automático (desenha a 180, pela leitura do código, e também não troca pela do PDF), a página grande com zoom, e as outras opções (luz, margens, mover, girar à mão, marcações).
 
+## As letras que somem na tela: o filtro faz limpezas que não aparecem como opção (12/12/2026, tarde)
+
+Hipótese do Samuel: "quando as letras somem, acredito que seja porque o filtro que está sendo aplicado coisas a mais que não está selecionado". **Confirmada, nas duas páginas testadas, no filtro Melhorar.**
+
+![](prints/letras-que-somem-p41.png)
+
+![](prints/letras-que-somem-p5.png)
+
+**O teste:** cópia do *Na escola de Jesus*, páginas 41 e 5, livro recém-aberto, só o Melhorar escolhido, pelo caminho inteiro do programa, escondido. O desenho de 110 pontos por polegada saiu igual ao da tela. Depois, o mesmo desenho com as limpezas desligadas só no teste. Nenhum arquivo do programa mudou.
+
+**As duas limpezas que não aparecem na tela como opção:**
+
+1. A que apaga a mancha do verso: pedacinho de tinta pequeno e longe de letra grande vira branco (`core/filtros.py`, `_limpar_o_papel_de_verdade`).
+2. A que acha sozinha os blocos de texto e pinta de branco tudo o que, dentro deles, não reconhece como traço (`core/filtros.py`, `aplicar_filtro_com_selecao`, com `refinar_para_tinta` de `core/detectar_regioes.py`).
+
+Desligar só a 1 não devolve as letras. Com as duas desligadas, as letras voltam na tela (um dos dois pontos de "vencerás:" continua faltando nela).
+
+**Por que na tela e não no PDF:** as limpezas rodam nos dois. A tela tem a página pequena, a letra fina fica com poucos pontos e é tomada por sujeira. No PDF, com a página grande, quase tudo se salva. **Quase:** na página 41 o PDF também perde um ponto ("vencerás:" saiu "vencerás."). A frase deste relatório de que no PDF "estão lá" vale para as letras, não para todo sinal.
+
+**O que isso muda no conserto:** o motor faz a tela mostrar o que sai no PDF, e as letras voltam na tela. O ponto perdido no PDF é outro defeito, das limpezas, e não se resolve com o motor.
+
+**Não testado:** outros livros e os outros filtros. O Mágico pro usa as mesmas duas limpezas (só lido no código). Programas: `letras_que_somem.py` e `letras_que_somem_print.py`.
+
 ## Em uma frase
 
 **O programa desenha a mesma página em nove lugares, e só o próprio PDF usa sempre a conta do PDF** (corrigido em 12/12). Os outros mostram a folha crua ou usam uma conta mais simples. Por isso a tela "às vezes" não bate com o PDF: depende de onde você está olhando.
