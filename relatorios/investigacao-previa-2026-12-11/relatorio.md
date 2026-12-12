@@ -75,7 +75,7 @@ O processamento já guarda pedaços prontos para não refazer tudo: a geometria 
 
 3. **A receita em etapas, com um guardado por etapa.** A página passa pelas etapas em ordem (girar e dividir → endireitar → cortar → filtro → margens e mover), e cada etapa guarda o seu resultado com a impressão digital de tudo o que veio antes dela. Trocar só o filtro reaproveita a página já endireitada e cortada e refaz só o filtro. É o jeito do darktable (programa aberto de fotos): cada passo tem a sua impressão digital "de cima para baixo". É mais rápido nas mudanças do dia a dia, e é o que o nosso processamento já tenta fazer, só que hoje com listas à mão.
 
-4. **Um contador por página.** Toda mudança numa página soma 1 num número dela; cada desenho guarda o número com que foi feito; número diferente, desenho velho. É o jeito do PhotoCraft (os contadores alimentam o guardado das miniaturas). É barato e simples, mas tem o mesmo risco de hoje: uma mudança que esqueça de somar 1 deixa o desenho velho. Só é seguro se toda mudança passar por uma porta só (a da página e a do Automático).
+4. **Um contador por página.** Toda mudança numa página soma 1 num número dela; cada desenho guarda o número com que foi feito; número diferente, desenho velho. É o jeito do PhotoCraft nas miniaturas do painel de canais (correção de 12/12, lida no código: no desenho principal ele compara tudo, ver a seção "Lido no código"). É barato e simples, mas tem o mesmo risco de hoje: uma mudança que esqueça de somar 1 deixa o desenho velho. Só é seguro se toda mudança passar por uma porta só (a da página e a do Automático).
 
 5. **Ladrilhos e versões diminuídas.** Desenhar só o pedaço que aparece na tela, no tamanho do zoom (GIMP e PhotoCraft). Ganha muita velocidade no zoom de páginas grandes, mas é uma obra grande e não resolve o "igual ao PDF". Fica para a fase de velocidade, se precisar.
 
@@ -118,6 +118,32 @@ Pedido do Samuel: "pesquise sobre esse assunto no reditt" e "eu quero que faça 
 - **Refazer tudo de uma vez costuma dar errado**, porque o código antigo guarda acertos que ninguém lembra ([conversa 1](https://www.reddit.com/r/ExperiencedDevs/comments/sr8zyf/why_exactly_does_most_software_rewrite_fail/), [conversa 2](https://www.reddit.com/r/ExperiencedDevs/comments/1ewzlxn/have_you_ever_regretted_a_major_refactor_or/)). Recomendam trocar uma parte por vez ([conversa 3](https://www.reddit.com/r/programming/comments/1as60hl/refactoring_legacy_code_with_the_strangler_fig/)) e, no caso crítico, pôr o novo ao lado do antigo e comparar os resultados ([conversa 4](https://www.reddit.com/r/learnprogramming/comments/1n730qk/how_to_refactor_legacy_code_built_over_10s_of/)).
 
 **O que isso acrescenta à sugestão (dedução da gerente):** (1) a versão do programa entra na marca de cada desenho guardado, senão uma atualização que mude um filtro deixa desenhos velhos no disco; (2) os desenhos guardados têm um limite de espaço no disco, e os mais antigos saem primeiro. **O que não apareceu:** nenhuma conversa sobre um programa de livros como o nosso, nem de um autor de editor de imagem contando como faz a prévia por dentro.
+
+## Lido no código: PhotoCraft e darktable (12/12/2026)
+
+Pedido do Samuel: "nós temos que ver como os programas editores de imagens fazem isso, da uma olhada no photocraft no git hub". Código baixado numa pasta de rascunho e lido, sem rodar nenhum dos dois. Nada foi copiado para o nosso programa. Licenças: PhotoCraft Apache-2.0/MIT; darktable GPL-3. PhotoCraft lido no commit `4d094041`; darktable na versão de 12/12/2026 (`f002419c13`).
+
+**1. Quem desenha a miniatura é a mesma peça do arquivo final.**
+
+- darktable: a miniatura de uma foto editada é feita pela própria função de exportar, só que pedida em tamanho pequeno ([`mipmap_cache.c`](https://github.com/darktable-org/darktable/blob/master/src/common/mipmap_cache.c), `dt_imageio_export_with_flags`). Foto sem edição usa a miniatura que já vem dentro do arquivo da câmera.
+- PhotoCraft: a miniatura, o arquivo exportado e os testes usam a mesma peça de composição ([`reduced.rs`](https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/compose/src/reduced.rs), `render_bands`). A tela usa uma segunda peça, na placa de vídeo, conferida por testes contra a primeira (diferença de no máximo 1 em 255), com uma lista longa de exceções que voltam para a primeira.
+
+**2. A versão pequena e rápida só é usada quando sai fiel.** No PhotoCraft, documento grande (acima de 16 milhões de pontos) pode ter a miniatura tirada de uma cópia diminuída, mas só se uma conferência disser que o resultado é o mesmo ([`proxy.rs`](https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/compose/src/proxy.rs), `proxy_faithful`). Com efeitos que mudam com o tamanho, ele desenha a partir do tamanho inteiro.
+
+**3. Como sabem que ficou velho.**
+
+- darktable: calcula uma marca com todos os ajustes ligados da foto, a ordem deles e as máscaras, e guarda a marca com que a miniatura foi feita. Marcas diferentes, miniatura velha ([`history.c`](https://github.com/darktable-org/darktable/blob/master/src/common/history.c), `_history_hash_compute_from_db` e `dt_history_hash_is_mipmap_synced`).
+- PhotoCraft, no desenho principal: guarda uma cópia do documento como estava e compara tudo. O código diz: "ser completo importa mais do que uma marca esperta" ([`prefix.rs`](https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/gpu/src/prefix.rs)). Aceita refazer a mais.
+- PhotoCraft, nas miniaturas dos canais: um contador, somado num lugar só do código (`note_pixel_change`).
+
+**4. Os dois já erraram quando escolheram à mão o que entra na marca.**
+
+- PhotoCraft, [defeito 921](https://github.com/storytold/photocraft/issues/921): a marca da prévia do pincel esqueceu a opção "Spacing"; a pessoa mudava a caixinha e a prévia continuava velha. É o mesmo tipo de erro da nossa lista de 25 opções. Outros do mesmo tipo: [16252](https://github.com/storytold/photocraft/issues/16252) e [16364](https://github.com/storytold/photocraft/issues/16364).
+- darktable: um comentário no código explica que as máscaras têm de entrar na marca, senão mexer só na máscara deixa a miniatura velha para sempre.
+
+**5. As figurinhas dos filtros.** Na galeria de filtros do PhotoCraft elas são sempre o mesmo desenho de exemplo (um lago com montanhas), não a imagem da pessoa; não prometem como ela vai ficar ([`gallery_ui.rs`](https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/ui-egui/src/dialogs/gallery_ui.rs), `thumbnail_sample`).
+
+**O que muda na sugestão (da gerente, sem o "sim" dele):** (1) a marca é feita sozinha da página inteira, sem escolher campos, com um teste que muda cada campo e cobra que a marca mude; (2) a miniatura provisória só aparece onde o desenho pequeno sai igual ao grande; no "Preto e branco" e nas páginas com procura de gravura (13 de 89 decidiam diferente) ela sai direto do tamanho do PDF; (3) uma peça de desenho só, sem a segunda peça na placa de vídeo.
 
 ## Achado à parte: a trava
 
