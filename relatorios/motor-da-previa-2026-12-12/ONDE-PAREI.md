@@ -13,10 +13,10 @@ Itens do plano, com os mesmos números da ordem:
 
 - [ ] 1. Guia lido e seções escritas. **Falta medir** (o programa está pronto: `parte1/medir.py`; o código da partida
   está em `_tmp/partida`, para medir o antes na mesma máquina).
-- [x] 2. O PDF de antes fotografado: `_tmp/pdf-antes.json` (32 páginas, 37 combinações cada). Faltam as combinações dos
+- [ ] 2. O PDF de antes fotografado: `parte1/pdf-antes.json` (32 páginas, 37 combinações cada). Faltam as combinações dos
   projetos guardados (`parte1/fotografar_pdf.py --projetos`).
 - [x] 3. A prova que falha na partida (`tests/test_motor_da_previa.py`, `tests/test_motor_da_previa_na_tela.py`).
-- [ ] 4. A função única (`core/pipeline._desenhar_a_pagina`). **Falta acabar a comparação do PDF** (seção "O PDF").
+- [x] 4. A função única (`core/pipeline._desenhar_a_pagina`), com o PDF idêntico (seção "O PDF").
 - [x] 5. A página grande pela função única, em `ui/tarefas.py` e `ui/tela_conferir.py`.
 - [x] 6. O zoom em tamanho real e os três guardados.
 - [x] 7. Sem imagem provisória: régua, Girar, e o desenho que ninguém quer mais para no próximo passo.
@@ -222,13 +222,15 @@ vermelho antes (a trava está ligada).
 
 ## O PDF
 
-casos nas duas: 460 (antes 1184, depois 460); paginas do PDF: 460; paginas do gabarito ou projetos: 32; casos com erro (o mesmo erro nas duas): 0; DIFERENTES: 0. A comparação inteira (1.184 casos) não acabou.
+Idêntico, ponto por ponto, nos **1.184 casos** (as 32 páginas do gabarito, 37 combinações cada): a imagem entregue ao
+arquivo e a que ficou dentro dele. Nenhum erro, nenhuma diferença (`parte1/pdf-antes.json` e `parte1/pdf-depois.json`).
+**Faltam** as combinações dos projetos guardados no PC. Depois que essa comparação começou, só `ui/tela_conferir.py` mudou;
+`core/` é o mesmo.
 
 ## Testes
 
-GitHub, rodada 49029880121 (commit `512f73c8`): reprovada pelas 16 de cima, pela da trava e por
-`tests/test_previa_composta.py::test_redimensionar_conteudo_grava_a_escala_na_pagina`, que era defeito meu (a tela trocava de
-imagem sem o zoom mudar) e já está consertado; no PC, os 10 testes desse arquivo passam. "Falha na partida": passou.
+GitHub, rodada 49033021201 (commit `e77ebdc2`): reprovam só as 16 de cima e a da trava, que já era vermelha antes. Os
+"Botões e prints da janela real", o porteiro e a "Falha na partida" passaram. O filtro de velocidade não foi rodado.
 
 ## Ressalvas
 
