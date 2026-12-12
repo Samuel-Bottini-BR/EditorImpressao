@@ -1,0 +1,271 @@
+# ORDEM DE SERVIÇO — Motor da prévia, primeira parte: terminar a página grande
+
+Montada pela gerente em 12/12/2026. Continua a ordem da primeira parte, que parou porque 16 testes antigos fora da lista
+dos doze quebraram. O código do motor já está escrito no ramo dela. Aqui: acertar os 16 testes (D-1055) e fazer o que faltou
+(medir, conferir, fotografar, relatar). O plano inteiro continua sendo `relatorios/motor-da-previa-2026-12-12/plano.md`.
+
+## Continua a ordem
+`relatorios/motor-da-previa-2026-12-12/ORDEM-parte1.md`
+
+## Passo do plano
+Passo 7 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`): a raiz "a prévia não acompanha o PDF" (D-1041).
+
+## A regra do programa
+"Como esta página sai" é decidido por uma função só, em `core/`, sempre na resolução do PDF (`Projeto.qualidade_dpi`). O
+PDF e a página grande da tela usam essa função. Diminuir é o último passo e só serve para mostrar.
+
+## Onde mora
+`_desenhar_a_pagina`, em `core/pipeline.py`; os guardados e a impressão digital, em `core/motor_da_pagina.py`; quem pede e
+guarda as páginas da tela, `GerenciadorPrevias`, em `ui/tarefas.py`; quem mostra, `ui/tela_conferir.py`.
+
+## Todas as cópias conhecidas
+Achados da vistoria (`relatorios/vistoria-gambiarras-2026-11-26/lista.md`) e o levantamento dos 24 lugares com prévia:
+- CF-01: "como fica a página com outro filtro" tem duas contas. Nesta parte, só a da página grande; os cartões, as
+  figurinhas e o "comparar" são da segunda parte.
+- CF-04: "quando a imagem guardada ficou velha" tem dois mecanismos: a lista à mão de uns 25 campos
+  (`GerenciadorPrevias.chave`) e o `invalidar`.
+- RT-08: a tela reconhece a prévia que chegou desmontando o texto da chave (`_pagina_da_previa`, `_previa_chegou`).
+- PP-05: "desenhar a folha na resolução do livro e guardar o corte e o ângulo antes de preparar" está em oito lugares.
+- O arrasto a 55 (`DPI_ARRASTO`), as três qualidades (`QUALIDADES_DA_PREVIA`) e a segunda passada (`pedir_medida`): três jeitos
+  de desenhar a mesma página grande.
+
+## Pode mexer
+- `tests/test_decisoes_filtro_automatico.py` — só os testes citados abaixo e as ajudas do próprio arquivo que só eles usam
+- `tests/test_decisoes_gravuras_cinza.py` — só os testes citados abaixo e as ajudas do próprio arquivo que só eles usam
+- `tests/test_decisoes_respeitar_gravuras.py` — só os testes citados abaixo e as ajudas do próprio arquivo que só eles usam
+- `tests/test_decisoes_gravura_a_mao.py` — só os testes citados abaixo e as ajudas do próprio arquivo que só eles usam
+- `tests/test_decisoes_desfazer_pagina.py` — só os testes citados abaixo e as ajudas do próprio arquivo que só eles usam
+- `tests/test_decisoes_caderno_tela_grande.py` — só os testes citados abaixo e as ajudas do próprio arquivo que só eles usam
+- `novo:tests/test_decisoes_motor_da_previa.py` — as provas das decisões do motor (item 3)
+- `tests/test_motor_da_previa.py`
+- `tests/test_motor_da_previa_na_tela.py`
+- `core/pipeline.py` — só para apagar o que ficou sem uso, ou consertar defeito do próprio motor que as provas acharem
+- `core/motor_da_pagina.py` — idem
+- `ui/tarefas.py` — idem
+- `ui/tela_conferir.py` — idem
+- `ui/widgets/visualizador.py` — idem
+- `ui/widgets/paginas_lado_a_lado.py` — idem
+- `relatorios/motor-da-previa-2026-12-12/ONDE-PAREI.md`
+- `novo:relatorios/motor-da-previa-2026-12-12/parte1.md`
+- `novo:relatorios/motor-da-previa-2026-12-12/parte1.html`
+- `novo:relatorios/motor-da-previa-2026-12-12/parte1.pdf`
+- `relatorios/motor-da-previa-2026-12-12/parte1/` — os programas das provas, as fotos e os números
+- `novo:_tmp/` — os temporários (fora do git)
+
+## Não pode mexer
+Todo o resto. Em especial:
+- **o PDF**: nenhuma página pode sair diferente, nem um ponto (D-1048). Se sair, pare e devolva à gerente;
+- **os filtros** (`core/filtros.py`, `core/detectar_regioes.py`, `core/camadas.py`), e as limpezas do Melhorar e do Mágico
+  pro, só anotadas para rever (D-1047);
+- os doze testes já mudados na ordem anterior (a lista está nela), `historico_acoes.py`, `configuracoes.py`;
+- as telas das outras partes (`ui/automatico.py`, `ui/tela_ampliada.py`, `ui/widgets/filtros_tela_cheia.py`, os cartões e
+  as figurinhas, as miniaturas, "Todas as páginas"), e as funções que elas ainda usam;
+- botão, texto ou aviso novo na tela: nenhum (D-605, CLAUDE.md §11.7);
+- o Livro, os planos, a Central, `.claude/`, `regras_dos_agentes/`; nenhum `git config`; nenhuma junção de ramos (D-930);
+  nada apagado que você não criou, e nada nas pastas `modelos` e `gabarito/paginas` da cópia (são atalhos para as de
+  verdade); nenhuma janela do programa na tela do Samuel (programa escondido, skill `tela-do-programa`); nenhum outro
+  agente; os PDFs do acervo e os projetos do Samuel só em cópia.
+
+**Os 16 testes antigos que mudam, e só isto em cada um (D-1055):**
+1. **Dez comparam a tela com um desenho feito a 110 pontos por polegada.** Troca-se só essa comparação: a tela passa a ser
+   comparada com a página do PDF diminuída ao mesmo tamanho. A conta de diminuir vem do programa (`core`), num lugar só, sem
+   cópia em cada arquivo. O limite da diferença não aumenta. Em
+   `test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual`, só as linhas que comparam com a tela: as que
+   comparam o texto com o preto e branco puro ficam como estão.
+   - `tests/test_decisoes_filtro_automatico.py::test_d582_uma_pagina_mostra_cada_filtro_escolhido_depois_do_automatico`
+   - `tests/test_decisoes_filtro_automatico.py::test_d582_antes_depois_mostra_cada_filtro_escolhido_depois_do_automatico`
+   - `tests/test_decisoes_filtro_automatico.py::test_d582_o_filtro_novo_nao_vai_por_cima_do_anterior`
+   - `tests/test_decisoes_filtro_automatico.py::test_d582_melhorar_tambem_aparece_na_tela`
+   - `tests/test_decisoes_gravuras_cinza.py::test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual`
+   - `tests/test_decisoes_gravuras_cinza.py::test_d588_antes_depois_segue_a_caixinha`
+   - `tests/test_decisoes_gravuras_cinza.py::test_d588_conserto_0211_painel_so_o_cinza_sem_o_respeitar_sai_igual_as_duas_ligadas`
+   - `tests/test_decisoes_respeitar_gravuras.py::test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igual`
+   - `tests/test_decisoes_respeitar_gravuras.py::test_d586_antes_depois_e_tela_cheia_seguem_a_caixinha`
+   - `tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada`
+2. **Quatro mexem na página antes de ela aparecer.** Ganham a espera que o próprio arquivo já tem
+   (`_esperar_as_marcacoes`); nenhuma conferência muda.
+   - `tests/test_decisoes_desfazer_pagina.py::test_d621_cada_etapa_sozinha_volta_so_ela_so_nesta_pagina`
+   - `tests/test_decisoes_desfazer_pagina.py::test_d621_varias_juntas_numa_acao_e_o_ctrl_z_volta_tudo`
+   - `tests/test_decisoes_desfazer_pagina.py::test_d621_a_pagina_fica_igual_a_deixar_como_veio_e_nao_cortar_esta`
+   - `tests/test_decisoes_desfazer_pagina.py::test_d621_botao_direito_na_pagina_abre_a_lista_e_o_desfazer_funciona`
+3. **Dois começam a conferir com o programa ainda desenhando.** Esperam o sinal de que acabou, nunca um tempo fixo;
+   nenhuma conferência muda. Cada um passa em 10 rodadas seguidas, sozinho e no arquivo inteiro. Se com a espera ainda
+   falhar, pode ser defeito do programa: pare e devolva.
+   - `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`
+   - `tests/test_decisoes_caderno_tela_grande.py::test_d574_so_mostra_nao_muda_o_livro`
+
+Qualquer **outro** teste antigo que quebre: não mude. Pare e devolva à gerente com o nome dele e o porquê.
+
+## Prova que falha antes e passa depois
+- **Tipo de prova:** teste | print
+- **Os 16 testes:** no commit de partida desta ordem falham por uma conferência (rodada do GitHub 49033021201); na ponta,
+  passam.
+- **Os testes não ficaram mais fracos:** os dez da comparação, já acertados, rodados no código de antes do motor
+  (`e46be347`), falham dizendo que a tela é diferente da página do PDF. Um que passe lá: explique por quê no ONDE-PAREI.
+- **O motor:** os `test_tem_que_barrar_*` de `tests/test_motor_da_previa.py` e `tests/test_motor_da_previa_na_tela.py`
+  continuam falhando em `e46be347` e passando na ponta.
+- **O PDF idêntico:** os 1.184 casos do gabarito já comparados (refazer se `core/` mudar) e as combinações dos projetos do
+  Samuel, em cópia.
+- **Prints** das 7 páginas que o Samuel já viu, a tela ao lado do PDF, antes e depois, nos três filtros: Escola 5 e 41,
+  Palatino 66 e 67, Siebmacher 9 e 11, Marial 7 (cópias do acervo). Todas as fotos abertas.
+
+## Páginas de teste
+- palatino_p005: não deve mudar
+- palatino_p007: não deve mudar
+- palatino_p009: não deve mudar
+- palatino_p010: não deve mudar
+- palatino_p057: não deve mudar
+- palatino_p066: não deve mudar
+- palatino_p067: não deve mudar
+- marial_p007: não deve mudar
+- graduale_p221: não deve mudar
+- graduale_p222: não deve mudar
+- graduale_p223: não deve mudar
+- horas_p011: não deve mudar
+- horas_p013: não deve mudar
+- horas_p014: não deve mudar
+- horas_p026: não deve mudar
+- horas_p027: não deve mudar
+- horas_p047: não deve mudar
+- escola_p007: não deve mudar
+- escola_p035: não deve mudar
+- siebmacher_p007: não deve mudar
+- siebmacher_p009: não deve mudar
+- rhetorica_p018: não deve mudar
+- rhetorica_p073: não deve mudar
+- boecio_p003: não deve mudar
+- boecio_p007: não deve mudar
+- boecio_p008: não deve mudar
+- boecio_p022: não deve mudar
+- opusmajus_p011: não deve mudar
+- opusmajus_p003: não deve mudar
+- opusmajus_p020: não deve mudar
+- opusmajus_p165: não deve mudar
+- opusmajus_p256: não deve mudar
+
+## O que o Samuel vê
+**Antes e depois:** o mesmo da ordem que esta continua: a página grande passa a ser a do PDF. Esta ordem não acrescenta
+nada à tela. **No livro:** o PDF sai idêntico ao de hoje.
+**O que ele recebe agora:** quanto tempo a página leva para aparecer, antes e depois, e os prints das 7 páginas.
+
+## Cabeçalho
+- **Papel do agente:** implementador
+- **Tipo de serviço:** conserto de ferramenta
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\motor-da-previa-parte1-continuacao`
+- **Ramo:** `motor-da-previa-parte1-continuacao-2026-12-12`
+- **Commit de partida:** `05cacaa8`
+- **Modelo:** Opus 5.5
+- **Esforço:** alto
+
+## Decisões
+- D-064: "não precisa do mostrado como sai no pdf, é só colocar uma bolinha de carregamento, pode ter uma pro livro inteiro e outra para a pagina que estamos, quando passsamos o mouse em cima mostra a mensagem de porcentagem e quantas paginas carregaram já." · `pr-tela-engana` "Está pior"
+- D-473: (escolha da gerente, D-014) apoiada na mais recente, D-066 (23/10): "precisamos que o pdf saia que nem está na tela"; e D-064 (22/10)
+- D-546: (escolha da gerente, D-014; etapa 5) apoiada em D-473
+- D-574: Sessão 2 dos testes, 2-10: "eu deveria conseguir ver o livreto pronto aqui nessa tela para que eu possa ver se ficou certo, quero tres opções, e eu queria conseguir na hora de processa o livro já poder transformar ele em livreto." · 29/10: "quando mostra para fazer os cadernos lá na parte de fazer caderno tem que ter um botão para ver como vai ficar o caderno." · 31/10, Central: escolheu "Opção 1: as folhas como saem da impressora, frente e verso" · "Não gostei da tela que mostra o livreto, podemos mudar depois, deixe anotado na lista de espera. vou escolher a 1, mas não gostei muito, tem como olha como outros aplicativos fazem isso porque eu não gostei muito." · 31/10, ao organizar a lista (print da etapa 7 "Montar cadernos" do Automático): "Ele vai aparecer quando estiver na aba do montar caderno como no print que eu mandei, quando a pessoa for nessa aba ela vai poder ver, tem outro lugar além do automatico hoje que dá para montar caderno e ver ele de outras formas? se não tiver pode dar sugestões." · pergunta: "mostrar as folhas do livreto nos três lugares (etapa 7 do Automático, painel "Montar cadernos" e "Montar para imprimir")?" → "Sim, mas no caso, eu estou falando em tela grande, pois no painel automatico, vamos conseguir ver ele só se clicarmos na opção de montar cadernos e lá se apertarmos em ver tela grande abriremos o tela grande que já temos mas para versão de caderno." · 02/11, construtor da tela grande: a etapa 7 monta no tamanho do scan (D-314), a A4 só no "Montar para imprimir"; prints A (A4) × B (tamanho do scan) com o Gradus → "mostra como no scan, pois eu vou querer ver como vai ficar impresso quando eu estiver no margens né." · 02/11, outras respostas: caixinha da etapa 7 desmarcada mostra as folhas → "sim"; painel "Montar cadernos" abre a janela grande na etapa 7 → "sim"; etapa 6 aberta mostra folhas → "etapa 6 e não"; abre sempre na folha 1 → "b"; zoom de baixo some, zoom no "tela cheia" → "3. sim"; "Folha N de M" troca na hora ao apertar a seta (etapa 7 e "Montar para imprimir") → "já troca"
+- D-582: "depois de rodar o automatico, quando eu tento escolher outro filtro para uma folha só, ele joga o filtro em cima do filtro que já tinha sido aplicado, e quando eu escolho outro filtro ainda, ele nem mostra a mudança em tela mesmo eu estando na opção antes e depois."
+- D-586: "A" (pergunta no chat sobre como a D-583 aparece na tela: "A — Uma caixinha no painel "Filtro da página", logo abaixo das figurinhas dos filtros: "Respeitar as gravuras achadas". De início vem ligada, que é como funciona hoje. Desligada, o filtro vale na página inteira [...]. Vale com o "Aplicar em: só nesta / todas / daqui em diante" que já existe no painel.")
+- D-588: "onde está a opção que deixa só cinza e branco ,essa parece que está dando um negativo" (capa do *Na escola de Jesus*, Preto e branco, "Respeitar as gravuras achadas" desmarcada) · pergunta no chat: "pôr no painel Filtro uma escolha \"gravura em tons de cinza\", para você mandar a figura achada sair cinza mesmo quando o programa errar o tipo dela. Quer isso?" · "beleza, vamos deixar esse problema para resolver logo após terminamos os que nós propomos a fazer, o programa está mudando de efeito como deveria" · 31/10: "mas se ele confundiu a gravura no automatico na capa, ele não vai confundir de novo, olhando só aquela pagina?" · "Quer que esse item suba na lista?" → "sim" · 31/10, ao organizar a lista: "ok" (item 5) · 01/11, depois de tentar o cinza de hoje: "está muito confuso e não deu certo, coloque um agente para fazer isso" · pergunta: "Uma caixinha "Gravuras em tons de cinza" no Preto e branco. Ela fica no painel Filtro, na tela cheia dos filtros e no "Limpar a folha" do Automático. Marcada, toda gravura achada sai cinza, mesmo quando o programa acha que é um enfeite [...]. Ela segue o "Aplicar em" [...]. Pode ser assim?" → "ok"
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-621: “Segundo eu quero um botão para desfazer ajustes em uma pagina só, por exemplo, vamos supor que eu passei o automatico e só uma pagina veio com defeito, e eu gostaria de tirar algumas etapas que foram feitas somente com ela, eu quero poder clicar e falar quais coisas eu quero que sejam tirar, porque geralmnete quando a pagina já foi dividida, ela está certa e se eu juntar uma pagina na outra, a outra pagina que está certa vai voltar a ser uma junto com a que está errada e eu vou ter que refazer o processo em duas, e eu quero fazer só em uma.” · proposta de botão com janelinha → “não, acho que pode ser mais simples, com o botão direito clicando na pagina eu posso escolher a opção desfazer tudo, ou poderia ter uma ferramenta desfazer né? agora me de sugestões por favor” · A (botão direito), B (ferramenta), C (só desfazer tudo) → “na opçaão A eu vou conseguir desselecionar coisas ou selecionar coisas?” · A1 (um clique tira uma coisa) ou A2 (caixinhas) → “A2”
+- D-634: Central, `c-girar-inteira`: "Sim, a página inteira enquanto gira (recomendo)" · comentário: "Isso já está no programa?" (não está: hoje gira a página já cortada)
+- D-649: Central, `k0711-miniatura-pdf` (a miniatura mostrava o título no lugar e o PDF saía sem ele): "Consertar" · "Isso é um erro grave. O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada no preview ."
+- D-659: Chat, teste da página 8 (prints 01 e 02 da sessão 4): "acabei de achar um problema no filtro preto e branco, todas aquelas mudanças que a gente tinha feito [...] respeitar gravura e tudo mais no manual não está funcionando, isso é um grande erro" · à pergunta "a Respeitar as gravuras achadas também deve procurar sozinha num livro sem o Automático?": "1- ele vai procurar a gravura quando eu selecionar a opção ali no filtro né? e ai se eu selecionar para o livro todo ou para varias paginas, ele vai procurar nas paginas especificas, não precisa procurar em todas." e "2- No caso de a opção ter sido selecionada sim, vai procuar na pagina que está ou nas paginas que foram selecionadas entendeu?" · esclarecimento, 09/11: "se estamos no manual e eu estou fazendo ajustes em uma pagina, ele vai procurar só naquela pagina se eu optar para que ele faça aquele ajuste em varias paginas ai sim o programa vai ler as outras paginas, entendeu? isso para as duas opções."
+- D-667: Chat, sobre a D-662 ter sido feita só no "todas as folhas" (a gerente perguntou só desse item; "daqui em diante", "só as pares" e "só as ímpares" precisaram de outra pergunta, D-666, como já tinha acontecido com a D-640/D-645): "a pergunta é, quando eu mandei fazer, porque o gerente não fez em tudo?" · "Você devia ter mandado ele mudar a ferramenta, se mudou a ferramenta, muda em todos os lugares."
+- D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
+- D-1045: Chat 12/12, depois de "como assim a previa é uma pagina diminuida, não é isso um dos motivos de estar dando diferença?", "como assim, sem refazer o filtro?" e "mas tu disse que ia mostrar a pagina real sem refazer o filtro", e da explicação de que a prévia mostra sempre a página pronta (já com o filtro, no tamanho do PDF), de longe ou com zoom: "ok, tá concordo com isso"
+- D-1046: Chat 12/12, à pergunta do que a tela mostra enquanto a página pronta não chega (A: uma imagem rápida, feita na página pequena, trocada depois; B: a página como estava antes do clique, com a bolinha girando): "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?"
+- D-1048: Chat 12/12, depois de ver as 7 páginas (prévia x PDF) e dizer "a maioria o pdf sai melhor que a visão de antes né": "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade, hoje já estamos com uma qualiadade boa de previa" · corrigindo a última palavra: "de pdf***"
+- D-1049: Chat 12/12, respondendo a pergunta 1 do plano do motor: "1- Pode tirar o botão 'Qualidade da prévia' da barra de baixo?  pode"
+- D-1050: Chat 12/12, depois de "isso não vai estar criando uma conta sozinha ali?", "mas você vai refazer a imagem inteira só porque girou?" e "eles fazem assim ?", à pergunta "Fazemos o Girar como o ScanTailor: vira na hora, e o motor refaz a página por trás?": "ok, e agora o faltou para eu escolher"
+- D-1052: Chat 12/12: "então vamos fazer a mudanças só aonde, se não tiver regua agora? mas a regua faz parte do motor né? se não ela vai ficar fazendo uma contagem sozinha ainda?" · à pergunta de quando a régua atualiza (a cada parada do dedo, ou só quando solta): "a cada parada do dedo, se eu mover tem que mudar gradualmente" · sobre não saber ainda o tempo: "olha se outros programas conseguem fazer isso de forma rapida, está em descobrir como fazer de forma rapida, enfim, vamos fazer a mudança se ficar lento a gente tenta melhorar"
+- D-1053: Chat 12/12, depois de "e a parte de sempre refazer toda a conta sempre que tiver uma mudança como ficou?" e "e o historico não vai ser afetado nisso?"; às três coisas acrescentadas ao plano (guardar a folha aberta; guardar a página com o filtro pronto antes do mover; desfazer, refazer e o Histórico não jogarem fora as páginas prontas): "ok" · à pergunta "Você aprova o plano do motor?": "ok"
+- D-1055: Chat 12/12, depois de "pode explicar melhor?" e da explicação de que 10 testes comparam a tela com o desenho antigo (com letras faltando) e 6 conferem antes de a página acabar de aparecer, à pergunta "Posso escrever a ordem para o agente acertar esses 16 testes e terminar a primeira parte?": "pode, só gostaria de saber se as skills e as travas estão funcionando?"
+
+## O que já está escolhido e testado
+- O que os 16 testes cobram, que continua igual: cada filtro escolhido depois do Automático aparece na tela (D-582); as
+  gravuras respeitadas ou em cinza, conforme a caixinha (D-586, D-588, D-659); o "Desfazer nesta página" (D-621); o caderno
+  na tela grande só mostra (D-574).
+- A composição "como sai no PDF" num lugar só, `compor_como_no_pdf` (D-649).
+- As ferramentas Marcar, Endireitar, Cortar e Filtro mostram a página sem o mover; a Mover, como sai no PDF (D-546).
+- As duas bolinhas, a do livro e a da página (D-064).
+- Todos os outros testes de `tests/`, sem mudar nenhum fora da lista acima (D-605).
+
+## Erros possíveis deste serviço
+- E01: Decisão anotada e não construída, ou feita só na aparência
+- E02: O agente acrescentou o que não foi pedido, ou mudou o que você decidiu
+- E03: O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada)
+- E04: Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar)
+- E05: A mesma conta ou lista escrita em mais de um lugar, que fica diferente
+- E06: Conta ou decisão feita na tela, em vez do processamento
+- E07: Desvio por caso ("se veio de tal lugar, faz diferente")
+- E09: Código que ninguém usa
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E12: Teste que confere o texto e não o que acontece, ou que usa peça de mentira
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E17: O novo estragou o que já funcionava
+- E18: Tela, miniatura, prévia e PDF saem diferentes
+- E19: Velocidade medida do jeito errado
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C1-ag-1: Mudar o programa para um teste antigo passar, em vez de perguntar
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
+
+## Guia de leitura
+- `.claude/agents/implementador.md`
+- `CLAUDE.md`
+- `memoria/INDICE.md`
+- `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1.md`
+- `relatorios/motor-da-previa-2026-12-12/ONDE-PAREI.md` (o da cópia: o que está feito, os 16 testes e o ponto em que parou)
+- `relatorios/motor-da-previa-2026-12-12/plano.md`
+- `relatorios/motor-da-previa-2026-12-12/lugares-com-previa.md`
+- `relatorios/investigacao-previa-2026-12-11/relatorio.md`
+- `core/ordem_do_preparo.py`
+- `gabarito/LEIA-ME.md`
+- As skills `sem-gambiarra`, `ordem-de-servico`, `tela-do-programa` e `conferir-testes-visuais`.
+
+## Tamanho da conferência
+Completa: depois desta ordem, um agente novo confere a primeira parte inteira, com ordem e aprovação próprias.
+
+## Plano
+- **Completo:** um commit a cada item, ao terminar cada um, nunca vários juntos (na ordem anterior os itens 5 a 9 entraram
+  num commit só)
+  1. Ler o guia e o código do motor (`git diff e46be347..05cacaa8`), e atualizar no ONDE-PAREI as seções de antes de mexer.
+  2. **Acertar os 16 testes,** só no que está escrito acima, e provar que não ficaram mais fracos. A mensagem do commit cita
+     cada teste pelo nome e a D-1055 (o porteiro confere).
+  3. **A prova de cada decisão:** `tests/test_decisoes_motor_da_previa.py`, com um teste de comportamento para cada decisão
+     da lista que ainda não tem um nas provas de decisão (hoje: D-634, D-649, D-1048, D-1050, D-1052 e D-1053). Sem repetir
+     teste que já existe: o que já está em `test_motor_da_previa*.py` pode mudar de arquivo.
+  4. **Medir antes e depois,** na mesma máquina, alternando o código de `e46be347` e o da ponta (`parte1/medir.py`): do
+     clique até a página aparecer, ao abrir, trocar de página, trocar o filtro, soltar a régua, desfazer e girar, nos três
+     filtros; e a memória. Se o pico de memória crescer com o tamanho do livro, pare e devolva.
+  5. **O PDF nos projetos do Samuel,** lidos em cópia (`fotografar_pdf.py --projetos`): antes e depois, nenhuma diferença.
+  6. **Apagar o código da página grande que ficou sem uso,** dizendo qual, e dizer o que ficou por causa das outras partes.
+     Se mexer em `core/`, refazer a comparação do PDF.
+  7. **Os prints das 7 páginas,** nos três filtros, todos abertos, um por um.
+  8. Os testes dos arquivos tocados, um arquivo por vez; a rodada inteira do GitHub com `-f partida=e46be347`; o filtro de
+     velocidade do GitHub (`ramo_antes=e46be347`); o relatório `parte1` com `relatorio.gravar`; o ONDE-PAREI com o
+     formulário da entrega.
+  Qualquer dúvida: pare e devolva a pergunta à gerente (D-1017).
+- **Resumo:** um agente novo parte do código já escrito, acerta os 16 testes antigos, mede quanto tempo a página leva antes e
+  depois, confere que o PDF dos projetos do Samuel não muda, tira os prints das 7 páginas e entrega o relatório. A ordem
+  anterior fica como parada, e esta a continua.
+- **Sim do Samuel:** a preencher
+
+## Entrega
+O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte1` nos três formatos, com os tempos de antes e
+depois e os prints das 7 páginas; a lista "caminho → função"; o número e o resultado da rodada do GitHub e do filtro de
+velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no
+ramo `motor-da-previa-parte1-continuacao-2026-12-12`.
