@@ -41,7 +41,8 @@ def _esperar(condicao, motivo: str = "", segundos: float = 90.0) -> None:
 
 
 def _parado(tela) -> bool:
-    return not tela.previas._pedidas and not tela.previas._andando
+    return (not tela.previas._pedidas and tela.previas._pool.activeThreadCount() == 0
+            and not getattr(tela.previas, "_medidas_a_espera", None))     # (a fila do código de antes)
 
 
 def _assentar(tela, motivo: str = "a tela parar") -> None:
@@ -106,7 +107,7 @@ def _numpy(pixmap) -> np.ndarray:
 # --- em todas as ferramentas --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("filtro", [PRETO_E_BRANCO, MELHORAR, MAGICO_PRO])
-def test_d1041_a_pagina_grande_e_a_do_pdf_em_todas_as_ferramentas(tela, tmp_path, monkeypatch, filtro):
+def test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_em_todas_as_ferramentas(tela, tmp_path, monkeypatch, filtro):
     """Marcar/Mão, Endireitar, Mover, "Duas lado a lado" e o depois do "antes / depois": a mesma página, a do PDF,
     diminuída. Falha no código antigo (a tela desenhava outra, a 110 pontos por polegada)."""
     from ui.tela_conferir import ABA_ANGULO, ABA_MOVER, DUAS, UMA
@@ -133,7 +134,7 @@ def test_d1041_a_pagina_grande_e_a_do_pdf_em_todas_as_ferramentas(tela, tmp_path
     tela.definir_mostrar(UMA)
 
 
-def test_d1046_a_pagina_de_antes_fica_ate_a_nova_chegar(tela, filtradas):
+def test_tem_que_barrar_d1046_a_pagina_de_antes_fica_ate_a_nova_chegar(tela, filtradas):
     """Trocar o filtro: a página de antes continua na tela, com a bolinha, e a primeira que entra no lugar já é a do
     PDF. Nenhum desenho pequeno é feito."""
     tela.escolher_ferramenta("mao")
@@ -154,7 +155,7 @@ def test_d1046_a_pagina_de_antes_fica_ate_a_nova_chegar(tela, filtradas):
 
 # --- a regua ------------------------------------------------------------------------------------------
 
-def test_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela, tmp_path, monkeypatch, filtradas):
+def test_tem_que_barrar_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela, tmp_path, monkeypatch, filtradas):
     """A régua arrastada devagar, sem soltar: a página vai mudando, cada imagem a do PDF de uma posição por onde ela
     passou; ao parar, a da posição em que está; ao soltar, uma ação só no Histórico. Falha no código antigo: durante o
     arrasto a imagem era feita a 55 pontos por polegada."""
@@ -208,7 +209,7 @@ def test_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela, tmp_path, monke
 # --- o girar --------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("ferramenta", ["mao", "endireitar", "mover"])
-def test_d1050_o_girar_vira_na_hora_e_a_que_fica_e_a_do_pdf(tela, tmp_path, monkeypatch, filtradas, ferramenta):
+def test_tem_que_barrar_d1050_o_girar_vira_na_hora_e_a_que_fica_e_a_do_pdf(tela, tmp_path, monkeypatch, filtradas, ferramenta):
     """No clique do Girar a imagem que já está na tela vira, sem filtro; a do motor entra depois. Dois cliques
     seguidos: só o último giro é desenhado. Falha no código antigo: a tela ficava na de antes, sem virar."""
     from core import girar
@@ -240,7 +241,7 @@ def test_d1050_o_girar_vira_na_hora_e_a_que_fica_e_a_do_pdf(tela, tmp_path, monk
 # --- o zoom ---------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("ferramenta", ["mao", "endireitar", "mover"])
-def test_d1045_o_zoom_mostra_a_pagina_em_tamanho_real_sem_filtro(tela, tmp_path, monkeypatch, filtradas, ferramenta):
+def test_tem_que_barrar_d1045_o_zoom_mostra_a_pagina_em_tamanho_real_sem_filtro(tela, tmp_path, monkeypatch, filtradas, ferramenta):
     """Com zoom, a peça passa a ter a imagem de tamanho real (a do PDF, ponto por ponto); sem zoom, volta à diminuída.
     O filtro não roda nenhuma vez. Falha no código antigo: a imagem pequena era esticada."""
     from ui.tela_conferir import ABA_ANGULO, ABA_MOVER
@@ -265,7 +266,7 @@ def test_d1045_o_zoom_mostra_a_pagina_em_tamanho_real_sem_filtro(tela, tmp_path,
 
 # --- desfazer ---------------------------------------------------------------------------------------------
 
-def test_d1053_desfazer_nao_joga_fora_as_paginas_prontas(tela, filtradas):
+def test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas(tela, filtradas):
     """Desfazer uma mudança numa página: a de antes volta na hora, e nenhuma página é refeita. Idem refazer e voltar
     pelo painel Histórico. Falha no código antigo: cada um jogava fora o livro inteiro."""
     tela.escolher_ferramenta("mao")

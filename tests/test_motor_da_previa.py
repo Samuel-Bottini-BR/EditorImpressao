@@ -108,7 +108,7 @@ def _paginas_do_pdf(projeto: Projeto, destino, monkeypatch) -> list[np.ndarray]:
 # --- 1. a tela e a do PDF ----------------------------------------------------------------------------
 
 @pytest.mark.parametrize("filtro", [PRETO_E_BRANCO, MELHORAR, MAGICO_PRO])
-def test_d1041_a_pagina_grande_e_a_do_pdf_diminuida(app, pdf, tmp_path, monkeypatch, filtro):  # noqa: F811
+def test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_diminuida(app, pdf, tmp_path, monkeypatch, filtro):  # noqa: F811
     """A página grande, como o gerenciador a entrega para a tela, é a imagem que vai para o PDF, só reduzida.
     Falha no código antigo: a tela era outro desenho, a 110 pontos por polegada."""
     from ui.tarefas import GerenciadorPrevias

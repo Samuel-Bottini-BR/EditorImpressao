@@ -71,7 +71,7 @@ def _na_barra_de_baixo(widget) -> bool:
 
 # --- D-1049: a "Qualidade da prévia" saiu ------------------------------------------------------
 
-def test_d1049_a_qualidade_da_previa_nao_esta_em_nenhuma_ferramenta(app, pasta, livro):  # noqa: F811
+def test_tem_que_barrar_d1049_a_qualidade_da_previa_nao_esta_em_nenhuma_ferramenta(app, pasta, livro):  # noqa: F811
     """D-1049 (Samuel, 12/12/2026, à pergunta "Pode tirar o botão 'Qualidade da prévia' da barra de
     baixo?": "pode"): em nenhuma ferramenta há botão, menu, título ou balão da qualidade da prévia;
     o "ajustar à tela" continua no lugar dele. A escolha gravada por uma versão de antes é ignorada,
