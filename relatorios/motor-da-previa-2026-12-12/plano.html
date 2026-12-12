@@ -71,7 +71,51 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <li><strong>O PDF não muda.</strong> Ele continua sendo feito da página original do livro. A prévia copia o PDF, nunca o contrário. A prova: o PDF das mesmas páginas, antes e depois do motor, tem de sair idêntico.</li>
 <li><strong>Enquanto a página não fica pronta,</strong> a tela continua com a de antes, com a bolinha girando.</li>
 <li><strong>O zoom mostra a página pronta de perto,</strong> sem fazer o filtro de novo.</li>
-<li><strong>Mudou uma coisa, o programa refaz só dali para a frente.</strong> A página já aberta, girada, dividida, endireitada e cortada fica guardada; trocar o filtro refaz só o filtro.</li>
+<li><strong>Mudou uma coisa, o programa refaz só dali para a frente:</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>você mexe em</th>
+<th>o que se aproveita</th>
+<th>o que se refaz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filtro ou régua</td>
+<td>a página já aberta, girada, dividida, endireitada e cortada</td>
+<td>só o filtro</td>
+</tr>
+<tr>
+<td>zoom</td>
+<td>a página pronta</td>
+<td>nada</td>
+</tr>
+<tr>
+<td>corte</td>
+<td>a página já aberta</td>
+<td>o corte e o filtro</td>
+</tr>
+<tr>
+<td>endireitar</td>
+<td>a página já aberta</td>
+<td>o endireitar, o corte e o filtro</td>
+</tr>
+<tr>
+<td>girar ou dividir</td>
+<td>a página já aberta</td>
+<td>quase tudo</td>
+</tr>
+<tr>
+<td>mover ou margens</td>
+<td>a página com o filtro pronto</td>
+<td>só o lugar dela na folha</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li><strong>Desfazer, refazer e o painel Histórico não jogam mais fora as páginas prontas.</strong> Hoje jogam todas, mesmo quando só uma mudou. Com o motor, só se refaz a página que mudou, e ela volta na hora se a de antes ainda estiver guardada. O que o histórico grava não muda.</li>
 </ol>
 <h2>O que você vai ver em cada ferramenta</h2>
 <ul>
@@ -230,9 +274,9 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <li><strong>A prova que falha hoje.</strong> Um teste que compara a página grande com a página do PDF reduzida, nas mesmas combinações. No código de partida ele tem de falhar dizendo a página e a diferença.</li>
 <li><strong>A função única em <code>core/</code>.</strong> <code>_pagina_pronta</code> e <code>renderizar_pagina</code> passam a chamar o mesmo corpo. O PDF tem de sair idêntico, ponto por ponto, ao do item 2. Nada na tela muda ainda.</li>
 <li><strong>A página grande pela função única,</strong> em <code>qualidade_dpi</code>. Na tela vai a versão reduzida; a de tamanho real fica guardada para o zoom. O limite da memória passa a ser em megabytes, e não em 30 imagens: uma A4 a 300 tem uns 21 MB.</li>
-<li><strong>O zoom usa a página em tamanho real,</strong> sem novo desenho. <strong>E a página preparada fica guardada</strong> (aberta, girada, dividida, endireitada, cortada e desentortada), com a impressão digital do que veio antes do filtro: trocar filtro ou régua refaz só o filtro. Na régua, quase todo o filtro roda de novo: no Melhorar e no Mágico pro ela entra no começo (<code>_balanco_de_branco</code>, <code>_contraste_local_no_conteudo</code>) e as limpezas vêm depois.</li>
+<li><strong>O zoom usa a página em tamanho real,</strong> sem novo desenho. <strong>E a página fica guardada em três pontos do caminho,</strong> cada um com a impressão digital só do que veio antes dele: (a) a folha aberta, como veio do PDF de entrada; (b) a página preparada, antes do filtro (girada, dividida, endireitada, cortada e desentortada); (c) a página com o filtro pronto, antes do mover e das margens (<code>compor_como_no_pdf</code>). O desenho recomeça do último ponto que ainda vale. Os pontos (a) e (b) e a imagem (c) só para a página da vez, uns 25 MB cada, dentro do limite de memória do item 5. O PDF final não usa esses guardados: é feito do começo ao fim, como hoje. Na régua, quase todo o filtro roda de novo: no Melhorar e no Mágico pro ela entra no começo (<code>_balanco_de_branco</code>, <code>_contraste_local_no_conteudo</code>) e as limpezas vêm depois.</li>
 <li><strong>Sem imagem provisória (D-1046).</strong> Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. <code>Visualizador.definir_imagem</code> já mantém a imagem de antes da mesma página: continua assim. <strong>No Girar (D-1050)</strong>, o visualizador vira a imagem que já está na tela, sem filtro e sem guardar; a do motor entra no lugar. Cliques seguidos: só o último giro é desenhado. Não há outra exceção. <strong>Na régua (D-1052)</strong>, um desenho por vez: quando um termina, aparece, e o próximo é o da posição daquele momento; as posições do meio são puladas; a última posição sempre é desenhada. No histórico continua uma ação só, ao soltar.</li>
-<li><strong>Saber sozinho o que ficou velho.</strong> A lista à mão de umas 25 opções (<code>GerenciadorPrevias.chave</code>) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada.</li>
+<li><strong>Saber sozinho o que ficou velho.</strong> A lista à mão de umas 25 opções (<code>GerenciadorPrevias.chave</code>) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada. <strong>Com isso, desfazer, refazer e voltar no Histórico deixam de apagar os guardados:</strong> hoje <code>desfazer</code>, <code>refazer</code> e <code>_voltar_no_historico</code> (<code>ui/tela_conferir.py</code>) chamam <code>previas.invalidar()</code> sem página, que joga fora o livro inteiro. A impressão digital diz sozinha quais páginas mudaram. Rever um por um todos os que chamam <code>invalidar</code> (também em <code>ui/janela_principal.py</code> e <code>ui/desfazer_nesta_pagina.py</code>) e só manter os que tiverem motivo escrito. O que chega atrasado de um pedido velho continua sem entrar no lugar do novo (D4, 06/10). O <code>historico_acoes.py</code> não muda: guarda ações, nunca imagens.</li>
 <li><strong>Tirar o botão "Qualidade da prévia"</strong> (D-1049, no lugar da D-620). O gravado em <code>configuracoes.py</code> passa a ser ignorado, sem apagar o arquivo.</li>
 <li><strong>Medir depois,</strong> igual ao item 1, e apagar o código que ficou sem uso, dizendo qual.</li>
 </ol>
@@ -261,6 +305,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <li><strong>Memória num livro de folhas grandes:</strong> limite em megabytes; uma página em tamanho real por vez na tela.</li>
 <li><strong>Passar páginas rápido:</strong> o pedido da página que saiu da tela é largado, e a da vez passa na frente.</li>
 <li><strong>Velocidade medida errado (E19):</strong> antes e depois na mesma máquina; filtro do GitHub e a medida no PC do Samuel com os agentes parados.</li>
+<li><strong>Recomeçar do ponto errado</strong> (um guardado velho no meio do caminho): a prova compara a página feita pelos guardados com a mesma página feita do começo ao fim, depois de cada tipo de mudança (filtro, régua, corte, endireitar, girar, dividir, mover, margens, desfazer, refazer, voltar no Histórico). Têm de ser idênticas.</li>
+<li><strong>Desfazer mostrar a imagem errada:</strong> a mesma prova, e outra que cobra que desfazer uma mudança numa página não refaz as outras.</li>
 <li><strong>Código sem uso (E09):</strong> item 10.</li>
 </ul>
 <h2>O que já está escolhido e testado</h2>
@@ -271,6 +317,6 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <p>Um agente constrói cada parte, com uma ordem própria e a aprovação do Samuel para ela. Um conferente novo confere. A gerente junta depois dos testes do GitHub e do PC.</p>
 <h2>Perguntas para o Samuel</h2>
 <p>Nenhuma.</p>
-<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 15:28</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 15:47</p>
 </body>
 </html>

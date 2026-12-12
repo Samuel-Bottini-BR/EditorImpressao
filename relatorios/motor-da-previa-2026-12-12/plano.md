@@ -10,7 +10,18 @@ Escrito pela gerente. **Nenhum código foi mexido.** Só começa com a aprovaç�
 2. **O PDF não muda.** Ele continua sendo feito da página original do livro. A prévia copia o PDF, nunca o contrário. A prova: o PDF das mesmas páginas, antes e depois do motor, tem de sair idêntico.
 3. **Enquanto a página não fica pronta,** a tela continua com a de antes, com a bolinha girando.
 4. **O zoom mostra a página pronta de perto,** sem fazer o filtro de novo.
-5. **Mudou uma coisa, o programa refaz só dali para a frente.** A página já aberta, girada, dividida, endireitada e cortada fica guardada; trocar o filtro refaz só o filtro.
+5. **Mudou uma coisa, o programa refaz só dali para a frente:**
+
+| você mexe em | o que se aproveita | o que se refaz |
+|---|---|---|
+| filtro ou régua | a página já aberta, girada, dividida, endireitada e cortada | só o filtro |
+| zoom | a página pronta | nada |
+| corte | a página já aberta | o corte e o filtro |
+| endireitar | a página já aberta | o endireitar, o corte e o filtro |
+| girar ou dividir | a página já aberta | quase tudo |
+| mover ou margens | a página com o filtro pronto | só o lugar dela na folha |
+
+6. **Desfazer, refazer e o painel Histórico não jogam mais fora as páginas prontas.** Hoje jogam todas, mesmo quando só uma mudou. Com o motor, só se refaz a página que mudou, e ela volta na hora se a de antes ainda estiver guardada. O que o histórico grava não muda.
 
 ## O que você vai ver em cada ferramenta
 
@@ -90,9 +101,9 @@ Tela e PDF são duas funções escritas em paralelo: `core/pipeline.renderizar_p
 3. **A prova que falha hoje.** Um teste que compara a página grande com a página do PDF reduzida, nas mesmas combinações. No código de partida ele tem de falhar dizendo a página e a diferença.
 4. **A função única em `core/`.** `_pagina_pronta` e `renderizar_pagina` passam a chamar o mesmo corpo. O PDF tem de sair idêntico, ponto por ponto, ao do item 2. Nada na tela muda ainda.
 5. **A página grande pela função única,** em `qualidade_dpi`. Na tela vai a versão reduzida; a de tamanho real fica guardada para o zoom. O limite da memória passa a ser em megabytes, e não em 30 imagens: uma A4 a 300 tem uns 21 MB.
-6. **O zoom usa a página em tamanho real,** sem novo desenho. **E a página preparada fica guardada** (aberta, girada, dividida, endireitada, cortada e desentortada), com a impressão digital do que veio antes do filtro: trocar filtro ou régua refaz só o filtro. Na régua, quase todo o filtro roda de novo: no Melhorar e no Mágico pro ela entra no começo (`_balanco_de_branco`, `_contraste_local_no_conteudo`) e as limpezas vêm depois.
+6. **O zoom usa a página em tamanho real,** sem novo desenho. **E a página fica guardada em três pontos do caminho,** cada um com a impressão digital só do que veio antes dele: (a) a folha aberta, como veio do PDF de entrada; (b) a página preparada, antes do filtro (girada, dividida, endireitada, cortada e desentortada); (c) a página com o filtro pronto, antes do mover e das margens (`compor_como_no_pdf`). O desenho recomeça do último ponto que ainda vale. Os pontos (a) e (b) e a imagem (c) só para a página da vez, uns 25 MB cada, dentro do limite de memória do item 5. O PDF final não usa esses guardados: é feito do começo ao fim, como hoje. Na régua, quase todo o filtro roda de novo: no Melhorar e no Mágico pro ela entra no começo (`_balanco_de_branco`, `_contraste_local_no_conteudo`) e as limpezas vêm depois.
 7. **Sem imagem provisória (D-1046).** Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. `Visualizador.definir_imagem` já mantém a imagem de antes da mesma página: continua assim. **No Girar (D-1050)**, o visualizador vira a imagem que já está na tela, sem filtro e sem guardar; a do motor entra no lugar. Cliques seguidos: só o último giro é desenhado. Não há outra exceção. **Na régua (D-1052)**, um desenho por vez: quando um termina, aparece, e o próximo é o da posição daquele momento; as posições do meio são puladas; a última posição sempre é desenhada. No histórico continua uma ação só, ao soltar.
-8. **Saber sozinho o que ficou velho.** A lista à mão de umas 25 opções (`GerenciadorPrevias.chave`) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada.
+8. **Saber sozinho o que ficou velho.** A lista à mão de umas 25 opções (`GerenciadorPrevias.chave`) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada. **Com isso, desfazer, refazer e voltar no Histórico deixam de apagar os guardados:** hoje `desfazer`, `refazer` e `_voltar_no_historico` (`ui/tela_conferir.py`) chamam `previas.invalidar()` sem página, que joga fora o livro inteiro. A impressão digital diz sozinha quais páginas mudaram. Rever um por um todos os que chamam `invalidar` (também em `ui/janela_principal.py` e `ui/desfazer_nesta_pagina.py`) e só manter os que tiverem motivo escrito. O que chega atrasado de um pedido velho continua sem entrar no lugar do novo (D4, 06/10). O `historico_acoes.py` não muda: guarda ações, nunca imagens.
 9. **Tirar o botão "Qualidade da prévia"** (D-1049, no lugar da D-620). O gravado em `configuracoes.py` passa a ser ignorado, sem apagar o arquivo.
 10. **Medir depois,** igual ao item 1, e apagar o código que ficou sem uso, dizendo qual.
 
@@ -123,6 +134,8 @@ O Kaique clica num filtro, vê a bolinha e, em poucos segundos, a página como v
 - **Memória num livro de folhas grandes:** limite em megabytes; uma página em tamanho real por vez na tela.
 - **Passar páginas rápido:** o pedido da página que saiu da tela é largado, e a da vez passa na frente.
 - **Velocidade medida errado (E19):** antes e depois na mesma máquina; filtro do GitHub e a medida no PC do Samuel com os agentes parados.
+- **Recomeçar do ponto errado** (um guardado velho no meio do caminho): a prova compara a página feita pelos guardados com a mesma página feita do começo ao fim, depois de cada tipo de mudança (filtro, régua, corte, endireitar, girar, dividir, mover, margens, desfazer, refazer, voltar no Histórico). Têm de ser idênticas.
+- **Desfazer mostrar a imagem errada:** a mesma prova, e outra que cobra que desfazer uma mudança numa página não refaz as outras.
 - **Código sem uso (E09):** item 10.
 
 ## O que já está escolhido e testado
