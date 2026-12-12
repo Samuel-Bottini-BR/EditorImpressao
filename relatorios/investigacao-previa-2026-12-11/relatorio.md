@@ -106,6 +106,19 @@ O jeito 3 (etapas, cada uma com a impressão digital calculada sozinha de tudo o
 
 **Ficam como estão (escolhas antigas, a confirmar com você no plano):** a imagem do Cortar sem filtro e o "antes" do Automático cru.
 
+## O que programadores e usuários dizem no Reddit (12/12/2026)
+
+Pedido do Samuel: "pesquise sobre esse assunto no reditt" e "eu quero que faça mais pesquisas no reddit". Feito com a ferramenta que ele escolheu (sharp-search, pelo Docker). Foram 25 buscas e 19 conversas abertas; das mais longas foi lido só o começo. São opiniões de fórum, não prova. As frases estão traduzidas.
+
+- **O Lightroom teve o mesmo defeito.** As miniaturas mostram a foto sem a edição; ao clicar na foto a miniatura se acerta, e depois volta à antiga ([conversa 1](https://www.reddit.com/r/Lightroom/comments/vat3ib/lightroom_thumbnails_do_not_update/), [conversa 2](https://www.reddit.com/r/Lightroom/comments/v2wnq2/thumbnails_of_photos_arent_showing_the_edited/)). Uma pessoa conta que clareou fotos duas vezes porque a miniatura ainda mostrava a versão escura ([conversa 3](https://www.reddit.com/r/Lightroom/comments/1s1f3jn/forcing_lr_to_update_the_image_previews_in/)).
+- **As prévias grandes guardadas ocupam muito disco.** Na mesma conversa 3: o Lightroom apaga as grandes depois de um tempo (30 dias, de fábrica) e guarda as pequenas.
+- **Guardar a marca de tudo de que o resultado depende.** Sobre programas que decidem o que refazer: "muitas vezes refaz mais do que precisava, mas é o único jeito de ter confiança de que está certo". O custo é ter de guardar a marca em algum lugar. Outro lembra que a própria ferramenta que faz o trabalho tem de entrar na marca ([conversa](https://www.reddit.com/r/cpp/comments/9rl3f7/buildsystems_should_use_hashes_over_timestamps/)).
+- **A peça que calcula separada da tela.** "A coisa mais importante que aprendi em 10 anos": fácil de testar e de mudar ([conversa](https://www.reddit.com/r/ExperiencedDevs/comments/1hwtpj1/do_you_use_the_functional_core_imperative_shell/)).
+- **Cópias da mesma regra se separam com os anos**, e ninguém sabe se a diferença é defeito ou de propósito; mas juntar o que só parece igual também sai caro ([conversa](https://www.reddit.com/r/ExperiencedDevs/comments/1dpz795/antidry_sentiment/)).
+- **Refazer tudo de uma vez costuma dar errado**, porque o código antigo guarda acertos que ninguém lembra ([conversa 1](https://www.reddit.com/r/ExperiencedDevs/comments/sr8zyf/why_exactly_does_most_software_rewrite_fail/), [conversa 2](https://www.reddit.com/r/ExperiencedDevs/comments/1ewzlxn/have_you_ever_regretted_a_major_refactor_or/)). Recomendam trocar uma parte por vez ([conversa 3](https://www.reddit.com/r/programming/comments/1as60hl/refactoring_legacy_code_with_the_strangler_fig/)) e, no caso crítico, pôr o novo ao lado do antigo e comparar os resultados ([conversa 4](https://www.reddit.com/r/learnprogramming/comments/1n730qk/how_to_refactor_legacy_code_built_over_10s_of/)).
+
+**O que isso acrescenta à sugestão (dedução da gerente):** (1) a versão do programa entra na marca de cada desenho guardado, senão uma atualização que mude um filtro deixa desenhos velhos no disco; (2) os desenhos guardados têm um limite de espaço no disco, e os mais antigos saem primeiro. **O que não apareceu:** nenhuma conversa sobre um programa de livros como o nosso, nem de um autor de editor de imagem contando como faz a prévia por dentro.
+
 ## Achado à parte: a trava
 
 A trava, ligada hoje, barrou o ajudante que lê páginas da internet (ele não é agente do projeto e não tem ordem de serviço). A leitura foi feita pela busca. Anotado na Lista de bugs, para o conserto da trava.
