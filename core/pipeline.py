@@ -2862,6 +2862,7 @@ def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
         da_vez = (_FolhaDaVez() if guardados is None else guardados.folha_aberta(
             _marca_da_folha_aberta(doc, folha, dpi), _FolhaDaVez))
     preparada = _preparar_a_pagina(projeto, doc, folha, pagina, dpi, da_vez, guardados)
+    motor_da_pagina.parar_se_ninguem_quer()      # so na tela (motor_da_pagina.usando)
     if avisos_da_tela and not preparada.sem_o_fundo:
         _acertar_o_em_branco(projeto, folha, pagina,      # etapas 9c e 9d (D-497)
                              lambda: _folha_aberta(doc, folha, dpi, da_vez), dpi)

@@ -18,7 +18,7 @@ import shiboken6
 from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Signal
 
 from core import desentortar_scantailor, etapas, fundo_tirado
-from core.motor_da_pagina import Fotografia, Guardados, anotando, diminuir, usando
+from core.motor_da_pagina import Desistiu, Fotografia, Guardados, anotando, diminuir, usando
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
 from core.pdf_io import ErroPDF, abrir_pdf
@@ -982,6 +982,9 @@ class _TarefaPrevia(QRunnable):
         gerenciador conta com isso) - nunca levanta excecao para fora."""
         try:
             desenho = self._desenhar()
+        except Desistiu:
+            _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.pedido)
+            return
         except Exception:  # noqa: BLE001 - previa que falha nao derruba a tela
             registrar_erro("previa", traceback.format_exc())
             _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.pedido)
@@ -1007,7 +1010,7 @@ class _TarefaPrevia(QRunnable):
                 if pedido.tipo == _Pedido.RECORTE:
                     img = self._para_recorte(doc, projeto, pagina)
                 else:
-                    with usando(pedido.guardados):
+                    with usando(pedido.guardados, lambda: pedido.valendo):
                         img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
         finally:
             doc.close()
@@ -1219,8 +1222,8 @@ class GerenciadorPrevias(QObject):
     # --- uso --------------------------------------------------------------
 
     def olhar(self, indice: int) -> None:
-        """A pessoa esta nesta pagina. Os pedidos a espera de paginas que ja
-        sairam da tela sao largados (a de agora e as vizinhas ficam; a que ainda
+        """A pessoa esta nesta pagina. Os pedidos de paginas que ja sairam da tela
+        sao largados, tambem os que estao no meio (a de agora e as vizinhas ficam; a que ainda
         estiver a vista no lado a lado e pedida de novo por ele), e a folha
         aberta e a pagina preparada passam a ser desta."""
         if indice == self._pagina_da_vez:
@@ -1230,6 +1233,9 @@ class GerenciadorPrevias(QObject):
         for pedido in [p for p in self._fila if p.tipo == _Pedido.PAGINA
                        and abs(p.indice - indice) > PAGINAS_ADIANTADAS]:
             self._largar(pedido)
+        for pedido in self._andando:
+            if pedido.tipo == _Pedido.PAGINA and abs(pedido.indice - indice) > PAGINAS_ADIANTADAS:
+                self._nao_vale_mais(pedido)
 
     def _achar(self, chave: str) -> _Guardada | None:
         """O que esta guardado com esta chave, com a pagina de verdade posta em
@@ -1428,7 +1434,8 @@ class GerenciadorPrevias(QObject):
                 and (pedido.foto is None or pedido.foto.ainda_e_a_mesma()))
 
     def _falhou(self, _chave: str, pedido: _Pedido) -> None:
-        """Um desenho deu erro (ja esta no erros.log): pode ser pedido de novo."""
+        """Um desenho deu erro (ja esta no erros.log) ou foi largado no meio: pode
+        ser pedido de novo."""
         self._acabou(pedido)
         self._andar_com_a_fila()
 
@@ -1656,9 +1663,14 @@ class GerenciadorPrevias(QObject):
             if (0 <= pedido.indice < len(self.projeto.paginas)
                     and pedido.impressao == self._impressao(pedido.indice)):
                 continue
-            pedido.valendo = False
-            if self._pedidas.get(pedido.chave) is pedido:
-                del self._pedidas[pedido.chave]
+            self._nao_vale_mais(pedido)
+
+    def _nao_vale_mais(self, pedido: _Pedido) -> None:
+        """Um desenho que esta sendo feito: ninguem o quer mais. Ele para no
+        proximo passo, ou e jogado fora quando chegar, e pode ser pedido de novo."""
+        pedido.valendo = False
+        if self._pedidas.get(pedido.chave) is pedido:
+            del self._pedidas[pedido.chave]
 
     def o_trabalho_voltou(self) -> None:
         """Desfazer, refazer ou voltar no Historico. As paginas prontas ficam

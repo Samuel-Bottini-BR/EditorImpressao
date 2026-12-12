@@ -368,25 +368,37 @@ class Guardados:
 _NESTE_FIO = threading.local()
 
 
-class usando:
-    """`with usando(guardados): renderizar_pagina(...)`: o desenho deste fio aproveita e enche estes guardados. Fora
-    do `with` (o PDF, e todos os outros desenhos) não há guardado nenhum: a página é feita do começo ao fim. O mesmo
-    jeito de core/luz_scantailor.suavizar_nesta_pagina: um valor por fio."""
+class Desistiu(Exception):
+    """Ninguém quer mais este desenho (a pessoa já mudou a página, ou foi para longe dela). Não é erro."""
 
-    def __init__(self, guardados: Guardados | None) -> None:
-        self._guardados = guardados
+
+class usando:
+    """`with usando(guardados, ainda_vale): renderizar_pagina(...)`: o desenho deste fio aproveita e enche estes
+    guardados, e desiste entre um passo e outro se `ainda_vale()` disser que não. Fora do `with` (o PDF, e todos os
+    outros desenhos) não há nada disso: a página é feita do começo ao fim. O mesmo jeito de core/luz_scantailor.
+    suavizar_nesta_pagina: um valor por fio."""
+
+    def __init__(self, guardados: Guardados | None, ainda_vale: Callable[[], bool] | None = None) -> None:
+        self._agora = (guardados, ainda_vale)
 
     def __enter__(self) -> None:
-        self._antes = getattr(_NESTE_FIO, "guardados", None)
-        _NESTE_FIO.guardados = self._guardados
+        self._antes = getattr(_NESTE_FIO, "agora", (None, None))
+        _NESTE_FIO.agora = self._agora
 
     def __exit__(self, *_erro) -> bool:
-        _NESTE_FIO.guardados = self._antes
+        _NESTE_FIO.agora = self._antes
         return False
 
 
 def guardados_deste_fio() -> Guardados | None:
-    return getattr(_NESTE_FIO, "guardados", None)
+    return getattr(_NESTE_FIO, "agora", (None, None))[0]
+
+
+def parar_se_ninguem_quer() -> None:
+    """Entre um passo e outro do desenho: levanta Desistiu se quem pediu já não o quer."""
+    ainda_vale = getattr(_NESTE_FIO, "agora", (None, None))[1]
+    if ainda_vale is not None and not ainda_vale():
+        raise Desistiu
 
 
 # --- diminuir, o último passo ------------------------------------------------------------------------------------
