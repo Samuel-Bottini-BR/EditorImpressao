@@ -8,9 +8,10 @@ para todas as ferramentas?"
   D-619 ("1- B"): o quadro "Para o livro todo" do Propriedades continua só mostrando o que o
       Automático já fez no livro (D-051), com o título "Já feito no livro todo". O "mudar no
       Automático..." e a caixinha "Margens iguais" (D-554) ficam.
-  D-620 ("2- Pode"): a "Qualidade da prévia" (Rápida / Média / Alta), que já vale para o
-      programa todo, sai do painel do Cortar e vai para a barra de baixo, ao lado do zoom, e
-      aparece em todas as ferramentas.
+  D-620 ("2- Pode"): a "Qualidade da prévia" (Rápida / Média / Alta) foi do painel do Cortar para
+      a barra de baixo. MUDOU em 12/12/2026, D-1049 ("1- Pode tirar o botão 'Qualidade da prévia'
+      da barra de baixo?  pode"): a página grande é sempre a do PDF, e o botão saiu. As cinco
+      provas da D-620 deram lugar à da D-1049.
 
 Todos os testes daqui são REVERSÃO: falham no código de antes (`2329129f`, ramo
 `obra-2026-10-26`). Medem o comportamento (onde a lista mora, o que fica gravado, o que muda na
@@ -68,100 +69,38 @@ def _na_barra_de_baixo(widget) -> bool:
     return False
 
 
-# --- D-620: a qualidade da prévia na barra de baixo ------------------------------------------
-#
-# O jeito, do Samuel (04/11/2026, ao ver que o nome inteiro não cabia na barra): "não tem como
-# colocar só uma setinha e quando aperta nela aparece as opções de qualidade?". Um botão pequeno,
-# sem texto, com a setinha desenhada; apertar abre o menu Rápida / Média / Alta com a escolhida
-# marcada; o balão diz "Qualidade da prévia: <a escolhida>".
+# --- D-1049: a "Qualidade da prévia" saiu ------------------------------------------------------
 
-def _menu(tela) -> list[tuple[str, bool]]:
-    return [(a.text(), a.isChecked()) for a in tela.menu_da_qualidade.actions()]
-
-
-def test_d620_a_qualidade_mora_na_barra_de_baixo_em_todas_as_ferramentas(janela, tela):  # noqa: F811
-    """D-620 ("2- Pode"): o botão da setinha está na barra de baixo, à vista em todas as
-    ferramentas, sem texto (só o desenho); o menu tem Rápida / Média / Alta; o painel do Cortar não
-    tem mais o seletor nem o título."""
-    from ui.tela_conferir import ABA_BORDAS
-
-    botao = tela.botao_qualidade
-    assert _na_barra_de_baixo(botao), "a qualidade não está na barra de baixo"
-    assert botao.text() == "" and not botao.icon().isNull(), "só a setinha, sem texto"
-    assert [nome for nome, _m in _menu(tela)] == ["Rápida", "Média", "Alta"]
-    assert list(tela.acoes_da_qualidade) == ["rapida", "media", "alta"]
-    for ferramenta in _ferramentas():
-        _escolher(tela, ferramenta)
-        assert botao.isVisible(), f"a qualidade sumiu na ferramenta {ferramenta}"
-        assert tela.rotulo_do_zoom.isVisible()
-    painel_do_cortar = tela.propriedades_das_abas[ABA_BORDAS]
-    assert not painel_do_cortar.isAncestorOf(botao)
-    textos = _textos(painel_do_cortar)
-    assert "Qualidade da prévia" not in textos, "o título saiu do painel do Cortar"
-    assert "Rápida" not in textos and "Alta" not in textos, "o seletor saiu do painel do Cortar"
-
-
-def test_d620_a_qualidade_fica_logo_depois_do_ajustar_a_tela(janela, tela):  # noqa: F811
-    """D-620: "ao lado do zoom". Na linha da barra de baixo, o botão da setinha vem logo depois
-    do grupo do zoom ("–", "N%", "+", "ajustar à tela"), que continua junto."""
-    linha = tela.botao_qualidade.parentWidget().layout()
-    pecas = [linha.itemAt(i).widget() for i in range(linha.count())]
-    pecas = [p for p in pecas if p is not None]
-    zoom = [tela.botao_menos_zoom, tela.rotulo_do_zoom, tela.botao_mais_zoom,
-            tela.botao_ajustar_a_tela]
-    posicoes_do_zoom = [pecas.index(p) for p in zoom]
-    assert posicoes_do_zoom == list(range(posicoes_do_zoom[0], posicoes_do_zoom[0] + 4))
-    assert pecas.index(tela.botao_qualidade) == posicoes_do_zoom[-1] + 1
-
-
-def test_d620_o_menu_marca_a_escolhida_e_o_balao_diz_qual_e(janela, tela):  # noqa: F811
-    """D-620: o menu deixa marcada só a escolhida, e o balão do botão diz "Qualidade da prévia:
-    <a escolhida>"; trocar no menu muda a marca e o balão."""
-    assert _menu(tela) == [("Rápida", True), ("Média", False), ("Alta", False)]
-    assert tela.botao_qualidade.toolTip().startswith("Qualidade da prévia: Rápida")
-    tela.acoes_da_qualidade["alta"].trigger()
-    aj.assentar()
-    assert _menu(tela) == [("Rápida", False), ("Média", False), ("Alta", True)]
-    assert tela.botao_qualidade.toolTip().startswith("Qualidade da prévia: Alta")
-
-
-def test_d620_trocar_numa_ferramenta_vale_no_programa_todo(janela, tela):  # noqa: F811
-    """D-620: continua uma escolha só, para o programa inteiro (configuracoes "qualidade_previa"),
-    com o mesmo efeito de antes: a resolução da prévia muda, fica gravada, e a mesma escolha vale
-    nas outras ferramentas."""
+def test_d1049_a_qualidade_da_previa_nao_esta_em_nenhuma_ferramenta(app, pasta, livro):  # noqa: F811
+    """D-1049 (Samuel, 12/12/2026, à pergunta "Pode tirar o botão 'Qualidade da prévia' da barra de
+    baixo?": "pode"): em nenhuma ferramenta há botão, menu, título ou balão da qualidade da prévia;
+    o "ajustar à tela" continua no lugar dele. A escolha gravada por uma versão de antes é ignorada,
+    sem apagar o arquivo: a página é desenhada e mostrada do mesmo jeito. Falha no código antigo."""
     import configuracoes
-    from ui.tela_conferir import QUALIDADES_DA_PREVIA
-    from ui.widgets.trilha_agrupada import FERRAMENTA_ENDIREITAR, FERRAMENTA_MOVER
-
-    _escolher(tela, FERRAMENTA_ENDIREITAR)
-    tela.acoes_da_qualidade["alta"].trigger()
-    aj.assentar()
-    assert configuracoes.ler("qualidade_previa") == "alta"
-    assert tela._dpi_normal == QUALIDADES_DA_PREVIA["alta"]
-    assert tela.previas.dpi_da_tela == QUALIDADES_DA_PREVIA["alta"]
-    _escolher(tela, FERRAMENTA_MOVER)
-    assert tela.acoes_da_qualidade["alta"].isChecked() and tela.botao_qualidade.isVisible()
-    assert tela._dpi_normal == QUALIDADES_DA_PREVIA["alta"]
-    tela.acoes_da_qualidade["media"].trigger()
-    aj.assentar()
-    assert configuracoes.ler("qualidade_previa") == "media"
-    assert tela._dpi_normal == QUALIDADES_DA_PREVIA["media"]
-
-
-def test_d620_o_menu_mostra_a_qualidade_gravada_ao_abrir(app, pasta):  # noqa: F811
-    """D-620: a escolha gravada (de uma vez anterior) aparece marcada no menu e no balão ao abrir
-    o programa, como aparecia no painel do Cortar."""
-    import configuracoes
+    from PySide6.QtGui import QAction
+    from PySide6.QtWidgets import QWidget
     from ui.janela_principal import JanelaPrincipal
+    from ui.tela_conferir import DPI_PREVIA
 
-    configuracoes.escrever("qualidade_previa", "media")
+    configuracoes.escrever("qualidade_previa", "alta")          # de uma versão de antes
     janela = JanelaPrincipal()
     try:
+        janela.abrir_livro(str(livro))
+        aj.assentar()
         tela = janela.tela_conferir
-        assert _menu(tela) == [("Rápida", False), ("Média", True), ("Alta", False)]
-        assert tela.botao_qualidade.toolTip().startswith("Qualidade da prévia: Média")
-        assert tela._qualidade_da_previa == "media"
+        janela.show()
+        assert tela.previas.dpi_da_tela == DPI_PREVIA, "a escolha antiga ainda vale"
+        for ferramenta in _ferramentas():
+            _escolher(tela, ferramenta)
+            textos = _textos(janela) + [w.toolTip() for w in janela.findChildren(QWidget)]
+            textos += [a.text() + a.toolTip() for a in janela.findChildren(QAction)]
+            assert not [x for x in textos if "ualidade da prévia" in x], ferramenta
+            assert not {"Rápida", "Média", "Alta"} & set(textos), ferramenta
+            assert tela.botao_ajustar_a_tela.isVisible() and _na_barra_de_baixo(tela.botao_ajustar_a_tela)
+        assert configuracoes.ler("qualidade_previa") == "alta", "o arquivo de configurações foi mexido"
     finally:
+        if janela.previas is not None:
+            janela.previas.parar()
         janela.close()
         aj.assentar()
 
