@@ -5,19 +5,44 @@ partida `e46be347`.
 
 ## Andamento
 
+**PARADO em 12/12/2026, esperando a resposta da pergunta do fim deste arquivo** (a ordem manda parar quando quebra teste
+antigo fora da lista dos doze). O código está escrito e guardado; faltam as medidas, a comparação inteira do PDF, os
+prints e o relatório.
+
 Itens do plano, com os mesmos números da ordem:
 
-- [ ] 1. Ler o guia, as seções de antes de mexer, medir antes
-- [ ] 2. Fotografar o PDF de hoje
-- [ ] 3. A prova que falha hoje
-- [ ] 4. A função única em `core/`
-- [ ] 5. A página grande pela função única
-- [ ] 6. O zoom na página em tamanho real e os três pontos guardados
-- [ ] 7. Sem imagem provisória (régua e Girar)
-- [ ] 8. Saber sozinho o que ficou velho
-- [ ] 9. Tirar o botão "Qualidade da prévia"
-- [ ] 10. Medir depois e apagar o que ficou sem uso
-- [ ] 11. Testes, GitHub, velocidade, prints, relatório, entrega
+- [ ] 1. Guia lido e seções escritas. **Falta medir** (o programa está pronto: `parte1/medir.py`; o código da partida
+  está em `_tmp/partida`, para medir o antes na mesma máquina).
+- [x] 2. O PDF de antes fotografado: `_tmp/pdf-antes.json` (32 páginas, 37 combinações cada). Faltam as combinações dos
+  projetos guardados (`parte1/fotografar_pdf.py --projetos`).
+- [x] 3. A prova que falha na partida (`tests/test_motor_da_previa.py`, `tests/test_motor_da_previa_na_tela.py`).
+- [ ] 4. A função única (`core/pipeline._desenhar_a_pagina`). **Falta acabar a comparação do PDF** (seção "O PDF").
+- [x] 5. A página grande pela função única, em `ui/tarefas.py` e `ui/tela_conferir.py`.
+- [x] 6. O zoom em tamanho real e os três guardados.
+- [x] 7. Sem imagem provisória: régua, Girar, e o desenho que ninguém quer mais para no próximo passo.
+- [x] 8. A impressão digital no lugar da lista à mão; desfazer sem jogar fora; cada `invalidar` revisto.
+- [x] 9. O botão "Qualidade da prévia" saiu, com os testes e a promessa dele.
+- [ ] 10. Medir depois; apagar o que ficou sem uso (a lista já está em "O que ficou").
+- [ ] 11. GitHub, velocidade, prints das 7 páginas, relatório, formulário.
+
+Os itens 5 a 9 entraram juntos no commit do item 5 (a fila nova não funciona pela metade); os commits seguintes são as
+provas e os acertos de cada um.
+
+### Testes antigos que mudaram
+
+Só os doze da ordem. Nenhum outro foi tocado.
+
+### O que ficou, por causa das outras partes
+
+`renderizar_com_filtro`, `pegar_com_filtro`, a marcação provisória, `acertar_no_tamanho_do_pdf`,
+`precisa_do_desenho_do_pdf` e `medir_o_desentortar` continuam: as telas da segunda parte e testes antigos os usam.
+
+### Bom saber para quem continuar
+
+- A ferramenta de escrever arquivo não aceita a `_tmp` (a trava: ela não está no "Pode mexer"). Antes de saber disso,
+  foram criados lá, por comando, a cópia do código da partida e rascunhos; nada da `_tmp` vai para o git.
+- `python relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py _tmp/pdf-depois.json` continua de onde parou;
+  `comparar_pdf.py _tmp/pdf-antes.json _tmp/pdf-depois.json` diz o que mudou.
 
 ## O que li
 
@@ -106,5 +131,109 @@ filtros decidem diferente conforme o tamanho.
 
 Os caminhos, com a função de cada um, estão em "Caminho e função".
 
+## Caminho e função
+
+| caminho | função |
+|---|---|
+| PDF | `_pagina_pronta` → `_desenhar_a_pagina` |
+| página grande: Mão, Zoom, marcar, Endireitar, Mover | `TelaConferir._pagina_na_tela` → `GerenciadorPrevias.pegar` → `renderizar_pagina` → `_desenhar_a_pagina`, na resolução do PDF, e `diminuir` |
+| "Duas lado a lado" e o depois do "antes / depois" | `TelaConferir._pagina_na_tela`, a mesma |
+| zoom | `GerenciadorPrevias.em_tamanho_real`, a imagem já feita |
+| régua | a mesma, um desenho por vez |
+| Girar | a imagem da tela vira em `_pagina_na_tela`; a nova vem pela mesma |
+| "Ver de perto", cartões, filtros em tela cheia, Automático | `_desenhar_a_pagina` também, mas ainda no tamanho pequeno de cada tela (segunda parte) |
+| Cortar e Dividir | sem filtro, como antes |
+
 ## Perguntas para o Samuel
 
+### 1. Posso acertar 16 provas antigas que ainda cobram a tela do jeito de antes?
+
+**Do que se trata.** O programa tem cerca de 2.600 provas automáticas, que conferem sozinhas se nada do que já funcionava
+quebrou. Você aprovou mudar doze delas junto com a página grande nova. Ao rodar todas, apareceram mais 16 fora dessa lista.
+Parei sem mexer em nenhuma.
+
+![](parte1/pergunta-testes-antigos.png)
+
+*Na escola de Jesus, página 41, inteira, filtro Melhorar. Em azul, o desenho pequeno de antes, com letras faltando: é com
+ele que dez das provas comparam a tela. Em verde, a página do PDF, que a tela passou a mostrar.*
+
+**O que acontece hoje.**
+
+- **10 provas** comparam a tela com o desenho pequeno de antes. A tela agora é igual ao PDF, e por isso elas reprovam.
+- **4 provas** do "Desfazer nesta página" mexem, marcam e desfazem sem esperar a página aparecer. A página nova demora um
+  pouco mais, e o programa responde "ainda estou preparando as marcações". Fiz o mesmo caminho como uma pessoa faz, com a
+  página à vista, e ele funciona sem esse aviso.
+- **2 provas** já falhavam às vezes antes desta mudança. Com a página nova, falham quase sempre.
+
+**É defeito do programa?** Não achei defeito do programa nessas 16.
+
+**O que você escolhe:** se essas 16 provas podem mudar.
+
+- **A. Pode mudar (a sugestão).** As 10 passam a comparar a tela com a página do PDF. As 4 esperam a página aparecer. As 2
+  esperam o programa terminar antes de conferir. Cada uma continua cobrando a mesma coisa que você decidiu.
+- **B. Não mudar.** O trabalho fica parado: para essas provas passarem, a tela teria de voltar ao desenho pequeno.
+
+Nada muda para o Kaique nem no PDF com essa escolha. A página grande nova está escrita, mas ainda não está no programa que
+vocês usam.
+
+## Decisões procuradas antes de cada pergunta
+
+- Pergunta 1: D-605 (o novo não estraga o que já está testado), D-1041 e D-1045 (a tela é a do PDF), D-1054 (a ordem, com a
+  lista dos doze testes). A ordem diz: outro teste que quebre, "não mude. Pare e devolva". Nenhuma decisão responde por
+  estes 16.
+
+## As 16 provas, uma por uma (para a gerente)
+
+Comparam a tela com um desenho feito a 110 pontos por polegada; trocar só essa comparação pela página do PDF diminuída:
+
+1. `tests/test_decisoes_filtro_automatico.py::test_d582_uma_pagina_mostra_cada_filtro_escolhido_depois_do_automatico`
+2. `tests/test_decisoes_filtro_automatico.py::test_d582_antes_depois_mostra_cada_filtro_escolhido_depois_do_automatico`
+3. `tests/test_decisoes_filtro_automatico.py::test_d582_o_filtro_novo_nao_vai_por_cima_do_anterior`
+4. `tests/test_decisoes_filtro_automatico.py::test_d582_melhorar_tambem_aparece_na_tela`
+5. `tests/test_decisoes_gravuras_cinza.py::test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual`
+6. `tests/test_decisoes_gravuras_cinza.py::test_d588_antes_depois_segue_a_caixinha`
+7. `tests/test_decisoes_gravuras_cinza.py::test_d588_conserto_0211_painel_so_o_cinza_sem_o_respeitar_sai_igual_as_duas_ligadas`
+8. `tests/test_decisoes_respeitar_gravuras.py::test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igual`
+9. `tests/test_decisoes_respeitar_gravuras.py::test_d586_antes_depois_e_tela_cheia_seguem_a_caixinha`
+10. `tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada`
+
+Conferido sem mudar nenhuma (`parte1/provas_com_a_comparacao_nova.py` troca a comparação só naquela rodada): 9 das 10
+passam. A 5 também compara o texto com o preto e branco puro no mesmo desenho; nela a troca tem de ser só na linha que
+compara com a tela (não rodei assim).
+
+Não esperam a página aparecer; pôr a espera que o próprio arquivo já tem (`_esperar_as_marcacoes`):
+
+11. `tests/test_decisoes_desfazer_pagina.py::test_d621_cada_etapa_sozinha_volta_so_ela_so_nesta_pagina` (cortar e endireitar)
+12. `tests/test_decisoes_desfazer_pagina.py::test_d621_varias_juntas_numa_acao_e_o_ctrl_z_volta_tudo`
+13. `tests/test_decisoes_desfazer_pagina.py::test_d621_a_pagina_fica_igual_a_deixar_como_veio_e_nao_cortar_esta`
+14. `tests/test_decisoes_desfazer_pagina.py::test_d621_botao_direito_na_pagina_abre_a_lista_e_o_desfazer_funciona`
+
+O caso como a pessoa faz: `tests/test_motor_da_previa_na_tela.py::test_d621_cortar_marcar_e_desfazer_sem_esperar_a_pagina_nova`.
+
+Já falhavam às vezes no código da partida:
+
+15. `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes[original]`
+    (na partida, 1 falha em 3 rodadas): passa pelo Melhorar, que procura a gravura, e cobra que nada tenha sido procurado.
+16. `tests/test_decisoes_caderno_tela_grande.py::test_d574_so_mostra_nao_muda_o_livro` (na partida, sozinha, 4 falhas em 4;
+    no arquivo inteiro, passou): tira a foto do projeto com as páginas ainda sendo desenhadas por trás.
+
+Fora desta conta: `tests/test_trava_ganchos_para_ligar.py::test_tem_que_barrar_nao_esta_ligada_ainda`, que já estava
+vermelho antes (a trava está ligada).
+
+## O PDF
+
+casos nas duas: 460 (antes 1184, depois 460); paginas do PDF: 460; paginas do gabarito ou projetos: 32; casos com erro (o mesmo erro nas duas): 0; DIFERENTES: 0. A comparação inteira (1.184 casos) não acabou.
+
+## Testes
+
+GitHub, rodada 49029880121 (commit `512f73c8`): reprovada pelas 16 de cima, pela da trava e por
+`tests/test_previa_composta.py::test_redimensionar_conteudo_grava_a_escala_na_pagina`, que era defeito meu (a tela trocava de
+imagem sem o zoom mudar) e já está consertado; no PC, os 10 testes desse arquivo passam. "Falha na partida": passou.
+
+## Ressalvas
+
+- Os tempos de antes e depois ainda não foram medidos. O desenho é maior, e a página demora mais para aparecer.
+- As 7 páginas com print, nos três filtros, ainda não foram feitas. Nada foi conferido a olho além da imagem da pergunta.
+- Ao voltar a uma página antiga, a de tamanho real pode já ter saído da memória: o zoom a desenha de novo uma vez.
+- Trocar de ferramenta para a Mover enquanto a página nova não chega mostra a página de antes até ela chegar.
+- No preto e branco, a letra na tela ganha beiradas em cinza, porque a página do PDF é diminuída.

@@ -1,0 +1,8692 @@
+{
+"palatino_p005:c00": {
+"paginas": [
+{
+"soma": "11464a81d5aad08539e09899",
+"forma": [
+2070,
+1177,
+3
+],
+"mono": false,
+"no_arquivo": "0035f392bd2d564980e0000e",
+"folha_pt": [
+282.48,
+496.8
+]
+}
+],
+"s": 4.73
+},
+"palatino_p007:c01": {
+"paginas": [
+{
+"soma": "04aad8168eb103efef35f2ce",
+"forma": [
+1755,
+1193
+],
+"mono": true,
+"no_arquivo": "d533e52e88d3160e5dd7dec5",
+"folha_pt": [
+286.32,
+421.2
+]
+}
+],
+"s": 1.97
+},
+"palatino_p009:c02": {
+"paginas": [
+{
+"soma": "42c8a27a7d23722704ab4734",
+"forma": [
+1852,
+1331,
+3
+],
+"mono": false,
+"no_arquivo": "92f0e82177e1b5c0021421f5",
+"folha_pt": [
+319.44,
+444.48
+]
+}
+],
+"s": 2.71
+},
+"palatino_p010:c03": {
+"paginas": [
+{
+"soma": "2faab0fb2a81b8be37468ff1",
+"forma": [
+1800,
+1317,
+3
+],
+"mono": false,
+"no_arquivo": "1a1784dbf5d445740701294d",
+"folha_pt": [
+316.08,
+432.0
+]
+}
+],
+"s": 2.77
+},
+"palatino_p057:c04": {
+"paginas": [
+{
+"soma": "0df2f590607bb59a5dea87d5",
+"forma": [
+1911,
+1275,
+3
+],
+"mono": false,
+"no_arquivo": "f1558f39546fc3a4f34a0a09",
+"folha_pt": [
+306.0,
+458.64
+]
+}
+],
+"s": 2.24
+},
+"palatino_p066:c05": {
+"paginas": [
+{
+"soma": "e2c0787163f4fb31573aa3c8",
+"forma": [
+1839,
+1251
+],
+"mono": true,
+"no_arquivo": "4cd076308f1ea2ed094c5779",
+"folha_pt": [
+300.24,
+441.36
+]
+}
+],
+"s": 45.69
+},
+"palatino_p067:c06": {
+"paginas": [
+{
+"soma": "85c474d7c41f630315df859e",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "91e2cfc57e09996eceaa0540",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 2.85
+},
+"marial_p007:c07": {
+"paginas": [
+{
+"soma": "2a9c3cd3b4a7ef3bf2cd4ae0",
+"forma": [
+2975,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "eb60b46c4e555094f1a1c9a2",
+"folha_pt": [
+937.2,
+714.0
+]
+}
+],
+"s": 6.59
+},
+"graduale_p221:c08": {
+"paginas": [
+{
+"soma": "0cb6af5f60476b76693e319c",
+"forma": [
+5073,
+1957,
+3
+],
+"mono": false,
+"no_arquivo": "d5fbdd22474172a9d03508de",
+"folha_pt": [
+469.68,
+1217.52
+]
+}
+],
+"s": 4.65
+},
+"graduale_p222:c09": {
+"paginas": [
+{
+"soma": "a4a3aa17e920b70684a6c077",
+"forma": [
+5119,
+1720,
+3
+],
+"mono": false,
+"no_arquivo": "66438a247c6672e52faa736f",
+"folha_pt": [
+412.8,
+1228.56
+]
+}
+],
+"s": 4.87
+},
+"graduale_p223:c10": {
+"paginas": [
+{
+"soma": "a97904d43560b19f432eba98",
+"forma": [
+3481,
+5435,
+3
+],
+"mono": false,
+"no_arquivo": "02e52129330b9bed5323acdc",
+"folha_pt": [
+1304.4,
+835.44
+]
+}
+],
+"s": 3.48
+},
+"horas_p011:c11": {
+"paginas": [
+{
+"soma": "5137ca3e54af971ff329a0bb",
+"forma": [
+5483,
+1860,
+3
+],
+"mono": false,
+"no_arquivo": "5899ffafb6452faf85b9159b",
+"folha_pt": [
+446.4,
+1315.92
+]
+}
+],
+"s": 9.28
+},
+"horas_p013:c12": {
+"paginas": [
+{
+"soma": "ba1473fb3e97136b25103432",
+"forma": [
+6055,
+4267,
+3
+],
+"mono": false,
+"no_arquivo": "49c99f135403e853c172f60a",
+"folha_pt": [
+1024.08,
+1453.2
+]
+}
+],
+"s": 18.43
+},
+"horas_p014:c13": {
+"paginas": [
+{
+"soma": "99f96cb28776cd1675f3c555",
+"forma": [
+4065,
+3095,
+3
+],
+"mono": false,
+"no_arquivo": "7e38f46cae85d32e6a2aeae6",
+"folha_pt": [
+742.8,
+975.6
+]
+}
+],
+"s": 9.08
+},
+"horas_p026:c14": {
+"paginas": [
+{
+"soma": "b5338c0e7c8e7c630d3c4831",
+"forma": [
+5621,
+1835,
+3
+],
+"mono": false,
+"no_arquivo": "6eeaf3eed7163d1c6ef82e08",
+"folha_pt": [
+440.4,
+1349.04
+]
+}
+],
+"s": 4.59
+},
+"horas_p027:c15": {
+"paginas": [
+{
+"soma": "179e44d7a22a91623a7a0c71",
+"forma": [
+4703,
+1714,
+3
+],
+"mono": false,
+"no_arquivo": "7b5a31f5abec5385ae56ea02",
+"folha_pt": [
+411.36,
+1128.72
+]
+}
+],
+"s": 6.46
+},
+"horas_p047:c16": {
+"paginas": [
+{
+"soma": "c5ada51ef638ff672c3ad4d4",
+"forma": [
+3873,
+5625,
+3
+],
+"mono": false,
+"no_arquivo": "42f443f3f2151cf019e3fa72",
+"folha_pt": [
+1350.0,
+929.52
+]
+}
+],
+"s": 10.71
+},
+"escola_p007:c17": {
+"paginas": [
+{
+"soma": "530233dfd045ccd7ee161a5b",
+"forma": [
+3134,
+1065,
+3
+],
+"mono": false,
+"no_arquivo": "bee99e9f5e83192084ebdfc1",
+"folha_pt": [
+255.6,
+752.16
+]
+}
+],
+"s": 1.15
+},
+"escola_p035:c18": {
+"paginas": [
+{
+"soma": "e363144ce2797876cc735928",
+"forma": [
+2002,
+1353,
+3
+],
+"mono": false,
+"no_arquivo": "ca9aea218e7bfe7244afa7ee",
+"folha_pt": [
+324.72,
+480.48
+]
+}
+],
+"s": 3.07
+},
+"siebmacher_p007:c19": {
+"paginas": [
+{
+"soma": "849998ac17eb389011fb1069",
+"forma": [
+1284,
+886,
+3
+],
+"mono": false,
+"no_arquivo": "73964b1277692daef17463d6",
+"folha_pt": [
+212.64,
+308.16
+]
+}
+],
+"s": 1.13
+},
+"siebmacher_p009:c20": {
+"paginas": [
+{
+"soma": "3956c80297822d3794cb6950",
+"forma": [
+1172,
+883,
+3
+],
+"mono": false,
+"no_arquivo": "3cb290a18e3cd674ee68dae4",
+"folha_pt": [
+211.92,
+281.28
+]
+}
+],
+"s": 2.7
+},
+"rhetorica_p018:c21": {
+"paginas": [
+{
+"soma": "de02483c35f2027444f58002",
+"forma": [
+2251,
+546,
+3
+],
+"mono": false,
+"no_arquivo": "01e837160218bda112f20992",
+"folha_pt": [
+131.04,
+540.24
+]
+}
+],
+"s": 2.55
+},
+"rhetorica_p073:c22": {
+"paginas": [
+{
+"soma": "855c243931ac63b8ff6963c8",
+"forma": [
+2446,
+994,
+3
+],
+"mono": false,
+"no_arquivo": "fa2548cf83e4c8617aac8f9d",
+"folha_pt": [
+238.56,
+587.04
+]
+}
+],
+"s": 2.78
+},
+"boecio_p003:c23": {
+"paginas": [
+{
+"soma": "9829fc0799ccc5adf448ba62",
+"forma": [
+913,
+1323,
+3
+],
+"mono": false,
+"no_arquivo": "fe233e972a4c234f47bc5201",
+"folha_pt": [
+317.52,
+219.12
+]
+}
+],
+"s": 0.11
+},
+"boecio_p007:c24": {
+"paginas": [
+{
+"soma": "a30b63a934320a30e447fa76",
+"forma": [
+1662,
+1287,
+3
+],
+"mono": false,
+"no_arquivo": "0c79857f7b8796091b54f49a",
+"folha_pt": [
+308.88,
+398.88
+]
+}
+],
+"s": 1.74
+},
+"boecio_p008:c25": {
+"paginas": [
+{
+"soma": "c53c8dec8e5e11d40072be31",
+"forma": [
+1462,
+1125,
+3
+],
+"mono": false,
+"no_arquivo": "bb5526e4aa6e247ad9fab9e9",
+"folha_pt": [
+270.0,
+350.88
+]
+}
+],
+"s": 2.09
+},
+"boecio_p022:c26": {
+"paginas": [
+{
+"soma": "a0fe3535c9f06a708388cf1d",
+"forma": [
+931,
+649,
+3
+],
+"mono": false,
+"no_arquivo": "4f621083a2e978ce7c7fe315",
+"folha_pt": [
+155.76,
+223.44
+]
+}
+],
+"s": 0.42
+},
+"opusmajus_p011:c27": {
+"paginas": [
+{
+"soma": "216277de3327913f3fa7bed6",
+"forma": [
+1518,
+1193,
+3
+],
+"mono": false,
+"no_arquivo": "4dcb43bdbda43341114edea8",
+"folha_pt": [
+286.32,
+364.32
+]
+}
+],
+"s": 2.22
+},
+"opusmajus_p003:c28": {
+"paginas": [
+{
+"soma": "29f1af3adc2ff448b967b73b",
+"forma": [
+2892,
+1961,
+3
+],
+"mono": false,
+"no_arquivo": "abf34e1abdd9b6a4238086f2",
+"folha_pt": [
+470.64,
+694.08
+]
+}
+],
+"s": 6.11
+},
+"opusmajus_p020:c29": {
+"paginas": [
+{
+"soma": "bf246123c7f492021f6c289c",
+"forma": [
+1777,
+2951,
+3
+],
+"mono": false,
+"no_arquivo": "aeb529759d41adc365500314",
+"folha_pt": [
+708.24,
+426.48
+]
+}
+],
+"s": 7.27
+},
+"opusmajus_p165:c30": {
+"paginas": [
+{
+"soma": "230b324b772ce5c8dbfa405b",
+"forma": [
+2800,
+1046,
+3
+],
+"mono": false,
+"no_arquivo": "97823c3e0fbd1c40255af895",
+"folha_pt": [
+251.04,
+672.0
+]
+}
+],
+"s": 1.99
+},
+"opusmajus_p256:c31": {
+"paginas": [
+{
+"soma": "7b3aab46f3d5cee269737656",
+"forma": [
+2193,
+2698
+],
+"mono": true,
+"no_arquivo": "5225f7e4ad28863f4a94cb91",
+"folha_pt": [
+647.52,
+526.32
+]
+}
+],
+"s": 3.95
+},
+"palatino_p005:c01": {
+"paginas": [
+{
+"soma": "8d1e969bc750fe3ae17dccc4",
+"forma": [
+2070,
+1177
+],
+"mono": true,
+"no_arquivo": "b0cfdc43cdb642ee59425402",
+"folha_pt": [
+282.48,
+496.8
+]
+}
+],
+"s": 1.98
+},
+"palatino_p007:c02": {
+"paginas": [
+{
+"soma": "55ad55cf4e8aa05820839137",
+"forma": [
+1755,
+1193,
+3
+],
+"mono": false,
+"no_arquivo": "205c239445b023449087e2d4",
+"folha_pt": [
+286.32,
+421.2
+]
+}
+],
+"s": 2.34
+},
+"palatino_p009:c03": {
+"paginas": [
+{
+"soma": "01e889e165606655000eb867",
+"forma": [
+1852,
+1331,
+3
+],
+"mono": false,
+"no_arquivo": "b48b814af1c57fdeb0e2347c",
+"folha_pt": [
+319.44,
+444.48
+]
+}
+],
+"s": 2.56
+},
+"palatino_p010:c04": {
+"paginas": [
+{
+"soma": "beb17d4cdad1ab3439dae1e5",
+"forma": [
+1799,
+1317,
+3
+],
+"mono": false,
+"no_arquivo": "b7523946a15afd4f7435abb6",
+"folha_pt": [
+316.08,
+431.76
+]
+}
+],
+"s": 2.56
+},
+"palatino_p057:c05": {
+"paginas": [
+{
+"soma": "7e0886b5cafea9c0d1965bdc",
+"forma": [
+1912,
+1275
+],
+"mono": true,
+"no_arquivo": "c2d0e280586d6a5983a88480",
+"folha_pt": [
+306.0,
+458.88
+]
+}
+],
+"s": 2.28
+},
+"palatino_p066:c06": {
+"paginas": [
+{
+"soma": "9e5aa0999806600e3b564d63",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "8e84a926d8e8a8fc347e5bb7",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 2.49
+},
+"palatino_p067:c07": {
+"paginas": [
+{
+"soma": "54444f7df1bc2295d890d9d1",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "c3a63dd2e77ed914fb0acbf4",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 1.89
+},
+"marial_p007:c08": {
+"paginas": [
+{
+"soma": "4168ef6c2099492abc63b2f6",
+"forma": [
+3554,
+1515,
+3
+],
+"mono": false,
+"no_arquivo": "1930e6b6b3ff18eb2f84fde0",
+"folha_pt": [
+363.6,
+852.96
+]
+}
+],
+"s": 2.05
+},
+"graduale_p221:c09": {
+"paginas": [
+{
+"soma": "68cc321b9c9177fc92d989e6",
+"forma": [
+4955,
+1721,
+3
+],
+"mono": false,
+"no_arquivo": "0a4de1c5586975e211a9f0bd",
+"folha_pt": [
+413.04,
+1189.2
+]
+}
+],
+"s": 4.68
+},
+"graduale_p222:c10": {
+"paginas": [
+{
+"soma": "030a9f5a79060cf68bd59849",
+"forma": [
+3268,
+4890,
+3
+],
+"mono": false,
+"no_arquivo": "6b94451de124f4b2b00f5f39",
+"folha_pt": [
+1173.6,
+784.32
+]
+}
+],
+"s": 3.6
+},
+"graduale_p223:c11": {
+"paginas": [
+{
+"soma": "c4501e874ce73519db03d0b6",
+"forma": [
+4812,
+1994,
+3
+],
+"mono": false,
+"no_arquivo": "d6bbdc6b378224d29c6d0a8a",
+"folha_pt": [
+478.56,
+1154.88
+]
+}
+],
+"s": 8.36
+},
+"horas_p011:c12": {
+"paginas": [
+{
+"soma": "f76323335a1aebddc1d27c56",
+"forma": [
+6025,
+4267,
+3
+],
+"mono": false,
+"no_arquivo": "8bfb1cc793dd709f747e9dee",
+"folha_pt": [
+1024.08,
+1446.0
+]
+}
+],
+"s": 18.24
+},
+"horas_p013:c13": {
+"paginas": [
+{
+"soma": "210b6a06caa0d7e819371540",
+"forma": [
+4273,
+3240,
+3
+],
+"mono": false,
+"no_arquivo": "6b2c11330e3b60d4b7aa120d",
+"folha_pt": [
+777.6,
+1025.52
+]
+}
+],
+"s": 11.37
+},
+"horas_p014:c14": {
+"paginas": [
+{
+"soma": "355dec64f3bd7db109e09d1d",
+"forma": [
+5505,
+1835,
+3
+],
+"mono": false,
+"no_arquivo": "9173c3c43c380d0c2553999c",
+"folha_pt": [
+440.4,
+1321.2
+]
+}
+],
+"s": 5.28
+},
+"horas_p026:c15": {
+"paginas": [
+{
+"soma": "833ce8b9ea4a6917bf50d38f",
+"forma": [
+4731,
+2067,
+3
+],
+"mono": false,
+"no_arquivo": "dbc620f5b59b7203244599d3",
+"folha_pt": [
+496.08,
+1135.44
+]
+}
+],
+"s": 7.19
+},
+"horas_p027:c16": {
+"paginas": [
+{
+"soma": "0ffe97eb4775853f60d66b22",
+"forma": [
+3873,
+5508
+],
+"mono": true,
+"no_arquivo": "bce26e349b336a3339cb59ad",
+"folha_pt": [
+1321.92,
+929.52
+]
+}
+],
+"s": 6.97
+},
+"horas_p047:c17": {
+"paginas": [
+{
+"soma": "0b2eb904685f0ed565c2a2ff",
+"forma": [
+6267,
+2134,
+3
+],
+"mono": false,
+"no_arquivo": "74ac8bf3878c05d1d2c3e2f3",
+"folha_pt": [
+512.16,
+1504.08
+]
+}
+],
+"s": 3.15
+},
+"escola_p007:c18": {
+"paginas": [
+{
+"soma": "69c9f71e47245b8e563007cb",
+"forma": [
+1874,
+1347,
+3
+],
+"mono": false,
+"no_arquivo": "b695182b7188d211d1558fd1",
+"folha_pt": [
+323.28,
+449.76
+]
+}
+],
+"s": 3.06
+},
+"escola_p035:c19": {
+"paginas": [
+{
+"soma": "84b2e132b751f857501e4141",
+"forma": [
+3146,
+1150,
+3
+],
+"mono": false,
+"no_arquivo": "e6f92db1e30b05925d7af3cf",
+"folha_pt": [
+276.0,
+755.04
+]
+}
+],
+"s": 2.33
+},
+"siebmacher_p007:c20": {
+"paginas": [
+{
+"soma": "987c5e760989ed3a6f7b5647",
+"forma": [
+1193,
+993,
+3
+],
+"mono": false,
+"no_arquivo": "f1fcf38ebc1537448e7cbd27",
+"folha_pt": [
+238.32,
+286.32
+]
+}
+],
+"s": 3.17
+},
+"siebmacher_p009:c21": {
+"paginas": [
+{
+"soma": "55045271d6dccbef8597c778",
+"forma": [
+1223,
+615,
+3
+],
+"mono": false,
+"no_arquivo": "d197b29bc883150ea4833513",
+"folha_pt": [
+147.6,
+293.52
+]
+}
+],
+"s": 2.24
+},
+"rhetorica_p018:c22": {
+"paginas": [
+{
+"soma": "ea2bfc69c9c5ff2ec43c9426",
+"forma": [
+2446,
+994,
+3
+],
+"mono": false,
+"no_arquivo": "64abec591747426aced51d32",
+"folha_pt": [
+238.56,
+587.04
+]
+}
+],
+"s": 2.96
+},
+"rhetorica_p073:c23": {
+"paginas": [
+{
+"soma": "22090f4eae56dd3d725a9e56",
+"forma": [
+1551,
+2276,
+3
+],
+"mono": false,
+"no_arquivo": "7de9fec375a988afe217a2eb",
+"folha_pt": [
+546.24,
+372.24
+]
+}
+],
+"s": 0.79
+},
+"boecio_p003:c24": {
+"paginas": [
+{
+"soma": "3159b313367acbe629796bac",
+"forma": [
+1657,
+1273,
+3
+],
+"mono": false,
+"no_arquivo": "c4a29ea89f6217bd48327601",
+"folha_pt": [
+305.52,
+397.68
+]
+}
+],
+"s": 1.74
+},
+"boecio_p007:c25": {
+"paginas": [
+{
+"soma": "883610de166b5e51dc30d6a7",
+"forma": [
+1476,
+1139,
+3
+],
+"mono": false,
+"no_arquivo": "c71181b95c470a29480a3b81",
+"folha_pt": [
+273.36,
+354.24
+]
+}
+],
+"s": 2.14
+},
+"boecio_p008:c26": {
+"paginas": [
+{
+"soma": "a48231632163611c92f091fc",
+"forma": [
+910,
+656,
+3
+],
+"mono": false,
+"no_arquivo": "655cd1d3f11cd8916e6aede7",
+"folha_pt": [
+157.44,
+218.4
+]
+}
+],
+"s": 0.41
+},
+"boecio_p022:c27": {
+"paginas": [
+{
+"soma": "4ea3ade2650a97ef0ecda552",
+"forma": [
+931,
+650,
+3
+],
+"mono": false,
+"no_arquivo": "adfeed43712a090f7b6a8066",
+"folha_pt": [
+156.0,
+223.44
+]
+}
+],
+"s": 0.73
+},
+"opusmajus_p011:c28": {
+"paginas": [
+{
+"soma": "ddfe7fd591646fdc7281ecb6",
+"forma": [
+2230,
+1503,
+3
+],
+"mono": false,
+"no_arquivo": "5799a66e67c654a1ad054e50",
+"folha_pt": [
+360.72,
+535.2
+]
+}
+],
+"s": 5.73
+},
+"opusmajus_p003:c29": {
+"paginas": [
+{
+"soma": "ec4fa71b502470532f84ba33",
+"forma": [
+1843,
+3010,
+3
+],
+"mono": false,
+"no_arquivo": "dccdcfc8924d1cef2edd9085",
+"folha_pt": [
+722.4,
+442.32
+]
+}
+],
+"s": 4.89
+},
+"opusmajus_p020:c30": {
+"paginas": [
+{
+"soma": "8767dfb4cc94ec5a816c3eab",
+"forma": [
+2833,
+1065,
+3
+],
+"mono": false,
+"no_arquivo": "25ffd92ce76266068ee46b7e",
+"folha_pt": [
+255.6,
+679.92
+]
+}
+],
+"s": 2.11
+},
+"opusmajus_p165:c31": {
+"paginas": [
+{
+"soma": "0bc0f675a2ff662aca6375f5",
+"forma": [
+2800,
+1856
+],
+"mono": true,
+"no_arquivo": "485a0727cc22b53def4400ea",
+"folha_pt": [
+445.44,
+672.0
+]
+}
+],
+"s": 3.14
+},
+"opusmajus_p256:c32": {
+"paginas": [
+{
+"soma": "d90cfa53196dcc1454cde99a",
+"forma": [
+2193,
+2698,
+3
+],
+"mono": false,
+"no_arquivo": "9121855e1d90cbeb4327aea0",
+"folha_pt": [
+647.52,
+526.32
+]
+}
+],
+"s": 3.43
+},
+"palatino_p005:c02": {
+"paginas": [
+{
+"soma": "f8196574b274a12a7ae8a847",
+"forma": [
+2070,
+1177,
+3
+],
+"mono": false,
+"no_arquivo": "7bab74d8c81dc75bfc46077d",
+"folha_pt": [
+282.48,
+496.8
+]
+}
+],
+"s": 3.77
+},
+"palatino_p007:c03": {
+"paginas": [
+{
+"soma": "8888fd1795ddd05e6ba5a363",
+"forma": [
+1755,
+1193,
+3
+],
+"mono": false,
+"no_arquivo": "c2534e9d79327361cf42415d",
+"folha_pt": [
+286.32,
+421.2
+]
+}
+],
+"s": 2.56
+},
+"palatino_p009:c04": {
+"paginas": [
+{
+"soma": "46219a5821479539511aaa80",
+"forma": [
+1852,
+1331,
+3
+],
+"mono": false,
+"no_arquivo": "9bfd0ee8a82f2a203c91d4eb",
+"folha_pt": [
+319.44,
+444.48
+]
+}
+],
+"s": 2.86
+},
+"palatino_p010:c05": {
+"paginas": [
+{
+"soma": "b908969d4554b29dc85c165f",
+"forma": [
+1800,
+1317
+],
+"mono": true,
+"no_arquivo": "7bbd8f6c8606b59d7e96a2ea",
+"folha_pt": [
+316.08,
+432.0
+]
+}
+],
+"s": 2.7
+},
+"palatino_p057:c06": {
+"paginas": [
+{
+"soma": "f8a6e7e10be6b90d19fb2527",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "d6de7920b5e51647643362f1",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 2.62
+},
+"palatino_p066:c07": {
+"paginas": [
+{
+"soma": "2728c467f71dd644f0a26c71",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "6c853fd44c0f7b1bb47535c4",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 2.18
+},
+"palatino_p067:c08": {
+"paginas": [
+{
+"soma": "9811aed266a40e1325d13234",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "a7ae6af8ee03ac9e35d22409",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.56
+},
+"marial_p007:c09": {
+"paginas": [
+{
+"soma": "5221a759e58fe1ba9ef5e2b5",
+"forma": [
+3436,
+1279,
+3
+],
+"mono": false,
+"no_arquivo": "95fede54f2e72cb00de70bb3",
+"folha_pt": [
+306.96,
+824.64
+]
+}
+],
+"s": 2.68
+},
+"graduale_p221:c10": {
+"paginas": [
+{
+"soma": "0246139d0308724a28be451f",
+"forma": [
+3886,
+5071,
+3
+],
+"mono": false,
+"no_arquivo": "120be337bd0fd341b0a406d8",
+"folha_pt": [
+1217.04,
+932.64
+]
+}
+],
+"s": 3.8
+},
+"graduale_p222:c11": {
+"paginas": [
+{
+"soma": "114dd49e5f19ae4c0ea9efc4",
+"forma": [
+5607,
+2006,
+3
+],
+"mono": false,
+"no_arquivo": "3983511b53ac87248f50fbea",
+"folha_pt": [
+481.44,
+1345.68
+]
+}
+],
+"s": 10.14
+},
+"graduale_p223:c12": {
+"paginas": [
+{
+"soma": "9c8128933d8ed36cb077225b",
+"forma": [
+5631,
+4003
+],
+"mono": true,
+"no_arquivo": "aff8e2520275b9c4d7ea5945",
+"folha_pt": [
+960.72,
+1351.44
+]
+}
+],
+"s": 16.18
+},
+"horas_p011:c13": {
+"paginas": [
+{
+"soma": "31b8d40ad38bdfebb8085ea7",
+"forma": [
+3782,
+2942,
+3
+],
+"mono": false,
+"no_arquivo": "d659e6b8f13279c829ada8d6",
+"folha_pt": [
+706.08,
+907.68
+]
+}
+],
+"s": 8.73
+},
+"horas_p013:c14": {
+"paginas": [
+{
+"soma": "60ac636d63326180ae4b737b",
+"forma": [
+5329,
+1835,
+3
+],
+"mono": false,
+"no_arquivo": "515caa3caa11c1fc79db0714",
+"folha_pt": [
+440.4,
+1278.96
+]
+}
+],
+"s": 5.59
+},
+"horas_p014:c15": {
+"paginas": [
+{
+"soma": "099452fc84ab58b4fb248ca5",
+"forma": [
+4381,
+1984,
+3
+],
+"mono": false,
+"no_arquivo": "023a855357f56da0448713e6",
+"folha_pt": [
+476.16,
+1051.44
+]
+}
+],
+"s": 6.88
+},
+"horas_p026:c16": {
+"paginas": [
+{
+"soma": "7197486f5994185f7af7ab95",
+"forma": [
+3873,
+5729
+],
+"mono": true,
+"no_arquivo": "87c8ce7af552c729eb195539",
+"folha_pt": [
+1374.96,
+929.52
+]
+}
+],
+"s": 3.3
+},
+"horas_p027:c17": {
+"paginas": [
+{
+"soma": "0f23993dd0fe7bcb57be20d4",
+"forma": [
+6130,
+2134,
+3
+],
+"mono": false,
+"no_arquivo": "da20957aa45d2c3d63b46364",
+"folha_pt": [
+512.16,
+1471.2
+]
+}
+],
+"s": 3.91
+},
+"horas_p047:c18": {
+"paginas": [
+{
+"soma": "24b373f8ec2b4b90142a62dd",
+"forma": [
+3755,
+2695,
+3
+],
+"mono": false,
+"no_arquivo": "fb18a15c4b95bf6ba9b49c25",
+"folha_pt": [
+646.8,
+901.2
+]
+}
+],
+"s": 8.88
+},
+"escola_p007:c19": {
+"paginas": [
+{
+"soma": "9213024772f3b6ea5f7276cf",
+"forma": [
+3167,
+1076,
+3
+],
+"mono": false,
+"no_arquivo": "6b9fd88e8f2a11d29edd9c75",
+"folha_pt": [
+258.24,
+760.08
+]
+}
+],
+"s": 2.11
+},
+"escola_p035:c20": {
+"paginas": [
+{
+"soma": "ac6dd66822c8bda2ba9de8b4",
+"forma": [
+3087,
+1261,
+3
+],
+"mono": false,
+"no_arquivo": "57eb60b171fb07fbd99c3db2",
+"folha_pt": [
+302.64,
+740.88
+]
+}
+],
+"s": 2.23
+},
+"siebmacher_p007:c21": {
+"paginas": [
+{
+"soma": "0cd138a0401dd3fbeaa83a1a",
+"forma": [
+1048,
+704,
+3
+],
+"mono": false,
+"no_arquivo": "eebdfb52cd43c2a601a82c5b",
+"folha_pt": [
+168.96,
+251.52
+]
+}
+],
+"s": 2.63
+},
+"siebmacher_p009:c22": {
+"paginas": [
+{
+"soma": "35e9769934393e64f9971289",
+"forma": [
+1248,
+949,
+3
+],
+"mono": false,
+"no_arquivo": "7687f733fbccc22ed76c363b",
+"folha_pt": [
+227.76,
+299.52
+]
+}
+],
+"s": 1.92
+},
+"rhetorica_p018:c23": {
+"paginas": [
+{
+"soma": "1326b282c97c9375e89ff6f8",
+"forma": [
+1551,
+2276,
+3
+],
+"mono": false,
+"no_arquivo": "4a536548df9bc36f090cdfeb",
+"folha_pt": [
+546.24,
+372.24
+]
+}
+],
+"s": 0.86
+},
+"rhetorica_p073:c24": {
+"paginas": [
+{
+"soma": "92cd1a9bb2879805fd474db7",
+"forma": [
+2764,
+1999,
+3
+],
+"mono": false,
+"no_arquivo": "58badc51fa09be4c246a72d1",
+"folha_pt": [
+479.76,
+663.36
+]
+}
+],
+"s": 4.44
+},
+"boecio_p003:c25": {
+"paginas": [
+{
+"soma": "28b63742bb7f7b89743e9763",
+"forma": [
+1473,
+1128,
+3
+],
+"mono": false,
+"no_arquivo": "2fdcd6ea94cf7ece6bc67a76",
+"folha_pt": [
+270.72,
+353.52
+]
+}
+],
+"s": 1.93
+},
+"boecio_p007:c26": {
+"paginas": [
+{
+"soma": "8ff2abdca44ae29ae576a1fe",
+"forma": [
+925,
+664,
+3
+],
+"mono": false,
+"no_arquivo": "88a41fc25e949608d893a8bc",
+"folha_pt": [
+159.36,
+222.0
+]
+}
+],
+"s": 0.37
+},
+"boecio_p008:c27": {
+"paginas": [
+{
+"soma": "2bc084ee6a15c9c1975554f6",
+"forma": [
+910,
+657,
+3
+],
+"mono": false,
+"no_arquivo": "2665a66bf1432af1e52c38e9",
+"folha_pt": [
+157.68,
+218.4
+]
+}
+],
+"s": 0.59
+},
+"boecio_p022:c28": {
+"paginas": [
+{
+"soma": "88fe62bb2c2559014743482e",
+"forma": [
+1511,
+1213,
+3
+],
+"mono": false,
+"no_arquivo": "f0c41f4e1439f41458e364ef",
+"folha_pt": [
+291.12,
+362.64
+]
+}
+],
+"s": 0.9
+},
+"opusmajus_p011:c29": {
+"paginas": [
+{
+"soma": "16978afb9931d1f867abdc34",
+"forma": [
+1843,
+3010,
+3
+],
+"mono": false,
+"no_arquivo": "d1fcc7418ea79d61722cb49d",
+"folha_pt": [
+722.4,
+442.32
+]
+}
+],
+"s": 4.98
+},
+"opusmajus_p003:c30": {
+"paginas": [
+{
+"soma": "6cf7fdf4a7e0dce8d2ca20ad",
+"forma": [
+2892,
+1099,
+3
+],
+"mono": false,
+"no_arquivo": "6b4dc80844d9d54b8fcf5681",
+"folha_pt": [
+263.76,
+694.08
+]
+}
+],
+"s": 3.01
+},
+"opusmajus_p020:c31": {
+"paginas": [
+{
+"soma": "71b15e87203484f9e0da4cf0",
+"forma": [
+2833,
+1895
+],
+"mono": false,
+"no_arquivo": "f0f241c0be0b354ee20178b4",
+"folha_pt": [
+454.8,
+679.92
+]
+}
+],
+"s": 3.31
+},
+"opusmajus_p165:c32": {
+"paginas": [
+{
+"soma": "74edf225fb83f3a46106560b",
+"forma": [
+2800,
+1856,
+3
+],
+"mono": false,
+"no_arquivo": "794be030741b6657b5128d8e",
+"folha_pt": [
+445.44,
+672.0
+]
+}
+],
+"s": 2.46
+},
+"opusmajus_p256:c33": {
+"paginas": [
+{
+"soma": "d8d454d947935e1243ff39cb",
+"forma": [
+1733,
+1230,
+3
+],
+"mono": false,
+"no_arquivo": "36a978b806d2afd071bd8341",
+"folha_pt": [
+295.2,
+415.92
+]
+}
+],
+"s": 3.27
+},
+"palatino_p005:c03": {
+"paginas": [
+{
+"soma": "c7684cab4943f5e5f3075c79",
+"forma": [
+2070,
+1177,
+3
+],
+"mono": false,
+"no_arquivo": "3a7f9ca8c976d9089454eef6",
+"folha_pt": [
+282.48,
+496.8
+]
+}
+],
+"s": 3.68
+},
+"palatino_p007:c04": {
+"paginas": [
+{
+"soma": "9b2256b02ad818839193d888",
+"forma": [
+1754,
+1193,
+3
+],
+"mono": false,
+"no_arquivo": "90e4dd315c0c89710f0b5bf6",
+"folha_pt": [
+286.32,
+420.96
+]
+}
+],
+"s": 2.38
+},
+"palatino_p009:c05": {
+"paginas": [
+{
+"soma": "f36641c81451d16b537dfe8a",
+"forma": [
+1852,
+1331
+],
+"mono": true,
+"no_arquivo": "a9862bbe5152310f7317f9f9",
+"folha_pt": [
+319.44,
+444.48
+]
+}
+],
+"s": 2.47
+},
+"palatino_p010:c06": {
+"paginas": [
+{
+"soma": "f8ca2f42a17ca9130886153d",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "12db67c2622dfee14d5baa2f",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 2.74
+},
+"palatino_p057:c07": {
+"paginas": [
+{
+"soma": "f7a36a33bb815afce07d211b",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "2fd1ed6fa80fb4a87dc107ab",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 1.9
+},
+"palatino_p066:c08": {
+"paginas": [
+{
+"soma": "e7120670a2a3ae7c37da397f",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "1a55ea920920ec4bbffc13e8",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.2
+},
+"palatino_p067:c09": {
+"paginas": [
+{
+"soma": "7af63a062b2728878d225490",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "53810844333996645e32e3b2",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 0.99
+},
+"marial_p007:c10": {
+"paginas": [
+{
+"soma": "63f64ead02a3b81ca41d75b4",
+"forma": [
+2470,
+3626,
+3
+],
+"mono": false,
+"no_arquivo": "35697aa077f583fd5d263dda",
+"folha_pt": [
+870.24,
+592.8
+]
+}
+],
+"s": 1.85
+},
+"graduale_p221:c11": {
+"paginas": [
+{
+"soma": "7b11ffa9a0524ca15ebf632b",
+"forma": [
+4836,
+1991,
+3
+],
+"mono": false,
+"no_arquivo": "79257e6f92c839175611ed8f",
+"folha_pt": [
+477.84,
+1160.64
+]
+}
+],
+"s": 7.47
+},
+"graduale_p222:c12": {
+"paginas": [
+{
+"soma": "a66ee99bd32b36c41667bd9d",
+"forma": [
+5817,
+4002
+],
+"mono": true,
+"no_arquivo": "1c5cb536911d564bac661ac5",
+"folha_pt": [
+960.48,
+1396.08
+]
+}
+],
+"s": 12.67
+},
+"graduale_p223:c13": {
+"paginas": [
+{
+"soma": "e92afc8b88d21dcdf026c847",
+"forma": [
+3710,
+2650,
+3
+],
+"mono": false,
+"no_arquivo": "ccb17b6f380a7058150955df",
+"folha_pt": [
+636.0,
+890.4
+]
+}
+],
+"s": 6.32
+},
+"horas_p011:c14": {
+"paginas": [
+{
+"soma": "8dc43b6ade5ee7ca7b38d786",
+"forma": [
+5302,
+1835,
+3
+],
+"mono": false,
+"no_arquivo": "5d211d9c5ccb03d18a58778c",
+"folha_pt": [
+440.4,
+1272.48
+]
+}
+],
+"s": 4.55
+},
+"horas_p013:c15": {
+"paginas": [
+{
+"soma": "69763c6ebe4de5f5ce4f7d8e",
+"forma": [
+3999,
+1334,
+3
+],
+"mono": false,
+"no_arquivo": "46e3df8d4a3cbe300a1f64cb",
+"folha_pt": [
+320.16,
+959.76
+]
+}
+],
+"s": 4.88
+},
+"horas_p014:c16": {
+"paginas": [
+{
+"soma": "ecd942b92b10516794a98d4d",
+"forma": [
+3873,
+5615
+],
+"mono": true,
+"no_arquivo": "196cabe2aa8fbc3b17bcd554",
+"folha_pt": [
+1347.6,
+929.52
+]
+}
+],
+"s": 6.38
+},
+"horas_p026:c17": {
+"paginas": [
+{
+"soma": "51bbd657e817f828eadab295",
+"forma": [
+6388,
+2134,
+3
+],
+"mono": false,
+"no_arquivo": "beea98f08b9a602d1e269bfa",
+"folha_pt": [
+512.16,
+1533.12
+]
+}
+],
+"s": 3.92
+},
+"horas_p027:c18": {
+"paginas": [
+{
+"soma": "3c9097fb455b73f5845bb8a0",
+"forma": [
+3755,
+2636,
+3
+],
+"mono": false,
+"no_arquivo": "a0cd89841ed91bf56b0856cf",
+"folha_pt": [
+632.64,
+901.2
+]
+}
+],
+"s": 6.96
+},
+"horas_p047:c19": {
+"paginas": [
+{
+"soma": "7260518447659ffc2e82fb73",
+"forma": [
+6267,
+2141,
+3
+],
+"mono": false,
+"no_arquivo": "b77aa623673708de90d571d4",
+"folha_pt": [
+513.84,
+1504.08
+]
+}
+],
+"s": 4.21
+},
+"escola_p007:c20": {
+"paginas": [
+{
+"soma": "88c282fa3384f8e8e2f5727a",
+"forma": [
+2865,
+1247,
+3
+],
+"mono": false,
+"no_arquivo": "96f83094c1ba12269943c035",
+"folha_pt": [
+299.28,
+687.6
+]
+}
+],
+"s": 1.54
+},
+"escola_p035:c21": {
+"paginas": [
+{
+"soma": "82eabfe1a65c79401bced520",
+"forma": [
+2969,
+1026,
+3
+],
+"mono": false,
+"no_arquivo": "34c06465c3c325d54deec231",
+"folha_pt": [
+246.24,
+712.56
+]
+}
+],
+"s": 0.7
+},
+"siebmacher_p007:c22": {
+"paginas": [
+{
+"soma": "a8103f6dca802eda9661e92f",
+"forma": [
+1248,
+951,
+3
+],
+"mono": false,
+"no_arquivo": "dd6ed158c67ff3026be06f6b",
+"folha_pt": [
+228.24,
+299.52
+]
+}
+],
+"s": 1.45
+},
+"siebmacher_p009:c23": {
+"paginas": [
+{
+"soma": "20ddd828fddd7b40bd9508d0",
+"forma": [
+1460,
+1104,
+3
+],
+"mono": false,
+"no_arquivo": "a07074b49da035ce9b235cc6",
+"folha_pt": [
+264.96,
+350.4
+]
+}
+],
+"s": 0.64
+},
+"rhetorica_p018:c24": {
+"paginas": [
+{
+"soma": "179c84f53ee032ae0f014ddb",
+"forma": [
+2764,
+1999,
+3
+],
+"mono": false,
+"no_arquivo": "659cb0619e99b75253bba159",
+"folha_pt": [
+479.76,
+663.36
+]
+}
+],
+"s": 4.49
+},
+"rhetorica_p073:c25": {
+"paginas": [
+{
+"soma": "3fc108ec422ec28590c452c6",
+"forma": [
+2623,
+1752,
+3
+],
+"mono": false,
+"no_arquivo": "001ba26064b20a72a5158123",
+"folha_pt": [
+420.48,
+629.52
+]
+}
+],
+"s": 4.08
+},
+"boecio_p003:c26": {
+"paginas": [
+{
+"soma": "ff5108d9a9a163d72aaf254f",
+"forma": [
+913,
+661,
+3
+],
+"mono": false,
+"no_arquivo": "fba6e08449d9a7044582c308",
+"folha_pt": [
+158.64,
+219.12
+]
+}
+],
+"s": 0.34
+},
+"boecio_p007:c27": {
+"paginas": [
+{
+"soma": "d1d7a8f9fd6931d68637fbb2",
+"forma": [
+925,
+664,
+3
+],
+"mono": false,
+"no_arquivo": "a3be5ce9b9bacac5b603fa3e",
+"folha_pt": [
+159.36,
+222.0
+]
+}
+],
+"s": 0.61
+},
+"boecio_p008:c28": {
+"paginas": [
+{
+"soma": "18695dc4c947d8a3accfb7f2",
+"forma": [
+1620,
+1270,
+3
+],
+"mono": false,
+"no_arquivo": "04e2ba49e1941efb2f7ba624",
+"folha_pt": [
+304.8,
+388.8
+]
+}
+],
+"s": 0.93
+},
+"boecio_p022:c29": {
+"paginas": [
+{
+"soma": "bd5d21a0630082efd189dfa1",
+"forma": [
+1175,
+1747,
+3
+],
+"mono": false,
+"no_arquivo": "73155235e6fd1ba22abfd2f0",
+"folha_pt": [
+419.28,
+282.0
+]
+}
+],
+"s": 1.99
+},
+"opusmajus_p011:c30": {
+"paginas": [
+{
+"soma": "875a0da7185c3a89b0027884",
+"forma": [
+2892,
+1099,
+3
+],
+"mono": false,
+"no_arquivo": "1c8607eef6867b1ae5dcca5b",
+"folha_pt": [
+263.76,
+694.08
+]
+}
+],
+"s": 2.05
+},
+"opusmajus_p003:c31": {
+"paginas": [
+{
+"soma": "4f5114133e2b903f54ff372f",
+"forma": [
+2892,
+1961
+],
+"mono": true,
+"no_arquivo": "d362bc6a765de3765eb984ac",
+"folha_pt": [
+470.64,
+694.08
+]
+}
+],
+"s": 3.6
+},
+"opusmajus_p020:c32": {
+"paginas": [
+{
+"soma": "9e8f115f9f752f9c3dddcadb",
+"forma": [
+2833,
+1895,
+3
+],
+"mono": false,
+"no_arquivo": "5fa53f264025f1b8afbfd087",
+"folha_pt": [
+454.8,
+679.92
+]
+}
+],
+"s": 2.86
+},
+"opusmajus_p165:c33": {
+"paginas": [
+{
+"soma": "2c840dbbb5bc198aa8908984",
+"forma": [
+2146,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "ca3a5f35fb6e27052a5afc45",
+"folha_pt": [
+149.28,
+515.04
+]
+}
+],
+"s": 3.25
+},
+"opusmajus_p256:c34": {
+"paginas": [
+{
+"soma": "5b8803900f3069a5f417bf13",
+"forma": [
+1831,
+1032,
+3
+],
+"mono": false,
+"no_arquivo": "9a7116b36676d143cbc8c6bd",
+"folha_pt": [
+247.68,
+439.44
+]
+}
+],
+"s": 3.09
+},
+"palatino_p005:c04": {
+"paginas": [
+{
+"soma": "11464a81d5aad08539e09899",
+"forma": [
+2070,
+1177,
+3
+],
+"mono": false,
+"no_arquivo": "0035f392bd2d564980e0000e",
+"folha_pt": [
+282.48,
+496.8
+]
+}
+],
+"s": 2.32
+},
+"palatino_p007:c05": {
+"paginas": [
+{
+"soma": "3c57622ef0e0d27cb73c1b2a",
+"forma": [
+1755,
+1193
+],
+"mono": true,
+"no_arquivo": "d1126d3956d20e1a711a8f3e",
+"folha_pt": [
+286.32,
+421.2
+]
+}
+],
+"s": 2.36
+},
+"palatino_p009:c06": {
+"paginas": [
+{
+"soma": "650078bb65486bae2c8ad796",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "ba4a68d7420ceddf27c0f12c",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 2.8
+},
+"palatino_p010:c07": {
+"paginas": [
+{
+"soma": "2278e266428ffd32e3dfa9b0",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "e300434e67549eaeaf150840",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 2.08
+},
+"palatino_p057:c08": {
+"paginas": [
+{
+"soma": "4937b7b70889266037ac3372",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "e21c2b64fa47a9683890101b",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.16
+},
+"palatino_p066:c09": {
+"paginas": [
+{
+"soma": "983f7bd66c1499253c619e14",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "923057b2cf2eef074c6c582b",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 1.0
+},
+"palatino_p067:c10": {
+"paginas": [
+{
+"soma": "41ba313c6425c0ec46fe93d4",
+"forma": [
+1391,
+2109,
+3
+],
+"mono": false,
+"no_arquivo": "80309a840575ff64b8db4a0f",
+"folha_pt": [
+506.16,
+333.84
+]
+}
+],
+"s": 2.08
+},
+"marial_p007:c11": {
+"paginas": [
+{
+"soma": "0eaf647c99da4cdb57ed122b",
+"forma": [
+4466,
+1891,
+3
+],
+"mono": false,
+"no_arquivo": "c66c9112effa69e9a233eb81",
+"folha_pt": [
+453.84,
+1071.84
+]
+}
+],
+"s": 5.43
+},
+"graduale_p221:c12": {
+"paginas": [
+{
+"soma": "a5469cd802188e7a9e4aa06b",
+"forma": [
+5631,
+4003
+],
+"mono": true,
+"no_arquivo": "c51c0dfc2b89b280d87fabd7",
+"folha_pt": [
+960.72,
+1351.44
+]
+}
+],
+"s": 13.24
+},
+"graduale_p222:c13": {
+"paginas": [
+{
+"soma": "722e7a1b31e09261787d836d",
+"forma": [
+3169,
+2417,
+3
+],
+"mono": false,
+"no_arquivo": "905416274983f1b5246a0cf5",
+"folha_pt": [
+580.08,
+760.56
+]
+}
+],
+"s": 6.21
+},
+"graduale_p223:c14": {
+"paginas": [
+{
+"soma": "e8612760d324d3eaeb878ea3",
+"forma": [
+4955,
+1720,
+3
+],
+"mono": false,
+"no_arquivo": "d8f7c62f4d64179fd1e57204",
+"folha_pt": [
+412.8,
+1189.2
+]
+}
+],
+"s": 4.28
+},
+"horas_p011:c15": {
+"paginas": [
+{
+"soma": "1b5af30aa44d36314ced78e5",
+"forma": [
+5451,
+1296,
+3
+],
+"mono": false,
+"no_arquivo": "3d2c3b11315c927607959a9a",
+"folha_pt": [
+311.04,
+1308.24
+]
+}
+],
+"s": 6.19
+},
+"horas_p013:c16": {
+"paginas": [
+{
+"soma": "c7a5237708abe09ec7677eee",
+"forma": [
+3873,
+5443
+],
+"mono": true,
+"no_arquivo": "28cd49bf3b0e9021bf8b10c2",
+"folha_pt": [
+1306.32,
+929.52
+]
+}
+],
+"s": 5.94
+},
+"horas_p014:c17": {
+"paginas": [
+{
+"soma": "14d8a2257d1e6bd39a4f6d3c",
+"forma": [
+6255,
+2134,
+3
+],
+"mono": false,
+"no_arquivo": "df09ca8ac139d3fca403cb67",
+"folha_pt": [
+512.16,
+1501.2
+]
+}
+],
+"s": 4.2
+},
+"horas_p026:c18": {
+"paginas": [
+{
+"soma": "3d52fa89c6538868cade9d8d",
+"forma": [
+3755,
+2747,
+3
+],
+"mono": false,
+"no_arquivo": "004f199e8bc6ce0f34c21470",
+"folha_pt": [
+659.28,
+901.2
+]
+}
+],
+"s": 7.42
+},
+"horas_p027:c19": {
+"paginas": [
+{
+"soma": "06385642baccfc54890efaf9",
+"forma": [
+6130,
+2141,
+3
+],
+"mono": false,
+"no_arquivo": "6ba8df0245afee6f40125dec",
+"folha_pt": [
+513.84,
+1471.2
+]
+}
+],
+"s": 4.53
+},
+"horas_p047:c20": {
+"paginas": [
+{
+"soma": "06a7c4f171835e8b49712e07",
+"forma": [
+2991,
+2002,
+3
+],
+"mono": false,
+"no_arquivo": "5df14b0ee9f5ad0e6d1f8418",
+"folha_pt": [
+480.48,
+717.84
+]
+}
+],
+"s": 3.48
+},
+"escola_p007:c21": {
+"paginas": [
+{
+"soma": "beae387dfb02e29c7fea538c",
+"forma": [
+2891,
+1006,
+3
+],
+"mono": false,
+"no_arquivo": "9960b6a5cb267a70d13d708b",
+"folha_pt": [
+241.44,
+693.84
+]
+}
+],
+"s": 0.74
+},
+"escola_p035:c22": {
+"paginas": [
+{
+"soma": "901c10b76a55d5f7e7b33dc7",
+"forma": [
+2886,
+1214,
+3
+],
+"mono": false,
+"no_arquivo": "882d824a21f9138981c18bd9",
+"folha_pt": [
+291.36,
+692.64
+]
+}
+],
+"s": 2.28
+},
+"siebmacher_p007:c23": {
+"paginas": [
+{
+"soma": "bbc1aad22c47876edd486f2d",
+"forma": [
+1463,
+1104,
+3
+],
+"mono": false,
+"no_arquivo": "942769989768017cc578df63",
+"folha_pt": [
+264.96,
+351.12
+]
+}
+],
+"s": 0.54
+},
+"siebmacher_p009:c24": {
+"paginas": [
+{
+"soma": "ec9bda4ee9533e158492f797",
+"forma": [
+1402,
+1895,
+3
+],
+"mono": false,
+"no_arquivo": "bdd4599d9b2e74a16f054d1e",
+"folha_pt": [
+454.8,
+336.48
+]
+}
+],
+"s": 2.52
+},
+"rhetorica_p018:c25": {
+"paginas": [
+{
+"soma": "79d14f683092dd753cf4a7e5",
+"forma": [
+2446,
+1752,
+3
+],
+"mono": false,
+"no_arquivo": "a26a6cacacfc0e28fb4b1fb8",
+"folha_pt": [
+420.48,
+587.04
+]
+}
+],
+"s": 4.08
+},
+"rhetorica_p073:c26": {
+"paginas": [
+{
+"soma": "48343928afe67db4b8b2a35f",
+"forma": [
+1551,
+1138,
+3
+],
+"mono": false,
+"no_arquivo": "a90df4ef0ba6599e6f6945fe",
+"folha_pt": [
+273.12,
+372.24
+]
+}
+],
+"s": 1.08
+},
+"boecio_p003:c27": {
+"paginas": [
+{
+"soma": "ba16a0fccbaa48727b39a724",
+"forma": [
+913,
+662,
+3
+],
+"mono": false,
+"no_arquivo": "a7341fb4be16f07e0fc23ac8",
+"folha_pt": [
+158.88,
+219.12
+]
+}
+],
+"s": 0.64
+},
+"boecio_p007:c28": {
+"paginas": [
+{
+"soma": "d8a1a810753573bc1998e71a",
+"forma": [
+1575,
+1267,
+3
+],
+"mono": false,
+"no_arquivo": "43c7b57b8392a4ff55ce4610",
+"folha_pt": [
+304.08,
+378.0
+]
+}
+],
+"s": 0.95
+},
+"boecio_p008:c29": {
+"paginas": [
+{
+"soma": "9e29af9e0f1fda985941652f",
+"forma": [
+1152,
+1763,
+3
+],
+"mono": false,
+"no_arquivo": "33340c052a2af0ae4a2bfb90",
+"folha_pt": [
+423.12,
+276.48
+]
+}
+],
+"s": 1.98
+},
+"boecio_p022:c30": {
+"paginas": [
+{
+"soma": "937818cbd79ae2cfe9b45d31",
+"forma": [
+1629,
+765,
+3
+],
+"mono": false,
+"no_arquivo": "19922d9acef0b180f45a77ba",
+"folha_pt": [
+183.6,
+390.96
+]
+}
+],
+"s": 0.41
+},
+"opusmajus_p011:c31": {
+"paginas": [
+{
+"soma": "143d561dae21efae61110285",
+"forma": [
+2892,
+1961
+],
+"mono": true,
+"no_arquivo": "b149fa9d205cb46f08c8edc3",
+"folha_pt": [
+470.64,
+694.08
+]
+}
+],
+"s": 3.1
+},
+"opusmajus_p003:c32": {
+"paginas": [
+{
+"soma": "452ddd38a48a9bab7323aae7",
+"forma": [
+2892,
+1961,
+3
+],
+"mono": false,
+"no_arquivo": "491ca74c0e60f2a561887ae3",
+"folha_pt": [
+470.64,
+694.08
+]
+}
+],
+"s": 2.67
+},
+"opusmajus_p020:c33": {
+"paginas": [
+{
+"soma": "c6801a5cb58e54ab3aaa6806",
+"forma": [
+2065,
+664,
+3
+],
+"mono": false,
+"no_arquivo": "4a6a44ecdd0dd06d586442d5",
+"folha_pt": [
+159.36,
+495.6
+]
+}
+],
+"s": 4.49
+},
+"opusmajus_p165:c34": {
+"paginas": [
+{
+"soma": "27a6acbdf7389c15de74e529",
+"forma": [
+2359,
+973,
+3
+],
+"mono": false,
+"no_arquivo": "92c2eb9bd0d1bda515240ebb",
+"folha_pt": [
+233.52,
+566.16
+]
+}
+],
+"s": 2.99
+},
+"opusmajus_p256:c35": {
+"paginas": [
+{
+"soma": "7a81f5daa21f176c13af45cf",
+"forma": [
+2075,
+1231,
+3
+],
+"mono": false,
+"no_arquivo": "9065e6c6921676bb95b43750",
+"folha_pt": [
+295.44,
+498.0
+]
+}
+],
+"s": 1.37
+},
+"palatino_p005:c05": {
+"paginas": [
+{
+"soma": "c71ec4b4efa9cbc52f8c6ebd",
+"forma": [
+2070,
+1177,
+3
+],
+"mono": false,
+"no_arquivo": "960e6b27738519658f777cec",
+"folha_pt": [
+282.48,
+496.8
+]
+}
+],
+"s": 2.97
+},
+"palatino_p007:c06": {
+"paginas": [
+{
+"soma": "4f69b6e55905658a1591c515",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "07c2fb004ef80ae95c6ac39e",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 2.69
+},
+"palatino_p009:c07": {
+"paginas": [
+{
+"soma": "e8c1bcbc531dd1e7845a1106",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "fc645e2c0c1a6cb9c80fb14a",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 2.04
+},
+"palatino_p010:c08": {
+"paginas": [
+{
+"soma": "67abd598bcf526a76ded8e0e",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "892f0150a53dcbcf089a36f6",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.66
+},
+"palatino_p057:c09": {
+"paginas": [
+{
+"soma": "992d3dfba3224bfdc8f472aa",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "128d49ca5e089e17a442acb8",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 0.97
+},
+"palatino_p066:c10": {
+"paginas": [
+{
+"soma": "50a59820299b507fda64f218",
+"forma": [
+1387,
+2087,
+3
+],
+"mono": false,
+"no_arquivo": "d30a8d625c4590062917b586",
+"folha_pt": [
+500.88,
+332.88
+]
+}
+],
+"s": 2.13
+},
+"palatino_p067:c11": {
+"paginas": [
+{
+"soma": "9cfc53a46b5764c81557a517",
+"forma": [
+1832,
+570,
+3
+],
+"mono": false,
+"no_arquivo": "df446081e8fda4bf940b62e6",
+"folha_pt": [
+136.8,
+439.68
+]
+}
+],
+"s": 1.68
+},
+"marial_p007:c12": {
+"paginas": [
+{
+"soma": "001abfb69d9b087f0f6399c8",
+"forma": [
+3905,
+2975,
+3
+],
+"mono": false,
+"no_arquivo": "734d3e2e38ee8ff5522d4cfc",
+"folha_pt": [
+714.0,
+937.2
+]
+}
+],
+"s": 9.4
+},
+"graduale_p221:c13": {
+"paginas": [
+{
+"soma": "f7286ab65dad8707c0a5c91e",
+"forma": [
+3790,
+3023,
+3
+],
+"mono": false,
+"no_arquivo": "909b7353223bd17db66abbfb",
+"folha_pt": [
+725.52,
+909.6
+]
+}
+],
+"s": 10.47
+},
+"graduale_p222:c14": {
+"paginas": [
+{
+"soma": "eb46fc025b519c2b60f264fe",
+"forma": [
+5119,
+1720,
+3
+],
+"mono": false,
+"no_arquivo": "6b6bf76a7c8c9f2306b06f34",
+"folha_pt": [
+412.8,
+1228.56
+]
+}
+],
+"s": 3.89
+},
+"graduale_p223:c15": {
+"paginas": [
+{
+"soma": "d69f221ddaea7c23af90d5a5",
+"forma": [
+3010,
+1695,
+3
+],
+"mono": false,
+"no_arquivo": "01bf7645498e5259c75e1009",
+"folha_pt": [
+406.8,
+722.4
+]
+}
+],
+"s": 4.49
+},
+"horas_p011:c16": {
+"paginas": [
+{
+"soma": "7f5fb0571e3832f48d41c47f",
+"forma": [
+3873,
+5418,
+3
+],
+"mono": false,
+"no_arquivo": "1b1b5b2ad574f01a7d70da99",
+"folha_pt": [
+1300.32,
+929.52
+]
+}
+],
+"s": 10.98
+},
+"horas_p013:c17": {
+"paginas": [
+{
+"soma": "032272289fa6851572fc3380",
+"forma": [
+6055,
+2134,
+3
+],
+"mono": false,
+"no_arquivo": "a5fc64f54f8ab91ae5a1f0f4",
+"folha_pt": [
+512.16,
+1453.2
+]
+}
+],
+"s": 3.44
+},
+"horas_p014:c18": {
+"paginas": [
+{
+"soma": "aab40bdd746c506cbe0dda78",
+"forma": [
+3755,
+2689,
+3
+],
+"mono": false,
+"no_arquivo": "7cb0e72fcae430dab3886a56",
+"folha_pt": [
+645.36,
+901.2
+]
+}
+],
+"s": 7.11
+},
+"horas_p026:c19": {
+"paginas": [
+{
+"soma": "8c86235b92a2534d9a9c8053",
+"forma": [
+6514,
+2186,
+3
+],
+"mono": false,
+"no_arquivo": "6e24885aefdd14814581d10a",
+"folha_pt": [
+524.64,
+1563.36
+]
+}
+],
+"s": 5.73
+},
+"horas_p027:c20": {
+"paginas": [
+{
+"soma": "8df27617d1b6a0f3c77eaae6",
+"forma": [
+4532,
+2036,
+3
+],
+"mono": false,
+"no_arquivo": "f8d7aab9aba8ed12442f5fea",
+"folha_pt": [
+488.64,
+1087.68
+]
+}
+],
+"s": 4.01
+},
+"horas_p047:c21": {
+"paginas": [
+{
+"soma": "fc9dd510be5f75b490179196",
+"forma": [
+2873,
+1811,
+3
+],
+"mono": false,
+"no_arquivo": "5045662ee8779bfb12d05757",
+"folha_pt": [
+434.64,
+689.52
+]
+}
+],
+"s": 1.48
+},
+"escola_p007:c22": {
+"paginas": [
+{
+"soma": "140f8340547dff01dfd01114",
+"forma": [
+2876,
+1152,
+3
+],
+"mono": false,
+"no_arquivo": "8fd97d70ab96cdfae92e387b",
+"folha_pt": [
+276.48,
+690.24
+]
+}
+],
+"s": 2.21
+},
+"escola_p035:c23": {
+"paginas": [
+{
+"soma": "656413c76f811d3aac1cb7ca",
+"forma": [
+2002,
+2706,
+3
+],
+"mono": false,
+"no_arquivo": "ff31c817c55e82197989ec83",
+"folha_pt": [
+649.44,
+480.48
+]
+}
+],
+"s": 0.66
+},
+"siebmacher_p007:c24": {
+"paginas": [
+{
+"soma": "1c15eb111bfad68d25936e07",
+"forma": [
+1402,
+1899,
+3
+],
+"mono": false,
+"no_arquivo": "bf7451db0591d81ec35bbf2b",
+"folha_pt": [
+455.76,
+336.48
+]
+}
+],
+"s": 2.67
+},
+"siebmacher_p009:c25": {
+"paginas": [
+{
+"soma": "90058affa1ad3ff8431f160e",
+"forma": [
+1248,
+1663,
+3
+],
+"mono": false,
+"no_arquivo": "ed24a6bfe1df446fada9b7bc",
+"folha_pt": [
+399.12,
+299.52
+]
+}
+],
+"s": 2.71
+},
+"rhetorica_p018:c26": {
+"paginas": [
+{
+"soma": "3473a985beb07479f7eefef6",
+"forma": [
+1551,
+1138,
+3
+],
+"mono": false,
+"no_arquivo": "0661c066f79d370cb1238d78",
+"folha_pt": [
+273.12,
+372.24
+]
+}
+],
+"s": 1.29
+},
+"rhetorica_p073:c27": {
+"paginas": [
+{
+"soma": "8c2dccd19f915f2d2af8715c",
+"forma": [
+1551,
+1138,
+3
+],
+"mono": false,
+"no_arquivo": "2a5ca56773dcf1b829230bb3",
+"folha_pt": [
+273.12,
+372.24
+]
+}
+],
+"s": 1.64
+},
+"boecio_p003:c28": {
+"paginas": [
+{
+"soma": "5494f340debc9509f4d31020",
+"forma": [
+1573,
+1273,
+3
+],
+"mono": false,
+"no_arquivo": "8beac61279dbc18e1ae521f9",
+"folha_pt": [
+305.52,
+377.52
+]
+}
+],
+"s": 0.89
+},
+"boecio_p007:c29": {
+"paginas": [
+{
+"soma": "2a36270d6db17f4ee0544df2",
+"forma": [
+1169,
+1780,
+3
+],
+"mono": false,
+"no_arquivo": "53a88f76bb3403be4fcfa319",
+"folha_pt": [
+427.2,
+280.56
+]
+}
+],
+"s": 2.0
+},
+"boecio_p008:c30": {
+"paginas": [
+{
+"soma": "2fdb3355fbeba646cbcc8267",
+"forma": [
+1645,
+753,
+3
+],
+"mono": false,
+"no_arquivo": "361caa112b1c7ff02b428606",
+"folha_pt": [
+180.72,
+394.8
+]
+}
+],
+"s": 0.44
+},
+"boecio_p022:c31": {
+"paginas": [
+{
+"soma": "5fc0eebc1fc138928a537842",
+"forma": [
+1629,
+1293
+],
+"mono": true,
+"no_arquivo": "60657caaf9155689f5790495",
+"folha_pt": [
+310.32,
+390.96
+]
+}
+],
+"s": 0.86
+},
+"opusmajus_p011:c32": {
+"paginas": [
+{
+"soma": "b55795cd13eb0e1af085c8f6",
+"forma": [
+2892,
+1961,
+3
+],
+"mono": false,
+"no_arquivo": "84375b0d7ae1dd4843aafe47",
+"folha_pt": [
+470.64,
+694.08
+]
+}
+],
+"s": 2.68
+},
+"opusmajus_p003:c33": {
+"paginas": [
+{
+"soma": "0fa2bcf4edee5c7b67532edb",
+"forma": [
+2774,
+872,
+3
+],
+"mono": false,
+"no_arquivo": "64d6b52405c0d68f5bce6385",
+"folha_pt": [
+209.28,
+665.76
+]
+}
+],
+"s": 2.68
+},
+"opusmajus_p020:c34": {
+"paginas": [
+{
+"soma": "49a347f9b6e3188d9a9bd650",
+"forma": [
+1047,
+685,
+3
+],
+"mono": false,
+"no_arquivo": "c4340a9529558866ea20feb4",
+"folha_pt": [
+164.4,
+251.28
+]
+}
+],
+"s": 2.54
+},
+"opusmajus_p165:c35": {
+"paginas": [
+{
+"soma": "f87ac071d0cd7ce7858206e6",
+"forma": [
+2682,
+810,
+3
+],
+"mono": false,
+"no_arquivo": "411139dfe4df49ec163db5ad",
+"folha_pt": [
+194.4,
+643.68
+]
+}
+],
+"s": 1.18
+},
+"opusmajus_p256:c36": {
+"paginas": [
+{
+"soma": "b6c3e6c0067b66c53a15e126",
+"forma": [
+1826,
+1059,
+3
+],
+"mono": false,
+"no_arquivo": "aef4d526b1298e0f83ba815f",
+"folha_pt": [
+254.16,
+438.24
+]
+}
+],
+"s": 1.34
+},
+"palatino_p005:c06": {
+"paginas": [
+{
+"soma": "e4af7d67115c80ce68cb12fe",
+"forma": [
+2326,
+959,
+3
+],
+"mono": false,
+"no_arquivo": "0533fdf0ba1ec88cf7a7ef9f",
+"folha_pt": [
+230.16,
+558.24
+]
+}
+],
+"s": 4.18
+},
+"palatino_p007:c07": {
+"paginas": [
+{
+"soma": "b42ac5d102050028f52edace",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "776fcbfdf32c937161adf6e5",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 2.06
+},
+"palatino_p009:c08": {
+"paginas": [
+{
+"soma": "f9146286749095cf2bc4f0f7",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "4aaa8d22ff9ae9976fa1eb03",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.68
+},
+"palatino_p010:c09": {
+"paginas": [
+{
+"soma": "0738083ee5cebdc393c2db3a",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "533946f4afe8ef4d72d1cfe2",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 1.27
+},
+"palatino_p057:c10": {
+"paginas": [
+{
+"soma": "65b4e15cd93d5409c5940133",
+"forma": [
+1395,
+2149,
+3
+],
+"mono": false,
+"no_arquivo": "2a78e3f67c6251f39e695686",
+"folha_pt": [
+515.76,
+334.8
+]
+}
+],
+"s": 2.14
+},
+"palatino_p066:c11": {
+"paginas": [
+{
+"soma": "360c7b17af76c49e52bba45e",
+"forma": [
+1866,
+767,
+3
+],
+"mono": false,
+"no_arquivo": "1d448da1eae00c2dc7d87cd3",
+"folha_pt": [
+184.08,
+447.84
+]
+}
+],
+"s": 1.75
+},
+"palatino_p067:c12": {
+"paginas": [
+{
+"soma": "c4e98fbc761846c1e10632a7",
+"forma": [
+2208,
+1447,
+3
+],
+"mono": false,
+"no_arquivo": "3e437694bef9eea6bb288910",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 3.6
+},
+"marial_p007:c13": {
+"paginas": [
+{
+"soma": "3ebcc14556f261cb62f3e5ae",
+"forma": [
+3019,
+2181,
+3
+],
+"mono": false,
+"no_arquivo": "ab242128525f88a7eebc0b69",
+"folha_pt": [
+523.44,
+724.56
+]
+}
+],
+"s": 3.68
+},
+"graduale_p221:c14": {
+"paginas": [
+{
+"soma": "0853618df05e106863df76e0",
+"forma": [
+4955,
+1720,
+3
+],
+"mono": false,
+"no_arquivo": "f18a47e2e21bfa9d5b3214cb",
+"folha_pt": [
+412.8,
+1189.2
+]
+}
+],
+"s": 3.85
+},
+"graduale_p222:c15": {
+"paginas": [
+{
+"soma": "fc9dc1b5c4bcc733df409851",
+"forma": [
+3570,
+2077,
+3
+],
+"mono": false,
+"no_arquivo": "6d7907e4592784462b538054",
+"folha_pt": [
+498.48,
+856.8
+]
+}
+],
+"s": 6.13
+},
+"graduale_p223:c16": {
+"paginas": [
+{
+"soma": "f035b1a633c25f820bf12305",
+"forma": [
+3640,
+5079
+],
+"mono": true,
+"no_arquivo": "77c5bb8e0d458e3c5bc12c39",
+"folha_pt": [
+1218.96,
+873.6
+]
+}
+],
+"s": 5.88
+},
+"horas_p011:c17": {
+"paginas": [
+{
+"soma": "61c20f9541db4069a09df5f7",
+"forma": [
+6025,
+2134,
+3
+],
+"mono": false,
+"no_arquivo": "03948154b4dda3cb001956f8",
+"folha_pt": [
+512.16,
+1446.0
+]
+}
+],
+"s": 2.92
+},
+"horas_p013:c18": {
+"paginas": [
+{
+"soma": "6317631f3c0d0efdfafa4868",
+"forma": [
+3755,
+2603,
+3
+],
+"mono": false,
+"no_arquivo": "31b0450843a85719fb5de396",
+"folha_pt": [
+624.72,
+901.2
+]
+}
+],
+"s": 6.52
+},
+"horas_p014:c19": {
+"paginas": [
+{
+"soma": "85c0bf5fa6fc477845029148",
+"forma": [
+6255,
+2149,
+3
+],
+"mono": false,
+"no_arquivo": "8b7e740742d9a5a297771b16",
+"folha_pt": [
+515.76,
+1501.2
+]
+}
+],
+"s": 5.76
+},
+"horas_p026:c20": {
+"paginas": [
+{
+"soma": "b4c1e8e1af31f217bcae42f5",
+"forma": [
+4666,
+1432,
+3
+],
+"mono": false,
+"no_arquivo": "e307300f33791b15023b4eff",
+"folha_pt": [
+343.68,
+1119.84
+]
+}
+],
+"s": 3.21
+},
+"horas_p027:c21": {
+"paginas": [
+{
+"soma": "8d02104e34cef35586151ef8",
+"forma": [
+4414,
+1801,
+3
+],
+"mono": false,
+"no_arquivo": "04dcdb90b7998e48c321ab85",
+"folha_pt": [
+432.24,
+1059.36
+]
+}
+],
+"s": 1.15
+},
+"horas_p047:c22": {
+"paginas": [
+{
+"soma": "1b088fc29a81924c8051b53d",
+"forma": [
+5633,
+2071,
+3
+],
+"mono": false,
+"no_arquivo": "98ff76a41812535972b4c6b0",
+"folha_pt": [
+497.04,
+1351.92
+]
+}
+],
+"s": 5.95
+},
+"escola_p007:c23": {
+"paginas": [
+{
+"soma": "6a2c84ab3b021e289df10d1e",
+"forma": [
+1874,
+2695,
+3
+],
+"mono": false,
+"no_arquivo": "c405449e15da7709e3f61fde",
+"folha_pt": [
+646.8,
+449.76
+]
+}
+],
+"s": 0.65
+},
+"escola_p035:c24": {
+"paginas": [
+{
+"soma": "8bb460b49fc3e96db9c19fd4",
+"forma": [
+3264,
+2511,
+3
+],
+"mono": false,
+"no_arquivo": "7c343e63d2e42444fb5bff3f",
+"folha_pt": [
+602.64,
+783.36
+]
+}
+],
+"s": 5.57
+},
+"siebmacher_p007:c25": {
+"paginas": [
+{
+"soma": "63ad76fb29023ba389805c15",
+"forma": [
+1248,
+1666,
+3
+],
+"mono": false,
+"no_arquivo": "84f01f518c5d0068c47fbe15",
+"folha_pt": [
+399.84,
+299.52
+]
+}
+],
+"s": 2.71
+},
+"siebmacher_p009:c26": {
+"paginas": [
+{
+"soma": "b0aadf98aecfefdae0fcf7e2",
+"forma": [
+1460,
+552,
+3
+],
+"mono": false,
+"no_arquivo": "4f14a43a950dfde00853f099",
+"folha_pt": [
+132.48,
+350.4
+]
+}
+],
+"s": 0.78
+},
+"rhetorica_p018:c27": {
+"paginas": [
+{
+"soma": "e04d61b5a76e004401a96cfa",
+"forma": [
+1551,
+1138,
+3
+],
+"mono": false,
+"no_arquivo": "be178026cf191734924c7f7d",
+"folha_pt": [
+273.12,
+372.24
+]
+}
+],
+"s": 1.62
+},
+"rhetorica_p073:c28": {
+"paginas": [
+{
+"soma": "42f1692b9a76f5057cdb92e3",
+"forma": [
+2443,
+1848,
+3
+],
+"mono": false,
+"no_arquivo": "3e2228590f02b05e170d301a",
+"folha_pt": [
+443.52,
+586.32
+]
+}
+],
+"s": 5.59
+},
+"boecio_p003:c29": {
+"paginas": [
+{
+"soma": "5b247fef6dbd079240d9a5ea",
+"forma": [
+1155,
+1775,
+3
+],
+"mono": false,
+"no_arquivo": "fce895398e6c86c7936e89bf",
+"folha_pt": [
+426.0,
+277.2
+]
+}
+],
+"s": 2.14
+},
+"boecio_p007:c30": {
+"paginas": [
+{
+"soma": "1811352a2def838d90080eb9",
+"forma": [
+1662,
+761,
+3
+],
+"mono": false,
+"no_arquivo": "717b577bd3ccdcd0c732db75",
+"folha_pt": [
+182.64,
+398.88
+]
+}
+],
+"s": 0.46
+},
+"boecio_p008:c31": {
+"paginas": [
+{
+"soma": "987860c471aa559e5aeae136",
+"forma": [
+1675,
+1270
+],
+"mono": true,
+"no_arquivo": "6a063341dcdf618282ef222d",
+"folha_pt": [
+304.8,
+402.0
+]
+}
+],
+"s": 0.92
+},
+"boecio_p022:c32": {
+"paginas": [
+{
+"soma": "8746b9bb7a36d2c6788f2e81",
+"forma": [
+1629,
+1293,
+3
+],
+"mono": false,
+"no_arquivo": "ffa5e9d0ca89085d26593e9b",
+"folha_pt": [
+310.32,
+390.96
+]
+}
+],
+"s": 0.37
+},
+"opusmajus_p011:c33": {
+"paginas": [
+{
+"soma": "3f4b4c6cff6b81d497f793d2",
+"forma": [
+2035,
+657,
+3
+],
+"mono": false,
+"no_arquivo": "59886fdf42826533ed530209",
+"folha_pt": [
+157.68,
+488.4
+]
+}
+],
+"s": 2.78
+},
+"opusmajus_p003:c34": {
+"paginas": [
+{
+"soma": "4da301babc6efab92d042f5d",
+"forma": [
+2177,
+873,
+3
+],
+"mono": false,
+"no_arquivo": "75fa47907c770ddceaa6138d",
+"folha_pt": [
+209.52,
+522.48
+]
+}
+],
+"s": 4.07
+},
+"opusmajus_p020:c35": {
+"paginas": [
+{
+"soma": "184aad2e0390ddffe91ffca8",
+"forma": [
+2715,
+830,
+3
+],
+"mono": false,
+"no_arquivo": "b24c6bc2f9f3b5b2b2dbd8d8",
+"folha_pt": [
+199.2,
+651.6
+]
+}
+],
+"s": 1.34
+},
+"opusmajus_p165:c36": {
+"paginas": [
+{
+"soma": "cce1fa0596db7aaeea3356a3",
+"forma": [
+2360,
+697,
+3
+],
+"mono": false,
+"no_arquivo": "7f68bd2cc03f507060485eb2",
+"folha_pt": [
+167.28,
+566.4
+]
+}
+],
+"s": 2.25
+},
+"opusmajus_p256:c00": {
+"paginas": [
+{
+"soma": "97dababecd7c7f75ea7f09f9",
+"forma": [
+1726,
+2295,
+3
+],
+"mono": false,
+"no_arquivo": "aa4100db0d2c3aaa1b85595b",
+"folha_pt": [
+550.8,
+414.24
+]
+}
+],
+"s": 2.17
+},
+"palatino_p005:c07": {
+"paginas": [
+{
+"soma": "779730d6de172640c7d4a04e",
+"forma": [
+1447,
+2208,
+3
+],
+"mono": false,
+"no_arquivo": "8d41c8115ad066d1a8c201ec",
+"folha_pt": [
+529.92,
+347.28
+]
+}
+],
+"s": 2.25
+},
+"palatino_p007:c08": {
+"paginas": [
+{
+"soma": "8f61e3ea7bedc438e5c37958",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "e6ad3ea7975972818fe8c016",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.63
+},
+"palatino_p009:c09": {
+"paginas": [
+{
+"soma": "9da471dca7a2ca3c2a8013e8",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "f20bffa17d158832c817812c",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 1.24
+},
+"palatino_p010:c10": {
+"paginas": [
+{
+"soma": "692285bbe82c418ba9d6f1f2",
+"forma": [
+1434,
+2087,
+3
+],
+"mono": false,
+"no_arquivo": "0b8c515d06daf91d4e5d0010",
+"folha_pt": [
+500.88,
+344.16
+]
+}
+],
+"s": 2.6
+},
+"palatino_p057:c11": {
+"paginas": [
+{
+"soma": "e91f78ec83a2ff51820f7811",
+"forma": [
+1872,
+604,
+3
+],
+"mono": false,
+"no_arquivo": "5385e92ab6a971690f88333a",
+"folha_pt": [
+144.96,
+449.28
+]
+}
+],
+"s": 1.66
+},
+"palatino_p066:c12": {
+"paginas": [
+{
+"soma": "61b1af2cf7173a60e5d9dc40",
+"forma": [
+2208,
+1447
+],
+"mono": true,
+"no_arquivo": "1a2d4b061cd7104492bd63c9",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 3.38
+},
+"palatino_p067:c13": {
+"paginas": [
+{
+"soma": "ce3df32497f132e181a5cdef",
+"forma": [
+1363,
+1064,
+3
+],
+"mono": false,
+"no_arquivo": "c770bcdabdcdaf9498317ee4",
+"folha_pt": [
+255.36,
+327.12
+]
+}
+],
+"s": 2.24
+},
+"marial_p007:c14": {
+"paginas": [
+{
+"soma": "6adca915d7849f0d39169aed",
+"forma": [
+3436,
+1279,
+3
+],
+"mono": false,
+"no_arquivo": "b635c067444971f4a6546c8f",
+"folha_pt": [
+306.96,
+824.64
+]
+}
+],
+"s": 2.11
+},
+"graduale_p221:c15": {
+"paginas": [
+{
+"soma": "9b7460299c93efbb8d04dc3c",
+"forma": [
+4901,
+2238,
+3
+],
+"mono": false,
+"no_arquivo": "74e1fabee49a817bb77e5242",
+"folha_pt": [
+537.12,
+1176.24
+]
+}
+],
+"s": 7.27
+},
+"graduale_p222:c16": {
+"paginas": [
+{
+"soma": "45be26e333476e8b48dde991",
+"forma": [
+3639,
+5238
+],
+"mono": true,
+"no_arquivo": "8a0ddf942045079e15d6ee82",
+"folha_pt": [
+1257.12,
+873.36
+]
+}
+],
+"s": 6.16
+},
+"graduale_p223:c17": {
+"paginas": [
+{
+"soma": "5bf79d0ac2d9f287151e15ce",
+"forma": [
+5631,
+2002,
+3
+],
+"mono": false,
+"no_arquivo": "703a406b5004a2cbe22cecdc",
+"folha_pt": [
+480.48,
+1351.44
+]
+}
+],
+"s": 4.16
+},
+"horas_p011:c18": {
+"paginas": [
+{
+"soma": "f5c543eabcb96b24bc257bc3",
+"forma": [
+3755,
+2591,
+3
+],
+"mono": false,
+"no_arquivo": "a931120aef90febfc10108d4",
+"folha_pt": [
+621.84,
+901.2
+]
+}
+],
+"s": 7.22
+},
+"horas_p013:c19": {
+"paginas": [
+{
+"soma": "c210c0742125ac216e20cd43",
+"forma": [
+6055,
+2141,
+3
+],
+"mono": false,
+"no_arquivo": "a0fb1ed5b0bce4636ba0b3b1",
+"folha_pt": [
+513.84,
+1453.2
+]
+}
+],
+"s": 3.9
+},
+"horas_p014:c20": {
+"paginas": [
+{
+"soma": "d3d69ba146c96a846fc36771",
+"forma": [
+4177,
+1093,
+3
+],
+"mono": false,
+"no_arquivo": "05ab00cc09291bac48ef474e",
+"folha_pt": [
+262.32,
+1002.48
+]
+}
+],
+"s": 2.75
+},
+"horas_p026:c21": {
+"paginas": [
+{
+"soma": "3359d1907a0bb3552642b920",
+"forma": [
+4540,
+1188,
+3
+],
+"mono": false,
+"no_arquivo": "bc7539a3a08792d945deb786",
+"folha_pt": [
+285.12,
+1089.6
+]
+}
+],
+"s": 1.05
+},
+"horas_p027:c22": {
+"paginas": [
+{
+"soma": "ba693f8f3fafcc5087412b35",
+"forma": [
+5512,
+2071,
+3
+],
+"mono": false,
+"no_arquivo": "74c3c0e93d675315352fd7f4",
+"folha_pt": [
+497.04,
+1322.88
+]
+}
+],
+"s": 4.99
+},
+"horas_p047:c23": {
+"paginas": [
+{
+"soma": "776b068e518c21feeac4359a",
+"forma": [
+3755,
+5389,
+3
+],
+"mono": false,
+"no_arquivo": "02bc7ca53626f00b329e02be",
+"folha_pt": [
+1293.36,
+901.2
+]
+}
+],
+"s": 0.64
+},
+"escola_p007:c24": {
+"paginas": [
+{
+"soma": "710f2d0e3dc0ee33ddcb6e93",
+"forma": [
+3252,
+2366,
+3
+],
+"mono": false,
+"no_arquivo": "9d3925ad183bba40621df52a",
+"folha_pt": [
+567.84,
+780.48
+]
+}
+],
+"s": 4.53
+},
+"escola_p035:c25": {
+"paginas": [
+{
+"soma": "bec9aa33fd44c88c90b4f788",
+"forma": [
+2886,
+2193,
+3
+],
+"mono": false,
+"no_arquivo": "d6f26ece8d6793e82e450ccd",
+"folha_pt": [
+526.32,
+692.64
+]
+}
+],
+"s": 4.7
+},
+"siebmacher_p007:c26": {
+"paginas": [
+{
+"soma": "18f786fb719c4bdb7fd67b4e",
+"forma": [
+1463,
+552,
+3
+],
+"mono": false,
+"no_arquivo": "915845601fdfe9bafc8926e4",
+"folha_pt": [
+132.48,
+351.12
+]
+}
+],
+"s": 0.74
+},
+"siebmacher_p009:c27": {
+"paginas": [
+{
+"soma": "90d6fa3fae3d62cfdab03740",
+"forma": [
+1460,
+552,
+3
+],
+"mono": false,
+"no_arquivo": "25d5de733fa62258560d98a5",
+"folha_pt": [
+132.48,
+350.4
+]
+}
+],
+"s": 1.14
+},
+"rhetorica_p018:c28": {
+"paginas": [
+{
+"soma": "c5bf16b934b7cb9062bafcde",
+"forma": [
+2374,
+1854,
+3
+],
+"mono": false,
+"no_arquivo": "3a51ce35eb275d5f4de7c256",
+"folha_pt": [
+444.96,
+569.76
+]
+}
+],
+"s": 5.59
+},
+"rhetorica_p073:c29": {
+"paginas": [
+{
+"soma": "357f4b26ebae96111181fbf0",
+"forma": [
+1881,
+2882,
+3
+],
+"mono": false,
+"no_arquivo": "d3fb3d3663ea964a69588ead",
+"folha_pt": [
+691.68,
+451.44
+]
+}
+],
+"s": 4.9
+},
+"boecio_p003:c30": {
+"paginas": [
+{
+"soma": "d8b5dddf0dcfc34a13f24c05",
+"forma": [
+1657,
+755,
+3
+],
+"mono": false,
+"no_arquivo": "2edd936741cea6eba53f5d2d",
+"folha_pt": [
+181.2,
+397.68
+]
+}
+],
+"s": 0.43
+},
+"boecio_p007:c31": {
+"paginas": [
+{
+"soma": "a897fd868e52e1477be67687",
+"forma": [
+1662,
+1287
+],
+"mono": true,
+"no_arquivo": "ebeb82657725dc09deaf7be7",
+"folha_pt": [
+308.88,
+398.88
+]
+}
+],
+"s": 0.92
+},
+"boecio_p008:c32": {
+"paginas": [
+{
+"soma": "ff8bb4e77bfd856962efe409",
+"forma": [
+1645,
+1270,
+3
+],
+"mono": false,
+"no_arquivo": "d3303f1d49f400f3261ba55a",
+"folha_pt": [
+304.8,
+394.8
+]
+}
+],
+"s": 0.39
+},
+"boecio_p022:c33": {
+"paginas": [
+{
+"soma": "f20b0f8bbd9a403369ca8ac8",
+"forma": [
+1450,
+530,
+3
+],
+"mono": false,
+"no_arquivo": "c4843508b7fbad31159f1691",
+"folha_pt": [
+127.2,
+348.0
+]
+}
+],
+"s": 1.37
+},
+"opusmajus_p011:c34": {
+"paginas": [
+{
+"soma": "22eb1e0eb4fd4150dc881746",
+"forma": [
+2229,
+921,
+3
+],
+"mono": false,
+"no_arquivo": "4b466c4897ed2d1d33a7b138",
+"folha_pt": [
+221.04,
+534.96
+]
+}
+],
+"s": 3.07
+},
+"opusmajus_p003:c35": {
+"paginas": [
+{
+"soma": "71b24290301302d5ebc74b9e",
+"forma": [
+2774,
+862,
+3
+],
+"mono": false,
+"no_arquivo": "416ec7a1ccdf5a2cd611a7ec",
+"folha_pt": [
+206.88,
+665.76
+]
+}
+],
+"s": 1.61
+},
+"opusmajus_p020:c36": {
+"paginas": [
+{
+"soma": "f9e25ce1015dfd06c0ee5612",
+"forma": [
+2389,
+714,
+3
+],
+"mono": false,
+"no_arquivo": "ab0c5493f77b453a2a40b7de",
+"folha_pt": [
+171.36,
+573.36
+]
+}
+],
+"s": 2.27
+},
+"opusmajus_p165:c00": {
+"paginas": [
+{
+"soma": "40ba09abec904cdeaaeed4a4",
+"forma": [
+2244,
+1269,
+3
+],
+"mono": false,
+"no_arquivo": "f24432e4a4d490a1bba143ff",
+"folha_pt": [
+304.56,
+538.56
+]
+}
+],
+"s": 1.76
+},
+"opusmajus_p256:c01": {
+"paginas": [
+{
+"soma": "0f0d376e3f6d2a91afd8001e",
+"forma": [
+1726,
+2295
+],
+"mono": true,
+"no_arquivo": "39a2caad1dbe809565344a42",
+"folha_pt": [
+550.8,
+414.24
+]
+}
+],
+"s": 2.15
+},
+"palatino_p005:c08": {
+"paginas": [
+{
+"soma": "337a5d48fb13a92929e2fd33",
+"forma": [
+2061,
+859,
+3
+],
+"mono": false,
+"no_arquivo": "04e86060e95c1434996383ee",
+"folha_pt": [
+206.16,
+494.64
+]
+}
+],
+"s": 2.94
+},
+"palatino_p007:c09": {
+"paginas": [
+{
+"soma": "cbdc9a21b6771fb40e55a324",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "7546f0379ee1184fe525205e",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 1.25
+},
+"palatino_p009:c10": {
+"paginas": [
+{
+"soma": "c16759975099245d5537e78b",
+"forma": [
+1452,
+2089,
+3
+],
+"mono": false,
+"no_arquivo": "267f378f7adf2be81d6629e4",
+"folha_pt": [
+501.36,
+348.48
+]
+}
+],
+"s": 2.58
+},
+"palatino_p010:c11": {
+"paginas": [
+{
+"soma": "158dddf0279dcbbdf8c5157c",
+"forma": [
+1808,
+675,
+3
+],
+"mono": false,
+"no_arquivo": "366aa84e36956dd0dfc6d2ea",
+"folha_pt": [
+162.0,
+433.92
+]
+}
+],
+"s": 1.87
+},
+"palatino_p057:c12": {
+"paginas": [
+{
+"soma": "847a2e60debea846749fdb5c",
+"forma": [
+2208,
+1447
+],
+"mono": true,
+"no_arquivo": "b75208f0f2fdee624d499f0f",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 3.27
+},
+"palatino_p066:c13": {
+"paginas": [
+{
+"soma": "cf1cb4091d7f13f8b73a0f11",
+"forma": [
+1364,
+1064,
+3
+],
+"mono": false,
+"no_arquivo": "f8b08bfd315fc7aeee6e2b8b",
+"folha_pt": [
+255.36,
+327.36
+]
+}
+],
+"s": 2.29
+},
+"palatino_p067:c14": {
+"paginas": [
+{
+"soma": "d523e866da770e5644e58877",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "9a4b607b5b9e420a6db26559",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 1.49
+},
+"marial_p007:c15": {
+"paginas": [
+{
+"soma": "31522cae01a2d7587f947cbf",
+"forma": [
+3679,
+1045,
+3
+],
+"mono": false,
+"no_arquivo": "6727eba434c87058022093f4",
+"folha_pt": [
+250.8,
+882.96
+]
+}
+],
+"s": 4.33
+},
+"graduale_p221:c16": {
+"paginas": [
+{
+"soma": "03ca12e337eaa0d6a6b0a4ed",
+"forma": [
+3640,
+5079
+],
+"mono": true,
+"no_arquivo": "4c29b713d7c8e401e1cf8949",
+"folha_pt": [
+1218.96,
+873.6
+]
+}
+],
+"s": 5.52
+},
+"graduale_p222:c17": {
+"paginas": [
+{
+"soma": "84d373fd6cd89b4749458bec",
+"forma": [
+5817,
+2001,
+3
+],
+"mono": false,
+"no_arquivo": "c0a29b5b3f27a3a6df27eb6c",
+"folha_pt": [
+480.24,
+1396.08
+]
+}
+],
+"s": 4.31
+},
+"graduale_p223:c18": {
+"paginas": [
+{
+"soma": "bf1943f4dd1309ad7e4dd875",
+"forma": [
+3522,
+2421,
+3
+],
+"mono": false,
+"no_arquivo": "4b22c11797d6a9f1acdfc9e1",
+"folha_pt": [
+581.04,
+845.28
+]
+}
+],
+"s": 6.38
+},
+"horas_p011:c19": {
+"paginas": [
+{
+"soma": "2f0fedcc450be8e5ba326fe9",
+"forma": [
+6025,
+2141,
+3
+],
+"mono": false,
+"no_arquivo": "97f3e8b99f146c7475699ce3",
+"folha_pt": [
+513.84,
+1446.0
+]
+}
+],
+"s": 4.39
+},
+"horas_p013:c20": {
+"paginas": [
+{
+"soma": "0b3c1bc3960921e6204f0de8",
+"forma": [
+3175,
+1939,
+3
+],
+"mono": false,
+"no_arquivo": "afbdf6a5356f1fd2a34e2a18",
+"folha_pt": [
+465.36,
+762.0
+]
+}
+],
+"s": 3.01
+},
+"horas_p014:c21": {
+"paginas": [
+{
+"soma": "b21c7ddc757296b2848e583c",
+"forma": [
+4136,
+898,
+3
+],
+"mono": false,
+"no_arquivo": "d8fe7e9b9775f5f94935feb7",
+"folha_pt": [
+215.52,
+992.64
+]
+}
+],
+"s": 1.02
+},
+"horas_p026:c22": {
+"paginas": [
+{
+"soma": "d7388e27725d90e2e5ab1087",
+"forma": [
+5739,
+2071,
+3
+],
+"mono": false,
+"no_arquivo": "526d1ac9a08350d0c83d5bff",
+"folha_pt": [
+497.04,
+1377.36
+]
+}
+],
+"s": 5.13
+},
+"horas_p027:c23": {
+"paginas": [
+{
+"soma": "ad0713ae93250e0554e1810b",
+"forma": [
+3755,
+5272,
+3
+],
+"mono": false,
+"no_arquivo": "8329e5adca762a2cd1d30414",
+"folha_pt": [
+1265.28,
+901.2
+]
+}
+],
+"s": 0.67
+},
+"horas_p047:c24": {
+"paginas": [
+{
+"soma": "3178bb1828dd80a100fe7707",
+"forma": [
+6385,
+4503,
+3
+],
+"mono": false,
+"no_arquivo": "9926a87af31518811c5a4795",
+"folha_pt": [
+1080.72,
+1532.4
+]
+}
+],
+"s": 19.4
+},
+"escola_p007:c25": {
+"paginas": [
+{
+"soma": "5fdc371f10b84dac5bf5b6ec",
+"forma": [
+2876,
+2068,
+3
+],
+"mono": false,
+"no_arquivo": "94b653a435bad2bc0f6238b9",
+"folha_pt": [
+496.32,
+690.24
+]
+}
+],
+"s": 4.59
+},
+"escola_p035:c26": {
+"paginas": [
+{
+"soma": "7cc9aec538d00435c4569c69",
+"forma": [
+2002,
+1353,
+3
+],
+"mono": false,
+"no_arquivo": "e198ae0fd292b0f248728e34",
+"folha_pt": [
+324.72,
+480.48
+]
+}
+],
+"s": 1.02
+},
+"siebmacher_p007:c27": {
+"paginas": [
+{
+"soma": "43215186e2f2effe42fbeb62",
+"forma": [
+1463,
+552,
+3
+],
+"mono": false,
+"no_arquivo": "5f5c2cd2641edb9c2fda99f1",
+"folha_pt": [
+132.48,
+351.12
+]
+}
+],
+"s": 1.36
+},
+"siebmacher_p009:c28": {
+"paginas": [
+{
+"soma": "7a054bd50164340b48f048e3",
+"forma": [
+1388,
+1886,
+3
+],
+"mono": false,
+"no_arquivo": "8a64b924164dfb5867f5f251",
+"folha_pt": [
+452.64,
+333.12
+]
+}
+],
+"s": 5.22
+},
+"rhetorica_p018:c29": {
+"paginas": [
+{
+"soma": "4694878515e3bc1c0ef003a8",
+"forma": [
+2058,
+2882,
+3
+],
+"mono": false,
+"no_arquivo": "8013786185059bd4ce4cbdbe",
+"folha_pt": [
+691.68,
+493.92
+]
+}
+],
+"s": 5.42
+},
+"rhetorica_p073:c30": {
+"paginas": [
+{
+"soma": "4c2b70f5ee39553805140632",
+"forma": [
+2764,
+1117,
+3
+],
+"mono": false,
+"no_arquivo": "b6f5638e0b26305952813918",
+"folha_pt": [
+268.08,
+663.36
+]
+}
+],
+"s": 1.74
+},
+"boecio_p003:c31": {
+"paginas": [
+{
+"soma": "4f76092657f4bc7a32e0108d",
+"forma": [
+1657,
+1273
+],
+"mono": true,
+"no_arquivo": "d9af33b9afdf1de5a0d0abca",
+"folha_pt": [
+305.52,
+397.68
+]
+}
+],
+"s": 0.85
+},
+"boecio_p007:c32": {
+"paginas": [
+{
+"soma": "0d572e6c149141fbd5df2a4c",
+"forma": [
+1662,
+1287,
+3
+],
+"mono": false,
+"no_arquivo": "581d0be0f4f7ab5c1e23f5c2",
+"folha_pt": [
+308.88,
+398.88
+]
+}
+],
+"s": 0.38
+},
+"boecio_p008:c33": {
+"paginas": [
+{
+"soma": "f08df688351690f1fdfdd8d9",
+"forma": [
+1461,
+526,
+3
+],
+"mono": false,
+"no_arquivo": "76e3ce06820ea25b5f5a3dca",
+"folha_pt": [
+126.24,
+350.64
+]
+}
+],
+"s": 1.34
+},
+"boecio_p022:c34": {
+"paginas": [
+{
+"soma": "41aedbcd38d91a57fffd5b30",
+"forma": [
+1537,
+709,
+3
+],
+"mono": false,
+"no_arquivo": "15e6490c035bbdd8bd1ed9c4",
+"folha_pt": [
+170.16,
+368.88
+]
+}
+],
+"s": 0.72
+},
+"opusmajus_p011:c35": {
+"paginas": [
+{
+"soma": "8276e76469f3aae861fcd7f2",
+"forma": [
+2774,
+862,
+3
+],
+"mono": false,
+"no_arquivo": "171c96a41af10cc2fbb8adda",
+"folha_pt": [
+206.88,
+665.76
+]
+}
+],
+"s": 1.29
+},
+"opusmajus_p003:c36": {
+"paginas": [
+{
+"soma": "38cb31d213dd0a9761d65994",
+"forma": [
+2441,
+742,
+3
+],
+"mono": false,
+"no_arquivo": "8e0b6a883ce3577bcd3a8fdf",
+"folha_pt": [
+178.08,
+585.84
+]
+}
+],
+"s": 2.85
+},
+"opusmajus_p020:c00": {
+"paginas": [
+{
+"soma": "289ab6ba578ce1d183fdf64f",
+"forma": [
+2050,
+1211,
+3
+],
+"mono": false,
+"no_arquivo": "76e39910bc8204ae7da5dee8",
+"folha_pt": [
+290.64,
+492.0
+]
+}
+],
+"s": 2.07
+},
+"opusmajus_p165:c01": {
+"paginas": [
+{
+"soma": "2bf0e137a478233ca2aea01c",
+"forma": [
+2244,
+1269
+],
+"mono": true,
+"no_arquivo": "93e134716d0ef3eba2544179",
+"folha_pt": [
+304.56,
+538.56
+]
+}
+],
+"s": 1.65
+},
+"opusmajus_p256:c02": {
+"paginas": [
+{
+"soma": "6bf5dad72029291b06bd1231",
+"forma": [
+1726,
+2295,
+3
+],
+"mono": false,
+"no_arquivo": "6b0e762e8945661c214e74d1",
+"folha_pt": [
+550.8,
+414.24
+]
+}
+],
+"s": 3.36
+},
+"palatino_p005:c09": {
+"paginas": [
+{
+"soma": "dfc44ee8d1e45ce41767f1e3",
+"forma": [
+1943,
+623,
+3
+],
+"mono": false,
+"no_arquivo": "bb63062c4eb36d42890b6433",
+"folha_pt": [
+149.52,
+466.32
+]
+}
+],
+"s": 1.26
+},
+"palatino_p007:c10": {
+"paginas": [
+{
+"soma": "651d2023df1e169848ebb28e",
+"forma": [
+1387,
+2047,
+3
+],
+"mono": false,
+"no_arquivo": "5c2391f5f9802a9568de4465",
+"folha_pt": [
+491.28,
+332.88
+]
+}
+],
+"s": 2.46
+},
+"palatino_p009:c11": {
+"paginas": [
+{
+"soma": "99d3ae2af9a3a7c5b95d1328",
+"forma": [
+1820,
+665,
+3
+],
+"mono": false,
+"no_arquivo": "963ca08172a127cb1df87fd1",
+"folha_pt": [
+159.6,
+436.8
+]
+}
+],
+"s": 1.9
+},
+"palatino_p010:c12": {
+"paginas": [
+{
+"soma": "8d2b600a8bb1fdeed762f50d",
+"forma": [
+2208,
+1447
+],
+"mono": true,
+"no_arquivo": "10af692d39e28f830e78ca21",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 3.67
+},
+"palatino_p057:c13": {
+"paginas": [
+{
+"soma": "a7be0a444bb99342613cc16f",
+"forma": [
+1364,
+1099,
+3
+],
+"mono": false,
+"no_arquivo": "02714866c48797ca8de7cc3c",
+"folha_pt": [
+263.76,
+327.36
+]
+}
+],
+"s": 2.24
+},
+"palatino_p066:c14": {
+"paginas": [
+{
+"soma": "d84716dbe3af308bd5b1fe5b",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "8665a7298fb66bfb34c55be1",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 1.6
+},
+"palatino_p067:c15": {
+"paginas": [
+{
+"soma": "fe1a29e0a9ffe891aa789616",
+"forma": [
+1963,
+820,
+3
+],
+"mono": false,
+"no_arquivo": "e2989035e725fdbc3632b5b8",
+"folha_pt": [
+196.8,
+471.12
+]
+}
+],
+"s": 2.66
+},
+"marial_p007:c16": {
+"paginas": [
+{
+"soma": "f36ab13ed31b9880ed2a3d6c",
+"forma": [
+2736,
+3594
+],
+"mono": true,
+"no_arquivo": "e3c654da95494825cd53cbf0",
+"folha_pt": [
+862.56,
+656.64
+]
+}
+],
+"s": 3.38
+},
+"graduale_p221:c17": {
+"paginas": [
+{
+"soma": "192c6b2df62aa60ce3d7521d",
+"forma": [
+5631,
+2002,
+3
+],
+"mono": false,
+"no_arquivo": "22bb703f51d4b035b3df5391",
+"folha_pt": [
+480.48,
+1351.44
+]
+}
+],
+"s": 3.98
+},
+"graduale_p222:c18": {
+"paginas": [
+{
+"soma": "974ece1d044630cdab054bdc",
+"forma": [
+3521,
+2502,
+3
+],
+"mono": false,
+"no_arquivo": "76e4a790e222c487c1e79379",
+"folha_pt": [
+600.48,
+845.04
+]
+}
+],
+"s": 6.41
+},
+"graduale_p223:c19": {
+"paginas": [
+{
+"soma": "1835c7b7f01a39d2f56759e3",
+"forma": [
+5631,
+2003,
+3
+],
+"mono": false,
+"no_arquivo": "27d9e40eefa292ca8a9d2051",
+"folha_pt": [
+480.72,
+1351.44
+]
+}
+],
+"s": 4.66
+},
+"horas_p011:c20": {
+"paginas": [
+{
+"soma": "251b9f841dbda54725c8a2ba",
+"forma": [
+5403,
+1961,
+3
+],
+"mono": false,
+"no_arquivo": "eac73fa0c877e8e20afee3d8",
+"folha_pt": [
+470.64,
+1296.72
+]
+}
+],
+"s": 3.75
+},
+"horas_p013:c21": {
+"paginas": [
+{
+"soma": "40b1eca82898b020b32b6e7c",
+"forma": [
+3826,
+1711,
+3
+],
+"mono": false,
+"no_arquivo": "a5a56a9db31f031176e2878e",
+"folha_pt": [
+410.64,
+918.24
+]
+}
+],
+"s": 1.32
+},
+"horas_p014:c22": {
+"paginas": [
+{
+"soma": "a3a6bcf314988846c5f3abb9",
+"forma": [
+5623,
+2071,
+3
+],
+"mono": false,
+"no_arquivo": "1901870ac0d2a1763b502662",
+"folha_pt": [
+497.04,
+1349.52
+]
+}
+],
+"s": 4.63
+},
+"horas_p026:c23": {
+"paginas": [
+{
+"soma": "7f26b87278a1f09b23d07d9f",
+"forma": [
+3755,
+5493,
+3
+],
+"mono": false,
+"no_arquivo": "166022a43ad6b38eb2aa0be2",
+"folha_pt": [
+1318.32,
+901.2
+]
+}
+],
+"s": 0.71
+},
+"horas_p027:c24": {
+"paginas": [
+{
+"soma": "7f4188118bd52d063c68495e",
+"forma": [
+6248,
+4503,
+3
+],
+"mono": false,
+"no_arquivo": "bcb6551a2a417f1ff89be7c2",
+"folha_pt": [
+1080.72,
+1499.52
+]
+}
+],
+"s": 17.49
+},
+"horas_p047:c25": {
+"paginas": [
+{
+"soma": "0c4a215cc8dcab46e3f14998",
+"forma": [
+5633,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "029cf8d47c6262267cf46447",
+"folha_pt": [
+937.2,
+1351.92
+]
+}
+],
+"s": 11.89
+},
+"escola_p007:c26": {
+"paginas": [
+{
+"soma": "c6a5c21838bed7ccab18cdfd",
+"forma": [
+1874,
+1347,
+3
+],
+"mono": false,
+"no_arquivo": "550069359a6b27cee8a80983",
+"folha_pt": [
+323.28,
+449.76
+]
+}
+],
+"s": 0.93
+},
+"escola_p035:c27": {
+"paginas": [
+{
+"soma": "525ba4dcc328967ba3e7618d",
+"forma": [
+2002,
+1353,
+3
+],
+"mono": false,
+"no_arquivo": "3d0ff9955daaada1c47ab64c",
+"folha_pt": [
+324.72,
+480.48
+]
+}
+],
+"s": 1.82
+},
+"siebmacher_p007:c28": {
+"paginas": [
+{
+"soma": "0dada2e830d81392b25fd98a",
+"forma": [
+1397,
+1872,
+3
+],
+"mono": false,
+"no_arquivo": "30a116a9e4da6dc1e7fc4f46",
+"folha_pt": [
+449.28,
+335.28
+]
+}
+],
+"s": 5.62
+},
+"siebmacher_p009:c29": {
+"paginas": [
+{
+"soma": "bcaacdc12e3774e9c7e0f1dc",
+"forma": [
+1777,
+1520,
+3
+],
+"mono": false,
+"no_arquivo": "9c41220e64a3c97914bba702",
+"folha_pt": [
+364.8,
+426.48
+]
+}
+],
+"s": 3.46
+},
+"rhetorica_p018:c30": {
+"paginas": [
+{
+"soma": "9f926029f5bef1e063c3ad02",
+"forma": [
+2764,
+1117,
+3
+],
+"mono": false,
+"no_arquivo": "011f325606896ebaa1f32f19",
+"folha_pt": [
+268.08,
+663.36
+]
+}
+],
+"s": 1.89
+},
+"rhetorica_p073:c31": {
+"paginas": [
+{
+"soma": "9284a0bb831e30fa2cc13e24",
+"forma": [
+2764,
+1999,
+3
+],
+"mono": false,
+"no_arquivo": "68543707c117976315732640",
+"folha_pt": [
+479.76,
+663.36
+]
+}
+],
+"s": 3.08
+},
+"boecio_p003:c32": {
+"paginas": [
+{
+"soma": "ed8a655a9ad2fa25a39e5687",
+"forma": [
+1657,
+1273,
+3
+],
+"mono": false,
+"no_arquivo": "2e0a3d95e5f99f3ac3a4c04b",
+"folha_pt": [
+305.52,
+397.68
+]
+}
+],
+"s": 0.33
+},
+"boecio_p007:c33": {
+"paginas": [
+{
+"soma": "0984d009ef9d70258d3e30f1",
+"forma": [
+1457,
+519,
+3
+],
+"mono": false,
+"no_arquivo": "042fe03c0adc51c8252e714b",
+"folha_pt": [
+124.56,
+349.68
+]
+}
+],
+"s": 1.58
+},
+"boecio_p008:c34": {
+"paginas": [
+{
+"soma": "81de318a9f181f8cae64d059",
+"forma": [
+1535,
+608,
+3
+],
+"mono": false,
+"no_arquivo": "a0e38b7bc2ade0a79616d22c",
+"folha_pt": [
+145.92,
+368.4
+]
+}
+],
+"s": 0.67
+},
+"boecio_p022:c35": {
+"paginas": [
+{
+"soma": "715e45351d71edd1947ee269",
+"forma": [
+1511,
+528,
+3
+],
+"mono": false,
+"no_arquivo": "68e22cbeb6dc7777ce7b7573",
+"folha_pt": [
+126.72,
+362.64
+]
+}
+],
+"s": 0.38
+},
+"opusmajus_p011:c36": {
+"paginas": [
+{
+"soma": "492913e9b3696c40a46c4d95",
+"forma": [
+2441,
+742,
+3
+],
+"mono": false,
+"no_arquivo": "0c315fca430164acb4af19a6",
+"folha_pt": [
+178.08,
+585.84
+]
+}
+],
+"s": 2.31
+},
+"opusmajus_p003:c00": {
+"paginas": [
+{
+"soma": "8d14650b449449967e7935de",
+"forma": [
+2774,
+1725,
+3
+],
+"mono": false,
+"no_arquivo": "ef52759fcba1b7879a8f6112",
+"folha_pt": [
+414.0,
+665.76
+]
+}
+],
+"s": 1.89
+},
+"opusmajus_p020:c01": {
+"paginas": [
+{
+"soma": "3c20709b46b113dcfbcb1e1c",
+"forma": [
+2050,
+1211
+],
+"mono": false,
+"no_arquivo": "5ff1ba6da1d0f6fd881f25ec",
+"folha_pt": [
+290.64,
+492.0
+]
+}
+],
+"s": 2.24
+},
+"opusmajus_p165:c02": {
+"paginas": [
+{
+"soma": "71bb311e6e2c6d19f8b036ab",
+"forma": [
+2244,
+1269,
+3
+],
+"mono": false,
+"no_arquivo": "fd05b5292c30900ce9fa7c6f",
+"folha_pt": [
+304.56,
+538.56
+]
+}
+],
+"s": 2.56
+},
+"opusmajus_p256:c03": {
+"paginas": [
+{
+"soma": "7b9fcda20a19f31dcbd6b378",
+"forma": [
+1726,
+2295,
+3
+],
+"mono": false,
+"no_arquivo": "eacc845fb6c73a22f8599b2e",
+"folha_pt": [
+550.8,
+414.24
+]
+}
+],
+"s": 3.46
+},
+"palatino_p005:c10": {
+"paginas": [
+{
+"soma": "896c409fd2f7888bee96c5fd",
+"forma": [
+1378,
+2351,
+3
+],
+"mono": false,
+"no_arquivo": "133b97dbd54853f074d21e92",
+"folha_pt": [
+564.24,
+330.72
+]
+}
+],
+"s": 3.72
+},
+"palatino_p007:c11": {
+"paginas": [
+{
+"soma": "c8db5e55709cb358628e1ff6",
+"forma": [
+1755,
+613,
+3
+],
+"mono": false,
+"no_arquivo": "230ea107e5bd87de6bce152f",
+"folha_pt": [
+147.12,
+421.2
+]
+}
+],
+"s": 2.23
+},
+"palatino_p009:c12": {
+"paginas": [
+{
+"soma": "671ddcbf0912e612fa347fbc",
+"forma": [
+2208,
+1447
+],
+"mono": true,
+"no_arquivo": "b8eeea2e5c78c1a1e43ae295",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 3.69
+},
+"palatino_p010:c13": {
+"paginas": [
+{
+"soma": "df82d6111d810fd842f30d76",
+"forma": [
+1426,
+1064,
+3
+],
+"mono": false,
+"no_arquivo": "88788b9492d27bd524b0b169",
+"folha_pt": [
+255.36,
+342.24
+]
+}
+],
+"s": 3.04
+},
+"palatino_p057:c14": {
+"paginas": [
+{
+"soma": "fb3c547c71709faa9bd855b2",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "c8e7ae90face0b9cf0218807",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 1.52
+},
+"palatino_p066:c15": {
+"paginas": [
+{
+"soma": "013d0b5a62f1c25f949ad101",
+"forma": [
+1951,
+732,
+3
+],
+"mono": false,
+"no_arquivo": "589813851950810f61fea2e3",
+"folha_pt": [
+175.68,
+468.24
+]
+}
+],
+"s": 2.77
+},
+"palatino_p067:c16": {
+"paginas": [
+{
+"soma": "d39487c3c33aad465ae8166d",
+"forma": [
+1391,
+2135
+],
+"mono": true,
+"no_arquivo": "b8a0470f6ce98fc7bea853d0",
+"folha_pt": [
+512.4,
+333.84
+]
+}
+],
+"s": 2.43
+},
+"marial_p007:c17": {
+"paginas": [
+{
+"soma": "333a51b2f9a2b31060a885fe",
+"forma": [
+3905,
+1488,
+3
+],
+"mono": false,
+"no_arquivo": "c3197c15dedcffc4967ee06f",
+"folha_pt": [
+357.12,
+937.2
+]
+}
+],
+"s": 2.0
+},
+"graduale_p221:c18": {
+"paginas": [
+{
+"soma": "dd1941f6a7f6fbdc4013ebd0",
+"forma": [
+3522,
+2421,
+3
+],
+"mono": false,
+"no_arquivo": "9b1348506d7393843eb9996b",
+"folha_pt": [
+581.04,
+845.28
+]
+}
+],
+"s": 6.11
+},
+"graduale_p222:c19": {
+"paginas": [
+{
+"soma": "92066e34abef931a5f8ce4d9",
+"forma": [
+5817,
+2033,
+3
+],
+"mono": false,
+"no_arquivo": "91b6157b0ca96299cebee638",
+"folha_pt": [
+487.92,
+1396.08
+]
+}
+],
+"s": 4.81
+},
+"graduale_p223:c20": {
+"paginas": [
+{
+"soma": "3d00c57ac7db5acdd300d224",
+"forma": [
+4655,
+1857,
+3
+],
+"mono": false,
+"no_arquivo": "e0ca43cc7c4593458924030b",
+"folha_pt": [
+445.68,
+1117.2
+]
+}
+],
+"s": 4.59
+},
+"horas_p011:c21": {
+"paginas": [
+{
+"soma": "879b319f42616effaca6efdc",
+"forma": [
+5285,
+1724,
+3
+],
+"mono": false,
+"no_arquivo": "bcf533e2ad9d85a3a214ca5a",
+"folha_pt": [
+413.76,
+1268.4
+]
+}
+],
+"s": 1.17
+},
+"horas_p013:c22": {
+"paginas": [
+{
+"soma": "e35c66d988cf38c4d65a6fc3",
+"forma": [
+5447,
+2071,
+3
+],
+"mono": false,
+"no_arquivo": "333a475926d19ef81e23be02",
+"folha_pt": [
+497.04,
+1307.28
+]
+}
+],
+"s": 4.91
+},
+"horas_p014:c23": {
+"paginas": [
+{
+"soma": "d10f3f841e9015d49ab8a513",
+"forma": [
+3755,
+5379,
+3
+],
+"mono": false,
+"no_arquivo": "1f495a4be2d58ce18a85f511",
+"folha_pt": [
+1290.96,
+901.2
+]
+}
+],
+"s": 0.68
+},
+"horas_p026:c24": {
+"paginas": [
+{
+"soma": "a182de0ae32509664097161a",
+"forma": [
+6506,
+4503,
+3
+],
+"mono": false,
+"no_arquivo": "852c3b4f69c96efd151190bd",
+"folha_pt": [
+1080.72,
+1561.44
+]
+}
+],
+"s": 18.84
+},
+"horas_p027:c25": {
+"paginas": [
+{
+"soma": "a5292da2f482c223fd064751",
+"forma": [
+5512,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "f443cd73ad69ea35f3daa5bb",
+"folha_pt": [
+937.2,
+1322.88
+]
+}
+],
+"s": 10.57
+},
+"horas_p047:c26": {
+"paginas": [
+{
+"soma": "85325a8b20b228d33a840cb9",
+"forma": [
+3755,
+2695,
+3
+],
+"mono": false,
+"no_arquivo": "d1ca04d9fb1a148fe27abc79",
+"folha_pt": [
+646.8,
+901.2
+]
+}
+],
+"s": 3.14
+},
+"escola_p007:c27": {
+"paginas": [
+{
+"soma": "2c7787cdb686721c0fa9d620",
+"forma": [
+1874,
+1347,
+3
+],
+"mono": false,
+"no_arquivo": "c7e562e162cbc90d821e5024",
+"folha_pt": [
+323.28,
+449.76
+]
+}
+],
+"s": 2.18
+},
+"escola_p035:c28": {
+"paginas": [
+{
+"soma": "0128f8871ebb50b8f53dba07",
+"forma": [
+3091,
+2193,
+3
+],
+"mono": false,
+"no_arquivo": "ca4b9ec0f8deb79170c4ca9d",
+"folha_pt": [
+526.32,
+741.84
+]
+}
+],
+"s": 3.5
+},
+"siebmacher_p007:c29": {
+"paginas": [
+{
+"soma": "121ef8a94020d8477fbfbc99",
+"forma": [
+1781,
+1520,
+3
+],
+"mono": false,
+"no_arquivo": "d8202bd5fec81d71a11d4346",
+"folha_pt": [
+364.8,
+427.44
+]
+}
+],
+"s": 3.38
+},
+"siebmacher_p009:c30": {
+"paginas": [
+{
+"soma": "84c3d2f3f93e563bd79e31bb",
+"forma": [
+1402,
+1065,
+3
+],
+"mono": false,
+"no_arquivo": "60fdef40b804cb0f05cc0d9f",
+"folha_pt": [
+255.6,
+336.48
+]
+}
+],
+"s": 1.31
+},
+"rhetorica_p018:c31": {
+"paginas": [
+{
+"soma": "491ea3d1bdc5ef720b88c45a",
+"forma": [
+2764,
+1999
+],
+"mono": true,
+"no_arquivo": "90bdce58eeb01c4df339387f",
+"folha_pt": [
+479.76,
+663.36
+]
+}
+],
+"s": 2.99
+},
+"rhetorica_p073:c32": {
+"paginas": [
+{
+"soma": "d59cd08669a2872c6aa7408a",
+"forma": [
+2764,
+1999,
+3
+],
+"mono": false,
+"no_arquivo": "6ab6b8c28a118a1f892a48d2",
+"folha_pt": [
+479.76,
+663.36
+]
+}
+],
+"s": 2.6
+},
+"boecio_p003:c33": {
+"paginas": [
+{
+"soma": "f4a275319478317d77ca2f98",
+"forma": [
+1451,
+518,
+3
+],
+"mono": false,
+"no_arquivo": "d7e0c469fd12abd9537dd6c0",
+"folha_pt": [
+124.32,
+348.24
+]
+}
+],
+"s": 1.45
+},
+"boecio_p007:c34": {
+"paginas": [
+{
+"soma": "a05c888adcdd518e1dd6429d",
+"forma": [
+1553,
+621,
+3
+],
+"mono": false,
+"no_arquivo": "e5202159fc0768fd4339c1ee",
+"folha_pt": [
+149.04,
+372.72
+]
+}
+],
+"s": 0.66
+},
+"boecio_p008:c35": {
+"paginas": [
+{
+"soma": "5fe1adbab6aca23c3b172a03",
+"forma": [
+1527,
+517,
+3
+],
+"mono": false,
+"no_arquivo": "1d7036ec40d63856b149e383",
+"folha_pt": [
+124.08,
+366.48
+]
+}
+],
+"s": 0.34
+},
+"boecio_p022:c36": {
+"paginas": [
+{
+"soma": "1eda3d7c94208e3ef498aa71",
+"forma": [
+1330,
+454,
+3
+],
+"mono": false,
+"no_arquivo": "1b78339b82fb8b783d5ab525",
+"folha_pt": [
+108.96,
+319.2
+]
+}
+],
+"s": 0.49
+},
+"opusmajus_p011:c00": {
+"paginas": [
+{
+"soma": "fb7dad3bdfcc9809cb0cf8a2",
+"forma": [
+2112,
+1270,
+3
+],
+"mono": false,
+"no_arquivo": "ce1f9a3edb2374aaf51aecfa",
+"folha_pt": [
+304.8,
+506.88
+]
+}
+],
+"s": 1.77
+},
+"opusmajus_p003:c01": {
+"paginas": [
+{
+"soma": "e11eb7be3790e65b916f5c41",
+"forma": [
+2774,
+1725
+],
+"mono": true,
+"no_arquivo": "662f1f7e2d00ef90c2394ad6",
+"folha_pt": [
+414.0,
+665.76
+]
+}
+],
+"s": 1.44
+},
+"opusmajus_p020:c02": {
+"paginas": [
+{
+"soma": "d1746da0fe540762d4a970ec",
+"forma": [
+2050,
+1211,
+3
+],
+"mono": false,
+"no_arquivo": "ef0074518e45bee64aed20d0",
+"folha_pt": [
+290.64,
+492.0
+]
+}
+],
+"s": 3.83
+},
+"opusmajus_p165:c03": {
+"paginas": [
+{
+"soma": "78608f4f1261b2cb1cdfaa02",
+"forma": [
+2244,
+1269,
+3
+],
+"mono": false,
+"no_arquivo": "2e1ee7a817e7d41ea1846480",
+"folha_pt": [
+304.56,
+538.56
+]
+}
+],
+"s": 2.63
+},
+"opusmajus_p256:c04": {
+"paginas": [
+{
+"soma": "3e7aeed20c501d7a323d7b93",
+"forma": [
+1726,
+2295,
+3
+],
+"mono": false,
+"no_arquivo": "b6fcd3e443bb774613bf3b4a",
+"folha_pt": [
+550.8,
+414.24
+]
+}
+],
+"s": 3.21
+},
+"palatino_p005:c11": {
+"paginas": [
+{
+"soma": "3ba7d031b24d915681bc1503",
+"forma": [
+2239,
+560,
+3
+],
+"mono": false,
+"no_arquivo": "a00cd0f3818cb5b6325ced69",
+"folha_pt": [
+134.4,
+537.36
+]
+}
+],
+"s": 2.24
+},
+"palatino_p007:c12": {
+"paginas": [
+{
+"soma": "502502f4375d15b838677daf",
+"forma": [
+2208,
+1447
+],
+"mono": true,
+"no_arquivo": "5a8a86e8e9a56908cbee5ed4",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 3.48
+},
+"palatino_p009:c13": {
+"paginas": [
+{
+"soma": "cf455d6862bdd5c4b338cd2b",
+"forma": [
+1423,
+1064,
+3
+],
+"mono": false,
+"no_arquivo": "4fea20a1d04f4ff30fb58953",
+"folha_pt": [
+255.36,
+341.52
+]
+}
+],
+"s": 2.69
+},
+"palatino_p010:c14": {
+"paginas": [
+{
+"soma": "17c2f3d430b3c0c2af801013",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "9be1a3b4c6ccf827268dbdb5",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 1.75
+},
+"palatino_p057:c15": {
+"paginas": [
+{
+"soma": "de15bcdefffe5cb613321ba9",
+"forma": [
+2031,
+789,
+3
+],
+"mono": false,
+"no_arquivo": "4b6b0b8ebe8b9a67890eb124",
+"folha_pt": [
+189.36,
+487.44
+]
+}
+],
+"s": 2.64
+},
+"palatino_p066:c16": {
+"paginas": [
+{
+"soma": "24b606586d72b1492116d831",
+"forma": [
+1391,
+2135
+],
+"mono": true,
+"no_arquivo": "81bd0e44cb7a0c4462f02f08",
+"folha_pt": [
+512.4,
+333.84
+]
+}
+],
+"s": 2.41
+},
+"palatino_p067:c17": {
+"paginas": [
+{
+"soma": "e2b8263e9bc4f279af8de915",
+"forma": [
+2208,
+724,
+3
+],
+"mono": false,
+"no_arquivo": "15bc74c3efc622a4dee7c948",
+"folha_pt": [
+173.76,
+529.92
+]
+}
+],
+"s": 0.84
+},
+"marial_p007:c18": {
+"paginas": [
+{
+"soma": "798c9721505e6547abecbe3d",
+"forma": [
+2618,
+1679,
+3
+],
+"mono": false,
+"no_arquivo": "e9de7cfeab3cf2f341a89b88",
+"folha_pt": [
+402.96,
+628.32
+]
+}
+],
+"s": 4.03
+},
+"graduale_p221:c19": {
+"paginas": [
+{
+"soma": "8a3a2b8a7364acb10591f272",
+"forma": [
+5631,
+2004,
+3
+],
+"mono": false,
+"no_arquivo": "152a637e9ad3ba1a30dccdb6",
+"folha_pt": [
+480.96,
+1351.44
+]
+}
+],
+"s": 4.55
+},
+"graduale_p222:c20": {
+"paginas": [
+{
+"soma": "003f7f09c5679efe2797d838",
+"forma": [
+3614,
+1309,
+3
+],
+"mono": false,
+"no_arquivo": "c2d87f8daf8c424622eef958",
+"folha_pt": [
+314.16,
+867.36
+]
+}
+],
+"s": 3.31
+},
+"graduale_p223:c21": {
+"paginas": [
+{
+"soma": "7983ee590e8cd6a29b56d131",
+"forma": [
+4171,
+1468,
+3
+],
+"mono": false,
+"no_arquivo": "e115768fce9f76c97bddfd70",
+"folha_pt": [
+352.32,
+1001.04
+]
+}
+],
+"s": 2.4
+},
+"horas_p011:c22": {
+"paginas": [
+{
+"soma": "ba47182f0a3bce041e7106f3",
+"forma": [
+5420,
+2071,
+3
+],
+"mono": false,
+"no_arquivo": "9bf1d2eb99405afa6962bade",
+"folha_pt": [
+497.04,
+1300.8
+]
+}
+],
+"s": 6.02
+},
+"horas_p013:c23": {
+"paginas": [
+{
+"soma": "fe5514697b7b3f28707d09ef",
+"forma": [
+3755,
+5207,
+3
+],
+"mono": false,
+"no_arquivo": "c94484e66aaa9abcd23b383d",
+"folha_pt": [
+1249.68,
+901.2
+]
+}
+],
+"s": 0.65
+},
+"horas_p014:c24": {
+"paginas": [
+{
+"soma": "315177c1fac1e53462942e4f",
+"forma": [
+6373,
+4503,
+3
+],
+"mono": false,
+"no_arquivo": "6052d9c73a64bf01a9505d2d",
+"folha_pt": [
+1080.72,
+1529.52
+]
+}
+],
+"s": 17.7
+},
+"horas_p026:c25": {
+"paginas": [
+{
+"soma": "158893777a7edf0c6b97421a",
+"forma": [
+5739,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "03b062156580095322492ea8",
+"folha_pt": [
+937.2,
+1377.36
+]
+}
+],
+"s": 12.24
+},
+"horas_p027:c26": {
+"paginas": [
+{
+"soma": "8dac7f20639acc6aac0ad1f7",
+"forma": [
+3755,
+2636,
+3
+],
+"mono": false,
+"no_arquivo": "c849fed951bd40d77b3eae9d",
+"folha_pt": [
+632.64,
+901.2
+]
+}
+],
+"s": 3.64
+},
+"horas_p047:c27": {
+"paginas": [
+{
+"soma": "827de4f3be36c8e82b9da7ee",
+"forma": [
+3755,
+2695,
+3
+],
+"mono": false,
+"no_arquivo": "9ecc986c39895ed0acadc55a",
+"folha_pt": [
+646.8,
+901.2
+]
+}
+],
+"s": 7.2
+},
+"escola_p007:c28": {
+"paginas": [
+{
+"soma": "3579452ef2afdc9f12f58d54",
+"forma": [
+3236,
+2190,
+3
+],
+"mono": false,
+"no_arquivo": "d97571de4f0a228a6ea64ccf",
+"folha_pt": [
+525.6,
+776.64
+]
+}
+],
+"s": 3.28
+},
+"escola_p035:c29": {
+"paginas": [
+{
+"soma": "923f5b3b97df1b945067dc61",
+"forma": [
+2393,
+3382,
+3
+],
+"mono": false,
+"no_arquivo": "1709d00e285ce84c601d1acf",
+"folha_pt": [
+811.68,
+574.32
+]
+}
+],
+"s": 8.04
+},
+"siebmacher_p007:c30": {
+"paginas": [
+{
+"soma": "bfa7ee728fc6cec0de03bbff",
+"forma": [
+1402,
+1067,
+3
+],
+"mono": false,
+"no_arquivo": "6d9aa7356c592d507f5da15a",
+"folha_pt": [
+256.08,
+336.48
+]
+}
+],
+"s": 1.29
+},
+"siebmacher_p009:c31": {
+"paginas": [
+{
+"soma": "06739a23bb971f634d5da302",
+"forma": [
+1402,
+1895
+],
+"mono": true,
+"no_arquivo": "3fc6be66b22091b498563297",
+"folha_pt": [
+454.8,
+336.48
+]
+}
+],
+"s": 1.81
+},
+"rhetorica_p018:c32": {
+"paginas": [
+{
+"soma": "dff75ef06a5133eb2935a425",
+"forma": [
+2764,
+1999,
+3
+],
+"mono": false,
+"no_arquivo": "b95a9566491e6e9da7989a43",
+"folha_pt": [
+479.76,
+663.36
+]
+}
+],
+"s": 2.72
+},
+"rhetorica_p073:c33": {
+"paginas": [
+{
+"soma": "a6818c8eda1691eade142d1e",
+"forma": [
+2336,
+734,
+3
+],
+"mono": false,
+"no_arquivo": "4b95773231e062ccc63107ce",
+"folha_pt": [
+176.16,
+560.64
+]
+}
+],
+"s": 3.06
+},
+"boecio_p003:c34": {
+"paginas": [
+{
+"soma": "3c7c37a78b90784590a277a7",
+"forma": [
+523,
+641,
+3
+],
+"mono": false,
+"no_arquivo": "fadbb926104b8338b59db725",
+"folha_pt": [
+153.84,
+125.52
+]
+}
+],
+"s": 0.44
+},
+"boecio_p007:c35": {
+"paginas": [
+{
+"soma": "427403c0d52f4d8f0d5649bb",
+"forma": [
+1544,
+526,
+3
+],
+"mono": false,
+"no_arquivo": "1295c8f7db8f45798cb5ecab",
+"folha_pt": [
+126.24,
+370.56
+]
+}
+],
+"s": 0.42
+},
+"boecio_p008:c36": {
+"paginas": [
+{
+"soma": "a1f582069c4c02f99b82c5d1",
+"forma": [
+1344,
+444,
+3
+],
+"mono": false,
+"no_arquivo": "fd7c942ad5f590dc52f3c325",
+"folha_pt": [
+106.56,
+322.56
+]
+}
+],
+"s": 0.74
+},
+"boecio_p022:c00": {
+"paginas": [
+{
+"soma": "7f5cb6e407a7779e2cba9811",
+"forma": [
+1435,
+977,
+3
+],
+"mono": false,
+"no_arquivo": "e0636dc9564c1dd558266fb4",
+"folha_pt": [
+234.48,
+344.4
+]
+}
+],
+"s": 1.13
+},
+"opusmajus_p011:c01": {
+"paginas": [
+{
+"soma": "899c96cd2dae8d0f36bd9213",
+"forma": [
+2112,
+1270
+],
+"mono": true,
+"no_arquivo": "77ab5614b886eb507f6b9c10",
+"folha_pt": [
+304.8,
+506.88
+]
+}
+],
+"s": 2.04
+},
+"opusmajus_p003:c02": {
+"paginas": [
+{
+"soma": "afe9680a9cffc6238b64c4b6",
+"forma": [
+2774,
+1725,
+3
+],
+"mono": false,
+"no_arquivo": "9a81c02b7efbfd79deb23e9a",
+"folha_pt": [
+414.0,
+665.76
+]
+}
+],
+"s": 2.53
+},
+"opusmajus_p020:c03": {
+"paginas": [
+{
+"soma": "f1e453b8451ed663195e6a11",
+"forma": [
+2050,
+1211,
+3
+],
+"mono": false,
+"no_arquivo": "539279fd589f66a761f1bf96",
+"folha_pt": [
+290.64,
+492.0
+]
+}
+],
+"s": 4.51
+},
+"opusmajus_p165:c04": {
+"paginas": [
+{
+"soma": "4541a922cea471dc48bbd94f",
+"forma": [
+2244,
+1268,
+3
+],
+"mono": false,
+"no_arquivo": "0d7893bb84d16d8ef8c270ea",
+"folha_pt": [
+304.32,
+538.56
+]
+}
+],
+"s": 3.02
+},
+"opusmajus_p256:c05": {
+"paginas": [
+{
+"soma": "52d493d3f075128145e5c163",
+"forma": [
+1726,
+2295
+],
+"mono": true,
+"no_arquivo": "b320b7880a4155cd57f237a9",
+"folha_pt": [
+550.8,
+414.24
+]
+}
+],
+"s": 3.53
+},
+"palatino_p005:c12": {
+"paginas": [
+{
+"soma": "43dd51376114724cf22315b6",
+"forma": [
+2208,
+1447,
+3
+],
+"mono": false,
+"no_arquivo": "c358be9d71265b3c7cecc83b",
+"folha_pt": [
+347.28,
+529.92
+]
+}
+],
+"s": 5.32
+},
+"palatino_p007:c13": {
+"paginas": [
+{
+"soma": "42924728d409b8c451238a2a",
+"forma": [
+1335,
+1064,
+3
+],
+"mono": false,
+"no_arquivo": "05de152ca715d097a1162dba",
+"folha_pt": [
+255.36,
+320.4
+]
+}
+],
+"s": 3.39
+},
+"palatino_p009:c14": {
+"paginas": [
+{
+"soma": "71f9939e86d6de84e584e0ef",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "1bafbe9b10e9f369d6f08552",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 2.64
+},
+"palatino_p010:c15": {
+"paginas": [
+{
+"soma": "be6fe3357fbe6edde550cdc7",
+"forma": [
+1923,
+741,
+3
+],
+"mono": false,
+"no_arquivo": "3a8ca6e4df1d3050d3def61c",
+"folha_pt": [
+177.84,
+461.52
+]
+}
+],
+"s": 4.48
+},
+"palatino_p057:c16": {
+"paginas": [
+{
+"soma": "06dbbaaa81218f094eb210cc",
+"forma": [
+1391,
+2135
+],
+"mono": true,
+"no_arquivo": "bba1aae2d92b8d782ce1f644",
+"folha_pt": [
+512.4,
+333.84
+]
+}
+],
+"s": 2.61
+},
+"palatino_p066:c17": {
+"paginas": [
+{
+"soma": "f8058c7f51a6be70e5c47c39",
+"forma": [
+2208,
+724,
+3
+],
+"mono": false,
+"no_arquivo": "605b721d442a0fede2907f10",
+"folha_pt": [
+173.76,
+529.92
+]
+}
+],
+"s": 1.09
+},
+"palatino_p067:c18": {
+"paginas": [
+{
+"soma": "5c9f92207e505400d29f5b77",
+"forma": [
+1273,
+949,
+3
+],
+"mono": false,
+"no_arquivo": "c50ddde16608aa8a77aa21db",
+"folha_pt": [
+227.76,
+305.52
+]
+}
+],
+"s": 3.09
+},
+"marial_p007:c19": {
+"paginas": [
+{
+"soma": "ddbef634440bf6f4c5716d40",
+"forma": [
+3951,
+1499,
+3
+],
+"mono": false,
+"no_arquivo": "0fe5d5d098bde51e578a35d5",
+"folha_pt": [
+359.76,
+948.24
+]
+}
+],
+"s": 3.43
+},
+"graduale_p221:c20": {
+"paginas": [
+{
+"soma": "ef80321b77bbfe6f72c7788e",
+"forma": [
+3484,
+1554,
+3
+],
+"mono": false,
+"no_arquivo": "c84075d3ec45c46ac890435f",
+"folha_pt": [
+372.96,
+836.16
+]
+}
+],
+"s": 3.86
+},
+"graduale_p222:c21": {
+"paginas": [
+{
+"soma": "7eb5659f5436aaf96f440cd9",
+"forma": [
+4128,
+1079,
+3
+],
+"mono": false,
+"no_arquivo": "2f5b61bbae0a939814d83fc8",
+"folha_pt": [
+258.96,
+990.72
+]
+}
+],
+"s": 1.91
+},
+"graduale_p223:c22": {
+"paginas": [
+{
+"soma": "ef7c9573ff9cac60645c1e35",
+"forma": [
+5073,
+1956,
+3
+],
+"mono": false,
+"no_arquivo": "d0cd65309f073d004673a37b",
+"folha_pt": [
+469.44,
+1217.52
+]
+}
+],
+"s": 4.53
+},
+"horas_p011:c23": {
+"paginas": [
+{
+"soma": "ec2abb2ab358d15ecdfafaa2",
+"forma": [
+3755,
+5182,
+3
+],
+"mono": false,
+"no_arquivo": "19de5e6e8f74169b81f5f7e9",
+"folha_pt": [
+1243.68,
+901.2
+]
+}
+],
+"s": 0.62
+},
+"horas_p013:c24": {
+"paginas": [
+{
+"soma": "7f858cbb84c84fb14838b1b7",
+"forma": [
+6173,
+4503,
+3
+],
+"mono": false,
+"no_arquivo": "8ec397854ff35ea45426aac1",
+"folha_pt": [
+1080.72,
+1481.52
+]
+}
+],
+"s": 20.95
+},
+"horas_p014:c25": {
+"paginas": [
+{
+"soma": "7e8313d18a3b5cf4fd3ca4e8",
+"forma": [
+5623,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "ed431381cf9b27aa587ab5e5",
+"folha_pt": [
+937.2,
+1349.52
+]
+}
+],
+"s": 17.98
+},
+"horas_p026:c26": {
+"paginas": [
+{
+"soma": "02a320ba69c6a52c44dd17cc",
+"forma": [
+3755,
+2747,
+3
+],
+"mono": false,
+"no_arquivo": "5b9bbecae9f2f1b0edd963a7",
+"folha_pt": [
+659.28,
+901.2
+]
+}
+],
+"s": 4.45
+},
+"horas_p027:c27": {
+"paginas": [
+{
+"soma": "dcbec3afa7eb5553a3521f62",
+"forma": [
+3755,
+2636,
+3
+],
+"mono": false,
+"no_arquivo": "6b96962668513cfbb829d550",
+"folha_pt": [
+632.64,
+901.2
+]
+}
+],
+"s": 7.93
+},
+"horas_p047:c28": {
+"paginas": [
+{
+"soma": "d37e818a361d795411b58efd",
+"forma": [
+5837,
+3698,
+3
+],
+"mono": false,
+"no_arquivo": "632e0e3f9482b28f08718e6e",
+"folha_pt": [
+887.52,
+1400.88
+]
+}
+],
+"s": 12.42
+},
+"escola_p007:c29": {
+"paginas": [
+{
+"soma": "2c0c819677f8c9110177381e",
+"forma": [
+2248,
+3370,
+3
+],
+"mono": false,
+"no_arquivo": "203c5bf6526a26affbaebf1f",
+"folha_pt": [
+808.8,
+539.52
+]
+}
+],
+"s": 9.32
+},
+"escola_p035:c30": {
+"paginas": [
+{
+"soma": "61882a0ec752e3e1cad026cf",
+"forma": [
+3264,
+1373,
+3
+],
+"mono": false,
+"no_arquivo": "11cb5a42c6128861d1877944",
+"folha_pt": [
+329.52,
+783.36
+]
+}
+],
+"s": 1.84
+},
+"siebmacher_p007:c31": {
+"paginas": [
+{
+"soma": "cf31a8e0f43a6fbb202fb511",
+"forma": [
+1402,
+1899
+],
+"mono": true,
+"no_arquivo": "ca3ecb63c30e9bd276818a4c",
+"folha_pt": [
+455.76,
+336.48
+]
+}
+],
+"s": 2.37
+},
+"siebmacher_p009:c32": {
+"paginas": [
+{
+"soma": "8f2f14969cde77635241daed",
+"forma": [
+1402,
+1895,
+3
+],
+"mono": false,
+"no_arquivo": "8e78b9118147d8cc9a7aafcc",
+"folha_pt": [
+454.8,
+336.48
+]
+}
+],
+"s": 2.6
+},
+"rhetorica_p018:c33": {
+"paginas": [
+{
+"soma": "723a10a312971caa55955ab4",
+"forma": [
+2254,
+880,
+3
+],
+"mono": false,
+"no_arquivo": "8b91f172faa612c3c6470537",
+"folha_pt": [
+211.2,
+540.96
+]
+}
+],
+"s": 3.67
+},
+"rhetorica_p073:c34": {
+"paginas": [
+{
+"soma": "64b8703636b7d8b4f73d7898",
+"forma": [
+2291,
+1117,
+3
+],
+"mono": false,
+"no_arquivo": "4d66fbb494115ef24b78b7ec",
+"folha_pt": [
+268.08,
+549.84
+]
+}
+],
+"s": 3.74
+},
+"boecio_p003:c35": {
+"paginas": [
+{
+"soma": "88363dcedaad35ec533f3a98",
+"forma": [
+1539,
+518,
+3
+],
+"mono": false,
+"no_arquivo": "8cbbd13ee12beecdbe8c125c",
+"folha_pt": [
+124.32,
+369.36
+]
+}
+],
+"s": 0.35
+},
+"boecio_p007:c36": {
+"paginas": [
+{
+"soma": "3c4b5a60efcfe883c07854ff",
+"forma": [
+1358,
+452,
+3
+],
+"mono": false,
+"no_arquivo": "b1b8b5374e18b8c617ef7e16",
+"folha_pt": [
+108.48,
+325.92
+]
+}
+],
+"s": 1.13
+},
+"boecio_p008:c00": {
+"paginas": [
+{
+"soma": "5a8a1a961b9610e8aca31cc8",
+"forma": [
+1459,
+1034,
+3
+],
+"mono": false,
+"no_arquivo": "a83a56ebd9dedf282fe118b9",
+"folha_pt": [
+248.16,
+350.16
+]
+}
+],
+"s": 1.29
+},
+"boecio_p022:c01": {
+"paginas": [
+{
+"soma": "ba9d494a2be7c9d799ebc72e",
+"forma": [
+1435,
+977
+],
+"mono": true,
+"no_arquivo": "c58206e22f8473faafaf9cbd",
+"folha_pt": [
+234.48,
+344.4
+]
+}
+],
+"s": 1.18
+},
+"opusmajus_p011:c02": {
+"paginas": [
+{
+"soma": "31e9eaa21849eddeff7f2a34",
+"forma": [
+2112,
+1270,
+3
+],
+"mono": false,
+"no_arquivo": "3d8699feadb3d8351bea4f18",
+"folha_pt": [
+304.8,
+506.88
+]
+}
+],
+"s": 3.65
+},
+"opusmajus_p003:c03": {
+"paginas": [
+{
+"soma": "c3852a549722e8e609dd2133",
+"forma": [
+2774,
+1725,
+3
+],
+"mono": false,
+"no_arquivo": "77a6fadcc7260c98418d1c09",
+"folha_pt": [
+414.0,
+665.76
+]
+}
+],
+"s": 3.55
+},
+"opusmajus_p020:c04": {
+"paginas": [
+{
+"soma": "b8f1ebdbb04fb0b15e25f96f",
+"forma": [
+2050,
+1211,
+3
+],
+"mono": false,
+"no_arquivo": "4f23b58ab86f4170cd3b0356",
+"folha_pt": [
+290.64,
+492.0
+]
+}
+],
+"s": 3.99
+},
+"opusmajus_p165:c05": {
+"paginas": [
+{
+"soma": "5276f8b7c7e6159d8e07d6c1",
+"forma": [
+2244,
+1269
+],
+"mono": true,
+"no_arquivo": "20577b0f1532d31fd5fc5d0a",
+"folha_pt": [
+304.56,
+538.56
+]
+}
+],
+"s": 3.27
+},
+"opusmajus_p256:c06": {
+"paginas": [
+{
+"soma": "16a668305e85744fbe198f00",
+"forma": [
+2193,
+1467,
+3
+],
+"mono": false,
+"no_arquivo": "2e5eed0d9beb80792bd8945a",
+"folha_pt": [
+352.08,
+526.32
+]
+}
+],
+"s": 5.01
+},
+"palatino_p005:c13": {
+"paginas": [
+{
+"soma": "ea75e67150b3e7d94ae097bd",
+"forma": [
+1264,
+1276,
+3
+],
+"mono": false,
+"no_arquivo": "7a60c38650292008cc3c8744",
+"folha_pt": [
+306.24,
+303.36
+]
+}
+],
+"s": 4.18
+},
+"palatino_p007:c14": {
+"paginas": [
+{
+"soma": "4cd39c80072253f35d9e29b7",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "64f601bc02ae439789404c99",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 2.33
+},
+"palatino_p009:c15": {
+"paginas": [
+{
+"soma": "1c190f72235d78918d170f33",
+"forma": [
+1969,
+892,
+3
+],
+"mono": false,
+"no_arquivo": "b2ae836ee8141ec9916fa254",
+"folha_pt": [
+214.08,
+472.56
+]
+}
+],
+"s": 4.04
+},
+"palatino_p010:c16": {
+"paginas": [
+{
+"soma": "d8d4796b14f5001694acf45c",
+"forma": [
+1391,
+2135
+],
+"mono": false,
+"no_arquivo": "aae789aa6a284f096e07f955",
+"folha_pt": [
+512.4,
+333.84
+]
+}
+],
+"s": 4.05
+},
+"palatino_p057:c17": {
+"paginas": [
+{
+"soma": "ca3cf6244daad4c5b85f3bd3",
+"forma": [
+2208,
+724,
+3
+],
+"mono": false,
+"no_arquivo": "697d94f861d30ebcf5f76007",
+"folha_pt": [
+173.76,
+529.92
+]
+}
+],
+"s": 1.28
+},
+"palatino_p066:c18": {
+"paginas": [
+{
+"soma": "83e878d04ce26d801a43afe7",
+"forma": [
+1273,
+949,
+3
+],
+"mono": false,
+"no_arquivo": "54668226ad538ddde2adad15",
+"folha_pt": [
+227.76,
+305.52
+]
+}
+],
+"s": 3.06
+},
+"palatino_p067:c19": {
+"paginas": [
+{
+"soma": "4a6aab1dd0d1f33fa728cc5c",
+"forma": [
+2208,
+747,
+3
+],
+"mono": false,
+"no_arquivo": "a0904a2155c19f921c0028c9",
+"folha_pt": [
+179.28,
+529.92
+]
+}
+],
+"s": 1.39
+},
+"marial_p007:c20": {
+"paginas": [
+{
+"soma": "da8d9602e486fa5c16f23190",
+"forma": [
+3403,
+1123,
+3
+],
+"mono": false,
+"no_arquivo": "b83e256cc6ad7a96b3cc9321",
+"folha_pt": [
+269.52,
+816.72
+]
+}
+],
+"s": 2.7
+},
+"graduale_p221:c21": {
+"paginas": [
+{
+"soma": "ef8fdd1722ed7aa72fac7c07",
+"forma": [
+4072,
+1229,
+3
+],
+"mono": false,
+"no_arquivo": "7220ea16a25682351fb2c5f0",
+"folha_pt": [
+294.96,
+977.28
+]
+}
+],
+"s": 3.12
+},
+"graduale_p222:c22": {
+"paginas": [
+{
+"soma": "6a2bbdd6575801e1c06e32d3",
+"forma": [
+5237,
+1956,
+3
+],
+"mono": false,
+"no_arquivo": "b3ed42c95bb66ba1bdf138ec",
+"folha_pt": [
+469.44,
+1256.88
+]
+}
+],
+"s": 6.26
+},
+"graduale_p223:c23": {
+"paginas": [
+{
+"soma": "efcfd750ad0059b7d96ca5c3",
+"forma": [
+3522,
+4843,
+3
+],
+"mono": false,
+"no_arquivo": "dad8733d1223d3ac0d017016",
+"folha_pt": [
+1162.32,
+845.28
+]
+}
+],
+"s": 2.43
+},
+"horas_p011:c24": {
+"paginas": [
+{
+"soma": "341adee23f705c6cadf1d73b",
+"forma": [
+6143,
+4503,
+3
+],
+"mono": false,
+"no_arquivo": "63369dc7314868307a9485cf",
+"folha_pt": [
+1080.72,
+1474.32
+]
+}
+],
+"s": 22.99
+},
+"horas_p013:c25": {
+"paginas": [
+{
+"soma": "9118637603ac85e7fbe577e1",
+"forma": [
+5447,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "151e29ca266f1cb72e226fc7",
+"folha_pt": [
+937.2,
+1307.28
+]
+}
+],
+"s": 10.77
+},
+"horas_p014:c26": {
+"paginas": [
+{
+"soma": "885f476f7ba93d7c65ee6954",
+"forma": [
+3755,
+2689,
+3
+],
+"mono": false,
+"no_arquivo": "b4c11f7c46d7b61dcb4a7fe9",
+"folha_pt": [
+645.36,
+901.2
+]
+}
+],
+"s": 3.2
+},
+"horas_p026:c27": {
+"paginas": [
+{
+"soma": "17505ebf3bf07b3b28d57004",
+"forma": [
+3755,
+2747,
+3
+],
+"mono": false,
+"no_arquivo": "d51546aeb1a5d148f3c2c50f",
+"folha_pt": [
+659.28,
+901.2
+]
+}
+],
+"s": 5.75
+},
+"horas_p027:c28": {
+"paginas": [
+{
+"soma": "c3d14bc51ea66995670a75b6",
+"forma": [
+5919,
+3536,
+3
+],
+"mono": false,
+"no_arquivo": "de3e37bb4deeb3a9d4abab6d",
+"folha_pt": [
+848.64,
+1420.56
+]
+}
+],
+"s": 7.78
+},
+"horas_p047:c29": {
+"paginas": [
+{
+"soma": "d773c022d9cc36baf5cd3563",
+"forma": [
+4385,
+6503,
+3
+],
+"mono": false,
+"no_arquivo": "3baec9fb51fd5177573d936c",
+"folha_pt": [
+1560.72,
+1052.4
+]
+}
+],
+"s": 22.61
+},
+"escola_p007:c30": {
+"paginas": [
+{
+"soma": "3744a15b26ae849d38bc39c4",
+"forma": [
+3252,
+1301,
+3
+],
+"mono": false,
+"no_arquivo": "247dcb4270d0059efcc3f46d",
+"folha_pt": [
+312.24,
+780.48
+]
+}
+],
+"s": 1.39
+},
+"escola_p035:c31": {
+"paginas": [
+{
+"soma": "feddc560e47c15eaeb51b9d0",
+"forma": [
+3264,
+2511
+],
+"mono": true,
+"no_arquivo": "7b4096e013ec9634eba2f7c9",
+"folha_pt": [
+602.64,
+783.36
+]
+}
+],
+"s": 3.49
+},
+"siebmacher_p007:c32": {
+"paginas": [
+{
+"soma": "233c16e8807f2fbff5206c4e",
+"forma": [
+1402,
+1899,
+3
+],
+"mono": false,
+"no_arquivo": "a63ed32fc27550c10923a57a",
+"folha_pt": [
+455.76,
+336.48
+]
+}
+],
+"s": 2.03
+},
+"siebmacher_p009:c33": {
+"paginas": [
+{
+"soma": "db3f63db5b9595ecd548c9c6",
+"forma": [
+1259,
+829,
+3
+],
+"mono": false,
+"no_arquivo": "c86e877bb360b2e8a5467495",
+"folha_pt": [
+198.96,
+302.16
+]
+}
+],
+"s": 2.45
+},
+"rhetorica_p018:c34": {
+"paginas": [
+{
+"soma": "399c4e07e32f4bbe7bcc42f3",
+"forma": [
+2369,
+781,
+3
+],
+"mono": false,
+"no_arquivo": "bca1eea1cbc6fdfa52d8f625",
+"folha_pt": [
+187.44,
+568.56
+]
+}
+],
+"s": 2.37
+},
+"rhetorica_p073:c35": {
+"paginas": [
+{
+"soma": "47451a5e76ee016e883c0ea3",
+"forma": [
+2646,
+882,
+3
+],
+"mono": false,
+"no_arquivo": "5ca5e2581d8479746e3e4e20",
+"folha_pt": [
+211.68,
+635.04
+]
+}
+],
+"s": 1.31
+},
+"boecio_p003:c36": {
+"paginas": [
+{
+"soma": "ba4c442f8b10756153b0e08c",
+"forma": [
+1355,
+445,
+3
+],
+"mono": false,
+"no_arquivo": "aefd5cf9532364ccd690b76f",
+"folha_pt": [
+106.8,
+325.2
+]
+}
+],
+"s": 0.97
+},
+"boecio_p007:c00": {
+"paginas": [
+{
+"soma": "5d9859d2644fb02d646efcd0",
+"forma": [
+1457,
+1030,
+3
+],
+"mono": false,
+"no_arquivo": "2cfd253b4bdaecd672165097",
+"folha_pt": [
+247.2,
+349.68
+]
+}
+],
+"s": 0.99
+},
+"boecio_p008:c01": {
+"paginas": [
+{
+"soma": "416f1059bcab29214409cb81",
+"forma": [
+1459,
+1034
+],
+"mono": true,
+"no_arquivo": "3d345c6383703c3dd2286942",
+"folha_pt": [
+248.16,
+350.16
+]
+}
+],
+"s": 1.16
+},
+"boecio_p022:c02": {
+"paginas": [
+{
+"soma": "54b854f648c84414854e2d13",
+"forma": [
+1435,
+977,
+3
+],
+"mono": false,
+"no_arquivo": "73dcb22ce0b6f3786449e68e",
+"folha_pt": [
+234.48,
+344.4
+]
+}
+],
+"s": 1.77
+},
+"opusmajus_p011:c03": {
+"paginas": [
+{
+"soma": "904d84f293ee5453e362e597",
+"forma": [
+2112,
+1270,
+3
+],
+"mono": false,
+"no_arquivo": "e2828f7d697347e84b28a2f4",
+"folha_pt": [
+304.8,
+506.88
+]
+}
+],
+"s": 2.72
+},
+"opusmajus_p003:c04": {
+"paginas": [
+{
+"soma": "e36bcd92a6af8f12bff3ad49",
+"forma": [
+2774,
+1724,
+3
+],
+"mono": false,
+"no_arquivo": "ab86d11f553c981208669c2c",
+"folha_pt": [
+413.76,
+665.76
+]
+}
+],
+"s": 2.69
+},
+"opusmajus_p020:c05": {
+"paginas": [
+{
+"soma": "2e88f3527b3e1e93611b1c38",
+"forma": [
+2050,
+1211,
+3
+],
+"mono": false,
+"no_arquivo": "b37a580c3ae173d30cdf14cc",
+"folha_pt": [
+290.64,
+492.0
+]
+}
+],
+"s": 3.34
+},
+"opusmajus_p165:c06": {
+"paginas": [
+{
+"soma": "9f941c66d129419901855f5c",
+"forma": [
+2800,
+1046,
+3
+],
+"mono": false,
+"no_arquivo": "25dc7ca160ff250fb0e7dac1",
+"folha_pt": [
+251.04,
+672.0
+]
+}
+],
+"s": 3.49
+},
+"opusmajus_p256:c07": {
+"paginas": [
+{
+"soma": "30d1758bd40239e82289eff7",
+"forma": [
+2462,
+2075,
+3
+],
+"mono": false,
+"no_arquivo": "fb0b06bb114ed63b6035d4c8",
+"folha_pt": [
+498.0,
+590.88
+]
+}
+],
+"s": 3.02
+},
+"palatino_p005:c14": {
+"paginas": [
+{
+"soma": "bd286bcd4211b774f72690ad",
+"forma": [
+1943,
+622,
+3
+],
+"mono": false,
+"no_arquivo": "5231e413c022ce6c6cb1c8a4",
+"folha_pt": [
+149.28,
+466.32
+]
+}
+],
+"s": 1.87
+},
+"palatino_p007:c15": {
+"paginas": [
+{
+"soma": "4cbfdc12fc12a696650e59b3",
+"forma": [
+1889,
+832,
+3
+],
+"mono": false,
+"no_arquivo": "44563b6d03271ab2b1893757",
+"folha_pt": [
+199.68,
+453.36
+]
+}
+],
+"s": 3.17
+},
+"palatino_p009:c16": {
+"paginas": [
+{
+"soma": "0470fa908c48ba0cb64bda45",
+"forma": [
+1391,
+2135
+],
+"mono": false,
+"no_arquivo": "31934bf5bdddb595146f960d",
+"folha_pt": [
+512.4,
+333.84
+]
+}
+],
+"s": 2.92
+},
+"palatino_p010:c17": {
+"paginas": [
+{
+"soma": "d738418a51be5df3c8e1a258",
+"forma": [
+2208,
+724,
+3
+],
+"mono": false,
+"no_arquivo": "c2d6259536b927860362f879",
+"folha_pt": [
+173.76,
+529.92
+]
+}
+],
+"s": 1.15
+},
+"palatino_p057:c18": {
+"paginas": [
+{
+"soma": "1a47b12a3700a4189e2497d6",
+"forma": [
+1273,
+949,
+3
+],
+"mono": false,
+"no_arquivo": "58c0ad4f8d1673ae87edb2e3",
+"folha_pt": [
+227.76,
+305.52
+]
+}
+],
+"s": 2.66
+},
+"palatino_p066:c19": {
+"paginas": [
+{
+"soma": "fe20ead48f5b291113fd2e60",
+"forma": [
+2208,
+732,
+3
+],
+"mono": false,
+"no_arquivo": "0c90f74e319bcaee92019d1d",
+"folha_pt": [
+175.68,
+529.92
+]
+}
+],
+"s": 0.99
+},
+"palatino_p067:c20": {
+"paginas": [
+{
+"soma": "0831cf2cf980df95db6b08d6",
+"forma": [
+1971,
+943,
+3
+],
+"mono": false,
+"no_arquivo": "5bbc39dc97f0ef2a7b76f007",
+"folha_pt": [
+226.32,
+473.04
+]
+}
+],
+"s": 2.33
+},
+"marial_p007:c21": {
+"paginas": [
+{
+"soma": "1abfe05f3ed8794690e2e55d",
+"forma": [
+3283,
+864,
+3
+],
+"mono": false,
+"no_arquivo": "139eec62380289a2b1feef93",
+"folha_pt": [
+207.36,
+787.92
+]
+}
+],
+"s": 0.6
+},
+"graduale_p221:c22": {
+"paginas": [
+{
+"soma": "89b634a02e4fdec9ecce1c6a",
+"forma": [
+5073,
+1956,
+3
+],
+"mono": false,
+"no_arquivo": "cecdbabd0b41fff55acc76f0",
+"folha_pt": [
+469.44,
+1217.52
+]
+}
+],
+"s": 4.54
+},
+"graduale_p222:c23": {
+"paginas": [
+{
+"soma": "60dc984c171471bbb3c34f65",
+"forma": [
+3521,
+5002,
+3
+],
+"mono": false,
+"no_arquivo": "b199a9f5524d2adc523f08ee",
+"folha_pt": [
+1200.48,
+845.04
+]
+}
+],
+"s": 1.9
+},
+"graduale_p223:c24": {
+"paginas": [
+{
+"soma": "dc73727f3d16cbbb53d5f935",
+"forma": [
+5749,
+4239,
+3
+],
+"mono": false,
+"no_arquivo": "88573043ac0a4f35e011ea0d",
+"folha_pt": [
+1017.36,
+1379.76
+]
+}
+],
+"s": 15.46
+},
+"horas_p011:c25": {
+"paginas": [
+{
+"soma": "26dff4352e4872a83e693070",
+"forma": [
+5420,
+3905,
+3
+],
+"mono": false,
+"no_arquivo": "7c1eca14f0f9a364d9e0d75c",
+"folha_pt": [
+937.2,
+1300.8
+]
+}
+],
+"s": 12.05
+}
+}

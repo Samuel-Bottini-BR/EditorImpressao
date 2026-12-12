@@ -4599,15 +4599,14 @@ class TelaConferir(QWidget):
             return False
         if isinstance(vista, int):
             return vista > img.shape[0] * 1.05
-        if getattr(vista, "_pixmap", None) is None:
-            return vista.zoom > 1.0
-        if getattr(vista, "_lugar_no_par", None) is not None:
-            largura = vista._lugar_no_par.width()           # dentro dos pares (D-612)
-        elif hasattr(vista, "_calcular_area"):
-            largura = vista._calcular_area().width()
+        altura, largura = img.shape[:2]
+        lugar = getattr(vista, "_lugar_no_par", None)
+        if lugar is not None:                              # dentro dos pares (D-612)
+            escala = min(lugar.width() / largura, lugar.height() / altura)
         else:
-            largura = vista._largura_base() * vista.zoom
-        return largura * vista.devicePixelRatioF() > img.shape[1] * 1.05
+            folga = 2 * getattr(vista, "folga_da_moldura", 0)
+            escala = min((vista.width() - folga) / largura, (vista.height() - folga) / altura) * vista.zoom
+        return escala * vista.devicePixelRatioF() > 1.05
 
     def _acertar_a_nitidez(self) -> None:
         """O zoom mudou: troca a imagem pela de tamanho real, ou de volta pela
