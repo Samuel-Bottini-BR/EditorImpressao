@@ -1,6 +1,6 @@
 # Plano do motor da prévia (12/12/2026)
 
-Escrito pela gerente. **Nenhum código foi mexido.** Só começa com a aprovação do Samuel. Corrigido em 12/12 depois da conversa sobre as telas, o Girar e a régua. Decisões que ele cumpre: D-1041 a D-1046, D-1048 a D-1051, e as antigas D-065, D-066, D-112, D-473, D-546, D-547, D-577, D-603, D-634 e D-649.
+Escrito pela gerente. **Nenhum código foi mexido.** Só começa com a aprovação do Samuel. Corrigido em 12/12 depois da conversa sobre as telas, o Girar e a régua. Decisões que ele cumpre: D-1041 a D-1046, D-1048 a D-1052, e as antigas D-065, D-066, D-112, D-473, D-546, D-547, D-577, D-603, D-634 e D-649.
 
 # Parte A: o resumo, para o Samuel
 
@@ -20,7 +20,7 @@ Escrito pela gerente. **Nenhum código foi mexido.** Só começa com a aprovaç�
 - **Cortar, Dividir e Mover:** a moldura, a linha e a página continuam se mexendo na hora. Cortar e Dividir continuam sem filtro enquanto você usa a ferramenta.
 - **Desentortar:** continua demorado, de 3 a 8 segundos, com a bolinha. A conta fica guardada: trocar o filtro não desentorta de novo.
 - **Ir para uma página que ainda não foi feita:** aparece "Preparando a prévia...", como hoje. O programa adianta as próximas, para isso acontecer pouco.
-- **As réguas ("Força do preto" e as outras): você escolhe depois da medida.** Primeiro se mede quanto tempo o filtro leva no tamanho do PDF. Com o número, você diz se a página muda a cada parada do dedo ou só quando solta.
+- **As réguas ("Força do preto" e as outras):** usam o motor, sem conta própria. A página vai mudando aos poucos enquanto você arrasta e muda a cada parada do dedo, sem precisar soltar. Sempre a página do PDF, nunca a imagem pequena de hoje. Se ficar lento, melhoramos depois.
 
 ## O que sai da tela
 
@@ -40,7 +40,7 @@ A sujeira do Marial, as limpezas que apagam letra, o "Tirar o fundo" que não sa
 
 ## O que ainda não se sabe
 
-- **O tempo em cada filtro,** no seu computador. É a primeira coisa a medir. Se a espera ficar ruim, a gerente volta e mostra antes de seguir.
+- **O tempo em cada filtro,** no seu computador. É a primeira coisa a medir. Se ficar lento, procuramos como deixar mais rápido, sem voltar para a imagem pequena.
 - **O tempo no notebook do Kaique.** Só dá para saber lá.
 
 # Parte B: o plano completo, para quem vai construir
@@ -74,7 +74,7 @@ Tela e PDF são duas funções escritas em paralelo: `core/pipeline.renderizar_p
 | Cartões e figurinhas do Filtro (`_TarefaCartoes`, `filtro_com_as_caixinhas`) | conta própria, em imagem pequena | a função única, na cópia da página com cada filtro; só os que estão à vista, depois da página grande |
 | Tela cheia dos filtros (`ui/widgets/filtros_tela_cheia.py`) | 150 | a função única, na cópia da página com o que foi mexido |
 | "Depois" do Automático, a tela cheia, o "comparar" e o caderno (`core/automatico.depois_da_pagina`) | 180 | a função única, na cópia do projeto |
-| Arrasto da régua do filtro | 55 | sai o desenho a 55; a cada parada do dedo ou só ao soltar: o Samuel escolhe depois da medida |
+| Arrasto da régua do filtro | 55 | sai o desenho a 55; a função única, aproveitando a página preparada, enquanto a régua anda e a cada parada (D-1052) |
 | Girar de 90 em 90 | refaz a 110 | a tela vira a imagem que já está nela; a função única refaz por trás (D-1050) |
 | Segunda passada por trás (`pedir_medida`, `acertar_no_tamanho_do_pdf`) | 300, depois da prévia | sai: o desenho da página já faz isso |
 | Cortar (`renderizar_pagina_para_recorte`) e Dividir (folha crua) | sem filtro, de propósito | não mudam |
@@ -85,13 +85,13 @@ Tela e PDF são duas funções escritas em paralelo: `core/pipeline.renderizar_p
 
 ## Primeira parte: itens
 
-1. **Medir antes.** Tempo e memória da página em `qualidade_dpi`, nas páginas de teste, com os três filtros, o "Tirar o fundo" e o desentortar; e o tempo de trocar de página. Separa o tempo de abrir e preparar a página do tempo do filtro. Grava os números no relatório. **Com eles, a gerente leva ao Samuel a escolha da régua, antes do item 7.**
+1. **Medir antes.** Tempo e memória da página em `qualidade_dpi`, nas páginas de teste, com os três filtros, o "Tirar o fundo" e o desentortar; e o tempo de trocar de página. Separa o tempo de abrir e preparar a página do tempo do filtro. Grava os números no relatório.
 2. **Fotografar o PDF de hoje.** As 32 páginas do gabarito, com as opções combinadas de duas em duas (filtro, corte, endireitar, girar, dividir, margens, mover, gravura à mão, fundo, luz, desentortar), mais as combinações dos projetos que o Samuel já usou, lidos numa cópia. Guarda a impressão digital de cada imagem.
 3. **A prova que falha hoje.** Um teste que compara a página grande com a página do PDF reduzida, nas mesmas combinações. No código de partida ele tem de falhar dizendo a página e a diferença.
 4. **A função única em `core/`.** `_pagina_pronta` e `renderizar_pagina` passam a chamar o mesmo corpo. O PDF tem de sair idêntico, ponto por ponto, ao do item 2. Nada na tela muda ainda.
 5. **A página grande pela função única,** em `qualidade_dpi`. Na tela vai a versão reduzida; a de tamanho real fica guardada para o zoom. O limite da memória passa a ser em megabytes, e não em 30 imagens: uma A4 a 300 tem uns 21 MB.
 6. **O zoom usa a página em tamanho real,** sem novo desenho. **E a página preparada fica guardada** (aberta, girada, dividida, endireitada, cortada e desentortada), com a impressão digital do que veio antes do filtro: trocar filtro ou régua refaz só o filtro. Na régua, quase todo o filtro roda de novo: no Melhorar e no Mágico pro ela entra no começo (`_balanco_de_branco`, `_contraste_local_no_conteudo`) e as limpezas vêm depois.
-7. **Sem imagem provisória (D-1046).** Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. `Visualizador.definir_imagem` já mantém a imagem de antes da mesma página: continua assim. **No Girar (D-1050)**, o visualizador vira a imagem que já está na tela, sem filtro e sem guardar; a do motor entra no lugar. Cliques seguidos: só o último giro é desenhado. Não há outra exceção.
+7. **Sem imagem provisória (D-1046).** Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. `Visualizador.definir_imagem` já mantém a imagem de antes da mesma página: continua assim. **No Girar (D-1050)**, o visualizador vira a imagem que já está na tela, sem filtro e sem guardar; a do motor entra no lugar. Cliques seguidos: só o último giro é desenhado. Não há outra exceção. **Na régua (D-1052)**, um desenho por vez: quando um termina, aparece, e o próximo é o da posição daquele momento; as posições do meio são puladas; a última posição sempre é desenhada. No histórico continua uma ação só, ao soltar.
 8. **Saber sozinho o que ficou velho.** A lista à mão de umas 25 opções (`GerenciadorPrevias.chave`) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada.
 9. **Tirar o botão "Qualidade da prévia"** (D-1049, no lugar da D-620). O gravado em `configuracoes.py` passa a ser ignorado, sem apagar o arquivo.
 10. **Medir depois,** igual ao item 1, e apagar o código que ficou sem uso, dizendo qual.
@@ -139,4 +139,4 @@ Um agente constrói cada parte, com uma ordem própria e a aprovação do Samuel
 
 ## Perguntas para o Samuel
 
-Nenhuma agora. Depois do item 1 da primeira parte (a medida): a página muda a cada parada do dedo na régua, ou só quando solta?
+Nenhuma.

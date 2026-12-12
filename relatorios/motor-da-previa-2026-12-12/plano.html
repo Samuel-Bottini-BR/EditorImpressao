@@ -63,7 +63,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </head>
 <body>
 <h1>Plano do motor da prévia (12/12/2026)</h1>
-<p>Escrito pela gerente. <strong>Nenhum código foi mexido.</strong> Só começa com a aprovação do Samuel. Corrigido em 12/12 depois da conversa sobre as telas, o Girar e a régua. Decisões que ele cumpre: D-1041 a D-1046, D-1048 a D-1051, e as antigas D-065, D-066, D-112, D-473, D-546, D-547, D-577, D-603, D-634 e D-649.</p>
+<p>Escrito pela gerente. <strong>Nenhum código foi mexido.</strong> Só começa com a aprovação do Samuel. Corrigido em 12/12 depois da conversa sobre as telas, o Girar e a régua. Decisões que ele cumpre: D-1041 a D-1046, D-1048 a D-1052, e as antigas D-065, D-066, D-112, D-473, D-546, D-547, D-577, D-603, D-634 e D-649.</p>
 <h1>Parte A: o resumo, para o Samuel</h1>
 <h2>O que muda para quem usa</h2>
 <ol>
@@ -81,7 +81,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <li><strong>Cortar, Dividir e Mover:</strong> a moldura, a linha e a página continuam se mexendo na hora. Cortar e Dividir continuam sem filtro enquanto você usa a ferramenta.</li>
 <li><strong>Desentortar:</strong> continua demorado, de 3 a 8 segundos, com a bolinha. A conta fica guardada: trocar o filtro não desentorta de novo.</li>
 <li><strong>Ir para uma página que ainda não foi feita:</strong> aparece "Preparando a prévia...", como hoje. O programa adianta as próximas, para isso acontecer pouco.</li>
-<li><strong>As réguas ("Força do preto" e as outras): você escolhe depois da medida.</strong> Primeiro se mede quanto tempo o filtro leva no tamanho do PDF. Com o número, você diz se a página muda a cada parada do dedo ou só quando solta.</li>
+<li><strong>As réguas ("Força do preto" e as outras):</strong> usam o motor, sem conta própria. A página vai mudando aos poucos enquanto você arrasta e muda a cada parada do dedo, sem precisar soltar. Sempre a página do PDF, nunca a imagem pequena de hoje. Se ficar lento, melhoramos depois.</li>
 </ul>
 <h2>O que sai da tela</h2>
 <p>O botão <strong>"Qualidade da prévia"</strong> (Rápida, Média, Alta), na barra de baixo. Você já aprovou.</p>
@@ -96,7 +96,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <p>A sujeira do Marial, as limpezas que apagam letra, o "Tirar o fundo" que não sai em algumas páginas, a separação do Internet Archive e a placa de vídeo. O motor só faz a prévia dizer a verdade; não melhora o PDF.</p>
 <h2>O que ainda não se sabe</h2>
 <ul>
-<li><strong>O tempo em cada filtro,</strong> no seu computador. É a primeira coisa a medir. Se a espera ficar ruim, a gerente volta e mostra antes de seguir.</li>
+<li><strong>O tempo em cada filtro,</strong> no seu computador. É a primeira coisa a medir. Se ficar lento, procuramos como deixar mais rápido, sem voltar para a imagem pequena.</li>
 <li><strong>O tempo no notebook do Kaique.</strong> Só dá para saber lá.</li>
 </ul>
 <h1>Parte B: o plano completo, para quem vai construir</h1>
@@ -184,7 +184,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <tr>
 <td>Arrasto da régua do filtro</td>
 <td>55</td>
-<td>sai o desenho a 55; a cada parada do dedo ou só ao soltar: o Samuel escolhe depois da medida</td>
+<td>sai o desenho a 55; a função única, aproveitando a página preparada, enquanto a régua anda e a cada parada (D-1052)</td>
 </tr>
 <tr>
 <td>Girar de 90 em 90</td>
@@ -225,13 +225,13 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </table>
 <h2>Primeira parte: itens</h2>
 <ol>
-<li><strong>Medir antes.</strong> Tempo e memória da página em <code>qualidade_dpi</code>, nas páginas de teste, com os três filtros, o "Tirar o fundo" e o desentortar; e o tempo de trocar de página. Separa o tempo de abrir e preparar a página do tempo do filtro. Grava os números no relatório. <strong>Com eles, a gerente leva ao Samuel a escolha da régua, antes do item 7.</strong></li>
+<li><strong>Medir antes.</strong> Tempo e memória da página em <code>qualidade_dpi</code>, nas páginas de teste, com os três filtros, o "Tirar o fundo" e o desentortar; e o tempo de trocar de página. Separa o tempo de abrir e preparar a página do tempo do filtro. Grava os números no relatório.</li>
 <li><strong>Fotografar o PDF de hoje.</strong> As 32 páginas do gabarito, com as opções combinadas de duas em duas (filtro, corte, endireitar, girar, dividir, margens, mover, gravura à mão, fundo, luz, desentortar), mais as combinações dos projetos que o Samuel já usou, lidos numa cópia. Guarda a impressão digital de cada imagem.</li>
 <li><strong>A prova que falha hoje.</strong> Um teste que compara a página grande com a página do PDF reduzida, nas mesmas combinações. No código de partida ele tem de falhar dizendo a página e a diferença.</li>
 <li><strong>A função única em <code>core/</code>.</strong> <code>_pagina_pronta</code> e <code>renderizar_pagina</code> passam a chamar o mesmo corpo. O PDF tem de sair idêntico, ponto por ponto, ao do item 2. Nada na tela muda ainda.</li>
 <li><strong>A página grande pela função única,</strong> em <code>qualidade_dpi</code>. Na tela vai a versão reduzida; a de tamanho real fica guardada para o zoom. O limite da memória passa a ser em megabytes, e não em 30 imagens: uma A4 a 300 tem uns 21 MB.</li>
 <li><strong>O zoom usa a página em tamanho real,</strong> sem novo desenho. <strong>E a página preparada fica guardada</strong> (aberta, girada, dividida, endireitada, cortada e desentortada), com a impressão digital do que veio antes do filtro: trocar filtro ou régua refaz só o filtro. Na régua, quase todo o filtro roda de novo: no Melhorar e no Mágico pro ela entra no começo (<code>_balanco_de_branco</code>, <code>_contraste_local_no_conteudo</code>) e as limpezas vêm depois.</li>
-<li><strong>Sem imagem provisória (D-1046).</strong> Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. <code>Visualizador.definir_imagem</code> já mantém a imagem de antes da mesma página: continua assim. <strong>No Girar (D-1050)</strong>, o visualizador vira a imagem que já está na tela, sem filtro e sem guardar; a do motor entra no lugar. Cliques seguidos: só o último giro é desenhado. Não há outra exceção.</li>
+<li><strong>Sem imagem provisória (D-1046).</strong> Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. <code>Visualizador.definir_imagem</code> já mantém a imagem de antes da mesma página: continua assim. <strong>No Girar (D-1050)</strong>, o visualizador vira a imagem que já está na tela, sem filtro e sem guardar; a do motor entra no lugar. Cliques seguidos: só o último giro é desenhado. Não há outra exceção. <strong>Na régua (D-1052)</strong>, um desenho por vez: quando um termina, aparece, e o próximo é o da posição daquele momento; as posições do meio são puladas; a última posição sempre é desenhada. No histórico continua uma ação só, ao soltar.</li>
 <li><strong>Saber sozinho o que ficou velho.</strong> A lista à mão de umas 25 opções (<code>GerenciadorPrevias.chave</code>) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada.</li>
 <li><strong>Tirar o botão "Qualidade da prévia"</strong> (D-1049, no lugar da D-620). O gravado em <code>configuracoes.py</code> passa a ser ignorado, sem apagar o arquivo.</li>
 <li><strong>Medir depois,</strong> igual ao item 1, e apagar o código que ficou sem uso, dizendo qual.</li>
@@ -270,7 +270,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <h2>Quem faz</h2>
 <p>Um agente constrói cada parte, com uma ordem própria e a aprovação do Samuel para ela. Um conferente novo confere. A gerente junta depois dos testes do GitHub e do PC.</p>
 <h2>Perguntas para o Samuel</h2>
-<p>Nenhuma agora. Depois do item 1 da primeira parte (a medida): a página muda a cada parada do dedo na régua, ou só quando solta?</p>
-<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 15:20</p>
+<p>Nenhuma.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 15:28</p>
 </body>
 </html>
