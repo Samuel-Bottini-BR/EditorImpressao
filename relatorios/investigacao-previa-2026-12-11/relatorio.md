@@ -173,6 +173,16 @@ Pedido do Samuel: "nós temos que ver como os programas editores de imagens faze
 
 **O que muda na sugestão (da gerente, sem o "sim" dele):** (1) a marca é feita sozinha da página inteira, sem escolher campos, com um teste que muda cada campo e cobra que a marca mude; (2) a miniatura provisória só aparece onde o desenho pequeno sai igual ao grande; no "Preto e branco" e nas páginas com procura de gravura (13 de 89 decidiam diferente) ela sai direto do tamanho do PDF; (3) uma peça de desenho só, sem a segunda peça na placa de vídeo.
 
+## O Photoshop, segundo o Reddit (12/12/2026)
+
+Pergunta do Samuel: "Tem alguém falando no reddit como o photoshop faz? porque pelo que eu saiba ele vai colocando as coisas por cima e em alguns momentos coloca na propria imagem". Foram 8 buscas e 10 conversas abertas. Quem responde são usuários experientes, não a Adobe: o código do Photoshop é fechado.
+
+- **Ele tem razão: há os dois jeitos.** Por cima: camada de ajuste e objeto inteligente; a imagem fica guardada e o ajuste é refeito em cima dela ([conversa 1](https://www.reddit.com/r/photoshop/comments/gjcefb/i_am_new_to_photoshop_whats_up_with_layers_and/), [conversa 2](https://www.reddit.com/r/photoshop/comments/owlc16/every_time_i_move_or_transform_an_image_with_a/)). Na própria imagem: os ajustes do menu Imagem > Ajustes e os filtros numa camada comum ([conversa 3](https://www.reddit.com/r/photoshop/comments/xfw6jq/non_destructive_editing_vs_a_copy/)).
+- **O Photoshop tem um defeito parecido com o nosso quando a imagem está afastada.** A tela usa versões diminuídas de cada camada e só depois as junta; a 100% de zoom ela é fiel. Um usuário explica que, se ele juntasse a imagem inteira e só depois diminuísse, a tela ficaria certa ([conversa 4](https://www.reddit.com/r/photoshop/comments/1d4g7tu/girl_what_why_does_the_preview_look_soooo_much/)).
+- **O caso mais citado é o "Limiar"** (cada ponto vira preto ou branco, como no nosso "Preto e branco"): a pessoa acerta na tela, clica OK ou exporta, e sai diferente ([conversa 5](https://www.reddit.com/r/photoshop/comments/182499q/have_the_threshold_looking_exactly_as_i_want/), [conversa 6](https://www.reddit.com/r/photoshop/comments/12c31qe/does_anyone_know_why_it_looks_different_when_i/), [conversa 7](https://www.reddit.com/r/photoshop/comments/1iestgn/preview_and_exported_image_are_completely/)). O conselho é sempre conferir a 100%.
+
+**O que isso diz para nós:** o nosso programa já trabalha só "por cima" (o PDF de entrada nunca muda; as escolhas ficam anotadas e o PDF novo é feito delas). O que não se deve copiar do Photoshop é a tela afastada: desenhar no tamanho do PDF e só depois diminuir é o que deixa a tela certa.
+
 ## Achado à parte: a trava
 
 A trava, ligada hoje, barrou o ajudante que lê páginas da internet (ele não é agente do projeto e não tem ordem de serviço). A leitura foi feita pela busca. Anotado na Lista de bugs, para o conserto da trava.
