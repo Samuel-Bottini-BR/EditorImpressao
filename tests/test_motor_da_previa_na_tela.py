@@ -330,3 +330,18 @@ def test_d1053_a_memoria_tem_limite_em_megabytes(tela, monkeypatch):
     assert len(previas._em_tamanho_real) == 1, "sobrou a de tamanho real de outra página"
     diminuida = previas.ja_pronta(2, tela._dpi_atual)
     assert total <= max(6 * 1024 * 1024, da_vez.nbytes + diminuida.nbytes), "passou do limite"
+
+
+def test_d1053_mover_nao_refaz_a_pagina(tela, filtradas):
+    """Mover e redimensionar aproveitam a página com o filtro pronto: nada é desenhado, e a mesma imagem continua
+    (a marca "mexida à mão" do Mover também não conta). O lugar novo aparece na miniatura e no "Duas lado a lado"."""
+    tela.escolher_ferramenta("mover")
+    _assentar(tela)
+    de_antes = tela.previas.ja_pronta(0, tela._dpi_atual)
+    composta = tela._assinatura_do_como_sai(0)
+    filtradas.clear()
+    assert tela._gravar_o_conteudo(0.8, (0.1, 0.05), "mover")
+    assert tela.previas.ja_pronta(0, tela._dpi_atual) is de_antes
+    _assentar(tela)
+    assert not filtradas, f"mover refez a página: {filtradas}"
+    assert tela._assinatura_do_como_sai(0) != composta

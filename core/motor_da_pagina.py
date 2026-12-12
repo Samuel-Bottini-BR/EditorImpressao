@@ -101,7 +101,8 @@ SO_DO_FILTRO_NO_LIVRO = (
     "limpar", "filtro_padrao", "detectar_regioes", "gravura_forma", "gravura_sensibilidade", "gravura_mais_sensivel",
     "gravura_normalizar", "pb_decoracao_em_preto_e_branco", "misto_so_as_letras", "misto_fora_do_texto",
     "misto_papel_da_gravura", "misto_letras_na_moldura", "limpar_pontinhos", "reforcar_texto_falhado")
-# As marcas "mexida a mão" e o "automático só nesta página" (core/etapas) que não são do preparo
+# Os dois campos que guardam listas de etapas (core/etapas), e as etapas que não são do preparo
+_CAMPOS_DAS_MARCAS = ("mexida_a_mao", "automatico")
 _ETAPAS_DO_FILTRO = (etapas.FILTRO, etapas.MARCAR, etapas.MOVER)
 
 # --- a impressão digital --------------------------------------------------------------------------------------
@@ -160,28 +161,32 @@ def _campos(coisa: Any, fora) -> str:
     return ";".join(partes)
 
 
+def _marcas(pagina: Any, menos: tuple) -> str:
+    """As etapas "mexida a mão" e "automático só nesta página" (core/etapas), menos as que não contam aqui."""
+    return _texto([[m for m in (getattr(pagina, campo, None) or []) if m not in menos] for campo in _CAMPOS_DAS_MARCAS])
+
+
 def impressao_digital(projeto: Any, folha: Any, pagina: Any, *alem: Any) -> str:
     """A impressão digital da página PRONTA (com o filtro, antes de ir para o lugar dela na folha): muda quando muda
     qualquer campo da página, da folha ou do livro, menos os das listas do alto. `alem`: o que não é campo e também
     muda o desenho (o arquivo, o tamanho do livro; ver core/pipeline.impressao_da_pagina)."""
     return _soma("|".join((
-        _campos(pagina, {*NAO_MUDA_NA_PAGINA, *SO_DA_COMPOSICAO_NA_PAGINA}),
+        _campos(pagina, {*NAO_MUDA_NA_PAGINA, *SO_DA_COMPOSICAO_NA_PAGINA, *_CAMPOS_DAS_MARCAS}),
         _campos(folha, NAO_MUDA_NA_FOLHA),
         _campos(projeto, {*NAO_MUDA_NO_LIVRO, *SO_DA_COMPOSICAO_NO_LIVRO}),
+        _marcas(pagina, (etapas.MOVER,)),             # a do Mover só diz onde a página pronta fica
         _texto(alem))))
 
 
 def impressao_da_preparada(projeto: Any, folha: Any, pagina: Any, *alem: Any) -> str:
     """A impressão digital da página PREPARADA (girada, dividida, endireitada, cortada e desentortada, antes do
     filtro): a mesma de cima sem os campos que são só do filtro."""
-    marcas = [[m for m in (getattr(pagina, campo, None) or []) if m not in _ETAPAS_DO_FILTRO]
-              for campo in ("mexida_a_mao", "automatico")]
     return _soma("|".join((
         _campos(pagina, {*NAO_MUDA_NA_PAGINA, *SO_DA_COMPOSICAO_NA_PAGINA, *SO_DO_FILTRO_NA_PAGINA,
-                         "mexida_a_mao", "automatico"}),
+                         *_CAMPOS_DAS_MARCAS}),
         _campos(folha, NAO_MUDA_NA_FOLHA),
         _campos(projeto, {*NAO_MUDA_NO_LIVRO, *SO_DA_COMPOSICAO_NO_LIVRO, *SO_DO_FILTRO_NO_LIVRO}),
-        _texto(marcas), _texto(alem))))
+        _marcas(pagina, _ETAPAS_DO_FILTRO), _texto(alem))))
 
 
 def impressao_da_composicao(projeto: Any, pagina: Any, *alem: Any) -> str:
