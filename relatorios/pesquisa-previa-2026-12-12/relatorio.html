@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A prévia e o arquivo final: o que a pesquisa achou, por temas</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>A prévia e o arquivo final: o que a pesquisa achou, por temas</h1>
+<p>Pesquisa de 12/12/2026, feita a pedido do Samuel: "pegue toda essa informação das pesquisas que você fez e faça um relatorio, e por favor cite as conversas os link do reddit para não perdermos caso precisem ser consultados. E agrupe por temas".</p>
+<p><strong>A pergunta era:</strong> como fazer a página que aparece na tela mostrar sempre o que vai sair no PDF?</p>
+<h2>Em resumo</h2>
+<ul>
+<li><strong>O problema é comum.</strong> Photoshop e Lightroom também têm, e as pessoas reclamam dele no Reddit.</li>
+<li><strong>A causa que mais aparece é a mesma da nossa:</strong> a tela trabalha numa imagem diminuída, e o arquivo final é feito no tamanho inteiro.</li>
+<li><strong>A saída indicada:</strong> fazer o cálculo no tamanho inteiro e só diminuir no fim, com uma peça só para a tela e para o arquivo.</li>
+<li><strong>O desenho guardado tem de saber sozinho que ficou velho.</strong> Lista feita à mão sempre esquece alguma coisa.</li>
+<li><strong>A mudança se faz aos poucos,</strong> com teste antes, sem refazer tudo de uma vez.</li>
+</ul>
+<p>As frases entre aspas foram traduzidas do inglês. No Reddit quem fala são usuários e programadores, não as empresas: é opinião, não prova.</p>
+<h2>Tema 1: a tela mostra uma coisa e o arquivo sai outra</h2>
+<p><strong>Photoshop.</strong> Com a imagem afastada, a tela é só aproximada.</p>
+<ul>
+<li>O motivo: "A prévia do Photoshop diminui cada camada separadamente, depois aplica os efeitos e junta as camadas já diminuídas. Se ele juntasse a imagem inteira e só depois diminuísse o resultado, ficaria fiel." (<a href="https://www.reddit.com/r/photoshop/comments/1d4g7tu/comment/l6g1wfg/">comentário</a>)</li>
+<li>Outro usuário confirma, sobre a tela que cabe inteira na janela: "é só uma aproximação", e engana mais em ajustes como o Limiar. (<a href="https://www.reddit.com/r/photoshop/comments/1iestgn/comment/mab3u5o/">comentário</a>)</li>
+<li><strong>O caso mais parecido com o nosso "Preto e branco" é o Limiar,</strong> que deixa cada ponto preto ou branco. A pessoa acerta na tela, clica OK e muda: "A prévia trabalha na imagem afastada, e não na de tamanho inteiro." (<a href="https://www.reddit.com/r/photoshop/comments/182499q/comment/kagbkxx/">comentário</a>)</li>
+<li>O mesmo ao juntar camadas ou exportar. (<a href="https://www.reddit.com/r/photoshop/comments/12c31qe/comment/jf5xzfa/">comentário 1</a>, <a href="https://www.reddit.com/r/photoshop/comments/qm0725/comment/hj7jrv8/">comentário 2</a>)</li>
+<li>O conselho que se repete é conferir a 100% de zoom.</li>
+</ul>
+<p><strong>darktable.</strong> Duas pessoas viram cores diferentes entre a tela e o arquivo. A causa ali era outra: a configuração de cor do monitor. (<a href="https://www.reddit.com/r/DarkTable/comments/17dj4td/exports_look_significantly_different_than_dt_view/">conversa 1</a>, <a href="https://www.reddit.com/r/DarkTable/comments/17dj4td/comment/l45i6ra/">a solução</a>, <a href="https://www.reddit.com/r/DarkTable/comments/10eh23z/exported_file_looks_different_from_darktable_view/">conversa 2</a>)</p>
+<p><strong>Para nós:</strong> é o nosso defeito. A tela diminui a página e depois passa o filtro.</p>
+<h2>Tema 2: a miniatura que fica velha</h2>
+<p><strong>Lightroom.</strong> As miniaturas mostram a foto sem a edição.</p>
+<ul>
+<li>"Algumas miniaturas mostram a versão original. A miniatura só se atualiza uns segundos depois que eu clico na foto, e muitas vezes volta à antiga." (<a href="https://www.reddit.com/r/Lightroom/comments/vat3ib/lightroom_thumbnails_do_not_update/">conversa</a>)</li>
+<li>Um usuário diz que isso torna "impossível" editar trabalhos grandes, porque não dá para confiar nelas. (<a href="https://www.reddit.com/r/Lightroom/comments/v2wnq2/comment/iavo9d2/">comentário</a>)</li>
+<li>Uma pessoa clareou fotos que já estavam clareadas, porque a miniatura ainda mostrava a versão escura. (<a href="https://www.reddit.com/r/Lightroom/comments/1s1f3jn/forcing_lr_to_update_the_image_previews_in/">conversa</a>)</li>
+<li>As prévias grandes ocupam muito disco. Por isso o Lightroom as apaga depois de 30 dias, de fábrica. (<a href="https://www.reddit.com/r/Lightroom/comments/1s1f3jn/comment/oc0nq5q/">comentário</a>)</li>
+</ul>
+<p><strong>Para nós:</strong> o risco é o Kaique corrigir de novo o que já estava certo. O Samuel decidiu em 12/12 que a página grande vem primeiro e a miniatura depois.</p>
+<h2>Tema 3: por cima ou na própria imagem</h2>
+<p>A pergunta foi do Samuel: "pelo que eu saiba ele vai colocando as coisas por cima e em alguns momentos coloca na propria imagem". <strong>É isso mesmo.</strong></p>
+<ul>
+<li><strong>Por cima (objeto inteligente):</strong> "a imagem é preservada e a edição é posta por cima dela." (<a href="https://www.reddit.com/r/photoshop/comments/gjcefb/comment/fqkfozb/">comentário</a>)</li>
+<li><strong>O efeito é refeito quando algo muda:</strong> ao mexer numa camada com filtro inteligente, o Photoshop "tem de reaplicar e recalcular o filtro". (<a href="https://www.reddit.com/r/photoshop/comments/owlc16/comment/h7j9git/">comentário</a>)</li>
+<li><strong>Na própria imagem:</strong> quem edita assim não consegue tirar só um passo do meio; tem de refazer tudo o que veio depois. (<a href="https://www.reddit.com/r/photoshop/comments/xfw6jq/comment/iopfhhh/">comentário</a>)</li>
+<li><strong>Fotos de câmera (RAW):</strong> as mudanças ficam "numa listinha de texto", e o programa as reaplica cada vez que mostra a foto. Está no mesmo comentário acima.</li>
+<li>Quando usar cada jeito. (<a href="https://www.reddit.com/r/postprocessing/comments/bj04v1/when_to_use_an_adjustment_layer_vs_when_to_edit/">conversa</a>)</li>
+</ul>
+<p><strong>Para nós:</strong> o nosso programa é como a foto de câmera. O PDF do livro nunca muda, e as escolhas ficam anotadas.</p>
+<h2>Tema 4: uma peça só, ou várias cópias</h2>
+<p><strong>A favor de juntar</strong></p>
+<ul>
+<li>Quem arrumou um programa antigo por 4 anos diz que o código repetido deu muito mais trabalho: as cópias se separam com os anos, e ninguém sabe se a diferença é defeito ou de propósito. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1dpz795/antidry_sentiment/">conversa</a>)</li>
+<li>"É consertar um defeito num lugar, em vez de em doze ou em cem." (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1dpz795/comment/lalyavg/">comentário</a>)</li>
+<li>Um erro copiado umas 10 vezes levou semanas para consertar, um por um. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1b79jgc/comment/ktlpv1r/">comentário</a>)</li>
+</ul>
+<p><strong>O cuidado</strong></p>
+<ul>
+<li>Coisas que só parecem iguais não devem ser juntadas; depois cada uma muda para um lado. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1dpz795/comment/lakm61z/">comentário 1</a>, <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1dpz795/comment/lal7if9/">comentário 2</a>)</li>
+<li><strong>A melhor regra que achei:</strong> "Esses pedaços precisam continuar iguais? Se um mudar e o outro não, isso é um defeito? Se sim, junte. Se não, não junte." (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1dpz795/comment/lakk4a4/">comentário</a>)</li>
+<li>Antes de juntar cópias quase iguais, deixá-las exatamente iguais; depois tirar a parte comum. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/q21m5r/comment/hfisec7/">comentário</a>)</li>
+</ul>
+<p><strong>Para nós:</strong> se a tela mudar e o PDF não, é defeito. Então, pela regra acima, é para juntar. A ferramenta Cortar e o "antes" do Automático mostram outra coisa de propósito, e ficam de fora.</p>
+<h2>Tema 5: como saber que o desenho guardado ficou velho</h2>
+<ul>
+<li><strong>Por que avisar à mão falha:</strong> quem muda a informação precisa "saber exatamente o que está guardado e como". (<a href="https://www.reddit.com/r/compsci/comments/96hbx9/comment/e40jouz/">comentário</a>)</li>
+<li>Quando a mudança pode vir de muitos lugares, "é fácil esquecer" um deles, e piora conforme o programa cresce. (<a href="https://www.reddit.com/r/compsci/comments/96hbx9/comment/k69nnt3/">comentário</a>)</li>
+<li><strong>O jeito indicado:</strong> guardar junto uma marca feita de tudo de que o resultado depende. "Muitas vezes refaz mais do que precisava, mas é o único jeito de ter confiança de que está certo." (<a href="https://www.reddit.com/r/cpp/comments/9rl3f7/comment/e8i0y56/">comentário</a>)</li>
+<li>A própria ferramenta que faz o trabalho entra na marca: se ela mudar de versão, refaz. (<a href="https://www.reddit.com/r/cpp/comments/9rl3f7/comment/e8hwrlg/">comentário</a>)</li>
+<li>O outro lado: a marca precisa ser guardada em algum lugar, e isso é mais uma coisa para o programa cuidar. (<a href="https://www.reddit.com/r/cpp/comments/9rl3f7/buildsystems_should_use_hashes_over_timestamps/">conversa inteira</a>)</li>
+<li>O Photoshop guarda a imagem em vários tamanhos, como um mapa que muda conforme o zoom. (<a href="https://www.reddit.com/r/photoshop/comments/7tsce0/comment/dtfukum/">comentário</a>)</li>
+</ul>
+<p><strong>Para nós:</strong> hoje é uma lista à mão de umas 25 opções. Trocar pela marca feita sozinha, com a versão do programa dentro.</p>
+<h2>Tema 6: separar o cálculo da tela</h2>
+<ul>
+<li>"É a coisa mais importante que aprendi em 10 anos": a peça que calcula não sabe nada da tela, e por isso é fácil de testar e de mudar. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1hwtpj1/comment/m64exag/">comentário</a>)</li>
+<li>A peça recebe os dados e devolve o resultado, e o teste compara com respostas que já se sabe que estão certas. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1hwtpj1/comment/m64upjq/">comentário</a>)</li>
+<li>Há quem avise que levar isso longe demais complica. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1hwtpj1/do_you_use_the_functional_core_imperative_shell/">conversa inteira</a>)</li>
+</ul>
+<p><strong>Para nós:</strong> a peça que desenha fica no processamento. A tela só pede e mostra.</p>
+<h2>Tema 7: mudar aos poucos, sem quebrar</h2>
+<ul>
+<li>Quem quer refazer tudo "não vê os anos de trabalho que fizeram o resto funcionar bem, em silêncio". (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1ewzlxn/comment/lj2a00r/">comentário</a>)</li>
+<li>Arrependimento com a troca grande é comum; com tirar uma parte por vez, é raro. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/1ewzlxn/comment/lj2au9z/">comentário</a>)</li>
+<li>Pôr o novo na frente do antigo, passar um comportamento por vez, chamar os dois e conferir que dão o mesmo resultado. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/sr8zyf/comment/hwqgh98/">comentário</a>)</li>
+<li>Em sistema crítico, rodar o novo ao lado do antigo e comparar as saídas. (<a href="https://www.reddit.com/r/learnprogramming/comments/1n730qk/comment/nc552qg/">comentário</a>)</li>
+<li>Antes de mexer, um teste que guarda a saída de hoje, para acusar qualquer mudança sem querer. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/xvn27b/comment/ir1wjrf/">comentário</a>)</li>
+<li>Mudanças pequenas e um jeito fácil de voltar atrás. (<a href="https://www.reddit.com/r/ExperiencedDevs/comments/xvn27b/comment/ir24zyl/">comentário</a>)</li>
+<li>O jeito "uma parte por vez" contado pela empresa Shopify. (<a href="https://www.reddit.com/r/programming/comments/1as60hl/refactoring_legacy_code_with_the_strangler_fig/">conversa</a>)</li>
+</ul>
+<p><strong>Para nós:</strong> primeiro o teste, depois a página grande, depois os outros lugares, um por vez. A comparação automática dos PDFs foi descartada pelo Samuel em 11/12; a conferência do antes e depois continua no olho.</p>
+<h2>Tema 8: como dois programas abertos fazem, lido no código</h2>
+<p>Aqui não é opinião: é o que está escrito no código deles. Foi só leitura, sem rodar, e nada foi copiado.</p>
+<p><strong>PhotoCraft</strong> (parecido com o Photoshop, escrito do zero)</p>
+<ul>
+<li><strong>A prévia de uma cor roda o mesmo comando do botão OK,</strong> numa cópia do documento. O código diz: "assim a prévia é exatamente o que o OK grava". (<a href="https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/ui-egui/src/dialogs/color_picker_preview.rs">código</a>)</li>
+<li>A prévia dos filtros também roda o comando numa cópia. Pode ser uma cópia diminuída, mas nunca mais grossa que a tela, e não nos filtros que mudam com o tamanho. (<a href="https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/ui-egui/src/canvas/filter_preview.rs">código</a>)</li>
+<li>Para alguns ajustes há um caminho mais rápido, com testes que cobram diferença de no máximo 1 em 255. (<a href="https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/ui-egui/src/dialogs/adjust_preview.rs">código</a>)</li>
+<li>No desenho principal ele compara o documento inteiro: "ser completo importa mais do que uma marca esperta". (<a href="https://github.com/storytold/photocraft/blob/4d0940411906e8d617060b651cd3505cca6f2c30/crates/gpu/src/prefix.rs">código</a>)</li>
+<li><strong>Eles já tiveram o nosso defeito:</strong> a marca da prévia do pincel esqueceu uma caixinha, e a prévia ficava velha. (<a href="https://github.com/storytold/photocraft/issues/921">defeito 921</a>)</li>
+</ul>
+<p><strong>darktable</strong> (editor de fotos)</p>
+<ul>
+<li>A miniatura de uma foto editada é feita pela própria função de exportar, em tamanho pequeno. (<a href="https://github.com/darktable-org/darktable/blob/master/src/common/mipmap_cache.c">código</a>)</li>
+<li>A marca é feita de todos os ajustes ligados, da ordem e das máscaras. (<a href="https://github.com/darktable-org/darktable/blob/master/src/common/history.c">código</a>)</li>
+<li>O manual avisa que alguns ajustes ficam diferentes na tela e no arquivo exportado. (<a href="https://docs.darktable.org/usermanual/5.8/en/darkroom/pixelpipe/the-pixelpipe-and-module-order/">manual</a>)</li>
+</ul>
+<p><strong>Dois artigos, lidos só no resumo da busca:</strong> <a href="https://dev.to/nareshipme/how-to-reuse-your-canvas-2d-rendering-pipeline-for-live-video-preview-no-duplicate-code-65p">a mesma peça de desenho para a prévia e o arquivo final</a> e <a href="https://milanjovanovic.tech/blog/content-addressed-cache-dotnet">a marca feita de tudo de que o resultado depende</a>.</p>
+<h2>O que isso indica para o nosso programa</h2>
+<p>São sugestões da gerente. Nada aqui foi aprovado pelo Samuel ainda.</p>
+<ol>
+<li>Uma peça só desenha a página, para a tela e para o PDF.</li>
+<li>O filtro passa no tamanho do PDF, e a imagem só é diminuída depois, para a tela.</li>
+<li>O desenho rápido aparece primeiro, e é trocado pelo certo em todos os filtros.</li>
+<li>A marca do desenho guardado é feita sozinha, da página inteira, com a versão do programa dentro.</li>
+<li>Teste primeiro, e um lugar trocado por vez, começando pela página grande.</li>
+</ol>
+<p><strong>O que falta medir no nosso programa antes do plano:</strong> a prévia do Automático, a página com zoom, as outras opções (margens, mover, girar, cortar à mão, marcar gravura, "Tirar o fundo") e o tempo de espera.</p>
+<h2>O que a pesquisa não achou</h2>
+<ul>
+<li>Ninguém falando de um programa de livros escaneados como o nosso.</li>
+<li>Nenhum programador da Adobe explicando o Photoshop por dentro.</li>
+<li>Nenhum autor de editor de imagem contando no Reddit como faz a prévia.</li>
+</ul>
+<h2>Outras conversas, para consulta</h2>
+<p><strong>Abertas, com pouco proveito para este assunto</strong></p>
+<ul>
+<li><a href="https://www.reddit.com/r/photography/comments/1lnj348/i_built_a_opensource_lightweight_raw_editor_in_2/">O autor do RapidRAW apresenta o editor de fotos dele</a>; não explica a prévia.</li>
+<li><a href="https://www.reddit.com/r/vfx/comments/jmosd7/another_prototype_nodebased_image_editing_anyone/">Editor de imagem feito de blocos ligados</a></li>
+<li><a href="https://www.reddit.com/r/cpp/comments/8sma20/improving_dirtyflag_pattern/">Um jeito de marcar o que precisa ser refeito</a></li>
+</ul>
+<p><strong>Apareceram na busca e não foram abertas</strong></p>
+<ul>
+<li><a href="https://www.reddit.com/r/photoshop/comments/vog45r/neural_filters_preview_looking_much_different/">Photoshop: a prévia do filtro neural sai muito diferente depois do OK</a></li>
+<li><a href="https://www.reddit.com/r/photoshop/comments/7pjn8s/trying_to_save_an_image_but_it_looks_different/">Photoshop: a imagem muda ao juntar as camadas</a></li>
+<li><a href="https://www.reddit.com/r/photoshop/comments/p5ap6l/why_is_the_preview_posterized_when_zoomed_out_but/">Photoshop: faixas na tela afastada que somem no zoom</a></li>
+<li><a href="https://www.reddit.com/r/Lightroom/comments/pnra1w/lightroom_classic_104_pc_how_to_force_lightroom/">Lightroom: como forçar a atualização das prévias</a></li>
+<li><a href="https://www.reddit.com/r/programming/comments/z582gm/cache_invalidation_really_is_one_of_the_hardest/">Programadores: o que é difícil em código que guarda resultado pronto</a></li>
+</ul>
+<h2>Todos os endereços, por extenso</h2>
+<p>Para consultar pelo PDF ou no papel (no HTML, os links do texto abrem com um clique). Entre parênteses, o título original em inglês. O endereço curto leva à conversa inteira.</p>
+<p><strong>Tema 1: a tela mostra uma coisa e o arquivo sai outra</strong></p>
+<ul>
+<li>https://redd.it/1d4g7tu (r/photoshop: girl what, why does the preview look soooo much better and different than the final export ??)</li>
+<li>https://redd.it/1iestgn (r/photoshop: Preview and Exported image are completely different)</li>
+<li>https://redd.it/182499q (r/photoshop: Have the Threshold looking exactly as I want. Press okay, turns into second image. Any help?)</li>
+<li>https://redd.it/12c31qe (r/photoshop: Does anyone know why it looks different when I export it or merge the threshold layers (more in comments))</li>
+<li>https://redd.it/qm0725 (r/photoshop: Why using blend modes ? (export/merging layers look different))</li>
+<li>https://redd.it/17dj4td (r/DarkTable: Exports look significantly different than DT view)</li>
+<li>https://redd.it/10eh23z (r/DarkTable: Exported file looks different from darktable view)</li>
+</ul>
+<p><strong>Tema 2: a miniatura que fica velha</strong></p>
+<ul>
+<li>https://redd.it/vat3ib (r/Lightroom: Lightroom thumbnails do not update)</li>
+<li>https://redd.it/v2wnq2 (r/Lightroom: "Thumbnails" of photos aren't showing the edited version.)</li>
+<li>https://redd.it/1s1f3jn (r/Lightroom: Forcing LR to update the image previews in Library module)</li>
+</ul>
+<p><strong>Tema 3: por cima ou na própria imagem</strong></p>
+<ul>
+<li>https://redd.it/gjcefb (r/photoshop: I am new to Photoshop. What's up with Layers and smart objects?)</li>
+<li>https://redd.it/owlc16 (r/photoshop: Every time I move or transform an image with a smart filter (specifically Topaz Adjust 5) on it, it deletes the smart filter, even though in my layers panel it still says the smart filter is there. Any way I can fix this?)</li>
+<li>https://redd.it/xfw6jq (r/photoshop: Non destructive editing vs a copy)</li>
+<li>https://redd.it/bj04v1 (r/postprocessing: When to use an adjustment layer vs when to edit the raw photo directly?)</li>
+</ul>
+<p><strong>Tema 4: uma peça só, ou várias cópias</strong></p>
+<ul>
+<li>https://redd.it/1dpz795 (r/ExperiencedDevs: Anti-Dry sentiment)</li>
+<li>https://redd.it/1b79jgc (r/ExperiencedDevs: What are some common code smells and anti-patterns that you are still encountering?)</li>
+<li>https://redd.it/q21m5r (r/ExperiencedDevs: How best to handle the "copy+paste" designed system?)</li>
+</ul>
+<p><strong>Tema 5: como saber que o desenho guardado ficou velho</strong></p>
+<ul>
+<li>https://redd.it/96hbx9 (r/compsci: What is hard about cache invalidation?)</li>
+<li>https://redd.it/9rl3f7 (r/cpp: Build-Systems Should Use Hashes Over Timestamps)</li>
+<li>https://redd.it/7tsce0 (r/photoshop: Cache Levels &amp; Tile size what do they do?)</li>
+</ul>
+<p><strong>Tema 6: separar o cálculo da tela</strong></p>
+<ul>
+<li>https://redd.it/1hwtpj1 (r/ExperiencedDevs: Do you use the "Functional core, imperative shell" approach when writing code in all PLs?)</li>
+</ul>
+<p><strong>Tema 7: mudar aos poucos, sem quebrar</strong></p>
+<ul>
+<li>https://redd.it/1ewzlxn (r/ExperiencedDevs: Have you ever regretted a major refactor or rewrite?)</li>
+<li>https://redd.it/sr8zyf (r/ExperiencedDevs: Why exactly does most software rewrite fail?)</li>
+<li>https://redd.it/1n730qk (r/learnprogramming: How to refactor legacy code built over 10s of years without breaking anything?)</li>
+<li>https://redd.it/xvn27b (r/ExperiencedDevs: What are your approaches to reverse engineering legacy code?)</li>
+<li>https://redd.it/1as60hl (r/programming: Refactoring Legacy Code with the Strangler Fig Pattern)</li>
+</ul>
+<p><strong>Outras conversas, para consulta</strong></p>
+<ul>
+<li>https://redd.it/1lnj348 (r/photography: I built a open-source lightweight RAW editor in 2 weeks because Lightroom felt too heavy on my machine)</li>
+<li>https://redd.it/jmosd7 (r/vfx: Another prototype. Node-based image editing anyone?)</li>
+<li>https://redd.it/8sma20 (r/cpp: Improving dirty-flag pattern...)</li>
+<li>https://redd.it/vog45r (r/photoshop: Neural filters preview looking much different)</li>
+<li>https://redd.it/7pjn8s (r/photoshop: Trying to save an image, but it looks different once I flatten it)</li>
+<li>https://redd.it/p5ap6l (r/photoshop: Why is the preview posterized when zoomed out, but normal when)</li>
+<li>https://redd.it/pnra1w (r/Lightroom: How to Force Lightroom Classic to Update its Previews)</li>
+<li>https://redd.it/z582gm (r/programming: Cache invalidation really is one of the hardest problems in)</li>
+</ul>
+<p><strong>Programas</strong></p>
+<ul>
+<li>https://github.com/storytold/photocraft (PhotoCraft, o código)</li>
+<li>https://github.com/darktable-org/darktable (darktable, o código)</li>
+<li>https://github.com/belluxx/sharp-search (A ferramenta usada na pesquisa)</li>
+</ul>
+<h2>Se algum link sair do ar</h2>
+<p>As 29 conversas abertas estão guardadas, em inglês, no computador do Samuel, uma por arquivo de texto: <code>D:\programas\EditorImpressao-arquivos\pesquisas\reddit-previa-2026-12-12</code>.</p>
+<p>A medição da tela contra o PDF, com os prints, está em <code>relatorios\investigacao-previa-2026-12-11\relatorio.html</code>.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 11:23</p>
+</body>
+</html>
