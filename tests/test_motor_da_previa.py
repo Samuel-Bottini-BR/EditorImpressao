@@ -112,14 +112,15 @@ def test_d1041_a_pagina_grande_e_a_do_pdf_diminuida(app, pdf, tmp_path, monkeypa
     """A página grande, como o gerenciador a entrega para a tela, é a imagem que vai para o PDF, só reduzida.
     Falha no código antigo: a tela era outro desenho, a 110 pontos por polegada."""
     from ui.tarefas import GerenciadorPrevias
+    from ui.tela_conferir import DPI_PREVIA
 
     projeto = _projeto(pdf, filtro)
     do_pdf = _paginas_do_pdf(projeto, tmp_path / "saida.pdf", monkeypatch)[0]
     previas = GerenciadorPrevias(pdf, projeto)
     try:
-        previas.pegar(0, P.DPI_PREVIA)
-        assert _esperar(lambda: previas.ja_pronta(0, P.DPI_PREVIA) is not None), "a página não chegou"
-        da_tela = previas.ja_pronta(0, P.DPI_PREVIA)
+        previas.pegar(0, DPI_PREVIA)
+        assert _esperar(lambda: previas.ja_pronta(0, DPI_PREVIA) is not None), "a página não chegou"
+        da_tela = previas.ja_pronta(0, DPI_PREVIA)
     finally:
         previas.parar()
     reduzida = cv2.resize(do_pdf, (da_tela.shape[1], da_tela.shape[0]), interpolation=cv2.INTER_AREA)
