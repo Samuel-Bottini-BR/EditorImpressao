@@ -1073,3 +1073,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 12/12/2026 | **O motor da prévia vale em todas as telas que mostram a página com filtro (15 lugares); logo depois, as miniaturas e "Todas as páginas" (D-1051).** Ele: "1- sim" | chat | Samuel |
 | 12/12/2026 | **As réguas do filtro usam o motor: a página muda a cada parada do dedo e vai mudando aos poucos enquanto ele anda (D-1052).** Ele: "a cada parada do dedo, se eu mover tem que mudar gradualmente" | chat | Samuel |
 | 12/12/2026 | **Plano do motor da prévia aprovado, em três partes; cada parte ainda precisa da ordem e da aprovação dele (D-1053).** Ele, a "Você aprova o plano do motor?": "ok" | chat | Samuel |
+| 12/12/2026 | **Aprovada a ordem da primeira parte do motor da prévia, com a mudança de doze testes antigos (D-1054).** Ele: "ok" | chat | Samuel |

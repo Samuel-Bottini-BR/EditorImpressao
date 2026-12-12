@@ -265,7 +265,7 @@ Completa: é a peça que desenha todas as páginas. O conferente é um agente no
 - **Resumo:** um agente novo faz a página grande da tela ser a mesma página do PDF, diminuída, em todas as ferramentas, na
   régua, no Girar e no zoom. O PDF tem de sair idêntico ao de hoje. Sai o botão "Qualidade da prévia", e o desfazer deixa de
   jogar fora as páginas prontas. Doze testes antigos que cobram o jeito de hoje mudam; nenhum outro.
-- **Sim do Samuel:** a preencher
+- **Sim do Samuel:** D-1054
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte1` nos três formatos, com os tempos de antes e
