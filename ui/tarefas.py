@@ -23,7 +23,6 @@ from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
 from core.pdf_io import ErroPDF, abrir_pdf
 from core.pipeline import (
-    DPI_PREVIA,
     Cancelou,
     ErroPDFSalvoComOutroNome,
     analisar_projeto,
@@ -48,6 +47,11 @@ from registro import registrar_erro
 PRIORIDADE_DA_VEZ = 2
 PRIORIDADE_DOS_CARTOES = 1
 PRIORIDADE_ADIANTADA = 0
+
+# A resolucao em que a pagina grande e MOSTRADA: a imagem do PDF, diminuida (uma
+# A4 fica com ~1290 pontos de altura, mais que a area da pagina numa tela comum;
+# com zoom, ou numa tela maior, a tela usa a de tamanho real). Seguro mudar.
+DPI_DA_TELA = 110
 
 # Quantos desenhos ao mesmo tempo: dois quando a pessoa pede (a pagina para onde
 # ela foi nao espera a de antes acabar). As adiantadas vao uma por vez e so com
@@ -1085,7 +1089,7 @@ class GerenciadorPrevias(QObject):
         self.projeto = projeto
         # A resolucao em que a pagina grande e MOSTRADA (a do desenho e sempre a
         # do PDF). Seguro mudar: o numero.
-        self.dpi_da_tela: int = DPI_PREVIA
+        self.dpi_da_tela: int = DPI_DA_TELA
 
         # chave -> _Guardada, da mais antiga para a usada por ultimo
         self._cache: "OrderedDict[str, _Guardada]" = OrderedDict()
@@ -1371,12 +1375,15 @@ class GerenciadorPrevias(QObject):
                 return
             self._fila.remove(pedido)
             if self._fotografar(pedido):
-                self._andando.append(pedido)
-                do_motor = pedido.tipo == _Pedido.PAGINA and self._do_motor(pedido.dpi)
-                self._pool.start(_TarefaPrevia(
-                    pedido.chave, self.caminho_pdf, self.projeto, pedido.indice, pedido.dpi,
-                    self._sinais, pedido,
-                    dpi_do_desenho=self.projeto.qualidade_dpi if do_motor else None))
+                self._comecar(pedido)
+
+    def _comecar(self, pedido: _Pedido) -> None:
+        """Poe o desenho num fio de fundo."""
+        self._andando.append(pedido)
+        do_motor = pedido.tipo == _Pedido.PAGINA and self._do_motor(pedido.dpi)
+        self._pool.start(_TarefaPrevia(
+            pedido.chave, self.caminho_pdf, self.projeto, pedido.indice, pedido.dpi, self._sinais, pedido,
+            dpi_do_desenho=self.projeto.qualidade_dpi if do_motor else None))
 
     def _chave_de_agora(self, pedido: _Pedido) -> str:
         """A chave que este pedido teria se fosse feito agora."""
@@ -1444,7 +1451,10 @@ class GerenciadorPrevias(QObject):
         if desenho.em_tamanho_real is not None:
             self._em_tamanho_real[depois] = desenho.em_tamanho_real
             self._em_tamanho_real.move_to_end(depois)
-        self._por_na_pagina(guardada)
+        if pedido.prioridade > PRIORIDADE_ADIANTADA:
+            # o que foi so adiantado nao mexe no livro: vai para a pagina quando a
+            # pessoa chegar nela (_achar)
+            self._por_na_pagina(guardada)
         self._enxugar()
         self._chegou = pedido
         self.pronta.emit(chave, desenho.imagem)
@@ -1463,8 +1473,11 @@ class GerenciadorPrevias(QObject):
 
     def _enxugar(self) -> None:
         """Fica dentro de LIMITE_DE_MEMORIA_MB: saem as de tamanho real mais
-        antigas, depois as outras mais antigas; as da pagina da vez nunca."""
-        da_vez = f"{self._pagina_da_vez}:"
+        antigas, depois as outras mais antigas. A da pagina da vez, como ela esta
+        agora, nunca (as dos estados por onde ela passou, sim: a regua deixa uma
+        por posicao)."""
+        da_vez = (None if self._pagina_da_vez is None
+                  else self._de_verdade(self.chave(self._pagina_da_vez, self.dpi_da_tela)))
         total = (sum(g.imagem.nbytes for g in self._cache.values())
                  + sum(i.nbytes for i in self._em_tamanho_real.values())
                  + (self._guardados.bytes() if self._guardados is not None else 0))
@@ -1473,7 +1486,7 @@ class GerenciadorPrevias(QObject):
             for chave in list(onde):
                 if total <= LIMITE_DE_MEMORIA_MB * 1024 * 1024:
                     break
-                if not chave.startswith(da_vez):
+                if chave != da_vez:
                     total -= peso(onde.pop(chave))
         for chave in [c for c in self._em_tamanho_real if c not in self._cache]:
             del self._em_tamanho_real[chave]

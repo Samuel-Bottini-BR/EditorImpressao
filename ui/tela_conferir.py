@@ -195,7 +195,7 @@ from registro import registrar_erro
 from ui import desfazer_nesta_pagina   # D-621: o botão direito na página
 from ui import estilo
 from ui.estilo import estilo_da_caixinha_com_quadrado
-from ui.tarefas import GerenciadorPrevias
+from ui.tarefas import DPI_DA_TELA, GerenciadorPrevias
 from ui.widgets.barra_girar import BarraGirar, GirarDoCanto, nomes_dos_alcances
 from ui.widgets.barra_opcoes import BarraOpcoes
 from ui.widgets.cartao_filtro import CartaoFiltro
@@ -248,7 +248,7 @@ from ui.widgets.visualizador import (
     Visualizador,
 )
 
-DPI_PREVIA = 110          # baixo de proposito: a tela precisa abrir em segundos
+DPI_PREVIA = DPI_DA_TELA
 
 # Etapa 5 da obra (ferramenta Mover): o maior tamanho do conteúdo, em vezes o
 # de como veio (o mesmo teto do arrasto, ui/widgets/visualizador.MAIOR_CONTEUDO,
