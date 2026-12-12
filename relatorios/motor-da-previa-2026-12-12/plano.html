@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano do motor da prévia (12/12/2026)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Plano do motor da prévia (12/12/2026)</h1>
+<p>Escrito pela gerente. <strong>Nenhum código foi mexido.</strong> Só começa com a aprovação do Samuel. Decisões que ele cumpre: D-1041 a D-1046, e as antigas D-065, D-066, D-112, D-473, D-546, D-547, D-577, D-603, D-634 e D-649.</p>
+<h1>Parte A: o resumo, para o Samuel</h1>
+<h2>O que muda para quem usa</h2>
+<ol>
+<li><strong>A prévia fica igual ao PDF.</strong> O programa faz a página uma vez, no tamanho real, e mostra essa mesma página na tela, vista menor.</li>
+<li><strong>Enquanto a página não fica pronta,</strong> a tela continua com a de antes, com a bolinha girando.</li>
+<li><strong>O zoom mostra a página pronta de perto,</strong> sem fazer o filtro de novo.</li>
+<li><strong>O PDF sai como sai hoje.</strong> Só a tela muda.</li>
+</ol>
+<h2>O que você vai ver em cada lugar</h2>
+<ul>
+<li><strong>Trocar o filtro:</strong> a página de antes fica na tela, com a bolinha, até a nova chegar.</li>
+<li><strong>Arrastar a "Força do preto" e as outras réguas:</strong> hoje a página muda enquanto você arrasta, numa imagem bem pequena. Com o motor, ela muda quando você solta.</li>
+<li><strong>Girar no Endireitar:</strong> continua acompanhando o mouse. Ao soltar, vem a página pronta.</li>
+<li><strong>Cortar, Dividir e Mover:</strong> a moldura, a linha e a página continuam se mexendo na hora.</li>
+<li><strong>Ir para uma página que ainda não foi feita:</strong> aparece "Preparando a prévia...", como hoje. O programa adianta as próximas, para isso acontecer pouco.</li>
+<li><strong>Desentortar:</strong> é o mais demorado, de 3 a 8 segundos. A bolinha gira até ficar pronto.</li>
+<li><strong>O "depois" do Automático, a tela cheia e a tela cheia dos filtros:</strong> passam a mostrar a mesma página pronta.</li>
+</ul>
+<h2>Uma coisa que some da tela</h2>
+<p>Na barra de baixo, ao lado do zoom, há a escolha <strong>"Qualidade da prévia": Rápida, Média ou Alta</strong>. Ela existe porque a prévia era feita em tamanhos diferentes. Com o motor a prévia é sempre a do PDF, e essa escolha não serve para mais nada. O plano tira esse botão.</p>
+<h2>A ordem</h2>
+<ol>
+<li><strong>Primeira parte:</strong> a página grande, em todas as ferramentas, e o zoom.</li>
+<li><strong>Segunda parte:</strong> o "depois" do Automático e as telas cheias.</li>
+<li><strong>Terceira parte:</strong> a pressa. O programa guarda as páginas prontas no disco, para não refazer ao voltar nelas ou reabrir o livro.</li>
+</ol>
+<p>Cada parte é conferida por um agente que não a fez e testada por você antes da seguinte.</p>
+<h2>O que fica de fora</h2>
+<p>As miniaturas, as figurinhas dos filtros, o "comparar", a sujeira do Marial, as limpezas que apagam letra e o "Tirar o fundo" que não sai em algumas páginas.</p>
+<h2>O que ainda não sei</h2>
+<ul>
+<li><strong>O tempo exato</strong> em cada filtro, no seu computador. É a primeira coisa a medir. Se a espera ficar ruim, a terceira parte vem antes da segunda.</li>
+<li><strong>O tempo no notebook do Kaique.</strong> Só dá para saber lá.</li>
+</ul>
+<h1>Parte B: o plano completo, para quem vai construir</h1>
+<h2>A causa</h2>
+<p>Tela e PDF são duas funções escritas em paralelo: <code>core/pipeline.renderizar_pagina</code> (tela, 110 pontos por polegada) e <code>core/pipeline._pagina_pronta</code> (PDF, <code>Projeto.qualidade_dpi</code>, 300). Os filtros decidem diferente conforme o tamanho da imagem. A troca pela imagem do PDF (D-473) só é pedida quando <code>precisa_medir_para_revisar</code> diz sim ("Preto e branco" com "Só as letras"). Achados da vistoria ligados: CF-01, CF-04, RT-08, PP-05. Gaveta: gambiarra (tipos 1, 2 e 12 da skill <code>sem-gambiarra</code>).</p>
+<h2>A regra da ferramenta, num lugar só</h2>
+<p><strong>"Como esta página sai" é uma função de <code>core/</code>, e só ela desenha a página.</strong> O PDF, a página grande, o zoom, as telas cheias e o "depois" do Automático chamam essa função, sempre em <code>Projeto.qualidade_dpi</code>. Diminuir é o último passo e só acontece para mostrar.</p>
+<h2>O jeito mais simples, comparado</h2>
+<table>
+<thead>
+<tr>
+<th>jeito</th>
+<th>por que sim ou não</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Só mudar 110 para 300 na tela</td>
+<td>É o miolo da primeira parte e quase resolve sozinho. Não basta: ficam duas funções de desenho, que podem se separar de novo, e 30 imagens grandes na memória.</td>
+</tr>
+<tr>
+<td>Estender a troca de hoje a todos os filtros</td>
+<td>Continua com dois desenhos por página. Recusado pelo Samuel (D-1046).</td>
+</tr>
+<tr>
+<td><strong>Uma função só, no tamanho do PDF (o escolhido)</strong></td>
+<td>Um desenho. Permite apagar a segunda passada por trás, a marcação provisória e o desenho do arrasto.</td>
+</tr>
+<tr>
+<td>Ladrilhos, placa de vídeo, grafo de passos</td>
+<td>Obra grande, sem ganho para o "igual ao PDF".</td>
+</tr>
+</tbody>
+</table>
+<h2>Os caminhos e a função que cada um passa a usar</h2>
+<table>
+<thead>
+<tr>
+<th>caminho</th>
+<th>hoje</th>
+<th>depois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF</td>
+<td><code>_pagina_pronta</code></td>
+<td>a função única</td>
+</tr>
+<tr>
+<td>Página grande (Marcar, Endireitar, Filtro, Mover, Mão, lado a lado, "antes / depois")</td>
+<td><code>GerenciadorPrevias.pegar</code> a 110, 180 ou 300</td>
+<td>a função única, a <code>qualidade_dpi</code></td>
+</tr>
+<tr>
+<td>Página com zoom</td>
+<td>a mesma imagem de 110, esticada</td>
+<td>a página pronta em tamanho real</td>
+</tr>
+<tr>
+<td>Tela cheia (<code>ui/tela_ampliada.py</code>)</td>
+<td>220</td>
+<td>a página pronta</td>
+</tr>
+<tr>
+<td>Tela cheia dos filtros (<code>ui/widgets/filtros_tela_cheia.py</code>)</td>
+<td>150</td>
+<td>a função única, na cópia da página com o que foi mexido</td>
+</tr>
+<tr>
+<td>"Depois" do Automático (<code>core/automatico.depois_da_pagina</code>)</td>
+<td>180</td>
+<td>a função única, na cópia do projeto</td>
+</tr>
+<tr>
+<td>Arrasto da régua do filtro</td>
+<td>55</td>
+<td>nada é desenhado até soltar</td>
+</tr>
+<tr>
+<td>Segunda passada por trás (<code>pedir_medida</code>, <code>acertar_no_tamanho_do_pdf</code>)</td>
+<td>300, depois da prévia</td>
+<td>sai: o desenho da página já faz isso</td>
+</tr>
+<tr>
+<td>Cortar (<code>renderizar_pagina_para_recorte</code>) e Dividir (folha crua)</td>
+<td>sem filtro, de propósito</td>
+<td>não mudam</td>
+</tr>
+<tr>
+<td>"Antes" do Automático</td>
+<td>folha crua (D-577)</td>
+<td>não muda</td>
+</tr>
+<tr>
+<td>Miniaturas, grade, figurinhas, "comparar"</td>
+<td>contas próprias</td>
+<td>fora deste trabalho; ficam na fila (D-1043)</td>
+</tr>
+</tbody>
+</table>
+<h2>Primeira parte: itens</h2>
+<ol>
+<li><strong>Medir antes.</strong> Tempo e memória da página em <code>qualidade_dpi</code>, nas páginas de teste, com os três filtros, o "Tirar o fundo" e o desentortar; e o tempo de trocar de página. Grava os números no relatório.</li>
+<li><strong>Fotografar o PDF de hoje.</strong> As 32 páginas do gabarito, com as opções combinadas de duas em duas (filtro, corte, endireitar, girar, dividir, margens, mover, gravura à mão, fundo, luz, desentortar), mais as combinações dos projetos que o Samuel já usou, lidos numa cópia. Guarda a impressão digital de cada imagem.</li>
+<li><strong>A prova que falha hoje.</strong> Um teste que compara a página grande com a página do PDF reduzida, nas mesmas combinações. No código de partida ele tem de falhar dizendo a página e a diferença.</li>
+<li><strong>A função única em <code>core/</code>.</strong> <code>_pagina_pronta</code> e <code>renderizar_pagina</code> passam a chamar o mesmo corpo. O PDF tem de sair idêntico, ponto por ponto, ao do item 2. Nada na tela muda ainda.</li>
+<li><strong>A página grande pela função única,</strong> em <code>qualidade_dpi</code>. Na tela vai a versão reduzida; a de tamanho real fica guardada para o zoom. O limite da memória passa a ser em megabytes, e não em 30 imagens: uma A4 a 300 tem uns 21 MB.</li>
+<li><strong>O zoom usa a página em tamanho real,</strong> sem novo desenho.</li>
+<li><strong>Sem imagem provisória (D-1046).</strong> Saem o desenho do arrasto (55), a segunda passada por trás e a marcação provisória. <code>Visualizador.definir_imagem</code> já mantém a imagem de antes da mesma página: continua assim.</li>
+<li><strong>Saber sozinho o que ficou velho.</strong> A lista à mão de umas 25 opções (<code>GerenciadorPrevias.chave</code>) vira uma impressão digital de todos os campos da página, da folha e do livro. Só ficam de fora, numa lista curta e explicada, os que não mudam o desenho (conferida, avisos, nome). Campo novo entra sozinho: esquecer um custa tempo, nunca uma imagem errada.</li>
+<li><strong>Tirar o botão "Qualidade da prévia"</strong> (D-620), se ele aprovar. O gravado em <code>configuracoes.py</code> passa a ser ignorado, sem apagar o arquivo.</li>
+<li><strong>Medir depois,</strong> igual ao item 1, e apagar o código que ficou sem uso, dizendo qual.</li>
+</ol>
+<h2>Segunda parte: itens</h2>
+<ol>
+<li>A tela cheia e a tela cheia dos filtros pela função única.</li>
+<li>O "depois" do Automático pela função única, e o caderno da etapa 7, que usa a mesma conta (D-603).</li>
+<li>A prova do item 3 da primeira parte passa a cobrar também esses lugares.</li>
+</ol>
+<h2>Terceira parte: itens</h2>
+<ol>
+<li>Guardar a página pronta no disco (D-065), com a impressão digital e a versão do programa na marca, um limite de espaço, e as mais antigas saindo primeiro.</li>
+<li>Adiantar as vizinhas de forma que a próxima página já esteja pronta quando a pessoa passar.</li>
+<li>Disco cheio, sem licença ou arquivo estragado: o programa refaz a página e segue, sem travar e sem mostrar imagem errada.</li>
+</ol>
+<h2>Como fica para quem usa e no livro</h2>
+<p>O Kaique clica num filtro, vê a bolinha e, em poucos segundos, a página como vai sair. No PDF nada muda. Onde o PDF de hoje tem sujeira ou um sinal a menos, a tela passa a mostrar isso.</p>
+<h2>Erros possíveis, e como evitar</h2>
+<ul>
+<li><strong>O PDF mudar sem querer (E17):</strong> item 2, idêntico ponto por ponto.</li>
+<li><strong>Consertar só num caminho (E04, E07, E18):</strong> a tabela dos caminhos, e a prova que cobra todos.</li>
+<li><strong>Lista à mão que esquece um campo (E05):</strong> item 8, com um teste que muda cada campo e cobra que a marca mude.</li>
+<li><strong>O desenho mexe na página.</strong> A procura de gravura e os avisos são gravados durante o desenho. A impressão digital tem de ser tirada de um jeito que isso não peça outro desenho sem fim. É o ponto mais delicado.</li>
+<li><strong>Memória num livro de folhas grandes:</strong> limite em megabytes; uma página em tamanho real por vez na tela.</li>
+<li><strong>Passar páginas rápido:</strong> o pedido da página que saiu da tela é largado, e a da vez passa na frente.</li>
+<li><strong>Velocidade medida errado (E19):</strong> antes e depois na mesma máquina; filtro do GitHub e a medida no PC do Samuel com os agentes parados.</li>
+<li><strong>Código sem uso (E09):</strong> item 10.</li>
+</ul>
+<h2>O que já está escolhido e testado</h2>
+<p>As provas das decisões citadas no alto. <strong>Testes antigos que cobram o jeito de hoje e devem mudar</strong> (a lista final, pelo nome, vai ao Samuel antes de qualquer um ser tocado): em <code>tests/test_decisoes_9b2.py</code>, <code>test_d473_d064_a_tela_troca_pela_imagem_do_pdf_e_a_bolinha_da_pagina</code>; em <code>tests/test_para_revisar_na_tela.py</code>, <code>test_a_tela_pede_a_medida_da_pagina_da_vez_na_resolucao_do_pdf</code>; alguns de <code>tests/test_marcacao_por_tras.py</code>; e os da "Qualidade da prévia" em <code>tests/test_decisoes_painel_livro.py</code> e <code>tests/test_promessas.py</code>.</p>
+<h2>Páginas de teste</h2>
+<p>As 32 do gabarito no PDF: nenhuma deve mudar. Na tela: as 7 páginas medidas em 12/12 (Escola 5 e 41, Palatino 66 e 67, Siebmacher 9 e 11, Marial 7) devem ficar iguais ao PDF reduzido.</p>
+<h2>Quem faz</h2>
+<p>Um agente constrói cada parte, com uma ordem própria e a aprovação do Samuel para ela. Um conferente novo confere. A gerente junta depois dos testes do GitHub e do PC.</p>
+<h2>Perguntas para o Samuel</h2>
+<ol>
+<li>Pode tirar o botão "Qualidade da prévia" da barra de baixo?</li>
+</ol>
+<p class="rodape">Editor de Impressão &middot; gerado em 12/12/2026 às 13:06</p>
+</body>
+</html>
