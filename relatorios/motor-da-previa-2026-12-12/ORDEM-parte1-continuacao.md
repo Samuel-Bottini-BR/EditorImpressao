@@ -53,18 +53,29 @@ Achados da vistoria (`relatorios/vistoria-gambiarras-2026-11-26/lista.md`) e o l
 - `novo:_tmp/` — os temporários (fora do git)
 
 ## Não pode mexer
-Todo o resto. Em especial:
-- **o PDF**: nenhuma página pode sair diferente, nem um ponto (D-1048). Se sair, pare e devolva à gerente;
-- **os filtros** (`core/filtros.py`, `core/detectar_regioes.py`, `core/camadas.py`), e as limpezas do Melhorar e do Mágico
-  pro, só anotadas para rever (D-1047);
-- os doze testes já mudados na ordem anterior (a lista está nela), `historico_acoes.py`, `configuracoes.py`;
-- as telas das outras partes (`ui/automatico.py`, `ui/tela_ampliada.py`, `ui/widgets/filtros_tela_cheia.py`, os cartões e
-  as figurinhas, as miniaturas, "Todas as páginas"), e as funções que elas ainda usam;
-- botão, texto ou aviso novo na tela: nenhum (D-605, CLAUDE.md §11.7);
-- o Livro, os planos, a Central, `.claude/`, `regras_dos_agentes/`; nenhum `git config`; nenhuma junção de ramos (D-930);
-  nada apagado que você não criou, e nada nas pastas `modelos` e `gabarito/paginas` da cópia (são atalhos para as de
-  verdade); nenhuma janela do programa na tela do Samuel (programa escondido, skill `tela-do-programa`); nenhum outro
-  agente; os PDFs do acervo e os projetos do Samuel só em cópia.
+**O que não pode acontecer, sem dúvida de leitura:**
+
+1. **O PDF.** O mesmo livro, com as mesmas escolhas, tem de gerar um PDF idêntico, ponto por ponto, ao que o programa gerava
+   antes do motor (o código do commit `e46be347`). Se uma página sair diferente, pare e avise a gerente, mesmo que pareça
+   melhor (D-1048).
+2. **A tela do programa.** Não crie botão, texto nem aviso que o Kaique possa ver. Os que já existem ficam como estão, com as
+   mesmas palavras e no mesmo lugar. O único que sai é o botão "Qualidade da prévia", que a ordem anterior já tirou.
+3. **Os seus testes no computador do Samuel.** Quando você abrir o programa para testar ou tirar foto, ele roda escondido
+   (skill `tela-do-programa`). Nenhuma janela, caixa ou aviso pode aparecer na tela do Samuel, e nenhum programa dele pode ser
+   fechado. Isto vale só para os seus testes: as janelas do programa, para quem usa, não mudam.
+4. **A velocidade.** Só meça e conte. Se a página ficar lenta, não tente acelerar nesta ordem, e nunca volte a mostrar a
+   imagem pequena: o Samuel decide depois de ver os números (D-1052).
+5. **Os filtros.** Não mude nada do que eles fazem (`core/filtros.py`, `core/detectar_regioes.py`, `core/camadas.py`), nem as
+   limpezas do Melhorar e do Mágico pro, que estão só anotadas para rever (D-1047).
+6. **As telas das outras partes** continuam mostrando o que mostram hoje: os cartões e as figurinhas dos filtros, as telas
+   cheias, o "Ver de perto", o Automático, o caderno, as miniaturas e "Todas as páginas".
+7. **Os arquivos do Samuel.** Os livros do acervo e os projetos guardados só se leem; trabalhe em cópias dentro da `_tmp/` da
+   sua cópia. As pastas `modelos` e `gabarito/paginas` da sua cópia são atalhos para as de verdade: não grave nem apague nada
+   nelas.
+8. **As regras e os registros:** o Livro, os planos, a Central, `.claude/`, `regras_dos_agentes/`, `historico_acoes.py`,
+   `configuracoes.py`. Nenhum `git config`, nenhuma junção de ramos (D-930), nenhum outro agente aberto.
+9. **Os testes antigos.** Os únicos que podem mudar são os 16 abaixo. Os doze que a ordem anterior mudou ficam como estão.
+   Qualquer outro que quebre: não mude; pare e avise a gerente com o nome dele e o porquê.
 
 **Os 16 testes antigos que mudam, e só isto em cada um (D-1055):**
 1. **Dez comparam a tela com um desenho feito a 110 pontos por polegada.** Troca-se só essa comparação: a tela passa a ser
@@ -94,20 +105,18 @@ Todo o resto. Em especial:
    - `tests/test_decisoes_gravura_a_mao.py::test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`
    - `tests/test_decisoes_caderno_tela_grande.py::test_d574_so_mostra_nao_muda_o_livro`
 
-Qualquer **outro** teste antigo que quebre: não mude. Pare e devolva à gerente com o nome dele e o porquê.
-
 ## Prova que falha antes e passa depois
 - **Tipo de prova:** teste | print
-- **Os 16 testes:** no commit de partida desta ordem falham por uma conferência (rodada do GitHub 49033021201); na ponta,
-  passam.
-- **Os testes não ficaram mais fracos:** os dez da comparação, já acertados, rodados no código de antes do motor
-  (`e46be347`), falham dizendo que a tela é diferente da página do PDF. Um que passe lá: explique por quê no ONDE-PAREI.
+- **Os 16 testes:** falham no commit de partida desta ordem (rodada do GitHub 49033021201) e passam na ponta.
+- **Os 10 da comparação não ficaram mais fracos:** rodados já acertados numa cópia do código de `e46be347` (dentro da `_tmp/`,
+  só com o arquivo `core/motor_da_pagina.py` acrescentado, porque a conta de diminuir mora nele), eles falham dizendo que a
+  tela é diferente da página do PDF. Se algum passar lá, escreva no ONDE-PAREI qual e por quê.
+- **Os 6 da espera não ficaram mais fracos:** a diferença no arquivo mostra só a espera; nenhuma linha de conferência (assert)
+  mudou.
 - **O motor:** os `test_tem_que_barrar_*` de `tests/test_motor_da_previa.py` e `tests/test_motor_da_previa_na_tela.py`
   continuam falhando em `e46be347` e passando na ponta.
-- **O PDF idêntico:** os 1.184 casos do gabarito já comparados (refazer se `core/` mudar) e as combinações dos projetos do
-  Samuel, em cópia.
-- **Prints** das 7 páginas que o Samuel já viu, a tela ao lado do PDF, antes e depois, nos três filtros: Escola 5 e 41,
-  Palatino 66 e 67, Siebmacher 9 e 11, Marial 7 (cópias do acervo). Todas as fotos abertas.
+- **O PDF idêntico:** os 1.184 casos do gabarito e as páginas dos projetos do Samuel, sem nenhuma diferença.
+- **Os prints** das 7 páginas, todos abertos (item 7).
 
 ## Páginas de teste
 - palatino_p005: não deve mudar
@@ -241,27 +250,55 @@ Completa: depois desta ordem, um agente novo confere a primeira parte inteira, c
 
 ## Plano
 - **Completo:** um commit a cada item, ao terminar cada um, nunca vários juntos (na ordem anterior os itens 5 a 9 entraram
-  num commit só)
-  1. Ler o guia e o código do motor (`git diff e46be347..05cacaa8`), e atualizar no ONDE-PAREI as seções de antes de mexer.
-  2. **Acertar os 16 testes,** só no que está escrito acima, e provar que não ficaram mais fracos. A mensagem do commit cita
-     cada teste pelo nome e a D-1055 (o porteiro confere).
-  3. **A prova de cada decisão:** `tests/test_decisoes_motor_da_previa.py`, com um teste de comportamento para cada decisão
-     da lista que ainda não tem um nas provas de decisão (hoje: D-634, D-649, D-1048, D-1050, D-1052 e D-1053). Sem repetir
-     teste que já existe: o que já está em `test_motor_da_previa*.py` pode mudar de arquivo.
-  4. **Medir antes e depois,** na mesma máquina, alternando o código de `e46be347` e o da ponta (`parte1/medir.py`): do
-     clique até a página aparecer, ao abrir, trocar de página, trocar o filtro, soltar a régua, desfazer e girar, nos três
-     filtros; e a memória. Se o pico de memória crescer com o tamanho do livro, pare e devolva.
-  5. **O PDF nos projetos do Samuel,** lidos em cópia (`fotografar_pdf.py --projetos`): antes e depois, nenhuma diferença.
-  6. **Apagar o código da página grande que ficou sem uso,** dizendo qual, e dizer o que ficou por causa das outras partes.
-     Se mexer em `core/`, refazer a comparação do PDF.
-  7. **Os prints das 7 páginas,** nos três filtros, todos abertos, um por um.
-  8. Os testes dos arquivos tocados, um arquivo por vez; a rodada inteira do GitHub com `-f partida=e46be347`; o filtro de
-     velocidade do GitHub (`ramo_antes=e46be347`); o relatório `parte1` com `relatorio.gravar`; o ONDE-PAREI com o
+  num commit só). Em todo item vale: dúvida, ou coisa que esta ordem não responde, pare e devolva a pergunta à gerente (D-1017).
+  1. **Ler antes de mexer.**
+     Faça: leia o guia inteiro e o código do motor (`git diff e46be347..05cacaa8 -- core ui tests`).
+     Está pronto quando: o ONDE-PAREI tem as seções de antes de mexer desta ordem.
+  2. **Acertar os 16 testes.**
+     Faça: em cada um, só a troca escrita em "Os 16 testes antigos que mudam". A mensagem do commit cita cada teste pelo nome e
+     a D-1055.
+     Está pronto quando: os 16 passam; os dois que falhavam às vezes passam em 10 rodadas seguidas; e as duas provas de que não
+     ficaram mais fracos estão no ONDE-PAREI.
+     Pare se: algum só passar mudando uma conferência, aumentando um limite, ou mudando o programa.
+  3. **Um teste para cada decisão do Samuel sobre o motor.**
+     Faça: `tests/test_decisoes_motor_da_previa.py`, com um teste de comportamento para cada decisão desta ordem que ainda não
+     tem um nos arquivos `tests/test_decisoes*.py` (em 12/12: D-634, D-649, D-1048, D-1050, D-1052 e D-1053). O teste que já
+     existe em `test_motor_da_previa*.py` muda de arquivo, sem cópia.
+     Está pronto quando: cada teste cita o número da decisão, confere o que acontece (não o texto da tela) e passa.
+  4. **Medir o tempo e a memória, antes e depois.**
+     Faça: com `parte1/medir.py`, o código de `e46be347` e o da ponta, alternados na mesma máquina, três vezes cada, sem outro
+     teste rodando. Do clique até a página aparecer: abrir uma página longe, passar para a seguinte, trocar para Preto e branco,
+     Melhorar e Mágico pro, soltar a régua, desfazer, e girar (o programa ainda não mede o girar: acrescente). E a memória
+     máxima, com o livro de 32 páginas e com o mesmo livro repetido até 96.
+     Está pronto quando: há uma tabela com uma linha por ação, em segundos, antes e depois, e a memória dos dois livros.
+     Pare se: o livro de 96 páginas usar mais de 10% de memória a mais que o de 32 (a memória não pode crescer com o livro).
+  5. **O PDF dos projetos do Samuel.**
+     Faça: copie os projetos guardados no PC para a `_tmp/` e rode `parte1/fotografar_pdf.py --projetos` com os dois códigos;
+     compare com `parte1/comparar_pdf.py`.
+     Está pronto quando: há zero diferenças, e o ONDE-PAREI diz quantos projetos e páginas entraram, e quais ficaram de fora
+     (livro que não está mais no PC).
+     Pare se: houver uma diferença que seja.
+  6. **Limpar o código que o motor deixou sem uso.**
+     Faça: procure, no que o motor mudou, a função ou constante que nenhum arquivo do programa chama mais, e apague. Função que
+     só os testes antigos usam (ex.: `acertar_no_tamanho_do_pdf`, `precisa_do_desenho_do_pdf`) não se apaga, porque esses testes
+     não podem mudar: entra numa lista na entrega. Código sem uso de antes do motor também só entra na lista.
+     Está pronto quando: a entrega diz o que foi apagado, o que ficou e por quê. Se `core/` mudou, refaça os 1.184 casos do PDF.
+  7. **Os prints das 7 páginas.**
+     Faça: *Na escola de Jesus* 5 e 41, Palatino 66 e 67, Siebmacher 9 e 11, Marial 7, como livro recém-aberto, em Preto e
+     branco, Melhorar e Mágico pro (o mesmo caminho de `relatorios/investigacao-previa-2026-12-11/previa_contra_pdf.py`). Uma
+     imagem por página e filtro, com três faixas no mesmo enquadramento: azul, a tela antes do motor; verde, a tela agora;
+     cinza, o PDF. Em vermelho, o lugar que antes estava errado.
+     Está pronto quando: as 21 imagens foram abertas uma por uma, e o relatório diz, de cada uma, se a tela agora mostra as
+     mesmas letras e desenhos do PDF.
+     Pare se: em alguma a tela ainda for diferente do PDF.
+  8. **Conferir tudo e entregar.**
+     Faça: os testes dos arquivos tocados, um arquivo por vez, no PC; a rodada inteira do GitHub com `-f partida=e46be347`; o
+     filtro de velocidade do GitHub, de `e46be347` para a ponta; o relatório `parte1` com `relatorio.gravar`; o ONDE-PAREI com o
      formulário da entrega.
-  Qualquer dúvida: pare e devolva a pergunta à gerente (D-1017).
-- **Resumo:** um agente novo parte do código já escrito, acerta os 16 testes antigos, mede quanto tempo a página leva antes e
-  depois, confere que o PDF dos projetos do Samuel não muda, tira os prints das 7 páginas e entrega o relatório. A ordem
-  anterior fica como parada, e esta a continua.
+     Está pronto quando: no GitHub só falha `test_tem_que_barrar_nao_esta_ligada_ainda`, que já falhava antes do motor.
+- **Resumo:** um agente novo parte do código já escrito, acerta os 16 testes antigos, escreve os testes que faltam para as
+  decisões, mede quanto tempo a página leva antes e depois, confere que o PDF dos projetos do Samuel não muda, apaga o que ficou
+  sem uso, tira os prints das 7 páginas e entrega o relatório. A ordem anterior fica como parada, e esta a continua.
 - **Sim do Samuel:** a preencher
 
 ## Entrega
