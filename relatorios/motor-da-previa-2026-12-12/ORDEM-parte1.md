@@ -275,3 +275,4 @@ ramo `motor-da-previa-parte1-2026-12-12`.
 
 **Pode:** 12/12/2026 — D-1054 — texto 9ac952a07e67 — selo b079cb082679
 **Aberta:** 12/12/2026 16:00 — selo d90fd0f03dc1
+**Parada:** 12/12/2026 — D-1056
