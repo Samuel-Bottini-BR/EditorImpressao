@@ -7,7 +7,7 @@ está no git (`git show 05cacaa8:relatorios/motor-da-previa-2026-12-12/ONDE-PARE
 ## Andamento
 
 **PARADO em 12/12/2026, no item 2, esperando a resposta da pergunta do fim deste arquivo.** 15 dos 16 testes estão
-certos. O 16º não passa só com a espera, e a ordem manda parar nesse caso. Os itens 3 a 8 não foram começados.
+certos. O 16º, já com a D-1057, parou noutro ponto do próprio teste, e a ordem manda parar. Os itens 3 a 8 não foram começados.
 
 Os itens do plano, com os mesmos números da ordem:
 
@@ -71,6 +71,7 @@ Os itens do plano, com os mesmos números da ordem:
 - D-1052: "a cada parada do dedo, se eu mover tem que mudar gradualmente" · "se ficar lento a gente tenta melhorar"
 - D-1053: guardar a folha aberta e a página com o filtro pronto; desfazer sem jogar fora as prontas: "ok"
 - D-1055: acertar os 16 testes: "pode"
+- D-1057: o teste da gravura à mão zera a contagem depois de o Melhorar acabar, antes do clique no Original: "ok"
 
 ## O que já está escolhido e testado aqui
 
@@ -155,8 +156,8 @@ que o arquivo já tinha. Nenhum assert mudou.
 antes de tirar a foto do projeto. Nenhum assert mudou. Passou nas 10
 rodadas seguidas sozinho e nas 10 do arquivo inteiro.
 
-**O que falta** (`test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`): não mexi nele. Testei a
-espera em quatro lugares, três vezes cada, num rascunho fora do git:
+**O que falta** (`test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`): ver a resposta logo abaixo. Antes da
+resposta, testei a espera em quatro lugares, três vezes cada, num rascunho fora do git:
 
 | a espera | código de agora | código de antes do motor |
 |---|---|---|
@@ -171,35 +172,51 @@ A causa: o teste clica no Melhorar só para o clique no Original valer, e conta 
 escolhido à mão procura a gravura desde a D-668. A D-698 tirou o Melhorar da lista de filtros do teste, mas esse clique de
 passagem ficou. No código antigo o teste passava porque o clique no Original vinha antes de o Melhorar começar a procurar.
 
+**A resposta do Samuel (D-1057, "ok" à opção A).** Feito como escrito: depois do clique no Melhorar, o teste espera não haver
+página pedida nem sendo desenhada, zera a contagem e clica no Original. Com isso a contagem ficou certa, **mas o teste parou
+noutro ponto**: "não aconteceu a tempo: a prévia" (4 vezes em 4 sozinho, 2 em 2 no arquivo).
+
+*A causa, vista num rastro:* a página no Original agora chega durante o próprio clique. Só depois o teste grava a caixinha
+"Gravuras em tons de cinza" direto na página, sem clicar nela. O programa não fica sabendo, ninguém pede o desenho com ela, e o
+teste o espera para sempre. Antes, o Melhorar ainda ocupava a fila, e a página no Original só começava depois da caixinha.
+
+*Não é defeito do programa, pelo que medi:* o caso real em que a página muda por trás é abrir um projeto antigo com gravuras
+marcadas. Com o desenho de verdade, a página chegou em 18 de 18, no código de agora e no de antes do motor. Primeiro eu tinha
+medido 11 falhas em 18, mas com uma ajuda de teste que troca o desenho por uma folha branca de mentira: esse número não vale.
+*Diferença que existe:* no código de antes do motor o teste passa só com a D-1057 (uma rodada). Pela leitura, lá a tela pedia de novo a página que
+tivesse mudado sem aviso. Não achei no programa nenhum caminho que dependa disso.
+
+*A saída provada num rascunho* (fora do git): a linha que grava a caixinha passa para antes do clique no Original. 10 de 10
+sozinho e 10 de 10 no arquivo inteiro (15 testes). Com uma procura provocada na tela depois do clique no Original, ele reprova.
+
 ## Perguntas para o Samuel
 
-### 1. Um dos 16 testes não se acerta só com a espera. Posso mudar o momento em que ele começa a contar?
+### 1. No mesmo teste da pergunta anterior, posso ligar a caixinha antes do clique?
 
-**Do que se trata.** No painel "Filtro da página", um teste automático confere que escolher o Original à mão não faz o
-programa procurar gravuras na página. Para chegar no Original, ele clica antes no Melhorar.
+**Do que se trata.** É o mesmo teste automático: ele confere que escolher o Original à mão, no painel "Filtro da página", não
+faz o programa procurar gravuras.
 
-**O que acontece hoje.** O Melhorar procura gravuras de propósito: você escolheu isso em 10/11 (opção "Roxo", para proteger
-as pinturas). O teste conta essa procura do Melhorar como se fosse do Original, e reprova. Antes ele passava porque clicava
-no Original tão rápido que o Melhorar não chegava a começar.
+**O que acontece hoje.** Fiz o que você aprovou: ele espera o Melhorar acabar e começa a contar no clique no Original. A
+contagem ficou certa. Mas apareceu outro problema no teste. Ele liga a caixinha "Gravuras em tons de cinza" por dentro, sem
+clicar nela, depois de a página já estar pronta. O programa não fica sabendo, e o teste espera para sempre uma página que
+ninguém pediu.
 
-**É defeito do programa?** Não achei defeito. Rodei o caminho 24 vezes: em todas, a página no Original saiu igual à de
-antes, ponto por ponto, e fazer o PDF não procurou nada. Com a espera que você aprovou, o teste continuou reprovando em
-todas as 12 vezes no programa com a página grande nova.
+**É defeito do programa?** Não achei defeito. Quem usa liga a caixinha clicando, e o clique avisa o programa.
 
-**O que você escolhe:** se esse teste pode começar a contar as procuras só depois do clique no Original.
+**O que você escolhe:** se o teste pode ligar a caixinha antes do clique no Original, e não depois.
 
-- **A. Pode (a sugestão).** O teste espera o Melhorar acabar, zera a contagem e só então clica no Original. Continua
-  cobrando que o Original não procura nada e que a página sai igual.
+- **A. Pode (a sugestão).** Só a ordem muda. O teste continua conferindo tudo o que conferia. Já experimentei num rascunho:
+  passou 20 vezes em 20, e reprovou quando provoquei uma procura de propósito.
 - **B. Não pode.** O teste continua reprovando, e o trabalho fica parado.
 - **C. Só comentário.**
 
-Nada muda no programa, nem para o Kaique, nem no PDF. Dos 16 testes, os outros 15 já estão certos.
+Nada muda no programa, nem para o Kaique, nem no PDF.
 
 ## Decisões procuradas antes de cada pergunta
 
-- Pergunta 1: D-1055 (acertar os 16; a ordem só deixa pôr a espera neste), D-659 (à mão, só procura onde foi escolhido),
+- Pergunta 1: D-1057 (esperar o Melhorar e zerar a contagem, "e só isto"), D-1055 (acertar os 16), D-659 (à mão, só procura onde foi escolhido),
   D-668 (Melhorar e Mágico pro à mão procuram a gravura), D-698 ("pode mudar": o Original continua no teste), D-605.
-  Nenhuma diz se a contagem pode recomeçar depois do Melhorar, e a ordem manda parar quando a espera não basta.
+  Nenhuma deixa mudar a ordem da caixinha no teste, e a ordem manda parar quando a espera não basta.
 
 ## Ressalvas
 

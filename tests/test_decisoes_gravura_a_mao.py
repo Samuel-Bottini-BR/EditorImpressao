@@ -455,6 +455,11 @@ def test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes(
     projeto, pagina = janela.projeto, janela.projeto.paginas[0]
     if filtro == ORIGINAL:
         _escolher(tela, MELHORAR)
+        # D-1057: o Melhorar à mão procura a gravura de propósito (D-668). Espera ele acabar (nada
+        # pedido nem sendo desenhado) e conta as procuras só a partir do clique no Original
+        _esperar(lambda: not tela.previas._pedidas and tela.previas._pool.activeThreadCount() == 0,
+                 motivo="o Melhorar acabar")
+        procuradas.clear()
     _escolher(tela, filtro)
     pagina.gravuras_em_tons_de_cinza = True
     _assentar()
