@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 12/12/2026, madrugada (PARTE -54; a anterior, PARTE -53, é de 11/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 12/12/2026, noite (PARTE -55; a anterior, PARTE -54, é de 12/12, madrugada). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -14,7 +14,206 @@ o backup). Repositório git ligado a
 
 ---
 
-# PARTE -54 — Checkpoint de 11-12/12/2026, noite: a trava rodou de verdade (barrou o ajudante da internet); o primeiro conserto real escolhido é a prévia que não acompanha o PDF (D-1041); a investigação completa feita pela gerente, com os jeitos de construir o motor (D-1042); espera ele entender "o motor" e escolher o jeito (leia isto primeiro)
+# PARTE -55 — Checkpoint de 12/12/2026, noite: o motor da prévia planejado, aprovado e escrito (a página grande), num ramo à parte; o PDF idêntico em 1.184 comparações; parado em 1 dos 16 testes antigos; D-1043 a D-1057 (leia isto primeiro)
+
+Conversas `615d15b6` (12/12 14:02 a 15:40 UTC) e `7c468f76` (12/12 15:44 UTC a 13/12 03:00 UTC), depois do checkpoint
+`9b60db02` (04:50 UTC de 12/12). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-12T04:50`, o git, as
+rodadas do GitHub e a Central lida na hora do checkpoint. Na lista das falas aparece também a conversa `29871515`: é do
+projeto Buscador e Baixador, não deste. A PARTE -54 continua valendo como fundo (a investigação da prévia).
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa** e dizer ao Samuel.
+2. **Retomar as duas perguntas abertas, uma por vez, sem reconstruir** (§6). A última feita a ele, depois de "pera ai, não
+   entendi", foi: "Exemplo: ninguém testou ainda se, ao marcar "Só as letras", a tela mostra a página igual à que sai no PDF.
+   Por isso eu quero que o agente ligue cada caixinha, uma por uma, e compare a tela com o PDF. **Posso mandar ele fazer
+   isso?**" Ele respondeu com o `/checkpoint`: **sem resposta**. A outra (trocar a ordem dentro do teste parado) também.
+3. **O agente que está no meio do trabalho morre com a conversa.** Se a conversa `7c468f76` continuar, ele ainda recebe a
+   resposta (agente `ae89881cbc5b2f5cd`, por `SendMessage`, sem a linha "Ordem de serviço:": a trava deixa passar como recado,
+   D-1017). **Numa conversa nova, não:** é preciso uma ordem nova, `ORDEM-parte1-continuacao2.md`, com "Continua a ordem" a
+   `ORDEM-parte1-continuacao.md`, partida `0bd21a25`, cópia e ramo próprios, a ordem de agora marcada "Parada"
+   (`python -m regras_dos_agentes.trava parar ... D-nnn <data da decisão>`), e a aprovação dele. O modelo é a própria
+   `ORDEM-parte1-continuacao.md`; **pôr nela as respostas dele às duas perguntas.**
+4. Ler, antes de falar do assunto: `relatorios/motor-da-previa-2026-12-12/plano.md`, `ORDEM-parte1-continuacao.md` e o
+   ONDE-PAREI da cópia do agente (caminho na §2).
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `9170571e` antes deste checkpoint, igual ao `origin`.** Desde o último checkpoint entraram só
+  documentos, relatórios e scripts de investigação. **O programa do Kaique e a versão de teste do Samuel não mudaram.**
+- **O motor da prévia está escrito só no ramo do agente** (§2): `core/motor_da_pagina.py` (novo), `core/pipeline.py`,
+  `ui/tarefas.py`, `ui/tela_conferir.py` e testes. **Não conferido por outro agente, não testado pelo Samuel, não juntado.**
+- **GitHub, rodada 49033021201** (o ramo da primeira ordem, `bd467ffc`): vermelha em 17 testes: os 16 antigos da D-1055 e o
+  `test_tem_que_barrar_nao_esta_ligada_ainda`, que já era vermelho. Porteiro, "Botões e prints" e "Falha na partida"
+  passaram. **Os 15 testes já acertados só rodaram no PC**, não no GitHub. Filtro de velocidade: nunca rodou.
+- **Nada rodando** na hora do checkpoint: o agente está parado, esperando resposta.
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | onde | situação |
+|---|---|---|
+| pesquisa sobre a prévia (Reddit, PhotoCraft, darktable), por temas, com links | `relatorios/pesquisa-previa-2026-12-12/`, `63233b25` | **entregue**; cópia das 29 conversas em `D:\programas\EditorImpressao-arquivos\pesquisas\reddit-previa-2026-12-12` |
+| as 7 páginas, a tela e o PDF lado a lado | `relatorios/investigacao-previa-2026-12-11/sete-paginas.*`, `98ce1812` | **entregue**; ele viu |
+| os 24 lugares que mostram uma página | `relatorios/motor-da-previa-2026-12-12/lugares-com-previa.*`, `ac4f0e71` | **entregue** |
+| o plano do motor, em três partes | `relatorios/motor-da-previa-2026-12-12/plano.*`, `6c69a7d0` | **aprovado** (D-1053) |
+| **primeira parte** (a página grande), 1ª ordem | `ORDEM-parte1.md`; ramo `motor-da-previa-parte1-2026-12-12`, ponta `05cacaa8` | **parada** (D-1056): o código está escrito; quebraram 16 testes antigos fora da lista dos doze |
+| **primeira parte**, continuação | `ORDEM-parte1-continuacao.md`; ramo `motor-da-previa-parte1-continuacao-2026-12-12`, ponta `0bd21a25`; cópia `.claude/worktrees/motor-da-previa-parte1-continuacao` | **parada numa pergunta** (§6). Feito: item 1; item 2, 15 dos 16 testes. **Não começados:** 3 (um teste para cada decisão), 4 (tempo e memória), 5 (PDF dos projetos dele), 6 (limpar o código sem uso), 7 (prints das 7 páginas), 8 (GitHub, velocidade, relatório) |
+| conferência da primeira parte por outro agente; teste dele no programa | — | **não começou** (ordem e aprovação próprias, depois da entrega) |
+| segunda parte (cartões, figurinhas, telas cheias, "Ver de perto", Automático, caderno) e terceira (miniaturas, "Todas as páginas", guardar no disco) | — | **não começaram** |
+| separação da tinta igual à do Internet Archive | item 1.4, D-1044 | **não começou**, depois do motor |
+| volta 5 da trava | — | **não começou** |
+
+## 3. As falas dele e o destino
+
+Conversa `615d15b6` (manhã):
+- 14:09 a 14:11 "quero entender o motor, vamos lá, explique" · "como os programadores seniores indicam construir coisas
+  assim" · "como assim, ficou velho?" → explicado no chat.
+- 14:16 a 14:31 "pesquise sobre esse assunto no reditt usando esse mcp" · "é só baixar o docker e rodar a ferramenta" ·
+  "tem que logar aqui para poder usar ele?" · "eu quero que faça mais pesquisas no reddit" → Docker e a ferramenta
+  `sharp-search` instalados; funcionaram.
+- 14:48 "da uma olhada no photocraft no git hub" → código lido. 14:54 **"eu não entendi nada"** → resposta longa demais da
+  gerente; encurtada.
+- 14:55 "o problema não é a miniatura, o problema é o preview" → **D-1043**.
+- 15:04 "Tem alguém falando no reddit como o photoshop faz?" → respondido; no relatório.
+- 15:20 e 15:21 "será que não precisamos de mais pesquisa?" · "faça um relatorio, e por favor cite as conversas os link do
+  reddit [...] E agrupe por temas" → feito.
+- 15:40 "copia dos livros?" · "vou fazer isso em uma nova sessão" → explicado; conversa nova.
+
+Conversa `7c468f76`:
+- 15:44 a 15:47 sobre as medições: "nós precisamos mesmo fazer essas medições antes de ir para pratica de fazer o motor" ·
+  "o preview tem que ser igual ao resultado final" → as medições soltas saíram; entraram no plano. D-1044.
+- 15:48 "quando as letras somem, acredito que seja porque o filtro que está sendo aplicado coisas a mais que não está
+  selecionado" → **ele tinha razão**: confirmado no Melhorar, em 2 páginas (duas limpezas sem opção na tela).
+- 16:16 a 16:31 "não sei o que escolher" · "não achei bom ainda" · "recapitula desde o inicio, eu me perdi" → recapitulado
+  ponto por ponto; "Sim está claro".
+- 16:37 a 16:40 "tá porque é lento?" · **"não precisa" · "eu não pedi isso"** (a gerente ia medir sem ele pedir) ·
+  "Por que iria demorar tanto se a gente fizesse com a imagem real" → medição interrompida; explicado.
+- 16:41 a 16:49 sobre o Internet Archive: "você pode simplismente apagar o papel amarelado atras e ficar só com as letras e o
+  fundo branco" · "nós lemos o codigo e fizemos diferente deles sendo que minha ordem tinha sido fazer igual?" ·
+  "tá vamos resolver primeiramente a questão do motor" → **D-1044**.
+- 16:51 a 16:56 → **D-1045** ("ok, tá concordo com isso") e **D-1046** ("b, porque se não vai ter dois motores né?").
+- 16:57 "algumas paginas não estão sendo tirado o fundo" → motivo achado (regra do item 1.1), na Lista de bugs.
+- 17:03 "pode seguir o motor" → plano escrito. 17:10 "não dá para ser enquanto eu arrasto?" → D-1052.
+- 17:11 "tem as opções do filtro magico pro que temos que desligar depois né" → a gerente gravou como decisão; **17:15 "EU
+  NÃO DECIDI nada, só deixe anotado para ser revisto"** → D-1047 corrigida. "e você não me explicou o plano ainda" → explicado.
+- 17:17 a 17:19 "é todos os previews que existem no aplicativo" · "eu não falei que toda previa tem que usar ele" · "Eu acho
+  que a pesquisa a cerca do preview não foi feita corretamente, por favor verifique o aplicativo" → refeito: 24 lugares.
+- 17:28 e 17:29 "tu só mandou o teste de 1 pagina pra mim" → as 7 páginas numa página só.
+- 18:37 a 18:39 "a maioria o pdf sai melhor" · "o que não pode acontecer é transformar a previa em resultado final" → **D-1048**.
+- 18:40 "o antes e depois você não colocou ai, tem mais algum que você esteja esquecendo?" → lista corrigida.
+- 18:45 a 18:55 sobre de onde vem a conta e o filtro nas miniaturas → explicado. 18:56 "pode" → **D-1049**.
+- 18:57 a 19:04 sobre cortar, girar, desentortar, a ordem e os outros programas → explicado; **D-1050**.
+- 19:06 colou textos sobre prévia lenta: "da uma lida nisso [...] e fala o que tu acha" → lido e respondido. 19:08 placa de
+  vídeo → Lista de espera. 19:10 "1- sim" → **D-1051**.
+- 19:14 "ele ficam regravando a imagem inteira toda?" → explicado. 19:19 "é preciso escolher isso agora?" → a gerente começou
+  a mexer no plano; **19:20 "eu não dei nenhuma decisão porque você começou algo sem eu manar?" · "você acabou de burlar uma
+  regra né"** → reconhecido (§7).
+- 19:21 a 19:28 sobre a régua → **D-1052** ("se ficar lento a gente tenta melhorar"). 19:29 e 19:30 refazer tudo e o histórico →
+  três acréscimos ao plano. 19:46 e 19:49 "ok" → **D-1053**. 19:56 "ok" → **D-1054**. 19:57 a 19:59 → explicado; "ok" para abrir.
+- 21:40 "o que ele está fazendo agora?" → respondido. 23:46 "pode explicar melhor?" → explicado. 23:47 "pode, só gostaria de saber
+  se as skills e as travas estão funcionando?" → **D-1055**; respondido com o registro do agente (§5).
+- 23:57 **"pera ai, vai por partes"** → a ordem explicada em três partes ("pode", "ok").
+- 23:59 "o contexto do agente que parou está muito cheio?" → sim, 928 mil. 13/12 00:00 "a ordem de serviço vai ser passado para esse
+  com todas explicações necessarias né?" → sim.
+- 00:00 "será que isso não está ambiguo?" · 00:02 "manda a ordem nova aqui antes de enviar para o agente, pode trocar os textos,
+  mas eu pensei que estaria mais especifica ainda." → ordem reescrita, mostrada no chat; 00:21 "ok" → **D-1056**.
+- 00:44 **"algo? que algo?"** → a gerente tinha falado vago; explicado. 00:45 "não entendi" → encurtado; 00:46 "ok" → **D-1057**.
+- 01:22 "você está fazendo testes com as opções dos filtros e de caixinhas que existem?" → no PDF, sim, quase todas; na tela, quase
+  não (§5). 02:11 "pera ai, não entendi" → encurtado, com a pergunta do §0.2. **Sem destino ainda: falta a resposta dele.**
+
+## 4. Decisões fechadas (no Livro, com as palavras dele)
+
+D-1043 a página grande vem antes da miniatura · D-1044 primeiro o motor, depois a tinta igual à do Internet Archive · D-1045 o
+filtro roda na página do tamanho do PDF e a prévia é ela diminuída · D-1046 sem imagem provisória, a de antes fica com a
+bolinha · **D-1047 não é decisão, só anotado para rever** · D-1048 o motor não muda o PDF · D-1049 sai o botão "Qualidade da
+prévia" · D-1050 o Girar vira na hora · D-1051 a ordem das telas · D-1052 a régua muda aos poucos enquanto arrasta · D-1053 o
+plano · D-1054 a 1ª ordem, com doze testes antigos · D-1055 mais dezesseis testes antigos · D-1056 a ordem que continua, com
+agente novo · D-1057 o teste do Original conta só depois do clique no Original.
+
+## 5. O que se descobriu (caro de redescobrir)
+
+- **O PDF saiu idêntico** nas 1.184 comparações (32 páginas do gabarito, 37 combinações cada; a gerente refez a comparação:
+  0 diferenças). Faltam os projetos guardados dele. Programas em `parte1/fotografar_pdf.py` e `comparar_pdf.py` do ramo.
+- **O que essas combinações cobrem:** os cinco filtros, a régua em três pontos, "Só as letras", letra clara em fundo escuro,
+  cores, gravuras em cinza, "Respeitar" ligada e desligada, luz, pontinhos, desentortar, marcação à mão, cortar, endireitar,
+  girar, dividir, mover, margens. **Fora:** os tipos de preto e as opções de dentro do "Só as letras" (fora do texto, papel da
+  gravura, letras na moldura), entre outras do livro.
+- **A tela contra o PDF só foi testada trocando o filtro** (Preto e branco, Melhorar, Mágico pro), sem caixinhas; as duas de
+  gravura aparecem em testes antigos. É a falta que a pergunta aberta quer cobrir.
+- **O teste parado** (`test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`): grava "Gravuras em tons de
+  cinza" direto na página, sem clique, depois de ela já estar pronta, e espera um desenho que ninguém pediu. A gerente
+  conferiu no PC (3 rodadas, com e sem uma rede de segurança posta só na memória): não é defeito do motor **neste caso**.
+- **A conferir na conferência da primeira parte:** até o motor, quando uma página mudava **durante** o desenho, a tela pedia
+  outra vez (`_previa_chegou`, `ui/tela_conferir.py`, `e46be347`, o trecho "Sem isto a tela ficaria esperando uma prévia que
+  ninguém pediu"). O motor tirou esse trecho. Nenhum caso ruim achado; o agente só testou projeto antigo com gravuras (18 de
+  18). Falta testar outros, por exemplo duas páginas da mesma folha desenhadas juntas.
+- **A trava no uso de verdade:** barrou o 1º agente seis vezes (quatro por gravar em `_tmp`, fora da lista; duas por comando
+  fora da cópia). Só barra na hora as ferramentas de editar: o que se grava por comando ela confere na entrega (já decidido,
+  D-965). Na entrega, cada decisão da ordem precisa ser citada em `tests/test_decisoes*.py` (peça 33): por isso o item 3.
+- **Voltar a um agente parado numa pergunta:** `SendMessage` sem a linha "Ordem de serviço:" passa como recado. Com a linha, a
+  trava recusa (a ordem já está aberta, e o mesmo agente só abre a volta 1 depois de uma conferência).
+- **Os doze testes da D-1054 não têm a licença pelo nome no Livro** (a linha só diz "listados na ordem"); o porteiro da entrega
+  (K11) pode cobrar se comparar desde `e46be347`. Os dezesseis têm (D-1055, D-1057).
+- **Teste do agente leva horas no PC:** só a comparação do PDF levou 74 minutos.
+
+## 6. Perguntas em aberto (o texto exato)
+
+- **No chat (13/12 02:11 UTC, a última):** "Por isso eu quero que o agente ligue cada caixinha, uma por uma, e compare a tela com
+  o PDF. Posso mandar ele fazer isso?" É **sugestão da gerente**, nascida da pergunta dele.
+- **No chat (13/12 02:00 UTC):** no teste parado, ligar a caixinha **antes** de clicar no Original: "Posso mandar fazer essa troca de
+  ordem no teste?" Sugestão: sim. O agente já experimentou num rascunho: 20 de 20, e reprova quando se provoca uma procura.
+- **Central: nenhuma ordem, ideia ou resposta nova.** Continuam 9 respostas dele sem `lida` (texto exato nas PARTES -53 e -54, §6):
+  `nm-folha-pagina`, `nm-jeito-pb`, `nm-tela-livros`, `nm-montar-frases`, `nm-montar-nomes`, `nm-montar-dois`,
+  `n0411-inverter-letra-clara`, `nm-antes-de-processar`, `v-capa-aviso`.
+- **Para rever um dia, nada decidido (D-1047):** as limpezas que o Melhorar e o Mágico pro fazem sem opção na tela.
+- **Continuam das partes anteriores:** a volta 5 da trava; a licença para mudar `test_tem_que_barrar_nao_esta_ligada_ainda`; a
+  regra repetida 2 de 72; o filtro de 10 páginas de teste; conferir o caso de 02/11 (caderno sem divisão); os testes que
+  esperam ele (girar com a capa aberta, folha espremida com a Mão, "Livros recentes" depois do F1, Automático com etapa
+  desmarcada, os 40 consertos); os 4 problemas do "Tirar o fundo".
+
+## 7. Erros da gerente nesta parte (não repetir)
+
+- **Começou a mexer no plano quando ele só tinha perguntado** "é preciso escolher isso agora?" ("você acabou de burlar uma regra
+  né"). **Pergunta dele se responde e para; só começar depois de ele mandar.**
+- **Gravou como decisão o que ele só comentou** (D-1047: "EU NÃO DECIDI nada").
+- **Ia medir sem ele pedir** ("eu não pedi isso").
+- **Levantou 9 lugares com prévia, e eram 24;** ele apontou duas vezes.
+- **Respostas compridas e com várias coisas juntas:** "eu não entendi nada", "pera ai, vai por partes", "não entendi" (2 vezes),
+  "pera ai, não entendi". O que funcionou foi curto, uma coisa só, com um exemplo do programa.
+- **Falou vago** ("algo que deixou rodando por trás": "algo? que algo?").
+- **O resumo da ordem no chat estava ambíguo**, e a ordem também ("diferente" de quê?); ele pegou. Ordem boa diz, em cada passo, o
+  que fazer, quando está pronto e quando parar.
+- **Levou a ele uma solução que o agente não tinha rodado** (a da D-1057), e o teste parou noutro ponto. Antes de levar
+  uma solução, conferir se ela foi provada inteira.
+
+## 8. Como rodar e testar
+
+- Testes do motor: na cópia `.claude/worktrees/motor-da-previa-parte1-continuacao`, `D:\programas\EditorImpressao\.venv\Scripts\python.exe
+  -m pytest tests\test_motor_da_previa.py -q` (cerca de 70 s no GitHub) e `tests\test_motor_da_previa_na_tela.py -q` (cerca de 95 s).
+- As duas cópias do motor têm **atalhos (junções) em `modelos` e `gabarito\paginas`** para as pastas de verdade: nunca apagar a cópia
+  com `Remove-Item -Recurse`; tirar antes o atalho com `(Get-Item ...).Delete()`.
+- **Neste checkpoint:** `memoria\conferir_memoria.py` e `tests\test_conferir_memoria.py` passaram. A suíte inteira não rodou: nada do programa
+  mudou no ramo único; a do ramo do motor é a do GitHub, acima. `tests\test_promessas.py` foi interrompido no meio, por demora.
+
+- **Sem conferente separado neste checkpoint:** a trava barra o agente que o /checkpoint manda chamar (Lista de bugs, 12/12). A gerente
+  conferiu contra as falas, o git e a Central.
+- **O Samuel pediu para desligar o computador no fim do checkpoint** (mensagem de 12/12, noite): feito pela gerente.
+
+## 9. Fora do git, de propósito, e o ambiente
+
+- Os `.pdf` dos relatórios (o `.gitignore` os deixa de fora; `.md` e `.html` estão no git).
+- `_tmp/` das duas cópias do motor: o código de `e46be347`, registros e rascunhos dos agentes.
+- O rascunho desta conversa, `C:\Users\fotog\AppData\Local\Temp\claude\s\618605517514\scratchpad\`: apagar só com o "sim" dele.
+- **Instalado em 12/12 no PC dele, a pedido dele:** Docker Desktop, e a ferramenta de pesquisa `sharp-search` (lê o Reddit; precisa do
+  Docker aberto; na conversa `7c468f76` ela apareceu desconectada).
+
+## 10. Próximo passo recomendado
+
+A resposta dele às duas perguntas do §6; com elas, o agente (ou um novo, pela ordem do §0.3) fecha o item 2 e segue do 3 ao 8.
+
+---
+
+# PARTE -54 — Checkpoint de 11-12/12/2026, noite: a trava rodou de verdade (barrou o ajudante da internet); o primeiro conserto real escolhido é a prévia que não acompanha o PDF (D-1041); a investigação completa feita pela gerente, com os jeitos de construir o motor (D-1042); espera ele entender "o motor" e escolher o jeito
 
 Conversa `04cbc557` (11/12 21:21 UTC a 12/12 00:11 UTC), depois do checkpoint `9c5f16d7` (21:19 UTC de 11/12). **Escrita
 das fontes:** `falas_da_conversa.py --todas --desde 2026-12-11T21:19` (19 mensagens dele: 2 na conversa `c9bc5772`, logo

@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 12/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -55](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O primeiro conserto real, a prévia que não acompanha o PDF, está no meio:** o plano foi aprovado em três partes (D-1053), e o motor da primeira (a página grande) está **escrito só no ramo do agente**, sem conferência, sem teste do Samuel e sem junção. O programa do Kaique e a versão de teste não mudaram.
+> - **O PDF saiu idêntico** nas 1.184 comparações do gabarito. Faltam os projetos dele, o tempo da página, os prints das 7 páginas e o GitHub com o código final.
+> - **Parado em duas perguntas no chat:** (1) o agente pode ligar cada caixinha dos filtros, uma por uma, e comparar a tela com o PDF? (2) pode trocar a ordem dentro do último teste antigo parado (ligar a caixinha antes do clique no Original)?
+> - **Atenção:** o agente morre com a conversa `7c468f76`. Numa conversa nova, é preciso uma ordem nova que continue `ORDEM-parte1-continuacao.md` (ramo `motor-da-previa-parte1-continuacao-2026-12-12`, ponta `0bd21a25`), com a aprovação dele.
+> - **Depois do motor:** a separação da tinta igual à do Internet Archive (D-1044).
+> - Continuam: 9 respostas da Central esperando a gerente, a volta 5 da trava, a licença do teste que cobra a trava desligada.
+>
+> **Antes (12/12, madrugada), já superado:**
 > **Onde o projeto está em 12/12/2026, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -54](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O primeiro conserto real do programa é a prévia que não acompanha o PDF** (D-1041): ele escolheu no lugar da página em branco ("tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf").
 > - **A investigação foi feita pela própria gerente e está completa** (D-1042, `relatorios/investigacao-previa-2026-12-11/`): o programa desenha a página em nove lugares e só dois usam a conta do PDF; as miniaturas e a grade mostram a folha crua; as figurinhas usam conta simples. Os jeitos de construir a peça única ("o motor") foram comparados.
