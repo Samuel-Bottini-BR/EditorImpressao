@@ -308,3 +308,4 @@ velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit 
 ramo `motor-da-previa-parte1-continuacao-2026-12-12`.
 
 **Pode:** 12/12/2026 — D-1056 — texto 4c300cf083c2 — selo e3c5f63f96da
+**Aberta:** 12/12/2026 20:24 — selo 5c927a0ff93c
