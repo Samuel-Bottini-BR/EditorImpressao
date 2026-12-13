@@ -6,10 +6,13 @@ está no git (`git show 05cacaa8:relatorios/motor-da-previa-2026-12-12/ONDE-PARE
 
 ## Andamento
 
+**PARADO em 12/12/2026, no item 2, esperando a resposta da pergunta do fim deste arquivo.** 15 dos 16 testes estão
+certos. O 16º não passa só com a espera, e a ordem manda parar nesse caso. Os itens 3 a 8 não foram começados.
+
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
-- [ ] 2. Acertar os 16 testes.
+- [ ] 2. Acertar os 16 testes. **15 de 16** (seção "Os 16 testes").
 - [ ] 3. Um teste para cada decisão do Samuel sobre o motor.
 - [ ] 4. Medir o tempo e a memória, antes e depois.
 - [ ] 5. O PDF dos projetos do Samuel.
@@ -122,6 +125,84 @@ Os caminhos, com a função de cada um, estão em "Caminho e função".
 | "Ver de perto", cartões, filtros em tela cheia, Automático | `_desenhar_a_pagina` também, mas ainda no tamanho pequeno de cada tela (segunda parte) |
 | Cortar e Dividir | sem filtro, como antes |
 
+## Os 16 testes
+
+Nada do programa mudou: só os seis arquivos de teste. No PC, um arquivo por vez:
+
+| arquivo | resultado |
+|---|---|
+| `tests/test_decisoes_filtro_automatico.py` | 4 passam |
+| `tests/test_decisoes_respeitar_gravuras.py` | 19 passam |
+| `tests/test_decisoes_gravuras_cinza.py` | 20 passam |
+| `tests/test_decisoes_gravura_a_mao.py` | 14 passam, **1 falha** (o da pergunta) |
+| `tests/test_decisoes_desfazer_pagina.py` | 14 passam |
+| `tests/test_decisoes_caderno_tela_grande.py` | 14 passam, 1 pulado |
+
+**Os 10 da comparação.** A tela é comparada com `_do_pdf_diminuida`: a página na resolução do PDF, diminuída por
+`core/motor_da_pagina.diminuir`. O limite (0,5) é o mesmo. As comparações que não são com a tela ficaram como estavam,
+também o lado "antes" do "antes / depois". A ajuda existe em dois arquivos (a do primeiro recebe o filtro; a outra serve
+aos três arquivos da gravura); a conta é uma só, a do programa.
+
+*Não ficaram mais fracos:* numa cópia do código de `e46be347` com só o `core/motor_da_pagina.py` acrescentado, **os 10
+falham**, na comparação da tela com a página do PDF, e os outros dos quatro arquivos passam. Diferença achada, com o limite
+de 0,5: 1,49 (D-582, nos que deu para ler o número), 9,49 (D-588), 4,75 (D-586). O da D-659 falha dizendo que a tela nunca
+mostrou a página do PDF.
+
+**Os 4 do "Desfazer nesta página".** Ganharam uma linha cada, `_esperar_as_marcacoes(tela, projeto, ESQUERDA)`, a espera
+que o arquivo já tinha. Nenhum assert mudou.
+
+**O do caderno** (`test_d574_so_mostra_nao_muda_o_livro`). Espera a tela de trás não ter página pedida nem sendo desenhada
+antes de tirar a foto do projeto. Nenhum assert mudou. Passou nas 10
+rodadas seguidas sozinho e nas 10 do arquivo inteiro.
+
+**O que falta** (`test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`): não mexi nele. Testei a
+espera em quatro lugares, três vezes cada, num rascunho fora do git:
+
+| a espera | código de agora | código de antes do motor |
+|---|---|---|
+| só no fim | procurou nas 3 | não procurou em nenhuma |
+| antes do Melhorar e no fim | procurou nas 3 | não procurou em nenhuma |
+| depois do Melhorar e no fim | procurou nas 3 | procurou nas 3 |
+| em todos | procurou nas 3 | procurou nas 3 |
+
+Nas 24 vezes, o Original saiu igual ao de antes, ponto por ponto, e gerar o PDF não procurou nada.
+
+A causa: o teste clica no Melhorar só para o clique no Original valer, e conta as procuras desde o começo. O Melhorar
+escolhido à mão procura a gravura desde a D-668. A D-698 tirou o Melhorar da lista de filtros do teste, mas esse clique de
+passagem ficou. No código antigo o teste passava porque o clique no Original vinha antes de o Melhorar começar a procurar.
+
 ## Perguntas para o Samuel
 
-Nenhuma.
+### 1. Um dos 16 testes não se acerta só com a espera. Posso mudar o momento em que ele começa a contar?
+
+**Do que se trata.** No painel "Filtro da página", um teste automático confere que escolher o Original à mão não faz o
+programa procurar gravuras na página. Para chegar no Original, ele clica antes no Melhorar.
+
+**O que acontece hoje.** O Melhorar procura gravuras de propósito: você escolheu isso em 10/11 (opção "Roxo", para proteger
+as pinturas). O teste conta essa procura do Melhorar como se fosse do Original, e reprova. Antes ele passava porque clicava
+no Original tão rápido que o Melhorar não chegava a começar.
+
+**É defeito do programa?** Não achei defeito. Rodei o caminho 24 vezes: em todas, a página no Original saiu igual à de
+antes, ponto por ponto, e fazer o PDF não procurou nada. Com a espera que você aprovou, o teste continuou reprovando em
+todas as 12 vezes no programa com a página grande nova.
+
+**O que você escolhe:** se esse teste pode começar a contar as procuras só depois do clique no Original.
+
+- **A. Pode (a sugestão).** O teste espera o Melhorar acabar, zera a contagem e só então clica no Original. Continua
+  cobrando que o Original não procura nada e que a página sai igual.
+- **B. Não pode.** O teste continua reprovando, e o trabalho fica parado.
+- **C. Só comentário.**
+
+Nada muda no programa, nem para o Kaique, nem no PDF. Dos 16 testes, os outros 15 já estão certos.
+
+## Decisões procuradas antes de cada pergunta
+
+- Pergunta 1: D-1055 (acertar os 16; a ordem só deixa pôr a espera neste), D-659 (à mão, só procura onde foi escolhido),
+  D-668 (Melhorar e Mágico pro à mão procuram a gravura), D-698 ("pode mudar": o Original continua no teste), D-605.
+  Nenhuma diz se a contagem pode recomeçar depois do Melhorar, e a ordem manda parar quando a espera não basta.
+
+## Ressalvas
+
+- Os itens 3 a 8 não foram começados: os testes das decisões, os tempos e a memória, o PDF dos projetos, a limpeza, os
+  prints, o GitHub, o filtro de velocidade e o relatório.
+- No PC rodei só os seis arquivos mudados. Nesta cópia nada rodou ainda no GitHub.

@@ -58,7 +58,7 @@ pytest.importorskip("PySide6")
 from core.filtros import MAGICO_PRO, MELHORAR, ORIGINAL, PRETO_E_BRANCO  # noqa: E402
 from tests import test_decisoes_respeitar_gravuras as R  # noqa: E402
 from tests.test_decisoes_respeitar_gravuras import (  # noqa: E402,F401 - fixtures
-    _assentar, _bgr, _colorido, _desenho, _diferenca, _esperar, _escolher, _gerar,
+    _assentar, _bgr, _colorido, _desenho, _diferenca, _do_pdf_diminuida, _esperar, _escolher, _gerar,
     _miolo_da_iluminura, app, janela, pasta)
 
 
@@ -288,8 +288,9 @@ def test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procura
     assert _colorido(_miolo_da_iluminura(agora)) > 0.5, "a gravura não foi respeitada (manchas)"
     assert np.array_equal(agora, _como_no_automatico(projeto, pagina, dpi)), \
         "não saiu igual ao filtro do Automático"
+    do_pdf = _do_pdf_diminuida(projeto, pagina, dpi)
     _esperar(lambda: tela.editor_selecao._img is not None
-             and _diferenca(_bgr(tela.editor_selecao._img), agora) < 0.5,
+             and _diferenca(_bgr(tela.editor_selecao._img), do_pdf) < 0.5,
              motivo="a tela mostrar o desenho com a gravura respeitada")
 
     procuradas.clear()

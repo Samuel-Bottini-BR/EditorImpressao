@@ -184,6 +184,16 @@ def _desenho(projeto, pagina, filtro: str, dpi: int) -> np.ndarray:
     return _bgr(img)
 
 
+def _do_pdf_diminuida(projeto, pagina, filtro: str, dpi: int) -> np.ndarray:
+    """A página do PDF com `filtro`, diminuída ao tamanho em que a tela a mostra (D-1041/D-1045:
+    a tela mostra a página do PDF, não mais um desenho pequeno; D-1055). A conta de diminuir é a
+    do programa (core/motor_da_pagina.diminuir): não copiar para cá."""
+    from core.motor_da_pagina import diminuir
+
+    do_pdf = int(projeto.qualidade_dpi)
+    return diminuir(_desenho(projeto, pagina, filtro, do_pdf), do_pdf, dpi)
+
+
 def _bgr(img: np.ndarray) -> np.ndarray:
     return np.repeat(img[..., None], 3, axis=2) if img.ndim == 2 else img
 
@@ -228,7 +238,7 @@ def test_d582_uma_pagina_mostra_cada_filtro_escolhido_depois_do_automatico(janel
         _esperar(lambda: editor._img is not None
                  and editor._img is tela.previas.ja_pronta(0, dpi), motivo=f"a prévia em {filtro}")
         mostrada = _bgr(editor._img)
-        assert _diferenca(mostrada, _desenho(projeto, pagina, filtro, dpi)) < 0.5, \
+        assert _diferenca(mostrada, _do_pdf_diminuida(projeto, pagina, filtro, dpi)) < 0.5, \
             f"a tela não mostra o {filtro} escolhido"
         assert _diferenca(mostrada, anterior) > 1.0, f"a tela não mudou ao escolher {filtro}"
         anterior = mostrada.copy()
@@ -259,7 +269,7 @@ def test_d582_antes_depois_mostra_cada_filtro_escolhido_depois_do_automatico(jan
         _assentar()
         assert vista.comparando and vista.rotulos == ("antes: Original", f"depois: {nomes[filtro]}")
         depois = _pixmap_bgr(vista.depois)
-        assert _diferenca(depois, _desenho(projeto, pagina, filtro, dpi)) < 0.5, \
+        assert _diferenca(depois, _do_pdf_diminuida(projeto, pagina, filtro, dpi)) < 0.5, \
             f"o 'depois' não é o {filtro} escolhido"
         assert _diferenca(_pixmap_bgr(vista.antes), _desenho(projeto, pagina, ORIGINAL, dpi)) < 0.5, \
             "o 'antes' não é o Original"
@@ -278,7 +288,7 @@ def test_d582_o_filtro_novo_nao_vai_por_cima_do_anterior(janela, tmp_path):
     tela = _depois_do_automatico(janela, tmp_path)
     projeto, pagina = janela.projeto, janela.projeto.paginas[0]
     dpi = tela._dpi_atual
-    direto = _desenho(projeto, pagina, MAGICO_PRO, dpi)       # antes de qualquer escolha
+    direto = _do_pdf_diminuida(projeto, pagina, MAGICO_PRO, dpi)       # antes de qualquer escolha
     _escolher(tela, PRETO_E_BRANCO)
     _esperar(lambda: tela.previas.ja_pronta(0, dpi) is not None, motivo="o Preto e branco")
     _escolher(tela, MAGICO_PRO)
@@ -303,4 +313,4 @@ def test_d582_melhorar_tambem_aparece_na_tela(janela, tmp_path):
                  and tela.editor_selecao._img is tela.previas.ja_pronta(0, dpi),
                  motivo=f"a prévia em {filtro}")
         assert _diferenca(_bgr(tela.editor_selecao._img),
-                          _desenho(projeto, pagina, filtro, dpi)) < 0.5
+                          _do_pdf_diminuida(projeto, pagina, filtro, dpi)) < 0.5
