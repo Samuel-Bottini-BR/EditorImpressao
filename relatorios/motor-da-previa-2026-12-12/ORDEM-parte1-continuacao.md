@@ -299,7 +299,7 @@ Completa: depois desta ordem, um agente novo confere a primeira parte inteira, c
 - **Resumo:** um agente novo parte do código já escrito, acerta os 16 testes antigos, escreve os testes que faltam para as
   decisões, mede quanto tempo a página leva antes e depois, confere que o PDF dos projetos do Samuel não muda, apaga o que ficou
   sem uso, tira os prints das 7 páginas e entrega o relatório. A ordem anterior fica como parada, e esta a continua.
-- **Sim do Samuel:** a preencher
+- **Sim do Samuel:** D-1056
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte1` nos três formatos, com os tempos de antes e
