@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import copy
 import shutil
+import threading
 import time
 
 import cv2
@@ -402,7 +403,8 @@ def test_tem_que_barrar_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela_d
     alturas = {f[1] for f in filtradas if f[0] == 0}
     assert len(alturas) == 1 and alturas.pop() > 1000, f"desenho fora do tamanho do PDF: {filtradas}"
     posicoes = [f[3] for f in filtradas if f[0] == 0]
-    assert posicoes == sorted(posicoes) and posicoes[-1] == 90 and len(posicoes) < 20, posicoes
+    # (quantas sao puladas depende da maquina; que sao puladas, o teste de baixo cobra)
+    assert posicoes == sorted(set(posicoes)) and posicoes[-1] == 90, posicoes
 
     # cada imagem mostrada é a do PDF numa das posições desenhadas
     candidatas = {}
@@ -419,6 +421,39 @@ def test_tem_que_barrar_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela_d
     assert len(tela.acoes.feitas) == acoes + 1, "uma ação só, ao soltar"
     _assentar(tela)
     assert _igual_reduzida(tela.editor_selecao._img, candidatas[90])
+
+
+def test_d1052_com_um_desenho_andando_so_a_ultima_posicao_da_regua_e_desenhada(tela_do_motor, monkeypatch, filtradas):
+    """Um desenho por vez: enquanto o primeiro não acaba, a régua passa por dez posições; o seguinte já é o da última.
+    (O desenho é segurado de propósito, depois de feito, para não depender da velocidade da máquina.)"""
+    tela = tela_do_motor
+    tela.escolher_ferramenta("mao")
+    tela._escolher_filtro(PRETO_E_BRANCO)
+    _assentar(tela)
+    solta, filtrar = threading.Event(), P._filtrar
+
+    def segurar(*a, **k):
+        saida = filtrar(*a, **k)
+        solta.wait(60)
+        return saida
+
+    monkeypatch.setattr(P, "_filtrar", segurar)
+    filtradas.clear()
+    tela.medidor.barra.setSliderDown(True)
+    tela._medidor_pegou()
+    tela._medidor_arrastando(52)
+    _esperar(lambda: filtradas, "o primeiro desenho começar")
+    for valor in range(54, 74, 2):
+        tela._medidor_arrastando(valor)
+        fim = time.monotonic() + 0.05
+        while time.monotonic() < fim:
+            QCoreApplication.processEvents()
+            time.sleep(0.005)
+    solta.set()
+    _assentar(tela)
+    assert [f[3] for f in filtradas if f[0] == 0] == [52, 72], filtradas
+    tela.medidor.barra.setSliderDown(False)
+    tela._medidor_soltou(72)
 
 
 # --- D-1053: os guardados e o desfazer -------------------------------------------------------------------------

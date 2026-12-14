@@ -8,6 +8,9 @@ o `e46be347`. O que os agentes anteriores escreveram aqui e saiu está no git (`
 
 ## Andamento
 
+**PARADO em 14/12/2026, no item 7, esperando a resposta da pergunta do fim deste arquivo.** Os itens 1 a 6 estão prontos. Do 7
+falta só uma rodada do GitHub com a única falha esperada; o relatório está gravado.
+
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
@@ -54,7 +57,7 @@ Nenhum teste antigo muda.
 - D-574: "eu deveria conseguir ver o livreto pronto aqui nessa tela" (a janela só mostra)
 - D-582: "quando eu escolho outro filtro ainda, ele nem mostra a mudança em tela"
 - D-586: "Desligada, o filtro vale na página inteira"
-- D-588: "Marcada, toda gravura achada sai cinza [...]" → "ok"
+- D-588: "toda gravura achada sai cinza" → "ok"
 - D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
 - D-621: "eu quero poder clicar e falar quais coisas eu quero que sejam tirar"
 - D-649: "O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada
@@ -65,7 +68,8 @@ Nenhum teste antigo muda.
   pagina"
 - D-1045: a prévia é sempre a página pronta, de longe ou com zoom: "ok, tá concordo com isso"
 - D-1046: "b, porque se não vai ter dois motores né?" (a página de antes fica, com a bolinha)
-- D-1048: "o que não pode acontecer é transformar a previa em resultado final [...] de pdf***"
+- D-1048: "o que não pode acontecer é transformar a previa em resultado final como temos agora", corrigido
+  por ele: o resultado final "de pdf"
 - D-1049: o botão "Qualidade da prévia": "pode" (tirar)
 - D-1050: o Girar vira na hora, e o motor refaz por trás: "ok"
 - D-1052: "a cada parada do dedo, se eu mover tem que mudar gradualmente" · "se ficar lento a gente tenta melhorar"
@@ -129,6 +133,26 @@ Os caminhos, com a função de cada um, estão em "Caminho e função".
 | Girar | a imagem da tela vira em `_pagina_na_tela`; a nova vem pela mesma |
 | "Ver de perto", cartões, filtros em tela cheia, Automático | `_desenhar_a_pagina` também, mas ainda no tamanho pequeno de cada tela (segunda parte) |
 | Cortar e Dividir | sem filtro, como antes |
+
+Todos os caminhos cobrados juntos: `tests/test_motor_da_previa_na_tela.py::test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_em_todas_as_ferramentas`
+e `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d649_a_pagina_movida_sai_no_pdf_como_a_pagina_grande_a_mostra`.
+
+## O que li da peça de fora e onde
+
+- Não se aplica: nenhuma peça de fora nova entrou nesta ordem; o programa não mudou, só testes, provas e relatório.
+
+## O que foi feito
+
+A primeira parte do motor da prévia foi provada e relatada: um teste para cada decisão do Samuel sobre ele, o tempo e a memória
+antes e depois, o PDF dos projetos dele sem diferença, a lista do código sem uso e os prints das 7 páginas. Nenhuma linha do
+programa (`core/`, `ui/`) mudou nesta ordem.
+
+## Arquivos criados ou alterados
+
+- `tests/test_decisoes_motor_da_previa.py`
+- `tests/test_motor_da_previa.py`
+- `tests/test_motor_da_previa_na_tela.py`
+- `relatorios/motor-da-previa-2026-12-12/` (este arquivo, `parte1.md`, `parte1.html`, `parte1.pdf` e `parte1/`)
 
 ## Os 16 testes
 
@@ -248,7 +272,7 @@ PDF.
 
 ## As decisões do motor, cada uma com o teste dela
 
-Em `tests/test_decisoes_motor_da_previa.py`: 34 testes, todos passam (os 22 das caixinhas e 12 destas decisões). Os de
+Em `tests/test_decisoes_motor_da_previa.py`: 35 testes, todos passam (os 22 das caixinhas e 13 destas decisões). Os de
 `tests/test_motor_da_previa.py` (8) e `tests/test_motor_da_previa_na_tela.py` (11) continuam passando.
 
 | decisão | o que o teste confere | de onde veio | no código de antes do motor |
@@ -262,8 +286,13 @@ Em `tests/test_decisoes_motor_da_previa.py`: 34 testes, todos passam (os 22 das 
 | D-1053 | mover não refaz a página | mudou de arquivo | passa: mover já não refazia |
 | D-1053 | desfazer, refazer e o Histórico não jogam fora as páginas prontas | mudou de arquivo | falha: "a de antes não voltou na hora" |
 
+**O teste da régua.** Na segunda rodada do GitHub ele falhou porque exigia que alguma das 20 posições fosse pulada, e naquela
+máquina o programa deu conta das 20. Não é defeito. Agora ele cobra só a ordem, sem repetir e terminando na última; e um teste
+novo, `test_d1052_com_um_desenho_andando_so_a_ultima_posicao_da_regua_e_desenhada`, segura o primeiro desenho de propósito e
+cobra que as posições do meio são puladas. Passaram 3 vezes em 3. O resto do teste não mudou.
+
 As outras provas da D-1053 (a impressão digital campo por campo, a memória com limite, fechar o livro) ficaram onde estavam.
-Nos testes que mudaram de arquivo nenhum assert mudou.
+Nos testes que mudaram de arquivo, só o assert da régua mudou (abaixo).
 
 *Na D-649 a comparação aceita um ponto de distância.* A tela põe a página no lugar já diminuída, e o PDF, no tamanho
 inteiro: a beirada de uma letra pode cair no ponto vizinho. Sem mover, a tela e o PDF são iguais ponto por ponto.
@@ -373,14 +402,173 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
 | Siebmacher 11 | igual; antes, o bordado virava sujeira | iguais; antes, buracos brancos no bordado | 22,07% / 23,19% / 21,34% |
 | Marial 7 | igual; a tela agora mostra a mancha do verso que o PDF tem | iguais; idem | 8,74% / 2,42% / 2,37% |
 
+## Como cumpri cada uma
+
+- D-064: `tests/test_decisoes_9b2.py::test_d473_d064_a_tela_troca_pela_imagem_do_pdf_e_a_bolinha_da_pagina`; a bolinha da
+  página gira enquanto a nova não chega.
+- D-473: o mesmo teste, e `tests/test_decisoes_motor_da_previa.py::test_d1058_com_a_caixinha_trocada_a_tela_e_a_pagina_do_pdf`.
+- D-546: no Endireitar e na Mão, sem o mover (`tests/test_motor_da_previa_na_tela.py::test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_em_todas_as_ferramentas`);
+  na Mover, como sai no PDF (o teste da D-649).
+- D-574: `tests/test_decisoes_caderno_tela_grande.py::test_d574_so_mostra_nao_muda_o_livro`.
+- D-582: `tests/test_decisoes_filtro_automatico.py::test_d582_uma_pagina_mostra_cada_filtro_escolhido_depois_do_automatico`.
+- D-586: `tests/test_decisoes_respeitar_gravuras.py::test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igual`.
+- D-588: `tests/test_decisoes_gravuras_cinza.py::test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual`.
+- D-605: nenhum teste antigo mudou nesta ordem; a rodada inteira está em "Testes".
+- D-621: `tests/test_decisoes_desfazer_pagina.py::test_d621_cada_etapa_sozinha_volta_so_ela_so_nesta_pagina`.
+- D-649: `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d649_a_pagina_movida_sai_no_pdf_como_a_pagina_grande_a_mostra` (só a página grande; as
+  miniaturas são da terceira parte do plano).
+- D-659: `tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada`.
+- D-667: todas as ferramentas pela mesma função; a tabela de "Caminho e função" e os dois testes citados nela.
+- D-1041: os prints das 7 páginas (`parte1/prints/resumo.png`) e o teste de todas as ferramentas.
+- D-1045: `tests/test_motor_da_previa_na_tela.py::test_tem_que_barrar_d1045_o_zoom_mostra_a_pagina_em_tamanho_real_sem_filtro`.
+- D-1046: `tests/test_motor_da_previa_na_tela.py::test_tem_que_barrar_d1046_a_pagina_de_antes_fica_ate_a_nova_chegar`.
+- D-1048: `tests/test_decisoes_motor_da_previa.py::test_d1048_o_pdf_nunca_usa_os_guardados_da_tela`, `tests/test_decisoes_motor_da_previa.py::test_d1048_o_que_a_tela_desenhou_nao_muda_o_pdf` e a
+  seção "O PDF".
+- D-1049: `tests/test_decisoes_painel_livro.py::test_tem_que_barrar_d1049_a_qualidade_da_previa_nao_esta_em_nenhuma_ferramenta`.
+- D-1050: `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d1050_o_girar_vira_na_hora_e_a_que_fica_e_a_do_pdf`.
+- D-1052: `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar`; os tempos estão medidos.
+- D-1053: `tests/test_decisoes_motor_da_previa.py::test_d1053_com_os_guardados_a_pagina_e_identica_a_feita_do_comeco`, `tests/test_decisoes_motor_da_previa.py::test_d1053_mover_nao_refaz_a_pagina` e
+  `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas`. Desfazer o Girar refaz essa página (ver
+  "Ressalvas").
+- D-1058: a tabela das caixinhas e os 22 testes dela.
+
+## Testes
+
+**GitHub, o conjunto inteiro, com a partida `e46be347`: a primeira rodada só teve a falha esperada; a segunda teve duas a mais.**
+
+- Rodada 49391866618, no commit `be397957` (o mesmo programa e os mesmos testes da de baixo; só o relatório mudou): 7.411
+  passam, 155 pulados e **3 falhas**: a esperada; a da régua, um teste meu que dependia da velocidade da máquina, já acertado
+  (ver "O teste da régua"); e um teste antigo do Mover, que é a pergunta.
+- Rodada 49379083449, no commit `c5ddf975`: 7.413 passam, 155 pulados e 1 falha, a
+  `test_tem_que_barrar_nao_esta_ligada_ainda`, que já falhava antes do motor. Os botões: 370 ações, nenhuma falha. "Falha na
+  partida": passou (os 9 testes "tem que barrar" falham no código de antes do motor, cada um por uma conferência).
+
+**No PC, um arquivo por vez,** os 14 arquivos de teste que mudaram desde antes do motor:
+
+| arquivo | resultado |
+|---|---|
+| `tests/test_decisoes_motor_da_previa.py` | 34 passam (agora são 35; os 2 da régua rodados 3 vezes) |
+| `tests/test_motor_da_previa.py` | 8 passam |
+| `tests/test_motor_da_previa_na_tela.py` | 11 passam |
+| `tests/test_decisoes_9b2.py` | 30 passam |
+| `tests/test_decisoes_caderno_tela_grande.py` | 14 passam, 1 pulado |
+| `tests/test_decisoes_desfazer_pagina.py` | 14 passam |
+| `tests/test_decisoes_filtro_automatico.py` | 4 passam |
+| `tests/test_decisoes_gravura_a_mao.py` | 15 passam |
+| `tests/test_decisoes_gravuras_cinza.py` | 20 passam |
+| `tests/test_decisoes_painel_livro.py` | 5 passam |
+| `tests/test_decisoes_respeitar_gravuras.py` | 19 passam |
+| `tests/test_marcacao_por_tras.py` | 4 passam |
+| `tests/test_para_revisar_na_tela.py` | 26 passam |
+| `tests/test_promessas.py` | 1 falha na primeira vez; 268 passam nas 3 seguintes (ver "Ressalvas") |
+
+## Testes com peça de mentira
+
+- Nenhum: nenhum teste novo finge o Windows, o disco, a rede ou outro programa. Dois deles espiam uma função do programa (o
+  filtro e o escritor do PDF), e ela roda de verdade. O `test_d473_d064...`, mudado na primeira ordem, troca o desenho da página
+  por um quadrado para poder segurar a espera; a prova com o desenho de verdade são as caixinhas e os prints.
+
+## Máquina ou olho
+
+- *Máquina:* a tela igual ao PDF, ponto por ponto; o PDF idêntico ao de antes; os testes das decisões; os tempos e a memória.
+- *Olho:* os 22 prints (as 21 comparações e o resumo), abertos um por um. Para o Samuel: se a espera está boa.
+
+## O print que prova
+
+- `parte1/prints/resumo.png`: as 7 páginas no Melhorar, a tela de antes, a de agora e o PDF. As 21 comparações inteiras, em
+  `parte1/prints/`.
+
+## Páginas em que foi conferido
+
+- *A tela contra o PDF, livro recém-aberto, só o filtro:* Na escola de Jesus, páginas 5 e 41; Palatino, páginas 66 e 67;
+  Siebmacher, páginas 9 e 11; Marial, página 7.
+- *As caixinhas, pelo caminho de cada página no gabarito:* Palatino, página 5; Horas, página 26; Opus Majus, página 3.
+- *O PDF antes e depois:* as 32 páginas do gabarito, todas "igual", como esperado; e 640 páginas dos projetos do Samuel.
+
+## Velocidade
+
+Filtro do GitHub, rodada 49373002136, de `e46be347` para `d49a6ff3` (o programa é o mesmo até a ponta): **trocar de página
+ficou mais lento; abrir o livro e gerar o PDF, igual.**
+
+| medida (Marial, 300 folhas) | antes | depois | veredito do filtro |
+|---|---|---|---|
+| abrir o livro | 21,7 s | 21,6 s | igual |
+| trocar para uma página não vista, no Mágico pro (média de 20) | 2,07 s | 4,39 s | mais lento, 112% (vai-e-vem de 11%) |
+| a pior das 20 | 3,11 s | 8,17 s | só informativo |
+| gerar 10 páginas no Mágico pro | 28,2 s | 28,8 s | igual |
+| gerar 10 páginas no Preto e branco | 15,4 s | 15,5 s | igual |
+
+A lentidão é a da decisão (a página no tamanho do PDF), e bate com a medida no PC. Não repeti o filtro: nas três voltas a
+diferença foi de 2,1 a 2,6 s. A ordem manda só medir.
+
+## Ideias e bugs
+
+- *Ideia:* desfazer o Girar (e, pela leitura, o Cortar e o Endireitar) na hora. Hoje a página é feita de novo, porque a
+  anotação de onde o corte e as marcações ficaram não volta com o desfazer. Esperando os números, como a ordem diz.
+- *Ideia:* nas páginas muito grandes (Graduale 221), o Melhorar e o Mágico pro levam de 7 a 9 segundos.
+- *Bug, sem efeito para quem usa:* os comentários velhos citados em "O código que ficou sem uso".
+- *Para saber:* o projeto do Siebmacher guardado no PC aponta para uma pasta da Área de Trabalho que não existe mais.
+
 ## Perguntas para o Samuel
 
-(nenhuma)
+### 1. Posso fazer um teste antigo do Mover esperar a página chegar?
+
+**Do que se trata.** É um dos testes automáticos do programa, não uma tela. Ele corta uma página, escolhe uma folha do tamanho
+do corte, arrasta o texto com a ferramenta Mover e confere se o PDF sai como a tela mostra.
+
+**O que acontece hoje.** Às vezes ele falha, quando o computador está lento. Ele arrasta e confere sem esperar a página cortada
+aparecer. Nessa hora a tela ainda mostra a página de antes do corte, com o aviso de atualizando. É o que você escolheu: a página
+de antes fica até a nova chegar.
+
+![](parte1/pergunta-mover.png)
+
+Na imagem, a linha vermelha marca onde o texto começa. Na hora do arrasto ela está no lugar da página sem corte. Quando a página
+cortada chega, a tela e o PDF ficam iguais. Os quadradinhos cinza são o aviso de atualizando, que o teste escondido não consegue
+escrever.
+
+**É defeito do programa?** Não. O PDF sai certo nos dois casos. Fiz o mesmo no programa de antes, com o desenho atrasado de
+propósito, e deu os mesmos números. Agora acontece mais porque a página certa demora mais para ficar pronta.
+
+**O que você escolhe:** se esse teste pode mudar. Você já deixou fazer o mesmo em seis outros testes.
+
+- **A. Pode (a sugestão).** O teste passa a esperar a página cortada chegar antes de arrastar. Ele continua cobrando a mesma coisa.
+- **B. Não mexer.** O teste fica como está e vai falhar de vez em quando, sem haver defeito.
+- **C. Só comentário.**
+
+Nas duas, nada muda no programa nem no PDF.
+
+## Decisões procuradas antes de cada pergunta
+
+### 1. Posso fazer um teste antigo do Mover esperar a página chegar?
+
+- Procuradas: D-1055 (16 testes podem mudar, pelo nome; 6 deles só esperam a página; este não está na lista), D-1057 e D-1059 (o
+  mesmo, de outro teste), D-1046 (a página de antes fica até a nova chegar), D-1061 e D-605.
+- Por que ainda não está respondida: a D-1055 vale só para os 16 citados, e a ordem manda parar se outro teste antigo quebrar.
+- *Para a gerente:* é `tests/test_decisoes_mover.py::test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf`. Rodada
+  49391866618: a tela dizia 0,232 e o PDF 0,21, com folga de 0,012. Com o desenho atrasado 1,5 s, o código de antes do motor dá
+  na hora (0,232; 0,308; 0,768; 0,896) e o de agora também; depois que a página chega, os dois ficam iguais ao PDF. O conserto é
+  uma espera depois de voltar ao Mover: `_esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None)`, e nenhum
+  assert muda. O arquivo `tests/test_decisoes_mover.py` não está no "Pode mexer" desta ordem.
 
 ## Ressalvas
 
-- O item 7 ainda não foi feito.
-- Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
+- **A página demora mais para aparecer, e a memória máxima quase dobrou.** Os números estão em "O tempo e a memória". O Samuel
+  decide depois de ver; no notebook do Kaique ninguém mediu.
+- **Uma falha que não se repetiu:** `tests/test_promessas.py` deu 1 falha na primeira rodada no PC, e eu não tinha guardado o
+  nome do teste. Rodei mais 3 vezes guardando tudo: 268 passam em cada uma. No GitHub também passam. Não sei qual foi
+  nem por quê; nessa hora eu rodava outras conferências no PC.
+- **Desfazer o Girar não volta na hora,** ao contrário do que o plano dizia do desfazer em geral. A imagem sai certa.
+- Os prints e os testes de tela rodaram com o programa escondido, sem mouse de verdade. O zoom foi testado pelo botão, não pela
+  roda.
+- Na página movida, a tela e o PDF têm as mesmas letras, mas uma beirada pode cair no ponto vizinho.
+- Os programas das provas e os prints pesam uns 33 MB no git (12 das imagens, 20 do PDF do relatório).
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.
-- A imagem comparada é a que o programa entrega para gravar no PDF, ponto por ponto, e não a lida de volta do arquivo.
+- A imagem comparada é a que o programa entrega para gravar no PDF. Nos prints, conferi também o arquivo lido de volta: igual em
+  19 de 21; no Preto e branco do Siebmacher 9 e 11, a diferença média é de no máximo 0,03 em 255.
+- Em `_tmp/antes` (fora do git) há o código de antes, com um atalho `modelos` para a pasta de verdade. Não apagar essa pasta
+  inteira: tirar antes só o atalho.
+
+## Commit
+
+- O trabalho está parado; o último commit é o que traz esta pergunta.
