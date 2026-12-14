@@ -4,16 +4,15 @@ D-1053, 12/12/2026).
 Com a janela de verdade (escondida), o livro de tests/test_motor_da_previa.py e o PDF gerado pelo programa:
   - a página grande de cada ferramenta, do "Duas lado a lado" e do depois do "antes / depois" é a do PDF reduzida;
   - trocar o filtro deixa a página de antes na tela, com a bolinha, até a nova chegar (D-1046);
-  - a régua arrastada devagar, sem soltar, muda a página aos poucos, cada imagem a do PDF daquela posição, e a última é a
-    da posição final (D-1052); no Histórico, uma ação só;
-  - o Girar vira a imagem na hora, sem chamar o filtro, e a que fica é a do PDF (D-1050);
   - o zoom mostra a página em tamanho real, sem chamar o filtro (D-1045);
-  - desfazer, refazer e voltar no Histórico não refazem as outras páginas, e a de antes volta na hora (D-1053).
+  - o aviso que o desenho pôs volta com o refazer; a memória tem limite; fechar o livro solta as imagens (D-1053).
+
+A régua (D-1052), o Girar (D-1050) e o desfazer que não refaz as outras páginas (D-1053) estão em
+tests/test_decisoes_motor_da_previa.py, que usa a tela e as ajudas daqui.
 """
 
 from __future__ import annotations
 
-import copy
 import time
 
 import cv2
@@ -25,7 +24,7 @@ pytest.importorskip("PySide6")
 from PySide6.QtCore import QCoreApplication  # noqa: E402
 
 from core import pipeline as P  # noqa: E402
-from core.filtros import MAGICO_PRO, MELHORAR, ORIGINAL, PRETO_E_BRANCO  # noqa: E402
+from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO  # noqa: E402
 from tests.test_decisoes_9b2 import app, janela, pasta  # noqa: F401, E402 - fixtures
 from tests.test_motor_da_previa import _paginas_do_pdf, pdf  # noqa: F401, E402 - fixture e apoio
 
@@ -153,91 +152,6 @@ def test_tem_que_barrar_d1046_a_pagina_de_antes_fica_ate_a_nova_chegar(tela, fil
     assert filtradas and min(max(f[1], f[2]) for f in filtradas) > 1000, f"desenhou pequeno: {filtradas}"
 
 
-# --- a regua ------------------------------------------------------------------------------------------
-
-def test_tem_que_barrar_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela, tmp_path, monkeypatch, filtradas):
-    """A régua arrastada devagar, sem soltar: a página vai mudando, cada imagem a do PDF de uma posição por onde ela
-    passou; ao parar, a da posição em que está; ao soltar, uma ação só no Histórico. Falha no código antigo: durante o
-    arrasto a imagem era feita a 55 pontos por polegada."""
-    tela.escolher_ferramenta("mao")
-    tela._escolher_filtro(PRETO_E_BRANCO)
-    _assentar(tela)
-    pagina = tela.projeto.paginas[0]
-    acoes = len(tela.acoes.feitas)
-    mostradas = [tela.editor_selecao._img]
-    filtradas.clear()
-
-    def ver():
-        if tela.editor_selecao._img is not mostradas[-1]:
-            mostradas.append(tela.editor_selecao._img)
-
-    tela.medidor.barra.setSliderDown(True)
-    tela._medidor_pegou()
-    for valor in range(52, 91, 2):
-        tela._medidor_arrastando(valor)
-        fim = time.monotonic() + 0.12
-        while time.monotonic() < fim:
-            QCoreApplication.processEvents()
-            ver()
-            time.sleep(0.005)
-    assert len(mostradas) >= 3, "a página não mudou enquanto a régua andava"
-    _esperar(lambda: (ver(), tela.editor_selecao._img is tela.previas.ja_pronta(0, tela._dpi_atual))[1],
-             "a da posição em que a régua parou")
-    assert pagina.forca_preto == 90 and len(tela.acoes.feitas) == acoes, "gravou antes de soltar"
-    alturas = {f[1] for f in filtradas if f[0] == 0}
-    assert len(alturas) == 1 and alturas.pop() > 1000, f"desenho fora do tamanho do PDF: {filtradas}"
-    posicoes = [f[3] for f in filtradas if f[0] == 0]
-    assert posicoes == sorted(posicoes) and posicoes[-1] == 90 and len(posicoes) < 20, posicoes
-
-    # cada imagem mostrada é a do PDF numa das posições desenhadas
-    candidatas = {}
-    for forca in sorted(set(posicoes)):
-        copia = copy.deepcopy(tela.projeto)
-        copia.paginas[0].forca_preto = forca
-        candidatas[forca] = _paginas_do_pdf(copia, tmp_path / f"f{forca}.pdf", monkeypatch)[0]
-    for img in mostradas[1:]:
-        assert any(_igual_reduzida(img, c) for c in candidatas.values()), "mostrou uma imagem que não é a do PDF"
-    assert _igual_reduzida(mostradas[-1], candidatas[90])
-
-    tela.medidor.barra.setSliderDown(False)
-    tela._medidor_soltou(90)
-    assert len(tela.acoes.feitas) == acoes + 1, "uma ação só, ao soltar"
-    _assentar(tela)
-    assert _igual_reduzida(tela.editor_selecao._img, candidatas[90])
-
-
-# --- o girar --------------------------------------------------------------------------------------------
-
-@pytest.mark.parametrize("ferramenta", ["mao", "endireitar", "mover"])
-def test_tem_que_barrar_d1050_o_girar_vira_na_hora_e_a_que_fica_e_a_do_pdf(tela, tmp_path, monkeypatch, filtradas, ferramenta):
-    """No clique do Girar a imagem que já está na tela vira, sem filtro; a do motor entra depois. Dois cliques
-    seguidos: só o último giro é desenhado. Falha no código antigo: a tela ficava na de antes, sem virar."""
-    from core import girar
-    from ui.tela_conferir import ABA_ANGULO, ABA_MOVER
-
-    tela.escolher_ferramenta(ferramenta)
-    _assentar(tela)
-
-    def na_tela():
-        if ferramenta == "mao":
-            return tela.editor_selecao._img
-        return _numpy(tela.visualizadores[{"endireitar": ABA_ANGULO, "mover": ABA_MOVER}[ferramenta]]._pixmap)
-
-    de_antes = na_tela().copy()
-    filtradas.clear()
-    tela.barra_girar.definir_alcance(girar.ALCANCE_ESTA)
-    tela._girar_folhas(girar.GIRO_DIREITA)
-    assert np.array_equal(na_tela(), cv2.rotate(de_antes, cv2.ROTATE_90_CLOCKWISE)), "não virou na hora"
-    tela._girar_folhas(girar.GIRO_DIREITA)
-    assert np.array_equal(na_tela(), cv2.rotate(de_antes, cv2.ROTATE_180)), "o segundo clique não virou"
-    assert not filtradas or max(f[1] for f in filtradas) > 1000
-    assert tela.projeto.folhas[0].rotacao == 180
-    _assentar(tela)
-    da_pagina = [f for f in filtradas if f[0] == 0]
-    assert len(da_pagina) <= 2, f"desenhou giros do meio: {da_pagina}"
-    assert _igual_reduzida(na_tela(), _do_pdf(tela, tmp_path, monkeypatch))
-
-
 # --- o zoom ---------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("ferramenta", ["mao", "endireitar", "mover"])
@@ -264,32 +178,7 @@ def test_tem_que_barrar_d1045_o_zoom_mostra_a_pagina_em_tamanho_real_sem_filtro(
     assert not filtradas, f"o zoom refez o filtro: {filtradas}"
 
 
-# --- desfazer ---------------------------------------------------------------------------------------------
-
-def test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas(tela, filtradas):
-    """Desfazer uma mudança numa página: a de antes volta na hora, e nenhuma página é refeita. Idem refazer e voltar
-    pelo painel Histórico. Falha no código antigo: cada um jogava fora o livro inteiro."""
-    tela.escolher_ferramenta("mao")
-    tela.ir_para_pagina(1)
-    tela._escolher_filtro(MELHORAR)
-    _assentar(tela)
-    tela.ir_para_pagina(0)
-    _assentar(tela)
-    no_melhorar = tela.editor_selecao._img
-    tela._escolher_filtro(ORIGINAL)
-    _assentar(tela)
-    no_original = tela.editor_selecao._img
-    filtradas.clear()
-    tela.desfazer()
-    assert tela.editor_selecao._img is no_melhorar, "a de antes não voltou na hora"
-    tela.refazer()
-    assert tela.editor_selecao._img is no_original
-    tela._voltar_no_historico(len(tela.acoes.feitas) - 1)
-    assert tela.editor_selecao._img is no_melhorar
-    assert tela.previas.ja_pronta(1, tela._dpi_atual) is not None, "a outra página foi jogada fora"
-    _assentar(tela)
-    assert not filtradas, f"refez páginas prontas: {filtradas}"
-
+# --- os avisos, a memoria e o livro que fecha ---------------------------------------------------------------
 
 def test_d1053_o_aviso_que_o_desenho_pos_volta_com_o_refazer(tela, monkeypatch):
     """A ação guarda os avisos da hora dela, antes de a página ser desenhada e medida. Refazendo, a página volta
@@ -332,21 +221,6 @@ def test_d1053_a_memoria_tem_limite_em_megabytes(tela, monkeypatch):
     assert total <= max(6 * 1024 * 1024, da_vez.nbytes + diminuida.nbytes), "passou do limite"
 
 
-def test_d1053_mover_nao_refaz_a_pagina(tela, filtradas):
-    """Mover e redimensionar aproveitam a página com o filtro pronto: nada é desenhado, e a mesma imagem continua
-    (a marca "mexida à mão" do Mover também não conta). O lugar novo aparece na miniatura e no "Duas lado a lado"."""
-    tela.escolher_ferramenta("mover")
-    _assentar(tela)
-    de_antes = tela.previas.ja_pronta(0, tela._dpi_atual)
-    composta = tela._assinatura_do_como_sai(0)
-    filtradas.clear()
-    assert tela._gravar_o_conteudo(0.8, (0.1, 0.05), "mover")
-    assert tela.previas.ja_pronta(0, tela._dpi_atual) is de_antes
-    _assentar(tela)
-    assert not filtradas, f"mover refez a página: {filtradas}"
-    assert tela._assinatura_do_como_sai(0) != composta
-
-
 def test_d1053_trocar_ou_fechar_o_livro_solta_as_imagens(tela):
     """Ao parar (livro trocado ou fechado), o gerenciador não fica com nenhuma imagem: ele pode durar até a janela
     fechar, e cada livro aberto deixaria centenas de MB para trás."""
@@ -377,4 +251,3 @@ def test_d621_cortar_marcar_e_desfazer_sem_esperar_a_pagina_nova(tela):
     pagina = tela.projeto.paginas[0]
     assert pagina.recorte == (0.0, 0.0, 1.0, 1.0) or list(pagina.recorte) == [0.0, 0.0, 1.0, 1.0]
     assert [r for r in pagina.obter_selecao().regioes if r.origem == MAO]
-

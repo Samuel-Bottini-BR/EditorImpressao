@@ -7,11 +7,12 @@ paralelo à do PDF, que a desenha a 300; os filtros decidem diferente conforme o
 O que se cobra aqui, sem janela (a tela está em tests/test_motor_da_previa_na_tela.py):
   1. a página que o gerenciador entrega para a tela é a do PDF reduzida, ponto por ponto, nos três filtros (falha na
      partida `e46be347`, dizendo a diferença);
-  2. feita com o que estava guardado (a folha aberta, a página preparada), a página é idêntica à feita do começo ao fim,
-     depois de cada tipo de mudança;
-  3. a impressão digital muda quando muda qualquer campo, menos os das listas curtas - e mudar um destes não muda a
+  2. a impressão digital muda quando muda qualquer campo, menos os das listas curtas - e mudar um destes não muda a
      imagem;
-  4. o PDF nunca usa os guardados da tela.
+  3. o que o desenho anota na página só entra onde a pessoa não mexeu.
+
+As provas das decisões do Samuel sobre o motor (o PDF sem os guardados da tela, a página feita com os guardados, a régua,
+o Girar, o desfazer) estão em tests/test_decisoes_motor_da_previa.py, que usa o livro e as ajudas daqui.
 
 O livro é feito na hora (as páginas de verdade não estão no git): papel amarelado, letra miúda, um desenho em meio-tom
 e a borda escura do scanner. As páginas de verdade foram conferidas em relatorios/motor-da-previa-2026-12-12/parte1/.
@@ -33,8 +34,8 @@ from PySide6.QtCore import QCoreApplication  # noqa: E402
 
 from core import etapas  # noqa: E402
 from core import pipeline as P  # noqa: E402
-from core.filtros import MAGICO_PRO, MELHORAR, ORIGINAL, PRETO_E_BRANCO  # noqa: E402
-from core.selecao import GRAVURA, MAO, Selecao, retangulo  # noqa: E402
+from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO  # noqa: E402
+from core.selecao import GRAVURA, Selecao, retangulo  # noqa: E402
 from modelos import ConfigFolha, ConfigPagina, Projeto  # noqa: E402
 from tests.test_mesmo_livro_outro_caminho import app, pasta  # noqa: F401, E402 - fixtures
 
@@ -130,93 +131,7 @@ def test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_diminuida(app, pdf, tmp
         f"página 1, {filtro}: a tela não é a do PDF ({100 * diferentes.mean():.2f}% dos pontos bem diferentes)")
 
 
-# --- 2. com os guardados, a mesma pagina -----------------------------------------------------------------
-
-def _marcar_a_mao(pagina) -> None:
-    selecao = pagina.obter_selecao()
-    selecao.acrescentar(retangulo(0.2, 0.1, 0.6, 0.3, tipo=GRAVURA, origem=MAO))
-    pagina.guardar_selecao(selecao)
-
-
-MUDANCAS = [
-    ("nada", lambda pr, f, p: None),
-    ("trocar o filtro", lambda pr, f, p: setattr(p, "filtro", MAGICO_PRO)),
-    ("a régua", lambda pr, f, p: setattr(p, "intensidade_magico", 80)),
-    ("o corte à mão", lambda pr, f, p: setattr(p, "recorte", (0.08, 0.06, 0.8, 0.85))),
-    ("a régua de novo", lambda pr, f, p: setattr(p, "intensidade_magico", 30)),
-    ("endireitar à mão", lambda pr, f, p: setattr(p, "angulo_manual", 1.3)),
-    ("girar", lambda pr, f, p: setattr(f, "rotacao", 90)),
-    ("marcar à mão", lambda pr, f, p: _marcar_a_mao(p)),
-    ("mover", lambda pr, f, p: setattr(p, "conteudo_deslocamento", (0.1, 0.0))),
-    ("margens", lambda pr, f, p: setattr(pr, "margens_iguais", True)),
-    ("preto e branco", lambda pr, f, p: setattr(p, "filtro", PRETO_E_BRANCO)),
-    ("força do preto", lambda pr, f, p: setattr(p, "forca_preto", 75)),
-    ("dividir", lambda pr, f, p: (setattr(f, "dividir", True), setattr(p, "metade", "direita"),
-                                  setattr(f, "rotacao", 0))),
-    ("girar só a metade", lambda pr, f, p: setattr(p, "giro_da_pagina", 180)),
-    ("a linha de dividir", lambda pr, f, p: setattr(f, "posicao_corte", 0.45)),
-    ("juntar", lambda pr, f, p: (setattr(f, "dividir", False), setattr(p, "metade", "inteira"))),
-    ("original", lambda pr, f, p: setattr(p, "filtro", ORIGINAL)),
-    ("deixar em branco", lambda pr, f, p: setattr(p, "em_branco", True)),
-    ("trazer de volta", lambda pr, f, p: (setattr(p, "em_branco", False), setattr(p, "filtro", MELHORAR))),
-    ("cortar seguindo o conteúdo", lambda pr, f, p: (setattr(pr, "cortar_pelo_conteudo", True),
-                                                      setattr(p, "recorte", None))),
-]
-
-
-def test_d1053_com_os_guardados_a_pagina_e_identica_a_feita_do_comeco(pdf, monkeypatch):
-    """Depois de cada mudança, a página feita aproveitando a folha aberta e a página preparada é a mesma, ponto por
-    ponto, da feita do começo ao fim. E desfazer uma por uma, de trás para a frente, idem."""
-    from core import motor_da_pagina as M
-    from core.pdf_io import abrir_pdf
-
-    projeto = _projeto(pdf)
-    folha, pagina = projeto.folhas[0], projeto.paginas[0]
-    guardados = M.Guardados(0)
-    doc = abrir_pdf(pdf)
-    voltas = []
-    abertas = []
-    abrir = P.pagina_para_array
-    monkeypatch.setattr(P, "pagina_para_array", lambda *a, **k: (abertas.append(1), abrir(*a, **k))[1])
-
-    def conferir(nome):
-        do_comeco, _ = P.renderizar_pagina(doc, copy.deepcopy(projeto), copy.deepcopy(pagina), dpi=300)
-        antes = len(abertas)
-        with M.usando(guardados):
-            com_guardados, _ = P.renderizar_pagina(doc, projeto, pagina, dpi=300)
-        assert np.array_equal(com_guardados, do_comeco), f"depois de {nome}: saiu outra página"
-        return len(abertas) - antes
-
-    try:
-        for nome, mudar in MUDANCAS:
-            voltas.append((nome, copy.deepcopy((vars(projeto), vars(folha), vars(pagina)))))
-            mudar(projeto, folha, pagina)
-            reaberta = conferir(nome)
-            if nome in ("trocar o filtro", "a régua", "o corte à mão", "girar", "força do preto"):
-                assert reaberta == 0, f"{nome}: a folha foi aberta de novo à toa"
-        for nome, (livro, da_folha, da_pagina) in reversed(voltas):
-            projeto.margens_iguais = livro["margens_iguais"]
-            projeto.cortar_pelo_conteudo = livro["cortar_pelo_conteudo"]
-            vars(folha).update(da_folha)
-            vars(pagina).update(da_pagina)
-            conferir(f"desfazer: {nome}")
-    finally:
-        doc.close()
-
-
-def test_d1048_o_pdf_nunca_usa_os_guardados_da_tela(pdf, tmp_path, monkeypatch):
-    """O PDF é feito do começo ao fim, mesmo num fio em que a tela deixou os guardados dela."""
-    from core import motor_da_pagina as M
-
-    class Proibido:
-        def __getattr__(self, nome):
-            raise AssertionError(f"o PDF usou o guardado da tela ({nome})")
-
-    with M.usando(Proibido()):
-        assert len(_paginas_do_pdf(_projeto(pdf), tmp_path / "saida.pdf", monkeypatch)) == FOLHAS
-
-
-# --- 3. a impressao digital ----------------------------------------------------------------------------
+# --- 2. a impressao digital ----------------------------------------------------------------------------
 
 def _outro_valor(valor):
     """Um valor diferente, do mesmo jeito."""
@@ -337,7 +252,7 @@ def test_d1053_o_tamanho_do_livro_entra_na_impressao(pdf):
     assert P.impressao_da_pagina(projeto, pagina, medido) != P.impressao_da_pagina(projeto, pagina, "medindo")
 
 
-# --- 4. o que o desenho anota ---------------------------------------------------------------------------
+# --- 3. o que o desenho anota ---------------------------------------------------------------------------
 
 def test_d1053_o_que_o_desenho_anota_so_entra_onde_a_pessoa_nao_mexeu():
     """A fotografia: o desenho escreve na cópia; a página de verdade recebe o que ele achou, menos no campo que a

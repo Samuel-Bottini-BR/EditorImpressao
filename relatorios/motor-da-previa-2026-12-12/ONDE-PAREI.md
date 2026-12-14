@@ -11,7 +11,7 @@ o `e46be347`. O que os agentes anteriores escreveram aqui e saiu está no git (`
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
-- [ ] 2. Um teste para cada decisão do Samuel sobre o motor.
+- [x] 2. Um teste para cada decisão do Samuel sobre o motor.
 - [ ] 3. Medir o tempo e a memória, antes e depois.
 - [ ] 4. O PDF dos projetos do Samuel.
 - [ ] 5. Limpar o código que o motor deixou sem uso.
@@ -246,13 +246,35 @@ comparação de antes do clique, e os 4 da lista passam. Tirando essa primeira c
 falham depois do clique. Passa a "Só as letras": era o único caso em que a tela de antes já trocava a imagem pequena pela do
 PDF.
 
+## As decisões do motor, cada uma com o teste dela
+
+Em `tests/test_decisoes_motor_da_previa.py`: 34 testes, todos passam (os 22 das caixinhas e 12 destas decisões). Os de
+`tests/test_motor_da_previa.py` (8) e `tests/test_motor_da_previa_na_tela.py` (11) continuam passando.
+
+| decisão | o que o teste confere | de onde veio | no código de antes do motor |
+|---|---|---|---|
+| D-649 | a página subida 17% no Mover: a ferramenta Mover, o "Duas lado a lado" e o depois do "antes / depois" mostram as letras do PDF, no mesmo lugar, nos três filtros | novo | 3 falham: 1,2% a 1,6% dos pontos sem igual no PDF (o limite é 0,1%, e agora passa) |
+| D-1048 | o PDF não usa o que a tela guardou | mudou de arquivo | não roda: os guardados não existiam (erro de importação, não conferência) |
+| D-1048 | o PDF de um livro olhado, com zoom, girado e desfeito é o de um nunca olhado, ponto por ponto | novo | passa: o PDF já não dependia da tela, e tem de continuar assim |
+| D-1050 | o Girar vira na hora, sem filtro, e a que fica é a do PDF (Mão, Endireitar e Mover) | mudou de arquivo | 3 falham: "não virou na hora" |
+| D-1052 | a régua arrastada sem soltar muda a página aos poucos, cada imagem a do PDF | mudou de arquivo | falha: "a página não mudou enquanto a régua andava" |
+| D-1053 | com a folha e a página guardadas, sai a mesma página feita do começo, depois de 20 mudanças e de desfazer cada uma | mudou de arquivo | não roda: os guardados não existiam |
+| D-1053 | mover não refaz a página | mudou de arquivo | passa: mover já não refazia |
+| D-1053 | desfazer, refazer e o Histórico não jogam fora as páginas prontas | mudou de arquivo | falha: "a de antes não voltou na hora" |
+
+As outras provas da D-1053 (a impressão digital campo por campo, a memória com limite, fechar o livro) ficaram onde estavam.
+Nos testes que mudaram de arquivo nenhum assert mudou.
+
+*Na D-649 a comparação aceita um ponto de distância.* A tela põe a página no lugar já diminuída, e o PDF, no tamanho
+inteiro: a beirada de uma letra pode cair no ponto vizinho. Sem mover, a tela e o PDF são iguais ponto por ponto.
+
 ## Perguntas para o Samuel
 
 (nenhuma)
 
 ## Ressalvas
 
-- Os itens 2 a 7 ainda não foram feitos.
+- Os itens 3 a 7 ainda não foram feitos.
 - Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.

@@ -10,9 +10,25 @@ O livro é pequeno e feito aqui (as páginas de verdade não estão no git; nela
 relatorios/motor-da-previa-2026-12-12/parte1/caixinhas.py). A página tem o que cada caixinha muda: uma iluminura, uma
 foto, letra preta e letra vermelha, uma faixa escura com letra clara e a luz desigual. Nada do programa é trocado: a gravura é achada
 pelo detector de verdade, e o texto, pelo leitor de verdade.
+
+As outras decisões do motor (12/12/2026; a D-649 é de 07/11), com o livro de tests/test_motor_da_previa.py e a janela de
+tests/test_motor_da_previa_na_tela.py:
+  D-649: "o resultado final tem que sair como a edição foi mostrada no preview" - a página movida sai no PDF como a página
+         grande a mostra (as miniaturas são de outra parte do trabalho);
+  D-1048: "o que não pode acontecer é transformar a previa em resultado final [...] de pdf***" - o PDF é feito do começo ao
+          fim, e o que a tela desenhou não o muda;
+  D-1050: "Fazemos o Girar como o ScanTailor: vira na hora, e o motor refaz a página por trás?" "ok";
+  D-1052: "a cada parada do dedo, se eu mover tem que mudar gradualmente" - a régua;
+  D-1053: guardar a folha aberta e a página com o filtro pronto; desfazer, refazer e o Histórico sem jogar fora as páginas
+          prontas: "ok".
+Os `test_tem_que_barrar_*` falham no código de antes do motor (`e46be347`), pela conferência.
 """
 
 from __future__ import annotations
+
+import copy
+import shutil
+import time
 
 import cv2
 import numpy as np
@@ -20,10 +36,16 @@ import pytest
 
 pytest.importorskip("PySide6")
 
+from PySide6.QtCore import QCoreApplication  # noqa: E402
+
+from core import pipeline as P  # noqa: E402
 from core.filtros import MAGICO_PRO, MELHORAR, ORIGINAL, PRETO_E_BRANCO  # noqa: E402
+from core.selecao import GRAVURA, MAO, retangulo  # noqa: E402
 from tests.test_decisoes_9b2 import app, janela, pasta  # noqa: F401, E402 - fixtures
-from tests.test_motor_da_previa import _paginas_do_pdf  # noqa: E402
-from tests.test_motor_da_previa_na_tela import _assentar, _esperar  # noqa: E402
+from tests.test_motor_da_previa import FOLHAS, _paginas_do_pdf, _projeto, pdf  # noqa: F401, E402 - fixture e ajudas
+from tests.test_motor_da_previa_na_tela import (  # noqa: F401, E402 - fixtures e ajudas
+    _assentar, _do_pdf, _esperar, _igual_reduzida, _numpy, filtradas)
+from tests.test_motor_da_previa_na_tela import tela as tela_do_motor  # noqa: F401, E402 - fixture (aqui, `tela` é outra)
 
 RESPEITAR = "Respeitar as gravuras achadas"
 CINZA = "Gravuras em tons de cinza"
@@ -205,3 +227,311 @@ def test_d1058_a_caixinha_que_nao_muda_nada_nao_muda_nem_a_tela_nem_o_pdf(tela, 
     caixa.click()
     assert _igual(_na_tela(tela), antes) and _caixinhas_a_vista(tela)[nome].isChecked() != de_fabrica
     assert _igual(_paginas_do_pdf(tela.projeto, tmp_path / "trocada.pdf", monkeypatch)[0], pdf_antes)
+
+
+# --- D-649: o PDF sai como a edicao foi mostrada ----------------------------------------------------------------
+
+def _pintada_no_mover(vista) -> np.ndarray:
+    """A área branca com a página no lugar em que a ferramenta Mover a pinta."""
+    (largura, altura), (x, y, w, h) = vista._folha_do_mover, vista._retangulo_conteudo
+    folha = np.full((altura, largura, 3), 255, np.uint8)
+    pagina = cv2.resize(_numpy(vista._pixmap), (round(w * largura), round(h * altura)), interpolation=cv2.INTER_AREA)
+    x, y = round(x * largura), round(y * altura)
+    dentro = pagina[max(0, -y):altura - y, max(0, -x):largura - x]
+    folha[max(0, y):max(0, y) + dentro.shape[0], max(0, x):max(0, x) + dentro.shape[1]] = dentro
+    return folha
+
+
+def _pontos_diferentes(da_tela: np.ndarray, do_pdf: np.ndarray) -> float:
+    """Quantos por cento dos pontos da tela não têm igual no PDF a até um ponto dali, nem os do PDF na tela (a página
+    movida é posta no lugar já diminuída: a beirada de uma letra pode cair no ponto vizinho; a letra que falta, não)."""
+    a, vizinhos = _cor(da_tela), np.ones((3, 3), np.uint8)
+    b = _cor(cv2.resize(do_pdf, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA))
+
+    def sem_igual(de, em):
+        acima = de.astype(int) - cv2.dilate(em, vizinhos)
+        abaixo = cv2.erode(em, vizinhos).astype(int) - de
+        return 100 * float((np.maximum(acima, abaixo).max(axis=2) > 64).mean())
+    return max(sem_igual(a, b), sem_igual(b, a))
+
+
+@pytest.mark.parametrize("filtro", [PRETO_E_BRANCO, MELHORAR, MAGICO_PRO])
+def test_tem_que_barrar_d649_a_pagina_movida_sai_no_pdf_como_a_pagina_grande_a_mostra(
+        tela_do_motor, tmp_path, monkeypatch, filtro):
+    """O caso dele: a página subida 17% na ferramenta Mover (o que passa da beirada de cima não sai). A ferramenta Mover, o
+    "Duas lado a lado" e o depois do "antes / depois" mostram a página do PDF: as mesmas letras, no mesmo lugar. Falha no
+    código antigo (a página da tela era outro desenho, com letras a menos)."""
+    from ui.tela_conferir import ABA_MOVER, DUAS, UMA
+
+    tela = tela_do_motor
+    tela._escolher_filtro(filtro)
+    tela.escolher_ferramenta("mover")
+    _assentar(tela)
+    sem_mover = _do_pdf(tela, tmp_path, monkeypatch)
+    assert tela._gravar_o_conteudo(1.0, (0.0, -0.17), "mover")
+    _assentar(tela)
+    do_pdf = _do_pdf(tela, tmp_path, monkeypatch)
+    subiu = round(0.17 * do_pdf.shape[0])
+    assert _pontos_diferentes(sem_mover[subiu:], do_pdf[:-subiu]) < 0.1, "o PDF não saiu com a página subida"
+
+    vistas = {"Mover": _pintada_no_mover(tela.visualizadores[ABA_MOVER])}
+    tela.botao_antes_depois.click()
+    _assentar(tela)
+    vistas["o depois do antes / depois"] = _numpy(tela.vista_antes_depois.depois)
+    tela.botao_antes_depois.click()
+    tela.definir_mostrar(DUAS)
+    _assentar(tela)
+    vistas["Duas lado a lado"] = tela._previa_do_lado_a_lado(0, 10)[0]
+    tela.definir_mostrar(UMA)
+    for onde, img in vistas.items():
+        diferentes = _pontos_diferentes(img, do_pdf)
+        assert diferentes < 0.1, f"{onde}, {filtro}: o PDF não saiu como a tela mostrava ({diferentes:.2f}% dos pontos)"
+
+
+# --- D-1048: o PDF nao muda por causa da tela ------------------------------------------------------------------
+
+def test_d1048_o_que_a_tela_desenhou_nao_muda_o_pdf(janela, pdf, tmp_path, monkeypatch):  # noqa: F811
+    """O mesmo livro, com as mesmas escolhas: gerado sem a tela ter desenhado nada e gerado depois de a pessoa olhar as
+    páginas, dar zoom, girar e desfazer, o PDF é o mesmo, ponto por ponto."""
+    from core import girar
+
+    livros = [tmp_path / nome for nome in ("olhado.pdf", "nunca_olhado.pdf")]     # dois arquivos: nada guardado de um serve ao outro
+    for livro in livros:
+        shutil.copyfile(pdf, livro)
+    janela.abrir_livro(str(livros[0]))
+    tela = janela.tela_conferir
+    for i in range(FOLHAS):
+        tela.ir_para_pagina(i)
+        tela._escolher_filtro([PRETO_E_BRANCO, MELHORAR, MAGICO_PRO][i])
+    nunca_olhado = copy.deepcopy(tela.projeto)
+    nunca_olhado.caminho_entrada = str(livros[1])
+    assert not any(p.selecao for p in nunca_olhado.paginas), "a tela já tinha desenhado"
+    for i in range(FOLHAS):
+        tela.ir_para_pagina(i)
+        _assentar(tela)
+    tela.mudar_o_zoom(tela.PASSO_DO_ZOOM)
+    tela.mudar_o_zoom(None)
+    tela._girar_folhas(girar.GIRO_DIREITA)
+    _assentar(tela)
+    tela.desfazer()
+    _assentar(tela)
+    olhado = _paginas_do_pdf(tela.projeto, tmp_path / "a.pdf", monkeypatch)
+    do_comeco = _paginas_do_pdf(nunca_olhado, tmp_path / "b.pdf", monkeypatch)
+    assert len(olhado) == len(do_comeco) == FOLHAS
+    for n, (a, b) in enumerate(zip(olhado, do_comeco), 1):
+        assert np.array_equal(a, b), f"página {n}: o que a tela desenhou mudou o PDF"
+
+
+def test_d1048_o_pdf_nunca_usa_os_guardados_da_tela(pdf, tmp_path, monkeypatch):
+    """O PDF é feito do começo ao fim, mesmo num fio em que a tela deixou os guardados dela."""
+    from core import motor_da_pagina as M
+
+    class Proibido:
+        def __getattr__(self, nome):
+            raise AssertionError(f"o PDF usou o guardado da tela ({nome})")
+
+    with M.usando(Proibido()):
+        assert len(_paginas_do_pdf(_projeto(pdf), tmp_path / "saida.pdf", monkeypatch)) == FOLHAS
+
+
+# --- D-1050: o Girar -------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("ferramenta", ["mao", "endireitar", "mover"])
+def test_tem_que_barrar_d1050_o_girar_vira_na_hora_e_a_que_fica_e_a_do_pdf(tela_do_motor, tmp_path, monkeypatch, filtradas, ferramenta):
+    """No clique do Girar a imagem que já está na tela vira, sem filtro; a do motor entra depois. Dois cliques
+    seguidos: só o último giro é desenhado. Falha no código antigo: a tela ficava na de antes, sem virar."""
+    tela = tela_do_motor
+    from core import girar
+    from ui.tela_conferir import ABA_ANGULO, ABA_MOVER
+
+    tela.escolher_ferramenta(ferramenta)
+    _assentar(tela)
+
+    def na_tela():
+        if ferramenta == "mao":
+            return tela.editor_selecao._img
+        return _numpy(tela.visualizadores[{"endireitar": ABA_ANGULO, "mover": ABA_MOVER}[ferramenta]]._pixmap)
+
+    de_antes = na_tela().copy()
+    filtradas.clear()
+    tela.barra_girar.definir_alcance(girar.ALCANCE_ESTA)
+    tela._girar_folhas(girar.GIRO_DIREITA)
+    assert np.array_equal(na_tela(), cv2.rotate(de_antes, cv2.ROTATE_90_CLOCKWISE)), "não virou na hora"
+    tela._girar_folhas(girar.GIRO_DIREITA)
+    assert np.array_equal(na_tela(), cv2.rotate(de_antes, cv2.ROTATE_180)), "o segundo clique não virou"
+    assert not filtradas or max(f[1] for f in filtradas) > 1000
+    assert tela.projeto.folhas[0].rotacao == 180
+    _assentar(tela)
+    da_pagina = [f for f in filtradas if f[0] == 0]
+    assert len(da_pagina) <= 2, f"desenhou giros do meio: {da_pagina}"
+    assert _igual_reduzida(na_tela(), _do_pdf(tela, tmp_path, monkeypatch))
+
+
+# --- D-1052: a regua -------------------------------------------------------------------------------------------
+
+def test_tem_que_barrar_d1052_a_regua_muda_a_pagina_aos_poucos_sem_soltar(tela_do_motor, tmp_path, monkeypatch, filtradas):
+    """A régua arrastada devagar, sem soltar: a página vai mudando, cada imagem a do PDF de uma posição por onde ela
+    passou; ao parar, a da posição em que está; ao soltar, uma ação só no Histórico. Falha no código antigo: durante o
+    arrasto a imagem era feita a 55 pontos por polegada."""
+    tela = tela_do_motor
+    tela.escolher_ferramenta("mao")
+    tela._escolher_filtro(PRETO_E_BRANCO)
+    _assentar(tela)
+    pagina = tela.projeto.paginas[0]
+    acoes = len(tela.acoes.feitas)
+    mostradas = [tela.editor_selecao._img]
+    filtradas.clear()
+
+    def ver():
+        if tela.editor_selecao._img is not mostradas[-1]:
+            mostradas.append(tela.editor_selecao._img)
+
+    tela.medidor.barra.setSliderDown(True)
+    tela._medidor_pegou()
+    for valor in range(52, 91, 2):
+        tela._medidor_arrastando(valor)
+        fim = time.monotonic() + 0.12
+        while time.monotonic() < fim:
+            QCoreApplication.processEvents()
+            ver()
+            time.sleep(0.005)
+    assert len(mostradas) >= 3, "a página não mudou enquanto a régua andava"
+    _esperar(lambda: (ver(), tela.editor_selecao._img is tela.previas.ja_pronta(0, tela._dpi_atual))[1],
+             "a da posição em que a régua parou")
+    assert pagina.forca_preto == 90 and len(tela.acoes.feitas) == acoes, "gravou antes de soltar"
+    alturas = {f[1] for f in filtradas if f[0] == 0}
+    assert len(alturas) == 1 and alturas.pop() > 1000, f"desenho fora do tamanho do PDF: {filtradas}"
+    posicoes = [f[3] for f in filtradas if f[0] == 0]
+    assert posicoes == sorted(posicoes) and posicoes[-1] == 90 and len(posicoes) < 20, posicoes
+
+    # cada imagem mostrada é a do PDF numa das posições desenhadas
+    candidatas = {}
+    for forca in sorted(set(posicoes)):
+        copia = copy.deepcopy(tela.projeto)
+        copia.paginas[0].forca_preto = forca
+        candidatas[forca] = _paginas_do_pdf(copia, tmp_path / f"f{forca}.pdf", monkeypatch)[0]
+    for img in mostradas[1:]:
+        assert any(_igual_reduzida(img, c) for c in candidatas.values()), "mostrou uma imagem que não é a do PDF"
+    assert _igual_reduzida(mostradas[-1], candidatas[90])
+
+    tela.medidor.barra.setSliderDown(False)
+    tela._medidor_soltou(90)
+    assert len(tela.acoes.feitas) == acoes + 1, "uma ação só, ao soltar"
+    _assentar(tela)
+    assert _igual_reduzida(tela.editor_selecao._img, candidatas[90])
+
+
+# --- D-1053: os guardados e o desfazer -------------------------------------------------------------------------
+
+def _marcar_a_mao(pagina) -> None:
+    selecao = pagina.obter_selecao()
+    selecao.acrescentar(retangulo(0.2, 0.1, 0.6, 0.3, tipo=GRAVURA, origem=MAO))
+    pagina.guardar_selecao(selecao)
+
+
+MUDANCAS = [
+    ("nada", lambda pr, f, p: None),
+    ("trocar o filtro", lambda pr, f, p: setattr(p, "filtro", MAGICO_PRO)),
+    ("a régua", lambda pr, f, p: setattr(p, "intensidade_magico", 80)),
+    ("o corte à mão", lambda pr, f, p: setattr(p, "recorte", (0.08, 0.06, 0.8, 0.85))),
+    ("a régua de novo", lambda pr, f, p: setattr(p, "intensidade_magico", 30)),
+    ("endireitar à mão", lambda pr, f, p: setattr(p, "angulo_manual", 1.3)),
+    ("girar", lambda pr, f, p: setattr(f, "rotacao", 90)),
+    ("marcar à mão", lambda pr, f, p: _marcar_a_mao(p)),
+    ("mover", lambda pr, f, p: setattr(p, "conteudo_deslocamento", (0.1, 0.0))),
+    ("margens", lambda pr, f, p: setattr(pr, "margens_iguais", True)),
+    ("preto e branco", lambda pr, f, p: setattr(p, "filtro", PRETO_E_BRANCO)),
+    ("força do preto", lambda pr, f, p: setattr(p, "forca_preto", 75)),
+    ("dividir", lambda pr, f, p: (setattr(f, "dividir", True), setattr(p, "metade", "direita"),
+                                  setattr(f, "rotacao", 0))),
+    ("girar só a metade", lambda pr, f, p: setattr(p, "giro_da_pagina", 180)),
+    ("a linha de dividir", lambda pr, f, p: setattr(f, "posicao_corte", 0.45)),
+    ("juntar", lambda pr, f, p: (setattr(f, "dividir", False), setattr(p, "metade", "inteira"))),
+    ("original", lambda pr, f, p: setattr(p, "filtro", ORIGINAL)),
+    ("deixar em branco", lambda pr, f, p: setattr(p, "em_branco", True)),
+    ("trazer de volta", lambda pr, f, p: (setattr(p, "em_branco", False), setattr(p, "filtro", MELHORAR))),
+    ("cortar seguindo o conteúdo", lambda pr, f, p: (setattr(pr, "cortar_pelo_conteudo", True),
+                                                      setattr(p, "recorte", None))),
+]
+
+
+def test_d1053_com_os_guardados_a_pagina_e_identica_a_feita_do_comeco(pdf, monkeypatch):
+    """Depois de cada mudança, a página feita aproveitando a folha aberta e a página preparada é a mesma, ponto por
+    ponto, da feita do começo ao fim. E desfazer uma por uma, de trás para a frente, idem."""
+    from core import motor_da_pagina as M
+    from core.pdf_io import abrir_pdf
+
+    projeto = _projeto(pdf)
+    folha, pagina = projeto.folhas[0], projeto.paginas[0]
+    guardados = M.Guardados(0)
+    doc = abrir_pdf(pdf)
+    voltas = []
+    abertas = []
+    abrir = P.pagina_para_array
+    monkeypatch.setattr(P, "pagina_para_array", lambda *a, **k: (abertas.append(1), abrir(*a, **k))[1])
+
+    def conferir(nome):
+        do_comeco, _ = P.renderizar_pagina(doc, copy.deepcopy(projeto), copy.deepcopy(pagina), dpi=300)
+        antes = len(abertas)
+        with M.usando(guardados):
+            com_guardados, _ = P.renderizar_pagina(doc, projeto, pagina, dpi=300)
+        assert np.array_equal(com_guardados, do_comeco), f"depois de {nome}: saiu outra página"
+        return len(abertas) - antes
+
+    try:
+        for nome, mudar in MUDANCAS:
+            voltas.append((nome, copy.deepcopy((vars(projeto), vars(folha), vars(pagina)))))
+            mudar(projeto, folha, pagina)
+            reaberta = conferir(nome)
+            if nome in ("trocar o filtro", "a régua", "o corte à mão", "girar", "força do preto"):
+                assert reaberta == 0, f"{nome}: a folha foi aberta de novo à toa"
+        for nome, (livro, da_folha, da_pagina) in reversed(voltas):
+            projeto.margens_iguais = livro["margens_iguais"]
+            projeto.cortar_pelo_conteudo = livro["cortar_pelo_conteudo"]
+            vars(folha).update(da_folha)
+            vars(pagina).update(da_pagina)
+            conferir(f"desfazer: {nome}")
+    finally:
+        doc.close()
+
+
+def test_d1053_mover_nao_refaz_a_pagina(tela_do_motor, filtradas):
+    """Mover e redimensionar aproveitam a página com o filtro pronto: nada é desenhado, e a mesma imagem continua
+    (a marca "mexida à mão" do Mover também não conta). O lugar novo aparece na miniatura e no "Duas lado a lado"."""
+    tela = tela_do_motor
+    tela.escolher_ferramenta("mover")
+    _assentar(tela)
+    de_antes = tela.previas.ja_pronta(0, tela._dpi_atual)
+    composta = tela._assinatura_do_como_sai(0)
+    filtradas.clear()
+    assert tela._gravar_o_conteudo(0.8, (0.1, 0.05), "mover")
+    assert tela.previas.ja_pronta(0, tela._dpi_atual) is de_antes
+    _assentar(tela)
+    assert not filtradas, f"mover refez a página: {filtradas}"
+    assert tela._assinatura_do_como_sai(0) != composta
+
+
+def test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas(tela_do_motor, filtradas):
+    """Desfazer uma mudança numa página: a de antes volta na hora, e nenhuma página é refeita. Idem refazer e voltar
+    pelo painel Histórico. Falha no código antigo: cada um jogava fora o livro inteiro."""
+    tela = tela_do_motor
+    tela.escolher_ferramenta("mao")
+    tela.ir_para_pagina(1)
+    tela._escolher_filtro(MELHORAR)
+    _assentar(tela)
+    tela.ir_para_pagina(0)
+    _assentar(tela)
+    no_melhorar = tela.editor_selecao._img
+    tela._escolher_filtro(ORIGINAL)
+    _assentar(tela)
+    no_original = tela.editor_selecao._img
+    filtradas.clear()
+    tela.desfazer()
+    assert tela.editor_selecao._img is no_melhorar, "a de antes não voltou na hora"
+    tela.refazer()
+    assert tela.editor_selecao._img is no_original
+    tela._voltar_no_historico(len(tela.acoes.feitas) - 1)
+    assert tela.editor_selecao._img is no_melhorar
+    assert tela.previas.ja_pronta(1, tela._dpi_atual) is not None, "a outra página foi jogada fora"
+    _assentar(tela)
+    assert not filtradas, f"refez páginas prontas: {filtradas}"
