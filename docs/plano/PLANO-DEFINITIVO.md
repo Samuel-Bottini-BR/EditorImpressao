@@ -1080,3 +1080,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 12/12/2026 | **O último dos 16 testes antigos passa a contar as procuras de gravura só depois do clique no Original (D-1057).** Ele: "ok" | chat | Samuel |
 | 12/12/2026 | **Checkpoint (PARTE -55):** o motor da prévia escrito num ramo à parte, PDF idêntico em 1.184 comparações, parado em duas perguntas no chat; D-1043 a D-1057. | checkpoint | gerente |
 | 14/12/2026 | **Na ordem que termina a primeira parte do motor da prévia, o agente liga cada caixinha dos filtros, uma por uma, e compara a tela com o PDF (D-1058).** A ordem ainda vai a ele para a aprovação. Ele, à pergunta da gerente: "Sim" | chat | Samuel |
+| 14/12/2026 | **No último dos 16 testes antigos, a caixinha "Gravuras em tons de cinza" é ligada antes do clique no filtro, e não depois (D-1059).** Só a ordem muda; o programa não muda. Ele, à pergunta da gerente: "pode" | chat | Samuel |
