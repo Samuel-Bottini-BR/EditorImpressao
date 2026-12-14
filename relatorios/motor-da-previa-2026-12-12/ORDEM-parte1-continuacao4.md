@@ -155,7 +155,7 @@ Completa: depois desta ordem, um agente novo confere a primeira parte inteira da
      Pare se: qualquer teste falhar, mesmo uma vez só. Guarde o nome e a mensagem dele.
 - **Resumo:** um agente acerta os dois testes que o Samuel liberou, prova que cada um ainda acusa o defeito dele, roda todos os testes
   no GitHub e entrega a primeira parte da prévia. O programa não muda.
-- **Sim do Samuel:** a preencher
+- **Sim do Samuel:** D-1063
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro, o da primeira parte toda; o relatório `parte1` nos três formatos, em dia; o
