@@ -1,49 +1,45 @@
-# ONDE-PAREI — Motor da prévia, primeira parte: terminar a página grande
+# ONDE-PAREI — Motor da prévia, primeira parte: terminar a página grande (segunda continuação)
 
-Ordem: `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao.md` (D-1056), que continua a `ORDEM-parte1.md`
-(D-1054). Ramo `motor-da-previa-parte1-continuacao-2026-12-12`, partida `05cacaa8`. O que o agente anterior escreveu aqui
-está no git (`git show 05cacaa8:relatorios/motor-da-previa-2026-12-12/ONDE-PAREI.md`). "Antes do motor" é o `e46be347`.
+Ordem: `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao2.md` (D-1060), que continua a
+`ORDEM-parte1-continuacao.md` (D-1056) e a `ORDEM-parte1.md` (D-1054); as três só na pasta principal. Ramo
+`motor-da-previa-parte1-continuacao2-2026-12-14`, partida `0bd21a25`. "Antes do motor" é o `e46be347`. O que os agentes
+anteriores escreveram aqui e saiu está no git (`git show 0bd21a25:` e `git show 05cacaa8:` deste arquivo).
 
 ## Andamento
-
-**PARADO em 12/12/2026, no item 2, esperando a resposta da pergunta do fim deste arquivo.** 15 dos 16 testes estão
-certos. O 16º, já com a D-1057, parou noutro ponto do próprio teste, e a ordem manda parar. Os itens 3 a 8 não foram começados.
 
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
-- [ ] 2. Acertar os 16 testes. **15 de 16** (seção "Os 16 testes").
-- [ ] 3. Um teste para cada decisão do Samuel sobre o motor.
-- [ ] 4. Medir o tempo e a memória, antes e depois.
-- [ ] 5. O PDF dos projetos do Samuel.
-- [ ] 6. Limpar o código que o motor deixou sem uso.
-- [ ] 7. Os prints das 7 páginas.
-- [ ] 8. Conferir tudo e entregar.
+- [ ] 2. Acertar o último dos 16 testes (D-1059).
+- [ ] 3. Cada caixinha dos filtros, uma por uma: a tela contra o PDF (D-1058).
+- [ ] 4. Um teste para cada decisão do Samuel sobre o motor.
+- [ ] 5. Medir o tempo e a memória, antes e depois.
+- [ ] 6. O PDF dos projetos do Samuel.
+- [ ] 7. Limpar o código que o motor deixou sem uso.
+- [ ] 8. Os prints das 7 páginas.
+- [ ] 9. Conferir tudo e entregar.
 
 ## O que li
 
-- Inteiros: a ordem; `.claude/agents/implementador.md`; `CLAUDE.md`; `memoria/INDICE.md`; `ORDEM-parte1.md` (na pasta
-  principal: não está nesta cópia); o ONDE-PAREI do agente anterior; `plano.md`; `lugares-com-previa.md`;
+- Inteiros: a ordem; `.claude/agents/implementador.md`; `CLAUDE.md` (o da cópia é igual ao da obra);
+  `memoria/INDICE.md`, `memoria/geral/regras-de-trabalho.md`, `memoria/geral/pc-e-github.md` e `memoria/licoes.md`;
+  `ORDEM-parte1.md`, `ORDEM-parte1-continuacao.md`; este arquivo como estava; `plano.md`; `lugares-com-previa.md`;
   `relatorios/investigacao-previa-2026-12-11/relatorio.md`; `core/ordem_do_preparo.py`; `gabarito/LEIA-ME.md`; as skills
   `sem-gambiarra`, `ordem-de-servico`, `tela-do-programa` e `conferir-testes-visuais`.
-- O código do motor, inteiro: `git diff e46be347..05cacaa8` de `core/`, `ui/`, e os dois arquivos de teste dele; os
-  programas de `parte1/`.
-- Os 16 testes e as ajudas deles.
-- Do Livro, do ESTADO-ATUAL e do PLANO-DEFINITIVO, não li tudo: só as decisões copiadas na ordem.
+- O código do motor, inteiro: `git diff e46be347..0bd21a25` de `core/`, `ui/` e `tests/`, e os programas de `parte1/`.
+- Quase inteira: `memoria/itens/1.5.md` (os filtros). Só o começo do ESTADO-ATUAL; do Livro, as decisões copiadas na ordem
+  e as D-1055 a D-1060 inteiras. Não li o PLANO-DEFINITIVO.
 
 ## Arquivos que vou mexer
 
-- `tests/test_decisoes_filtro_automatico.py`
-- `tests/test_decisoes_gravuras_cinza.py`
-- `tests/test_decisoes_respeitar_gravuras.py`
-- `tests/test_decisoes_gravura_a_mao.py`
-- `tests/test_decisoes_desfazer_pagina.py`
-- `tests/test_decisoes_caderno_tela_grande.py`
-- `tests/test_decisoes_motor_da_previa.py`
-- `tests/test_motor_da_previa.py`
-- `tests/test_motor_da_previa_na_tela.py`
-- os de `core/` e `ui/` da ordem, só se o item 6 achar o que apagar
+- `tests/test_decisoes_gravura_a_mao.py` (só o teste da D-1059)
+- `tests/test_decisoes_motor_da_previa.py` (novo)
+- `tests/test_motor_da_previa.py` e `tests/test_motor_da_previa_na_tela.py` (os testes que mudam de arquivo no item 4)
+- os de `core/` e `ui/` da ordem, só se o item 7 achar o que apagar, ou se as provas acharem defeito do próprio motor
 - `relatorios/motor-da-previa-2026-12-12/` (este arquivo, `parte1.*` e `parte1/`)
+- `_tmp/` (fora do git)
+
+Nenhum outro teste antigo muda.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -72,6 +68,8 @@ Os itens do plano, com os mesmos números da ordem:
 - D-1053: guardar a folha aberta e a página com o filtro pronto; desfazer sem jogar fora as prontas: "ok"
 - D-1055: acertar os 16 testes: "pode"
 - D-1057: o teste da gravura à mão zera a contagem depois de o Melhorar acabar, antes do clique no Original: "ok"
+- D-1058: ligar cada caixinha dos filtros, uma por uma, e comparar a tela com o PDF: "Sim"
+- D-1059: no mesmo teste da D-1057, ligar a caixinha antes do clique no Original: "pode"
 
 ## O que já está escolhido e testado aqui
 
@@ -81,11 +79,13 @@ Os itens do plano, com os mesmos números da ordem:
 - A composição "como sai no PDF" num lugar só (D-649, `tests/test_graves_d649_miniatura_igual_ao_pdf.py`).
 - As ferramentas sem o mover, e a Mover como sai no PDF (D-546, `tests/test_decisoes_mover.py`); as duas bolinhas (D-064,
   `tests/test_decisoes_9b2.py`).
-- Os doze testes que a ordem anterior mudou: não toco. Nenhum outro teste antigo muda.
+- Os doze testes que a primeira ordem mudou e os quinze que a segunda acertou: não toco. Nenhum outro teste antigo muda.
+- Cada caixinha do painel "Filtro da página" já tem os testes dela (o que ela faz no PDF); aqui só se confere que a tela
+  mostra o mesmo.
 
 ## Como fica para quem usa e no livro
 
-O mesmo da ordem anterior; esta não acrescenta nada à tela.
+O mesmo das ordens anteriores; esta não acrescenta nada à tela.
 
 | o Kaique faz | antes do motor | depois |
 |---|---|---|
