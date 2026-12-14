@@ -11,7 +11,7 @@ Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
 - [x] 2. Acertar o último dos 16 testes (D-1059).
-- [ ] 3. Cada caixinha dos filtros, uma por uma: a tela contra o PDF (D-1058).
+- [x] 3. Cada caixinha dos filtros, uma por uma: a tela contra o PDF (D-1058).
 - [ ] 4. Um teste para cada decisão do Samuel sobre o motor.
 - [ ] 5. Medir o tempo e a memória, antes e depois.
 - [ ] 6. O PDF dos projetos do Samuel.
@@ -194,6 +194,53 @@ Nenhum assert mudou.
 - *Não ficou mais fraco:* com a tela procurando gravura de propósito ao desenhar o Original, ele reprova
   (`assert procuradas == []`).
 - Os outros 15 testes continuam passando, na tabela acima (rodados de novo em 14/12, um arquivo por vez).
+
+## As caixinhas: a tela contra o PDF (D-1058)
+
+**Em todas, a página grande da tela é a página do PDF diminuída, ponto por ponto.** Clicada de novo, a página volta igual.
+
+Páginas do gabarito, no programa de verdade, escondido (`parte1/caixinhas.py`, números em `parte1/caixinhas.json`).
+Caminho: as etapas do campo "caminho" de cada uma (Palatino 5 e Horas 26: endireitada, cortada, limpa, com a procura de
+gravuras; Opus Majus 3: endireitada, limpa, com a procura), o filtro escolhido no painel, e a caixinha clicada com as outras
+de fábrica. A porcentagem é de pontos do PDF que a caixinha mudou. Sem clicar em nenhuma, 8 de 8 também
+saíram iguais.
+
+| filtro | caixinha | o PDF mudou? | a tela contra o PDF |
+|---|---|---|---|
+| Preto e branco | Respeitar as gravuras achadas | Palatino 5: mudou, 5,7%; Horas 26: mudou, 7,0% | igual |
+| Preto e branco | Gravuras em tons de cinza | Palatino 5: mudou, 51,8%; Horas 26: mudou, 22,9% | igual |
+| Preto e branco | Só as letras | Palatino 5: mudou, 30,2%; Horas 26: mudou, 0,5% | igual |
+| Preto e branco | Letra clara em fundo escuro | Palatino 5: mudou, 48,4%; Horas 26: mudou, 87,7% | igual |
+| Preto e branco | Letras com a cor delas | Palatino 5: mudou, 22,3%; Horas 26: mudou, 6,9% | igual |
+| Preto e branco | Reduzir cores | Palatino 5: não mudou; Horas 26: não mudou | igual |
+| Preto e branco | Reduzir cores (com "Letras com a cor delas") | Palatino 5: mudou, 17,9%; Horas 26: mudou, 6,1% | igual |
+| Preto e branco | Igualar a luz da página | Palatino 5: mudou, 0,3%; Horas 26: mudou, 7,1% | igual |
+| Preto e branco | Suavizar as letras | Palatino 5: mudou, 0,2%; Horas 26: mudou, 1,2% | igual |
+| Melhorar | Respeitar as gravuras achadas | Palatino 5: mudou, 66,7%; Horas 26: mudou, 25,3% | igual |
+| Melhorar | Letra clara em fundo escuro | Palatino 5: mudou, 99,9%; Horas 26: mudou, 95,7% | igual |
+| Melhorar | Reduzir cores | Palatino 5: mudou, 39,0%; Horas 26: mudou, 20,1% | igual |
+| Melhorar | Igualar a luz da página | Palatino 5: mudou, 38,3%; Horas 26: mudou, 20,1% | igual |
+| Mágico pro | Respeitar as gravuras achadas | Palatino 5: mudou, 56,7%; Horas 26: mudou, 17,0% | igual |
+| Mágico pro | Letra clara em fundo escuro | Palatino 5: mudou, 99,9%; Horas 26: mudou, 95,6% | igual |
+| Mágico pro | Reduzir cores | Palatino 5: mudou, 37,1%; Horas 26: mudou, 18,0% | igual |
+| Mágico pro | Igualar a luz da página | Palatino 5: mudou, 36,9%; Horas 26: mudou, 17,9% | igual |
+| Tirar o fundo | Respeitar as gravuras achadas | Opus Majus 3: não mudou | igual |
+| Original | Respeitar as gravuras achadas | Opus Majus 3: não mudou | igual |
+
+**A lista da tela contra a da ordem.** No Preto e branco, no Melhorar e no Mágico pro é a mesma. A mais: a "Respeitar as
+gravuras achadas" aparece também no Original e no "Tirar o fundo", e ali não muda nada (D-586).
+
+**A "Reduzir cores" no Preto e branco** só vale com a "Letras com a cor delas" marcada: é o que o balão dela diz. Sozinha,
+nem a tela nem o PDF mudam. Conferi sozinha e com a outra marcada.
+
+**Os testes** (`tests/test_decisoes_motor_da_previa.py`): 22, todos passam. 16 trocam uma caixinha e cobram que o PDF mudou,
+que a tela é o PDF e que ela volta igual; 2 são das que não mudam nada; 4 cobram que a lista do painel é esta. A página é
+pequena e feita no teste; a gravura é achada pelo detector de verdade e o texto pelo leitor de verdade.
+
+**No código de antes do motor** (cópia de `e46be347` com só o `core/motor_da_pagina.py` acrescentado): 18 falham, já na
+comparação de antes do clique, e os 4 da lista passam. Tirando essa primeira comparação, só para ver cada caixinha: 15 das 16
+falham depois do clique. Passa a "Só as letras": era o único caso em que a tela de antes já trocava a imagem pequena pela do
+PDF.
 
 ## Perguntas para o Samuel
 

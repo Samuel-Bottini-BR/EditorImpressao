@@ -1,0 +1,242 @@
+{
+ "palatino_p005:preto_e_branco:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "palatino_p005:preto_e_branco:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 5.692,
+  "volta igual": true,
+  "s": 2.2
+ },
+ "palatino_p005:preto_e_branco:Gravuras em tons de cinza": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 51.849,
+  "volta igual": true,
+  "s": 2.5
+ },
+ "palatino_p005:preto_e_branco:Só as letras": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 30.24,
+  "volta igual": true,
+  "s": 5.7
+ },
+ "palatino_p005:preto_e_branco:Letra clara em fundo escuro": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 48.393,
+  "volta igual": true,
+  "s": 4.8
+ },
+ "palatino_p005:preto_e_branco:Letras com a cor delas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 22.332,
+  "volta igual": true,
+  "s": 3.6
+ },
+ "palatino_p005:preto_e_branco:Reduzir cores": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.0,
+  "volta igual": true,
+  "s": 2.7
+ },
+ "palatino_p005:preto_e_branco:Reduzir cores (com Letras com a cor delas)": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 17.938,
+  "volta igual": true,
+  "s": 4.5
+ },
+ "palatino_p005:preto_e_branco:Igualar a luz da página": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.344,
+  "volta igual": true,
+  "s": 3.1
+ },
+ "palatino_p005:preto_e_branco:Suavizar as letras": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.208,
+  "volta igual": true,
+  "s": 3.1
+ },
+ "palatino_p005:melhorar:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "palatino_p005:melhorar:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 66.661,
+  "volta igual": true,
+  "s": 4.8
+ },
+ "palatino_p005:melhorar:Letra clara em fundo escuro": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 99.946,
+  "volta igual": true,
+  "s": 9.0
+ },
+ "palatino_p005:melhorar:Reduzir cores": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 38.954,
+  "volta igual": true,
+  "s": 6.8
+ },
+ "palatino_p005:melhorar:Igualar a luz da página": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 38.277,
+  "volta igual": true,
+  "s": 7.3
+ },
+ "palatino_p005:magico_pro:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "palatino_p005:magico_pro:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 56.738,
+  "volta igual": true,
+  "s": 4.6
+ },
+ "palatino_p005:magico_pro:Letra clara em fundo escuro": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 99.946,
+  "volta igual": true,
+  "s": 9.7
+ },
+ "palatino_p005:magico_pro:Reduzir cores": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 37.09,
+  "volta igual": true,
+  "s": 7.0
+ },
+ "palatino_p005:magico_pro:Igualar a luz da página": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 36.931,
+  "volta igual": true,
+  "s": 7.3
+ },
+ "horas_p026:preto_e_branco:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "horas_p026:preto_e_branco:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 7.012,
+  "volta igual": true,
+  "s": 6.7
+ },
+ "horas_p026:preto_e_branco:Gravuras em tons de cinza": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 22.899,
+  "volta igual": true,
+  "s": 9.5
+ },
+ "horas_p026:preto_e_branco:Só as letras": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.505,
+  "volta igual": true,
+  "s": 17.1
+ },
+ "horas_p026:preto_e_branco:Letra clara em fundo escuro": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 87.672,
+  "volta igual": true,
+  "s": 17.4
+ },
+ "horas_p026:preto_e_branco:Letras com a cor delas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 6.912,
+  "volta igual": true,
+  "s": 16.6
+ },
+ "horas_p026:preto_e_branco:Reduzir cores": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.0,
+  "volta igual": true,
+  "s": 11.0
+ },
+ "horas_p026:preto_e_branco:Reduzir cores (com Letras com a cor delas)": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 6.087,
+  "volta igual": true,
+  "s": 20.5
+ },
+ "horas_p026:preto_e_branco:Igualar a luz da página": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 7.103,
+  "volta igual": true,
+  "s": 13.6
+ },
+ "horas_p026:preto_e_branco:Suavizar as letras": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 1.172,
+  "volta igual": true,
+  "s": 12.0
+ },
+ "horas_p026:melhorar:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "horas_p026:melhorar:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 25.268,
+  "volta igual": true,
+  "s": 16.5
+ },
+ "horas_p026:melhorar:Letra clara em fundo escuro": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 95.697,
+  "volta igual": true,
+  "s": 27.7
+ },
+ "horas_p026:melhorar:Reduzir cores": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 20.139,
+  "volta igual": true,
+  "s": 23.0
+ },
+ "horas_p026:melhorar:Igualar a luz da página": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 20.113,
+  "volta igual": true,
+  "s": 23.9
+ },
+ "horas_p026:magico_pro:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "horas_p026:magico_pro:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 16.967,
+  "volta igual": true,
+  "s": 18.9
+ },
+ "horas_p026:magico_pro:Letra clara em fundo escuro": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 95.594,
+  "volta igual": true,
+  "s": 34.6
+ },
+ "horas_p026:magico_pro:Reduzir cores": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 17.967,
+  "volta igual": true,
+  "s": 25.2
+ },
+ "horas_p026:magico_pro:Igualar a luz da página": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 17.93,
+  "volta igual": true,
+  "s": 26.5
+ },
+ "opusmajus_p003:tirar_fundo:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "opusmajus_p003:tirar_fundo:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.0,
+  "volta igual": true,
+  "s": 4.6
+ },
+ "opusmajus_p003:original:(de fabrica)": {
+  "tela = PDF": true
+ },
+ "opusmajus_p003:original:Respeitar as gravuras achadas": {
+  "tela = PDF": true,
+  "pontos do PDF que mudaram %": 0.0,
+  "volta igual": true,
+  "s": 3.5
+ }
+}
