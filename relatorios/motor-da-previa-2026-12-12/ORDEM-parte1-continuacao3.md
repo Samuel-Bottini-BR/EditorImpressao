@@ -272,3 +272,5 @@ O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte1
 depois e os prints das 7 páginas; a lista das caixinhas (a tela contra o PDF, já feita); a lista "caminho → função"; o número e o resultado da rodada do GitHub e do filtro de
 velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no
 ramo `motor-da-previa-parte1-continuacao3-2026-12-14`.
+
+**Pode:** 14/12/2026 — D-1061 — texto 7998df6c26c8 — selo 0ff291be230f
