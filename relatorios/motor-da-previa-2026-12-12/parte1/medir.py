@@ -7,8 +7,12 @@ Duas medidas, cada uma num processo (assim o pico de memoria e so dela):
   tela:   o programa de verdade, escondido, num livro com as 32 paginas do gabarito juntas (copia): do clique ate a
           pagina aparecer e ate nada mais estar sendo feito por tras, ao trocar de pagina, trocar o filtro, soltar a
           regua, desfazer e girar.
+  memoria: o mesmo programa, passando por todas as paginas do livro, uma por uma, cada uma num filtro (Preto e branco,
+          Melhorar, Magico pro, em rodizio), com zoom em uma a cada oito. VEZES=3 repete o livro (96 paginas). Grava o
+          maximo de memoria do processo, e quanto ele usava em cada pagina.
 
-Uso: python medir.py passos|tela SAIDA.json     (EDITOR_CODIGO = a pasta do programa a medir; vazio = esta copia)
+Uso: python medir.py passos|tela|memoria SAIDA.json [VEZES]     (EDITOR_CODIGO = a pasta do programa a medir; vazio = esta
+copia). As tres medidas alternadas, antes e depois: medir_alternado.py.
 """
 from __future__ import annotations
 
@@ -27,8 +31,8 @@ TMP = RAIZ / "_tmp"
 LISTA = json.loads((RAIZ / "gabarito" / "lista.json").read_text(encoding="utf-8"))["paginas"]
 
 
-def pico_mb() -> float:
-    """O maximo de memoria que este processo ja usou (Windows, GetProcessMemoryInfo)."""
+def memoria_mb() -> tuple[float, float]:
+    """(o maximo de memoria que este processo ja usou, quanto usa agora), em MB (Windows, GetProcessMemoryInfo)."""
     class C(ctypes.Structure):
         _fields_ = [("cb", ctypes.c_ulong), ("falhas", ctypes.c_ulong)] + [
             (n, ctypes.c_size_t) for n in ("pico", "agora", "a", "b", "c", "d", "e", "f")]
@@ -40,16 +44,16 @@ def pico_mb() -> float:
     p.GetProcessMemoryInfo.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong]
     if not p.GetProcessMemoryInfo(k.GetCurrentProcess(), ctypes.byref(c), c.cb):
         raise OSError("nao consegui ler a memoria do processo")
-    return round(c.pico / 1024 / 1024, 1)
+    return round(c.pico / 1024 / 1024, 1), round(c.agora / 1024 / 1024, 1)
 
 
-def livro_de_teste() -> Path:
-    """As 32 paginas do gabarito juntas num PDF so (copia em _tmp)."""
+def livro_de_teste(vezes: int = 1) -> Path:
+    """As 32 paginas do gabarito juntas num PDF so (copia em _tmp), repetidas `vezes`."""
     import fitz
-    destino = TMP / "gabarito32.pdf"
+    destino = TMP / f"gabarito{32 * vezes}.pdf"
     if not destino.exists():
         junto = fitz.open()
-        for dados in LISTA.values():
+        for dados in [*LISTA.values()] * vezes:
             with fitz.open(str(RAIZ / "gabarito" / dados["pdf"])) as um:
                 junto.insert_pdf(um)
         junto.save(str(destino))
@@ -103,22 +107,26 @@ def passos() -> dict:
         linhas.append(linha)
         print(linha, flush=True)
     doc.close()
-    return {"linhas": linhas, "pico_mb": pico_mb()}
+    return {"linhas": linhas, "pico_mb": memoria_mb()[0]}
 
 
-def tela() -> dict:
+def _abrir_o_programa(vezes: int = 1):
+    """O programa de verdade, escondido, com uma copia do livro de teste aberta. Devolve o que as medidas da tela usam:
+    (app, janela, a tela de conferir, esperar(condicao), assentar())."""
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     import projetos
-    (TMP / "projetos-medir").mkdir(exist_ok=True)
-    projetos.pasta_dos_projetos = lambda: TMP / "projetos-medir"
+    # Uma pasta nova por processo: o programa reconhece o livro pelo conteudo e reabriria o projeto da rodada anterior,
+    # com as paginas ja no filtro
+    guardados = TMP / "projetos-medir" / f"{time.time_ns()}"
+    guardados.mkdir(parents=True)
+    projetos.pasta_dos_projetos = lambda: guardados
     from PySide6.QtWidgets import QApplication
 
-    from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO
     from ui.janela_principal import JanelaPrincipal
 
     app = QApplication.instance() or QApplication([])
     livro = TMP / f"medir-{os.getpid()}.pdf"
-    livro.write_bytes(livro_de_teste().read_bytes())
+    livro.write_bytes(livro_de_teste(vezes).read_bytes())
     janela = JanelaPrincipal()
     janela.resize(1400, 860)
     janela.abrir_livro(str(livro))
@@ -134,10 +142,12 @@ def tela() -> dict:
         raise TimeoutError("a tela nao ficou pronta")
 
     esperar(lambda: t.projeto is not None and t.previas is not None)
+    assert {p.filtro for p in t.projeto.paginas} == {"original"}, "o livro nao abriu do zero"
     if getattr(janela, "aviso_do_fundo", None) is not None:
         janela.aviso_do_fundo.done(0)
+    # o livro inteiro ainda sendo medido por tras, logo depois de abrir, entraria nos tempos
+    esperar(lambda: getattr(janela, "medida_ao_abrir", None) is None or not janela.medida_ao_abrir.isRunning())
     pv = t.previas
-    a_vista = lambda: pv.ja_pronta(t.indice_pagina, t._dpi_atual) is not None
 
     def parado():
         return (not pv._pedidas and not getattr(pv, "_medidas_a_espera", [])
@@ -152,6 +162,41 @@ def tela() -> dict:
                 calmo = time.perf_counter()
             time.sleep(0.004)
 
+    return app, janela, t, esperar, assentar
+
+
+def _fechar(app, janela) -> None:
+    janela.tela_conferir.previas.parar()
+    janela.close()
+    app.processEvents()
+
+
+def memoria(vezes: int = 1) -> dict:
+    app, janela, t, esperar, assentar = _abrir_o_programa(vezes)
+    from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO
+
+    por_pagina = []
+    for i in range(len(t.projeto.paginas)):
+        t.ir_para_pagina(i)
+        t._escolher_filtro((PRETO_E_BRANCO, MELHORAR, MAGICO_PRO)[i % 3])
+        esperar(lambda: t.previas.ja_pronta(t.indice_pagina, t._dpi_atual) is not None)
+        if i % 8 == 0:
+            t.mudar_o_zoom(t.PASSO_DO_ZOOM)
+            assentar()
+            t.mudar_o_zoom(None)
+        por_pagina.append(memoria_mb()[1])
+        print("pagina", i + 1, por_pagina[-1], "MB", flush=True)
+    assentar()
+    _fechar(app, janela)
+    return {"paginas": len(por_pagina), "por_pagina_mb": por_pagina, "pico_mb": memoria_mb()[0]}
+
+
+def tela() -> dict:
+    app, janela, t, esperar, assentar = _abrir_o_programa()
+    from core import girar
+    from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO
+
+    a_vista = lambda: t.previas.ja_pronta(t.indice_pagina, t._dpi_atual) is not None
     medidas: dict[str, list] = {}
 
     def medir(nome, acao):
@@ -167,7 +212,8 @@ def tela() -> dict:
 
     assentar()
     nomes = list(LISTA)
-    for nome in ("palatino_p005", "graduale_p221", "escola_p035", "siebmacher_p009", "opusmajus_p020", "boecio_p007"):
+    # de tras para a frente: o programa adianta as tres seguintes, e assim nenhuma destas ja foi vista nem adiantada
+    for nome in ("opusmajus_p020", "boecio_p007", "siebmacher_p009", "escola_p035", "graduale_p221", "palatino_p066"):
         i = nomes.index(nome)
         medir("ir para uma pagina longe", lambda: t.ir_para_pagina(i))
         for filtro in (PRETO_E_BRANCO, MELHORAR, MAGICO_PRO):
@@ -182,21 +228,22 @@ def tela() -> dict:
         if campo:
             medir("soltar a regua", regua)
             medir("desfazer a regua", t.desfazer)
+        medir("girar", lambda: t._girar_folhas(girar.GIRO_DIREITA, so_esta=True))
+        medir("desfazer o girar", t.desfazer)
         medir("ir para a seguinte (ja adiantada)", lambda: t.ir_para_pagina(i + 1))
         medir("voltar", lambda: t.ir_para_pagina(i))
     resumo = {k: {"clique": statistics.median(x[0] for x in v), "aparece": statistics.median(x[1] for x in v),
                   "tudo pronto": statistics.median(x[2] for x in v)} for k, v in medidas.items()}
-    pv.parar()
-    janela.close()
-    app.processEvents()
-    return {"medidas": medidas, "resumo": resumo, "pico_mb": pico_mb()}
+    _fechar(app, janela)
+    return {"medidas": medidas, "resumo": resumo, "pico_mb": memoria_mb()[0]}
 
 
 def main() -> None:
     qual, saida = sys.argv[1], Path(sys.argv[2])
     (TMP / "dados-medir").mkdir(parents=True, exist_ok=True)
     os.environ["LOCALAPPDATA"] = str(TMP / "dados-medir")
-    r = passos() if qual == "passos" else tela()
+    vezes = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    r = {"passos": passos, "tela": tela, "memoria": lambda: memoria(vezes)}[qual]()
     saida.write_text(json.dumps(r, indent=1, ensure_ascii=False), encoding="utf-8")
     print("pico", r["pico_mb"], "MB")
     print(json.dumps(r.get("resumo", {}), indent=1, ensure_ascii=False))

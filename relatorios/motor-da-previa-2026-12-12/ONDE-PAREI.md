@@ -12,7 +12,7 @@ Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
 - [x] 2. Um teste para cada decisão do Samuel sobre o motor.
-- [ ] 3. Medir o tempo e a memória, antes e depois.
+- [x] 3. Medir o tempo e a memória, antes e depois.
 - [ ] 4. O PDF dos projetos do Samuel.
 - [ ] 5. Limpar o código que o motor deixou sem uso.
 - [ ] 6. Os prints das 7 páginas.
@@ -98,7 +98,7 @@ O mesmo das ordens anteriores; esta não acrescenta nada à tela.
 | arrasta a régua | imagem bem pequena, borrada | a página do PDF vai mudando, uma por vez; a última é a do ponto em que parou |
 | gira | espera a página ser refeita | a página vira na hora, com a bolinha, e a pronta entra no lugar |
 | dá zoom | a imagem pequena esticada | a página em tamanho real |
-| desfaz | todas as páginas são refeitas | só a que mudou, e na hora se a de antes ainda está guardada |
+| desfaz | todas as páginas são refeitas | só a que mudou: na hora, no filtro e na régua; no Girar, ela é feita de novo |
 | procura "Qualidade da prévia" | botão na barra de baixo | não existe mais |
 
 **No livro:** o PDF sai idêntico.
@@ -268,13 +268,59 @@ Nos testes que mudaram de arquivo nenhum assert mudou.
 *Na D-649 a comparação aceita um ponto de distância.* A tela põe a página no lugar já diminuída, e o PDF, no tamanho
 inteiro: a beirada de uma letra pode cair no ponto vizinho. Sem mover, a tela e o PDF são iguais ponto por ponto.
 
+## O tempo e a memória, antes e depois
+
+**A página certa demora mais para aparecer do que a imagem pequena demorava, e o programa usa quase o dobro de memória.**
+Desfazer uma régua ficou na hora. No Preto e branco a espera total diminuiu.
+
+Medido neste PC em 14/12, com o programa de verdade, escondido, e o livro de 32 páginas do gabarito aberto do zero. Os dois
+códigos alternados, três vezes cada, sem outro teste rodando (`parte1/medir_alternado.py` e `parte1/medir.py`; números em
+`parte1/tempos.json`). Cada tempo vai do clique até a página aparecer: é a mediana de seis páginas (Opus Majus 20, Boécio 7,
+Siebmacher 9, Escola 35, Graduale 221, Palatino 66) e das três voltas. Entre parênteses, a menor e a maior volta.
+
+| ação | antes, em segundos | depois, em segundos | a página mais lenta, antes e depois |
+|---|---|---|---|
+| abrir uma página longe (sem filtro) | 0,28 (0,24 a 0,29) | 0,43 (0,41 a 0,48) | 0,8 e 0,7 |
+| passar para a seguinte | 0,01 | 0,01 | 0,0 e 0,0 |
+| trocar para Preto e branco | 1,37 (1,19 a 1,39) | 2,01 (1,98 a 2,12) | 2,6 e 4,4 |
+| trocar para Melhorar | 0,67 (0,64 a 0,70) | 1,85 (1,81 a 1,93) | 1,1 e 7,5 |
+| trocar para Mágico pro | 0,64 (0,63 a 0,69) | 1,87 (1,85 a 1,89) | 1,1 e 8,4 |
+| soltar a régua | 0,96 (0,88 a 1,02) | 1,87 (1,84 a 1,89) | 1,6 e 8,1 |
+| desfazer a régua | 0,87 (0,79 a 0,89) | 0,03 (0,03 a 0,04) | 1,4 e 0,1 |
+| girar, até a página pronta | 0,77 (0,59 a 0,82) | 2,21 (2,21 a 2,36) | 1,1 e 8,4 |
+| girar, até a página virar na tela | 0,77 (não virava antes) | 0,04 | 1,1 e 0,1 |
+| desfazer o girar | 0,91 (0,83 a 1,01) | 1,86 (1,82 a 1,92) | 1,5 e 8,6 |
+
+- **Antes, o que aparecia era a imagem pequena, com letras faltando.** No Preto e branco o programa ainda trabalhava por trás
+  até 3,12 s (mediana) para preparar a página; agora, quando ela aparece, acabou (2,01 s).
+- **A mais lenta é a do Graduale 221:** de 7 a 9 segundos no Melhorar, no Mágico pro, na régua e no Girar.
+- **"Passar para a seguinte" é com a página já adiantada.** Quem passa páginas sem parar espera como em "página longe".
+- **Desfazer o Girar não é na hora.** Ao desenhar a página girada, o programa anota nela o lugar do corte e das marcações; ao
+  desfazer, essa anotação ficou diferente, e a página é feita de novo. A imagem sai certa, só demora. Pela leitura, vale
+  também para desfazer o Cortar e o Endireitar. Não mexi: a ordem manda só medir.
+
+**A memória não cresce com o livro.** É o máximo do programa, em MB, passando por todas as páginas, uma por uma, com os três
+filtros em rodízio e zoom a cada oito:
+
+| livro | antes (três voltas) | depois (três voltas) |
+|---|---|---|
+| 32 páginas | 1.425 · 1.401 · 1.404 | 2.678 · 2.694 · 2.679 |
+| 96 páginas (o mesmo, três vezes) | 1.534 · 1.493 · 1.523 | 2.697 · 2.695 · 2.685 |
+
+O livro três vezes maior usa 0,6% a mais (o limite da ordem é 10%). Mas o máximo passou de 1,4 para 2,7 GB. São picos: entre
+uma página e outra fica entre 0,5 e 1,0 GB. Não conta os dois processos ajudantes que abrem as folhas, cerca de 140 MB
+cada, iguais antes e depois.
+
+*Uma medida jogada fora:* na primeira tentativa o programa reconheceu o livro pelo conteúdo e reabriu o projeto da rodada
+anterior, já com filtro. Agora cada rodada tem a sua pasta de projetos, e o medidor para se o livro não abrir do zero.
+
 ## Perguntas para o Samuel
 
 (nenhuma)
 
 ## Ressalvas
 
-- Os itens 3 a 7 ainda não foram feitos.
+- Os itens 4 a 7 ainda não foram feitos.
 - Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.
