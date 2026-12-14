@@ -161,3 +161,5 @@ Completa: depois desta ordem, um agente novo confere a primeira parte inteira da
 O ONDE-PAREI da pasta com o formulário da entrega inteiro, o da primeira parte toda; o relatório `parte1` nos três formatos, em dia; o
 número e o resultado da rodada do GitHub; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a
 cada item e push no ramo `motor-da-previa-parte1-continuacao4-2026-12-14`.
+
+**Pode:** 14/12/2026 — D-1063 — texto 64ce597bf639 — selo 15d45493bb87
