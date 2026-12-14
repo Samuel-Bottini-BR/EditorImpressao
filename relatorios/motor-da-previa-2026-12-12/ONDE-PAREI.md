@@ -1,17 +1,39 @@
-# ONDE-PAREI — Motor da prévia, primeira parte: terminar a página grande (terceira continuação)
+# ONDE-PAREI — Motor da prévia, primeira parte: os dois testes antigos e a entrega (quarta continuação)
 
-Ordem: `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao3.md` (D-1061), que continua a
-`ORDEM-parte1-continuacao2.md` (D-1060), a `ORDEM-parte1-continuacao.md` (D-1056) e a `ORDEM-parte1.md` (D-1054); as
-quatro só na pasta principal. Ramo `motor-da-previa-parte1-continuacao3-2026-12-14`, partida `bf3ee784`. "Antes do motor" é
-o `e46be347`. O que os agentes anteriores escreveram aqui e saiu está no git (`git show bf3ee784:`, `git show 0bd21a25:` e
-`git show 05cacaa8:` deste arquivo).
+Ordem: `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao4.md` (D-1063), que continua a
+`ORDEM-parte1-continuacao3.md` (D-1061); as duas só na pasta principal. Ramo
+`motor-da-previa-parte1-continuacao4-2026-12-14`, partida `61e86dcb`. "Antes do motor" é o `e46be347`. O que os agentes
+anteriores escreveram aqui e saiu está no git (`git show 61e86dcb:` deste arquivo).
 
 ## Andamento
 
-**PARADO em 14/12/2026, no item 7, esperando a resposta da pergunta do fim deste arquivo.** Os itens 1 a 6 estão prontos. Do 7
-falta só uma rodada do GitHub com a única falha esperada; o relatório está gravado.
+Os itens desta ordem, com os mesmos números:
 
-Os itens do plano, com os mesmos números da ordem:
+- [x] 1. O teste do Mover espera a página chegar.
+- [ ] 2. O teste da trava cobra que ela esteja ligada.
+- [ ] 3. Conferir tudo e entregar.
+
+**A pergunta do agente anterior está respondida (D-1062):** os dois testes podem mudar.
+
+**A rodada que ele deixou sem ler acabou:** 49397676419, no commit `61e86dcb`: 7.414 passam, 155 pulados e 1 falha, a
+esperada (`test_tem_que_barrar_nao_esta_ligada_ainda`). Os botões: 370 ações, nenhuma falha. Porteiro: conferido. "Falha na
+partida": passou.
+
+### O item 1, e a prova dele
+
+O teste `test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf` agora espera a página cortada estar pronta e na tela,
+sem o "atualizando...", antes de arrastar. Nenhuma conferência saiu e nenhuma folga aumentou. Com o desenho da página
+atrasado de propósito (`parte1/atraso_do_mover.py`):
+
+| o teste | atraso | resultado |
+|---|---|---|
+| como estava (`61e86dcb`) | 1,5 s | falha 4 vezes em 4 (0,232 na tela, 0,210 no PDF) |
+| acertado | 1,5 s | passa 10 vezes em 10 |
+| acertado | nenhum | passa 10 vezes em 10 |
+
+O arquivo inteiro no PC: 13 passam.
+
+### Os itens da ordem anterior (D-1061)
 
 - [x] 1. Ler antes de mexer.
 - [x] 2. Um teste para cada decisão do Samuel sobre o motor.
@@ -19,7 +41,7 @@ Os itens do plano, com os mesmos números da ordem:
 - [x] 4. O PDF dos projetos do Samuel.
 - [x] 5. Limpar o código que o motor deixou sem uso.
 - [x] 6. Os prints das 7 páginas.
-- [ ] 7. Conferir tudo e entregar.
+- [ ] 7. Conferir tudo e entregar: é o item 3 desta ordem.
 
 Já vieram prontos das ordens anteriores, e estão adiante: os 16 testes antigos (D-1055, D-1057, D-1059) e as caixinhas dos
 filtros contra o PDF (D-1058).
