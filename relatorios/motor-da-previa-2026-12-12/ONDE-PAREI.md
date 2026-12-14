@@ -15,7 +15,7 @@ Os itens do plano, com os mesmos números da ordem:
 - [x] 3. Medir o tempo e a memória, antes e depois.
 - [x] 4. O PDF dos projetos do Samuel.
 - [x] 5. Limpar o código que o motor deixou sem uso.
-- [ ] 6. Os prints das 7 páginas.
+- [x] 6. Os prints das 7 páginas.
 - [ ] 7. Conferir tudo e entregar.
 
 Já vieram prontos das ordens anteriores, e estão adiante: os 16 testes antigos (D-1055, D-1057, D-1059) e as caixinhas dos
@@ -357,13 +357,29 @@ mexi; ficam para a gerente dizer: `core/pipeline.py`, linhas 3217, 3959 a 3962 e
 trás, com `pedir_medida`); `ui/widgets/visualizador.py`, linha 635, e `core/folha.py`, linhas 50 e 51 (falam da qualidade da
 prévia). Nenhum muda o que o programa faz.
 
+## Os prints das 7 páginas
+
+**Nas 21 imagens a tela de agora é a página do PDF, ponto por ponto.** Abri 21 de 21, uma por uma (`parte1/prints/`; números em
+`parte1/prints/medidas.json`). O caminho de todas: livro recém-aberto, sem o Automático, só o filtro; a página inteira, sem
+cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois do motor.
+
+| página | Preto e branco | Melhorar e Mágico pro | antes diferia em (Preto e branco / Melhorar / Mágico pro) |
+|---|---|---|---|
+| Escola 5 | igual ao PDF; antes, letras miúdas tortas | iguais; antes faltavam letras ("Nihi obstat") | 0,16% / 0,29% / 0,29% |
+| Escola 41 | igual; antes, "lim" no lugar de "fim" | iguais; antes faltavam letras, acentos e travessões | 0,76% / 0,21% / 0,21% |
+| Palatino 66 | igual; antes, uma mancha preta que o PDF não tem | iguais; antes, moldura e enfeite quebrados | 4,26% / 2,01% / 2,10% |
+| Palatino 67 | igual; antes, o desenho do M só em pontinhos | iguais; antes, o desenho do M quase sumia | 3,28% / 2,10% / 1,99% |
+| Siebmacher 9 | igual; antes, letras comidas | iguais; antes sumiam palavras. O PDF também tem letras falhadas | 4,32% / 2,89% / 2,88% |
+| Siebmacher 11 | igual; antes, o bordado virava sujeira | iguais; antes, buracos brancos no bordado | 22,07% / 23,19% / 21,34% |
+| Marial 7 | igual; a tela agora mostra a mancha do verso que o PDF tem | iguais; idem | 8,74% / 2,42% / 2,37% |
+
 ## Perguntas para o Samuel
 
 (nenhuma)
 
 ## Ressalvas
 
-- Os itens 6 e 7 ainda não foram feitos.
+- O item 7 ainda não foi feito.
 - Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.

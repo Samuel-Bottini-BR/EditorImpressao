@@ -7,7 +7,8 @@ pagina sai inteira, sem cortar nem endireitar. O PDF e gerado so daquela pagina,
 Uso (da raiz da copia):
   python .../prints.py fotografar antes      (EDITOR_CODIGO = a pasta do codigo de antes)
   python .../prints.py fotografar depois
-  python .../prints.py montar                grava prints/<livro>-p<pagina>-<filtro>.png e prints/medidas.json (aqui ao lado)
+  python .../prints.py montar                grava prints/<livro>-p<pagina>-<filtro>.jpg, prints/resumo.png (as 7 paginas
+                                             no Melhorar, so o pedaco que diferia) e prints/medidas.json (aqui ao lado)
 As fotos soltas ficam em _tmp/prints/ (fora do git). So le o acervo: os livros sao copiados para la.
 
 A imagem montada tem tres faixas, no mesmo enquadramento: azul (a tela antes), verde (a tela agora) e cinza (o PDF,
@@ -132,16 +133,58 @@ def fotografar(qual: str) -> None:
 
 
 def _o_lugar(antes, pdf, janela):
-    """O canto (x, y) do pedaco de tamanho `janela` (largura, altura) com mais pontos diferentes."""
+    """O canto (x, y) do pedaco de tamanho `janela` (largura, altura) em que mais falta (ou sobra) tinta de verdade: o ponto
+    que nao tem igual na outra imagem nem no ponto vizinho (a letra so mais grossa nao conta tanto quanto a que falta). E a
+    diferenca da pagina inteira, em % dos pontos, pela mesma conta da investigacao de 12/12."""
     import cv2
     import numpy as np
     cinza = lambda a: cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (3, 3), 0).astype(int)
     dif = (np.abs(cinza(antes) - cinza(pdf)) > 48).astype(np.float32)
-    soma = cv2.boxFilter(dif, -1, janela, normalize=False, anchor=(0, 0), borderType=cv2.BORDER_CONSTANT)
+    a, b = (cv2.cvtColor(i, cv2.COLOR_BGR2GRAY) for i in (antes, pdf))
+    vizinhos = np.ones((3, 3), np.uint8)
+    sem_igual = lambda de, em: np.maximum(de.astype(int) - cv2.dilate(em, vizinhos), cv2.erode(em, vizinhos).astype(int) - de)
+    falta = (np.maximum(sem_igual(a, b), sem_igual(b, a)) > 64).astype(np.float32)
+    h, w = falta.shape                           # a beirada do scanner nao interessa: so o miolo da pagina
+    falta[:int(0.03 * h)] = falta[int(0.97 * h):] = 0
+    falta[:, :int(0.1 * w)] = falta[:, int(0.9 * w):] = 0
+    soma = cv2.boxFilter(falta, -1, janela, normalize=False, anchor=(0, 0), borderType=cv2.BORDER_CONSTANT)
     altura, largura = dif.shape
     soma = soma[:max(1, altura - janela[1]), :max(1, largura - janela[0])]
     y, x = np.unravel_index(int(soma.argmax()), soma.shape)
+    ys, xs = np.nonzero(falta[y:y + janela[1], x:x + janela[0]])      # o meio do que falta, no meio do pedaco
+    if len(ys):
+        x = min(max(0, x + int(xs.mean()) - janela[0] // 2), largura - janela[0])
+        y = min(max(0, y + int(ys.mean()) - janela[1] // 2), altura - janela[1])
     return int(x), int(y), 100 * float(dif.mean())
+
+
+def _o_resumo(paginas, letra) -> None:
+    """Uma imagem so, no modelo dos prints de pergunta: uma faixa por situacao, as mesmas paginas na mesma ordem."""
+    import cv2
+    from PIL import Image, ImageDraw
+
+    largo, alto, vezes = 290, 230, 2                  # o pedaco de cada pagina, ampliado `vezes`
+    quadro = Image.new("RGB", (20 + (largo + 12) * len(paginas) + 8, 120 + 3 * (alto + 112)), "white")
+    p = ImageDraw.Draw(quadro)
+    p.text((20, 10), "As 7 páginas no filtro Melhorar: a tela agora é a do PDF", font=letra(38, True), fill="black")
+    p.text((20, 64), "Livro recém-aberto, sem o Automático. De cada página, o pedaço em que a tela de antes mais diferia do PDF, "
+           "ampliado.", font=letra(23), fill=(60, 60, 60))
+    for f in range(3):
+        topo = 110 + f * (alto + 112)
+        cor, titulo, frase, _img = paginas[0][1][f]
+        p.rectangle((0, topo, quadro.width, topo + 52), fill=cor)
+        p.text((20, topo + 6), titulo, font=letra(30, True), fill="white")
+        p.text((30 + p.textlength(titulo, font=letra(30, True)), topo + 13), frase, font=letra(23), fill="white")
+        for c, (nome, faixas, cx, cy) in enumerate(paginas):
+            img, (w, h) = faixas[f][3], (largo // vezes, alto // vezes)
+            x = min(max(0, cx - w // 2), img.shape[1] - w)
+            y = min(max(0, cy - h // 2), img.shape[0] - h)
+            perto = cv2.resize(img[y:y + h, x:x + w], (largo, alto), interpolation=cv2.INTER_CUBIC)
+            ox, oy = 20 + c * (largo + 12), topo + 88
+            p.text((ox, topo + 57), nome.replace("Na escola de Jesus", "Escola"), font=letra(21, True), fill="black")
+            quadro.paste(Image.fromarray(cv2.cvtColor(perto, cv2.COLOR_BGR2RGB)), (ox, oy))
+            p.rectangle((ox, oy, ox + largo, oy + alto), outline=(220, 0, 0) if f == 0 else (150, 150, 150), width=3 if f == 0 else 1)
+    quadro.save(AQUI / "prints" / "resumo.png", optimize=True)
 
 
 def montar() -> None:
@@ -154,7 +197,7 @@ def montar() -> None:
     letra = lambda t, forte=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if forte else "segoeui.ttf"), t)
     AZUL, VERDE, CINZA = (31, 78, 160), (24, 120, 60), (90, 90, 90)
     LARGURA, ALTO = 1700, 560
-    medidas = {}
+    medidas, do_resumo = {}, []
     for _comeco, curto, nome, paginas in LIVROS:
         for n in paginas:
             for filtro, nome_do_filtro in FILTROS.items():
@@ -189,11 +232,13 @@ def montar() -> None:
                 faixas = [(AZUL, "ANTES: a tela do programa", "o que a página grande mostrava", antes),
                           (VERDE, "AGORA: a tela do programa", "o que a página grande mostra", agora),
                           (CINZA, "O PDF", "a página que sai, no tamanho da tela", pdf)]
+                if filtro == "melhorar":
+                    do_resumo.append((f"{nome}, {n}", faixas, lx + lugar[0] // 2, ly + lugar[1] // 2))
                 quadro = Image.new("RGB", (LARGURA, 130 + 3 * (ALTO + 74)), "white")
                 p = ImageDraw.Draw(quadro)
                 p.text((20, 12), f"{nome}, página {n}: {nome_do_filtro}", font=letra(40, True), fill="black")
-                p.text((20, 70), f"Livro recém-aberto, sem o Automático, filtro {nome_do_filtro} escolhido na página. À direita, "
-                       "o pedaço ampliado; em vermelho, o lugar que antes estava errado.", font=letra(23), fill=(60, 60, 60))
+                p.text((20, 70), f"Livro recém-aberto, sem o Automático, filtro {nome_do_filtro}. À direita, "
+                       "o pedaço ampliado; em vermelho, onde a tela de antes mais diferia do PDF.", font=letra(23), fill=(60, 60, 60))
                 topo = 120
                 for cor, titulo, frase, img in faixas:
                     p.rectangle((0, topo, LARGURA, topo + 52), fill=cor)
@@ -211,15 +256,16 @@ def montar() -> None:
                     ox, oy = 40 + inteira, topo + 62
                     quadro.paste(rgb(perto), (ox, oy))
                     p.rectangle((ox, oy, ox + perto.shape[1], oy + perto.shape[0]), outline=(150, 150, 150))
-                    folga = 14
+                    folga = 34
                     p.ellipse((max(ox + 2, ox + (lx - x) * vezes - folga), max(oy + 2, oy + (ly - y) * vezes - folga),
                                min(ox + perto.shape[1] - 2, ox + (lx - x + lugar[0]) * vezes + folga),
                                min(oy + perto.shape[0] - 2, oy + (ly - y + lugar[1]) * vezes + folga)),
                               outline=(220, 0, 0), width=4)
                     topo += ALTO + 74
                 (AQUI / "prints").mkdir(exist_ok=True)
-                quadro.save(AQUI / "prints" / f"{caso}.png", optimize=True)
+                quadro.save(AQUI / "prints" / f"{caso}.jpg", quality=88, optimize=True)        # (em PNG dariam 37 MB)
                 print(caso, medidas[caso], flush=True)
+    _o_resumo(do_resumo, letra)
     (AQUI / "prints" / "medidas.json").write_text(json.dumps(medidas, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
