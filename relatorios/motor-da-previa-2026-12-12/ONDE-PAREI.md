@@ -13,7 +13,7 @@ Os itens do plano, com os mesmos números da ordem:
 - [x] 1. Ler antes de mexer.
 - [x] 2. Um teste para cada decisão do Samuel sobre o motor.
 - [x] 3. Medir o tempo e a memória, antes e depois.
-- [ ] 4. O PDF dos projetos do Samuel.
+- [x] 4. O PDF dos projetos do Samuel.
 - [ ] 5. Limpar o código que o motor deixou sem uso.
 - [ ] 6. Os prints das 7 páginas.
 - [ ] 7. Conferir tudo e entregar.
@@ -314,13 +314,29 @@ cada, iguais antes e depois.
 *Uma medida jogada fora:* na primeira tentativa o programa reconheceu o livro pelo conteúdo e reabriu o projeto da rodada
 anterior, já com filtro. Agora cada rodada tem a sua pasta de projetos, e o medidor para se o livro não abrir do zero.
 
+## O PDF
+
+**Nenhuma página do PDF mudou, ponto por ponto.** O código de antes é o `e46be347`.
+
+- *Páginas do gabarito* (feito pelo primeiro agente; `core/` não mudou desde então): 1.184 casos, as 32 páginas com as opções
+  combinadas de duas em duas. Nenhuma diferença (`parte1/pdf-antes.json` e `parte1/pdf-depois.json`).
+- *Projetos do Samuel* (14/12): os 11 guardados no PC, lidos numa cópia em `_tmp/`, 640 páginas (60 de cada um; os dois do
+  Boécio têm só 50). Primeiro as páginas com opções mais diferentes, depois espalhadas pelo livro. Nenhuma diferença e nenhum
+  erro (`parte1/pdf-projetos-antes.json` e `parte1/pdf-projetos-depois.json`).
+- *Nenhum projeto ficou de fora.* O do Siebmacher aponta para uma pasta que mudou de nome na Área de Trabalho; na cópia do
+  projeto, apontei para o mesmo arquivo na pasta "LIVROS PARA FAZER TESTE (duplicata)" (mesmo nome, 134 folhas). O projeto
+  dele, o de verdade, continua apontando para a pasta antiga.
+- *O programa da prova tinha três defeitos,* porque nunca tinha rodado com projetos: parava ao abrir o primeiro, tratava dois
+  projetos de nome parecido como um só, e pulava os que pareciam repetidos. Consertei e refiz.
+- Cada página foi gerada sozinha, não o livro inteiro de uma vez, e sem montar cadernos.
+
 ## Perguntas para o Samuel
 
 (nenhuma)
 
 ## Ressalvas
 
-- Os itens 4 a 7 ainda não foram feitos.
+- Os itens 5 a 7 ainda não foram feitos.
 - Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.

@@ -7,7 +7,8 @@ guardados no PC, lidos numa copia (--projetos). De cada pagina guarda: a soma da
 PDF (ponto por ponto), a soma da imagem que ficou DENTRO do arquivo, o tamanho, e se e de 1 bit.
 
 Uso (da raiz da copia):
-  python relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py SAIDA.json [--projetos PASTA] [--paginas a,b]
+  python relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py SAIDA.json [--paginas a,b]
+  python relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py SAIDA.json --projetos PASTA [--por-projeto N]
 Roda de novo de onde parou (o que ja esta em SAIDA.json e pulado). Comparar: comparar_pdf.py.
 Um processador por vez (nucleos = 1): pouca memoria. Nunca grava nos livros.
 """
@@ -210,20 +211,19 @@ def fotografar(projeto, nome: str) -> list[dict]:
 
 
 def casos_dos_projetos(pasta: Path, por_projeto: int = 5):
-    """(nome, projeto com so uma pagina ativa) das paginas com opcoes mais diferentes de cada projeto guardado."""
+    """(nome, projeto com so uma pagina ativa) de cada projeto guardado: primeiro as paginas com opcoes mais diferentes;
+    o que faltar para `por_projeto`, paginas espalhadas pelo livro inteiro."""
     from modelos import Projeto
 
     fora = {"indice", "folha", "alertas", "revisada", "alertas_aceitos", "geometria_das_zonas", "tem_cor"}
-    vistos = set()
     for arquivo in sorted(pasta.glob("*/projeto.json")):
         dados = json.loads(arquivo.read_text(encoding="utf-8"))
         corpo = dados.get("projeto", dados)
         entrada = corpo.get("caminho_entrada", "")
-        marca = (Path(entrada).name, len(corpo.get("paginas", [])), str(corpo.get("paginas", []))[:4000])
-        if not entrada or not os.path.exists(entrada) or marca in vistos:
+        if not entrada or not os.path.exists(entrada):
+            print("fora (o livro nao esta no PC):", arquivo.parent.name, flush=True)
             continue
-        vistos.add(marca)
-        projeto = Projeto.de_dicionario(corpo)
+        projeto = Projeto.de_dicionario(copy.deepcopy(corpo))          # (ele tira as paginas do que recebe)
         ja, escolhidas = set(), []
         for _ in range(por_projeto):
             melhor, ganho = None, 0
@@ -237,17 +237,21 @@ def casos_dos_projetos(pasta: Path, por_projeto: int = 5):
                 break
             escolhidas.append(melhor)
             ja |= novos
+        ativas = [n for n, p in enumerate(corpo["paginas"]) if not p.get("apagada") and n not in escolhidas]
+        faltam = min(len(ativas), por_projeto - len(escolhidas))
+        escolhidas += [ativas[i * len(ativas) // faltam] for i in range(faltam)]
         for n in escolhidas:
             copia = copy.deepcopy(projeto)
             for i, p in enumerate(copia.paginas):
                 p.apagada = i != n
-            yield f"projeto:{arquivo.parent.name[:30]}:p{n + 1}", copia
+            yield f"projeto:{arquivo.parent.name}:p{n + 1}", copia
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("saida")
     ap.add_argument("--projetos", default="")
+    ap.add_argument("--por-projeto", type=int, default=5, help="quantas paginas de cada projeto")
     ap.add_argument("--paginas", default="")
     ap.add_argument("--casos", type=int, default=0, help="so as primeiras N combinacoes (0 = todas)")
     a = ap.parse_args()
@@ -265,7 +269,7 @@ def main() -> None:
 
     def casos():
         if a.projetos:
-            yield from casos_dos_projetos(Path(a.projetos))
+            yield from casos_dos_projetos(Path(a.projetos), a.por_projeto)
             return
         # primeiro uma volta com as combinacoes espalhadas (cada pagina ve todas no fim)
         usadas = combos[:a.casos] if a.casos else combos
