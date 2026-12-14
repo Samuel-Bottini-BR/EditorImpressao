@@ -7,6 +7,9 @@ anteriores escreveram aqui e saiu está no git (`git show 0bd21a25:` e `git show
 
 ## Andamento
 
+**PARADO em 14/12/2026, no começo do item 4, esperando a resposta da pergunta do fim deste arquivo.** Os itens 1 a 3 estão
+prontos. Os itens 4 a 9 não foram começados (do 4, só a busca de quais decisões já têm teste).
+
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
@@ -244,8 +247,50 @@ PDF.
 
 ## Perguntas para o Samuel
 
-(nenhuma)
+### 1. A página inteira enquanto gira, no Endireitar: fica para depois deste trabalho?
+
+**Do que se trata.** Na ferramenta Endireitar, a pessoa segura a bolinha azul do canto e gira a página até a linha ficar
+reta. Em 04/11 você escolheu: "Sim, a página inteira enquanto gira (recomendo)". A folha toda do livro apareceria durante o
+giro, com o papel que o corte tira, e ao soltar voltaria a página como sai no PDF.
+
+**O que acontece hoje.** Isso ainda não existe no programa. Enquanto gira, só aparece a página já cortada. Na imagem, o papel
+embaixo da moldura do Palatino, página 9, não aparece durante o giro.
+
+![](parte1/pergunta-endireitar.png)
+
+**É defeito?** Não é defeito novo, e o trabalho da prévia não mexeu nisso. É um pedido seu que nunca foi construído.
+
+**Por que pergunto.** A ordem deste trabalho pede um teste que prove esse pedido, e o teste tem de passar. Não há como: o
+programa ainda não faz isso. E a ordem não me deixa construir coisa nova na tela.
+
+**O que você escolhe:** se esse pedido sai deste trabalho.
+
+- **A. Sai daqui e fica na lista de fazer (a sugestão).** Termino a prévia sem o teste dele. O teste nasce junto com a função,
+  num trabalho próprio, que você aprova antes. Até lá o Endireitar continua como hoje.
+- **B. Construir agora, neste trabalho.** O Endireitar passa a mostrar a folha inteira durante o giro. A entrega da prévia
+  demora mais, e a ordem precisa mudar para deixar mexer nisso.
+- **C. Só comentário.**
+
+Nas duas, o PDF sai igual e nada do que já funciona muda.
+
+## Decisões procuradas antes de cada pergunta
+
+- Pergunta 1: D-634 (no Livro: "a fazer (04/11)"; a resposta dada a ele na Central, `c-girar-inteira`: "Ainda não. [...] foi
+  para a lista de fazer"), D-1050 (é do Girar de 90 em 90, outra ferramenta), D-546, D-605, D-1041 a D-1060. O `plano.md`
+  cita a D-634 entre as que cumpre, mas nenhum item dele a constrói ("Endireitar: continua acompanhando o mouse"). Nenhuma
+  decisão diz se ela entra neste trabalho.
+- *Para a gerente:* no código, quem desenha o giro é `ui/widgets/visualizador.py` (`giro_ao_vivo`, no desenho da página): gira
+  a imagem já cortada. O arquivo não mudou desde `e46be347`. Se a resposta for A, a D-634 tem de sair do campo "Decisões" da
+  ordem: a conferência 33 da trava cobra um teste que cite o número dela, e citar o número sem provar seria enganar a trava.
 
 ## Ressalvas
 
-- Os itens 3 a 9 desta ordem ainda não foram terminados (ver "Andamento"). Nesta cópia nada rodou ainda no GitHub.
+- Os itens 4 a 9 não foram feitos: os testes das decisões (faltam D-649, D-1048, D-1050, D-1052, D-1053 e a da pergunta), os
+  tempos e a memória, o PDF dos projetos, a limpeza, os prints, o GitHub, o filtro de velocidade e o relatório.
+- Nesta cópia nada rodou ainda no GitHub, nem os 22 testes novos das caixinhas. Eles usam a procura de gravura e o leitor de
+  texto de verdade.
+- As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
+  chuvisco" não foram conferidos, como a ordem diz.
+- A imagem comparada é a que o programa entrega para gravar no PDF, ponto por ponto, e não a lida de volta do arquivo.
+- Em `_tmp/antes` (fora do git) há uma cópia do código de antes, com um atalho `modelos` para a pasta de verdade. Não apagar
+  essa pasta inteira: tirar antes só o atalho.
