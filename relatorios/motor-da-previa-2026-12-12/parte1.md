@@ -39,6 +39,9 @@ entre seis páginas, medidas três vezes. A última coluna é a página mais len
 - Antes, o que aparecia era a imagem pequena, com letras faltando. Agora é a página certa.
 - Enquanto ela não chega, a página de antes fica na tela, com a bolinha girando.
 - "Passar para a seguinte" é na hora porque o programa já adiantou a próxima. Quem passa várias páginas depressa espera.
+- Num livro já com filtro, ir para uma página ainda não vista passou de 2,1 para 4,4 segundos. É a média de 20 páginas do Marial
+  no Mágico pro, medida noutro computador, na internet. A pior das 20 passou de 3,1 para 8,2.
+- Abrir o livro e gerar o PDF levam o mesmo tempo de antes.
 - Desfazer a régua ou o filtro é na hora. Desfazer o Girar não é: a página é feita de novo. Ela sai certa, só demora.
 - No notebook do Kaique ninguém mediu ainda.
 
