@@ -460,8 +460,9 @@ def test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes(
         _esperar(lambda: not tela.previas._pedidas and tela.previas._pool.activeThreadCount() == 0,
                  motivo="o Melhorar acabar")
         procuradas.clear()
-    _escolher(tela, filtro)
+    # D-1059: ligada por dentro, sem o clique dela, ninguém avisa a tela; por isso antes do clique no filtro
     pagina.gravuras_em_tons_de_cinza = True
+    _escolher(tela, filtro)
     _assentar()
     _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None, motivo="a prévia")
     agora = _desenho(projeto, pagina, 110)

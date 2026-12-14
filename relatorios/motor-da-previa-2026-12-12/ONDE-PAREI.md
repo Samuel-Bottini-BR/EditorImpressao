@@ -10,7 +10,7 @@ anteriores escreveram aqui e saiu está no git (`git show 0bd21a25:` e `git show
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
-- [ ] 2. Acertar o último dos 16 testes (D-1059).
+- [x] 2. Acertar o último dos 16 testes (D-1059).
 - [ ] 3. Cada caixinha dos filtros, uma por uma: a tela contra o PDF (D-1058).
 - [ ] 4. Um teste para cada decisão do Samuel sobre o motor.
 - [ ] 5. Medir o tempo e a memória, antes e depois.
@@ -135,7 +135,7 @@ Nada do programa mudou: só os seis arquivos de teste. No PC, um arquivo por vez
 | `tests/test_decisoes_filtro_automatico.py` | 4 passam |
 | `tests/test_decisoes_respeitar_gravuras.py` | 19 passam |
 | `tests/test_decisoes_gravuras_cinza.py` | 20 passam |
-| `tests/test_decisoes_gravura_a_mao.py` | 14 passam, **1 falha** (o da pergunta) |
+| `tests/test_decisoes_gravura_a_mao.py` | 15 passam |
 | `tests/test_decisoes_desfazer_pagina.py` | 14 passam |
 | `tests/test_decisoes_caderno_tela_grande.py` | 14 passam, 1 pulado |
 
@@ -156,7 +156,7 @@ que o arquivo já tinha. Nenhum assert mudou.
 antes de tirar a foto do projeto. Nenhum assert mudou. Passou nas 10
 rodadas seguidas sozinho e nas 10 do arquivo inteiro.
 
-**O que falta** (`test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`): ver a resposta logo abaixo. Antes da
+**O último** (`test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes`): ver a resposta logo abaixo. Antes da
 resposta, testei a espera em quatro lugares, três vezes cada, num rascunho fora do git:
 
 | a espera | código de agora | código de antes do motor |
@@ -186,40 +186,19 @@ medido 11 falhas em 18, mas com uma ajuda de teste que troca o desenho por uma f
 *Diferença que existe:* no código de antes do motor o teste passa só com a D-1057 (uma rodada). Pela leitura, lá a tela pedia de novo a página que
 tivesse mudado sem aviso. Não achei no programa nenhum caminho que dependa disso.
 
-*A saída provada num rascunho* (fora do git): a linha que grava a caixinha passa para antes do clique no Original. 10 de 10
-sozinho e 10 de 10 no arquivo inteiro (15 testes). Com uma procura provocada na tela depois do clique no Original, ele reprova.
+**A segunda resposta (D-1059, "pode").** Feita em 14/12: a linha que grava a caixinha passou para antes do clique no filtro.
+Nenhum assert mudou.
+
+- Antes da troca ele falhou ("não aconteceu a tempo: a prévia"). Depois, passou 10 vezes em 10 sozinho e 10 em 10 no
+  arquivo inteiro (15 testes).
+- *Não ficou mais fraco:* com a tela procurando gravura de propósito ao desenhar o Original, ele reprova
+  (`assert procuradas == []`).
+- Os outros 15 testes continuam passando, na tabela acima (rodados de novo em 14/12, um arquivo por vez).
 
 ## Perguntas para o Samuel
 
-### 1. No mesmo teste da pergunta anterior, posso ligar a caixinha antes do clique?
-
-**Do que se trata.** É o mesmo teste automático: ele confere que escolher o Original à mão, no painel "Filtro da página", não
-faz o programa procurar gravuras.
-
-**O que acontece hoje.** Fiz o que você aprovou: ele espera o Melhorar acabar e começa a contar no clique no Original. A
-contagem ficou certa. Mas apareceu outro problema no teste. Ele liga a caixinha "Gravuras em tons de cinza" por dentro, sem
-clicar nela, depois de a página já estar pronta. O programa não fica sabendo, e o teste espera para sempre uma página que
-ninguém pediu.
-
-**É defeito do programa?** Não achei defeito. Quem usa liga a caixinha clicando, e o clique avisa o programa.
-
-**O que você escolhe:** se o teste pode ligar a caixinha antes do clique no Original, e não depois.
-
-- **A. Pode (a sugestão).** Só a ordem muda. O teste continua conferindo tudo o que conferia. Já experimentei num rascunho:
-  passou 20 vezes em 20, e reprovou quando provoquei uma procura de propósito.
-- **B. Não pode.** O teste continua reprovando, e o trabalho fica parado.
-- **C. Só comentário.**
-
-Nada muda no programa, nem para o Kaique, nem no PDF.
-
-## Decisões procuradas antes de cada pergunta
-
-- Pergunta 1: D-1057 (esperar o Melhorar e zerar a contagem, "e só isto"), D-1055 (acertar os 16), D-659 (à mão, só procura onde foi escolhido),
-  D-668 (Melhorar e Mágico pro à mão procuram a gravura), D-698 ("pode mudar": o Original continua no teste), D-605.
-  Nenhuma deixa mudar a ordem da caixinha no teste, e a ordem manda parar quando a espera não basta.
+(nenhuma)
 
 ## Ressalvas
 
-- Os itens 3 a 8 não foram começados: os testes das decisões, os tempos e a memória, o PDF dos projetos, a limpeza, os
-  prints, o GitHub, o filtro de velocidade e o relatório.
-- No PC rodei só os seis arquivos mudados. Nesta cópia nada rodou ainda no GitHub.
+- Os itens 3 a 9 desta ordem ainda não foram terminados (ver "Andamento"). Nesta cópia nada rodou ainda no GitHub.
