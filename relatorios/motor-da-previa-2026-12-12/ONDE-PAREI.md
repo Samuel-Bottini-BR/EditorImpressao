@@ -14,7 +14,7 @@ Os itens do plano, com os mesmos números da ordem:
 - [x] 2. Um teste para cada decisão do Samuel sobre o motor.
 - [x] 3. Medir o tempo e a memória, antes e depois.
 - [x] 4. O PDF dos projetos do Samuel.
-- [ ] 5. Limpar o código que o motor deixou sem uso.
+- [x] 5. Limpar o código que o motor deixou sem uso.
 - [ ] 6. Os prints das 7 páginas.
 - [ ] 7. Conferir tudo e entregar.
 
@@ -330,13 +330,40 @@ anterior, já com filtro. Agora cada rodada tem a sua pasta de projetos, e o med
   projetos de nome parecido como um só, e pulava os que pareciam repetidos. Consertei e refiz.
 - Cada página foi gerada sozinha, não o livro inteiro de uma vez, e sem montar cadernos.
 
+## O código que ficou sem uso
+
+**Nada foi apagado: tudo o que o motor deixou sem uso no programa ainda é usado por teste antigo, que não pode mudar.** O
+agente da primeira ordem já tinha apagado o resto (o arrasto a 55, a segunda passada, a "Qualidade da prévia", a lista à mão
+e o que servia a eles). Como `core/` não mudou, os 1.184 casos do PDF não foram refeitos.
+
+Como procurei: cada função, método e constante dos arquivos do programa, e quem os usa, no código de antes e no de agora;
+o que só é usado por quem ninguém usa também conta. A diferença entre os dois é o que o motor deixou. Vi também importação e
+variável: nenhuma nova sem uso.
+
+| ficou sem uso por causa do motor | por que ficou |
+|---|---|
+| `core/pipeline.py`, `acertar_no_tamanho_do_pdf` | `tests/test_misto_no_programa.py` e `tests/test_decisoes_gravura_a_mao.py` a chamam |
+| `core/pipeline.py`, `precisa_do_desenho_do_pdf` | `tests/test_misto_no_programa.py` e `tests/test_promessas.py` a chamam |
+| `core/pipeline.py`, `precisa_medir_para_revisar` | as duas de cima e `tests/test_misto_no_programa.py` a chamam |
+
+**Sem uso desde antes do motor** (só para a lista): em `core/pipeline.py`, `DPI_DA_PASSADA`, `_tirar_o_em_branco_falso`,
+`acertar_avisos_do_corte` e `trazer_divisao_da_analise` (as duas últimas, só em testes) e três importações (`shutil`,
+`MELHORAR`, `MAGICO_PRO`); em `ui/tela_conferir.py`, `_desfazer_marcacao`, `_escolher_ferramenta`, `_escolher_operacao` e
+`_sai_diferente_da_previa`, e oito importações; em `ui/widgets/visualizador.py`, `FUNDO_DA_AREA`, `GRAUS_POR_PIXEL`,
+`_candidatos_do_eixo` e `linha_guia` (esta, só em teste).
+
+**Comentários que falam do que não existe mais.** A ordem só deixa apagar código sem uso ou consertar defeito, então não
+mexi; ficam para a gerente dizer: `core/pipeline.py`, linhas 3217, 3959 a 3962 e 3987 (dizem que a tela pede a medida por
+trás, com `pedir_medida`); `ui/widgets/visualizador.py`, linha 635, e `core/folha.py`, linhas 50 e 51 (falam da qualidade da
+prévia). Nenhum muda o que o programa faz.
+
 ## Perguntas para o Samuel
 
 (nenhuma)
 
 ## Ressalvas
 
-- Os itens 5 a 7 ainda não foram feitos.
+- Os itens 6 e 7 ainda não foram feitos.
 - Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.
