@@ -1,48 +1,50 @@
-# ONDE-PAREI — Motor da prévia, primeira parte: terminar a página grande (segunda continuação)
+# ONDE-PAREI — Motor da prévia, primeira parte: terminar a página grande (terceira continuação)
 
-Ordem: `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao2.md` (D-1060), que continua a
-`ORDEM-parte1-continuacao.md` (D-1056) e a `ORDEM-parte1.md` (D-1054); as três só na pasta principal. Ramo
-`motor-da-previa-parte1-continuacao2-2026-12-14`, partida `0bd21a25`. "Antes do motor" é o `e46be347`. O que os agentes
-anteriores escreveram aqui e saiu está no git (`git show 0bd21a25:` e `git show 05cacaa8:` deste arquivo).
+Ordem: `relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao3.md` (D-1061), que continua a
+`ORDEM-parte1-continuacao2.md` (D-1060), a `ORDEM-parte1-continuacao.md` (D-1056) e a `ORDEM-parte1.md` (D-1054); as
+quatro só na pasta principal. Ramo `motor-da-previa-parte1-continuacao3-2026-12-14`, partida `bf3ee784`. "Antes do motor" é
+o `e46be347`. O que os agentes anteriores escreveram aqui e saiu está no git (`git show bf3ee784:`, `git show 0bd21a25:` e
+`git show 05cacaa8:` deste arquivo).
 
 ## Andamento
-
-**PARADO em 14/12/2026, no começo do item 4, esperando a resposta da pergunta do fim deste arquivo.** Os itens 1 a 3 estão
-prontos. Os itens 4 a 9 não foram começados (do 4, só a busca de quais decisões já têm teste).
 
 Os itens do plano, com os mesmos números da ordem:
 
 - [x] 1. Ler antes de mexer.
-- [x] 2. Acertar o último dos 16 testes (D-1059).
-- [x] 3. Cada caixinha dos filtros, uma por uma: a tela contra o PDF (D-1058).
-- [ ] 4. Um teste para cada decisão do Samuel sobre o motor.
-- [ ] 5. Medir o tempo e a memória, antes e depois.
-- [ ] 6. O PDF dos projetos do Samuel.
-- [ ] 7. Limpar o código que o motor deixou sem uso.
-- [ ] 8. Os prints das 7 páginas.
-- [ ] 9. Conferir tudo e entregar.
+- [ ] 2. Um teste para cada decisão do Samuel sobre o motor.
+- [ ] 3. Medir o tempo e a memória, antes e depois.
+- [ ] 4. O PDF dos projetos do Samuel.
+- [ ] 5. Limpar o código que o motor deixou sem uso.
+- [ ] 6. Os prints das 7 páginas.
+- [ ] 7. Conferir tudo e entregar.
+
+Já vieram prontos das ordens anteriores, e estão adiante: os 16 testes antigos (D-1055, D-1057, D-1059) e as caixinhas dos
+filtros contra o PDF (D-1058).
+
+**O Endireitar ficou de fora (D-1061).** A pergunta do agente anterior está respondida: o Samuel cancelou a parte da folha
+inteira enquanto a página gira. As pontas que a beirada corta ao soltar são um defeito já anotado: não mexo nele.
 
 ## O que li
 
-- Inteiros: a ordem; `.claude/agents/implementador.md`; `CLAUDE.md` (o da cópia é igual ao da obra);
-  `memoria/INDICE.md`, `memoria/geral/regras-de-trabalho.md`, `memoria/geral/pc-e-github.md` e `memoria/licoes.md`;
-  `ORDEM-parte1.md`, `ORDEM-parte1-continuacao.md`; este arquivo como estava; `plano.md`; `lugares-com-previa.md`;
-  `relatorios/investigacao-previa-2026-12-11/relatorio.md`; `core/ordem_do_preparo.py`; `gabarito/LEIA-ME.md`; as skills
-  `sem-gambiarra`, `ordem-de-servico`, `tela-do-programa` e `conferir-testes-visuais`.
-- O código do motor, inteiro: `git diff e46be347..0bd21a25` de `core/`, `ui/` e `tests/`, e os programas de `parte1/`.
-- Quase inteira: `memoria/itens/1.5.md` (os filtros). Só o começo do ESTADO-ATUAL; do Livro, as decisões copiadas na ordem
-  e as D-1055 a D-1060 inteiras. Não li o PLANO-DEFINITIVO.
+- Inteiros: as quatro ordens; `.claude/agents/implementador.md`; `CLAUDE.md`; `memoria/INDICE.md`,
+  `memoria/geral/regras-de-trabalho.md`, `memoria/geral/pc-e-github.md` e `memoria/licoes.md`; este arquivo como estava;
+  `plano.md`; `lugares-com-previa.md`; `relatorios/investigacao-previa-2026-12-11/relatorio.md`;
+  `core/ordem_do_preparo.py`; `gabarito/LEIA-ME.md`; as skills `sem-gambiarra`, `ordem-de-servico`, `tela-do-programa` e
+  `conferir-testes-visuais`.
+- O código do motor: `git diff e46be347..bf3ee784` de `core/` e `ui/`; os três arquivos de teste do motor; os programas de
+  `parte1/`.
+- Em parte: `memoria/itens/1.5.md` (os filtros) e o começo do ESTADO-ATUAL. Do Livro, as decisões copiadas na ordem e as
+  D-1044 a D-1061 inteiras. Não li o PLANO-DEFINITIVO.
 
 ## Arquivos que vou mexer
 
-- `tests/test_decisoes_gravura_a_mao.py` (só o teste da D-1059)
-- `tests/test_decisoes_motor_da_previa.py` (novo)
-- `tests/test_motor_da_previa.py` e `tests/test_motor_da_previa_na_tela.py` (os testes que mudam de arquivo no item 4)
-- os de `core/` e `ui/` da ordem, só se o item 7 achar o que apagar, ou se as provas acharem defeito do próprio motor
+- `tests/test_decisoes_motor_da_previa.py` (os testes das decisões, item 2)
+- `tests/test_motor_da_previa.py` e `tests/test_motor_da_previa_na_tela.py` (os testes que mudam de arquivo)
+- os de `core/` e `ui/` da ordem, só se o item 5 achar o que apagar, ou se as provas acharem defeito do próprio motor
 - `relatorios/motor-da-previa-2026-12-12/` (este arquivo, `parte1.*` e `parte1/`)
 - `_tmp/` (fora do git)
 
-Nenhum outro teste antigo muda.
+Nenhum teste antigo muda.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -55,7 +57,6 @@ Nenhum outro teste antigo muda.
 - D-588: "Marcada, toda gravura achada sai cinza [...]" → "ok"
 - D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
 - D-621: "eu quero poder clicar e falar quais coisas eu quero que sejam tirar"
-- D-634: "Sim, a página inteira enquanto gira (recomendo)"
 - D-649: "O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada
   no preview"
 - D-659: "ele vai procurar só naquela pagina"
@@ -69,10 +70,7 @@ Nenhum outro teste antigo muda.
 - D-1050: o Girar vira na hora, e o motor refaz por trás: "ok"
 - D-1052: "a cada parada do dedo, se eu mover tem que mudar gradualmente" · "se ficar lento a gente tenta melhorar"
 - D-1053: guardar a folha aberta e a página com o filtro pronto; desfazer sem jogar fora as prontas: "ok"
-- D-1055: acertar os 16 testes: "pode"
-- D-1057: o teste da gravura à mão zera a contagem depois de o Melhorar acabar, antes do clique no Original: "ok"
 - D-1058: ligar cada caixinha dos filtros, uma por uma, e comparar a tela com o PDF: "Sim"
-- D-1059: no mesmo teste da D-1057, ligar a caixinha antes do clique no Original: "pode"
 
 ## O que já está escolhido e testado aqui
 
@@ -82,7 +80,10 @@ Nenhum outro teste antigo muda.
 - A composição "como sai no PDF" num lugar só (D-649, `tests/test_graves_d649_miniatura_igual_ao_pdf.py`).
 - As ferramentas sem o mover, e a Mover como sai no PDF (D-546, `tests/test_decisoes_mover.py`); as duas bolinhas (D-064,
   `tests/test_decisoes_9b2.py`).
-- Os doze testes que a primeira ordem mudou e os quinze que a segunda acertou: não toco. Nenhum outro teste antigo muda.
+- Os doze testes que a primeira ordem mudou e os 16 acertados depois (D-1055, D-1057, D-1059): não toco. Nenhum teste
+  antigo muda.
+- Os 22 testes das caixinhas (D-1058): continuam passando.
+- O Endireitar: não mudo, não testo e não pergunto sobre o que ele mostra ao girar (D-1061).
 - Cada caixinha do painel "Filtro da página" já tem os testes dela (o que ela faz no PDF); aqui só se confere que a tela
   mostra o mesmo.
 
@@ -247,50 +248,12 @@ PDF.
 
 ## Perguntas para o Samuel
 
-### 1. A página inteira enquanto gira, no Endireitar: fica para depois deste trabalho?
-
-**Do que se trata.** Na ferramenta Endireitar, a pessoa segura a bolinha azul do canto e gira a página até a linha ficar
-reta. Em 04/11 você escolheu: "Sim, a página inteira enquanto gira (recomendo)". A folha toda do livro apareceria durante o
-giro, com o papel que o corte tira, e ao soltar voltaria a página como sai no PDF.
-
-**O que acontece hoje.** Isso ainda não existe no programa. Enquanto gira, só aparece a página já cortada. Na imagem, o papel
-embaixo da moldura do Palatino, página 9, não aparece durante o giro.
-
-![](parte1/pergunta-endireitar.png)
-
-**É defeito?** Não é defeito novo, e o trabalho da prévia não mexeu nisso. É um pedido seu que nunca foi construído.
-
-**Por que pergunto.** A ordem deste trabalho pede um teste que prove esse pedido, e o teste tem de passar. Não há como: o
-programa ainda não faz isso. E a ordem não me deixa construir coisa nova na tela.
-
-**O que você escolhe:** se esse pedido sai deste trabalho.
-
-- **A. Sai daqui e fica na lista de fazer (a sugestão).** Termino a prévia sem o teste dele. O teste nasce junto com a função,
-  num trabalho próprio, que você aprova antes. Até lá o Endireitar continua como hoje.
-- **B. Construir agora, neste trabalho.** O Endireitar passa a mostrar a folha inteira durante o giro. A entrega da prévia
-  demora mais, e a ordem precisa mudar para deixar mexer nisso.
-- **C. Só comentário.**
-
-Nas duas, o PDF sai igual e nada do que já funciona muda.
-
-## Decisões procuradas antes de cada pergunta
-
-- Pergunta 1: D-634 (no Livro: "a fazer (04/11)"; a resposta dada a ele na Central, `c-girar-inteira`: "Ainda não. [...] foi
-  para a lista de fazer"), D-1050 (é do Girar de 90 em 90, outra ferramenta), D-546, D-605, D-1041 a D-1060. O `plano.md`
-  cita a D-634 entre as que cumpre, mas nenhum item dele a constrói ("Endireitar: continua acompanhando o mouse"). Nenhuma
-  decisão diz se ela entra neste trabalho.
-- *Para a gerente:* no código, quem desenha o giro é `ui/widgets/visualizador.py` (`giro_ao_vivo`, no desenho da página): gira
-  a imagem já cortada. O arquivo não mudou desde `e46be347`. Se a resposta for A, a D-634 tem de sair do campo "Decisões" da
-  ordem: a conferência 33 da trava cobra um teste que cite o número dela, e citar o número sem provar seria enganar a trava.
+(nenhuma)
 
 ## Ressalvas
 
-- Os itens 4 a 9 não foram feitos: os testes das decisões (faltam D-649, D-1048, D-1050, D-1052, D-1053 e a da pergunta), os
-  tempos e a memória, o PDF dos projetos, a limpeza, os prints, o GitHub, o filtro de velocidade e o relatório.
-- Nesta cópia nada rodou ainda no GitHub, nem os 22 testes novos das caixinhas. Eles usam a procura de gravura e o leitor de
-  texto de verdade.
+- Os itens 2 a 7 ainda não foram feitos.
+- Nesta cópia nada rodou ainda no GitHub, nem os 22 testes das caixinhas.
 - As caixinhas foram conferidas com a ferramenta Zoom, uma página por vez, sem zoom. As listas do painel e o "Tirar o
   chuvisco" não foram conferidos, como a ordem diz.
 - A imagem comparada é a que o programa entrega para gravar no PDF, ponto por ponto, e não a lida de volta do arquivo.
-- Em `_tmp/antes` (fora do git) há uma cópia do código de antes, com um atalho `modelos` para a pasta de verdade. Não apagar
-  essa pasta inteira: tirar antes só o atalho.
