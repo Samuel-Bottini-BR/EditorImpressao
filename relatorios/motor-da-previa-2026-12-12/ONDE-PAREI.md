@@ -7,6 +7,10 @@ anteriores escreveram aqui e saiu está no git (`git show 61e86dcb:` deste arqui
 
 ## Andamento
 
+**PARADO em 14/12/2026, no item 2, esperando a resposta da pergunta do fim deste arquivo.** O item 1 está pronto. O teste do
+item 2 está escrito e provado como a ordem manda, mas com o nome que ela deu a entrega seria recusada. O item 3 não começou:
+não disparei a rodada do GitHub nem mexi no relatório `parte1`.
+
 Os itens desta ordem, com os mesmos números:
 
 - [x] 1. O teste do Mover espera a página chegar.
@@ -33,6 +37,21 @@ atrasado de propósito (`parte1/atraso_do_mover.py`):
 
 O arquivo inteiro no PC: 13 passam.
 
+### O item 2: feito, menos o nome
+
+`test_tem_que_barrar_nao_esta_ligada_ainda` virou `test_tem_que_barrar_a_trava_esta_ligada`: falha se a configuração do projeto
+faltar ou não tiver o gancho que confere a abertura de agente. A prova (`parte1/prova_da_trava.py`) usa configurações de
+mentira numa pasta temporária; a de verdade só foi lida.
+
+| a configuração | como estava | acertado |
+|---|---|---|
+| a de hoje | falha | passa |
+| sem os ganchos | passa | falha: "a trava está desligada: a configuração do projeto não tem o gancho..." |
+| o gancho não pega a abertura de agente | passa | falha, com a mesma mensagem |
+| sem o arquivo | passa | falha: "a trava está desligada: falta a configuração do projeto" |
+
+O arquivo inteiro no PC: 2 passam.
+
 ### Os itens da ordem anterior (D-1061)
 
 - [x] 1. Ler antes de mexer.
@@ -51,6 +70,10 @@ inteira enquanto a página gira. As pontas que a beirada corta ao soltar são um
 
 ## O que li
 
+- *Nesta ordem (14/12, quarta continuação):* a ordem e a que ela continua; `.claude/agents/implementador.md`; `CLAUDE.md`;
+  `memoria/INDICE.md`; este arquivo; as skills `sem-gambiarra`, `ordem-de-servico` e `tela-do-programa`; a D-1062 e a D-1063 no
+  Livro da pasta principal; os dois arquivos de teste; o pedaço da tela que mostra a página na ferramenta Mover; e
+  `regras_dos_agentes/falha_na_partida.py`. O que está abaixo é das ordens anteriores.
 - Inteiros: as quatro ordens; `.claude/agents/implementador.md`; `CLAUDE.md`; `memoria/INDICE.md`,
   `memoria/geral/regras-de-trabalho.md`, `memoria/geral/pc-e-github.md` e `memoria/licoes.md`; este arquivo como estava;
   `plano.md`; `lugares-com-previa.md`; `relatorios/investigacao-previa-2026-12-11/relatorio.md`;
@@ -63,13 +86,18 @@ inteira enquanto a página gira. As pontas que a beirada corta ao soltar são um
 
 ## Arquivos que vou mexer
 
+- *Nesta ordem:* `tests/test_decisoes_mover.py` e `tests/test_trava_ganchos_para_ligar.py`, uma função em cada; este arquivo, o
+  relatório `parte1` e `parte1/`. Nenhuma linha do programa.
+
+Das ordens anteriores:
+
 - `tests/test_decisoes_motor_da_previa.py` (os testes das decisões, item 2)
 - `tests/test_motor_da_previa.py` e `tests/test_motor_da_previa_na_tela.py` (os testes que mudam de arquivo)
 - os de `core/` e `ui/` da ordem, só se o item 5 achar o que apagar, ou se as provas acharem defeito do próprio motor
 - `relatorios/motor-da-previa-2026-12-12/` (este arquivo, `parte1.*` e `parte1/`)
 - `_tmp/` (fora do git)
 
-Nenhum teste antigo muda.
+Nenhum outro teste antigo muda.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -97,6 +125,7 @@ Nenhum teste antigo muda.
 - D-1052: "a cada parada do dedo, se eu mover tem que mudar gradualmente" · "se ficar lento a gente tenta melhorar"
 - D-1053: guardar a folha aberta e a página com o filtro pronto; desfazer sem jogar fora as prontas: "ok"
 - D-1058: ligar cada caixinha dos filtros, uma por uma, e comparar a tela com o PDF: "Sim"
+- D-1062: os dois testes, o do Mover esperar a página chegar e o outro cobrar a trava ligada: "1- pode mudar os testes"
 
 ## O que já está escolhido e testado aqui
 
@@ -106,8 +135,10 @@ Nenhum teste antigo muda.
 - A composição "como sai no PDF" num lugar só (D-649, `tests/test_graves_d649_miniatura_igual_ao_pdf.py`).
 - As ferramentas sem o mover, e a Mover como sai no PDF (D-546, `tests/test_decisoes_mover.py`); as duas bolinhas (D-064,
   `tests/test_decisoes_9b2.py`).
-- Os doze testes que a primeira ordem mudou e os 16 acertados depois (D-1055, D-1057, D-1059): não toco. Nenhum teste
-  antigo muda.
+- Os doze testes que a primeira ordem mudou e os 16 acertados depois (D-1055, D-1057, D-1059): não toco. Dos
+  testes antigos, só mudam os dois da D-1062.
+- O que o teste do Mover cobra desde 26/10: com a folha do tamanho do corte, o arrasto chega ao PDF, no lugar que a tela
+  mostra. Continua igual.
 - Os 22 testes das caixinhas (D-1058): continuam passando.
 - O Endireitar: não mudo, não testo e não pergunto sobre o que ele mostra ao girar (D-1061).
 - Cada caixinha do painel "Filtro da página" já tem os testes dela (o que ela faz no PDF); aqui só se confere que a tela
@@ -136,6 +167,11 @@ O mesmo das ordens anteriores; esta não acrescenta nada à tela.
 
 **A causa dos 16 testes:** dez comparam a tela com o desenho a 110, que a tela não mostra mais. Quatro mexem na página antes
 de ela aparecer. Dois conferem com o programa ainda desenhando.
+
+**A causa do teste do Mover:** ele cortava a página e arrastava sem esperar a cortada chegar. Media na tela a página de antes do
+corte, que é a que fica até a nova chegar (D-1046).
+
+**A causa do teste da trava:** foi escrito antes de a trava ser ligada, em 11/12, e cobrava que ela estivesse desligada.
 
 **A regra:** "como esta página sai" é uma função só (`core/pipeline._desenhar_a_pagina`), sempre na resolução do PDF.
 Diminuir é o último passo (`core/motor_da_pagina.diminuir`), e só serve para mostrar. Os testes comparam com a página do PDF
@@ -174,6 +210,7 @@ programa (`core/`, `ui/`) mudou nesta ordem.
 - `tests/test_decisoes_motor_da_previa.py`
 - `tests/test_motor_da_previa.py`
 - `tests/test_motor_da_previa_na_tela.py`
+- `tests/test_decisoes_mover.py` e `tests/test_trava_ganchos_para_ligar.py` (nesta ordem)
 - `relatorios/motor-da-previa-2026-12-12/` (este arquivo, `parte1.md`, `parte1.html`, `parte1.pdf` e `parte1/`)
 
 ## Os 16 testes
@@ -435,7 +472,8 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
 - D-582: `tests/test_decisoes_filtro_automatico.py::test_d582_uma_pagina_mostra_cada_filtro_escolhido_depois_do_automatico`.
 - D-586: `tests/test_decisoes_respeitar_gravuras.py::test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igual`.
 - D-588: `tests/test_decisoes_gravuras_cinza.py::test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual`.
-- D-605: nenhum teste antigo mudou nesta ordem; a rodada inteira está em "Testes".
+- D-605: dos testes antigos só mudaram os que o Samuel deixou (D-1055, D-1057, D-1059 e D-1062); a rodada inteira está em
+  "Testes".
 - D-621: `tests/test_decisoes_desfazer_pagina.py::test_d621_cada_etapa_sozinha_volta_so_ela_so_nesta_pagina`.
 - D-649: `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d649_a_pagina_movida_sai_no_pdf_como_a_pagina_grande_a_mostra` (só a página grande; as
   miniaturas são da terceira parte do plano).
@@ -453,11 +491,14 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
   `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas`. Desfazer o Girar refaz essa página (ver
   "Ressalvas").
 - D-1058: a tabela das caixinhas e os 22 testes dela.
+- D-1062: "O item 1, e a prova dele" e "O item 2: feito, menos o nome", no Andamento; falta a resposta da pergunta.
 
 ## Testes
 
 **GitHub, o conjunto inteiro, com a partida `e46be347`: a primeira rodada só teve a falha esperada; a segunda teve duas a mais.**
 
+- Rodada 49397676419, no commit `61e86dcb`, a última da ordem anterior: 7.414 passam, 155 pulados e 1 falha, a
+  `test_tem_que_barrar_nao_esta_ligada_ainda`. Esta ordem ainda não disparou a dela.
 - Rodada 49391866618, no commit `be397957` (o mesmo programa e os mesmos testes da de baixo; só o relatório mudou): 7.411
   passam, 155 pulados e **3 falhas**: a esperada; a da régua, um teste meu que dependia da velocidade da máquina, já acertado
   (ver "O teste da régua"); e um teste antigo do Mover, que é a pergunta.
@@ -486,7 +527,9 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
 
 ## Testes com peça de mentira
 
-- Nenhum: nenhum teste novo finge o Windows, o disco, a rede ou outro programa. Dois deles espiam uma função do programa (o
+- `parte1/prova_da_trava.py` usa configurações de mentira da trava, como a ordem manda; a prova de verdade é o mesmo teste passar
+  com a configuração de hoje.
+- Fora ela, nenhum: nenhum teste novo finge o Windows, o disco, a rede ou outro programa. Dois deles espiam uma função do programa (o
   filtro e o escritor do PDF), e ela roda de verdade. O `test_d473_d064...`, mudado na primeira ordem, troca o desenho da página
   por um quadrado para poder segurar a espera; a prova com o desenho de verdade são as caixinhas e os prints.
 
@@ -533,49 +576,54 @@ diferença foi de 2,1 a 2,6 s. A ordem manda só medir.
 
 ## Perguntas para o Samuel
 
-### 1. Posso fazer um teste antigo do Mover esperar a página chegar?
+### 1. Posso dar outro nome ao teste que avisa se a trava dos agentes for desligada?
 
-**Do que se trata.** É um dos testes automáticos do programa, não uma tela. Ele corta uma página, escolhe uma folha do tamanho
-do corte, arrasta o texto com a ferramenta Mover e confere se o PDF sai como a tela mostra.
+**Do que se trata.** É um dos testes automáticos, não uma tela. É o segundo dos dois que você deixou mudar. Ele já está
+pronto: passa com a trava ligada e falha se alguém a desligar.
 
-**O que acontece hoje.** Às vezes ele falha, quando o computador está lento. Ele arrasta e confere sem esperar a página cortada
-aparecer. Nessa hora a tela ainda mostra a página de antes do corte, com o aviso de atualizando. É o que você escolheu: a página
-de antes fica até a nova chegar.
+**O que acontece hoje.** O problema é só o nome. A ordem mandou chamá-lo de "tem que barrar: a trava está ligada". No GitHub,
+todo teste novo que começa com "tem que barrar" é rodado também no código de antes do trabalho, e lá ele tem de falhar. É a
+prova de que o trabalho consertou alguma coisa. Este não falha lá: a trava foi ligada em 11/12, e o trabalho da prévia começou
+em 12/12. Com esse nome, a entrega da prévia seria recusada.
 
-![](parte1/pergunta-mover.png)
+**É defeito do programa?** Não. O programa e o PDF não têm nada com isso. É um choque entre o nome que a ordem deu e a
+conferência do GitHub.
 
-Na imagem, a linha vermelha marca onde o texto começa. Na hora do arrasto ela está no lugar da página sem corte. Quando a página
-cortada chega, a tela e o PDF ficam iguais. Os quadradinhos cinza são o aviso de atualizando, que o teste escondido não consegue
-escrever.
+**A prova.** Rodei essa conferência aqui, só com este teste, no código de antes da prévia. Ela respondeu: "ERRADO: passa na
+partida: não prova o conserto".
 
-**É defeito do programa?** Não. O PDF sai certo nos dois casos. Fiz o mesmo no programa de antes, com o desenho atrasado de
-propósito, e deu os mesmos números. Agora acontece mais porque a página certa demora mais para ficar pronta.
+**O que você escolhe:** o nome do teste.
 
-**O que você escolhe:** se esse teste pode mudar. Você já deixou fazer o mesmo em seis outros testes.
-
-- **A. Pode (a sugestão).** O teste passa a esperar a página cortada chegar antes de arrastar. Ele continua cobrando a mesma coisa.
-- **B. Não mexer.** O teste fica como está e vai falhar de vez em quando, sem haver defeito.
+- **A. Outro nome (a sugestão): "a trava dos agentes está ligada".** Ele continua avisando se a trava for desligada, e a entrega
+  passa. Falta só trocar o nome, rodar tudo no GitHub e entregar.
+- **B. Ficar com o nome da ordem.** A conferência do GitHub teria de mudar para aceitar este teste. Seria outro trabalho, com
+  outra aprovação sua, e a entrega da prévia esperaria por ele.
 - **C. Só comentário.**
 
 Nas duas, nada muda no programa nem no PDF.
 
 ## Decisões procuradas antes de cada pergunta
 
-### 1. Posso fazer um teste antigo do Mover esperar a página chegar?
+### 1. Posso dar outro nome ao teste que avisa se a trava dos agentes for desligada?
 
-- Procuradas: D-1055 (16 testes podem mudar, pelo nome; 6 deles só esperam a página; este não está na lista), D-1057 e D-1059 (o
-  mesmo, de outro teste), D-1046 (a página de antes fica até a nova chegar), D-1061 e D-605.
-- Por que ainda não está respondida: a D-1055 vale só para os 16 citados, e a ordem manda parar se outro teste antigo quebrar.
-- *Para a gerente:* é `tests/test_decisoes_mover.py::test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf`. Rodada
-  49391866618: a tela dizia 0,232 e o PDF 0,21, com folga de 0,012. Com o desenho atrasado 1,5 s, o código de antes do motor dá
-  na hora (0,232; 0,308; 0,768; 0,896) e o de agora também; depois que a página chega, os dois ficam iguais ao PDF. O conserto é
-  uma espera depois de voltar ao Mover: `_esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None)`, e nenhum
-  assert muda. O arquivo `tests/test_decisoes_mover.py` não está no "Pode mexer" desta ordem.
+- Procuradas: D-1062 (o teste pode mudar, "o nome do teste acompanha", sem dizer qual), D-1063 (a ordem, que escreve o nome),
+  D-1007 (o teste de conserto tem de falhar no código da partida), D-957 (o par "tem que barrar / não pode barrar") e D-605.
+- Por que ainda não está respondida: a ordem diz o nome, a partida da rodada (`e46be347`) e que no GitHub nada pode falhar; as
+  três coisas juntas não são possíveis.
+- *Para a gerente:* `falha_na_partida.testes_novos` conta como novo todo `test_tem_que_barrar*` que não existia na partida. A
+  trava entrou em `.claude/settings.json` no `268c7e07` (11/12), antes do `e46be347` (12/12). O trabalho "Falha na partida"
+  daria "BARROU", e o formulário recusa (K21, D-1007). Trocar a partida para `61e86dcb` não resolve: lá ela também já estava
+  ligada. O nome da sugestão é `test_a_trava_dos_agentes_esta_ligada`, sem o começo `test_tem_que_barrar`. O commit que trocar o
+  nome cita de novo o nome antigo e a D-1062.
 
 ## Ressalvas
 
 - **A página demora mais para aparecer, e a memória máxima quase dobrou.** Os números estão em "O tempo e a memória". O Samuel
   decide depois de ver; no notebook do Kaique ninguém mediu.
+- O atraso da prova do Mover é de propósito, posto no desenho da página. A falha real, por lentidão, só foi vista no GitHub.
+- Na primeira vez que o programa abriu nesta cópia nova, a prova do Mover ficou minutos sem acabar, e eu a parei; na segunda, aos
+  40 segundos ainda estava começando. Nas mais de 25 seguintes levou poucos segundos. Parece ser o disco lendo tudo pela primeira
+  vez, com outro programa lendo o disco junto, mas não provei.
 - **Uma falha que não se repetiu:** `tests/test_promessas.py` deu 1 falha na primeira rodada no PC, e eu não tinha guardado o
   nome do teste. Rodei mais 3 vezes guardando tudo: 268 passam em cada uma. No GitHub também passam. Não sei qual foi
   nem por quê; nessa hora eu rodava outras conferências no PC.
@@ -588,7 +636,7 @@ Nas duas, nada muda no programa nem no PDF.
   chuvisco" não foram conferidos, como a ordem diz.
 - A imagem comparada é a que o programa entrega para gravar no PDF. Nos prints, conferi também o arquivo lido de volta: igual em
   19 de 21; no Preto e branco do Siebmacher 9 e 11, a diferença média é de no máximo 0,03 em 255.
-- Em `_tmp/antes` (fora do git) há o código de antes, com um atalho `modelos` para a pasta de verdade. Não apagar essa pasta
+- Na cópia de trabalho da ordem anterior, em `_tmp/antes` (fora do git), há o código de antes, com um atalho `modelos` para a pasta de verdade. Não apagar essa pasta
   inteira: tirar antes só o atalho.
 
 ## Commit
