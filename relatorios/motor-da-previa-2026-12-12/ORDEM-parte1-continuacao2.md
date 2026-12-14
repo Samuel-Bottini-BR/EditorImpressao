@@ -299,7 +299,7 @@ Completa: depois desta ordem, um agente novo confere a primeira parte inteira, c
   tela com o PDF, escreve os testes que faltam para as decisões, mede quanto tempo a página leva antes e depois, confere que o PDF
   dos projetos do Samuel não muda, apaga o que ficou sem uso, tira os prints das 7 páginas e entrega o relatório. A ordem
   anterior fica como parada, e esta a continua.
-- **Sim do Samuel:** esperando a aprovação dele a esta ordem
+- **Sim do Samuel:** D-1060
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte1` nos três formatos, com os tempos de antes e
