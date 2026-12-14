@@ -21,7 +21,7 @@ def test_nao_pode_barrar_o_gancho_pega_todas_as_ferramentas_conferidas():
     assert {"SessionStart", "SubagentStart"} <= set(dados["hooks"])
 
 
-def test_tem_que_barrar_a_trava_esta_ligada():
+def test_a_trava_dos_agentes_esta_ligada():
     """D-1062 (14/12/2026): a trava dos agentes fica ligada. Falha se a configuração do projeto faltar ou não tiver o
     gancho que confere a abertura de agente. Até 14/12 este teste cobrava o contrário (`..._nao_esta_ligada_ainda`)."""
     projeto = Path(__file__).resolve().parents[1] / ".claude" / "settings.json"

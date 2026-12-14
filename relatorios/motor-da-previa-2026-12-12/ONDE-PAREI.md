@@ -7,14 +7,10 @@ anteriores escreveram aqui e saiu está no git (`git show 61e86dcb:` deste arqui
 
 ## Andamento
 
-**PARADO em 14/12/2026, no item 2, esperando a resposta da pergunta do fim deste arquivo.** O item 1 está pronto. O teste do
-item 2 está escrito e provado como a ordem manda, mas com o nome que ela deu a entrega seria recusada. O item 3 não começou:
-não disparei a rodada do GitHub nem mexi no relatório `parte1`.
-
 Os itens desta ordem, com os mesmos números:
 
 - [x] 1. O teste do Mover espera a página chegar.
-- [ ] 2. O teste da trava cobra que ela esteja ligada.
+- [x] 2. O teste da trava cobra que ela esteja ligada.
 - [ ] 3. Conferir tudo e entregar.
 
 **A pergunta do agente anterior está respondida (D-1062):** os dois testes podem mudar.
@@ -37,9 +33,9 @@ atrasado de propósito (`parte1/atraso_do_mover.py`):
 
 O arquivo inteiro no PC: 13 passam.
 
-### O item 2: feito, menos o nome
+### O item 2, e a prova dele
 
-`test_tem_que_barrar_nao_esta_ligada_ainda` virou `test_tem_que_barrar_a_trava_esta_ligada`: falha se a configuração do projeto
+`test_tem_que_barrar_nao_esta_ligada_ainda` virou `test_a_trava_dos_agentes_esta_ligada`: falha se a configuração do projeto
 faltar ou não tiver o gancho que confere a abertura de agente. A prova (`parte1/prova_da_trava.py`) usa configurações de
 mentira numa pasta temporária; a de verdade só foi lida.
 
@@ -491,7 +487,9 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
   `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas`. Desfazer o Girar refaz essa página (ver
   "Ressalvas").
 - D-1058: a tabela das caixinhas e os 22 testes dela.
-- D-1062: "O item 1, e a prova dele" e "O item 2: feito, menos o nome", no Andamento; falta a resposta da pergunta.
+- D-1062: `tests/test_decisoes_mover.py::test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf` e
+  `tests/test_trava_ganchos_para_ligar.py::test_a_trava_dos_agentes_esta_ligada`; as provas estão em "O item 1, e a prova dele"
+  e "O item 2, e a prova dele".
 
 ## Testes
 
@@ -576,48 +574,15 @@ diferença foi de 2,1 a 2,6 s. A ordem manda só medir.
 
 ## Perguntas para o Samuel
 
-### 1. Posso dar outro nome ao teste que avisa se a trava dos agentes for desligada?
-
-**Do que se trata.** É um dos testes automáticos, não uma tela. É o segundo dos dois que você deixou mudar. Ele já está
-pronto: passa com a trava ligada e falha se alguém a desligar.
-
-**O que acontece hoje.** O problema é só o nome. A ordem mandou chamá-lo de "tem que barrar: a trava está ligada". No GitHub,
-todo teste novo que começa com "tem que barrar" é rodado também no código de antes do trabalho, e lá ele tem de falhar. É a
-prova de que o trabalho consertou alguma coisa. Este não falha lá: a trava foi ligada em 11/12, e o trabalho da prévia começou
-em 12/12. Com esse nome, a entrega da prévia seria recusada.
-
-**É defeito do programa?** Não. O programa e o PDF não têm nada com isso. É um choque entre o nome que a ordem deu e a
-conferência do GitHub.
-
-**A prova.** Rodei essa conferência aqui, só com este teste, no código de antes da prévia. Ela respondeu: "ERRADO: passa na
-partida: não prova o conserto".
-
-**O que você escolhe:** o nome do teste.
-
-- **A. Outro nome (a sugestão): "a trava dos agentes está ligada".** Ele continua avisando se a trava for desligada, e a entrega
-  passa. Falta só trocar o nome, rodar tudo no GitHub e entregar.
-- **B. Ficar com o nome da ordem.** A conferência do GitHub teria de mudar para aceitar este teste. Seria outro trabalho, com
-  outra aprovação sua, e a entrega da prévia esperaria por ele.
-- **C. Só comentário.**
-
-Nas duas, nada muda no programa nem no PDF.
-
-## Decisões procuradas antes de cada pergunta
-
-### 1. Posso dar outro nome ao teste que avisa se a trava dos agentes for desligada?
-
-- Procuradas: D-1062 (o teste pode mudar, "o nome do teste acompanha", sem dizer qual), D-1063 (a ordem, que escreve o nome),
-  D-1007 (o teste de conserto tem de falhar no código da partida), D-957 (o par "tem que barrar / não pode barrar") e D-605.
-- Por que ainda não está respondida: a ordem diz o nome, a partida da rodada (`e46be347`) e que no GitHub nada pode falhar; as
-  três coisas juntas não são possíveis.
-- *Para a gerente:* `falha_na_partida.testes_novos` conta como novo todo `test_tem_que_barrar*` que não existia na partida. A
-  trava entrou em `.claude/settings.json` no `268c7e07` (11/12), antes do `e46be347` (12/12). O trabalho "Falha na partida"
-  daria "BARROU", e o formulário recusa (K21, D-1007). Trocar a partida para `61e86dcb` não resolve: lá ela também já estava
-  ligada. O nome da sugestão é `test_a_trava_dos_agentes_esta_ligada`, sem o começo `test_tem_que_barrar`. O commit que trocar o
-  nome cita de novo o nome antigo e a D-1062.
+Nenhuma.
 
 ## Ressalvas
 
+- **O nome do teste da trava é diferente do escrito na ordem,** por resposta da gerente (14/12). A ordem dizia
+  `test_tem_que_barrar_a_trava_esta_ligada`. Todo teste novo que começa com `test_tem_que_barrar` roda no GitHub também no código
+  de antes do trabalho, e lá tem de falhar. Este passa lá: a trava foi ligada em 11/12, antes do motor. Com aquele nome a
+  entrega seria recusada (rodei essa conferência no PC, nas duas partidas: "passa na partida: não prova o conserto"). Por isso a
+  conferência do GitHub não roda este teste no código de antes; a prova dele é a tabela do item 2. O que ele cobra é o da ordem.
 - **A página demora mais para aparecer, e a memória máxima quase dobrou.** Os números estão em "O tempo e a memória". O Samuel
   decide depois de ver; no notebook do Kaique ninguém mediu.
 - O atraso da prova do Mover é de propósito, posto no desenho da página. A falha real, por lentidão, só foi vista no GitHub.

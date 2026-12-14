@@ -16,7 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
 ARQUIVO = "tests/test_trava_ganchos_para_ligar.py"
-ANTIGO, NOVO = "test_tem_que_barrar_nao_esta_ligada_ainda", "test_tem_que_barrar_a_trava_esta_ligada"
+ANTIGO, NOVO = "test_tem_que_barrar_nao_esta_ligada_ainda", "test_a_trava_dos_agentes_esta_ligada"
 
 
 def configuracoes() -> dict[str, str | None]:
