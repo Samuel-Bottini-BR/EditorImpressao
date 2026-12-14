@@ -26,8 +26,8 @@ página chegar. A trava dos agentes fica ligada, e um teste avisa se ela for des
   página guardada ficou velha e que a nova chegou), já tratados na página grande pelas ordens anteriores.
 
 ## Pode mexer
-- `tests/test_decisoes_mover.py` — só a função `test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf`
-- `tests/test_trava_ganchos_para_ligar.py` — só a função `test_tem_que_barrar_nao_esta_ligada_ainda` e a explicação do alto do arquivo
+- `tests/test_decisoes_mover.py` — só a função test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf
+- `tests/test_trava_ganchos_para_ligar.py` — só a função test_tem_que_barrar_nao_esta_ligada_ainda e a explicação do alto do arquivo
 - `relatorios/motor-da-previa-2026-12-12/ONDE-PAREI.md`
 - `relatorios/motor-da-previa-2026-12-12/parte1.md`
 - `relatorios/motor-da-previa-2026-12-12/parte1.html`
