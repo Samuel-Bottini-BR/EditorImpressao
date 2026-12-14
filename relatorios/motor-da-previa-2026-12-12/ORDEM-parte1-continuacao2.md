@@ -309,3 +309,4 @@ ramo `motor-da-previa-parte1-continuacao2-2026-12-14`.
 
 **Pode:** 14/12/2026 — D-1060 — texto 44cab70144e7 — selo d47e72ac6f2a
 **Aberta:** 14/12/2026 12:16 — selo 5059ba7d6ef7
+**Parada:** 14/12/2026 — D-1061

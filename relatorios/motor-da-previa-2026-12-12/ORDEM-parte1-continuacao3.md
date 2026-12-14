@@ -135,27 +135,27 @@ aparecer, antes e depois; e os prints das 7 páginas.
 - **Esforço:** alto
 
 ## Decisões
-- D-064
-- D-473
-- D-546
-- D-574
-- D-582
-- D-586
-- D-588
-- D-605
-- D-621
-- D-649
-- D-659
-- D-667
-- D-1041
-- D-1045
-- D-1046
-- D-1048
-- D-1049
-- D-1050
-- D-1052
-- D-1053
-- D-1058
+- D-064: "não precisa do mostrado como sai no pdf, é só colocar uma bolinha de carregamento, pode ter uma pro livro inteiro e outra para a pagina que estamos, quando passsamos o mouse em cima mostra a mensagem de porcentagem e quantas paginas carregaram já." · `pr-tela-engana` "Está pior"
+- D-473: (escolha da gerente, D-014) apoiada na mais recente, D-066 (23/10): "precisamos que o pdf saia que nem está na tela"; e D-064 (22/10)
+- D-546: (escolha da gerente, D-014; etapa 5) apoiada em D-473
+- D-574: Sessão 2 dos testes, 2-10: "eu deveria conseguir ver o livreto pronto aqui nessa tela para que eu possa ver se ficou certo, quero tres opções, e eu queria conseguir na hora de processa o livro já poder transformar ele em livreto." · 29/10: "quando mostra para fazer os cadernos lá na parte de fazer caderno tem que ter um botão para ver como vai ficar o caderno." · 31/10, Central: escolheu "Opção 1: as folhas como saem da impressora, frente e verso" · "Não gostei da tela que mostra o livreto, podemos mudar depois, deixe anotado na lista de espera. vou escolher a 1, mas não gostei muito, tem como olha como outros aplicativos fazem isso porque eu não gostei muito." · 31/10, ao organizar a lista (print da etapa 7 "Montar cadernos" do Automático): "Ele vai aparecer quando estiver na aba do montar caderno como no print que eu mandei, quando a pessoa for nessa aba ela vai poder ver, tem outro lugar além do automatico hoje que dá para montar caderno e ver ele de outras formas? se não tiver pode dar sugestões." · pergunta: "mostrar as folhas do livreto nos três lugares (etapa 7 do Automático, painel "Montar cadernos" e "Montar para imprimir")?" → "Sim, mas no caso, eu estou falando em tela grande, pois no painel automatico, vamos conseguir ver ele só se clicarmos na opção de montar cadernos e lá se apertarmos em ver tela grande abriremos o tela grande que já temos mas para versão de caderno." · 02/11, construtor da tela grande: a etapa 7 monta no tamanho do scan (D-314), a A4 só no "Montar para imprimir"; prints A (A4) × B (tamanho do scan) com o Gradus → "mostra como no scan, pois eu vou querer ver como vai ficar impresso quando eu estiver no margens né." · 02/11, outras respostas: caixinha da etapa 7 desmarcada mostra as folhas → "sim"; painel "Montar cadernos" abre a janela grande na etapa 7 → "sim"; etapa 6 aberta mostra folhas → "etapa 6 e não"; abre sempre na folha 1 → "b"; zoom de baixo some, zoom no "tela cheia" → "3. sim"; "Folha N de M" troca na hora ao apertar a seta (etapa 7 e "Montar para imprimir") → "já troca"
+- D-582: "depois de rodar o automatico, quando eu tento escolher outro filtro para uma folha só, ele joga o filtro em cima do filtro que já tinha sido aplicado, e quando eu escolho outro filtro ainda, ele nem mostra a mudança em tela mesmo eu estando na opção antes e depois."
+- D-586: "A" (pergunta no chat sobre como a D-583 aparece na tela: "A — Uma caixinha no painel "Filtro da página", logo abaixo das figurinhas dos filtros: "Respeitar as gravuras achadas". De início vem ligada, que é como funciona hoje. Desligada, o filtro vale na página inteira [...]. Vale com o "Aplicar em: só nesta / todas / daqui em diante" que já existe no painel.")
+- D-588: "onde está a opção que deixa só cinza e branco ,essa parece que está dando um negativo" (capa do *Na escola de Jesus*, Preto e branco, "Respeitar as gravuras achadas" desmarcada) · pergunta no chat: "pôr no painel Filtro uma escolha \"gravura em tons de cinza\", para você mandar a figura achada sair cinza mesmo quando o programa errar o tipo dela. Quer isso?" · "beleza, vamos deixar esse problema para resolver logo após terminamos os que nós propomos a fazer, o programa está mudando de efeito como deveria" · 31/10: "mas se ele confundiu a gravura no automatico na capa, ele não vai confundir de novo, olhando só aquela pagina?" · "Quer que esse item suba na lista?" → "sim" · 31/10, ao organizar a lista: "ok" (item 5) · 01/11, depois de tentar o cinza de hoje: "está muito confuso e não deu certo, coloque um agente para fazer isso" · pergunta: "Uma caixinha "Gravuras em tons de cinza" no Preto e branco. Ela fica no painel Filtro, na tela cheia dos filtros e no "Limpar a folha" do Automático. Marcada, toda gravura achada sai cinza, mesmo quando o programa acha que é um enfeite [...]. Ela segue o "Aplicar em" [...]. Pode ser assim?" → "ok"
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-621: “Segundo eu quero um botão para desfazer ajustes em uma pagina só, por exemplo, vamos supor que eu passei o automatico e só uma pagina veio com defeito, e eu gostaria de tirar algumas etapas que foram feitas somente com ela, eu quero poder clicar e falar quais coisas eu quero que sejam tirar, porque geralmnete quando a pagina já foi dividida, ela está certa e se eu juntar uma pagina na outra, a outra pagina que está certa vai voltar a ser uma junto com a que está errada e eu vou ter que refazer o processo em duas, e eu quero fazer só em uma.” · proposta de botão com janelinha → “não, acho que pode ser mais simples, com o botão direito clicando na pagina eu posso escolher a opção desfazer tudo, ou poderia ter uma ferramenta desfazer né? agora me de sugestões por favor” · A (botão direito), B (ferramenta), C (só desfazer tudo) → “na opçaão A eu vou conseguir desselecionar coisas ou selecionar coisas?” · A1 (um clique tira uma coisa) ou A2 (caixinhas) → “A2”
+- D-649: Central, `k0711-miniatura-pdf` (a miniatura mostrava o título no lugar e o PDF saía sem ele): "Consertar" · "Isso é um erro grave. O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada no preview ."
+- D-659: Chat, teste da página 8 (prints 01 e 02 da sessão 4): "acabei de achar um problema no filtro preto e branco, todas aquelas mudanças que a gente tinha feito [...] respeitar gravura e tudo mais no manual não está funcionando, isso é um grande erro" · à pergunta "a Respeitar as gravuras achadas também deve procurar sozinha num livro sem o Automático?": "1- ele vai procurar a gravura quando eu selecionar a opção ali no filtro né? e ai se eu selecionar para o livro todo ou para varias paginas, ele vai procurar nas paginas especificas, não precisa procurar em todas." e "2- No caso de a opção ter sido selecionada sim, vai procuar na pagina que está ou nas paginas que foram selecionadas entendeu?" · esclarecimento, 09/11: "se estamos no manual e eu estou fazendo ajustes em uma pagina, ele vai procurar só naquela pagina se eu optar para que ele faça aquele ajuste em varias paginas ai sim o programa vai ler as outras paginas, entendeu? isso para as duas opções."
+- D-667: Chat, sobre a D-662 ter sido feita só no "todas as folhas" (a gerente perguntou só desse item; "daqui em diante", "só as pares" e "só as ímpares" precisaram de outra pergunta, D-666, como já tinha acontecido com a D-640/D-645): "a pergunta é, quando eu mandei fazer, porque o gerente não fez em tudo?" · "Você devia ter mandado ele mudar a ferramenta, se mudou a ferramenta, muda em todos os lugares."
+- D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
+- D-1045: Chat 12/12, depois de "como assim a previa é uma pagina diminuida, não é isso um dos motivos de estar dando diferença?", "como assim, sem refazer o filtro?" e "mas tu disse que ia mostrar a pagina real sem refazer o filtro", e da explicação de que a prévia mostra sempre a página pronta (já com o filtro, no tamanho do PDF), de longe ou com zoom: "ok, tá concordo com isso"
+- D-1046: Chat 12/12, à pergunta do que a tela mostra enquanto a página pronta não chega (A: uma imagem rápida, feita na página pequena, trocada depois; B: a página como estava antes do clique, com a bolinha girando): "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?"
+- D-1048: Chat 12/12, depois de ver as 7 páginas (prévia x PDF) e dizer "a maioria o pdf sai melhor que a visão de antes né": "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade, hoje já estamos com uma qualiadade boa de previa" · corrigindo a última palavra: "de pdf***"
+- D-1049: Chat 12/12, respondendo a pergunta 1 do plano do motor: "1- Pode tirar o botão 'Qualidade da prévia' da barra de baixo?  pode"
+- D-1050: Chat 12/12, depois de "isso não vai estar criando uma conta sozinha ali?", "mas você vai refazer a imagem inteira só porque girou?" e "eles fazem assim ?", à pergunta "Fazemos o Girar como o ScanTailor: vira na hora, e o motor refaz a página por trás?": "ok, e agora o faltou para eu escolher"
+- D-1052: Chat 12/12: "então vamos fazer a mudanças só aonde, se não tiver regua agora? mas a regua faz parte do motor né? se não ela vai ficar fazendo uma contagem sozinha ainda?" · à pergunta de quando a régua atualiza (a cada parada do dedo, ou só quando solta): "a cada parada do dedo, se eu mover tem que mudar gradualmente" · sobre não saber ainda o tempo: "olha se outros programas conseguem fazer isso de forma rapida, está em descobrir como fazer de forma rapida, enfim, vamos fazer a mudança se ficar lento a gente tenta melhorar"
+- D-1053: Chat 12/12, depois de "e a parte de sempre refazer toda a conta sempre que tiver uma mudança como ficou?" e "e o historico não vai ser afetado nisso?"; às três coisas acrescentadas ao plano (guardar a folha aberta; guardar a página com o filtro pronto antes do mover; desfazer, refazer e o Histórico não jogarem fora as páginas prontas): "ok" · à pergunta "Você aprova o plano do motor?": "ok"
+- D-1058: Chat 14/12, depois de "onde estamos" e da explicação de que o agente só tinha comparado a tela com o PDF trocando o filtro, quase sem ligar as caixinhas, à pergunta "Posso incluir na ordem que o agente ligue cada caixinha dos filtros, uma por uma, e compare a tela com o PDF?": "Sim"
 
 ## O que já está escolhido e testado
 - O que os 16 testes cobram, que continua igual: cada filtro escolhido depois do Automático aparece na tela (D-582); as
@@ -168,7 +168,37 @@ aparecer, antes e depois; e os prints das 7 páginas.
 - Todos os outros testes de `tests/`, sem mudar nenhum fora da lista acima (D-605).
 
 ## Erros possíveis deste serviço
-- a preencher pelo montar
+- E01: Decisão anotada e não construída, ou feita só na aparência
+- E02: O agente acrescentou o que não foi pedido, ou mudou o que você decidiu
+- E03: O que o Kaique escolheu não vale (caixinha desmarcada roda, ou volta marcada)
+- E04: Conserto só no lugar do defeito (a mesma ferramenta faz diferente em outro lugar)
+- E05: A mesma conta ou lista escrita em mais de um lugar, que fica diferente
+- E06: Conta ou decisão feita na tela, em vez do processamento
+- E07: Desvio por caso ("se veio de tal lugar, faz diferente")
+- E09: Código que ninguém usa
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E12: Teste que confere o texto e não o que acontece, ou que usa peça de mentira
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E17: O novo estragou o que já funcionava
+- E18: Tela, miniatura, prévia e PDF saem diferentes
+- E19: Velocidade medida do jeito errado
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C1-ag-1: Mudar o programa para um teste antigo passar, em vez de perguntar
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/implementador.md`
