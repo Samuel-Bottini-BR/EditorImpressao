@@ -26,9 +26,11 @@ class Atraso:
     """Ajuda do pytest: cada desenho da pagina demora `segundos` a mais."""
 
     def __init__(self, segundos: float) -> None:
+        """Guarda quanto atrasar."""
         self.segundos = segundos
 
     def pytest_collection_finish(self) -> None:
+        """Com o arquivo de teste ja lido, troca o desenho que a tela usa por um que espera antes de desenhar."""
         import ui.tarefas as tarefas
 
         fazer = tarefas.renderizar_pagina
@@ -52,6 +54,7 @@ def _o_arquivo(commit: str) -> tuple[Path, list[str]]:
 
 
 def main() -> int:
+    """Roda o teste quantas vezes pedirem, cada uma num processo novo, e conta as que passaram."""
     p = argparse.ArgumentParser()
     p.add_argument("--atraso", type=float, default=1.5)
     p.add_argument("--vezes", type=int, default=1)

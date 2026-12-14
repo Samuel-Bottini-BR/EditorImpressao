@@ -50,6 +50,7 @@ def rodar(fonte: bytes, teste: str, configuracao: str | None) -> str:
 
 
 def main() -> None:
+    """Mostra, de cada configuracao, o resultado do teste como estava e do acertado."""
     antigo = subprocess.run(["git", "show", f"61e86dcb:{ARQUIVO}"], cwd=RAIZ, capture_output=True, check=True).stdout
     for nome, texto in configuracoes().items():
         print(f"{nome}\n  como estava: {rodar(antigo, ANTIGO, texto)}\n  acertado: "

@@ -94,6 +94,19 @@ ponto por ponto.** Clicando de novo, a página volta igual.
 As páginas usadas: Palatino 5 e Horas 26 (endireitada, cortada, limpa, com a procura de gravuras) e Opus Majus 3 (endireitada,
 limpa, com a procura). As listas do painel e o número do "Tirar o chuvisco" não foram conferidos.
 
+## Os testes automáticos
+
+**Todos passam.** São 7.415 testes, rodados em 14/12 num computador da internet. Outros 155 não rodaram
+naquele computador, como nas rodadas de antes. Na mesma rodada, um programa fez 370 ações nos botões das telas, sem nenhuma falha.
+
+Antes dessa rodada, dois testes antigos foram acertados, com a sua permissão. O programa não mudou por causa deles:
+
+- **O da ferramenta Mover.** Ele corta a página, arrasta o texto e confere se o PDF sai como a tela mostra. Às vezes falhava num
+  computador lento, porque arrastava antes de a página cortada aparecer. Agora ele espera. Com a página atrasada de propósito,
+  o teste de antes falhou 4 vezes em 4, e o de agora passou 10 vezes em 10.
+- **O da trava dos agentes.** É a trava que confere o trabalho dos agentes. O teste ainda cobrava que ela estivesse desligada. Agora
+  ele avisa se alguém a desligar.
+
 ## O que ainda não muda
 
 Os cartões e as figurinhas dos filtros, os filtros em tela cheia, o "Ver de perto", o Automático, o caderno, as miniaturas e

@@ -175,6 +175,30 @@ diminuída por essa mesma função, sem cópia da conta.
 
 Os caminhos, com a função de cada um, estão em "Caminho e função".
 
+## O que pode falhar e o que o programa faz
+
+Não se aplica: nada aqui pede coisa ao Windows; a tela e o PDF desenham com as mesmas peças de antes do motor.
+
+## Cada proteção e o teste que falha sem ela
+
+- A página de antes fica na tela, com a bolinha, até a nova chegar:
+  `tests/test_motor_da_previa_na_tela.py::test_tem_que_barrar_d1046_a_pagina_de_antes_fica_ate_a_nova_chegar`.
+- O PDF nunca usa o que a tela guardou: `tests/test_decisoes_motor_da_previa.py::test_d1048_o_pdf_nunca_usa_os_guardados_da_tela`.
+- A trava dos agentes fica ligada: `tests/test_trava_ganchos_para_ligar.py::test_a_trava_dos_agentes_esta_ligada`.
+
+## De onde vem cada dado que a conferência usa
+
+- *O teste do Mover:* o lugar do texto na tela vem do que a ferramenta Mover desenhou; o do PDF, do arquivo gerado, aberto de
+  novo e medido no preto. Que a página chegou, vem do que a tela guardou para a página como ela está agora e do fim do
+  "atualizando...".
+- *O teste da trava:* o arquivo `.claude/settings.json` da própria cópia, lido pela mesma função que a trava usa para saber se
+  está ligada.
+- *A tela contra o PDF:* a imagem que a tela mostra e a página desenhada do começo, na resolução do PDF, sem os guardados.
+
+## Perguntas do Windows que o Samuel vê
+
+- 0: nenhuma. Tudo rodou escondido.
+
 ## Caminho e função
 
 | caminho | função |
@@ -193,20 +217,52 @@ e `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d649_a_pagina_mov
 
 ## O que li da peça de fora e onde
 
-- Não se aplica: nenhuma peça de fora nova entrou nesta ordem; o programa não mudou, só testes, provas e relatório.
+- Não se aplica: nenhuma biblioteca nem peça de fora nova entrou na primeira parte; nesta ordem só mudaram testes, provas e
+  relatório.
 
 ## O que foi feito
 
-A primeira parte do motor da prévia foi provada e relatada: um teste para cada decisão do Samuel sobre ele, o tempo e a memória
-antes e depois, o PDF dos projetos dele sem diferença, a lista do código sem uso e os prints das 7 páginas. Nenhuma linha do
-programa (`core/`, `ui/`) mudou nesta ordem.
+**A primeira parte inteira:** a página grande da tela passou a ser a página do PDF, desenhada pela mesma função e só diminuída
+para mostrar. Cada decisão do Samuel sobre isso tem o seu teste; o tempo e a memória foram medidos, antes e depois; o PDF não
+mudou; e há os prints das 7 páginas.
+
+**Nesta ordem:** os dois testes antigos que o Samuel deixou mudar, a rodada inteira e esta entrega. Nenhuma linha do programa
+(`core/`, `ui/`) mudou.
 
 ## Arquivos criados ou alterados
 
+Nesta ordem:
+
+- `tests/test_decisoes_mover.py`
+- `tests/test_trava_ganchos_para_ligar.py`
+
+Nas ordens anteriores da primeira parte, desde `e46be347`:
+
+- `core/motor_da_pagina.py`
+- `core/pipeline.py`
+- `ui/desfazer_nesta_pagina.py`
+- `ui/janela_principal.py`
+- `ui/tarefas.py`
+- `ui/tela_conferir.py`
+- `ui/widgets/paginas_lado_a_lado.py`
 - `tests/test_decisoes_motor_da_previa.py`
 - `tests/test_motor_da_previa.py`
 - `tests/test_motor_da_previa_na_tela.py`
-- `tests/test_decisoes_mover.py` e `tests/test_trava_ganchos_para_ligar.py` (nesta ordem)
+- `tests/test_decisoes_9b2.py`
+- `tests/test_decisoes_caderno_tela_grande.py`
+- `tests/test_decisoes_desfazer_pagina.py`
+- `tests/test_decisoes_filtro_automatico.py`
+- `tests/test_decisoes_gravura_a_mao.py`
+- `tests/test_decisoes_gravuras_cinza.py`
+- `tests/test_decisoes_painel_livro.py`
+- `tests/test_decisoes_respeitar_gravuras.py`
+- `tests/test_marcacao_por_tras.py`
+- `tests/test_para_revisar_na_tela.py`
+- `tests/test_promessas.py`
+- `tests/promessas/promessas.md`
+
+Nas duas:
+
 - `relatorios/motor-da-previa-2026-12-12/` (este arquivo, `parte1.md`, `parte1.html`, `parte1.pdf` e `parte1/`)
 
 ## Os 16 testes
@@ -493,10 +549,16 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
 
 ## Testes
 
-**GitHub, o conjunto inteiro, com a partida `e46be347`: a primeira rodada só teve a falha esperada; a segunda teve duas a mais.**
+**GitHub, o conjunto inteiro, com a partida `e46be347`:**
+
+- Rodada 49411584758, no commit `05cd39b9` (os dois testes acertados): 7.415 passam, 155 pulados e **nenhuma falha**. Os botões:
+  370 ações, nenhuma falha. Porteiro: conferido. "Falha na partida": passou (os 9 testes "tem que barrar" falham no código de
+  antes do motor, cada um por uma conferência).
+
+As rodadas das ordens anteriores:
 
 - Rodada 49397676419, no commit `61e86dcb`, a última da ordem anterior: 7.414 passam, 155 pulados e 1 falha, a
-  `test_tem_que_barrar_nao_esta_ligada_ainda`. Esta ordem ainda não disparou a dela.
+  `test_tem_que_barrar_nao_esta_ligada_ainda`.
 - Rodada 49391866618, no commit `be397957` (o mesmo programa e os mesmos testes da de baixo; só o relatório mudou): 7.411
   passam, 155 pulados e **3 falhas**: a esperada; a da régua, um teste meu que dependia da velocidade da máquina, já acertado
   (ver "O teste da régua"); e um teste antigo do Mover, que é a pergunta.
@@ -504,7 +566,10 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
   `test_tem_que_barrar_nao_esta_ligada_ainda`, que já falhava antes do motor. Os botões: 370 ações, nenhuma falha. "Falha na
   partida": passou (os 9 testes "tem que barrar" falham no código de antes do motor, cada um por uma conferência).
 
-**No PC, um arquivo por vez,** os 14 arquivos de teste que mudaram desde antes do motor:
+**No PC, um arquivo por vez, nesta ordem:** `tests/test_decisoes_mover.py`, 13 passam; `tests/test_trava_ganchos_para_ligar.py`, 2
+passam.
+
+**No PC, um arquivo por vez, nas ordens anteriores:** os 14 arquivos de teste que mudaram desde antes do motor:
 
 | arquivo | resultado |
 |---|---|
@@ -525,11 +590,14 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
 
 ## Testes com peça de mentira
 
-- `parte1/prova_da_trava.py` usa configurações de mentira da trava, como a ordem manda; a prova de verdade é o mesmo teste passar
-  com a configuração de hoje.
-- Fora ela, nenhum: nenhum teste novo finge o Windows, o disco, a rede ou outro programa. Dois deles espiam uma função do programa (o
-  filtro e o escritor do PDF), e ela roda de verdade. O `test_d473_d064...`, mudado na primeira ordem, troca o desenho da página
-  por um quadrado para poder segurar a espera; a prova com o desenho de verdade são as caixinhas e os prints.
+- `tests/test_decisoes_9b2.py::test_d473_d064_a_tela_troca_pela_imagem_do_pdf_e_a_bolinha_da_pagina`, mudado na primeira ordem:
+  troca o desenho da página por um quadrado, para segurar a espera. Prova de verdade: as 22 caixinhas e os 21 prints, com o
+  desenho do programa.
+- `tests/test_trava_ganchos_para_ligar.py::test_a_trava_dos_agentes_esta_ligada`: só a prova dele (`parte1/prova_da_trava.py`) usa
+  configurações de mentira, como a ordem manda. Prova de verdade: o teste passa com a configuração de hoje, e a trava ligada
+  barrou dois comandos meus em 14/12, por saírem da minha cópia.
+
+Os outros testes novos não fingem o Windows, o disco, a rede nem outro programa.
 
 ## Máquina ou olho
 
@@ -603,6 +671,11 @@ Nenhuma.
   19 de 21; no Preto e branco do Siebmacher 9 e 11, a diferença média é de no máximo 0,03 em 255.
 - Na cópia de trabalho da ordem anterior, em `_tmp/antes` (fora do git), há o código de antes, com um atalho `modelos` para a pasta de verdade. Não apagar essa pasta
   inteira: tirar antes só o atalho.
+
+- *Para quem conferir desde o `e46be347`:* a conferência de "teste antigo mudado" aponta os 12 testes da primeira ordem, porque
+  os commits dela não citam os nomes. A autorização está em `ORDEM-parte1.md`, que o Samuel aprovou (D-1054) e que nomeia os 12.
+  Desde a partida desta ordem, ela não aponta nada. A de "função sem explicação" aponta funções pequenas das ordens anteriores,
+  em `core/`, `ui/` e testes: esta ordem não deixa mexer nelas.
 
 ## Commit
 
