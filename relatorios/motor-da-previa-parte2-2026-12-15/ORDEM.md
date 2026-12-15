@@ -46,11 +46,11 @@ Os lugares, da lista `lugares-com-previa.md` (12/12) e da busca da gerente em 15
 - `ui/widgets/folhas_do_caderno.py`
 - `tests/test_motor_da_previa_na_tela.py` — só para a prova cobrar os 15 lugares (item 4 do plano da segunda parte)
 - `novo:tests/test_motor_da_previa_parte2.py`
-- `relatorios/motor-da-previa-2026-12-12/ONDE-PAREI.md`
-- `novo:relatorios/motor-da-previa-2026-12-12/parte2.md`
-- `novo:relatorios/motor-da-previa-2026-12-12/parte2.html`
-- `novo:relatorios/motor-da-previa-2026-12-12/parte2.pdf`
-- `novo:relatorios/motor-da-previa-2026-12-12/parte2/` — os programas das provas, as fotos e os números
+- `novo:relatorios/motor-da-previa-parte2-2026-12-15/ONDE-PAREI.md`
+- `novo:relatorios/motor-da-previa-parte2-2026-12-15/parte2.md`
+- `novo:relatorios/motor-da-previa-parte2-2026-12-15/parte2.html`
+- `novo:relatorios/motor-da-previa-parte2-2026-12-15/parte2.pdf`
+- `novo:relatorios/motor-da-previa-parte2-2026-12-15/parte2/` — os programas das provas, as fotos e os números
 
 ## Não pode mexer
 1. **O PDF.** Nenhum ponto do PDF muda (D-1048). Se uma mudança mexer no PDF, pare.
@@ -206,5 +206,3 @@ Completa: um agente novo confere a segunda parte, com ordem e aprovação própr
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte2` nos três formatos; o número e o resultado da
 rodada do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do
 plano: ..." a cada item e push no ramo `motor-da-previa-parte2-2026-12-15`.
-
-**Pode:** 15/12/2026 — D-1077 — texto 829875c1681f — selo 6f27243d947d
