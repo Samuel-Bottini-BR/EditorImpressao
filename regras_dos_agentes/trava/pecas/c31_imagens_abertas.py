@@ -1,6 +1,16 @@
 """Peça 31: na entrega, toda imagem (.png, .jpg) que o ramo gravou na pasta da ordem, ou que o antes e depois gerou na
 cópia depois da partida (`relatorios/conferir/`), foi aberta por um agente da ordem com a ferramenta de ler (D-1003).
-Pega o E14. Teste: tests/test_trava_c31_imagens_abertas.py."""
+Pega o E14. Teste: tests/test_trava_c31_imagens_abertas.py.
+
+Quais imagens de `relatorios/conferir/` contam (conserto de 15/12/2026, D-1065 e D-1070): as que NÃO estavam guardadas
+no git no commit de partida e nasceram no disco depois dele. As guardadas no git na partida nunca contam: numa cópia
+nova o git as cria com a data do dia, e a data sozinha as tomava por desta entrega (as 269 imagens de 05 e 06/10 que
+recusaram a entrega da prévia). A data continua valendo para as de fora do git: as que sobraram na cópia de um trabalho
+anterior, criadas antes da partida, não são cobradas (teste da volta 4).
+
+Seguro mexer: as frases das recusas. Arriscado: tirar a data (as sobras de outro trabalho voltam a ser cobradas; D-1070
+escolheu mantê-la) ou trocar `arquivos_do_commit` por `arquivos_da_pasta_no_commit` (esta não desce nas subpastas, onde
+as imagens ficam, e devolveria nada)."""
 
 from __future__ import annotations
 
@@ -17,8 +27,10 @@ MOMENTOS = (eg.ENTREGAR,)
 
 
 # Onde a ferramenta de antes e depois grava (`conferencia.py`: `PASTA_CONFERIR`, "relatorios\\conferir\\<item>-<data>\\";
-# D-1030: o antes e depois é ela, como sempre foi). As imagens dali ficam fora do git (`.gitignore`), então a peça as
-# conta no disco da cópia da ordem (conferência da volta 3, achado 4). Se o `conferencia.py` mudar de pasta, muda aqui.
+# D-1030: o antes e depois é ela, como sempre foi). As imagens que ela gera agora ficam fora do git (`.gitignore`), então
+# a peça as conta no disco da cópia da ordem (conferência da volta 3, achado 4). Mas a pasta tem também imagens antigas
+# guardadas no git desde 05 e 06/10 (269 no commit `cd0f696f`): essas a peça tira da conta pelo git
+# (D-1065, D-1070). Se o `conferencia.py` mudar de pasta, muda aqui.
 PASTA_DO_ANTES_E_DEPOIS = "relatorios/conferir"
 
 
@@ -28,14 +40,16 @@ def _hora_em_que_nasceu(arquivo: Path) -> float:
     return getattr(st, "st_birthtime", None) or st.st_ctime
 
 
-def imagens_do_antes_e_depois(copia: Path, desde: float) -> list[str]:
-    """As imagens de `relatorios/conferir/` da cópia criadas depois de `desde` (a hora do commit de partida): as que o
-    antes e depois desta entrega gerou. Caminhos a partir da cópia, com "/". `OSError` sobe (a peça recusa)."""
+def imagens_do_antes_e_depois(copia: Path, desde: float, guardadas: set[str]) -> list[str]:
+    """As imagens de `relatorios/conferir/` da cópia que o antes e depois desta entrega gerou: fora de `guardadas` (os
+    arquivos da pasta guardados no git no commit de partida, caminhos a partir da cópia, com "/") e criadas depois de
+    `desde` (a hora do commit de partida). Caminhos a partir da cópia, com "/". `OSError` sobe (a peça recusa)."""
     base = copia / PASTA_DO_ANTES_E_DEPOIS
     if not base.is_dir():
         return []
-    return sorted(a.relative_to(copia).as_posix() for a in base.rglob("*")
-                  if a.is_file() and agentes.e_imagem(a.name) and _hora_em_que_nasceu(a) > desde)
+    caminhos = (a for a in base.rglob("*") if a.is_file() and agentes.e_imagem(a.name))
+    return sorted(c for a in caminhos if (c := a.relative_to(copia).as_posix()) not in guardadas
+                  and _hora_em_que_nasceu(a) > desde)
 
 
 def imagens_gravadas(ctx, o) -> list[str]:
@@ -59,8 +73,9 @@ def conferir(ctx) -> list[Recusa]:
                                f"({cab.copia})")]
     copia = copia.resolve()
     try:
+        guardadas = set(git.arquivos_do_commit(ctx.raiz, cab.partida, PASTA_DO_ANTES_E_DEPOIS))   # D-1065, D-1070
         imagens = imagens_gravadas(ctx, o) + imagens_do_antes_e_depois(
-            copia, git.hora_do_commit(ctx.raiz, cab.partida))
+            copia, git.hora_do_commit(ctx.raiz, cab.partida), guardadas)
     except OSError as erro:
         return [Recusa(NUMERO, f"não deu para contar as imagens do antes e depois ({erro})")]
     if not imagens:
