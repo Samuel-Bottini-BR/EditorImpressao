@@ -293,3 +293,14 @@ def descrever(estado: dict, filtro_pedido: str) -> str:
             mud.append(("marcada: " if s == "On" else "desmarcada: ") + n)
     return filtro_pedido + (" + " + ", ".join(mud) if mud else " (caixinhas de fábrica)") + \
         f" [painel: {estado['ajuste']}]"
+
+
+def comparar_rodada(prefixo: str, pdf: str, paginas) -> list[dict]:
+    """Compara de novo cada print `prefixo-pN` com a página N do PDF (o registro é lido a cada página)."""
+    out = []
+    for n in paginas:
+        r = comparar_com_pdf(f"{prefixo}-p{n}", pdf)
+        out.append(r)
+        print(prefixo, n, r["resultado"], r["pct"], r.get("pct_com_tracos_de_1_ponto"), r["encaixe"],
+              r["manchas"][:3], flush=True)
+    return out

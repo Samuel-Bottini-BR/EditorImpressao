@@ -703,7 +703,32 @@
   ],
   "segundos_ate_parar": 0.99,
   "hora": "14:26:49",
-  "a_caixinha_mudou_a_tela_pct": 0.106
+  "a_caixinha_mudou_a_tela_pct": 0.106,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.2589,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    934
+   ],
+   "tamanho_pdf": [
+    1239,
+    1634
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.972,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB1-p1.jpg",
+   "pdf": "cB1-caixinhas.pdf"
+  }
  },
  "rB1-p2": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB1-p2.png",
@@ -726,7 +751,32 @@
   ],
   "segundos_ate_parar": 1.0,
   "hora": "14:27:20",
-  "a_caixinha_mudou_a_tela_pct": 67.402
+  "a_caixinha_mudou_a_tela_pct": 67.402,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.3327,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    937
+   ],
+   "tamanho_pdf": [
+    1250,
+    1654
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9795,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB1-p2.jpg",
+   "pdf": "cB1-caixinhas.pdf"
+  }
  },
  "rB1-p3": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB1-p3.png",
@@ -749,7 +799,32 @@
   ],
   "segundos_ate_parar": 1.02,
   "hora": "14:27:51",
-  "a_caixinha_mudou_a_tela_pct": 0.0
+  "a_caixinha_mudou_a_tela_pct": 0.0,
+  "comparacao": {
+   "pct": 0.0012,
+   "pct_com_tracos_de_1_ponto": 0.5641,
+   "pontos": 4,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    482
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9323,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB1-p3.jpg",
+   "pdf": "cB1-caixinhas.pdf"
+  }
  },
  "rB1-p4": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB1-p4.png",
@@ -772,7 +847,32 @@
   ],
   "segundos_ate_parar": 1.01,
   "hora": "14:28:21",
-  "a_caixinha_mudou_a_tela_pct": 13.073
+  "a_caixinha_mudou_a_tela_pct": 13.073,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0906,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    485
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9682,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB1-p4.jpg",
+   "pdf": "cB1-caixinhas.pdf"
+  }
  },
  "rB1-p5": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB1-p5.png",
@@ -795,7 +895,32 @@
   ],
   "segundos_ate_parar": 1.48,
   "hora": "14:28:52",
-  "a_caixinha_mudou_a_tela_pct": 16.415
+  "a_caixinha_mudou_a_tela_pct": 16.415,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0118,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    503
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9687,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB1-p5.jpg",
+   "pdf": "cB1-caixinhas.pdf"
+  }
  },
  "rB1-p6": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB1-p6.png",
@@ -818,7 +943,32 @@
   ],
   "segundos_ate_parar": 1.0,
   "hora": "14:29:23",
-  "a_caixinha_mudou_a_tela_pct": 26.974
+  "a_caixinha_mudou_a_tela_pct": 26.974,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.2325,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    463
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9862,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB1-p6.jpg",
+   "pdf": "cB1-caixinhas.pdf"
+  }
  },
  "rB1-p7": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB1-p7.png",
@@ -910,7 +1060,33 @@
    785
   ],
   "segundos_ate_parar": 0.98,
-  "hora": "14:31:23"
+  "hora": "14:31:23",
+  "a_caixinha_mudou_a_tela_pct": 83.768,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0396,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    934
+   ],
+   "tamanho_pdf": [
+    1239,
+    1634
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.987,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB2-p1.jpg",
+   "pdf": "cB2-caixinhas.pdf"
+  }
  },
  "rB2-p2-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p2-antes.png",
@@ -954,7 +1130,41 @@
    785
   ],
   "segundos_ate_parar": 0.99,
-  "hora": "14:31:50"
+  "hora": "14:31:50",
+  "a_caixinha_mudou_a_tela_pct": 10.498,
+  "comparacao": {
+   "pct": 0.0009,
+   "pct_com_tracos_de_1_ponto": 0.2299,
+   "pontos": 6,
+   "manchas": [
+    [
+     909,
+     168,
+     915,
+     175,
+     6
+    ]
+   ],
+   "tamanho_tela": [
+    708,
+    937
+   ],
+   "tamanho_pdf": [
+    1250,
+    1654
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9728,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 1,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rB2-p2.jpg",
+   "pdf": "cB2-caixinhas.pdf"
+  }
  },
  "rB2-p3-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p3-antes.png",
@@ -998,7 +1208,33 @@
    785
   ],
   "segundos_ate_parar": 1.02,
-  "hora": "14:32:13"
+  "hora": "14:32:13",
+  "a_caixinha_mudou_a_tela_pct": 1.813,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.2637,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    482
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9573,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB2-p3.jpg",
+   "pdf": "cB2-caixinhas.pdf"
+  }
  },
  "rB2-p4-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p4-antes.png",
@@ -1042,7 +1278,33 @@
    785
   ],
   "segundos_ate_parar": 1.11,
-  "hora": "14:32:36"
+  "hora": "14:32:36",
+  "a_caixinha_mudou_a_tela_pct": 86.018,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0003,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    485
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9881,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB2-p4.jpg",
+   "pdf": "cB2-caixinhas.pdf"
+  }
  },
  "rB2-p5-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p5-antes.png",
@@ -1050,7 +1312,7 @@
   "pagina": 221,
   "pagina_no_pdf": 5,
   "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Mágico pro (antes da caixinha)",
+  "opcoes": "Mágico pro (caixinhas de fábrica) [painel: Intensidade: normal]",
   "vista": [
    56,
    77,
@@ -1063,8 +1325,8 @@
    1024,
    785
   ],
-  "segundos_ate_parar": 0.99,
-  "hora": "14:24:07"
+  "segundos_ate_parar": 7.15,
+  "hora": "14:33:00"
  },
  "rB2-p5": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p5.png",
@@ -1072,7 +1334,7 @@
   "pagina": 221,
   "pagina_no_pdf": 5,
   "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Mágico pro + marcada: Reduzir cores",
+  "opcoes": "Mágico pro + marcada: Reduzir cores [painel: Intensidade: normal]",
   "vista": [
    56,
    77,
@@ -1085,9 +1347,34 @@
    1024,
    785
   ],
-  "segundos_ate_parar": 4.2,
-  "hora": "14:24:15",
-  "a_caixinha_mudou_a_tela_pct": 0.0
+  "segundos_ate_parar": 4.6,
+  "hora": "14:33:13",
+  "a_caixinha_mudou_a_tela_pct": 0.013,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0519,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    503
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9796,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB2-p5.jpg",
+   "pdf": "cB2-caixinhas.pdf"
+  }
  },
  "rB2-p6-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p6-antes.png",
@@ -1095,7 +1382,7 @@
   "pagina": 35,
   "pagina_no_pdf": 6,
   "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Mágico pro (antes da caixinha)",
+  "opcoes": "Mágico pro (caixinhas de fábrica) [painel: Intensidade: normal]",
   "vista": [
    56,
    77,
@@ -1109,7 +1396,7 @@
    785
   ],
   "segundos_ate_parar": 0.99,
-  "hora": "14:24:23"
+  "hora": "14:33:30"
  },
  "rB2-p6": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p6.png",
@@ -1117,7 +1404,7 @@
   "pagina": 35,
   "pagina_no_pdf": 6,
   "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Mágico pro + marcada: Igualar a luz da página",
+  "opcoes": "Mágico pro + marcada: Igualar a luz da página [painel: Intensidade: normal]",
   "vista": [
    56,
    77,
@@ -1130,9 +1417,34 @@
    1004,
    785
   ],
-  "segundos_ate_parar": 1.11,
-  "hora": "14:24:28",
-  "a_caixinha_mudou_a_tela_pct": 2.511
+  "segundos_ate_parar": 1.03,
+  "hora": "14:33:39",
+  "a_caixinha_mudou_a_tela_pct": 0.012,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0372,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    463
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9913,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB2-p6.jpg",
+   "pdf": "cB2-caixinhas.pdf"
+  }
  },
  "rB2-p7-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p7-antes.png",
@@ -1140,7 +1452,29 @@
   "pagina": 7,
   "pagina_no_pdf": 7,
   "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Preto e branco (antes da caixinha)",
+  "opcoes": "Preto e branco (caixinhas de fábrica) [painel: Força do preto: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   508,
+   77,
+   1036,
+   785
+  ],
+  "segundos_ate_parar": 1.09,
+  "hora": "14:33:58"
+ },
+ "rB2-p7": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p7.png",
+  "livro": "Marial",
+  "pagina": 7,
+  "pagina_no_pdf": 7,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Preto e branco + marcada: Suavizar as letras [painel: Força do preto: normal]",
   "vista": [
    56,
    77,
@@ -1154,33 +1488,11 @@
    785
   ],
   "segundos_ate_parar": 1.0,
-  "hora": "14:24:36"
- },
- "rB2-p7": {
-  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB2-p7.png",
-  "livro": "Marial",
-  "pagina": 7,
-  "pagina_no_pdf": 7,
-  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Preto e branco + marcada: Suavizar as letras",
-  "vista": [
-   56,
-   77,
-   1490,
-   785
-  ],
-  "caixa": [
-   508,
-   77,
-   1036,
-   785
-  ],
-  "segundos_ate_parar": 1.86,
-  "hora": "14:24:41",
-  "a_caixinha_mudou_a_tela_pct": 1.489,
+  "hora": "14:34:06",
+  "a_caixinha_mudou_a_tela_pct": 1.515,
   "comparacao": {
    "pct": 0.0011,
-   "pct_com_tracos_de_1_ponto": 0.516,
+   "pct_com_tracos_de_1_ponto": 0.5366,
    "pontos": 4,
    "manchas": [],
    "tamanho_tela": [
@@ -1192,7 +1504,7 @@
     2897
    ],
    "laranja_por_cima_pct": 0.0,
-   "encaixe": 0.9597,
+   "encaixe": 0.9586,
    "escala": 1.0,
    "desloc": [
     0,
@@ -1357,5 +1669,495 @@
   ],
   "segundos_ate_parar": 1.01,
   "hora": "14:29:45"
+ },
+ "rB3-p1-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p1-antes.png",
+  "livro": "Siebmacher",
+  "pagina": 7,
+  "pagina_no_pdf": 1,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Original (caixinhas de fábrica) [painel: não tem]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   305,
+   77,
+   1239,
+   785
+  ],
+  "segundos_ate_parar": 0.98,
+  "hora": "14:35:00"
+ },
+ "rB3-p1": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p1.png",
+  "livro": "Siebmacher",
+  "pagina": 7,
+  "pagina_no_pdf": 1,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Original + desmarcada: Respeitar as gravuras achadas [painel: não tem]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   305,
+   77,
+   1239,
+   785
+  ],
+  "segundos_ate_parar": 0.98,
+  "hora": "14:35:09",
+  "a_caixinha_mudou_a_tela_pct": 0.0,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0396,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    934
+   ],
+   "tamanho_pdf": [
+    1239,
+    1634
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9864,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p1.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
+ },
+ "rB3-p2-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p2-antes.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 2,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Tirar o fundo (caixinhas de fábrica) [painel: não tem]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   304,
+   77,
+   1240,
+   785
+  ],
+  "segundos_ate_parar": 0.97,
+  "hora": "14:35:23"
+ },
+ "rB3-p2": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p2.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 2,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Tirar o fundo (caixinhas de fábrica) [painel: não tem]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   304,
+   77,
+   1240,
+   785
+  ],
+  "segundos_ate_parar": 0.96,
+  "hora": "14:35:29",
+  "a_caixinha_mudou_a_tela_pct": 0.0,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0498,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    936
+   ],
+   "tamanho_pdf": [
+    1250,
+    1653
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9805,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p2.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
+ },
+ "rB3-p3-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p3-antes.png",
+  "livro": "Palatino",
+  "pagina": 66,
+  "pagina_no_pdf": 3,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Tirar o fundo (caixinhas de fábrica) [painel: não tem]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   530,
+   77,
+   1013,
+   785
+  ],
+  "segundos_ate_parar": 0.98,
+  "hora": "14:35:42"
+ },
+ "rB3-p3": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p3.png",
+  "livro": "Palatino",
+  "pagina": 66,
+  "pagina_no_pdf": 3,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Tirar o fundo + desmarcada: Respeitar as gravuras achadas [painel: não tem]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   530,
+   77,
+   1013,
+   785
+  ],
+  "segundos_ate_parar": 1.08,
+  "hora": "14:35:51",
+  "a_caixinha_mudou_a_tela_pct": 0.0,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.2614,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    483
+   ],
+   "tamanho_pdf": [
+    1838,
+    1251
+   ],
+   "laranja_por_cima_pct": 5.571,
+   "encaixe": 0.8751,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p3.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
+ },
+ "rB3-p4-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p4-antes.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 4,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Melhorar (caixinhas de fábrica) [painel: Clareza do fundo: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   530,
+   77,
+   1015,
+   785
+  ],
+  "segundos_ate_parar": 1.0,
+  "hora": "14:36:08"
+ },
+ "rB3-p4": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p4.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 4,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Melhorar + desmarcada: Respeitar as gravuras achadas [painel: Clareza do fundo: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   530,
+   77,
+   1015,
+   785
+  ],
+  "segundos_ate_parar": 0.99,
+  "hora": "14:36:17",
+  "a_caixinha_mudou_a_tela_pct": 0.815,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0917,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    485
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.984,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p4.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
+ },
+ "rB3-p5-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p5-antes.png",
+  "livro": "Graduale",
+  "pagina": 221,
+  "pagina_no_pdf": 5,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Mágico pro (caixinhas de fábrica) [painel: Intensidade: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   521,
+   77,
+   1024,
+   785
+  ],
+  "segundos_ate_parar": 4.67,
+  "hora": "14:36:38"
+ },
+ "rB3-p5": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p5.png",
+  "livro": "Graduale",
+  "pagina": 221,
+  "pagina_no_pdf": 5,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Mágico pro + desmarcada: Respeitar as gravuras achadas [painel: Intensidade: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   521,
+   77,
+   1024,
+   785
+  ],
+  "segundos_ate_parar": 2.01,
+  "hora": "14:36:48",
+  "a_caixinha_mudou_a_tela_pct": 10.702,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.3277,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    503
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9802,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p5.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
+ },
+ "rB3-p6-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p6-antes.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 6,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Preto e branco (caixinhas de fábrica) [painel: Força do preto: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   541,
+   77,
+   1004,
+   785
+  ],
+  "segundos_ate_parar": 1.0,
+  "hora": "14:37:07"
+ },
+ "rB3-p6": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p6.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 6,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Preto e branco + marcada: Gravuras em tons de cinza [painel: Força do preto: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   541,
+   77,
+   1004,
+   785
+  ],
+  "segundos_ate_parar": 1.09,
+  "hora": "14:37:16",
+  "a_caixinha_mudou_a_tela_pct": 0.0,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0592,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    463
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.991,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p6.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
+ },
+ "rB3-p7-antes": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p7-antes.png",
+  "livro": "Marial",
+  "pagina": 7,
+  "pagina_no_pdf": 7,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Melhorar (caixinhas de fábrica) [painel: Clareza do fundo: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   508,
+   77,
+   1036,
+   785
+  ],
+  "segundos_ate_parar": 1.03,
+  "hora": "14:37:30"
+ },
+ "rB3-p7": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rB3-p7.png",
+  "livro": "Marial",
+  "pagina": 7,
+  "pagina_no_pdf": 7,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Melhorar (caixinhas de fábrica) [painel: Clareza do fundo: normal]",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   508,
+   77,
+   1036,
+   785
+  ],
+  "segundos_ate_parar": 0.99,
+  "hora": "14:37:35",
+  "a_caixinha_mudou_a_tela_pct": 0.0,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0222,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    528
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9738,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rB3-p7.jpg",
+   "pdf": "cB3-caixinhas.pdf"
+  }
  }
 }

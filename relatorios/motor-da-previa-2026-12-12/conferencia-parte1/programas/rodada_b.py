@@ -56,8 +56,8 @@ def main(rod: str, so_comparar: bool) -> None:
         T.voltar_ao_livro()
     import numpy as np
     from PIL import Image
-    reg = T._registro()
     for n in plano:
+        reg = T._registro()                      # lido de novo a cada página (a comparação grava nele)
         if f"r{rod}-p{n}-antes" in reg:   # quanto a caixinha mudou a tela (a mesma área, antes e depois do clique)
             a = np.asarray(Image.open(reg[f"r{rod}-p{n}-antes"]["print"]).convert("RGB")).astype(int)
             b = np.asarray(Image.open(reg[f"r{rod}-p{n}"]["print"]).convert("RGB")).astype(int)
