@@ -39,10 +39,12 @@ def regua(n: int, filtro: str, destino_frac: float, parar_em: float | None, nome
     T.filtro(filtro)
     T.caixinhas_como(T.DE_FABRICA_LIGADAS)
     P.esperar_quieta()
-    if T._achar_no_painel("Slider", "Slider") is None and not [e for e in P.elementos() if e["t"] == "Slider"
-                                                                and e["r"][0] > 1450]:
+    T.painel_no_alto()
+    if not [e for e in P.elementos() if e["t"] == "Slider" and e["r"][0] > 1450]:
         T.secao("Ajuste")
     sl = [e for e in P.elementos() if e["t"] == "Slider" and e["r"][0] > 1450][0]
+    if not (140 < sl["r"][1] < 880):
+        raise RuntimeError(f"a régua não está à vista: {sl}")
     x0, y0, x1, y1 = sl["r"]
     y = (y0 + y1) / 2
     xm = (x0 + x1) / 2                                  # de fábrica a bolinha fica no meio (50)

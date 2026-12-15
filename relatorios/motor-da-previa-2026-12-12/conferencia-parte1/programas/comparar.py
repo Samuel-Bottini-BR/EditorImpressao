@@ -151,39 +151,45 @@ def medir(tela_pag: np.ndarray, pdf: np.ndarray) -> dict:
             "_alinhada": alinhada, "_mask": mask}
 
 
-def medir_zoom(tela_pedaco: np.ndarray, pdf: np.ndarray, escalas=None) -> dict:
-    """Um pedaço da página visto de perto: acha onde e em que escala ele está no PDF, e compara."""
+def medir_zoom(tela_pedaco: np.ndarray, pdf: np.ndarray, escala: float | None = None) -> dict:
+    """Um pedaço da página visto de perto: acha onde ele está no PDF e compara.
+
+    `escala` (pontos da tela por ponto do PDF) vem da conta: a escala da página inteira na tela vezes o zoom da barra
+    de baixo. A procura é feita no tamanho do PDF (o pedaço da tela diminuído), em escalas de ±3% em volta dela; depois
+    o pedaço do PDF é aumentado para o tamanho da tela (do jeito que fica mais parecido com a tela: ponto a ponto ou
+    suavizado) e o encaixe é acertado ponto a ponto."""
     g_t = cv2.cvtColor(tela_pedaco, cv2.COLOR_RGB2GRAY)
     g_p = cv2.cvtColor(pdf, cv2.COLOR_RGB2GRAY)
     h, w = g_t.shape
+    if escala is None:
+        raise ValueError("medir_zoom precisa da escala (página na tela x zoom)")
     melhor = None
-    escalas = escalas or [x / 100 for x in range(20, 401, 5)]      # tela / PDF
-    # procura grossa num PDF diminuído (rápido) e depois fina
-    for esc in escalas:
-        pw, ph = int(round(pdf.shape[1] * esc)), int(round(pdf.shape[0] * esc))
-        if pw < w or ph < h or pw * ph > 60e6:
+    for esc in np.linspace(escala * 0.97, escala * 1.03, 13):
+        tw, th = max(8, int(round(w / esc))), max(8, int(round(h / esc)))
+        if tw >= g_p.shape[1] or th >= g_p.shape[0]:
             continue
-        fator = 0.25
-        P = cv2.resize(g_p, (max(1, int(pw * fator)), max(1, int(ph * fator))), interpolation=cv2.INTER_AREA)
-        T = cv2.resize(g_t, (max(1, int(w * fator)), max(1, int(h * fator))), interpolation=cv2.INTER_AREA)
-        if P.shape[0] < T.shape[0] or P.shape[1] < T.shape[1]:
-            continue
-        r = cv2.matchTemplate(P, T, cv2.TM_CCOEFF_NORMED)
+        T = cv2.resize(g_t, (tw, th), interpolation=cv2.INTER_AREA)
+        r = cv2.matchTemplate(g_p, T, cv2.TM_CCOEFF_NORMED)
         _, val, _, loc = cv2.minMaxLoc(r)
         if melhor is None or val > melhor[0]:
             melhor = (val, esc, loc)
-    _, esc0, _ = melhor
+    _, esc, (px, py) = melhor
+    # o pedaço do PDF com folga, aumentado para a escala da tela
+    folga = 6
+    x0, y0 = max(0, px - folga), max(0, py - folga)
+    x1 = min(pdf.shape[1], px + int(w / esc) + folga + 2)
+    y1 = min(pdf.shape[0], py + int(h / esc) + folga + 2)
+    pedaco = pdf[y0:y1, x0:x1]
     melhor = None
-    for esc in np.linspace(esc0 * 0.96, esc0 * 1.04, 17):
-        pw, ph = int(round(pdf.shape[1] * esc)), int(round(pdf.shape[0] * esc))
-        interp = cv2.INTER_AREA if esc < 1 else cv2.INTER_LINEAR
-        Pc = cv2.resize(pdf, (pw, ph), interpolation=interp)
-        r = cv2.matchTemplate(cv2.cvtColor(Pc, cv2.COLOR_RGB2GRAY), g_t, cv2.TM_CCOEFF_NORMED)
+    for interp in (cv2.INTER_NEAREST, cv2.INTER_LINEAR):
+        G = cv2.resize(pedaco, (int(round((x1 - x0) * esc)), int(round((y1 - y0) * esc))), interpolation=interp)
+        if G.shape[0] < h or G.shape[1] < w:
+            continue
+        r = cv2.matchTemplate(cv2.cvtColor(G, cv2.COLOR_RGB2GRAY), g_t, cv2.TM_CCOEFF_NORMED)
         _, val, _, (x, y) = cv2.minMaxLoc(r)
         if melhor is None or val > melhor[0]:
-            melhor = (val, esc, x, y, Pc)
-    val, esc, x, y, Pc = melhor
-    alinhada = Pc[y:y + h, x:x + w]
+            melhor = (val, interp, G[y:y + h, x:x + w])
+    val, interp, alinhada = melhor
     bruta = _diferenca(tela_pedaco, alinhada)
     laranja = _contorno_laranja(tela_pedaco)
     bruta[laranja] = False
@@ -192,10 +198,10 @@ def medir_zoom(tela_pedaco: np.ndarray, pdf: np.ndarray, escalas=None) -> dict:
     mask[:, :2] = mask[:, -2:] = False
     manchas = _manchas(mask)
     return {"pct": round(100.0 * float(mask.mean()), 4), "pct_com_tracos_de_1_ponto": round(100.0 * float(bruta.mean()), 4),
-            "pontos": int(mask.sum()), "manchas": manchas,
-            "encaixe": round(float(val), 4), "escala_tela_sobre_pdf": round(float(esc), 4),
-            "onde_no_pdf": (int(x / esc), int(y / esc)), "laranja_por_cima_pct": round(100.0 * float(laranja.mean()), 3),
-            "_alinhada": alinhada, "_mask": mask}
+            "pontos": int(mask.sum()), "manchas": manchas, "encaixe": round(float(val), 4),
+            "escala_tela_sobre_pdf": round(float(esc), 4), "onde_no_pdf": (int(px), int(py)),
+            "aumento": "ponto a ponto" if interp == cv2.INTER_NEAREST else "suavizado",
+            "laranja_por_cima_pct": round(100.0 * float(laranja.mean()), 3), "_alinhada": alinhada, "_mask": mask}
 
 
 def _fonte(tam: int):

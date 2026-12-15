@@ -119,7 +119,8 @@ def estado_do_painel() -> dict:
     """O que o painel mostra agora: o resumo do Ajuste e cada caixinha (marcada ou não)."""
     el = P.elementos()
     return {"ajuste": _ajuste_do_painel(),
-            "caixinhas": {e["n"]: e.get("s") for e in el if e.get("t") == "CheckBox" and e["r"][0] > 1450}}
+            "caixinhas": {e["n"]: e.get("s") for e in el if e.get("t") == "CheckBox" and e["r"][0] > 1450},
+            "apagadas": [e["n"] for e in el if e.get("t") == "CheckBox" and e["r"][0] > 1450 and not e.get("e")]}
 
 
 def fotografar(chave: str, livro: str, pagina: int, pagina_no_pdf: int, caminho: str, opcoes: str,
@@ -143,7 +144,8 @@ def fotografar(chave: str, livro: str, pagina: int, pagina_no_pdf: int, caminho:
     return reg[chave]
 
 
-def comparar_com_pdf(chave: str, pdf: str, caixa: tuple | None = None, zoom: bool = False) -> dict:
+def comparar_com_pdf(chave: str, pdf: str, caixa: tuple | None = None, zoom: bool = False,
+                     escala: float | None = None) -> dict:
     """Compara o print guardado `chave` com a página dele no PDF `pdf`; monta o lado a lado no relatório."""
     reg = _registro()
     c = reg[chave]
@@ -151,7 +153,7 @@ def comparar_com_pdf(chave: str, pdf: str, caixa: tuple | None = None, zoom: boo
     x0, y0, x1, y1 = caixa or c["caixa"]
     pedaco = a[y0:y1, x0:x1]
     img_pdf = C.imagem_do_pdf(PDFS / pdf, c["pagina_no_pdf"] - 1)
-    r = C.medir_zoom(pedaco, img_pdf) if zoom else C.medir(pedaco, img_pdf)
+    r = C.medir_zoom(pedaco, img_pdf, escala) if zoom else C.medir(pedaco, img_pdf)
     titulo = f"{c['livro']}, página {c['pagina']} — {c['opcoes']}"
     linha2 = f"Caminho: {c['caminho']} · PDF: {pdf}, página {c['pagina_no_pdf']}"
     destino = LADO / f"{chave}.jpg"
@@ -274,11 +276,17 @@ def caixinhas_como(ligadas: set[str]) -> None:
     """Deixa as caixinhas do painel assim: as de `ligadas` marcadas, todas as outras desmarcadas (clicando só nas
     que estão diferentes, uma por vez, e lendo de novo depois de cada clique, porque o painel muda)."""
     for _ in range(12):
-        est = estado_do_painel()["caixinhas"]
+        tudo = estado_do_painel()
+        est = tudo["caixinhas"]
         diferentes = [n for n, s in est.items() if (s == "On") != (n in ligadas) and n != "Mais opções"]
         if not diferentes:
             return
-        caixinha(diferentes[0])
+        # uma caixinha apagada (ex.: "Respeitar as gravuras" com "Só as letras" marcada) não muda com clique:
+        # primeiro as acesas
+        acesas = [n for n in diferentes if n not in tudo["apagadas"]]
+        if not acesas:
+            raise RuntimeError(f"só sobraram caixinhas apagadas para mudar: {diferentes}")
+        caixinha(acesas[0])
         time.sleep(0.8)
     raise RuntimeError(f"as caixinhas não ficaram como pedido: {estado_do_painel()}")
 

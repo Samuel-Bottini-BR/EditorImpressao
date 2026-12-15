@@ -201,6 +201,26 @@ def fechar() -> None:
 
 
 # --- mouse e teclado ----------------------------------------------------------------------------------------------
+class _PONTO(ctypes.Structure):
+    _fields_ = [("x", W.LONG), ("y", W.LONG)]
+
+
+def _e_nosso_o_ponto(x: float, y: float) -> bool:
+    """O que está na tela no ponto (x, y) é uma janela do NOSSO processo? (WindowFromPoint e a janela-raiz dela.)
+    Em 15/12 um item do Histórico rolado para fora da vista tinha coordenada em cima da barra de tarefas, e o clique
+    abriu as "Configurações rápidas" do Windows: desde então nenhum clique sai sem esta conferência."""
+    h = u32.WindowFromPoint(_PONTO(int(x), int(y)))
+    if not h:
+        return False
+    raiz = u32.GetAncestor(h, 2)                          # GA_ROOT
+    return _pid_da_janela(raiz or h) == pid()
+
+
+def _so_no_nosso(x: float, y: float) -> None:
+    if not _e_nosso_o_ponto(x, y):
+        raise RuntimeError(f"o ponto ({x:.0f}, {y:.0f}) não é do nosso programa: nada foi clicado")
+
+
 def mover(x: float, y: float) -> None:
     a_frente()
     ax, ay = _abs(x, y)
@@ -209,6 +229,7 @@ def mover(x: float, y: float) -> None:
 
 def clicar(x: float, y: float, duplo: bool = False, direito: bool = False, espera: float = 0.25) -> None:
     a_frente()
+    _so_no_nosso(x, y)
     ax, ay = _abs(x, y)
     d, s = (RDOWN, RUP) if direito else (LDOWN, LUP)
     _enviar(_mouse(MOVE | ABS | VDESK, ax, ay))
@@ -224,6 +245,8 @@ def arrastar(x0: float, y0: float, x1: float, y1: float, passos: int = 25, pausa
              parar_no_fim: float = 0.0) -> None:
     """Aperta em (x0, y0), anda até (x1, y1) em `passos` e solta. `parar_no_fim`: segura parado antes de soltar."""
     a_frente()
+    _so_no_nosso(x0, y0)
+    _so_no_nosso(x1, y1)
     ax, ay = _abs(x0, y0)
     _enviar(_mouse(MOVE | ABS | VDESK, ax, ay))
     time.sleep(0.1)
@@ -243,6 +266,7 @@ def arrastar(x0: float, y0: float, x1: float, y1: float, passos: int = 25, pausa
 
 def apertar(x: float, y: float) -> None:
     a_frente()
+    _so_no_nosso(x, y)
     ax, ay = _abs(x, y)
     _enviar(_mouse(MOVE | ABS | VDESK, ax, ay))
     time.sleep(0.05)
@@ -263,6 +287,8 @@ def soltar(x: float, y: float) -> None:
 
 def roda(x: float, y: float, cliques: int, ctrl: bool = False) -> None:
     """Gira a roda do mouse sobre (x, y): positivo = para cima (afastar o dedo), um clique = 120."""
+    a_frente()
+    _so_no_nosso(x, y)
     mover(x, y)
     time.sleep(0.1)
     for _ in range(abs(cliques)):
