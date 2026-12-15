@@ -37,7 +37,14 @@ Conferência: nenhum arquivo do programa muda; nada muda para o Kaique nem no PD
   vira mancha; 6x8 não. O contorno laranja das "áreas achadas" (desenho por cima da página) fica fora da conta.
   Provado: clique (miniaturas, filtros), arrasto (Mão), roda (sem zoom troca de página; Ctrl + roda dá zoom, 195%),
   e a comparação: Original nas 7 páginas, todas "igual" (pdf c00).
-- [ ] Item 2: cada parte do motor contra o PDF
+- [x] Item 2: cada parte do motor contra o PDF (15/12, 15:10). Livro de 7 páginas (cópias das páginas de teste), Automático
+  de fábrica. Rodadas: A (filtros), B1-B3 (todas as caixinhas), C (régua, girar, cortar, endireitar), D (desfazer, refazer,
+  Histórico), F (Duas lado a lado, antes/depois), E e E2 (margens iguais, Mover, Dividir), zoom pela roda (195%, 381%, 800%).
+  Igual em quase tudo. Achados: (1) Mão/"Uma página" mostra a página sem o Mover e sem as Margens iguais (o PDF tem; já era
+  assim, D-546); (2) Preto e branco: borrões cinza que o PDF grava em 1 bit (só de perto, 800%); (3) régua com o dedo parado
+  no meio deixa duas ações no Histórico (D-1052 diz uma). Incidente: um clique caiu na barra de tarefas e abriu as
+  "Configurações rápidas" do Windows (fechadas com um clique na nossa janela); desde então todo clique confere de quem é o
+  ponto (WindowFromPoint).
 - [ ] Item 3: restaurar os livros
 - [ ] Item 4: ao redor
 - [ ] Item 5: relatório

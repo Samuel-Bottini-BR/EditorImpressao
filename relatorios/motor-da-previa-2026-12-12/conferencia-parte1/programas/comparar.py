@@ -181,7 +181,7 @@ def medir_zoom(tela_pedaco: np.ndarray, pdf: np.ndarray, escala: float | None = 
     y1 = min(pdf.shape[0], py + int(h / esc) + folga + 2)
     pedaco = pdf[y0:y1, x0:x1]
     melhor = None
-    for interp in (cv2.INTER_NEAREST, cv2.INTER_LINEAR):
+    for interp in ((cv2.INTER_NEAREST, cv2.INTER_LINEAR) if esc >= 1 else (cv2.INTER_AREA,)):
         G = cv2.resize(pedaco, (int(round((x1 - x0) * esc)), int(round((y1 - y0) * esc))), interpolation=interp)
         if G.shape[0] < h or G.shape[1] < w:
             continue
@@ -200,7 +200,7 @@ def medir_zoom(tela_pedaco: np.ndarray, pdf: np.ndarray, escala: float | None = 
     return {"pct": round(100.0 * float(mask.mean()), 4), "pct_com_tracos_de_1_ponto": round(100.0 * float(bruta.mean()), 4),
             "pontos": int(mask.sum()), "manchas": manchas, "encaixe": round(float(val), 4),
             "escala_tela_sobre_pdf": round(float(esc), 4), "onde_no_pdf": (int(px), int(py)),
-            "aumento": "ponto a ponto" if interp == cv2.INTER_NEAREST else "suavizado",
+            "aumento": {cv2.INTER_NEAREST: "ponto a ponto", cv2.INTER_LINEAR: "suavizado"}.get(interp, "diminuído"),
             "laranja_por_cima_pct": round(100.0 * float(laranja.mean()), 3), "_alinhada": alinhada, "_mask": mask}
 
 

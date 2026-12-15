@@ -2536,29 +2536,7 @@
   "pagina": 35,
   "pagina_no_pdf": 6,
   "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Mágico pro, antes de girar",
-  "vista": [
-   56,
-   77,
-   1490,
-   785
-  ],
-  "caixa": [
-   541,
-   77,
-   1004,
-   785
-  ],
-  "segundos_ate_parar": 1.44,
-  "hora": "14:44:43"
- },
- "rC-p6": {
-  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rC-p6.png",
-  "livro": "Na escola de Jesus",
-  "pagina": 35,
-  "pagina_no_pdf": 6,
-  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
-  "opcoes": "Mágico pro, girada ¼ à esquerda pelo botão do canto da página",
+  "opcoes": "Mágico pro, régua no meio (de fábrica)",
   "vista": [
    56,
    77,
@@ -2571,33 +2549,30 @@
    1314,
    785
   ],
-  "segundos_ate_parar": 4.57,
-  "hora": "14:44:50",
-  "comparacao": {
-   "pct": 0.0,
-   "pct_com_tracos_de_1_ponto": 0.0245,
-   "pontos": 0,
-   "manchas": [],
-   "tamanho_tela": [
-    708,
-    1084
-   ],
-   "tamanho_pdf": [
-    1936,
-    2961
-   ],
-   "laranja_por_cima_pct": 0.0,
-   "encaixe": 0.9926,
-   "escala": 1.0,
-   "desloc": [
-    0,
-    0
-   ],
-   "n_manchas": 0,
-   "resultado": "igual",
-   "lado_a_lado": "prints\\rC-p6.jpg",
-   "pdf": "cC-ferramentas.pdf"
-  }
+  "segundos_ate_parar": 1.08,
+  "hora": "15:05:12"
+ },
+ "rC-p6": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rC-p6.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 6,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Mágico pro, régua arrastada com o mouse até \"Intensidade: bem forte\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   230,
+   77,
+   1314,
+   785
+  ],
+  "segundos_ate_parar": 4.7,
+  "hora": "15:05:29"
  },
  "rC-p7-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rC-p7-antes.png",
@@ -3359,6 +3334,1597 @@
    "resultado": "igual",
    "lado_a_lado": "prints\\rD-p5-zoom.jpg",
    "pdf": "cD-desfazer.pdf"
+  }
+ },
+ "rF-duas-p2": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rF-duas-lado-a-lado-1.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 2,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas C e D",
+  "opcoes": "no \"Duas lado a lado\" (barra de baixo), sem zoom",
+  "vista": [
+   56,
+   77,
+   1490,
+   786
+  ],
+  "caixa": [
+   266,
+   101,
+   763,
+   762
+  ],
+  "segundos_ate_parar": null,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    661,
+    497
+   ],
+   "tamanho_pdf": [
+    1654,
+    1243
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 1.0,
+   "escala": 1.005,
+   "desloc": [
+    0,
+    1
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rF-duas-p2.jpg",
+   "pdf": "cD-desfazer.pdf"
+  }
+ },
+ "rF-duas-p3": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rF-duas-lado-a-lado-1.png",
+  "livro": "Palatino",
+  "pagina": 66,
+  "pagina_no_pdf": 3,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas C e D",
+  "opcoes": "no \"Duas lado a lado\" (barra de baixo), sem zoom",
+  "vista": [
+   56,
+   77,
+   1490,
+   786
+  ],
+  "caixa": [
+   764,
+   101,
+   1255,
+   762
+  ],
+  "segundos_ate_parar": null,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.1821,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    661,
+    491
+   ],
+   "tamanho_pdf": [
+    1949,
+    1447
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9857,
+   "escala": 1.005,
+   "desloc": [
+    -1,
+    1
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rF-duas-p3.jpg",
+   "pdf": "cD-desfazer.pdf"
+  }
+ },
+ "rF-depois-p2": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rF-depois-p2.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 2,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas C e D",
+  "opcoes": "o lado \"depois\" do \"antes / depois\" (a linha arrastada toda para a direita: a página inteira no depois)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   515,
+   89,
+   1031,
+   773
+  ],
+  "segundos_ate_parar": 0.99,
+  "hora": "14:57:17",
+  "comparacao": {
+   "pct": 0.0145,
+   "pct_com_tracos_de_1_ponto": 0.4104,
+   "pontos": 47,
+   "manchas": [
+    [
+     498,
+     292,
+     506,
+     312,
+     43
+    ]
+   ],
+   "encaixe": 0.9115,
+   "escala_tela_sobre_pdf": 0.413,
+   "onde_no_pdf": [
+    5,
+    99
+   ],
+   "aumento": "diminuído",
+   "laranja_por_cima_pct": 0.0,
+   "n_manchas": 1,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rF-depois-p2.jpg",
+   "pdf": "cD-desfazer.pdf"
+  },
+  "nota": "a única mancha é a alça azul da linha do \"antes / depois\", desenhada por cima da página"
+ },
+ "rE-p1": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p1.png",
+  "livro": "Siebmacher",
+  "pagina": 7,
+  "pagina_no_pdf": 1,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Melhorar, com \"Margens iguais\" ligada (caixinha do Cortar)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   305,
+   77,
+   1239,
+   785
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "14:59:48",
+  "comparacao": {
+   "pct": 12.792,
+   "pct_com_tracos_de_1_ponto": 14.814,
+   "pontos": 84590,
+   "manchas": [
+    [
+     30,
+     13,
+     734,
+     602,
+     45852
+    ],
+    [
+     551,
+     0,
+     934,
+     708,
+     14376
+    ],
+    [
+     156,
+     69,
+     459,
+     157,
+     4568
+    ],
+    [
+     155,
+     404,
+     460,
+     467,
+     2096
+    ],
+    [
+     155,
+     273,
+     304,
+     338,
+     1358
+    ],
+    [
+     700,
+     265,
+     733,
+     457,
+     1025
+    ],
+    [
+     6,
+     21,
+     17,
+     272,
+     908
+    ],
+    [
+     155,
+     359,
+     315,
+     407,
+     828
+    ],
+    [
+     157,
+     180,
+     249,
+     226,
+     801
+    ],
+    [
+     386,
+     249,
+     525,
+     277,
+     741
+    ],
+    [
+     157,
+     145,
+     248,
+     187,
+     676
+    ],
+    [
+     157,
+     224,
+     223,
+     261,
+     604
+    ]
+   ],
+   "tamanho_tela": [
+    708,
+    934
+   ],
+   "tamanho_pdf": [
+    2068,
+    1870
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.0597,
+   "escala": 1.015,
+   "desloc": [
+    -14,
+    23
+   ],
+   "n_manchas": 290,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p1.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p2": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p2.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 2,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, girada, com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   506,
+   77,
+   1039,
+   785
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "14:59:53",
+  "comparacao": {
+   "pct": 10.2996,
+   "pct_com_tracos_de_1_ponto": 13.4353,
+   "pontos": 38867,
+   "manchas": [
+    [
+     86,
+     0,
+     533,
+     568,
+     22027
+    ],
+    [
+     286,
+     656,
+     533,
+     708,
+     3570
+    ],
+    [
+     0,
+     296,
+     119,
+     708,
+     2449
+    ],
+    [
+     188,
+     139,
+     225,
+     337,
+     1783
+    ],
+    [
+     255,
+     139,
+     425,
+     213,
+     1753
+    ],
+    [
+     287,
+     622,
+     456,
+     666,
+     1655
+    ],
+    [
+     447,
+     116,
+     493,
+     376,
+     1362
+    ],
+    [
+     94,
+     628,
+     173,
+     663,
+     491
+    ],
+    [
+     410,
+     283,
+     439,
+     398,
+     456
+    ],
+    [
+     222,
+     146,
+     255,
+     211,
+     342
+    ],
+    [
+     31,
+     8,
+     125,
+     17,
+     219
+    ],
+    [
+     240,
+     184,
+     257,
+     218,
+     123
+    ]
+   ],
+   "tamanho_tela": [
+    708,
+    533
+   ],
+   "tamanho_pdf": [
+    2068,
+    1870
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.0171,
+   "escala": 1.015,
+   "desloc": [
+    -3,
+    -14
+   ],
+   "n_manchas": 139,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p2.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p3": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p3.png",
+  "livro": "Palatino",
+  "pagina": 66,
+  "pagina_no_pdf": 3,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Melhorar, corte de cima mexido, com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   509,
+   77,
+   1035,
+   785
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "14:59:57",
+  "comparacao": {
+   "pct": 9.927,
+   "pct_com_tracos_de_1_ponto": 11.2967,
+   "pontos": 36969,
+   "manchas": [
+    [
+     73,
+     0,
+     496,
+     590,
+     11789
+    ],
+    [
+     357,
+     0,
+     460,
+     262,
+     3530
+    ],
+    [
+     47,
+     0,
+     71,
+     454,
+     3027
+    ],
+    [
+     328,
+     389,
+     451,
+     560,
+     1537
+    ],
+    [
+     158,
+     88,
+     356,
+     122,
+     1169
+    ],
+    [
+     113,
+     120,
+     226,
+     178,
+     779
+    ],
+    [
+     309,
+     268,
+     374,
+     334,
+     663
+    ],
+    [
+     169,
+     342,
+     240,
+     388,
+     554
+    ],
+    [
+     223,
+     131,
+     290,
+     197,
+     541
+    ],
+    [
+     93,
+     67,
+     131,
+     140,
+     520
+    ],
+    [
+     348,
+     306,
+     410,
+     338,
+     506
+    ],
+    [
+     196,
+     0,
+     357,
+     13,
+     470
+    ]
+   ],
+   "tamanho_tela": [
+    708,
+    526
+   ],
+   "tamanho_pdf": [
+    2068,
+    1870
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.1107,
+   "escala": 1.015,
+   "desloc": [
+    17,
+    12
+   ],
+   "n_manchas": 196,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p3.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p4": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p4.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 4,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, conteúdo arrastado com a ferramenta Mover (parte passou da folha), com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   527,
+   77,
+   1018,
+   773
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "15:00:01",
+  "comparacao": {
+   "pct": 5.7176,
+   "pct_com_tracos_de_1_ponto": 7.3724,
+   "pontos": 19539,
+   "manchas": [
+    [
+     57,
+     244,
+     219,
+     407,
+     3635
+    ],
+    [
+     7,
+     27,
+     43,
+     579,
+     3396
+    ],
+    [
+     67,
+     11,
+     412,
+     36,
+     1042
+    ],
+    [
+     224,
+     251,
+     355,
+     283,
+     960
+    ],
+    [
+     356,
+     261,
+     434,
+     286,
+     594
+    ],
+    [
+     7,
+     653,
+     126,
+     672,
+     436
+    ],
+    [
+     252,
+     442,
+     304,
+     462,
+     306
+    ],
+    [
+     358,
+     447,
+     391,
+     467,
+     221
+    ],
+    [
+     148,
+     593,
+     190,
+     612,
+     217
+    ],
+    [
+     153,
+     491,
+     210,
+     507,
+     211
+    ],
+    [
+     140,
+     159,
+     150,
+     246,
+     207
+    ],
+    [
+     278,
+     396,
+     330,
+     417,
+     182
+    ]
+   ],
+   "tamanho_tela": [
+    696,
+    491
+   ],
+   "tamanho_pdf": [
+    2068,
+    1870
+   ],
+   "laranja_por_cima_pct": 25.116,
+   "encaixe": 0.1178,
+   "escala": 1.015,
+   "desloc": [
+    -1,
+    24
+   ],
+   "n_manchas": 197,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p4.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p5": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p5.png",
+  "livro": "Graduale",
+  "pagina": 221,
+  "pagina_no_pdf": 5,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Preto e branco, com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   521,
+   77,
+   1024,
+   785
+  ],
+  "segundos_ate_parar": 1.17,
+  "hora": "15:00:06",
+  "comparacao": {
+   "pct": 4.2359,
+   "pct_com_tracos_de_1_ponto": 7.3146,
+   "pontos": 15085,
+   "manchas": [
+    [
+     360,
+     203,
+     461,
+     250,
+     833
+    ],
+    [
+     42,
+     261,
+     103,
+     334,
+     623
+    ],
+    [
+     0,
+     441,
+     9,
+     604,
+     459
+    ],
+    [
+     397,
+     566,
+     466,
+     601,
+     419
+    ],
+    [
+     82,
+     557,
+     184,
+     588,
+     408
+    ],
+    [
+     86,
+     127,
+     135,
+     172,
+     395
+    ],
+    [
+     391,
+     304,
+     450,
+     335,
+     384
+    ],
+    [
+     42,
+     515,
+     78,
+     576,
+     373
+    ],
+    [
+     45,
+     57,
+     98,
+     89,
+     358
+    ],
+    [
+     46,
+     442,
+     87,
+     477,
+     307
+    ],
+    [
+     47,
+     344,
+     68,
+     395,
+     287
+    ],
+    [
+     41,
+     99,
+     63,
+     145,
+     273
+    ]
+   ],
+   "tamanho_tela": [
+    708,
+    503
+   ],
+   "tamanho_pdf": [
+    5552,
+    4091
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.4211,
+   "escala": 1.015,
+   "desloc": [
+    5,
+    6
+   ],
+   "n_manchas": 244,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p5.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p6": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p6.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 6,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, girada, com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   230,
+   77,
+   1314,
+   785
+  ],
+  "segundos_ate_parar": 0.98,
+  "hora": "15:00:11",
+  "comparacao": {
+   "pct": 12.1185,
+   "pct_com_tracos_de_1_ponto": 14.0306,
+   "pontos": 93006,
+   "manchas": [
+    [
+     4,
+     33,
+     444,
+     666,
+     48035
+    ],
+    [
+     1047,
+     117,
+     1084,
+     666,
+     4791
+    ],
+    [
+     119,
+     357,
+     395,
+     519,
+     3270
+    ],
+    [
+     138,
+     224,
+     324,
+     302,
+     1703
+    ],
+    [
+     191,
+     512,
+     306,
+     579,
+     1350
+    ],
+    [
+     112,
+     493,
+     226,
+     584,
+     1249
+    ],
+    [
+     519,
+     455,
+     539,
+     564,
+     554
+    ],
+    [
+     329,
+     235,
+     381,
+     300,
+     462
+    ],
+    [
+     963,
+     382,
+     980,
+     488,
+     462
+    ],
+    [
+     962,
+     269,
+     980,
+     377,
+     432
+    ],
+    [
+     85,
+     259,
+     150,
+     311,
+     393
+    ],
+    [
+     217,
+     568,
+     299,
+     627,
+     379
+    ]
+   ],
+   "tamanho_tela": [
+    708,
+    1084
+   ],
+   "tamanho_pdf": [
+    2054,
+    3197
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.6633,
+   "escala": 1.015,
+   "desloc": [
+    30,
+    4
+   ],
+   "n_manchas": 470,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p6.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p7": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p7.png",
+  "livro": "Marial",
+  "pagina": "7 (metade da esquerda, depois de \"dividir esta\")",
+  "pagina_no_pdf": 7,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Melhorar? folha dividida com \"dividir esta\" (ferramenta Dividir), metade da esquerda, com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   641,
+   77,
+   901,
+   773
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "15:00:16",
+  "comparacao": {
+   "pct": 5.1553,
+   "pct_com_tracos_de_1_ponto": 7.6078,
+   "pontos": 9329,
+   "manchas": [
+    [
+     213,
+     471,
+     259,
+     564,
+     622
+    ],
+    [
+     196,
+     71,
+     257,
+     129,
+     504
+    ],
+    [
+     214,
+     130,
+     258,
+     191,
+     456
+    ],
+    [
+     220,
+     381,
+     259,
+     443,
+     383
+    ],
+    [
+     234,
+     224,
+     259,
+     269,
+     248
+    ],
+    [
+     222,
+     580,
+     259,
+     613,
+     213
+    ],
+    [
+     224,
+     272,
+     258,
+     301,
+     198
+    ],
+    [
+     54,
+     608,
+     124,
+     625,
+     185
+    ],
+    [
+     82,
+     508,
+     174,
+     538,
+     180
+    ],
+    [
+     231,
+     440,
+     259,
+     470,
+     171
+    ],
+    [
+     129,
+     584,
+     216,
+     599,
+     165
+    ],
+    [
+     54,
+     583,
+     125,
+     595,
+     134
+    ]
+   ],
+   "tamanho_tela": [
+    696,
+    260
+   ],
+   "tamanho_pdf": [
+    3994,
+    1682
+   ],
+   "laranja_por_cima_pct": 14.131,
+   "encaixe": 0.2147,
+   "escala": 1.015,
+   "desloc": [
+    9,
+    6
+   ],
+   "n_manchas": 236,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p7.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-p8": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-p8.png",
+  "livro": "Marial",
+  "pagina": "7 (metade da direita, depois de \"dividir esta\")",
+  "pagina_no_pdf": 8,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "folha dividida com \"dividir esta\", metade da direita, com \"Margens iguais\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   640,
+   77,
+   904,
+   773
+  ],
+  "segundos_ate_parar": 0.94,
+  "hora": "15:00:20",
+  "comparacao": {
+   "pct": 4.5221,
+   "pct_com_tracos_de_1_ponto": 6.5335,
+   "pontos": 8309,
+   "manchas": [
+    [
+     5,
+     492,
+     48,
+     585,
+     548
+    ],
+    [
+     4,
+     88,
+     44,
+     134,
+     318
+    ],
+    [
+     66,
+     138,
+     194,
+     150,
+     242
+    ],
+    [
+     4,
+     262,
+     31,
+     306,
+     238
+    ],
+    [
+     5,
+     414,
+     33,
+     445,
+     182
+    ],
+    [
+     5,
+     353,
+     28,
+     383,
+     177
+    ],
+    [
+     4,
+     185,
+     25,
+     214,
+     167
+    ],
+    [
+     99,
+     166,
+     132,
+     196,
+     158
+    ],
+    [
+     4,
+     232,
+     34,
+     260,
+     158
+    ],
+    [
+     5,
+     386,
+     28,
+     413,
+     151
+    ],
+    [
+     6,
+     585,
+     46,
+     603,
+     151
+    ],
+    [
+     5,
+     617,
+     46,
+     636,
+     151
+    ]
+   ],
+   "tamanho_tela": [
+    696,
+    264
+   ],
+   "tamanho_pdf": [
+    3979,
+    1691
+   ],
+   "laranja_por_cima_pct": 14.137,
+   "encaixe": 0.214,
+   "escala": 1.015,
+   "desloc": [
+    -4,
+    5
+   ],
+   "n_manchas": 220,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE-p8.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE-duas-p4": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE-duas-p4.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 4,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, conteúdo arrastado com o Mover, \"Margens iguais\" ligada - visto no \"Duas lado a lado\"",
+  "vista": [
+   56,
+   77,
+   1490,
+   786
+  ],
+  "caixa": [
+   177,
+   100,
+   763,
+   748
+  ],
+  "segundos_ate_parar": null,
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.1159,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    648,
+    586
+   ],
+   "tamanho_pdf": [
+    2068,
+    1870
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9735,
+   "escala": 1.005,
+   "desloc": [
+    1,
+    1
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rE-duas-p4.jpg",
+   "pdf": "cE-margens-mover-dividir.pdf"
+  }
+ },
+ "rE2-p1": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE2-p1.png",
+  "livro": "Siebmacher",
+  "pagina": 7,
+  "pagina_no_pdf": 1,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Melhorar, \"Margens iguais\" ligada e desligada de novo",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   305,
+   77,
+   1239,
+   785
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "15:02:46",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0788,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    934
+   ],
+   "tamanho_pdf": [
+    1239,
+    1634
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9831,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rE2-p1.jpg",
+   "pdf": "cE2-mover-dividir.pdf"
+  }
+ },
+ "rE2-p4": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE2-p4.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 4,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, conteúdo arrastado com a ferramenta Mover (parte passou da folha), \"Margens iguais\" desligada",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   527,
+   77,
+   1018,
+   773
+  ],
+  "segundos_ate_parar": 0.93,
+  "hora": "15:02:49",
+  "comparacao": {
+   "pct": 6.3406,
+   "pct_com_tracos_de_1_ponto": 8.1496,
+   "pontos": 21668,
+   "manchas": [
+    [
+     7,
+     27,
+     43,
+     579,
+     3396
+    ],
+    [
+     69,
+     659,
+     445,
+     689,
+     1399
+    ],
+    [
+     67,
+     11,
+     412,
+     36,
+     1042
+    ],
+    [
+     91,
+     247,
+     219,
+     308,
+     907
+    ],
+    [
+     57,
+     244,
+     91,
+     404,
+     846
+    ],
+    [
+     54,
+     453,
+     71,
+     653,
+     784
+    ],
+    [
+     73,
+     79,
+     91,
+     242,
+     617
+    ],
+    [
+     356,
+     261,
+     434,
+     286,
+     594
+    ],
+    [
+     341,
+     287,
+     432,
+     312,
+     470
+    ],
+    [
+     81,
+     288,
+     114,
+     348,
+     279
+    ],
+    [
+     299,
+     288,
+     334,
+     309,
+     262
+    ],
+    [
+     125,
+     310,
+     169,
+     396,
+     257
+    ]
+   ],
+   "tamanho_tela": [
+    696,
+    491
+   ],
+   "tamanho_pdf": [
+    1888,
+    1331
+   ],
+   "laranja_por_cima_pct": 25.116,
+   "encaixe": 0.0998,
+   "escala": 1.005,
+   "desloc": [
+    1,
+    -8
+   ],
+   "n_manchas": 279,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE2-p4.jpg",
+   "pdf": "cE2-mover-dividir.pdf"
+  }
+ },
+ "rE2-p7": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE2-p7.png",
+  "livro": "Marial",
+  "pagina": "7 (metade da esquerda, depois de \"dividir esta\")",
+  "pagina_no_pdf": 7,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, folha dividida com \"dividir esta\" (ferramenta Dividir), metade da esquerda",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   641,
+   77,
+   901,
+   773
+  ],
+  "segundos_ate_parar": 0.92,
+  "hora": "15:02:53",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0752,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    696,
+    260
+   ],
+   "tamanho_pdf": [
+    3876,
+    1446
+   ],
+   "laranja_por_cima_pct": 14.131,
+   "encaixe": 0.868,
+   "escala": 1.0,
+   "desloc": [
+    -1,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rE2-p7.jpg",
+   "pdf": "cE2-mover-dividir.pdf"
+  }
+ },
+ "rE2-p8": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE2-p8.png",
+  "livro": "Marial",
+  "pagina": "7 (metade da direita, depois de \"dividir esta\")",
+  "pagina_no_pdf": 8,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, folha dividida com \"dividir esta\", metade da direita",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   640,
+   77,
+   904,
+   773
+  ],
+  "segundos_ate_parar": 0.92,
+  "hora": "15:02:57",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0555,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    696,
+    264
+   ],
+   "tamanho_pdf": [
+    3861,
+    1455
+   ],
+   "laranja_por_cima_pct": 14.137,
+   "encaixe": 0.8392,
+   "escala": 1.0,
+   "desloc": [
+    -1,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rE2-p8.jpg",
+   "pdf": "cE2-mover-dividir.pdf"
+  }
+ },
+ "rE2-p4-mover": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rE2-p4-na-ferramenta-mover.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 4,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas); mexida nas rodadas anteriores",
+  "opcoes": "Mágico pro, conteúdo arrastado - vista DENTRO da ferramenta Mover (a área branca; o vermelho é o que passa dela)",
+  "vista": [
+   56,
+   77,
+   1490,
+   786
+  ],
+  "caixa": [
+   548,
+   117,
+   962,
+   704
+  ],
+  "segundos_ate_parar": null,
+  "comparacao": {
+   "pct": 3.4755,
+   "pct_com_tracos_de_1_ponto": 4.8375,
+   "pontos": 8446,
+   "manchas": [
+    [
+     0,
+     0,
+     414,
+     587,
+     8199
+    ],
+    [
+     404,
+     539,
+     414,
+     587,
+     210
+    ],
+    [
+     407,
+     498,
+     414,
+     511,
+     25
+    ],
+    [
+     406,
+     524,
+     414,
+     531,
+     12
+    ]
+   ],
+   "tamanho_tela": [
+    587,
+    414
+   ],
+   "tamanho_pdf": [
+    1888,
+    1331
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.8864,
+   "escala": 0.985,
+   "desloc": [
+    1,
+    0
+   ],
+   "n_manchas": 4,
+   "resultado": "diferente",
+   "lado_a_lado": "prints\\rE2-p4-mover.jpg",
+   "pdf": "cE2-mover-dividir.pdf"
   }
  }
 }
