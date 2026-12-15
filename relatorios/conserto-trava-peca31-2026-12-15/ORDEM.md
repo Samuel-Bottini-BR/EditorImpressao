@@ -32,7 +32,6 @@ do arquivo no disco, `_hora_em_que_nasceu`).
 - `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`
 - `tests/test_trava_c31_imagens_abertas.py`
 - `novo:relatorios/conserto-trava-peca31-2026-12-15/ONDE-PAREI.md`
-- `novo:_tmp/` — os temporários (fora do git)
 
 ## Não pode mexer
 1. **As outras peças da trava, o gancho e a configuração:** nada de `.claude/settings.json`, `ganchos/`, nem de outro arquivo de
@@ -159,5 +158,3 @@ Curta, do tamanho da mudança: a gerente confere a entrega, a rodada do GitHub e
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o número e o resultado da rodada do GitHub; a saída da trava na entrega
 da prévia (item 3); "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push
 no ramo `conserto-trava-peca31-2026-12-15`.
-
-**Pode:** 15/12/2026 — D-1065 — texto 880f99212ab1 — selo 3eabe416d7e4
