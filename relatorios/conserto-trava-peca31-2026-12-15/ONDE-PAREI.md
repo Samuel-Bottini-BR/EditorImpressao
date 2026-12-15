@@ -1,210 +1,203 @@
 # ONDE PAREI — Conserto da trava: a entrega recusada por imagens antigas
 
-Ordem: `relatorios/conserto-trava-peca31-2026-12-15/ORDEM.md` (D-1065). Cópia
+Ordem: `relatorios/conserto-trava-peca31-2026-12-15/ORDEM.md` (D-1065, D-1070). Cópia
 `D:\programas\EditorImpressao\.claude\worktrees\conserto-trava-peca31`, ramo `conserto-trava-peca31-2026-12-15`.
 
-**Situação (15/12/2026):** parei no item 1 com três perguntas (commit `2e7a95e8`); a gerente respondeu (abaixo, em
-"Respostas recebidas") e o trabalho seguiu.
+**Situação (15/12/2026): PARADO no item 4.** Na rodada do GitHub 49598830593 falhou um teste de fora deste conserto
+(`tests/test_decisoes_atualizacao.py::test_d714_a_versao_vem_de_um_lugar_so`; ver "Testes"). A ordem manda parar.
+Itens 1 e 2 feitos; o item 3 fica com a gerente, depois da junção (erro da ordem, abaixo).
 
-## Respostas recebidas (gerente, 15/12/2026)
-1. Samuel, à pergunta "Posso mandar o agente seguir a sugestão dele?": "pode mandar" (**D-1070**, no Livro, commit
-   `ddf54264` do ramo único). Vale a opção 1: imagem de `relatorios/conferir/` guardada no git no commit de partida nunca
-   é cobrada; as outras continuam decididas pela data, como hoje. Substitui, no item 2 da ordem, o "deixa de olhar a
-   data do disco": `_hora_em_que_nasceu` e `hora_do_commit` continuam. O teste antigo das sobras não muda (D-605).
-2. Usar `arquivos_do_commit` (desce nas subpastas); nenhuma função nova.
-3. Os nomes: `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o do defeito) e
-   `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (o da proteção), com a docstring explicando.
+## Arquivos que vou mexer
+- `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`
+- `tests/test_trava_c31_imagens_abertas.py`
+- `relatorios/conserto-trava-peca31-2026-12-15/ONDE-PAREI.md` (novo)
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1065: "podemos pular direto para o meu teste e um subagente conserta a trava, e quero saber qual é a proxima coisa a
   ser consertada no app, além disso me da um exe novo para eu enviar para o kaique para ele testar também"
+- D-1070: "pode mandar" (à pergunta "Posso mandar o agente seguir a sugestão dele?": imagem guardada no projeto no
+  começo do trabalho nunca é cobrada; as outras continuam pela data, como hoje)
 - D-1003: "ok" (à regra: toda imagem que o agente gravou ou que o antes e depois gerou é aberta por ele, uma por uma)
 - D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido
   e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
-- D-1070: "pode mandar" (à pergunta "Posso mandar o agente seguir a sugestão dele?": imagem guardada no projeto no
-  começo do trabalho nunca é cobrada; as outras continuam pela data, como hoje)
 - D-1017: "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera
   usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado aqui
-- A peça 31 inteira e os 5 testes de `tests/test_trava_c31_imagens_abertas.py` (D-1003; volta 4, D-1035):
+- A peça 31 inteira e os 5 testes antigos de `tests/test_trava_c31_imagens_abertas.py` (D-1003; volta 4, D-1035):
   - imagem da pasta da ordem não aberta → recusa; todas abertas → passa;
   - imagem do antes e depois (`relatorios/conferir/`) não aberta → recusa;
-  - **imagens que já estavam na cópia antes do commit de partida, de outra entrega, não contam**
-    (`test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida`, linhas 93 a 100);
+  - imagens que já estavam na cópia antes do commit de partida, de outra entrega, não contam
+    (`test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida`);
   - sem a cópia da ordem → recusa.
 - A abertura de imagem anotada pelo gancho de depois da leitura (D-1003): não muda.
 - Os outros testes da trava (`tests/test_trava_*.py`).
 
 ## Como fica para quem usa e no livro
-Nada muda para o Kaique nem no PDF: a peça só confere entregas de agentes. Para o Samuel: hoje a entrega da primeira
-parte da prévia fica recusada por 269 imagens antigas que não são dela; depois do conserto, essa recusa some, e imagem
-nova que o agente não abriu continua recusada.
+Nada muda para o Kaique nem no PDF: a peça só confere entregas de agentes. Para o Samuel: antes, a entrega da primeira
+parte da prévia ficava recusada por 269 imagens antigas que não são dela, e toda entrega feita numa cópia nova cairia
+no mesmo; depois, essa recusa some, a imagem nova que o agente não abriu continua recusada, e as sobras de outro
+trabalho na mesma cópia continuam sem cobrança (como antes). Nenhum problema novo achado: os 5 testes antigos da peça
+passam sem mudar.
 
 ## A causa, a regra e todos os caminhos
-- **A causa:** `imagens_do_antes_e_depois` decide "é desta entrega" pela hora em que o arquivo nasceu no disco
+- **A causa:** `imagens_do_antes_e_depois` decidia "é desta entrega" só pela hora em que o arquivo nasceu no disco
   (`_hora_em_que_nasceu`) comparada com a hora do commit de partida. Numa cópia nova o git cria todos os arquivos
-  guardados na hora do checkout, então as 269 imagens guardadas no git desde 05 e 06/10 parecem "novas".
+  guardados na hora do checkout, então as imagens guardadas no git desde 05 e 06/10 pareciam "novas".
   Conferido: `git ls-tree -r cd0f696f -- relatorios/conferir/` tem 536 arquivos, 269 imagens.
 - **A regra:** `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py::imagens_do_antes_e_depois`.
 - **Os caminhos:** um só. `conferir` (a peça, chamada pelo chamador na entrega, `eg.ENTREGAR`) é o único que chama
   `imagens_do_antes_e_depois` (busca por `imagens_do_antes_e_depois`, `c31_imagens_abertas` e `hora_do_commit` em
   `regras_dos_agentes/`, `tests/`, `ganchos/`: só a peça, o teste dela e a definição de `hora_do_commit` em
-  `conversa_com_o_git.py`, linha 89).
+  `conversa_com_o_git.py`). A lista do git na partida vem da peça única do git, `conversa_com_o_git.arquivos_do_commit`.
+
+## O que pode falhar e o que o programa faz
+- O git não responde ou o commit de partida não existe: `arquivos_do_commit` levanta `GitFalhou`, como já fazia
+  `hora_do_commit` na mesma linha; a peça quebra e o chamador barra (peça 4, "quebra barra"): nunca passa calada.
+- Erro de disco ao varrer `relatorios/conferir/` (`OSError`): a peça recusa com "não deu para contar as imagens do
+  antes e depois" (como antes).
+- Cópia da ordem que não existe: recusa (como antes; teste da volta 4).
+- Sem licença, sem internet, disco cheio, a pessoa diz "Não", arquivo preso, desligar no meio: não se aplicam, a peça só
+  lê o git e o disco.
+
+## Cada proteção e o teste que falha sem ela
+- Tirar da conta o que está no git na partida: `tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega`
+  (falha no código de partida, `cd0f696f`).
+- A data continua para o que não está no git: `tests/test_trava_c31_imagens_abertas.py::test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida`
+  (falha se a data sair: conferido no rascunho de 15/12, `1 failed, 6 passed`).
+- A imagem nova fora do git e não aberta continua recusada: `tests/test_trava_c31_imagens_abertas.py::test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta`
+  e `test_tem_que_barrar_volta4_imagem_do_antes_e_depois_que_o_agente_nao_abriu`.
+
+## De onde vem cada dado que a conferência usa
+- As imagens guardadas na partida: o git, `git ls-tree -r --full-tree --name-only -z <partida> -- relatorios/conferir/`
+  (`conversa_com_o_git.arquivos_do_commit`), no repositório da pasta principal (`ctx.raiz`); o commit de partida vem do
+  cabeçalho da ordem.
+- A hora da partida: o git (`log -1 --format=%ct`, `hora_do_commit`).
+- As imagens no disco e a hora em que nasceram: a cópia da ordem (`rglob` em `relatorios/conferir/`, `st_birthtime`).
+- As imagens abertas: o registro do gancho de depois da leitura (`agentes.imagens_lidas`), nunca o que o agente escreve.
+
+## O que li da peça de fora e onde
+- `git ls-tree -r --name-only -z <commit> -- <pasta>/`: lista todos os arquivos (blobs) da pasta, descendo nas
+  subpastas, no commit dado, sem olhar o disco (documentação do git, `git-ls-tree`: "-r Recurse into sub-trees").
+  Sem `-r` (o caso de `arquivos_da_pasta_no_commit`) só mostra o primeiro nível: por isso aquela devolve 0 arquivos em
+  `relatorios/conferir` (as imagens estão todas em subpastas).
+- `os.stat().st_birthtime` (Python 3.12+ no Windows): a hora de criação do arquivo; o git cria os arquivos no checkout,
+  e é por isso que a data sozinha falhava (documentação do Python, `os.stat_result.st_birthtime`).
+
+## O que foi feito
+A peça 31 deixou de cobrar as imagens de `relatorios/conferir/` que já estavam guardadas no git no commit de partida;
+as outras continuam decididas pela data, como antes (D-1065, D-1070). Dois testes novos provam o defeito e a proteção.
+
+## Arquivos criados ou alterados
+- `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`: `imagens_do_antes_e_depois` recebe `guardadas` (os
+  arquivos da pasta guardados no git na partida, por `git.arquivos_do_commit`) e os tira da conta; a data fica. O
+  comentário de `PASTA_DO_ANTES_E_DEPOIS` e a explicação do alto foram acertados (incluem o que é seguro e o que é
+  arriscado mudar).
+- `tests/test_trava_c31_imagens_abertas.py`: dois testes novos e dois ajudantes (`_partida_com_a_imagem_antiga_guardada`,
+  `_recusas_31`); os 5 antigos sem mudança.
+- `relatorios/conserto-trava-peca31-2026-12-15/ONDE-PAREI.md` (novo).
+
+## Como cumpri cada uma
+- **D-1065** (consertar a trava): teste `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega`
+  falha no código de partida com "a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada
+  por ela" e passa no novo; a rodada "Falha na partida" do GitHub e do PC deu "FALHA NA PARTIDA: PASSOU". A prova na
+  entrega da prévia (item 3) fica com a gerente, depois da junção.
+- **D-1070** (guardada no git nunca é cobrada; o resto pela data): o mesmo teste (a parte do git) e
+  `test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida` passando sem mudar (a parte da
+  data); `_hora_em_que_nasceu` e `hora_do_commit` continuam na peça.
+- **D-1003** (imagem nova não aberta é recusada): `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` e
+  os dois "tem que barrar" antigos passam.
+- **D-605** (o novo não estraga o testado): os 5 testes antigos de `test_trava_c31_imagens_abertas.py` passam sem
+  mudança; nenhum teste antigo foi mudado; os `tests/test_trava_*.py` passam no PC e a rodada do GitHub (abaixo).
+- **D-1017** (na dúvida, parar): parei três vezes e devolvi as perguntas (abaixo, "Perguntas respondidas"); nada foi
+  decidido sozinho, e a conferência 29 da trava não foi contornada.
+
+## Testes
+- **No PC, no código de partida** (`cd0f696f`, a mesma peça): `tests/test_trava_c31_imagens_abertas.py` →
+  `1 failed, 6 passed`: falha `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` por
+  `AssertionError: a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada por ela:
+  [Recusa(peca=31, motivo='o agente não abriu 1 de 1 imagens que gravou ou que o antes e depois gerou:
+  relatorios/conferir/conferencia-antiga-2026-10-05/depois/palatino_p066.png', ...)]`; o da proteção passa.
+- **Falha na partida, no PC** (`python -m regras_dos_agentes falha-na-partida --partida cd0f696f`): "certo: ...
+  test_tem_que_barrar_d1065_...: falha por uma conferência na partida" e `FALHA NA PARTIDA: PASSOU`.
+- **No PC, no código novo:** `tests/test_trava_c31_imagens_abertas.py` → `7 passed`. Os 53 `tests/test_trava_*.py`, um
+  por vez (antes da junção da gerente): 52 inteiros; `test_trava_ganchos_para_ligar.py` falhava por motivo de fora deste
+  conserto (ver Ressalvas). Depois da junção (`486ac7b0`): `tests/test_trava_ganchos_para_ligar.py` → `2 passed`;
+  `tests/test_trava_c31_imagens_abertas.py` → `7 passed`.
+- **GitHub:** rodada **49598830593** (ramo na ponta `486ac7b0`, `-f partida=cd0f696f`): **falhou** (failure).
+  - Passaram: "Falha na partida" (success), "Porteiro (juiz da versão de teste)", as partes 1, 3, 4 e 5 da suíte e
+    "Botões e prints da janela real".
+  - Falhou a parte 2 da suíte, com um teste só: `tests/test_decisoes_atualizacao.py::test_d714_a_versao_vem_de_um_lugar_so`
+    — `AssertionError: assert ['assinatura.py'] == []` (linha 81: "nenhum outro código do programa escreve o número").
+    Repete no PC: `1 failed, 1 passed, 36 deselected`.
+  - Não vem deste conserto: o número da versão passou a `1.2.0` no commit `445604b2` ("Versão 1.2.0 para o Kaique: a
+    primeira parte da prévia (D-1067, D-1068)"), que chegou pela junção da gerente (`486ac7b0`); o `assinatura.py` tem
+    desde 16/11 (`16c838a7`) o comentário de exemplo `versao: str      # "1.2.0"` (linha 216), que agora coincide com o
+    número. Nenhum commit meu mexe em `versao.py`, `assinatura.py` ou nesse teste. Não mexi: fora do "Pode mexer".
+  - A rodada anterior, 49597666878 (antes da junção), foi cancelada pela gerente; nela a "Falha na partida" deu success.
+
+## Testes com peça de mentira
+Nenhum: os testes usam o projeto de prova (`tests/trava_projeto_de_prova.py`), com git de verdade numa pasta temporária
+do pytest, arquivos de verdade no disco e o gancho de verdade (`trava.gancho`) para anotar as aberturas. A única coisa
+fixada é a hora do commit de partida (2000), pelo próprio git (`GIT_COMMITTER_DATE`), para não depender do relógio.
+
+## Caminho e função
+- Entrega (`python -m regras_dos_agentes.trava entregar <ordem>`) → `chamador.rodar` → `c31_imagens_abertas.conferir`
+  → `imagens_do_antes_e_depois(copia, hora_do_commit(partida), arquivos_do_commit(partida, "relatorios/conferir"))`.
+- Não há outro caminho que conte as imagens de `relatorios/conferir/`.
+
+## Máquina ou olho
+Tudo é teste de máquina (git e arquivos de verdade no projeto de prova, e a rodada do GitHub). Nada de olho: nenhuma
+imagem nem tela muda. As páginas de teste da ordem (palatino_p066, siebmacher_p009, graduale_p221) não mudam porque
+nenhuma linha do programa muda; só os nomes delas aparecem nos caminhos de prova do teste.
+
+## Ressalvas
+- **Junção feita pela gerente no meu ramo (commit `486ac7b0`, 15/12/2026).** O meu ramo tinha nascido antes de a
+  gerente juntar a prévia ao ramo único (`72d57e0e`). Por isso o `tests/test_trava_ganchos_para_ligar.py` falhava no PC
+  (`test_tem_que_barrar_nao_esta_ligada_ainda`: "a trava só é ligada depois do teste do Samuel (D-968)"), um teste que o
+  Samuel já tinha mandado acertar (D-1062, 14/12: virou `test_a_trava_dos_agentes_esta_ligada`). A gerente cancelou a
+  rodada 49597666878 e trouxe o ramo único para o meu ramo; eu não mudei esse teste. **Atenção na entrega pela trava:**
+  com essa junção, o ramo tem commits de junção depois da partida (`486ac7b0`, `72d57e0e`), e a peça 18 ("nenhum commit
+  de junção no ramo do agente depois da partida") e talvez a 17 (só o "Pode mexer") vão acusar isso ao rodar o
+  `entregar` desta ordem. Quem decide como tratar é a gerente.
+- **Item 3 (a prova na entrega da prévia):** feito pela gerente depois da junção, por erro da ordem (o agente não pode
+  citar a pasta principal). A saída da conferência 29 que recebi ao tentar: "Trava, conferência 29: o comando do agente
+  cita a pasta principal fora da cópia dele (d:/programas/editorimpressao/relatorios/motor-da-previa-2026-12-12/). o
+  agente trabalha só na cópia da ordem dele; ler, com as ferramentas de ler (D-991)." Até a gerente rodar, não está
+  provado que a entrega da prévia não traz outra recusa.
+- **A data continua valendo para as imagens fora do git** (D-1070). Uma imagem gerada por esta entrega e copiada de um
+  jeito que guarde a data antiga do arquivo não seria cobrada; não conheço caminho do programa que faça isso.
+- A ordem citava `arquivos_da_pasta_no_commit`; usei `arquivos_do_commit` (resposta 2 da gerente), porque a primeira não
+  desce nas subpastas e devolve 0 dos 536 arquivos.
+
+## Velocidade
+Não se aplica: nenhuma linha do programa (`core/`, `ui/`, `.py` da raiz) muda; só a peça da trava que confere entregas.
+
+## Ideias e bugs
+- Bug para a Lista de bugs (15/12/2026): a ordem de conserto mandava um agente rodar a trava sobre uma ordem da pasta
+  principal (item 3), o que a conferência 29 da trava proíbe (D-991). Onde: o modelo de ordem / a skill
+  `ordem-de-servico`. Já tratado pela gerente nesta ordem.
+- Nenhuma ideia nova.
+
+## Perguntas respondidas (gerente, 15/12/2026)
+1. Samuel, à pergunta "Posso mandar o agente seguir a sugestão dele?": "pode mandar" (D-1070, no Livro, commit
+   `ddf54264` do ramo único). Vale a opção 1: imagem de `relatorios/conferir/` guardada no git no commit de partida
+   nunca é cobrada; as outras continuam decididas pela data, como hoje. O teste antigo das sobras não muda (D-605).
+2. Usar `arquivos_do_commit` (desce nas subpastas); nenhuma função nova.
+3. Os nomes: `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o do defeito, que
+   falha na partida; a docstring explica que ele confere que a entrega NÃO é recusada) e
+   `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (o da proteção).
+4. O item 3 foi erro da ordem; sai da parte do agente e a gerente roda a trava na entrega da prévia depois da junção.
 
 ## Plano (copiado da ordem)
-1. **O teste que acusa o defeito.** — FEITO (nomes da resposta 3).
-2. **O conserto.** — FEITO (D-1065, D-1070): `imagens_do_antes_e_depois` recebe também `guardadas`, os arquivos de
-   `relatorios/conferir` guardados no git no commit de partida (`git.arquivos_do_commit`), e os tira da conta; a data
-   continua para o resto (`_hora_em_que_nasceu`, `hora_do_commit`). Comentário de `PASTA_DO_ANTES_E_DEPOIS` e explicação
-   do alto acertados. `arquivos_da_pasta_no_commit` não serve: ela só lista os arquivos direto na pasta, sem descer, e
-   as imagens estão todas em subpastas (`relatorios/conferir/<trabalho>/.../x.png`): devolve 0 de 536 na partida.
-   Saída: `.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q` → `7 passed in 16.09s`.
+1. **O teste que acusa o defeito.** — feito (commit `02c6c5c1`).
+2. **O conserto.** — feito (commit `093560c5`), com a D-1070 no lugar de "deixa de olhar a data do disco".
 3. **A prova na entrega de verdade.** — feito pela gerente depois da junção, por erro da ordem (o agente não pode citar
-   a pasta principal). Resposta da gerente à pergunta 4, 15/12/2026: "você agiu certo ao não contornar a trava. O item 3
-   foi erro da ordem (um agente não pode citar a pasta principal, D-991). Ele sai da sua parte: a gerente roda a trava
-   na entrega da prévia depois de juntar o seu conserto ao ramo único". A saída da conferência 29 que recebi ao tentar:
-   "Trava, conferência 29: o comando do agente cita a pasta principal fora da cópia dele
-   (d:/programas/editorimpressao/relatorios/motor-da-previa-2026-12-12/). o agente trabalha só na cópia da ordem dele;
-   ler, com as ferramentas de ler (D-991)."
-4. **Conferir tudo e entregar.** — PARADO: um teste da trava falha no PC (a ordem manda parar).
-   - Os 53 `tests/test_trava_*.py`, um arquivo por vez no PC (15/12/2026): 52 passam inteiros; o
-     `tests/test_trava_ganchos_para_ligar.py` dá `1 failed, 1 passed`.
-   - O que falha: `tests/test_trava_ganchos_para_ligar.py::test_tem_que_barrar_nao_esta_ligada_ainda`, com a mensagem
-     `AssertionError: a trava só é ligada depois do teste do Samuel (D-968)` / `assert not True` (linha 25). O teste lê
-     `.claude/settings.json` da cópia e exige que o gancho de abrir agente NÃO esteja lá; ele está desde o commit
-     `268c7e07` ("Liga a trava ... para testar no uso de verdade (pedido do Samuel em 11/12)").
-   - Não vem deste conserto: `git diff cd0f696f HEAD -- .claude tests/test_trava_ganchos_para_ligar.py
-     regras_dos_agentes/trava/comum/ordens_que_contam.py` sai vazio; o mesmo teste falha igual no código da partida.
-     Não mexi nele (não está no "Pode mexer", e teste antigo não se muda para passar).
-   - A rodada do GitHub com `-f partida=cd0f696f` foi disparada no commit `8ddc5dc3`: número 49597666878, ainda
-     rodando quando parei.
-
-## Item 1: os dois testes, rodados no código da partida
-No fim de `tests/test_trava_c31_imagens_abertas.py`:
-- `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o defeito; confere que a entrega
-  NÃO é recusada pela peça 31; a docstring explica o nome);
-- `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (a proteção; passa antes e depois).
-
-O caso do defeito: a imagem antiga é guardada no git num commit com a hora fixa em 2000, que vira a partida da ordem; o
-arquivo no disco é mais novo (como numa cópia nova), sem depender do relógio da máquina (E13).
-
-Rodada no código da partida (a peça é a mesma de `cd0f696f`: o ramo só acrescentou a ordem e o Livro):
-`.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q -p no:cacheprovider`
-
-```
-FAILED tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega
-E   AssertionError: a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada por ela:
-    [Recusa(peca=31, motivo='o agente não abriu 1 de 1 imagens que gravou ou que o antes e depois gerou:
-    relatorios/conferir/conferencia-antiga-2026-10-05/depois/palatino_p066.png', ...)]
-1 failed, 6 passed in 18.68s
-```
-O do defeito falha por uma conferência (AssertionError) com o defeito na mensagem; o da proteção passa.
-
-A rodada da partida, no PC (`python -m regras_dos_agentes falha-na-partida --partida cd0f696f`):
-```
-certo: tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega: falha por uma conferência na partida
-FALHA NA PARTIDA: PASSOU
-```
-
-## O que achei ao testar o conserto (rascunho, desfeito; nada guardado)
-Para saber se o conserto da ordem quebrava algo, montei-o num rascunho, rodei o arquivo de teste e voltei a peça ao
-original (cópia em `C:\Users\fotog\AppData\Local\Temp\claude\s\162267314821\scratchpad\c31_original.py`).
-
-- **Sem olhar a data, como a ordem pede** (tirar da conta só o que está no git na partida):
-  `1 failed, 6 passed` — quebra o teste antigo
-  `test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida` (linha 100): as imagens que
-  ficaram na cópia de uma entrega anterior, fora do git e criadas antes da partida, voltam a ser cobradas.
-- **Tirando da conta o que está no git na partida e mantendo a data só para o que não está no git:** `7 passed`
-  (os 5 antigos e os 2 novos).
-- **A função que a ordem manda usar não acha as imagens:** `arquivos_da_pasta_no_commit(".", "cd0f696f",
-  "relatorios/conferir")` devolve **0** arquivos (ela não desce nas pastas de dentro, e as 269 imagens estão todas em
-  subpastas); a vizinha dela na mesma peça única do git, `arquivos_do_commit` (já existe, usada pela peça 33), devolve
-  **536** arquivos, 269 imagens.
+   a pasta principal); commit `8ddc5dc3` só com a anotação.
+4. **Conferir tudo e entregar.** — PARADO: falha na rodada do GitHub de um teste de fora (ver "Testes").
 
 ## Perguntas para o Samuel
-
-### Pergunta 1 (para o Samuel): imagens que sobraram de outro trabalho na mesma pasta
-
-**Do que se trata.** É a conferência automática que roda quando um agente entrega o trabalho: ela confere se o agente
-abriu, uma por uma, as imagens de antes e depois daquele trabalho. Hoje ela recusou a entrega da prévia por 269 imagens
-antigas, de outubro, que não são da prévia (o conserto que você mandou fazer hoje).
-
-**O que acontece hoje.** A conferência decide "esta imagem é deste trabalho" pela data em que o arquivo apareceu na pasta.
-Isso erra com as imagens antigas guardadas no projeto: numa pasta nova elas aparecem com a data do dia. Mas a mesma data
-também acerta um caso que já está testado: imagens que sobraram na pasta de um trabalho anterior (feitas antes deste
-começar) **não** são cobradas deste.
-
-**O ponto.** O pedido do conserto diz para a conferência deixar de olhar a data. Se deixar, as imagens que sobraram de um
-trabalho anterior voltam a ser cobradas, e o teste que já existe para isso quebra. Isso mudaria uma coisa já escolhida e
-testada, por isso parei.
-
-**O que você escolhe:**
-- **Opção 1 (sugestão):** as imagens guardadas no projeto no início do trabalho nunca são cobradas (o conserto); as que
-  não estão guardadas continuam decididas pela data, como hoje. Resultado: a recusa da prévia some, a imagem nova não
-  aberta continua recusada e as sobras de outro trabalho continuam sem cobrança. Testei num rascunho: os 7 testes
-  passam, os 5 antigos sem mudar nada. Nada do que já funciona muda.
-- **Opção 2:** deixar de olhar a data de vez, como está no pedido. Resultado: a recusa da prévia some, mas qualquer
-  imagem que sobrou de outro trabalho na mesma pasta passa a ser cobrada (o agente teria de abri-la ou apagá-la). O teste
-  antigo teria de mudar, o que precisa da sua aprovação.
-- **Só comentário.**
-
-Situação: o conserto está parado esperando esta resposta; nada foi mudado na conferência.
-
-### Pergunta 2 (técnica, para a gerente): qual função do git usar
-O pedido manda usar `arquivos_da_pasta_no_commit` (`regras_dos_agentes/conversa_com_o_git.py`, linha 366). Ela não desce
-nas subpastas e devolve 0 arquivos para `relatorios/conferir` na partida `cd0f696f`. A vizinha dela, `arquivos_do_commit`
-(linha 375, mesma peça única do git, já usada pela peça 33), desce e devolve os 536 arquivos (269 imagens). Sugestão:
-usar `arquivos_do_commit`; nenhuma função nova é escrita.
-
-### Pergunta 3 (técnica, para a gerente): o nome dos dois testes
-A rodada "Falha na partida" (`regras_dos_agentes/falha_na_partida.py`, `PREFIXO = "test_tem_que_barrar"`) roda no código
-da partida só os testes novos cujo nome começa por `test_tem_que_barrar`, e cada um tem de falhar lá por uma conferência.
-Se não houver nenhum, ela diz "NAO CONFERIDO (nenhum teste novo \"tem que barrar\")", e o formulário da entrega deixa a
-entrega pendente (`formulario.py`, linhas 545 a 551).
-- O teste do defeito confere uma coisa que **não pode** ser barrada (a imagem antiga guardada), mas precisa começar por
-  `test_tem_que_barrar` para ser rodado na partida: o nome e o que ele confere não combinam (a ordem manda parar aqui).
-- O teste da proteção confere uma coisa que **tem que** ser barrada (a imagem nova não aberta), mas passa na partida; se
-  começar por `test_tem_que_barrar`, a rodada diz "passa na partida: não prova o conserto" e barra a entrega.
-
-Sugestão: o do defeito como `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o
-"tem que barrar" lido como "o teste barra o defeito": a cobrança indevida), e o da proteção com um nome fora dos dois
-prefixos, `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (a rodada da partida não o roda, e ele passa
-antes e depois, como a ordem pede). Os dois nomes ficam ao lado de um par fora do costume "tem que barrar / não pode
-barrar" (D-957); por isso pergunto antes.
-
-### Pergunta 4 (técnica, para a gerente): o item 3 precisa da pasta principal, que a trava não me deixa citar
-O item 3 manda rodar a trava (`entregar`) na ordem da prévia, `ORDEM-parte1-continuacao4.md`, com o código da minha
-cópia. Tentei dos dois jeitos:
-- **Citando a ordem na pasta principal** (o único jeito de a trava ler a ordem de verdade, com as marcas "Pode" e
-  "Aberta"): o gancho barrou o meu comando antes de rodar: "Trava, conferência 29: o comando do agente cita a pasta
-  principal fora da cópia dele (.../relatorios/motor-da-previa-2026-12-12/). o agente trabalha só na cópia da ordem
-  dele; ler, com as ferramentas de ler (D-991)." Contornar a conferência 29 (montar o caminho dentro do Python, por
-  exemplo) seria desligar uma proteção para passar; não fiz.
-- **Citando a cópia da ordem que está na minha cópia** (cwd e `PYTHONPATH` na minha cópia): a trava recusa por outro
-  motivo, sem chegar a valer como prova da peça 31, e não escreve nada (saída 2, `git status` limpo):
-  ```
-  Trava, conferência 1: a ordem tem de estar numa pasta de trabalho dentro de relatorios/ da pasta principal (D:\programas\EditorImpressao).
-  Trava, conferência 21: a ordem não tem a marca do "pode". rode o comando pode da trava.
-  ```
-Além disso, se todas as peças passassem, o comando escreveria a marca "Entregue" na ordem da prévia e a lista "ao
-redor" na pasta dela, as duas na pasta principal (`chamador.escrever_marca` e `__main__.gravar_ao_redor`), fora da
-minha cópia.
-
-Sugestão: a gerente roda o item 3 ela mesma. O Python carrega o código da pasta de onde roda, então: com a pasta atual
-na minha cópia (`.claude\worktrees\conserto-trava-peca31`), rodar `python -m regras_dos_agentes.trava entregar
-<caminho inteiro da ordem da prévia na pasta principal>`. Se passar, a trava escreve a marca "Entregue" na ordem da
-prévia e a lista "ao redor": a gerente decide se guarda ou desfaz. Depois me retoma para o item 4 (ou me manda seguir
-o item 4 já, enquanto ela roda o 3).
-
-## Decisões procuradas antes de cada pergunta
-- Pergunta 1: D-1003 (a regra das imagens abertas), D-1035 (a volta 4, que trouxe as imagens do antes e depois e o
-  teste "as de antes da partida não contam"), D-605 (teste antigo não muda), D-1065 (o pedido). Nenhuma diz o que fazer
-  com as sobras de outro trabalho quando a data sai.
-- Pergunta 4: D-991 (o agente trabalha só na sua cópia; a conferência 29), D-964 (a trava escreve a marca, a gerente
-  guarda). A ordem não diz como rodar o item 3 sem citar a pasta principal.
-- Pergunta 3: D-957 (o par "tem que barrar / não pode barrar"), D-1007 (o teste do conserto falha na partida). Nenhuma
-  trata o conserto de uma recusa indevida (falso alarme), em que o teste que falha na partida é um "não pode barrar".
+Nenhuma: as quatro perguntas desta tarefa foram respondidas (ver "Perguntas respondidas").
 
 ## Commit
-(o commit desta parada vem logo abaixo no ramo)
+o commit desta parada (o último do ramo); a entrega não está pronta.
