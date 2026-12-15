@@ -10,16 +10,15 @@ from __future__ import annotations
 import copy
 
 import traceback
+from collections import OrderedDict
 from pathlib import Path
 
 import numpy as np
 import shiboken6
 from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Signal
 
-from core import etapas, fundo_tirado, luz_scantailor
-from core.misto import escolhas_da_pagina as escolhas_do_misto
-from core.pontinhos_scantailor import escolha_da_pagina as pontinhos_da_pagina
-from core.pipeline import acertar_no_tamanho_do_pdf, faixa_da_sobra, precisa_do_desenho_do_pdf
+from core import desentortar_scantailor, etapas, fundo_tirado
+from core.motor_da_pagina import Desistiu, Fotografia, Guardados, anotando, diminuir, usando
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
 from core.pdf_io import ErroPDF, abrir_pdf
@@ -29,7 +28,10 @@ from core.pipeline import (
     analisar_projeto,
     desentortar_por_medir,
     estado_do_desentortar,
+    faixa_da_sobra,
+    impressao_da_pagina,
     medir_o_desentortar,
+    o_tamanho_do_livro_de_agora,
     processar,
     renderizar_com_filtro,
     renderizar_pagina,
@@ -37,26 +39,37 @@ from core.pipeline import (
 from modelos import ConfigPagina, Projeto
 from registro import registrar_erro
 
-# Ordem da fila de previas (QThreadPool.start: maior sai primeiro). D4,
-# 06/10/2026: a pagina que esta na tela passa na frente das adiantadas
+# Ordem da fila de previas (GerenciadorPrevias._proximo: maior sai primeiro).
+# D4, 06/10/2026: a pagina que esta na tela passa na frente das adiantadas
 # (pre_carregar) - depois de girar "todas", a fila estava cheia de pedidos
-# adiantados do giro de antes, e a pagina da vez esperava atras deles.
-# Seguro mudar: os numeros, mantendo a da vez maior.
-PRIORIDADE_DA_VEZ = 1
+# adiantados do giro de antes, e a pagina da vez esperava atras deles. No meio,
+# os cartoes da pagina da vez. Seguro mudar: os numeros, nesta ordem.
+PRIORIDADE_DA_VEZ = 2
+PRIORIDADE_DOS_CARTOES = 1
 PRIORIDADE_ADIANTADA = 0
 
-# O que marca, na chave, o pedido da MEDIDA do "Para revisar" (ver
-# GerenciadorPrevias.pedir_medida): "<indice>:medida:<chave da previa na
-# resolucao do PDF>". Nao muda nada no disco: e so nome de pedido desta sessao.
-MARCA_DA_MEDIDA = ":medida:"
-# O que a tarefa do acerto devolve no lugar da imagem: um ponto so. A forma
-# diz se a marcacao da pagina mudou (a previa guardada dela ficou velha).
-FORMA_SEM_MUDANCA = (1, 1)
-FORMA_MARCACAO_MUDOU = (1, 2)
+# A resolucao em que a pagina grande e MOSTRADA: a imagem do PDF, diminuida (uma
+# A4 fica com ~1290 pontos de altura, mais que a area da pagina numa tela comum;
+# com zoom, ou numa tela maior, a tela usa a de tamanho real). Seguro mudar.
+DPI_DA_TELA = 110
 
-# Quantas previas ficam guardadas na memoria. Cada uma tem ~900 px de altura;
-# 30 delas cabem folgado e cobrem a navegacao para frente e para tras.
-TAMANHO_CACHE = 30
+# Quantos desenhos ao mesmo tempo: dois quando a pessoa pede (a pagina para onde
+# ela foi nao espera a de antes acabar). As adiantadas vao uma por vez e so com
+# tudo o mais parado: cada uma e um desenho do tamanho do PDF, e duas juntas
+# atrasariam a pagina da vez e dobrariam a memoria.
+DESENHOS_JUNTOS = 2
+
+# Quantas paginas seguintes o programa adianta enquanto a pessoa olha a da vez.
+PAGINAS_ADIANTADAS = 3
+
+# Quanto de memoria as imagens guardadas podem ocupar, em megabytes (D-1053; ate
+# 12/12/2026 eram 30 imagens, do tamanho que fossem). Uma pagina A4 no tamanho do
+# PDF tem uns 26 MB em cor e 9 em preto e branco; diminuida, uns 3,5 MB. Saem
+# primeiro as de tamanho real que nao sao a da vez, depois as outras, sempre as
+# mais antigas antes (GerenciadorPrevias._enxugar). Seguro mudar: o numero (menor
+# = mais paginas refeitas ao voltar). Arriscado: passar muito disto num
+# computador com pouca memoria.
+LIMITE_DE_MEMORIA_MB = 256
 
 
 def _emitir_se_vivo(dono: QObject, sinal, *args) -> None:
@@ -777,10 +790,8 @@ class _SinaisPrevia(QObject):
     """Sinais de uma tarefa de prévia. Existe separado de _TarefaPrevia porque
     QRunnable nao e QObject e nao pode emitir sinal Qt sozinho."""
 
-    # chave, imagem numpy, geracao do pedido (GerenciadorPrevias._geracao_de;
-    # None = folha crua, que nunca fica velha: o giro vai na chave e no pedido)
-    pronta = Signal(str, object, object)
-    falhou = Signal(str, object)              # chave, geracao do pedido
+    pronta = Signal(str, object, object)      # chave, _Desenho, _Pedido
+    falhou = Signal(str, object)              # chave, _Pedido
 
 
 class _SinaisCartoes(QObject):
@@ -892,101 +903,122 @@ class _TarefaMedirDesentortar(QRunnable):
         _emitir_se_vivo(self.sinais, self.sinais.medido, self.indice_pagina)
 
 
-class _TarefaPrevia(QRunnable):
-    """Gera UMA prévia. Descartavel: o pool cuida do ciclo de vida.
+class _Pedido:
+    """Um desenho pedido ao GerenciadorPrevias: o que, em que resolucao e de que
+    estado da pagina.
 
-    filtro: None (o padrao) desenha a pagina como ela esta. Um filtro desenha
-    a pagina COMO SAIRIA com ele, sem muda-la (core.pipeline.
-    renderizar_com_filtro) - item 1.1: o cartao "Tirar o fundo" e o
-    "comparar" da tela ampliada, que precisam do resultado de verdade do
-    core/camadas.py (le o PDF, ~1 a 2 s), por isso numa tarefa de fundo.
-    """
+    tipo: PAGINA (a pagina como vai sair), COM_FILTRO (numa copia, com `filtro`),
+    RECORTE (a da ferramenta Cortar: girada e dividida, nunca cortada) ou FOLHA
+    (a folha crua; `rotacao` = o giro que a chave promete). foto: a pagina como
+    estava quando o desenho COMECOU (core/motor_da_pagina.Fotografia); a folha
+    crua nao tem. impressao: a impressao digital dela nessa hora."""
+
+    PAGINA, COM_FILTRO, RECORTE, FOLHA = "pagina", "com_filtro", "recorte", "folha"
+
+    __slots__ = ("chave", "tipo", "indice", "dpi", "filtro", "rotacao", "prioridade", "vez", "foto",
+                 "impressao", "guardados", "valendo")
+
+    def __init__(self, chave: str, tipo: str, indice: int, dpi: int,
+                 prioridade: int = PRIORIDADE_DA_VEZ, filtro: str | None = None,
+                 rotacao: int | None = None) -> None:
+        self.chave, self.tipo, self.indice, self.dpi = chave, tipo, indice, dpi
+        self.filtro, self.rotacao, self.prioridade = filtro, rotacao, prioridade
+        self.vez = 0                             # a ordem em que foi pedido
+        self.foto: Fotografia | None = None
+        self.impressao: str | None = None
+        self.guardados: Guardados | None = None
+        self.valendo = True                      # False: a pagina mudou depois (invalidar)
+
+
+class _Desenho:
+    """O que uma tarefa entrega: a imagem para mostrar, a de tamanho real (so a
+    da pagina grande da tela) e o que o desenho anotou na fotografia da pagina."""
+
+    __slots__ = ("imagem", "em_tamanho_real", "deixou")
+
+    def __init__(self, imagem: np.ndarray, em_tamanho_real: np.ndarray | None = None,
+                 deixou=None) -> None:
+        self.imagem, self.em_tamanho_real, self.deixou = imagem, em_tamanho_real, deixou
+
+
+class _Guardada:
+    """Uma imagem pronta guardada, e o que o desenho anotou na pagina. impressao:
+    a da pagina de que o desenho partiu. volta: ver o_trabalho_voltou."""
+
+    __slots__ = ("indice", "imagem", "deixou", "impressao", "volta")
+
+    def __init__(self, indice: int, imagem: np.ndarray, deixou, impressao: str | None,
+                 volta: int) -> None:
+        self.indice, self.imagem, self.deixou = indice, imagem, deixou
+        self.impressao, self.volta = impressao, volta
+
+
+class _TarefaPrevia(QRunnable):
+    """Faz UM desenho fora da tela. Descartavel: o pool cuida do ciclo de vida.
+
+    dpi: o da imagem que volta. dpi_do_desenho: o do desenho. Na pagina grande da
+    tela o desenho e na resolucao do PDF (a imagem do PDF) e a que volta e ela
+    diminuida (core/motor_da_pagina.diminuir); nos outros pedidos os dois sao o
+    mesmo (as telas da segunda parte da D-1053).
+
+    pedido: o _Pedido (None: quem chama a tarefa solta, sem o gerenciador; ai ela
+    desenha a pagina viva de `projeto`)."""
 
     def __init__(self, chave: str, caminho_pdf: str, projeto: Projeto,
                  indice_pagina: int, dpi: int, sinais: _SinaisPrevia,
-                 filtro: str | None = None, rotacao: int | None = None,
-                 geracao: tuple | None = None) -> None:
+                 pedido: _Pedido | None = None, dpi_do_desenho: int | None = None) -> None:
         super().__init__()
         self.chave = chave
-        # De que "geracao" da pagina e o pedido (GerenciadorPrevias._geracao_de):
-        # volta junto com a imagem, e o gerenciador joga fora a que chegar de
-        # antes de um invalidar (D4, 06/10/2026). None: sempre vale.
-        self.geracao = geracao
         self.caminho_pdf = caminho_pdf
         self.projeto = projeto
         self.indice_pagina = indice_pagina
         self.dpi = dpi
+        self.dpi_do_desenho = dpi if dpi_do_desenho is None else dpi_do_desenho
         self.sinais = sinais
-        self.filtro = filtro
-        # Etapa 9b-2 (D-473/D-064): no acerto do tamanho do PDF, a resolucao
-        # da previa da tela, para a imagem do PDF voltar reduzida a ela
-        # (None = nao devolve a imagem). Posto por GerenciadorPrevias._comecar.
-        self.dpi_da_tela: int | None = None
-        # So para a folha crua: o giro que a CHAVE promete, anotado na hora
-        # do pedido (GerenciadorPrevias.pegar_folha). Ler folha.rotacao aqui,
-        # no outro fio, guardaria sob a chave do giro de antes uma folha
-        # girada depois (a pessoa girou enquanto a tarefa esperava na fila).
-        self.rotacao = rotacao
+        self.pedido = pedido
 
     def run(self) -> None:
-        """Renderiza a pagina (ou a folha crua) e emite o resultado pelo
-        sinal - nunca levanta excecao para fora, so registra e emite falhou."""
+        """Desenha e emite `pronta` ou `falhou`, sempre um dos dois (a fila do
+        gerenciador conta com isso) - nunca levanta excecao para fora."""
         try:
-            if self.chave.startswith("folha:"):
-                self._folha_crua()
-                return
-            if not 0 <= self.indice_pagina < len(self.projeto.paginas):
-                if MARCA_DA_MEDIDA in self.chave:
-                    # a pagina deixou de existir: avisa, para a fila dos
-                    # desenhos do tamanho do PDF nao ficar parada atras deste
-                    _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.geracao)
-                return
-            if ":recorte:" in self.chave:
-                self._para_recorte()
-                return
-            pagina = self.projeto.paginas[self.indice_pagina]
-            # Cada tarefa abre o seu proprio documento: um fitz.Document nao
-            # pode ser usado por duas threads ao mesmo tempo.
-            doc = abrir_pdf(self.caminho_pdf)
-            try:
-                if MARCA_DA_MEDIDA in self.chave:
-                    # O acerto no tamanho do PDF (12 e 13/10/2026): por
-                    # tras, a marcacao provisoria (a da previa) e trocada pela
-                    # achada na pagina do tamanho do PDF e, onde a regra do
-                    # "Para revisar" vale, a pagina e medida (os avisos e a
-                    # forca sozinha sao acertados la dentro). Nenhuma imagem
-                    # grande volta: so um aviso de "pronto", que diz se a
-                    # marcacao mudou (ai a previa tem de ser desenhada de novo).
-                    mudou, grande = acertar_no_tamanho_do_pdf(doc, self.projeto, pagina,
-                                                              com_a_imagem=True)
-                    img = np.zeros(FORMA_MARCACAO_MUDOU if mudou else FORMA_SEM_MUDANCA, np.uint8)
-                    if grande is not None and self.dpi_da_tela:
-                        # etapa 9b-2 (D-473/D-064): a imagem do tamanho do
-                        # PDF, REDUZIDA ao tamanho da previa (INTER_AREA,
-                        # como o ScanTailor mostra a saida), vai junto: a
-                        # tela troca a previa por ela (GerenciadorPrevias.
-                        # _guardar). Reduzir aqui, no fio de fundo.
-                        import cv2
-
-                        escala = float(self.dpi_da_tela) / float(max(1, self.dpi))
-                        largura = max(1, int(round(grande.shape[1] * escala)))
-                        altura = max(1, int(round(grande.shape[0] * escala)))
-                        img = (img, cv2.resize(grande, (largura, altura),
-                                               interpolation=cv2.INTER_AREA))
-                    del grande
-                elif self.filtro is None:
-                    img, _ = renderizar_pagina(doc, self.projeto, pagina, dpi=self.dpi)
-                else:
-                    img, _ = renderizar_com_filtro(doc, self.projeto, pagina,
-                                                   self.filtro, dpi=self.dpi)
-            finally:
-                doc.close()
-            _emitir_se_vivo(self.sinais, self.sinais.pronta, self.chave, img, self.geracao)
+            desenho = self._desenhar()
+        except Desistiu:
+            _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.pedido)
+            return
         except Exception:  # noqa: BLE001 - previa que falha nao derruba a tela
             registrar_erro("previa", traceback.format_exc())
-            _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.geracao)
+            _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.pedido)
+            return
+        _emitir_se_vivo(self.sinais, self.sinais.pronta, self.chave, desenho, self.pedido)
 
-    def _para_recorte(self) -> None:
+    def _desenhar(self) -> _Desenho:
+        """Cada tarefa abre o seu proprio documento: um fitz.Document nao pode ser
+        usado por duas threads ao mesmo tempo."""
+        pedido = self.pedido or _Pedido(self.chave, _Pedido.PAGINA, self.indice_pagina, self.dpi)
+        doc = abrir_pdf(self.caminho_pdf)
+        try:
+            if pedido.tipo == _Pedido.FOLHA:
+                return _Desenho(self._folha_crua(doc, pedido.rotacao))
+            projeto = self.projeto if pedido.foto is None else pedido.foto.projeto
+            pagina = projeto.paginas[self.indice_pagina]
+            if pedido.tipo == _Pedido.COM_FILTRO:
+                # uma copia da pagina com outro filtro: nada do que o desenho
+                # anota vale para a pagina
+                img, _ = renderizar_com_filtro(doc, projeto, pagina, pedido.filtro, dpi=self.dpi)
+                return _Desenho(img)
+            with anotando(pagina, projeto.folhas[pagina.folha]) as anotado:
+                if pedido.tipo == _Pedido.RECORTE:
+                    img = self._para_recorte(doc, projeto, pagina)
+                else:
+                    with usando(pedido.guardados, lambda: pedido.valendo):
+                        img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
+        finally:
+            doc.close()
+        if self.dpi_do_desenho == self.dpi:
+            return _Desenho(img, deixou=anotado.deixou)
+        return _Desenho(diminuir(img, self.dpi_do_desenho, self.dpi), img, anotado.deixou)
+
+    def _para_recorte(self, doc, projeto: Projeto, pagina: ConfigPagina) -> np.ndarray:
         """Girada e dividida, mas nunca cortada - o que a aba Bordas mostra
         enquanto o recorte está sendo ajustado. Ver `core.pipeline.
         preparar_para_recorte`: sem isso, o retângulo do recorte era desenhado
@@ -994,55 +1026,60 @@ class _TarefaPrevia(QRunnable):
         atualização."""
         from core.pipeline import renderizar_pagina_para_recorte
 
-        pagina = self.projeto.paginas[self.indice_pagina]
-        doc = abrir_pdf(self.caminho_pdf)
-        try:
-            img = renderizar_pagina_para_recorte(doc, self.projeto, pagina, dpi=self.dpi)
-        finally:
-            doc.close()
+        img = renderizar_pagina_para_recorte(doc, projeto, pagina, dpi=self.dpi)
         if getattr(pagina, "inserida", 0):
             # D-623 (defeito B do verificador, 05/11/2026): a pagina em branco
             # posta a mao copia a folha da vizinha so pelo tamanho; o PDF a
             # deixa sempre branca (core/pipeline._filtrar), e a tela tambem:
             # do mesmo tamanho, toda branca (antes mostrava a vizinha).
             img = np.full_like(img, 255)
-        _emitir_se_vivo(self.sinais, self.sinais.pronta, self.chave, img, self.geracao)
+        return img
 
-    def _folha_crua(self) -> None:
+    def _folha_crua(self, doc, rotacao: int | None) -> np.ndarray:
         """A folha inteira, sem nenhum processamento alem do giro de 90 em 90
-        (self.rotacao; 0 = como veio no PDF).
+        (`rotacao`, o anotado no pedido; 0 = como veio no PDF).
 
         E o que a aba 'Onde cortar' precisa: o usuario tem que ver a lombada
         como ela veio para saber onde a linha deve ficar. Sem o giro
         (rotacao 0), e a base dos cartoes da aba Filtro e do "comparar" da
         tela ampliada, que passam por core.pipeline.preparar_metade - e e
-        ele que gira (D1, 06/10/2026).
-        """
+        ele que gira (D1, 06/10/2026)."""
         from core.endireitar import girar_90
         from core.pdf_io import pagina_para_array
 
-        doc = abrir_pdf(self.caminho_pdf)
-        try:
-            img = pagina_para_array(doc, self.indice_pagina, dpi=self.dpi)
-        finally:
-            doc.close()
-        rotacao = self.rotacao
-        if rotacao is None:            # pedido sem o giro anotado: o de agora
-            rotacao = self.projeto.folhas[self.indice_pagina].rotacao
-        if rotacao:
-            img = girar_90(img, rotacao)
-        _emitir_se_vivo(self.sinais, self.sinais.pronta, self.chave, img, self.geracao)
+        img = pagina_para_array(doc, self.indice_pagina, dpi=self.dpi)
+        return girar_90(img, rotacao) if rotacao else img
 
 
 class GerenciadorPrevias(QObject):
-    """Fila de prévias com cache.
+    """A fila dos desenhos da tela e as paginas prontas guardadas.
 
-    Duas coisas garantem que a tela de conferir abra em segundos mesmo com 500
-    páginas: só pedimos a prévia da página visivel (mais 3 adiante, de fundo) e
-    guardamos as ultimas TAMANHO_CACHE em memória.
-    """
+    A PAGINA GRANDE (D-1041 a D-1053, 12/12/2026). Quem desenha e a mesma funcao
+    do PDF (core/pipeline._desenhar_a_pagina), sempre na resolucao do PDF; aqui
+    ficam a imagem de tamanho real (para o zoom) e a diminuida (a que a tela
+    mostra, em `dpi_da_tela`). Nao ha imagem provisoria nem segunda passada.
+    Pedir uma pagina em OUTRA resolucao (o "Ver de perto", os cartoes) ainda a
+    desenha nessa resolucao, como sempre: sao telas da segunda parte do plano.
 
-    pronta = Signal(str, object)
+    O QUE FICOU VELHO, o programa sabe sozinho: cada imagem e guardada com a
+    impressao digital da pagina (core/pipeline.impressao_da_pagina). Mudou a
+    pagina, a impressao e outra, e a imagem nova e pedida; voltou (desfazer), a
+    de antes serve na hora. Ninguem precisa mandar jogar nada fora.
+
+    UM DESENHO POR PAGINA de cada vez, e UM pedido a espera por pagina: o mais
+    novo. Com a regua andando, cada desenho que acaba aparece, e o seguinte e o
+    da posicao daquele momento (D-1052); com varios cliques no Girar, so o ultimo
+    giro e desenhado (D-1050). O desenho trabalha numa fotografia da pagina
+    (Fotografia): ela pode mudar no meio sem misturar dois estados na imagem.
+
+    O que o desenho anota (a gravura achada, a forca do preto escurecida, os
+    avisos) vai para a pagina de verdade aqui, no fio da tela (_por_na_pagina), so
+    se ela continua como na fotografia; senao, espera ela voltar a ser aquela.
+
+    Arriscado: desenhar a pagina viva (a imagem sairia com dois estados
+    misturados); mostrar a imagem de uma pagina noutra; guardar sem limite."""
+
+    pronta = Signal(str, object)                  # chave do pedido, imagem para mostrar
     cartoes_prontos = Signal(int, dict, object)   # indice, {filtro: imagem}, chave do pedido
     # item 2.12 (resposta P6): a medida do desentortar da pagina terminou
     desentortar_medido = Signal(int)
@@ -1053,54 +1090,35 @@ class GerenciadorPrevias(QObject):
         super().__init__(parent)
         self.caminho_pdf = caminho_pdf
         self.projeto = projeto
-        self._cache: dict[str, np.ndarray] = {}
-        self._ordem: list[str] = []
-        # chave pedida -> geracao do pedido (None para a folha crua)
-        self._pedidas: dict[str, tuple | None] = {}
-        # D4 (06/10/2026): quantas vezes cada pagina (e o livro todo) foi
-        # invalidada. A tarefa de previa le o projeto quando RODA, nao quando
-        # e pedida: uma previa pedida antes de um giro e desenhada depois
-        # dele era guardada sob a chave de antes, com a folha girada dentro
-        # (e voltava do cache, errada, ao desfazer o giro). Cada pedido leva
-        # a geracao em que foi feito; o que chega de uma geracao que ja
-        # passou nao entra no cache nem na tela (_guardar).
-        self._geracoes: dict[int, int] = {}
-        self._geracao_do_livro = 0
-        # 13/10/2026: quantas vezes a marcacao de cada pagina foi trocada por
-        # tras (a provisoria pela do tamanho do PDF), e como cada chave
-        # guardada ou pedida foi pedida (indice, dpi, filtro), para pedir de
-        # novo sem tirar do cache: ver refazer_previas.
-        self._trocas: dict[int, int] = {}
-        self._como_pedir: dict[str, tuple[int, int, str | None]] = {}
-        # Os desenhos do tamanho do PDF (pedir_medida) esperam aqui, (chave,
-        # indice), e so comecam quando o pool de previas esta PARADO, um de
-        # cada vez. Sao pesados (de 1 a 4 s, as vezes mais), e desde
-        # 13/10/2026 toda pagina visitada pede um (para trocar a marcacao
-        # provisoria). Medido na tela de verdade, num pedaco do Antiphonal
-        # 1547 (relatorios/para-revisar-impl/tempo_de_trocar_de_pagina.py):
-        # comecando logo, eles disputavam os fios e o processador com as
-        # previas adiantadas das paginas seguintes, e trocar de pagina ficava
-        # 0,3 s mais lento (regra 6 do plano: nao pode). Assim as previas vem
-        # sempre primeiro, e este trabalho so usa o tempo em que a pessoa esta
-        # olhando a pagina. Quem folheia sem parar so tem as paginas acertadas
-        # quando parar (ou ao gerar o PDF, que acerta todas).
-        # Arriscado: comecar um destes com previa na fila, ou dois juntos.
-        self._medidas_a_espera: list[tuple[str, int]] = []
-        # Etapa 9b-2 (D-473/D-064): a resolucao da previa da tela (a tela poe
-        # quando muda a qualidade) e as chaves de previa que ja sao a imagem
-        # do PDF reduzida (_por_a_imagem_do_pdf)
-        self.dpi_da_tela: int | None = None
-        self._iguais_ao_pdf: set[str] = set()
-        self._relogio_das_medidas = QTimer(self)
-        self._relogio_das_medidas.setSingleShot(True)
-        self._relogio_das_medidas.setInterval(150)
-        self._relogio_das_medidas.timeout.connect(self._soltar_a_medida_a_espera)
+        # A resolucao em que a pagina grande e MOSTRADA (a do desenho e sempre a
+        # do PDF). Seguro mudar: o numero.
+        self.dpi_da_tela: int = DPI_DA_TELA
+
+        # chave -> _Guardada, da mais antiga para a usada por ultimo
+        self._cache: "OrderedDict[str, _Guardada]" = OrderedDict()
+        # chave -> a pagina grande em tamanho real, idem
+        self._em_tamanho_real: "OrderedDict[str, np.ndarray]" = OrderedDict()
+        # O desenho muda a pagina (acha a gravura, por exemplo): a chave de antes
+        # dele e a de depois sao da MESMA imagem. antes -> depois.
+        self._mesma_imagem: dict[str, str] = {}
+
+        self._fila: list[_Pedido] = []            # a espera
+        self._andando: list[_Pedido] = []         # sendo desenhados agora
+        self._pedidas: dict[str, _Pedido] = {}    # chave -> o pedido, a espera ou andando, que a vai trazer
+        self._chegou: _Pedido | None = None       # o ultimo que chegou (pedido_de)
+        self._contador = 0
+        self._volta = 0                           # quantas vezes o trabalho voltou (o_trabalho_voltou)
+        self._pagina_da_vez: int | None = None
+        self._guardados: Guardados | None = None  # a folha aberta e a pagina preparada da pagina da vez
+        # D-1052: a pagina cuja regua esta na mao da pessoa. Ate ela soltar, o
+        # que o desenho anota nao vai para a pagina (a "forca do preto sozinha"
+        # mudaria a regua debaixo do dedo).
+        self.regua_na_mao: int | None = None
+        self._livro_de_agora: str | None = None
+        self._parado = False
 
         self._pool = QThreadPool(self)
-        # Duas ao mesmo tempo: uma para a pagina que o usuario esta olhando e
-        # outra para o pre-carregamento. Mais que isso so briga por CPU com a
-        # propria interface.
-        self._pool.setMaxThreadCount(2)
+        self._pool.setMaxThreadCount(DESENHOS_JUNTOS)
 
         # Pool separado dos cartões de filtro. Achado ao vivo em 12/09/2026
         # (py-spy, livro Boécio): navegar rápido enche o pool de prévias acima
@@ -1115,7 +1133,7 @@ class GerenciadorPrevias(QObject):
 
         self._sinais = _SinaisPrevia()
         self._sinais.pronta.connect(self._guardar)
-        self._sinais.falhou.connect(self._esquecer_pedido)
+        self._sinais.falhou.connect(self._falhou)
 
         self._sinais_cartoes = _SinaisCartoes()
         self._sinais_cartoes.prontos.connect(self.cartoes_prontos.emit)
@@ -1123,285 +1141,379 @@ class GerenciadorPrevias(QObject):
         # Item 2.12 (resposta P6 do Samuel, 23/10/2026): a medida do
         # desentortar na resolucao do livro, por tras, num pool proprio de UM
         # fio (3 a 8 s por pagina: nao pode segurar as previas nem os cartoes,
-        # e duas ao mesmo tempo so brigariam por CPU e memoria).
+        # e duas ao mesmo tempo so brigariam por CPU e memoria). Desde
+        # 12/12/2026 a pagina grande a faz ao ser desenhada; isto fica para os
+        # cartoes, quando a medida ja saiu da memoria.
         self._pool_desentortar = QThreadPool(self)
         self._pool_desentortar.setMaxThreadCount(1)
         self._medindo: set[int] = set()
         self._sinais_desentortar = _SinaisDesentortar()
         self._sinais_desentortar.medido.connect(self._desentortar_chegou)
 
-    # --- chave ------------------------------------------------------------
+    # --- a chave ------------------------------------------------------------
+
+    def _tamanho_do_livro(self) -> str:
+        """core.pipeline.o_tamanho_do_livro_de_agora, uma vez por rodada de
+        eventos (ele percorre o livro, e a chave e pedida muitas vezes por
+        clique). Sem o "cortar seguindo o conteúdo": nada."""
+        if not getattr(self.projeto, "cortar_pelo_conteudo", False):
+            return ""
+        if self._livro_de_agora is None:
+            self._livro_de_agora = o_tamanho_do_livro_de_agora(self.projeto)
+            QTimer.singleShot(0, self._esquecer_o_tamanho_do_livro)
+        return self._livro_de_agora
+
+    def _esquecer_o_tamanho_do_livro(self) -> None:
+        self._livro_de_agora = None
+
+    def _do_motor(self, dpi: int) -> bool:
+        """Uma pagina pedida nesta resolucao e a pagina grande da tela?"""
+        return dpi == self.dpi_da_tela
+
+    def _chave_de(self, indice: int, dpi: int, projeto: Projeto, pagina: ConfigPagina) -> str:
+        """A chave da `pagina` de `projeto` (o livro, ou uma fotografia dele), na
+        posicao `indice`, mostrada em `dpi`."""
+        chave = f"{indice}:{dpi}:{impressao_da_pagina(projeto, pagina, self._tamanho_do_livro())}"
+        if not self._do_motor(dpi) and desentortar_scantailor.ligado(pagina):
+            # item 2.12 (resposta P6, 23/10): no desenho pequeno a pagina sai sem
+            # desentortar ate a medida existir. A grande a mede ao ser desenhada.
+            chave += f":{estado_do_desentortar(projeto, pagina)}"
+        return chave
 
     def chave(self, indice: int, dpi: int, filtro: str | None = None) -> str:
-        """A chave inclui tudo que muda a imagem: trocar o filtro invalida o
-        cache daquela página sozinho, sem limpar o resto.
+        """A pagina `indice` como esta agora, mostrada em `dpi`: o numero dela e
+        a impressao digital (core.pipeline.impressao_da_pagina). Mudou qualquer
+        coisa que muda a imagem, a chave e outra.
 
-        filtro: o da pagina (None) ou outro, para chave_com_filtro."""
+        filtro: o da pagina (None) ou outro, para chave_com_filtro e os
+        cartoes."""
         if not 0 <= indice < len(self.projeto.paginas):
             return f"{indice}:invalida"
-        p = self.projeto.paginas[indice]
-        f = self.projeto.folhas[p.folha]
-        # modo Misto (05/10/2026): o que vale nesta pagina (dela ou do livro)
-        ligado, escolhas = escolhas_do_misto(self.projeto, p)
-        mist = (f"{escolhas.fora_do_texto}/{escolhas.papel_da_gravura}/"
-                f"{escolhas.letras_na_moldura}" if ligado else "-")
-        # "Limpar pontinhos" (06/10/2026): o que vale nesta pagina (dela ou do
-        # livro) - trocar no livro tambem refaz a previa
-        return (
-            f"{indice}:{dpi}:{filtro or p.filtro}:{p.forca_preto}:"
-            f"{p.clareza_melhorar}:{p.intensidade_magico}:{p.metade}:"
-            f"{p.angulo_manual}:{p.recorte}:"
-            f"{f.posicao_corte:.4f}:{f.rotacao}:{f.dividir}:"
-            # D-618: o giro so desta pagina (metade de folha dividida)
-            f"{giro_da_pagina(f, p)}:"
-            # obra 26/10, etapa 3: o automatico que vale NESTA pagina (o do
-            # livro, ou o rodado so nela: core/etapas)
-            f"{etapas.limpa_sozinho(self.projeto, p)}:{etapas.endireita_sozinho(self.projeto, p)}:"
-            f"{etapas.corta_sozinho(self.projeto, p)}:{mist}:"
-            f"{pontinhos_da_pagina(self.projeto, p)}:"
-            # item 2.1: o corte da sobra muda a pagina desenhada
-            f"{faixa_da_sobra(f, p, self.projeto)}"
-            # obra 26/10, etapa 4 (D-495): a tampa do scanner pintada de branco;
-            # etapa 9b-2 (D-559): e se o livro a corta ou a pinta
-            f"{assinatura_da_tampa(f, self.projeto)}"
-            # "Deixar em branco" (12/10/2026) muda a pagina desenhada
-            f":{'branca' if getattr(p, 'em_branco', False) else ''}:"
-            # itens 2.9 e 2.11 (bug do verificador do 2.9, 21/10): as
-            # caixinhas da pagina mudam a previa e os cartoes
-            f"{bool(getattr(p, 'claro_no_escuro', False))}:"
-            f"{bool(getattr(p, 'letras_com_a_cor', False))}:"
-            f"{bool(getattr(p, 'reduzir_cores', False))}:"
-            # item 2.12: o desentortar muda a pagina preparada
-            f"{getattr(p, 'desentortar', 'desligado')}"
-            # item 2.12 (22/10): "Desentortar aumentando a página" muda o
-            # tamanho da pagina; so entra na chave quando ligado
-            f"{':aumentar' if getattr(p, 'desentortar_aumentar', False) else ''}"
-            # item 2.12 (resposta P6, 23/10): a medida do desentortar ja feita
-            # ou nao ("" desligado): quando ela chega, a chave muda e a previa
-            # e os cartoes sao desenhados de novo com a pagina desentortada
-            f"{':' + estado_do_desentortar(self.projeto, p) if getattr(p, 'desentortar', 'desligado') != 'desligado' else ''}"
-            # item 2.17: igualar a luz, suavizar, chuvisco ("-" desligados)
-            f":{luz_scantailor.assinatura(p)}"
-            # D-583/D-586: a caixinha "Respeitar as gravuras achadas" muda a
-            # previa, o "antes / depois" e a tela cheia. So entra na chave
-            # quando DESLIGADA: ligada (o de fabrica), a chave e a de sempre.
-            # Arriscado: tirar daqui (a tela mostraria a imagem velha).
-            f"{'' if getattr(p, 'respeitar_gravuras_achadas', True) else ':sem_as_achadas'}"
-            # D-588: a caixinha "Gravuras em tons de cinza" muda a previa, o
-            # "antes / depois" e a tela cheia. So entra na chave quando
-            # MARCADA: desmarcada (o de fabrica), a chave e a de sempre.
-            # Arriscado: tirar daqui (a tela mostraria a imagem velha).
-            f"{':gravuras_cinza' if getattr(p, 'gravuras_em_tons_de_cinza', False) else ''}"
-            # D-646/D-699: o fundo tirado (separado do filtro) muda a pagina
-            # desenhada: com este filtro, a pagina fica sem o fundo? (a MESMA
-            # regra do desenho: core/fundo_tirado.depois_da_troca). So entra na
-            # chave quando sim: sem o fundo tirado, a chave e a de sempre.
-            # Arriscado: tirar daqui (o "Desfazer o tirar o fundo" mostraria a
-            # imagem velha).
-            f"{':sem_fundo' if fundo_tirado.depois_da_troca(self.projeto, p, filtro or p.filtro) is True else ''}"
-        )
+        pagina = self.projeto.paginas[indice]
+        if filtro is not None:
+            # D-646/D-699: com outro filtro, o fundo tirado e o que ficaria (a
+            # MESMA regra da troca: core/fundo_tirado.depois_da_troca)
+            sem_fundo = fundo_tirado.depois_da_troca(self.projeto, pagina, filtro)
+            pagina = copy.copy(pagina)
+            pagina.filtro, pagina.fundo_tirado = filtro, sem_fundo
+        return self._chave_de(indice, dpi, self.projeto, pagina)
+
+    def _de_verdade(self, chave: str) -> str:
+        """A chave sob a qual a imagem de `chave` esta guardada."""
+        return self._mesma_imagem.get(chave, chave)
+
+    def a_mesma(self, chave: str, outra: str) -> bool:
+        """As duas chaves sao da mesma imagem? (iguais, ou a de antes e a de
+        depois do mesmo desenho)"""
+        return self._de_verdade(chave) == self._de_verdade(outra)
+
+    def pedido_de(self, chave: str) -> _Pedido | None:
+        """O pedido da imagem que `pronta` acabou de anunciar com esta chave (que
+        pagina, que tipo, que resolucao): quem recebe o sinal pergunta aqui, em
+        vez de desmontar o texto da chave (vistoria RT-08)."""
+        chegou = self._chegou
+        return chegou if chegou is not None and chegou.chave == chave else None
+
+    def de_agora(self, pedido: _Pedido) -> bool:
+        """A imagem deste pedido e a da pagina como ela esta agora?"""
+        return (0 <= pedido.indice < len(self.projeto.paginas)
+                and self.a_mesma(pedido.chave, self._chave_de_agora(pedido)))
 
     # --- uso --------------------------------------------------------------
 
+    def olhar(self, indice: int) -> None:
+        """A pessoa esta nesta pagina. Os pedidos de paginas que ja sairam da tela
+        sao largados, tambem os que estao no meio (a de agora e as vizinhas ficam; a que ainda
+        estiver a vista no lado a lado e pedida de novo por ele), e a folha
+        aberta e a pagina preparada passam a ser desta."""
+        if indice == self._pagina_da_vez:
+            return
+        self._pagina_da_vez = indice
+        self._guardados = Guardados(indice)
+        for pedido in [p for p in self._fila if p.tipo == _Pedido.PAGINA
+                       and abs(p.indice - indice) > PAGINAS_ADIANTADAS]:
+            self._largar(pedido)
+        for pedido in self._andando:
+            if pedido.tipo == _Pedido.PAGINA and abs(pedido.indice - indice) > PAGINAS_ADIANTADAS:
+                self._nao_vale_mais(pedido)
+
+    def _achar(self, chave: str) -> _Guardada | None:
+        """O que esta guardado com esta chave, com a pagina de verdade posta em
+        dia (_por_na_pagina)."""
+        chave = self._de_verdade(chave)
+        guardada = self._cache.get(chave)
+        if guardada is not None:
+            self._cache.move_to_end(chave)
+            self._por_na_pagina(guardada)
+        return guardada
+
+    def _por_na_pagina(self, guardada: _Guardada) -> None:
+        """O que o desenho anotou vai para a pagina de verdade, se ela continua
+        como estava na fotografia. Se o trabalho voltou atras (desfazer), os
+        avisos que o desenho tinha posto voltam tambem: o desfazer devolve os de
+        antes da medida."""
+        indice = guardada.indice
+        if (guardada.deixou is None or indice == self.regua_na_mao
+                or not 0 <= indice < len(self.projeto.paginas)):
+            return
+        pagina = self.projeto.paginas[indice]
+        folha = self.projeto.folhas[pagina.folha]
+        if guardada.impressao == self._impressao(indice):
+            guardada.deixou.por_em(pagina, folha)
+        if guardada.volta != self._volta:
+            guardada.deixou.repor_avisos(pagina, folha)
+            guardada.volta = self._volta
+
+    def _impressao(self, indice: int) -> str:
+        return impressao_da_pagina(self.projeto, self.projeto.paginas[indice], self._tamanho_do_livro())
+
     def ja_pronta(self, indice: int, dpi: int) -> np.ndarray | None:
         """A prévia da página no estado de agora, se já está guardada; None
-        se não (sem pedir nada: a etapa 9b-2 usa para saber a resolução das
-        amostras e para as miniaturas da página movida, D-547)."""
-        return self._cache.get(self.chave(indice, dpi))
+        se não (sem pedir nada)."""
+        guardada = self._achar(self.chave(indice, dpi))
+        return None if guardada is None else guardada.imagem
 
     def pegar(self, indice: int, dpi: int) -> np.ndarray | None:
-        """Devolve na hora se estiver no cache; senao pede e devolve None."""
-        chave = self.chave(indice, dpi)
-        if chave in self._cache:
-            self._promover(chave)
-            return self._cache[chave]
-        self.pedir(indice, dpi)
-        return None
+        """Devolve na hora se estiver guardada; senao pede e devolve None."""
+        img = self.ja_pronta(indice, dpi)
+        if img is None:
+            self.pedir(indice, dpi)
+        return img
+
+    def em_tamanho_real(self, indice: int, pedir: bool = True) -> np.ndarray | None:
+        """A pagina grande em tamanho real (a do PDF, antes das margens e do
+        mover), para o zoom (D-1045: nada e refeito). None se ela ainda vem, ou
+        se so a diminuida ficou na memoria: ai, com `pedir`, ela e desenhada de
+        novo por tras, e `pronta` avisa. Arriscado: `pedir` para uma pagina que
+        nao e a da vez (o limite de memoria pode tira-la, e ela seria pedida sem
+        fim)."""
+        chave = self._de_verdade(self.chave(indice, self.dpi_da_tela))
+        img = self._em_tamanho_real.get(chave)
+        if img is not None:
+            self._em_tamanho_real.move_to_end(chave)
+        elif pedir and chave in self._cache:
+            self.refazer_previas(indice)
+        return img
+
+    def em_tamanho_real_de(self, chave: str) -> np.ndarray | None:
+        """A de tamanho real da imagem que chegou com esta chave (sem pedir)."""
+        return self._em_tamanho_real.get(self._de_verdade(chave))
+
+    def refazer_previas(self, indice: int) -> None:
+        """Desenha de novo a pagina grande `indice` como esta agora, sem tirar a
+        que esta guardada."""
+        if 0 <= indice < len(self.projeto.paginas):
+            self._por_na_fila(_Pedido(self.chave(indice, self.dpi_da_tela), _Pedido.PAGINA, indice,
+                                      self.dpi_da_tela))
+
+    def medida_pendente(self, indice: int) -> bool:
+        """A página grande `indice` está sendo desenhada, ou na fila (D-064: a
+        bolinha da página)?"""
+        return self.chave(indice, self.dpi_da_tela) in self._pedidas
 
     def pedir(self, indice: int, dpi: int, prioridade: int | None = None) -> None:
-        """Poe na fila do pool, se ainda nao estiver no cache nem ja pedida.
+        """Poe na fila, se ainda nao estiver guardada nem ja pedida.
 
         prioridade: PRIORIDADE_DA_VEZ (o padrao; a pagina na tela) ou
         PRIORIDADE_ADIANTADA (pre_carregar)."""
+        if not 0 <= indice < len(self.projeto.paginas):
+            return
         chave = self.chave(indice, dpi)
-        if chave in self._cache or chave in self._pedidas:
+        if self._de_verdade(chave) not in self._cache:
+            self._por_na_fila(_Pedido(chave, _Pedido.PAGINA, indice, dpi,
+                                      PRIORIDADE_DA_VEZ if prioridade is None else prioridade))
+
+    # --- a fila -------------------------------------------------------------
+
+    def _por_na_fila(self, pedido: _Pedido) -> None:
+        """Anota o pedido e comeca os que puderem. Ja pedido: so sobe na fila, se
+        agora e a vez dele. Depois de parar() (livro trocado ou fechado) nada
+        novo comeca (conserto de 09/11/2026, achado com a D-659): este
+        gerenciador nao e reaproveitado, janela_principal cria outro."""
+        if self._parado:
             return
-        if not 0 <= indice < len(self.projeto.paginas):
-            return
-        self._comecar(chave, indice, dpi,
-                      PRIORIDADE_DA_VEZ if prioridade is None else prioridade)
+        self._contador += 1
+        ja = self._pedidas.get(pedido.chave)
+        if ja is not None:
+            if pedido.prioridade >= PRIORIDADE_DA_VEZ:
+                ja.prioridade, ja.vez = pedido.prioridade, self._contador
+        else:
+            if pedido.tipo == _Pedido.PAGINA:
+                # um so a espera por pagina e resolucao: o do estado de agora
+                for velho in [p for p in self._fila if p.tipo == _Pedido.PAGINA
+                              and (p.indice, p.dpi) == (pedido.indice, pedido.dpi)]:
+                    self._largar(velho)
+            pedido.vez = self._contador
+            self._fila.append(pedido)
+            self._pedidas[pedido.chave] = pedido
+        self._andar_com_a_fila()
 
-    # --- a medida do "Para revisar" (12/10/2026) -----------------------------
-    #
-    # A regra ajustada do "Para revisar" so vale na resolucao do PDF (medido
-    # nas 89 paginas do estudo: a 110 DPI, a previa, 13 decidem diferente; ver
-    # core.pipeline._da_para_medir). A previa nao mede. Para o Kaique ver os
-    # avisos na conferencia, a tela pede aqui, por tras, um desenho da pagina
-    # DA VEZ na resolucao do PDF, so para medir: os avisos (e a forca do preto
-    # sozinha) sao acertados dentro do desenho, e a imagem grande e jogada
-    # fora. Custa um desenho do tamanho do PDF por pagina visitada (e por
-    # mudanca de filtro, forca ou corte nela), em fila atras da previa da
-    # vez; so em pagina no "So as letras" que usa o leitor de texto
-    # (precisa_medir_para_revisar). As paginas nao visitadas sao medidas ao
-    # gerar o PDF. Arriscado: pedir a medida das paginas vizinhas tambem (o
-    # pre-carregamento ficaria varias vezes mais pesado).
+    def _largar(self, pedido: _Pedido) -> None:
+        """Um pedido a espera nao serve mais."""
+        self._fila.remove(pedido)
+        if self._pedidas.get(pedido.chave) is pedido:
+            del self._pedidas[pedido.chave]
 
-    def chave_da_medida(self, indice: int) -> str:
-        """A chave da medida da pagina no estado de agora (a mesma da previa
-        na resolucao do PDF: mudou o filtro, a forca ou o corte, mede de
-        novo). Comeca com f"{indice}:", para invalidar(indice) limpa-la."""
-        return f"{indice}{MARCA_DA_MEDIDA}{self.chave(indice, self.projeto.qualidade_dpi)}"
+    def _proximo(self) -> _Pedido | None:
+        """O pedido que comeca agora, ou None. Da vez: o mais novo, com ate
+        DESENHOS_JUNTOS andando. Os outros (os cartoes da pagina da vez, depois as
+        paginas adiantadas): o mais antigo, e so quando nada tao importante quanto
+        ele esta andando. Nunca dois desenhos da mesma pagina ao mesmo tempo."""
+        if len(self._andando) >= DESENHOS_JUNTOS:
+            return None
+        ocupadas = {p.indice for p in self._andando if p.tipo == _Pedido.PAGINA}
+        livres = [p for p in self._fila if p.tipo != _Pedido.PAGINA or p.indice not in ocupadas]
+        if not livres:
+            return None
+        maior = max(p.prioridade for p in livres)
+        destes = [p for p in livres if p.prioridade == maior]
+        if maior >= PRIORIDADE_DA_VEZ:
+            return max(destes, key=lambda p: p.vez)
+        if any(p.prioridade >= maior for p in self._andando):
+            return None
+        return min(destes, key=lambda p: p.vez)
 
-    def pedir_medida(self, indice: int) -> bool:
-        """Pede, por tras, a medida do "Para revisar" da pagina `indice`, se
-        a regra vale nela e este estado ainda nao foi medido nem pedido.
-        Devolve True se pediu. Quando fica pronta, sai o sinal `pronta` com
-        chave_da_medida (a imagem que vem junto e um ponto so)."""
-        if not 0 <= indice < len(self.projeto.paginas):
+    def _andar_com_a_fila(self) -> None:
+        """Comeca todos os que podem comecar agora."""
+        while not self._parado:
+            pedido = self._proximo()
+            if pedido is None:
+                return
+            self._fila.remove(pedido)
+            if self._fotografar(pedido):
+                self._comecar(pedido)
+
+    def _comecar(self, pedido: _Pedido) -> None:
+        """Poe o desenho num fio de fundo."""
+        self._andando.append(pedido)
+        do_motor = pedido.tipo == _Pedido.PAGINA and self._do_motor(pedido.dpi)
+        self._pool.start(_TarefaPrevia(
+            pedido.chave, self.caminho_pdf, self.projeto, pedido.indice, pedido.dpi, self._sinais, pedido,
+            dpi_do_desenho=self.projeto.qualidade_dpi if do_motor else None))
+
+    def _chave_de_agora(self, pedido: _Pedido) -> str:
+        """A chave que este pedido teria se fosse feito agora."""
+        if pedido.tipo == _Pedido.PAGINA:
+            return self.chave(pedido.indice, pedido.dpi)
+        if pedido.tipo == _Pedido.COM_FILTRO:
+            return self.chave_com_filtro(pedido.indice, pedido.dpi, pedido.filtro)
+        if pedido.tipo == _Pedido.RECORTE:
+            return self.chave_para_recorte(pedido.indice, pedido.dpi)
+        return pedido.chave                    # a folha crua: o giro esta no pedido
+
+    def _fotografar(self, pedido: _Pedido) -> bool:
+        """A hora de comecar: a pagina e fotografada como esta AGORA, e o pedido
+        passa a ser deste estado (a pessoa pode ter mexido desde que ele entrou na
+        fila). False: nao ha mais o que desenhar."""
+        if pedido.tipo == _Pedido.FOLHA:
+            return True
+        del self._pedidas[pedido.chave]
+        if not 0 <= pedido.indice < len(self.projeto.paginas):
             return False
-        if not precisa_do_desenho_do_pdf(self.projeto, self.projeto.paginas[indice]):
+        chave = self._chave_de_agora(pedido)
+        if chave != pedido.chave and (chave in self._pedidas or self._de_verdade(chave) in self._cache):
             return False
-        chave = self.chave_da_medida(indice)
-        if chave in self._cache or chave in self._pedidas:
-            return False
-        if any(c == chave for c, _i in self._medidas_a_espera):
-            return False
-        # entra na fila e so comeca com o pool parado (ver _medidas_a_espera)
-        self._medidas_a_espera.append((chave, indice))
-        self._soltar_a_medida_a_espera()
+        pedido.chave = chave
+        self._pedidas[chave] = pedido
+        pedido.foto = Fotografia(self.projeto, pedido.indice)
+        pedido.impressao = self._impressao(pedido.indice)
+        if (pedido.tipo == _Pedido.PAGINA and self._do_motor(pedido.dpi)
+                and pedido.indice == self._pagina_da_vez):
+            pedido.guardados = self._guardados
         return True
 
-    def _soltar_a_medida_a_espera(self) -> None:
-        """Comeca o proximo desenho do tamanho do PDF da fila, se o pool de
-        previas esta PARADO (nenhuma previa sendo desenhada nem outro desenho
-        destes); senao, olha de novo daqui a pouco (_relogio_das_medidas).
-        O pedido MAIS NOVO primeiro: e o da pagina que esta na tela, ou perto
-        dela. Pula o que nao serve mais: a pagina mudou de estado (a chave e
-        outra; a tela pede de novo quando a previa nova chegar), ja foi feito,
-        ou a pagina nao precisa mais. Chamado a cada pedido, a cada previa que
-        chega e pelo relogio."""
-        if not self._medidas_a_espera:
+    def _acabou(self, pedido: _Pedido) -> bool:
+        """O desenho deste pedido terminou (bem ou mal). Devolve se ele ainda
+        vale: a pagina nao mudou por uma acao da pessoa (invalidar) nem trocou de
+        numero, e o livro ainda e este."""
+        if pedido in self._andando:
+            self._andando.remove(pedido)
+        if self._pedidas.get(pedido.chave) is pedido:
+            del self._pedidas[pedido.chave]
+        return (pedido.valendo and not self._parado
+                and (pedido.foto is None or pedido.foto.ainda_e_a_mesma()))
+
+    def _falhou(self, _chave: str, pedido: _Pedido) -> None:
+        """Um desenho deu erro (ja esta no erros.log) ou foi largado no meio: pode
+        ser pedido de novo."""
+        self._acabou(pedido)
+        self._andar_com_a_fila()
+
+    def _guardar(self, chave: str, desenho: _Desenho, pedido: _Pedido) -> None:
+        """Um desenho chegou: guarda, poe na pagina o que ele anotou e avisa a
+        tela. O de antes de uma mudanca (invalidar) e jogado fora (D4,
+        06/10/2026)."""
+        if not self._acabou(pedido):
+            self._andar_com_a_fila()
             return
-        if self._pool.activeThreadCount() > 0:
-            if not self._relogio_das_medidas.isActive():
-                self._relogio_das_medidas.start()
+        depois = chave
+        if pedido.tipo == _Pedido.PAGINA:
+            depois = self._chave_de(pedido.indice, pedido.dpi, pedido.foto.projeto, pedido.foto.pagina)
+            self._anotar_a_mesma_imagem(chave, depois)
+        velha = self._cache.pop(depois, None)
+        if velha is not None and velha.deixou is not None and desenho.deixou is not None:
+            desenho.deixou.lembrar_dos_avisos(velha.deixou)
+        guardada = _Guardada(pedido.indice, desenho.imagem, desenho.deixou, pedido.impressao, self._volta)
+        self._cache[depois] = guardada
+        if desenho.em_tamanho_real is not None:
+            self._em_tamanho_real[depois] = desenho.em_tamanho_real
+            self._em_tamanho_real.move_to_end(depois)
+        self._por_na_pagina(guardada)
+        self._enxugar()
+        self._chegou = pedido
+        self.pronta.emit(chave, desenho.imagem)
+        self._andar_com_a_fila()
+
+    def _anotar_a_mesma_imagem(self, antes: str, depois: str) -> None:
+        """O desenho pedido com a chave `antes` deixou a pagina na chave `depois`:
+        a imagem e das duas."""
+        self._mesma_imagem.pop(depois, None)
+        if antes == depois:
             return
-        while self._medidas_a_espera:
-            chave, indice = self._medidas_a_espera.pop()
-            if not 0 <= indice < len(self.projeto.paginas):
-                continue
-            if chave in self._cache or chave in self._pedidas:
-                continue
-            if chave != self.chave_da_medida(indice):
-                continue
-            if not precisa_do_desenho_do_pdf(self.projeto, self.projeto.paginas[indice]):
-                continue
-            self._comecar(chave, indice, self.projeto.qualidade_dpi, PRIORIDADE_ADIANTADA)
-            break
-        if self._medidas_a_espera and not self._relogio_das_medidas.isActive():
-            self._relogio_das_medidas.start()
+        self._mesma_imagem = {a: (depois if d == antes else d) for a, d in self._mesma_imagem.items()}
+        self._mesma_imagem[antes] = depois
+        self._cache.pop(antes, None)
+        self._em_tamanho_real.pop(antes, None)
 
-    def refazer_previas(self, indice: int, menos: str | None = None) -> None:
-        """A marcacao da pagina `indice` foi trocada por tras (a provisoria,
-        da previa, pela do tamanho do PDF): as previas e os cartoes dela foram
-        desenhados com a marcacao de antes. Manda desenhar de novo os do
-        estado de agora, SEM tirar do cache os que ja estao la: a tela
-        continua mostrando a imagem de antes ate a nova chegar (nada pisca
-        nem volta para "preparando..."), e ai sai o sinal `pronta` com a
-        mesma chave e a tela redesenha.
+    def _enxugar(self) -> None:
+        """Fica dentro de LIMITE_DE_MEMORIA_MB: saem as de tamanho real mais
+        antigas, depois as outras mais antigas. A da pagina da vez, como ela esta
+        agora, nunca (as dos estados por onde ela passou, sim: a regua deixa uma
+        por posicao)."""
+        da_vez = (None if self._pagina_da_vez is None
+                  else self._de_verdade(self.chave(self._pagina_da_vez, self.dpi_da_tela)))
+        total = (sum(g.imagem.nbytes for g in self._cache.values())
+                 + sum(i.nbytes for i in self._em_tamanho_real.values())
+                 + (self._guardados.bytes() if self._guardados is not None else 0))
+        for onde, peso in ((self._em_tamanho_real, lambda i: i.nbytes),
+                           (self._cache, lambda g: g.imagem.nbytes)):
+            for chave in list(onde):
+                if total <= LIMITE_DE_MEMORIA_MB * 1024 * 1024:
+                    break
+                if chave != da_vez:
+                    total -= peso(onde.pop(chave))
+        for chave in [c for c in self._em_tamanho_real if c not in self._cache]:
+            del self._em_tamanho_real[chave]
+        self._mesma_imagem = {a: d for a, d in self._mesma_imagem.items() if d in self._cache}
 
-        O que ainda esta sendo desenhado foi pedido antes da troca e pode ter
-        lido a marcacao de antes: e pedido de novo, e o que chegar do pedido
-        velho e jogado fora (a geracao da pagina anda; _guardar). Previa de um
-        estado que ja passou (outra forca, outro filtro) so sai do cache.
-        A imagem da aba Bordas (":recorte:") nao depende da marcacao: a que
-        esta guardada fica.
-        Diferente de invalidar(indice): nao esquece que o acerto no tamanho do
-        PDF ja foi feito (chave_da_medida) - a tela o pediria de novo, sem fim.
-        Arriscado: tirar do cache a previa do estado de agora (a tela piscaria
-        a cada pagina visitada)."""
-        self._trocas[indice] = self._trocas.get(indice, 0) + 1
-        prefixo = f"{indice}:"
-        chaves = [c for c in dict.fromkeys(list(self._ordem) + list(self._pedidas))
-                  if c.startswith(prefixo) and MARCA_DA_MEDIDA not in c]
-        for chave in chaves:
-            pendente = chave in self._pedidas
-            if ":recorte:" in chave and not pendente:
-                continue
-            if chave == menos:
-                continue            # etapa 9b-2: ja e a imagem do PDF, do estado de agora
-            como = self._como_pedir.get(chave)
-            if como is None or not self._e_do_estado_de_agora(chave, *como):
-                self._pedidas.pop(chave, None)
-                if chave in self._cache:
-                    del self._cache[chave]
-                    self._ordem.remove(chave)
-                continue
-            _indice, dpi, filtro = como
-            self._comecar(chave, indice, dpi,
-                          PRIORIDADE_DA_VEZ if filtro is None else PRIORIDADE_ADIANTADA,
-                          filtro=filtro)
+    # --- as outras imagens ------------------------------------------------------
 
-    def _e_do_estado_de_agora(self, chave: str, indice: int, dpi: int,
-                              filtro: str | None) -> bool:
-        """A chave (de previa, de cartao ou da aba Bordas) ainda e a que a
-        pagina teria agora, pedida do mesmo jeito?"""
-        if ":recorte:" in chave:
-            return chave == self.chave_para_recorte(indice, dpi)
-        if filtro is not None:
-            return chave == self.chave_com_filtro(indice, dpi, filtro)
-        return chave == self.chave(indice, dpi)
+    def _pegar_outra(self, pedido: _Pedido, quantas: int) -> np.ndarray | None:
+        """O `pegar` das imagens que nao sao a pagina como vai sair (`quantas`: as
+        paginas, ou folhas, que existem)."""
+        guardada = self._achar(pedido.chave)
+        if guardada is not None:
+            return guardada.imagem
+        if 0 <= pedido.indice < quantas:
+            self._por_na_fila(pedido)
+        return None
 
-    # --- pedidos e geracoes (D4) ---------------------------------------------
-
-    def _geracao_de(self, indice: int) -> tuple:
-        """A geracao de agora da pagina `indice`: muda a cada invalidar dela
-        ou do livro todo, e a cada troca da marcacao dela por tras
-        (refazer_previas)."""
-        return (indice, self._geracao_do_livro, self._geracoes.get(indice, 0),
-                self._trocas.get(indice, 0))
-
-    def _comecar(self, chave: str, indice: int, dpi: int, prioridade: int,
-                 filtro: str | None = None, rotacao: int | None = None,
-                 folha: bool = False) -> None:
-        """Anota o pedido e poe a tarefa no pool. A folha crua (folha=True)
-        nao leva geracao: o giro dela vai no pedido e na chave, e nada mais
-        a muda. Prioridade maior sai primeiro (QThreadPool.start)."""
-        if getattr(self, "_parado", False):
-            # Conserto de 09/11/2026 (achado com a D-659; autorizado pelo Samuel,
-            # 09/11: "1- sim"): depois de parar() (livro trocado ou fechado),
-            # nada novo comeca. Um resultado atrasado (o acerto no tamanho do
-            # PDF que passou dos 3 s de espera do parar, como a primeira procura
-            # de gravura, que carrega o detector) mandava refazer as previas do
-            # livro que ja saiu (refazer_previas), e elas abriam o PDF de antes,
-            # que pode ter sido movido (erro no erros.log; nos testes, o erro
-            # caia no teste seguinte: tests/test_promessas.py). Este gerenciador
-            # nao e reaproveitado: janela_principal cria outro para o livro novo.
-            # Arriscado: reaproveitar um gerenciador parado (nada mais comecaria).
-            return
-        geracao = None if folha else self._geracao_de(indice)
-        if MARCA_DA_MEDIDA in chave:
-            # o acerto no tamanho do PDF nao fica velho com a troca da
-            # marcacao (e ele que a faz): a geracao dele vai sem essa parte
-            geracao = geracao[:3]
-        self._pedidas[chave] = geracao
-        if not folha and MARCA_DA_MEDIDA not in chave:
-            # como pedir de novo esta mesma chave (refazer_previas)
-            self._como_pedir[chave] = (indice, dpi, filtro)
-        tarefa = _TarefaPrevia(chave, self.caminho_pdf, self.projeto, indice, dpi, self._sinais,
-                               filtro=filtro, rotacao=rotacao, geracao=geracao)
-        if MARCA_DA_MEDIDA in chave:
-            tarefa.dpi_da_tela = self.dpi_da_tela          # etapa 9b-2 (D-473)
-        self._pool.start(tarefa, prioridade)
-
-    # --- a pagina com outro filtro (item 1.1) --------------------------------
+    # a pagina com outro filtro (item 1.1)
 
     def chave_com_filtro(self, indice: int, dpi: int, filtro: str) -> str:
         """Chave da pagina desenhada com `filtro` sem muda-la (ver
         pegar_com_filtro). Diferente da chave da previa normal de proposito:
-        a previa normal e desenhada na pagina de verdade (e acerta os alertas
-        dela), esta numa copia. Comeca com f"{indice}:", para invalidar(indice)
-        limpar as duas juntas."""
+        a previa normal acerta os avisos da pagina, esta e de uma copia."""
         return f"{indice}:com:{self.chave(indice, dpi, filtro)}"
 
     def pegar_com_filtro(self, indice: int, dpi: int, filtro: str) -> np.ndarray | None:
@@ -1409,39 +1521,31 @@ class GerenciadorPrevias(QObject):
 
         Item 1.1: e o cartao "Tirar o fundo" e o "comparar" da tela ampliada
         - o resultado de verdade do core/camadas.py. Mesmo jeito de `pegar`:
-        devolve na hora se estiver no cache; senao pede, devolve None, e o
+        devolve na hora se estiver guardada; senao pede, devolve None, e o
         sinal `pronta` avisa quando chegar (com chave_com_filtro)."""
-        chave = self.chave_com_filtro(indice, dpi, filtro)
-        if chave in self._cache:
-            self._promover(chave)
-            return self._cache[chave]
-        if chave not in self._pedidas and 0 <= indice < len(self.projeto.paginas):
-            self._comecar(chave, indice, dpi, PRIORIDADE_ADIANTADA, filtro=filtro)
-        return None
+        prioridade = PRIORIDADE_DOS_CARTOES if indice == self._pagina_da_vez else PRIORIDADE_ADIANTADA
+        return self._pegar_outra(_Pedido(self.chave_com_filtro(indice, dpi, filtro), _Pedido.COM_FILTRO,
+                                         indice, dpi, prioridade, filtro=filtro),
+                                 len(self.projeto.paginas))
 
-    # --- imagem para ajustar o recorte (aba Bordas) ------------------------
+    # a imagem para ajustar o recorte (aba Bordas)
 
     def chave_para_recorte(self, indice: int, dpi: int) -> str:
         """Depende de girar/dividir, nunca de `recorte` - ver
-        `core.pipeline.preparar_para_recorte`. Prefixo `f"{indice}:"` igual
-        ao de `chave()`, para `invalidar(indice)` limpar as duas juntas."""
+        `core.pipeline.preparar_para_recorte`."""
         if not 0 <= indice < len(self.projeto.paginas):
             return f"{indice}:recorte:invalida"
         p = self.projeto.paginas[indice]
         f = self.projeto.folhas[p.folha]
         return (f"{indice}:recorte:{dpi}:{p.metade}:{f.posicao_corte:.4f}:{f.rotacao}:{f.dividir}:"
-                f"{giro_da_pagina(f, p)}:"                     # D-618: o giro so da pagina"
+                f"{giro_da_pagina(f, p)}:"                     # D-618: o giro so da pagina
                 f"{faixa_da_sobra(f, p, self.projeto)}"       # item 2.1
                 f"{assinatura_da_tampa(f, self.projeto)}")    # etapas 4 e 9b-2 (D-495, D-559)
 
     def pegar_para_recorte(self, indice: int, dpi: int) -> np.ndarray | None:
-        chave = self.chave_para_recorte(indice, dpi)
-        if chave in self._cache:
-            self._promover(chave)
-            return self._cache[chave]
-        if chave not in self._pedidas and 0 <= indice < len(self.projeto.paginas):
-            self._comecar(chave, indice, dpi, PRIORIDADE_DA_VEZ)
-        return None
+        """A imagem da ferramenta Cortar: guardada, ou None e pedida."""
+        return self._pegar_outra(_Pedido(self.chave_para_recorte(indice, dpi), _Pedido.RECORTE, indice, dpi),
+                                 len(self.projeto.paginas))
 
     def pedir_cartoes(self, indice: int, base: np.ndarray, filtros: list[str],
                        forca_preto: int, clareza: int, intensidade: int,
@@ -1522,185 +1626,78 @@ class GerenciadorPrevias(QObject):
         folha ja girada ao preparar_metade, e ela saia girada duas vezes).
         Arriscado: passar uma folha girada=True ao preparar_metade.
 
-        O giro vai anotado no pedido (_TarefaPrevia.rotacao), o mesmo da
-        chave: a imagem guardada sob uma chave e sempre a do giro que ela diz.
-        """
-        rotacao = self._giro_da_folha(indice) if girada else 0
-        chave = self.chave_folha(indice, dpi, girada)
-        if chave in self._cache:
-            self._promover(chave)
-            return self._cache[chave]
-        if chave not in self._pedidas and 0 <= indice < len(self.projeto.folhas):
-            self._comecar(chave, indice, dpi,
-                          PRIORIDADE_DA_VEZ if prioridade is None else prioridade,
-                          rotacao=rotacao, folha=True)
-        return None
+        O giro vai anotado no pedido (_Pedido.rotacao), o mesmo da chave: a
+        imagem guardada sob uma chave e sempre a do giro que ela diz."""
+        return self._pegar_outra(
+            _Pedido(self.chave_folha(indice, dpi, girada), _Pedido.FOLHA, indice, dpi,
+                    PRIORIDADE_DA_VEZ if prioridade is None else prioridade,
+                    rotacao=self._giro_da_folha(indice) if girada else 0), len(self.projeto.folhas))
 
-    def pre_carregar_folhas(self, indice: int, dpi: int, quantas: int = 3) -> None:
+    def pre_carregar_folhas(self, indice: int, dpi: int, quantas: int = PAGINAS_ADIANTADAS) -> None:
         """Adianta as próximas folhas cruas enquanto a pessoa olha a atual."""
         for salto in range(1, quantas + 1):
             if indice + salto < len(self.projeto.folhas):
                 self.pegar_folha(indice + salto, dpi, prioridade=PRIORIDADE_ADIANTADA)
 
-    def pre_carregar(self, indice: int, dpi: int, quantas: int = 3) -> None:
+    def pre_carregar(self, indice: int, dpi: int, quantas: int = PAGINAS_ADIANTADAS) -> None:
         """Adianta as próximas páginas enquanto o usuario olha a atual."""
         for salto in range(1, quantas + 1):
             self.pedir(indice + salto, dpi, prioridade=PRIORIDADE_ADIANTADA)
 
+    # --- a pagina mudou --------------------------------------------------------
+
     def invalidar(self, indice: int | None = None) -> None:
-        """Some com o cache (de uma página ou de tudo).
+        """A pagina (ou o livro todo) acabou de mudar por uma acao da pessoa.
 
-        D4 (06/10/2026): passa tambem a geracao da pagina (ou do livro) para
-        a frente. O que ainda esta sendo desenhado foi pedido antes desta
-        mudanca: quando chegar, e jogado fora (_guardar), e o pedido sai da
-        lista de "ja pedidas" agora - o proximo pegar pede de novo, ja com o
-        estado novo. A folha crua nao muda com nada disso (o giro vai na
-        chave) e fica. Arriscado: guardar o que chega de uma geracao velha."""
-        if indice is None:
-            self._cache.clear()
-            self._ordem.clear()
-            self._iguais_ao_pdf.clear()
-            self._geracao_do_livro += 1
-            for chave in [c for c, g in self._pedidas.items() if g is not None]:
-                del self._pedidas[chave]
-            return
-        self._geracoes[indice] = self._geracoes.get(indice, 0) + 1
-        for chave in [c for c, g in self._pedidas.items() if g is not None and g[0] == indice]:
-            del self._pedidas[chave]
-        prefixo = f"{indice}:"
-        for chave in [c for c in self._ordem if c.startswith(prefixo)]:
-            self._cache.pop(chave, None)
-            self._ordem.remove(chave)
-        self._iguais_ao_pdf = {c for c in self._iguais_ao_pdf if not c.startswith(prefixo)}
+        NAO JOGA FORA nenhuma pagina pronta (D-1053): a impressao digital diz
+        sozinha quais ainda servem. So acerta os desenhos que estao sendo feitos:
+        o de um estado que ja passou e jogado fora quando chegar, em vez de
+        guardado e anunciado (D4, 06/10/2026)."""
+        self._esquecer_o_tamanho_do_livro()
+        for pedido in self._andando:
+            if pedido.tipo == _Pedido.FOLHA or indice not in (None, pedido.indice):
+                continue
+            if (0 <= pedido.indice < len(self.projeto.paginas)
+                    and pedido.impressao == self._impressao(pedido.indice)):
+                continue
+            self._nao_vale_mais(pedido)
 
-    # --- interno ----------------------------------------------------------
+    def _nao_vale_mais(self, pedido: _Pedido) -> None:
+        """Um desenho que esta sendo feito: ninguem o quer mais. Ele para no
+        proximo passo, ou e jogado fora quando chegar, e pode ser pedido de novo."""
+        pedido.valendo = False
+        if self._pedidas.get(pedido.chave) is pedido:
+            del self._pedidas[pedido.chave]
 
-    def _guardar(self, chave: str, img: np.ndarray, geracao: tuple | None = None) -> None:
-        """Poe no cache e descarta a mais antiga se passar de TAMANHO_CACHE (LRU simples).
-
-        geracao: a do pedido (_comecar). Se a pagina foi invalidada depois do
-        pedido, a imagem e de um estado que ja passou: nao entra no cache nem
-        e anunciada (D4, 06/10/2026)."""
-        # etapa 9b-2 (D-473/D-064): o acerto no tamanho do PDF pode trazer a
-        # imagem do PDF reduzida junto (ver _TarefaPrevia.run)
-        do_pdf = None
-        if MARCA_DA_MEDIDA in chave and isinstance(img, tuple):
-            img, do_pdf = img
-        # o acerto por tras trocou a marcacao da pagina? (ver _TarefaPrevia.run)
-        trocou = MARCA_DA_MEDIDA in chave and tuple(img.shape[:2]) == FORMA_MARCACAO_MUDOU
-        if (geracao is not None
-                and tuple(geracao) != self._geracao_de(geracao[0])[:len(geracao)]):
-            if self._pedidas.get(chave) == geracao:
-                del self._pedidas[chave]
-            if trocou:
-                # o pedido ficou velho (a pessoa mexeu na pagina no meio), mas
-                # a marcacao da pagina FOI trocada: o que foi desenhado com a
-                # de antes tambem tem de ser refeito
-                self.refazer_previas(geracao[0])
-            self._soltar_a_medida_a_espera()
-            return
-        self._pedidas.pop(chave, None)
-        if chave in self._iguais_ao_pdf:
-            # etapa 9b-2: a previa pedida antes de a imagem do PDF chegar nao
-            # toma o lugar dela (as duas sao do mesmo estado da pagina)
-            self._soltar_a_medida_a_espera()
-            return
-        trocada = None
-        if do_pdf is not None:
-            trocada = self._por_a_imagem_do_pdf(chave, do_pdf)
-        if trocou:
-            # as previas guardadas da pagina foram desenhadas com a marcacao
-            # de antes: desenha de novo, sem tirar da tela a que esta la (a
-            # que acabou de ser trocada pela do PDF ja e a de agora)
-            self.refazer_previas(int(chave.split(":", 1)[0]), menos=trocada)
-        self._cache[chave] = img
-        if chave in self._ordem:       # previa refeita: a chave ja estava guardada
-            self._ordem.remove(chave)
-        self._ordem.append(chave)
-        while len(self._ordem) > TAMANHO_CACHE:
-            velha = self._ordem.pop(0)
-            self._cache.pop(velha, None)
-            self._iguais_ao_pdf.discard(velha)
-        # so se lembra de como pedir o que ainda esta guardado ou a caminho
-        self._como_pedir = {c: como for c, como in self._como_pedir.items()
-                            if c in self._cache or c in self._pedidas}
-        self._soltar_a_medida_a_espera()
-        if trocada is not None:
-            self.pronta.emit(trocada, self._cache[trocada])
-        self.pronta.emit(chave, img)
-
-    def _por_a_imagem_do_pdf(self, chave_da_medida: str, img: np.ndarray) -> str | None:
-        """Etapa 9b-2 da obra (D-473, escolha da gerente apoiada em D-066:
-        "precisamos que o pdf saia que nem está na tela"; D-064: "a tela troca
-        sozinha pela imagem do PDF quando fica pronta"): a imagem do tamanho
-        do PDF, já reduzida, entra no lugar da prévia da página, na chave da
-        prévia da tela (dpi_da_tela) - SÓ se a página não mudou desde o
-        pedido (a chave da medida é a de agora). A tela redesenha pelo sinal
-        `pronta` dessa chave. Devolve a chave trocada, ou None. Fica anotada
-        em _iguais_ao_pdf (a bolinha da página sabe que a tela já é a do PDF)."""
-        try:
-            indice = int(chave_da_medida.split(":", 1)[0])
-        except ValueError:
-            return None
-        if not 0 <= indice < len(self.projeto.paginas) or not self.dpi_da_tela:
-            return None
-        if chave_da_medida != self.chave_da_medida(indice):
-            return None
-        alvo = self.chave(indice, self.dpi_da_tela)
-        antiga = self._cache.get(alvo)
-        if antiga is not None and antiga.shape[:2] != img.shape[:2]:
-            import cv2
-
-            # o mesmo tamanho da previa que esta na tela (nada pula)
-            img = cv2.resize(img, (antiga.shape[1], antiga.shape[0]), interpolation=cv2.INTER_AREA)
-        self._cache[alvo] = img
-        if alvo in self._ordem:
-            self._ordem.remove(alvo)
-        self._ordem.append(alvo)
-        self._pedidas.pop(alvo, None)
-        self._iguais_ao_pdf.add(alvo)
-        return alvo
-
-    def igual_ao_pdf(self, indice: int) -> bool:
-        """A prévia guardada da página `indice` (na resolução da tela) já é a
-        imagem do PDF reduzida (D-473)?"""
-        return self.chave(indice, self.dpi_da_tela or 0) in self._iguais_ao_pdf
-
-    def medida_pendente(self, indice: int) -> bool:
-        """A imagem do tamanho do PDF da página `indice` foi pedida e ainda
-        não chegou (D-064: a bolinha da página)?"""
-        chave = self.chave_da_medida(indice)
-        return chave in self._pedidas or any(c == chave for c, _i in self._medidas_a_espera)
-
-    def _esquecer_pedido(self, chave: str, geracao: tuple | None = None) -> None:
-        """Tira da lista de 'ja pedidas' quando uma previa falha, para poder
-        pedir de novo (so se o pedido anotado e o mesmo que falhou)."""
-        if chave in self._pedidas and (geracao is None or self._pedidas[chave] == geracao):
-            del self._pedidas[chave]
-        self._soltar_a_medida_a_espera()
-
-    def _promover(self, chave: str) -> None:
-        """Move a chave para o fim da fila de LRU (foi usada agora, entao e a
-        ultima que deve sair quando o cache lotar)."""
-        if chave in self._ordem:
-            self._ordem.remove(chave)
-            self._ordem.append(chave)
+    def o_trabalho_voltou(self) -> None:
+        """Desfazer, refazer ou voltar no Historico. As paginas prontas ficam
+        (D-1053). Os avisos voltaram a ser os da hora da acao, as vezes de antes de
+        a pagina ser medida: os que o desenho de cada pagina tinha posto sao postos
+        de novo quando ela for mostrada (_por_na_pagina)."""
+        self._volta += 1
+        self.invalidar()
 
     def parar(self) -> None:
         """Esvazia as filas e espera as tarefas em andamento (ate 3s cada).
         Chamar ao trocar de livro ou fechar, para nao deixar thread orfa
         escrevendo num projeto que ja foi trocado. Desde 09/11/2026, depois
-        daqui o gerenciador nao comeca mais nenhuma tarefa (_comecar), nem as
-        que um resultado atrasado pediria: ele nao serve mais."""
-        self._parado = True       # 09/11/2026: nada novo comeca (ver _comecar)
-        self._relogio_das_medidas.stop()
-        self._medidas_a_espera.clear()
+        daqui o gerenciador nao comeca mais nenhuma tarefa (_por_na_fila), nem
+        as que um resultado atrasado pediria: ele nao serve mais."""
+        self._parado = True
+        for pedido in list(self._fila):
+            self._largar(pedido)
         self._pool.clear()
         self._pool_cartoes.clear()
         self._pool_desentortar.clear()
         self._pool.waitForDone(3000)
         self._pool_cartoes.waitForDone(3000)
         self._pool_desentortar.waitForDone(10000)
+        # As imagens deste livro saem da memoria agora: este objeto pode durar
+        # ate a janela fechar (centenas de MB por livro aberto)
+        self._cache.clear()
+        self._em_tamanho_real.clear()
+        self._mesma_imagem.clear()
+        self._guardados = None
         # O servidor de paginas fecha este livro na hora (senao, em meio
         # segundo): a pessoa pode mover ou renomear o PDF logo depois de
         # fechar ou trocar de livro (core/paginas_em_outro_processo.py).

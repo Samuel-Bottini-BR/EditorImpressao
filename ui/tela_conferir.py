@@ -131,7 +131,10 @@ import copy
 
 import functools
 import dataclasses
+import itertools
 import traceback
+from collections import OrderedDict
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -164,6 +167,7 @@ from core import avisos as avisos_do_livro
 from core import preto_e_branco_scantailor
 from core import claro_no_escuro, cores_scantailor, desentortar_scantailor
 from core import luz_scantailor
+from core.motor_da_pagina import impressao_da_composicao
 from core import etapas as etapas_core       # obra 26/10, etapa 3: a marca "mexida a mao"
 from core import dividir_a_mao              # obra 26/10, etapa 4: dividir a mao folha por folha
 from core import fundo_tirado as fundo_tirado_core   # D-646/D-699: o fundo tirado da pagina
@@ -191,7 +195,7 @@ from registro import registrar_erro
 from ui import desfazer_nesta_pagina   # D-621: o botão direito na página
 from ui import estilo
 from ui.estilo import estilo_da_caixinha_com_quadrado
-from ui.tarefas import MARCA_DA_MEDIDA, GerenciadorPrevias
+from ui.tarefas import DPI_DA_TELA, GerenciadorPrevias
 from ui.widgets.barra_girar import BarraGirar, GirarDoCanto, nomes_dos_alcances
 from ui.widgets.barra_opcoes import BarraOpcoes
 from ui.widgets.cartao_filtro import CartaoFiltro
@@ -244,7 +248,7 @@ from ui.widgets.visualizador import (
     Visualizador,
 )
 
-DPI_PREVIA = 110          # baixo de proposito: a tela precisa abrir em segundos
+DPI_PREVIA = DPI_DA_TELA
 
 # Etapa 5 da obra (ferramenta Mover): o maior tamanho do conteúdo, em vezes o
 # de como veio (o mesmo teto do arrasto, ui/widgets/visualizador.MAIOR_CONTEUDO,
@@ -272,14 +276,6 @@ DICA_DO_TEXTO = (
     "Este pedaço parece texto, e não uma figura. O ajuste só serve para pedaço "
     "em volta de gravura, foto, pintura ou iluminura: no texto ele cortaria "
     "linhas e letras. O pedaço fica como você desenhou.")
-
-# Qualidade da prévia, ajustável pelo Samuel (estilo After Effects) nas telas
-# de trabalho - troca a resolução usada para renderizar a página nas abas
-# Bordas/Endireitar/Marcar. "Rápida" é o valor de sempre (DPI_PREVIA); as
-# outras duas custam mais memória/tempo por página, nunca acumulam páginas
-# (continua sendo uma só por vez), só deixam ESSA página mais pesada.
-QUALIDADES_DA_PREVIA = {"rapida": DPI_PREVIA, "media": 180, "alta": 300}
-NOMES_DA_QUALIDADE = {"rapida": "Rápida", "media": "Média", "alta": "Alta"}
 
 ABA_CORTE, ABA_BORDAS, ABA_ANGULO, ABA_FILTRO = "corte", "bordas", "angulo", "filtro"
 ABA_MARCAR = "marcar"
@@ -339,10 +335,11 @@ _QT_KEY_DAS_TECLAS_DE_NAVEGACAO = {
     "Space": Qt.Key_Space, "Tab": Qt.Key_Tab,
 }
 
-# Enquanto o medidor esta sendo arrastado a prévia sai menor: a 110 DPI o
-# filtro nao acompanha o dedo. Ao soltar, volta para DPI_PREVIA.
-DPI_ARRASTO = 55
-ESPERA_ARRASTO_MS = 150   # espera antes de redesenhar, para nao refazer a cada pixel
+# A régua mexeu: quanto se espera, antes de pedir o desenho, para juntar os
+# avisos seguidos do mouse num pedido só. Não é a espera do desenho: cada um que
+# acaba aparece, e o seguinte é o da posição daquele momento (D-1052;
+# ui/tarefas.GerenciadorPrevias). Seguro mudar.
+ESPERA_DA_REGUA_MS = 30
 ESPERA_COMMIT_MS = 450    # fecha a ação quando o medidor foi mexido pelo teclado
 
 # Qual campo da página cada filtro ajusta, e como o medidor se apresenta.
@@ -647,6 +644,32 @@ def instalar_o_filtro_da_tab(tela) -> None:
     _FILTRO_DA_TAB.telas.add(tela)
 
 
+# Quantas páginas a tela lembra de ter mostrado (para a de antes ficar até a nova
+# chegar). São as mesmas imagens guardadas pelo gerenciador: só os pares do "Duas
+# lado a lado" precisam de mais de uma. Seguro mudar.
+MAX_MOSTRADAS = 8
+
+
+@dataclass
+class _Mostrada:
+    """Uma página como a tela a mostra (TelaConferir._pagina_na_tela): a imagem e a
+    resolução dela; `chegou`: é a de agora (senão, a de antes); `trocada`: a de
+    antes mudou desde a última vez que foi posta (virou, ou a régua andou);
+    `virada`: virou agora; de que página, giro e ângulo ela foi feita; e o
+    `numero` da imagem, para quem a guarda saber se é outra."""
+
+    img: np.ndarray | None
+    dpi: float
+    chegou: bool
+    trocada: bool
+    virada: bool
+    pagina: object
+    folha_dividida: int
+    giro: int
+    angulo: float
+    numero: int = 0
+
+
 class TelaConferir(QWidget):
     voltar = Signal()
     processar = Signal()
@@ -705,16 +728,21 @@ class TelaConferir(QWidget):
 
         # estado do medidor de ajuste
         self._valor_ao_pegar: int | None = None
-        import configuracoes
-        self._qualidade_da_previa = configuracoes.ler("qualidade_previa") or "rapida"
-        if self._qualidade_da_previa not in QUALIDADES_DA_PREVIA:
-            self._qualidade_da_previa = "rapida"
-        self._dpi_normal = QUALIDADES_DA_PREVIA[self._qualidade_da_previa]
-        self._dpi_atual = self._dpi_normal
+        # A resolução em que a página grande é MOSTRADA: a imagem do PDF,
+        # diminuída (ui/tarefas.GerenciadorPrevias.dpi_da_tela). O desenho é
+        # sempre o do PDF; com zoom, a tela usa a imagem de tamanho real
+        # (_nitida). D-1049: não há mais a "Qualidade da prévia".
+        self._dpi_atual = DPI_PREVIA
+        # As últimas páginas mostradas, pelo número: para a de antes continuar na
+        # tela, virada se a pessoa girou, até a nova chegar (_pagina_na_tela).
+        self._mostradas: "OrderedDict[int, _Mostrada]" = OrderedDict()
+        self._numeros_das_imagens = itertools.count(1)
+        # quantas vezes as margens do livro foram medidas (_assinatura_do_como_sai)
+        self._vezes_das_margens = 0
 
         self._agendar = QTimer(self)
         self._agendar.setSingleShot(True)
-        self._agendar.timeout.connect(self._redesenhar_previa)
+        self._agendar.timeout.connect(self._atualizar_previa_da_regua)
 
         self._commit = QTimer(self)
         self._commit.setSingleShot(True)
@@ -1249,94 +1277,6 @@ class TelaConferir(QWidget):
                                      objeto="botaoDaBarraDeBaixo")
         self.botao_ajustar_a_tela = botao("ajustar à tela", "A página inteira cabe na tela (Ctrl+0)",
                                           lambda: self.mudar_o_zoom(None))
-        self._montar_a_qualidade_da_barra_de_baixo(linha)
-
-    def _montar_a_qualidade_da_barra_de_baixo(self, linha: QHBoxLayout) -> None:
-        """D-620 (Samuel, 04/11/2026, print a-69: "essa opção de qualidade não
-        deveria ser para todas as ferramentas?" -> "2- Pode"): a "Qualidade da
-        prévia" (Rápida / Média / Alta) mora na barra de baixo, logo depois do
-        "ajustar à tela", e por isso aparece em todas as ferramentas. Antes
-        ficava só no painel do Cortar (_montar_aba_bordas).
-
-        O jeito (Samuel, 04/11, ao ver que o nome inteiro não cabia: "não tem
-        como colocar só uma setinha e quando aperta nela aparece as opções de
-        qualidade?"): um botão pequeno, sem texto, só com a setinha desenhada
-        (_icone_da_barra("qualidade"), como os ícones da barra; nada de
-        emoji). Apertar abre o menu Rápida / Média / Alta, com a escolhida
-        marcada (_abrir_o_menu_da_qualidade). O balão diz "Qualidade da prévia:
-        <a escolhida>" (_acertar_o_balao_da_qualidade).
-
-        É a MESMA escolha de antes, uma só para o programa inteiro: cada item
-        chama _mudar_qualidade_da_previa, que grava em configuracoes
-        ("qualidade_previa") e troca a resolução da prévia. A barra nasce uma
-        vez (no __init__), então o menu é um só para todos os livros e todas
-        as ferramentas, e mostra o que estava gravado ao abrir.
-
-        Seguro mudar: o desenho da setinha e o texto do balão. Arriscado:
-        guardar a escolha em outro lugar (deixaria de valer no programa todo),
-        criar uma segunda escolha em algum painel (as duas deixariam de
-        concordar) ou pôr texto no botão (a barra não cabe em 1366 com o
-        Propriedades aberto: relatorios/painel-livro/)."""
-        from PySide6.QtGui import QAction, QActionGroup
-        from PySide6.QtWidgets import QMenu
-
-        botao = QPushButton("")
-        botao.setObjectName("botaoDaBarraDeBaixo")     # ui/estilo.py: o dos ícones da barra
-        botao.setIcon(_icone_da_barra("qualidade"))
-        # estreito de propósito (sem o respiro antes e mais fino que os outros
-        # ícones): em 1536 com o Propriedades aberto e as miniaturas fechadas,
-        # cada ponto a mais cortava a conta "N de M conferidas" (medido na
-        # janela de verdade, relatorios/painel-livro/). Seguro mudar: nada.
-        botao.setIconSize(QSize(12, 12))
-        botao.setFixedWidth(20)
-        botao.setCursor(Qt.PointingHandCursor)
-        botao.setFocusPolicy(Qt.NoFocus)                # o teclado continua da página (D-021)
-        self.botao_qualidade = botao
-        menu = QMenu(self)
-        grupo = QActionGroup(menu)
-        grupo.setExclusive(True)
-        self.acoes_da_qualidade: dict[str, QAction] = {}
-        for chave, nome in NOMES_DA_QUALIDADE.items():
-            acao = QAction(nome, menu)
-            acao.setCheckable(True)
-            acao.setChecked(chave == self._qualidade_da_previa)
-            acao.triggered.connect(functools.partial(self._escolher_qualidade_no_menu, chave))
-            grupo.addAction(acao)
-            menu.addAction(acao)
-            self.acoes_da_qualidade[chave] = acao
-        self.menu_da_qualidade = menu
-        _ligar(botao, self._abrir_o_menu_da_qualidade)
-        self._acertar_o_balao_da_qualidade()
-        linha.addWidget(botao)
-
-    def _abrir_o_menu_da_qualidade(self) -> None:
-        """D-620: o botão da setinha abre o menu Rápida / Média / Alta logo
-        acima dele (a barra fica no pé da janela). popup, não exec: a tela
-        não fica parada esperando."""
-        from PySide6.QtCore import QPoint
-
-        botao, menu = self.botao_qualidade, self.menu_da_qualidade
-        altura = menu.sizeHint().height()
-        menu.popup(botao.mapToGlobal(QPoint(0, -altura)))
-
-    def _escolher_qualidade_no_menu(self, chave: str, _marcado: bool = True) -> None:
-        """D-620: um item do menu da qualidade: a mesma troca de sempre
-        (_mudar_qualidade_da_previa) e o balão do botão acompanha."""
-        self._mudar_qualidade_da_previa(chave)
-        self._acertar_o_balao_da_qualidade()
-
-    def _acertar_o_balao_da_qualidade(self) -> None:
-        """D-620: o balão do botão da setinha diz a qualidade escolhida, e o
-        menu deixa marcada a mesma (a que está valendo no programa)."""
-        if not hasattr(self, "botao_qualidade"):
-            return
-        nome = NOMES_DA_QUALIDADE.get(self._qualidade_da_previa, "")
-        self.botao_qualidade.setToolTip(
-            f"Qualidade da prévia: {nome}\n"
-            "Rápida: abre logo. Alta: mais nítida no zoom, demora mais por página.")
-        acao = self.acoes_da_qualidade.get(self._qualidade_da_previa)
-        if acao is not None and not acao.isChecked():
-            acao.setChecked(True)
 
     def _icones_das_setas_do_angulo(self) -> str:
         """(Re)desenha as setinhas dos botoes de 0,1 grau da ferramenta
@@ -1354,7 +1294,6 @@ class TelaConferir(QWidget):
         self.botao_desfazer_embaixo.setIcon(_icone_da_barra("desfazer"))
         self.botao_refazer_embaixo.setIcon(_icone_da_barra("refazer"))
         self.botao_historico_embaixo.setIcon(_icone_da_barra("historico"))
-        self.botao_qualidade.setIcon(_icone_da_barra("qualidade"))      # D-620
         # os dois botoes do painel Historico levam os mesmos desenhos
         self.paineis.historico.definir_icones(
             _icone_da_barra("desfazer"), _icone_da_barra("refazer"))
@@ -1362,8 +1301,8 @@ class TelaConferir(QWidget):
 
     def _acertar_as_bolinhas(self) -> None:
         """As duas bolinhas de carregamento da barra de baixo (D-064; ver
-        _montar_barra_de_baixo). A da página: a prévia da vez ainda não chegou,
-        ou a imagem do tamanho do PDF dela está sendo feita por trás. A do
+        _montar_barra_de_baixo). A da página: a da vez, como está agora, ainda
+        está sendo feita (na tela fica a de antes, D-1046). A do
         livro: o livro inteiro sendo medido por trás (a tarefa da janela,
         `medida_ao_abrir`) ou as marcações sendo preparadas. O balão diz a
         porcentagem e quantas páginas já foram. Nunca levanta."""
@@ -1381,16 +1320,9 @@ class TelaConferir(QWidget):
                 self.bolinha_da_pagina.definir(False)
             else:
                 indice = self.indice_pagina
-                sem_previa = self.previas.ja_pronta(indice, self._dpi_atual) is None
-                do_pdf = self.previas.medida_pendente(indice)
-                if sem_previa:
-                    dica = "Esta página: carregando."
-                elif do_pdf:
-                    dica = ("Esta página: preparando a imagem igual ao PDF. Quando ficar "
-                            "pronta, a tela troca sozinha.")
-                else:
-                    dica = ""
-                self.bolinha_da_pagina.definir(sem_previa or do_pdf, dica)
+                vindo = (self.previas.ja_pronta(indice, self._dpi_atual) is None
+                         or self.previas.medida_pendente(indice))
+                self.bolinha_da_pagina.definir(vindo, "Esta página: carregando." if vindo else "")
             feitas, total = 0, 0
             tarefa = getattr(self.window(), "medida_ao_abrir", None)
             if tarefa is not None and tarefa.isRunning():
@@ -1431,9 +1363,10 @@ class TelaConferir(QWidget):
         if (self.previas is not None and self.projeto is not None
                 and not self.trabalha_com_folhas
                 and 0 <= self.indice_pagina < len(self.projeto.paginas)):
-            # na qualidade "Alta" (a resolucao do livro) a propria previa mede;
-            # pedir por tras tambem seria medir duas vezes ao mesmo tempo
-            if self._dpi_atual >= self.projeto.qualidade_dpi:
+            # a pagina grande ainda vem: o proprio desenho dela (na resolucao do
+            # PDF) mede; pedir por tras tambem seria medir duas vezes ao mesmo
+            # tempo. Ela ja veio e a medida saiu da memoria: pede, para os cartoes
+            if self.previas.ja_pronta(self.indice_pagina, self._dpi_atual) is None:
                 pendente = self.previas.desentortar_pendente(self.indice_pagina)
             else:
                 pendente = self.previas.pedir_desentortar(self.indice_pagina)
@@ -1563,7 +1496,7 @@ class TelaConferir(QWidget):
             return
         self.acoes.voltar_para(self.projeto, posicao)
         if self.previas is not None:
-            self.previas.invalidar()
+            self.previas.o_trabalho_voltou()       # as páginas prontas ficam (D-1053)
         self.atualizar()
 
     def _ao_editor(self, metodo: str, *argumentos) -> None:
@@ -2029,9 +1962,6 @@ class TelaConferir(QWidget):
             "Para mover ou mudar o tamanho do conteúdo na folha, use a ferramenta Mover "
             f"(tecla {tecla_de(FERRAMENTA_MOVER)})."))
 
-        # D-620 (04/11/2026, "2- Pode"): a "Qualidade da prévia" que ficava
-        # aqui foi para a barra de baixo, ao lado do zoom, e vale em todas as
-        # ferramentas (_montar_a_qualidade_da_barra_de_baixo). A mesma escolha.
         coluna.addSpacing(6)
         parte = self._parte_do_livro(
             ["Cortar a beirada da folha vizinha: "
@@ -2191,27 +2121,6 @@ class TelaConferir(QWidget):
             self._atualizar_faixa()
             self._atualizar_tira()
             self._atualizar_contador()
-
-    def _mudar_qualidade_da_previa(self, nome_qualidade: str) -> None:
-        """Troca a resolução da prévia (estilo After Effects: Rápida/Média/Alta).
-
-        Fica salvo (configuracoes.py) e vale para a próxima vez que o
-        programa abrir também. Desde a D-620 (04/11/2026) quem chama é a
-        lista da barra de baixo (_montar_a_qualidade_da_barra_de_baixo), em
-        todas as ferramentas; antes era a do painel do Cortar. O efeito é o
-        mesmo. Arriscado: mudar a chave "qualidade_previa".
-        """
-        import configuracoes
-
-        if nome_qualidade not in QUALIDADES_DA_PREVIA:
-            return
-        self._qualidade_da_previa = nome_qualidade
-        self._dpi_normal = QUALIDADES_DA_PREVIA[nome_qualidade]
-        self._dpi_atual = self._dpi_normal
-        if self.previas is not None:
-            self.previas.dpi_da_tela = self._dpi_normal      # etapa 9b-2 (D-473)
-        configuracoes.escrever("qualidade_previa", nome_qualidade)
-        self.atualizar()
 
     def _alternar_espelhado(self) -> None:
         if self.botao_espelhado.isChecked():
@@ -2390,45 +2299,51 @@ class TelaConferir(QWidget):
         coluna.addWidget(frase_do_painel(
             "Para pôr uma linha sua, clique com o botão direito na página."))
 
-    def _atualizar_o_mover(self, img, pagina) -> None:
+    def _atualizar_o_mover(self, mostrada: "_Mostrada", pagina) -> None:
         """Põe a página da vez na ferramenta Mover: a página como vai sair (com
         as margens iguais, se ligadas: D-329), a área branca de verdade, o
         lugar e o tamanho de agora, a caixa do impresso e as linhas de apoio;
-        acerta o painel e o aviso do D-017 (mesma conta do PDF)."""
+        acerta o painel e o aviso do D-017 (mesma conta do PDF; so com a pagina
+        certa, nunca com a de antes)."""
         from core.folha import (area_branca_que_vale, caixa_do_impresso,
                                 parte_impressa_de_fora, retangulo_na_folha)
         from core.pipeline import anotar_o_impresso_de_fora
 
         vis = self.visualizadores[ABA_MOVER]
-        vis.definir_dpi(self._dpi_atual)
         dono = ("pagina", self.indice_pagina)
-        if img is None:
+        img, dpi = mostrada.img, mostrada.dpi
+        if img is None or not (mostrada.chegou or mostrada.trocada or vis._pixmap is None
+                               or vis._dono != dono):
             vis.definir_mover(None, None, vis._retangulo_conteudo, vis._caixa_do_impresso,
                               dono=dono)
             return
+        vis.definir_dpi(dpi)
         conteudo = self._com_as_margens(img)
         conteudo_px = (conteudo.shape[1], conteudo.shape[0])
         mexido = etapas_core.conteudo_mexido(self.projeto, pagina)
         area, vale = area_branca_que_vale(conteudo_px, pagina.tamanho_folha_cm,
-                                          self._dpi_atual, pagina.conteudo_escala, mexido)
+                                          dpi, pagina.conteudo_escala, mexido)
         if vale:
             retangulo = retangulo_na_folha(pagina.conteudo_escala,
                                            pagina.conteudo_deslocamento, area, conteudo_px)
         else:
             retangulo = (0.0, 0.0, 1.0, 1.0)      # compor_na_folha deixa como esta
-        chave = (id(img), conteudo_px)
+        chave = (mostrada.numero, conteudo_px)
         if getattr(self, "_caixa_do_mover", (None, None))[0] != chave:
             self._caixa_do_mover = (chave, caixa_do_impresso(conteudo))
         caixa = self._caixa_do_mover[1]
         vis.definir_mover(conteudo, area, retangulo, caixa, dono=dono)
         # o que as acoes da ferramenta precisam (em pontos desta previa)
         self._mover_da_vez = {"area": area, "vale": vale, "conteudo": conteudo_px,
-                              "caixa": caixa, "dpi": self._dpi_atual}
+                              "caixa": caixa, "dpi": dpi}
         self._mostrar_as_linhas_de_apoio(vis, pagina, self._area_branca_em_cm())
+        if not mostrada.chegou:
+            vis.definir_imagem(None, dono=dono)          # "atualizando..."
+            return
 
         tinha = analise.IMPRESSO_DE_FORA in pagina.alertas
         fora = anotar_o_impresso_de_fora(pagina, parte_impressa_de_fora(
-            conteudo, pagina.tamanho_folha_cm, self._dpi_atual,
+            conteudo, pagina.tamanho_folha_cm, dpi,
             escala=pagina.conteudo_escala, deslocamento=pagina.conteudo_deslocamento,
             mexido_a_mao=mexido))
         self._acertar_o_painel_do_mover(pagina, area, conteudo_px, vale, fora)
@@ -2441,7 +2356,7 @@ class TelaConferir(QWidget):
         """As palavras do painel da ferramenta Mover: o tamanho da área branca
         (a página, ou a folha escolhida), o tamanho do conteúdo em % e o aviso
         da parte de fora."""
-        dpi = self._dpi_atual or 1
+        dpi = self._mover_da_vez["dpi"] or 1
         largura_cm, altura_cm = area[0] / dpi * 2.54, area[1] / dpi * 2.54
         medida = f"{largura_cm:.1f} × {altura_cm:.1f} cm".replace(".", ",")
         if pagina.tamanho_folha_cm is None:
@@ -3090,7 +3005,10 @@ class TelaConferir(QWidget):
             self.editor_selecao.selecao.resumo_em_portugues())
         self._avaliar_os_pedacos(pagina)        # conferencia 13, S3
         if self.previas is not None:
-            self.previas.invalidar(self.indice_pagina)
+            self.previas.invalidar(self.indice_pagina)     # o desenho a caminho é de antes
+            # D-1041: a marcação muda o PDF, e a página grande acompanha. Pedida
+            # aqui; quando chegar, _previa_chegou a põe na tela
+            self.previas.pegar(self.indice_pagina, self._dpi_atual)
         # A marcacao nao passa por `atualizar` - ela nao mexe na tira nem no
         # contador. Mas mexe no TRABALHO, e por isso avisa daqui.
         self.trabalho_mudou.emit()
@@ -3193,7 +3111,7 @@ class TelaConferir(QWidget):
             "Procurando de novo, com as opções deste livro. O que você marcou à mão continua.")
         self.trabalho_mudou.emit()
         if self.previas is not None:
-            self.previas.invalidar(self.indice_pagina)
+            self.previas.invalidar(self.indice_pagina)     # o desenho a caminho é de antes
             self._atualizar_previa()
 
     # --- item 1.2: "Esta pagina tem foto" ---------------------------------
@@ -3657,9 +3575,8 @@ class TelaConferir(QWidget):
             self.projeto = projeto
             self.acoes = acoes
             self.previas = previas
-            # etapa 9b-2 (D-473/D-064): a imagem do tamanho do PDF volta
-            # reduzida a esta resolucao e toma o lugar da previa
-            self.previas.dpi_da_tela = self._dpi_normal
+            self.previas.dpi_da_tela = self._dpi_atual
+            self._mostradas.clear()
             self.previas.pronta.connect(self._previa_chegou)
             self.previas.cartoes_prontos.connect(self._cartoes_prontos)
             # item 2.12 (resposta P6): a medida do desentortar por tras
@@ -4566,23 +4483,13 @@ class TelaConferir(QWidget):
             self._acertar_o_desentortar()      # item 2.12: aqui so esconde o sinal
             return
 
-        # item 2.12 (resposta P6): a medida do desentortar, por tras, antes de
-        # pedir a previa (a previa sai sem desentortar ate ela chegar)
         self._acertar_o_desentortar()
-        img = self.previas.pegar(self.indice_pagina, self._dpi_atual)
-        self.previas.pre_carregar(self.indice_pagina, self._dpi_atual)
+        self.previas.olhar(self.indice_pagina)
         pagina = self.projeto.paginas[self.indice_pagina]
-        # A regra do "Para revisar" só vale na resolução do PDF (12/10/2026):
-        # a prévia não mede; a medida da página da vez é pedida aqui, por
-        # trás (GerenciadorPrevias.pedir_medida), e chega em _previa_chegou.
-        # Não durante o arrasto do medidor (cada valor do meio seria um
-        # desenho do tamanho do PDF): só com a prévia normal.
-        # (13/10) e só DEPOIS de a prévia desta página existir: é ela que
-        # guarda a marcação provisória, que o desenho de trás troca pela do
-        # tamanho do PDF. Pedidos juntos, os dois procurariam a marcação ao
-        # mesmo tempo, na página pequena e na grande.
-        if self._dpi_atual == self._dpi_normal and img is not None:
-            self.previas.pedir_medida(self.indice_pagina)
+        mostrada = self._pagina_na_tela(self.indice_pagina, self._peca_da_aba(aba))
+        # a imagem nova; None enquanto ela nao chega
+        img = mostrada.img if mostrada.chegou else None
+        self.previas.pre_carregar(self.indice_pagina, self._dpi_atual)
 
         if aba == ABA_BORDAS:
             vis = self.visualizadores[ABA_BORDAS]
@@ -4592,7 +4499,7 @@ class TelaConferir(QWidget):
             vis.definir_recorte(pagina.recorte or (0.0, 0.0, 1.0, 1.0))
             self._conferir_tamanho_da_folha(pagina, vis)
         elif aba == ABA_MOVER:
-            self._atualizar_o_mover(img, pagina)                     # etapa 5 (D-008)
+            self._atualizar_o_mover(mostrada, pagina)                # etapa 5 (D-008)
         elif aba == ABA_ANGULO:
             vis = self.visualizadores[ABA_ANGULO]
             # item 2.2 (G5): o angulo de agora (o a mao ou o automatico ja
@@ -4602,12 +4509,11 @@ class TelaConferir(QWidget):
             pendente = self._angulo_pendente
             if pendente is not None and pendente[0] == self.indice_pagina:
                 agora = pendente[1]               # setas ainda nao gravadas
-            vis.definir_imagem(img, dono=("pagina", self.indice_pagina))   # D4
-            vis.definir_angulo(agora, da_imagem=None if img is None
-                               else angulo_aplicado(angulo_da_pagina(self.projeto, pagina)))
+            posta = self._por_no_visualizador(vis, mostrada)
+            vis.definir_angulo(agora, da_imagem=mostrada.angulo if posta else None)
             self._mostrar_angulo(agora)
         elif aba == ABA_MARCAR:
-            self._atualizar_marcacao(img, pagina)
+            self._atualizar_marcacao(mostrada, pagina)
         else:
             self._atualizar_cartoes(img)
         # etapa 4 do layout: com o painel "Filtro da página" aberto, a fila
@@ -4616,8 +4522,128 @@ class TelaConferir(QWidget):
         if aba != ABA_FILTRO and self._filtro_aberto() and self.cartoes:
             self._atualizar_cartoes(img)
 
-    def _atualizar_marcacao(self, img, pagina) -> None:
+    # --- a página grande: a do PDF, diminuída (D-1041 a D-1053, 12/12/2026) ------
+
+    def _pagina_na_tela(self, indice: int, vista=None) -> "_Mostrada":
+        """O que a tela mostra da página `indice`: a página pronta (a do PDF,
+        diminuída; de tamanho real se `vista` a mostra maior que isso, D-1045)
+        ou, enquanto ela não chega, a que estava na tela (D-1046), virada se a
+        pessoa girou (D-1050) - `chegou` diz qual. Pede a nova, se falta. Nunca
+        passa filtro nenhum. É a única fonte da página grande: todas as
+        ferramentas, o "Duas lado a lado" e o depois do "antes / depois"."""
+        assert self.projeto is not None and self.previas is not None
+        pagina = self.projeto.paginas[indice]
+        folha = self.projeto.folhas[pagina.folha]
+        so_a_pagina = girar.gira_so_a_pagina(folha, pagina)
+        # (o que o giro muda na folha dividida não é virar: cada metade passa a
+        # ser outro pedaço do papel)
+        folha_dividida = int(folha.rotacao) % 360 if so_a_pagina else 0
+        giro = girar.giro_da_pagina(folha, pagina) if so_a_pagina else int(folha.rotacao) % 360
+
+        img = self.previas.pegar(indice, self._dpi_atual)
+        if img is not None:
+            dpi = self._dpi_atual
+            if self._precisa_do_tamanho_real(vista, img):
+                real = self.previas.em_tamanho_real(indice, pedir=indice == self.indice_pagina)
+                if real is not None:
+                    img, dpi = real, self.projeto.qualidade_dpi
+            antes = self._mostradas.get(indice)
+            nova = _Mostrada(img, dpi, True, False, False, pagina, folha_dividida, giro,
+                             angulo_aplicado(angulo_da_pagina(self.projeto, pagina)),
+                             antes.numero if antes is not None and antes.img is img
+                             else next(self._numeros_das_imagens))
+            self._mostradas[indice] = nova
+            self._mostradas.move_to_end(indice)
+            for outro in [i for i, m in self._mostradas.items()
+                          if i != indice and m.dpi != self._dpi_atual]:
+                del self._mostradas[outro]            # uma de tamanho real por vez
+            while len(self._mostradas) > MAX_MOSTRADAS:
+                self._mostradas.popitem(last=False)
+            return nova
+
+        antes = self._mostradas.get(indice)
+        if antes is None or antes.pagina is not pagina:
+            return _Mostrada(None, self._dpi_atual, False, False, False, pagina, folha_dividida, giro, 0.0)
+        falta_virar = (giro - antes.giro) % 360 if antes.folha_dividida == folha_dividida else 0
+        if falta_virar:
+            from core.endireitar import girar_90
+
+            antes = dataclasses.replace(antes, img=girar_90(antes.img, falta_virar), giro=giro,
+                                        numero=next(self._numeros_das_imagens))
+        self._mostradas[indice] = dataclasses.replace(antes, trocada=False)
+        return dataclasses.replace(antes, chegou=False, trocada=antes.trocada or bool(falta_virar),
+                                   virada=bool(falta_virar))
+
+    def _mostrar_o_passo_da_regua(self, chave: str, img: np.ndarray) -> None:
+        """D-1052: a régua está na mão da pessoa e chegou a página da vez de uma
+        posição por onde ela passou. É a página do PDF naquela posição: entra no
+        lugar da que está na tela, e a da posição de agora é pedida."""
+        antes = self._mostradas.get(self.indice_pagina)
+        if antes is None:
+            return
+        dpi = self._dpi_atual
+        if antes.dpi != dpi:                               # com zoom: a de tamanho real
+            real = self.previas.em_tamanho_real_de(chave)
+            if real is not None:
+                img, dpi = real, self.projeto.qualidade_dpi
+        self._mostradas[self.indice_pagina] = dataclasses.replace(
+            antes, img=img, dpi=dpi, trocada=True, numero=next(self._numeros_das_imagens))
+        self._atualizar_previa()
+
+    def _precisa_do_tamanho_real(self, vista, img: np.ndarray) -> bool:
+        """A `vista` mostra a página maior que a imagem diminuída `img` (zoom, ou
+        uma tela muito grande)? A vista é a peça de uma ferramenta (o
+        visualizador ou o editor de marcar), ou a altura em pontos da tela (o
+        "Duas lado a lado"). None: não."""
+        if vista is None:
+            return False
+        if isinstance(vista, int):
+            return vista > img.shape[0] * 1.05
+        altura, largura = img.shape[:2]
+        lugar = getattr(vista, "_lugar_no_par", None)
+        if lugar is not None:                              # dentro dos pares (D-612)
+            escala = min(lugar.width() / largura, lugar.height() / altura)
+        else:
+            folga = 2 * getattr(vista, "folga_da_moldura", 0)
+            escala = min((vista.width() - folga) / largura, (vista.height() - folga) / altura) * vista.zoom
+        return escala * vista.devicePixelRatioF() > 1.05
+
+    def _acertar_a_nitidez(self) -> None:
+        """O zoom mudou: troca a imagem pela de tamanho real, ou de volta pela
+        diminuída, se for o caso. Não refaz nada (D-1045)."""
+        vista = self._vista_com_zoom()
+        if vista is getattr(self, "lado_a_lado", None) and vista is not None:
+            vista = vista.ferramenta       # (as páginas dele, ele mesmo pede no tamanho novo)
+        if vista is None or self.trabalha_com_folhas or self.previas is None:
+            return
+        antes = self._mostradas.get(self.indice_pagina)
+        if antes is None or self.aba_atual == ABA_BORDAS:
+            return
+        diminuida = self.previas.ja_pronta(self.indice_pagina, self._dpi_atual)
+        if (diminuida is not None
+                and self._precisa_do_tamanho_real(vista, diminuida) != (antes.dpi != self._dpi_atual)):
+            self._atualizar_previa()
+
+    def _por_no_visualizador(self, vis, mostrada: "_Mostrada") -> bool:
+        """Põe a página no visualizador `vis`. Enquanto a nova não chega, a de
+        antes fica (só é posta se mudou, ou se esta peça ainda não a tinha), com
+        o selo "atualizando...". Devolve se a imagem foi posta."""
+        dono = ("pagina", self.indice_pagina)                                      # D4
+        posta = mostrada.img is not None and (
+            mostrada.chegou or mostrada.trocada or vis._pixmap is None or vis._dono != dono)
+        if posta:
+            vis.definir_imagem(mostrada.img, dono=dono)
+        if not mostrada.chegou:
+            vis.definir_imagem(None, dono=dono)
+        return posta
+
+    def _atualizar_marcacao(self, mostrada: "_Mostrada | None", pagina) -> None:
         """Poe a pagina e a marcacao dela no editor.
+
+        Enquanto a pagina nova nao chega, a de antes fica, e a marcacao com ela
+        (as duas do mesmo preparo: marcar por cima continua certo). Virada pelo
+        Girar, a marcacao ainda esta no lugar de antes do giro: as cores somem e o
+        editor nao aceita o mouse ate a pagina certa chegar.
 
         Problema 2 do plano (redesenho do fluxo): a deteccao NAO roda mais
         sozinha aqui - antes disparava toda vez que a pagina nao tinha
@@ -4627,7 +4653,16 @@ class TelaConferir(QWidget):
         detectando sozinho quando precisa (`core/pipeline.py::garantir_selecao`)
         - isso e so a tela deixar de adivinhar por baixo dos panos.
         """
-        self.editor_selecao.definir_imagem(img)
+        outra_pagina = getattr(self, "_pagina_do_editor", None) is not pagina
+        self._pagina_do_editor = pagina
+        if mostrada is None:              # só a marcação mudou
+            mostrada = _Mostrada(None, self._dpi_atual, False, False, False, pagina, 0, 0, 0.0)
+        if mostrada.chegou or mostrada.trocada or outra_pagina or self.editor_selecao._img is None:
+            self.editor_selecao.definir_imagem(mostrada.img)
+        if mostrada.chegou != self.editor_selecao.isEnabled() and (mostrada.chegou or mostrada.virada):
+            self.editor_selecao.setEnabled(mostrada.chegou)
+            self._ao_editor("definir_mostrar_marcacao",
+                            mostrada.chegou and self.botao_marcacoes.isChecked())
         # De que marcação é a cópia que o editor passa a ter (ver
         # _selecao_mudou). Lido ANTES da lista: se a busca por trás trocar a
         # marcação entre as duas leituras, o pior que acontece é o editor
@@ -4637,8 +4672,12 @@ class TelaConferir(QWidget):
         self._editor_com_a_provisoria = bool(getattr(pagina, "marcacao_provisoria", False))
         selecao = pagina.obter_selecao()
 
-        self.editor_selecao.definir_selecao(selecao)
-        self._mostrar_as_achadas(self.caixa_mostrar_achadas.isChecked())   # item 2.18
+        # a mesma marcação na mesma página: fica o que a pessoa tinha escolhido e
+        # o desfazer do próprio editor (a imagem troca sozinha a cada desenho)
+        if outra_pagina or pagina.selecao != self.editor_selecao.selecao.para_lista():
+            self.editor_selecao.definir_selecao(selecao)
+        self._mostrar_as_achadas(self.caixa_mostrar_achadas.isChecked()
+                                 and self.editor_selecao.isEnabled())       # item 2.18
         self._mostrar_forma_da_pagina(pagina)      # item 1.2
         self._mostrar_aviso_da_marcacao(
             selecao.resumo_em_portugues() if not selecao.vazia
@@ -4961,14 +5000,14 @@ class TelaConferir(QWidget):
 
     def _assinatura_do_como_sai(self, indice: int) -> str:
         """O que muda a página composta (D-547) além da prévia: o lugar e o
-        tamanho do conteúdo, a folha e as margens. Vai junto na chave de quem
-        guarda a página composta (o lado a lado)."""
+        tamanho do conteúdo, a folha e as margens (core/motor_da_pagina.
+        impressao_da_composicao), com a vez em que as margens do livro foram
+        medidas. Vai junto na chave de quem guarda a página composta (o lado a
+        lado, a miniatura da página movida)."""
         if self.projeto is None or not 0 <= indice < len(self.projeto.paginas):
             return ""
-        pagina = self.projeto.paginas[indice]
-        return (f":{pagina.conteudo_escala}:{tuple(pagina.conteudo_deslocamento)}:"
-                f"{pagina.tamanho_folha_cm}:{bool(getattr(self.projeto, 'margens_iguais', False))}"
-                f":{etapas_core.conteudo_mexido(self.projeto, pagina)}")
+        return ":" + impressao_da_composicao(self.projeto, self.projeto.paginas[indice],
+                                             self._vezes_das_margens)
 
     def _medir_as_margens(self) -> None:
         from ui.tarefas import TarefaMedirAsMargens
@@ -4982,6 +5021,7 @@ class TelaConferir(QWidget):
 
     def _margens_medidas(self) -> None:
         """A medida das margens chegou: pinta os cartoes de novo."""
+        self._vezes_das_margens += 1
         self._cartoes_cache_chave = None
         self.atualizar()
 
@@ -5687,7 +5727,7 @@ class TelaConferir(QWidget):
         de que ela sai (o filtro, o corte, o giro...) e o lugar, o tamanho, a
         folha e as margens (_assinatura_do_como_sai)."""
         assert self.previas is not None
-        return self.previas.chave(indice, self._dpi_normal) + self._assinatura_do_como_sai(indice)
+        return self.previas.chave(indice, self._dpi_atual) + self._assinatura_do_como_sai(indice)
 
     def miniatura_como_sai(self, indice: int):
         """D-649: a miniatura composta da página `indice` (a prévia como sai no
@@ -5743,7 +5783,7 @@ class TelaConferir(QWidget):
             chave = self._chave_da_miniatura(indice)
             if self.tira._como_sai.get(indice, ("",))[0] == chave:
                 continue
-            previa = self.previas.ja_pronta(indice, self._dpi_normal)
+            previa = self.previas.ja_pronta(indice, self._dpi_atual)
             if previa is None:
                 # a prévia desta página ainda não foi desenhada (ou já saiu do
                 # guardado): a página como sai hoje é pedida por trás NUMA CÓPIA
@@ -5751,11 +5791,11 @@ class TelaConferir(QWidget):
                 # não mexe na página de verdade - marcação, zonas, avisos; revisão
                 # de 10/11, M3), e a miniatura fica como está até ela chegar
                 previa = self.previas.pegar_com_filtro(
-                    indice, self._dpi_normal, etapas_core.filtro_que_vale(self.projeto, pagina))
+                    indice, self._dpi_atual, etapas_core.filtro_que_vale(self.projeto, pagina))
                 if previa is None:
                     continue
             if self.tira.definir_como_sai(indice, chave, self._como_sai_no_pdf(
-                    previa, indice, float(self._dpi_normal))):
+                    previa, indice, float(self._dpi_atual))):
                 mudaram.append(indice)
         if mudaram and self.pilha_da_tela.currentWidget() is self.todas:
             self.todas.atualizar_paginas(mudaram)
@@ -5794,23 +5834,21 @@ class TelaConferir(QWidget):
         self._atualizar_barra_de_baixo()
 
     def _pagina_da_previa(self, chave: str) -> int | None:
-        """A página de que `chave` é a prévia de agora, na resolução da tela: a
-        normal (GerenciadorPrevias.chave) ou a desenhada numa cópia com o filtro
-        que vale (a da miniatura, chave_com_filtro); None se for outra coisa
-        (outra resolução, outro filtro, a folha crua, a medida, ou um estado que
-        já passou)."""
+        """A página de que a imagem que acabou de chegar (`chave`) é a prévia de
+        agora, na resolução da tela: a normal ou a desenhada numa cópia com o
+        filtro que vale (a da miniatura); None se for outra coisa (outra
+        resolução, outro filtro, a folha crua, ou um estado que já passou)."""
         if self.projeto is None or self.previas is None:
             return None
-        cabeca = chave.split(":", 1)[0]
-        if not cabeca.isdigit():
+        pedido = self.previas.pedido_de(chave)
+        if pedido is None or pedido.dpi != self._dpi_atual or not self.previas.de_agora(pedido):
             return None
-        indice = int(cabeca)
-        if not 0 <= indice < len(self.projeto.paginas):
-            return None
-        pagina = self.projeto.paginas[indice]
-        da_copia = self.previas.chave_com_filtro(
-            indice, self._dpi_normal, etapas_core.filtro_que_vale(self.projeto, pagina))
-        return indice if chave in (self.previas.chave(indice, self._dpi_normal), da_copia) else None
+        if pedido.tipo == pedido.PAGINA:
+            return pedido.indice
+        if pedido.tipo == pedido.COM_FILTRO and pedido.filtro == etapas_core.filtro_que_vale(
+                self.projeto, self.projeto.paginas[pedido.indice]):
+            return pedido.indice
+        return None
 
     @protegido
     def _previa_chegou(self, chave: str, _img: np.ndarray) -> None:
@@ -5818,55 +5856,42 @@ class TelaConferir(QWidget):
         if not self._pronta():
             return
         assert self.previas is not None
+        pedido = self.previas.pedido_de(chave)
+        if pedido is None:
+            return
+        com_paginas = not self.trabalha_com_folhas
+        desta_pagina = pedido.tipo != pedido.FOLHA and pedido.indice == self.indice_pagina
+        # a página grande da vez: a de agora, ou a de um estado que já passou
+        grande = desta_pagina and pedido.tipo == pedido.PAGINA and pedido.dpi == self._dpi_atual
+        a_de_agora = grande and self.previas.de_agora(pedido)
         # etapa 6: o lado a lado e o "antes / depois" mostram prévias também
         visivel = self.vista_da_pagina.currentWidget()
         if visivel is self.lado_a_lado:
             self.lado_a_lado.atualizar_imagens()
         elif visivel is self.vista_antes_depois and (
-                chave.startswith(f"{self.indice_pagina}:")
+                desta_pagina
                 or (self.aba_atual in FERRAMENTAS_DE_PAGINA_NO_ANTES_DEPOIS
                     and 0 <= self.indice_pagina < len(self.projeto.paginas)
                     and chave == self.previas.chave_folha(
                         self.projeto.paginas[self.indice_pagina].folha, DPI_PREVIA))):
             # D-612: o "antes" das ferramentas de página é a folha como veio
             self._mostrar_antes_depois()
-        esperadas = (
-            self.previas.chave(self.indice_pagina, self._dpi_atual),
-            self.previas.chave_folha(self.indice_folha, DPI_PREVIA),
-            self.previas.chave_para_recorte(self.indice_pagina, self._dpi_atual),
-        )
-        if chave == esperadas[0]:
+        if a_de_agora:
             self._acertar_as_miniaturas_movidas()      # etapa 9b-2 (D-547)
         else:
             # D-649: a prévia pedida para a miniatura de outra página movida
             outra = self._pagina_da_previa(chave)
             if outra is not None:
                 self._acertar_as_miniaturas_movidas([outra])
-        if chave in esperadas or chave.startswith("folha:"):
+        if a_de_agora or pedido.tipo == pedido.FOLHA or (desta_pagina and pedido.tipo == pedido.RECORTE):
             self._atualizar_previa()
             # D-612: a imagem da peça nos pares chegou (a do editor de marcar
             # decide a largura dela no par): acerta o lugar
             if visivel is self.lado_a_lado and self.lado_a_lado.ferramenta is not None:
                 self.lado_a_lado.definir_ferramenta(self.lado_a_lado.ferramenta)
-        elif (not self.trabalha_com_folhas
-              and chave.startswith(f"{self.indice_pagina}:{self._dpi_atual}:")):
-            # "Força do preto sozinha" (12/10/2026): a prévia que chegou é
-            # desta página, mas de um estado que mudou DURANTE o desenho (o
-            # programa escureceu a força, e a força entra na chave). Sem isto
-            # a tela ficaria esperando uma prévia que ninguém pediu: pede a de
-            # agora e acerta a faixa e o medidor. Não entra em laço: o reforço
-            # só acontece uma vez por página.
-            self._atualizar_previa()
-            self._alertas_da_previa()
-        elif (not self.trabalha_com_folhas
-              and chave.startswith(f"{self.indice_pagina}{MARCA_DA_MEDIDA}")):
-            # Chegou a medida do "Para revisar" da página da vez (feita por
-            # trás, na resolução do PDF): os avisos, as marcas de "onde sumiu"
-            # e a força do preto podem ter mudado. Se a força mudou (a "força
-            # do preto sozinha"), a prévia de agora é outra: pede.
-            self._atualizar_previa()
-            self._alertas_da_previa()
-        if chave == esperadas[0] and not self.trabalha_com_folhas:
+        elif grande and com_paginas and self.previas.regua_na_mao == self.indice_pagina:
+            self._mostrar_o_passo_da_regua(chave, _img)
+        if a_de_agora and com_paginas:
             self._alertas_da_previa()
             # item 2.2: a previa mediu as duas contas do endireitar
             if ABA_ANGULO in self._abas_ativas:
@@ -5958,8 +5983,8 @@ class TelaConferir(QWidget):
 
         if dividir_a_mao.muda_a_lista(campos):
             # obra 26/10, etapa 4: dividir/juntar uma folha a mao muda os
-            # numeros das paginas dela em diante (as prévias guardam pelo
-            # numero): limpa todas e remonta a tira, como o Automatico
+            # numeros das paginas dela em diante: remonta a tira, como o
+            # Automatico. invalidar: os desenhos a caminho sao de antes
             if self.previas is not None:
                 self.previas.invalidar()
             self.lista_de_paginas_mudou()
@@ -5974,9 +5999,10 @@ class TelaConferir(QWidget):
             self._medir_o_em_branco_por_tras(
                 self._paginas_das_folhas(self._so_as_divididas(indices)))
         afetadas = indices if alvo == "pagina" else self._paginas_das_folhas(indices)
-        if self.previas is not None and not set(campos) <= CAMPOS_SO_DO_MOVER:
-            # etapa 5 da obra: mover/aumentar nao muda o desenho da pagina (a
-            # tela a compoe ao vivo na area branca): nada a desenhar de novo
+        if self.previas is not None:
+            # o desenho a caminho de uma destas paginas e de antes desta acao. As
+            # prontas ficam: a impressao digital diz quais servem (mover ou
+            # conferir, por exemplo, nao muda o desenho)
             for indice in afetadas:
                 self.previas.invalidar(indice)
         self.atualizar()
@@ -8187,19 +8213,33 @@ class TelaConferir(QWidget):
 
         setattr(self.projeto.paginas[self.indice_pagina], campo, int(valor))
 
-        # Durante o arrasto a prévia sai em resolução baixa: a 110 DPI o filtro
-        # não acompanha o dedo. Ao soltar volta para a resolução normal.
-        self._dpi_atual = DPI_ARRASTO
-        self._agendar.start(ESPERA_ARRASTO_MS)
+        # D-1052: a página do PDF acompanha a régua, um desenho por vez (o que
+        # acaba aparece, o próximo é o da posição daquele momento). Só junta os
+        # avisos seguidos do mouse: o tempo não recomeça a cada um, senão a
+        # página só mudaria quando o dedo parasse.
+        if self.previas is not None:
+            self.previas.regua_na_mao = self.indice_pagina
+        if not self._agendar.isActive():
+            self._agendar.start(ESPERA_DA_REGUA_MS)
 
         # Sem medidor preso (mexeu pelo teclado), o commit vem por tempo.
         if not self.medidor.barra.isSliderDown():
             self._commit.start(ESPERA_COMMIT_MS)
 
     @protegido
+    def _atualizar_previa_da_regua(self) -> None:
+        """Pede a página na posição de agora da régua."""
+        if self._pronta():
+            self._atualizar_previa()
+
+    @protegido
     def _medidor_soltou(self, valor: int | None = None) -> None:
-        """Fecha o arrasto: uma ação só no histórico e prévia em resolução cheia."""
+        """Fecha o arrasto: uma ação só no histórico, e a página da posição em
+        que a régua ficou."""
         self._commit.stop()
+        self._agendar.stop()
+        if self.previas is not None:
+            self.previas.regua_na_mao = None
         if not self._pronta():
             return
         campo = self._campo_do_ajuste()
@@ -8211,7 +8251,6 @@ class TelaConferir(QWidget):
         novo = int(self.medidor.valor if valor is None else valor)
         antigo = self._valor_ao_pegar
         self._valor_ao_pegar = None
-        self._dpi_atual = self._dpi_normal
 
         if antigo is None or antigo == novo:
             self.atualizar()
@@ -8527,6 +8566,7 @@ class TelaConferir(QWidget):
                       "e no “Duas lado a lado”.")
         self.rotulo_do_zoom.setToolTip(
             "O zoom da página (100% = a página inteira cabendo na tela)" + explicacao)
+        self._acertar_a_nitidez()
 
     # --- etapa 6 da obra: ver o livro (lado a lado, antes / depois) -------------
 
@@ -8870,19 +8910,21 @@ class TelaConferir(QWidget):
             tamanhos.append((max(1.0, w), max(1.0, h)))
         return tamanhos
 
-    def _previa_do_lado_a_lado(self, indice: int, da_vez: bool, so_olhar: bool = False):
-        """A fonte do lado a lado: (a prévia da página `indice` como vai sair,
-        ou None se ainda não está pronta, e a chave dela). A mesma prévia das
-        ferramentas (mesmo cache, mesma qualidade). so_olhar: só a chave, sem
-        pedir nada."""
+    def _previa_do_lado_a_lado(self, indice: int, altura: int):
+        """A fonte do lado a lado: (a página `indice` como vai sair, ou None se
+        nada dela há para mostrar; e a chave do que foi entregue). A mesma da
+        ferramenta da vez (_pagina_na_tela): enquanto a nova não chega, a de antes
+        fica. altura: quantos pontos da tela ela vai ocupar (com zoom, vem a de
+        tamanho real)."""
         if self.previas is None or self.projeto is None:
+            return None, ""
+        mostrada = self._pagina_na_tela(indice, int(altura))
+        if mostrada.img is None:
             return None, ""
         # etapa 9b-2 (D-547): a página como sai no PDF (movida, na folha, com
         # as margens iguais); a chave leva o lugar e o tamanho do conteúdo
-        chave = self.previas.chave(indice, self._dpi_atual) + self._assinatura_do_como_sai(indice)
-        if so_olhar:
-            return None, chave
-        return self._como_sai_no_pdf(self.previas.pegar(indice, self._dpi_atual), indice), chave
+        chave = f"{mostrada.numero}:{self._assinatura_do_como_sai(indice)}"
+        return self._como_sai_no_pdf(mostrada.img, indice), chave
 
     @protegido
     def _pagina_do_lado_a_lado(self, indice: int) -> None:
@@ -8907,7 +8949,8 @@ class TelaConferir(QWidget):
         filtro = etapas_core.filtro_que_vale(self.projeto, pagina)
         nome = NOMES_AMIGAVEIS.get(filtro, filtro)
         # etapa 9b-2 (D-547): as duas como saem no PDF (movidas, na folha)
-        depois = self._como_sai_no_pdf(self.previas.pegar(indice, self._dpi_atual), indice)
+        depois = self._como_sai_no_pdf(
+            self._pagina_na_tela(indice, self.vista_antes_depois.height()).img, indice)
         rotulos = ("antes: Original", f"depois: {nome}")
         if self.aba_atual in FERRAMENTAS_DE_PAGINA_NO_ANTES_DEPOIS:
             # D-612 (Samuel, 04/11/2026, a-77/a-78: "aparece uma mensagem pedindo
@@ -9120,14 +9163,6 @@ class TelaConferir(QWidget):
             janela.botao_comparar.setChecked(True)
             janela._alternar_comparar()
         janela.exec()
-
-    def _redesenhar_previa(self) -> None:
-        """Chamado pelo tempo de espera do arrasto."""
-        if not self._pronta():
-            return
-        assert self.previas is not None
-        self.previas.invalidar(self.indice_pagina)
-        self._atualizar_previa()
 
     @staticmethod
     def _campos_do_aplicar_em(pagina) -> dict:
@@ -9667,7 +9702,7 @@ class TelaConferir(QWidget):
         acao = self.acoes.desfazer(self.projeto)
         if acao is not None:
             if self.previas is not None:
-                self.previas.invalidar()
+                self.previas.o_trabalho_voltou()   # as páginas prontas ficam (D-1053)
             self.lista_de_paginas_mudou()      # etapa 3: o Automatico muda a lista
             self._reacertar_as_opcoes(acao)
 
@@ -9681,7 +9716,7 @@ class TelaConferir(QWidget):
         acao = self.acoes.refazer(self.projeto)
         if acao is not None:
             if self.previas is not None:
-                self.previas.invalidar()
+                self.previas.o_trabalho_voltou()   # as páginas prontas ficam (D-1053)
             self.lista_de_paginas_mudou()      # etapa 3: o Automatico muda a lista
             self._reacertar_as_opcoes(acao)
             self._medir_o_em_branco_ao_refazer(acao)
@@ -10046,16 +10081,6 @@ ABA_DA_FERRAMENTA = {
     FERRAMENTA_FILTROS: ABA_FILTRO,
 }
 
-# Etapa 5 da obra: os campos da pagina que so mudam ONDE a pagina pronta fica
-# na area branca (ferramenta Mover). A previa da pagina nao depende deles (a
-# chave do GerenciadorPrevias nao os tem; a tela compoe ao vivo): mexer neles
-# nao precisa desenhar a pagina de novo. Arriscado: por aqui um campo que muda
-# o desenho da pagina (a previa ficaria velha).
-CAMPOS_SO_DO_MOVER = frozenset({"conteudo_escala", "conteudo_deslocamento",
-                                "tamanho_folha_cm", "mexida_a_mao",
-                                # etapa 9b-2: os avisos guardados para o desfazer
-                                # (_com_os_avisos_de_agora) nao mudam o desenho
-                                "alertas", "alertas_aceitos"})
 FERRAMENTA_DA_ABA = {aba: ferramenta for ferramenta, aba in ABA_DA_FERRAMENTA.items()}
 
 # As margens (esquerda, cima, direita, baixo) da fila de botoes embaixo da
@@ -10070,9 +10095,8 @@ FOLGA_DO_GIRAR_NO_CANTO = (12, 10)
 
 
 def _icone_da_barra(qual: str):
-    """Os icones da barra de baixo (desfazer, refazer, historico e, desde a
-    D-620, a setinha da qualidade da previa), desenhados a mao na cor do texto
-    do tema (nada de emoji em rotulo)."""
+    """Os icones da barra de baixo (desfazer, refazer e historico),
+    desenhados a mao na cor do texto do tema (nada de emoji em rotulo)."""
     from PySide6.QtCore import QPointF, QRectF
     from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 
@@ -10099,11 +10123,6 @@ def _icone_da_barra(qual: str):
             imagem = imagem.transformed(QTransform().scale(-1, 1))
             imagem.setDevicePixelRatio(escala)
             return QIcon(imagem)
-    elif qual == "qualidade":
-        # D-620: a setinha para baixo do botão da qualidade da prévia (o
-        # Samuel: "só uma setinha e quando aperta nela aparece as opções")
-        p.drawLine(QPointF(4, 6.5), QPointF(8, 10.5))
-        p.drawLine(QPointF(8, 10.5), QPointF(12, 6.5))
     else:
         p.drawEllipse(QRectF(2.5, 2.5, 11, 11))
         p.drawLine(QPointF(8, 5), QPointF(8, 8))

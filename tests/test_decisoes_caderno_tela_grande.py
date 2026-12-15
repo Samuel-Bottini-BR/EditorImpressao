@@ -118,6 +118,21 @@ def _esperar(app, painel) -> None:
     raise AssertionError("a folha do caderno não terminou")
 
 
+def _esperar_as_previas(app, janela) -> None:
+    """Espera a tela de trás acabar o que estava desenhando (D-1055): nenhuma página pedida nem sendo
+    feita. O desenho anota na página o que mede (avisos, beirada), e isso não é a janela do caderno."""
+    previas = janela.tela_conferir.previas
+    fim = time.monotonic() + LIMITE_S
+    while time.monotonic() < fim:
+        app.processEvents()
+        if not previas._pedidas and previas._pool.activeThreadCount() == 0:
+            _assentar(app)
+            if not previas._pedidas and previas._pool.activeThreadCount() == 0:
+                return
+        time.sleep(0.02)
+    raise AssertionError("as páginas da tela de trás não ficaram prontas")
+
+
 def _abrir(janela, app, tmp_path, etapa: str = A.CADERNOS, por_caderno: int = 8):
     """O livro marcado aberto e a janela grande do Automático na `etapa`; só "Montar cadernos"
     marcada (as páginas saem como vieram: dá para ler a faixa de cada uma)."""
@@ -321,6 +336,7 @@ def test_d574_so_mostra_nao_muda_o_livro(janela, app, tmp_path):
     import json
 
     grande = _abrir(janela, app, tmp_path)
+    _esperar_as_previas(app, janela)
     antes = json.dumps(dataclasses.asdict(janela.projeto), sort_keys=True, default=str)
     folhas = _folhas(grande)
     _esperar(app, folhas)

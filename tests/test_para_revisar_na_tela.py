@@ -495,18 +495,28 @@ def test_ver_a_lista_pelo_painel(tela, janela_dos_avisos):
 
 # --- a medida por tras, na resolucao do PDF ----------------------------------------
 
-def test_a_tela_pede_a_medida_da_pagina_da_vez_na_resolucao_do_pdf(tela):
-    """A regra so vale na resolucao do PDF (a 110 DPI, a previa, 13 das 89
-    paginas do estudo decidem diferente): a previa nao mede, e a tela pede por
-    tras a medida da pagina que esta na frente - so dela, e so uma vez por
-    estado da pagina. Desde 13/10/2026 so DEPOIS de a previa dela aparecer: e
-    a previa que guarda a marcacao provisoria, que o desenho de tras troca
-    pela do tamanho do PDF (tests/test_marcacao_por_tras.py)."""
+def test_a_tela_pede_a_medida_da_pagina_da_vez_na_resolucao_do_pdf(tela, monkeypatch):
+    """A regra so vale na resolucao do PDF (a 110 DPI, 13 das 89 paginas do
+    estudo decidem diferente). MUDOU em 12/12/2026 (D-1041, D-1046; ordem do
+    motor da previa, D-1054): a pagina grande ja e desenhada nessa resolucao, e
+    os avisos vem do proprio desenho dela. Um desenho por pagina e por estado:
+    sem previa pequena antes nem segunda passada depois. Falha no codigo
+    antigo (a tela desenhava a pequena e pedia a medida por tras)."""
     import time
 
+    import numpy as np
     from PySide6.QtCore import QCoreApplication
 
-    from ui.tarefas import MARCA_DA_MEDIDA
+    import ui.tarefas as T
+
+    desenhos = []
+
+    def desenhar(doc, projeto, pagina, dpi):
+        """O desenho de mentira: so anota que foi pedido e poe o aviso da regra."""
+        desenhos.append((pagina.indice, dpi))
+        if analise.DESENHO_APAGADO not in pagina.alertas:
+            pagina.alertas = [analise.DESENHO_APAGADO, *pagina.alertas]
+        return np.full((300, 200), 255, np.uint8), True
 
     def esperar(condicao, segundos=30.0):
         fim = time.monotonic() + segundos
@@ -515,29 +525,24 @@ def test_a_tela_pede_a_medida_da_pagina_da_vez_na_resolucao_do_pdf(tela):
             time.sleep(0.01)
         return condicao()
 
-    previas = tela.previas
-    chave = previas.chave_da_medida(0)
-    assert chave.startswith(f"0{MARCA_DA_MEDIDA}") and f":{tela.projeto.qualidade_dpi}:" in chave
-    # ao abrir, so a previa e pedida; a medida espera a previa aparecer
-    assert chave not in previas._pedidas and chave not in previas._cache
-    assert esperar(lambda: chave in previas._pedidas or chave in previas._cache), \
-        "a prévia chegou e a tela não pediu a medida"
-    # pedir de novo nao repete
-    assert previas.pedir_medida(0) is False
-    # as vizinhas nao sao medidas sozinhas (so quando a pessoa chega nelas)
-    chave_3 = previas.chave_da_medida(3)
-    assert chave_3 not in previas._pedidas and chave_3 not in previas._cache
-    tela.ir_para_pagina(3)
-    assert esperar(lambda: chave_3 in previas._pedidas or chave_3 in previas._cache)
-    # pagina fora do "So as letras" (aqui: "Guardar tudo") nao tem o que medir
-    tela.projeto.paginas[2].misto_fora_do_texto = misto.FORA_TUDO
-    assert previas.pedir_medida(2) is False
-    assert previas.pedir_medida(99) is False
-    # mudou a forca do preto: e outro estado, mede de novo
-    antes = previas.chave_da_medida(1)
-    tela.projeto.paginas[1].forca_preto = 70
-    assert previas.chave_da_medida(1) != antes
-    assert previas.pedir_medida(1) is True and previas.pedir_medida(1) is False
+    previas, dpi = tela.previas, tela.projeto.qualidade_dpi
+    assert esperar(lambda: not previas._pedidas)
+    monkeypatch.setattr(T, "renderizar_pagina", desenhar)
+    # outro estado da pagina da vez: um desenho, no tamanho do PDF, e o aviso chega com ele
+    pagina = tela.projeto.paginas[0]
+    pagina.alertas, pagina.forca_preto = [], 71
+    tela.atualizar()
+    assert esperar(lambda: previas.ja_pronta(0, tela._dpi_atual) is not None and not previas._pedidas)
+    assert [d for d in desenhos if d[0] == 0] == [(0, dpi)], desenhos
+    assert analise.DESENHO_APAGADO in pagina.alertas, "o aviso não veio do desenho da página"
+    # o mesmo estado nao e desenhado de novo; outra forca do preto, sim
+    tela.atualizar()
+    assert not previas._pedidas
+    pagina.forca_preto = 72
+    tela.atualizar()
+    assert esperar(lambda: not previas._pedidas)
+    assert [d for d in desenhos if d[0] == 0] == [(0, dpi)] * 2
+    assert {d for _i, d in desenhos} == {dpi}, "desenhou fora do tamanho do PDF"
 
 
 # --- o botao de ligar e desligar a forca sozinha (regra 8 do plano) ----------------

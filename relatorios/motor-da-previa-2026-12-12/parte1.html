@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A página grande da tela agora é a página do PDF</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>A página grande da tela agora é a página do PDF</h1>
+<p><strong>Do que se trata.</strong> É a página grande do meio da área de trabalho, a que você vê ao trocar o filtro, girar, marcar ou mover.
+Antes ela era uma imagem pequena, feita à parte, e nela faltavam letras que o PDF tinha. Agora o programa faz a página uma vez,
+no tamanho do PDF, e mostra essa mesma página, vista menor.</p>
+<p><strong>Em que pé está.</strong> Pronto para conferir, na versão de teste. Ainda não está no seu programa: falta outro agente conferir, e
+depois o seu teste.</p>
+<h2>O resultado, em quatro frases</h2>
+<ul>
+<li><strong>A tela ficou igual ao PDF</strong> nas 7 páginas que você já tinha visto, nos três filtros (21 imagens, no fim), e em cada
+  caixinha dos filtros.</li>
+<li><strong>O PDF não mudou.</strong> Ele sai idêntico, ponto por ponto, ao de antes.</li>
+<li><strong>A página demora mais para aparecer.</strong> Trocar o filtro passou de 0,7 para 1,9 segundo, na página do meio. Numa página
+  muito grande, passou de 1 para 8 segundos.</li>
+<li><strong>O programa usa mais memória.</strong> O máximo passou de 1,4 para 2,7 GB. Não cresce com o tamanho do livro.</li>
+</ul>
+<p><img alt="As 7 páginas no filtro Melhorar: a tela de antes, a de agora e o PDF" src="parte1/prints/resumo.png" /></p>
+<h2>Quanto tempo leva, antes e depois</h2>
+<p>Do clique até a página aparecer, em segundos, no seu computador, com um livro de 32 páginas de teste. Cada número é o do meio
+entre seis páginas, medidas três vezes. A última coluna é a página mais lenta de todas, a 221 do Graduale.</p>
+<table>
+<thead>
+<tr>
+<th>o que você faz</th>
+<th>antes</th>
+<th>agora</th>
+<th>na página mais lenta: antes e agora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ir para uma página longe, sem filtro</td>
+<td>0,3</td>
+<td>0,4</td>
+<td>0,1 e 0,5</td>
+</tr>
+<tr>
+<td>passar para a página seguinte</td>
+<td>na hora</td>
+<td>na hora</td>
+<td>na hora</td>
+</tr>
+<tr>
+<td>trocar para Preto e branco</td>
+<td>1,4</td>
+<td>2,0</td>
+<td>1,6 e 4,4</td>
+</tr>
+<tr>
+<td>trocar para Melhorar</td>
+<td>0,7</td>
+<td>1,9</td>
+<td>1,0 e 7,5</td>
+</tr>
+<tr>
+<td>trocar para Mágico pro</td>
+<td>0,6</td>
+<td>1,9</td>
+<td>1,1 e 8,4</td>
+</tr>
+<tr>
+<td>soltar a régua</td>
+<td>1,0</td>
+<td>1,9</td>
+<td>1,6 e 8,1</td>
+</tr>
+<tr>
+<td>desfazer a régua</td>
+<td>0,9</td>
+<td>na hora</td>
+<td>1,2 e na hora</td>
+</tr>
+<tr>
+<td>girar: a página vira na tela</td>
+<td>0,8</td>
+<td>na hora</td>
+<td>1,1 e na hora</td>
+</tr>
+<tr>
+<td>girar: a página pronta chega</td>
+<td>0,8</td>
+<td>2,2</td>
+<td>1,1 e 8,4</td>
+</tr>
+<tr>
+<td>desfazer o girar</td>
+<td>0,9</td>
+<td>1,9</td>
+<td>1,2 e 8,6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Antes, o que aparecia era a imagem pequena, com letras faltando. Agora é a página certa.</li>
+<li>Enquanto ela não chega, a página de antes fica na tela, com a bolinha girando.</li>
+<li>"Passar para a seguinte" é na hora porque o programa já adiantou a próxima. Quem passa várias páginas depressa espera.</li>
+<li>Num livro já com filtro, ir para uma página ainda não vista passou de 2,1 para 4,4 segundos. É a média de 20 páginas do Marial
+  no Mágico pro, medida noutro computador, na internet. A pior das 20 passou de 3,1 para 8,2.</li>
+<li>Abrir o livro e gerar o PDF levam o mesmo tempo de antes.</li>
+<li>Desfazer a régua ou o filtro é na hora. Desfazer o Girar não é: a página é feita de novo. Ela sai certa, só demora.</li>
+<li>No notebook do Kaique ninguém mediu ainda.</li>
+</ul>
+<p>Não tentei deixar mais rápido: você quis ver os números antes.</p>
+<h2>A memória</h2>
+<table>
+<thead>
+<tr>
+<th>livro</th>
+<th>antes</th>
+<th>agora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 páginas</td>
+<td>1,4 GB</td>
+<td>2,7 GB</td>
+</tr>
+<tr>
+<td>96 páginas</td>
+<td>1,5 GB</td>
+<td>2,7 GB</td>
+</tr>
+</tbody>
+</table>
+<p>São os picos, passando por todas as páginas com filtro. Entre uma página e outra o programa fica entre 0,5 e 1,1 GB. O
+notebook do Kaique tem 32 GB.</p>
+<h2>O PDF não mudou</h2>
+<p>Gerei o PDF com o programa de antes e com o de agora e comparei cada página, ponto por ponto. <strong>Nenhuma diferença:</strong></p>
+<ul>
+<li>nas 32 páginas de teste, com as opções combinadas de 1.184 maneiras (filtro, corte, endireitar, girar, dividir, margens,
+  mover, gravura marcada à mão e outras);</li>
+<li>em 640 páginas dos 11 projetos guardados no seu computador, lidos numa cópia. Nenhum livro ficou de fora. De cada projeto
+  entraram até 60 páginas, não o livro inteiro.</li>
+</ul>
+<h2>As caixinhas dos filtros, uma por uma</h2>
+<p>Cada caixinha do painel "Filtro da página" foi clicada, e a tela foi comparada com o PDF. <strong>Em todas a tela é a página do PDF,
+ponto por ponto.</strong> Clicando de novo, a página volta igual.</p>
+<table>
+<thead>
+<tr>
+<th>filtro</th>
+<th>caixinha</th>
+<th>mudou o PDF?</th>
+<th>a tela contra o PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preto e branco</td>
+<td>Respeitar as gravuras achadas</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Gravuras em tons de cinza</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Só as letras</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Letra clara em fundo escuro</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Letras com a cor delas</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Reduzir cores</td>
+<td>só junto com "Letras com a cor delas"</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Igualar a luz da página</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Preto e branco</td>
+<td>Suavizar as letras</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Melhorar</td>
+<td>Respeitar as gravuras achadas</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Melhorar</td>
+<td>Letra clara em fundo escuro</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Melhorar</td>
+<td>Reduzir cores</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Melhorar</td>
+<td>Igualar a luz da página</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Mágico pro</td>
+<td>Respeitar as gravuras achadas</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Mágico pro</td>
+<td>Letra clara em fundo escuro</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Mágico pro</td>
+<td>Reduzir cores</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Mágico pro</td>
+<td>Igualar a luz da página</td>
+<td>sim</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Original e Tirar o fundo</td>
+<td>Respeitar as gravuras achadas</td>
+<td>não</td>
+<td>igual</td>
+</tr>
+</tbody>
+</table>
+<p>As páginas usadas: Palatino 5 e Horas 26 (endireitada, cortada, limpa, com a procura de gravuras) e Opus Majus 3 (endireitada,
+limpa, com a procura). As listas do painel e o número do "Tirar o chuvisco" não foram conferidos.</p>
+<h2>Os testes automáticos</h2>
+<p><strong>Todos passam.</strong> São 7.415 testes, rodados em 14/12 num computador da internet. Outros 155 não rodaram
+naquele computador, como nas rodadas de antes. Na mesma rodada, um programa fez 370 ações nos botões das telas, sem nenhuma falha.</p>
+<p>Antes dessa rodada, dois testes antigos foram acertados, com a sua permissão. O programa não mudou por causa deles:</p>
+<ul>
+<li><strong>O da ferramenta Mover.</strong> Ele corta a página, arrasta o texto e confere se o PDF sai como a tela mostra. Às vezes falhava num
+  computador lento, porque arrastava antes de a página cortada aparecer. Agora ele espera. Com a página atrasada de propósito,
+  o teste de antes falhou 4 vezes em 4, e o de agora passou 10 vezes em 10.</li>
+<li><strong>O da trava dos agentes.</strong> É a trava que confere o trabalho dos agentes. O teste ainda cobrava que ela estivesse desligada. Agora
+  ele avisa se alguém a desligar.</li>
+</ul>
+<h2>O que ainda não muda</h2>
+<p>Os cartões e as figurinhas dos filtros, os filtros em tela cheia, o "Ver de perto", o Automático, o caderno, as miniaturas e
+"Todas as páginas" continuam como eram. São as próximas partes. O Endireitar não foi mexido.</p>
+<h2>O que você precisa saber</h2>
+<ul>
+<li>A tela agora mostra também o que o PDF tem de ruim. No Marial 7 aparece a mancha do texto de trás, que já saía no PDF e a
+  tela escondia. Isso não é defeito da tela: é do filtro, e continua como estava.</li>
+<li>Na página mudada de lugar com a ferramenta Mover, a tela e o PDF mostram as mesmas letras, mas uma beirada pode cair no
+  ponto vizinho da tela. Você não vê a olho.</li>
+</ul>
+<h2>As 7 páginas, nos três filtros</h2>
+<p>Em cada imagem: azul, a tela de antes; verde, a tela de agora; cinza, o PDF. O livro foi recém-aberto, sem o Automático, só com
+o filtro escolhido: por isso aparecem as beiradas escuras do scanner, que o corte tiraria. Abri as 21, uma por uma.</p>
+<div style="page-break-before: always"></div>
+
+<h3>Na escola de Jesus, página 5</h3>
+<p><strong>Preto e branco.</strong> Antes, as letras miúdas apareciam tortas, como no "Imprimatur". Agora, as letras do PDF. Diferença para o PDF: antes 0,16% dos pontos, agora nenhuma.</p>
+<p><img alt="Na escola de Jesus, página 5, Preto e branco" src="parte1/prints/escola-p5-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> Antes faltavam letras: "Nihi obstat", "P u , 15 de De embro". Agora estão todas, como no PDF. Diferença para o PDF: antes 0,29% dos pontos, agora nenhuma.</p>
+<p><img alt="Na escola de Jesus, página 5, Melhorar" src="parte1/prints/escola-p5-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar: as letras que faltavam estão lá. Diferença para o PDF: antes 0,29% dos pontos, agora nenhuma.</p>
+<p><img alt="Na escola de Jesus, página 5, Mágico pro" src="parte1/prints/escola-p5-magico_pro.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<h3>Na escola de Jesus, página 41</h3>
+<p><strong>Preto e branco.</strong> Antes, "fim" parecia "lim" e "forte" parecia "lorte". Agora se lê como no PDF. Diferença para o PDF: antes 0,76% dos pontos, agora nenhuma.</p>
+<p><img alt="Na escola de Jesus, página 41, Preto e branco" src="parte1/prints/escola-p41-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> Antes faltavam letras, acentos e travessões: "O va d L de M r i". Agora: "Osvaldo L. de Morais". Diferença para o PDF: antes 0,21% dos pontos, agora nenhuma.</p>
+<p><img alt="Na escola de Jesus, página 41, Melhorar" src="parte1/prints/escola-p41-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar. Diferença para o PDF: antes 0,21% dos pontos, agora nenhuma.</p>
+<p><img alt="Na escola de Jesus, página 41, Mágico pro" src="parte1/prints/escola-p41-magico_pro.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<h3>Palatino, página 66</h3>
+<p><strong>Preto e branco.</strong> Antes havia uma mancha preta ao lado do "D" que o PDF não tem. Agora não há, e as letras vazadas estão inteiras. Diferença para o PDF: antes 4,26% dos pontos, agora nenhuma.</p>
+<p><img alt="Palatino, página 66, Preto e branco" src="parte1/prints/palatino-p66-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> Antes a moldura e o enfeite da esquerda apareciam quebrados. Agora, inteiros como no PDF. Diferença para o PDF: antes 2,01% dos pontos, agora nenhuma.</p>
+<p><img alt="Palatino, página 66, Melhorar" src="parte1/prints/palatino-p66-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar. Diferença para o PDF: antes 2,10% dos pontos, agora nenhuma.</p>
+<p><img alt="Palatino, página 66, Mágico pro" src="parte1/prints/palatino-p66-magico_pro.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<h3>Palatino, página 67</h3>
+<p><strong>Preto e branco.</strong> Antes o desenho dentro do M era só pontinhos. Agora aparecem os ramos, como no PDF. Diferença para o PDF: antes 3,28% dos pontos, agora nenhuma.</p>
+<p><img alt="Palatino, página 67, Preto e branco" src="parte1/prints/palatino-p67-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> Antes o desenho dentro do M quase sumia. Agora está lá. Diferença para o PDF: antes 2,10% dos pontos, agora nenhuma.</p>
+<p><img alt="Palatino, página 67, Melhorar" src="parte1/prints/palatino-p67-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar. Diferença para o PDF: antes 1,99% dos pontos, agora nenhuma.</p>
+<p><img alt="Palatino, página 67, Mágico pro" src="parte1/prints/palatino-p67-magico_pro.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<h3>Siebmacher, página 9</h3>
+<p><strong>Preto e branco.</strong> Antes as letras do verso apareciam comidas, e a beirada escura, mais grossa. Agora, como no PDF. Diferença para o PDF: antes 4,32% dos pontos, agora nenhuma.</p>
+<p><img alt="Siebmacher, página 9, Preto e branco" src="parte1/prints/siebmacher-p9-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> Antes sumiam palavras quase inteiras. Agora aparece o que o PDF tem, com as letras que nele também estão falhadas. Diferença para o PDF: antes 2,89% dos pontos, agora nenhuma.</p>
+<p><img alt="Siebmacher, página 9, Melhorar" src="parte1/prints/siebmacher-p9-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar. Diferença para o PDF: antes 2,88% dos pontos, agora nenhuma.</p>
+<p><img alt="Siebmacher, página 9, Mágico pro" src="parte1/prints/siebmacher-p9-magico_pro.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<h3>Siebmacher, página 11</h3>
+<p><strong>Preto e branco.</strong> Antes o bordado era uma sujeira sem desenho. Agora se vê o quadriculado, como no PDF. Diferença para o PDF: antes 22,07% dos pontos, agora nenhuma.</p>
+<p><img alt="Siebmacher, página 11, Preto e branco" src="parte1/prints/siebmacher-p11-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> Antes o bordado tinha buracos brancos. Agora está inteiro, como no PDF. Diferença para o PDF: antes 23,19% dos pontos, agora nenhuma.</p>
+<p><img alt="Siebmacher, página 11, Melhorar" src="parte1/prints/siebmacher-p11-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar. Diferença para o PDF: antes 21,34% dos pontos, agora nenhuma.</p>
+<p><img alt="Siebmacher, página 11, Mágico pro" src="parte1/prints/siebmacher-p11-magico_pro.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<h3>Marial, página 7</h3>
+<p><strong>Preto e branco.</strong> Aqui é o contrário: a tela escondia a mancha do texto de trás, que sai no PDF. Agora ela mostra a mancha. Diferença para o PDF: antes 8,74% dos pontos, agora nenhuma.</p>
+<p><img alt="Marial, página 7, Preto e branco" src="parte1/prints/marial-p7-preto_e_branco.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Melhorar.</strong> O mesmo: a mancha do texto de trás sai no PDF, e agora a tela avisa. Diferença para o PDF: antes 2,42% dos pontos, agora nenhuma.</p>
+<p><img alt="Marial, página 7, Melhorar" src="parte1/prints/marial-p7-melhorar.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>Mágico pro.</strong> O mesmo do Melhorar. Diferença para o PDF: antes 2,37% dos pontos, agora nenhuma.</p>
+<p><img alt="Marial, página 7, Mágico pro" src="parte1/prints/marial-p7-magico_pro.jpg" /></p>
+<p class="rodape">Editor de Impressão &middot; gerado em 14/12/2026 às 19:14</p>
+</body>
+</html>

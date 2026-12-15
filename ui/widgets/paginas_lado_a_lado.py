@@ -29,9 +29,8 @@ O QUE FAZ
     a lado"; D-571, `v-100`: "A página inteira cabendo na tela"): o "– N% +" e o "ajustar à tela" da
     barra de baixo valem aqui também. 100% = o par inteiro cabendo na tela (o "caber a página");
     acima disso as páginas crescem na mesma proporção, a página da vez fica à vista e a roda rola
-    (para cima e para baixo; a barra de baixo, para os lados). Ctrl+roda dá zoom (D-568). As
-    prévias são aumentadas para o tamanho da tela (no_tamanho); no zoom alto a página fica tão
-    nítida quanto a prévia escolhida nas Configurações.
+    (para cima e para baixo; a barra de baixo, para os lados). Ctrl+roda dá zoom (D-568). Com
+    zoom a página da vez vem em tamanho real, a do PDF (D-1045), no tamanho da tela (no_tamanho).
 
     A FERRAMENTA NO LUGAR DA PÁGINA DA VEZ (D-612, Samuel, 04/11/2026: "1 - ele tem que funcionar com
     paginas lado a lado também"): a tela pode pôr aqui a PEÇA de uma ferramenta (hoje o visualizador
@@ -71,7 +70,7 @@ class PaginasLadoALado(PaginasRolando):
         self.caber = CABER_PAGINA
         self.indices: list[int] = []          # posição na tela -> índice da página no projeto
         self.zoom = 1.0                       # D-570: 1,0 = o par inteiro cabendo na tela
-        self._buscar = None                   # função(indice, da_vez) -> (imagem ou None, chave)
+        self._buscar = None                   # função(indice, altura) -> (imagem ou None, chave)
         self._entregues: dict[int, str] = {}  # posição -> chave da prévia que está guardada
         self.ferramenta = None                # D-612: a peça no lugar da página da vez (ou None)
         self._refazer = QTimer(self)
@@ -84,8 +83,9 @@ class PaginasLadoALado(PaginasRolando):
     # --- uso --------------------------------------------------------------------
 
     def definir_fonte(self, buscar) -> None:
-        """`buscar(indice, da_vez)` devolve (imagem numpy ou None, chave da prévia).
-        None: ainda vem (a tela chama atualizar_imagens quando chegar)."""
+        """`buscar(indice, altura)` devolve (imagem numpy ou None, chave dela) da
+        página `indice`, para mostrar com `altura` pontos. None: ainda vem (a
+        tela chama atualizar_imagens quando chegar)."""
         self._buscar = buscar
 
     def mostrar_paginas(self, indices: list[int], tamanhos: list[tuple[float, float]]) -> bool:
@@ -127,15 +127,10 @@ class PaginasLadoALado(PaginasRolando):
         return self.indices[max(0, min(self.atual, len(self.indices) - 1))]
 
     def atualizar_imagens(self) -> None:
-        """Alguma prévia chegou, ou a página mudou: as que estão guardadas com
-        uma chave velha saem, e as que estão à vista são pedidas de novo."""
-        if self._buscar is not None:
-            for posicao in list(self.guardadas):
-                if 0 <= posicao < len(self.indices):
-                    _img, chave = self._buscar(self.indices[posicao], False, so_olhar=True)
-                    if chave != self._entregues.get(posicao):
-                        self.guardadas.pop(posicao, None)
-                        self._entregues.pop(posicao, None)
+        """Alguma prévia chegou, ou a página mudou: as que estão à vista são
+        pedidas de novo (pedir troca só as que mudaram). A de antes continua na
+        tela até a nova chegar (D-1046); a que saiu da vista é pedida quando
+        voltar."""
         self._pedir_as_visiveis()
         self.folhas.update()
 
@@ -349,7 +344,7 @@ class PaginasLadoALado(PaginasRolando):
         depois pelo atualizar_imagens)."""
         if self._buscar is None or not 0 <= indice < len(self.indices):
             return
-        img, chave = self._buscar(self.indices[indice], indice == self.atual)
+        img, chave = self._buscar(self.indices[indice], altura)
         guardada = self.guardadas.get(indice)
         if (guardada is not None and self._entregues.get(indice) == chave
                 and (guardada.width(), guardada.height()) == (largura, altura)):

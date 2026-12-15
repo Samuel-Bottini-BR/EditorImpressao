@@ -579,46 +579,47 @@ def test_d473_d064_a_tela_troca_pela_imagem_do_pdf_e_a_bolinha_da_pagina(janela,
                                                                       monkeypatch):
     """D-473 (escolha da gerente apoiada em D-066: "precisamos que o pdf saia que nem está na
     tela") + D-064 (22/10: "é só colocar uma bolinha de carregamento, pode ter uma pro livro
-    inteiro e outra para a pagina que estamos"); a troca que a etapa 10b deixou para a tela
-    (relatorios/obra-etapa10b/ONDE-PAREI.md). Na página em que a tela pede, por trás, o desenho
-    do tamanho do PDF (a regra do "Para revisar" do "Só as letras"): enquanto ele não chega, a
-    bolinha da página gira e diz "preparando a imagem igual ao PDF"; quando chega, a prévia da
-    tela passa a ser a imagem do PDF REDUZIDA (a marca que só o desenho do PDF tem aparece na
-    tela) e a bolinha para. Falha no código antigo (a imagem do PDF era jogada fora; não havia
-    bolinha)."""
+    inteiro e outra para a pagina que estamos"). MUDOU em 12/12/2026 (D-1041, D-1045, D-1046;
+    ordem do motor da prévia, D-1054): a tela não mostra mais uma imagem pequena trocada depois
+    pela do PDF. A PRIMEIRA imagem que chega já é a do PDF, reduzida; enquanto ela não chega, a
+    bolinha da página gira. Falha no código antigo (a primeira era a pequena)."""
     import threading
 
     import ui.tarefas as T
 
+    solta = threading.Event()
+    pedidas = []
+
+    def desenhar(doc, projeto, pagina, dpi):
+        """A página do PDF de mentira: com um quadrado preto no meio (a "diferença" que só o
+        PDF tem) quando pedida na resolução do PDF; espera o teste soltar."""
+        pedidas.append(dpi)
+        solta.wait(20)
+        img = np.full((int(840 * dpi / DPI), int(600 * dpi / DPI), 3), 255, np.uint8)
+        if dpi == projeto.qualidade_dpi:
+            h, w = img.shape[:2]
+            img[h // 3: 2 * h // 3, w // 3: 2 * w // 3] = 0
+        return img, False
+
+    monkeypatch.setattr(T, "renderizar_pagina", desenhar)
     janela.abrir_livro(_pdf(tmp_path / "pdf.pdf", [_pagina(marca=k) for k in range(2)]))
     tela = janela.tela_conferir
     janela.show()                                  # as bolinhas só andam com a tela à vista
     janela.move(-3000, -3000)
-    _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None, motivo="a prévia")
-    solta = threading.Event()
-
-    def acerto(doc, projeto, pagina, com_a_imagem=False):
-        """O desenho do tamanho do PDF de mentira: a página com um quadrado preto no meio
-        (a "diferença" que só o PDF tem); espera o teste soltar."""
-        solta.wait(20)
-        grande = np.full((int(840 * projeto.qualidade_dpi / DPI), int(600 * projeto.qualidade_dpi / DPI),
-                          3), 255, np.uint8)
-        h, w = grande.shape[:2]
-        grande[h // 3: 2 * h // 3, w // 3: 2 * w // 3] = 0
-        return (False, grande) if com_a_imagem else False
-
-    monkeypatch.setattr(T, "acertar_no_tamanho_do_pdf", acerto)
-    monkeypatch.setattr(T, "precisa_do_desenho_do_pdf", lambda projeto, pagina: True)
-    assert tela.previas.pedir_medida(0)
-    _esperar(lambda: tela.previas.medida_pendente(0), motivo="pedida")
+    chegaram = []
+    tela.previas.pronta.connect(lambda chave, img: chegaram.append((chave.split(":")[0], img)))
+    _esperar(lambda: pedidas, motivo="pedida")
     tela._acertar_as_bolinhas()
     assert tela.bolinha_da_pagina.carregando
-    assert "igual ao PDF" in tela.bolinha_da_pagina.toolTip()
+    assert tela.previas.medida_pendente(0) and tela.previas.ja_pronta(0, tela._dpi_atual) is None
     solta.set()
-    _esperar(lambda: tela.previas.igual_ao_pdf(0), motivo="a imagem do PDF na tela")
-    previa = tela.previas.ja_pronta(0, tela._dpi_atual)
-    h, w = previa.shape[:2]
-    assert previa[h // 2, w // 2].max() < 30                   # o quadrado do "PDF" está na tela
+    _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None, motivo="a página")
+    da_pagina_1 = [img for indice, img in chegaram if indice == "0"]
+    assert da_pagina_1, "não avisou a tela"
+    h, w = da_pagina_1[0].shape[:2]
+    assert da_pagina_1[0][h // 2, w // 2].max() < 30, "a primeira imagem que chegou não é a do PDF"
+    assert h < 840 * 300 / DPI, "não veio reduzida"
+    assert set(pedidas) == {janela.projeto.qualidade_dpi}, f"desenhou em outra resolução: {pedidas}"
     tela._acertar_as_bolinhas()
     assert not tela.bolinha_da_pagina.carregando
 
