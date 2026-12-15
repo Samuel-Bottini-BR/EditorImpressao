@@ -108,7 +108,7 @@ def test_tem_que_barrar_volta4_a_copia_da_ordem_que_nao_existe(p):
     assert r, "a entrega passou sem a cópia da ordem: as imagens do antes e depois não foram contadas"
 
 
-# Conserto de 15/12/2026 (D-1065): a peça contava como "gerada pelo antes e depois desta entrega" toda imagem de
+# Conserto de 15/12/2026 (D-1065, D-1070): a peça contava como "gerada pelo antes e depois desta entrega" toda imagem de
 # `relatorios/conferir/` criada no disco depois do commit de partida. Numa cópia nova o git cria os arquivos guardados
 # com a data do dia, e as 269 imagens antigas guardadas no git desde 05 e 06/10 passavam a ser cobradas da entrega da
 # primeira parte da prévia (`relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao4.md`).
@@ -135,17 +135,25 @@ def _recusas_31(p):
     return [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR)) if x.peca == 31]
 
 
-def test_PROVISORIO_defeito_d1065_imagem_antiga_guardada_no_git_nao_e_da_entrega(p):
-    """Defeito de 15/12/2026 (D-1065): uma imagem de `relatorios/conferir/` guardada no git no commit de partida, criada
-    no disco depois dele (cópia nova) e não aberta, era cobrada da entrega. Não é da entrega: não pode ser cobrada."""
+def test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega(p):
+    """Defeito de 15/12/2026 (D-1065, D-1070): uma imagem de `relatorios/conferir/` guardada no git no commit de partida,
+    criada no disco depois dele (cópia nova) e não aberta, era cobrada da entrega, e a entrega era recusada.
+
+    Atenção ao nome: o "tem que barrar" é o defeito que este teste barra (a cobrança indevida); o que ele confere é que a
+    entrega NÃO é recusada pela peça 31. O nome começa por `test_tem_que_barrar` porque a rodada "Falha na partida"
+    (D-1007, `regras_dos_agentes/falha_na_partida.py`, `PREFIXO`) só roda na partida os testes novos com esse começo, e
+    este tem de falhar lá (nome acertado pela gerente em 15/12)."""
     _partida_com_a_imagem_antiga_guardada(p)
     r = _recusas_31(p)
     assert not r, f"a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada por ela: {r}"
 
 
-def test_PROVISORIO_protecao_d1065_imagem_nova_fora_do_git_nao_aberta_continua_recusada(p):
-    """A proteção que fica (D-1003; conserto de 15/12/2026, D-1065): no mesmo caso, uma imagem nova em
-    `relatorios/conferir/`, fora do git, que nenhum agente da ordem abriu, continua recusando a entrega."""
+def test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta(p):
+    """A proteção que fica (D-1003; conserto de 15/12/2026, D-1065, D-1070): no mesmo caso da imagem antiga guardada,
+    uma imagem nova em `relatorios/conferir/`, fora do git, criada depois da partida e que nenhum agente da ordem abriu,
+    continua recusando a entrega. Passa antes e depois do conserto; por isso o nome fica fora dos prefixos
+    `test_tem_que_barrar` (que a rodada "Falha na partida" exige que falhem na partida) e `test_nao_pode_barrar`
+    (nome acertado pela gerente em 15/12)."""
     _partida_com_a_imagem_antiga_guardada(p)
     (p.copia / NOVA).parent.mkdir(parents=True, exist_ok=True)
     (p.copia / NOVA).write_bytes(b"x")

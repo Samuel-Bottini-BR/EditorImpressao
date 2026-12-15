@@ -3,10 +3,17 @@
 Ordem: `relatorios/conserto-trava-peca31-2026-12-15/ORDEM.md` (D-1065). Cópia
 `D:\programas\EditorImpressao\.claude\worktrees\conserto-trava-peca31`, ramo `conserto-trava-peca31-2026-12-15`.
 
-**Situação (15/12/2026): PARADO no item 1 do plano, com perguntas (D-1017).** Os dois testes estão escritos e rodados no
-código da partida (saída abaixo), mas o nome deles depende da pergunta 3, e o conserto (item 2), como a ordem o descreve,
-quebra um teste antigo (pergunta 1) e usa uma função que não acha as imagens (pergunta 2). Nada do conserto foi guardado:
-`regras_dos_agentes/trava/pecas/c31_imagens_abertas.py` está igual à partida.
+**Situação (15/12/2026):** parei no item 1 com três perguntas (commit `2e7a95e8`); a gerente respondeu (abaixo, em
+"Respostas recebidas") e o trabalho seguiu.
+
+## Respostas recebidas (gerente, 15/12/2026)
+1. Samuel, à pergunta "Posso mandar o agente seguir a sugestão dele?": "pode mandar" (**D-1070**, no Livro, commit
+   `ddf54264` do ramo único). Vale a opção 1: imagem de `relatorios/conferir/` guardada no git no commit de partida nunca
+   é cobrada; as outras continuam decididas pela data, como hoje. Substitui, no item 2 da ordem, o "deixa de olhar a
+   data do disco": `_hora_em_que_nasceu` e `hora_do_commit` continuam. O teste antigo das sobras não muda (D-605).
+2. Usar `arquivos_do_commit` (desce nas subpastas); nenhuma função nova.
+3. Os nomes: `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o do defeito) e
+   `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (o da proteção), com a docstring explicando.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1065: "podemos pular direto para o meu teste e um subagente conserta a trava, e quero saber qual é a proxima coisa a
@@ -14,6 +21,8 @@ quebra um teste antigo (pergunta 1) e usa uma função que não acha as imagens 
 - D-1003: "ok" (à regra: toda imagem que o agente gravou ou que o antes e depois gerou é aberta por ele, uma por uma)
 - D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido
   e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-1070: "pode mandar" (à pergunta "Posso mandar o agente seguir a sugestão dele?": imagem guardada no projeto no
+  começo do trabalho nunca é cobrada; as outras continuam pela data, como hoje)
 - D-1017: "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera
   usada todas as vezes?" · "ok"
 
@@ -44,28 +53,37 @@ nova que o agente não abriu continua recusada.
   `conversa_com_o_git.py`, linha 89).
 
 ## Plano (copiado da ordem)
-1. **O teste que acusa o defeito.** — escrito e rodado na partida; **parado no nome** (pergunta 3).
-2. **O conserto.** — não começado (perguntas 1 e 2).
+1. **O teste que acusa o defeito.** — FEITO (nomes da resposta 3).
+2. **O conserto.** — em andamento (D-1070).
 3. **A prova na entrega de verdade.** — não começado.
 4. **Conferir tudo e entregar.** — não começado.
 
 ## Item 1: os dois testes, rodados no código da partida
-Os testes estão no fim de `tests/test_trava_c31_imagens_abertas.py`, com nome provisório `test_PROVISORIO_...` até a
-resposta da pergunta 3. O caso do defeito: a imagem antiga é guardada no git num commit com a hora fixa em 2000, que vira
-a partida da ordem; o arquivo no disco é mais novo (como numa cópia nova), sem depender do relógio da máquina (E13).
+No fim de `tests/test_trava_c31_imagens_abertas.py`:
+- `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o defeito; confere que a entrega
+  NÃO é recusada pela peça 31; a docstring explica o nome);
+- `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (a proteção; passa antes e depois).
+
+O caso do defeito: a imagem antiga é guardada no git num commit com a hora fixa em 2000, que vira a partida da ordem; o
+arquivo no disco é mais novo (como numa cópia nova), sem depender do relógio da máquina (E13).
 
 Rodada no código da partida (a peça é a mesma de `cd0f696f`: o ramo só acrescentou a ordem e o Livro):
 `.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q -p no:cacheprovider`
 
 ```
-.....F.                                                                  [100%]
-FAILED tests/test_trava_c31_imagens_abertas.py::test_PROVISORIO_defeito_d1065_imagem_antiga_guardada_no_git_nao_e_da_entrega
+FAILED tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega
 E   AssertionError: a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada por ela:
     [Recusa(peca=31, motivo='o agente não abriu 1 de 1 imagens que gravou ou que o antes e depois gerou:
     relatorios/conferir/conferencia-antiga-2026-10-05/depois/palatino_p066.png', ...)]
-1 failed, 6 passed in 20.86s
+1 failed, 6 passed in 18.68s
 ```
-O do defeito falha por uma conferência (AssertionError) com o defeito na mensagem; o da proteção passa. Falta só o nome.
+O do defeito falha por uma conferência (AssertionError) com o defeito na mensagem; o da proteção passa.
+
+A rodada da partida, no PC (`python -m regras_dos_agentes falha-na-partida --partida cd0f696f`):
+```
+certo: tests/test_trava_c31_imagens_abertas.py::test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega: falha por uma conferência na partida
+FALHA NA PARTIDA: PASSOU
+```
 
 ## O que achei ao testar o conserto (rascunho, desfeito; nada guardado)
 Para saber se o conserto da ordem quebrava algo, montei-o num rascunho, rodei o arquivo de teste e voltei a peça ao
