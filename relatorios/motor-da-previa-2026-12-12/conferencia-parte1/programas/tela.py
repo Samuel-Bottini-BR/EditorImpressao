@@ -78,10 +78,48 @@ def painel(nome: str) -> None:
 CARTOES = {"Original": 1540, "Preto e branco": 1610, "Melhorar": 1680, "Mágico pro": 1750, "Tirar o fundo": 1820}
 
 
+MARCA_DO_FILTRO = {"Preto e branco": "Força do preto", "Melhorar": "Clareza do fundo", "Mágico pro": "Intensidade"}
+
+
+def _ajuste_do_painel() -> str:
+    """O resumo do "Ajuste" do painel ("Força do preto: normal", "não tem"...): diz qual filtro está escolhido."""
+    el = P.elementos()
+    tit = [e for e in el if e.get("n") == "Ajuste" and e.get("t") == "Text" and e["r"][0] > 1450]
+    if not tit:
+        return ""
+    y = tit[0]["r"][1]
+    resumo = [e["n"] for e in el if e.get("t") == "Text" and e["r"][0] > tit[0]["r"][2] and abs(e["r"][1] - y) < 6]
+    return resumo[0] if resumo else ""
+
+
+def painel_no_alto() -> None:
+    """Rola o painel da direita até o alto (roda do mouse na margem dele)."""
+    P.roda(1512, 500, 12)
+    time.sleep(0.5)
+
+
 def filtro(nome: str) -> None:
-    """Clica no cartão do filtro no painel "Filtro da página" (o painel tem de estar aberto)."""
-    P.clicar(CARTOES[nome], 190)
-    time.sleep(0.3)
+    """Clica no cartão do filtro no painel "Filtro da página" (o painel tem de estar aberto): rola o painel para o
+    alto, acha o nome do cartão e clica na figurinha logo acima dele; depois confere pelo "Ajuste" que o filtro é o
+    pedido. Se não for, levanta erro (nunca segue com a página no filtro errado)."""
+    painel_no_alto()
+    e = _achar_no_painel(nome, "Text")
+    if e is None or not (180 < e["r"][1] < 320):
+        raise RuntimeError(f"o cartão '{nome}' não está à vista no painel: {e}")
+    P.clicar((e["r"][0] + e["r"][2]) / 2, e["r"][1] - 40)
+    time.sleep(0.8)
+    resumo = _ajuste_do_painel()
+    if nome in MARCA_DO_FILTRO and not resumo.startswith(MARCA_DO_FILTRO[nome]):
+        raise RuntimeError(f"cliquei em '{nome}' mas o painel diz '{resumo}'")
+    if nome in ("Original", "Tirar o fundo") and resumo != "não tem":
+        raise RuntimeError(f"cliquei em '{nome}' mas o painel diz '{resumo}'")
+
+
+def estado_do_painel() -> dict:
+    """O que o painel mostra agora: o resumo do Ajuste e cada caixinha (marcada ou não)."""
+    el = P.elementos()
+    return {"ajuste": _ajuste_do_painel(),
+            "caixinhas": {e["n"]: e.get("s") for e in el if e.get("t") == "CheckBox" and e["r"][0] > 1450}}
 
 
 def fotografar(chave: str, livro: str, pagina: int, pagina_no_pdf: int, caminho: str, opcoes: str,
@@ -128,3 +166,130 @@ def comparar_com_pdf(chave: str, pdf: str, caixa: tuple | None = None, zoom: boo
     reg[chave] = c
     _gravar(reg)
     return res
+
+
+def _texto_na_tela(parte: str) -> list[str]:
+    return [e["n"] for e in P.elementos() if e["n"] and parte.lower() in e["n"].lower()]
+
+
+def esperar_texto(parte: str, limite: float = 600.0, intervalo: float = 2.0) -> float:
+    t0 = time.time()
+    while time.time() - t0 < limite:
+        if _texto_na_tela(parte):
+            return round(time.time() - t0, 1)
+        time.sleep(intervalo)
+    raise RuntimeError(f"não apareceu '{parte}' em {limite} s")
+
+
+def gerar_pdf(nome: str, limite: float = 1800.0) -> dict:
+    """Confirmar e processar, como o Kaique: passa o aviso das páginas não conferidas, confere que a pasta é a NOSSA
+    (nunca a Documentos do Samuel), dá o nome, Processar, espera "Ficou pronto!". Devolve os tempos."""
+    P.clicar_em("Confirmar e processar", "Button")
+    time.sleep(2.0)
+    if _texto_na_tela("continuar assim mesmo"):
+        P.clicar_em("continuar assim mesmo", "Button")
+        time.sleep(2.0)
+    pasta = [n for n in _texto_na_tela("\\") if "Salvar em" not in n]
+    if not any("scratchpad" in n and "pdfs" in n for n in pasta):
+        raise RuntimeError(f"a pasta de saída não é a nossa: {pasta} - parei antes de processar")
+    janela = [e for e in P.elementos() if e["t"] == "Window" and e["n"] == "Confirmar e processar"][0]
+    campo = [e for e in P.elementos() if e["t"] == "Edit" and janela["r"][1] < e["r"][1] < janela["r"][3]][0]
+    P.clicar(*P.centro(campo))
+    P.tecla("ctrl", "a")
+    P.escrever(nome)
+    time.sleep(0.3)
+    t0 = time.time()
+    P.clicar_em("Processar", "Button")
+    time.sleep(2.0)
+    if _texto_na_tela("substituir o antigo"):          # o mesmo nome de uma rodada refeita: o PDF novo no lugar
+        P.clicar_em("substituir o antigo", "Button")
+    esperar_texto("Ficou pronto!", limite=limite)
+    seg = round(time.time() - t0, 1)
+    arq = PDFS / f"{nome}.pdf"
+    if not arq.exists():
+        raise RuntimeError(f"o programa disse pronto mas o PDF não está lá: {arq}")
+    return {"pdf": arq.name, "segundos": seg, "bytes": arq.stat().st_size}
+
+
+def voltar_ao_livro(titulo: str = "teste-7-paginas") -> None:
+    """Da tela "Ficou pronto!": "fazer outro", clica no cartão do livro, "Continuar", e a ferramenta Mão."""
+    P.clicar_em("fazer outro", "Button")
+    time.sleep(2.0)
+    P.clicar_em(titulo, "Text")
+    time.sleep(2.0)
+    P.clicar_em("Continuar", "Button")
+    time.sleep(2.0)
+    ferramenta("mao")
+
+
+RODAPE_DO_PAINEL = 925          # dali para baixo fica o "Aplicar em" (não clicar ali sem querer)
+
+
+def _achar_no_painel(nome: str, tipo: str) -> dict | None:
+    for e in P.elementos():
+        if e.get("n") == nome and e.get("t") == tipo and e["r"][0] > 1450:
+            return e
+    return None
+
+
+def _a_vista_no_painel(nome: str, tipo: str) -> dict:
+    """Rola o painel (roda do mouse na margem dele) até `nome` ficar entre o título e o "Aplicar em"."""
+    for _ in range(12):
+        e = _achar_no_painel(nome, tipo)
+        if e is None:
+            raise RuntimeError(f"não achei '{nome}' no painel")
+        y = (e["r"][1] + e["r"][3]) / 2
+        if 140 < y < RODAPE_DO_PAINEL - 15:
+            return e
+        P.roda(1512, 600, -2 if y >= RODAPE_DO_PAINEL - 15 else 2)
+        time.sleep(0.6)
+    raise RuntimeError(f"'{nome}' não ficou à vista no painel")
+
+
+ONDE_MORA = {"Só as letras": "Só as letras", "Letra clara em fundo escuro": "Mais ajustes",
+             "Letras com a cor delas": "Mais ajustes", "Reduzir cores": "Mais ajustes",
+             "Igualar a luz da página": "Mais ajustes", "Suavizar as letras": "Mais ajustes"}
+
+
+def caixinha(nome: str) -> None:
+    """Clica na caixinha `nome` do painel (no quadradinho), rolando o painel antes se ela estiver embaixo; se a parte
+    do painel onde ela mora estiver fechada, abre antes."""
+    if _achar_no_painel(nome, "CheckBox") is None and nome in ONDE_MORA:
+        secao(ONDE_MORA[nome])
+    e = _a_vista_no_painel(nome, "CheckBox")
+    P.clicar(e["r"][0] + 12, (e["r"][1] + e["r"][3]) / 2)
+
+
+def secao(nome: str) -> None:
+    """Abre (ou fecha) uma parte do painel pelo título ("Ajuste", "Mais ajustes", "Só as letras"...)."""
+    e = _a_vista_no_painel(nome, "Text")
+    P.clicar(*P.centro(e))
+    time.sleep(0.6)
+
+
+DE_FABRICA_LIGADAS = {"Respeitar as gravuras achadas"}
+
+
+def caixinhas_como(ligadas: set[str]) -> None:
+    """Deixa as caixinhas do painel assim: as de `ligadas` marcadas, todas as outras desmarcadas (clicando só nas
+    que estão diferentes, uma por vez, e lendo de novo depois de cada clique, porque o painel muda)."""
+    for _ in range(12):
+        est = estado_do_painel()["caixinhas"]
+        diferentes = [n for n, s in est.items() if (s == "On") != (n in ligadas) and n != "Mais opções"]
+        if not diferentes:
+            return
+        caixinha(diferentes[0])
+        time.sleep(0.8)
+    raise RuntimeError(f"as caixinhas não ficaram como pedido: {estado_do_painel()}")
+
+
+def descrever(estado: dict, filtro_pedido: str) -> str:
+    """"Preto e branco + marcada: Só as letras" a partir do que o painel MOSTRA (não do que foi pedido)."""
+    mud = []
+    for n, s in estado["caixinhas"].items():
+        if n == "Mais opções":
+            continue
+        if (s == "On") != (n in DE_FABRICA_LIGADAS):
+            mud.append(("marcada: " if s == "On" else "desmarcada: ") + n)
+    return filtro_pedido + (" + " + ", ".join(mud) if mud else " (caixinhas de fábrica)") + \
+        f" [painel: {estado['ajuste']}]"

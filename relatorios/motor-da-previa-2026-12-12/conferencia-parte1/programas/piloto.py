@@ -307,18 +307,40 @@ def foto(destino: Path | str | None = None, caixa: tuple[int, int, int, int] | N
     return img
 
 
+AZUL_DA_BOLINHA = (53, 111, 215)
+
+
+def _onde_fica_a_bolinha() -> tuple[int, int, int, int] | None:
+    """A bolinha "Esta página: carregando" fica logo à direita do botão "›" da barra de baixo (ui/tela_conferir)."""
+    seta = [e for e in elementos() if e.get("n") == "›" and e.get("t") == "Button" and e["r"][1] > 900]
+    if not seta:
+        return None
+    x0, y0, x1, y1 = seta[0]["r"]
+    return x1, y0, x1 + 22, y1                       # só a primeira bolinha (a da página); a do livro vem depois
+
+
+def bolinha_girando(img, caixa) -> bool:
+    import numpy as np
+    if caixa is None:
+        return False
+    a = np.asarray(img)[caixa[1]:caixa[3], caixa[0]:caixa[2]].astype(int)[:, :, :3]
+    return int((np.abs(a - np.array(AZUL_DA_BOLINHA)).max(axis=2) < 30).sum()) > 4
+
+
 def esperar_quieta(caixa=(40, 76, 1870, 790), parada: float = 2.0, limite: float = 90.0, intervalo: float = 0.35):
-    """Espera a tela parar de mudar dentro de `caixa` por `parada` segundos (a bolinha gira enquanto a página não
-    chega; parada = a página chegou). Devolve (segundos até parar, o print inteiro). Limite vencido: levanta erro
-    (nunca dá como pronta uma tela que ainda mexe)."""
+    """Espera a página chegar: a bolinha da página parada (ela gira enquanto a página não chega, D-1046) e a área de
+    trabalho sem mudar por `parada` segundos. Devolve (segundos até chegar, o print inteiro). Limite vencido: levanta
+    erro (nunca dá como pronta uma tela que ainda está carregando)."""
     import numpy as np
     t0 = time.time()
+    onde = _onde_fica_a_bolinha()
     ultima, desde = None, None
     while True:
         img = ImageGrab.grab(all_screens=True)
         a = np.asarray(img)[caixa[1]:caixa[3], caixa[0]:caixa[2]]
         agora = time.time()
-        if ultima is not None and a.shape == ultima.shape and np.array_equal(a, ultima):
+        girando = bolinha_girando(img, onde)
+        if not girando and ultima is not None and a.shape == ultima.shape and np.array_equal(a, ultima):
             if desde is None:
                 desde = agora
             if agora - desde >= parada:
@@ -327,7 +349,7 @@ def esperar_quieta(caixa=(40, 76, 1870, 790), parada: float = 2.0, limite: float
             desde = None
         ultima = a
         if agora - t0 > limite:
-            raise RuntimeError(f"a tela não parou de mudar em {limite} s")
+            raise RuntimeError(f"a página não chegou em {limite} s (bolinha girando: {girando})")
         time.sleep(intervalo)
 
 
@@ -348,7 +370,11 @@ foreach ($j in $jan) {
       if ($c.IsOffscreen) { continue }
       $r = $c.BoundingRectangle
       if ($r.IsEmpty) { continue }
-      [void]$saida.Add(@{n=$c.Name; t=$c.ControlType.ProgrammaticName.Replace('ControlType.',''); c=$c.ClassName; a=$c.AutomationId; r=@([int]$r.Left,[int]$r.Top,[int]$r.Right,[int]$r.Bottom); h=$c.HelpText; e=$c.IsEnabled})
+      $st = ''
+      if ($c.ControlType.ProgrammaticName -eq 'ControlType.CheckBox') {
+        try { $st = $e.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState.ToString() } catch {}
+      }
+      [void]$saida.Add(@{s=$st; n=$c.Name; t=$c.ControlType.ProgrammaticName.Replace('ControlType.',''); c=$c.ClassName; a=$c.AutomationId; r=@([int]$r.Left,[int]$r.Top,[int]$r.Right,[int]$r.Bottom); h=$c.HelpText; e=$c.IsEnabled})
     } catch {}
   }
 }

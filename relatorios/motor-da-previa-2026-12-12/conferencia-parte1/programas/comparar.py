@@ -89,6 +89,14 @@ def _encaixar(tela: np.ndarray, pdf: np.ndarray) -> tuple[np.ndarray, dict]:
     return alinhada, {"encaixe": round(float(val), 4), "escala": esc, "desloc": (int(dx - 6), int(dy - 6))}
 
 
+def _so_o_que_tem_corpo(mask: np.ndarray) -> np.ndarray:
+    """Tira da diferença os traços de 1 ponto de largura e os pontos soltos: é o arredondamento da tela nas beiradas
+    das letras e nos desenhos miúdos (visto de perto em 15/12: a mesma linha, um ponto mais clara). Uma letra que
+    falta ou uma cor diferente ocupa vários pontos nos dois sentidos e continua (abertura 2x2)."""
+    m = mask.astype(np.uint8)
+    return cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)).astype(bool)
+
+
 def _diferenca(tela: np.ndarray, pdf: np.ndarray) -> np.ndarray:
     """Verdadeiro onde nenhum ponto do PDF a até 1 de distância tem cor parecida com a da tela."""
     t = tela.astype(np.int16)
@@ -129,14 +137,16 @@ def medir(tela_pag: np.ndarray, pdf: np.ndarray) -> dict:
     O contorno laranja das "áreas achadas" (desenho por cima, não é da página) fica fora da conta e é contado à parte."""
     laranja = _contorno_laranja(tela_pag)
     alinhada, enc = _encaixar(tela_pag, pdf)
-    mask = _diferenca(tela_pag, alinhada)
-    mask[laranja] = False
+    bruta = _diferenca(tela_pag, alinhada)
+    bruta[laranja] = False
+    mask = _so_o_que_tem_corpo(bruta)
     # 2 pontos da beirada ficam de fora: ali o encaixe corta meio ponto
     mask[:2, :] = mask[-2:, :] = False
     mask[:, :2] = mask[:, -2:] = False
     manchas = _manchas(mask)
     pct = 100.0 * float(mask.mean())
-    return {"pct": round(pct, 4), "pontos": int(mask.sum()), "manchas": manchas, "tamanho_tela": tela_pag.shape[:2],
+    return {"pct": round(pct, 4), "pct_com_tracos_de_1_ponto": round(100.0 * float(bruta.mean()), 4),
+            "pontos": int(mask.sum()), "manchas": manchas, "tamanho_tela": tela_pag.shape[:2],
             "tamanho_pdf": pdf.shape[:2], "laranja_por_cima_pct": round(100.0 * float(laranja.mean()), 3), **enc,
             "_alinhada": alinhada, "_mask": mask}
 
@@ -174,13 +184,15 @@ def medir_zoom(tela_pedaco: np.ndarray, pdf: np.ndarray, escalas=None) -> dict:
             melhor = (val, esc, x, y, Pc)
     val, esc, x, y, Pc = melhor
     alinhada = Pc[y:y + h, x:x + w]
-    mask = _diferenca(tela_pedaco, alinhada)
+    bruta = _diferenca(tela_pedaco, alinhada)
     laranja = _contorno_laranja(tela_pedaco)
-    mask[laranja] = False
+    bruta[laranja] = False
+    mask = _so_o_que_tem_corpo(bruta)
     mask[:2, :] = mask[-2:, :] = False
     mask[:, :2] = mask[:, -2:] = False
     manchas = _manchas(mask)
-    return {"pct": round(100.0 * float(mask.mean()), 4), "pontos": int(mask.sum()), "manchas": manchas,
+    return {"pct": round(100.0 * float(mask.mean()), 4), "pct_com_tracos_de_1_ponto": round(100.0 * float(bruta.mean()), 4),
+            "pontos": int(mask.sum()), "manchas": manchas,
             "encaixe": round(float(val), 4), "escala_tela_sobre_pdf": round(float(esc), 4),
             "onde_no_pdf": (int(x / esc), int(y / esc)), "laranja_por_cima_pct": round(100.0 * float(laranja.mean()), 3),
             "_alinhada": alinhada, "_mask": mask}
@@ -206,15 +218,36 @@ def lado_a_lado(tela_pag: np.ndarray, r: dict, titulo: str, linha2: str, destino
         b = cv2.resize(pdf, (int(w * f), int(h * f)), interpolation=cv2.INTER_AREA)
     else:
         a, b = tela_pag.copy(), pdf.copy()
-    gap, topo = 24, 110
+    gap = 24
     W = a.shape[1] * 2 + gap * 3
+    # o título e o caminho quebram em linhas para caber na largura (nunca cortados)
+    medir_txt = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+
+    def quebrar(txt, fonte):
+        linhas, atual = [], ""
+        for palavra in txt.split(" "):
+            prova = (atual + " " + palavra).strip()
+            if medir_txt.textlength(prova, font=fonte) > W - 2 * gap and atual:
+                linhas.append(atual)
+                atual = palavra
+            else:
+                atual = prova
+        return linhas + [atual]
+
+    l1, l2 = quebrar(titulo, _fonte(26)), quebrar(linha2, _fonte(18))
+    topo = 16 + 34 * len(l1) + 26 * len(l2) + 44
     H = a.shape[0] + topo + 50
     img = Image.new("RGB", (W, H), (255, 255, 255))
     img.paste(Image.fromarray(a), (gap, topo))
     img.paste(Image.fromarray(b), (gap * 2 + a.shape[1], topo))
     d = ImageDraw.Draw(img)
-    d.text((gap, 10), titulo, fill=(0, 0, 0), font=_fonte(26))
-    d.text((gap, 46), linha2, fill=(60, 60, 60), font=_fonte(18))
+    y = 10
+    for linha in l1:
+        d.text((gap, y), linha, fill=(0, 0, 0), font=_fonte(26))
+        y += 34
+    for linha in l2:
+        d.text((gap, y), linha, fill=(60, 60, 60), font=_fonte(18))
+        y += 26
     d.rectangle([gap - 4, topo - 34, gap + 300, topo - 6], fill=(30, 90, 200))
     d.text((gap + 4, topo - 32), "NA TELA (print)", fill=(255, 255, 255), font=_fonte(18))
     x2 = gap * 2 + a.shape[1]
