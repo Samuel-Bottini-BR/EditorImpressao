@@ -7,8 +7,7 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
 
 - [x] 0. Enquanto a tela do Samuel está ocupada: sem janela (tudo com `QT_QPA_PLATFORM=offscreen`), sem medir tempo.
   Li a ordem e o guia de leitura, escrevi o caminho de cada lugar (abaixo) e os testes do item 2.
-- [ ] 1. Medir antes e escrever o caminho. **O caminho está escrito (abaixo). Falta medir: parei aqui** (ver
-  "Perguntas para o Samuel").
+- [x] 1. Medir antes e escrever o caminho. O caminho está abaixo; os números, em "O tempo e a memória, antes".
 - [x] 2. A prova que falha hoje: `tests/test_motor_da_previa_parte2.py`, 28 testes, os 28 falham no código de partida,
   cada um dizendo o lugar, o filtro e a diferença (saída abaixo, em "Testes").
 - [ ] 3. O "Ver de perto", o "comparar" dele e os filtros em tela cheia pela função única.
@@ -170,6 +169,39 @@ filtro da própria página (que já é a do motor, mas reduzida duas vezes) repr
 O livro é o das caixinhas, feito no teste (as páginas de verdade não estão no git). As páginas da ordem (Palatino 66 e
 67, Siebmacher 9, Marial 7, Escola 35, Graduale 221) entram pelo programa da prova em `parte2/`, no item 8.
 
+## O tempo e a memória, antes
+
+Medido no PC em 15/12/2026 (tarde), com o código de partida (cópia em `_tmp/antes`, do `62d3f5cc`), o programa de verdade
+escondido (sem janela), um livro com as 6 páginas de teste da ordem, aberto do zero, três voltas
+(`parte2/medir.py`, `parte2/juntar.py`, números em `parte2/tempos.json`). **O Samuel usava o PC nessa hora**: os números
+servem para comparar com o "depois" medido do mesmo jeito, não como tempo de verdade. Cada tempo vai do clique até o lugar
+ter a imagem e nada mais estar sendo feito por trás, em segundos: a mediana das três voltas (cada volta: a mediana das 6
+páginas nos 3 filtros), a menor e a maior volta, e a página mais lenta (a Graduale 221).
+
+| lugar | mediana (voltas) | a mais lenta | não terminou (em 2 minutos) |
+|---|---|---|---|
+| 6 e 7, os cartões (ferramenta Filtro, escolher o filtro) | 2,23 (2,07 a 2,56) | 11,9 | 0 |
+| 8, filtros em tela cheia (abrir, escolher o filtro) | 0,01 (0,01 a 0,02) | 3,7 | 6 de 54 |
+| 9, "Ver de perto" (abrir) | 0,49 (0,47 a 0,61) | 4,4 | 0 |
+| 10, o "comparar" dele (com o Original) | 0,03 (0,03 a 0,03) | 3,6 | 0 |
+| 11, o depois do Automático (clicar o filtro) | 0,51 (0,50 a 0,62) | 1,8 | 0 |
+| 13, o "comparar" do Automático | 0,84 (0,75 a 0,90) | 2,2 | 0 |
+| 14, o caderno (abrir a etapa 7) | 1,36 (1,30 a 1,41) | 1,8 | 0 |
+
+Memória máxima do processo: 2.720 a 2.736 MB (grupo dos filtros), 2.692 a 2.694 MB (grupo do Automático).
+
+- A tela cheia é quase sempre "na hora" porque, ao abrir, ela já pede as quatro páginas: a medida que conta é a primeira
+  de cada página (2,0 a 3,7 s).
+- **Bug achado ao medir (conserto que a tarefa precisa): na Graduale 221, "Filtros em tela cheia" fica desenhando sem
+  parar** (as 6 vezes de "não terminou", 2 por volta, todas na Graduale, no Melhorar e no Mágico pro). Causa: acima do
+  limite de memória das imagens (256 MB), só a página grande da vez ficava; numa página muito grande ela, a de tamanho
+  real e os guardados já passam do limite (na Graduale, sozinhas, 254 MB), e a página com outro filtro saía da memória
+  logo que chegava; a tela a pedia de novo, e de novo. Com os cartões passando ao motor, o mesmo aconteceria com eles.
+  Conserto em `ui/tarefas.GerenciadorPrevias._enxugar` (o que a página da vez mostra fica), com o teste
+  `test_tem_que_barrar_a_pagina_da_vez_com_outro_filtro_nao_sai_da_memoria_ao_chegar`.
+- O lugar 12 (a tela cheia do Automático) e o 15 (o caderno em tela cheia) mostram as mesmas imagens do 11 e do 14, sem
+  conta própria: não foram medidos à parte.
+
 ## Testes antigos que devem quebrar
 
 Ainda não mexi no programa, então nenhum quebrou. Pela leitura, quando os lugares passarem ao motor, uns 15 testes
@@ -179,41 +211,17 @@ antigos que comparam esses lugares com o desenho pequeno de hoje devem quebrar (
 `test_decisoes_gravuras_cinza.py`, `test_graves_d648_cartoes_da_tela_cheia.py`, `test_girar_cartoes_e_previas.py`). A
 lista exata, pelo nome e com o porquê, sai quando eu mexer e rodar: aí eu paro e a trago (ordem, "Não pode mexer" 5).
 
+## As respostas da gerente (15/12/2026)
+
+1. Medir: A. "A tela está livre (o conferente terminou). Meça o 'antes' agora, do jeito da ordem, e depois siga. O
+   Samuel voltou a usar o PC: nenhuma janela na tela dele."
+2. Os dois lugares que ficam como estão: A. "A marca do tamanho no pedido é um dado do pedido, não um desvio por caso:
+   escreva no código e no ONDE-PAREI por que existe e quem usa cada valor, e que a da miniatura sai na terceira parte."
+3. A imagem de antes enquanto a nova não chega: A. "É o que a ordem aprovada pelo Samuel diz [...], a mesma regra da
+   página grande (D-1046). Faça os prints disso na entrega, sem janela na tela dele."
+- O aviso do Preto e branco que nunca liga: a gerente põe na Lista de bugs; não mexo.
+- Testes antigos: quando a lista exata sair, paro e trago.
+
 ## Perguntas para o Samuel
 
-Parei no item 1 (medir). As perguntas vão primeiro à gerente; a 3 pode precisar do Samuel.
-
-**1. Medir (para a gerente).** O item 1 manda medir o "antes" (tempo e memória de cada lugar) antes de mexer, e o
-item 0 diz para não medir enquanto a tela do Samuel está ocupada. Não recebi o aviso de que a tela ficou livre.
-O que a gerente escolhe:
-- A. Espero o aviso, meço o antes, e só então sigo para os itens 3 a 7.
-- B. Sigo já com os itens 3 a 7 (sem janela) e meço o antes e o depois juntos, alternados na mesma hora, numa cópia do
-  código de partida, como a primeira parte fez (`parte1/medir_alternado.py`). Muda só a ordem dos itens; a medida sai
-  até mais justa (antes e depois no mesmo estado do PC).
-Sugestão: B.
-
-**2. Dois lugares que ficam como estão usam o mesmo pedido de desenho (para a gerente; técnica, pode ser
-"gambiarra").** O lado do antes do "antes / depois" (a página no Original, sem filtro de propósito) e a miniatura da
-página movida (terceira parte) pedem a página ao mesmo `GerenciadorPrevias.pegar_com_filtro` que os cartões e a tela
-cheia. A ordem diz que os dois ficam como estão. O que a gerente escolhe:
-- A. O pedido ganha uma marca que diz em que tamanho a página é desenhada: "a do PDF, diminuída" (os lugares desta
-  parte) ou "no tamanho da tela" (só esses dois, até a terceira parte levar a miniatura ao motor). O antes e a
-  miniatura saem idênticos aos de hoje.
-- B. Os dois também passam já pelo motor. O antes continua sem filtro, só desenhado no tamanho do PDF e diminuído (uns
-  décimos de segundo a mais ao abrir o "antes / depois"); a miniatura da página movida passa a ser a do PDF, mais
-  lenta de fazer por trás. Pode quebrar um teste antigo do "antes / depois" (ele compara o antes com o desenho
-  pequeno: hoje a diferença ficaria perto do limite dele).
-Sugestão: A (o que a ordem manda). A marca sai na terceira parte para a miniatura; para o antes, fica.
-
-**3. A imagem de antes enquanto a nova não chega, onde hoje não há bolinha (a gerente diz se leva ao Samuel).** A
-ordem diz: "Enquanto a página não fica pronta, aparece a de antes com a bolinha." Na página grande, no Automático e no
-caderno já há bolinha. Mas: os cartões, as figurinhas e a tela cheia dos filtros hoje mostram "preparando..." (vazio)
-enquanto esperam, e não têm bolinha; e o caderno do Automático hoje apaga a folha velha enquanto monta a nova (com a
-bolinha). Com o motor a espera fica maior (alguns segundos por cartão). O que se escolhe:
-- A. Em todos esses lugares a imagem de antes da mesma página fica até a nova chegar (de outra página, "preparando...",
-  como hoje). A bolinha: nos cartões e figurinhas, a da página (barra de baixo) gira até o último cartão chegar; na
-  tela cheia dos filtros, o "preparando..." vira a imagem de antes, sem bolinha nova; no caderno, a folha velha fica,
-  com a bolinha que já existe.
-- B. Fica como hoje ("preparando..." nos cartões e na tela cheia; o caderno vazio até a folha nova).
-Sugestão: A, que é a regra da página grande (D-1046). Nada disso muda o PDF. Sem print ainda: se for ao Samuel, faço
-os prints (escondidos, sem janela na tela dele) antes.
+Nenhuma aberta (as três de 15/12 foram respondidas pela gerente, acima).
