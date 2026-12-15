@@ -17,7 +17,7 @@ import numpy as np
 import shiboken6
 from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Signal
 
-from core import desentortar_scantailor, etapas, fundo_tirado
+from core import desentortar_scantailor, etapas
 from core.motor_da_pagina import Desistiu, Fotografia, Guardados, anotando, diminuir, usando
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
@@ -31,6 +31,7 @@ from core.pipeline import (
     faixa_da_sobra,
     impressao_da_pagina,
     medir_o_desentortar,
+    pagina_com_o_filtro,
     o_tamanho_do_livro_de_agora,
     processar,
     renderizar_com_filtro,
@@ -911,23 +912,39 @@ class _Pedido:
     RECORTE (a da ferramenta Cortar: girada e dividida, nunca cortada) ou FOLHA
     (a folha crua; `rotacao` = o giro que a chave promete). foto: a pagina como
     estava quando o desenho COMECOU (core/motor_da_pagina.Fotografia); a folha
-    crua nao tem. impressao: a impressao digital dela nessa hora."""
+    crua nao tem. impressao: a impressao digital dela nessa hora.
+
+    dpi: a resolucao em que a imagem e MOSTRADA. PAGINA e COM_FILTRO sao do motor
+    da previa (do_motor): desenhadas na resolucao do PDF e diminuidas a `dpi` no
+    fim (D-1041, D-1045). no_tamanho_da_tela (a MARCA DO TAMANHO, um dado do pedido,
+    segunda parte do motor, 15/12/2026, resposta 2 da gerente): True = a copia com o
+    filtro desenhada direto em `dpi`, como antes do motor. Quem pede assim, e por
+    que: o lado do antes do "antes / depois" (a pagina no Original, sem filtro de
+    proposito; a ordem manda deixar como esta) e a miniatura da pagina movida (a
+    terceira parte do plano a leva ao motor; ai ela deixa de usar a marca). Todos
+    os outros pedidos sao do motor."""
 
     PAGINA, COM_FILTRO, RECORTE, FOLHA = "pagina", "com_filtro", "recorte", "folha"
 
     __slots__ = ("chave", "tipo", "indice", "dpi", "filtro", "rotacao", "prioridade", "vez", "foto",
-                 "impressao", "guardados", "valendo")
+                 "impressao", "guardados", "valendo", "no_tamanho_da_tela")
 
     def __init__(self, chave: str, tipo: str, indice: int, dpi: int,
                  prioridade: int = PRIORIDADE_DA_VEZ, filtro: str | None = None,
-                 rotacao: int | None = None) -> None:
+                 rotacao: int | None = None, no_tamanho_da_tela: bool = False) -> None:
         self.chave, self.tipo, self.indice, self.dpi = chave, tipo, indice, dpi
         self.filtro, self.rotacao, self.prioridade = filtro, rotacao, prioridade
+        self.no_tamanho_da_tela = no_tamanho_da_tela
         self.vez = 0                             # a ordem em que foi pedido
         self.foto: Fotografia | None = None
         self.impressao: str | None = None
         self.guardados: Guardados | None = None
         self.valendo = True                      # False: a pagina mudou depois (invalidar)
+
+    @property
+    def do_motor(self) -> bool:
+        """A pagina com o filtro, desenhada na resolucao do PDF e diminuida (ver acima)."""
+        return self.tipo in (_Pedido.PAGINA, _Pedido.COM_FILTRO) and not self.no_tamanho_da_tela
 
 
 class _Desenho:
@@ -943,23 +960,30 @@ class _Desenho:
 
 class _Guardada:
     """Uma imagem pronta guardada, e o que o desenho anotou na pagina. impressao:
-    a da pagina de que o desenho partiu. volta: ver o_trabalho_voltou."""
+    a da pagina de que o desenho partiu. volta: ver o_trabalho_voltou. qual: o
+    pedido que a trouxe (tipo, dpi, filtro, marca do tamanho), para saber se ela
+    ainda e a da pagina como esta agora (GerenciadorPrevias._de_agora)."""
 
-    __slots__ = ("indice", "imagem", "deixou", "impressao", "volta")
+    __slots__ = ("indice", "imagem", "deixou", "impressao", "volta", "qual")
 
     def __init__(self, indice: int, imagem: np.ndarray, deixou, impressao: str | None,
-                 volta: int) -> None:
+                 volta: int, qual: tuple = ()) -> None:
         self.indice, self.imagem, self.deixou = indice, imagem, deixou
-        self.impressao, self.volta = impressao, volta
+        self.impressao, self.volta, self.qual = impressao, volta, qual
 
 
 class _TarefaPrevia(QRunnable):
     """Faz UM desenho fora da tela. Descartavel: o pool cuida do ciclo de vida.
 
-    dpi: o da imagem que volta. dpi_do_desenho: o do desenho. Na pagina grande da
-    tela o desenho e na resolucao do PDF (a imagem do PDF) e a que volta e ela
-    diminuida (core/motor_da_pagina.diminuir); nos outros pedidos os dois sao o
-    mesmo (as telas da segunda parte da D-1053).
+    dpi: o da imagem que volta. dpi_do_desenho: o do desenho. Nos pedidos do motor
+    (_Pedido.do_motor: a pagina e a copia com outro filtro) o desenho e na
+    resolucao do PDF, pela funcao do PDF (renderizar_pagina / renderizar_com_filtro
+    -> core/pipeline._desenhar_a_pagina), e a que volta e ela diminuida
+    (core/motor_da_pagina.diminuir), uma vez: a mesma conta de
+    core/pipeline.desenhar_para_mostrar, que serve aos desenhos fora desta fila. Os
+    nomes de desenhar sao os deste arquivo (testes antigos trocam o desenho por eles).
+    Nos outros (o recorte, a folha crua, a copia "no tamanho da tela") os dois sao o
+    mesmo.
 
     pedido: o _Pedido (None: quem chama a tarefa solta, sem o gerenciador; ai ela
     desenha a pagina viva de `projeto`)."""
@@ -1003,9 +1027,12 @@ class _TarefaPrevia(QRunnable):
             pagina = projeto.paginas[self.indice_pagina]
             if pedido.tipo == _Pedido.COM_FILTRO:
                 # uma copia da pagina com outro filtro: nada do que o desenho
-                # anota vale para a pagina
-                img, _ = renderizar_com_filtro(doc, projeto, pagina, pedido.filtro, dpi=self.dpi)
-                return _Desenho(img)
+                # anota vale para a pagina. Do motor: na resolucao do PDF, com os
+                # guardados da pagina da vez (a pagina preparada ja esta la: so o
+                # filtro roda), e diminuida no fim; a marca do tamanho: em `dpi`
+                with usando(pedido.guardados, lambda: pedido.valendo):
+                    img, _ = renderizar_com_filtro(doc, projeto, pagina, pedido.filtro, dpi=self.dpi_do_desenho)
+                return _Desenho(diminuir(img, self.dpi_do_desenho, self.dpi))
             with anotando(pagina, projeto.folhas[pagina.folha]) as anotado:
                 if pedido.tipo == _Pedido.RECORTE:
                     img = self._para_recorte(doc, projeto, pagina)
@@ -1058,8 +1085,13 @@ class GerenciadorPrevias(QObject):
     do PDF (core/pipeline._desenhar_a_pagina), sempre na resolucao do PDF; aqui
     ficam a imagem de tamanho real (para o zoom) e a diminuida (a que a tela
     mostra, em `dpi_da_tela`). Nao ha imagem provisoria nem segunda passada.
-    Pedir uma pagina em OUTRA resolucao (o "Ver de perto", os cartoes) ainda a
-    desenha nessa resolucao, como sempre: sao telas da segunda parte do plano.
+    Pedir a pagina em OUTRA resolucao (o "Ver de perto", o cartao do filtro da
+    pagina) e a mesma imagem de tamanho real, diminuida (ja_pronta). A pagina
+    com outro filtro (os cartoes, as figurinhas, a tela cheia dos filtros, o
+    "comparar"; pegar_com_filtro) tambem e desenhada na resolucao do PDF, com os
+    guardados da pagina da vez, depois da pagina grande, e e largada quando a
+    pessoa troca de pagina (segunda parte do motor, 15/12/2026). So a marca do
+    tamanho (_Pedido.no_tamanho_da_tela) desenha pequeno.
 
     O QUE FICOU VELHO, o programa sabe sozinho: cada imagem e guardada com a
     impressao digital da pagina (core/pipeline.impressao_da_pagina). Mudou a
@@ -1120,6 +1152,9 @@ class GerenciadorPrevias(QObject):
         self._pool = QThreadPool(self)
         self._pool.setMaxThreadCount(DESENHOS_JUNTOS)
 
+        # (Desde 15/12/2026 os cartões da tela vêm do motor da prévia, pela fila
+        # de cima - pegar_com_filtro -, e este pool só serve a pedir_cartoes, que
+        # o programa não chama mais; ver o ONDE-PAREI da segunda parte.)
         # Pool separado dos cartões de filtro. Achado ao vivo em 12/09/2026
         # (py-spy, livro Boécio): navegar rápido enche o pool de prévias acima
         # com dezenas de pedidos de pré-carregamento, e como os cartões
@@ -1166,19 +1201,10 @@ class GerenciadorPrevias(QObject):
     def _esquecer_o_tamanho_do_livro(self) -> None:
         self._livro_de_agora = None
 
-    def _do_motor(self, dpi: int) -> bool:
-        """Uma pagina pedida nesta resolucao e a pagina grande da tela?"""
-        return dpi == self.dpi_da_tela
-
     def _chave_de(self, indice: int, dpi: int, projeto: Projeto, pagina: ConfigPagina) -> str:
         """A chave da `pagina` de `projeto` (o livro, ou uma fotografia dele), na
         posicao `indice`, mostrada em `dpi`."""
-        chave = f"{indice}:{dpi}:{impressao_da_pagina(projeto, pagina, self._tamanho_do_livro())}"
-        if not self._do_motor(dpi) and desentortar_scantailor.ligado(pagina):
-            # item 2.12 (resposta P6, 23/10): no desenho pequeno a pagina sai sem
-            # desentortar ate a medida existir. A grande a mede ao ser desenhada.
-            chave += f":{estado_do_desentortar(projeto, pagina)}"
-        return chave
+        return f"{indice}:{dpi}:{impressao_da_pagina(projeto, pagina, self._tamanho_do_livro())}"
 
     def chave(self, indice: int, dpi: int, filtro: str | None = None) -> str:
         """A pagina `indice` como esta agora, mostrada em `dpi`: o numero dela e
@@ -1191,11 +1217,10 @@ class GerenciadorPrevias(QObject):
             return f"{indice}:invalida"
         pagina = self.projeto.paginas[indice]
         if filtro is not None:
-            # D-646/D-699: com outro filtro, o fundo tirado e o que ficaria (a
-            # MESMA regra da troca: core/fundo_tirado.depois_da_troca)
-            sem_fundo = fundo_tirado.depois_da_troca(self.projeto, pagina, filtro)
-            pagina = copy.copy(pagina)
-            pagina.filtro, pagina.fundo_tirado = filtro, sem_fundo
+            # a MESMA copia que o desenho faz (core/pipeline.pagina_com_o_filtro:
+            # o filtro, o fundo tirado que ficaria, D-646/D-699, e a marca de
+            # escolhido a mao). Com o filtro que ja vale, a chave e a da pagina.
+            pagina = pagina_com_o_filtro(self.projeto, pagina, filtro)
         return self._chave_de(indice, dpi, self.projeto, pagina)
 
     def _de_verdade(self, chave: str) -> str:
@@ -1230,12 +1255,24 @@ class GerenciadorPrevias(QObject):
             return
         self._pagina_da_vez = indice
         self._guardados = Guardados(indice)
-        for pedido in [p for p in self._fila if p.tipo == _Pedido.PAGINA
-                       and abs(p.indice - indice) > PAGINAS_ADIANTADAS]:
+        for pedido in [p for p in self._fila if self._largado_ao_sair(p, indice)]:
             self._largar(pedido)
         for pedido in self._andando:
-            if pedido.tipo == _Pedido.PAGINA and abs(pedido.indice - indice) > PAGINAS_ADIANTADAS:
+            if self._largado_ao_sair(pedido, indice):
                 self._nao_vale_mais(pedido)
+
+    @staticmethod
+    def _largado_ao_sair(pedido: _Pedido, indice: int) -> bool:
+        """A pessoa foi para a pagina `indice`: este pedido nao serve mais? As
+        paginas longe da da vez (as vizinhas ficam: sao as adiantadas), e as
+        paginas com outro filtro (os cartoes, as figurinhas, a tela cheia e o
+        "comparar") de qualquer outra pagina: so as da vez estao a vista (segunda
+        parte do motor, item 4: "largados quando a pessoa troca de pagina"). A
+        miniatura da pagina movida (a marca do tamanho) fica: e de outra pagina de
+        proposito."""
+        if pedido.tipo == _Pedido.PAGINA:
+            return abs(pedido.indice - indice) > PAGINAS_ADIANTADAS
+        return pedido.tipo == _Pedido.COM_FILTRO and pedido.do_motor and pedido.indice != indice
 
     def _achar(self, chave: str) -> _Guardada | None:
         """O que esta guardado com esta chave, com a pagina de verdade posta em
@@ -1269,15 +1306,40 @@ class GerenciadorPrevias(QObject):
 
     def ja_pronta(self, indice: int, dpi: int) -> np.ndarray | None:
         """A prévia da página no estado de agora, se já está guardada; None
-        se não (sem pedir nada)."""
-        guardada = self._achar(self.chave(indice, dpi))
-        return None if guardada is None else guardada.imagem
+        se não (sem pedir nada).
+
+        Noutra resolução que a da página grande (o "Ver de perto", o cartão do
+        filtro da página; segunda parte do motor): a de tamanho real da página
+        grande, se está guardada, diminuída agora (uma redução só, D-1045: nada
+        é desenhado de novo) e guardada com a chave dela."""
+        chave = self.chave(indice, dpi)
+        guardada = self._achar(chave)
+        if guardada is not None:
+            return guardada.imagem
+        if dpi == self.dpi_da_tela or not 0 <= indice < len(self.projeto.paginas):
+            return None
+        grande = self._de_verdade(self.chave(indice, self.dpi_da_tela))
+        real, da_tela = self._em_tamanho_real.get(grande), self._cache.get(grande)
+        if real is None or da_tela is None:
+            return None
+        img = diminuir(real, self.projeto.qualidade_dpi, dpi)
+        self._cache[chave] = _Guardada(indice, img, None, da_tela.impressao, self._volta,
+                                       (_Pedido.PAGINA, dpi, None, False))
+        self._enxugar()
+        return img
 
     def pegar(self, indice: int, dpi: int) -> np.ndarray | None:
-        """Devolve na hora se estiver guardada; senao pede e devolve None."""
+        """Devolve na hora se estiver guardada; senao pede e devolve None. Noutra
+        resolucao que a da pagina grande, o que se pede e a pagina grande (e a de
+        tamanho real dela): ja_pronta a diminui quando chegar."""
         img = self.ja_pronta(indice, dpi)
         if img is None:
-            self.pedir(indice, dpi)
+            if dpi == self.dpi_da_tela:
+                self.pedir(indice, dpi)
+            elif self.ja_pronta(indice, self.dpi_da_tela) is None:
+                self.pedir(indice, self.dpi_da_tela)
+            else:
+                self.em_tamanho_real(indice)       # so a de tamanho real saiu da memoria
         return img
 
     def em_tamanho_real(self, indice: int, pedir: bool = True) -> np.ndarray | None:
@@ -1361,8 +1423,11 @@ class GerenciadorPrevias(QObject):
         ele esta andando. Nunca dois desenhos da mesma pagina ao mesmo tempo."""
         if len(self._andando) >= DESENHOS_JUNTOS:
             return None
-        ocupadas = {p.indice for p in self._andando if p.tipo == _Pedido.PAGINA}
-        livres = [p for p in self._fila if p.tipo != _Pedido.PAGINA or p.indice not in ocupadas]
+        # um desenho do motor por pagina de cada vez (a pagina e os cartoes dela):
+        # os guardados da pagina da vez sao de um fio so, e o cartao espera a
+        # pagina grande (segunda parte, item 4: "sempre depois da página grande")
+        ocupadas = {p.indice for p in self._andando if p.do_motor}
+        livres = [p for p in self._fila if not p.do_motor or p.indice not in ocupadas]
         if not livres:
             return None
         maior = max(p.prioridade for p in livres)
@@ -1386,17 +1451,16 @@ class GerenciadorPrevias(QObject):
     def _comecar(self, pedido: _Pedido) -> None:
         """Poe o desenho num fio de fundo."""
         self._andando.append(pedido)
-        do_motor = pedido.tipo == _Pedido.PAGINA and self._do_motor(pedido.dpi)
         self._pool.start(_TarefaPrevia(
             pedido.chave, self.caminho_pdf, self.projeto, pedido.indice, pedido.dpi, self._sinais, pedido,
-            dpi_do_desenho=self.projeto.qualidade_dpi if do_motor else None))
+            dpi_do_desenho=self.projeto.qualidade_dpi if pedido.do_motor else None))
 
     def _chave_de_agora(self, pedido: _Pedido) -> str:
         """A chave que este pedido teria se fosse feito agora."""
         if pedido.tipo == _Pedido.PAGINA:
             return self.chave(pedido.indice, pedido.dpi)
         if pedido.tipo == _Pedido.COM_FILTRO:
-            return self.chave_com_filtro(pedido.indice, pedido.dpi, pedido.filtro)
+            return self.chave_com_filtro(pedido.indice, pedido.dpi, pedido.filtro, pedido.no_tamanho_da_tela)
         if pedido.tipo == _Pedido.RECORTE:
             return self.chave_para_recorte(pedido.indice, pedido.dpi)
         return pedido.chave                    # a folha crua: o giro esta no pedido
@@ -1417,8 +1481,7 @@ class GerenciadorPrevias(QObject):
         self._pedidas[chave] = pedido
         pedido.foto = Fotografia(self.projeto, pedido.indice)
         pedido.impressao = self._impressao(pedido.indice)
-        if (pedido.tipo == _Pedido.PAGINA and self._do_motor(pedido.dpi)
-                and pedido.indice == self._pagina_da_vez):
+        if pedido.do_motor and pedido.indice == self._pagina_da_vez:
             pedido.guardados = self._guardados
         return True
 
@@ -1453,7 +1516,8 @@ class GerenciadorPrevias(QObject):
         velha = self._cache.pop(depois, None)
         if velha is not None and velha.deixou is not None and desenho.deixou is not None:
             desenho.deixou.lembrar_dos_avisos(velha.deixou)
-        guardada = _Guardada(pedido.indice, desenho.imagem, desenho.deixou, pedido.impressao, self._volta)
+        guardada = _Guardada(pedido.indice, desenho.imagem, desenho.deixou, pedido.impressao, self._volta,
+                             (pedido.tipo, pedido.dpi, pedido.filtro, pedido.no_tamanho_da_tela))
         self._cache[depois] = guardada
         if desenho.em_tamanho_real is not None:
             self._em_tamanho_real[depois] = desenho.em_tamanho_real
@@ -1475,13 +1539,37 @@ class GerenciadorPrevias(QObject):
         self._cache.pop(antes, None)
         self._em_tamanho_real.pop(antes, None)
 
+    def _de_agora(self, chave: str) -> bool:
+        """A imagem guardada com esta chave e da pagina da vez, como ela esta
+        agora (a pagina grande, o "Ver de perto", um cartao...)?"""
+        guardada = self._cache.get(chave)
+        if guardada is None or guardada.indice != self._pagina_da_vez or not guardada.qual:
+            return False
+        tipo, dpi, filtro, no_tamanho_da_tela = guardada.qual
+        if tipo == _Pedido.PAGINA:
+            agora = self.chave(guardada.indice, dpi)
+        elif tipo == _Pedido.COM_FILTRO:
+            agora = self.chave_com_filtro(guardada.indice, dpi, filtro, no_tamanho_da_tela)
+        else:
+            return False
+        return self._de_verdade(agora) == chave
+
     def _enxugar(self) -> None:
         """Fica dentro de LIMITE_DE_MEMORIA_MB: saem as de tamanho real mais
-        antigas, depois as outras mais antigas. A da pagina da vez, como ela esta
-        agora, nunca (as dos estados por onde ela passou, sim: a regua deixa uma
-        por posicao)."""
-        da_vez = (None if self._pagina_da_vez is None
-                  else self._de_verdade(self.chave(self._pagina_da_vez, self.dpi_da_tela)))
+        antigas, depois as outras mais antigas. As da pagina da vez, como ela esta
+        agora (a pagina grande e a de tamanho real dela, o "Ver de perto", os
+        cartoes, a tela cheia...), nunca: as dos estados por onde ela passou, sim (a
+        regua deixa uma por posicao).
+
+        Conserto da segunda parte do motor (15/12/2026; bug achado ao medir, na
+        Graduale 221 com a tela cheia dos filtros aberta): ate aqui so a pagina
+        grande da vez ficava. Numa pagina muito grande, so ela, a de tamanho real e
+        os guardados passam do limite: a imagem com outro filtro saia da memoria
+        logo que chegava, a tela a pedia de novo, e o programa ficava desenhando sem
+        parar (tests/test_motor_da_previa_parte2.py, "nao sai da memoria"). Uma
+        pagina so pode passar do limite: o que ela mostra. Arriscado: voltar a
+        deixar sair o que a pagina da vez mostra."""
+        de_agora = {c for c in self._cache if self._de_agora(c)}
         total = (sum(g.imagem.nbytes for g in self._cache.values())
                  + sum(i.nbytes for i in self._em_tamanho_real.values())
                  + (self._guardados.bytes() if self._guardados is not None else 0))
@@ -1490,7 +1578,7 @@ class GerenciadorPrevias(QObject):
             for chave in list(onde):
                 if total <= LIMITE_DE_MEMORIA_MB * 1024 * 1024:
                     break
-                if chave != da_vez:
+                if chave not in de_agora:
                     total -= peso(onde.pop(chave))
         for chave in [c for c in self._em_tamanho_real if c not in self._cache]:
             del self._em_tamanho_real[chave]
@@ -1510,23 +1598,45 @@ class GerenciadorPrevias(QObject):
 
     # a pagina com outro filtro (item 1.1)
 
-    def chave_com_filtro(self, indice: int, dpi: int, filtro: str) -> str:
+    def chave_com_filtro(self, indice: int, dpi: int, filtro: str, no_tamanho_da_tela: bool = False) -> str:
         """Chave da pagina desenhada com `filtro` sem muda-la (ver
         pegar_com_filtro). Diferente da chave da previa normal de proposito:
-        a previa normal acerta os avisos da pagina, esta e de uma copia."""
-        return f"{indice}:com:{self.chave(indice, dpi, filtro)}"
+        a previa normal acerta os avisos da pagina, esta e de uma copia. A marca
+        do tamanho (_Pedido.no_tamanho_da_tela) entra na chave: e outra imagem."""
+        if not no_tamanho_da_tela:
+            return f"{indice}:com:{self.chave(indice, dpi, filtro)}"
+        chave = f"{indice}:com-na-tela:{self.chave(indice, dpi, filtro)}"
+        if 0 <= indice < len(self.projeto.paginas) and desentortar_scantailor.ligado(self.projeto.paginas[indice]):
+            # item 2.12 (resposta P6, 23/10): no desenho pequeno a pagina sai sem
+            # desentortar ate a medida existir (o do motor a mede ao desenhar)
+            chave += f":{estado_do_desentortar(self.projeto, self.projeto.paginas[indice])}"
+        return chave
 
-    def pegar_com_filtro(self, indice: int, dpi: int, filtro: str) -> np.ndarray | None:
-        """A pagina como sairia com `filtro` (core.pipeline.renderizar_com_filtro).
-
-        Item 1.1: e o cartao "Tirar o fundo" e o "comparar" da tela ampliada
-        - o resultado de verdade do core/camadas.py. Mesmo jeito de `pegar`:
-        devolve na hora se estiver guardada; senao pede, devolve None, e o
-        sinal `pronta` avisa quando chegar (com chave_com_filtro)."""
+    def pegar_com_filtro(self, indice: int, dpi: int, filtro: str,
+                         no_tamanho_da_tela: bool = False) -> np.ndarray | None:
+        """A pagina como sairia se a pessoa escolhesse `filtro`, mostrada em `dpi`
+        (core.pipeline.renderizar_com_filtro, sem mudar a pagina): os cartoes e as
+        figurinhas do Filtro, a tela cheia dos filtros e o "comparar" do "Ver de
+        perto". Do motor (segunda parte, 15/12/2026): desenhada na resolucao do PDF
+        e diminuida; com o filtro que a pagina ja tem, e a propria pagina (pegar,
+        sem outro desenho). `no_tamanho_da_tela`: a marca do tamanho (ver _Pedido;
+        so o antes do "antes / depois" e a miniatura da pagina movida).
+        Mesmo jeito de `pegar`: devolve na hora se estiver guardada; senao pede,
+        devolve None, e o sinal `pronta` avisa quando chegar (com
+        chave_com_filtro, ou a chave da pagina)."""
+        if not no_tamanho_da_tela and self.chave(indice, dpi, filtro) == self.chave(indice, dpi):
+            return self.pegar(indice, dpi)
         prioridade = PRIORIDADE_DOS_CARTOES if indice == self._pagina_da_vez else PRIORIDADE_ADIANTADA
-        return self._pegar_outra(_Pedido(self.chave_com_filtro(indice, dpi, filtro), _Pedido.COM_FILTRO,
-                                         indice, dpi, prioridade, filtro=filtro),
+        return self._pegar_outra(_Pedido(self.chave_com_filtro(indice, dpi, filtro, no_tamanho_da_tela),
+                                         _Pedido.COM_FILTRO, indice, dpi, prioridade, filtro=filtro,
+                                         no_tamanho_da_tela=no_tamanho_da_tela),
                                  len(self.projeto.paginas))
+
+    def pendente(self, indice: int, dpi: int) -> bool:
+        """Algum desenho da pagina `indice` mostrado em `dpi` (a pagina, ou ela com
+        outro filtro) esta pedido ou sendo feito? (a bolinha da pagina enquanto os
+        cartoes nao chegam, D-1046)"""
+        return any(p.indice == indice and p.dpi == dpi and p.do_motor for p in self._pedidas.values())
 
     # a imagem para ajustar o recorte (aba Bordas)
 

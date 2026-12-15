@@ -59,7 +59,7 @@ from core.filtros import MAGICO_PRO, MELHORAR, NOMES_AMIGAVEIS, ORIGINAL, PRETO_
 from tests.test_decisoes_9b2 import app, janela, pasta  # noqa: F401, E402 - fixtures
 from tests.test_decisoes_motor_da_previa import (  # noqa: F401, E402 - fixtures e ajudas
     CLARO_NO_ESCURO, _caixinhas_a_vista, _escolher_o_filtro, livro_das_caixinhas, tela)
-from tests.test_motor_da_previa import _paginas_do_pdf  # noqa: E402
+from tests.test_motor_da_previa import _paginas_do_pdf, pdf  # noqa: F401, E402 - ajuda e fixture
 from tests.test_motor_da_previa_na_tela import _numpy  # noqa: E402
 
 FILTROS = [PRETO_E_BRANCO, MELHORAR, MAGICO_PRO]
@@ -458,3 +458,39 @@ def test_tem_que_barrar_lugar_15_o_caderno_em_tela_cheia_e_feito_das_paginas_do_
     esperada = _numpy(QPixmap.fromImage(numpy_para_qimage(frente_do_pdf)).scaled(
         mostrada.shape[1], mostrada.shape[0], Qt.KeepAspectRatio, Qt.SmoothTransformation))
     _conferir(("lugar 15, o caderno em tela cheia, a frente", filtro, mostrada, esperada))
+
+
+# --- o conserto achado ao medir: a imagem da página da vez não sai da memória ao chegar ------------------------------
+
+def test_tem_que_barrar_a_pagina_da_vez_com_outro_filtro_nao_sai_da_memoria_ao_chegar(app, pdf, monkeypatch):  # noqa: F811
+    """Bug achado em 15/12/2026, ao medir o "antes" desta parte (Graduale 221, "Filtros em tela cheia" aberta): o
+    programa ficou desenhando a mesma página sem parar. Causa (ui/tarefas.GerenciadorPrevias._enxugar): acima do limite de
+    memória, só a página grande da vez ficava; numa página muito grande, ela, a de tamanho real e os guardados já passam do
+    limite, e a página com outro filtro saía da memória logo que chegava; a tela a pedia de novo, e de novo. Aqui o limite
+    é posto em 1 MB (o mesmo que uma página enorme): a imagem que chega tem de ficar, e não pode ser pedida de novo. Falha
+    no código de partida (`62d3f5cc`)."""
+    import ui.tarefas as T
+    from tests.test_motor_da_previa import _projeto
+    from ui.tarefas import GerenciadorPrevias
+
+    monkeypatch.setattr(T, "LIMITE_DE_MEMORIA_MB", 1)
+    projeto = _projeto(pdf, MELHORAR)
+    previas = GerenciadorPrevias(pdf, projeto)
+    desenhos = []
+    comecar = previas._comecar
+    previas._comecar = lambda pedido: (desenhos.append((pedido.tipo, pedido.dpi, pedido.filtro)), comecar(pedido))[1]
+    chegaram = []
+    previas.pronta.connect(lambda chave, img: chegaram.append(chave))
+    try:
+        previas.olhar(0)
+        previas.pegar(0, previas.dpi_da_tela)
+        _esperar(lambda: previas.ja_pronta(0, previas.dpi_da_tela) is not None, "a página grande")
+        assert previas.pegar_com_filtro(0, 150, PRETO_E_BRANCO) is None
+        _esperar(lambda: previas.chave_com_filtro(0, 150, PRETO_E_BRANCO) in chegaram, "a página no Preto e branco")
+        antes = len(desenhos)
+        assert previas.pegar_com_filtro(0, 150, PRETO_E_BRANCO) is not None, (
+            "a página da vez no Preto e branco saiu da memória logo que chegou (a tela a pediria de novo, sem parar)")
+        assert len(desenhos) == antes, f"a página foi pedida de novo: {desenhos[antes:]}"
+        assert previas.ja_pronta(0, previas.dpi_da_tela) is not None, "a página grande da vez saiu da memória"
+    finally:
+        previas.parar()
