@@ -1095,3 +1095,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 15/12/2026 | **A versão 1.2.0 vai ao Kaique sem a rodada inteira dos testes no PC, só desta vez (D-1068).** Ele: "não precisa rodar, me da o instalador" | chat | Samuel |
 | 15/12/2026 | **A 1.2.0 é publicada no GitHub, para o programa do Kaique avisar da atualização (D-1069).** Ele: "pode publicar, para poder atualizar" | chat | Samuel |
 | 15/12/2026 | **No conserto da trava, imagem antiga guardada no projeto nunca é cobrada; o resto continua pela data, como hoje (D-1070).** Ele: "pode mandar" | chat | Samuel |
+| 15/12/2026 | **Um conferente novo testa a primeira parte da prévia usando o programa como o Kaique, com o mouse, restaurando cópias dos livros verdadeiros; a segunda parte espera (D-1072).** Ele: "é só usar copias dos livros verdadeiros, ele vai usar o app, como se ele estivesse querendo realmente restaurar cada livro," | chat | Samuel |
