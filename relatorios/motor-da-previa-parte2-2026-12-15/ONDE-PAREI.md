@@ -10,11 +10,11 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
 - [x] 1. Medir antes e escrever o caminho. O caminho está abaixo; os números, em "O tempo e a memória, antes".
 - [x] 2. A prova que falha hoje: `tests/test_motor_da_previa_parte2.py`, 28 testes, os 28 falham no código de partida,
   cada um dizendo o lugar, o filtro e a diferença (saída abaixo, em "Testes").
-- [ ] 3. O "Ver de perto", o "comparar" dele e os filtros em tela cheia pela função única.
-- [ ] 4. Os cartões e as figurinhas do Filtro pela função única.
-- [ ] 5. O depois do Automático, a tela cheia e o "comparar" dele, e o caderno.
-- [ ] 6. A prova cobra os 15 lugares.
-- [ ] 7. Medir depois e apagar o código sem uso.
+- [x] 3. O "Ver de perto", o "comparar" dele e os filtros em tela cheia pela função única (`447f5c0e`).
+- [x] 4. Os cartões e as figurinhas do Filtro pela função única (`a85d42b4`).
+- [x] 5. O depois do Automático, a tela cheia e o "comparar" dele, e o caderno (`39bb7377`).
+- [x] 6. A prova cobra os 15 lugares (`bc5cf5e4`).
+- [ ] 7. Medir depois e apagar o código sem uso. **Parei antes: 23 testes antigos quebram (lista abaixo).**
 - [ ] 8. Conferir tudo e entregar.
 
 ## O que li
@@ -202,14 +202,79 @@ Memória máxima do processo: 2.720 a 2.736 MB (grupo dos filtros), 2.692 a 2.69
 - O lugar 12 (a tela cheia do Automático) e o 15 (o caderno em tela cheia) mostram as mesmas imagens do 11 e do 14, sem
   conta própria: não foram medidos à parte.
 
-## Testes antigos que devem quebrar
+## Os testes depois dos itens 3 a 6
 
-Ainda não mexi no programa, então nenhum quebrou. Pela leitura, quando os lugares passarem ao motor, uns 15 testes
-antigos que comparam esses lugares com o desenho pequeno de hoje devem quebrar (em
-`test_decisoes_automatico_ver_como_fica.py`, `test_misto_consertos.py`, `test_filtros_tela_cheia.py`,
-`test_tirar_fundo_no_programa.py`, `test_decisoes_automatico_margens_no_depois.py`, `test_decisoes_previa_dividida.py`,
-`test_decisoes_gravuras_cinza.py`, `test_graves_d648_cartoes_da_tela_cheia.py`, `test_girar_cartoes_e_previas.py`). A
-lista exata, pelo nome e com o porquê, sai quando eu mexer e rodar: aí eu paro e a trago (ordem, "Não pode mexer" 5).
+- `tests/test_motor_da_previa_parte2.py` no código novo: **29 passam** (os 28 dos lugares e o do conserto da memória).
+- "Falha na partida" (`python -m regras_dos_agentes falha-na-partida --partida 62d3f5cc`, no PC): os 14 "tem que
+  barrar" falham no código de partida por uma conferência ("FALHA NA PARTIDA: PASSOU"). O teste do conserto da memória
+  falha lá também.
+- **GitHub, rodada 49638373719** (commit `39bb7377`, partida `62d3f5cc`): porteiro, "Falha na partida" e botões
+  passaram; as partes 2, 3 e 5 da suíte falharam, com os testes antigos abaixo.
+- No PC, um arquivo por vez, 31 arquivos de teste ao redor (`_tmp/antigos/`): só falham os da lista abaixo.
+
+## Testes antigos que quebram (a lista exata)
+
+**Nenhum foi mexido.** 23 testes (contando cada variação), em 8 arquivos. A coluna "onde" diz em que computador ele
+falhou; os do grupo E dependem da hora em que o cartão termina, por isso cada computador pegou uma parte.
+
+**A. Comparam o lugar com o desenho pequeno de antes** (a resolução, ou a conta, que saiu de propósito). Mudança
+proposta: comparar com a página do PDF diminuída, como a prova da primeira parte já faz (`_do_pdf_diminuida`).
+
+| teste | o que ele compara hoje | onde |
+|---|---|---|
+| `test_filtros_tela_cheia.py::test_a_pagina_da_tela_cheia_e_a_que_sai` | a tela cheia com o desenho a 150 | PC e GitHub |
+| `test_filtros_tela_cheia.py::test_ajuste_mexido_mostra_a_pagina_como_sai` | idem, com o ajuste mexido | PC e GitHub |
+| `test_tirar_fundo_no_programa.py::test_cartao_mostra_o_fundo_tirado_de_verdade` | o cartão "Tirar o fundo" com o desenho a 70 | PC e GitHub |
+| `test_tirar_fundo_no_programa.py::test_ampliada_tem_o_filtro_e_o_comparar_de_verdade` | o "comparar" do "Ver de perto" com o desenho a 220 | PC e GitHub |
+| `test_decisoes_automatico_ver_como_fica.py::test_d577_o_depois_bate_com_o_rodar_de_verdade` | o depois com o desenho a 180 (até o tamanho difere em 1 ponto) | PC e GitHub |
+| `test_decisoes_automatico_ver_como_fica.py::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado` | a página como está no livro com o desenho a 180 | PC e GitHub |
+| `test_decisoes_automatico_margens_no_depois.py::test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf` | o depois com margens com o desenho a 180 | PC e GitHub |
+| `test_decisoes_automatico_margens_no_depois.py::test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas` | idem, a página como está | PC e GitHub |
+| `test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo` | o cartão do Preto e branco com "Só as letras" com o desenho a 110 | PC e GitHub |
+
+**B. Cobram o jeito velho dos cartões** (a conta simples e o desvio do "Só as letras", que a ordem manda tirar).
+Mudança proposta: cobrar que cada cartão seja a página do PDF com o filtro dele (o que `test_motor_da_previa_parte2.py`
+já cobra); o que eles queriam proteger (o cartão do Preto e branco mostra o "Só as letras"; com a página no Preto e
+branco o cartão é a própria página, sem outro desenho) continua valendo e entra na nova cobrança.
+
+| teste | o que ele cobra hoje | onde |
+|---|---|---|
+| `test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa` | o cartão pedido a 110 pelo desvio do Misto | PC e GitHub |
+| `test_misto_consertos.py::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro` | sem "Só as letras", o cartão é o filtro puro (a conta simples) | PC e GitHub |
+| `test_misto_consertos.py::test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa` | conta os pedidos de "página com outro filtro"; o atalho "é a própria página" agora fica dentro dessa função, que o teste troca | PC e GitHub |
+
+**C. A folha dupla do teste tem as duas metades iguais.** O livro de teste põe a mesma página duas vezes lado a lado; a
+180 por polegada as metades saíam um ponto diferentes, e o teste cobra que sejam diferentes. Desenhadas na resolução do
+PDF e diminuídas, saem iguais. Mudança proposta: pôr duas páginas diferentes na folha dupla do teste.
+
+| teste | onde |
+|---|---|
+| `test_decisoes_previa_dividida.py::test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas` | PC e GitHub |
+| `test_decisoes_previa_dividida.py::test_d614_tela_cheia_e_comparar_mostram_a_mesma_metade` | PC e GitHub |
+
+**D. No Automático sem etapa (ou no Original), cobram o antes e o depois iguais ponto por ponto.** O antes é a folha
+crua aberta a 180 (fica como está, ordem); o depois agora é a página do PDF diminuída a 180. A olho são a mesma imagem;
+ponto por ponto, não (e o tamanho pode diferir em 1 ponto). É a pergunta 2.
+
+| teste | onde |
+|---|---|
+| `test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes` | PC |
+| `test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta` | PC e GitHub |
+| `test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo` | PC e GitHub |
+
+**E. Cobram que a gravura não seja procurada antes de escolher o filtro, nem fora da página escolhida.** Os cartões
+agora são a página de verdade com cada filtro, e o Preto e branco, o Melhorar e o Mágico pro procuram a gravura
+(D-659, D-668): com os cartões à vista, a página da vez é procurada, numa cópia, antes de a pessoa escolher. A página
+de verdade não fica marcada e nenhuma outra página é lida. É a pergunta 1.
+
+| teste | onde |
+|---|---|
+| `test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada` | GitHub |
+| `test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0]` | PC e GitHub |
+| `test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1]` | PC |
+| `test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-melhorar]` | GitHub |
+| `test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-magico_pro]` | GitHub |
+| `test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-...]` | GitHub |
 
 ## As respostas da gerente (15/12/2026)
 
@@ -224,4 +289,31 @@ lista exata, pelo nome e com o porquê, sai quando eu mexer e rodar: aí eu paro
 
 ## Perguntas para o Samuel
 
-Nenhuma aberta (as três de 15/12 foram respondidas pela gerente, acima).
+Parei no item 7. Antes de qualquer teste antigo ser tocado, a lista acima vai ao Samuel (ordem, "Não pode mexer" 5).
+
+**1. Os cartões dos filtros procuram a gravura na página em que você está (grupo E).** Na ferramenta Filtro e no painel
+"Filtro da página", cada cartão agora mostra a página como sai no PDF com aquele filtro. No Preto e branco, no
+Melhorar e no Mágico pro, sair como no PDF inclui procurar a gravura para não estragá-la. Então, com os cartões à
+vista, o programa procura a gravura na página em que você está, antes de você escolher um filtro. Isso é feito numa
+cópia: a página não fica marcada, e nenhuma outra página é lida. Você tinha dito (09/11): "ele vai procurar só naquela
+pagina se eu optar para que ele faça aquele ajuste em varias paginas ai sim o programa vai ler as outras paginas".
+O que você escolhe:
+- A. Os cartões procuram, só na página em que você está (como acima). Cada cartão fica igual ao PDF; os cartões demoram
+  um pouco mais (a procura leva cerca de 1 segundo). Os seis testes do grupo E passam a cobrar isso: nenhuma outra
+  página lida e a página de verdade sem marcar antes da escolha.
+- B. Os cartões não procuram. Onde há gravura, o cartão pode mostrar outra coisa que o PDF (o defeito que esta parte
+  conserta), só nos cartões.
+Sugestão: A. Nada muda no PDF nem no que fica gravado na página.
+
+**2. O antes e o depois do Automático, sem nenhuma etapa marcada (grupo D).** O antes continua a folha como veio (como
+você pediu em 30/10). O depois agora é a página do PDF, diminuída. Sem nenhuma etapa marcada, os dois são a mesma
+página a olho, mas não ponto por ponto (um é aberto pequeno, o outro diminuído). O que você escolhe:
+- A. Os três testes passam a cobrar "iguais a olho" (diferença média abaixo de 1 tom), e o antes fica como está.
+- B. O antes também passa a ser aberto no tamanho do PDF e diminuído: continua sem filtro, sem cortar, sem nada, e os
+  testes ficam como estão; o antes fica um pouco mais lento de aparecer, uma vez por página.
+Sugestão: A, que é o que a ordem manda ("o antes do Automático fica como está").
+
+**3. Os grupos A, B e C** (14 testes): a mudança proposta está em cada grupo. Nenhum deles muda o que o programa faz; eles
+comparavam com o desenho pequeno, a conta simples ou o livro de teste. Peço o "pode" para os três grupos.
+
+Sem print ainda: se a gerente levar ao Samuel, faço os prints (escondidos) antes.
