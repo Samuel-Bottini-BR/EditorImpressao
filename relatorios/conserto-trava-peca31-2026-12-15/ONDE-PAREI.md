@@ -54,7 +54,12 @@ nova que o agente não abriu continua recusada.
 
 ## Plano (copiado da ordem)
 1. **O teste que acusa o defeito.** — FEITO (nomes da resposta 3).
-2. **O conserto.** — em andamento (D-1070).
+2. **O conserto.** — FEITO (D-1065, D-1070): `imagens_do_antes_e_depois` recebe também `guardadas`, os arquivos de
+   `relatorios/conferir` guardados no git no commit de partida (`git.arquivos_do_commit`), e os tira da conta; a data
+   continua para o resto (`_hora_em_que_nasceu`, `hora_do_commit`). Comentário de `PASTA_DO_ANTES_E_DEPOIS` e explicação
+   do alto acertados. `arquivos_da_pasta_no_commit` não serve: ela só lista os arquivos direto na pasta, sem descer, e
+   as imagens estão todas em subpastas (`relatorios/conferir/<trabalho>/.../x.png`): devolve 0 de 536 na partida.
+   Saída: `.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q` → `7 passed in 16.09s`.
 3. **A prova na entrega de verdade.** — não começado.
 4. **Conferir tudo e entregar.** — não começado.
 
