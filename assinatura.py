@@ -213,13 +213,14 @@ class VersaoAssinada:
     """O que o arquivo .assinatura de uma versao afirma."""
 
     pacote: str      # o ID do pacote do Velopack (versao.ID_DO_PACOTE)
-    versao: str      # "1.2.0"
-    arquivo: str     # "<ID_DO_PACOTE>-1.2.0-full.nupkg"
+    versao: str      # a versao, tres numeros (a de versao.VERSAO); sem exemplo escrito, porque o teste da D-714
+                     # acusa o numero da versao escrito fora do versao.py
+    arquivo: str     # "<ID_DO_PACOTE>-<versao>-full.nupkg"
     sha256: str      # soma do arquivo, em hexadecimal minusculo
 
 
 def nome_do_arquivo_da_assinatura(pacote: str, versao: str) -> str:
-    """'<pacote>-1.2.0.assinatura': o nome publicado ao lado do pacote."""
+    """'<pacote>-<versao>.assinatura': o nome publicado ao lado do pacote."""
     return f"{pacote}-{versao}.assinatura"
 
 
