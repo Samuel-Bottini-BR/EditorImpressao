@@ -60,7 +60,8 @@ nova que o agente não abriu continua recusada.
    do alto acertados. `arquivos_da_pasta_no_commit` não serve: ela só lista os arquivos direto na pasta, sem descer, e
    as imagens estão todas em subpastas (`relatorios/conferir/<trabalho>/.../x.png`): devolve 0 de 536 na partida.
    Saída: `.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q` → `7 passed in 16.09s`.
-3. **A prova na entrega de verdade.** — não começado.
+3. **A prova na entrega de verdade.** — PARADO (pergunta 4 abaixo): o comando precisa citar a ordem da prévia na pasta
+   principal, e a trava barra todo comando do agente que cita a pasta principal (conferência 29).
 4. **Conferir tudo e entregar.** — não começado.
 
 ## Item 1: os dois testes, rodados no código da partida
@@ -156,10 +157,36 @@ prefixos, `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (a r
 antes e depois, como a ordem pede). Os dois nomes ficam ao lado de um par fora do costume "tem que barrar / não pode
 barrar" (D-957); por isso pergunto antes.
 
+### Pergunta 4 (técnica, para a gerente): o item 3 precisa da pasta principal, que a trava não me deixa citar
+O item 3 manda rodar a trava (`entregar`) na ordem da prévia, `ORDEM-parte1-continuacao4.md`, com o código da minha
+cópia. Tentei dos dois jeitos:
+- **Citando a ordem na pasta principal** (o único jeito de a trava ler a ordem de verdade, com as marcas "Pode" e
+  "Aberta"): o gancho barrou o meu comando antes de rodar: "Trava, conferência 29: o comando do agente cita a pasta
+  principal fora da cópia dele (.../relatorios/motor-da-previa-2026-12-12/). o agente trabalha só na cópia da ordem
+  dele; ler, com as ferramentas de ler (D-991)." Contornar a conferência 29 (montar o caminho dentro do Python, por
+  exemplo) seria desligar uma proteção para passar; não fiz.
+- **Citando a cópia da ordem que está na minha cópia** (cwd e `PYTHONPATH` na minha cópia): a trava recusa por outro
+  motivo, sem chegar a valer como prova da peça 31, e não escreve nada (saída 2, `git status` limpo):
+  ```
+  Trava, conferência 1: a ordem tem de estar numa pasta de trabalho dentro de relatorios/ da pasta principal (D:\programas\EditorImpressao).
+  Trava, conferência 21: a ordem não tem a marca do "pode". rode o comando pode da trava.
+  ```
+Além disso, se todas as peças passassem, o comando escreveria a marca "Entregue" na ordem da prévia e a lista "ao
+redor" na pasta dela, as duas na pasta principal (`chamador.escrever_marca` e `__main__.gravar_ao_redor`), fora da
+minha cópia.
+
+Sugestão: a gerente roda o item 3 ela mesma. O Python carrega o código da pasta de onde roda, então: com a pasta atual
+na minha cópia (`.claude\worktrees\conserto-trava-peca31`), rodar `python -m regras_dos_agentes.trava entregar
+<caminho inteiro da ordem da prévia na pasta principal>`. Se passar, a trava escreve a marca "Entregue" na ordem da
+prévia e a lista "ao redor": a gerente decide se guarda ou desfaz. Depois me retoma para o item 4 (ou me manda seguir
+o item 4 já, enquanto ela roda o 3).
+
 ## Decisões procuradas antes de cada pergunta
 - Pergunta 1: D-1003 (a regra das imagens abertas), D-1035 (a volta 4, que trouxe as imagens do antes e depois e o
   teste "as de antes da partida não contam"), D-605 (teste antigo não muda), D-1065 (o pedido). Nenhuma diz o que fazer
   com as sobras de outro trabalho quando a data sai.
+- Pergunta 4: D-991 (o agente trabalha só na sua cópia; a conferência 29), D-964 (a trava escreve a marca, a gerente
+  guarda). A ordem não diz como rodar o item 3 sem citar a pasta principal.
 - Pergunta 3: D-957 (o par "tem que barrar / não pode barrar"), D-1007 (o teste do conserto falha na partida). Nenhuma
   trata o conserto de uma recusa indevida (falso alarme), em que o teste que falha na partida é um "não pode barrar".
 
