@@ -1,0 +1,45 @@
+# Testes afetados e o que está ao redor
+
+Versão: b8bb04e300bcfe7a893721c8e879a26843cc675e (partida 61e86dcb3299da3c47c7d40ca40abd4101d40be9)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/motor-da-previa-2026-12-12/ONDE-PAREI.md
+- relatorios/motor-da-previa-2026-12-12/parte1.html
+- relatorios/motor-da-previa-2026-12-12/parte1.md
+- relatorios/motor-da-previa-2026-12-12/parte1.pdf
+- relatorios/motor-da-previa-2026-12-12/parte1/atraso_do_mover.py
+- relatorios/motor-da-previa-2026-12-12/parte1/prova_da_trava.py
+- tests/test_decisoes_mover.py
+- tests/test_trava_ganchos_para_ligar.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- tests/test_bug_04_11_pincel_tamanho.py
+- tests/test_decisoes_antes_depois_da_ferramenta.py
+- tests/test_decisoes_d622_clicar_fora.py
+- tests/test_decisoes_ferramentas_antes_depois.py
+- tests/test_decisoes_ferramentas_lado.py
+- tests/test_decisoes_mover.py
+- tests/test_decisoes_mover_lado.py
+- tests/test_decisoes_par_escolhe_e_arrasta.py
+- tests/test_decisoes_tamanho_no_par.py
+- tests/test_decisoes_tira_marca_a_tela.py
+- tests/test_decisoes_tira_numero_real.py
+- tests/test_trava_ganchos_para_ligar.py
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/motor-da-previa-2026-12-12/parte1/atraso_do_mover.py::(no corpo do arquivo, linha 85)
+- relatorios/motor-da-previa-2026-12-12/parte1/atraso_do_mover.py::main
+- relatorios/motor-da-previa-2026-12-12/parte1/atraso_do_mover.py::pytest_collection_finish
+- relatorios/motor-da-previa-2026-12-12/parte1/prova_da_trava.py::(no corpo do arquivo, linha 61)
+- relatorios/motor-da-previa-2026-12-12/parte1/prova_da_trava.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- regras_dos_agentes/trava/comum/ordens_que_contam.py::commit_da_ligacao (settings.json)
+- regras_dos_agentes/trava/pecas/c23_aviso_ao_abrir_a_conversa.py::linha (settings.json)
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::_configurar (settings.json)
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::test_nao_pode_barrar_a_configuracao_de_verdade_liga_a_trava (settings.json)
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::test_tem_que_barrar_m3_sem_o_gancho_de_editar_ou_sem_o_write_a_linha_diz_desligada (settings.json)
+- tests/test_trava_c23_aviso_ao_abrir_a_conversa.py::test_tem_que_barrar_sem_gancho_ou_com_comando_que_nao_barra_a_linha_diz_desligada (settings.json)
+- tests/test_trava_comum_ordens_que_contam.py::test_nao_pode_barrar_configuracao_que_nao_e_json_nao_liga (settings.json)
+- tests/test_trava_comum_ordens_que_contam.py::test_tem_que_barrar_a_ordem_antiga_nao_conta_depois_da_ligacao (settings.json)
