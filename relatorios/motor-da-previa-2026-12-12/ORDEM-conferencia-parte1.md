@@ -176,3 +176,5 @@ Completa (D-1072): o programa inteiro, pela janela real.
 O relatório `conferencia-parte1` nos três formatos e a pasta `conferencia-parte1/` com os prints; a resposta à gerente com o
 veredito, a contagem de "igual" e "diferente" e a lista dos problemas novos. Commit "Item N do plano: ..." a cada item e push no
 ramo `conferencia-previa-parte1-2026-12-15`.
+
+**Pode:** 15/12/2026 — D-1076 — texto a25c8c6ccc61 — selo 869e66d7171a
