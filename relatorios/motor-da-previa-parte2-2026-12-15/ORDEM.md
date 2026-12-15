@@ -206,3 +206,5 @@ Completa: um agente novo confere a segunda parte, com ordem e aprovação própr
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte2` nos três formatos; o número e o resultado da
 rodada do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do
 plano: ..." a cada item e push no ramo `motor-da-previa-parte2-2026-12-15`.
+
+**Pode:** 15/12/2026 — D-1077 — texto 9a33e51d9b1b — selo 19786e63e533
