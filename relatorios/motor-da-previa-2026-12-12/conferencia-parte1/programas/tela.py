@@ -312,3 +312,28 @@ def comparar_rodada(prefixo: str, pdf: str, paginas) -> list[dict]:
         print(prefixo, n, r["resultado"], r["pct"], r.get("pct_com_tracos_de_1_ponto"), r["encaixe"],
               r["manchas"][:3], flush=True)
     return out
+
+
+def ir_para_pagina(n: int) -> None:
+    """Página > Ir para a página... (Ctrl+G), como o Kaique: digita o número e Enter."""
+    P.tecla("ctrl", "g")
+    time.sleep(1.0)
+    P.tecla("ctrl", "a")
+    P.escrever(str(n))
+    P.tecla("enter")
+    time.sleep(0.8)
+
+
+def abrir_livro(caminho: str) -> None:
+    """Da tela "Seus livros": "Abrir um PDF novo" (o + do primeiro cartão), digita o caminho na janela do Windows."""
+    P.clicar(146, 220)
+    time.sleep(2.5)
+    jan = [e for e in P.elementos() if e["t"] == "Window" and "Escolha o PDF" in (e["n"] or "")]
+    if not jan:
+        raise RuntimeError("a janela de escolher o PDF não abriu")
+    nome = [e for e in P.elementos() if e["t"] == "Pane" and e["n"] == "Nome:"]
+    x0, y0, x1, y1 = nome[0]["r"]
+    P.clicar(x1 + 250, (y0 + y1) / 2)
+    P.tecla("ctrl", "a")
+    P.escrever(caminho)
+    P.tecla("enter")

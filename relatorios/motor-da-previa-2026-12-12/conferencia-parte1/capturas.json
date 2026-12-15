@@ -2572,7 +2572,8 @@
    785
   ],
   "segundos_ate_parar": 4.7,
-  "hora": "15:05:29"
+  "hora": "15:05:29",
+  "nota": "este print é o do teste do Histórico da régua (sem comparação); o do Girar está em rC-p6-girar"
  },
  "rC-p7-antes": {
   "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rC-p7-antes.png",
@@ -4925,6 +4926,585 @@
    "resultado": "diferente",
    "lado_a_lado": "prints\\rE2-p4-mover.jpg",
    "pdf": "cE2-mover-dividir.pdf"
+  }
+ },
+ "rG-p2-antes-de-voltar": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rG-p2-antes-de-voltar.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 2,
+  "caminho": "",
+  "opcoes": "deitada desde o teste do Girar",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   506,
+   77,
+   1039,
+   785
+  ],
+  "segundos_ate_parar": 3.67,
+  "hora": "15:07:22"
+ },
+ "rG-p6-antes-de-voltar": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rG-p6-antes-de-voltar.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 6,
+  "caminho": "",
+  "opcoes": "deitada desde o teste do Girar",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   230,
+   77,
+   1314,
+   785
+  ],
+  "segundos_ate_parar": 0.99,
+  "hora": "15:07:31"
+ },
+ "rL1-p9": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL1-p9.png",
+  "livro": "Siebmacher",
+  "pagina": 9,
+  "pagina_no_pdf": 8,
+  "caminho": "livro inteiro: Tirar o fundo (pergunta ao abrir), Automático de fábrica, capa e contracapa tiradas do livro",
+  "opcoes": "Tirar o fundo (de fábrica para este livro)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   304,
+   77,
+   1240,
+   785
+  ],
+  "segundos_ate_parar": 1.3,
+  "hora": "15:11:00",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0498,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    936
+   ],
+   "tamanho_pdf": [
+    1250,
+    1653
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9805,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL1-p9.jpg",
+   "pdf": "Siebmacher-restaurado.pdf"
+  }
+ },
+ "rL1-p30": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL1-p30.png",
+  "livro": "Siebmacher",
+  "pagina": 30,
+  "pagina_no_pdf": 29,
+  "caminho": "livro inteiro: Tirar o fundo (pergunta ao abrir), Automático de fábrica, capa e contracapa tiradas do livro",
+  "opcoes": "Melhorar (escolhido só nesta)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   323,
+   77,
+   1223,
+   785
+  ],
+  "segundos_ate_parar": 1.13,
+  "hora": "15:11:16",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.025,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    900
+   ],
+   "tamanho_pdf": [
+    1292,
+    1641
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9708,
+   "escala": 1.0,
+   "desloc": [
+    1,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL1-p30.jpg",
+   "pdf": "Siebmacher-restaurado.pdf"
+  }
+ },
+ "rL1-p70": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL1-p70.png",
+  "livro": "Siebmacher",
+  "pagina": 70,
+  "pagina_no_pdf": 69,
+  "caminho": "livro inteiro: Tirar o fundo (pergunta ao abrir), Automático de fábrica, capa e contracapa tiradas do livro",
+  "opcoes": "Tirar o fundo (de fábrica para este livro)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   315,
+   77,
+   1229,
+   785
+  ],
+  "segundos_ate_parar": 3.29,
+  "hora": "15:11:24",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    914
+   ],
+   "tamanho_pdf": [
+    1307,
+    1686
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9688,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL1-p70.jpg",
+   "pdf": "Siebmacher-restaurado.pdf"
+  }
+ },
+ "rL2-p67": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL2-p67.png",
+  "livro": "Palatino",
+  "pagina": 67,
+  "pagina_no_pdf": 66,
+  "caminho": "livro inteiro: fundo deixado como está, Automático de fábrica, capa e contracapa tiradas do livro, Preto e branco em todas (\"Aplicar em: todas\")",
+  "opcoes": "Preto e branco (o da página 66, posto em todas)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   530,
+   77,
+   1015,
+   785
+  ],
+  "segundos_ate_parar": 1.14,
+  "hora": "15:16:37",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.33,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    485
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9634,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL2-p67.jpg",
+   "pdf": "Palatino-restaurado.pdf"
+  }
+ },
+ "rL2-p66": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL2-p66.png",
+  "livro": "Palatino",
+  "pagina": 66,
+  "pagina_no_pdf": 65,
+  "caminho": "livro inteiro: fundo deixado como está, Automático de fábrica, capa e contracapa tiradas do livro, Preto e branco em todas (\"Aplicar em: todas\")",
+  "opcoes": "Preto e branco (escolhido aqui e posto em todas)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   531,
+   77,
+   1013,
+   785
+  ],
+  "segundos_ate_parar": 1.14,
+  "hora": "15:16:43",
+  "comparacao": {
+   "pct": 0.0012,
+   "pct_com_tracos_de_1_ponto": 0.5641,
+   "pontos": 4,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    482
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9323,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL2-p66.jpg",
+   "pdf": "Palatino-restaurado.pdf"
+  }
+ },
+ "rL2-p5": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL2-p5.png",
+  "livro": "Palatino",
+  "pagina": 5,
+  "pagina_no_pdf": 4,
+  "caminho": "livro inteiro: fundo deixado como está, Automático de fábrica, capa e contracapa tiradas do livro, Preto e branco em todas (\"Aplicar em: todas\")",
+  "opcoes": "Melhorar (trocado só nesta, depois do \"todas\")",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   571,
+   77,
+   974,
+   785
+  ],
+  "segundos_ate_parar": 1.15,
+  "hora": "15:17:00",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0662,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    403
+   ],
+   "tamanho_pdf": [
+    2070,
+    1177
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9683,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL2-p5.jpg",
+   "pdf": "Palatino-restaurado.pdf"
+  }
+ },
+ "rL2-p40": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL2-p40.png",
+  "livro": "Palatino",
+  "pagina": 40,
+  "pagina_no_pdf": 39,
+  "caminho": "livro inteiro: fundo deixado como está, Automático de fábrica, capa e contracapa tiradas do livro, Preto e branco em todas (\"Aplicar em: todas\")",
+  "opcoes": "Preto e branco (do \"todas\")",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   525,
+   77,
+   1019,
+   785
+  ],
+  "segundos_ate_parar": 2.96,
+  "hora": "15:17:08",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.4638,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    494
+   ],
+   "tamanho_pdf": [
+    1835,
+    1279
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9458,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL2-p40.jpg",
+   "pdf": "Palatino-restaurado.pdf"
+  }
+ },
+ "rL3-p35": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL3-p35.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 35,
+  "caminho": "livro inteiro: Automático de fábrica, Mágico pro em todas (\"Aplicar em: todas\")",
+  "opcoes": "Mágico pro (posto em todas a partir da página 35)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   541,
+   77,
+   1004,
+   785
+  ],
+  "segundos_ate_parar": 1.39,
+  "hora": "15:21:01",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0363,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    463
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9918,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL3-p35.jpg",
+   "pdf": "Na-escola-de-Jesus-restaurado.pdf"
+  }
+ },
+ "rL3-p41": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL3-p41.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 41,
+  "pagina_no_pdf": 41,
+  "caminho": "livro inteiro: Automático de fábrica, Mágico pro em todas (\"Aplicar em: todas\")",
+  "opcoes": "Mágico pro (posto em todas a partir da página 35)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   534,
+   77,
+   1010,
+   785
+  ],
+  "segundos_ate_parar": 4.52,
+  "hora": "15:21:12",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0252,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    476
+   ],
+   "tamanho_pdf": [
+    2891,
+    1947
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9885,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL3-p41.jpg",
+   "pdf": "Na-escola-de-Jesus-restaurado.pdf"
+  }
+ },
+ "rL3-p5": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL3-p5.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 5,
+  "pagina_no_pdf": 5,
+  "caminho": "livro inteiro: Automático de fábrica, Mágico pro em todas (\"Aplicar em: todas\")",
+  "opcoes": "Mágico pro (posto em todas a partir da página 35)",
+  "vista": [
+   56,
+   77,
+   1490,
+   773
+  ],
+  "caixa": [
+   554,
+   77,
+   990,
+   773
+  ],
+  "segundos_ate_parar": 4.29,
+  "hora": "15:21:22",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0732,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    696,
+    436
+   ],
+   "tamanho_pdf": [
+    3134,
+    1960
+   ],
+   "laranja_por_cima_pct": 8.551,
+   "encaixe": 0.7442,
+   "escala": 1.0,
+   "desloc": [
+    -1,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL3-p5.jpg",
+   "pdf": "Na-escola-de-Jesus-restaurado.pdf"
+  }
+ },
+ "rL3-p1": {
+  "print": "C:\\Users\\fotog\\AppData\\Local\\Temp\\claude\\s\\162267314821\\scratchpad\\conf1\\prints-crus\\rL3-p1.png",
+  "livro": "Na escola de Jesus",
+  "pagina": 1,
+  "pagina_no_pdf": 1,
+  "caminho": "livro inteiro: Automático de fábrica, Mágico pro em todas (\"Aplicar em: todas\")",
+  "opcoes": "Mágico pro (posto em todas a partir da página 35)",
+  "vista": [
+   56,
+   77,
+   1490,
+   785
+  ],
+  "caixa": [
+   514,
+   77,
+   1031,
+   785
+  ],
+  "segundos_ate_parar": 5.24,
+  "hora": "15:21:33",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0254,
+   "pontos": 0,
+   "manchas": [],
+   "tamanho_tela": [
+    708,
+    517
+   ],
+   "tamanho_pdf": [
+    3000,
+    2196
+   ],
+   "laranja_por_cima_pct": 0.0,
+   "encaixe": 0.9957,
+   "escala": 1.0,
+   "desloc": [
+    0,
+    0
+   ],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints\\rL3-p1.jpg",
+   "pdf": "Na-escola-de-Jesus-restaurado.pdf"
+  }
+ },
+ "rC-p6-girar": {
+  "print": "(o print cru foi substituído depois pelo do teste do Histórico da régua; o lado a lado ficou)",
+  "livro": "Na escola de Jesus",
+  "pagina": 35,
+  "pagina_no_pdf": 6,
+  "caminho": "Automático de fábrica (endireitada, cortada, gravuras achadas)",
+  "opcoes": "Mágico pro, girada ¼ à esquerda pelo botão do canto da página",
+  "comparacao": {
+   "pct": 0.0,
+   "pct_com_tracos_de_1_ponto": 0.0245,
+   "encaixe": 0.9926,
+   "manchas": [],
+   "n_manchas": 0,
+   "resultado": "igual",
+   "lado_a_lado": "prints/rC-p6.jpg",
+   "pdf": "cC-ferramentas.pdf"
   }
  }
 }

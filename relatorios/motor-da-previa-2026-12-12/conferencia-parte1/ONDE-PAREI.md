@@ -45,9 +45,34 @@ Conferência: nenhum arquivo do programa muda; nada muda para o Kaique nem no PD
   no meio deixa duas ações no Histórico (D-1052 diz uma). Incidente: um clique caiu na barra de tarefas e abriu as
   "Configurações rápidas" do Windows (fechadas com um clique na nossa janela); desde então todo clique confere de quem é o
   ponto (WindowFromPoint).
-- [ ] Item 3: restaurar os livros
-- [ ] Item 4: ao redor
-- [ ] Item 5: relatório
+- [x] Item 3: restaurar os livros (15/12, 15:31). Siebmacher (132 páginas, PDF 2 min), Palatino (132, 1,5 min) e Na
+  escola de Jesus (199, 9 min), com Automático, capa/contracapa tiradas, filtro em todas e um filtro só nesta; 11
+  comparações, todas iguais. Ficaram: Graduale (750 folhas, PDF > 1 h) e os outros do acervo, por tempo.
+- [x] Item 4: ao redor. Abrir/fechar/reabrir (> 10 vezes, trabalho volta inteiro, página redesenhada idêntica), tira de
+  páginas, roda, Ctrl+G, 13 PDFs, tirar do livro, "todas". Nenhuma queda; erros.log da pasta de dados separada vazio.
+  Programa fechado com WM_CLOSE no nosso processo.
+- [x] Item 5: relatório `conferencia-parte1` (.md/.html/.pdf), 77 imagens, todas abertas.
+
+## Perguntas para o Samuel
+
+Nenhuma.
+
+## Entrega
+
+- **Veredito:** NÃO ESTÁ PRONTO (o Mover e as Margens iguais não aparecem na página grande com a Mão; o PDF sai com eles).
+- **Contagem:** 35 funções (5 filtros, 17 caixinhas, 13 ferramentas e jeitos de ver): 32 iguais, 3 diferentes.
+- **Problemas novos:** (1) Mão/"Uma página" sem Mover e sem Margens iguais (já era assim, D-546; contraria D-649);
+  (2) Preto e branco com borrões cinza que o PDF grava em 1 bit (só de perto, Siebmacher 7 com régua "bem forte");
+  (3) régua com o dedo parado no meio deixa duas ações no Histórico (o segundo Ctrl+Z não faz nada).
+- **Incidente:** um clique caiu na barra de tarefas e abriu as Configurações rápidas do Windows; fechado com clique na
+  nossa janela; desde então todo clique confere de quem é o ponto.
+- **Pergunta da gerente (página deitada):** era a Siebmacher 9 (girada ¼ à direita) e a Na escola de Jesus 35 (¼ à
+  esquerda), do teste do Girar da rodada C; ficaram giradas nas rodadas D, E e F (ressalva no relatório) e foram desviradas
+  no fim. As páginas da Siebmacher são mais largas que altas no próprio livro (livro de bordar).
+
+## Como cumpri cada uma
+
+No relatório, seção "Decisões e como cada uma foi cumprida".
 
 ## Perguntas para o Samuel
 

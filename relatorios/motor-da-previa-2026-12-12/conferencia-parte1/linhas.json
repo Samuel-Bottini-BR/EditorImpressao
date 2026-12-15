@@ -1,0 +1,382 @@
+[
+ {
+  "chave": "r0-p1-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p2-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p3-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p4-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p5-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p6-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p7-original",
+  "funcao": "Filtro Original (de fábrica)",
+  "nota": "contorno laranja das áreas achadas por cima (não é da página)"
+ },
+ {
+  "chave": "rA-p1",
+  "funcao": "Filtro Preto e branco (cartão do painel)",
+  "nota": ""
+ },
+ {
+  "chave": "rA-p2",
+  "funcao": "Filtro Melhorar (cartão do painel)",
+  "nota": ""
+ },
+ {
+  "chave": "rA-p3",
+  "funcao": "Filtro Preto e branco (cartão do painel)",
+  "nota": ""
+ },
+ {
+  "chave": "rA-p4",
+  "funcao": "Filtro Mágico pro (cartão do painel)",
+  "nota": ""
+ },
+ {
+  "chave": "rA-p5",
+  "funcao": "Filtro Melhorar (cartão do painel)",
+  "nota": "a página levou 6,5 s para chegar; até lá a de antes ficou com a bolinha"
+ },
+ {
+  "chave": "rA-p6",
+  "funcao": "Filtro Mágico pro (cartão do painel)",
+  "nota": ""
+ },
+ {
+  "chave": "rA-p7",
+  "funcao": "Filtro Preto e branco (cartão do painel)",
+  "nota": ""
+ },
+ {
+  "chave": "rB1-p1",
+  "funcao": "Caixinha Só as letras (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB1-p2",
+  "funcao": "Caixinha Letra clara em fundo escuro (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB1-p3",
+  "funcao": "Caixinha Gravuras em tons de cinza (Preto e branco)",
+  "nota": "a caixinha não muda esta página (nem a tela nem o PDF)"
+ },
+ {
+  "chave": "rB1-p4",
+  "funcao": "Caixinha Letras com a cor delas (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB1-p5",
+  "funcao": "Caixinha Reduzir cores, junto com Letras com a cor delas (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB1-p6",
+  "funcao": "Caixinha Respeitar as gravuras achadas, desmarcada (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB1-p7",
+  "funcao": "Caixinha Igualar a luz da página (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB2-p1",
+  "funcao": "Caixinha Letra clara em fundo escuro (Melhorar)",
+  "nota": ""
+ },
+ {
+  "chave": "rB2-p2",
+  "funcao": "Caixinha Reduzir cores (Melhorar)",
+  "resultado": "igual",
+  "nota": "6 pontos na beirada preta da direita, meio ponto mais clara na tela: arredondamento da tela, não se vê (detalhe aumentado no relatório)"
+ },
+ {
+  "chave": "rB2-p3",
+  "funcao": "Caixinha Igualar a luz da página (Melhorar)",
+  "nota": ""
+ },
+ {
+  "chave": "rB2-p4",
+  "funcao": "Caixinha Letra clara em fundo escuro (Mágico pro)",
+  "nota": ""
+ },
+ {
+  "chave": "rB2-p5",
+  "funcao": "Caixinha Reduzir cores (Mágico pro)",
+  "nota": ""
+ },
+ {
+  "chave": "rB2-p6",
+  "funcao": "Caixinha Igualar a luz da página (Mágico pro)",
+  "nota": ""
+ },
+ {
+  "chave": "rB2-p7",
+  "funcao": "Caixinha Suavizar as letras (Preto e branco)",
+  "nota": ""
+ },
+ {
+  "chave": "rB3-p1",
+  "funcao": "Caixinha Respeitar as gravuras achadas, desmarcada (Original)",
+  "nota": "no Original a caixinha não muda nada (esperado)"
+ },
+ {
+  "chave": "rB3-p2",
+  "funcao": "Filtro Tirar o fundo",
+  "nota": ""
+ },
+ {
+  "chave": "rB3-p3",
+  "funcao": "Caixinha Respeitar as gravuras achadas, desmarcada (Tirar o fundo)",
+  "nota": "no Tirar o fundo a caixinha não muda nada (esperado)"
+ },
+ {
+  "chave": "rB3-p4",
+  "funcao": "Caixinha Respeitar as gravuras achadas, desmarcada (Melhorar)",
+  "nota": ""
+ },
+ {
+  "chave": "rB3-p5",
+  "funcao": "Caixinha Respeitar as gravuras achadas, desmarcada (Mágico pro)",
+  "nota": ""
+ },
+ {
+  "chave": "rB3-p6",
+  "funcao": "Caixinha Gravuras em tons de cinza (Preto e branco), numa página com gravura",
+  "nota": "a caixinha também não mudou esta página"
+ },
+ {
+  "chave": "rB3-p7",
+  "funcao": "Filtro Melhorar (de fábrica)",
+  "nota": ""
+ },
+ {
+  "chave": "rC-p1",
+  "funcao": "Régua Força do preto: parou no meio 7 s e soltou em \"bem forte\"",
+  "resultado": "diferente (só de perto)",
+  "nota": "2 manchinhas de 7 pontos na beirada direita: borrões cinza que o PDF grava em preto e branco puro (ver problema 2)"
+ },
+ {
+  "chave": "rC-p1-reaberto",
+  "funcao": "A mesma página depois de fechar e abrir o livro",
+  "resultado": "diferente (só de perto)",
+  "nota": "as mesmas 2 manchinhas: a tela de depois do arrasto e a desenhada do zero são idênticas"
+ },
+ {
+  "chave": "rC-p1-zoom-pinta",
+  "funcao": "Zoom pela roda (Ctrl + roda, 800%) na manchinha",
+  "resultado": "diferente",
+  "nota": "de perto: borrões cinza na tela, preto e branco puro no PDF (problema 2)"
+ },
+ {
+  "chave": "rC-p1-zoom",
+  "funcao": "Zoom pela roda (Ctrl + roda, 800%), outro pedaço da mesma página",
+  "nota": ""
+ },
+ {
+  "chave": "rC-p7-parado",
+  "funcao": "Régua Intensidade: o dedo PARADO no meio, sem soltar (print 7 s depois)",
+  "nota": "a página da parada é a mesma do PDF (soltei no mesmo ponto)"
+ },
+ {
+  "chave": "rC-p7",
+  "funcao": "Régua Intensidade: solta no mesmo ponto",
+  "nota": ""
+ },
+ {
+  "chave": "rC-p5",
+  "funcao": "Régua Clareza do fundo: arrastada e solta",
+  "nota": ""
+ },
+ {
+  "chave": "rC-p2",
+  "funcao": "Girar ¼ à direita (botão do canto)",
+  "nota": "a página virou na hora do clique (print 0,15 s depois), com a bolinha; a pronta chegou em 2,8 s"
+ },
+ {
+  "chave": "rC-p6-girar",
+  "funcao": "Girar ¼ à esquerda (botão do canto)",
+  "nota": ""
+ },
+ {
+  "chave": "rC-p3",
+  "funcao": "Cortar as bordas: o lado de cima puxado para baixo",
+  "resultado": "igual",
+  "nota": "6 pontos numa letra, só de longe; de perto (381%) igual: arredondamento da tela"
+ },
+ {
+  "chave": "rC-p4",
+  "funcao": "Endireitar: bolinha azul arrastada (-3,05 graus)",
+  "nota": ""
+ },
+ {
+  "chave": "rD-p1",
+  "funcao": "Desfazer (botão da barra de baixo)",
+  "nota": ""
+ },
+ {
+  "chave": "rD-p2",
+  "funcao": "Desfazer (Ctrl+Z) e refazer (Ctrl+Shift+Z)",
+  "nota": ""
+ },
+ {
+  "chave": "rD-p3",
+  "funcao": "Voltar no painel Histórico",
+  "resultado": "igual",
+  "nota": "6 pontos numa letra, só de longe; de perto igual (próxima linha)"
+ },
+ {
+  "chave": "rD-p3-zoom",
+  "funcao": "Zoom pela roda (381%) onde estavam os 6 pontos",
+  "nota": ""
+ },
+ {
+  "chave": "rD-p4",
+  "funcao": "Desfazer o Girar (Ctrl+Z)",
+  "nota": "a página voltou de pé; a pronta levou 2,2 s (não é na hora, como o agente já tinha avisado)"
+ },
+ {
+  "chave": "rD-p5",
+  "funcao": "Desfazer uma caixinha (Ctrl+Z na Só as letras)",
+  "resultado": "igual",
+  "nota": "6 pontos só de longe; de perto igual (próxima linha)"
+ },
+ {
+  "chave": "rD-p5-zoom",
+  "funcao": "Zoom pela roda (800%) onde estavam os 6 pontos",
+  "nota": ""
+ },
+ {
+  "chave": "r0-p7-original-zoom195",
+  "funcao": "Zoom pela roda (195%)",
+  "nota": "contorno laranja das áreas achadas por cima"
+ },
+ {
+  "chave": "rF-duas-p2",
+  "funcao": "Duas lado a lado (página da esquerda do par)",
+  "nota": ""
+ },
+ {
+  "chave": "rF-duas-p3",
+  "funcao": "Duas lado a lado (página da direita do par)",
+  "nota": ""
+ },
+ {
+  "chave": "rF-depois-p2",
+  "funcao": "O lado \"depois\" do \"antes / depois\" (linha toda à direita)",
+  "resultado": "igual",
+  "nota": "a única mancha é a alça azul da linha, desenhada por cima"
+ },
+ {
+  "chave": "rE2-p4",
+  "funcao": "Mover: conteúdo arrastado; vista na Mão (\"Uma página\")",
+  "resultado": "DIFERENTE",
+  "nota": "a tela mostra a página como se não tivesse sido movida; o PDF sai movido (problema 1)"
+ },
+ {
+  "chave": "rE2-p4-mover",
+  "funcao": "Mover: a mesma página, vista dentro da ferramenta Mover",
+  "resultado": "igual",
+  "nota": "as manchas são a moldura azul e o vermelho do que passa da folha, desenhados por cima"
+ },
+ {
+  "chave": "rE-duas-p4",
+  "funcao": "Mover + Margens iguais, vista no Duas lado a lado",
+  "nota": ""
+ },
+ {
+  "chave": "rE2-p1",
+  "funcao": "Margens iguais ligada e desligada de novo",
+  "nota": ""
+ },
+ {
+  "chave": "rE2-p7",
+  "funcao": "Dividir (\"dividir esta\"), metade da esquerda",
+  "nota": ""
+ },
+ {
+  "chave": "rE2-p8",
+  "funcao": "Dividir (\"dividir esta\"), metade da direita",
+  "nota": ""
+ },
+ {
+  "chave": "rL1-p9",
+  "funcao": "Livro Siebmacher restaurado: Tirar o fundo",
+  "nota": ""
+ },
+ {
+  "chave": "rL1-p30",
+  "funcao": "Livro Siebmacher restaurado: Melhorar só nesta",
+  "nota": "página quase em branco do livro"
+ },
+ {
+  "chave": "rL1-p70",
+  "funcao": "Livro Siebmacher restaurado: Tirar o fundo",
+  "nota": "página quase em branco do livro"
+ },
+ {
+  "chave": "rL2-p5",
+  "funcao": "Livro Palatino restaurado: Melhorar só nesta",
+  "nota": ""
+ },
+ {
+  "chave": "rL2-p40",
+  "funcao": "Livro Palatino restaurado: Preto e branco (todas)",
+  "nota": ""
+ },
+ {
+  "chave": "rL2-p66",
+  "funcao": "Livro Palatino restaurado: Preto e branco (todas)",
+  "nota": ""
+ },
+ {
+  "chave": "rL2-p67",
+  "funcao": "Livro Palatino restaurado: Preto e branco (todas)",
+  "nota": ""
+ },
+ {
+  "chave": "rL3-p1",
+  "funcao": "Livro Na escola de Jesus restaurado: capa de papel impressa, Mágico pro (todas)",
+  "nota": ""
+ },
+ {
+  "chave": "rL3-p5",
+  "funcao": "Livro Na escola de Jesus restaurado: Mágico pro (todas)",
+  "nota": "contorno laranja das áreas achadas por cima"
+ },
+ {
+  "chave": "rL3-p35",
+  "funcao": "Livro Na escola de Jesus restaurado: Mágico pro (escolhido aqui, posto em todas)",
+  "nota": ""
+ },
+ {
+  "chave": "rL3-p41",
+  "funcao": "Livro Na escola de Jesus restaurado: Mágico pro (todas)",
+  "nota": ""
+ }
+]

@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência da primeira parte da prévia</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Conferência da primeira parte da prévia: a página grande contra o PDF</h1>
+<p><strong>Do que se trata.</strong> É a página grande do meio da área de trabalho, a que você vê ao trocar o filtro, girar, cortar ou
+mover. A primeira parte do motor fez dela a página do PDF, vista menor. Eu usei o programa na sua tela, com o mouse, o
+teclado e a roda de verdade, como o Kaique, e comparei cada coisa que fiz com a mesma página do PDF gerado.</p>
+<h2>O resultado</h2>
+<p><strong>NÃO ESTÁ PRONTO</strong>, por uma coisa só que você vê: <strong>depois de usar a ferramenta Mover ou de ligar as Margens iguais, a
+página grande (com a Mão, "Uma página") continua mostrando a página sem a mudança, e o PDF sai com ela.</strong> No "Duas lado a
+lado" e dentro da ferramenta Mover aparece certo. Pelo código, isso já era assim antes do motor (uma escolha da gerente
+de 27/10), mas contraria o seu pedido de 07/11: "O preview [...] tem que estar sincronizada e o resultado final tem que
+sair como a edição foi mostrada no preview".</p>
+<p>Contando cada função uma vez (5 filtros, 17 caixinhas e 13 ferramentas e jeitos de ver), a tela mostrou o mesmo que o PDF
+em <strong>32 de 35</strong> e diferente em <strong>3</strong>. Além do Mover e das Margens, a outra diferença é pequena: borrões cinza no Preto e
+branco que só se veem de perto. Achei também uma ação a mais no Histórico quando o dedo para no meio da régua (a tela e o
+PDF batem; é o desfazer que fica com um passo vazio).</p>
+<ul>
+<li><strong>Igual (32):</strong> Original, Melhorar, Mágico pro e Tirar o fundo; as 17 caixinhas; a régua (inclusive com o dedo parado);
+  cortar, endireitar, girar, dividir; desfazer, refazer, voltar no Histórico; o zoom pela roda; o "Duas lado a lado"; o
+  lado "depois" do "antes / depois".</li>
+<li><strong>Diferente (3):</strong> o Mover visto na Mão; as Margens iguais vistas em "Uma página"; o Preto e branco de perto (borrões
+  cinza numa página, só aproximando).</li>
+<li><strong>Livros restaurados até o PDF:</strong> Siebmacher (132 páginas), Palatino (132) e Na escola de Jesus (199).
+  Graduale e os outros cinco ficaram (explicação no fim).</li>
+<li><strong>O programa não fechou nem travou nenhuma vez,</strong> em cerca de 3 horas de uso, 13 PDFs gerados e o livro fechado e
+  aberto de novo mais de 10 vezes. O arquivo de erros do programa ficou vazio.</li>
+</ul>
+<p>Nenhum arquivo do programa mudou. Isto é uma conferência: eu só olhei, medi e anotei.</p>
+<h2>Como eu conferi</h2>
+<ol>
+<li>Abri o programa da versão de teste (o mesmo do atalho "(desenvolvimento)") com uma pasta de dados minha, nunca a sua,
+   e com <strong>cópias</strong> dos livros. Maximizado, à vista, na sua tela.</li>
+<li><strong>Um livro de teste de 7 páginas</strong>, feito das cópias das páginas de teste: Siebmacher 7 e 9, Palatino 66 e 67, Graduale
+   221, Na escola de Jesus 35 e Marial 7. Abri do zero, rodei o Automático de fábrica (endireitar, cortar, gravuras) e
+   então usei cada ferramenta com o mouse.</li>
+<li>Depois de cada rodada, "Confirmar e processar" e <strong>o PDF de verdade</strong>. A página do PDF foi tirada do arquivo ponto por
+   ponto e posta ao lado do print da tela, na mesma escala.</li>
+<li><strong>A medida:</strong> um ponto da tela "difere" quando nenhum ponto do PDF ao lado dele tem a mesma cor. A conta deixa de fora
+   o arredondamento de um ponto da tela e os desenhos por cima da página (o contorno laranja das áreas achadas, a alça e
+   a moldura das ferramentas). Testei a medida: uma letra apagada de propósito, do tamanho de um "i", já aparece. Quando
+   sobrava uma manchinha de poucos pontos, aproximei com Ctrl + roda e comparei de perto.</li>
+<li>Esperei sempre a bolinha de carregar parar antes do print. Duas páginas fotografadas cedo demais (Graduale e Escola, na
+   primeira rodada) mostraram a página de antes, com a bolinha, como deve ser; refiz o print depois.</li>
+<li>Abri cada imagem do relatório, uma por uma: <strong>77 de 77</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Aviso de sempre:</strong> moldura dourada e iluminura são defeito conhecido dos filtros, não da prévia.</p>
+</blockquote>
+<h2>Os problemas novos (com print)</h2>
+<h3>1. Mover e Margens iguais não aparecem na página grande com a Mão</h3>
+<p><strong>Como chegar:</strong> livro de teste, Palatino 67 (página 4), Mágico pro. Ferramenta Mover (F), arrastar a página para a
+direita e para baixo. Ferramenta Cortar (X), marcar "Margens iguais" no painel. Voltar para a Mão (E).</p>
+<p><strong>O que se vê:</strong> na Mão, a página aparece como se nada tivesse sido feito: inteira, sem a margem, no lugar de antes. No
+"Duas lado a lado" e no PDF, a página está menor, com a margem, e mexida para o lado. Com as Margens iguais desligadas e
+só o Mover, o mesmo: a Mão mostra sem o Mover; o PDF sai movido; a medida deu 6,3% da página diferente.</p>
+<p><img alt="Mão, Duas lado a lado e PDF da mesma página" src="conferencia-parte1/prints/problema-mao-sem-mover-e-margens.png" /></p>
+<p><img alt="A Mão contra o PDF, só com o Mover" src="conferencia-parte1/prints/rE2-p4.jpg" /></p>
+<p><strong>É defeito ou escolha?</strong> As duas coisas. Pelo código, a página grande com a Mão nunca mostrou o Mover nem as margens: foi
+uma escolha da gerente em 27/10 ("as outras ferramentas continuam mostrando a página sem o mover", D-546), porque nas
+ferramentas de marcar e cortar se trabalha em cima da página. A Mão e o Zoom não marcam nada, mas entraram junto. O seu
+pedido de 07/11 (D-649) diz que a prévia tem de sair como o PDF. O plano do motor pôs a Mão na lista da página grande, mas
+a primeira parte desenha a página antes do Mover e das margens. <strong>Não é novo da primeira parte, mas é o que o Kaique vê.</strong></p>
+<h3>2. Preto e branco: borrões cinza que o PDF não tem (só de perto)</h3>
+<p><strong>Como chegar:</strong> livro de teste, Siebmacher 7 (página 1), Preto e branco, régua "Força do preto" arrastada até "bem
+forte". Ctrl + roda até 800%, na beirada direita da página.</p>
+<p><strong>O que se vê:</strong> na tela, uns borrões cinza ao lado de traços pretos; no PDF, ali é só preto e branco puro. De longe são 2
+manchinhas de 7 pontos (0,002% da página). A causa provável: quando a página é toda preta e branca, o programa grava no
+PDF só preto e branco (1 bit), e o cinza que sobrou vira branco ou preto; a tela mostra a página antes dessa última passada.
+Nas outras páginas em Preto e branco a medida de longe não acusou nada; de perto conferi também a Graduale 221: igual.</p>
+<p><img alt="De perto: borrões cinza na tela, preto e branco no PDF" src="conferencia-parte1/prints/rC-p1-zoom-pinta.jpg" /></p>
+<h3>3. Régua com o dedo parado no meio: duas ações no Histórico</h3>
+<p><strong>Como chegar:</strong> Na escola de Jesus 35, Mágico pro, arrastar a régua "Intensidade", parar 7 segundos no meio sem soltar, e
+soltar mais adiante.</p>
+<p><strong>O que se vê:</strong> a página muda na parada (certo, como você pediu: "a cada parada do dedo"), mas o Histórico ganha <strong>duas</strong>
+ações: "Intensidade da página 6: normal" e "Intensidade da página 6: bem forte". O plano dizia "No histórico continua uma
+ação só, ao soltar". O primeiro Ctrl+Z volta para "normal" (certo); o segundo Ctrl+Z não muda nada, porque desfaz a ação
+vazia. Aconteceu as três vezes que parei o dedo (páginas 1, 6 e 7); sem parar, fica uma ação só.</p>
+<p><img alt="O Histórico com as duas ações" src="conferencia-parte1/prints/problema-regua-duas-acoes.png" /></p>
+<h3>Um incidente meu, na sua tela</h3>
+<p>Às 14h50 um clique meu num item do Histórico caiu na barra de tarefas (o item estava rolado para fora da vista) e abriu
+as "Configurações rápidas" do Windows. Não cliquei em nada dentro dela; fechei com um clique na janela do programa. Depois
+disso, todo clique confere antes que o ponto é do programa; ele recusou um clique que ia cair num aviso do Windows.</p>
+<h2>Função por função (o pedido de 15/12)</h2>
+<p>Cada linha: o livro e a página, o que o painel mostrava na hora, o resultado, a parte da página que difere e os dois
+prints lado a lado (na pasta <code>conferencia-parte1/prints</code>). "Só de perto" quer dizer que a diferença só se mede aproximando.</p>
+<table>
+<thead>
+<tr>
+<th>função</th>
+<th>livro e página</th>
+<th>opções (o que o painel mostrava)</th>
+<th>tela x PDF</th>
+<th>parte que difere</th>
+<th>o que se vê</th>
+<th>os dois prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Siebmacher, p. 7</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/r0-p1-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Siebmacher, p. 9</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/r0-p2-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Palatino, p. 66</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.006%</td>
+<td></td>
+<td><code>prints/r0-p3-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Palatino, p. 67</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/r0-p4-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Graduale, p. 221</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/r0-p5-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.010%</td>
+<td></td>
+<td><code>prints/r0-p6-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Original (de fábrica)</td>
+<td>Marial, p. 7</td>
+<td>Original (o filtro de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>contorno laranja das áreas achadas por cima (não é da página)</td>
+<td><code>prints/r0-p7-original.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Preto e branco (cartão do painel)</td>
+<td>Siebmacher, p. 7</td>
+<td>Preto e branco (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rA-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Melhorar (cartão do painel)</td>
+<td>Siebmacher, p. 9</td>
+<td>Melhorar (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rA-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Preto e branco (cartão do painel)</td>
+<td>Palatino, p. 66</td>
+<td>Preto e branco (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/rA-p3.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Mágico pro (cartão do painel)</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rA-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Melhorar (cartão do painel)</td>
+<td>Graduale, p. 221</td>
+<td>Melhorar (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>a página levou 6,5 s para chegar; até lá a de antes ficou com a bolinha</td>
+<td><code>prints/rA-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Mágico pro (cartão do painel)</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Mágico pro (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rA-p6.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Preto e branco (cartão do painel)</td>
+<td>Marial, p. 7</td>
+<td>Preto e branco (cartão do painel, caixinhas de fábrica)</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/rA-p7.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Só as letras (Preto e branco)</td>
+<td>Siebmacher, p. 7</td>
+<td>Preto e branco + marcada: Só as letras [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB1-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Letra clara em fundo escuro (Preto e branco)</td>
+<td>Siebmacher, p. 9</td>
+<td>Preto e branco + marcada: Letra clara em fundo escuro [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB1-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Gravuras em tons de cinza (Preto e branco)</td>
+<td>Palatino, p. 66</td>
+<td>Preto e branco + marcada: Gravuras em tons de cinza [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td>a caixinha não muda esta página (nem a tela nem o PDF)</td>
+<td><code>prints/rB1-p3.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Letras com a cor delas (Preto e branco)</td>
+<td>Palatino, p. 67</td>
+<td>Preto e branco + marcada: Letras com a cor delas [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB1-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Reduzir cores, junto com Letras com a cor delas (Preto e branco)</td>
+<td>Graduale, p. 221</td>
+<td>Preto e branco + marcada: Letras com a cor delas, marcada: Reduzir cores [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB1-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Respeitar as gravuras achadas, desmarcada (Preto e branco)</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Preto e branco + desmarcada: Respeitar as gravuras achadas [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB1-p6.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Igualar a luz da página (Preto e branco)</td>
+<td>Marial, p. 7</td>
+<td>Preto e branco + marcada: Igualar a luz da página [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/rB1-p7.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Letra clara em fundo escuro (Melhorar)</td>
+<td>Siebmacher, p. 7</td>
+<td>Melhorar + marcada: Letra clara em fundo escuro [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB2-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Reduzir cores (Melhorar)</td>
+<td>Siebmacher, p. 9</td>
+<td>Melhorar + marcada: Reduzir cores [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td>6 pontos na beirada preta da direita, meio ponto mais clara na tela: arredondamento da tela, não se vê (detalhe aumentado no relatório)</td>
+<td><code>prints/rB2-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Igualar a luz da página (Melhorar)</td>
+<td>Palatino, p. 66</td>
+<td>Melhorar + marcada: Igualar a luz da página [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB2-p3.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Letra clara em fundo escuro (Mágico pro)</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro + marcada: Letra clara em fundo escuro [painel: Intensidade: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB2-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Reduzir cores (Mágico pro)</td>
+<td>Graduale, p. 221</td>
+<td>Mágico pro + marcada: Reduzir cores [painel: Intensidade: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB2-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Igualar a luz da página (Mágico pro)</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Mágico pro + marcada: Igualar a luz da página [painel: Intensidade: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB2-p6.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Suavizar as letras (Preto e branco)</td>
+<td>Marial, p. 7</td>
+<td>Preto e branco + marcada: Suavizar as letras [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/rB2-p7.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Respeitar as gravuras achadas, desmarcada (Original)</td>
+<td>Siebmacher, p. 7</td>
+<td>Original + desmarcada: Respeitar as gravuras achadas [painel: não tem]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>no Original a caixinha não muda nada (esperado)</td>
+<td><code>prints/rB3-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Tirar o fundo</td>
+<td>Siebmacher, p. 9</td>
+<td>Tirar o fundo (caixinhas de fábrica) [painel: não tem]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB3-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Respeitar as gravuras achadas, desmarcada (Tirar o fundo)</td>
+<td>Palatino, p. 66</td>
+<td>Tirar o fundo + desmarcada: Respeitar as gravuras achadas [painel: não tem]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>no Tirar o fundo a caixinha não muda nada (esperado)</td>
+<td><code>prints/rB3-p3.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Respeitar as gravuras achadas, desmarcada (Melhorar)</td>
+<td>Palatino, p. 67</td>
+<td>Melhorar + desmarcada: Respeitar as gravuras achadas [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB3-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Respeitar as gravuras achadas, desmarcada (Mágico pro)</td>
+<td>Graduale, p. 221</td>
+<td>Mágico pro + desmarcada: Respeitar as gravuras achadas [painel: Intensidade: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB3-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Caixinha Gravuras em tons de cinza (Preto e branco), numa página com gravura</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Preto e branco + marcada: Gravuras em tons de cinza [painel: Força do preto: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>a caixinha também não mudou esta página</td>
+<td><code>prints/rB3-p6.jpg</code></td>
+</tr>
+<tr>
+<td>Filtro Melhorar (de fábrica)</td>
+<td>Marial, p. 7</td>
+<td>Melhorar (caixinhas de fábrica) [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rB3-p7.jpg</code></td>
+</tr>
+<tr>
+<td>Régua Força do preto: parou no meio 7 s e soltou em "bem forte"</td>
+<td>Siebmacher, p. 7</td>
+<td>Preto e branco, régua arrastada com o mouse até "Força do preto: bem forte"</td>
+<td><strong>diferente (só de perto)</strong></td>
+<td>0.002%</td>
+<td>2 manchinhas de 7 pontos na beirada direita: borrões cinza que o PDF grava em preto e branco puro (ver problema 2)</td>
+<td><code>prints/rC-p1.jpg</code></td>
+</tr>
+<tr>
+<td>A mesma página depois de fechar e abrir o livro</td>
+<td>Siebmacher, p. 7</td>
+<td>Preto e branco, régua "bem forte": a mesma página, depois de fechar e abrir o livro de novo (desenhada do zero)</td>
+<td><strong>diferente (só de perto)</strong></td>
+<td>0.002%</td>
+<td>as mesmas 2 manchinhas: a tela de depois do arrasto e a desenhada do zero são idênticas</td>
+<td><code>prints/rC-p1-reaberto.jpg</code></td>
+</tr>
+<tr>
+<td>Zoom pela roda (Ctrl + roda, 800%) na manchinha</td>
+<td>Siebmacher, p. 7</td>
+<td>Preto e branco, régua "bem forte", de perto (800%), arrastada com a Mão até a pinta da beirada direita</td>
+<td><strong>diferente</strong></td>
+<td>0.210%</td>
+<td>de perto: borrões cinza na tela, preto e branco puro no PDF (problema 2)</td>
+<td><code>prints/rC-p1-zoom-pinta.jpg</code></td>
+</tr>
+<tr>
+<td>Zoom pela roda (Ctrl + roda, 800%), outro pedaço da mesma página</td>
+<td>Siebmacher, p. 7</td>
+<td>Preto e branco, régua "bem forte", de perto (Ctrl + roda, 800%), na beirada direita de cima</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rC-p1-zoom.jpg</code></td>
+</tr>
+<tr>
+<td>Régua Intensidade: o dedo PARADO no meio, sem soltar (print 7 s depois)</td>
+<td>Marial, p. 7</td>
+<td>Mágico pro, régua Intensidade com o dedo PARADO no meio do arrasto, sem soltar (7 s depois de parar)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>a página da parada é a mesma do PDF (soltei no mesmo ponto)</td>
+<td><code>prints/rC-p7-parado.jpg</code></td>
+</tr>
+<tr>
+<td>Régua Intensidade: solta no mesmo ponto</td>
+<td>Marial, p. 7</td>
+<td>Mágico pro, régua arrastada com o mouse até "Intensidade: leve"</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rC-p7.jpg</code></td>
+</tr>
+<tr>
+<td>Régua Clareza do fundo: arrastada e solta</td>
+<td>Graduale, p. 221</td>
+<td>Melhorar, régua arrastada com o mouse até "Clareza do fundo: leve"</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rC-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Girar ¼ à direita (botão do canto)</td>
+<td>Siebmacher, p. 9</td>
+<td>Melhorar, girada ¼ à direita pelo botão do canto da página</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>a página virou na hora do clique (print 0,15 s depois), com a bolinha; a pronta chegou em 2,8 s</td>
+<td><code>prints/rC-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Girar ¼ à esquerda (botão do canto)</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Mágico pro, girada ¼ à esquerda pelo botão do canto da página</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rC-p6.jpg</code></td>
+</tr>
+<tr>
+<td>Cortar as bordas: o lado de cima puxado para baixo</td>
+<td>Palatino, p. 66</td>
+<td>Melhorar, corte de cima puxado para baixo com o mouse (ferramenta Cortar as bordas)</td>
+<td><strong>igual</strong></td>
+<td>0.003%</td>
+<td>6 pontos numa letra, só de longe; de perto (381%) igual: arredondamento da tela</td>
+<td><code>prints/rC-p3.jpg</code></td>
+</tr>
+<tr>
+<td>Endireitar: bolinha azul arrastada (-3,05 graus)</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro, endireitada à mão arrastando a bolinha azul (o painel diz -3,05 graus)</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/rC-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Desfazer (botão da barra de baixo)</td>
+<td>Siebmacher, p. 7</td>
+<td>Melhorar -&gt; Preto e branco -&gt; desfazer (botão da barra de baixo) [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rD-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Desfazer (Ctrl+Z) e refazer (Ctrl+Shift+Z)</td>
+<td>Siebmacher, p. 9</td>
+<td>Original -&gt; Mágico pro -&gt; Ctrl+Z [painel: não tem] -&gt; Ctrl+Shift+Z [painel: Intensidade: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.002%</td>
+<td></td>
+<td><code>prints/rD-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Voltar no painel Histórico</td>
+<td>Palatino, p. 66</td>
+<td>Melhorar -&gt; Preto e branco -&gt; painel Histórico: clique na ação anterior ("Filtro da página 2: Original para Mágico …") [painel: Clareza do fundo: normal]</td>
+<td><strong>igual</strong></td>
+<td>0.003%</td>
+<td>6 pontos numa letra, só de longe; de perto igual (próxima linha)</td>
+<td><code>prints/rD-p3.jpg</code></td>
+</tr>
+<tr>
+<td>Zoom pela roda (381%) onde estavam os 6 pontos</td>
+<td>Palatino, p. 66</td>
+<td>Melhorar (depois de voltar no Histórico), de perto (381%), onde a página inteira acusou 6 pontos</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rD-p3-zoom.jpg</code></td>
+</tr>
+<tr>
+<td>Desfazer o Girar (Ctrl+Z)</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro, girada ¼ à direita -&gt; Ctrl+Z</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td>a página voltou de pé; a pronta levou 2,2 s (não é na hora, como o agente já tinha avisado)</td>
+<td><code>prints/rD-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Desfazer uma caixinha (Ctrl+Z na Só as letras)</td>
+<td>Graduale, p. 221</td>
+<td>Preto e branco + Só as letras -&gt; Ctrl+Z [Só as letras: Off]</td>
+<td><strong>igual</strong></td>
+<td>0.003%</td>
+<td>6 pontos só de longe; de perto igual (próxima linha)</td>
+<td><code>prints/rD-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Zoom pela roda (800%) onde estavam os 6 pontos</td>
+<td>Graduale, p. 221</td>
+<td>Preto e branco (Só as letras desfeita com Ctrl+Z), de perto (800%), onde a página inteira acusou 6 pontos</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rD-p5-zoom.jpg</code></td>
+</tr>
+<tr>
+<td>Zoom pela roda (195%)</td>
+<td>Marial, p. 7</td>
+<td>Original, de perto (Ctrl + roda, 195%)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>contorno laranja das áreas achadas por cima</td>
+<td><code>prints/r0-p7-original-zoom195.jpg</code></td>
+</tr>
+<tr>
+<td>Duas lado a lado (página da esquerda do par)</td>
+<td>Siebmacher, p. 9</td>
+<td>no "Duas lado a lado" (barra de baixo), sem zoom</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rF-duas-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Duas lado a lado (página da direita do par)</td>
+<td>Palatino, p. 66</td>
+<td>no "Duas lado a lado" (barra de baixo), sem zoom</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rF-duas-p3.jpg</code></td>
+</tr>
+<tr>
+<td>O lado "depois" do "antes / depois" (linha toda à direita)</td>
+<td>Siebmacher, p. 9</td>
+<td>o lado "depois" do "antes / depois" (a linha arrastada toda para a direita: a página inteira no depois)</td>
+<td><strong>igual</strong></td>
+<td>0.015%</td>
+<td>a única mancha é a alça azul da linha, desenhada por cima</td>
+<td><code>prints/rF-depois-p2.jpg</code></td>
+</tr>
+<tr>
+<td>Mover: conteúdo arrastado; vista na Mão ("Uma página")</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro, conteúdo arrastado com a ferramenta Mover (parte passou da folha), "Margens iguais" desligada</td>
+<td><strong>DIFERENTE</strong></td>
+<td>6.341%</td>
+<td>a tela mostra a página como se não tivesse sido movida; o PDF sai movido (problema 1)</td>
+<td><code>prints/rE2-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Mover: a mesma página, vista dentro da ferramenta Mover</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro, conteúdo arrastado - vista DENTRO da ferramenta Mover (a área branca; o vermelho é o que passa dela)</td>
+<td><strong>igual</strong></td>
+<td>3.475%</td>
+<td>as manchas são a moldura azul e o vermelho do que passa da folha, desenhados por cima</td>
+<td><code>prints/rE2-p4-mover.jpg</code></td>
+</tr>
+<tr>
+<td>Mover + Margens iguais, vista no Duas lado a lado</td>
+<td>Palatino, p. 67</td>
+<td>Mágico pro, conteúdo arrastado com o Mover, "Margens iguais" ligada - visto no "Duas lado a lado"</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rE-duas-p4.jpg</code></td>
+</tr>
+<tr>
+<td>Margens iguais ligada e desligada de novo</td>
+<td>Siebmacher, p. 7</td>
+<td>Melhorar, "Margens iguais" ligada e desligada de novo</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rE2-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Dividir ("dividir esta"), metade da esquerda</td>
+<td>Marial, p. 7 (metade da esquerda, depois de "dividir esta")</td>
+<td>Mágico pro, folha dividida com "dividir esta" (ferramenta Dividir), metade da esquerda</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rE2-p7.jpg</code></td>
+</tr>
+<tr>
+<td>Dividir ("dividir esta"), metade da direita</td>
+<td>Marial, p. 7 (metade da direita, depois de "dividir esta")</td>
+<td>Mágico pro, folha dividida com "dividir esta", metade da direita</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rE2-p8.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Siebmacher restaurado: Tirar o fundo</td>
+<td>Siebmacher, p. 9</td>
+<td>Tirar o fundo (de fábrica para este livro)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL1-p9.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Siebmacher restaurado: Melhorar só nesta</td>
+<td>Siebmacher, p. 30</td>
+<td>Melhorar (escolhido só nesta)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>página quase em branco do livro</td>
+<td><code>prints/rL1-p30.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Siebmacher restaurado: Tirar o fundo</td>
+<td>Siebmacher, p. 70</td>
+<td>Tirar o fundo (de fábrica para este livro)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>página quase em branco do livro</td>
+<td><code>prints/rL1-p70.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Palatino restaurado: Melhorar só nesta</td>
+<td>Palatino, p. 5</td>
+<td>Melhorar (trocado só nesta, depois do "todas")</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL2-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Palatino restaurado: Preto e branco (todas)</td>
+<td>Palatino, p. 40</td>
+<td>Preto e branco (do "todas")</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL2-p40.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Palatino restaurado: Preto e branco (todas)</td>
+<td>Palatino, p. 66</td>
+<td>Preto e branco (escolhido aqui e posto em todas)</td>
+<td><strong>igual</strong></td>
+<td>0.001%</td>
+<td></td>
+<td><code>prints/rL2-p66.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Palatino restaurado: Preto e branco (todas)</td>
+<td>Palatino, p. 67</td>
+<td>Preto e branco (o da página 66, posto em todas)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL2-p67.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Na escola de Jesus restaurado: capa de papel impressa, Mágico pro (todas)</td>
+<td>Na escola de Jesus, p. 1</td>
+<td>Mágico pro (posto em todas a partir da página 35)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL3-p1.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Na escola de Jesus restaurado: Mágico pro (todas)</td>
+<td>Na escola de Jesus, p. 5</td>
+<td>Mágico pro (posto em todas a partir da página 35)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td>contorno laranja das áreas achadas por cima</td>
+<td><code>prints/rL3-p5.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Na escola de Jesus restaurado: Mágico pro (escolhido aqui, posto em todas)</td>
+<td>Na escola de Jesus, p. 35</td>
+<td>Mágico pro (posto em todas a partir da página 35)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL3-p35.jpg</code></td>
+</tr>
+<tr>
+<td>Livro Na escola de Jesus restaurado: Mágico pro (todas)</td>
+<td>Na escola de Jesus, p. 41</td>
+<td>Mágico pro (posto em todas a partir da página 35)</td>
+<td><strong>igual</strong></td>
+<td>0.000%</td>
+<td></td>
+<td><code>prints/rL3-p41.jpg</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Algumas comparações, para ver</h2>
+<p><img alt="Graduale 221, Melhorar" src="conferencia-parte1/prints/rA-p5.jpg" /></p>
+<p><img alt="Marial 7: a página com o dedo parado na régua" src="conferencia-parte1/prints/rC-p7-parado.jpg" /></p>
+<p><img alt="Siebmacher 9, girada" src="conferencia-parte1/prints/rC-p2.jpg" /></p>
+<p><img alt="Duas lado a lado" src="conferencia-parte1/prints/rF-duas-p2.jpg" /></p>
+<p><img alt="Zoom pela roda, 800%" src="conferencia-parte1/prints/rD-p5-zoom.jpg" /></p>
+<p><img alt="Palatino restaurado, página 66" src="conferencia-parte1/prints/rL2-p66.jpg" /></p>
+<h2>Os livros restaurados, como o Kaique</h2>
+<ul>
+<li><strong>Siebmacher</strong> (134 folhas): abri a cópia; à pergunta "Este livro tem fundo separado. Quer tirar o fundo?" respondi
+  "Sim"; rodei o Automático de fábrica (56 segundos); tirei do livro a capa e a contracapa de couro; olhei as três
+  primeiras dúvidas ("as contas acharam inclinações diferentes") e dei "está certo"; na página 30 escolhi Melhorar só
+  nesta. PDF: <strong>132 páginas, em 2 minutos</strong>. Tela x PDF nas páginas 9, 30 e 70: <strong>iguais</strong> (a 30 e a 70 são quase em
+  branco no livro).</li>
+<li><strong>Palatino</strong> (134 folhas): fundo deixado como está; Automático de fábrica (55 segundos); capa e contracapa de papelão
+  marmorizado tiradas do livro; Preto e branco na página 66 com "Aplicar em: todas"; na página 5 (o retrato) troquei para
+  Melhorar só nesta. PDF: <strong>132 páginas, em 1 minuto e meio</strong>. Tela x PDF nas páginas 5, 40, 66 e 67: <strong>iguais</strong>.</li>
+<li><strong>Na escola de Jesus</strong> (199 folhas): Automático de fábrica (46 segundos); Mágico pro na página 35 com "todas"; a capa
+  é de papel impresso e ficou. PDF: <strong>199 páginas, em 9 minutos</strong> (902 MB). Tela x PDF nas páginas 1, 5, 35 e 41:
+  <strong>iguais</strong>.</li>
+<li><strong>Ficaram, por tempo:</strong> o Graduale (750 folhas e 284 MB: só o PDF levaria mais de uma hora; a página 221 dele foi
+  conferida no livro de teste, nos três filtros) e os outros do acervo (Marial, Antiphon, Cursus, Livro de Horas,
+  Rhetorica, Pesel, Boécio, Matemática, Righetti, ljs47). O Marial 7 também foi conferido no livro de teste.</li>
+</ul>
+<h2>O que está ao redor</h2>
+<ul>
+<li><strong>Abrir, fechar e reabrir:</strong> a cada PDF eu voltei aos livros ("fazer outro"), cliquei no cartão e em "Continuar". O
+  trabalho voltou inteiro todas as vezes, e a página desenhada de novo saiu idêntica à de antes (Siebmacher 7, ponto por
+  ponto).</li>
+<li><strong>A tira de páginas:</strong> usei as miniaturas para andar o tempo todo; a roda sem zoom troca de página; Ctrl+G vai à página.</li>
+<li><strong>"Confirmar e processar":</strong> 13 PDFs. O aviso das páginas não conferidas, a escolha da pasta e o aviso de arquivo com o
+  mesmo nome funcionaram. A pasta de fábrica é a sua Documentos: troquei para a minha antes de processar.</li>
+<li><strong>Tirar do livro</strong> (capa e contracapa) e <strong>Aplicar em: todas</strong> funcionaram: o PDF saiu sem elas e com o filtro em todas.</li>
+<li>A lista do que mudou na entrega só tem testes e a trava; o que ela toca no programa é o Mover (o teste do arrasto que
+  chega ao PDF): dentro da ferramenta Mover, a tela e o PDF batem.</li>
+</ul>
+<h2>Ressalvas</h2>
+<ul>
+<li><strong>A medida não pega diferença menor que uma letra pequena</strong> (uns 10 x 14 pontos do PDF). Por isso conferi de perto as
+  manchinhas: três delas sumiram de perto (arredondamento da tela); a do Preto e branco não.</li>
+<li><strong>O tempo</strong> que anotei (a página chega em 1 a 13 segundos) inclui o tempo do meu programa de ler a tela; não é medida de
+  velocidade. A medida que vale é a da gerente, com o PC parado.</li>
+<li><strong>As páginas deitadas na tela:</strong> a Siebmacher 9 e a Na escola de Jesus 35 ficaram giradas depois do teste do Girar e
+  passaram assim pelas rodadas seguintes (desfazer, Duas lado a lado, antes / depois). As comparações valem, mas não é a
+  página como o Kaique a teria. No fim desvirei as duas. As páginas da Siebmacher são deitadas no próprio livro (é um
+  livro de bordar mais largo que alto).</li>
+<li><strong>O livro de teste mistura tamanhos</strong> (7 páginas de livros diferentes); por isso aparece o aviso "Esta folha tem
+  tamanho diferente das outras" e as Margens iguais deixam as páginas de tamanhos parecidos iguais.</li>
+<li><strong>Dividir:</strong> nenhum livro do acervo tem folhas com duas páginas; usei "dividir esta" numa página só do Marial.</li>
+<li><strong>Não testado:</strong> desentortar, a ferramenta de marcar gravura à mão, "Só neste pedaço", as listas do painel e o "Tirar o
+  chuvisco", e a roda com Shift.</li>
+<li><strong>Observação, fora da prévia:</strong> cortar o lado de cima da Palatino 66 deixou uma faixa branca embaixo, na tela e no PDF
+  iguais.</li>
+<li><strong>Antes / depois:</strong> o "antes" dessa página aparece branco porque o fundo dela tinha sido tirado numa rodada anterior.</li>
+</ul>
+<h2>Decisões e como cada uma foi cumprida</h2>
+<ul>
+<li><strong>"usando mouse usando tudo, como se fosse o kaique usando"; "usar copias dos livros verdadeiros"</strong> (15/12): cumprida,
+  mouse, teclado e roda de verdade (SendInput), cópias dos livros fora do projeto, pasta de dados minha.</li>
+<li><strong>"ele pode usar a minha tela mesmo [...] ele vai ter que fazer todos os testes"</strong> (15/12): cumprida; todas as partes da
+  lista, menos as da ressalva "Não testado".</li>
+<li><strong>"caso ele ache problemas novos, ele tira print também"</strong> (15/12): cumprida, três problemas com print e cliques.</li>
+<li><strong>"tem que falar de forma bem especifica esse resultado"</strong> (15/12): a tabela função por função.</li>
+<li><strong>A página de antes com a bolinha enquanto a nova não chega:</strong> vista (Graduale, primeira rodada).</li>
+<li><strong>O Girar vira na hora:</strong> visto, a página virada 0,15 s depois do clique.</li>
+<li><strong>A régua muda a cada parada do dedo:</strong> vista, e a página da parada é a do PDF; mas ficaram duas ações no Histórico
+  (problema 3).</li>
+<li><strong>Sem o botão "Qualidade da prévia":</strong> a barra de baixo não tem o botão.</li>
+<li><strong>O PDF não piora:</strong> não medi o PDF de antes; os PDFs saíram com as páginas na resolução cheia.</li>
+<li><strong>O novo não estraga o que já funcionava:</strong> abrir, salvar, reabrir, processar, tirar do livro e "todas" funcionaram.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 15/12/2026 às 15:31</p>
+</body>
+</html>
