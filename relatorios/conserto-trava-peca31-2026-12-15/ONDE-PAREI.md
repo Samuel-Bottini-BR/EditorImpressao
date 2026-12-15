@@ -135,6 +135,7 @@ as outras continuam decididas pela data, como antes (D-1065, D-1070). Dois teste
     desde 16/11 (`16c838a7`) o comentário de exemplo `versao: str      # "1.2.0"` (linha 216), que agora coincide com o
     número. Nenhum commit meu mexe em `versao.py`, `assinatura.py` ou nesse teste. Não mexi: fora do "Pode mexer".
   - A rodada anterior, 49597666878 (antes da junção), foi cancelada pela gerente; nela a "Falha na partida" deu success.
+- **GitHub, rodada que vale:** RODADA_FINAL
 
 ## Testes com peça de mentira
 Nenhum: os testes usam o projeto de prova (`tests/trava_projeto_de_prova.py`), com git de verdade numa pasta temporária
@@ -156,10 +157,16 @@ nenhuma linha do programa muda; só os nomes delas aparecem nos caminhos de prov
   gerente juntar a prévia ao ramo único (`72d57e0e`). Por isso o `tests/test_trava_ganchos_para_ligar.py` falhava no PC
   (`test_tem_que_barrar_nao_esta_ligada_ainda`: "a trava só é ligada depois do teste do Samuel (D-968)"), um teste que o
   Samuel já tinha mandado acertar (D-1062, 14/12: virou `test_a_trava_dos_agentes_esta_ligada`). A gerente cancelou a
-  rodada 49597666878 e trouxe o ramo único para o meu ramo; eu não mudei esse teste. **Atenção na entrega pela trava:**
-  com essa junção, o ramo tem commits de junção depois da partida (`486ac7b0`, `72d57e0e`), e a peça 18 ("nenhum commit
-  de junção no ramo do agente depois da partida") e talvez a 17 (só o "Pode mexer") vão acusar isso ao rodar o
-  `entregar` desta ordem. Quem decide como tratar é a gerente.
+  rodada 49597666878 e trouxe o ramo único para o meu ramo; eu não mudei esse teste.
+- **Segunda junção feita pela gerente no meu ramo (commit `94fe125d`, 15/12/2026).** Na rodada 49598830593 falhou
+  `tests/test_decisoes_atualizacao.py::test_d714_a_versao_vem_de_um_lugar_so` (`assert ['assinatura.py'] == []`): a
+  gerente subiu a versão para 1.2.0 hoje (D-1067, commit `445604b2`, vindo pela primeira junção), e o número coincidia
+  com o exemplo de um comentário do `assinatura.py` (linha 216, desde 16/11). A gerente tirou o exemplo dos comentários
+  no ramo único (`dcbd9ae1`) e trouxe para o meu ramo; eu não mexi nesse arquivo nem no teste.
+- **Atenção na entrega pela trava:** com as duas junções, o ramo tem commits de junção depois da partida (`486ac7b0`,
+  `94fe125d` e os que vieram do ramo único, como `72d57e0e`), e a peça 18 ("nenhum commit de junção no ramo do agente
+  depois da partida") e talvez a 17 (só o "Pode mexer") vão acusar isso ao rodar o `entregar` desta ordem. Quem decide
+  como tratar é a gerente.
 - **Item 3 (a prova na entrega da prévia):** feito pela gerente depois da junção, por erro da ordem (o agente não pode
   citar a pasta principal). A saída da conferência 29 que recebi ao tentar: "Trava, conferência 29: o comando do agente
   cita a pasta principal fora da cópia dele (d:/programas/editorimpressao/relatorios/motor-da-previa-2026-12-12/). o
