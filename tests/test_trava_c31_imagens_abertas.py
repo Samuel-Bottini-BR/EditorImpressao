@@ -106,3 +106,48 @@ def test_tem_que_barrar_volta4_a_copia_da_ordem_que_nao_existe(p):
     r = [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR))
          if x.peca == 31 and "cópia da ordem não existe" in x.motivo]
     assert r, "a entrega passou sem a cópia da ordem: as imagens do antes e depois não foram contadas"
+
+
+# Conserto de 15/12/2026 (D-1065): a peça contava como "gerada pelo antes e depois desta entrega" toda imagem de
+# `relatorios/conferir/` criada no disco depois do commit de partida. Numa cópia nova o git cria os arquivos guardados
+# com a data do dia, e as 269 imagens antigas guardadas no git desde 05 e 06/10 passavam a ser cobradas da entrega da
+# primeira parte da prévia (`relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao4.md`).
+ANTIGA = "relatorios/conferir/conferencia-antiga-2026-10-05/depois/palatino_p066.png"
+NOVA = "relatorios/conferir/6.7-2026-12-15-1000/resultado/siebmacher_p009.png"
+
+
+def _partida_com_a_imagem_antiga_guardada(p):
+    """Guarda ANTIGA no git num commit com a hora no passado (2000), que passa a ser a partida da ordem: o arquivo no
+    disco é mais novo que a partida, como numa cópia nova (o git cria o arquivo na hora do checkout). A hora fixa no
+    passado não depende do relógio da máquina (E13). Nenhum agente da ordem abre ANTIGA."""
+    (p.copia / ANTIGA).parent.mkdir(parents=True, exist_ok=True)
+    (p.copia / ANTIGA).write_bytes(b"x")
+    git._rodar(p.copia, "add", "-f", "--", ANTIGA)            # -f: a pasta fica no .gitignore do projeto de verdade
+    git._rodar(p.copia, "commit", "-q", "-m", "as imagens antigas guardadas (como em 05/10)",
+               ambiente_extra={**git._QUEM_FAZ_O_COMMIT_DE_PROVA, "GIT_COMMITTER_DATE": "2000-01-01T00:00:00",
+                               "GIT_AUTHOR_DATE": "2000-01-01T00:00:00"})
+    partida = git.commit_completo(p.copia, "HEAD")
+    p.gravar_ordem(p.ordem(cabecalho={"Commit de partida": f"`{partida[:8]}`"}, **{"Pode mexer": f"- `{PASTA}/`"}))
+
+
+def _recusas_31(p):
+    """As recusas da peça 31 na entrega, pelo chamador (o caminho da entrega de verdade)."""
+    return [x for x in chamador.rodar(p.ctx_comando(eg.ENTREGAR)) if x.peca == 31]
+
+
+def test_PROVISORIO_defeito_d1065_imagem_antiga_guardada_no_git_nao_e_da_entrega(p):
+    """Defeito de 15/12/2026 (D-1065): uma imagem de `relatorios/conferir/` guardada no git no commit de partida, criada
+    no disco depois dele (cópia nova) e não aberta, era cobrada da entrega. Não é da entrega: não pode ser cobrada."""
+    _partida_com_a_imagem_antiga_guardada(p)
+    r = _recusas_31(p)
+    assert not r, f"a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada por ela: {r}"
+
+
+def test_PROVISORIO_protecao_d1065_imagem_nova_fora_do_git_nao_aberta_continua_recusada(p):
+    """A proteção que fica (D-1003; conserto de 15/12/2026, D-1065): no mesmo caso, uma imagem nova em
+    `relatorios/conferir/`, fora do git, que nenhum agente da ordem abriu, continua recusando a entrega."""
+    _partida_com_a_imagem_antiga_guardada(p)
+    (p.copia / NOVA).parent.mkdir(parents=True, exist_ok=True)
+    (p.copia / NOVA).write_bytes(b"x")
+    r = [x for x in _recusas_31(p) if "siebmacher_p009.png" in x.motivo and "não abriu" in x.motivo]
+    assert r, "a entrega passou com uma imagem nova do antes e depois (fora do git) que nenhum agente da ordem abriu"

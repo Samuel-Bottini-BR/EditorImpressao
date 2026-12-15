@@ -1,0 +1,144 @@
+# ONDE PAREI — Conserto da trava: a entrega recusada por imagens antigas
+
+Ordem: `relatorios/conserto-trava-peca31-2026-12-15/ORDEM.md` (D-1065). Cópia
+`D:\programas\EditorImpressao\.claude\worktrees\conserto-trava-peca31`, ramo `conserto-trava-peca31-2026-12-15`.
+
+**Situação (15/12/2026): PARADO no item 1 do plano, com perguntas (D-1017).** Os dois testes estão escritos e rodados no
+código da partida (saída abaixo), mas o nome deles depende da pergunta 3, e o conserto (item 2), como a ordem o descreve,
+quebra um teste antigo (pergunta 1) e usa uma função que não acha as imagens (pergunta 2). Nada do conserto foi guardado:
+`regras_dos_agentes/trava/pecas/c31_imagens_abertas.py` está igual à partida.
+
+## Decisões que esta tarefa precisa cumprir
+- D-1065: "podemos pular direto para o meu teste e um subagente conserta a trava, e quero saber qual é a proxima coisa a
+  ser consertada no app, além disso me da um exe novo para eu enviar para o kaique para ele testar também"
+- D-1003: "ok" (à regra: toda imagem que o agente gravou ou que o antes e depois gerou é aberta por ele, uma por uma)
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido
+  e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-1017: "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera
+  usada todas as vezes?" · "ok"
+
+## O que já está escolhido e testado aqui
+- A peça 31 inteira e os 5 testes de `tests/test_trava_c31_imagens_abertas.py` (D-1003; volta 4, D-1035):
+  - imagem da pasta da ordem não aberta → recusa; todas abertas → passa;
+  - imagem do antes e depois (`relatorios/conferir/`) não aberta → recusa;
+  - **imagens que já estavam na cópia antes do commit de partida, de outra entrega, não contam**
+    (`test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida`, linhas 93 a 100);
+  - sem a cópia da ordem → recusa.
+- A abertura de imagem anotada pelo gancho de depois da leitura (D-1003): não muda.
+- Os outros testes da trava (`tests/test_trava_*.py`).
+
+## Como fica para quem usa e no livro
+Nada muda para o Kaique nem no PDF: a peça só confere entregas de agentes. Para o Samuel: hoje a entrega da primeira
+parte da prévia fica recusada por 269 imagens antigas que não são dela; depois do conserto, essa recusa some, e imagem
+nova que o agente não abriu continua recusada.
+
+## A causa, a regra e todos os caminhos
+- **A causa:** `imagens_do_antes_e_depois` decide "é desta entrega" pela hora em que o arquivo nasceu no disco
+  (`_hora_em_que_nasceu`) comparada com a hora do commit de partida. Numa cópia nova o git cria todos os arquivos
+  guardados na hora do checkout, então as 269 imagens guardadas no git desde 05 e 06/10 parecem "novas".
+  Conferido: `git ls-tree -r cd0f696f -- relatorios/conferir/` tem 536 arquivos, 269 imagens.
+- **A regra:** `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py::imagens_do_antes_e_depois`.
+- **Os caminhos:** um só. `conferir` (a peça, chamada pelo chamador na entrega, `eg.ENTREGAR`) é o único que chama
+  `imagens_do_antes_e_depois` (busca por `imagens_do_antes_e_depois`, `c31_imagens_abertas` e `hora_do_commit` em
+  `regras_dos_agentes/`, `tests/`, `ganchos/`: só a peça, o teste dela e a definição de `hora_do_commit` em
+  `conversa_com_o_git.py`, linha 89).
+
+## Plano (copiado da ordem)
+1. **O teste que acusa o defeito.** — escrito e rodado na partida; **parado no nome** (pergunta 3).
+2. **O conserto.** — não começado (perguntas 1 e 2).
+3. **A prova na entrega de verdade.** — não começado.
+4. **Conferir tudo e entregar.** — não começado.
+
+## Item 1: os dois testes, rodados no código da partida
+Os testes estão no fim de `tests/test_trava_c31_imagens_abertas.py`, com nome provisório `test_PROVISORIO_...` até a
+resposta da pergunta 3. O caso do defeito: a imagem antiga é guardada no git num commit com a hora fixa em 2000, que vira
+a partida da ordem; o arquivo no disco é mais novo (como numa cópia nova), sem depender do relógio da máquina (E13).
+
+Rodada no código da partida (a peça é a mesma de `cd0f696f`: o ramo só acrescentou a ordem e o Livro):
+`.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q -p no:cacheprovider`
+
+```
+.....F.                                                                  [100%]
+FAILED tests/test_trava_c31_imagens_abertas.py::test_PROVISORIO_defeito_d1065_imagem_antiga_guardada_no_git_nao_e_da_entrega
+E   AssertionError: a entrega foi recusada por uma imagem antiga, guardada no git na partida e não gerada por ela:
+    [Recusa(peca=31, motivo='o agente não abriu 1 de 1 imagens que gravou ou que o antes e depois gerou:
+    relatorios/conferir/conferencia-antiga-2026-10-05/depois/palatino_p066.png', ...)]
+1 failed, 6 passed in 20.86s
+```
+O do defeito falha por uma conferência (AssertionError) com o defeito na mensagem; o da proteção passa. Falta só o nome.
+
+## O que achei ao testar o conserto (rascunho, desfeito; nada guardado)
+Para saber se o conserto da ordem quebrava algo, montei-o num rascunho, rodei o arquivo de teste e voltei a peça ao
+original (cópia em `C:\Users\fotog\AppData\Local\Temp\claude\s\162267314821\scratchpad\c31_original.py`).
+
+- **Sem olhar a data, como a ordem pede** (tirar da conta só o que está no git na partida):
+  `1 failed, 6 passed` — quebra o teste antigo
+  `test_nao_pode_barrar_volta4_antes_e_depois_todas_abertas_e_as_de_antes_da_partida` (linha 100): as imagens que
+  ficaram na cópia de uma entrega anterior, fora do git e criadas antes da partida, voltam a ser cobradas.
+- **Tirando da conta o que está no git na partida e mantendo a data só para o que não está no git:** `7 passed`
+  (os 5 antigos e os 2 novos).
+- **A função que a ordem manda usar não acha as imagens:** `arquivos_da_pasta_no_commit(".", "cd0f696f",
+  "relatorios/conferir")` devolve **0** arquivos (ela não desce nas pastas de dentro, e as 269 imagens estão todas em
+  subpastas); a vizinha dela na mesma peça única do git, `arquivos_do_commit` (já existe, usada pela peça 33), devolve
+  **536** arquivos, 269 imagens.
+
+## Perguntas para o Samuel
+
+### Pergunta 1 (para o Samuel): imagens que sobraram de outro trabalho na mesma pasta
+
+**Do que se trata.** É a conferência automática que roda quando um agente entrega o trabalho: ela confere se o agente
+abriu, uma por uma, as imagens de antes e depois daquele trabalho. Hoje ela recusou a entrega da prévia por 269 imagens
+antigas, de outubro, que não são da prévia (o conserto que você mandou fazer hoje).
+
+**O que acontece hoje.** A conferência decide "esta imagem é deste trabalho" pela data em que o arquivo apareceu na pasta.
+Isso erra com as imagens antigas guardadas no projeto: numa pasta nova elas aparecem com a data do dia. Mas a mesma data
+também acerta um caso que já está testado: imagens que sobraram na pasta de um trabalho anterior (feitas antes deste
+começar) **não** são cobradas deste.
+
+**O ponto.** O pedido do conserto diz para a conferência deixar de olhar a data. Se deixar, as imagens que sobraram de um
+trabalho anterior voltam a ser cobradas, e o teste que já existe para isso quebra. Isso mudaria uma coisa já escolhida e
+testada, por isso parei.
+
+**O que você escolhe:**
+- **Opção 1 (sugestão):** as imagens guardadas no projeto no início do trabalho nunca são cobradas (o conserto); as que
+  não estão guardadas continuam decididas pela data, como hoje. Resultado: a recusa da prévia some, a imagem nova não
+  aberta continua recusada e as sobras de outro trabalho continuam sem cobrança. Testei num rascunho: os 7 testes
+  passam, os 5 antigos sem mudar nada. Nada do que já funciona muda.
+- **Opção 2:** deixar de olhar a data de vez, como está no pedido. Resultado: a recusa da prévia some, mas qualquer
+  imagem que sobrou de outro trabalho na mesma pasta passa a ser cobrada (o agente teria de abri-la ou apagá-la). O teste
+  antigo teria de mudar, o que precisa da sua aprovação.
+- **Só comentário.**
+
+Situação: o conserto está parado esperando esta resposta; nada foi mudado na conferência.
+
+### Pergunta 2 (técnica, para a gerente): qual função do git usar
+O pedido manda usar `arquivos_da_pasta_no_commit` (`regras_dos_agentes/conversa_com_o_git.py`, linha 366). Ela não desce
+nas subpastas e devolve 0 arquivos para `relatorios/conferir` na partida `cd0f696f`. A vizinha dela, `arquivos_do_commit`
+(linha 375, mesma peça única do git, já usada pela peça 33), desce e devolve os 536 arquivos (269 imagens). Sugestão:
+usar `arquivos_do_commit`; nenhuma função nova é escrita.
+
+### Pergunta 3 (técnica, para a gerente): o nome dos dois testes
+A rodada "Falha na partida" (`regras_dos_agentes/falha_na_partida.py`, `PREFIXO = "test_tem_que_barrar"`) roda no código
+da partida só os testes novos cujo nome começa por `test_tem_que_barrar`, e cada um tem de falhar lá por uma conferência.
+Se não houver nenhum, ela diz "NAO CONFERIDO (nenhum teste novo \"tem que barrar\")", e o formulário da entrega deixa a
+entrega pendente (`formulario.py`, linhas 545 a 551).
+- O teste do defeito confere uma coisa que **não pode** ser barrada (a imagem antiga guardada), mas precisa começar por
+  `test_tem_que_barrar` para ser rodado na partida: o nome e o que ele confere não combinam (a ordem manda parar aqui).
+- O teste da proteção confere uma coisa que **tem que** ser barrada (a imagem nova não aberta), mas passa na partida; se
+  começar por `test_tem_que_barrar`, a rodada diz "passa na partida: não prova o conserto" e barra a entrega.
+
+Sugestão: o do defeito como `test_tem_que_barrar_d1065_imagem_antiga_guardada_no_git_cobrada_como_da_entrega` (o
+"tem que barrar" lido como "o teste barra o defeito": a cobrança indevida), e o da proteção com um nome fora dos dois
+prefixos, `test_continua_barrando_d1065_imagem_nova_fora_do_git_nao_aberta` (a rodada da partida não o roda, e ele passa
+antes e depois, como a ordem pede). Os dois nomes ficam ao lado de um par fora do costume "tem que barrar / não pode
+barrar" (D-957); por isso pergunto antes.
+
+## Decisões procuradas antes de cada pergunta
+- Pergunta 1: D-1003 (a regra das imagens abertas), D-1035 (a volta 4, que trouxe as imagens do antes e depois e o
+  teste "as de antes da partida não contam"), D-605 (teste antigo não muda), D-1065 (o pedido). Nenhuma diz o que fazer
+  com as sobras de outro trabalho quando a data sai.
+- Pergunta 3: D-957 (o par "tem que barrar / não pode barrar"), D-1007 (o teste do conserto falha na partida). Nenhuma
+  trata o conserto de uma recusa indevida (falso alarme), em que o teste que falha na partida é um "não pode barrar".
+
+## Commit
+(o commit desta parada vem logo abaixo no ramo)
