@@ -1100,3 +1100,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 15/12/2026 | **Todo problema novo que o conferente achar vai com print e o caminho de cliques (D-1074).** Ele: "caso ele ache problemas novos, ele tira print também" | chat | Samuel |
 | 15/12/2026 | **O relatório do conferente diz, função por função, se a prévia mostrou o mesmo que saiu no PDF, com os dois prints, onde e quanto difere (D-1075).** Ele: "tem que falar de forma bem especifica esse resultado" | chat | Samuel |
 | 15/12/2026 | **Aprovada a ordem do conferente da primeira parte da prévia, para começar já (D-1076).** Ele: "Sim, e não precisa terminar a trava, pode iniciar sem a trava que você está arrumando, já fechei tudo no pc para ele ficar livre" | chat | Samuel |
+| 15/12/2026 | **Aprovada a ordem da segunda parte do motor da prévia (D-1077).** Ele: "vamos fazer a proxima parte então" e "Ok, vamos começar a ordem de serviço" | chat | Samuel |
