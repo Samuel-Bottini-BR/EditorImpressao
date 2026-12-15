@@ -67,7 +67,18 @@ nova que o agente não abriu continua recusada.
    "Trava, conferência 29: o comando do agente cita a pasta principal fora da cópia dele
    (d:/programas/editorimpressao/relatorios/motor-da-previa-2026-12-12/). o agente trabalha só na cópia da ordem dele;
    ler, com as ferramentas de ler (D-991)."
-4. **Conferir tudo e entregar.** — não começado.
+4. **Conferir tudo e entregar.** — PARADO: um teste da trava falha no PC (a ordem manda parar).
+   - Os 53 `tests/test_trava_*.py`, um arquivo por vez no PC (15/12/2026): 52 passam inteiros; o
+     `tests/test_trava_ganchos_para_ligar.py` dá `1 failed, 1 passed`.
+   - O que falha: `tests/test_trava_ganchos_para_ligar.py::test_tem_que_barrar_nao_esta_ligada_ainda`, com a mensagem
+     `AssertionError: a trava só é ligada depois do teste do Samuel (D-968)` / `assert not True` (linha 25). O teste lê
+     `.claude/settings.json` da cópia e exige que o gancho de abrir agente NÃO esteja lá; ele está desde o commit
+     `268c7e07` ("Liga a trava ... para testar no uso de verdade (pedido do Samuel em 11/12)").
+   - Não vem deste conserto: `git diff cd0f696f HEAD -- .claude tests/test_trava_ganchos_para_ligar.py
+     regras_dos_agentes/trava/comum/ordens_que_contam.py` sai vazio; o mesmo teste falha igual no código da partida.
+     Não mexi nele (não está no "Pode mexer", e teste antigo não se muda para passar).
+   - A rodada do GitHub com `-f partida=cd0f696f` foi disparada no commit `8ddc5dc3`: número 49597666878, ainda
+     rodando quando parei.
 
 ## Item 1: os dois testes, rodados no código da partida
 No fim de `tests/test_trava_c31_imagens_abertas.py`:
