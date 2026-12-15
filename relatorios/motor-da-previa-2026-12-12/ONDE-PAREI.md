@@ -7,14 +7,11 @@ anteriores escreveram aqui e saiu está no git (`git show 61e86dcb:` deste arqui
 
 ## Andamento
 
-**PARADO em 14/12/2026, no fim do item 3, esperando a resposta da pergunta do fim deste arquivo.** Os itens 1 e 2 estão prontos. Do 3
-está tudo feito, menos a rodada do GitHub sem falha no último commit: na segunda rodada um teste antigo travou.
-
 Os itens desta ordem, com os mesmos números:
 
 - [x] 1. O teste do Mover espera a página chegar.
 - [x] 2. O teste da trava cobra que ela esteja ligada.
-- [ ] 3. Conferir tudo e entregar: falta só essa rodada.
+- [x] 3. Conferir tudo e entregar.
 
 **A pergunta do agente anterior está respondida (D-1062):** os dois testes podem mudar.
 
@@ -59,7 +56,7 @@ O arquivo inteiro no PC: 2 passam.
 - [x] 4. O PDF dos projetos do Samuel.
 - [x] 5. Limpar o código que o motor deixou sem uso.
 - [x] 6. Os prints das 7 páginas.
-- [ ] 7. Conferir tudo e entregar: é o item 3 desta ordem.
+- [x] 7. Conferir tudo e entregar: feito no item 3 desta ordem.
 
 Já vieram prontos das ordens anteriores, e estão adiante: os 16 testes antigos (D-1055, D-1057, D-1059) e as caixinhas dos
 filtros contra o PDF (D-1058).
@@ -556,14 +553,14 @@ cortar nem endireitar. O PDF destas páginas também é o mesmo antes e depois d
 
 **GitHub, o conjunto inteiro, com a partida `e46be347`:**
 
-- Rodada 49411584758, no commit `05cd39b9` (os dois testes acertados): 7.415 passam, 155 pulados e **nenhuma falha**. Os botões:
-  370 ações, nenhuma falha. Porteiro: conferido. "Falha na partida": passou (os 9 testes "tem que barrar" falham no código de
-  antes do motor, cada um por uma conferência).
-
-- Rodada 49417409715, no commit `ddb63c57` (o último; desde a de cima só mudaram o relatório e a explicação de duas provas):
-  **1 arquivo de teste travou**, o `tests/test_caixinha_do_dividir_nao_volta.py`. Não houve teste reprovado: o processo caiu em 3,6
-  segundos, com o código 3221226505 (0xC0000409) e sem escrever nada ("sem saida"). O resto passou: 7.407 testes, 154 pulados,
-  os botões, o porteiro e a "Falha na partida". Não repeti a rodada: a ordem manda parar. É a pergunta.
+- **Rodada 49417409715, no commit `ddb63c57`, a prova da entrega:** toda verde, na segunda tentativa. 7.416 passam, 154 pulados e
+  nenhuma falha; os botões, 370 ações sem falha; porteiro conferido; "Falha na partida" passou (os 9 testes "tem que barrar"
+  falham no código de antes do motor, cada um por uma conferência). Na primeira tentativa a parte 4 caiu:
+  `tests/test_caixinha_do_dividir_nao_volta.py` fechou sozinho em 3,6 segundos, com o código 3221226505 (0xC0000409), sem saída e
+  sem nenhuma conferência falhar. É o mesmo tropeço da Lista de bugs de 20/11. A parte 4 foi repetida, com o "pode" do Samuel
+  (D-1064), e passou (o arquivo: 9 passam). Depois do `ddb63c57` só mudou este arquivo.
+- Rodada 49411584758, no commit `05cd39b9` (os dois testes acertados): 7.415 passam, 155 pulados e nenhuma falha, na primeira
+  tentativa. Os botões: 370 ações, nenhuma falha. Porteiro: conferido. "Falha na partida": passou.
 
 As rodadas das ordens anteriores:
 
@@ -652,43 +649,18 @@ diferença foi de 2,1 a 2,6 s. A ordem manda só medir.
 
 ## Perguntas para o Samuel
 
-### 1. Posso repetir no GitHub só a parte da rodada que travou?
-
-**Do que se trata.** São os testes automáticos que rodam num computador da internet antes da entrega da prévia. Rodei tudo duas
-vezes. Na primeira, todos os 7.415 passaram. Depois só mudei o texto do relatório e rodei de novo. Na segunda, um arquivo de
-teste antigo travou logo no começo. Os outros passaram.
-
-**Que teste é.** O que confere se a caixinha "Dividir folhas ao meio", desmarcada no Automático, continua desmarcada. Nenhum dos
-testes dele reprovou: o programa que roda os testes caiu antes de terminar, sem dizer o motivo.
-
-**É defeito da prévia?** Parece que não, mas não provei. Essa mesma queda já está na lista de bugs desde 20/11, antes de a prévia
-ser mexida, e nas outras vezes passou ao repetir. Hoje, no seu computador, escondido, o arquivo passou 4 vezes em 4. Por que ele
-cai, ninguém sabe ainda.
-
-**O que você escolhe:** o que fazer com essa queda.
-
-- **A. Repetir só a parte que caiu (a sugestão).** Leva uns 15 minutos. Se passar, a entrega segue, com a queda escrita nas
-  ressalvas. Se cair de novo, paro e aviso.
-- **B. Descobrir antes por que ele cai.** É outro trabalho, com outra aprovação sua, e a entrega da prévia espera por ele.
-- **C. Só comentário.**
-
-Na A, nada muda no programa nem no PDF.
-
-## Decisões procuradas antes de cada pergunta
-
-### 1. Posso repetir no GitHub só a parte da rodada que travou?
-
-- Procuradas: D-1063 e a ordem ("pare se qualquer teste falhar, mesmo uma vez só"), D-605, D-993 (a prova é a rodada) e a D-590 (o
-  que esse teste cobra).
-- Por que ainda não está respondida: a ordem manda parar, e não diz o que fazer com um teste que já se sabe que cai às vezes.
-- *Para a gerente:* a queda está na Lista de bugs (PLANO-DEFINITIVO, 20/11, rodada 44675872042) e repetiu na 44952773951; nas duas
-  passou na segunda tentativa. Nas cinco rodadas completas desde 12/12, antes desta, o arquivo passou (9 testes). O comando é
-  `gh run rerun 49417409715 --failed`. A rodada vale para o último commit: depois do `ddb63c57` só mudou este arquivo.
+Nenhuma.
 
 ## Ressalvas
 
-- **Um teste antigo travou na segunda rodada do GitHub,** e não sei por quê (ver "Testes" e a pergunta). O relatório `parte1` conta a
-  primeira rodada, em que tudo passou, e não fala dessa queda.
+- **Um teste antigo tropeçou na rodada da entrega.** Na primeira tentativa da 49417409715, a parte 4 caiu:
+  `tests/test_caixinha_do_dividir_nao_volta.py` fechou sozinho, com o código 3221226505 (0xC0000409), sem saída e sem nenhuma
+  conferência falhar. É o mesmo tropeço da Lista de bugs de 20/11; a causa continua desconhecida. A parte foi repetida (D-1064) e
+  passou.
+- **O relatório `parte1` não foi mexido depois da rodada.** A frase "Todos passam. São 7.415 testes [...]" se apoia na primeira
+  rodada (49411584758) e não fala do tropeço. Na rodada da entrega também todos passam, mas são 7.416, com 154 pulados. Acertar a
+  frase muda o `.html` e o `.pdf`, e a rodada deixaria de valer para o último commit: seria preciso rodar tudo de novo. Ficou para
+  a gerente decidir.
 - **O nome do teste da trava é diferente do escrito na ordem,** por resposta da gerente (14/12). A ordem dizia
   `test_tem_que_barrar_a_trava_esta_ligada`. Todo teste novo que começa com `test_tem_que_barrar` roda no GitHub também no código
   de antes do trabalho, e lá tem de falhar. Este passa lá: a trava foi ligada em 11/12, antes do motor. Com aquele nome a
