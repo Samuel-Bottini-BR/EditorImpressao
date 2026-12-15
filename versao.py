@@ -26,7 +26,7 @@ e a 1.1.0.
 
 from __future__ import annotations
 
-VERSAO = "1.1.0"
+VERSAO = "1.2.0"
 
 # O nome INTERNO do pacote para o Velopack (o --packId do vpk). Aparece so em
 # lugares tecnicos: os arquivos <ID>-<versao>-full.nupkg e <ID>-<versao>.assinatura
