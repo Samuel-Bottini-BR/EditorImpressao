@@ -33,13 +33,17 @@ O QUE FAZ, E O QUE NÃO FAZ
     caso do painel ("Só as letras" valendo). Com "Respeitar as gravuras achadas" desligada na
     página ela fica clicável e vale (conserto de 02/11/2026).
 
-    O QUE SE VÊ É O QUE SAI: a página grande é sempre feita pelo mesmo caminho do PDF
-    (core.pipeline.renderizar_com_filtro, o mesmo da GerenciadorPrevias.pegar_com_filtro), numa
-    CÓPIA da página com as opções mexidas aqui; sem nada mexido, é a própria pegar_com_filtro.
-    Antes (21/10) o ajuste mexido aqui mostrava a página só com o filtro, sem o "Só as letras".
+    O QUE SE VÊ É O QUE SAI: a página grande é sempre a página do PDF, desenhada pela função do
+    PDF na resolução dele e diminuída a DPI_DA_TELA_CHEIA (o motor da prévia, segunda parte,
+    15/12/2026, D-1041): sem nada mexido, GerenciadorPrevias.pegar_com_filtro; com algo mexido,
+    a CÓPIA da página com as opções daqui (core.pipeline.desenhar_para_mostrar, _TarefaDasOpcoes).
+    Até 15/12 era desenhada a 150, e faltavam pontos e letras que o PDF tem. Antes (21/10) o
+    ajuste mexido aqui mostrava a página só com o filtro, sem o "Só as letras".
     O antes e depois não tem zoom (a página inteira, lado a lado na mesma imagem).
-    Os cartões da fila, à esquerda, são essa mesma imagem, pequena (D-648, 10/11/2026: antes
-    copiavam as figurinhas do painel Filtro e ficavam vazios com ele fechado).
+    Os cartões da fila, à esquerda, são essa mesma imagem (D-648, 10/11/2026: antes copiavam as
+    figurinhas do painel Filtro e ficavam vazios com ele fechado), sem outra redução (o cartão
+    a põe no tamanho dele ao pintar). Enquanto a nova não chega, a de antes da mesma página fica
+    (D-1046, a regra da página grande; resposta 3 da gerente, 15/12/2026).
 
 Seguro mudar: tamanhos, textos e o DPI_DA_TELA_CHEIA. Arriscado: aplicar o filtro na página ao
 escolher (o "Fechar sem mudar" perderia o sentido) ou desenhar a página no fio da tela (trava).
@@ -72,8 +76,7 @@ from ui import estilo
 from ui.estilo import estilo_da_caixinha_com_quadrado
 from ui.widgets.visualizador import numpy_para_qimage
 
-DPI_DA_TELA_CHEIA = 150          # nítido na tela cheia, sem demorar demais (a prévia é 110)
-ALTURA_DO_CARTAO = 260           # a página pequena dos cartões da fila (a mesma do painel Filtro)
+DPI_DA_TELA_CHEIA = 150          # em que a página do PDF é MOSTRADA aqui (diminuída; a prévia é 110)
 LARGURA_DAS_OPCOES = 300         # a coluna das opções, à direita (com a barra de rolar)
 TECLAS = {Qt.Key_1: ORIGINAL, Qt.Key_2: PRETO_E_BRANCO, Qt.Key_3: MELHORAR, Qt.Key_4: MAGICO_PRO}
 SO_NESTA, TODAS, DAQUI_EM_DIANTE = "nesta", "todas", "daqui"
@@ -85,8 +88,9 @@ class _Sinais(QObject):
 
 class _TarefaDasOpcoes(QRunnable):
     """A página com um filtro e opções que ainda não foram gravados, em segundo
-    plano, pelo MESMO caminho do PDF (core.pipeline.renderizar_com_filtro) numa
-    cópia da página: o que a tela cheia mostra é o que vai sair."""
+    plano, pelo MESMO caminho do PDF numa cópia da página (core.pipeline.
+    desenhar_para_mostrar: a função do PDF, na resolução dele, diminuída a
+    DPI_DA_TELA_CHEIA): o que a tela cheia mostra é o que vai sair."""
 
     def __init__(self, chave, caminho_pdf, projeto, copia, filtro, sinais) -> None:
         super().__init__()
@@ -96,12 +100,12 @@ class _TarefaDasOpcoes(QRunnable):
     def run(self) -> None:
         try:
             from core.pdf_io import abrir_pdf
-            from core.pipeline import renderizar_com_filtro
+            from core.pipeline import desenhar_para_mostrar
 
             doc = abrir_pdf(self.caminho_pdf)
             try:
-                saida, _ = renderizar_com_filtro(doc, self.projeto, self.copia, self.filtro,
-                                                 dpi=DPI_DA_TELA_CHEIA)
+                saida, _ = desenhar_para_mostrar(doc, self.projeto, self.copia, DPI_DA_TELA_CHEIA,
+                                                 self.filtro)
             finally:
                 doc.close()
             self.sinais.pronta.emit(self.chave, saida)
@@ -395,6 +399,8 @@ class FiltrosEmTelaCheia(QDialog):
         # D-648: o que cada cartão da fila já mostra (filtro -> id da imagem de
         # origem), para não refazer o desenho pequeno a cada atualização
         self._nos_cartoes: dict[str, int | None] = {}
+        # a última página grande posta, por página (D-1046: fica até a nova chegar)
+        self._ultima: tuple | None = None
         self._pedidas: set = set()
         self._pool = QThreadPool(self)
         self._pool.setMaxThreadCount(1)
@@ -761,10 +767,15 @@ class FiltrosEmTelaCheia(QDialog):
             # escolhida, com as margens iguais), pela conta da tela de conferir
             como_sai = getattr(self.conferir, "_como_sai_no_pdf", None)
             depois = self._imagem(self.escolhido)
+            indice = self.conferir.indice_pagina
             if como_sai is not None:
-                indice = self.conferir.indice_pagina
                 depois = como_sai(depois, indice, DPI_DA_TELA_CHEIA)
                 antes = como_sai(antes, indice, DPI_DA_TELA_CHEIA)
+            # D-1046: enquanto a nova não chega, a de antes da mesma página fica
+            if depois is None and self._ultima is not None and self._ultima[0] == indice:
+                depois = self._ultima[1]
+            elif depois is not None:
+                self._ultima = (indice, depois)
             self.vista.definir(antes, depois, comparando,
                                ("antes: Original", f"depois: {nome}"), aviso)
             self._pintar_os_cartoes()
@@ -785,21 +796,22 @@ class FiltrosEmTelaCheia(QDialog):
         Filtro; aberta pelo menu Ver com outra ferramenta, nada era desenhado. E, com o painel
         aberto, mostravam a conta mais simples das figurinhas (revisão de 10/11, A2), não a da
         página grande. Arriscado: voltar a copiar as figurinhas do painel."""
-        from core.pdf_io import limitar_altura
-
         conferir = self.conferir
         indice = conferir.indice_pagina
         como_sai = getattr(conferir, "_como_sai_no_pdf", None)
         for chave, cartao in self.cartoes.items():
             img = self._imagem(chave)
-            marca = None if img is None else id(img)
-            if self._nos_cartoes.get(chave, -1) == marca:
+            if img is None:
+                if chave not in self._nos_cartoes:
+                    cartao.definir_amostra(None)        # nada desta página ainda
+                continue                                # a de antes fica (D-1046)
+            if self._nos_cartoes.get(chave) == id(img):
                 continue
-            self._nos_cartoes[chave] = marca
-            if img is not None:
-                if como_sai is not None:
-                    img = como_sai(img, indice, DPI_DA_TELA_CHEIA)
-                img = limitar_altura(img, ALTURA_DO_CARTAO)
+            self._nos_cartoes[chave] = id(img)
+            if como_sai is not None:
+                img = como_sai(img, indice, DPI_DA_TELA_CHEIA)
+            # a mesma imagem da página grande, sem outra redução (o cartão a põe no tamanho
+            # dele ao pintar): uma redução só, a da página do PDF (segunda parte do motor)
             cartao.definir_amostra(img)
 
     def _imagem(self, filtro: str):
@@ -869,6 +881,7 @@ class FiltrosEmTelaCheia(QDialog):
         self.opcoes.clear()
         self.escolhido = self.pagina.filtro
         self._nos_cartoes.clear()            # outra página: os cartões são pintados de novo
+        self._ultima = None
         self.atualizar()
 
     def usar(self) -> None:
