@@ -19,19 +19,19 @@ partida da ordem; cada uma delas tem de ter sido aberta por um agente da ordem.
 do arquivo no disco, `_hora_em_que_nasceu`).
 
 ## Todas as cópias conhecidas
-- `imagens_do_antes_e_depois` é o único lugar que conta as imagens de `relatorios/conferir/` na entrega (busca da gerente em
-  15/12 por `imagens_do_antes_e_depois` e `c31_imagens_abertas` em `regras_dos_agentes/` e `tests/`: só a peça e o teste dela).
-- `imagens_gravadas`, na mesma peça, conta as imagens que o ramo gravou na pasta da ordem pelo git (mudados entre a partida e a
+- A função imagens_do_antes_e_depois é o único lugar que conta as imagens de `relatorios/conferir/` na entrega (busca da gerente em
+  15/12 por imagens_do_antes_e_depois e c31_imagens_abertas em `regras_dos_agentes/` e `tests/`: só a peça e o teste dela).
+- A função imagens_gravadas, na mesma peça, conta as imagens que o ramo gravou na pasta da ordem pelo git (mudados entre a partida e a
   ponta): esta já não depende da data do disco e não muda.
-- A função que lista os arquivos de uma pasta num commit já existe: `arquivos_da_pasta_no_commit` em
+- A função que lista os arquivos de uma pasta num commit já existe: arquivos_da_pasta_no_commit, em
   `regras_dos_agentes/conversa_com_o_git.py` (a peça única de conversa com o git). Use-a; não escreva outra.
-- O comentário de `PASTA_DO_ANTES_E_DEPOIS` diz que as imagens dali "ficam fora do git (`.gitignore`)": não é verdade para as 269
+- O comentário de PASTA_DO_ANTES_E_DEPOIS diz que as imagens dali "ficam fora do git (`.gitignore`)": não é verdade para as 269
   antigas. Acerte o comentário junto.
 
 ## Pode mexer
 - `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`
 - `tests/test_trava_c31_imagens_abertas.py`
-- `relatorios/conserto-trava-peca31-2026-12-15/ONDE-PAREI.md`
+- `novo:relatorios/conserto-trava-peca31-2026-12-15/ONDE-PAREI.md`
 - `novo:_tmp/` — os temporários (fora do git)
 
 ## Não pode mexer
@@ -56,7 +56,11 @@ do arquivo no disco, `_hora_em_que_nasceu`).
 - **Commit de partida da prova:** `cd0f696f`.
 
 ## Páginas de teste
-Não se aplica: a trava confere a entrega dos agentes e não toca nenhuma página de livro nem o PDF.
+- palatino_p066: não deve mudar
+- siebmacher_p009: não deve mudar
+- graduale_p221: não deve mudar
+
+A trava confere a entrega dos agentes e não toca nenhuma página de livro nem o PDF: nenhuma página pode mudar.
 
 ## O que o Samuel vê
 **Antes:** a entrega da primeira parte da prévia fica recusada pela trava, por 269 imagens antigas que não são dela; toda entrega
