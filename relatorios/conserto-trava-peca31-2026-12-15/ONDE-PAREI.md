@@ -3,9 +3,8 @@
 Ordem: `relatorios/conserto-trava-peca31-2026-12-15/ORDEM.md` (D-1065, D-1070). Cópia
 `D:\programas\EditorImpressao\.claude\worktrees\conserto-trava-peca31`, ramo `conserto-trava-peca31-2026-12-15`.
 
-**Situação (15/12/2026): PARADO no item 4.** Na rodada do GitHub 49598830593 falhou um teste de fora deste conserto
-(`tests/test_decisoes_atualizacao.py::test_d714_a_versao_vem_de_um_lugar_so`; ver "Testes"). A ordem manda parar.
-Itens 1 e 2 feitos; o item 3 fica com a gerente, depois da junção (erro da ordem, abaixo).
+**Situação (15/12/2026): entrega pronta para a conferência da gerente.** Itens 1, 2 e 4 feitos pelo agente; o item 3
+fica com a gerente, depois da junção (erro da ordem). Rodada do GitHub 49604055745: success, nenhum teste falha.
 
 ## Arquivos que vou mexer
 - `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`
@@ -124,7 +123,7 @@ as outras continuam decididas pela data, como antes (D-1065, D-1070). Dois teste
   por vez (antes da junção da gerente): 52 inteiros; `test_trava_ganchos_para_ligar.py` falhava por motivo de fora deste
   conserto (ver Ressalvas). Depois da junção (`486ac7b0`): `tests/test_trava_ganchos_para_ligar.py` → `2 passed`;
   `tests/test_trava_c31_imagens_abertas.py` → `7 passed`.
-- **GitHub:** rodada **49598830593** (ramo na ponta `486ac7b0`, `-f partida=cd0f696f`): **falhou** (failure).
+- **GitHub, rodada anterior:** **49598830593** (ramo na ponta `486ac7b0`, `-f partida=cd0f696f`): **falhou** (failure).
   - Passaram: "Falha na partida" (success), "Porteiro (juiz da versão de teste)", as partes 1, 3, 4 e 5 da suíte e
     "Botões e prints da janela real".
   - Falhou a parte 2 da suíte, com um teste só: `tests/test_decisoes_atualizacao.py::test_d714_a_versao_vem_de_um_lugar_so`
@@ -135,7 +134,10 @@ as outras continuam decididas pela data, como antes (D-1065, D-1070). Dois teste
     desde 16/11 (`16c838a7`) o comentário de exemplo `versao: str      # "1.2.0"` (linha 216), que agora coincide com o
     número. Nenhum commit meu mexe em `versao.py`, `assinatura.py` ou nesse teste. Não mexi: fora do "Pode mexer".
   - A rodada anterior, 49597666878 (antes da junção), foi cancelada pela gerente; nela a "Falha na partida" deu success.
-- **GitHub, rodada que vale:** RODADA_FINAL
+- **GitHub, rodada que vale:** **49604055745** (ramo na ponta `94fe125d`, depois das duas junções da gerente;
+  `-f partida=cd0f696f`): **success**. Todas as partes passaram: suíte 1 a 5, "Botões e prints da janela real",
+  "Porteiro (juiz da versão de teste)", "Falha na partida" e "Resumo"; velocidade e antes/depois pulados (não pedidos).
+  Depois do commit testado só mudou este ONDE-PAREI (`.md`).
 
 ## Testes com peça de mentira
 Nenhum: os testes usam o projeto de prova (`tests/trava_projeto_de_prova.py`), com git de verdade numa pasta temporária
@@ -201,10 +203,10 @@ Não se aplica: nenhuma linha do programa (`core/`, `ui/`, `.py` da raiz) muda; 
 2. **O conserto.** — feito (commit `093560c5`), com a D-1070 no lugar de "deixa de olhar a data do disco".
 3. **A prova na entrega de verdade.** — feito pela gerente depois da junção, por erro da ordem (o agente não pode citar
    a pasta principal); commit `8ddc5dc3` só com a anotação.
-4. **Conferir tudo e entregar.** — PARADO: falha na rodada do GitHub de um teste de fora (ver "Testes").
+4. **Conferir tudo e entregar.** — feito: rodada 49604055745 verde; este formulário (commit "Item 4 do plano").
 
 ## Perguntas para o Samuel
 Nenhuma: as quatro perguntas desta tarefa foram respondidas (ver "Perguntas respondidas").
 
 ## Commit
-o commit desta parada (o último do ramo); a entrega não está pronta.
+o commit "Item 4 do plano" (o último do ramo); código testado na rodada 49604055745: `94fe125d`.
