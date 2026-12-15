@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 14/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -56](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **A primeira parte do motor da prévia (a página grande) está terminada e entregue só no ramo `motor-da-previa-parte1-continuacao4-2026-12-14` (`b8bb04e3`)**: o PDF dos 11 projetos do Samuel saiu igual (640 páginas), a tela igual ao PDF nos 21 prints, e o GitHub toda verde (rodada 49417409715, com a parte 4 repetida, D-1064). Não conferida por outro agente, não testada pelo Samuel, não juntada. O programa do Kaique e a versão de teste não mudaram.
+> - **A trava recusou a entrega por um defeito dela** (peça 31: conta como novas 269 imagens antigas que vêm em toda cópia nova). **Pergunta aberta no chat: "Você aprova abrir o conserto da trava?"**
+> - **Outra pergunta aberta:** "Posso excluir as 96 cópias do grupo 1, que liberam 85 GB?" (lista em `relatorios/limpeza-das-copias-2026-12-14/`).
+> - **O tempo piorou em vários casos** (ex.: Mágico pro 0,64 → 1,87 s; página nova no GitHub 2,07 → 4,39 s); ele ainda não viu os números.
+> - Depois: verificador separado com a janela de verdade, o teste dele, e só então juntar. A D-634 foi cancelada (D-1061); o corte das pontas ao girar no Endireitar ficou só anotado.
+> - Continuam: 9 respostas da Central esperando a gerente, a volta 5 da trava, as escolhas antigas da gerente que ele não revisou.
+>
+> **Antes (12/12, noite), já superado:**
 > **Onde o projeto está em 12/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -55](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O primeiro conserto real, a prévia que não acompanha o PDF, está no meio:** o plano foi aprovado em três partes (D-1053), e o motor da primeira (a página grande) está **escrito só no ramo do agente**, sem conferência, sem teste do Samuel e sem junção. O programa do Kaique e a versão de teste não mudaram.
 > - **O PDF saiu idêntico** nas 1.184 comparações do gabarito. Faltam os projetos dele, o tempo da página, os prints das 7 páginas e o GitHub com o código final.

@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 12/12/2026, noite (PARTE -55; a anterior, PARTE -54, é de 12/12, madrugada). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 14/12/2026, noite (PARTE -56; a anterior, PARTE -55, é de 12/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,199 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -56 — Checkpoint de 14/12/2026, noite: a primeira parte do motor da prévia terminada e entregue num ramo à parte (GitHub toda verde); a trava recusou a entrega por um defeito dela; D-1058 a D-1064 (leia isto primeiro)
+
+Conversa `e4afc700` (14/12 14:46 UTC a 15/12 02:23 UTC; resumida duas vezes no meio), depois do checkpoint `e5397a9e`
+(13/12 03:12 UTC). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-13T03:12` (com as respostas da
+gerente onde o destino não estava no Livro), o git de todos os ramos, as rodadas do GitHub e a Central lida na hora do
+checkpoint. As conversas `29871515` (Buscador e Baixador) e `7c468f76` aparecem na lista sem fala nova. A PARTE -55
+continua valendo como fundo (o plano do motor e a primeira ordem).
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa** e dizer ao Samuel.
+2. **Retomar a pergunta aberta, sem reconstruir:** "Você aprova abrir o conserto da trava?" (§6). Ele respondeu com
+   perguntas três vezes ("isso foi em todos os testes feitos?", "que defeito, e os prints de todos os testes não foram
+   refeitos quando foi feito o teste?", "que trava?"), todas explicadas, e então veio o `/checkpoint`: **sem resposta.**
+3. **Se ele aprovar:** registrar no Livro e no Registro (D-1065, as duas cópias) e escrever a ordem do conserto (§5,
+   primeiro item: a causa e o jeito sugerido), com aprovação dele para a ordem (D-926/D-992). Depois do conserto juntado,
+   rodar de novo `trava entregar relatorios/motor-da-previa-2026-12-12/ORDEM-parte1-continuacao4.md`.
+4. **Com a entrega aceita:** a gerente confere os commits e a rodada; traz os números ao Samuel (inclusive o tempo, que
+   piorou em vários casos, §5); escreve a ordem do **verificador separado** (aprovação própria), que pilota a janela de
+   verdade no PC; depois o teste dele. **Nada se junta antes.**
+5. **A outra pergunta aberta:** "Posso excluir as 96 cópias do grupo 1, que liberam 85 GB?" (§6). Uma pergunta por vez.
+6. O agente da continuação 4 (`a72bfb0c9c5180152`) morre com a conversa; o trabalho dele está terminado e guardado, não
+   precisa dele.
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `8d7277af` antes deste checkpoint, igual ao `origin`.** Desde o último checkpoint
+  entraram só documentos (Livro, plano, ordens, a lista das cópias). **O programa do Kaique e a versão de teste do Samuel
+  não mudaram.**
+- **A primeira parte do motor da prévia (a página grande) está terminada e entregue só no ramo
+  `motor-da-previa-parte1-continuacao4-2026-12-14`, ponta `b8bb04e3`** (cópia `.claude/worktrees/motor-da-previa-parte1-continuacao4`).
+  Ele contém o código das ordens anteriores (via `61e86dcb`). **Não conferido por outro agente, não testado pelo Samuel,
+  não juntado.**
+- **GitHub, rodada 49417409715** (commit `ddb63c57`; depois dele só mudou o ONDE-PAREI): **toda verde** depois de repetir
+  a parte 4 (D-1064): 7.416 passam, 154 pulados, nenhuma falha; botões com 370 ações; porteiro; "Falha na partida". Na
+  primeira tentativa a parte 4 caiu (§5). Antes, a rodada 49411584758 (`05cd39b9`) também foi toda verde (7.415).
+- **`trava entregar` da continuação 4: recusada só pela peça 31**, um defeito da trava (§5). Nenhuma outra recusa.
+- **Nada rodando** na hora do checkpoint: nenhum agente, nenhuma tarefa em segundo plano.
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | onde | situação |
+|---|---|---|
+| primeira parte, 2ª continuação | `ORDEM-parte1-continuacao2.md`; ramo `motor-da-previa-parte1-continuacao2-2026-12-14`, ponta `bf3ee784` | **parada** (D-1061). Fez: o último dos 16 testes antigos (D-1057/D-1059); cada caixinha dos filtros, tela contra PDF (D-1058): 22 testes, 44 casos do gabarito, todos iguais. Parou na D-634, posta na ordem por erro da gerente |
+| primeira parte, 3ª continuação | `ORDEM-parte1-continuacao3.md`; ramo `...-continuacao3-2026-12-14`, ponta `61e86dcb` | **parada** (D-1063). Fez: um teste para cada decisão do motor (D-649, D-1048, D-1050, D-1052, D-1053); tempo e memória, antes e depois; o PDF dos 11 projetos do Samuel, 640 páginas, **zero diferenças**; nada a apagar; 21 prints com a tela igual ao PDF; o relatório `parte1` (três formatos); o filtro de velocidade do GitHub. Parou no teste antigo do Mover |
+| primeira parte, 4ª continuação | `ORDEM-parte1-continuacao4.md`; ramo `...-continuacao4-2026-12-14`, ponta `b8bb04e3` | **entregue, recusada pela trava (peça 31, defeito dela).** Fez: o teste do Mover espera a página cortada chegar (`ff15c53b`); o teste da trava virou `test_a_trava_dos_agentes_esta_ligada` (`05cd39b9`); a rodada inteira e a entrega. Nenhuma mudança em `core/` nem `ui/` (conferido pela gerente) |
+| conferência da primeira parte por outro agente; teste do Samuel no programa | — | **não começou** (ordem e aprovação próprias, depois da entrega aceita) |
+| segunda e terceira partes do motor | — | **não começaram** |
+| separação da tinta igual à do Internet Archive | D-1044 | **não começou**, depois do motor |
+| conserto da peça 31 da trava | — | **proposto pela gerente, sem aprovação** (§6) |
+| lista das cópias do programa no disco D | `relatorios/limpeza-das-copias-2026-12-14/copias.*`, `ed6a94e4` | **entregue** (só leitura; nada apagado) |
+
+## 3. As falas dele e o destino (horas em UTC)
+
+- 14:46 "onde estamos" → explicado. 14:48 "Sim" → **D-1058**. 14:49 "pode" → **D-1059**.
+- 16:12 "como assim não mudar nem um ponto?" → explicado (o PDF fica igual; só a tela muda). 16:13 "ok" → **D-1060**.
+- 17:12 "não entendi" · 17:13 "como assim a pagina inteira?" · 17:14 "eu pedi isso? dia 04? porque eu iria querer girar
+  algo que nem está aparecendo? veja esse pedido e me mostre aqui" → a gerente mostrou: a proposta era de um agente.
+- 17:18 a 17:24 "cancela essa parte e continua a previa, porque eu não pedi nada disso" · "e segundo, porque você incluiu
+  um pedido que não tem nada haver com o plano do preview?" · "terceiro, você entendeu errado, eu estava falando da pagina
+  cortada [...]" · "mas eu não quero que mexa nisso agora [...] da onde veio essa ordem?" → **D-1061** (erro da gerente, §7).
+- 17:32 "tá mas pode ter mais alguma ordem que saiu sem eu ter pedido como essa ordem do endireitar?" → a gerente listou
+  seis escolhas dela de 26/10 ainda não feitas e ofereceu trazê-las uma por vez. 17:38 **"eu não estou falando disso,
+  estou falando que estamos executando o motor unico para o app, e você trouxe uma ordem do endireitar [...] tem mais ordens
+  assim dentro da ordem de serviço do motor? isso estava dentro da ordem do motor?"** → respondido: estava nas três ordens
+  do motor desde 12/12, por erro da gerente; relidas a ordem e o plano, nenhum outro item é de fora do motor. **A oferta
+  das seis escolhas ficou sem resposta** (ele mudou o assunto): não trazer de novo sem ele pedir. **Promessa da gerente:**
+  ao mostrar uma ordem, dizer de onde veio cada item (pedido dele, ideia de agente ou escolha dela).
+- 17:45 "o que está sendo feito agora pelo agente" · 17:46 "programa de antes?" · 17:47 "porque testar para ver se está
+  errado no de antes, a gente já não tinha feito isso? não basta que passe no novo codigo?" → explicado (o teste novo tem
+  de acusar o defeito no programa de antes, como um alarme posto à fumaça; regra dele de 19/10).
+- 18:49 e 20:43 andamento → respondido.
+- 20:46 "quantas copias de conversas e do programa tem no disco local d? desse projeto?" · 21:09 "e quantos gigas elas tem?"
+  → 237 cópias, 292 GB; 11 conversas no D (0,36 GB) e 26 deste projeto no C (0,8 GB).
+- 21:33 "quantos testes faltam?" · 21:43 "2 como assim? a trava?" → explicado. 21:44 "1- pode mudar os testes" → **D-1062**.
+- 21:59 "e o que está rodando no agente agora?" → respondido. 22:01 "aprovo" → **D-1063**.
+- 22:01 (no meio) **"eu preciso saber dessas copias o que eu posso excluir"** → a lista em quatro grupos (`ed6a94e4`);
+  pergunta aberta (§6). 23:02 tempo dos testes → respondido. 23:19 "o que são essas 96 copias?" → explicado.
+- 15/12 00:25 "pera ai, já foi feito os testes com programa aberto?" · "que parte que caiu?" · "o agente consegue abrir o
+  programa e clicar como se fosse no meu computador com mouse e tudo mais?" · "no git hub" → explicado: ninguém testou ainda
+  com o programa aberto e o mouse; no GitHub os 370 botões são apertados por dentro do programa; a roda do mouse poderia ser
+  testada lá, mas nunca foi montado; o teste com mouse e livro é do verificador no PC, e depois dele.
+- 01:34 "pode" → **D-1064**; a parte 4 repetida passou.
+- 01:51 "isso foi em todos os testes feitos?" · 01:54 "que defeito, e os prints de todos os testes não foram refeitos quando
+  foi feito o teste?" · 02:23 "que trava?" → explicado (§5); **pergunta aberta** (§6).
+
+## 4. Decisões fechadas (no Livro, com as palavras dele)
+
+D-1058 o agente liga cada caixinha dos filtros e compara a tela com o PDF · D-1059 no teste do Original, a caixinha é
+ligada antes do clique · D-1060 aprovada a 2ª continuação · D-1061 cancelada a D-634 (folha inteira enquanto gira); a
+prévia continua com a 3ª continuação; o corte das pontas ao girar no Endireitar fica só anotado na Lista de bugs · D-1062
+dois testes antigos podem mudar (o do Mover espera a página; o da trava cobra a trava ligada, e o nome acompanha) · D-1063
+aprovada a 4ª continuação · D-1064 repetir no GitHub só a parte 4.
+
+## 5. O que se descobriu (caro de redescobrir)
+
+- **O defeito da peça 31 da trava** (`regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`, `imagens_do_antes_e_depois`):
+  na entrega, ela conta como "gerada pelo antes e depois" toda imagem de `relatorios/conferir/` cuja data de criação no
+  disco é depois da hora do commit de partida. Numa cópia criada depois desse commit, os arquivos que o git põe na cópia
+  nascem ali, com a data do dia. Por isso contou **269 imagens antigas guardadas no git** (10 pastas de 05 e 06/10:
+  consertos-janela, dividir, girar, girar-aplicar-copia, limpar-pontinhos-ligado, misto-desenho-apagado, misto-no-programa,
+  pedaco-em-original, so-neste-pedaco, zonas-na-folha). Nenhuma é da entrega; nenhuma imagem nova (fora do git) existe ali.
+  **Toda entrega numa cópia nova vai cair nisso.** É a primeira entrega que passa por essa peça desde que ela existe
+  (09/12); o defeito só recusa a mais, nunca deixa passar. **Sugestão da gerente (não decidida):** contar só as imagens
+  que não estão no commit de partida (ou que o git dá como não guardadas), e provar com um `test_tem_que_barrar_*` que
+  falha no código de hoje.
+- **Teste que trava no GitHub:** `tests/test_caixinha_do_dividir_nao_volta.py` fechou de novo com 3221226505 (0xC0000409),
+  sem saída, em 3,6 s, sem nenhuma conferência falhar (rodada 49417409715, parte 4). Passou 4 de 4 no PC e na repetição.
+  O mesmo da Lista de bugs de 20/11. Repetir só o que caiu: `gh run rerun <id> -R Samuel-Bottini-BR/EditorImpressao --failed`.
+- **O formulário da entrega só aceita a rodada do GitHub se, depois do commit testado, mudaram apenas `.md`.** Por isso a
+  frase do relatório `parte1` "Todos passam. São 7.415 testes [...]" (da rodada 49411584758) não foi acertada: regravar os
+  três formatos mudaria o `.html` e o `.pdf` e obrigaria a rodar tudo de novo. A explicação está nas Ressalvas do ONDE-PAREI.
+- **"Falha na partida":** todo teste novo chamado `test_tem_que_barrar_*` tem de falhar no commit de partida. O teste da
+  trava ligada não pode falhar no `e46be347` (a trava foi ligada em 11/12), por isso virou `test_a_trava_dos_agentes_esta_ligada`.
+- **A trava, na prática:** `parar` pede a data (`parar <ordem> D-nnn dd/mm/aaaa`); cada linha do "Pode mexer" só pode ter um
+  caminho entre crases; a linha do Livro tem de estar no git antes de `parar`/`pode`; um recado ao agente (SendMessage sem a
+  linha "Ordem de serviço:") passa e continua a mesma ordem; mandar recado ao id de um agente que terminou o retoma.
+- **Os números da primeira parte** (relatório `parte1`, no ramo): o tempo piorou em vários casos — Melhorar 0,67 → 1,85 s;
+  Mágico pro 0,64 → 1,87 s; Girar 0,77 → 2,21 s; soltar a régua 0,97 → 1,88 s; Graduale 221 no Mágico pro 1,1 → 8,4 s;
+  filtro de velocidade do GitHub (página nova com Mágico pro) 2,07 → 4,39 s. Melhorou: Preto e branco 3,12 → 2,01 s; desfazer
+  a régua 1,04 → 0,04 s. Memória: pico 1,4 → 2,7 GB, e não cresce com o livro (96 páginas: +0,6% sobre 32). **Ele ainda não
+  viu esses números** (D-1052: "se ficar lento a gente tenta melhorar").
+- **Ressalvas do agente da continuação 4:** medindo desde `e46be347`, aparecem dois avisos de ordens anteriores: 12 testes
+  antigos mudados sem o nome no commit (os doze da D-1054, aprovados só como "listados na ordem") e funções sem docstring;
+  a "Falha na partida" não roda o teste renomeado da trava; a primeira abertura do programa numa cópia nova é lenta.
+- **Ninguém testou ainda o motor com o programa aberto e o mouse.** No GitHub, a janela de verdade abre e os 370 botões são
+  apertados por `botao.click()`; a roda do mouse não está montada lá.
+- **As cópias no disco D** (relatório `copias`): 237 pastas em `.claude\worktrees`, 292 GB (234 com o programa; ao menos 35
+  cópias dentro de cópias); 5 em `D:\agente_temp_testes` (6,5 GB, não examinadas); a pasta principal tem 35 GB; 113 GB livres.
+  Grupos: (1) 96 cópias, 85 GB, no GitHub e sem nada só delas além de restos de teste; (2) 122 cópias, 188 GB, com cerca de
+  26 GB de PDFs e prints que só existem nelas (o `.gitignore` os deixa de fora); (3) 15 para olhar uma por uma; (4) as do motor,
+  não excluir (o relatório conta 4; a continuação 4 nasceu depois da medição). O atalho "(desenvolvimento)" usa a pasta
+  principal; nenhuma tarefa agendada usa cópia. Scripts e listas em `C:\Users\fotog\AppData\Local\Temp\claude\s\060316208582\scratchpad\tamanho\`.
+
+## 6. Perguntas em aberto (o texto exato)
+
+- **No chat (15/12 02:23 UTC, a última):** "Você aprova abrir o conserto da trava?" Sugestão da gerente: sim.
+- **No chat (14/12, perto de 23:20 UTC):** "Posso excluir as 96 cópias do grupo 1, que liberam 85 GB?" Se sim: tirar antes as
+  junções de cada cópia (`modelos`, `gabarito\paginas` e as de dentro) com `(Get-Item ...).Delete()`, depois `git worktree
+  remove`, conferindo que nenhuma sessão ou agente usa a cópia. O grupo 2 precisa antes guardar os arquivos só dele numa
+  pasta (aprovação dele); o grupo 3, um por um.
+- **Sem resposta, não repetir sem ele trazer:** a oferta de trazer, uma por vez, as seis escolhas da gerente de 26/10 ainda
+  não feitas (girar "só as pares" num livro dividido, o aviso; "Marcar como" iluminura, pintura ou moldura; ferrugem rosada no
+  "Tirar o fundo"; guardar a arrumação dos painéis com um nome; "o do Editor" em todas as telas; ler o texto dos manuscritos).
+- **Central: nenhuma ordem, ideia ou teste novo.** Continuam 9 respostas dele sem `lida` (texto exato nas PARTES -53 e -54, §6):
+  `nm-folha-pagina`, `nm-jeito-pb`, `nm-tela-livros`, `nm-montar-frases`, `nm-montar-nomes`, `nm-montar-dois`,
+  `n0411-inverter-letra-clara`, `nm-antes-de-processar`, `v-capa-aviso`. A Central não foi atualizada com D-1058 a D-1064.
+- **Parados, não ordenados:** o corte das pontas ao girar no Endireitar (D-1061, Lista de bugs); a decisão de velocidade
+  depois que ele vir os números; a causa do 0xC0000409; o aviso "Testes à distância"; D-475 a D-480; e os que continuam da
+  PARTE -55 §6 (D-1047, a volta 5 da trava, a regra repetida 2 de 72, o filtro de 10 páginas, os testes que esperam ele, os 4
+  problemas do "Tirar o fundo").
+
+## 7. Erros da gerente nesta parte (não repetir)
+
+- **Pôs nas três ordens do motor uma decisão de fora do motor (a D-634, do Endireitar)** e ainda a entendeu errado (ele falava
+  das pontas cortadas ao girar, não da folha inteira). Ele: "porque você incluiu um pedido que não tem nada haver com o plano do
+  preview?". **Cada item de uma ordem diz de onde veio, e só entra o que é do plano daquela ordem.**
+- **Respondeu outra pergunta** ("pode ter mais alguma ordem..."): listou escolhas antigas quando ele perguntava da ordem do motor
+  ("eu não estou falando disso").
+- **Deu ao teste da trava um nome `test_tem_que_barrar_*`** na ordem; a "Falha na partida" o recusaria, e o agente parou.
+- **Errou o formato da trava duas vezes** (o `parar` sem data; duas linhas do "Pode mexer" com dois nomes entre crases).
+- **Rodou buscas pesadas no disco enquanto o agente testava**; parou e refez com prioridade baixa.
+- **Disse que os 185 GB de relatórios eram repetidos em cada cópia**; conferido, cerca de 26 GB só existem nas cópias.
+- **Pediu ao agente para acertar a frase do relatório** sem ver que isso anularia a rodada do GitHub (o agente parou e avisou).
+
+## 8. Como rodar e testar
+
+- Testes do motor, na cópia `.claude/worktrees/motor-da-previa-parte1-continuacao4`: `D:\programas\EditorImpressao\.venv\Scripts\python.exe
+  -m pytest tests\test_motor_da_previa.py tests\test_motor_da_previa_na_tela.py tests\test_decisoes_motor_da_previa.py -q`.
+- A trava, da pasta principal: `PYTHONPATH=D:/programas/EditorImpressao PYTHONUTF8=1 .venv/Scripts/python.exe -P -m
+  regras_dos_agentes.trava <montar|pode|parar|entregar|fechar> ...`.
+- GitHub: `gh workflow run "Testes no Windows" -R Samuel-Bottini-BR/EditorImpressao --ref claude/list-server-files-gkos8v -f ramo=<ramo>
+  -f partida=e46be347`.
+- As cópias do motor têm **junções em `modelos` e `gabarito\paginas`**: nunca apagar com `Remove-Item -Recurse`; tirar antes a junção.
+- **Neste checkpoint:** `memoria\conferir_memoria.py` passou ("Tudo certo", depois de acrescentar a D-1061 na ficha do item 2.3) e `tests\test_conferir_memoria.py` passou (11 de 11). A suíte
+  inteira não rodou: nada do programa mudou no ramo único; a do ramo do motor é a rodada 49417409715, acima.
+- **Sem conferente separado neste checkpoint:** a trava barra o agente sem ordem que o /checkpoint manda chamar (Lista de bugs,
+  12/12). A gerente conferiu contra as falas, o git e a Central.
+
+## 9. Fora do git, de propósito
+
+- Os `.pdf` dos relatórios (o `.gitignore` os deixa de fora), exceto o da lista das cópias (posto com `git add -f`).
+- `_tmp/` das cópias do motor: o código de `e46be347`, registros e rascunhos dos agentes.
+- O rascunho desta conversa, `C:\Users\fotog\AppData\Local\Temp\claude\s\060316208582\scratchpad\` (medições do disco, a Central
+  baixada, os scripts do Livro): apagar só com o "sim" dele.
+
+## 10. Próximo passo recomendado
+
+A resposta dele ao conserto da trava; com o "sim", a ordem do conserto, depois a entrega da continuação 4 aceita, a conferência
+por um verificador separado com a janela de verdade, e o teste dele.
 
 ---
 
