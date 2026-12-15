@@ -178,3 +178,4 @@ veredito, a contagem de "igual" e "diferente" e a lista dos problemas novos. Com
 ramo `conferencia-previa-parte1-2026-12-15`.
 
 **Pode:** 15/12/2026 — D-1076 — texto a25c8c6ccc61 — selo 869e66d7171a
+**Aberta:** 15/12/2026 13:55 — selo 90457f3bd938
