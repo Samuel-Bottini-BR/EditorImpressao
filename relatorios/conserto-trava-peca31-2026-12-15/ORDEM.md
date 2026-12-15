@@ -60,8 +60,6 @@ do arquivo no disco, `_hora_em_que_nasceu`).
 - siebmacher_p009: não deve mudar
 - graduale_p221: não deve mudar
 
-A trava confere a entrega dos agentes e não toca nenhuma página de livro nem o PDF: nenhuma página pode mudar.
-
 ## O que o Samuel vê
 **Antes:** a entrega da primeira parte da prévia fica recusada pela trava, por 269 imagens antigas que não são dela; toda entrega
 feita numa cópia nova cai no mesmo. **Depois:** essa recusa some; a trava continua recusando imagem nova que o agente não abriu.
