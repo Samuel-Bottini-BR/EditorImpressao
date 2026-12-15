@@ -160,3 +160,4 @@ da prévia (item 3); "Perguntas para o Samuel" vazia (ou o trabalho parado nela)
 no ramo `conserto-trava-peca31-2026-12-15`.
 
 **Pode:** 15/12/2026 — D-1065 — texto 3711fa1f8264 — selo 22d9772fc1af
+**Aberta:** 15/12/2026 12:13 — selo fd27e4a201fc
