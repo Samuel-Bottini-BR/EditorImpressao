@@ -216,6 +216,17 @@ def _desenho(projeto, pagina, dpi: int) -> np.ndarray:
     return _bgr(img)
 
 
+def _do_pdf_diminuida(projeto, pagina, dpi: int) -> np.ndarray:
+    """A página do PDF, diminuída ao tamanho em que a tela a mostra (D-1041/D-1045: a tela mostra a
+    página do PDF, não mais um desenho pequeno; D-1055). A conta de diminuir é a do programa
+    (core/motor_da_pagina.diminuir): não copiar para cá. Usada também por
+    tests/test_decisoes_gravuras_cinza.py e tests/test_decisoes_gravura_a_mao.py."""
+    from core.motor_da_pagina import diminuir
+
+    do_pdf = int(projeto.qualidade_dpi)
+    return diminuir(_desenho(projeto, pagina, do_pdf), do_pdf, dpi)
+
+
 def _bgr(img: np.ndarray) -> np.ndarray:
     return np.repeat(img[..., None], 3, axis=2) if img.ndim == 2 else img
 
@@ -296,7 +307,8 @@ def test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igua
              motivo="a prévia em Preto e branco")
     ligada = _desenho(projeto, pagina, dpi)
     assert _colorido(_miolo_da_iluminura(ligada)) > 0.5, "ligada, a iluminura perdeu a cor"
-    assert _diferenca(_bgr(editor._img), ligada) < 0.5
+    ligada_do_pdf = _do_pdf_diminuida(projeto, pagina, dpi)
+    assert _diferenca(_bgr(editor._img), ligada_do_pdf) < 0.5
 
     caixa.click()
     _assentar()
@@ -306,7 +318,7 @@ def test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igua
     desligada = _desenho(projeto, pagina, dpi)
     assert _colorido(desligada) == 0.0, "desligada, sobrou cor na página"
     assert _colorido(_bgr(editor._img)) == 0.0, "a tela ainda mostra cor"
-    assert _diferenca(_bgr(editor._img), desligada) < 0.5
+    assert _diferenca(_bgr(editor._img), _do_pdf_diminuida(projeto, pagina, dpi)) < 0.5
     assert pagina.obter_selecao().regioes, "a marcação da máquina continua guardada na página"
 
     caixa.click()
@@ -315,7 +327,7 @@ def test_d586_ligada_guarda_a_cor_desligada_toda_em_preto_e_branco_religada_igua
     assert np.array_equal(_desenho(projeto, pagina, dpi), ligada), "religada não é igual à primeira"
     _esperar(lambda: editor._img is not None and editor._img is tela.previas.ja_pronta(0, dpi),
              motivo="a prévia religada")
-    assert _diferenca(_bgr(editor._img), ligada) < 0.5
+    assert _diferenca(_bgr(editor._img), ligada_do_pdf) < 0.5
     assert all(p.respeitar_gravuras_achadas for p in projeto.paginas[1:]), "mudou outra página"
 
 
@@ -338,7 +350,7 @@ def test_d586_antes_depois_e_tela_cheia_seguem_a_caixinha(janela, tmp_path):
                  and vista.antes is not None, motivo="o antes e o depois")
         _assentar()
         depois = _pixmap_bgr(vista.depois)
-        assert _diferenca(depois, _desenho(projeto, pagina, dpi)) < 0.5
+        assert _diferenca(depois, _do_pdf_diminuida(projeto, pagina, dpi)) < 0.5
         cor = _colorido(_miolo_da_iluminura(depois))
         assert (cor > 0.5) if ligada else (_colorido(depois) == 0.0), (ligada, cor)
         cheia = None

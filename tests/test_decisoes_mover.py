@@ -292,7 +292,12 @@ def test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf(janela, tmp_path
     folha escolhida do tamanho do corte (a janela "tamanho..." arredonda), e o texto
     arrastado. No programa de antes, com a folha do tamanho do corte, o conteúdo ficava
     preso (não havia folga) e o PDF saía como antes (margens 15 x 53). Agora o arrasto
-    chega ao PDF, no lugar que a tela mostra."""
+    chega ao PDF, no lugar que a tela mostra.
+
+    Espera a página cortada chegar à tela antes de arrastar (D-1062): enquanto ela não
+    chega, a tela mostra a de antes do corte, com o "atualizando..." (D-1046), e o lugar do
+    impresso nela é o de antes. Arriscado: tirar a espera (o teste volta a falhar quando o
+    computador está lento)."""
     tela, vis = _no_mover(janela, tmp_path)
     tela.escolher_ferramenta("cortar")
     tela._mover_recorte((0.04, 0.04, 0.92, 0.92))
@@ -301,6 +306,8 @@ def test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf(janela, tmp_path
     tela._mudar_tamanho_da_folha((largura_cm, altura_cm))
     tela.escolher_ferramenta("mover")
     assert _esperar(lambda: vis._pixmap is not None)
+    assert _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None
+                    and not vis.carregando), "a página cortada não chegou à tela"
     vis.grab()
     antes = _caixa_da_tinta(_gerar(janela, tmp_path, "antes")[0])
     centro = vis._area.center()

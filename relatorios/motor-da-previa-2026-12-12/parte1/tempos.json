@@ -1,0 +1,590 @@
+{
+ "tempos": {
+  "ir para uma pagina longe": {
+   "clique": {
+    "antes": {
+     "mediana": 0.009,
+     "menor": 0.009,
+     "maior": 0.0095
+    },
+    "depois": {
+     "mediana": 0.01,
+     "menor": 0.01,
+     "maior": 0.0125
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.279,
+     "menor": 0.2355,
+     "maior": 0.2905
+    },
+    "depois": {
+     "mediana": 0.429,
+     "menor": 0.405,
+     "maior": 0.4835
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.462,
+     "menor": 0.3495,
+     "maior": 0.49850000000000005
+    },
+    "depois": {
+     "mediana": 0.748,
+     "menor": 0.7065,
+     "maior": 0.8845
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     0.76,
+     0.03,
+     0.54,
+     0.1,
+     0.12,
+     0.44
+    ],
+    "depois": [
+     0.7,
+     0.04,
+     0.48,
+     0.19,
+     0.47,
+     0.38
+    ]
+   }
+  },
+  "filtro preto_e_branco": {
+   "clique": {
+    "antes": {
+     "mediana": 0.021,
+     "menor": 0.020499999999999997,
+     "maior": 0.0315
+    },
+    "depois": {
+     "mediana": 0.034,
+     "menor": 0.0275,
+     "maior": 0.034
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 1.373,
+     "menor": 1.193,
+     "maior": 1.387
+    },
+    "depois": {
+     "mediana": 2.008,
+     "menor": 1.984,
+     "maior": 2.121
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 3.122,
+     "menor": 2.705,
+     "maior": 3.206
+    },
+    "depois": {
+     "mediana": 2.011,
+     "menor": 1.9865,
+     "maior": 2.1225
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     2.6,
+     0.87,
+     1.31,
+     1.44,
+     1.63,
+     1.1
+    ],
+    "depois": [
+     3.45,
+     1.1,
+     1.26,
+     2.71,
+     4.37,
+     1.3
+    ]
+   }
+  },
+  "filtro melhorar": {
+   "clique": {
+    "antes": {
+     "mediana": 0.022,
+     "menor": 0.019,
+     "maior": 0.0275
+    },
+    "depois": {
+     "mediana": 0.029,
+     "menor": 0.025500000000000002,
+     "maior": 0.0335
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.667,
+     "menor": 0.6435,
+     "maior": 0.6965
+    },
+    "depois": {
+     "mediana": 1.849,
+     "menor": 1.8075,
+     "maior": 1.932
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.669,
+     "menor": 0.6455,
+     "maior": 0.698
+    },
+    "depois": {
+     "mediana": 1.849,
+     "menor": 1.8115,
+     "maior": 1.9344999999999999
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     1.08,
+     0.14,
+     0.47,
+     0.76,
+     1.01,
+     0.57
+    ],
+    "depois": [
+     2.73,
+     0.59,
+     0.64,
+     4.1,
+     7.49,
+     0.94
+    ]
+   }
+  },
+  "filtro magico_pro": {
+   "clique": {
+    "antes": {
+     "mediana": 0.024,
+     "menor": 0.019,
+     "maior": 0.0305
+    },
+    "depois": {
+     "mediana": 0.033,
+     "menor": 0.028,
+     "maior": 0.038000000000000006
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.639,
+     "menor": 0.6285000000000001,
+     "maior": 0.6875
+    },
+    "depois": {
+     "mediana": 1.869,
+     "menor": 1.8504999999999998,
+     "maior": 1.8940000000000001
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.642,
+     "menor": 0.632,
+     "maior": 0.6915
+    },
+    "depois": {
+     "mediana": 1.87,
+     "menor": 1.8535,
+     "maior": 1.897
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     1.05,
+     0.14,
+     0.47,
+     0.72,
+     1.06,
+     0.58
+    ],
+    "depois": [
+     2.62,
+     0.63,
+     0.85,
+     4.05,
+     8.43,
+     1.12
+    ]
+   }
+  },
+  "soltar a regua": {
+   "clique": {
+    "antes": {
+     "mediana": 0.018,
+     "menor": 0.018,
+     "maior": 0.025
+    },
+    "depois": {
+     "mediana": 0.027,
+     "menor": 0.024,
+     "maior": 0.0285
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.964,
+     "menor": 0.8775,
+     "maior": 1.017
+    },
+    "depois": {
+     "mediana": 1.873,
+     "menor": 1.842,
+     "maior": 1.8915000000000002
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.967,
+     "menor": 0.8775,
+     "maior": 1.0205
+    },
+    "depois": {
+     "mediana": 1.877,
+     "menor": 1.8445,
+     "maior": 1.893
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     1.63,
+     0.14,
+     0.71,
+     1.14,
+     1.58,
+     0.75
+    ],
+    "depois": [
+     2.61,
+     0.66,
+     0.72,
+     4.21,
+     8.1,
+     1.1
+    ]
+   }
+  },
+  "desfazer a regua": {
+   "clique": {
+    "antes": {
+     "mediana": 0.022,
+     "menor": 0.022,
+     "maior": 0.024
+    },
+    "depois": {
+     "mediana": 0.029,
+     "menor": 0.024,
+     "maior": 0.039
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.87,
+     "menor": 0.7885,
+     "maior": 0.8885000000000001
+    },
+    "depois": {
+     "mediana": 0.034,
+     "menor": 0.027,
+     "maior": 0.0405
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 1.036,
+     "menor": 0.9324999999999999,
+     "maior": 1.056
+    },
+    "depois": {
+     "mediana": 0.036,
+     "menor": 0.0295,
+     "maior": 0.0435
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     1.38,
+     0.18,
+     0.66,
+     0.97,
+     1.15,
+     0.75
+    ],
+    "depois": [
+     0.01,
+     0.06,
+     0.03,
+     0.04,
+     0.03,
+     0.04
+    ]
+   }
+  },
+  "girar": {
+   "clique": {
+    "antes": {
+     "mediana": 0.025,
+     "menor": 0.0225,
+     "maior": 0.0405
+    },
+    "depois": {
+     "mediana": 0.037,
+     "menor": 0.037000000000000005,
+     "maior": 0.04
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.773,
+     "menor": 0.5945,
+     "maior": 0.8175
+    },
+    "depois": {
+     "mediana": 2.21,
+     "menor": 2.2065,
+     "maior": 2.3605
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.776,
+     "menor": 0.5965,
+     "maior": 0.8200000000000001
+    },
+    "depois": {
+     "mediana": 2.211,
+     "menor": 2.2085,
+     "maior": 2.362
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     1.02,
+     0.14,
+     0.53,
+     0.92,
+     1.11,
+     0.47
+    ],
+    "depois": [
+     3.28,
+     0.66,
+     0.94,
+     5.33,
+     8.4,
+     1.13
+    ]
+   }
+  },
+  "desfazer o girar": {
+   "clique": {
+    "antes": {
+     "mediana": 0.025,
+     "menor": 0.022,
+     "maior": 0.0245
+    },
+    "depois": {
+     "mediana": 0.029,
+     "menor": 0.027000000000000003,
+     "maior": 0.029500000000000002
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.907,
+     "menor": 0.826,
+     "maior": 1.0074999999999998
+    },
+    "depois": {
+     "mediana": 1.863,
+     "menor": 1.8165,
+     "maior": 1.9170000000000003
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 1.029,
+     "menor": 0.9535,
+     "maior": 1.184
+    },
+    "depois": {
+     "mediana": 1.865,
+     "menor": 1.8175,
+     "maior": 1.9195000000000002
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     1.49,
+     0.18,
+     0.66,
+     1.22,
+     1.15,
+     0.7
+    ],
+    "depois": [
+     2.61,
+     0.6,
+     0.73,
+     4.29,
+     8.64,
+     1.12
+    ]
+   }
+  },
+  "ir para a seguinte (ja adiantada)": {
+   "clique": {
+    "antes": {
+     "mediana": 0.011,
+     "menor": 0.009,
+     "maior": 0.0115
+    },
+    "depois": {
+     "mediana": 0.01,
+     "menor": 0.01,
+     "maior": 0.010499999999999999
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.011,
+     "menor": 0.0095,
+     "maior": 0.012
+    },
+    "depois": {
+     "mediana": 0.01,
+     "menor": 0.01,
+     "maior": 0.010499999999999999
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.014,
+     "menor": 0.0115,
+     "maior": 0.0155
+    },
+    "depois": {
+     "mediana": 0.013,
+     "menor": 0.012,
+     "maior": 0.0125
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.01
+    ],
+    "depois": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.01
+    ]
+   }
+  },
+  "voltar": {
+   "clique": {
+    "antes": {
+     "mediana": 0.01,
+     "menor": 0.009,
+     "maior": 0.011
+    },
+    "depois": {
+     "mediana": 0.013,
+     "menor": 0.012,
+     "maior": 0.016
+    }
+   },
+   "aparece": {
+    "antes": {
+     "mediana": 0.01,
+     "menor": 0.009,
+     "maior": 0.011
+    },
+    "depois": {
+     "mediana": 0.013,
+     "menor": 0.012,
+     "maior": 0.0165
+    }
+   },
+   "tudo pronto": {
+    "antes": {
+     "mediana": 0.012,
+     "menor": 0.01,
+     "maior": 0.012
+    },
+    "depois": {
+     "mediana": 0.015,
+     "menor": 0.015,
+     "maior": 0.0195
+    }
+   },
+   "aparece, pagina por pagina": {
+    "antes": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "depois": [
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.02,
+     0.01
+    ]
+   }
+  }
+ },
+ "memoria": {
+  "memoria32": {
+   "antes": [
+    1425.3,
+    1401.0,
+    1404.1
+   ],
+   "depois": [
+    2678.0,
+    2693.7,
+    2679.4
+   ]
+  },
+  "memoria96": {
+   "antes": [
+    1534.4,
+    1493.2,
+    1522.7
+   ],
+   "depois": [
+    2697.2,
+    2694.8,
+    2685.0
+   ]
+  }
+ }
+}

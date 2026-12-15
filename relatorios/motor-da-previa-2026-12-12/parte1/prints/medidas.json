@@ -1,0 +1,128 @@
+{
+ "escola-p5-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 0.16,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "escola-p5-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 0.29,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "escola-p5-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 0.29,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "escola-p41-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 0.76,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "escola-p41-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 0.21,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "escola-p41-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 0.21,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "palatino-p66-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 4.26,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "palatino-p66-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 2.01,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "palatino-p66-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 2.1,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "palatino-p67-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 3.28,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "palatino-p67-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 2.1,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "palatino-p67-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 1.99,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "siebmacher-p9-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 4.32,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.005
+ },
+ "siebmacher-p9-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 2.89,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "siebmacher-p9-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 2.88,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "siebmacher-p11-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 22.07,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.025
+ },
+ "siebmacher-p11-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 23.19,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "siebmacher-p11-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 21.34,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "marial-p7-preto_e_branco": {
+  "a tela de antes difere do PDF em % dos pontos": 8.74,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "marial-p7-melhorar": {
+  "a tela de antes difere do PDF em % dos pontos": 2.42,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ },
+ "marial-p7-magico_pro": {
+  "a tela de antes difere do PDF em % dos pontos": 2.37,
+  "a tela de agora difere do PDF em % dos pontos": 0.0,
+  "a tela de agora e a do PDF, ponto por ponto": true,
+  "o arquivo do PDF contra a tela de agora, diferenca media por ponto (0 a 255)": 0.0
+ }
+}

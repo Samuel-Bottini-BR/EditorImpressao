@@ -57,6 +57,7 @@ from core import recortar              # etapa 10a: _caixa_sem_comer usa as cont
 from core import etapas                # obra 26/10 etapa 1: "esta etapa vale nesta pagina?" (D-009)
 from core import fundo_tirado          # D-646/D-699: o fundo tirado da pagina, separado do filtro
 from core import dividir_a_mao         # obra 26/10 etapa 4: a tampa do scanner (D-495)
+from core import motor_da_pagina       # D-1053: o que fica guardado da pagina da vez e a impressao digital
 from core.girar import giro_da_pagina  # D-618: o giro so da pagina, depois de dividir
 from core.ordem_do_preparo import endireita_antes, ordem_do_livro
 from core.filtros import (FILTROS_QUE_RESPEITAM_AS_GRAVURAS, MAGICO_PRO, MELHORAR, ORIGINAL,
@@ -2805,85 +2806,219 @@ def _geometria_da_folha_como_veio(doc, folha: ConfigFolha, pagina: ConfigPagina,
 def renderizar_pagina(
     doc, projeto: Projeto, pagina: ConfigPagina, dpi: int = DPI_PREVIA
 ) -> tuple[np.ndarray, bool]:
-    """Imagem final de uma página de saida, do jeito que ela vai sair.
+    """A pagina como ela vai sair (antes das margens e do mover), para mostrar.
 
-    A marcacao de gravura, letra e papel (13/10/2026): no desenho menor que o
-    do PDF (a previa), a pagina sem marcacao ganha a que o detector acha
-    nessa imagem pequena, PROVISORIA (ConfigPagina.marcacao_provisoria), para
-    a previa aparecer no tempo de sempre. No desenho do tamanho do PDF (o
-    PDF, e o que a tela pede por tras: marcar_na_resolucao_do_pdf e a medida
-    do "Para revisar"), a provisoria e trocada pela achada nessa imagem
-    grande, que e a que vale. Ver garantir_selecao.
+    Devolve (imagem, monocromatica). NAO TEM CONTA PROPRIA: quem desenha e
+    _desenhar_a_pagina, a mesma do PDF (_pagina_pronta). Em
+    dpi = projeto.qualidade_dpi a imagem e a do PDF, ponto por ponto, e e assim
+    que a pagina grande da tela a pede (ui/tarefas; D-1041, D-1045); a tela so
+    a diminui (core/motor_da_pagina.diminuir).
 
-    Devolve (imagem, monocromatica). E o que a prévia da tela 3 mostra.
+    dpi menor que o do PDF: as telas que ainda desenham pequeno ("Ver de
+    perto", os cartoes, os filtros em tela cheia, o Automatico). Nesse desenho
+    a marcacao de gravura, letra e papel que faltar e achada na imagem pequena
+    e fica PROVISORIA (ConfigPagina.marcacao_provisoria), trocada no primeiro
+    desenho do tamanho do PDF (garantir_selecao). Quando essas telas passarem
+    ao tamanho do PDF (as partes seguintes da D-1053), isto sai.
 
-    Item 1.1: se a pagina esta no filtro "Tirar o fundo" (usa_tirar_fundo)
-    e core/camadas.py tira o fundo, a previa e a folha sem o fundo, dividida,
-    cortada e endireitada como o PDF final (processar faz a mesma coisa), sem
-    filtro. Se ele deixa a pagina intacta, ela sai como veio (_filtrar). O
-    alerta "conferir" da pagina e acertado aqui (_anotar_conferir).
+    Acerta tambem os avisos da pagina que dependem do desenho ("conferir" o
+    fundo tirado, "Parece em branco"...).
 
-    D-646/D-699 (13/11/2026): a pagina com o fundo tirado e OUTRO filtro
-    (Preto e branco, Melhorar, Magico pro) sai com esse filtro feito em cima da
-    pagina sem o fundo (_filtrar_a_pagina_sem_fundo); no Original, como no
-    "Tirar o fundo" (core/fundo_tirado.filtro_por_cima).
-    """
-    folha = projeto.folhas[pagina.folha]
+    Aproveita os guardados da pagina da vez se quem chama os deu a este fio
+    (core/motor_da_pagina.usando); sem eles, do comeco ao fim."""
+    return _desenhar_a_pagina(
+        projeto, doc, projeto.folhas[pagina.folha], pagina, dpi,
+        guardados=motor_da_pagina.guardados_deste_fio(), avisos_da_tela=True)
+
+
+def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagina,
+                       dpi: int, da_vez: "_FolhaDaVez | None" = None, guardados=None,
+                       avisos_da_tela: bool = False) -> tuple[np.ndarray, bool]:
+    """COMO ESTA PAGINA SAI (D-1041, 12/12/2026; achados CF-01, PP-05 e FL-05
+    da vistoria): a unica funcao do programa que faz a pagina inteira - abrir a
+    folha, tirar o fundo, girar, dividir, endireitar, cortar, desentortar e o
+    filtro. Devolve (imagem, monocromatica), antes das margens e do mover
+    (compor_como_no_pdf). Usada pelo PDF (_pagina_pronta) e por todas as
+    previas (renderizar_pagina). Ate 12/12 eram duas funcoes escritas em
+    paralelo, e a tela e o PDF podiam sair diferentes.
+
+    da_vez: a folha que o PDF tem aberta (as duas metades saem dela).
+    guardados: os da pagina da vez da tela (core/motor_da_pagina.Guardados): a
+    folha aberta e a pagina preparada. Com ou sem eles, a imagem e a mesma. O
+    PDF nunca os passa.
+    avisos_da_tela: mede tambem o "Parece em branco" (_acertar_o_em_branco),
+    que o PDF nao mede. So aviso: nao muda a imagem.
+
+    Filtro "Tirar o fundo" (item 1.1) e fundo tirado (D-646/D-699): se
+    core/camadas.py tira o fundo, a pagina e a folha sem o fundo, dividida,
+    endireitada e cortada com a medida da folha COMO VEIO, sem filtro ou com o
+    filtro por cima (core/fundo_tirado.filtro_por_cima); se ele a deixa
+    intacta, ela sai como veio (_filtrar).
+
+    Arriscado: mudar qualquer passo (o PDF muda junto; a prova e
+    relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py, ponto por
+    ponto); escrever um desenho de pagina em outro lugar."""
+    if da_vez is None:
+        da_vez = (_FolhaDaVez() if guardados is None else guardados.folha_aberta(
+            _marca_da_folha_aberta(doc, folha, dpi), _FolhaDaVez))
+    preparada = _preparar_a_pagina(projeto, doc, folha, pagina, dpi, da_vez, guardados)
+    motor_da_pagina.parar_se_ninguem_quer()      # so na tela (motor_da_pagina.usando)
+    if avisos_da_tela and not preparada.sem_o_fundo:
+        _acertar_o_em_branco(projeto, folha, pagina,      # etapas 9c e 9d (D-497)
+                             lambda: _folha_aberta(doc, folha, dpi, da_vez), dpi)
+
+    img, altura, largura = preparada.imagem, *preparada.forma_da_folha[:2]
+    if preparada.sem_o_fundo:
+        if fundo_tirado.filtro_por_cima(projeto, pagina):
+            # D-699: o filtro trabalha em cima da pagina ja sem o fundo
+            return _filtrar_a_pagina_sem_fundo(doc, projeto, folha, pagina, img,
+                                               preparada.forma_da_folha, dpi)
+        # conferencia 14 ("FUNDO"): o "so neste pedaco" vale aqui tambem. Sem
+        # pedaco, `img` volta como esta e a folha como veio nem e aberta.
+        como_veio = (_folha_aberta(doc, folha, dpi, da_vez)
+                     if _tem_pedaco_com_filtro(projeto, pagina) else None)
+        return _pedacos_na_pagina_sem_fundo(doc, projeto, folha, pagina, img, preparada.forma_da_folha,
+                                            preparada.geometria, dpi, como_veio), False
+
+    # item 1.2: o DPI de verdade desta imagem e o do scan, para o detector de
+    # gravura (so custam alguma coisa quando a pagina ainda nao tem marcacao) e
+    # para o limpar pontinhos do ScanTailor (06/10/2026; milissegundos: a conta
+    # do desenho e pela area, o do scan fica guardado por folha)
+    def resolucoes():
+        return _dpi_pela_area(doc, folha.indice, altura, largura), _dpi_do_scan(doc, folha)
+
+    dpi_desenho = dpi_scan = None
+    if _vai_detectar(projeto, pagina, dpi) or _vai_limpar_pelo_scantailor(projeto, pagina):
+        dpi_desenho, dpi_scan = resolucoes()
+    # a pagina que muda no meio do desenho pequeno (ver _RESOLUCAO_NESTE_FIO). No
+    # tamanho do PDF nao: a tela desenha uma fotografia da pagina
+    # (core/motor_da_pagina.Fotografia), que nao muda, e o PDF nunca teve isto.
+    conta = resolucoes if dpi != projeto.qualidade_dpi and not dpi_desenho else None
+    with _resolucao_para_a_procura(conta):
+        return _filtrar(projeto, pagina, img, dpi_desenho, dpi_scan, dpi_pedido=dpi)
+
+
+def _preparar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagina, dpi: int,
+                       da_vez: "_FolhaDaVez", guardados=None) -> "motor_da_pagina.Preparada":
+    """A pagina antes do filtro (_desenhar_a_pagina): a folha aberta - ou sem o
+    fundo -, girada, dividida, endireitada, cortada e desentortada, com as
+    zonas da aba Marcar levadas para o lugar dela. Com `guardados`, a que ja
+    estiver feita com tudo igual e aproveitada (e os avisos que o preparo tinha
+    posto na pagina sao postos de novo, se faltarem)."""
+    marca = None
+    if guardados is not None:
+        marca = _impressao_da_preparada(projeto, folha, pagina, dpi)
+        pronta = guardados.preparada(marca) if marca is not None else None
+        if pronta is not None:
+            pronta.deixou.repor_avisos(pagina, folha)
+            _acompanhar_as_zonas(pagina, pronta.desenho)
+            return pronta
+        with motor_da_pagina.anotando(pagina, folha) as anotado:
+            preparada = _preparar_do_comeco(projeto, doc, folha, pagina, dpi, da_vez)
+        if marca is not None:
+            preparada.deixou = anotado.deixou
+            guardados.guardar_preparada(marca, preparada)
+        # o filtro pode mexer na imagem, e ela pode ser a propria folha aberta
+        return preparada.copia()
+    return _preparar_do_comeco(projeto, doc, folha, pagina, dpi, da_vez)
+
+
+def _preparar_do_comeco(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagina, dpi: int,
+                        da_vez: "_FolhaDaVez") -> "motor_da_pagina.Preparada":
+    """O preparo de verdade (ver _preparar_a_pagina). O corte e o angulo sao
+    sempre medidos na folha COMO VEIO, na resolucao do PDF, e guardados
+    (_GEOMETRIAS): qualquer resolucao usa os mesmos."""
+    no_pdf = dpi == projeto.qualidade_dpi
+    sem_fundo = None
     if usa_tirar_fundo(projeto, pagina):
-        resultado = _sem_fundo_da_folha(doc, folha, dpi)
-        _anotar_conferir(pagina, bool(resultado.imagem is not None and resultado.conferir))
-        if resultado.imagem is not None:
-            geometria = _geometria_da_folha_como_veio(doc, folha, pagina, projeto, None)
-            img, desenho = _preparar_metade_e_geometria(resultado.imagem, folha, pagina, projeto,
-                                                        geometria=geometria)
-            # as zonas sao levadas para o preparo de agora ANTES de os
-            # pedacos de "so neste pedaco" serem lidos (decisao D2)
-            _acompanhar_as_zonas(pagina, desenho)
-            if fundo_tirado.filtro_por_cima(projeto, pagina):
-                # D-699: o filtro trabalha em cima da pagina ja sem o fundo
-                return _filtrar_a_pagina_sem_fundo(doc, projeto, folha, pagina, img,
-                                                   resultado.imagem.shape, dpi)
-            return _pedacos_na_pagina_sem_fundo(
-                doc, projeto, folha, pagina, img, resultado.imagem.shape, geometria,
-                dpi, None), False
+        if da_vez.sem_fundo is None:
+            da_vez.sem_fundo = _sem_fundo_da_folha(doc, folha, dpi)
+        sem_fundo = da_vez.sem_fundo.imagem
+        _anotar_conferir(pagina, bool(sem_fundo is not None and da_vez.sem_fundo.conferir))
     else:
         _anotar_conferir(pagina, False)
 
-    if (dpi != projeto.qualidade_dpi and _precisa_de_geometria(pagina, projeto)
-            and _geometria_guardada(folha, pagina, projeto) is None):
-        # Primeira vez desta pagina: desenha a folha UMA vez, na resolucao do
-        # PDF, calcula e guarda o corte (o mesmo que o PDF vai usar) e reduz
-        # essa mesma imagem para a previa, em vez de desenhar de novo. Da
-        # segunda vez em diante, desenha so na resolucao da previa.
+    falta_medir = (_precisa_de_geometria(pagina, projeto)
+                   and _geometria_guardada(folha, pagina, projeto) is None)
+    if sem_fundo is not None:
+        # dividir, cortar e endireitar a folha sem o fundo, com o corte da
+        # folha como veio, medido no desenho normal dela na resolucao do PDF
+        como_veio = _folha_aberta(doc, folha, dpi, da_vez) if no_pdf and falta_medir else None
+        geometria = _geometria_da_folha_como_veio(doc, folha, pagina, projeto, como_veio)
+        img, desenho = _preparar_metade_e_geometria(sem_fundo, folha, pagina, projeto,
+                                                    geometria=geometria)
+        # as zonas sao levadas para o preparo de agora ANTES de os pedacos de
+        # "so neste pedaco" serem lidos (decisao D2)
+        _acompanhar_as_zonas(pagina, desenho)
+        return motor_da_pagina.Preparada(img, desenho, sem_fundo.shape, True, geometria)
+
+    if falta_medir and not no_pdf and da_vez.img is None:
+        # Desenho pequeno, primeira vez desta pagina: a folha e aberta UMA vez,
+        # na resolucao do PDF, mede e guarda o corte (o mesmo que o PDF vai
+        # usar), e essa mesma imagem e reduzida, em vez de abrir de novo.
         grande = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
         _guardar_geometria(folha, pagina, projeto, grande, doc)
-        img_folha = _reduzir_para_o_dpi(doc, folha.indice, grande, dpi)
+        da_vez.img = _reduzir_para_o_dpi(doc, folha.indice, grande, dpi)
         del grande
-    else:
-        img_folha = pagina_para_array(doc, folha.indice, dpi=dpi)
-        if dpi == projeto.qualidade_dpi and _precisa_de_geometria(pagina, projeto):
-            _guardar_geometria(folha, pagina, projeto, img_folha, doc)
-    # item 1.2: o DPI de verdade desta imagem e o do scan, para o detector de
-    # gravura (so custam alguma coisa quando a pagina ainda nao tem marcacao)
-    # e para o limpar pontinhos do ScanTailor (06/10/2026; milissegundos: a
-    # conta do desenho e pela area, o do scan fica guardado por folha)
-    dpi_desenho = dpi_scan = None
-    if _vai_detectar(projeto, pagina, dpi) or _vai_limpar_pelo_scantailor(projeto, pagina):
-        dpi_desenho = _dpi_do_desenho(doc, folha.indice, img_folha)
-        dpi_scan = _dpi_do_scan(doc, folha)
-    altura_da_folha, largura_da_folha = img_folha.shape[:2]
-    _acertar_o_em_branco(projeto, folha, pagina, img_folha, dpi)   # etapas 9c e 9d (D-497)
+    img_folha = _folha_aberta(doc, folha, dpi, da_vez)
+    if no_pdf and _precisa_de_geometria(pagina, projeto):
+        _guardar_geometria(folha, pagina, projeto, img_folha, doc)
     img, desenho = _preparar_metade_e_geometria(img_folha, folha, pagina, projeto, dpi=dpi)
     _acompanhar_as_zonas(pagina, desenho)
+    return motor_da_pagina.Preparada(img, desenho, img_folha.shape, False)
 
-    def resolucao_para_a_procura():
-        # so e chamada se a procura acontecer sem a resolucao (ver
-        # _resolucao_para_a_procura); guarda so o tamanho da folha, nao a imagem
-        return (_dpi_pela_area(doc, folha.indice, altura_da_folha, largura_da_folha),
-                _dpi_do_scan(doc, folha))
 
-    with _resolucao_para_a_procura(None if dpi_desenho else resolucao_para_a_procura):
-        return _filtrar(projeto, pagina, img, dpi_desenho, dpi_scan, dpi_pedido=dpi)
+def _folha_aberta(doc, folha: ConfigFolha, dpi: int, da_vez: "_FolhaDaVez") -> np.ndarray:
+    """O desenho normal da folha (como veio no PDF de entrada), uma vez por
+    _FolhaDaVez."""
+    if da_vez.img is None:
+        da_vez.img = pagina_para_array(doc, folha.indice, dpi=dpi)
+    return da_vez.img
+
+
+def _marca_da_folha_aberta(doc, folha: ConfigFolha, dpi: int):
+    """De que a folha aberta (e a sem o fundo) depende: o arquivo, a folha e a
+    resolucao. None sem arquivo no disco: nada e guardado."""
+    arquivo = _chave_da_folha(doc, folha)
+    return None if arquivo is None else (arquivo, int(dpi))
+
+
+def _impressao_da_preparada(projeto: Projeto, folha: ConfigFolha, pagina: ConfigPagina, dpi: int):
+    """A impressao digital da pagina preparada (core/motor_da_pagina), com o que
+    nao e campo: o arquivo, se a pagina sai sem o fundo, o tamanho do livro (que
+    vem das outras paginas) e a resolucao. None sem arquivo no disco."""
+    arquivo = _arquivo_do_projeto(projeto)
+    if arquivo is None:
+        return None
+    caminho, info = arquivo
+    return motor_da_pagina.impressao_da_preparada(
+        projeto, folha, pagina, caminho, info.st_mtime_ns, info.st_size, usa_tirar_fundo(projeto, pagina),
+        repr(tamanho_do_livro(projeto)), int(dpi))
+
+
+def o_tamanho_do_livro_de_agora(projeto: Projeto) -> str:
+    """O tamanho do livro (item 2.5) para a impressao digital das paginas:
+    "" com a opcao desligada; "medindo" enquanto falta medir alguma pagina (as
+    previas desse meio-tempo saem com o que ja se sabe, e quando a medida acaba
+    a impressao muda e elas sao refeitas, ja do tamanho do livro); medido, o
+    tamanho. Percorre o livro: a tela o pede uma vez por rodada de eventos."""
+    if not getattr(projeto, "cortar_pelo_conteudo", False):
+        return ""
+    if paginas_sem_medida_do_conteudo(projeto):
+        return "medindo"
+    return repr(tamanho_do_livro(projeto))
+
+
+def impressao_da_pagina(projeto: Projeto, pagina: ConfigPagina, tamanho_do_livro_: str = "") -> str:
+    """A impressao digital da pagina pronta (core/motor_da_pagina.
+    impressao_digital): os campos dela, da folha e do livro, o arquivo do PDF e
+    o tamanho do livro (o_tamanho_do_livro_de_agora). Mudou alguma coisa que
+    muda a imagem, muda a impressao; a tela sabe sozinha o que envelheceu.
+    Barato: so le campos."""
+    arquivo = _arquivo_do_projeto(projeto)
+    do_arquivo = None if arquivo is None else (arquivo[0], arquivo[1].st_mtime_ns, arquivo[1].st_size)
+    return motor_da_pagina.impressao_digital(
+        projeto, projeto.folhas[pagina.folha], pagina, do_arquivo, tamanho_do_livro_)
 
 
 # A resolucao da folha para a procura da gravura, NESTE FIO (conserto de
@@ -3014,7 +3149,7 @@ def precisa_medir_o_em_branco(projeto: Projeto, pagina: ConfigPagina) -> bool:
 
 
 def _acertar_o_em_branco(projeto: Projeto, folha: ConfigFolha, pagina: ConfigPagina,
-                         img_folha: np.ndarray, dpi: float) -> bool:
+                         img_folha, dpi: float) -> bool:
     """O "Parece em branco" da pagina como ela esta dividida AGORA. Devolve
     True se o aviso mudou.
 
@@ -3026,7 +3161,8 @@ def _acertar_o_em_branco(projeto: Projeto, folha: ConfigFolha, pagina: ConfigPag
 
     A medida e a MESMA conta da analise (analise.parece_em_branco), na MESMA
     etapa (girada e dividida, sem corte nem giro do endireitar:
-    preparar_para_recorte) e na MESMA escala (DPI_ANALISE: o desenho maior e
+    preparar_para_recorte; `img_folha` e a folha, ou a conta que a abre, que
+    so e chamada quando ha o que medir) e na MESMA escala (DPI_ANALISE: o desenho maior e
     reduzido antes). Desenho menor que o da analise (a previa de 110 DPI, o
     arrasto de 55): nao mede (a letra miuda some e a conta nao vale). Barato:
     so roda na pagina com o aviso ou na que precisa_medir_o_em_branco.
@@ -3038,7 +3174,8 @@ def _acertar_o_em_branco(projeto: Projeto, folha: ConfigFolha, pagina: ConfigPag
     if not (tem or por_dividir) or dpi < DPI_ANALISE * 0.95:
         return False
     try:
-        metade = preparar_para_recorte(img_folha, folha, pagina, projeto)
+        metade = preparar_para_recorte(img_folha() if callable(img_folha) else img_folha,
+                                       folha, pagina, projeto)
         if dpi > DPI_ANALISE * 1.05:
             fator = DPI_ANALISE / float(dpi)
             metade = cv2.resize(metade, (max(1, round(metade.shape[1] * fator)),
@@ -4783,76 +4920,16 @@ def _pagina_pronta(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagi
                    ) -> tuple[np.ndarray, bool]:
     """Uma pagina do PDF final, pronta para o escritor: (imagem, monocromatica).
 
-    E o corpo do laco do processar de sempre, separado em 22/10/2026 (item
-    2.16) para varios trabalhadores poderem fazer paginas ao mesmo tempo; a
-    conta e a mesma, linha por linha. `posicao` e o lugar da pagina na lista
-    de paginas ativas (as margens iguais do item 2.4 usam)."""
+    O desenho e o de _desenhar_a_pagina, o mesmo da tela, na resolucao do PDF e
+    SEM os guardados da tela (o PDF e feito do comeco ao fim, D-1048); depois, o
+    lugar da pagina na folha. `da_vez`: a folha aberta deste trabalhador (item
+    2.16: varios fazem paginas ao mesmo tempo, cada um com a sua). `posicao` e o
+    lugar da pagina na lista de paginas ativas (as margens iguais do item 2.4
+    usam)."""
     if da_vez.indice != folha.indice:
         da_vez.img, da_vez.sem_fundo = None, None
         da_vez.indice = folha.indice
-
-    # Item 1.1: esta pagina sai sem o fundo? (ver usa_tirar_fundo)
-    imagem_sem_fundo = None
-    if usa_tirar_fundo(projeto, pagina):
-        if da_vez.sem_fundo is None:
-            da_vez.sem_fundo = _sem_fundo_da_folha(doc, folha, projeto.qualidade_dpi)
-        imagem_sem_fundo = da_vez.sem_fundo.imagem
-        _anotar_conferir(pagina, bool(imagem_sem_fundo is not None
-                                      and da_vez.sem_fundo.conferir))
-    else:
-        _anotar_conferir(pagina, False)
-
-    # O desenho normal da folha: para o filtro e para medir o corte
-    # (que e sempre medido nele, mesmo quando sai sem o fundo).
-    precisa_do_desenho = imagem_sem_fundo is None or (
-        _precisa_de_geometria(pagina, projeto)
-        and _geometria_guardada(folha, pagina, projeto) is None)
-    if precisa_do_desenho and da_vez.img is None:
-        da_vez.img = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
-    img_folha = da_vez.img
-
-    if imagem_sem_fundo is not None:
-        # dividir, cortar e endireitar a folha sem o fundo, com o
-        # corte da folha como veio; o filtro fica de fora, a nao ser o que
-        # passa por cima da pagina sem o fundo (D-699, abaixo)
-        geometria = _geometria_da_folha_como_veio(doc, folha, pagina, projeto, img_folha)
-        img, desenho = _preparar_metade_e_geometria(
-            imagem_sem_fundo, folha, pagina, projeto, geometria=geometria)
-        # as zonas sao levadas para o preparo de agora ANTES de os
-        # pedacos de "so neste pedaco" serem lidos (decisao D2)
-        _acompanhar_as_zonas(pagina, desenho)
-        if fundo_tirado.filtro_por_cima(projeto, pagina):
-            # D-699: o filtro trabalha em cima da pagina ja sem o fundo (a mesma
-            # conta da previa: _filtrar_a_pagina_sem_fundo)
-            img, mono = _filtrar_a_pagina_sem_fundo(doc, projeto, folha, pagina, img,
-                                                    imagem_sem_fundo.shape, projeto.qualidade_dpi)
-        else:
-            # conferencia 14 ("FUNDO"): o "so neste pedaco" vale aqui tambem.
-            # Sem pedaco, `img` volta como esta e nada mais e desenhado.
-            if _tem_pedaco_com_filtro(projeto, pagina) and img_folha is None:
-                da_vez.img = img_folha = pagina_para_array(doc, folha.indice,
-                                                           dpi=projeto.qualidade_dpi)
-            img = _pedacos_na_pagina_sem_fundo(
-                doc, projeto, folha, pagina, img, imagem_sem_fundo.shape, geometria,
-                projeto.qualidade_dpi, img_folha)
-            mono = False
-    else:
-        # o corte e calculado nesta mesma imagem (a do PDF) e
-        # guardado: a previa, se vier depois, mostra este (ver
-        # _GEOMETRIAS)
-        if _precisa_de_geometria(pagina, projeto):
-            _guardar_geometria(folha, pagina, projeto, img_folha, doc)
-        dpi_desenho = dpi_scan = None
-        if (_vai_detectar(projeto, pagina, projeto.qualidade_dpi)     # item 1.2
-                or _vai_limpar_pelo_scantailor(projeto, pagina)):
-            dpi_desenho = _dpi_do_desenho(doc, folha.indice, img_folha)
-            dpi_scan = _dpi_do_scan(doc, folha)
-        img, desenho = _preparar_metade_e_geometria(
-            img_folha, folha, pagina, projeto, dpi=projeto.qualidade_dpi)
-        _acompanhar_as_zonas(pagina, desenho)
-        img, mono = _filtrar(projeto, pagina, img, dpi_desenho, dpi_scan,
-                             dpi_pedido=projeto.qualidade_dpi)
-
+    img, mono = _desenhar_a_pagina(projeto, doc, folha, pagina, projeto.qualidade_dpi, da_vez=da_vez)
     # Margens iguais (item 2.4) e a pagina movida/redimensionada na area branca
     # (D-008/D-017): a conta UNICA de "como a pagina pronta sai" (D-649),
     # a mesma que a tela, as miniaturas, os cartoes e o Automatico usam.

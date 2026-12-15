@@ -58,7 +58,7 @@ pytest.importorskip("PySide6")
 from core.filtros import MAGICO_PRO, MELHORAR, ORIGINAL, PRETO_E_BRANCO  # noqa: E402
 from tests import test_decisoes_respeitar_gravuras as R  # noqa: E402
 from tests.test_decisoes_respeitar_gravuras import (  # noqa: E402,F401 - fixtures
-    _assentar, _bgr, _colorido, _desenho, _diferenca, _esperar, _escolher, _gerar,
+    _assentar, _bgr, _colorido, _desenho, _diferenca, _do_pdf_diminuida, _esperar, _escolher, _gerar,
     _miolo_da_iluminura, app, janela, pasta)
 
 
@@ -288,8 +288,9 @@ def test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procura
     assert _colorido(_miolo_da_iluminura(agora)) > 0.5, "a gravura não foi respeitada (manchas)"
     assert np.array_equal(agora, _como_no_automatico(projeto, pagina, dpi)), \
         "não saiu igual ao filtro do Automático"
+    do_pdf = _do_pdf_diminuida(projeto, pagina, dpi)
     _esperar(lambda: tela.editor_selecao._img is not None
-             and _diferenca(_bgr(tela.editor_selecao._img), agora) < 0.5,
+             and _diferenca(_bgr(tela.editor_selecao._img), do_pdf) < 0.5,
              motivo="a tela mostrar o desenho com a gravura respeitada")
 
     procuradas.clear()
@@ -454,8 +455,14 @@ def test_d659_g_outros_filtros_a_mao_nada_e_procurado_e_sai_igual_ao_de_antes(
     projeto, pagina = janela.projeto, janela.projeto.paginas[0]
     if filtro == ORIGINAL:
         _escolher(tela, MELHORAR)
-    _escolher(tela, filtro)
+        # D-1057: o Melhorar à mão procura a gravura de propósito (D-668). Espera ele acabar (nada
+        # pedido nem sendo desenhado) e conta as procuras só a partir do clique no Original
+        _esperar(lambda: not tela.previas._pedidas and tela.previas._pool.activeThreadCount() == 0,
+                 motivo="o Melhorar acabar")
+        procuradas.clear()
+    # D-1059: ligada por dentro, sem o clique dela, ninguém avisa a tela; por isso antes do clique no filtro
     pagina.gravuras_em_tons_de_cinza = True
+    _escolher(tela, filtro)
     _assentar()
     _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None, motivo="a prévia")
     agora = _desenho(projeto, pagina, 110)

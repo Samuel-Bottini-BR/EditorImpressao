@@ -141,6 +141,7 @@ def test_d621_cada_etapa_sozinha_volta_so_ela_so_nesta_pagina(janela, tmp_path, 
     from ui import desfazer_nesta_pagina as D
 
     tela, projeto = _livro_com_as_duas_paginas_mexidas(janela, tmp_path)
+    _esperar_as_marcacoes(tela, projeto, ESQUERDA)            # a página aparece antes (D-1055)
     pagina, vizinha = projeto.paginas[ESQUERDA], projeto.paginas[DIREITA]
     assert D.etapas_que_mexeram(projeto, pagina) == list(TODAS)
     antes, antes_vizinha, antes_folha = _foto(pagina), _foto(vizinha), _foto(projeto.folhas[1])
@@ -169,6 +170,7 @@ def test_d621_varias_juntas_numa_acao_e_o_ctrl_z_volta_tudo(janela, tmp_path):
     mesmo do Ctrl+Z) devolve a página 2 exatamente como estava; o refazer (Ctrl+Y) desfaz de novo.
     A página 3 não muda em nenhum momento."""
     tela, projeto = _livro_com_as_duas_paginas_mexidas(janela, tmp_path)
+    _esperar_as_marcacoes(tela, projeto, ESQUERDA)            # a página aparece antes (D-1055)
     pagina, vizinha = projeto.paginas[ESQUERDA], projeto.paginas[DIREITA]
     antes, antes_vizinha = _foto(pagina), _foto(vizinha)
     feitas = len(janela.acoes.feitas)
@@ -233,6 +235,7 @@ def test_d621_a_pagina_fica_igual_a_deixar_como_veio_e_nao_cortar_esta(janela, t
     (a pergunta do Automático vê a página) e "conferida". Página 2 pelo "Desfazer nesta página";
     página 3 pelos dois botões das ferramentas → os mesmos campos."""
     tela, projeto = _livro_com_as_duas_paginas_mexidas(janela, tmp_path)
+    _esperar_as_marcacoes(tela, projeto, ESQUERDA)            # a página aparece antes (D-1055)
     tela.desfazer_nesta_pagina(ESQUERDA, ["endireitar", "cortar"])
     tela.ir_para_pagina(DIREITA)
     # Os botões da ferramenta esperam a prévia da página prender a gravura marcada à mão à
@@ -339,6 +342,7 @@ def test_d621_botao_direito_na_pagina_abre_a_lista_e_o_desfazer_funciona(janela,
 
     janela.show()
     tela, projeto = _livro_com_as_duas_paginas_mexidas(janela, tmp_path)
+    _esperar_as_marcacoes(tela, projeto, ESQUERDA)            # a página aparece antes (D-1055)
     antes_vizinha = _foto(projeto.paginas[DIREITA])
     tela.escolher_ferramenta("cortar")
     tela.ir_para_pagina(ESQUERDA)

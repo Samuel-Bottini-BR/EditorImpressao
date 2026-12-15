@@ -64,8 +64,8 @@ pytest.importorskip("PySide6")
 from core.filtros import MELHORAR, ORIGINAL, PRETO_E_BRANCO  # noqa: E402
 from tests import test_decisoes_respeitar_gravuras as R  # noqa: E402
 from tests.test_decisoes_respeitar_gravuras import (  # noqa: E402,F401 - fixtures
-    _assentar, _bgr, _colorido, _depois_do_automatico, _desenho, _diferenca, _esperar,
-    _escolher, _gerar, _miolo_da_iluminura, _pixmap_bgr, app, janela, pasta)
+    _assentar, _bgr, _colorido, _depois_do_automatico, _desenho, _diferenca, _do_pdf_diminuida,
+    _esperar, _escolher, _gerar, _miolo_da_iluminura, _pixmap_bgr, app, janela, pasta)
 
 NOME = "Gravuras em tons de cinza"
 
@@ -159,6 +159,7 @@ def test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual(janela, 
              motivo="a prévia em Preto e branco")
     antes = _desenho(projeto, pagina, dpi)
     assert _colorido(_miolo_da_iluminura(antes)) > 0.5, "o enfeite já não tinha cor (a prova não vale)"
+    antes_do_pdf = _do_pdf_diminuida(projeto, pagina, dpi)
 
     _caixa(tela).click()
     _assentar()
@@ -169,7 +170,8 @@ def test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual(janela, 
     assert _e_tons_de_cinza(marcada), "marcada, a gravura não saiu em tons de cinza"
     assert _colorido(marcada) == 0.0, "sobrou cor na página"
     assert _meio_tons(_texto(marcada)) < 0.02, "o texto deixou de ser preto e branco"
-    assert _diferenca(_bgr(editor._img), marcada) < 0.5, "a tela não mostra o desenho"
+    assert _diferenca(_bgr(editor._img), _do_pdf_diminuida(projeto, pagina, dpi)) < 0.5, \
+        "a tela não mostra o desenho"
     assert _e_tons_de_cinza(_bgr(editor._img))
     assert all(not p.gravuras_em_tons_de_cinza for p in projeto.paginas[1:]), "mudou outra página"
 
@@ -179,7 +181,7 @@ def test_d588_marcada_a_gravura_achada_sai_cinza_desmarcada_volta_igual(janela, 
     assert np.array_equal(_desenho(projeto, pagina, dpi), antes), "desmarcada não voltou igual"
     _esperar(lambda: editor._img is not None and editor._img is tela.previas.ja_pronta(0, dpi),
              motivo="a prévia desmarcada")
-    assert _diferenca(_bgr(editor._img), antes) < 0.5
+    assert _diferenca(_bgr(editor._img), antes_do_pdf) < 0.5
 
 
 def test_d588_desmarcada_e_a_conta_de_antes_byte_a_byte(janela, tmp_path, monkeypatch):
@@ -326,7 +328,7 @@ def test_d588_antes_depois_segue_a_caixinha(janela, tmp_path):
                  and vista.antes is not None, motivo="o antes e o depois")
         _assentar()
         depois = _pixmap_bgr(vista.depois)
-        assert _diferenca(depois, _desenho(projeto, pagina, dpi)) < 0.5
+        assert _diferenca(depois, _do_pdf_diminuida(projeto, pagina, dpi)) < 0.5
         if marcada:
             assert _e_tons_de_cinza(depois)
         else:
@@ -547,7 +549,7 @@ def test_d588_conserto_0211_painel_so_o_cinza_sem_o_respeitar_sai_igual_as_duas_
     editor = tela.editor_selecao
     _esperar(lambda: editor._img is not None and editor._img is tela.previas.ja_pronta(0, dpi),
              motivo="a prévia só com o cinza")
-    assert _diferenca(_bgr(editor._img), _desenho(projeto, pagina, dpi)) < 0.5
+    assert _diferenca(_bgr(editor._img), _do_pdf_diminuida(projeto, pagina, dpi)) < 0.5
     assert _e_tons_de_cinza(_bgr(editor._img)), "a tela não mostra a gravura cinza"
     # o PDF de verdade (o "Confirmar e processar")
     paginas = _gerar(projeto, tmp_path, "saida", int(projeto.qualidade_dpi))

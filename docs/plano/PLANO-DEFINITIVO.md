@@ -1092,3 +1092,6 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 15/12/2026 | **Aprovado o conserto da trava que recusava a entrega da prévia por imagens antigas, feito por um agente (D-1065).** Ele: "um subagente conserta a trava" | chat | Samuel |
 | 15/12/2026 | **A primeira parte da prévia vai direto para o teste dele, sem o conferente separado; a gerente a junta na versão de teste (D-1066).** Ele: "podemos pular direto para o meu teste" | chat | Samuel |
 | 15/12/2026 | **Um instalador novo, versão 1.2.0, com a prévia, para o Kaique testar; antes, os testes inteiros no PC (D-1067).** Ele: "me da um exe novo para eu enviar para o kaique para ele testar também" | chat | Samuel |
+| 15/12/2026 | **A versão 1.2.0 vai ao Kaique sem a rodada inteira dos testes no PC, só desta vez (D-1068).** Ele: "não precisa rodar, me da o instalador" | chat | Samuel |
+| 15/12/2026 | **A 1.2.0 é publicada no GitHub, para o programa do Kaique avisar da atualização (D-1069).** Ele: "pode publicar, para poder atualizar" | chat | Samuel |
+| 15/12/2026 | **No conserto da trava, imagem antiga guardada no projeto nunca é cobrada; o resto continua pela data, como hoje (D-1070).** Ele: "pode mandar" | chat | Samuel |

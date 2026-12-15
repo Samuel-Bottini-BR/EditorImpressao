@@ -7,6 +7,11 @@ a tela pede por tras (ui/tarefas.GerenciadorPrevias.pedir_medida) a procura
 na pagina do tamanho do PDF, e quando ela chega a marcacao da pagina passa a
 ser essa e a previa e desenhada de novo.
 
+MUDOU em 12/12/2026 (D-1041, D-1046; ordem do motor da previa, D-1054): a
+pagina grande e desenhada uma vez so, ja no tamanho do PDF, e a marcacao que
+ela acha ja e a definitiva: nao ha mais a pequena, nem a busca por tras. As
+promessas abaixo continuam; mudou o caminho que os testes usam.
+
 O que se cobra aqui (testes de maquina, com QThreadPool de verdade; o
 detector e trocado por um falso, lento na pagina grande, cuja resposta
 depende do tamanho da imagem E de qual pagina ela mostra):
@@ -167,86 +172,70 @@ def _a_mao(pagina) -> list:
 
 
 def _parado(previas) -> bool:
-    return (not previas._pedidas and not previas._medidas_a_espera
-            and previas._pool.activeThreadCount() == 0)
+    return not previas._pedidas and previas._pool.activeThreadCount() == 0
 
 
 def test_trocar_de_pagina_antes_de_a_marcacao_chegar(app, pasta, detector, filtradas):  # noqa: F811
     """Criterio 3 da gerente: passar pelas paginas sem esperar a busca de
     cada uma nao trava, nao mistura a marcacao de uma na outra e nao perde
-    nenhuma. E a previa de cada uma e desenhada de novo com a marcacao nova."""
-    from ui.tarefas import GerenciadorPrevias
+    nenhuma. E a pagina guardada de cada uma e a da marcacao dela."""
+    from ui.tarefas import DESENHOS_JUNTOS, GerenciadorPrevias
 
     projeto = _livro(pasta)
     previas = GerenciadorPrevias(projeto.caminho_entrada, projeto)
     chegaram = []
     previas.pronta.connect(lambda chave, _img: chegaram.append(chave))
     try:
+        pedidas = []
         for i in range(FOLHAS):
+            pedidas.append(previas.chave(i, 110))
             assert previas.pegar(i, 110) is None
-            assert _esperar(lambda: previas.chave(i, 110) in previas._cache), "a prévia não chegou"
-            # a previa marcou na pagina pequena, e a pagina sabe que e provisoria
-            assert _da_maquina(projeto.paginas[i]) == [(i, 0.6)]
-            assert projeto.paginas[i].marcacao_provisoria is True
-            assert previas.pedir_medida(i) is True
-            assert previas.pedir_medida(i) is False, "a busca nao e pedida duas vezes"
-            # NAO espera a busca: vai para a pagina seguinte com ela no meio
-        assert _esperar(lambda: _parado(previas)), "travou esperando as buscas por trás"
+            assert previas.pegar(i, 110) is None, "ainda nao chegou"
+            # NAO espera: vai para a pagina seguinte com a busca desta no meio
+        assert _esperar(lambda: _parado(previas)), "travou esperando as buscas"
         for i in range(FOLHAS):
             pagina = projeto.paginas[i]
             # nao perdeu nem misturou: cada pagina com a marcacao DELA, a do tamanho do PDF
             assert _da_maquina(pagina) == [(i, 0.5)], f"página {i + 1}"
             assert pagina.marcacao_provisoria is False
-            # a previa foi desenhada de novo, com a marcacao nova, e ficou no cache
-            chave = previas.chave(i, 110)
-            assert chegaram.count(chave) == 2, "a prévia não foi desenhada de novo"
-            assert previas.pegar(i, 110) is not None
-            pequenas = [ate for qual, grande, ate in filtradas if qual == i and not grande]
-            assert pequenas[-1] == [0.5], "a prévia guardada é a da marcação de antes"
-            # e a busca nao e pedida de novo (nem a tela fica redesenhando sem fim)
-            assert previas.chave_da_medida(i) in previas._cache
-            assert previas.pedir_medida(i) is False
-        # cada pagina foi procurada uma vez na pequena e uma na grande, e so
-        assert sorted(detector) == sorted([(i, g) for i in range(FOLHAS) for g in (False, True)])
-        # as buscas na pagina grande rodaram uma de cada vez: sobra sempre um
-        # fio para a previa da pagina para onde a pessoa foi
-        assert detector.grandes_juntas == 1
+            assert chegaram.count(pedidas[i]) == 1, "desenhou a mesma página duas vezes"
+            assert previas.pegar(i, 110) is not None and not previas._pedidas, "pediu de novo sem precisar"
+            assert [(g, ate) for qual, g, ate in filtradas if qual == i] == [(True, [0.5])]
+        # cada pagina foi procurada uma vez, na do tamanho do PDF, e so
+        assert sorted(detector) == [(i, True) for i in range(FOLHAS)]
+        assert detector.grandes_juntas <= DESENHOS_JUNTOS
     finally:
         previas.parar()
 
 
 def test_a_previa_nao_sai_do_cache_enquanto_e_refeita(app, pasta, detector):  # noqa: F811
-    """Quando a marcacao nova chega, a previa de antes continua no cache ate
-    a nova ficar pronta: a tela nao pisca nem volta para "preparando..."."""
-    from ui.tarefas import MARCA_DA_MEDIDA, GerenciadorPrevias
+    """Quando a pagina e desenhada de novo (a de tamanho real saiu da memoria e
+    a pessoa deu zoom), a que esta guardada continua ate a nova ficar pronta: a
+    tela nao pisca nem volta para "preparando..."."""
+    from ui.tarefas import GerenciadorPrevias
 
     projeto = _livro(pasta)
     previas = GerenciadorPrevias(projeto.caminho_entrada, projeto)
-    chave = previas.chave(0, 110)
-    no_cache_quando_a_busca_chegou = []
-    previas.pronta.connect(
-        lambda c, _img: no_cache_quando_a_busca_chegou.append(
-            (previas._cache.get(chave) is not None, chave in previas._pedidas))
-        if MARCA_DA_MEDIDA in c else None)
     try:
         previas.pegar(0, 110)
-        assert _esperar(lambda: chave in previas._cache)
-        de_antes = previas._cache[chave]
-        assert previas.pedir_medida(0) is True
-        assert _esperar(lambda: _parado(previas)), "travou"
-        # na hora em que a busca chegou: a previa de antes no cache, e a nova ja pedida
-        assert no_cache_quando_a_busca_chegou == [(True, True)]
-        assert previas._cache[chave] is not de_antes, "a prévia não foi trocada pela nova"
-        assert previas._ordem.count(chave) == 1
+        assert _esperar(lambda: previas.ja_pronta(0, 110) is not None)
+        de_antes = previas.ja_pronta(0, 110)
+        previas.refazer_previas(0)
+        assert previas.medida_pendente(0)
+        sumiu = []
+        assert _esperar(lambda: (sumiu.append(previas.ja_pronta(0, 110) is None), _parado(previas))[1]), "travou"
+        assert not any(sumiu), "a prévia saiu da memória enquanto era refeita"
+        assert previas.ja_pronta(0, 110) is not de_antes, "a prévia não foi trocada pela nova"
+        assert _da_maquina(projeto.paginas[0]) == [(0, 0.5)]
     finally:
         previas.parar()
 
 
 def test_previa_pedida_no_meio_da_busca_nao_fica_com_a_marcacao_de_antes(app, pasta, detector,  # noqa: F811
                                                                          filtradas):
-    """A pessoa mexe na pagina (aqui, na clareza) com a busca ainda no meio:
-    a previa nova e desenhada ao mesmo tempo que a busca, na mesma pagina. O
-    que fica guardado no fim e a previa com a marcacao do tamanho do PDF."""
+    """A pessoa mexe na pagina (aqui, na clareza) com a busca ainda no meio. O
+    que fica guardado no fim e a pagina como ela esta agora, com a marcacao do
+    tamanho do PDF; e as duas nunca sao desenhadas ao mesmo tempo."""
     from ui.tarefas import GerenciadorPrevias
 
     projeto = _livro(pasta)
@@ -254,27 +243,24 @@ def test_previa_pedida_no_meio_da_busca_nao_fica_com_a_marcacao_de_antes(app, pa
     previas = GerenciadorPrevias(projeto.caminho_entrada, projeto)
     try:
         previas.pegar(0, 110)
-        assert _esperar(lambda: previas.chave(0, 110) in previas._cache)
-        da_busca = previas.chave_da_medida(0)
-        assert previas.pedir_medida(0) is True
-        # a busca comeca quando o pool fica parado; espera ela estar no meio
-        assert _esperar(lambda: da_busca in previas._pedidas), "a busca não começou"
+        assert _esperar(lambda: detector), "a busca não começou"
         pagina.clareza_melhorar = pagina.clareza_melhorar + 10     # outra chave de previa
         assert previas.pegar(0, 110) is None                       # pedida com a busca no meio
         assert _esperar(lambda: _parado(previas)), "travou"
         assert _da_maquina(pagina) == [(0, 0.5)] and pagina.marcacao_provisoria is False
-        assert previas.pegar(0, 110) is not None
-        pequenas = [ate for qual, grande, ate in filtradas if qual == 0 and not grande]
-        assert pequenas[-1] == [0.5], "ficou guardada a prévia da marcação de antes"
+        assert previas.pegar(0, 110) is not None and not previas._pedidas
+        assert all(g and ate == [0.5] for qual, g, ate in filtradas if qual == 0), filtradas
+        assert detector.grandes_juntas == 1
     finally:
         previas.parar()
 
 
 def test_na_tela_marcar_a_mao_no_meio_da_busca_nao_se_perde(app, pasta, detector):  # noqa: F811
-    """Na tela de verdade, na aba Marcar: passar pelas paginas sem esperar,
-    marcar uma area a mao numa delas com a busca no meio, e voltar. Nada
-    trava; cada pagina termina com a marcacao DELA do tamanho do PDF; a area
-    marcada a mao continua la, por cima; e o editor mostra o que a pagina tem."""
+    """Na tela de verdade, na aba Marcar: passar pelas paginas sem esperar, e
+    marcar uma area a mao numa delas com a pagina sendo desenhada de novo por
+    tras. Nada trava; cada pagina termina com a marcacao DELA do tamanho do PDF;
+    a area marcada a mao continua la, por cima; e o editor mostra o que a pagina
+    tem."""
     from historico_acoes import HistoricoAcoes
     from ui.tarefas import GerenciadorPrevias
     from ui.tela_conferir import ABA_MARCAR, TelaConferir
@@ -287,21 +273,25 @@ def test_na_tela_marcar_a_mao_no_meio_da_busca_nao_se_perde(app, pasta, detector
         tela.barra_abas.setCurrentIndex(tela._abas_ativas.index(ABA_MARCAR))
         for i in range(FOLHAS):
             tela.ir_para_pagina(i)
-            # espera so a previa aparecer (e com ela que a tela pede a busca)
-            assert _esperar(lambda: previas.chave(i, tela._dpi_atual) in previas._cache
-                            and bool(projeto.paginas[i].selecao)), "a prévia não chegou"
-            if i == 2:
-                # a pessoa marca uma area a mao com a busca desta pagina no meio
-                assert _esperar(lambda: tela.editor_selecao.selecao.regioes), "o editor ficou vazio"
-                tela.editor_selecao.selecao.acrescentar(
-                    retangulo(0.70, 0.05, 0.90, 0.12, tipo=LETRA, origem=MAO))
-                tela._selecao_mudou()
+            if i != 2:
+                continue                   # nem espera a pagina aparecer
+            assert _esperar(lambda: previas.ja_pronta(i, tela._dpi_atual) is not None
+                            and tela.editor_selecao.selecao.regioes), "a página não chegou"
+            # as opções da gravura mudaram: a pagina volta a ser desenhada por tras...
+            projeto.paginas[i].gravura_feita_com = "outras opções"
+            antes = len(detector)
+            tela.atualizar()
+            assert _esperar(lambda: len(detector) > antes), "a busca não recomeçou"
+            # ...e a pessoa marca uma area a mao com a busca no meio
+            tela.editor_selecao.selecao.acrescentar(
+                retangulo(0.70, 0.05, 0.90, 0.12, tipo=LETRA, origem=MAO))
+            tela._selecao_mudou()
         tela.ir_para_pagina(0)
         assert _esperar(lambda: _parado(previas)), "travou"
         # volta em cada pagina, como quem confere: o que faltar e buscado
         for i in list(range(FOLHAS)) + [2]:
             tela.ir_para_pagina(i)
-            assert _esperar(lambda: previas.chave(i, tela._dpi_atual) in previas._cache)
+            assert _esperar(lambda: previas.ja_pronta(i, tela._dpi_atual) is not None)
             assert _esperar(lambda: _parado(previas)), "travou"
         for i, pagina in enumerate(projeto.paginas):
             assert _da_maquina(pagina) == [(i, 0.5)], f"página {i + 1}"
