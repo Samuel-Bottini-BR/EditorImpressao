@@ -1089,3 +1089,6 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 14/12/2026 | **Dois testes antigos podem mudar (D-1062):** o do Mover espera a página chegar antes de arrastar, e o da trava dos agentes passa a cobrar que ela esteja ligada. O programa não muda. Ele, à pergunta da gerente: "1- pode mudar os testes" | chat | Samuel |
 | 14/12/2026 | **Aprovada a ordem dos dois testes antigos e da entrega da primeira parte do motor da prévia, com um agente novo; a ordem anterior fica como parada (D-1063).** Ele: "aprovo" | chat | Samuel |
 | 14/12/2026 | **Repetir no GitHub só a parte que caiu da rodada da entrega da primeira parte do motor da prévia (D-1064).** Ele: "pode" | chat | Samuel |
+| 15/12/2026 | **Aprovado o conserto da trava que recusava a entrega da prévia por imagens antigas, feito por um agente (D-1065).** Ele: "um subagente conserta a trava" | chat | Samuel |
+| 15/12/2026 | **A primeira parte da prévia vai direto para o teste dele, sem o conferente separado; a gerente a junta na versão de teste (D-1066).** Ele: "podemos pular direto para o meu teste" | chat | Samuel |
+| 15/12/2026 | **Um instalador novo, versão 1.2.0, com a prévia, para o Kaique testar; antes, os testes inteiros no PC (D-1067).** Ele: "me da um exe novo para eu enviar para o kaique para ele testar também" | chat | Samuel |
