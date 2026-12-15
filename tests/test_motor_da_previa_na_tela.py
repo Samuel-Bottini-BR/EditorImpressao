@@ -9,6 +9,17 @@ Com a janela de verdade (escondida), o livro de tests/test_motor_da_previa.py e 
 
 A régua (D-1052), o Girar (D-1050) e o desfazer que não refaz as outras páginas (D-1053) estão em
 tests/test_decisoes_motor_da_previa.py, que usa a tela e as ajudas daqui.
+
+OS 15 LUGARES (relatorios/motor-da-previa-2026-12-12/lugares-com-previa.md; segunda parte do motor, 15/12/2026, item 6
+da ordem): cada lugar que mostra a página com o filtro é cobrado contra a página do PDF reduzida, ponto por ponto.
+  1 a 5 (a página grande em todas as ferramentas, o Endireitar, o Mover, o "Duas lado a lado" e o depois do "antes /
+        depois"): aqui, test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_em_todas_as_ferramentas (e o Mover
+        movido, em tests/test_decisoes_motor_da_previa.py, D-649);
+  6 a 15 (os cartões e as figurinhas do Filtro, os filtros em tela cheia, o "Ver de perto" e o "comparar" dele, o
+        depois do Automático, a tela cheia e o "comparar" dele, o caderno e a tela cheia dele): em
+        tests/test_motor_da_previa_parte2.py, um teste "tem que barrar" por lugar, nos três filtros.
+Os lugares 16 e 17 (as miniaturas e "Todas as páginas") são da terceira parte do plano; os 18 a 24 ficam sem filtro de
+propósito ou mostram o PDF pronto.
 """
 
 from __future__ import annotations
