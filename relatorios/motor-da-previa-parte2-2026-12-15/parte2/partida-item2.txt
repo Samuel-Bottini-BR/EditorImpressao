@@ -1,0 +1,73 @@
+# A prova do item 2 no código de partida (62d3f5cc), PC, 15/12/2026, sem janela (QT_QPA_PLATFORM=offscreen)
+# tests/test_motor_da_previa_parte2.py: 28 failed in 232.92s (0:03:52)
+
+lugar 10, o comparar do Ver de perto, página 1, Mágico pro: a tela não é a página do PDF (58.19% dos pontos com mais de 48 tons de diferença; diferença média de 49.15 tons em 255)
+lugar 10, o comparar do Ver de perto, página 1, Original: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 0.25 tons em 255)
+lugar 10, o comparar do Ver de perto, página 1, Preto e branco: a tela não é a página do PDF (56.92% dos pontos com mais de 48 tons de diferença; diferença média de 45.33 tons em 255)
+lugar 11, o depois do Automático, página 1, Melhorar: a tela não é a página do PDF (0.01% dos pontos com mais de 48 tons de diferença; diferença média de 2.79 tons em 255)
+lugar 11, o depois do Automático, página 1, Mágico pro: a tela não é a página do PDF (0.45% dos pontos com mais de 48 tons de diferença; diferença média de 4.50 tons em 255)
+lugar 11, o depois do Automático, página 1, Preto e branco: a tela não é a página do PDF (6.18% dos pontos com mais de 48 tons de diferença; diferença média de 9.29 tons em 255)
+lugar 12, a tela cheia do Automático, página 1, Melhorar: a tela não é a página do PDF (0.01% dos pontos com mais de 48 tons de diferença; diferença média de 2.79 tons em 255)
+lugar 12, a tela cheia do Automático, página 1, Mágico pro: a tela não é a página do PDF (0.45% dos pontos com mais de 48 tons de diferença; diferença média de 4.50 tons em 255)
+lugar 12, a tela cheia do Automático, página 1, Preto e branco: a tela não é a página do PDF (6.18% dos pontos com mais de 48 tons de diferença; diferença média de 9.29 tons em 255)
+lugar 13, o comparar do Automático, a página como está no livro, página 1, Original: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 0.51 tons em 255)
+lugar 13, o comparar do Automático, o depois, página 1, Melhorar: a tela não é a página do PDF (0.01% dos pontos com mais de 48 tons de diferença; diferença média de 2.79 tons em 255)
+lugar 13, o comparar do Automático, o depois, página 1, Mágico pro: a tela não é a página do PDF (0.45% dos pontos com mais de 48 tons de diferença; diferença média de 4.50 tons em 255)
+lugar 13, o comparar do Automático, o depois, página 1, Preto e branco: a tela não é a página do PDF (6.18% dos pontos com mais de 48 tons de diferença; diferença média de 9.29 tons em 255)
+lugar 14, o caderno do Automático, a frente, página 1, Melhorar: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 1.40 tons em 255)
+lugar 14, o caderno do Automático, a frente, página 1, Mágico pro: a tela não é a página do PDF (0.22% dos pontos com mais de 48 tons de diferença; diferença média de 2.25 tons em 255)
+lugar 14, o caderno do Automático, a frente, página 1, Preto e branco: a tela não é a página do PDF (3.09% dos pontos com mais de 48 tons de diferença; diferença média de 4.64 tons em 255)
+lugar 15, o caderno em tela cheia, a frente, página 1, Melhorar: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 1.09 tons em 255)
+lugar 15, o caderno em tela cheia, a frente, página 1, Mágico pro: a tela não é a página do PDF (0.02% dos pontos com mais de 48 tons de diferença; diferença média de 1.64 tons em 255)
+lugar 15, o caderno em tela cheia, a frente, página 1, Preto e branco: a tela não é a página do PDF (1.81% dos pontos com mais de 48 tons de diferença; diferença média de 3.86 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Melhorar: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 0.68 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Mágico pro: a tela não é a página do PDF (30.59% dos pontos com mais de 48 tons de diferença; diferença média de 32.80 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Original: a tela não é a página do PDF (0.02% dos pontos com mais de 48 tons de diferença; diferença média de 2.25 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Preto e branco: a tela não é a página do PDF (72.36% dos pontos com mais de 48 tons de diferença; diferença média de 91.38 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, página 1, Melhorar: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 1.12 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, página 1, Mágico pro: a tela não é a página do PDF (37.80% dos pontos com mais de 48 tons de diferença; diferença média de 39.62 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, página 1, Original: a tela não é a página do PDF (0.02% dos pontos com mais de 48 tons de diferença; diferença média de 2.25 tons em 255)
+lugar 6, o cartão da ferramenta Filtro, página 1, Preto e branco: a tela não é a página do PDF (40.49% dos pontos com mais de 48 tons de diferença; diferença média de 37.85 tons em 255)
+lugar 7, a figurinha do painel "Filtro da página", página 1, Melhorar: a tela não é a página do PDF (0.00% dos pontos com mais de 48 tons de diferença; diferença média de 1.12 tons em 255)
+lugar 7, a figurinha do painel "Filtro da página", página 1, Mágico pro: a tela não é a página do PDF (37.80% dos pontos com mais de 48 tons de diferença; diferença média de 39.62 tons em 255)
+lugar 7, a figurinha do painel "Filtro da página", página 1, Original: a tela não é a página do PDF (0.02% dos pontos com mais de 48 tons de diferença; diferença média de 2.25 tons em 255)
+lugar 7, a figurinha do painel "Filtro da página", página 1, Preto e branco: a tela não é a página do PDF (40.49% dos pontos com mais de 48 tons de diferença; diferença média de 37.85 tons em 255)
+lugar 8, a página grande dos filtros em tela cheia, com a força do preto e a caixinha mexidas ali, página 1, Preto e branco: a tela não é a página do PDF (5.16% dos pontos com mais de 48 tons de diferença; diferença média de 7.11 tons em 255)
+lugar 8, a página grande dos filtros em tela cheia, página 1, Melhorar: a tela não é a página do PDF (1.82% dos pontos com mais de 48 tons de diferença; diferença média de 4.40 tons em 255)
+lugar 8, a página grande dos filtros em tela cheia, página 1, Mágico pro: a tela não é a página do PDF (1.82% dos pontos com mais de 48 tons de diferença; diferença média de 4.20 tons em 255)
+lugar 8, a página grande dos filtros em tela cheia, página 1, Preto e branco: a tela não é a página do PDF (0.75% dos pontos com mais de 48 tons de diferença; diferença média de 1.58 tons em 255)
+lugar 8, o cartão da fila dos filtros em tela cheia, página 1, Melhorar: a tela não é a página do PDF (2.26% dos pontos com mais de 48 tons de diferença; diferença média de 3.67 tons em 255)
+lugar 8, o cartão da fila dos filtros em tela cheia, página 1, Mágico pro: a tela não é a página do PDF (2.22% dos pontos com mais de 48 tons de diferença; diferença média de 3.51 tons em 255)
+lugar 8, o cartão da fila dos filtros em tela cheia, página 1, Preto e branco: a tela não é a página do PDF (0.02% dos pontos com mais de 48 tons de diferença; diferença média de 1.07 tons em 255)
+lugar 9, o Ver de perto, página 1, Melhorar: a tela não é a página do PDF (1.67% dos pontos com mais de 48 tons de diferença; diferença média de 3.81 tons em 255)
+lugar 9, o Ver de perto, página 1, Mágico pro: a tela não é a página do PDF (1.63% dos pontos com mais de 48 tons de diferença; diferença média de 3.65 tons em 255)
+lugar 9, o Ver de perto, página 1, Preto e branco: a tela não é a página do PDF (0.66% dos pontos com mais de 48 tons de diferença; diferença média de 0.94 tons em 255)
+
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_6_os_quatro_cartoes_do_filtro_sao_a_pagina_do_pdf[None]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_6_os_quatro_cartoes_do_filtro_sao_a_pagina_do_pdf[Letra clara em fundo escuro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_7_as_figurinhas_do_painel_filtro_da_pagina_sao_a_pagina_do_pdf
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_8_os_filtros_em_tela_cheia_sao_a_pagina_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_8_os_filtros_em_tela_cheia_sao_a_pagina_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_8_os_filtros_em_tela_cheia_sao_a_pagina_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_8_com_o_ajuste_e_a_caixinha_mexidos_na_tela_cheia_e_a_pagina_do_pdf
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_9_o_ver_de_perto_e_a_pagina_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_9_o_ver_de_perto_e_a_pagina_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_9_o_ver_de_perto_e_a_pagina_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_10_o_comparar_do_ver_de_perto_e_a_pagina_do_pdf[original]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_10_o_comparar_do_ver_de_perto_e_a_pagina_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_10_o_comparar_do_ver_de_perto_e_a_pagina_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_11_o_depois_do_automatico_e_a_pagina_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_11_o_depois_do_automatico_e_a_pagina_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_11_o_depois_do_automatico_e_a_pagina_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_12_a_tela_cheia_do_automatico_e_a_pagina_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_12_a_tela_cheia_do_automatico_e_a_pagina_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_12_a_tela_cheia_do_automatico_e_a_pagina_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_13_o_comparar_da_tela_cheia_do_automatico_e_o_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_13_o_comparar_da_tela_cheia_do_automatico_e_o_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_13_o_comparar_da_tela_cheia_do_automatico_e_o_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_14_o_caderno_do_automatico_e_feito_das_paginas_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_14_o_caderno_do_automatico_e_feito_das_paginas_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_14_o_caderno_do_automatico_e_feito_das_paginas_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_15_o_caderno_em_tela_cheia_e_feito_das_paginas_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_15_o_caderno_em_tela_cheia_e_feito_das_paginas_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_15_o_caderno_em_tela_cheia_e_feito_das_paginas_do_pdf[magico_pro]
