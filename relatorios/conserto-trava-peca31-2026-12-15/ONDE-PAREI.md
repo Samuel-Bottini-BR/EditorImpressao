@@ -60,8 +60,13 @@ nova que o agente não abriu continua recusada.
    do alto acertados. `arquivos_da_pasta_no_commit` não serve: ela só lista os arquivos direto na pasta, sem descer, e
    as imagens estão todas em subpastas (`relatorios/conferir/<trabalho>/.../x.png`): devolve 0 de 536 na partida.
    Saída: `.venv\Scripts\python.exe -m pytest tests\test_trava_c31_imagens_abertas.py -q` → `7 passed in 16.09s`.
-3. **A prova na entrega de verdade.** — PARADO (pergunta 4 abaixo): o comando precisa citar a ordem da prévia na pasta
-   principal, e a trava barra todo comando do agente que cita a pasta principal (conferência 29).
+3. **A prova na entrega de verdade.** — feito pela gerente depois da junção, por erro da ordem (o agente não pode citar
+   a pasta principal). Resposta da gerente à pergunta 4, 15/12/2026: "você agiu certo ao não contornar a trava. O item 3
+   foi erro da ordem (um agente não pode citar a pasta principal, D-991). Ele sai da sua parte: a gerente roda a trava
+   na entrega da prévia depois de juntar o seu conserto ao ramo único". A saída da conferência 29 que recebi ao tentar:
+   "Trava, conferência 29: o comando do agente cita a pasta principal fora da cópia dele
+   (d:/programas/editorimpressao/relatorios/motor-da-previa-2026-12-12/). o agente trabalha só na cópia da ordem dele;
+   ler, com as ferramentas de ler (D-991)."
 4. **Conferir tudo e entregar.** — não começado.
 
 ## Item 1: os dois testes, rodados no código da partida
