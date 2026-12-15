@@ -1262,10 +1262,10 @@ def rodar(projeto, pedido: Pedido, progresso=None, cancelado=None) -> Resultado:
 #   - "Montar cadernos": nao muda a pagina (monta as folhas para imprimir).
 #   - A pergunta das paginas mexidas a mao (D-004): a previa usa o pedido como
 #     esta (de fabrica, pular as mexidas); o rodar de verdade pergunta.
-#   - A resolucao: o desenho e na resolucao da tela (quem chama escolhe o dpi);
-#     o corte e o angulo sao os da resolucao do PDF (renderizar_pagina ja faz
-#     assim), mas a marcacao achada sozinha e a provisoria da resolucao da tela,
-#     como na previa da tela de conferir (o PDF acha na resolucao dele).
+#   - A resolucao: desde 15/12/2026 (motor da previa, segunda parte) o desenho e
+#     o do PDF, na resolucao dele (pipeline.desenhar_para_mostrar); `dpi` e so a
+#     resolucao em que a imagem e mostrada (ela e diminuida no fim). Antes era
+#     desenhada pequena, a 180, e faltavam pontos e letras que o PDF tem.
 #
 # Seguro mudar: nada aqui sem mudar junto o rodar de verdade. Arriscado: medir
 # folhas fora do pedido (aplicar dividiria/mexeria nelas: _dividir usa toda folha
@@ -1371,7 +1371,7 @@ def pagina_como_esta(doc, copia, indice: int, dpi: int, cancelado: Callable | No
     "comparar" da tela cheia da previa (D-577, 30/10: "nessa vai ter o filtro
     que estava antes, seja ele original ou que foi aplicado e o filtro que
     está selecionado no momento")."""
-    from core.pipeline import renderizar_pagina
+    from core.pipeline import desenhar_para_mostrar
 
     pagina = copia.paginas[indice]
     if getattr(copia, "margens_iguais", False):
@@ -1379,7 +1379,8 @@ def pagina_como_esta(doc, copia, indice: int, dpi: int, cancelado: Callable | No
         # elas no PDF (D-329), entao o livro todo e medido como o PDF mede
         # (rapido quando ja medido: o tamanho fica guardado)
         _medir_o_livro(copia, doc, cancelado, andamento)
-    img, _ = renderizar_pagina(doc, copia, pagina, dpi=dpi)
+    # o motor da previa (segunda parte, 15/12/2026): a pagina do PDF, diminuida a `dpi` (D-1041)
+    img, _ = desenhar_para_mostrar(doc, copia, pagina, dpi)
     return como_sai_na_tela(img, copia, pagina, dpi)
 
 
@@ -1566,7 +1567,9 @@ def depois_da_pagina(doc, copia, pedido: Pedido, indice: int, dpi: int,
     for nova in paginas_depois(copia, folha, metade):
         if cancelado is not None and cancelado():
             raise P.Cancelou()
-        img, _ = P.renderizar_pagina(doc, copia, nova, dpi=dpi)
+        # o motor da previa (segunda parte, 15/12/2026): a pagina do PDF, desenhada na resolucao
+        # dele e diminuida a `dpi` (D-1041); o caderno (folha_do_caderno) passa por aqui tambem
+        img, _ = P.desenhar_para_mostrar(doc, copia, nova, dpi)
         imagens.append(como_sai_na_tela(img, copia, nova, dpi))
     return imagens
 

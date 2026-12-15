@@ -820,20 +820,14 @@ class PainelAutomatico(_classe_do_painel()):
 # a página da direita da janela grande: antes e depois (D-577)
 # ---------------------------------------------------------------------------
 
-# A resolução em que a prévia desenha a página. Escolha técnica (pedido da
-# gerente, item 6): o PDF é de 300 DPI, e desenhar a página inteira nele a cada
-# opção trocada levaria vários segundos por página. Só o desenho é nesta
-# resolução: o corte e o ângulo continuam medidos na resolução do PDF
-# (core/pipeline.renderizar_pagina já faz assim, e guarda a medida para o rodar
-# de verdade).
-# Era 110 (a prévia "Rápida" da área de trabalho). Subiu para 180 (decisão da
-# gerente, 30/10/2026, defeito D2 do verificador da D-577): no Mágico pro, a
-# 110 DPI a prévia estragava letras que o PDF não estraga ("Nihil" virava
-# "N h", "1955" virava "19 5", "vês" virava "ves"). Medido pelo verificador no
-# *Na escola de Jesus*, Mágico pro, diferença da prévia para o PDF: página 5,
-# 2,10% a 110 DPI e 1,02% a 180; página 41, 5,22% e 2,82%; uns 0,6 s a mais
-# por conta. Seguro mudar: o número (mais alto = mais perto do PDF e mais
-# lento); arriscado: descer de novo para 110 (as letras falham no Mágico pro).
+# A resolução em que a página da direita (o antes e o depois), a tela cheia e o "comparar"
+# MOSTRAM a página. Desde 15/12/2026 (motor da prévia, segunda parte; D-1041) o depois e a
+# página como está no livro são a página do PDF, desenhada na resolução dele e diminuída a
+# esta (core/automatico.depois_da_pagina / pagina_como_esta); o antes é a folha crua, aberta
+# nesta resolução (D-577: "sem filtro e sem cortar sem nada"). Histórico: era 110; subiu para
+# 180 em 30/10 (defeito D2 da D-577: a 110 o desenho pequeno estragava letras), e foi só ali,
+# um remendo (relatorios/motor-da-previa-2026-12-12/lugares-com-previa.md). Seguro mudar: o
+# número (só nitidez e memória; o desenho é sempre o do PDF).
 DPI_DA_PREVIA = 180
 # Quanto esperar depois da última troca antes de começar a conta (várias trocas
 # seguidas, como as setinhas das margens, viram um pedido só). Seguro mudar.

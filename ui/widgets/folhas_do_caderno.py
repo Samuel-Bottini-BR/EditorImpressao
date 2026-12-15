@@ -97,8 +97,10 @@ from PySide6.QtWidgets import (
 from core import cadernos
 from ui import estilo
 
-# a resolução das páginas da folha: a mesma do "depois" da página da direita (ui/automatico.
-# DPI_DA_PREVIA, 180: abaixo disso o Mágico pro estragava letras na prévia). Seguro mudar junto.
+# a resolução em que as páginas da folha são MOSTRADAS: a mesma do "depois" da página da direita
+# (ui/automatico.DPI_DA_PREVIA). Desde 15/12/2026 (motor da prévia, segunda parte) cada página é a
+# do PDF, desenhada na resolução dele e diminuída a esta (core/automatico.depois_da_pagina); antes
+# era desenhada a 180. Seguro mudar junto (só nitidez e memória).
 DPI_DA_FOLHA = 180
 # a folha volta do servidor reduzida a esta largura (a tela grande nunca mostra mais; um lado da
 # folha de páginas largas passava de 4000 pontos, e copiar e reduzir isso no programa prendia o
@@ -584,8 +586,11 @@ class FolhasDoCaderno(QWidget):
                 self._tarefa.cancelar()
             self._acertar_bolinha()
             return
-        if self._folha is not None:
-            self._folha = None             # a folha velha sai: era outra folha ou outras opções
+        if self._folha is not None and getattr(self, "_posicao_da_folha", None) != self.posicao:
+            # outra folha: a velha sai. A mesma folha com outras opções: ela fica até a
+            # nova chegar, com a bolinha (D-1046, a regra da página grande; segunda parte
+            # do motor da prévia, resposta 3 da gerente, 15/12/2026). Até aqui saía sempre.
+            self._folha = None
             self._mostrar()
         if self._tarefa is not None:
             self._tarefa.cancelar()        # só uma conta por vez: esta espera a vez
@@ -605,6 +610,7 @@ class FolhasDoCaderno(QWidget):
                                       DPI_DA_FOLHA, self._numero, self._tamanho_do_quadro(),
                                       metades=metades)
         tarefa.chave = chave
+        tarefa.posicao = self.posicao          # de que folha ela é (a que fica na tela até a nova chegar)
         tarefa.pronta.connect(self._chegou)
         tarefa.falhou.connect(self._falhou)
         tarefa.terminou.connect(self._terminou)
@@ -626,6 +632,7 @@ class FolhasDoCaderno(QWidget):
         if numero != self._numero or getattr(tarefa, "chave", None) != self._querida:
             return                          # pedido velho
         self._folha = (frente, verso)       # a única folha guardada (CLAUDE.md §3)
+        self._posicao_da_folha = getattr(tarefa, "posicao", self.posicao)
         self._pix = None
         self._qimagens = imagens
         self._feito = self._querida
