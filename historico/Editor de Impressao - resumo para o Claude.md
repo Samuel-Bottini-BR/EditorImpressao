@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 14/12/2026, noite (PARTE -56; a anterior, PARTE -55, é de 12/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 15/12/2026, noite (PARTE -57; a anterior, PARTE -56, é de 14/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,229 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -57 — Checkpoint de 15/12/2026, noite: a primeira parte da prévia na versão de teste e no Kaique (1.2.0); a trava consertada; o conferente com o mouse achou 3 diferenças; a segunda parte da prévia parada em perguntas; D-1065 a D-1077 (leia isto primeiro)
+
+Conversa `ddaf9bc9` (15/12 14:17 UTC a 16/12 ~01:45 UTC; resumida uma vez no meio), depois do checkpoint `cd0f696f`
+(15/12 02:29 UTC). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-15T02:29` (com as respostas),
+o git de todos os ramos, as rodadas do GitHub e a Central lida na hora do checkpoint. As conversas `29871515`,
+`7c468f76` e `e4afc700` aparecem sem fala nova. A PARTE -56 continua valendo como fundo (os números de tempo da
+primeira parte, as cópias no disco).
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa** e dizer ao Samuel.
+2. **Retomar a pergunta aberta, sem reconstruir** (feita no chat em 15/12 ~20:15 UTC e repetida às 20:44 e 20:52):
+   **"Fica assim: a Mão e as ferramentas de marcar passam a mostrar a página como sai no PDF, o conserto da régua entra
+   na segunda parte, e os borrões cinza ficam para depois?"** Sem resposta.
+3. **Com a resposta:** gravar as decisões (D-1078 em diante; **D-1071 não existe**, o número foi pulado quando a ordem
+   da segunda parte, escrita como D-1071, só foi aprovada depois e virou D-1077) no Livro e no Registro, nas duas cópias.
+   O que entrar na segunda parte precisa de **ordem nova (volta) com aprovação própria** (D-926/D-992), porque muda o
+   "Pode mexer"/o objetivo da ordem `relatorios/motor-da-previa-parte2-2026-12-15/ORDEM.md`.
+4. **Depois, as três perguntas do agente da segunda parte, uma por vez**, no jeito do §11.13, com prints que um agente
+   faz escondido (texto exato no §6). Só depois das respostas o trabalho da segunda parte continua.
+5. **O agente da segunda parte (`ad6451b855fbceec0`) morre com a conversa.** Numa conversa nova: ordem de continuação
+   (`ORDEM-continuacao.md` na mesma pasta, "Continua a ordem" = a ordem da parte 2), agente novo, partindo do
+   ONDE-PAREI e do ramo `motor-da-previa-parte2-2026-12-15` (`ccac9581`), com a aprovação dele.
+6. Antes de aceitar a entrega da segunda parte: resolver a ressalva de **conta repetida** (§5), possível gambiarra
+   (§11.12).
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `6ea7db27` antes deste checkpoint, igual ao `origin`.** Entrou nele, nesta
+  conversa: a primeira parte do motor da prévia (junção `72d57e0e` do ramo `b8bb04e3`), a versão 1.2.0 (`445604b2`), o
+  acerto do comentário do `assinatura.py` (`dcbd9ae1`), o conserto da trava (`b454df32`), o relatório do conferente
+  (`adb54752`) e documentos (Livro, plano, ordens).
+- **O atalho "(desenvolvimento)" do Samuel já abre a prévia nova** (ele roda a pasta principal no ramo único).
+- **Versão 1.2.0 publicada no GitHub (Latest, 15/12 16:36 UTC), com o instalador** em
+  `D:\programas\EditorImpressao-arquivos\instalador-para-o-kaique\EditorImpressaoPrograma-1.2.0-win.msi` (~785 MB; também
+  em `dist\publicado\v1.2.0\`). O comando terminou com FIM 0 e conferiu tudo o que subiu. **O programa do Kaique mostrou
+  o aviso da atualização** (ele, 17:07: "pera, agora pediu, acho que só demorou um pouco").
+- **GitHub:** 49604055745 verde (conserto da trava); 49598830593 falhou só no `test_d714` (o número da versão num
+  comentário do `assinatura.py`, já acertado); 49638373719 (segunda parte, `39bb7377`) falhou só nos **23 testes antigos**
+  que o agente listou.
+- **Nada rodando** na hora do checkpoint: o agente da segunda parte está parado (terminou, esperando respostas); o da
+  trava e o conferente terminaram.
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | onde | situação |
+|---|---|---|
+| primeira parte da prévia (a página grande) | ramo `motor-da-previa-parte1-continuacao4-2026-12-14`, junção `72d57e0e` | **juntada e publicada (1.2.0)** sem o conferente antes nem a rodada no PC (D-1066, D-1068). **O Samuel ainda não disse que testou.** A entrega foi aceita pela trava consertada depois (`00e9c0ef`) |
+| conserto da peça 31 da trava | `relatorios/conserto-trava-peca31-2026-12-15/ORDEM.md`; ramo `conserto-trava-peca31-2026-12-15` (`bdfe92a2`); junção `b454df32` | **feito e juntado.** Imagem de `relatorios/conferir/` guardada no git na partida nunca é cobrada; o resto pela data (D-1070). Testes: 7 passam, o novo falha na partida |
+| conferente da primeira parte, com o mouse na tela do Samuel | `relatorios/motor-da-previa-2026-12-12/ORDEM-conferencia-parte1.md`; ramo `conferencia-previa-parte1-2026-12-15` (`f4cdf804`); junção `adb54752` | **terminado: NÃO ESTÁ PRONTO.** 35 funções, 32 iguais, 3 diferentes (§5). Relatório `relatorios/motor-da-previa-2026-12-12/conferencia-parte1.{md,html,pdf}` e prints em `conferencia-parte1/prints/`; aberto no navegador dele |
+| segunda parte da prévia (lugares 6 a 15) | `relatorios/motor-da-previa-parte2-2026-12-15/ORDEM.md`; ramo `motor-da-previa-parte2-2026-12-15` (`ccac9581`), cópia `.claude/worktrees/motor-da-previa-parte2` | **parada no item 7** com 3 perguntas para o Samuel (§6). Itens 1 a 6 feitos (`905e8708`, `4ab4bd5e`, `447f5c0e`, `a85d42b4`, `39bb7377`, `bc5cf5e4`); 29 testes novos passam; 23 antigos quebram. **Não juntada.** O "depois" do tempo e o PDF igual ainda não medidos |
+| terceira parte da prévia (miniaturas, "Todas as páginas") | — | **não começou** |
+| separar a tinta como o Internet Archive | D-1044 | **não começou**, depois da prévia |
+
+## 3. As falas dele e o destino (horas em UTC)
+
+- 14:21 "você não terminou de me explicar essa questão da trava, outra coisa a atualização já pode ser testada no meu pc
+  por mim se eu quiser?" → explicado (a trava e um atalho separado sugerido). 14:28 "podemos fazer a atualização no
+  programa do kaique? para ele testar?" → a gerente não recomendou ainda (explicado).
+- 16:02 "o que faltava fazer antes de testar no meu pc?" → três passos. 16:05 **"podemos pular direto para o meu teste e
+  um subagente conserta a trava, e quero saber qual é a proxima coisa a ser consertada no app, além disso me da um exe
+  novo para eu enviar para o kaique para ele testar também"** → **D-1065, D-1066, D-1067**.
+- 16:21 **"não precisa rodar, me da o instalador"** → **D-1068**. 16:23 "tu está publicando a versão em vez se
+  simplismente me dar o instalador?" · "tu mudou a versão lá no github?" · 16:24 "se ele abrir o app agora, vai pedir para
+  atualizar?" → explicado (é o mesmo comando; nada tinha subido). 16:24 **"pode publicar, para poder atualizar"** →
+  **D-1069**, publicada.
+- 16:34 "o meu atalho já está com a versão nova?" → sim. 16:35 "me da 10 testes decisivos" → os 10 testes da prévia no
+  chat (16:36; tela igual ao PDF, trocar filtro, caixinhas, zoom, girar, régua do Cortar, desfazer/refazer, Mover e
+  "Duas lado a lado", o botão "Qualidade da prévia" que saiu, a velocidade no Graduale 221). **Ele não relatou resultado.**
+- 16:50 "qual é a sugestão dele?" → explicada. 16:58 **"pode mandar"** → **D-1070**; "agora quero saber a lista de
+  concertos que ainda se tem para fazer" → lista de 25 itens no chat (16:59).
+- 17:05 "o resultado do Automático e o caderno passam a sair iguais ao PDf não foi feito junto com o motor?" → não, é a
+  segunda parte. 17:06 **"vamos fazer a proxima parte então"** → ordem da segunda parte (D-1077, depois).
+- 17:06 "kaique abriu o programa e não pediu para atualizar" · 17:07 **"não precisa fazer isso, eu não mandei fazer isso,
+  só me de o exe novo e eu vou mandar para ele"** (a gerente ia investigar) · "pera, agora pediu, acho que só demorou um
+  pouco" → nada a fazer (o atualizador baixa por trás e só depois avisa).
+- 17:08 "a tela saiu igual ao pdf?" · 17:09 "o motor ele puxa as funcções dos filtros e do scan tailor né?" · "ainda tem
+  o mesmo resultado que tinha antes de refazer o motor né?" → explicado (o motor chama as mesmas funções do PDF; o PDF
+  dos 11 projetos saiu igual).
+- 17:35 "quais são as tarefas que etão sendo feitas agora" → respondido. 17:38 **"antes faz os testes no meu pc da parte
+  que acabou de ser feita"** · 17:39 "só me fala como vai ser feito os testes antes?" · "nó caso eu quero o que clica nos
+  botões" · 17:40 **"nós queremos testar o funcionamento do aplicativo mesmo, usando mouse usando tudo, como se fosse o
+  kaique usando"** · 17:41 "porque não usa o meu proprio app em desenvolvimento?" · 17:42 **"é só usar copias dos livros
+  verdadeiros [...]"** → **D-1072**. 17:46 **"ele pode usar a minha tela mesmo [...]"** → **D-1073**. 17:47 **"caso ele
+  ache problemas novos, ele tira print também"** → **D-1074**. 17:48 "explica como vai funcionar" → resumo. 17:50 **"tem
+  que falar de forma bem especifica esse resultado"** → **D-1075**. 17:51 **"Sim, e não precisa terminar a trava, pode
+  iniciar sem a trava que você está arrumando, já fechei tudo no pc para ele ficar livre"** → **D-1076**. 17:56 "ele vai
+  fazer o teste na tela mesmo né" → sim.
+- 18:56 "Em que parte estamos" · 18:58 "achou algum erro?" · 18:59 "Tu tem acesso aos prints" · 19:00 **"Quero que você
+  faça a sua comparação"** → a gerente comparou as 7 diferenças parciais: 6 eram arredondamento ao diminuir (iguais de
+  perto), 1 real (a de 800%, problema 3).
+- 19:02 "Quero falar do próximo conserto no APP" · 19:03 "Esse tempo já não foi medido antes?" (só a página grande foi
+  medida) · 19:04 **"Ok, vamos começar a ordem de serviço"** → **D-1077**, agente aberto.
+- 19:06 "ele está fazendo um teste com a página deitada, isso está certo?" → sim, era o teste do Girar; as páginas
+  (Siebmacher 9, Escola 35) foram desviradas depois. 19:08 "vai começar o segundo conserto?" · 19:10 "se ele começou e não
+  está medindo tempo o que ele está fazendo?" → explicado (item 0: sem medir tempo nem abrir janela enquanto o conferente
+  usa a tela).
+- 19:48 "pera ai, vamos por partes" → um problema por vez. 19:50 "não estou entendendo o que é essa mão, me mostra o
+  proximo problema" → problema 2 (régua). 19:53 "pode ser consertado, mas eu quero saber como vai ser consertado?" →
+  explicado (repetir o caso num teste; nada vai ao Histórico enquanto o mouse segura a régua). 19:54 **"segundo isso não
+  deveria ter sido visto enquanto se mexia nessa parte que estava fazendo uma coisa que não era pedida? por exemplo, o
+  agente não devia ter parado e me perguntado?"** → a gerente reconheceu: o teste fingia o mouse; ela aceitou a entrega
+  sem perguntar se algum teste fingia o mouse; o conferente pulado (D-1066) era quem pegaria.
+- 20:01 **"acho que podiamos criar uma classe de testes que tem que ser feito a mão"** → Lista de espera do plano
+  (`6ea7db27`), "a decidir". "me diga qual o outro conserto" → problema 3. 20:04 "e qual o proximo" → problema 1 (a Mão).
+  20:06 "eu não entendi" (2ª vez) → a gerente perguntou qual parte. 20:07 "não entendi qual a diferença entre o preview e
+  o pdf" → a moldura e as margens. 20:09 "a primeira imagem o mover e e margens estava ligado?" → sim, nas três. 20:13
+  "entendi agora, proximo defeito" → as três respostas pendentes + o defeito do aviso do Preto e branco.
+- 20:14 **"1- eu te pergunto, qual a regra geral? 2- regua? 3- é um defeito bem pequeno"** → respondido (a regra de
+  07/11; o que é a régua; sugestão de deixar os borrões para depois) e feita a **pergunta aberta do §0**. **Sem resposta.**
+
+## 4. Decisões fechadas (no Livro, com as palavras dele)
+
+D-1065 o conserto da trava por um agente · D-1066 a primeira parte da prévia direto para o teste dele, sem o conferente ·
+D-1067 instalador 1.2.0 para o Kaique · D-1068 sem a rodada no PC, só nesta versão (a D-807 continua) · D-1069 publicar
+no GitHub · D-1070 trava: imagem antiga guardada no git nunca é cobrada · D-1072 conferente usa o programa como o Kaique,
+com cópias dos livros verdadeiros · D-1073 na tela dele, com mouse, teclado e roda, conferindo cada parte do motor ·
+D-1074 problema novo vai com print · D-1075 função por função, tela contra PDF, específico · D-1076 aprovada a ordem do
+conferente, sem esperar a trava · D-1077 aprovada a ordem da segunda parte. (D-1071: número pulado.)
+
+## 5. O que se descobriu (caro de redescobrir)
+
+- **O relatório do conferente (D-1072 a D-1076):** NÃO ESTÁ PRONTO, 32 iguais e 3 diferentes. Livros restaurados até o
+  PDF: Siebmacher, Palatino, Na escola de Jesus (não: o Graduale e os outros).
+  1. **A Mão e as ferramentas de marcar** mostram a página sem o Mover e sem "Margens iguais" na vista "Uma página"
+     (Palatino 67). Vem da escolha da gerente de 27/10 (D-546), sem pedido dele, contra a D-649 (07/11: "tem que estar
+     sincronizada e o resultado final tem que sair como a edição foi mostrada no preview").
+  2. **A régua do filtro** ("Força do preto", "Clareza", "Intensidade") grava duas linhas no Histórico se o mouse para no
+     meio do arrasto. O teste antigo fingia o mouse (`setSliderDown`). Suspeita (sem prova): o caminho do teclado (o
+     temporizador `_commit`) dispara na parada (`ui/tela_conferir.py`, `_medidor_arrastando`/`_medidor_soltou`).
+  3. **Borrões cinza no Preto e branco a 800%** (Siebmacher 7, "bem forte"; 0,002% da página): a tela mostra a página
+     antes do passo de 1 bit do PDF (`core/pdf_io._imagem_comprimida`).
+  Os três estão na Lista de bugs (15/12), esperando a resposta dele.
+- **Incidente do conferente:** um clique caiu na barra de tarefas e abriu as Configurações rápidas do Windows; ele fechou
+  sem mexer e passou a conferir cada clique.
+- **A segunda parte, o que já fez:** os 10 lugares (cartões e figurinhas do Filtro, tela cheia, "Ver de perto" e o
+  comparar, o depois do Automático e o comparar dele, o caderno) passam pela função única; os testes novos comparam
+  ponto por ponto com o PDF. Consertou `GerenciadorPrevias._enxugar` (a página na tela não sai mais da memória; o Graduale
+  221 redesenhava sem fim). Tempo "antes" medido (cartões 2,2 s; Graduale 11,9 s); o "depois" não.
+  **Ressalvas dele:** (a) **possível gambiarra:** a fila da tela repete a conta curta do motor
+  (`renderizar_pagina`/`renderizar_com_filtro` + `diminuir`) em vez de chamar `desenhar_para_mostrar`, para 4 testes
+  antigos continuarem passando — tem de ser resolvida antes de aceitar (§11.12); (b) código sem uso deixado:
+  `pedir_cartoes`, `_TarefaCartoes`, `filtro_com_as_caixinhas`, `_imagem_sem_filtro`, `_cartoes_prontos`; (c) `_tmp/antes`
+  tem uma junção `modelos`: tirar a junção antes de apagar.
+- **Defeito novo achado pelo agente lendo o código:** o aviso de qualidade do Preto e branco ("Ficou escura", "Texto quase
+  sumiu") nunca aparece (`TelaConferir._conferir_qualidade_do_preto_e_branco` só tira, nunca põe). Na Lista de bugs.
+- **A trava, na prática (novo):** só uma ordem aberta por pasta de `relatorios/` (por isso a parte 2 tem pasta própria);
+  duas ordens abertas não podem dividir arquivo do "Pode mexer" (o `_tmp/`); agente não pode citar a pasta principal (o
+  item 3 da ordem da trava foi erro da gerente; ela rodou a trava da cópia); **juntar o ramo único no ramo de um agente
+  no meio do trabalho faz as peças 17 e 18 recusarem a entrega** (Lista de bugs, 15/12).
+- **Teste D-714:** proíbe o número da versão escrito fora do `versao.py`, inclusive em comentário. Ao mudar a versão,
+  procurar o número novo no projeto antes.
+- **O atualizador do Kaique** baixa a versão (~440 MB) por trás ao abrir e só então avisa; por isso "não pediu" no
+  começo.
+
+## 6. Perguntas em aberto (o texto exato)
+
+- **No chat (15/12 ~20:15 UTC, a última, repetida às 20:44 e 20:52):** "Fica assim: a Mão e as ferramentas de marcar
+  passam a mostrar a página como sai no PDF, o conserto da régua entra na segunda parte, e os borrões cinza ficam para
+  depois?" Sugestão da gerente: sim nas três.
+- **As perguntas do agente da segunda parte (ONDE-PAREI, "Perguntas para o Samuel"), a trazer uma por vez, com prints:**
+  1. "Os cartões dos filtros procuram a gravura na página em que você está (grupo E)" — A: procuram, só na página em que
+     você está, numa cópia (cada cartão igual ao PDF, ~1 s a mais; 6 testes do grupo E cobram nenhuma outra página lida e
+     a página sem marcar); B: não procuram (o cartão pode diferir do PDF onde há gravura). Sugestão: A. Cita a fala dele de
+     09/11: "ele vai procurar só naquela pagina se eu optar para que ele faça aquele ajuste em varias paginas ai sim o
+     programa vai ler as outras paginas".
+  2. "O antes e o depois do Automático, sem nenhuma etapa marcada (grupo D)" — A: os 3 testes cobram "iguais a olho"
+     (diferença média abaixo de 1 tom), o antes fica como está; B: o antes também é aberto no tamanho do PDF e diminuído.
+     Sugestão: A (a ordem manda "o antes do Automático fica como está").
+  3. "Os grupos A, B e C (14 testes)": nenhum muda o que o programa faz; comparavam com o desenho pequeno, a conta simples
+     ou o livro de teste. Pede a aprovação para os três grupos.
+- **Ainda sem resposta, de antes:** "Posso excluir as 96 cópias do grupo 1, que liberam 85 GB?" (não repetida nesta
+  conversa); a decisão sobre o tempo mais lento da prévia nova (ele ainda não viu os números da PARTE -56 §5 com calma).
+- **Central:** nenhuma ordem, ideia ou teste novo. Continuam as mesmas 9 respostas sem `lida` (`nm-folha-pagina`,
+  `nm-jeito-pb`, `nm-tela-livros`, `nm-montar-frases`, `nm-montar-nomes`, `nm-montar-dois`, `n0411-inverter-letra-clara`,
+  `nm-antes-de-processar`, `v-capa-aviso`; texto nas PARTES -53/-54). Neste checkpoint só o topo da Central foi atualizado (a frase e a notícia de 15/12); as
+  decisões D-1058 a D-1077 não entraram nela de outro jeito.
+- **Arrumação parada, só com o "sim" dele:** a pasta de rascunho do conferente
+  `C:\Users\fotog\AppData\Local\Temp\claude\s\162267314821\scratchpad\conf1` (~1,7 GB).
+
+## 7. Erros da gerente nesta parte (não repetir)
+
+- **Disse que ele tinha decidido consertar os "dois programas abertos" na primeira atualização** (14:29). Em 30/11 isso
+  saiu da fila ("o brasão deixou de ser a primeira atualização…"). Corrigido no chat às 16:59.
+- **Mudou a versão para 1.2.0 sem procurar o número no projeto:** quebrou o `test_d714` por um comentário do
+  `assinatura.py`. A rodada no PC, que ele dispensou, teria pego.
+- **Pôs na ordem da trava um passo que o agente não podia fazer** (rodar a trava citando a pasta principal).
+- **Juntou o ramo único duas vezes no ramo do agente da trava**, o que fez a própria trava recusar a entrega (peças 17/18);
+  conferiu à mão e juntou.
+- **Aceitou a primeira parte olhando os testes sem perguntar se algum fingia o mouse** (o defeito da régua passou assim).
+  Ele: "o agente não devia ter parado e me perguntado?".
+- **Disse no chat (20:13) que tinha anotado o defeito do aviso do Preto e branco na lista de defeitos, sem ter anotado.**
+  Anotado de verdade neste checkpoint.
+- **Explicou a Mão duas vezes sem ele entender**; no segundo "não entendi" perguntou qual parte (certo, pelo §11.13).
+- Um `git rm` saiu por engano numa cadeia de comandos que falhou; restaurado com `git checkout HEAD --`.
+
+## 8. Como rodar e testar
+
+- Testes da prévia, na pasta principal: `.venv\Scripts\python.exe -m pytest tests\test_motor_da_previa.py
+  tests\test_motor_da_previa_na_tela.py tests\test_decisoes_motor_da_previa.py -q` (54 passaram depois da junção).
+- Testes da segunda parte, na cópia `.claude\worktrees\motor-da-previa-parte2`: `tests\test_motor_da_previa_parte2.py`
+  (29 passam).
+- A trava: `PYTHONPATH=D:/programas/EditorImpressao PYTHONUTF8=1 .venv/Scripts/python.exe -P -m regras_dos_agentes.trava
+  <montar|pode|parar|entregar|fechar> ...`.
+- Publicar: skill `publicar` (`publicar_versao_kaique.py --com-instalador`), à vista.
+- **Neste checkpoint:** `memoria\conferir_memoria.py` passou ("Tudo certo") e `tests\test_conferir_memoria.py` passou (11 de 11).
+  A suíte inteira não rodou no PC nesta conversa (D-1068); a última rodada inteira do GitHub do ramo único é a da
+  primeira parte (49417409715, verde) mais a do conserto da trava (49604055745, verde).
+
+## 9. Fora do git, de propósito
+
+- Os `.pdf` dos relatórios (o `.gitignore` os deixa de fora).
+- `_tmp/` das cópias dos agentes.
+- O rascunho desta conversa, `C:\Users\fotog\AppData\Local\Temp\claude\s\162267314821\scratchpad\` (a Central baixada,
+  scripts, `conf1` do conferente): apagar só com o "sim" dele.
+
+## 10. Próximo passo recomendado
+
+A resposta dele à pergunta aberta (Mão, régua, borrões); depois as três perguntas do agente da segunda parte, uma por vez;
+depois a ordem de continuação da segunda parte, com a aprovação dele.
 
 ---
 

@@ -208,3 +208,4 @@ rodada do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou 
 plano: ..." a cada item e push no ramo `motor-da-previa-parte2-2026-12-15`.
 
 **Pode:** 15/12/2026 — D-1077 — texto 9a33e51d9b1b — selo 19786e63e533
+**Aberta:** 15/12/2026 15:08 — selo f507c016b1f8

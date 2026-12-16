@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 15/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -57](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **A primeira parte do motor da prévia (a página grande) está na versão de teste (`72d57e0e`) e no programa do Kaique, versão 1.2.0** (publicada em 15/12, com o instalador; D-1066 a D-1069). O Samuel ainda não fez o teste dele; o programa do Kaique já mostrou o aviso da atualização.
+> - **A trava foi consertada** (peça 31, `b454df32`, D-1065/D-1070) e aceitou a entrega da primeira parte.
+> - **O conferente com o mouse, na tela do Samuel** (D-1072 a D-1076): 35 funções, 32 iguais ao PDF, 3 diferentes — NÃO ESTÁ PRONTO. (1) a Mão e as ferramentas de marcar mostram a página sem o Mover e as margens; (2) a régua do filtro grava duas linhas no Histórico com o mouse parado no meio; (3) borrões cinza no Preto e branco a 800%.
+> - **Pergunta aberta no chat:** "Fica assim: a Mão e as ferramentas de marcar passam a mostrar a página como sai no PDF, o conserto da régua entra na segunda parte, e os borrões cinza ficam para depois?"
+> - **A segunda parte da prévia** (ramo `motor-da-previa-parte2-2026-12-15`, `ccac9581`, D-1077): itens 1 a 6 feitos, parada no item 7 com 3 perguntas para o Samuel e 23 testes antigos que quebram (GitHub 49638373719). Não juntada.
+> - Continuam: 9 respostas da Central esperando a gerente, as 96 cópias do grupo 1 (85 GB), o tempo mais lento da prévia nova (ele ainda não decidiu).
+>
+> **Antes (14/12, noite), já superado:**
 > **Onde o projeto está em 14/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -56](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **A primeira parte do motor da prévia (a página grande) está terminada e entregue só no ramo `motor-da-previa-parte1-continuacao4-2026-12-14` (`b8bb04e3`)**: o PDF dos 11 projetos do Samuel saiu igual (640 páginas), a tela igual ao PDF nos 21 prints, e o GitHub toda verde (rodada 49417409715, com a parte 4 repetida, D-1064). Não conferida por outro agente, não testada pelo Samuel, não juntada. O programa do Kaique e a versão de teste não mudaram.
 > - **A trava recusou a entrega por um defeito dela** (peça 31: conta como novas 269 imagens antigas que vêm em toda cópia nova). **Pergunta aberta no chat: "Você aprova abrir o conserto da trava?"**
