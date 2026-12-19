@@ -540,4 +540,4 @@ Nenhuma.
 
 ## Commit
 
-@@COMMIT@@
+`d8c310ea` (o relatório; depois dele, só este número foi escrito aqui)
