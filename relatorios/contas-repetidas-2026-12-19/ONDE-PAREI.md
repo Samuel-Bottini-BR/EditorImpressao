@@ -7,7 +7,7 @@ Só pesquisa: nenhuma linha do programa muda.
 
 - [x] 1. O caminho de cada filtro (abaixo).
 - [x] 2. As repetições dentro de cada filtro (abaixo).
-- [ ] 3. As repetições entre os lugares.
+- [x] 3. As repetições entre os lugares (abaixo).
 - [ ] 4. O que sai sem mudar a imagem.
 - [x] 5. As passadas que dá para juntar e as que valem uma peça em C++ (abaixo; feito antes do 3 e do 4, que esperavam as provas).
 - [ ] 6. O relatório.
@@ -199,6 +199,99 @@ marcado e o papel entre as letras viram branco, e a letra sai do original com ni
 resultado do filtro logo que ele sai e contei os pontos da página pronta que mudaram (`provas/comparar.py`, "quem usa"; os
 números estão no item 4).
 
+## Item 3: as repetições entre os lugares
+
+**Como contei.** `provas/lugares.py` chama, sem janela, as funções do núcleo que cada tela chama, na ordem em que o Kaique passaria
+por elas, num livro recém-aberto, com a mesma página (Palatino 66 e Escola 35: as duas deram os mesmos números). Números em
+`provas/lugares-*.json`. Os lugares são os de hoje, na versão de teste.
+
+| o que o Kaique faz | abre a folha | mede ângulo + corte | procura a gravura | filtra |
+|---|---|---|---|---|
+| vê a página grande, no Original | 1 | — | — | — |
+| abre os cartões e figurinhas dos filtros | 1 | — | — | 3 (conta simples) |
+| abre os filtros em tela cheia | 4 | — | **3** | 3 |
+| escolhe o Melhorar (página grande) | 0, guardada | — | **1, de novo** | 1 |
+| mexe na régua | 0, guardada | — | 0 | **1, inteiro** |
+| abre o "Ver de perto" | 1 | — | 0 | 1, a mesma página |
+| usa o "comparar" dele | 1 | — | 0 | 1 |
+| volta aos filtros em tela cheia | 4 | — | 0 | 3 |
+| clica uma opção no Automático (a primeira) | 3 | 3 + 3 | 1 num livro recém-aberto | 1 |
+| clica outra opção no Automático | **3** | **2 + 1** | **1, de novo** | 1 |
+| a miniatura da tira | 1 | — | — | — |
+| o quadro de "Todas as páginas" | 1 | — | — | — |
+| gera o PDF | 1 | 0, guardado | 0, guardada | 1, a mesma página |
+
+O caderno (etapa 7 do Automático) passa pela mesma função do "depois" do Automático, uma vez por página da folha do caderno
+(`automatico.folha_do_caderno` → `depois_da_pagina`): lido no código, não contado.
+
+### O que o motor da prévia já guarda
+
+Da página em que a pessoa está, só para a página grande: a folha aberta e a página preparada (`motor_da_pagina.Guardados`).
+E as páginas prontas, para o desfazer. O corte e o ângulo ficam guardados para todos (`_GEOMETRIAS`), e a gravura achada fica
+na página **quando quem a achou foi a página grande**. O PDF não usa os guardados, de propósito (D-1048).
+
+### O que a segunda parte da prévia resolve (lida com `git show`; não rodei o ramo)
+
+- Os cartões, as figurinhas, a tela cheia e o "comparar" passam a usar a folha aberta e a página preparada guardadas: somem as
+  aberturas repetidas. Fica de fora a tela cheia **com uma opção mexida ali** (`_TarefaDasOpcoes`): ela não recebe os guardados
+  e abre a folha outra vez.
+- O "Ver de perto" vira a página grande diminuída: some o filtro repetido.
+
+### O que sobra, mesmo com a segunda parte
+
+1. **Cada cartão procura a gravura por conta própria.** Com a página no Original, imitei os cartões da segunda parte (a mesma
+   função, na resolução do PDF, com os guardados): Preto e branco, Melhorar e Mágico pro procuram a gravura **3 vezes** na mesma
+   imagem, e ao escolher um filtro a página grande procura **a 4ª vez**. Confirma o que a gerente achou. A causa: a procura é
+   feita numa cópia da página, e a cópia é jogada fora (`renderizar_com_filtro`; na segunda parte, `pagina_com_o_filtro`). Se a
+   gravura já foi achada pela página grande, os cartões a aproveitam: 0.
+2. **Cada clique no Automático recomeça.** A cópia do livro é nova a cada clique (`copia_para_a_previa`): a folha é aberta 3 vezes
+   (para o antes, para medir e para desenhar), o ângulo e o corte da medida são refeitos, e a gravura é procurada de novo. As
+   medidas das **outras** folhas ficam guardadas (`_MEDIDAS_GUARDADAS`); as da página da vez, não.
+3. **Cada parada da régua refaz o filtro inteiro**, também o que não depende da régua (onde há tinta, as áreas da marcação, a luz
+   da folha, se é capa). Contado em `provas/regua.py`, em passadas de biblioteca na página inteira, e todas as páginas saíram
+   iguais às de hoje, ponto por ponto:
+
+   Cada casa: hoje → sem repetir dentro do filtro → guardando também de um passo para o outro.
+
+   | passo | Palatino 66 | Escola 35 |
+   |---|---|---|
+   | escolher o Melhorar | 66 → 47 → 47 | 122 → 53 → 53 |
+   | regua do Melhorar para 60 | 66 → 47 → 27 | 122 → 53 → 23 |
+   | regua do Melhorar para 70 | 66 → 47 → 27 | 122 → 53 → 23 |
+   | trocar para o Magico pro | 74 → 54 → 33 | 130 → 79 → 49 |
+   | regua do Magico pro para 60 | 74 → 54 → 32 | 130 → 79 → 48 |
+   | trocar para o Preto e branco | 16 → 15 → 10 | 29 → 26 → 21 |
+   | regua do Preto e branco para 60 | 16 → 15 → 10 | 31 → 28 → 18 |
+
+4. **A medida da letra, com várias páginas ao mesmo tempo.** O guardado é um só para o programa todo e cabe **4** medidas
+   (`filtros._KS_GUARDADOS_MAX`). Ao gerar o PDF, o programa faz várias páginas juntas, e uma empurra para fora a medida da outra.
+   É a conta que o próprio código chama de "a mais cara do programa". Livro de 16 páginas do gabarito, a 150 por polegada
+   (`provas/medida_da_letra.py`); as páginas saíram iguais em todas as rodadas:
+
+   | páginas ao mesmo tempo | Melhorar: medidas feitas (precisava 20) | Preto e branco: feitas (precisava 16) |
+   |---|---|---|
+   | 1 | 20 | 16 |
+   | 4 | 25 | 16 |
+   | 8 | **50** | **30** |
+   | 12 | **50** | **27** |
+   | 12, com lugar para 64 medidas | 20 | 16 |
+
+   O número de páginas juntas depende dos núcleos e da memória livre (`core/nucleos.py`). No notebook do Kaique (32 GB) deve
+   passar de 4 (dedução: não contei lá). O total com várias páginas varia de uma rodada para outra.
+5. **As miniaturas e "Todas as páginas"** abrem a folha de novo, cada uma no seu tamanho. É a terceira parte da prévia.
+6. **O PDF refaz o filtro** de páginas que a tela já fez. É de propósito (D-1048: o PDF é feito do começo ao fim). Não é para mexer.
+7. **O "Só as letras"** pode filtrar a página 2 ou 3 vezes, quando o texto sai falhado e o programa tenta mais escuro. Não é a mesma
+   conta: a força muda. Lido no código, não contado.
+
+## Item 4: o que sai sem mudar a imagem
+
+**Como comparei.** `provas/comparar.py` desenha a página inteira pela função do PDF, hoje e com cada conta repetida feita uma vez só,
+e compara ponto por ponto. Páginas: Na escola de Jesus 35, Siebmacher 9, Palatino 66 e Graduale 221, em Preto e branco,
+Melhorar e Mágico pro. No fim de cada rodada, sem troca nenhuma, a página saiu igual à do começo. Números em
+`provas/comparacoes.json`.
+
+@@ITEM4@@
+
 ## Item 5: as passadas que dá para juntar, e as que valem uma peça em C++
 
 ### O que já é feito por biblioteca em C ou C++ (lido no código)
@@ -275,3 +368,109 @@ medir. Por isso vem depois das repetições, que são certas.
 | OpenCV, numpy, DoxaPy, scikit-image | Apache-2.0, BSD, CC0, BSD | já rodam | já rodam |
 | peça nova em `ligacao-ferramentas` | GPL-3 (código aberto se distribuir; aceito pelo Samuel em 17/09) | sim; para compilar precisa do Visual Studio, como as de hoje | deve rodar já compilada, sem placa de vídeo, como as de hoje (dedução) |
 | Cython do Internet Archive | AGPL-3.0 | não há pronto para o Python 3.14 no Windows (pesquisa de 10/11) | idem |
+
+## Item 6: o relatório
+
+`contas-repetidas.md`, `.html` e `.pdf`, gravados por `provas/gravar_relatorio.py` com `relatorio.gravar`. O programa confere cada
+número do texto contra os `.json` das provas antes de gravar; se um não bater, para.
+
+A ordem sugerida, com o nome de dentro de cada conserto (no relatório está com os nomes da tela):
+
+| ordem | conserto | onde | muda a imagem? | o que toca no motor da prévia |
+|---|---|---|---|---|
+| 1 | no Melhorar, `_limpar_cada_gravura` usa sempre o `fundo` que já recebe, e não chama `filtro_melhorar` na página inteira | `filtros.py:2807-2812` | não, nas 4 | nada |
+| 2 | `_KS_GUARDADOS` com lugar para todas as páginas que andam juntas, e com tranca (hoje vários fios mexem nele sem) | `filtros.py:654-674` | não, em 16 páginas | nada |
+| 3 | as respostas da página (cinza, tinta, Sauvola, capa, há tinta, nível, luz) feitas uma vez e **passadas** de função em função | `filtros.py`, `detectar_regioes.py` | não, nas 4 | nada |
+| 4 | a gravura achada por um cartão serve aos outros, sem marcar a página de verdade | `pipeline.renderizar_com_filtro` (`pagina_com_o_filtro` na segunda parte) + `motor_da_pagina.Guardados` | não, nas 4 | um guardado novo, com a marca da página preparada e das opções da gravura |
+| 5 | as respostas do 3 ficam junto da página preparada, e a régua só refaz o que depende dela | `motor_da_pagina.Preparada` | não, em 2 páginas | a `Preparada` ganha as respostas; pesa na memória (cada máscara = 1 byte por ponto; os três pesos da marcação = 12 bytes por ponto, 250 MB na Graduale 221; o limite de hoje é 256 MB) |
+| 6 | a medida e a gravura da página da vez guardadas entre um clique e outro no Automático | `automatico.depois_da_pagina`, `copia_para_a_previa` | não conferi | nada na página grande |
+| 7 | peça em C++ para a limpeza do papel e a mistura final | `ligacao-ferramentas` | não conferi | nada |
+| 8 | no Mágico pro, o mesmo do 1; e juntar os passos em LAB | `filtros.py` | **muda** | nada |
+
+Aviso para quem for consertar: a prova **lembra** a resposta pelo conteúdo da imagem. Isso é só da prova. No programa seria uma
+peça que vigia outra; o certo é a resposta passar de um passo para o outro.
+
+## Arquivos que vou mexer
+
+Só os do "Pode mexer": os três do relatório, este ONDE-PAREI e a pasta `provas/`. Nenhum do programa.
+
+## A causa, a regra e todos os caminhos
+
+- **A causa da repetição dentro do filtro:** cada função recebe só a imagem e pergunta tudo de novo a ela. Ninguém leva a
+  resposta adiante.
+- **A causa entre os lugares:** o que o desenho descobre fica na cópia da página, e a cópia é jogada fora.
+- **Os caminhos:** a tabela do item 2 (cada conta, com o arquivo e a linha de cada vez) e a do item 3 (cada lugar).
+
+## O que li da peça de fora e onde
+
+ScanTailor Advanced v1.2.1 e `archive-pdf-tools`, nas cópias que já estão no computador: os arquivos e funções estão no item 5.
+Nada foi baixado.
+
+## O que foi feito
+
+A lista das contas repetidas, contada no programa rodando, com a comparação ponto por ponto de cada uma, e a ordem de conserto
+sugerida. Nenhum conserto começou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/contas-repetidas-2026-12-19/contas-repetidas.md`, `.html`, `.pdf`
+- `relatorios/contas-repetidas-2026-12-19/ONDE-PAREI.md`
+- `relatorios/contas-repetidas-2026-12-19/provas/`: `comum.py`, `contar.py`, `resumir.py`, `tabela.py`, `comparar.py`, `juntar.py`,
+  `lugares.py`, `gravura_uma_vez.py`, `regua.py`, `medida_da_letra.py`, `figuras.py`, `gravar_relatorio.py`, os `.json` com os
+  números e a pasta `imagens/`
+
+## Como cumpri cada uma
+
+- D-1079: a lista, o que sai sem mudar a imagem e a ordem de conserto estão no relatório; nada do programa mudou
+  (`git diff --stat f87c5fe7 -- core ui tests` sai vazio). Sem tempo medido: os tempos citados são do relatório de 14/12.
+- D-1048 e D-605: nenhuma proposta que muda a imagem foi dada como segura; as duas que mudam estão separadas, com imagem.
+- D-1052: o conserto 5 é o que ajuda a régua; contei quanto dela é refeito a cada parada.
+- D-1047: não propus tirar nenhuma limpeza; só digo que as contas delas se repetem.
+- D-1017: não ficou dúvida que precise do Samuel agora.
+
+## Testes
+
+Não mexi em `core/`, `ui/` nem `tests/`, então não rodei a suíte nem o GitHub. Os programas da prova e o que cada um confere estão
+nos itens 2 a 4. Em cada contagem, a página com o embrulho saiu igual à de sem embrulho.
+
+## Testes com peça de mentira
+
+Nenhum: as provas rodam o programa de verdade, nas páginas de verdade. O que é imitado é a segunda parte da prévia (o ramo só se
+lê): usei a mesma função que ela chama, `renderizar_com_filtro`, na resolução do PDF e com os guardados.
+
+## Caminho e função
+
+Nenhum caminho do programa mudou. A lista "lugar → o que ele refaz" está no item 3.
+
+## Máquina ou olho
+
+Máquina: as contagens e as comparações ponto por ponto. Olho: as imagens que mudam (@@ABRI@@), só para descrever; quem decide é o
+Samuel.
+
+## Ressalvas
+
+- Quatro páginas, e só as opções de fábrica de cada filtro. Antes de cada conserto, a comparação tem de rodar em todas as
+  páginas de teste.
+- A régua foi conferida em duas páginas (Palatino 66 e Escola 35), e a medida da letra num livro de 16 páginas a 150 por polegada.
+- A Siebmacher 9 não tem caminho escrito no gabarito; foi pelo mesmo das outras três.
+- "Contas a menos" não é tempo: as contas têm pesos diferentes.
+- O Automático (conserto 6) foi contado, mas não comparei a imagem.
+
+## Velocidade
+
+Não se aplica: nenhuma conta de imagem do programa mudou, e a ordem manda não medir tempo.
+
+## Ideias e bugs
+
+- O guardado da medida da letra (`filtros._KS_GUARDADOS`) é mexido por vários fios sem tranca. Não vi falhar; lendo o código, dois
+  fios tirando a mesma medida ao mesmo tempo podem dar erro (dedução).
+- O comentário de `_limpar_cada_gravura` (`filtros.py`, perto da linha 2785) ainda diz que o Preto e branco passa por ali.
+- Depois do `return` de `_beirada_do_papel` (`filtros.py`, perto da linha 3548) há oito linhas que nunca rodam.
+
+## Perguntas para o Samuel
+
+Nenhuma.
+
+## Commit
+
+@@COMMIT@@

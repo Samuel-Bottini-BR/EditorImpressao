@@ -1,0 +1,269 @@
+{
+ "hoje": [
+  {
+   "lugar": "a pagina grande, no Original",
+   "abrir a folha": [
+    300
+   ]
+  },
+  {
+   "lugar": "os cartoes e figurinhas dos filtros",
+   "abrir a folha": [
+    70
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco",
+    "melhorar",
+    "magico_pro"
+   ]
+  },
+  {
+   "lugar": "os filtros em tela cheia (os quatro)",
+   "abrir a folha": [
+    150,
+    150,
+    150,
+    150
+   ],
+   "procurar a gravura": [
+    "724x1104",
+    "724x1104",
+    "724x1104"
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco",
+    "melhorar",
+    "magico_pro"
+   ]
+  },
+  {
+   "lugar": "escolher o Melhorar: a pagina grande",
+   "procurar a gravura": [
+    "1447x2208"
+   ],
+   "filtrar a pagina": [
+    "melhorar"
+   ]
+  },
+  {
+   "lugar": "mexer na regua: a pagina grande",
+   "filtrar a pagina": [
+    "melhorar"
+   ]
+  },
+  {
+   "lugar": "o Ver de perto",
+   "abrir a folha": [
+    220
+   ],
+   "filtrar a pagina": [
+    "melhorar"
+   ]
+  },
+  {
+   "lugar": "o comparar do Ver de perto",
+   "abrir a folha": [
+    220
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  },
+  {
+   "lugar": "os filtros em tela cheia, com a pagina no Melhorar",
+   "abrir a folha": [
+    150,
+    150,
+    150,
+    150
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco",
+    "melhorar",
+    "magico_pro"
+   ]
+  },
+  {
+   "lugar": "o depois do Automatico (Preto e branco)",
+   "abrir a folha": [
+    180,
+    150,
+    300
+   ],
+   "medir o angulo": [
+    "724x1104",
+    "724x1104",
+    "1251x1839"
+   ],
+   "medir o corte": [
+    "724x1104",
+    "1447x2208",
+    "1447x2208"
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  },
+  {
+   "lugar": "o depois do Automatico, outra opcao (Magico pro)",
+   "abrir a folha": [
+    180,
+    150,
+    180
+   ],
+   "medir o angulo": [
+    "724x1104",
+    "724x1104"
+   ],
+   "medir o corte": [
+    "724x1104"
+   ],
+   "filtrar a pagina": [
+    "magico_pro"
+   ]
+  },
+  {
+   "lugar": "a miniatura da tira",
+   "abrir a folha": [
+    20
+   ]
+  },
+  {
+   "lugar": "o quadro de Todas as paginas",
+   "abrir a folha": [
+    72
+   ]
+  },
+  {
+   "lugar": "gerar o PDF",
+   "abrir a folha": [
+    300
+   ],
+   "filtrar a pagina": [
+    "melhorar"
+   ]
+  },
+  {
+   "lugar": "livro recem-aberto, o depois do Automatico, opcao preto_e_branco",
+   "abrir a folha": [
+    180,
+    150,
+    300
+   ],
+   "medir o angulo": [
+    "724x1104",
+    "724x1104",
+    "1251x1839"
+   ],
+   "medir o corte": [
+    "724x1104",
+    "1447x2208",
+    "1447x2208"
+   ],
+   "procurar a gravura": [
+    "750x1103"
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  },
+  {
+   "lugar": "livro recem-aberto, o depois do Automatico, opcao melhorar",
+   "abrir a folha": [
+    180,
+    150,
+    180
+   ],
+   "medir o angulo": [
+    "724x1104",
+    "724x1104"
+   ],
+   "medir o corte": [
+    "724x1104"
+   ],
+   "procurar a gravura": [
+    "750x1103"
+   ],
+   "filtrar a pagina": [
+    "melhorar"
+   ]
+  },
+  {
+   "lugar": "livro recem-aberto, o depois do Automatico, opcao magico_pro",
+   "abrir a folha": [
+    180,
+    150,
+    180
+   ],
+   "medir o angulo": [
+    "724x1104",
+    "724x1104"
+   ],
+   "medir o corte": [
+    "724x1104"
+   ],
+   "procurar a gravura": [
+    "750x1103"
+   ],
+   "filtrar a pagina": [
+    "magico_pro"
+   ]
+  }
+ ],
+ "segunda_parte_imitada": [
+  {
+   "lugar": "no Original, gravura ainda nao procurada: o cartao preto_e_branco",
+   "procurar a gravura": [
+    "1447x2208"
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  },
+  {
+   "lugar": "no Original, gravura ainda nao procurada: o cartao melhorar",
+   "procurar a gravura": [
+    "1447x2208"
+   ],
+   "filtrar a pagina": [
+    "melhorar"
+   ]
+  },
+  {
+   "lugar": "no Original, gravura ainda nao procurada: o cartao magico_pro",
+   "procurar a gravura": [
+    "1447x2208"
+   ],
+   "filtrar a pagina": [
+    "magico_pro"
+   ]
+  },
+  {
+   "lugar": "no Original, gravura ainda nao procurada: escolher o Preto e branco, a pagina grande",
+   "procurar a gravura": [
+    "1447x2208"
+   ],
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  },
+  {
+   "lugar": "no Melhorar, gravura ja achada: o cartao preto_e_branco",
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  },
+  {
+   "lugar": "no Melhorar, gravura ja achada: o cartao magico_pro",
+   "filtrar a pagina": [
+    "magico_pro"
+   ]
+  },
+  {
+   "lugar": "no Melhorar, gravura ja achada: escolher o Preto e branco, a pagina grande",
+   "filtrar a pagina": [
+    "preto_e_branco"
+   ]
+  }
+ ]
+}
