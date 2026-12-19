@@ -9,7 +9,7 @@ Só pesquisa: nenhuma linha do programa muda.
 - [x] 2. As repetições dentro de cada filtro (abaixo).
 - [ ] 3. As repetições entre os lugares.
 - [ ] 4. O que sai sem mudar a imagem.
-- [ ] 5. As passadas que dá para juntar e as que valem uma peça em C++.
+- [x] 5. As passadas que dá para juntar e as que valem uma peça em C++ (abaixo; feito antes do 3 e do 4, que esperavam as provas).
 - [ ] 6. O relatório.
 
 ## Decisões que esta tarefa precisa cumprir
@@ -198,3 +198,80 @@ Com a marcação, quase tudo o que o Melhorar e o Mágico pro calculam na págin
 marcado e o papel entre as letras viram branco, e a letra sai do original com nitidez. Para medir, estraguei de propósito o
 resultado do filtro logo que ele sai e contei os pontos da página pronta que mudaram (`provas/comparar.py`, "quem usa"; os
 números estão no item 4).
+
+## Item 5: as passadas que dá para juntar, e as que valem uma peça em C++
+
+### O que já é feito por biblioteca em C ou C++ (lido no código)
+
+**Nenhum passo percorre a página ponto a ponto em Python.** O Python manda; quem percorre é:
+
+- **OpenCV (C++, Apache-2.0):** trocar de conta de cor, desfocar, engordar e afinar, mediana, fechamento, reduzir e esticar,
+  numerar as peças, histograma, Otsu, contraste local.
+- **DoxaPy (C++, CC0):** o Sauvola (separar a tinta).
+- **scikit-image (Cython, BSD):** o esqueleto da letra, para a medida da grossura.
+- **As duas peças do ScanTailor (C++, GPL-3):** a gravura e, quando a pessoa liga, o ângulo, o desentortar, os pontinhos, as
+  caixas, os dez jeitos de preto e branco, as cores e a luz.
+- **MuPDF (C, AGPL):** abrir a folha.
+- **numpy (C, BSD):** as contas de somar, multiplicar e comparar. É C, mas cada sinal da fórmula é uma passada inteira na
+  página, numa linha só do processador, e quase sempre cria uma cópia inteira no meio. É o que uma peça em C++ tiraria.
+
+Onde o Python faz laço é só de peça em peça (as áreas da marcação, as letras soltas numa moldura), não de ponto em ponto.
+
+### Passos seguidos que percorrem a página inteira e poderiam ser um só
+
+"Igual" só com prova. Só o primeiro foi testado.
+
+| passos seguidos (`core/filtros.py`) | hoje | juntos | sai igual? |
+|---|---|---|---|
+| clarear o papel (`_curva_de_ombro`) e aprofundar o preto (`_aprofundar_pretos`) ou realçar (`_contraste_local_no_conteudo`) | dois pares de ida e volta em LAB | um par | **não: muda** (item 4) |
+| igualar a luz (`_achatar_iluminacao`) e tirar a cor do papel (1ª metade do `_balanco_de_branco`) | multiplicar com vírgula, voltar, multiplicar de novo, voltar | uma vez só | não conferi. Deve mudar 1 tom em alguns pontos: hoje arredonda no meio (dedução) |
+| avivar a cor (`_realcar_saturacao`) | HSV duas vezes, mais passadas do numpy | uma passada | a segunda conversão a menos sai igual (item 4); o resto não conferi |
+| as três misturas no fim: gravura, papel do bloco, papel marcado (`_misturar`) | três vezes percorre o peso e copia a página | uma passada | não conferi. Deve sair igual onde o peso é 0 ou 1; na borda suave depende do arredondamento (dedução) |
+| as perguntas da limpeza do papel: perto da letra? escuro? cor de papel? grão? (`_limpar_o_papel_de_verdade`) | muitas passadas do numpy | uma passada | não conferi. São perguntas de sim ou não: deve sair igual (dedução) |
+| tirar o amarelado (`tirar_o_amarelado_da_tinta`) | HSV, peso, YCrCb, dois canais com vírgula, volta | uma passada | não conferi |
+
+### O que valeria uma peça em C++
+
+O programa já tem a fábrica: `terceiros/scantailor-advanced/ligacao-ferramentas` aceita um arquivo `.cpp` novo sem mexer nos
+outros (o `CMakeLists.txt` pega todos), o Python chama pelo `ctypes`, e durante a chamada o Python fica solto, então várias
+páginas andam juntas. A peça seria **código nosso**, não do ScanTailor, com a licença GPL-3 da pasta.
+
+1. **As perguntas da limpeza do papel** e **a mistura final.** Contas simples por ponto, com a entrada pronta. São as mais
+   fáceis de fazer iguais.
+2. **Tirar o amarelado** e **avivar a cor.** Dependem de copiar a conta de cor do OpenCV, com o arredondamento dele.
+3. **As que usam LAB: não.** Refazer o LAB do OpenCV fora dele arrisca mudar tons. Melhor deixar nele e só fazer menos vezes.
+
+**Risco de toda peça em C++:** o resultado pode mudar 1 tom por arredondamento; a prova tem de ser ponto por ponto em todas as
+páginas de teste. **Ganho: não sei dizer.** Não achei no histórico o tempo de cada passo separado, e a ordem pede para não
+medir. Por isso vem depois das repetições, que são certas.
+
+### Como o ScanTailor Advanced faz (GPL-3; lido na cópia que está no projeto, v1.2.1)
+
+- **O cinza é feito uma vez, ao abrir a página, e viaja junto com ela.** `src/core/FilterData.cpp`: o objeto guarda a página e
+  o cinza dela, e os passos leem dali (`grayImage()`). No nosso, cada função refaz o cinza.
+- **A tinta é separada uma vez.** `referencia/OutputGenerator.cpp`, `processWithoutDewarping` (a partir da linha 1275): iguala
+  a luz, suaviza, separa a tinta (`bwContent`), e esse mesmo resultado serve para os pontinhos, para a cor e para juntar com a
+  gravura. A página só é refeita quando a opção de igualar a luz da cor está desligada (linha 1422).
+- **Duas contas viram uma passada.** `src/imageproc/GrayRasterOp.h`: as operações se encaixam uma na outra e o compilador faz
+  uma volta só na página.
+- **O que eles não fazem:** o ScanTailor não tem um "Melhorar" nem um "Mágico pro". A lista de passos dele é mais curta, e não
+  só escrita em C++.
+
+### Como o Internet Archive faz (`archive-pdf-tools`, AGPL-3.0; lido na cópia de 10/11/2026)
+
+- **O programa deles é em Python, como o nosso**; o que pesa está em Cython, que vira C: `cython/sauvola.pyx`
+  (`binarise_sauvola`) e `cython/optimiser.pyx`.
+- **O cinza é feito uma vez** (`internetarchivepdf/mrc.py`, `create_mrc_hocr_components`) e serve para tudo.
+- **O Sauvola deles também roda mais de uma vez**, de propósito: em cada linha de texto, normal e invertida, com um ajuste
+  sensível, e na página inteira com um ajuste cauteloso. Não é repetição: cada uma faz uma pergunta diferente.
+- **O ruído é medido só no meio da página** (`estimate_noise`), porque basta e é mais rápido.
+- O comentário no Sauvola deles dá a ideia do que o laço custa: numa folha de 15.000 por 15.000 pontos, 4 segundos com a
+  fórmula escrita dentro da volta, e 40 chamando uma função a cada ponto. É número deles, não medido aqui.
+
+### As peças rodam aqui?
+
+| o que é | licença | no PC do Samuel | no notebook do Kaique |
+|---|---|---|---|
+| OpenCV, numpy, DoxaPy, scikit-image | Apache-2.0, BSD, CC0, BSD | já rodam | já rodam |
+| peça nova em `ligacao-ferramentas` | GPL-3 (código aberto se distribuir; aceito pelo Samuel em 17/09) | sim; para compilar precisa do Visual Studio, como as de hoje | deve rodar já compilada, sem placa de vídeo, como as de hoje (dedução) |
+| Cython do Internet Archive | AGPL-3.0 | não há pronto para o Python 3.14 no Windows (pesquisa de 10/11) | idem |
