@@ -459,7 +459,13 @@ peça que vigia outra; o certo é a resposta passar de um passo para o outro.
 
 ## Arquivos que vou mexer
 
-Só os do "Pode mexer": os três do relatório, este ONDE-PAREI e a pasta `provas/`. Nenhum do programa.
+Só os do "Pode mexer". Nenhum do programa.
+
+- `relatorios/contas-repetidas-2026-12-19/contas-repetidas.md`
+- `relatorios/contas-repetidas-2026-12-19/contas-repetidas.html`
+- `relatorios/contas-repetidas-2026-12-19/contas-repetidas.pdf`
+- `relatorios/contas-repetidas-2026-12-19/ONDE-PAREI.md`
+- `relatorios/contas-repetidas-2026-12-19/provas/`
 
 ## A causa, a regra e todos os caminhos
 
