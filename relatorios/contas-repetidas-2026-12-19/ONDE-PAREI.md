@@ -6,7 +6,7 @@ Só pesquisa: nenhuma linha do programa muda.
 ## Andamento
 
 - [x] 1. O caminho de cada filtro (abaixo).
-- [ ] 2. As repetições dentro de cada filtro.
+- [x] 2. As repetições dentro de cada filtro (abaixo).
 - [ ] 3. As repetições entre os lugares.
 - [ ] 4. O que sai sem mudar a imagem.
 - [ ] 5. As passadas que dá para juntar e as que valem uma peça em C++.
@@ -142,3 +142,59 @@ O corte e o ângulo são os da folha como veio (A1 e A3 a A5). Sem camadas, ou s
 
 Cada pedaço marcado com outro filtro faz esse filtro na página inteira, uma vez por filtro pedido
 (`_filtro_so_no_pedaco`).
+
+## Item 2: as repetições dentro de cada filtro
+
+**Como contei.** `provas/contar.py` embrulha, só na memória, as funções do programa e as do OpenCV, desenha a página inteira
+(abrir, cortar, procurar a gravura, filtrar) e anota cada chamada com a soma do conteúdo da imagem que ela recebeu. Duas
+chamadas da mesma função com a mesma soma são a mesma conta feita de novo. Nas 20 rodadas (4 páginas, 5 filtros) a página
+saiu igual, ponto por ponto, à de sem embrulho. Números inteiros em `provas/contagens.json`; a tabela sai de `tabela.py`.
+
+As páginas foram endireitadas, cortadas, limpas e com a procura de gravuras. A Siebmacher 9 não tem caminho escrito no
+`gabarito/lista.json` (D-1032: o filtro dela fica para quando houver teste nela); foi pelo mesmo das outras, só para contar.
+
+"4 de 1" = a conta roda 4 vezes na página inteira, e só 1 precisava (a entrada é a mesma nas 4).
+
+| conta | onde é feita (`core/`) | Preto e branco | Melhorar | Mágico pro |
+|---|---|---|---|---|
+| onde há tinta (`mascara_de_tinta`) | `detectar_regioes.py:1479` na procura · `filtros.py:3820` o papel não toca a letra · `detectar_regioes.py:1647` a letra ponto a ponto | 2 de 1 | 3 de 1 | 3 de 1 |
+| separar a tinta (`binarizar`) | dentro das três de cima · `filtros.py:2177` a limpeza do papel · `filtros.py:1256` o próprio Preto e branco | 3 de 2 (4 de 3 na Escola e na Graduale) | 4 de 2 (5 de 2 na Escola) | 4 de 2 (5 de 2 na Escola) |
+| a medida da letra | pedida em `detectar_regioes.py:516`, `filtros.py:493`, `1254` e `2177` | pedida 4, **feita 1** | pedida 4 ou 5, **feita 1** | pedida 4 ou 5, **feita 1** |
+| é capa ou papel? (`_e_capa_e_nao_papel`) | `filtros.py:1902` e `2173` | — | 2 de 1 (4 de 1 na Escola) | 1 (3 de 1 na Escola) |
+| há tinta nesta página? (`_quase_sem_tinta`) | `filtros.py:1907`, `2173`; no Mágico pro `2695`, `1805`, `2173` | — | 2 de 1 (4 de 1) | 3 de 1 (5 de 1) |
+| a luz da folha (`_estimar_fundo_cinza`) | `filtros.py:4137` e `1588` | — | 1 (3 de 1 na Escola) | 1 (3 de 1) |
+| nível do papel e percentis (`_percentil`) | uns 15 lugares | 3 de 2 (5 de 4) | 16 de 9 (30 de 9) | 17 de 10 (31 de 14) |
+| trocas de conta de cor (`cv2.cvtColor`) | uns 25 lugares | 7 a 11, de 4 a 7 | 32 a 35, de 20 a 22 (54 de 20 na Escola) | 37 a 40, de 24 a 26 (59 de 29) |
+| engordar a tinta (`cv2.dilate`) | `filtros.py:3825` e `detectar_regioes.py:1650`; `filtros.py:2207` e `2219` | 1 a mais | 3 ou 4 a mais (8 na Escola) | 3 ou 4 a mais (7 na Escola) |
+| o Melhorar na página inteira | `filtros.py:4355` e `2812` | 0 | 1 (**2 de 1 na Escola**) | 0 (**1 na Escola, só para a gravura**) |
+
+Os números entre parênteses da Escola são os da gravura grande: ela ocupa 36% da folha, e aí `_limpar_cada_gravura` roda
+o Melhorar na página inteira mais uma vez, e em cada gravura.
+
+**No corte e no endireitar** (todo filtro): o corte é medido duas vezes, na página torta e na reta. A primeira medida só serve
+para a conta do ângulo. As imagens são diferentes quando a página gira; quando ela já está reta (Palatino 66), a segunda
+medida refaz tudo o que a primeira fez (`recortar.detectar_bordas`: a tinta, as bordas sólidas, as riscas, as peças).
+
+**No Tirar o fundo:** a procura da gravura roda na cópia de análise, pelo detector antigo, e não fica guardada na página. Se
+a pessoa depois põe um filtro por cima, a gravura é procurada outra vez (`_filtrar_a_pagina_sem_fundo` → `garantir_selecao`).
+Na Escola e na Graduale, sem camadas, ele não faz nada disso.
+
+**No Original:** a procura da gravura roda inteira (com a conta da tinta) e não é usada. Já estava anotado na Lista de espera
+do plano em 25/09/2026. Fica guardada para quando a pessoa trocar de filtro.
+
+### O que a gerente já tinha achado, conferido
+
+| o que a ordem diz | conferido no código e na contagem |
+|---|---|
+| Melhorar com gravura grande: o mesmo filtro outra vez na página inteira, e mais uma em cada gravura | **Certo.** Escola 35: 2 vezes na página inteira, com a mesma entrada, e 1 no pedaço. Só acontece com a gravura acima de um quarto da folha (ou com pedacinho de gravura solto): nas outras três páginas roda 1 vez |
+| No Mágico pro **e no Preto e branco**, o Melhorar roda na página inteira para usar quase só a gravura e a borda | **Certo no Mágico pro** (com gravura grande). **Errado no Preto e branco**: desde 30/09/2026 ele tem caminho próprio (`_preto_e_branco_com_gravura`) e não chama o Melhorar nenhuma vez (contado na Escola: 0). O comentário em `filtros.py:2785` ainda diz que chama |
+| As conversões de cor (LAB e HSV) refeitas | **Certo**, e a do cinza é a que mais se repete (14 vezes a mesma na Escola, no Melhorar) |
+| A medida da espessura da letra e a separação da tinta em mais de um passo | **Metade.** A separação da tinta se repete. A medida da letra é pedida 4 ou 5 vezes, mas já fica guardada: é feita 1 vez. (Com várias páginas ao mesmo tempo o guardado não segura: item 3) |
+| Os cartões dos filtros, com a página em Original: cada um procura a gravura por conta própria | no item 3 |
+
+### Uma coisa que não é repetição, mas é conta jogada fora
+
+Com a marcação, quase tudo o que o Melhorar e o Mágico pro calculam na página inteira é pintado por cima logo depois: o papel
+marcado e o papel entre as letras viram branco, e a letra sai do original com nitidez. Para medir, estraguei de propósito o
+resultado do filtro logo que ele sai e contei os pontos da página pronta que mudaram (`provas/comparar.py`, "quem usa"; os
+números estão no item 4).

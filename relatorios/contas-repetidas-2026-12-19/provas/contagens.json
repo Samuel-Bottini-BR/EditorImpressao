@@ -1,0 +1,1433 @@
+{
+ "escola_p035 magico_pro": {
+  "forma": [
+   2965,
+   1937,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 5,
+    "diferentes": 2,
+    "pedacos": 4
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 5,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "Melhorar": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "e capa ou papel?": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 2
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 5,
+    "diferentes": 1,
+    "pedacos": 2
+   },
+   "a luz da folha": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 31,
+    "diferentes": 14,
+    "pedacos": 25
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 19,
+    "diferentes": 12,
+    "pedacos": 10
+   },
+   "numerar as pecas soltas": {
+    "inteira": 16,
+    "diferentes": 14,
+    "pedacos": 19
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 59,
+    "diferentes": 29,
+    "pedacos": 29
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 5,
+    "diferentes": 5,
+    "pedacos": 0
+   }
+  }
+ },
+ "escola_p035 melhorar": {
+  "forma": [
+   2965,
+   1937,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 5,
+    "diferentes": 2,
+    "pedacos": 4
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 5,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "Melhorar": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "e capa ou papel?": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 2
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 2
+   },
+   "a luz da folha": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 30,
+    "diferentes": 9,
+    "pedacos": 25
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 18,
+    "diferentes": 10,
+    "pedacos": 10
+   },
+   "numerar as pecas soltas": {
+    "inteira": 16,
+    "diferentes": 14,
+    "pedacos": 19
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 54,
+    "diferentes": 20,
+    "pedacos": 29
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 5,
+    "diferentes": 5,
+    "pedacos": 0
+   }
+  }
+ },
+ "escola_p035 original": {
+  "forma": [
+   2965,
+   1937,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 7
+   },
+   "numerar as pecas soltas": {
+    "inteira": 8,
+    "diferentes": 8,
+    "pedacos": 16
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 5,
+    "diferentes": 4,
+    "pedacos": 5
+   }
+  }
+ },
+ "escola_p035 preto_e_branco": {
+  "forma": [
+   2965,
+   1937
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 3,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 5,
+    "diferentes": 4,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 7,
+    "diferentes": 6,
+    "pedacos": 8
+   },
+   "numerar as pecas soltas": {
+    "inteira": 13,
+    "diferentes": 13,
+    "pedacos": 16
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 10,
+    "diferentes": 5,
+    "pedacos": 8
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   }
+  }
+ },
+ "escola_p035 tirar_fundo": {
+  "forma": [
+   2965,
+   1937,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 3
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 4
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "graduale_p221 magico_pro": {
+  "forma": [
+   5434,
+   3855,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "e capa ou papel?": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "a luz da folha": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 17,
+    "diferentes": 10,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 14,
+    "diferentes": 11,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 7,
+    "diferentes": 7,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 40,
+    "diferentes": 26,
+    "pedacos": 1
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "graduale_p221 melhorar": {
+  "forma": [
+   5434,
+   3855,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "Melhorar": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "e capa ou papel?": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "a luz da folha": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 16,
+    "diferentes": 9,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 13,
+    "diferentes": 10,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 7,
+    "diferentes": 7,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 35,
+    "diferentes": 22,
+    "pedacos": 1
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "graduale_p221 original": {
+  "forma": [
+   5434,
+   3855,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 4,
+    "diferentes": 4,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 8,
+    "diferentes": 6,
+    "pedacos": 1
+   }
+  }
+ },
+ "graduale_p221 preto_e_branco": {
+  "forma": [
+   5434,
+   3855
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 3,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 1
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 5,
+    "diferentes": 4,
+    "pedacos": 4
+   },
+   "numerar as pecas soltas": {
+    "inteira": 7,
+    "diferentes": 7,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 11,
+    "diferentes": 7,
+    "pedacos": 2
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   }
+  }
+ },
+ "graduale_p221 tirar_fundo": {
+  "forma": [
+   5434,
+   3855,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 3
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 4
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "palatino_p066 magico_pro": {
+  "forma": [
+   1839,
+   1251,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 2,
+    "pedacos": 2
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "e capa ou papel?": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "a luz da folha": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 17,
+    "diferentes": 10,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 14,
+    "diferentes": 10,
+    "pedacos": 0
+   },
+   "numerar as pecas soltas": {
+    "inteira": 6,
+    "diferentes": 6,
+    "pedacos": 3
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 40,
+    "diferentes": 25,
+    "pedacos": 1
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "palatino_p066 melhorar": {
+  "forma": [
+   1839,
+   1251,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 2,
+    "pedacos": 2
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "Melhorar": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "e capa ou papel?": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "a luz da folha": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 16,
+    "diferentes": 9,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 13,
+    "diferentes": 9,
+    "pedacos": 0
+   },
+   "numerar as pecas soltas": {
+    "inteira": 6,
+    "diferentes": 6,
+    "pedacos": 3
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 35,
+    "diferentes": 21,
+    "pedacos": 1
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "palatino_p066 original": {
+  "forma": [
+   1839,
+   1251,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 2
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "numerar as pecas soltas": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 3
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 8,
+    "diferentes": 5,
+    "pedacos": 1
+   }
+  }
+ },
+ "palatino_p066 preto_e_branco": {
+  "forma": [
+   1839,
+   1251
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 2
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 1
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 5,
+    "diferentes": 4,
+    "pedacos": 1
+   },
+   "numerar as pecas soltas": {
+    "inteira": 4,
+    "diferentes": 4,
+    "pedacos": 3
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 11,
+    "diferentes": 6,
+    "pedacos": 2
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   }
+  }
+ },
+ "palatino_p066 tirar_fundo": {
+  "forma": [
+   1838,
+   1251,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "medir a letra de verdade": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 2
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "engordar ou afinar": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 11
+   },
+   "numerar as pecas soltas": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 25
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 4,
+    "diferentes": 4,
+    "pedacos": 48
+   }
+  }
+ },
+ "siebmacher_p009 magico_pro": {
+  "forma": [
+   1250,
+   1654,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "e capa ou papel?": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "a luz da folha": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 17,
+    "diferentes": 10,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 14,
+    "diferentes": 10,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 6,
+    "diferentes": 6,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 37,
+    "diferentes": 24,
+    "pedacos": 1
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "siebmacher_p009 melhorar": {
+  "forma": [
+   1250,
+   1654,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 3,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 4,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "Melhorar": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "e capa ou papel?": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "ha tinta nesta pagina?": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "a luz da folha": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 16,
+    "diferentes": 9,
+    "pedacos": 4
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 13,
+    "diferentes": 9,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 6,
+    "diferentes": 6,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 32,
+    "diferentes": 20,
+    "pedacos": 1
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   }
+  }
+ },
+ "siebmacher_p009 original": {
+  "forma": [
+   1250,
+   1654,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 5,
+    "diferentes": 4,
+    "pedacos": 1
+   }
+  }
+ },
+ "siebmacher_p009 preto_e_branco": {
+  "forma": [
+   1250,
+   1654
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 3
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 4,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "medir a letra de verdade": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 3,
+    "diferentes": 2,
+    "pedacos": 1
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 0
+   },
+   "engordar ou afinar": {
+    "inteira": 4,
+    "diferentes": 3,
+    "pedacos": 3
+   },
+   "numerar as pecas soltas": {
+    "inteira": 3,
+    "diferentes": 3,
+    "pedacos": 5
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 7,
+    "diferentes": 4,
+    "pedacos": 2
+   },
+   "misturar duas paginas pelo peso": {
+    "inteira": 1,
+    "diferentes": 1,
+    "pedacos": 0
+   }
+  }
+ },
+ "siebmacher_p009 tirar_fundo": {
+  "forma": [
+   1250,
+   1653,
+   3
+  ],
+  "igual": true,
+  "contas": {
+   "medir o corte": {
+    "inteira": 2,
+    "diferentes": 2,
+    "pedacos": 0
+   },
+   "procurar a gravura": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "onde ha tinta (mascara_de_tinta)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "separar a tinta (binarizar)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 4
+   },
+   "perguntar a medida da letra (k_para_a_letra)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "medir a letra de verdade": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "nivel do papel e outros percentis": {
+    "inteira": 2,
+    "diferentes": 1,
+    "pedacos": 1
+   },
+   "desenhar e desfocar as areas (peso)": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 1
+   },
+   "engordar ou afinar": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 14
+   },
+   "numerar as pecas soltas": {
+    "inteira": 0,
+    "diferentes": 0,
+    "pedacos": 16
+   },
+   "trocar de conta de cor (cvtColor)": {
+    "inteira": 4,
+    "diferentes": 4,
+    "pedacos": 23
+   }
+  }
+ }
+}
