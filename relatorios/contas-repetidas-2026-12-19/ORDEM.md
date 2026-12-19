@@ -154,3 +154,5 @@ Curta: a gerente confere no código cada repetição da lista e roda de novo as 
 ## Entrega
 O relatório nos três arquivos, as provas e o ONDE-PAREI, no seu ramo; "Perguntas para o Samuel" no ONDE-PAREI com o que só ele
 decide. Commit "Item N do plano: ..." a cada item e push no ramo `contas-repetidas-2026-12-19`.
+
+**Pode:** 19/12/2026 — D-1079 — texto 2be6eb5226ab — selo 4ab3e6c6805b
