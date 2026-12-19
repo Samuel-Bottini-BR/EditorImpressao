@@ -8,7 +8,7 @@ Só pesquisa: nenhuma linha do programa muda.
 - [x] 1. O caminho de cada filtro (abaixo).
 - [x] 2. As repetições dentro de cada filtro (abaixo).
 - [x] 3. As repetições entre os lugares (abaixo).
-- [ ] 4. O que sai sem mudar a imagem.
+- [x] 4. O que sai sem mudar a imagem (abaixo).
 - [x] 5. As passadas que dá para juntar e as que valem uma peça em C++ (abaixo; feito antes do 3 e do 4, que esperavam as provas).
 - [ ] 6. O relatório.
 
@@ -290,7 +290,74 @@ e compara ponto por ponto. Páginas: Na escola de Jesus 35, Siebmacher 9, Palati
 Melhorar e Mágico pro. No fim de cada rodada, sem troca nenhuma, a página saiu igual à do começo. Números em
 `provas/comparacoes.json`.
 
-@@ITEM4@@
+"A menos" = quantas contas na página inteira (ou maiores que 1 milhão de pontos) deixaram de ser feitas, na ordem Escola / Siebmacher
+/ Palatino / Graduale.
+
+### Gaveta 1: não muda nenhum ponto (nas quatro páginas)
+
+| conta feita uma vez só (nome na prova) | Preto e branco, a menos | Melhorar, a menos | Mágico pro, a menos |
+|---|---|---|---|
+| onde há tinta, `mascara_de_tinta` (`tinta`) | 1 / 1 / 1 / 1 | 2 / 2 / 2 / 2 | 2 / 2 / 2 / 2 |
+| separar a tinta, `binarizar` (`sauvola`; inclui as de cima) | 1 / 1 / 1 / 1 | 3 / 2 / 2 / 2 | 3 / 2 / 2 / 2 |
+| é capa? tem conteúdo? (`capa`) | 1 / 1 / 1 / 1 | 6 / 3 / 3 / 3 | 5 / 2 / 2 / 2 |
+| há tinta nesta página? (`sem_tinta`) | 0 | 4 / 1 / 1 / 1 | 5 / 2 / 2 / 2 |
+| a página em cinza (`cinza`) | 6 / 3 / 5 / 4 | 33 / 12 / 14 / 13 | 31 / 12 / 14 / 13 |
+| as contas de cor HSV e LAB (`cor`) | 0 | 6 / 0 / 0 / 0 | 6 / 1 / 1 / 1 |
+| a luz da folha (`luz`) | 0 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 |
+| nível do papel e percentis (`nivel`) | 0 | 21 / 4 / 4 / 4 | 17 / 5 / 5 / 5 |
+| engordar a mesma tinta (`engordar`) | 1 / 1 / 1 / 1 | 7 / 4 / 4 / 3 | 6 / 4 / 4 / 3 |
+| uma tela só para todas as áreas da marcação, em vez de uma tela por área (`areas`) | 12 / 6 / 4 / 14 | 12 / 6 / 4 / 14 | 12 / 6 / 4 / 14 |
+| o que é igual nas duas medidas do corte (`corte`) | 1 / 1 / 2 / 1 | 1 / 1 / 2 / 1 | 1 / 1 / 2 / 1 |
+| **todas juntas** (`todas`; no Melhorar, com a de baixo) | 19 / 10 / 11 / 19 | 43 / 24 / 25 / 32 | 69 / 25 / 26 / 33 |
+| o Melhorar da página inteira a mais, trocado pelo que já está pronto (`fundo_pronto`) | — | 1 / 0 / 0 / 0 | ver gaveta 2 |
+
+As casas não se somam: uma conta de fora leva junto as de dentro. "Todas juntas" é o número que vale.
+
+Também nesta gaveta, com a prova ao lado:
+- a gravura procurada uma vez para os três cartões: 3 procuras viram 1, e os três cartões saem iguais, nas quatro páginas
+  (`provas/gravura_uma_vez.json`);
+- as respostas guardadas de uma parada da régua para a outra: iguais nos 7 passos, em Palatino 66 e Escola 35 (item 3);
+- lugar para 64 medidas da letra: as 16 páginas do livro de prova saem iguais (item 3).
+
+### Gaveta 2: muda (quanto e onde)
+
+Abri 11 de 11 imagens de `provas/imagens/` (as 9 comparações e as 2 do relatório), uma por uma.
+
+| troca | página e filtro | pontos que mudam | em média, no máximo (tons de 255) | onde | o que vi |
+|---|---|---|---|---|---|
+| `fundo_pronto` | Escola 35, Mágico pro | 548 (0,01%) | 4,8; 21 | a faixa de 95 pontos no alto, na beirada da pintura | nenhuma diferença a olho |
+| `sem_ida_e_volta` | Escola 35, Melhorar | 108.871 (1,9%) | 1,9; 26 | a pintura toda, salpicado | nenhuma |
+| | Escola 35, Mágico pro | 108.786 (1,9%) | 1,9; 69 | idem | nenhuma |
+| | Siebmacher 9, Melhorar | 101.644 (4,9%) | 1,1; 8 | a borda das letras | nenhuma |
+| | Siebmacher 9, Mágico pro | 22.551 (1,1%) | 2,3; 44 | a beirada escura do scanner e o bordado | nenhuma |
+| | Palatino 66, Melhorar | 13.034 (0,6%) | 1,3; 6 | a borda das letras | nenhuma |
+| | Palatino 66, Mágico pro | 51.838 (2,3%) | 2,3; 47 | dentro e na borda das letras | nenhuma |
+| | Graduale 221, Melhorar | 499.300 (2,4%) | 1,3; 8 | em volta das notas e da pauta | nenhuma |
+| | Graduale 221, Mágico pro | 138.769 (0,7%) | 2,3; 68 | a faixa da lombada e a borda das letras | nenhuma |
+
+Vi o recorte de 500 por 500 pontos em que mais pontos mudam, em tamanho real, não a página inteira. "A olho" é a minha opinião; quem
+decide é o Samuel.
+
+### Gaveta 3: não conferi (por quê)
+
+- O Automático guardando a medida e a gravura entre um clique e outro: só contei as repetições; a troca mexe em
+  `core/automatico.py` e na cópia do livro, e não a imitei.
+- Juntar outros passos e as peças em C++ (item 5): seria escrever código novo.
+- As repetições pequenas do corte em cópia reduzida (`detectar_bordas`), fora as cinco da linha `corte`.
+- O Tirar o fundo: a procura que se repete é feita em imagens diferentes (a cópia de análise e a página), por detectores
+  diferentes. Aproveitar uma pela outra mudaria a resposta.
+
+### A conta jogada fora, medida
+
+Pontos da página pronta que usam mesmo o resultado do filtro da página inteira; o resto foi pintado por cima depois:
+
+| | Escola 35 | Siebmacher 9 | Palatino 66 | Graduale 221 |
+|---|---|---|---|---|
+| Melhorar | 18,1% | 13,6% | 13,0% | 27,1% |
+| Mágico pro | 18,2% | 13,6% | 13,0% | 27,1% |
+
+Na Escola 35, o segundo Melhorar da página inteira é usado em 1,0% dos pontos. Isto é só a medida: o que fica de fora inclui as
+limpezas que o Samuel ainda vai rever (D-1047), então não proponho tirar nada.
 
 ## Item 5: as passadas que dá para juntar, e as que valem uma peça em C++
 
@@ -444,7 +511,7 @@ Nenhum caminho do programa mudou. A lista "lugar → o que ele refaz" está no i
 
 ## Máquina ou olho
 
-Máquina: as contagens e as comparações ponto por ponto. Olho: as imagens que mudam (@@ABRI@@), só para descrever; quem decide é o
+Máquina: as contagens e as comparações ponto por ponto. Olho: as imagens que mudam (abri 11 de 11), só para descrever; quem decide é o
 Samuel.
 
 ## Ressalvas
