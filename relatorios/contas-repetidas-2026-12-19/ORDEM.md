@@ -156,3 +156,4 @@ O relatório nos três arquivos, as provas e o ONDE-PAREI, no seu ramo; "Pergunt
 decide. Commit "Item N do plano: ..." a cada item e push no ramo `contas-repetidas-2026-12-19`.
 
 **Pode:** 19/12/2026 — D-1079 — texto 2be6eb5226ab — selo 4ab3e6c6805b
+**Aberta:** 19/12/2026 15:42 — selo ee616352753e
