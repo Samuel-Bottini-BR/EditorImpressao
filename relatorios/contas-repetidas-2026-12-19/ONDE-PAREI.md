@@ -10,7 +10,7 @@ Só pesquisa: nenhuma linha do programa muda.
 - [x] 3. As repetições entre os lugares (abaixo).
 - [x] 4. O que sai sem mudar a imagem (abaixo).
 - [x] 5. As passadas que dá para juntar e as que valem uma peça em C++ (abaixo; feito antes do 3 e do 4, que esperavam as provas).
-- [ ] 6. O relatório.
+- [x] 6. O relatório (`contas-repetidas`, nos três formatos).
 
 ## Decisões que esta tarefa precisa cumprir
 

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que o programa é lento: as contas que ele faz mais de uma vez</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Por que o programa é lento: as contas que ele faz mais de uma vez</h1>
+<p><strong>Do que se trata.</strong> Você perguntou por que o programa demora. Li o código dos filtros e contei, em quatro páginas, quantas vezes
+cada conta é feita. É só pesquisa: nada mudou no programa nem no PDF.</p>
+<h2>A resposta</h2>
+<ol>
+<li><strong>Sim, o programa repete muita conta.</strong> No Melhorar e no Mágico pro, ele pergunta três vezes "onde há tinta?" na mesma
+   página, e refaz várias outras contas.</li>
+<li><strong>Quase tudo dá para tirar sem mudar a imagem.</strong> Tirei as repetições uma a uma, nas quatro páginas e nos três filtros: a
+   página saiu igual, ponto por ponto.</li>
+<li><strong>Em volta do filtro também se repete:</strong> a régua, os filtros em tela cheia e o Automático refazem o que já estava pronto.</li>
+<li><strong>O motor da prévia não precisa ser refeito.</strong> Os três primeiros consertos ficam dentro do filtro, e o motor nem percebe.
+   Outros dois só fazem ele guardar mais coisas.</li>
+<li><strong>Não é culpa do Python sozinho.</strong> As contas na página já rodam em C e C++. O que vi foi conta demais, e repetida.</li>
+</ol>
+<h2>O que se repete</h2>
+<p>As páginas: Na escola de Jesus 35 (pintura), Siebmacher 9 (gravura de traço), Palatino 66 (texto) e Graduale 221 (grande). Todas
+endireitadas, cortadas e com a gravura procurada.</p>
+<table>
+<thead>
+<tr>
+<th>o que se repete</th>
+<th>onde</th>
+<th>quantas vezes</th>
+<th>sai igual sem repetir?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Onde há tinta?"</td>
+<td>Melhorar e Mágico pro</td>
+<td>3 (no Preto e branco, 2)</td>
+<td><strong>Sim</strong>, nas 4 páginas</td>
+</tr>
+<tr>
+<td>Separar a tinta do papel</td>
+<td>Melhorar e Mágico pro</td>
+<td>4 ou 5, para 2 perguntas diferentes</td>
+<td><strong>Sim</strong>, nas 4</td>
+</tr>
+<tr>
+<td>O filtro Melhorar inteiro</td>
+<td>Melhorar, quando a gravura passa de um quarto da folha</td>
+<td>2 na página toda, mais 1 em cada gravura</td>
+<td><strong>Sim</strong>, na Escola 35, a única das 4 com gravura assim</td>
+</tr>
+<tr>
+<td>O filtro Melhorar inteiro</td>
+<td><strong>Mágico pro</strong>, com gravura grande</td>
+<td>1 na página toda, só por causa da gravura</td>
+<td><strong>Não.</strong> Muda 548 pontos na beirada dela (imagem abaixo)</td>
+</tr>
+<tr>
+<td>Página em cinza, contas de cor, luz da folha, nível do papel, "é capa?", "há tinta?"</td>
+<td>quase tudo no Melhorar e no Mágico pro</td>
+<td>até 14 vezes a mesma</td>
+<td><strong>Sim</strong>, nas 4</td>
+</tr>
+<tr>
+<td>Procurar a gravura</td>
+<td>os filtros em tela cheia, com a página no Original (na segunda parte da prévia, também os cartões)</td>
+<td>1 para cada filtro (3), e mais 1 quando você escolhe um</td>
+<td><strong>Sim</strong>, nas 4: com uma procura só, os três filtros saem iguais</td>
+</tr>
+<tr>
+<td>Abrir a folha, medir o corte, procurar a gravura</td>
+<td>cada clique no Automático</td>
+<td>tudo de novo a cada opção</td>
+<td>não conferi</td>
+</tr>
+<tr>
+<td>O que não depende da régua</td>
+<td>cada parada da régua</td>
+<td>o filtro inteiro</td>
+<td><strong>Sim</strong>, em 2 páginas (Palatino 66 e Escola 35)</td>
+</tr>
+<tr>
+<td>Medir a grossura da letra</td>
+<td>ao gerar o PDF, com várias páginas juntas</td>
+<td>50 vezes para 20 medidas, com 8 páginas juntas</td>
+<td><strong>Sim</strong>, num livro de 16 páginas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A medida da letra é a surpresa.</strong> O programa já guarda essa medida para não repetir, mas só tem lugar para quatro. Com muitas
+páginas sendo feitas ao mesmo tempo, uma empurra a da outra para fora. Com uma página por vez, não se repete.</p>
+<p><strong>O Preto e branco repete pouco.</strong> Ele não roda o Melhorar por causa da gravura, como o Mágico pro faz.</p>
+<h2>Quanto sobra de conta</h2>
+<p>Quantas vezes o filtro percorre a página inteira (em contas de biblioteca, sem contar a procura da gravura). Os três números
+são: hoje → sem repetir dentro do filtro → guardando também de um clique para o outro.</p>
+<table>
+<thead>
+<tr>
+<th>o que você faz</th>
+<th>Palatino 66</th>
+<th>Escola 35</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>escolher o Melhorar</td>
+<td>66 → 47 → <strong>47</strong></td>
+<td>122 → 53 → <strong>53</strong></td>
+</tr>
+<tr>
+<td>mexer na régua do Melhorar</td>
+<td>66 → 47 → <strong>27</strong></td>
+<td>122 → 53 → <strong>23</strong></td>
+</tr>
+<tr>
+<td>trocar para o Mágico pro</td>
+<td>74 → 54 → <strong>33</strong></td>
+<td>130 → 79 → <strong>49</strong></td>
+</tr>
+<tr>
+<td>mexer na régua do Mágico pro</td>
+<td>74 → 54 → <strong>32</strong></td>
+<td>130 → 79 → <strong>48</strong></td>
+</tr>
+<tr>
+<td>trocar para o Preto e branco</td>
+<td>16 → 15 → <strong>10</strong></td>
+<td>29 → 26 → <strong>21</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Isto é quantidade de conta, <strong>não é tempo</strong>: umas são mais pesadas que outras. Não medi tempo, como você pediu. Do relatório da
+prévia, no seu computador, em dezembro: trocar para o Melhorar leva 1,9 segundo na página do meio e 7,5 na Graduale 221.</p>
+<p><strong>E há conta que nem aparece na página.</strong> No Melhorar e no Mágico pro, só de 13% a 27% dos pontos usam o resultado do filtro da
+página inteira. O resto é pintado por cima logo depois: o papel vira branco, e a letra é tirada do original. Não sugiro mudar
+isso agora, porque passa pelas limpezas que você ainda vai rever.</p>
+<h2>Por onde começar, do mais seguro ao mais arriscado</h2>
+<table>
+<thead>
+<tr>
+<th>ordem</th>
+<th>o conserto</th>
+<th>muda a imagem?</th>
+<th>o que toca no motor da prévia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>O Melhorar com gravura grande usa o que já está pronto</td>
+<td>não</td>
+<td>nada</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dar lugar para mais medidas da letra</td>
+<td>não</td>
+<td>nada</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dentro do filtro, cada conta uma vez só, e a resposta passa de um passo para o outro</td>
+<td>não</td>
+<td>nada</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Procurar a gravura uma vez para todos os filtros da página</td>
+<td>não</td>
+<td>ele guarda mais uma coisa: a gravura achada</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A régua só refaz o que depende dela</td>
+<td>não, nas 2 páginas conferidas</td>
+<td>ele guarda as respostas da página. Gasta mais memória, e nas páginas muito grandes o limite de hoje já é apertado</td>
+</tr>
+<tr>
+<td>6</td>
+<td>O Automático aproveita a folha, o corte e a gravura de um clique para o outro</td>
+<td>não conferi</td>
+<td>nada na página grande; o Automático ganha o que guardar</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Juntar vários passos numa peça em C++</td>
+<td>não conferi; pode mudar 1 tom</td>
+<td>nada</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mágico pro sem o Melhorar a mais, e juntar passos de cor</td>
+<td><strong>sim, pouco</strong>: só se você olhar e aprovar</td>
+<td>nada</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A segunda parte da prévia pode continuar antes destes.</strong> Ela já resolve uma parte: os cartões, a tela cheia e o "Ver de perto"
+deixam de abrir a folha outra vez. O conserto 4 é o que falta nela: sem ele, cada cartão procura a gravura sozinho.</p>
+<h2>As duas que mudam a imagem</h2>
+<p><strong>1. O Mágico pro com gravura grande.</strong> Hoje ele faz o Melhorar na página toda só para a beirada da gravura. Sem isso mudam 548
+pontos em 5,7 milhões, em média 5 tons de 255. A olho não vi diferença.</p>
+<p><img alt="Na escola de Jesus 35, Mágico pro" src="provas/imagens/relatorio-borda-da-gravura.png" /></p>
+<p><strong>2. Juntar dois passos de cor.</strong> Muda de 0,6% a 5% dos pontos, quase sempre 1 ou 2 tons. Alguns poucos mudam bem mais (o maior, 69
+tons). A olho também não vi, mas é mudança na letra inteira. Não recomendo agora.</p>
+<p><img alt="Palatino 66, Mágico pro" src="provas/imagens/relatorio-juntar-cor.png" /></p>
+<h2>Python é o problema?</h2>
+<p>Não do jeito que parece. No nosso programa, o Python só manda: quem percorre a página são peças em C e C++ (OpenCV, DoxaPy, as
+do ScanTailor). O que vi foi ele mandar fazer conta demais. É a minha leitura do código: sem o tempo de cada passo, não dá para
+provar quanto cada uma pesa.</p>
+<ul>
+<li><strong>O ScanTailor</strong> é todo em C++. Faz o cinza da página uma vez, ao abrir, e separa a tinta uma vez. E não tem um filtro como o
+  Melhorar ou o Mágico pro.</li>
+<li><strong>O programa do Internet Archive</strong> é em Python, como o nosso, com as contas pesadas numa linguagem que vira C. Também faz o
+  cinza uma vez só.</li>
+</ul>
+<p>A lição dos dois é a mesma: fazer a conta uma vez e passar a resposta adiante. Trocar de linguagem vem depois.</p>
+<h2>O que não deu para confirmar</h2>
+<ul>
+<li><strong>Quanto tempo cada conserto tira.</strong> O histórico não tem o tempo de cada passo, e não medi.</li>
+<li><strong>O notebook do Kaique.</strong> Quantas páginas ele faz juntas depende da memória livre na hora. Não contei lá.</li>
+<li><strong>Quatro páginas não são o acervo.</strong> Antes de cada conserto entrar, a comparação precisa rodar em todas as páginas de teste.</li>
+<li><strong>As opções desligadas de fábrica</strong> (igualar a luz, desentortar, reduzir cores, "Só as letras") não foram contadas.</li>
+<li><strong>A segunda parte da prévia</strong> foi lida e imitada, não rodada.</li>
+</ul>
+<p>(Para consulta: pedido D-1079. Onde fica cada conta no código, e as provas: <code>ONDE-PAREI.md</code> e a pasta <code>provas</code>.)</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 19/12/2026 às 16:11</p>
+</body>
+</html>
