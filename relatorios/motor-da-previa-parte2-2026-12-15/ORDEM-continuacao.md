@@ -117,6 +117,7 @@ podem demorar mais do que hoje. **No PDF nada muda, e nenhum filtro muda.**
 - **Esforço:** alto
 
 ## Decisões
+- D-1083
 - D-1080: Chat 19/12, sobre a pergunta 1 da segunda parte do motor da prévia (os cartões procuram a gravura na página aberta?). Ele: "meu medo é com essa mudança criar novos erros dentro do aplicativo" · "vamos fazer o motor sem mecher nisso agora? pode dar merda se não mexer nisso agora?" · "é que dai vamos estar mechendo em funções que já fizemos funcionar né" · à pergunta "Posso anotar só isto: terminar o motor agora, sem mexer nos filtros, com cada cartão procurando a gravura sozinho?": "sim"
 - D-1081: Chat 19/12, sobre a pergunta 3 da segunda parte do motor da prévia (os 14 testes antigos dos grupos A, B e C). À pergunta "Você aprova que os 14 primeiros testes (9 + 3 + 2) sejam acertados desse jeito na ordem nova?": "ok, mas o automatico não esta sendo mexido ainda?"
 - D-1082: Chat 20/12, sobre a pergunta 2 da segunda parte do motor da prévia (Automático sem nenhuma etapa marcada: o antes e o depois iguais a olho, mas não ponto por ponto), com as imagens da Escola 35 e do Palatino 66. À pergunta "Você escolhe a A ou a B?": "a"

@@ -1112,3 +1112,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 19/12/2026 | **Terminar a segunda parte do motor da prévia sem mexer nos filtros; cada cartão procura a gravura sozinho, sem guardar o lugar (D-1080).** Ele: "é que dai vamos estar mechendo em funções que já fizemos funcionar né" e "sim" | chat | Samuel |
 | 19/12/2026 | **Os 14 testes antigos da segunda parte do motor da prévia podem ser acertados, comparando com o PDF (D-1081).** Ele: "ok, mas o automatico não esta sendo mexido ainda?" | chat | Samuel |
 | 20/12/2026 | **O "antes" do Automático fica como está; os 3 testes aceitam a diferença pequena para o "depois", com limite medido em páginas de verdade (D-1082).** Ele: "a" | chat | Samuel |
+| 20/12/2026 | **Aprovada a ordem que termina a segunda parte do motor da prévia, com um agente novo; a ordem de 15/12 fica como parada (D-1083).** Ele: "ok" | chat | Samuel |
