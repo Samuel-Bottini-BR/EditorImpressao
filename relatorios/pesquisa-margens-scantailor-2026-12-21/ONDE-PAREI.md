@@ -452,7 +452,7 @@ falta" e três propostas com desenho; o relatório `margens` saiu nos três form
 ## Testes
 
 Nenhuma linha do programa mudou; a prova pedida na ordem é de **texto** (cada frase com a fonte). A rodada do GitHub
-deste ramo está na seção "Commit" (preenchida depois do disparo).
+deste ramo: **50906860361**, sobre o commit `00fe011c`: **passou** (as 5 partes da suíte, os botões e prints da janela real, o porteiro e o resumo, todos "success"). https://github.com/Samuel-Bottini-BR/EditorImpressao/actions/runs/50906860361
 
 ## Testes com peça de mentira
 
@@ -485,6 +485,7 @@ Samuel.
 - "O arrastar sozinho mexe a vista" (item 1, linha 8) é dedução pela ordem dos manipuladores; não rodei o ScanTailor.
 - O segundo valor de fábrica do alinhamento no `Settings.cpp` (367, "em cima/centro") é dedução de que não se usa no
   caminho normal; não testei rodando.
+- O `margens.pdf` tem 39 MB (as imagens entram em tamanho cheio).
 - A proposta 2 precisa separar a linha da margem das alças de canto do Mover (que hoje mudam o tamanho do impresso).
 
 ## Ideias e bugs
@@ -500,4 +501,4 @@ para a gerente levar.
 
 ## Commit
 
-(preenchido depois do disparo da rodada)
+`00fe011c` (item 5, a entrega; rodada 50906860361 passou). Os itens: `390578ae` (1), `3af846ce` (2), `fcbc5ec7` (3), `81aa57a8` (4), `00fe011c` (5). Este preenchimento vai num commit só de texto depois.
