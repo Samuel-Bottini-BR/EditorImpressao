@@ -267,3 +267,4 @@ O ONDE-PAREI da pasta com o formulário da entrega inteiro, o da segunda parte t
 e o resultado da rodada do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit
 "Item N do plano: ..." a cada item e push no ramo `motor-da-previa-parte2-retomada-2026-12-21`. Tudo o que é novo fica em `relatorios/motor-da-previa-parte2-retomada-2026-12-21/`.
 
+**Pode:** 21/12/2026 — D-1090 — texto 0c4368513726 — selo a93a20a912fc
