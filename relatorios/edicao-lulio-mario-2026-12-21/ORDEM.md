@@ -60,9 +60,17 @@ Todos estão na Lista de bugs do plano, nas datas 15/12 e 21/12.
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/edicao.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/ONDE-PAREI.md`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/diario.md` — cada decisão da edição, na hora, com o porquê
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/diario.html`
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/diario.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.md` — os 208 livros da planilha classificados por tipo
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.html`
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/estudo.md` — o que o projeto já sabe de cada ferramenta e o que o Samuel já disse, com as fontes
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/estudo.html`
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/estudo.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.md` — as notas para a skill, versão 1, só como proposta
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.html`
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/prints/` — os prints dos problemas e as comparações de legibilidade
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/programas/` — os programas que pilotam a janela e comparam as páginas
 - `novo:_tmp/` — as cópias dos livros, os projetos e os PDFs de trabalho (fora do git)
@@ -102,7 +110,7 @@ Nada muda no programa. Ele recebe:
   legibilidade; os problemas do programa, cada um com print e com "defeito do programa" ou "efeito de uma escolha".
 
 ## Cabeçalho
-- **Papel do agente:** verificador
+- **Papel do agente:** implementador
 - **Tipo de serviço:** investigacao
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\edicao-lulio-mario`
 - **Ramo:** `edicao-lulio-mario-2026-12-21`
@@ -148,7 +156,7 @@ Nada muda no programa. Ele recebe:
 - C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
-- `.claude/agents/verificador.md`
+- `.claude/agents/implementador.md`
 - `CLAUDE.md`
 - `memoria/INDICE.md`
 - `relatorios/motor-da-previa-2026-12-12/conferencia-parte1.md` (o teste de uso anterior: como foi feito e o que achou)
@@ -161,7 +169,7 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
 - **Completo:** um commit a cada item, ao terminar cada um. Em todo item vale: dúvida, ou coisa que esta ordem não responde,
   pare e devolva a pergunta à gerente (D-1017).
   1. **Estudar antes de editar.**
-     Faça: leia o que o projeto já sabe sobre editar um livro, e escreva `estudo.md`, curto, com a fonte de cada frase:
+     Faça: leia o que o projeto já sabe sobre editar um livro, e escreva o `estudo` (com `relatorio.gravar`, nos três formatos), curto, com a fonte de cada frase:
      - **Como cada ferramenta se comporta e quando usar:** Dividir, Endireitar, Cortar, Mover, Margens, os quatro filtros e as
        caixinhas deles (Só as letras, Gravuras em tons de cinza, Tirar o fundo, Respeitar as gravuras), Limpar a folha, o
        Automático e as etapas dele, "Para revisar". Fontes: as fichas das ferramentas em `memoria/itens/` (o índice diz qual
