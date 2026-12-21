@@ -179,3 +179,4 @@ o trabalho parado nela, com os prints que faltam). Commit "Item N do plano: ..."
 `pesquisa-margens-scantailor-2026-12-21`.
 
 **Pode:** 21/12/2026 — D-1095 — texto be1c7962d629 — selo 552b1b69be19
+**Aberta:** 21/12/2026 17:13 — selo c2d644a77e1a
