@@ -6,6 +6,12 @@ Ordem desta retomada: `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORD
 ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 15/12 continua abaixo, em "A ordem de
 15/12".
 
+## Pedido
+
+- Papel: implementador
+- Commit de partida: 85fd74e6
+- Ramo: motor-da-previa-parte2-retomada-2026-12-21
+
 ## Arquivos que vou mexer
 
 - `core/automatico.py` — não mexi nesta retomada (os itens 1 a 6 de 15/12 já tinham mexido; vieram na cópia)
@@ -156,7 +162,9 @@ página do PDF.
 
 ## Testes
 
-**GitHub, rodada inteira final:** RODADA_FINAL.
+**GitHub, rodada inteira final: 50924197991** (ramo na ponta `fa330d5e`, com `-f partida=62d3f5cc`), esperada até o
+fim: **330 arquivos, 7.447 testes passaram, 0 falharam, 0 erros**, 155 pulados; o porteiro passou; **FALHA NA PARTIDA:
+PASSOU**; os botões e os prints da janela real passaram. Depois dela só entrou o PDF do relatório e este formulário.
 
 **GitHub, rodada 50876031906** (commit `674ac704`, o código final do programa; depois dela só mudaram arquivos do
 relatório e programas das provas em `relatorios/`), com `-f partida=62d3f5cc`: **330 arquivos, 7.447 testes passaram,
@@ -167,7 +175,7 @@ barrar" falham no código de partida por uma conferência); os botões e os prin
 `test_tirar_fundo_no_programa` 54, `test_decisoes_automatico_ver_como_fica` 22,
 `test_decisoes_automatico_margens_no_depois` 5, `test_misto_consertos` 25, `test_decisoes_previa_dividida` 4,
 `test_decisoes_gravura_a_mao` 15, `test_decisoes_quadrados_brancos` 17, `test_motor_da_previa_parte2` 30,
-`test_motor_da_previa_na_tela` 11 e os de antes do item 4 (`test_cartoes_e_previas` 2,
+`test_motor_da_previa_na_tela` 11, `test_decisoes_motor_da_previa` 35 e os de antes do item 4 (`test_cartoes_e_previas` 2,
 `test_cartoes_seguem_as_caixinhas` 5, `test_girar_cartoes_e_previas` 23, `test_decisoes_fundo_tirado` 21): todos passam.
 
 **As mutações** (cada teste mexido acusa o defeito que protege): `parte2/mutacoes-item1.txt`, `mutacoes-item1b.txt`,
@@ -299,7 +307,11 @@ Nenhuma. A pergunta que parou o item 6 (o filtro do Siebmacher 9 e do Marial 7 n
 
 ## Commit
 
-COMMIT
+Os commits desta ordem, no ramo `motor-da-previa-parte2-retomada-2026-12-21` (todos com push): `bc8eeb9c` (item 0),
+`1aa806bf` (item 1), `c5336bd1` (item 2), `740b8a95` (item 3), `674ac704` (item 4), `b84df903` e `960fa8c6` (item 5 e
+o refeito), `8ef39215`, `88696a67`, `a880deae`, `f54ebb58`, `fa330d5e`, `7bc8882c` (item 6) e o último, que fecha este
+formulário. Os 7 commits abaixo de `bc8eeb9c` são os da ordem de 15/12, copiados pela gerente; eles também se chamam
+"Item N do plano", com a numeração daquela ordem.
 
 ## Páginas em que foi conferido
 
