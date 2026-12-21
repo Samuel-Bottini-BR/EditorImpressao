@@ -1136,3 +1136,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 21/12/2026 | **As Margens passam a usar o código original do ScanTailor, com a opção de usar só nas páginas escolhidas, junto com o conserto da tela que não mostra as margens (D-1093).** Ele: "eu gostaria sim, mas isso teria que ser feito junto da arrumação do preview não mostrar as margens, e lá no scan tailor quando vai botar as margens iguais aparecem alguma regua na propria tela mostrando como ficaria ou tipo linhas guias?" | chat | Samuel |
 | 21/12/2026 | **Pesquisa da tela das Margens do ScanTailor, comparada com a nossa, com proposta para ele escolher (D-1094).** Ele: "ok" | chat | Samuel |
 | 21/12/2026 | **Aprovada a ordem da pesquisa da tela das Margens do ScanTailor (D-1095).** Ele: "ok" | chat | Samuel |
+| 21/12/2026 | **O Siebmacher 9 e o Marial 7 usam o Mágico pro nos testes (D-1096).** Ele: "o magico pro foi o melhor nos dois" | chat | Samuel |
