@@ -227,3 +227,5 @@ aprovada: a abertura é a prova final.
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o número e o resultado da rodada do GitHub; "Perguntas para o Samuel"
 vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conserto-trava-partida-2026-12-21`.
+
+**Pode:** 21/12/2026 — D-1087 — texto fb60a1eedb77 — selo 8712fae9705b
