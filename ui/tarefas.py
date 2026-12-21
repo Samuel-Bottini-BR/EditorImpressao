@@ -804,6 +804,13 @@ class _SinaisCartoes(QObject):
 class _TarefaCartoes(QRunnable):
     """Calcula os cartoes de filtro que faltam, fora da tela.
 
+    SEM USO NO PROGRAMA desde a segunda parte do motor da previa (15/12/2026,
+    D-1041): os cartoes vem da fila de cima (GerenciadorPrevias.pegar_com_filtro,
+    a pagina do PDF). Fica porque GerenciadorPrevias.pedir_cartoes a usa, e
+    testes antigos fora da ordem de 21/12/2026 ainda chamam pedir_cartoes
+    (tests/test_cartoes_e_previas.py, tests/test_cartoes_seguem_as_caixinhas.py);
+    apagar junto com eles.
+
     A amostra ja vem pronta (sem PDF, sem pipeline) - so aplica os filtros.
     Existe por causa da regra 3.2: k_para_a_letra usa skeletonize, que pode
     levar varios segundos numa pagina de traco fino (gravura), e isso rodando
@@ -1661,6 +1668,9 @@ class GerenciadorPrevias(QObject):
                        forca_preto: int, clareza: int, intensidade: int,
                        chave: object = None, dpi: float = 70) -> None:
         """Pede os cartoes que faltam para uma pagina, fora da thread da tela.
+
+        SEM USO NO PROGRAMA desde 15/12/2026 (ver _TarefaCartoes): so testes
+        antigos a chamam.
 
         chave: volta junto no sinal cartoes_prontos, para quem pediu saber de
         que estado da pagina e o resultado. A tela de conferir passa a chave

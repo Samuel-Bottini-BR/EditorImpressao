@@ -3686,8 +3686,17 @@ def _so_a_marcacao_a_mao(projeto: Projeto, pagina: ConfigPagina,
 def filtro_com_as_caixinhas(img: np.ndarray, pagina: ConfigPagina, filtro: str, dpi: float,
                             forca_preto: int, clareza: int, intensidade: int,
                             algoritmo_pb: str = "auto", despeckle=True) -> np.ndarray:
-    """O filtro `filtro` numa imagem solta (o cartao do filtro, a tela
-    ampliada), com as caixinhas desta pagina, na ordem de _filtrar: "Letra
+    """O filtro `filtro` numa imagem solta, com as caixinhas desta pagina,
+    na ordem de _filtrar.
+
+    SEM USO NA TELA desde a segunda parte do motor da previa (15/12/2026,
+    D-1041): era a conta mais simples dos cartoes do Filtro e do "comparar"
+    da tela ampliada, que passaram a ser a pagina do PDF. Fica porque
+    ui/tarefas._TarefaCartoes a usa, e testes antigos ainda pedem esses
+    cartoes (ver _TarefaCartoes). Nao e a conta do PDF: nao use para mostrar
+    uma pagina.
+
+    As caixinhas: "Letra
     clara em fundo escuro" (item 2.9) inverte na entrada e na saida (nunca no
     Original nem no Tirar o fundo); "Letras com a cor delas" e "Reduzir
     cores" (item 2.11) sao o ultimo passo antes de desinverter. Sem caixinha

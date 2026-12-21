@@ -12,7 +12,7 @@ ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 1
 - [x] 1. Os 14 testes dos grupos A, B e C (D-1081).
 - [x] 2. Os 6 testes do grupo E (D-1080), e o dos dois caminhos.
 - [x] 3. Os 3 testes do grupo D (D-1082).
-- [ ] 4. O código sem uso.
+- [x] 4. O código sem uso.
 - [ ] 5. Medir depois.
 - [ ] 6. Conferir tudo e entregar.
 
@@ -154,6 +154,26 @@ sintético dos testes:
 | D1, o depois sai no Preto e branco | falham: "diferença média de 45,53 tons (o limite é 4.0)" |
 | D2, o depois cortado 5% de cada lado e reposto no tamanho | falham: 41,42 tons |
 | D3, o depois de outra página (a anterior, a torta, do mesmo tamanho) | falham: 19,23 tons |
+
+### Item 4: o código sem uso
+
+Busca no código inteiro (programa, testes e scripts da raiz; fora `_tmp/` e `relatorios/`), em 21/12/2026, pelos cinco
+nomes da ordem e pelo que só eles usavam:
+
+| nome | quem ainda chama | o que aconteceu |
+|---|---|---|
+| `GerenciadorPrevias.pedir_cartoes` (`ui/tarefas.py`) | só testes fora da lista: `tests/test_cartoes_e_previas.py` (linha 123) e `tests/test_cartoes_seguem_as_caixinhas.py` (linha 66) | **ficou**; docstring diz que o programa não a usa e por que fica |
+| `_TarefaCartoes` (`ui/tarefas.py`) | só `pedir_cartoes` | **ficou** (com ela); docstring acertada |
+| `filtro_com_as_caixinhas` (`core/pipeline.py`) | só `_TarefaCartoes` | **ficou** (com ela); a docstring dizia "o cartao do filtro, a tela ampliada", que deixou de ser verdade: acertada |
+| `TelaConferir._imagem_sem_filtro` (`ui/tela_conferir.py`) | só testes fora da lista: `tests/test_decisoes_fundo_tirado.py` (linhas 431 a 438) e `tests/test_girar_cartoes_e_previas.py` (linhas 156 e 157); e o script `teste_medidor.py` (linha 109) | **ficou**; a docstring dizia "para os outros cartões e o comparar", acertada |
+| `TelaConferir._cartoes_prontos` (`ui/tela_conferir.py`) | ninguém (o sinal `cartoes_prontos` do gerenciador não está ligado a ela; só os dois testes acima o ligam a funções deles) | **saiu** |
+| e o que só `_cartoes_prontos` usava: `_chave_dos_cartoes`, `_cartoes_a_pintar`, `_cartao_pb_pelo_misto` | ninguém mais | **saíram** |
+| os desvios dos cartões que a ordem de 15/12 mandou tirar "se ficarem sem uso": `_cartao_sem_fundo`, `_cartao_do_misto`, e as resoluções deles `DPI_CARTAO_SEM_FUNDO` e `DPI_CARTAO_DO_MISTO` | ninguém (os dois testes que importavam as resoluções foram acertados no item 1) | **saíram** |
+
+Saíram 116 linhas de `ui/tela_conferir.py`. O comentário de `ui/tarefas.py` sobre o pool dos cartões já dizia que ele só
+serve a `pedir_cartoes`: continua verdade. Testes rodados no PC depois (um arquivo por vez):
+`test_cartoes_e_previas` 2, `test_cartoes_seguem_as_caixinhas` 5, `test_girar_cartoes_e_previas` 23,
+`test_decisoes_fundo_tirado` 21, `test_misto_consertos` 25: todos passam.
 
 ---
 

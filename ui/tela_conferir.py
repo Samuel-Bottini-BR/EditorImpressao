@@ -388,24 +388,6 @@ FRASES_DA_LIMPEZA = {
 # simples. Seguro mudar (so nitidez do cartao; o desenho nao muda).
 DPI_AMOSTRA_DOS_CARTOES = 70
 
-# Item 1.1: resolucao do cartao "Tirar o fundo". A mesma da amostra dos outros
-# cartoes (_imagem_sem_filtro). Ele e desenhado pelo caminho do programa
-# (core/camadas.py, na folha inteira), numa tarefa de previa; a decisao do
-# core/camadas.py nao depende da resolucao, entao o cartao mostra o mesmo que
-# a pagina vai ter. Seguro mudar (so tempo e nitidez do cartao).
-DPI_CARTAO_SEM_FUNDO = 70
-
-# Modo Misto (bug Misto 2 do verificador, 05/10/2026): com "Só as letras"
-# valendo na página, o cartão "Preto e branco" é a página desenhada pelo
-# caminho do programa (core.pipeline.renderizar_com_filtro, com o Misto), e
-# não o filtro puro na amostra - senão ele mostra a gravura em preto e branco
-# e a página sai com ela em cor. Na resolução da prévia "Rápida", e não na
-# dos outros cartões: o leitor de texto (opções A e C) guarda as linhas por
-# nitidez (core.linhas_do_texto._serve), e achadas aqui servem para a prévia
-# e o PDF (a 70 DPI a prévia acharia de novo, mais 1 a 2,5 s). Seguro mudar
-# (só tempo e nitidez do cartão).
-DPI_CARTAO_DO_MISTO = DPI_PREVIA
-
 
 def protegido(metodo):
     """Nenhuma acao de botão pode fechar a janela (regra 3.3).
@@ -5022,104 +5004,6 @@ class TelaConferir(QWidget):
         self._vezes_das_margens += 1
         self.atualizar()
 
-    def _chave_dos_cartoes(self) -> str:
-        """Tudo de que os cartoes da pagina da vez dependem: o giro, a divisao,
-        o corte, o angulo, as opcoes do livro e os tres ajustes - a mesma
-        chave das previas (GerenciadorPrevias.chave), com um filtro fixo no
-        lugar do da pagina (os cartoes sao os OUTROS filtros).
-
-        D1 do verificador (06/10/2026): a chave de antes era so a pagina e os
-        tres ajustes; girar a folha com a aba Filtro aberta reaproveitava os
-        cartoes do giro de antes. Arriscado: tirar daqui o que muda a amostra
-        (o cartao fica com a imagem de antes)."""
-        assert self.previas is not None
-        return self.previas.chave(self.indice_pagina, DPI_AMOSTRA_DOS_CARTOES, "cartoes")
-
-    def _cartao_sem_fundo(self, img: np.ndarray | None = None) -> None:
-        """Item 1.1: poe no cartão "Tirar o fundo" a página sem o fundo.
-
-        `img` e a previa que acabou de chegar (de _previa_chegou); sem ela,
-        pega do cache do GerenciadorPrevias ou pede (e mostra
-        "preparando..." ate chegar). E o resultado de verdade: uma pagina que
-        o core/camadas.py deixa intacta aparece como veio, igual ao Original.
-        """
-        from core.pdf_io import limitar_altura
-
-        cartao = self.cartoes.get(TIRAR_FUNDO)
-        if cartao is None or self.previas is None:
-            return
-        if img is None:
-            img = self.previas.pegar_com_filtro(
-                self.indice_pagina, DPI_CARTAO_SEM_FUNDO, TIRAR_FUNDO)
-        cartao.definir_amostra(None if img is None else limitar_altura(img, 260))
-
-    def _cartao_pb_pelo_misto(self, pagina) -> bool:
-        """O cartão "Preto e branco" desta página tem de mostrar o Misto?
-        Sim quando ela NÃO está no Preto e branco (no Preto e branco, o cartão
-        dele é a própria prévia, que já passa pelo Misto) e, escolhendo-o, ela
-        sairia pelo "Só as letras" (dela ou do livro, com "Limpar a folha"):
-        a mesma conta de core.pipeline._filtrar. Barato (só lê campos)."""
-        assert self.projeto is not None
-        return bool(PRETO_E_BRANCO in self.cartoes
-                    and pagina.filtro != PRETO_E_BRANCO
-                    and self.projeto.limpar
-                    and misto.opcoes_da_pagina(self.projeto, pagina) is not None)
-
-    def _cartoes_a_pintar(self, chaves: list[str], pagina) -> list[str]:
-        """Os cartões que recebem a amostra com o filtro puro: todos menos o
-        "Preto e branco" quando ele vem do Misto (_cartao_pb_pelo_misto)."""
-        if self._cartao_pb_pelo_misto(pagina):
-            return [c for c in chaves if c != PRETO_E_BRANCO]
-        return list(chaves)
-
-    def _cartao_do_misto(self, img: np.ndarray | None = None) -> None:
-        """Bug Misto 2 (05/10/2026): põe no cartão "Preto e branco" a página
-        como ela vai sair escolhendo o Preto e branco, com o "Só as letras"
-        (core.pipeline.renderizar_com_filtro numa cópia da página: o Misto,
-        a gravura e o leitor de texto, numa tarefa de prévia - a tela não
-        espera). `img` é a que acabou de chegar (_previa_chegou); sem ela,
-        pega do cache do GerenciadorPrevias ou pede (e o cartão fica em
-        "preparando..." até chegar). Mesmo jeito do _cartao_sem_fundo."""
-        from core.pdf_io import limitar_altura
-
-        cartao = self.cartoes.get(PRETO_E_BRANCO)
-        if cartao is None or self.previas is None:
-            return
-        if img is None:
-            img = self.previas.pegar_com_filtro(
-                self.indice_pagina, DPI_CARTAO_DO_MISTO, PRETO_E_BRANCO)
-        cartao.definir_amostra(None if img is None else limitar_altura(img, 260))
-
-    @protegido
-    def _cartoes_prontos(self, indice: int, resultados: dict, chave=None) -> None:
-        """Os cartões calculados em segundo plano chegaram.
-
-        Se o usuário já virou a página nesse meio tempo, descarta - senão
-        pinta e guarda no cache, para não recalcular ao voltar para cá.
-
-        chave: a de _chave_dos_cartoes no momento do pedido. Se a página
-        mudou desde então (girou, mudou o corte ou um ajuste), o resultado é
-        de um estado que já passou e é descartado: o pedido do estado novo
-        já foi feito (D1, 06/10/2026). None (quem chama sem chave): vale
-        para o estado de agora, como antes.
-        """
-        if self.projeto is None or indice != self.indice_pagina or self.previas is None:
-            return
-        atual = self._chave_dos_cartoes()
-        if chave is not None and chave != atual:
-            return
-        pagina = self.projeto.paginas[self.indice_pagina]
-        self._cartoes_cache_chave = atual
-        self._cartoes_cache = resultados
-        # o "Preto e branco" puro nao vai para o cartao quando ele vem do
-        # Misto (_cartao_do_misto); continua no cache e no aviso abaixo
-        a_pintar = self._cartoes_a_pintar(list(resultados), pagina)
-        for chave, amostra in resultados.items():
-            if chave in self.cartoes and chave in a_pintar:
-                self.cartoes[chave].definir_amostra(self._como_sai_no_pdf(amostra))
-
-        self._conferir_qualidade_do_preto_e_branco(pagina, resultados)
-
     def _conferir_qualidade_do_preto_e_branco(self, pagina, resultados: dict) -> None:
         """Problema 5.4 do plano: aponta sozinho páginas que podem ter saído
         erradas, comparando o resultado com o original - em vez do Samuel
@@ -5159,8 +5043,15 @@ class TelaConferir(QWidget):
             self._atualizar_contador()
 
     def _imagem_sem_filtro(self, dpi: int = DPI_AMOSTRA_DOS_CARTOES) -> np.ndarray | None:
-        """Versao pequena e sem filtro da página atual, para os outros cartoes
-        (e, em `dpi` maior, para o "comparar" da tela grande: TelaAmpliada).
+        """Versao pequena e sem filtro da página atual.
+
+        SEM USO NO PROGRAMA desde a segunda parte do motor da prévia (15/12/2026,
+        D-1041): os cartões, as figurinhas e o "comparar" do "Ver de perto" passaram
+        a ser a página do PDF (GerenciadorPrevias.pegar_com_filtro). Fica porque
+        testes antigos fora da ordem de 21/12/2026 ainda a chamam
+        (tests/test_decisoes_fundo_tirado.py, tests/test_girar_cartoes_e_previas.py)
+        e o script teste_medidor.py; apagar junto com eles. Antes era a base dos
+        outros cartões e, em `dpi` maior, do "comparar" da tela grande.
 
         A folha vem COMO VEIO NO PDF (girada=False): o preparar_metade é que
         a gira, divide, corta e endireita. D1 do verificador (06/10/2026):
