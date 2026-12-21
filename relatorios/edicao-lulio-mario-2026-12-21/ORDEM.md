@@ -242,3 +242,5 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; os dois PDFs na Área de Trabalho do
 Samuel; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo
 `edicao-lulio-mario-2026-12-21`.
+
+**Pode:** 21/12/2026 — D-1100 — texto cc42bdb93b68 — selo 7d81dda51b21
