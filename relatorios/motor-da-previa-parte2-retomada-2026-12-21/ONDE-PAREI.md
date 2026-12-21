@@ -10,7 +10,7 @@ ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 1
 
 - [x] 0. Conferir a cópia (resultado logo abaixo).
 - [x] 1. Os 14 testes dos grupos A, B e C (D-1081).
-- [ ] 2. Os 6 testes do grupo E (D-1080), e o dos dois caminhos.
+- [x] 2. Os 6 testes do grupo E (D-1080), e o dos dois caminhos.
 - [ ] 3. Os 3 testes do grupo D (D-1082).
 - [ ] 4. O código sem uso.
 - [ ] 5. Medir depois.
@@ -82,6 +82,42 @@ teste também usa: os dois lados mudavam juntos. Ficou registrado, e o M8b, só 
 **Ressalva do A9:** a página do livro de teste dele é texto preto em papel branco; ali o "Só as letras" (com "fora do
 texto: tudo") dá a mesma imagem que o Preto e branco puro, ponto por ponto. Então o A9 não acusa a falta do "Só as
 letras": quem acusa é o B1, que olha o caminho do desenho. O A9 acusa o desenho pequeno (M1) e a tela travada (M12).
+
+### Item 2: os testes do grupo E (D-1080) e o dos dois caminhos
+
+**O que mudou** (as 3 funções da lista; com os parâmetros, 7 variações):
+`test_decisoes_gravura_a_mao::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada`,
+`test_decisoes_gravura_a_mao::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas` (todas, daqui em diante) e
+`test_decisoes_quadrados_brancos::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas` (todas e daqui em diante, no
+Melhorar e no Mágico pro). Antes cobravam "nada procurado antes de escolher"; com os cartões sendo a página do PDF, a
+página aberta é procurada pelas figurinhas, numa cópia (D-1080). Agora cobram as três coisas da ordem:
+1. **só a página aberta é procurada antes da escolha**: depois de os cartões terminarem, a lista das páginas
+   procuradas só tem a página aberta (ao abrir o livro, a 1; ao passar para a 2, só a 2; no teste "a", ao andar pelas
+   páginas 2, 3 e 1, cada uma só enquanto está aberta);
+2. **a página de verdade continua sem marca até a escolha**: nenhuma página tem marcação antes de escolher o filtro
+   (e, no "a", as páginas 2 e 3 continuam sem marcação no fim);
+3. **depois do "aplicar em", só as alcançadas são procuradas**: a lista é zerada logo antes do clique, e o que for
+   procurado depois (o clique, os cartões e o PDF) fica dentro das alcançadas; no "daqui em diante" a página 1 continua
+   no Original e sem marcação.
+O teste espera os cartões terminarem antes de cada conferência (`_assentar` de `tests/test_motor_da_previa_parte2.py`:
+nada pedido nem sendo feito, por várias voltas seguidas), para não depender da hora em que eles terminam.
+
+**Teste novo dos dois caminhos:** `tests/test_motor_da_previa_parte2.py::test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem`.
+A fila da tela (`GerenciadorPrevias.pegar` e `pegar_com_filtro`, que rodam `_TarefaPrevia`) e
+`core/pipeline.desenhar_para_mostrar` dão a mesma imagem, ponto por ponto: a página como está (Melhorar) na resolução
+da página grande, e com outro filtro: Preto e branco a 150, Mágico pro a 70, Original a 110. Não leva o nome "tem que
+barrar": não conserta defeito, é uma guarda (no código de partida `desenhar_para_mostrar` nem existia).
+
+**10 vezes seguidas no PC** (as 7 variações juntas, `_tmp/grupo_e_10_vezes.log`, rodando junto com as mutações do
+item 1, com o PC carregado): 10 de 10, "7 passed" em cada volta (45 a 56 s).
+
+**Cada um acusa o defeito** (`parte2/mutacoes-item2.txt`; sem mutação, todos passam na cópia):
+
+| defeito posto | o que falhou |
+|---|---|
+| E1, os cartões pedem também a página seguinte no Preto e branco | os 3: "antes de escolher, procurou fora da página aberta: [0, 0, 0, 1]" |
+| E2, o desenho dos cartões usa a página de verdade e deixa nela a marcação | o "a": "a página ficou marcada antes de escolher o filtro"; os dois "aplicar em": "uma página ficou marcada antes de escolher o filtro" |
+| E3, a fila diminui duas vezes (no PDF, depois para o dobro, depois para a tela) | o dos dois caminhos: "Mágico pro a 70: a fila deu outra imagem que desenhar_para_mostrar" |
 
 ---
 

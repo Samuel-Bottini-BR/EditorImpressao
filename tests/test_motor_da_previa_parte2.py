@@ -494,3 +494,51 @@ def test_tem_que_barrar_a_pagina_da_vez_com_outro_filtro_nao_sai_da_memoria_ao_c
         assert previas.ja_pronta(0, previas.dpi_da_tela) is not None, "a página grande da vez saiu da memória"
     finally:
         previas.parar()
+
+
+# --- os dois caminhos do desenho: a fila da tela e desenhar_para_mostrar ---------------------------------------------
+
+def test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem(app, pdf):  # noqa: F811
+    """A fila da tela (ui/tarefas._TarefaPrevia, pedida por GerenciadorPrevias.pegar e pegar_com_filtro) chama o desenho
+    e a redução com os nomes do arquivo dela, em vez de chamar core/pipeline.desenhar_para_mostrar (a ordem de
+    21/12/2026, "Todas as cópias conhecidas": testes antigos trocam o desenho por esses nomes, então fica como está). Este
+    teste cobra que os dois caminhos dão a MESMA imagem, ponto por ponto: a página como está (a página grande) e a página
+    com outro filtro (os cartões, a tela cheia, o "comparar"), em duas resoluções de tela. Se um dos dois mudar a conta
+    (desenhar noutra resolução, diminuir duas vezes, outra cópia da página), este teste acusa.
+
+    Como: primeiro a fila desenha e põe na página de verdade o que o desenho anotou (a geometria, a marcação); depois o
+    teste desenha numa cópia do livro assim, por desenhar_para_mostrar, e compara."""
+    from core.pdf_io import abrir_pdf
+    from core.pipeline import desenhar_para_mostrar
+    from tests.test_motor_da_previa import _projeto
+    from ui.tarefas import GerenciadorPrevias
+
+    projeto = _projeto(pdf, MELHORAR)
+    previas = GerenciadorPrevias(pdf, projeto)
+    pedidos = [(None, previas.dpi_da_tela), (PRETO_E_BRANCO, 150), (MAGICO_PRO, 70), (ORIGINAL, 110)]
+    da_fila = {}
+    try:
+        previas.olhar(0)
+        for filtro, dpi in pedidos:
+            if filtro is None:
+                pegar = (lambda d=dpi: previas.pegar(0, d))
+            else:
+                pegar = (lambda f=filtro, d=dpi: previas.pegar_com_filtro(0, d, f))
+            _esperar(lambda p=pegar: p() is not None, f"a fila: {filtro or 'a página como está'} a {dpi}")
+            da_fila[(filtro, dpi)] = pegar().copy()
+    finally:
+        previas.parar()
+    copia = copy.deepcopy(projeto)
+    doc = abrir_pdf(pdf)
+    try:
+        erros = []
+        for (filtro, dpi), img in da_fila.items():
+            direto, _ = desenhar_para_mostrar(doc, copia, copia.paginas[0], dpi, filtro)
+            nome = NOMES_AMIGAVEIS[filtro] if filtro else "a página como está"
+            if img.shape != direto.shape or not np.array_equal(img, direto):
+                erros.append(f"{nome} a {dpi}: a fila deu outra imagem que desenhar_para_mostrar "
+                             f"({img.shape} e {direto.shape})")
+    finally:
+        doc.close()
+    assert not erros, "\n".join(erros)
+
