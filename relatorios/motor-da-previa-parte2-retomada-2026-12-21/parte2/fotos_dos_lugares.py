@@ -77,7 +77,9 @@ def foto(pares: list[tuple[str, np.ndarray, np.ndarray]], titulo: str, legenda: 
         bloco[40:40 + altura, lado[0].shape[1] + 30:] = lado[1]
         blocos.append((bloco, nome, media, fora, lado[0].shape[1]))
     largura = sum(b[0].shape[1] for b in blocos) + 40 * (len(blocos) + 1)
-    tela_toda = Image.new("RGB", (max(largura, 1400), altura + 90 + 150), "white")
+    medida = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    texto = max(medida.textlength(titulo, font=_fonte(30)), medida.textlength(legenda, font=_fonte(20)))
+    tela_toda = Image.new("RGB", (int(max(largura, 1400, texto + 80)), altura + 90 + 150), "white")
     desenho = ImageDraw.Draw(tela_toda)
     desenho.text((40, 15), titulo, fill=(20, 20, 20), font=_fonte(30))
     desenho.text((40, 60), legenda, fill=(60, 60, 60), font=_fonte(20))

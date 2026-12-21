@@ -1,0 +1,528 @@
+{
+ "palatino_p066": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Preto e branco",
+  "fotos": {
+   "palatino_p066-11-12-o-depois-do-automatico.png": [
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1103,
+      751
+     ]
+    },
+    {
+     "o que": "a tela cheia",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1103,
+      751
+     ]
+    }
+   ],
+   "palatino_p066-13-o-comparar-do-automatico.png": [
+    {
+     "o que": "como está no livro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1325,
+      868
+     ]
+    },
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1103,
+      751
+     ]
+    }
+   ],
+   "palatino_p066-14-o-caderno.png": [
+    {
+     "o que": "a frente",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1103,
+      1502
+     ]
+    }
+   ],
+   "palatino_p066-06-07-os-cartoes-do-filtro.png": [
+    {
+     "o que": "Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      429,
+      292
+     ]
+    },
+    {
+     "o que": "Preto e branco",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      429,
+      292
+     ]
+    },
+    {
+     "o que": "Melhorar",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      429,
+      292
+     ]
+    },
+    {
+     "o que": "Mágico pro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      429,
+      292
+     ]
+    },
+    {
+     "o que": "Tirar o fundo",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      429,
+      292
+     ]
+    }
+   ],
+   "palatino_p066-08-filtros-em-tela-cheia.png": [
+    {
+     "o que": "a página grande",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      920,
+      626
+     ]
+    }
+   ],
+   "palatino_p066-09-ver-de-perto.png": [
+    {
+     "o que": "a página",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1349,
+      917
+     ]
+    }
+   ],
+   "palatino_p066-10-o-comparar-do-ver-de-perto.png": [
+    {
+     "o que": "o Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1349,
+      917
+     ]
+    }
+   ]
+  }
+ },
+ "palatino_p067": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Preto e branco",
+  "fotos": {
+   "palatino_p067-11-12-o-depois-do-automatico.png": [
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1102,
+      754
+     ]
+    },
+    {
+     "o que": "a tela cheia",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1102,
+      754
+     ]
+    }
+   ],
+   "palatino_p067-13-o-comparar-do-automatico.png": [
+    {
+     "o que": "como está no livro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1325,
+      868
+     ]
+    },
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1102,
+      754
+     ]
+    }
+   ],
+   "palatino_p067-14-o-caderno.png": [
+    {
+     "o que": "a frente",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1102,
+      1508
+     ]
+    }
+   ],
+   "palatino_p067-06-07-os-cartoes-do-filtro.png": [
+    {
+     "o que": "Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      428,
+      293
+     ]
+    },
+    {
+     "o que": "Preto e branco",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      428,
+      293
+     ]
+    },
+    {
+     "o que": "Melhorar",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      428,
+      293
+     ]
+    },
+    {
+     "o que": "Mágico pro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      428,
+      293
+     ]
+    },
+    {
+     "o que": "Tirar o fundo",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      428,
+      293
+     ]
+    }
+   ],
+   "palatino_p067-08-filtros-em-tela-cheia.png": [
+    {
+     "o que": "a página grande",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      918,
+      628
+     ]
+    }
+   ],
+   "palatino_p067-09-ver-de-perto.png": [
+    {
+     "o que": "a página",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1346,
+      922
+     ]
+    }
+   ],
+   "palatino_p067-10-o-comparar-do-ver-de-perto.png": [
+    {
+     "o que": "o Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1346,
+      922
+     ]
+    }
+   ]
+  }
+ },
+ "escola_p035": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Mágico pro",
+  "fotos": {
+   "escola_p035-11-12-o-depois-do-automatico.png": [
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1779,
+      1162
+     ]
+    },
+    {
+     "o que": "a tela cheia",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1779,
+      1162
+     ]
+    }
+   ],
+   "escola_p035-13-o-comparar-do-automatico.png": [
+    {
+     "o que": "como está no livro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1888,
+      1365
+     ]
+    },
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1779,
+      1162
+     ]
+    }
+   ],
+   "escola_p035-14-o-caderno.png": [
+    {
+     "o que": "a frente",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1779,
+      2324
+     ]
+    }
+   ],
+   "escola_p035-06-07-os-cartoes-do-filtro.png": [
+    {
+     "o que": "Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      692,
+      452
+     ]
+    },
+    {
+     "o que": "Preto e branco",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      692,
+      452
+     ]
+    },
+    {
+     "o que": "Melhorar",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      692,
+      452
+     ]
+    },
+    {
+     "o que": "Mágico pro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      692,
+      452
+     ]
+    }
+   ],
+   "escola_p035-08-filtros-em-tela-cheia.png": [
+    {
+     "o que": "a página grande",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1482,
+      968
+     ]
+    }
+   ],
+   "escola_p035-09-ver-de-perto.png": [
+    {
+     "o que": "a página",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2174,
+      1420
+     ]
+    }
+   ],
+   "escola_p035-10-o-comparar-do-ver-de-perto.png": [
+    {
+     "o que": "o Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2174,
+      1420
+     ]
+    }
+   ]
+  }
+ },
+ "graduale_p221": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Preto e branco",
+  "fotos": {
+   "graduale_p221-11-12-o-depois-do-automatico.png": [
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      3260,
+      2313
+     ]
+    },
+    {
+     "o que": "a tela cheia",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      3260,
+      2313
+     ]
+    }
+   ],
+   "graduale_p221-13-o-comparar-do-automatico.png": [
+    {
+     "o que": "como está no livro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      3379,
+      2402
+     ]
+    },
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      3260,
+      2313
+     ]
+    }
+   ],
+   "graduale_p221-14-o-caderno.png": [
+    {
+     "o que": "a frente",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1691,
+      2400
+     ]
+    }
+   ],
+   "graduale_p221-06-07-os-cartoes-do-filtro.png": [
+    {
+     "o que": "Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1268,
+      900
+     ]
+    },
+    {
+     "o que": "Preto e branco",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1268,
+      900
+     ]
+    },
+    {
+     "o que": "Melhorar",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1268,
+      900
+     ]
+    },
+    {
+     "o que": "Mágico pro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1268,
+      900
+     ]
+    }
+   ],
+   "graduale_p221-08-filtros-em-tela-cheia.png": [
+    {
+     "o que": "a página grande",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2717,
+      1928
+     ]
+    }
+   ],
+   "graduale_p221-09-ver-de-perto.png": [
+    {
+     "o que": "a página",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      3985,
+      2827
+     ]
+    }
+   ],
+   "graduale_p221-10-o-comparar-do-ver-de-perto.png": [
+    {
+     "o que": "o Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      3985,
+      2827
+     ]
+    }
+   ]
+  }
+ }
+}
