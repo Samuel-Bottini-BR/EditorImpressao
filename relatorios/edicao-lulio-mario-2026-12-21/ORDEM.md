@@ -73,15 +73,15 @@ Todos estão na Lista de bugs do plano, nas datas 15/12 e 21/12.
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/prints/` — os prints dos problemas e as comparações de legibilidade
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/programas/` — os programas que pilotam a janela e comparam as páginas
-- `novo:_tmp/` — as cópias dos livros, os projetos e os PDFs de trabalho (fora do git)
+- `novo:saida_teste/` — as cópias dos livros, os projetos e os PDFs de trabalho (fora do git)
 
 ## Não pode mexer
 1. **O programa.** Nenhuma linha de nenhum arquivo do programa. Você usa e anota; não conserta.
-2. **Os livros e a lista do Samuel.** Os PDFs de entrada e a planilha só se leem: copie os dois livros para `_tmp/` da sua
+2. **Os livros e a lista do Samuel.** Os PDFs de entrada e a planilha só se leem: copie os dois livros para `saida_teste/` da sua
    cópia e trabalhe nas cópias. Não grave nada em `D:\Livros para editar\`, nem na pasta da lista, nem na pasta
    `Biblioteca Digital`.
 3. **Os dados do programa do Samuel.** O programa roda com a pasta de dados separada (a variável `LOCALAPPDATA` apontando para
-   uma pasta em `_tmp/`), nunca na `%LOCALAPPDATA%\EditorImpressao` de verdade.
+   uma pasta em `saida_teste/`), nunca na `%LOCALAPPDATA%\EditorImpressao` de verdade.
 4. **A tela do Samuel.** Ele está usando o computador. A janela fica escondida (`QT_QPA_PLATFORM=offscreen`), pilotada como a
    skill `tela-do-programa` ensina, e os prints saem da própria janela. Nenhuma janela, caixa ou aviso na tela dele. Só feche
    o que você mesmo abriu, pelo identificador do seu próprio processo.
@@ -195,7 +195,7 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
      scan), diga o que o programa tem de fazer com ele, se tiver.
      Depois confira os dois livros desta rodada: a gerente sugeriu LUL-014 e MFS-029 (scans). Se a classificação mostrar que
      outro livro de cada autor representa melhor o tipo mais comum daquele autor, troque, e escreva o porquê no diário.
-     Então: copie os dois livros para `_tmp/`, com a pasta de dados separada. Abra cada um no programa (escondido) e olhe todas
+     Então: copie os dois livros para `saida_teste/`, com a pasta de dados separada. Abra cada um no programa (escondido) e olhe todas
      as páginas uma vez. Anote como é cada livro: folhas deitadas ou de pé; duas páginas por folha ou uma; papel amarelado,
      manchas, letra fina, gravuras, notas pequenas; e páginas que não vão para impressão (capa de fora, lombada).
      Está pronto quando: `tipos-de-pdf.md` existe, e o ONDE-PAREI descreve os dois livros da rodada, com um print da tira de
@@ -236,11 +236,9 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
   o programa como o Kaique e edita dois livros, um do Lúlio e um do Mário Ferreira, do tipo mais comum de cada autor, até o
   PDF, decidindo com base no estudo e anotando cada decisão. Anota cada problema com print, mostra o original ao lado do final
   para você julgar a legibilidade, e escreve as notas para a skill (versão 1), organizadas por tipo. Não conserta nada.
-- **Sim do Samuel:** D-1099
+- **Sim do Samuel:** D-1100
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; os dois PDFs na Área de Trabalho do
 Samuel; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo
 `edicao-lulio-mario-2026-12-21`.
-
-**Pode:** 21/12/2026 — D-1099 — texto a9ff1bd2f732 — selo befd799faf0c
