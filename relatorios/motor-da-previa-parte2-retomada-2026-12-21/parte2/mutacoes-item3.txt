@@ -1,0 +1,32 @@
+## 0. nenhuma: o código como está (todos têm de passar)
+- PASSOU (4 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+    1 passed in 2.83s | 
+- PASSOU (6 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+    1 passed in 3.99s | 
+- PASSOU (3 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+    1 passed in 1.97s | 
+
+## D1. o depois com outro filtro: o depois sai sempre no Preto e branco
+- FALHOU (4 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+    1 failed in 2.62s | E       AssertionError: o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)
+- FALHOU (5 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+    1 failed in 3.37s | E       AssertionError: no Original o depois tinha de ser o antes: o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)
+- FALHOU (4 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+    1 failed in 2.76s | E       AssertionError: apareceu o depois da troca velha (Preto e branco): o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)
+
+## D2. o depois cortado: o depois perde 5% de cada lado e é reposto no tamanho
+- FALHOU (3 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+    1 failed in 2.20s | E       AssertionError: o depois não é o antes a olho: diferença média de 41.42 tons (o limite é 4.0)
+- FALHOU (5 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+    1 failed in 3.00s | E       AssertionError: no Original o depois tinha de ser o antes: o depois não é o antes a olho: diferença média de 41.42 tons (o limite é 4.0)
+- FALHOU (4 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+    1 failed in 2.02s | E       AssertionError: apareceu o depois da troca velha (Preto e branco): o depois não é o antes a olho: diferença média de 41.42 tons (o limite é 4.0)
+
+## D3. o depois de outra página: o depois é o da página anterior do livro (a torta, do mesmo tamanho)
+- FALHOU (3 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+    1 failed in 2.23s | E       AssertionError: o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)
+- FALHOU (4 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+    1 failed in 2.96s | E       AssertionError: no Original o depois tinha de ser o antes: o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)
+- FALHOU (3 s) tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+    1 failed in 2.02s | E       AssertionError: apareceu o depois da troca velha (Preto e branco): o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)
+

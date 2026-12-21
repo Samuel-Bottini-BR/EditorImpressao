@@ -11,7 +11,7 @@ ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 1
 - [x] 0. Conferir a cópia (resultado logo abaixo).
 - [x] 1. Os 14 testes dos grupos A, B e C (D-1081).
 - [x] 2. Os 6 testes do grupo E (D-1080), e o dos dois caminhos.
-- [ ] 3. Os 3 testes do grupo D (D-1082).
+- [x] 3. Os 3 testes do grupo D (D-1082).
 - [ ] 4. O código sem uso.
 - [ ] 5. Medir depois.
 - [ ] 6. Conferir tudo e entregar.
@@ -118,6 +118,42 @@ item 1, com o PC carregado): 10 de 10, "7 passed" em cada volta (45 a 56 s).
 | E1, os cartões pedem também a página seguinte no Preto e branco | os 3: "antes de escolher, procurou fora da página aberta: [0, 0, 0, 1]" |
 | E2, o desenho dos cartões usa a página de verdade e deixa nela a marcação | o "a": "a página ficou marcada antes de escolher o filtro"; os dois "aplicar em": "uma página ficou marcada antes de escolher o filtro" |
 | E3, a fila diminui duas vezes (no PDF, depois para o dobro, depois para a tela) | o dos dois caminhos: "Mágico pro a 70: a fila deu outra imagem que desenhar_para_mostrar" |
+
+### Item 3: os 3 testes do grupo D (D-1082)
+
+**A medida** (`parte2/medir_antes_e_depois.py`, saída em `parte2/antes-e-depois-sem-etapa.json`): as seis páginas da
+ordem, cópias das páginas-gabarito juntas num livro, abertas pelo programa de verdade escondido (JanelaPrincipal.
+abrir_livro, que usa `livro_leve`), a janela do Automático aberta em cada página. Diferença média (tons de 255) entre o
+antes e o depois, na parte comum, e o tamanho:
+
+| página | nenhuma etapa | "Limpar" no Original | tamanhos | defeito: Preto e branco | defeito: cortado 5% | defeito: outra página |
+|---|---|---|---|---|---|---|
+| Palatino 66 | **3,36** | 3,36 | iguais | 60,8 | 38,9 | 35,5 |
+| Palatino 67 | 2,48 | 2,48 | iguais | 59,1 | 32,0 | 41,2 |
+| Siebmacher 9 | 1,39 | 1,39 | iguais | 66,0 | 36,7 | 45,3 |
+| Marial 7 | 2,72 | 2,72 | iguais | 64,9 | 39,9 | 62,8 |
+| Escola 35 | 1,29 | 1,29 | iguais | 43,4 | 28,2 | 63,3 |
+| Graduale 221 | 1,75 | 1,75 | iguais | 67,1 | 27,7 | 40,1 |
+
+Bate com a medida da gerente (Escola 35: 1,29; Palatino 66: 3,36). **O limite: 4,0 tons** (o maior medido, 3,36, mais
+0,64 de folga, escrito ao lado do número no teste), e **o tamanho difere no máximo em 1 ponto** (nas seis páginas, não
+diferiu). Os três defeitos ficam de 27,7 tons para cima nas páginas de verdade: o limite não deixa passar nenhum (a
+ordem: "Pare se o limite que serve para as páginas de verdade deixar passar um desses três defeitos": não deixa).
+
+**O que mudou:** a conta mora num lugar só, `tests/test_motor_da_previa_parte2.antes_e_depois_iguais_a_olho` (com
+`LIMITE_SEM_ETAPA = 4.0` e `LIMITE_DO_TAMANHO = 1`, e o porquê de cada número), e os três testes a chamam onde
+cobravam "iguais ponto por ponto": `test_d577_sem_etapa_marcada_o_depois_e_o_antes`,
+`test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta` (o Original e o desmarcar) e
+`test_d577_resultado_velho_nunca_cobre_o_novo`. O antes do Automático (`antes_da_pagina`) não mudou.
+
+**Passam no PC** (um arquivo, offscreen). **Falham com os três defeitos** (`parte2/mutacoes-item3.txt`), no livro
+sintético dos testes:
+
+| defeito posto em `core/automatico.depois_da_pagina` | os 3 testes |
+|---|---|
+| D1, o depois sai no Preto e branco | falham: "diferença média de 45,53 tons (o limite é 4.0)" |
+| D2, o depois cortado 5% de cada lado e reposto no tamanho | falham: 41,42 tons |
+| D3, o depois de outra página (a anterior, a torta, do mesmo tamanho) | falham: 19,23 tons |
 
 ---
 

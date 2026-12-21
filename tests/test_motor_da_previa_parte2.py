@@ -542,3 +542,36 @@ def test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem(app, pdf):  #
         doc.close()
     assert not erros, "\n".join(erros)
 
+
+# --- o antes e o depois do Automático quando nada muda a página (D-1082) -----------------------------------------------
+
+# O antes do Automático é a folha crua aberta a 180 por polegada (core/automatico.antes_da_pagina, fica como está: D-1082,
+# Samuel 20/12/2026, "a"); o depois é a página do PDF diminuída a 180 (o motor). Quando nada muda a página (nenhuma etapa
+# marcada, ou "Limpar a folha" no Original), os dois são a mesma página A OLHO, mas não ponto por ponto. O limite é a
+# maior diferença média medida nas seis páginas de teste da ordem, com o livro aberto como o programa abre (21/12/2026,
+# relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/antes-e-depois-sem-etapa.json, programa
+# medir_antes_e_depois.py ao lado): 3,36 tons no Palatino 66 (Escola 35: 1,29; Siebmacher 9: 1,39; Graduale 221: 1,75;
+# Palatino 67: 2,48; Marial 7: 2,72), com 0,64 de folga. Os três defeitos que ele tem de barrar, medidos nas mesmas
+# páginas, ficam muito acima: o depois no Preto e branco (43 a 67 tons), cortado 5% (28 a 40) e de outra página (35 a
+# 63). Os dois tamanhos podem diferir em 1 ponto (um é aberto a 180, o outro diminuído a 180); nas seis páginas, não
+# diferiram. Arriscado: subir o limite sem medir de novo (pode deixar passar o depois errado).
+LIMITE_SEM_ETAPA = 4.0          # tons (de 255), diferença média: 3,36 medido + 0,64 de folga
+LIMITE_DO_TAMANHO = 1           # pontos de diferença na altura e na largura
+
+
+def antes_e_depois_iguais_a_olho(antes: np.ndarray, depois: np.ndarray) -> str | None:
+    """None se o depois é o antes a olho (D-1082): os tamanhos diferem no máximo LIMITE_DO_TAMANHO pontos, e a
+    diferença média, na parte comum aos dois (as duas imagens começam no mesmo ponto da folha), não passa de
+    LIMITE_SEM_ETAPA. Senão, a frase que diz a diferença. A mesma conta do programa de medida da ordem
+    (parte2/medir_antes_e_depois.medir)."""
+    if antes is None or depois is None:
+        return "o antes ou o depois não chegou"
+    if (abs(antes.shape[0] - depois.shape[0]) > LIMITE_DO_TAMANHO
+            or abs(antes.shape[1] - depois.shape[1]) > LIMITE_DO_TAMANHO):
+        return f"tamanhos diferentes: antes {antes.shape[:2]}, depois {depois.shape[:2]}"
+    a, d = _bgr(antes), _bgr(depois)
+    altura, largura = min(a.shape[0], d.shape[0]), min(a.shape[1], d.shape[1])
+    media = float(np.abs(a[:altura, :largura].astype(np.int16) - d[:altura, :largura].astype(np.int16)).mean())
+    if media > LIMITE_SEM_ETAPA:
+        return f"o depois não é o antes a olho: diferença média de {media:.2f} tons (o limite é {LIMITE_SEM_ETAPA})"
+    return None

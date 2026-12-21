@@ -200,17 +200,32 @@ def test_d577_a_pagina_da_direita_mostra_o_antes_e_depois_com_a_linha(janela, ap
 def test_d577_sem_etapa_marcada_o_depois_e_o_antes(janela, app, tmp_path):
     """D-577: o "depois" é "como ela vai sair com as etapas e opções marcadas". Livro novo,
     nada marcado: rodar não muda nada, e o depois é igual ao antes (ponto por ponto; a página
-    do livro novo está em Original, então o antes sem filtro é ela mesma)."""
+    do livro novo está em Original, então o antes sem filtro é ela mesma).
+
+    Desde o motor da prévia, segunda parte (D-1082, Samuel 20/12/2026, à pergunta "Você escolhe a A ou a
+    B?": "a"): o antes continua a folha crua aberta a 180 por polegada, e o depois é a página do PDF
+    diminuída a 180. São a mesma página a olho, mas não ponto por ponto: o teste cobra "iguais a olho"
+    (tests/test_motor_da_previa_parte2.antes_e_depois_iguais_a_olho: tamanho no máximo 1 ponto
+    diferente, diferença média abaixo do maior valor medido nas seis páginas de teste, com folga)."""
+    from tests.test_motor_da_previa_parte2 import antes_e_depois_iguais_a_olho
+
     grande = _abrir(janela, app, tmp_path, pagina=2)
     assert not janela.estado_do_automatico.marcadas
     antes, depois = _imagens(grande.antes_e_depois)
-    assert antes.shape == depois.shape and np.array_equal(antes, depois)
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, erro
 
 
 def test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta(janela, app, tmp_path):
     """D-577: "O lado do "depois" muda a cada opção que você marca ou desmarca." Marcar
     "Limpar a folha" em Preto e branco: o papel do depois fica branco (o antes continua
-    amarelado). Trocar para Original: o depois volta a ser o antes. Desmarcar: igual."""
+    amarelado). Trocar para Original: o depois volta a ser o antes. Desmarcar: igual.
+
+    Desde o motor da prévia, segunda parte (D-1082, Samuel 20/12/2026: "a"): "volta a ser o antes" é a
+    olho, não ponto por ponto (tests/test_motor_da_previa_parte2.antes_e_depois_iguais_a_olho; o antes é a
+    folha crua aberta a 180, o depois a página do PDF diminuída a 180)."""
+    from tests.test_motor_da_previa_parte2 import antes_e_depois_iguais_a_olho
+
     grande = _abrir(janela, app, tmp_path, pagina=2)
     painel = grande.antes_e_depois
     _marcar(grande, {A.LIMPAR}, PRETO_E_BRANCO)
@@ -222,14 +237,16 @@ def test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta(janela, app, tmp_
     _esperar(app, painel)
     antes, depois = _imagens(painel)
     # (o livro sintético está todo em Original: o antes, sem filtro, é a página como está)
-    assert np.array_equal(antes, depois), "no Original o depois tinha de ser o antes"
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, f"no Original o depois tinha de ser o antes: {erro}"
     _marcar(grande, {A.LIMPAR}, PRETO_E_BRANCO)
     _esperar(app, painel)
     assert _papel(_imagens(painel)[1]) > 240
     _marcar(grande, set())                         # desmarcar a etapa
     _esperar(app, painel)
     antes, depois = _imagens(painel)
-    assert np.array_equal(antes, depois), "desmarcar não voltou o depois"
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, f"desmarcar não voltou o depois: {erro}"
 
 
 def test_d577_cortar_e_dividir_mudam_o_tamanho_do_depois(janela, app, tmp_path):
@@ -336,7 +353,12 @@ def test_d577_resultado_velho_nunca_cobre_o_novo(janela, app, tmp_path):
     empilhar cálculos; resultado velho não pode aparecer por cima do novo)." Duas trocas
     seguidas, sem esperar: no fim, o depois mostrado é o da ÚLTIMA (Original: igual ao
     antes), nunca o da primeira (Preto e branco); só uma conta roda de cada vez. E um
-    resultado velho que chega depois do novo é jogado fora."""
+    resultado velho que chega depois do novo é jogado fora.
+
+    Desde o motor da prévia, segunda parte (D-1082, Samuel 20/12/2026: "a"): o depois da última troca
+    (Original) é o antes a olho, não ponto por ponto (tests/test_motor_da_previa_parte2.
+    antes_e_depois_iguais_a_olho); o da primeira (Preto e branco) fica muito acima do limite."""
+    from tests.test_motor_da_previa_parte2 import antes_e_depois_iguais_a_olho
     from ui.automatico import _guardiao
 
     grande = _abrir(janela, app, tmp_path, pagina=2)
@@ -357,7 +379,8 @@ def test_d577_resultado_velho_nunca_cobre_o_novo(janela, app, tmp_path):
     assert painel._querida != velha
     _esperar(app, painel)
     antes, depois = _imagens(painel)
-    assert np.array_equal(antes, depois), "apareceu o depois da troca velha (Preto e branco)"
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, f"apareceu o depois da troca velha (Preto e branco): {erro}"
     assert painel._feito == painel._querida
     assert all(n == 0 for n in rodando_juntas), f"duas contas ao mesmo tempo: {rodando_juntas}"
     # um resultado velho que chega agora (a conta da primeira troca) não cobre o novo

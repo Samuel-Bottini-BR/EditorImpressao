@@ -1,0 +1,377 @@
+{
+ "paginas": {
+  "palatino_p066": {
+   "nenhuma etapa": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 3.358,
+    "fora": 0.00854
+   },
+   "defeito: cortado 5% e reposto no tamanho": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 38.941,
+    "fora": 0.30948
+   },
+   "Limpar em Original": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 3.358,
+    "fora": 0.00854
+   },
+   "defeito: Preto e branco": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 60.844,
+    "fora": 0.96956
+   },
+   "defeito: o depois de outra página": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 35.525,
+    "fora": 0.26251
+   }
+  },
+  "palatino_p067": {
+   "nenhuma etapa": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 2.483,
+    "fora": 0.00565
+   },
+   "defeito: cortado 5% e reposto no tamanho": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 31.999,
+    "fora": 0.23142
+   },
+   "Limpar em Original": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 2.483,
+    "fora": 0.00565
+   },
+   "defeito: Preto e branco": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 59.112,
+    "fora": 0.96072
+   },
+   "defeito: o depois de outra página": {
+    "antes": [
+     1325,
+     868
+    ],
+    "depois": [
+     770,
+     995
+    ],
+    "media": 41.221,
+    "fora": 0.29716
+   }
+  },
+  "siebmacher_p009": {
+   "nenhuma etapa": {
+    "antes": [
+     770,
+     995
+    ],
+    "depois": [
+     770,
+     995
+    ],
+    "media": 1.385,
+    "fora": 0.0
+   },
+   "defeito: cortado 5% e reposto no tamanho": {
+    "antes": [
+     770,
+     995
+    ],
+    "depois": [
+     770,
+     995
+    ],
+    "media": 36.674,
+    "fora": 0.29318
+   },
+   "Limpar em Original": {
+    "antes": [
+     770,
+     995
+    ],
+    "depois": [
+     770,
+     995
+    ],
+    "media": 1.385,
+    "fora": 0.0
+   },
+   "defeito: Preto e branco": {
+    "antes": [
+     770,
+     995
+    ],
+    "depois": [
+     770,
+     995
+    ],
+    "media": 65.951,
+    "fora": 0.91573
+   },
+   "defeito: o depois de outra página": {
+    "antes": [
+     770,
+     995
+    ],
+    "depois": [
+     2343,
+     1785
+    ],
+    "media": 45.291,
+    "fora": 0.35259
+   }
+  },
+  "marial_p007": {
+   "nenhuma etapa": {
+    "antes": [
+     2343,
+     1785
+    ],
+    "depois": [
+     2343,
+     1785
+    ],
+    "media": 2.721,
+    "fora": 0.00418
+   },
+   "defeito: cortado 5% e reposto no tamanho": {
+    "antes": [
+     2343,
+     1785
+    ],
+    "depois": [
+     2343,
+     1785
+    ],
+    "media": 39.946,
+    "fora": 0.31586
+   },
+   "Limpar em Original": {
+    "antes": [
+     2343,
+     1785
+    ],
+    "depois": [
+     2343,
+     1785
+    ],
+    "media": 2.721,
+    "fora": 0.00418
+   },
+   "defeito: Preto e branco": {
+    "antes": [
+     2343,
+     1785
+    ],
+    "depois": [
+     2343,
+     1785
+    ],
+    "media": 64.862,
+    "fora": 0.9582
+   },
+   "defeito: o depois de outra página": {
+    "antes": [
+     2343,
+     1785
+    ],
+    "depois": [
+     1888,
+     1365
+    ],
+    "media": 62.78,
+    "fora": 0.71489
+   }
+  },
+  "escola_p035": {
+   "nenhuma etapa": {
+    "antes": [
+     1888,
+     1365
+    ],
+    "depois": [
+     1888,
+     1365
+    ],
+    "media": 1.289,
+    "fora": 0.00202
+   },
+   "defeito: cortado 5% e reposto no tamanho": {
+    "antes": [
+     1888,
+     1365
+    ],
+    "depois": [
+     1888,
+     1365
+    ],
+    "media": 28.204,
+    "fora": 0.25109
+   },
+   "Limpar em Original": {
+    "antes": [
+     1888,
+     1365
+    ],
+    "depois": [
+     1888,
+     1365
+    ],
+    "media": 1.289,
+    "fora": 0.00202
+   },
+   "defeito: Preto e branco": {
+    "antes": [
+     1888,
+     1365
+    ],
+    "depois": [
+     1888,
+     1365
+    ],
+    "media": 43.435,
+    "fora": 0.33415
+   },
+   "defeito: o depois de outra página": {
+    "antes": [
+     1888,
+     1365
+    ],
+    "depois": [
+     3379,
+     2402
+    ],
+    "media": 63.338,
+    "fora": 0.72506
+   }
+  },
+  "graduale_p221": {
+   "nenhuma etapa": {
+    "antes": [
+     3379,
+     2402
+    ],
+    "depois": [
+     3379,
+     2402
+    ],
+    "media": 1.751,
+    "fora": 0.0
+   },
+   "defeito: cortado 5% e reposto no tamanho": {
+    "antes": [
+     3379,
+     2402
+    ],
+    "depois": [
+     3379,
+     2402
+    ],
+    "media": 27.724,
+    "fora": 0.26438
+   },
+   "Limpar em Original": {
+    "antes": [
+     3379,
+     2402
+    ],
+    "depois": [
+     3379,
+     2402
+    ],
+    "media": 1.751,
+    "fora": 0.0
+   },
+   "defeito: Preto e branco": {
+    "antes": [
+     3379,
+     2402
+    ],
+    "depois": [
+     3379,
+     2402
+    ],
+    "media": 67.079,
+    "fora": 0.9949
+   },
+   "defeito: o depois de outra página": {
+    "antes": [
+     3379,
+     2402
+    ],
+    "depois": [
+     1325,
+     868
+    ],
+    "media": 40.12,
+    "fora": 0.36007
+   }
+  }
+ },
+ "como": "O QUE MEDE. A janela grande do Automático (\"A página, antes e depois\", ui/automatico.PaginaAntesEDepois) com o livro\naberto como o programa abre (JanelaPrincipal.abrir_livro, que usa core/automatico.livro_leve: tudo no Original, nenhuma\netapa), em dois casos que os três testes do grupo D usam:\n  1. nenhuma etapa marcada;\n  2. só \"Limpar a folha\" marcada, com o Original escolhido.\nO antes é a folha crua aberta a 180 por polegada (core/automatico.antes_da_pagina, fica como está: D-1082, \"a\"); o depois\né a página do PDF diminuída a 180 (o motor da prévia). A olho são a mesma imagem; ponto por ponto, não."
+}
