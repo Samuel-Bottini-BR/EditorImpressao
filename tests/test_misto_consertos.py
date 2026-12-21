@@ -330,75 +330,145 @@ def _esperar(condicao, segundos: float = 30.0) -> bool:
 
 
 def test_cartao_pb_com_so_as_letras_vem_do_programa(conferir_original, monkeypatch):
-    import numpy as np
+    """Bug Misto 2 (05/10/2026): com "Só as letras" valendo, o cartão "Preto e
+    branco" mostra a página como ela sai escolhendo o Preto e branco, com o
+    "Só as letras" (o Misto), e não o filtro puro.
 
-    from ui.tela_conferir import DPI_CARTAO_DO_MISTO
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): cada cartão é a página do PDF com o
+    filtro dele, desenhada na resolução do PDF e diminuída uma vez a
+    DPI_AMOSTRA_DOS_CARTOES. Antes o cartão vinha de um desvio próprio
+    (pedido a 110 por polegada) e o teste trocava o desenho por uma imagem
+    fixa; agora é o programa de verdade (GerenciadorPrevias), e o teste cobra:
+    (1) o desenho do cartão passou pelo "Só as letras" (core/pipeline.
+    _filtrar_no_misto, espiado sem trocar nada: a função de verdade roda);
+    (2) o cartão é a página do PDF no Preto e branco, diminuída, ponto por
+    ponto; (3) nenhuma imagem posta depois passa por cima dela."""
+    import threading
+
+    from tests.test_decisoes_filtro_automatico import _bgr, _do_pdf_diminuida
+    from tests.test_motor_da_previa_parte2 import _assentar   # espera a tela parar de desenhar
+    from ui.tela_conferir import DPI_AMOSTRA_DOS_CARTOES
 
     tela = conferir_original
-    pedidos: list = []
-    do_programa = np.full((40, 30, 3), 7, np.uint8)
+    projeto = tela.projeto
+    no_misto: list = []
+    de_verdade = pipeline._filtrar_no_misto
 
-    def pegar_com_filtro(indice, dpi, filtro):
-        pedidos.append((indice, dpi, filtro))
-        return do_programa
+    def espiar(projeto_, pagina, *a, **k):
+        no_misto.append((pagina.filtro, threading.current_thread() is threading.main_thread()))
+        return de_verdade(projeto_, pagina, *a, **k)
 
-    monkeypatch.setattr(tela.previas, "pegar_com_filtro", pegar_com_filtro)
-    # a previa da pagina ja chegou (o cartao e pedido depois dela, como o
-    # "Tirar o fundo": para nao disputar a maquina com ela)
-    monkeypatch.setattr(tela.previas, "pegar",
-                        lambda i, d: np.full((40, 30, 3), 128, np.uint8))
+    monkeypatch.setattr(pipeline, "_filtrar_no_misto", espiar)
     postas = _espiar_o_cartao(tela)
-    tela.projeto.misto_so_as_letras = True
+    projeto.misto_so_as_letras = True
     tela.atualizar()
-    assert (0, DPI_CARTAO_DO_MISTO, PRETO_E_BRANCO) in pedidos
-    assert postas and postas[-1] is not None and int(postas[-1].max()) == 7
+    _assentar(tela, lambda: bool(postas) and postas[-1] is not None, "o cartao")
+    assert (PRETO_E_BRANCO, False) in no_misto, f"o cartao nao passou pelo So as letras: {no_misto}"
+    esperado = _do_pdf_diminuida(projeto, projeto.paginas[0], PRETO_E_BRANCO, DPI_AMOSTRA_DOS_CARTOES)
+    import numpy as np
 
-    # a amostra pura que chega depois (_TarefaCartoes) nao passa por cima
-    puro = np.full((40, 30, 3), 200, np.uint8)
-    tela._cartoes_prontos(0, {PRETO_E_BRANCO: puro, ORIGINAL: puro, MELHORAR: puro})
-    assert int(postas[-1].max()) == 7, "o filtro puro apagou o Misto no cartao"
+    assert np.array_equal(_bgr(postas[-1]), esperado), "o cartao nao e a pagina do PDF no Preto e branco"
+    tela.atualizar()
+    _assentar(tela)
+    assert np.array_equal(_bgr(postas[-1]), esperado), "outra imagem passou por cima do cartao"
+    assert projeto.paginas[0].filtro == ORIGINAL, "o cartao nao pode mudar a pagina"
 
 
 def test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro(conferir_original, monkeypatch):
+    """Sem "Só as letras", o cartão "Preto e branco" é o Preto e branco puro,
+    sem o Misto.
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): o cartão é a página do PDF no Preto e
+    branco (sem "Só as letras", ela não passa pelo Misto), diminuída uma vez
+    a DPI_AMOSTRA_DOS_CARTOES, ponto por ponto; e o desenho do cartão não
+    passou pelo "Só as letras" (core/pipeline._filtrar_no_misto, espiado sem
+    trocar nada). Antes o teste trocava o desenho por uma imagem fixa e
+    cobrava a amostra da conta simples."""
     import numpy as np
 
+    from tests.test_decisoes_filtro_automatico import _bgr, _do_pdf_diminuida
+    from tests.test_motor_da_previa_parte2 import _assentar   # espera a tela parar de desenhar
+    from ui.tela_conferir import DPI_AMOSTRA_DOS_CARTOES
+
     tela = conferir_original
-    pedidos: list = []
-    monkeypatch.setattr(tela.previas, "pegar_com_filtro",
-                        lambda i, d, f: pedidos.append(f) or None)
-    monkeypatch.setattr(tela.previas, "pegar",
-                        lambda i, d: __import__("numpy").full((40, 30, 3), 128, "uint8"))
+    projeto = tela.projeto
+    no_misto: list = []
+    de_verdade = pipeline._filtrar_no_misto
+
+    def espiar(projeto_, pagina, *a, **k):
+        no_misto.append(pagina.filtro)
+        return de_verdade(projeto_, pagina, *a, **k)
+
+    monkeypatch.setattr(pipeline, "_filtrar_no_misto", espiar)
     postas = _espiar_o_cartao(tela)
+    assert not projeto.misto_so_as_letras
     tela.atualizar()
-    assert PRETO_E_BRANCO not in pedidos
-    puro = np.full((40, 30, 3), 200, np.uint8)
-    tela._cartoes_prontos(0, {PRETO_E_BRANCO: puro})
-    assert postas[-1] is puro
+    _assentar(tela, lambda: bool(postas) and postas[-1] is not None, "o cartao")
+    assert not no_misto, f"sem So as letras, o cartao passou pelo Misto: {no_misto}"
+    esperado = _do_pdf_diminuida(projeto, projeto.paginas[0], PRETO_E_BRANCO, DPI_AMOSTRA_DOS_CARTOES)
+    assert np.array_equal(_bgr(postas[-1]), esperado), "o cartao nao e a pagina do PDF no Preto e branco"
 
 
 def test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa(conferir_original, monkeypatch):
     """No Preto e branco, o cartao dele e a propria previa (que ja passa pelo
-    Misto): nada de desenhar a pagina duas vezes."""
+    Misto): nada de desenhar a pagina duas vezes.
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): a prévia é a página do PDF; o cartão
+    do filtro da página é ela, em tamanho real, diminuída a
+    DPI_AMOSTRA_DOS_CARTOES (core/motor_da_pagina.diminuir), ponto por ponto,
+    e nenhum desenho "com outro filtro" no Preto e branco é feito para ele
+    (os desenhos que começam são espiados em GerenciadorPrevias._comecar, sem
+    trocar nada). Antes o teste trocava o desenho por imagens fixas e contava
+    os pedidos de um desvio que saiu."""
+    import numpy as np
+
+    from core.motor_da_pagina import diminuir
+    from tests.test_motor_da_previa_parte2 import _assentar   # espera a tela parar de desenhar
+    from ui.tela_conferir import DPI_AMOSTRA_DOS_CARTOES
+
     tela = conferir_original
-    pedidos: list = []
-    monkeypatch.setattr(tela.previas, "pegar_com_filtro",
-                        lambda i, d, f: pedidos.append(f) or None)
-    monkeypatch.setattr(tela.previas, "pegar",
-                        lambda i, d: __import__("numpy").full((40, 30, 3), 128, "uint8"))
+    previas = tela.previas
+    comecados: list = []
+    de_verdade = previas._comecar
+
+    def comecar(pedido):
+        comecados.append((pedido.tipo, pedido.indice, pedido.filtro))
+        return de_verdade(pedido)
+
+    monkeypatch.setattr(previas, "_comecar", comecar)
+    postas = _espiar_o_cartao(tela)
     tela.projeto.misto_so_as_letras = True
     tela.projeto.paginas[0].filtro = PRETO_E_BRANCO
     tela.atualizar()
-    assert PRETO_E_BRANCO not in pedidos
+    _assentar(tela, lambda: bool(postas) and postas[-1] is not None
+              and previas.em_tamanho_real(0, pedir=False) is not None, "o cartao")
+    assert ("com_filtro", 0, PRETO_E_BRANCO) not in comecados, \
+        f"a pagina foi desenhada duas vezes no Preto e branco: {comecados}"
+    real = previas.em_tamanho_real(0, pedir=False)
+    esperado = diminuir(real, tela.projeto.qualidade_dpi, DPI_AMOSTRA_DOS_CARTOES)
+    assert np.array_equal(postas[-1], esperado), "o cartao do Preto e branco nao e a propria pagina"
 
 
 def test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo(conferir_original):
     """De ponta a ponta, com o GerenciadorPrevias de verdade: o pedido nao
     trava a tela (volta na hora, sem imagem) e a imagem chega pelo sinal;
-    e e a mesma que core.pipeline.renderizar_com_filtro da com o Misto."""
+    e e a mesma que core.pipeline.renderizar_com_filtro da com o Misto.
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): a imagem esperada é a página do PDF
+    (renderizar_com_filtro na resolução do PDF) diminuída uma vez a
+    DPI_AMOSTRA_DOS_CARTOES (core/motor_da_pagina.diminuir), ponto por ponto;
+    antes era um desenho a 110 por polegada, reduzido a 260 pontos de altura."""
     import time
 
-    from core.pdf_io import abrir_pdf, limitar_altura
-    from ui.tela_conferir import DPI_CARTAO_DO_MISTO
+    import numpy as np
+
+    from tests.test_decisoes_filtro_automatico import _bgr, _do_pdf_diminuida
+    from tests.test_motor_da_previa_parte2 import _assentar   # espera a tela parar de desenhar
+    from ui.tela_conferir import DPI_AMOSTRA_DOS_CARTOES
 
     tela = conferir_original
     projeto = tela.projeto
@@ -408,17 +478,9 @@ def test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo(conferir_original):
     inicio = time.monotonic()
     tela.atualizar()
     assert time.monotonic() - inicio < 2.0
-    assert _esperar(lambda: postas and postas[-1] is not None), "o cartao nao chegou"
-
-    doc = abrir_pdf(projeto.caminho_entrada)
-    try:
-        esperado, _ = pipeline.renderizar_com_filtro(doc, projeto, projeto.paginas[0],
-                                                     PRETO_E_BRANCO, dpi=DPI_CARTAO_DO_MISTO)
-    finally:
-        doc.close()
-    import numpy as np
-
-    assert np.array_equal(postas[-1], limitar_altura(esperado, 260))
+    _assentar(tela, lambda: bool(postas) and postas[-1] is not None, "o cartao")
+    esperado = _do_pdf_diminuida(projeto, projeto.paginas[0], PRETO_E_BRANCO, DPI_AMOSTRA_DOS_CARTOES)
+    assert np.array_equal(_bgr(postas[-1]), esperado)
     assert projeto.paginas[0].filtro == ORIGINAL, "o cartao nao pode mudar a pagina"
 
 

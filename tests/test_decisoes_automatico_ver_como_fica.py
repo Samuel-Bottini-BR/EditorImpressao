@@ -374,8 +374,16 @@ def test_d577_o_depois_bate_com_o_rodar_de_verdade(janela, app, tmp_path):
     core/pipeline.renderizar_pagina, na mesma resolução). Medida: a fração dos pontos que
     mudam mais de 64 tons. No Preto e branco o próprio programa desenha a mesma página com
     diferença dessa ordem entre a primeira e a segunda vez (a primeira vem reduzida da
-    resolução do PDF; medido 0,08% em 29/10): o limite é 0,5%. Na folha dupla, só dividir
-    (sem filtro): ponto por ponto igual."""
+    resolução do PDF; medido 0,08% em 29/10): o limite era 0,5%. Na folha dupla, só dividir
+    (sem filtro): ponto por ponto igual.
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado pelo Samuel em
+    19/12/2026, D-1081): o depois é a página do PDF (desenhada na resolução do PDF) diminuída
+    uma vez a DPI_DA_PREVIA (core/motor_da_pagina.diminuir) e posta no lugar dela
+    (A.como_sai_na_tela). A página do "Rodar" é desenhada assim também, e as duas têm de ser
+    iguais ponto por ponto, nos dois casos (antes era um desenho a 180 por polegada, com o
+    limite de 0,5% no Preto e branco)."""
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_pagina
     from ui.automatico import DPI_DA_PREVIA
@@ -386,11 +394,13 @@ def test_d577_o_depois_bate_com_o_rodar_de_verdade(janela, app, tmp_path):
         # esquerda; ela é comparada com a primeira página que o "Rodar" desenha dessa folha.
         # Até 04/11 eram as duas páginas do Rodar postas lado a lado (_lado_a_lado); a gerente
         # autorizou a troca só desta conferência (04/11). Na página torta, uma página só: igual.
+        do_pdf = int(projeto.qualidade_dpi)
         doc = abrir_pdf(projeto.caminho_entrada)
         try:
             imagens = []
             for pagina in A.paginas_depois(projeto, folha, metade):
-                img, _ = renderizar_pagina(doc, projeto, pagina, dpi=DPI_DA_PREVIA)
+                img, _ = renderizar_pagina(doc, projeto, pagina, dpi=do_pdf)
+                img = diminuir(img, do_pdf, DPI_DA_PREVIA)
                 imagens.append(A.como_sai_na_tela(img, projeto, pagina, DPI_DA_PREVIA))
             return imagens[0]
         finally:
@@ -410,12 +420,13 @@ def test_d577_o_depois_bate_com_o_rodar_de_verdade(janela, app, tmp_path):
         janela._fechar_a_janela_do_automatico()
         assert janela.rodar_o_automatico(esperar=True, perguntar=False)
         de_verdade = desenhado(janela.projeto, pagina, alvo_folha, alvo_metade)
+        assert previa.shape == de_verdade.shape, f"a prévia tem outro tamanho: {previa.shape} e {de_verdade.shape}"
         medidas[pagina] = _diferenca(previa, de_verdade)
-        if filtro is None:
-            assert np.array_equal(previa, de_verdade), "dividir: a prévia não é a página de verdade"
+        assert np.array_equal(previa, de_verdade), (
+            f"a prévia mente: {medidas[pagina]:.4%} dos pontos diferentes "
+            f"({'dividir' if filtro is None else 'torta, Preto e branco'})")
     print(f"\nD-577: diferença prévia x rodar de verdade: torta P&B {medidas[1]:.4%}, "
           f"folha dupla dividida {medidas[0]:.4%}")
-    assert medidas[1] < 0.005, f"a prévia mente: {medidas[1]:.4%} dos pontos diferentes"
 
 
 def test_d577_folhear_e_zoom_continuam(janela, app, tmp_path):
@@ -733,10 +744,17 @@ def test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado(janel
     direita o depois (Original, escolhido agora na janela), cada uma com o rótulo dela; o zoom
     e a posição andam juntos nas duas (como no "Ver de perto"); folhear continua; apertar de
     novo volta ao antes e depois com a linha. Teste de reversão (§4.7): no código de antes, a
-    tela cheia não tem o botão "comparar"."""
+    tela cheia não tem o botão "comparar".
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado pelo Samuel em
+    19/12/2026, D-1081): a tela da esquerda é a página do PDF como está no livro (desenhada na
+    resolução do PDF) diminuída uma vez a DPI_DA_PREVIA (core/motor_da_pagina.diminuir), e é
+    comparada com ela ponto por ponto (antes, com um desenho a 180 por polegada e o limite de
+    0,5%)."""
     from PySide6.QtCore import QPoint
     from PySide6.QtWidgets import QPushButton
 
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_pagina
     from ui.automatico import DPI_DA_PREVIA
@@ -759,14 +777,15 @@ def test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado(janel
     depois = _imagens(painel)[1]
     # a da esquerda: a página como está no livro, desenhada como no livro
     projeto = janela.projeto
+    do_pdf = int(projeto.qualidade_dpi)
     doc = abrir_pdf(projeto.caminho_entrada)
     try:
         copia = A.copia_para_a_previa(projeto)
-        ref, _ = renderizar_pagina(doc, copia, copia.paginas[1], dpi=DPI_DA_PREVIA)
+        ref, _ = renderizar_pagina(doc, copia, copia.paginas[1], dpi=do_pdf)
     finally:
         doc.close()
-    ref = A.como_sai_na_tela(ref, copia, copia.paginas[1], DPI_DA_PREVIA)
-    assert do_livro.shape == ref.shape and _diferenca(do_livro, ref) < 0.005, \
+    ref = A.como_sai_na_tela(diminuir(ref, do_pdf, DPI_DA_PREVIA), copia, copia.paginas[1], DPI_DA_PREVIA)
+    assert do_livro.shape == ref.shape and np.array_equal(do_livro, ref), \
         "a tela da esquerda não é a página como está no livro"
     assert _papel_mediano(do_livro) > 240, "a tela da esquerda não está em Preto e branco"
     assert abs(_papel_mediano(depois) - AMARELADO[0]) < 8, "a tela da direita não é o depois (Original)"

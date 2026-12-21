@@ -49,8 +49,16 @@ MM = 180 / 25.4                       # pontos por milímetro na resolução da 
 
 def _como_a_tela_mostra(projeto, indice: int):
     """A página `indice` como a tela de conferir a mostra (e o PDF a grava) depois do "Rodar":
-    medida para as margens (a primeira passada do PDF), desenhada na resolução da prévia e
-    composta com as margens (core/automatico.como_sai_na_tela, a conta de _com_as_margens)."""
+    medida para as margens (a primeira passada do PDF), desenhada como no PDF e composta com as
+    margens (core/automatico.como_sai_na_tela, a conta de _com_as_margens).
+
+    Usada só pelos dois testes de baixo (test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf
+    e test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas). Desde o motor da prévia,
+    segunda parte (D-1041, D-1045; acerto aprovado pelo Samuel em 19/12/2026, D-1081): a página é
+    desenhada na resolução do PDF e diminuída uma vez a DPI_DA_PREVIA pela conta do programa
+    (core/motor_da_pagina.diminuir), antes de ir para o lugar dela; antes era desenhada a 180
+    por polegada."""
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import medir_o_livro_para_as_margens, renderizar_pagina
     from ui.automatico import DPI_DA_PREVIA
@@ -59,7 +67,9 @@ def _como_a_tela_mostra(projeto, indice: int):
     try:
         copia = A.copia_para_a_previa(projeto)
         medir_o_livro_para_as_margens(copia, doc, copia.paginas_ativas)
-        img, _ = renderizar_pagina(doc, copia, copia.paginas[indice], dpi=DPI_DA_PREVIA)
+        do_pdf = int(copia.qualidade_dpi)
+        img, _ = renderizar_pagina(doc, copia, copia.paginas[indice], dpi=do_pdf)
+        img = diminuir(img, do_pdf, DPI_DA_PREVIA)
         return A.como_sai_na_tela(img, copia, copia.paginas[indice], DPI_DA_PREVIA)
     finally:
         doc.close()

@@ -9,7 +9,7 @@ ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 1
 ## Plano desta ordem (andamento)
 
 - [x] 0. Conferir a cópia (resultado logo abaixo).
-- [ ] 1. Os 14 testes dos grupos A, B e C (D-1081).
+- [x] 1. Os 14 testes dos grupos A, B e C (D-1081).
 - [ ] 2. Os 6 testes do grupo E (D-1080), e o dos dois caminhos.
 - [ ] 3. Os 3 testes do grupo D (D-1082).
 - [ ] 4. O código sem uso.
@@ -24,6 +24,64 @@ ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 1
   (`b527e7b2`, `caefc712`, `7e469edb`, `017594e9`, `698d7eaf`, `bc0c014a`, `936ebd95`), copiados um a um.
 - As pastas `modelos` e `gabarito/paginas` existem na cópia (atalhos): não gravo nem apago nada nelas.
 - O ONDE-PAREI e os programas de `parte2/` da pasta de 15/12 foram copiados para esta pasta; a pasta de 15/12 não muda.
+
+### Item 1: os 14 testes dos grupos A, B e C (D-1081)
+
+**O que mudou em cada um** (nenhuma linha do programa; só os testes da lista "Pode mexer"):
+
+| grupo | teste | antes comparava com | agora compara com | folga |
+|---|---|---|---|---|
+| A | `test_filtros_tela_cheia::test_a_pagina_da_tela_cheia_e_a_que_sai` | o desenho a 150 | a página do PDF (desenho na resolução do PDF) diminuída a 150 por `core/motor_da_pagina.diminuir`, antes e depois de "Usar" | nenhuma (ponto por ponto) |
+| A | `test_filtros_tela_cheia::test_ajuste_mexido_mostra_a_pagina_como_sai` | o desenho a 150 | idem | nenhuma |
+| A | `test_tirar_fundo_no_programa::test_cartao_mostra_o_fundo_tirado_de_verdade` | o desenho a 70 (`DPI_CARTAO_SEM_FUNDO`) | a página do PDF no "Tirar o fundo" diminuída a `DPI_AMOSTRA_DOS_CARTOES` (os cartões não têm mais resolução própria) | nenhuma |
+| A | `test_tirar_fundo_no_programa::test_ampliada_tem_o_filtro_e_o_comparar_de_verdade` | o desenho a 220 | a página do PDF diminuída a 220 | nenhuma |
+| A | `test_decisoes_automatico_ver_como_fica::test_d577_o_depois_bate_com_o_rodar_de_verdade` | o desenho a 180, limite 0,5% no Preto e branco | a página do "Rodar" desenhada como no PDF e diminuída a 180, e o tamanho | **nenhuma** (antes 0,5%; mediu 0,0000%) |
+| A | `test_decisoes_automatico_ver_como_fica::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado` | o desenho a 180, limite 0,5% | a página como está no livro, do PDF, diminuída a 180 | **nenhuma** (antes 0,5%) |
+| A | `test_decisoes_automatico_margens_no_depois::test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf` | o desenho a 180 | a página do PDF diminuída a 180, com as margens | nenhuma |
+| A | `test_decisoes_automatico_margens_no_depois::test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas` | idem | idem | nenhuma |
+| A | `test_misto_consertos::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo` | o desenho a 110 reduzido a 260 de altura | a página do PDF no Preto e branco (com o Misto) diminuída a `DPI_AMOSTRA_DOS_CARTOES` | nenhuma |
+| B | `test_misto_consertos::test_cartao_pb_com_so_as_letras_vem_do_programa` | trocava o desenho por uma imagem fixa e cobrava o pedido a 110 do desvio | o programa de verdade: o desenho do cartão passou pelo "Só as letras" (`_filtrar_no_misto` espiado, a função de verdade roda), o cartão é a página do PDF no Preto e branco diminuída, e nada passa por cima dele depois | nenhuma |
+| B | `test_misto_consertos::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro` | imagem fixa; cobrava a amostra da conta simples | o programa de verdade: o desenho do cartão NÃO passou pelo Misto, e o cartão é a página do PDF no Preto e branco diminuída | nenhuma |
+| B | `test_misto_consertos::test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa` | imagens fixas; contava os pedidos do desvio | o programa de verdade: nenhum desenho "com outro filtro" no Preto e branco começa (`GerenciadorPrevias._comecar` espiado), e o cartão é a própria página em tamanho real diminuída | nenhuma |
+| C | `test_decisoes_previa_dividida::test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas` | a folha dupla com a mesma página duas vezes | a folha dupla com duas páginas diferentes (a da direita com um título; `_folha_dupla_de_duas_paginas`, gravada onde `_livro` a procura); e as metades do "Rodar" como no PDF, diminuídas a 180 (`_metades_do_rodar`) | nenhuma |
+| C | `test_decisoes_previa_dividida::test_d614_tela_cheia_e_comparar_mostram_a_mesma_metade` | idem | a folha dupla com duas páginas diferentes | — |
+
+Nenhum passou com folga maior que a de `tests/test_motor_da_previa_parte2.py` (nenhuma). Dois ficaram mais rígidos
+(os dois do Automático que tinham 0,5%).
+
+**Os dois ajudantes mexidos fora das funções da lista** (ressalva): `_como_a_tela_mostra` em
+`test_decisoes_automatico_margens_no_depois.py` e `_metades_do_rodar` em `test_decisoes_previa_dividida.py`. Cada um é
+usado só pelos testes da lista (conferido com busca no código); mudar só os testes e deixar o ajudante velho largado
+seria código sem uso. A função nova `_folha_dupla_de_duas_paginas` é "a folha dupla" que a ordem deixa mudar.
+
+**No PC, um arquivo por vez (QT_QPA_PLATFORM=offscreen):** os 14 passam.
+
+**Cada um acusa o defeito que protege**, posto de propósito numa cópia do programa em `_tmp/mut` (programa das
+mutações: `_tmp/mutar.py`; saída inteira em `parte2/mutacoes-item1.txt` e `parte2/mutacoes-item1b.txt`). Sem
+mutação, os 14 passam na cópia.
+
+| defeito posto | testes que falharam (com a mensagem) |
+|---|---|
+| M1, o desenho pequeno de volta (a tela desenha na resolução dela, o jeito que esta parte tirou) | os 9 do grupo A, os 3 do B e o C1 (o C1: "a metade da esquerda não é a do Rodar"). O C2 passou: ele não compara com o PDF, cobra a outra metade (o M11 é o dele) |
+| M2, a tela cheia sem o ajuste e as opções mexidas ali | A1: "a tela cheia mostra outra página que a do filtro" |
+| M2b, a tela cheia sem o "Reduzir cores" da página (o defeito de 21/10) | A2: "com o ajuste mexido, a tela cheia não mostra a página que vai sair" (no M2 o A2 passou: a força do Melhorar 80 ou 50 não muda essa página de teste) |
+| M3, o "Tirar o fundo" de mentira (no Original) | A3 e A4 |
+| M4, o depois do Automático sem o filtro escolhido | A5 |
+| M5, a página como está no livro sem o filtro dela | A6: "a tela da esquerda não é a página como está no livro" |
+| M6, o depois sem as margens | A7: "o depois não mostra as margens" |
+| M7, a página como está sem as margens | A8 |
+| M8b, o cartão do Preto e branco sem o "Só as letras" (só do lado da tela) | B1: "o cartao nao passou pelo So as letras". O A9 passou (ressalva abaixo) |
+| M9, o "Só as letras" sempre ligado nos cartões | B2: "sem So as letras, o cartao passou pelo Misto" |
+| M10, o cartão do filtro da página desenhado de novo | B3: "a pagina foi desenhada duas vezes no Preto e branco" |
+| M11, as duas metades da folha dupla iguais | C1 e C2 |
+| M12, o pedido trava a tela (2,5 s no fio da tela) | A9: "assert ... < 2.0" |
+
+(O M8 da primeira rodada, em `mutacoes-item1.txt`, mexia em `core/pipeline.pagina_com_o_filtro`, que a referência do
+teste também usa: os dois lados mudavam juntos. Ficou registrado, e o M8b, só do lado da tela, é o que vale.)
+
+**Ressalva do A9:** a página do livro de teste dele é texto preto em papel branco; ali o "Só as letras" (com "fora do
+texto: tudo") dá a mesma imagem que o Preto e branco puro, ponto por ponto. Então o A9 não acusa a falta do "Só as
+letras": quem acusa é o B1, que olha o caminho do desenho. O A9 acusa o desenho pequeno (M1) e a tela travada (M12).
 
 ---
 

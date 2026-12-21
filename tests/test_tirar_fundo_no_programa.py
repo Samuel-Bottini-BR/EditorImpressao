@@ -820,17 +820,27 @@ def test_cartoes_sem_camadas_sao_os_quatro(app, tmp_path):
 
 def test_cartao_mostra_o_fundo_tirado_de_verdade(conferir):
     """Ressalva (c) do verificador: o cartao mostra o resultado do
-    core/camadas.py, e nao um filtro comum."""
-    from ui.tela_conferir import DPI_CARTAO_SEM_FUNDO
+    core/camadas.py, e nao um filtro comum.
+
+    Desde o motor da previa, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): os cartoes sao a pagina do PDF com o
+    filtro de cada um, desenhada na resolucao do PDF e diminuida uma vez a
+    DPI_AMOSTRA_DOS_CARTOES (o "Tirar o fundo" nao tem mais resolucao
+    propria). A pagina esperada e essa, pela conta de diminuir do programa
+    (core/motor_da_pagina.diminuir), ponto por ponto; antes era um desenho a
+    70 por polegada."""
+    from core.motor_da_pagina import diminuir
+    from ui.tela_conferir import DPI_AMOSTRA_DOS_CARTOES
 
     cartao = conferir.cartoes[TIRAR_FUNDO]
     assert _esperar(lambda: cartao.amostra._pixmap is not None)
     projeto = conferir.projeto
-    esperado = conferir.previas.pegar_com_filtro(0, DPI_CARTAO_SEM_FUNDO, TIRAR_FUNDO)
+    esperado = conferir.previas.pegar_com_filtro(0, DPI_AMOSTRA_DOS_CARTOES, TIRAR_FUNDO)
+    do_pdf = int(projeto.qualidade_dpi)
     with fitz.open(projeto.caminho_entrada) as doc:
         direto, _ = pipeline.renderizar_com_filtro(doc, projeto, projeto.paginas[0],
-                                                   TIRAR_FUNDO, dpi=DPI_CARTAO_SEM_FUNDO)
-    assert np.array_equal(esperado, direto)
+                                                   TIRAR_FUNDO, dpi=do_pdf)
+    assert np.array_equal(esperado, diminuir(direto, do_pdf, DPI_AMOSTRA_DOS_CARTOES))
     assert _papel(esperado).min() > 250           # branco: nao e o Original
     assert projeto.paginas[0].filtro == ORIGINAL  # o cartao nao muda a pagina
 
@@ -906,6 +916,15 @@ def test_todas_poe_o_livro_inteiro_no_filtro_e_desfazer_volta(conferir):
 
 
 def test_ampliada_tem_o_filtro_e_o_comparar_de_verdade(conferir):
+    """O "Ver de perto" tem o "Tirar o fundo" nos botoes e no "comparar", e o
+    "comparar" mostra o resultado de verdade (core/camadas.py).
+
+    Desde o motor da previa, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): o "comparar" e a pagina do PDF com o
+    outro filtro, desenhada na resolucao do PDF e diminuida uma vez a
+    DPI_AMPLIADA pela conta do programa (core/motor_da_pagina.diminuir); antes
+    era um desenho a 220 por polegada. Continua ponto por ponto."""
+    from core.motor_da_pagina import diminuir
     from ui.tela_ampliada import DPI_AMPLIADA, TelaAmpliada
 
     ampliada = TelaAmpliada(conferir)
@@ -918,10 +937,11 @@ def test_ampliada_tem_o_filtro_e_o_comparar_de_verdade(conferir):
         ampliada.combo_comparar.setCurrentIndex(ampliada.combo_comparar.findData(TIRAR_FUNDO))
         assert _esperar(lambda: ampliada._imagem_do_outro_filtro() is not None)
         projeto = conferir.projeto
+        do_pdf = int(projeto.qualidade_dpi)
         with fitz.open(projeto.caminho_entrada) as doc:
             direto, _ = pipeline.renderizar_com_filtro(doc, projeto, projeto.paginas[0],
-                                                       TIRAR_FUNDO, dpi=DPI_AMPLIADA)
-        assert np.array_equal(ampliada._imagem_do_outro_filtro(), direto)
+                                                       TIRAR_FUNDO, dpi=do_pdf)
+        assert np.array_equal(ampliada._imagem_do_outro_filtro(), diminuir(direto, do_pdf, DPI_AMPLIADA))
         ampliada.botoes_de_filtro[TIRAR_FUNDO].click()
         assert projeto.paginas[0].filtro == TIRAR_FUNDO
     finally:
