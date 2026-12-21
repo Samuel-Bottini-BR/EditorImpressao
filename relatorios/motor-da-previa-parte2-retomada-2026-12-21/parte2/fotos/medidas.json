@@ -524,5 +524,268 @@
     }
    ]
   }
+ },
+ "siebmacher_p009": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos, Margens iguais; filtro Mágico pro",
+  "fotos": {
+   "siebmacher_p009-11-12-o-depois-do-automatico.png": [
+    {
+     "o que": "o depois",
+     "media": 5.025,
+     "fora": 0.04109,
+     "tamanho": [
+      821,
+      1134
+     ]
+    },
+    {
+     "o que": "a tela cheia",
+     "media": 5.025,
+     "fora": 0.04109,
+     "tamanho": [
+      821,
+      1134
+     ]
+    }
+   ],
+   "siebmacher_p009-13-o-comparar-do-automatico.png": [
+    {
+     "o que": "como está no livro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      770,
+      995
+     ]
+    },
+    {
+     "o que": "o depois",
+     "media": 5.025,
+     "fora": 0.04109,
+     "tamanho": [
+      821,
+      1134
+     ]
+    }
+   ],
+   "siebmacher_p009-14-o-caderno.png": [
+    {
+     "o que": "a frente",
+     "media": 2.512,
+     "fora": 0.02055,
+     "tamanho": [
+      821,
+      2268
+     ]
+    }
+   ],
+   "siebmacher_p009-06-07-os-cartoes-do-filtro.png": [
+    {
+     "o que": "Original",
+     "media": 3.607,
+     "fora": 0.0041,
+     "tamanho": [
+      320,
+      442
+     ]
+    },
+    {
+     "o que": "Preto e branco",
+     "media": 6.374,
+     "fora": 0.04472,
+     "tamanho": [
+      320,
+      442
+     ]
+    },
+    {
+     "o que": "Melhorar",
+     "media": 5.128,
+     "fora": 0.02292,
+     "tamanho": [
+      320,
+      442
+     ]
+    },
+    {
+     "o que": "Mágico pro",
+     "media": 5.14,
+     "fora": 0.02344,
+     "tamanho": [
+      320,
+      442
+     ]
+    },
+    {
+     "o que": "Tirar o fundo",
+     "media": 3.542,
+     "fora": 0.0103,
+     "tamanho": [
+      320,
+      442
+     ]
+    }
+   ],
+   "siebmacher_p009-08-filtros-em-tela-cheia.png": [
+    {
+     "o que": "a página grande",
+     "media": 5.81,
+     "fora": 0.05313,
+     "tamanho": [
+      684,
+      945
+     ]
+    }
+   ],
+   "siebmacher_p009-09-ver-de-perto.png": [
+    {
+     "o que": "a página (sem as margens iguais)",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      917,
+      1213
+     ]
+    }
+   ],
+   "siebmacher_p009-10-o-comparar-do-ver-de-perto.png": [
+    {
+     "o que": "o Original (sem as margens iguais)",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      917,
+      1213
+     ]
+    }
+   ]
+  }
+ },
+ "marial_p007": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha; filtro Mágico pro",
+  "fotos": {
+   "marial_p007-11-12-o-depois-do-automatico.png": [
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2326,
+      1738
+     ]
+    },
+    {
+     "o que": "a tela cheia",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2326,
+      1738
+     ]
+    }
+   ],
+   "marial_p007-13-o-comparar-do-automatico.png": [
+    {
+     "o que": "como está no livro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2343,
+      1785
+     ]
+    },
+    {
+     "o que": "o depois",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2326,
+      1738
+     ]
+    }
+   ],
+   "marial_p007-14-o-caderno.png": [
+    {
+     "o que": "a frente",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1606,
+      2400
+     ]
+    }
+   ],
+   "marial_p007-06-07-os-cartoes-do-filtro.png": [
+    {
+     "o que": "Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      904,
+      676
+     ]
+    },
+    {
+     "o que": "Preto e branco",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      904,
+      676
+     ]
+    },
+    {
+     "o que": "Melhorar",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      904,
+      676
+     ]
+    },
+    {
+     "o que": "Mágico pro",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      904,
+      676
+     ]
+    }
+   ],
+   "marial_p007-08-filtros-em-tela-cheia.png": [
+    {
+     "o que": "a página grande",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      1938,
+      1448
+     ]
+    }
+   ],
+   "marial_p007-09-ver-de-perto.png": [
+    {
+     "o que": "a página",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2842,
+      2124
+     ]
+    }
+   ],
+   "marial_p007-10-o-comparar-do-ver-de-perto.png": [
+    {
+     "o que": "o Original",
+     "media": 0.0,
+     "fora": 0.0,
+     "tamanho": [
+      2842,
+      2124
+     ]
+    }
+   ]
+  }
  }
 }

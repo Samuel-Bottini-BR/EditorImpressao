@@ -15,8 +15,11 @@ Cada foto: à esquerda o que a tela mostra, à direita a página do PDF diminuí
 (a média em tons e a fração de pontos com mais de 48 tons). O PDF de cada filtro dos cartões é o do programa depois de
 a pessoa escolher aquele filtro no painel (e voltar).
 
-Uso: python fotos_dos_lugares.py <pasta com os PDFs de uma página> <pasta das fotos> pagina1,pagina2,...
-Só páginas com o caminho escrito (D-1004: "sem caminho escrito, para e pergunta, não inventa").
+Uso: python fotos_dos_lugares.py <pasta com os PDFs de uma página> <pasta das fotos> pagina1,pagina2,... [caminhos.json]
+Só páginas com o caminho escrito (D-1004: "sem caminho escrito, para e pergunta, não inventa"). `caminhos.json`
+(opcional): o caminho de páginas que ainda não o têm em gabarito/lista.json, no mesmo formato do campo "caminho" de lá,
+com a fonte (ex.: o Siebmacher 9 e o Marial 7, filtro escolhido pelo Samuel em 21/12/2026, D-1096; etapas da proposta
+aceita em 11/12, D-1032). Ele vale só para esta rodada: a lista não é mexida.
 """
 
 from __future__ import annotations
@@ -65,8 +68,10 @@ def foto(pares: list[tuple[str, np.ndarray, np.ndarray]], titulo: str, legenda: 
     """Uma foto: para cada (nome, tela, pdf), a tela e o PDF lado a lado, com a diferença embaixo. Devolve as medidas."""
     altura = 520
     blocos, medidas = [], []
-    for nome, tela, pdf in pares:
+    for n, (nome, tela, pdf) in enumerate(pares):
         media, fora, reduzido = medir(tela, pdf)
+        if os.environ.get("FOTOS_CRUAS"):       # para achar a causa de uma diferença: as duas imagens, cruas
+            np.savez_compressed(Path(os.environ["FOTOS_CRUAS"]) / f"{destino.stem}-{n}.npz", tela=tela, pdf=pdf)
         medidas.append({"o que": nome, "media": round(media, 3), "fora": round(fora, 5),
                         "tamanho": list(tela.shape[:2])})
         escala = altura / tela.shape[0]
@@ -145,22 +150,27 @@ def main() -> None:
             return n[0] > 8
         esperar(ok, motivo)
 
-    def pdf_do(projeto, nome):
-        """As imagens que o processar entrega ao escritor do PDF (sem cadernos), na ordem do PDF."""
+    def pdf_do(projeto, nome, sem_margens=False):
+        """As imagens que o processar entrega ao escritor do PDF (sem cadernos), na ordem do PDF. `sem_margens`: o
+        mesmo livro com as margens iguais desligadas (o "Ver de perto" mostra a página sem elas: a lista dos lugares
+        que as mostram é a da D-547, e ele não está nela)."""
         entregues = []
         escrever = P._escrever
         P._escrever = lambda e, img, mono, p: (entregues.append(img.copy()), escrever(e, img, mono, p))[1]
         try:
             c = copy.deepcopy(projeto)
             c.montar_cadernos = False
+            if sem_margens:
+                c.margens_iguais = False
             c.caminho_saida = str(dados / f"{nome}.pdf")
             P.processar(c)
         finally:
             P._escrever = escrever
         return entregues
 
+    extras = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8")) if len(sys.argv) > 4 else {}
     for nome in sys.argv[3].split(","):
-        caminho = lista[nome].get("caminho")
+        caminho = lista[nome].get("caminho") or extras.get(nome)
         if not caminho:
             print(nome, "sem caminho escrito: fora (D-1004)", flush=True)
             continue
@@ -271,9 +281,21 @@ def main() -> None:
         perto.atualizar()
         img_comparar = _numpy(perto.vista_b._pixmap)
         perto.close()
-        fotos["09-ver-de-perto"] = ("o \"Ver de perto\" (lugar 9)", [("a página", img_perto, do_pdf)])
+        if getattr(janela.projeto, "margens_iguais", False):
+            # o "Ver de perto" mostra a página sem as margens iguais (como sempre foi; D-547 não o inclui): compara-se
+            # com a página do PDF sem elas
+            perto_pdf = pdf_do(janela.projeto, f"{nome}-sem-margens", sem_margens=True)[0]
+            tela.paineis.filtro_da_pagina.filtro_escolhido.emit(ORIGINAL)
+            calmo(parado, "a página no Original")
+            perto_original = pdf_do(janela.projeto, f"{nome}-original-sem-margens", sem_margens=True)[0]
+            tela.desfazer()
+            calmo(parado, "voltar o filtro")
+            nota = " (sem as margens iguais)"
+        else:
+            perto_pdf, perto_original, nota = do_pdf, pdf_com[ORIGINAL], ""
+        fotos["09-ver-de-perto"] = ("o \"Ver de perto\" (lugar 9)", [("a página" + nota, img_perto, perto_pdf)])
         fotos["10-o-comparar-do-ver-de-perto"] = ("o \"comparar\" do \"Ver de perto\", com o Original (lugar 10)",
-                                                  [("o Original", img_comparar, pdf_com[ORIGINAL])])
+                                                  [("o Original" + nota, img_comparar, perto_original)])
 
         resultado[nome] = {"caminho": legenda, "fotos": {}}
         for chave, (titulo, pares) in fotos.items():

@@ -148,11 +148,38 @@ página do PDF.
 - **D-605:** nenhum teste antigo fora da lista mudou; os da lista foram mudados só como o Samuel aprovou; a rodada
   inteira do GitHub passa.
 - **D-659, D-668:** o "aplicar em" continua procurando só nas páginas alcançadas (item 2).
-- **D-1017:** a pergunta das duas páginas sem caminho foi devolvida (ver "Perguntas para o Samuel").
+- **D-1017:** a dúvida das duas páginas sem filtro parou o item 6 e voltou à gerente, pronta para o Samuel, com a
+  imagem; nada foi decidido no lugar dele.
+- **D-1096 (Samuel, 21/12: "o magico pro foi o melhor nos dois"):** as fotos do Siebmacher 9 e do Marial 7 em cada
+  lugar foram tiradas no Mágico pro, com as etapas da proposta de 11/12 (`parte2/caminho-siebmacher-9-e-marial-7.json`,
+  só para esta rodada). Não gravei no `gabarito/lista.json` (não está no "Pode mexer" desta ordem; ver "Ideias e bugs").
 
 ## Testes
 
-TESTES
+**GitHub, rodada inteira final:** RODADA_FINAL.
+
+**GitHub, rodada 50876031906** (commit `674ac704`, o código final do programa; depois dela só mudaram arquivos do
+relatório e programas das provas em `relatorios/`), com `-f partida=62d3f5cc`: **330 arquivos, 7.447 testes passaram,
+0 falharam**, 155 pulados; o porteiro passou; "Falha na partida": **FALHA NA PARTIDA: PASSOU** (os testes novos "tem que
+barrar" falham no código de partida por uma conferência); os botões e os prints da janela real passaram.
+
+**No PC, um arquivo por vez (QT_QPA_PLATFORM=offscreen, `_tmp/testes_no_pc.log`):** `test_filtros_tela_cheia` 11,
+`test_tirar_fundo_no_programa` 54, `test_decisoes_automatico_ver_como_fica` 22,
+`test_decisoes_automatico_margens_no_depois` 5, `test_misto_consertos` 25, `test_decisoes_previa_dividida` 4,
+`test_decisoes_gravura_a_mao` 15, `test_decisoes_quadrados_brancos` 17, `test_motor_da_previa_parte2` 30,
+`test_motor_da_previa_na_tela` 11 e os de antes do item 4 (`test_cartoes_e_previas` 2,
+`test_cartoes_seguem_as_caixinhas` 5, `test_girar_cartoes_e_previas` 23, `test_decisoes_fundo_tirado` 21): todos passam.
+
+**As mutações** (cada teste mexido acusa o defeito que protege): `parte2/mutacoes-item1.txt`, `mutacoes-item1b.txt`,
+`mutacoes-item2.txt`, `mutacoes-item3.txt` (tabelas nos itens 1 a 3, abaixo). **Grupo E 10 vezes seguidas:** 10 de 10
+(`parte2/grupo-e-10-vezes.txt`).
+
+**O PDF igual** (D-1048), o código de `62d3f5cc` contra o desta cópia, ponto por ponto (a imagem entregue ao PDF e a que
+ficou dentro do arquivo): as 32 páginas do gabarito nas 1.184 combinações da primeira parte, **0 diferentes**
+(`parte2/pdf-igual-gabarito.txt`); 700 páginas dos 12 projetos guardados no PC, numa cópia (até 60 de cada; o do
+Siebmacher apontado, só na cópia, para o mesmo arquivo na pasta "duplicata", como na primeira parte), **0 diferentes**
+(`parte2/pdf-igual-projetos.txt`). A ordem dizia 11 projetos; hoje há 12 na pasta (os 11 de antes e um segundo do
+Palatino).
 
 ## Testes com peça de mentira
 
@@ -193,14 +220,53 @@ A fila da tela (`_TarefaPrevia`) chama o desenho e o `diminuir` com os nomes do 
 
 ## Ressalvas
 
-RESSALVAS
+1. **Com "Margens iguais", os lugares que mostram as margens diferem do PDF só nos contornos** (achado na foto do
+   Siebmacher 9, a única página de teste com essa etapa): os cartões, a tela cheia dos filtros, o depois do Automático,
+   o "comparar" e o caderno ficam de 2,5 a 6,4 tons diferentes em média, e a diferença está só nos contornos
+   (`parte2/siebmacher-9-com-margens-onde-difere.png`). A causa: a tela diminui a página e DEPOIS põe as margens
+   (`_como_sai_no_pdf`, `automatico.como_sai_na_tela`, a conta única da composição, D-547), e o PDF põe as margens na
+   resolução dele; a página cai numa posição que difere menos de um ponto. A olho é a mesma página. É o jeito da
+   primeira parte (a página grande faz igual: não medi), e os testes de antes cobram assim
+   (`test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf` compara com a página do PDF diminuída e composta
+   depois). Não mexi: mudaria a composição de todos os lugares e da página grande (D-605). Vai para "Ideias e bugs".
+2. **O "Ver de perto" mostra a página sem as margens iguais** (como sempre: ele não está na lista dos lugares que
+   compõem a página, D-547). Comparado com o PDF sem as margens, é igual ponto por ponto.
+3. **A medida de tempo foi refeita**: a primeira rodada media o código de antes sem a pasta `modelos` e foi jogada fora
+   (item 5). As duas rodadas estão no relatório.
+4. **Os testes antigos acertados**: dois ajudantes fora das funções da lista foram mexidos, porque só os testes da
+   lista os usam (`_como_a_tela_mostra`, `_metades_do_rodar`; item 1). O `test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo`
+   não acusa a falta do "Só as letras" pela imagem (a página de teste dele não muda com ele); quem acusa é o
+   `test_cartao_pb_com_so_as_letras_vem_do_programa`.
+5. **As fotos usam o programa escondido**, sem clique de mouse de verdade (D-1072 pede o teste com o mouse: fica para o
+   conferente e o Samuel). A tela cheia do caderno (lugar 15) não está nas fotos: ela mostra a mesma imagem do lugar 14
+   (o teste `test_tem_que_barrar_lugar_15_...` cobra).
+6. **Tempo e memória:** os cartões, o Automático e o caderno ficaram mais lentos nas páginas grandes, e a memória sobe
+   até 0,8 GB (item 5). A ordem mandou só medir.
+7. **O teste de velocidade do GitHub** mede abrir o livro, trocar de página e gerar o PDF, não os lugares desta parte;
+   deu igual (abaixo).
 
 ## Velocidade
 
-VELOCIDADE
+**Filtro de velocidade do GitHub, rodada 50876075851** (antes `85fd74e6`, depois `674ac704`, a mesma máquina,
+alternados, três rodadas de cada): **"Veredito: igual (dentro do vai-e-vem)"**. Abrir o livro 28,6 → 28,9 s (+1,0%;
+vai-e-vem 2,7%); trocar de página (média de 20) 6,15 → 6,18 s (+0,6%); Mágico pro, 10 páginas, 38,7 → 39,2 s (+1,1%;
+vai-e-vem 7,8%); Preto e branco, 10 páginas, 23,4 → 23,3 s (-0,2%).
+
+**Os lugares desta parte, medidos no PC** (item 5, refeito com os modelos): o "Ver de perto" 0,64 → 0,03 s; a tela
+cheia dos filtros passou a terminar na Graduale 221; os cartões 2,57 → 3,36 s; o depois do Automático 0,66 → 1,08 s; o
+"comparar" dele 0,93 → 1,43 s; o caderno 1,55 → 2,15 s; memória máxima até 0,8 GB a mais.
 
 ## Ideias e bugs
 
+- **O caminho do Siebmacher 9 e do Marial 7** (D-1096: Mágico pro nas duas; etapas da proposta de 11/12) deveria ficar
+  no campo "caminho" das duas em `gabarito/lista.json`, como o das outras páginas. Não gravei: o arquivo não está no
+  "Pode mexer" desta ordem. O caminho usado está em `parte2/caminho-siebmacher-9-e-marial-7.json`, no mesmo formato.
+- **Bug (21/12/2026), não impede:** com "Margens iguais", a tela põe as margens depois de diminuir a página, e o PDF
+  antes; os lugares que mostram as margens diferem do PDF menos de um ponto, só nos contornos (ressalva 1; print
+  `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/siebmacher-9-com-margens-onde-difere.png`). Para a
+  Lista de bugs, se o Samuel quiser a tela igual ponto por ponto também com as margens.
+- **Bug (21/12/2026), não impede, de antes desta ordem:** no Siebmacher 9 o corte deixa uma faixa preta da beirada do
+  livro do lado direito (aparece igual na tela e no PDF; foto `siebmacher_p009-08-filtros-em-tela-cheia.png`).
 - **Código que fica só por testes antigos** (ordem, item 4): `GerenciadorPrevias.pedir_cartoes`, `_TarefaCartoes`
   (`ui/tarefas.py`) e `filtro_com_as_caixinhas` (`core/pipeline.py`) ficam porque
   `tests/test_cartoes_e_previas.py` e `tests/test_cartoes_seguem_as_caixinhas.py` ainda os chamam;
@@ -214,47 +280,22 @@ VELOCIDADE
 
 ## Perguntas para o Samuel
 
-Parei aqui, no item 6, antes de fechar a prova: falta o filtro de duas páginas de teste (D-1017: a dúvida volta para
-o Samuel). Todo o resto do item 6 está feito (abaixo, em "Testes", "Ressalvas" e "Velocidade").
-
-### Qual filtro vale para o Siebmacher 9 e o Marial 7 nos testes?
-
-**Do que se trata.** Para provar que a prévia mostra igual ao PDF, tirei fotos de cada lugar (os cartões do Filtro, a
-tela cheia dos filtros, o "Ver de perto", a janela do Automático e o caderno) ao lado da página do PDF, nas páginas de
-teste desta mudança. Quatro delas (Palatino 66 e 67, Escola 35, Graduale 221) já têm o filtro que você escolheu, e saíram
-iguais ao PDF em todos os lugares. Duas não têm filtro escolhido: o Siebmacher, página 9, e o Marial, página 7. Você
-deixou anotado em 11/12: "tem que deixar anotado para que aproxima vez que precise disso eu escolhe no ponto especifico,
-e assim o teste fica salvo".
-
-**O que acontece hoje.** As duas ficaram fora das fotos. Não é defeito do programa: é só a página usada no teste. A
-imagem mostra cada uma nos quatro filtros, como sai no PDF, depois das etapas já combinadas em 11/12 (Siebmacher:
-endireitar, cortar, limpar, gravuras e margens iguais; Marial: endireitar, cortar e limpar).
-
-![as duas páginas nos quatro filtros](parte2/pergunta-siebmacher-9-e-marial-7.png)
-
-**O que você escolhe:** o filtro de cada uma. Ele fica gravado na lista das páginas de teste, e todo teste daqui em
-diante usa o mesmo.
-- **A. Preto e branco nas duas** (a sugestão de 11/12, pela regra do Kaique para folha amarelada com texto preto:
-  "remover o amarelo e deixar as letras").
-- **B. Outro filtro para uma delas** (diga qual: Original, Melhorar ou Mágico pro).
-- **C. Deixar as duas fora desta prova** (as outras quatro já mostram; elas ficam para quando você escolher).
-- Só comentário.
-
-**Sugestão:** A. Nada muda no programa nem no PDF. Depois da resposta, tiro as fotos das duas (cerca de 10 minutos) e
-entrego.
+Nenhuma. A pergunta que parou o item 6 (o filtro do Siebmacher 9 e do Marial 7 nos testes) foi respondida pelo Samuel em
+21/12/2026, com a imagem `parte2/pergunta-siebmacher-9-e-marial-7.png` aberta: "o magico pro foi o melhor nos dois"
+(D-1096, trazida pela gerente). As fotos das duas foram tiradas no Mágico pro (ver "Páginas em que foi conferido").
 
 ## Decisões procuradas antes de cada pergunta
 
-### Qual filtro vale para o Siebmacher 9 e o Marial 7 nos testes?
+### Qual filtro vale para o Siebmacher 9 e o Marial 7 nos testes? (já respondida)
 
 - Procurei no Livro: D-1032 (o filtro de 10 páginas, entre elas o Siebmacher 9 e o Marial 7, fica para quando houver
   teste nelas; a gerente pergunta nesse momento), D-1004 (sem caminho escrito, para e pergunta), D-997 (o caminho de
   cada página), D-1013 (as páginas que valem).
-- Procurei no `gabarito/lista.json`: as duas sem o campo "caminho"; e na proposta de 11/12
-  (`relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md`): as etapas de cada uma, o filtro do
-  Marial 7 com "?" e o do Siebmacher 9 só por indício.
-- Por que ainda não está respondida: em 11/12 o Samuel deixou para escolher "no ponto especifico", e esta ordem é o
-  primeiro teste que precisa delas; a ordem não traz o filtro.
+- No `gabarito/lista.json` as duas não têm o campo "caminho"; na proposta de 11/12
+  (`relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md`) estão as etapas de cada uma, o filtro
+  do Marial 7 com "?" e o do Siebmacher 9 só por indício.
+- Por que não estava respondida: em 11/12 o Samuel deixou para escolher "no ponto especifico"; esta ordem foi o primeiro
+  teste que precisou delas. **Respondida em 21/12/2026: D-1096**, "o magico pro foi o melhor nos dois".
 
 ## Commit
 
@@ -262,12 +303,14 @@ COMMIT
 
 ## Páginas em que foi conferido
 
-As páginas da ordem: Palatino 66 e 67, Escola 35 e Graduale 221 (com o caminho do `gabarito/lista.json`: livro aberto do
-zero; Automático com Endireitar, Cortar, Limpar e Gravuras e fotos; Preto e branco, menos a Escola, no Mágico pro).
-Todas deviam ficar **iguais** ("não deve mudar"): o que esta parte muda é a tela, nunca o PDF. O Siebmacher 9 e o Marial 7
-ficaram de fora: não têm caminho escrito (pergunta abaixo).
+As seis páginas da ordem. Palatino 66 e 67, Escola 35 e Graduale 221 com o caminho do `gabarito/lista.json` (livro aberto
+do zero; Automático com Endireitar, Cortar, Limpar e Gravuras e fotos; Preto e branco, menos a Escola, no Mágico pro).
+Siebmacher 9 (Endireitar, Cortar, Limpar, Gravuras e fotos, Margens iguais) e Marial 7 (Endireitar, Cortar, Limpar), com
+as etapas da proposta de 11/12 e o Mágico pro que o Samuel escolheu em 21/12 (D-1096). Todas deviam ficar **iguais**
+("não deve mudar"): o que esta parte muda é a tela, nunca o PDF (o PDF igual está provado à parte, ponto por ponto).
 
-**Abri 29 de 29** imagens da pasta do relatório, uma por uma (as 28 fotos e a da pergunta):
+**Abri 44 de 44** imagens da pasta do relatório, uma por uma (as 42 fotos, a da pergunta e a da diferença com as
+margens):
 
 | foto | o que vi |
 |---|---|
@@ -299,9 +342,26 @@ ficaram de fora: não têm caminho escrito (pergunta abaixo).
 | graduale_p221-11-12-o-depois-do-automatico | iguais ao PDF. igual, esperado |
 | graduale_p221-13-o-comparar-do-automatico | iguais aos dois PDFs. igual, esperado |
 | graduale_p221-14-o-caderno | igual. igual, esperado |
+| siebmacher_p009-06-07-os-cartoes-do-filtro | cinco cartões (o livro tem camadas), com as margens iguais em volta; a olho iguais ao PDF; a diferença (3,5 a 6,4 tons) fica só nos contornos (ver a última linha). igual a olho, esperado com ressalva |
+| siebmacher_p009-08-filtros-em-tela-cheia | a página no Mágico pro com as margens; a olho igual; 5,8 tons, só nos contornos. igual a olho, ressalva |
+| siebmacher_p009-09-ver-de-perto | o "Ver de perto" mostra a página SEM as margens iguais (como sempre foi: ele não está na lista dos lugares que compõem as margens, D-547); comparado com o PDF sem as margens: 0 tons. igual, esperado |
+| siebmacher_p009-10-o-comparar-do-ver-de-perto | o Original, sem as margens, igual ao PDF sem as margens: 0. igual, esperado |
+| siebmacher_p009-11-12-o-depois-do-automatico | o depois e a tela cheia, com as margens: a olho iguais ao PDF; 5,0 tons, só nos contornos. igual a olho, ressalva |
+| siebmacher_p009-13-o-comparar-do-automatico | à esquerda a página como estava (Original, sem corte, a borda escura do livro): 0; à direita o depois: 5,0 tons nos contornos. igual / igual a olho |
+| siebmacher_p009-14-o-caderno | a frente da folha: 2,5 tons nos contornos. igual a olho, ressalva |
+| marial_p007-06-07-os-cartoes-do-filtro | quatro cartões (sem camadas), o Mágico pro e o Melhorar com as manchas de água marrons, o Preto e branco limpo: 0 em todos. igual, esperado |
+| marial_p007-08-filtros-em-tela-cheia | 0. igual, esperado |
+| marial_p007-09-ver-de-perto | 0. igual, esperado |
+| marial_p007-10-o-comparar-do-ver-de-perto | o Original: 0. igual, esperado |
+| marial_p007-11-12-o-depois-do-automatico | 0 nos dois. igual, esperado |
+| marial_p007-13-o-comparar-do-automatico | 0 nos dois. igual, esperado |
+| marial_p007-14-o-caderno | 0. igual, esperado |
+| siebmacher-9-com-margens-onde-difere | o mapa da diferença do depois do Siebmacher (aumentada 3 vezes): só os contornos das letras, dos ornamentos e da beirada, nada no meio das áreas lisas: a mesma página, deslocada menos de um ponto. Medi: nenhum deslocamento inteiro (de -3 a +3 pontos) diminui a diferença, e as proporções das duas são as mesmas |
 | pergunta-siebmacher-9-e-marial-7 | as duas páginas sem filtro escolhido, nos quatro filtros, como saem no PDF depois das etapas da proposta de 11/12 (a imagem da pergunta) |
 
-A diferença medida em cada foto está em `parte2/fotos/medidas.json`: 0 tons em todas as 50 comparações.
+A diferença medida em cada foto está em `parte2/fotos/medidas.json`: 0 tons nas 50 comparações das quatro primeiras
+páginas e nas 13 do Marial e do "Ver de perto" do Siebmacher; de 2,5 a 6,4 tons, só nos contornos, nos 12 lugares do
+Siebmacher que mostram as margens iguais (ressalva 1).
 
 ## O print que prova
 
@@ -317,7 +377,7 @@ Samuel); o programa que as tira é `parte2/fotos_dos_lugares.py`. A da pergunta:
 - [x] 3. Os 3 testes do grupo D (D-1082).
 - [x] 4. O código sem uso.
 - [x] 5. Medir depois.
-- [ ] 6. Conferir tudo e entregar.
+- [x] 6. Conferir tudo e entregar (parou uma vez na pergunta do filtro das duas páginas; respondida, D-1096).
 
 ### Item 0: a conferência da cópia (21/12/2026)
 

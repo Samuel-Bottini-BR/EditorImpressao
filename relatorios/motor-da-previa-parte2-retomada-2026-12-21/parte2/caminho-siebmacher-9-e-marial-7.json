@@ -1,0 +1,26 @@
+{
+ "siebmacher_p009": {
+  "etapas": {
+   "Dividir folhas ao meio": "desligada",
+   "Endireitar folhas tortas": "ligada",
+   "Cortar as bordas": "ligada",
+   "Limpar a folha": "ligada",
+   "Gravuras e fotos": "ligada",
+   "Margens iguais": "ligada"
+  },
+  "filtro": "Mágico pro",
+  "fonte": "filtro: Samuel, 21/12/2026, chat, \"o magico pro foi o melhor nos dois\" (D-1096); etapas: proposta de 11/12 (D-1032), relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md"
+ },
+ "marial_p007": {
+  "etapas": {
+   "Dividir folhas ao meio": "desligada",
+   "Endireitar folhas tortas": "ligada",
+   "Cortar as bordas": "ligada",
+   "Limpar a folha": "ligada",
+   "Gravuras e fotos": "desligada",
+   "Margens iguais": "desligada"
+  },
+  "filtro": "Mágico pro",
+  "fonte": "filtro: Samuel, 21/12/2026, chat, \"o magico pro foi o melhor nos dois\" (D-1096); etapas: proposta de 11/12 (D-1032), relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md"
+ }
+}
