@@ -3,279 +3,279 @@
   "automatico, depois": {
    "antes": {
     "voltas": [
-     0.5834999999999999,
-     0.5485,
-     0.5505
+     0.6715,
+     0.655,
+     0.614
     ],
     "maior": [
-     2.154,
-     1.89,
-     1.902
+     2.539,
+     6.726,
+     2.055
     ],
     "nao_terminou": 0,
-    "mediana": 0.55,
-    "menor_volta": 0.5485,
-    "maior_volta": 0.5834999999999999,
-    "pagina_mais_lenta": 1.9
+    "mediana": 0.655,
+    "menor_volta": 0.614,
+    "maior_volta": 0.6715,
+    "pagina_mais_lenta": 2.54
    },
    "depois": {
     "voltas": [
-     1.116,
-     0.832,
-     0.944
+     1.084,
+     1.1675,
+     0.9365
     ],
     "maior": [
-     5.696,
-     5.401,
-     5.595
+     6.993,
+     7.634,
+     5.668
     ],
     "nao_terminou": 0,
-    "mediana": 0.944,
-    "menor_volta": 0.832,
-    "maior_volta": 1.116,
-    "pagina_mais_lenta": 5.59
+    "mediana": 1.084,
+    "menor_volta": 0.9365,
+    "maior_volta": 1.1675,
+    "pagina_mais_lenta": 6.99
    }
   },
   "automatico, comparar": {
    "antes": {
     "voltas": [
-     0.8125,
-     0.765,
-     0.789
+     0.936,
+     0.9285,
+     0.843
     ],
     "maior": [
-     2.697,
-     2.241,
-     2.558
+     2.872,
+     2.351,
+     2.725
     ],
     "nao_terminou": 0,
-    "mediana": 0.789,
-    "menor_volta": 0.765,
-    "maior_volta": 0.8125,
-    "pagina_mais_lenta": 2.56
+    "mediana": 0.928,
+    "menor_volta": 0.843,
+    "maior_volta": 0.936,
+    "pagina_mais_lenta": 2.73
    },
    "depois": {
     "voltas": [
-     1.365,
-     1.1305,
-     1.2995
+     1.431,
+     1.4625,
+     1.3605
     ],
     "maior": [
-     6.412,
-     6.104,
-     6.187
+     8.235,
+     8.539,
+     6.091
     ],
     "nao_terminou": 0,
-    "mediana": 1.3,
-    "menor_volta": 1.1305,
-    "maior_volta": 1.365,
-    "pagina_mais_lenta": 6.19
+    "mediana": 1.431,
+    "menor_volta": 1.3605,
+    "maior_volta": 1.4625,
+    "pagina_mais_lenta": 8.23
    }
   },
   "caderno": {
    "antes": {
     "voltas": [
-     1.3744999999999998,
-     1.2894999999999999,
-     1.3359999999999999
+     1.5545,
+     1.5025,
+     1.6415
     ],
     "maior": [
-     1.735,
-     1.832,
-     2.206
+     1.986,
+     2.389,
+     1.881
     ],
     "nao_terminou": 0,
-    "mediana": 1.336,
-    "menor_volta": 1.2894999999999999,
-    "maior_volta": 1.3744999999999998,
-    "pagina_mais_lenta": 1.83
+    "mediana": 1.554,
+    "menor_volta": 1.5025,
+    "maior_volta": 1.6415,
+    "pagina_mais_lenta": 1.99
    },
    "depois": {
     "voltas": [
-     2.1144999999999996,
-     1.896,
-     2.027
+     2.1174999999999997,
+     2.433,
+     2.146
     ],
     "maior": [
-     2.887,
-     2.557,
-     2.782
+     3.065,
+     3.116,
+     2.903
     ],
     "nao_terminou": 0,
-    "mediana": 2.027,
-    "menor_volta": 1.896,
-    "maior_volta": 2.1144999999999996,
-    "pagina_mais_lenta": 2.78
+    "mediana": 2.146,
+    "menor_volta": 2.1174999999999997,
+    "maior_volta": 2.433,
+    "pagina_mais_lenta": 3.06
    }
   },
   "cartoes": {
    "antes": {
     "voltas": [
-     1.799,
-     1.961,
-     1.6484999999999999
+     2.8045,
+     2.5735,
+     2.4699999999999998
     ],
     "maior": [
-     12.83,
-     10.017,
-     10.137
+     13.741,
+     14.072,
+     10.955
     ],
     "nao_terminou": 0,
-    "mediana": 1.799,
-    "menor_volta": 1.6484999999999999,
-    "maior_volta": 1.961,
-    "pagina_mais_lenta": 10.14
+    "mediana": 2.574,
+    "menor_volta": 2.4699999999999998,
+    "maior_volta": 2.8045,
+    "pagina_mais_lenta": 13.74
    },
    "depois": {
     "voltas": [
-     3.0995,
-     2.7874999999999996,
-     3.1275
+     3.5860000000000003,
+     3.3600000000000003,
+     2.9575
     ],
     "maior": [
-     19.937,
-     18.552,
-     21.759
+     20.995,
+     19.786,
+     17.412
     ],
     "nao_terminou": 0,
-    "mediana": 3.099,
-    "menor_volta": 2.7874999999999996,
-    "maior_volta": 3.1275,
-    "pagina_mais_lenta": 19.94
+    "mediana": 3.36,
+    "menor_volta": 2.9575,
+    "maior_volta": 3.5860000000000003,
+    "pagina_mais_lenta": 19.79
    }
   },
   "tela cheia": {
    "antes": {
     "voltas": [
-     0.019,
-     0.019,
-     0.016
+     0.0195,
+     0.0195,
+     0.0215
     ],
     "maior": [
-     3.836,
-     3.374,
-     3.696
+     4.018,
+     4.157,
+     3.816
     ],
     "nao_terminou": 6,
     "mediana": 0.019,
-    "menor_volta": 0.016,
-    "maior_volta": 0.019,
-    "pagina_mais_lenta": 3.7
+    "menor_volta": 0.0195,
+    "maior_volta": 0.0215,
+    "pagina_mais_lenta": 4.02
    },
    "depois": {
     "voltas": [
-     0.262,
-     0.16799999999999998,
-     0.21
+     0.272,
+     0.23399999999999999,
+     0.197
     ],
     "maior": [
-     15.778,
-     16.381,
-     17.53
+     16.722,
+     16.191,
+     14.453
     ],
     "nao_terminou": 0,
-    "mediana": 0.21,
-    "menor_volta": 0.16799999999999998,
-    "maior_volta": 0.262,
-    "pagina_mais_lenta": 16.38
+    "mediana": 0.234,
+    "menor_volta": 0.197,
+    "maior_volta": 0.272,
+    "pagina_mais_lenta": 16.19
    }
   },
   "ver de perto": {
    "antes": {
     "voltas": [
      0.639,
-     0.483,
-     0.604
+     0.636,
+     0.569
     ],
     "maior": [
-     3.747,
-     3.304,
-     4.557
+     5.035,
+     3.959,
+     3.584
     ],
     "nao_terminou": 0,
-    "mediana": 0.604,
-    "menor_volta": 0.483,
+    "mediana": 0.636,
+    "menor_volta": 0.569,
     "maior_volta": 0.639,
-    "pagina_mais_lenta": 3.75
+    "pagina_mais_lenta": 3.96
    },
    "depois": {
     "voltas": [
-     0.029,
-     0.024,
-     0.0265
+     0.028,
+     0.0295,
+     0.027
     ],
     "maior": [
-     0.131,
-     0.093,
-     0.118
+     0.126,
+     0.119,
+     0.106
     ],
     "nao_terminou": 0,
-    "mediana": 0.026,
-    "menor_volta": 0.024,
-    "maior_volta": 0.029,
+    "mediana": 0.028,
+    "menor_volta": 0.027,
+    "maior_volta": 0.0295,
     "pagina_mais_lenta": 0.12
    }
   },
   "comparar do ver de perto": {
    "antes": {
     "voltas": [
-     0.0535,
-     0.0345,
-     0.041499999999999995
+     0.037,
+     0.0485,
+     0.0335
     ],
     "maior": [
-     3.81,
-     3.254,
-     3.487
+     3.788,
+     4.403,
+     3.696
     ],
     "nao_terminou": 0,
-    "mediana": 0.041,
-    "menor_volta": 0.0345,
-    "maior_volta": 0.0535,
-    "pagina_mais_lenta": 3.49
+    "mediana": 0.037,
+    "menor_volta": 0.0335,
+    "maior_volta": 0.0485,
+    "pagina_mais_lenta": 3.79
    },
    "depois": {
     "voltas": [
      0.023,
-     0.0215,
-     0.023
+     0.020499999999999997,
+     0.020999999999999998
     ],
     "maior": [
-     0.137,
-     0.125,
-     0.164
+     0.183,
+     0.157,
+     0.182
     ],
     "nao_terminou": 0,
-    "mediana": 0.023,
-    "menor_volta": 0.0215,
+    "mediana": 0.021,
+    "menor_volta": 0.020499999999999997,
     "maior_volta": 0.023,
-    "pagina_mais_lenta": 0.14
+    "pagina_mais_lenta": 0.18
    }
   }
  },
  "memoria_mb": {
   "automatico": {
    "antes": [
-    2689.7,
-    2681.4,
-    2692.3
+    2689.6,
+    2692.4,
+    2691.9
    ],
    "depois": [
-    3243.8,
-    3230.8,
-    2614.3
+    2735.8,
+    3013.2,
+    3074.2
    ]
   },
   "filtro": {
    "antes": [
-    2360.9,
-    2440.2,
-    2360.8
+    2610.3,
+    2653.2,
+    2721.3
    ],
    "depois": [
-    3577.7,
-    3259.2,
-    3142.1
+    3240.2,
+    3313.0,
+    3563.0
    ]
   }
  }

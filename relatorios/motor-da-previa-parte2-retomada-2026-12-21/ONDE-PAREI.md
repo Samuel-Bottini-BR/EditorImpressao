@@ -482,39 +482,43 @@ serve a `pedir_cartoes`: continua verdade. Testes rodados no PC depois (um arqui
 
 **Como:** o mesmo programa da medida de 15/12 (`parte2/medir.py`, copiado), o programa de verdade escondido, um livro
 com as 6 páginas de teste aberto do zero, nos três filtros. **Antes** = o código de `62d3f5cc` (tirado do git para
-`_tmp/antes`); **depois** = esta cópia. **Alternados**, três voltas: filtro antes, filtro depois, Automático antes,
-Automático depois, e de novo (`parte2/medir_tudo.sh`; a ordem e as horas em `parte2/medidas/ordem-das-rodadas.txt`;
-cada rodada em `parte2/medidas/`; a tabela junta em `parte2/tempos.json`, por `parte2/juntar.py`). Nada mais meu rodava
-no PC (os testes do GitHub rodam lá); o Samuel podia estar usando o PC: os números servem para comparar antes e depois,
-feitos na mesma hora. 21/12/2026, das 15:04 às 15:51.
+`_tmp/antes`, com uma cópia da pasta `modelos`); **depois** = esta cópia. **Alternados**, três voltas: filtro antes,
+filtro depois, Automático antes, Automático depois, e de novo (`parte2/medir_tudo.sh`; a ordem e as horas em
+`parte2/medidas/ordem-das-rodadas.txt`; cada rodada em `parte2/medidas/`; a tabela junta em `parte2/tempos.json`, por
+`parte2/juntar.py`). Nada mais meu rodava no PC; o Samuel podia estar usando: os números servem para comparar antes e
+depois, feitos na mesma hora. 21/12/2026, das 18:04 às 19:03.
+
+**Uma medida jogada fora (erro meu, consertado):** a primeira rodada (15:04 a 15:51, commit `b84df903`) mediu o "antes"
+sem a pasta `modelos` (o `git archive` não a traz: ela fica fora do git). Sem ela, o código de antes não acha a gravura
+nem lê o texto, e fica mais rápido do que é: a comparação saía injusta contra o "depois". Achei ao gerar o PDF de antes
+(181 páginas dos projetos saíam diferentes só por isso). Copiei a pasta para `_tmp/antes/modelos` e medi tudo de novo.
+A rodada descartada ficou em `parte2/medidas-descartadas-sem-os-modelos/`, só para registro.
 
 Do clique até o lugar ter a imagem e nada mais estar sendo feito por trás, em segundos: a mediana das três voltas (entre
 parênteses a menor e a maior volta), a página mais lenta e quantas vezes não terminou em 2 minutos.
 
 | lugar | antes | depois |
 |---|---|---|
-| 6 e 7, os cartões (escolher o filtro) | 1,80 (1,65 a 1,96); a mais lenta 10,1; 0 | **3,10** (2,79 a 3,13); a mais lenta **19,9**; 0 |
-| 8, filtros em tela cheia (abrir) | 0,02; a mais lenta 3,7; **6 de 54 não terminaram** (todas na Graduale 221) | 0,21 (0,17 a 0,26); a mais lenta 16,4; **0: termina em todas as páginas** |
-| 9, "Ver de perto" (abrir) | 0,60 (0,48 a 0,64); a mais lenta 3,8 | **0,03** (0,02 a 0,03); a mais lenta 0,1 |
-| 10, o "comparar" dele (Original) | 0,04; a mais lenta 3,5 | 0,02; a mais lenta 0,1 |
-| 11, o depois do Automático (clicar o filtro) | 0,55 (0,55 a 0,58); a mais lenta 1,9 | **0,94** (0,83 a 1,12); a mais lenta **5,6** |
-| 13, o "comparar" do Automático | 0,79 (0,77 a 0,81); a mais lenta 2,6 | **1,30** (1,13 a 1,36); a mais lenta **6,2** |
-| 14, o caderno (abrir a etapa 7) | 1,34 (1,29 a 1,37); a mais lenta 1,8 | **2,03** (1,90 a 2,11); a mais lenta 2,8 |
+| 6 e 7, os cartões (escolher o filtro) | 2,57 (2,47 a 2,80); a mais lenta 13,7; 0 | **3,36** (2,96 a 3,59); a mais lenta **19,8**; 0 |
+| 8, filtros em tela cheia (abrir) | 0,02; a mais lenta 4,0; **6 de 54 não terminaram** (todas na Graduale 221) | 0,23 (0,20 a 0,27); a mais lenta 16,2; **0: termina em todas as páginas** |
+| 9, "Ver de perto" (abrir) | 0,64 (0,57 a 0,64); a mais lenta 4,0 | **0,03** (0,03 a 0,03); a mais lenta 0,1 |
+| 10, o "comparar" dele (Original) | 0,04; a mais lenta 3,8 | 0,02; a mais lenta 0,2 |
+| 11, o depois do Automático (clicar o filtro) | 0,66 (0,61 a 0,67); a mais lenta 2,5 | **1,08** (0,94 a 1,17); a mais lenta **7,0** |
+| 13, o "comparar" do Automático | 0,93 (0,84 a 0,94); a mais lenta 2,7 | **1,43** (1,36 a 1,46); a mais lenta **8,2** |
+| 14, o caderno (abrir a etapa 7) | 1,55 (1,50 a 1,64); a mais lenta 2,0 | **2,15** (2,12 a 2,43); a mais lenta 3,1 |
 
-Por página (a mediana das três voltas e dos três filtros), a Graduale 221 (a maior, 3379 x 2402 pontos na tela do
-Automático) é sempre a mais lenta: cartões 6,6 → 10,3 s; depois do Automático 1,6 → 4,9 s; "comparar" do Automático
-2,1 → 5,5 s. Nas páginas pequenas (Palatino, Siebmacher) os cartões ficaram iguais ou um pouco mais rápidos.
+Por página (a mediana das três voltas e dos três filtros), a Graduale 221 é sempre a mais lenta: cartões 7,2 → 8,8 s;
+depois do Automático 1,8 → 5,7 s; "comparar" do Automático 2,4 → 5,8 s. Nas páginas pequenas (Palatino, Siebmacher) os
+cartões ficaram iguais ou um pouco mais rápidos.
 
-**Memória máxima do processo:** grupo dos filtros 2.361 a 2.440 MB antes, **3.142 a 3.578 MB** depois; grupo do
-Automático 2.681 a 2.692 MB antes, 2.614 a 3.244 MB depois. O notebook do Kaique tem 32 GB.
+**Memória máxima do processo:** grupo dos filtros 2.610 a 2.721 MB antes, **3.240 a 3.563 MB** depois; grupo do
+Automático 2.690 a 2.692 MB antes, 2.736 a 3.074 MB depois. O notebook do Kaique tem 32 GB.
 
-**Em resumo:** o "Ver de perto" ficou muito mais rápido (a página já está pronta: só diminui), a tela cheia dos filtros
-passou a terminar na Graduale (o conserto da memória de 15/12), e os cartões, o depois do Automático, o "comparar" dele
-e o caderno ficaram mais lentos (de 1,5 a 1,7 vezes na mediana; até 3 vezes na Graduale), porque agora desenham a página
-no tamanho do PDF. A ordem avisava ("Os cartões podem demorar mais do que hoje") e mandou só medir. A memória subiu
-cerca de 1 GB no pico.
-
----
+**Em resumo:** o "Ver de perto" ficou muito mais rápido (a página já está pronta: só diminui); a tela cheia dos filtros
+passou a terminar na Graduale (o conserto da memória de 15/12); os cartões ficaram cerca de 1,3 vez mais lentos na
+mediana, e o depois do Automático, o "comparar" dele e o caderno de 1,4 a 1,6 vez (até 3 vezes na Graduale), porque
+agora desenham a página no tamanho do PDF. A ordem avisava ("Os cartões podem demorar mais do que hoje") e mandou só
+medir. A memória sobe de 0,4 a 0,8 GB no pico.
 
 # A ordem de 15/12 (como ficou, para consulta)
 
