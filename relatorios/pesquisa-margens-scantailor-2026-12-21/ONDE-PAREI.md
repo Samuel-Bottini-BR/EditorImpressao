@@ -60,7 +60,7 @@ nossa tem, e duas ou três propostas com desenho para ele escolher.
 
 - [x] Item 1 — feito (abaixo).
 - [x] Item 2 — feito (abaixo).
-- [ ] Item 3
+- [x] Item 3 — feito (abaixo).
 - [ ] Item 4
 - [ ] Item 5
 
@@ -260,3 +260,49 @@ margens (o defeito já registrado, que a D-1093 manda consertar junto).
 - 07: o painel Automático com a etapa "6 Margens iguais — ligada no livro todo".
 - 08: a janela grande do Automático: quatro números, duas listas e a página antes e depois. **Nenhuma linha, cor ou medida
   em cima da página**; para mudar a margem é preciso digitar o número.
+
+---
+
+## Item 3 — A comparação: o ScanTailor tem / o nosso tem / falta
+
+Os números são os da lista do item 1. "Nosso" = o programa desta cópia (`925f2b1a`), conferido nos prints do item 2 e no
+código citado lá.
+
+| # | O ScanTailor tem | O nosso tem | Falta |
+|---|---|---|---|
+| 1 | três retângulos sobre a página: o do conteúdo, o da margem fixa e a borda da folha (tracejada) | nenhum retângulo: a página aparece já com a borda branca, como sai no PDF (print 04); no Mover, só o contorno azul da área branca com as alças de canto (print 05) | as linhas do conteúdo e da margem |
+| 2 | a margem pintada de roxo claro (azul se a página não iguala) | a margem é branca, igual ao papel; não dá para ver onde acaba o papel escaneado e começa a margem posta pelo programa | a cor que mostra a margem |
+| 3 | arrastar a linha do conteúdo muda a margem daquele lado | não | sim |
+| 4 | arrastar a linha da margem (e os cantos) muda a margem | não: só digitando o número na janela grande do Automático (print 08) | sim |
+| 5 | a margem nunca fica negativa | as caixas vão de 0 a 100 mm (`_opcoes_margens`) | — |
+| 6 | cursor de redimensionar perto das linhas e frase na barra de baixo | o Mover tem alças e cursor de mover; não há linha de margem para pegar | junto com o 3 e o 4 |
+| 7 | cada página guarda a própria margem; ao soltar, redesenha as miniaturas | a margem é uma só para o livro todo (`Projeto.margens_mm`); as miniaturas se refazem quando muda | margem por página |
+| 8 | Shift/Ctrl + arrastar move o conteúdo dentro da folha (e isso muda as margens) | o Mover arrasta o conteúdo livre dentro da área branca e gruda no meio e nas beiradas (print 05); mexe no lugar do conteúdo, **não** nas margens | nada a mais, se o Mover continuar sendo o jeito de mover |
+| 9 | botão direito: pôr linha deitada ou de pé, tirar uma, tirar todas; mostrar/esconder a margem fixa | **tem**, no Mover: "Pôr uma linha de pé aqui", "Pôr uma linha deitada aqui", "Tirar esta linha", "Tirar todas as linhas" (`ui/widgets/visualizador.py::contextMenuEvent`, 1248-1293; cópia do menu do ScanTailor) | o "mostrar a margem fixa" |
+| 10 | guias tracejadas verde-azuladas, no livro todo, guardadas em mm a partir do meio da folha | **tem** no Mover: tracejadas azuis, no livro todo, mm a partir do meio (`core/guias.py`; print 06) | só aparecem no Mover |
+| 11 | duplo clique no conteúdo encosta na guia mais perto | ao arrastar no Mover, a beirada gruda na linha (ímã, `core/guias.py`) | o duplo clique (outro jeito, mesmo fim) |
+| 12 | esconder o retângulo da margem fixa | não há retângulo | junto com o 1 |
+| 13 | quatro medidas (cima, baixo, esquerda, direita) no painel, da página da vez | quatro medidas, do livro todo, só na janela grande do Automático (print 08); o painel Automático mostra só "ligada no livro todo" (print 07) | as medidas à vista ao lado da página; por página |
+| 14 | dois cadeados (cima = baixo; esquerda = direita) | não | sim |
+| 15 | "Auto Margins": a margem é o branco que a página já tinha | não (deixado "para depois" de propósito no `core/margens_scantailor.py`) | sim, se ele quiser |
+| 16 | "Apply To..." das margens: esta, todas, daqui em diante, alternadas (daqui em diante ou todas), escolhidas, alternadas das escolhidas; e quais lados | não: "Esta etapa vale sempre no livro todo" (print 08; D-484) | o "aplicar em" com lados — é o que a D-1093 pede ("só nas páginas escolhidas") |
+| 17 | "Match size with other pages" por página | uma caixinha para o livro todo; a página muito maior sai sozinha da conta, com aviso (D-099) | por página |
+| 18 | modo Auto / Manual / Original (na v1.2.1, separado em deitado e em pé) | as mesmas escolhas nas duas listas: "o programa escolhe", "onde estava na página" e as posições (print 08) | — |
+| 19 | nove botões de posição | duas listas ("página menor, de cima a baixo" e "de um lado ao outro") | só a forma (botões ou listas) |
+| 20 | "Apply To..." do alinhamento | não (livro todo) | junto com o 16 |
+| 21 | (v1.2.1) "Lock aggregate size" e "Match size to all pages" | a caixinha do livro já faz o "todas" | o "travar o tamanho do livro" |
+| 22 | (v1.2.1) "Source DPI" e "Fix all..." | não: os mm se contam pela resolução de trabalho do programa | não faz falta [dedução minha] |
+| 23 | quadro "Guides Help" com os atalhos | a frase "Para pôr uma linha sua, clique com o botão direito na página." no Mover | — |
+| 24 | tamanho da folha final embaixo ("163 x 287 mm"), muda enquanto arrasta | "Área branca: A própria página (21,3 × 27,5 cm)" no painel do Mover (print 05); nada na barra de baixo | o tamanho à vista enquanto se mexe |
+| 25 | miniaturas com a mesma cor e linhas; marca na página que destoa | miniaturas como saem no PDF (com o branco), sem cor e sem marca | a marca da página que destoa (é o item 2.15 do plano) |
+| 26 | ordenar as miniaturas por largura, altura ou desvio | não | sim, se ele quiser |
+| 27 | de fábrica: 10/5/10/5 mm, centro, "Auto" desligado, "Match size" ligado | de fábrica: 10/5/10/5 mm, no meio (D-075); a caixinha "Margens iguais" vem **desligada** (a D-643 manda vir ligada; ainda não feito) | a D-643 |
+
+**O que muda para quem usa (o Kaique).**
+- Hoje ele liga "Margens iguais", e o único jeito de ver a margem é olhar a página em "Duas lado a lado", no Mover ou nas
+  miniaturas, onde ela aparece **branca** (igual ao papel). Para mudar, abre a janela grande do Automático e digita.
+  Vale para o livro todo.
+- No ScanTailor ele **vê** a margem pintada, **puxa a linha** com o mouse e vê o número mudar ao lado, e o tamanho da
+  folha embaixo; e escolhe se a mudança vale só nesta página, nas escolhidas, nas pares ou ímpares, ou em todas.
+- O nosso já tem parecido: as linhas de apoio do ScanTailor, o menu do botão direito delas e o mover o conteúdo (no
+  Mover).
