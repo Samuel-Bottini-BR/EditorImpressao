@@ -61,7 +61,7 @@ nossa tem, e duas ou três propostas com desenho para ele escolher.
 - [x] Item 1 — feito (abaixo).
 - [x] Item 2 — feito (abaixo).
 - [x] Item 3 — feito (abaixo).
-- [ ] Item 4
+- [x] Item 4 — feito (abaixo).
 - [ ] Item 5
 
 ---
@@ -306,3 +306,81 @@ código citado lá.
   folha embaixo; e escolhe se a mudança vale só nesta página, nas escolhidas, nas pares ou ímpares, ou em todas.
 - O nosso já tem parecido: as linhas de apoio do ScanTailor, o menu do botão direito delas e o mover o conteúdo (no
   Mover).
+
+---
+
+## Item 4 — As propostas (só propostas: nenhuma "vai ser feita"; quem escolhe é o Samuel)
+
+Desenhos em `imagens/` (feitos com a página 12 de verdade do "Na escola de Jesus", **são desenhos, não o programa**):
+`resumo-propostas.png` (a mesma página, no mesmo enquadramento: hoje e as três propostas),
+`proposta-1-como-o-scantailor.png`, `proposta-2-no-mover.png`, `proposta-3-so-mostrar.png`, e
+`scantailor-e-nosso-hoje.png` (o print dele ao lado do nosso Mover de hoje, com o que olhar circulado em vermelho).
+Medidas dos desenhos: as de fábrica (10 mm dos lados, 5 mm em cima e embaixo) mais uma sobra inventada para igualar ao
+livro (4 mm dos lados, 6 mm em cima e embaixo), por isso aparecem "14" e "11".
+
+**O que vale nas três (lido e deduzido):**
+- **De onde vem a conta.** A tela do ScanTailor (`ImageView`) é escrita em C++ sobre o esqueleto de tela dele próprio
+  (`ImageViewBase`, os "interaction handlers" de `src/core/interaction/`); não se encaixa na nossa janela, que é PySide6.
+  O mapa de 01/10 já dizia o mesmo: "O que não dá para trazer é a tela do ScanTailor (editor de zonas, guias...)"
+  (`docs/pesquisa/fase2-mapa-scantailor.md`, linha 14) [lido]. Então, nas três, **a conta das margens viria do código
+  original** (`Utils.cpp`: `calcSoftMarginsMM`, `calcPageRectPhys`, `calcMarginsMM`; `Settings.cpp`: o tamanho do livro),
+  compilada na DLL que já usamos para as outras ferramentas (`st_ferramentas.dll`, chamada por `ctypes`), no lugar da
+  tradução de `core/margens_scantailor.py` (D-1093, D-202). **A tela seria refeita** imitando o comportamento lido no
+  item 1 [dedução minha, apoiada no mapa]. Licença: GPL-3, já aceita (17/09).
+- **Uma regra só (CLAUDE.md §11.12):** a conta da DLL num lugar só de `core/`, chamada pela tela, pelas miniaturas, pelo
+  Automático e pelo PDF, como hoje todos passam por `core/pipeline.py::compor_como_no_pdf`.
+- **O que fica igual ao já escolhido:** margens de fábrica 10 mm dos lados e 5 mm em cima e embaixo (D-075); a página
+  muito maior fica fora da conta sozinha e avisa (D-099); a tela mostra a página como sai no PDF (D-329) — a cor das
+  propostas 1 e 2 é **só dentro da ferramenta das margens**, nunca no PDF, e as miniaturas continuam iguais ao PDF
+  (D-649; no ScanTailor elas ficam pintadas, aqui não); o conserto da Mão sem as margens entra junto (D-1093).
+- **O que muda em todas, e precisa do "sim" dele:** a margem passa a poder ser **por página** (hoje é uma só para o
+  livro: D-484, escolha da gerente). Isso muda o formato do `projeto.json` (as margens de cada página guardadas na
+  página) — mudança de formato de arquivo, que o CLAUDE.md §6 manda perguntar. Projetos antigos continuariam abrindo com
+  a margem do livro em todas as páginas [dedução].
+- A D-643 (a caixinha vir ligada de fábrica) não muda com nenhuma.
+
+### Proposta 1 — igual ao ScanTailor (a mais parecida)
+- **Desenho:** `imagens/proposta-1-como-o-scantailor.png`.
+- **O que o Kaique vê:** uma ferramenta nova "Margens" na barra da esquerda. A página com a margem **pintada de roxo
+  claro**, uma linha cheia em volta do impresso, outra na margem fixa, a borda da folha tracejada, e as linhas de apoio
+  tracejadas atravessando a tela. No painel: as quatro medidas com dois cadeados, "Usar o branco que a página já tinha"
+  (o "Auto Margins"), "aplicar em..." (esta, todas, daqui em diante, pares, ímpares, escolhidas; e quais lados),
+  "Do tamanho das outras páginas" (o "Match size", por página), os nove botões de posição e outro "aplicar em...". Na
+  barra de baixo, o tamanho da folha daquela página, que muda enquanto ele puxa.
+- **O que ele faz:** puxa qualquer linha com o mouse, ou digita; o número e a linha andam juntos. Botão direito põe ou
+  tira linha de apoio. Duplo clique encosta o impresso na linha de apoio mais perto.
+- **O que muda no programa:** ferramenta nova na barra (mudar tela: pergunta), margem por página (formato: pergunta),
+  "Auto Margins" (hoje deixado "para depois"), nove botões no lugar das duas listas. É a maior das três.
+- **De onde veio:** a tela da etapa Margens do ScanTailor (item 1 inteiro), refeita; as contas, código original.
+
+### Proposta 2 — no Mover, com a margem que se puxa (meio-termo)
+- **Desenho:** `imagens/proposta-2-no-mover.png`.
+- **O que o Kaique vê:** a ferramenta Mover de hoje (que já mostra a página com as margens, a área branca e as linhas de
+  apoio iguais às do ScanTailor) ganha a margem **pintada** (só ali), a **medida escrita em cada lado** ("11 mm", "14"),
+  uma linha laranja com alças em volta do impresso, e no painel "Margem desta página": as quatro medidas com cadeados,
+  "aplicar em: só esta página" (só esta, todas, daqui em diante, pares, ímpares, escolhidas) e a caixinha "Margens
+  iguais" com as listas de posição de hoje. O tamanho da folha embaixo.
+- **O que ele faz:** puxa a linha laranja para mudar a margem daquela página (ou das escolhidas no "aplicar em"); arrasta
+  o impresso como hoje para mudar o lugar.
+- **O que muda no programa:** nenhuma ferramenta nova; o Mover cresce (vira "Mover e margens", nome a escolher); margem
+  por página (formato: pergunta). Fica de fora: "Auto Margins", nove botões, ordenar miniaturas.
+- **Cuidado:** no Mover, puxar o canto hoje **aumenta ou diminui o impresso** (escala). A linha da margem teria de ser
+  outra, separada das alças de hoje, para o Kaique não confundir [dedução minha].
+- **De onde veio:** o desenho na página e o puxar vêm do ScanTailor (itens 1 a 4, 13, 14, 16, 24); o resto é o nosso
+  Mover de hoje.
+
+### Proposta 3 — só mostrar (a mais simples)
+- **Desenho:** `imagens/proposta-3-so-mostrar.png`.
+- **O que o Kaique vê:** a página como sai (margem branca, como hoje), com uma linha tracejada verde em volta do
+  impresso e **as medidas escritas do lado de fora** (régua: "11", "14"), ligadas por uma caixinha "Mostrar as medidas na
+  página". O tamanho da folha embaixo. O painel das margens é o de hoje (quatro números e as duas listas), com um
+  "aplicar em" novo: o livro todo (de fábrica), só esta, escolhidas, pares, ímpares.
+- **O que ele faz:** olha; para mudar, digita o número (como hoje) e escolhe onde vale.
+- **O que muda no programa:** só desenho por cima da página e o "aplicar em"; margem por página (formato: pergunta). Não
+  puxa linha com o mouse.
+- **De onde veio:** as medidas e o tamanho da folha à vista vêm do ScanTailor (itens 13 e 24); a régua desenhada na
+  página é ideia minha, não existe no ScanTailor (lá as medidas ficam só no painel).
+
+**Minha sugestão, como pesquisador (ele decide):** a proposta 2. Ela aproveita o que já existe e já é cópia do
+ScanTailor (o Mover com as linhas de apoio e o menu do botão direito), dá o que ele pediu nas palavras dele ("linhas
+guias", "as medidas do lado", "só em páginas escolhidas") e não cria ferramenta nova.
