@@ -59,7 +59,7 @@ nossa tem, e duas ou três propostas com desenho para ele escolher.
 ## Andamento
 
 - [x] Item 1 — feito (abaixo).
-- [ ] Item 2
+- [x] Item 2 — feito (abaixo).
 - [ ] Item 3
 - [ ] Item 4
 - [ ] Item 5
@@ -211,3 +211,52 @@ do Samuel, com o "Match size" marcado, está roxo — confere com o código.
 (`getAggregateHardSizeMM`); a tela (`ImageView`), as miniaturas (`Thumbnail`) e a saída (`Task::process` →
 `calcPageRectPhys`) chamam as mesmas funções. Ou seja, no ScanTailor a página grande, as miniaturas e o arquivo final
 usam a mesma conta.
+
+---
+
+## Item 2 — A nossa: onde as margens aparecem ou se escolhem
+
+**Como os prints foram feitos.** Programa de verdade desta cópia (commit de partida `925f2b1a`), escondido
+(`QT_QPA_PLATFORM=offscreen`, com `QT_QPA_FONTDIR=C:/Windows/Fonts` para as letras saírem), janela 1600 × 900, pasta de
+dados e de projetos numa pasta do scratchpad (`trab_margens`, `trab_margens2`), nunca a do Samuel. Livro: **cópia das 16
+primeiras páginas do "Na escola de Jesus"** (o mesmo livro do print do Samuel no ScanTailor; a página 12 é a do Alfa e
+Ômega, a 13 a da baleia). O PDF já vem uma página por folha (199 páginas de 532 × 752 pontos), então "já dividido" vale
+sem passar pelo Dividir. Livro aberto do zero; as Margens iguais ligadas **pela caixinha do Cortar**, como o Kaique faria;
+nenhuma outra etapa ligada (sem cortar, sem filtro: Original). O script foi passado ao Python pela entrada (nenhum
+arquivo de script gravado no projeto). Cada print foi aberto e conferido.
+
+| Lugar | O que mostra / o que se escolhe | Função | Print |
+|---|---|---|---|
+| Ferramenta **Cortar**, parte "Já feito no livro todo" | caixinha "Margens iguais" (liga e desliga para o livro todo, com desfazer) e "mudar no Automático..." | `ui/tela_conferir.py::_montar_aba_bordas` (linhas 1976-1995) e `_mudar_margens_iguais` (1998-) → `Projeto.margens_iguais` | `imagens/nosso-01-cortar-caixinha-desligada.png`, `nosso-02-cortar-caixinha-ligada.png` |
+| **Painel Automático**, etapa "6 Margens iguais" | só a caixinha da etapa e a frase "ligada no livro todo"; as medidas ficam no "ajustar a etapa escolhida ›" | `ui/automatico.py::PainelAutomatico` (689-), texto da etapa em `texto_das_opcoes` (148-, linhas 190-192) | `imagens/nosso-07-painel-automatico-margens.png` |
+| **Janela grande do Automático**, etapa "Margens iguais" | as quatro margens em mm (esquerda, em cima, direita, embaixo; 0 a 100 mm, uma casa), "página menor, de cima a baixo" (em cima / no meio / embaixo / o programa escolhe / onde estava na página), "de um lado ao outro" (à esquerda / no meio / à direita / o programa escolhe / onde estava na página), a frase "Esta etapa vale sempre no livro todo", e a página de antes e depois | `ui/automatico.py::PainelDeOpcoes._opcoes_margens` (2530-2559), `_margens_mudaram`/`_alinhamento_mudou` (2623-2631), `_mostrar_opcoes` (2638-, 2698-2703); nomes das listas de `core/margens_scantailor.py` (`NOMES_VERTICAIS`, `NOMES_HORIZONTAIS`) | `imagens/nosso-08-janela-grande-margens.png` |
+| **Página grande, Mão, "Uma página"** | a página **sem** as margens (o defeito já conhecido: "a Mão e as ferramentas de marcar mostram a página sem o Mover e as margens", conferência com o mouse de 15/12) | a vista da Mão (o motor da prévia, primeira parte); a conta das margens não entra ali | `imagens/nosso-03-mao-uma-pagina-12.png` |
+| **Página grande, "Duas lado a lado"** | as páginas 12 e 13 **com** a margem branca em volta, do tamanho do livro | `ui/tela_conferir.py::_previa_do_lado_a_lado` (8913-) → `_como_sai_no_pdf` (4949-) → `core/pipeline.py::compor_como_no_pdf` (4942-) | `imagens/nosso-04-mao-duas-lado-a-lado-12-13.png` |
+| **Ferramenta Mover** | a página com as margens, dentro da "Área branca" ("A própria página (21,3 × 27,5 cm)"), "tamanho da folha...", tamanho do conteúdo em %, "Centralizar", "voltar como veio", "usar em todas...", e as **Linhas de apoio**: "Linhas automáticas (meio e beiradas)" e linhas do Kaique pelo botão direito (tracejadas azuis, valem no livro todo, guardadas em mm a partir do meio da folha, como no ScanTailor) | `ui/tela_conferir.py::_montar_aba_mover` (2228-), `_atualizar_o_mover` (2302-, usa `_com_as_margens`, 4935-), `_mostrar_as_linhas_de_apoio` (2152-), `_mudar_as_linhas_de_apoio`; a conta das linhas em `core/guias.py` | `imagens/nosso-05-mover-pagina-12.png`, `nosso-06-mover-pagina-12-com-linhas.png` (com uma linha de pé no meio e uma deitada 10 cm acima do meio, postas pelo script pelo mesmo caminho do botão direito: `_gravar_no_livro("guias", ...)`) |
+| Miniaturas (tira e grade "Todas as páginas"), cartões do Filtro, "antes / depois", tela cheia | a página como sai no PDF, com as margens | `_como_sai_no_pdf` → `compor_como_no_pdf` (`_atualizar_cartoes` 4836-, `_cartoes_prontos` 5097-, `_acertar_as_miniaturas_movidas` 5744-, `_mostrar_antes_depois` 8940-) | tira visível nos prints 03, 04 e 07 (as miniaturas pequenas; a margem branca quase não se vê nesse tamanho) |
+| Medir por trás | ao ligar, mede o tamanho de cada página pronta para achar o tamanho do livro; até terminar, a tela mostra sem margem | `ui/tela_conferir.py::_conta_das_margens` (4921-), `_medir_as_margens` (5012-) → `ui/tarefas.py::TarefaMedirAsMargens` (332-) → `core/pipeline.py::medir_o_livro_para_as_margens` | — (sem tela própria) |
+| PDF | a página colada na folha branca com as margens | `core/pipeline.py::processar` (4866-4871) → `medir_o_livro_para_as_margens` → `_por_as_margens` (5279-) → `core/margens_scantailor.py::compor_com_margens` | — |
+| Prévia do Automático | o "depois" com as margens | `core/automatico.py` (1377-1381, 1560-1564) → mesma medida | dentro do print 08 |
+| Frase do resumo antes de processar | "deixar todas as páginas do tamanho da maior, com margens iguais" | `core/pipeline.py` (5384-5386) | — |
+| Aviso da página muito maior | "Esta página é bem maior que as outras e ficou fora da conta das margens iguais: sai do tamanho dela." | `core/margens_scantailor.py::paginas_muito_maiores`, `AVISO_DA_FOLHA_MAIOR`; `core/pipeline.py::_anotar_folha_maior` | — (o livro de teste não tem página muito maior) |
+| Receitas | as três opções vão junto na receita | `core/perfis.py` (linha 51) | — |
+| Tela antiga "O que fazer" | caixinha e as mesmas opções; **a tela não abre mais** (código velho, achado AB-01 da vistoria) | `ui/tela_opcoes.py` (751-755, 883-1007) | — |
+| Configurações, "Margem da encadernação" | **outra coisa**: a margem da impressão em cadernos, não a da página | `ui/tela_configuracoes.py` (303-325) | — |
+
+**Onde mora a regra hoje.** A conta é uma só, `core/margens_scantailor.py` (tradução para Python das contas do
+`Utils.cpp`/`Settings.cpp` do ScanTailor, D-1093 a chamou de tradução, contra a D-202), e todos os caminhos que mostram a
+página como sai passam por `core/pipeline.py::compor_como_no_pdf`. As escolhas são **três campos do livro**
+(`margens_iguais`, `margens_mm`, `margens_alinhamento`): não há margem por página, nem "Match size" por página (só a
+página muito maior sai da conta, sozinha). A exceção é a vista da Mão e das ferramentas de marcar, que hoje não mostra as
+margens (o defeito já registrado, que a D-1093 manda consertar junto).
+
+**O que se vê nos prints (conferido abrindo cada um):**
+- 01/02: a caixinha "Margens iguais" no fim do painel do Cortar, desmarcada e depois marcada.
+- 03: na Mão, "Uma página", a página 12 sai do tamanho do scan, sem a borda branca.
+- 04: em "Duas lado a lado", as páginas 12 e 13 saem com a borda branca em volta (10 mm dos lados, 5 mm em cima e embaixo,
+  e a sobra para ficarem do tamanho do livro).
+- 05/06: no Mover, a página dentro da área branca (com as margens), e as linhas de apoio tracejadas azuis atravessando só
+  a área branca.
+- 07: o painel Automático com a etapa "6 Margens iguais — ligada no livro todo".
+- 08: a janela grande do Automático: quatro números, duas listas e a página antes e depois. **Nenhuma linha, cor ou medida
+  em cima da página**; para mudar a margem é preciso digitar o número.
