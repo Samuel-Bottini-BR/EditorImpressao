@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As Margens: como é no ScanTailor e como pode ficar no nosso</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>As Margens: como é no ScanTailor e como pode ficar no nosso</h1>
+<p>21/12/2026 · pesquisa · <strong>nada do programa mudou</strong></p>
+<h2>Do que se trata</h2>
+<p>É a parte do programa onde se escolhe a <strong>margem branca em volta de cada página</strong> ("Margens iguais"). No nosso programa
+ela fica hoje em três lugares: a caixinha <strong>"Margens iguais"</strong> no fim do painel da ferramenta <strong>Cortar</strong>; a etapa
+<strong>"6 Margens iguais"</strong> do painel <strong>Automático</strong>; e, para mudar os números, a janela grande do Automático (<strong>"abrir em
+janela grande"</strong>, etapa "Margens iguais").</p>
+<p>Você abriu o ScanTailor na etapa Margens e viu as linhas e as medidas do lado. Esta pesquisa leu o código do ScanTailor
+para contar tudo o que aquela tela faz, comparou com a nossa e traz três jeitos de a nossa ficar, para você escolher.</p>
+<p><strong>Resumo em uma imagem</strong> (a mesma página 12 do "Na escola de Jesus", com as Margens iguais ligadas; são desenhos, não o
+programa):</p>
+<p><img alt="Hoje e as três propostas" src="imagens/resumo-propostas.png" /></p>
+<h2>O que a tela do ScanTailor faz</h2>
+<p><img alt="O seu print do ScanTailor e o nosso Mover de hoje, a mesma página 12" src="imagens/scantailor-e-nosso-hoje.png" /></p>
+<ul>
+<li><strong>A margem pintada.</strong> A parte que vai virar margem fica <strong>roxo claro</strong> quando a página está do tamanho das outras, e
+  <strong>azul</strong> quando não está (aí ela sai do tamanho dela). Só na tela: no arquivo final é branco.</li>
+<li><strong>Três linhas.</strong> Uma em volta do impresso, uma na margem escolhida, e a borda da folha (tracejada). As linhas cheias se
+  <strong>puxam com o mouse</strong>, e o número no painel muda junto.</li>
+<li><strong>As quatro medidas</strong> em mm: Top (em cima), Bottom (embaixo), Left (esquerda), Right (direita), com <strong>dois cadeados</strong>:
+  fechado, em cima fica igual a embaixo, e esquerda igual a direita.</li>
+<li><strong>Cada página tem a sua margem.</strong> O que se muda vale para a página da vez. O botão <strong>"Apply To..."</strong> leva a margem para:
+  só esta, todas, desta em diante, uma sim outra não (as pares ou as ímpares), as escolhidas; e deixa escolher quais
+  lados levar. É assim que o ScanTailor faz a margem da costura diferente nas pares e nas ímpares.</li>
+<li><strong>"Auto Margins".</strong> Em vez de um número, usa o branco que a página já tinha em volta do impresso.</li>
+<li><strong>"Match size with other pages"</strong> (ligado de fábrica): a página fica do tamanho da maior. <strong>Os nove botões</strong> dizem onde
+  a página menor fica dentro da folha (no meio, em cima, num canto...). <strong>"Mode: Auto"</strong>: o programa escolhe sozinho,
+  olhando onde o impresso estava na folha escaneada.</li>
+<li><strong>Linhas de apoio.</strong> Pelo botão direito, põe-se uma linha deitada ou de pé; elas valem para o livro todo. Dois cliques
+  no impresso encostam ele na linha mais perto. O quadro "Guides Help" explica os atalhos.</li>
+<li><strong>O tamanho da folha embaixo</strong> ("163 x 287 mm" no seu print), que muda enquanto se puxa a linha.</li>
+<li><strong>As miniaturas</strong> também aparecem pintadas.</li>
+</ul>
+<p>O seu ScanTailor é a versão de 2019. A versão nova, a que o nosso programa usa por dentro, tem tudo isso e mais quatro
+coisas pequenas (o "Mode" separado em deitado e em pé, travar o tamanho do livro, igualar todas de uma vez e a resolução
+do scan). Dessas não há print, só o código.</p>
+<h2>O que o nosso tem hoje</h2>
+<ul>
+<li><strong>As contas são as do ScanTailor, mas reescritas por nós</strong>, não o código original.</li>
+<li><strong>A margem é branca como o papel</strong>: não se vê onde acaba o papel escaneado e começa a margem que o programa pôs.</li>
+<li><strong>Vale sempre para o livro todo.</strong> Para mudar, digita-se o número na janela grande do Automático:</li>
+</ul>
+<p><img alt="A janela grande do Automático, etapa Margens iguais: quatro números e duas listas" src="imagens/nosso-08-janela-grande-margens.png" /></p>
+<ul>
+<li><strong>As linhas de apoio do ScanTailor já existem</strong>, com o mesmo menu do botão direito, mas só na ferramenta Mover:</li>
+</ul>
+<p><img alt="A ferramenta Mover com duas linhas de apoio (tracejadas azuis)" src="imagens/nosso-06-mover-pagina-12-com-linhas.png" /></p>
+<ul>
+<li><strong>Defeito já conhecido:</strong> na Mão, em "Uma página", a página aparece <strong>sem</strong> a margem; em "Duas lado a lado" ela aparece.
+  Você pediu que esse conserto venha junto.</li>
+</ul>
+<p><img alt="Na Mão, &quot;Uma página&quot;: sem a margem branca" src="imagens/nosso-03-mao-uma-pagina-12.png" /></p>
+<p><img alt="Em &quot;Duas lado a lado&quot;: com a margem branca em volta das páginas 12 e 13" src="imagens/nosso-04-mao-duas-lado-a-lado-12-13.png" /></p>
+<p><strong>O que falta no nosso:</strong> ver a margem com cor; puxar a linha com o mouse; as medidas ao lado da página e os cadeados;
+mudar só nesta página, nas escolhidas, nas pares ou nas ímpares; o tamanho da folha à vista; usar o branco que a página
+já tinha.</p>
+<h2>As três propostas</h2>
+<h3>Proposta 1 — igual ao ScanTailor (a mais completa)</h3>
+<p><img alt="Proposta 1" src="imagens/proposta-1-como-o-scantailor.png" /></p>
+<ul>
+<li>Uma ferramenta nova, "Margens", na barra da esquerda, com tudo o que a tela do ScanTailor tem: a margem roxa, as três
+  linhas que se puxam, as medidas com cadeados, "usar o branco que a página já tinha", os nove botões, os dois "aplicar
+  em..." e o tamanho da folha embaixo.</li>
+<li>É a que mais muda o programa: ferramenta nova e os nove botões no lugar das duas listas de hoje.</li>
+</ul>
+<h3>Proposta 2 — no Mover, com a margem que se puxa (meio-termo)</h3>
+<p><img alt="Proposta 2" src="imagens/proposta-2-no-mover.png" /></p>
+<ul>
+<li>A ferramenta Mover, que já mostra a página com as margens e as linhas de apoio, passa a mostrar a margem <strong>pintada</strong>
+  (só ali) com <strong>a medida escrita em cada lado</strong>, e uma linha laranja que se <strong>puxa</strong> para mudar a margem.</li>
+<li>No painel: "Margem desta página" com as quatro medidas e os cadeados, e <strong>"aplicar em"</strong>: só esta, todas, desta em
+  diante, pares, ímpares, escolhidas. A caixinha "Margens iguais" e as duas listas de hoje ficam.</li>
+<li>Sem ferramenta nova. Cuidado: hoje, no Mover, puxar o canto aumenta ou diminui o impresso; a linha da margem teria de
+  ser outra, bem diferente, para não confundir.</li>
+</ul>
+<h3>Proposta 3 — só mostrar (a mais simples)</h3>
+<p><img alt="Proposta 3" src="imagens/proposta-3-so-mostrar.png" /></p>
+<ul>
+<li>A página continua como sai (margem branca), com <strong>as medidas escritas do lado de fora</strong>, como uma régua, e o tamanho da
+  folha embaixo. Liga e desliga numa caixinha.</li>
+<li>Para mudar, digita-se o número, como hoje, e escolhe-se onde vale: o livro todo, só esta, escolhidas, pares, ímpares.</li>
+<li>Não se puxa nada com o mouse. A régua escrita na página é ideia desta pesquisa: o ScanTailor não tem (lá as medidas
+  ficam só no painel).</li>
+</ul>
+<h2>O que você escolhe</h2>
+<p><strong>O que você escolhe: como fica a tela onde se ajusta a margem.</strong></p>
+<ul>
+<li><strong>Proposta 1:</strong> fica igual ao ScanTailor, com ferramenta nova. Mais trabalho; o Kaique ganha tudo o que o ScanTailor
+  tem.</li>
+<li><strong>Proposta 2 (sugestão desta pesquisa):</strong> a margem pintada, as medidas de cada lado e o puxar com o mouse ficam no
+  Mover, que já tem as linhas de apoio iguais às do ScanTailor. Dá o que você pediu (as linhas, as medidas do lado, só nas
+  páginas escolhidas) sem ferramenta nova.</li>
+<li><strong>Proposta 3:</strong> só mostra as medidas; mudar continua sendo digitar.</li>
+<li><strong>Só comentário.</strong></li>
+</ul>
+<p><strong>Nas três:</strong>
+- A conta passa a ser <strong>o código original do ScanTailor</strong>, como você pediu. A tela é refeita no nosso programa, porque a
+  do ScanTailor é de outro tipo e não encaixa na nossa janela.
+- Continua igual: as margens de fábrica (10 mm dos lados, 5 mm em cima e embaixo, e você pode mudar); a página muito maior
+  que as outras sai sozinha da conta e avisa; o arquivo final sai igual à tela (a cor e as medidas são só enquanto se
+  ajusta, nunca vão para o arquivo); a caixinha "Margens iguais" continua ligando e desligando.
+- Muda: <strong>a margem passa a poder ser diferente em cada página</strong>. Os livros já começados abrem com a mesma margem em todas,
+  como hoje.</p>
+<p><strong>Situação de agora:</strong> só pesquisa; nada mudou no programa. Entra depois da segunda parte do conserto da tela (a prévia),
+junto com o conserto da Mão sem a margem.</p>
+<p><strong>De onde veio:</strong> o seu pedido de 21/12 ("lá no scan tailor quando vai botar as margens iguais aparecem alguma regua na
+propria tela mostrando como ficaria ou tipo linhas guias?" e "tem as medidas do lado também"). Código lido: ScanTailor
+Advanced, versão 1.2.1 (licença GPL-3, que você liberou em 17/09), e a versão de 2019 que está no seu PC, para conferir o
+seu print. Os prints do nosso foram tirados escondidos, numa cópia de 16 páginas do "Na escola de Jesus".</p>
+<p>(Para consulta: D-1093, D-1094, D-075, D-099, D-329, D-484, D-643.)</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 21/12/2026 às 17:44</p>
+</body>
+</html>
