@@ -6,6 +6,309 @@ Ordem desta retomada: `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORD
 ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 15/12 continua abaixo, em "A ordem de
 15/12".
 
+## Arquivos que vou mexer
+
+- `core/automatico.py` — não mexi nesta retomada (os itens 1 a 6 de 15/12 já tinham mexido; vieram na cópia)
+- `ui/automatico.py` — idem, não mexi
+- `ui/widgets/filtros_tela_cheia.py` — idem, não mexi
+- `ui/widgets/folhas_do_caderno.py` — idem, não mexi
+- `tests/test_motor_da_previa_na_tela.py` — idem, não mexi
+- `relatorios/motor-da-previa-parte2-2026-12-15/ONDE-PAREI.md` — veio na cópia; não mudou
+- `relatorios/motor-da-previa-parte2-2026-12-15/parte2/juntar.py` — veio na cópia; não mudou
+- `relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py` — veio na cópia; não mudou
+- `relatorios/motor-da-previa-parte2-2026-12-15/parte2/partida-item2.txt` — veio na cópia; não mudou
+- `relatorios/motor-da-previa-parte2-2026-12-15/parte2/tempos.json` — veio na cópia; não mudou
+- `tests/test_filtros_tela_cheia.py` — só test_a_pagina_da_tela_cheia_e_a_que_sai e test_ajuste_mexido_mostra_a_pagina_como_sai
+- `tests/test_tirar_fundo_no_programa.py` — só test_cartao_mostra_o_fundo_tirado_de_verdade e test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
+- `tests/test_decisoes_automatico_ver_como_fica.py` — só os cinco testes da lista
+- `tests/test_decisoes_automatico_margens_no_depois.py` — só os dois testes da lista (e o ajudante `_como_a_tela_mostra`, que só eles usam: ressalva)
+- `tests/test_misto_consertos.py` — só os quatro testes da lista
+- `tests/test_decisoes_previa_dividida.py` — só a folha dupla e os dois testes da lista (e o ajudante `_metades_do_rodar`, que só um deles usa: ressalva)
+- `tests/test_decisoes_gravura_a_mao.py` — só os dois testes da lista
+- `tests/test_decisoes_quadrados_brancos.py` — só o teste da lista
+- `tests/test_motor_da_previa_parte2.py`
+- `ui/tarefas.py` — só comentário que ficou falso
+- `ui/tela_conferir.py` — só código sem uso e comentário que ficou falso
+- `ui/tela_ampliada.py` — não precisou mexer (o comentário dela continua verdade)
+- `core/pipeline.py` — só comentário que ficou falso
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ONDE-PAREI.md` (novo)
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.md` (novo)
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.html` (novo)
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.pdf` (novo)
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/` (novo)
+- `_tmp/` (fora do git)
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1089: Chat 21/12, depois de saber que, sem o conserto da trava (D-1088), a ordem aprovada da segunda parte da prévia continua barrada, da proposta (ordem nova com o mesmo trabalho, começando da versão de teste, com o trabalho já feito copiado primeiro) e de "que problemas do teste com mouse?", à pergunta "Posso escrever a ordem nova do motor para você aprovar?": "ok"
+- D-1088: Chat 21/12, depois da pergunta do agente do conserto da trava (comparar com a versão de teste do GitHub ou a do computador), de "não entendi a pergunta", "pera ai, mas como era antes?" e "mas a trava já serve para o agente não mexer né?": "quer saber, esquece isso ai, e vamos só continuar o trabalho de consertar o motor"
+- D-1084: Chat 21/12, depois de a gerente explicar os dois "antes" do Automático (o lado "antes" da janela, a página crua da D-577, e o lado esquerdo do comparar da tela cheia, a página com o que já foi aplicado) e perguntar se a resposta "a" da D-1082 continuava valendo: "Tá eu vou deixar isso para arrumar depois, mas o antes deveria funcionar, como um visor para se notar a diferença entre as ultimas mudanças aplicadas ao pdf referente as que eu estou fazendo agora, as que realmente foram aplicadas."
+- D-1083: Chat 20/12, depois do resumo da ordem (o que o agente faz, o que não pode fazer, o que ele vai ver no fim) e da pergunta "Você aprova esta ordem, para eu encerrar a antiga e abrir um agente novo?": "ok"
+- D-1080: Chat 19/12, sobre a pergunta 1 da segunda parte do motor da prévia (os cartões procuram a gravura na página aberta?). Ele: "meu medo é com essa mudança criar novos erros dentro do aplicativo" · "vamos fazer o motor sem mecher nisso agora? pode dar merda se não mexer nisso agora?" · "é que dai vamos estar mechendo em funções que já fizemos funcionar né" · à pergunta "Posso anotar só isto: terminar o motor agora, sem mexer nos filtros, com cada cartão procurando a gravura sozinho?": "sim"
+- D-1081: Chat 19/12, sobre a pergunta 3 da segunda parte do motor da prévia (os 14 testes antigos dos grupos A, B e C). À pergunta "Você aprova que os 14 primeiros testes (9 + 3 + 2) sejam acertados desse jeito na ordem nova?": "ok, mas o automatico não esta sendo mexido ainda?"
+- D-1082: Chat 20/12, sobre a pergunta 2 da segunda parte do motor da prévia (Automático sem nenhuma etapa marcada: o antes e o depois iguais a olho, mas não ponto por ponto), com as imagens da Escola 35 e do Palatino 66. À pergunta "Você escolhe a A ou a B?": "a"
+- D-1078: Chat 17/12, depois de "e tem o conserto dos erros achados pelos testes no preview?" e da pergunta "Posso pôr o 1 e o 2 na segunda parte e deixar o 3 e o 4 para depois?" (1: a Mão e as ferramentas de marcar sem o Mover e as margens; 2: a régua do filtro grava duas linhas no Histórico; 3: os borrões cinza do Preto e branco a 800%; 4: o aviso do Preto e branco que nunca aparece): "vamos fazer a segunda parte primeiro"
+- D-1077: Chat 15/12: "vamos fazer a proxima parte então" (depois de saber que o resultado do Automático e o caderno ainda não usam o motor) · ao resumo da ordem e à pergunta "Quer mudar alguma coisa nessa ordem antes de aprovar?", depois de "Esse tempo já não foi medido antes?" e da resposta (só a página grande foi medida): "Ok, vamos começar a ordem de serviço"
+- D-1053: Chat 12/12, depois de "e a parte de sempre refazer toda a conta sempre que tiver uma mudança como ficou?" e "e o historico não vai ser afetado nisso?"; às três coisas acrescentadas ao plano (guardar a folha aberta; guardar a página com o filtro pronto antes do mover; desfazer, refazer e o Histórico não jogarem fora as páginas prontas): "ok" · à pergunta "Você aprova o plano do motor?": "ok"
+- D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
+- D-1045: Chat 12/12, depois de "como assim a previa é uma pagina diminuida, não é isso um dos motivos de estar dando diferença?", "como assim, sem refazer o filtro?" e "mas tu disse que ia mostrar a pagina real sem refazer o filtro", e da explicação de que a prévia mostra sempre a página pronta (já com o filtro, no tamanho do PDF), de longe ou com zoom: "ok, tá concordo com isso"
+- D-1046: Chat 12/12, à pergunta do que a tela mostra enquanto a página pronta não chega (A: uma imagem rápida, feita na página pequena, trocada depois; B: a página como estava antes do clique, com a bolinha girando): "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?"
+- D-1048: Chat 12/12, depois de ver as 7 páginas (prévia x PDF) e dizer "a maioria o pdf sai melhor que a visão de antes né": "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade, hoje já estamos com uma qualiadade boa de previa" · corrigindo a última palavra: "de pdf***"
+- D-577: "vamos começar com a 1" (item 1 da lista do Automático) · "o antes é sem filtro e sem cortar sem nada, o depois na tela de atualizar que aplica os filtros de endireitar cortar ou fazer qualquer outra coisa para ver como iria ficar." · "nessa vai ter o filtro que estava antes, seja ele original ou que foi aplicado e o filtro que está selecionado no momento" (a decisão inteira está no Livro e na ordem)
+- D-603: Print a-49 (etapa 1 "Dividir" marcada, etapa 7 aberta, caderno com os scans inteiros): "eu fui lá e apertei o botão de dividir e nos cadernos ainda aparece a folha sem divisão, era para ser com divisão, já que eu cliquei lá em cima, mesmo que eu não tenha processado ainda, pois é o preview." · pergunta: "as folhas do caderno passam a seguir todas as etapas marcadas (dividir, cortar, margens e as outras), igual ao "depois", mesmo antes de rodar. Num livro grande isso pode demorar um pouco na primeira vez, então a bolinha de carregamento aparece enquanto ele monta. Pode ser assim?" → "pode ser assim nos cadernos"
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-659: Chat, teste da página 8 (prints 01 e 02 da sessão 4): "acabei de achar um problema no filtro preto e branco, todas aquelas mudanças que a gente tinha feito [...] respeitar gravura e tudo mais no manual não está funcionando, isso é um grande erro" · esclarecimento, 09/11: "se estamos no manual e eu estou fazendo ajustes em uma pagina, ele vai procurar só naquela pagina se eu optar para que ele faça aquele ajuste em varias paginas ai sim o programa vai ler as outras paginas, entendeu? isso para as duas opções."
+- D-668: Central, `quadrados-qual` (refeita com a investigação da origem: antes da obra o programa não fazia os quadrados; começaram com `175addb7` e `e2321b16`, 26/10) → "Roxo: o conserto C (recomendo)" · chat: "c"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas, item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
+
+## O que já está escolhido e testado aqui
+
+- A primeira parte inteira (a página grande, `tests/test_motor_da_previa.py`, `tests/test_motor_da_previa_na_tela.py`,
+  `tests/test_decisoes_motor_da_previa.py`, as 22 caixinhas, o PDF idêntico): não mexi.
+- O "comparar" da tela cheia do Automático e o "usar este" (D-577): `tests/test_decisoes_automatico_ver_como_fica.py`
+  (os outros testes do arquivo não mudaram e passam).
+- O caderno com a divisão da página (D-603, D-574): `tests/test_decisoes_caderno_tela_grande.py`,
+  `tests/test_caderno_segue_as_etapas.py`: não mudaram, passam no GitHub.
+- "Aplicar em" procura a gravura só nas páginas alcançadas (D-659, D-668): continua cobrado, item 2.
+- O antes do Automático (`antes_da_pagina`, D-577 "o antes é sem filtro e sem cortar sem nada", D-1082): não mudou;
+  `test_d577_o_antes_e_a_folha_crua_sem_nada` continua cobrando ponto por ponto e passa.
+- O que cada um dos 23 testes protegia: continua protegido (item 1, 2 e 3: cada um falha com o defeito posto de
+  propósito).
+- Todos os outros testes de `tests/`: nenhum mudou (D-605); a rodada inteira do GitHub passa.
+
+## Como fica para quem usa e no livro
+
+| o Kaique faz | antes (versão de teste de hoje) | depois |
+|---|---|---|
+| abre a ferramenta Filtro ou o painel "Filtro da página" | os cartões e figurinhas podiam mostrar uma conta mais simples que a do PDF | cada cartão é a página do PDF com aquele filtro (as fotos: diferença 0 nas páginas de teste); chegam depois da página grande; o de antes fica até o novo chegar; demoram mais (mediana 1,8 → 3,1 s; a Graduale 221, 10 → 20 s) |
+| abre "Filtros em tela cheia" | desenhada a 150; na Graduale 221 ficava desenhando sem parar | a página do PDF; termina em todas as páginas |
+| abre o "Ver de perto" e o "comparar" | desenhada a 220; o "comparar", a conta simples | a página do PDF; o "Ver de perto" abre quase na hora (0,6 → 0,03 s) |
+| no Automático: marca uma opção, abre a tela cheia, o "comparar", a etapa 7 | desenhado a 180 | a página do PDF diminuída; demora mais (o depois 0,55 → 0,94 s; o caderno 1,3 → 2,0 s) |
+| o antes do Automático | a folha crua | igual (não mudou) |
+| gera o PDF | — | **nada muda** (PDF_IGUAL) |
+
+Conferi pelo programa de verdade, escondido (sem janela na tela do Samuel): as fotos de `parte2/fotos/` mostram cada
+lugar ao lado da página do PDF. Problema novo: só o tempo e a memória (ressalvas).
+
+## A causa, a regra e todos os caminhos
+
+**A causa** (da ordem de 15/12, conferida): os lugares 6 a 15 desenhavam a página numa resolução menor ou com uma conta
+mais simples que a do PDF. **A regra:** "como esta página sai" é `core/pipeline._desenhar_a_pagina`, na resolução do
+PDF; mostrar é `core/pipeline.desenhar_para_mostrar` (desenho + `core/motor_da_pagina.diminuir`, uma vez). Nesta
+retomada não mexi na regra: acertei os testes que cobravam o jeito velho, tirei o código sem uso e provei.
+
+Os caminhos de hoje, achados com busca no código (`desenhar_para_mostrar`, `pegar_com_filtro`, `pegar(`,
+`renderizar_pagina`, `renderizar_com_filtro`, `depois_da_pagina`, `pagina_como_esta`, `folha_do_caderno`), estão em
+"Caminho e função".
+
+## O que li da peça de fora e onde
+
+Não se aplica: nenhuma peça de fora nova. O trabalho usa só código do projeto (o programa, o PyMuPDF e o OpenCV como já
+eram usados); os programas das provas leem o PDF com o PyMuPDF do mesmo jeito que os da primeira parte.
+
+## O que foi feito
+
+Os 23 testes antigos que cobravam o jeito velho da tela foram acertados do jeito que o Samuel escolheu (D-1080, D-1081,
+D-1082), cada um provado contra o defeito que protege; saiu o código dos cartões que ninguém chama; o tempo foi medido
+antes e depois; o PDF continua igual ponto por ponto; e cada lugar desta parte, nas páginas de teste com caminho, é a
+página do PDF.
+
+## Arquivos criados ou alterados
+
+- Testes: `tests/test_filtros_tela_cheia.py`, `tests/test_tirar_fundo_no_programa.py`,
+  `tests/test_decisoes_automatico_ver_como_fica.py`, `tests/test_decisoes_automatico_margens_no_depois.py`,
+  `tests/test_misto_consertos.py`, `tests/test_decisoes_previa_dividida.py`, `tests/test_decisoes_gravura_a_mao.py`,
+  `tests/test_decisoes_quadrados_brancos.py`, `tests/test_motor_da_previa_parte2.py`.
+- Programa (só código sem uso e comentários): `ui/tela_conferir.py`, `ui/tarefas.py`, `core/pipeline.py`.
+- Relatório e provas: `relatorios/motor-da-previa-parte2-retomada-2026-12-21/` (este ONDE-PAREI; `parte2.md`,
+  `parte2.html`, `parte2.pdf`; em `parte2/`: os programas `medir.py`, `juntar.py`, `medir_tudo.sh`,
+  `medir_antes_e_depois.py`, `fotos_dos_lugares.py`; as saídas `tempos.json`, `medidas/`,
+  `antes-e-depois-sem-etapa.json`, `mutacoes-item1.txt`, `mutacoes-item1b.txt`, `mutacoes-item2.txt`,
+  `mutacoes-item3.txt`, `grupo-e-10-vezes.txt`, `pdf-*-62d3f5cc.json`, `pdf-*depois.json`, `fotos/`).
+
+## Como cumpri cada uma
+
+- **D-1089 / D-1090 (a ordem nova, a partir da versão de teste):** item 0, a cópia conferida (o código igual ao de
+  `ccac9581`, sem junção); trabalhei só nela, com um commit "Item N do plano" por item.
+- **D-1088:** não mexi na trava nem nas regras (nenhum arquivo de `regras_dos_agentes/`, `ganchos/`, `.claude/`).
+- **D-1080 (cada cartão procura a gravura sozinho, só na página aberta, sem mexer nos filtros):** nenhuma linha de
+  `core/filtros.py` nem de `core/detectar_regioes.py` (`git diff 85fd74e6 -- core/filtros.py core/detectar_regioes.py`
+  vazio). Prova: os testes do grupo E (item 2) cobram só a página aberta procurada, a página sem marca antes da escolha e
+  o "aplicar em" só nas alcançadas; passaram 10 vezes seguidas e falham com os defeitos E1 e E2.
+- **D-1081 (os 14 testes dos grupos A, B e C):** item 1; cada um compara com a página do PDF diminuída, ponto por ponto
+  (nenhuma folga), e falha com o defeito dele (tabela do item 1).
+- **D-1082 ("a": o antes fica como está; os testes cobram "iguais a olho"):** item 3; o limite saiu da medida nas seis
+  páginas (3,36 tons + 0,64 de folga); falham com o depois de outro filtro, cortado e de outra página.
+- **D-1084 (o antes como visor, para depois):** não mexi no antes nem no "comparar" além do que já estava.
+- **D-1078 (os erros do teste com o mouse ficam para depois):** não mexi na Mão, na régua do Histórico, nos borrões a
+  800% nem no aviso do Preto e branco.
+- **D-1083, D-1077, D-1053, D-1041, D-1045, D-1046, D-1048, D-577, D-603:** o trabalho de 15/12 (itens 1 a 6) os
+  cumpriu; aqui, a prova: as fotos (cada lugar = a página do PDF, diferença 0), a rodada do GitHub (`tests/test_motor_da_previa_parte2.py`,
+  os 15 lugares) e o PDF igual (D-1048).
+- **D-605:** nenhum teste antigo fora da lista mudou; os da lista foram mudados só como o Samuel aprovou; a rodada
+  inteira do GitHub passa.
+- **D-659, D-668:** o "aplicar em" continua procurando só nas páginas alcançadas (item 2).
+- **D-1017:** a pergunta das duas páginas sem caminho foi devolvida (ver "Perguntas para o Samuel").
+
+## Testes
+
+TESTES
+
+## Testes com peça de mentira
+
+- `test_decisoes_gravura_a_mao` e `test_decisoes_quadrados_brancos` (grupo E): já usavam, antes desta ordem, um detector
+  de gravura que devolve uma marcação fixa e anota a página procurada (fixture `procuradas`). Ele finge o modelo de
+  rede (uma peça grande e lenta); a prova de verdade de que o detector de verdade procura e respeita a gravura são as
+  fotos desta entrega (o Automático com "Gravuras e fotos", o detector de verdade, as páginas do Palatino com a
+  iluminura respeitada) e os testes do detector de verdade, que não mudaram.
+- `test_misto_consertos` (grupo B): `_filtrar_no_misto` e `GerenciadorPrevias._comecar` são ESPIADOS (anotam e chamam a
+  função de verdade); não fingem nada. O leitor de texto continua trocado por um que não acha linha (fixture
+  `leitor_rapido`, de antes desta ordem).
+- Nenhuma peça de mentira nova substitui o nosso código.
+
+## Caminho e função
+
+| lugar | caminho (quem chama) | a função que desenha |
+|---|---|---|
+| PDF | `processar` → `_pagina_pronta` | `_desenhar_a_pagina` |
+| a página grande | `TelaConferir._atualizar_previa` → `GerenciadorPrevias.pegar` → `_TarefaPrevia` | `renderizar_pagina` (na resolução do PDF) → `_desenhar_a_pagina`; `diminuir` |
+| 6 e 7, os cartões e as figurinhas | `TelaConferir._atualizar_cartoes` → `_pintar_os_cartoes` → `GerenciadorPrevias.pegar_com_filtro` (no filtro da página: `pegar`, a própria página) → `_TarefaPrevia` | `renderizar_com_filtro` → `_desenhar_a_pagina`; `diminuir` |
+| 8, filtros em tela cheia | `FiltrosEmTelaCheia._imagem` → `pegar_com_filtro`; com algo mexido, `_TarefaDasOpcoes` | idem; mexido: `desenhar_para_mostrar` |
+| 9, "Ver de perto" | `TelaAmpliada._atualizar_imagens` → `pegar` | idem à página grande (a de tamanho real, diminuída) |
+| 10, o "comparar" dele | `TelaAmpliada._imagem_do_outro_filtro` → `pegar_com_filtro` | idem aos cartões |
+| 11 e 12, o depois do Automático e a tela cheia | `PaginaAntesEDepois` → `TarefaPreviaDoAutomatico` → `automatico.depois_da_pagina` | `desenhar_para_mostrar` |
+| 13, o "comparar" do Automático | à esquerda `automatico.pagina_como_esta`; à direita o depois | `desenhar_para_mostrar` |
+| 14 e 15, o caderno | `FolhasDoCaderno` → `automatico.folha_do_caderno` → `depois_da_pagina` | `desenhar_para_mostrar` |
+| o antes do Automático (sem filtro, de propósito) | `automatico.antes_da_pagina` | a folha crua (`pagina_para_array`) |
+
+A fila da tela (`_TarefaPrevia`) chama o desenho e o `diminuir` com os nomes do arquivo dela; o teste
+`test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem` cobra que os dois caminhos dão a mesma imagem.
+
+## Máquina ou olho
+
+- **Máquina:** os testes (o GitHub e o PC), as mutações, a medida de tempo e memória, o PDF igual (ponto por ponto), a
+  diferença das fotos (0 tons em todas).
+- **Olho:** as fotos de `parte2/fotos/` (abri uma por uma; ver "Páginas em que foi conferido"). O Samuel confere a olho
+  se a tela mostra o que sai.
+
+## Ressalvas
+
+RESSALVAS
+
+## Velocidade
+
+VELOCIDADE
+
+## Ideias e bugs
+
+- **Código que fica só por testes antigos** (ordem, item 4): `GerenciadorPrevias.pedir_cartoes`, `_TarefaCartoes`
+  (`ui/tarefas.py`) e `filtro_com_as_caixinhas` (`core/pipeline.py`) ficam porque
+  `tests/test_cartoes_e_previas.py` e `tests/test_cartoes_seguem_as_caixinhas.py` ainda os chamam;
+  `TelaConferir._imagem_sem_filtro` fica porque `tests/test_decisoes_fundo_tirado.py`,
+  `tests/test_girar_cartoes_e_previas.py` e o script `teste_medidor.py` a chamam. Ideia para a Lista de espera:
+  acertar esses testes e apagar esse código.
+- **Ideia:** a página de teste do `test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo` não tem nada que o "Só as
+  letras" mude; uma página com uma gravura colorida faria o teste pegar a falta do "Só as letras" pela imagem.
+- **Bug (21/12/2026), não impede:** os cartões e o Automático ficaram mais lentos e usam cerca de 1 GB a mais no pico
+  (item 5); fica para a fase de desempenho, se o Samuel quiser.
+
+## Perguntas para o Samuel
+
+Parei aqui, no item 6, antes de fechar a prova: falta o filtro de duas páginas de teste (D-1017: a dúvida volta para
+o Samuel). Todo o resto do item 6 está feito (abaixo, em "Testes", "Ressalvas" e "Velocidade").
+
+### Qual filtro vale para o Siebmacher 9 e o Marial 7 nos testes?
+
+**Do que se trata.** Para provar que a prévia mostra igual ao PDF, tirei fotos de cada lugar (os cartões do Filtro, a
+tela cheia dos filtros, o "Ver de perto", a janela do Automático e o caderno) ao lado da página do PDF, nas páginas de
+teste desta mudança. Quatro delas (Palatino 66 e 67, Escola 35, Graduale 221) já têm o filtro que você escolheu, e saíram
+iguais ao PDF em todos os lugares. Duas não têm filtro escolhido: o Siebmacher, página 9, e o Marial, página 7. Você
+deixou anotado em 11/12: "tem que deixar anotado para que aproxima vez que precise disso eu escolhe no ponto especifico,
+e assim o teste fica salvo".
+
+**O que acontece hoje.** As duas ficaram fora das fotos. Não é defeito do programa: é só a página usada no teste. A
+imagem mostra cada uma nos quatro filtros, como sai no PDF, depois das etapas já combinadas em 11/12 (Siebmacher:
+endireitar, cortar, limpar, gravuras e margens iguais; Marial: endireitar, cortar e limpar).
+
+![as duas páginas nos quatro filtros](parte2/pergunta-siebmacher-9-e-marial-7.png)
+
+**O que você escolhe:** o filtro de cada uma. Ele fica gravado na lista das páginas de teste, e todo teste daqui em
+diante usa o mesmo.
+- **A. Preto e branco nas duas** (a sugestão de 11/12, pela regra do Kaique para folha amarelada com texto preto:
+  "remover o amarelo e deixar as letras").
+- **B. Outro filtro para uma delas** (diga qual: Original, Melhorar ou Mágico pro).
+- **C. Deixar as duas fora desta prova** (as outras quatro já mostram; elas ficam para quando você escolher).
+- Só comentário.
+
+**Sugestão:** A. Nada muda no programa nem no PDF. Depois da resposta, tiro as fotos das duas (cerca de 10 minutos) e
+entrego.
+
+## Decisões procuradas antes de cada pergunta
+
+### Qual filtro vale para o Siebmacher 9 e o Marial 7 nos testes?
+
+- Procurei no Livro: D-1032 (o filtro de 10 páginas, entre elas o Siebmacher 9 e o Marial 7, fica para quando houver
+  teste nelas; a gerente pergunta nesse momento), D-1004 (sem caminho escrito, para e pergunta), D-997 (o caminho de
+  cada página), D-1013 (as páginas que valem).
+- Procurei no `gabarito/lista.json`: as duas sem o campo "caminho"; e na proposta de 11/12
+  (`relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md`): as etapas de cada uma, o filtro do
+  Marial 7 com "?" e o do Siebmacher 9 só por indício.
+- Por que ainda não está respondida: em 11/12 o Samuel deixou para escolher "no ponto especifico", e esta ordem é o
+  primeiro teste que precisa delas; a ordem não traz o filtro.
+
+## Commit
+
+COMMIT
+
+## Páginas em que foi conferido
+
+As páginas da ordem: Palatino 66 e 67, Escola 35 e Graduale 221 (com o caminho do `gabarito/lista.json`: livro aberto do
+zero; Automático com Endireitar, Cortar, Limpar e Gravuras e fotos; Preto e branco, menos a Escola, no Mágico pro).
+Todas deviam ficar **iguais** ("não deve mudar"): o que esta parte muda é a tela, nunca o PDF. O Siebmacher 9 e o Marial 7
+ficaram de fora: não têm caminho escrito (pergunta abaixo).
+
+**Abri 29 de 29** imagens da pasta do relatório, uma por uma (as 28 fotos e a da pergunta):
+
+| foto | o que vi |
+|---|---|
+| palatino_p066-06-07-os-cartoes-do-filtro | cinco cartões (Original, Preto e branco, Melhorar, Mágico pro, Tirar o fundo; o livro tem camadas): cada um igual à página do PDF daquele filtro; o Original com a mancha de ferrugem, os outros com o papel branco. igual, esperado |
+| palatino_p066-08-filtros-em-tela-cheia | a página grande no Preto e branco, igual ao PDF. igual, esperado |
+| palatino_p066-09-ver-de-perto | igual ao PDF. igual, esperado |
+| palatino_p066-10-o-comparar-do-ver-de-perto | o Original (papel amarelado, mancha) igual ao PDF no Original. igual, esperado |
+| palatino_p066-11-12-o-depois-do-automatico | o depois e a tela cheia, endireitados, cortados, no Preto e branco, iguais ao PDF depois de rodar. igual, esperado |
+| palatino_p066-13-o-comparar-do-automatico | à esquerda a página como estava (Original, sem corte), igual ao PDF de antes de rodar; à direita o depois, igual ao PDF. igual, esperado |
+| palatino_p066-14-o-caderno | a frente da folha: a página 1 à direita (o livro tem uma página só), igual à montada do PDF. igual, esperado |
+| palatino_p067-06-07-os-cartoes-do-filtro | cinco cartões, a capitular "M" respeitada nos filtros, iguais ao PDF. igual, esperado |
+| palatino_p067-08-filtros-em-tela-cheia | igual ao PDF. igual, esperado |
+| palatino_p067-09-ver-de-perto | igual ao PDF. igual, esperado |
+| palatino_p067-10-o-comparar-do-ver-de-perto | o Original igual ao PDF. igual, esperado |
+| palatino_p067-11-12-o-depois-do-automatico | iguais ao PDF. igual, esperado |
+| palatino_p067-13-o-comparar-do-automatico | as duas telas iguais aos dois PDFs. igual, esperado |
+| palatino_p067-14-o-caderno | igual. igual, esperado |
+| escola_p035-06-07-os-cartoes-do-filtro | quatro cartões (sem camadas), a gravura colorida em todos menos no Preto e branco (cinza), iguais ao PDF. igual, esperado |
+| escola_p035-08-filtros-em-tela-cheia | no Mágico pro, igual ao PDF. igual, esperado |
+| escola_p035-09-ver-de-perto | igual ao PDF. igual, esperado |
+| escola_p035-10-o-comparar-do-ver-de-perto | o Original igual ao PDF. igual, esperado |
+| escola_p035-11-12-o-depois-do-automatico | iguais ao PDF. igual, esperado |
+| escola_p035-13-o-comparar-do-automatico | iguais aos dois PDFs. igual, esperado |
+| escola_p035-14-o-caderno | igual. igual, esperado |
+| graduale_p221-06-07-os-cartoes-do-filtro | quatro cartões, as linhas vermelhas da pauta nos três que guardam a cor e pretas no Preto e branco, iguais ao PDF. igual, esperado |
+| graduale_p221-08-filtros-em-tela-cheia | igual ao PDF (também a sobra fina da beirada da folha à esquerda, que já sai assim no PDF). igual, esperado |
+| graduale_p221-09-ver-de-perto | igual ao PDF. igual, esperado |
+| graduale_p221-10-o-comparar-do-ver-de-perto | o Original igual ao PDF. igual, esperado |
+| graduale_p221-11-12-o-depois-do-automatico | iguais ao PDF. igual, esperado |
+| graduale_p221-13-o-comparar-do-automatico | iguais aos dois PDFs. igual, esperado |
+| graduale_p221-14-o-caderno | igual. igual, esperado |
+| pergunta-siebmacher-9-e-marial-7 | as duas páginas sem filtro escolhido, nos quatro filtros, como saem no PDF depois das etapas da proposta de 11/12 (a imagem da pergunta) |
+
+A diferença medida em cada foto está em `parte2/fotos/medidas.json`: 0 tons em todas as 50 comparações.
+
+## O print que prova
+
+As fotos de `parte2/fotos/` (28): cada lugar desta parte, numa página de teste pelo caminho dela, ao lado da página do
+PDF, com a diferença escrita embaixo (0 em todas). Tiradas do programa de verdade, escondido (sem janela na tela do
+Samuel); o programa que as tira é `parte2/fotos_dos_lugares.py`. A da pergunta: `parte2/pergunta-siebmacher-9-e-marial-7.png`.
+
 ## Plano desta ordem (andamento)
 
 - [x] 0. Conferir a cópia (resultado logo abaixo).
@@ -218,7 +521,7 @@ cerca de 1 GB no pico.
 Ordem: `relatorios/motor-da-previa-parte2-2026-12-15/ORDEM.md` (D-1077). Ramo `motor-da-previa-parte2-2026-12-15`,
 cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
 
-## Andamento da ordem de 15/12
+### 15/12 — Andamento da ordem de 15/12
 
 - [x] 0. Enquanto a tela do Samuel está ocupada: sem janela (tudo com `QT_QPA_PLATFORM=offscreen`), sem medir tempo.
   Li a ordem e o guia de leitura, escrevi o caminho de cada lugar (abaixo) e os testes do item 2.
@@ -232,7 +535,7 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
 - [ ] 7. Medir depois e apagar o código sem uso. **Parei antes: 23 testes antigos quebram (lista abaixo).**
 - [ ] 8. Conferir tudo e entregar.
 
-## O que li
+### 15/12 — O que li
 
 - Inteiros: a ordem; `.claude/agents/implementador.md`; `CLAUDE.md`; `memoria/INDICE.md`; `plano.md`;
   `lugares-com-previa.md`; `parte1.md`; o ONDE-PAREI da primeira parte; `core/motor_da_pagina.py`; as skills
@@ -246,7 +549,7 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
 - Os testes antigos que tocam esses lugares (lista em "Testes antigos que devem quebrar").
 - Não li o ESTADO-ATUAL nem o PLANO-DEFINITIVO inteiros (o guia de leitura da ordem não os pede).
 
-## Decisões que esta tarefa precisa cumprir
+### 15/12 — Decisões que esta tarefa precisa cumprir
 
 - D-1077: "vamos fazer a proxima parte então" · "Ok, vamos começar a ordem de serviço"
 - D-1072: "no caso, nós queremos testar o funcionamento do aplicativo mesmo, usando mouse usando tudo, como se fosse o
@@ -274,7 +577,7 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
   cheia" mostram a página com cada filtro); D-699 (as figurinhas e o "comparar" partem da página sem o fundo); D-574
   e D-614 (o caderno e a metade do Dividir no depois); D-623 (a página em branco posta à mão sai branca em todo filtro).
 
-## O que já está escolhido e testado aqui
+### 15/12 — O que já está escolhido e testado aqui
 
 - A primeira parte inteira (a página grande, `tests/test_motor_da_previa*.py`, `tests/test_decisoes_motor_da_previa.py`,
   as 22 caixinhas, o PDF idêntico): não muda.
@@ -290,7 +593,7 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
   aberto pela tela inicial, a capa do cartão do livro) e a terceira parte (miniaturas, "Todas as páginas", disco,
   vizinhas): não mexo.
 
-## Como fica para quem usa e no livro
+### 15/12 — Como fica para quem usa e no livro
 
 | o Kaique faz | hoje | depois |
 |---|---|---|
@@ -300,7 +603,7 @@ cópia `.claude/worktrees/motor-da-previa-parte2`, partida `62d3f5cc`.
 | marca uma opção no Automático, abre a tela cheia, o "comparar", ou a etapa 7 (caderno) | desenhado a 180 | a página do PDF, diminuída; demora mais a aparecer (a bolinha gira) |
 | gera o PDF | — | **nada muda** (prova: o PDF igual, ponto por ponto, item 8) |
 
-## A causa, a regra e todos os caminhos
+### 15/12 — A causa, a regra e todos os caminhos
 
 **A causa.** A tela e o PDF já passam pela mesma função de desenho (`core/pipeline._desenhar_a_pagina`), mas os
 lugares 6 a 15 ainda a chamam numa resolução menor (70, 110, 150, 180 ou 220 por polegada), e os filtros decidem
@@ -348,7 +651,7 @@ caderno); os cartões pedem cada filtro ao `GerenciadorPrevias` como a página g
 saem `_TarefaCartoes`, `_imagem_sem_filtro` nos cartões e no "comparar", e os desvios `_cartao_sem_fundo` /
 `_cartao_do_misto`. A pergunta 2, abaixo, é sobre isso.
 
-## Testes
+### 15/12 — Testes
 
 **Item 2, a prova que falha hoje:** `tests/test_motor_da_previa_parte2.py`, 28 testes: os lugares 6 e 7 (cartões e
 figurinhas, nos quatro filtros; os cartões também com a "Letra clara em fundo escuro"), 8 (tela cheia dos filtros, nos
@@ -384,7 +687,7 @@ filtro da própria página (que já é a do motor, mas reduzida duas vezes) repr
 O livro é o das caixinhas, feito no teste (as páginas de verdade não estão no git). As páginas da ordem (Palatino 66 e
 67, Siebmacher 9, Marial 7, Escola 35, Graduale 221) entram pelo programa da prova em `parte2/`, no item 8.
 
-## O tempo e a memória, antes
+### 15/12 — O tempo e a memória, antes
 
 Medido no PC em 15/12/2026 (tarde), com o código de partida (cópia em `_tmp/antes`, do `62d3f5cc`), o programa de verdade
 escondido (sem janela), um livro com as 6 páginas de teste da ordem, aberto do zero, três voltas
@@ -417,7 +720,7 @@ Memória máxima do processo: 2.720 a 2.736 MB (grupo dos filtros), 2.692 a 2.69
 - O lugar 12 (a tela cheia do Automático) e o 15 (o caderno em tela cheia) mostram as mesmas imagens do 11 e do 14, sem
   conta própria: não foram medidos à parte.
 
-## Os testes depois dos itens 3 a 6
+### 15/12 — Os testes depois dos itens 3 a 6
 
 - `tests/test_motor_da_previa_parte2.py` no código novo: **29 passam** (os 28 dos lugares e o do conserto da memória).
 - "Falha na partida" (`python -m regras_dos_agentes falha-na-partida --partida 62d3f5cc`, no PC): os 14 "tem que
@@ -427,7 +730,7 @@ Memória máxima do processo: 2.720 a 2.736 MB (grupo dos filtros), 2.692 a 2.69
   passaram; as partes 2, 3 e 5 da suíte falharam, com os testes antigos abaixo.
 - No PC, um arquivo por vez, 31 arquivos de teste ao redor (`_tmp/antigos/`): só falham os da lista abaixo.
 
-## Testes antigos que quebram (a lista exata)
+### 15/12 — Testes antigos que quebram (a lista exata)
 
 **Nenhum foi mexido.** 23 testes (contando cada variação), em 8 arquivos. A coluna "onde" diz em que computador ele
 falhou; os do grupo E dependem da hora em que o cartão termina, por isso cada computador pegou uma parte.
@@ -491,7 +794,7 @@ de verdade não fica marcada e nenhuma outra página é lida. É a pergunta 1.
 | `test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-magico_pro]` | GitHub |
 | `test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-...]` | GitHub |
 
-## As respostas da gerente (15/12/2026)
+### 15/12 — As respostas da gerente (15/12/2026)
 
 1. Medir: A. "A tela está livre (o conferente terminou). Meça o 'antes' agora, do jeito da ordem, e depois siga. O
    Samuel voltou a usar o PC: nenhuma janela na tela dele."
@@ -502,7 +805,7 @@ de verdade não fica marcada e nenhuma outra página é lida. É a pergunta 1.
 - O aviso do Preto e branco que nunca liga: a gerente põe na Lista de bugs; não mexo.
 - Testes antigos: quando a lista exata sair, paro e trago.
 
-## As perguntas de 15/12 (já respondidas pelo Samuel: D-1080, D-1081, D-1082)
+### 15/12 — As perguntas de 15/12 (já respondidas pelo Samuel: D-1080, D-1081, D-1082)
 
 Parei no item 7. Antes de qualquer teste antigo ser tocado, a lista acima vai ao Samuel (ordem, "Não pode mexer" 5).
 
