@@ -1,0 +1,213 @@
+# ONDE-PAREI — Pesquisa: a tela das Margens do ScanTailor, comparada com a nossa
+
+Pesquisador, 21/12/2026. Ordem: `relatorios/pesquisa-margens-scantailor-2026-12-21/ORDEM.md` (no ramo
+`obra-2026-10-26`, commit `558c0f6c`; a cópia deste ramo nasceu em `925f2b1a`, antes da ordem). Cópia de trabalho:
+`D:\programas\EditorImpressao\.claude\worktrees\pesquisa-margens-scantailor-2026-12-21`, ramo
+`pesquisa-margens-scantailor-2026-12-21`. Só pesquisa: nenhuma linha do programa muda.
+
+## Arquivos que vou mexer
+
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/ONDE-PAREI.md` (este)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/margens.md`, `.html`, `.pdf` (o relatório, por `relatorio.gravar`)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/imagens/` (prints da nossa tela, feitos escondidos, e os desenhos)
+
+## Decisões que esta tarefa precisa cumprir
+
+- **D-1094** (21/12): "estou falando que tem essas linhas guias, o que ajuda a visualização" · "não é só isso que tem se
+  você notar, tem as medidas do lado também, você não consegue abrir o programa escondigo e ver como funciona e aparece e
+  fazer uma pesquisa?" · "ok".
+- **D-1093** (21/12): "eu gostaria sim, mas isso teria que ser feito junto da arrumação do preview não mostrar as
+  margens, e lá no scan tailor quando vai botar as margens iguais aparecem alguma regua na propria tela mostrando como
+  ficaria ou tipo linhas guias?" (as Margens pelo código original do ScanTailor, com a opção de mudar só nas páginas
+  escolhidas).
+- **D-202**: usar o código original do ScanTailor, compilado e ligado ao programa, não uma tradução para Python.
+- **D-075**: "(a) As do ScanTailor (10 mm dos lados, 5 mm em cima e embaixo) - Mas eu vou conseguir alterar isso né?" ·
+  "Todas as páginas do tamanho da maior: Sim" · "se eu quiser redimensionar [...] vou conseguir né?"
+- **D-099**: "O programa deixa essa folha de fora sozinho, e avisa" + "precisamos de alternativa do que fazer com ela,
+  porque ela precisa ser impressa."
+- **D-329**: "Sim, a tela mostra igual ao que sai (recomendado)".
+- **D-484**: (escolha da gerente) as Margens iguais valem para o livro todo; apoiada em D-002.
+- **D-643**: "5- recomendado" (as "Margens iguais" vêm ligadas de fábrica).
+- **D-605**: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado".
+- **D-1017**: "qualquer duvida ele para e te avisa".
+
+## O que já está escolhido e testado aqui
+
+- `core/margens_scantailor.py`, conferido linha a linha por `tests/test_margens_scantailor.py`: margens de fábrica 10 mm
+  dos lados e 5 mm em cima e embaixo (D-075); a página muito maior fica fora da conta e avisa (D-099).
+- Com as margens ligadas, a tela mostra a página como sai no PDF (D-329).
+- "Margens iguais" ligadas de fábrica (D-643, decidida, ainda não feita).
+- Esta pesquisa não toca em nada disso: só lê e propõe.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF. O Samuel recebe um relatório com o que a tela das Margens do ScanTailor tem, o que a
+nossa tem, e duas ou três propostas com desenho para ele escolher.
+
+## Plano (copiado da ordem, mesmos números)
+
+1. **O ScanTailor.** Ler no GitHub a etapa page_layout da v1.2.1 inteira; lista de tudo o que a tela mostra e faz (o que
+   a pessoa vê, o que acontece quando mexe, a fonte). Pronto quando a lista está aqui, com a fonte em cada linha.
+2. **A nossa.** Achar pelo código todos os lugares onde as margens aparecem ou se escolhem; print de cada um, escondido,
+   num livro de teste já dividido e com as Margens iguais ligadas. Pronto quando há a lista "lugar → função → print", e
+   cada print foi aberto e conferido.
+3. **A comparação.** Tabela "o ScanTailor tem / o nosso tem / falta", e o que muda para quem usa.
+4. **As propostas.** Duas ou três maneiras, do mais parecido com o ScanTailor ao mais simples, cada uma com desenho, o que
+   muda para o Kaique, onde usa o código original (D-1093, D-202) e o que fica igual (D-075, D-099, D-329).
+5. **O relatório e a entrega.** `margens` nos três formatos com `relatorio.gravar`; este ONDE-PAREI com o formulário.
+
+## Andamento
+
+- [x] Item 1 — feito (abaixo).
+- [ ] Item 2
+- [ ] Item 3
+- [ ] Item 4
+- [ ] Item 5
+
+---
+
+## Item 1 — O ScanTailor: tudo o que a tela das Margens mostra e faz
+
+**Fontes.** Lido no GitHub, ScanTailor Advanced **v1.2.1**, commit `5eaac1884cdcabb6514bd632114f688631bd8dbc` (tag
+`v1.2.1` confere com esse commit: `gh api repos/ScanTailor-Advanced/scantailor-advanced/tags`). Arquivos de
+`src/core/filters/page_layout/` (abreviados: IV = `ImageView.cpp`, OW = `OptionsWidget.cpp`, OWui = `OptionsWidget.ui`,
+ST = `Settings.cpp`, UT = `Utils.cpp`, TH = `Thumbnail.cpp`, FI = `Filter.cpp`, TA = `Task.cpp`, AMD =
+`ApplyMarginsDialog.cpp/.ui`, AD = `ApplyDialog.ui`), e fora da pasta: `src/core/DefaultParams.cpp`,
+`src/app/StatusBarPanel.cpp`, `src/core/interaction/ObjectDragHandler.cpp`. Licença de tudo: **GPL-3** (cabeçalho
+"Use of this source code is governed by the GNU GPLv3 license" em cada arquivo lido).
+
+### Achado importante: o print do Samuel é da versão antiga (2019), não da v1.2.1
+
+O ScanTailor instalado no PC do Samuel é o **2019.8.16** (já registrado em `docs/pesquisa/fase1-1.2-scantailor.md`,
+linha 21). Conferi o código dessa versão na cópia local
+`D:\programas\EditorImpressao-arquivos\ferramentas\scantailor-advanced-2019.8.16\src\core\filters\page_layout\` (só
+lendo): o `OptionsWidget.ui` dela tem "Mode:" (linha 356), "Auto aligning" (400), "Enable horizontal" (436) e "Enable
+vertical" (476) — **exatamente o que aparece no print**. A v1.2.1 (a versão das nossas DLLs) trocou isso e acrescentou
+coisas. As diferenças que se veem na tela:
+
+| No print (2019.8.16) | Na v1.2.1 (lido no código) |
+|---|---|
+| "Mode: Auto" + "Auto aligning: Enable horizontal / Enable vertical" | duas listas: "Horizontal mode:" e "Vertical mode:", cada uma Auto / Manual / Original (OWui 440-497) |
+| — | "Source DPI" (300, 400, 600, 1200 ou à mão) e "Fix all..." no quadro Margins (OWui 280-346; OW 568-720) |
+| — | "Lock aggregate size for matching" (trava o tamanho do livro enquanto se troca de página; OWui 762-768; OW 400-403; ST 627-639) |
+| — | "Match size to all pages" (liga o "Match size" em todas as páginas de uma vez; OWui 794-800; OW 384-398) |
+| Guia se arrasta com Shift+botão esquerdo (2019 `ImageView.cpp` 810) | guia se arrasta com **Ctrl+Alt**+botão esquerdo (IV 805; ajuda OWui 905) |
+
+O resto (desenho na página, medidas, cadeados, Auto Margins, nove botões, "Apply To...", tamanho embaixo) é igual nas
+duas. **Não há print da v1.2.1**: o que é só da v1.2.1 está descrito pelo código, sem print (ressalva).
+
+### Correção ao que a ordem dizia das cores
+
+A ordem diz "azul quando a página acompanha o tamanho das outras, roxa quando não acompanha". **O código diz o
+contrário:** quando o "Match size with other pages" está **desligado** (alinhamento nulo), a cor é **azul**
+(fundo `#587ff4` com transparência 70, linha `#0052ff`); quando está **ligado**, é **roxa** (fundo `#bb00ff` com
+transparência 40, linha `#be5bec`). Fonte: IV 235-244 (comentário no código: "Align with other pages" is turned off →
+cor diferente "para distinguir as páginas seguras das que podem dar problema"); igual nas miniaturas, TH 52-63. O print
+do Samuel, com o "Match size" marcado, está roxo — confere com o código.
+
+### A lista (o que a pessoa vê · o que acontece quando mexe · fonte)
+
+**A. Na página grande (o desenho por cima da imagem)**
+
+1. **Três retângulos.** Vê: o de dentro em volta do conteúdo (linha cheia), o do meio = conteúdo + margens fixas (linha
+   cheia, pode ser escondido), o de fora = a folha final do tamanho do livro (linha **tracejada**, só com "Match size"
+   ligado). Fonte: IV 263-279. Sem "Match size", não há o de fora; o do meio vira a borda da folha (IV 247).
+2. **A faixa colorida entre o conteúdo e a borda da folha.** Vê: tudo o que vai virar margem (fixa + a sobra para
+   igualar) pintado de roxo claro (ou azul, sem "Match size"); o conteúdo fica sem cor. Fonte: IV 254-261. A imagem só
+   aparece dentro da folha final; onde a folha passa da imagem escaneada aparece o fundo escuro pintado (as faixas
+   escuras em cima e embaixo do print). Fonte: IV 520-522, 538-548 (a área mostrada é a imagem cortada pela folha final).
+3. **Arrastar a linha do conteúdo (a de dentro).** Acontece: a margem fixa daquele lado muda e a página se move para a
+   linha continuar debaixo do mouse; a medida no painel muda junto. Com o cadeado fechado, o lado oposto muda igual.
+   Fonte: IV 353-422 (comentário: "o que acontece de verdade é o retângulo do meio crescer ao contrário").
+4. **Arrastar a linha do meio (margem fixa).** Acontece: a margem fixa muda; com cadeado, o lado oposto também; não passa
+   da janela. Fonte: IV 424-484. Os cantos também se arrastam (dois lados de uma vez). Fonte: IV 64-128.
+5. **A margem nunca fica negativa:** a linha do meio não entra no conteúdo. Fonte: IV 550-563.
+6. **Cursor muda perto das linhas** (setas de redimensionar; nos cantos, diagonais). Fonte: IV 108-118. Texto na barra de
+   baixo: "Resize margins by dragging any of the solid lines." Fonte: IV 61.
+7. **Ao soltar, grava a margem daquela página** e, se o tamanho do livro mudou, redesenha todas as miniaturas. Fonte:
+   IV 486-497, 622-641.
+8. **Mover o conteúdo dentro da folha.** Só com tecla: **Shift**+arrastar = só deitado, **Ctrl**+arrastar = só em pé,
+   **Shift+Ctrl**+arrastar = livre. **Sem tecla não move** (o arrastar sozinho mexe a vista). Mover o conteúdo muda as
+   margens fixas (uma cresce, a outra diminui). Fonte: IV 55-56, 130-146, 909-935; a exigência da tecla vem de
+   `ObjectDragHandler.cpp` 9, 48, 58 (sem lista de teclas, só aceita "nenhuma tecla"; com lista, só as da lista).
+   Texto na barra: "Hold left mouse button to drag the page content." (IV 138).
+9. **Botão direito na página** (só com "Match size" ligado e dentro da folha): "Add a horizontal guide", "Add a vertical
+   guide", "Remove all the guides" (só se houver guia), e "Show hard margins rectangle" (marca/desmarca). Em cima de uma
+   guia: só "Remove this guide". Fonte: IV 651-710.
+10. **Guias.** Vê: linha **tracejada verde-azulada** (`#009d9f`) que atravessa a janela inteira. Fonte: IV 281-296,
+    848-858. Acontece: a guia **vale para o livro todo** (uma lista só no projeto, não por página; ST 207, 724-726) e é
+    guardada em mm contada do **centro da folha** (IV 775-790), então fica no mesmo lugar em todas as páginas do mesmo
+    tamanho. É gravada no arquivo do projeto (FI 84-90, 117-125). Arrasta-se com **Ctrl+Alt**+botão esquerdo (IV 805;
+    2019: Shift), só dentro da folha (IV 816-842); se a folha encolher, a guia volta para dentro (IV 882-907). Sem "Match
+    size", as guias não se mexem nem aparecem (IV 276, 807, 870-880).
+11. **Duplo clique no conteúdo = encostar na guia mais perto.** Acontece: o programa acha o pedaço de tinta debaixo do
+    clique (um quadrado de 30×30 pontos) e move o conteúdo para a beirada dele encostar na guia mais próxima. Com Shift só
+    nas guias em pé, com Ctrl só nas deitadas, com Shift+Ctrl nas duas. Fonte: IV 942-1054; ajuda OWui 907.
+12. **Esconder o retângulo da margem fixa** (menu do botão direito). Acontece: a linha do meio some e deixa de se
+    arrastar; vale para o projeto todo e fica gravado. Fonte: IV 667-672, 1056-1080; ST 369 (de fábrica, mostra); FI 82,
+    115.
+
+**B. No painel "Margins"**
+
+13. **Quatro medidas: Top, Bottom, Left, Right**, com uma casa depois da vírgula, na unidade escolhida no programa (no
+    print, mm). Acontece: mudar o número move a linha na página na hora; vale **só para esta página**. Fonte: OWui
+    204-260; OW 161-226; IV 160-166.
+14. **Dois cadeados (correntes)**: um liga Top/Bottom, outro Left/Right. Fechado: mudar um muda o outro igual (no número
+    e no arrastar). Ao fechar com os dois diferentes, os dois viram o **menor**. Fica lembrado entre uma sessão e outra.
+    Fonte: OWui 84-200; OW 30-38, 190-240, 426-428; IV 168-204.
+15. **"Auto Margins"** (desligado de fábrica). Acontece: a margem fixa passa a ser **o branco que a página já tinha**
+    em volta do conteúdo, repartido na proporção de cada lado; as quatro medidas ficam cinza. Arrastar uma linha desliga
+    o "Auto Margins" daquela página. Fonte: OWui 42-48; OW 249-254, 149-159, 445-454; TA 77-80; UT 67-86;
+    `DefaultParams.cpp` 132 (de fábrica, desligado).
+16. **"Apply To..." das margens** abre a janela "Apply Margins": **para onde** — "This page only", "All pages", "This
+    page and the following ones", "This page and the following every other page", "Every other page", "Selected
+    pages" (Ctrl+clique / Shift+clique nas miniaturas), "Every other selected page"; e **quais lados** — Left, Right,
+    Top, Bottom (quatro caixinhas). Acontece: copia as margens desta página (só os lados marcados) para as escolhidas; se
+    esta página está com "Auto Margins", as outras também passam a "Auto". Fonte: AMD `.ui` 18-190, `.cpp` 41-71; OW
+    315-366. É o caminho do ScanTailor para **costura diferente em páginas pares e ímpares** ("every other page").
+
+**C. No painel "Alignment"**
+
+17. **"Match size with other pages"** (ligado de fábrica). Ligado: a página cresce até o tamanho do livro (a maior
+    largura e a maior altura, contando conteúdo + margens fixas das páginas ligadas). Desligado: a página fica do tamanho
+    dela, a cor vira azul, as guias somem e o alinhamento fica cinza. Fonte: OWui 398-404; OW 242-247, 538-545; ST
+    341-355, 602-625; IV 206-223.
+18. **Modo (v1.2.1: horizontal e vertical separados; 2019: um só + "Auto aligning")**: **Auto** (o programa olha onde o
+    conteúdo estava na página original e escolhe encostar num lado ou centralizar: só encosta se a sobra de um lado for
+    mais que três vezes a do outro), **Manual** (os nove botões), **Original** (põe o conteúdo na mesma posição relativa
+    que tinha na folha escaneada). Fonte: OWui 440-497; OW 256-296; UT 88-196 (a conta, `calcSoftMarginsMM`).
+19. **Nove botões de posição** (cantos, lados e centro; de fábrica, o centro). Acontece: diz onde vai a sobra para
+    igualar ao livro (ex.: "em cima" = a sobra toda embaixo). Ficam cinza na direção que está em Auto/Original. Fonte:
+    OWui 535-741; OW 48-56, 298-313, 430-443; `Alignment.cpp` 9 (de fábrica, centro e centro).
+20. **"Apply To..." do alinhamento** abre "Apply Alignment", com as mesmas sete opções de "para onde" (sem os lados).
+    Fonte: AD 18-140; OW 324-330, 368-382.
+21. **Só na v1.2.1:** "Lock aggregate size for matching" (o tamanho do livro fica parado enquanto se mexe e troca de
+    página) e "Match size to all pages" (liga o "Match size" em todas). Fonte: OWui 762-800; OW 384-403; ST 627-689.
+22. **Só na v1.2.1:** "Source DPI" e "Fix all...": corrigir a resolução de origem da imagem (muda a conta dos mm). Fonte:
+    OWui 280-346; OW 568-720.
+
+**D. A ajuda e o resto da janela**
+
+23. **"Guides Help"**: um quadro de texto fixo, só para ler, com os atalhos das guias e do mover (botão direito, Ctrl+Alt
+    para arrastar guia, Shift/Ctrl para mover o conteúdo, duplo clique para encostar na guia, menu para esconder a margem
+    fixa). Fonte: OWui 822-912.
+24. **O tamanho da folha embaixo** ("163 x 287 mm" no print): o tamanho da folha final daquela página (o retângulo de
+    fora), arredondado para mm inteiros, na unidade escolhida. Muda na hora enquanto se arrasta. Fonte: IV 643-649 (manda
+    o tamanho do retângulo de fora); `StatusBarPanel.cpp` 108-139 (converte e escreve "L x A unidade").
+25. **Miniaturas com o mesmo desenho**: a faixa roxa (ou azul) e as linhas aparecem em cada miniatura, para ver de longe
+    qual página está igualada e qual não. Fonte: TH 29-97. Página "diferente das outras" (soma das margens fixas longe da
+    média) ganha a marca de desvio na miniatura. Fonte: TH 92-95; `CacheDrivenTask.cpp` 57-63; ST 370-379 (o número
+    usado: a raiz da soma dos quadrados das margens fixas de cada direção).
+26. **Ordenar as miniaturas** (a lista "Natural order" embaixo das miniaturas, no print): "Natural order", "Order by
+    increasing width", "Order by increasing height", "Order by decreasing deviation". Fonte: FI 31-38.
+27. **Valores de fábrica**: margens fixas 10 mm esquerda/direita, 5 mm cima/baixo; alinhamento centro/centro; "Auto
+    Margins" desligado; "Match size" ligado; retângulo da margem fixa à mostra. Fonte: `DefaultParams.cpp` 132;
+    `Alignment.cpp` 9; UT 235-251; ST 369. (Há um segundo valor de fábrica no ST 367, "em cima / centro", usado só quando
+    a página ainda não tem nada gravado; o caminho normal passa por UT 235-251, que usa centro/centro. Dedução minha pela
+    ordem das chamadas em FI 190; não testei rodando.)
+
+**Onde mora a regra (para fazer uma regra só no nosso):** as contas das margens estão só em `Utils.cpp`
+(`calcSoftMarginsMM`, `calcPageRectPhys`, `calcMarginsMM`) e no tamanho do livro de `Settings.cpp`
+(`getAggregateHardSizeMM`); a tela (`ImageView`), as miniaturas (`Thumbnail`) e a saída (`Task::process` →
+`calcPageRectPhys`) chamam as mesmas funções. Ou seja, no ScanTailor a página grande, as miniaturas e o arquivo final
+usam a mesma conta.
