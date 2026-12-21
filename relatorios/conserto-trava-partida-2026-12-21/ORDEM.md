@@ -31,22 +31,23 @@ O trabalho de um agente é o que o ramo dele mudou desde o ponto em que saiu da 
   ponto em comum de dois commits), ela entra ali, e não dentro da peça.
 
 ## Todas as cópias conhecidas
-Busca da gerente em 21/12 por `mudados_entre`, `mudados_desde`, `ramo_da_ordem` e `partida_na_historia` em `regras_dos_agentes/`:
-- `ramo_da_ordem.fora_do_pode_mexer` (com `git.mudados_entre(partida, ponta)`), chamada por `ramo_da_ordem.problemas`. Usam:
+Busca da gerente em 21/12 por mudados_entre, mudados_desde, ramo_da_ordem e partida_na_historia em `regras_dos_agentes/`:
+- A função fora_do_pode_mexer, em `regras_dos_agentes/trava/comum/ramo_da_ordem.py` (com mudados_entre(partida, ponta)), chamada por problemas, no mesmo arquivo. Usam:
   - a peça 14 (o ramo da ordem continuada);
   - a 17 (a entrega só mexe no Pode mexer);
   - a 18 (a entrega sem junção);
   - a 19 (a partida na história).
-- `c31_imagens_abertas.py`, linha perto da 60: conta as imagens que o ramo gravou com `git.mudados_entre(partida, ponta)`, por
-  conta própria.
-- `formulario.py`, perto das linhas 483 e 497: `git.mudados_entre` para outras conferências da entrega.
-- `testes_afetados.py`, perto da linha 353: `git.mudados_desde(partida)`, com três pontos, que já conta desde o ponto em comum.
+- `regras_dos_agentes/trava/pecas/c31_imagens_abertas.py`, perto da linha 60: conta as imagens que o ramo gravou com
+  mudados_entre(partida, ponta), por conta própria.
+- `regras_dos_agentes/formulario.py`, perto das linhas 483 e 497: mudados_entre para outras conferências da entrega.
+- `regras_dos_agentes/testes_afetados.py`, perto da linha 353: mudados_desde(partida), com três pontos, que já conta desde o ponto
+  em comum.
 - A peça 9 já confere a partida, de duas formas: que ela está na história do ramo e que está no ramo único (quem não continua
   outra ordem).
 
 Antes de mexer, busque de novo (grep) e escreva no ONDE-PAREI a lista "caminho → função que usa" (CLAUDE.md §11.12). Diga, para
-cada um, se a regra (2) vale para ele. A regra muda só em `ramo_da_ordem` e na peça 9. Um caminho com conta própria que precise
-da mesma regra (o c31, o `formulario.py`) não está no "Pode mexer": **pare e pergunte**. Não o deixe diferente em silêncio.
+cada um, se a regra (2) vale para ele. A regra muda só em ramo_da_ordem e na peça 9. Um caminho com conta própria que precise
+da mesma regra (a peça 31, o formulário) não está no "Pode mexer": **pare e pergunte**. Não o deixe diferente em silêncio.
 
 ## Pode mexer
 - `regras_dos_agentes/trava/pecas/c09_cabecalho_copia_ramo.py`
