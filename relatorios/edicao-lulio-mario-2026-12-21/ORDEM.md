@@ -18,6 +18,10 @@ quero que ele fique atirando no escuro". Por isso: **antes de editar, você estu
 decide com base nisso, citando a fonte. Esta é a **primeira rodada** de várias: no fim, você escreve as notas para a skill
 (versão 1), não a skill. A skill só é escrita depois de mais rodadas, com outros livros, quando o Samuel mandar.
 
+E por fim (D-1098): "no caso só vamos editar os livros dessa planilha desses dois autores, então ela tem que ficar crack em
+arrumar os tipos de pdf que tem ali, o resto não precisa se preocupar." Por isso: **a skill serve só aos 208 livros da
+planilha**, e tem de dominar os tipos de PDF que existem nela. Antes de editar, você classifica os 208 por tipo (item 2).
+
 ## Passo do plano
 Teste de uso da versão de teste (o atalho "(desenvolvimento)", ramo `obra-2026-10-26`) em livros novos, pedido pelo Samuel
 em 21/12 (D-1097), ao lado do passo 7 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`).
@@ -56,6 +60,7 @@ Todos estão na Lista de bugs do plano, nas datas 15/12 e 21/12.
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/edicao.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/ONDE-PAREI.md`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/diario.md` — cada decisão da edição, na hora, com o porquê
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.md` — os 208 livros da planilha classificados por tipo
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/estudo.md` — o que o projeto já sabe de cada ferramenta e o que o Samuel já disse, com as fontes
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.md` — as notas para a skill, versão 1, só como proposta
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/prints/` — os prints dos problemas e as comparações de legibilidade
@@ -106,6 +111,7 @@ Nada muda no programa. Ele recebe:
 - **Esforço:** alto
 
 ## Decisões
+- D-1098: Chat 21/12, sobre a ordem da edição dos livros da lista nova (D-1097), depois de pedir mais de uma rodada e que o agente estude antes ("acho que precisamos de mais de um teste para poder escrever [...] não quero que ele fique atirando no escuro"): "no caso só vamos editar os livros dessa planilha desses dois autores, então ela tem que ficar crack em arrumar os tipos de pdf que tem ali, o resto não precisa se preocupar."
 - D-1097: Chat 21/12 · "Pronto. Entrada do Editor - Lulio e Mario Ferreira.xlsx — está no chat e também em D:\programas\Biblioteca Digital\Listas para impressao\. Gravei um .csv igual na mesma pasta, caso o Claude Code prefira. Eu acabei de fazer uma lista de livros que eu quero editar com editor de impressão, quero que você pegue um de cada autor e faça uma edição para eu ver como fica, durante a edição verifique problemas no programa. queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
 - D-1072: Chat 15/12, depois de pedir os testes no PC "da parte que acabou de ser feita" antes da segunda parte e de saber que o teste dos botões aperta por dentro, sem mouse: "no caso, nós queremos testar o funcionamento do aplicativo mesmo, usando mouse usando tudo, como se fosse o kaique usando" · à proposta do conferente com janela própria e cópias dos projetos: "porque não usa o meu proprio app em desenvolvimento?" · depois da explicação: "é só usar copias dos livros verdadeiros, ele vai usar o app, como se ele estivesse querendo realmente restaurar cada livro,"
 - D-1074: Chat 15/12, logo depois da D-1073: "caso ele ache problemas novos, ele tira print também"
@@ -172,11 +178,20 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
      O Livro de decisões e o plano são grandes: leia os títulos e busque pelo nome de cada ferramenta; não precisa ler inteiro.
      Está pronto quando: `estudo.md` tem uma seção por ferramenta (o que faz, quando usar, o que o Samuel decidiu ou disse, o
      que já deu errado), cada frase com a fonte.
-  2. **Preparar.**
-     Faça: copie os dois livros para `_tmp/`, com a pasta de dados separada. Abra cada um no programa (escondido) e olhe todas
+  2. **Classificar os 208 livros da planilha e preparar.**
+     Faça primeiro, só lendo os PDFs (sem abrir o programa): para cada livro da planilha, anote o número de páginas, se é scan
+     (imagem) ou texto digitado, se tem camada de texto por cima do scan, se as folhas são deitadas ou de pé, se há duas
+     páginas por folha, o tamanho da folha, a resolução do scan, se há gravuras ou figuras, a cor do papel, e se o mesmo livro
+     aparece repetido na lista. Agrupe em tipos e escreva `tipos-de-pdf.md`: os tipos, quantos livros de cada autor em cada
+     um, um exemplo de cada, e a ordem sugerida das rodadas, do tipo mais comum ao mais raro. Para o texto digitado (que não é
+     scan), diga o que o programa tem de fazer com ele, se tiver.
+     Depois confira os dois livros desta rodada: a gerente sugeriu LUL-014 e MFS-029 (scans). Se a classificação mostrar que
+     outro livro de cada autor representa melhor o tipo mais comum daquele autor, troque, e escreva o porquê no diário.
+     Então: copie os dois livros para `_tmp/`, com a pasta de dados separada. Abra cada um no programa (escondido) e olhe todas
      as páginas uma vez. Anote como é cada livro: folhas deitadas ou de pé; duas páginas por folha ou uma; papel amarelado,
      manchas, letra fina, gravuras, notas pequenas; e páginas que não vão para impressão (capa de fora, lombada).
-     Está pronto quando: o ONDE-PAREI descreve os dois livros, com um print da tira de páginas de cada um.
+     Está pronto quando: `tipos-de-pdf.md` existe, e o ONDE-PAREI descreve os dois livros da rodada, com um print da tira de
+     páginas de cada um.
   3. **Editar o Lúlio.**
      Faça: como o Kaique faria, pelo caminho das etapas: o Automático, e depois página por página onde precisar (dividir,
      endireitar, cortar, filtro, margens). Escolha o filtro que deixa a letra mais legível sem perder nada. Escreva cada
@@ -200,6 +215,7 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
      - como conferir a legibilidade antes de dar o livro como pronto;
      - os erros a evitar, inclusive os seus nesta edição;
      - o que o agente entrega ao Samuel para ele só conferir.
+     - as notas organizadas pelos tipos de `tipos-de-pdf.md`: o que já se sabe de cada tipo e o que ainda precisa de rodada;
      - o que ainda não se sabe e precisa de outra rodada, com outro tipo de livro.
      É só proposta: não grave nada em `.claude/`; a skill de verdade só existe depois de mais rodadas e da aprovação do Samuel.
      Está pronto quando: cada regra cita o caso do diário ou a fonte do estudo de onde ela veio.
@@ -208,11 +224,11 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
      (`C:\Users\fotog\Desktop\edicao-teste-21-12`). Faça o relatório `edicao` nos três formatos, com `relatorio.gravar`, no
      jeito da skill `perguntar-ao-samuel`. Depois o ONDE-PAREI com o formulário da entrega.
      Está pronto quando: os PDFs estão na pasta e o relatório abre.
-- **Resumo:** um agente primeiro estuda o que o projeto já sabe (como cada ferramenta se comporta, os testes já feitos, o que
-  você e o Kaique já disseram). Depois usa o programa como o Kaique e edita dois livros da sua lista, um do Lúlio e um do Mário
-  Ferreira, até o PDF, decidindo com base no estudo e anotando cada decisão. Anota cada problema com print, mostra páginas do
-  original ao lado do final para você julgar a legibilidade, e escreve as notas para a skill (versão 1). Não conserta nada.
-- **Sim do Samuel:** D-1098
+- **Resumo:** um agente estuda o que o projeto já sabe e classifica os 208 livros da sua planilha por tipo de PDF. Depois usa
+  o programa como o Kaique e edita dois livros, um do Lúlio e um do Mário Ferreira, do tipo mais comum de cada autor, até o
+  PDF, decidindo com base no estudo e anotando cada decisão. Anota cada problema com print, mostra o original ao lado do final
+  para você julgar a legibilidade, e escreve as notas para a skill (versão 1), organizadas por tipo. Não conserta nada.
+- **Sim do Samuel:** D-1099
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; os dois PDFs na Área de Trabalho do
