@@ -12,6 +12,12 @@ depois só conferir".
 conserta nada.** Esta ordem não diz como editar cada livro, de propósito: o teste é você decidir sozinho. Anote cada
 decisão e o porquê, porque disso sai a skill de editar livros.
 
+E depois: "acho que precisamos de mais de um teste para poder escrever e é bom que ele tenha acesso aos testes que já
+fizemos, como cada ferramenta se comporta, a documentação, opniões minha antigas, para ele ser mais bem direcionado, não
+quero que ele fique atirando no escuro". Por isso: **antes de editar, você estuda** o que o projeto já sabe (item 1), e
+decide com base nisso, citando a fonte. Esta é a **primeira rodada** de várias: no fim, você escreve as notas para a skill
+(versão 1), não a skill. A skill só é escrita depois de mais rodadas, com outros livros, quando o Samuel mandar.
+
 ## Passo do plano
 Teste de uso da versão de teste (o atalho "(desenvolvimento)", ramo `obra-2026-10-26`) em livros novos, pedido pelo Samuel
 em 21/12 (D-1097), ao lado do passo 7 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`).
@@ -19,7 +25,7 @@ em 21/12 (D-1097), ao lado do passo 7 da construção (`docs/plano/CONSTRUCAO-20
 ## O objetivo
 Dois livros editados até o PDF final, um de cada autor, prontos para imprimir sem perder conteúdo nem legibilidade. Junto,
 um relatório com cada problema do programa que apareceu no caminho, com print, livro, página e os cliques que levaram a ele.
-E o rascunho de uma skill de editar livros, tirado do que funcionou e do que deu errado nesta edição.
+E as notas para a skill de editar livros (versão 1), tiradas do que funcionou e do que deu errado nesta edição.
 
 ## Onde mora
 O programa inteiro, aberto pela sua cópia (`main.py`), usado pelas telas, como o Kaique usa.
@@ -50,7 +56,8 @@ Todos estão na Lista de bugs do plano, nas datas 15/12 e 21/12.
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/edicao.pdf`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/ONDE-PAREI.md`
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/diario.md` — cada decisão da edição, na hora, com o porquê
-- `novo:relatorios/edicao-lulio-mario-2026-12-21/rascunho-skill-editar-livro.md` — o rascunho da skill, só como proposta
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/estudo.md` — o que o projeto já sabe de cada ferramenta e o que o Samuel já disse, com as fontes
+- `novo:relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.md` — as notas para a skill, versão 1, só como proposta
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/prints/` — os prints dos problemas e as comparações de legibilidade
 - `novo:relatorios/edicao-lulio-mario-2026-12-21/programas/` — os programas que pilotam a janela e comparam as páginas
 - `novo:_tmp/` — as cópias dos livros, os projetos e os PDFs de trabalho (fora do git)
@@ -147,43 +154,64 @@ Curta: a gerente abre os dois PDFs, confere uma amostra dos prints e leva ao Sam
 ## Plano
 - **Completo:** um commit a cada item, ao terminar cada um. Em todo item vale: dúvida, ou coisa que esta ordem não responde,
   pare e devolva a pergunta à gerente (D-1017).
-  1. **Preparar.**
+  1. **Estudar antes de editar.**
+     Faça: leia o que o projeto já sabe sobre editar um livro, e escreva `estudo.md`, curto, com a fonte de cada frase:
+     - **Como cada ferramenta se comporta e quando usar:** Dividir, Endireitar, Cortar, Mover, Margens, os quatro filtros e as
+       caixinhas deles (Só as letras, Gravuras em tons de cinza, Tirar o fundo, Respeitar as gravuras), Limpar a folha, o
+       Automático e as etapas dele, "Para revisar". Fontes: as fichas das ferramentas em `memoria/itens/` (o índice diz qual
+       é qual), o mapa em `memoria/mapa-do-codigo.md` e a ajuda que o próprio programa mostra nos botões.
+     - **O que o Samuel e o Kaique já disseram sobre o resultado:** o critério ("Eu quero que o papel saia branco, e o desenho
+       também saia perfeito."), as regras de escolha de filtro, o que eles reclamaram. Fontes: `memoria/geral/kaique.md`,
+       `memoria/geral/jeito-do-samuel.md`, `memoria/pedidos.md`, `memoria/resultados-R1-a-R9.md`, e no Livro de decisões
+       (`docs/plano/DECISOES.md`) as decisões de cada ferramenta (busque pelo nome dela).
+     - **Os testes de uso que já foram feitos e o que acharam:** `relatorios/testes-guiados/` (as sessões de 23/10 a 14/11, o
+       relatório de cada uma), `relatorios/motor-da-previa-2026-12-12/conferencia-parte1.md`, e as fichas dos livros parecidos
+       em `memoria/livros/` (impressos antigos em latim; livros escaneados deitados, duas páginas por folha).
+     - **Os defeitos que já se sabe que existem:** `memoria/bugs.md` e a Lista de bugs do plano (`docs/plano/PLANO-DEFINITIVO.md`,
+       seção 5), para não perder tempo com eles nem confundi-los com achado novo.
+     O Livro de decisões e o plano são grandes: leia os títulos e busque pelo nome de cada ferramenta; não precisa ler inteiro.
+     Está pronto quando: `estudo.md` tem uma seção por ferramenta (o que faz, quando usar, o que o Samuel decidiu ou disse, o
+     que já deu errado), cada frase com a fonte.
+  2. **Preparar.**
      Faça: copie os dois livros para `_tmp/`, com a pasta de dados separada. Abra cada um no programa (escondido) e olhe todas
      as páginas uma vez. Anote como é cada livro: folhas deitadas ou de pé; duas páginas por folha ou uma; papel amarelado,
      manchas, letra fina, gravuras, notas pequenas; e páginas que não vão para impressão (capa de fora, lombada).
      Está pronto quando: o ONDE-PAREI descreve os dois livros, com um print da tira de páginas de cada um.
-  2. **Editar o Lúlio.**
+  3. **Editar o Lúlio.**
      Faça: como o Kaique faria, pelo caminho das etapas: o Automático, e depois página por página onde precisar (dividir,
      endireitar, cortar, filtro, margens). Escolha o filtro que deixa a letra mais legível sem perder nada. Escreva cada
-     escolha no diário, na hora em que decide: o que viu, o que escolheu, por quê, e se deu certo ou voltou atrás. Processe o
+     escolha no diário, na hora em que decide: o que viu, o que escolheu, por quê (com a fonte do estudo que te guiou, quando
+     houver), e se deu certo ou voltou atrás. Processe o
      livro inteiro até o PDF.
      Está pronto quando: o PDF existe, com o número de páginas certo, e cada problema que apareceu está anotado com print.
-  3. **Editar o Mário Ferreira**, do mesmo jeito.
-     Está pronto quando: igual ao item 2.
-  4. **Conferir a legibilidade.**
+  4. **Editar o Mário Ferreira**, do mesmo jeito.
+     Está pronto quando: igual ao item 3.
+  5. **Conferir a legibilidade.**
      Faça: em cada livro, de 4 a 6 páginas típicas, o original e o PDF final lado a lado, no mesmo enquadramento, de longe e de
      perto (a letra menor). Marque onde algo se perdeu: letra apagada, traço quebrado, nota sumida, borda cortada ou figura
      estragada. Para as funções que usou, diga se a prévia mostrou o mesmo que saiu no PDF (D-1075).
      Está pronto quando: cada comparação foi aberta e conferida, e diz "nada perdido" ou mostra o que se perdeu.
-  5. **O rascunho da skill.**
-     Faça: a partir do diário, escreva o rascunho de uma skill de editar livros para um agente seguir sozinho:
+  6. **As notas para a skill (versão 1).**
+     Faça: a partir do estudo e do diário, escreva `notas-para-a-skill.md`, o começo de uma skill de editar livros para um agente
+     seguir sozinho:
      - o passo a passo que funcionou, na ordem das etapas;
      - como decidir cada coisa (o filtro, o corte, a divisão, as margens, as páginas que não vão para impressão), com os sinais
        que você olhou na página;
      - como conferir a legibilidade antes de dar o livro como pronto;
      - os erros a evitar, inclusive os seus nesta edição;
      - o que o agente entrega ao Samuel para ele só conferir.
-     É só proposta: não grave nada em `.claude/`; a skill de verdade só existe com a aprovação do Samuel.
-     Está pronto quando: o rascunho cita, em cada regra, o caso do diário de onde ela veio.
-  6. **Entregar.**
+     - o que ainda não se sabe e precisa de outra rodada, com outro tipo de livro.
+     É só proposta: não grave nada em `.claude/`; a skill de verdade só existe depois de mais rodadas e da aprovação do Samuel.
+     Está pronto quando: cada regra cita o caso do diário ou a fonte do estudo de onde ela veio.
+  7. **Entregar.**
      Faça: copie os dois PDFs finais para a pasta nova `edicao-teste-21-12` da Área de Trabalho do Samuel
      (`C:\Users\fotog\Desktop\edicao-teste-21-12`). Faça o relatório `edicao` nos três formatos, com `relatorio.gravar`, no
      jeito da skill `perguntar-ao-samuel`. Depois o ONDE-PAREI com o formulário da entrega.
      Está pronto quando: os PDFs estão na pasta e o relatório abre.
-- **Resumo:** um agente usa o programa como o Kaique e edita dois livros da sua lista, um do Lúlio e um do Mário Ferreira, até
-  o PDF, decidindo sozinho e anotando cada decisão. Anota cada problema que aparecer, com print, mostra páginas do original ao
-  lado do final para você julgar a legibilidade, e escreve o rascunho de uma skill de editar livros a partir do que aprendeu.
-  Não conserta nada.
+- **Resumo:** um agente primeiro estuda o que o projeto já sabe (como cada ferramenta se comporta, os testes já feitos, o que
+  você e o Kaique já disseram). Depois usa o programa como o Kaique e edita dois livros da sua lista, um do Lúlio e um do Mário
+  Ferreira, até o PDF, decidindo com base no estudo e anotando cada decisão. Anota cada problema com print, mostra páginas do
+  original ao lado do final para você julgar a legibilidade, e escreve as notas para a skill (versão 1). Não conserta nada.
 - **Sim do Samuel:** D-1098
 
 ## Entrega
