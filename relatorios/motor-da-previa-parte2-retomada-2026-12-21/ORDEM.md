@@ -49,7 +49,6 @@ Os lugares, da lista `lugares-com-previa.md` (12/12) e da busca da gerente em 15
   cobra que os dois caminhos dão a mesma imagem.
 
 ## Pode mexer
-O que o trabalho já feito mexeu (ordem de 15/12, D-1077), que veio na cópia e que ele pode acertar só no que este plano pede:
 - `core/automatico.py` — só o desenho do depois e da página como está, como já ficou
 - `ui/automatico.py`
 - `ui/widgets/filtros_tela_cheia.py`
@@ -60,8 +59,6 @@ O que o trabalho já feito mexeu (ordem de 15/12, D-1077), que veio na cópia e 
 - `relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py` — veio na cópia; não muda mais
 - `relatorios/motor-da-previa-parte2-2026-12-15/parte2/partida-item2.txt` — veio na cópia; não muda mais
 - `relatorios/motor-da-previa-parte2-2026-12-15/parte2/tempos.json` — veio na cópia; não muda mais
-
-O que este plano mexe (ordem de 20/12, D-1083):
 - `tests/test_filtros_tela_cheia.py` — só test_a_pagina_da_tela_cheia_e_a_que_sai e test_ajuste_mexido_mostra_a_pagina_como_sai
 - `tests/test_tirar_fundo_no_programa.py` — só test_cartao_mostra_o_fundo_tirado_de_verdade e test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
 - `tests/test_decisoes_automatico_ver_como_fica.py` — só test_d577_o_depois_bate_com_o_rodar_de_verdade, test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado, test_d577_sem_etapa_marcada_o_depois_e_o_antes, test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta e test_d577_resultado_velho_nunca_cobre_o_novo
