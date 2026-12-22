@@ -45,3 +45,40 @@ entrada: o que vi, o que escolhi, por quê (com a fonte do estudo, quando houver
   vertical perto do meio de quase toda folha (a sombra da lombada), às vezes também nas beiradas. Folha 1: à
   esquerda, verso em branco; à direita, a folha de rosto. Não tem capa de pano nem lombada no PDF; não tem camadas nem
   figuras (só os títulos e os tracinhos de separação).
+
+## Lúlio: LUL-067 (item 3)
+
+- **20h38 — Ao abrir, "Quer tirar o fundo?": respondi "Sim, tirar o fundo".** Vi: o livro tem o fundo separado (o
+  papel numa imagem, a letra noutra). Por quê: "Tirar o fundo" deixa o papel branco e a letra exatamente como no scan,
+  sem conta nova por cima (estudo, "Tirar o fundo"; D-134: "eu quero poder escolher tirar o fundo sem colocar nenhum
+  filtro"). O critério é papel branco sem perder letra (estudo, "O critério do resultado"). Dá para trocar depois,
+  página por página.
+- **20h41 — Comparei os cinco filtros em duas páginas antes de rodar** (tela cheia dos filtros, páginas 40 e 9). Vi:
+  depois do "Sim", todos os filtros já saem com o papel branco (o fundo tirado fica, e o filtro vai por cima). O Preto
+  e branco engrossa e escurece a letra e põe em preto o título vermelho da folha de rosto (regra do Preto e branco,
+  D-146); Melhorar, Mágico pro e Tirar o fundo saem quase iguais, com o vermelho. Escolhi **Tirar o fundo** no livro
+  todo: a letra é a do scan, sem retoque, e o vermelho fica. O Mágico pro (o preferido do Samuel em impresso antigo,
+  D-1096) fica para as páginas em que o fundo não sair.
+- **20h45 — Rodei o Automático no livro todo:** Endireitar (a conta do ScanTailor), Cortar as bordas (o corte de
+  sempre), Limpar a folha em Tirar o fundo, Gravuras e fotos (de fábrica), **Margens iguais** 10/5/10/5 mm com o
+  alinhamento **"onde estava na página"** nos dois sentidos; Dividir e Montar cadernos desmarcados. Por quê: a ordem
+  do livro novo é endireitar antes de cortar (estudo, "Endireitar"; D-084); o Kaique pediu a borda cortada (estudo,
+  queixas); as Margens iguais deixam todas as páginas do mesmo tamanho (D-311), o que evita que, na hora de montar
+  para imprimir, a página curta (fim de capítulo) seja ampliada e saia com a letra maior que as outras; "onde estava
+  na página" guarda o lugar do texto como no livro (o fim de capítulo continua em cima, a abertura de capítulo continua
+  mais embaixo). Dividir não, porque é uma página por folha (D-080). Cadernos não, porque a montagem é a fase seguinte
+  (D-314). Levou 3 min 21 s.
+- **20h52 — O "Para revisar" deu 19 páginas;** olhei cada uma. 13 são páginas em branco (guardas e versos), as capas
+  e o bolso da biblioteca: todas certas. Tirei do livro as que não vão para impressão: p. 1 a 6 (capa, ex-libris,
+  guardas) e 283 a 288 (guardas, bolso da biblioteca, contracapa): 12 páginas, número par, para a folha de rosto
+  continuar do lado da frente. **Deixei em branco** (folha branca no lugar) os versos em branco de dentro do livro:
+  p. 12, 34, 248, 250 e 278, para frente e verso não trocarem na encadernação (estudo, "Dividir": cuidado de
+  encadernação; Samuel, 07/10/2026). Na p. 9 (folha de rosto) o aviso "pode ter sumido escrita fraca": olhei, está
+  tudo lá, cliquei "está bom assim". A p. 10 ficou com o aviso "Alinhamento duvidoso" e, pior, **amarela**: ver a
+  entrada seguinte.
+- **20h54 — Duas coisas vistas na área de trabalho, antes do PDF:** (1) a p. 10 (verso da folha de rosto, com o
+  texto da frente aparecendo ao contrário) continuou com o papel amarelo e a mancha do verso depois do "Tirar o
+  fundo" ("Onde não der, ela sai como veio"); (2) na p. 33 (o fac-símile em cores) a legenda do pé, "de la Biblioteca
+  provin-", aparece cortada na direita ("Biblioteca pr"). Vou conferir as duas no PDF antes de mexer.
+- **20h56 — Processei o livro inteiro** ("Confirmar e processar"; a janela "Antes de processar" listou só a p. 10;
+  "continuar assim mesmo", para ver o PDF primeiro), na pasta `saida_teste/pdfs`.
