@@ -1,0 +1,219 @@
+[
+ {
+  "nome": "L1",
+  "livro": "Obres de Ramon Lull, vol. 3",
+  "orig": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+  "pag_orig": 40,
+  "final": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+  "pag_final": 34,
+  "zoom_orig": [
+   0.12,
+   0.2,
+   0.62,
+   0.3
+  ],
+  "oque": "texto corrido",
+  "caminho": "endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página)",
+  "onde_orig": "página 40"
+ },
+ {
+  "nome": "L2",
+  "livro": "Obres de Ramon Lull, vol. 3",
+  "orig": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+  "pag_orig": 69,
+  "final": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+  "pag_final": 63,
+  "zoom_orig": [
+   0.08,
+   0.805,
+   0.7,
+   0.845
+  ],
+  "oque": "nota de rodapé (a letra menor)",
+  "caminho": "endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página)",
+  "onde_orig": "página 69"
+ },
+ {
+  "nome": "L3",
+  "livro": "Obres de Ramon Lull, vol. 3",
+  "orig": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+  "pag_orig": 9,
+  "final": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+  "pag_final": 3,
+  "zoom_orig": [
+   0.1,
+   0.12,
+   0.92,
+   0.3
+  ],
+  "oque": "folha de rosto (título em vermelho e preto)",
+  "caminho": "endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página)",
+  "onde_orig": "página 9"
+ },
+ {
+  "nome": "L4",
+  "livro": "Obres de Ramon Lull, vol. 3",
+  "orig": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+  "pag_orig": 33,
+  "final": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+  "pag_final": 27,
+  "zoom_orig": [
+   0.1,
+   0.25,
+   0.7,
+   0.45
+  ],
+  "oque": "figura: fac-símile de manuscrito em cores",
+  "caminho": "endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página)",
+  "onde_orig": "página 33"
+ },
+ {
+  "nome": "L5",
+  "livro": "Obres de Ramon Lull, vol. 3",
+  "orig": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+  "pag_orig": 137,
+  "final": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+  "pag_final": 131,
+  "zoom_orig": [
+   0.1,
+   0.775,
+   0.85,
+   0.835
+  ],
+  "oque": "página com o verso aparecendo (a nota de rodapé de perto)",
+  "caminho": "endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página)",
+  "onde_orig": "página 137"
+ },
+ {
+  "nome": "L6",
+  "livro": "Obres de Ramon Lull, vol. 3",
+  "orig": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+  "pag_orig": 255,
+  "final": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+  "pag_final": 249,
+  "zoom_orig": [
+   0.1,
+   0.2,
+   0.7,
+   0.32
+  ],
+  "oque": "notas do fim (letra menor que a do texto)",
+  "caminho": "endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página)",
+  "onde_orig": "página 255"
+ },
+ {
+  "nome": "M1",
+  "livro": "Filosofia concreta, vol. 3",
+  "orig": "saida_teste/livros/MFS-029-Filosofia-Concreta-3.pdf",
+  "pag_orig": 10,
+  "final": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-3.pdf",
+  "pag_final": 18,
+  "zoom_orig": [
+   0.06,
+   0.25,
+   0.44,
+   0.36
+  ],
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "oque": "texto corrido",
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais",
+  "onde_orig": "folha 10, página da esquerda"
+ },
+ {
+  "nome": "M2",
+  "livro": "Filosofia concreta, vol. 3",
+  "orig": "saida_teste/livros/MFS-029-Filosofia-Concreta-3.pdf",
+  "pag_orig": 57,
+  "final": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-3.pdf",
+  "pag_final": 113,
+  "zoom_orig": [
+   0.56,
+   0.79,
+   0.94,
+   0.88
+  ],
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "oque": "nota de rodapé (a letra menor)",
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais",
+  "onde_orig": "folha 57, página da direita"
+ },
+ {
+  "nome": "M3",
+  "livro": "Filosofia concreta, vol. 3",
+  "orig": "saida_teste/livros/MFS-029-Filosofia-Concreta-3.pdf",
+  "pag_orig": 1,
+  "final": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-3.pdf",
+  "pag_final": 1,
+  "zoom_orig": [
+   0.575,
+   0.15,
+   0.975,
+   0.45
+  ],
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "oque": "folha de rosto",
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais",
+  "onde_orig": "folha 1, página da direita"
+ },
+ {
+  "nome": "M4",
+  "livro": "Filosofia concreta, vol. 3",
+  "orig": "saida_teste/livros/MFS-029-Filosofia-Concreta-3.pdf",
+  "pag_orig": 59,
+  "final": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-3.pdf",
+  "pag_final": 117,
+  "zoom_orig": [
+   0.55,
+   0.33,
+   0.95,
+   0.45
+  ],
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "oque": "página de títulos e fios (\"Corolários\")",
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais",
+  "onde_orig": "folha 59, página da direita"
+ },
+ {
+  "nome": "M5",
+  "livro": "Filosofia concreta, vol. 3",
+  "orig": "saida_teste/livros/MFS-029-Filosofia-Concreta-3.pdf",
+  "pag_orig": 96,
+  "final": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-3.pdf",
+  "pag_final": 190,
+  "zoom_orig": [
+   0.025,
+   0.3,
+   0.35,
+   0.45
+  ],
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "oque": "página com beirada escura do xerox",
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais",
+  "onde_orig": "folha 96, página da esquerda"
+ }
+]

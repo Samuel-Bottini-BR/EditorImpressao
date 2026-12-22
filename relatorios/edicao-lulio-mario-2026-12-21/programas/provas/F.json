@@ -1,0 +1,9 @@
+{"saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/previa-igual-ao-pdf.png", "altura": 620,
+ "titulo": "A página grande da área de trabalho mostrou o mesmo que saiu no PDF",
+ "linha": "Esquerda: Obres de Ramon Lull, página 33 do livro, corte seguindo o conteúdo + Tirar o fundo (tela com a Mão, \"Uma página\") e a mesma página no PDF. Direita: Filosofia concreta, página 3, corte acertado à mão (ferramenta Cortar) e a mesma no PDF.",
+ "paineis": [
+  {"fonte": "png", "arquivo": "relatorios/edicao-lulio-mario-2026-12-21/prints/tela-LUL067-p033-area-de-trabalho.png", "recorte": [0.278, 0.042, 0.534, 0.791], "cor": "azul", "rotulo": "TELA", "frase": "legenda inteira, papel branco, cores"},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf", "pagina": 27, "dpi": 70, "cor": "verde", "rotulo": "PDF", "frase": "igual (o PDF tem a margem em volta)"},
+  {"fonte": "png", "arquivo": "relatorios/edicao-lulio-mario-2026-12-21/prints/tela-MFS029-p003-cortar.png", "recorte": [0.32, 0.287, 0.49, 0.755], "cor": "azul", "rotulo": "TELA", "frase": "o corte arrastado"},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-3.pdf", "pagina": 2, "dpi": 70, "cor": "verde", "rotulo": "PDF", "frase": "igual, sem a risca"}
+ ]}

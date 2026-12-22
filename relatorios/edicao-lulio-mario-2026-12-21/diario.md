@@ -149,3 +149,33 @@ entrada: o que vi, o que escolhi, por quê (com a fonte do estudo, quando houver
 - **O que fica de lição deste livro (tipo D):** Dividir (o do ScanTailor) + Endireitar + Cortar seguindo o conteúdo
   resolveu a dobra em 193 das 194 páginas; procurar risca preta no PDF e acertar à mão o corte de quem sobrar; tirar
   do livro a metade em branco da primeira folha para a folha de rosto cair do lado da frente.
+- **22h02 — Um tracinho da lombada também ficou na folha de rosto** (p. 1 do PDF, 1 cm, embaixo à direita, a 1 mm do
+  texto: não dava para cortar pelo lado sem cortar letra). Na ferramenta Cortar, subi a alça de baixo até logo abaixo de
+  "E SOCIAIS" e trouxe as dos lados para perto do texto. **Terceiro PDF: 192 páginas, todas 12,1 × 17,9 cm, sem risca
+  vertical nenhuma. Este é o PDF final do Mário** (`MFS-029-Filosofia-Concreta-3-editado-3.pdf`).
+
+## Legibilidade (item 5)
+
+Onze páginas típicas, original e PDF final lado a lado, de longe e de perto; o trecho de perto do PDF foi achado por
+comparação de imagem com o do original (o mesmo trecho). Abri as 11 imagens (`prints/legibilidade-*.png`):
+
+- **Lúlio, p. 40, texto corrido:** nada perdido; a letra é a mesma do scan, o papel ficou branco.
+- **Lúlio, p. 69, nota de rodapé:** nada perdido; "1. M, qui sunt sapientes apud te." igual.
+- **Lúlio, p. 9, folha de rosto:** nada perdido; o vermelho ficou vermelho, os fios e as vinhetas inteiros.
+- **Lúlio, p. 33, fac-símile em cores:** nada perdido; as cores ficaram, o papel do manuscrito virou branco (a capitular
+  azul ganhou pontinhos brancos no meio, que no original eram o tom do papel aparecendo: olhar com atenção).
+- **Lúlio, p. 137, verso aparecendo e florão:** nada perdido; o texto do verso que aparecia por transparência saiu.
+- **Lúlio, p. 255, notas do fim (letra menor):** nada perdido.
+- **Mário, folha 10, texto corrido:** nada perdido; a letra ficou um pouco mais preta e cheia que no xerox.
+- **Mário, folha 57, nota de rodapé:** nada perdido.
+- **Mário, folha 1, folha de rosto:** nada perdido; o tracinho da lombada saiu.
+- **Mário, folha 59, "Corolários" (itálico e asteriscos):** nada perdido.
+- **Mário, folha 96, beirada escura do xerox:** nada perdido; a faixa preta da beirada saiu no corte.
+
+**A tela contra o PDF (o pedido de 15/12):** em tudo o que usei, a página grande da área de trabalho mostrou o mesmo
+que saiu no PDF: o corte de sempre cortando a legenda e o corte seguindo o conteúdo com ela inteira (p. 33 do Lúlio);
+a página amarela do "Tirar o fundo" e a mesma limpa no Preto e branco (p. 10 do Lúlio); o corte arrastado à mão (p. 3
+do Mário). A comparação foi a olho, não ponto por ponto (`prints/previa-igual-ao-pdf.png`). Diferentes: as Margens
+iguais, que a Mão em "Uma página" não mostra (defeito já anotado), e, na janela do Automático, o "depois" da p. 19 do
+Mário mostrou uma faixa preta na beirada direita que o PDF não tem (a janela do Automático ainda não usa o motor novo da
+prévia; a segunda parte está em andamento).
