@@ -179,3 +179,5 @@ Curta: a gerente abre cada desenho e cada print, confere as fontes de uma amostr
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `proposta-1` nos três formatos; "Perguntas para o Samuel" vazia (ou
 o trabalho parado nela, com os prints que faltam). Commit "Item N do plano: ..." a cada item e push no ramo
 `pesquisa-margens-complemento-2026-12-22`.
+
+**Pode:** 22/12/2026 — D-1105 — texto eae7498a6f09 — selo 1ea68c4a2133
