@@ -41,6 +41,9 @@ as notas para a skill de editar livros, versão 2.
   "Caminho de entrada"; a coluna "Caminho de saída" dela não vale mais, D-1110).
 - Os tipos, os repetidos e a ordem das rodadas: `relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.md`.
 
+**Gravar fora do projeto.** Fora do projeto, o único lugar onde você grava é `D:\Livros para imprimir\` (D-1110): as pastas, os PDFs editados e o
+`registro_edicao.csv`. Ali você só cria e acrescenta; nunca apaga nem substitui um arquivo que você não criou nesta tarefa.
+
 ## Todas as cópias conhecidas
 Não é conserto. Defeitos já anotados (Lista de bugs do plano, 15/12, 21/12 e 22/12): anote se aparecerem, mas não como achado
 novo. Os da primeira rodada: o corte de sempre cortou o fim de uma legenda; o "Tirar o fundo" deixou páginas amarelas sem aviso;
@@ -61,9 +64,6 @@ conteúdo (como o ScanTailor)" evitou os dois primeiros de corte; confira as pá
 - `novo:relatorios/edicao-livros-2026-12-22/prints/` — os prints dos problemas, das comparações e das perguntas
 - `novo:relatorios/edicao-livros-2026-12-22/programas/` — os programas que pilotam a janela e comparam as páginas
 - `novo:saida_teste/` — as cópias dos livros, os projetos e os PDFs de trabalho (fora do git)
-
-Fora do projeto, o único lugar onde você grava é `D:\Livros para imprimir\` (D-1110): as pastas, os PDFs editados e o
-`registro_edicao.csv`. Ali você só cria e acrescenta; nunca apaga nem substitui um arquivo que você não criou nesta tarefa.
 
 ## Não pode mexer
 1. **O programa.** Nenhuma linha de nenhum arquivo do programa. Você usa e anota; não conserta.
