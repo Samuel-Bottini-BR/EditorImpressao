@@ -7,6 +7,12 @@ Samuel, D-1105; continua a ordem `relatorios/pesquisa-margens-scantailor-2026-12
 
 O ONDE-PAREI da pesquisa anterior (21/12) continua inteiro no fim deste arquivo, em "Pesquisa anterior".
 
+## Pedido
+
+- Papel: pesquisador
+- Commit de partida: dc45cc15
+- Ramo: pesquisa-margens-complemento-2026-12-22
+
 ## Arquivos que vou mexer
 
 - `relatorios/pesquisa-margens-scantailor-2026-12-21/ONDE-PAREI.md` (este)
