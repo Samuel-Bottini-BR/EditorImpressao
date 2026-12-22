@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill de editar livros — versão 1 (proposta)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill de editar livros — versão 1 (proposta)</h1>
+<p>Primeira rodada, 21/12/2026: dois livros da lista do Samuel (Lúlio, "Obres de Ramon Lull, vol. 3"; Mário Ferreira,
+"Filosofia concreta, vol. 3"). <strong>É só proposta:</strong> a skill de verdade só se escreve depois de mais rodadas, com os outros
+tipos de livro, e com a aprovação do Samuel. Cada regra diz de onde veio: "diário" = <code>diario.md</code> desta pasta (com a
+hora), "estudo" = <code>estudo.md</code>, "tipos" = <code>tipos-de-pdf.md</code>.</p>
+<h2>1. Antes de abrir o livro</h2>
+<ol>
+<li><strong>Saber o tipo do PDF</strong> (tipos): é scan ou texto digitado? Tem o fundo separado (camadas)? Duas páginas por folha?
+   Já é preto e branco puro? Qual a resolução? O tipo decide as etapas (abaixo). A lista do Samuel tem 63 arquivos
+   repetidos com nomes diferentes: conferir se o livro já não foi editado com outro número (tipos).</li>
+<li><strong>Olhar o livro inteiro numa folha de contato</strong> (todas as páginas pequenas) e anotar: capa e contracapa de pano,
+   couro ou papelão, ex-libris, bolso e etiquetas da biblioteca, guardas em branco, versos em branco de dentro,
+   folhas dobráveis, páginas em cor, notas pequenas, a sombra da lombada (diário, "Como são os dois livros").</li>
+</ol>
+<h2>2. O passo a passo que funcionou</h2>
+<ol>
+<li><strong>Abrir o livro.</strong> Se o programa perguntar "Este livro tem fundo separado. Quer tirar o fundo?", responder <strong>Sim</strong>
+   (diário 20h38; estudo, "Tirar o fundo").</li>
+<li><strong>Comparar os filtros antes de rodar</strong>, na tela cheia dos filtros, em 2 ou 3 páginas típicas (texto corrido, folha de
+   rosto, página com cor): de perto, na letra menor (diário 20h41 e 21h45).</li>
+<li><strong>Rodar o Automático no livro todo, de uma vez</strong>, com (diário 20h45, 21h14, 21h40):
+   - Dividir só se a folha tem duas páginas (o do ScanTailor; "A 1ª folha é a capa aberta" só se a folha 1 for mesmo
+     a capa aberta);
+   - Endireitar (a conta do ScanTailor);
+   - Cortar as bordas <strong>seguindo o conteúdo (como o ScanTailor)</strong> — não o corte de sempre (ver 4, erros);
+   - Limpar a folha com o filtro escolhido;
+   - Gravuras e fotos só se o livro tem figura;
+   - <strong>Margens iguais</strong>, 10/5/10/5 mm, alinhamento <strong>"onde estava na página"</strong> nos dois sentidos (todas as páginas do
+     mesmo tamanho, o texto onde estava no livro);
+   - Montar cadernos não (a montagem é a fase seguinte, D-314).</li>
+<li><strong>Olhar cada aviso do "Para revisar"</strong> e decidir: página em branco do começo ou do fim, capa, ex-libris, bolso da
+   biblioteca → <strong>Tirar do livro</strong>; verso em branco de dentro do livro → <strong>Deixar em branco</strong> (diário 20h52, 21h47).</li>
+<li><strong>Conferir a paridade:</strong> tirar um número par de páginas do começo, para a folha de rosto continuar do lado da
+   frente (no livro de duas páginas por folha, tirar a metade em branco da folha 1) (diário 20h52, 21h47).</li>
+<li><strong>Processar o PDF inteiro</strong> e conferir o PDF (seção 3). Corrigir as páginas que precisarem e processar de novo.</li>
+</ol>
+<h2>3. Como decidir cada coisa (os sinais na página)</h2>
+<table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Sinal</th>
+<th>O que fazer</th>
+<th>De onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtro, livro com fundo separado (tipo A)</td>
+<td>o programa pergunta do fundo</td>
+<td>Tirar o fundo no livro todo; a letra fica a do scan</td>
+<td>diário 20h41</td>
+</tr>
+<tr>
+<td>Filtro, página que continuou amarela</td>
+<td>papel amarelo no PDF depois do Tirar o fundo</td>
+<td>Preto e branco só nela (tecla 2), se a letra é preta</td>
+<td>diário 21h10</td>
+</tr>
+<tr>
+<td>Filtro, xerox em preto e branco (tipos C e D)</td>
+<td>o original já é só preto e branco</td>
+<td>Preto e branco, ajustes de fábrica, sem "Só as letras" nem limpeza</td>
+<td>diário 21h45</td>
+</tr>
+<tr>
+<td>Filtro, página com cor (fac-símile, título vermelho)</td>
+<td>vermelho, azul, dourado</td>
+<td>não usar Preto e branco nela (vira preto); Tirar o fundo ou Mágico pro</td>
+<td>diário 20h41; D-146</td>
+</tr>
+<tr>
+<td>Dividir</td>
+<td>folha deitada, duas páginas, sombra no meio</td>
+<td>Dividir, o do ScanTailor</td>
+<td>estudo, "Dividir"; diário 21h40</td>
+</tr>
+<tr>
+<td>Corte</td>
+<td>sempre em scan</td>
+<td>seguindo o conteúdo</td>
+<td>diário 21h14</td>
+</tr>
+<tr>
+<td>Margens</td>
+<td>sempre que cortar</td>
+<td>Margens iguais, "onde estava na página"</td>
+<td>diário 20h45</td>
+</tr>
+<tr>
+<td>Tirar do livro</td>
+<td>capa de pano/couro, ex-libris, bolso e etiqueta da biblioteca, guardas em branco</td>
+<td>Tirar do livro, número par</td>
+<td>diário 20h52</td>
+</tr>
+<tr>
+<td>Deixar em branco</td>
+<td>verso em branco de dentro</td>
+<td>Deixar em branco</td>
+<td>diário 20h52</td>
+</tr>
+<tr>
+<td>Limpar a sujeira</td>
+<td>só com sujeira vista na página</td>
+<td>de fábrica, sem limpeza (a bruta apaga pingo de i)</td>
+<td>estudo, "As caixinhas"</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Como conferir antes de dar o livro como pronto</h2>
+<ol>
+<li><strong>Número de páginas do PDF</strong> = páginas do livro − as tiradas (diário 21h07, 21h48).</li>
+<li><strong>Tamanho das páginas:</strong> todas iguais (a fac-símile pode ser maior). Página maior que as outras = corte que não
+   cortou (diário 21h07, problema C).</li>
+<li><strong>Cor do papel de cada página</strong> (programa <code>conferir_pdf.py</code>): nenhuma amarela ou cinza. Se houver, trocar o filtro
+   dela (diário 21h07).</li>
+<li><strong>Riscas pretas compridas</strong> (programa <code>riscas.py</code>): a sombra da lombada que ficou. Acertar o corte à mão na
+   ferramenta Cortar, arrastando as alças, sem deixar a página maior que as outras (diário 21h48, 22h02).</li>
+<li><strong>Folha de contato do PDF inteiro</strong>, olhada página por página.</li>
+<li><strong>Legibilidade em 4 a 6 páginas típicas</strong> (texto, nota de rodapé, folha de rosto, figura, página escura): original e
+   PDF lado a lado, de longe e de perto, o mesmo trecho achado por comparação de imagem (programa <code>legibilidade.py</code>)
+   (diário, "Legibilidade").</li>
+<li><strong>Abrir cada imagem</strong> antes de dizer que está bom (skill <code>conferir-testes-visuais</code>).</li>
+</ol>
+<h2>5. Os erros a evitar (inclusive os meus)</h2>
+<ul>
+<li><strong>Usar o corte de sempre:</strong> cortou a legenda de um fac-símile e não cortou as páginas quase vazias, que saíram maiores
+  (problemas A e C; diário 21h07).</li>
+<li><strong>Confiar que o "Tirar o fundo" tirou de todas:</strong> duas páginas saíram amarelas e o "Para revisar" não avisou
+  (problema B).</li>
+<li><strong>Continuar na janela "Antes de processar" sem abrir as páginas listadas</strong> (eu fiz, diário 21h21): conferi depois no
+  PDF, mas o certo é olhar antes.</li>
+<li><strong>Esperar a página de antes e depois da janela do Automático:</strong> pode levar minutos (problema D); a tela cheia dos
+  filtros é mais rápida para comparar.</li>
+<li><strong>Achar que o corte tirou toda a sombra da lombada:</strong> num xerox de 97 folhas, duas páginas ficaram com um pedaço
+  (problema E e diário 22h02).</li>
+<li><strong>Escolher filtro pela página inteira de longe:</strong> a diferença está na letra pequena, de perto (diário 20h41).</li>
+</ul>
+<h2>6. O que entregar ao Samuel para ele só conferir</h2>
+<ul>
+<li>o PDF final, numa pasta da Área de Trabalho;</li>
+<li>uma página curta: o livro, o tipo, as escolhas e por quê, as páginas tiradas e deixadas em branco;</li>
+<li>as comparações de legibilidade (original e PDF, de longe e de perto), com "nada perdido" ou o que se perdeu;</li>
+<li>cada problema do programa com print no modelo do girar, dizendo se é defeito ou efeito de escolha.</li>
+</ul>
+<h2>7. Por tipo de PDF (tipos)</h2>
+<ul>
+<li><strong>A. Scan com o fundo separado (42 do Lúlio):</strong> testado nesta rodada (LUL-067). Receita: Tirar o fundo + corte
+  seguindo o conteúdo + Margens iguais "onde estava" + conferir as amarelas. <strong>Falta:</strong> os do LuraDocument (15 livros,
+  impressos antigos em latim, páginas pequenas) não foram testados; o PDF sai grande (367 MB para 276 páginas).</li>
+<li><strong>D. Duas páginas por folha (37 do Mário):</strong> testado (MFS-029). Receita: Dividir (ScanTailor) + Endireitar + corte
+  seguindo o conteúdo + Preto e branco + Margens iguais + procurar riscas. <strong>Falta:</strong> os do ABBYY (16 livros, alguns a
+  150 pontos por polegada: letra pior) e os que têm figura (17).</li>
+<li><strong>C. Já em preto e branco puro (28):</strong> não testado. Hipótese: como o D sem o Dividir; atenção às folhas dobráveis
+  escaneadas em pedaços (LUL-014, p. 28 a 31) e às capas de pergaminho em cor.</li>
+<li><strong>E. Texto digitado (24):</strong> não testado. Hipótese: não passar pelo Automático nem pelos filtros; se precisar montar
+  para imprimir, só "Montar cadernos" (o único caminho que mantém a letra do computador, pelo código).</li>
+<li><strong>B. Scan em tons, sem camadas (10):</strong> não testado. Impressos antigos com resolução baixa e tamanho de página
+  inventado; hipótese: Mágico pro (D-1096) e conferir a letra pequena de perto.</li>
+</ul>
+<h2>8. O que ainda não se sabe (para as próximas rodadas)</h2>
+<ul>
+<li>Se a receita do tipo A vale para os do LuraDocument (impresso antigo em latim, página pequena).</li>
+<li>O que fazer com folha dobrável escaneada em pedaços (tipo C).</li>
+<li>Se o PDF do Tirar o fundo precisa ficar menor (367 MB): hoje o tamanho não importa (D-304).</li>
+<li>Como imprimir: a montagem em A4 (livreto) não foi testada nesta rodada.</li>
+<li>Se a tela e o PDF batem ponto por ponto nas funções usadas: conferi a olho, não com medida.</li>
+<li>Carimbos e números a lápis da biblioteca em páginas impressas: na p. 8 do Lúlio ficaram o carimbo e o número a
+  lápis; na p. 7 (em Preto e branco) ficou só o número a lápis. Não tirei com as ferramentas de marcar, porque não é
+  perda de conteúdo e poderia apagar letra. Fica como ideia para o Samuel decidir se quer que a skill tire.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 21/12/2026 às 22:00</p>
+</body>
+</html>
