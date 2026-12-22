@@ -244,3 +244,4 @@ Samuel; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Ite
 `edicao-lulio-mario-2026-12-21`.
 
 **Pode:** 21/12/2026 — D-1100 — texto cc42bdb93b68 — selo 7d81dda51b21
+**Aberta:** 21/12/2026 19:59 — selo d63628f4c2ff
