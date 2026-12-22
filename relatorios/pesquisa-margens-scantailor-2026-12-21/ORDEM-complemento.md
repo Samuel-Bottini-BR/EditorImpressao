@@ -46,8 +46,7 @@ em "Uma página", a página aparece sem a margem (defeito já anotado). Confira 
 - `novo:relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.md`
 - `novo:relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.html`
 - `novo:relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.pdf`
-- `relatorios/pesquisa-margens-scantailor-2026-12-21/imagens/` — só arquivos novos: os prints de hoje e os desenhos da proposta 1
-  em cada lugar; os que já existem não mudam
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/imagens/` — só arquivos novos (os prints de hoje e os desenhos da proposta 1 em cada lugar); os que já existem não mudam
 
 ## Não pode mexer
 1. **O programa.** Nenhuma linha de `core/`, `ui/`, `tests/`, dos `.py` da raiz, de `regras_dos_agentes/` nem de `ganchos/`.
