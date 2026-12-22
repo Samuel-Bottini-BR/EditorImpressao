@@ -121,7 +121,20 @@ def painel(linhas, titulo, destino):
     img.save(destino)
 
 
-medidas_do_agente = json.loads(MEDIDAS.read_text(encoding="utf-8"))
+if MEDIDAS.suffix == ".json":
+    medidas_do_agente = json.loads(MEDIDAS.read_text(encoding="utf-8"))
+else:
+    # o que o programa das fotos escreve no terminal, uma linha por foto ("<arquivo>.png <json>"), para
+    # conferir as paginas que ja terminaram antes do fim da rodada
+    medidas_do_agente = {}
+    for linha in MEDIDAS.read_text(encoding="utf-8", errors="replace").splitlines():
+        if ".png [" not in linha:
+            continue
+        arquivo, resto = linha.split(" ", 1)
+        nome = arquivo.split("-")[0]
+        medidas_do_agente.setdefault(nome, {"fotos": {}})["fotos"][arquivo] = json.loads(resto)
+    if len(sys.argv) > 5:
+        medidas_do_agente = {k: v for k, v in medidas_do_agente.items() if k in sys.argv[5].split(",")}
 resultado = {}
 for nome, dados in medidas_do_agente.items():
     resultado[nome] = {}

@@ -1,3 +1,25 @@
 
 === AR2-fun [novo] tests/test_decisoes_fundo_tirado.py
     defeito: as figurinhas, os cartoes e o comparar partem da folha como veio (contra a D-699)
+(16 s)
+21 passed in 14.74s
+
+=== AR2-tf [novo] tests/test_tirar_fundo_no_programa.py
+    defeito: as figurinhas, os cartoes e o comparar partem da folha como veio (contra a D-699)
+(17 s)
+54 passed in 15.75s
+
+=== AR2-snp [novo] tests/test_so_neste_pedaco_no_tirar_o_fundo.py
+    defeito: as figurinhas, os cartoes e o comparar partem da folha como veio (contra a D-699)
+(5 s)
+8 passed in 4.53s
+
+=== AR2-d648 [novo] tests/test_graves_d648_cartoes_da_tela_cheia.py
+    defeito: as figurinhas, os cartoes e o comparar partem da folha como veio (contra a D-699)
+(13 s)
+2 passed in 12.05s
+
+=== AR2-p2 [novo] tests/test_motor_da_previa_parte2.py
+    defeito: as figurinhas, os cartoes e o comparar partem da folha como veio (contra a D-699)
+(299 s)
+30 passed in 295.54s (0:04:55)

@@ -21,7 +21,7 @@ Estas notas fazem o papel do ONDE-PAREI (o limite de uso pode derrubar o agente)
 
 - [x] 1. Preparar: rodar `tests/test_motor_da_previa_parte2.py` sozinho; a lista dos 23 com o grupo.
 - [x] 2. Os 23 testes, um por um.
-- [ ] 3. Os lugares da tela.
+- [x] 3. Os lugares da tela.
 - [ ] 4. O que está ao redor.
 - [ ] 5. O relatório.
 
@@ -148,3 +148,43 @@ de antes não pegava). Os testes 15 a 17 ficaram menos rígidos, como o Samuel e
 corte de 1%. O "não trava a tela" do teste 9 não pega um cartão lento, mas o de antes também não pegava (o tempo
 medido é só o do clique). As tabelas do agente (`parte2/mutacoes-item*.txt`) dizem o mesmo nos defeitos que ele pôs;
 nos dele, o grupo E rodou parando no primeiro erro (uma variação por defeito); nos meus, todas as variações.
+
+## Item 3: os lugares da tela
+
+**Como fiz.** Rodei de novo, escondido (sem janela na tela do Samuel; pasta de dados minha, no rascunho), o programa
+das fotos do agente (`parte2/fotos_dos_lugares.py`, sem mudar nada nele) por fora dele (`lugares.py`): ele abre cada
+página de teste do zero, faz o caminho dela no Automático, e guarda a imagem de cada lugar da tela. A comparação é
+minha (`comparar.py`): abro o ARQUIVO de cada PDF que o programa gerou (não a imagem que o programa entregou ao
+escritor, que é o que as fotos do agente usam), tiro a imagem guardada dentro dele, diminuo ao tamanho da tela (média
+de área) e meço ponto por ponto: a diferença média, a maior, a parte com mais de 16 e de 48 tons, e onde. Números em
+`lugares/medidas.json`; as imagens (tela | PDF | onde difere) em `lugares/`.
+
+Caminhos: Palatino 66 e 67 e Graduale 221 no Preto e branco; Escola 35 no Mágico pro (o da lista das páginas de
+teste: Endireitar, Cortar, Limpar, Gravuras e fotos); Siebmacher 9 (Endireitar, Cortar, Limpar, Gravuras e fotos,
+Margens iguais) e Marial 7 (Endireitar, Cortar, Limpar) no Mágico pro (o Samuel escolheu em 21/12).
+
+**Abri 13 de 13 imagens**, uma por uma:
+
+| imagem | o que vi |
+|---|---|
+| `palatino_p066-cartoes.png` | os 5 cartões (Original com a mancha de ferrugem, Preto e branco, Melhorar, Mágico pro com a tinta marrom, Tirar o fundo) iguais ao PDF; o mapa todo preto (nenhum ponto com mais de 16 tons) |
+| `palatino_p066-lugares.png` | depois, tela cheia, como está no livro (o Original sem corte), o depois do comparar, a folha do caderno (a página na metade da direita), tela cheia dos filtros, Ver de perto, comparar com o Original: todos iguais, mapa preto (o maior: 1 tom) |
+| `palatino_p067-cartoes.png` | os 5 cartões iguais; no Preto e branco, dois pontinhos no mapa perto do ornamento do alto (até 11 tons) |
+| `palatino_p067-lugares.png` | iguais a olho; nos lugares em Preto e branco, um ponto só no mapa, no mesmo lugar (até 58 a 70 tons, numa faixa de 64 x 4 pontos) |
+| `palatino_p067-onde-a-tela-difere-do-arquivo.png` | o ponto, ampliado: um risco fino de tinta, cinza claro na tela e na imagem entregue ao PDF, que no arquivo (gravado em 1 bit, só preto e branco) virou preto; 21 pontos de 2,3 milhões |
+| `siebmacher_p009-cartoes.png` | 5 cartões iguais a olho; o mapa mostra só os contornos das letras, dos ornamentos e da beirada (3,5 a 6,4 tons em média): a diferença já anotada das "Margens iguais" |
+| `siebmacher_p009-lugares.png` | depois, tela cheia, o depois do comparar, o caderno e a tela cheia dos filtros: iguais a olho, só os contornos no mapa (2,5 a 5,8 tons); como está no livro, Ver de perto e o comparar dele (sem as margens): mapa preto, 0 |
+| `marial_p007-cartoes.png` | 4 cartões iguais, com as manchas de água no Melhorar e no Mágico pro; mapa preto, 0 |
+| `marial_p007-lugares.png` | os 8 lugares iguais, mapa preto, 0 |
+| `escola_p035-cartoes.png` | 4 cartões iguais (a gravura colorida, cinza no Preto e branco); mapa preto, 0 |
+| `escola_p035-lugares.png` | os 8 lugares iguais, mapa preto, 0 |
+| `graduale_p221-cartoes.png` | 4 cartões iguais (pauta vermelha nos coloridos, preta no Preto e branco); mapa preto, 0 |
+| `graduale_p221-lugares.png` | os 8 lugares iguais, mapa preto (o maior: 1 tom) |
+
+**Resumo do item 3:** em quatro páginas (Palatino 66, Marial 7, Escola 35, Graduale 221) a tela é a página do arquivo
+do PDF, com no máximo 1 tom de diferença num ponto (no Preto e branco, o arquivo guarda 254 como 255). No Palatino 67,
+o mesmo, menos um risco fino de 21 pontos: o Preto e branco deixa ali um cinza claro, e o PDF, que grava a página só
+em preto e branco, o arredonda para preto; a tela mostra o cinza. Isso é do jeito de gravar o PDF, que esta parte não
+mudou (o PDF é igual ao de antes), e vale também para a página grande da primeira parte. No Siebmacher 9, com as
+"Margens iguais", a diferença só nos contornos, já anotada. A tela cheia do caderno (lugar 15) não foi fotografada
+(mostra a mesma imagem do 14).
