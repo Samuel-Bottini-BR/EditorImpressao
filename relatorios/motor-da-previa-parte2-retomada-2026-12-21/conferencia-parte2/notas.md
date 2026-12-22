@@ -23,7 +23,7 @@ Estas notas fazem o papel do ONDE-PAREI (o limite de uso pode derrubar o agente)
 - [x] 2. Os 23 testes, um por um.
 - [x] 3. Os lugares da tela.
 - [x] 4. O que está ao redor.
-- [ ] 5. O relatório.
+- [x] 5. O relatório.
 
 ## Item 1: preparar
 
@@ -220,3 +220,9 @@ figurinhas e o comparar não usam mais (eles vêm de `GerenciadorPrevias.pegar_c
   chamasse e anotar em "Ideias e bugs" (ele anotou; não disse que o teste deixou de proteger).
 - Primeira tentativa (só `fundo_tirado=False`) não mostrou o defeito: com a página no "Tirar o fundo", a regra do fundo
   olha também o filtro. Registrada em `item4-ao-redor-mutacoes.txt` (AR-fundo) e na primeira rodada da sonda.
+
+## Item 5: o relatório
+
+`relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2.md`, `.html` e `.pdf`, gravados com
+`relatorio.gravar` (`gravar_relatorio.py`, o texto em `texto-do-relatorio.md`). O PDF abre (6 páginas, com as duas
+imagens). Veredito: PRONTO PARA CONFERIR, com o problema novo da prova da D-699 para a decisão do Samuel.
