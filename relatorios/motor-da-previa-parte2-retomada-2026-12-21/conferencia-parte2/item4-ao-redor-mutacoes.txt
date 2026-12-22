@@ -1,0 +1,50 @@
+
+=== AR-fundo-fun [novo] tests/test_decisoes_fundo_tirado.py
+    defeito: os cartoes, as figurinhas e o comparar ignoram o fundo tirado da pagina (contra a D-699)
+(20 s)
+21 passed in 18.10s
+
+=== AR-fundo-tf [novo] tests/test_tirar_fundo_no_programa.py
+    defeito: idem
+(7 s)
+4 passed, 50 deselected in 6.30s
+
+=== AR-fundo-p2 [novo] tests/test_motor_da_previa_parte2.py
+    defeito: idem
+(92 s)
+6 passed, 24 deselected in 90.66s (0:01:30)
+
+=== AR-giro-gir [novo] tests/test_girar_cartoes_e_previas.py
+    defeito: os cartoes e o comparar ignoram o giro da folha (contra o D1 de 06/10)
+(39 s)
+3 failed, 1 passed, 19 deselected in 37.93s
+FAILED tests/test_girar_cartoes_e_previas.py::test_d1_os_cartoes_ficam_no_giro_da_previa_girando_com_a_aba_aberta[original]
+FAILED tests/test_girar_cartoes_e_previas.py::test_d1_os_cartoes_ficam_no_giro_da_previa_girando_com_a_aba_aberta[melhorar]
+FAILED tests/test_girar_cartoes_e_previas.py::test_d1_o_comparar_da_tela_ampliada_tambem_gira_uma_vez
+  E   AssertionError: giro 90: cartoes {'preto_e_branco': 'cima-esquerda', 'melhorar': 'cima-esquerda', 'magico_pro': 'cima-esquerda'}, previa cima-direita
+  E   assert False
+  E   AssertionError: giro 90: cartoes {'original': 'cima-esquerda', 'preto_e_branco': 'cima-esquerda', 'magico_pro': 'cima-esquerda'}, previa cima-direita
+  E   assert False
+  E   AssertionError: assert 'cima-esquerda' == 'cima-direita'
+  E     
+  E     - cima-direita
+  E     + cima-esquerda
+
+=== AR-giro-p2 [novo] tests/test_motor_da_previa_parte2.py
+    defeito: idem
+(74 s)
+6 passed, 24 deselected in 72.97s (0:01:12)
+
+=== AR-claro-csc [novo] tests/test_cartoes_seguem_as_caixinhas.py
+    defeito: os cartoes ignoram a 'Letra clara em fundo escuro' da pagina
+(3 s)
+5 passed in 1.98s
+
+=== AR-claro-p2 [novo] tests/test_motor_da_previa_parte2.py
+    defeito: idem
+(52 s)
+1 failed, 2 passed, 27 deselected in 50.93s
+FAILED tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_6_os_quatro_cartoes_do_filtro_sao_a_pagina_do_pdf[Letra clara em fundo escuro]
+  E   AssertionError: lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Preto e branco: a tela não é a página do PDF (79.35% dos pontos com mais de 48 tons de diferença; diferença média de 68.14 tons em 255)
+  E     lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Mágico pro: a tela não é a página do PDF (85.04% dos pontos com mais de 48 tons de diferença; diferença média de 70.48 tons em 255)
+  E   assert not ['lugar 6, o cartão da ferramenta Filtro, com Letra clara em fundo escuro, página 1, Preto e branco: a tela não é a pá...tela não é a página do PDF (85.04% dos pontos com mais de 48 tons de diferença; diferença média de 70.48 tons em 255)']

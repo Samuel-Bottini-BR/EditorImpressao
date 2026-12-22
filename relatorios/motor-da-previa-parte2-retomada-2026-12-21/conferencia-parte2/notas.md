@@ -20,7 +20,7 @@ Estas notas fazem o papel do ONDE-PAREI (o limite de uso pode derrubar o agente)
 ## Plano (andamento)
 
 - [x] 1. Preparar: rodar `tests/test_motor_da_previa_parte2.py` sozinho; a lista dos 23 com o grupo.
-- [ ] 2. Os 23 testes, um por um.
+- [x] 2. Os 23 testes, um por um.
 - [ ] 3. Os lugares da tela.
 - [ ] 4. O que está ao redor.
 - [ ] 5. O relatório.
@@ -71,3 +71,80 @@ agente escreveu "7 variações" no item 2 do ONDE-PAREI dele.
 **Os ajudantes mudados:** `_como_a_tela_mostra` (usado só nas linhas 109 e 203 do arquivo, que são os testes 7 e 8),
 `_metades_do_rodar` (só na linha 129, o teste 13), `_folha_dupla_de_duas_paginas` (novo, chamado pelos testes 13 e 14).
 Nenhum outro arquivo de teste importa esses três (busca em `tests/`).
+
+## Item 2: os 23 testes, um por um
+
+**Como fiz (minhas provas, não as do agente).** Duas cópias do programa fora do projeto, no rascunho da conversa, tiradas
+do git com `git archive` (nenhum ramo nem junção): `velho` = `85fd74e6` (antes da mudança, com os testes de antes) e
+`novo` = `dfdc6e19` (a entrega, com os testes de agora), cada uma com uma cópia da pasta de modelos. O programa
+`mutar.py` põe UM defeito por vez num arquivo do programa da cópia (o trecho tem de aparecer uma vez só), roda os
+testes de UM arquivo de teste, e volta o arquivo como estava. Para cada teste pus o mesmo defeito nas duas cópias:
+o teste de antes no código de antes e o teste de agora no código de agora. Saídas inteiras: `item2-mutacoes.txt`,
+`item2-mutacoes-extra.txt`, `item2-mutacoes-extra2.txt`. Sem defeito, os testes passam nas duas cópias (as 16
+rodadas "base" no começo de `item2-mutacoes.txt`). No fim, nenhuma cópia ficou com "DEFEITO POSTO" (conferido com
+busca).
+
+Legenda: **pega** = o teste falhou por uma conferência que fala do defeito; **não pega** = passou com o defeito.
+
+| nº | o que protegia antes (85fd74e6) | o que protege agora (dfdc6e19) | defeito posto | antes | agora |
+|---|---|---|---|---|---|
+| 1 | "Filtros em tela cheia" com força, jeito, limpeza e "Reduzir cores" mexidos ali: a página grande é a do programa com essas opções (desenho a 150) e a de depois de "Usar" | o mesmo, contra a página do PDF diminuída a 150 (ponto por ponto) | TC1: o que foi mexido na tela cheia não vale | pega | pega ("a tela cheia mostra outra página que a do filtro") |
+| 1 | | | PEQ: a tela desenha pequeno (na resolução dela) | — | pega |
+| 2 | ajuste do Melhorar mexido na tela cheia, com o "Reduzir cores" da página: a tela cheia é a página que vai sair (o defeito de 21/10) | o mesmo, contra a página do PDF diminuída | TC2: a cópia mexida perde o "Reduzir cores" da página | pega | pega ("com o ajuste mexido, a tela cheia não mostra a página que vai sair") |
+| 2 | | | PEQ | — | pega |
+| 3 | o cartão "Tirar o fundo" é o resultado de verdade (camadas), papel branco, a página continua no Original | o mesmo, contra a página do PDF diminuída a 70 | TF3: o cartão pede o Original no lugar do "Tirar o fundo" | pega | pega (assert sem frase, como antes) |
+| 3 | | | PEQ (a fila desenha pequeno) | — | pega |
+| 4 | o "comparar" do "Ver de perto" com "Tirar o fundo" é o resultado de verdade; o botão muda a página | o mesmo, contra a página do PDF diminuída a 220 | TF4: o comparar mostra o Original | pega | pega |
+| 4 | | | PEQ (a fila) | — | pega |
+| 5 | o depois do Automático é a página do "Rodar" de verdade (dividir: igual; torta em Preto e branco: até 0,5% dos pontos) | igual ponto por ponto nos dois casos, contra a página do PDF diminuída | AF5: o depois sem o filtro escolhido (Original) | pega (pelo tamanho: cor x cinza) | pega (pelo tamanho: "a prévia tem outro tamanho") |
+| 5 | | | AF5b: o depois com outra força do preto (95) | **não pega** (0,05% < 0,5%) | pega ("a prévia mente: 0,0534%") |
+| 5 | | | PEQ | — | pega |
+| 6 | no "comparar" da tela cheia do Automático, a esquerda é a página como está no livro (até 0,5%) | igual ponto por ponto, contra a do PDF diminuída | AE6: a página como está sem o filtro dela | pega | pega ("a tela da esquerda não é a página como está no livro") |
+| 6 | | | AE6b: com outra força do preto | **não pega** | pega |
+| 7 | o depois com "Margens iguais" mostra as margens como o PDF | o mesmo, contra o PDF diminuído e composto | MG7: o depois sem as margens | pega | pega ("o depois não mostra as margens") |
+| 7 | | | PEQ | — | pega ("o depois não é a página como a tela mostra") |
+| 8 | a página como está no livro, com as margens ligadas, sai com elas | idem | MG8: a página como está sem as margens | pega | pega |
+| 8 | | | PEQ | — | pega |
+| 9 | o cartão do Preto e branco com "Só as letras": o pedido não trava a tela, a imagem chega pelo sinal e é a do programa | o mesmo, contra a página do PDF diminuída a 70 | MS9a: o cartão do Preto e branco sai com a conta do Melhorar | pega ("o cartão não chegou") | pega |
+| 9 | | | PEQ (a fila) | — | pega |
+| 9 | | | MS9b: o pedido do cartão trava a tela 2,5 s | **não pega** | **não pega** (o mesmo de antes: o tempo medido é só o do `atualizar`, e o cartão é pedido depois, quando a página grande chega) |
+| 10 | Bug Misto 2: com "Só as letras", o cartão do Preto e branco vem do caminho do Misto e o filtro puro não passa por cima | o desenho do cartão passou pelo "Só as letras" num fio de fundo; o cartão é a página do PDF; nada passa por cima depois | MS10: o cartão sai sem o "Só as letras" | pega | pega ("o cartão não passou pelo Só as letras") |
+| 10 | | | MS9a, PEQ | pega (MS9a) | pega |
+| 11 | sem "Só as letras", o cartão do Preto e branco é o filtro puro | o desenho não passou pelo Misto; o cartão é a página do PDF | MS11: o Misto sempre ligado nos cartões | pega | pega ("sem Só as letras, o cartão passou pelo Misto") |
+| 12 | com a página já no Preto e branco, o cartão dele é a própria prévia, sem desenhar duas vezes | nenhum desenho "com outro filtro" no Preto e branco; o cartão é a página em tamanho real diminuída | MS12: o cartão do filtro da página é desenhado de novo | pega | pega ("a página foi desenhada duas vezes no Preto e branco") |
+| 13 | com o Dividir, o depois é uma página, as setas andam pelas metades, a metade é a do "Rodar" | o mesmo, com duas páginas diferentes na folha dupla | DV: as duas metades saem iguais | pega | pega |
+| 13 | | | PEQ | — | pega ("a metade da esquerda não é a do Rodar") |
+| 14 | a tela cheia e o "comparar" mostram a mesma metade; o ">" anda | idem, com duas páginas diferentes | DV | pega | pega |
+| 15 | sem etapa marcada, o depois é o antes (ponto por ponto) | o depois é o antes "a olho" (diferença média até 4,0 tons; tamanho até 1 ponto diferente) | D2: cortado 5% | pega | pega (41,43 tons) |
+| 15 | | | D2b: cortado 1% | pega | pega (11,34 tons) |
+| 15 | | | D3: o depois de outra página | pega | pega (19,23 tons) |
+| 15 | | | D1: o depois sempre no Preto e branco | não pega | não pega (sem "Limpar a folha" o Preto e branco não vale na página: o defeito não aparece, nos dois) |
+| 16 | marcar uma opção muda o depois; Original e desmarcar voltam ao antes (ponto por ponto) | o mesmo, "a olho" | D1, D2, D2b, D3 | pega | pega (45,53; 41,43; 11,34; 19,23 tons) |
+| 17 | troca velha nunca cobre a nova: no fim o depois é o da última troca (Original = antes) | o mesmo, "a olho" | D1, D2, D2b, D3 | pega | pega |
+| 17 | | | G17: resultado velho cobre o novo | pega | pega ("o resultado velho cobriu o novo") |
+| 18 | "só nesta": nada procurado antes de escolher; depois, só esta página; andar pelas páginas não procura | antes de escolher, só a página aberta é procurada (numa cópia) e a página fica sem marca; andando, cada uma só enquanto aberta; nenhuma outra fica marcada | E1: os cartões pedem também a página seguinte | (a parte nova: não existia) | pega ("antes de escolher, procurou fora da página aberta") |
+| 18 | | | E2: a marca achada no cartão vai para a página de verdade | (idem) | pega ("a página ficou marcada antes de escolher o filtro") |
+| 19, 20 | "aplicar em" (todas / daqui em diante) no Preto e branco: só as alcançadas são procuradas e mudam de filtro | o mesmo, mais as duas conferências de antes da escolha | E1, E2 | (idem) | pega nas 2 variações |
+| 20 | | | E3b: o "daqui em diante" alcança também a página de antes | pega | pega |
+| 21-24 | o mesmo no Melhorar e no Mágico pro (D-668) | idem | E1, E2 | (idem) | pega nas 4 variações |
+| 23-24 | | | E3b | pega | pega (as 2 variações "daqui em diante") |
+
+**Dois defeitos que tentei e não chegaram a aparecer (nem antes nem agora; não contam contra os testes):** E659
+(a regra da D-659 em `core/etapas.marca_sozinho` deixada passar em toda página: a página no Original não usa a
+marcação, então nada novo foi procurado) e E3 (o "daqui em diante" pede por trás a página 1 com o filtro: o pedido
+de uma página que não está aberta não chegou a procurar). Os dois passaram nas duas cópias.
+
+**A conta do grupo D, por leitura:** o limite de 4,0 tons e a folga estão escritos ao lado do número
+(`tests/test_motor_da_previa_parte2.py`, `LIMITE_SEM_ETAPA`); um corte de 1% já dá 11,34 tons. O que ele deixa passar
+é o que o Samuel aceitou na D-1082 (uma diferença pequena, abaixo de uma página cortada ou trocada).
+
+**A lista zerada no grupo E (`procuradas.clear()` antes do clique), por leitura:** entre a conferência
+`set(procuradas) == {1}` e o `clear()` não roda nada; o que sai da lista já foi conferido como dentro do alcance. Não
+enfraquece a conferência de depois do clique (a do E3b continua pegando).
+
+**Resumo do item 2:** os 23 testes da lista (24 variações) continuam pegando o defeito que pegavam antes. Os testes 5
+e 6 ficaram mais rígidos (antes deixavam passar 0,5% de pontos diferentes; agora pegam a força do preto mexida, que o
+de antes não pegava). Os testes 15 a 17 ficaram menos rígidos, como o Samuel escolheu (D-1082), e ainda pegam um
+corte de 1%. O "não trava a tela" do teste 9 não pega um cartão lento, mas o de antes também não pegava (o tempo
+medido é só o do clique). As tabelas do agente (`parte2/mutacoes-item*.txt`) dizem o mesmo nos defeitos que ele pôs;
+nos dele, o grupo E rodou parando no primeiro erro (uma variação por defeito); nos meus, todas as variações.

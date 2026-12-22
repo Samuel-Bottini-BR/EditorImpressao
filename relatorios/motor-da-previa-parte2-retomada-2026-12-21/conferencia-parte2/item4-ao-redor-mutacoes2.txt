@@ -1,0 +1,3 @@
+
+=== AR2-fun [novo] tests/test_decisoes_fundo_tirado.py
+    defeito: as figurinhas, os cartoes e o comparar partem da folha como veio (contra a D-699)

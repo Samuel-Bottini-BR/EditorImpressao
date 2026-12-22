@@ -1,0 +1,672 @@
+
+=== base-ftc-novo [novo] tests/test_filtros_tela_cheia.py
+    defeito: sem defeito
+(18 s)
+2 passed, 9 deselected in 15.89s
+
+=== base-ftc-velho [velho] tests/test_filtros_tela_cheia.py
+    defeito: sem defeito
+(7 s)
+2 passed, 9 deselected in 6.38s
+
+=== base-tf-novo [novo] tests/test_tirar_fundo_no_programa.py
+    defeito: sem defeito
+(13 s)
+2 passed, 52 deselected in 11.66s
+
+=== base-tf-velho [velho] tests/test_tirar_fundo_no_programa.py
+    defeito: sem defeito
+(5 s)
+2 passed, 52 deselected in 4.16s
+
+=== base-vcf-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: sem defeito
+(15 s)
+5 passed, 17 deselected in 13.42s
+
+=== base-vcf-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: sem defeito
+(13 s)
+5 passed, 17 deselected in 12.24s
+
+=== base-mar-novo [novo] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: sem defeito
+(6 s)
+2 passed, 3 deselected in 4.98s
+
+=== base-mar-velho [velho] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: sem defeito
+(6 s)
+2 passed, 3 deselected in 4.90s
+
+=== base-mis-novo [novo] tests/test_misto_consertos.py
+    defeito: sem defeito
+(13 s)
+4 passed, 21 deselected in 11.56s
+
+=== base-mis-velho [velho] tests/test_misto_consertos.py
+    defeito: sem defeito
+(7 s)
+4 passed, 21 deselected in 5.30s
+
+=== base-div-novo [novo] tests/test_decisoes_previa_dividida.py
+    defeito: sem defeito
+(8 s)
+2 passed, 2 deselected in 6.72s
+
+=== base-div-velho [velho] tests/test_decisoes_previa_dividida.py
+    defeito: sem defeito
+(7 s)
+2 passed, 2 deselected in 6.08s
+
+=== base-gra-novo [novo] tests/test_decisoes_gravura_a_mao.py
+    defeito: sem defeito
+(24 s)
+3 passed, 12 deselected in 23.07s
+
+=== base-gra-velho [velho] tests/test_decisoes_gravura_a_mao.py
+    defeito: sem defeito
+(10 s)
+3 passed, 12 deselected in 9.14s
+
+=== base-qua-novo [novo] tests/test_decisoes_quadrados_brancos.py
+    defeito: sem defeito
+(38 s)
+4 passed, 13 deselected in 36.64s
+
+=== base-qua-velho [velho] tests/test_decisoes_quadrados_brancos.py
+    defeito: sem defeito
+(18 s)
+4 passed, 13 deselected in 17.23s
+
+=== TC1-novo [novo] tests/test_filtros_tela_cheia.py
+    defeito: a tela cheia ignora o que foi mexido nela (forca, jeito, limpeza, Reduzir cores, ajuste)
+(8 s)
+1 failed, 1 passed, 9 deselected in 6.64s
+FAILED tests/test_filtros_tela_cheia.py::test_a_pagina_da_tela_cheia_e_a_que_sai
+  E   AssertionError: a tela cheia mostra outra página que a do filtro
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001FE65081EB0>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]],\n      shape=(1167, 834), d
+  E    +    where <function array_equal at 0x000001FE65081EB0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+
+=== TC1-velho [velho] tests/test_filtros_tela_cheia.py
+    defeito: idem, no codigo de antes
+(6 s)
+1 failed, 1 passed, 9 deselected in 4.86s
+FAILED tests/test_filtros_tela_cheia.py::test_a_pagina_da_tela_cheia_e_a_que_sai
+  E   AssertionError: a tela cheia mostra outra página que a do filtro
+  E   assert False
+  E    +  where False = <function array_equal at 0x00000222F577F1B0>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]],\n      shape=(1167, 834), d
+  E    +    where <function array_equal at 0x00000222F577F1B0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+
+=== TC2-novo [novo] tests/test_filtros_tela_cheia.py
+    defeito: a copia mexida perde o 'Reduzir cores' da pagina (o defeito de 21/10)
+(12 s)
+1 failed, 1 passed, 9 deselected in 11.33s
+FAILED tests/test_filtros_tela_cheia.py::test_ajuste_mexido_mostra_a_pagina_como_sai
+  E   AssertionError: com o ajuste mexido, a tela cheia não mostra a página que vai sair
+  E   assert ((1167, 834, 3) == (1167, 834, 3)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x000001F9FEB42170>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1167, 834, 3
+  E    +    where <function array_equal at 0x000001F9FEB42170> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+
+=== TC2-velho [velho] tests/test_filtros_tela_cheia.py
+    defeito: idem, no codigo de antes
+(7 s)
+1 failed, 1 passed, 9 deselected in 5.98s
+FAILED tests/test_filtros_tela_cheia.py::test_ajuste_mexido_mostra_a_pagina_como_sai
+  E   AssertionError: com o ajuste mexido, a tela cheia não mostra a página que vai sair
+  E   assert ((1167, 834, 3) == (1167, 834, 3)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x0000020EBDE6F3B0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1167, 834, 3
+  E    +    where <function array_equal at 0x0000020EBDE6F3B0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+
+=== PEQ-core-novo [novo] tests/test_filtros_tela_cheia.py
+    defeito: desenhar_para_mostrar desenha na resolucao da tela (o desenho pequeno)
+(7 s)
+2 failed, 9 deselected in 6.50s
+FAILED tests/test_filtros_tela_cheia.py::test_a_pagina_da_tela_cheia_e_a_que_sai
+FAILED tests/test_filtros_tela_cheia.py::test_ajuste_mexido_mostra_a_pagina_como_sai
+  E   AssertionError: a tela cheia mostra outra página que a do filtro
+  E   assert False
+  E    +  where False = <function array_equal at 0x0000017C2DF320B0>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]],\n      shape=(1167, 834), d
+  E    +    where <function array_equal at 0x0000017C2DF320B0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+  E   AssertionError: com o ajuste mexido, a tela cheia não mostra a página que vai sair
+  E   assert ((1167, 834, 3) == (1167, 834, 3)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x0000017C2DF320B0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1167, 834, 3
+  E    +    where <function array_equal at 0x0000017C2DF320B0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+
+=== TF3-novo [novo] tests/test_tirar_fundo_no_programa.py
+    defeito: o cartao Tirar o fundo pede o Original (um filtro comum) no lugar do fundo tirado
+(6 s)
+1 failed, 1 passed, 52 deselected in 4.63s
+FAILED tests/test_tirar_fundo_no_programa.py::test_cartao_mostra_o_fundo_tirado_de_verdade
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001C37F10A5F0>(None, array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(389, 
+  E    +    where <function array_equal at 0x000001C37F10A5F0> = np.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(389, 292, 3), dtype=uint8) = <function diminuir at 0x000001C31
+
+=== TF3-velho [velho] tests/test_tirar_fundo_no_programa.py
+    defeito: idem, no codigo de antes
+(5 s)
+1 failed, 1 passed, 52 deselected in 4.18s
+FAILED tests/test_tirar_fundo_no_programa.py::test_cartao_mostra_o_fundo_tirado_de_verdade
+  E   assert False
+  E    +  where False = <function array_equal at 0x00000296F49E1EB0>(None, array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(389, 
+  E    +    where <function array_equal at 0x00000296F49E1EB0> = np.array_equal
+
+=== TF4-novo [novo] tests/test_tirar_fundo_no_programa.py
+    defeito: o comparar do Ver de perto mostra o Original quando se escolhe Tirar o fundo
+(6 s)
+1 failed, 1 passed, 52 deselected in 5.14s
+FAILED tests/test_tirar_fundo_no_programa.py::test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
+  E   assert False
+  E    +  where False = <function array_equal at 0x00000237C5B82970>(array([[[160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215],\n        ...,\n        [160, 200, 215],\n     ...   ...,\n        [160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215]]], shape=(1222, 917, 3
+  E    +    where <function array_equal at 0x00000237C5B82970> = np.array_equal
+  E    +    and   array([[[160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215],\n        ...,\n        [160, 200, 215],\n     ...   ...,\n        [160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215]]], shape=(1222, 917, 3), dtype=uint8) = _imagem_do_outro_filtro()
+  E    +      where _imagem_do_outro_filtro = <ui.tela_ampliada.TelaAmpliada(0x2378d2cb240) at 0x00000237E89DF800>._imagem_do_outro_filtro
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1222, 917, 3), dtype=uint8) = <function diminuir at 0x00000237E
+
+=== TF4-velho [velho] tests/test_tirar_fundo_no_programa.py
+    defeito: o comparar do Ver de perto nao pede o fundo tirado de verdade (codigo de antes)
+(5 s)
+1 failed, 1 passed, 52 deselected in 3.93s
+FAILED tests/test_tirar_fundo_no_programa.py::test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001DD8072F9F0>(array([[[160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215],\n        ...,\n        [160, 200, 215],\n     ...   ...,\n        [160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215]]], shape=(1223, 917, 3
+  E    +    where <function array_equal at 0x000001DD8072F9F0> = np.array_equal
+  E    +    and   array([[[160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215],\n        ...,\n        [160, 200, 215],\n     ...   ...,\n        [160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215]]], shape=(1223, 917, 3), dtype=uint8) = _imagem_do_outro_filtro()
+  E    +      where _imagem_do_outro_filtro = <ui.tela_ampliada.TelaAmpliada(0x1dda6881cd0) at 0x000001DDA3EA2A80>._imagem_do_outro_filtro
+
+=== PEQ-fila-tf-novo [novo] tests/test_tirar_fundo_no_programa.py
+    defeito: a fila desenha a pagina com outro filtro na resolucao da tela (o desenho pequeno)
+(6 s)
+2 failed, 52 deselected in 4.50s
+FAILED tests/test_tirar_fundo_no_programa.py::test_cartao_mostra_o_fundo_tirado_de_verdade
+FAILED tests/test_tirar_fundo_no_programa.py::test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001F022DE9FF0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(389, 292, 3
+  E    +    where <function array_equal at 0x000001F022DE9FF0> = np.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(389, 292, 3), dtype=uint8) = <function diminuir at 0x000001F04
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001F022DE9FF0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1222, 917, 3
+  E    +    where <function array_equal at 0x000001F022DE9FF0> = np.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1222, 917, 3), dtype=uint8) = _imagem_do_outro_filtro()
+  E    +      where _imagem_do_outro_filtro = <ui.tela_ampliada.TelaAmpliada(0x1f067c98d70) at 0x000001F045889500>._imagem_do_outro_filtro
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1222, 917, 3), dtype=uint8) = <function diminuir at 0x000001F04
+
+=== AF5-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: o depois do Automatico sai sem o filtro escolhido (Original)
+(9 s)
+1 failed, 1 passed, 20 deselected in 8.03s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_o_depois_bate_com_o_rodar_de_verdade
+  E   AssertionError: a prévia tem outro tamanho: (655, 472, 3) e (655, 472)
+  E   assert (655, 472, 3) == (655, 472)
+  E     
+  E     Left contains one more item: 3
+  E     Use -v to get more diff
+
+=== AF5-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(9 s)
+1 failed, 1 passed, 20 deselected in 7.81s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_o_depois_bate_com_o_rodar_de_verdade
+  E   AssertionError: ((655, 471, 3), (655, 471))
+  E   assert (655, 471, 3) == (655, 471)
+  E     
+  E     Left contains one more item: 3
+  E     Use -v to get more diff
+
+=== AE6-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: a pagina como esta no livro (comparar) sai sem o filtro dela
+(11 s)
+1 failed, 1 passed, 20 deselected in 9.87s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado
+  E   AssertionError: a tela da esquerda não é a página como está no livro
+  E   assert ((655, 472, 3) == (655, 472)
+  E     
+  E     Left contains one more item: 3
+  E     Use -v to get more diff)
+
+=== AE6-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(11 s)
+1 failed, 1 passed, 20 deselected in 9.86s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado
+  E   AssertionError: a tela da esquerda não é a página como está no livro
+  E   assert ((655, 471, 3) == (655, 471)
+  E     
+  E     Left contains one more item: 3
+  E     Use -v to get more diff)
+
+=== PEQ-core-vcf-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: desenhar_para_mostrar desenha na resolucao da tela (o desenho pequeno)
+(9 s)
+2 failed, 20 deselected in 7.57s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_o_depois_bate_com_o_rodar_de_verdade
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado
+  E   AssertionError: a prévia tem outro tamanho: (655, 471) e (655, 472)
+  E   assert (655, 471) == (655, 472)
+  E     
+  E     At index 1 diff: 471 != 472
+  E     Use -v to get more diff
+  E   AssertionError: a tela da esquerda não é a página como está no livro
+  E   assert ((655, 471) == (655, 472)
+  E     
+  E     At index 1 diff: 471 != 472
+  E     Use -v to get more diff)
+
+=== MG7-novo [novo] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: o depois sai sem as margens
+(6 s)
+1 failed, 1 passed, 3 deselected in 5.02s
+FAILED tests/test_decisoes_automatico_margens_no_depois.py::test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf
+  E   AssertionError: o depois não mostra as margens: (655, 472, 3) sem, (655, 472, 3) com
+  E   assert (472 > (472 + (15 * 7.086614173228347)))
+
+=== MG7-velho [velho] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: idem, no codigo de antes
+(6 s)
+1 failed, 1 passed, 3 deselected in 4.57s
+FAILED tests/test_decisoes_automatico_margens_no_depois.py::test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf
+  E   AssertionError: o depois não mostra as margens: (655, 471, 3) sem, (655, 471, 3) com
+  E   assert (471 > (471 + (15 * 7.086614173228347)))
+
+=== MG8-novo [novo] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: a pagina como esta no livro sai sem as margens
+(6 s)
+1 failed, 1 passed, 3 deselected in 5.37s
+FAILED tests/test_decisoes_automatico_margens_no_depois.py::test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas
+  E   AssertionError: ((1008, 720, 3), (1079, 862, 3))
+  E   assert ((1008, 720, 3) == (1079, 862, 3)
+  E     
+  E     At index 0 diff: 1008 != 1079
+  E     Use -v to get more diff)
+
+=== MG8-velho [velho] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: idem, no codigo de antes
+(6 s)
+1 failed, 1 passed, 3 deselected in 5.13s
+FAILED tests/test_decisoes_automatico_margens_no_depois.py::test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas
+  E   AssertionError: ((1008, 720, 3), (1079, 862, 3))
+  E   assert ((1008, 720, 3) == (1079, 862, 3)
+  E     
+  E     At index 0 diff: 1008 != 1079
+  E     Use -v to get more diff)
+
+=== PEQ-core-mar-novo [novo] tests/test_decisoes_automatico_margens_no_depois.py
+    defeito: desenhar_para_mostrar desenha na resolucao da tela (o desenho pequeno)
+(6 s)
+2 failed, 3 deselected in 5.07s
+FAILED tests/test_decisoes_automatico_margens_no_depois.py::test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf
+FAILED tests/test_decisoes_automatico_margens_no_depois.py::test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas
+  E   AssertionError: o depois não é a página como a tela mostra
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001ED330864F0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(749, 635, 3
+  E    +    where <function array_equal at 0x000001ED330864F0> = np.array_equal
+  E   AssertionError: ((1079, 862, 3), (1079, 862, 3))
+  E   assert ((1079, 862, 3) == (1079, 862, 3)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x000001ED330864F0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1079, 862, 3
+  E    +    where <function array_equal at 0x000001ED330864F0> = np.array_equal
+
+=== MS9a-novo [novo] tests/test_misto_consertos.py
+    defeito: o cartao do Preto e branco sai com outra conta (a do Melhorar)
+(14 s)
+3 failed, 1 passed, 21 deselected in 13.18s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+FAILED tests/test_misto_consertos.py::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro
+FAILED tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+  E   AssertionError: o cartao nao passou pelo So as letras: []
+  E   assert ('preto_e_branco', False) in []
+  E   AssertionError: o cartao nao e a pagina do PDF no Preto e branco
+  E   assert False
+  E    +  where False = <function array_equal at 0x0000021B2C9C2EB0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3
+  E    +    where <function array_equal at 0x0000021B2C9C2EB0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3), dtype=uint8) = <function _bgr at 0x0000021B2F45C
+  E   AssertionError: assert False
+  E    +  where False = <function array_equal at 0x0000021B2C9C2EB0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3
+  E    +    where <function array_equal at 0x0000021B2C9C2EB0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3), dtype=uint8) = <function _bgr at 0x0000021B2F45C
+
+=== MS9a-velho [velho] tests/test_misto_consertos.py
+    defeito: idem, no codigo de antes (o desvio do Misto pede o Melhorar)
+(35 s)
+2 failed, 2 passed, 21 deselected in 33.88s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+FAILED tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+  E   AssertionError: assert (0, 110, 'preto_e_branco') in [(0, 110, 'melhorar')]
+  E   AssertionError: o cartao nao chegou
+  E   assert False
+  E    +  where False = _esperar(<function test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo.<locals>.<lambda> at 0x000001CF6FFB8510>)
+
+=== MS9b-novo [novo] tests/test_misto_consertos.py
+    defeito: o pedido do cartao do Preto e branco trava a tela 2,5 s
+(45 s)
+4 passed, 21 deselected in 43.73s
+
+=== PEQ-fila-mis-novo [novo] tests/test_misto_consertos.py
+    defeito: a fila desenha a pagina com outro filtro na resolucao da tela (o desenho pequeno)
+(10 s)
+3 failed, 1 passed, 21 deselected in 8.61s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+FAILED tests/test_misto_consertos.py::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro
+FAILED tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+  E   AssertionError: o cartao nao e a pagina do PDF no Preto e branco
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001417ED595F0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3
+  E    +    where <function array_equal at 0x000001417ED595F0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3), dtype=uint8) = <function _bgr at 0x0000014101724
+  E   AssertionError: o cartao nao e a pagina do PDF no Preto e branco
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001417ED595F0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3
+  E    +    where <function array_equal at 0x000001417ED595F0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+  E    +    and   array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3), dtype=uint8) = <function _bgr at 0x0000014101724
+  E   AssertionError: assert False
+  E    +  where False = <function array_equal at 0x000001417ED595F0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...    ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(545, 389, 3
+
+=== MS10-novo [novo] tests/test_misto_consertos.py
+    defeito: o cartao do Preto e branco sai sem o So as letras
+(15 s)
+1 failed, 3 passed, 21 deselected in 13.92s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+  E   AssertionError: o cartao nao passou pelo So as letras: []
+  E   assert ('preto_e_branco', False) in []
+
+=== MS10-velho [velho] tests/test_misto_consertos.py
+    defeito: idem, no codigo de antes
+(6 s)
+2 failed, 2 passed, 21 deselected in 5.08s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+FAILED tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+  E   AssertionError: assert (0, 110, 'preto_e_branco') in []
+  E   AssertionError: assert False
+  E    +  where False = <function array_equal at 0x000001B4E5F1FBF0>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]], shape=(545, 389), dt
+  E    +    where <function array_equal at 0x000001B4E5F1FBF0> = <module 'numpy' from 'D:\\programas\\EditorImpressao\\.venv\\Lib\\site-packages\\numpy\\__init__.py'>.array_equal
+  E    +    and   array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]], shape=(260, 185), dtype=uint8) = <function limitar_altura at 0x000001B4
+
+=== MS11-novo [novo] tests/test_misto_consertos.py
+    defeito: o cartao do Preto e branco passa pelo So as letras mesmo sem ele marcado
+(13 s)
+1 failed, 3 passed, 21 deselected in 11.81s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro
+  E   AssertionError: sem So as letras, o cartao passou pelo Misto: ['preto_e_branco']
+  E   assert not ['preto_e_branco']
+
+=== MS11-velho [velho] tests/test_misto_consertos.py
+    defeito: idem, no codigo de antes
+(6 s)
+2 failed, 2 passed, 21 deselected in 4.58s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa
+  E   AssertionError: assert 'preto_e_branco' not in ['preto_e_branco']
+  E   AssertionError: assert 'preto_e_branco' not in ['preto_e_branco']
+
+=== MS12-novo [novo] tests/test_misto_consertos.py
+    defeito: com a pagina ja no Preto e branco, o cartao dele e desenhado de novo
+(13 s)
+1 failed, 3 passed, 21 deselected in 11.91s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa
+  E   AssertionError: a pagina foi desenhada duas vezes no Preto e branco: [('pagina', 0, None), ('pagina', 1, None), ('com_filtro', 0, 'original'), ('com_filtro', 0, 'preto_e_branco'), ('com_filtro', 0, 'melhorar'), ('com_filtro', 0, 'magico_pro'), ('pagina', 2, None)]
+  E   assert ('com_filtro', 0, 'preto_e_branco') not in [('pagina', 0, None), ('pagina', 1, None), ('com_filtro', 0, 'original'), ('com_filtro', 0, 'preto_e_branco'), ('com_filtro', 0, 'melhorar'), ('com_filtro', 0, 'magico_pro'), ...]
+
+=== MS12-velho [velho] tests/test_misto_consertos.py
+    defeito: idem, no codigo de antes
+(6 s)
+1 failed, 3 passed, 21 deselected in 4.64s
+FAILED tests/test_misto_consertos.py::test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa
+  E   AssertionError: assert 'preto_e_branco' not in ['preto_e_branco']
+
+=== DV-novo [novo] tests/test_decisoes_previa_dividida.py
+    defeito: com o Dividir, as duas metades do depois saem iguais (a da esquerda nas duas)
+(7 s)
+2 failed, 2 deselected in 5.96s
+FAILED tests/test_decisoes_previa_dividida.py::test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas
+FAILED tests/test_decisoes_previa_dividida.py::test_d614_tela_cheia_e_comparar_mostram_a_mesma_metade
+  E   assert (720 < (1440 * 0.6) and not True)
+  E    +  where True = <function array_equal at 0x00000277644A4530>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3)
+  E    +    where <function array_equal at 0x00000277644A4530> = np.array_equal
+  E   assert not True
+  E    +  where True = <function array_equal at 0x00000277644A4530>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3)
+  E    +    where <function array_equal at 0x00000277644A4530> = np.array_equal
+
+=== DV-velho [velho] tests/test_decisoes_previa_dividida.py
+    defeito: idem, no codigo de antes
+(7 s)
+2 failed, 2 deselected in 5.89s
+FAILED tests/test_decisoes_previa_dividida.py::test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas
+FAILED tests/test_decisoes_previa_dividida.py::test_d614_tela_cheia_e_comparar_mostram_a_mesma_metade
+  E   assert (720 < (1440 * 0.6) and not True)
+  E    +  where True = <function array_equal at 0x0000020657C52630>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3)
+  E    +    where <function array_equal at 0x0000020657C52630> = np.array_equal
+  E   assert not True
+  E    +  where True = <function array_equal at 0x0000020657C52630>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3)
+  E    +    where <function array_equal at 0x0000020657C52630> = np.array_equal
+
+=== PEQ-core-div-novo [novo] tests/test_decisoes_previa_dividida.py
+    defeito: desenhar_para_mostrar desenha na resolucao da tela (o desenho pequeno)
+(8 s)
+1 failed, 1 passed, 2 deselected in 6.52s
+FAILED tests/test_decisoes_previa_dividida.py::test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas
+  E   AssertionError: a metade da esquerda não é a do Rodar
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001615C17EF30>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x000001615C17EF30> = np.array_equal
+
+=== D1-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: o depois sai sempre no Preto e branco
+(8 s)
+2 failed, 1 passed, 19 deselected in 6.73s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   AssertionError: no Original o depois tinha de ser o antes: o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)' is None
+  E   AssertionError: apareceu o depois da troca velha (Preto e branco): o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 45.53 tons (o limite é 4.0)' is None
+
+=== D1-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(8 s)
+2 failed, 1 passed, 19 deselected in 6.39s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   AssertionError: no Original o depois tinha de ser o antes
+  E   assert False
+  E    +  where False = <function array_equal at 0x000002B206A6D9F0>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x000002B206A6D9F0> = np.array_equal
+  E   AssertionError: apareceu o depois da troca velha (Preto e branco)
+  E   assert False
+  E    +  where False = <function array_equal at 0x000002B206A6D9F0>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x000002B206A6D9F0> = np.array_equal
+
+=== D2-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: o depois sai cortado 5% de cada lado (e reposto no tamanho)
+(8 s)
+3 failed, 19 deselected in 6.52s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   AssertionError: o depois não é o antes a olho: diferença média de 41.43 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 41.43 tons (o limite é 4.0)' is None
+  E   AssertionError: no Original o depois tinha de ser o antes: o depois não é o antes a olho: diferença média de 41.43 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 41.43 tons (o limite é 4.0)' is None
+  E   AssertionError: apareceu o depois da troca velha (Preto e branco): o depois não é o antes a olho: diferença média de 41.43 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 41.43 tons (o limite é 4.0)' is None
+
+=== D2-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(7 s)
+3 failed, 19 deselected in 6.31s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   assert ((1008, 720, 3) == (1008, 720, 3)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x00000215B99DDD70>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x00000215B99DDD70> = np.array_equal
+  E   AssertionError: no Original o depois tinha de ser o antes
+  E   assert False
+  E    +  where False = <function array_equal at 0x00000215B99DDD70>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x00000215B99DDD70> = np.array_equal
+  E   AssertionError: apareceu o depois da troca velha (Preto e branco)
+  E   assert False
+  E    +  where False = <function array_equal at 0x00000215B99DDD70>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+
+=== D3-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: o depois e o de outra pagina (a anterior)
+(8 s)
+3 failed, 19 deselected in 6.63s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   AssertionError: o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)' is None
+  E   AssertionError: no Original o depois tinha de ser o antes: o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)' is None
+  E   AssertionError: apareceu o depois da troca velha (Preto e branco): o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)
+  E   assert 'o depois não é o antes a olho: diferença média de 19.23 tons (o limite é 4.0)' is None
+
+=== D3-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(7 s)
+3 failed, 19 deselected in 6.29s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_sem_etapa_marcada_o_depois_e_o_antes
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   assert ((1008, 720, 3) == (1008, 720, 3)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x000001D8D4003530>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x000001D8D4003530> = np.array_equal
+  E   AssertionError: no Original o depois tinha de ser o antes
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001D8D4003530>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x000001D8D4003530> = np.array_equal
+  E   AssertionError: apareceu o depois da troca velha (Preto e branco)
+  E   assert False
+  E    +  where False = <function array_equal at 0x000001D8D4003530>(array([[[170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235],\n        ...,\n        [170, 215, 235],\n     ...   ...,\n        [170, 215, 235],\n        [170, 215, 235],\n        [170, 215, 235]]], shape=(1008, 720, 3
+
+=== G17-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: um resultado velho cobre o novo
+(8 s)
+1 failed, 2 passed, 19 deselected in 7.04s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   AssertionError: o resultado velho cobriu o novo
+  E   assert False
+  E    +  where False = <function array_equal at 0x0000018984268FF0>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x0000018984268FF0> = np.array_equal
+
+=== G17-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(8 s)
+1 failed, 2 passed, 19 deselected in 6.87s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_resultado_velho_nunca_cobre_o_novo
+  E   AssertionError: o resultado velho cobriu o novo
+  E   assert False
+  E    +  where False = <function array_equal at 0x000002B44E95A170>(array([[[255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255],\n        ...,\n        [255, 255, 255],\n     ...   ...,\n        [255, 255, 255],\n        [255, 255, 255],\n        [255, 255, 255]]], shape=(1008, 720, 3
+  E    +    where <function array_equal at 0x000002B44E95A170> = np.array_equal
+
+=== E659-gra-novo [novo] tests/test_decisoes_gravura_a_mao.py
+    defeito: a gravura e procurada em toda pagina desenhada, mesmo sem a opcao escolhida nela (contra a D-659)
+(26 s)
+3 passed, 12 deselected in 24.77s
+
+=== E659-gra-velho [velho] tests/test_decisoes_gravura_a_mao.py
+    defeito: idem, no codigo de antes
+(10 s)
+3 passed, 12 deselected in 8.91s
+
+=== E659-qua-novo [novo] tests/test_decisoes_quadrados_brancos.py
+    defeito: idem
+(35 s)
+4 passed, 13 deselected in 34.15s
+
+=== E659-qua-velho [velho] tests/test_decisoes_quadrados_brancos.py
+    defeito: idem, no codigo de antes
+(17 s)
+4 passed, 13 deselected in 16.08s
+
+=== E1-gra-novo [novo] tests/test_decisoes_gravura_a_mao.py
+    defeito: os cartoes pedem tambem a pagina seguinte (outra pagina e lida antes da escolha)
+(15 s)
+3 failed, 12 deselected in 13.48s
+FAILED tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada
+FAILED tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0]
+FAILED tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1]
+  E   AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1, 1, 1]
+  E   assert {0, 1} <= {0}
+  E     
+  E     Extra items in the left set:
+  E     1
+  E   AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1, 1, 1]
+  E   assert {0, 1} <= {0}
+  E     
+  E     Extra items in the left set:
+  E     1
+  E   AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1, 1, 1]
+  E   assert {0, 1} <= {0}
+
+=== E1-qua-novo [novo] tests/test_decisoes_quadrados_brancos.py
+    defeito: idem
+(19 s)
+4 failed, 13 deselected in 17.58s
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-melhorar]
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-magico_pro]
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1-melhorar]
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1-magico_pro]
+  E   AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1, 1, 1]
+  E   assert {0, 1} <= {0}
+  E     
+  E     Extra items in the left set:
+  E     1
+  E   AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1, 1, 1]
+  E   assert {0, 1} <= {0}
+  E     
+  E     Extra items in the left set:
+  E     1
+  E   AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1, 1, 1]
+  E   assert {0, 1} <= {0}
+
+=== E2-gra-novo [novo] tests/test_decisoes_gravura_a_mao.py
+    defeito: a marca achada no desenho do cartao vai para a pagina de verdade (marcada antes da escolha)
+(15 s)
+3 failed, 12 deselected in 13.92s
+FAILED tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada
+FAILED tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0]
+FAILED tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1]
+  E   AssertionError: a página ficou marcada antes de escolher o filtro
+  E   assert not [{'tipo': 'gravura', 'forma': 'retangulo', 'pontos': [[0.1, 0.07142857142857142], [0.9, 0.6666666666666666]], 'operaca...tos': [[0.16666666666666666, 0.7023809523809523], [0.8333333333333334, 0.9404761904761905]], 'operacao': 'somar', ...}]
+  E    +  where [{'tipo': 'gravura', 'forma': 'retangulo', 'pontos': [[0.1, 0.07142857142857142], [0.9, 0.6666666666666666]], 'operaca...tos': [[0.16666666666666666, 0.7023809523809523], [0.8333333333333334, 0.9404761904761905]], 'operacao': 'somar', ...}] = ConfigPagina(indice=0, folha=0, metade='int
+  E   AssertionError: uma página ficou marcada antes de escolher o filtro
+  E   assert not True
+  E    +  where True = any(<generator object test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas.<locals>.<genexpr> at 0x0000022FBE708790>)
+  E   AssertionError: uma página ficou marcada antes de escolher o filtro
+  E   assert not True
+  E    +  where True = any(<generator object test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas.<locals>.<genexpr> at 0x0000022FBE74BAC0>)
+
+=== E2-qua-novo [novo] tests/test_decisoes_quadrados_brancos.py
+    defeito: idem
+(21 s)
+4 failed, 13 deselected in 19.75s
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-melhorar]
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[todas-esperado0-magico_pro]
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1-melhorar]
+FAILED tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas[daqui em diante-esperado1-magico_pro]
+  E   AssertionError: uma página ficou marcada antes de escolher o filtro
+  E   assert not True
+  E    +  where True = any(<generator object test_d668_aplicar_em_procura_so_nas_paginas_alcancadas.<locals>.<genexpr> at 0x000002B7C783A0C0>)
+  E   AssertionError: uma página ficou marcada antes de escolher o filtro
+  E   assert not True
+  E    +  where True = any(<generator object test_d668_aplicar_em_procura_so_nas_paginas_alcancadas.<locals>.<genexpr> at 0x000002B7C976BAC0>)
+  E   AssertionError: uma página ficou marcada antes de escolher o filtro
+  E   assert not True
+  E    +  where True = any(<generator object test_d668_aplicar_em_procura_so_nas_paginas_alcancadas.<locals>.<genexpr> at 0x000002B7C8637E00>)
+  E   AssertionError: uma página ficou marcada antes de escolher o filtro
+  E   assert not True
+  E    +  where True = any(<generator object test_d668_aplicar_em_procura_so_nas_paginas_alcancadas.<locals>.<genexpr> at 0x000002B7C86EFE00>)

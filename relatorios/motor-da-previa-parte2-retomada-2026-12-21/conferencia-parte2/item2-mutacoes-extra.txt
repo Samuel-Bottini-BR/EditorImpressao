@@ -1,0 +1,57 @@
+
+=== AF5b-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: o depois do Automatico sai com outra forca do preto (95 no lugar da da pagina)
+(9 s)
+1 failed, 1 passed, 20 deselected in 7.89s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_o_depois_bate_com_o_rodar_de_verdade
+  E   AssertionError: a prévia mente: 0.0534% dos pontos diferentes (torta, Preto e branco)
+  E   assert False
+  E    +  where False = <function array_equal at 0x0000020BF5E50CB0>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]], shape=(655, 472), dt
+  E    +    where <function array_equal at 0x0000020BF5E50CB0> = np.array_equal
+
+=== AF5b-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(10 s)
+2 passed, 20 deselected in 9.16s
+
+=== AE6b-novo [novo] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: a pagina como esta no livro sai com outra forca do preto
+(10 s)
+1 failed, 1 passed, 20 deselected in 9.10s
+FAILED tests/test_decisoes_automatico_ver_como_fica.py::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado
+  E   AssertionError: a tela da esquerda não é a página como está no livro
+  E   assert ((655, 472) == (655, 472)
+  E     
+  E     Use -v to get more diff and False)
+  E    +  where False = <function array_equal at 0x0000020A01F65E30>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]], shape=(655, 472), dt
+  E    +    where <function array_equal at 0x0000020A01F65E30> = np.array_equal
+
+=== AE6b-velho [velho] tests/test_decisoes_automatico_ver_como_fica.py
+    defeito: idem, no codigo de antes
+(10 s)
+2 passed, 20 deselected in 9.12s
+
+=== MS9b-velho [velho] tests/test_misto_consertos.py
+    defeito: o pedido do cartao do Preto e branco trava a tela 2,5 s (codigo de antes)
+(11 s)
+4 passed, 21 deselected in 9.83s
+
+=== E3-gra-novo [novo] tests/test_decisoes_gravura_a_mao.py
+    defeito: o 'daqui em diante' procura a gravura tambem na pagina 1 (fora do alcance)
+(25 s)
+3 passed, 12 deselected in 23.91s
+
+=== E3-qua-novo [novo] tests/test_decisoes_quadrados_brancos.py
+    defeito: idem
+(37 s)
+4 passed, 13 deselected in 35.78s
+
+=== E3-gra-velho [velho] tests/test_decisoes_gravura_a_mao.py
+    defeito: o 'daqui em diante' procura a gravura tambem na pagina 1 (fora do alcance)
+(11 s)
+3 passed, 12 deselected in 9.39s
+
+=== E3-qua-velho [velho] tests/test_decisoes_quadrados_brancos.py
+    defeito: idem
+(18 s)
+4 passed, 13 deselected in 16.91s

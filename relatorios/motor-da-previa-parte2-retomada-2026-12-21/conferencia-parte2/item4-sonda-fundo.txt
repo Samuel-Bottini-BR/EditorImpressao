@@ -1,0 +1,11 @@
+=== a sonda, sem defeito
+SONDA filtro da pagina: tirar_fundo; fundo tirado: True
+SONDA cartao Original: papel branco (sem o fundo) = True; papel amarelado do PDF (com o fundo) = False
+1 passed in 4.54s
+=== a sonda, com o defeito (ui/tarefas.py: img, _ = renderizar_com_filtro(doc, projeto, __import__('dataclasses').replace(pagina, fundo_tirado=False, filtro='original'), pedido.filtro, dpi=self.dpi_do_de)
+SONDA filtro da pagina: tirar_fundo; fundo tirado: True
+SONDA cartao Original: papel branco (sem o fundo) = False; papel amarelado do PDF (com o fundo) = True
+E   AssertionError: o cartao Original mostra o papel velho (o fundo de volta)
+E   assert False
+E    +  where False = _sem_fundo(array([[[160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215],\n        ...,\n        [160, 200, 215],\n     ...    ...,\n        [160, 200, 215],\n        [160, 200, 215],\n        [160, 200, 215]]], sh
+1 failed in 5.67s
