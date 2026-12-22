@@ -1164,3 +1164,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 22/12/2026 | **A gerente escreve a ordem da segunda rodada de edição dos livros da planilha (D-1113).** Ele: "pode" | chat | Samuel |
 | 22/12/2026 | **Aprovada a ordem da segunda rodada de edição dos livros da planilha (D-1114).** Ele: "ok" | chat | Samuel |
 | 22/12/2026 | **A segunda parte da prévia e o relatório do conferente juntados à versão de teste para o teste do Samuel (D-1115).** Ele: "pode juntar, mas tem como me mostrar os prints comparando que ele tirou?" | chat | Samuel |
+| 22/12/2026 | **Antes da escolha dos 23 livros em mais de um arquivo, o agente confere se cada arquivo tem o livro inteiro, página por página por programa (D-1116).** Ele: "pode conferir, mas ele vai ter que olhar todas as folhas de cada livro?" | chat | Samuel |
