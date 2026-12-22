@@ -212,3 +212,5 @@ Curta: a gerente abre uma amostra dos PDFs e dos prints, confere o registro cont
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; os livros e o `registro_edicao.csv` em
 `D:\Livros para imprimir\`; "Perguntas para o Samuel" com as perguntas dos itens 1 e 4 (o trabalho parado nelas) ou vazia. Commit
 "Item N do plano: ..." a cada item e push no ramo `edicao-livros-2026-12-22`.
+
+**Pode:** 22/12/2026 — D-1114 — texto 3ebbed6e6f2e — selo a48bbdac5e9a
