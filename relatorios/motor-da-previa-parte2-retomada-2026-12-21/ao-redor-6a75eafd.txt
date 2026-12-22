@@ -1,0 +1,77 @@
+# Testes afetados e o que está ao redor
+
+Versão: 6a75eafd030e57a62b8ccc89647110b66d41774b (partida dfdc6e19f539c2e5f8f66a710814d2191fda4d0f)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2.html
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2.md
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2.pdf
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/funcs_mudadas.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/gravar_relatorio.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item1-funcoes-mudadas.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item1-test_motor_da_previa_parte2.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item2-mutacoes-extra.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item2-mutacoes-extra2.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item2-mutacoes.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item4-ao-redor-mutacoes.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item4-ao-redor-mutacoes2.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item4-sonda-fundo.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/item4-testes-no-pc.txt
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/escola_p035-cartoes.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/escola_p035-lugares.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/graduale_p221-cartoes.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/graduale_p221-lugares.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/marial_p007-cartoes.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/marial_p007-lugares.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/medidas.json
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/palatino_p066-cartoes.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/palatino_p066-lugares.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/palatino_p067-cartoes.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/palatino_p067-lugares.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/palatino_p067-onde-a-tela-difere-do-arquivo.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/siebmacher_p009-cartoes.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares/siebmacher_p009-lugares.png
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/notas.md
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/sonda.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/sonda_fundo.py
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/texto-do-relatorio.md
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comparar.py::(no corpo do arquivo, linha 123)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comparar.py::_montar
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comparar.py::_onde_mudou
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comparar.py::main
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/gerar_relatorio.py::(no corpo do arquivo, linha 283)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/gerar_relatorio.py::main
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/recorte.py::(no corpo do arquivo, linha 44)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/recorte.py::recortar
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::(no corpo do arquivo, linha 147)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::(no corpo do arquivo, linha 150)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::(no corpo do arquivo, linha 153)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::(no corpo do arquivo, linha 160)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::(no corpo do arquivo, linha 165)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::(no corpo do arquivo, linha 166)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::medir
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/comparar.py::painel
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/funcs_mudadas.py::(no corpo do arquivo, linha 46)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/lugares.py::(no corpo do arquivo, linha 41)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 190)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 192)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 224)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 227)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 242)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 244)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::(no corpo do arquivo, linha 423)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/mutar.py::rodar
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/sonda.py::(no corpo do arquivo, linha 38)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/conferencia-parte2/sonda.py::(no corpo do arquivo, linha 41)
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum

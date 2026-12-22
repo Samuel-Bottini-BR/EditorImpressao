@@ -175,3 +175,4 @@ testes continuam protegendo e quais não, e os lugares diferentes do PDF. Commit
 
 **Pode:** 22/12/2026 — D-1108 — texto 2cc0717add29 — selo 2db83df72001
 **Aberta:** 22/12/2026 17:04 — selo c2e0d1481fa2
+**Entregue:** 22/12/2026 — commit 6a75eafd030e57a62b8ccc89647110b66d41774b — selo c2ffe6768b63
