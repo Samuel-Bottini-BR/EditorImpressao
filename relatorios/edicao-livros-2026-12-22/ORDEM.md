@@ -214,3 +214,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos tr
 "Item N do plano: ..." a cada item e push no ramo `edicao-livros-2026-12-22`.
 
 **Pode:** 22/12/2026 — D-1114 — texto 3ebbed6e6f2e — selo a48bbdac5e9a
+**Aberta:** 22/12/2026 18:22 — selo 92180f8954fc
