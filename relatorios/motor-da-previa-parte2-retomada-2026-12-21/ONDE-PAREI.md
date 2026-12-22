@@ -6,6 +6,88 @@ Ordem desta retomada: `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORD
 ONDE-PAREI da ordem de 15/12 (que fica como estava, na pasta dela); a parte de 15/12 continua abaixo, em "A ordem de
 15/12".
 
+# Volta 1 (22/12/2026): abrir as 14 fotos
+
+Ordem: `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM-volta1.md` (D-1102), que continua
+`relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM.md`. Agente novo (o da ordem de 21/12 acabou com a conversa
+e não pode ser retomado, D-1001); parte deste ONDE-PAREI e do ramo dela. Cópia
+`.claude/worktrees/motor-da-previa-parte2-volta1`, ramo `motor-da-previa-parte2-volta1-2026-12-21`, partida `ffd78ff4`.
+**Nada do programa muda nesta volta:** só este arquivo. As seções desta volta vêm primeiro; a entrega da ordem de 21/12
+continua inteira mais abaixo, em "A entrega da ordem de 21/12", sem mudança.
+
+## Pedido
+
+- Papel: implementador
+- Commit de partida: ffd78ff4
+- Ramo: motor-da-previa-parte2-volta1-2026-12-21
+
+## Arquivos que vou mexer
+
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ONDE-PAREI.md`
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1003: Chat 09/12, regra 13 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A7 (abrir todas as imagens): "ok"
+- D-1096: Chat 21/12, pergunta do agente da segunda parte da prévia (ordem `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM.md`, item 6): "Qual filtro vale para o Siebmacher 9 e o Marial 7 nos testes?", com o print das duas páginas nos quatro filtros (`parte2/pergunta-siebmacher-9-e-marial-7.png`); opções A (Preto e branco nas duas, a sugestão), B (outro filtro numa delas), C (deixar as duas fora); ele: "eu não vi as fotos passe o filtros nela e me mostre o print comparativo e eu digo qual eu escolho" e, com o print aberto: "o magico pro foi o melhor nos dois"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
+
+## O que já está escolhido e testado aqui
+
+- Todo o trabalho da ordem de 21/12, até `ffd78ff4`: a rodada do GitHub 50924197991 (7.447 passaram), o PDF igual ponto
+  por ponto e as outras 28 fotos abertas (as do Palatino 66 e 67, da Escola 35 e da Graduale 221). Nada disso muda nesta
+  volta: não toquei em nenhum arquivo além deste.
+- As 14 fotos do Siebmacher 9 e do Marial 7 ficam como estão: só abri e escrevi o que vi (ordem, "Não pode mexer" 2).
+
+## Plano desta volta (andamento)
+
+- [x] 1. Abrir as 14 fotos, uma por uma, e escrever uma linha por foto (seção "Volta 1: as 14 fotos", logo abaixo).
+- [ ] 2. Entregar: o formulário da entrega desta volta, com "Perguntas para o Samuel" vazia.
+
+## Volta 1: as 14 fotos
+
+Abri as 14, uma por uma, com a ferramenta de ler arquivo, em 22/12/2026. Três delas são muito largas (os cartões do
+Siebmacher, 7.570 pontos de largura): abri também cortadas ao meio (cópias numa pasta de rascunho fora do projeto), para
+ver cada par de perto. O caminho escrito em cada foto é o do relatório: livro aberto do zero; Automático com Endireitar
+folhas tortas, Cortar as bordas, Limpar a folha (e, no Siebmacher, também Gravuras e fotos e Margens iguais); filtro
+Mágico pro (o que o Samuel escolheu, D-1096). Em cada foto, à esquerda de cada par a tela e à direita a página do PDF; o
+número embaixo é a diferença medida (em tons, de 0 a 255), que bate com `parte2/fotos/medidas.json`.
+
+| foto | lugar da prévia | o que ela mostra | tela e PDF |
+|---|---|---|---|
+| `siebmacher_p009-06-07-os-cartoes-do-filtro.png` | 6 e 7, os cartões da ferramenta Filtro e as figurinhas | cinco pares (o livro tem camadas): Original (papel amarelado e a beirada escura do livro à direita), Preto e branco, Melhorar, Mágico pro (papel branco, a moldura de ornamentos e o texto em letra gótica nítidos; à direita e embaixo a beirada preta e ondulada do livro) e Tirar o fundo (papel branco, com áreas pretas no canto de baixo à direita) | **iguais a olho** em todos os cinco; a diferença medida é 3,61 / 6,37 / 5,13 / 5,14 / 3,54 tons, que a foto não mostra onde fica (ver a última linha desta seção) |
+| `siebmacher_p009-08-filtros-em-tela-cheia.png` | 8, "Filtros em tela cheia" | a página grande no Mágico pro, com a moldura, o texto e a beirada preta à direita e embaixo | **igual a olho**; 5,81 tons medidos |
+| `siebmacher_p009-09-ver-de-perto.png` | 9, o "Ver de perto" | a página no Mágico pro, que o próprio título diz "sem as margens iguais" (o "Ver de perto" nunca as mostrou) | **igual**, 0,00 tons |
+| `siebmacher_p009-10-o-comparar-do-ver-de-perto.png` | 10, o "comparar" do "Ver de perto" | o Original, sem as margens iguais: o papel amarelado, as manchas embaixo e a beirada escura do livro à direita | **igual**, 0,00 tons |
+| `siebmacher_p009-11-12-o-depois-do-automatico.png` | 11 e 12, o depois do Automático e a tela cheia dele | dois pares, os dois com a página endireitada, cortada, no Mágico pro e com as margens | **iguais a olho**; 5,02 tons nos dois |
+| `siebmacher_p009-13-o-comparar-do-automatico.png` | 13, o "comparar" da tela cheia do Automático | à esquerda "como está no livro" (o Original sem corte, com o fundo escuro do scanner em volta); à direita o depois no Mágico pro | o da esquerda **igual**, 0,00 tons; o depois **igual a olho**, 5,02 tons |
+| `siebmacher_p009-14-o-caderno.png` | 14, a frente da folha do caderno (última etapa do Automático) | a folha do caderno com a página 9 na metade da direita e a da esquerda em branco | **igual a olho**; 2,51 tons |
+| `marial_p007-06-07-os-cartoes-do-filtro.png` | 6 e 7, os cartões e as figurinhas | quatro pares (sem camadas): Original (papel amarelado), Preto e branco (papel branco, o canto de baixo à direita escuro), Melhorar e Mágico pro (papel branco com as manchas de água, cinza e marrom, no alto à esquerda e à direita do texto) | **iguais**, 0,00 tons nos quatro |
+| `marial_p007-08-filtros-em-tela-cheia.png` | 8, "Filtros em tela cheia" | a página "Approvaçoens" no Mágico pro, com as manchas de água | **igual**, 0,00 tons |
+| `marial_p007-09-ver-de-perto.png` | 9, o "Ver de perto" | a mesma página no Mágico pro | **igual**, 0,00 tons |
+| `marial_p007-10-o-comparar-do-ver-de-perto.png` | 10, o "comparar" do "Ver de perto" | o Original: o papel amarelado, a beirada escura embaixo | **igual**, 0,00 tons |
+| `marial_p007-11-12-o-depois-do-automatico.png` | 11 e 12, o depois do Automático e a tela cheia dele | dois pares, a página endireitada, cortada, no Mágico pro | **iguais**, 0,00 tons nos dois |
+| `marial_p007-13-o-comparar-do-automatico.png` | 13, o "comparar" do Automático | à esquerda "como está no livro" (o Original, sem corte); à direita o depois no Mágico pro | **iguais**, 0,00 tons nos dois |
+| `marial_p007-14-o-caderno.png` | 14, a frente da folha do caderno | a folha do caderno com a página 7 na metade da direita | **igual**, 0,00 tons |
+
+**Resumo:** as 7 do Marial 7 estão iguais ponto por ponto. No Siebmacher 9, as 2 do "Ver de perto" e a página "como
+está no livro" do "comparar" estão iguais ponto por ponto; os lugares que mostram as "Margens iguais" (cartões, tela
+cheia dos filtros, depois do Automático, o depois do "comparar" e o caderno) estão iguais a olho, com 2,5 a 6,4 tons de
+diferença. As 14 mostram o que o relatório diz (`parte2.md`, seção 1 e "Ressalvas"; a tabela da entrega de 21/12).
+
+**Onde fica a diferença do Siebmacher:** nas fotos não dá para ver (a diferença é menor que um ponto). Para conferir a
+frase do relatório, abri também `parte2/siebmacher-9-com-margens-onde-difere.png` (fora das 14): o mapa mostra em branco
+só os contornos das letras, dos ornamentos e da beirada do livro, e preto (sem diferença) no meio das áreas lisas e na
+faixa das margens em volta. Bate com o relatório.
+
+**Duas coisas que anotei (não mudam o que a foto prova):**
+1. O título da foto dos cartões diz "os quatro cartões", mas a do Siebmacher mostra cinco (o livro tem camadas, e
+   aparece o "Tirar o fundo"). É o texto fixo do programa que tirou as fotos (`parte2/fotos_dos_lugares.py`, linha 263),
+   o mesmo das fotos do Palatino; o relatório e a tabela da entrega de 21/12 dizem cinco. O conteúdo da foto está certo.
+2. Nas fotos do Siebmacher com as margens, a olho não se vê a faixa das margens (é branca sobre o fundo branco da foto);
+   ela aparece no mapa da diferença, como a faixa preta em volta da página.
+
+# A entrega da ordem de 21/12 (como ficou; esta volta não muda nada dela)
+
 ## Pedido
 
 - Papel: implementador
