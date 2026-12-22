@@ -1,0 +1,8 @@
+{"saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/problema-A-legenda-cortada.png", "altura": 260,
+ "titulo": "Problema A — o corte de sempre cortou a legenda do fac-símile",
+ "linha": "Obres de Ramon Lull, vol. 3, página 33 do livro (27 do PDF). Caminho: Automático no livro todo — endireitar, cortar as bordas, Tirar o fundo, gravuras, Margens iguais.",
+ "paineis": [
+  {"fonte": "pdf", "arquivo": "saida_teste/livros/LUL-067-Obres-vol3.pdf", "pagina": 33, "dpi": 200, "recorte": [0.45, 0.9, 1.0, 1.0], "cor": "azul", "rotulo": "ANTES — o livro", "frase": "A legenda diz \"de la Biblioteca provin- / cial de Mallorca\".", "circulo": [0.62, 0.05, 0.99, 0.6]},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado.pdf", "pagina": 27, "dpi": 200, "recorte": [0.4, 0.88, 1.0, 1.0], "cor": "laranja", "rotulo": "DEPOIS — corte de sempre", "frase": "No PDF ficou \"Biblioteca pr\": o fim da linha foi cortado (defeito).", "circulo": [0.75, 0.2, 1.0, 0.6]},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf", "pagina": 27, "dpi": 200, "recorte": [0.4, 0.88, 1.0, 1.0], "cor": "verde", "rotulo": "DEPOIS — corte seguindo o conteúdo", "frase": "Com \"Cortar seguindo o conteúdo (como o ScanTailor)\" a legenda sai inteira."}
+ ]}

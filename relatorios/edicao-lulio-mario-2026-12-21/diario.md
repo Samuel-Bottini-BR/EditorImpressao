@@ -82,3 +82,37 @@ entrada: o que vi, o que escolhi, por quê (com a fonte do estudo, quando houver
   provin-", aparece cortada na direita ("Biblioteca pr"). Vou conferir as duas no PDF antes de mexer.
 - **20h56 — Processei o livro inteiro** ("Confirmar e processar"; a janela "Antes de processar" listou só a p. 10;
   "continuar assim mesmo", para ver o PDF primeiro), na pasta `saida_teste/pdfs`.
+- **21h07 — O primeiro PDF saiu (276 páginas, certo: 288 menos as 12 tiradas; 10 min 12 s; 389 MB).** Conferi o
+  livro inteiro numa folha de contato e medi a cor do papel de cada página. Três problemas:
+  1. **A legenda do fac-símile (p. 33) saiu cortada:** "de la Biblioteca provin-" virou "de la Biblioteca pr". O
+     corte de sempre cortou letra (contra a regra "o corte nunca corta tinta", D-077). **Defeito do programa.**
+  2. **Duas páginas saíram amarelas:** a falsa folha de rosto (p. 7) e o verso da folha de rosto (p. 10, com o texto
+     da frente aparecendo ao contrário e o carimbo da biblioteca). O "Tirar o fundo" não tirou ("Onde não der, ela sai
+     como veio"), e o "Para revisar" não avisou nenhuma das duas por isso.
+  3. **Dez páginas saíram maiores que as outras** (17,4 × 28,4 cm contra 16,1 × 26,2): as quase vazias (falsas
+     folhas de rosto, as de título só, os versos em branco e a última do índice). Pelo código: o corte não corta a
+     página que ele acha "sem conteúdo" (a regra das capas e guardas, `core/recortar.py`), e aí as Margens iguais a
+     deixam de fora como "página bem maior que as outras". Na impressão, essas páginas sairiam com a letra uns 8%
+     menor que as vizinhas.
+- **21h10 — Para as páginas 7 e 10, comparei os filtros na tela cheia.** Vi: o Preto e branco deixa as duas limpas
+  (papel branco, sem o texto do verso, sem o carimbo; fica a letra impressa e, na p. 7, o número a lápis da
+  biblioteca); o Mágico pro e o Melhorar deixaram a p. 7 amarela como veio, e na p. 10 o verso ainda aparece.
+  Escolhi **Preto e branco só nessas duas** (tecla 2). Por quê: a letra delas é preta e pequena, sem cor; o papel
+  branco é obrigatório (estudo, queixa do Kaique). Deu certo (print da área de trabalho).
+- **21h14 — Para o corte, rodei o Automático de novo com "Cortar seguindo o conteúdo (como o ScanTailor)".** Por quê:
+  o corte de sempre cortou a legenda e não cortou as páginas quase vazias; o do ScanTailor "abraça o que está
+  impresso" (explicação da própria opção) e é a escolha que o Samuel pediu como opção (D-086). A pergunta das páginas
+  mexidas à mão não apareceu (as tiradas e as em branco ficaram como eu deixei). Na área de trabalho, a legenda da p. 33
+  apareceu inteira. Levou 3 min 22 s. A página de antes e depois da janela do Automático ficou em "preparando..." de
+  novo por mais de 3 minutos (ver problemas).
+- **21h21 — Processei o segundo PDF.** A janela "Antes de processar" listou 7 páginas: 11 e 249 "Página bem maior
+  que as outras" e 50, 66, 69, 137 e 282 "Conferir o fundo tirado". Continuei sem abrir cada uma, para conferir no
+  PDF contra o original (erro meu de método: o Kaique olharia antes; anotado para as notas da skill).
+- **21h33 — O segundo PDF saiu (276 páginas, certo; 10 min 6 s; 367 MB).** Conferido: nenhuma página amarela; a
+  legenda do fac-símile inteira; 275 páginas do mesmo tamanho (15,3 × 25,4 cm) e só o fac-símile um pouco mais largo
+  (17,1 × 25,7, a "página bem maior" que o programa avisa). As cinco páginas do aviso "Conferir o fundo tirado" (50, 66,
+  69, 137, 282) comparei com o original: nada sumiu (texto, notas, florões e vinhetas estão lá; só saiu o texto do
+  verso que aparecia por transparência). **Este é o PDF final do Lúlio.**
+- **O que fica de lição deste livro (tipo A):** "Tirar o fundo" no livro todo funciona, mas é preciso medir a cor do
+  papel de cada página do PDF e trocar à mão as que saírem amarelas (aqui, Preto e branco); o corte que serve é o
+  "seguindo o conteúdo"; as Margens iguais com "onde estava na página" deixam todas do mesmo tamanho.
