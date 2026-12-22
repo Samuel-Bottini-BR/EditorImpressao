@@ -172,3 +172,5 @@ Completa: os 23 testes um por um (D-1081) e todos os lugares da tela.
 O relatório `conferencia-parte2` nos três formatos e a pasta `conferencia-parte2/`; a resposta à gerente com o veredito, quantos
 testes continuam protegendo e quais não, e os lugares diferentes do PDF. Commit "Item N do plano: ..." a cada item e push no ramo
 `conferencia-previa-parte2-2026-12-22`.
+
+**Pode:** 22/12/2026 — D-1108 — texto 2cc0717add29 — selo 2db83df72001
