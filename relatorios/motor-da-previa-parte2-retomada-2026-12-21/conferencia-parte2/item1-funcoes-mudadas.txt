@@ -1,0 +1,80 @@
+=== tests/test_decisoes_automatico_margens_no_depois.py
+  MUDOU   _como_a_tela_mostra
+=== tests/test_decisoes_automatico_ver_como_fica.py
+  MUDOU   test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado
+  MUDOU   test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta
+  MUDOU   test_d577_o_depois_bate_com_o_rodar_de_verdade
+  MUDOU   test_d577_resultado_velho_nunca_cobre_o_novo
+  MUDOU   test_d577_sem_etapa_marcada_o_depois_e_o_antes
+=== tests/test_decisoes_gravura_a_mao.py
+  MUDOU   test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada
+  MUDOU   test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas
+=== tests/test_decisoes_previa_dividida.py
+  NOVO    _folha_dupla_de_duas_paginas
+  MUDOU   _metades_do_rodar
+  MUDOU   test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas
+  MUDOU   test_d614_tela_cheia_e_comparar_mostram_a_mesma_metade
+=== tests/test_decisoes_quadrados_brancos.py
+  MUDOU   test_d668_aplicar_em_procura_so_nas_paginas_alcancadas
+=== tests/test_filtros_tela_cheia.py
+  MUDOU   test_a_pagina_da_tela_cheia_e_a_que_sai
+  MUDOU   test_ajuste_mexido_mostra_a_pagina_como_sai
+=== tests/test_misto_consertos.py
+  MUDOU   test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa
+  MUDOU   test_cartao_pb_com_so_as_letras_vem_do_programa
+  MUDOU   test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+  MUDOU   test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro
+=== tests/test_motor_da_previa_na_tela.py
+=== tests/test_motor_da_previa_parte2.py
+  NOVO    DIFERENTE
+  NOVO    EXATA
+  NOVO    FILTROS
+  NOVO    LIMITE_DO_TAMANHO
+  NOVO    LIMITE_S
+  NOVO    LIMITE_SEM_ETAPA
+  NOVO    _assentar
+  NOVO    _automatico_limpando
+  NOVO    _bgr
+  NOVO    _caderno
+  NOVO    _com_a_caixinha
+  NOVO    _conferir
+  NOVO    _contas_do_automatico_acabam
+  NOVO    _diferenca
+  NOVO    _escolher_e_gerar_o_pdf
+  NOVO    _esperar
+  NOVO    _esperar_o_automatico
+  NOVO    _folha_do_pdf
+  NOVO    _medir
+  NOVO    _parado
+  NOVO    _pdf_da_pagina
+  NOVO    _rodar_e_gerar_o_pdf
+  NOVO    antes_e_depois_iguais_a_olho
+  NOVO    import:from PySide6.QtCore import QCoreApplication
+  NOVO    import:from __future__ import annotations
+  NOVO    import:from core import automatico as A
+  NOVO    import:from core.filtros import MAGICO_PRO, MELHORAR, NOMES_AMIGAVEIS, ORIGINAL, PRETO_E_BRANCO
+  NOVO    import:from tests.test_decisoes_9b2 import app, janela, pasta
+  NOVO    import:from tests.test_decisoes_motor_da_previa import CLARO_NO_ESCURO, _caixinhas_a_vista, _escolher_o_filtro, livro_das_caixinhas, tela
+  NOVO    import:from tests.test_motor_da_previa import _paginas_do_pdf, pdf
+  NOVO    import:from tests.test_motor_da_previa_na_tela import _numpy
+  NOVO    import:import copy
+  NOVO    import:import cv2
+  NOVO    import:import numpy as np
+  NOVO    import:import pytest
+  NOVO    import:import time
+  NOVO    test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem
+  NOVO    test_tem_que_barrar_a_pagina_da_vez_com_outro_filtro_nao_sai_da_memoria_ao_chegar
+  NOVO    test_tem_que_barrar_lugar_10_o_comparar_do_ver_de_perto_e_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_11_o_depois_do_automatico_e_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_12_a_tela_cheia_do_automatico_e_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_13_o_comparar_da_tela_cheia_do_automatico_e_o_pdf
+  NOVO    test_tem_que_barrar_lugar_14_o_caderno_do_automatico_e_feito_das_paginas_do_pdf
+  NOVO    test_tem_que_barrar_lugar_15_o_caderno_em_tela_cheia_e_feito_das_paginas_do_pdf
+  NOVO    test_tem_que_barrar_lugar_6_os_quatro_cartoes_do_filtro_sao_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_7_as_figurinhas_do_painel_filtro_da_pagina_sao_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_8_com_o_ajuste_e_a_caixinha_mexidos_na_tela_cheia_e_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_8_os_filtros_em_tela_cheia_sao_a_pagina_do_pdf
+  NOVO    test_tem_que_barrar_lugar_9_o_ver_de_perto_e_a_pagina_do_pdf
+=== tests/test_tirar_fundo_no_programa.py
+  MUDOU   test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
+  MUDOU   test_cartao_mostra_o_fundo_tirado_de_verdade
