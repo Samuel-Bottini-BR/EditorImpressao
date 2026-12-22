@@ -272,11 +272,25 @@ def test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procura
     marcada, D-586): a gravura é procurada SÓ nesta página (na prévia e no acerto por trás), e
     sai respeitada (a iluminura com a cor, D-144), igual ao filtro do Automático (print 02);
     a tela mostra esse desenho. Andar pelas outras páginas não procura nelas, e o PDF também não
-    ("vai procurar só naquela pagina"). A etapa 5 continua desmarcada."""
+    ("vai procurar só naquela pagina"). A etapa 5 continua desmarcada.
+
+    Desde o motor da prévia, segunda parte (D-1080, Samuel 19/12/2026, à pergunta "Posso anotar
+    só isto: terminar o motor agora, sem mexer nos filtros, com cada cartão procurando a gravura
+    sozinho?": "sim"): com o painel "Filtro da página" aberto, cada figurinha é a página do PDF com
+    aquele filtro, e as do Preto e branco, do Melhorar e do Mágico pro procuram a gravura, numa
+    cópia, SÓ na página aberta. Então "antes de escolher" deixou de ser "nada procurado" e passou
+    a ser: (1) só a página aberta é procurada; (2) a página de verdade continua sem marca até a
+    pessoa escolher o filtro. Andando pelas páginas, cada uma só é procurada enquanto está aberta,
+    e nenhuma fica marcada. O teste espera os cartões terminarem antes de cada conferência (não
+    depende da hora em que eles terminam)."""
+    from tests.test_motor_da_previa_parte2 import _assentar as _cartoes_terminarem
+
     tela = _livro_novo(janela, tmp_path)
     projeto, pagina = janela.projeto, janela.projeto.paginas[0]
     assert _caixa_respeitar(tela).isChecked() and pagina.respeitar_gravuras_achadas
-    assert procuradas == [], "procurou antes de escolher o filtro"
+    _cartoes_terminarem(tela, motivo="os cartões da página 1")
+    assert set(procuradas) <= {0}, f"antes de escolher, procurou fora da página aberta: {procuradas}"
+    assert not pagina.selecao, "a página ficou marcada antes de escolher o filtro"
 
     _escolher(tela, PRETO_E_BRANCO)
     _esperar(lambda: _definitiva(pagina), motivo="a gravura achada no tamanho do PDF")
@@ -295,11 +309,14 @@ def test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procura
 
     procuradas.clear()
     for indice in (1, 2, 0):
+        antes = len(procuradas)
         tela.ir_para_pagina(indice)
         _assentar()
         _esperar(lambda i=indice: tela.previas.ja_pronta(i, tela._dpi_atual) is not None,
                  motivo=f"a prévia da página {indice + 1}")
-    assert procuradas == [], f"andar pelas páginas procurou: {procuradas}"
+        _cartoes_terminarem(tela, motivo=f"os cartões da página {indice + 1}")
+        assert set(procuradas[antes:]) <= {indice}, \
+            f"aberta a página {indice + 1}, procurou em {procuradas[antes:]}"
     assert _procurar_no_pdf(projeto, tmp_path, procuradas, "a") <= {0}
     assert not any(p.selecao for p in projeto.paginas[1:]), "outra página ganhou marcação"
     assert not _etapa_5_ligada(projeto), "a etapa 5 foi remarcada"
@@ -366,20 +383,40 @@ def test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas(
     """"se eu selecionar para o livro todo ou para varias paginas, ele vai procurar nas paginas
     especificas": na página 2 de 4, Preto e branco ("só nesta": só a 2 é procurada), depois
     "todas" ou "daqui em diante" → no PDF, as páginas procuradas são exatamente as alcançadas
-    (no "daqui em diante" a página 1 nunca é procurada) e todas elas saem com a gravura
-    respeitada."""
+    (no "daqui em diante" a página 1 nunca é procurada pelo "aplicar em" nem pelo PDF) e todas
+    elas saem com a gravura respeitada.
+
+    Desde o motor da prévia, segunda parte (D-1080, Samuel 19/12/2026: cada cartão procura a
+    gravura sozinho, só na página aberta, numa cópia): com o painel "Filtro da página" aberto, a
+    página aberta é procurada pelas figurinhas antes da escolha. O teste cobra: (1) antes da
+    escolha, só a página aberta foi procurada (a 1, ao abrir o livro; a 2, ao passar para ela);
+    (2) nenhuma das duas ficou marcada; (3) depois do "aplicar em", só as páginas alcançadas são
+    procuradas (a lista é zerada antes do clique: a página 1 procurada pelas figurinhas quando
+    estava aberta não conta como alcançada). O teste espera os cartões terminarem antes de cada
+    conferência (não depende da hora em que eles terminam)."""
+    from tests.test_motor_da_previa_parte2 import _assentar as _cartoes_terminarem
+
     tela = _livro_novo(janela, tmp_path, folhas=4)
     projeto = janela.projeto
+    _cartoes_terminarem(tela, motivo="os cartões da página 1")
+    assert set(procuradas) <= {0}, f"antes de escolher, procurou fora da página aberta: {procuradas}"
+    procuradas.clear()
     tela.ir_para_pagina(1)
     _assentar()
+    _esperar(lambda: tela.previas.ja_pronta(1, tela._dpi_atual) is not None, motivo="a prévia da página 2")
+    _cartoes_terminarem(tela, motivo="os cartões da página 2")
+    assert set(procuradas) <= {1}, f"antes de escolher, procurou fora da página aberta: {procuradas}"
+    assert not any(p.selecao for p in projeto.paginas), "uma página ficou marcada antes de escolher o filtro"
     _escolher(tela, PRETO_E_BRANCO)
     _esperar(lambda: _definitiva(projeto.paginas[1]), motivo="a página 2 procurada")
     assert set(procuradas) == {1}, f"só nesta: procurou em {procuradas}"
 
+    procuradas.clear()
     _botao(tela, alcance).click()
     _assentar()
     assert {p.indice for p in projeto.paginas if p.filtro == PRETO_E_BRANCO} == esperado
     no_pdf = _procurar_no_pdf(projeto, tmp_path, procuradas, "d")
+    _cartoes_terminarem(tela, motivo="os cartões depois do aplicar em")
     assert set(procuradas) <= esperado, f"procurou fora do alcance: {procuradas}"
     assert no_pdf | {1} == esperado, f"no PDF, procuradas {no_pdf}; esperado {esperado}"
     paginas = _gerar(projeto, tmp_path, "d2", 72)

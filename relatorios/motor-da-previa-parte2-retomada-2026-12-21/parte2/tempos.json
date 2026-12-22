@@ -1,0 +1,282 @@
+{
+ "tempos": {
+  "automatico, depois": {
+   "antes": {
+    "voltas": [
+     0.6715,
+     0.655,
+     0.614
+    ],
+    "maior": [
+     2.539,
+     6.726,
+     2.055
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.655,
+    "menor_volta": 0.614,
+    "maior_volta": 0.6715,
+    "pagina_mais_lenta": 2.54
+   },
+   "depois": {
+    "voltas": [
+     1.084,
+     1.1675,
+     0.9365
+    ],
+    "maior": [
+     6.993,
+     7.634,
+     5.668
+    ],
+    "nao_terminou": 0,
+    "mediana": 1.084,
+    "menor_volta": 0.9365,
+    "maior_volta": 1.1675,
+    "pagina_mais_lenta": 6.99
+   }
+  },
+  "automatico, comparar": {
+   "antes": {
+    "voltas": [
+     0.936,
+     0.9285,
+     0.843
+    ],
+    "maior": [
+     2.872,
+     2.351,
+     2.725
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.928,
+    "menor_volta": 0.843,
+    "maior_volta": 0.936,
+    "pagina_mais_lenta": 2.73
+   },
+   "depois": {
+    "voltas": [
+     1.431,
+     1.4625,
+     1.3605
+    ],
+    "maior": [
+     8.235,
+     8.539,
+     6.091
+    ],
+    "nao_terminou": 0,
+    "mediana": 1.431,
+    "menor_volta": 1.3605,
+    "maior_volta": 1.4625,
+    "pagina_mais_lenta": 8.23
+   }
+  },
+  "caderno": {
+   "antes": {
+    "voltas": [
+     1.5545,
+     1.5025,
+     1.6415
+    ],
+    "maior": [
+     1.986,
+     2.389,
+     1.881
+    ],
+    "nao_terminou": 0,
+    "mediana": 1.554,
+    "menor_volta": 1.5025,
+    "maior_volta": 1.6415,
+    "pagina_mais_lenta": 1.99
+   },
+   "depois": {
+    "voltas": [
+     2.1174999999999997,
+     2.433,
+     2.146
+    ],
+    "maior": [
+     3.065,
+     3.116,
+     2.903
+    ],
+    "nao_terminou": 0,
+    "mediana": 2.146,
+    "menor_volta": 2.1174999999999997,
+    "maior_volta": 2.433,
+    "pagina_mais_lenta": 3.06
+   }
+  },
+  "cartoes": {
+   "antes": {
+    "voltas": [
+     2.8045,
+     2.5735,
+     2.4699999999999998
+    ],
+    "maior": [
+     13.741,
+     14.072,
+     10.955
+    ],
+    "nao_terminou": 0,
+    "mediana": 2.574,
+    "menor_volta": 2.4699999999999998,
+    "maior_volta": 2.8045,
+    "pagina_mais_lenta": 13.74
+   },
+   "depois": {
+    "voltas": [
+     3.5860000000000003,
+     3.3600000000000003,
+     2.9575
+    ],
+    "maior": [
+     20.995,
+     19.786,
+     17.412
+    ],
+    "nao_terminou": 0,
+    "mediana": 3.36,
+    "menor_volta": 2.9575,
+    "maior_volta": 3.5860000000000003,
+    "pagina_mais_lenta": 19.79
+   }
+  },
+  "tela cheia": {
+   "antes": {
+    "voltas": [
+     0.0195,
+     0.0195,
+     0.0215
+    ],
+    "maior": [
+     4.018,
+     4.157,
+     3.816
+    ],
+    "nao_terminou": 6,
+    "mediana": 0.019,
+    "menor_volta": 0.0195,
+    "maior_volta": 0.0215,
+    "pagina_mais_lenta": 4.02
+   },
+   "depois": {
+    "voltas": [
+     0.272,
+     0.23399999999999999,
+     0.197
+    ],
+    "maior": [
+     16.722,
+     16.191,
+     14.453
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.234,
+    "menor_volta": 0.197,
+    "maior_volta": 0.272,
+    "pagina_mais_lenta": 16.19
+   }
+  },
+  "ver de perto": {
+   "antes": {
+    "voltas": [
+     0.639,
+     0.636,
+     0.569
+    ],
+    "maior": [
+     5.035,
+     3.959,
+     3.584
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.636,
+    "menor_volta": 0.569,
+    "maior_volta": 0.639,
+    "pagina_mais_lenta": 3.96
+   },
+   "depois": {
+    "voltas": [
+     0.028,
+     0.0295,
+     0.027
+    ],
+    "maior": [
+     0.126,
+     0.119,
+     0.106
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.028,
+    "menor_volta": 0.027,
+    "maior_volta": 0.0295,
+    "pagina_mais_lenta": 0.12
+   }
+  },
+  "comparar do ver de perto": {
+   "antes": {
+    "voltas": [
+     0.037,
+     0.0485,
+     0.0335
+    ],
+    "maior": [
+     3.788,
+     4.403,
+     3.696
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.037,
+    "menor_volta": 0.0335,
+    "maior_volta": 0.0485,
+    "pagina_mais_lenta": 3.79
+   },
+   "depois": {
+    "voltas": [
+     0.023,
+     0.020499999999999997,
+     0.020999999999999998
+    ],
+    "maior": [
+     0.183,
+     0.157,
+     0.182
+    ],
+    "nao_terminou": 0,
+    "mediana": 0.021,
+    "menor_volta": 0.020499999999999997,
+    "maior_volta": 0.023,
+    "pagina_mais_lenta": 0.18
+   }
+  }
+ },
+ "memoria_mb": {
+  "automatico": {
+   "antes": [
+    2689.6,
+    2692.4,
+    2691.9
+   ],
+   "depois": [
+    2735.8,
+    3013.2,
+    3074.2
+   ]
+  },
+  "filtro": {
+   "antes": [
+    2610.3,
+    2653.2,
+    2721.3
+   ],
+   "depois": [
+    3240.2,
+    3313.0,
+    3563.0
+   ]
+  }
+ }
+}

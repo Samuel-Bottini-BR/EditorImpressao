@@ -239,18 +239,37 @@ def test_d668_aplicar_em_procura_so_nas_paginas_alcancadas(
         janela, tmp_path, procuradas, filtro, alcance, esperado):
     """D-667 (todos os lugares da ferramenta): o "Aplicar em" do Melhorar e do Mágico pro procura
     só nas páginas alcançadas, como o do Preto e branco (D-659: "se eu selecionar para o livro
-    todo ou para varias paginas, ele vai procurar nas paginas especificas")."""
+    todo ou para varias paginas, ele vai procurar nas paginas especificas").
+
+    Desde o motor da prévia, segunda parte (D-1080, Samuel 19/12/2026: cada cartão procura a
+    gravura sozinho, só na página aberta, numa cópia): com o painel "Filtro da página" aberto, a
+    página aberta é procurada pelas figurinhas antes da escolha. O teste cobra: (1) antes da
+    escolha, só a página aberta foi procurada (a 1, ao abrir o livro; a 2, ao passar para ela);
+    (2) nenhuma das duas ficou marcada; (3) depois do "aplicar em", só as páginas alcançadas são
+    procuradas (a lista é zerada antes do clique). O teste espera os cartões terminarem antes de
+    cada conferência (não depende da hora em que eles terminam)."""
+    from tests.test_motor_da_previa_parte2 import _assentar as _cartoes_terminarem
+
     tela = _livro_novo(janela, tmp_path, folhas=4)
     projeto = janela.projeto
+    _cartoes_terminarem(tela, motivo="os cartões da página 1")
+    assert set(procuradas) <= {0}, f"antes de escolher, procurou fora da página aberta: {procuradas}"
+    procuradas.clear()
     tela.ir_para_pagina(1)
     _assentar()
+    _esperar(lambda: tela.previas.ja_pronta(1, tela._dpi_atual) is not None, motivo="a prévia da página 2")
+    _cartoes_terminarem(tela, motivo="os cartões da página 2")
+    assert set(procuradas) <= {1}, f"antes de escolher, procurou fora da página aberta: {procuradas}"
+    assert not any(p.selecao for p in projeto.paginas), "uma página ficou marcada antes de escolher o filtro"
     _escolher(tela, filtro)
     _esperar(lambda: _definitiva(projeto.paginas[1]), motivo="a página 2 procurada")
     assert set(procuradas) == {1}, f"só nesta: procurou em {procuradas}"
+    procuradas.clear()
     _botao(tela, alcance).click()
     _assentar()
     assert {p.indice for p in projeto.paginas if p.filtro == filtro} == esperado
     no_pdf = _procurar_no_pdf(projeto, tmp_path, procuradas, "d")
+    _cartoes_terminarem(tela, motivo="os cartões depois do aplicar em")
     assert set(procuradas) <= esperado, f"procurou fora do alcance: {procuradas}"
     assert no_pdf | {1} == esperado, f"no PDF, procuradas {no_pdf}; esperado {esperado}"
     for indice in esperado:

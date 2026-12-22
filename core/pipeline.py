@@ -2601,8 +2601,9 @@ def garantir_selecao(projeto: Projeto, pagina: ConfigPagina, img: np.ndarray,
 #
 # Os caminhos que desenham pagina final passam por aqui: processar (o PDF),
 # renderizar_pagina (a previa da tela de conferir, e por ela a
-# conferencia.py e o teste de velocidade) e renderizar_com_filtro (o cartao
-# "Tirar o fundo" da aba Filtro e o "comparar" da tela ampliada).
+# conferencia.py e o teste de velocidade) e renderizar_com_filtro (os cartoes
+# e as figurinhas do Filtro, a tela cheia dos filtros e o "comparar" do "Ver de
+# perto"; desde 15/12/2026, todos pela resolucao do PDF: desenhar_para_mostrar).
 # ---------------------------------------------------------------------------
 
 
@@ -2814,12 +2815,14 @@ def renderizar_pagina(
     que a pagina grande da tela a pede (ui/tarefas; D-1041, D-1045); a tela so
     a diminui (core/motor_da_pagina.diminuir).
 
-    dpi menor que o do PDF: as telas que ainda desenham pequeno ("Ver de
-    perto", os cartoes, os filtros em tela cheia, o Automatico). Nesse desenho
+    Para mostrar, quem chama passa por desenhar_para_mostrar (o desenho na
+    resolucao do PDF e a reducao no fim). dpi menor que o do PDF: so o que
+    ainda desenha pequeno de proposito - o lado do antes do "antes / depois"
+    (sem filtro) e a miniatura da pagina movida (terceira parte do plano;
+    ui/tarefas, _Pedido.no_tamanho_da_tela) - e scripts e testes. Nesse desenho
     a marcacao de gravura, letra e papel que faltar e achada na imagem pequena
     e fica PROVISORIA (ConfigPagina.marcacao_provisoria), trocada no primeiro
-    desenho do tamanho do PDF (garantir_selecao). Quando essas telas passarem
-    ao tamanho do PDF (as partes seguintes da D-1053), isto sai.
+    desenho do tamanho do PDF (garantir_selecao).
 
     Acerta tambem os avisos da pagina que dependem do desenho ("conferir" o
     fundo tirado, "Parece em branco"...).
@@ -3683,8 +3686,17 @@ def _so_a_marcacao_a_mao(projeto: Projeto, pagina: ConfigPagina,
 def filtro_com_as_caixinhas(img: np.ndarray, pagina: ConfigPagina, filtro: str, dpi: float,
                             forca_preto: int, clareza: int, intensidade: int,
                             algoritmo_pb: str = "auto", despeckle=True) -> np.ndarray:
-    """O filtro `filtro` numa imagem solta (o cartao do filtro, a tela
-    ampliada), com as caixinhas desta pagina, na ordem de _filtrar: "Letra
+    """O filtro `filtro` numa imagem solta, com as caixinhas desta pagina,
+    na ordem de _filtrar.
+
+    SEM USO NA TELA desde a segunda parte do motor da previa (15/12/2026,
+    D-1041): era a conta mais simples dos cartoes do Filtro e do "comparar"
+    da tela ampliada, que passaram a ser a pagina do PDF. Fica porque
+    ui/tarefas._TarefaCartoes a usa, e testes antigos ainda pedem esses
+    cartoes (ver _TarefaCartoes). Nao e a conta do PDF: nao use para mostrar
+    uma pagina.
+
+    As caixinhas: "Letra
     clara em fundo escuro" (item 2.9) inverte na entrada e na saida (nunca no
     Original nem no Tirar o fundo); "Letras com a cor delas" e "Reduzir
     cores" (item 2.11) sao o ultimo passo antes de desinverter. Sem caixinha
@@ -4606,17 +4618,59 @@ def renderizar_com_filtro(
     copia (a miniatura da pagina movida, D-649: o desenho por tras nao mexe na
     pagina de verdade, ver ui/tela_conferir._acertar_as_miniaturas_movidas).
     """
+    return renderizar_pagina(doc, projeto, pagina_com_o_filtro(projeto, pagina, filtro), dpi=dpi)
+
+
+def pagina_com_o_filtro(projeto: Projeto, pagina: ConfigPagina, filtro: str) -> ConfigPagina:
+    """A copia da pagina como ela fica se a pessoa ESCOLHER `filtro` (ver
+    renderizar_com_filtro): o filtro, o fundo tirado que ela teria com ele
+    (D-646/D-699, a MESMA regra da troca de verdade, core/fundo_tirado.
+    depois_da_troca) e, se ele nao e o que ja vale, a marca de filtro escolhido
+    a mao (a mesma que a tela grava ao escolher). Com o filtro que ja vale, a
+    copia tem a mesma impressao digital da pagina (motor_da_pagina): e a mesma
+    imagem. A pagina de verdade nao muda.
+
+    Escrita uma vez (segunda parte do motor da previa, 15/12/2026): quem desenha
+    (renderizar_com_filtro) e quem guarda a imagem pela impressao digital
+    (ui/tarefas.GerenciadorPrevias.chave) usam esta copia. Arriscado: montar a
+    copia de outro jeito em outro lugar (a chave e o desenho discordariam)."""
     from dataclasses import replace
 
-    vale = etapas.filtro_que_vale(projeto, pagina)
-    # D-646/D-699: a copia leva o fundo tirado que a pagina teria com este
-    # filtro (a MESMA regra da troca de verdade: core/fundo_tirado.depois_da_troca);
-    # assim a figurinha, a tela cheia e o "comparar" mostram o que sai
     copia = replace(pagina, filtro=filtro, alertas=list(pagina.alertas),
                     fundo_tirado=fundo_tirado.depois_da_troca(projeto, pagina, filtro))
-    if filtro != vale:
+    if filtro != etapas.filtro_que_vale(projeto, pagina):
         etapas.marcar_mexida_a_mao(copia, etapas.FILTRO)
-    return renderizar_pagina(doc, projeto, copia, dpi=dpi)
+    return copia
+
+
+def desenhar_para_mostrar(doc, projeto: Projeto, pagina: ConfigPagina, dpi_da_tela: float,
+                          filtro: str | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """A pagina como ela sai no PDF, para mostrar: (a diminuida para a tela, a
+    do PDF). E o MOTOR DA PREVIA (D-1041, D-1045, D-1053): o desenho e o de
+    _desenhar_a_pagina, a funcao do PDF, sempre em Projeto.qualidade_dpi; a tela
+    so diminui (core/motor_da_pagina.diminuir), uma vez, no fim.
+
+    filtro: None = a pagina como esta; outro = como ela sai se a pessoa o
+    escolher (renderizar_com_filtro, numa copia).
+
+    Quem chama (todos os lugares que mostram a pagina com o filtro, menos o que
+    fica sem filtro de proposito e a terceira parte): a pagina grande, os
+    cartoes e figurinhas do Filtro, a tela cheia dos filtros e o "Ver de perto"
+    (pela fila da tela, ui/tarefas._TarefaPrevia, que tambem guarda a do PDF
+    para o zoom), o que se mexe na tela cheia (ui/widgets/filtros_tela_cheia),
+    o depois do Automatico, o "comparar" dele e o caderno (core/automatico).
+    Aproveita os guardados da pagina da vez se quem chama os deu a este fio
+    (core/motor_da_pagina.usando).
+
+    Arriscado: desenhar numa resolucao menor aqui (a tela voltaria a mostrar
+    outra pagina que a do PDF); diminuir de novo o que sai daqui (duas reducoes
+    ja dao ate 4 tons de diferenca, tests/test_motor_da_previa_parte2.py)."""
+    dpi = int(projeto.qualidade_dpi)
+    if filtro is None:
+        img, _ = renderizar_pagina(doc, projeto, pagina, dpi=dpi)
+    else:
+        img, _ = renderizar_com_filtro(doc, projeto, pagina, filtro, dpi=dpi)
+    return motor_da_pagina.diminuir(img, dpi, dpi_da_tela), img
 
 
 def _reduzir_para_o_dpi(doc, indice: int, img: np.ndarray, dpi: int) -> np.ndarray:

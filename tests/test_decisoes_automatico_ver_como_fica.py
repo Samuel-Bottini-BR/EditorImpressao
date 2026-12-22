@@ -200,17 +200,32 @@ def test_d577_a_pagina_da_direita_mostra_o_antes_e_depois_com_a_linha(janela, ap
 def test_d577_sem_etapa_marcada_o_depois_e_o_antes(janela, app, tmp_path):
     """D-577: o "depois" é "como ela vai sair com as etapas e opções marcadas". Livro novo,
     nada marcado: rodar não muda nada, e o depois é igual ao antes (ponto por ponto; a página
-    do livro novo está em Original, então o antes sem filtro é ela mesma)."""
+    do livro novo está em Original, então o antes sem filtro é ela mesma).
+
+    Desde o motor da prévia, segunda parte (D-1082, Samuel 20/12/2026, à pergunta "Você escolhe a A ou a
+    B?": "a"): o antes continua a folha crua aberta a 180 por polegada, e o depois é a página do PDF
+    diminuída a 180. São a mesma página a olho, mas não ponto por ponto: o teste cobra "iguais a olho"
+    (tests/test_motor_da_previa_parte2.antes_e_depois_iguais_a_olho: tamanho no máximo 1 ponto
+    diferente, diferença média abaixo do maior valor medido nas seis páginas de teste, com folga)."""
+    from tests.test_motor_da_previa_parte2 import antes_e_depois_iguais_a_olho
+
     grande = _abrir(janela, app, tmp_path, pagina=2)
     assert not janela.estado_do_automatico.marcadas
     antes, depois = _imagens(grande.antes_e_depois)
-    assert antes.shape == depois.shape and np.array_equal(antes, depois)
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, erro
 
 
 def test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta(janela, app, tmp_path):
     """D-577: "O lado do "depois" muda a cada opção que você marca ou desmarca." Marcar
     "Limpar a folha" em Preto e branco: o papel do depois fica branco (o antes continua
-    amarelado). Trocar para Original: o depois volta a ser o antes. Desmarcar: igual."""
+    amarelado). Trocar para Original: o depois volta a ser o antes. Desmarcar: igual.
+
+    Desde o motor da prévia, segunda parte (D-1082, Samuel 20/12/2026: "a"): "volta a ser o antes" é a
+    olho, não ponto por ponto (tests/test_motor_da_previa_parte2.antes_e_depois_iguais_a_olho; o antes é a
+    folha crua aberta a 180, o depois a página do PDF diminuída a 180)."""
+    from tests.test_motor_da_previa_parte2 import antes_e_depois_iguais_a_olho
+
     grande = _abrir(janela, app, tmp_path, pagina=2)
     painel = grande.antes_e_depois
     _marcar(grande, {A.LIMPAR}, PRETO_E_BRANCO)
@@ -222,14 +237,16 @@ def test_d577_marcar_uma_opcao_muda_o_depois_e_desmarcar_volta(janela, app, tmp_
     _esperar(app, painel)
     antes, depois = _imagens(painel)
     # (o livro sintético está todo em Original: o antes, sem filtro, é a página como está)
-    assert np.array_equal(antes, depois), "no Original o depois tinha de ser o antes"
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, f"no Original o depois tinha de ser o antes: {erro}"
     _marcar(grande, {A.LIMPAR}, PRETO_E_BRANCO)
     _esperar(app, painel)
     assert _papel(_imagens(painel)[1]) > 240
     _marcar(grande, set())                         # desmarcar a etapa
     _esperar(app, painel)
     antes, depois = _imagens(painel)
-    assert np.array_equal(antes, depois), "desmarcar não voltou o depois"
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, f"desmarcar não voltou o depois: {erro}"
 
 
 def test_d577_cortar_e_dividir_mudam_o_tamanho_do_depois(janela, app, tmp_path):
@@ -336,7 +353,12 @@ def test_d577_resultado_velho_nunca_cobre_o_novo(janela, app, tmp_path):
     empilhar cálculos; resultado velho não pode aparecer por cima do novo)." Duas trocas
     seguidas, sem esperar: no fim, o depois mostrado é o da ÚLTIMA (Original: igual ao
     antes), nunca o da primeira (Preto e branco); só uma conta roda de cada vez. E um
-    resultado velho que chega depois do novo é jogado fora."""
+    resultado velho que chega depois do novo é jogado fora.
+
+    Desde o motor da prévia, segunda parte (D-1082, Samuel 20/12/2026: "a"): o depois da última troca
+    (Original) é o antes a olho, não ponto por ponto (tests/test_motor_da_previa_parte2.
+    antes_e_depois_iguais_a_olho); o da primeira (Preto e branco) fica muito acima do limite."""
+    from tests.test_motor_da_previa_parte2 import antes_e_depois_iguais_a_olho
     from ui.automatico import _guardiao
 
     grande = _abrir(janela, app, tmp_path, pagina=2)
@@ -357,7 +379,8 @@ def test_d577_resultado_velho_nunca_cobre_o_novo(janela, app, tmp_path):
     assert painel._querida != velha
     _esperar(app, painel)
     antes, depois = _imagens(painel)
-    assert np.array_equal(antes, depois), "apareceu o depois da troca velha (Preto e branco)"
+    erro = antes_e_depois_iguais_a_olho(antes, depois)
+    assert erro is None, f"apareceu o depois da troca velha (Preto e branco): {erro}"
     assert painel._feito == painel._querida
     assert all(n == 0 for n in rodando_juntas), f"duas contas ao mesmo tempo: {rodando_juntas}"
     # um resultado velho que chega agora (a conta da primeira troca) não cobre o novo
@@ -374,8 +397,16 @@ def test_d577_o_depois_bate_com_o_rodar_de_verdade(janela, app, tmp_path):
     core/pipeline.renderizar_pagina, na mesma resolução). Medida: a fração dos pontos que
     mudam mais de 64 tons. No Preto e branco o próprio programa desenha a mesma página com
     diferença dessa ordem entre a primeira e a segunda vez (a primeira vem reduzida da
-    resolução do PDF; medido 0,08% em 29/10): o limite é 0,5%. Na folha dupla, só dividir
-    (sem filtro): ponto por ponto igual."""
+    resolução do PDF; medido 0,08% em 29/10): o limite era 0,5%. Na folha dupla, só dividir
+    (sem filtro): ponto por ponto igual.
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado pelo Samuel em
+    19/12/2026, D-1081): o depois é a página do PDF (desenhada na resolução do PDF) diminuída
+    uma vez a DPI_DA_PREVIA (core/motor_da_pagina.diminuir) e posta no lugar dela
+    (A.como_sai_na_tela). A página do "Rodar" é desenhada assim também, e as duas têm de ser
+    iguais ponto por ponto, nos dois casos (antes era um desenho a 180 por polegada, com o
+    limite de 0,5% no Preto e branco)."""
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_pagina
     from ui.automatico import DPI_DA_PREVIA
@@ -386,11 +417,13 @@ def test_d577_o_depois_bate_com_o_rodar_de_verdade(janela, app, tmp_path):
         # esquerda; ela é comparada com a primeira página que o "Rodar" desenha dessa folha.
         # Até 04/11 eram as duas páginas do Rodar postas lado a lado (_lado_a_lado); a gerente
         # autorizou a troca só desta conferência (04/11). Na página torta, uma página só: igual.
+        do_pdf = int(projeto.qualidade_dpi)
         doc = abrir_pdf(projeto.caminho_entrada)
         try:
             imagens = []
             for pagina in A.paginas_depois(projeto, folha, metade):
-                img, _ = renderizar_pagina(doc, projeto, pagina, dpi=DPI_DA_PREVIA)
+                img, _ = renderizar_pagina(doc, projeto, pagina, dpi=do_pdf)
+                img = diminuir(img, do_pdf, DPI_DA_PREVIA)
                 imagens.append(A.como_sai_na_tela(img, projeto, pagina, DPI_DA_PREVIA))
             return imagens[0]
         finally:
@@ -410,12 +443,13 @@ def test_d577_o_depois_bate_com_o_rodar_de_verdade(janela, app, tmp_path):
         janela._fechar_a_janela_do_automatico()
         assert janela.rodar_o_automatico(esperar=True, perguntar=False)
         de_verdade = desenhado(janela.projeto, pagina, alvo_folha, alvo_metade)
+        assert previa.shape == de_verdade.shape, f"a prévia tem outro tamanho: {previa.shape} e {de_verdade.shape}"
         medidas[pagina] = _diferenca(previa, de_verdade)
-        if filtro is None:
-            assert np.array_equal(previa, de_verdade), "dividir: a prévia não é a página de verdade"
+        assert np.array_equal(previa, de_verdade), (
+            f"a prévia mente: {medidas[pagina]:.4%} dos pontos diferentes "
+            f"({'dividir' if filtro is None else 'torta, Preto e branco'})")
     print(f"\nD-577: diferença prévia x rodar de verdade: torta P&B {medidas[1]:.4%}, "
           f"folha dupla dividida {medidas[0]:.4%}")
-    assert medidas[1] < 0.005, f"a prévia mente: {medidas[1]:.4%} dos pontos diferentes"
 
 
 def test_d577_folhear_e_zoom_continuam(janela, app, tmp_path):
@@ -733,10 +767,17 @@ def test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado(janel
     direita o depois (Original, escolhido agora na janela), cada uma com o rótulo dela; o zoom
     e a posição andam juntos nas duas (como no "Ver de perto"); folhear continua; apertar de
     novo volta ao antes e depois com a linha. Teste de reversão (§4.7): no código de antes, a
-    tela cheia não tem o botão "comparar"."""
+    tela cheia não tem o botão "comparar".
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado pelo Samuel em
+    19/12/2026, D-1081): a tela da esquerda é a página do PDF como está no livro (desenhada na
+    resolução do PDF) diminuída uma vez a DPI_DA_PREVIA (core/motor_da_pagina.diminuir), e é
+    comparada com ela ponto por ponto (antes, com um desenho a 180 por polegada e o limite de
+    0,5%)."""
     from PySide6.QtCore import QPoint
     from PySide6.QtWidgets import QPushButton
 
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_pagina
     from ui.automatico import DPI_DA_PREVIA
@@ -759,14 +800,15 @@ def test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado(janel
     depois = _imagens(painel)[1]
     # a da esquerda: a página como está no livro, desenhada como no livro
     projeto = janela.projeto
+    do_pdf = int(projeto.qualidade_dpi)
     doc = abrir_pdf(projeto.caminho_entrada)
     try:
         copia = A.copia_para_a_previa(projeto)
-        ref, _ = renderizar_pagina(doc, copia, copia.paginas[1], dpi=DPI_DA_PREVIA)
+        ref, _ = renderizar_pagina(doc, copia, copia.paginas[1], dpi=do_pdf)
     finally:
         doc.close()
-    ref = A.como_sai_na_tela(ref, copia, copia.paginas[1], DPI_DA_PREVIA)
-    assert do_livro.shape == ref.shape and _diferenca(do_livro, ref) < 0.005, \
+    ref = A.como_sai_na_tela(diminuir(ref, do_pdf, DPI_DA_PREVIA), copia, copia.paginas[1], DPI_DA_PREVIA)
+    assert do_livro.shape == ref.shape and np.array_equal(do_livro, ref), \
         "a tela da esquerda não é a página como está no livro"
     assert _papel_mediano(do_livro) > 240, "a tela da esquerda não está em Preto e branco"
     assert abs(_papel_mediano(depois) - AMARELADO[0]) < 8, "a tela da direita não é o depois (Original)"

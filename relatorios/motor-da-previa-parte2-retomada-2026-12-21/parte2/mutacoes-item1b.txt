@@ -1,0 +1,14 @@
+## M2b. a tela cheia sem o "Reduzir cores" da página: a cópia mexida na tela cheia perde o "Reduzir cores" da página (o defeito de 21/10: a página refeita só com o filtro, sem as opções dela)
+- FALHOU (11 s) tests/test_filtros_tela_cheia.py::test_ajuste_mexido_mostra_a_pagina_como_sai
+    1 failed in 8.35s | E       AssertionError: com o ajuste mexido, a tela cheia não mostra a página que vai sair
+
+## M8b. o cartão do Preto e branco sem o "Só as letras", só do lado da tela: a fila da tela desenha os cartões num livro em que o "Só as letras" está desligado (a referência do teste não muda)
+- PASSOU (10 s) tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+    1 passed in 8.34s | 
+- FALHOU (9 s) tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+    1 failed in 7.87s | E       AssertionError: o cartao nao passou pelo So as letras: []
+
+## M12. o pedido trava a tela: pedir a página espera 2,5 s no fio da tela (o desenho feito na hora, sem tarefa de fundo)
+- FALHOU (16 s) tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+    1 failed in 14.75s | E       AssertionError: assert (61317.5860208 - 61315.0822922) < 2.0
+

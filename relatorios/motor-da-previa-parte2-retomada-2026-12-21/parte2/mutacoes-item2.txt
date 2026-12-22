@@ -1,0 +1,30 @@
+## 0. nenhuma: o código como está (todos têm de passar)
+- PASSOU (12 s) tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada
+    1 passed in 10.98s | 
+- PASSOU (14 s) tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas
+    2 passed in 12.52s | 
+- PASSOU (31 s) tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas
+    4 passed in 28.92s | 
+- PASSOU (5 s) tests/test_motor_da_previa_parte2.py::test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem
+    1 passed in 4.32s | 
+
+## E1. outra página lida: os cartões pedem também a página seguinte no Preto e branco (outra página é procurada antes da escolha)
+- FALHOU (6 s) tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada
+    1 failed in 4.58s | E       AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1]
+- FALHOU (5 s) tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas
+    1 failed in 3.84s | E       AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1]
+- FALHOU (5 s) tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas
+    1 failed in 3.84s | E       AssertionError: antes de escolher, procurou fora da página aberta: [0, 0, 0, 1]
+
+## E2. a página marcada antes da escolha: o desenho dos cartões usa a página de verdade e deixa nela a marcação que achou
+- FALHOU (7 s) tests/test_decisoes_gravura_a_mao.py::test_d659_a_so_nesta_com_respeitar_a_gravura_e_respeitada_e_so_ela_e_procurada
+    1 failed in 5.49s | E       AssertionError: a página ficou marcada antes de escolher o filtro
+- FALHOU (7 s) tests/test_decisoes_gravura_a_mao.py::test_d659_d_aplicar_em_procura_so_nas_paginas_alcancadas
+    1 failed in 5.28s | E       AssertionError: uma página ficou marcada antes de escolher o filtro
+- FALHOU (7 s) tests/test_decisoes_quadrados_brancos.py::test_d668_aplicar_em_procura_so_nas_paginas_alcancadas
+    1 failed in 5.16s | E       AssertionError: uma página ficou marcada antes de escolher o filtro
+
+## E3. a fila diminui duas vezes: a fila da tela desenha no PDF, diminui para o dobro do tamanho e depois para o tamanho da tela
+- FALHOU (6 s) tests/test_motor_da_previa_parte2.py::test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem
+    1 failed in 5.26s | E       AssertionError: Mágico pro a 70: a fila deu outra imagem que desenhar_para_mostrar ((283, 159, 3) e (283, 159, 3))
+

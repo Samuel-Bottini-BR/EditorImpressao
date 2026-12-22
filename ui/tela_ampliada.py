@@ -11,10 +11,15 @@ parecidos: comparar de longe não resolve.
 A imagem sai em resolução maior que a da prévia da tela de conferir. Esticar a
 prévia de 110 DPI deixaria tudo borrado justamente na hora de olhar de perto.
 
-Item 1.1 (29/09/2026): em livro com camadas, os botões de filtro e o seletor
-do comparar ganham o "Tirar o fundo" (core.filtros.filtros_do_livro), e o
-comparar mostra o resultado de verdade do core/camadas.py (pedido ao
-GerenciadorPrevias, chega em segundo plano), e não um filtro comum.
+O QUE SE VÊ É O QUE SAI (segunda parte do motor da prévia, 15/12/2026; D-1041,
+D-1045): as duas telas são a página do PDF, diminuída a DPI_AMPLIADA, pelo
+GerenciadorPrevias da tela de conferir. A da esquerda é a mesma página grande, de
+tamanho real, diminuída (nada é desenhado de novo); a do "comparar" é a página
+como sai com o outro filtro (GerenciadorPrevias.pegar_com_filtro), em qualquer
+filtro, também o "Tirar o fundo" (item 1.1) e o Original. Até 15/12 a da
+esquerda era desenhada a 220 e a do comparar era o filtro aplicado na página
+sem filtro por uma conta mais simples. Enquanto a nova não chega, a de antes da
+mesma página fica, com o "atualizando..." do Visualizador (D-1046).
 """
 
 from __future__ import annotations
@@ -53,7 +58,9 @@ from ui.widgets.visualizador import (
     Visualizador,
 )
 
-# Bem acima dos 110 DPI da prévia: e para isso que a tela existe.
+# A resolucao em que esta tela MOSTRA a pagina (a do PDF, diminuida): bem acima
+# dos 110 da pagina grande, e para isso que a tela existe. Seguro mudar (so
+# nitidez e memoria; o desenho e sempre o do PDF).
 DPI_AMPLIADA = 220
 
 MODO_FILTRO, MODO_CORTAR, MODO_BORDAS = "filtro", "corte", "bordas"
@@ -302,53 +309,19 @@ class TelaAmpliada(QDialog):
                                         dono=("pagina", indice, self.combo_comparar.currentData()))
 
     def _imagem_do_outro_filtro(self) -> np.ndarray | None:
-        """A mesma página com o filtro escolhido no seletor do comparar.
+        """A mesma página com o filtro escolhido no seletor do comparar: como ela
+        sai no PDF se a pessoa escolher esse filtro (GerenciadorPrevias.
+        pegar_com_filtro, o motor da prévia: a função do PDF, na resolução dele,
+        diminuída a DPI_AMPLIADA). None até chegar; _previa_chegou redesenha.
 
-        Item 1.1: o "Tirar o fundo" nao e um filtro que se aplique na folha ja
-        desenhada - e o core/camadas.py lendo as camadas do PDF (~1 a 2 s).
-        Vem do GerenciadorPrevias (pegar_com_filtro), em segundo plano: None
-        ate chegar, e _previa_chegou redesenha. E o resultado de verdade
-        (pagina intacta aparece como veio). Os outros filtros sao aplicados
-        aqui na pagina sem filtro.
-
-        MUDOU em 13/11/2026 (D-699: "Depois do 'Tirar o fundo', o Preto e
-        branco, o Melhorar, o Mágico pro [...] trabalham em cima da página já
-        sem o fundo"): a pagina sem filtro e a MESMA das figurinhas
-        (TelaConferir._imagem_sem_filtro, no DPI desta tela): na pagina sem o
-        fundo, a pagina sem o fundo; nas outras, a folha como veio, preparada
-        (como antes). Antes, aqui, o filtro ia sempre sobre a folha como veio.
-        """
-        from core.filtros import aplicar_filtro
-        from core.pipeline import pontinhos_da_pagina
-
+        MUDOU em 15/12/2026 (segunda parte do motor, D-1041): até aqui só o "Tirar
+        o fundo" vinha assim; os outros filtros eram aplicados aqui, na página sem
+        filtro (TelaConferir._imagem_sem_filtro), por uma conta mais simples
+        (core.pipeline.filtro_com_as_caixinhas, sem a marcação de gravura, sem o
+        "Só as letras"), e no livro sem "Limpar a folha" mostravam a página sem
+        filtro. Arriscado: voltar a filtrar aqui."""
         outro = self.combo_comparar.currentData()
-        pagina = self.projeto.paginas[self.conferir.indice_pagina]
-
-        if outro == TIRAR_FUNDO and self.projeto.limpar:
-            return self.conferir.previas.pegar_com_filtro(
-                self.conferir.indice_pagina, DPI_AMPLIADA, TIRAR_FUNDO)
-
-        # a pagina sem filtro, a mesma das figurinhas (D-699; quem gira e o
-        # preparar_metade, la: D1, 06/10/2026)
-        preparada = self.conferir._imagem_sem_filtro(DPI_AMPLIADA)
-        if preparada is None:
-            return None
-        if not self.projeto.limpar or outro == ORIGINAL:
-            return preparada
-        # "Limpar pontinhos" da pagina (06/10/2026): a escolha dela, com o DPI
-        # desta imagem (o pedido; o DPI do scan nao e lido aqui, entao o
-        # acerto dos PDFs de "72 DPI" vale pelo tamanho da pagina - ver
-        # core.pontinhos_scantailor.dpi_para_os_pontinhos)
-        # itens 2.9 e 2.11: as caixinhas desta pagina, pela mesma conta da
-        # pagina e dos cartoes (core.pipeline.filtro_com_as_caixinhas)
-        from core.pipeline import filtro_com_as_caixinhas
-
-        return filtro_com_as_caixinhas(
-            preparada, pagina, outro, DPI_AMPLIADA, pagina.forca_preto,
-            pagina.clareza_melhorar, pagina.intensidade_magico,
-            algoritmo_pb=pagina.algoritmo_preto_branco,
-            despeckle=pontinhos_da_pagina(self.projeto, pagina, preparada, DPI_AMPLIADA),
-        )
+        return self.conferir.previas.pegar_com_filtro(self.conferir.indice_pagina, DPI_AMPLIADA, outro)
 
     def _atualizar_rotulos(self) -> None:
         """Atualiza o texto de página/filtro/zoom e o estado dos botões < >."""

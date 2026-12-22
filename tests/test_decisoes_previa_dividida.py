@@ -36,19 +36,48 @@ from tests.test_decisoes_automatico_ver_como_fica import (  # noqa: E402,F401
     _abrir, _assentar, _esperar, _folha_crua, _imagens, _marcar, app, janela, pasta)
 
 
+def _folha_dupla_de_duas_paginas(tmp_path) -> None:
+    """O livro destes testes (o de tests/test_decisoes_automatico._livro: folha 0 dupla, folha 1
+    torta, folha 2 reta), mas com DUAS PÁGINAS DIFERENTES na folha dupla: a da direita tem um
+    título (um bloco preto) que a da esquerda não tem. Gravado onde _livro o procura
+    (tmp_path/"livro.pdf"), antes de _abrir: _livro só grava o seu se o arquivo não existe.
+
+    Por quê (motor da prévia, segunda parte; acerto aprovado pelo Samuel em 19/12/2026,
+    D-1081): a folha dupla de _livro tem a mesma página duas vezes. Desenhadas pequenas (a 180
+    por polegada) as duas metades saíam um ponto diferentes, e os testes que cobram "a outra
+    metade é outra página" passavam por acaso. Desenhadas como no PDF e diminuídas, saem iguais
+    ponto por ponto. Com duas páginas diferentes, o teste volta a provar o que diz: o ">" mostra
+    a OUTRA metade."""
+    from tests.test_decisoes_automatico import _pagina, _pdf
+
+    direita = _pagina()
+    direita[60:110, 160:440] = 25                      # o título que só a da direita tem
+    folha_dupla = np.concatenate([_pagina(), direita], axis=1)
+    _pdf(tmp_path / "livro.pdf", [folha_dupla, _pagina(giro=3.0), _pagina()])
+
+
 def _metades_do_rodar(janela) -> list[np.ndarray]:
-    """As duas páginas da folha 0 como o "Rodar" de verdade as desenha (já rodado), na
-    resolução da prévia e como saem na tela (a mesma conta da prévia)."""
+    """As duas páginas da folha 0 como o "Rodar" de verdade as desenha (já rodado), como saem
+    na tela (a mesma conta da prévia).
+
+    Usada só por test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas.
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado pelo Samuel em
+    19/12/2026, D-1081): cada página é desenhada como no PDF, na resolução dele, e diminuída
+    uma vez a DPI_DA_PREVIA pela conta do programa (core/motor_da_pagina.diminuir); antes era
+    desenhada a 180 por polegada."""
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_pagina
     from ui.automatico import DPI_DA_PREVIA
 
     projeto = janela.projeto
+    do_pdf = int(projeto.qualidade_dpi)
     doc = abrir_pdf(projeto.caminho_entrada)
     try:
         saida = []
         for pagina in [p for p in projeto.paginas_ativas if p.folha == 0]:
-            img, _ = renderizar_pagina(doc, projeto, pagina, dpi=DPI_DA_PREVIA)
+            img, _ = renderizar_pagina(doc, projeto, pagina, dpi=do_pdf)
+            img = diminuir(img, do_pdf, DPI_DA_PREVIA)
             saida.append(A.como_sai_na_tela(img, projeto, pagina, DPI_DA_PREVIA))
         return saida
     finally:
@@ -63,7 +92,9 @@ def test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas(j
     volta para a metade da direita. O contador é o da página como o livro vai sair ("página 1
     de 4", "2 de 4", "3 de 4"; D-617, 04/11: "com o dividir marcado o numero de pagina tem que
     corresponder com a pagina que está sendo passada"; até então não mudava nas duas metades).
-    O antes continua a folha inteira crua (D-577)."""
+    O antes continua a folha inteira crua (D-577). A folha dupla tem duas páginas diferentes
+    (_folha_dupla_de_duas_paginas)."""
+    _folha_dupla_de_duas_paginas(tmp_path)
     grande = _abrir(janela, app, tmp_path, pagina=0)
     painel = grande.antes_e_depois
     crua = _folha_crua(janela, 0)
@@ -125,7 +156,9 @@ def test_d614_desmarcar_dividir_volta_a_folha_inteira_e_um_passo_por_folha(janel
 
 def test_d614_tela_cheia_e_comparar_mostram_a_mesma_metade(janela, app, tmp_path):
     """O "tela cheia" e o "comparar" mostram o mesmo depois novo (D-614: "O "tela cheia" e o
-    "comparar" mostram o mesmo "depois" novo"): a metade, e o ">" de lá anda pelas páginas."""
+    "comparar" mostram o mesmo "depois" novo"): a metade, e o ">" de lá anda pelas páginas.
+    A folha dupla tem duas páginas diferentes (_folha_dupla_de_duas_paginas)."""
+    _folha_dupla_de_duas_paginas(tmp_path)
     grande = _abrir(janela, app, tmp_path, pagina=0)
     painel = grande.antes_e_depois
     _marcar(grande, {A.DIVIDIR})

@@ -1,0 +1,2 @@
+casos nas duas: 700 (antes 700, depois 700); paginas do PDF: 700; paginas do gabarito ou projetos: 12; casos com erro (o mesmo erro nas duas): 0
+DIFERENTES: 0

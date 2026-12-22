@@ -1,0 +1,2 @@
+casos nas duas: 1184 (antes 1184, depois 1184); paginas do PDF: 1184; paginas do gabarito ou projetos: 32; casos com erro (o mesmo erro nas duas): 0
+DIFERENTES: 0

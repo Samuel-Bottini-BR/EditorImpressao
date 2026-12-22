@@ -184,7 +184,14 @@ def test_a_pagina_da_tela_cheia_e_a_que_sai(conferir_original):  # noqa: F811
     jeito do ScanTailor, "Limpar a sujeira", "Reduzir cores"), a página grande
     é igual, ponto por ponto, à que o programa gera com essas opções
     (core.pipeline.renderizar_com_filtro) e à página depois de "Usar" (antes,
-    21/10, o ajuste mexido mostrava a página sem o "Só as letras")."""
+    21/10, o ajuste mexido mostrava a página sem o "Só as letras").
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): a tela cheia mostra a página do PDF
+    (desenhada na resolução do PDF) diminuída a DPI_DA_TELA_CHEIA, uma vez.
+    Por isso a página esperada é essa, e não mais um desenho a 150 por
+    polegada. A conta de diminuir é a do programa (core/motor_da_pagina.
+    diminuir); a comparação continua ponto por ponto."""
     from dataclasses import replace
 
     import numpy as np
@@ -192,6 +199,7 @@ def test_a_pagina_da_tela_cheia_e_a_que_sai(conferir_original):  # noqa: F811
     from core import pontinhos_scantailor as pontinhos
     from core import preto_e_branco_scantailor
     from core.filtros import PRETO_E_BRANCO
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_com_filtro, renderizar_pagina
     from ui.widgets.filtros_tela_cheia import DPI_DA_TELA_CHEIA
@@ -214,20 +222,23 @@ def test_a_pagina_da_tela_cheia_e_a_que_sai(conferir_original):  # noqa: F811
     assert vista is not None
     copia = replace(pagina, forca_preto=70, algoritmo_preto_branco=jeito, limpar_pontinhos=limpeza,
                     reduzir_cores=True, alertas=list(pagina.alertas))
+    do_pdf = int(tela.projeto.qualidade_dpi)
     doc = abrir_pdf(tela.projeto.caminho_entrada)
     try:
-        esperada, _ = renderizar_com_filtro(doc, tela.projeto, copia, PRETO_E_BRANCO, dpi=DPI_DA_TELA_CHEIA)
+        esperada, _ = renderizar_com_filtro(doc, tela.projeto, copia, PRETO_E_BRANCO, dpi=do_pdf)
     finally:
         doc.close()
+    esperada = diminuir(esperada, do_pdf, DPI_DA_TELA_CHEIA)
     assert np.array_equal(vista, esperada), "a tela cheia mostra outra página que a do filtro"
     dialogo.usar()
     assert (pagina.filtro, pagina.forca_preto, pagina.algoritmo_preto_branco, pagina.limpar_pontinhos,
             pagina.reduzir_cores) == (PRETO_E_BRANCO, 70, jeito, limpeza, True)
     doc = abrir_pdf(tela.projeto.caminho_entrada)
     try:
-        saiu, _ = renderizar_pagina(doc, tela.projeto, pagina, dpi=DPI_DA_TELA_CHEIA)
+        saiu, _ = renderizar_pagina(doc, tela.projeto, pagina, dpi=do_pdf)
     finally:
         doc.close()
+    saiu = diminuir(saiu, do_pdf, DPI_DA_TELA_CHEIA)
     assert np.array_equal(vista, saiu), "a página depois de Usar não é a que a tela cheia mostrou"
     # cada opção é uma ação do desfazer, como no painel
     for _ in range(5):
@@ -300,12 +311,19 @@ def test_ajuste_mexido_mostra_a_pagina_como_sai(conferir_original):  # noqa: F81
     "Só as letras", sem o "Reduzir cores" e o "Letra clara" da página), e não
     era a página que ia sair. Agora é a do mesmo caminho do PDF. Aqui a página
     tem "Reduzir cores" (marcado no painel) e o ajuste do Melhorar é mexido na
-    tela cheia. Falha no d285b48 (o código de antes desta mudança)."""
+    tela cheia. Falha no d285b48 (o código de antes desta mudança).
+
+    Desde o motor da prévia, segunda parte (D-1041, D-1045; acerto aprovado
+    pelo Samuel em 19/12/2026, D-1081): a página esperada é a do PDF
+    (desenhada na resolução do PDF) diminuída a DPI_DA_TELA_CHEIA pela conta
+    do programa (core/motor_da_pagina.diminuir), e não mais um desenho a 150
+    por polegada. Continua ponto por ponto."""
     from dataclasses import replace
 
     import numpy as np
 
     from core.filtros import MELHORAR
+    from core.motor_da_pagina import diminuir
     from core.pdf_io import abrir_pdf
     from core.pipeline import renderizar_com_filtro
     from ui.widgets.filtros_tela_cheia import DPI_DA_TELA_CHEIA
@@ -319,11 +337,13 @@ def test_ajuste_mexido_mostra_a_pagina_como_sai(conferir_original):  # noqa: F81
     dialogo._ajuste_mudou(80)
     vista = _esperar_a_imagem(dialogo, MELHORAR)
     assert vista is not None
+    do_pdf = int(tela.projeto.qualidade_dpi)
     doc = abrir_pdf(tela.projeto.caminho_entrada)
     try:
         esperada, _ = renderizar_com_filtro(doc, tela.projeto, replace(pagina, clareza_melhorar=80),
-                                            MELHORAR, dpi=DPI_DA_TELA_CHEIA)
+                                            MELHORAR, dpi=do_pdf)
     finally:
         doc.close()
+    esperada = diminuir(esperada, do_pdf, DPI_DA_TELA_CHEIA)
     assert vista.shape == esperada.shape and np.array_equal(vista, esperada),         "com o ajuste mexido, a tela cheia não mostra a página que vai sair"
     dialogo.reject()

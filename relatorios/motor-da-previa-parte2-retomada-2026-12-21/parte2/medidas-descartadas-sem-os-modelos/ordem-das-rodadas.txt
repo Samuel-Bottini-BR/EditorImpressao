@@ -1,0 +1,25 @@
+== filtro antes 1 15:04:22
+fim 0
+== filtro depois 1 15:10:42
+fim 0
+== automatico antes 1 15:14:35
+fim 0
+== automatico depois 1 15:16:57
+fim 0
+== filtro antes 2 15:20:17
+fim 0
+== filtro depois 2 15:26:14
+fim 0
+== automatico antes 2 15:29:45
+fim 0
+== automatico depois 2 15:31:44
+fim 0
+== filtro antes 3 15:34:48
+fim 0
+== filtro depois 3 15:40:57
+fim 0
+== automatico antes 3 15:46:01
+fim 0
+== automatico depois 3 15:48:10
+fim 0
+== tudo 15:51:36
