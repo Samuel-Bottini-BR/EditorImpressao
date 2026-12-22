@@ -1,17 +1,127 @@
-# ONDE-PAREI — Pesquisa: a tela das Margens do ScanTailor, comparada com a nossa
+# ONDE-PAREI — Pesquisa das Margens, complemento: a proposta 1 em cada lugar do programa
+
+Pesquisador, 22/12/2026. Ordem: `relatorios/pesquisa-margens-scantailor-2026-12-21/ORDEM-complemento.md` (aprovada pelo
+Samuel, D-1105; continua a ordem `relatorios/pesquisa-margens-scantailor-2026-12-21/ORDEM.md`). Cópia de trabalho:
+`D:\programas\EditorImpressao\.claude\worktrees\pesquisa-margens-complemento`, ramo
+`pesquisa-margens-complemento-2026-12-22`, commit de partida `dc45cc15`. Só pesquisa: nenhuma linha do programa muda.
+
+O ONDE-PAREI da pesquisa anterior (21/12) continua inteiro no fim deste arquivo, em "Pesquisa anterior".
+
+## Arquivos que vou mexer
+
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/ONDE-PAREI.md` (este)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.md` (novo)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.html` (novo)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.pdf` (novo)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/imagens/` (só arquivos novos: os prints de hoje e os desenhos)
+
+## Decisões que esta tarefa precisa cumprir
+
+- **D-1103** (22/12): "1- a proposta 1 e boa, mas tem que pensar como isso vai aparecer dentro do aplicativo e onde, por
+  exemplo, eu vou poder mexer nele no automatico? em tela grande? na area de trabalho? vou conseguir ver ele duas paginas
+  ?" · "1- sim, pode desenhar a proposta".
+- **D-1093** (21/12): "eu gostaria sim, mas isso teria que ser feito junto da arrumação do preview não mostrar as
+  margens, e lá no scan tailor quando vai botar as margens iguais aparecem alguma regua na propria tela mostrando como
+  ficaria ou tipo linhas guias?" (as Margens pelo código original do ScanTailor, com a opção de mudar só nas páginas
+  escolhidas).
+- **D-1094** (21/12): "estou falando que tem essas linhas guias, o que ajuda a visualização" · "não é só isso que tem se
+  você notar, tem as medidas do lado também [...]" · "ok".
+- **D-202**: usar o código original do ScanTailor, compilado e ligado ao programa, não uma tradução para Python.
+- **D-075**: "(a) As do ScanTailor (10 mm dos lados, 5 mm em cima e embaixo) - Mas eu vou conseguir alterar isso né?" ·
+  "Todas as páginas do tamanho da maior: Sim" · "se eu quiser redimensionar [...] vou conseguir né?"
+- **D-099**: "O programa deixa essa folha de fora sozinho, e avisa" + "precisamos de alternativa do que fazer com ela,
+  porque ela precisa ser impressa."
+- **D-329**: "Sim, a tela mostra igual ao que sai (recomendado)".
+- **D-484**: (escolha da gerente) as Margens iguais valem sempre para o livro todo; apoiada em D-002 (rodar no livro
+  todo, nas escolhidas, numa página).
+- **D-643**: "5- recomendado" (as "Margens iguais" vêm ligadas de fábrica).
+- **D-667**: "a pergunta é, quando eu mandei fazer, porque o gerente não fez em tudo?" · "Você devia ter mandado ele
+  mudar a ferramenta, se mudou a ferramenta, muda em todos os lugares."
+- **D-605**: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado".
+- **D-1017**: "qualquer duvida ele para e te avisa".
+
+## O que já está escolhido e testado aqui
+
+- `core/margens_scantailor.py`, conferido linha a linha por `tests/test_margens_scantailor.py`: margens de fábrica 10 mm
+  dos lados e 5 mm em cima e embaixo (D-075); a página muito maior fica fora da conta e avisa (D-099).
+- Com as margens ligadas, a tela mostra a página como sai no PDF (D-329).
+- "Margens iguais" ligadas de fábrica (D-643, decidida, ainda não feita).
+- As miniaturas iguais ao PDF (D-649, citada na pesquisa anterior).
+- Esta pesquisa não toca em nada disso: só lê, fotografa escondido e desenha.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF. O Samuel recebe o relatório `proposta-1` com, para cada lugar do programa (a área de
+trabalho, o painel Automático, a janela grande do Automático, a tela grande, "Uma página", "Duas lado a lado", as
+miniaturas e "Todas as páginas"), o print de hoje e o desenho de como a proposta 1 ficaria ali, e no fim as escolhas que
+ficam com ele.
+
+## Plano (copiado da ordem, mesmos números)
+
+1. **A imagem que faltou.** Abrir `imagens/nosso-01-cortar-caixinha-desligada.png` e escrever aqui, em "Complemento: a
+   imagem que faltou", o que ela mostra e se bate com o que o relatório `margens` diz dela. Parar se não bater.
+2. **Como o ScanTailor faz em cada lugar.** Ler no código da v1.2.1 como a etapa das Margens aparece na tela principal:
+   quantas páginas se veem ao mesmo tempo; o que as miniaturas mostram; como se aplica num livro todo, numa página ou nas
+   escolhidas; se há um jeito de rodar tudo de uma vez. Cada coisa com a fonte (arquivo e linha).
+3. **Os lugares do nosso programa.** A lista dos lugares onde a proposta 1 apareceria (área de trabalho, painel
+   Automático, janela grande do Automático, tela grande, "Uma página", "Duas lado a lado", miniaturas, "Todas as
+   páginas"), cada um com a função do nosso código e um print de hoje, escondido, num livro de teste já dividido e com as
+   Margens iguais ligadas, aberto e conferido.
+4. **Os desenhos.** Para cada lugar do item 3, um desenho da proposta 1 ali, no modelo do girar (azul "hoje", verde "com a
+   proposta 1", as mesmas páginas, o que olhar em vermelho), com uma frase do que o Kaique vê e pode mexer. Onde houver
+   mais de um jeito, desenhar os jeitos e dizer qual sugiro. Abrir cada desenho.
+5. **O relatório e a entrega.** `proposta-1` nos três formatos com `relatorio.gravar`; este ONDE-PAREI com o formulário.
+
+## Andamento
+
+- [x] Item 1 — feito (abaixo).
+- [ ] Item 2
+- [ ] Item 3
+- [ ] Item 4
+- [ ] Item 5
+
+---
+
+## Complemento: a imagem que faltou
+
+Aberta em 22/12/2026 com a ferramenta de ler arquivo: `imagens/nosso-01-cortar-caixinha-desligada.png` (1600 × 900).
+
+**O que ela mostra.** O programa com a ferramenta **Cortar** escolhida (o título no alto diz "Cortar as bordas"; o botão
+do Cortar está aceso na barra da esquerda). A página grande é a **página 12 de 16** do "Na escola de Jesus" (a do Alfa e
+Ômega), em "Uma página", com o retângulo verde de corte em volta da folha inteira e as alças nos cantos e no meio dos
+lados. Embaixo: a faixa azul "Livro novo: ainda não passou pelo automático." com "Rodar o automático..." e "agora não"; a
+faixa "Vou cortar a borda sozinho. Arraste o retângulo se quiser mudar." com "está certo"; a tira de páginas 1 a 16, com
+a 12 marcada; e a barra de baixo com "página 12 de 16", "Uma página" aceso, "Duas lado a lado", "antes / depois",
+"marcações" e "100%". No painel da direita ("Propriedades — Cortar as bordas"): "Girar a folha", "Esta página", "Só nesta
+página", "Ao arrastar" e, no fim, o quadro laranja **"JÁ FEITO NO LIVRO TODO"**, com "Cortar a beirada da folha vizinha:
+não", "Cortar seguindo o conteúdo (como o ScanTailor): não", "Página dentro da borda preta: não", a caixinha **"Margens
+iguais" desmarcada** e o botão **"mudar no Automático..."**.
+
+**Bate com o relatório `margens`?** Sim. O relatório diz (item 2 do ONDE-PAREI anterior e o texto "Do que se trata") que
+a caixinha "Margens iguais" fica "no fim do painel da ferramenta Cortar", na parte "Já feito no livro todo", com
+"mudar no Automático...", e que no print 01 ela está desmarcada; e (item 3, linha 27, e "Como cumpri", D-643) que a
+caixinha vem desligada de fábrica. É o que a imagem mostra. O livro foi aberto do zero, então a caixinha desmarcada é o
+estado de fábrica de hoje (a D-643, que manda vir ligada, ainda não está feita).
+
+# Pesquisa anterior (21/12/2026), guardada como estava
+
+(Abaixo, o ONDE-PAREI da pesquisa anterior, sem mudar o texto; só os títulos desceram um nível para não se
+confundirem com o formulário do complemento, que está acima.)
+
+### ONDE-PAREI — Pesquisa: a tela das Margens do ScanTailor, comparada com a nossa
 
 Pesquisador, 21/12/2026. Ordem: `relatorios/pesquisa-margens-scantailor-2026-12-21/ORDEM.md` (no ramo
 `obra-2026-10-26`, commit `558c0f6c`; a cópia deste ramo nasceu em `925f2b1a`, antes da ordem). Cópia de trabalho:
 `D:\programas\EditorImpressao\.claude\worktrees\pesquisa-margens-scantailor-2026-12-21`, ramo
 `pesquisa-margens-scantailor-2026-12-21`. Só pesquisa: nenhuma linha do programa muda.
 
-## Arquivos que vou mexer
+### Arquivos que vou mexer
 
 - `relatorios/pesquisa-margens-scantailor-2026-12-21/ONDE-PAREI.md` (este)
 - `relatorios/pesquisa-margens-scantailor-2026-12-21/margens.md`, `.html`, `.pdf` (o relatório, por `relatorio.gravar`)
 - `relatorios/pesquisa-margens-scantailor-2026-12-21/imagens/` (prints da nossa tela, feitos escondidos, e os desenhos)
 
-## Decisões que esta tarefa precisa cumprir
+### Decisões que esta tarefa precisa cumprir
 
 - **D-1094** (21/12): "estou falando que tem essas linhas guias, o que ajuda a visualização" · "não é só isso que tem se
   você notar, tem as medidas do lado também, você não consegue abrir o programa escondigo e ver como funciona e aparece e
@@ -31,7 +141,7 @@ Pesquisador, 21/12/2026. Ordem: `relatorios/pesquisa-margens-scantailor-2026-12-
 - **D-605**: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado".
 - **D-1017**: "qualquer duvida ele para e te avisa".
 
-## O que já está escolhido e testado aqui
+### O que já está escolhido e testado aqui
 
 - `core/margens_scantailor.py`, conferido linha a linha por `tests/test_margens_scantailor.py`: margens de fábrica 10 mm
   dos lados e 5 mm em cima e embaixo (D-075); a página muito maior fica fora da conta e avisa (D-099).
@@ -39,12 +149,12 @@ Pesquisador, 21/12/2026. Ordem: `relatorios/pesquisa-margens-scantailor-2026-12-
 - "Margens iguais" ligadas de fábrica (D-643, decidida, ainda não feita).
 - Esta pesquisa não toca em nada disso: só lê e propõe.
 
-## Como fica para quem usa e no livro
+### Como fica para quem usa e no livro
 
 Nada muda no programa nem no PDF. O Samuel recebe um relatório com o que a tela das Margens do ScanTailor tem, o que a
 nossa tem, e duas ou três propostas com desenho para ele escolher.
 
-## Plano (copiado da ordem, mesmos números)
+### Plano (copiado da ordem, mesmos números)
 
 1. **O ScanTailor.** Ler no GitHub a etapa page_layout da v1.2.1 inteira; lista de tudo o que a tela mostra e faz (o que
    a pessoa vê, o que acontece quando mexe, a fonte). Pronto quando a lista está aqui, com a fonte em cada linha.
@@ -56,7 +166,7 @@ nossa tem, e duas ou três propostas com desenho para ele escolher.
    muda para o Kaique, onde usa o código original (D-1093, D-202) e o que fica igual (D-075, D-099, D-329).
 5. **O relatório e a entrega.** `margens` nos três formatos com `relatorio.gravar`; este ONDE-PAREI com o formulário.
 
-## Andamento
+### Andamento
 
 - [x] Item 1 — feito (abaixo).
 - [x] Item 2 — feito (abaixo).
@@ -66,7 +176,7 @@ nossa tem, e duas ou três propostas com desenho para ele escolher.
 
 ---
 
-## Item 1 — O ScanTailor: tudo o que a tela das Margens mostra e faz
+### Item 1 — O ScanTailor: tudo o que a tela das Margens mostra e faz
 
 **Fontes.** Lido no GitHub, ScanTailor Advanced **v1.2.1**, commit `5eaac1884cdcabb6514bd632114f688631bd8dbc` (tag
 `v1.2.1` confere com esse commit: `gh api repos/ScanTailor-Advanced/scantailor-advanced/tags`). Arquivos de
@@ -76,7 +186,7 @@ ST = `Settings.cpp`, UT = `Utils.cpp`, TH = `Thumbnail.cpp`, FI = `Filter.cpp`, 
 `src/app/StatusBarPanel.cpp`, `src/core/interaction/ObjectDragHandler.cpp`. Licença de tudo: **GPL-3** (cabeçalho
 "Use of this source code is governed by the GNU GPLv3 license" em cada arquivo lido).
 
-### Achado importante: o print do Samuel é da versão antiga (2019), não da v1.2.1
+#### Achado importante: o print do Samuel é da versão antiga (2019), não da v1.2.1
 
 O ScanTailor instalado no PC do Samuel é o **2019.8.16** (já registrado em `docs/pesquisa/fase1-1.2-scantailor.md`,
 linha 21). Conferi o código dessa versão na cópia local
@@ -96,7 +206,7 @@ coisas. As diferenças que se veem na tela:
 O resto (desenho na página, medidas, cadeados, Auto Margins, nove botões, "Apply To...", tamanho embaixo) é igual nas
 duas. **Não há print da v1.2.1**: o que é só da v1.2.1 está descrito pelo código, sem print (ressalva).
 
-### Correção ao que a ordem dizia das cores
+#### Correção ao que a ordem dizia das cores
 
 A ordem diz "azul quando a página acompanha o tamanho das outras, roxa quando não acompanha". **O código diz o
 contrário:** quando o "Match size with other pages" está **desligado** (alinhamento nulo), a cor é **azul**
@@ -105,7 +215,7 @@ transparência 40, linha `#be5bec`). Fonte: IV 235-244 (comentário no código: 
 cor diferente "para distinguir as páginas seguras das que podem dar problema"); igual nas miniaturas, TH 52-63. O print
 do Samuel, com o "Match size" marcado, está roxo — confere com o código.
 
-### A lista (o que a pessoa vê · o que acontece quando mexe · fonte)
+#### A lista (o que a pessoa vê · o que acontece quando mexe · fonte)
 
 **A. Na página grande (o desenho por cima da imagem)**
 
@@ -214,7 +324,7 @@ usam a mesma conta.
 
 ---
 
-## Item 2 — A nossa: onde as margens aparecem ou se escolhem
+### Item 2 — A nossa: onde as margens aparecem ou se escolhem
 
 **Como os prints foram feitos.** Programa de verdade desta cópia (commit de partida `925f2b1a`), escondido
 (`QT_QPA_PLATFORM=offscreen`, com `QT_QPA_FONTDIR=C:/Windows/Fonts` para as letras saírem), janela 1600 × 900, pasta de
@@ -263,7 +373,7 @@ margens (o defeito já registrado, que a D-1093 manda consertar junto).
 
 ---
 
-## Item 3 — A comparação: o ScanTailor tem / o nosso tem / falta
+### Item 3 — A comparação: o ScanTailor tem / o nosso tem / falta
 
 Os números são os da lista do item 1. "Nosso" = o programa desta cópia (`925f2b1a`), conferido nos prints do item 2 e no
 código citado lá.
@@ -309,7 +419,7 @@ código citado lá.
 
 ---
 
-## Item 4 — As propostas (só propostas: nenhuma "vai ser feita"; quem escolhe é o Samuel)
+### Item 4 — As propostas (só propostas: nenhuma "vai ser feita"; quem escolhe é o Samuel)
 
 Desenhos em `imagens/` (feitos com a página 12 de verdade do "Na escola de Jesus", **são desenhos, não o programa**):
 `resumo-propostas.png` (a mesma página, no mesmo enquadramento: hoje e as três propostas),
@@ -339,7 +449,7 @@ livro (4 mm dos lados, 6 mm em cima e embaixo), por isso aparecem "14" e "11".
   a margem do livro em todas as páginas [dedução].
 - A D-643 (a caixinha vir ligada de fábrica) não muda com nenhuma.
 
-### Proposta 1 — igual ao ScanTailor (a mais parecida)
+#### Proposta 1 — igual ao ScanTailor (a mais parecida)
 - **Desenho:** `imagens/proposta-1-como-o-scantailor.png`.
 - **O que o Kaique vê:** uma ferramenta nova "Margens" na barra da esquerda. A página com a margem **pintada de roxo
   claro**, uma linha cheia em volta do impresso, outra na margem fixa, a borda da folha tracejada, e as linhas de apoio
@@ -353,7 +463,7 @@ livro (4 mm dos lados, 6 mm em cima e embaixo), por isso aparecem "14" e "11".
   "Auto Margins" (hoje deixado "para depois"), nove botões no lugar das duas listas. É a maior das três.
 - **De onde veio:** a tela da etapa Margens do ScanTailor (item 1 inteiro), refeita; as contas, código original.
 
-### Proposta 2 — no Mover, com a margem que se puxa (meio-termo)
+#### Proposta 2 — no Mover, com a margem que se puxa (meio-termo)
 - **Desenho:** `imagens/proposta-2-no-mover.png`.
 - **O que o Kaique vê:** a ferramenta Mover de hoje (que já mostra a página com as margens, a área branca e as linhas de
   apoio iguais às do ScanTailor) ganha a margem **pintada** (só ali), a **medida escrita em cada lado** ("11 mm", "14"),
@@ -369,7 +479,7 @@ livro (4 mm dos lados, 6 mm em cima e embaixo), por isso aparecem "14" e "11".
 - **De onde veio:** o desenho na página e o puxar vêm do ScanTailor (itens 1 a 4, 13, 14, 16, 24); o resto é o nosso
   Mover de hoje.
 
-### Proposta 3 — só mostrar (a mais simples)
+#### Proposta 3 — só mostrar (a mais simples)
 - **Desenho:** `imagens/proposta-3-so-mostrar.png`.
 - **O que o Kaique vê:** a página como sai (margem branca, como hoje), com uma linha tracejada verde em volta do
   impresso e **as medidas escritas do lado de fora** (régua: "11", "14"), ligadas por uma caixinha "Mostrar as medidas na
@@ -387,9 +497,9 @@ guias", "as medidas do lado", "só em páginas escolhidas") e não cria ferramen
 
 ---
 
-# Entrega (formulário)
+### Entrega (formulário)
 
-## A causa, a regra e todos os caminhos
+### A causa, a regra e todos os caminhos
 
 Não é conserto: é pesquisa. **A regra das margens hoje** mora num lugar só, `core/margens_scantailor.py` (tradução para
 Python das contas do ScanTailor), e todos os caminhos que mostram a página como sai passam por
@@ -401,7 +511,7 @@ conta é a vista da Mão e das ferramentas de marcar (o defeito já conhecido). 
 `Utils.cpp` (`calcSoftMarginsMM`, `calcPageRectPhys`, `calcMarginsMM`) e `Settings.cpp` (tamanho do livro), e a tela, as
 miniaturas e a saída chamam as mesmas funções (item 1, fim).
 
-## O que li da peça de fora e onde
+### O que li da peça de fora e onde
 
 - ScanTailor Advanced **v1.2.1**, commit `5eaac1884cdcabb6514bd632114f688631bd8dbc`, pelo GitHub
   (`https://raw.githubusercontent.com/ScanTailor-Advanced/scantailor-advanced/5eaac18.../src/core/filters/page_layout/*`
@@ -414,13 +524,13 @@ miniaturas e a saída chamam as mesmas funções (item 1, fim).
 - `docs/pesquisa/fase2-mapa-scantailor.md` (linhas 14, 38, 184-188) e `docs/pesquisa/fase1-1.2-scantailor.md` (linha 21).
 - Licença: GPL-3 em todos os arquivos lidos (cabeçalho de cada um).
 
-## O que foi feito
+### O que foi feito
 
 Li a etapa Margens do ScanTailor (v1.2.1, e a 2019 do print do Samuel), listei as 27 coisas que a tela mostra e faz com a
 fonte de cada uma, achei e fotografei escondido os lugares das margens no nosso programa, montei a tabela "tem / tem /
 falta" e três propostas com desenho; o relatório `margens` saiu nos três formatos.
 
-## Arquivos criados ou alterados
+### Arquivos criados ou alterados
 
 - `relatorios/pesquisa-margens-scantailor-2026-12-21/ONDE-PAREI.md`
 - `relatorios/pesquisa-margens-scantailor-2026-12-21/margens.md`, `margens.html`, `margens.pdf`
@@ -430,7 +540,7 @@ falta" e três propostas com desenho; o relatório `margens` saiu nos três form
 - Fora do projeto (só pastas temporárias do scratchpad, criadas por mim): `trab_margens`, `trab_margens2` (dados e
   projetos dos prints) e duas imagens de conferência do PDF. Nada fora do projeto foi apagado.
 
-## Como cumpri cada uma
+### Como cumpri cada uma
 
 - **D-1094** ("tem essas linhas guias", "tem as medidas do lado também", "abrir o programa escondido e ver como funciona e
   aparece e fazer uma pesquisa"): li o código da tela inteira (item 1: as linhas, as guias, as medidas e os cadeados, o
@@ -449,16 +559,16 @@ falta" e três propostas com desenho; o relatório `margens` saiu nos três form
 - **D-1017**: não houve dúvida que parasse o trabalho; as diferenças entre a ordem e o código (as cores trocadas, o print
   ser da versão 2019) foram escritas, não decididas.
 
-## Testes
+### Testes
 
 Nenhuma linha do programa mudou; a prova pedida na ordem é de **texto** (cada frase com a fonte). A rodada do GitHub
 deste ramo: **50906860361**, sobre o commit `00fe011c`: **passou** (as 5 partes da suíte, os botões e prints da janela real, o porteiro e o resumo, todos "success"). https://github.com/Samuel-Bottini-BR/EditorImpressao/actions/runs/50906860361
 
-## Testes com peça de mentira
+### Testes com peça de mentira
 
 Nenhum: não escrevi nem rodei teste; os prints foram do programa de verdade, escondido.
 
-## Caminho e função
+### Caminho e função
 
 Ver a tabela do item 2 ("Lugar | ... | Função | Print"). Resumo: Cortar → `_montar_aba_bordas`/`_mudar_margens_iguais`;
 painel Automático → `PainelAutomatico`; janela grande → `PainelDeOpcoes._opcoes_margens`; "Duas lado a lado", miniaturas,
@@ -466,12 +576,12 @@ cartões, "antes / depois" → `_como_sai_no_pdf` → `compor_como_no_pdf`; Move
 → `margens_na_tela`; PDF → `processar` → `medir_o_livro_para_as_margens` → `_por_as_margens` → `compor_com_margens`;
 Mão "Uma página" → não passa pela conta das margens (o defeito conhecido).
 
-## Máquina ou olho
+### Máquina ou olho
 
 Máquina: nada. Olho: os prints (abertos e conferidos um por um) e os desenhos das propostas; a escolha da proposta é do
 Samuel.
 
-## Ressalvas
+### Ressalvas
 
 - **A ordem trocava as cores:** o código diz roxo = a página iguala às outras; azul = não iguala (`ImageView.cpp`
   235-244). Escrevi como está no código.
@@ -488,17 +598,17 @@ Samuel.
 - O `margens.pdf` tem 39 MB (as imagens entram em tamanho cheio).
 - A proposta 2 precisa separar a linha da margem das alças de canto do Mover (que hoje mudam o tamanho do impresso).
 
-## Ideias e bugs
+### Ideias e bugs
 
 - Nenhum bug novo. O defeito da Mão sem margem já está registrado (conferência com o mouse de 15/12).
 - Ideia (só se o Samuel quiser): a marca na miniatura da página que destoa (no ScanTailor existe; é o item 2.15 do
   plano) e ordenar as miniaturas por largura, altura ou desvio.
 
-## Perguntas para o Samuel
+### Perguntas para o Samuel
 
 Nenhuma: o trabalho não parou em dúvida. A escolha entre as três propostas está no relatório, em "O que você escolhe",
 para a gerente levar.
 
-## Commit
+### Commit
 
 `00fe011c` (item 5, a entrega; rodada 50906860361 passou). Os itens: `390578ae` (1), `3af846ce` (2), `fcbc5ec7` (3), `81aa57a8` (4), `00fe011c` (5). Este preenchimento vai num commit só de texto depois.
