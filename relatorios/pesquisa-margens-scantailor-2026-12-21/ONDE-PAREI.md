@@ -280,8 +280,9 @@ dois; o relatório `proposta-1` saiu nos três formatos.
 ## Testes
 
 Nenhuma linha do programa mudou; a prova pedida é de **texto e print** (as fontes de cada frase do ScanTailor no item 2;
-cada print aberto no item 3; cada desenho aberto no item 4). A rodada do GitHub deste ramo está anotada abaixo, em
-"Commit", depois de disparada sobre a ponta do ramo.
+cada print aberto no item 3; cada desenho aberto no item 4). A rodada do GitHub deste ramo: **51167812060**, sobre o
+commit `13ff3a15` (item 5): **passou** (as 5 partes da suíte, os botões e prints da janela real, o porteiro e o resumo,
+todos "success"). https://github.com/Samuel-Bottini-BR/EditorImpressao/actions/runs/51167812060
 
 ## Testes com peça de mentira
 
@@ -336,8 +337,8 @@ escolhe", para a gerente levar.
 
 ## Commit
 
-Itens: `e3c85248` (1), `bf355772` (2), `0a651713` (3), `c70c6913` (4); o item 5 e a rodada do GitHub vão no commit
-seguinte (anotados abaixo quando a rodada terminar).
+`13ff3a15` (item 5, a entrega; rodada 51167812060 passou). Os itens: `e3c85248` (1), `bf355772` (2), `0a651713` (3),
+`c70c6913` (4), `13ff3a15` (5); depois, só texto do ONDE-PAREI (`d85e62af`, a seção Pedido, e este preenchimento).
 
 ---
 
