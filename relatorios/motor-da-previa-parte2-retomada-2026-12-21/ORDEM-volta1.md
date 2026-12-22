@@ -8,7 +8,7 @@ foi recusada pela trava por dois motivos:
    que não têm como ter teste. Não se conserta aqui, porque a ordem aprovada não muda (D-956). A ordem fica como parada (D-1102), e
    esta volta continua dela.
 
-**Nesta volta, o mesmo agente abre as 14 fotos. Nada do programa muda.**
+**Nesta volta, um agente novo abre as 14 fotos. Nada do programa muda.** O agente da ordem continuada acabou com a conversa de 21/12 e não pode ser retomado; o novo parte do ONDE-PAREI e do ramo dela (D-1001).
 
 ## Continua a ordem
 `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM.md`
@@ -106,7 +106,7 @@ Curta: a gerente confere que as 14 linhas estão no ONDE-PAREI e roda a entrega 
   2. **Entregar.**
      Faça: o formulário da entrega no ONDE-PAREI, com "Perguntas para o Samuel" vazia.
      Está pronto quando: o commit está feito e enviado.
-- **Resumo:** o mesmo agente abre, uma por uma, as 14 fotos que não tinha aberto e escreve o que cada uma mostra. Nada do
+- **Resumo:** um agente novo abre, uma por uma, as 14 fotos que o agente anterior não abriu e escreve o que cada uma mostra. Nada do
   programa muda.
 - **Sim do Samuel:** D-1102
 

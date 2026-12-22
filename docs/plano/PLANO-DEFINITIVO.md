@@ -1142,3 +1142,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 21/12/2026 | **Aprovada a ordem da edição de um livro de cada autor da planilha de Lúlio e Mário Ferreira (D-1099).** Ele: "eu aprovo, mas não entendi a questão de não ter teste" | chat | Samuel |
 | 21/12/2026 | **Na ordem da edição, a pasta de rascunho passa a ser "saida_teste/", e o agente é aberto (D-1100).** Ele: "pode]" | chat | Samuel |
 | 21/12/2026 | **A gerente escreve a ordem da volta 1 da segunda parte da prévia (abrir as 14 fotos), para ele aprovar (D-1101).** Ele: "pode só não lembro o pq tem que fazer isso" | chat | Samuel |
+| 22/12/2026 | **Aprovada a volta 1 da segunda parte da prévia, com um agente novo abrindo as 14 fotos do Siebmacher 9 e do Marial 7; a ordem anterior fica como parada (D-1102).** Ele: "ok, eu aprovo" | chat | Samuel |
