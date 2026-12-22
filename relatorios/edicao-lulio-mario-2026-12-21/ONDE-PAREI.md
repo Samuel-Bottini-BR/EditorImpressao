@@ -151,8 +151,8 @@ Nesta pasta (`relatorios/edicao-lulio-mario-2026-12-21/`): `estudo`, `tipos-de-p
 
 ## Testes
 
-Nenhum arquivo do programa mudou; não rodei testes do programa no PC. Rodada do GitHub no ramo: **50950281387** (ver o
-resultado abaixo, em "Commit"). Os ganchos de commit rodaram o porteiro e a trava dos donos em cada commit (42 passaram,
+Nenhum arquivo do programa mudou; não rodei testes do programa no PC. Rodada do GitHub no ramo: **50950281387, passou**
+(as 5 partes da suíte, o porteiro e os botões e prints da janela real; a velocidade não roda, nada de `core/` mudou). Os ganchos de commit rodaram o porteiro e a trava dos donos em cada commit (42 passaram,
 3 pulados).
 
 ## Testes com peça de mentira
@@ -222,4 +222,5 @@ Não houve pergunta.
 
 ## Commit
 
-Ver o último commit do ramo `edicao-lulio-mario-2026-12-21` (o "Item 7 do plano").
+`a17bfcd8` (Item 7 do plano) e este, com o resultado da rodada do GitHub. Commits dos itens: 1 `e2c0c160`, 2 `e0b89641`,
+3 `a4fce660`, 4 `3f081052`, 5 `e086adc8`, 6 `af0b2a31`, 7 `a17bfcd8`.
