@@ -22,7 +22,7 @@ Estas notas fazem o papel do ONDE-PAREI (o limite de uso pode derrubar o agente)
 - [x] 1. Preparar: rodar `tests/test_motor_da_previa_parte2.py` sozinho; a lista dos 23 com o grupo.
 - [x] 2. Os 23 testes, um por um.
 - [x] 3. Os lugares da tela.
-- [ ] 4. O que está ao redor.
+- [x] 4. O que está ao redor.
 - [ ] 5. O relatório.
 
 ## Item 1: preparar
@@ -188,3 +188,35 @@ em preto e branco, o arredonda para preto; a tela mostra o cinza. Isso é do jei
 mudou (o PDF é igual ao de antes), e vale também para a página grande da primeira parte. No Siebmacher 9, com as
 "Margens iguais", a diferença só nos contornos, já anotada. A tela cheia do caderno (lugar 15) não foi fotografada
 (mostra a mesma imagem do 14).
+
+## Item 4: o que está ao redor
+
+**A lista ao redor da ordem** (`ao-redor-dfdc6e19.txt`) está vazia: ela foi calculada contra `ffd78ff4` (a partida da
+volta 1, que só mudou o ONDE-PAREI). A ferramenta (`python -m regras_dos_agentes testes-afetados --partida 85fd74e6`)
+rodada por mim contra a versão de teste não terminou em mais de uma hora; parei o meu processo dela (TaskStop; nenhum
+processo dela ficou vivo). Usei a minha lista: os arquivos de teste de cada tela e peça que a segunda parte tocou
+(`ui/tarefas`, `ui/tela_conferir`, `ui/tela_ampliada`, `ui/widgets/filtros_tela_cheia`, `ui/widgets/folhas_do_caderno`,
+`ui/automatico`, `core/automatico`, `core/pipeline`).
+
+| o que | resultado |
+|---|---|
+| os 23 arquivos de teste das telas tocadas, no PC, um por vez (`item4-testes-no-pc.txt`) | todos passam (o `test_decisoes_caderno_tela_grande` com 1 pulado, como antes); `test_motor_da_previa_parte2` no item 1: 30 passam |
+| a rodada inteira do GitHub da entrega, 51160323212 (lida, não refeita) | ramo da volta 1 no `5e285bc7` (de lá até `dfdc6e19` só o ONDE-PAREI mudou): 330 arquivos, 7.447 passaram, 0 falharam, 0 erros, 155 pulados; porteiro e botões passaram |
+| a rodada 50924197991 (lida) | "Falha na partida" passou (os testes "tem que barrar" falham na partida `62d3f5cc`) |
+| testes antigos que não mudaram, mas usam peças que o programa deixou de usar (`pedir_cartoes`, `_TarefaCartoes`, `_imagem_sem_filtro`): defeito posto no caminho que o programa USA hoje (`item4-ao-redor-mutacoes.txt`, `item4-ao-redor-mutacoes2.txt`) | o giro da folha nos cartões: pego por `test_girar_cartoes_e_previas::test_d1_os_cartoes_ficam...` e `test_d1_o_comparar...`; a "Letra clara em fundo escuro" nos cartões: pega por `test_motor_da_previa_parte2::...lugar_6...` (o `test_cartoes_seguem_as_caixinhas`, que olha `pedir_cartoes`, não pega); **as figurinhas, os cartões e o comparar partindo da folha como veio (contra a D-699): ninguém pega** |
+
+**O achado (D-994, D-605):** `tests/test_decisoes_fundo_tirado.py::test_d699_as_figurinhas_e_o_comparar_partem_da_pagina_sem_o_fundo`
+(a prova da D-699) olha `TelaConferir._imagem_sem_filtro` (linhas 431 a 438), que, desde esta segunda parte, as
+figurinhas e o comparar não usam mais (eles vêm de `GerenciadorPrevias.pegar_com_filtro` → `_TarefaPrevia`). Prova:
+- defeito posto (`ui/tarefas.py`, `_TarefaPrevia._desenhar`, ramo COM_FILTRO: a cópia desenhada com
+  `fundo_tirado=False, filtro='original'`, isto é, partindo da folha como veio): passam todos os testes de
+  `test_decisoes_fundo_tirado` (21), `test_tirar_fundo_no_programa` (54), `test_so_neste_pedaco_no_tirar_o_fundo` (8),
+  `test_graves_d648_cartoes_da_tela_cheia` (2) e `test_motor_da_previa_parte2` (30);
+- a sonda `sonda_fundo.py` (rodada só na cópia, por `sonda.py`; saída `item4-sonda-fundo.txt`): sem defeito, o cartão
+  Original de verdade sai com o papel branco (passa); com o defeito, sai com o papel amarelado do PDF (falha:
+  "o cartão Original mostra o papel velho").
+- antes desta mudança (`85fd74e6`), as figurinhas e o comparar vinham de `_imagem_sem_filtro`, então aquele teste
+  protegia o caminho de verdade. Não é escolha do agente: a ordem dele mandava deixar a peça que um teste antigo ainda
+  chamasse e anotar em "Ideias e bugs" (ele anotou; não disse que o teste deixou de proteger).
+- Primeira tentativa (só `fundo_tirado=False`) não mostrou o defeito: com a página no "Tirar o fundo", a regra do fundo
+  olha também o filtro. Registrada em `item4-ao-redor-mutacoes.txt` (AR-fundo) e na primeira rodada da sonda.
