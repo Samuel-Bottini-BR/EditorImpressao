@@ -75,7 +75,7 @@ ficam com ele.
 ## Andamento
 
 - [x] Item 1 — feito (abaixo).
-- [ ] Item 2
+- [x] Item 2 — feito (abaixo, "Complemento, item 2").
 - [ ] Item 3
 - [ ] Item 4
 - [ ] Item 5
@@ -102,6 +102,44 @@ a caixinha "Margens iguais" fica "no fim do painel da ferramenta Cortar", na par
 "mudar no Automático...", e que no print 01 ela está desmarcada; e (item 3, linha 27, e "Como cumpri", D-643) que a
 caixinha vem desligada de fábrica. É o que a imagem mostra. O livro foi aberto do zero, então a caixinha desmarcada é o
 estado de fábrica de hoje (a D-643, que manda vir ligada, ainda não está feita).
+
+## Complemento, item 2: como o ScanTailor mostra as Margens em cada lugar da janela
+
+**Fontes.** ScanTailor Advanced **v1.2.1**, commit `5eaac1884cdcabb6514bd632114f688631bd8dbc`, baixado do GitHub
+(`raw.githubusercontent.com/ScanTailor-Advanced/scantailor-advanced/<commit>/...`) para uma pasta temporária, só lendo.
+Abreviações: MW = `src/app/MainWindow.cpp`, MWui = `src/app/MainWindow.ui`, TS = `src/app/ThumbnailSequence.cpp`,
+SLV = `src/core/StageListView.cpp`, DPui = `src/app/DefaultParamsDialog.ui`, e da pasta
+`src/core/filters/page_layout/`: FI = `Filter.cpp`, TA = `Task.cpp`, CDT = `CacheDrivenTask.cpp`, TH = `Thumbnail.cpp`,
+OW = `OptionsWidget.cpp`, AMD = `ApplyMarginsDialog.cpp`, UT = `Utils.cpp`. Licença de todos: GPL-3 (cabeçalho de cada
+arquivo). "[dedução]" marca o que não está escrito no código e eu concluí.
+
+**A janela.** O ScanTailor tem uma janela só: a lista das etapas à esquerda ("Filters", com o painel de opções da etapa
+embaixo dela), a página grande no meio e as miniaturas à direita ("Thumbnails"). As duas laterais podem ser soltas e
+arrastadas para fora (MWui 112-121 e 953-967: `DockWidgetFloatable|DockWidgetMovable`). O painel da etapa Margens entra
+no lugar das opções (MW 682-715, `setOptionsWidget`).
+
+| # | Pergunta | O que o ScanTailor faz | Fonte |
+|---|---|---|---|
+| S1 | Quantas páginas se veem ao mesmo tempo, grandes? | **Uma só.** Na etapa Margens, cada página já dividida é uma página à parte (a etapa trabalha "por página", não "por folha") e a área do meio mostra **a página da vez**: o programa cria uma tela de margens para uma página e a põe no meio. | FI 47-49 (`getView` = `PAGE_VIEW`); TA 139-141 (uma `ImageView` com `m_pageId`); MW 142-143 (a área do meio é uma pilha com uma tela por vez) |
+| S2 | Há um jeito de ver duas páginas lado a lado na etapa Margens? | **Não achei.** Nenhuma opção de ver duas páginas grandes juntas. O "Reverse two-page spread order" do menu Tools só troca a ordem esquerda/direita da folha dividida (livros japoneses), não mostra duas. | MWui 1274-1279; MW 311, 1057 [a ausência é dedução: procurei "spread", "two", "facing" no MW e no MWui] |
+| S3 | Tela cheia / janela grande? | **Não achei.** O MW não tem tela cheia. O que existe: soltar as laterais (miniaturas e etapas) para a página do meio ocupar mais. | MW (sem "FullScreen"); MWui 112-121, 953-967 |
+| S4 | O que as miniaturas mostram na etapa Margens? | Cada página **pintada como a página grande**: a faixa roxa (página que iguala ao livro) ou azul (página que não iguala) e as linhas. A página ainda não calculada nessa etapa aparece com **um ponto de interrogação** por cima (como as 13, 14 e 15 do seu print). A página que destoa das outras ganha uma marca. | TH 29-97 (cores TH 52-63); CDT 31-37 (`IncompleteThumbnail`, a interrogação); CDT 56-63 (a marca do desvio) |
+| S5 | Como se veem as miniaturas? | Numa coluna ou em várias (botão "Single/multi column display"), maiores ou menores (Ctrl++ / Ctrl+-), em ordem natural ou pela largura, altura ou desvio, e um botão "Highlight deviation" para realçar as que destoam. | MW 118-121; MWui 425, 482, 678, 794, 854; FI 35-38 |
+| S6 | Mudar a margem de **uma página** | É o normal: o que se puxa na página grande ou se digita no painel vale **só para a página da vez**. | OW 161-226; ImageView (pesquisa anterior, item 1, linhas 3, 4 e 13) |
+| S7 | Mudar nas **escolhidas** | Escolhem-se páginas nas miniaturas com **Ctrl+clique** (uma a uma) ou **Shift+clique** (de uma até outra), ou ligando o botão "Enable multi page selection mode" (aí o clique simples já soma). Depois, "Apply To..." → "Selected pages" (ou "Every other selected page"). Essas duas opções só ficam acesas com **mais de uma** página escolhida. | TS 1083-1091; MWui 586-606; MW 286; AMD 29-34, 54-57, 62-65 |
+| S8 | Mudar no **livro todo** (ou desta em diante, pares, ímpares) | Pelo "Apply To...": "All pages", "This page and the following ones", "Every other page", "This page and the following every other page"; e quais lados levar (esquerda, direita, cima, baixo). Copia os números **desta** página para as outras; se esta está em "Auto Margins", as outras também passam a "Auto". | AMD 41-70; OW 315-366 |
+| S9 | Igualar o tamanho em todas de uma vez | "Match size to all pages" liga o "do tamanho das outras" em todas. | OW 384-398 |
+| S10 | Os números **antes de começar** (para o livro novo) | No menu Tools → "Default parameters ...", uma janela com uma aba "Margins": "Auto Margins", as quatro medidas, "Match size with other pages", os modos e os nove botões. Esses valores entram **só nas páginas que ainda não têm margem gravada** (as novas); não mudam as que já têm. | MWui 83, 1428-1430; DPui 1105-1486; FI 186-191; UT 235-251 |
+| S11 | Rodar tudo de uma vez | Ao lado do nome da etapa da vez, na lista da esquerda, aparece um botão "play" ("Launch batch processing"). Ele passa **todas** as páginas do livro por todas as etapas até a da vez (na Margens: endireitar, achar o conteúdo e calcular a margem de cada uma, com os números de fábrica nas que ainda não têm). Enquanto roda, o meio mostra uma tela de "processando" com botão de parar, e **não** a página; as miniaturas vão se refazendo; no fim, pisca a barra do Windows e pode apitar. Depois disso é que as páginas aparecem para conferir uma por uma. | SLV 94-101; MW 1219-1262 (todas as páginas, `loadDefaultSettings`), 1264-1280, 1321-1345; TA 125-133 (no "rodar tudo" não monta a página grande, só refaz as miniaturas); MW 470-501 (a tela de "processando" e o botão de parar) |
+| S12 | Onde se vê a página **como sai** | Na etapa seguinte (Output), que recebe a conta da margem e mostra a página final com o branco em volta, também nas miniaturas. Na etapa Margens a página aparece pintada, não como sai. | CDT 40-52 (passa a página com a margem para a etapa seguinte); TA 87-93 |
+| S13 | Andar só pelas escolhidas | "Navigate through selected pages only" e as teclas Shift+PgUp/PgDown. | MWui 355, 934, 1441-1486 |
+
+**Resumo para os desenhos (lido + dedução):** no ScanTailor a ferramenta das Margens é **uma página grande por vez**,
+com as miniaturas pintadas ao lado; muda-se **página por página** e leva-se para as outras pelo "Apply To..."; os
+números do livro novo ficam numa janela à parte (Default parameters), que é o mais parecido com a nossa janela grande do
+Automático; e há o "rodar tudo" pela lista das etapas, que é o mais parecido com o nosso painel Automático. **Duas
+páginas lado a lado e tela cheia não existem lá** [dedução pela ausência no código]: nesses lugares a proposta 1 seria
+coisa nossa, não cópia.
 
 # Pesquisa anterior (21/12/2026), guardada como estava
 
