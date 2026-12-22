@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência da segunda parte da prévia</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Conferência da segunda parte da prévia: os 23 testes e os lugares da tela</h1>
+<p><strong>Do que se trata.</strong> Na segunda parte da prévia, os cartões e as figurinhas do Filtro, os "Filtros em tela cheia", o
+"Ver de perto", o depois do Automático e a folha do caderno passaram a mostrar a página igual ao PDF. Para isso, 23
+testes antigos foram mudados, com a sua aprovação, e com uma condição sua: que outro agente conferisse, um por um, se
+cada teste continua protegendo a mesma coisa. Você perguntou em 22/12: "o proprio agente que se confirmou?". Esta é a
+conferência separada. Eu não fiz aquele trabalho e não mudei nada no programa.</p>
+<h2>O resultado, em poucas frases</h2>
+<p><strong>PRONTO PARA CONFERIR</strong>, com um problema novo que precisa da sua decisão (no fim).</p>
+<ul>
+<li><strong>Os 23 testes continuam protegendo o que protegiam.</strong> Pus de propósito, numa cópia do programa fora do projeto, o
+  defeito que cada um pegava antes, nas duas versões (a de antes e a de agora). Os 23 pegaram o defeito agora como
+  pegavam antes. Dois ficaram mais rígidos do que eram; três ficaram menos rígidos, do jeito que você escolheu em 20/12,
+  e ainda pegam uma página cortada só 1%.</li>
+<li><strong>A tela mostra a página igual ao arquivo do PDF</strong> nas seis páginas de teste, em todos os lugares, com duas
+  exceções pequenas: o Siebmacher 9 com as "Margens iguais" (já anotada: diferença só nos contornos) e um risco fino
+  de 21 pontos no Palatino 67 (o PDF em preto e branco arredonda um cinza para preto).</li>
+<li><strong>O problema novo:</strong> a prova da sua decisão "as figurinhas e o comparar partem da página sem o fundo" (13/11) ficou
+  olhando uma peça que o programa não usa mais. Hoje o programa faz certo; mas, se isso voltar a errar, nenhum teste
+  avisa. Provei pondo o erro de propósito.</li>
+</ul>
+<h2>1. Os 23 testes, um por um</h2>
+<p>Como conferi: tirei do git duas cópias do programa (a de antes, que é a versão de teste, e a de agora, a entrega),
+fora da pasta do projeto. Para cada teste, pus o mesmo defeito nas duas e rodei o teste de antes na cópia de antes e o
+teste de agora na cópia de agora. "Pega" = o teste falhou e disse o defeito. Sem defeito, todos passam nas duas.
+Teste de máquina.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>o que o teste protege</th>
+<th>o defeito que pus</th>
+<th>antes</th>
+<th>agora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Filtros em tela cheia": com a força do preto, o jeito do preto e branco, a limpeza e o "Reduzir cores" mexidos ali, a tela mostra a página que vai sair, e é a mesma depois de "Usar"</td>
+<td>o que se mexe na tela cheia não vale</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Filtros em tela cheia" com o ajuste do Melhorar mexido: mostra a página com o "Reduzir cores" da página (o defeito de 21/10)</td>
+<td>a cópia perde o "Reduzir cores"</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>3</td>
+<td>o cartão "Tirar o fundo" mostra o fundo tirado de verdade e não muda a página</td>
+<td>o cartão pede o Original</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>4</td>
+<td>o "comparar" do "Ver de perto" com "Tirar o fundo" mostra o resultado de verdade</td>
+<td>o comparar mostra o Original</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>5</td>
+<td>o depois do Automático é a página que o "Rodar" faz</td>
+<td>o depois sem o filtro escolhido</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>o depois com outra força do preto</td>
+<td><strong>não pegava</strong></td>
+<td><strong>pega</strong> (ficou mais rígido)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>no "comparar" da tela cheia do Automático, a esquerda é a página como está no livro</td>
+<td>a página sem o filtro dela</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>com outra força do preto</td>
+<td><strong>não pegava</strong></td>
+<td><strong>pega</strong> (ficou mais rígido)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>com "Margens iguais", o depois mostra as margens</td>
+<td>o depois sem as margens</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>8</td>
+<td>a página como está no livro, com as margens ligadas, sai com elas</td>
+<td>sem as margens</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>9</td>
+<td>o cartão do Preto e branco com "Só as letras" chega por trás e é a página que vai sair</td>
+<td>o cartão com a conta do Melhorar</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>o pedido do cartão trava a tela 2,5 segundos</td>
+<td>não pegava</td>
+<td>não pega (igual a antes: o tempo medido é só o do clique)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>com "Só as letras", o cartão do Preto e branco passa pelo "Só as letras" e nada cobre ele depois</td>
+<td>o cartão sem o "Só as letras"</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>11</td>
+<td>sem "Só as letras", o cartão do Preto e branco é o filtro puro</td>
+<td>o "Só as letras" sempre ligado nos cartões</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>12</td>
+<td>com a página já no Preto e branco, o cartão dele é a própria página, sem desenhar duas vezes</td>
+<td>o cartão desenhado de novo</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>13</td>
+<td>com o Dividir, o depois é uma página e as setas andam pelas metades</td>
+<td>as duas metades iguais</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>14</td>
+<td>a tela cheia e o "comparar" mostram a mesma metade</td>
+<td>as duas metades iguais</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>15</td>
+<td>sem nenhuma etapa marcada, o depois é o antes (agora "a olho", como você escolheu)</td>
+<td>o depois cortado 5%; cortado 1%; de outra página</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>16</td>
+<td>marcar uma opção muda o depois; desmarcar volta</td>
+<td>depois sempre em Preto e branco; cortado; de outra página</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>17</td>
+<td>trocas rápidas: o resultado velho nunca cobre o novo</td>
+<td>a troca velha aparece; resultado velho cobre o novo</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>18</td>
+<td>"só nesta página": a gravura é procurada só na página aberta, numa cópia, e a página não fica marcada antes de você escolher o filtro</td>
+<td>os cartões leem também a página seguinte; a marca do cartão vai para a página</td>
+<td>(parte nova)</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>19 e 20</td>
+<td>"Aplicar em" (todas / daqui em diante) no Preto e branco: só as páginas alcançadas</td>
+<td>os dois acima; e "daqui em diante" alcançando a página de antes</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+<tr>
+<td>21 a 23</td>
+<td>o mesmo no Melhorar e no Mágico pro</td>
+<td>os mesmos</td>
+<td>pega</td>
+<td>pega</td>
+</tr>
+</tbody>
+</table>
+<p>Uma nota de contagem: o teste 21 a 23 tem quatro variações (dois alcances, dois filtros); a lista dizia três. A quarta
+mudou junto, porque é o mesmo teste. Conferi as quatro: todas pegam.</p>
+<p>O "a olho" dos testes 15 a 17 aceita até 4 tons de diferença média, o maior valor medido nas seis páginas de teste com
+uma folga pequena. Uma página cortada só 1% já dá 11 tons: o teste pega. O que ele deixa passar é a diferença pequena
+que você aceitou em 20/12.</p>
+<h2>2. Os lugares da tela contra o PDF</h2>
+<p>Como conferi: abri o programa de verdade, escondido (nada apareceu na sua tela), com cada página de teste do zero e o
+caminho dela no Automático; guardei a imagem de cada lugar; e comparei com a página <strong>tirada do arquivo do PDF</strong> (as
+fotos da entrega comparavam com a imagem que o programa manda para o PDF, um passo antes do arquivo). Teste de máquina
+(a conta) e de olho (abri as 13 imagens).</p>
+<p>Caminhos: Palatino 66 e 67 e Graduale 221 no Preto e branco; Escola 35, Siebmacher 9 e Marial 7 no Mágico pro; todas
+endireitadas, cortadas, com "Limpar a folha" (e "Gravuras e fotos", menos o Marial; o Siebmacher também com "Margens
+iguais").</p>
+<table>
+<thead>
+<tr>
+<th>página</th>
+<th>cartões e figurinhas</th>
+<th>tela cheia dos filtros</th>
+<th>Ver de perto e o comparar</th>
+<th>depois, tela cheia e comparar do Automático</th>
+<th>caderno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palatino 66</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Palatino 67</td>
+<td>igual (2 pontinhos de até 11 tons no Preto e branco)</td>
+<td>igual, menos um risco fino</td>
+<td>igual, menos o risco</td>
+<td>igual, menos o risco</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Siebmacher 9</td>
+<td>igual a olho; diferença só nos contornos (3,5 a 6,4 tons)</td>
+<td>igual a olho (5,8 tons)</td>
+<td>igual</td>
+<td>igual a olho (5,0 tons); a página como está: igual</td>
+<td>igual a olho (2,5 tons)</td>
+</tr>
+<tr>
+<td>Marial 7</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Escola 35</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Graduale 221</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+<td>igual</td>
+</tr>
+</tbody>
+</table>
+<p>"Igual" = no máximo 1 tom em algum ponto (o arquivo guarda o branco 254 como 255).</p>
+<p><strong>O risco do Palatino 67.</strong> O Preto e branco deixa um risco fino de tinta em cinza claro (21 pontos numa página de 2,3
+milhões). O PDF guarda essa página só em preto e branco, e o cinza vira preto no arquivo; a tela mostra o cinza. Não se
+vê sem ampliar muito. É do jeito de gravar o PDF, que esta parte não mudou: o PDF continua igual ao de antes, e a página
+grande, da primeira parte, mostra igual. É um defeito do programa, pequeno e antigo, não desta mudança.</p>
+<p><img alt="Palatino 67: o risco cinza na tela, preto no arquivo do PDF" src="conferencia-parte2/lugares/palatino_p067-onde-a-tela-difere-do-arquivo.png" /></p>
+<p><strong>O Siebmacher 9</strong> com "Margens iguais" já estava anotado: a tela põe as margens depois de diminuir a página, e o PDF
+antes; a página cai menos de um ponto ao lado e a diferença fica só nos contornos.</p>
+<p><img alt="Siebmacher 9: os cartões, a tela, o PDF e onde difere (em branco, só os contornos)" src="conferencia-parte2/lugares/siebmacher_p009-cartoes.png" /></p>
+<h2>3. O que está ao redor</h2>
+<ul>
+<li><strong>Os testes da parte da tela que esta mudança tocou</strong>, rodados no PC um arquivo por vez (23 arquivos): todos
+  passam (lista em <code>conferencia-parte2/item4-testes-no-pc.txt</code>). A rodada inteira do GitHub da entrega também passou
+  (7.447 testes, nenhum falhou).</li>
+<li><strong>Três testes antigos que não mudaram ficaram olhando peças que o programa não usa mais</strong> (o agente deixou essas peças
+  porque a ordem mandava deixar o que um teste antigo ainda chamasse). Pus o defeito no caminho que o programa usa hoje
+  para ver se alguém ainda protege:</li>
+<li>o giro da folha nos cartões: outro teste antigo pega. Protegido.</li>
+<li>a "Letra clara em fundo escuro" nos cartões: o teste novo da prévia pega. Protegido.</li>
+<li><strong>as figurinhas e o comparar partindo da página sem o fundo: ninguém pega.</strong> É o problema novo, abaixo.</li>
+</ul>
+<h2>O problema novo (precisa da sua decisão)</h2>
+<p><strong>Onde fica.</strong> Na ferramenta Filtro, nas figurinhas do painel "Filtro da página" e no "comparar" do "Ver de perto",
+depois de você responder "Sim, tirar o fundo".</p>
+<p><strong>O que você decidiu (13/11):</strong> as figurinhas e o comparar mostram cada filtro em cima da página já sem o fundo, como
+ela vai sair.</p>
+<p><strong>O que acontece hoje:</strong> o programa faz certo. O cartão Original sai com o papel branco (conferi).</p>
+<p><strong>O que mudou:</strong> o teste que provava essa decisão olha uma peça antiga, que as figurinhas e o comparar deixaram de usar
+nesta mudança. Pus de propósito o erro antigo (as figurinhas partindo da folha como veio, com o papel amarelado): o
+cartão Original passou a mostrar o papel velho, e os testes de cinco arquivos ligados a isso passaram todos, sem
+avisar. Um teste meu, feito só na cópia, pegou na hora.</p>
+<p><strong>Por que importa:</strong> se um dia alguém mexer nesse caminho e o erro voltar, o Kaique vê no cartão o papel amarelado
+numa página que vai sair branca no PDF, e nenhum teste avisa.</p>
+<p><strong>O que você escolhe:</strong>
+- <strong>A (minha sugestão):</strong> um agente acerta esse teste antigo para olhar as figurinhas e o comparar de verdade, e apaga
+  a peça antiga que ficou sem uso. Muda um teste antigo, por isso precisa da sua aprovação. Nada muda no que o Kaique vê
+  nem no PDF.
+- <strong>B:</strong> deixar como está e anotar na Lista de bugs, para depois.
+- <strong>Só comentário.</strong></p>
+<h2>Ressalvas</h2>
+<ul>
+<li>Ninguém clicou com o mouse de verdade nesta conferência: o programa foi aberto escondido, como a ordem mandava.</li>
+<li>A tela cheia do caderno não foi fotografada; ela mostra a mesma imagem da folha do caderno.</li>
+<li>A lista "ao redor" que veio na ordem estava vazia (ela foi feita contra a volta 1, que só mudou um texto). A
+  ferramenta que monta essa lista, rodada contra a versão de teste, não terminou em mais de uma hora; usei a minha
+  lista: os testes de cada tela que a mudança tocou.</li>
+<li>O título "os quatro cartões" nas fotos do Siebmacher e do Palatino, que têm cinco, já estava anotado.</li>
+<li>Dois defeitos que tentei pôr não chegaram a aparecer (nem antes nem agora), por isso não contam: uma página no
+  Original não usa a procura da gravura, e o pedido por trás de uma página que não está aberta é largado.</li>
+</ul>
+<p>As provas inteiras (os programas, as saídas e as imagens) estão na pasta <code>conferencia-parte2</code>, ao lado deste
+relatório.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 22/12/2026 às 18:19</p>
+</body>
+</html>

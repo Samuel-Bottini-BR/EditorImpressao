@@ -1,0 +1,1433 @@
+{
+ "palatino_p066": {
+  "11-12-o-depois-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "palatino_p066-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1103,
+    751
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "11-12-o-depois-do-automatico / a tela cheia": {
+   "o que": "a tela cheia",
+   "pdf": "palatino_p066-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1103,
+    751
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "13-o-comparar-do-automatico / como está no livro": {
+   "o que": "como está no livro",
+   "pdf": "palatino_p066-como-estava.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1325,
+    868
+   ],
+   "tamanho_pdf": [
+    2208,
+    1447
+   ]
+  },
+  "13-o-comparar-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "palatino_p066-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1103,
+    751
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "14-o-caderno / a frente": {
+   "o que": "a frente",
+   "pdf": "folha montada com a página do PDF (montar_a_folha)",
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1103,
+    1502
+   ],
+   "tamanho_pdf": [
+    1103,
+    1502
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Original": {
+   "o que": "Original",
+   "pdf": "palatino_p066-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    429,
+    292
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Preto e branco": {
+   "o que": "Preto e branco",
+   "pdf": "palatino_p066-preto_e_branco.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    429,
+    292
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Melhorar": {
+   "o que": "Melhorar",
+   "pdf": "palatino_p066-melhorar.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    429,
+    292
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Mágico pro": {
+   "o que": "Mágico pro",
+   "pdf": "palatino_p066-magico_pro.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    429,
+    292
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Tirar o fundo": {
+   "o que": "Tirar o fundo",
+   "pdf": "palatino_p066-tirar_fundo.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    429,
+    292
+   ],
+   "tamanho_pdf": [
+    1838,
+    1251
+   ]
+  },
+  "08-filtros-em-tela-cheia / a página grande": {
+   "o que": "a página grande",
+   "pdf": "palatino_p066-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    920,
+    626
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "09-ver-de-perto / a página": {
+   "o que": "a página",
+   "pdf": "palatino_p066-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1349,
+    917
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  },
+  "10-o-comparar-do-ver-de-perto / o Original": {
+   "o que": "o Original",
+   "pdf": "palatino_p066-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1349,
+    917
+   ],
+   "tamanho_pdf": [
+    1839,
+    1251
+   ]
+  }
+ },
+ "palatino_p067": {
+  "11-12-o-depois-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "palatino_p067-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.003,
+   "maior": 64,
+   "mais_de_16": 1e-05,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": [
+    575,
+    313,
+    639,
+    317
+   ],
+   "tamanho_tela": [
+    1102,
+    754
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "11-12-o-depois-do-automatico / a tela cheia": {
+   "o que": "a tela cheia",
+   "pdf": "palatino_p067-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.003,
+   "maior": 64,
+   "mais_de_16": 1e-05,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": [
+    575,
+    313,
+    639,
+    317
+   ],
+   "tamanho_tela": [
+    1102,
+    754
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "13-o-comparar-do-automatico / como está no livro": {
+   "o que": "como está no livro",
+   "pdf": "palatino_p067-como-estava.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1325,
+    868
+   ],
+   "tamanho_pdf": [
+    2208,
+    1447
+   ]
+  },
+  "13-o-comparar-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "palatino_p067-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.003,
+   "maior": 64,
+   "mais_de_16": 1e-05,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": [
+    575,
+    313,
+    639,
+    317
+   ],
+   "tamanho_tela": [
+    1102,
+    754
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "14-o-caderno / a frente": {
+   "o que": "a frente",
+   "pdf": "folha montada com a página do PDF (montar_a_folha)",
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1102,
+    1508
+   ],
+   "tamanho_pdf": [
+    1102,
+    1508
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Original": {
+   "o que": "Original",
+   "pdf": "palatino_p067-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    428,
+    293
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Preto e branco": {
+   "o que": "Preto e branco",
+   "pdf": "palatino_p067-preto_e_branco.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.001,
+   "maior": 11,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    428,
+    293
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Melhorar": {
+   "o que": "Melhorar",
+   "pdf": "palatino_p067-melhorar.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    428,
+    293
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Mágico pro": {
+   "o que": "Mágico pro",
+   "pdf": "palatino_p067-magico_pro.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    428,
+    293
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Tirar o fundo": {
+   "o que": "Tirar o fundo",
+   "pdf": "palatino_p067-tirar_fundo.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    428,
+    293
+   ],
+   "tamanho_pdf": [
+    1835,
+    1257
+   ]
+  },
+  "08-filtros-em-tela-cheia / a página grande": {
+   "o que": "a página grande",
+   "pdf": "palatino_p067-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.003,
+   "maior": 58,
+   "mais_de_16": 2e-05,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": [
+    479,
+    261,
+    532,
+    264
+   ],
+   "tamanho_tela": [
+    918,
+    628
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "09-ver-de-perto / a página": {
+   "o que": "a página",
+   "pdf": "palatino_p067-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.003,
+   "maior": 70,
+   "mais_de_16": 1e-05,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": [
+    703,
+    382,
+    781,
+    388
+   ],
+   "tamanho_tela": [
+    1346,
+    922
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  },
+  "10-o-comparar-do-ver-de-perto / o Original": {
+   "o que": "o Original",
+   "pdf": "palatino_p067-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1346,
+    922
+   ],
+   "tamanho_pdf": [
+    1836,
+    1257
+   ]
+  }
+ },
+ "siebmacher_p009": {
+  "11-12-o-depois-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "siebmacher_p009-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 5.025,
+   "maior": 158,
+   "mais_de_16": 0.09863,
+   "mais_de_48": 0.04109,
+   "onde_mais_de_16": [
+    70,
+    35,
+    1063,
+    785
+   ],
+   "tamanho_tela": [
+    821,
+    1134
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "11-12-o-depois-do-automatico / a tela cheia": {
+   "o que": "a tela cheia",
+   "pdf": "siebmacher_p009-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 5.025,
+   "maior": 158,
+   "mais_de_16": 0.09863,
+   "mais_de_48": 0.04109,
+   "onde_mais_de_16": [
+    70,
+    35,
+    1063,
+    785
+   ],
+   "tamanho_tela": [
+    821,
+    1134
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "13-o-comparar-do-automatico / como está no livro": {
+   "o que": "como está no livro",
+   "pdf": "siebmacher_p009-como-estava.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    770,
+    995
+   ],
+   "tamanho_pdf": [
+    1284,
+    1659
+   ]
+  },
+  "13-o-comparar-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "siebmacher_p009-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 5.025,
+   "maior": 158,
+   "mais_de_16": 0.09863,
+   "mais_de_48": 0.04109,
+   "onde_mais_de_16": [
+    70,
+    35,
+    1063,
+    785
+   ],
+   "tamanho_tela": [
+    821,
+    1134
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "14-o-caderno / a frente": {
+   "o que": "a frente",
+   "pdf": "folha montada com a página do PDF (montar_a_folha)",
+   "media": 2.512,
+   "maior": 158,
+   "mais_de_16": 0.04932,
+   "mais_de_48": 0.02055,
+   "onde_mais_de_16": [
+    1204,
+    35,
+    2197,
+    785
+   ],
+   "tamanho_tela": [
+    821,
+    2268
+   ],
+   "tamanho_pdf": [
+    821,
+    2268
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Original": {
+   "o que": "Original",
+   "pdf": "siebmacher_p009-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 3.607,
+   "maior": 100,
+   "mais_de_16": 0.07887,
+   "mais_de_48": 0.0041,
+   "onde_mais_de_16": [
+    27,
+    13,
+    414,
+    306
+   ],
+   "tamanho_tela": [
+    320,
+    442
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Preto e branco": {
+   "o que": "Preto e branco",
+   "pdf": "siebmacher_p009-preto_e_branco.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 6.372,
+   "maior": 121,
+   "mais_de_16": 0.13609,
+   "mais_de_48": 0.0447,
+   "onde_mais_de_16": [
+    27,
+    13,
+    414,
+    306
+   ],
+   "tamanho_tela": [
+    320,
+    442
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Melhorar": {
+   "o que": "Melhorar",
+   "pdf": "siebmacher_p009-melhorar.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 5.128,
+   "maior": 122,
+   "mais_de_16": 0.12272,
+   "mais_de_48": 0.02292,
+   "onde_mais_de_16": [
+    27,
+    13,
+    414,
+    306
+   ],
+   "tamanho_tela": [
+    320,
+    442
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Mágico pro": {
+   "o que": "Mágico pro",
+   "pdf": "siebmacher_p009-magico_pro.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 5.14,
+   "maior": 118,
+   "mais_de_16": 0.12323,
+   "mais_de_48": 0.02344,
+   "onde_mais_de_16": [
+    27,
+    13,
+    414,
+    306
+   ],
+   "tamanho_tela": [
+    320,
+    442
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Tirar o fundo": {
+   "o que": "Tirar o fundo",
+   "pdf": "siebmacher_p009-tirar_fundo.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 3.542,
+   "maior": 115,
+   "mais_de_16": 0.08241,
+   "mais_de_48": 0.0103,
+   "onde_mais_de_16": [
+    28,
+    13,
+    414,
+    306
+   ],
+   "tamanho_tela": [
+    320,
+    442
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "08-filtros-em-tela-cheia / a página grande": {
+   "o que": "a página grande",
+   "pdf": "siebmacher_p009-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 5.81,
+   "maior": 128,
+   "mais_de_16": 0.10115,
+   "mais_de_48": 0.05313,
+   "onde_mais_de_16": [
+    59,
+    29,
+    885,
+    654
+   ],
+   "tamanho_tela": [
+    684,
+    945
+   ],
+   "tamanho_pdf": [
+    1368,
+    1890
+   ]
+  },
+  "09-ver-de-perto / a página (sem as margens iguais)": {
+   "o que": "a página (sem as margens iguais)",
+   "pdf": "siebmacher_p009-sem-margens.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    917,
+    1213
+   ],
+   "tamanho_pdf": [
+    1250,
+    1654
+   ]
+  },
+  "10-o-comparar-do-ver-de-perto / o Original (sem as margens iguais)": {
+   "o que": "o Original (sem as margens iguais)",
+   "pdf": "siebmacher_p009-original-sem-margens.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    917,
+    1213
+   ],
+   "tamanho_pdf": [
+    1250,
+    1654
+   ]
+  }
+ },
+ "marial_p007": {
+  "11-12-o-depois-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "marial_p007-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2326,
+    1738
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "11-12-o-depois-do-automatico / a tela cheia": {
+   "o que": "a tela cheia",
+   "pdf": "marial_p007-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2326,
+    1738
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "13-o-comparar-do-automatico / como está no livro": {
+   "o que": "como está no livro",
+   "pdf": "marial_p007-como-estava.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2343,
+    1785
+   ],
+   "tamanho_pdf": [
+    3905,
+    2975
+   ]
+  },
+  "13-o-comparar-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "marial_p007-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2326,
+    1738
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "14-o-caderno / a frente": {
+   "o que": "a frente",
+   "pdf": "folha montada com a página do PDF (montar_a_folha)",
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1606,
+    2400
+   ],
+   "tamanho_pdf": [
+    2326,
+    3476
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Original": {
+   "o que": "Original",
+   "pdf": "marial_p007-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    904,
+    676
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Preto e branco": {
+   "o que": "Preto e branco",
+   "pdf": "marial_p007-preto_e_branco.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    904,
+    676
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Melhorar": {
+   "o que": "Melhorar",
+   "pdf": "marial_p007-melhorar.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    904,
+    676
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Mágico pro": {
+   "o que": "Mágico pro",
+   "pdf": "marial_p007-magico_pro.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    904,
+    676
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "08-filtros-em-tela-cheia / a página grande": {
+   "o que": "a página grande",
+   "pdf": "marial_p007-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1938,
+    1448
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "09-ver-de-perto / a página": {
+   "o que": "a página",
+   "pdf": "marial_p007-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2842,
+    2124
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  },
+  "10-o-comparar-do-ver-de-perto / o Original": {
+   "o que": "o Original",
+   "pdf": "marial_p007-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2842,
+    2124
+   ],
+   "tamanho_pdf": [
+    3876,
+    2897
+   ]
+  }
+ },
+ "escola_p035": {
+  "11-12-o-depois-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "escola_p035-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1779,
+    1162
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "11-12-o-depois-do-automatico / a tela cheia": {
+   "o que": "a tela cheia",
+   "pdf": "escola_p035-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1779,
+    1162
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "13-o-comparar-do-automatico / como está no livro": {
+   "o que": "como está no livro",
+   "pdf": "escola_p035-como-estava.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1888,
+    1365
+   ],
+   "tamanho_pdf": [
+    3146,
+    2275
+   ]
+  },
+  "13-o-comparar-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "escola_p035-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1779,
+    1162
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "14-o-caderno / a frente": {
+   "o que": "a frente",
+   "pdf": "folha montada com a página do PDF (montar_a_folha)",
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1779,
+    2324
+   ],
+   "tamanho_pdf": [
+    1779,
+    2324
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Original": {
+   "o que": "Original",
+   "pdf": "escola_p035-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    692,
+    452
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Preto e branco": {
+   "o que": "Preto e branco",
+   "pdf": "escola_p035-preto_e_branco.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    692,
+    452
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Melhorar": {
+   "o que": "Melhorar",
+   "pdf": "escola_p035-melhorar.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    692,
+    452
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Mágico pro": {
+   "o que": "Mágico pro",
+   "pdf": "escola_p035-magico_pro.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    692,
+    452
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "08-filtros-em-tela-cheia / a página grande": {
+   "o que": "a página grande",
+   "pdf": "escola_p035-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1482,
+    968
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "09-ver-de-perto / a página": {
+   "o que": "a página",
+   "pdf": "escola_p035-depois.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2174,
+    1420
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  },
+  "10-o-comparar-do-ver-de-perto / o Original": {
+   "o que": "o Original",
+   "pdf": "escola_p035-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2174,
+    1420
+   ],
+   "tamanho_pdf": [
+    2965,
+    1937
+   ]
+  }
+ },
+ "graduale_p221": {
+  "11-12-o-depois-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "graduale_p221-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.001,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    3260,
+    2313
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "11-12-o-depois-do-automatico / a tela cheia": {
+   "o que": "a tela cheia",
+   "pdf": "graduale_p221-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.001,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    3260,
+    2313
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "13-o-comparar-do-automatico / como está no livro": {
+   "o que": "como está no livro",
+   "pdf": "graduale_p221-como-estava.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    3379,
+    2402
+   ],
+   "tamanho_pdf": [
+    5631,
+    4003
+   ]
+  },
+  "13-o-comparar-do-automatico / o depois": {
+   "o que": "o depois",
+   "pdf": "graduale_p221-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.001,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    3260,
+    2313
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "14-o-caderno / a frente": {
+   "o que": "a frente",
+   "pdf": "folha montada com a página do PDF (montar_a_folha)",
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1691,
+    2400
+   ],
+   "tamanho_pdf": [
+    3260,
+    4626
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Original": {
+   "o que": "Original",
+   "pdf": "graduale_p221-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1268,
+    900
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Preto e branco": {
+   "o que": "Preto e branco",
+   "pdf": "graduale_p221-preto_e_branco.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1268,
+    900
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Melhorar": {
+   "o que": "Melhorar",
+   "pdf": "graduale_p221-melhorar.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1268,
+    900
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "06-07-os-cartoes-do-filtro / Mágico pro": {
+   "o que": "Mágico pro",
+   "pdf": "graduale_p221-magico_pro.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    1268,
+    900
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "08-filtros-em-tela-cheia / a página grande": {
+   "o que": "a página grande",
+   "pdf": "graduale_p221-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.0,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    2717,
+    1928
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "09-ver-de-perto / a página": {
+   "o que": "a página",
+   "pdf": "graduale_p221-depois.pdf",
+   "entregue_igual_ao_arquivo": false,
+   "media": 0.001,
+   "maior": 1,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    3985,
+    2827
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  },
+  "10-o-comparar-do-ver-de-perto / o Original": {
+   "o que": "o Original",
+   "pdf": "graduale_p221-original.pdf",
+   "entregue_igual_ao_arquivo": true,
+   "media": 0.0,
+   "maior": 0,
+   "mais_de_16": 0.0,
+   "mais_de_48": 0.0,
+   "onde_mais_de_16": null,
+   "tamanho_tela": [
+    3985,
+    2827
+   ],
+   "tamanho_pdf": [
+    5434,
+    3855
+   ]
+  }
+ }
+}
