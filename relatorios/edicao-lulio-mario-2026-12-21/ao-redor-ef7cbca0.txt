@@ -1,0 +1,154 @@
+# Testes afetados e o que está ao redor
+
+Versão: ef7cbca063e8ca5647d22b2a6adb3407aae4166b (partida af2eb25c7614f6f847425e170958fc4de7660119)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/edicao-lulio-mario-2026-12-21/ONDE-PAREI.md
+- relatorios/edicao-lulio-mario-2026-12-21/diario.html
+- relatorios/edicao-lulio-mario-2026-12-21/diario.md
+- relatorios/edicao-lulio-mario-2026-12-21/edicao.html
+- relatorios/edicao-lulio-mario-2026-12-21/edicao.md
+- relatorios/edicao-lulio-mario-2026-12-21/estudo.html
+- relatorios/edicao-lulio-mario-2026-12-21/estudo.md
+- relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.html
+- relatorios/edicao-lulio-mario-2026-12-21/notas-para-a-skill.md
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-01-livro-aberto-tira.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-02-automatico-limpar.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-03-automatico-margens.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-04-automatico-antes-depois.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-05-ficou-pronto.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-06-automatico-corte-conteudo.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067b-04-automatico-antes-depois.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/MFS029-01-livro-aberto-tira.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/MFS029-02-automatico.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/MFS029-03-automatico-preto-e-branco.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/MFS029-04-automatico-antes-depois.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/MFS029b-04-automatico-antes-depois.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L1.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L2.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L3.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L4.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L5.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L6.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-M1.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-M2.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-M3.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-M4.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-M5.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/previa-igual-ao-pdf.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/problema-A-legenda-cortada.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/problema-B-pagina-amarela.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/problema-C-paginas-maiores.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/problema-D-automatico-preparando.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/problema-E-risca-da-lombada.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/tela-LUL067-p033-area-de-trabalho.png
+- relatorios/edicao-lulio-mario-2026-12-21/prints/tela-MFS029-p003-cortar.png
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/conferir_pdf.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/escrever_tipos.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/folha_de_contato.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/gravar_relatorio.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/lado_a_lado_filtros.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/L1.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/L2.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/L3.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/L4.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/L5.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/L6.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/M1.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/M2.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/M3.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/M4.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/M5.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legib/casos.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legibilidade.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/montar_tipos.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p00_inicio.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p01_clicar_abrir.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p02_escolher_arquivo.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p03_olhar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p04_cartao.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p05_continuar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p06_botao_continuar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p07_abrir_automatico.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p08_ver_limpar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p09_fechar_auto.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p10_para_revisar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p11_menu_abrir.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p12_escolher_lul067.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p13_olhar_lul067.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p14_foto_pergunta.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p15_sim_fundo.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p16_tira_lul067.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p17_escolher_mfs029.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p18_tira_mfs029.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p19_ir_pagina.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p20_abrir_tela_cheia.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p21_fotos_filtros.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p22_fechar_tela_cheia.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p23_configurar_automatico_lul067.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p24_rodar_automatico.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p25_avisos.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p26_tirar_e_branco.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p27_tirar_pelo_painel.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p28_ver_paginas.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p28b_esta_bom.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p29_processar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p30_responder_caixa.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p31_confirmar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p32_pasta.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p33_esperar_pdf.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p34_automatico_corte_conteudo.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p35_pb_nas_paginas.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p36_automatico_mfs029.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p37_automatico_mfs_pb.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p38_arrastar_corte.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p99_fechar.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedir.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/prova.py
+- relatorios/edicao-lulio-mario-2026-12-21/programas/provas/A.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/provas/B.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/provas/C.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/provas/D.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/provas/E.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/provas/F.json
+- relatorios/edicao-lulio-mario-2026-12-21/programas/riscas.py
+- relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.html
+- relatorios/edicao-lulio-mario-2026-12-21/tipos-de-pdf.md
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::(no corpo do arquivo, linha 253)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::_medidas_da_miniatura
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::main
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::medir_livro
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::resumir
+- relatorios/edicao-lulio-mario-2026-12-21/programas/conferir_pdf.py::(no corpo do arquivo, linha 54)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/escrever_tipos.py::(no corpo do arquivo, linha 74)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/folha_de_contato.py::(no corpo do arquivo, linha 56)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/gravar_relatorio.py::(no corpo do arquivo, linha 40)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/lado_a_lado_filtros.py::(no corpo do arquivo, linha 61)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legibilidade.py::(no corpo do arquivo, linha 87)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legibilidade.py::achar
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legibilidade.py::main
+- relatorios/edicao-lulio-mario-2026-12-21/programas/montar_tipos.py::(no corpo do arquivo, linha 164)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/montar_tipos.py::main
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p26_tirar_e_branco.py::(no corpo do arquivo, linha 18)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedidos/p26_tirar_e_branco.py::(no corpo do arquivo, linha 25)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/pedir.py::(no corpo do arquivo, linha 42)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::(no corpo do arquivo, linha 201)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::__init__
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::executar
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::main
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::olhar
+- relatorios/edicao-lulio-mario-2026-12-21/programas/prova.py::(no corpo do arquivo, linha 118)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/prova.py::main
+- relatorios/edicao-lulio-mario-2026-12-21/programas/riscas.py::(no corpo do arquivo, linha 63)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/riscas.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
