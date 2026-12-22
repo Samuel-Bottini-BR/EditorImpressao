@@ -78,7 +78,8 @@ ficam com ele.
 - [x] Item 2 — feito (abaixo, "Complemento, item 2").
 - [x] Item 3 — feito (abaixo, "Complemento, item 3").
 - [x] Item 4 — feito (abaixo, "Complemento, item 4").
-- [ ] Item 5
+- [x] Item 5 — feito: `proposta-1.md`, `proposta-1.html`, `proposta-1.pdf` (o PDF abre: 8 páginas, as 9 imagens dentro,
+  nenhuma virou "[image]"; páginas 1 e 5 abertas como imagem e conferidas). O formulário da entrega está abaixo.
 
 ---
 
@@ -205,6 +206,134 @@ ajustar uma página) — por isso lá a proposta é só a frase. Em todos os out
 num lugar só (hoje `core/margens_scantailor.py` → com a D-1093, a DLL do ScanTailor), e todos os lugares acima chamando
 a mesma função de "como sai" (`compor_como_no_pdf`); a pintura roxa e as linhas seriam uma camada só de desenho por cima,
 usada pela ferramenta, pelo "Ver de perto" e (se ele quiser) pelo "depois" do Automático e pelo lado a lado.
+
+---
+
+# Entrega do complemento (formulário)
+
+## A causa, a regra e todos os caminhos
+
+Não é conserto: é pesquisa. **A regra das margens hoje** mora num lugar só, `core/margens_scantailor.py`, e os caminhos
+que mostram a página como sai passam por `core/pipeline.py::compor_como_no_pdf` (relatório anterior). **Todos os lugares
+onde a proposta 1 apareceria** estão na tabela do item 3 (área de trabalho com a barra e o painel, painel Automático,
+janela grande do Automático, "Ver de perto", "tela cheia" do Automático, "Uma página", "Duas lado a lado", miniaturas,
+"Todas as páginas"), cada um com a função. Dois caminhos **não** mostram a conta das margens hoje: a vista da Mão em "Uma
+página" (defeito já registrado) e o "Ver de perto" (`TelaAmpliada`, que usa a prévia) — achado deste complemento. Para as
+"escolhidas" de uma ferramenta já existe uma peça só, a janela "Em quais páginas?" (`ui/dialogo_escolher_paginas.py`,
+D-090). **No ScanTailor**, a tela das Margens é uma página por vez (`Task.cpp` 139-141), e as miniaturas, a página e a
+saída usam a mesma conta (item 2 e relatório anterior).
+
+## O que li da peça de fora e onde
+
+ScanTailor Advanced **v1.2.1**, commit `5eaac1884cdcabb6514bd632114f688631bd8dbc`, baixado do GitHub
+(`https://raw.githubusercontent.com/ScanTailor-Advanced/scantailor-advanced/5eaac1884cdcabb6514bd632114f688631bd8dbc/...`)
+e só lido: `src/app/MainWindow.cpp`, `MainWindow.ui`, `ThumbnailSequence.cpp`, `DefaultParamsDialog.ui`,
+`src/core/StageListView.cpp`, `src/core/PageView.h`, e de `src/core/filters/page_layout/`: `Filter.cpp`, `Task.cpp`,
+`CacheDrivenTask.cpp`, `Thumbnail.cpp`, `OptionsWidget.cpp`, `ApplyMarginsDialog.cpp`/`.ui`, `Utils.cpp`, `Settings.cpp`.
+O que cada um faz em cada lugar da janela, com a linha: item 2 (S1 a S13). Licença: GPL-3 (cabeçalho de cada arquivo),
+já liberada pelo Samuel em 17/09. Nada foi compilado nem instalado; o ScanTailor do PC não foi aberto.
+
+## O que foi feito
+
+Abri a imagem que faltava (bate com o relatório), li como o ScanTailor mostra as Margens em cada lugar da janela, tirei
+escondido o print de hoje de cada lugar do nosso programa e desenhei a proposta 1 em cada um, com dois jeitos onde há
+dois; o relatório `proposta-1` saiu nos três formatos.
+
+## Arquivos criados ou alterados
+
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/ONDE-PAREI.md` (este; a parte da pesquisa anterior ficou no fim, sem
+  mudar o texto, só com os títulos um nível abaixo)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/proposta-1.md`, `proposta-1.html`, `proposta-1.pdf` (o PDF não vai
+  para o git: `*.pdf` está no `.gitignore`; ele existe na cópia de trabalho)
+- `relatorios/pesquisa-margens-scantailor-2026-12-21/imagens/`, só arquivos novos: `compl-hoje-1a-...` a
+  `compl-hoje-8-...` (9 prints de hoje) e `complemento-lugar-1-...` a `complemento-lugar-8-...` e `complemento-resumo.png`
+  (9 desenhos). Nenhuma imagem antiga mudou.
+- Fora do projeto (scratchpad da sessão, pasta `pesq-margens/`): os scripts dos prints e dos desenhos, as rodadas de
+  prints e a cópia de 16 páginas do livro.
+
+## Como cumpri cada uma
+
+- **D-1103** ("tem que pensar como isso vai aparecer dentro do aplicativo e onde [...] no automatico? em tela grande? na
+  area de trabalho? [...] duas paginas ?" · "sim, pode desenhar a proposta"): cada lugar que ele citou tem o print de hoje
+  e o desenho (prova: print, `imagens/complemento-lugar-1` a `-8` e o resumo; texto: relatório, "As suas perguntas, em
+  uma linha cada").
+- **D-1093** (código original + só nas escolhidas + junto com a prévia): o "aplicar em" com escolhidas está nos desenhos
+  1 e 8 e na frase do 3; o conserto da página sem margem aparece nos lugares 2, 4 e 5, e o achado do "Ver de perto" está
+  escrito para entrar junto.
+- **D-1094**: as linhas e as medidas do lado estão em todos os desenhos onde a página aparece.
+- **D-202**: nada muda do que o relatório anterior disse (a conta viria do código original); dito no item 4.
+- **D-075, D-099, D-329**: relatório, "Nos oito lugares, continua igual" (10/5 mm, a página muito maior, o PDF igual à
+  tela; a cor só enquanto se ajusta).
+- **D-484**: os desenhos 3 e 8 mostram a etapa rodando também nas escolhidas, que é a mudança que a D-1093 já trouxe.
+- **D-643**: não tocada (a caixinha desligada de fábrica continua como era; o livro dos prints ligou a caixinha à mão).
+- **D-667** (a ferramenta em todos os lugares): a proposta foi desenhada nos oito lugares, não só na área de trabalho.
+- **D-605**: o único jeito que mudaria uma escolha dele (miniaturas pintadas, contra a D-649) está marcado como jeito B,
+  "só com o seu sim"; a sugestão é o jeito A, que não muda nada já escolhido.
+- **D-1017**: nenhuma dúvida parou o trabalho; o que não deu para afirmar virou ressalva ou "não conferi".
+
+## Testes
+
+Nenhuma linha do programa mudou; a prova pedida é de **texto e print** (as fontes de cada frase do ScanTailor no item 2;
+cada print aberto no item 3; cada desenho aberto no item 4). A rodada do GitHub deste ramo está anotada abaixo, em
+"Commit", depois de disparada sobre a ponta do ramo.
+
+## Testes com peça de mentira
+
+Nenhum: não escrevi nem rodei teste; os prints são do programa de verdade, escondido (`offscreen`).
+
+## Caminho e função
+
+Ver a tabela do item 3. Resumo: área de trabalho → `escolher_ferramenta`, `PainelPropriedades`, `_montar_aba_bordas`/
+`_mudar_margens_iguais`, `_atualizar_o_mover` → `margens_na_tela`; painel Automático → `PainelAutomatico`; janela grande
+→ `PainelDeOpcoes._opcoes_margens`, `PaginaAntesEDepois` → `compor_como_no_pdf`; "Ver de perto" → `ampliar` →
+`TelaAmpliada._atualizar_imagens` (prévia, sem margens); "tela cheia" → `TelaCheiaDoAntesEDepois`; "Uma página" (Mão) →
+prévia, sem margens; "Duas lado a lado" → `_previa_do_lado_a_lado` → `_como_sai_no_pdf` → `compor_como_no_pdf`;
+miniaturas e "Todas as páginas" → `miniatura_como_sai`; escolhidas das ferramentas → `DialogoEscolherPaginas`.
+
+## Máquina ou olho
+
+Máquina: nada. Olho: os 9 prints (abertos um por um, e ampliados onde a margem era fina) e os 9 desenhos (abertos depois
+de feitos e de cada correção). Os jeitos e a proposta são escolha do Samuel.
+
+## Ressalvas
+
+- **Apaguei duas vezes uma pasta fora do projeto, criada por mim nesta tarefa:** a pasta de dados de teste
+  `pesq-margens/dados` no scratchpad da sessão, antes da 2ª e da 3ª rodada de prints (para o programa abrir o livro do
+  zero, sem pergunta de "continuar"). Tinha só os dados do livro de teste destas rodadas. A regra manda não apagar nada
+  fora do projeto; aviso aqui. Nada mais foi apagado.
+- **Os desenhos não são o programa.** A margem foi desenhada em volta da página escaneada inteira (sem o Cortar, como hoje
+  no nosso programa); por isso a linha da margem e a borda da folha coincidem (as 16 páginas têm o mesmo tamanho). Com o
+  Cortar ligado, a linha de dentro ficaria em volta do impresso. O painel "Margens" é desenhado à mão; "Folha desta
+  página: 21,3 × 27,5 cm" é o número que o Mover de hoje mostra.
+- **Miniaturas:** no tamanho delas não deu para ver a margem branca nos prints; "como sai no PDF" está dito pelo código.
+- **"O ScanTailor não tem duas lado a lado nem tela cheia"** é dedução pela ausência no código (procurei no
+  `MainWindow.cpp`/`.ui`), não um texto dele que diga isso.
+- O "Ver de perto" com o Cortar abrir mostrando o corte que se arrasta foi lido no código (`ampliar`, 9155-9158;
+  `TelaAmpliada`, 278-302 e 424-429), não fotografado.
+- Os prints são de janela 1600 × 900 escondida, não do notebook do Kaique. O print do Cortar e do Mover é da 1ª rodada;
+  os outros, da 2ª e da 3ª (mesmos passos, livro aberto do zero em cada uma).
+- O `proposta-1.pdf` tem 77 MB (as imagens entram inteiras) e não está no git (`*.pdf` no `.gitignore`).
+- A janela grande e a "tela cheia" foram fotografadas com a linha do antes e depois puxada toda para a direita (mostra só
+  o "depois"); com ela no meio, o print confunde o antes com o depois.
+
+## Ideias e bugs
+
+- **Achado para a Lista de bugs (a gerente decide):** o "Ver de perto" mostra a página sem as Margens iguais, como a Mão
+  em "Uma página" (print `imagens/compl-hoje-4a-ver-de-perto.png` × `compl-hoje-6-duas-lado-a-lado.png`). É da mesma
+  família do defeito já registrado; o conserto da D-1093 deveria pegar os dois.
+- Ideia (só se ele quiser): a bolinha roxa na página com margem própria, nas miniaturas e na grade.
+
+## Perguntas para o Samuel
+
+Nenhuma: o trabalho não parou em dúvida. As escolhas (os dois jeitos em três lugares) estão no relatório, em "O que você
+escolhe", para a gerente levar.
+
+## Commit
+
+Itens: `e3c85248` (1), `bf355772` (2), `0a651713` (3), `c70c6913` (4); o item 5 e a rodada do GitHub vão no commit
+seguinte (anotados abaixo quando a rodada terminar).
+
+---
 
 # Pesquisa anterior (21/12/2026), guardada como estava
 

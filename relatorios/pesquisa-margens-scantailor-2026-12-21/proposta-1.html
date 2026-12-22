@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A proposta 1 das Margens: como ficaria em cada lugar do programa</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>A proposta 1 das Margens: como ficaria em cada lugar do programa</h1>
+<p>22/12/2026 · pesquisa · <strong>nada do programa mudou</strong></p>
+<h2>Do que se trata</h2>
+<p>É a proposta 1 do relatório das Margens: a ferramenta das Margens igual à do ScanTailor (a margem pintada de roxo, as
+linhas que se puxam com o mouse, as medidas do lado). Você disse que ela é boa e perguntou: "eu vou poder mexer nele no
+automatico? em tela grande? na area de trabalho? vou conseguir ver ele duas paginas ?". Aqui está a resposta, lugar por
+lugar: em azul o print de hoje, em verde o desenho de como ficaria, e em laranja o outro jeito, onde há dois.</p>
+<p>Livro dos prints: "Na escola de Jesus" (cópia das 16 primeiras páginas), página 12 (e 13), aberto do zero, só com a
+caixinha "Margens iguais" ligada no Cortar, como o Kaique faria. Os desenhos não são o programa.</p>
+<h2>As suas perguntas, em uma linha cada</h2>
+<ul>
+<li><strong>"Vou poder mexer nele no automático?"</strong> Sim, nos números do livro (a janela grande) e no rodar. Puxar a linha de uma
+  página fica na área de trabalho.</li>
+<li><strong>"Em tela grande?"</strong> Sim: o "Ver de perto" abriria em "modo Margens", com zoom, e a linha se puxa ali.</li>
+<li><strong>"Na área de trabalho?"</strong> Sim: é lá que fica a ferramenta nova "Margens", na barra da esquerda.</li>
+<li><strong>"Vou conseguir ver ele duas páginas?"</strong> Sim: em "Duas lado a lado" as duas aparecem pintadas, com as medidas. O
+  ScanTailor não tem isso.</li>
+</ul>
+<p><img alt="Resumo: a proposta 1 nos oito lugares" src="imagens/complemento-resumo.png" /></p>
+<h2>Como o ScanTailor faz (lido no código dele)</h2>
+<ul>
+<li>Mostra <strong>uma página grande por vez</strong> na etapa Margens; não tem "duas lado a lado" nem tela cheia.</li>
+<li>As <strong>miniaturas</strong> ficam pintadas como a página grande; a página ainda não calculada aparece com um ponto de
+  interrogação (como as 13, 14 e 15 do seu print).</li>
+<li>O que se muda vale <strong>só para a página da vez</strong>; o botão "Apply To..." leva para todas, desta em diante, as pares, as
+  ímpares ou as escolhidas (Ctrl+clique nas miniaturas).</li>
+<li>Os números do livro novo ficam numa janela à parte (menu Tools, "Default parameters").</li>
+<li>Um botão ao lado do nome da etapa <strong>roda o livro todo</strong> de uma vez; enquanto roda, não mostra a página.</li>
+</ul>
+<h2>Lugar 1 — a área de trabalho</h2>
+<p><img alt="Lugar 1" src="imagens/complemento-lugar-1-area-de-trabalho.png" /></p>
+<p>Ferramenta nova "Margens" na barra da esquerda. A página pintada, com as medidas; puxa-se a linha. No painel, as medidas,
+os cadeados, o "aplicar em" e o "do tamanho das outras páginas". Embaixo, o tamanho da folha.</p>
+<h2>Lugar 2 — o painel Automático</h2>
+<p><img alt="Lugar 2" src="imagens/complemento-lugar-2-painel-automatico.png" /></p>
+<p>Continua só ligando, desligando e rodando a etapa. A frase diria os números do livro e quantas páginas têm margem
+própria (sugestão minha). Aqui não se puxa linha: o painel é estreito e é o lugar de rodar.</p>
+<h2>Lugar 3 — a janela grande do Automático</h2>
+<p><img alt="Lugar 3" src="imagens/complemento-lugar-3-janela-grande.png" /></p>
+<p>É a janela dos números do livro, como a do ScanTailor. O "depois" passaria a mostrar a margem pintada e as medidas. A
+etapa passaria a rodar também nas escolhidas ou só nesta página. <strong>Dois jeitos:</strong> A, só mostra e muda-se digitando; B,
+também se puxa a linha ali.</p>
+<h2>Lugar 4 — a tela grande</h2>
+<p><img alt="Lugar 4" src="imagens/complemento-lugar-4-tela-grande.png" /></p>
+<p><strong>Achado:</strong> hoje o "Ver de perto" mostra a página <strong>sem</strong> a margem, como a Mão. O conserto que você pediu junto tem de
+pegar esse lugar também. Com a proposta, ele abre em "modo Margens", com zoom, e a linha se puxa ali, como hoje ele já
+abre mostrando o corte quando o Cortar está escolhido.</p>
+<h2>Lugar 5 — "Uma página"</h2>
+<p><img alt="Lugar 5" src="imagens/complemento-lugar-5-uma-pagina.png" /></p>
+<p>Com a ferramenta Margens, a página pintada. Com a Mão e as outras, a página como sai, com a margem branca (o conserto).</p>
+<h2>Lugar 6 — "Duas lado a lado"</h2>
+<p><img alt="Lugar 6" src="imagens/complemento-lugar-6-duas-lado-a-lado.png" /></p>
+<p>As duas páginas pintadas, para ver juntas as duas margens da costura. <strong>Dois jeitos:</strong> A, clica-se numa e puxa-se a
+linha dela; B, só para olhar.</p>
+<h2>Lugar 7 — as miniaturas</h2>
+<p><img alt="Lugar 7" src="imagens/complemento-lugar-7-miniaturas.png" /></p>
+<p><strong>Dois jeitos:</strong> A, continuam como saem no PDF e ganham só uma bolinha roxa na página com margem própria; B, ficam
+pintadas como no ScanTailor, o que muda o que você já decidiu (a miniatura igual ao PDF).</p>
+<h2>Lugar 8 — "Todas as páginas"</h2>
+<p><img alt="Lugar 8" src="imagens/complemento-lugar-8-todas-as-paginas.png" /></p>
+<p>Não ganha controle novo. Continua sendo onde se escolhem as páginas para o Automático; ganha a bolinha roxa. Na
+ferramenta Margens, o "aplicar em: escolhidas" usaria a janela "Em quais páginas?" que o Cortar e o Mover já usam no
+"usar em todas...".</p>
+<h2>O que você escolhe</h2>
+<p><strong>O que você escolhe: só vale se você ficar com a proposta 1. Em três lugares há dois jeitos.</strong></p>
+<ul>
+<li><strong>Janela grande do Automático:</strong> A (minha sugestão) só mostra a margem pintada, e muda-se digitando · B também puxa a
+  linha ali. Com B, há dois lugares para puxar linha.</li>
+<li><strong>"Duas lado a lado":</strong> A (minha sugestão) puxa-se a linha da página clicada · B só para olhar.</li>
+<li><strong>Miniaturas:</strong> A (minha sugestão) como saem no PDF, com a bolinha roxa · B pintadas como no ScanTailor (muda o que
+  você decidiu em 07/11: "O preview as miniaturas tem que estar sincronizada").</li>
+<li><strong>Só comentário.</strong></li>
+</ul>
+<p>Nos outros cinco lugares há um jeito só, desenhado acima.</p>
+<p><strong>Nos oito lugares, continua igual:</strong> 10 mm dos lados e 5 mm em cima e embaixo de fábrica, e você pode mudar; a página
+muito maior sai sozinha da conta e avisa; o PDF sai como a tela mostra (o roxo e as medidas só aparecem enquanto se
+ajusta, nunca no PDF); a caixinha "Margens iguais" continua; ao rodar o Automático num livro já mexido, ele continua
+perguntando se pula as páginas mexidas à mão.</p>
+<p><strong>Muda:</strong> a margem pode ser diferente em cada página; e a página sem margem na Mão e no "Ver de perto" é consertada junto.</p>
+<p><strong>Situação de agora:</strong> só pesquisa; nada mudou no programa; você ainda não escolheu entre as três propostas. Entra depois
+da segunda parte do conserto da prévia.</p>
+<p><strong>De onde veio:</strong> o seu pedido de 22/12 ("tem que pensar como isso vai aparecer dentro do aplicativo e onde" e "sim, pode
+desenhar a proposta"). Código lido: ScanTailor Advanced, versão 1.2.1 (licença GPL-3, que você liberou em 17/09). Os
+prints do nosso foram tirados escondidos.</p>
+<p>(Para consulta: D-1103, D-1093, D-649, D-004, D-090, D-075, D-099, D-329.)</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 22/12/2026 às 16:55</p>
+</body>
+</html>
