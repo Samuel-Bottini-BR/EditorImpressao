@@ -8,12 +8,26 @@ páginas; nenhuma linha do programa muda).
 ## Andamento (o plano da ordem, com os mesmos números)
 
 1. [x] Estudar antes de editar (`estudo`).
-2. [ ] Classificar os 208 livros da planilha e preparar (`tipos-de-pdf`; os dois livros abertos e olhados).
-3. [ ] Editar o Lúlio.
+2. [x] Classificar os 208 livros da planilha e preparar (`tipos-de-pdf`; os dois livros abertos e olhados).
+3. [ ] Editar o Lúlio (agora o LUL-067, ver abaixo).
 4. [ ] Editar o Mário Ferreira.
 5. [ ] Conferir a legibilidade.
 6. [ ] As notas para a skill (versão 1).
 7. [ ] Entregar.
+
+## Os dois livros desta rodada (item 2)
+
+- **Lúlio: LUL-067, "Obres de Ramon Lull, vol. 3"** (troquei o LUL-014; porquê no `diario`: o tipo mais comum do Lúlio
+  é o scan com o fundo separado, 42 de 81 livros sem repetidos; o LUL-014 é do tipo "já em preto e branco puro").
+  288 páginas de pé, uma por folha; papel amarelado; letra moderna pequena e notas menores; folha de rosto em vermelho
+  e preto; um fac-símile em cores (p. 33); vinhetas. Fora da impressão: capa e contracapa de pano (p. 1 e 288),
+  ex-libris da biblioteca (p. 2), bolso da biblioteca (p. 287), guardas em branco (p. 3 a 6, 283 a 286). Print da tira:
+  `prints/LUL067-01-livro-aberto-tira.png`.
+- **Mário: MFS-029, "Filosofia concreta, vol. 3"** (ficou). 97 folhas deitadas com duas páginas cada (194 páginas),
+  xerox em preto e branco puro, 212 pontos por polegada, letra pequena e fina, sombra preta da lombada no meio. Sem
+  capa no PDF, sem figuras. Print da tira: `prints/MFS029-01-livro-aberto-tira.png`.
+- Programa: aberto escondido pelo `programas/piloto.py`, pasta de dados `saida_teste/dados`, cópias dos livros em
+  `saida_teste/livros/`. Os pedidos que pilotam a janela ficam em `programas/pedidos/`.
 
 ## Arquivos que vou mexer
 
