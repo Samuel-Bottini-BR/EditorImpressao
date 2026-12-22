@@ -1,0 +1,8 @@
+{"saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/problema-B-pagina-amarela.png", "altura": 700,
+ "titulo": "Problema B — o \"Tirar o fundo\" deixou páginas amarelas, sem aviso",
+ "linha": "Obres de Ramon Lull, vol. 3, página 10 do livro (verso da folha de rosto; 4 do PDF). Caminho: \"Sim, tirar o fundo\" ao abrir, Automático no livro todo com Tirar o fundo. O mesmo na página 7.",
+ "paineis": [
+  {"fonte": "pdf", "arquivo": "saida_teste/livros/LUL-067-Obres-vol3.pdf", "pagina": 10, "dpi": 60, "cor": "azul", "rotulo": "ANTES — o livro", "frase": "Papel amarelo, o texto da frente aparece ao contrário, carimbo da biblioteca."},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado.pdf", "pagina": 4, "dpi": 60, "cor": "laranja", "rotulo": "DEPOIS — Tirar o fundo", "frase": "Saiu igual ao livro: amarela. O \"Para revisar\" não avisou isso.", "circulo": [0.05, 0.05, 0.95, 0.6]},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf", "pagina": 4, "dpi": 60, "cor": "verde", "rotulo": "DEPOIS — Preto e branco à mão", "frase": "Escolhido só nesta página (tecla 2): papel branco, fica só o que é impresso."}
+ ]}

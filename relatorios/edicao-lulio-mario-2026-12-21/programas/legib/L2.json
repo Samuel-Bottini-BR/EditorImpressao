@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/legibilidade-L2.png",
+ "altura": 560,
+ "titulo": "Obres de Ramon Lull, vol. 3 — nota de rodapé (a letra menor)",
+ "linha": "Página 63 do PDF final (no PDF do livro: página 69). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.85). Caminho: endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais (onde estava na página).",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+   "pagina": 69,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+   "pagina": 63,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/livros/LUL-067-Obres-vol3.pdf",
+   "pagina": 69,
+   "dpi": 300,
+   "recorte": [
+    0.08,
+    0.805,
+    0.7,
+    0.845
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf",
+   "pagina": 63,
+   "dpi": 300,
+   "recorte": [
+    0.14523281596452328,
+    0.8740839440373085,
+    0.7727272727272727,
+    0.9180546302465024
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

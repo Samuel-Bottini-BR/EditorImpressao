@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo antes de editar: o que o projeto já sabe de cada ferramenta</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Estudo antes de editar: o que o projeto já sabe de cada ferramenta</h1>
+<p>Feito em 21/12/2026, antes de editar os dois livros (um do Raimundo Lúlio, um do Mário Ferreira dos Santos). Cada frase
+tem a fonte entre parênteses. "Livro" = o Livro de decisões (<code>docs/plano/DECISOES.md</code>); "Lista de bugs" = a seção 5 do
+plano (<code>docs/plano/PLANO-DEFINITIVO.md</code>); as fichas estão em <code>memoria/</code>.</p>
+<h2>O critério do resultado</h2>
+<ul>
+<li>O critério final do Samuel: "Eu quero que o papel saia branco, e o desenho também saia perfeito." (<code>CLAUDE.md</code> §1;
+  <code>memoria/geral/jeito-do-samuel.md</code> §3, pedido 22 de 01/08/2026).</li>
+<li>Nesta tarefa: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade." (D-1097).</li>
+<li>Na edição, cada página ocupa a folha inteira, e só importa deixar legível, a folha branca, os desenhos certos e a
+  página reta; formato, escala e margens de encadernação ficam para "Montar para imprimir" (D-314, 14/10/2026: "Aqui
+  eu só me preocupo em deixar legível, a folha branca, os desenhos certos, endireitar. Não penso em tamanho final,
+  formato nem margem.").</li>
+<li>O alvo de cor é o Mágico Pro do CamScanner, que o Kaique usa hoje: "removeu o amarelado do fundo, manteve apenas as
+  letras e imagens preservando suas cores originais, e alinhou a página" (<code>memoria/geral/kaique.md</code> §1; D-118).</li>
+<li>A queixa do Kaique sobre o Preto e branco: "a folha original está com leitura mais legível, mas o objetivo era tirar
+  o amarelado da pagina, pois a impressora pinta esse amarelo na pagina e se colocar em preto e branco, ela pinta esse
+  amarelo de cinza, nós queremos que fique branco a pagina e só a letras pretas." (<code>memoria/geral/kaique.md</code> §5). Ou
+  seja: papel branco é obrigatório, mas não à custa de letra mais fraca que no original.</li>
+<li>"Se eu quiser preto eu escolho o preto e branco, simples." (<code>memoria/geral/jeito-do-samuel.md</code> §3, 05/10/2026): nada
+  vira preto escondido fora do Preto e branco.</li>
+<li>Página nova sempre abre em Original, sem mexer; nada muda escondido (D-134; ficha 1.1).</li>
+<li>Na última escolha de filtro que o Samuel fez olhando os quatro lado a lado (Siebmacher 9 e Marial 7, impressos
+  antigos com papel amarelado): "o magico pro foi o melhor nos dois" (D-1096, 21/12/2026).</li>
+</ul>
+<h2>O caminho de um livro no programa</h2>
+<ul>
+<li>O livro abre direto na área de trabalho, sem nada ligado; o Automático roda quando a pessoa pede, no livro todo, em
+  páginas escolhidas ou numa página (D-002; <code>core/automatico.py</code>, topo).</li>
+<li>A ordem obrigatória do livro novo: dividir → endireitar a página inteira → achar o corte na página reta e cortar →
+  filtro → (cadernos). O giro de 90 em 90 vem antes de tudo (D-084; <code>CLAUDE.md</code> §7).</li>
+<li>O Automático tem sete etapas, nesta ordem de fábrica: Dividir folhas ao meio · Endireitar folhas tortas · Cortar as
+  bordas · Limpar a folha · Gravuras e fotos · Margens iguais · Montar cadernos (<code>core/automatico.py</code>, <code>ETAPAS</code>,
+  <code>NOMES</code>). Gravuras, Margens e Cadernos valem sempre no livro todo (<code>DO_LIVRO_TODO</code>).</li>
+<li>Mudar a ordem das etapas muda só a ordem em que elas rodam; a montagem da página segue sempre a ordem obrigatória
+  (D-003, D-016).</li>
+<li>O "Rodar" é uma ação só no Histórico: o Ctrl+Z desfaz o Automático inteiro (<code>core/automatico.py</code>, topo).</li>
+<li>Em livro já mexido à mão, o Automático pergunta se pula as páginas mexidas (D-004).</li>
+</ul>
+<h2>Dividir</h2>
+<ul>
+<li><strong>O que faz:</strong> separa a folha que tem duas páginas do livro em duas páginas (ficha 2.1).</li>
+<li><strong>Quando usar:</strong> só quando o livro tem duas páginas por folha; "Livro novo não divide. Dividir só quando o Kaique
+  pede, livro a livro" (D-080; ficha 2.1). "Tem livros que não tem que dividir folha" (Samuel, conferência 9, ficha 2.1).</li>
+<li><strong>O que o Samuel decidiu:</strong> ao marcar Dividir vem "o do ScanTailor" (D-089, 07/10/2026: "O do ScanTailor"); "o do
+  programa" fica como opção, e dá para trocar numa folha. O "corte da sobra" (beirada da folha vizinha) é opção
+  desligada (D-081). "A 1ª folha é a capa aberta" é opção do Dividir (D-616; <code>core/automatico.py</code>, <code>OPCOES</code>).</li>
+<li><strong>O que já deu errado:</strong> "o do programa" cortou letra em 58 de 471 folhas do Hugon (livro fotografado aberto); "o do
+  ScanTailor" cortou na dobra em todas as conferidas (<code>memoria/livros/hugon.md</code>). No Penido (xerox com espaço branco no
+  meio) "o do programa" cortou no meio do texto na folha 109 (<code>memoria/livros/penido.md</code>). O "corte da sobra" forçado
+  jogou fora uma página inteira do Hugon (folha 121) (<code>memoria/livros/hugon.md</code>). A vistoria de 26/11 achou 16
+  gambiarras no dividir (os três botões escolhem a linha cada um do seu jeito) (ficha 2.1). Defeito aberto: o Dividir
+  mostra a página sem filtro (Lista de bugs, 21/12).</li>
+<li><strong>Cuidado de encadernação:</strong> apagar uma página de livro dividido troca frente e verso das seguintes (Gradus,
+  <code>memoria/livros/gradus.md</code>; Samuel, 07/10/2026: "quando é apagada uma folha, tem que ser colocada uma no lugar dele").</li>
+</ul>
+<h2>Endireitar</h2>
+<ul>
+<li><strong>O que faz:</strong> acerta a inclinação da página pela conta do ScanTailor (ficha 2.2; D-079, D-082).</li>
+<li><strong>Quando usar:</strong> em todo scan, porque o corte depende da página reta: "deveriamos ter indireitado a folha antes de
+  cortar" (Samuel, <code>cg6</code>, 20/10/2026; ficha 2.2).</li>
+<li><strong>O que o Samuel decidiu:</strong> conta do ScanTailor de fábrica; diferença acima de 0,3° entre as contas vira "conferir"
+  (D-082). À mão: grade, ângulo em número com setas de 0,1° e alça (D-083). Não há girar de 90° automático: "nenhum dos
+  dois faz sozinho" (ficha 2.3).</li>
+<li><strong>O que já deu errado:</strong> depois de girar no Endireitar, as pontas que passam da beirada são cortadas, na tela e no
+  PDF (Lista de bugs, 14/12, parado por ele, D-1061).</li>
+</ul>
+<h2>Girar (90 em 90)</h2>
+<ul>
+<li><strong>O que faz:</strong> vira a folha de quarto em quarto; "aplicar em" copia o giro da folha da vez para todas, daqui em
+  diante, pares ou ímpares (ficha 2.3).</li>
+<li><strong>Quando usar:</strong> scan deitado (a folha inteira de lado). Numa folha dividida, cada página gira sozinha (D-636).</li>
+<li><strong>O que já deu errado:</strong> a vistoria de 26/11 achou 12 gambiarras no girar (o caminho muda pelo jeito de ver a tela)
+  (ficha 2.3). Na conferência de 15/12 o girar saiu igual na tela e no PDF
+  (<code>relatorios/motor-da-previa-2026-12-12/conferencia-parte1.md</code>).</li>
+</ul>
+<h2>Cortar as bordas</h2>
+<ul>
+<li><strong>O que faz:</strong> tira a borda do scan e a sombra; o corte de fábrica é o nosso, pela tinta, com 1 mm de papel depois da
+  última letra (D-078; ficha 2.5). Há opções por livro: caixa do conteúdo do ScanTailor (seguir a moldura ou o papel,
+  desligada, D-086), borda preta do scanner (desligada, D-085; "só o preto ou até a moldura", D-101), pintar de branco
+  o que sobra (D-088, D-092).</li>
+<li><strong>Quando usar:</strong> em todo scan com borda; ligar a borda preta só quando o livro tem a moldura preta do scanner.</li>
+<li><strong>O que o Samuel decidiu:</strong> "O programa sugere, o Kaique aceita" e muda o corte de uma página sem mudar as outras
+  (D-090, rodada 4, 08/10/2026). O corte nunca corta tinta; se encostar, avisa (D-077).</li>
+<li><strong>O que já deu errado:</strong> faixa preta que sobra em página torta com borda de scanner (Cursus 3, Antiphon 260,
+  Matemática 32: "tem que ficar rente a folha de papel, não pode ter preto ali.", D-097, pela metade). O aviso "Corte
+  deixou algo de fora" conta coisas que não são impressas (82 de 100 páginas do Marial, D-296 não construída). Livro
+  de folha grande: a caixa do conteúdo encolhe muito e "ninguém olhou se corta texto" (ficha 2.5).</li>
+</ul>
+<h2>Mover e Margens iguais</h2>
+<ul>
+<li><strong>O que fazem:</strong> o Mover arrasta o conteúdo dentro da folha; as Margens iguais põem todas as páginas do tamanho da
+  maior, com a margem em volta (10 mm dos lados, 5 mm em cima e embaixo, como o ScanTailor) (ficha 2.4; D-075, D-311;
+  <code>core/automatico.py</code>, <code>EXPLICACOES</code>).</li>
+<li><strong>Quando usar:</strong> para o livro sair com as páginas do mesmo tamanho. Mas as margens da encadernação (1,3 cm do papel,
+  costura 1 cm) são da hora de imprimir, não da edição (D-314, D-318; ficha 2.4).</li>
+<li><strong>O que o Samuel decidiu:</strong> "Todas as páginas do tamanho da maior: Sim" (G9b, ficha 2.4). Hoje valem sempre para o
+  livro todo, por escolha da gerente (D-484); ele quer poder usar só nas páginas escolhidas (D-1093, a fazer).</li>
+<li><strong>O que já deu errado (já anotado):</strong> na Mão, em "Uma página", a página aparece sem o Mover e sem as Margens iguais,
+  mas o PDF sai com elas (Lista de bugs, 15/12 e 21/12); rodadas em páginas escolhidas, as Margens valem para o livro
+  todo (Lista de bugs, 21/12).</li>
+</ul>
+<h2>Os filtros</h2>
+<p>Os cinco cartões do painel Filtro e da etapa "Limpar a folha": Original ("não mexe na página"), Preto e branco ("tira
+o amarelado, arquivo pequeno"), Melhorar ("limpa o fundo e mantém as cores"), Mágico pro ("cor viva e texto nítido"),
+Tirar o fundo ("tira o papel e deixa só o que está impresso", só em PDF com camadas) (<code>ui/automatico.py</code>,
+<code>FILTROS_DA_LIMPEZA</code>). Cada um tem o seu ajuste de 0 a 100 com 50 no meio: Força do preto, Clareza do fundo,
+Intensidade (D-114; <code>CLAUDE.md</code> §7).</p>
+<ul>
+<li><strong>Preto e branco.</strong> Tudo sai preto e branco; o vermelho e a letra colorida saem pretos e inteiros (D-146); foto e
+  pintura em tons de cinza, nunca pontilhadas (D-147); moldura e iluminura ficam com a cor de fábrica (D-144).
+  <strong>Quando usar:</strong> livro só de texto, com tinta escura, em que o papel branco puro importa. <strong>Já deu errado:</strong> a mancha
+  do verso vira marca preta legível, porque o filtro a escurece (<code>CLAUDE.md</code> §9, o defeito mais grave aberto); manchas
+  pretas nas laterais em marcas e dobras da folha (sessão 5 dos testes guiados, 10/11); "Preto e branco: a capa azul
+  sai preta" (sessão 6, 13/11); de muito perto aparecem borrões cinza que o PDF não tem (Lista de bugs, 15/12); o aviso
+  "Ficou escura" / "Texto quase sumiu" nunca aparece (Lista de bugs, 15/12). Os dez jeitos do ScanTailor existem como
+  opção, desligados (D-176). "Não existe binarizador vencedor único" (<code>CLAUDE.md</code> §9).</li>
+<li><strong>Melhorar.</strong> Limpa o fundo e mantém as cores. <strong>Já deu errado:</strong> tem duas limpezas escondidas que apagam letra fina
+  ("vencerás:" saiu "vencerás." no PDF, Na escola de Jesus 41) (Lista de bugs, 12/12); quadrados brancos nas partes
+  claras das gravuras, também no Mágico pro (sessão 5, 10/11).</li>
+<li><strong>Mágico pro.</strong> Cor viva e texto nítido, o mais perto do CamScanner. Usa as mesmas limpezas do Melhorar (Lista de
+  bugs, 12/12, "só lido no código"). Escolhido pelo Samuel como o melhor em duas páginas de impresso antigo (D-1096).
+  Queixa antiga do Kaique: "está deixando muito pixelado a imagem" (<code>memoria/geral/kaique.md</code> §5).</li>
+<li><strong>Original.</strong> Não mexe; serve de comparação e para página que piora com qualquer filtro.</li>
+<li><strong>Tirar o fundo.</strong> Só aparece em PDF com camadas (o fundo separado, como os do Internet Archive); o programa pergunta
+  uma vez ao abrir: "Este livro tem fundo separado. Quer tirar o fundo?" (D-134, D-135; ficha 1.1). Deixa como veio a
+  página em que tirar o fundo quebraria a figura ou a escrita (Lista de bugs, 12/12, Siebmacher 11).</li>
+</ul>
+<h2>As caixinhas do filtro</h2>
+<ul>
+<li><strong>Só as letras</strong> (dentro do Preto e branco): marcada, só as letras viram preto e branco e gravura, foto, moldura e
+  iluminura ficam como no original (D-148). Três jeitos: "Guardar a tinta forte" (de fábrica, com o docTR), "Guardar
+  tudo", "Guardar só o texto" (D-163, D-165; ficha 1.5). O "Para revisar" por coisa apagada só vale com ela (D-264).</li>
+<li><strong>Gravuras em tons de cinza</strong> (só no Preto e branco): "Para quando o programa se confundir: marcada, toda gravura que
+  ele achou sai em tons de cinza, mesmo a que ele tomou por enfeite." (balão do programa, <code>ui/automatico.py</code>,
+  <code>BALAO_GRAVURAS_CINZA</code>; D-588). Já deu errado: com o filtro escolhido à mão num livro que não passou pelo Automático,
+  nenhuma gravura é achada e a página inteira vira preto e branco (sessão 4, 09/11).</li>
+<li><strong>Respeitar as gravuras achadas:</strong> depois do Automático, o filtro escolhido numa página respeita a gravura marcada
+  (D-583, D-586); sem o Automático não há o que respeitar (sessão 4, 09/11).</li>
+<li><strong>Limpar a sujeira:</strong> Sem limpeza (de fábrica) · Limpeza bruta · Limpeza cuidadosa leve/média/forte (D-175, D-183).
+  Balão: a bruta "apaga todo ponto pequeno [...] some pingo do i, vírgula e tracinho de desenho"; a cuidadosa "só apaga
+  o que está longe das letras" (<code>core/pontinhos_scantailor.py</code>). O Samuel: "só deve ser usado se for selecionado junto,
+  e não como automatico" (ficha 2.7). Para letra fina, a bruta é perigosa.</li>
+<li><strong>Mais ajustes:</strong> Letra clara em fundo escuro (à mão, por página, D-177), Reduzir cores (não pode apagar letra,
+  D-189), Igualar a luz da página (tira a sombra da lombada e o canto escuro, desligado, D-195), Suavizar as letras
+  (só no Preto e branco), Tirar o chuvisco (0 a 100) (D-196, D-197; balões em <code>core/luz_scantailor.py</code>).</li>
+<li><strong>Força do preto sozinha:</strong> quando o texto sai falhado, o programa escurece a força só naquela página e avisa, com
+  "Desfazer" (D-186, D-277).</li>
+</ul>
+<h2>Limpar a folha (etapa do Automático)</h2>
+<ul>
+<li>É a etapa que aplica o filtro no livro (ou nas páginas escolhidas), com todas as opções do painel Filtro, inclusive
+  as caixinhas (D-594; <code>core/automatico.py</code>, <code>CAMPOS_DA_PAGINA</code>). É ela que liga a procura de gravuras que o "Respeitar"
+  e o "cinza" usam (sessão 4, 09/11). Por isso o filtro do livro deve entrar pelo Automático, e não só página a página.</li>
+</ul>
+<h2>Gravuras e fotos (etapa do Automático)</h2>
+<ul>
+<li>Separa desenho, foto e moldura do texto (<code>core/automatico.py</code>, <code>EXPLICACOES</code>); vale sempre no livro todo
+  (<code>DO_LIVRO_TODO</code>). A procura é o seletor do ScanTailor e a rede neural que só aponta (ficha 1.2; <code>CLAUDE.md</code> §3).</li>
+</ul>
+<h2>O "Para revisar"</h2>
+<ul>
+<li>A lista das páginas que o programa acha que se deve olhar, cada uma clicável e com o conserto como botão no aviso
+  (D-255, D-268). Avisos: página sem conteúdo ("Deixar em branco", "Tirar do livro", "está bom assim", D-269, D-271),
+  texto falhado, desenho apagado, corte que deixou algo de fora, inclinação diferente das outras (D-294), conferir o
+  fundo tirado (D-256). Ao processar com avisos pendentes, a janela "Antes de processar" lista as páginas e os motivos
+  (D-274).</li>
+<li>Meta: num livro bem escaneado, menos de 10% das páginas vão para o "Para revisar" (D-254, a conferir: o Boécio chega
+  a 34%).</li>
+<li>Já deu errado: o aviso "Corte deixou algo de fora" acusa coisas que não são impressas (D-296).</li>
+</ul>
+<h2>Montar cadernos e Montar para imprimir</h2>
+<ul>
+<li>"Montar cadernos" (etapa do Automático) monta o PDF na ordem da dobra, no tamanho do scan; "Montar para imprimir"
+  (no fim) faz o livreto A4 com duas A5, com as margens de encadernação (D-314, D-316, D-318, D-330). O Kaique encaderna
+  à mão em folhas de 4 páginas (<code>memoria/geral/kaique.md</code> §4). Para esta tarefa (o livro editado para o Samuel ver), o
+  PDF sai página a página, sem cadernos: a montagem é a fase seguinte (D-314).</li>
+</ul>
+<h2>Livros parecidos com os desta rodada</h2>
+<ul>
+<li><strong>Impresso antigo em latim:</strong> Palatino, Marial, Cursus, Rhetorica, Boécio (fichas em <code>memoria/livros/</code>). Papel
+  amarelado, tinta marrom (o amarelado está na tinta, <code>CLAUDE.md</code> §9), mancha do verso. O Boécio nasceu em resolução
+  baixa: "Scan de baixa resolução não se recupera" (<code>CLAUDE.md</code> §9; <code>memoria/livros/boecio.md</code>).</li>
+<li><strong>Livro escaneado com duas páginas por folha:</strong> Gradus (deitado, sombra de lombada no meio), Hugon (livro aberto
+  fotografado, dobra escura), Penido (xerox, espaço branco entre as páginas) (<code>memoria/livros/gradus.md</code>, <code>hugon.md</code>,
+  <code>penido.md</code>). Em todos, "o do ScanTailor" acertou a dobra.</li>
+</ul>
+<h2>Os testes de uso já feitos e o que acharam</h2>
+<ul>
+<li><strong>Teste com o mouse de 15/12</strong> (<code>relatorios/motor-da-previa-2026-12-12/conferencia-parte1.md</code>): Siebmacher, Palatino
+  e Na escola de Jesus restaurados até o PDF; a tela mostrou o mesmo que o PDF em 32 de 35 funções. Diferentes: o Mover
+  e as Margens iguais vistos na Mão; borrões cinza de perto no Preto e branco. Também: duas ações no Histórico quando o
+  dedo para no meio da régua. O jeito que ele usou para restaurar: Automático de fábrica (endireitar, cortar,
+  gravuras), tirar do livro a capa e a contracapa de couro, olhar as dúvidas, escolher o filtro numa página com
+  "Aplicar em: todas" e trocar só nas páginas que pediam.</li>
+<li><strong>Sessões do Samuel de 23/10 a 14/11</strong> (<code>relatorios/testes-guiados/</code>): Preto e branco à mão estraga a gravura (sessão
+  4); manchas pretas nas laterais no Preto e branco e quadrados brancos no Melhorar e no Mágico pro (sessão 5); capa
+  azul que sai preta no Preto e branco e "aplicar o filtro só em uma página" (sessão 6); páginas do Siebmacher em que o
+  fundo não saiu, e o "antes" do Automático com o papel velho (sessão 7).</li>
+<li><strong>Teste do Samuel de 21/12</strong> (Lista de bugs, 21/12): "Todas as páginas" demora mais de 3 minutos e não mostra o filtro
+  aplicado; o Dividir mostra a página sem filtro; as Margens rodadas em páginas escolhidas valem para o livro todo; não
+  dá para processar só uma página; a caixinha "Gravar em duas camadas" confunde.</li>
+</ul>
+<h2>Os defeitos que já se sabe que existem (para não contar como achado novo)</h2>
+<p>Os oito da ordem (campo "Todas as cópias conhecidas"): a Mão em "Uma página" sem o Mover e sem as Margens iguais; a
+régua que grava duas ações no Histórico; borrões cinza de perto no Preto e branco; o aviso "Ficou escura" / "Texto
+quase sumiu" que nunca aparece; "Todas as páginas" lento e sem o filtro; o Dividir sem filtro; as Margens das páginas
+escolhidas valendo para o livro todo; não dá para processar só uma página. Mais, da Lista de bugs e das sessões: a
+mancha do verso que escurece no Preto e branco; as limpezas escondidas do Melhorar que apagam letra fina; os quadrados
+brancos nas gravuras claras; as pontas cortadas depois de girar no Endireitar; o aviso "Corte deixou algo de fora"
+exagerado; a faixa preta que sobra em página torta com borda de scanner.</p>
+<h2>O que tiro disto para editar (o meu plano, antes de abrir os livros)</h2>
+<ol>
+<li>Classificar o livro antes: é scan ou texto digitado? Tem duas páginas por folha? Está deitado? Tem camadas? Qual a
+   resolução? (O que muda as etapas: Dividir só com duas páginas por folha; Girar só se deitado; "Tirar o fundo" só com
+   camadas; resolução baixa não se recupera.)</li>
+<li>Rodar o Automático no livro todo com Endireitar e Cortar (sempre em scan), Dividir só se precisa, e "Limpar a folha"
+   com o filtro escolhido depois de comparar os filtros em 3 ou 4 páginas típicas (texto, nota pequena, título,
+   figura). Gravuras e fotos ligada se o livro tem figura (para o "Respeitar" funcionar).</li>
+<li>Escolher o filtro pela legibilidade da letra menor, de perto, contra o original: papel branco sem perder traço. O
+   Mágico pro é o candidato de partida para impresso antigo amarelado (D-1096); o Preto e branco para texto moderno de
+   tinta preta, se não escurecer mancha do verso nem quebrar letra.</li>
+<li>Tirar do livro só o que não vai para impressão (capa de couro ou papelão, lombada); folha de rosto e guardas
+   impressas ficam (D-1013).</li>
+<li>Olhar o "Para revisar" e cada página, e conferir no PDF final as páginas típicas contra o original.</li>
+<li>Não ligar "Limpar a sujeira" nem as opções desligadas sem motivo visto na página (ficha 2.7; D-183).</li>
+</ol>
+<p class="rodape">Editor de Impressão &middot; gerado em 21/12/2026 às 20:05</p>
+</body>
+</html>

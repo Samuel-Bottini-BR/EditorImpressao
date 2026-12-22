@@ -1,0 +1,7 @@
+{"saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/problema-C-paginas-maiores.png", "altura": 420,
+ "titulo": "Problema C — páginas quase vazias saíram maiores que as outras",
+ "linha": "Obres de Ramon Lull, vol. 3, páginas 4 a 6 do PDF (10 a 12 do livro). Caminho: Automático com cortar as bordas (o de sempre) e Margens iguais. Na mesma escala.",
+ "paineis": [
+  {"fonte": "png", "arquivo": "saida_teste/olhar/tamanhos-pdf1.png", "cor": "laranja", "rotulo": "DEPOIS — corte de sempre", "frase": "As páginas com pouca coisa não foram cortadas e ficaram 17,4 x 28,4 cm; as outras, 16,1 x 26,2. Na impressão sairiam com a letra menor."},
+  {"fonte": "png", "arquivo": "saida_teste/olhar/tamanhos-pdf2.png", "cor": "verde", "rotulo": "DEPOIS — corte seguindo o conteúdo", "frase": "Todas do mesmo tamanho, 15,3 x 25,4 cm."}
+ ]}
