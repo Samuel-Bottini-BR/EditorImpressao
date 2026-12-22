@@ -41,7 +41,7 @@ continua inteira mais abaixo, em "A entrega da ordem de 21/12", sem mudança.
 ## Plano desta volta (andamento)
 
 - [x] 1. Abrir as 14 fotos, uma por uma, e escrever uma linha por foto (seção "Volta 1: as 14 fotos", logo abaixo).
-- [ ] 2. Entregar: o formulário da entrega desta volta, com "Perguntas para o Samuel" vazia.
+- [x] 2. Entregar: o formulário da entrega desta volta, com "Perguntas para o Samuel" vazia.
 
 ## Volta 1: as 14 fotos
 
@@ -85,6 +85,106 @@ faixa das margens em volta. Bate com o relatório.
    o mesmo das fotos do Palatino; o relatório e a tabela da entrega de 21/12 dizem cinco. O conteúdo da foto está certo.
 2. Nas fotos do Siebmacher com as margens, a olho não se vê a faixa das margens (é branca sobre o fundo branco da foto);
    ela aparece no mapa da diferença, como a faixa preta em volta da página.
+
+## Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: esta volta não mexe no programa, só escreve o que as fotos mostram. Antes e depois
+desta volta, o programa é o mesmo de `ffd78ff4` (o da entrega de 21/12): os lugares da prévia mostram a página como sai
+no PDF (no Siebmacher 9, com as margens iguais, a olho). O que muda é só a entrega: ela passa a dizer, foto por foto, o
+que as 14 do Siebmacher 9 e do Marial 7 mostram.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: esta volta não conserta nem muda código. A causa da volta foi a entrega de 21/12 sem as 14 fotos abertas
+(regra de abrir cada imagem, uma por uma); a regra e os caminhos do programa são os da entrega de 21/12, mais abaixo, e
+não mudaram.
+
+## O que li da peça de fora e onde
+
+Não se aplica: nenhuma peça de fora usada. Só a ferramenta de ler arquivo, para abrir as fotos, e o Pillow (já do
+projeto) para cortar cópias das fotos largas numa pasta de rascunho fora do projeto.
+
+## O que foi feito
+
+Abri, uma por uma, as 14 fotos do Siebmacher 9 e do Marial 7 que o agente de 21/12 tinha tirado e não aberto, e escrevi
+uma linha por foto (seção "Volta 1: as 14 fotos"). As 7 do Marial estão iguais ao PDF ponto por ponto; no Siebmacher, 3
+estão iguais ponto por ponto e as que mostram as margens iguais estão iguais a olho, como o relatório já dizia.
+
+## Arquivos criados ou alterados
+
+- `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ONDE-PAREI.md` (só este; nenhuma foto, nenhum programa, nenhum
+  teste)
+
+## Como cumpri cada uma
+
+- **D-1003 (abrir todas as imagens):** abri as 14 com a ferramenta de ler arquivo, uma por uma, e as três largas também
+  cortadas ao meio; prova do tipo texto: a tabela "Volta 1: as 14 fotos", uma linha por foto, com o que cada uma mostra
+  e se a tela está igual ao PDF. Abri também o mapa da diferença do Siebmacher, para conferir a frase do relatório.
+- **D-1096 (o Mágico pro no Siebmacher 9 e no Marial 7):** conferi que as 14 fotos dizem "filtro Mágico pro" no caminho
+  e mostram a página no Mágico pro (papel branco; no Marial, as manchas de água que o Mágico pro guarda; no "comparar",
+  o Original de propósito). Não refiz nem troquei nenhuma foto.
+- **D-1017 (qualquer dúvida, parar e avisar):** nenhuma foto contradiz o relatório; as duas coisas que anotei (o título
+  "quatro cartões" e as margens que não se veem a olho) não mudam o que a foto prova, e vão escritas aqui e em
+  "Ressalvas" para a gerente decidir. "Perguntas para o Samuel" fica vazia.
+
+## Testes
+
+Nenhum teste novo nem mudado: esta volta só mudou este arquivo. A rodada inteira do GitHub que vale é a da entrega de
+21/12: **50924197991**, 7.447 passaram, 0 falharam (ver "Testes" da entrega de 21/12, abaixo). Não rodei nada no PC.
+
+## Testes com peça de mentira
+
+- nenhum: esta volta não escreveu nem mudou teste; os da entrega de 21/12 estão descritos lá, mais abaixo.
+
+## Caminho e função
+
+Não se aplica: nenhum caminho do programa foi mexido nesta volta. A lista "caminho → função" que vale é a da entrega de
+21/12, mais abaixo, com a prova `tests/test_motor_da_previa_parte2.py`.
+
+## Máquina ou olho
+
+- **Olho:** as 14 fotos, abertas uma por uma (a tabela acima). O Samuel confere a olho no teste dele.
+- **Máquina:** nenhuma medida nova; os números de cada foto são os do `parte2/fotos/medidas.json` da entrega de 21/12,
+  que conferi contra o número escrito embaixo de cada foto (batem).
+
+## Ressalvas
+
+1. Abri as fotos, não o programa: o que elas mostram foi tirado pelo agente de 21/12, com o programa escondido. Não
+   refiz nenhuma (a ordem não deixa).
+2. Nas fotos dos cartões do Siebmacher (7.570 pontos de largura), a imagem inteira aparece pequena; por isso abri também
+   as duas metades. Diferença de menos de um ponto não se vê em nenhuma foto: o "igual a olho" é o que a foto mostra, e
+   o "só nos contornos" vem do mapa da diferença.
+3. O título "os quatro cartões" na foto do Siebmacher (e nas do Palatino) está errado na contagem: são cinco. O conteúdo
+   está certo. Anoto em "Ideias e bugs"; não mexi (as fotos e o programa delas não estão no "Pode mexer").
+4. A faixa das margens iguais não se distingue a olho nas fotos do Siebmacher (branca sobre branco).
+
+## Velocidade
+
+Não se aplica: nenhuma linha do programa mudou nesta volta. A medida que vale é a da entrega de 21/12 (filtro do GitHub,
+rodada 50876075851, "igual").
+
+## Ideias e bugs
+
+- **Bug pequeno (22/12/2026), não impede:** o título da foto dos cartões diz "os quatro cartões" mesmo quando são cinco
+  (livro com camadas: Siebmacher 9, Palatino 66 e 67). Onde: `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py`,
+  linha 263 (texto fixo). Print: `parte2/fotos/siebmacher_p009-06-07-os-cartoes-do-filtro.png`. É só do programa das
+  fotos, não do Editor.
+- Os da entrega de 21/12 continuam valendo (mais abaixo).
+
+## Perguntas para o Samuel
+
+Nenhuma.
+
+## Commit
+
+O trabalho desta volta, no ramo `motor-da-previa-parte2-volta1-2026-12-21` (com push): `afb5097c` (item 1, as 14
+fotos) e o commit do item 2, que fecha este formulário.
+
+## Páginas em que foi conferido
+
+Siebmacher 9 (página 9 do "Schön Neues Modell Buch", Endireitar, Cortar, Limpar, Gravuras e fotos, Margens iguais,
+Mágico pro) e Marial 7 (página 7 do "Marial de sermoens", Endireitar, Cortar, Limpar, Mágico pro): as 7 fotos de cada,
+abertas uma por uma (tabela acima). As outras quatro páginas já tinham sido abertas na entrega de 21/12.
 
 # A entrega da ordem de 21/12 (como ficou; esta volta não muda nada dela)
 
