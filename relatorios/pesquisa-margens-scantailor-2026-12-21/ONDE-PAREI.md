@@ -77,7 +77,7 @@ ficam com ele.
 - [x] Item 1 — feito (abaixo).
 - [x] Item 2 — feito (abaixo, "Complemento, item 2").
 - [x] Item 3 — feito (abaixo, "Complemento, item 3").
-- [ ] Item 4
+- [x] Item 4 — feito (abaixo, "Complemento, item 4").
 - [ ] Item 5
 
 ---
@@ -172,6 +172,39 @@ incluir esse caminho também. **Outro achado de leitura (não fotografado):** o 
 Dividir abre a janela "Em quais páginas?" (`ui/dialogo_escolher_paginas.py`; `ui/tela_conferir.py::_escolher_paginas_do_mover`
 2490, `_escolher_paginas_do_corte` 7113), com a regra de que as páginas com valor próprio vêm desmarcadas (D-090). É a
 peça que já existe para "as escolhidas" de uma ferramenta; a grade "Todas as páginas" é a das escolhidas do Automático.
+
+## Complemento, item 4: os desenhos da proposta 1 em cada lugar
+
+**São desenhos, não o programa.** Feitos com Pillow (script só no scratchpad, `pesq-margens/montar.py` e
+`pagina_margens.py`) em cima dos prints de hoje do item 3, no modelo do girar: cabeça com o livro e o caminho, faixa azul
+"HOJE" (o print), faixa verde "COM A PROPOSTA 1" (o desenho, minha sugestão quando há mais de um jeito) e faixa laranja
+"jeito B" onde há outro jeito; o que olhar com círculo vermelho. A página pintada é desenhada a partir da página 12 (e 13)
+de verdade, renderizada do PDF: a margem de 10 mm dos lados e 5 mm em cima e embaixo (de fábrica, D-075) em volta da
+página escaneada inteira (sem o Cortar ligado, o conteúdo é a página inteira, como no nosso programa hoje); a faixa roxa
+clara, a linha cheia em volta da página e na margem, a borda da folha tracejada (aqui coincide com a margem, porque as 16
+páginas têm o mesmo tamanho: não há sobra para igualar), uma linha de apoio de pé no meio, as medidas "10" e "5" e, onde
+se puxa, as alças. **Cada desenho foi aberto depois de feito** (e de novo depois de cada correção: título que passava da
+borda, texto do "▾" que saía como quadradinho, frase das miniaturas e da grade que dizia mais do que o print provava).
+
+| Lugar | Desenho | Frase: o que o Kaique vê e o que mexe | Jeitos |
+|---|---|---|---|
+| Resumo | `imagens/complemento-resumo.png` | os oito lugares em verde, lado a lado | — |
+| 1. Área de trabalho | `imagens/complemento-lugar-1-area-de-trabalho.png` | Ferramenta nova "Margens" na barra da esquerda (abaixo do Mover). A página grande pintada, com as medidas; puxa a linha com o mouse. Painel: quatro medidas, cadeados, "usar o branco que a página já tinha", "aplicar em" (só esta, todas, daqui em diante, pares, ímpares, escolhidas), "do tamanho das outras páginas", nove botões. Embaixo, "Folha desta página: 21,3 × 27,5 cm" (número copiado do Mover de hoje). A tira não muda. | um só (é a proposta 1 do relatório anterior, posta na tela) |
+| 2. Painel Automático | `imagens/complemento-lugar-2-painel-automatico.png` | A etapa 6 continua só ligando, desligando e rodando; a frase diz os números do livro e quantas páginas têm margem própria (sugestão minha: hoje ela diz só "ligada no livro todo"). Aqui não se puxa linha. A página grande, com a Mão, mostra a margem branca (o conserto). | um só |
+| 3. Janela grande do Automático | `imagens/complemento-lugar-3-janela-grande.png` | É a janela dos números do livro (como o "Default parameters" do ScanTailor, S10). O "depois" mostra a margem pintada e as medidas; a frase "Esta etapa vale sempre no livro todo" vira "Rodar: no livro todo, nas escolhidas ou só nesta página" (consequência da D-1093). | **A (sugiro):** só mostra; muda-se digitando. **B:** também se puxa a linha no "depois" (um segundo lugar de puxar; o ScanTailor não tem) |
+| 4. Tela grande | `imagens/complemento-lugar-4-tela-grande.png` | Aberto com a ferramenta Margens, o "Ver de perto" abre em "modo Margens" (como hoje, com o Cortar, ele abre mostrando o corte que se arrasta: `ampliar`, 9155-9158): a página pintada, com zoom, e a linha se puxa ali. A "tela cheia" do Automático segue o jeito escolhido no lugar 3. O ScanTailor não tem tela grande (S3). | um só |
+| 5. "Uma página" | `imagens/complemento-lugar-5-uma-pagina.png` | Com a ferramenta Margens: a página da vez pintada (como o ScanTailor, S1). Com a Mão e as outras: a página como sai, com a margem branca (o conserto que a D-1093 manda fazer junto). | um só |
+| 6. "Duas lado a lado" | `imagens/complemento-lugar-6-duas-lado-a-lado.png` | As páginas 12 e 13 pintadas, com as medidas; serve para ver as duas margens da costura juntas. O ScanTailor não tem (S2). | **A (sugiro):** clica-se numa das duas, ela vira a página da vez e se puxa a linha dela. **B:** só para olhar; para puxar, volta-se a "Uma página" |
+| 7. Miniaturas | `imagens/complemento-lugar-7-miniaturas.png` | — | **A (sugiro):** continuam como saem no PDF (D-649) e ganham só uma bolinha roxa na página com margem própria (parecido com a marca de desvio do ScanTailor, S4). **B (como o ScanTailor):** pintadas de roxo enquanto a ferramenta Margens está escolhida — **muda a D-649** ("O preview as miniaturas tem que estar sincronizada"), então só com o sim dele (D-605) |
+| 8. "Todas as páginas" | `imagens/complemento-lugar-8-todas-as-paginas.png` | Não ganha controle novo: continua sendo onde se escolhem as páginas para o Automático rodar a etapa só nelas (12, 14 e 16 no desenho); a página com margem própria ganha a bolinha roxa. O "aplicar em: escolhidas" da ferramenta usaria a janela "Em quais páginas?" que o Cortar e o Mover já usam (uma peça só, §11.12; D-090: valor próprio vem desmarcado). | um só |
+
+**O que não faz sentido em algum lugar:** puxar a linha no painel Automático (é estreito e é o lugar de rodar, não de
+ajustar uma página) — por isso lá a proposta é só a frase. Em todos os outros lugares a proposta faz sentido.
+
+**Uma regra só (§11.12), para quem for construir [dedução minha, a conferir no plano]:** a conta da margem de cada página
+num lugar só (hoje `core/margens_scantailor.py` → com a D-1093, a DLL do ScanTailor), e todos os lugares acima chamando
+a mesma função de "como sai" (`compor_como_no_pdf`); a pintura roxa e as linhas seriam uma camada só de desenho por cima,
+usada pela ferramenta, pelo "Ver de perto" e (se ele quiser) pelo "depois" do Automático e pelo lado a lado.
 
 # Pesquisa anterior (21/12/2026), guardada como estava
 
