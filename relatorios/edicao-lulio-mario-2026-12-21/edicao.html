@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dois livros da sua lista editados no Editor de Impressão</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Dois livros da sua lista editados no Editor de Impressão</h1>
+<p>Editei um livro de cada autor da planilha "Entrada do Editor - Lulio e Mario Ferreira", usando a versão de teste do
+programa como o Kaique usaria: o Automático, depois página por página, até o PDF. Os dois PDFs estão na sua Área de
+Trabalho, na pasta <strong>edicao-teste-21-12</strong>. Nenhuma linha do programa mudou; usei cópias dos livros.</p>
+<h2>O resultado</h2>
+<ul>
+<li><strong>Raimundo Lúlio — "Obres de Ramon Lull, vol. 3"</strong> (LUL-067): 276 páginas, papel branco, nada de texto perdido nas
+  páginas que comparei. Arquivo grande: 367 MB.</li>
+<li><strong>Mário Ferreira dos Santos — "Filosofia concreta, vol. 3"</strong> (MFS-029): as 97 folhas com duas páginas viraram 192
+  páginas, sem a sombra preta da lombada, nada perdido. 11 MB.</li>
+<li><strong>Achei 5 problemas no programa</strong> (abaixo, com print). Três são defeitos; dois ainda não se sabe.</li>
+</ul>
+<p><strong>Troquei o livro do Lúlio.</strong> A sugestão era o "Artificium sive ars brevis" (LUL-014). Antes de editar, separei os 208
+livros da planilha por tipo de PDF: o tipo mais comum do Lúlio é o scan com o fundo separado (o do Internet Archive),
+e o LUL-014 é de outro tipo. Peguei o menor volume das "Obres", que é do tipo mais comum. O do Mário já era do tipo
+mais comum dele (duas páginas por folha).</p>
+<p><strong>Também achei na planilha:</strong> 63 livros repetidos com nomes diferentes (129 linhas apontam para 63 arquivos iguais;
+sem repetidos são 142 livros) e um arquivo estragado, o LUL-110 ("Secreta secretorum"), que não abre direito. A lista
+completa está no relatório "tipos-de-pdf".</p>
+<h2>As escolhas em cada livro, e por quê</h2>
+<p><strong>Lúlio (scan com o fundo separado, papel amarelado, letra pequena, título em vermelho, uma página em cores):</strong></p>
+<ul>
+<li>Ao abrir, o programa perguntou "Quer tirar o fundo?": respondi <strong>Sim</strong>. O papel sai branco e a letra fica a do scan,
+  sem retoque, e o vermelho continua vermelho.</li>
+<li>Automático no livro todo: <strong>endireitar, cortar seguindo o conteúdo, Tirar o fundo, Margens iguais</strong> (todas as
+  páginas do mesmo tamanho, o texto no mesmo lugar do livro).</li>
+<li><strong>Preto e branco só em duas páginas</strong> (a falsa folha de rosto e o verso da folha de rosto), que continuaram amarelas
+  depois do "Tirar o fundo".</li>
+<li><strong>Tirei do livro</strong> a capa e a contracapa de pano, o ex-libris e o bolso da biblioteca e as guardas em branco (12
+  páginas, número par, para a folha de rosto continuar do lado da frente). <strong>Deixei em branco</strong> os 5 versos em branco
+  de dentro do livro, para frente e verso não trocarem na encadernação.</li>
+</ul>
+<p><strong>Mário (xerox em preto e branco, duas páginas por folha, letra pequena e fina):</strong></p>
+<ul>
+<li>Automático no livro todo: <strong>dividir (o do ScanTailor), endireitar, cortar seguindo o conteúdo, Preto e branco,
+  Margens iguais.</strong> O Preto e branco devolve a letra preta e cheia (o xerox já era preto e branco).</li>
+<li><strong>Tirei do livro</strong> a metade em branco da primeira folha (para a folha de rosto ser a página 1) e a metade em branco
+  da última. <strong>Deixei em branco</strong> 6 versos em branco de dentro.</li>
+<li><strong>Acertei à mão o corte de duas páginas</strong> (ferramenta Cortar, arrastando as alças) onde tinha ficado um pedaço da
+  sombra da lombada.</li>
+</ul>
+<h2>A legibilidade: original e PDF lado a lado</h2>
+<p>Onze páginas típicas (texto, nota de rodapé, folha de rosto, figura em cores, página escura), de longe e de perto, no
+mesmo trecho. <strong>Em todas: nada perdido.</strong> Olhe com atenção a figura em cores do Lúlio: a letra grande azul ganhou
+pontinhos brancos onde o papel aparecia no original.</p>
+<p><img alt="Lúlio, texto corrido" src="prints/legibilidade-L1.png" /></p>
+<p><img alt="Lúlio, nota de rodapé" src="prints/legibilidade-L2.png" /></p>
+<p><img alt="Lúlio, folha de rosto em vermelho e preto" src="prints/legibilidade-L3.png" /></p>
+<p><img alt="Lúlio, fac-símile em cores" src="prints/legibilidade-L4.png" /></p>
+<p><img alt="Lúlio, página com o verso aparecendo" src="prints/legibilidade-L5.png" /></p>
+<p><img alt="Lúlio, notas do fim" src="prints/legibilidade-L6.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Mário, texto corrido" src="prints/legibilidade-M1.png" /></p>
+<p><img alt="Mário, nota de rodapé" src="prints/legibilidade-M2.png" /></p>
+<p><img alt="Mário, folha de rosto" src="prints/legibilidade-M3.png" /></p>
+<p><img alt="Mário, títulos e asteriscos" src="prints/legibilidade-M4.png" /></p>
+<p><img alt="Mário, beirada escura do xerox" src="prints/legibilidade-M5.png" /></p>
+<p><strong>A tela contra o PDF:</strong> em tudo o que usei, a página grande da área de trabalho mostrou o mesmo que saiu no PDF (o
+corte, o fundo tirado, o Preto e branco, o corte arrastado). Conferi a olho, não ponto por ponto. A exceção são as
+Margens iguais, que a Mão em "Uma página" não mostra (defeito que você já anotou).</p>
+<p><img alt="A tela e o PDF" src="prints/previa-igual-ao-pdf.png" /></p>
+<h2>Os problemas que achei (novos)</h2>
+<p><strong>A. O corte de sempre cortou o fim de uma legenda — defeito do programa.</strong> Na página em cores do Lúlio, "de la
+Biblioteca provin-" saiu "de la Biblioteca pr". A regra é que o corte nunca corta letra. Com "Cortar seguindo o
+conteúdo (como o ScanTailor)" a legenda saiu inteira, e foi o que usei.</p>
+<p><img alt="Problema A" src="prints/problema-A-legenda-cortada.png" /></p>
+<p><strong>B. O "Tirar o fundo" deixou duas páginas amarelas, sem aviso — defeito do programa (falta o aviso).</strong> O programa
+deixa a página como veio quando acha que tirar o fundo estragaria algo; mas o "Para revisar" não avisou, e o Kaique
+imprimiria duas páginas amarelas com o texto do verso aparecendo. Resolvi com Preto e branco só nelas. É parecido com o
+que você achou no Siebmacher, página 11 (anotado em 12/12: a tela não diz o motivo).</p>
+<p><img alt="Problema B" src="prints/problema-B-pagina-amarela.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><strong>C. Com o corte de sempre, as páginas quase vazias saíram maiores que as outras — defeito do programa.</strong> Falsas folhas
+de rosto, páginas de título só e versos em branco não foram cortadas (o programa as trata como capa), e as Margens
+iguais as deixaram de fora: 17,4 × 28,4 cm contra 16,1 × 26,2 nas outras. Na impressão, a letra delas sairia menor. Com
+o corte seguindo o conteúdo, todas saíram do mesmo tamanho.</p>
+<p><img alt="Problema C" src="prints/problema-C-paginas-maiores.png" /></p>
+<p><strong>D. A página de antes e depois da janela do Automático demora minutos — ainda não se sabe se é só aqui.</strong> No Lúlio
+ficou "preparando..." por mais de 3 minutos, duas vezes; no Mário chegou em uns 2 min 40 s. Usei o programa escondido
+(sem aparecer na sua tela): pode ser diferente na tela de verdade.</p>
+<p><img alt="Problema D" src="prints/problema-D-automatico-preparando.png" /></p>
+<p><strong>E. Um pedaço da sombra da lombada ficou em duas páginas do Mário — ainda não se sabe se é defeito ou o limite do
+corte.</strong> Nas outras 190 páginas o corte tirou a sombra. Acertei as duas à mão.</p>
+<p><img alt="Problema E" src="prints/problema-E-risca-da-lombada.png" /></p>
+<p><strong>Problemas que você já tinha anotado e que apareceram:</strong> a Mão em "Uma página" não mostra as Margens iguais; a janela
+do Automático mostrou, no "depois", uma faixa preta na beirada que o PDF não tem (a janela ainda não usa o motor novo da
+prévia).</p>
+<h2>O que fica como próximo passo</h2>
+<ul>
+<li>As <strong>notas para a skill de editar livros (versão 1)</strong> estão no relatório "notas-para-a-skill", organizadas pelos
+  tipos de PDF da planilha. Esta rodada cobriu os dois tipos mais comuns (79 dos 142 livros). Faltam os do Google Books
+  já em preto e branco, os de texto digitado e os impressos antigos em tons.</li>
+<li>Ficaram, sem tirar, um carimbo e números a lápis da biblioteca em duas páginas do começo do Lúlio. Não tirei para não
+  arriscar apagar letra.</li>
+<li>Não testei a montagem para imprimir em A4.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 21/12/2026 às 22:02</p>
+</body>
+</html>
