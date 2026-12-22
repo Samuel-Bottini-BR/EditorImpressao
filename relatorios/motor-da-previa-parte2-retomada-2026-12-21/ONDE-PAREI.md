@@ -129,8 +129,13 @@ estão iguais ponto por ponto e as que mostram as margens iguais estão iguais a
 
 ## Testes
 
-Nenhum teste novo nem mudado: esta volta só mudou este arquivo. A rodada inteira do GitHub que vale é a da entrega de
-21/12: **50924197991**, 7.447 passaram, 0 falharam (ver "Testes" da entrega de 21/12, abaixo). Não rodei nada no PC.
+Nenhum teste novo nem mudado: esta volta só mudou este arquivo. Não rodei nada no PC.
+
+**GitHub, rodada inteira desta volta: 51160323212** (ramo `motor-da-previa-parte2-volta1-2026-12-21`, no commit
+`5e285bc7`), esperada até o fim: **330 arquivos, 7.447 testes passaram, 0 falharam, 0 erros**, 155 pulados; o porteiro
+passou; os botões e os prints da janela real passaram. Disparei porque a trava não aceitava a rodada de 21/12
+(50924197991): depois dela o agente de 21/12 guardou `parte2/testes-no-pc.txt`, que não é `.md`. O resultado é o mesmo
+da rodada de 21/12.
 
 ## Testes com peça de mentira
 
