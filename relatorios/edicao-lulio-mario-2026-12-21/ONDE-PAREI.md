@@ -10,7 +10,7 @@ páginas; nenhuma linha do programa muda).
 1. [x] Estudar antes de editar (`estudo`).
 2. [x] Classificar os 208 livros da planilha e preparar (`tipos-de-pdf`; os dois livros abertos e olhados).
 3. [x] Editar o Lúlio (agora o LUL-067, ver abaixo). PDF final: `saida_teste/pdfs/LUL-067-Obres-vol3-editado-2.pdf` (276 páginas).
-4. [ ] Editar o Mário Ferreira.
+4. [x] Editar o Mário Ferreira. PDF final: `saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-2.pdf` (192 páginas).
 5. [ ] Conferir a legibilidade.
 6. [ ] As notas para a skill (versão 1).
 7. [ ] Entregar.

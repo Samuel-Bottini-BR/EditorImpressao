@@ -1,6 +1,6 @@
 {"saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/problema-D-automatico-preparando.png", "altura": 650,
- "titulo": "Problema D — a página de antes e depois do Automático não chegou",
+ "titulo": "Problema D — a página de antes e depois do Automático demora minutos",
  "linha": "Janela do Automático (\"Rodar o automático...\"), Obres de Ramon Lull, vol. 3, página 40. Com Tirar o fundo e Margens iguais marcadas.",
  "paineis": [
-  {"fonte": "png", "arquivo": "relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-04-automatico-antes-depois.png", "recorte": [0.0, 0.0, 1.0, 1.0], "cor": "laranja", "rotulo": "Depois de 3 minutos", "frase": "O lado direito continua \"preparando...\" (aconteceu nas duas vezes neste livro).", "circulo": [0.68, 0.1, 0.99, 0.76]}
+  {"fonte": "png", "arquivo": "relatorios/edicao-lulio-mario-2026-12-21/prints/LUL067-04-automatico-antes-depois.png", "recorte": [0.0, 0.0, 1.0, 1.0], "cor": "laranja", "rotulo": "Depois de 3 minutos", "frase": "O lado direito continuou \"preparando...\" por mais de 3 minutos, nas duas vezes neste livro. No livro do Mário chegou, mas em uns 2 min 40 s.", "circulo": [0.68, 0.1, 0.99, 0.76]}
  ]}

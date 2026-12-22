@@ -1,0 +1,8 @@
+{"saida": "relatorios/edicao-lulio-mario-2026-12-21/prints/problema-E-risca-da-lombada.png", "altura": 620,
+ "titulo": "Problema E — uma risca preta da lombada ficou na página depois do corte",
+ "linha": "Filosofia concreta, vol. 3, folha 2, página da esquerda (\"Advertência ao leitor\"; página 2 do PDF). Caminho: Automático — dividir (o do ScanTailor), endireitar, cortar seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {"fonte": "pdf", "arquivo": "saida_teste/livros/MFS-029-Filosofia-Concreta-3.pdf", "pagina": 2, "dpi": 60, "recorte": [0.0, 0.0, 0.5, 1.0], "cor": "azul", "rotulo": "ANTES — o livro", "frase": "A sombra preta da lombada desce do alto, na beirada de dentro.", "circulo": [0.78, 0.0, 1.0, 0.45]},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado.pdf", "pagina": 2, "dpi": 70, "cor": "laranja", "rotulo": "DEPOIS — o corte do programa", "frase": "A risca (3 cm) ficou no alto da página do PDF. Só nesta página do livro.", "circulo": [0.75, 0.0, 1.0, 0.35]},
+  {"fonte": "pdf", "arquivo": "saida_teste/pdfs/MFS-029-Filosofia-Concreta-3-editado-2.pdf", "pagina": 2, "dpi": 70, "cor": "verde", "rotulo": "DEPOIS — corte acertado à mão", "frase": "Ferramenta Cortar: arrastei a alça de cima e as dos lados. A risca saiu."}
+ ]}
