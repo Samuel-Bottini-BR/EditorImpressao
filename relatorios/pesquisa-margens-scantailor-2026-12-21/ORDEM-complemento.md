@@ -181,3 +181,4 @@ o trabalho parado nela, com os prints que faltam). Commit "Item N do plano: ..."
 `pesquisa-margens-complemento-2026-12-22`.
 
 **Pode:** 22/12/2026 — D-1105 — texto eae7498a6f09 — selo 1ea68c4a2133
+**Aberta:** 22/12/2026 16:29 — selo 89c344fb44e3
