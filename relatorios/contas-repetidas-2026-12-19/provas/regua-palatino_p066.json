@@ -1,0 +1,51 @@
+[
+ {
+  "passo": "escolher o Melhorar",
+  "hoje": 66,
+  "uma_vez_por_filtro": 47,
+  "guardando_entre_os_passos": 47,
+  "iguais": true
+ },
+ {
+  "passo": "regua do Melhorar para 60",
+  "hoje": 66,
+  "uma_vez_por_filtro": 47,
+  "guardando_entre_os_passos": 27,
+  "iguais": true
+ },
+ {
+  "passo": "regua do Melhorar para 70",
+  "hoje": 66,
+  "uma_vez_por_filtro": 47,
+  "guardando_entre_os_passos": 27,
+  "iguais": true
+ },
+ {
+  "passo": "trocar para o Magico pro",
+  "hoje": 74,
+  "uma_vez_por_filtro": 54,
+  "guardando_entre_os_passos": 33,
+  "iguais": true
+ },
+ {
+  "passo": "regua do Magico pro para 60",
+  "hoje": 74,
+  "uma_vez_por_filtro": 54,
+  "guardando_entre_os_passos": 32,
+  "iguais": true
+ },
+ {
+  "passo": "trocar para o Preto e branco",
+  "hoje": 16,
+  "uma_vez_por_filtro": 15,
+  "guardando_entre_os_passos": 10,
+  "iguais": true
+ },
+ {
+  "passo": "regua do Preto e branco para 60",
+  "hoje": 16,
+  "uma_vez_por_filtro": 15,
+  "guardando_entre_os_passos": 10,
+  "iguais": true
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "melhorar, 1 ao mesmo tempo, cabem 4": {
+  "feitas": 20,
+  "diferentes": 20,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "melhorar, 4 ao mesmo tempo, cabem 4": {
+  "feitas": 25,
+  "diferentes": 20,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "melhorar, 8 ao mesmo tempo, cabem 4": {
+  "feitas": 50,
+  "diferentes": 20,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "melhorar, 12 ao mesmo tempo, cabem 4": {
+  "feitas": 50,
+  "diferentes": 20,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "melhorar, 12 ao mesmo tempo, cabem 64": {
+  "feitas": 20,
+  "diferentes": 20,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "preto_e_branco, 1 ao mesmo tempo, cabem 4": {
+  "feitas": 16,
+  "diferentes": 16,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "preto_e_branco, 4 ao mesmo tempo, cabem 4": {
+  "feitas": 16,
+  "diferentes": 16,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "preto_e_branco, 8 ao mesmo tempo, cabem 4": {
+  "feitas": 30,
+  "diferentes": 16,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "preto_e_branco, 12 ao mesmo tempo, cabem 4": {
+  "feitas": 27,
+  "diferentes": 16,
+  "paginas_iguais_as_de_uma_por_vez": true
+ },
+ "preto_e_branco, 12 ao mesmo tempo, cabem 64": {
+  "feitas": 16,
+  "diferentes": 16,
+  "paginas_iguais_as_de_uma_por_vez": true
+ }
+}

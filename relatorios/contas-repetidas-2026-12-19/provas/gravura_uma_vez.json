@@ -1,0 +1,86 @@
+{
+ "palatino_p066": {
+  "procuras_cada_um_por_si": 3,
+  "procuras_aproveitando": 1,
+  "cartoes": {
+   "preto_e_branco": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 3194976
+   },
+   "melhorar": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 3194976
+   },
+   "magico_pro": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 3194976
+   }
+  }
+ },
+ "siebmacher_p009": {
+  "procuras_cada_um_por_si": 3,
+  "procuras_aproveitando": 1,
+  "cartoes": {
+   "preto_e_branco": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 2130156
+   },
+   "melhorar": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 2130156
+   },
+   "magico_pro": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 2130156
+   }
+  }
+ },
+ "escola_p035": {
+  "procuras_cada_um_por_si": 3,
+  "procuras_aproveitando": 1,
+  "cartoes": {
+   "preto_e_branco": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 7157150
+   },
+   "melhorar": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 7157150
+   },
+   "magico_pro": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 7157150
+   }
+  }
+ },
+ "graduale_p221": {
+  "procuras_cada_um_por_si": 3,
+  "procuras_aproveitando": 1,
+  "cartoes": {
+   "preto_e_branco": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 22540893
+   },
+   "melhorar": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 22540893
+   },
+   "magico_pro": {
+    "iguais": true,
+    "pontos": 0,
+    "de": 22540893
+   }
+  }
+ }
+}

@@ -1,0 +1,1468 @@
+{
+ "escola_p035 preto_e_branco": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 12,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 19,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  }
+ },
+ "escola_p035 melhorar": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 33,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 21,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 7,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 12,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 43,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 3,
+   "iguais": false,
+   "pontos": 108871,
+   "de": 5743205,
+   "fracao": 0.018956488580853373,
+   "maior": 26,
+   "media_onde_muda": 1.9474240155780695,
+   "mais_de_16_tons": 15,
+   "caixa": [
+    4,
+    10,
+    1909,
+    2933
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 1041164,
+    "de": 5743205,
+    "fracao": 0.18128623303538705,
+    "maior": 255,
+    "media_onde_muda": 127.05930381765025,
+    "mais_de_16_tons": 737352,
+    "caixa": [
+     0,
+     0,
+     1937,
+     2965
+    ]
+   },
+   "o outro Melhorar da pagina inteira": {
+    "iguais": false,
+    "pontos": 58134,
+    "de": 5743205,
+    "fracao": 0.010122222696212307,
+    "maior": 115,
+    "media_onde_muda": 7.52382426807032,
+    "mais_de_16_tons": 7764,
+    "caixa": [
+     101,
+     0,
+     1761,
+     1230
+    ]
+   }
+  }
+ },
+ "escola_p035 magico_pro": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 5,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 5,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 31,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 17,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 12,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 69,
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 548,
+   "de": 5743205,
+   "fracao": 9.541710595390553e-05,
+   "maior": 21,
+   "media_onde_muda": 4.839416058394161,
+   "mais_de_16_tons": 19,
+   "caixa": [
+    115,
+    0,
+    1715,
+    95
+   ]
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 3,
+   "iguais": false,
+   "pontos": 108786,
+   "de": 5743205,
+   "fracao": 0.01894168848230213,
+   "maior": 69,
+   "media_onde_muda": 1.927867556487048,
+   "mais_de_16_tons": 19,
+   "caixa": [
+    20,
+    14,
+    1891,
+    2929
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 5743205
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 1046438,
+    "de": 5743205,
+    "fracao": 0.18220453562079014,
+    "maior": 255,
+    "media_onde_muda": 126.92280383548763,
+    "mais_de_16_tons": 739985,
+    "caixa": [
+     0,
+     0,
+     1937,
+     2965
+    ]
+   },
+   "o outro Melhorar da pagina inteira": {
+    "iguais": false,
+    "pontos": 58139,
+    "de": 5743205,
+    "fracao": 0.010123093290244732,
+    "maior": 115,
+    "media_onde_muda": 7.5181203667073735,
+    "mais_de_16_tons": 7764,
+    "caixa": [
+     101,
+     0,
+     1761,
+     1230
+    ]
+   }
+  }
+ },
+ "siebmacher_p009 preto_e_branco": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 10,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  }
+ },
+ "siebmacher_p009 melhorar": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 12,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 24,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 101644,
+   "de": 2067500,
+   "fracao": 0.0491627569528416,
+   "maior": 8,
+   "media_onde_muda": 1.1178623430797685,
+   "mais_de_16_tons": 0,
+   "caixa": [
+    0,
+    0,
+    1654,
+    1250
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 281320,
+    "de": 2067500,
+    "fracao": 0.1360677146311971,
+    "maior": 255,
+    "media_onde_muda": 187.76679226503626,
+    "mais_de_16_tons": 267511,
+    "caixa": [
+     0,
+     0,
+     1654,
+     1250
+    ]
+   },
+   "o outro Melhorar da pagina inteira": "nao roda nesta pagina"
+  }
+ },
+ "siebmacher_p009 magico_pro": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 12,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 5,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 6,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 25,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 22551,
+   "de": 2067500,
+   "fracao": 0.010907376058041112,
+   "maior": 44,
+   "media_onde_muda": 2.2993658817790785,
+   "mais_de_16_tons": 9,
+   "caixa": [
+    0,
+    0,
+    1654,
+    1250
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 2067500
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 281155,
+    "de": 2067500,
+    "fracao": 0.13598790810157194,
+    "maior": 255,
+    "media_onde_muda": 192.2548665326955,
+    "mais_de_16_tons": 267917,
+    "caixa": [
+     0,
+     0,
+     1654,
+     1250
+    ]
+   },
+   "o outro Melhorar da pagina inteira": "nao roda nesta pagina"
+  }
+ },
+ "palatino_p066 preto_e_branco": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 5,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 11,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  }
+ },
+ "palatino_p066 melhorar": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 14,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 25,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 13034,
+   "de": 2300589,
+   "fracao": 0.0056655056596375975,
+   "maior": 6,
+   "media_onde_muda": 1.2735921436243671,
+   "mais_de_16_tons": 0,
+   "caixa": [
+    0,
+    15,
+    1251,
+    1815
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 298816,
+    "de": 2300589,
+    "fracao": 0.1298867377006497,
+    "maior": 255,
+    "media_onde_muda": 143.1559856232598,
+    "mais_de_16_tons": 273003,
+    "caixa": [
+     0,
+     0,
+     1251,
+     1839
+    ]
+   },
+   "o outro Melhorar da pagina inteira": "nao roda nesta pagina"
+  }
+ },
+ "palatino_p066 magico_pro": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 14,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 5,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 26,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 51838,
+   "de": 2300589,
+   "fracao": 0.022532490592626495,
+   "maior": 47,
+   "media_onde_muda": 2.3332690304409893,
+   "mais_de_16_tons": 74,
+   "caixa": [
+    14,
+    15,
+    1223,
+    1822
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 2300589
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 299596,
+    "de": 2300589,
+    "fracao": 0.13022578131078608,
+    "maior": 255,
+    "media_onde_muda": 152.9541849690917,
+    "mais_de_16_tons": 274925,
+    "caixa": [
+     0,
+     0,
+     1251,
+     1839
+    ]
+   },
+   "o outro Melhorar da pagina inteira": "nao roda nesta pagina"
+  }
+ },
+ "graduale_p221 preto_e_branco": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 14,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 19,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  }
+ },
+ "graduale_p221 melhorar": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 13,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 4,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 14,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 32,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 499300,
+   "de": 20948070,
+   "fracao": 0.023835131351002743,
+   "maior": 8,
+   "media_onde_muda": 1.3063308632084918,
+   "mais_de_16_tons": 0,
+   "caixa": [
+    0,
+    0,
+    3843,
+    5434
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 5682077,
+    "de": 20948070,
+    "fracao": 0.2712458474694805,
+    "maior": 255,
+    "media_onde_muda": 101.99209109626638,
+    "mais_de_16_tons": 2806431,
+    "caixa": [
+     0,
+     0,
+     3855,
+     5434
+    ]
+   },
+   "o outro Melhorar da pagina inteira": "nao roda nesta pagina"
+  }
+ },
+ "graduale_p221 magico_pro": {
+  "tinta": {
+   "o_que": "Onde ha tinta (a procura da gravura, o papel que nao toca a letra, a letra ponto a ponto): uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sauvola": {
+   "o_que": "A separacao da tinta (Sauvola) da mesma pagina: uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "capa": {
+   "o_que": "\"E capa ou papel?\" e \"a pagina tem conteudo?\": uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sem_tinta": {
+   "o_que": "\"Ha tinta nesta pagina?\": uma vez.",
+   "poupadas": 2,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "cinza": {
+   "o_que": "A pagina em tons de cinza: uma vez por imagem.",
+   "poupadas": 13,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "cor": {
+   "o_que": "A pagina nas contas de cor (HSV e LAB): uma vez por imagem.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "luz": {
+   "o_que": "A luz da folha (o fundo liso): uma vez.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "nivel": {
+   "o_que": "O nivel do papel e os outros percentis da mesma imagem: uma vez.",
+   "poupadas": 5,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "engordar": {
+   "o_que": "Engordar a mesma tinta com o mesmo pincel: uma vez.",
+   "poupadas": 3,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "areas": {
+   "o_que": "Desenhar as areas da marcacao numa tela so, em vez de uma tela do tamanho da pagina para cada area.",
+   "poupadas": 14,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "corte": {
+   "o_que": "O corte medido duas vezes (pagina torta e pagina reta): o que e igual nas duas, uma vez.",
+   "poupadas": 1,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "todas": {
+   "o_que": "Todas as de cima juntas (e, no Melhorar, tambem a fundo_pronto).",
+   "poupadas": 33,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "fundo_pronto": {
+   "o_que": "_limpar_cada_gravura usa o filtro da pagina, que ja esta pronto, e nao faz outro Melhorar na pagina inteira. No Melhorar deve sair igual (e a mesma conta); no Magico pro, muda.",
+   "poupadas": 0,
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "sem_ida_e_volta": {
+   "o_que": "Dois passos seguidos em LAB (a curva que clareia o papel e o preto mais fundo, ou o realce): o segundo usa os numeros do primeiro, sem voltar para a imagem comum e converter de novo.",
+   "poupadas": 1,
+   "iguais": false,
+   "pontos": 138769,
+   "de": 20948070,
+   "fracao": 0.006624428885334066,
+   "maior": 68,
+   "media_onde_muda": 2.3286324755528973,
+   "mais_de_16_tons": 1944,
+   "caixa": [
+    0,
+    5,
+    3843,
+    5429
+   ]
+  },
+  "sem_troca_no_fim": {
+   "iguais": true,
+   "pontos": 0,
+   "de": 20948070
+  },
+  "quem_usa": {
+   "o filtro da pagina": {
+    "iguais": false,
+    "pontos": 5683288,
+    "de": 20948070,
+    "fracao": 0.27130365709108284,
+    "maior": 255,
+    "media_onde_muda": 108.55320916342794,
+    "mais_de_16_tons": 2812665,
+    "caixa": [
+     0,
+     0,
+     3855,
+     5434
+    ]
+   },
+   "o outro Melhorar da pagina inteira": "nao roda nesta pagina"
+  }
+ }
+}
