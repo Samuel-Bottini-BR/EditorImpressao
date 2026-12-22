@@ -76,7 +76,7 @@ ficam com ele.
 
 - [x] Item 1 — feito (abaixo).
 - [x] Item 2 — feito (abaixo, "Complemento, item 2").
-- [ ] Item 3
+- [x] Item 3 — feito (abaixo, "Complemento, item 3").
 - [ ] Item 4
 - [ ] Item 5
 
@@ -140,6 +140,38 @@ números do livro novo ficam numa janela à parte (Default parameters), que é o
 Automático; e há o "rodar tudo" pela lista das etapas, que é o mais parecido com o nosso painel Automático. **Duas
 páginas lado a lado e tela cheia não existem lá** [dedução pela ausência no código]: nesses lugares a proposta 1 seria
 coisa nossa, não cópia.
+
+## Complemento, item 3: os lugares do nosso programa, com print de hoje
+
+**Como os prints foram feitos.** O programa desta cópia (commit de partida `dc45cc15`), escondido
+(`QT_QPA_PLATFORM=offscreen`, letras por `QT_QPA_FONTDIR=C:/Windows/Fonts`), janela 1600 × 900 (as janelas à parte: 1400
+× 860 e 1500 × 880), pasta de dados trocada por `isolar_pasta_de_dados` (de `pasta_de_dados_dos_scripts.py`) para uma
+pasta do scratchpad, nunca a do Samuel. Livro: cópia das 16 primeiras páginas do "Na escola de Jesus" (o PDF já vem uma
+página por folha: "já dividido" sem passar pelo Dividir; é o livro do print do Samuel no ScanTailor). Livro aberto do
+zero; as Margens iguais ligadas **pela caixinha do Cortar** (`caixa_margens_iguais.setChecked(True)`, o mesmo sinal do
+clique), e espera de 40 s para a medida por trás terminar; nada mais ligado (sem Cortar, filtro Original). Três rodadas
+(a 2ª e a 3ª para acertar a página 12 em todos os lugares e para ver o "depois" do Automático inteiro). O script ficou só
+no scratchpad (`pesq-margens/tirar_prints.py`), nenhum arquivo de script no projeto. **Cada print foi aberto com a
+ferramenta de ler arquivo e conferido; onde a margem era fina demais, ampliei um pedaço e abri de novo.**
+
+| Lugar | O que se vê hoje (conferido no print) | Função no nosso código | Print |
+|---|---|---|---|
+| **Área de trabalho: a barra da esquerda e o painel** | Não há ferramenta de margens. Com o **Cortar**: no fim do painel, "JÁ FEITO NO LIVRO TODO", a caixinha "Margens iguais" **marcada** e "mudar no Automático...". Com o **Mover**: a página dentro da área branca, com a margem branca em volta, e "Área branca: A própria página (21,3 × 27,5 cm)". | barra: `ui/widgets/trilha_agrupada.py` (`FERRAMENTA_*`) e `ui/tela_conferir.py::escolher_ferramenta` (1563) / `_ferramenta_da_trilha`; painel: `ui/widgets/paineis.py::PainelPropriedades` (1348); caixinha: `ui/tela_conferir.py::_montar_aba_bordas` (1920-, a caixinha em 1976-1995) e `_mudar_margens_iguais` (1999-2016); Mover: `_montar_aba_mover` (2228), `_atualizar_o_mover` (2302) → `_com_as_margens` (4935) → `core/pipeline.py::margens_na_tela` (5194) | `imagens/compl-hoje-1a-cortar-margens-ligadas.png`, `compl-hoje-1b-mover.png` |
+| **Painel Automático** | Etapa "6 Margens iguais — ligada no livro todo"; embaixo "Rodar: no livro todo", "Rodar 1 etapa", "abrir em janela grande", "escolher páginas...". | `ui/automatico.py::PainelAutomatico` (689); frase da etapa em `texto_das_opcoes` (148); botões em 750-770 | `imagens/compl-hoje-2-painel-automatico.png` |
+| **Janela grande do Automático** (etapa Margens iguais) | "Esta etapa vale sempre no livro todo."; quatro margens em mm (10/10/5/5), "página menor, de cima a baixo: no meio", "de um lado ao outro: no meio"; à direita o antes e depois. Com a linha puxada toda para a direita, o **depois** aparece inteiro **com a margem branca** em volta da página; com a linha toda à esquerda, o antes (a página crua, sem margem). | `ui/automatico.py::PainelDeOpcoes._opcoes_margens` (2530), `_mostrar_opcoes` (2638); antes e depois: `PaginaAntesEDepois` (1575), conta do depois em `core/automatico.py` (1293-1305, 1377-1381, 1543-1564) → `compor_como_no_pdf` | `imagens/compl-hoje-3-janela-grande-depois.png` (a linha toda à direita) |
+| **Tela grande**: o "Ver de perto" da área de trabalho | A página 12 grande, **sem a margem**: só a borda branca fina da própria página escaneada (conferido ampliando o canto; a mesma borda fina aparece na Mão). Filtros embaixo, "comparar" em cima. | `ui/tela_conferir.py::ampliar` (9142; o modo sai da ferramenta: Dividir → corte da lombada, Cortar → o corte que se arrasta, o resto → filtro); `ui/tela_ampliada.py::TelaAmpliada._atualizar_imagens` (278-302: `previas.pegar`, a prévia, sem a conta das margens) | `imagens/compl-hoje-4a-ver-de-perto.png` |
+| **Tela grande**: a "tela cheia" do Automático | O mesmo antes e depois da janela grande, grande; com a linha toda à direita, o depois **com a margem branca**. | `ui/automatico.py::TelaCheiaDoAntesEDepois` (1220), aberta por `PaginaAntesEDepois.abrir_em_tela_cheia` (1895) | `imagens/compl-hoje-4b-tela-cheia-do-automatico.png` |
+| **"Uma página"** (Mão) | A página 12 **sem a margem** (a página encosta no fundo escuro; o defeito já registrado). | a vista da Mão (prévia), `ui/tela_conferir.py::_acertar_a_vista_da_pagina` (8638); não mostra a conta das margens [dedução pelo print e pelo defeito já registrado; não segui o caminho inteiro no código] | `imagens/compl-hoje-5-uma-pagina-mao.png` |
+| **"Duas lado a lado"** | As páginas 12 e 13 juntas, cada uma numa folha branca **com a margem em volta** (conferido ampliando: a faixa branca é larga, não é a borda do scan). | `ui/tela_conferir.py::_previa_do_lado_a_lado` (8913) → `_como_sai_no_pdf` (4949) → `core/pipeline.py::compor_como_no_pdf` (4942) | `imagens/compl-hoje-6-duas-lado-a-lado.png` |
+| **Miniaturas** (a tira) | As 16 miniaturas; no tamanho delas **não dá para ver** se a margem branca está lá (ampliei e não consegui afirmar). Pelo código, saem como no PDF. | `ui/widgets/tira_miniaturas.py::TiraMiniaturas` (317); `ui/tela_conferir.py::miniatura_como_sai` (5732), `_acertar_as_miniaturas_movidas` (5744) | a tira embaixo de `compl-hoje-5-uma-pagina-mao.png` (e em pares, embaixo de `compl-hoje-6-...`) |
+| **"Todas as páginas"** ("ver todas") | A grade das 16 páginas; "marcar várias", "0 escolhidas", "todas", "nenhuma", "rodar o automático nelas...". É a mesma grade que o "escolher páginas..." do Automático abre (`ui/janela_principal.py::escolher_paginas_para_o_automatico`, 1240-1246 → `abrir_para_escolher`). | `ui/tela_conferir.py::abrir_todas_as_paginas` (8451), `_pagina_dentro_da_folha` (usa `miniatura_como_sai`, D-649); `ui/widgets/todas_as_paginas.py::TodasAsPaginas` (313) | `imagens/compl-hoje-8-todas-as-paginas.png` |
+
+**Achado no caminho (não é defeito novo, é o mesmo da Mão):** o "Ver de perto" também mostra a página sem a margem (usa a
+prévia, como a Mão). O conserto que a D-1093 manda fazer junto ("a arrumação do preview não mostrar as margens") tem de
+incluir esse caminho também. **Outro achado de leitura (não fotografado):** o "usar em todas..." do Cortar, do Mover e do
+Dividir abre a janela "Em quais páginas?" (`ui/dialogo_escolher_paginas.py`; `ui/tela_conferir.py::_escolher_paginas_do_mover`
+2490, `_escolher_paginas_do_corte` 7113), com a regra de que as páginas com valor próprio vêm desmarcadas (D-090). É a
+peça que já existe para "as escolhidas" de uma ferramenta; a grade "Todas as páginas" é a das escolhidas do Automático.
 
 # Pesquisa anterior (21/12/2026), guardada como estava
 
