@@ -9,6 +9,9 @@ programa muda).
 
 1. [x] A lista da rodada (os 142 livros, as cópias, o tipo, a obra/volume/tomo; os escaneados duas vezes; PARAR e
    devolver a pergunta). **Feito; o trabalho está PARADO aqui, esperando a resposta do Samuel às perguntas abaixo.**
+   - 22/12, a pedido dele (D-1116, "mas todos esses estão inteiros né?"): conferidas todas as páginas de todos os
+     arquivos dos 23 livros (programas `conferir_inteiros.py`, `alinhar_por_desenho.py`, `sobras.py`,
+     `classificar_sobras.py`, `numeros_das_paginas.py`, `imagem_das_sobras.py`); resultado em cada linha da pergunta 1.
 2. [ ] Os livros já editados na primeira rodada (MFS-029 para a pasta certa e o registro; LUL-067 espera a escolha).
 3. [ ] Os tipos com receita (A e D), um por vez.
 4. [ ] Um tipo novo (C, E e B): o primeiro de cada, e parar.
@@ -113,8 +116,8 @@ e as perguntas que só ele responde.
   (3 volumes), *Tratado de economia* (2 volumes): **todos os volumes estão na lista.** No MFS-024 (tomo 2) as páginas 1
   e 2 não mostram o número do tomo (só a meia folha de rosto).
 - MFS-085/086, *Tratado de esquematologia*: a folha de rosto diz **"Manuscrito incompleto e sem revisão final"**.
-- MFS-064/066, *Origem dos grandes erros*: começa na lista de obras e no índice, **sem folha de rosto**; o índice vai
-  até a página 210 (conferir o fim na hora de editar).
+- MFS-064/066, *Origem dos grandes erros*: começa na lista de obras e no índice, **sem folha de rosto**, e **faltam as
+  páginas impressas 14 a 19**; o fim (página 212, "Palavras finais") está lá. O texto digitado (MFS-063) está inteiro.
 - MFS-034, *Filosofia e cosmovisão*: a folha 1 traz o índice antes da folha de rosto (ordem trocada no scan).
 - A conferir na hora de editar: MFS-058 (*O homem que nasceu póstumo*: a lista do autor diz "2 vols."; o arquivo tem
   111 páginas) e MFS-078 (*Teoria geral das tensões*: uma lista do autor anuncia "I vol." e "II vol.").
@@ -157,7 +160,7 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | LUL-005 = LUL-008 | A | 716 | Arbor scientiae | - | - | p. 5 | começa na portada interna 'Anno Domini MDXV'; ver o grupo |
 | LUL-006 = LUL-007 | A | 718 | Arbor scientiae | - | - | p. 5 | Lyon, Pillehotte, 163[5] (a data sai cortada na folha de rosto); ver o grupo |
 | LUL-009 | C | 466 | Ars inventiva veritatis; Tabula generalis; Commentum | - | - | p. 5 | letra gótica, título em vermelho; ver o par com LUL-010 |
-| LUL-010 | A | 451 | Ars inventiva veritatis; Tabula generalis; Commentum | - | - | p. 9 | a mesma edição do LUL-009, em cinza; ver o par |
+| LUL-010 | A | 451 | Ars inventiva veritatis; Tabula generalis; Commentum | - | - | p. 9 | a mesma edição do LUL-009, em cinza. AVISO: incompleto, faltam as últimas folhas (fim do índice, marca do impressor, privilégios) e as últimas estão rasgadas |
 | LUL-011 = LUL-012 | A | 286 | Ars magna generalis et ultima | - | - | p. 11 | edição de Bernardo de Lavinheta; título em vermelho e preto |
 | LUL-013 | C | 132 | Articuli fidei | - | - | p. 1 | Paris, Gorbin, 1578 |
 | LUL-014 | C | 90 | Artificium sive ars brevis | - | - | p. 5 | 1565 |
@@ -166,8 +169,8 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | LUL-018 | A | 196 | Contemplationes, primeiro volume; Libellus Blaquerne | 1 | - | metadados e p. 5 | AVISO: 'primum volumen Contemplationum' — é o primeiro volume; os outros não estão na lista. Folha de rosto não vista (p. 1 a 3: guardas) |
 | LUL-019 | B | 232 | De alchimia opuscula | - | - | p. 1 a 4 | folha de rosto não vista (p. 1 a 4: capa e guardas) |
 | LUL-020 = LUL-021 | A | 170 | De laudibus B. Mariae Virginis; De natali pueri Jesu; Liber clericorum | - | - | p. 1 | AVISO: começa no sumário, sem folha de rosto |
-| LUL-022 | C | 390 | De secretis naturae (Colônia 1567) | - | - | p. 3 | Colônia, Birckmann, 1567; ver o par com LUL-023 |
-| LUL-023 = LUL-024 | A | 392 | De secretis naturae (Colônia 1567) | - | - | p. 3 | Colônia, Birckmann, 1567; ver o par com LUL-022 |
+| LUL-022 | C | 390 | De secretis naturae (Colônia 1567) | - | - | p. 3 | Colônia, Birckmann, 1567; falta a figura em roda (está no LUL-023); ver o par |
+| LUL-023 = LUL-024 | A | 392 | De secretis naturae (Colônia 1567) | - | - | p. 3 | Colônia, Birckmann, 1567; falta a figura dobrável da folio 178 (está no LUL-022); ver o par |
 | LUL-025 | B | 406 | De secretis naturae, libri duo (1541) | - | - | p. 1 a 4 | folha de rosto não vista (p. 1 a 4: capa, ex-libris) |
 | LUL-026 | E | 95 | Doutrina para crianças | - | - | p. 4 | texto digitado |
 | LUL-027 | E | 240 | Félix, ou o Livro das Maravilhas | - | Parte I | p. 3 | AVISO: 'Parte I'; a parte II não está na lista. Ver o par com LUL-028 |
@@ -198,7 +201,7 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | LUL-063 = LUL-064 | A | 378 | Obres de Ramon Lull | 20 | Rims, tomo II | p. 7 e 9 | Medicina de peccat; Aplicació de l'Art general; Del Consili |
 | LUL-065 = LUL-066 | A | 438 | Obres de Ramon Lull | 21 | - | p. 7 e 9 | Libre de Home; Libre de Anima Racional; Libre dels Angels |
 | LUL-067 = LUL-068 | A | 288 | Obres de Ramon Lull | 03 | Libre de Contemplació, tomo II | p. 7 e 9 | par com LUL-087; já editado na primeira rodada |
-| LUL-069 = LUL-070 | A | 446 | Obres de Ramon Lull | 04 | Libre de Contemplació, tomo III | p. 7 e 9 | par com LUL-088 |
+| LUL-069 = LUL-070 | A | 446 | Obres de Ramon Lull | 04 | Libre de Contemplació, tomo III | p. 7 e 9 | par com LUL-088; 8 páginas fora de ordem (impressas 337 a 352) |
 | LUL-071 = LUL-072 | A | 404 | Obres de Ramon Lull | 06 | Libre de Contemplació, tomo V | p. 9 e 11 | par com LUL-092 |
 | LUL-073 = LUL-074 | A | 498 | Obres de Ramon Lull | 07 | Libre de Contemplació, tomo VI | p. 7 e 9 | par com LUL-093 |
 | LUL-075 = LUL-078 | A | 674 | Obres de Ramon Lull | 08 | Libre de Contemplació, tomo VII | p. 7 e 9 | par com LUL-095 |
@@ -209,7 +212,7 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | LUL-087 | A | 288 | Obres de Ramon Lull | 03 | Libre de Contemplació, tomo II | p. 7 e 9 | o mesmo livro do LUL-067 |
 | LUL-088 = LUL-089 | A | 444 | Obres de Ramon Lull | 04 | Libre de Contemplació, tomo III | p. 7 e 9 | o mesmo livro do LUL-069 |
 | LUL-090 = LUL-091 | A | 534 | Obres de Ramon Lull | 05 | Libre de Contemplació, tomo IV | p. 7 e 9 | só um arquivo |
-| LUL-092 | A | 402 | Obres de Ramon Lull | 06 | Libre de Contemplació, tomo V | p. 7 e 9 | o mesmo livro do LUL-071 |
+| LUL-092 | A | 402 | Obres de Ramon Lull | 06 | Libre de Contemplació, tomo V | p. 7 e 9 | o mesmo livro do LUL-071; 8 páginas fora de ordem (impressas 321 a 336) |
 | LUL-093 = LUL-094 | A | 500 | Obres de Ramon Lull | 07 | Libre de Contemplació, tomo VI | p. 7 e 9 | o mesmo livro do LUL-073 |
 | LUL-095 | A | 676 | Obres de Ramon Lull | 08 | Libre de Contemplació, tomo VII | p. 7 e 9 | o mesmo livro do LUL-075 |
 | LUL-096 | A | 550 | Obres de Ramon Lull | 09 | - | p. 7 e 9 | o mesmo livro do LUL-076 |
@@ -229,7 +232,7 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | LUL-112 | B | 516 | Testamentum (Colônia 1566) | - | - | p. 1 | Colônia, Birckmann, 1566; foto do livro aberto. Ver o par com LUL-113 |
 | LUL-113 = LUL-114 | A | 519 | Testamentum (Colônia 1566) | - | - | p. 5 | Colônia, Birckmann, 1566. Ver o par com LUL-112 |
 | LUL-115 | E | 280 | Tractat d'astronomia | - | - | p. 1 | texto digitado, latim e catalão |
-| LUL-116 | C | 120 | Tractatus brevis de conservatione vitae | - | - | p. 3 | Estrasburgo, Zetzner, 1616. Ver o par com LUL-117 |
+| LUL-116 | C | 120 | Tractatus brevis de conservatione vitae | - | - | p. 3 | Estrasburgo, Zetzner, 1616. AVISO: faltam 2 páginas do prefácio Ad lectorem (estão no LUL-117) |
 | LUL-117 | C | 120 | Tractatus brevis de conservatione vitae | - | - | p. 1 | a mesma edição do LUL-116, outro exemplar |
 | MFS-001 | E | 186 | A sabedoria da unidade | - | - | p. 1 | texto digitado |
 | MFS-002 | E | 146 | A sabedoria das leis eternas | - | - | p. 7 | texto digitado; na própria folha de rosto: 'Enciclopédia, Série III, Mathesis Megiste, Parte II, Tomo IV' (numeração da enciclopédia, não do livro) |
@@ -274,8 +277,8 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | MFS-058 = MFS-059 | E | 111 | O homem que nasceu póstumo | - | - | p. 1 | texto digitado. AVISO a conferir: a lista das obras do autor (MFS-057, p. 2) diz '2 vols.'; este arquivo tem 111 páginas |
 | MFS-062 | D | 132 | Ontologia e cosmologia | - | - | p. 1 | 'Volume V' (numeração da enciclopédia) |
 | MFS-063 = MFS-065 | E | 124 | Origem dos grandes erros filosóficos | - | - | metadados | texto digitado; ver o grupo com MFS-064 e MFS-066 |
-| MFS-064 | D | 99 | Origem dos grandes erros filosóficos | - | - | p. 1 | AVISO: começa na lista de obras e no índice, sem folha de rosto; ver o grupo |
-| MFS-066 | D | 99 | Origem dos grandes erros filosóficos | - | - | p. 1 | a planilha diz '(incompleto)'; ver o grupo |
+| MFS-064 | D | 99 | Origem dos grandes erros filosóficos | - | - | p. 1 | AVISO: começa na lista de obras e no índice, sem folha de rosto, e faltam as páginas impressas 14 a 19; ver o grupo |
+| MFS-066 | D | 99 | Origem dos grandes erros filosóficos | - | - | p. 1 | idêntico ao MFS-064 página por página (mesmas faltas); a planilha diz '(incompleto)' |
 | MFS-067 | D | 120 | Pitágoras e o tema do número | - | - | p. 1 e 2 | IBRASA; capa verde em cores na p. 1 |
 | MFS-068 | D | 115 | Práticas de oratória | - | - | camada de texto |  |
 | MFS-069 = MFS-070 | D | 143 | Psicologia | - | - | p. 2 | 2.ª edição, 1956 (Enciclopédia vol. III) |
@@ -293,7 +296,6 @@ folha; E texto digitado; F estragado. "Onde li": a página do PDF onde vi a obra
 | MFS-089 | D | 145 | Técnica do discurso moderno (1953) | - | - | p. 1 e 2 | 1.ª edição, outubro de 1953: outra edição que o MFS-090 |
 | MFS-090 | D | 115 | Técnica do discurso moderno | - | - | camada de texto | 5.ª edição, novembro de 1960 (p. 2 e 3): outra edição que o MFS-089 |
 
-
 ## Perguntas para o Samuel
 
 ### Pergunta 1 — Qual arquivo editar, nos livros que estão na lista em mais de um arquivo
@@ -303,42 +305,76 @@ diferentes: é o mesmo livro (as mesmas páginas, a mesma edição), escaneado d
 Você pediu para escolher qual editar. O outro não é apagado: continua no acervo e entra no registro como "ficou de fora".
 Nada do programa muda com esta escolha; ela só decide qual PDF vai para "Livros para imprimir".
 
-**Como conferi.** Comparei 12 páginas espalhadas de cada par (o texto e o desenho da página batem, na mesma ordem) e
-montei uma imagem de cada um: uma faixa colorida por arquivo, com a folha de rosto, duas páginas do mesmo lugar e um
-pedaço de perto, para ver qual tem a letra mais nítida. As imagens estão em `prints/par-01` a `prints/par-23`.
+**Os arquivos estão inteiros? (a sua pergunta de 22/12: "mas todos esses estão inteiros né?")** Conferi todas as
+páginas de todos os arquivos dos 23 livros, uma a uma, por programa:
+- nos arquivos com o texto escrito por dentro, pelo texto de cada página (o programa lê o conteúdo);
+- nos arquivos só de imagem (fotos de livros), pelo desenho de cada página, e depois abri em tamanho grande uma página
+  a cada 20 e li: o texto é o mesmo nos dois arquivos em todas as que abri (55 pares de páginas, de 4 livros);
+- as páginas que sobram ou faltam num arquivo em relação ao outro, e as vizinhas, eu abri todas em tamanho grande, uma
+  por uma, e digo abaixo o que são;
+- nos arquivos com texto, conferi também se o número impresso das páginas pula (isso pega página que falta nos dois
+  arquivos): nenhum pulo de verdade (os 4 que o programa apontou eram erro de leitura do número; abri e conferi).
+
+O que sobra ou falta e é só capa, guarda em branco, folha da biblioteca (ex-libris, bolso de empréstimo), régua de cor
+do scanner ou página do Internet Archive eu chamo de "inteiro": essas folhas saem do livro na edição de qualquer jeito.
+Prints: `prints/inteiro-01` a `prints/inteiro-21` (as páginas que sobram ou faltam, grandes) e as imagens dos pares
+(`prints/par-01` a `prints/par-23`, com a folha de rosto, duas páginas e a letra de perto).
 
 **O que você escolhe:** em cada linha, o arquivo a editar. A minha sugestão vem primeiro; se concordar com todas,
-responda "sim a todas"; se não, diga só a linha que muda.
+responda "sim a todas"; se não, diga só a linha que muda. **Mudei 3 sugestões por causa desta conferência**
+(linhas 5, 12 e 15) **e 1 por ser o único inteiro** (linha 21).
 
-1. Obres de Ramon Lull, vol. 1 — sugiro **LUL-039** (em ordem; o outro tem uma página repetida e fora de lugar). Fora: LUL-080/081.
-2. vol. 2 — **LUL-085** (mais nítido). Fora: LUL-061/062.
-3. vol. 3 — **LUL-087** (mais nítido). Fora: LUL-067/068. *Atenção:* o vol. 3 já foi editado na primeira rodada com o
-   LUL-067; com esta escolha eu refaço com o LUL-087. Se preferir não refazer, diga "manter o 067".
-4. vol. 4 — **LUL-088** (mais nítido). Fora: LUL-069/070.
-5. vol. 6 — **LUL-092** (mais nítido). Fora: LUL-071/072.
-6. vol. 7 — **LUL-093** (mesma nitidez, papel menos amarelo). Fora: LUL-073/074.
-7. vol. 8 — **LUL-075** (letra mais escura). Fora: LUL-095.
-8. vol. 9 — **LUL-096** (um pouco mais nítido). Fora: LUL-076/077.
-9. vol. 10 — **LUL-042** (mais nítido). Fora: LUL-040/041.
-10. vol. 11 — **LUL-083** (mais nítido). Fora: LUL-043/044.
-11. Arbor scientiae (4 arquivos) — **LUL-006** (em cor, maior resolução, com a folha de rosto principal). Fora: LUL-005/008, LUL-003, LUL-002.
-12. De secretis naturae, 1567 — **LUL-023** (em cor, do mesmo tipo do vol. 3 já testado). Fora: LUL-022.
-13. Testamentum, 1566 — **LUL-113** (página plana; o outro é foto do livro aberto). Fora: LUL-112.
-14. Rhetoricorum, 1638 — **LUL-108** (nítido; o outro tem resolução baixa). Fora: LUL-107/109.
-15. Tractatus brevis, 1616 — **LUL-116** (os dois iguais). Fora: LUL-117.
-16. Codicillus, 1563 (3 arquivos) — **LUL-033** (plano e limpo). Fora: LUL-032 (foto do livro aberto), LUL-034 (com anotações à mão).
-17. Ars inventiva veritatis — **LUL-009** (título em vermelho, mais nítido). Fora: LUL-010.
-18. Félix, parte I — **LUL-027** (os dois iguais). Fora: LUL-028.
-19. Convite à filosofia — **MFS-012** (sem as faixas pretas). Fora: MFS-013.
-20. Tratado de simbólica — **MFS-083** (folhas de pé). Fora: MFS-087.
-21. Origem dos grandes erros — **MFS-064** (o livro impresso); o MFS-066 é idêntico a ele ponto por ponto e eu o trato
-    como repetido (as duas linhas no registro apontam para o mesmo PDF). Fora: MFS-063/065 (o texto digitado).
-22. Tratado de esquematologia — **MFS-085** (os dois iguais). Fora: MFS-086.
-23. Filosofias da afirmação e da negação — **MFS-043** (o livro impresso). Fora: MFS-042 (o texto digitado).
+1. Obres de Ramon Lull, vol. 1 — **os dois estão inteiros**; no LUL-080 duas páginas do prólogo aparecem repetidas e fora
+   de ordem (p. 42 e 43 do arquivo). Sugiro **LUL-039**. Fora: LUL-080/081.
+2. vol. 2 — **os dois inteiros**. Sugiro **LUL-085** (mais nítido). Fora: LUL-061/062.
+3. vol. 3 — **os dois inteiros**. Sugiro **LUL-087** (mais nítido). Fora: LUL-067/068. *Atenção:* o vol. 3 já foi
+   editado na primeira rodada com o LUL-067; com esta escolha eu refaço com o LUL-087. Se preferir, "manter o 067".
+4. vol. 4 — **os dois inteiros**, mas no LUL-069 oito páginas estão fora de ordem (as impressas 337 a 352, em blocos de
+   4 trocados, p. 353 a 368 do arquivo; print `inteiro-04`). Sugiro **LUL-088** (em ordem e mais nítido). Fora: LUL-069/070.
+5. vol. 6 — **os dois inteiros**, mas no LUL-092 oito páginas estão fora de ordem (as impressas 321 a 336, p. 335 a 350
+   do arquivo; print `inteiro-05`). **Mudei a sugestão:** **LUL-071** (em ordem; um pouco menos nítido). Fora: LUL-092.
+6. vol. 7 — **os dois inteiros**. Sugiro **LUL-093** (mesma nitidez, papel menos amarelo). Fora: LUL-073/074.
+7. vol. 8 — **os dois inteiros**. Sugiro **LUL-075** (letra mais escura). Fora: LUL-095.
+8. vol. 9 — **os dois inteiros**. Sugiro **LUL-096** (um pouco mais nítido). Fora: LUL-076/077.
+9. vol. 10 — **os dois inteiros**. Sugiro **LUL-042** (mais nítido). Fora: LUL-040/041.
+10. vol. 11 — **os dois inteiros**. Sugiro **LUL-083** (mais nítido). Fora: LUL-043/044.
+11. Arbor scientiae (4 arquivos) — **o texto está inteiro nos 4**, do começo ao "Finis". Diferem na abertura: o LUL-006
+    e o LUL-002 começam com a folha de rosto de 1635/1636; o LUL-005 e o LUL-003 começam com uma portada com a
+    gravura da árvore e "1515", e não têm a folha de rosto de 1635 (print `inteiro-11`). O LUL-002 tem umas 110 páginas
+    escaneadas duas vezes. Sugiro **LUL-006** (em cor, maior resolução). Fora: LUL-005/008, LUL-003, LUL-002.
+12. De secretis naturae, 1567 — **nenhum dos dois está completo nas figuras; o texto está inteiro nos dois.** O LUL-022
+    tem a grande figura dobrável que o próprio livro manda pôr na "folio 178" (p. 189, 190, 197 e 198 do arquivo) e não
+    tem uma figura em roda de letras; o LUL-023 tem a roda (p. 207) e não tem a figura dobrável (print `inteiro-12`).
+    **Mudei a sugestão:** **LUL-022** (falta-lhe só a roda; ao outro falta a figura maior). Fora: LUL-023/024.
+13. Testamentum, 1566 — **os dois inteiros**, com as figuras dobráveis (no LUL-113 no começo, no LUL-112 no fim); no
+    LUL-112 duas páginas foram fotografadas duas vezes (print `inteiro-13`). Sugiro **LUL-113** (página plana). Fora: LUL-112.
+14. Rhetoricorum, 1638 — **os dois inteiros** (os dois vão até o "Finis"). Sugiro **LUL-108** (nítido). Fora: LUL-107/109.
+15. Tractatus brevis, 1616 — **no LUL-116 faltam 2 páginas do prefácio "Ad lectorem"** (a 2.ª e a 3.ª, a que traz a data
+    de 1616; no LUL-117 são as p. 4 e 5; print `inteiro-15`). O LUL-117 está inteiro. **Mudei a sugestão:**
+    **LUL-117**. Fora: LUL-116.
+16. Codicillus, 1563 (3 arquivos) — **os três inteiros** (até o "Explicit"); no LUL-032 duas páginas foram fotografadas
+    duas vezes (print `inteiro-16`). Sugiro **LUL-033** (plano e limpo). Fora: LUL-032, LUL-034 (com anotações à mão).
+17. Ars inventiva veritatis — **o LUL-010 está incompleto:** faltam as últimas folhas (o fim do índice, a página final
+    com a marca do impressor e os privilégios reais, p. 448 a 455 do LUL-009), e as últimas que ele tem estão rasgadas,
+    com pedaços do texto faltando (p. 444 a 451; print `inteiro-17`). O LUL-009 está inteiro. Sugiro **LUL-009**. Fora: LUL-010.
+18. Félix, parte I — **os dois inteiros e iguais** (240 páginas). Sugiro **LUL-027**. Fora: LUL-028.
+19. Convite à filosofia — **os dois inteiros**. Sugiro **MFS-012** (sem as faixas pretas). Fora: MFS-013.
+20. Tratado de simbólica — **os dois inteiros** (as mesmas 128 folhas). Sugiro **MFS-083** (folhas de pé). Fora: MFS-087.
+21. Origem dos grandes erros — **os dois arquivos do livro impresso estão incompletos e são idênticos** (MFS-064 e
+    MFS-066): começam sem a folha de rosto e **faltam as páginas impressas 14 a 19** (o fim da Introdução e o começo de
+    "Um ponto de partida"): da folha 2 (página 13) se passa à folha 3 (página 20) (print `inteiro-21-origem-folhas-2-e-3`).
+    O texto digitado (MFS-063/065) está inteiro: tem a folha de rosto, o índice e vai até as "Palavras finais", que
+    terminam igual ao livro impresso. **Mudei a sugestão:** **MFS-063** (o texto digitado). Fora: MFS-064 e MFS-066
+    (iguais entre si; ficam no acervo).
+22. Tratado de esquematologia — **os dois iguais**; o próprio texto se declara "manuscrito incompleto e sem revisão
+    final" (é assim nos dois). Sugiro **MFS-085**. Fora: MFS-086.
+23. Filosofias da afirmação e da negação — **os dois inteiros**: no livro impresso (MFS-043) a numeração segue sem pulo
+    nas folhas que abri (10, 30, 60, 90, 110, 120, 121 e 122), e ele termina com "Prometo.", como o texto digitado (MFS-042). Sugiro **MFS-043** (o livro
+    impresso). Fora: MFS-042.
 
 Opções: **"sim a todas"** · **mudar uma ou mais linhas** (diga o número e o arquivo) · **só comentário**.
-Situação: a lista está pronta; nenhum destes 23 livros foi editado ainda (o vol. 3 da primeira rodada espera esta
-resposta). Os outros livros (sem par) eu sigo editando quando você responder, como manda o pedido.
+Situação: a lista e a conferência estão prontas; nenhum destes 23 livros foi editado ainda (o vol. 3 da primeira rodada
+espera esta resposta). Os outros livros eu sigo editando quando você responder, como manda o pedido.
 
 ### Pergunta 2 — A mesma obra em edições diferentes
 
