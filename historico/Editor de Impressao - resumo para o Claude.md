@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 15/12/2026, noite (PARTE -57; a anterior, PARTE -56, é de 14/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 21/12/2026, noite (PARTE -58; a anterior, PARTE -57, é de 15/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,239 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -58 — Checkpoint de 21/12/2026, noite: a segunda parte da prévia entregue e recusada pela trava (volta 1 esperando o "sim"); a edição de dois livros da planilha de Lúlio e Mário Ferreira feita; a pesquisa das Margens do ScanTailor entregue (falta a escolha 1, 2 ou 3); 95 cópias antigas apagadas (79 GB); D-1078 a D-1101 (leia isto primeiro)
+
+Conversas `7fd5ec4e` (17/12) e `ff303c1b` (19/12 a 22/12 ~02:40 UTC; resumida duas vezes), depois do checkpoint
+`a1a0ae32` (16/12 01:49 UTC). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-16T01:49`, o git de
+todos os ramos, a Central lida na hora do checkpoint e os ONDE-PAREI dos agentes. As conversas `ddaf9bc9`, `e4afc700`,
+`909fc3c5` e `ec32d092` aparecem sem fala nova. A PARTE -57 continua valendo como fundo (o relatório do conferente com
+o mouse e os 3 defeitos dele).
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa** e dizer ao Samuel.
+2. **Retomar a pergunta aberta, sem reconstruir** (chat, 22/12 ~00:30 UTC, repetida no fim da mensagem de ~02:35):
+   **"Você aprova a volta da prévia, em que o mesmo agente abre as 14 fotos do Siebmacher 9 e do Marial 7 e descreve
+   cada uma?"** Sem resposta (ele respondeu outra coisa: pediu para ver os dois PDFs da edição).
+3. **Com o "sim":** gravar **D-1102** no Livro e no Registro (duas cópias, CRLF, conferir com `cmp`), citando os dois
+   caminhos e a data 21/12 ou a do dia: aprova `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM-volta1.md` e
+   marca Parada `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM.md`. Depois: commit; `trava parar
+   <ORDEM.md> D-1102 <data>`; commit; se quiser, pôr D-1102 nas Decisões da volta e rodar `montar` de novo; `trava pode
+   <ORDEM-volta1.md> D-1102`; commit e push. **O agente da prévia (`a2505fae2c59853ca`) morre com a conversa**: numa
+   conversa nova, um agente novo parte do ONDE-PAREI e do ramo `motor-da-previa-parte2-volta1-2026-12-21` (ponta
+   `ffd78ff4`, cópia `.claude/worktrees/motor-da-previa-parte2-volta1`, sem junções). A D-1001 deixa usar agente novo
+   quando o antigo não pode ser retomado; dizer isso a ele no resumo.
+4. Depois da volta: `trava entregar` da volta; o **conferente separado** da segunda parte (D-1081, D-1083: confere os
+   23 testes um por um) precisa de ordem e aprovação próprias; depois o teste dele e a junção.
+5. **Duas entregas esperando a gerente:** a pesquisa das Margens (§2: a trava recusou por uma imagem não aberta; falta
+   a escolha dele 1, 2 ou 3) e a pesquisa das contas repetidas (`trava entregar`/`fechar` e juntar só os documentos).
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `653280a4` antes deste checkpoint, igual ao `origin`.** Nada do programa entrou
+  nele desde 15/12: só documentos (Livro, plano, ordens, prints de defeitos).
+- **A versão do Kaique continua a 1.2.0** (a primeira parte da prévia). O atalho "(desenvolvimento)" do Samuel roda o
+  ramo único.
+- **Nada do programa rodando.** Em segundo plano roda só o catálogo das cópias do grupo 2 (tarefa `b62bo8pvg`, script
+  `C:\Users\fotog\AppData\Local\Temp\claude\s\567287699935\scratchpad\limpeza\catalogo.py`): às 22:32 (hora do PC) ia
+  em 32 de 122, cerca de 30 minutos por cópia. **Morre com a conversa e, nesse ritmo, levaria ~45 horas.** Precisa de um
+  jeito mais rápido antes de rodar de novo (ver §5).
+
+## 2. Os trabalhos, pelo git
+
+| trabalho | onde | situação |
+|---|---|---|
+| segunda parte da prévia (cartões e figurinhas do Filtro, tela cheia, "Ver de perto", o Automático, o caderno) | ordem `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM.md` (D-1089/D-1090); ramo `motor-da-previa-parte2-retomada-2026-12-21`, ponta `ffd78ff4`; cópia `.claude/worktrees/motor-da-previa-parte2-retomada` (com junções) | **entregue e recusada pela trava** (peça 31: 14 fotos `parte2/fotos/siebmacher_p009*` e `marial_p007*` não abertas; peça 33: decisões de processo listadas sem teste, erro da gerente). GitHub 50924197991 verde (7.447 passaram); velocidade 50876075851 "igual"; PDF idêntico (32 páginas × 1.184 combinações; 700 páginas de 12 projetos). **Não juntada.** |
+| volta 1 da segunda parte | `relatorios/motor-da-previa-parte2-retomada-2026-12-21/ORDEM-volta1.md` (`montar` passou, `8dbedd91`); ramo `motor-da-previa-parte2-volta1-2026-12-21` | **esperando o "sim" dele** (§0). Só abrir as 14 fotos e escrever uma linha por foto no ONDE-PAREI; nada do programa muda |
+| ordens antigas da segunda parte | `relatorios/motor-da-previa-parte2-2026-12-15/ORDEM.md` (Parada, D-1083) e `ORDEM-continuacao.md` (Pode D-1083, **barrada pela trava**, nunca aberta) | encerradas na prática; a continuação ficou sem uso. Cópia `.claude/worktrees/motor-da-previa-parte2-continuacao` (`ccac9581`, **tem junções**) criada pela gerente e não usada: apagar tirando as junções antes |
+| conserto da trava (ponto de partida) | `relatorios/conserto-trava-partida-2026-12-21/ORDEM.md`; ramo ponta `78cbeaf6` (só o item 1) | **Parada** (D-1088: "esquece isso ai"). Achados do agente, não consertados: `git update-ref` mexe na versão de teste sem a trava ver; a peça 31 e a lista "ao redor" contam os commits da gerente |
+| pesquisa das contas repetidas | `relatorios/contas-repetidas-2026-12-19/ORDEM.md` (D-1079); ramo `contas-repetidas-2026-12-19`, ponta `107ebfe2` | **entregue pelo agente** (relatório `contas-repetidas.{md,html,pdf}` na cópia), **falta a gerente** rodar `trava entregar`/`fechar`, juntar só os documentos e pôr 3 achados pequenos na Lista de bugs. Nenhum conserto sem nova aprovação dele (D-1080) |
+| pesquisa da tela das Margens do ScanTailor | `relatorios/pesquisa-margens-scantailor-2026-12-21/ORDEM.md` (D-1094/D-1095); ramo ponta `dc45cc15` | **entregue**; relatório `margens.{md,html,pdf}` aberto no navegador dele. **`trava entregar` recusou:** o agente não abriu `imagens/nosso-01-cortar-caixinha-desligada.png` (uma volta pequena, com aprovação própria). **Falta a escolha dele** (§6) |
+| edição de dois livros da planilha (Lúlio e Mário Ferreira) | `relatorios/edicao-lulio-mario-2026-12-21/ORDEM.md` (D-1097 a D-1100); ramo `edicao-lulio-mario-2026-12-21`, ponta `ef7cbca0`; cópia `.claude/worktrees/edicao-lulio-mario` (com junções) | **entregue e aceita pela trava** (`653280a4`). GitHub 50950281387 verde. Os dois PDFs na Área de Trabalho, `C:\Users\fotog\Desktop\edicao-teste-21-12\`, **abertos no PC dele a pedido** (02:38 UTC). **Não juntado** (só documentos e programas de apoio; juntar pede a aprovação dele) |
+| apagar as cópias antigas, grupo 1 | D-1091 | **feito pela gerente:** 95 de 96 apagadas, livre 107,7 → 187,1 GB. Ficou `juncao-atualizador` (tem um .git escondido de um teste). Cópia de segurança de `modelos` e `gabarito\paginas` em `scratchpad\limpeza\seguranca\`. Diário em `scratchpad\limpeza\diario.txt` |
+| catálogo das cópias do grupo 2 (122) | D-1092 | **rodando, lento** (§1). Nada apagado |
+| terceira parte da prévia (miniaturas, "Todas as páginas") | — | **não começou** |
+| as Margens pelo código C++ do ScanTailor, por página, com o conserto da tela que não mostra as margens | D-1093 | **não começou**: espera a escolha 1/2/3 da pesquisa |
+| os 4 defeitos do conferente com o mouse (Mão sem Mover/margens, régua com duas linhas, borrões a 800%, aviso do Preto e branco) | Lista de bugs 15/12 | **depois da segunda parte** (D-1078); onde e quando, ele decide |
+
+## 3. As falas dele e o destino (horas em UTC)
+
+- **17/12** 17:56 "pera ai, vamos recapitular onde paramos" · 17:57 "eu acho que já tinha respondido essa perguntas" ·
+  18:02 "nós iamos começar o conserto do automatico e das outras partes né?" · 18:03 "e tem o conserto dos erros achados
+  pelos testes no preview?" · 18:04 **"vamos fazer a segunda parte primeiro"** → **D-1078**.
+- **19/12** 19:09–19:16 retomar o conserto da tela igual ao PDF ("eu não falei sim, primeiro vamos discutir onde
+  paramos") → resumo. 19:23 "não seria mais fácil ela só copiar o que já foi feito no preview já que é um motor só?" ·
+  19:25–19:27 **"não precisa medir [...] quero que você olhe o código e me de uma resposta clara de porque nosso codigo é
+  tão lento?"** → resposta lendo o código (contas repetidas, muitas passadas por página). 19:32 **"seria bom, ser feito
+  uma pesquisa sobre isso dentro do projeto, sobre contas repetidas [...]"** · 19:34 "pode escrever a ordem e mandar um
+  subagente" → **D-1079**, agente aberto e entregue.
+- 20:13–22:39 "isso não vai alterar alguma coisa? [...] e se for feito alguma mudança que precise procurar a gravura de
+  novo?" · "estou com medo de isso dar problema" · **"o jeito como você está falando pode ser entendido errado pelo
+  subagente tem que ser falado bem explicitamente"** · "não entendi nada" · "meu medo é com essa mudança criar novos
+  erros" → **D-1080**.
+- **20/12** 01:46–01:50 "vamos fazer o motor sem mecher nisso agora? pode dar merda se não mexer nisso agora?" · "é que
+  dai vamos estar mechendo em funções que já fizemos funcionar né" · "e os testes que tinham que ser mudados, tinham que
+  ser mudados porque?" · "ok, mas o automatico não esta sendo mexido ainda?" → **D-1080, D-1081**. 04:41 "a" →
+  **D-1082**. 04:48 "ok" → **D-1083** (a ordem de continuação, depois barrada pela trava).
+- **21/12** 15:01 "onde paramos?" · 16:32–16:37 "como assim o antes do automatico fica como está?" · "não, porque a
+  dinamica do antes não é só mostrar o original" · **"Tá eu vou deixar isso para arrumar depois, mas o antes deveria
+  funcionar, como um visor [...]"** → **D-1084** (Lista de espera).
+- 16:40 "pode, só quero saber o que já foi feito na previa e o que se falta fazer [...] quero que me relembre eles" →
+  **D-1085** (pasta nova; não deu). **16:45 "eu não mandei começar o trabalho, o que eu mandei, leia a pergunta
+  novamente e me traga a resposta que você não trouxe"** (correção: a gerente tomou "pode" como licença e não trouxe a
+  resposta). 16:47–16:52 "porque a trava barra?" · "eu não entendi" · "se você simplismente mudar a ordem de trabalho o
+  que acontece?" · "ela não barrou na hora de fazer né?" · "pode fazer assim" → **D-1086**; 16:58 "ok" → **D-1087**.
+- 16:54 "nós vamos ter que fazer todo processo de teste lá no git hub [...]?" → explicado (não para a trava).
+- 17:05 **"vamos começar fazendo os testes da previa"** → os 10 testes; **17:42 o relatório dele (12 prints)**: testes 1
+  e 2 "deu certo"; problemas 1 a 4 e os prints 11/12 → Lista de bugs (7 linhas de 21/12) e Lista de espera (2 ideias),
+  prints `docs/plano/bugs/2026-12-21-teste-previa-01..12-*.png` (`6717eb01`). Palavras dele: **"cara os testes que tem
+  que fazer o pdf, fica quase que impossivel de eu fazer, pois vai ser muito demorado, pois eu tenho que processar o pdf
+  inteiro e não só uma folha. anote esses problemas que eu achei."** Os testes 3 a 10 ficaram sem fazer.
+- 17:42–18:12 a pergunta do agente da trava: "Que pergunta?" · "não entendi a pergunta" · "como era antes?" · "a trava
+  já serve para o agente não mexer né?" · **"quer saber, esquece isso ai, e vamos só continuar o trabalho de consertar o
+  motor"** → **D-1088**. 18:13 "que problemas do teste com mouse?" → os 4 da PARTE -57. 18:14 "ok" → **D-1089**; 18:21
+  "ok" → **D-1090**.
+- 18:24 "agora me trava a lista de coisas para resolver ainda" → lista numerada no chat. 18:34 **"6 vamos resolver isso
+  primeiro o que são essas copias antigas?"** · 18:42–18:47 (o GitHub guarda? os atalhos para as pastas de verdade? "não
+  entendi ainda" · "o que estamos apagando não são copias do programa inteiro?" · "você está falando dos motores [...]?"
+  · "me explica o que vai fazer para não apagar elas" · "tu vai pedir para um agente [...] ou tu consegue fazer isso
+  enquanto continua falando comigo?") → **D-1091**, feito pela gerente.
+- 19:31–19:34 "tem mais coisas para apgar?" · **"1 - mas tem que ver se esses relatorio e prints são relevantes e eles
+  estão catologados caso precisem ser verificados?"** · "ok" → **D-1092** (catálogo, rodando).
+- 19:37–19:51 "mostra a lista de novo" · "12 - não tem mais problemas relacionados a margens iguais?" · "o certo seria eu
+  conseguir usar só em paginas escolhidas né?" · "Nós usamos o motor do scan tailor para fazer isso hoje?" · **"Nós
+  copiamos o codigo em phyton, mas a ordem não era para trazer as ferramentas do scantailor e c++?"** · "eu gostaria sim,
+  mas isso teria que ser feito junto da arrumação do preview não mostrar as margens [...]" → **D-1093**.
+- 19:54–20:49 "pode abrir o programa e colocar uma imagem para eu ver com as linhas guias" · "abriu o app, mas não estou
+  vendo" · "parece que o motor dele de fazer margens é melhor que o nosso sim" · print do ScanTailor · "tem as medidas do
+  lado também, você não consegue abrir o programa escondigo e ver como funciona [...] e fazer uma pesquisa?" · "ok" →
+  **D-1094**; 21:12 "ok" → **D-1095**.
+- 22:39 "o que o agente do motor está fazendo?" → respondido. 23:03 **"eu não vi as fotos passe o filtros nela e me
+  mostre o print comparativo e eu digo qual eu escolho"** · 23:07 **"o magico pro foi o melhor nos dois"** → **D-1096**.
+- 23:33–23:59 a planilha "Entrada do Editor - Lulio e Mario Ferreira" e **"quero que você pegue um de cada autor e faça
+  uma edição [...] queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."** · **"o que
+  eu quero testar mesmo é você, com base nesses testes eu quero criar uma skill para editar livros"** · "acho que
+  precisamos de mais de um teste [...] não quero que ele fique atirando no escuro" · **"só vamos editar os livros dessa
+  planilha desses dois autores [...]"** · "eu aprovo, mas não entendi a questão de não ter teste" · "pode]" → **D-1097 a
+  D-1100**; o agente entregou (§2).
+- **22/12** 00:19 "pode só não lembro o pq tem que fazer isso" → **D-1101** (a gerente escreve a volta). 02:38 **"eu
+  quero ver os dois pdfs que ficaram melhores que ele fez"** → os dois PDFs abertos no PC dele. A pergunta da volta (§0)
+  continua sem resposta.
+
+## 4. Decisões fechadas (no Livro, com as palavras dele)
+
+D-1078 a segunda parte primeiro, os 4 defeitos do mouse depois · D-1079 pesquisa das contas repetidas (só leitura) ·
+D-1080 terminar a prévia sem mexer nas contas dos filtros; cada cartão procura a gravura sozinho, só na página aberta ·
+D-1081 os 14 testes antigos (grupos A, B, C) acertados, com conferente um por um · D-1082 o "antes" do Automático fica
+como está (grupo D) · D-1083 ordem de continuação (barrada depois) · D-1084 o "antes" como visor do já aplicado, para
+depois (Lista de espera) · D-1085 pasta nova (não deu) · D-1086/D-1087 ordem do conserto da trava · D-1088 o conserto da
+trava fica de lado · D-1089/D-1090 ordem nova da segunda parte a partir da versão de teste · D-1091 apagar as 96 cópias
+do grupo 1 (feito: 95) · D-1092 catálogo do grupo 2 · D-1093 Margens pelo código C++ do ScanTailor, por página, junto do
+conserto da tela · D-1094/D-1095 pesquisa da tela das Margens · D-1096 Mágico pro no Siebmacher 9 e no Marial 7 nos
+testes · D-1097 a D-1100 edição de um livro de cada autor da planilha, a skill só para os livros dela, pasta
+`saida_teste/` · D-1101 escrever a volta 1 da prévia.
+
+## 5. O que se descobriu (caro de redescobrir)
+
+- **A segunda parte da prévia, números:** mais lentos — cartões 2,57 → 3,36 s; o "depois" do Automático 0,66 → 1,08 s
+  (Graduale 1,8 → 5,7 s); o caderno 1,55 → 2,15 s. Mais rápido — "Ver de perto" 0,64 → 0,03 s. **Ressalvas do agente:**
+  com Margens iguais a tela difere do PDF só nos contornos (2,5 a 6,4 tons, Siebmacher 9); "Ver de perto" mostra a
+  página sem as margens; a faixa preta que já existia no corte do Siebmacher 9. Ideias dele: guardar o caminho Mágico pro
+  do Siebmacher/Marial no `gabarito/lista.json`; apagar código usado só por testes antigos.
+- **A trava, na prática (novo):** peça 9 (ordem que não continua outra parte de commit do ramo único); peça 14 (arquivo em
+  comum entre ordens abertas, compara nomes, ex. `novo:_tmp/`; a continuada tem de estar Entregue ou Parada); peça 16
+  (Parada só com decisão do mesmo dia no Livro citando o caminho); peça 21 (ordem aprovada não muda; mudou, perde o "pode"
+  e precisa de número novo); peça 33 (em ordem que muda o programa, toda decisão listada precisa de teste que cite o
+  número: **não listar decisões de processo**); `montar` exige que toda decisão listada já exista no Livro (a linha "Sim do
+  Samuel" pode citar número futuro).
+- **Edição dos livros (relatório `edicao`, na cópia `.claude/worktrees/edicao-lulio-mario/relatorios/edicao-lulio-mario-2026-12-21/`):**
+  o Lúlio trocado para LUL-067 "Obres de Ramon Lull, vol. 3" (276 páginas, 367 MB; o LUL-014 é tipo raro, Google Books
+  já em preto e branco); o Mário MFS-029 "Filosofia concreta, vol. 3" (192 páginas, 11 MB). Legibilidade: 11 páginas
+  comparadas, nada perdido. **5 problemas novos** (prints `prints/problema-A..E-*.png`, a gerente abriu A e C): A o corte
+  comum cortou o fim de uma legenda ("Biblioteca pr"), defeito; B o "Tirar o fundo" deixou 2 páginas amarelas sem aviso no
+  "Para revisar", defeito; C com o corte comum as páginas quase vazias saem maiores (17,4 × 28,4 contra 16,1 × 26,2 cm),
+  defeito; D a janela de antes e depois do Automático demora ~3 minutos, ainda não se sabe; E sobra de sombra da lombada
+  em 2 páginas do Mário, ainda não se sabe. O "cortar seguindo o conteúdo (como o ScanTailor)" evitou A e C. Na planilha:
+  63 arquivos repetidos (129 linhas; 142 livros sem repetidos) e o LUL-110 "Secreta secretorum" estragado. O programa
+  escondido caiu uma vez (20h13, servidor de páginas, página 1 do LUL-014; `saida_teste\dados\EditorImpressao\erros.log`
+  na cópia), sem causa achada. **Estes 5 problemas ainda não estão na Lista de bugs.**
+- **ScanTailor, tela das Margens (código v1.2.1, `ImageView.cpp`):** roxo = a página bate com o tamanho das outras
+  ("Align with other pages" ligado); azul = não bate. As linhas cheias se arrastam; arrastar o conteúdo pede Shift ou
+  Ctrl; guias com o botão direito; "Apply To"; margens por página; "Match size with other pages". O print dele é do
+  ScanTailor de 2019, não da v1.2.1. As nossas margens são `core/margens_scantailor.py`, tradução em Python (escolha de
+  agente, contra a D-202). As ferramentas do ScanTailor que já estão na DLL: `core/nativo/st_ferramentas.txt`.
+- **Cópias e junções:** cada cópia de agente tem as junções `modelos` (242 MB) e `gabarito\paginas` (114 MB) para as
+  pastas de verdade. Tirar com `os.rmdir` antes de `git worktree remove --force`; nunca `rm -rf` com junção dentro.
+  Junção nova: PowerShell `New-Item -ItemType Junction`.
+- **O catálogo do grupo 2 é lento demais:** comparar cada cópia com o ramo único arquivo por arquivo leva ~30 min por
+  cópia. Para rodar de novo, comparar pelo git (`git diff --name-only <partida> <ponta>` mais `git status --ignored`)
+  em vez de ler cada arquivo, e guardar o resultado fora do rascunho da conversa.
+- **Book e plano têm fim de linha CRLF:** escrever com Python em modo binário ou `newline=''`; nunca `sed -i` (já trocou
+  para LF uma vez); conferir as duas cópias com `cmp`.
+
+## 6. Perguntas em aberto (o texto exato)
+
+- **No chat (22/12 ~00:30 UTC, repetida ~02:35):** "Você aprova a volta da prévia, em que o mesmo agente abre as 14
+  fotos do Siebmacher 9 e do Marial 7 e descreve cada uma?" Sugestão da gerente: sim. (Se a conversa for nova, dizer que
+  será um agente novo, partindo do que o outro deixou.)
+- **No relatório da pesquisa das Margens (aberto no navegador dele em 21/12):** "O que você escolhe" — Proposta 1, igual
+  ao ScanTailor (ferramenta nova, a mais completa); **Proposta 2, no Mover, com a margem que se puxa (sugestão da
+  pesquisa)**: a margem pintada, as medidas de cada lado e o puxar com o mouse no Mover; Proposta 3, só mostrar as
+  medidas (mudar continua sendo digitar). Sem resposta.
+- **Sem pergunta feita ainda:** juntar os documentos da edição e das duas pesquisas; pôr os 5 problemas da edição na
+  Lista de bugs; o catálogo do grupo 2 mais rápido; a skill de editar livros (a versão 1 das notas existe; ele pediu
+  "mais de um teste": as próximas rodadas cobrem os tipos C, E e B da planilha).
+- **Central:** nenhuma ordem, ideia ou teste novo. Continuam as mesmas 9 respostas sem `lida` (`nm-folha-pagina`,
+  `nm-jeito-pb`, `nm-tela-livros`, `nm-montar-frases`, `nm-montar-nomes`, `nm-montar-dois`, `n0411-inverter-letra-clara`,
+  `nm-antes-de-processar`, `v-capa-aviso`; texto nas PARTES -53/-54).
+
+## 7. Erros da gerente nesta parte (não repetir)
+
+- **Tomou "pode, só quero saber..." como licença para começar** e não trouxe a resposta. Ele: "eu não mandei começar o
+  trabalho, o que eu mandei, leia a pergunta novamente e me traga a resposta que você não trouxe". Pergunta dele se
+  responde e para.
+- **Disse "o antes fica como está" como se fosse só o original**; ele: "não, porque a dinamica do antes não é só mostrar o
+  original". Havia dois "antes" (a janela e o comparar da tela cheia).
+- **Pôs decisões de processo na ordem da segunda parte**, que muda o programa: a peça 33 recusou a entrega e a ordem
+  aprovada não pode mudar (daí a volta).
+- **Tentou a pasta nova (D-1085) sem conferir a peça 9** da trava; desfeito com `git reset --hard HEAD~1` (só o arquivo
+  dela, sem push).
+- **Trocou as cores do ScanTailor** (disse azul = bate com as outras); o agente leu o código: roxo = bate. Corrigido com
+  ele.
+- **`scantailor.exe --help` abriu o ScanTailor na tela dele** (ele usou).
+- **O primeiro catálogo estourou a memória e era lento**; reescrito, continua lento (§5).
+- **`sed -i` trocou o PLANO para LF**; voltou a CRLF com Python.
+
+## 8. Como rodar e testar
+
+- Testes da segunda parte, na cópia `.claude\worktrees\motor-da-previa-parte2-retomada`: `.venv\Scripts\python.exe -m
+  pytest tests\test_motor_da_previa_parte2.py -q`. A rodada inteira do GitHub do ramo dela: 50924197991, verde.
+- A trava: `PYTHONPATH=D:/programas/EditorImpressao PYTHONUTF8=1 .venv/Scripts/python.exe -P -m regras_dos_agentes.trava
+  <montar|pode|parar|entregar|fechar> ...`.
+- **Neste checkpoint:** nada do programa mudou no ramo único desde a última rodada verde (primeira parte 49417409715 e
+  trava 49604055745); a suíte não rodou de novo. `memoria\conferir_memoria.py`: "Tudo certo" (depois de citar 19/12,
+  20/12 e 21/12 nas fichas 2.3 e 2.6); `tests\test_conferir_memoria.py`: 11 de 11.
+- **O conferente do checkpoint (agente separado) não rodou:** a trava barra todo agente sem ordem de serviço aprovada
+  (conferência 1) e sem papel de `.claude/agents/` (conferência 2). A gerente conferiu à mão as pontas dos ramos, as
+  marcas das ordens e as decisões D-1078 a D-1101 no Livro. Para ter o conferente nos próximos checkpoints, é preciso
+  uma decisão dele (ordem fixa de checkpoint ou exceção na trava): perguntar.
+
+## 9. Fora do git, de propósito
+
+- Os `.pdf` dos relatórios (o `.gitignore` os deixa de fora); `_tmp/` e `saida_teste/` das cópias dos agentes.
+- Os dois PDFs editados na Área de Trabalho (`C:\Users\fotog\Desktop\edicao-teste-21-12\`): livros, não vão ao git.
+- O rascunho desta conversa, `C:\Users\fotog\AppData\Local\Temp\claude\s\567287699935\scratchpad\`: os scripts das
+  decisões, a limpeza (`limpeza\diario.txt`, `limpeza\seguranca\` com a cópia de segurança das pastas `modelos` e
+  `gabarito\paginas`, `limpeza\catalogo.py` e o diário do catálogo), a Central baixada. Apagar só com o "sim" dele. Também
+  em `C:\Users\fotog\Desktop\scantailor-margens\` as páginas 12 a 15 que ele abriu no ScanTailor.
+
+## 10. Próximo passo recomendado
+
+A resposta dele à volta da prévia; com o "sim", D-1102 e a volta (agente novo, se a conversa for nova); enquanto isso,
+fechar as duas pesquisas (Margens e contas repetidas) e perguntar a escolha 1/2/3 das Margens.
 
 ---
 

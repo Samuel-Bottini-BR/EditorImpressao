@@ -9,6 +9,13 @@ Como manter: quando ele responder, registre no plano (as duas cópias) e na fich
 daqui** (ou mova para "Respondidas recentemente" com a data). O `conferir_memoria.py` avisa quando uma pergunta desta
 lista com nome entre crases já aparece como decidida no Registro.
 
+## 00000013. Atualização de 21/12/2026, noite (vale sobre o resto; [PARTE -58](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §0 e §6)
+
+- **No chat (22/12 ~00:30 UTC, repetida ~02:35):** "Você aprova a volta da prévia, em que o mesmo agente abre as 14 fotos do Siebmacher 9 e do Marial 7 e descreve cada uma?" Sugestão da gerente: sim.
+- **No relatório da pesquisa das Margens (21/12):** proposta 1 (igual ao ScanTailor), 2 (no Mover, com a margem que se puxa; sugestão da pesquisa) ou 3 (só mostrar as medidas).
+- **Central:** as mesmas 9 respostas sem `lida` da PARTE -54 §6.
+- **Respondidas (não perguntar de novo):** a da Mão, régua e borrões de 15/12 (D-1078: a segunda parte primeiro); as três do agente da segunda parte (D-1080, D-1081, D-1082); apagar as cópias do grupo 1 (D-1091, feito).
+
 ## 00000012. Atualização de 12/12/2026, noite (vale sobre o resto; [PARTE -55](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) §0 e §6)
 
 - **No chat (13/12 02:11 UTC, a última, depois de "pera ai, não entendi"):** "Por isso eu quero que o agente ligue cada caixinha, uma por uma, e compare a tela com o PDF. Posso mandar ele fazer isso?" Sugestão da gerente: sim.

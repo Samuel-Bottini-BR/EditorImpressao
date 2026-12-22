@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 21/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -58](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Nada do programa mudou na versão de teste desde 15/12;** o Kaique continua na 1.2.0 (a primeira parte da prévia).
+> - **A segunda parte da prévia está pronta num ramo à parte** (`motor-da-previa-parte2-retomada-2026-12-21`, `ffd78ff4`; GitHub verde, PDF igual), **mas a trava recusou a entrega**: o agente não abriu 14 fotos, e a ordem listava decisões sem teste (erro da gerente). **Pergunta aberta no chat:** "Você aprova a volta da prévia, em que o mesmo agente abre as 14 fotos do Siebmacher 9 e do Marial 7 e descreve cada uma?" Depois: o conferente separado (D-1081), o teste dele e a junção.
+> - **O teste dele da prévia (21/12):** testes 1 e 2 deram certo; 4 problemas e 2 ideias anotados (Lista de bugs e de espera, 21/12). Os testes 3 a 10 não foram feitos ("fica quase que impossivel [...] eu tenho que processar o pdf inteiro").
+> - **As Margens vão passar ao código C++ do ScanTailor, por página, junto do conserto da tela que não as mostra (D-1093).** A pesquisa da tela delas está entregue; **falta ele escolher a proposta 1, 2 ou 3.**
+> - **Dois livros da planilha de Lúlio e Mário Ferreira editados até o PDF** (Área de Trabalho, `edicao-teste-21-12`), com 5 problemas novos do programa e as notas para a skill de editar livros, versão 1 (D-1097 a D-1100). Não juntado.
+> - **Paradas ou esperando:** o conserto da trava (D-1088); a pesquisa das contas repetidas entregue, sem fechar; o catálogo das 122 cópias do grupo 2 (lento; nada apagado); os 4 defeitos do conferente com o mouse (depois da segunda parte, D-1078); 9 respostas da Central esperando a gerente.
+>
+> **Antes (15/12, noite), já superado:**
 > **Onde o projeto está em 15/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -57](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **A primeira parte do motor da prévia (a página grande) está na versão de teste (`72d57e0e`) e no programa do Kaique, versão 1.2.0** (publicada em 15/12, com o instalador; D-1066 a D-1069). O Samuel ainda não fez o teste dele; o programa do Kaique já mostrou o aviso da atualização.
 > - **A trava foi consertada** (peça 31, `b454df32`, D-1065/D-1070) e aceitou a entrega da primeira parte.
