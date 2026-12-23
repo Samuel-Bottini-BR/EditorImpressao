@@ -119,8 +119,12 @@ Os lugares 16 e 17 do levantamento `relatorios/motor-da-previa-2026-12-12/lugare
 - **A velocidade (D-1125).** A miniatura e a figurinha com filtro demoram mais para aparecer do que a folha crua de hoje: isso é
   esperado e não é defeito, mas é medido e dito no relatório (quanto tempo até a página com filtro aparecer). **Nada além disso pode
   ficar mais lento:** o tempo até "Todas as páginas" abrir com todas as figurinhas à vista (a folha como veio, antes da troca), a
-  página grande, trocar de página, trocar o filtro, abrir o livro e gerar o PDF. Tudo medido no "Na escola de Jesus" (cópia) e nas
-  páginas de teste, antes e depois, do mesmo jeito, alternado, com nada mais rodando por sua conta.
+  página grande, trocar de página, trocar o filtro, abrir o livro e gerar o PDF. O tempo de antes **não se mede de novo** (D-1126): vem dos
+  relatórios antigos (`relatorios/motor-da-previa-2026-12-12/parte1.md`, `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.md`
+  e `parte2/tempos.json`, `relatorios/desempenho.md`, `relatorios/velocidade/`, `relatorios/investigacao-previa-2026-12-11/`) e,
+  para "Todas as páginas", do teste do Samuel de 21/12 (mais de 3 minutos no "Na escola de Jesus"). O de depois se mede no fim, do
+  mesmo jeito que o relatório antigo mediu, com nada mais rodando por sua conta, e o filtro de velocidade do GitHub compara antes e
+  depois sozinho. O que nenhum relatório antigo mediu fica escrito como "sem número de antes".
 - **Print:** as páginas de teste e as páginas 12 e 13 do "Na escola de Jesus", na tira e em "Todas as páginas" pelos dois caminhos,
   ao lado do PDF; cada print aberto e conferido.
 - **Commit de partida da prova:** `c17c0c0d`.
@@ -159,6 +163,7 @@ está pronta quando ele passa. **No PDF nada muda, e nenhum filtro muda.** Nada 
 ## Decisões
 - D-1124: Chat 23/12, depois de saber que o plano dos consertos já existe (o plano da construção, passo 7: um assunto por vez, e o primeiro trocado por ele em 11/12 para o motor da prévia) e à pergunta "Você aprova eu escrever o pedido da terceira parte do motor?": "pode fazer, mas só tem que ver se está seguindo todas as diretrizes e apontamentos que eu fiz sobre a questão do motor"
 - D-1125: Chat 23/12, depois de "acho que a parte de nada pode ficar mais lento, porque já notamos que os consertos anteriores do motor deixaram o programa mais lento né" e dos números das duas primeiras partes (trocar o filtro de 0,7 para 1,9 segundo; de 1 para 8 numa página muito grande; ir para uma página não vista de 2,1 para 4,4; os cartões de 2,6 para 3,4), à pergunta "corrijo o pedido da terceira parte para dizer que a miniatura demora mais para aparecer, e que nada além dela pode ficar mais lento?": "pode corrigir"
+- D-1126: Chat 23/12, ao resumo da ordem da terceira parte do motor (corrigida na D-1125) e à pergunta "Você aprova abrir o agente assim?" (começar só pela causa da demora e esperar o teste dele da segunda parte antes de mudar o programa): "não precisa esperar o meu teste, pode começar já todo o trabalho, ele não precisa fazer a medição de todo o tempo antes, até porque já foi feito a medição dessas funções é só procurar nos nosso relatorios antigos que concerteza vai achar"
 - D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
 - D-1043: Chat 12/12, depois de a gerente perguntar "Você quer que a miniatura mostre sempre a página como ela vai sair no PDF?": "tá mas aqui o problema não é a miniatura, o problema é o preview era para olha como o preview e feito, pois esse é o maior problema a miniatura não tem tanta importancia estar errada, mas o preview sim, ele precisa estar sincronizado com as funções usadas para editar o pdf"
 - D-1045: Chat 12/12, depois de "como assim a previa é uma pagina diminuida, não é isso um dos motivos de estar dando diferença?", "como assim, sem refazer o filtro?" e "mas tu disse que ia mostrar a pagina real sem refazer o filtro", e da explicação de que a prévia mostra sempre a página pronta (já com o filtro, no tamanho do PDF), de longe ou com zoom: "ok, tá concordo com isso"
@@ -248,9 +253,11 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
   1. **A causa da demora de "Todas as páginas", lendo o código.**
      Faça: leia o caminho inteiro que abre "Todas as páginas" pelos dois lugares ("ver todas" e "escolher páginas...") e a tira de
      miniaturas: o que cada um pede, em que ordem, quantas vezes, em que processo, e o que espera. Escreva no ONDE-PAREI a causa, com
-     o arquivo e a linha, e a lista "caminho → função". Confirme a causa numa cópia do "Na escola de Jesus" (199 páginas), escondido.
+     o arquivo e a linha, e a lista "caminho → função". Se preciso, confirme a causa numa cópia do "Na escola de Jesus" (199 páginas), escondido, sem medir o tempo de hoje (D-1126):
+     os números de antes vêm dos relatórios antigos listados em "Prova que falha antes e passa depois".
      Decida, com o porquê, onde mora a guarda no disco. Nenhuma linha do programa muda neste item.
-     Está pronto quando: a causa está escrita e confirmada, e o tempo de hoje está medido.
+     Está pronto quando: a causa está escrita e confirmada, e o ONDE-PAREI lista os números de antes tirados dos relatórios
+     antigos, com o arquivo de cada um.
      Pare se: a causa for uma conta de filtro (Não pode mexer 1), ou se o conserto pedir mexer fora do "Pode mexer".
   2. **A prova que falha hoje.**
      Faça: o `tests/test_motor_da_previa_parte3.py` com a miniatura igual ao PDF, o caso das páginas 12 e 13 e a guarda no disco.
@@ -261,7 +268,7 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
      Na primeira vez mostram a folha como veio; depois de uma mudança, a de antes até a nova chegar. A página que sai da vista é
      largada da fila. Conserte a causa do item 1 na raiz, num lugar só.
      Está pronto quando: as provas da miniatura e do caso dele passam, e "Todas as páginas" não leva mais tempo para abrir com
-     todas as figurinhas à vista do que no item 1.
+     todas as figurinhas à vista do que hoje.
      Pare se: a miniatura ficar diferente do PDF em alguma combinação, ou qualquer coisa além da miniatura com filtro ficar mais
      lenta (a página grande, trocar de página, trocar o filtro, abrir o livro, gerar o PDF).
   4. **Guardar a página pronta no disco (plano, item 2; D-065).**
@@ -279,8 +286,8 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
      Faça: as provas de verdade da seção "Prova que falha antes e passa depois" (arquivo estragado, sem licença, disco cheio).
      Está pronto quando: em cada uma o programa desenha de novo, mostra a página certa e segue, sem caixa na tela.
   7. **Medir depois e tirar o código sem uso.**
-     Faça: o tempo de "Todas as páginas", da página grande e de trocar de página, antes e depois, alternados, com o mesmo programa
-     do item 1, e a memória. Apague só o código que nem o programa nem um teste chama mais, e diga qual.
+     Faça: o tempo de "Todas as páginas", da página grande, de trocar de página e de trocar o filtro, e a memória, só depois, do
+     mesmo jeito que os relatórios antigos mediram, comparado aos números de antes do item 1 (D-1126). Apague só o código que nem o programa nem um teste chama mais, e diga qual.
      Está pronto quando: os números estão no relatório, com o tempo até a miniatura com filtro aparecer, e nada além dela ficou
      mais lento (D-1125).
   8. **Conferir tudo e entregar.**
@@ -289,7 +296,7 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
      `parte3` nos três formatos, com `relatorio.gravar`; o ONDE-PAREI com o formulário da entrega, sem perguntas.
      Está pronto quando: no GitHub nenhum teste falha.
      Pare se: qualquer teste falhar, mesmo uma vez só. Guarde o nome e a mensagem dele.
-- **Resumo:** um agente primeiro descobre, lendo o código, por que "Todas as páginas" demora mais de 3 minutos, sem mudar nada. Depois
+- **Resumo:** um agente começa já, sem esperar o seu teste da segunda parte, e primeiro descobre, lendo o código, por que "Todas as páginas" demora mais de 3 minutos, sem mudar nada. Depois
   faz a tira de miniaturas e "Todas as páginas" mostrarem a página como sai no PDF, com o filtro, as que estão à vista primeiro e a
   página grande sempre na frente. Guarda as páginas prontas no disco, para não refazer ao reabrir, e deixa a próxima página pronta
   antes de você passar. Prova que o PDF não mudou. A miniatura com filtro demora mais para aparecer do que a folha crua de hoje; nada além dela pode
