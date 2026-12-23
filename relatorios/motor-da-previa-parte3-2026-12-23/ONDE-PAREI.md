@@ -1,0 +1,200 @@
+# ONDE-PAREI — Motor da prévia, terceira parte (miniaturas, "Todas as páginas", disco, vizinhas)
+
+Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, D-1126). Cópia
+`.claude/worktrees/motor-da-previa-parte3`, ramo `motor-da-previa-parte3-2026-12-23`, partida `c17c0c0d`.
+
+## Pedido
+
+- Papel: implementador
+- Commit de partida: c17c0c0d
+- Ramo: motor-da-previa-parte3-2026-12-23
+
+## Plano desta ordem (andamento)
+
+- [x] 1. A causa da demora de "Todas as páginas", lendo o código (abaixo, "A causa, a regra e todos os caminhos").
+- [ ] 2. A prova que falha hoje.
+- [ ] 3. A miniatura e "Todas as páginas" pela função única.
+- [ ] 4. Guardar a página pronta no disco.
+- [ ] 5. Adiantar as vizinhas.
+- [ ] 6. As falhas do disco.
+- [ ] 7. Medir depois e tirar o código sem uso.
+- [ ] 8. Conferir tudo e entregar.
+
+## Arquivos que vou mexer
+
+- `ui/widgets/tira_miniaturas.py`
+- `ui/widgets/todas_as_paginas.py`
+- `ui/tarefas.py`
+- `ui/tela_conferir.py` (só o que pede e mostra miniaturas, Todas as páginas, as vizinhas e as chamadas de invalidar)
+- `ui/janela_principal.py` (só o que abre e fecha a guarda no disco)
+- `core/pipeline.py` (só para a miniatura chamar a função única; nenhuma conta de desenho muda)
+- `novo:core/paginas_guardadas.py`
+- `novo:tests/test_motor_da_previa_parte3.py`
+- `relatorios/motor-da-previa-parte3-2026-12-23/` (este ONDE-PAREI, `parte3.md/.html/.pdf`, `parte3/`)
+- `_tmp/` (fora do git)
+
+## Decisões que esta tarefa precisa cumprir
+
+(As palavras do Samuel, copiadas da ordem.)
+
+- D-1124: "pode fazer, mas só tem que ver se está seguindo todas as diretrizes e apontamentos que eu fiz sobre a questão do motor"
+- D-1125: "pode corrigir" (a miniatura com filtro demora mais para aparecer; nada além dela pode ficar mais lento)
+- D-1126: "não precisa esperar o meu teste, pode começar já todo o trabalho, ele não precisa fazer a medição de todo o tempo antes, até porque já foi feito a medição dessas funções é só procurar nos nosso relatorios antigos que concerteza vai achar"
+- D-1041: "o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares"
+- D-1043: "a miniatura não tem tanta importancia estar errada, mas o preview sim, ele precisa estar sincronizado com as funções usadas para editar o pdf"
+- D-1045: "ok, tá concordo com isso" (a prévia é sempre a página pronta, no tamanho do PDF, diminuída)
+- D-1046: "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?" (enquanto a nova não chega, fica a de antes)
+- D-1048: "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade" · "de pdf***" (o PDF não muda)
+- D-1051: "1- sim" (primeiro as telas com filtro, depois as miniaturas e "Todas as páginas")
+- D-1053: "ok" (guardar a folha aberta, a preparada e a com o filtro; desfazer, refazer e o Histórico não jogam fora as páginas prontas)
+- D-065: "concordo" (adiantar as vizinhas + guardar a página pronta no disco) · "mas no caso ele vai fazer que nem no after effects que guarda caxe no disco para o programa rodar mais rapido?"
+- D-649: "Consertar" · "Isso é um erro grave. O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada no preview ."
+- D-547: (escolha da gerente) apoiada em D-473 ("precisamos que o pdf saia que nem está na tela")
+- D-1047: "EU NÃO DECIDI nada, só deixe anotado para ser revisto" (as limpezas escondidas dos filtros: não mexo)
+- D-1079: "não precisa medir, medir o tempo não vai consertar ele [...] quero que você olhe o código"
+- D-1080: "sim" (terminar o motor sem mexer nos filtros)
+- D-1078: "vamos fazer a segunda parte primeiro" (os erros do teste com o mouse ficam para depois: não mexo)
+- D-1082: "a" (o antes do Automático fica como está)
+- D-1084: "Tá eu vou deixar isso para arrumar depois [...]" (o antes como visor: não mexo)
+- D-1093 / D-1122: as Margens do ScanTailor e a tela que não mostra as margens (ordem própria: não mexo)
+- D-1123: "2- vamos tirar essa regra [...]" (o Tirar o fundo: ordem própria, não mexo)
+- D-1096: "o magico pro foi o melhor nos dois" (Siebmacher 9 e Marial 7 no Mágico pro nos testes)
+- D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- A primeira e a segunda parte do motor: `tests/test_motor_da_previa.py`, `tests/test_motor_da_previa_na_tela.py`,
+  `tests/test_decisoes_motor_da_previa.py`, `tests/test_motor_da_previa_parte2.py` (não mexo em nenhum).
+- A miniatura da página movida igual ao PDF (D-547, D-649): `tests/test_graves_d649_miniatura_igual_ao_pdf.py` e
+  `tests/test_decisoes_9b2.py` (o teste do Mover que olha a miniatura), testada pelo Samuel em 13/11 ("funcionando").
+- A página em branco posta à mão sai branca na miniatura (D-623): `_miniatura_branca`.
+- A tira: girar (D2), "em pares" e os pares da vista (D-032, D-611), arrastar para mudar de lugar (D-615), o número de
+  verdade (D-611 atualizada), o Dividir com uma miniatura por metade (D-601): `tests/test_decisoes_ordem_folhas.py`,
+  `tests/test_decisoes_previa_dividida.py` e os de `tests/test_decisoes_*` que montam a tira.
+- A grade: "uma a uma" e "em pares" (D-343), várias escolhidas (D-334), o "escolher páginas..." do Automático, o livro
+  aberto da tela inicial sem filtro (D-1051): `tests/test_livro_aberto.py` e os de `tests/test_decisoes_*`.
+- O que fica sem filtro de propósito (D-1051): a tira do Dividir (folhas cruas), o antes do Automático (D-1082), o livro
+  aberto pela tela inicial, a capa do cartão do livro.
+- Desfazer, refazer e o Histórico não jogam fora as páginas prontas (D-1053):
+  `tests/test_decisoes_motor_da_previa.py::test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas`.
+- O teste de velocidade (`teste_velocidade.py`) usa o `GerenciadorPrevias` sem a tela: não muda.
+
+## Como fica para quem usa e no livro
+
+| o Kaique faz | hoje (partida `c17c0c0d`) | depois |
+|---|---|---|
+| abre o livro | a tira mostra as folhas como vieram (sem filtro) | igual no começo; cada miniatura à vista é trocada pela página como sai no PDF quando ela fica pronta (por trás, depois da página grande) |
+| abre "Todas as páginas" (pelo "ver todas" ou pelo "escolher páginas..." do Automático) num livro de mais de 120 folhas | as 120 mais perto da página da vez aparecem; as outras ficam cinza para sempre | todas aparecem como vieram, as que estão à vista primeiro; depois cada uma à vista vira a página com o filtro |
+| aplicou o Mágico pro nas páginas 12 e 13 | as figurinhas continuam sem o filtro | as figurinhas das duas mostram o Mágico pro, iguais ao PDF |
+| fecha e reabre o livro | toda página é desenhada de novo | a página já feita vem do disco, sem desenhar de novo |
+| passa para a próxima página | já vinha pronta (o programa adianta as 3 seguintes) | igual, e a anterior também fica pronta |
+| gera o PDF | — | **nada muda** (o PDF é feito do começo ao fim, nunca do disco) |
+
+Nada novo aparece na tela: nenhum botão, aviso ou opção. A guarda no disco fica numa pasta própria, que pode ser
+apagada sem perder nada do projeto.
+
+## A causa, a regra e todos os caminhos
+
+### A causa da demora de "Todas as páginas" (item 1, 23/12/2026)
+
+**Em uma frase: num livro de mais de 120 folhas, as páginas além das 120 mais perto da página da vez nunca aparecem:
+a grade as desenha e joga fora na mesma hora.** Não é lentidão de desenho: as que faltam não vêm nunca, por isso
+"mais de 3 minutos e ainda não carregou".
+
+Onde: `ui/widgets/todas_as_paginas.py`, `TodasAsPaginas._folha_chegou` (linhas 722 a 733 da partida) e o limite
+`MAXIMO_GUARDADAS = 120` (linha 74).
+
+1. `mostrar` (linha 580) pede TODAS as folhas que faltam, em ordem de distância da página da vez (linha 601), a uma
+   tarefa só (`_TarefaDasFolhas`, linha 97), que desenha uma por uma e entrega cada uma pelo sinal `pronta`.
+2. `_folha_chegou` (linha 722) guarda a folha que chegou e, passando de 120, tira a folha mais longe da página da vez
+   (linhas 724 a 727). Como elas chegam em ordem de distância, **a que acabou de chegar é sempre a mais longe**: ela é
+   tirada antes de ser pintada (linhas 728 a 733 procuram a folha guardada, e ela já não está).
+3. Cada vez que a grade abre de novo (o "ver todas", o "escolher páginas..." do Automático, a volta de uma ação nas
+   escolhidas), `mostrar` pede de novo as 79 que faltam, que são desenhadas e jogadas fora de novo; antes, espera a
+   tarefa anterior parar por até 2 segundos no fio da tela (`_parar_a_tarefa`, linha 627).
+
+**Confirmado** numa cópia do "Na escola de Jesus" (199 folhas), com a grade de verdade escondida, sem medir tempo
+(programa `parte3/confirmar_causa.py`, saída `parte3/causa-confirmada-escola-pagina1.json` e `-pagina100.json`): a
+tarefa entregou as 199 folhas; ficaram 120 guardadas; 120 quadros com desenho e **79 cinza, da página 121 à 199**
+(com a página da vez na 1; igual ao print dele `docs/plano/bugs/2026-12-21-teste-previa-03-*` e `-04-*`, em que da
+121 em diante está tudo cinza). Com a página da vez na 100, as cinza são as das duas pontas do livro (da 1 em diante
+e até a 199; 78 ao todo).
+
+**Não é conta de filtro** (ordem, "Pare se"): a grade nem passa pelos filtros; ela desenha a folha como veio.
+
+**O segundo defeito (as páginas 12 e 13 sem o Mágico pro)**: a grade e a tira desenham a folha como veio
+(`_TarefaDasFolhas.run` e `_TarefaMiniaturas.run`, `pagina_para_array` a 20 DPI ou na altura do quadro); só a página
+movida passa pela prévia (`_acertar_as_miniaturas_movidas`). É o lugar 16 e 17 do levantamento de 12/12: ainda não
+passaram ao motor.
+
+**O conserto da causa, na raiz e num lugar só (item 3):** a grade passa a pedir as folhas **dos quadros que estão à
+vista** (e um pouco em volta), a cada rolagem e a cada vez que abre; o que sai do limite de memória é o que está mais
+longe **do que está à vista**, nunca o que está à vista. Assim o que está na tela sempre chega, em qualquer tamanho de
+livro, e nada é desenhado para ser jogado fora.
+
+### A regra (a da ordem)
+
+A miniatura da tira e a figurinha de "Todas as páginas" são a página do PDF, desenhada pela função única do motor
+(`core/pipeline._desenhar_a_pagina`, sempre na resolução do PDF), posta no lugar dela na folha como no PDF
+(`core/pipeline.compor_como_no_pdf`) e diminuída uma vez no fim (`core/motor_da_pagina.diminuir`). Fica guardada no
+disco com a impressão digital e a marca do programa (item 4).
+
+### Todos os caminhos de hoje (busca no código, 23/12/2026)
+
+Busca por `pagina_para_array`, `_TarefaMiniaturas`, `_TarefaDasFolhas`, `definir_como_sai`, `miniatura_como_sai`,
+`_acertar_as_miniaturas_movidas`, `_pagina_dentro_da_folha`, `atualizar_paginas`, `abrir_todas_as_paginas`,
+`no_tamanho_da_tela`, `_miniatura_branca`:
+
+| caminho (quem chama) | a função que desenha hoje | igual ao PDF? |
+|---|---|---|
+| a tira, ao abrir o livro ou mudar o conjunto de páginas: `TelaConferir._montar_tira` → `TiraMiniaturas.montar` → `_TarefaMiniaturas.run` | `pagina_para_array(doc, folha, dpi=20)` (a folha crua), girada e cortada na metade em `_mostrar_folha` | não |
+| a tira, girar / mover a linha / girar só a página: `definir_giros`, `definir_cortes`, `definir_giros_das_paginas` | a mesma folha crua guardada, girada e cortada de novo | não |
+| a tira, a página movida (D-547, D-649): `TelaConferir.atualizar` → `_acertar_as_miniaturas_movidas` → `previas.ja_pronta` ou `pegar_com_filtro(..., no_tamanho_da_tela=True)` → `_TarefaPrevia` | `renderizar_com_filtro` a 110 (a marca do tamanho), depois `_como_sai_no_pdf` → `compor_como_no_pdf`, depois `limitar_altura` | quase (duas reduções) |
+| a tira, a página em branco posta à mão (D-623): `_acertar_as_miniaturas_movidas` → `_miniatura_branca` | uma folha branca | sim |
+| a tira do Dividir (folhas, D-601): `_atualizar_tira_do_dividir` → `definir_como_sai(i, "", None)` | a folha crua (sem filtro de propósito, D-1051) | — |
+| "Todas as páginas" pelo "ver todas" (`miniaturas.ver_todas`) e pelo menu Ver: `TelaConferir.abrir_todas_as_paginas` → `TodasAsPaginas.mostrar` → `_TarefaDasFolhas.run` | `pagina_para_array` na altura do quadro (a folha crua), girada e cortada por `TelaConferir._pagina_dentro_da_folha` | não |
+| "Todas as páginas" pelo "escolher páginas..." do Automático: `PainelAutomatico` → `TelaConferir.abrir_para_escolher` → `abrir_todas_as_paginas` + `comecar_a_escolher` | o mesmo | não |
+| "Todas as páginas" pelo "só as que precisam de atenção" e pela volta de uma ação nas escolhidas (`_voltar_a_escolher`, dividir as escolhidas) | o mesmo | não |
+| a figurinha da página movida na grade: `_pagina_dentro_da_folha` → `miniatura_como_sai` (a mesma da tira) | a da tira | quase |
+| o livro aberto pela tela inicial (`ui/tela_inicio.py`, a mesma classe `TodasAsPaginas`) | a folha crua (sem filtro de propósito, D-1051) | — |
+
+Os dois caminhos da grade ("ver todas" e "escolher páginas...") já chegam na mesma função (`abrir_todas_as_paginas` →
+`TodasAsPaginas.mostrar`): o conserto da causa vale para os dois de uma vez.
+
+### Os números de antes (dos relatórios antigos, D-1126; nada foi medido de novo)
+
+| o que | antes | de onde |
+|---|---|---|
+| "Todas as páginas" com todas as figurinhas à vista, "Na escola de Jesus" (199) | mais de 3 minutos e não termina (as 79 além da 120ª nunca chegam: causa acima) | teste do Samuel de 21/12, Lista de bugs (`docs/plano/PLANO-DEFINITIVO.md`, linha de 21/12; prints `docs/plano/bugs/2026-12-21-teste-previa-03-*`, `-04-*`) |
+| primeiras miniaturas na tela, ao abrir | 0,5 s | `relatorios/desempenho.md` (08/08/2026) |
+| a miniatura com filtro | **sem número de antes** (não existia) | — |
+| a página grande: trocar o filtro (Preto e branco / Melhorar / Mágico pro) | 2,0 / 1,9 / 1,9 s (a mais lenta 4,4 / 7,5 / 8,4) | `relatorios/motor-da-previa-2026-12-12/parte1.md` |
+| ir para uma página longe, sem filtro | 0,4 s | idem |
+| passar para a página seguinte | na hora (já adiantada) | idem |
+| ir para uma página não vista, livro com filtro (Marial, Mágico pro, GitHub) | 4,4 s | idem |
+| girar: a página pronta chega / desfazer o girar | 2,2 / 1,9 s | idem |
+| os cartões do Filtro / o "Ver de perto" / o depois do Automático | 3,36 / 0,03 / 1,08 s | `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.md` e `parte2/tempos.json` |
+| memória máxima (passando pelas páginas com filtro) | 2,7 GB (primeira parte); 3,2 a 3,6 GB com os lugares da segunda | `parte1.md`; `parte2.md` |
+| abrir o livro / trocar de página (média de 20) / Mágico pro 10 páginas / Preto e branco 10 páginas (filtro do GitHub) | 28,9 / 6,18 / 39,2 / 23,3 s | rodada 50876075851 (`relatorios/motor-da-previa-parte2-retomada-2026-12-21/ONDE-PAREI.md`, "Velocidade") |
+
+### Onde mora a guarda no disco (decidido no item 1)
+
+**Num arquivo novo, `core/paginas_guardadas.py`.** Por quê: `core/motor_da_pagina.py` é "só contas" (a impressão
+digital, os guardados na memória, o diminuir) e não conversa com nada de fora; a conversa com o disco é outra peça,
+com a sua própria lista de falhas (CLAUDE.md §11.12, regra 1 de 18/11: uma peça só para cada conversa com o disco).
+Toda leitura e gravação da página pronta no disco passa por ela; quem pede é a fila da tela (`ui/tarefas`). A pasta:
+`<pasta de dados>/paginas-prontas/<a pasta do projeto>/`, fora da pasta do projeto: apagar a pasta inteira não perde
+nada do projeto, e o limite de 2 GB do programa inteiro é a soma de uma pasta só.
+
+## O que pode falhar e o que o programa faz
+
+(A preencher no item 4, antes de escrever a peça do disco.)
+
+## O que li da peça de fora e onde
+
+(A preencher no item 4.)
+
+## Perguntas para o Samuel
+
+Nenhuma até aqui.

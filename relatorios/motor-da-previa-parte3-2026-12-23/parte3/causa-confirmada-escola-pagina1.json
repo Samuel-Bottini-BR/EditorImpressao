@@ -1,0 +1,14 @@
+{
+ "livro": "escola.pdf",
+ "paginas": 199,
+ "pagina_da_vez": 1,
+ "limite_guardadas": 120,
+ "folhas_entregues_pela_tarefa": 199,
+ "folhas_guardadas_no_fim": 120,
+ "quadros_com_desenho": 120,
+ "quadros_cinza": 79,
+ "primeiro_e_ultimo_cinza": [
+  121,
+  199
+ ]
+}
