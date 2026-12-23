@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-22/prints/legibilidade-C5.png",
+ "altura": 560,
+ "titulo": "Artificium sive ars brevis (LUL-014) — última página (colofão)",
+ "linha": "Página 75 do PDF final (no PDF do livro: página 79). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.97). Caminho: endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página).",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/livros/LUL-014.pdf",
+   "pagina": 79,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/pdfs/LUL-014-editado-1.pdf",
+   "pagina": 75,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/livros/LUL-014.pdf",
+   "pagina": 79,
+   "dpi": 300,
+   "recorte": [
+    0.2,
+    0.6,
+    0.8,
+    0.85
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/pdfs/LUL-014-editado-1.pdf",
+   "pagina": 75,
+   "dpi": 300,
+   "recorte": [
+    0.24932975871313673,
+    0.5934627170582226,
+    0.7627345844504021,
+    0.8406537282941777
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}
