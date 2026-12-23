@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que o número da página e o cabeçalho sumiram</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Por que o número da página e o cabeçalho sumiram em dois livros editados</h1>
+<p><strong>Do que se trata.</strong> Na edição de 22/12, o Automático cortou dois livros com a caixinha <strong>"Cortar seguindo o conteúdo
+(como o ScanTailor)"</strong>, da etapa "Cortar as bordas". No <strong>"Comentário aos Versos Áureos"</strong> (texto digitado) sumiu o
+número da página em 10 páginas. Na <strong>"Análise dialéctica do marxismo"</strong> (escaneado em tons) sumiu a linha de cima, com o
+título e o número, em 6 páginas. Refiz as 16 páginas numa cópia, com as mesmas opções: o programa faz exatamente o mesmo
+corte, número por número, e perde as mesmas coisas. Nada mudou no programa nem nos livros.</p>
+<p><strong>A resposta curta.</strong></p>
+<ol>
+<li>Quem decide o que é texto e o que é sujeira, nesse jeito de cortar, é a conta do ScanTailor que o programa usa. Ela
+   joga fora uma linha solta perto da beirada da página (o número sozinho no pé, o cabeçalho sozinho no alto) quando
+   essa linha fica mais perto da beirada do que do resto do texto.</li>
+<li><strong>Nos Versos</strong>, o corte seguiu essa conta e o número ficou de fora em 10 das 112 páginas.</li>
+<li><strong>No Marxismo</strong>, o corte guardou o cabeçalho, mas a opção "Achar a página dentro da borda preta do scanner", com
+   "até a moldura" e "pintar de branco", pinta de branco tudo o que essa conta deixou de fora. O cabeçalho foi pintado.</li>
+<li>O aviso "Corte deixou algo de fora", que devia aparecer nessas páginas, apareceu em 5 das 16.</li>
+<li>É <strong>defeito do programa</strong>, não escolha de quem editou (explico abaixo).</li>
+</ol>
+<h2>Versos Áureos: o número fica fora do corte</h2>
+<p><img alt="Versos Áureos: o pé das 10 páginas, o scan com o corte (azul) e a página editada" src="provas/relatorio/versos-resumo.jpg" /></p>
+<p>Em azul, o corte que o programa fez; em vermelho, o número que ficou de fora. À direita, a página editada, sem o número
+(na página 2, só sobrou a metade de cima dele).</p>
+<p>O corte é a caixa que o ScanTailor achou, mais 1 mm, aumentada até o tamanho da maior página do livro, metade para cada
+lado. Nas outras 102 páginas a caixa do ScanTailor pega o número, e ele fica. Nestas 10 a caixa o deixou de fora, e o
+aumento não chega até ele: nas de pouco texto (a folha de rosto, o fim do índice, o fim de um capítulo, o poema da
+página 18) o corte fica encostado no alto da página e acaba antes do pé.</p>
+<p><img alt="Versos Áureos, página 18: o scan com a caixa do ScanTailor (laranja) e o corte (azul), a página feita agora na cópia e a página editada" src="provas/relatorio/versos-p018.jpg" /></p>
+<h2>Análise dialéctica do marxismo: o cabeçalho é pintado de branco</h2>
+<p><img alt="Análise dialéctica: o alto das 6 páginas, o scan com o corte (azul) e a área que fica sem pintar (roxo), e a página editada" src="provas/relatorio/marxismo-resumo.jpg" /></p>
+<p>Aqui o corte (azul) vai até o alto da página e pega o cabeçalho. Mas a borda preta estava ligada com "até a moldura" e
+"pintar de branco", para tirar a sombra preta da beirada do livro. Essa opção pinta de branco tudo o que fica fora do
+retângulo roxo, que é a caixa do ScanTailor mais 1 mm. O cabeçalho está fora do roxo e foi pintado junto com a sombra.</p>
+<p><img alt="Análise dialéctica, página 143: o scan, a página feita agora na cópia e a página editada" src="provas/relatorio/marxismo-p143.jpg" /></p>
+<h2>Por que o ScanTailor joga fora a linha solta (a prova)</h2>
+<p>Pus papel branco a mais entre a linha que sumiu e a beirada da página, numa cópia, e passei de novo pela mesma conta do
+programa. <strong>No Marxismo, com 1 cm a mais em cima, o cabeçalho passou a entrar na caixa nas 4 páginas que testei. Nos
+Versos, com 1 cm a mais embaixo, o número entrou em 3 de 4</strong> (na página 2 só entrou com 2 cm). E o número levado para
+perto da última linha do texto entrou também. Quem decide é a distância até a beirada: é a regra do ScanTailor de
+tratar como sujeira o que fica isolado perto da borda da folha (como a sombra do scanner).</p>
+<h2>O aviso que devia aparecer</h2>
+<p>Para esse caso o programa tem o aviso "Corte deixou algo de fora", com o botão de usar o corte aumentado. Você decidiu
+em outubro que, quando esse corte deixa tinta de fora, o programa "Só avisa". O aviso apareceu em 5 das 16 páginas
+(Versos 7, 21, 22, 27 e 72), e não apareceu nas outras por três motivos:</p>
+<ul>
+<li><strong>O aviso só olha o corte, nunca a pintura de branco.</strong> No Marxismo o cabeçalho estava dentro do corte, e quem o
+  apagou foi a pintura: nenhuma das 6 páginas avisou do cabeçalho.</li>
+<li><strong>Página com pouco texto.</strong> Nos Versos 2, 3 e 54, o programa acha que a página "quase não tem tinta" e não procura o
+  que ficou de fora.</li>
+<li><strong>Número no canto.</strong> O aviso só conta a peça que está embaixo ou em cima do texto. Nos Versos 1 e 18 o corte ficou
+  mais para a esquerda e o número, no canto direito, ficou "de lado".</li>
+</ul>
+<p>E o aviso só aparece quando a página é desenhada (na tela ou no PDF), não logo depois do Automático. Por isso quem editou
+viu 1 aviso no "Para revisar" dos Versos, e os outros só foram gravados quando o PDF foi feito.</p>
+<h2>Defeito ou escolha</h2>
+<ul>
+<li>A conta do ScanTailor deixar de fora uma linha solta é o jeito do ScanTailor; o programa já sabia disso desde outubro
+  (o número "[ 115 ]" do Opus Majus).</li>
+<li><strong>Defeito 1:</strong> a pintura de branco usa uma caixa e o corte usa outra. O corte guardou o cabeçalho e a pintura o apagou,
+  sem aviso nenhum.</li>
+<li><strong>Defeito 2:</strong> o aviso falha nas páginas de pouco texto, no número do canto e em tudo o que a pintura apaga.</li>
+<li>Os dois vão contra o que você decidiu: "não comer conteúdo" e, quando o corte deixa algo de fora, "Só avisa".</li>
+</ul>
+<h2>Acontece com os outros jeitos de cortar?</h2>
+<p>Mesmas páginas, outros jeitos (na cópia; nos 2 livros):</p>
+<table>
+<thead>
+<tr>
+<th>Jeito de cortar</th>
+<th>Versos: o número</th>
+<th>Marxismo: o cabeçalho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O da edição (seguindo o conteúdo; no Marxismo, com a borda preta pintando)</td>
+<td>some nas 10</td>
+<td>some nas 6</td>
+</tr>
+<tr>
+<td>Só "Cortar as bordas" (sem "seguindo o conteúdo", sem borda preta)</td>
+<td><strong>some em 108 das 112</strong> (pior)</td>
+<td>fica nas 6 (na 124 o cabeçalho já está meio fora do scan)</td>
+</tr>
+<tr>
+<td>Seguindo o conteúdo, sem a borda preta</td>
+<td>some nas 10</td>
+<td>fica nas 6</td>
+</tr>
+<tr>
+<td>Seguindo o conteúdo, com a borda preta <strong>cortando</strong> em vez de pintar</td>
+<td>(não se aplica)</td>
+<td>fica nas 6</td>
+</tr>
+<tr>
+<td>Só a borda preta "até a moldura", pintando</td>
+<td>(não se aplica)</td>
+<td>some nas 6</td>
+</tr>
+<tr>
+<td>Só a borda preta "só o preto", pintando</td>
+<td>(não se aplica)</td>
+<td>fica nas 6 (na 124 o cabeçalho já está meio fora do scan)</td>
+</tr>
+</tbody>
+</table>
+<p>Duas coisas que o quadro mostra:
+- <strong>Só "Cortar as bordas" é pior nos Versos:</strong> a conta de sempre do programa joga fora a peça pequena e solta perto
+  da beirada, e o número do canto cai nela. É um defeito que já está anotado na Lista de bugs desde 22/10 ("Corte
+  automático deixa de fora peças pequenas e soltas"), esperando provas em páginas de verdade: estas são.
+- <strong>O que apaga o cabeçalho do Marxismo é o "até a moldura" pintando</strong>, com ou sem "seguindo o conteúdo".</p>
+<p><img alt="Marxismo, as 6 páginas com a borda preta cortando em vez de pintar: o cabeçalho fica" src="provas/relatorio/tipos-marxismo-cortar.jpg" /></p>
+<h2>E nos outros tipos de livro da planilha?</h2>
+<p>Com "seguindo o conteúdo" (a receita de cada tipo), olhei o livro inteiro por programa e, a olho, cada página que o
+programa apontou e outras com cabeçalho e número:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Livro</th>
+<th>O número e o cabeçalho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fundo separado</td>
+<td>Obres de Ramon Lull, vol. 3 (páginas 1 a 150)</td>
+<td>ficam</td>
+</tr>
+<tr>
+<td>Já em preto e branco</td>
+<td>Artificium sive ars brevis (90)</td>
+<td>ficam</td>
+</tr>
+<tr>
+<td>Duas páginas por folha</td>
+<td>Filosofia Concreta, tomo 3 (194 páginas)</td>
+<td>ficam</td>
+</tr>
+<tr>
+<td>Em tons</td>
+<td>Análise dialéctica do marxismo</td>
+<td>o cabeçalho some em 6 (com a borda preta pintando)</td>
+</tr>
+<tr>
+<td>Texto digitado</td>
+<td>Comentário aos Versos Áureos (112)</td>
+<td>o número some em 10</td>
+</tr>
+</tbody>
+</table>
+<p>Nos três primeiros, o cabeçalho e o número têm margem de papel até a beirada do scan, e a conta do ScanTailor os
+guarda (as marcas vermelhas que o programa apontou eram ciscos e riscos da beirada, não texto).</p>
+<p><img alt="Duas páginas por folha (Filosofia Concreta): o cabeçalho fica" src="provas/relatorio/tipos-tipo-d.jpg" /></p>
+<h2>O que dá para fazer (você escolhe; nada foi mudado)</h2>
+<ul>
+<li><strong>Nos dois livros já editados:</strong> refazer as 16 páginas. Nos Versos, com o corte à mão (o botão "usar o corte aumentado"
+  do aviso só existe nas 5 páginas que avisaram); no Marxismo, cortando em vez de pintar nessas páginas. Ou refazer o livro com outro
+  jeito de cortar.</li>
+<li><strong>No programa (precisa de pedido e aprovação seus):</strong> a pintura de branco usar a mesma caixa do corte; o aviso olhar
+  também o que a pintura apaga, as páginas de pouco texto e o número no canto; e o corte não jogar fora uma linha solta
+  com tamanho de letra (número, cabeçalho) que está na coluna do texto.</li>
+<li><strong>Nos próximos livros, enquanto não houver conserto:</strong> no texto digitado, nenhum dos jeitos de cortar guarda o número
+  do canto em todas as páginas (é a pergunta 4 da edição, "passar pelo programa ou não"); nos escaneados com sombra,
+  "cortar" em vez de "pintar" guardou o cabeçalho nas 6 páginas, mas não testei se tira a sombra tão bem quanto.</li>
+</ul>
+<p><strong>Situação:</strong> só investigação. Nada mudou no programa nem nos livros de "Livros para imprimir".</p>
+<h2>Como foi feito e o que fica de ressalva</h2>
+<ul>
+<li>Os livros foram copiados para uma pasta de rascunho e passados pelas funções do próprio programa, sem abrir a janela,
+  com as opções que a edição deixou gravadas no projeto dela. O corte refeito é igual ao da edição nas 16 páginas.</li>
+<li>As 16 páginas foram olhadas uma por uma (imagens <code>provas/versos-pNNN.png</code> e <code>provas/marxismo-pNNN.png</code>).</li>
+<li>A contagem do livro inteiro é por programa (a tinta que não chega à página que sai). No digitado ela é exata; nos
+  escaneados ela aponta também ciscos e riscos, e por isso cada página apontada foi olhada a olho.</li>
+<li>Nos outros tipos usei um livro de cada, com o filtro desligado (o corte e a pintura são medidos antes do filtro); no
+  Marxismo, os outros jeitos foram medidos nas páginas 100 a 215; nas Obres, nas páginas 1 a 150.</li>
+<li>Não testei se "cortar" em vez de "pintar" deixa mais sombra preta no Marxismo.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 23/12/2026 às 19:44</p>
+</body>
+</html>

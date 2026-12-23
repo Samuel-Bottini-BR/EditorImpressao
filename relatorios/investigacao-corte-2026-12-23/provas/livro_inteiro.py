@@ -92,6 +92,8 @@ def coluna_do_livro(linhas):
     (a sombra da beirada, a página vizinha) não conta como número ou cabeçalho."""
     from statistics import median
     caixas = [l["st"] for l in linhas.values() if l["st"]]
+    if not caixas:            # sem a caixa do ScanTailor ("só o preto"): o que sai
+        caixas = [l["sai"] for l in linhas.values() if l.get("sai")]
     folga = 10 / (25.4 / 300)
     return median(c[0] for c in caixas) - folga, median(c[2] for c in caixas) + folga
 

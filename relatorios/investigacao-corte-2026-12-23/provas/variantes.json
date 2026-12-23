@@ -1,27 +1,27 @@
 {
  "versos": {
-  "1": "não medida",
-  "2": "não medida",
-  "3": "não medida",
-  "7": "não medida",
-  "18": "não medida",
-  "21": "não medida",
-  "22": "não medida",
-  "27": "não medida",
-  "54": "não medida",
-  "72": "não medida"
+  "1": "some",
+  "2": "some",
+  "3": "some",
+  "7": "some",
+  "18": "some",
+  "21": "some",
+  "22": "some",
+  "27": "some",
+  "54": "some",
+  "72": "some"
  },
  "versos-comum": {
-  "1": "não medida",
-  "2": "não medida",
-  "3": "não medida",
-  "7": "não medida",
-  "18": "não medida",
-  "21": "não medida",
-  "22": "não medida",
-  "27": "não medida",
-  "54": "não medida",
-  "72": "não medida"
+  "1": "some",
+  "2": "fica",
+  "3": "fica",
+  "7": "some",
+  "18": "some",
+  "21": "some",
+  "22": "some",
+  "27": "some",
+  "54": "fica",
+  "72": "some"
  },
  "marxismo": {
   "124": "some",
@@ -49,6 +49,22 @@
  },
  "marxismo-so-conteudo": {
   "124": "fica",
+  "143": "fica",
+  "144": "fica",
+  "194": "fica",
+  "201": "fica",
+  "207": "fica"
+ },
+ "marxismo-moldura": {
+  "124": "some",
+  "143": "some",
+  "144": "some",
+  "194": "some",
+  "201": "some",
+  "207": "some"
+ },
+ "marxismo-so-preto": {
+  "124": "some",
   "143": "fica",
   "144": "fica",
   "194": "fica",

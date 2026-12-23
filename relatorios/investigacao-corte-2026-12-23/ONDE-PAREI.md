@@ -8,8 +8,8 @@ partida `1482805d`. Papel: pesquisador. Nada do programa muda; nenhum livro é g
 
 1. [x] Refazer o defeito (as 16 páginas numa cópia, com as opções da edição de 22/12). Ver "Item 1" abaixo.
 2. [x] A causa, lendo o código (com a lista "caminho → função"). Ver "A causa, a regra e todos os caminhos".
-3. [ ] Os outros jeitos de cortar e os outros tipos de livro.
-4. [ ] Entregar (relatório `corte` nos três formatos; este formulário).
+3. [x] Os outros jeitos de cortar e os outros tipos de livro. Ver "Item 3" abaixo.
+4. [x] Entregar (relatório `corte` nos três formatos; este formulário).
 
 ## Arquivos que vou mexer
 
@@ -183,3 +183,157 @@ PP-16): `desentortar_scantailor.caixa_do_conteudo` e `folha.caixa_do_impresso` (
 "'Onde há tinta' tem quatro contas" se confirma aqui num ponto: **a mesma página tem duas contas de "o que fica"** — o
 corte (com o tamanho do livro) e a pintura (sem ele) —, e é essa diferença que apaga o cabeçalho do Marxismo. Também é
 da raiz 13 o buraco (b) do aviso: a pergunta "a página tem conteúdo?" do corte é a conta do detector de gravura (AV-15).
+
+## Item 3 — os outros jeitos de cortar e os outros tipos de livro
+
+**Como:** `provas/tipos.py` monta cada jeito e cada tipo numa cópia; `provas/livro_inteiro.py` passa o livro (ou um
+trecho) pelas funções do programa e conta, por programa, a tinta que não chega à página que sai (`comum.tinta_perdida`:
+pontos de tinta de verdade, só na coluna do texto do livro, só manchas do tamanho de letra ou linha); `provas/variantes.py`
+confere, para cada jeito, se o número e o cabeçalho das 16 páginas (as caixas conferidas a olho no item 1) cabem no que
+sai; `provas/imagens_tipos.py` faz as tiras `provas/tipos-*.png`, abertas uma por uma.
+
+**Os outros jeitos, nas páginas do defeito** (`provas/variantes.json`; conferido a olho nas tiras):
+
+| Jeito | Versos: o número (10 páginas) | Marxismo: o cabeçalho (6 páginas) |
+|---|---|---|
+| O da edição | some nas 10 | some nas 6 |
+| Só "Cortar as bordas" | some em 7 das 10 (fica na 2, 3 e 54, que o corte acha "sem conteúdo" e não corta) e **em 108 das 112 do livro** (`tipos-versos-comum.png`: 5, 8, 40, 1, 7 somem) | fica em 5; na 124 o cabeçalho está meio fora do próprio scan (a conta diz "some" pelo "127" na beirada; a olho, fica o que o scan tem) |
+| Seguindo o conteúdo, sem borda preta | (é o da edição) | fica nas 6 |
+| Seguindo o conteúdo + borda preta cortando | — | fica nas 6 |
+| Só a borda preta "até a moldura", pintando | — | some nas 6 |
+| Só a borda preta "só o preto", pintando | — | fica nas 6 (a 144 "some" na conta é um cisco acima do cabeçalho; a 124, como acima) |
+
+Ressalva: os jeitos do Marxismo foram medidos nas páginas 100 a 215 (as 6 estão nesse trecho); o tamanho do livro do
+"seguindo o conteúdo" vem sempre do livro inteiro (a passada mede todas).
+
+**Os outros tipos** (com "seguindo o conteúdo"; a conta do livro e, a olho, as páginas que ela apontou e outras com
+cabeçalho e número):
+
+| Tipo | Livro | Páginas | O que a conta apontou | A olho |
+|---|---|---|---|---|
+| A, fundo separado | LUL-067, Obres de Ramon Lull, vol. 3 | 1 a 150 | só a capa de pano (p. 1) | cabeçalhos e números ficam (p. 50, 51, 88, 108, 144: `tipos-tipo-a.png`) |
+| C, já em preto e branco | LUL-014, Artificium | 90 | p. 48 (alto) e 28 (pé) | eram cisco e o fio da beirada do scan; o cabeçalho "ARS BREVIS" fica (`tipos-tipo-c.png`) |
+| D, duas por folha | MFS-029, Filosofia Concreta, tomo 3 | 194 (97 folhas divididas) | p. 179 (alto) | era um risco; cabeçalhos e números ficam (`tipos-tipo-d.png`) |
+| B, em tons | MFS-006, Análise dialéctica | 100 a 215 | 12 no alto, 11 no pé | as 6 do conferente são cabeçalho; as outras eram cisco e sombra (`tipos-marxismo.png`) |
+| E, texto digitado | MFS-010, Versos Áureos | 112 | as 10 | as 10 são o número (exato) |
+
+**Por que os tipos A, C e D guardam:** dedução, não conferida no código do ScanTailor página por página: nesses scans
+há margem de papel entre o cabeçalho e a beirada da imagem, e a pesagem do ScanTailor (distância até a beirada contra
+distância até o texto) fica do lado do texto.
+
+## O que pode falhar e o que o programa faz
+
+Não se aplica: investigação sem nenhuma linha do programa mudada e sem conversa com o Windows.
+
+## Cada proteção e o teste que falha sem ela
+
+Não se aplica: nada do programa foi mudado nem protegido nesta tarefa.
+
+## De onde vem cada dado que a conferência usa
+
+- O corte da edição de 22/12: o `projeto.json` que a edição deixou em
+  `.claude/worktrees/edicao-livros/saida_teste/dados/EditorImpressao/projetos/MFS-010` e `MFS-006`
+  (`geometria_das_zonas.recorte` e `alertas` de cada página), copiado à mão para `provas/comum.py`.
+- O corte de agora, a caixa do ScanTailor, a área que fica sem pintar, o aviso: as funções do programa
+  (`pipeline._caixa_do_livro`, `_medida_da_pagina`, `_area_que_fica`, `corte_pelo_conteudo.tiradas_do_corte`).
+- O que some: uma conta minha, independente do programa (`comum.tinta_perdida`), conferida a olho em cada página citada.
+- Os livros: cópias dos PDFs que o `registro_edicao.csv` aponta (origem) e dos PDFs editados.
+
+## O que li da peça de fora e onde
+
+- **ScanTailor Advanced v1.2.1** (GPL-3.0; copiado em `terceiros/scantailor-advanced/`, chamado sem mudança pela DLL do
+  programa; roda nesta máquina e no notebook do Kaique, é a mesma DLL que o programa já usa), arquivo
+  `src/core/filters/select_content/ContentBoxFinder.cpp`:
+  - `findContentBox` (71-387): leva a página a 150 DPI, acha os blocos de tinta, apara a caixa pelos quatro lados até
+    nada mudar (306-376);
+  - `trimTop`/`trimBottom` (960-1048): a faixa separada por uma linha em branco vai para `trim`;
+  - `trim` (1050-1205): não apara se a faixa for grande demais (mais de 30% do que fica, 1079-1099); soma a distância dos
+    pontos da faixa até o lixo e até o resto do conteúdo, com um peso que favorece guardar quando a faixa parece texto
+    (1101-1134); se está mais perto do lixo, vira lixo (1176-1191);
+  - `Garbage` (1315-1330): para o alto e o pé, a distância é até o lixo OU até a beirada de cima/de baixo da imagem
+    (`SEDM::DIST_TO_HOR_BORDERS`).
+  - O que fiz com isso: o experimento do papel a mais (`provas/experimento.json`) mostra que afastar a beirada faz a
+    linha voltar para a caixa. Não refiz a conta dele em Python, de propósito (seria uma cópia dela).
+- O nosso uso dela: `core/caixas_scantailor.py` (cabeçalho, 12/10/2026: "deixa de fora [...] o número '[ 115 ]' sozinho
+  no pé do Opus Majus 137. NUNCA cortar por ela sem a pessoa ver").
+
+## O que foi feito
+
+Refiz numa cópia as 16 páginas, com o mesmo corte da edição; achei as causas no código (a caixa do ScanTailor joga fora
+a linha solta perto da beirada; nos Versos o corte do tamanho do livro não a devolve; no Marxismo a pintura de branco da
+borda preta usa outra caixa e apaga o cabeçalho; o aviso falha por três buracos) e conferi nos outros jeitos de cortar e
+nos outros tipos de livro.
+
+## Arquivos criados ou alterados
+
+Só em `relatorios/investigacao-corte-2026-12-23/`: `ONDE-PAREI.md`; `corte.md`, `corte.html`, `corte.pdf`; `provas/`
+(os programas `comum.py`, `refazer.py`, `imagens.py`, `experimento.py`, `livro_inteiro.py`, `tipos.py`, `variantes.py`,
+`imagens_tipos.py`, `gravar_relatorio.py`; os dados `refazer-*.json`, `livro-*.json`, `experimento.json`,
+`variantes.json`; as imagens `versos-*.png`, `marxismo-*.png`, `tipos-*.png` e `relatorio/*.jpg`). Fora do git:
+`rascunho_corte/` (cópias dos livros, pasta de dados do programa, páginas retas). Nenhum arquivo do programa.
+
+## Como cumpri cada uma
+
+- **D-1136** ("pode fazer a investigação") e **D-1138** (a pasta de rascunho): investigação feita em `rascunho_corte/`.
+- **D-1113** (o corte seguindo o conteúdo na edição): refeito com as mesmas opções; nada mudado nele.
+- **D-1121** (o conferente): as 16 páginas dele, uma por uma, confirmadas (item 1).
+- **D-1097** ("não se perca conteudo"): o relatório diz onde e por que se perde, e o que dá para fazer.
+- **D-605**: nenhum arquivo do programa nem teste mudou (`git diff 1482805d --stat` só tem a pasta do relatório).
+- **D-1017**: nenhuma dúvida ficou sem resposta na ordem; "Perguntas para o Samuel" vazia.
+- Prova do tipo **texto** (a causa com arquivo, função e linha, e o experimento) e **print** (as 16 páginas, os resumos
+  e as tiras dos outros jeitos e tipos), todas abertas uma por uma.
+
+## Testes
+
+Nenhum teste do programa foi escrito ou mudado (investigação). Os programas da investigação rodam o próprio programa
+numa cópia. Rodada do GitHub: RODADA_GITHUB.
+
+## Testes com peça de mentira
+
+Nenhum: as provas rodam o programa de verdade (a DLL do ScanTailor, o PyMuPDF, as funções de `core/`) nas cópias dos
+livros de verdade; nada é fingido. O experimento muda a PÁGINA (cópia), nunca uma peça do programa.
+
+## Caminho e função
+
+Ver a tabela "caminho → função" em "A causa, a regra e todos os caminhos".
+
+## Máquina ou olho
+
+- Máquina: o corte refeito igual ao da edição (16 de 16); o aviso igual ao gravado; o experimento do papel a mais; a
+  contagem do livro inteiro (exata no digitado; nos escaneados só aponta candidatas).
+- Olho: cada uma das 16 páginas; cada página que a contagem apontou nos escaneados (eram cisco e sombra, fora as 6 do
+  cabeçalho); as tiras dos outros jeitos e tipos. O Samuel decide o que fazer.
+
+## Ressalvas
+
+- Um livro de cada tipo; nos tipos A e B, um trecho (1-150 e 100-215). Filtro desligado nos tipos (o corte e a pintura
+  são medidos antes do filtro).
+- A contagem automática nos escaneados aponta também ciscos e riscos; o que vale é o olho em cada página apontada.
+- Não testei se "cortar" em vez de "pintar" deixa mais sombra preta no Marxismo, nem a tela do programa (o que o
+  Kaique vê no "Para revisar"): o que digo do aviso aparecer só ao desenhar a página é leitura do código e do projeto
+  gravado pela edição.
+- Na rodada do tipo A, o programa anotou no `erros.log` da pasta de dados da cópia que "o servidor de páginas caiu
+  adiantando a página 151": a rodada parou na 150 e o processo terminou com a página seguinte sendo adiantada. Não
+  afeta as 150 medidas.
+- Correção feita no caminho: a primeira contagem do livro inteiro dizia que a caixa do ScanTailor deixava o número de
+  fora nas 112 páginas dos Versos; estava errada (contava mancha engordada). A certa: só nas 10.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Para a Lista de bugs (já há a linha de 22/12 do conferente; acrescentar a causa): (1) a pintura de branco da borda
+  preta ("até a moldura") usa a caixa do ScanTailor sem o tamanho do livro, e apaga o que o corte guardou (cabeçalho do
+  Marxismo); (2) o aviso "Corte deixou algo de fora" não olha a pintura, nem as páginas que o corte comum acha "sem
+  conteúdo", nem o número no canto; (3) o aviso só aparece quando a página é desenhada.
+- A linha de 22/10 da Lista de bugs ("Corte automático deixa de fora peças pequenas e soltas") ganha provas em páginas de
+  verdade: Versos Áureos, 108 das 112 páginas com "Cortar as bordas" sozinho.
+- Raiz 13 da vistoria de 26/11 confirmada num ponto: duas contas de "o que fica" na mesma página (o corte e a pintura).
+
+## Perguntas para o Samuel
+
+## Commit
+
+COMMIT_FINAL
