@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 83 de 222.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 119 de 222.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -208,3 +208,15 @@ MAR p69-p71: certas (69, 70, 71)
 MAR p72-p81: certas (72, 73, 74, 75, 76, 77, 78, 79, 80, 81)
 MAR p82: BORDA PRETA: barra preta grossa na margem direita (do alto até embaixo) e uma linha preta no pé da página, formando um "L" (a beirada da folha do scan ficou)
 MAR p83: página em branco (verso em branco no original)
+MAR p84: certa (título de capítulo; barra da beirada do original tirada)
+MAR p85: página em branco (verso em branco no original)
+MAR p86-p95: certas (86, 87, 88, 89, 90, 91, 92, 93, 94, 95)
+MAR p96-p101: certas (96, 97, 98, 99, 100, 101)
+MAR p102: TAMANHO DIFERENTE (230x307 mm, as outras 207x306) e BORDA PRETA: a página saiu sem corte nenhum, com a barra preta da beirada direita, a linha preta no pé e os riscos da margem esquerda do scan
+MAR p103-p107: certas (103, 104, 105, 106, 107)
+MAR p108: certa
+MAR p109: página em branco (verso em branco no original)
+MAR p110-p114: certas (110, 111, 112, 113, 114)
+MAR p115: BORDA: risco fino vertical comprido na margem esquerda, mancha preta no canto de baixo à esquerda e uma linha horizontal no pé (sobra da faixa preta do pé do scan)
+MAR p116: certa (o cabeçalho já vem cortado pela metade no próprio scan)
+MAR p117-p119: certas (117, 118, 119)
