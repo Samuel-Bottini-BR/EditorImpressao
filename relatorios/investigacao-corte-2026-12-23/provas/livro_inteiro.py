@@ -59,6 +59,11 @@ def medir(projeto, caminho, paginas=None):
         d = comum.detalhe_do_corte(projeto, doc, pagina.indice)
         reta = d["reta"]
         h, w = reta.shape[:2]
+        # a página reta, em um terço do tamanho, para as imagens (rascunho)
+        import cv2
+        pasta = comum.RASCUNHO / "retas" / getattr(projeto, "_nome_da_rodada", projeto.nome) / "todas"
+        pasta.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(pasta / f"p{n:03d}.png"), cv2.resize(reta, (w // 3, h // 3), interpolation=cv2.INTER_AREA))
         caixa = d["st_crua"]
         corte = d["corte"]
         if corte is None:
@@ -75,7 +80,8 @@ def medir(projeto, caminho, paginas=None):
         perdida = comum.tinta_perdida(reta, sai, mm)
         linhas[n] = {"altura": h, "st": [float(v) for v in caixa] if caixa else None,
                      "pintou": bool(d.get("area_que_fica")), "aviso": bool(d["tiradas"]),
-                     "fora_da_caixa": [list(t) for t in fora_caixa], "perdida": [list(t) for t in perdida]}
+                     "fora_da_caixa": [list(t) for t in fora_caixa], "perdida": [list(t) for t in perdida],
+                     "corte": [float(v) for v in corte], "sai": [float(v) for v in sai]}
     doc.close()
     return linhas
 
@@ -90,16 +96,32 @@ def coluna_do_livro(linhas):
     return median(c[0] for c in caixas) - folga, median(c[2] for c in caixas) + folga
 
 
-def conta(manchas, h, coluna, minimo_pontos=40, minimo_fracao=0.25):
-    """Por faixa (alto, pé, meio), quantas manchas da coluna do livro perderam
-    tinta de verdade (pelo menos `minimo_pontos` pontos e um quarto da mancha)."""
+MM = 25.4 / 300
+
+
+def conta_como_perdida(m, coluna, minimo_pontos=40, minimo_fracao=0.25) -> bool:
+    """A mancha `m` (de comum.tinta_perdida) conta como "texto perdido"? Só se:
+    está na coluna do livro; perdeu tinta de verdade (pelo menos
+    `minimo_pontos` pontos e um quarto dela); e tem tamanho de letra, número ou
+    linha (altura de 1,8 a 7 mm, largura de 1,2 mm até 70% da página). Assim o
+    cisco do papel (menor que uma letra) e a sombra preta da beirada (alta ou
+    larga demais), que a borda preta pinta de propósito, não contam. Conferido
+    a olho nas tiras de tipos-*.png."""
+    x0, y0, x1, y1, fora, fracao = m
+    if not (coluna[0] <= (x0 + x1) / 2 <= coluna[1]):
+        return False
+    if fora < minimo_pontos or fracao < minimo_fracao:
+        return False
+    alt, larg = (y1 - y0) * MM, (x1 - x0) * MM
+    return 1.8 <= alt <= 7.0 and 1.2 <= larg <= 0.7 * (coluna[1] - coluna[0]) * MM / 0.85
+
+
+def conta(manchas, h, coluna):
+    """Por faixa (alto, pé, meio), quantas manchas contam como texto perdido."""
     c = {"alto": 0, "pe": 0, "meio": 0}
-    for x0, y0, x1, y1, fora, fracao in manchas:
-        if not (coluna[0] <= (x0 + x1) / 2 <= coluna[1]):
-            continue
-        if fora < minimo_pontos or fracao < minimo_fracao:
-            continue
-        c[faixa(y0, y1, h)] += 1
+    for m in manchas:
+        if conta_como_perdida(m, coluna):
+            c[faixa(m[1], m[3], h)] += 1
     return c
 
 
@@ -138,6 +160,7 @@ if __name__ == "__main__":
     else:
         import tipos
         projeto, caminho = tipos.projeto(livro)
+    projeto._nome_da_rodada = livro
     linhas = medir(projeto, caminho, faixa_pedida)
     r = resumo(linhas)
     for k, v in r.items():

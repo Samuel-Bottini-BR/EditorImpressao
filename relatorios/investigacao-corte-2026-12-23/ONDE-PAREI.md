@@ -169,7 +169,7 @@ Toda conta que decide, na beirada, o que é conteúdo e o que fica de fora (busc
 
 | Caminho (o que o Kaique liga) | Função que decide | Usa a caixa do ScanTailor? |
 |---|---|---|
-| "Cortar as bordas" sozinho | `core/recortar.detectar_bordas` (com `_nao_partir_pecas`, `beiradas_escuras`) | não: envolve toda a tinta |
+| "Cortar as bordas" sozinho | `core/recortar.detectar_bordas`: corta pela massa da tinta, jogando fora os primeiros e os últimos 0,2% de cada lado (`_faixa_com_a_tinta`, `SOBRA_DE_TINTA`, linhas 179 e 636-644); a peça INTEIRA de fora "não puxa nada" (comentário das linhas 646-656); só a peça que a beirada atravessa é protegida (`_nao_partir_pecas`) | não, mas tem a SUA regra de jogar fora a peça pequena e solta (o número da página: defeito já anotado na Lista de bugs em 22/10, "Corte automático deixa de fora peças pequenas e soltas") |
 | "Cortar seguindo o conteúdo" (sem borda preta) | `corte_pelo_conteudo.medir` (DLL, ContentBoxFinder) → `pipeline._caixa_sem_comer` → `caixa_do_corte` com o livro → `sem_partir` | sim |
 | Borda preta "até a moldura", cortando, sem o "seguindo o conteúdo" | `borda_preta.so_o_preto` (o limite) + `medir` com o limite → `_caixa_sem_comer` (página quase vazia: fica a página achada) → `caixa_do_corte` SEM o livro | sim |
 | Borda preta "até a moldura", pintando | o corte: o comum (ou o do "seguindo o conteúdo", se ligado); a pintura: `pipeline._area_que_fica` → `caixa_do_corte(m)` SEM o livro | sim, na pintura |
