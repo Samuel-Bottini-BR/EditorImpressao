@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 197 de 222.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): feito, 222 de 222. Item 4 (relatório): a começar.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -247,3 +247,23 @@ MAR p194: CABEÇALHO SUMIU: "ANÁLISE DIALÉCTICA DO MARXISMO 197" não está no
 MAR p195: certa
 MAR p196: SOMBRA GRANDE: faixa preta grossa na margem direita, da metade para baixo, por cima do fim das linhas ("de", "poder", "ou", "poderoso e", "forma de", "uma", "evi-", "afirmar"): letras do fim da linha ficam encobertas (vem do scan, a mesma sombra está no original)
 MAR p197: certa
+MAR p198-p200: certas (198, 199, 200)
+MAR p201: CABEÇALHO SUMIU: "204 MÁRIO FERREIRA DOS SANTOS" não está no editado; o texto começa em "veitamento"
+MAR p202-p203: certas (202, 203)
+MAR p204-p206: certas (204, 205, 206)
+MAR p207: CABEÇALHO SUMIU: "210 MÁRIO FERREIRA DOS SANTOS" não está no editado; o texto começa em "O capitalismo toma"
+MAR p208-p209: certas (208, 209)
+MAR p210: SOMBRA GRANDE: faixa preta grossa na margem direita, quase a altura toda, por cima do fim das linhas ("do", "vez", "capitalismo", "obrigado", "brutali-", "fosse", "tão", "cidades", "progresso", "paises", "fascismo"...): letras encobertas (vem do scan); é o exemplo que o agente da edição citou
+MAR p211-p215: certas (211, 212, 213, 214, 215)
+MAR p216-p220: certas (216, 217, 218, 219, 220; fim do texto na 220, "Como fecho final")
+MAR p221: certa (colofão "Composto e impresso na Gráfica e Editôra EDIGRAF")
+MAR p222: certa em relação ao scan; é o falso-rosto "ANÁLISE DIALÉCTICA DO MARXISMO", que no scan já está no fim do livro (não é erro da edição; ver observação)
+
+### Resumo da Análise Dialéctica (item 3)
+- Olhei 222 de 222 páginas, cada uma ao lado da original (pares na pasta temporária).
+- Erros:
+  1. Capa (p.1): a faixa creme virou laranja forte, as beiradas têm cunhas brancas tortas e a página é maior que as outras.
+  2. Páginas de tamanho diferente: p.50 (quase quadrada e deitada, letra bem maior) e p.102 (maior, sem corte, com a borda preta do scan).
+  3. Cabeçalho (título corrido e número da página) sumiu em 6 páginas: 124, 143, 144, 194, 201, 207. O texto do livro está inteiro.
+  4. Sombra ou borda preta da beirada que ficou: 15 páginas (9, 24, 43, 55, 59, 61, 68, 82, 102, 115, 142, 159, 180, 196, 210); nas 196 e 210 a faixa preta cobre o fim das linhas.
+- Observações: as 18 páginas em branco (13, 25, 51, 65, 83, 85, 109, 129, 137, 155, 179 e outras) são versos brancos que já estão no scan; o falso-rosto está no fim (p.222) já no scan; a p.31 deitada foi girada certo.
