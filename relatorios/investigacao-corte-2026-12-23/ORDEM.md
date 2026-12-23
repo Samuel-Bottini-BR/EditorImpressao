@@ -160,3 +160,4 @@ o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ram
 fica em `relatorios/investigacao-corte-2026-12-23/`.
 
 **Pode:** 23/12/2026 — D-1138 — texto acaa1f26f25c — selo 075a34123be2
+**Aberta:** 23/12/2026 17:21 — selo f96abe827440
