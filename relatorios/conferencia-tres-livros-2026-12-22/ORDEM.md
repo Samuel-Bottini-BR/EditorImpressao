@@ -143,3 +143,5 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conferencia-tres-livros-2026-12-22`.
 
 **Pode:** 22/12/2026 — D-1121 — texto 024f555e42e4 — selo 18ba6662a23e
+**Aberta:** 22/12/2026 22:28 — selo fdf1454d9747
+**Entregue:** 22/12/2026 — commit 3479bf2e4c70ca8d6aaf70de99b209759297d1e7 — selo 943ef600aa8b

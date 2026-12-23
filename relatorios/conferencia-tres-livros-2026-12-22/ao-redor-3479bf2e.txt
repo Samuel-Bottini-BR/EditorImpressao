@@ -1,0 +1,50 @@
+# Testes afetados e o que está ao redor
+
+Versão: 3479bf2e4c70ca8d6aaf70de99b209759297d1e7 (partida 668834c3d8ec8cae6d47443e6257e713f07b2fee)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/conferencia-tres-livros-2026-12-22/ONDE-PAREI.md
+- relatorios/conferencia-tres-livros-2026-12-22/erros.html
+- relatorios/conferencia-tres-livros-2026-12-22/erros.md
+- relatorios/conferencia-tres-livros-2026-12-22/prints/artificium-1-riscos-da-beirada.png
+- relatorios/conferencia-tres-livros-2026-12-22/prints/artificium-2-figura-repetida.png
+- relatorios/conferencia-tres-livros-2026-12-22/prints/marxismo-1-capa.png
+- relatorios/conferencia-tres-livros-2026-12-22/prints/marxismo-2-tamanho.png
+- relatorios/conferencia-tres-livros-2026-12-22/prints/marxismo-3-cabecalho.png
+- relatorios/conferencia-tres-livros-2026-12-22/prints/marxismo-4-sombra.png
+- relatorios/conferencia-tres-livros-2026-12-22/prints/versos-1-numero-da-pagina.png
+- relatorios/conferencia-tres-livros-2026-12-22/programas/casar.py
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/art-beirada.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/art-repetidas.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/mar-cabecalho.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/mar-capa.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/mar-sombra.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/mar-tamanho.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/cfg/ver-numeros.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/erros_texto.md
+- relatorios/conferencia-tres-livros-2026-12-22/programas/folha.py
+- relatorios/conferencia-tres-livros-2026-12-22/programas/inspecionar.py
+- relatorios/conferencia-tres-livros-2026-12-22/programas/livros.py
+- relatorios/conferencia-tres-livros-2026-12-22/programas/mapa-artificium.json
+- relatorios/conferencia-tres-livros-2026-12-22/programas/montar.py
+- relatorios/conferencia-tres-livros-2026-12-22/programas/prints.py
+- relatorios/conferencia-tres-livros-2026-12-22/programas/recorte.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/casar.py::(no corpo do arquivo, linha 32)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/casar.py::(no corpo do arquivo, linha 33)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/folha.py::(no corpo do arquivo, linha 11)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/montar.py::(no corpo do arquivo, linha 79)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/montar.py::main
+- relatorios/conferencia-tres-livros-2026-12-22/programas/montar.py::par
+- relatorios/conferencia-tres-livros-2026-12-22/programas/prints.py::(no corpo do arquivo, linha 37)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/prints.py::pagina
+- relatorios/conferencia-tres-livros-2026-12-22/programas/recorte.py::(no corpo do arquivo, linha 14)
+- relatorios/conferencia-tres-livros-2026-12-22/programas/recorte.py::corta
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
