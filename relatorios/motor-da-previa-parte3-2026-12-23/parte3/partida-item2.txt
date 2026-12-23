@@ -1,0 +1,60 @@
+E       AssertionError: páginas à vista que ficaram cinza: [121, 122, 123, 124, 125, 126, 127, 128, 129, 130]
+E       assert not [121, 122, 123, 124, 125, 126, ...]
+
+tests\test_motor_da_previa_parte3.py:256: AssertionError
+___ test_tem_que_barrar_reabrir_o_livro_mostra_a_pagina_pronta_sem_desenhar ___
+
+janela = <ui.janela_principal.JanelaPrincipal(0x2c604c53630) at 0x000002C590A83780>
+pdf = 'C:\\Users\\fotog\\AppData\\Local\\Temp\\pytest-of-fotog\\pytest-6775\\motor0\\livro.pdf'
+tmp_path = WindowsPath('C:/Users/fotog/AppData/Local/Temp/pytest-of-fotog/pytest-6775/test_tem_que_barrar_reabrir_o_0')
+desenhadas = [(0, 1450)]
+
+    def test_tem_que_barrar_reabrir_o_livro_mostra_a_pagina_pronta_sem_desenhar(janela, pdf, tmp_path, desenhadas):  # noqa: F811
+        """Fechar e reabrir o livro: a página 1 aparece já pronta, tirada do disco, sem o filtro rodar de novo, e é a mesma
+        imagem de antes. Falha no código antigo: ao reabrir, toda página era desenhada de novo."""
+        livro = tmp_path / "livro.pdf"
+        livro.write_bytes(open(pdf, "rb").read())
+        tela = _abrir_a_vista(janela, str(livro))
+        tela._escolher_filtro(MELHORAR)
+        _assentar(tela)
+        antes = tela.previas.ja_pronta(0, tela._dpi_atual).copy()
+        real_antes = tela.previas.em_tamanho_real(0, pedir=False).copy()
+        janela._salvar_agora()
+        desenhadas.clear()
+        janela.abrir_livro(str(livro))                       # reabrir: nada na memória
+        tela = janela.tela_conferir
+        _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None, "a página 1 depois de reabrir")
+        da_pagina = [d for d in desenhadas if d[0] == 0]
+>       assert not da_pagina, f"a página 1 foi desenhada de novo ao reabrir ({len(da_pagina)} vezes)"
+E       AssertionError: a página 1 foi desenhada de novo ao reabrir (1 vezes)
+E       assert not [(0, 1450)]
+
+tests\test_motor_da_previa_parte3.py:291: AssertionError
+_________ test_d1048_o_pdf_nunca_e_feito_da_pagina_guardada_no_disco __________
+
+janela = <ui.janela_principal.JanelaPrincipal(0x2c61b0a8070) at 0x000002C5914F92C0>
+pdf = 'C:\\Users\\fotog\\AppData\\Local\\Temp\\pytest-of-fotog\\pytest-6775\\motor0\\livro.pdf'
+tmp_path = WindowsPath('C:/Users/fotog/AppData/Local/Temp/pytest-of-fotog/pytest-6775/test_d1048_o_pdf_nunca_e_feito0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C590910410>
+
+    def test_d1048_o_pdf_nunca_e_feito_da_pagina_guardada_no_disco(janela, pdf, tmp_path, monkeypatch):  # noqa: F811
+        """O PDF é feito do começo ao fim, como sempre: gerar o PDF com páginas guardadas no disco não lê nada de lá."""
+>       from core import paginas_guardadas
+E       ImportError: cannot import name 'paginas_guardadas' from 'core' (D:\programas\EditorImpressao\.claude\worktrees\motor-da-previa-parte3\core\__init__.py)
+
+tests\test_motor_da_previa_parte3.py:329: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[melhorar]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[preto_e_branco]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[magico_pro]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[girar]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[mover]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_figurinha_de_todas_as_paginas_e_a_pagina_do_pdf[magico_pro-ver todas]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_figurinha_de_todas_as_paginas_e_a_pagina_do_pdf[magico_pro-escolher p\xe1ginas]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_figurinha_de_todas_as_paginas_e_a_pagina_do_pdf[mover-ver todas]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_figurinha_de_todas_as_paginas_e_a_pagina_do_pdf[mover-escolher p\xe1ginas]
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_o_caso_dele_magico_pro_nas_paginas_12_e_13
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_num_livro_grande_todas_as_figurinhas_a_vista_aparecem
+FAILED tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_reabrir_o_livro_mostra_a_pagina_pronta_sem_desenhar
+FAILED tests/test_motor_da_previa_parte3.py::test_d1048_o_pdf_nunca_e_feito_da_pagina_guardada_no_disco
+13 failed, 1 passed in 136.17s (0:02:16)
