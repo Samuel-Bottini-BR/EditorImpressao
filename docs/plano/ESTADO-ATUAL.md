@@ -8,6 +8,14 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 22/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -59](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **A segunda parte do motor da prévia entrou na versão de teste** (`d351dcab`, D-1115): cartões e figurinhas do Filtro, tela cheia, "Ver de perto", o depois do Automático e o caderno iguais ao PDF. Conferida por um agente separado (PRONTO PARA CONFERIR: os 23 testes mudados continuam protegendo). **Falta o teste do Samuel.** O Kaique continua na 1.2.0.
+> - **Edição dos livros da planilha de Lúlio e Mário Ferreira:** saída em `D:\Livros para imprimir\`, por autor e obra, com `registro_edicao.csv` (D-1106, D-1109 a D-1112). 3 livros de tipos novos editados; um conferente olhou as 412 páginas e achou 7 erros, entre eles **o número da página e o cabeçalho que somem com o "Cortar seguindo o conteúdo"**. Pergunta aberta: investigar isso antes de seguir.
+> - **Os 23 livros em mais de um arquivo** conferidos duas vezes (19 certos, 4 furos; o Arbor scientiae muda). Pergunta aberta: aceitar as 23 sugestões, com o Arbor no LUL-002.
+> - **As Margens:** o desenho da proposta 1 em cada lugar está pronto (relatório `proposta-1`, recusado pela trava por imagens não abertas). Falta ele escolher.
+> - Nenhum agente rodando. 9 respostas antigas da Central esperando a gerente.
+>
+> **Antes (21/12, noite), já superado:**
 > **Onde o projeto está em 21/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -58](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **Nada do programa mudou na versão de teste desde 15/12;** o Kaique continua na 1.2.0 (a primeira parte da prévia).
 > - **A segunda parte da prévia está pronta num ramo à parte** (`motor-da-previa-parte2-retomada-2026-12-21`, `ffd78ff4`; GitHub verde, PDF igual), **mas a trava recusou a entrega**: o agente não abriu 14 fotos, e a ordem listava decisões sem teste (erro da gerente). **Pergunta aberta no chat:** "Você aprova a volta da prévia, em que o mesmo agente abre as 14 fotos do Siebmacher 9 e do Marial 7 e descreve cada uma?" Depois: o conferente separado (D-1081), o teste dele e a junção.
