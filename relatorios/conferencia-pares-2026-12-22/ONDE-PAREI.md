@@ -221,4 +221,4 @@ repetidas (Convite, Simbólica) que a comparação entre dois arquivos não pega
 
 ## Commit
 
-O commit "Item 3 do plano" deste ONDE-PAREI, no ramo `conferencia-pares-2026-12-22` (o número sai no `git log`).
+Item 1: `0bb362d1` · Item 2: `dade339b` · Item 3: `8fff1399` (ramo `conferencia-pares-2026-12-22`, com push).
