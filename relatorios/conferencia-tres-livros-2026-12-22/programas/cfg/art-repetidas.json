@@ -1,0 +1,11 @@
+{"livro": "artificium", "altura": 560,
+ "titulo": "Artificium — a figura dobrável saiu duas vezes (páginas 26 e 27 repetem 24 e 25)",
+ "linha": "Artificium sive ars brevis, páginas 24 a 27 do PDF editado (a \"Secunda figura\", a folha que se desdobra).",
+ "frase_ed": "24 e 26 são a mesma metade esquerda; 25 e 27 são a mesma metade direita. A figura tem só duas metades.",
+ "frase_or": "No scan (páginas 28 a 31) a folha dobrável foi fotografada duas vezes; o editado guardou as quatro fotos.",
+ "colunas": [
+  {"ed": 24, "or": 28, "rotulo": "página 24 (esquerda)"},
+  {"ed": 25, "or": 29, "rotulo": "página 25 (direita)"},
+  {"ed": 26, "or": 30, "rotulo": "página 26 = 24 de novo", "vermelho": true},
+  {"ed": 27, "or": 31, "rotulo": "página 27 = 25 de novo", "vermelho": true}
+ ]}

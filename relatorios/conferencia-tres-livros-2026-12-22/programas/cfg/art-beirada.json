@@ -1,0 +1,12 @@
+{"livro": "artificium", "altura": 520,
+ "titulo": "Artificium — riscos pretos da beirada da folha ficaram nas margens",
+ "linha": "Artificium sive ars brevis, páginas 14, 22, 60, 71 e 77 do PDF editado. Risco bem visível em 44 das 78 páginas; marquinhas pequenas em mais 14.",
+ "frase_ed": "No PDF editado, a beirada da folha do scan virou risco ou mancha preta na margem (circulado).",
+ "frase_or": "No scan, é a beirada da folha e o fundo do scanner, fora da página impressa.",
+ "colunas": [
+  {"ed": 14, "or": 18, "rotulo": "página 14", "vermelho": true, "circ": [[0.94, 0.46, 0.04, 0.47]]},
+  {"ed": 22, "or": 26, "rotulo": "página 22", "vermelho": true, "circ": [[0.10, 0.06, 0.06, 0.06], [0.93, 0.06, 0.06, 0.06], [0.93, 0.93, 0.06, 0.06]]},
+  {"ed": 60, "or": 64, "rotulo": "página 60", "vermelho": true, "circ": [[0.10, 0.07, 0.06, 0.06]]},
+  {"ed": 71, "or": 75, "rotulo": "página 71", "vermelho": true, "circ": [[0.25, 0.035, 0.2, 0.035], [0.11, 0.5, 0.05, 0.47]]},
+  {"ed": 77, "or": 84, "rotulo": "página 77", "vermelho": true, "circ": [[0.62, 0.035, 0.32, 0.04], [0.93, 0.27, 0.05, 0.25]]}
+ ]}

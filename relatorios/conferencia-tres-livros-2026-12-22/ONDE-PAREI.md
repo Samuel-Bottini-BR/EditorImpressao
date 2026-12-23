@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): olhando. Última página olhada: 51 de 78.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): a começar.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -81,3 +81,43 @@ ART p48 (or52): linha comprida na margem direita (beirada)
 ART p49 (or53): certa
 ART p50 (or54): linha na margem direita, dois pedaços (beirada)
 ART p51 (or55): certa
+ART p52 (or56): risco na esquerda (alto) e linha comprida na direita (beirada)
+ART p53 (or57): marquinhas na direita embaixo, pequenas
+ART p54 (or58): linha na margem direita embaixo (beirada)
+ART p55 (or59): marquinha na direita no alto, pequena
+ART p56 (or60): risco na esquerda (alto) e linha comprida na direita (beirada)
+ART p57 (or61): marquinha na direita embaixo, pequena; nota "Vndecima pars" inteira
+ART p58 (or62): linha comprida na margem direita (beirada)
+ART p59 (or63): tracejado fraco na margem esquerda (beirada)
+ART p60 (or64): mancha preta grossa na esquerda (alto) e linha na direita (embaixo) (beirada)
+ART p61 (or65): triângulo preto pequeno na direita (alto); risquinho embaixo
+ART p62 (or66): mancha preta grossa na esquerda (alto) e linha comprida na direita (beirada)
+ART p63 (or67): marquinhas na direita, pequenas
+ART p64 (or68): mancha na esquerda (alto) e linha na direita (embaixo) (beirada)
+ART p65 (or69): marquinha na direita (alto), pequena
+ART p66 (or70): mancha grossa na esquerda (alto) e linha na direita (embaixo) (beirada)
+ART p67 (or71): mancha preta grossa na direita (alto) e tracejado na esquerda (beirada)
+ART p68 (or72): mancha na esquerda (alto) e linha comprida na direita (beirada)
+ART p69 (or73): mancha preta na direita (alto) (beirada)
+ART p70 (or74): mancha na esquerda (alto) e marcas na direita (beirada)
+ART p71 (or75): moldura: linha no alto, linha comprida na esquerda, mancha na direita (beirada)
+ART p72 (or76): mancha na esquerda (alto) e marcas na direita (beirada)
+ART p73 (or77): marquinhas nas duas margens, pequenas
+ART p74 (or78): mancha na esquerda (alto) e marcas na direita (beirada)
+ART p75 (or79): tracinhos e um traço na margem esquerda (beirada); colofão inteiro; o "38" no alto é erro do próprio livro (devia ser 37), igual no scan
+ART p76 (or80): página em branco (uma das quatro brancas do scan, 80 a 83); as outras três saíram
+ART p77 (or84): roda solta 1 inteira; moldura preta no alto e linha torta na direita (a beirada do papelzinho da roda)
+ART p78 (or86): roda solta 2 inteira; certa
+
+### Resumo do Artificium (item 1)
+- Olhei 78 de 78 páginas, cada uma ao lado da original (imagens dos pares na pasta temporária, ver acima).
+- Erros:
+  1. Páginas 26 e 27 repetem 24 e 25: a folha dobrável (Secunda figura) foi fotografada duas vezes no scan e o editado
+     guardou as quatro fotos. A figura tem só duas metades. Print: `prints/artificium-2-figura-repetida.png`.
+  2. Riscos e manchas pretas da beirada da folha ficaram nas margens: bem visíveis em 44 páginas (1, 3-7, 10, 14, 16, 18-20,
+     22, 28, 30, 32, 34, 36-38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58-60, 62, 64, 66-72, 74, 75, 77) e pequenos em mais 14
+     (11-13, 15, 21, 35, 39, 53, 55, 57, 61, 63, 65, 73). Print: `prints/artificium-1-riscos-da-beirada.png`.
+- Observações (não contei como erro): a marca "Digitized by Google" do scan ficou no pé de quase todas as páginas; uma
+  página em branco ficou antes das rodas (p.76); o editado tirou capa e contracapa de pergaminho, guardas, brancas e a
+  etiqueta da biblioteca (original 1-4, 81-83, 85, 87-90): nada com texto do livro ficou de fora.
+- Nenhuma letra cortada, nenhuma página faltando, fora de ordem, girada ou de tamanho diferente (todas 126x166 mm).
