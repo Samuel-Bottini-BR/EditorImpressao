@@ -1176,3 +1176,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 22/12/2026 | **O agente da edição testa já o primeiro livro de cada tipo novo (Artificium, Comentário aos Versos Áureos, Análise Dialéctica do Marxismo), parando depois de cada um (D-1119).** Ele: "pode mandar" | chat | Samuel |
 | 22/12/2026 | **Um conferente separado olha todas as páginas dos três livros editados, ao lado do original, procurando erros (D-1120).** Ele: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo" | chat | Samuel |
 | 22/12/2026 | **Aprovada a ordem do conferente das 412 páginas dos três livros editados (D-1121).** Ele: "ok" | chat | Samuel |
+| 23/12/2026 | **As Margens ficam como no ScanTailor, a proposta 1: ferramenta nova "Margens", margem por página, e a tela que não mostra as margens consertada junto (D-1122).** Ele: "1 - eu escolho a proposta 1" | chat | Samuel |
