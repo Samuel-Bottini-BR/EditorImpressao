@@ -2,7 +2,12 @@
 
 Uso (da pasta da cópia de trabalho):
     python relatorios/edicao-livros-2026-12-23/programas/gravar_no_destino.py <pdf_editado> "<Autor>\\<Obra>[\\Volume NN]\\<nome>.pdf" \
-        "<avisos>" ID [ID ...]
+        "<avisos>" [--escolha="..."] [--corte="..."] ID [ID ...]
+
+Terceira rodada (23/12): o registro já existe com 8 colunas (a segunda rodada o criou); para não desalinhar as linhas
+antigas, o jeito de cortar vai no começo da coluna "Avisos" ("Jeito de cortar: ..."), e não numa coluna nova. E as
+quatro colunas da planilha (D-1127) vão para `colunas_da_planilha.csv`, ao lado (uma linha por cópia de origem: o ID da
+linha, "Situação", "Editado em", "Caminho de saída", "Observação do editor"), também só acrescentando.
 
 O que faz, nesta ordem, e o que faz se algo falhar:
   1. Confere que o PDF editado abre e conta as páginas; se não abrir, para e diz (nada é gravado).
@@ -32,6 +37,8 @@ import fitz
 PLANILHA = Path(r"D:\programas\Biblioteca Digital\Listas para impressao\Entrada do Editor - Lulio e Mario Ferreira.csv")
 DESTINO = Path(r"D:\Livros para imprimir")
 REGISTRO = DESTINO / "registro_edicao.csv"
+COLUNAS = DESTINO / "colunas_da_planilha.csv"
+CABECALHO_COLUNAS = ["ID na planilha", "Situação", "Editado em", "Caminho de saída", "Observação do editor"]
 CABECALHO = ["ID na planilha", "Caminho do PDF de origem", "Caminho do PDF gerado", "Páginas na origem",
              "Páginas no PDF gerado", "Avisos", "Escolha entre digitalizações", "Editado em"]
 
@@ -51,9 +58,18 @@ def paginas(p: Path) -> int:
 
 def main(argv: list[str]) -> int:
     editado, relativo, avisos, ids = Path(argv[0]), argv[1], argv[2], argv[3:]
-    escolha = ""
-    if ids and ids[0].startswith("--escolha="):
-        escolha, ids = ids[0].split("=", 1)[1], ids[1:]
+    escolha, corte = "", ""
+    while ids and ids[0].startswith("--"):
+        chave, valor = ids[0][2:].split("=", 1)
+        if chave == "escolha":
+            escolha = valor
+        elif chave == "corte":
+            corte = valor
+        ids = ids[1:]
+    if not corte:
+        print("PAREI: falta o --corte (o jeito de cortar usado vai no registro, ordem de 23/12)")
+        return 2
+    avisos = f"Jeito de cortar: {corte}. {avisos}"
     n_editado = paginas(editado)
     alvo = DESTINO / relativo
     if alvo.exists():
@@ -82,6 +98,16 @@ def main(argv: list[str]) -> int:
         w.writerows(linhas)
     lidas = list(csv.reader(REGISTRO.open(encoding="utf-8-sig")))
     ok = all(any(r[:3] == [str(x) for x in l[:3]] for r in lidas) for l in linhas)
+    # as quatro colunas da planilha (D-1127), num arquivo ao lado (a planilha da Biblioteca Digital só se lê)
+    novo_c = not COLUNAS.exists()
+    with COLUNAS.open("a", encoding="utf-8-sig" if novo_c else "utf-8", newline="") as f:
+        w = csv.writer(f)
+        if novo_c:
+            w.writerow(CABECALHO_COLUNAS)
+        for i in ids:
+            w.writerow([i, "editado", time.strftime("%d/%m/%Y"), str(alvo), avisos])
+    lidas_c = list(csv.reader(COLUNAS.open(encoding="utf-8-sig")))
+    ok = ok and all(any(r[0] == i and r[3] == str(alvo) for r in lidas_c) for i in ids)
     print("gravado:", alvo, n_editado, "páginas; registro:", len(linhas), "linha(s) nova(s); conferido:", ok)
     return 0 if ok else 4
 
