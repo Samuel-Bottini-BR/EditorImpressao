@@ -70,30 +70,67 @@ def medir(projeto, caminho, paginas=None):
         if d.get("area_que_fica"):
             a = d["area_que_fica"]
             sai = [max(sai[0], a[0] * w), max(sai[1], a[1] * h), min(sai[2], a[2] * w), min(sai[3], a[3] * h)]
-        # só as manchas INTEIRAS fora da caixa (a caixa do ScanTailor é rente à
-        # letra: a mancha engordada de 2 mm passa um pouco dela sem estar fora)
-        fora_caixa = [t for t in comum.tinta_fora(reta, caixa, mm) if t[4]] if caixa else []
-        perdida = comum.tinta_fora(reta, sai, mm)
-        linhas[n] = {"fora_da_caixa": contar(fora_caixa, h), "perdida": contar(perdida, h),
+        # as manchas com tinta fora (pontos de tinta de verdade, comum.tinta_perdida)
+        fora_caixa = comum.tinta_perdida(reta, caixa, mm) if caixa else []
+        perdida = comum.tinta_perdida(reta, sai, mm)
+        linhas[n] = {"altura": h, "st": [float(v) for v in caixa] if caixa else None,
                      "pintou": bool(d.get("area_que_fica")), "aviso": bool(d["tiradas"]),
-                     "perdida_caixas": [list(map(float, t[:4])) for t in perdida]}
+                     "fora_da_caixa": [list(t) for t in fora_caixa], "perdida": [list(t) for t in perdida]}
     doc.close()
     return linhas
 
 
+def coluna_do_livro(linhas):
+    """A coluna do texto do livro: a mediana da esquerda e da direita das
+    caixas do ScanTailor, com 10 mm de folga para cada lado. Mancha fora dela
+    (a sombra da beirada, a página vizinha) não conta como número ou cabeçalho."""
+    from statistics import median
+    caixas = [l["st"] for l in linhas.values() if l["st"]]
+    folga = 10 / (25.4 / 300)
+    return median(c[0] for c in caixas) - folga, median(c[2] for c in caixas) + folga
+
+
+def conta(manchas, h, coluna, minimo_pontos=40, minimo_fracao=0.25):
+    """Por faixa (alto, pé, meio), quantas manchas da coluna do livro perderam
+    tinta de verdade (pelo menos `minimo_pontos` pontos e um quarto da mancha)."""
+    c = {"alto": 0, "pe": 0, "meio": 0}
+    for x0, y0, x1, y1, fora, fracao in manchas:
+        if not (coluna[0] <= (x0 + x1) / 2 <= coluna[1]):
+            continue
+        if fora < minimo_pontos or fracao < minimo_fracao:
+            continue
+        c[faixa(y0, y1, h)] += 1
+    return c
+
+
 def resumo(linhas):
-    r = {}
+    coluna = coluna_do_livro(linhas)
+    contas = {n: (conta(l["fora_da_caixa"], l["altura"], coluna), conta(l["perdida"], l["altura"], coluna))
+              for n, l in linhas.items()}
+    r = {"coluna_do_livro": [round(v) for v in coluna]}
     for k in ("alto", "pe", "meio"):
-        r[f"caixa_deixa_fora_{k}"] = sorted(n for n, l in linhas.items() if l["fora_da_caixa"][k])
-        r[f"perde_{k}"] = sorted(n for n, l in linhas.items() if l["perdida"][k])
-    r["perde_sem_aviso"] = sorted(n for n, l in linhas.items()
-                                  if (l["perdida"]["alto"] or l["perdida"]["pe"]) and not l["aviso"])
+        r[f"caixa_deixa_fora_{k}"] = sorted(n for n, (a, _b) in contas.items() if a[k])
+        r[f"perde_{k}"] = sorted(n for n, (_a, b) in contas.items() if b[k])
+    r["perde_sem_aviso"] = sorted(n for n, (_a, b) in contas.items()
+                                  if (b["alto"] or b["pe"]) and not linhas[n]["aviso"])
     r["paginas_medidas"] = len(linhas)
     return r
 
 
 if __name__ == "__main__":
     livro = sys.argv[1]
+    if len(sys.argv) > 2 and sys.argv[2] == "resumo":
+        # só refaz o resumo do que já foi medido
+        guardado = json.loads((comum.PROVAS / f"livro-{livro}.json").read_text(encoding="utf-8"))
+        linhas = {int(n): l for n, l in guardado["paginas"].items()}
+        r = resumo(linhas)
+        for k, v in r.items():
+            print(k, len(v) if isinstance(v, list) and k != "coluna_do_livro" else v,
+                  v if isinstance(v, list) and len(v) < 60 else "")
+        guardado["resumo"] = r
+        (comum.PROVAS / f"livro-{livro}.json").write_text(json.dumps(guardado, ensure_ascii=False, indent=1),
+                                                          encoding="utf-8")
+        raise SystemExit(0)
     faixa_pedida = set(range(int(sys.argv[2]), int(sys.argv[3]) + 1)) if len(sys.argv) > 3 else None
     if livro in ("versos", "marxismo"):
         caminho = str(comum.LIVROS / ("MFS-010.pdf" if livro == "versos" else "MFS-006.pdf"))
@@ -104,6 +141,7 @@ if __name__ == "__main__":
     linhas = medir(projeto, caminho, faixa_pedida)
     r = resumo(linhas)
     for k, v in r.items():
-        print(k, len(v) if isinstance(v, list) else v, v if isinstance(v, list) and len(v) < 60 else "")
+        print(k, len(v) if isinstance(v, list) and k != "coluna_do_livro" else v,
+              v if isinstance(v, list) and len(v) < 60 else "")
     (comum.PROVAS / f"livro-{livro}.json").write_text(
         json.dumps({"resumo": r, "paginas": linhas}, ensure_ascii=False, indent=1), encoding="utf-8")

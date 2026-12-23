@@ -111,17 +111,21 @@ sozinho no pé ou um cabeçalho sozinho no alto, perto da beirada e separado do 
   entra com 20 mm (com 10 e 40 não: a regra é uma pesagem e vira para um lado ou outro com pouca diferença). E o
   número levado para 3 mm da última linha entra na caixa (Versos 7 e 72).
 - *Prova (livro inteiro):* `provas/livro_inteiro.py` → `provas/livro-versos.json`: nos Versos a caixa do ScanTailor
-  deixa o número de fora nas **112 de 112** páginas.
+  pega o número em 102 das 112 páginas e o deixa de fora em **exatamente as 10** que o conferente achou (1, 2, 3, 7,
+  18, 21, 22, 27, 54, 72); no Marxismo, ver o item 3.
+  (Correção, 23/12: uma primeira contagem dizia "112 de 112"; ela contava como "fora" a mancha que só passava da caixa
+  por ter sido engordada para juntar as letras. A conta certa conta os pontos de tinta de verdade fora da caixa:
+  `comum.tinta_perdida`.)
 - Já se sabia desde 12/10/2026 (o pesquisador, no topo de `core/caixas_scantailor.py`): "A caixa do conteúdo erra em
   páginas conhecidas: deixa de fora [...] o número '[ 115 ]' sozinho no pé do Opus Majus 137."
 
-**2. Nos Versos (corte sem borda preta), o número só fica quando o corte do tamanho do livro passa por cima dele, por
-sorte.** O corte de cada página é a caixa do ScanTailor + 1 mm, alargada até o tamanho da maior página do livro, metade
+**2. Nos Versos (corte sem borda preta), o corte do tamanho do livro não devolve o número que a caixa deixou de
+fora.** O corte de cada página é a caixa do ScanTailor + 1 mm, alargada até o tamanho da maior página do livro, metade
 da diferença para cada lado (`core/corte_pelo_conteudo.caixa_do_corte`, linhas 270-300; o alargar, 289-296, é o do
 ScanTailor, `Utils::calcSoftMarginsMM` com o centro), e empurrada para dentro da página se passar dela (`_caber`,
-258-267). Página cheia de texto: o corte desce até o número e ele fica. Página com pouco texto (folha de rosto, fim de
-índice, fim de capítulo, o poema da 18) ou com o texto mais alto: o corte fica centrado no texto, ou encostado no alto
-da página, e acaba antes do número. O número, no canto de baixo à direita, fica de fora.
+258-267). Nas 102 páginas em que a caixa pega o número, o corte também pega. Nas 10 em que não pega, o corte fica
+centrado no texto (ou encostado no alto da página, nas de pouco texto: folha de rosto, fim de índice, fim de capítulo,
+o poema da 18) e acaba antes do número, que fica no canto de baixo à direita.
 - *Prova:* as 10 páginas, `provas/versos-pNNN.png` (o corte azul acaba acima do número). O programa protege só a peça
   que a beirada do corte ATRAVESSA (`pipeline._caixa_sem_comer`, linhas 1867-1934, e `corte_pelo_conteudo.sem_partir`,
   303-378); a peça INTEIRA de fora continua fora, de propósito (comentário das linhas 1858-1860, decisão "Só avisa").

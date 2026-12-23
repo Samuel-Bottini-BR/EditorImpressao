@@ -217,3 +217,39 @@ def tinta_fora(reta, corte, mm_por_ponto: float, minimo_mm: float = 1.0):
         inteira_fora = a1 <= x0c or a0 >= x1c or b1 <= y0c or b0 >= y1c
         fora.append((a0, b0, a1, b1, bool(inteira_fora)))
     return fora
+
+
+def tinta_perdida(reta, regiao, mm_por_ponto: float, minimo_mm: float = 1.0):
+    """Como tinta_fora, mas conta os PONTOS DE TINTA de verdade de cada mancha
+    que ficam fora de `regiao` (x0, y0, x1, y1): a mancha engordada só serve
+    para juntar as letras de um número ou de uma palavra. Devolve
+    [(x0, y0, x1, y1, pontos_fora, fracao_fora)] das manchas com tinta fora.
+    Assim a mancha que só passa da beirada por ter sido engordada não conta."""
+    import cv2
+    import numpy as np
+    papel = float(np.percentile(reta, 60))
+    tinta = (reta < 0.5 * papel).astype(np.uint8)
+    k = max(1, int(round(2.0 / mm_por_ponto)))
+    junta = cv2.dilate(tinta, np.ones((max(1, k // 3), k), np.uint8))
+    n, rot, stats, _c = cv2.connectedComponentsWithStats(junta, connectivity=8)
+    h, w = reta.shape[:2]
+    rx0, ry0, rx1, ry1 = (int(round(v)) for v in regiao)
+    dentro = np.zeros_like(tinta)
+    dentro[max(0, ry0):max(0, ry1), max(0, rx0):max(0, rx1)] = 1
+    minimo = minimo_mm / mm_por_ponto
+    saida = []
+    for i in range(1, n):
+        x, y, ww, hh, _area = stats[i]
+        if ww < minimo or hh < minimo:
+            continue
+        if x <= 1 or y <= 1 or x + ww >= w - 1 or y + hh >= h - 1:
+            continue
+        sl = (slice(y, y + hh), slice(x, x + ww))
+        da_mancha = (rot[sl] == i) & (tinta[sl] > 0)
+        total = int(da_mancha.sum())
+        if total == 0:
+            continue
+        fora = int((da_mancha & (dentro[sl] == 0)).sum())
+        if fora:
+            saida.append((int(x), int(y), int(x + ww), int(y + hh), fora, fora / total))
+    return saida
