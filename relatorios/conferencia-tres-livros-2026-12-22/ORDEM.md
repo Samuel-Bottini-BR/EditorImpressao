@@ -141,3 +141,5 @@ Curta: a gerente abre uma amostra dos prints e leva ao Samuel.
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos três formatos; "Perguntas para o Samuel" vazia (ou o
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conferencia-tres-livros-2026-12-22`.
+
+**Pode:** 22/12/2026 — D-1121 — texto 024f555e42e4 — selo 18ba6662a23e
