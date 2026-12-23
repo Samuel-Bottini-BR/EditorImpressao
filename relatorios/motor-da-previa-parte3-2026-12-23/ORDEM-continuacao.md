@@ -4,11 +4,11 @@ Montada pela gerente em 23/12/2026 (D-1139). O agente da ordem `relatorios/motor
 item 3, como ela manda, porque três testes antigos cobram o jeito de antes (ponta `57193572`). O Samuel respondeu **A** (D-1137): os
 três passam a cobrar o jeito novo sem perder o que protegiam, e outro agente confere um por um depois.
 
-**O mesmo agente continua, na mesma cópia e no mesmo ramo, do ponto onde parou.** Tudo o que a ordem continuada diz continua
+**O mesmo agente continua do ponto onde parou, numa cópia e num ramo próprios desta ordem (a regra D-929), que já saem da ponta dele (`57193572`), com todo o trabalho feito.** Tudo o que a ordem continuada diz continua
 valendo (o que fazer, o que não pode mexer, as provas, as decisões); esta ordem só acrescenta os três testes ao "Pode mexer" e diz o
 que falta.
 
-**O atalho `gabarito\paginas` existe na sua cópia.** A gerente conferiu: `D:\programas\EditorImpressao\.claude\worktrees\motor-da-previa-parte3\gabarito\paginas`
+**O atalho `gabarito\paginas` existe na sua cópia.** A gerente conferiu: `D:\programas\EditorImpressao\.claude\worktrees\motor-da-previa-parte3-continuacao\gabarito\paginas`
 é uma junção para `D:\programas\EditorImpressao\gabarito\paginas`. Use esse caminho, de dentro da sua cópia, para a prova do PDF
 igual nas 32 páginas do gabarito.
 
@@ -94,8 +94,8 @@ crua; nada além dela fica mais lento.
 ## Cabeçalho
 - **Papel do agente:** implementador
 - **Tipo de serviço:** conserto de ferramenta
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\motor-da-previa-parte3`
-- **Ramo:** `motor-da-previa-parte3-2026-12-23`
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\motor-da-previa-parte3-continuacao`
+- **Ramo:** `motor-da-previa-parte3-continuacao-2026-12-23`
 - **Commit de partida:** `57193572`
 - **Modelo:** Opus 5.5
 - **Esforço:** alto
@@ -161,7 +161,7 @@ crua; nada além dela fica mais lento.
 
 ## Guia de leitura
 - `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (a ordem continuada, inteira)
-- `.claude/worktrees/motor-da-previa-parte3/relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md` (o seu, onde parou)
+- `.claude/worktrees/motor-da-previa-parte3/relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md` (o seu, onde parou; a sua cópia nova já o tem)
 - As skills `sem-gambiarra`, `ordem-de-servico`, `conferir-testes-visuais` e `tela-do-programa`
 
 ## Tamanho da conferência
@@ -183,7 +183,7 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, i
   7. **Medir depois e tirar o código sem uso** (item 7 dela), com os números de antes tirados dos relatórios antigos (D-1126).
   8. **Conferir tudo e entregar** (item 8 dela), com a rodada inteira do GitHub com `-f partida=c17c0c0d` e o filtro de velocidade.
      Pare se: qualquer teste falhar, mesmo uma vez só.
-- **Resumo:** o mesmo agente continua de onde parou. Acerta os três testes antigos do jeito que você escolheu, prova que cada um
+- **Resumo:** o mesmo agente continua de onde parou, numa cópia nova que já tem o trabalho dele. Acerta os três testes antigos do jeito que você escolheu, prova que cada um
   continua pegando o defeito que pegava, liga a guarda das páginas prontas no disco, deixa a página anterior e a próxima prontas,
   prova as falhas do disco de verdade, mede e entrega. Não mexe nos filtros nem no PDF.
 - **Sim do Samuel:** D-1140
@@ -191,4 +191,6 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, i
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro, o da terceira parte toda; o relatório `parte3` nos três formatos; o
 número e o resultado da rodada do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela).
-Commit "Item N do plano: ..." a cada item e push no ramo `motor-da-previa-parte3-2026-12-23`.
+Commit "Item N do plano: ..." a cada item e push no ramo `motor-da-previa-parte3-continuacao-2026-12-23`.
+
+**Pode:** 23/12/2026 — D-1140 — texto 821dd01b0fd8 — selo 5af2ec8016a5
