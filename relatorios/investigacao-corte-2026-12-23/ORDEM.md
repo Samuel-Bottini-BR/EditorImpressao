@@ -41,13 +41,13 @@ e "cortar seguindo o conteudo"), `core/automatico.py` (a etapa Cortar as bordas)
 - `novo:relatorios/investigacao-corte-2026-12-23/corte.html`
 - `novo:relatorios/investigacao-corte-2026-12-23/corte.pdf`
 - `novo:relatorios/investigacao-corte-2026-12-23/provas/` — os programas que refazem as páginas, as imagens e os números
-- `novo:_tmp/` — os temporários (fora do git)
+- `novo:rascunho_corte/` — os temporários (fora do git)
 
 ## Não pode mexer
 1. **O programa.** Nenhum arquivo de `core/`, `ui/`, `tests/` ou da raiz muda. A investigação lê o código e roda o programa numa
    cópia, escondida.
 2. **Os livros.** `D:\Livros para imprimir\` e `D:\Livros para editar\` só se leem. Nada se grava, apaga ou substitui neles. Os
-   livros do acervo e os projetos do Samuel só se leem, numa cópia em `_tmp/`.
+   livros do acervo e os projetos do Samuel só se leem, numa cópia em `rascunho_corte/`.
 3. **O computador do Samuel:** nenhuma janela, caixa ou aviso na tela dele, e nenhum programa dele fechado (skill
    `tela-do-programa`). As pastas `modelos` e `gabarito/paginas` da cópia são atalhos para as de verdade: não grave nem apague nada
    nelas, e nunca apague uma pasta que tenha um atalho desses dentro.
@@ -83,6 +83,7 @@ livro acontece, e o que dá para fazer, com os prints. Nada muda no programa nem
 
 ## Decisões
 - D-1136: Chat 23/12, à lista do que falta ("Abro o agente que investiga por que o corte apaga o número da página e o cabeçalho" e "Escrevo a versão 1 da skill de editar livros"; antes, "1 - pode colocar um agente sozinho para investigar" e "4- pode escrever, mas a gente teve mais edições feitas ontem né? não teve apontamentos novos?"): "1- pode fazer a investigação" · "2- pode fazer a skill"
+- D-1138: Chat 23/12, depois de saber que a trava barrou a abertura do agente da investigação do corte (a ordem dele e a da terceira parte do motor, ainda aberta, citam a mesma pasta de rascunho "_tmp/", cada uma na sua cópia) e à pergunta "posso trocar só o nome da pasta de rascunho no pedido e abrir o agente? Nada mais muda nele.": "2- pode mudar o nome da pasta"
 - D-1113: Chat 22/12, depois das decisões da saída (D-1109 a D-1112) e da proposta (um agente edita os livros da planilha até onde der hoje, com a pasta de saída, o registro e os avisos; começa pelos tipos ainda não testados; o primeiro de cada tipo com cuidado; corte seguindo o conteúdo; no fim a lista do que ficou pronto e do que falta), à pergunta "Posso escrever o pedido da rodada de edição dos livros para você aprovar?": "pode"
 - D-1121: Chat 22/12, depois do resumo do pedido (um conferente novo olha, uma por uma, as 412 páginas dos três livros editados, lado a lado com o original, e anota cada erro com print; não conserta nem apaga nada; se a conversa encher, para e a gerente abre a continuação) e da pergunta "Você aprova o pedido, para eu abrir o conferente?": "ok"
 - D-1097: Chat 21/12 · "Pronto. Entrada do Editor - Lulio e Mario Ferreira.xlsx — está no chat e também em D:\programas\Biblioteca Digital\Listas para impressao\. Gravei um .csv igual na mesma pasta, caso o Claude Code prefira. Eu acabei de fazer uma lista de livros que eu quero editar com editor de impressão, quero que você pegue um de cada autor e faça uma edição para eu ver como fica, durante a edição verifique problemas no programa. queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
@@ -132,7 +133,7 @@ Curta: a gerente confere a causa contra as provas antes de levar ao Samuel.
 - **Completo:** um commit a cada item, ao terminar cada um. Em todo item vale: dúvida, ou coisa que esta ordem não responde, pare e
   devolva a pergunta à gerente (D-1017).
   1. **Refazer o defeito.**
-     Faça: numa cópia em `_tmp/`, passe pelo programa as páginas dos dois livros com as mesmas opções da edição de 22/12 (o
+     Faça: numa cópia em `rascunho_corte/`, passe pelo programa as páginas dos dois livros com as mesmas opções da edição de 22/12 (o
      ONDE-PAREI da edição diz quais), até o corte, e confirme que o número e o cabeçalho ficam de fora.
      Está pronto quando: as 16 páginas estão refeitas e o defeito aparece (ou não) em cada uma, escrito no ONDE-PAREI.
      Pare se: o defeito não aparecer na cópia; diga o que foi diferente.
@@ -151,11 +152,11 @@ Curta: a gerente confere a causa contra as provas antes de levar ao Samuel.
 - **Resumo:** um agente refaz, numa cópia, as páginas dos dois livros que perderam o número e o cabeçalho, acha no código por que o
   corte "seguindo o conteúdo" os deixa de fora, e confere se acontece nos outros jeitos de cortar e nos outros tipos de livro. Não
   muda nada no programa nem nos livros. Entrega um relatório curto com os prints.
-- **Sim do Samuel:** D-1136
+- **Sim do Samuel:** D-1138
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `corte` nos três formatos; "Perguntas para o Samuel" vazia (ou
 o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `investigacao-corte-2026-12-23`. Tudo o que é novo
 fica em `relatorios/investigacao-corte-2026-12-23/`.
 
-**Pode:** 23/12/2026 — D-1136 — texto 1393b7ac078c — selo b034166178d9
+**Pode:** 23/12/2026 — D-1138 — texto acaa1f26f25c — selo 075a34123be2
