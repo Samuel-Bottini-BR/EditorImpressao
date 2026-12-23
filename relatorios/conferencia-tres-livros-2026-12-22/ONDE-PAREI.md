@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 173 de 222.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 197 de 222.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -238,3 +238,12 @@ MAR p156-p158: certas (156, 157, 158)
 MAR p159: SOMBRA pequena: cantinho preto em cima à esquerda (antes do "162") e marca no canto de baixo à esquerda, mais riscos fracos na margem esquerda; texto inteiro
 MAR p160-p161: certas (160, 161)
 MAR p162-p173: certas (162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173)
+MAR p174-p178: certas (174, 175, 176, 177, 178)
+MAR p179: página em branco (verso em branco no original)
+MAR p180: SOMBRA: faixa tracejada preta na margem direita, da metade para baixo, encostada no fim das linhas ("dissi-", "decadia-", "cujas", "acima", "suas", "popu-", "praxis")
+MAR p181-p185: certas (181, 182, 183, 184, 185)
+MAR p186-p193: certas (186, 187, 188, 189, 190, 191, 192, 193)
+MAR p194: CABEÇALHO SUMIU: "ANÁLISE DIALÉCTICA DO MARXISMO 197" não está no editado (conferido ampliado); texto inteiro
+MAR p195: certa
+MAR p196: SOMBRA GRANDE: faixa preta grossa na margem direita, da metade para baixo, por cima do fim das linhas ("de", "poder", "ou", "poderoso e", "forma de", "uma", "evi-", "afirmar"): letras do fim da linha ficam encobertas (vem do scan, a mesma sombra está no original)
+MAR p197: certa
