@@ -4,7 +4,8 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): feito, 222 de 222. Item 4 (relatório): a começar.
+- Itens 1 a 4 do plano feitos; entrega abaixo, no fim deste arquivo.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): feito, 222 de 222. Item 4 (relatório): feito. Trabalho entregue.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -266,4 +267,104 @@ MAR p222: certa em relação ao scan; é o falso-rosto "ANÁLISE DIALÉCTICA DO 
   2. Páginas de tamanho diferente: p.50 (quase quadrada e deitada, letra bem maior) e p.102 (maior, sem corte, com a borda preta do scan).
   3. Cabeçalho (título corrido e número da página) sumiu em 6 páginas: 124, 143, 144, 194, 201, 207. O texto do livro está inteiro.
   4. Sombra ou borda preta da beirada que ficou: 15 páginas (9, 24, 43, 55, 59, 61, 68, 82, 102, 115, 142, 159, 180, 196, 210); nas 196 e 210 a faixa preta cobre o fim das linhas.
-- Observações: as 18 páginas em branco (13, 25, 51, 65, 83, 85, 109, 129, 137, 155, 179 e outras) são versos brancos que já estão no scan; o falso-rosto está no fim (p.222) já no scan; a p.31 deitada foi girada certo.
+- Observações: as 11 páginas em branco (13, 25, 51, 65, 83, 85, 109, 129, 137, 155, 179) são versos brancos que já estão no scan; o falso-rosto está no fim (p.222) já no scan; a p.31 deitada foi girada certo.
+
+## O plano (copiado da ordem, com os mesmos números)
+1. Artificium sive ars brevis (78 páginas): feito, 78 de 78 (commit "Item 1 do plano").
+2. Comentário aos Versos Áureos de Pitágoras (112 páginas): feito, 112 de 112 (commit "Item 2 do plano").
+3. Análise Dialéctica do Marxismo (222 páginas): feito, 222 de 222 (commit "Item 3 do plano").
+4. O relatório `erros` nos três formatos e este ONDE-PAREI com o formulário: feito (commit "Item 4 do plano").
+
+# ENTREGA
+
+## Arquivos que vou mexer
+- `relatorios/conferencia-tres-livros-2026-12-22/erros.md`, `erros.html`, `erros.pdf`
+- `relatorios/conferencia-tres-livros-2026-12-22/ONDE-PAREI.md`
+- `relatorios/conferencia-tres-livros-2026-12-22/prints/` (os 7 prints dos erros)
+- `relatorios/conferencia-tres-livros-2026-12-22/programas/` (os programas de montar as imagens e o texto do relatório)
+
+## A causa, a regra e todos os caminhos
+Não se aplica: é conferência de livros editados, não conserto. Onde deu para saber pelo que se vê e pelo diário de quem
+editou, o relatório diz se é defeito do programa ou efeito de uma escolha; nos outros, "ainda não se sabe" (as suposições
+estão marcadas como suposição: número da página e cabeçalho podem ter sido cortados pelo corte "seguindo o conteúdo").
+
+## O que li da peça de fora e onde
+Não se aplica: nenhuma peça de fora foi usada além do PyMuPDF para desenhar as páginas (só leitura dos PDFs, `fitz.open`
+e `get_pixmap`; nenhum arquivo dos livros foi aberto para gravar).
+
+## O que foi feito
+Olhei as 412 páginas dos três livros editados (78 + 112 + 222), cada uma ao lado da página do original, e anotei uma
+linha por página nas notas acima. Achei 7 erros (2 no Artificium, 1 nos Versos Áureos, 4 na Análise Dialéctica), cada um
+com o seu print, e comparei com o que o agente da edição tinha dito.
+
+## Arquivos criados ou alterados
+- `relatorios/conferencia-tres-livros-2026-12-22/erros.md`, `erros.html`, `erros.pdf` (o PDF tem 6 páginas e abre; 52 MB por levar os prints)
+- `relatorios/conferencia-tres-livros-2026-12-22/ONDE-PAREI.md`
+- `relatorios/conferencia-tres-livros-2026-12-22/prints/`: `artificium-1-riscos-da-beirada.png`, `artificium-2-figura-repetida.png`,
+  `versos-1-numero-da-pagina.png`, `marxismo-1-capa.png`, `marxismo-2-tamanho.png`, `marxismo-3-cabecalho.png`, `marxismo-4-sombra.png`
+- `relatorios/conferencia-tres-livros-2026-12-22/programas/`: `livros.py`, `inspecionar.py`, `casar.py`, `montar.py`, `folha.py`,
+  `recorte.py`, `prints.py`, `mapa-artificium.json`, `cfg/*.json`, `erros_texto.md`
+- Fora do projeto (não apagadas): as imagens de trabalho em `C:\Users\fotog\AppData\Local\Temp\claude\s\947251972903\scratchpad\`
+  (pasta `pares\` com os 412 pares, mais `z-*.png`, `f-*.png`, `pdf-p2.png` e `inspecao.txt`).
+
+## Como cumpri cada uma
+- D-1120 ("pode botar para olhar todas as paginas vendo elas mesmo"): 412 de 412 páginas abertas, cada uma ao lado da
+  original; uma linha por página nas notas acima ("certa" ou o erro). Prova: as notas e o relatório `erros`.
+- D-1097 ("não se perca conteudo, no caso legibilidade"): para cada página olhei se o texto, a figura e os números ficaram
+  inteiros e legíveis; os três erros de conteúdo (número da página, cabeçalho, sombra cobrindo o fim das linhas) estão no
+  relatório com print.
+- D-1106 (tomos, volumes, partes faltando): conferi que nenhuma página do original com texto do livro ficou de fora no
+  Artificium (ficaram fora só capa, guardas, brancas e etiqueta) e que os dois do Mário têm as mesmas 112 e 222 páginas do
+  original, na mesma ordem.
+- D-1111 (margens sim, cadernos não): os três PDFs não têm cadernos montados (páginas soltas, uma por folha).
+- D-1017 ("qualquer duvida ele para e te avisa"): não surgiu dúvida que a ordem não respondesse.
+
+## Testes
+Não se aplica: nenhum arquivo do programa mudou (só relatório, prints e programas de conferência na pasta da ordem); não
+há rodada do GitHub para este trabalho. Os commits passaram pela trava local (porteiro e trava dos donos).
+
+## Testes com peça de mentira
+Nenhum: não há teste neste trabalho; os PDFs verdadeiros foram lidos direto.
+
+## Caminho e função
+- desenhar cada par de páginas → `programas/montar.py::main` (usa `render` e `par`)
+- achar a página do original de cada página do Artificium → `programas/casar.py` (miniaturas; o par foi conferido de olho)
+- ver um pedaço de perto → `programas/recorte.py`
+- montar os prints dos erros → `programas/prints.py` (configurações em `programas/cfg/`)
+- gravar o relatório → `relatorio.gravar` (do projeto)
+
+## Máquina ou olho
+- Máquina: número de páginas e tamanho em mm de cada página (PyMuPDF); a busca automática do par no original do Artificium.
+- Olho: tudo o resto. Cada erro foi visto na imagem, não deduzido de número.
+- Abri 412 de 412 pares de páginas e 7 de 7 prints do relatório (cada print aberto de novo depois de refeito).
+
+## Ressalvas
+- Olhei no tamanho de leitura (cerca de 860 pontos de altura por página); risco muito fino ou ponto pequeno pode ter
+  escapado. Ampliei só onde havia dúvida (cabeçalhos, números de página, notas à mão).
+- A contagem das "marquinhas pequenas" do Artificium (14) é aproximada; a dos riscos bem visíveis (44) foi feita página
+  por página.
+- "Defeito ou escolha" é dedução minha a partir do que se vê e do diário de quem editou; não abri o programa nem os
+  projetos da edição.
+- O PDF do relatório tem 52 MB porque leva os prints em tamanho grande.
+
+## Velocidade
+Não se aplica: nenhum processamento do programa mudou.
+
+## Páginas em que foi conferido
+Todas as páginas dos três livros editados: Artificium 1 a 78, Versos Áureos 1 a 112, Análise Dialéctica 1 a 222, cada
+uma ao lado da original (Artificium: editada N = original N+4 de 1 a 75; 76 = 80, 77 = 84, 78 = 86; os dois do Mário:
+mesma página).
+
+## Ideias e bugs
+Para a Lista de bugs (a gerente decide):
+- Versos Áureos: o número da página, sozinho no pé, sumiu em 9 páginas e saiu cortado em 1 (provável corte "seguindo o conteúdo").
+- Análise Dialéctica: o cabeçalho sumiu em 6 páginas (124, 143, 144, 194, 201, 207).
+- Análise Dialéctica: na capa com "não cortar esta" ficaram cunhas brancas tortas nas beiradas, e a capa sai maior que as outras páginas.
+- Artificium: riscos da beirada da folha do scan em 44 páginas, com o corte "seguindo o conteúdo" sem a limpeza da borda preta.
+Para as notas da skill de editar livros: folha dobrável fotografada duas vezes no scan deve ser conferida e só um par deve ficar.
+
+## Perguntas para o Samuel
+Nenhuma.
+
+## Commit
+Ver o commit "Item 4 do plano" no ramo `conferencia-tres-livros-2026-12-22` (o número está na resposta à gerente).

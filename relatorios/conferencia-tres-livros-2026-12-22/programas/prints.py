@@ -40,7 +40,10 @@ M, TOPO, CAB = 16, 110, 74
 W = sum(largs) + M * (len(cols) + 1)
 hfaixa = max(im.height for k in imgs for im in imgs[k]) + CAB + 34
 H = TOPO + hfaixa * len(faixas) + M
-tela = Image.new("RGB", (max(W, 900), H), (255, 255, 255))
+medir = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+larg_txt = max([medir.textlength(cfg["titulo"], font=fonte(34)), medir.textlength(cfg["linha"], font=fonte(22))]
+               + [medir.textlength(f[3], font=fonte(20)) for f in faixas]) + 2 * M
+tela = Image.new("RGB", (int(max(W, 900, larg_txt)), H), (255, 255, 255))
 d = ImageDraw.Draw(tela)
 d.text((M, 10), cfg["titulo"], fill=(0, 0, 0), font=fonte(34))
 d.text((M, 58), cfg["linha"], fill=(60, 60, 60), font=fonte(22))

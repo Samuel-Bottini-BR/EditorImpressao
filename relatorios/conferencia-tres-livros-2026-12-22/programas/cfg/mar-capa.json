@@ -1,0 +1,8 @@
+{"livro": "marxismo", "altura": 760,
+ "titulo": "Análise Dialéctica — a capa mudou de cor e ficou com cunhas brancas nas beiradas",
+ "linha": "Análise Dialéctica do Marxismo, página 1 (a capa de papel, em cores).",
+ "frase_ed": "A faixa creme virou laranja forte; nas beiradas da esquerda e da direita ficaram cunhas brancas tortas (circulado).",
+ "frase_or": "No scan, a faixa é creme e a capa vai até a beirada (o fundo preto é o scanner).",
+ "colunas": [
+  {"ed": 1, "or": 1, "rotulo": "página 1", "vermelho": true, "circ": [[0.04, 0.5, 0.04, 0.48], [0.96, 0.5, 0.04, 0.48]]}
+ ]}

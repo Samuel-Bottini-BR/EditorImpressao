@@ -1,0 +1,11 @@
+{"livro": "marxismo", "altura": 190,
+ "titulo": "Análise Dialéctica — o cabeçalho (título e número da página) sumiu",
+ "linha": "Análise Dialéctica do Marxismo: o alto das páginas 124, 143, 194 e 207, ampliado. Some também na página 144 e na 201.",
+ "frase_ed": "No PDF editado, a linha do alto com o título e o número da página não está lá (circulado o lugar).",
+ "frase_or": "No scan, a linha está lá (ex.: \"ANÁLISE DIALÉCTICA DO MARXISMO 127\", \"146 MÁRIO FERREIRA DOS SANTOS\").",
+ "colunas": [
+  {"ed": 124, "or": 124, "rotulo": "página 124", "vermelho": true, "recorte": [0, 0, 1, 0.16], "circ": [[0.55, 0.022, 0.4, 0.017]]},
+  {"ed": 143, "or": 143, "rotulo": "página 143", "vermelho": true, "recorte": [0, 0, 1, 0.16], "circ": [[0.5, 0.04, 0.42, 0.03]]},
+  {"ed": 194, "or": 194, "rotulo": "página 194", "vermelho": true, "recorte": [0, 0, 1, 0.16], "circ": [[0.55, 0.045, 0.4, 0.03]]},
+  {"ed": 207, "or": 207, "rotulo": "página 207", "vermelho": true, "recorte": [0, 0, 1, 0.16], "circ": [[0.5, 0.04, 0.42, 0.03]]}
+ ]}

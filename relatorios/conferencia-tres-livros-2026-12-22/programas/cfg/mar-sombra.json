@@ -1,0 +1,11 @@
+{"livro": "marxismo", "altura": 560,
+ "titulo": "Análise Dialéctica — sombra preta da beirada ficou nas margens",
+ "linha": "Análise Dialéctica do Marxismo, páginas 43, 82, 196 e 210. Acontece em 15 páginas; nas 196 e 210 cobre o fim das linhas.",
+ "frase_ed": "No PDF editado ficou a sombra preta da beirada do scan (circulado); nas páginas 196 e 210 ela encobre o fim das linhas.",
+ "frase_or": "No scan a sombra está igual: a edição não a tirou.",
+ "colunas": [
+  {"ed": 43, "or": 43, "rotulo": "página 43", "vermelho": true, "circ": [[0.1, 0.3, 0.07, 0.26]]},
+  {"ed": 82, "or": 82, "rotulo": "página 82", "vermelho": true, "circ": [[0.93, 0.5, 0.06, 0.48], [0.5, 0.95, 0.46, 0.04]]},
+  {"ed": 196, "or": 196, "rotulo": "página 196", "vermelho": true, "circ": [[0.9, 0.62, 0.09, 0.36]]},
+  {"ed": 210, "or": 210, "rotulo": "página 210", "vermelho": true, "circ": [[0.9, 0.55, 0.09, 0.44]]}
+ ]}

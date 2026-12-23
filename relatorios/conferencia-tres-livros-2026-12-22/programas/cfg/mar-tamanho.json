@@ -1,0 +1,10 @@
+{"livro": "marxismo", "altura": 560,
+ "titulo": "Análise Dialéctica — duas páginas saíram de tamanho diferente das outras",
+ "linha": "Análise Dialéctica do Marxismo, páginas 49 (normal, para comparar), 50 e 102, na mesma escala.",
+ "frase_ed": "A 50 saiu deitada e quase quadrada, com a letra bem maior; a 102 saiu maior e sem corte, com a borda preta do scan.",
+ "frase_or": "No scan as três têm o mesmo tamanho (a 50 está deitada no scan e precisava só ser girada).",
+ "colunas": [
+  {"ed": 49, "or": 49, "rotulo": "página 49 (normal)"},
+  {"ed": 50, "or": 50, "rotulo": "página 50", "vermelho": true},
+  {"ed": 102, "or": 102, "rotulo": "página 102", "vermelho": true, "circ": [[0.95, 0.5, 0.05, 0.48]]}
+ ]}
