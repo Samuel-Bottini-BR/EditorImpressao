@@ -1,4 +1,5 @@
-# Abre a janela do Automático e marca as etapas de GUARDA["etapas"]; corte seguindo o conteúdo (como o ScanTailor);
+# Abre a janela do Automático e marca as etapas de GUARDA["etapas"]; o corte "seguindo o conteúdo (como o ScanTailor)"
+# ligado ou desligado conforme GUARDA["conteudo"] (de fábrica, ligado; desligado = o corte de sempre);
 # Margens iguais com "onde estava na página" nos dois sentidos; filtro do "Limpar a folha" em GUARDA["filtro"].
 # Não clica "Rodar" (isso é o b02). Print da janela.
 from PySide6.QtWidgets import QPushButton
@@ -16,7 +17,7 @@ for etapa, sim in GUARDA["etapas"].items():
 op = m.painel_de_opcoes
 if GUARDA["etapas"].get("cortar"):
     lista.escolher("cortar"); esperar(1)
-    if not op.controles["cortar_pelo_conteudo"].isChecked():
+    if op.controles["cortar_pelo_conteudo"].isChecked() != GUARDA.get("conteudo", True):
         op.controles["cortar_pelo_conteudo"].click()
 if GUARDA["etapas"].get("margens"):
     lista.escolher("margens"); esperar(1)

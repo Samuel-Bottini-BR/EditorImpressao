@@ -50,9 +50,13 @@ def achar(orig_arq, orig_pag, recorte, final_arq, final_pag, dpi=150):
 
 
 def main() -> int:
-    casos = json.loads((AQUI / "legib" / "casos.json").read_text(encoding="utf-8"))
-    if len(sys.argv) > 1:          # só os casos pedidos (ex.: M3)
-        casos = [c for c in casos if c["nome"] in sys.argv[1:]]
+    args = sys.argv[1:]
+    arq_casos = AQUI / "legib" / "casos.json"
+    if args and args[0] == "--casos":   # terceira rodada: um arquivo de casos por livro
+        arq_casos, args = Path(args[1]), args[2:]
+    casos = json.loads(arq_casos.read_text(encoding="utf-8"))
+    if args:                       # só os casos pedidos (ex.: M3)
+        casos = [c for c in casos if c["nome"] in args]
     for c in casos:
         zoom_final, nota = achar(c["orig"], c["pag_orig"], c["zoom_orig"], c["final"], c["pag_final"])
         spec = {"saida": f"relatorios/edicao-livros-2026-12-23/prints/legibilidade-{c["nome"]}.png",

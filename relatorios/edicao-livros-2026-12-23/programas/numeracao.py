@@ -40,7 +40,12 @@ def faixas(pix_img: Image.Image) -> Image.Image:
     tela = Image.new("L", (w, alto.height + pe.height + 40), 255)
     tela.paste(alto, (0, 0))
     tela.paste(pe, (0, alto.height + 40))
-    return tela
+    # papel amarelo ou cinza: o leitor não acha letra com pouco contraste. Divide pelo fundo e passa a preto e branco.
+    g = np.asarray(tela).astype(np.float32)
+    import cv2
+    fundo = cv2.medianBlur(np.asarray(tela), 51).astype(np.float32) + 1
+    pb = np.where(g / fundo < 0.75, 0, 255).astype(np.uint8)
+    return Image.fromarray(pb)
 
 
 def ler_numero(img: Image.Image, tmp: Path) -> int | None:
@@ -52,9 +57,10 @@ def ler_numero(img: Image.Image, tmp: Path) -> int | None:
         linha = linha.strip()
         if not linha:
             continue
-        m = re.match(r"^(\d{1,3})\b", linha) or re.search(r"\b(\d{1,3})$", linha)
-        if m:
-            return int(m.group(1))
+        # algarismos antigos (o "1" que parece "I" ou "l", o "0" que parece "O"): aceita, se houver um algarismo de verdade
+        m = re.match(r"^([\dIlO]{1,3})\b", linha) or re.search(r"\b([\dIlO]{1,3})$", linha)
+        if m and re.search(r"\d", m.group(1)):
+            return int(m.group(1).replace("I", "1").replace("l", "1").replace("O", "0"))
     return None
 
 

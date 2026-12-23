@@ -40,3 +40,61 @@ Nada do programa mudou.
   capítulo com o fim de uma citação. Não há outro capítulo depois no índice.
 - **19h35 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
   3.pdf` (os tomos juntos na pasta do livro, D-1109), 2 linhas no registro (MFS-029 e MFS-030) e 2 nas colunas.
+
+### Obres de Ramon Lull, vol. 3 (LUL-087), refeito no lugar do LUL-067 de 21/12 (o Samuel: "3-  87")
+
+- **18h50 — Olhei o livro inteiro antes** (4 folhas de contato, 288 páginas). É a mesma edição do LUL-067 (Palma, 1906).
+  p. 1 capa de pano verde; p. 2 a 5 guardas; p. 6 a página do Internet Archive ("Digitized by the Internet Archive");
+  p. 7 meia folha de rosto ("Obres de Ramon Lull ... Volum III"); p. 8 lista das publicações; p. 9 folha de rosto em
+  vermelho e preto ("Libre de Contemplació en Deu ... Tom II ... 1906"); p. 10 verso com carimbo e o número a lápis
+  17703; p. 11 "Libre de Contemplacio, Vol. I (Acabament)"; p. 33 o fac-símile em cores (vermelho e preto); p. 249
+  "Illustracions y Notes"; p. 279 a 282 a Taula (índice); p. 283 a 286 guardas; p. 287 o bolso de empréstimo da
+  biblioteca; p. 288 contracapa. Versos em branco de dentro: 12, 34, 248, 250, 278.
+- **Numeração impressa** (`numeracao.py`, lida em 238 páginas): segue sem pulo de 8 (p. 16) a 237 (p. 247), com dois
+  desvios, que abri: (1) o fac-símile e o verso dele (p. 33 e 34) não têm número (é uma lâmina fora do texto, normal);
+  (2) depois de "Illustracions y Notes", a primeira página das notas (p. 251) não tem número e a seguinte (p. 252) é a
+  244: os números 241 e 242 não aparecem. O texto das notas não parece cortado (a p. 251 começa a seção, a 252 continua
+  com "Text original"). É o mesmo nos dois arquivos deste volume (a segunda rodada comparou o LUL-067 e o LUL-087 página
+  por página). Aviso no registro. As outras diferenças (125, 185 a 187) são erro do leitor (lê "15" por 115).
+- **Avisos de obra:** é o volume 3 das Obres de Ramon Lull e o tomo II do Libre de Contemplació, que ocupa os volumes 2
+  a 8 (todos na planilha; o vol. 8 espera a escolha do arquivo). Acaba na Taula, como deve.
+- **18h52 — Abri a cópia no programa** e respondi **"Sim, tirar o fundo"** à pergunta do fundo separado.
+- **19h00 — Automático no livro todo**: Endireitar, Cortar **seguindo o conteúdo**, Limpar a folha em **Tirar o
+  fundo**, Margens iguais (10/5/10/5 mm, "onde estava na página"); sem Dividir, Gravuras, Cadernos. 345 s.
+- **19h02 — "Para revisar"**: 17 páginas (14 em branco, 10 contas do endireitar, 2 ângulo diferente, 2 muito torta, 1
+  ângulo suspeito; as capas e guardas). **Tirei do livro** 1 a 6 e 283 a 288 (12, número par: a folha de rosto continua
+  do lado da frente) e **deixei em branco** 12, 34, 248, 250 e 278.
+- **19h03 — Comparei os filtros na tela cheia** (p. 40 com nota de rodapé, de perto; p. 9 folha de rosto;
+  `prints/filtros-LUL087-p040.png` e `-p009.png`). Depois do "Sim", todos saem com papel branco; o Preto e branco
+  engrossa a letra e põe o vermelho em preto; Tirar o fundo deixa a letra do scan e o vermelho. **Escolhi Tirar o
+  fundo** (a receita do tipo A).
+- **19h05 — A janela "Antes de processar" listou as p. 7, 9 e 10 ("Conferir o fundo tirado") e 11 ("Endireitar: as
+  contas discordam"). Cliquei "ver" e abri as quatro** (`saida_edicao3/conf/LUL087-avisos-7-9-10-11.png`): o papel
+  saiu branco nas três (diferente do LUL-067 de 21/12, em que a 7 e a 10 ficaram amarelas), o carimbo e o número a
+  lápis da p. 10 ficaram, a 11 está reta. Cliquei "está bom assim" em cada uma.
+- **19h07 — ERRO MEU, corrigido:** depois do "está bom assim", a janela "Antes de processar" voltou com outras duas (13,
+  "Corte deixou algo de fora"; 33, "Página muito maior") e eu cliquei "continuar assim mesmo" sem abrir (o pedido
+  respondia a janela sozinho). Percebi na foto da janela, voltei da janela "Confirmar e processar" ("voltar") e abri as
+  duas (`saida_edicao3/conf/LUL087-avisos-13-33.png`). Na 13 ("Als suscriptors") cliquei **"usar o corte alargado"**,
+  o botão do próprio aviso (o corte inclui o que ficou de fora). Na 33 (o fac-símile, maior que as outras) cliquei
+  "está certo": a página maior guarda a legenda inteira; na impressão ela se reduz. Lição para as notas: o pedido que
+  responde a janela "Antes de processar" não pode clicar "continuar" sem eu ver a lista.
+- **19h09 — Processei o primeiro PDF (corte seguindo o conteúdo).**
+- **19h22 — Primeiro PDF (corte seguindo o conteúdo): 276 páginas (certo: 288 − 12), 12 min 36 s, 294 MB.** Conferido
+  por máquina (`conferir_tudo.py`): nenhuma página amarela; mas **o corte seguindo o conteúdo apagou o cabeçalho
+  ("RAMON LULL" e o número da página) em 7 páginas** (PDF 20, 138, 164, 180, 202, 236, 255 = originais 26, 144, 170,
+  186, 208, 242, 261) **e a faixa de enfeite do alto de uma abertura de capítulo** (PDF 108 = original 114, "De la
+  XVIIª distincció"). Abri o mosaico das perdas (`saida_edicao3/conf/LUL087-conteudo/perdas/mosaico-01.png`) e a
+  página 108 inteira, lado a lado com o original: confirmado. **O "Para revisar" não avisou nenhuma dessas páginas.**
+  É o defeito já anotado em 22/12 (o corte seguindo o conteúdo apaga cabeçalho), agora também a faixa de enfeite.
+  **Defeito do programa.** Também: **as 5 páginas deixadas em branco saíram menores que as outras** (12,2 × 18,9 cm
+  contra 14,2 × 21,0): achado novo, a conferir no PDF seguinte.
+- **19h27 — Segundo teste: o corte de sempre.** Automático de novo, só com "Cortar seguindo o conteúdo" desmarcado; à
+  pergunta "1 página foi mexida à mão... Pular?" respondi "Rodar nelas também" (a p. 13 do corte alargado), para
+  testar o jeito no livro inteiro. 288 s.
+- **19h32 — A janela "Antes de processar" listou 9 páginas "Corte deixou algo de fora"** (26, 51, 68, 144, 170, 186,
+  208, 242, 261): são quase as mesmas em que o outro corte apagou o cabeçalho, e aqui o programa avisa. Cliquei "ver"
+  e abri as 9 e a 34 na área de trabalho (`saida_edicao3/conf/LUL087-sempre-avisos-a.png` e `-b.png`): o cabeçalho
+  está em todas. **ERRO MEU:** a lista também tinha 31, 50, 66 e 159 ("Conferir o fundo tirado") e eu não as abri
+  antes de continuar; confiro as quatro no PDF contra o original.
+- **19h35 — Processei o segundo PDF (corte de sempre).**
