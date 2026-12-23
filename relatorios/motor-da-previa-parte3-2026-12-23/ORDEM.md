@@ -116,9 +116,11 @@ Os lugares 16 e 17 do levantamento `relatorios/motor-da-previa-2026-12-12/lugare
   travar e sem caixa na tela. O que não der para provar de verdade vira ressalva escrita, com o porquê.
 - **PDF igual:** as 32 páginas do gabarito, nas combinações da primeira parte, e o PDF dos 11 projetos do Samuel (numa cópia),
   idênticos ponto por ponto aos do código do commit de partida.
-- **A demora:** o tempo até "Todas as páginas" mostrar todas as figurinhas, no "Na escola de Jesus" (cópia), antes e depois,
-  medido do mesmo jeito, alternado, com nada mais rodando por sua conta. Depois não pode ser mais lento que antes, e a página grande
-  não pode ficar mais lenta.
+- **A velocidade (D-1125).** A miniatura e a figurinha com filtro demoram mais para aparecer do que a folha crua de hoje: isso é
+  esperado e não é defeito, mas é medido e dito no relatório (quanto tempo até a página com filtro aparecer). **Nada além disso pode
+  ficar mais lento:** o tempo até "Todas as páginas" abrir com todas as figurinhas à vista (a folha como veio, antes da troca), a
+  página grande, trocar de página, trocar o filtro, abrir o livro e gerar o PDF. Tudo medido no "Na escola de Jesus" (cópia) e nas
+  páginas de teste, antes e depois, do mesmo jeito, alternado, com nada mais rodando por sua conta.
 - **Print:** as páginas de teste e as páginas 12 e 13 do "Na escola de Jesus", na tira e em "Todas as páginas" pelos dois caminhos,
   ao lado do PDF; cada print aberto e conferido.
 - **Commit de partida da prova:** `c17c0c0d`.
@@ -141,7 +143,8 @@ de novo.
 **Depois:** a miniatura e a figurinha mostram a página como sai no PDF, com o filtro. Na primeira vez aparece a folha como veio e ela
 é trocada quando a página fica pronta; depois de uma mudança, fica a de antes até a nova chegar (D-1046). As que estão à vista são
 feitas primeiro, e a página grande passa sempre na frente (D-1043). "Todas as páginas" abre sem a demora de hoje (o quanto mais rápido
-depende da causa, que o item 1 acha). Ao reabrir o livro, a página já feita aparece sem desenhar de novo, e a próxima página já
+depende da causa, que o item 1 acha). **A página com filtro na miniatura demora mais para aparecer do que a folha crua de hoje;
+nada além disso fica mais lento (D-1125).** Ao reabrir o livro, a página já feita aparece sem desenhar de novo, e a próxima página já
 está pronta quando ele passa. **No PDF nada muda, e nenhum filtro muda.** Nada novo aparece na tela.
 
 ## Cabeçalho
@@ -155,6 +158,7 @@ está pronta quando ele passa. **No PDF nada muda, e nenhum filtro muda.** Nada 
 
 ## Decisões
 - D-1124: Chat 23/12, depois de saber que o plano dos consertos já existe (o plano da construção, passo 7: um assunto por vez, e o primeiro trocado por ele em 11/12 para o motor da prévia) e à pergunta "Você aprova eu escrever o pedido da terceira parte do motor?": "pode fazer, mas só tem que ver se está seguindo todas as diretrizes e apontamentos que eu fiz sobre a questão do motor"
+- D-1125: Chat 23/12, depois de "acho que a parte de nada pode ficar mais lento, porque já notamos que os consertos anteriores do motor deixaram o programa mais lento né" e dos números das duas primeiras partes (trocar o filtro de 0,7 para 1,9 segundo; de 1 para 8 numa página muito grande; ir para uma página não vista de 2,1 para 4,4; os cartões de 2,6 para 3,4), à pergunta "corrijo o pedido da terceira parte para dizer que a miniatura demora mais para aparecer, e que nada além dela pode ficar mais lento?": "pode corrigir"
 - D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
 - D-1043: Chat 12/12, depois de a gerente perguntar "Você quer que a miniatura mostre sempre a página como ela vai sair no PDF?": "tá mas aqui o problema não é a miniatura, o problema é o preview era para olha como o preview e feito, pois esse é o maior problema a miniatura não tem tanta importancia estar errada, mas o preview sim, ele precisa estar sincronizado com as funções usadas para editar o pdf"
 - D-1045: Chat 12/12, depois de "como assim a previa é uma pagina diminuida, não é isso um dos motivos de estar dando diferença?", "como assim, sem refazer o filtro?" e "mas tu disse que ia mostrar a pagina real sem refazer o filtro", e da explicação de que a prévia mostra sempre a página pronta (já com o filtro, no tamanho do PDF), de longe ou com zoom: "ok, tá concordo com isso"
@@ -256,8 +260,10 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
      Faça: as duas pedem a página ao motor, em fila, por trás, as que estão à vista primeiro, sempre depois da página grande.
      Na primeira vez mostram a folha como veio; depois de uma mudança, a de antes até a nova chegar. A página que sai da vista é
      largada da fila. Conserte a causa do item 1 na raiz, num lugar só.
-     Está pronto quando: as provas da miniatura e do caso dele passam, e "Todas as páginas" não fica mais lenta que no item 1.
-     Pare se: a miniatura ficar diferente do PDF em alguma combinação, ou a página grande ficar mais lenta.
+     Está pronto quando: as provas da miniatura e do caso dele passam, e "Todas as páginas" não leva mais tempo para abrir com
+     todas as figurinhas à vista do que no item 1.
+     Pare se: a miniatura ficar diferente do PDF em alguma combinação, ou qualquer coisa além da miniatura com filtro ficar mais
+     lenta (a página grande, trocar de página, trocar o filtro, abrir o livro, gerar o PDF).
   4. **Guardar a página pronta no disco (plano, item 2; D-065).**
      Faça: a peça única do item 1 grava a página pronta com a impressão digital e a versão do programa na marca, numa pasta própria
      do projeto dentro da pasta de dados, com limite de 2 GB para o programa inteiro (um número só, num lugar só, explicado no
@@ -275,7 +281,8 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
   7. **Medir depois e tirar o código sem uso.**
      Faça: o tempo de "Todas as páginas", da página grande e de trocar de página, antes e depois, alternados, com o mesmo programa
      do item 1, e a memória. Apague só o código que nem o programa nem um teste chama mais, e diga qual.
-     Está pronto quando: os números estão no relatório, e nada ficou mais lento.
+     Está pronto quando: os números estão no relatório, com o tempo até a miniatura com filtro aparecer, e nada além dela ficou
+     mais lento (D-1125).
   8. **Conferir tudo e entregar.**
      Faça: o PDF igual (gabarito e os 11 projetos, numa cópia); os prints, abertos um por um; os arquivos de teste mexidos no PC, um
      por vez; a rodada inteira do GitHub com `-f partida=c17c0c0d`, esperada até o fim; o filtro de velocidade do GitHub; o relatório
@@ -285,9 +292,10 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
 - **Resumo:** um agente primeiro descobre, lendo o código, por que "Todas as páginas" demora mais de 3 minutos, sem mudar nada. Depois
   faz a tira de miniaturas e "Todas as páginas" mostrarem a página como sai no PDF, com o filtro, as que estão à vista primeiro e a
   página grande sempre na frente. Guarda as páginas prontas no disco, para não refazer ao reabrir, e deixa a próxima página pronta
-  antes de você passar. Prova que o PDF não mudou e que nada ficou mais lento. Não mexe nos filtros, nas Margens, no "Tirar o fundo"
+  antes de você passar. Prova que o PDF não mudou. A miniatura com filtro demora mais para aparecer do que a folha crua de hoje; nada além dela pode
+  ficar mais lento. Não mexe nos filtros, nas Margens, no "Tirar o fundo"
   nem nos erros do teste com o mouse.
-- **Sim do Samuel:** D-1125
+- **Sim do Samuel:** D-1126
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte3` nos três formatos; o número e o resultado da rodada
