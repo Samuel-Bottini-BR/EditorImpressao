@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-C2.png",
+ "altura": 560,
+ "titulo": "Artificium sive ars brevis (LUL-014) — folha de rosto com assinaturas e carimbo",
+ "linha": "Página 1 do PDF final (no PDF do livro: página 5). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.93). Caminho: endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página).",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-014.pdf",
+   "pagina": 5,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+   "pagina": 1,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-014.pdf",
+   "pagina": 5,
+   "dpi": 300,
+   "recorte": [
+    0.25,
+    0.3,
+    0.75,
+    0.55
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+   "pagina": 1,
+   "dpi": 300,
+   "recorte": [
+    0.30831099195710454,
+    0.30745658835546474,
+    0.7158176943699732,
+    0.5526046986721144
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

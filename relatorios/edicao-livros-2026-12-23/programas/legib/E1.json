@@ -1,0 +1,38 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/texto-digitado-MFS010-letra.png",
+ "altura": 520,
+ "titulo": "Texto digitado (MFS-010, p. 30): a letra do computador antes e depois de passar pelo programa",
+ "linha": "O mesmo trecho, muito de perto (900 pontos por polegada). Caminho do PDF: cortada seguindo o conteúdo, Margens iguais, filtro Original (sem filtro). O programa transformou a página em imagem de 300 pontos por polegada.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-010.pdf",
+   "pagina": 30,
+   "dpi": 900,
+   "recorte": [
+    0.32,
+    0.355,
+    0.52,
+    0.385
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES — o PDF digitado",
+   "frase": "letra do computador: lisa em qualquer tamanho; dá para selecionar e procurar o texto"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+   "pagina": 30,
+   "dpi": 900,
+   "recorte": [
+    0.30350877192982456,
+    0.3300613496932515,
+    0.5219298245614035,
+    0.36319018404907977
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF do programa",
+   "frase": "vira imagem: borda da letra em degraus de perto; o texto não se seleciona mais"
+  }
+ ]
+}

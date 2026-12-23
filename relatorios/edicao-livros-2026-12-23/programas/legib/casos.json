@@ -1,0 +1,274 @@
+[
+ {
+  "nome": "C1",
+  "livro": "Artificium sive ars brevis (LUL-014)",
+  "oque": "texto corrido",
+  "orig": "saida_edicao3/livros/LUL-014.pdf",
+  "pag_orig": 40,
+  "final": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+  "pag_final": 36,
+  "onde_orig": "página 40",
+  "zoom_orig": [
+   0.2,
+   0.3,
+   0.7,
+   0.42
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página)"
+ },
+ {
+  "nome": "C2",
+  "livro": "Artificium sive ars brevis (LUL-014)",
+  "oque": "folha de rosto com assinaturas e carimbo",
+  "orig": "saida_edicao3/livros/LUL-014.pdf",
+  "pag_orig": 5,
+  "final": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+  "pag_final": 1,
+  "onde_orig": "página 5",
+  "zoom_orig": [
+   0.25,
+   0.3,
+   0.75,
+   0.55
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página)"
+ },
+ {
+  "nome": "C3",
+  "livro": "Artificium sive ars brevis (LUL-014)",
+  "oque": "figura (Prima figura)",
+  "orig": "saida_edicao3/livros/LUL-014.pdf",
+  "pag_orig": 24,
+  "final": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+  "pag_final": 20,
+  "onde_orig": "página 24",
+  "zoom_orig": [
+   0.2,
+   0.25,
+   0.7,
+   0.5
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página)"
+ },
+ {
+  "nome": "C4",
+  "livro": "Artificium sive ars brevis (LUL-014)",
+  "oque": "tabela com anotações à mão",
+  "orig": "saida_edicao3/livros/LUL-014.pdf",
+  "pag_orig": 42,
+  "final": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+  "pag_final": 38,
+  "onde_orig": "página 42",
+  "zoom_orig": [
+   0.0,
+   0.72,
+   0.6,
+   0.92
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página)"
+ },
+ {
+  "nome": "C5",
+  "livro": "Artificium sive ars brevis (LUL-014)",
+  "oque": "última página (colofão)",
+  "orig": "saida_edicao3/livros/LUL-014.pdf",
+  "pag_orig": 79,
+  "final": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+  "pag_final": 75,
+  "onde_orig": "página 79",
+  "zoom_orig": [
+   0.2,
+   0.6,
+   0.8,
+   0.85
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página)"
+ },
+ {
+  "nome": "C6",
+  "livro": "Artificium sive ars brevis (LUL-014)",
+  "oque": "figura dobrável escaneada em pedaços",
+  "orig": "saida_edicao3/livros/LUL-014.pdf",
+  "pag_orig": 28,
+  "final": "saida_edicao3/pdfs/LUL-014-editado-1.pdf",
+  "pag_final": 24,
+  "onde_orig": "página 28",
+  "zoom_orig": [
+   0.3,
+   0.3,
+   0.9,
+   0.7
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo, filtro Original (o livro já é preto e branco), Margens iguais (onde estava na página)"
+ },
+ {
+  "nome": "E2",
+  "livro": "Comentário aos Versos Áureos de Pitágoras (MFS-010, texto digitado)",
+  "oque": "folha de rosto com o desenho",
+  "orig": "saida_edicao3/livros/MFS-010.pdf",
+  "pag_orig": 1,
+  "final": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+  "pag_final": 1,
+  "onde_orig": "página 1",
+  "zoom_orig": [
+   0.3,
+   0.15,
+   0.7,
+   0.55
+  ],
+  "caminho": "cortada seguindo o conteúdo, Margens iguais (onde estava na página), filtro Original; o programa transforma a página em imagem"
+ },
+ {
+  "nome": "E3",
+  "livro": "Comentário aos Versos Áureos de Pitágoras (MFS-010, texto digitado)",
+  "oque": "texto corrido",
+  "orig": "saida_edicao3/livros/MFS-010.pdf",
+  "pag_orig": 30,
+  "final": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+  "pag_final": 30,
+  "onde_orig": "página 30",
+  "zoom_orig": [
+   0.15,
+   0.2,
+   0.85,
+   0.3
+  ],
+  "caminho": "cortada seguindo o conteúdo, Margens iguais (onde estava na página), filtro Original; o programa transforma a página em imagem"
+ },
+ {
+  "nome": "E4",
+  "livro": "Comentário aos Versos Áureos de Pitágoras (MFS-010, texto digitado)",
+  "oque": "índice",
+  "orig": "saida_edicao3/livros/MFS-010.pdf",
+  "pag_orig": 3,
+  "final": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+  "pag_final": 3,
+  "onde_orig": "página 3",
+  "zoom_orig": [
+   0.1,
+   0.1,
+   0.6,
+   0.3
+  ],
+  "caminho": "cortada seguindo o conteúdo, Margens iguais (onde estava na página), filtro Original; o programa transforma a página em imagem"
+ },
+ {
+  "nome": "E5",
+  "livro": "Comentário aos Versos Áureos de Pitágoras (MFS-010, texto digitado)",
+  "oque": "bibliografia (última página)",
+  "orig": "saida_edicao3/livros/MFS-010.pdf",
+  "pag_orig": 112,
+  "final": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+  "pag_final": 112,
+  "onde_orig": "página 112",
+  "zoom_orig": [
+   0.1,
+   0.1,
+   0.9,
+   0.3
+  ],
+  "caminho": "cortada seguindo o conteúdo, Margens iguais (onde estava na página), filtro Original; o programa transforma a página em imagem"
+ },
+ {
+  "nome": "B1",
+  "livro": "Análise dialéctica do marxismo (MFS-006, scan em tons)",
+  "oque": "texto corrido",
+  "orig": "saida_edicao3/livros/MFS-006.pdf",
+  "pag_orig": 60,
+  "final": "saida_edicao3/pdfs/MFS-006-editado-4.pdf",
+  "pag_final": 60,
+  "onde_orig": "página 60",
+  "zoom_orig": [
+   0.2,
+   0.35,
+   0.7,
+   0.45
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo + borda preta (pintar de branco), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "B2",
+  "livro": "Análise dialéctica do marxismo (MFS-006, scan em tons)",
+  "oque": "capa em cores",
+  "orig": "saida_edicao3/livros/MFS-006.pdf",
+  "pag_orig": 1,
+  "final": "saida_edicao3/pdfs/MFS-006-editado-4.pdf",
+  "pag_final": 1,
+  "onde_orig": "página 1",
+  "zoom_orig": [
+   0.15,
+   0.35,
+   0.85,
+   0.6
+  ],
+  "caminho": "cortada sem corte nesta página (\"não cortar esta\"), Mágico pro, Margens iguais"
+ },
+ {
+  "nome": "B3",
+  "livro": "Análise dialéctica do marxismo (MFS-006, scan em tons)",
+  "oque": "página que estava deitada no scan (girada à mão)",
+  "orig": "saida_edicao3/livros/MFS-006.pdf",
+  "pag_orig": 50,
+  "final": "saida_edicao3/pdfs/MFS-006-editado-4.pdf",
+  "pag_final": 50,
+  "onde_orig": "página 50",
+  "zoom_orig": [
+   0.2,
+   0.3,
+   0.7,
+   0.5
+  ],
+  "caminho": "girada ¼ à esquerda, endireitada, cortada, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "B4",
+  "livro": "Análise dialéctica do marxismo (MFS-006, scan em tons)",
+  "oque": "índice",
+  "orig": "saida_edicao3/livros/MFS-006.pdf",
+  "pag_orig": 4,
+  "final": "saida_edicao3/pdfs/MFS-006-editado-4.pdf",
+  "pag_final": 4,
+  "onde_orig": "página 4",
+  "zoom_orig": [
+   0.15,
+   0.3,
+   0.85,
+   0.5
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo + borda preta (pintar de branco), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "B5",
+  "livro": "Análise dialéctica do marxismo (MFS-006, scan em tons)",
+  "oque": "última página",
+  "orig": "saida_edicao3/livros/MFS-006.pdf",
+  "pag_orig": 220,
+  "final": "saida_edicao3/pdfs/MFS-006-editado-4.pdf",
+  "pag_final": 220,
+  "onde_orig": "página 220",
+  "zoom_orig": [
+   0.15,
+   0.3,
+   0.85,
+   0.5
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo + borda preta (pintar de branco), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "B6",
+  "livro": "Análise dialéctica do marxismo (MFS-006, scan em tons)",
+  "oque": "página com chave (esquema)",
+  "orig": "saida_edicao3/livros/MFS-006.pdf",
+  "pag_orig": 99,
+  "final": "saida_edicao3/pdfs/MFS-006-editado-4.pdf",
+  "pag_final": 99,
+  "onde_orig": "página 99",
+  "zoom_orig": [
+   0.05,
+   0.25,
+   0.9,
+   0.4
+  ],
+  "caminho": "endireitada, cortada seguindo o conteúdo + borda preta (pintar de branco), Preto e branco, Margens iguais"
+ }
+]

@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-E4.png",
+ "altura": 560,
+ "titulo": "Comentário aos Versos Áureos de Pitágoras (MFS-010, texto digitado) — índice",
+ "linha": "Página 3 do PDF final (no PDF do livro: página 3). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.93). Caminho: cortada seguindo o conteúdo, Margens iguais (onde estava na página), filtro Original; o programa transforma a página em imagem.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-010.pdf",
+   "pagina": 3,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+   "pagina": 3,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-010.pdf",
+   "pagina": 3,
+   "dpi": 300,
+   "recorte": [
+    0.1,
+    0.1,
+    0.6,
+    0.3
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS-010-editado-1.pdf",
+   "pagina": 3,
+   "dpi": 300,
+   "recorte": [
+    0.16052631578947368,
+    0.12576687116564417,
+    0.7052631578947368,
+    0.34171779141104297
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}
