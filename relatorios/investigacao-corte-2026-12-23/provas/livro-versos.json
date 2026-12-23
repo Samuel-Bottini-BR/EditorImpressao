@@ -1,0 +1,2114 @@
+{
+ "resumo": {
+  "caixa_deixa_fora_alto": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   107,
+   109,
+   110,
+   111,
+   112
+  ],
+  "perde_alto": [],
+  "caixa_deixa_fora_pe": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112
+  ],
+  "perde_pe": [
+   1,
+   2,
+   3,
+   7,
+   18,
+   21,
+   22,
+   27,
+   54,
+   72
+  ],
+  "caixa_deixa_fora_meio": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112
+  ],
+  "perde_meio": [],
+  "perde_sem_aviso": [
+   1,
+   2,
+   3,
+   18,
+   54
+  ],
+  "paginas_medidas": 112
+ },
+ "paginas": {
+  "1": {
+   "fora_da_caixa": {
+    "alto": 0,
+    "pe": 2,
+    "meio": 2
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": [
+    [
+     2217.0,
+     3318.0,
+     2252.0,
+     3353.0
+    ]
+   ]
+  },
+  "2": {
+   "fora_da_caixa": {
+    "alto": 2,
+    "pe": 5,
+    "meio": 36
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": [
+    [
+     2214.0,
+     3318.0,
+     2255.0,
+     3353.0
+    ]
+   ]
+  },
+  "3": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 1,
+    "meio": 11
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": [
+    [
+     2214.0,
+     3318.0,
+     2253.0,
+     3354.0
+    ]
+   ]
+  },
+  "4": {
+   "fora_da_caixa": {
+    "alto": 1,
+    "pe": 1,
+    "meio": 30
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "5": {
+   "fora_da_caixa": {
+    "alto": 1,
+    "pe": 4,
+    "meio": 58
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "6": {
+   "fora_da_caixa": {
+    "alto": 9,
+    "pe": 8,
+    "meio": 43
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "7": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 3,
+    "meio": 36
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": true,
+   "perdida_caixas": [
+    [
+     2214.0,
+     3318.0,
+     2254.0,
+     3353.0
+    ]
+   ]
+  },
+  "8": {
+   "fora_da_caixa": {
+    "alto": 1,
+    "pe": 6,
+    "meio": 50
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "9": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 9,
+    "meio": 57
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "10": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 3,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "11": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 5,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "12": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 45
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "13": {
+   "fora_da_caixa": {
+    "alto": 13,
+    "pe": 7,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "14": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 6,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "15": {
+   "fora_da_caixa": {
+    "alto": 10,
+    "pe": 3,
+    "meio": 50
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "16": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 53
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "17": {
+   "fora_da_caixa": {
+    "alto": 2,
+    "pe": 4,
+    "meio": 35
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "18": {
+   "fora_da_caixa": {
+    "alto": 3,
+    "pe": 1,
+    "meio": 34
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": [
+    [
+     2196.0,
+     3318.0,
+     2254.0,
+     3354.0
+    ]
+   ]
+  },
+  "19": {
+   "fora_da_caixa": {
+    "alto": 2,
+    "pe": 6,
+    "meio": 45
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "20": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 6,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "21": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 6,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": true,
+   "perdida_caixas": [
+    [
+     2193.0,
+     3318.0,
+     2252.0,
+     3353.0
+    ]
+   ]
+  },
+  "22": {
+   "fora_da_caixa": {
+    "alto": 2,
+    "pe": 4,
+    "meio": 41
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": true,
+   "perdida_caixas": [
+    [
+     2193.0,
+     3318.0,
+     2255.0,
+     3353.0
+    ]
+   ]
+  },
+  "23": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 5,
+    "meio": 39
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "24": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 5,
+    "meio": 38
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "25": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 9,
+    "meio": 45
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "26": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 5,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "27": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 1,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": true,
+   "perdida_caixas": [
+    [
+     2193.0,
+     3318.0,
+     2254.0,
+     3353.0
+    ]
+   ]
+  },
+  "28": {
+   "fora_da_caixa": {
+    "alto": 3,
+    "pe": 4,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "29": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 5,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "30": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 7,
+    "meio": 52
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "31": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 6,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "32": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 7,
+    "meio": 54
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "33": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 9,
+    "meio": 55
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "34": {
+   "fora_da_caixa": {
+    "alto": 10,
+    "pe": 7,
+    "meio": 56
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "35": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 5,
+    "meio": 56
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "36": {
+   "fora_da_caixa": {
+    "alto": 9,
+    "pe": 3,
+    "meio": 38
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "37": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 7,
+    "meio": 58
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "38": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 50
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "39": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 1,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "40": {
+   "fora_da_caixa": {
+    "alto": 3,
+    "pe": 3,
+    "meio": 50
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "41": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "42": {
+   "fora_da_caixa": {
+    "alto": 9,
+    "pe": 3,
+    "meio": 41
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "43": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 7,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "44": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 4,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "45": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 1,
+    "meio": 37
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "46": {
+   "fora_da_caixa": {
+    "alto": 1,
+    "pe": 4,
+    "meio": 44
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "47": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 9,
+    "meio": 60
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "48": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 4,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "49": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 4,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "50": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "51": {
+   "fora_da_caixa": {
+    "alto": 14,
+    "pe": 7,
+    "meio": 54
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "52": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 1,
+    "meio": 38
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "53": {
+   "fora_da_caixa": {
+    "alto": 2,
+    "pe": 4,
+    "meio": 45
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "54": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 1,
+    "meio": 0
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": [
+    [
+     2193.0,
+     3318.0,
+     2255.0,
+     3354.0
+    ]
+   ]
+  },
+  "55": {
+   "fora_da_caixa": {
+    "alto": 3,
+    "pe": 6,
+    "meio": 41
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "56": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 54
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "57": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 4,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "58": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 3,
+    "meio": 54
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "59": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 7,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "60": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 6,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "61": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 9,
+    "meio": 50
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "62": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 4,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "63": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 4,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "64": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 5,
+    "meio": 55
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "65": {
+   "fora_da_caixa": {
+    "alto": 10,
+    "pe": 6,
+    "meio": 42
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "66": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 7,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "67": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 3,
+    "meio": 42
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "68": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 7,
+    "meio": 44
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "69": {
+   "fora_da_caixa": {
+    "alto": 3,
+    "pe": 6,
+    "meio": 29
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "70": {
+   "fora_da_caixa": {
+    "alto": 9,
+    "pe": 3,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "71": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 9,
+    "meio": 55
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "72": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 7,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 1,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": true,
+   "perdida_caixas": [
+    [
+     2193.0,
+     3318.0,
+     2255.0,
+     3353.0
+    ]
+   ]
+  },
+  "73": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 6,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "74": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 8,
+    "meio": 50
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "75": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 4,
+    "meio": 52
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "76": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 6,
+    "meio": 32
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "77": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 5,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "78": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 4,
+    "meio": 38
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "79": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 6,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "80": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 1,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "81": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 7,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "82": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 4,
+    "meio": 42
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "83": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 4,
+    "meio": 37
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "84": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 5,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "85": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 4,
+    "meio": 44
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "86": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 1,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "87": {
+   "fora_da_caixa": {
+    "alto": 1,
+    "pe": 7,
+    "meio": 48
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "88": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 3,
+    "meio": 42
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "89": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 5,
+    "meio": 36
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "90": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 2,
+    "meio": 39
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "91": {
+   "fora_da_caixa": {
+    "alto": 0,
+    "pe": 8,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "92": {
+   "fora_da_caixa": {
+    "alto": 12,
+    "pe": 1,
+    "meio": 36
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "93": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 7,
+    "meio": 33
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "94": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 7,
+    "meio": 53
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "95": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 6,
+    "meio": 41
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "96": {
+   "fora_da_caixa": {
+    "alto": 12,
+    "pe": 4,
+    "meio": 47
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "97": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 4,
+    "meio": 52
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "98": {
+   "fora_da_caixa": {
+    "alto": 0,
+    "pe": 6,
+    "meio": 39
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "99": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 8,
+    "meio": 56
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "100": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 7,
+    "meio": 44
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "101": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 6,
+    "meio": 27
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "102": {
+   "fora_da_caixa": {
+    "alto": 4,
+    "pe": 4,
+    "meio": 53
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "103": {
+   "fora_da_caixa": {
+    "alto": 6,
+    "pe": 3,
+    "meio": 45
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "104": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 6,
+    "meio": 49
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "105": {
+   "fora_da_caixa": {
+    "alto": 7,
+    "pe": 7,
+    "meio": 45
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "106": {
+   "fora_da_caixa": {
+    "alto": 0,
+    "pe": 6,
+    "meio": 40
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "107": {
+   "fora_da_caixa": {
+    "alto": 8,
+    "pe": 4,
+    "meio": 59
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "108": {
+   "fora_da_caixa": {
+    "alto": 0,
+    "pe": 6,
+    "meio": 46
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "109": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 5,
+    "meio": 54
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "110": {
+   "fora_da_caixa": {
+    "alto": 9,
+    "pe": 8,
+    "meio": 53
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "111": {
+   "fora_da_caixa": {
+    "alto": 5,
+    "pe": 1,
+    "meio": 51
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  },
+  "112": {
+   "fora_da_caixa": {
+    "alto": 1,
+    "pe": 1,
+    "meio": 28
+   },
+   "perdida": {
+    "alto": 0,
+    "pe": 0,
+    "meio": 0
+   },
+   "pintou": false,
+   "aviso": false,
+   "perdida_caixas": []
+  }
+ }
+}

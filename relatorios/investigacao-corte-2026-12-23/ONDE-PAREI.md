@@ -7,7 +7,7 @@ partida `1482805d`. Papel: pesquisador. Nada do programa muda; nenhum livro é g
 ## Andamento (o plano da ordem, com os mesmos números)
 
 1. [x] Refazer o defeito (as 16 páginas numa cópia, com as opções da edição de 22/12). Ver "Item 1" abaixo.
-2. [ ] A causa, lendo o código (com a lista "caminho → função").
+2. [x] A causa, lendo o código (com a lista "caminho → função"). Ver "A causa, a regra e todos os caminhos".
 3. [ ] Os outros jeitos de cortar e os outros tipos de livro.
 4. [ ] Entregar (relatório `corte` nos três formatos; este formulário).
 
@@ -91,3 +91,91 @@ imagens `provas/versos-pNNN.png` e `provas/marxismo-pNNN.png`, abertas uma por u
 **O que já se vê:** nos dois livros, quem deixa o número e o cabeçalho de fora é a caixa do conteúdo do ScanTailor
 (a laranja nas imagens). Nos Versos, o que tira o número da página é o corte; no Marxismo, não é o corte: é o "pintar de
 branco" da borda preta. A causa está no item 2.
+
+## A causa, a regra e todos os caminhos
+
+### A causa (com a prova ao lado)
+
+**1. Quem deixa o número e o cabeçalho de fora é a regra do ScanTailor que acha a caixa do conteúdo.** No código dele
+(`terceiros/scantailor-advanced/src/core/filters/select_content/ContentBoxFinder.cpp`, GPL-3.0, chamado sem mudança
+pela DLL `st_ferramentas`): depois de achar os blocos de tinta, ele "apara" a caixa por cima, por baixo e pelos lados
+(`findContentBox`, linhas 306-376; `trimTop`/`trimBottom`, 960-1048). Cada faixa de tinta separada do resto por uma
+linha em branco é pesada em `trim()` (linhas 1050-1205): soma a distância dos pontos dela até o "lixo" e até o resto do
+conteúdo, e se ela está mais perto do lixo (linhas 1176-1191), vira lixo e sai da caixa. Para o alto e o pé, a BEIRADA
+de cima e de baixo da imagem conta como lixo (`Garbage HOR`, `SEDM::DIST_TO_HOR_BORDERS`, linhas 1315-1318). Um número
+sozinho no pé ou um cabeçalho sozinho no alto, perto da beirada e separado do texto, cai nessa regra.
+- *Prova (máquina):* `provas/experimento.py` → `provas/experimento.json`. A mesma página, com papel branco a mais
+  entre o que sumiu e a beirada, vai à mesma conta do programa. **Marxismo 143, 144, 201 e 207: com 10 mm a mais em
+  cima, o cabeçalho entra na caixa nas quatro** (o alto da caixa vai de 218-254 pontos para o alto da página); sem o
+  papel a mais, a caixa é a mesma da edição. **Versos 7, 21 e 72: com 10 mm a mais embaixo, o número entra**; na 2 só
+  entra com 20 mm (com 10 e 40 não: a regra é uma pesagem e vira para um lado ou outro com pouca diferença). E o
+  número levado para 3 mm da última linha entra na caixa (Versos 7 e 72).
+- *Prova (livro inteiro):* `provas/livro_inteiro.py` → `provas/livro-versos.json`: nos Versos a caixa do ScanTailor
+  deixa o número de fora nas **112 de 112** páginas.
+- Já se sabia desde 12/10/2026 (o pesquisador, no topo de `core/caixas_scantailor.py`): "A caixa do conteúdo erra em
+  páginas conhecidas: deixa de fora [...] o número '[ 115 ]' sozinho no pé do Opus Majus 137."
+
+**2. Nos Versos (corte sem borda preta), o número só fica quando o corte do tamanho do livro passa por cima dele, por
+sorte.** O corte de cada página é a caixa do ScanTailor + 1 mm, alargada até o tamanho da maior página do livro, metade
+da diferença para cada lado (`core/corte_pelo_conteudo.caixa_do_corte`, linhas 270-300; o alargar, 289-296, é o do
+ScanTailor, `Utils::calcSoftMarginsMM` com o centro), e empurrada para dentro da página se passar dela (`_caber`,
+258-267). Página cheia de texto: o corte desce até o número e ele fica. Página com pouco texto (folha de rosto, fim de
+índice, fim de capítulo, o poema da 18) ou com o texto mais alto: o corte fica centrado no texto, ou encostado no alto
+da página, e acaba antes do número. O número, no canto de baixo à direita, fica de fora.
+- *Prova:* as 10 páginas, `provas/versos-pNNN.png` (o corte azul acaba acima do número). O programa protege só a peça
+  que a beirada do corte ATRAVESSA (`pipeline._caixa_sem_comer`, linhas 1867-1934, e `corte_pelo_conteudo.sem_partir`,
+  303-378); a peça INTEIRA de fora continua fora, de propósito (comentário das linhas 1858-1860, decisão "Só avisa").
+  Por isso a página 2 sai com o número cortado ao meio: a beirada passa nele e, sem as peças do corte comum (ver 4), a
+  proteção não tem o que olhar.
+
+**3. No Marxismo (com a borda preta "pintar de branco"), não é o corte: é a pintura.** O corte do tamanho do livro vai
+até o alto da página e pega o cabeçalho (nas 6 páginas, o alto do corte fica entre 0 e 10 pontos). Mas a borda preta
+"até a moldura, pintar de branco" pinta de branco tudo o que fica fora de **outra** caixa: a do ScanTailor + 1 mm, SEM
+o tamanho do livro (`pipeline._area_que_fica`, linhas 2092-2118, que chama `caixa_do_corte(m)` sem o livro na linha
+2110; a pintura é feita em `_preparar_metade_e_geometria`, linhas 708-711). O cabeçalho, fora da caixa do ScanTailor,
+é pintado de branco.
+- *Prova:* `provas/marxismo-pNNN.png` (o roxo é a área que fica; o cabeçalho está dentro do azul e fora do roxo) e a
+  página feita agora, na cópia, sem o cabeçalho.
+
+**4. O aviso "Corte deixou algo de fora" não pegou 11 das 16 páginas, por três buracos.**
+- (a) Só olha o corte, nunca a pintura: `_corte_do_livro` (linhas 2079-2080) mede o que ficou fora do corte. No
+  Marxismo o cabeçalho está dentro do corte e é a pintura que o apaga: **nenhuma das 6 páginas avisou do cabeçalho**
+  (a 201 avisou de uma mancha na margem direita, x 2265, y 1259).
+- (b) Depende das peças do corte comum. Nas páginas que o corte comum acha "sem nada para recortar" (a conta de
+  `recortar._sem_conteudo_para_recortar`, linhas 182-202, que é a do detector de gravura,
+  `detectar_regioes._pagina_sem_conteudo`: menos de 3% de tinta), não há peças, e o aviso não tem o que olhar:
+  Versos 2, 3 e 54 (conferido: a conta diz "sem conteúdo" nas três e "com conteúdo" nas outras sete).
+- (c) A peça inteira de fora só conta se estiver "na coluna" do corte (o meio dela entre a esquerda e a direita do
+  corte: `tiradas_do_corte`, linha 472). O número dos Versos fica no canto direito; nas páginas 1 e 18 o corte ficou
+  mais à esquerda e o número ficou fora da coluna.
+- E o aviso só é posto quando a página é desenhada (prévia ou PDF), não no fim do Automático (`_corte_do_livro` é
+  chamado só pelo preparo da página). No diário de 22/12, o "Para revisar" do Automático dos Versos tinha 1 aviso; o
+  projeto gravado depois do PDF tinha os 5. (Lido no código e no projeto gravado; não pilotei a tela.)
+
+**Defeito ou escolha.** A caixa do ScanTailor deixar de fora o número sozinho é o jeito do ScanTailor, e o Samuel
+decidiu que o corte que segue o conteúdo "Só avisa" quando deixa tinta de fora (D-098). O que **não** é escolha: (1) a
+pintura de branco apagar o cabeçalho que o corte guardou, sem aviso nenhum (duas contas diferentes de "o que fica" na
+mesma página); (2) o aviso falhar em páginas com pouco texto e com o número no canto. Isso vai contra o "não comer
+conteúdo" (D-077) e o "Só avisa" (D-098), que pressupõe o aviso.
+
+### A regra e todos os caminhos ("caminho → função")
+
+Toda conta que decide, na beirada, o que é conteúdo e o que fica de fora (busca no código por `medir(`,
+`caixa_do_corte`, `_area_que_fica`, `detectar_bordas`, `so_o_preto`, `tiradas_do_corte`, `_sem_conteudo_para_recortar`):
+
+| Caminho (o que o Kaique liga) | Função que decide | Usa a caixa do ScanTailor? |
+|---|---|---|
+| "Cortar as bordas" sozinho | `core/recortar.detectar_bordas` (com `_nao_partir_pecas`, `beiradas_escuras`) | não: envolve toda a tinta |
+| "Cortar seguindo o conteúdo" (sem borda preta) | `corte_pelo_conteudo.medir` (DLL, ContentBoxFinder) → `pipeline._caixa_sem_comer` → `caixa_do_corte` com o livro → `sem_partir` | sim |
+| Borda preta "até a moldura", cortando, sem o "seguindo o conteúdo" | `borda_preta.so_o_preto` (o limite) + `medir` com o limite → `_caixa_sem_comer` (página quase vazia: fica a página achada) → `caixa_do_corte` SEM o livro | sim |
+| Borda preta "até a moldura", pintando | o corte: o comum (ou o do "seguindo o conteúdo", se ligado); a pintura: `pipeline._area_que_fica` → `caixa_do_corte(m)` SEM o livro | sim, na pintura |
+| Borda preta "só o preto" | `borda_preta.so_o_preto` (o corte ou a pintura é a página achada, sem olhar o conteúdo) | não |
+| O aviso "Corte deixou algo de fora" e o "usar o corte alargado" | `corte_pelo_conteudo.candidatas` (peças do corte comum) + `tiradas_do_corte` (regra da coluna); `pipeline.corte_alargado` | olha só o corte |
+| O tamanho do livro | `corte_pelo_conteudo.tamanho_do_livro` / `pipeline.tamanho_do_livro` (a maior caixa do ScanTailor + 2 mm) | sim |
+| "Há o que recortar?" | `recortar._sem_conteudo_para_recortar` → `detectar_regioes._pagina_sem_conteudo` | não (a conta do detector) |
+
+Fora deste caminho, mas a mesma pergunta "onde está o impresso" com outra conta (vistoria de 26/11, raiz 13, achado
+PP-16): `desentortar_scantailor.caixa_do_conteudo` e `folha.caixa_do_impresso` (Mover). A pendência da vistoria
+"'Onde há tinta' tem quatro contas" se confirma aqui num ponto: **a mesma página tem duas contas de "o que fica"** — o
+corte (com o tamanho do livro) e a pintura (sem ele) —, e é essa diferença que apaga o cabeçalho do Marxismo. Também é
+da raiz 13 o buraco (b) do aviso: a pergunta "a página tem conteúdo?" do corte é a conta do detector de gravura (AV-15).

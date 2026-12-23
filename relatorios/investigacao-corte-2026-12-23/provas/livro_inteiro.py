@@ -10,7 +10,7 @@ a caixa do ScanTailor (crua), o corte que vale e a área que fica sem pintar
 uma conta independente (comum.tinta_fora: manchas de tinta de 1 mm ou mais,
 sem as que encostam na beirada da imagem) diz, separado por faixa (alto: os
 15% de cima da página; pé: os 15% de baixo; meio: o resto):
-  - fora_da_caixa: tinta que a caixa do ScanTailor deixou de fora;
+  - fora_da_caixa: tinta que a caixa do ScanTailor deixou inteira de fora;
   - perdida: tinta que não chega à página que sai (cortada ou pintada).
 Grava provas/livro-<livro>.json e imprime o resumo.
 """
@@ -70,7 +70,9 @@ def medir(projeto, caminho, paginas=None):
         if d.get("area_que_fica"):
             a = d["area_que_fica"]
             sai = [max(sai[0], a[0] * w), max(sai[1], a[1] * h), min(sai[2], a[2] * w), min(sai[3], a[3] * h)]
-        fora_caixa = comum.tinta_fora(reta, caixa, mm) if caixa else []
+        # só as manchas INTEIRAS fora da caixa (a caixa do ScanTailor é rente à
+        # letra: a mancha engordada de 2 mm passa um pouco dela sem estar fora)
+        fora_caixa = [t for t in comum.tinta_fora(reta, caixa, mm) if t[4]] if caixa else []
         perdida = comum.tinta_fora(reta, sai, mm)
         linhas[n] = {"fora_da_caixa": contar(fora_caixa, h), "perdida": contar(perdida, h),
                      "pintou": bool(d.get("area_que_fica")), "aviso": bool(d["tiradas"]),

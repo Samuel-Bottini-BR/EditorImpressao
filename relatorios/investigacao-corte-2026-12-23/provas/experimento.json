@@ -1,0 +1,298 @@
+{
+ "versos-2": {
+  "papel_a_mais_0mm": [
+   234,
+   297,
+   2247,
+   3241
+  ],
+  "papel_a_mais_10mm": [
+   233,
+   297,
+   2246,
+   3241
+  ],
+  "papel_a_mais_20mm": [
+   235,
+   295,
+   2247,
+   3352
+  ],
+  "papel_a_mais_40mm": [
+   235,
+   297,
+   2245,
+   3240
+  ],
+  "numero_perto_do_texto": [
+   234,
+   297,
+   2247,
+   3241
+  ],
+  "numero_perto_do_texto_y": [
+   3293,
+   3328
+  ],
+  "numero_ou_cabecalho_em": [
+   2190,
+   3318,
+   2256,
+   3354
+  ]
+ },
+ "versos-7": {
+  "papel_a_mais_0mm": [
+   230,
+   246,
+   2247,
+   3227
+  ],
+  "papel_a_mais_10mm": [
+   229,
+   247,
+   2246,
+   3352
+  ],
+  "papel_a_mais_20mm": [
+   228,
+   247,
+   2247,
+   3352
+  ],
+  "papel_a_mais_40mm": [
+   230,
+   247,
+   2248,
+   3351
+  ],
+  "numero_perto_do_texto": [
+   230,
+   246,
+   2247,
+   3314
+  ],
+  "numero_perto_do_texto_y": [
+   3280,
+   3315
+  ],
+  "numero_ou_cabecalho_em": [
+   2190,
+   3318,
+   2256,
+   3354
+  ]
+ },
+ "versos-21": {
+  "papel_a_mais_0mm": [
+   234,
+   246,
+   2247,
+   3274
+  ],
+  "papel_a_mais_10mm": [
+   233,
+   247,
+   2249,
+   3352
+  ],
+  "papel_a_mais_20mm": [
+   233,
+   247,
+   2247,
+   3352
+  ],
+  "papel_a_mais_40mm": [
+   233,
+   247,
+   2248,
+   3351
+  ],
+  "numero_perto_do_texto": [
+   234,
+   246,
+   2247,
+   3274
+  ],
+  "numero_perto_do_texto_y": [
+   3327,
+   3362
+  ],
+  "numero_ou_cabecalho_em": [
+   2190,
+   3318,
+   2256,
+   3354
+  ]
+ },
+ "versos-72": {
+  "papel_a_mais_0mm": [
+   234,
+   246,
+   2249,
+   3167
+  ],
+  "papel_a_mais_10mm": [
+   233,
+   247,
+   2249,
+   3352
+  ],
+  "papel_a_mais_20mm": [
+   233,
+   247,
+   2249,
+   3352
+  ],
+  "papel_a_mais_40mm": [
+   233,
+   247,
+   2248,
+   3351
+  ],
+  "numero_perto_do_texto": [
+   234,
+   246,
+   2249,
+   3254
+  ],
+  "numero_perto_do_texto_y": [
+   3220,
+   3255
+  ],
+  "numero_ou_cabecalho_em": [
+   2190,
+   3318,
+   2256,
+   3354
+  ]
+ },
+ "marxismo-143": {
+  "papel_a_mais_0mm": [
+   280,
+   218,
+   2050,
+   3272
+  ],
+  "papel_a_mais_10mm": [
+   280,
+   -2,
+   2050,
+   3272
+  ],
+  "papel_a_mais_20mm": [
+   280,
+   -2,
+   2050,
+   3132
+  ],
+  "papel_a_mais_40mm": [
+   280,
+   -2,
+   2050,
+   3272
+  ],
+  "caixa_do_programa_na_edicao": [
+   280,
+   218,
+   2050,
+   3272
+  ]
+ },
+ "marxismo-144": {
+  "papel_a_mais_0mm": [
+   404,
+   254,
+   2156,
+   3158
+  ],
+  "papel_a_mais_10mm": [
+   404,
+   -2,
+   2156,
+   3158
+  ],
+  "papel_a_mais_20mm": [
+   404,
+   -2,
+   2156,
+   3158
+  ],
+  "papel_a_mais_40mm": [
+   404,
+   -2,
+   2156,
+   3158
+  ],
+  "caixa_do_programa_na_edicao": [
+   404,
+   254,
+   2156,
+   3158
+  ]
+ },
+ "marxismo-201": {
+  "papel_a_mais_0mm": [
+   276,
+   228,
+   2046,
+   3270
+  ],
+  "papel_a_mais_10mm": [
+   276,
+   -2,
+   2046,
+   3270
+  ],
+  "papel_a_mais_20mm": [
+   276,
+   -2,
+   2046,
+   3270
+  ],
+  "papel_a_mais_40mm": [
+   276,
+   -2,
+   2046,
+   3270
+  ],
+  "caixa_do_programa_na_edicao": [
+   276,
+   228,
+   2046,
+   3270
+  ]
+ },
+ "marxismo-207": {
+  "papel_a_mais_0mm": [
+   256,
+   232,
+   2022,
+   3276
+  ],
+  "papel_a_mais_10mm": [
+   256,
+   -2,
+   2022,
+   3276
+  ],
+  "papel_a_mais_20mm": [
+   256,
+   -2,
+   2440,
+   3276
+  ],
+  "papel_a_mais_40mm": [
+   255,
+   86,
+   2447,
+   3276
+  ],
+  "caixa_do_programa_na_edicao": [
+   256,
+   232,
+   2022,
+   3276
+  ]
+ }
+}
