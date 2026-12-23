@@ -53,10 +53,10 @@ Os lugares 16 e 17 do levantamento `relatorios/motor-da-previa-2026-12-12/lugare
 - `ui/widgets/miniaturas.py`
 - `ui/widgets/todas_as_paginas.py`
 - `ui/tarefas.py`
-- `ui/tela_conferir.py` — só o que pede e mostra miniaturas, "Todas as páginas", as vizinhas e as chamadas de `invalidar`
+- `ui/tela_conferir.py` — só o que pede e mostra miniaturas, Todas as páginas, as vizinhas e as chamadas de invalidar
 - `ui/automatico.py` — só o "escolher páginas..." e a figurinha dele
-- `ui/janela_principal.py` — só as chamadas de `invalidar` e o que abre e fecha a guarda no disco
-- `ui/desfazer_nesta_pagina.py` — só as chamadas de `invalidar`
+- `ui/janela_principal.py` — só as chamadas de invalidar e o que abre e fecha a guarda no disco
+- `ui/desfazer_nesta_pagina.py` — só as chamadas de invalidar
 - `core/motor_da_pagina.py`
 - `core/pipeline.py` — só para a miniatura chamar a função única; nenhuma conta de desenho muda
 - `core/paginas_em_outro_processo.py`
@@ -127,6 +127,8 @@ Os lugares 16 e 17 do levantamento `relatorios/motor-da-previa-2026-12-12/lugare
   depois sozinho. O que nenhum relatório antigo mediu fica escrito como "sem número de antes".
 - **Print:** as páginas de teste e as páginas 12 e 13 do "Na escola de Jesus", na tira e em "Todas as páginas" pelos dois caminhos,
   ao lado do PDF; cada print aberto e conferido.
+- **As páginas de teste:** no PDF nenhuma deve mudar; na tela, a miniatura delas passa a ser igual ao PDF diminuído. O Siebmacher 9
+  e o Marial 7 usam o Mágico pro (D-1096).
 - **Commit de partida da prova:** `c17c0c0d`.
 
 ## Páginas de teste
@@ -136,9 +138,6 @@ Os lugares 16 e 17 do levantamento `relatorios/motor-da-previa-2026-12-12/lugare
 - marial_p007: não deve mudar
 - escola_p035: não deve mudar
 - graduale_p221: não deve mudar
-
-(No PDF nenhuma deve mudar. Na tela, a miniatura delas passa a ser igual ao PDF diminuído. O Siebmacher 9 e o Marial 7 usam o
-Mágico pro, D-1096.)
 
 ## O que o Samuel vê
 **Antes:** a tira de miniaturas e "Todas as páginas" mostram a folha como veio, sem filtro. No "Na escola de Jesus", "Todas as
@@ -308,3 +307,5 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `parte3` nos três formatos; o número e o resultado da rodada
 do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a
 cada item e push no ramo `motor-da-previa-parte3-2026-12-23`. Tudo o que é novo fica em `relatorios/motor-da-previa-parte3-2026-12-23/`.
+
+**Pode:** 23/12/2026 — D-1126 — texto dfd142045210 — selo 3c74efa8425f
