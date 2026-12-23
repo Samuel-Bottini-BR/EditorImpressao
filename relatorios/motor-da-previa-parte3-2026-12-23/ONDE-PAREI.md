@@ -13,7 +13,11 @@ Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, 
 
 - [x] 1. A causa da demora de "Todas as páginas", lendo o código (abaixo, "A causa, a regra e todos os caminhos").
 - [x] 2. A prova que falha hoje (abaixo, "Testes": 12 "tem que barrar" falham na partida).
-- [~] 3. A miniatura e "Todas as páginas" pela função única: feito no código; as provas passam; rodando os testes antigos ao redor (abaixo).
+- [~] 3. A miniatura e "Todas as páginas" pela função única: feito no código (`96bab2a6`); as provas novas passam;
+  **três testes antigos falham porque cobram o jeito de antes: PARADO, pergunta abaixo** (ordem, "Não pode mexer" 8).
+- Os itens 4 a 8 não foram feitos. A peça do disco (`core/paginas_guardadas.py`) está escrita e testada sozinha, mas
+  ainda não ligada à tela; a ligação está pronta em `_tmp/patch_item4.py` (fora do git), para aplicar depois da
+  resposta.
 - [ ] 4. Guardar a página pronta no disco.
 - [ ] 5. Adiantar as vizinhas.
 - [ ] 6. As falhas do disco.
@@ -250,6 +254,77 @@ uma conferência que diz a página e a diferença:
 O `test_d1053_depois_de_cada_mudanca...` passa na partida (é uma guarda: sem disco nada fica velho) e o
 `test_d1048_o_pdf_nunca...` não roda lá (a peça do disco não existia): nenhum dos dois é "tem que barrar".
 
+### Item 3: os testes ao redor, no PC, um arquivo por vez (23/12/2026)
+
+39 arquivos de teste das telas que a mudança toca (`parte3/testes-antigos-item3.txt`): 36 passam inteiros (entre
+eles a primeira e a segunda parte do motor, o desfazer que não joga fora as páginas prontas, a tira em pares, o número
+de verdade, o arrastar, o Dividir, a gravura procurada só na página aberta, o teste de velocidade). **Três testes
+falham**, todos porque cobram o jeito de antes, que esta ordem manda mudar:
+
+| teste | o que ele cobra | por que falha agora |
+|---|---|---|
+| `tests/test_graves_d649_miniatura_igual_ao_pdf.py::test_d649_b_a_miniatura_da_pagina_movida_sai_como_o_pdf_depois_de_reabrir` | a página movida aparece como no PDF na tira e na grade (o caso do Lusíadas) **e** "as páginas que não foram movidas continuam como sempre (a folha como veio)" | agora todas aparecem como no PDF; e o teste roda com a janela fechada, e as miniaturas só são feitas para o que está na tela |
+| `tests/test_decisoes_9b2.py::test_d547_a_pagina_movida_aparece_como_sai_no_pdf_no_lado_a_lado_antes_depois_e_miniatura` | a página movida igual ao PDF no lado a lado, no antes/depois, nos cartões e na miniatura, **e** "as outras: cruas" | idem; e ele chama pelo nome a função antiga (`_acertar_as_miniaturas_movidas`), que virou a função de todas as miniaturas (`_acertar_as_miniaturas`) |
+| `tests/test_livro_aberto.py::test_a_grade_desenha_primeiro_as_de_perto` | a grade, ao abrir, pede o livro inteiro numa fila que começa na página da vez (o conserto de 22/10 no Graduale) | a grade agora pede só o que está à vista, do meio da tela para fora: o pedido do livro inteiro, com o limite de 120, era a causa das páginas 121 a 199 cinza para sempre |
+
+O que cada um protegia continua protegido pelo programa novo: a página movida sai como no PDF (as provas novas
+`test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[mover]` e `..._figurinha_de_todas_as_paginas_...[mover-*]`
+cobram, ponto por ponto); as folhas perto do que a pessoa olha vêm primeiro (agora as que estão na tela).
+
 ## Perguntas para o Samuel
 
-Nenhuma até aqui.
+### Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro
+
+**Do que se trata.** Na área de trabalho, a fileira de miniaturas embaixo da página, e a tela "Todas as páginas"
+(aberta pelo botão "ver todas", ou pelo "escolher páginas..." do Automático). Esta mudança faz cada miniatura mostrar
+a página como sai no PDF, com o filtro. É o que você achou no teste de 21/12: no "Na escola de Jesus", as páginas 12
+e 13 apareciam sem o Mágico pro, e "Todas as páginas" passava de 3 minutos sem carregar.
+
+**O que acontece agora.** A mudança está feita e funciona (print abaixo: antes, as páginas 12 e 13 sem o Mágico pro;
+depois, iguais ao PDF). A demora também acabou: a tela guardava no máximo 120 páginas e jogava fora as que chegavam
+depois, por isso da 121 em diante ficava tudo cinza para sempre. Agora ela pede só as que estão na tela.
+
+Mas três testes antigos do programa falham. Eles foram escritos para o jeito de antes:
+
+1. O teste da página movida do Lusíadas (de 07/11) confere que a página movida aparece como no PDF, e também que
+   **todas as outras continuam como vieram**, sem filtro.
+2. O teste do Mover (de 27/10) confere a mesma coisa: "as outras sem filtro".
+3. O teste de "Todas as páginas" (de 22/10) confere que a tela pede **o livro inteiro**, começando pela página em que
+   você está. Era esse pedido do livro inteiro que deixava as páginas além da 120 cinza.
+
+**É defeito ou escolha?** Não é defeito do programa: os testes cobram o jeito antigo, que esta mudança troca. A
+regra é que nenhum teste antigo muda sem a sua aprovação.
+
+**O que você escolhe:**
+
+- **A (sugestão):** os três testes passam a cobrar o jeito novo, sem perder o que protegiam. Os dois primeiros
+  continuam conferindo que a página movida aparece igual ao PDF, e passam a conferir que as outras **também**
+  aparecem iguais ao PDF (em vez de "sem filtro"). O terceiro continua conferindo que as páginas perto do que você
+  está olhando aparecem primeiro, agora as que estão na tela. Depois, outro agente confere um por um que cada teste
+  ainda pega o defeito que pegava.
+- **B:** os três ficam como estão, e as miniaturas voltam ao jeito antigo, sem o filtro. As páginas 12 e 13
+  continuam aparecendo sem o Mágico pro, e as páginas além da 120 continuam cinza.
+- **Só comentário.**
+
+**O que muda no que já funciona:** nada no PDF; nada novo na tela. A miniatura com o filtro demora mais para aparecer
+do que a folha crua de hoje: primeiro aparece a folha como veio, e ela é trocada quando a página fica pronta (você já
+aprovou isso, D-1125).
+
+**Situação:** parado nesta pergunta. Falta, depois da sua resposta: guardar as páginas prontas no disco (para não
+refazer ao reabrir), adiantar a página anterior também, provar as falhas do disco, medir e entregar.
+
+Print: `relatorios/motor-da-previa-parte3-2026-12-23/parte3/caso-paginas-12-e-13.png` (o programa de verdade,
+escondido, numa cópia do "Na escola de Jesus"; faixa azul = a versão de teste de hoje, verde = com esta mudança,
+cinza = o PDF; as páginas 12 e 13 circuladas em vermelho).
+
+## Decisões procuradas antes de cada pergunta
+
+### Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro
+
+- No Livro: D-547 (escolha da gerente, "Todas as telas e miniaturas mostram a página já movida", a prova é o teste 2),
+  D-649 ("O preview as miniaturas tem que estar sincronizada [...]", a prova é o teste 1), D-1051 ("1- sim": as
+  miniaturas e "Todas as páginas" passam a mostrar a página com filtro na terceira parte), D-1043, D-605 (nenhum teste
+  antigo muda sem pergunta) e D-1081 (o "ok" dele para os testes antigos da segunda parte, que vale só para aqueles 14).
+- Por que não está respondida: a D-1051 manda mudar as miniaturas, mas nenhuma decisão aprova mudar estes três testes;
+  a D-1081 é só dos 14 testes da segunda parte. A ordem desta parte diz "Os outros testes antigos. Nenhum muda. Se um
+  falhar, pare e avise com o nome e o porquê."
