@@ -1082,7 +1082,15 @@ class JanelaPrincipal(QMainWindow):
 
         if self.previas is not None:
             self.previas.parar()
-        self.previas = GerenciadorPrevias(projeto.caminho_entrada, projeto, self)
+        # terceira parte do motor da previa (23/12/2026; D-065): as paginas prontas deste livro ficam guardadas no
+        # disco, numa pasta propria (core/paginas_guardadas), e a tela as usa ao reabrir; o PDF nunca (D-1048). Os
+        # arquivos pela metade de um programa fechado no meio da gravacao saem agora.
+        from core import paginas_guardadas
+
+        pasta_do_disco = (paginas_guardadas.pasta_do_livro(self.resumo.pasta)
+                          if self.resumo is not None else None)
+        paginas_guardadas.tirar_os_pela_metade(pasta_do_disco)
+        self.previas = GerenciadorPrevias(projeto.caminho_entrada, projeto, self, pasta_do_disco=pasta_do_disco)
         # item 1.2: se o detector de gravuras falhar numa previa, a frase
         # aparece uma vez (ver _avisar_da_gravura)
         self.previas.pronta.connect(lambda *_: self._avisar_da_gravura())

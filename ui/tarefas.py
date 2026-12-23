@@ -17,7 +17,7 @@ import numpy as np
 import shiboken6
 from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Signal
 
-from core import desentortar_scantailor, etapas
+from core import desentortar_scantailor, etapas, paginas_guardadas
 from core.motor_da_pagina import Desistiu, Fotografia, Guardados, anotando, diminuir, usando
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
@@ -948,7 +948,7 @@ class _Pedido:
 
     __slots__ = ("chave", "tipo", "indice", "dpi", "filtro", "rotacao", "prioridade", "vez", "foto",
                  "impressao", "guardados", "valendo", "no_tamanho_da_tela", "altura", "assinatura", "conta",
-                 "pronta_na_memoria")
+                 "pronta_na_memoria", "livro")
 
     def __init__(self, chave: str, tipo: str, indice: int, dpi: int,
                  prioridade: int = PRIORIDADE_DA_VEZ, filtro: str | None = None,
@@ -963,6 +963,8 @@ class _Pedido:
         self.valendo = True                      # False: a pagina mudou depois (invalidar)
         self.altura, self.assinatura, self.conta = 0, "", None      # so da MINIATURA
         self.pronta_na_memoria: np.ndarray | None = None
+        # o tamanho do livro na hora de comecar (entra na impressao digital: a marca da pagina no disco)
+        self.livro = ""
 
     @property
     def do_motor(self) -> bool:
@@ -1010,12 +1012,22 @@ class _TarefaPrevia(QRunnable):
     mesmo.
 
     pedido: o _Pedido (None: quem chama a tarefa solta, sem o gerenciador; ai ela
-    desenha a pagina viva de `projeto`)."""
+    desenha a pagina viva de `projeto`).
+
+    pasta_do_disco (terceira parte do motor, 23/12/2026; D-065): a pasta das paginas
+    prontas guardadas deste livro (core/paginas_guardadas). Com ela, a pagina como
+    esta (a grande e a da miniatura) e tirada de la se ja foi feita neste estado e
+    nesta versao do programa, e a desenhada e guardada la DEPOIS de a tela ser
+    avisada (a gravacao nao atrasa a pagina). None: nada e lido nem gravado (os
+    scripts e o teste de velocidade, que usam o gerenciador sem a janela)."""
 
     def __init__(self, chave: str, caminho_pdf: str, projeto: Projeto,
                  indice_pagina: int, dpi: int, sinais: _SinaisPrevia,
-                 pedido: _Pedido | None = None, dpi_do_desenho: int | None = None) -> None:
+                 pedido: _Pedido | None = None, dpi_do_desenho: int | None = None,
+                 pasta_do_disco=None) -> None:
         super().__init__()
+        self.pasta_do_disco = pasta_do_disco
+        self._para_gravar: list[tuple] = []        # (impressao, imagem, anotado): gravados depois de avisar
         self.chave = chave
         self.caminho_pdf = caminho_pdf
         self.projeto = projeto
@@ -1038,6 +1050,10 @@ class _TarefaPrevia(QRunnable):
             _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.pedido)
             return
         _emitir_se_vivo(self.sinais, self.sinais.pronta, self.chave, desenho, self.pedido)
+        # depois de a tela ser avisada: a pagina desenhada vai para o disco (falha = fica sem guardar; nunca levanta)
+        for impressao, imagem, anotado in self._para_gravar:
+            paginas_guardadas.gravar(self.pasta_do_disco, impressao, imagem, anotado)
+        self._para_gravar = []
 
     def _desenhar(self) -> _Desenho:
         """Cada tarefa abre o seu proprio documento: um fitz.Document nao pode ser
@@ -1064,7 +1080,7 @@ class _TarefaPrevia(QRunnable):
                     img = self._para_recorte(doc, projeto, pagina)
                 else:
                     with usando(pedido.guardados, lambda: pedido.valendo):
-                        img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
+                        img = self._a_pagina_pronta(doc, projeto, pagina, pedido)
         finally:
             doc.close()
         if self.dpi_do_desenho == self.dpi:
@@ -1080,8 +1096,34 @@ class _TarefaPrevia(QRunnable):
         img = pedido.pronta_na_memoria
         if img is None:
             with usando(None, lambda: pedido.valendo):
-                img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
+                img = self._a_pagina_pronta(doc, projeto, pagina, pedido)
         return miniatura_como_no_pdf(img, projeto, pagina, pedido.altura, pedido.conta)
+
+    def _a_pagina_pronta(self, doc, projeto: Projeto, pagina: ConfigPagina, pedido: _Pedido) -> np.ndarray:
+        """A pagina como esta (a do PDF, na resolucao do PDF, antes das margens e do mover): do disco, se ja foi
+        feita neste estado e nesta versao do programa (core/paginas_guardadas.ler); senao desenhada pelo motor
+        (renderizar_pagina -> core/pipeline._desenhar_a_pagina) e deixada para gravar no disco depois de a tela ser
+        avisada (run). A tirada do disco poe na fotografia da pagina o que o desenho tinha anotado nela (a gravura
+        achada, os avisos), como se ela tivesse sido desenhada agora. A marca no disco e a impressao digital da pagina
+        na hora de comecar e, se o desenho a mudou, tambem a de depois (as duas sao a mesma imagem: ver
+        GerenciadorPrevias._anotar_a_mesma_imagem). So para a pagina no tamanho do PDF (dpi_do_desenho)."""
+        no_pdf = self.dpi_do_desenho == projeto.qualidade_dpi and self.pasta_do_disco is not None
+        folha = projeto.folhas[pagina.folha]
+        antes = impressao_da_pagina(projeto, pagina, pedido.livro) if no_pdf else None
+        if no_pdf:
+            lida = paginas_guardadas.ler(self.pasta_do_disco, antes)
+            if lida is not None:
+                if lida.deixou is not None:
+                    lida.deixou.por_em(pagina, folha)
+                return lida.imagem
+        with anotando(pagina, folha) as anotado:
+            img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
+        if no_pdf:
+            self._para_gravar.append((antes, img, anotado.deixou))
+            depois = impressao_da_pagina(projeto, pagina, pedido.livro)
+            if depois != antes:
+                self._para_gravar.append((depois, img, anotado.deixou))
+        return img
 
     def _para_recorte(self, doc, projeto: Projeto, pagina: ConfigPagina) -> np.ndarray:
         """Girada e dividida, mas nunca cortada - o que a aba Bordas mostra
@@ -1154,12 +1196,18 @@ class GerenciadorPrevias(QObject):
     # item 2.12 (resposta P6): a medida do desentortar da pagina terminou
     desentortar_medido = Signal(int)
 
-    def __init__(self, caminho_pdf: str, projeto: Projeto, parent=None) -> None:
+    def __init__(self, caminho_pdf: str, projeto: Projeto, parent=None, pasta_do_disco=None) -> None:
         """Cria os dois pools (prévias e cartões, separados de propósito -
-        ver o comentário abaixo) e as filas de sinal/cache vazias."""
+        ver o comentário abaixo) e as filas de sinal/cache vazias.
+
+        pasta_do_disco (terceira parte do motor, 23/12/2026; D-065): onde as
+        páginas prontas deste livro ficam guardadas no disco
+        (core/paginas_guardadas.pasta_do_livro); quem abre o livro na janela a
+        dá (ui/janela_principal). None: nada vai para o disco."""
         super().__init__(parent)
         self.caminho_pdf = caminho_pdf
         self.projeto = projeto
+        self.pasta_do_disco = pasta_do_disco
         # A resolucao em que a pagina grande e MOSTRADA (a do desenho e sempre a
         # do PDF). Seguro mudar: o numero.
         self.dpi_da_tela: int = DPI_DA_TELA
@@ -1489,9 +1537,12 @@ class GerenciadorPrevias(QObject):
     def _comecar(self, pedido: _Pedido) -> None:
         """Poe o desenho num fio de fundo."""
         self._andando.append(pedido)
+        # a pagina como esta (a grande e a da miniatura) pode vir do disco e vai para ele; a com outro filtro nao
+        no_disco = pedido.tipo in (_Pedido.PAGINA, _Pedido.MINIATURA) and pedido.do_motor
         self._pool.start(_TarefaPrevia(
             pedido.chave, self.caminho_pdf, self.projeto, pedido.indice, pedido.dpi, self._sinais, pedido,
-            dpi_do_desenho=self.projeto.qualidade_dpi if pedido.do_motor else None))
+            dpi_do_desenho=self.projeto.qualidade_dpi if pedido.do_motor else None,
+            pasta_do_disco=self.pasta_do_disco if no_disco else None))
 
     def _chave_de_agora(self, pedido: _Pedido) -> str:
         """A chave que este pedido teria se fosse feito agora."""
@@ -1521,6 +1572,7 @@ class GerenciadorPrevias(QObject):
         self._pedidas[chave] = pedido
         pedido.foto = Fotografia(self.projeto, pedido.indice)
         pedido.impressao = self._impressao(pedido.indice)
+        pedido.livro = self._tamanho_do_livro()
         if pedido.tipo == _Pedido.MINIATURA:
             # a pagina grande deste estado ja esta pronta: so compor e diminuir (nada e desenhado)
             pedido.pronta_na_memoria = self._em_tamanho_real.get(

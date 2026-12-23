@@ -15,10 +15,9 @@ Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, 
 - [x] 2. A prova que falha hoje (abaixo, "Testes": 12 "tem que barrar" falham na partida).
 - [~] 3. A miniatura e "Todas as páginas" pela função única: feito no código (`96bab2a6`); as provas novas passam;
   **três testes antigos falham porque cobram o jeito de antes: PARADO, pergunta abaixo** (ordem, "Não pode mexer" 8).
-- Os itens 4 a 8 não foram feitos. A peça do disco (`core/paginas_guardadas.py`) está escrita e testada sozinha, mas
-  ainda não ligada à tela; a ligação está pronta em `_tmp/patch_item4.py` (fora do git), para aplicar depois da
-  resposta.
-- [ ] 4. Guardar a página pronta no disco.
+- Respondida pelo Samuel: A (D-1137). Recado da gerente (23/12): seguir nos itens 4 a 7; os três testes antigos e o
+  item 8 ficam para a ordem de continuação.
+- [x] 4. Guardar a página pronta no disco (`ui/tarefas._TarefaPrevia._a_pagina_pronta`, `ui/janela_principal`).
 - [ ] 5. Adiantar as vizinhas.
 - [ ] 6. As falhas do disco.
 - [ ] 7. Medir depois e tirar o código sem uso.
@@ -273,49 +272,13 @@ cobram, ponto por ponto); as folhas perto do que a pessoa olha vêm primeiro (ag
 
 ## Perguntas para o Samuel
 
-### Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro
+Nenhuma aberta. A pergunta "Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro" foi respondida pelo
+Samuel em 23/12/2026: **A** (D-1137, trazida pela gerente). Os três testes são acertados na ordem de continuação, que
+os põe no "Pode mexer"; até lá não mexo neles. O texto da pergunta, como foi, fica abaixo para consulta.
 
-**Do que se trata.** Na área de trabalho, a fileira de miniaturas embaixo da página, e a tela "Todas as páginas"
-(aberta pelo botão "ver todas", ou pelo "escolher páginas..." do Automático). Esta mudança faz cada miniatura mostrar
-a página como sai no PDF, com o filtro. É o que você achou no teste de 21/12: no "Na escola de Jesus", as páginas 12
-e 13 apareciam sem o Mágico pro, e "Todas as páginas" passava de 3 minutos sem carregar.
+### (respondida: A) Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro
 
-**O que acontece agora.** A mudança está feita e funciona (print abaixo: antes, as páginas 12 e 13 sem o Mágico pro;
-depois, iguais ao PDF). A demora também acabou: a tela guardava no máximo 120 páginas e jogava fora as que chegavam
-depois, por isso da 121 em diante ficava tudo cinza para sempre. Agora ela pede só as que estão na tela.
-
-Mas três testes antigos do programa falham. Eles foram escritos para o jeito de antes:
-
-1. O teste da página movida do Lusíadas (de 07/11) confere que a página movida aparece como no PDF, e também que
-   **todas as outras continuam como vieram**, sem filtro.
-2. O teste do Mover (de 27/10) confere a mesma coisa: "as outras sem filtro".
-3. O teste de "Todas as páginas" (de 22/10) confere que a tela pede **o livro inteiro**, começando pela página em que
-   você está. Era esse pedido do livro inteiro que deixava as páginas além da 120 cinza.
-
-**É defeito ou escolha?** Não é defeito do programa: os testes cobram o jeito antigo, que esta mudança troca. A
-regra é que nenhum teste antigo muda sem a sua aprovação.
-
-**O que você escolhe:**
-
-- **A (sugestão):** os três testes passam a cobrar o jeito novo, sem perder o que protegiam. Os dois primeiros
-  continuam conferindo que a página movida aparece igual ao PDF, e passam a conferir que as outras **também**
-  aparecem iguais ao PDF (em vez de "sem filtro"). O terceiro continua conferindo que as páginas perto do que você
-  está olhando aparecem primeiro, agora as que estão na tela. Depois, outro agente confere um por um que cada teste
-  ainda pega o defeito que pegava.
-- **B:** os três ficam como estão, e as miniaturas voltam ao jeito antigo, sem o filtro. As páginas 12 e 13
-  continuam aparecendo sem o Mágico pro, e as páginas além da 120 continuam cinza.
-- **Só comentário.**
-
-**O que muda no que já funciona:** nada no PDF; nada novo na tela. A miniatura com o filtro demora mais para aparecer
-do que a folha crua de hoje: primeiro aparece a folha como veio, e ela é trocada quando a página fica pronta (você já
-aprovou isso, D-1125).
-
-**Situação:** parado nesta pergunta. Falta, depois da sua resposta: guardar as páginas prontas no disco (para não
-refazer ao reabrir), adiantar a página anterior também, provar as falhas do disco, medir e entregar.
-
-Print: `relatorios/motor-da-previa-parte3-2026-12-23/parte3/caso-paginas-12-e-13.png` (o programa de verdade,
-escondido, numa cópia do "Na escola de Jesus"; faixa azul = a versão de teste de hoje, verde = com esta mudança,
-cinza = o PDF; as páginas 12 e 13 circuladas em vermelho).
+(ver a tabela "Item 3: os testes ao redor" e o print `parte3/caso-paginas-12-e-13.png`)
 
 ## Decisões procuradas antes de cada pergunta
 
