@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): a começar.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): olhando, 48 de 112.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -121,3 +121,33 @@ ART p78 (or86): roda solta 2 inteira; certa
   página em branco ficou antes das rodas (p.76); o editado tirou capa e contracapa de pergaminho, guardas, brancas e a
   etiqueta da biblioteca (original 1-4, 81-83, 85, 87-90): nada com texto do livro ficou de fora.
 - Nenhuma letra cortada, nenhuma página faltando, fora de ordem, girada ou de tamanho diferente (todas 126x166 mm).
+
+### Comentário aos Versos Áureos (item 2): editado p.N = original p.N (1 a 112)
+VER p1: SEM o número da página "1" (o original tem, embaixo à direita); resto certo (capa com estrela e moeda inteiras)
+VER p2: número "2" CORTADO ao meio na beirada de baixo (conferido ampliado); índice inteiro
+VER p3: SEM o número "3"; índice inteiro
+VER p4: certa
+VER p5: certa
+VER p6: certa
+VER p7: SEM o número "7"; texto e nota de rodapé inteiros
+VER p8: certa
+VER p9: certa
+VER p10: certa
+VER p11: certa
+VER p12: certa
+VER p13: certa
+VER p14: certa
+VER p15: certa
+VER p16: certa
+VER p17: certa
+VER p18: SEM o número "18"; versos inteiros
+VER p19: certa
+VER p20: certa
+VER p21: SEM o número "21"; notas de rodapé inteiras
+VER p22: SEM o número "22"
+VER p23: certa
+VER p24: certa
+VER p25: certa
+VER p26: certa
+VER p27: SEM o número "27"
+VER p28-p48: certas (texto, notas de rodapé e número da página iguais ao original), uma por uma: 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48
