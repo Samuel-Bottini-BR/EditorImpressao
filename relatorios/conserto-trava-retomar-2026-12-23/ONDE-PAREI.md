@@ -4,8 +4,40 @@ Ordem: `relatorios/conserto-trava-retomar-2026-12-23/ORDEM.md` (pode: D-1143). C
 `D:\programas\EditorImpressao\.claude\worktrees\conserto-trava-retomar`, ramo `conserto-trava-retomar-2026-12-23`, partida
 `0af03d1e`.
 
-**Situação (23/12/2026): PARADO no fim do item 1, numa pergunta (seção "Perguntas para o Samuel").** O plano está escrito
+**Situação (23/12/2026, depois da D-1145): PARADO antes do item 2: a opção A não cabe só no "Pode mexer" (seção "Retomado em 23/12/2026").** A pergunta anterior foi respondida (A). O plano está escrito
 abaixo; nenhum arquivo da trava mudou. A pergunta é sobre um arquivo que a regra nova precisa e que a ordem não deixa mexer.
+
+## Retomado em 23/12/2026 (D-1145: "A", a etiqueta "continuou em outro pedido") — PARADO de novo antes do item 2
+
+A gerente pediu a A só com os arquivos do "Pode mexer", sem o `__main__.py`, e que eu parasse se não coubesse, dizendo a
+linha. **Gravar a etiqueta cabe; fazer todas as peças lerem a etiqueta não cabe.**
+
+- **Gravar, no momento certo: cabe, sem `__main__.py`.** `__main__.py` linha 43 já chama
+  `agentes.religar(ctx.raiz, retomado, ctx.ordem.caminho)` no momento em que o agente passa para a ordem nova, e a linha 44
+  desfaz com `agentes.religar(..., antes)` se a marca "Aberta" não se gravar. Se a etiqueta mora no arquivo dos agentes da trava
+  (`trava-agentes.json`, o mesmo de `agentes.py`), o `religar` anota "a ordem A continuou no pedido N" e o desfazer apaga a
+  anotação. Uma função só, em `agentes.py`.
+  - Se, em vez disso, a etiqueta tiver de ser uma linha no fim do arquivo da ordem, como "Aberta"/"Entregue"/"Parada", não cabe:
+    as formas das marcas estão em `comum/marcas.py` linhas 14-15 (`ORDEM_DAS_MARCAS`, `FORMAS`), e a única peça que escreve
+    marca, `chamador.escrever_marca` (linha 101), só escreve na ordem que está sendo aberta (`ctx.arquivo_da_ordem`) e é
+    chamada do `__main__.py` (linha 49). Escrever do `agentes.py` seria importar o `chamador`, que já importa o `agentes`
+    (linha 13): volta circular.
+- **Ler: não cabe.** Quem decide se uma ordem está "trabalhando" é uma regra só, `comum/fila.py`: `trabalhando` (linhas 58-60,
+  `return o.aberta and not o.entregue and not o.fechada and o.parada is None`), sobre o que `da_ordem` (linha 40) monta. Ela é
+  lida por duas peças:
+  - peça 14, `c14_continuacao_e_fila.py` linhas 97 e 105 (`fila.ler`, `fila.recusa_da_nova`): está no "Pode mexer";
+  - peça 15, `c15_uma_ordem_por_copia.py` linha 34 (`fila.trabalhando(fila.da_ordem(x, ctx.livro()))`, sem a pasta do projeto,
+    então não consegue nem ler o arquivo dos agentes): **não está no "Pode mexer"**.
+  `fila.py` também não está. Ensinar a etiqueta só na peça 14 deixaria a 15 vendo a ordem antiga como "trabalhando" (a cópia dela
+  ficaria presa, e o Fable barrado para sempre): duas regras para a mesma pergunta, o tipo 1 da skill `sem-gambiarra`.
+- **As outras peças que leem o estado da ordem** (conferidas): peça 16 (lê as marcas da própria ordem que abre; a ordem antiga
+  não abre de novo porque já tem "Aberta": continua igual, não precisa da etiqueta); peça 14 `_continuada` (lê "Entregue" e
+  "Parada" da continuada: precisa aceitar a etiqueta, no "Pode mexer"); peça 21 e `ordens_que_contam` (só leem "Aberta": não
+  mudam); `fila.ultima`, `fila._filhas`, `fila.trabalho_fechado` (leem "aberta" e "fechada": não mudam); peça 28 (a regra nova).
+- **O que eu proponho:** pôr no "Pode mexer" `regras_dos_agentes/trava/comum/fila.py` (a regra "trabalhando" passa a ler a
+  etiqueta, num lugar só) e `regras_dos_agentes/trava/pecas/c15_uma_ordem_por_copia.py` (só a linha 34, passando a pasta do
+  projeto para a fila), com a etiqueta no arquivo dos agentes da trava. O `__main__.py` e o `marcas.py` não mudam. Os testes de
+  `fila` e da 15 não mudam; a prova nova vai no meu arquivo de teste.
 
 ## Plano desta ordem (andamento)
 
