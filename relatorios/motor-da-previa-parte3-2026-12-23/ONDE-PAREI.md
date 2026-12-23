@@ -23,7 +23,11 @@ Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, 
   (falha no código do item 4: "a página 1, vizinha da 2, não foi adiantada"); na cópia do "Na escola de Jesus",
   página 50 com o Mágico pro: a 49 e a 51 prontas por trás, e passar para a 51 ou voltar para a 49 não pede desenho
   novo (`parte3/vizinhas-na-escola.json`).
-- [ ] 6. As falhas do disco.
+- [x] 6. As falhas do disco, de verdade: arquivo estragado no disco (bytes trocados, cortado, lixo), pasta sem licença
+  de gravar (regra de acesso do Windows tirada de verdade com `icacls`, conferida antes), arquivo guardado só de
+  leitura. Em cada uma o programa desenha de novo, mostra a página do PDF e segue, sem caixa na tela; nada fica pela
+  metade. O disco cheio de verdade não deu para provar (pede uma unidade pequena criada com licença de
+  administrador): ressalva; só a lógica em volta, com peça de mentira, declarada no teste.
 - [ ] 7. Medir depois e tirar o código sem uso.
 - [ ] 8. Conferir tudo e entregar.
 

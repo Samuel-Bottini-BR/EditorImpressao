@@ -440,3 +440,181 @@ def test_tem_que_barrar_d065_a_pagina_anterior_ja_esta_pronta_ao_voltar(janela, 
             f"a página {vizinha + 1}, vizinha da 2, não foi adiantada"
     tela.ir_para_pagina(0)
     assert not tela.previas.medida_pendente(0), "voltar para a página 1 pediu um desenho novo (a bolinha)"
+
+
+# --- 7. as falhas do disco, de verdade (D-767: nada de peça de mentira para provar que funciona) -------------------
+
+def _nenhuma_caixa_na_tela() -> list:
+    """As caixas e janelinhas abertas (o programa não pode mostrar nenhuma por causa do disco)."""
+    from PySide6.QtWidgets import QApplication, QDialog, QMessageBox
+
+    return [w for w in QApplication.topLevelWidgets()
+            if w.isVisible() and isinstance(w, (QDialog, QMessageBox))]
+
+
+def _abrir_e_guardar(janela, pdf, tmp_path):  # noqa: F811
+    """O livro aberto do zero na página 1 (Melhorar escolhido), com a página pronta já guardada no disco."""
+    from core import paginas_guardadas as G
+
+    livro = tmp_path / "livro.pdf"
+    livro.write_bytes(open(pdf, "rb").read())
+    tela = _abrir_a_vista(janela, str(livro))
+    tela._escolher_filtro(MELHORAR)
+    _assentar(tela)
+    janela._salvar_agora()
+    pasta = tela.previas.pasta_do_disco
+    assert pasta is not None and list(pasta.glob("*" + G.EXTENSAO)), "nada foi guardado no disco"
+    return livro, pasta
+
+
+def _reabrir_e_conferir(janela, livro, tmp_path, monkeypatch, desenhadas, nome: str):  # noqa: F811
+    desenhadas.clear()
+    janela.abrir_livro(str(livro))
+    tela = janela.tela_conferir
+    _esperar(lambda: tela.previas.ja_pronta(0, tela._dpi_atual) is not None, f"a página 1 ({nome})")
+    _assentar(tela)
+    erro = _diferenca(f"página 1 depois de reabrir ({nome})", tela.previas.ja_pronta(0, tela._dpi_atual),
+                      _no_pdf(tela, tmp_path, monkeypatch)[0])
+    assert erro is None, erro
+    assert not _nenhuma_caixa_na_tela(), "apareceu uma caixa na tela"
+    return tela
+
+
+@pytest.mark.parametrize("estrago", ["bytes trocados no meio", "cortado pela metade", "lixo"])
+def test_d065_arquivo_estragado_a_pagina_e_desenhada_de_novo_e_sai_certa(janela, pdf, tmp_path, monkeypatch,  # noqa: F811
+                                                                       desenhadas, estrago):
+    """Os arquivos da página guardada estragados de verdade, no disco: ao reabrir, o programa não usa o estragado,
+    desenha a página de novo, mostra a certa (a do PDF) e segue, sem caixa na tela; o arquivo estragado sai."""
+    from core import paginas_guardadas as G
+
+    livro, pasta = _abrir_e_guardar(janela, pdf, tmp_path)
+    arquivos = list(pasta.glob("*" + G.EXTENSAO))
+    for arquivo in arquivos:
+        dados = bytearray(arquivo.read_bytes())
+        if estrago == "bytes trocados no meio":
+            meio = len(dados) // 2
+            dados[meio:meio + 64] = bytes(255 - b for b in dados[meio:meio + 64])
+        elif estrago == "cortado pela metade":
+            dados = dados[:len(dados) // 2]
+        else:
+            dados = bytearray(np.random.default_rng(3).integers(0, 256, 5000, dtype=np.uint8).tobytes())
+        arquivo.write_bytes(bytes(dados))
+    _reabrir_e_conferir(janela, livro, tmp_path, monkeypatch, desenhadas, estrago)
+    assert [d for d in desenhadas if d[0] == 0], "a página 1 não foi desenhada de novo"
+
+
+def _negar_gravar(pasta) -> None:
+    """Tira de verdade a licença de gravar na pasta (regra de acesso do Windows, para a pessoa que roda)."""
+    import os
+    import subprocess
+
+    usuario = os.environ.get("USERNAME", "")
+    subprocess.run(["icacls", str(pasta), "/deny", f"{usuario}:(OI)(CI)(W,D,DC)"], check=True,
+                   capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def _devolver_a_licenca(pasta) -> None:
+    import os
+    import subprocess
+
+    subprocess.run(["icacls", str(pasta), "/remove:d", os.environ.get("USERNAME", "")], check=False,
+                   capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def test_d065_pasta_sem_licenca_de_gravar_a_pagina_aparece_e_nada_trava(janela, pdf, tmp_path, monkeypatch,  # noqa: F811
+                                                                      desenhadas):
+    """A pasta das páginas guardadas sem licença de gravar (de verdade, pelo Windows): o livro abre, a página é
+    desenhada e mostrada certa, nada fica guardado, nada sobra pela metade, e nenhuma caixa aparece."""
+    import sys
+
+    from core import paginas_guardadas as G
+
+    if sys.platform != "win32":
+        pytest.skip("a licença de gravar é a do Windows")
+    livro = tmp_path / "livro.pdf"
+    livro.write_bytes(open(pdf, "rb").read())
+    janela.abrir_livro(str(livro))
+    pasta = janela.tela_conferir.previas.pasta_do_disco
+    janela.tela_conferir.previas.parar()
+    for arquivo in pasta.glob("*"):
+        arquivo.unlink()
+    pasta.mkdir(parents=True, exist_ok=True)
+    _negar_gravar(pasta)
+    try:
+        with pytest.raises(PermissionError):
+            (pasta / "experimente.tmp").write_bytes(b"x")            # a licença foi mesmo tirada
+        tela = _reabrir_e_conferir(janela, livro, tmp_path, monkeypatch, desenhadas, "sem licença de gravar")
+        assert [d for d in desenhadas if d[0] == 0], "a página 1 não foi desenhada"
+        tela.previas.parar()
+        assert not list(pasta.glob("*")), "algo foi gravado (ou sobrou pela metade) na pasta sem licença"
+    finally:
+        _devolver_a_licenca(pasta)
+
+
+def test_d065_guardado_so_de_leitura_fica_inteiro_e_a_gravacao_nova_falha_sem_travar(desenho_de_verdade, tmp_path,
+                                                                                    monkeypatch):
+    """O arquivo guardado com o atributo "só leitura" (de verdade, no disco): ler continua dando a página; gravar por
+    cima falha (o Windows não deixa trocar), devolve False sem levantar, não deixa nada pela metade, e o de antes
+    continua inteiro."""
+    import os
+    import stat
+
+    from core import paginas_guardadas as G
+
+    monkeypatch.setattr(G, "raiz", lambda: tmp_path / "paginas-prontas")
+    projeto, img, deixou = desenho_de_verdade
+    pasta = G.pasta_do_livro("livro")
+    assert G.gravar(pasta, "a pagina", img, deixou)
+    arquivo = G._arquivo(pasta, "a pagina")
+    antes = arquivo.read_bytes()
+    os.chmod(arquivo, stat.S_IREAD)
+    try:
+        assert G.ler(pasta, "a pagina") is not None
+        outra = np.full_like(img, 200)
+        assert G.gravar(pasta, "a pagina", outra, None) is False
+        assert arquivo.read_bytes() == antes, "o guardado de antes mudou"
+        assert not list(pasta.glob("*.tmp")), "sobrou um arquivo pela metade"
+    finally:
+        os.chmod(arquivo, stat.S_IREAD | stat.S_IWRITE)
+
+
+def test_d065_disco_cheio_peca_de_mentira_so_a_logica(desenho_de_verdade, tmp_path, monkeypatch):
+    """PEÇA DE MENTIRA (só a lógica em volta; não prova o disco cheio de verdade, que pede uma unidade pequena criada
+    com licença de administrador - ressalva da entrega): o arquivo que falha no meio da gravação com "não há espaço"
+    deixa gravar devolver False, sem levantar, sem nada pela metade, e o guardado de antes inteiro."""
+    import builtins
+    import errno
+
+    from core import paginas_guardadas as G
+
+    monkeypatch.setattr(G, "raiz", lambda: tmp_path / "paginas-prontas")
+    projeto, img, deixou = desenho_de_verdade
+    pasta = G.pasta_do_livro("livro")
+    assert G.gravar(pasta, "a pagina", img, deixou)
+    antes = G._arquivo(pasta, "a pagina").read_bytes()
+    abrir = builtins.open
+
+    class _Cheio:
+        def __init__(self, f):
+            self.f = f
+
+        def write(self, dados):
+            self.f.write(dados[:len(dados) // 3])
+            raise OSError(errno.ENOSPC, "No space left on device")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            self.f.close()
+            return False
+
+    def abrir_cheio(caminho, modo="r", *a, **k):
+        f = abrir(caminho, modo, *a, **k)
+        return _Cheio(f) if str(caminho).endswith(".tmp") else f
+
+    monkeypatch.setattr(builtins, "open", abrir_cheio)
+    assert G.gravar(pasta, "a pagina", np.full_like(img, 200), None) is False
+    monkeypatch.setattr(builtins, "open", abrir)
+    assert G._arquivo(pasta, "a pagina").read_bytes() == antes
+    assert not list(pasta.glob("*.tmp"))
