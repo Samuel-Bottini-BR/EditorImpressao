@@ -1195,3 +1195,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 23/12/2026 | **Aprovada a continuação da terceira parte do motor (D-1140); a gerente escreve a ordem da edição dos 79 livros (D-1141).** Ele: "1- sim" · "2- pode" | chat | Samuel |
 | 23/12/2026 | **Aprovada a ordem da terceira rodada da edição (os livros com o fundo separado e com duas páginas por folha) (D-1142).** Ele: "1- aprovo" | chat | Samuel |
 | 23/12/2026 | **A trava passa a deixar o mesmo agente voltar depois de uma pergunta respondida (D-1143); o agente do motor continua já, por recado, nos itens que o primeiro pedido cobre (D-1144).** Ele: "Pode adicionar esse mecanismo na trava agora." · "quero começar no mesmo agente sem desligar a trava" | chat | Samuel |
+| 23/12/2026 | **A trava troca sozinha a etiqueta da ordem antiga quando o agente volta depois de uma pergunta; a etiqueta se chama "continuou em outro pedido" (D-1145).** Ele: "1- 1" · "2-  A" | chat | Samuel |
