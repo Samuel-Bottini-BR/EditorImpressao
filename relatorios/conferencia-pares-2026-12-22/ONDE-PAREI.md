@@ -12,7 +12,7 @@ Pasta temporária (fora do projeto, não apagada): `C:\Users\fotog\AppData\Local
 
 1. [x] A lista das afirmações, livro por livro (abaixo).
 2. [x] Conferir com outro jeito (resultado na seção "Item 2").
-3. [ ] O relatório `furos` nos três formatos e o formulário da entrega.
+3. [x] O relatório `furos` nos três formatos (o PDF abre: 4 páginas, 4 imagens) e o formulário da entrega.
 
 ## Arquivos que vou mexer
 
@@ -120,8 +120,105 @@ real da imagem escaneada (`resolucao.py`) e o mesmo trecho lado a lado na resolu
 | 22 | Tratado de esquematologia | confirma | O texto das 83 páginas é igual nos dois; "manuscrito incompleto" na página 1 dos dois. |
 | 23 | Filosofias da afirmação | confirma | MFS-043: folha k = páginas 2k+4 em 12 amostras (folhas 5 a 115); a folha 122 (248–249) termina com "Prometo.", como a última página do digitado. |
 
-**Conta:** 18 confirmam; 5 com furo (11, 12, 19, 20 e, só de nota, nenhum outro). Mudam a escolha: só a 11, se o
+**Conta:** 19 confirmam (duas com nota pequena: 1 e 17); 4 com furo (11, 12, 19, 20). Mudam a escolha: só a 11, se o
 Samuel quiser a maior resolução (o porquê dado a ele estava errado). As 12, 19 e 20 não mudam a escolha.
+
+## A causa, a regra e todos os caminhos
+
+Não é conserto: nenhuma regra do programa é tocada. A "regra" aqui é o jeito de conferir (D-1116), aplicado igual nos 23
+livros: numeração impressa do começo ao fim, começo e fim de cada arquivo, amostra própria aberta em tamanho grande.
+
+## O que li da peça de fora e onde
+
+Não se aplica: nenhuma peça de fora usada além do PyMuPDF para ler o PDF (texto com posição das palavras,
+`get_text("words")`; imagem da página, `get_pixmap`; tamanho da imagem escaneada, `get_images` e `get_image_bbox`), só
+leitura, como no resto do projeto.
+
+## De onde vem cada dado que a conferência usa
+
+- Caminho de cada arquivo: a coluna "Caminho de entrada" da planilha (`programas/ficha.py`).
+- Número impresso: o texto do próprio PDF (onde há) ou a minha leitura da imagem do cabeçalho (onde não há).
+- O que ele afirmou: `git show 9162b154:relatorios/edicao-livros-2026-12-22/ONDE-PAREI.md` (linhas 82–149 e 299–377).
+- Nitidez: o tamanho em pontos da maior imagem da página e o recorte lado a lado na resolução de cada arquivo.
+
+## O que foi feito
+
+Conferi, por um jeito meu, as afirmações do agente da edição sobre os 23 livros em mais de um arquivo: 19 confirmam e
+4 têm furo (Arbor scientiae: o sugerido não é o de maior resolução; De secretis: a "roda" que faltaria é desenho à mão
+de leitor; Convite e Simbólica: folhas repetidas não ditas). Só o Arbor pode mudar a escolha.
+
+## Arquivos criados ou alterados
+
+- `relatorios/conferencia-pares-2026-12-22/ONDE-PAREI.md`
+- `relatorios/conferencia-pares-2026-12-22/furos.md`, `furos.html`, `furos.pdf`
+- `relatorios/conferencia-pares-2026-12-22/prints/`: `furo-11-arbor-resolucao.png`,
+  `furo-12-de-secretis-roda-desenhada-a-mao.png`, `furo-19-convite-folhas-repetidas.png`,
+  `furo-20-simbolica-folha-repetida.png`
+- `relatorios/conferencia-pares-2026-12-22/programas/`: `ficha.py`, `numeracao.py`, `numeros_da_faixa.py`, `texto.py`,
+  `pontas.py`, `folha.py`, `comparar_texto.py`, `iguais.py`, `parecidas.py`, `resolucao.py`, `recorte_nativo.py`,
+  `prova.py` (todos só leem os livros).
+
+## Como cumpri cada uma
+
+- **D-1117** (procurar furos): cada um dos 23 livros tem a sua linha "confirma" ou "furo" na seção "Item 2", com a
+  prova (número e texto das páginas; print nos 4 furos).
+- **D-1116** (o jeito combinado): pelo texto onde há; pela imagem, com leitura a olho de páginas espalhadas (outras que
+  não as dele) onde não há; e as sobras e faltas abertas a olho.
+- **D-1112**: nada foi apagado nem editado; o relatório só informa a escolha, que continua sendo dele.
+- **D-1106**: os avisos de partes faltando foram conferidos (Tractatus, Ars inventiva, Origem, Esquematologia).
+- **D-1017**: nenhuma dúvida sobre o que fazer apareceu; "Perguntas para o Samuel" vazia (a única escolha que muda, a do
+  Arbor, vai no relatório como opção dentro da pergunta que já está com ele).
+
+## Testes
+
+Não se aplica: nenhum arquivo do programa mudou; não há rodada do GitHub para um trabalho só de leitura. Os ganchos de
+commit (porteiro, 42 testes de documentos, trava dos donos) passaram nos três commits.
+
+## Testes com peça de mentira
+
+Nenhum: não há teste; os programas leem os PDFs de verdade, do acervo.
+
+## Caminho e função
+
+- numeração impressa → `programas/numeracao.py` (`candidatos`, `seguir`)
+- números de uma faixa → `programas/numeros_da_faixa.py`
+- começo e fim → `programas/pontas.py`, `programas/folha.py`
+- pares iguais → `programas/comparar_texto.py`, `programas/iguais.py`, `programas/parecidas.py`
+- nitidez → `programas/resolucao.py`, `programas/recorte_nativo.py`
+- provas → `programas/prova.py`
+
+## Máquina ou olho
+
+Máquina: a numeração pelo texto, a comparação de texto e de imagem, o tamanho das imagens. Olho: cada salto apontado,
+os começos e fins, as amostras dos livros sem texto, a roda desenhada à mão, as folhas repetidas e a nitidez. Abri 44
+imagens, uma por uma: as 4 de `prints/` (cada uma conferida depois de montada) e 40 de trabalho na pasta temporária
+(folhas de miniaturas, faixas de cabeçalho, recortes, as páginas do PDF do relatório). Uma imagem de trabalho foi
+gerada duas vezes com o mesmo nome (o recorte do vol. 1): a primeira, com páginas sem texto, foi trocada antes de abrir.
+
+## Ressalvas
+
+- Livros sem texto por dentro (Testamentum LUL-112, Codicillus, Simbólica, Origem impresso, Afirmação impresso,
+  Ars inventiva, Convite): numeração lida em amostras (uma a cada 10 a 25 páginas), não em todas; uma falta junto de uma
+  repetição na mesma faixa não muda a conta e poderia escapar.
+- No Arbor, o LUL-002: conferi que as 110 sobras só fazem o número voltar (repetição), nunca avançar (falta); não abri
+  cada uma das 110.
+- Nitidez: conferida por tamanho da imagem em todos e por recorte lado a lado só no vol. 1 e no Arbor. No vol. 1, o
+  arquivo com mais pontos (LUL-080) sai mais borrado: mais pontos nem sempre é mais nítido.
+- No Simbólica, vi a repetição das páginas 146–147 no MFS-087 (folhas 72 e 73), mas não conferi se o canto dobrado
+  também está lá.
+
+## Velocidade
+
+Não se aplica: nenhum processamento de imagem do programa mudou.
+
+## Ideias e bugs
+
+Para a skill de editar livros: conferir a numeração impressa do arquivo inteiro antes de editar pega as folhas
+repetidas (Convite, Simbólica) que a comparação entre dois arquivos não pega, porque os dois têm a mesma repetição.
 
 ## Perguntas para o Samuel
 
+
+## Commit
+
+O commit "Item 3 do plano" deste ONDE-PAREI, no ramo `conferencia-pares-2026-12-22` (o número sai no `git log`).
