@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): olhando, 48 de 112.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): olhando, 96 de 112.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -151,3 +151,8 @@ VER p25: certa
 VER p26: certa
 VER p27: SEM o número "27"
 VER p28-p48: certas (texto, notas de rodapé e número da página iguais ao original), uma por uma: 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48
+VER p49-p53: certas (49, 50, 51, 52, 53)
+VER p54: SEM o número "54" (página com só 4 linhas no alto)
+VER p55-p71: certas (55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71)
+VER p72: SEM o número "72"
+VER p73-p96: certas (73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96)
