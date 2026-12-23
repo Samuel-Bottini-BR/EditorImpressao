@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): a começar.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 47 de 222.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -166,3 +166,28 @@ VER p97-p112: certas (97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 1
 - Observação (não é erro): a letra ficou um pouco mais cinza e macia que a do original (o texto virou imagem), mas se lê
   bem; conferido ampliado na página 10. Nenhuma linha, nota de rodapé ou palavra cortada; nenhuma página faltando,
   repetida ou fora de ordem; todas 193x276 mm.
+
+### Análise Dialéctica do Marxismo (item 3): editado p.N = original p.N (1 a 222)
+MAR p1: capa: a faixa clara (creme) do original virou laranja forte; cunhas brancas tortas nas beiradas esquerda e direita (o fundo preto do scan pintado de branco, com a capa um pouco torta); página maior que as outras (230x307 contra 207x306)
+MAR p2: certa (folha de rosto; carimbo da biblioteca vem do original)
+MAR p3: certa
+MAR p4: certa (índice inteiro)
+MAR p5: certa
+MAR p6: certa
+MAR p7: certa
+MAR p8: certa
+MAR p9: SOMBRA preta no alto (faixa irregular sobre o cabeçalho, largura quase toda); vem da sombra do scan, que ficou
+MAR p10: risquinhos verticais na margem direita (pequenos, vêm do scan)
+MAR p11: certa
+MAR p12: certa
+MAR p13: página em branco (no original também: folha branca, só com a beirada)
+MAR p14: certa (a mancha da margem esquerda vem do original)
+MAR p15-p23: certas (15, 16, 17, 18, 19, 20, 21, 22, 23; manchinhas no meio do texto vêm do original)
+MAR p24: SOMBRA preta na beirada direita, no alto (manchas da sombra do scan, encostadas no fim das linhas) + linha fina vertical na direita
+MAR p25: página em branco (o original 25 é a mesma imagem do original 13: folha branca)
+MAR p26-p29: certas (26, 27, 28, 29)
+MAR p30: certa
+MAR p31: certa (estava deitada no scan e saiu de pé, girada certo)
+MAR p32-p42: certas (32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42; na 39 a sombra do alto do scan foi bem tirada)
+MAR p43: SOMBRA preta grossa na margem esquerda, do alto até o meio, encostada no começo das linhas ("Para", "degeneração", "dos", "para", "dade"...): vem da sombra do scan, que ficou
+MAR p44-p47: certas (44, 45, 46, 47)
