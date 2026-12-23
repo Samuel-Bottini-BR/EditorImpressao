@@ -38,3 +38,49 @@ Nada do programa mudou.
   brevis.pdf` (pasta criada; cópia conferida pela impressão digital) e a linha no `registro_edicao.csv`.
 - **Lição para o tipo C:** não passar filtro (Original); endireitar, cortar seguindo o conteúdo, Margens iguais; tirar
   capa, guardas e folhas da biblioteca; procurar folhas dobráveis escaneadas em pedaços e avisar.
+
+### Tipo E (texto digitado): MFS-010, "Comentário aos Versos Áureos de Pitágoras", 112 páginas (o mesmo arquivo do MFS-091)
+
+- **21h17 — Olhei o livro inteiro antes** (folha de contato). Vi: PDF feito no computador (Word/Acrobat), A4, letra
+  Times, papel branco, nada torto; p. 1 folha de rosto com o pentagrama e a moeda; p. 2-3 índice; texto até a p. 111;
+  p. 112 Bibliografia. **Avisos:** volume único; o índice termina em "Versos LXXII-LXXIII ... Comentários ...
+  Bibliografia", e o texto tem os versos LXXII-LXXIII (p. 106) e a Bibliografia (p. 112): acaba onde o índice diz.
+- **21h19 — Comparei os filtros na tela cheia (p. 30 e p. 1)** (`prints/filtros-MFS010-p030.png`). Vi: os quatro saem
+  praticamente iguais de longe; o Preto e branco deixa a letra um pouco mais grossa. Nenhum filtro melhora nada: o
+  papel já é branco e a letra já é preta. **Escolhi não passar filtro (Original).**
+- **21h20 — Automático só com Cortar (seguindo o conteúdo) e Margens iguais**, sem Endireitar (a página do computador
+  não é torta), sem filtro. Por quê: a ordem desta rodada pede "Margens iguais" em todo livro (decisão de 22/12). O
+  corte tirou a margem larga do A4 e as Margens iguais deixaram 10 mm dos lados e 5 mm em cima e embaixo. "Para
+  revisar": 1 aviso ("resolução baixa" na p. 1, a moeda, que é uma imagem pequena dentro do PDF).
+- **21h21 — PDF: 112 páginas (certo), todas 19,3 × 27,6 cm, nenhuma amarela; 80 s.** **Mas:** o programa transformou
+  cada página em imagem de 300 pontos por polegada. O arquivo foi de 0,6 MB para 53 MB, o texto não se seleciona nem
+  se procura mais, e de muito perto a borda da letra fica em degraus (`prints/texto-digitado-MFS010-letra.png`). Na
+  leitura normal a letra é a mesma (`prints/legibilidade-E2` a `E5`: folha de rosto, texto, índice, bibliografia —
+  nada perdido). É o que a primeira rodada já tinha lido no código; agora está visto no PDF.
+- **21h23 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Comentário aos Versos Áureos de
+  Pitágoras\` e 2 linhas no registro (MFS-010 e MFS-091, o mesmo arquivo, apontando para o mesmo PDF).
+- **O que fica para o Samuel decidir (pergunta do tipo E):** se os livros digitados passam pelo programa assim (com as
+  margens, mas virando imagem) ou se não passam (ficam como estão, letra do computador, sem as margens).
+
+### Tipo B (em tons): MFS-006, "Análise dialéctica do marxismo" (Logos, 1953), 222 páginas
+
+- **21h24 — Olhei o livro inteiro antes** (folhas de contato). Vi: p. 1 a capa de papel em cores (preto e bege, título
+  em vermelho), que é do livro (impressa: entra); p. 2 folha de rosto (com um carimbo "1347" da biblioteca); p. 3 a
+  lista de obras do autor; p. 4 o índice (o último capítulo, "Análise decadialéctica", na página 215); texto até a
+  p. 220, que é a página impressa 223 e termina com o fecho do livro; p. 221 o colofão; p. 222 a contracapa de papel.
+  Os números impressos seguem a página do PDF mais 3 do começo ao fim (34 na p. 31, 53 na p. 50, 223 na p. 220):
+  **nenhuma página falta.** **Duas páginas estão deitadas no scan** (p. 31 e p. 50, o texto de lado). Scan em tons de
+  cinza, uns 176 pontos por polegada (baixo, mas a letra é grande). **Avisos:** volume único, completo.
+- **21h25 — Girei as p. 31 e 50** (menu Página > "Girar ¼ à esquerda", "aplicar em: só esta folha"); conferi que só
+  elas mudaram. O giro de 90 em 90 vem antes de tudo.
+- **21h27 — Comparei os filtros na tela cheia** (p. 60 texto, p. 1 capa, p. 99 página com chave;
+  `prints/filtros-MFS006-*.png`). Vi: no texto, o **Preto e branco** deixa a letra preta e cheia (no original é cinza
+  escuro, xerox) e o papel branco; Melhorar e Mágico pro ficam perto do original. Na capa, o Preto e branco tira a cor
+  (o título vermelho vira cinza); Melhorar e Mágico pro mantêm a cor. **Escolhi Preto e branco no livro todo e Mágico
+  pro só na capa (tecla 4).** Por quê: livro só de texto, xerox de letra fina, como o tipo D da primeira rodada; a
+  capa em cores não pode virar cinza.
+- **21h29 — Automático: Endireitar, Cortar seguindo o conteúdo, Limpar a folha em Preto e branco, Margens iguais**
+  (94 s). "Para revisar": 40 páginas (26 "ângulo diferente das outras", 13 "contas do endireitar discordam", 11 em
+  branco, 4 "muito torta", 1 cor). **Deixei em branco** as 11 páginas em branco de dentro do livro (versos entre
+  capítulos: p. 13, 25, 51, 65, 83, 85, 109, 129, 137, 155, 179). Não tirei nada do livro (capa, contracapa e colofão
+  são de papel impresso e ficam).
