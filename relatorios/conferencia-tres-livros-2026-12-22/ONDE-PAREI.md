@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 149 de 222.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 173 de 222.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -232,3 +232,9 @@ MAR p142: SOMBRA: tracejado e manchinhas pretas na margem esquerda, a altura tod
 MAR p143: CABEÇALHO SUMIU: a linha "146 MÁRIO FERREIRA DOS SANTOS" não está no editado; no original ela está no alto, longe da beirada (conferido ampliado)
 MAR p144: CABEÇALHO SUMIU: "ANÁLISE DIALÉCTICA DO MARXISMO 147" não está no editado (conferido ampliado); texto inteiro
 MAR p145-p149: certas (145, 146, 147, 148, 149; cabeçalho e texto inteiros)
+MAR p150-p154: certas (150, 151, 152, 153, 154)
+MAR p155: página em branco (verso em branco no original)
+MAR p156-p158: certas (156, 157, 158)
+MAR p159: SOMBRA pequena: cantinho preto em cima à esquerda (antes do "162") e marca no canto de baixo à esquerda, mais riscos fracos na margem esquerda; texto inteiro
+MAR p160-p161: certas (160, 161)
+MAR p162-p173: certas (162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173)
