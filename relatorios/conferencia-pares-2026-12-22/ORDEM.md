@@ -141,3 +141,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `furos` nos tr�
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conferencia-pares-2026-12-22`.
 
 **Pode:** 22/12/2026 — D-1118 — texto 951f328a2286 — selo 105231d1580f
+**Aberta:** 22/12/2026 20:57 — selo d85ca756bb17
