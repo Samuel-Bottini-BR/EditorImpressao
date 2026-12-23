@@ -84,3 +84,26 @@ Nada do programa mudou.
   branco, 4 "muito torta", 1 cor). **Deixei em branco** as 11 páginas em branco de dentro do livro (versos entre
   capítulos: p. 13, 25, 51, 65, 83, 85, 109, 129, 137, 155, 179). Não tirei nada do livro (capa, contracapa e colofão
   são de papel impresso e ficam).
+- **21h36 — Primeiro PDF: 222 páginas (certo).** Conferido: capa em cores, texto preto e papel branco. **Mas** em
+  umas 45 páginas ficou a sombra preta da beirada do livro (o scan foi feito com o livro aberto: canto e faixa pretos
+  junto da borda; ex.: p. 59, 210). Medido pelo programa de riscas: 47 páginas com risca comprida (no livro, 144).
+- **21h41 — Segunda rodada do Automático, com Cortar > "Achar a página dentro da borda preta do scanner" ligada**
+  ("até a moldura", "pintar de branco"). Por quê: é a opção do programa para a faixa preta do scanner. O programa
+  perguntou "1 página foi mexida à mão... Pular essas páginas?": respondi **"Pular esta"** (a capa, onde eu tinha
+  posto Mágico pro). **PDF 2: as sombras caíram para 16 páginas** (p. 59 limpa). **Mas a capa foi estragada:** o fundo
+  preto da capa foi tomado por borda do scanner e pintado de branco; sobrou só a faixa do título
+  (`prints/problema-F-capa-pintada-de-branco.png`). O "Pular esta" não protegeu a capa da borda preta: ela vale "no
+  livro todo" (o painel diz "Página dentro da borda preta: até a moldura, pintar de branco" em "Já feito no livro
+  todo"). Ver problemas.
+- **21h55 — Terceira e quarta rodadas:** tentei desligar a borda preta só na capa (Automático "só nesta página" sem a
+  borda): o PDF 3 saiu igual ao 1 (a opção do livro voltou a valer sem a borda em todas). Na quarta, de novo com a borda
+  no livro todo e, na capa, a ferramenta Cortar > **"não cortar esta"**. **PDF 4: capa inteira, em cores; sombras em 16
+  páginas; 222 páginas (certo).** É este o que gravei.
+- **22h05 — Legibilidade, 6 páginas** (`prints/legibilidade-B1` a `B6`: texto, capa, página que estava deitada, índice,
+  última página, página com chave). **Nada perdido; a letra ficou mais preta e mais nítida que no xerox.** A página 50
+  (a que estava deitada) e a 102 saem com tamanho diferente das outras (23 × 22 cm e 23 × 30,7 cm contra 20,7 × 30,6).
+- **22h06 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Análise dialéctica do marxismo\` e a linha
+  no registro.
+- **Lição para o tipo B (este, texto moderno em tons):** girar à mão as páginas deitadas antes; Preto e branco no
+  livro, Mágico pro na capa em cores; se o scan tem a sombra da beirada, a borda preta ajuda, mas a capa precisa de
+  "não cortar esta" (senão perde o fundo escuro). Ficam sombras em ~7% das páginas.

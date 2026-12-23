@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-22/prints/legibilidade-B1.png",
+ "altura": 560,
+ "titulo": "Análise dialéctica do marxismo (MFS-006, scan em tons) — texto corrido",
+ "linha": "Página 60 do PDF final (no PDF do livro: página 60). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.44). Caminho: endireitada, cortada seguindo o conteúdo + borda preta (pintar de branco), Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/livros/MFS-006.pdf",
+   "pagina": 60,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/pdfs/MFS-006-editado-4.pdf",
+   "pagina": 60,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/livros/MFS-006.pdf",
+   "pagina": 60,
+   "dpi": 300,
+   "recorte": [
+    0.2,
+    0.35,
+    0.7,
+    0.45
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_teste/pdfs/MFS-006-editado-4.pdf",
+   "pagina": 60,
+   "dpi": 300,
+   "recorte": [
+    0.2044153720359771,
+    0.35176991150442477,
+    0.7121831561733443,
+    0.44966814159292035
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

@@ -14,7 +14,10 @@ programa muda).
      `classificar_sobras.py`, `numeros_das_paginas.py`, `imagem_das_sobras.py`); resultado em cada linha da pergunta 1.
 2. [ ] Os livros já editados na primeira rodada (MFS-029 para a pasta certa e o registro; LUL-067 espera a escolha).
 3. [ ] Os tipos com receita (A e D), um por vez.
-4. [ ] Um tipo novo (C, E e B): o primeiro de cada, e parar.
+4. [x] Um tipo novo (C, E e B): o primeiro de cada, e parar. **Feito em 22/12 a pedido do Samuel (D-1119), sem esperar
+   a pergunta dos 23 livros:** LUL-014 (tipo C), MFS-010 = MFS-091 (tipo E), MFS-006 (tipo B), os três gravados em
+   `D:\Livros para imprimir\` e no `registro_edicao.csv` (4 linhas). **PARADO nas perguntas 3, 4 e 5 abaixo.** Itens 2
+   e 3 não começados (esperam a pergunta 1).
 5. [ ] As notas para a skill, versão 2.
 6. [ ] Entregar.
 
@@ -388,7 +391,74 @@ discurso moderno (1.ª edição de 1953 e 5.ª de 1960).
 Opções: **sim** · **não, só uma edição de cada obra** (diga qual) · **só comentário**.
 Nada do programa muda; só muda quantos livros vão para "Livros para imprimir".
 
+### Pergunta 3 — Livros que já vêm em preto e branco (os do Google Books, 28 na lista): posso seguir assim?
+
+**Do que se trata.** Editei o primeiro deles, o "Artificium sive ars brevis" (Lúlio, 1565, 90 páginas). O PDF está
+pronto em `D:\Livros para imprimir\Raimundo Lúlio\Artificium sive ars brevis\`, com 78 páginas.
+
+**Como fiz.** No Automático: endireitar, cortar seguindo o conteúdo e margens iguais, **sem filtro nenhum** (Original):
+o scan já é preto e branco puro, e o Preto e branco só engrossava e serrilhava a letra e o traço das figuras
+(`prints/filtros-LUL014-p024.png`). Tirei do livro a capa de pergaminho, as guardas e a etiqueta da biblioteca (12
+páginas). Lado a lado, em 6 páginas (`prints/legibilidade-C1` a `C6`): **nada perdido, a letra igual à do scan.**
+
+**Aviso deste livro:** a "Secunda figura" é uma folha dobrável escaneada em 4 pedaços (páginas 24 a 27 do PDF): no
+livro impresso ela sai em 4 páginas, não como uma figura inteira. As duas rodas soltas do fim (para girar uma sobre a
+outra) ficaram no livro.
+
+**O que você escolhe:** **sim, seguir assim** com os outros 27 · **não** (diga o que mudar) · **só comentário**.
+Sugiro **sim**.
+
+### Pergunta 4 — Livros de texto digitado (24 na lista): passar pelo programa ou não?
+
+**Do que se trata.** São PDFs feitos no computador (Word, Acrobat): papel branco, letra de computador, nada torto.
+Editei o primeiro, o "Comentário aos Versos Áureos de Pitágoras" (Mário, 112 páginas; é o mesmo arquivo que está na
+lista duas vezes). Está em `D:\Livros para imprimir\Mário Ferreira dos Santos\Comentário aos Versos Áureos de
+Pitágoras\`, e as duas linhas no registro.
+
+**O que acontece hoje.** Para pôr as margens iguais, o programa transforma cada página em imagem. A letra continua
+legível (`prints/legibilidade-E2` a `E5`: nada perdido), mas: de muito perto a borda da letra fica em degraus
+(`prints/texto-digitado-MFS010-letra.png`); o texto não se seleciona nem se procura mais; o arquivo vai de 0,6 MB para
+53 MB. Nenhum filtro melhora nada (`prints/filtros-MFS010-p030.png`). Isto é **efeito do jeito do programa**, não
+defeito novo (a primeira rodada já tinha lido no código).
+
+**O que você escolhe:**
+- **A) Passar pelo programa, como fiz** (cortar e margens iguais): todas as páginas com a mesma margem dos outros
+  livros; vira imagem, como acima.
+- **B) Não passar pelo programa:** copio o PDF como está para "Livros para imprimir" (letra do computador, texto
+  selecionável, arquivo pequeno), mas sem as margens iguais (fica a margem do A4 original).
+- **Só comentário.**
+Sugiro **B**: a letra do computador é a melhor que existe, o livro não tem nada para consertar, e a margem do A4 já é
+uniforme. Nada do programa muda em nenhuma das duas.
+
+### Pergunta 5 — Livros escaneados em tons (10 na lista): posso seguir assim?
+
+**Do que se trata.** Editei o primeiro, a "Análise dialéctica do marxismo" (Mário, 1953, 222 páginas). Está em
+`D:\Livros para imprimir\Mário Ferreira dos Santos\Análise dialéctica do marxismo\`.
+
+**Como fiz.** Girei à mão as 2 páginas que estavam deitadas no scan; no Automático: endireitar, cortar seguindo o
+conteúdo com a borda preta do scanner (pintar de branco), **Preto e branco** no livro e **Mágico pro só na capa** em
+cores; deixei em branco os 11 versos em branco. Lado a lado em 6 páginas (`prints/legibilidade-B1` a `B6`): **nada
+perdido; a letra ficou mais preta e nítida que no xerox.**
+
+**O que ficou ruim (defeitos do programa, prints):**
+- a sombra preta da beirada do livro ficou em umas 16 das 222 páginas (`prints/problema-G-sombra-que-ficou.png`, p. 210);
+- com a borda preta ligada no livro todo, a capa perdeu o fundo preto (virou branco) mesmo com "Pular esta"; resolvi
+  com "não cortar esta" na ferramenta Cortar (`prints/problema-F-capa-pintada-de-branco.png`);
+- as páginas 50 e 102 saem de tamanho diferente das outras.
+
+**Atenção:** os outros 9 deste tipo são quase todos do Lúlio, impressos antigos em latim, de resolução baixa (alguns 72
+pontos por polegada), bem diferentes deste. Para eles eu faria o primeiro com cuidado, comparando Preto e branco com
+Mágico pro.
+
+**O que você escolhe:** **sim, seguir assim** (com o primeiro do Lúlio com cuidado) · **não** (diga o que mudar) · **só
+comentário**. Sugiro **sim**.
+
 ## Decisões procuradas antes de cada pergunta
+
+- Perguntas 3 a 5: a ordem (item 4) manda parar depois do primeiro livro de cada tipo e perguntar "Posso seguir com os
+  outros deste tipo assim?"; o pedido de 22/12 (D-1119) mandou fazer os três e devolver as três juntas. Pergunta 4:
+  D-1111 manda "margens sim" em cada livro; procurei no Livro de decisões texto digitado / letra do computador: não há
+  decisão; por isso as duas opções.
 
 - Pergunta 1: D-1112 (22/12) manda perguntar ("Sobre os livros escaneados duas vezes: me pergunte mesmo"); a escolha de
   cada par ainda não foi feita. D-1110 e D-1109 (a pasta) não decidem qual arquivo.
