@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 119 de 222.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 149 de 222.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -220,3 +220,15 @@ MAR p110-p114: certas (110, 111, 112, 113, 114)
 MAR p115: BORDA: risco fino vertical comprido na margem esquerda, mancha preta no canto de baixo à esquerda e uma linha horizontal no pé (sobra da faixa preta do pé do scan)
 MAR p116: certa (o cabeçalho já vem cortado pela metade no próprio scan)
 MAR p117-p119: certas (117, 118, 119)
+MAR p120-p123: certas (120, 121, 122, 123)
+MAR p124: CABEÇALHO CORTADO: a linha "ANÁLISE DIALÉCTICA DO MARXISMO 127" (título e número da página) sumiu no editado; no original ela está no alto, encostada na beirada (conferido ampliado)
+MAR p125: certa
+MAR p126-p128: certas (126, 127, 128)
+MAR p129: página em branco (verso em branco no original)
+MAR p130-p136: certas (130, 131, 132, 133, 134, 135, 136; na 136 o cabeçalho fica bem perto da beirada de cima, mas inteiro)
+MAR p137: página em branco (verso em branco no original)
+MAR p138-p141: certas (138, 139, 140, 141)
+MAR p142: SOMBRA: tracejado e manchinhas pretas na margem esquerda, a altura toda (a sombra da beirada do scan ficou)
+MAR p143: CABEÇALHO SUMIU: a linha "146 MÁRIO FERREIRA DOS SANTOS" não está no editado; no original ela está no alto, longe da beirada (conferido ampliado)
+MAR p144: CABEÇALHO SUMIU: "ANÁLISE DIALÉCTICA DO MARXISMO 147" não está no editado (conferido ampliado); texto inteiro
+MAR p145-p149: certas (145, 146, 147, 148, 149; cabeçalho e texto inteiros)
