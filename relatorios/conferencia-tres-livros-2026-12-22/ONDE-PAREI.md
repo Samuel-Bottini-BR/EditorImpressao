@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): olhando, 96 de 112.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): a começar.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -156,3 +156,13 @@ VER p54: SEM o número "54" (página com só 4 linhas no alto)
 VER p55-p71: certas (55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71)
 VER p72: SEM o número "72"
 VER p73-p96: certas (73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96)
+VER p97-p112: certas (97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112)
+
+### Resumo dos Versos Áureos (item 2)
+- Olhei 112 de 112 páginas, cada uma ao lado da original (pares na pasta temporária).
+- Erro: o número da página sumiu em 9 páginas (1, 3, 7, 18, 21, 22, 27, 54, 72) e saiu cortado ao meio na página 2.
+  Print: `prints/versos-1-numero-da-pagina.png`. Nas páginas sem número, o número fica sozinho, longe do texto; a
+  minha dedução (não confirmada) é que o corte seguindo o conteúdo o deixou de fora. Ainda não se sabe.
+- Observação (não é erro): a letra ficou um pouco mais cinza e macia que a do original (o texto virou imagem), mas se lê
+  bem; conferido ampliado na página 10. Nenhuma linha, nota de rodapé ou palavra cortada; nenhuma página faltando,
+  repetida ou fora de ordem; todas 193x276 mm.
