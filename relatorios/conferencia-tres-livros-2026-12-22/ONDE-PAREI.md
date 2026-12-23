@@ -4,7 +4,7 @@ Ordem: `relatorios/conferencia-tres-livros-2026-12-22/ORDEM.md` (no ramo único)
 Pesquisador no papel de conferente; não editou os livros e não acredita no diário do agente da edição.
 
 ## Onde estou agora
-- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 47 de 222.
+- Item 1 (Artificium): feito, 78 de 78. Item 2 (Versos Áureos): feito, 112 de 112. Item 3 (Análise Dialéctica): olhando, 83 de 222.
 
 ## Decisões que esta tarefa precisa cumprir
 - D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
@@ -191,3 +191,20 @@ MAR p31: certa (estava deitada no scan e saiu de pé, girada certo)
 MAR p32-p42: certas (32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42; na 39 a sombra do alto do scan foi bem tirada)
 MAR p43: SOMBRA preta grossa na margem esquerda, do alto até o meio, encostada no começo das linhas ("Para", "degeneração", "dos", "para", "dade"...): vem da sombra do scan, que ficou
 MAR p44-p47: certas (44, 45, 46, 47)
+MAR p48-p49: certas (48, 49)
+MAR p50: TAMANHO DIFERENTE: a página saiu quase quadrada e deitada (232x220 mm, as outras 207x306) e a letra saiu bem maior que nas outras páginas (a página estava deitada no scan; foi girada certo, mas ficou com a forma da folha deitada e o texto foi esticado para encher a largura); texto inteiro
+MAR p51: página em branco (verso em branco, igual ao original)
+MAR p52-p54: certas (52, 53, 54)
+MAR p55: SOMBRA preta na margem esquerda, no alto (do número da página até "Esses aspectos"), encostada no começo das linhas
+MAR p56-p58: certas (56, 57, 58)
+MAR p59: SOMBRA preta na margem esquerda, no alto (cobre o número "62" e encosta em "modificou", "Seus", "este")
+MAR p60: certa
+MAR p61: SOMBRA: tracejado preto na margem esquerda, metade de cima (vem do scan)
+MAR p62-p64: certas (62, 63, 64)
+MAR p65: página em branco (verso em branco no original)
+MAR p66-p67: certas (66, 67)
+MAR p68: SOMBRA: mancha pontilhada preta grande no canto de cima à direita, em cima do número "71" e do fim das linhas ("correio", "que", "coletas", "os")
+MAR p69-p71: certas (69, 70, 71)
+MAR p72-p81: certas (72, 73, 74, 75, 76, 77, 78, 79, 80, 81)
+MAR p82: BORDA PRETA: barra preta grossa na margem direita (do alto até embaixo) e uma linha preta no pé da página, formando um "L" (a beirada da folha do scan ficou)
+MAR p83: página em branco (verso em branco no original)
