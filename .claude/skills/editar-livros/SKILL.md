@@ -1,0 +1,193 @@
+---
+name: editar-livros
+description: Use SEMPRE que for editar um livro da planilha de Lúlio e Mário Ferreira com o Editor de Impressão até o PDF pronto para imprimir, escrever ou conferir uma ordem de edição de livros, escolher entre arquivos ou edições do mesmo livro, gravar em "D:\Livros para imprimir" e no registro, ou conferir um livro editado. Diz o que olhar antes de editar, como escolher o arquivo e a edição, a receita de cada tipo de PDF, o jeito de cortar que não apaga nada, como conferir o PDF, o que anotar, os erros que já aconteceram e quando parar e perguntar ao Samuel. Versão 1, de 23/12/2026; cresce a cada rodada.
+---
+
+# Editar os livros da planilha com o Editor de Impressão
+
+Versão 1, escrita pela gerente em 23/12/2026 com tudo o que já se sabia: as notas da primeira rodada (21/12), o diário da segunda
+(22/12), o que os dois conferentes acharam e as decisões do Samuel no Livro (D-1097 a D-1144). Cada regra diz de onde veio. Cresce
+a cada rodada: as notas de cada agente de edição (`notas-para-a-skill.md` da pasta da ordem) entram aqui depois de a gerente
+conferir e o Samuel ver.
+
+**Para que serve.** O Samuel: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade" (D-1097) e
+"só vamos editar os livros dessa planilha desses dois autores, então ela tem que ficar crack em arrumar os tipos de pdf que tem
+ali" (D-1098). A planilha: `D:\programas\Biblioteca Digital\Listas para impressao\Entrada do Editor - Lulio e Mario Ferreira.csv`
+(e o `.xlsx` igual), só leitura.
+
+## 1. Antes de editar: que livro é, e qual arquivo
+
+**Os números da planilha** (208 linhas, conferido em 22/12): 142 arquivos diferentes; 23 livros em mais de um arquivo (o mesmo
+livro, a mesma edição), que somam 49 arquivos; 116 livros a editar, 115 editáveis (o LUL-110 está estragado). Tipos, sem
+repetidos: A fundo separado 42; D duas páginas por folha 37; C já em preto e branco ~30; E texto digitado 24; B em tons 10.
+
+**Três casos diferentes, que não se confundem:**
+1. **O mesmo arquivo em várias pastas** (byte a byte igual, pela impressão digital SHA-1): edita-se uma vez só; cada cópia de origem
+   ganha a sua linha no registro, todas apontando para o mesmo PDF (D-1112).
+2. **O mesmo livro, a mesma edição, escaneado mais de uma vez** (arquivos diferentes): quem escolhe é o Samuel. Mostre os arquivos
+   lado a lado (folha de rosto, duas páginas de texto do mesmo lugar, um pedaço de perto) e diga, em cada um, o que falta, o que está
+   fora de ordem ou repetido, e a nitidez. **Sempre com a alternativa**: "o X (sugerido) ou o Y, e a diferença entre eles" (23/12:
+   "nas 23 escolhas você não falou qual é a alternativa só me deu uma afirmação"). O que ficou de fora continua no acervo e não é
+   apagado; o registro anota qual foi escolhido e qual ficou de fora (D-1112). Os critérios dele, em 23/12 (D-1129 a D-1132):
+   - o que não tem página repetida nem fora de ordem; depois o mais nítido; "mais nítido, mas precisa estar inteiro";
+   - **faltando página num, completar com a do outro arquivo da mesma edição** ("É só pegar as páginas faltantes");
+   - página repetida: tirar, **depois de conferir uma por uma que é mesmo repetida** ("Verifique se realmente é duplicada");
+   - desenho à mão de um leitor antigo num exemplar não é página do livro (o caso do De secretis: a "roda" do LUL-023);
+   - texto redigitado no computador **não é a foto do livro**: diga isso com todas as letras. Ele pode preferir o digitado ("É
+     melhor usar o texto digitado no world né, desde que seja igual - confirme para mim"): confira o texto contra o impresso antes.
+   - "73 pontos por polegada" no arquivo pode ser só o tamanho de página declarado: compare o número de pontos da imagem e a letra
+     de perto, no tamanho real, antes de dizer que um arquivo perde detalhe (Codicillus, 23/12). E olhe as beiradas: o arquivo mais
+     nítido pode ter o alto da página cortado no scan.
+3. **A mesma obra em edições diferentes** (anos diferentes, páginas que não batem): edita-se **uma edição só, a que estiver
+   completa e em melhor estado**, depois de verificar cada edição (D-1128). As sete obras assim: Codicillus 1563/1572/1651; De
+   secretis 1541/1567; Testamentum 1566/1573; Opusculum de auditu kabbalistico 1578/1601; Opera ea quae 1598/1609/1617/1651 e o
+   pedaço da p. 667; Arbor scientiae gótica e 1635/1636; Técnica do discurso moderno 1953/1960.
+
+**Os avisos que ele quer** (D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando
+tem partes faltando"): leia no próprio livro (folha de rosto, índice, última página, lista de obras do autor):
+- se é parte de uma obra com vários tomos ou volumes, e se os outros estão na planilha (ex.: o vol. 3 das "Obres de Ramon Lull" diz
+  "Tom II" porque é o tomo II do "Libre de Contemplació", que ocupa os vols. 2 a 8);
+- se acaba onde o índice diz;
+- **se a numeração impressa pula, repete ou volta** — confira o livro inteiro antes de editar (`numeros_das_paginas.py`): pega a
+  página que falta nos dois arquivos e a folha repetida que a comparação entre arquivos não pega (lição de 22/12);
+- se o livro não foi terminado pelo autor: diga o porquê, se o livro diz ("Tratado de esquematologia": "Manuscrito incompleto e sem
+  revisão final. Nos originais o autor deixou anotações de temas que iria desenvolver"; vai para impressão assim mesmo, com a nota
+  no registro, D-1130);
+- folha dobrável, página em cor, folha de rosto ausente.
+
+**Nomes:** "folha de rosto" é a página do começo com o título, o autor e a editora (não é a folha branca). Ao falar com o Samuel,
+use as palavras da skill `perguntar-ao-samuel`.
+
+## 2. A saída e o registro
+
+- **Onde:** `D:\Livros para imprimir\`, criada se não existir; nunca dentro de `D:\programas\` (D-1110). Por autor e obra; os tomos
+  de um livro juntos na pasta do livro, sem subpasta; uma subpasta para cada volume (D-1109). Só criar e acrescentar; nunca apagar
+  nem substituir o que outro criou.
+- **O registro:** `D:\Livros para imprimir\registro_edicao.csv`, obrigatório (D-1110): uma linha por cópia de origem; o caminho
+  completo de origem e o gerado; as páginas na origem e no PDF; os avisos; qual arquivo foi escolhido e qual ficou de fora; o jeito
+  de cortar usado; a data.
+- **As quatro colunas da planilha** ("Situação", "Editado em", "Caminho de saída", "Observação do editor") são o registro da
+  edição, e quem edita preenche (D-1127). Desde a terceira rodada, num arquivo ao lado, `D:\Livros para imprimir\colunas_da_planilha.csv`;
+  como passar para a planilha da Biblioteca Digital, a gerente pergunta ao Samuel.
+- **Tombar não é trabalho do Editor:** o número do acervo (SB-00001) e a ficha vêm da Biblioteca Digital. **Os códigos da planilha
+  (LUL-002, MFS-012...) são só o número da linha: nunca no nome do arquivo, nunca como identidade do livro** (D-1127).
+- **Margens sim, cadernos não** (D-1111), por enquanto.
+
+## 3. O passo a passo de cada livro
+
+1. **Copiar o livro** para a pasta de rascunho da ordem e trabalhar na cópia (o disco D: é USB e lento; os livros do acervo só se
+   leem). O programa roda escondido, com a pasta de dados separada (skill `tela-do-programa`).
+2. **Olhar o livro inteiro antes**, numa folha de contato: capa, guardas, ex-libris, bolso e etiqueta da biblioteca, páginas em
+   branco, folhas dobráveis, páginas em cor, a sombra da lombada. Os avisos da seção 1.
+3. **Abrir no programa.** No livro com fundo separado, responder **Sim** a "Este livro tem fundo separado. Quer tirar o fundo?"
+   (21/12). **Comparar os filtros** na tela cheia dos filtros, em 2 ou 3 páginas típicas (texto, folha de rosto, página com cor),
+   **de perto, na letra menor** — a diferença está aí, não na página inteira de longe (21/12).
+4. **Rodar o Automático no livro todo, de uma vez**, com as etapas da receita do tipo (seção 4). Gravuras só se o livro tem figura.
+   Cadernos não.
+5. **O corte, do jeito que não perde nada** (seção 5).
+6. **Olhar cada aviso do "Para revisar" antes de processar**, abrindo cada página que ele lista, e também as da janela "Antes de
+   processar" (21/12: continuar sem abrir foi erro):
+   - capa e contracapa de pano, couro ou papelão, guardas em branco, ex-libris, bolso e etiqueta da biblioteca → **Tirar do livro**,
+     sempre em **número par**, para a folha de rosto continuar do lado da frente (no de duas páginas por folha, tirar a metade em
+     branco da folha 1);
+   - verso em branco de dentro do livro → **Deixar em branco**;
+   - capa de papel impressa é do livro: fica;
+   - página em cor (capa, título vermelho, fac-símile) → outro filtro nela (Mágico pro, Tirar o fundo), **nunca Preto e branco**,
+     que a deixa cinza ou preta;
+   - página deitada no scan → girar à mão antes ("Girar ¼", "aplicar em: só esta folha").
+7. **Processar o PDF inteiro.**
+8. **Conferir o PDF** (seção 6). Corrigir o que precisar e processar de novo.
+9. **Gravar** na pasta certa e escrever o registro e as colunas.
+10. **Escrever no diário**, na hora, tudo o que fez, com o porquê; e **cada erro ou defeito do programa com print**, o livro, a
+    página e os cliques, dizendo se é **defeito do programa** ou **efeito de uma escolha** (D-1072, D-1074; o Samuel, 23/12: "o
+    agente tem que lembrar de quando achar erros ou bugs anotar, e também tem que anotar o que ele fez").
+
+## 4. A receita de cada tipo de PDF
+
+| tipo | situação | receita |
+|---|---|---|
+| **A. Scan com o fundo separado** (42) | testado (21/12, LUL-067); terceira rodada em 23/12 | Tirar o fundo no livro todo; Endireitar; o corte da seção 5; "Margens iguais" 10/5/10/5 mm, "onde estava na página"; conferir as páginas amarelas (página que ficou amarela: Preto e branco só nela, se a letra é preta). Ainda não testados: os impressos antigos em latim do LuraDocument (15): o primeiro com cuidado, e parar. |
+| **D. Duas páginas por folha** (37) | testado (21/12, MFS-029); terceira rodada em 23/12 | Dividir (o do ScanTailor; "A 1ª folha é a capa aberta" só se for mesmo); Endireitar; o corte da seção 5; Preto e branco de fábrica, sem "Só as letras" nem limpeza; "Margens iguais"; procurar riscas da lombada. Ainda não testados: os de 150 pontos por polegada (ABBYY, 16) e os com figura (17): o primeiro de cada, e parar. |
+| **C. Já em preto e branco** (~30) | primeiro livro feito (22/12, LUL-014); espera o "posso seguir?" do Samuel | Original, sem filtro (o Preto e branco engrossa e serrilha a letra); Endireitar; corte; "Margens iguais". Procurar folha dobrável escaneada em pedaços (a "Secunda figura" do Artificium em 4 pedaços) e avisar; riscos pretos da beirada (44 páginas no Artificium). |
+| **E. Texto digitado** (24) | primeiro livro feito (22/12, MFS-010); espera o Samuel | Nenhum filtro melhora nada. Passar pelo programa transforma cada página em imagem: o texto deixa de se selecionar e o arquivo vai de 0,6 para 53 MB; o agente sugeriu copiar como está, sem as margens. Na "Origem dos grandes erros" o Samuel escolheu o digitado, com **índice novo com o número das páginas** e a **diagramação conferida** contra o impresso antes (D-1134). |
+| **B. Scan em tons** (10) | primeiro livro feito (22/12, MFS-006); espera o Samuel | Girar à mão as páginas deitadas; Preto e branco no livro e Mágico pro na capa em cores; a borda preta ajuda com a sombra da beirada, mas a capa precisa de "não cortar esta" (seção 7). Ficaram sombras em ~7% das páginas. |
+
+## 5. O corte: testar os jeitos e ficar com o que não perde nada
+
+Cada jeito de cortar já deu um defeito:
+- **"Cortar seguindo o conteúdo (como o ScanTailor)"** apagou o número da página sozinho no pé (Versos Áureos: 9 páginas sem e 1
+  cortado) e o cabeçalho perto da sombra do alto (Análise Dialéctica: 6 páginas) — 22/12. A causa está sendo investigada
+  (`relatorios/investigacao-corte-2026-12-23/`).
+- **O corte de sempre** cortou o fim de uma legenda e deixou maiores as páginas quase vazias (21/12).
+- **Sem corte, só "Margens iguais"**: a moldura e a sombra da beirada podem ficar.
+
+**Por isso, em cada livro** (o Samuel, 23/12: "ele tenta os dois jeitos para ver se apaga e usa o que não apaga, também tem a opção
+de não usar o corte de conteudo né e só usar o margens iguais?"): teste os jeitos; em cada um, confira contra o original as páginas
+com número no pé, com cabeçalho, com legenda, e as beiradas; use o que não apaga nada e não deixa sujeira. Se nenhum servir no livro
+todo, use um e acerte à mão as páginas que precisarem (ferramenta Cortar, arrastando as alças, sem deixar a página maior que as
+outras). Anote no registro qual jeito usou.
+
+## 6. Conferir o PDF antes de dar o livro como pronto
+
+1. O número de páginas = as do livro menos as tiradas.
+2. Todas as páginas do mesmo tamanho (a fac-símile pode ser maior); página maior = corte que não cortou; a página que estava deitada
+   e a capa costumam sair de outro tamanho (Análise Dialéctica, p. 50 e 102).
+3. A cor do papel de cada página (`conferir_pdf.py`): nenhuma amarela ou cinza.
+4. Riscas pretas compridas (`riscas.py`): a sombra da lombada ou da beirada que ficou.
+5. A folha de contato do PDF inteiro, olhada página por página.
+6. O número da página e o cabeçalho presentes onde estão no original.
+7. A folha dobrável sem repetir (saiu duas vezes num livro de 22/12).
+8. A capa com a cor certa, sem cunhas brancas nas beiradas.
+9. Pelo menos 2 páginas lado a lado com o original, de longe e de perto (`legibilidade.py`); no primeiro livro de um tipo ou grupo
+   novo, 4 a 6 (texto, nota de rodapé, folha de rosto, figura, página escura), com "nada perdido" ou o que se perdeu.
+10. **Abrir cada imagem** antes de dizer que está bom (skill `conferir-testes-visuais`).
+
+## 7. Os erros que já aconteceram (não repetir)
+
+- Confiar que o "Tirar o fundo" tirou de todas as páginas: duas saíram amarelas sem aviso no "Para revisar" (21/12).
+- Continuar na janela "Antes de processar" sem abrir as páginas listadas (21/12).
+- A opção "Achar a página dentro da borda preta do scanner" vale para o livro todo e pintou de branco o fundo escuro da capa; o
+  "Pular esta" não protegeu. A capa precisa de "não cortar esta" na ferramenta Cortar (22/12).
+- Achar que o corte tirou toda a sombra: sobrou em 16 páginas (Análise Dialéctica) e em 44 com riscos pretos (Artificium).
+- Esperar o antes e depois da janela do Automático: pode levar minutos; a tela cheia dos filtros é mais rápida para comparar.
+- Escolher o filtro pela página inteira de longe.
+- Dar o livro por bom olhando 4 a 6 páginas: o conferente das 412 páginas achou 7 erros que quem editou não viu ("nada perdido") —
+  o número da página e o cabeçalho sumidos, riscos da beirada, a figura dobrável duas vezes, a capa com outra cor e maior, páginas de
+  outro tamanho, sombra.
+- Sugerir o arquivo errado por não olhar a resolução de verdade: o conferente dos 23 livros achou que o LUL-006 era o de menor
+  resolução, não o maior (Arbor scientiae).
+- Dar uma escolha ao Samuel sem a alternativa.
+
+## 8. Quem confere
+
+- **Quem edita não confere o próprio trabalho como prova final.** Depois de cada rodada, um conferente separado olha **todas as
+  páginas** de cada livro, cada uma ao lado do original, e anota cada erro com print (D-1120). Ele só lê; não conserta.
+- **Um conferente por livro**, e a gerente anota os tokens que cada um gastou, tirados do aviso de fim do agente (o Samuel, 23/12:
+  "quero que ele anote quantos tokens gastou para analisar cada livro", D-1135).
+- As escolhas de arquivo também se conferem por outro agente, de outro jeito (o conferente dos 23 livros achou 4 furos em 22/12).
+
+## 9. Quando parar e perguntar ao Samuel
+
+- A escolha entre arquivos do mesmo livro e entre edições da mesma obra (seção 1).
+- O primeiro livro de um tipo ou grupo ainda não testado: edite com cuidado, mostre 4 a 6 páginas lado a lado e pergunte "Posso
+  seguir com os outros deste tipo assim?".
+- Qualquer coisa que a ordem não responde (D-1017). A pergunta vai pronta, no jeito da skill `perguntar-ao-samuel`, com print.
+
+## 10. O que ainda não se sabe
+
+- Por que o corte "seguindo o conteúdo" apaga o número e o cabeçalho (investigação aberta em 23/12).
+- Se as receitas valem para os grupos não testados (latim do LuraDocument; 150 pontos; com figura).
+- O que fazer com os livros dos tipos C, E e B (esperam o Samuel).
+- Como passar as quatro colunas para a planilha da Biblioteca Digital.
+- Como imprimir: os cadernos ficaram para depois (D-1111).
+- Carimbos e números a lápis da biblioteca em páginas impressas: hoje ficam (não é perda de conteúdo e tirar pode apagar letra);
+  ideia para o Samuel decidir.
+
+## De onde veio
+
+- Primeira rodada: `.claude/worktrees/edicao-lulio-mario/relatorios/edicao-lulio-mario-2026-12-21/` (`notas-para-a-skill.md`,
+  `diario.md`, `tipos-de-pdf.md`, `estudo.md`).
+- Segunda rodada: `.claude/worktrees/edicao-livros/relatorios/edicao-livros-2026-12-22/` (`ONDE-PAREI.md`, `diario.md`).
+- Conferentes: `.claude/worktrees/conferencia-tres-livros/relatorios/conferencia-tres-livros-2026-12-22/erros.md` e
+  `.claude/worktrees/conferencia-pares/relatorios/conferencia-pares-2026-12-22/ONDE-PAREI.md`.
+- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, no Livro de decisões.
