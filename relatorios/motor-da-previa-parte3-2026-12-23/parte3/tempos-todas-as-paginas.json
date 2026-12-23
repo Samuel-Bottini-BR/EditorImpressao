@@ -1,0 +1,15 @@
+{
+ "livro": "Na escola de Jesus (cópia), 199 páginas",
+ "1. aberta: todas as figurinhas à vista com desenho (s)": 4.23,
+ "2. aberta: todas à vista como saem no PDF (s, do clique)": 13.46,
+ "   quantas à vista": 49,
+ "3. rolada até o fim: todas à vista com desenho (s)": 1.11,
+ "4. rolada até o fim: todas à vista como saem no PDF (s, da rolagem)": 25.07,
+ "   páginas à vista no fim": [
+  196,
+  197,
+  198
+ ],
+ "5. reaberto, \"ver todas\": todas à vista como saem no PDF, do disco (s)": 11.31,
+ "memória máxima do processo (MB)": 1173
+}

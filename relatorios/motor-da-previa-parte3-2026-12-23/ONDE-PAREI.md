@@ -28,7 +28,7 @@ Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, 
   leitura. Em cada uma o programa desenha de novo, mostra a página do PDF e segue, sem caixa na tela; nada fica pela
   metade. O disco cheio de verdade não deu para provar (pede uma unidade pequena criada com licença de
   administrador): ressalva; só a lógica em volta, com peça de mentira, declarada no teste.
-- [ ] 7. Medir depois e tirar o código sem uso.
+- [x] 7. Medir depois e tirar o código sem uso (abaixo, "Item 7").
 - [ ] 8. Conferir tudo e entregar.
 
 ## Arquivos que vou mexer
@@ -277,6 +277,57 @@ falham**, todos porque cobram o jeito de antes, que esta ordem manda mudar:
 O que cada um protegia continua protegido pelo programa novo: a página movida sai como no PDF (as provas novas
 `test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[mover]` e `..._figurinha_de_todas_as_paginas_...[mover-*]`
 cobram, ponto por ponto); as folhas perto do que a pessoa olha vêm primeiro (agora as que estão na tela).
+
+### Item 7: medir depois (23/12/2026, noite) e o código sem uso
+
+**Como:** do mesmo jeito dos relatórios antigos, só o "depois" (D-1126): a página grande com o programa de
+`parte1/medir.py` (o da primeira parte: livro das 32 páginas do gabarito, seis páginas, do clique até a página
+aparecer), a memória com o mesmo programa, e "Todas as páginas" com `parte3/medir_todas.py` (programa de verdade
+escondido, cópia do "Na escola de Jesus", Mágico pro nas páginas 12 e 13). **O PC estava carregado: outros agentes
+rodavam ao mesmo tempo (uns 20 processos de Python)**, então os números são mais altos que os de 12/12 em todo lugar.
+Para separar o peso do PC do efeito desta mudança, rodei na mesma hora a mesma medida com a guarda no disco e o adiantar
+da anterior desligados (`parte3/medir_sem_disco.py`, só diagnóstico): deu o mesmo (tabela). Nessa medida a janela fica
+escondida, sem miniaturas: ela mede só a página grande.
+
+| do clique até a página grande aparecer (mediana de 6 páginas, s) | parte 1 (12/12, PC parado) | hoje, 1ª | 2ª | desligados disco e anterior | 3ª |
+|---|---|---|---|---|---|
+| ir para uma página longe | 0,43 | 0,42 | 0,56 | 0,63 | 0,54 |
+| trocar para Preto e branco | 2,01 | 2,65 | 2,46 | 2,37 | 2,39 |
+| trocar para Melhorar | 1,85 | 2,18 | 3,07 | 2,64 | 2,46 |
+| trocar para Mágico pro | 1,87 | 2,72 | 2,77 | 2,75 | 2,40 |
+| soltar a régua | 1,87 | 2,80 | 2,76 | 2,57 | 2,46 |
+| desfazer a régua | 0,03 | 0,03 | 0,04 | 0,03 | 0,03 |
+| girar (a página pronta chega) | 2,21 | 2,88 | 3,56 | 3,42 | 3,03 |
+| desfazer o girar | 1,86 | 2,60 | 2,56 | 2,87 | 2,45 |
+| passar para a seguinte (já adiantada) | 0,01 | 0,01 | 0,02 | 0,01 | 0,01 |
+| voltar | 0,01 | 0,01 | 0,02 | 0,02 | 0,02 |
+
+**Memória máxima** (passando pelas 32 páginas, cada uma num filtro): 2.678 MB; na primeira parte, 2.678 a 2.694 MB.
+Igual. "Todas as páginas" no "Na escola de Jesus": 1.173 MB.
+
+**"Todas as páginas" e as miniaturas com filtro** (`parte3/tempos-todas-as-paginas.json`; 49 figurinhas à vista, com
+a folga de uma tela):
+
+| o que | antes | depois |
+|---|---|---|
+| aberta pelo "escolher páginas...": todas as figurinhas à vista com desenho | mais de 3 minutos e não terminava (as além da 120ª nunca chegavam; teste do Samuel, 21/12); para as primeiras 49, **sem número de antes** | 4,2 s (5,0 na primeira rodada) |
+| aberta: as 49 à vista como saem no PDF (com o filtro) | **sem número de antes** (não existia) | 13,5 s (16,1) |
+| rolada até o fim: todas à vista com desenho | nunca (cinza para sempre) | 1,1 s (1,6) |
+| rolada até o fim: todas à vista como saem no PDF | sem número de antes | 25,1 s (37,6) |
+| fechado e reaberto, "ver todas": todas à vista como saem no PDF, tiradas do disco | sem número de antes | 11,3 s (15,8) |
+
+**O código sem uso que saiu** (busca no programa, nos testes e nos scripts): `TelaConferir._pagina_sai_movida` e
+`TelaConferir._pagina_da_previa` (só o caminho antigo da miniatura da página movida os usava), a segunda redução
+(`limitar_altura`) em `TiraMiniaturas.definir_como_sai` e o pedido da miniatura "no tamanho da tela" (a miniatura
+passou ao motor). `TelaConferir._acertar_as_miniaturas_movidas` virou `_acertar_as_miniaturas` (todas as páginas); o
+teste antigo que a chama pelo nome é um dos três da pergunta respondida (D-1137). A "marca do tamanho"
+(`_Pedido.no_tamanho_da_tela`) fica: o lado do antes do "antes / depois" ainda a usa.
+
+### Item 6: os testes ao redor depois do disco e das vizinhas (no PC, um arquivo por vez)
+
+`parte3/testes-antigos-item6.txt`: 36 arquivos. Falham só os três já respondidos (D-1137) e
+`tests/test_decisoes_desinstalar_pasta.py` (5 testes: "o comando cita o disco C:"), que **falha igual no código de
+partida** (rodei lá: 5 falham): não é desta mudança (vai para "Ideias e bugs").
 
 ## Perguntas para o Samuel
 
