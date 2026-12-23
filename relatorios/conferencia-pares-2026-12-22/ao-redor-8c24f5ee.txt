@@ -1,0 +1,47 @@
+# Testes afetados e o que está ao redor
+
+Versão: 8c24f5eedda215015502dd4e751978777fc300a4 (partida 1fc5a6ae99b5ca9667ad44c1f0335e1c859104df)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/conferencia-pares-2026-12-22/ONDE-PAREI.md
+- relatorios/conferencia-pares-2026-12-22/furos.html
+- relatorios/conferencia-pares-2026-12-22/furos.md
+- relatorios/conferencia-pares-2026-12-22/prints/furo-11-arbor-resolucao.png
+- relatorios/conferencia-pares-2026-12-22/prints/furo-12-de-secretis-roda-desenhada-a-mao.png
+- relatorios/conferencia-pares-2026-12-22/prints/furo-19-convite-folhas-repetidas.png
+- relatorios/conferencia-pares-2026-12-22/prints/furo-20-simbolica-folha-repetida.png
+- relatorios/conferencia-pares-2026-12-22/programas/comparar_texto.py
+- relatorios/conferencia-pares-2026-12-22/programas/ficha.py
+- relatorios/conferencia-pares-2026-12-22/programas/folha.py
+- relatorios/conferencia-pares-2026-12-22/programas/iguais.py
+- relatorios/conferencia-pares-2026-12-22/programas/numeracao.py
+- relatorios/conferencia-pares-2026-12-22/programas/numeros_da_faixa.py
+- relatorios/conferencia-pares-2026-12-22/programas/parecidas.py
+- relatorios/conferencia-pares-2026-12-22/programas/pontas.py
+- relatorios/conferencia-pares-2026-12-22/programas/prova.py
+- relatorios/conferencia-pares-2026-12-22/programas/recorte_nativo.py
+- relatorios/conferencia-pares-2026-12-22/programas/resolucao.py
+- relatorios/conferencia-pares-2026-12-22/programas/texto.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/conferencia-pares-2026-12-22/programas/ficha.py::(no corpo do arquivo, linha 16)
+- relatorios/conferencia-pares-2026-12-22/programas/folha.py::(no corpo do arquivo, linha 62)
+- relatorios/conferencia-pares-2026-12-22/programas/folha.py::main
+- relatorios/conferencia-pares-2026-12-22/programas/iguais.py::(no corpo do arquivo, linha 8)
+- relatorios/conferencia-pares-2026-12-22/programas/numeracao.py::(no corpo do arquivo, linha 75)
+- relatorios/conferencia-pares-2026-12-22/programas/numeracao.py::(no corpo do arquivo, linha 76)
+- relatorios/conferencia-pares-2026-12-22/programas/numeracao.py::(no corpo do arquivo, linha 85)
+- relatorios/conferencia-pares-2026-12-22/programas/numeracao.py::(no corpo do arquivo, linha 86)
+- relatorios/conferencia-pares-2026-12-22/programas/numeracao.py::candidatos
+- relatorios/conferencia-pares-2026-12-22/programas/numeros_da_faixa.py::(no corpo do arquivo, linha 9)
+- relatorios/conferencia-pares-2026-12-22/programas/parecidas.py::(no corpo do arquivo, linha 14)
+- relatorios/conferencia-pares-2026-12-22/programas/parecidas.py::(no corpo do arquivo, linha 17)
+- relatorios/conferencia-pares-2026-12-22/programas/pontas.py::(no corpo do arquivo, linha 13)
+- relatorios/conferencia-pares-2026-12-22/programas/pontas.py::(no corpo do arquivo, linha 14)
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
