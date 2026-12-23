@@ -31,6 +31,7 @@ from core.pipeline import (
     faixa_da_sobra,
     impressao_da_pagina,
     medir_o_desentortar,
+    miniatura_como_no_pdf,
     pagina_com_o_filtro,
     o_tamanho_do_livro_de_agora,
     processar,
@@ -48,6 +49,9 @@ from registro import registrar_erro
 PRIORIDADE_DA_VEZ = 2
 PRIORIDADE_DOS_CARTOES = 1
 PRIORIDADE_ADIANTADA = 0
+# As miniaturas da tira e de "Todas as paginas" (terceira parte do motor da previa, 23/12/2026): por ultimo, uma por
+# vez, e so com nada mais andando ("a pagina grande passa sempre na frente", D-1043; ordem da terceira parte).
+PRIORIDADE_DAS_MINIATURAS = -1
 
 # A resolucao em que a pagina grande e MOSTRADA: a imagem do PDF, diminuida (uma
 # A4 fica com ~1290 pontos de altura, mais que a area da pagina numa tela comum;
@@ -927,14 +931,24 @@ class _Pedido:
     segunda parte do motor, 15/12/2026, resposta 2 da gerente): True = a copia com o
     filtro desenhada direto em `dpi`, como antes do motor. Quem pede assim, e por
     que: o lado do antes do "antes / depois" (a pagina no Original, sem filtro de
-    proposito; a ordem manda deixar como esta) e a miniatura da pagina movida (a
-    terceira parte do plano a leva ao motor; ai ela deixa de usar a marca). Todos
-    os outros pedidos sao do motor."""
+    proposito; a ordem manda deixar como esta). Todos os outros pedidos sao do motor
+    (a miniatura da pagina movida deixou de usar a marca na terceira parte do motor,
+    23/12/2026: virou MINIATURA).
 
-    PAGINA, COM_FILTRO, RECORTE, FOLHA = "pagina", "com_filtro", "recorte", "folha"
+    MINIATURA (terceira parte, 23/12/2026): a miniatura da tira e de "Todas as
+    paginas" da pagina como esta, numa fotografia (nada do que o desenho anota vai
+    para a pagina de verdade: revisao de 10/11, M3), desenhada pelo motor e posta
+    no lugar dela como no PDF (core/pipeline.miniatura_como_no_pdf): `altura`
+    (pontos), `assinatura` (o lugar dela na folha, dito pela tela) e `conta` (a
+    conta das margens iguais da tela). `dpi` fica 0: nao e uma resolucao de tela.
+    `pronta_na_memoria`: a pagina grande de tamanho real dela, se ja estava na
+    memoria na hora de comecar (ai nada e desenhado: so composto e diminuido)."""
+
+    PAGINA, COM_FILTRO, RECORTE, FOLHA, MINIATURA = "pagina", "com_filtro", "recorte", "folha", "miniatura"
 
     __slots__ = ("chave", "tipo", "indice", "dpi", "filtro", "rotacao", "prioridade", "vez", "foto",
-                 "impressao", "guardados", "valendo", "no_tamanho_da_tela")
+                 "impressao", "guardados", "valendo", "no_tamanho_da_tela", "altura", "assinatura", "conta",
+                 "pronta_na_memoria")
 
     def __init__(self, chave: str, tipo: str, indice: int, dpi: int,
                  prioridade: int = PRIORIDADE_DA_VEZ, filtro: str | None = None,
@@ -947,11 +961,14 @@ class _Pedido:
         self.impressao: str | None = None
         self.guardados: Guardados | None = None
         self.valendo = True                      # False: a pagina mudou depois (invalidar)
+        self.altura, self.assinatura, self.conta = 0, "", None      # so da MINIATURA
+        self.pronta_na_memoria: np.ndarray | None = None
 
     @property
     def do_motor(self) -> bool:
         """A pagina com o filtro, desenhada na resolucao do PDF e diminuida (ver acima)."""
-        return self.tipo in (_Pedido.PAGINA, _Pedido.COM_FILTRO) and not self.no_tamanho_da_tela
+        return (self.tipo in (_Pedido.PAGINA, _Pedido.COM_FILTRO, _Pedido.MINIATURA)
+                and not self.no_tamanho_da_tela)
 
 
 class _Desenho:
@@ -1032,6 +1049,8 @@ class _TarefaPrevia(QRunnable):
                 return _Desenho(self._folha_crua(doc, pedido.rotacao))
             projeto = self.projeto if pedido.foto is None else pedido.foto.projeto
             pagina = projeto.paginas[self.indice_pagina]
+            if pedido.tipo == _Pedido.MINIATURA:
+                return _Desenho(self._miniatura(doc, projeto, pagina, pedido))
             if pedido.tipo == _Pedido.COM_FILTRO:
                 # uma copia da pagina com outro filtro: nada do que o desenho
                 # anota vale para a pagina. Do motor: na resolucao do PDF, com os
@@ -1051,6 +1070,18 @@ class _TarefaPrevia(QRunnable):
         if self.dpi_do_desenho == self.dpi:
             return _Desenho(img, deixou=anotado.deixou)
         return _Desenho(diminuir(img, self.dpi_do_desenho, self.dpi), img, anotado.deixou)
+
+    def _miniatura(self, doc, projeto: Projeto, pagina: ConfigPagina, pedido: _Pedido) -> np.ndarray:
+        """A miniatura da pagina (terceira parte do motor, 23/12/2026): a pagina pronta, a mesma do PDF - a grande de
+        tamanho real, se veio da memoria, ou desenhada aqui pelo motor na resolucao do PDF (renderizar_pagina ->
+        core/pipeline._desenhar_a_pagina) -, posta no lugar dela e diminuida uma vez
+        (core/pipeline.miniatura_como_no_pdf). Desenha numa fotografia da pagina: o que o desenho anota fica nela.
+        Desiste entre um passo e outro se ninguem a quer mais (a pagina saiu da vista, ou mudou)."""
+        img = pedido.pronta_na_memoria
+        if img is None:
+            with usando(None, lambda: pedido.valendo):
+                img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
+        return miniatura_como_no_pdf(img, projeto, pagina, pedido.altura, pedido.conta)
 
     def _para_recorte(self, doc, projeto: Projeto, pagina: ConfigPagina) -> np.ndarray:
         """Girada e dividida, mas nunca cortada - o que a aba Bordas mostra
@@ -1274,9 +1305,9 @@ class GerenciadorPrevias(QObject):
         paginas longe da da vez (as vizinhas ficam: sao as adiantadas), e as
         paginas com outro filtro (os cartoes, as figurinhas, a tela cheia e o
         "comparar") de qualquer outra pagina: so as da vez estao a vista (segunda
-        parte do motor, item 4: "largados quando a pessoa troca de pagina"). A
-        miniatura da pagina movida (a marca do tamanho) fica: e de outra pagina de
-        proposito."""
+        parte do motor, item 4: "largados quando a pessoa troca de pagina"). As
+        miniaturas ficam: elas sao largadas quando saem da vista
+        (largar_miniaturas), nao quando a pagina da vez muda."""
         if pedido.tipo == _Pedido.PAGINA:
             return abs(pedido.indice - indice) > PAGINAS_ADIANTADAS
         return pedido.tipo == _Pedido.COM_FILTRO and pedido.do_motor and pedido.indice != indice
@@ -1470,6 +1501,8 @@ class GerenciadorPrevias(QObject):
             return self.chave_com_filtro(pedido.indice, pedido.dpi, pedido.filtro, pedido.no_tamanho_da_tela)
         if pedido.tipo == _Pedido.RECORTE:
             return self.chave_para_recorte(pedido.indice, pedido.dpi)
+        if pedido.tipo == _Pedido.MINIATURA:
+            return self.chave_da_miniatura(pedido.indice, pedido.altura, pedido.assinatura)
         return pedido.chave                    # a folha crua: o giro esta no pedido
 
     def _fotografar(self, pedido: _Pedido) -> bool:
@@ -1488,7 +1521,11 @@ class GerenciadorPrevias(QObject):
         self._pedidas[chave] = pedido
         pedido.foto = Fotografia(self.projeto, pedido.indice)
         pedido.impressao = self._impressao(pedido.indice)
-        if pedido.do_motor and pedido.indice == self._pagina_da_vez:
+        if pedido.tipo == _Pedido.MINIATURA:
+            # a pagina grande deste estado ja esta pronta: so compor e diminuir (nada e desenhado)
+            pedido.pronta_na_memoria = self._em_tamanho_real.get(
+                self._de_verdade(self.chave(pedido.indice, self.dpi_da_tela)))
+        elif pedido.do_motor and pedido.indice == self._pagina_da_vez:
             pedido.guardados = self._guardados
         return True
 
@@ -1514,6 +1551,13 @@ class GerenciadorPrevias(QObject):
         tela. O de antes de uma mudanca (invalidar) e jogado fora (D4,
         06/10/2026)."""
         if not self._acabou(pedido):
+            self._andar_com_a_fila()
+            return
+        if pedido.tipo == _Pedido.MINIATURA:
+            # a miniatura e de uma fotografia (nada vai para a pagina) e fica com quem a mostra (a tira, que a da
+            # tambem a grade): aqui so se avisa
+            self._chegou = pedido
+            self.pronta.emit(chave, desenho.imagem)
             self._andar_com_a_fila()
             return
         depois = chave
@@ -1644,6 +1688,37 @@ class GerenciadorPrevias(QObject):
         outro filtro) esta pedido ou sendo feito? (a bolinha da pagina enquanto os
         cartoes nao chegam, D-1046)"""
         return any(p.indice == indice and p.dpi == dpi and p.do_motor for p in self._pedidas.values())
+
+    # as miniaturas da tira e de "Todas as paginas" (terceira parte do motor, 23/12/2026)
+
+    def chave_da_miniatura(self, indice: int, altura: int, assinatura: str = "") -> str:
+        """A miniatura da pagina `indice` como ela esta agora, com `altura` pontos: a impressao digital da pagina
+        (a mesma da pagina grande) e o lugar dela na folha (`assinatura`, dito pela tela: o mover, a folha escolhida,
+        as margens). Mudou qualquer coisa que muda a miniatura, a chave e outra."""
+        return f"{indice}:miniatura:{int(altura)}:{self.chave(indice, self.dpi_da_tela)}:{assinatura}"
+
+    def pedir_miniatura(self, indice: int, altura: int, assinatura: str = "", conta_das_margens=None) -> str:
+        """Poe na fila a miniatura da pagina `indice` (a pagina do PDF, posta no lugar dela e diminuida a `altura`
+        pontos), por ultimo (PRIORIDADE_DAS_MINIATURAS: so com nada mais andando, uma por vez). Devolve a chave; o
+        sinal `pronta` avisa quando chegar (pedido_de(chave).tipo == MINIATURA). Quem guarda a imagem e quem a
+        mostra (a tira): aqui nada fica. Ja pedida: nada muda (a ordem e a da primeira vez)."""
+        chave = self.chave_da_miniatura(indice, altura, assinatura)
+        if 0 <= indice < len(self.projeto.paginas) and chave not in self._pedidas:
+            pedido = _Pedido(chave, _Pedido.MINIATURA, indice, 0, PRIORIDADE_DAS_MINIATURAS)
+            pedido.altura, pedido.assinatura, pedido.conta = int(altura), assinatura, conta_das_margens
+            self._por_na_fila(pedido)
+        return chave
+
+    def largar_miniaturas(self, manter) -> None:
+        """As miniaturas das paginas que nao estao em `manter` (as que sairam da vista) saem da fila; a que esta
+        sendo desenhada para no proximo passo (ordem da terceira parte: "A página que sai da vista é largada da
+        fila")."""
+        manter = set(manter)
+        for pedido in [p for p in self._fila if p.tipo == _Pedido.MINIATURA and p.indice not in manter]:
+            self._largar(pedido)
+        for pedido in self._andando:
+            if pedido.tipo == _Pedido.MINIATURA and pedido.indice not in manter:
+                self._nao_vale_mais(pedido)
 
     # a imagem para ajustar o recorte (aba Bordas)
 

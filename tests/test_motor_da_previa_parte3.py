@@ -338,3 +338,82 @@ def test_d1048_o_pdf_nunca_e_feito_da_pagina_guardada_no_disco(janela, pdf, tmp_
 
     monkeypatch.setattr(paginas_guardadas, "ler", nao_pode)
     assert len(_no_pdf(tela, tmp_path, monkeypatch)) == 3
+
+
+# --- 5. a peça do disco (core/paginas_guardadas.py), sozinha -------------------------------------------------------
+
+@pytest.fixture
+def desenho_de_verdade(pdf):  # noqa: F811
+    """A página 1 do livro de teste desenhada pelo motor (a mesma imagem do PDF) e o que o desenho anotou nela."""
+    from core import motor_da_pagina
+    from tests.test_motor_da_previa import _projeto
+
+    projeto = _projeto(pdf, MAGICO_PRO)
+    pagina, folha = projeto.paginas[0], projeto.folhas[0]
+    doc = P.abrir_pdf(pdf)
+    try:
+        with motor_da_pagina.anotando(pagina, folha) as anotado:
+            img, _ = P.renderizar_pagina(doc, projeto, pagina, dpi=projeto.qualidade_dpi)
+    finally:
+        doc.close()
+    return projeto, img, anotado.deixou
+
+
+def test_d065_a_pagina_tirada_do_disco_e_identica_a_desenhada(desenho_de_verdade):
+    """A página guardada volta idêntica, ponto por ponto, com o que o desenho anotou."""
+    from core import paginas_guardadas as G
+
+    projeto, img, deixou = desenho_de_verdade
+    impressao = P.impressao_da_pagina(projeto, projeto.paginas[0])
+    pasta = G.pasta_do_livro("livro de teste")
+    assert G.gravar(pasta, impressao, img, deixou)
+    lida = G.ler(pasta, impressao)
+    assert lida is not None and np.array_equal(lida.imagem, img) and lida.imagem.dtype == img.dtype
+    assert vars(lida.deixou._pagina) == vars(deixou._pagina)
+    assert G.ler(pasta, impressao + "outra") is None, "outra impressão digital usou o guardado"
+
+
+def test_d065_outra_versao_do_programa_nao_usa_o_guardado(desenho_de_verdade, monkeypatch):
+    """A página guardada por outra versão do programa não é usada (a marca do programa entra no nome e no cabeçalho)."""
+    from core import paginas_guardadas as G
+
+    projeto, img, deixou = desenho_de_verdade
+    impressao = P.impressao_da_pagina(projeto, projeto.paginas[0])
+    pasta = G.pasta_do_livro("livro de teste")
+    assert G.gravar(pasta, impressao, img, deixou)
+    monkeypatch.setattr(G, "_MARCA_DO_PROGRAMA", G.marca_do_programa() + ";outra")
+    assert G.ler(pasta, impressao) is None
+
+
+def test_d065_no_codigo_a_marca_do_programa_muda_com_o_codigo_que_desenha():
+    """Rodando pelo código, a marca leva a soma de core/ e modelos.py: um filtro mudado sem mudar o número da versão
+    não usa as páginas guardadas antes."""
+    from core import paginas_guardadas as G
+
+    assert "versao=" in G.marca_do_programa() and "codigo=" in G.marca_do_programa()
+
+
+def test_d065_o_limite_tira_as_mais_antigas_primeiro(desenho_de_verdade, tmp_path, monkeypatch):
+    """Passando do limite (de todos os livros juntos), saem as páginas usadas há mais tempo; ler uma página conta
+    como usar."""
+    import os
+
+    from core import paginas_guardadas as G
+
+    monkeypatch.setattr(G, "raiz", lambda: tmp_path / "paginas-prontas")      # só as páginas deste teste
+
+    projeto, img, deixou = desenho_de_verdade
+    pequena = cv2.resize(img, (img.shape[1] // 4, img.shape[0] // 4), interpolation=cv2.INTER_AREA)
+    guardadas = []
+    for n, livro in enumerate(["livro A", "livro A", "livro B", "livro B"]):
+        pasta = G.pasta_do_livro(livro)
+        assert G.gravar(pasta, f"pagina {n}", pequena, None)
+        arquivo = G._arquivo(pasta, f"pagina {n}")
+        os.utime(arquivo, (1_000_000 + n * 10, 1_000_000 + n * 10))      # a 0 é a mais antiga
+        guardadas.append((pasta, f"pagina {n}", arquivo))
+    assert G.ler(*guardadas[0][:2]) is not None              # a 0 foi usada agora: passa a ser a mais nova
+    tamanho = guardadas[0][2].stat().st_size
+    sobrou = G.enxugar(limite=2 * tamanho + tamanho // 2)
+    ficaram = [n for n, (_p, _i, arquivo) in enumerate(guardadas) if arquivo.exists()]
+    assert ficaram == [0, 3], f"ficaram as páginas {ficaram}"
+    assert sobrou <= 2 * tamanho + tamanho // 2

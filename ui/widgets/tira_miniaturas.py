@@ -1,7 +1,12 @@
 """A tira de miniaturas do rodape da tela de conferir.
 
-As miniaturas são geradas em segundo plano e bem pequenas (~90 px). Enquanto
-não chegam, o quadro fica cinza com o número - a tela nunca espera por elas.
+As miniaturas são geradas em segundo plano. Primeiro chega a folha como veio no
+PDF, bem pequena (~62 px), para todas as folhas; enquanto não chega, o quadro
+fica cinza com o número - a tela nunca espera por elas. Depois, cada página À
+VISTA (indices_a_vista) é trocada pela página como sai no PDF, que a tela pede
+ao motor da prévia e põe aqui (definir_como_sai; terceira parte do motor,
+23/12/2026: ui/tela_conferir._acertar_as_miniaturas). A tira avisa quando o que
+está à vista muda (vista_mudou: rolou, mudou de tamanho, apareceu).
 
 Girar a folha (D2 do verificador, 06/10/2026): a tira guarda a folha como
 veio no PDF (uma imagem minuscula por folha) e mostra cada uma no giro dela
@@ -322,6 +327,8 @@ class TiraMiniaturas(QWidget):
     # D-615: arrastou a miniatura `origem` e soltou no vão `destino` (0 = antes
     # da primeira; quantidade = depois da última). Quem muda o livro é a tela.
     mover_pedido = Signal(int, int)
+    # terceira parte do motor: o que está à vista mudou (rolou, mudou de tamanho, apareceu)
+    vista_mudou = Signal()
 
     def __init__(self, titulo: str, parent=None) -> None:
         """Monta a area de rolagem vazia; os quadros so aparecem em `montar`."""
@@ -386,6 +393,8 @@ class TiraMiniaturas(QWidget):
         self.linha.setSpacing(ESPACO_ENTRE_OS_QUADROS)
         self.rolagem.setWidget(interno)
         fora.addWidget(self.rolagem)
+        self.rolagem.horizontalScrollBar().valueChanged.connect(lambda _v: self.vista_mudou.emit())
+        self.rolagem.verticalScrollBar().valueChanged.connect(lambda _v: self.vista_mudou.emit())
 
         # D-615 (04/11/2026): arrastar uma miniatura muda a página de lugar. A
         # linha azul (fora da grade, por cima dos quadros) mostra o vão onde
@@ -870,9 +879,11 @@ class TiraMiniaturas(QWidget):
                 self._miniaturas[indice].definir_imagem(metade)
 
     def definir_como_sai(self, indice: int, chave: str = "", img: np.ndarray | None = None) -> bool:
-        """Etapa 9b-2 (D-547): a miniatura `indice` passa a mostrar `img` (a
-        página como sai no PDF, já movida); `img` None volta à folha crua.
-        `chave` diz de que estado é a imagem: a mesma chave não redesenha.
+        """Etapa 9b-2 (D-547) e terceira parte do motor da prévia (23/12/2026):
+        a miniatura `indice` passa a mostrar `img` (a página como sai no PDF,
+        do motor, já no tamanho dela: guardada como veio, sem reduzir de novo -
+        a tira só a encaixa no quadrinho ao pintar); `img` None volta à folha
+        crua. `chave` diz de que estado é a imagem: a mesma chave não redesenha.
         Devolve True se a miniatura mudou."""
         if not 0 <= indice < len(self._miniaturas):
             return False
@@ -885,12 +896,33 @@ class TiraMiniaturas(QWidget):
             return True
         if self._como_sai.get(indice, ("",))[0] == chave and chave:
             return False
-        from core.pdf_io import limitar_altura
-
-        pequena = limitar_altura(img, ALTURA_GUARDADA * 2)
-        self._como_sai[indice] = (chave, pequena)
-        self._miniaturas[indice].definir_imagem(pequena)
+        self._como_sai[indice] = (chave, img)
+        self._miniaturas[indice].definir_imagem(img)
         return True
+
+    def indices_a_vista(self) -> list[int]:
+        """Os quadros que estão à vista na tira, e os de mais uma tira de cada
+        lado (para a rolagem não mostrar cinza). Nenhum se a tira não está na
+        tela (fechada pela seta, ou a janela escondida). Barato: só geometria."""
+        if not self.isVisible() or not self._miniaturas:
+            return []
+        janela = self.rolagem.viewport()
+        de_dentro = self.rolagem.widget()
+        canto = de_dentro.mapFrom(janela, janela.rect().topLeft())
+        area = janela.rect().translated(canto)
+        if self.vertical:
+            area = area.adjusted(0, -area.height(), 0, area.height())
+        else:
+            area = area.adjusted(-area.width(), 0, area.width(), 0)
+        return [i for i, mini in enumerate(self._miniaturas) if mini.geometry().intersects(area)]
+
+    def resizeEvent(self, evento) -> None:  # noqa: N802 - nome do Qt
+        super().resizeEvent(evento)
+        self.vista_mudou.emit()
+
+    def showEvent(self, evento) -> None:  # noqa: N802 - nome do Qt
+        super().showEvent(evento)
+        self.vista_mudou.emit()
 
     def definir_giros(self, giros: dict[int, int]) -> int:
         """O giro de cada folha (indice da folha -> 0/90/180/270). Redesenha

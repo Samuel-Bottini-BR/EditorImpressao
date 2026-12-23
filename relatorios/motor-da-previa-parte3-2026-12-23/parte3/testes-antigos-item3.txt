@@ -1,0 +1,85 @@
+=== test_graves_d649_miniatura_igual_ao_pdf.py
+E       AssertionError: não aconteceu a tempo: a miniatura da página movida composta como no PDF
+FAILED tests/test_graves_d649_miniatura_igual_ao_pdf.py::test_d649_b_a_miniatura_da_pagina_movida_sai_como_o_pdf_depois_de_reabrir
+1 failed, 1 passed in 46.31s
+=== test_decisoes_9b2.py
+E       AttributeError: 'TelaConferir' object has no attribute '_acertar_as_miniaturas_movidas'
+FAILED tests/test_decisoes_9b2.py::test_d547_a_pagina_movida_aparece_como_sai_no_pdf_no_lado_a_lado_antes_depois_e_miniatura
+1 failed, 29 passed in 48.92s
+=== test_livro_aberto.py
+E       AttributeError: 'NoneType' object has no attribute 'folhas'
+FAILED tests/test_livro_aberto.py::test_a_grade_desenha_primeiro_as_de_perto
+1 failed, 13 passed in 4.87s
+=== test_miniaturas_novas.py
+5 passed in 2.29s
+=== test_decisoes_tira_em_pares.py
+4 passed in 6.94s
+=== test_decisoes_tira_marca_a_tela.py
+3 passed in 3.79s
+=== test_decisoes_tira_numero_real.py
+3 passed in 7.34s
+=== test_decisoes_tira_pares_juntas.py
+3 passed in 3.93s
+=== test_decisoes_ordem_folhas.py
+12 passed in 7.77s
+=== test_decisoes_pagina_em_branco.py
+11 passed in 9.50s
+=== test_motor_da_previa_na_tela.py
+11 passed in 37.94s
+=== test_decisoes_motor_da_previa.py
+35 passed in 339.71s (0:05:39)
+=== test_motor_da_previa.py
+8 passed in 18.36s
+=== test_motor_da_previa_parte2.py
+30 passed in 257.63s (0:04:17)
+=== test_girar_cartoes_e_previas.py
+23 passed in 59.44s
+=== test_girar_na_tela.py
+22 passed in 37.50s
+=== test_decisoes_girar_paginas_aplicar_em.py
+10 passed in 6.88s
+=== test_decisoes_dividir_metade.py
+6 passed in 5.60s
+=== test_dividir_ajustes_03_11.py
+9 passed in 11.70s
+=== test_decisoes_gravura_a_mao.py
+15 passed in 30.39s
+=== test_decisoes_quadrados_brancos.py
+17 passed in 63.49s (0:01:03)
+=== test_misto_consertos.py
+25 passed in 16.85s
+=== test_marcacao_por_tras.py
+4 passed in 12.76s
+=== test_decisoes_desfazer_pagina.py
+14 passed in 19.48s
+=== test_decisoes_ver.py
+11 passed in 20.23s
+=== test_menu_paineis.py
+3 passed in 1.44s
+=== test_para_revisar_na_tela.py
+26 passed in 24.83s
+=== test_filtros_tela_cheia.py
+11 passed in 19.65s
+=== test_tirar_fundo_no_programa.py
+54 passed in 17.29s
+=== test_corte_pelo_conteudo_na_tela.py
+13 passed in 15.41s
+=== test_endireitar_no_programa.py
+15 passed in 7.82s
+=== test_decisoes_9b1.py
+25 passed, 16 warnings in 38.43s
+=== test_decisoes_previa_dividida.py
+4 passed in 9.30s
+=== test_graves_d648_cartoes_da_tela_cheia.py
+2 passed in 9.55s
+=== test_decisoes_automatico_ver_como_fica.py
+22 passed in 47.95s
+=== test_decisoes_automatico.py
+29 passed in 38.20s
+=== test_paginas_em_outro_processo.py
+11 passed in 9.53s
+=== test_teste_velocidade.py
+147 passed in 11.01s
+=== test_decisoes.py
+27 passed in 4.87s
+=== FIM

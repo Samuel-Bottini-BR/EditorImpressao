@@ -1016,6 +1016,8 @@ class TelaConferir(QWidget):
         self.tira.selecionada.connect(self._escolher_da_tira)
         self.tira.ampliar_pedido.connect(self._ampliar_miniatura)
         self.tira.mover_pedido.connect(self._mover_da_tira)       # D-615
+        # terceira parte do motor da previa: rolou ou mudou de tamanho, as miniaturas a vista
+        self.tira.vista_mudou.connect(self._agendar_as_miniaturas)
         self.miniaturas.lugar_pedido.connect(self._por_as_miniaturas)
         self.miniaturas.aberta_mudou.connect(lambda _a: self._por_as_miniaturas(self.miniaturas.lugar))
         self.miniaturas.ver_todas.connect(self.abrir_todas_as_paginas)
@@ -1055,6 +1057,7 @@ class TelaConferir(QWidget):
         # "escolher páginas..." do Automatico
         self.todas.acao_nas_escolhidas.connect(self._acao_nas_escolhidas)
         self.todas.escolha_pronta.connect(self._escolha_pronta)
+        self.todas.vista_mudou.connect(self._agendar_as_miniaturas)    # terceira parte do motor
         self.pilha_da_tela = QStackedWidget()
         self.pilha_da_tela.addWidget(self.trabalho)
         self.pilha_da_tela.addWidget(self.todas)
@@ -5434,7 +5437,7 @@ class TelaConferir(QWidget):
         # D-618: o giro so da pagina (metade de folha dividida), quadro a quadro
         self.tira.definir_giros_das_paginas(self._giros_das_paginas(
             range(len(self.projeto.paginas))))
-        self._acertar_as_miniaturas_movidas()
+        self._acertar_as_miniaturas()
         # D-611 atualizada (04/11/2026, "a miniatura corresponder com o numero
         # real"): o número é a posição da página no livro (o de "página N de
         # M"), e com "Duas lado a lado" a tira junta os mesmos pares da tela
@@ -5604,92 +5607,107 @@ class TelaConferir(QWidget):
         if self.tira._como_sai.get(indice, ("",))[0] != chave:
             self.tira.definir_como_sai(indice, chave, branca)
 
-    def _pagina_sai_movida(self, pagina) -> bool:
-        """A página sai no PDF movida/redimensionada ou numa folha escolhida
-        (a composição muda o que se vê)? Barato: só lê campos."""
-        return bool(pagina.tamanho_folha_cm is not None
-                    or etapas_core.conteudo_mexido(self.projeto, pagina))
+    def _altura_das_miniaturas(self) -> int:
+        """A altura, em pixels, da miniatura de cada página (a da tira e a da
+        grade "Todas as páginas" são a MESMA imagem, D-649): a de que o quadro
+        da grade precisa na escala do Windows (TodasAsPaginas.altura_necessaria);
+        a tira, menor, a encaixa no quadrinho ao pintar."""
+        return self.todas.altura_necessaria()
 
     def _chave_da_miniatura(self, indice: int) -> str:
-        """De que estado é a miniatura composta da página `indice`: a prévia
-        de que ela sai (o filtro, o corte, o giro...) e o lugar, o tamanho, a
-        folha e as margens (_assinatura_do_como_sai)."""
+        """De que estado é a miniatura da página `indice`: a página como ela
+        sai (o filtro, o corte, o giro... a impressão digital) e o lugar, o
+        tamanho, a folha e as margens (_assinatura_do_como_sai)."""
         assert self.previas is not None
-        return self.previas.chave(indice, self._dpi_atual) + self._assinatura_do_como_sai(indice)
+        return self.previas.chave_da_miniatura(indice, self._altura_das_miniaturas(),
+                                               self._assinatura_do_como_sai(indice))
 
     def miniatura_como_sai(self, indice: int):
-        """D-649: a miniatura composta da página `indice` (a prévia como sai no
-        PDF), se ela sai movida e a miniatura do estado de agora já está
-        pronta; senão None (a tira e a grade mostram a folha como veio). É a
-        MESMA imagem na tira e na grade "Todas as páginas"."""
+        """D-649 e a terceira parte do motor da prévia (23/12/2026): a
+        miniatura da página `indice` como sai no PDF, a que a tira já tem
+        (ou None: a tira e a grade mostram a folha como veio, até ela chegar).
+        É a MESMA imagem na tira e na grade "Todas as páginas". Depois de uma
+        mudança, fica a de antes até a nova chegar (D-1046: "b, porque se não
+        vai ter dois motores né?")."""
         if self.projeto is None or self.previas is None or not 0 <= indice < len(self.projeto.paginas):
             return None
-        if not self._pagina_sai_movida(self.projeto.paginas[indice]):
-            return None
-        chave, img = self.tira._como_sai.get(indice, ("", None))
-        return img if chave == self._chave_da_miniatura(indice) else None
+        return self.tira._como_sai.get(indice, ("", None))[1]
 
-    def _acertar_as_miniaturas_movidas(self, indices=None) -> None:
-        """Etapa 9b-2 (D-547: "Mover uma página → a miniatura [...] mostra
-        igual ao PDF") e D-649 (Samuel, 07/11/2026: "O preview as miniaturas
-        tem que estar sincronizada e o resultado final tem que sair como a
-        edição foi mostrada no preview"): a miniatura da página
-        movida/redimensionada ou posta numa folha escolhida mostra a página
-        como sai no PDF (a prévia composta na área branca, pela conta do PDF:
-        _como_sai_no_pdf), na tira e na grade "Todas as páginas"; a que voltou
-        ao lugar volta à folha crua.
+    def _paginas_a_vista(self) -> list[int]:
+        """As páginas cujas miniaturas estão à vista (na tira e, aberta, na
+        grade "Todas as páginas"), a da vez primeiro e as outras pela distância
+        dela: é a ordem em que as miniaturas são pedidas ("as que estão à vista
+        primeiro", ordem da terceira parte)."""
+        a_vista = set(self.tira.indices_a_vista())
+        if self.pilha_da_tela.currentWidget() is self.todas:
+            a_vista.update(self.todas.indices_a_vista())
+        da_vez = self.indice_pagina
+        return sorted(a_vista, key=lambda i: (abs(i - da_vez), i))
 
-        O defeito de 07/11 (Lusíadas, página 5, teste como o Kaique, N8): a
-        miniatura só era composta se a prévia da página ainda estivesse
-        guardada (as últimas 30 visitadas). Depois de reabrir o livro, ou longe
-        da página, ela ficava com a folha crua, com o título no lugar, e o PDF
-        saía com o conteúdo subido e sem o título; a grade nunca compunha.
-        Agora, sem a prévia guardada, a página como sai hoje é desenhada por
-        trás numa CÓPIA (GerenciadorPrevias.pegar_com_filtro, depois da página
-        da vez) e, quando chega (_previa_chegou), a miniatura é composta; a
-        composta fica na tira mesmo depois de a imagem sair do guardado (a
-        chave diz de que estado ela é).
-        indices: só essas páginas (None = todas). No Dividir a tira mostra
-        folhas: nada muda. Barato: só lê campos e compõe o que mudou."""
-        if self.projeto is None or self.previas is None or self.trabalha_com_folhas:
+    def _acertar_as_miniaturas(self) -> None:
+        """A tira e a grade "Todas as páginas" mostram cada página como ela sai
+        no PDF (terceira parte do motor da prévia, 23/12/2026; D-649: "O
+        preview as miniaturas tem que estar sincronizada e o resultado final
+        tem que sair como a edição foi mostrada no preview"; D-547, D-1051).
+
+        A REGRA, num lugar só: para cada página À VISTA (_paginas_a_vista),
+        se a miniatura que a tira tem não é a do estado de agora
+        (_chave_da_miniatura), ela é pedida ao motor (GerenciadorPrevias.
+        pedir_miniatura: desenhada por trás, na resolução do PDF, numa cópia
+        da página, posta no lugar dela e diminuída uma vez), depois da página
+        grande e de tudo o mais; a que sai da vista sai da fila
+        (largar_miniaturas). Enquanto não chega, a tira mostra a folha como
+        veio (a primeira vez) ou a de antes (D-1046). Vale para toda página:
+        movida ou não (até 23/12 só a movida passava pela prévia, e reduzida
+        duas vezes). A página em branco posta à mão (D-623) fica branca. No
+        Dividir a tira mostra as folhas como vieram (D-1051): nada muda.
+
+        Quem chama: atualizar() (a página mudou, ou outra foi escolhida), a
+        página grande que chegou (_previa_chegou) e a tira e a grade quando
+        rolam ou mudam de tamanho (vista_mudou). Barato: só lê campos."""
+        if self.projeto is None or self.previas is None:
             return
-        todas = range(len(self.projeto.paginas)) if indices is None else indices
-        mudaram = []
-        for indice in todas:
+        if self.trabalha_com_folhas:
+            self.previas.largar_miniaturas(())      # no Dividir nenhuma miniatura do motor fica na fila
+            return
+        a_vista = self._paginas_a_vista()
+        self.previas.largar_miniaturas(a_vista)
+        altura = self._altura_das_miniaturas()
+        conta = self._conta_das_margens()
+        for indice in a_vista:
             if not 0 <= indice < len(self.projeto.paginas):
                 continue
-            pagina = self.projeto.paginas[indice]
-            if getattr(pagina, "inserida", 0):
+            if getattr(self.projeto.paginas[indice], "inserida", 0):
                 # D-623: a página em branco posta à mão aparece branca (não a folha
                 # da vizinha, de quem ela copia só o tamanho)
                 self._miniatura_branca(indice)
                 continue
-            if not self._pagina_sai_movida(pagina):
-                if self.tira.definir_como_sai(indice, "", None):
-                    mudaram.append(indice)
-                continue
-            chave = self._chave_da_miniatura(indice)
-            if self.tira._como_sai.get(indice, ("",))[0] == chave:
-                continue
-            previa = self.previas.ja_pronta(indice, self._dpi_atual)
-            if previa is None:
-                # a prévia desta página ainda não foi desenhada (ou já saiu do
-                # guardado): a página como sai hoje é pedida por trás NUMA CÓPIA
-                # (pegar_com_filtro com o filtro que já vale: o desenho por trás
-                # não mexe na página de verdade - marcação, zonas, avisos; revisão
-                # de 10/11, M3), e a miniatura fica como está até ela chegar
-                # (a marca do tamanho: desenhada na resolucao da tela, como antes do
-                # motor; a terceira parte do plano a leva ao motor)
-                previa = self.previas.pegar_com_filtro(
-                    indice, self._dpi_atual, etapas_core.filtro_que_vale(self.projeto, pagina),
-                    no_tamanho_da_tela=True)
-                if previa is None:
-                    continue
-            if self.tira.definir_como_sai(indice, chave, self._como_sai_no_pdf(
-                    previa, indice, float(self._dpi_atual))):
-                mudaram.append(indice)
-        if mudaram and self.pilha_da_tela.currentWidget() is self.todas:
-            self.todas.atualizar_paginas(mudaram)
+            assinatura = self._assinatura_do_como_sai(indice)
+            chave = self.previas.chave_da_miniatura(indice, altura, assinatura)
+            if self.tira._como_sai.get(indice, ("",))[0] != chave:
+                self.previas.pedir_miniatura(indice, altura, assinatura, conta)
+
+    def _agendar_as_miniaturas(self) -> None:
+        """A tira ou a grade rolou ou mudou de tamanho: as miniaturas à vista
+        são acertadas uma vez, depois dos eventos de agora (a rolagem manda um
+        aviso por passo)."""
+        if not getattr(self, "_miniaturas_agendadas", False):
+            self._miniaturas_agendadas = True
+            QTimer.singleShot(0, self, self._acertar_as_miniaturas_agendadas)
+
+    def _acertar_as_miniaturas_agendadas(self) -> None:
+        self._miniaturas_agendadas = False
+        if self._pronta():
+            self._acertar_as_miniaturas()
+
+    def _miniatura_chegou(self, pedido, img) -> None:
+        """Uma miniatura pedida ao motor chegou: vai para a tira (que guarda a
+        imagem e a dá também à grade) e a grade, aberta, pinta o quadro dela."""
+        if self.projeto is None or not 0 <= pedido.indice < len(self.projeto.paginas):
+            return
+        if self.tira.definir_como_sai(pedido.indice, pedido.chave, img) and \
+                self.pilha_da_tela.currentWidget() is self.todas:
+            self.todas.atualizar_paginas([pedido.indice])
 
     def _atualizar_contador(self) -> None:
         assert self.projeto is not None
@@ -5724,23 +5742,6 @@ class TelaConferir(QWidget):
         # só atualizar() o refazia. Arriscado: tirar esta linha.
         self._atualizar_barra_de_baixo()
 
-    def _pagina_da_previa(self, chave: str) -> int | None:
-        """A página de que a imagem que acabou de chegar (`chave`) é a prévia de
-        agora, na resolução da tela: a normal ou a desenhada numa cópia com o
-        filtro que vale (a da miniatura); None se for outra coisa (outra
-        resolução, outro filtro, a folha crua, ou um estado que já passou)."""
-        if self.projeto is None or self.previas is None:
-            return None
-        pedido = self.previas.pedido_de(chave)
-        if pedido is None or pedido.dpi != self._dpi_atual or not self.previas.de_agora(pedido):
-            return None
-        if pedido.tipo == pedido.PAGINA:
-            return pedido.indice
-        if pedido.tipo == pedido.COM_FILTRO and pedido.filtro == etapas_core.filtro_que_vale(
-                self.projeto, self.projeto.paginas[pedido.indice]):
-            return pedido.indice
-        return None
-
     @protegido
     def _previa_chegou(self, chave: str, _img: np.ndarray) -> None:
         """Uma prévia ficou pronta; se for a que estamos vendo, redesenha."""
@@ -5749,6 +5750,9 @@ class TelaConferir(QWidget):
         assert self.previas is not None
         pedido = self.previas.pedido_de(chave)
         if pedido is None:
+            return
+        if pedido.tipo == pedido.MINIATURA:          # terceira parte do motor da prévia
+            self._miniatura_chegou(pedido, _img)
             return
         com_paginas = not self.trabalha_com_folhas
         desta_pagina = pedido.tipo != pedido.FOLHA and pedido.indice == self.indice_pagina
@@ -5768,12 +5772,8 @@ class TelaConferir(QWidget):
             # D-612: o "antes" das ferramentas de página é a folha como veio
             self._mostrar_antes_depois()
         if a_de_agora:
-            self._acertar_as_miniaturas_movidas()      # etapa 9b-2 (D-547)
-        else:
-            # D-649: a prévia pedida para a miniatura de outra página movida
-            outra = self._pagina_da_previa(chave)
-            if outra is not None:
-                self._acertar_as_miniaturas_movidas([outra])
+            # a página grande chegou: a miniatura dela sai dela, sem desenhar de novo
+            self._acertar_as_miniaturas()
         if a_de_agora or pedido.tipo == pedido.FOLHA or (desta_pagina and pedido.tipo == pedido.RECORTE):
             self._atualizar_previa()
             # D-612: a imagem da peça nos pares chegou (a do editor de marcar
@@ -8343,16 +8343,19 @@ class TelaConferir(QWidget):
             itens.append(ItemDaGrade(indice=pagina.indice, folha=pagina.folha, motivo=motivo,
                                      apagada=bool(pagina.apagada)))
         self.todas.mostrar(itens, self.indice_pagina, self.projeto.caminho_entrada,
-                           self._pagina_dentro_da_folha)
+                           self._pagina_dentro_da_folha, pronta=self.miniatura_como_sai)
         self.pilha_da_tela.setCurrentWidget(self.todas)
+        # terceira parte do motor da previa: as figurinhas a vista passam a ser a pagina como sai no PDF
+        self._agendar_as_miniaturas()
 
     def _pagina_dentro_da_folha(self, indice: int, img):
         """A página `indice` dentro da folha pequena `img` (como veio no PDF):
         gira a folha como ela está e pega a metade da página (a mesma conta da
         tira: core/pipeline.preparar_metade gira e depois divide).
-        D-649 (07/11/2026): a página que sai movida, ou numa folha escolhida,
-        aparece na grade como na tira, como sai no PDF (miniatura_como_sai);
-        enquanto a composta não chega, a folha como veio."""
+        D-649 (07/11/2026) e a terceira parte do motor da prévia (23/12/2026):
+        a página aparece na grade como na tira, como sai no PDF
+        (miniatura_como_sai, a mesma imagem); enquanto ela não chega, a folha
+        como veio."""
         from core.endireitar import girar_90
 
         assert self.projeto is not None

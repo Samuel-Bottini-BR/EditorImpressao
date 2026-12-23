@@ -2818,8 +2818,9 @@ def renderizar_pagina(
     Para mostrar, quem chama passa por desenhar_para_mostrar (o desenho na
     resolucao do PDF e a reducao no fim). dpi menor que o do PDF: so o que
     ainda desenha pequeno de proposito - o lado do antes do "antes / depois"
-    (sem filtro) e a miniatura da pagina movida (terceira parte do plano;
-    ui/tarefas, _Pedido.no_tamanho_da_tela) - e scripts e testes. Nesse desenho
+    (sem filtro; ui/tarefas, _Pedido.no_tamanho_da_tela) - e scripts e testes
+    (as miniaturas passaram ao motor na terceira parte do plano, 23/12/2026:
+    miniatura_como_no_pdf). Nesse desenho
     a marcacao de gravura, letra e papel que faltar e achada na imagem pequena
     e fica PROVISORIA (ConfigPagina.marcacao_provisoria), trocada no primeiro
     desenho do tamanho do PDF (garantir_selecao).
@@ -4615,8 +4616,7 @@ def renderizar_com_filtro(
     tela cheia e a pagina grande dela mostravam a pagina sem o filtro que ela
     teria (D-648, 10/11/2026). Com "Limpar a folha" ligado a marca nao muda
     nada. Pedido com o filtro que ja vale: a pagina como ela sai hoje, numa
-    copia (a miniatura da pagina movida, D-649: o desenho por tras nao mexe na
-    pagina de verdade, ver ui/tela_conferir._acertar_as_miniaturas_movidas).
+    copia (a mesma imagem da pagina).
     """
     return renderizar_pagina(doc, projeto, pagina_com_o_filtro(projeto, pagina, filtro), dpi=dpi)
 
@@ -5007,8 +5007,9 @@ def compor_como_no_pdf(img: np.ndarray, projeto: Projeto, pagina: ConfigPagina, 
     que sair como a edição foi mostrada no preview"; D-547; D-473 "Tela e PDF
     diferentes é defeito, nunca escolha"). Usada pelo PDF (_pagina_pronta), pela
     tela de conferir (os cartoes, o lado a lado, o "antes / depois", a tela
-    cheia dos filtros e as miniaturas da tira e da grade:
-    ui/tela_conferir._como_sai_no_pdf) e pela previa do Automatico
+    cheia dos filtros: ui/tela_conferir._como_sai_no_pdf), pelas miniaturas
+    da tira e da grade (miniatura_como_no_pdf, na resolucao do PDF) e pela
+    previa do Automatico
     (core/automatico.como_sai_na_tela). Antes de 10/11/2026 a mesma sequencia
     estava escrita nesses tres lugares (revisao de codigo de 10/11, M2).
 
@@ -5045,6 +5046,34 @@ def compor_como_no_pdf(img: np.ndarray, projeto: Projeto, pagina: ConfigPagina, 
         mexido_a_mao=mexido,
     )
 
+
+
+def miniatura_como_no_pdf(img: np.ndarray, projeto: Projeto, pagina: ConfigPagina, altura_px: int,
+                          conta_das_margens=None) -> np.ndarray:
+    """A MINIATURA da pagina (a da tira e a de "Todas as paginas"): a pagina
+    pronta `img` (a do motor, _desenhar_a_pagina na resolucao do PDF, antes das
+    margens e do mover) posta no lugar dela na folha como no PDF
+    (compor_como_no_pdf, na resolucao do PDF) e diminuida UMA vez, no fim, a
+    `altura_px` pontos de altura (core/motor_da_pagina.diminuir). Terceira
+    parte do motor da previa (23/12/2026; D-649: "O preview as miniaturas tem
+    que estar sincronizada e o resultado final tem que sair como a edição foi
+    mostrada no preview"; D-1045, D-1051).
+
+    Sem margens iguais, a miniatura e a pagina do PDF diminuida ao mesmo
+    tamanho, ponto por ponto (tests/test_motor_da_previa_parte3.py): a
+    composicao e a mesma conta do PDF, na mesma resolucao, e so depois vem a
+    reducao. Com as margens iguais, a conta das margens e a da tela
+    (conta_das_margens; margens_na_tela), como nos outros lugares da tela: o
+    conserto das Margens tem ordem propria (D-1093, D-1122).
+
+    Arriscado: compor depois de diminuir (duas contas de lugar diferentes, a
+    pagina cai menos de um ponto ao lado: ressalva 1 da segunda parte);
+    diminuir duas vezes (ate 4 tons de diferenca); desenhar a pagina aqui."""
+    composta = compor_como_no_pdf(img, projeto, pagina, projeto.qualidade_dpi,
+                                  conta_das_margens=conta_das_margens)
+    altura = max(1, composta.shape[0])
+    return motor_da_pagina.diminuir(composta, projeto.qualidade_dpi,
+                                    projeto.qualidade_dpi * float(altura_px) / altura)
 
 def anotar_o_impresso_de_fora(pagina: ConfigPagina, fracao: float) -> bool:
     """Poe ou tira o aviso analise.IMPRESSO_DE_FORA (etapa 5 da obra, D-017:

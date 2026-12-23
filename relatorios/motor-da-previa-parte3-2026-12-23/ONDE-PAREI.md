@@ -12,8 +12,8 @@ Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, 
 ## Plano desta ordem (andamento)
 
 - [x] 1. A causa da demora de "Todas as páginas", lendo o código (abaixo, "A causa, a regra e todos os caminhos").
-- [ ] 2. A prova que falha hoje.
-- [ ] 3. A miniatura e "Todas as páginas" pela função única.
+- [x] 2. A prova que falha hoje (abaixo, "Testes": 12 "tem que barrar" falham na partida).
+- [~] 3. A miniatura e "Todas as páginas" pela função única: feito no código; as provas passam; rodando os testes antigos ao redor (abaixo).
 - [ ] 4. Guardar a página pronta no disco.
 - [ ] 5. Adiantar as vizinhas.
 - [ ] 6. As falhas do disco.
@@ -189,11 +189,66 @@ nada do projeto, e o limite de 2 GB do programa inteiro é a soma de uma pasta s
 
 ## O que pode falhar e o que o programa faz
 
-(A preencher no item 4, antes de escrever a peça do disco.)
+Escrito antes da peça do disco (item 4; CLAUDE.md §11.12, regra 3). A peça é `core/paginas_guardadas.py`; quem a usa
+é só a fila da tela (`ui/tarefas._TarefaPrevia`), fora do fio da tela. Regra geral: **a leitura que falha é "não há
+nada guardado" (a página é desenhada, como hoje); a gravação que falha é "fica sem guardar" (a página já está na
+tela)**. Nada levanta para fora, nada aparece na tela do Kaique, e cada tipo de falha vai uma vez para o `erros.log`.
+
+| o que pode falhar | o que o programa faz |
+|---|---|
+| não há arquivo para esta página | desenha (como hoje) e grava |
+| o arquivo é de outra página, de outro estado ou de outra versão do programa | o nome já é outro (a marca leva a impressão digital e a marca do programa); se ainda assim o cabeçalho não confere, é como se não existisse: desenha |
+| o arquivo está estragado ou cortado (o começo, o cabeçalho, o PNG, a soma dos pontos ou a soma do anotado não conferem) | apaga o arquivo (se der), desenha e grava de novo |
+| a pasta não deixa gravar (sem licença, só leitura) | a página fica na tela; não fica guardada; o `.tmp` é apagado; nada muda no que já estava guardado |
+| o disco enche no meio da gravação | idem: o `.tmp` pela metade é apagado, o guardado de antes fica inteiro (a troca é de uma vez, `os.replace`) |
+| outro programa segura o arquivo (antivírus, outro Editor aberto) | `os.replace` falha: fica sem guardar; a leitura que falha desenha |
+| a pasta não deixa ler | desenha |
+| o programa é fechado no meio da gravação | sobra um `.tmp`, que nunca é lido; é apagado quando o livro abre de novo (`tirar_os_pela_metade`) |
+| passou de 2 GB (todos os livros juntos) | saem as páginas usadas há mais tempo (a data do arquivo, que a leitura renova), até caber |
+| a pasta de dados some ou é apagada pela pessoa | nada se perde do projeto: as páginas são desenhadas de novo |
+| o anotado do desenho não se guarda (pickle falha) | fica sem guardar (a página é desenhada da próxima vez) |
+| o PDF | nunca lê daqui (D-1048): é feito do começo ao fim, como sempre |
 
 ## O que li da peça de fora e onde
 
-(A preencher no item 4.)
+Lido na documentação que vem com o próprio Python 3.14 e o OpenCV do projeto (`help()` de cada função, 23/12/2026), e
+conferido rodando de verdade nos testes do item 6:
+
+- `os.replace(src, dst)`: "Rename a file or directory, overwriting the destination." No Windows, se o destino está
+  aberto por outro programa, falha com `PermissionError` (conferido no teste do item 6, com o arquivo só de leitura): o
+  nosso código trata como "fica sem guardar".
+- `open(caminho, "xb")`: cria o arquivo e falha se ele já existe (o `.tmp` tem o número do processo e do fio no nome:
+  dois fios nunca escrevem o mesmo `.tmp`).
+- `os.utime(caminho)`: "If times is None and ns is unspecified, utime uses the current time." É o "usada agora" do
+  enxugar.
+- `os.scandir` / `DirEntry.stat()`: a data e o tamanho de cada arquivo, para o enxugar; arquivo que some no meio
+  (outro fio apagou) dá `OSError` e é pulado.
+- `cv2.imencode(".png", img, [IMWRITE_PNG_COMPRESSION, 1])`: PNG sem perda; devolve `(ok, bytes)`.
+- `cv2.imdecode(buf, IMREAD_UNCHANGED)`: "If the buffer is too short or contains invalid data, the function returns
+  an empty matrix" (no Python, `None`). Como um PNG com um byte trocado pode abrir com pontos errados, a leitura confere
+  também a soma dos pontos guardada no cabeçalho.
+- `pickle.loads`: a documentação avisa que só se abre o que se confia. Só se abre o anotado de um arquivo que o próprio
+  programa gravou, na pasta de dados da pessoa, e só depois de a soma dele conferir.
+- `hashlib.blake2b`: a soma dos pontos, a do anotado e o nome do arquivo.
+
+## Testes
+
+### Item 2: a prova no código de partida (c17c0c0d), no PC, sem janela (23/12/2026)
+
+`tests/test_motor_da_previa_parte3.py`, saída inteira em `parte3/partida-item2.txt`. Os 12 "tem que barrar" falham por
+uma conferência que diz a página e a diferença:
+
+| teste | o que disse na partida |
+|---|---|
+| a miniatura da tira (Melhorar, Preto e branco, Mágico pro, girar) | "tira, página 1 (...): não é a página do PDF (80 a 89% dos pontos com mais de 48 tons de diferença; diferença média de 38 a 43 tons)" (a folha como veio) |
+| a miniatura da tira (mover) | "tira, página 1 (... diminuída a 60% na ferramenta Mover): ... diferença média de 0,55 tons" (a página movida já passava pela prévia, mas reduzida duas vezes) e as páginas 2 e 3 cruas |
+| a figurinha de "Todas as páginas", pelo "ver todas" e pelo "escolher páginas..." (Mágico pro, mover) | as mesmas diferenças (43,4 tons no Mágico pro; 0,55 no mover) |
+| o caso dele (Mágico pro nas páginas 12 e 13, "escolher páginas...") | "página 12 (Mágico pro escolhido): não é a página do PDF (95,58% ...; 52,31 tons)" |
+| livro de 130 folhas, rolado até o fim | "páginas à vista que ficaram cinza: [121, ..., 130]" |
+| reabrir o livro | "a página 1 foi desenhada de novo ao reabrir (1 vezes)" |
+
+O `test_d1053_depois_de_cada_mudanca...` passa na partida (é uma guarda: sem disco nada fica velho) e o
+`test_d1048_o_pdf_nunca...` não roda lá (a peça do disco não existia): nenhum dos dois é "tem que barrar".
 
 ## Perguntas para o Samuel
 

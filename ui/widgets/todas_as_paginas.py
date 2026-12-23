@@ -13,10 +13,23 @@ O QUE FAZ
     na área de trabalho a tela abre o "Duas lado a lado" nele (D-343, obra de 26/10/2026, etapa 6:
     TelaConferir._voltar_das_todas).
 
-    As páginas pequenas são desenhadas em segundo plano (uma folha por vez, a 30 DPI, abrindo e
-    fechando o PDF a cada folha, como a tira) e guardadas enquanto o livro está aberto: cada uma
-    tem uns 60 KB, umas 18 MB num livro de 300 folhas. A tela nunca espera por elas (quadro cinza
-    até chegar).
+    As páginas pequenas são desenhadas em segundo plano (uma folha por vez, na altura do quadro,
+    abrindo e fechando o PDF a cada folha, como a tira) e guardadas enquanto o livro está aberto
+    (no máximo MAXIMO_GUARDADAS). A tela nunca espera por elas (quadro cinza até chegar).
+
+    SÓ O QUE ESTÁ À VISTA (terceira parte do motor da prévia, 23/12/2026; a causa da demora de
+    21/12, ONDE-PAREI da ordem, item 1): a grade pede as folhas dos quadros que estão à vista (e
+    de mais uma tela de cada lado), a cada vez que abre, rola ou muda de tamanho
+    (_pedir_o_que_esta_a_vista); o que sai do limite é o mais longe do que está à vista, nunca o
+    que está à vista. Até 23/12 ela pedia o livro inteiro, guardava no máximo 120 folhas e jogava
+    fora cada folha que chegava depois da 120ª (a mais longe da página da vez era sempre a que
+    acabava de chegar): num livro de 199 páginas, da 121ª em diante ficavam cinza para sempre
+    ("mais de 3 minutos e ainda não carregou", Samuel, 21/12/2026).
+
+    A PÁGINA COMO SAI NO PDF: quem abre a grade pode dar `pronta(indice)` (a tela de conferir dá
+    a miniatura do motor, a mesma da tira, D-649); se ela existe, o quadro a mostra; senão, a
+    folha como veio. O livro aberto pela tela inicial não dá (a folha como veio, D-1051). A grade
+    avisa quando o que está à vista muda (vista_mudou), para quem pede as miniaturas.
 
 VÁRIAS ESCOLHIDAS (obra de 26/10/2026, etapa 3; D-334, 24/09: "Ver todas as páginas do livro em
     grade, como o 'Organizar páginas' do UPDF: seleção múltipla, girar, apagar, extrair, inserir,
@@ -46,7 +59,7 @@ import traceback
 from dataclasses import dataclass
 
 import numpy as np
-from PySide6.QtCore import QObject, QPointF, QRect, QRunnable, QSize, Qt, QThreadPool, Signal
+from PySide6.QtCore import QObject, QPointF, QRect, QRunnable, QSize, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QFrame,
@@ -67,8 +80,11 @@ UMA_A_UMA, EM_PARES = "uma", "pares"
 ALTURA_DA_PAGINA = 150        # o desenho de cada página na grade
 # A folha guardada: maior que o quadro (150 pontos são ~375 pixels numa tela a
 # 250%), senão a página sai borrada (verificador, 21/10/2026). No máximo
-# MAXIMO_GUARDADAS folhas ficam guardadas (as mais longe da página da vez saem):
-# ~0,25 MB cada, uns 40 MB no máximo, num livro de qualquer tamanho.
+# MAXIMO_GUARDADAS folhas ficam guardadas (as mais longe do que está à vista
+# saem; desde 23/12/2026 só se pede o que está à vista, e mais uma tela de cada
+# lado, que cabe folgado): ~0,25 MB cada, uns 40 MB no máximo, num livro de
+# qualquer tamanho. Seguro mudar: o número, desde que caibam as folhas de três
+# telas cheias de quadros.
 ALTURA_GUARDADA = 340          # (fica para quem importava o nome; a altura vem da tela)
 DPI_MAXIMO_DA_GRADE = 160
 MAXIMO_GUARDADAS = 120
@@ -109,6 +125,7 @@ class _TarefaDasFolhas(QRunnable):
         self.folhas = folhas
         self.sinais = sinais
         self.parar = False
+        self.feitas = 0                # quantas folhas da lista ja foram entregues
 
     def run(self) -> None:
         from core.pdf_io import abrir_pdf, limitar_altura, pagina_para_array
@@ -131,6 +148,7 @@ class _TarefaDasFolhas(QRunnable):
                 if 0 < self.altura_px - img.shape[0] <= 2 or img.shape[0] == self.altura_px:
                     img = no_tamanho(img, img.shape[1], self.altura_px)
                 self.sinais.pronta.emit(folha, img)
+                self.feitas += 1
         except Exception:  # noqa: BLE001 - a grade nunca derruba a janela
             registrar_erro("todas as páginas", traceback.format_exc())
 
@@ -320,6 +338,8 @@ class TodasAsPaginas(QWidget):
     # "escolher páginas..." do Automático
     acao_nas_escolhidas = Signal(str, list)
     escolha_pronta = Signal(list)
+    # terceira parte do motor da prévia: o que está à vista mudou (abriu, rolou, mudou de tamanho)
+    vista_mudou = Signal()
 
     def __init__(self, parent=None, com_escolha: bool = False) -> None:
         super().__init__(parent)
@@ -335,6 +355,7 @@ class TodasAsPaginas(QWidget):
         self.itens: list[ItemDaGrade] = []
         self.atual = 0
         self.metade = None            # função (indice, img) -> img: a metade da folha (a da tira)
+        self.pronta = None            # função (indice) -> img | None: a página como sai no PDF (a da tira)
         self._folhas: dict[int, np.ndarray] = {}
         self._caminho = ""
         self._tarefa: _TarefaDasFolhas | None = None
@@ -386,6 +407,7 @@ class TodasAsPaginas(QWidget):
         self.grade.setHorizontalSpacing(14)
         self.grade.setVerticalSpacing(10)
         self.rolagem.setWidget(self.dentro)
+        self.rolagem.verticalScrollBar().valueChanged.connect(lambda _v: self._a_vista_mudou())
         fora.addWidget(self.rolagem, 1)
         self.vazio = QLabel("Nenhuma página precisa de atenção.")
         self.vazio.setAlignment(Qt.AlignCenter)
@@ -577,17 +599,20 @@ class TodasAsPaginas(QWidget):
 
     # --- uso -------------------------------------------------------------------
 
-    def mostrar(self, itens: list[ItemDaGrade], atual: int, caminho_pdf: str, metade) -> None:
+    def mostrar(self, itens: list[ItemDaGrade], atual: int, caminho_pdf: str, metade, pronta=None) -> None:
         """Abre com as páginas do livro, sempre "uma a uma" (rodada 14, 901 A).
         `metade(indice, img_da_folha)` dá a página de dentro da folha (a da
-        tira, com o giro). As folhas que ainda não foram desenhadas são pedidas
-        em segundo plano."""
+        tira, com o giro). `pronta(indice)`: a página como sai no PDF, se já
+        existe (a tela de conferir; ver o começo do arquivo). As folhas dos
+        quadros à vista que ainda não foram desenhadas são pedidas em segundo
+        plano (_pedir_o_que_esta_a_vista)."""
         if caminho_pdf != self._caminho:
             self.esquecer()
             self._caminho = caminho_pdf
         self.itens = list(itens)
         self.atual = atual
         self.metade = metade
+        self.pronta = pronta
         self.vista = UMA_A_UMA
         self.so_atencao = False
         # a grade abre sem nada escolhido e no jeito de ir à página (etapa 3)
@@ -595,14 +620,51 @@ class TodasAsPaginas(QWidget):
             if self.escolhendo else set()
         self.para_o_automatico = False
         self._montar()
-        # primeiro as folhas perto da página da vez (num livro de 750 folhas, as de
-        # perto da 300 esperavam as 299 de antes, 22/10/2026), depois as outras
-        perto = next((i.folha for i in self.itens if i.indice == atual), 0)
-        faltam = sorted({i.folha for i in self.itens} - set(self._folhas), key=lambda f: (abs(f - perto), f))
-        if faltam and self._caminho:
-            self._parar_a_tarefa()
-            self._tarefa = _TarefaDasFolhas(self._caminho, faltam, self._sinais,
-                                            self.altura_necessaria())
+
+    def _quadros_a_vista(self) -> list["_Quadro"]:
+        """Os quadros que estão à vista, e os de mais uma tela acima e abaixo
+        (para a rolagem não mostrar cinza), do mais perto do meio da tela para
+        o mais longe. Nenhum se a grade não está na tela. Arruma a grade antes
+        (os quadros novos só têm lugar depois disso)."""
+        if not self.isVisible() or not self.quadros:
+            return []
+        self.grade.activate()
+        janela = self.rolagem.viewport().rect().translated(0, self.rolagem.verticalScrollBar().value())
+        meio = janela.center().y()
+        area = janela.adjusted(0, -janela.height(), 0, janela.height())
+        a_vista = [q for q in self.quadros if q.geometry().intersects(area)]
+        return sorted(a_vista, key=lambda q: abs(q.geometry().center().y() - meio))
+
+    def indices_a_vista(self) -> list[int]:
+        """As páginas dos quadros à vista (ver _quadros_a_vista), na mesma ordem."""
+        return [item.indice for q in self._quadros_a_vista() for item in q.itens]
+
+    def _a_vista_mudou(self) -> None:
+        """Abriu, rolou ou mudou de tamanho: pede as folhas que faltam à vista e avisa."""
+        self._pedir_o_que_esta_a_vista()
+        self.vista_mudou.emit()
+
+    def _pedir_o_que_esta_a_vista(self) -> None:
+        """Pede, em segundo plano, as folhas dos quadros à vista que ainda não
+        foram desenhadas, as do meio da tela primeiro (o conserto da causa de
+        21/12: ver o começo do arquivo). Se a tarefa que está andando já tem as
+        que faltam, nada muda; senão ela para na próxima folha e outra começa,
+        sem a tela esperar."""
+        if not self._caminho:
+            return
+        faltam = []
+        for quadro in self._quadros_a_vista():
+            for item in quadro.itens:
+                if item.folha not in self._folhas and item.folha not in faltam:
+                    faltam.append(item.folha)
+        tarefa = self._tarefa
+        if tarefa is not None and not tarefa.parar and set(faltam) <= set(tarefa.folhas[tarefa.feitas:]):
+            return
+        if tarefa is not None:
+            tarefa.parar = True
+            self._tarefa = None
+        if faltam:
+            self._tarefa = _TarefaDasFolhas(self._caminho, faltam, self._sinais, self.altura_necessaria())
             self._pool.start(self._tarefa)
 
     def altura_necessaria(self) -> int:
@@ -667,6 +729,8 @@ class TodasAsPaginas(QWidget):
         self._arrumar()
         self._acertar_as_chaves()
         self._acertar_a_escolha()
+        # os quadros novos só têm lugar depois que a grade é arrumada (laço do Qt)
+        QTimer.singleShot(0, self, self._a_vista_mudou)
 
     def _arrumar(self) -> None:
         """Põe os quadros na grade, com quantas colunas couberem na largura."""
@@ -689,28 +753,35 @@ class TodasAsPaginas(QWidget):
     def resizeEvent(self, evento) -> None:  # noqa: N802 - nome do Qt
         super().resizeEvent(evento)
         self._arrumar()
+        self._a_vista_mudou()
 
     def showEvent(self, evento) -> None:  # noqa: N802 - nome do Qt
         super().showEvent(evento)
         self._colunas = 0
         self._arrumar()
+        self._a_vista_mudou()
 
     def _pixmap_da_pagina(self, item: ItemDaGrade) -> QPixmap | None:
-        img = self._folhas.get(item.folha)
-        if img is None:
+        """O desenho do quadro: a página como sai no PDF (`pronta`), se já
+        existe; senão a folha como veio, na metade e no giro da página; None
+        (cinza) se nem ela chegou."""
+        try:
+            img = self.pronta(item.indice) if self.pronta is not None else None
+            if img is None:
+                img = self._folhas.get(item.folha)
+                if img is None:
+                    return None
+                if self.metade is not None:
+                    img = self.metade(item.indice, img)
+        except Exception:  # noqa: BLE001 - a página fica cinza, a tela segue
+            registrar_erro("todas as páginas (metade)", traceback.format_exc())
             return None
-        if self.metade is not None:
-            try:
-                img = self.metade(item.indice, img)
-            except Exception:  # noqa: BLE001 - a página fica cinza, a tela segue
-                registrar_erro("todas as páginas (metade)", traceback.format_exc())
-                return None
         return QPixmap.fromImage(numpy_para_qimage(np.ascontiguousarray(img)))
 
     def atualizar_paginas(self, indices) -> None:
-        """D-649: a imagem das páginas `indices` mudou (a miniatura composta da
-        página movida chegou): pinta de novo só os quadros delas, a partir da
-        folha guardada (nada é lido do PDF)."""
+        """D-649 e a terceira parte do motor: a imagem das páginas `indices`
+        mudou (a miniatura delas, como sai no PDF, chegou): pinta de novo só os
+        quadros delas (nada é lido do PDF)."""
         quais = set(indices)
         for quadro in self.quadros:
             for n, item in enumerate(quadro.itens):
@@ -720,11 +791,17 @@ class TodasAsPaginas(QWidget):
                         quadro.definir_pixmap(n, pix)
 
     def _folha_chegou(self, folha: int, img) -> None:
+        """Uma folha chegou: guarda e pinta os quadros dela. Passando do
+        limite, sai a folha guardada mais longe do que está à vista (nunca uma
+        à vista; antes de 23/12 saía a mais longe da página da vez, que era a
+        que acabava de chegar: ver o começo do arquivo)."""
         self._folhas[folha] = img
         if len(self._folhas) > MAXIMO_GUARDADAS:
-            atual = next((i.folha for i in self.itens if i.indice == self.atual), 0)
-            longe = max(self._folhas, key=lambda f: abs(f - atual))
-            self._folhas.pop(longe)
+            a_vista = [item.folha for q in self._quadros_a_vista() for item in q.itens] or [folha]
+            de, ate = min(a_vista), max(a_vista)
+            fora = [f for f in self._folhas if f not in a_vista]
+            if fora:
+                self._folhas.pop(max(fora, key=lambda f: max(de - f, f - ate)))
         for quadro in self.quadros:
             for n, item in enumerate(quadro.itens):
                 if item.folha == folha:
