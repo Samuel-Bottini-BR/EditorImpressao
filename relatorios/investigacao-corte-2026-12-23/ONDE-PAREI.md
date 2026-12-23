@@ -11,11 +11,21 @@ partida `1482805d`. Papel: pesquisador. Nada do programa muda; nenhum livro é g
 3. [x] Os outros jeitos de cortar e os outros tipos de livro. Ver "Item 3" abaixo.
 4. [x] Entregar (relatório `corte` nos três formatos; este formulário).
 
+## Pedido
+
+- papel: pesquisador
+- commit de partida: `1482805d`
+- ramo: `investigacao-corte-2026-12-23`
+
 ## Arquivos que vou mexer
 
-Só os do "Pode mexer" da ordem: este ONDE-PAREI; `corte.md`, `corte.html`, `corte.pdf` (por `relatorio.gravar`); a
-pasta `provas/` desta pasta (os programas que refazem as páginas, as imagens e os números); `rascunho_corte/` (fora do
-git: as cópias dos livros, a pasta de dados do programa e as imagens de trabalho).
+Só os do "Pode mexer" da ordem:
+- `novo:relatorios/investigacao-corte-2026-12-23/ONDE-PAREI.md`
+- `novo:relatorios/investigacao-corte-2026-12-23/corte.md`
+- `novo:relatorios/investigacao-corte-2026-12-23/corte.html`
+- `novo:relatorios/investigacao-corte-2026-12-23/corte.pdf`
+- `novo:relatorios/investigacao-corte-2026-12-23/provas/` — os programas que refazem as páginas, as imagens e os números
+- `novo:rascunho_corte/` — os temporários (fora do git: cópias dos livros, pasta de dados do programa, páginas retas)
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -315,6 +325,10 @@ Ver a tabela "caminho → função" em "A causa, a regra e todos os caminhos".
 - Na rodada do tipo A, o programa anotou no `erros.log` da pasta de dados da cópia que "o servidor de páginas caiu
   adiantando a página 151": a rodada parou na 150 e o processo terminou com a página seguinte sendo adiantada. Não
   afeta as 150 medidas.
+- A pasta `rascunho_corte/` não está no `.gitignore` (os PDFs dentro dela são ignorados por `*.pdf`, as imagens e o
+  resto não): ela aparece como "não guardada" no `git status`. Não a pus no git (a ordem diz "fora do git") nem mexi no
+  `.gitignore` (fora do "Pode mexer"). A gerente decide: acrescentar a linha no `.gitignore` ou apagar a pasta, que é
+  toda minha (cópias dos livros, pasta de dados da cópia, páginas retas, registros).
 - Correção feita no caminho: a primeira contagem do livro inteiro dizia que a caixa do ScanTailor deixava o número de
   fora nas 112 páginas dos Versos; estava errada (contava mancha engordada). A certa: só nas 10.
 
@@ -333,6 +347,8 @@ Não se aplica: nada do processamento mudou.
 - Raiz 13 da vistoria de 26/11 confirmada num ponto: duas contas de "o que fica" na mesma página (o corte e a pintura).
 
 ## Perguntas para o Samuel
+
+Nenhuma: a ordem respondeu tudo o que a investigação precisou.
 
 ## Commit
 
