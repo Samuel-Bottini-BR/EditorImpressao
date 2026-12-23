@@ -417,3 +417,26 @@ def test_d065_o_limite_tira_as_mais_antigas_primeiro(desenho_de_verdade, tmp_pat
     ficaram = [n for n, (_p, _i, arquivo) in enumerate(guardadas) if arquivo.exists()]
     assert ficaram == [0, 3], f"ficaram as páginas {ficaram}"
     assert sobrou <= 2 * tamanho + tamanho // 2
+
+
+# --- 6. as vizinhas ------------------------------------------------------------------------------------------------
+
+def test_tem_que_barrar_d065_a_pagina_anterior_ja_esta_pronta_ao_voltar(janela, pdf, tmp_path):  # noqa: F811
+    """Na página 2, depois de ela ficar pronta, o programa adianta por trás a seguinte E a anterior: voltar para a 1 ou
+    passar para a 3 mostra a página pronta na hora, sem a bolinha. Falha no código antigo: só as seguintes eram
+    adiantadas, e voltar para a anterior (longe dela) pedia um desenho novo."""
+    livro = tmp_path / "livro.pdf"
+    livro.write_bytes(open(pdf, "rb").read())
+    tela = _abrir_a_vista(janela, str(livro))
+    tela._escolher_filtro(MELHORAR)              # a página 1 muda: a imagem dela de antes não serve mais
+    _assentar(tela)
+    tela.ir_para_pagina(1)
+    tela.previas._cache.clear()                  # nada guardado na memória: só o que for adiantado agora
+    tela.previas._em_tamanho_real.clear()
+    tela.atualizar()
+    _assentar(tela)
+    for vizinha in (0, 2):
+        assert tela.previas.ja_pronta(vizinha, tela._dpi_atual) is not None, \
+            f"a página {vizinha + 1}, vizinha da 2, não foi adiantada"
+    tela.ir_para_pagina(0)
+    assert not tela.previas.medida_pendente(0), "voltar para a página 1 pediu um desenho novo (a bolinha)"

@@ -18,7 +18,11 @@ Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, 
 - Respondida pelo Samuel: A (D-1137). Recado da gerente (23/12): seguir nos itens 4 a 7; os três testes antigos e o
   item 8 ficam para a ordem de continuação.
 - [x] 4. Guardar a página pronta no disco (`ui/tarefas._TarefaPrevia._a_pagina_pronta`, `ui/janela_principal`).
-- [ ] 5. Adiantar as vizinhas.
+- [x] 5. Adiantar as vizinhas (`GerenciadorPrevias.pre_carregar`: a seguinte, a anterior e as outras seguintes, na
+  mesma fila, só depois da da vez). Prova: `test_tem_que_barrar_d065_a_pagina_anterior_ja_esta_pronta_ao_voltar`
+  (falha no código do item 4: "a página 1, vizinha da 2, não foi adiantada"); na cópia do "Na escola de Jesus",
+  página 50 com o Mágico pro: a 49 e a 51 prontas por trás, e passar para a 51 ou voltar para a 49 não pede desenho
+  novo (`parte3/vizinhas-na-escola.json`).
 - [ ] 6. As falhas do disco.
 - [ ] 7. Medir depois e tirar o código sem uso.
 - [ ] 8. Conferir tudo e entregar.

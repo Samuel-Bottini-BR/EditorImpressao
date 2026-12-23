@@ -1887,9 +1887,14 @@ class GerenciadorPrevias(QObject):
                 self.pegar_folha(indice + salto, dpi, prioridade=PRIORIDADE_ADIANTADA)
 
     def pre_carregar(self, indice: int, dpi: int, quantas: int = PAGINAS_ADIANTADAS) -> None:
-        """Adianta as próximas páginas enquanto o usuario olha a atual."""
-        for salto in range(1, quantas + 1):
-            self.pedir(indice + salto, dpi, prioridade=PRIORIDADE_ADIANTADA)
+        """Adianta as vizinhas enquanto a pessoa olha a página da vez: a seguinte, a anterior (terceira parte do motor
+        da prévia, 23/12/2026, item 3 do plano: "Adiantar as vizinhas"; D-065) e as outras seguintes, nesta ordem.
+        Vão com PRIORIDADE_ADIANTADA: só começam quando a da vez e os cartões dela acabaram (_proximo), e uma por vez;
+        nunca atrasam a da vez. Com a guarda no disco ligada, a que já foi feita vem de lá. A fila é a mesma da tela
+        (não há outra). Seguro mudar: a ordem dos saltos."""
+        for salto in [1, -1] + list(range(2, quantas + 1)):
+            if salto <= quantas and 0 <= indice + salto:
+                self.pedir(indice + salto, dpi, prioridade=PRIORIDADE_ADIANTADA)
 
     # --- a pagina mudou --------------------------------------------------------
 
