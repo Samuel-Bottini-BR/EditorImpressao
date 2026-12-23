@@ -61,7 +61,7 @@ Nada muda no programa nem nos livros. Ele recebe o relatório `furos`, curto: no
 furo; depois, uma linha por livro; e cada furo com o print e o que muda na escolha daquele livro.
 
 ## Cabeçalho
-- **Papel do agente:** verificador
+- **Papel do agente:** pesquisador
 - **Tipo de serviço:** investigacao
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\conferencia-pares`
 - **Ramo:** `conferencia-pares-2026-12-22`
@@ -104,7 +104,7 @@ furo; depois, uma linha por livro; e cada furo com o print e o que muda na escol
 - C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
-- `.claude/agents/verificador.md`
+- `.claude/agents/pesquisador.md`
 - `CLAUDE.md`
 - `memoria/INDICE.md`
 - A ordem do trabalho conferido (`relatorios/edicao-livros-2026-12-22/ORDEM.md`) e, no commit `9162b154`, o ONDE-PAREI dele.
