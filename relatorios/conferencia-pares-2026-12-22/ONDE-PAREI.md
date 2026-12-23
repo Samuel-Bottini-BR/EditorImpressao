@@ -11,7 +11,7 @@ Pasta temporária (fora do projeto, não apagada): `C:\Users\fotog\AppData\Local
 ## Andamento (o plano da ordem, com os mesmos números)
 
 1. [x] A lista das afirmações, livro por livro (abaixo).
-2. [ ] Conferir com outro jeito.
+2. [x] Conferir com outro jeito (resultado na seção "Item 2").
 3. [ ] O relatório `furos` nos três formatos e o formulário da entrega.
 
 ## Arquivos que vou mexer
@@ -81,6 +81,47 @@ livros. Duas contradições dentro do próprio texto dele, a conferir: linha 1 (
 
 Arquivos sem texto por dentro (conferência só pela imagem): LUL-112, LUL-033, LUL-032, LUL-034, MFS-083, MFS-087,
 MFS-064, MFS-066, MFS-043. Os outros têm texto (OCR) em quase todas as páginas.
+
+## Item 2 — o que eu conferi, livro por livro
+
+**Meu jeito (diferente do dele):** (1) a numeração impressa de cada arquivo, do começo ao fim: onde há texto no PDF, um
+programa meu (`programas/numeracao.py`) lê os números no alto e no pé de cada página e acompanha a "distância" entre o
+número impresso e a posição no arquivo; cada vez que ela muda, há página a mais, a menos ou fora de ordem, e eu abro a
+faixa (`numeros_da_faixa.py`, `texto.py`); onde não há texto, abri em tamanho grande a faixa do cabeçalho de páginas
+espalhadas (uma a cada 10 a 25, outras que não as dele) e li o número à mão (`folha.py --corte`), apertando onde a
+conta mudava; (2) o começo e o fim de cada arquivo (`pontas.py` e imagens); (3) nos pares de texto digitado ou iguais,
+o texto página a página (`comparar_texto.py`) e a imagem ponto por ponto (`iguais.py`, `parecidas.py`); (4) o tamanho
+real da imagem escaneada (`resolucao.py`) e o mesmo trecho lado a lado na resolução de cada um (`recorte_nativo.py`,
+`prova.py`). Imagens de trabalho na pasta temporária (fora do projeto, não apagada); imagens de prova em `prints/`.
+
+| # | Livro | Resultado | A prova (resumo) |
+|---|---|---|---|
+| 1 | Obres, vol. 1 | confirma | LUL-039: romanos vi–xli e páginas 4–474 seguidas; dois saltos de 2 (impressas 204 e 250, as estampas) iguais no LUL-080. LUL-080: xxxvi e xxxvii aparecem duas vezes (arquivo 42–43 e 44–45), repetidas, **não fora de ordem**; as 2 sobras compensam 2 folhas em branco a menos no fim. Os dois acabam na Taula 475 com o cartão da biblioteca. O LUL-080 tem mais pontos (2633×4379 × 2048×3433), mas no recorte lado a lado sai mais borrado: a escolha do LUL-039 se sustenta. |
+| 2 | vol. 2 | confirma | 085 e 061: páginas 4–379 seguidas, mesma distância (−53), romanos iguais, os dois acabam no colofão "Començat a estampar aquest tom primer". |
+| 3 | vol. 3 | confirma | 087 e 067: o mesmo salto (237 → 244 em 4 folhas: meia folha "Il·lustracions y Notes" e brancos) nos dois, igual ao livro; Taula 272–274 no fim dos dois. |
+| 4 | vol. 4 | confirma | 069: arquivo 353–356 = 341–344, 357–360 = 337–340, 361–364 = 349–352, 365–368 = 345–348 (as 16 estão, em blocos de 4 trocados). 088: páginas 17–423 sem salto. |
+| 5 | vol. 6 | confirma | 092: arquivo 335–338 = 325–328, 339–342 = 321–324, 343–346 = 333–336, 347–350 = 329–332. 071: 13–383 sem salto. Os dois acabam na Taula 383. |
+| 6 | vol. 7 | confirma | 093 e 073: 4–480 sem salto, Taula 480 no fim dos dois. O 093 também tem mais pontos (2598×4225 × 1936×3334). |
+| 7 | vol. 8 | confirma | 075 e 095: 4–653 sem salto, colofão "S'acabà d'estampar" nos dois. |
+| 8 | vol. 9 | confirma | 096 e 076: 4–512, o mesmo salto de 2 (estampa entre 365 e 375) nos dois, colofão nos dois. |
+| 9 | vol. 10 | confirma | 042 e 040: 18/4–381 sem salto, colofão "Complit i acabat" nos dois. |
+| 10 | vol. 11 | confirma | 083 e 043: arábicos com a mesma distância (−85), Índex 334–335 no fim dos dois. |
+| 11 | Arbor scientiae | **furo** | Inteiros, confirmado: os quatro seguem 2–681 e terminam com a Tabula arborum e o Introductorium até a mesma página; a mesma composição (as mesmas linhas na página 678 nos quatro). O LUL-002 tem sobras espalhadas pelo livro todo (110 páginas a mais, só repetições, nenhuma falta) — a tabela dele dizia "as primeiras 20". **Furo:** "LUL-006 em cor, maior resolução" está errado: o LUL-006 é o de **menos** pontos dos quatro (1789×2500); LUL-005 (cor) 2342×3608; LUL-003 e LUL-002 (preto e branco) cerca de 3700×5200. Print `furo-11-arbor-resolucao.png`. |
+| 12 | De secretis, 1567 | **furo** | A figura dobrável: no LUL-022 ("Haec figura ponatur folio 178", arquivo 189–190 e 197–198); o LUL-023 não tem. **Furo:** a "figura em roda de letras" do LUL-023 (arquivo 207) é **desenho à mão, a tinta, de um leitor antigo**, numa folha em branco entre as impressas 196 e 197; não é do livro impresso. O LUL-022 tem o livro impresso inteiro (os dois acabam na 376, "Tractat. de aquis"). Print `furo-12-de-secretis-roda-desenhada-a-mao.png`. A sugestão (LUL-022) fica, e fica mais forte. |
+| 13 | Testamentum, 1566 | confirma | 113: fólios 4–229 com a mesma conta (arquivo = 2×fólio + 17) em 10 amostras; 112: a mesma conta, menos 2 sobras perto do fólio 11 (arquivo 29 = 30 e 31 = 32, a mesma página fotografada duas vezes). Os dois: folha de rosto, Epistola, Index até "FINIS"; as duas dobráveis (a roda "Reductio humidi in siccum" e a de dois círculos) no começo do 113 (arquivo 8 e 15, cada imagem com meia de cada) e no fim do 112 (509 a 512). |
+| 14 | Rhetoricorum, 1638 | confirma | 108 e 107: a mesma sequência nas páginas sem número (Ludovicus Borbonius, Armandus de Richelieu) e o mesmo fim (317); o 107 tem 2 páginas a menos só na frente (capa e carimbo). O 107 tem 1483×2140 pontos. |
+| 15 | Tractatus brevis, 1616 | confirma | No LUL-116, depois do "Ad lectorem" (arquivo 5) vem direto o "Elenchus" (6): faltam as duas páginas seguintes do prefácio, que no LUL-117 são as 4 e 5 (a 5 com "Anno 1616"). O resto (2–111) igual nos dois. |
+| 16 | Codicillus, 1563 | confirma | 033 e 034: 16–266 com a mesma conta; 032: a mesma, com 2 sobras entre as impressas 78 e 116; os três abrem com a mesma folha de rosto (Colônia, Birckmann, 1563) e acabam no "Explicit Codicillus" da página 271. |
+| 17 | Ars inventiva | confirma | LUL-009: fólios I a CCXIX com a conta certa em 9 amostras (arquivo = 2×fólio + 3), índice, colofão com a marca do impressor (448) e os privilégios (449–455). LUL-010: termina no arquivo 451 = página 446 do LUL-009; faltam as 447–455 do LUL-009 (ele disse 448–455; a 447, última do índice, também falta); rasgadas as 446–451 do LUL-010 (ele disse 444–451). Não muda nada. |
+| 18 | Félix, parte I | confirma | O texto das 240 páginas é igual nos dois; a numeração interna da gráfica segue 3–242 sem salto. 5 páginas têm a imagem um pouco diferente (não o texto). |
+| 19 | Convite à filosofia | **furo (pequeno)** | Nada falta nos dois, mas **os dois arquivos têm 4 folhas repetidas** que ele não disse: páginas 116–117 duas vezes (folhas 57–58), 166–167 três vezes (83–85, a 83 dobrada), 184–185 duas vezes (94–95). O texto dos dois é o mesmo página a página. Print `furo-19-convite-folhas-repetidas.png`. A escolha não muda. |
+| 20 | Tratado de simbólica | **furo (pequeno)** | As 128 folhas dos dois são as mesmas (imagem pequena comparada, folha a folha, com o 087 girado). Numeração 12–252 conferida em amostras; **as páginas 146–147 aparecem duas vezes** (folha 72 com o canto da 147 dobrado sobre o texto; folha 73 inteira), nos dois. Print `furo-20-simbolica-folha-repetida.png`. A escolha não muda. |
+| 21 | Origem dos grandes erros | confirma | MFS-064 e MFS-066 iguais ponto por ponto (99 de 99). Folha 1: "A sair" e o índice; folha 2: fim do índice e a página 13; folha 3: página 20 — faltam 14–19. Depois, folha k = páginas 2k+14 e 2k+15 até a 212 (amostras 10 a 99). O digitado (063) tem título e índice na 1–2 e termina com as mesmas palavras da página 212 impressa ("...amante do saber percorre para atingir aquela"). |
+| 22 | Tratado de esquematologia | confirma | O texto das 83 páginas é igual nos dois; "manuscrito incompleto" na página 1 dos dois. |
+| 23 | Filosofias da afirmação | confirma | MFS-043: folha k = páginas 2k+4 em 12 amostras (folhas 5 a 115); a folha 122 (248–249) termina com "Prometo.", como a última página do digitado. |
+
+**Conta:** 18 confirmam; 5 com furo (11, 12, 19, 20 e, só de nota, nenhum outro). Mudam a escolha: só a 11, se o
+Samuel quiser a maior resolução (o porquê dado a ele estava errado). As 12, 19 e 20 não mudam a escolha.
 
 ## Perguntas para o Samuel
 
