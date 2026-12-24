@@ -296,7 +296,7 @@ Só em `relatorios/investigacao-corte-2026-12-23/`: `ONDE-PAREI.md`; `corte.md`,
 ## Testes
 
 Nenhum teste do programa foi escrito ou mudado (investigação). Os programas da investigação rodam o próprio programa
-numa cópia. Rodada do GitHub: RODADA_GITHUB.
+numa cópia. Rodada do GitHub: **51466627371** ("Testes no Windows", ramo `investigacao-corte-2026-12-23`, commit `0da1f0d9`), **passou** (31 min; as 5 partes da suíte, os botões e prints da janela real e o porteiro; velocidade e falha na partida não se aplicam e foram puladas). Depois dela só mudou o `ONDE-PAREI.md`. O `gh run watch` caiu no limite de consultas da API do GitHub no fim; o resultado foi lido na página da rodada.
 
 ## Testes com peça de mentira
 
@@ -352,4 +352,4 @@ Nenhuma: a ordem respondeu tudo o que a investigação precisou.
 
 ## Commit
 
-COMMIT_FINAL
+`85b5cf6e` (o último commit do trabalho antes deste formulário final; depois dele só muda este `ONDE-PAREI.md`). Commits dos itens: `73bf6832` (item 1), `2db6fff9` e `620e5082` (item 2), `ec4b1c72` e `536a3a78` (item 3), `0da1f0d9` e `85b5cf6e` (item 4).
