@@ -1,12 +1,13 @@
 ---
 name: editar-livros
-description: Use SEMPRE que for editar um livro da planilha de Lúlio e Mário Ferreira com o Editor de Impressão até o PDF pronto para imprimir, escrever ou conferir uma ordem de edição de livros, escolher entre arquivos ou edições do mesmo livro, gravar em "D:\Livros para imprimir" e no registro, ou conferir um livro editado. Diz o que olhar antes de editar, como escolher o arquivo e a edição, a receita de cada tipo de PDF, o jeito de cortar que não apaga nada, como conferir o PDF, o que anotar, os erros que já aconteceram e quando parar e perguntar ao Samuel. Versão 1, de 23/12/2026; cresce a cada rodada.
+description: Use SEMPRE que for editar um livro da planilha de Lúlio e Mário Ferreira com o Editor de Impressão até o PDF pronto para imprimir, escrever ou conferir uma ordem de edição de livros, escolher entre arquivos ou edições do mesmo livro, gravar em "D:\Livros para imprimir" e no registro, ou conferir um livro editado. Diz o que olhar antes de editar, como escolher o arquivo e a edição, a receita de cada tipo de PDF, o jeito de cortar que não apaga nada, como conferir o PDF, o que anotar, os erros que já aconteceram e quando parar e perguntar ao Samuel. Versão 2, de 24/12/2026; cresce a cada rodada.
 ---
 
 # Editar os livros da planilha com o Editor de Impressão
 
 Versão 1, escrita pela gerente em 23/12/2026 com tudo o que já se sabia: as notas da primeira rodada (21/12), o diário da segunda
-(22/12), o que os dois conferentes acharam e as decisões do Samuel no Livro (D-1097 a D-1144). Cada regra diz de onde veio. Cresce
+(22/12), o que os dois conferentes acharam e as decisões do Samuel no Livro (D-1097 a D-1144). **Versão 2, de 24/12/2026:** com o que
+a terceira rodada aprendeu (as notas da versão 3 do agente de edição e o diário dele, 23/12) e a investigação do corte (D-1149). Cada regra diz de onde veio. Cresce
 a cada rodada: as notas de cada agente de edição (`notas-para-a-skill.md` da pasta da ordem) entram aqui depois de a gerente
 conferir e o Samuel ver.
 
@@ -55,6 +56,12 @@ tem partes faltando"): leia no próprio livro (folha de rosto, índice, última 
   no registro, D-1130);
 - folha dobrável, página em cor, folha de rosto ausente.
 
+**Medir o tamanho que o PDF declara e os pontos da imagem antes de editar** (`fitz`: `page.rect` e `get_images`). O programa refaz a
+página com 300 pontos por polegada **do tamanho declarado**: se o arquivo diz que a página é minúscula, o PDF sai com menos pontos que
+a imagem e a letra mais borrada, e as "Margens iguais" ficam desproporcionais. Caso: três livros em latim do LuraDocument dizem ter
+página de 4,8 × 6,8 cm (De laudibus, Contemplationes) ou 7,5 × 10,6 cm (Ars magna): o De laudibus saiu com metade dos pontos (terceira
+rodada, 23/12). Livro assim: pare e pergunte (em 24/12 o Samuel ainda não tinha decidido entre esperar um conserto ou editar assim).
+
 **Nomes:** "folha de rosto" é a página do começo com o título, o autor e a editora (não é a folha branca). Ao falar com o Samuel,
 use as palavras da skill `perguntar-ao-samuel`.
 
@@ -95,6 +102,11 @@ use as palavras da skill `perguntar-ao-samuel`.
    - página em cor (capa, título vermelho, fac-símile) → outro filtro nela (Mágico pro, Tirar o fundo), **nunca Preto e branco**,
      que a deixa cinza ou preta;
    - página deitada no scan → girar à mão antes ("Girar ¼", "aplicar em: só esta folha").
+
+   Na janela "Antes de processar" (erros da terceira rodada, 23/12): depois de responder "está bom assim" ou "usar o corte
+   alargado", **a janela volta com outras páginas** — abra a lista de novo antes de continuar; **leia a lista inteira** (passaram 4
+   páginas "Conferir o fundo tirado" no meio de 13); **não clique "Confirmar e processar" de novo** com a janela aberta (ficam duas
+   janelas uma por baixo da outra, e o Automático seguinte fica esperando).
 7. **Processar o PDF inteiro.**
 8. **Conferir o PDF** (seção 6). Corrigir o que precisar e processar de novo.
 9. **Gravar** na pasta certa e escrever o registro e as colunas.
@@ -106,8 +118,8 @@ use as palavras da skill `perguntar-ao-samuel`.
 
 | tipo | situação | receita |
 |---|---|---|
-| **A. Scan com o fundo separado** (42) | testado (21/12, LUL-067); terceira rodada em 23/12 | Tirar o fundo no livro todo; Endireitar; o corte da seção 5; "Margens iguais" 10/5/10/5 mm, "onde estava na página"; conferir as páginas amarelas (página que ficou amarela: Preto e branco só nela, se a letra é preta). Ainda não testados: os impressos antigos em latim do LuraDocument (15): o primeiro com cuidado, e parar. |
-| **D. Duas páginas por folha** (37) | testado (21/12, MFS-029); terceira rodada em 23/12 | Dividir (o do ScanTailor; "A 1ª folha é a capa aberta" só se for mesmo); Endireitar; o corte da seção 5; Preto e branco de fábrica, sem "Só as letras" nem limpeza; "Margens iguais"; procurar riscas da lombada. Ainda não testados: os de 150 pontos por polegada (ABBYY, 16) e os com figura (17): o primeiro de cada, e parar. |
+| **A. Scan com o fundo separado** (42) | testado (21/12, LUL-067); volumes das Obres: vol. 3 feito com o LUL-087 (23/12) | Sim ao "tirar o fundo"; Tirar o fundo no livro todo; Endireitar; o corte da seção 5 (no Obres vol. 3 só serviu **sem corte, só "Margens iguais"**); "Margens iguais" 10/5/10/5 mm, "onde estava na página"; conferir as páginas amarelas (página que ficou amarela: Preto e branco só nela, se a letra é preta); tirar capa, guardas, página do Internet Archive e bolso (12 páginas nas Obres); deixar em branco os versos. **Latim do LuraDocument (15):** o primeiro (De laudibus) parou no tamanho declarado minúsculo (seção 1); notas impressas na margem e anotações à mão ficam. |
+| **D. Duas páginas por folha** (37) | testado (21/12, MFS-029); Filosofia Concreta tomos 1 e 3 feitos (23/12) | Dividir (o do ScanTailor; "A 1ª folha é a capa aberta" só se for mesmo); Endireitar; o corte da seção 5 (no xerox de 212 pontos só "seguindo o conteúdo" tira a sombra da lombada); Preto e branco de fábrica, sem "Só as letras" nem limpeza; "Margens iguais"; procurar o fio da lombada na folha de contato e acertar à mão, justo. **Os de 150 pontos (ABBYY, 16; 7 do Mário):** a receita + "Achar a página dentro da borda preta" em **"cortar fora"**; sobra um fio da lombada em ~30 páginas por livro, e **o fio fica** (D-1151, 24/12: "pode deixar o risco"); no "Aristóteles e as mutações", também uma versão com o fio tirado à mão, para o Samuel comparar. **Com figura (17):** o esquema do Aristóteles (p. 41) saiu inteiro; ainda sem caso próprio. |
 | **C. Já em preto e branco** (~30) | primeiro livro feito (22/12, LUL-014); espera o "posso seguir?" do Samuel | Original, sem filtro (o Preto e branco engrossa e serrilha a letra); Endireitar; corte; "Margens iguais". Procurar folha dobrável escaneada em pedaços (a "Secunda figura" do Artificium em 4 pedaços) e avisar; riscos pretos da beirada (44 páginas no Artificium). |
 | **E. Texto digitado** (24) | primeiro livro feito (22/12, MFS-010); espera o Samuel | Nenhum filtro melhora nada. Passar pelo programa transforma cada página em imagem: o texto deixa de se selecionar e o arquivo vai de 0,6 para 53 MB; o agente sugeriu copiar como está, sem as margens. Na "Origem dos grandes erros" o Samuel escolheu o digitado, com **índice novo com o número das páginas** e a **diagramação conferida** contra o impresso antes (D-1134). |
 | **B. Scan em tons** (10) | primeiro livro feito (22/12, MFS-006); espera o Samuel | Girar à mão as páginas deitadas; Preto e branco no livro e Mágico pro na capa em cores; a borda preta ajuda com a sombra da beirada, mas a capa precisa de "não cortar esta" (seção 7). Ficaram sombras em ~7% das páginas. |
@@ -116,16 +128,33 @@ use as palavras da skill `perguntar-ao-samuel`.
 
 Cada jeito de cortar já deu um defeito:
 - **"Cortar seguindo o conteúdo (como o ScanTailor)"** apagou o número da página sozinho no pé (Versos Áureos: 9 páginas sem e 1
-  cortado) e o cabeçalho perto da sombra do alto (Análise Dialéctica: 6 páginas) — 22/12. A causa está sendo investigada
-  (`relatorios/investigacao-corte-2026-12-23/`).
-- **O corte de sempre** cortou o fim de uma legenda e deixou maiores as páginas quase vazias (21/12).
-- **Sem corte, só "Margens iguais"**: a moldura e a sombra da beirada podem ficar.
+  cortado) e o cabeçalho perto da sombra do alto (Análise Dialéctica: 6 páginas) — 22/12; e no Obres vol. 3 (LUL-087) **apagou o
+  cabeçalho em 7 páginas e uma faixa de enfeite de abertura de capítulo, sem aviso** (23/12). A investigação do corte (23/12) achou
+  a causa: a caixa do conteúdo, como no ScanTailor, trata uma linha solta perto da beirada como sujeira. É defeito do programa,
+  na Lista de bugs, consertado junto com os graves (D-1148).
+- **O corte de sempre** cortou o fim de uma legenda e deixou maiores as páginas quase vazias e as em branco (21/12; 13 páginas
+  maiores no Obres vol. 3, 23/12).
+- **Sem corte, só "Margens iguais"**: a moldura e a sombra da beirada podem ficar; a página guarda a margem branca do livro, e no mesmo
+  papel a letra sai uns 15% menor (Obres vol. 3). Para fazer: no Automático, deixar marcada só a etapa "Cortar as bordas" e clicar
+  "desligar as marcadas".
+- **"Achar a página dentro da borda preta" em "pintar de branco": nunca.** Apaga o cabeçalho perto da sombra do alto (investigação do
+  corte: pinta fora de uma segunda caixa). Use "cortar fora".
+
+**O jeito que serve muda com o tipo de livro, e com a cópia:** o recado de 23/12 dizia que no Obres vol. 3 o cabeçalho ficava com
+"seguindo o conteúdo"; na cópia LUL-087 não ficou. Confira sempre, livro a livro, medindo, não supondo.
+
+**O aviso "Corte deixou algo de fora" não prova nada:** no Obres vol. 3 o corte "seguindo o conteúdo" apagou 7 cabeçalhos sem nenhum
+aviso, e o corte de sempre avisou 9 páginas que estavam certas (a investigação: 5 de 16 páginas com defeito tiveram aviso).
 
 **Por isso, em cada livro** (o Samuel, 23/12: "ele tenta os dois jeitos para ver se apaga e usa o que não apaga, também tem a opção
 de não usar o corte de conteudo né e só usar o margens iguais?"): teste os jeitos; em cada um, confira contra o original as páginas
 com número no pé, com cabeçalho, com legenda, e as beiradas; use o que não apaga nada e não deixa sujeira. Se nenhum servir no livro
 todo, use um e acerte à mão as páginas que precisarem (ferramenta Cortar, arrastando as alças, sem deixar a página maior que as
-outras). Anote no registro qual jeito usou.
+outras). Anote no registro qual jeito usou, no começo da coluna "Avisos".
+
+**Corte à mão: justo nos quatro lados.** A ferramenta Cortar mostra a folha inteira, não o corte automático; se só uma alça for
+puxada, o corte daquela página fica maior que o das outras, e as "Margens iguais" põem **todas** as páginas do tamanho dela (tomo 1,
+p. 96, 23/12).
 
 ## 6. Conferir o PDF antes de dar o livro como pronto
 
@@ -141,6 +170,25 @@ outras). Anote no registro qual jeito usou.
 9. Pelo menos 2 páginas lado a lado com o original, de longe e de perto (`legibilidade.py`); no primeiro livro de um tipo ou grupo
    novo, 4 a 6 (texto, nota de rodapé, folha de rosto, figura, página escura), com "nada perdido" ou o que se perdeu.
 10. **Abrir cada imagem** antes de dizer que está bom (skill `conferir-testes-visuais`).
+11. A página "deixada em branco" sai de outro tamanho que as outras (menor com "seguindo o conteúdo", maior com o corte de sempre):
+    defeito do programa; anote no registro (23/12).
+12. A página do fac-símile maior: o "Para revisar" oferece "deixar do tamanho das outras" ou "está certo"; com "está certo" a legenda
+    fica inteira e a página sai maior (23/12).
+13. Livro com números faltando no próprio livro (ex.: depois de uma meia folha de rosto): veja se o texto continua antes de dizer
+    que falta página (23/12).
+14. **A sombra que já cobre o fim das linhas no scan não sai:** a letra está embaixo do preto no próprio original, e nenhum corte a
+    traz de volta (Análise Dialéctica, p. 196, achada pelo Samuel em 24/12). Anote a página no registro; só um scan melhor resolve.
+
+**Os programas de conferir da terceira rodada** (em `.claude/worktrees/edicao-livros-3/relatorios/edicao-livros-2026-12-23/programas/`):
+- **`perdas.py`** acha, página por página, tinta do livro que não chegou ao PDF (número da página, cabeçalho, linha), comparando cada
+  página do PDF com a folha original, com o giro do endireitar, e monta um mosaico (original à esquerda, PDF à direita). Provado nos
+  dois livros de 22/12: achou as 9 páginas sem número dos Versos Áureos e os cabeçalhos da Análise Dialéctica. **Limite:** no livro
+  de 150 pontos dá falso alarme (a escala não casa); ali, confira de olho.
+- **`numeracao.py`** lê o número impresso no alto e no pé de cada página com o Tesseract e aponta onde a diferença "número − página"
+  muda. Rode no **PDF editado** (no original de duas páginas por folha lê mal).
+- **`conferir_tudo.py`** roda tudo de uma vez: páginas, tamanhos, cor, riscas, perdas, numeração, folha de contato.
+- **`riscas.py` não pega fio fino** (um fio da lombada de 5 cm, cinza, passou; só a folha de contato pegou) e aponta como risca as
+  faixas de enfeite e os fios do livro: abra antes de chamar de sombra.
 
 ## 7. Os erros que já aconteceram (não repetir)
 
@@ -157,6 +205,16 @@ outras). Anote no registro qual jeito usou.
 - Sugerir o arquivo errado por não olhar a resolução de verdade: o conferente dos 23 livros achou que o LUL-006 era o de menor
   resolução, não o maior (Arbor scientiae).
 - Dar uma escolha ao Samuel sem a alternativa.
+- Acreditar no "Para revisar" sobre o corte: não avisou nenhum dos 7 cabeçalhos apagados no Obres vol. 3 (23/12).
+- Puxar uma alça só no corte à mão: todas as páginas do tomo 1 ficaram maiores (23/12).
+- Continuar a janela "Antes de processar" sem abrir todas as páginas, e clicar "Confirmar e processar" duas vezes (23/12).
+- Dar o livro por pronto com um fio fino da lombada que o `riscas.py` não pegou (23/12).
+
+## Tempo de cada livro
+
+- Um volume das Obres (288 páginas, fundo separado): cada PDF leva 12 a 13 minutos e 290 MB; com os três jeitos de cortar, uns 45
+  minutos de máquina (23/12).
+- Um livro de duas páginas por folha (100 a 120 folhas): o Automático leva ~1 minuto e cada PDF ~1 minuto.
 
 ## 8. Quem confere
 
@@ -175,8 +233,9 @@ outras). Anote no registro qual jeito usou.
 
 ## 10. O que ainda não se sabe
 
-- Por que o corte "seguindo o conteúdo" apaga o número e o cabeçalho (investigação aberta em 23/12).
-- Se as receitas valem para os grupos não testados (latim do LuraDocument; 150 pontos; com figura).
+- Quando o corte "seguindo o conteúdo" vai ser consertado no programa (D-1148: junto com os graves).
+- O que fazer com os livros em latim do LuraDocument de tamanho declarado minúsculo (esperam o Samuel).
+- Se as receitas valem para os livros com figura.
 - O que fazer com os livros dos tipos C, E e B (esperam o Samuel).
 - Como passar as quatro colunas para a planilha da Biblioteca Digital.
 - Como imprimir: os cadernos ficaram para depois (D-1111).
@@ -188,6 +247,9 @@ outras). Anote no registro qual jeito usou.
 - Primeira rodada: `.claude/worktrees/edicao-lulio-mario/relatorios/edicao-lulio-mario-2026-12-21/` (`notas-para-a-skill.md`,
   `diario.md`, `tipos-de-pdf.md`, `estudo.md`).
 - Segunda rodada: `.claude/worktrees/edicao-livros/relatorios/edicao-livros-2026-12-22/` (`ONDE-PAREI.md`, `diario.md`).
+- Terceira rodada: `.claude/worktrees/edicao-livros-3/relatorios/edicao-livros-2026-12-23/` (`notas-para-a-skill.md` versão 3,
+  `diario.md`, `ONDE-PAREI.md`, `programas/`, `prints/`).
+- Investigação do corte: `.claude/worktrees/investigacao-corte-2026-12-23/relatorios/investigacao-corte-2026-12-23/`.
 - Conferentes: `.claude/worktrees/conferencia-tres-livros/relatorios/conferencia-tres-livros-2026-12-22/erros.md` e
   `.claude/worktrees/conferencia-pares/relatorios/conferencia-pares-2026-12-22/ONDE-PAREI.md`.
-- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, no Livro de decisões.
+- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, D-1148, D-1149, D-1151, no Livro de decisões.
