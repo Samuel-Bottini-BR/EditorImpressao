@@ -369,14 +369,37 @@ def test_desenha_o_dobro_so_quando_o_scan_tem_resolucao(app, tmp_path):  # noqa:
 def test_a_grade_desenha_primeiro_as_de_perto(app, livro):  # noqa: F811
     """22/10/2026, janela de verdade no Graduale (750 folhas): aberta na folha
     301, a grade ficava cinza perto dela, esperando as 300 de antes. Agora as
-    folhas são desenhadas a partir da página da vez."""
+    folhas são desenhadas a partir do que está na tela.
+
+    Acertado em 24/12/2026 (terceira parte do motor da prévia; D-1137, Samuel: "A"): a grade não
+    pede mais o livro inteiro a partir da página da vez (era esse pedido, com o limite de 120
+    folhas, que deixava cinza para sempre as páginas além da 120 no "Na escola de Jesus"); ela pede
+    só as folhas dos quadros à vista (e de uma tela acima e abaixo), do meio da tela para fora. O que
+    o teste protegia continua: rolada até perto da folha 21, as primeiras pedidas são as da tela, e
+    a primeira é a do meio dela."""
     from ui.widgets.todas_as_paginas import ItemDaGrade, TodasAsPaginas
 
     grade = TodasAsPaginas()
+    grade.resize(900, 600)
+    grade.show()
     grade.mostrar([ItemDaGrade(indice=i, folha=i) for i in range(30)], 20, str(livro), None)
-    ordem = list(grade._tarefa.folhas)
+    app.processEvents()
+    quadro_21 = next(q for q in grade.quadros if q.itens[0].indice == 20)
+    grade.grade.activate()
+    barra = grade.rolagem.verticalScrollBar()
+    barra.setValue(max(0, quadro_21.geometry().center().y() - grade.rolagem.viewport().height() // 2))
+    app.processEvents()
+    janela = grade.rolagem.viewport().rect().translated(0, barra.value())
+    na_tela = {q.itens[0].folha for q in grade.quadros if q.geometry().intersects(janela)}
+    meio = min(grade.quadros, key=lambda q: abs(q.geometry().center().y() - janela.center().y())
+               + abs(q.geometry().center().x() - janela.center().x()) / 1000)
+    ordem = list(grade._tarefa.folhas) if grade._tarefa is not None else []
     grade.esquecer()
-    assert ordem[0] == 20 and set(ordem[:5]) == {18, 19, 20, 21, 22}
+    grade.close()
+    assert 20 in na_tela, "a folha 21 não ficou na tela"
+    assert ordem and set(ordem[:len(na_tela)]) == na_tela, (ordem[:len(na_tela)], sorted(na_tela))
+    assert abs(meio.geometry().center().y() - next(q for q in grade.quadros
+                                                   if q.itens[0].folha == ordem[0]).geometry().center().y()) < 1
 
 
 def test_duas_lado_a_lado_guarda_a_pagina_da_vez(app, livro):  # noqa: F811

@@ -541,7 +541,13 @@ def test_d547_a_pagina_movida_aparece_como_sai_no_pdf_no_lado_a_lado_antes_depoi
     lado a lado mostram igual ao PDF"). Página 2 com o conteúdo diminuído a 60% (ferramenta
     Mover): o lugar do texto (a caixa do preto) no lado a lado, no "antes / depois", na
     miniatura e nos cartões do painel Filtro é o mesmo do PDF (até 3% da página). Falha no
-    código antigo (as outras telas mostravam a página sem o mover, D-546)."""
+    código antigo (as outras telas mostravam a página sem o mover, D-546).
+
+    Acertado em 24/12/2026 (terceira parte do motor da prévia; D-1137, Samuel: "A"): a miniatura
+    passou ao motor para todas as páginas (`_acertar_as_miniaturas`, que só pede as que estão à
+    vista: a janela é mostrada fora da tela) e chega por trás; antes o fim cobrava que as outras
+    ficassem "cruas", agora cobra que elas também sejam a miniatura do estado de agora, com a tinta
+    no lugar do PDF."""
     from ui.widgets.paginas_rolando import DUAS
 
     janela.abrir_livro(_pdf(tmp_path / "mover.pdf", [_pagina(marca=k) for k in range(3)]))
@@ -569,10 +575,17 @@ def test_d547_a_pagina_movida_aparece_como_sai_no_pdf_no_lado_a_lado_antes_depoi
     depois = tela._como_sai_no_pdf(tela.previas.ja_pronta(1, tela._dpi_atual), 1)
     assert _perto(_caixa_da_tinta(depois, rgb=False), no_pdf)
 
-    tela._acertar_as_miniaturas_movidas()                    # a miniatura
+    janela.show()                                            # a miniatura (só a das que estão à vista)
+    janela.move(-3000, -3000)
+    tela._acertar_as_miniaturas()
+    for indice in range(3):
+        _esperar(lambda i=indice: tela.tira._como_sai.get(i, ("",))[0] == tela._chave_da_miniatura(i),
+                 motivo=f"a miniatura da página {indice + 1}")
     _chave, mini = tela.tira._como_sai[1]
     assert _perto(_caixa_da_tinta(mini, rgb=False), no_pdf, 0.05)
-    assert 0 not in tela.tira._como_sai and 2 not in tela.tira._como_sai   # as outras: cruas
+    for outra in (0, 2):                                     # as outras: também como saem no PDF (D-1137)
+        assert _perto(_caixa_da_tinta(tela.tira._como_sai[outra][1], rgb=False),
+                      _caixa_da_tinta(pdf[outra]), 0.05), outra
 
 
 def test_d473_d064_a_tela_troca_pela_imagem_do_pdf_e_a_bolinha_da_pagina(janela, tmp_path,

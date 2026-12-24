@@ -85,7 +85,13 @@ def test_d649_a_o_mover_mostra_a_pagina_e_nao_a_folha_espremida(janela, tmp_path
 def test_d649_b_a_miniatura_da_pagina_movida_sai_como_o_pdf_depois_de_reabrir(janela, tmp_path):
     """D-649 (b), o caso do Lusíadas: depois de reabrir o livro (nenhuma prévia guardada), a
     miniatura da página movida na tira e na grade "Todas as páginas" começa a tinta no mesmo
-    lugar do PDF (o título saiu da folha nos três), sem visitar a página."""
+    lugar do PDF (o título saiu da folha nos três), sem visitar a página.
+
+    Acertado em 24/12/2026 (terceira parte do motor da prévia; D-1137, Samuel: "A"): antes, o fim
+    cobrava que as outras páginas continuassem "como vieram" (sem filtro); agora toda miniatura é a
+    página como sai no PDF, então as outras também têm de ser a miniatura do estado de agora, com a
+    tinta no lugar do PDF. E as miniaturas só são feitas para o que está na tela: a janela é mostrada
+    (fora da tela, na plataforma escondida dos testes)."""
     caminho = _livro_com_a_pagina_2_movida(janela, tmp_path)
     no_pdf = _caixa_da_tinta(_gerar(janela, tmp_path, "saida")[MOVIDA])
     assert no_pdf[1] < 0.02                               # no PDF o "título" saiu da folha
@@ -94,6 +100,8 @@ def test_d649_b_a_miniatura_da_pagina_movida_sai_como_o_pdf_depois_de_reabrir(ja
     tela.ir_para_pagina(0)
     janela._salvar_agora()
     janela.abrir_livro(caminho)                           # reabrir: nada guardado
+    janela.show()                                         # as miniaturas são feitas para o que está à vista
+    janela.move(-3000, -3000)
     tela = janela.tela_conferir
     tela.ir_para_pagina(0)
     tela.escolher_ferramenta("filtros")
@@ -108,5 +116,12 @@ def test_d649_b_a_miniatura_da_pagina_movida_sai_como_o_pdf_depois_de_reabrir(ja
     tela.abrir_todas_as_paginas()                         # a grade usa a mesma miniatura
     na_grade = tela._pagina_dentro_da_folha(MOVIDA, np.full((84, 60, 3), 255, np.uint8))
     assert abs(_caixa_da_tinta(na_grade, rgb=False)[1] - no_pdf[1]) <= 0.03
-    # as páginas que não foram movidas continuam como sempre (a folha como veio, D-547)
-    assert set(tela.tira._como_sai) == {MOVIDA}
+    # as páginas que não foram movidas também aparecem como saem no PDF (D-1137): a miniatura do
+    # estado de agora de cada uma, com a tinta no mesmo lugar do PDF
+    pdf = _gerar(janela, tmp_path, "saida-das-outras")
+    for indice in range(len(tela.projeto.paginas)):
+        _esperar(lambda i=indice: tela.tira._como_sai.get(i, ("",))[0] == tela._chave_da_miniatura(i),
+                 segundos=60, motivo=f"a miniatura da página {indice + 1} como sai no PDF")
+        if indice != MOVIDA:
+            mini = tela.tira._como_sai[indice][1]
+            assert abs(_caixa_da_tinta(mini, rgb=False)[1] - _caixa_da_tinta(pdf[indice])[1]) <= 0.03, indice
