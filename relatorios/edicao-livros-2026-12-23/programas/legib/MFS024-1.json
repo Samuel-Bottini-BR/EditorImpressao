@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS024-1.png",
+ "altura": 560,
+ "titulo": "Filosofia Concreta, tomo 2 — texto corrido",
+ "linha": "Página 20 do PDF final (no PDF do livro: folha 11, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.59). Caminho: dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-024.pdf",
+   "pagina": 11,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS024-conteudo.pdf",
+   "pagina": 20,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-024.pdf",
+   "pagina": 11,
+   "dpi": 300,
+   "recorte": [
+    0.08,
+    0.4,
+    0.42,
+    0.5
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS024-conteudo.pdf",
+   "pagina": 20,
+   "dpi": 300,
+   "recorte": [
+    0.11290322580645161,
+    0.26912181303116145,
+    0.8669354838709677,
+    0.3899905571293673
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

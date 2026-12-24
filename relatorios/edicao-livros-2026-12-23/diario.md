@@ -276,3 +276,19 @@ preta do scanner, e não o corte automático (por isso o corte à mão tem de se
 
 - **02h20 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Aristóteles e as mutações\Aristóteles e as
   mutações - fio tirado à mão.pdf`, com a sua linha no registro e nas colunas.
+
+### Filosofia Concreta, tomo 2 (MFS-024 = MFS-027 = MFS-028), D comum
+
+- **02h30 — Olhei o livro inteiro antes** (folha de contato, 107 folhas): o mesmo xerox dos tomos 1 e 3; folha 1 à
+  direita a meia folha de rosto ("Filosofia Concreta", sem o número do tomo), folha 2 o índice; sem figuras.
+- **Automático** (Dividir, Endireitar, Seguindo o conteúdo, Preto e branco, Margens iguais): 214 páginas. **Tirei** 1 e
+  214 (metades em branco); **deixei em branco** 10 versos. Janela "Antes de processar": abri 6 das 17 páginas (as duas
+  "muito maior" e 4 das de inclinação), todas certas; as outras 11 conferi no PDF (folha de contato).
+- **Só testei o corte "seguindo o conteúdo" neste livro**: nos tomos 1 e 3, do mesmo xerox, o corte de sempre e o sem
+  corte deixaram a sombra da lombada em 118 a 152 páginas. Ressalva: a ordem pede os três jeitos em cada livro.
+- **PDF: 212 páginas (certo), todas 12,6 × 17,9 cm (aqui as em branco saíram do mesmo tamanho), nenhuma cinza, riscas
+  0; perdas: nenhuma linha; abri os 2 mosaicos (31 páginas): sombra da lombada e 3 números de página que estão no PDF
+  (falso alarme do lugar); folhas de contato (2) olhadas: limpo. Numeração: página + 6, sem salto (os saltos apontados
+  são erro do leitor: 134 lido 184). Lado a lado (`prints/legibilidade-MFS024-1` e `-2`): nada perdido.
+- **02h45 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
+  2.pdf`, 3 linhas no registro (as três cópias) e 3 nas colunas. A Filosofia Concreta está completa (3 tomos).
