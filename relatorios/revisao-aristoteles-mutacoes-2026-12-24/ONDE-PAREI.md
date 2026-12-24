@@ -118,6 +118,11 @@ fio tirado: fio saiu, texto no lugar · 189 certa · 190 certa · 191 abertura, 
 embaixo, texto ~3 mm mais alto; fio tirado: saiu · 193 certa · 194 com o fio: fio à direita e **o cabeçalho sobe: a
 9 mm do alto (vizinhas ~22 mm)**; fio tirado: fio saiu, cabeçalho no lugar · 195 abertura, certa · 196 certa
 (pontinhos à direita, leves) · 197 certa · 198 com o fio: fio à direita e **o cabeçalho sobe: a 10 mm do alto**; fio
-tirado: fio saiu, cabeçalho no lugar · 199 abertura, certa · 200 certa
+tirado: fio saiu, cabeçalho no lugar · 199 abertura, certa · 200 certa · 201 curta, certa · 202 branca · 203
+abertura, certa · 204 com o fio: fio à direita embaixo, texto ~3 mm mais alto; fio tirado: saiu · 205 certa · 206
+branca · 207 abertura, certa · 208 com o fio: fio à direita embaixo; fio tirado: saiu · 209 certa · 210 com o fio: fio
+à direita embaixo; fio tirado: saiu · 211 certa · 212 branca · 213 abertura, nota inteira, certa · 214 certa (nota
+inteira) · 215 certa · 216 curta, certa · 217 abertura, notas inteiras, certa · 218 certa · 219 certa (notas
+inteiras) · 220 curta, certa
 
 ## Perguntas para o Samuel
