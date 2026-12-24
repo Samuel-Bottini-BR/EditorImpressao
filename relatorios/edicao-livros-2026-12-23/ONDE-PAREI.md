@@ -254,7 +254,7 @@ para a skill, versão 3.
 ## Testes
 
 Nenhum arquivo do programa mudou; não escrevi teste do programa. Os ganchos de commit rodaram os testes da trava a cada
-commit (42 passaram, 3 pulados). **Rodada do GitHub 51484229627, ramo `edicao-livros-2026-12-23`, disparada com a ponta `a0505dde`: passou** (porteiro, as 5 partes da suíte, botões e prints da janela real).
+commit (42 passaram, 3 pulados). **Rodadas do GitHub, ramo `edicao-livros-2026-12-23`: 51484229627 (ponta `a0505dde`, 23/12) passou; 51527857484 (ponta `0c241e94`, 24/12, com o trabalho da volta) passou** (porteiro, as 5 partes da suíte, botões e prints da janela real).
 
 ## Testes com peça de mentira
 
@@ -378,4 +378,4 @@ Sugiro **A**. Situação: editado numa cópia, não gravado.
 
 ## Commit
 
-Commits dos itens: `fed79afa` (item 1), `f92e4071`, `6f8cee21`, `168b25f4` (item 2), `ee92b38a` (item 3), item 4 parte 1, `a0505dde` (item 5), `6082f703` (item 6). Commit final: o deste arquivo (ver `git log` do ramo `edicao-livros-2026-12-23`). Rodada do GitHub 51484229627: passou.
+Commits dos itens: `fed79afa` (item 1), `f92e4071`, `6f8cee21`, `168b25f4` (item 2), `ee92b38a` (item 3), item 4 parte 1, `a0505dde` (item 5), `6082f703` (item 6). Commit final: o deste arquivo (ver `git log` do ramo `edicao-livros-2026-12-23`). Rodadas do GitHub 51484229627 e 51527857484: passaram.
