@@ -161,6 +161,34 @@ tomo 3), na pasta `lado85`.
 - 237 a 240 certas (p. 233 a 236)
 - 241 certa (p. 237, página curta: "Acabat es lo primer volum de Contemplacio. E comensa lo segon.", com florão; cabeçalho no alto)
 
+- 242 certa (verso em branco, deixado em branco; no original só a transparência da página seguinte)
+- 243 certa (página de título "Illustracions y Notes", sem número, como no original; "Contemplacio-II-17")
+- 244 certa (verso em branco, deixado em branco)
+- 245 certa (p. 241 sem número no original; "I. El derrer capítol", com faixa de enfeite)
+- 246 certa (p. 244, "Text original"; a numeração pula de 241 para 244 já no original: ver "O que ficou de fora")
+- 247 a 253 certas (p. 245 a 251, catalão nas pares e latim nas ímpares, como no original)
+- 254 a 271 certas (p. 252 a 269, o fim do livro e da tradução latina, "Amen" na 270 e na 271)
+- 272 certa (verso em branco, deixado em branco)
+- 273 a 275 certas (Taula, p. 271 a 273)
+- 276 **pequeno, a anotar**: Taula, p. 274 (no original é a página 282 do arquivo; o meu programa de ligar tinha posto
+  a 286, em branco, e eu corrigi a olho): conteúdo inteiro; mas ficou um fio fino cinza na beirada direita, uns 6 cm,
+  do meio para baixo: é a beirada da folha do scan, que fica porque o livro foi feito sem corte
+
+**Abri 276 de 276** imagens lado a lado (as páginas 1 a 13 a 110 pontos por polegada, as 14 a 276 a 85).
+
+### O que ficou de fora (12 páginas do original) — abertas uma por uma
+
+- original 1: capa de pano verde-escuro (lado de fora do livro); 2, 3, 4: guardas brancas; 5: folha branca antes do
+  falso-rosto (só a transparência); 6: página do Internet Archive ("Digitized by the Internet Archive in 2011...")
+- original 283, 284, 285, 286: guardas brancas; 287: bolso e etiqueta da biblioteca (Pontifical Institute of Mediaeval
+  Studies, 17703); 288: contracapa de pano
+- Nenhuma página do livro ficou de fora. Prova: `fora_inicio.png` e `fora_fim.png` na pasta de trabalho.
+- A numeração impressa pula de 241 para 244 (original 251 → 252). Já é assim no original. A assinatura de caderno
+  "Contemplacio-II-17" está na p. 239 e a "II-18" na p. 257: entre elas há exatamente 16 páginas impressas contando
+  239, 240, 241 e 244 a 256, o tamanho de um caderno. Por isso a minha dedução é que o livro pulou os números 242 e 243
+  (não falta folha). O texto da p. 241 acaba no fim do parágrafo e a p. 244 começa uma seção nova ("Text original").
+  Dedução minha, não provada sem outro exemplar.
+
 Falha da trava de novo depois de abrir as páginas 238 a 241: abri de novo as quatro, uma a uma, e passou.
 
 Falhas da trava por disco ocupado: depois de abrir as páginas 88 a 91 (abri de novo as quatro, uma a uma, e passou) e numa
