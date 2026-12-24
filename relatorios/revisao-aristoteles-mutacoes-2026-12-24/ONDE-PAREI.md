@@ -94,6 +94,14 @@ abertura, certa · 114 com o fio: fio à direita, no alto; fio tirado: saiu · 1
 medir) · 116 branca · 117 abertura, certa · 118 certa; **fio à direita, grosso no alto, tracejado até o pé (fora das
 31)** · 119 abertura; com o fio: fio à esquerda; fio tirado: saiu · 120 certa · 121 curta, certa · 122 branca · 123
 abertura, certa · 124 certa (a trava deu "falha inesperada" ao abrir; abri de novo e passou) · 125 certa · 126 com o
-fio: fio à direita, no alto; fio tirado: saiu · 127 certa · 128 branca, certa
+fio: fio à direita, no alto; fio tirado: saiu · 127 certa · 128 branca, certa · 129 abertura, certa · 130–131
+certas · 132 certa; **fio à direita, no alto (fora das 31)** · 133 curta, certa · 134 branca · 135 abertura; **fio no
+pé, à esquerda (fora das 31)** · 136 certa; **fio à direita, embaixo (fora das 31)** · 137 certa (texto termina no meio
+da página, como no scan) · 138 branca · 139 abertura, certa · 140 certa (pontinhos à direita) · 141 certa · 142 com o
+fio: fio à direita; fio tirado: saiu · 143 certa · 144 certa; **pontinho e fio fino à direita no alto (fora das 31)** ·
+145 abertura, certa · 146–147 certas · 148 certa; fio pontilhado à direita (leve) · 149 certa · 150 curta; com o fio:
+fio à direita até o pé, e **o texto sobe: cabeçalho a 7 mm do alto (nas curtas vizinhas, ~20 mm)**; fio tirado: fio
+saiu, cabeçalho a 16,5 mm (ainda uns 4 mm mais alto que nas vizinhas; medir) · 151 abertura, certa · 152 com o fio:
+fio à direita; fio tirado: saiu
 
 ## Perguntas para o Samuel
