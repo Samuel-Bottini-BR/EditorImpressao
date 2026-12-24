@@ -81,6 +81,33 @@ páginas cheias o cabeçalho fica a 7,4 mm do alto; nas páginas curtas de fim d
   baixo (achado A, leve).
 - 50 (p. 54, fim do capítulo): texto inteiro; cabeçalho 29 mm mais baixo (achado A).
 
+- 51 a 54: certas (p. 55 a 58).
+- 55 (p. 59, fim do capítulo): texto inteiro; cabeçalho 29 mm mais baixo (achado A).
+- 56: verso em branco, mais estreita (o mesmo de 6).
+- 57: certa (p. 61).
+- 58 (p. 62, fim do capítulo): texto inteiro; cabeçalho 29 mm mais baixo (achado A).
+- 59, 60: certas (p. 63, 64).
+- 61 (p. 65, fim do capítulo): texto inteiro; cabeçalho 27 mm mais baixo (achado A). A página está torta no scan e saiu reta.
+- 62: verso em branco, mais estreita (o mesmo de 6).
+- 63 a 71: certas (p. 67 a 75).
+- 72 (p. 76, fim do capítulo): texto inteiro, torta no scan e saiu reta; cabeçalho 29 mm mais baixo (achado A).
+- 73: certa (p. 77).
+- 74 (p. 78, fim do capítulo): texto inteiro; cabeçalho 28 mm mais baixo (achado A).
+- 75: certa (p. 79; no livro esta página já não tem cabeçalho, começa na Tese 18).
+- 76: certa (p. 80; página mais curta no livro, bloco centrado, cabeçalho 11 mm mais baixo: achado A, leve).
+- 77 a 81: certas (p. 81 a 85).
+- 82 (p. 86, fim do capítulo): texto inteiro; cabeçalho 29 mm mais baixo (achado A).
+- 83 a 86: certas (p. 87 a 90).
+- 87 (p. 91, fim do capítulo): texto inteiro; cabeçalho 30 mm mais baixo (achado A).
+- 88: certa (p. 92; no livro já não tem cabeçalho, começa na Tese 27).
+- 89 a 91: certas (p. 93 a 95).
+- 92: certa (p. 96; página mais curta no livro, cabeçalho 17 mm mais baixo: achado A, leve).
+- 93 a 95: certas (p. 97 a 99).
+- 96 (p. 100, a página com o corte acertado à mão por quem editou): texto inteiro, sem fio da lombada; cabeçalho 11 mm mais
+  baixo (achado A, leve).
+- 97 a 101: certas (p. 101 a 105).
+- 102: certa (p. 106; no livro já não tem cabeçalho, começa na Tese 40).
+
 Achados até aqui:
 - **A. Nas páginas curtas (fim de capítulo), o cabeçalho e o número da página saem bem mais baixos que nas outras.** Nada
   se perde; no livro impresso, o cabeçalho "pula" ~3 cm nessas páginas. Páginas com o alto da tinta a mais de 30 mm (medida):
