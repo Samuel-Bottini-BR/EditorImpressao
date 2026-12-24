@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 feito: as 407 páginas olhadas (230 do volume I e 177 do volume II); medidas e prints prontos. Item 2 a fazer.
+Item 1 feito: as 407 páginas olhadas. Item 2 feito: as notas para a skill. Item 3 a fazer.
 
 ## Plano (copiado da ordem)
 
