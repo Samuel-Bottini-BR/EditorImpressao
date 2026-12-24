@@ -83,5 +83,17 @@ certas · 84 curta; **fio à direita, grosso no alto (fora das 31)** · 85 = liv
 fio tirado: saiu · 86 = livro 82, 87 = livro 83, certas · **88 e 89 repetem 86 e 87** (a folha 45 repete a 44); 88 e 89
 com **fio curto no pé (fora das 31)** · 90 = livro 84; com o fio: fio à direita embaixo; fio tirado: saiu · 91 curta,
 certa · 92 branca, certa. Daqui em diante, número impresso = página do PDF − 6.
+· 93 abertura, certa · 94–95 certas · 96 com o fio: fio à direita, do alto ao pé; fio tirado: saiu · 97 abertura;
+**fio no pé, à esquerda (fora das 31)** · 98 com o fio: fio à direita; fio tirado: saiu · 99 abertura, certa · 100
+certa; **fio tracejado à direita (fora das 31)** · 101 com o fio: fio à esquerda, do meio ao pé, e **o texto sobe:
+o cabeçalho fica a 8 mm do alto (nas vizinhas, ~22 mm)**; fio tirado: fio saiu e o cabeçalho voltou à altura das
+vizinhas · 102 branca, certa · 103 abertura; com o fio: fio à esquerda; fio tirado: saiu · 104 certa; **fio tracejado à
+direita (fora das 31)** · 105 curta; cabeçalho ~3 mm mais alto (medir) · 106 branca · 107 abertura com carimbos, certa ·
+108–109 certas · 110 com o fio: fio à direita, no alto; fio tirado: saiu · 111 curta, certa · 112 branca · 113
+abertura, certa · 114 com o fio: fio à direita, no alto; fio tirado: saiu · 115 certa (cabeçalho ~3 mm mais alto,
+medir) · 116 branca · 117 abertura, certa · 118 certa; **fio à direita, grosso no alto, tracejado até o pé (fora das
+31)** · 119 abertura; com o fio: fio à esquerda; fio tirado: saiu · 120 certa · 121 curta, certa · 122 branca · 123
+abertura, certa · 124 certa (a trava deu "falha inesperada" ao abrir; abri de novo e passou) · 125 certa · 126 com o
+fio: fio à direita, no alto; fio tirado: saiu · 127 certa · 128 branca, certa
 
 ## Perguntas para o Samuel
