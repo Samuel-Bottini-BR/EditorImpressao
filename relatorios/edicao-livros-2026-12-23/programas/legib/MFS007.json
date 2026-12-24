@@ -1,0 +1,4 @@
+[
+ {"nome": "MFS007-1", "livro": "Análise de temas sociais, vol. II", "oque": "texto com o cabeçalho e o número no alto", "orig": "saida_edicao3b/livros/MFS-007.pdf", "pag_orig": 11, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS007-conteudo.pdf", "pag_final": 21, "onde_orig": "folha 11, à direita", "zoom_orig": [0.55, 0.02, 0.98, 0.2], "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"},
+ {"nome": "MFS007-2", "livro": "Análise de temas sociais, vol. II", "oque": "folha de rosto com o carimbo da biblioteca", "orig": "saida_edicao3b/livros/MFS-007.pdf", "pag_orig": 2, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS007-conteudo.pdf", "pag_final": 3, "onde_orig": "folha 2, à direita", "zoom_orig": [0.7, 0.45, 1.0, 0.75], "caminho": "dividida, endireitada, cortada seguindo o conteúdo (corte alargado nesta página, pelo botão do aviso), Preto e branco, Margens iguais"}
+]

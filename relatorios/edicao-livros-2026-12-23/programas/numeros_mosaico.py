@@ -2,7 +2,7 @@
 número da página do PDF ao lado, em sequência, para eu LER a numeração de olho quando o Tesseract não lê
 (numeracao.py leu 36 de 407 no "A sabedoria do ser e do nada": número miúdo e claro entre travessões).
 
-Uso: python numeros_mosaico.py <pdf> <saida-prefixo> [pe|alto] [x0 x1]   (x0 x1: a faixa da largura, em frações;
+Uso: python numeros_mosaico.py <pdf> <saida-prefixo> [pe|alto|faixa] [x0 x1]   (x0 x1: a faixa da largura, em frações;
 de fábrica 0.3 0.7, o meio, onde fica o número do pé)
 Grava <saida-prefixo>-NN.png, 120 páginas por imagem. Só lê o PDF. Continuação de 24/12.
 """
@@ -23,13 +23,19 @@ def main():
         pix = doc[i].get_pixmap(dpi=110, colorspace=fitz.csGRAY)
         img = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
         h, w = img.shape
-        faixa = img[int(h * 0.82):, int(w * x0):int(w * x1)] if onde == "pe" else img[:int(h * 0.15), int(w * x0):int(w * x1)]
+        faixa = img[int(h * 0.82):, int(w * x0):int(w * x1)] if onde == "pe" else img[:int(h * 0.15), int(w * x0):int(w * x1)]  # "faixa": ver abaixo
         # a última (ou a primeira) linha com tinta da faixa: é onde o número fica
         tinta = (faixa < 128).sum(axis=1) > 0
         ys = np.where(tinta)[0]
-        if len(ys):
+        if onde == "faixa":
+            # a faixa fixa do alto (0 a 8% da altura), sem procurar linha: o cabeçalho com o número, inteiro
+            pedaco = img[:int(h * 0.08), int(w * x0):int(w * x1)]
+        elif len(ys):
             y = ys[-1] if onde == "pe" else ys[0]
-            a, b = max(0, y - 22), min(faixa.shape[0], y + 6) if onde == "pe" else (max(0, y - 4), min(faixa.shape[0], y + 24))
+            if onde == "pe":
+                a, b = max(0, y - 22), min(faixa.shape[0], y + 6)
+            else:
+                a, b = max(0, y - 4), min(faixa.shape[0], y + 24)
             pedaco = faixa[a:b]
         else:
             pedaco = np.full((28, faixa.shape[1]), 255, np.uint8)

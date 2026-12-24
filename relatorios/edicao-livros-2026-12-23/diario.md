@@ -355,3 +355,30 @@ conferi que nada foi gravado em `Documentos\Editor de Impressao`. O `rodar.py` a
   anterior rodava sempre com todas as etapas; anoto para a skill.
 - **Visto no programa:** a lista da janela "Antes de processar" cresce depois de "ver" (desenhar umas páginas acerta os
   avisos de outras: 2 a 4 páginas novas por vez, 3 voltas na variante da borda preta).
+
+### Análise de temas sociais, vol. II (MFS-007), D comum, 108 folhas, 300 pontos
+
+- **06h05 — Olhei o livro antes** (`saida_edicao3b/contato/MFS007-olhar.png` e a folha de contato inteira): folha 1 à
+  direita a meia folha de rosto; folha 2 a lista da coleção e a folha de rosto ("II volume", Livraria e Editora Logos,
+  carimbo e números da Biblioteca Municipal); folha 3 "1ª edição, junho de 1962", advertência e índice; o número da página
+  fica **no alto**, no cabeçalho; termina na p. 217 e no colofão. **Aviso: volume II de três; o I não está na planilha.**
+- **Automático** com a receita do tipo D (primeiro com o corte de sempre): 72 s, 216 páginas. Filtros de perto
+  (`comparar/MFS007-filtros-p020.png`): Preto e branco, a letra mais cheia. **Tirei** a p. 1 (metade em branco da folha
+  1); **deixei em branco** 20 páginas vazias (mosaico `conf/MFS007-inicio.png`).
+- **Os três jeitos de cortar** (215 páginas em todos): corte de sempre 180 páginas com risco preto da sombra, todas
+  16,9 × 23,3; sem corte 192, 17,2 × 23,3; **seguindo o conteúdo 63** (55 de 3 cm ou mais), 15,8 × 23,3 e as 2 em branco
+  menores. Os cabeçalhos ficaram nos três. **Escolhido: seguindo o conteúdo.** Mosaicos da janela "Antes de processar"
+  abertos nas variantes de sempre e do conteúdo (3 voltas: a lista cresceu de 14 para 20 e depois mais 8 páginas); na
+  folha de rosto (p. 4 da tira) o aviso "Corte deixou algo de fora" era o carimbo encostado na beirada: cliquei **"usar o
+  corte alargado"**.
+- **`perdas.py` apontou 26 páginas com "linha perdida"**: abri as 26 em pares original | PDF (`conf/MFS007-pares1.png`,
+  `-pares2.png`): **todas inteiras** (falso alarme; o lugar da página casou mal). Ressalva para a skill: neste livro a
+  medida não serve; vale o par de olho.
+- **Numeração:** o mosaico do cabeçalho (`conf/MFS007-num-01.png`) mostra impresso = página do PDF + 4 nas páginas da
+  direita; nas da esquerda a minha ferramenta pegou a sombra em vez do número; nas 30 páginas que abri em pares o
+  cabeçalho está lá. O índice e o fim batem (termina na "Revolução Cubana"? não: este é o vol. II, termina no capítulo do
+  valor, p. 217, e no colofão).
+- **Lado a lado** (`prints/legibilidade-MFS007-1.png` cabeçalho e número; `-2.png` folha de rosto com o carimbo): **nada
+  perdido**.
+- **06h40 — Gravado** em `Mário Ferreira dos Santos\Análise de temas sociais\Volume II\Análise de temas sociais - volume
+  II.pdf` (215 páginas), 1 linha no registro e nas colunas.

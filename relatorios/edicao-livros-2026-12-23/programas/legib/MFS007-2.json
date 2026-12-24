@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS007-2.png",
+ "altura": 560,
+ "titulo": "Análise de temas sociais, vol. II — folha de rosto com o carimbo da biblioteca",
+ "linha": "Página 3 do PDF final (no PDF do livro: folha 2, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.82). Caminho: dividida, endireitada, cortada seguindo o conteúdo (corte alargado nesta página, pelo botão do aviso), Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-007.pdf",
+   "pagina": 2,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS007-conteudo.pdf",
+   "pagina": 3,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-007.pdf",
+   "pagina": 2,
+   "dpi": 300,
+   "recorte": [
+    0.7,
+    0.45,
+    1.0,
+    0.75
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS007-conteudo.pdf",
+   "pagina": 3,
+   "dpi": 300,
+   "recorte": [
+    0.40236051502145925,
+    0.44945454545454544,
+    0.9377682403433476,
+    0.730909090909091
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

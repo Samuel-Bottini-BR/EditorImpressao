@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS007-1.png",
+ "altura": 560,
+ "titulo": "Análise de temas sociais, vol. II — texto com o cabeçalho e o número no alto",
+ "linha": "Página 21 do PDF final (no PDF do livro: folha 11, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.47). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-007.pdf",
+   "pagina": 11,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS007-conteudo.pdf",
+   "pagina": 21,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-007.pdf",
+   "pagina": 11,
+   "dpi": 300,
+   "recorte": [
+    0.55,
+    0.02,
+    0.98,
+    0.2
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS007-conteudo.pdf",
+   "pagina": 21,
+   "dpi": 300,
+   "recorte": [
+    0.1630901287553648,
+    0.03927272727272727,
+    0.924892703862661,
+    0.20654545454545453
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}
