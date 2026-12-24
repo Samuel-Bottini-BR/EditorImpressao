@@ -12,7 +12,7 @@ nem em `D:\Livros para imprimir\`.
 1. [x] Medir os três livros (e os dois que saíram bem).
 2. [x] Achar no programa onde a página é refeita e com quantos pontos; todos os lugares que decidem isso.
 3. [x] Refazer o De laudibus pelo caminho inteiro do programa; e do jeito do agente da edição; medir; print lado a lado.
-4. [ ] Procurar no acervo da planilha outros livros com o tamanho declarado fora do normal.
+4. [x] Procurar no acervo da planilha outros livros com o tamanho declarado fora do normal.
 5. [ ] O relatório `qualidade` nos três formatos e o formulário da entrega.
 
 ## Arquivos que vou mexer
@@ -168,3 +168,32 @@ deixam a página quase quadrada, com 1 cm de margem num texto de 4,8 cm.
 do PDF (`pipeline.renderizar_pagina`) chamada pelo meu programa `comparar_linha.py` com 600 pontos por polegada em vez de
 300, a partir do projeto do caminho 2, numa pasta de dados separada. O código não mudou. Serve só para mostrar o que a
 página teria se o programa usasse os pontos da imagem: a letra fica como no original.
+
+### Item 4 — Os outros livros da planilha (24/12, 03:20)
+
+Medidos os 208 caminhos da planilha (só leitura, direto no acervo, 5 páginas de cada: a primeira, 1/4, metade, 3/4, a
+última), com `programas/varrer_planilha.py`; números em `provas/varredura_da_planilha.json`. Nenhum deu erro ao abrir.
+
+**Com o tamanho declarado minúsculo (página com menos de 14 cm no lado maior)** — 8 livros diferentes, todos do Lúlio:
+
+| linha(s) da planilha | livro | o arquivo diz | pontos da imagem | pontos por polegada | quem fez o PDF | o PDF do programa fica com |
+|---|---|---|---|---|---|---|
+| LUL-020 = LUL-021 | De laudibus B. Mariae Virginis | 4,8 × 6,8 cm | 1134 × 1600 | 600 | LuraDocument | metade |
+| LUL-018 | Contemplationes, primeiro volume | 4,8 × 6,8 cm | 1134 × 1600 | 600 | LuraDocument | metade |
+| LUL-011 = LUL-012 | Ars magna generalis et ultima | 7,5 × 10,6 cm | 1791 × 2500 | 601 | LuraDocument (scan do Google) | metade |
+| LUL-010 | Ars inventiva veritatis; Tabula generalis... | 5,0 × 6,8 cm | 1210 × 1600 | 600 | LuraDocument | metade |
+| LUL-113 = LUL-114 | Testamentum (artem chymicam) | 4,1 × 6,8 cm | 937 × 1600 | 601 | LuraDocument | metade |
+| LUL-006 = LUL-007 | Arbor scientiae (uma das cópias) | 7,6 × 10,6 cm | 1792 × 2500 | 600 | LuraDocument | metade |
+| LUL-013 | Articuli fidei sacrosanctae | 7,3 × 11,0 cm | 1760 × 2620 | 600 | Google Books | metade |
+| LUL-104 | Opusculum de auditu kabbalistico (uma das edições) | 7,6 × 10,9 cm | 897 × 1299 | 600 | Google Books | metade |
+
+Observações (dedução minha): os seis do LuraDocument têm o mesmo sinal dos três da ordem (600 pontos por polegada
+"redondos" num tamanho minúsculo): o tamanho é inventado pelo conversor. Os dois do Google Books também dizem 600; podem
+ser livros pequenos de verdade (há livros de bolso do século XVI desse tamanho) — só o catálogo diz. Vários destes estão
+na lista dos que esperam escolha (Arbor scientiae, Testamentum, Opusculum: "Não pode mexer" 7 da ordem da edição).
+
+**Perdem pontos sem que se veja:** em 102 dos 117 caminhos do Lúlio a imagem tem mais que 300 pontos por polegada do
+tamanho declarado (400, 500 ou 600), e o programa reduz para 300. Quando o tamanho declarado é o do livro (as Obres,
+12–17 × 21–28 cm), 300 no tamanho real é a qualidade normal de impressão: não se nota. No Mário, só 2 de 91 passam de 300
+(a "Sabedoria do ser e do nada", 347). **Por isso "nunca tinha acontecido":** a perda sempre existiu, mas só aparece
+quando o arquivo diz um tamanho muito menor que o do livro.
