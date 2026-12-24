@@ -242,4 +242,4 @@ As 192 páginas do PDF editado (todas), cada uma ao lado da metade do scan; list
 
 ## Commit
 
-O commit "Item 3 do plano" (o número sai no `git log` do ramo `revisao-filosofia-concreta-3-2026-12-24`).
+`749c26e1` (Item 3 do plano); itens 1 e 2: `9b97b64d`, `ca4a824a`. Ramo `revisao-filosofia-concreta-3-2026-12-24`, enviado ao GitHub.
