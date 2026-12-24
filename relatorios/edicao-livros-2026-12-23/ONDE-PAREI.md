@@ -392,4 +392,4 @@ Sugiro **A**. Situação: editado numa cópia, não gravado.
 
 ## Commit
 
-(preenchido abaixo, na entrega)
+Commits dos itens: `fed79afa` (item 1), `f92e4071`, `6f8cee21`, `168b25f4` (item 2), `ee92b38a` (item 3), item 4 parte 1, `a0505dde` (item 5), `6082f703` (item 6). Commit final: o deste arquivo (ver `git log` do ramo `edicao-livros-2026-12-23`). Rodada do GitHub 51484229627: passou.
