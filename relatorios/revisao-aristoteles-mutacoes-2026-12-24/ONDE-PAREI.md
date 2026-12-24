@@ -72,5 +72,16 @@ perto a nota de rodapé) · 34 curta, certa · 35 meia folha de rosto do texto, 
 direita, do alto ao pé; fio tirado: saiu · 41 esquema inteiro, certa · 42 curta; cabeçalho ~3 mm mais alto (medir) ·
 43 abertura, certa · 44–47 certas · 48 curta; cabeçalho ~3 mm mais alto (medir) · 49 abertura; com o fio: fio à esquerda
 do meio ao pé; fio tirado: saiu, números da margem certos · 50–52 certas (números da margem do lado da lombada, certos)
+· 53 certa · 54 curta; cabeçalho ~3 mm mais alto (medir) · 55 abertura, certa · 56 certa · 57 certa · 58 certa; um
+pontinho no alto à direita (ver de perto) · 59 abertura, certa · 60 = livro 60, certa · 61 = livro 61, certa ·
+**62 e 63 repetem 60 e 61** (no scan, a folha 32 repete a folha 31) · 64 = livro 62, 65 = livro 63, certas ·
+**66 e 67 repetem 64 e 65** (a folha 34 repete a 33) · 68 = livro 64, curta, certa · 69 = livro 65, abertura; com o
+fio: fio à esquerda; fio tirado: saiu · 70–72 certas · 73 certa; **fio fino no pé, à esquerda (fora das 31)** · 74–75
+certas · 76 certa; **fio fino à direita, no alto e no meio (fora das 31)** · 77 certa · 78 certa; **fio tracejado à
+direita, do alto ao pé (fora das 31)** · 79 abertura, certa; **fio curto no pé, à esquerda (fora das 31)** · 80–83
+certas · 84 curta; **fio à direita, grosso no alto (fora das 31)** · 85 = livro 81, abertura; com o fio: fio à esquerda;
+fio tirado: saiu · 86 = livro 82, 87 = livro 83, certas · **88 e 89 repetem 86 e 87** (a folha 45 repete a 44); 88 e 89
+com **fio curto no pé (fora das 31)** · 90 = livro 84; com o fio: fio à direita embaixo; fio tirado: saiu · 91 curta,
+certa · 92 branca, certa. Daqui em diante, número impresso = página do PDF − 6.
 
 ## Perguntas para o Samuel
