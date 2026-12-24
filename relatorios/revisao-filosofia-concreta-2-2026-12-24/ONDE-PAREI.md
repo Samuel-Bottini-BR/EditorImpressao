@@ -17,7 +17,7 @@ manda tirar dali o caminho de origem). Vi ali o que quem editou diz; não uso is
 
 1. [x] **Olhar as 212 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
    páginas.
-2. [ ] **As notas para a skill dos revisores**, nos três formatos.
+2. [x] **As notas para a skill dos revisores**, nos três formatos.
 3. [ ] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
    formulário da entrega.
 
@@ -82,7 +82,7 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 - 32 certa (verso em branco no scan, deixado em branco)
 - 33 **ERRO 2** (abertura "Argumento de Tomás de Aquino sôbre o ser necessário", p. 39)
 - 34 a 36 certas
-- 37 **ERRO 1, leve** (p. 43, quase cheia: o cabeçalho ~4 mm mais baixo, 11,4 mm do alto)
+- 37 **ERRO 1, leve** (p. 43, quase cheia: o cabeçalho 4,3 mm mais baixo que nas vizinhas, 11,4 mm do alto; no scan ele está 1,8 mm mais alto que o da vizinha)
 - 38 certa (verso em branco no scan, deixado em branco)
 - 39 **ERRO 2** (abertura "As demonstrações a simultaneo e a concomitante", p. 45)
 - 40 a 45 certas
@@ -160,7 +160,7 @@ porque a trava deu "falha inesperada" na primeira, ver Ressalvas).
 
 **Resumo do item 1:**
 - **Erro 1 (cabeçalho e número descem nas páginas curtas):** 19 páginas com 1,1 a 2,9 cm (PDF 31, 46, 52, 54, 56, 75, 78, 86,
-  91, 99, 112, 132, 139, 169, 185, 187, 192, 201, 211; no livro, +6) e 1 leve, com ~0,6 cm (PDF 37).
+  91, 99, 112, 132, 139, 169, 185, 187, 192, 201, 211; no livro, +6) e 1 leve, com uns 5 mm (PDF 37: 4,3 mm mais baixo que as vizinhas no PDF; no scan ele é 1,8 mm mais alto que elas).
 - **Erro 2 (o bloco sobe nas aberturas de capítulo):** 23 páginas (PDF 5, 17, 20, 33, 39, 47, 53, 55, 57, 77, 79, 87, 93, 101,
   113, 127, 133, 141, 167, 186, 189, 193, 203): as 22 aberturas do índice que começam no alto da página com espaço em cima, e a
   p. 63 do livro, que começa com uma tese sem cabeçalho.

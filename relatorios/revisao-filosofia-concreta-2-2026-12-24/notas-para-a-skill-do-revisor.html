@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor — Filosofia Concreta, tomo 2</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — tomo 2</h1>
+<p>Revisão do "Filosofia Concreta, tomo 2" (Mário Ferreira dos Santos), 24/12/2026. Terceira nota de revisor para a skill que
+o Samuel pediu ("é bom esses revisores começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de
+livros, como fizemos na skill de editar livros, o mesmo esquema"). É o mesmo xerox dos tomos 1 e 3; aqui digo o que
+confirmei, o que mudou e o que é novo em relação às notas deles e à skill (versão 1).</p>
+<p>O livro: xerox de duas páginas por folha (107 folhas, preto e branco puro, sombra preta da lombada no meio de quase toda
+folha). Editado em 24/12, de madrugada, com Dividir, Endireitar, "Cortar seguindo o conteúdo", Preto e branco e "Margens
+iguais"; tiradas as metades em branco da primeira e da última folha; 10 versos deixados em branco. O PDF editado tem 212
+páginas.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, o que ela manda ler e as notas e os erros dos revisores dos tomos 1 e 3.</strong> Copiei os quatro programas do
+   revisor do tomo 3 para a minha pasta (<code>margens_de_tinta.py</code>, <code>lado_a_lado.py</code>, <code>altura_do_bloco_no_scan.py</code>,
+   <code>prints_dos_erros.py</code>).</li>
+<li><strong>Medi antes de olhar</strong> (<code>margens_de_tinta.py</code>, 5 s para as 212): o tamanho de cada página e a distância da primeira e
+   da última tinta a cada beirada. Saíram de uma vez as 10 brancas, as páginas curtas com o cabeçalho baixo e as aberturas
+   com a mesma distância em cima e embaixo (~24 mm).</li>
+<li><strong>A regra "página do PDF → metade do scan"</strong> é a mesma dos tomos 1 e 3 (página N = metade N+1), mas <strong>o número impresso
+   é a página do PDF + 6</strong> (nos tomos 1 e 3 era + 4). Conferi no cabeçalho de cada página e nas 25 entradas do índice:
+   todas caem na página do índice menos 6.</li>
+<li><strong>Montei uma imagem por página</strong> a 85 pontos por polegada (<code>lado_a_lado.py</code>, 25 s para as 212) e <strong>abri as 212, seis de
+   cada vez</strong>, com uma linha por página no ONDE-PAREI e commit a cada ~50.</li>
+<li><strong>Abri as duas metades tiradas</strong> (folha 1 à esquerda, folha 107 à direita): em branco.</li>
+<li><strong>Medi no scan</strong> as páginas suspeitas e as vizinhas (<code>altura_do_bloco_no_scan.py</code>). Essa medida <strong>tirou dois falsos
+   erros</strong> que eu tinha anotado de olho (ver seção 2).</li>
+<li><strong>Montei os 3 prints</strong> (<code>prints_dos_erros.py</code>, ajustado para o "+ 6") e abri cada um. Um saiu com a frase cortada na
+   beirada; encurtei e refiz.</li>
+<li><strong>Só no fim li o diário de quem editou</strong> e comparei. A linha do registro eu li no começo, para achar o caminho do
+   original (ver seção 5).</li>
+</ol>
+<p><strong>Tempo:</strong> uns 15 minutos de relógio para medir, montar e olhar as 212 páginas (das 06:12 às 06:27), mais uns 15 para as
+medidas no scan, os prints, as notas e o relatório. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de
+fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>margens_de_tinta.py</code></strong> foi de novo o que mais ajudou: em segundos separa brancas, curtas e aberturas.</li>
+<li><strong><code>altura_do_bloco_no_scan.py</code></strong> serviu também ao contrário: <strong>para tirar erro</strong>. Eu tinha anotado de olho a p. 22 do
+  livro (PDF 16, o cabeçalho 2,8 mm mais baixo) e a p. 176 (PDF 170, começa com uma tese e um ponto solto) como "erro leve".
+  No scan as duas já são um pouco diferentes das vizinhas, e a diferença que sobra no PDF é de 2 a 3 mm, que não se vê.
+  <strong>Página fora do padrão no PDF por menos de uns 5 mm: meça no scan antes de contar.</strong></li>
+<li><strong><code>prints_dos_erros.py</code></strong> tem o "+ 4" do tomo 3 escrito no programa; aqui virou uma constante <code>DESLOC = 6</code>. O próximo
+  revisor precisa conferir esse número antes de montar os prints. A frase de baixo da faixa não quebra linha: frase comprida
+  sai cortada na beirada (aconteceu no print do erro 2; abri, vi e encurtei).</li>
+<li><strong>Não rodei o <code>perdas.py</code>:</strong> neste xerox ele só dá alarme na sombra da lombada (tomos 1 e 3, e o próprio diário de quem
+  editou: "31 páginas, sombra da lombada e 3 números que estão no PDF") e não pega erro de lugar.</li>
+<li><strong>A trava deu "falha inesperada" uma vez ao abrir uma imagem</strong> (a p. 180 lado a lado: um arquivo dela estava ocupado);
+  abri de novo a mesma imagem e passou.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro, comparado com os tomos 1 e 3</h2>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Nada de texto perdido.</strong> O corte "seguindo o conteúdo" tirou a sombra da lombada das 212 páginas, sem apagar cabeçalho,
+  número, nota de rodapé, nem os "Corolários" em itálico.</li>
+<li><strong>Erro 1: nas páginas curtas (fim de capítulo), o cabeçalho e o número descem.</strong> 19 páginas com 1,1 a 2,9 cm e 1 leve
+  (uns 5 mm). Aqui a descida varia mais que no tomo 3 (lá era quase sempre ~3 cm): <strong>quanto mais curta a página, mais desce</strong>
+  (a p. 81 do livro, com uns três quartos de texto, desce 1,1 cm; a p. 52, com um quarto, desce 2,7 cm). No scan, o
+  cabeçalho dessas páginas está na altura das vizinhas.</li>
+<li><strong>Erro 2: nas aberturas de capítulo, o bloco sobe.</strong> 23 páginas (as 22 aberturas do índice que começam com espaço em
+  cima, e a p. 63, que começa com uma tese). A abertura fica com ~24 mm em cima e ~24 mm embaixo; nas páginas cheias são
+  ~7 mm. No scan, a última linha das aberturas está na altura das vizinhas.</li>
+<li>As duas coisas parecem a mesma regra (a página que não enche a altura fica centrada na altura), como os revisores dos
+  tomos 1 e 3 disseram. <strong>Dedução pelas medidas</strong>; não li o programa nem refiz o livro.</li>
+</ul>
+<p><strong>Mudou:</strong></p>
+<ul>
+<li><strong>As páginas deixadas em branco saem do tamanho certo</strong> (as 10). Como no tomo 3, e diferente do tomo 1 (8 de 10 mais
+  estreitas). Quem editou também diz isso no diário.</li>
+<li><strong>O número impresso é a página do PDF + 6</strong>, não + 4: o tomo 2 tem a meia folha de rosto e uma página de "Obras do autor"
+  antes do índice.</li>
+</ul>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Página curta com nota de rodapé no pé não desce</strong> (p. 132 do livro): a nota fica no pé, como no scan, e a página enche a
+  altura; o cabeçalho fica no lugar. Página de "Corolários" que desce até o pé no scan também fica certa (p. 171).</li>
+<li><strong>A página de fim de livro sem cabeçalho</strong> (os "Corolários" da p. 218) fica centrada; no scan está um pouco mais alta.
+  Não conto como erro (não tem cabeçalho para desalinhar e nada se perde).</li>
+</ul>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li>O lugar do bloco nas páginas que não enchem a altura (erros 1 e 2). Nos três tomos, <strong>nem o diário nem o registro de quem
+  editou falam disso.</strong> Quem edita confere tamanho, cor, riscas, perdas e numeração, e todas essas medidas passam: o erro
+  é de lugar, e só aparece medindo a distância da tinta à beirada ou olhando o livro aberto em par.</li>
+<li>Quem editou diz no diário que abriu 6 das 17 páginas da janela "Antes de processar" e conferiu as outras 11 no PDF. Não
+  achei problema nessas páginas, mas a skill de editar manda abrir todas.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Meça primeiro</strong> (tamanho e margens de tinta) e <strong>olhe todas</strong> as páginas lado a lado.</li>
+<li><strong>Confira o "+ N" do número impresso</strong> neste livro: muda de tomo para tomo (tomos 1 e 3: + 4; tomo 2: + 6). O programa
+   dos prints tem esse número escrito dentro.</li>
+<li><strong>Para cada página fora do padrão, meça no scan, inclusive para tirar erro:</strong> diferença de 2 a 3 mm costuma já estar no
+   scan.</li>
+<li><strong>Página curta com nota de rodapé no pé fica certa;</strong> só a página curta sem nada no pé desce.</li>
+<li><strong>O caminho do original está no registro</strong>, e a ordem manda tirar dali: ao ler a linha do registro, você vê o que quem
+   editou diz. Leia só a coluna do caminho e deixe o resto para o fim (eu li a linha inteira no começo; não usei como prova).</li>
+<li><strong>Abra cada print antes de pôr no relatório:</strong> a frase comprida sai cortada.</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Aqui o índice acaba nos "Corolários" da p. 218 e o PDF também; a p. 217 fecha o capítulo
+   "Comentários finais sôbre o Meon". O livro não diz "tomo 2" na meia folha de rosto (só "Filosofia Concreta"); o tomo vem
+   do nome do arquivo e da planilha.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Nos três tomos, as "Margens iguais" deixaram o bloco centrado na altura nas páginas que não enchem a página. Antes de
+  editar o próximo xerox deste tipo, vale alguém comparar, num livro destes, a opção de lugar usada com a opção "em cima".</li>
+<li>A conferência de quem edita podia medir a distância da tinta ao alto de cada página: o cabeçalho que desce aparece em
+  segundos.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Notas e erros dos revisores dos tomos 1 e 3 (ramos <code>revisao-filosofia-concreta-1-2026-12-24</code> e
+  <code>revisao-filosofia-concreta-3-2026-12-24</code>).</li>
+<li>O diário de quem editou: <code>.claude/worktrees/edicao-livros-3/relatorios/edicao-livros-2026-12-23/diario.md</code>, seção
+  "Filosofia Concreta, tomo 2".</li>
+<li>Medidas: <code>programas/margens_de_tinta.py</code> e <code>programas/altura_do_bloco_no_scan.py</code> (as listas por página estão no
+  ONDE-PAREI desta revisão).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 06:30</p>
+</body>
+</html>
