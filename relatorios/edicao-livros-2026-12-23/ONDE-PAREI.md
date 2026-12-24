@@ -275,6 +275,28 @@ pasta. Olho: cada mosaico de perdas, cada folha de contato do PDF inteiro dos li
 print de problema (abri todas as imagens que entraram no relatório). O veredito final de cada livro é do conferente
 separado (D-1135).
 
+## O print que prova
+
+Abri 19 de 19 imagens da pasta `prints/`, uma por uma, cada uma depois da última vez que foi gerada:
+- `filtros-LUL087-p040.png`: os cinco filtros na p. 40 do vol. 3; Tirar o fundo com a letra do scan.
+- `filtros-LUL087-p009.png`: folha de rosto; o vermelho fica no Tirar o fundo, vira preto no Preto e branco.
+- `filtros-MFS023-p020.png`: tomo 1, p. 20; o Preto e branco com a letra cheia.
+- `filtros-LUL020-p040.png`: De laudibus, p. 40; na tela cheia a letra miúda não se distingue entre os filtros.
+- `corte-cabecalho-LUL087.png`: o cabeçalho e a faixa de enfeite apagados pelo "seguindo o conteúdo", guardados pelo corte de sempre.
+- `branco-de-outro-tamanho-LUL087.png`: a p. 6 (em branco) menor que as vizinhas.
+- `legibilidade-LUL087-1..3.png`: nada perdido (texto e nota, fac-símile e legenda, página do aviso do fundo).
+- `legibilidade-MFS023-1..2.png`: nada perdido (texto, folha de rosto).
+- `risco-acertado-MFS023-p096.png`: o fio da lombada antes e depois do corte à mão.
+- `legibilidade-MFS009-1..4.png`: nada perdido; na p. 40 sobra o fio no alto.
+- `sombra-150pontos-MFS009-p040.png`: o risco da lombada com a receita e com a borda preta.
+- `legibilidade-LUL020-1.png`: De laudibus, mesmo texto a 300 pontos (parecem iguais nessa escala).
+- `resolucao-LUL020-p040.png`: a mesma linha ampliada igual; o PDF editado mais quadriculado.
+
+## Páginas em que foi conferido
+
+Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres vol. 3 (276), Filosofia Concreta tomo
+1 (205): folha de contato do PDF inteiro aberta, `perdas.py` em todas as páginas e os mosaicos abertos.
+
 ## Ressalvas
 
 - **Só 3 livros gravados dos 55 da lista.** O resto não coube (ver "O que falta").
