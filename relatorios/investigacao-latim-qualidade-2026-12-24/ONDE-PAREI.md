@@ -282,7 +282,9 @@ nada** (é fora da pasta do projeto). Nada foi gravado no acervo, em `D:\Livros 
 ## Testes
 
 Nenhum arquivo do programa mudou; os commits só acrescentam documentos e programas de medir na pasta do relatório. Os
-ganchos do commit rodaram as provas deles a cada commit (42 passaram, 3 pulados). Rodada do GitHub: ver abaixo.
+ganchos do commit rodaram as provas deles a cada commit (42 passaram, 3 pulados). **Rodada do GitHub 51528698679: verde**
+(as 5 partes da suíte, os botões e prints da janela real e o porteiro; disparada com o ramo no commit `bdb1c579`, item 4;
+o item 5 só acrescentou documentos).
 
 ## Testes com peça de mentira
 
@@ -329,4 +331,4 @@ Não se aplica: nada do processamento mudou.
 
 ## Commit
 
-(preenchido abaixo, depois do último commit)
+`5acfe7ad` (item 5) e o commit seguinte, que só preenche esta seção e a rodada do GitHub.
