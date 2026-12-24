@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS003-2.png",
+ "altura": 560,
+ "titulo": "A sabedoria do ser e do nada — folha de rosto do volume II",
+ "linha": "Página 233 do PDF final (no PDF do livro: folha 118, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.24). Caminho: dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-003.pdf",
+   "pagina": 118,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS003-conteudo.pdf",
+   "pagina": 233,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-003.pdf",
+   "pagina": 118,
+   "dpi": 300,
+   "recorte": [
+    0.55,
+    0.25,
+    0.95,
+    0.5
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS003-conteudo.pdf",
+   "pagina": 233,
+   "dpi": 300,
+   "recorte": [
+    0.16727716727716727,
+    0.26131511528608026,
+    0.9987789987789988,
+    0.4987190435525192
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

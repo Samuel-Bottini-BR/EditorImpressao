@@ -58,7 +58,10 @@ def ler_numero(img: Image.Image, tmp: Path) -> int | None:
         if not linha:
             continue
         # algarismos antigos (o "1" que parece "I" ou "l", o "0" que parece "O"): aceita, se houver um algarismo de verdade
-        m = re.match(r"^([\dIlO]{1,3})\b", linha) or re.search(r"\b([\dIlO]{1,3})$", linha)
+        # continuação de 24/12: o número no pé entre travessões ("— 57 —", livros do Mário) não começa nem acaba a
+        # linha com algarismo: aceita também a linha que é só o número com traços, pontos ou espaços em volta
+        m = (re.match(r"^([\dIlO]{1,3})\b", linha) or re.search(r"\b([\dIlO]{1,3})$", linha)
+             or re.fullmatch(r"[\s\-\u2013\u2014_.,:;'\"~=]*([\dIlO]{1,3})[\s\-\u2013\u2014_.,:;'\"~=]*", linha))
         if m and re.search(r"\d", m.group(1)):
             return int(m.group(1).replace("I", "1").replace("l", "1").replace("O", "0"))
     return None

@@ -292,3 +292,66 @@ preta do scanner, e não o corte automático (por isso o corte à mão tem de se
   são erro do leitor: 134 lido 184). Lado a lado (`prints/legibilidade-MFS024-1` e `-2`): nada perdido.
 - **02h45 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
   2.pdf`, 3 linhas no registro (as três cópias) e 3 nas colunas. A Filosofia Concreta está completa (3 tomos).
+
+## 24/12 — continuação (agente novo, ordem `ORDEM-continuacao.md`, "pode" D-1161)
+
+Cópia `edicao-livros-3-continuacao`, pasta de rascunho `saida_edicao3b/` (programa escondido, pasta de dados em
+`saida_edicao3b/dados`). Programas novos: `rodar.py` (manda a sequência de pedidos de cada passo; para nos passos de olho),
+`pedidos/q_ver_avisos.py` (lista inteira da janela "Antes de processar" + mosaico de cada página da lista, desenhada pela
+mesma função da tela e do PDF), `q_continuar.py` (só continua se todas as páginas da lista já foram abertas), `q_mosaico.py`
+(páginas do "Para revisar" antes de tirar/deixar em branco), `q_filtros.py` (os filtros de perto, mesma função da tela
+cheia), `q_voltar.py`, `paginas_do_pdf.py`, `numeros_mosaico.py` (os números impressos de cada página em sequência, para
+ler de olho quando o Tesseract não lê), `dividir_volumes.py`. Consertos nos meus pedidos: `a02` e `p32` (a janela de
+arquivo do Qt não aceitava o caminho inteiro no campo: entro na pasta e escrevo só o nome), `p33` (espera a tela de
+processamento abrir antes de esperar ela fechar), `numeracao.py` (aceita "— 57 —").
+
+**Erro meu de pilotagem (05h20), sem dano:** o `p33` (esperar o PDF) rodou por cima do `p31` parado na janela de pasta, e a
+janela Confirmar não andava; cliquei "Processar" por outro pedido. O PDF saiu no lugar certo (`saida_edicao3b/pdfs`);
+conferi que nada foi gravado em `Documentos\Editor de Impressao`. O `rodar.py` agora espera o `p31` terminar antes do `p33`.
+
+### A sabedoria do ser e do nada, vols. I e II (MFS-003 = MFS-004), D comum, 205 folhas, 342 pontos
+
+- **05h00 — Olhei o livro inteiro antes** (4 folhas de contato): folha 1 a capa fotografada (lombada e capa, escura); folha 2
+  à direita a meia folha de rosto; folha 3 a lista "Coleção Uma Nova Consciência"; folha 5 à direita a folha de rosto ("I
+  volume", Editora Matese); índice na folha 7; sombra da lombada forte no meio de quase toda folha, e as folhas 1 a 21 com
+  outro tamanho de digitalização. **O volume II começa na folha 118** (meia folha de rosto, folha de rosto "II volume",
+  advertência, índice); o livro termina no colofão da gráfica (folha 205). Sem figuras, sem cor.
+- **Automático** (Dividir o do ScanTailor, Endireitar, Cortar seguindo o conteúdo, Preto e branco, Margens iguais): 119 s,
+  410 páginas. **Filtros de perto** (`saida_edicao3b/comparar/MFS003-filtros-p030.png`): o Preto e branco deixa a letra
+  cheia e preta; Melhorar e Mágico pro ficam como o xerox. **Preto e branco.**
+- **"Para revisar" aberto página por página** (`saida_edicao3b/conf/MFS003-inicio.png`): **tirei** 1 e 2 (a capa, as duas
+  metades da folha 1) e 3 (a metade em branco antes da meia folha de rosto: assim a meia folha de rosto fica na frente; nas
+  folhas de duas páginas a página da direita é a da frente) — 3 páginas; **deixei em branco** 5, 9, 21, 53, 65, 233, 235,
+  337 (vazia com a sombra, sem o aviso de "em branco": conferi no original, folha 169), 355, 409, e depois 15, 27 e 277
+  (vazias com uma barra preta da sombra, vistas no mosaico da janela "Antes de processar").
+- **Os jeitos de cortar** (o mesmo livro, 407 páginas em todos; páginas com risco preto de 3 cm ou mais pela `riscas.py`):
+  seguindo o conteúdo 63 (19 de 6 cm ou mais), tamanhos quase todos iguais (13,9 × 19,8 cm; 4 páginas quase vazias um
+  pouco menores); **corte de sempre** 75, páginas de 7 tamanhos (as quase vazias até 18,6 × 22,0); **sem corte** 78, 19,1 ×
+  22,0 cm (a página guarda a margem e a sombra); **seguindo o conteúdo + "Achar a página dentro da borda preta", "cortar
+  fora"** 65 (17 de 6 cm ou mais). Nenhum apagou o número da página nem o cabeçalho nas páginas que abri. **Escolhido:
+  seguindo o conteúdo.** Das variantes de teste (corte de sempre, sem corte, borda preta) não abri os mosaicos da janela
+  "Antes de processar" antes de continuar: eram PDFs de teste, descartados pelas medidas; o escolhido teve todas as páginas
+  da lista abertas (3 mosaicos e mais 2 páginas que entraram depois).
+- **A sombra da lombada sobra** como risco preto na beirada de dentro em ~60 páginas, às vezes uma barra partida de 2 a 4 mm
+  (`prints/legibilidade-MFS003-1.png`; `saida_edicao3b/conf/MFS003-conteudo-riscas6.png`, as 18 piores). Não cobre letra.
+  **Fiz como o Samuel decidiu para os livros de 150 pontos em 24/12 ("pode deixar o risco"): ficou, com as páginas no
+  registro.** Ressalva: a decisão foi dada para os de 150 pontos; a receita do tipo D diz "acertar à mão". Vai como ponto
+  para a gerente confirmar com ele (os projetos ficam guardados para acertar depois, se ele quiser).
+- **Numeração impressa** (o Tesseract leu só 36 de 407 páginas: número miúdo entre travessões): li de olho, página por
+  página, no mosaico dos números (`saida_edicao3b/conf/MFS003-num-01..04.png`): volume I impresso = página do PDF + 4 até
+  a 232, volume II recomeça e vai até a 179, **sem página faltando nem repetida**.
+- **Lado a lado** (`prints/legibilidade-MFS003-1.png` texto com o número do pé; `-2.png` folha de rosto do volume II):
+  **nada perdido**; o texto do verso que aparecia por transparência saiu.
+- **Gravado em dois PDFs, um por volume, cada um na sua pasta** (D-1106, D-1109: "se tiver mais de um volume também coloque
+  uma pasta para cada volume"): `Mário Ferreira dos Santos\A sabedoria do ser e do nada\Volume I\... - volume I.pdf` (230
+  páginas, até a Errata) e `...\Volume II\... - volume II.pdf` (177 páginas, da meia folha de rosto do vol. II ao colofão);
+  separados por `dividir_volumes.py` (só copia as páginas; confere que as duas faixas cobrem as 407 sem sobra). 2 linhas no
+  registro por volume (MFS-003 e MFS-004, o mesmo arquivo). Ressalva: a planilha tem os dois volumes numa linha só, com um
+  caminho de saída; se o Samuel preferir um PDF só, é juntar os dois.
+- **Visto no programa (a conferir; efeito de uma escolha, talvez defeito):** rodar o Automático com só a etapa "Cortar as
+  bordas" marcada (para testar o corte de sempre) **desligou o Dividir e as Margens iguais do livro** (antes: dividir,
+  endireitar, cortar, limpar, margens; depois: endireitar, cortar, limpar; `dividir_folhas` e `margens_iguais` falsos). As
+  páginas já divididas continuaram (410), mas o PDF sairia sem as margens. Rodei de novo com a receita inteira. O agente
+  anterior rodava sempre com todas as etapas; anoto para a skill.
+- **Visto no programa:** a lista da janela "Antes de processar" cresce depois de "ver" (desenhar umas páginas acerta os
+  avisos de outras: 2 a 4 páginas novas por vez, 3 voltas na variante da borda preta).

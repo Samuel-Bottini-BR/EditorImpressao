@@ -1,0 +1,4 @@
+[
+ {"nome": "MFS003-1", "livro": "A sabedoria do ser e do nada", "oque": "texto corrido, com a sombra da lombada que fica", "orig": "saida_edicao3b/livros/MFS-003.pdf", "pag_orig": 28, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS003-conteudo.pdf", "pag_final": 53, "onde_orig": "folha 28, à direita", "zoom_orig": [0.55, 0.78, 0.95, 0.95], "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"},
+ {"nome": "MFS003-2", "livro": "A sabedoria do ser e do nada", "oque": "folha de rosto do volume II", "orig": "saida_edicao3b/livros/MFS-003.pdf", "pag_orig": 118, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS003-conteudo.pdf", "pag_final": 233, "onde_orig": "folha 118, à direita", "zoom_orig": [0.55, 0.25, 0.95, 0.5], "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"}
+]
