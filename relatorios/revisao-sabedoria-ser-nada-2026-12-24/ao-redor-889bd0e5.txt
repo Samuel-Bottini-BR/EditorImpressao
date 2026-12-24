@@ -1,0 +1,54 @@
+# Testes afetados e o que está ao redor
+
+Versão: 889bd0e5cc55546c93e42234335aaa4e4e0537f0 (partida 4253a77646429e1c006417bea9711d9960146f0d)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/ONDE-PAREI.md
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/erros.html
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/erros.md
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/erro-1-paginas-brancas-de-outro-tamanho.png
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/erro-2-par-desalinhado-vol1-p188-189.png
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/erro-2-par-desalinhado-vol2-p80-81.png
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/erro-3-texto-sobe-de-um-par-para-o-outro-vol2-p84-87.png
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/erro-4-risco-fora-da-lista.png
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/bloco_de_texto.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/contato_do_editado.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/contato_do_original.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/copiar_para_rascunho.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/folha_e_paginas.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/medir_paginas.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/metades_do_original.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/pares_scan_pdf.py
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/bloco_de_texto.py::(no corpo do arquivo, linha 70)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/bloco_de_texto.py::main
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/folha_e_paginas.py::(no corpo do arquivo, linha 55)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/folha_e_paginas.py::main
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/medir_paginas.py::main
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/metades_do_original.py::(no corpo do arquivo, linha 36)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/metades_do_original.py::main
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/pares_scan_pdf.py::(no corpo do arquivo, linha 54)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::(no corpo do arquivo, linha 224)
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::faixa
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::junta_vertical
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::lado_a_lado
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::main
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::metade_scan
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::print_brancas
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::print_fio
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::print_par
+- relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/prints_sabedoria.py::print_salto
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
