@@ -119,7 +119,10 @@ class _Pedidos:
 
     def __init__(self, janela, app) -> None:
         self.janela, self.app = janela, app
-        self.vistos: set[str] = set()
+        # Os pedidos que já estão na pasta quando o piloto abre são de antes: NÃO se executam de novo. (Incidente de
+        # 24/12: ao reabrir o piloto com a pasta cheia, ele executou de novo 188 pedidos antigos em 3 minutos, abrindo
+        # livros e rodando o Automático sozinho; parei o processo.)
+        self.vistos: set[str] = {a.name for a in PEDIDOS.glob("*.py")}
         self.ns = {"J": janela, "app": app, "esperar": esperar, "foto": foto, "achar": achar,
                    "modal": modal, "Qt": Qt, "RAIZ": RAIZ, "ERROS": _ERROS, "GUARDA": {}}
         self.relogio = QTimer()

@@ -223,3 +223,16 @@ Nada do programa mudou.
 - **Medi o tamanho declarado nos outros livros:** LUL-018 (Contemplationes) também diz 4,8 × 6,8 cm; LUL-011 (Ars magna)
   7,5 × 10,6 cm; LUL-101 (Opera parva) 17,7 × 25,8 cm (normal). Os volumes das Obres que vieram do LuraDocument dizem
   11 a 13 × 21 a 22 cm (normal).
+
+## 24/12 — continuação, com as respostas do Samuel
+
+- **01h29 — Pergunta 1 respondida (D-1151, "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica").**
+  Gravei a versão de sempre do "Aristóteles e as mutações" (com o fio da lombada em 31 páginas, listadas no registro) em
+  `D:\Livros para imprimir\Mário Ferreira dos Santos\Aristóteles e as mutações\Aristóteles e as mutações.pdf`.
+- **01h31 — INCIDENTE com o meu programa de pilotar (erro meu, não do Editor):** ao reabrir o piloto, ele executou de
+  novo, em 3 minutos, 188 pedidos antigos que estavam na pasta (abrir livros, rodar o Automático, tirar páginas). Vi pelo
+  livro aberto errado (De laudibus, com a janela do Automático aberta) e parei o processo dele (o meu, pelo identificador
+  da tarefa). Conferido: nada mudou em `D:\Livros para imprimir\` (só a gravação das 01h29), os PDFs de trabalho estão
+  intactos; o que pode ter mudado é o estado dos livros abertos na pasta de dados separada, e algum `mapas/*.json`.
+  Consertei o piloto: os pedidos que já estão na pasta quando ele abre não se executam mais. Antes de mexer em cada
+  livro, confiro o estado dele no programa.
