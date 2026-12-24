@@ -4,33 +4,36 @@ Ordem: `relatorios/revisao-obres-vol3-2026-12-24/ORDEM.md` (na pasta principal; 
 Cópia: `D:\programas\EditorImpressao\.claude\worktrees\revisao-obres-vol3`, ramo `revisao-obres-vol3-2026-12-24`, partindo
 de `266c7bea`.
 
-## Onde estou agora (24/12, 05:10)
+## Onde estou agora (24/12, 05:50)
 
-**Parado no item 1, na página 13 de 276, porque a trava deu "falha inesperada" duas vezes ao abrir as imagens.**
-Mensagem, depois de abrir as imagens das páginas 5 a 8 e de novo depois das páginas 10 a 13: "Trava: falha inesperada
-(TimeoutError: a ligação dos agentes está trancada por outra abertura); nada passa sem conferir." As imagens abriram (eu as
-vi), mas não sei se a trava contou essas aberturas. Na primeira vez abri mais uma imagem (página 9) e passou; na segunda,
-parei, como a gerente mandou.
+**Item 1 feito: as 276 páginas olhadas.** Seguem os itens 2 (notas) e 3 (relatório).
 
-A gerente respondeu à pergunta da cópia da ordem: "siga pela opção 1" (não gravar a ORDEM.md na cópia; ler na pasta
-principal). A trava também pediu, em dois comandos, que eu começasse com `cd` para a minha cópia; fiz isso, como ela indica.
+O que houve no caminho (as respostas da gerente):
+- A cópia da ordem: a trava não deixou gravar a ORDEM.md na cópia; a gerente: "siga pela opção 1" (ler na pasta
+  principal).
+- A trava deu "falha inesperada (TimeoutError: a ligação dos agentes está trancada por outra abertura)" ao abrir
+  imagens; a gerente: vem do disco ocupado por outra tarefa dela; abrir de novo a mesma imagem e anotar quais deram
+  falha. Deram falha: as páginas 5 a 8, 10 a 13, 88 a 91 e 238 a 241 (abertas de novo, uma a uma, e passaram) e uma
+  edição deste arquivo (repetida e passou).
+- A trava pediu, em dois comandos, que eu começasse com `cd` para a minha cópia; fiz isso (a gerente: "está certo").
 
-Já feito no item 1: as duas PDFs copiadas para a pasta de trabalho
-(`C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\obres3\`); a ligação "página do editado → página do
-original" (`programas/ligar_paginas.py`: página N do editado = página N+6 do original até a 275; a 276 = original 286; de
-fora: original 1 a 6, 282 a 285, 287, 288 — ainda a conferir de olho); o tamanho e as margens de tinta das 276 páginas
-(todas 158,2 × 233,1 mm); as imagens lado a lado (`programas/lado_a_lado_uma_por_folha.py`, 110 pontos por polegada).
+Como liguei cada página do PDF à do original: `programas/ligar_paginas.py` (semelhança da imagem pequena, em ordem):
+página N do PDF = página N+6 do original, de 1 a 275; a 276 o programa ligou à 286 (em branco) e eu corrigi a olho para
+a 282 (a última página da Taula) — `ligacao_conferida.csv` na pasta de trabalho
+`C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\obres3\`. Conferido também no número impresso de
+cada página olhada (página do PDF − 4, de 8 a 237; nas notas, página do PDF − 2).
 
-### Páginas olhadas até agora (1 a 13)
+### As páginas olhadas (todas, de 1 a 276)
 
 - 1 certa (falso-rosto "Obres de Ramon Lull, Volum III"; o verso de outra página que aparecia por transparência sumiu)
 - 2 certa (Publicacions lullianes)
 - 3 certa (folha de rosto "Libre de Contemplació, Tom II", vermelho e preto em cores)
-- 4 **a anotar**: o carimbo roxo da biblioteca ("Institute of Mediaeval Studies, May 6 1953") saiu quase todo apagado; ficaram
+- 4 **ERRO 1 (pequeno)**: o carimbo roxo da biblioteca ("Institute of Mediaeval Studies, May 6 1953") saiu quase todo apagado; ficaram
   pedaços soltos ("MAY", "953") que parecem sujeira; o número a lápis 17703 ficou
 - 5 certa (falso-rosto "Libre de Contemplacio, Vol. I (Acabament)")
 - 6 certa (verso em branco, deixado em branco)
-- 7 certa (Als suscriptors; a marca a lápis da biblioteca no pé, "BQ 6717 .A3 1906", ficou pela metade, mais clara)
+- 7 **ERRO 1 (pequeno)**: "Als suscriptors"; o texto está certo, mas a marca a lápis da biblioteca no pé, "BQ 6717
+  .A3 1906", ficou pela metade, mais clara
 - 8 certa (dois pontinhos na beirada direita, quase invisíveis)
 - 9 certa (abertura da Distinção XII, cap. 60, faixa de enfeite inteira)
 - 10 certa (p. 8, cabeçalho inteiro)
@@ -92,7 +95,7 @@ tomo 3), na pasta `lado85`.
 - 101 certa (p. 97, fim de capítulo com florão)
 - 102 certa (p. 98, cap. 77)
 - 103 certa (p. 99)
-- 104 **pequeno, a anotar**: p. 100; o carimbo roxo da biblioteca no pé ("May 6 1953") saiu quase todo apagado e ficaram
+- 104 **ERRO 1 (pequeno)**: p. 100; o carimbo roxo da biblioteca no pé ("May 6 1953") saiu quase todo apagado e ficaram
   pedaços soltos, como na página 4
 - 105 e 106 certas (p. 101, 102)
 - 107 certa (p. 103, fim da Distinção XVI, com florão; "Contemplacio-II-8")
@@ -162,15 +165,16 @@ tomo 3), na pasta `lado85`.
 - 241 certa (p. 237, página curta: "Acabat es lo primer volum de Contemplacio. E comensa lo segon.", com florão; cabeçalho no alto)
 
 - 242 certa (verso em branco, deixado em branco; no original só a transparência da página seguinte)
-- 243 certa (página de título "Illustracions y Notes", sem número, como no original; "Contemplacio-II-17")
+- 243 certa (página de título "Illustracions y Notes", p. 241 pela Taula, sem número, como no original;
+  "Contemplacio-II-17")
 - 244 certa (verso em branco, deixado em branco)
-- 245 certa (p. 241 sem número no original; "I. El derrer capítol", com faixa de enfeite)
-- 246 certa (p. 244, "Text original"; a numeração pula de 241 para 244 já no original: ver "O que ficou de fora")
+- 245 certa (p. 243 pela Taula, sem número impresso, como no original; "I. El derrer capítol", com faixa de enfeite)
+- 246 certa (p. 244, "Text original"; sobre os números 239 e 240 que não aparecem, ver "O que ficou de fora")
 - 247 a 253 certas (p. 245 a 251, catalão nas pares e latim nas ímpares, como no original)
 - 254 a 271 certas (p. 252 a 269, o fim do livro e da tradução latina, "Amen" na 270 e na 271)
 - 272 certa (verso em branco, deixado em branco)
 - 273 a 275 certas (Taula, p. 271 a 273)
-- 276 **pequeno, a anotar**: Taula, p. 274 (no original é a página 282 do arquivo; o meu programa de ligar tinha posto
+- 276 **ERRO 2 (pequeno)**: Taula, p. 274 (no original é a página 282 do arquivo; o meu programa de ligar tinha posto
   a 286, em branco, e eu corrigi a olho): conteúdo inteiro; mas ficou um fio fino cinza na beirada direita, uns 6 cm,
   do meio para baixo: é a beirada da folha do scan, que fica porque o livro foi feito sem corte
 
@@ -183,11 +187,33 @@ tomo 3), na pasta `lado85`.
 - original 283, 284, 285, 286: guardas brancas; 287: bolso e etiqueta da biblioteca (Pontifical Institute of Mediaeval
   Studies, 17703); 288: contracapa de pano
 - Nenhuma página do livro ficou de fora. Prova: `fora_inicio.png` e `fora_fim.png` na pasta de trabalho.
-- A numeração impressa pula de 241 para 244 (original 251 → 252). Já é assim no original. A assinatura de caderno
-  "Contemplacio-II-17" está na p. 239 e a "II-18" na p. 257: entre elas há exatamente 16 páginas impressas contando
-  239, 240, 241 e 244 a 256, o tamanho de um caderno. Por isso a minha dedução é que o livro pulou os números 242 e 243
-  (não falta folha). O texto da p. 241 acaba no fim do parágrafo e a p. 244 começa uma seção nova ("Text original").
-  Dedução minha, não provada sem outro exemplar.
+- **A numeração (corrigido depois de olhar a Taula):** o índice dá a p. 243 para "El derrer capítol" (a primeira
+  página das notas, PDF 245, sem número impresso), e a seguinte é a 244. Então a página "Illustracions y Notes" (PDF
+  243) é a 241 e o verso dela a 242. Os números que **não aparecem** são **239 e 240**: entre o verso em branco da
+  p. 237 (PDF 242 = p. 238) e a página "Illustracions y Notes". Já é assim no original (e, segundo quem editou, também
+  no outro scan do mesmo livro). As marcas de caderno do pé ("Contemplacio-II-16" na p. 231, "II-17" na página
+  "Illustracions", "II-18" na p. 257) mostram um caderno de 8 páginas (231 a 238) e depois um de 16 páginas inteiro:
+  dentro dos cadernos não falta folha. Pode faltar uma folha solta (2 páginas) entre eles, ou o livro pode ter pulado os
+  dois números; sem outro exemplar não se sabe. O texto não fica cortado: a p. 237 fecha o volume ("Acabat es lo
+  primer volum...") e a seguinte é o título das notas. Dedução minha pelas marcas de caderno.
+  (Quem editou escreveu no registro que faltam "241 e 242"; pela Taula são 239 e 240.)
+
+### Medidas de lugar (o erro dos tomos 1 e 3 do Filosofia Concreta)
+
+- Tamanho: as 276 páginas têm 158,2 × 233,1 mm, inclusive as 5 deixadas em branco (`margens_de_tinta.py`). O erro das
+  páginas em branco de outro tamanho **não acontece** aqui.
+- Lugar do conteúdo: `deslocamento_do_bloco.py` casou o perfil da tinta de cada página do PDF com o da página do
+  original. As 271 páginas com tinta estão deslocadas o mesmo tanto: 5,1 mm para baixo (de 4,6 a 5,6) nas páginas
+  ímpares, e 7,1 mm nas pares (que no scan são 4 mm mais baixas); só a p. 4 sai do padrão, porque o carimbo sumiu e o
+  perfil mudou. Ou seja: sem corte, a página inteira do scan foi posta no meio da página nova, **sem empurrar o bloco**.
+- O cabeçalho fica na mesma altura nas páginas cheias, nas curtas (60, 153, 185, 241, 253, 276) e entre a página par e
+  a ímpar: a 22,2 mm do alto nas pares e 21,6 nas ímpares (no scan, 14,4 e 15,2). As aberturas de capítulo ficam onde
+  estavam. O **cabeçalho mais baixo nas páginas curtas e a abertura mais alta não acontecem** aqui.
+- Fios na margem: `fios_na_margem.py` achou só a p. 276 (19 mm de fio somado em 6 cm) e a 88 (9 mm em 1 cm). Os outros
+  fiozinhos que vi (p. 95, 113, 130) têm menos de 8 mm.
+- Cabeçalhos: conferido de olho em todas as páginas de texto: nenhum cabeçalho nem número de página apagado (o defeito
+  da outra tentativa, com o corte "seguindo o conteúdo", não está nesta versão). As páginas sem cabeçalho são as que já
+  não têm no original: as 12 aberturas de distinção e das notas, a Taula, as folhas de rosto e as brancas.
 
 Falha da trava de novo depois de abrir as páginas 238 a 241: abri de novo as quatro, uma a uma, e passou.
 
@@ -214,7 +240,7 @@ Nenhuma página olhada ainda; nada gravado fora deste arquivo.
 
 ## Plano (copiado da ordem, com os mesmos números)
 
-1. [ ] Olhar as 276 páginas, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50.
+1. [x] Olhar as 276 páginas, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50.
 2. [ ] As notas para a skill dos revisores, nos três formatos.
 3. [ ] O relatório `erros`, nos três formatos, e este ONDE-PAREI com o formulário da entrega.
 
