@@ -124,6 +124,19 @@ páginas cheias o cabeçalho fica a 7,4 mm do alto; nas páginas curtas de fim d
 - 137 a 147: certas (p. 141 a 151).
 - 148 (p. 152, fim do capítulo): texto inteiro; cabeçalho 28 mm mais baixo (achado A).
 - 149, 150: certas (p. 153, 154).
+- 151 a 160: certas (p. 155 a 164).
+- 161: certa (p. 165; página mais curta no livro, cabeçalho 26 mm mais baixo: achado A).
+- 162: verso em branco, mais estreita (o mesmo de 6).
+- 163: certa (p. 167, título de capítulo).
+- 164 (p. 168, fim do capítulo): texto inteiro; cabeçalho 30 mm mais baixo (achado A).
+- 165 a 168: certas (p. 169 a 172; a 168 tem a nota de rodapé no pé, como no livro).
+- 169: certa (p. 173, o quadro das formas puras do juízo, inteiro; cabeçalho 7 mm mais baixo, leve).
+- 170 a 205: certas (p. 174 a 209). A 205 (p. 209) é a última do scan: termina a Tese 97 com o parágrafo fechado.
+
+**Abri 205 de 205.** Todas as páginas do original que são do livro estão no PDF, na ordem, sem repetir: a única metade do
+scan que ficou de fora é a metade esquerda da folha 1, em branco (medida: 1 ponto escuro em 416.500). A numeração impressa
+segue sem pulo (página do PDF + 4, conferida na imagem de cada página de texto). Nenhuma sombra ou fio da lombada ficou;
+nenhuma linha, nota, cabeçalho ou número cortado; nenhuma página torta ou deitada.
 
 Achados até aqui:
 - **A. Nas páginas curtas (fim de capítulo), o cabeçalho e o número da página saem bem mais baixos que nas outras.** Nada
@@ -131,6 +144,19 @@ Achados até aqui:
   23, 50, 55, 58, 61, 72, 74, 82, 87, 108, 125, 129, 135, 148, 164 (e menos, 9 a 11 mm: 34, 96). Dedução minha, lida no código
   (`core/margens_scantailor.py`): é o jeito "onde estava na página" das Margens iguais, que imita o ScanTailor e põe o bloco
   na mesma proporção de espaço em cima e embaixo que havia na folha; não é a altura de verdade.
+  Lido na função `margens_suaves_mm`: no jeito "onde estava na página", o espaço de cima é o centro do conteúdo (em fração
+  da folha de ANTES do corte, aqui ~21,6 cm de altura) vezes a altura da página do livro (18 cm), menos metade do conteúdo.
+  Numa página cheia, o centro fica no meio e o bloco encosta na margem de cima; numa página curta, o centro fica no terço
+  de cima da folha e o bloco desce. Isso é a conta do ScanTailor, copiada linha a linha (diz o comentário do arquivo).
+  Não refiz o livro para provar; é dedução da leitura.
+- **B. As páginas deixadas em branco saem mais estreitas** (122,8 mm contra 126,2): 8 das 10 (6, 10, 24, 56, 62, 126, 136,
+  162); a 106 e a 130 saem da largura das outras. Defeito do programa já anotado por quem editou e na skill; o registro diz
+  "10 versos em branco ... saem 3 mm mais estreitas", mas são 8 (o diário de quem editou diz certo: 8).
+
+Prints (abertos e olhados um por um, 3 de 3):
+- `prints/erro-1-cabecalho-mais-baixo-p26-27.png`
+- `prints/erro-1-cabecalho-mais-baixo-p128-129.png`
+- `prints/erro-2-pagina-branca-mais-estreita.png`
 
 ## Perguntas para o Samuel
 
