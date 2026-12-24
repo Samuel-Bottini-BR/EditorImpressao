@@ -9,11 +9,11 @@ for chave in m.filtros:
     m.cartoes[chave].escolhido.emit(chave)
     chegou = esperar(120, lambda: m._imagem(chave) is not None)
     esperar(0.5)
-    foto(m, RAIZ / f"saida_edicao3/comparar/{nome}-{chave}-janela.png")
+    foto(m, RAIZ / f"saida_edicao3b/comparar/{nome}-{chave}-janela.png")
     img = m._imagem(chave)
     if img is not None:
         arr = np.asarray(img)
         if arr.ndim == 3:
             arr = arr[..., ::-1]  # o programa trabalha em BGR (OpenCV)
-        Image.fromarray(arr).save(RAIZ / f"saida_edicao3/comparar/{nome}-{chave}.png")
+        Image.fromarray(arr).save(RAIZ / f"saida_edicao3b/comparar/{nome}-{chave}.png")
     escreva("filtro", chave, "chegou:", chegou, None if img is None else np.asarray(img).shape)

@@ -10,4 +10,4 @@ for n in GUARDA["girar"]:
     depois = [f.rotacao for f in J.projeto.folhas]
     mud = [i + 1 for i, (a, b) in enumerate(zip(antes, depois)) if a != b]
     escreva(f"p. {n}: folhas que mudaram {mud}; rotação agora {depois[n - 1]}")
-    foto(J, RAIZ / f"saida_edicao3/piloto/fotos/MFS006-girada-p{n:03d}.png")
+    foto(J, RAIZ / f"saida_edicao3b/piloto/fotos/MFS006-girada-p{n:03d}.png")

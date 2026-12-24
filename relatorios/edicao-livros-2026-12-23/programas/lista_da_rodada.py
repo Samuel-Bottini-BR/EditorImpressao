@@ -5,11 +5,11 @@ Uso (da pasta da cópia de trabalho):
     python relatorios/edicao-livros-2026-12-23/programas/lista_da_rodada.py
 
 Junta três fontes, todas já conferidas:
-  - `saida_edicao3/sha1.json` (impressao_digital.py): quais linhas da planilha são o mesmo arquivo, byte a byte;
-  - `saida_edicao3/tipos.json` (classificação da primeira rodada): o tipo de PDF de cada livro;
+  - `saida_edicao3b/sha1.json` (impressao_digital.py): quais linhas da planilha são o mesmo arquivo, byte a byte;
+  - `saida_edicao3b/tipos.json` (classificação da primeira rodada): o tipo de PDF de cada livro;
   - LEITURA, abaixo: o que eu li no próprio livro (folha de rosto, meia folha de rosto, lista das obras do autor,
     camada de texto), página por página, com a página onde li. O que não consegui ver fica escrito "não vista".
-Grava `saida_edicao3/lista.json` (um registro por livro diferente) e escreve a tabela em Markdown na saída padrão,
+Grava `saida_edicao3b/lista.json` (um registro por livro diferente) e escreve a tabela em Markdown na saída padrão,
 para o ONDE-PAREI.
 
 Seguro mudar: o texto das observações. Arriscado: a chave de cada registro em LEITURA é o primeiro ID do grupo de
@@ -24,9 +24,9 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
-SHA = RAIZ / "saida_edicao3" / "sha1.json"
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
-SAIDA = RAIZ / "saida_edicao3" / "lista.json"
+SHA = RAIZ / "saida_edicao3b" / "sha1.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+SAIDA = RAIZ / "saida_edicao3b" / "lista.json"
 
 # Os tipos da primeira rodada, com as duas correções desta: LUL-037/038 são do tipo C (a própria primeira rodada
 # conferiu no LUL-037), e o MFS-087 é o mesmo xerox do MFS-083 com as folhas deitadas (visto a olho, p. 1 a 3).

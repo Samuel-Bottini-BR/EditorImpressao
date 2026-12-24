@@ -11,7 +11,7 @@ for n, pg in enumerate(p.paginas_ativas, 1):
     mapa.append([n, folha.indice + 1, metade])
     extra.append({"pdf": n, "orig": folha.indice + 1, "metade": metade, "filtro": pg.filtro,
                   "recorte": pg.recorte, "indice": pg.indice + 1})
-destino = RAIZ / "saida_edicao3" / "mapas" / f"{GUARDA['nome']}.json"
+destino = RAIZ / "saida_edicao3b" / "mapas" / f"{GUARDA['nome']}.json"
 destino.parent.mkdir(parents=True, exist_ok=True)
 destino.write_text(json.dumps(mapa), encoding="utf-8")
 destino.with_suffix(".extra.json").write_text(json.dumps(extra, ensure_ascii=False), encoding="utf-8")

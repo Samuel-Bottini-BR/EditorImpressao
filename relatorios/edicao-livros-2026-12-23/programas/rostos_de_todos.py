@@ -22,7 +22,7 @@ import fitz
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
 ALTURA = 430
 POR_IMAGEM = 6
 

@@ -8,4 +8,4 @@ cb=c["borda_preta_fazer"]; i=[j for j in range(cb.count()) if "intar" in cb.item
 if i: cb.setCurrentIndex(i[0])
 esperar(1)
 escreva({k: m.estado.opcoes.get(k) for k in ("borda_preta","borda_preta_ate","borda_preta_fazer","cortar_pelo_conteudo")})
-foto(m, RAIZ/"saida_edicao3/piloto/fotos/MFS006-cortar-borda.png")
+foto(m, RAIZ/"saida_edicao3b/piloto/fotos/MFS006-cortar-borda.png")

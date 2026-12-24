@@ -1,7 +1,7 @@
 """Monta a comparação dos filtros de uma página: a página inteira em cada filtro e um pedaço ampliado, lado a lado.
 
 Uso: python lado_a_lado_filtros.py <prefixo> <x0> <y0> <largura> <altura> <saida.png> [legenda]
-  <prefixo>: ex. saida_edicao3/comparar/LUL067-p040 (lê <prefixo>-<filtro>.png, as imagens que a tela cheia dos filtros
+  <prefixo>: ex. saida_edicao3b/comparar/LUL067-p040 (lê <prefixo>-<filtro>.png, as imagens que a tela cheia dos filtros
   do programa mostrou); o pedaço é dado em frações da página (0 a 1).
 Só junta imagens que o programa fez; não muda nenhuma delas além de ampliar o pedaço (sem suavizar: vizinho mais
 próximo, para não esconder serrilhado).

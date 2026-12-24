@@ -12,7 +12,7 @@ for etapa in ("dividir", "endireitar", "cortar", "limpar", "gravuras", "margens"
     if (item.checkState() == Qt.Checked) != quer:
         item.setCheckState(Qt.Checked if quer else Qt.Unchecked)
 esperar(1)
-foto(m, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA['nome']}-desligar-corte.png")
+foto(m, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA['nome']}-desligar-corte.png")
 escreva("marcadas:", sorted(m.estado.marcadas), "botão:", m.botao_desligar.text(), m.botao_desligar.isEnabled())
 GUARDA["auto"] = m
 m.botao_desligar.click()

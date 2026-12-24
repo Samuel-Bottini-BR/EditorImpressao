@@ -2,7 +2,7 @@
 
 Uso: python pedir.py <arquivo-do-pedido.py> [segundos-de-limite]   (ou "-" para ler o pedido da entrada)
 
-Copia o pedido para `saida_edicao3/piloto/pedidos/<hora>-<nome>.py` e espera o piloto gravar o `.saida` (o sinal de que
+Copia o pedido para `saida_edicao3b/piloto/pedidos/<hora>-<nome>.py` e espera o piloto gravar o `.saida` (o sinal de que
 terminou). Se o limite vencer, diz isso com todas as letras ("NÃO TERMINOU") e mostra o que o pedido já escreveu
 (o `.andando`): pode ser uma caixa do programa esperando resposta.
 """
@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
-PEDIDOS = RAIZ / "saida_edicao3" / "piloto" / "pedidos"
+PEDIDOS = RAIZ / "saida_edicao3b" / "piloto" / "pedidos"
 
 
 def main() -> int:

@@ -3,11 +3,11 @@
 Uso (da pasta da cópia de trabalho):
     python relatorios/edicao-livros-2026-12-23/programas/calc_justo.py <original.pdf> <pdf_automatico.pdf> <pag_pdf=pag_programa,...>
 
-Como (só lê): a imagem que a ferramenta Cortar mostra de cada página (`saida_edicao3/justo/tela-pNNN.png`, gravada pelo
+Como (só lê): a imagem que a ferramenta Cortar mostra de cada página (`saida_edicao3b/justo/tela-pNNN.png`, gravada pelo
 pedido p43) e a mesma página no PDF que o programa já fez com o corte automático. No PDF, o texto está limpo (sem a borda
 do scanner); ali acho o retângulo do texto, tirando o fio da lombada (risco comprido e fino). Depois acho onde esse
 pedaço do PDF está na imagem da ferramenta (comparação de imagem, na mesma escala: a folha na tela tem a altura da página
-do original) e escrevo o retângulo, com 4 pontos de folga, em `saida_edicao3/justo/alvos.json`. Quem corta é o programa,
+do original) e escrevo o retângulo, com 4 pontos de folga, em `saida_edicao3b/justo/alvos.json`. Quem corta é o programa,
 com os arrastos do pedido p44; isto só diz para onde.
 
 Arriscado: a folga (com 4 pontos, em 24/12, o corte encostou e cortou o título e o começo das linhas da p. 50: o endireitar e a escala erram 2 a 5 pontos; por isso 12). A nota da comparação vai junto: abaixo de 0,5, a página
@@ -25,7 +25,7 @@ import fitz
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[3]
-PASTA = RAIZ / "saida_edicao3" / "justo"
+PASTA = RAIZ / "saida_edicao3b" / "justo"
 FOLGA = 12   # pontos da tela (~3,5 mm): o endireitar e a escala deixam 2 a 5 pontos de erro
 
 

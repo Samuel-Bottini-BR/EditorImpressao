@@ -5,7 +5,7 @@ Uso (da pasta da cópia de trabalho):
         uma linha por pedido, com as páginas grandes (altura 760 pontos), o número da página em cima, para abrir e
         dizer o que cada uma é (capa, folha em branco, folha da biblioteca, régua de cor, página do livro);
     python .../imagem_das_sobras.py amostra <saida.png> GRUPO|ID_A|ID_B [N, padrão 20] [início] [quantas]
-        para os arquivos só de imagem: um par de páginas a cada N do alinhamento (`saida_edicao3/inteiros.json`), lado a
+        para os arquivos só de imagem: um par de páginas a cada N do alinhamento (`saida_edicao3b/inteiros.json`), lado a
         lado, a metade de cima de cada uma em tamanho de ler (o título corrente, o número e as primeiras linhas), para
         confirmar a olho que o texto é o mesmo nos dois arquivos.
 
@@ -22,8 +22,8 @@ import fitz
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
-INTEIROS = RAIZ / "saida_edicao3" / "inteiros.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+INTEIROS = RAIZ / "saida_edicao3b" / "inteiros.json"
 
 
 def _fonte(t: int):

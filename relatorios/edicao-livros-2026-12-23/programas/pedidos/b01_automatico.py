@@ -27,7 +27,7 @@ if GUARDA["etapas"].get("limpar") and GUARDA.get("filtro"):
     lista.escolher("limpar"); esperar(1)
     op.radios_de_filtro[GUARDA["filtro"]].click(); esperar(1)
 esperar(2)
-foto(m, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA['nome']}-automatico.png")
+foto(m, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA['nome']}-automatico.png")
 escreva("marcadas:", sorted(m.estado.marcadas), "frase:", m.estado.frase())
 escreva({k: m.estado.opcoes.get(k) for k in ("cortar_pelo_conteudo", "filtro_padrao", "forca_preto",
                                             "misto_so_as_letras", "limpar_pontinhos", "dividir_como")})

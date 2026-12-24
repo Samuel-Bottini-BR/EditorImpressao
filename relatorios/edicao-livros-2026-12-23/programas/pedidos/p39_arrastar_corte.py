@@ -16,4 +16,4 @@ for k in range(1, passos + 1):
     QTest.mouseMove(alvo, p); esperar(0.05)
 QTest.mouseRelease(alvo, Qt.LeftButton, Qt.NoModifier, para); esperar(15, lambda: False)
 escreva("recorte agora:", J.projeto.paginas[J.tela_conferir.indice_pagina].recorte)
-foto(J, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get("foto_corte","MFS029-cortar-depois")}.png")
+foto(J, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get("foto_corte","MFS029-cortar-depois")}.png")

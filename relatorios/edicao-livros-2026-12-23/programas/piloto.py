@@ -1,7 +1,7 @@
 """Piloto: abre o Editor de Impressão escondido e executa pedidos que chegam por arquivo.
 
 POR QUE EXISTE. A ordem desta tarefa manda usar o programa como o Kaique, mas sem nada aparecer na tela do Samuel
-(`QT_QPA_PLATFORM=offscreen`) e com a pasta de dados dentro de `saida_edicao3/`. Sem janela na tela não há mensagens do
+(`QT_QPA_PLATFORM=offscreen`) e com a pasta de dados dentro de `saida_edicao3b/`. Sem janela na tela não há mensagens do
 Windows para clicar; então o piloto aciona os mesmos botões e controles da janela de verdade (`botao.click()`,
 `acao.trigger()`, os sinais do Qt), como o `teste_botoes.py`, e tira os prints da própria janela (`widget.grab()`).
 Para eu poder OLHAR antes de decidir (como o Kaique), o programa fica aberto e eu mando um pedido de cada vez.
@@ -9,9 +9,9 @@ Para eu poder OLHAR antes de decidir (como o Kaique), o programa fica aberto e e
 COMO SE USA (da pasta da cópia de trabalho):
     python relatorios/edicao-livros-2026-12-23/programas/piloto.py          (deixa aberto, em segundo plano)
     python relatorios/edicao-livros-2026-12-23/programas/pedir.py arquivo.py (manda um pedido e espera)
-Cada pedido é um trecho de Python gravado em `saida_edicao3/piloto/pedidos/<nome>.py`. O piloto o executa com as
+Cada pedido é um trecho de Python gravado em `saida_edicao3b/piloto/pedidos/<nome>.py`. O piloto o executa com as
 variáveis `J` (a JanelaPrincipal), `app`, e as ajudas abaixo (`esperar`, `foto`, `achar`, `modal`, `escreva`), e grava
-o que ele escrever em `saida_edicao3/piloto/pedidos/<nome>.saida`. Um pedido pode abrir uma caixa do programa (que trava
+o que ele escrever em `saida_edicao3b/piloto/pedidos/<nome>.saida`. Um pedido pode abrir uma caixa do programa (que trava
 o pedido até alguém responder); o piloto continua lendo pedidos enquanto isso, e outro pedido responde a caixa.
 
 O QUE NÃO FAZ. Não muda nenhum arquivo do programa. Não troca nenhuma peça do programa por outra. A única coisa que
@@ -32,8 +32,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
-DADOS = RAIZ / "saida_edicao3" / "dados"
-PEDIDOS = RAIZ / "saida_edicao3" / "piloto" / "pedidos"
+DADOS = RAIZ / "saida_edicao3b" / "dados"
+PEDIDOS = RAIZ / "saida_edicao3b" / "piloto" / "pedidos"
 
 # Antes de qualquer import do Qt e do programa (o Qt lê a plataforma ao criar a aplicação; o programa lê
 # LOCALAPPDATA a cada gravação, historico.pasta_de_dados).
@@ -56,7 +56,7 @@ def _guardar_erro(tipo, valor, tb) -> None:
     """Exceção de dentro de um botão (o clique não a devolve): anota e mostra no pedido da vez."""
     texto = "".join(traceback.format_exception(tipo, valor, tb))
     _ERROS.append(texto)
-    (RAIZ / "saida_edicao3" / "piloto" / "excecoes.log").open("a", encoding="utf-8").write(
+    (RAIZ / "saida_edicao3b" / "piloto" / "excecoes.log").open("a", encoding="utf-8").write(
         time.strftime("%H:%M:%S ") + texto + "\n")
 
 
@@ -114,7 +114,7 @@ def modal():
 
 
 class _Pedidos:
-    """Lê `saida_edicao3/piloto/pedidos/*.py` e executa um por um (pode haver pedido dentro de pedido, quando um
+    """Lê `saida_edicao3b/piloto/pedidos/*.py` e executa um por um (pode haver pedido dentro de pedido, quando um
     deles abre uma caixa que espera resposta)."""
 
     def __init__(self, janela, app) -> None:
@@ -196,7 +196,7 @@ def main() -> int:
     janela.resize(1600, 900)
     janela.show()
     pedidos = _Pedidos(janela, app)  # noqa: F841 - o relógio fica vivo com ele
-    (RAIZ / "saida_edicao3" / "piloto" / "pronto.txt").write_text(str(os.getpid()), encoding="utf-8")
+    (RAIZ / "saida_edicao3b" / "piloto" / "pronto.txt").write_text(str(os.getpid()), encoding="utf-8")
     return app.exec()
 
 

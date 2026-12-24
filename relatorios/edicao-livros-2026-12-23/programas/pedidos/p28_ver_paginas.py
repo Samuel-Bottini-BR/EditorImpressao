@@ -7,6 +7,6 @@ for n in GUARDA.get("ver", []):
     c.ir_para_pagina(n - 1)
     esperar(60, lambda: c.indice_pagina == n - 1 and not c.findChild(type(c), "x"))
     esperar(12, lambda: False)
-    foto(J, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-area-p{n:03d}.png")
+    foto(J, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-area-p{n:03d}.png")
     al = J.projeto.paginas[n - 1].alertas
     escreva(f"p. {n}: avisos {al}")

@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comparar_pares import JANELA, Livro, nota  # noqa: E402  (a mesma conta de "parecida" da conferência)
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
 ALTURA = 640
 
 
@@ -100,7 +100,7 @@ def main(argv: list[str]) -> int:
             ident, ps = x.split(":")
             manuais[ident] = [int(v) for v in ps.split(",")]
     regs = {r["ID"]: r for r in json.loads(TIPOS.read_text(encoding="utf-8"))}
-    pares = json.loads((RAIZ / "saida_edicao3" / "pares.json").read_text(encoding="utf-8"))
+    pares = json.loads((RAIZ / "saida_edicao3b" / "pares.json").read_text(encoding="utf-8"))
     livros = {i: Livro(regs[i]["caminho"]) for i in ids}
     a = livros[ids[0]]
     pags = {ids[0]: manuais.get(ids[0]) or [_rosto_automatico(a), int(a.n * 0.40), int(a.n * 0.70)]}

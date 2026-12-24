@@ -12,4 +12,4 @@ for n, qual in [(n, "tirar") for n in GUARDA.get("tirar", [])] + [(n, "branco") 
     b.click(); esperar(1)
     pg = J.projeto.paginas[n - 1]
     escreva(f"p. {n}: botão '{antes}' (à vista: {vis}); tirada={pg.apagada} em_branco={getattr(pg, 'em_branco', None)}")
-foto(J, RAIZ / "saida_edicao3/piloto/fotos/p27_painel.png")
+foto(J, RAIZ / "saida_edicao3b/piloto/fotos/p27_painel.png")

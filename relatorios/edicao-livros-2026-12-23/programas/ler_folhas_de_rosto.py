@@ -8,7 +8,7 @@ O que faz, só lendo (fitz.open, nunca grava nos livros):
     (os scans do Internet Archive, do Google Books e do ABBYY trazem o texto lido por OCR; os xerox não trazem);
   - o título e o assunto gravados no próprio PDF (metadados);
   - as linhas que citam volume, tomo, parte, livro, "fim", "índice" (em português, catalão, castelhano e latim).
-Grava `saida_edicao3/textos.json` ({ID: {"meta", "paginas": {n: texto}, "achados": [...]}}), fora do git.
+Grava `saida_edicao3b/textos.json` ({ID: {"meta", "paginas": {n: texto}, "achados": [...]}}), fora do git.
 
 O texto lido por OCR erra letras; ele serve para APONTAR a página da folha de rosto e o que ela diz. A conferência
 de verdade é a imagem da página, aberta a olho (programa `folhas_de_rosto_em_imagem.py`).
@@ -28,7 +28,7 @@ import fitz
 
 PLANILHA = Path(r"D:\programas\Biblioteca Digital\Listas para impressao\Entrada do Editor - Lulio e Mario Ferreira.csv")
 RAIZ = Path(__file__).resolve().parents[3]
-SAIDA = RAIZ / "saida_edicao3" / "textos.json"
+SAIDA = RAIZ / "saida_edicao3b" / "textos.json"
 
 INICIO = 30   # páginas lidas do começo
 FIM = 8       # páginas lidas do fim

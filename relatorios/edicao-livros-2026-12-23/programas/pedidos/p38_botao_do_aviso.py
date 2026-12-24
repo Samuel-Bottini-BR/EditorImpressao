@@ -11,4 +11,4 @@ for n, texto in GUARDA["aviso"].items():
         bs[0].click(); esperar(12, lambda: False)
     pg = J.projeto.paginas[n - 1]
     escreva(f"p. {n}: '{texto}' clicado={bool(bs)}; recorte {pg.recorte}; avisos {pg.alertas}")
-    foto(J, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-aviso-p{n:03d}.png")
+    foto(J, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-aviso-p{n:03d}.png")

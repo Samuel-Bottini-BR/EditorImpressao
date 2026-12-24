@@ -54,7 +54,7 @@ for n in GUARDA["justo"]:
     if pg.recorte:
         escreva(f"p. {n}: já tinha corte à mão {pg.recorte}; parto dele")
     g = imagem(alvo)
-    foto(alvo, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-justo-p{n:03d}-antes.png")
+    foto(alvo, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-justo-p{n:03d}-antes.png")
     claro = (g > 150).astype(np.uint8)
     ys, xs = np.nonzero(claro)
     pag = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)   # a folha na tela
@@ -102,7 +102,7 @@ for n in GUARDA["justo"]:
         passos.append((lado, de, para, J.projeto.paginas[n - 1].recorte))
     final = retangulo(pag, J.projeto.paginas[n - 1].recorte)
     ok = all(abs(a - b) <= 3 for a, b in zip(final, (tx0, ty0, tx1, ty1)))
-    foto(alvo, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-justo-p{n:03d}-depois.png")
+    foto(alvo, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-justo-p{n:03d}-depois.png")
     resultado[n] = {"folha": pag, "alvo": (tx0, ty0, tx1, ty1), "final": final, "ok": ok,
                     "recorte": J.projeto.paginas[n - 1].recorte}
     escreva(f"p. {n}: folha {pag} texto {(tx0, ty0, tx1, ty1)} corte {final} {'CONFERE' if ok else 'NÃO CONFERE'}")

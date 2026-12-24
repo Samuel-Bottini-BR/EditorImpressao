@@ -9,7 +9,7 @@ programa, só lendo o livro:
   - "repetida da p. X": o texto dela é quase igual ao de outra página do MESMO arquivo (página escaneada duas vezes);
   - "texto sem par": tem texto e não é repetida (pode ser página do livro que falta no outro arquivo: olhar!);
   - "imagem": sem texto e com tinta (capa, gravura, régua de cor, folha da biblioteca: olhar).
-Grava `saida_edicao3/sobras_classificadas.json` e imprime. A palavra final é a do olho, nas imagens grandes.
+Grava `saida_edicao3b/sobras_classificadas.json` e imprime. A palavra final é a do olho, nas imagens grandes.
 """
 
 from __future__ import annotations
@@ -22,9 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conferir_inteiros import Arquivo  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
-SOBRAS = RAIZ / "saida_edicao3" / "sobras.json"
-SAIDA = RAIZ / "saida_edicao3" / "sobras_classificadas.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+SOBRAS = RAIZ / "saida_edicao3b" / "sobras.json"
+SAIDA = RAIZ / "saida_edicao3b" / "sobras_classificadas.json"
 
 
 def classificar(arq: Arquivo, p: int) -> str:

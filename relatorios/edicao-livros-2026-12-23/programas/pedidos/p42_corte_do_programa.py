@@ -10,4 +10,4 @@ if b:
     b[0].click(); esperar(10, lambda: False)
 escreva("recorte depois:", J.projeto.paginas[n - 1].recorte)
 vis = [w for w in J.findChildren(QWidget) if type(w).__name__ == "Visualizador" and w.isVisible()][0]
-foto(vis, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-programa-p{n:03d}.png")
+foto(vis, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-programa-p{n:03d}.png")

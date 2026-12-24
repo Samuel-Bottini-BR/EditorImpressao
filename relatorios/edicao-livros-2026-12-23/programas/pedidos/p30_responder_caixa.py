@@ -5,7 +5,7 @@ m = modal()
 nome = type(m).__name__ if m else None
 escreva("caixa:", nome, m.windowTitle() if m else "")
 if m is not None:
-    foto(m, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-caixa-{nome}.png")
+    foto(m, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-caixa-{nome}.png")
 if nome == "JanelaDosAvisos":
     from PySide6.QtWidgets import QListWidget, QTreeWidget, QTableWidget
     for lst in m.findChildren(QListWidget):

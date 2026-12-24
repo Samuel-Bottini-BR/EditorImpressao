@@ -12,7 +12,7 @@ De onde vem cada dado (nada inventado aqui):
   - o arquivo escolhido nos livros que estão em mais de um arquivo: D-1129 a D-1132 (escolhas do Samuel, 23/12);
   - o que fica de fora desta rodada: o "Não pode mexer" 7 da ordem;
   - o caminho de entrada, o título e as páginas: a planilha do Samuel (só lida).
-Grava `saida_edicao3/lista3.json` e escreve a tabela em Markdown (para o ONDE-PAREI).
+Grava `saida_edicao3b/lista3.json` e escreve a tabela em Markdown (para o ONDE-PAREI).
 
 Seguro mudar: os textos. Arriscado: tirar um livro de FORA sem a ordem mandar.
 """
@@ -26,7 +26,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
 PLANILHA = Path(r"D:\programas\Biblioteca Digital\Listas para impressao\Entrada do Editor - Lulio e Mario Ferreira.csv")
-SAIDA = RAIZ / "saida_edicao3" / "lista3.json"
+SAIDA = RAIZ / "saida_edicao3b" / "lista3.json"
 
 # Cada livro desta rodada: (cópias de origem, a primeira é a que se edita; tipo; grupo; autor; obra (pasta); volume;
 # tomo; o que fica de fora e por quê; observação). Grupos: "A comum" (volumes das Obres, letra moderna), "A latim

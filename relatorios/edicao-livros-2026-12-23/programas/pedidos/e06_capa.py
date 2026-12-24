@@ -9,4 +9,4 @@ i=[j for j in range(cb.count()) if "nesta" in cb.itemText(j) or "só esta" in cb
 if i: cb.setCurrentIndex(i[0])
 esperar(1)
 escreva("rodar:", cb.currentText(), m.estado.frase(), {k: m.estado.opcoes.get(k) for k in ("borda_preta",)})
-foto(m, RAIZ/"saida_edicao3/piloto/fotos/MFS006-auto-capa.png")
+foto(m, RAIZ/"saida_edicao3b/piloto/fotos/MFS006-auto-capa.png")

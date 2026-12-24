@@ -8,7 +8,7 @@ arquivo. Isso quase sempre basta, mas "nada dá como feito o que não conferiu":
 calcula a impressão digital (SHA-1) do arquivo todo. Dois arquivos com a mesma impressão são o mesmo livro, byte a
 byte; esses são os "repetidos" (D-1112: editados uma vez só, uma linha do registro por cópia de origem).
 
-Só lê: abre cada arquivo com open(..., "rb"); nunca grava nos livros. Grava `saida_edicao3/sha1.json`
+Só lê: abre cada arquivo com open(..., "rb"); nunca grava nos livros. Grava `saida_edicao3b/sha1.json`
 ({ID: {"caminho", "bytes", "sha1"}}), fora do git. Se um arquivo não abre (sumiu, sem permissão), anota o erro
 no lugar do sha1 e segue; nunca dá o arquivo como igual a outro sem ter lido.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 
 PLANILHA = Path(r"D:\programas\Biblioteca Digital\Listas para impressao\Entrada do Editor - Lulio e Mario Ferreira.csv")
 RAIZ = Path(__file__).resolve().parents[3]
-SAIDA = RAIZ / "saida_edicao3" / "sha1.json"
+SAIDA = RAIZ / "saida_edicao3b" / "sha1.json"
 
 
 def sha1_do_arquivo(caminho: Path) -> str:

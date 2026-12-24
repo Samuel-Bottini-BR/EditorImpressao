@@ -17,7 +17,7 @@ Como, só lendo os livros (fitz.open; nunca grava neles):
   3. Parecido: pelo texto, pedaços de 4 letras em comum (Jaccard; o mesmo livro deu 0,85 a 0,97, outro 0,07 a 0,16, em
      `comparar_pares.py`); pela miniatura, a correlação. Duas páginas quase em branco contam como parecidas só um pouco
      (podem ser quaisquer duas páginas em branco): quem decide o lugar delas são as vizinhas.
-Grava `saida_edicao3/inteiros.json` e imprime, por par de arquivos: as páginas sem par em cada um, os pares fracos e o
+Grava `saida_edicao3b/inteiros.json` e imprime, por par de arquivos: as páginas sem par em cada um, os pares fracos e o
 tempo. Se um par levar mais de 10 minutos, para e avisa (pedido da gerente).
 
 Seguro mudar: os pesos do alinhamento e a largura da faixa. Arriscado: dar como "inteiro" sem abrir as páginas sem par;
@@ -38,8 +38,8 @@ import fitz
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
-SAIDA = RAIZ / "saida_edicao3" / "inteiros.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+SAIDA = RAIZ / "saida_edicao3b" / "inteiros.json"
 
 LETRAS = 120          # página com menos letras que isto é comparada pela miniatura
 FAIXA = 70            # páginas para cada lado da diagonal que o alinhamento examina

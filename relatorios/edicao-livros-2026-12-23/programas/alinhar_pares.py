@@ -9,7 +9,7 @@ diferente: página repetida, página faltando, página fora de ordem, folhas a m
 Como: anda pelas páginas de A; para cada uma procura em B a mais parecida (a mesma conta de `comparar_pares.py`:
 texto do OCR ou os pontos do desenho) perto do lugar esperado (o desvio da página anterior, 6 páginas para cada
 lado). Anota cada vez que o desvio muda (B ganhou ou perdeu páginas ali) e as páginas de A sem par bom. Só lê os
-livros. Grava `saida_edicao3/alinhamento.json` e imprime um resumo.
+livros. Grava `saida_edicao3b/alinhamento.json` e imprime um resumo.
 
 Seguro mudar: a janela e a nota mínima. Arriscado: tomar o resumo como prova; cada mudança de desvio apontada é
 conferida a olho, na imagem das páginas (`folhas_de_rosto_em_imagem.py`), antes de virar aviso.
@@ -25,8 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comparar_pares import Livro, nota  # noqa: E402  (a mesma conta de "parecida")
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
-SAIDA = RAIZ / "saida_edicao3" / "alinhamento.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+SAIDA = RAIZ / "saida_edicao3b" / "alinhamento.json"
 JANELA = 6
 BOA = {"texto": 0.5, "mancha": 0.3}
 

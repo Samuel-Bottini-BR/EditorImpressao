@@ -1,5 +1,25 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Continuação de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao.md`, "pode" D-1161)
+
+Cópia: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao`, ramo
+`edicao-livros-continuacao-2026-12-24`, partida `f39f4cfc`. Pasta de rascunho: `saida_edicao3b/` (fora do git). Os
+programas da pasta `programas/` foram trocados de `saida_edicao3/` para `saida_edicao3b/` (só o caminho).
+Comecei pelo item 3, com "O que falta" do agente anterior (abaixo). O andamento desta continuação está em
+"Andamento da continuação"; o resto do arquivo é do agente anterior, mantido.
+
+Decisões a mais desta continuação: **D-1161** (24/12): "eu aprovo abrir quantos agente forem necessarios até acabar o
+trabalho, quando o proximo agente acabar a conversa é só voltar nessa ordem e abrir outro automaticamente" · **D-1151**
+(24/12): "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no
+aplicativo e se achou algum problema no app, todo aquele esquema." · **D-1149** (24/12): "pode acrescentar o que aprendeu
+na ultima rodada, pode fazer isso agora" · **D-1155** (24/12): "porque ele diminui a qualidade, isso nunca aconteceu antes
+com nenhum livro, será que não foi nenhum erro do editor? coloque um conferente para investigar, se tiver erros no app,
+ou no revisor me aponte e faça relatorio." (os 3 latinos do LuraDocument de tamanho minúsculo não entram aqui).
+
+### Andamento da continuação
+
+(preenchido livro a livro; cada livro pronto tem o seu commit "Item 3 do plano: ...")
+
 Ordem: `relatorios/edicao-livros-2026-12-23/ORDEM.md` (na pasta principal; "pode" D-1142). Cópia de trabalho:
 `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3`, ramo `edicao-livros-2026-12-23`, partida `21323552`.
 Papel: implementador (uso o programa como o Kaique e escrevo os programas que pilotam a janela e conferem as páginas;

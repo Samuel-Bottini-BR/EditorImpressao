@@ -16,4 +16,4 @@ for chave, quer in (("borda_preta_fazer", GUARDA.get("borda_fazer", "ortar")), (
             cb.setCurrentIndex(i[0])
 esperar(1)
 escreva({k: m.estado.opcoes.get(k) for k in ("borda_preta", "borda_preta_ate", "borda_preta_fazer", "cortar_pelo_conteudo")})
-foto(m, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA['nome']}-cortar-borda.png")
+foto(m, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA['nome']}-cortar-borda.png")

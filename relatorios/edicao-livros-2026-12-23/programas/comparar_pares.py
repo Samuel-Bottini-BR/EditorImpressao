@@ -14,7 +14,7 @@ Como confere, só lendo (fitz.open; nunca grava nos livros):
     marcantes do desenho da página casando com a mesma geometria (ORB + RANSAC, do OpenCV);
   - anota a nota de cada par de páginas (0 a 1) e a diferença de número de página entre A e B (o "desvio").
 Se quase todas as páginas acham par com nota alta e o desvio é quase constante, é o mesmo livro (o desvio é a
-diferença de capa, guardas e folhas da biblioteca no começo). Grava `saida_edicao3/pares.json`.
+diferença de capa, guardas e folhas da biblioteca no começo). Grava `saida_edicao3b/pares.json`.
 
 Seguro mudar: quantas páginas, o tamanho da janela, a resolução da miniatura. Arriscado: tomar uma nota média como
 prova sem olhar as imagens; a prova de verdade é a imagem lado a lado (`imagem_dos_pares.py`), aberta a olho.
@@ -33,8 +33,8 @@ import fitz
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
-SAIDA = RAIZ / "saida_edicao3" / "pares.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+SAIDA = RAIZ / "saida_edicao3b" / "pares.json"
 
 AMOSTRAS = 12
 JANELA = 14        # páginas para cada lado da posição esperada

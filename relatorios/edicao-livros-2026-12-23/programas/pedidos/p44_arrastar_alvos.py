@@ -1,4 +1,4 @@
-# Corte à mão, justo nos quatro lados (D-1151, "faz em um tirar a mão"): para cada página de saida_edicao3/justo/alvos.json
+# Corte à mão, justo nos quatro lados (D-1151, "faz em um tirar a mão"): para cada página de saida_edicao3b/justo/alvos.json
 # (calculado por calc_justo.py), na ferramenta Cortar (tecla X), arrasta com o mouse do Qt as QUATRO alças do retângulo
 # verde (o quadradinho do meio de cada lado) até o retângulo do texto, sem o fio da lombada. Quem corta é o programa;
 # o alvo só diz para onde arrastar. Confere cada página pelo recorte que o programa gravou; foto depois de cada uma.
@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QWidget
 from PySide6.QtTest import QTest
 
 c = J.tela_conferir
-alvos = json.loads((RAIZ / "saida_edicao3/justo/alvos.json").read_text(encoding="utf-8"))
+alvos = json.loads((RAIZ / "saida_edicao3b/justo/alvos.json").read_text(encoding="utf-8"))
 
 
 def arrastar(w, de, para):
@@ -47,5 +47,5 @@ for chave, a in alvos.items():
         arrastar(vis, de, para)
     final = retangulo(a["folha"], J.projeto.paginas[n - 1].recorte)
     ok = all(abs(u - v) <= 3 for u, v in zip(final, a["alvo"]))
-    foto(vis, RAIZ / f"saida_edicao3/justo/depois-p{n:03d}.png")
+    foto(vis, RAIZ / f"saida_edicao3b/justo/depois-p{n:03d}.png")
     escreva(f"p. {n}: alvo {a['alvo']} corte {final} {'CONFERE' if ok else 'NÃO CONFERE'} recorte {J.projeto.paginas[n - 1].recorte}")

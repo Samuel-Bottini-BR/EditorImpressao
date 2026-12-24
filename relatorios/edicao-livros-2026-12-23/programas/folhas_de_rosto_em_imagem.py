@@ -3,7 +3,7 @@
 Uso (da pasta da cópia de trabalho):
     python relatorios/edicao-livros-2026-12-23/programas/folhas_de_rosto_em_imagem.py <saida.png> <ID>:<p1,p2,...> ...
 
-Exemplo: `... saida_edicao3/rostos/r1.png MFS-023:1,2,3 MFS-024:1,2,3`. Cada livro vira uma linha da imagem, com as
+Exemplo: `... saida_edicao3b/rostos/r1.png MFS-023:1,2,3 MFS-024:1,2,3`. Cada livro vira uma linha da imagem, com as
 páginas pedidas lado a lado (número da página do PDF em cima) e o ID e o título da planilha à esquerda. Serve para os
 livros sem camada de texto (os xerox do Mário, os impressos antigos do Lúlio em tons), onde só a imagem diz o volume.
 
@@ -20,7 +20,7 @@ import fitz
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3" / "tipos.json"
+TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
 ALTURA = 520      # altura de cada página na imagem, em pontos
 ROTULO = 260      # largura da coluna do rótulo
 

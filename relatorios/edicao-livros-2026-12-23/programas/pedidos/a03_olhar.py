@@ -5,6 +5,6 @@ escreva("tela:", J.telas.currentIndex(), "modal:", type(m).__name__ if m else No
 p = J.projeto
 if p is not None:
     escreva("livro:", p.caminho_entrada, "folhas:", len(p.folhas), "páginas:", len(p.paginas), "camadas:", p.tem_camadas)
-foto(J, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-olhar.png")
+foto(J, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-olhar.png")
 if m is not None:
-    foto(m, RAIZ / f"saida_edicao3/piloto/fotos/{GUARDA.get('nome','x')}-caixa.png")
+    foto(m, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-caixa.png")
