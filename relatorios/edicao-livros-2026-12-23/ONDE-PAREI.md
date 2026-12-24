@@ -20,6 +20,19 @@ ou no revisor me aponte e faça relatorio." (os 3 latinos do LuraDocument de tam
 
 (preenchido livro a livro; cada livro pronto tem o seu commit "Item 3 do plano: ...")
 
+- [x] A sabedoria do ser e do nada, vols. I e II (MFS-003 = MFS-004): gravado em dois PDFs, um por volume (230 e 177 páginas).
+- [x] Análise de temas sociais, vol. II (MFS-007): gravado (215 páginas).
+- [x] Análise de temas sociais, vol. III (MFS-008): gravado (199 páginas).
+- [ ] Curso de oratória e retórica (MFS-016): em andamento.
+
+**Como continuar um livro (para o próximo agente):** o piloto (`programas/piloto.py`) fica aberto em segundo plano; os
+passos: `comecar.sh <ID> <nome>` (abre, Automático com o corte de sempre, avisos) → `rodar.py ver inicio "<páginas>"` e
+abrir o mosaico → `rodar.py tirar "<tirar>" "<em branco>"` → `rodar.py processar <nome> sempre` → `variantes.sh <nome>
+<etapas>` (termina o de sempre, faz o sem corte e prepara o seguindo o conteúdo, parado na janela "Antes de processar") →
+abrir o mosaico → `rodar.py continuar <nome> conteudo` (repetir se disser "PAREI: abra o mosaico das páginas novas") →
+`conferir_pdf.py`, `riscas.py`, `pares.py`, `numeros_mosaico.py`, `legibilidade.py --casos legib/<nome>.json` →
+`gravar_no_destino.py`.
+
 Ordem: `relatorios/edicao-livros-2026-12-23/ORDEM.md` (na pasta principal; "pode" D-1142). Cópia de trabalho:
 `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3`, ramo `edicao-livros-2026-12-23`, partida `21323552`.
 Papel: implementador (uso o programa como o Kaique e escrevo os programas que pilotam a janela e conferem as páginas;

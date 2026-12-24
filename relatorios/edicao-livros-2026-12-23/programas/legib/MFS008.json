@@ -1,0 +1,4 @@
+[
+ {"nome": "MFS008-1", "livro": "Análise de temas sociais, vol. III", "oque": "a última página, com o cabeçalho e o número no alto", "orig": "saida_edicao3b/livros/MFS-008.pdf", "pag_orig": 100, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS008-conteudo.pdf", "pag_final": 199, "onde_orig": "folha 100, à direita", "zoom_orig": [0.55, 0.02, 0.98, 0.2], "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"},
+ {"nome": "MFS008-2", "livro": "Análise de temas sociais, vol. III", "oque": "texto do meio do livro, de perto", "orig": "saida_edicao3b/livros/MFS-008.pdf", "pag_orig": 50, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS008-conteudo.pdf", "pag_final": 99, "onde_orig": "folha 50, à direita", "zoom_orig": [0.55, 0.7, 0.98, 0.95], "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"}
+]

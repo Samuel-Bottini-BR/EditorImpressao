@@ -376,9 +376,28 @@ conferi que nada foi gravado em `Documentos\Editor de Impressao`. O `rodar.py` a
   medida não serve; vale o par de olho.
 - **Numeração:** o mosaico do cabeçalho (`conf/MFS007-num-01.png`) mostra impresso = página do PDF + 4 nas páginas da
   direita; nas da esquerda a minha ferramenta pegou a sombra em vez do número; nas 30 páginas que abri em pares o
-  cabeçalho está lá. O índice e o fim batem (termina na "Revolução Cubana"? não: este é o vol. II, termina no capítulo do
-  valor, p. 217, e no colofão).
+  cabeçalho está lá. O fim: a última página de texto (p. 217) fecha o parágrafo com a nota de rodapé, e vem o colofão;
+  não conferi o índice deste volume contra a última página (ressalva).
 - **Lado a lado** (`prints/legibilidade-MFS007-1.png` cabeçalho e número; `-2.png` folha de rosto com o carimbo): **nada
   perdido**.
 - **06h40 — Gravado** em `Mário Ferreira dos Santos\Análise de temas sociais\Volume II\Análise de temas sociais - volume
   II.pdf` (215 páginas), 1 linha no registro e nas colunas.
+
+### Análise de temas sociais, vol. III (MFS-008), D comum, 100 folhas, 300 pontos
+
+- **Olhei antes** (`contato/MFS008-olhar.png`; índice e última página de perto, `conf/MFS008-indice-fim.png`): o mesmo
+  xerox do vol. II; folha de rosto "III volume" com o carimbo da biblioteca; termina na p. 203, no fim de "A Revolução
+  Cubana", o último capítulo do índice (201), com a citação fechada. Sem colofão. **Aviso: o vol. I não está na planilha.**
+- **Automático** (receita do tipo D, corte de sempre primeiro; a primeira tentativa de abrir esperou mais que o meu limite
+  vindo da tela "Ficou pronto!", e o Automático falhou sem mexer em nada; rodei de novo): 200 páginas. **Tirei** a p. 1;
+  **deixei em branco** 7, 15, 21, 29, 37, 71, 95, 107, 125, 147, 173 (mosaico `conf/MFS008-inicio.png`); "Lombada
+  incerta" na folha 100: a divisão está certa (p. 202 e 203).
+- **Três jeitos** (199 páginas): corte de sempre 175 páginas com sombra; sem corte 186; **seguindo o conteúdo 57** (de 3 cm
+  ou mais), 15,8 × 22,9 e as 2 em branco menores. Cabeçalhos nos três. **Escolhido: seguindo o conteúdo.** Mosaicos da
+  janela "Antes de processar" abertos (o de sempre, 19 páginas; o do conteúdo, 20 + 5 que entraram depois).
+- `perdas.py` apontou 30 páginas com "linha perdida": abri as 30 em pares (`conf/MFS008-pares.png`): inteiras (falso
+  alarme, como no vol. II).
+- **Lado a lado** (`prints/legibilidade-MFS008-1.png` a última página com o cabeçalho e o número; `-2.png` texto): **nada
+  perdido**.
+- **Gravado** em `Mário Ferreira dos Santos\Análise de temas sociais\Volume III\Análise de temas sociais - volume III.pdf`
+  (199 páginas), 1 linha no registro e nas colunas.
