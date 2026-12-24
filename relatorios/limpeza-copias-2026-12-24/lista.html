@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cópias do programa no disco: o que pode ser apagado</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Cópias do programa no disco: o que pode ser apagado</h1>
+<p>24/12/2026. Cada agente trabalha numa cópia do programa (cerca de 1,5 GB cada). Há 171 cópias; o disco D: tem 140 GB livres.</p>
+<p><strong>Nada foi apagado.</strong> Pela regra do Samuel, só se apaga com a aprovação dele.</p>
+<ul>
+<li><strong>Podem ser apagadas sem perder nada: 35.</strong> O trabalho delas está guardado no GitHub, nenhum guia ou pedido aberto aponta para elas, e não têm pasta de trabalho fora do GitHub.</li>
+<li><strong>Têm pasta de trabalho fora do GitHub: 110.</strong> O trabalho principal está no GitHub, mas há arquivos de rascunho (fotos de teste, PDFs, projetos) que só existem ali. Precisam ser olhadas antes, uma a uma.</li>
+<li><strong>Citadas num guia ou num pedido aberto: 18.</strong> Ficam, porque um agente ainda lê arquivos delas.</li>
+<li><strong>Em uso agora: 4.</strong> Ficam.</li>
+<li><strong>Com trabalho que não está no GitHub: 4.</strong> Ficam; é preciso guardar antes.</li>
+</ul>
+<p>Cada cópia apagada sai com o comando do git que recusa apagar se houver alguma mudança não guardada.</p>
+<h2>Pode apagar (35)</h2>
+<ul>
+<li><code>antes</code></li>
+<li><code>antes-863</code></li>
+<li><code>antigo</code></li>
+<li><code>base-d623</code></li>
+<li><code>conserto-trava-partida</code></li>
+<li><code>estudo-kaique</code></li>
+<li><code>falas</code></li>
+<li><code>kraken-separado</code></li>
+<li><code>livros</code></li>
+<li><code>mapa</code></li>
+<li><code>motor-da-previa-parte2-volta1</code></li>
+<li><code>palavra-cor</code></li>
+<li><code>passo2-enxuto-volta3</code></li>
+<li><code>passo2-enxuto-volta4</code></li>
+<li><code>passo2-enxuto-volta5</code></li>
+<li><code>passo2-enxuto-volta6</code></li>
+<li><code>passo2-enxuto-volta7</code></li>
+<li><code>perguntas-prints</code></li>
+<li><code>pesquisa-impressao</code></li>
+<li><code>pesquisa-margens-scantailor-2026-12-21</code></li>
+<li><code>plano-windows</code></li>
+<li><code>publicar-rapido</code></li>
+<li><code>quadrados-origem</code></li>
+<li><code>regras-agentes</code></li>
+<li><code>regras-ambiguas</code></li>
+<li><code>regras-duplicadas</code></li>
+<li><code>revisao-atualizador</code></li>
+<li><code>revisao-distancia</code></li>
+<li><code>revisao-filosofia-concreta-1</code></li>
+<li><code>revisao-filosofia-concreta-3</code></li>
+<li><code>skills-conferencia-2026-12-11</code></li>
+<li><code>v6904</code></li>
+<li><code>verif-03-11</code></li>
+<li><code>verif-gravuras</code></li>
+<li><code>verif-layout-updf</code></li>
+</ul>
+<h2>Tem pasta de trabalho (110)</h2>
+<ul>
+<li><code>atualizador-4</code> — saida_teste</li>
+<li><code>atualizador-novo</code> — saida_teste</li>
+<li><code>auto-ver</code> — saida_teste,_tmp</li>
+<li><code>brasao</code> — saida_teste</li>
+<li><code>caderno-etapas</code> — saida_teste,_tmp</li>
+<li><code>caixa-conteudo</code> — saida_teste</li>
+<li><code>caixinha-volta</code> — saida_teste,_tmp</li>
+<li><code>catalogo</code> — saida_teste</li>
+<li><code>conferencia-previa-parte2</code> — saida_teste</li>
+<li><code>conserto-corte-g6</code> — saida_teste,_tmp</li>
+<li><code>conserto-trava-retomar</code> — saida_teste</li>
+<li><code>consertos</code> — saida_teste</li>
+<li><code>consertos2</code> — saida_teste</li>
+<li><code>consertos3</code> — saida_teste</li>
+<li><code>cunha-desentortar</code> — saida_teste</li>
+<li><code>desfazer-pagina</code> — saida_teste,_tmp</li>
+<li><code>desinstalar-b</code> — saida_teste</li>
+<li><code>desinstalar-tudo</code> — saida_teste</li>
+<li><code>dividir-ajustes</code> — saida_teste</li>
+<li><code>dividir-arrastar</code> — saida_teste,_tmp</li>
+<li><code>dividir-aviso</code> — saida_teste,_tmp</li>
+<li><code>dividir-caixinha</code> — saida_teste,_tmp</li>
+<li><code>dividir-linha</code> — saida_teste</li>
+<li><code>endireitar</code> — saida_teste</li>
+<li><code>fase2-itens</code> — saida_teste</li>
+<li><code>fase2-novas</code> — saida_teste</li>
+<li><code>fundo</code> — saida_teste</li>
+<li><code>geometria</code> — saida_teste</li>
+<li><code>girar-pagina</code> — saida_teste,_tmp</li>
+<li><code>graves</code> — saida_teste</li>
+<li><code>gravura-a-mao</code> — saida_teste</li>
+<li><code>investiga-desentortar</code> — saida_teste</li>
+<li><code>investiga-inclinado</code> — _tmp</li>
+<li><code>juncao-atualizador</code> — saida_teste,_tmp</li>
+<li><code>juntar-layout3</code> — saida_teste</li>
+<li><code>kaique-etapa2</code> — saida_teste</li>
+<li><code>kaique-etapa3</code> — saida_teste</li>
+<li><code>kaique-etapa4</code> — saida_teste</li>
+<li><code>kaique-juntar</code> — saida_teste</li>
+<li><code>lusiadas-provas</code> — saida_teste</li>
+<li><code>memoria-pdf</code> — saida_teste,_tmp</li>
+<li><code>misto</code> — saida_teste</li>
+<li><code>motor-da-previa-parte1</code> — saida_teste,_tmp</li>
+<li><code>motor-da-previa-parte1-continuacao</code> — saida_teste,_tmp</li>
+<li><code>motor-da-previa-parte1-continuacao2</code> — saida_teste,_tmp</li>
+<li><code>motor-da-previa-parte1-continuacao3</code> — saida_teste,_tmp</li>
+<li><code>motor-da-previa-parte1-continuacao4</code> — saida_teste,_tmp</li>
+<li><code>motor-da-previa-parte2-retomada</code> — saida_teste,_tmp</li>
+<li><code>mover-lado</code> — saida_teste,_tmp</li>
+<li><code>nomes</code> — saida_teste</li>
+<li><code>obra-etapa1</code> — saida_teste</li>
+<li><code>obra-etapa10a</code> — saida_teste</li>
+<li><code>obra-etapa10a-antes</code> — saida_teste</li>
+<li><code>obra-etapa10b</code> — saida_teste,_tmp</li>
+<li><code>obra-etapa4</code> — saida_teste,_tmp</li>
+<li><code>obra-etapa5</code> — saida_teste,_tmp</li>
+<li><code>obra-etapa6</code> — saida_teste</li>
+<li><code>obra-etapa7</code> — saida_teste</li>
+<li><code>obra-etapa9b1</code> — saida_teste</li>
+<li><code>obra-etapa9b2</code> — saida_teste,_tmp</li>
+<li><code>obra-etapa9d</code> — saida_teste,_tmp</li>
+<li><code>obra-promessas</code> — saida_teste</li>
+<li><code>ordem-folhas</code> — saida_teste,_tmp</li>
+<li><code>passo0</code> — saida_teste</li>
+<li><code>passo1</code> — saida_teste</li>
+<li><code>pr-antigo</code> — saida_teste</li>
+<li><code>pr-de5b84e</code> — saida_teste</li>
+<li><code>previa-dividida</code> — saida_teste,_tmp</li>
+<li><code>previa-numero</code> — saida_teste</li>
+<li><code>prints-central</code> — saida_teste,_tmp</li>
+<li><code>provas-girar-antigo</code> — saida_teste</li>
+<li><code>quadrados-capa</code> — _tmp</li>
+<li><code>regras-catalogo</code> — saida_teste</li>
+<li><code>revisao-codigo</code> — saida_teste</li>
+<li><code>testa-girar-capa</code> — saida_teste</li>
+<li><code>teste-cadernos</code> — _tmp</li>
+<li><code>teste-kaique-funcoes</code> — saida_teste</li>
+<li><code>teste-kaique-lusiadas</code> — saida_teste</li>
+<li><code>tira-pares</code> — saida_teste,_tmp</li>
+<li><code>trava-conferencia-volta3</code> — saida_teste</li>
+<li><code>trava-conferencia-volta4</code> — saida_teste</li>
+<li><code>v211</code> — saida_teste</li>
+<li><code>v211-ba5eefe</code> — saida_teste</li>
+<li><code>v211-e49463c</code> — saida_teste</li>
+<li><code>v212</code> — saida_teste</li>
+<li><code>v28-novo</code> — saida_teste</li>
+<li><code>v29-novo</code> — saida_teste</li>
+<li><code>vcs-novo</code> — saida_teste</li>
+<li><code>vcx-4120</code> — saida_teste</li>
+<li><code>vcx-6be46d4</code> — saida_teste</li>
+<li><code>vcx-7020734</code> — saida_teste</li>
+<li><code>vcx-novo</code> — saida_teste</li>
+<li><code>vcx22-novo</code> — saida_teste</li>
+<li><code>verif-cadernos</code> — saida_teste,_tmp</li>
+<li><code>verif-livreto</code> — saida_teste,_tmp</li>
+<li><code>verif-livreto-antes</code> — saida_teste,_tmp</li>
+<li><code>verif-para-revisar</code> — saida_teste</li>
+<li><code>verif-pesel21</code> — saida_teste</li>
+<li><code>verif-t1</code> — saida_teste,_tmp</li>
+<li><code>verif-t1-antes</code> — saida_teste,_tmp</li>
+<li><code>verif-ver</code> — saida_teste,_tmp</li>
+<li><code>vfr22-novo</code> — saida_teste</li>
+<li><code>vlm22</code> — saida_teste,_tmp</li>
+<li><code>vlm22-antes</code> — saida_teste,_tmp</li>
+<li><code>vlm22-av-antes</code> — saida_teste,_tmp</li>
+<li><code>vly-antes</code> — saida_teste</li>
+<li><code>vly-novo</code> — saida_teste</li>
+<li><code>vtc23</code> — saida_teste</li>
+<li><code>vtp23</code> — saida_teste</li>
+<li><code>zoom-mouse</code> — saida_teste,_tmp</li>
+</ul>
+<h2>Citada num guia ou pedido aberto (18)</h2>
+<ul>
+<li><code>conferencia-pares</code></li>
+<li><code>conferencia-previa-parte1</code></li>
+<li><code>conferencia-tres-livros</code></li>
+<li><code>conserto-trava-peca31</code></li>
+<li><code>contas-repetidas-2026-12-19</code></li>
+<li><code>edicao-livros</code></li>
+<li><code>edicao-lulio-mario</code></li>
+<li><code>investigacao-corte-2026-12-23</code></li>
+<li><code>motor-da-previa-parte2</code></li>
+<li><code>motor-da-previa-parte2-continuacao</code></li>
+<li><code>motor-da-previa-parte3</code></li>
+<li><code>obra-juncao</code></li>
+<li><code>passo2</code></li>
+<li><code>passo2-enxuto</code></li>
+<li><code>passo2-enxuto-volta2</code></li>
+<li><code>passo3</code></li>
+<li><code>pesquisa-margens-complemento</code></li>
+<li><code>triagem-regras</code></li>
+</ul>
+<h2>Em uso agora (4)</h2>
+<ul>
+<li><code>edicao-livros-3</code></li>
+<li><code>investigacao-latim-qualidade</code></li>
+<li><code>motor-da-previa-parte3-continuacao2</code></li>
+<li><code>revisao-obres-vol3</code></li>
+</ul>
+<h2>Nao salvo no github (4)</h2>
+<ul>
+<li><code>etapa5</code></li>
+<li><code>etapa5-preparo</code></li>
+<li><code>motor-da-previa-parte3-continuacao</code></li>
+<li><code>verif-cadernos-merge</code></li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 03:12</p>
+</body>
+</html>

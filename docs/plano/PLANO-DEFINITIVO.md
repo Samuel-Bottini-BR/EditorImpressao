@@ -1224,3 +1224,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 24/12/2026 | **A edição continua com quantos agentes novos forem precisos, um de cada vez, abertos sem perguntar de novo (D-1161).** Ele: "eu aprovo abrir quantos agente forem necessarios até acabar o trabalho" | chat | Samuel |
 | 24/12/2026 | **Revisor automático para cada livro que ficar pronto, um de cada vez (D-1162).** Ele: "1 - sim" | chat | Samuel |
 | 24/12/2026 | **Apagar as 33 cópias velhas e conferir a lista de 14/12 (D-1163).** Ele: "pode apagar" | chat | Samuel |
+| 24/12/2026 | **Autorizada de antemão a ordem da volta de conserto, se um conferente desta noite disser que não está pronto, seguindo as regras e decisões (D-1164).** Ele: "eu já deixo autorizada a proxima ordem de serviço para arrumar, desde que siga as regras e decisões" | chat | Samuel |
