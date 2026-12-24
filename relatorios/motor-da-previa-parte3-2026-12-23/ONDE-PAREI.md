@@ -31,8 +31,8 @@ foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-114
   metade. O disco cheio de verdade não deu para provar (pede uma unidade pequena criada com licença de
   administrador): ressalva; só a lógica em volta, com peça de mentira, declarada no teste.
 - [x] 7. Medir depois e tirar o código sem uso (abaixo, "Item 7").
-- [~] 8. Conferir tudo e entregar: o PDF igual, as fotos, o relatório e o filtro de velocidade feitos; **PARADO na
-  rodada inteira do GitHub** (seção "Item 8: as rodadas do GitHub").
+- [~] 8. Conferir tudo e entregar: o PDF igual, as fotos, o relatório e o filtro de velocidade feitos; **PAUSADO pelo
+  Samuel (D-1165) com a rodada 51587697629 andando** (seção "Item 8: as rodadas do GitHub", item 4: o que falta).
 
 ## Arquivos que vou mexer
 
@@ -426,6 +426,16 @@ parte mudou (`_pagina_pronta` → `_desenhar_a_pagina`, iguais à partida; a pe�
    - **A mesma queda antes do gravador existir:** nas rodadas antigas que falharam (23, de 21/11 a 23/12), a rodada
      49028238382 (12/12, primeira parte do motor) teve `tests/test_dialogo_impressao.py` com o mesmo código 3221226505
      ("5 passed" e o processo caiu ao terminar). Ou seja, o processo dos testes já caía assim às vezes, sem o gravador.
+4. **PAUSA pedida pelo Samuel (D-1165, 24/12/2026):** parei aqui. Feitos os passos 1 (a leitura do gravador, com o
+   conserto da espera ao terminar, `bdc9b15a`) e 2 (as rodadas antigas: a mesma queda já tinha acontecido em
+   49028238382, antes do gravador). O passo 3 já estava disparado: **rodada 51587697629** (ponta `bdc9b15a`, com
+   `-f partida=c17c0c0d`), ainda andando na hora da pausa (porteiro, "Falha na partida", botões e a parte 2 da suíte já
+   tinham passado; as partes 1, 3, 4 e 5 ainda rodavam). Não disparei mais nenhuma.
+   **O que falta:** ler o resultado da rodada 51587697629. Se passar: entregar com a ressalva escrita (uma queda sem
+   mensagem, não repetida, e o que procurei). Se cair de novo em `test_caixinha_do_dividir_nao_volta` e a causa for o
+   gravador: voltar a gravação para o jeito anterior (B) e devolver à gerente. Se falhar noutra coisa: parar e avisar.
+   Depois: o formulário da entrega com o número da rodada em "Testes" (e o `parte3.md` diz que a rodada inteira está na
+   entrega).
 
 ## Pergunta respondida pelo Samuel
 
