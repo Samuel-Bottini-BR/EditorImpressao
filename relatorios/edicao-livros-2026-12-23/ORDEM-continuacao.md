@@ -311,3 +311,5 @@ anota os tokens de cada um (D-1135), com ordem e aprovação próprias.
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; o diário; os livros, o
 `registro_edicao.csv` e o `colunas_da_planilha.csv` em `D:\Livros para imprimir\`; "Perguntas para o Samuel" com as perguntas do
 item 4 (o trabalho parado nelas) ou vazia. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao-2026-12-24`.
+
+**Pode:** 24/12/2026 — D-1161 — texto a5c9759b80c2 — selo 7f64dab6ff95
