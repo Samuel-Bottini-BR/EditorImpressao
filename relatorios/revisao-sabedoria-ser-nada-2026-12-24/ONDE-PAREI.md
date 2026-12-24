@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: olhadas as p. 1 a 199 do volume I (folhas 2 a 101 do scan).
+Item 1 em andamento: volume I inteiro olhado (230 páginas); volume II a começar (folhas 117 a 205).
 
 ## Plano (copiado da ordem)
 
@@ -257,3 +257,39 @@ p.196 (200): certa; fio duplo à esquerda
 p.197 (201): certa; risco em cima à direita, fio à direita
 p.198 (202): certa; fio à esquerda e à direita
 p.199 (203) A distinção entre acto e potência: certa; fio à direita
+p.200 (204) Síntese da crítica dos adversários: certa; fio à esquerda
+p.201 (205): certa; tracinhos à esquerda, fio à direita
+p.202 (206) Crítica dialéctico-concreta: certa; fio à esquerda e à direita
+p.203 (207): certa; tracinhos, fio à direita
+p.204 (208): certa; tracinhos, fio grosso à direita em cima
+p.205 (209): certa; tracinhos, fio à esquerda e à direita
+p.206 (210): certa; fio à esquerda e pontilhado à direita
+p.207 (211): certa; fio à direita
+p.208 (212): certa; fio à esquerda
+p.209 (213): certa; risco em cima, tracinhos, fio à esquerda embaixo
+p.210 (214): certa; fio à esquerda
+p.211 (215): certa; tracinhos à esquerda
+p.212 (216): certa; fio à esquerda
+p.213 (217): certa; tracinhos; texto ~8 mm mais baixo que o da 216, na frente dela
+p.214 (218) Da natureza e da limitação do acto: certa; fio à esquerda e à direita
+p.215 (219): certa; tracinhos, fio à esquerda embaixo; texto ~6 mm mais alto que o da 218
+p.216 (220): certa; fio à esquerda
+p.217 (221): certa; tracinhos, fio à esquerda embaixo
+p.218 (222): certa; fio à esquerda e à direita
+p.219 (223) Da multiplicidade e da unidade do acto: certa; tracinhos, fio à direita
+p.220 (224): certa; fio à esquerda
+p.221 (225) Da passagem da potência ao acto: certa; moldura: risco em cima, fio à esquerda e à direita
+p.222 (226) Comentários finais: certa; fio à esquerda e à direita
+p.223 (227): certa; tracinhos e riscos em cima
+p.224 (228): certa; fio à esquerda
+p.225 (229): certa; tracinhos, fio à esquerda em pedaços
+p.226 (230): certa; fio à direita
+p.227 (231): certa; quase limpa
+p.228 (232) curta, última página do texto: certa; fio à esquerda e risco em cima (em L)
+p.229 Errata: certa (quadro inteiro); tracinhos à esquerda
+p.230 branca (verso da errata; no scan, metade esquerda da folha 117): certa
+Fim do volume I: o índice termina em "Comentários finais ... 226" (p.222) e o texto acaba na p.232 do livro (p.228), seguido da errata. A numeração segue p.+4 do começo ao fim, sem pulo nem repetição.
+Passagem para o volume II: a folha 117 do scan dá a última página do vol. I (branca, esquerda) e a primeira do vol. II (meia folha de rosto, direita); nada repetido nem faltando.
+
+VOL II (número impresso = p. + 4)
+p.1 meia folha de rosto do II: texto certo; fio à esquerda na metade de baixo e fio pontilhado à direita
