@@ -18,7 +18,7 @@ Quase tudo (23 GB) é a pasta `conferir`: as imagens das páginas de conferênci
 
 | trabalho | de quando | cópias onde está | arquivos | tamanho | com o nome citado |
 |---|---|---|---|---|---|
-| conferir | 31/12/2000 | conserto-corte-g6, consertos, consertos2, consertos3 e mais 21 | 34765 | 23573 MB | 15674 |
+| conferir | outubro de 2026 (05/10 a 26/10) | conserto-corte-g6, consertos, consertos2, consertos3 e mais 21 | 34765 | 23573 MB | 15674 |
 | teste-kaique-funcoes | 07/11/2026 | teste-kaique-funcoes | 231 | 244 MB | 4 |
 | quadrados-capa-2026-11-13 | 13/11/2026 | quadrados-capa | 141 | 196 MB | 1 |
 | teste-kaique-lusiadas | 06/11/2026 | teste-kaique-lusiadas | 132 | 169 MB | 4 |
