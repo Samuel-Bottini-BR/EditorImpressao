@@ -412,6 +412,20 @@ parte mudou (`_pagina_pronta` → `_desenhar_a_pagina`, iguais à partida; a pe�
    3221226505, 0xC0000409, o Windows fechando o processo de uma vez; nenhuma mensagem de teste). No PC, esse arquivo
    rodou 3 vezes seguidas: 9 passaram nas 3. Ainda não sei se é desta mudança (o gravador é um fio de fundo novo) ou se
    o teste já caía às vezes. **Parei aqui, como a ordem manda.**
+3. **A investigação pedida pela gerente (decisão "A, mas investigue antes", 24/12):**
+   - **O fio do gravador não toca nada do Qt:** ele só recebe a imagem (numpy), o anotado do desenho (dados do Python:
+     os campos da página não têm nenhum objeto do Qt; `modelos.py` e `core/` não importam o PySide6 nesses campos) e
+     a pasta; grava com o OpenCV, o pickle e o disco. Nenhuma imagem, pixmap ou sinal do Qt.
+   - **O que podia ficar no meio:** o fio é de fundo; se o programa (ou o processo dos testes) terminasse com uma página
+     na fila, o Python desmontava os módulos com o fio no meio de um PNG (o OpenCV trabalha fora do Python). Provei de
+     verdade num processo à parte: sem esperar, o arquivo não fica gravado. **Conserto:** `_esperar_ao_sair` (espera
+     a fila ao terminar, até 30 s, antes de o Python desmontar os módulos); teste
+     `test_d065_o_programa_espera_o_gravador_antes_de_terminar` (falha sem a espera: nenhum arquivo). Fechar o livro já
+     esperava (`GerenciadorPrevias.parar`). O teste que caiu não chama `parar` no fim (a janela só é fechada), mas o
+     gravador não depende do Qt: o que ele grava depois disso é só disco.
+   - **A mesma queda antes do gravador existir:** nas rodadas antigas que falharam (23, de 21/11 a 23/12), a rodada
+     49028238382 (12/12, primeira parte do motor) teve `tests/test_dialogo_impressao.py` com o mesmo código 3221226505
+     ("5 passed" e o processo caiu ao terminar). Ou seja, o processo dos testes já caía assim às vezes, sem o gravador.
 
 ## Pergunta respondida pelo Samuel
 

@@ -650,3 +650,34 @@ def test_d065_a_gravacao_no_disco_nao_ocupa_o_lugar_do_desenho(desenho_de_verdad
     lida = G.ler(pasta, "pagina 0")
     assert lida is not None and np.array_equal(lida.imagem, img)
     assert G.ler(pasta, "uma a mais") is None
+
+
+def test_d065_o_programa_espera_o_gravador_antes_de_terminar(tmp_path):
+    """Ao terminar o programa (ou o processo dos testes), a fila do gravador é esperada antes de o Python desmontar os
+    módulos (core/paginas_guardadas._esperar_ao_sair): a página que estava sendo gravada fica inteira no disco. Falha sem
+    a espera: o fio de fundo morre no meio e o arquivo não existe (procurado em 24/12, depois de um processo de teste cair
+    no GitHub com 0xC0000409; ver o ONDE-PAREI)."""
+    import subprocess
+    import sys
+    import textwrap
+    from pathlib import Path
+
+    raiz = Path(__file__).resolve().parents[1]
+    programa = textwrap.dedent(f"""
+        import sys, time
+        sys.path.insert(0, {str(raiz)!r})
+        import numpy as np
+        from core import paginas_guardadas as G
+        gravar = G.gravar
+        def devagar(*a, **k):
+            time.sleep(1.5)                 # o gravador ainda trabalhando quando o programa acaba
+            return gravar(*a, **k)
+        G.gravar = devagar
+        img = np.full((800, 600, 3), 200, np.uint8)
+        assert G.gravar_por_tras({str(tmp_path)!r}, "a pagina", img, None)
+    """)
+    subprocess.run([sys.executable, "-c", programa], check=True, timeout=120, cwd=str(raiz))
+    from core import paginas_guardadas as G
+    arquivos = list(tmp_path.glob("*" + G.EXTENSAO))
+    assert arquivos, "o programa terminou com a página na fila do gravador, e ela não foi gravada"
+    assert not list(tmp_path.glob("*.tmp")), "sobrou um arquivo pela metade"

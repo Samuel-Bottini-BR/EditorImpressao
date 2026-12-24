@@ -55,6 +55,7 @@ programa mostraria uma página velha); tirar a soma dos pontos (um arquivo estra
 
 from __future__ import annotations
 
+import atexit
 import hashlib
 import json
 import os
@@ -290,6 +291,17 @@ def gravar_por_tras(pasta: str | Path | None, impressao: str, imagem: np.ndarray
         return True
     except queue.Full:
         return False
+
+
+@atexit.register
+def _esperar_ao_sair() -> None:
+    """O programa (ou o teste) está terminando: espera a fila do gravador antes de o Python desmontar os módulos.
+    Sem isto, o fio de fundo podia estar no meio de um PNG (o OpenCV trabalha fora do Python) enquanto o programa
+    termina, e uma página gravada pela metade se perdia (no pior caso, o processo caía ao sair). Nunca levanta."""
+    try:
+        esperar_gravacoes(30.0)
+    except Exception:  # noqa: BLE001 - ao sair, nada pode quebrar
+        pass
 
 
 def esperar_gravacoes(limite_s: float = 10.0) -> bool:
