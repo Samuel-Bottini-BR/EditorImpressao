@@ -123,6 +123,12 @@ abertura, certa · 204 com o fio: fio à direita embaixo, texto ~3 mm mais alto;
 branca · 207 abertura, certa · 208 com o fio: fio à direita embaixo; fio tirado: saiu · 209 certa · 210 com o fio: fio
 à direita embaixo; fio tirado: saiu · 211 certa · 212 branca · 213 abertura, nota inteira, certa · 214 certa (nota
 inteira) · 215 certa · 216 curta, certa · 217 abertura, notas inteiras, certa · 218 certa · 219 certa (notas
-inteiras) · 220 curta, certa
+inteiras) · 220 curta, certa · 221 abertura, notas inteiras, certa · 222 certa · 223 certa (notas inteiras) · 224
+certa · 225 curta com nota no pé, certa · 226 branca · 227 abertura, certa · 228 certa (notas no pé) · 229 abertura,
+notas inteiras, certa · 230 certa · 231 certa (notas inteiras) · 232 branca · 233 Bibliografia, certa (última do
+livro; o índice termina aqui).
+
+**Abri 233 de 233 imagens** (cada uma com as duas versões; nas 31 diferentes, a terceira coluna). Falta: medir
+(cabeçalho, fio fora das 31, páginas repetidas) para confirmar o que vi de olho.
 
 ## Perguntas para o Samuel
