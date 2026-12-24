@@ -2,18 +2,21 @@
 
 Ordem: `relatorios/revisao-sabedoria-ser-nada-2026-12-24/ORDEM.md` (lida na pasta principal). Cópia:
 `.claude/worktrees/revisao-sabedoria-ser-nada`, ramo `revisao-sabedoria-ser-nada-2026-12-24`, partida `4253a776`.
-Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\sabedoria\`.
+Começo 08:16, parada 08:58 (a ordem do Samuel de pausar, D-1165, chegou quando o item 3 estava terminando). Imagens de
+trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\sabedoria\` (cópias dos 3
+PDFs, folhas de contato, 204 imagens em `folhas\`, 407 em `lado\` de uma tentativa anterior, os CSV das medidas).
 
 ## Situação
 
-Item 1 feito: as 407 páginas olhadas. Item 2 feito: as notas para a skill. Item 3 a fazer.
+**Os três itens feitos.** Volume I olhado até a última página (230 de 230); volume II até a última (177 de 177).
+Volume I: 4 erros; volume II: 4 erros; nenhum perde texto. Falta: nada do plano; a gerente confere a entrega.
 
 ## Plano (copiado da ordem)
 
-1. Olhar as 407 páginas (230 do volume I e 177 do volume II), cada uma ao lado da página do original; anotar cada erro
-   com print; ver se alguma página do original que é do livro ficou de fora. Commit a cada 50 páginas.
-2. As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. O relatório `erros` (três formatos), comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+1. [feito] Olhar as 407 páginas (230 do volume I e 177 do volume II), cada uma ao lado da página do original; anotar cada
+   erro com print; ver se alguma página do original que é do livro ficou de fora. Commit a cada 50 páginas.
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), comparação com o que o agente da edição disse, e este ONDE-PAREI com o
    formulário da entrega.
 
 ## Arquivos que vou mexer
@@ -44,15 +47,112 @@ Item 1 feito: as 407 páginas olhadas. Item 2 feito: as notas para a skill. Item
 ## O que já está escolhido e testado aqui
 
 - O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106);
-  um revisor por livro (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+  um revisor por livro (D-1162); deixar o risco nos livros de 150 pontos (D-1151; para este livro a pergunta ainda vai ao
+  Samuel). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
 
 ## Como fica para quem usa e no livro
 
-Nada muda no programa nem nos PDFs: só leio. O Samuel recebe a lista de erros com prints, para decidir o conserto.
+Nada muda no programa nem nos PDFs: só li. O Samuel recebe a lista de erros com prints, para decidir o conserto. No livro
+como está hoje, quem imprimir vê: 4 folhas em branco de outro tamanho, o texto em alturas diferentes nas duas páginas de
+frente (27 pares) e de um par para o outro, e o risco preto na beirada de muitas páginas (sem cobrir letra).
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão de um livro editado, sem conserto. A causa provável de cada erro está no relatório (defeito do
+programa já conhecido; as Margens iguais, dita como dedução; a escolha de deixar o risco; a lista curta de quem editou).
+
+## O que li da peça de fora e onde
+
+Não se aplica: nenhuma peça de fora além do PyMuPDF, do numpy, do OpenCV e do Pillow para medir e desenhar páginas (só
+leitura dos PDFs), e do `relatorio.gravar` do projeto para os três formatos.
+
+## O que foi feito
+
+Olhei as 407 páginas dos dois volumes, cada uma ao lado da folha do scan de onde saiu (204 imagens, uma por folha, com as
+duas páginas editadas em par), medi o tamanho, o lugar do texto e o risco de todas, montei os prints dos 4 erros, escrevi
+o relatório e as notas para a skill.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/erros.md`, `.html`, `.pdf` (5 páginas, abre)
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/ONDE-PAREI.md`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/`: `erro-1-paginas-brancas-de-outro-tamanho.png`,
+  `erro-2-par-desalinhado-vol2-p80-81.png`, `erro-2-par-desalinhado-vol1-p188-189.png`,
+  `erro-3-texto-sobe-de-um-par-para-o-outro-vol2-p84-87.png`, `erro-4-risco-fora-da-lista.png`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/`: `copiar_para_rascunho.py`, `contato_do_original.py`,
+  `contato_do_editado.py`, `metades_do_original.py`, `folha_e_paginas.py`, `medir_paginas.py`, `bloco_de_texto.py`,
+  `pares_scan_pdf.py`, `prints_sabedoria.py`. (Copiei no começo os programas do revisor do Aristóteles para a mesma pasta;
+  os que não usei apaguei antes da entrega; continuam no ramo dele.)
+
+## Como cumpri cada uma
+
+- D-1162 e D-1120: olhei as 407 páginas, uma linha por página abaixo (prova: texto; e as 204 imagens abertas uma por uma).
+- D-1150: notas para a skill em `notas-para-a-skill-do-revisor` (três formatos), com o tipo novo de livro (fotos de
+  enquadramento diferente) e o que o próximo revisor precisa saber.
+- D-1151: contei o risco e conferi a lista: 61 páginas do vol. I e 23 do vol. II fora da lista; o risco não cobre letra
+  (prova: print `erro-4-risco-fora-da-lista.png` e a lista no relatório).
+- D-1135: o tempo está nas notas (cerca de 40 minutos de relógio); os tokens eu não consigo contar daqui, a gerente anota
+  pelo aviso de fim.
+- D-1097: nenhum texto perdido; a letra legível (dito no relatório, com o que olhei).
+- D-1106: conferi os dois volumes, cada um na sua pasta, a passagem entre eles e "o livro acaba ali mesmo?" (sim, nos dois:
+  relatório, "O resto está certo").
+- D-1111: não se aplica a esta revisão (não há caderno montado).
+- D-1017: não houve dúvida que parasse o trabalho; "Perguntas para o Samuel" vazia.
+
+## Testes
+
+Não se aplica rodada do GitHub: nenhum arquivo do programa mudou (só relatórios, prints e programas de conferir na pasta
+da ordem). O gancho de commit rodou os testes dele nos commits com programas (42 passaram, 3 pulados).
+
+## Testes com peça de mentira
+
+Nenhum: não há teste; os programas só leem os PDFs de verdade (cópias na pasta de rascunho).
+
+## Caminho e função
+
+- estrutura do scan (capa, folhas de rosto, troca de volume) → `contato_do_original.py`, `contato_do_editado.py`
+- onde cortar cada folha do scan nas duas páginas → `metades_do_original.py`
+- imagens de olhar (folha inteira + as duas páginas editadas em par) → `folha_e_paginas.py`
+- tamanho, margem de tinta, risco das beiradas → `medir_paginas.py`
+- altura do texto e do número da página → `bloco_de_texto.py` (as contas `bloco()` e `tinta()`, usadas também pelos outros)
+- o par no scan e no PDF → `pares_scan_pdf.py`
+- os prints → `prints_sabedoria.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas (erro 1), a altura do texto e do número (erros 2 e 3), o risco das beiradas e a
+  comparação com a lista (erro 4).
+- **Olho:** as 407 páginas abertas ao lado do scan (nada perdido, numeração, passagem entre volumes, folhas repetidas, o
+  risco não encosta em letra) e cada print aberto antes de entrar no relatório.
+
+## Ressalvas
+
+- Só olhei no tamanho de leitura (85 pontos por polegada); um ponto muito pequeno pode ter escapado.
+- A causa dos erros 2 e 3 não foi provada refazendo o livro (dedução pelas medidas).
+- Não medi o lugar do texto na largura: o risco pontilhado atrapalha a medida.
+- No erro 2 contei só os pares em que a primeira linha e o número andaram a mesma medida; pode haver mais pares fora do
+  lugar entre os que a medida não decidiu (curtas e aberturas, onde vi de olho 3 a 8 mm, ex.: vol. I p. 32-33).
+- A tentativa de achar a página do original por parecença foi descartada (errava); o programa não ficou.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Bug (já na Lista de bugs pelas revisões da Filosofia Concreta e do Aristóteles): páginas em branco de outro tamanho.
+- Possível bug a investigar (Margens iguais): o texto não fica na mesma altura quando as fotos do scan têm enquadramentos
+  diferentes; as duas páginas de frente saem desalinhadas. Ligar ao conserto das Margens já anotado (D-1156, D-1158).
+- Ideia para a skill de editar: medir o risco nas duas beiradas e com tolerância ao risco pontilhado; escrever no registro
+  as páginas em branco de outro tamanho.
 
 ## Perguntas para o Samuel
 
-(vazia)
+## Commit
+
+O commit "Item 3 do plano" deste ramo (o último); itens 1 e 2 nos commits "Item 1 do plano" (o último deles `a977d3b0`) e
+"Item 2 do plano" (`baa4060b`) do mesmo ramo.
 
 ## As páginas, uma linha cada
 
