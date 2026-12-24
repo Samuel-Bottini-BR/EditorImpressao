@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS009-1.png",
+ "altura": 560,
+ "titulo": "Aristóteles e as mutações (150 pontos por polegada) — texto corrido",
+ "linha": "Página 120 do PDF final (no PDF do livro: folha 61, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.95). Caminho: dividida, endireitada, cortada seguindo o conteúdo + borda preta (cortar fora), Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-009.pdf",
+   "pagina": 61,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS009-borda.pdf",
+   "pagina": 120,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/MFS-009.pdf",
+   "pagina": 61,
+   "dpi": 300,
+   "recorte": [
+    0.08,
+    0.45,
+    0.42,
+    0.55
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/MFS009-borda.pdf",
+   "pagina": 120,
+   "dpi": 300,
+   "recorte": [
+    0.2390852390852391,
+    0.45328467153284674,
+    0.8596673596673596,
+    0.5467153284671533
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

@@ -171,3 +171,31 @@ Nada do programa mudou.
   (`prints/risco-acertado-MFS023-p096.png`). Lado a lado (`prints/legibilidade-MFS023-1` e `-2`): **nada perdido**.
 - **21h00 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
   1.pdf`, 2 linhas no registro (MFS-023 e MFS-026) e 2 nas colunas.
+
+## Item 4 — o primeiro livro de cada grupo novo
+
+### D de 150 pontos: Aristóteles e as mutações (MFS-009), 117 folhas — PARADO na pergunta ao Samuel
+
+- **21h00 — Olhei o livro inteiro antes** (folha de contato): xerox de 150 pontos, a sombra da lombada larga e preta em
+  quase todas as folhas; folha 1 à direita a página de título ("Aristóteles e as Mutações"), folha 4 a folha de rosto
+  com o carimbo e os números da biblioteca municipal (ficam: estão sobre o impresso), folha 5 o índice; muitos versos em
+  branco; um esquema (figura de linhas) na p. 41 do PDF. **Avisos:** volume único.
+- **21h03 — Automático com a receita do tipo D** (Dividir, Endireitar, Cortar seguindo o conteúdo, Preto e branco,
+  Margens iguais). 54 s, 234 páginas. **Tirei do livro** a p. 1 (metade em branco da folha 1) e **deixei em branco** 21
+  versos em branco. O "Para revisar" avisou "Qualidade baixa" em 20 páginas (10 folhas escaneadas com menos pontos) e
+  "Corte deixou algo de fora" na 41: cliquei "usar o corte alargado".
+- **21h10 — Primeiro PDF (a receita): 233 páginas (certo), mas a sombra da lombada ficou como um risco preto de cima a
+  baixo em 52 páginas** (`riscas.py`). Neste livro `perdas.py` dá falso alarme (a página de 150 pontos não casa ponto a
+  ponto com o original): abri o mosaico das páginas com "linha perdida" e o texto está todo lá; a conferência de perda
+  aqui foi de olho, na folha de contato e no lado a lado.
+- **21h18 — Segundo PDF: a receita + "Achar a página dentro da borda preta do scanner", "cortar fora"** (não "pintar
+  de branco": a investigação do corte, recado da gerente, mostrou que pintar apaga cabeçalho). À pergunta "1 página foi
+  mexida à mão" respondi "Pular esta" (a 41 do corte alargado). **O risco caiu de 52 para 34 páginas, e ficou curto (2 a
+  9 cm) em vez de 20 cm** (as 3 horizontais das p. 7, 8 e 107 são o carimbo e um fio do livro). Abri as 2 folhas de
+  contato do PDF inteiro: o texto todo no lugar; o fio preto aparece na beirada de umas 30 páginas.
+- **Lado a lado, 4 páginas** (`prints/legibilidade-MFS009-1` a `-4`: texto, folha de rosto com carimbo, o esquema, a
+  página com o fio): **nada perdido; a letra ficou mais preta e nítida que no xerox**; na p. 40 sobra o fio no alto.
+  Prova da sombra: `prints/sombra-150pontos-MFS009-p040.png`.
+- **Não gravei em `D:\Livros para imprimir\`:** a receita não serviu neste grupo (o risco da lombada fica), e acertar à
+  mão as ~30 páginas é uma escolha que muda o tempo de cada livro deste grupo: vai como pergunta ao Samuel. O PDF de
+  teste fica em `saida_edicao3/pdfs/MFS009-borda.pdf`.

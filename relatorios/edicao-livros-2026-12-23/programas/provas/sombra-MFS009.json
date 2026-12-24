@@ -1,0 +1,9 @@
+{"saida": "relatorios/edicao-livros-2026-12-23/prints/sombra-150pontos-MFS009-p040.png",
+ "titulo": "Livro de 150 pontos: a sombra da lombada",
+ "linha": "Aristóteles e as mutações, PDF p. 40 (folha 21, à esquerda). Caminho: dividida, endireitada, cortada, Preto e branco, Margens iguais. Laranja: o corte da receita (seguindo o conteúdo) deixou um risco preto da altura da página (em 52 das 233 páginas há risco). Verde: ligando 'Achar a página dentro da borda preta' (cortar fora), sobrou um pedaço curto do risco no alto; restam pedaços assim em umas 30 páginas.",
+ "altura": 640,
+ "paineis": [
+  {"fonte": "pdf", "arquivo": "saida_edicao3/livros/MFS-009.pdf", "pagina": 21, "dpi": 90, "recorte": [0, 0, 0.5, 1], "cor": "azul", "rotulo": "ANTES — o livro", "frase": "a sombra preta da lombada à direita", "circulo": [0.82, 0.0, 1.0, 1.0]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/MFS009-conteudo.pdf", "pagina": 40, "dpi": 90, "cor": "laranja", "rotulo": "DEPOIS — a receita", "frase": "um risco preto de cima a baixo", "circulo": [0.82, 0.0, 1.0, 1.0]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/MFS009-borda.pdf", "pagina": 40, "dpi": 90, "cor": "verde", "rotulo": "DEPOIS — com a borda preta", "frase": "sobrou um fio no alto", "circulo": [0.82, 0.0, 1.0, 0.45]}
+ ]}
