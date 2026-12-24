@@ -1,0 +1,4 @@
+[
+ {"nome": "filosofia-da-crise-1", "livro": "Filosofia da crise", "oque": "texto com o cabeçalho e o número no alto", "orig": "saida_edicao3b/livros/filosofia-da-crise.pdf", "pag_orig": 6, "metade": [0, 0, 0.5, 1], "final": "saida_edicao3b/pdfs/crise-conteudo.pdf", "pag_final": 10, "onde_orig": "folha 6, à esquerda", "zoom_orig": [0.04, 0.02, 0.46, 0.22], "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"},
+ {"nome": "filosofia-da-crise-2", "livro": "Filosofia da crise", "oque": "folha de rosto", "orig": "saida_edicao3b/livros/filosofia-da-crise.pdf", "pag_orig": 1, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/crise-conteudo.pdf", "pag_final": 1, "onde_orig": "folha 1, à direita", "zoom_orig": [0.55, 0.15, 0.95, 0.45], "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"}
+]

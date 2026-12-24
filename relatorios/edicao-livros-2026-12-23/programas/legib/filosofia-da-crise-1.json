@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-filosofia-da-crise-1.png",
+ "altura": 560,
+ "titulo": "Filosofia da crise — texto com o cabeçalho e o número no alto",
+ "linha": "Página 10 do PDF final (no PDF do livro: folha 6, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.92). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/filosofia-da-crise.pdf",
+   "pagina": 6,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/crise-conteudo.pdf",
+   "pagina": 10,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/filosofia-da-crise.pdf",
+   "pagina": 6,
+   "dpi": 300,
+   "recorte": [
+    0.04,
+    0.02,
+    0.46,
+    0.22
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/crise-conteudo.pdf",
+   "pagina": 10,
+   "dpi": 300,
+   "recorte": [
+    0.1282608695652174,
+    0.041979010494752625,
+    0.8815217391304347,
+    0.23388305847076463
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

@@ -160,6 +160,10 @@ def cmd_processar(nome: str, variante: str) -> int:
 
 def cmd_continuar(nome: str, variante: str) -> int:
     destino = _destino(nome, variante)
+    # Continuação 2 (24/12): com a pasta `pdfs` ainda não criada, a janela de pasta ficou em Documentos\Editor de
+    # Impressao e dois PDFs de teste foram parar lá (fora do projeto). A pasta se cria antes, e o p31 confere o destino.
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    (RAIZ / "saida_edicao3b" / "mapas").mkdir(parents=True, exist_ok=True)
     if destino.exists():
         print("PAREI: o PDF já existe:", destino)
         return 2
@@ -191,7 +195,10 @@ def cmd_continuar(nome: str, variante: str) -> int:
     if not arq31.with_suffix(".saida").exists():
         print("PAREI: o p31 não terminou depois da janela de pasta")
         return 2
-    print("--- p31 terminou:", arq31.with_suffix(".saida").read_text(encoding="utf-8").strip())
+    s31 = arq31.with_suffix(".saida").read_text(encoding="utf-8")
+    print("--- p31 terminou:", s31.strip())
+    if "saida_edicao3b" not in s31:
+        print("ATENÇÃO: o destino do PDF não é a pasta de rascunho (ver a linha 'destino:' acima)")
     r = pedido(P / "p33_esperar_pdf.py", 7200)
     mostrar("p33 (esperar o PDF)", r)
     mapa = (P / "m_mapa.py").read_text(encoding="utf-8").replace("GUARDA['nome']", "GUARDA['nome'] + '-' + GUARDA['variante']")

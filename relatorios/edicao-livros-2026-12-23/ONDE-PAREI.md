@@ -22,6 +22,8 @@ Decisões a mais desta continuação: as mesmas da continuação 1 (abaixo: D-11
 
 (preenchido livro a livro)
 
+- [x] Filosofia da crise (MFS-031 = 032 = 033): gravado (249 páginas), seguindo o conteúdo.
+
 ## Continuação de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao.md`, "pode" D-1161)
 
 Cópia: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao`, ramo

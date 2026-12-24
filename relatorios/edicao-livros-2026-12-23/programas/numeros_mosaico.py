@@ -2,7 +2,8 @@
 número da página do PDF ao lado, em sequência, para eu LER a numeração de olho quando o Tesseract não lê
 (numeracao.py leu 36 de 407 no "A sabedoria do ser e do nada": número miúdo e claro entre travessões).
 
-Uso: python numeros_mosaico.py <pdf> <saida-prefixo> [pe|alto|faixa] [x0 x1]   (x0 x1: a faixa da largura, em frações;
+Uso: python numeros_mosaico.py <pdf> <saida-prefixo> [pe|alto|faixa|cantos] [x0 x1]   ("cantos": a linha do cabeçalho,
+só os dois cantos, onde fica o número nos livros com o número no alto)   (x0 x1: a faixa da largura, em frações;
 de fábrica 0.3 0.7, o meio, onde fica o número do pé)
 Grava <saida-prefixo>-NN.png, 120 páginas por imagem. Só lê o PDF. Continuação de 24/12.
 """
@@ -23,7 +24,7 @@ def main():
         pix = doc[i].get_pixmap(dpi=110, colorspace=fitz.csGRAY)
         img = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
         h, w = img.shape
-        faixa = img[int(h * 0.82):, int(w * x0):int(w * x1)] if onde == "pe" else img[:int(h * 0.15), int(w * x0):int(w * x1)]  # "faixa": ver abaixo
+        faixa = img[int(h * 0.82):, int(w * x0):int(w * x1)] if onde == "pe" else img[:int(h * (0.25 if onde == "cantos" else 0.15)), int(w * x0):int(w * x1)]  # "faixa": ver abaixo; "cantos": até 25%, porque a margem de cima das Margens iguais desce o cabeçalho a ~15%
         # a última (ou a primeira) linha com tinta da faixa: é onde o número fica
         tinta = (faixa < 128).sum(axis=1) > 0
         ys = np.where(tinta)[0]
@@ -39,6 +40,11 @@ def main():
             pedaco = faixa[a:b]
         else:
             pedaco = np.full((28, faixa.shape[1]), 255, np.uint8)
+        if onde == "cantos" and len(ys):
+            # continuação 2 (24/12): o número no canto de fora do cabeçalho (à esquerda nas páginas pares, à direita nas
+            # ímpares): só os dois cantos da linha do cabeçalho, lado a lado, para o número sair grande
+            k = int(faixa.shape[1] * 0.2)
+            pedaco = np.hstack([pedaco[:, :k], np.full((pedaco.shape[0], 6), 128, np.uint8), pedaco[:, -k:]])
         im = Image.fromarray(pedaco).resize((200, 30))
         cel = Image.new("L", (250, 32), 255)
         cel.paste(im, (48, 1))

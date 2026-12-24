@@ -12,5 +12,10 @@ d.campo_nome.setText(GUARDA["arquivo"]); d.campo_nome.textEdited.emit(GUARDA["ar
 esperar(1)
 escreva("destino:", d.caminho, "pode:", d.pronto_para_gravar())
 foto(m, RAIZ / f"saida_edicao3b/piloto/fotos/{GUARDA.get('nome','x')}-confirmar-depois.png")
-m.botao_processar.click()
-escreva("clicado: Processar")
+# Continuação 2 (24/12): só processa se o destino for a pasta de rascunho (dois PDFs de teste foram parar em
+# Documentos\Editor de Impressao quando a pasta `pdfs` ainda não existia).
+if "saida_edicao3b" in str(d.caminho):
+    m.botao_processar.click()
+    escreva("clicado: Processar")
+else:
+    escreva("NÃO PROCESSEI: o destino não é a pasta de rascunho; a janela Confirmar fica aberta")

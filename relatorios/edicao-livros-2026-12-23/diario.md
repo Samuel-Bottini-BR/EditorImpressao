@@ -431,3 +431,54 @@ conferi que nada foi gravado em `Documentos\Editor de Impressao`. O `rodar.py` a
   branco) virou uma mancha preta grande (a sombra do papel). **É o primeiro livro "de duas páginas por folha com figura"
   e com scan em tons** — grupo novo, pela ordem para no primeiro: não tirei nem deixei em branco nada, não processei. O
   projeto fica na pasta de dados (`saida_edicao3b/dados`, livro MFS-018), com o Automático feito.
+
+## 24/12 — continuação 2 (agente novo, ordem `ORDEM-continuacao2.md`, "pode" D-1161)
+
+Cópia `edicao-livros-3-continuacao2`, pasta de rascunho `saida_edicao3b/` desta cópia (pasta de dados separada). Programas
+novos: `folhas_repetidas.py` (compara cada folha do original com as duas seguintes pela correlação de fase do OpenCV;
+aferido no Aristóteles: achou exatamente as 4 folhas do revisor, 0,85 a 0,96, contra 0,16 do par diferente mais alto),
+`ver_folhas.py` (os pares apontados lado a lado, com um pedaço de perto), `fio.py` (o fio da lombada em todas as páginas:
+tinta cinza, mais escura que 170, de 1,5 cm ou mais em pé nos 12% da beirada; no Aristóteles gravado: 42 páginas com fio,
+12 no "fio tirado à mão"), `comparar_variantes.py` (os três jeitos numa tabela: páginas, tamanhos, papel cinza, risco
+preto, fio). `numeros_mosaico.py` ganhou o modo "cantos" (só os dois cantos da linha do cabeçalho, até 25% da altura:
+com as Margens iguais o cabeçalho desce a ~15% e o modo "alto" não o achava; e a `numeracao.py`, que lê os 10% de cima,
+leu 0 números pelo mesmo motivo). `copiar_livro.py --nome=` (a cópia com o nome do livro, não o código da planilha).
+
+**08h24 — abrir o primeiro livro levou ~7 minutos** (o pedido esperou 400 s e o livro ainda não estava aberto; o
+Automático rodou logo depois). Foi pela janela de arquivo, com o programa recém-aberto e a pasta de dados vazia (o agente
+anterior viu o mesmo depois da tela "Ficou pronto!"). A conferir; sem print (a janela estava na espera).
+
+**Incidente meu (08h37), fora do projeto:** a pasta `saida_edicao3b/pdfs` desta cópia ainda não existia; a janela de pasta
+do programa ficou na pasta de fábrica e os dois PDFs de teste da Filosofia da crise (corte de sempre e sem corte) foram
+gravados em `C:\Users\fotog\Documents\Editor de Impressao\` (`crise-sempre.pdf`, 13,6 MB, e `crise-semcorte.pdf`, 13,6
+MB). **Não apaguei** (regra: fora do projeto nada se apaga): copiei para a pasta de rascunho e aviso a gerente. Consertei os
+meus programas: o `rodar.py` cria a pasta antes, e o `p31_confirmar.py` só clica "Processar" se o destino for a pasta de
+rascunho.
+
+**Folhas fotografadas duas vezes** (todos os 16 livros "D comum" que faltam, conferidos antes de editar, cada par aberto
+em `ver_folhas.py`): Métodos lógicos I (folhas 30-31, 66-67, 118-119, 126-127), II (61-62, 80-81), III (6-7, 22-23, 49-50,
+58-59, 64-65, 105-106), Páginas várias (117-118, a última folha), Tratado de simbólica (72-73, a p. 147 duas vezes; deu só
+0,42, por isso o limiar baixou para 0,3). Todas conferidas: a mesma folha, às vezes com a segunda foto mais limpa (a primeira
+com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24.
+
+### Filosofia da crise (MFS-031 = MFS-032 = MFS-033), D comum, 125 folhas, 212 pontos
+
+- **Olhei antes** (`contato/crise-olhar.png`): folha 1 à direita a folha de rosto (Logos), folha 2 o verso com as edições
+  e "Obras do autor", folha 3 o índice; xerox com a sombra da lombada forte em quase toda folha; termina na p. 253 (folha
+  125). Volume único. Nenhuma folha repetida.
+- **Automático** (Dividir o do ScanTailor, Endireitar, Cortar, Preto e branco, Margens iguais; corte de sempre primeiro): 76
+  s, 250 páginas. "Para revisar": 27 em branco, 22 "contas do endireitar discordam", 24 "inclinação diferente". Mosaico
+  (`conf/crise-crise-inicio.png`): **tirei** a p. 1 (metade em branco da folha 1); **deixei em branco** as outras 26 (vazias,
+  só com a sombra).
+- **Os três jeitos de cortar** (249 páginas em todos): corte de sempre, risco preto em 123 páginas e fio em 196; sem corte,
+  179 e 215; **seguindo o conteúdo, 0 e 0**, 233 páginas de 15,6 × 22,6 cm e as 16 deixadas em branco menores (13,6 × 19,4,
+  o defeito já anotado). **Escolhido: seguindo o conteúdo.** Mosaicos da janela "Antes de processar" abertos nos três (o do
+  conteúdo cresceu duas vezes, +1 página cada: p. 56 e 207, abertas).
+- `perdas.py`: "linha perdida" em 3 páginas (35, 81, 219) e "lugar não achado" em 10 (as aberturas de capítulo, só um
+  título): abertas em pares (`conf/crise-pares.png`): **todas inteiras**.
+- **Numeração** (`conf/crise-num-01..03.png`, modo "cantos"): impresso = página do PDF + 4, da 12 à 253, sem falta nem
+  repetição.
+- **Lado a lado** (`prints/legibilidade-filosofia-da-crise-1.png` cabeçalho e número; `-2.png` folha de rosto): **nada
+  perdido**; a folha de rosto guarda um risco tracejado fino que já está no xerox.
+- **Gravado** em `Mário Ferreira dos Santos\Filosofia da crise\Filosofia da crise.pdf` (249 páginas), 3 linhas no registro e
+  nas colunas.
