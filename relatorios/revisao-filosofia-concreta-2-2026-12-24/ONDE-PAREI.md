@@ -6,7 +6,7 @@ Cópia: `D:\programas\EditorImpressao\.claude\worktrees\revisao-filosofia-concre
 
 ## Onde estou agora
 
-Item 1 feito; itens 2 e 3 em andamento. Leitura obrigatória feita: pesquisador.md, CLAUDE.md, memoria/INDICE.md, a skill revisar-livros, a
+**Entregue.** Os três itens do plano feitos (commits "Item 1/2/3 do plano"). Leitura obrigatória feita: pesquisador.md, CLAUDE.md, memoria/INDICE.md, a skill revisar-livros, a
 ordem inteira e o Guia de leitura (a ordem da edição de 23/12; a ordem e o relatório da primeira revisão, de 22/12; as skills
 editar-livros, conferir-testes-visuais e perguntar-ao-samuel; as notas e os erros dos revisores dos tomos 1 e 3).
 
@@ -18,7 +18,7 @@ manda tirar dali o caminho de origem). Vi ali o que quem editou diz; não uso is
 1. [x] **Olhar as 212 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
    páginas.
 2. [x] **As notas para a skill dos revisores**, nos três formatos.
-3. [ ] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
+3. [x] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
    formulário da entrega.
 
 ## Arquivos que vou mexer
@@ -180,3 +180,116 @@ porque a trava deu "falha inesperada" na primeira, ver Ressalvas).
 - Erro 2: nas páginas cheias a última linha fica a ~7 mm do pé do PDF; nas aberturas, a 23,9 a 25,1 mm (e a abertura fica com
   a mesma distância em cima e embaixo, ~24 mm). No scan, a última linha das aberturas fica na altura das vizinhas (192,5 a
   195,6 mm do alto do scan, contra 192,3 a 195,3; ex.: PDF 101: 195,1; 102: 195,3).
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: é revisão de um livro editado, não conserto. Onde der para saber pelo que se vê, cada erro diz se é defeito do
+programa, escolha de quem editou ou do próprio scan. A causa provável dos erros 1 e 2 (o jeito de pôr as margens deixa no meio
+da altura o bloco das páginas que não enchem a página) é dedução pelas medidas, a mesma dos revisores dos tomos 1 e 3; não li
+o programa nem refiz o livro.
+
+## O que li da peça de fora e onde
+
+Não se aplica: nenhuma peça de fora usada além do PyMuPDF, do numpy e do Pillow, que já são do projeto, só para desenhar as
+páginas e medir a tinta.
+
+## O que foi feito
+
+Olhei as 212 páginas do "Filosofia Concreta, tomo 2", cada uma ao lado da metade do scan de onde saiu, e medi a posição da
+tinta em todas. Achei 2 erros de lugar, nenhum que perca texto: o cabeçalho desce nas páginas curtas (20) e o texto sobe nas
+aberturas de capítulo (23). Escrevi as notas para a skill dos revisores e o relatório `erros`, com 3 prints.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/ONDE-PAREI.md`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/erros.md`, `.html`, `.pdf` (o PDF abre: 4 páginas, 3 imagens; o `.pdf`
+  fica fora do git, como todo PDF do projeto)
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (PDF de 3 páginas)
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/erro-1-cabecalho-mais-baixo-p96-97.png`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/erro-1-cabecalho-mais-baixo-p206-207.png`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/erro-2-abertura-mais-alta-p26-27.png`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/lado_a_lado.py`, `margens_de_tinta.py`,
+  `altura_do_bloco_no_scan.py` (copiados do revisor do tomo 3, sem mudança)
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py` (copiado do revisor do tomo 3; o número
+  do livro virou a constante `DESLOC = 6` e as três chamadas são as deste livro)
+
+Fora do git, imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\fc2\` (as 212
+comparações em `lado\`, `margens.csv`, o índice, as folhas 1 e 107, a página 2 do PDF do relatório). Nada foi gravado, mudado
+nem apagado em `D:\Livros para imprimir\` nem no acervo.
+
+## Como cumpri cada uma
+
+- D-1162 (um revisor por livro): só este livro, nesta cópia e neste ramo.
+- D-1150 (revisor que anota para os próximos): as notas em `notas-para-a-skill-do-revisor` (três formatos), com o passo a
+  passo, os programas e onde erraram, o tempo, o que confirmei, mudou e é novo em relação aos tomos 1 e 3, e o que o próximo
+  revisor precisa saber. Prova: texto.
+- D-1135 (tokens): não consigo contar daqui; está dito nas notas que a gerente anota pelo aviso de fim.
+- D-1120 (olhar todas as páginas vendo elas mesmo): 212 de 212 abertas, uma linha por página na seção "As páginas olhadas".
+  Prova: texto + os 3 prints.
+- D-1097 (não perder conteúdo nem legibilidade): conferido página por página: nada perdido, letra legível; os 2 erros são de
+  lugar.
+- D-1106 (tomos, livro terminado, partes faltando): tomo 2 de 3 (pelo arquivo e pela planilha; a meia folha de rosto não diz o
+  tomo); termina nos "Corolários" da p. 218, a última entrada do índice; as metades tiradas estão em branco; nenhuma página
+  falta. Ressalva: sem outro exemplar não dá para provar mais que isso.
+- D-1111 (sem cadernos): não se aplica à revisão; o PDF não tem cadernos.
+- D-1017 (dúvida, parar): não houve dúvida que a ordem não respondesse.
+
+## Testes
+
+Não se aplica: nenhum arquivo do programa mudou, só documentos e programas de conferir na pasta da revisão. Os ganchos de
+commit rodaram em cada commit (porteiro e trava dos donos: passaram). Sem rodada do GitHub, porque nada do programa mudou.
+
+## Testes com peça de mentira
+
+Nenhum: não escrevi teste; os programas de conferir leem os PDFs de verdade (o editado e o original).
+
+## Caminho e função
+
+- Página do PDF N → metade N+1 do scan: `programas/lado_a_lado.py::metade` (e a mesma regra em
+  `altura_do_bloco_no_scan.py::main` e `prints_dos_erros.py::metade`).
+- Número do livro = página do PDF + 6: `programas/prints_dos_erros.py::DESLOC`.
+- Posição da tinta no PDF: `programas/margens_de_tinta.py::main`.
+- Posição da tinta no scan: `programas/altura_do_bloco_no_scan.py::main`.
+- Prints: `programas/prints_dos_erros.py::montar`.
+
+## Máquina ou olho
+
+- Máquina: o tamanho das páginas, a posição da tinta (no PDF e no scan), o PDF do relatório abre.
+- Olho: as 212 páginas lado a lado (texto inteiro, sombra, letra, cabeçalho e número presentes, ordem, aberturas contra o
+  índice), as duas metades tiradas e os 3 prints. Se os erros 1 e 2 importam para a impressão, quem decide é o Samuel.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura (85 pontos por polegada); um ponto muito pequeno pode ter escapado.
+- A causa dos erros 1 e 2 não foi provada refazendo o livro nem lendo o programa.
+- Li a linha deste livro no registro logo no começo, para achar o caminho do original; o diário de quem editou só no fim.
+- A trava deu uma vez "falha inesperada" (o arquivo dela estava ocupado: `PermissionError ... trava-agentes.tmp ->
+  trava-agentes.json`) ao abrir a imagem da p. 180; abri a mesma imagem de novo e passou.
+- Duas páginas que anotei de olho como "erro leve" (PDF 16 e 170) saíram da conta depois da medida no scan: já são um pouco
+  diferentes no próprio livro, e o que sobra (2 a 3 mm) não se vê.
+- Não dá para provar que o volume impresso termina na p. 218 sem outro exemplar.
+
+## Velocidade
+
+Não se aplica: nada do programa mudou.
+
+## Páginas em que foi conferido
+
+As 212 páginas do PDF editado (todas), cada uma ao lado da metade do scan; lista na seção "As páginas olhadas".
+
+## Ideias e bugs
+
+- Bug (já na Lista de bugs desde 24/12, pelos tomos 1 e 3): nas páginas que não enchem a altura, o texto não fica onde estava
+  no livro (página curta desce 1 a 3 cm; abertura de capítulo sobe ~1,7 cm). Mais um livro com o mesmo defeito: Filosofia
+  Concreta, tomo 2; prints na pasta.
+- Ideia para a skill dos revisores: o programa dos prints ler o "+ N" do livro em vez de tê-lo escrito dentro, e quebrar a
+  frase comprida da faixa.
+
+## Perguntas para o Samuel
+
+(vazia)
+
+## Commit
+
+O commit "Item 3 do plano" (o número vai na mensagem de entrega à gerente); itens 1 e 2: `3694e993`, `f3047683`. Ramo
+`revisao-filosofia-concreta-2-2026-12-24`, enviado ao GitHub.
