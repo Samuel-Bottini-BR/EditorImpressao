@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-LUL087-3.png",
+ "altura": 560,
+ "titulo": "Obres de Ramon Lull, vol. 3 — página com aviso 'Conferir o fundo tirado' (fim de capítulo, florão)",
+ "linha": "Página 60 do PDF final (no PDF do livro: página 66). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.95). Caminho: endireitada, sem corte, Tirar o fundo, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-087.pdf",
+   "pagina": 66,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL087-semcorte.pdf",
+   "pagina": 60,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-087.pdf",
+   "pagina": 66,
+   "dpi": 300,
+   "recorte": [
+    0.2,
+    0.08,
+    0.8,
+    0.3
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL087-semcorte.pdf",
+   "pagina": 60,
+   "dpi": 300,
+   "recorte": [
+    0.2430406852248394,
+    0.10530137981118373,
+    0.7580299785867237,
+    0.3129992737835875
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

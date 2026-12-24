@@ -1,0 +1,5 @@
+[
+ {"nome": "LUL087-1", "livro": "Obres de Ramon Lull, vol. 3", "oque": "texto corrido e nota de rodapé", "orig": "saida_edicao3/livros/LUL-087.pdf", "pag_orig": 40, "final": "saida_edicao3/pdfs/LUL087-semcorte.pdf", "pag_final": 34, "onde_orig": "página 40", "zoom_orig": [0.15, 0.78, 0.65, 0.93], "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"},
+ {"nome": "LUL087-2", "livro": "Obres de Ramon Lull, vol. 3", "oque": "fac-símile em cores e a legenda", "orig": "saida_edicao3/livros/LUL-087.pdf", "pag_orig": 33, "final": "saida_edicao3/pdfs/LUL087-semcorte.pdf", "pag_final": 27, "onde_orig": "página 33", "zoom_orig": [0.45, 0.88, 0.98, 0.97], "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais"},
+ {"nome": "LUL087-3", "livro": "Obres de Ramon Lull, vol. 3", "oque": "página com aviso 'Conferir o fundo tirado' (fim de capítulo, florão)", "orig": "saida_edicao3/livros/LUL-087.pdf", "pag_orig": 66, "final": "saida_edicao3/pdfs/LUL087-semcorte.pdf", "pag_final": 60, "onde_orig": "página 66", "zoom_orig": [0.2, 0.08, 0.8, 0.3], "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais"}
+]

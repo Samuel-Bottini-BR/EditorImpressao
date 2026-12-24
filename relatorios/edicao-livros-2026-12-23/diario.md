@@ -98,3 +98,34 @@ Nada do programa mudou.
   está em todas. **ERRO MEU:** a lista também tinha 31, 50, 66 e 159 ("Conferir o fundo tirado") e eu não as abri
   antes de continuar; confiro as quatro no PDF contra o original.
 - **19h35 — Processei o segundo PDF (corte de sempre).**
+- **19h51 — Segundo PDF (corte de sempre): 276 páginas, nenhuma amarela, nenhuma tinta perdida** (o cabeçalho e o
+  enfeite ficaram em todas). **Mas 13 páginas saíram maiores que as outras** (15,6 a 15,8 × 22,9 a 23,3 cm contra 13,5
+  × 21,0): as quase vazias (meia folha de rosto, folha de rosto, "Libre de Contemplacio Vol. I", "Illustracions y
+  Notes") e as 5 deixadas em branco. É o problema C de 21/12 (o corte de sempre não corta a página que acha "sem
+  conteúdo"). Na impressão, a letra delas sairia menor.
+- **19h56 — Terceiro teste: sem corte, só Margens iguais.** No Automático, deixei marcada só a etapa "Cortar as bordas"
+  e cliquei **"desligar as marcadas"** (tira o corte do livro todo). A janela "Antes de processar" listou 31, 50, 66,
+  159 ("Conferir o fundo tirado") e 66, 159, 249, 282 ("Página bem maior"): **abri as seis antes de continuar**
+  (`saida_edicao3/conf/LUL087-semcorte-avisos.png`): papel branco, florões e texto inteiros.
+- **20h09 — Terceiro PDF (sem corte): 276 páginas, TODAS do mesmo tamanho (15,8 × 23,3 cm), nenhuma amarela, nenhuma
+  tinta perdida, nenhuma sombra** (as 3 "riscas" que a medida achou são as faixas de enfeite das aberturas de
+  capítulo, conteúdo do livro: abri as três). Abri as 5 folhas de contato do PDF inteiro, página por página: tudo
+  branco, cabeçalhos em todas as páginas de texto, o fac-símile em cores. **É o PDF escolhido.** Ressalva: sem corte a
+  página guarda a margem branca do livro (15,8 cm em vez de 13,5 de largura); se o livro for impresso no mesmo papel,
+  a letra sai uns 15% menor do que com o corte. Por quê escolhi mesmo assim: é o único dos três jeitos que não apaga
+  nada e não deixa páginas de outro tamanho, e a ordem manda ficar com o que não perde nada.
+- **Lado a lado** (`prints/legibilidade-LUL087-1` a `-3`: texto com nota de rodapé, fac-símile com a legenda, página
+  com o aviso "Conferir o fundo tirado"): **nada perdido** nas três; o texto do verso que aparecia por transparência
+  saiu; a legenda do fac-símile inteira.
+- **A tela contra o PDF (D-1075):** no corte de sempre, a área de trabalho mostrou o cabeçalho nas 9 páginas avisadas, e
+  o PDF saiu com ele; no corte seguindo o conteúdo, eu não tinha olhado essas páginas na tela antes do PDF (o "Para
+  revisar" não as avisou), então não comparei. As Margens iguais não aparecem na Mão (defeito já anotado).
+- **Achado novo (defeito do programa): a página "deixada em branco" sai de outro tamanho que as outras** — menor com o
+  corte seguindo o conteúdo (12,2 × 18,9 contra 14,2 × 21,0), maior com o corte de sempre; igual só sem corte. Print:
+  `prints/branco-de-outro-tamanho-LUL087.png` (PDF p. 5, 6 e 7 na mesma escala).
+- **Defeito do programa, com print:** `prints/corte-cabecalho-LUL087.png` (o cabeçalho e a faixa de enfeite apagados
+  pelo corte seguindo o conteúdo, sem aviso no "Para revisar"; o corte de sempre os guardou e avisou "Corte deixou
+  algo de fora").
+- **20h25 — Gravado** em `D:\Livros para imprimir\Raimundo Lúlio\Obres de Ramon Lull\Volume 03\Obres de Ramon Lull, vol.
+  3 - Libre de Contemplació, tomo II.pdf` (276 páginas), 1 linha no registro (LUL-087, com o LUL-067/068 como "ficou de
+  fora") e 1 nas colunas. O PDF de 21/12 (com o LUL-067) continua na Área de Trabalho; não o apaguei.

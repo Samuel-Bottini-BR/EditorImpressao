@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-LUL087-1.png",
+ "altura": 560,
+ "titulo": "Obres de Ramon Lull, vol. 3 — texto corrido e nota de rodapé",
+ "linha": "Página 34 do PDF final (no PDF do livro: página 40). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.93). Caminho: endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página).",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-087.pdf",
+   "pagina": 40,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL087-semcorte.pdf",
+   "pagina": 34,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-087.pdf",
+   "pagina": 40,
+   "dpi": 300,
+   "recorte": [
+    0.15,
+    0.78,
+    0.65,
+    0.93
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL087-semcorte.pdf",
+   "pagina": 34,
+   "dpi": 300,
+   "recorte": [
+    0.20021413276231265,
+    0.7639796659404503,
+    0.6295503211991434,
+    0.90559186637618
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

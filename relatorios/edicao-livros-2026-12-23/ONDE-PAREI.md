@@ -8,7 +8,7 @@ nenhuma linha do programa muda).
 ## Andamento (o plano da ordem, com os mesmos números)
 
 1. [x] A lista desta rodada (55 livros: 20 A comum, 4 A latim LuraDocument, 24 D comum, 7 D 150 pontos).
-2. [ ] Os livros que já estavam prontos ou mudaram (MFS-029 para a pasta certa; Obres vol. 3 refeito com o LUL-087).
+2. [x] Os livros que já estavam prontos ou mudaram: Filosofia Concreta tomo 3 (MFS-029, conferido e gravado); Obres vol. 3 refeito com o LUL-087 (sem corte, só Margens iguais; gravado).
 3. [ ] Os livros comuns, um por vez (um commit a cada livro pronto).
 4. [ ] O primeiro livro de cada grupo novo (LuraDocument em latim; 150 pontos; com figura) e a pergunta.
 5. [ ] As notas para a skill, versão 3.

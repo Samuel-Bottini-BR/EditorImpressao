@@ -1,0 +1,12 @@
+{"saida": "relatorios/edicao-livros-2026-12-23/prints/corte-cabecalho-LUL087.png",
+ "titulo": "O corte \"seguindo o conteúdo\" apagou o cabeçalho e a faixa de enfeite (Obres de Ramon Lull, vol. 3)",
+ "linha": "Original p. 26 e p. 114 (PDF p. 20 e 108). Caminho: endireitada, cortada (cada jeito), Tirar o fundo, Margens iguais 10/5/10/5 mm. Laranja: com \"Cortar seguindo o conteúdo\" o cabeçalho \"18 RAMON LULL\" e o enfeite do alto sumiram, sem aviso no Para revisar. Verde: com o corte de sempre ficaram.",
+ "altura": 420,
+ "paineis": [
+  {"fonte": "pdf", "arquivo": "saida_edicao3/livros/LUL-087.pdf", "pagina": 26, "dpi": 110, "recorte": [0, 0, 1, 0.35], "cor": "azul", "rotulo": "ANTES — o livro (p. 26)", "frase": "o cabeçalho 18 RAMON LULL no alto", "circulo": [0.1, 0.12, 0.9, 0.32]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/LUL087-conteudo.pdf", "pagina": 20, "dpi": 110, "recorte": [0, 0, 1, 0.35], "cor": "laranja", "rotulo": "DEPOIS — seguindo o conteúdo", "frase": "o cabeçalho sumiu", "circulo": [0.1, 0.05, 0.9, 0.3]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/LUL087-sempre.pdf", "pagina": 20, "dpi": 110, "recorte": [0, 0, 1, 0.35], "cor": "verde", "rotulo": "DEPOIS — o corte de sempre", "frase": "o cabeçalho ficou", "circulo": [0.1, 0.05, 0.9, 0.3]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/livros/LUL-087.pdf", "pagina": 114, "dpi": 110, "recorte": [0, 0, 1, 0.35], "cor": "azul", "rotulo": "ANTES — o livro (p. 114)", "frase": "a faixa de enfeite no alto do capítulo", "circulo": [0.1, 0.15, 0.9, 0.35]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/LUL087-conteudo.pdf", "pagina": 108, "dpi": 110, "recorte": [0, 0, 1, 0.35], "cor": "laranja", "rotulo": "DEPOIS — seguindo o conteúdo", "frase": "a faixa de enfeite sumiu", "circulo": [0.1, 0.05, 0.9, 0.35]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/LUL087-sempre.pdf", "pagina": 108, "dpi": 110, "recorte": [0, 0, 1, 0.35], "cor": "verde", "rotulo": "DEPOIS — o corte de sempre", "frase": "a faixa ficou", "circulo": [0.1, 0.05, 0.9, 0.35]}
+ ]}
