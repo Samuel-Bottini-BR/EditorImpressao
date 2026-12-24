@@ -130,4 +130,30 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 - 141 **ERRO 2** (abertura "Da operação criadora", p. 147)
 - 142 a 150 certas (p. 148 a 156)
 
-(continua: olhadas 150 de 212)
+- 151 a 164 certas (p. 157 a 170; na p. 166 do livro começam "Corolários", em itálico, como no scan)
+- 165 certa (p. 171, "Corolários da criação"; o bloco desce até o pé como no scan)
+- 166 certa (verso em branco no scan, deixado em branco; a sombra do meio e o pedaço da página vizinha não vieram)
+- 167 **ERRO 2** (abertura "Observações em tôrno do acto e da potência", p. 173)
+- 168 certa
+- 169 **ERRO 1** (p. 175, fim de capítulo): o cabeçalho desceu ~2,7 cm (33,8 mm do alto)
+- 170 **ERRO 1, leve** (p. 176, começa com a Tese 214 e um ponto solto no alto, sem cabeçalho já no scan; no editado o ponto e a tese ficaram ~3 mm mais baixos que o alto normal) — conto junto do erro 1 como "leve"; não perde nada
+- 171 a 184 certas (p. 177 a 190)
+- 185 **ERRO 1** (p. 191, fim de capítulo): o cabeçalho desceu ~2,7 cm (33,8 mm do alto)
+- 186 **ERRO 2** (abertura "Comentários", p. 192)
+- 187 **ERRO 1** (p. 193, fim de capítulo, só 12 linhas): o cabeçalho desceu ~2,8 cm (34,8 mm do alto)
+- 188 certa (verso em branco no scan, deixado em branco)
+- 189 **ERRO 2** (abertura "O tema do Meon", p. 195)
+- 190 e 191 certas
+- 192 **ERRO 1** (p. 198, fim de capítulo): o cabeçalho desceu ~2,9 cm (35,6 mm do alto)
+
+- 193 **ERRO 2** (abertura "Comentários", p. 199)
+- 194 a 200 certas (p. 200 a 206)
+- 201 **ERRO 1** (p. 207, fim de capítulo): o cabeçalho desceu ~2,7 cm (34,5 mm do alto)
+- 202 certa (verso em branco no scan, deixado em branco)
+- 203 **ERRO 2** (abertura "Comentários finais sôbre o Meon", p. 209)
+- 204 a 210 certas (p. 210 a 216)
+- 211 **ERRO 1** (p. 217, a última página com texto corrido, fim de capítulo): o cabeçalho desceu ~2,1 cm (28,4 mm do alto)
+- 212 certa (p. 218, "Corolários", sem cabeçalho nem número já no scan; ficou no meio da página, no scan um pouco mais alto; nada perdido)
+
+**Abri 212 de 212** imagens lado a lado (cada uma pela ferramenta de ler, de 6 em 6; a p. 180 foi aberta duas vezes,
+porque a trava deu "falha inesperada" na primeira, ver Ressalvas).
