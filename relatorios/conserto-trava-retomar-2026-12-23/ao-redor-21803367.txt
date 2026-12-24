@@ -1,0 +1,27 @@
+# Testes afetados e o que está ao redor
+
+Versão: 218033673b7026204d762fde8d56ac89c6c9ddae (partida 0af03d1e4d6791fc91a3e9a6a9459a031e5afdbd)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- regras_dos_agentes/trava/pecas/c28_agente_retomado.py
+- relatorios/conserto-trava-retomar-2026-12-23/ONDE-PAREI.md
+- tests/test_trava_retomar_depois_da_pergunta.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- tests/test_trava_retomar_depois_da_pergunta.py
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- regras_dos_agentes/trava/pecas/c28_agente_retomado.py::conferir
+- regras_dos_agentes/trava/pecas/c28_agente_retomado.py::volta_da_pergunta
+- tests/test_trava_retomar_depois_da_pergunta.py::test_nao_pode_barrar_d1143_a_volta_depois_da_pergunta_e_depois_a_entrega_da_continuacao
+- tests/test_trava_retomar_depois_da_pergunta.py::test_nao_pode_barrar_d1143_o_mesmo_agente_volta_depois_da_pergunta_respondida
+- tests/test_trava_retomar_depois_da_pergunta.py::test_tem_que_barrar_d1001_outro_agente_que_nao_e_o_da_ordem_continuada
+- tests/test_trava_retomar_depois_da_pergunta.py::test_tem_que_barrar_d1143_a_volta_sem_a_resposta_do_samuel_nas_decisoes
+- tests/test_trava_retomar_depois_da_pergunta.py::test_tem_que_barrar_d1143_a_volta_sem_pergunta_no_onde_parei
+- tests/test_trava_retomar_depois_da_pergunta.py::test_tem_que_barrar_d926_a_volta_sem_o_pode_da_ordem_nova
+- tests/test_trava_retomar_depois_da_pergunta.py::test_tem_que_barrar_d929_a_continuacao_de_outro_trabalho
+- tests/test_trava_retomar_depois_da_pergunta.py::test_tem_que_barrar_d945_a_volta_sem_a_parada_da_ordem_antiga
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
