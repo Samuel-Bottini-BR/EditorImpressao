@@ -109,6 +109,11 @@ esquerda, na linha "mente misturada", já está no scan) · 160 certa; **fio fin
 161 certa · 162 certa; fio pontilhado à direita (leve) · 163 curta, certa · 164 branca · 165 "Comentários especiais
 ao Livro I" (abertura), certa · 166 certa; **fio fino à direita (fora das 31)** · 167 certa · 168 com o fio: fio à
 direita embaixo; fio tirado: saiu, nota de rodapé inteira · 169 certa · 170 com o fio: fio à direita embaixo; fio
-tirado: saiu, nota inteira · 171 certa · 172 com o fio: fio à direita; fio tirado: saiu
+tirado: saiu, nota inteira · 171 certa · 172 com o fio: fio à direita e **texto uns 4 mm mais alto**; fio tirado:
+fio saiu, texto na altura das vizinhas · 173 certa · 174 com o fio: fio à direita no alto; fio tirado: saiu · 175
+certa · 176 com o fio: fio à direita embaixo; fio tirado: saiu · 177 certa · 178 certa (nota de rodapé inteira) · 179
+"Livro II", certa · 180 branca · 181 abertura, certa · 182 certa (pontinhos à direita, leves) · 183 certa · 184 certa ·
+185 curta, certa · 186 branca · 187 abertura, certa · 188 com o fio: fio à direita e **texto uns 4 mm mais alto**;
+fio tirado: fio saiu, texto no lugar
 
 ## Perguntas para o Samuel
