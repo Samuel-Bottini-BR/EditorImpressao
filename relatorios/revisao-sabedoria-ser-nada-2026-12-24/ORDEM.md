@@ -148,3 +148,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-sabedoria-ser-nada-2026-12-24`.
 
 **Pode:** 24/12/2026 — D-1162 — texto ef6181835f1c — selo ad34061292c4
+**Aberta:** 24/12/2026 08:16 — selo 4b924bae2079
