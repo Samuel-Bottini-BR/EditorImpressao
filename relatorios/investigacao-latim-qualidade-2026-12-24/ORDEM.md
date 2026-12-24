@@ -136,3 +136,5 @@ Curta: a gerente abre os prints e leva ao Samuel.
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `qualidade` nos três formatos; "Perguntas para o Samuel" vazia (ou o
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `investigacao-latim-qualidade-2026-12-24`.
+
+**Pode:** 24/12/2026 — D-1157 — texto aaa8f9dd0d7b — selo 85a8d745dd16

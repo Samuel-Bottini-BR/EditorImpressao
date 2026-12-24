@@ -145,3 +145,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-filosofia-concreta-1-2026-12-24`.
 
 **Pode:** 24/12/2026 — D-1154 — texto 373dd136442e — selo 3332c9b65053
+**Aberta:** 24/12/2026 01:46 — selo 6be99fdd4e74
