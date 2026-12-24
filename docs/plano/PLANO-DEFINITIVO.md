@@ -1216,3 +1216,5 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 24/12/2026 | **Conferente para investigar por que os livros em latim saem com metade da qualidade: programa ou quem editou (D-1155).** Ele: "será que não foi nenhum erro do editor? coloque um conferente para investigar" | chat | Samuel |
 | 24/12/2026 | **Pedido do conserto das Margens escrito já, começa quando o motor terminar (D-1156).** Ele: "já pode fazer o pedido do conserto agora, dai só inicia quando o motor terminar" | chat | Samuel |
 | 24/12/2026 | **Aprovado o conferente da qualidade dos livros em latim, aberto já como quarto agente (D-1157).** Ele: "Sim" | chat | Samuel |
+| 24/12/2026 | **Aprovada a ordem das Margens, começa depois do motor (D-1158).** Ele: "eu aprovo a ordem de serviço dos margens iguais" | chat | Samuel |
+| 24/12/2026 | **Aprovado o teste com o mouse do motor, na tela dele, tomando o mouse; quer o que está em serviço terminado quando acordar (D-1159).** Ele: "eu aprovo os testes com o mouse e pode tomar o meu mouse, pois eu vou dormir" · "quero que você termine tudo que está em serviço agora quando eu tiver acordado" | chat | Samuel |
