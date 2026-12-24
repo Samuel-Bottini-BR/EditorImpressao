@@ -618,3 +618,4 @@ def test_d065_disco_cheio_peca_de_mentira_so_a_logica(desenho_de_verdade, tmp_pa
     monkeypatch.setattr(builtins, "open", abrir)
     assert G._arquivo(pasta, "a pagina").read_bytes() == antes
     assert not list(pasta.glob("*.tmp"))
+

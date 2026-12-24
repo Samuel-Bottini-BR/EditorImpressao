@@ -647,11 +647,9 @@ class TodasAsPaginas(QWidget):
     def _pedir_o_que_esta_a_vista(self) -> None:
         """Pede, em segundo plano, as folhas dos quadros à vista que ainda não
         foram desenhadas, as do meio da tela primeiro (o conserto da causa de
-        21/12: ver o começo do arquivo). Se a tarefa que está andando já vai
-        desenhar, na frente, exatamente as que faltam e nessa ordem, nada muda;
-        senão (a pessoa rolou: as que estão à vista agora ficariam atrás de
-        outras) ela para na próxima folha e outra começa com as de agora, sem a
-        tela esperar."""
+        21/12: ver o começo do arquivo). Se a tarefa que está andando já tem as
+        que faltam, nada muda; senão ela para na próxima folha e outra começa,
+        sem a tela esperar."""
         if not self._caminho:
             return
         faltam = []
@@ -660,8 +658,7 @@ class TodasAsPaginas(QWidget):
                 if item.folha not in self._folhas and item.folha not in faltam:
                     faltam.append(item.folha)
         tarefa = self._tarefa
-        if (tarefa is not None and not tarefa.parar
-                and tarefa.folhas[tarefa.feitas:tarefa.feitas + len(faltam)] == faltam):
+        if tarefa is not None and not tarefa.parar and set(faltam) <= set(tarefa.folhas[tarefa.feitas:]):
             return
         if tarefa is not None:
             tarefa.parar = True

@@ -1,0 +1,15 @@
+M0 sem defeito | d649_b | 1 passed in 47.31s | 
+M0 sem defeito | d547 | 1 passed in 8.29s | 
+M0 sem defeito | grade | 1 passed in 3.07s | 
+M1 a miniatura sem o lugar dela na folha (sem o mover) | d649_b | 1 failed in 10.71s | E       AssertionError: ((np.float64(0.18691588785046728), np.float64(0.07333333333333333), np.float64(0.8130841121495327), np.float64(0.8)), (np.float64(0.18333333333333332), np.float64(0.0), np.float64(0.8166666666666667), np.float64(0.6297619047619047))) / E       assert np.float64(0.07333333333333333) <= 0.03
+M1 a miniatura sem o lugar dela na folha (sem o mover) | d547 | 1 failed in 8.58s | E       assert False
+M1 a miniatura sem o lugar dela na folha (sem o mover) | grade | 1 passed in 1.73s | 
+M2 so a pagina movida ganha a miniatura do PDF (as outras como vieram, o jeito antigo) | d649_b | 1 failed in 73.01s (0:01:13) | E       AssertionError: não aconteceu a tempo: a miniatura da página 1 como sai no PDF
+M2 so a pagina movida ganha a miniatura do PDF (as outras como vieram, o jeito antigo) | d547 | 1 failed in 43.11s | E       AssertionError: não aconteceu a tempo: a miniatura da página 1
+M2 so a pagina movida ganha a miniatura do PDF (as outras como vieram, o jeito antigo) | grade | 1 passed in 1.81s | 
+M3 a grade pede na ordem do livro, nao do meio da tela (o defeito de 22/10) | d649_b | 1 passed in 12.12s | 
+M3 a grade pede na ordem do livro, nao do meio da tela (o defeito de 22/10) | d547 | 1 passed in 8.51s | 
+M3 a grade pede na ordem do livro, nao do meio da tela (o defeito de 22/10) | grade | 1 failed in 1.83s | E       assert 183 < 1
+M4 ao rolar, a fila de antes continua na frente das da tela | d649_b | 1 passed in 12.13s | 
+M4 ao rolar, a fila de antes continua na frente das da tela | d547 | 1 passed in 8.41s | 
+M4 ao rolar, a fila de antes continua na frente das da tela | grade | 1 passed in 1.68s | 
