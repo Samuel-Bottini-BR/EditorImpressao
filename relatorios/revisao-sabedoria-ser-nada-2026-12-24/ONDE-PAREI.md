@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: volume I inteiro (230) e volume II p. 1 a 161 olhadas (folhas 2 a 197 do scan).
+Item 1 feito: as 407 páginas olhadas (230 do volume I e 177 do volume II); medidas e prints prontos. Item 2 a fazer.
 
 ## Plano (copiado da ordem)
 
@@ -453,3 +453,23 @@ p.158 (162) curta: certa; tracinhos à direita; número da página no nível da 
 p.159 (163) Cap X: certa; tracinhos à esquerda
 p.160 (164): certa; fio fino à esquerda
 p.161 (165): certa; quase limpa
+p.162 (166): certa; fio à direita
+p.163 (167): certa; quase limpa
+p.164 (168): certa; fio à direita
+p.165 (169): certa; quase limpa
+p.166 (170) curta: certa; fio à direita
+p.167 (171) Do áliquid: certa; fio à esquerda embaixo
+p.168 (172): certa; tracinhos à direita
+p.169 (173): certa; quase limpa
+p.170 (174): certa; fio à esquerda
+p.171 (175): certa; fio fino à direita
+p.172 (176): certa; fio fino à esquerda
+p.173 (177): certa; tracinhos à esquerda
+p.174 (178): certa; fio à esquerda e à direita
+p.175 (179) curta, última página do texto: certa; número da página no nível da 178
+p.176 branca: ERRO página menor que as outras (133,9 x 178,6 mm em vez de 138,7 x 198,2), vê-se na imagem
+p.177 colofão (gráfica Minox): certa; fio à esquerda em pedaços
+Fim do volume II: o índice termina em "Do áliquid ... 171" (p.167) e o texto acaba na p.179 do livro (p.175); depois a página branca e o colofão, como no scan. A numeração segue p.+4 do começo ao fim, sem pulo nem repetição.
+
+Do scan ficaram de fora só a folha 1 (a capa colorida) e a metade esquerda da folha 2 (verso da capa, em branco). As metades esquerdas das folhas 5 e 118 (folhas de rosto fotografadas sozinhas) saíram como as páginas brancas 6 do vol. I e 2 do vol. II, que são o verso da folha anterior; ok.
+Nenhuma folha fotografada duas vezes: a numeração impressa segue sem repetir em todas as 407 páginas (conferida em cada imagem).
