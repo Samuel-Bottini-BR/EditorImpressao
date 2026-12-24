@@ -159,3 +159,12 @@ O "Dicionário de pedagogia" (MFS-018) estava como "D comum", mas é foto em ton
 fotografia (p. 82) que o Preto e branco estraga: é o primeiro "duas páginas por folha com figura" e "em tons". **Olhe o
 livro antes de escolher a receita** e pare no primeiro de um jeito novo, como a ordem manda. E: abrir outro livro pelo menu
 logo depois da tela "Ficou pronto!" levou uns 7 minutos uma vez (a conferir).
+
+## 17. O que o revisor do "Aristóteles e as mutações" achou (recado da gerente, 24/12)
+
+- **Folhas fotografadas duas vezes** (as folhas 3, 32, 34 e 45 do Aristóteles) saíram como páginas repetidas no PDF:
+  **compare as folhas vizinhas do scan antes de editar**, não só a numeração impressa.
+- **O fio da lombada** apareceu em 14 páginas fora da lista anotada (a `riscas.py` não pega fio fino): **meça o fio em todas
+  as páginas**, sem parar nas que viu.
+- **Onde o fio fica, o texto da página pode subir de 1 a 1,6 cm** (o corte se apoia no fio).
+- Anotar no registro de cada livro, se acontecer. Livro já pronto não se refaz: fica para o Samuel decidir.

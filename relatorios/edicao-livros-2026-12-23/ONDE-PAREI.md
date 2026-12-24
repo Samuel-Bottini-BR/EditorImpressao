@@ -442,6 +442,17 @@ iguais; um aviso quando o PDF declara uma página menor que 10 cm.
 - **D com figura / em tons (1, parado):** Dicionário de pedagogia e puericultura, vol. I (MFS-018), ver acima.
 - **D 150 pontos (6):** Convite à filosofia (tirar as folhas repetidas depois de conferir), Filosofia e história da cultura I, II e III, Ontologia e cosmologia, Pitágoras e o tema do número (100 pontos, capa em cor): a receita + borda preta "cortar fora", deixando o fio (D-1151), com o número de páginas com fio no registro.
 
+## Recado da gerente recebido no fim (24/12), para os próximos livros
+
+O revisor do "Aristóteles e as mutações" achou: (1) folhas do scan fotografadas duas vezes (3, 32, 34 e 45) que saíram
+repetidas no PDF: comparar as folhas vizinhas antes de editar; (2) o fio da lombada em 14 páginas fora da lista: medir o
+fio em todas as páginas; (3) onde o fio fica, o texto pode subir de 1 a 1,6 cm. Anotar no registro, se acontecer; não voltar
+a livro pronto. **Nos 5 livros desta continuação** (já gravados, não refeitos): em A sabedoria do ser e do nada a numeração
+impressa foi lida de olho página por página, sem repetição (uma folha repetida apareceria ali); nos outros quatro a
+numeração foi conferida só em parte, então **folha repetida não está descartada**; e as listas de páginas com o risco vêm
+da `riscas.py`, que não pega fio fino: **pode haver fio em páginas fora da lista**, e o texto pode ter subido nelas.
+Ressalva para o conferente separado de cada livro. Nas notas para a skill, seção 17.
+
 ## Ponto para a gerente confirmar com o Samuel (não parei nele)
 
 Nos xerox do Mário sobra a sombra da lombada como risco preto na beirada de dentro em 12 a 60 páginas por livro (não

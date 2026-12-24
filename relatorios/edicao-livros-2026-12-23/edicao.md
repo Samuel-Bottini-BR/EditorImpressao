@@ -26,6 +26,11 @@ de 150 pontos em 24/12 ("pode deixar o risco"). **Quer assim também nestes, ou 
 mais por livro)? Os projetos estão guardados: dá para acertar depois sem refazer tudo. Prova:
 `prints/legibilidade-MFS003-1.png` (o risco partido à esquerda, o texto inteiro).
 
+**Ressalva (do revisor do Aristóteles, recebida no fim):** folhas fotografadas duas vezes e fio da lombada fora da lista
+podem existir também nestes livros. Em "A sabedoria do ser e do nada" li a numeração página por página, sem repetição; nos
+outros três a numeração foi conferida só em parte, e a lista de páginas com o risco não pega fio fino. O conferente
+separado de cada livro olha isso.
+
 **Parado:** o "Dicionário de pedagogia e puericultura, vol. I" não é um xerox: é foto em tons de cinza, com a capa de pano
 em cor e uma fotografia na página 82 que o Preto e branco estraga. É o primeiro de um jeito novo; fica para o próximo
 agente editar com cuidado e perguntar.
