@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: olhadas as p. 1 a 151 do volume I (folhas 2 a 77 do scan).
+Item 1 em andamento: olhadas as p. 1 a 199 do volume I (folhas 2 a 101 do scan).
 
 ## Plano (copiado da ordem)
 
@@ -209,3 +209,51 @@ p.148 (152): certa; fio duplo à esquerda e à direita
 p.149 (153) A problemática do acto e da potência: certa; fio à esquerda inteiro, tracinhos à direita
 p.150 (154): certa; fio duplo à esquerda e à direita
 p.151 (155): certa; fio à esquerda inteiro
+p.152 (156): certa; fio duplo à esquerda
+p.153 (157): certa; fio à esquerda, tracinhos
+p.154 (158): certa; fio à esquerda e à direita
+p.155 (159): certa; fio à esquerda em cima, fio à direita
+p.156 (160): certa; fio duplo à esquerda
+p.157 (161): certa; tracinhos, fio à esquerda embaixo, fio à direita
+p.158 (162): certa; fio à esquerda e pontilhado à direita
+p.159 (163): certa; tracinhos, fio à esquerda e à direita
+p.160 (164) Crítica de Fuetscher à doutrina tomista: certa; fio duplo à esquerda
+p.161 (165): certa; risco em cima, fio à esquerda
+p.162 (166): certa; fio à esquerda e pontilhado à direita
+p.163 (167): certa; tracinhos à esquerda, fio fino à direita
+p.164 (168): certa; fio à direita
+p.165 (169): certa; tracinhos e risco em cima, fio à esquerda embaixo
+p.166 (170): certa; fio duplo à esquerda
+p.167 (171) Crítica de Fuetscher à teoria tomista da distinção real: certa; tracinhos, fio à direita embaixo
+p.168 (172): certa; fio duplo à esquerda
+p.169 (173): certa; tracinhos, fio à esquerda embaixo
+p.170 (174): certa; fio à esquerda e à direita
+p.171 (175): certa; tracinhos, risco em cima, fio à esquerda
+p.172 (176): certa; fio duplo à esquerda
+p.173 (177): certa; tracinhos, fio à esquerda e à direita embaixo
+p.174 (178): certa; fio à esquerda e pontilhado à direita, L embaixo
+p.175 (179) O problema dos universais / Da limitação do acto: certa; risco em cima, fio à direita embaixo; texto ~7 mm mais baixo que o da 178
+p.176 (180) Algumas objecções apresentadas: certa; fio à esquerda, L embaixo, fio à direita embaixo
+p.177 (181): certa; risco em cima, fio à esquerda e à direita
+p.178 (182): certa; fio à esquerda e à direita
+p.179 (183): certa; fio fino à direita
+p.180 (184) Crítica escotista ao axioma da multiplicação: certa; fio duplo à esquerda
+p.181 (185): certa; risco em cima, tracinhos à esquerda
+p.182 (186): certa; fio à esquerda e fino à direita
+p.183 (187) Da unidade do acto: certa; tracinhos à esquerda, fio à direita embaixo
+p.184 (188) Passagem da potência ao acto: certa; fio duplo à esquerda
+p.185 (189): certa; tracinhos, fio à esquerda embaixo
+p.186 (190): certa; fio à esquerda e à direita
+p.187 (191): certa; tracinhos, fio à direita, L embaixo
+p.188 (192): certa; fio à esquerda
+p.189 (193): certa; tracinhos, fio à direita; texto ~8 mm mais baixo que o da 192, na frente dela
+p.190 (194): certa; fio à esquerda
+p.191 (195): certa; tracinhos e fio à esquerda
+p.192 (196): certa; fio duplo à esquerda
+p.193 (197) Análise dialéctico-concreta de acto e potência: certa; risco grosso em cima, tracinhos, fio à esquerda
+p.194 (198): certa; fio à esquerda e pontilhado à direita
+p.195 (199): certa; tracinhos, fio à direita
+p.196 (200): certa; fio duplo à esquerda
+p.197 (201): certa; risco em cima à direita, fio à direita
+p.198 (202): certa; fio à esquerda e à direita
+p.199 (203) A distinção entre acto e potência: certa; fio à direita
