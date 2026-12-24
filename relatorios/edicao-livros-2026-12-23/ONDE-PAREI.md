@@ -253,7 +253,7 @@ para a skill, versão 3.
 ## Testes
 
 Nenhum arquivo do programa mudou; não escrevi teste do programa. Os ganchos de commit rodaram os testes da trava a cada
-commit (42 passaram, 3 pulados). Rodada do GitHub: ver "Commit" (disparada na entrega).
+commit (42 passaram, 3 pulados). **Rodada do GitHub 51484229627, ramo `edicao-livros-2026-12-23`, disparada com a ponta `a0505dde`: passou** (porteiro, as 5 partes da suíte, botões e prints da janela real).
 
 ## Testes com peça de mentira
 
