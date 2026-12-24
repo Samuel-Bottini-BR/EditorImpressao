@@ -48,9 +48,29 @@ de erros e as notas para o próximo revisor.
 ## Item 1 — andamento
 
 ### Medidas antes de olhar
-(a preencher durante o item)
+- 233 páginas em cada versão. Todas com 162,9 × 231,9 mm, menos a p. 10 (em branco), com 146,3 × 214,8 mm, nas duas
+  versões (`margens_de_tinta.py`).
+- As duas versões são iguais ponto a ponto em 202 páginas; diferem em 31: 33, 40, 49, 69, 85, 90, 96, 98, 101, 103, 110,
+  114, 119, 126, 142, 150, 152, 154, 158, 168, 170, 172, 174, 176, 188, 192, 194, 198, 204, 208, 210
+  (`comparar_versoes.py`). Nenhuma mudou de tamanho.
+- Regra: a página N do PDF é a metade N + 1 do scan (só a metade em branco da folha 1 saiu). Número impresso = página do
+  PDF até a p. 224 do livro? (a conferir: o índice diz Bibliografia na p. 227 e o PDF tem 233 páginas).
+- Imagens: `lado_a_lado_duas_versoes.py`, 90 pontos por polegada; a terceira coluna (fio tirado) só aparece quando a
+  página difere; quando é igual, a imagem diz "igual ponto a ponto".
 
 ### Uma linha por página
-(a preencher durante o item)
+Legenda: "certa" vale para as duas versões, salvo dito.
+
+1 falso-rosto: **um pedaço do fio da lombada no pé, à esquerda (nas duas versões; fora das 31)** · 2 branca, certa ·
+3 Programa editorial, certa · 4 branca: **repete a p. 2** · 5 Programa editorial: **repete a p. 3** (no scan, a folha 3
+repete a folha 2) · 6 Obras do autor, certa · 7 folha de rosto com carimbos, certa · 8 certa · 9 índice, certa ·
+10 branca: **menor que as outras** (já anotado por quem editou) · 11 Introdução (abertura), certa · 12–26 certas ·
+27 curta (fim de capítulo), certa; cabeçalho uns 3 mm mais alto que nas vizinhas (medir no scan) · 28 branca, certa ·
+29 abertura, certa · 30–32 certas · 33 com o fio: fio no pé à esquerda (escolha do Samuel); fio tirado: saiu (conferir de
+perto a nota de rodapé) · 34 curta, certa · 35 meia folha de rosto do texto, certa · 36 branca, certa · 37 abertura
+(Livro I), números da margem certos · 38 números da margem do lado da lombada, certos · 39 certa · 40 com o fio: fio à
+direita, do alto ao pé; fio tirado: saiu · 41 esquema inteiro, certa · 42 curta; cabeçalho ~3 mm mais alto (medir) ·
+43 abertura, certa · 44–47 certas · 48 curta; cabeçalho ~3 mm mais alto (medir) · 49 abertura; com o fio: fio à esquerda
+do meio ao pé; fio tirado: saiu, números da margem certos · 50–52 certas (números da margem do lado da lombada, certos)
 
 ## Perguntas para o Samuel
