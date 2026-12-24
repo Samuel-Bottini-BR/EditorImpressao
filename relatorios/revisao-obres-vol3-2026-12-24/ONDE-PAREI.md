@@ -4,9 +4,41 @@ Ordem: `relatorios/revisao-obres-vol3-2026-12-24/ORDEM.md` (na pasta principal; 
 Cópia: `D:\programas\EditorImpressao\.claude\worktrees\revisao-obres-vol3`, ramo `revisao-obres-vol3-2026-12-24`, partindo
 de `266c7bea`.
 
-## Onde estou agora
+## Onde estou agora (24/12, 05:10)
 
-**Parado antes do item 1, porque a trava barrou um comando** (a gerente mandou: "Se a trava barrar seus comandos, pare na
+**Parado no item 1, na página 13 de 276, porque a trava deu "falha inesperada" duas vezes ao abrir as imagens.**
+Mensagem, depois de abrir as imagens das páginas 5 a 8 e de novo depois das páginas 10 a 13: "Trava: falha inesperada
+(TimeoutError: a ligação dos agentes está trancada por outra abertura); nada passa sem conferir." As imagens abriram (eu as
+vi), mas não sei se a trava contou essas aberturas. Na primeira vez abri mais uma imagem (página 9) e passou; na segunda,
+parei, como a gerente mandou.
+
+A gerente respondeu à pergunta da cópia da ordem: "siga pela opção 1" (não gravar a ORDEM.md na cópia; ler na pasta
+principal). A trava também pediu, em dois comandos, que eu começasse com `cd` para a minha cópia; fiz isso, como ela indica.
+
+Já feito no item 1: as duas PDFs copiadas para a pasta de trabalho
+(`C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\obres3\`); a ligação "página do editado → página do
+original" (`programas/ligar_paginas.py`: página N do editado = página N+6 do original até a 275; a 276 = original 286; de
+fora: original 1 a 6, 282 a 285, 287, 288 — ainda a conferir de olho); o tamanho e as margens de tinta das 276 páginas
+(todas 158,2 × 233,1 mm); as imagens lado a lado (`programas/lado_a_lado_uma_por_folha.py`, 110 pontos por polegada).
+
+### Páginas olhadas até agora (1 a 13)
+
+- 1 certa (falso-rosto "Obres de Ramon Lull, Volum III"; o verso de outra página que aparecia por transparência sumiu)
+- 2 certa (Publicacions lullianes)
+- 3 certa (folha de rosto "Libre de Contemplació, Tom II", vermelho e preto em cores)
+- 4 **a anotar**: o carimbo roxo da biblioteca ("Institute of Mediaeval Studies, May 6 1953") saiu quase todo apagado; ficaram
+  pedaços soltos ("MAY", "953") que parecem sujeira; o número a lápis 17703 ficou
+- 5 certa (falso-rosto "Libre de Contemplacio, Vol. I (Acabament)")
+- 6 certa (verso em branco, deixado em branco)
+- 7 certa (Als suscriptors; a marca a lápis da biblioteca no pé, "BQ 6717 .A3 1906", ficou pela metade, mais clara)
+- 8 certa (dois pontinhos na beirada direita, quase invisíveis)
+- 9 certa (abertura da Distinção XII, cap. 60, faixa de enfeite inteira)
+- 10 certa (p. 8, cabeçalho inteiro)
+- 11 certa (p. 9)
+- 12 certa (p. 10)
+- 13 certa (p. 11)
+
+## Antes (04:44): parado antes do item 1, porque a trava barrou um comando (a gerente mandou: "Se a trava barrar seus comandos, pare na
 hora e devolva à gerente (não contorne)").
 
 O que aconteceu: a gerente pediu "Copie a ordem para a sua cópia, na mesma pasta, se ela não estiver lá." A ordem não está
@@ -46,12 +78,16 @@ Nenhuma página olhada ainda; nada gravado fora deste arquivo.
 
 ## Perguntas para o Samuel
 
-Esta é para a gerente, não para o Samuel (é sobre a trava, não sobre o livro):
+Para a gerente, não para o Samuel (é sobre a trava, não sobre o livro):
 
-**A cópia da ordem dentro da minha pasta.** Você pediu para copiar a ordem para a minha cópia; a trava recusou porque o
-arquivo `ORDEM.md` não está na lista do que posso mexer. O que você escolhe:
-1. **(sugestão)** Sigo sem a cópia: leio a ordem na pasta principal (já li inteira) e faço a revisão normalmente.
-2. Você põe a ordem na minha cópia (ou acrescenta `ORDEM.md` à lista do que posso mexer) e me retoma.
+(Respondida: a cópia da ordem; "siga pela opção 1".)
+
+**A trava trancada ao abrir as imagens.** Duas vezes, depois de abrir 4 imagens, a trava respondeu "falha inesperada
+(TimeoutError: a ligação dos agentes está trancada por outra abertura); nada passa sem conferir". Parece outra abertura de
+agente segurando a trava naquela hora. O que você escolhe:
+1. **(sugestão)** Sigo, abrindo as imagens uma por uma; se a falha voltar, abro de novo a mesma imagem quando passar, para a
+   trava contar, e anoto no fim quais deram falha.
+2. Você confere a trava antes (ou espera a outra abertura acabar) e me retoma.
 
 ## Commit
 
