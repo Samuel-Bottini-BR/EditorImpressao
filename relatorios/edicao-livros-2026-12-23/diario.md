@@ -236,3 +236,43 @@ Nada do programa mudou.
   intactos; o que pode ter mudado é o estado dos livros abertos na pasta de dados separada, e algum `mapas/*.json`.
   Consertei o piloto: os pedidos que já estão na pasta quando ele abre não se executam mais. Antes de mexer em cada
   livro, confiro o estado dele no programa.
+
+### Aristóteles e as mutações — a versão com o fio tirado à mão (D-1151: "faz em um tirar a mão para eu ver como fica")
+
+**O método, passo a passo no programa:**
+1. Parti do livro como estava na versão de sempre (receita do tipo D + "Achar a página dentro da borda preta", "cortar
+   fora"; conferi antes, no programa, que as etapas, as páginas tiradas, as em branco e o corte da p. 41 estavam lá).
+2. As páginas com o fio: as 31 que o `riscas.py` apontou na versão de sempre (tirando as 3 em que a "risca" é o carimbo
+   ou um fio do livro: PDF 7, 8 e 107).
+3. Em cada uma: **ferramenta Cortar (tecla X)**, só nesta página, arrastando com o mouse **as quatro alças** do
+   retângulo verde (o quadradinho do meio de cada lado) até logo fora do texto, com uns 3,5 mm de folga, deixando o fio
+   do lado de fora. Nada pelo Automático.
+4. Para onde arrastar, calculei eu (`programas/calc_justo.py`): a ferramenta mostra a folha inteira, com a borda do
+   scanner, e não o corte automático; então achei o retângulo do texto na página do PDF de sempre (sem a borda, só com o
+   fio) e o lugar dele na imagem da ferramenta, por comparação de imagem. Quem cortou foi o programa, com os arrastos.
+5. Duas páginas precisaram de mais: na p. 195 do programa a primeira foto saiu de outra página (dois pedidos meus
+   rodando ao mesmo tempo; refiz a foto); na p. 159 o fio não foi achado pela conta e uma mancha da sombra puxou o corte
+   para baixo: escolhi o retângulo a olho, pela foto da ferramenta (`saida_edicao3/justo/depois-p159.png`).
+6. Primeira tentativa, com 4 pontos de folga: o corte da p. 50 cortou o título e o começo das linhas (o endireitar e a
+   escala erram 2 a 5 pontos). Voltei a página com o botão **"usar o corte do programa"** (ele desfaz o corte à mão) e
+   refiz tudo com 12 pontos de folga.
+7. Processei o PDF e conferi: 233 páginas, **todas do mesmo tamanho que na versão de sempre** (16,3 × 23,2 cm; nenhuma
+   maior), nenhuma amarela; **riscas: de 31 páginas para 0** (ficam só o carimbo e os fios do livro); comparei página
+   por página a versão à mão com a de sempre (`perdas.py`, as duas saídas do programa casam ponto a ponto): o que saiu
+   foram só os pedaços do fio e uma mancha da sombra; o texto e os números da margem ("30", "35", "315b") ficaram (abri
+   o mosaico das 31 páginas).
+
+**Tempo:** os arrastos das 31 páginas levaram 15 minutos de programa (01h53 a 02h08, uns 30 segundos por página, com a
+espera de desenhar cada página); mais uns 10 minutos para as duas páginas refeitas e o novo PDF (1 minuto). Para uma
+pessoa, com o mouse, eu calculo 1 a 2 minutos por página: **30 a 60 minutos a mais por livro** deste grupo (estimativa,
+não medida com uma pessoa).
+
+**Prints** (modelo do girar): `prints/fio-a-mao-MFS009.png` — o livro, a versão com o fio e a tirada à mão, nas
+páginas 40 e 210 do PDF: o fio saiu e o texto ficou inteiro.
+
+**Defeitos do programa vistos nesta tarefa** (nenhum novo): a ferramenta Cortar mostra a folha inteira, com a borda
+preta do scanner, e não o corte automático (por isso o corte à mão tem de ser feito nos quatro lados; já anotado em
+23/12); a janela "Antes de processar" continua listando dezenas de "Corte deixou algo de fora" em páginas certas.
+
+- **02h20 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Aristóteles e as mutações\Aristóteles e as
+  mutações - fio tirado à mão.pdf`, com a sua linha no registro e nas colunas.
