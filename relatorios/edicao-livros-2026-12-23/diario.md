@@ -415,3 +415,19 @@ conferi que nada foi gravado em `Documentos\Editor de Impressao`. O `rodar.py` a
 - `perdas.py`: 2 páginas com "linha perdida" (15 e 16): abertas em par (`conf/MFS016-pares.png`), inteiras.
 - **Lado a lado** (`prints/legibilidade-MFS016-1.png` cabeçalho e número; `-2.png` folha de rosto): **nada perdido**.
 - **Gravado** em `Mário Ferreira dos Santos\Curso de oratória e retórica\Curso de oratória e retórica.pdf` (221 páginas).
+
+### Dicionário de pedagogia e puericultura, vol. I (MFS-018) — PARADO no começo (não é um xerox comum)
+
+- **07h10 — Olhei antes** (`contato/MFS018-olhar.png`): não é xerox: é **foto do livro em tons de cinza**, 212 pontos,
+  duas páginas por folha; **folha 1 é a capa de pano vermelha em cor** (lombada com o título dourado); folha 2 a meia folha
+  de rosto com um carimbo redondo; folha 3 a folha de rosto ("Puericultura", "I Volume", "A-G", Matese). **Aviso: só o
+  volume I está na planilha.**
+- **Abrir pelo menu depois da tela "Ficou pronto!" levou uns 7 minutos** (o meu pedido esperou 400 s e ainda estava na tela
+  "Ficou pronto!"; o livro abriu logo depois). Nos outros livros abria em segundos pela tela inicial. A conferir (pode ser
+  o programa terminando algo do livro anterior); anoto como observação, sem print.
+- **Automático** (receita do tipo D, corte de sempre): 79 s, 260 páginas. "Para revisar": **"Qualidade baixa" em todas
+  as 258** (212 pontos), 1 "cor" (a capa), 8 "em branco", 2 "muito torta". **No mosaico (`conf/MFS018-inicio.png`): a p.
+  82 é uma FOTOGRAFIA** (uma criança, com legenda), que o Preto e branco transforma em manchas pretas; e a p. 197 (página em
+  branco) virou uma mancha preta grande (a sombra do papel). **É o primeiro livro "de duas páginas por folha com figura"
+  e com scan em tons** — grupo novo, pela ordem para no primeiro: não tirei nem deixei em branco nada, não processei. O
+  projeto fica na pasta de dados (`saida_edicao3b/dados`, livro MFS-018), com o Automático feito.

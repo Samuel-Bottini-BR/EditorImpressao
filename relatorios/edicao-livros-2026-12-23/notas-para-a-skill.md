@@ -1,4 +1,6 @@
-# Notas para a skill de editar livros — versão 3 (proposta)
+# Notas para a skill de editar livros — versão 4 (proposta)
+
+Versão 4 (24/12, continuação): as seções 10 a 16, no fim, com o que a continuação aprendeu em 5 livros do Mário (A sabedoria do ser e do nada I e II; Análise de temas sociais II e III; Curso de oratória e retórica) e no começo do Dicionário de pedagogia. O resto é a versão 3.
 
 Terceira rodada, 23/12/2026. **Só proposta:** nada foi mexido em `.claude/`; a gerente confere e o Samuel vê antes de
 entrar na skill. Parte da versão 1 (21/12), do diário da segunda rodada (22/12) e da skill "editar-livros" versão 1
@@ -103,3 +105,57 @@ pasta, com o livro.
 - Ao reabrir o piloto com a pasta de pedidos cheia, ele executou de novo 188 pedidos antigos. Consertado: os pedidos que
   já estão na pasta não se executam. E nunca rodar dois pedidos que mudam de página ao mesmo tempo (uma foto saiu da
   página errada).
+
+
+## 10. Nos xerox do Mário, "seguindo o conteúdo" foi o jeito em todos (continuação, 24/12)
+
+Nos 5 livros, o corte "seguindo o conteúdo" deixou de 4 a 10 vezes menos páginas com sombra que os outros dois jeitos, e
+não apagou cabeçalho nem número em nenhuma página conferida (diário: A sabedoria 63 contra 75 e 78; Análise II 63 contra
+180 e 192; Análise III 57 contra 175 e 186; Curso de oratória 12 contra 113 e 167). A borda preta em "cortar fora" não
+melhorou (A sabedoria: 65). **Continue testando os três** (a ordem manda e o tomo 3 do vol. das Obres mostrou que muda),
+mas **comece pelo corte de sempre e deixe o "seguindo o conteúdo" por último**: assim o projeto que fica guardado é o do
+PDF escolhido.
+
+## 11. Rodar o Automático com uma etapa só desliga as outras (24/12, A sabedoria)
+
+Para testar o corte de sempre, rodei o Automático com só "Cortar as bordas" marcada: o livro ficou **sem o Dividir e sem
+as Margens iguais** (`dividir_folhas` e `margens_iguais` falsos; as páginas já divididas continuaram). **Rode sempre a
+receita inteira**, mudando só a opção do corte. Para "sem corte", use "desligar as marcadas" com só o Cortar marcado (esse
+botão não mexe nas outras etapas).
+
+## 12. A sombra da lombada que sobra nos xerox do Mário (24/12)
+
+Mesmo no melhor jeito, sobra um risco preto na beirada de dentro em 12 a 60 páginas por livro (às vezes uma barra partida
+de 2 a 4 mm; em duas páginas do Curso de oratória, a faixa preta de baixo do scanner). Não cobre letra. Fiz como o Samuel
+decidiu para os de 150 pontos (D-1151, "pode deixar o risco") e listei as páginas no registro (`riscas_lista.py`), mas a
+receita do tipo D diz "acertar à mão": **pergunta para a gerente confirmar com ele** antes de virar regra.
+
+## 13. Livro com dois volumes num arquivo só
+
+A sabedoria do ser e do nada (vols. I e II num arquivo, uma linha na planilha): editei o arquivo inteiro e separei em um
+PDF por volume, cada um na sua pasta "Volume I" / "Volume II" (D-1106, D-1109), com `dividir_volumes.py` (só copia as
+páginas e confere que as faixas cobrem tudo). Confira que o volume II começa numa página da frente (ímpar).
+
+## 14. A conferência de máquina nos xerox do Mário
+
+- `perdas.py` dá **falso alarme em massa** nesses xerox (26 e 30 páginas com "linha perdida" nos vols. II e III, todas
+  inteiras quando abertas em par). Use `pares.py` (original | PDF, pequenos) nas páginas apontadas.
+- O Tesseract lê mal o número miúdo entre travessões ("— 57 —"): leu 36 de 407. `numeros_mosaico.py` monta, página por
+  página, o pedaço do pé com o número, para ler de olho (A sabedoria: conferido assim, sem página faltando). No modo "alto"
+  ele pega às vezes a sombra em vez do número; o modo "faixa" ficou inútil (achata demais).
+- `riscas.py` conta também os fios do próprio livro (a errata, os sublinhados da folha de rosto): abra antes de chamar de
+  sombra.
+
+## 15. A janela "Antes de processar" cresce depois de "ver"
+
+Desenhar as páginas da lista (ao clicar "ver" e ir a elas) acerta os avisos de outras páginas: a lista volta com 1 a 8
+páginas novas, até três vezes. O `q_continuar.py` só continua quando todas as páginas da lista já foram abertas no mosaico
+(`q_ver_avisos.py`), e o `rodar.py continuar` desenha sozinho as novas e para. Nas variantes de teste (descartadas pelas
+medidas) não abri os mosaicos: anote isso.
+
+## 16. Grupos novos que aparecem só ao olhar o livro
+
+O "Dicionário de pedagogia" (MFS-018) estava como "D comum", mas é foto em tons de cinza com capa de pano em cor e uma
+fotografia (p. 82) que o Preto e branco estraga: é o primeiro "duas páginas por folha com figura" e "em tons". **Olhe o
+livro antes de escolher a receita** e pare no primeiro de um jeito novo, como a ordem manda. E: abrir outro livro pelo menu
+logo depois da tela "Ficou pronto!" levou uns 7 minutos uma vez (a conferir).

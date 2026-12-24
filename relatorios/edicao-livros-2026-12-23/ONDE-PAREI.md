@@ -24,7 +24,18 @@ ou no revisor me aponte e faça relatorio." (os 3 latinos do LuraDocument de tam
 - [x] Análise de temas sociais, vol. II (MFS-007): gravado (215 páginas).
 - [x] Análise de temas sociais, vol. III (MFS-008): gravado (199 páginas).
 - [x] Curso de oratória e retórica (MFS-016): gravado (221 páginas).
-- [ ] Dicionário de pedagogia e puericultura, vol. I (MFS-018): em andamento (capa em cor; scan em tons de cinza).
+- [ ] Dicionário de pedagogia e puericultura, vol. I (MFS-018): **PARADO no começo** — não é xerox: foto em tons de
+  cinza, capa de pano em cor, uma fotografia na p. 82 que o Preto e branco estraga. É o primeiro "duas páginas por folha
+  com figura" / "em tons": grupo novo, para no primeiro (item 4). Aberto e com o Automático feito (corte de sempre), nada
+  tirado nem processado. O próximo agente edita com cuidado (a foto e a capa com outro filtro, 4 a 6 páginas lado a lado) e
+  faz a pergunta "Posso seguir com os outros deste grupo assim?".
+
+**Continuação, itens 5 e 6:** notas para a skill passaram à versão 4 (seções 10 a 16); relatório `edicao`, diário e notas
+regravados nos três formatos; registro conferido contra a pasta (14 PDFs, 21 linhas, nenhum PDF sem linha, nenhuma linha
+sem PDF; 17 linhas nas colunas).
+
+**Por que parei aqui:** a conversa está ficando cheia; paro num commit com tudo anotado, para a gerente abrir o agente
+seguinte (D-1161).
 
 **Como continuar um livro (para o próximo agente):** o piloto (`programas/piloto.py`) fica aberto em segundo plano; os
 passos: `comecar.sh <ID> <nome>` (abre, Automático com o corte de sempre, avisos) → `rodar.py ver inicio "<páginas>"` e
@@ -43,7 +54,7 @@ nenhuma linha do programa muda).
 
 1. [x] A lista desta rodada (55 livros: 20 A comum, 4 A latim LuraDocument, 24 D comum, 7 D 150 pontos).
 2. [x] Os livros que já estavam prontos ou mudaram: Filosofia Concreta tomo 3 (MFS-029, conferido e gravado); Obres vol. 3 refeito com o LUL-087 (sem corte, só Margens iguais; gravado).
-3. [~] Os livros comuns, um por vez: **2 prontos** (Filosofia Concreta tomos 1 e 2); os outros 41 comuns não couberam (lista no fim, "O que falta").
+3. [~] Os livros comuns, um por vez: **7 prontos** (Filosofia Concreta tomos 1 e 2; e, na continuação de 24/12, A sabedoria do ser e do nada I e II, Análise de temas sociais II e III, Curso de oratória e retórica); o resto em "O que falta".
 4. [x] O primeiro livro de cada grupo novo: 150 pontos (Aristóteles e as mutações, MFS-009): **pergunta 1 respondida em 24/12 (D-1151)**, gravadas as duas versões (com o fio e com o fio tirado à mão); latim do LuraDocument (De laudibus, LUL-020): editado numa cópia, **PARADO na pergunta 2** (o Samuel pediu o print; os 3 livros esperam); "com figura": o Aristóteles tem um esquema, que saiu inteiro (sem livro próprio ainda).
 5. [x] As notas para a skill, versão 3 (`notas-para-a-skill.md`, `.html`, `.pdf`).
 6. [x] Entregar: relatório `edicao` (três formatos), diário (três formatos), registro conferido contra a pasta (9 PDFs, cada um com a sua linha, nenhuma sobra).
@@ -232,6 +243,12 @@ por dentro dos que têm OCR), como nas rodadas anteriores.
 
 ## O que foi feito
 
+**Continuação (24/12):** editei e gravei mais 5 livros do Mário (6 PDFs: A sabedoria do ser e do nada, um PDF por
+volume; Análise de temas sociais II e III; Curso de oratória e retórica), cada um com os três jeitos de cortar testados,
+o "Para revisar" aberto, o PDF conferido e duas páginas lado a lado; parei no Dicionário de pedagogia (grupo novo).
+Escrevi `rodar.py` e os pedidos `q_*` para pilotar com menos idas e vindas, e as notas versão 4.
+
+
 Editei e gravei em `D:\Livros para imprimir\` três livros (Filosofia Concreta tomos 1 e 3; Obres de Ramon Lull vol. 3,
 refeito com o LUL-087), testando em cada um os três jeitos de cortar e conferindo o PDF página por página; editei numa
 cópia o primeiro livro de dois grupos novos (150 pontos; latim do LuraDocument) e parei nas perguntas. Escrevi os
@@ -239,6 +256,17 @@ programas de conferir que faltavam (`perdas.py`, `numeracao.py`, `conferir_tudo.
 para a skill, versão 3.
 
 ## Arquivos criados ou alterados
+
+**Continuação (24/12):** `programas/rodar.py`, `comecar.sh`, `variantes.sh`, `olhar_livro.py`, `paginas_do_pdf.py`,
+`pares.py`, `numeros_mosaico.py`, `riscas_lista.py`, `dividir_volumes.py`, `pedidos/q_ver_avisos.py`, `q_continuar.py`,
+`q_mosaico.py`, `q_filtros.py`, `q_voltar.py`, `legib/MFS003.json`, `MFS007.json`, `MFS008.json`, `MFS016.json`;
+alterados: todos os programas (caminho `saida_edicao3` → `saida_edicao3b`), `pedidos/a02_arquivo.py`, `p32_pasta.py`,
+`p33_esperar_pdf.py`, `numeracao.py`; `diario`, `edicao`, `notas-para-a-skill` (três formatos), este arquivo;
+`prints/legibilidade-MFS003-1,2`, `-MFS007-1,2`, `-MFS008-1,2`, `-MFS016-1,2`. Fora do projeto, só criados e acrescentados:
+`D:\Livros para imprimir\Mário Ferreira dos Santos\A sabedoria do ser e do nada\Volume I\` e `\Volume II\`,
+`...\Análise de temas sociais\Volume II\` e `\Volume III\`, `...\Curso de oratória e retórica\`; 7 linhas novas no
+`registro_edicao.csv` e no `colunas_da_planilha.csv`. Pasta de rascunho: `saida_edicao3b/` (fora do git).
+
 
 - `relatorios/edicao-livros-2026-12-23/ONDE-PAREI.md`, `edicao.md/.html/.pdf`, `diario.md/.html/.pdf`,
   `notas-para-a-skill.md/.html/.pdf`
@@ -257,6 +285,16 @@ para a skill, versão 3.
   `registro_edicao.csv` e o `colunas_da_planilha.csv` (novo, 5 linhas).
 
 ## Como cumpri cada uma
+
+**Continuação (24/12):** D-1161: continuei de onde o anterior parou, com o ONDE-PAREI dele; parei num commit com tudo
+anotado. D-1151: o risco da lombada ficou nos xerox, com as páginas no registro (e o ponto para confirmar, acima).
+D-1106/D-1109: dois volumes num arquivo → um PDF por volume, cada um na sua pasta; avisos de volume que falta (Análise I).
+D-1110/D-1112/D-1127: uma linha por cópia de origem (MFS-003 e MFS-004 nos dois volumes), sem código no nome; registro
+conferido contra a pasta. D-1072/D-1074/D-1075: o programa usado pelos botões (escondido), cada problema anotado no
+diário; a tela contra o PDF: as páginas da janela "Antes de processar" foram desenhadas pela mesma função da tela e do PDF
+e saíram iguais no PDF nas que conferi em par. Prova (print): `prints/legibilidade-MFS003-1,2`, `-MFS007-1,2`,
+`-MFS008-1,2`, `-MFS016-1,2`, todos abertos.
+
 
 - **D-1141, D-1142 (a ordem):** feita até onde coube; o que falta, com o porquê, em "O que falta". Prova (texto): este
   ONDE-PAREI e o relatório `edicao`.
@@ -334,6 +372,19 @@ Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres
 
 ## Ressalvas
 
+**Continuação (24/12):**
+- Nas variantes de teste (corte de sempre, sem corte, borda preta) não abri os mosaicos da janela "Antes de processar"
+  antes de continuar (PDFs descartados pelas medidas). No escolhido, abri todas as páginas da lista.
+- A sombra da lombada ficou em 12 a 60 páginas por livro (decisão aplicada por analogia; ver o ponto para a gerente).
+- `perdas.py` deu falso alarme em massa nos vols. II e III; conferi as páginas apontadas em pares pequenos (no vol. III,
+  30 páginas numa imagem só, pequenas: um detalhe fino pode ter escapado).
+- Numeração: lida de olho no mosaico dos números em A sabedoria (sem falha); nos outros, só nas páginas da direita e nas
+  abertas em par (a minha ferramenta pegou a sombra no lugar do número nas da esquerda).
+- Não olhei a folha de contato do PDF inteiro, página por página, nos 4 livros novos (só os mosaicos, os pares, as medidas e
+  o contato de A sabedoria): o conferente separado olha cada página.
+- A sabedoria em dois PDFs: a planilha tem uma linha só; se o Samuel preferir um arquivo, é juntar.
+
+
 - **Só 5 livros gravados (6 PDFs) dos 55 da lista.** O resto não coube (ver "O que falta"). No tomo 2 só testei o corte "seguindo o conteúdo" (os outros dois jeitos falharam nos tomos 1 e 3, do mesmo xerox).
 - **Incidente de 24/12 com o meu piloto:** ao reabrir, ele executou de novo 188 pedidos antigos; parei o processo (o meu) e consertei o piloto; nada mudou em `D:\Livros para imprimir\` nem nos PDFs de trabalho (diário).
 - O corte à mão do Aristóteles foi calculado por mim (`calc_justo.py`) e feito pelo programa com os arrastos das quatro alças; não é o tempo de uma pessoa (estimativa: 30 a 60 minutos a mais por livro).
@@ -352,6 +403,13 @@ Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres
 - A pasta de dados e as cópias ficam em `saida_edicao3/` (cerca de 2 GB de PDFs de teste).
 
 ## Ideias e bugs
+
+**Continuação (24/12), para a Lista de bugs (a conferir, sem print):** (6) rodar o Automático com uma etapa só marcada
+desliga as outras etapas do livro, inclusive o Dividir e as Margens iguais, sem avisar (A sabedoria; diário); (7) abrir
+outro livro pelo menu logo depois da tela "Ficou pronto!" levou uns 7 minutos (Dicionário de pedagogia); (8) a lista da
+janela "Antes de processar" cresce depois de "ver" (desenhar umas páginas acerta os avisos de outras).
+**Ideia:** o "Para revisar" avisar "foto" numa página de livro em Preto e branco (a p. 82 do Dicionário virou manchas).
+
 
 **Bugs (para a Lista de bugs), 23/12/2026:**
 1. O corte "seguindo o conteúdo" apagou o cabeçalho em 7 páginas e uma faixa de enfeite de abertura de capítulo no
@@ -374,11 +432,22 @@ iguais; um aviso quando o PDF declara uma página menor que 10 cm.
   do item 1). Receita provável: a do vol. 3 (sem corte), conferindo os três jeitos.
 - **A latim LuraDocument (3 + o primeiro):** De laudibus (LUL-020, editado numa cópia), Ars magna, Contemplationes,
   Opera parva — esperam a pergunta 2 (a Opera parva declara tamanho normal e poderia seguir).
-- **D comum (20):** A sabedoria do ser e do nada, Análise de temas
-  sociais II e III, Curso de oratória, Dicionário de pedagogia, Filosofia da crise, Filosofia e cosmovisão, Métodos
-  lógicos I, II, III, Noologia geral, O problema social, O homem perante o infinito, Práticas de oratória, Psicologia,
-  Páginas várias, Sociologia fundamental, Teoria do conhecimento, Tratado de economia I e II, Tratado de simbólica.
+- **D comum (16, depois da continuação de 24/12):** Filosofia da crise (MFS-031 = 032 = 033), Filosofia e cosmovisão
+  (MFS-034 = 036 = 037; a folha 1 traz o índice antes da folha de rosto), Métodos lógicos I (049), II (048 = 050), III
+  (051), Noologia geral (052 = 053), O problema social (055 = 060), O homem perante o infinito (057), Práticas de oratória
+  (068), Psicologia (069 = 070), Páginas várias (071), Sociologia fundamental (074 = 075), Teoria do conhecimento (076 =
+  077), Tratado de economia I (081 = 084), II (080 = 082), Tratado de simbólica (083 = 088; fora o 087). Receita: a dos 5
+  livros da continuação (`comecar.sh` → `variantes.sh`, seguindo o conteúdo por último; ver "Como continuar um livro").
+  Ao olhar cada um, confirmar que é xerox e não foto em tons com figura (o caso do Dicionário).
+- **D com figura / em tons (1, parado):** Dicionário de pedagogia e puericultura, vol. I (MFS-018), ver acima.
 - **D 150 pontos (6):** Convite à filosofia (tirar as folhas repetidas depois de conferir), Filosofia e história da cultura I, II e III, Ontologia e cosmologia, Pitágoras e o tema do número (100 pontos, capa em cor): a receita + borda preta "cortar fora", deixando o fio (D-1151), com o número de páginas com fio no registro.
+
+## Ponto para a gerente confirmar com o Samuel (não parei nele)
+
+Nos xerox do Mário sobra a sombra da lombada como risco preto na beirada de dentro em 12 a 60 páginas por livro (não
+cobre letra; páginas no registro). Apliquei a decisão dele para os de 150 pontos (D-1151, "pode deixar o risco"), porque é
+o mesmo defeito; mas a receita do tipo D diz "acertar à mão". A pergunta pronta está no relatório `edicao` ("O que você
+decide"). Os projetos ficam guardados para acertar depois, se ele quiser.
 
 ## Perguntas para o Samuel
 
@@ -411,5 +480,9 @@ Sugiro **A**. Situação: editado numa cópia, não gravado.
   é que reduz). Não há decisão.
 
 ## Commit
+
+**Continuação (24/12):** `58b9de69` (início), A sabedoria, Análise II, Análise III, `48380769` (Curso de oratória), e o
+commit dos itens 5 e 6 da continuação (ver `git log` do ramo `edicao-livros-continuacao-2026-12-24`).
+
 
 Commits dos itens: `fed79afa` (item 1), `f92e4071`, `6f8cee21`, `168b25f4` (item 2), `ee92b38a` (item 3), item 4 parte 1, `a0505dde` (item 5), `6082f703` (item 6). Commit final: o deste arquivo (ver `git log` do ramo `edicao-livros-2026-12-23`). Rodadas do GitHub 51484229627 e 51527857484: passaram.

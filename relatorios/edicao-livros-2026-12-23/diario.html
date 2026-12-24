@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diário da terceira rodada</title>
+<title>Diário da terceira rodada de edição: cada decisão, na hora, com o porquê</title>
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -348,6 +348,142 @@ preta do scanner, e não o corte automático (por isso o corte à mão tem de se
 <li><strong>02h45 — Gravado</strong> em <code>D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
   2.pdf</code>, 3 linhas no registro (as três cópias) e 3 nas colunas. A Filosofia Concreta está completa (3 tomos).</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 02:34</p>
+<h2>24/12 — continuação (agente novo, ordem <code>ORDEM-continuacao.md</code>, "pode" D-1161)</h2>
+<p>Cópia <code>edicao-livros-3-continuacao</code>, pasta de rascunho <code>saida_edicao3b/</code> (programa escondido, pasta de dados em
+<code>saida_edicao3b/dados</code>). Programas novos: <code>rodar.py</code> (manda a sequência de pedidos de cada passo; para nos passos de olho),
+<code>pedidos/q_ver_avisos.py</code> (lista inteira da janela "Antes de processar" + mosaico de cada página da lista, desenhada pela
+mesma função da tela e do PDF), <code>q_continuar.py</code> (só continua se todas as páginas da lista já foram abertas), <code>q_mosaico.py</code>
+(páginas do "Para revisar" antes de tirar/deixar em branco), <code>q_filtros.py</code> (os filtros de perto, mesma função da tela
+cheia), <code>q_voltar.py</code>, <code>paginas_do_pdf.py</code>, <code>numeros_mosaico.py</code> (os números impressos de cada página em sequência, para
+ler de olho quando o Tesseract não lê), <code>dividir_volumes.py</code>. Consertos nos meus pedidos: <code>a02</code> e <code>p32</code> (a janela de
+arquivo do Qt não aceitava o caminho inteiro no campo: entro na pasta e escrevo só o nome), <code>p33</code> (espera a tela de
+processamento abrir antes de esperar ela fechar), <code>numeracao.py</code> (aceita "— 57 —").</p>
+<p><strong>Erro meu de pilotagem (05h20), sem dano:</strong> o <code>p33</code> (esperar o PDF) rodou por cima do <code>p31</code> parado na janela de pasta, e a
+janela Confirmar não andava; cliquei "Processar" por outro pedido. O PDF saiu no lugar certo (<code>saida_edicao3b/pdfs</code>);
+conferi que nada foi gravado em <code>Documentos\Editor de Impressao</code>. O <code>rodar.py</code> agora espera o <code>p31</code> terminar antes do <code>p33</code>.</p>
+<h3>A sabedoria do ser e do nada, vols. I e II (MFS-003 = MFS-004), D comum, 205 folhas, 342 pontos</h3>
+<ul>
+<li><strong>05h00 — Olhei o livro inteiro antes</strong> (4 folhas de contato): folha 1 a capa fotografada (lombada e capa, escura); folha 2
+  à direita a meia folha de rosto; folha 3 a lista "Coleção Uma Nova Consciência"; folha 5 à direita a folha de rosto ("I
+  volume", Editora Matese); índice na folha 7; sombra da lombada forte no meio de quase toda folha, e as folhas 1 a 21 com
+  outro tamanho de digitalização. <strong>O volume II começa na folha 118</strong> (meia folha de rosto, folha de rosto "II volume",
+  advertência, índice); o livro termina no colofão da gráfica (folha 205). Sem figuras, sem cor.</li>
+<li><strong>Automático</strong> (Dividir o do ScanTailor, Endireitar, Cortar seguindo o conteúdo, Preto e branco, Margens iguais): 119 s,
+  410 páginas. <strong>Filtros de perto</strong> (<code>saida_edicao3b/comparar/MFS003-filtros-p030.png</code>): o Preto e branco deixa a letra
+  cheia e preta; Melhorar e Mágico pro ficam como o xerox. <strong>Preto e branco.</strong></li>
+<li><strong>"Para revisar" aberto página por página</strong> (<code>saida_edicao3b/conf/MFS003-inicio.png</code>): <strong>tirei</strong> 1 e 2 (a capa, as duas
+  metades da folha 1) e 3 (a metade em branco antes da meia folha de rosto: assim a meia folha de rosto fica na frente; nas
+  folhas de duas páginas a página da direita é a da frente) — 3 páginas; <strong>deixei em branco</strong> 5, 9, 21, 53, 65, 233, 235,
+  337 (vazia com a sombra, sem o aviso de "em branco": conferi no original, folha 169), 355, 409, e depois 15, 27 e 277
+  (vazias com uma barra preta da sombra, vistas no mosaico da janela "Antes de processar").</li>
+<li><strong>Os jeitos de cortar</strong> (o mesmo livro, 407 páginas em todos; páginas com risco preto de 3 cm ou mais pela <code>riscas.py</code>):
+  seguindo o conteúdo 63 (19 de 6 cm ou mais), tamanhos quase todos iguais (13,9 × 19,8 cm; 4 páginas quase vazias um
+  pouco menores); <strong>corte de sempre</strong> 75, páginas de 7 tamanhos (as quase vazias até 18,6 × 22,0); <strong>sem corte</strong> 78, 19,1 ×
+  22,0 cm (a página guarda a margem e a sombra); <strong>seguindo o conteúdo + "Achar a página dentro da borda preta", "cortar
+  fora"</strong> 65 (17 de 6 cm ou mais). Nenhum apagou o número da página nem o cabeçalho nas páginas que abri. <strong>Escolhido:
+  seguindo o conteúdo.</strong> Das variantes de teste (corte de sempre, sem corte, borda preta) não abri os mosaicos da janela
+  "Antes de processar" antes de continuar: eram PDFs de teste, descartados pelas medidas; o escolhido teve todas as páginas
+  da lista abertas (3 mosaicos e mais 2 páginas que entraram depois).</li>
+<li><strong>A sombra da lombada sobra</strong> como risco preto na beirada de dentro em ~60 páginas, às vezes uma barra partida de 2 a 4 mm
+  (<code>prints/legibilidade-MFS003-1.png</code>; <code>saida_edicao3b/conf/MFS003-conteudo-riscas6.png</code>, as 18 piores). Não cobre letra.
+  <strong>Fiz como o Samuel decidiu para os livros de 150 pontos em 24/12 ("pode deixar o risco"): ficou, com as páginas no
+  registro.</strong> Ressalva: a decisão foi dada para os de 150 pontos; a receita do tipo D diz "acertar à mão". Vai como ponto
+  para a gerente confirmar com ele (os projetos ficam guardados para acertar depois, se ele quiser).</li>
+<li><strong>Numeração impressa</strong> (o Tesseract leu só 36 de 407 páginas: número miúdo entre travessões): li de olho, página por
+  página, no mosaico dos números (<code>saida_edicao3b/conf/MFS003-num-01..04.png</code>): volume I impresso = página do PDF + 4 até
+  a 232, volume II recomeça e vai até a 179, <strong>sem página faltando nem repetida</strong>.</li>
+<li><strong>Lado a lado</strong> (<code>prints/legibilidade-MFS003-1.png</code> texto com o número do pé; <code>-2.png</code> folha de rosto do volume II):
+  <strong>nada perdido</strong>; o texto do verso que aparecia por transparência saiu.</li>
+<li><strong>Gravado em dois PDFs, um por volume, cada um na sua pasta</strong> (D-1106, D-1109: "se tiver mais de um volume também coloque
+  uma pasta para cada volume"): <code>Mário Ferreira dos Santos\A sabedoria do ser e do nada\Volume I\... - volume I.pdf</code> (230
+  páginas, até a Errata) e <code>...\Volume II\... - volume II.pdf</code> (177 páginas, da meia folha de rosto do vol. II ao colofão);
+  separados por <code>dividir_volumes.py</code> (só copia as páginas; confere que as duas faixas cobrem as 407 sem sobra). 2 linhas no
+  registro por volume (MFS-003 e MFS-004, o mesmo arquivo). Ressalva: a planilha tem os dois volumes numa linha só, com um
+  caminho de saída; se o Samuel preferir um PDF só, é juntar os dois.</li>
+<li><strong>Visto no programa (a conferir; efeito de uma escolha, talvez defeito):</strong> rodar o Automático com só a etapa "Cortar as
+  bordas" marcada (para testar o corte de sempre) <strong>desligou o Dividir e as Margens iguais do livro</strong> (antes: dividir,
+  endireitar, cortar, limpar, margens; depois: endireitar, cortar, limpar; <code>dividir_folhas</code> e <code>margens_iguais</code> falsos). As
+  páginas já divididas continuaram (410), mas o PDF sairia sem as margens. Rodei de novo com a receita inteira. O agente
+  anterior rodava sempre com todas as etapas; anoto para a skill.</li>
+<li><strong>Visto no programa:</strong> a lista da janela "Antes de processar" cresce depois de "ver" (desenhar umas páginas acerta os
+  avisos de outras: 2 a 4 páginas novas por vez, 3 voltas na variante da borda preta).</li>
+</ul>
+<h3>Análise de temas sociais, vol. II (MFS-007), D comum, 108 folhas, 300 pontos</h3>
+<ul>
+<li><strong>06h05 — Olhei o livro antes</strong> (<code>saida_edicao3b/contato/MFS007-olhar.png</code> e a folha de contato inteira): folha 1 à
+  direita a meia folha de rosto; folha 2 a lista da coleção e a folha de rosto ("II volume", Livraria e Editora Logos,
+  carimbo e números da Biblioteca Municipal); folha 3 "1ª edição, junho de 1962", advertência e índice; o número da página
+  fica <strong>no alto</strong>, no cabeçalho; termina na p. 217 e no colofão. <strong>Aviso: volume II de três; o I não está na planilha.</strong></li>
+<li><strong>Automático</strong> com a receita do tipo D (primeiro com o corte de sempre): 72 s, 216 páginas. Filtros de perto
+  (<code>comparar/MFS007-filtros-p020.png</code>): Preto e branco, a letra mais cheia. <strong>Tirei</strong> a p. 1 (metade em branco da folha
+  1); <strong>deixei em branco</strong> 20 páginas vazias (mosaico <code>conf/MFS007-inicio.png</code>).</li>
+<li><strong>Os três jeitos de cortar</strong> (215 páginas em todos): corte de sempre 180 páginas com risco preto da sombra, todas
+  16,9 × 23,3; sem corte 192, 17,2 × 23,3; <strong>seguindo o conteúdo 63</strong> (55 de 3 cm ou mais), 15,8 × 23,3 e as 2 em branco
+  menores. Os cabeçalhos ficaram nos três. <strong>Escolhido: seguindo o conteúdo.</strong> Mosaicos da janela "Antes de processar"
+  abertos nas variantes de sempre e do conteúdo (3 voltas: a lista cresceu de 14 para 20 e depois mais 8 páginas); na
+  folha de rosto (p. 4 da tira) o aviso "Corte deixou algo de fora" era o carimbo encostado na beirada: cliquei <strong>"usar o
+  corte alargado"</strong>.</li>
+<li><strong><code>perdas.py</code> apontou 26 páginas com "linha perdida"</strong>: abri as 26 em pares original | PDF (<code>conf/MFS007-pares1.png</code>,
+  <code>-pares2.png</code>): <strong>todas inteiras</strong> (falso alarme; o lugar da página casou mal). Ressalva para a skill: neste livro a
+  medida não serve; vale o par de olho.</li>
+<li><strong>Numeração:</strong> o mosaico do cabeçalho (<code>conf/MFS007-num-01.png</code>) mostra impresso = página do PDF + 4 nas páginas da
+  direita; nas da esquerda a minha ferramenta pegou a sombra em vez do número; nas 30 páginas que abri em pares o
+  cabeçalho está lá. O fim: a última página de texto (p. 217) fecha o parágrafo com a nota de rodapé, e vem o colofão;
+  não conferi o índice deste volume contra a última página (ressalva).</li>
+<li><strong>Lado a lado</strong> (<code>prints/legibilidade-MFS007-1.png</code> cabeçalho e número; <code>-2.png</code> folha de rosto com o carimbo): <strong>nada
+  perdido</strong>.</li>
+<li><strong>06h40 — Gravado</strong> em <code>Mário Ferreira dos Santos\Análise de temas sociais\Volume II\Análise de temas sociais - volume
+  II.pdf</code> (215 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h3>Análise de temas sociais, vol. III (MFS-008), D comum, 100 folhas, 300 pontos</h3>
+<ul>
+<li><strong>Olhei antes</strong> (<code>contato/MFS008-olhar.png</code>; índice e última página de perto, <code>conf/MFS008-indice-fim.png</code>): o mesmo
+  xerox do vol. II; folha de rosto "III volume" com o carimbo da biblioteca; termina na p. 203, no fim de "A Revolução
+  Cubana", o último capítulo do índice (201), com a citação fechada. Sem colofão. <strong>Aviso: o vol. I não está na planilha.</strong></li>
+<li><strong>Automático</strong> (receita do tipo D, corte de sempre primeiro; a primeira tentativa de abrir esperou mais que o meu limite
+  vindo da tela "Ficou pronto!", e o Automático falhou sem mexer em nada; rodei de novo): 200 páginas. <strong>Tirei</strong> a p. 1;
+  <strong>deixei em branco</strong> 7, 15, 21, 29, 37, 71, 95, 107, 125, 147, 173 (mosaico <code>conf/MFS008-inicio.png</code>); "Lombada
+  incerta" na folha 100: a divisão está certa (p. 202 e 203).</li>
+<li><strong>Três jeitos</strong> (199 páginas): corte de sempre 175 páginas com sombra; sem corte 186; <strong>seguindo o conteúdo 57</strong> (de 3 cm
+  ou mais), 15,8 × 22,9 e as 2 em branco menores. Cabeçalhos nos três. <strong>Escolhido: seguindo o conteúdo.</strong> Mosaicos da
+  janela "Antes de processar" abertos (o de sempre, 19 páginas; o do conteúdo, 20 + 5 que entraram depois).</li>
+<li><code>perdas.py</code> apontou 30 páginas com "linha perdida": abri as 30 em pares (<code>conf/MFS008-pares.png</code>): inteiras (falso
+  alarme, como no vol. II).</li>
+<li><strong>Lado a lado</strong> (<code>prints/legibilidade-MFS008-1.png</code> a última página com o cabeçalho e o número; <code>-2.png</code> texto): <strong>nada
+  perdido</strong>.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Análise de temas sociais\Volume III\Análise de temas sociais - volume III.pdf</code>
+  (199 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h3>Curso de oratória e retórica (MFS-016), D comum, 111 folhas, 300 pontos</h3>
+<ul>
+<li><strong>Olhei antes</strong> (<code>contato/MFS016-olhar.png</code>): folha 1 à direita a meia folha de rosto; folha 2 a folha de rosto (8ª
+  edição, Logos); folha 3 "2ª edição" com o carimbo de registro e a lista da Enciclopédia; índice na folha 4; cabeçalho
+  com o número no alto; termina na p. 222 (§ 24, "praticar"). Volume único.</li>
+<li><strong>Automático</strong> (receita do tipo D): 77 s, 222 páginas. <strong>Tirei</strong> a p. 1; <strong>deixei em branco</strong> 3, 13, 91, 111, 163 e 222
+  (mosaico <code>conf/MFS016-inicio.png</code>).</li>
+<li><strong>Três jeitos</strong> (221 páginas): corte de sempre 113 páginas com risco preto; sem corte 167; <strong>seguindo o conteúdo 12</strong>
+  (15,0 × 22,3 cm). <strong>Escolhido: seguindo o conteúdo.</strong> Mosaicos da janela "Antes de processar" abertos (13 + 1 página).
+  Nas p. 14 e 15 sobra uma faixa preta embaixo (a borda do scanner), fora do texto (<code>conf/MFS016-15cmp.png</code>).</li>
+<li><code>perdas.py</code>: 2 páginas com "linha perdida" (15 e 16): abertas em par (<code>conf/MFS016-pares.png</code>), inteiras.</li>
+<li><strong>Lado a lado</strong> (<code>prints/legibilidade-MFS016-1.png</code> cabeçalho e número; <code>-2.png</code> folha de rosto): <strong>nada perdido</strong>.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Curso de oratória e retórica\Curso de oratória e retórica.pdf</code> (221 páginas).</li>
+</ul>
+<h3>Dicionário de pedagogia e puericultura, vol. I (MFS-018) — PARADO no começo (não é um xerox comum)</h3>
+<ul>
+<li><strong>07h10 — Olhei antes</strong> (<code>contato/MFS018-olhar.png</code>): não é xerox: é <strong>foto do livro em tons de cinza</strong>, 212 pontos,
+  duas páginas por folha; <strong>folha 1 é a capa de pano vermelha em cor</strong> (lombada com o título dourado); folha 2 a meia folha
+  de rosto com um carimbo redondo; folha 3 a folha de rosto ("Puericultura", "I Volume", "A-G", Matese). <strong>Aviso: só o
+  volume I está na planilha.</strong></li>
+<li><strong>Abrir pelo menu depois da tela "Ficou pronto!" levou uns 7 minutos</strong> (o meu pedido esperou 400 s e ainda estava na tela
+  "Ficou pronto!"; o livro abriu logo depois). Nos outros livros abria em segundos pela tela inicial. A conferir (pode ser
+  o programa terminando algo do livro anterior); anoto como observação, sem print.</li>
+<li><strong>Automático</strong> (receita do tipo D, corte de sempre): 79 s, 260 páginas. "Para revisar": <strong>"Qualidade baixa" em todas
+  as 258</strong> (212 pontos), 1 "cor" (a capa), 8 "em branco", 2 "muito torta". <strong>No mosaico (<code>conf/MFS018-inicio.png</code>): a p.
+  82 é uma FOTOGRAFIA</strong> (uma criança, com legenda), que o Preto e branco transforma em manchas pretas; e a p. 197 (página em
+  branco) virou uma mancha preta grande (a sombra do papel). <strong>É o primeiro livro "de duas páginas por folha com figura"
+  e com scan em tons</strong> — grupo novo, pela ordem para no primeiro: não tirei nem deixei em branco nada, não processei. O
+  projeto fica na pasta de dados (<code>saida_edicao3b/dados</code>, livro MFS-018), com o Automático feito.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 07:31</p>
 </body>
 </html>

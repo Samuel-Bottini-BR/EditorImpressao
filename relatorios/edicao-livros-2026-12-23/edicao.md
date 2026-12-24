@@ -5,6 +5,37 @@ tipos que já tinham receita: os escaneados com o fundo separado (Lúlio, as "Ob
 (Mário). Nenhuma linha do programa mudou. Em cada livro testei os três jeitos de cortar e fiquei com o que não apaga
 nada.
 
+## Continuação de 24/12: mais 5 livros do Mário prontos
+
+Um agente novo continuou de onde o anterior parou e editou mais 5 livros (6 PDFs), todos de duas páginas por folha:
+
+- **A sabedoria do ser e do nada** — o arquivo traz os volumes I e II juntos; saiu **um PDF por volume**, cada um na sua
+  pasta (`...\A sabedoria do ser e do nada\Volume I\` com 230 páginas e `...\Volume II\` com 177). Se preferir um
+  arquivo só, é juntar os dois.
+- **Análise de temas sociais, vol. II** (215 páginas) e **vol. III** (199 páginas), cada um na sua pasta de volume.
+  **Aviso:** a obra tem três volumes e o volume I não está na planilha.
+- **Curso de oratória e retórica** (221 páginas).
+
+Em todos: testei os três jeitos de cortar e fiquei com o "seguindo o conteúdo", que deixou bem menos sombra e não apagou
+cabeçalho nem número nas páginas conferidas; olhei o livro antes, abri as páginas do "Para revisar", conferi o PDF
+(páginas, tamanhos, papel branco, riscos) e pus duas páginas lado a lado com o original (nada perdido).
+
+**O que você decide (uma coisa só):** nesses xerox sobra a sombra da lombada como **um risco preto na beirada de dentro**
+em 12 a 60 páginas por livro (não cobre letra; as páginas estão listadas no registro). Fiz como você decidiu para os livros
+de 150 pontos em 24/12 ("pode deixar o risco"). **Quer assim também nestes, ou acertar à mão** (uns 30 a 60 minutos a
+mais por livro)? Os projetos estão guardados: dá para acertar depois sem refazer tudo. Prova:
+`prints/legibilidade-MFS003-1.png` (o risco partido à esquerda, o texto inteiro).
+
+**Parado:** o "Dicionário de pedagogia e puericultura, vol. I" não é um xerox: é foto em tons de cinza, com a capa de pano
+em cor e uma fotografia na página 82 que o Preto e branco estraga. É o primeiro de um jeito novo; fica para o próximo
+agente editar com cuidado e perguntar.
+
+**Visto no programa (a conferir):** rodar o Automático com uma etapa só marcada desliga as outras etapas do livro (o
+Dividir e as Margens iguais); e abrir outro livro pelo menu logo depois de processar levou uns 7 minutos uma vez.
+
+**Faltam ainda:** 16 livros de duas páginas por folha do Mário, 6 de 150 pontos e os 19 volumes das Obres de Ramon Lull
+(lista no ONDE-PAREI).
+
 ## O que ficou pronto (em D:\Livros para imprimir)
 
 - **Filosofia Concreta, tomos 1 e 2** (Mário) — 205 e 212 páginas. `Mário Ferreira dos Santos\Filosofia Concreta\`. Com o tomo 3, a obra está completa.
