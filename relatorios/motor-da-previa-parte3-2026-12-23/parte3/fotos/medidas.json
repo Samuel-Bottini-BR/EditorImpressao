@@ -1,0 +1,194 @@
+{
+ "palatino_p066": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Preto e branco",
+  "medidas": [
+   {
+    "o que": "a tira",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     102
+    ]
+   },
+   {
+    "o que": "Todas as páginas (ver todas)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     102
+    ]
+   },
+   {
+    "o que": "Todas as páginas (escolher páginas...)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     102
+    ]
+   }
+  ]
+ },
+ "palatino_p067": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Preto e branco",
+  "medidas": [
+   {
+    "o que": "a tira",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     103
+    ]
+   },
+   {
+    "o que": "Todas as páginas (ver todas)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     103
+    ]
+   },
+   {
+    "o que": "Todas as páginas (escolher páginas...)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     103
+    ]
+   }
+  ]
+ },
+ "siebmacher_p009": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos, Margens iguais; filtro Mágico pro",
+  "medidas": [
+   {
+    "o que": "a tira",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     207
+    ]
+   },
+   {
+    "o que": "Todas as páginas (ver todas)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     207
+    ]
+   },
+   {
+    "o que": "Todas as páginas (escolher páginas...)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     207
+    ]
+   }
+  ]
+ },
+ "marial_p007": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha; filtro Mágico pro",
+  "medidas": [
+   {
+    "o que": "a tira",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     112
+    ]
+   },
+   {
+    "o que": "Todas as páginas (ver todas)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     112
+    ]
+   },
+   {
+    "o que": "Todas as páginas (escolher páginas...)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     112
+    ]
+   }
+  ]
+ },
+ "escola_p035": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Mágico pro",
+  "medidas": [
+   {
+    "o que": "a tira",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     98
+    ]
+   },
+   {
+    "o que": "Todas as páginas (ver todas)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     98
+    ]
+   },
+   {
+    "o que": "Todas as páginas (escolher páginas...)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     98
+    ]
+   }
+  ]
+ },
+ "graduale_p221": {
+  "caminho": "caminho: livro aberto do zero; Automático com Endireitar folhas tortas, Cortar as bordas, Limpar a folha, Gravuras e fotos; filtro Preto e branco",
+  "medidas": [
+   {
+    "o que": "a tira",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     106
+    ]
+   },
+   {
+    "o que": "Todas as páginas (ver todas)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     106
+    ]
+   },
+   {
+    "o que": "Todas as páginas (escolher páginas...)",
+    "media": 0.0,
+    "fora": 0.0,
+    "tamanho": [
+     150,
+     106
+    ]
+   }
+  ]
+ }
+}
