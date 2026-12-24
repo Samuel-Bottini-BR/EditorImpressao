@@ -74,6 +74,16 @@ por polegada, original (metade do scan) à esquerda, editado à direita, na mesm
 - 34 **ERRO 1**: página curta (fim de parte, p. 38): o cabeçalho e o texto desceram ~2,8 cm (35 mm do alto, contra ~7 mm nas outras)
 - 35 certa (p. 39 começa sem cabeçalho e com o texto mais baixo já no scan; o editado ficou centrado na altura)
 - 36 a 50 certas
+- 51 a 56 certas
+- 57 **ERRO 1**: página curta (p. 61, fim de parte): o cabeçalho desceu ~2,9 cm
+- 58 certa (abertura "Sôbre o mal", p. 62; mesmo jeito das aberturas)
+- 59 a 68 certas
+- 69 **ERRO 1**: página curta (p. 73): o cabeçalho desceu ~2,8 cm
+- 70 certa (verso em branco no scan, deixado em branco)
+- 71 certa (abertura "Da matéria", p. 75)
+- 72 a 98 certas
+- 99 certa (abertura "Opinião de Scot...", p. 103)
+- 100 **ERRO 1**: página curta (p. 104): o cabeçalho desceu ~2,8 cm
 
 ## Perguntas para o Samuel
 
