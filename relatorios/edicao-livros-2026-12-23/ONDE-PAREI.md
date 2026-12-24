@@ -1,5 +1,27 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Continuação 2 de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao2.md`, "pode" D-1161)
+
+Cópia: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao2`, ramo
+`edicao-livros-continuacao2-2026-12-24`, partida `033448ad`. Pasta de rascunho: `saida_edicao3b/` desta cópia (fora do
+git; programa escondido, pasta de dados em `saida_edicao3b/dados`). Os projetos dos livros do agente anterior ficam na
+cópia dele (`.claude\worktrees\edicao-livros-3-continuacao\saida_edicao3b\`), sem mexer. Comecei pelo "O que falta" dele.
+Mudança nos programas: `copiar_livro.py --nome=<nome curto>` (a cópia de trabalho com o nome do livro, não o código da
+planilha; a ordem: "os códigos LUL/MFS são só números de linha: nunca em nome de arquivo"); os prints novos levam o nome
+curto do livro.
+
+Decisões a mais desta continuação: as mesmas da continuação 1 (abaixo: D-1161, D-1151, D-1149, D-1155) e as da ordem.
+
+**Plano desta continuação (os números da ordem):**
+3. [~] Os livros comuns que faltam, um commit por livro (lista em "O que falta", mais abaixo).
+4. [ ] O primeiro de cada grupo novo, começando pelo Dicionário de pedagogia e puericultura, vol. I.
+5. [ ] As notas para a skill, versão 5.
+6. [ ] Entregar.
+
+### Andamento da continuação 2
+
+(preenchido livro a livro)
+
 ## Continuação de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao.md`, "pode" D-1161)
 
 Cópia: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao`, ramo
