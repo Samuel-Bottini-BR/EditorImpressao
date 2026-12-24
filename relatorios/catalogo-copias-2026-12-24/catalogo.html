@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo das cópias do grupo 2 (o que só existe nelas)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Catálogo das cópias do grupo 2 (o que só existe nelas)</h1>
+<p>Feito pela gerente na noite de 24/12/2026, só lendo, como o Samuel aprovou em 21/12 ("ok", D-1092). <strong>Nada foi apagado.</strong> Apagar estas cópias precisa de outra aprovação dele.</p>
+<h2>Em uma frase</h2>
+<p>Das 122 cópias do grupo 2, 100 ainda existem (22 já não estavam no disco). O que só existe nelas soma uns <strong>93,3 GB</strong>, e se divide em três:</p>
+<ol>
+<li><strong>Restos de teste: 40,5 GB.</strong> Pastas de trabalho temporário dos testes (<code>saida_teste</code>, <code>_tmp</code>, <code>_vtmp</code>, <code>.tmp_pytest</code>). Ninguém usa depois do teste. Sugestão: pode apagar sem guardar.</li>
+<li><strong>Programas montados: 28,9 GB.</strong> As pastas <code>build</code> e <code>dist</code>, onde o instalador foi montado. Remonta-se a qualquer momento a partir do código. Sugestão: pode apagar sem guardar.</li>
+<li><strong>Relatórios e prints: 24,0 GB</strong>, em 62 trabalhos (a pasta <code>relatorios</code> de cada cópia). É isto que precisa de decisão.</li>
+</ol>
+<h2>Os relatórios e prints, por trabalho</h2>
+<p>Quase tudo (23 GB) é a pasta <code>conferir</code>: as imagens das páginas de conferência de outubro (antes e depois de cada mudança), já conferidas por você naquela época. Os relatórios em texto (.md) desses trabalhos já estão guardados no git; o que só existe nas cópias são as imagens e os PDFs.</p>
+<p>"Nome citado" quer dizer que o nome do arquivo aparece em algum relatório ou documento da pasta principal. É uma conta aproximada: nomes comuns (como <code>antes.png</code>) contam como citados mesmo quando o documento fala de outro arquivo com o mesmo nome.</p>
+<table>
+<thead>
+<tr>
+<th>trabalho</th>
+<th>de quando</th>
+<th>cópias onde está</th>
+<th>arquivos</th>
+<th>tamanho</th>
+<th>com o nome citado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conferir</td>
+<td>31/12/2000</td>
+<td>conserto-corte-g6, consertos, consertos2, consertos3 e mais 21</td>
+<td>34765</td>
+<td>23573 MB</td>
+<td>15674</td>
+</tr>
+<tr>
+<td>teste-kaique-funcoes</td>
+<td>07/11/2026</td>
+<td>teste-kaique-funcoes</td>
+<td>231</td>
+<td>244 MB</td>
+<td>4</td>
+</tr>
+<tr>
+<td>quadrados-capa-2026-11-13</td>
+<td>13/11/2026</td>
+<td>quadrados-capa</td>
+<td>141</td>
+<td>196 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>teste-kaique-lusiadas</td>
+<td>06/11/2026</td>
+<td>teste-kaique-lusiadas</td>
+<td>132</td>
+<td>169 MB</td>
+<td>4</td>
+</tr>
+<tr>
+<td>lusiadas-provas-2026-11-14</td>
+<td>14/11/2026</td>
+<td>lusiadas-provas</td>
+<td>78</td>
+<td>113 MB</td>
+<td>13</td>
+</tr>
+<tr>
+<td>testa-girar-capa</td>
+<td>07/11/2026</td>
+<td>testa-girar-capa</td>
+<td>127</td>
+<td>35 MB</td>
+<td>6</td>
+</tr>
+<tr>
+<td>automatico-ver-como-fica</td>
+<td>30/10/2026</td>
+<td>verif-t1, verif-ver</td>
+<td>120</td>
+<td>32 MB</td>
+<td>6</td>
+</tr>
+<tr>
+<td>graves-2026-11-10</td>
+<td>10/11/2026</td>
+<td>graves</td>
+<td>1</td>
+<td>31 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>investiga-inclinado</td>
+<td>02/11/2026</td>
+<td>investiga-inclinado</td>
+<td>28</td>
+<td>22 MB</td>
+<td>2</td>
+</tr>
+<tr>
+<td>frente-kaique-2026-11-16</td>
+<td>16/11/2026</td>
+<td>desinstalar-b, desinstalar-tudo, kaique-etapa2, kaique-etapa3 e mais 2</td>
+<td>7</td>
+<td>19 MB</td>
+<td>7</td>
+</tr>
+<tr>
+<td>teste-cadernos</td>
+<td>02/11/2026</td>
+<td>teste-cadernos</td>
+<td>68</td>
+<td>12 MB</td>
+<td>3</td>
+</tr>
+<tr>
+<td>prints-central</td>
+<td>02/11/2026</td>
+<td>prints-central</td>
+<td>81</td>
+<td>11 MB</td>
+<td>5</td>
+</tr>
+<tr>
+<td>vistoria-gambiarras-2026-11-26</td>
+<td>27/11/2026</td>
+<td>obra-juncao</td>
+<td>7</td>
+<td>8 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>fase2-geometria-d3-2026-10-05</td>
+<td>05/10/2026</td>
+<td>geometria</td>
+<td>1</td>
+<td>7 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>brasao-2026-11-17</td>
+<td>17/11/2026</td>
+<td>brasao</td>
+<td>1</td>
+<td>6 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>obra-etapa10b</td>
+<td>27/10/2026</td>
+<td>obra-etapa10b</td>
+<td>1</td>
+<td>5 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-etapa10a</td>
+<td>27/10/2026</td>
+<td>obra-etapa10a</td>
+<td>1</td>
+<td>4 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>automatico-cadernos</td>
+<td>30/10/2026</td>
+<td>verif-cadernos</td>
+<td>45</td>
+<td>4 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>passo2-publicar</td>
+<td>19/11/2026</td>
+<td>passo2</td>
+<td>12</td>
+<td>4 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>atualizador-novo</td>
+<td>23/11/2026</td>
+<td>atualizador-novo</td>
+<td>10</td>
+<td>4 MB</td>
+<td>6</td>
+</tr>
+<tr>
+<td>obra-etapa9d</td>
+<td>27/10/2026</td>
+<td>obra-etapa9d</td>
+<td>1</td>
+<td>4 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>memoria-pdf</td>
+<td>04/11/2026</td>
+<td>memoria-pdf</td>
+<td>1</td>
+<td>3 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>passo0-2026-11-19</td>
+<td>19/11/2026</td>
+<td>passo0</td>
+<td>7</td>
+<td>3 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>livreto-ver</td>
+<td>31/10/2026</td>
+<td>verif-livreto</td>
+<td>36</td>
+<td>2 MB</td>
+<td>4</td>
+</tr>
+<tr>
+<td>gravura-a-mao</td>
+<td>09/11/2026</td>
+<td>gravura-a-mao</td>
+<td>1</td>
+<td>2 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>construcao-2026-12-01</td>
+<td>01/12/2026</td>
+<td>passo2-enxuto, passo2-enxuto-volta2, passo3, trava-conferencia-volta3 e mais 1</td>
+<td>5</td>
+<td>2 MB</td>
+<td>4</td>
+</tr>
+<tr>
+<td>velocidade-g6-2026-10-12</td>
+<td>12/10/2026</td>
+<td>endireitar</td>
+<td>9</td>
+<td>2 MB</td>
+<td>8</td>
+</tr>
+<tr>
+<td>velocidade-layout3-2026-10-14</td>
+<td>14/10/2026</td>
+<td>juntar-layout3</td>
+<td>9</td>
+<td>2 MB</td>
+<td>8</td>
+</tr>
+<tr>
+<td>passo1-peca-unica-windows</td>
+<td>19/11/2026</td>
+<td>passo1</td>
+<td>4</td>
+<td>2 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>triagem-das-regras-2026-11-27</td>
+<td>27/11/2026</td>
+<td>triagem-regras</td>
+<td>4</td>
+<td>1 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>regras-catalogo-2026-11-19</td>
+<td>19/11/2026</td>
+<td>regras-catalogo</td>
+<td>2</td>
+<td>1 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>atualizador-4</td>
+<td>21/11/2026</td>
+<td>atualizador-4</td>
+<td>3</td>
+<td>1 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-promessas</td>
+<td>27/10/2026</td>
+<td>obra-promessas</td>
+<td>1</td>
+<td>1 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>caixa-conteudo-impl</td>
+<td>20/10/2026</td>
+<td>caixa-conteudo</td>
+<td>3</td>
+<td>1 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-etapa5</td>
+<td>27/10/2026</td>
+<td>obra-etapa5</td>
+<td>1</td>
+<td>1 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mover-lado</td>
+<td>04/11/2026</td>
+<td>mover-lado</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>obra-etapa4</td>
+<td>27/10/2026</td>
+<td>obra-etapa4</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-etapa7</td>
+<td>27/10/2026</td>
+<td>obra-etapa7</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-etapa9b1</td>
+<td>27/10/2026</td>
+<td>obra-etapa9b1</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-etapa9b2</td>
+<td>27/10/2026</td>
+<td>obra-etapa9b2</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>revisao-codigo-2026-11-10</td>
+<td>10/11/2026</td>
+<td>revisao-codigo</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>desfazer-pagina</td>
+<td>04/11/2026</td>
+<td>desfazer-pagina</td>
+<td>2</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>dividir-ajustes</td>
+<td>04/11/2026</td>
+<td>dividir-ajustes</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>fase2-misto-2026-10-05</td>
+<td>05/10/2026</td>
+<td>misto</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>obra-etapa6</td>
+<td>27/10/2026</td>
+<td>obra-etapa6</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ordem-folhas</td>
+<td>04/11/2026</td>
+<td>ordem-folhas</td>
+<td>2</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>caderno-etapas</td>
+<td>04/11/2026</td>
+<td>caderno-etapas</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>caixinha-volta</td>
+<td>04/11/2026</td>
+<td>caixinha-volta</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>dividir-arrastar</td>
+<td>04/11/2026</td>
+<td>dividir-arrastar</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>dividir-aviso</td>
+<td>04/11/2026</td>
+<td>dividir-aviso</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>dividir-caixinha</td>
+<td>03/11/2026</td>
+<td>dividir-caixinha</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>dividir-linha</td>
+<td>03/11/2026</td>
+<td>dividir-linha</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>fase2-novas</td>
+<td>22/10/2026</td>
+<td>fase2-novas</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>fundo-2026-11-13</td>
+<td>13/11/2026</td>
+<td>fundo</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>girar-pagina</td>
+<td>04/11/2026</td>
+<td>girar-pagina</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>automatico-mexidas-2026-11-09</td>
+<td>09/11/2026</td>
+<td>obra-juncao</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>previa-dividida</td>
+<td>04/11/2026</td>
+<td>previa-dividida</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>previa-numero</td>
+<td>04/11/2026</td>
+<td>previa-numero</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>tira-pares</td>
+<td>04/11/2026</td>
+<td>tira-pares</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>cunha-desentortar</td>
+<td>06/11/2026</td>
+<td>cunha-desentortar</td>
+<td>1</td>
+<td>0 MB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>investiga-desentortar</td>
+<td>06/11/2026</td>
+<td>investiga-desentortar</td>
+<td>7</td>
+<td>0 MB</td>
+<td>2</td>
+</tr>
+<tr>
+<td>girar-capa-provas</td>
+<td>09/11/2026</td>
+<td>provas-girar-antigo</td>
+<td>1</td>
+<td>0 MB</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2>A pasta <code>conferir</code>, por cópia</h2>
+<table>
+<thead>
+<tr>
+<th>cópia</th>
+<th>o que é</th>
+<th>arquivos</th>
+<th>tamanho</th>
+<th>de quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>geometria</td>
+<td>dividir-2026-10-06, girar-2026-10-06, zonas-na-folha-2026-10-05</td>
+<td>29640</td>
+<td>10095 MB</td>
+<td>05/10/2026</td>
+</tr>
+<tr>
+<td>vcx22-novo</td>
+<td>caixa-2026-10-22</td>
+<td>323</td>
+<td>3086 MB</td>
+<td>21/10/2026</td>
+</tr>
+<tr>
+<td>obra-etapa10a</td>
+<td>obra-etapa10a</td>
+<td>1050</td>
+<td>2199 MB</td>
+<td>26/10/2026</td>
+</tr>
+<tr>
+<td>vfr22-novo</td>
+<td>ferramentas-2026-10-22</td>
+<td>263</td>
+<td>1805 MB</td>
+<td>22/10/2026</td>
+</tr>
+<tr>
+<td>consertos</td>
+<td>misto-desenho-apagado-2026-10-06, consertos-06-10, recomeco-historico-2026-10-06</td>
+<td>742</td>
+<td>1767 MB</td>
+<td>05/10/2026</td>
+</tr>
+<tr>
+<td>obra-etapa1</td>
+<td>obra-etapa1</td>
+<td>751</td>
+<td>1420 MB</td>
+<td>26/10/2026</td>
+</tr>
+<tr>
+<td>fase2-novas</td>
+<td>fase2-novas</td>
+<td>180</td>
+<td>914 MB</td>
+<td>22/10/2026</td>
+</tr>
+<tr>
+<td>misto</td>
+<td>limpar-pontinhos-2026-10-06, limpar-pontinhos-ligado-2026-10-06, misto-no-programa-2026-10-05</td>
+<td>386</td>
+<td>621 MB</td>
+<td>05/10/2026</td>
+</tr>
+<tr>
+<td>vtc23</td>
+<td>tinta-2026-10-23</td>
+<td>106</td>
+<td>528 MB</td>
+<td>22/10/2026</td>
+</tr>
+<tr>
+<td>vcx-novo</td>
+<td>caixa-conteudo-2026-10-21</td>
+<td>160</td>
+<td>281 MB</td>
+<td>21/10/2026</td>
+</tr>
+<tr>
+<td>fase2-itens</td>
+<td>fase2-itens</td>
+<td>286</td>
+<td>247 MB</td>
+<td>20/10/2026</td>
+</tr>
+<tr>
+<td>verif-pesel21</td>
+<td>pesel21-verificado-2026-10-20</td>
+<td>180</td>
+<td>180 MB</td>
+<td>20/10/2026</td>
+</tr>
+<tr>
+<td>vtp23</td>
+<td>tinta-papel-2026-10-23</td>
+<td>144</td>
+<td>153 MB</td>
+<td>22/10/2026</td>
+</tr>
+<tr>
+<td>v212</td>
+<td>desentortar-2026-10-23</td>
+<td>71</td>
+<td>98 MB</td>
+<td>23/10/2026</td>
+</tr>
+<tr>
+<td>consertos3</td>
+<td>pedaco-em-original-2026-10-05</td>
+<td>30</td>
+<td>52 MB</td>
+<td>05/10/2026</td>
+</tr>
+<tr>
+<td>consertos2</td>
+<td>so-neste-pedaco-2026-10-05</td>
+<td>1</td>
+<td>51 MB</td>
+<td>05/10/2026</td>
+</tr>
+<tr>
+<td>conserto-corte-g6</td>
+<td>conserto-corte-g6-2026-10-13, conserto-corte-g6-pesel21-2026-10-20</td>
+<td>42</td>
+<td>41 MB</td>
+<td>13/10/2026</td>
+</tr>
+<tr>
+<td>v29-novo</td>
+<td>2.9-verificado-2026-10-21</td>
+<td>212</td>
+<td>11 MB</td>
+<td>21/10/2026</td>
+</tr>
+<tr>
+<td>v28-novo</td>
+<td>2.8-verificado-2026-10-20</td>
+<td>75</td>
+<td>11 MB</td>
+<td>20/10/2026</td>
+</tr>
+<tr>
+<td>vlm22</td>
+<td>layout-melhorias-2026-10-22</td>
+<td>43</td>
+<td>10 MB</td>
+<td>22/10/2026</td>
+</tr>
+<tr>
+<td>endireitar</td>
+<td>endireitar-2026-10-07</td>
+<td>17</td>
+<td>2 MB</td>
+<td>07/10/2026</td>
+</tr>
+<tr>
+<td>vly-novo</td>
+<td>layout-4a5-2026-10-21</td>
+<td>8</td>
+<td>2 MB</td>
+<td>21/10/2026</td>
+</tr>
+<tr>
+<td>v211</td>
+<td>2.11-2.15-verificado-2026-10-21</td>
+<td>49</td>
+<td>1 MB</td>
+<td>21/10/2026</td>
+</tr>
+<tr>
+<td>vcs-novo</td>
+<td>consertos-2026-10-21</td>
+<td>5</td>
+<td>0 MB</td>
+<td>21/10/2026</td>
+</tr>
+<tr>
+<td>nomes</td>
+<td>nomes-rodada10-2026-10-07</td>
+<td>1</td>
+<td>0 MB</td>
+<td>07/10/2026</td>
+</tr>
+</tbody>
+</table>
+<h2>O que você escolhe (de manhã)</h2>
+<ul>
+<li><strong>Sugestão da gerente:</strong> apagar as cópias inteiras, guardando antes só os relatórios e prints dos trabalhos que não são da pasta <code>conferir</code> (uns 1 GB) numa pasta organizada por trabalho, junto com este catálogo. As imagens da pasta <code>conferir</code> (23 GB) são de conferências de outubro já feitas; se quiser guardá-las também, vão para a mesma pasta.</li>
+<li>Outra opção: guardar tudo dos relatórios (24 GB) antes de apagar.</li>
+<li>Outra: não apagar nada por enquanto.</li>
+</ul>
+<h2>Onde está a lista completa</h2>
+<p>Um arquivo por linha (cópia, arquivo, tamanho, data, tipo, se o nome é citado): <code>D:\programas\EditorImpressao-arquivos\catalogo-copias-2026-12-24\arquivos.csv</code> (abre no Excel).</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 07:30</p>
+</body>
+</html>
