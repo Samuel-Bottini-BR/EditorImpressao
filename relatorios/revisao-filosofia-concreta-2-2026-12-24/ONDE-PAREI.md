@@ -6,7 +6,7 @@ Cópia: `D:\programas\EditorImpressao\.claude\worktrees\revisao-filosofia-concre
 
 ## Onde estou agora
 
-Item 1 em andamento. Leitura obrigatória feita: pesquisador.md, CLAUDE.md, memoria/INDICE.md, a skill revisar-livros, a
+Item 1 feito; itens 2 e 3 em andamento. Leitura obrigatória feita: pesquisador.md, CLAUDE.md, memoria/INDICE.md, a skill revisar-livros, a
 ordem inteira e o Guia de leitura (a ordem da edição de 23/12; a ordem e o relatório da primeira revisão, de 22/12; as skills
 editar-livros, conferir-testes-visuais e perguntar-ao-samuel; as notas e os erros dos revisores dos tomos 1 e 3).
 
@@ -15,7 +15,7 @@ manda tirar dali o caminho de origem). Vi ali o que quem editou diz; não uso is
 
 ## Plano (copiado da ordem, com os mesmos números)
 
-1. [ ] **Olhar as 212 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
+1. [x] **Olhar as 212 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
    páginas.
 2. [ ] **As notas para a skill dos revisores**, nos três formatos.
 3. [ ] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
@@ -73,7 +73,7 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 - 4 certa (verso em branco no scan, deixado em branco)
 - 5 **ERRO 2** (abertura "O Ser Infinito", p. 11): o bloco subiu (título mais alto, última linha 2,4 cm acima do pé)
 - 6 a 15 certas (p. 12 a 21)
-- 16 **ERRO 1, muito leve** (p. 22, um pouco curta: o cabeçalho 3 mm mais baixo, 9,9 mm do alto)
+- 16 certa (p. 22, um pouco curta já no scan; no PDF o cabeçalho fica 2,8 mm mais baixo que nas vizinhas e no scan 0,7 mm: diferença de 2 mm, não se vê. Na primeira olhada eu tinha posto "erro muito leve"; a medida no scan tirou)
 - 17 **ERRO 2** (abertura "Outras demonstrações da existência do Ser Supremo", p. 23)
 - 18 e 19 certas (p. 24 e 25; na 25 a nota de rodapé fica no pé, como no scan)
 - 20 **ERRO 2** (abertura "Comentários à demonstração", p. 26)
@@ -136,7 +136,7 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 - 167 **ERRO 2** (abertura "Observações em tôrno do acto e da potência", p. 173)
 - 168 certa
 - 169 **ERRO 1** (p. 175, fim de capítulo): o cabeçalho desceu ~2,7 cm (33,8 mm do alto)
-- 170 **ERRO 1, leve** (p. 176, começa com a Tese 214 e um ponto solto no alto, sem cabeçalho já no scan; no editado o ponto e a tese ficaram ~3 mm mais baixos que o alto normal) — conto junto do erro 1 como "leve"; não perde nada
+- 170 certa (p. 176, começa com um ponto solto e a Tese 214, sem cabeçalho já no scan, uns 6 mm mais baixo que as vizinhas; no PDF ficou 3 mm mais baixo e o pé 3,7 mm mais alto: não se vê. Na primeira olhada eu tinha posto "erro leve"; a medida no scan tirou)
 - 171 a 184 certas (p. 177 a 190)
 - 185 **ERRO 1** (p. 191, fim de capítulo): o cabeçalho desceu ~2,7 cm (33,8 mm do alto)
 - 186 **ERRO 2** (abertura "Comentários", p. 192)
@@ -157,3 +157,26 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 
 **Abri 212 de 212** imagens lado a lado (cada uma pela ferramenta de ler, de 6 em 6; a p. 180 foi aberta duas vezes,
 porque a trava deu "falha inesperada" na primeira, ver Ressalvas).
+
+**Resumo do item 1:**
+- **Erro 1 (cabeçalho e número descem nas páginas curtas):** 19 páginas com 1,1 a 2,9 cm (PDF 31, 46, 52, 54, 56, 75, 78, 86,
+  91, 99, 112, 132, 139, 169, 185, 187, 192, 201, 211; no livro, +6) e 1 leve, com ~0,6 cm (PDF 37).
+- **Erro 2 (o bloco sobe nas aberturas de capítulo):** 23 páginas (PDF 5, 17, 20, 33, 39, 47, 53, 55, 57, 77, 79, 87, 93, 101,
+  113, 127, 133, 141, 167, 186, 189, 193, 203): as 22 aberturas do índice que começam no alto da página com espaço em cima, e a
+  p. 63 do livro, que começa com uma tese sem cabeçalho.
+- **As páginas deixadas em branco:** as 10 (PDF 4, 32, 38, 76, 92, 100, 140, 166, 188, 202) saem do tamanho das outras
+  (125,9 ou 126,0 mm × 179,2 mm; diferença de 0,1 mm). O defeito das brancas estreitas do tomo 1 **não** acontece aqui.
+- Todas as 212 páginas do mesmo tamanho; nenhuma linha, nota, cabeçalho nem número perdido; nenhuma sombra nem fio da lombada.
+- As duas metades tiradas (folha 1 à esquerda, folha 107 à direita) estão em branco, só com pontinhos (abri as duas).
+- O índice (PDF 3) tem 25 entradas, da p. 11 à p. 218; cada uma está no PDF na página do índice menos 6. O livro acaba nos
+  "Corolários" da p. 218, a última entrada do índice. A numeração impressa segue sem pulo, da p. 8 à p. 217 (página do PDF + 6).
+
+**Medidas** (`programas/margens_de_tinta.py` no PDF; `programas/altura_do_bloco_no_scan.py` no scan; `fc2\margens.csv`):
+- Erro 1: nas páginas cheias o cabeçalho fica a ~7 mm do alto do PDF; nas curtas, a 18,0 a 36,1 mm (31 → 30,5; 46 → 34,3;
+  52 → 29,0; 54 → 36,1; 56 → 35,1; 75 → 18,0; 78 → 24,9; 86 → 22,1; 91 → 34,3; 99 → 34,3; 112 → 26,4; 132 → 31,5;
+  139 → 20,1; 169 → 33,8; 185 → 33,8; 187 → 34,8; 192 → 35,6; 201 → 34,5; 211 → 28,4; leve: 37 → 11,4). No scan, o
+  cabeçalho dessas páginas fica na altura das vizinhas (28,2 a 31,2 mm do alto do scan, contra 26,9 a 30,0 nas vizinhas;
+  ex.: PDF 46: 29,2; 45: 26,9; 99: 29,2; 98: 29,2).
+- Erro 2: nas páginas cheias a última linha fica a ~7 mm do pé do PDF; nas aberturas, a 23,9 a 25,1 mm (e a abertura fica com
+  a mesma distância em cima e embaixo, ~24 mm). No scan, a última linha das aberturas fica na altura das vizinhas (192,5 a
+  195,6 mm do alto do scan, contra 192,3 a 195,3; ex.: PDF 101: 195,1; 102: 195,3).

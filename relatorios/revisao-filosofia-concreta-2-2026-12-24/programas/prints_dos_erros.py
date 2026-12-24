@@ -1,7 +1,7 @@
-"""Monta os prints dos erros do tomo 3 no modelo do girar: faixa azul = o scan (as duas metades de onde saíram as duas
+"""Monta os prints dos erros (copiado do revisor do tomo 3 e ajustado para o tomo 2: número do livro = N + 6) no modelo do girar: faixa azul = o scan (as duas metades de onde saíram as duas
 páginas que ficam de frente uma para a outra no livro aberto), faixa laranja = as mesmas duas páginas no PDF editado,
 na mesma escala. Uma linha vermelha atravessa cada par na altura da página cheia (o cabeçalho, ou a última linha), e um
-círculo vermelho marca o que saiu do lugar. Página N do PDF = metade N+1 do scan; número do livro = N + 4.
+círculo vermelho marca o que saiu do lugar. Página N do PDF = metade N+1 do scan; número do livro = N + DESLOC.
 Só lê os PDFs; grava só na pasta prints/ da revisão.
 Uso: python prints_dos_erros.py <original.pdf> <editado.pdf> <pasta prints>
 """
@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 DPI = 80
+DESLOC = 6  # tomo 2: número impresso = página do PDF + 6 (no tomo 3 era + 4)
 AZUL, LARANJA, VERMELHO = (40, 90, 200), (230, 120, 20), (220, 0, 0)
 
 
@@ -84,7 +85,7 @@ def par(imgs, nomes, cor, titulo, frase, guia, circulos, faixa):
 def montar(od, ed, n_esq, n_dir, modo, titulo, linha, frase_az, frase_lr, saida):
     so = [metade(od, n_esq), metade(od, n_dir)]
     se = [img(ed, n_esq - 1), img(ed, n_dir - 1)]
-    nomes = [f"página {n_esq + 4}", f"página {n_dir + 4}"]
+    nomes = [f"página {n_esq + DESLOC}", f"página {n_dir + DESLOC}"]
     # no scan, a faixa do meio evita a sombra da lombada e a beirada
     lo = [linhas(i, (0.17, 0.86)) for i in so]
     le = [linhas(i) for i in se]
@@ -129,24 +130,24 @@ def main(orig, edit, pasta):
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     cam = "Caminho: dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais."
-    montar(od, ed, 56, 57, "cabecalho",
-           "Erro 1 — o cabeçalho desce na página curta (páginas 60 e 61)",
-           "Filosofia Concreta, tomo 3, livro aberto nas páginas 60 e 61.\n" + cam,
+    montar(od, ed, 90, 91, "cabecalho",
+           "Erro 1 — o cabeçalho desce na página curta (páginas 96 e 97)",
+           "Filosofia Concreta, tomo 2, livro aberto nas páginas 96 e 97.\n" + cam,
            "No scan, o cabeçalho das duas páginas fica na mesma altura (linha vermelha).",
-           "No PDF, o cabeçalho da página 61 (curta, fim de capítulo) fica 2,9 cm abaixo da linha.",
-           pasta / "erro-1-cabecalho-mais-baixo-p60-61.png")
-    montar(od, ed, 168, 169, "cabecalho",
-           "Erro 1 — o cabeçalho desce na página curta (páginas 172 e 173)",
-           "Filosofia Concreta, tomo 3, livro aberto nas páginas 172 e 173.\n" + cam,
+           "No PDF, o cabeçalho da página 97 (curta, fim de capítulo) fica 2,7 cm abaixo da linha.",
+           pasta / "erro-1-cabecalho-mais-baixo-p96-97.png")
+    montar(od, ed, 200, 201, "cabecalho",
+           "Erro 1 — o cabeçalho desce na página curta (páginas 206 e 207)",
+           "Filosofia Concreta, tomo 2, livro aberto nas páginas 206 e 207.\n" + cam,
            "No scan, o cabeçalho das duas páginas fica na mesma altura (linha vermelha).",
-           "No PDF, o cabeçalho da página 173 (curta, fim do Apêndice) fica 3 cm abaixo da linha.",
-           pasta / "erro-1-cabecalho-mais-baixo-p172-173.png")
-    montar(od, ed, 98, 99, "ultima",
-           "Erro 2 — na abertura de capítulo, o texto sobe (páginas 102 e 103)",
-           "Filosofia Concreta, tomo 3, livro aberto nas páginas 102 e 103.\n" + cam,
+           "No PDF, o cabeçalho da página 207 (curta, fim de capítulo) fica 2,7 cm abaixo da linha.",
+           pasta / "erro-1-cabecalho-mais-baixo-p206-207.png")
+    montar(od, ed, 20, 21, "ultima",
+           "Erro 2 — na abertura de capítulo, o texto sobe (páginas 26 e 27)",
+           "Filosofia Concreta, tomo 2, livro aberto nas páginas 26 e 27.\n" + cam,
            "No scan, as duas páginas acabam na mesma altura (linha vermelha).",
-           "No PDF, a última linha da página 103 acaba 1,7 cm acima da linha; o título também subiu.",
-           pasta / "erro-2-abertura-mais-alta-p102-103.png")
+           "No PDF, a última linha da página 26 (abertura) acaba 1,7 cm acima da linha.",
+           pasta / "erro-2-abertura-mais-alta-p26-27.png")
 
 
 if __name__ == "__main__":
