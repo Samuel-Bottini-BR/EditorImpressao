@@ -1,0 +1,36 @@
+# Testes afetados e o que está ao redor
+
+Versão: 235f77edc21660084c4aa3ee9f8779fef310ca27 (partida af1a96099567d7e5e7098dbe901c32ffec24c8b6)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/ONDE-PAREI.md
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/erros.html
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/erros.md
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/erro-1-cabecalho-mais-baixo-p206-207.png
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/erro-1-cabecalho-mais-baixo-p96-97.png
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/erro-2-abertura-mais-alta-p26-27.png
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/altura_do_bloco_no_scan.py
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/lado_a_lado.py
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/margens_de_tinta.py
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/altura_do_bloco_no_scan.py::(no corpo do arquivo, linha 27)
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/lado_a_lado.py::(no corpo do arquivo, linha 84)
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/lado_a_lado.py::main
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/lado_a_lado.py::metade
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/margens_de_tinta.py::(no corpo do arquivo, linha 38)
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py::(no corpo do arquivo, linha 154)
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py::main
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py::metade
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py::montar
+- relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/prints_dos_erros.py::par
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
