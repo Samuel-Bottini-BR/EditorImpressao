@@ -1,12 +1,13 @@
 ---
 name: revisar-livros
-description: Use SEMPRE que for revisar, página por página, um livro já editado com o Editor de Impressão (os livros da planilha de Lúlio e Mário Ferreira gravados em "D:\Livros para imprimir"), escrever ou conferir uma ordem de revisor de livro, ou contar os erros de um livro editado para o Samuel. Diz como ligar cada página do PDF à página do original, o que medir antes de olhar, como olhar todas as páginas, os erros que já apareceram em cada tipo de livro, como montar os prints e o que anotar para o próximo revisor. Versão 1, de 24/12/2026; cresce a cada livro revisado.
+description: Use SEMPRE que for revisar, página por página, um livro já editado com o Editor de Impressão (os livros da planilha de Lúlio e Mário Ferreira gravados em "D:\Livros para imprimir"), escrever ou conferir uma ordem de revisor de livro, ou contar os erros de um livro editado para o Samuel. Diz como ligar cada página do PDF à página do original, o que medir antes de olhar, como olhar todas as páginas, os erros que já apareceram em cada tipo de livro, como montar os prints e o que anotar para o próximo revisor. Versão 2, de 24/12/2026; cresce a cada livro revisado.
 ---
 
 # Revisar um livro editado, página por página
 
 Versão 1, escrita pela gerente em 24/12/2026 com as notas dos dois primeiros revisores (Filosofia Concreta, tomos 1 e 3, de
-Mário Ferreira dos Santos). O Samuel pediu (D-1150, 24/12): "pode botar um agente para revisar- agente poderia pensar em uma
+Mário Ferreira dos Santos). **Versão 2, do mesmo dia:** com as notas dos revisores do tomo 2, do Obres de Ramon Lull vol. 3
+e do Aristóteles e as mutações (duas versões). O Samuel pediu (D-1150, 24/12): "pode botar um agente para revisar- agente poderia pensar em uma
 skill de revisor né, é bom esses revisores começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de
 livros, como fizemos na skill de editar livros, o mesmo esquema." Cada regra diz de onde veio. **Cresce a cada livro:** as
 notas de cada revisor (`notas-para-a-skill-do-revisor.md` da pasta da ordem dele) entram aqui depois de a gerente conferir.
@@ -22,7 +23,11 @@ edição: "queremos um livro que possa ser impresso e não se perca conteudo, no
   `notas-para-a-skill-do-revisor` (.md/.html/.pdf), `prints/` e `programas/`.
 - Não abre janela na tela do Samuel, não abre outros agentes, não fecha programa que não abriu.
 - **Não acredite no diário nem no registro de quem editou.** Leia os dois só no fim, para comparar. No tomo 1 o registro
-  dizia "10 páginas estreitas" e eram 8; nem o diário nem o registro falavam do cabeçalho mais baixo (tomos 1 e 3).
+  dizia "10 páginas estreitas" e eram 8; nem o diário nem o registro falavam do cabeçalho mais baixo (tomos 1, 2 e 3); no
+  Obres dizia que o carimbo "ficou"; no Aristóteles a lista do fio estava incompleta e as páginas repetidas não estavam.
+  O caminho do original está no registro: leia só essa coluna no começo e o resto no fim.
+- **Se a trava der "falha inesperada" porque está ocupada** (o disco USB lento), abra de novo a mesma imagem quando passar
+  e anote no fim. Recusa de outro tipo: pare e devolva à gerente.
 
 ## 2. O passo a passo
 
@@ -47,7 +52,9 @@ edição: "queremos um livro que possa ser impresso e não se perca conteudo, no
 7. **Olhe as páginas em par**, a par à esquerda e a ímpar à direita, como o livro aberto fica. É assim que se vê o
    cabeçalho pulando de altura ou o pé desalinhado (tomos 1 e 3).
 8. **Para cada página fora do padrão, meça a mesma coisa no original.** Se no original ela está no lugar das vizinhas e no
-   PDF não, é erro do PDF; se já é assim no original, é o livro. Programa: `altura_do_bloco_no_scan.py`.
+   PDF não, é erro do PDF; se já é assim no original, é o livro. Programa: `altura_do_bloco_no_scan.py`. **Serve também para
+   tirar erro:** diferença de menos de uns 5 mm costuma já estar no scan (tomo 2: duas páginas anotadas de olho saíram assim).
+   Meça a altura do cabeçalho só na faixa do meio da página (25% a 75% da largura), quando há fio ou números na margem.
 9. **Monte os prints dos erros** no modelo do girar (skill `perguntar-ao-samuel`): o livro aberto nas duas páginas de
    frente uma para a outra, faixa azul o original, faixa laranja o editado, uma linha vermelha na altura certa e um círculo
    no que saiu do lugar. **Escolha um par em que a outra página é uma página cheia comum, com cabeçalho** (no tomo 3, o
@@ -62,7 +69,8 @@ edição: "queremos um livro que possa ser impresso e não se perca conteudo, no
     abaixo.
 
 **Tempo de um livro de uns 200 páginas** (xerox, duas por folha): 14 a 25 minutos para medir, montar e olhar tudo, mais 15
-a 20 para medir no original, os prints, as notas e o relatório. Tokens: 350 a 425 mil (a gerente anota em
+a 20 para medir no original, os prints, as notas e o relatório. Tokens: 350 a 425 mil; um livro de 276 páginas de uma por
+folha, 530 mil; duas versões de 233, 490 mil (a gerente anota em
 `relatorios/tokens-dos-revisores.md`, D-1162).
 
 ## 3. Os programas
@@ -77,6 +85,11 @@ ordem com `git show <ramo>:<caminho> > programas/<nome>` e confira os caminhos d
 | `altura_do_bloco_no_scan.py` | altura da primeira e da última linha no original, para as páginas suspeitas | o mesmo ramo e pasta |
 | `prints_dos_erros.py` | os prints no modelo do girar, com o livro aberto em par | o mesmo ramo e pasta |
 | `perdas.py`, `riscas.py`, `numeracao.py`, `legibilidade.py`, `folha_de_contato.py` | os programas de quem edita (ver skill `editar-livros`) | ramo `revisao-filosofia-concreta-1-2026-12-24`, pasta `.../programas/` |
+| `ligar_paginas.py`, `lado_a_lado_uma_por_folha.py` | acha a página do original de cada página do editado; imagens lado a lado para livro de uma página por folha | ramo `revisao-obres-vol3-2026-12-24`, `relatorios/revisao-obres-vol3-2026-12-24/programas/` |
+| `comparar_versoes.py`, `lado_a_lado_duas_versoes.py`, `o_que_o_corte_tirou.py`, `medir_cabecalho_e_fio.py`, `pares_no_scan_e_no_pdf.py`, `paginas_repetidas.py` | duas versões do mesmo livro; o fio; a diferença de altura das duas páginas de frente no scan e no PDF; páginas repetidas | ramo `revisao-aristoteles-mutacoes-2026-12-24`, `relatorios/revisao-aristoteles-mutacoes-2026-12-24/programas/` |
+
+**Antes de usar `prints_dos_erros.py`, confira o `DESLOC`** (o "+ N" do número impresso, escrito dentro do programa) e
+abra cada print: a frase comprida da faixa sai cortada na beirada (tomo 2).
 
 **Onde cada programa ajuda e onde erra:**
 
@@ -105,11 +118,44 @@ Editados com Dividir, Endireitar, "Cortar seguindo o conteúdo", Preto e branco 
 - **Páginas "deixadas em branco" de outro tamanho:** no tomo 1, 8 de 10 saíram 3,4 mm mais estreitas; no tomo 3, as 6
   saíram certas. **Meça sempre, não leve o defeito de um livro para o outro.**
 
+O tomo 2 (revisto depois, 24/12) confirmou os dois erros de lugar (19 páginas curtas, 23 aberturas) e teve as 10 brancas
+certas. **Página curta com nota de rodapé no pé fica certa;** só a curta sem nada no pé desce. **O "+ N" do número impresso
+muda de tomo para tomo** (tomos 1 e 3: página do PDF + 4; tomo 2: + 6).
+
+### Scan com o fundo separado, uma página por folha, editado sem corte (Obres de Ramon Lull, vol. 3)
+
+Editado com Tirar o fundo, sem corte, só "Margens iguais".
+
+- **Nada de texto perdido; cabeçalhos inteiros em todas as páginas.** Os erros de lugar da Filosofia Concreta **não**
+  acontecem aqui: o conteúdo se deslocou igual em todas as páginas (medido contra o scan).
+- **O "Tirar o fundo" apaga pela metade o carimbo colorido e a marca a lápis da biblioteca** (p. 4, 7 e 104): sobram pedaços
+  que parecem sujeira. O registro de quem editou dizia "o carimbo ficou". Olhe toda página com carimbo, de perto.
+- **Sem corte, fica o fio fino da beirada da folha** (até 6 cm, na última página do índice): é o preço da escolha certa
+  (os cortes apagavam cabeçalho); anote como pequeno.
+- **Confira a numeração impressa contra o índice:** aqui faltam os números 239 e 240 já no scan, e quem editou anotou
+  "241 e 242". Diga que é do scan e que, sem outro exemplar, não se sabe se falta folha.
+- Livro de uma página por folha: a página N do PDF é a página N+6 do original até a 275 (`ligar_paginas.py` acha sozinho).
+
+### Xerox de 150 pontos por polegada, duas páginas por folha, com o fio da lombada (Aristóteles e as mutações)
+
+Duas versões: o fio deixado (D-1151) e o fio tirado à mão em 31 páginas.
+
+- **Páginas repetidas do scan:** quatro folhas fotografadas duas vezes saíram repetidas no PDF (8 páginas a mais), e quem
+  editou não viu. **Compare cada folha com as vizinhas** (`paginas_repetidas.py` dá muito alarme falso entre páginas de texto:
+  0,45 a 0,55; as repetidas de verdade deram 0,61 a 0,89 e a primeira linha igual; olhe as candidatas lado a lado).
+- **A lista de páginas com fio de quem editou estava incompleta:** o fio estava em mais 14 páginas. O fio não aparece na
+  medida das margens de tinta; meça **a maior sequência vertical de tinta perto da beirada** (`medir_cabecalho_e_fio.py`:
+  fio dá 14 a 174 mm, número da margem dá menos de 4 mm).
+- **Onde o fio fica, o texto pode subir 1 a 1,6 cm** junto com ele (só se vê no livro aberto em par).
+- Os erros de lugar das páginas curtas e aberturas aparecem, mas pequenos (uns 4 mm, ao contrário da Filosofia Concreta).
+- **Duas versões do mesmo livro:** `comparar_versoes.py` diz em segundos quais páginas mudaram; `o_que_o_corte_tirou.py`
+  encaixa as duas e pinta de vermelho o que sumiu (a conta simples de tinta não serve: o corte à mão muda um pouco a escala).
+  O corte à mão tirou só o fio (e uma mancha de sombra e um pontinho), sem mudar o tamanho das 31 páginas.
+
 ### Os outros tipos
 
-Ainda sem revisão (24/12): scan com o fundo separado (tipo A, Obres de Ramon Lull), os livros em latim do Lúlio (que perdem
-resolução por causa do tamanho de página que o arquivo declara: investigação de 24/12, D-1155), os de 150 pontos por
-polegada com o fio da lombada (D-1151). O revisor de cada um escreve aqui o que achou.
+Ainda sem revisão (24/12): os livros em latim do Lúlio (que perdem resolução por causa do tamanho de página que o arquivo
+declara: investigação de 24/12, D-1155). O revisor de cada tipo novo escreve aqui o que achou.
 
 ## 5. O que anotar para o próximo revisor
 
@@ -126,6 +172,8 @@ As notas de cada revisor seguem estas seções (as dos tomos 1 e 3 são o modelo
 
 - Notas do revisor do tomo 1: ramo `revisao-filosofia-concreta-1-2026-12-24`,
   `relatorios/revisao-filosofia-concreta-1-2026-12-24/notas-para-a-skill-do-revisor.md` (e `erros.md`).
+- Notas dos revisores do tomo 2, do Obres vol. 3 e do Aristóteles: ramos `revisao-filosofia-concreta-2-2026-12-24`,
+  `revisao-obres-vol3-2026-12-24` e `revisao-aristoteles-mutacoes-2026-12-24`, na pasta `relatorios/<ramo sem a data>-2026-12-24/`.
 - Notas do revisor do tomo 3: ramo `revisao-filosofia-concreta-3-2026-12-24`,
   `relatorios/revisao-filosofia-concreta-3-2026-12-24/notas-para-a-skill-do-revisor.md` (e `erros.md`).
 - Decisões: D-1097, D-1106, D-1150, D-1154, D-1156, D-1158, D-1162 (`docs/plano/DECISOES.md`).
