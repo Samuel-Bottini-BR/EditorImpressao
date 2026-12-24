@@ -63,7 +63,30 @@ Não se aplica: nenhuma peça de fora é usada, só a leitura dos PDFs com a bib
 
 ## Páginas olhadas
 
-(preenchido a cada 50 páginas)
+Cada página do PDF editado (à direita) foi aberta ao lado da metade da folha original (à esquerda), na mesma escala, a 100
+pontos por polegada (a letra do texto se lê). A página editada N é a metade N+1 do original (a metade em branco da folha 1 foi
+tirada). "Certa" = todo o texto, o cabeçalho, o número e as notas do original estão lá, sem sujeira nova.
+
+Medida de apoio (todas as páginas): a distância do primeiro e do último traço de tinta até a beirada da página editada. Nas
+páginas cheias o cabeçalho fica a 7,4 mm do alto; nas páginas curtas de fim de capítulo, a 34–38 mm (achado A, abaixo).
+
+- 1 a 5: certas (folha de rosto, verso com as edições e a advertência, as duas páginas de "Obras de", o índice).
+- 6: verso em branco, deixado em branco; sai 3,4 mm mais estreita que as outras (já anotado por quem editou).
+- 7 a 9: certas (prefácio, p. 11 a 13 do livro).
+- 10: verso em branco, mais estreita (o mesmo de 6).
+- 11 a 22: certas (p. 15 a 26).
+- 23 (p. 27, fim do capítulo): texto inteiro; **o cabeçalho sai 29 mm mais baixo que nas outras páginas** (achado A).
+- 24: verso em branco, mais estreita (o mesmo de 6).
+- 25 a 49: certas (p. 29 a 53). Na 34 (p. 38, página que já é mais curta no livro) o bloco sai centrado, cabeçalho 9 mm mais
+  baixo (achado A, leve).
+- 50 (p. 54, fim do capítulo): texto inteiro; cabeçalho 29 mm mais baixo (achado A).
+
+Achados até aqui:
+- **A. Nas páginas curtas (fim de capítulo), o cabeçalho e o número da página saem bem mais baixos que nas outras.** Nada
+  se perde; no livro impresso, o cabeçalho "pula" ~3 cm nessas páginas. Páginas com o alto da tinta a mais de 30 mm (medida):
+  23, 50, 55, 58, 61, 72, 74, 82, 87, 108, 125, 129, 135, 148, 164 (e menos, 9 a 11 mm: 34, 96). Dedução minha, lida no código
+  (`core/margens_scantailor.py`): é o jeito "onde estava na página" das Margens iguais, que imita o ScanTailor e põe o bloco
+  na mesma proporção de espaço em cima e embaixo que havia na folha; não é a altura de verdade.
 
 ## Perguntas para o Samuel
 
