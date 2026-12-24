@@ -291,5 +291,5 @@ As 212 páginas do PDF editado (todas), cada uma ao lado da metade do scan; list
 
 ## Commit
 
-O commit "Item 3 do plano" (o número vai na mensagem de entrega à gerente); itens 1 e 2: `3694e993`, `f3047683`. Ramo
+`2e72358b` (Item 3 do plano); itens 1 e 2: `3694e993`, `f3047683`. Ramo
 `revisao-filosofia-concreta-2-2026-12-24`, enviado ao GitHub.
