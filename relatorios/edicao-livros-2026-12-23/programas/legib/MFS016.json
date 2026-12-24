@@ -1,0 +1,4 @@
+[
+ {"nome": "MFS016-1", "livro": "Curso de oratória e retórica", "oque": "cabeçalho e número no alto, com a faixa escura do scanner embaixo", "orig": "saida_edicao3b/livros/MFS-016.pdf", "pag_orig": 8, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS016-conteudo.pdf", "pag_final": 15, "onde_orig": "folha 8, à direita", "zoom_orig": [0.55, 0.0, 0.98, 0.2], "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"},
+ {"nome": "MFS016-2", "livro": "Curso de oratória e retórica", "oque": "folha de rosto", "orig": "saida_edicao3b/livros/MFS-016.pdf", "pag_orig": 2, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3b/pdfs/MFS016-conteudo.pdf", "pag_final": 3, "onde_orig": "folha 2, à direita", "zoom_orig": [0.6, 0.3, 0.95, 0.5], "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"}
+]

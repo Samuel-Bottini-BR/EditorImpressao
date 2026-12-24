@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS016-1.png",
+ "altura": 560,
+ "titulo": "Curso de oratória e retórica — cabeçalho e número no alto, com a faixa escura do scanner embaixo",
+ "linha": "Página 15 do PDF final (no PDF do livro: folha 8, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.27). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-016.pdf",
+   "pagina": 8,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS016-conteudo.pdf",
+   "pagina": 15,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-016.pdf",
+   "pagina": 8,
+   "dpi": 300,
+   "recorte": [
+    0.55,
+    0.0,
+    0.98,
+    0.2
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS016-conteudo.pdf",
+   "pagina": 15,
+   "dpi": 300,
+   "recorte": [
+    0.1255656108597285,
+    0.022813688212927757,
+    0.9796380090497737,
+    0.21140684410646388
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ nome = [c for c in m.findChildren(QLineEdit) if c.objectName() == "fileNameEdit"
 m.setDirectory(str(RAIZ / "saida_edicao3b/livros")); esperar(1)
 nome.setText(GUARDA["livro"])
 [b for b in m.findChildren(QPushButton) if b.isVisible() and b.text().replace("&", "") == "Abrir"][0].click()
-esperar(120, lambda: J.telas.currentIndex() == 2 and J.projeto is not None and modal() is None)
+esperar(400, lambda: J.telas.currentIndex() == 2 and J.projeto is not None and modal() is None and str(J.projeto.caminho_entrada).endswith(GUARDA["livro"]))
 esperar(3)
 p = J.projeto
 escreva("tela:", J.telas.currentIndex(), "modal:", modal(), "livro:", p.caminho_entrada,

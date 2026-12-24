@@ -23,7 +23,8 @@ ou no revisor me aponte e faça relatorio." (os 3 latinos do LuraDocument de tam
 - [x] A sabedoria do ser e do nada, vols. I e II (MFS-003 = MFS-004): gravado em dois PDFs, um por volume (230 e 177 páginas).
 - [x] Análise de temas sociais, vol. II (MFS-007): gravado (215 páginas).
 - [x] Análise de temas sociais, vol. III (MFS-008): gravado (199 páginas).
-- [ ] Curso de oratória e retórica (MFS-016): em andamento.
+- [x] Curso de oratória e retórica (MFS-016): gravado (221 páginas).
+- [ ] Dicionário de pedagogia e puericultura, vol. I (MFS-018): em andamento (capa em cor; scan em tons de cinza).
 
 **Como continuar um livro (para o próximo agente):** o piloto (`programas/piloto.py`) fica aberto em segundo plano; os
 passos: `comecar.sh <ID> <nome>` (abre, Automático com o corte de sempre, avisos) → `rodar.py ver inicio "<páginas>"` e

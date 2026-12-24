@@ -72,7 +72,7 @@ def mostrar(titulo: str, r: tuple[bool, str]) -> None:
 def cmd_abrir(arquivo: str, nome: str, fundo: str = "") -> int:
     guarda(livro=arquivo, nome=nome)
     mostrar("a01 (abre a janela de arquivo)", pedido(P / "a01_abrir.py", 4))
-    mostrar("a02 (escolhe o livro)", pedido(P / "a02_arquivo.py", 120))
+    mostrar("a02 (escolhe o livro)", pedido(P / "a02_arquivo.py", 450))
     mostrar("a03 (olhar)", pedido(P / "a03_olhar.py", 30))
     if fundo:
         mostrar("a04 (Sim, tirar o fundo)", pedido(P / "a04_sim_fundo.py", 60))

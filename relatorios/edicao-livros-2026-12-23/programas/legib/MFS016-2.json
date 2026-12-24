@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-MFS016-2.png",
+ "altura": 560,
+ "titulo": "Curso de oratória e retórica — folha de rosto",
+ "linha": "Página 3 do PDF final (no PDF do livro: folha 2, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.98). Caminho: dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-016.pdf",
+   "pagina": 2,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS016-conteudo.pdf",
+   "pagina": 3,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/livros/MFS-016.pdf",
+   "pagina": 2,
+   "dpi": 300,
+   "recorte": [
+    0.6,
+    0.3,
+    0.95,
+    0.5
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3b/pdfs/MFS016-conteudo.pdf",
+   "pagina": 3,
+   "dpi": 300,
+   "recorte": [
+    0.26357466063348417,
+    0.308745247148289,
+    0.9626696832579186,
+    0.5003802281368821
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

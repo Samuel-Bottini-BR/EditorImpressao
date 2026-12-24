@@ -401,3 +401,17 @@ conferi que nada foi gravado em `Documentos\Editor de Impressao`. O `rodar.py` a
   perdido**.
 - **Gravado** em `Mário Ferreira dos Santos\Análise de temas sociais\Volume III\Análise de temas sociais - volume III.pdf`
   (199 páginas), 1 linha no registro e nas colunas.
+
+### Curso de oratória e retórica (MFS-016), D comum, 111 folhas, 300 pontos
+
+- **Olhei antes** (`contato/MFS016-olhar.png`): folha 1 à direita a meia folha de rosto; folha 2 a folha de rosto (8ª
+  edição, Logos); folha 3 "2ª edição" com o carimbo de registro e a lista da Enciclopédia; índice na folha 4; cabeçalho
+  com o número no alto; termina na p. 222 (§ 24, "praticar"). Volume único.
+- **Automático** (receita do tipo D): 77 s, 222 páginas. **Tirei** a p. 1; **deixei em branco** 3, 13, 91, 111, 163 e 222
+  (mosaico `conf/MFS016-inicio.png`).
+- **Três jeitos** (221 páginas): corte de sempre 113 páginas com risco preto; sem corte 167; **seguindo o conteúdo 12**
+  (15,0 × 22,3 cm). **Escolhido: seguindo o conteúdo.** Mosaicos da janela "Antes de processar" abertos (13 + 1 página).
+  Nas p. 14 e 15 sobra uma faixa preta embaixo (a borda do scanner), fora do texto (`conf/MFS016-15cmp.png`).
+- `perdas.py`: 2 páginas com "linha perdida" (15 e 16): abertas em par (`conf/MFS016-pares.png`), inteiras.
+- **Lado a lado** (`prints/legibilidade-MFS016-1.png` cabeçalho e número; `-2.png` folha de rosto): **nada perdido**.
+- **Gravado** em `Mário Ferreira dos Santos\Curso de oratória e retórica\Curso de oratória e retórica.pdf` (221 páginas).
