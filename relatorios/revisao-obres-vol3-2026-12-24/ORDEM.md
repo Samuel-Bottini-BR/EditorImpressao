@@ -37,6 +37,8 @@ seções 6 e 7).
 - `novo:relatorios/revisao-obres-vol3-2026-12-24/erros.pdf`
 - `novo:relatorios/revisao-obres-vol3-2026-12-24/ONDE-PAREI.md`
 - `novo:relatorios/revisao-obres-vol3-2026-12-24/notas-para-a-skill-do-revisor.md`
+- `novo:relatorios/revisao-obres-vol3-2026-12-24/notas-para-a-skill-do-revisor.html`
+- `novo:relatorios/revisao-obres-vol3-2026-12-24/notas-para-a-skill-do-revisor.pdf`
 - `novo:relatorios/revisao-obres-vol3-2026-12-24/prints/` — o print de cada erro, com o original ao lado
 - `novo:relatorios/revisao-obres-vol3-2026-12-24/programas/` — os seus programas de montar as imagens das páginas
 
@@ -125,7 +127,7 @@ Curta: a gerente abre uma amostra dos prints e leva ao Samuel.
      em que a letra se lê; abra cada imagem, uma por uma, e olhe. Ache no original a página correspondente de cada uma (o editado
      pode ter tirado páginas). Anote cada erro com o print. Olhe também se alguma página do original que é do livro ficou de fora.
      Está pronto quando: as 276 páginas estão olhadas, cada uma com a sua linha nas notas ("certa" ou o erro).
-  2. **As notas para a skill dos revisores.** Em `notas-para-a-skill-do-revisor.md`: como você revisou (passo a passo, os programas
+  2. **As notas para a skill dos revisores.** Em `notas-para-a-skill-do-revisor`, nos três formatos, com `relatorio.gravar`: como você revisou (passo a passo, os programas
      que usou e onde eles erraram), quanto tempo levou, o que achou neste tipo de livro, o que o programa e quem edita costumam
      errar nele, e o que o próximo revisor precisa saber. Cada nota com o livro e a página de onde veio.
      Está pronto quando: o arquivo existe, com essas partes.
