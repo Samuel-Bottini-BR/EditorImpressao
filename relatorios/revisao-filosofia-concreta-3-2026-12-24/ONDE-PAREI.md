@@ -6,7 +6,7 @@ partindo de `266c7bea`.
 
 ## Onde estou agora
 
-Item 1 feito (192 de 192 páginas olhadas). Fazendo o item 2. Leitura obrigatória feita (pesquisador.md, CLAUDE.md, memoria/INDICE.md, a ordem inteira com o Guia de
+Itens 1 e 2 feitos. Fazendo o item 3. Leitura obrigatória feita (pesquisador.md, CLAUDE.md, memoria/INDICE.md, a ordem inteira com o Guia de
 leitura: a ordem da edição de 23/12, a ordem e o relatório da primeira revisão de 22/12, as skills editar-livros,
 conferir-testes-visuais e perguntar-ao-samuel; e as notas e o relatório do revisor do tomo 1).
 
@@ -14,7 +14,7 @@ conferir-testes-visuais e perguntar-ao-samuel; e as notas e o relatório do revi
 
 1. [x] **Olhar as 192 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
    páginas.
-2. [ ] **As notas para a skill dos revisores**, nos três formatos.
+2. [x] **As notas para a skill dos revisores**, nos três formatos.
 3. [ ] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
    formulário da entrega.
 
