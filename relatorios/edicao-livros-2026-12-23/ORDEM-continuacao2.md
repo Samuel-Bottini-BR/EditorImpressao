@@ -117,8 +117,8 @@ Depois desta rodada, um conferente separado por livro olha todas as páginas, co
 ## Cabeçalho
 - **Papel do agente:** implementador
 - **Tipo de serviço:** investigacao
-- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao`
-- **Ramo:** `edicao-livros-continuacao-2026-12-24`
+- **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao2`
+- **Ramo:** `edicao-livros-continuacao2-2026-12-24`
 - **Commit de partida:** `033448ad`
 - **Modelo:** Opus 5.5
 - **Esforço:** alto
@@ -313,4 +313,4 @@ anota os tokens de cada um (D-1135), com ordem e aprovação próprias.
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; o diário; os livros, o
 `registro_edicao.csv` e o `colunas_da_planilha.csv` em `D:\Livros para imprimir\`; "Perguntas para o Samuel" com as perguntas do
-item 4 (o trabalho parado nelas) ou vazia. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao-2026-12-24`.
+item 4 (o trabalho parado nelas) ou vazia. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao2-2026-12-24`.
