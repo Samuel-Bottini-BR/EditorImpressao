@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: olhadas as p. 1 a 87 do volume I (folhas 2 a 45 do scan).
+Item 1 em andamento: olhadas as p. 1 a 151 do volume I (folhas 2 a 77 do scan).
 
 ## Plano (copiado da ordem)
 
@@ -144,3 +144,68 @@ p.84 (88): certa; fio à esquerda e pontilhado à direita
 p.85 (89): certa; tracinhos à esquerda
 p.86 (90): certa; fio à esquerda e pontilhado à direita
 p.87 (91) Cap VI: certa; tracinhos, risco embaixo
+(achado ao medir, 09:10: o bloco de texto não fica no mesmo lugar de uma página para outra; o alto do texto das páginas cheias vai de 12,7 a 30,5 mm da beirada de cima no vol. I e de 10,4 a 31,8 no vol. II; o número da página, que é centrado na página impressa, vai de ~54 a ~83 mm da esquerda numa página de 138,7 — ver bloco_de_texto.py)
+p.88 (92): certa; fio duplo à esquerda
+p.89 (93): certa; tracinho em cima, fio à esquerda na parte de baixo
+p.90 (94): certa; fio à esquerda e pontilhado à direita
+p.91 (95): certa; tracinho em cima, L embaixo
+p.92 (96) curta: certa; fio à esquerda e à direita; número da página ~8 mm mais alto que o da 97 (abertura)
+p.93 (97) Cap VII: certa; tracinhos, fio à esquerda embaixo
+p.94 (98): certa; fio à direita
+p.95 (99): certa; fio à esquerda pontilhado
+p.96 (100): certa; fio duplo à esquerda, tracinho em cima
+p.97 (101): certa; tracinho em cima e fio à esquerda
+p.98 (102): certa; tracinho à esquerda, fio grosso à direita
+p.99 (103): certa; fio pontilhado à esquerda
+p.100 (104) curta: certa; fio à esquerda e à direita
+p.101 (105) Problemática da Filosofia Concreta: certa; tracinhos à esquerda, fio à direita embaixo
+p.102 (106): certa; fio duplo à esquerda
+p.103 (107): certa; tracinho em cima
+p.104 (108): certa; fio à esquerda e à direita
+p.105 (109): certa; tracinhos à esquerda, L embaixo
+p.106 (110): certa; fio à esquerda e à direita
+p.107 (111): certa; tracinhos à esquerda, fio à esquerda embaixo
+p.108 (112): certa; fio à esquerda, pontilhado à direita
+p.109 (113): certa; fio à esquerda em cima e L embaixo, fio à direita embaixo
+p.110 (114): certa; tracinho em cima, fio à direita
+p.111 (115): certa (a 1a linha já vem falhada no scan: "atribuir a Aristóteles..."); tracinho e fio à esquerda
+p.112 (116): certa (quadro das moções inteiro); fio duplo à esquerda
+p.113 (117): certa; tracinhos à esquerda, L embaixo, fio à direita
+p.114 (118): certa; fio à esquerda e à direita
+p.115 (119): certa; tracinho em cima, L embaixo, fio à direita
+p.116 (120): certa; fio à esquerda e pontilhado à direita
+p.117 (121): certa; tracinhos e fio à esquerda
+p.118 (122) Argumentos dos escolásticos: certa; fio duplo à esquerda
+p.119 (123) Problemática da substância: certa; quase limpa (só um tracinho embaixo)
+p.120 (124) Análise concreta: certa; fio à esquerda e grosso à direita
+p.121 (125): certa; tracinhos e fio à esquerda
+p.122 (126): certa; fio à esquerda e pontilhado à direita
+p.123 (127): certa; tracinhos, L embaixo
+p.124 (128) Escólios: certa; fio à esquerda e à direita embaixo
+p.125 (129): certa; tracinhos à esquerda, fio à direita e à esquerda embaixo
+p.126 (130): certa; fio duplo à esquerda e à direita
+p.127 (131) Teses da Filosofia Concreta: certa; tracinhos, fio à direita embaixo; texto ~7 mm mais baixo que o da 130, na frente dela
+p.128 (132): certa; fio à esquerda e à direita
+p.129 (133): certa; tracinhos à esquerda, fio à direita embaixo
+p.130 (134): certa; fio à esquerda e à direita
+p.131 (135): certa; tracinho em cima, fio à esquerda
+p.132 (136): certa; fio duplo à esquerda
+p.133 (137): certa; tracinho em cima, fio à esquerda embaixo
+p.134 (138): certa; fio pontilhado à direita
+p.135 (139): certa; fio à direita embaixo; texto ~8 mm mais baixo que o da 138, na frente dela (no original na mesma altura)
+p.136 (140): certa; fio duplo à esquerda
+p.137 (141) A substância e os modos para Suarez: certa; tracinhos, fio à esquerda embaixo
+p.138 (142): certa; fio à esquerda e pontilhado à direita
+p.139 (143): certa; tracinhos, fio à direita embaixo
+p.140 (144): certa; fio à esquerda e à direita
+p.141 (145): certa; tracinho em cima, fio à esquerda embaixo, fio à direita inteiro
+p.142 (146) Os modos da quantidade: certa; fio à esquerda, pontilhado à direita, risco embaixo
+p.143 (147) Síntese do pensamento de Suarez: certa; tracinhos, fio à direita
+p.144 (148): certa; fio à esquerda e L embaixo
+p.145 (149): certa; tracinhos, fio à esquerda
+p.146 (150): certa; fio duplo à esquerda, pontilhado à direita
+p.147 (151): certa; tracinhos, fio à direita
+p.148 (152): certa; fio duplo à esquerda e à direita
+p.149 (153) A problemática do acto e da potência: certa; fio à esquerda inteiro, tracinhos à direita
+p.150 (154): certa; fio duplo à esquerda e à direita
+p.151 (155): certa; fio à esquerda inteiro
