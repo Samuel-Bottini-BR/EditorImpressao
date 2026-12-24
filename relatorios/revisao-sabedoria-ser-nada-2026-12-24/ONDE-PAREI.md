@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: volume I inteiro olhado (230 páginas); volume II a começar (folhas 117 a 205).
+Item 1 em andamento: volume I inteiro (230) e volume II p. 1 a 65 olhadas (folhas 2 a 149 do scan).
 
 ## Plano (copiado da ordem)
 
@@ -293,3 +293,67 @@ Passagem para o volume II: a folha 117 do scan dá a última página do vol. I (
 
 VOL II (número impresso = p. + 4)
 p.1 meia folha de rosto do II: texto certo; fio à esquerda na metade de baixo e fio pontilhado à direita
+p.2 branca (verso; no scan a foto da folha 118 é só a folha de rosto): certa
+p.3 folha de rosto II volume: certa (a anotação a lápis "16-..." do canto ficou, como no scan); tracinhos à esquerda, fio pontilhado à direita
+p.4 1a edição / Advertência: certa; fio à esquerda e à direita, risco em cima
+p.5 "O Prof. Mário...": certa
+p.6 Índice do vol. II: certa; fio à esquerda e à direita
+p.7 (11) Cap I: certa; tracinhos à esquerda, tracinho à direita embaixo
+p.8 (12): certa; fio em L no canto de cima à esquerda e fio à esquerda
+p.9 (13): certa; tracinho em cima, fio à esquerda
+p.10 (14): certa; moldura: risco em cima, fio à esquerda e à direita
+p.11 (15): certa; tracinhos, fio à esquerda embaixo
+p.12 (16): certa; fio em L no canto de cima à esquerda
+p.13 (17): certa; fio à esquerda embaixo
+p.14 (18): certa; fio pontilhado à direita
+p.15 (19): certa; tracinho em cima
+p.16 (20) curta: certa; fio à esquerda; número da página ~3 mm mais alto que o da 21
+p.17 (21) Cap II: certa; risco em cima à direita, fio à esquerda e à direita
+p.18 (22): certa; fio à esquerda
+p.19 (23): certa; tracinho em cima
+p.20 (24): certa; fio à esquerda
+p.21 (25): certa; risco em cima, tracinhos à esquerda
+p.22 (26): certa; fio à esquerda
+p.23 (27): certa; fio à esquerda embaixo
+p.24 (28): certa; fio à esquerda embaixo, fio à direita em cima
+p.25 (29): certa; risco em cima à direita
+p.26 (30): certa; fio à esquerda e à direita
+p.27 (31): certa; risco em cima
+p.28 (32): certa; tracinho à esquerda em cima
+p.29 (33): certa; tracinhos, L embaixo à esquerda
+p.30 (34): certa; tracinhos à esquerda
+p.31 (35): certa; tracinhos, fio à esquerda embaixo, fio à direita em cima
+p.32 (36): certa; fio pontilhado à esquerda
+p.33 (37): certa; tracinhos, fio à esquerda embaixo
+p.34 (38): certa; tracinhos à esquerda
+p.35 (39): certa; tracinhos à esquerda, fio fino à direita
+p.36 (40): certa; fio à esquerda, risco em cima
+p.37 (41): certa; tracinhos à esquerda
+p.38 (42): certa; fio à esquerda
+p.39 (43): certa; tracinhos à esquerda
+p.40 (44): certa; fio à esquerda
+p.41 (45): certa; tracinho em cima
+p.42 (46): certa; risco em cima e fio à esquerda (em L), fio à direita
+p.43 (47) curta: certa; tracinhos, fio à direita; número da página no mesmo nível da 46
+p.44 branca: ERRO página menor que as outras (133,9 x 188,7 mm em vez de 138,7 x 198,2), vê-se na imagem
+p.45 (49) Cap III: certa; tracinhos à esquerda
+p.46 (50): certa; fio à direita
+p.47 (51): certa; fio fino à direita
+p.48 (52): certa; fio à esquerda em cima, tracinho à direita
+p.49 (53): certa; risco em cima, tracinhos, fio à esquerda
+p.50 (54): certa; tracinhos à esquerda
+p.51 (55): certa; tracinhos à esquerda e à direita
+p.52 (56): certa; risco em cima e fio à esquerda (em L)
+p.53 (57): certa; tracinhos à esquerda
+p.54 (58): certa; fio à esquerda
+p.55 (59): certa; tracinho em cima
+p.56 (60) curta: certa; risco em cima e fio à esquerda (em L); número da página no nível da 61
+p.57 (61) Cap IV: certa; tracinhos, fio à direita embaixo
+p.58 (62): certa; fio à esquerda
+p.59 (63): certa; tracinho à esquerda
+p.60 (64): certa; risco grosso em cima (a sombra de cima do scan)
+p.61 (65): certa; tracinho à esquerda
+p.62 (66): certa; quase limpa
+p.63 (67): certa; tracinho à esquerda, fio à direita
+p.64 (68): certa; risco em cima, fio à direita
+p.65 (69): certa; tracinhos à esquerda, fio fino à direita
