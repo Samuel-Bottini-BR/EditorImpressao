@@ -3,7 +3,7 @@
 Ordem: `relatorios/revisao-aristoteles-mutacoes-2026-12-24/ORDEM.md` (na pasta principal). Ramo
 `revisao-aristoteles-mutacoes-2026-12-24`. Começo: 24/12/2026, 07:05.
 
-**Onde estou:** item 1 começado (medidas feitas, imagens sendo montadas).
+**Onde estou:** os três itens do plano feitos (24/12, 08:00). Entrega abaixo.
 
 Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\aris\`.
 
@@ -40,10 +40,91 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\4
 Nada muda para o Kaique nem no PDF: nenhum arquivo do programa mudou e nenhum livro é regravado. O que sai é o relatório
 de erros e as notas para o próximo revisor.
 
+## A causa, a regra e todos os caminhos
+Não se aplica: revisão de um livro editado, sem conserto. A causa provável de cada erro está no relatório (do scan, do
+fio que ficou, das Margens iguais, defeito já anotado), dita como dedução quando não foi provada.
+
+## O que li da peça de fora e onde
+Não se aplica: nenhuma peça de fora foi usada além do PyMuPDF, do numpy, do OpenCV e do Pillow para desenhar e medir
+páginas (só leitura dos PDFs).
+
 ## Plano (copiado da ordem)
-1. Olhar as 466 páginas (233 de cada versão), cada uma ao lado do original; uma linha por página; commit a cada 50.
-2. As notas para a skill dos revisores (três formatos).
-3. O relatório `erros` (três formatos) e este ONDE-PAREI com o formulário da entrega.
+1. [feito] Olhar as 466 páginas (233 de cada versão), cada uma ao lado do original; uma linha por página; commit a cada 50.
+2. [feito] As notas para a skill dos revisores (três formatos).
+3. [feito] O relatório `erros` (três formatos) e este ONDE-PAREI com o formulário da entrega.
+
+## O que foi feito
+Olhei as 233 páginas das duas versões do "Aristóteles e as mutações", cada uma ao lado do scan, medi o fio, a altura do
+cabeçalho, os pares do livro aberto e as páginas repetidas, e comparei as 31 páginas do fio nas duas versões. **Versão com
+o fio: 5 erros. Versão fio tirado à mão: 4 erros. Nenhum perde texto.** O corte à mão tirou só o fio (e uma mancha de
+sombra na p. 158) e não mudou o tamanho de nenhuma página.
+
+## Arquivos criados ou alterados
+- `relatorios/revisao-aristoteles-mutacoes-2026-12-24/erros.md`, `erros.html`, `erros.pdf` (o PDF abre: 6 páginas)
+- `relatorios/revisao-aristoteles-mutacoes-2026-12-24/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-aristoteles-mutacoes-2026-12-24/ONDE-PAREI.md`
+- `relatorios/revisao-aristoteles-mutacoes-2026-12-24/prints/` — 6 prints: `erro-1-paginas-repetidas.png`,
+  `erro-2-fio-fora-das-31.png`, `erro-3-texto-sobe-com-o-fio-p94-95.png`, `erro-4-pagina-curta-sobe-p98-99.png`,
+  `erro-5-pagina-branca-menor.png`, `comparacao-das-31-paginas.png` (abri os 6, cada um depois da última versão)
+- `relatorios/revisao-aristoteles-mutacoes-2026-12-24/programas/` — os 4 copiados do revisor do tomo 2 e os meus:
+  `copiar_para_rascunho.py`, `folhas_do_original.py`, `comparar_versoes.py`, `lado_a_lado_duas_versoes.py`,
+  `medir_cabecalho_e_fio.py`, `pares_no_scan_e_no_pdf.py`, `paginas_repetidas.py`, `topos_lado_a_lado.py`,
+  `tinta_sem_o_fio.py`, `o_que_o_corte_tirou.py`, `prints_aristoteles.py`
+
+## Como cumpri cada uma
+- D-1162 / D-1120: um revisor só para este livro; as 233 imagens (cada uma com as duas versões; 466 páginas) abertas uma
+  por uma, com uma linha por página abaixo (prova: texto, a lista; print, os 6 prints).
+- D-1151: o fio na versão com o fio não contado como erro em si; conferido se está só nas 31 (não: mais 14, erro 2); na
+  versão à mão, comparadas as 31 (o fio saiu, nada mais saiu, nenhum tamanho mudou) — seção "As 31 páginas" do relatório
+  e `prints/comparacao-das-31-paginas.png`.
+- D-1150: notas para a skill em `notas-para-a-skill-do-revisor` (três formatos), com o passo a passo, os programas, o
+  tempo e o que o próximo revisor precisa saber.
+- D-1135: o tempo está nas notas; os tokens não consigo contar daqui (a gerente anota pelo aviso de fim).
+- D-1097: cada erro diz se perde conteúdo ou legibilidade (nenhum perde).
+- D-1106: "o livro acaba ali?": termina na bibliografia, última entrada do índice; volume único; ressalva sobre a frente.
+- D-1111: nada de cadernos (só leitura).
+- D-1017: nenhuma dúvida que precisasse parar.
+
+## Testes
+Não se aplica rodada do GitHub: nenhum arquivo do programa mudou (só relatórios, prints e programas de conferir na pasta
+da ordem). O gancho de commit rodou os testes dele em cada commit dos programas (42 passaram, 3 pulados).
+
+## Testes com peça de mentira
+Nenhum: não há teste; os programas só leem os PDFs de verdade (cópias na pasta de rascunho).
+
+## Caminho e função
+- tamanho e margens de cada página → `margens_de_tinta.py`
+- quais páginas diferem entre as versões → `comparar_versoes.py`
+- imagens de olhar → `lado_a_lado_duas_versoes.py`
+- fio e altura do cabeçalho → `medir_cabecalho_e_fio.py`
+- lugar das páginas no livro aberto → `pares_no_scan_e_no_pdf.py`
+- páginas repetidas → `paginas_repetidas.py` + `topos_lado_a_lado.py`
+- o que o corte à mão tirou → `o_que_o_corte_tirou.py`
+- prints → `prints_aristoteles.py`
+
+## Máquina ou olho
+Olho: as 233 imagens e os 6 prints, abertos um por um. Máquina: as medidas (tamanho, fio, cabeçalho, pares, repetidas, o
+que sumiu), usadas para confirmar e contar o que vi.
+
+## Ressalvas
+- Olhei no tamanho de leitura (90 pontos por polegada); um ponto muito pequeno pode ter escapado.
+- Os tracinhos de fio de menos de 1 cm (umas 10 páginas) foram contados por medida e só alguns olhados de perto.
+- A causa dos erros 3 e 4 é dedução pelas medidas; não refiz o livro.
+- Na frente do livro pode faltar uma página no scan (a p. 11 cai certa mesmo com as duas repetidas); sem outro exemplar
+  não dá para saber.
+- A trava deu "falha inesperada" uma vez ao abrir uma imagem (p. 124, "a ligação dos agentes está trancada por outra
+  abertura"); abri de novo a mesma imagem e passou.
+
+## Ideias e bugs
+- Para a Lista de bugs (já anotados, confirmados aqui): a página em branco de outro tamanho (p. 10); o lugar das páginas
+  curtas e das aberturas com as Margens iguais (aqui pequeno e ao contrário da Filosofia Concreta).
+- Ideia para a skill de editar: procurar páginas repetidas pela numeração impressa de todas as páginas; achar o fio pela
+  sequência vertical de tinta na beirada; acertar à mão todas as páginas com fio.
+
+## Perguntas para o Samuel
+
+## Commit
+(o número vai na mensagem de entrega; último commit do item 3 no ramo `revisao-aristoteles-mutacoes-2026-12-24`)
 
 ## Item 1 — andamento
 
