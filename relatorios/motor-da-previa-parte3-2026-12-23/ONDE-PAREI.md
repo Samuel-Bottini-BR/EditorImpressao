@@ -31,7 +31,8 @@ foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-114
   metade. O disco cheio de verdade não deu para provar (pede uma unidade pequena criada com licença de
   administrador): ressalva; só a lógica em volta, com peça de mentira, declarada no teste.
 - [x] 7. Medir depois e tirar o código sem uso (abaixo, "Item 7").
-- [ ] 8. Conferir tudo e entregar.
+- [~] 8. Conferir tudo e entregar: o PDF igual, as fotos, o relatório e o filtro de velocidade feitos; **PARADO na
+  rodada inteira do GitHub** (seção "Item 8: as rodadas do GitHub").
 
 ## Arquivos que vou mexer
 
@@ -390,6 +391,27 @@ to allocate", ou "Não consegui limpar esta página", que é o mesmo erro por de
 página de projeto (Siebmacher, p15) saiu diferente uma vez no "depois". Refiz esses 6 casos, um lado de cada vez: os 6
 saíram iguais (o Siebmacher p15, duas vezes de cada lado, com a mesma soma). O caminho do PDF não passa por nada que esta
 parte mudou (`_pagina_pronta` → `_desenhar_a_pagina`, iguais à partida; a peça do disco não é chamada pelo PDF).
+
+### Item 8: as rodadas do GitHub (24/12/2026)
+
+1. **Rodada 51565186867** (ponta `76e45eeb`, com `-f partida=c17c0c0d`): o porteiro, a "Falha na partida" e os botões
+   passaram; **falharam** `tests/test_promessas.py` (10 testes; no PC, rodado inteiro, 36, com o PC carregado) e
+   `tests/test_dividir_ajustes_03_11.py::test_reversao_refazer_devolve_o_parece_em_branco[dividir esta]` ("o refazer
+   devolve os avisos"). As provas de `test_promessas` comparam o projeto gravado antes e depois de um clique, e a
+   diferença era a anotação (`geometria_das_zonas`) que o desenho das páginas adiantadas grava por trás. **A causa, minha:**
+   a gravação da página no disco rodava no mesmo fio do desenho, depois de avisar a tela; o fio ficava ocupado de um
+   quarto de segundo a um segundo por página, as adiantadas chegavam mais tarde e a anotação delas caía no meio da
+   prova. Confirmei desligando cada peça (diagnóstico `_tmp/diag_plugin.py`): sem o disco, passava; sem as miniaturas ou
+   sem a anterior, ainda falhava. **O conserto** (`9a233258`): a gravação passou a um fio próprio, o gravador
+   (`core/paginas_guardadas.gravar_por_tras`, com fila de no máximo 4 páginas; fechar o livro espera a fila), e o
+   desenho seguinte não espera mais; teste novo `test_d065_a_gravacao_no_disco_nao_ocupa_o_lugar_do_desenho`. Depois
+   dele, no PC: `test_promessas.py` e `test_dividir_ajustes_03_11.py` inteiros, **277 passaram**.
+2. **Rodada 51581308096** (ponta `9a233258`, com `-f partida=c17c0c0d`): o porteiro, a "Falha na partida", os botões e
+   as partes 1, 2, 4 e 5 passaram (entre elas `test_promessas` e `test_dividir_ajustes`). **Falhou a parte 3**: o
+   processo de `tests/test_caixinha_do_dividir_nao_volta.py` **caiu** depois de 5 testes passarem (código de saída
+   3221226505, 0xC0000409, o Windows fechando o processo de uma vez; nenhuma mensagem de teste). No PC, esse arquivo
+   rodou 3 vezes seguidas: 9 passaram nas 3. Ainda não sei se é desta mudança (o gravador é um fio de fundo novo) ou se
+   o teste já caía às vezes. **Parei aqui, como a ordem manda.**
 
 ## Pergunta respondida pelo Samuel
 
