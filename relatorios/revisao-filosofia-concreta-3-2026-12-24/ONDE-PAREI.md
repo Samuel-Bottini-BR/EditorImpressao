@@ -6,13 +6,13 @@ partindo de `266c7bea`.
 
 ## Onde estou agora
 
-Começando o item 1. Leitura obrigatória feita (pesquisador.md, CLAUDE.md, memoria/INDICE.md, a ordem inteira com o Guia de
+Item 1 feito (192 de 192 páginas olhadas). Fazendo o item 2. Leitura obrigatória feita (pesquisador.md, CLAUDE.md, memoria/INDICE.md, a ordem inteira com o Guia de
 leitura: a ordem da edição de 23/12, a ordem e o relatório da primeira revisão de 22/12, as skills editar-livros,
 conferir-testes-visuais e perguntar-ao-samuel; e as notas e o relatório do revisor do tomo 1).
 
 ## Plano (copiado da ordem, com os mesmos números)
 
-1. [ ] **Olhar as 192 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
+1. [x] **Olhar as 192 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
    páginas.
 2. [ ] **As notas para a skill dos revisores**, nos três formatos.
 3. [ ] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
@@ -66,44 +66,79 @@ por polegada, original (metade do scan) à esquerda, editado à direita, na mesm
 - 4 certa (p. 8)
 - 5 certa (índice)
 - 6 certa (verso em branco no scan, deixado em branco)
-- 7 certa (abertura "Do limite", p. 11; o bloco ficou centrado na altura: título mais alto e texto acabando ~1,7 cm antes do pé, como em todas as aberturas — ver nota)
+- 7 **ERRO 2** (abertura "Do limite", p. 11): o bloco subiu: o título ficou mais alto e a última linha acaba 1,7 cm acima da das páginas cheias
 - 8 a 25 certas (p. 12 a 29; nas p. 20, 21 e 24 do PDF o texto é fraco/desbotado já no scan e saiu igual)
 - 26 certa (verso em branco no scan, deixado em branco)
-- 27 certa (abertura "Comentários aos princípios", p. 31; mesmo jeito da 7)
+- 27 **ERRO 2** (abertura "Comentários aos princípios", p. 31)
 - 28 a 33 certas
 - 34 **ERRO 1**: página curta (fim de parte, p. 38): o cabeçalho e o texto desceram ~2,8 cm (35 mm do alto, contra ~7 mm nas outras)
-- 35 certa (p. 39 começa sem cabeçalho e com o texto mais baixo já no scan; o editado ficou centrado na altura)
+- 35 **ERRO 2** (p. 39, começa com a Tese 258, sem cabeçalho e mais baixo já no scan; no editado subiu)
 - 36 a 50 certas
 - 51 a 56 certas
 - 57 **ERRO 1**: página curta (p. 61, fim de parte): o cabeçalho desceu ~2,9 cm
-- 58 certa (abertura "Sôbre o mal", p. 62; mesmo jeito das aberturas)
+- 58 **ERRO 2** (abertura "Sôbre o mal", p. 62)
 - 59 a 68 certas
 - 69 **ERRO 1**: página curta (p. 73): o cabeçalho desceu ~2,8 cm
 - 70 certa (verso em branco no scan, deixado em branco)
-- 71 certa (abertura "Da matéria", p. 75)
+- 71 **ERRO 2** (abertura "Da matéria", p. 75)
 - 72 a 98 certas
-- 99 certa (abertura "Opinião de Scot...", p. 103)
+- 99 **ERRO 2** (abertura "Opinião de Scot...", p. 103)
 - 100 **ERRO 1**: página curta (p. 104): o cabeçalho desceu ~2,8 cm
-- 101 certa (abertura "Da eviternidade", p. 105)
+- 101 **ERRO 2** (abertura "Da eviternidade", p. 105)
 - 102 a 115 certas
-- 116 certa (p. 120, um pouco curta: o cabeçalho desceu ~1 cm; menor que o erro 1, anotado como caso leve)
-- 117 certa (abertura "Corolários", p. 121)
+- 116 **ERRO 1, leve** (p. 120, um pouco curta: o cabeçalho desceu ~1 cm)
+- 117 **ERRO 2** (abertura "Corolários", p. 121)
 - 118 certa
-- 119 certa (abertura "Da eviternidade", p. 123)
+- 119 **ERRO 2** (abertura "Da eviternidade", p. 123)
 - 120 certa (p. 124; a nota de rodapé ficou mais perto do texto que no scan, porque o bloco se ajustou; nada perdido)
-- 121 certa (abertura "Da mente humana", p. 125)
+- 121 **ERRO 2** (abertura "Da mente humana", p. 125)
 - 122 e 123 certas
 - 124 **ERRO 1**: página curta (p. 128): o cabeçalho desceu ~3,2 cm
-- 125 certa (abertura "Das tensões", p. 129)
+- 125 **ERRO 2** (abertura "Das tensões", p. 129)
 - 126 a 130 certas
-- 131 certa (p. 135, começa com "Tese 305" sem cabeçalho já no scan; o editado ficou centrado)
+- 131 **ERRO 2** (p. 135, começa com a Tese 305, sem cabeçalho já no scan)
 - 132 e 133 certas
 - 134 **ERRO 1**: página curta (p. 138): o cabeçalho desceu ~3 cm
-- 135 certa (abertura "Do fundamento do universo", p. 139)
+- 135 **ERRO 2** (abertura "Do fundamento do universo", p. 139)
 - 136 a 143 certas
 - 144 **ERRO 1**: página curta (p. 148): o cabeçalho desceu ~2,9 cm
-- 145 certa (p. 149, começa com "Tese 321" sem cabeçalho já no scan)
+- 145 **ERRO 2** (p. 149, começa com a Tese 321, sem cabeçalho já no scan)
 - 146 a 150 certas
+- 151 a 153 certas
+- 154 **ERRO 1, leve** (p. 158, um pouco curta: o cabeçalho desceu ~0,7 cm)
+- 155 **ERRO 2** (p. 159, começa com a Tese 322, sem cabeçalho já no scan)
+- 156 a 158 certas
+- 159 **ERRO 1**: página curta (p. 163): o cabeçalho desceu ~3,1 cm
+- 160 certa (verso em branco no scan, deixado em branco)
+- 161 **ERRO 2** (abertura "Apêndice", p. 165)
+- 162 a 168 certas
+- 169 **ERRO 1**: página curta (p. 173, fim do Apêndice): o cabeçalho desceu ~3 cm
+- 170 certa (verso em branco no scan, deixado em branco)
+- 171 **ERRO 2** (abertura "Algumas teses de Duns Scot...", p. 175)
+- 172 a 174 certas
+- 175 **ERRO 1**: página curta (p. 179): o cabeçalho desceu ~3 cm
+- 176 certa (verso em branco no scan, deixado em branco)
+- 177 **ERRO 2** (abertura "Um exemplo do raciocinar dialéctico-concreto", p. 181)
+- 178 a 185 certas
+- 186 **ERRO 1**: página curta (p. 190): o cabeçalho desceu ~3 cm
+- 187 **ERRO 2** (abertura "Precisão dialéctica da conceituação", p. 191)
+- 188 a 191 certas
+- 192 **ERRO 1**: página curta (p. 196, a última do livro): o cabeçalho desceu ~3,2 cm
+
+**Abri 192 de 192** imagens lado a lado (cada uma pela ferramenta de ler, de 6 em 6). Conferido também: a metade
+esquerda da folha 1 e a metade direita da folha 97, as duas que ficaram de fora, estão em branco (só fios da beirada);
+as 15 aberturas do índice (p. 11 a 191) estão todas no PDF, na página certa; a numeração impressa segue sem pulo, da
+p. 8 à p. 196 (página do PDF + 4); os seis versos em branco (PDF 6, 26, 70, 160, 170, 176) saem da largura das outras
+(diferença de 0,1 mm; o erro das páginas brancas mais estreitas do tomo 1 **não** acontece aqui).
+
+Medidas que juntaram os erros 1 e 2 (programa `margens_de_tinta.py`, no PDF; `altura_do_bloco_no_scan.py`, no scan):
+- Erro 1, cabeçalho a ~7 mm do alto nas páginas cheias; nas curtas: 34 → 35,3 mm, 57 → 36,1, 69 → 34,8, 100 → 34,5,
+  124 → 39,1, 134 → 36,6, 144 → 35,8, 159 → 37,8, 169 → 36,8, 175 → 36,6, 186 → 36,6, 192 → 38,4; leves: 116 → 17,3,
+  154 → 13,5. No scan, o cabeçalho dessas páginas fica na mesma altura das vizinhas (ex.: PDF 34: 30,5 mm; 33: 29,2;
+  124: 34,0; 123: 32,5).
+- Erro 2, a última linha fica a ~7 mm do pé nas páginas cheias; nas aberturas, a 19,8 a 24,1 mm (PDF 7, 27, 35, 58, 71,
+  99, 101, 117, 119, 121, 125, 131, 135, 145, 155, 161, 171, 177, 187). No scan, a última linha das aberturas fica na
+  mesma altura das vizinhas (ex.: PDF 99: 194,8 mm; 98: 195,8; 125: 197,6; 126: 196,3).
 
 ## Perguntas para o Samuel
 
