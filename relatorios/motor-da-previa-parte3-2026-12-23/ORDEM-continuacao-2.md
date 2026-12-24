@@ -192,3 +192,5 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, i
 O ONDE-PAREI da pasta com o formulário da entrega inteiro, o da terceira parte toda; o relatório `parte3` nos três formatos; o
 número e o resultado da rodada do GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela).
 Commit "Item N do plano: ..." a cada item e push no ramo `motor-da-previa-parte3-continuacao2-2026-12-24`.
+
+**Pode:** 24/12/2026 — D-1152 — texto 1e1455518da5 — selo d84502667df3
