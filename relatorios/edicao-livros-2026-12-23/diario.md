@@ -129,3 +129,45 @@ Nada do programa mudou.
 - **20h25 — Gravado** em `D:\Livros para imprimir\Raimundo Lúlio\Obres de Ramon Lull\Volume 03\Obres de Ramon Lull, vol.
   3 - Libre de Contemplació, tomo II.pdf` (276 páginas), 1 linha no registro (LUL-087, com o LUL-067/068 como "ficou de
   fora") e 1 nas colunas. O PDF de 21/12 (com o LUL-067) continua na Área de Trabalho; não o apaguei.
+
+## Item 3 — os livros comuns
+
+### Filosofia Concreta, tomo 1 (MFS-023 = MFS-026), D comum, 103 folhas
+
+- **20h15 — Olhei o livro inteiro antes** (2 folhas de contato, 103 folhas): xerox de 212 pontos, duas páginas por folha,
+  sombra da lombada no meio de quase toda folha; folha 1: à esquerda em branco, à direita a folha de rosto ("Filosofia
+  Concreta, Tomo 1.º, Enciclopédia ... vol. X, 3.ª edição"); folha 3: o índice; sem figuras, sem cor. A última folha
+  (103) tem texto nas duas metades (p. 208 e 209 impressas): o livro termina nas "Teses dialécticas", o último capítulo
+  do índice (p. 197), com o parágrafo fechado. **Avisos:** tomo 1 de 3 (os três na planilha).
+- **20h20 — Automático no livro todo:** Dividir (o do ScanTailor), Endireitar, Cortar seguindo o conteúdo, Preto e
+  branco, Margens iguais. 55 s, 206 páginas. "Para revisar": 11 em branco, 13 "ângulo diferente", 7 "contas discordam".
+  **Tirei do livro** a p. 1 (a metade em branco da folha 1; a folha de rosto vira a página 1, do lado da frente) e
+  **deixei em branco** 7, 11, 25, 57, 63, 107, 127, 131, 137, 163.
+- **20h22 — Filtros na tela cheia** (p. 20; `prints/filtros-MFS023-p020.png`): o Preto e branco deixa a letra cheia e
+  preta, os outros ficam como o xerox. **Preto e branco** (a receita do tipo D).
+- **20h26 — A janela "Antes de processar" listou 15 páginas** (inclinação diferente, contas discordam): abri as 15
+  (`saida_edicao3/conf/MFS023-incl-a.png` e `-b.png`): todas retas. Continuei.
+- **20h27 — Primeiro PDF (seguindo o conteúdo): 205 páginas (certo: 206 − 1), todas 12,3 × 19,5 cm, nenhuma cinza, 1
+  risca; `perdas.py`: nenhuma linha perdida, 24 páginas com manchas pequenas — abri os dois mosaicos: todas são pedaços
+  da sombra da lombada.** Folhas de contato do PDF inteiro (4): limpo, com cabeçalho e número em todas as páginas de
+  texto. Numeração (lida em 134 páginas): sempre a página do PDF + 4, sem salto.
+- **20h32 — Segundo PDF (corte de sempre): a sombra da lombada ficou em 118 páginas e as páginas saíram de 8 tamanhos
+  diferentes.** **20h37 — Terceiro (sem corte): sombra em 152 páginas** (todas do mesmo tamanho). **Escolhido: seguindo
+  o conteúdo.** (Do terceiro, não abri as páginas da janela "Antes de processar" antes de continuar: era um PDF só de
+  teste, que descartei pelas medidas.)
+- **20h40 — Um fio da sombra ficou na p. 96 do PDF** (impressa 100), embaixo à direita, fino demais para a medida de
+  riscas: vi na folha de contato. Acertei o corte dessa página à mão (ferramenta Cortar, arrastando as alças de baixo e
+  da direita; depois a da esquerda e a de cima). **Lição:** na primeira tentativa deixei a alça da esquerda e a de cima
+  no lugar (a ferramenta mostra a folha inteira, não o corte automático), e o corte dessa página ficou maior que o das
+  outras: **as Margens iguais puseram TODAS as páginas do tamanho dela** (14,4 × 18,0 cm). Efeito de uma escolha minha,
+  mas fácil de cair: o corte à mão tem de ficar justo nos quatro lados. Refiz justo.
+- **ERRO MEU de pilotagem:** cliquei "Confirmar e processar" duas vezes seguidas e ficaram duas janelas "Antes de
+  processar" abertas, uma por baixo da outra; um "Rodar" do Automático ficou esperando por baixo delas. Fechei as duas
+  ("ver") e rodei o Automático de novo. No painel "Já feito no livro todo", "Cortar seguindo o conteúdo" apareceu "não"
+  depois daquela rodada atrapalhada e "sim" depois da rodada limpa.
+- **20h56 — PDF final: 205 páginas, 12,6 × 18,0 cm (as 8 páginas em branco 12,3 × 18,0: a página deixada em branco sai de
+  outro tamanho, o defeito achado no vol. 3), nenhuma risca, nenhuma linha perdida** (29 manchas pequenas: os dois
+  mosaicos abertos, todas sombra da lombada); folhas de contato do PDF inteiro (2 imagens): limpo; o fio da p. 96 saiu
+  (`prints/risco-acertado-MFS023-p096.png`). Lado a lado (`prints/legibilidade-MFS023-1` e `-2`): **nada perdido**.
+- **21h00 — Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
+  1.pdf`, 2 linhas no registro (MFS-023 e MFS-026) e 2 nas colunas.

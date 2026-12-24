@@ -1,0 +1,8 @@
+{"saida": "relatorios/edicao-livros-2026-12-23/prints/risco-acertado-MFS023-p096.png",
+ "titulo": "Fio da lombada tirado à mão",
+ "linha": "PDF p. 96 (página impressa 100; folha 49, à esquerda). Caminho: dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais. Laranja: o fio que ficou embaixo, à direita. Verde: depois de acertar o corte desta página à mão (ferramenta Cortar, alças).",
+ "altura": 600,
+ "paineis": [
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/MFS023-conteudo.pdf", "pagina": 96, "dpi": 80, "cor": "laranja", "rotulo": "ANTES — corte automático", "frase": "o fio preto ficou embaixo", "circulo": [0.68, 0.6, 0.95, 0.98]},
+  {"fonte": "pdf", "arquivo": "saida_edicao3/pdfs/MFS023-final2.pdf", "pagina": 96, "dpi": 80, "cor": "verde", "rotulo": "DEPOIS — acertado à mão", "frase": "o fio saiu; o texto inteiro", "circulo": [0.68, 0.6, 0.95, 0.98]}
+ ]}
