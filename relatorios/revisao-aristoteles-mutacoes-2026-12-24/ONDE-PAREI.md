@@ -102,6 +102,13 @@ fio: fio à direita; fio tirado: saiu · 143 certa · 144 certa; **pontinho e fi
 145 abertura, certa · 146–147 certas · 148 certa; fio pontilhado à direita (leve) · 149 certa · 150 curta; com o fio:
 fio à direita até o pé, e **o texto sobe: cabeçalho a 7 mm do alto (nas curtas vizinhas, ~20 mm)**; fio tirado: fio
 saiu, cabeçalho a 16,5 mm (ainda uns 4 mm mais alto que nas vizinhas; medir) · 151 abertura, certa · 152 com o fio:
-fio à direita; fio tirado: saiu
+fio à direita; fio tirado: saiu · 153 certa · 154 curta; com o fio: fio à direita embaixo; fio tirado: saiu ·
+155 abertura, certa · 156–157 certas · 158 curta; com o fio: fio à direita e **uma mancha preta (pedaço da sombra) à
+direita, embaixo**, cabeçalho ~4 mm mais alto; fio tirado: fio e mancha saíram · 159 abertura, certa (a marca à
+esquerda, na linha "mente misturada", já está no scan) · 160 certa; **fio fino à direita, embaixo (fora das 31)** ·
+161 certa · 162 certa; fio pontilhado à direita (leve) · 163 curta, certa · 164 branca · 165 "Comentários especiais
+ao Livro I" (abertura), certa · 166 certa; **fio fino à direita (fora das 31)** · 167 certa · 168 com o fio: fio à
+direita embaixo; fio tirado: saiu, nota de rodapé inteira · 169 certa · 170 com o fio: fio à direita embaixo; fio
+tirado: saiu, nota inteira · 171 certa · 172 com o fio: fio à direita; fio tirado: saiu
 
 ## Perguntas para o Samuel
