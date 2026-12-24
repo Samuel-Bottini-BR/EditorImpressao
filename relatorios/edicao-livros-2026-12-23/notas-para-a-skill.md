@@ -86,3 +86,20 @@ pasta, com o livro.
   em latim do LuraDocument dizem ter página de 4,8 × 6,8 cm (De laudibus, Contemplationes) ou 7,5 × 10,6 cm (Ars
   magna); o programa refaz a página com 300 pontos por polegada desse tamanho e o PDF sai com metade dos pontos da
   imagem, e as Margens iguais ficam desproporcionais (diário, De laudibus). Livro assim: parar e perguntar.
+
+## 8. Corte à mão em muitas páginas (o fio da lombada, D-1151)
+
+- **Partir do corte de sempre do livro** (o PDF já feito) e acertar só as páginas com o fio, na ferramenta Cortar, **as
+  quatro alças**, justo no texto e com o fio de fora; conferir depois que nenhuma página ficou maior que as outras e,
+  comparando o PDF novo com o anterior página por página (`perdas.py`, as duas saídas casam ponto a ponto), que só o fio
+  saiu (diário, 24/12, Aristóteles).
+- **Folga de uns 3,5 mm:** com 1 mm o corte encostou e cortou o título e o começo das linhas (o endireitar e a escala
+  erram uns pontos). O botão **"usar o corte do programa"** desfaz o corte à mão de uma página (diário, 24/12).
+- **Números da margem** (como os "30", "35", "315b" do Aristóteles) são conteúdo: o corte à mão tem de incluí-los.
+- Tempo: uns 30 segundos por página pelo programa; para uma pessoa, 1 a 2 minutos por página.
+
+## 9. O programa de pilotar (lição de 24/12)
+
+- Ao reabrir o piloto com a pasta de pedidos cheia, ele executou de novo 188 pedidos antigos. Consertado: os pedidos que
+  já estão na pasta não se executam. E nunca rodar dois pedidos que mudam de página ao mesmo tempo (uma foto saiu da
+  página errada).

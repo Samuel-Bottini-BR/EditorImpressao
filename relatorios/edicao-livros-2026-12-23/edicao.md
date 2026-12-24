@@ -7,7 +7,8 @@ nada.
 
 ## O que ficou pronto (em D:\Livros para imprimir)
 
-- **Filosofia Concreta, tomo 1** (Mário) — 205 páginas. `Mário Ferreira dos Santos\Filosofia Concreta\`.
+- **Filosofia Concreta, tomos 1 e 2** (Mário) — 205 e 212 páginas. `Mário Ferreira dos Santos\Filosofia Concreta\`. Com o tomo 3, a obra está completa.
+- **Aristóteles e as mutações** (Mário, 150 pontos) — duas versões, como você pediu em 24/12: a de sempre, com o fio da lombada em 31 páginas, e outra com o fio tirado à mão ("- fio tirado à mão" no nome). `Mário Ferreira dos Santos\Aristóteles e as mutações\`.
 - **Filosofia Concreta, tomo 3** (Mário) — 192 páginas, o editado em 21/12, conferido de novo e posto na pasta certa.
   Sua pergunta de 22/12, "o livro acaba ali mesmo?": sim; o índice termina no capítulo da página 191 e o livro vai até a
   196, fechando esse capítulo.
@@ -19,11 +20,10 @@ Cada um tem as suas linhas no `registro_edicao.csv` (uma por cópia de origem, c
 
 ## O que falta, e por quê
 
-- **50 livros dos dois tipos não foram editados nesta rodada:** o tempo de cada livro com os três jeitos de cortar
+- **47 livros dos dois tipos ainda não foram editados:** o tempo de cada livro com os três jeitos de cortar
   (num volume das Obres, uns 45 minutos de máquina) e a conferência página por página não couberam numa rodada. A lista
   está no ONDE-PAREI, livro por livro, e o próximo agente pode seguir dela.
-- **Dois livros pararam numa pergunta sua** (abaixo): o primeiro dos de 150 pontos e o primeiro dos latinos do
-  LuraDocument. Os outros desses dois grupos esperam a resposta.
+- **Os 3 latinos do LuraDocument esperam a sua resposta** (pergunta 2, abaixo). Os outros 6 de 150 pontos seguem do jeito que você decidiu (com o fio).
 
 ## Os avisos dos livros prontos
 
@@ -80,34 +80,14 @@ saiu com ele; as margens iguais não aparecem na Mão (defeito já anotado).
 
 ## Perguntas para você
 
-### Pergunta 1 — Livros de duas páginas por folha escaneados com pouca resolução (150 pontos): acerto à mão o fio da lombada?
+### O fio tirado à mão (a sua resposta de 24/12: "faz em um tirar a mão para eu ver como fica")
 
-**Do que se trata.** São 7 livros do Mário (Aristóteles e as mutações, Convite à filosofia, os 3 volumes de Filosofia e
-história da cultura, Ontologia e cosmologia, Pitágoras e o tema do número). Editei o primeiro, "Aristóteles e as
-mutações".
+Na ferramenta Cortar, em cada uma das 31 páginas com o fio, arrastei as quatro alças do retângulo até logo fora do
+texto, deixando o fio de fora; nenhuma página ficou maior que as outras. O texto e os números da margem ficaram (conferido
+página por página contra a versão com o fio). Tempo: 15 minutos de programa para as 31 páginas; para uma pessoa, calculo
+30 a 60 minutos a mais por livro.
 
-**O que acontece hoje.** Com a receita dos livros de duas páginas por folha, a sombra da lombada fica como um risco preto
-em 52 das 233 páginas. Ligando a opção "Achar a página dentro da borda preta" (no jeito "cortar fora"), sobra um pedaço
-curto do risco em umas 30 páginas. A letra ficou mais preta e nítida que no xerox, nada perdido.
-
-![Aristóteles e as mutações: a sombra da lombada](prints/sombra-150pontos-MFS009-p040.png)
-
-![Aristóteles e as mutações, texto](prints/legibilidade-MFS009-1.png)
-
-![Aristóteles e as mutações, folha de rosto](prints/legibilidade-MFS009-2.png)
-
-![Aristóteles e as mutações, o esquema](prints/legibilidade-MFS009-3.png)
-
-![Aristóteles e as mutações, página com o fio](prints/legibilidade-MFS009-4.png)
-
-**O que você escolhe:**
-- **A) Acertar à mão o corte das ~30 páginas com o fio** (ferramenta Cortar), em cada livro deste grupo: o livro sai sem
-  risco; cada livro leva bem mais tempo.
-- **B) Aceitar o fio fino nessas páginas**: sai mais rápido; o fio aparece na impressão, na beirada.
-- **Só comentário.**
-
-Sugiro **A**. Nada do programa muda em nenhuma das duas. Situação: o livro está editado numa cópia, não gravado em
-"Livros para imprimir".
+![O fio deixado ou tirado à mão](prints/fio-a-mao-MFS009.png)
 
 ### Pergunta 2 — Os latinos do LuraDocument: o arquivo diz que a página é minúscula
 

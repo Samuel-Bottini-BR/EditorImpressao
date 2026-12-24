@@ -9,10 +9,10 @@ nenhuma linha do programa muda).
 
 1. [x] A lista desta rodada (55 livros: 20 A comum, 4 A latim LuraDocument, 24 D comum, 7 D 150 pontos).
 2. [x] Os livros que já estavam prontos ou mudaram: Filosofia Concreta tomo 3 (MFS-029, conferido e gravado); Obres vol. 3 refeito com o LUL-087 (sem corte, só Margens iguais; gravado).
-3. [~] Os livros comuns, um por vez: **1 pronto** (Filosofia Concreta tomo 1, MFS-023); os outros 50 não couberam nesta rodada (lista no fim, "O que falta").
-4. [x] O primeiro livro de cada grupo novo: 150 pontos (Aristóteles e as mutações, MFS-009) e latim do LuraDocument (De laudibus, LUL-020), os dois editados numa cópia e **PARADOS nas perguntas 1 e 2**; "com figura": o Aristóteles tem um esquema, que saiu inteiro (sem livro próprio ainda).
+3. [~] Os livros comuns, um por vez: **2 prontos** (Filosofia Concreta tomos 1 e 2); os outros 41 comuns não couberam (lista no fim, "O que falta").
+4. [x] O primeiro livro de cada grupo novo: 150 pontos (Aristóteles e as mutações, MFS-009): **pergunta 1 respondida em 24/12 (D-1151)**, gravadas as duas versões (com o fio e com o fio tirado à mão); latim do LuraDocument (De laudibus, LUL-020): editado numa cópia, **PARADO na pergunta 2** (o Samuel pediu o print; os 3 livros esperam); "com figura": o Aristóteles tem um esquema, que saiu inteiro (sem livro próprio ainda).
 5. [x] As notas para a skill, versão 3 (`notas-para-a-skill.md`, `.html`, `.pdf`).
-6. [x] Entregar: relatório `edicao` (três formatos), diário (três formatos), registro conferido contra a pasta (6 PDFs, 9 linhas, nenhuma sobra).
+6. [x] Entregar: relatório `edicao` (três formatos), diário (três formatos), registro conferido contra a pasta (9 PDFs, cada um com a sua linha, nenhuma sobra).
 
 ## Item 1 — a lista desta rodada
 
@@ -248,7 +248,8 @@ para a skill, versão 3.
   `sombra-150pontos-MFS009-p040.png`, `resolucao-LUL020-p040.png`, `risco-acertado-MFS023-p096.png`); a tela contra o
   PDF dita no relatório.
 - **D-605:** nenhuma linha do programa mudou.
-- **D-1017:** as duas dúvidas viraram perguntas, e o trabalho desses grupos parou nelas.
+- **D-1017:** as duas dúvidas viraram perguntas; a dos 150 pontos foi respondida (D-1151) e cumprida; a dos latinos do LuraDocument espera.
+- **D-1151 (deixar o fio; um livro com o fio tirado à mão; "todo aquele esquema"):** os 150 pontos ficam com o fio, anotado no registro com as páginas; o Aristóteles tem as duas versões gravadas, cada uma com a sua linha; o diário tem o passo a passo no programa e o tempo; o print `prints/fio-a-mao-MFS009.png` (modelo do girar); os defeitos vistos; as notas (seções 8 e 9). Prova (print e texto).
 
 ## Testes
 
@@ -299,7 +300,9 @@ Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres
 
 ## Ressalvas
 
-- **Só 3 livros gravados dos 55 da lista.** O resto não coube (ver "O que falta").
+- **Só 5 livros gravados (6 PDFs) dos 55 da lista.** O resto não coube (ver "O que falta"). No tomo 2 só testei o corte "seguindo o conteúdo" (os outros dois jeitos falharam nos tomos 1 e 3, do mesmo xerox).
+- **Incidente de 24/12 com o meu piloto:** ao reabrir, ele executou de novo 188 pedidos antigos; parei o processo (o meu) e consertei o piloto; nada mudou em `D:\Livros para imprimir\` nem nos PDFs de trabalho (diário).
+- O corte à mão do Aristóteles foi calculado por mim (`calc_justo.py`) e feito pelo programa com os arrastos das quatro alças; não é o tempo de uma pessoa (estimativa: 30 a 60 minutos a mais por livro).
 - `perdas.py` dá falso alarme no livro de 150 pontos (a escala não casa); ali a conferência de perda foi de olho.
 - `riscas.py` não pega fio fino (o da p. 96 do tomo 1 saiu na folha de contato).
 - Nos livros gravados, olhei as folhas de contato em tamanho pequeno: um risco muito fino ou um ponto pode ter
@@ -337,32 +340,15 @@ iguais; um aviso quando o PDF declara uma página menor que 10 cm.
   do item 1). Receita provável: a do vol. 3 (sem corte), conferindo os três jeitos.
 - **A latim LuraDocument (3 + o primeiro):** De laudibus (LUL-020, editado numa cópia), Ars magna, Contemplationes,
   Opera parva — esperam a pergunta 2 (a Opera parva declara tamanho normal e poderia seguir).
-- **D comum (21):** Filosofia Concreta tomo 2 (MFS-024, já copiado), A sabedoria do ser e do nada, Análise de temas
+- **D comum (20):** A sabedoria do ser e do nada, Análise de temas
   sociais II e III, Curso de oratória, Dicionário de pedagogia, Filosofia da crise, Filosofia e cosmovisão, Métodos
   lógicos I, II, III, Noologia geral, O problema social, O homem perante o infinito, Práticas de oratória, Psicologia,
   Páginas várias, Sociologia fundamental, Teoria do conhecimento, Tratado de economia I e II, Tratado de simbólica.
-- **D 150 pontos (6 + o primeiro):** esperam a pergunta 1.
+- **D 150 pontos (6):** Convite à filosofia (tirar as folhas repetidas depois de conferir), Filosofia e história da cultura I, II e III, Ontologia e cosmologia, Pitágoras e o tema do número (100 pontos, capa em cor): a receita + borda preta "cortar fora", deixando o fio (D-1151), com o número de páginas com fio no registro.
 
 ## Perguntas para o Samuel
 
-### Pergunta 1 — Livros de duas páginas por folha escaneados com pouca resolução (150 pontos): acerto à mão o fio da lombada?
-
-**Do que se trata.** São 7 livros do Mário (Aristóteles e as mutações, Convite à filosofia, os 3 volumes de Filosofia e
-história da cultura, Ontologia e cosmologia, Pitágoras e o tema do número). Editei o primeiro, "Aristóteles e as
-mutações", numa cópia.
-
-**O que acontece hoje.** Com a receita dos livros de duas páginas por folha, a sombra da lombada fica como um risco preto
-em 52 das 233 páginas. Ligando a opção "Achar a página dentro da borda preta" (no jeito "cortar fora"), sobra um pedaço
-curto do risco em umas 30 páginas. A letra ficou mais preta e nítida que no xerox; nada perdido. Prints:
-`prints/sombra-150pontos-MFS009-p040.png` e `prints/legibilidade-MFS009-1` a `-4`.
-
-**O que você escolhe:**
-- **A) Acertar à mão o corte das ~30 páginas com o fio** (ferramenta Cortar), em cada livro deste grupo: o livro sai sem
-  risco; cada livro leva bem mais tempo.
-- **B) Aceitar o fio fino nessas páginas:** mais rápido; o fio aparece na impressão, na beirada.
-- **Só comentário.**
-
-Sugiro **A**. Nada do programa muda em nenhuma das duas. Situação: editado numa cópia, não gravado.
+(A pergunta 1, dos livros de 150 pontos, foi respondida em 24/12: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica" — feito, ver o diário.)
 
 ### Pergunta 2 — Os livros em latim do LuraDocument: o arquivo diz que a página é minúscula
 
