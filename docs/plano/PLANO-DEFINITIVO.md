@@ -1221,3 +1221,5 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 24/12/2026 | **Aprovado o teste com o mouse do motor, na tela dele, tomando o mouse; quer o que está em serviço terminado quando acordar (D-1159).** Ele: "eu aprovo os testes com o mouse e pode tomar o meu mouse, pois eu vou dormir" · "quero que você termine tudo que está em serviço agora quando eu tiver acordado" | chat | Samuel |
 | 24/12/2026 | **Aprovada a sequência da noite: conferente da terceira parte do motor, juntar o motor se estiver pronto e os testes passarem, e abrir as Margens (D-1160).** Ele: "eu aprovo" | chat | Samuel |
 | 24/12/2026 | **A edição continua com quantos agentes novos forem precisos, um de cada vez, abertos sem perguntar de novo (D-1161).** Ele: "eu aprovo abrir quantos agente forem necessarios até acabar o trabalho" | chat | Samuel |
+| 24/12/2026 | **Revisor automático para cada livro que ficar pronto, um de cada vez (D-1162).** Ele: "1 - sim" | chat | Samuel |
+| 24/12/2026 | **Apagar as 33 cópias velhas e conferir a lista de 14/12 (D-1163).** Ele: "pode apagar" | chat | Samuel |
