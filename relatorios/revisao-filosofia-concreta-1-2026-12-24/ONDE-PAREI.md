@@ -245,5 +245,4 @@ Não se aplica: nenhum processamento do programa mudou.
 
 ## Commit
 
-Ver a última linha do `git log` do ramo `revisao-filosofia-concreta-1-2026-12-24` ("Item 3 do plano: ..."); o número vai na
-mensagem de entrega à gerente.
+`58ee2e1b` (Item 3 do plano), no ramo `revisao-filosofia-concreta-1-2026-12-24`; os itens 1 e 2 em `735dab97` e `a67eea18`.
