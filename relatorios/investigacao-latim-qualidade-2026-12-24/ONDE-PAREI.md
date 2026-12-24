@@ -11,7 +11,7 @@ nem em `D:\Livros para imprimir\`.
 
 1. [x] Medir os três livros (e os dois que saíram bem).
 2. [x] Achar no programa onde a página é refeita e com quantos pontos; todos os lugares que decidem isso.
-3. [ ] Refazer o De laudibus pelo caminho inteiro do programa; e do jeito do agente da edição; medir; print lado a lado.
+3. [x] Refazer o De laudibus pelo caminho inteiro do programa; e do jeito do agente da edição; medir; print lado a lado.
 4. [ ] Procurar no acervo da planilha outros livros com o tamanho declarado fora do normal.
 5. [ ] O relatório `qualidade` nos três formatos e o formulário da entrega.
 
@@ -107,3 +107,64 @@ arquivo diz um tamanho 4 a 6 vezes menor (os três latinos), 300 por polegada de
 dos 1134 da imagem. **Gaveta (minha leitura, quem decide é o Samuel): capacidade que falta** — o programa não tem jeito
 de lidar com um PDF que declara o tamanho errado da página; já mede os pontos de verdade, mas não usa isso para refazer
 a página. Também lembra o tipo 6 da lista de gambiarras (um número fixo, 300, que não sai da própria página).
+
+### Item 3 — O De laudibus refeito pelo programa, de dois jeitos (24/12, 03:00)
+
+**Como rodei** (programa da minha cópia, código igual ao da cópia do agente da edição: `git diff 21323552 266c7bea --
+core ui` vazio): `programas/piloto.py` (feito a partir do piloto do agente, só com as pastas trocadas), janela escondida
+(`QT_QPA_PLATFORM=offscreen`), pasta de dados separada em `<pasta de trabalho>\r2\dados` e `\r3\dados`, cópias do livro em
+`\r2\livros\` e `\r3\livros\`. Os pedidos estão em `programas/pedidos/`. Diferenças do jeito do Kaique, escritas:
+- **Abrir:** a janela de arquivo do Qt não aceita arquivo numa pasta escondida (AppData, onde está minha cópia: o "Abrir"
+  ficou cinza). Abri **soltando o PDF na área "Abrir um PDF"** (o mesmo sinal do arrastar e soltar, `a02b_soltar.py`).
+- **Salvar:** a pasta de fábrica era `C:\Users\fotog\Documents\Editor de Impressao\` (Documentos do Samuel): **não usei**.
+  Pus a minha pasta pelo `SeletorDestino.definir` (o mesmo que a janela usa para trazer o destino salvo), porque o
+  "Escolher pasta" também não entra em AppData.
+- **"Antes de processar":** cliquei "continuar assim mesmo" sem abrir as páginas (avisos do endireitar e do corte; não
+  mudam com quantos pontos a página é refeita).
+- **Sem o modelo de figuras** (`modelos\doclayout.onnx`): minha cópia não tem a pasta `modelos` (a trava não deixa citar a
+  pasta principal; não criei atalho). O programa segue sem ele (`detectar_regioes.DetectorDeLayout._carregar` devolve
+  None e usa os outros sinais). Muda, no máximo, que figura fica com o fundo; **não muda os pontos** (item 2).
+- Na primeira tentativa (pasta `latim\`, sem número) abri o livro duas vezes por engano; parei o meu processo e refiz do
+  zero em `r2`. Nada dessa tentativa foi usado.
+
+**Caminho 1 — o Automático de fábrica, como o Kaique abriria** (`r2`): soltar o PDF → "Sim, tirar o fundo" → "Rodar o
+automático..." sem mudar nada (de fábrica: Endireitar, Cortar as bordas do jeito de sempre, Limpar a folha em Original,
+Gravuras; print `K-automatico-de-fabrica.png`, aberto) → "Rodar 4 etapas" (8 s) → "Confirmar e processar" → continuar →
+Processar (43 s). PDF `r2\pdfs\delaudibus-K.pdf`, 170 páginas, 35,7 MB.
+
+**Caminho 2 — do jeito do agente da edição** (`r3`; as escolhas do diário dele, 23/12 21h25, e do pedido dele
+`b01_automatico`): soltar → "Sim, tirar o fundo" → Automático com Endireitar, Cortar "seguindo o conteúdo (como o
+ScanTailor)", Limpar a folha em "Tirar o fundo", Margens iguais "onde estava na página"; Dividir, Gravuras e Cadernos
+desligados. A frase da janela saiu igual à dele: "Vou endireitar, cortar as bordas, limpar em Tirar o fundo e deixar as
+margens iguais, no livro todo (170 páginas)." Rodar (9 s), Processar (54 s). PDF `r3\pdfs\delaudibus-E.pdf`, 170 páginas,
+38,2 MB.
+
+**Medidas** (`programas/medir_pdf.py`; `provas/medidas_dos_2_pdfs_refeitos.json`):
+
+| | tamanho da página | pontos da página | pontos por polegada | largura do texto em pontos |
+|---|---|---|---|---|
+| original (p. 40) | 4,8 × 6,8 cm (o que o arquivo diz) | 1134 × 1600 | 600 | ~1134 |
+| caminho 1, de fábrica (p. 40) | 4,0–4,4 × 5,4–5,7 cm (cortada) | 485 × 633 (a mais comum) | 300 | metade |
+| caminho 2, do agente (p. 40) | 6,8 × 7,6 cm | 803 × 901 | 300 | 567 (803 menos 2 × 118 de margem): **metade** |
+
+O pedaço achado nos três por comparação de desenho (semelhança 0,97 e 0,95): 600 pontos no original = **300 pontos nos
+dois PDFs**. Exatamente a conta do item 2 (300 ÷ 600).
+
+**O agente da edição errou algum passo? Não.** O que ele escreveu se confirma: a página de 4,8 × 6,8 cm, a imagem de
+1134 × 1600, o PDF de 6,8 × 7,6 cm com metade dos pontos. O caminho de fábrica, que ele não usou, dá a mesma metade.
+Nenhuma escolha dele (corte, filtro, margens) muda os pontos; só as "Margens iguais" (que ele pôs, como a receita manda)
+deixam a página quase quadrada, com 1 cm de margem num texto de 4,8 cm.
+
+**Os prints** (abri cada um, 6 de 6):
+1. `provas/linha-p040.png` — a mesma linha (duas linhas e meia de texto) da p. 40, ampliada igual: azul o original;
+   laranja os dois PDFs (as letras em degraus, as serifas e o "ẽ" mais borrados); verde a simulação. Mostra o que a frase
+   diz.
+2. `provas/pagina-inteira-p040.png` — a página inteira na mesma escala: o original 4,8 × 6,8 cm e o PDF 6,8 × 7,6 cm,
+   com o texto encostado no alto à direita e a margem grande. Mostra a desproporção.
+3. a 6. `provas/linha-p040-*-sem-ampliar.png` — os mesmos pedaços nos pontos de verdade: o original 600 de largura, os
+   dois PDFs 300, a simulação 600.
+
+**A simulação (faixa verde), escrita com todas as letras:** não é o programa como está. É a mesma função que faz a página
+do PDF (`pipeline.renderizar_pagina`) chamada pelo meu programa `comparar_linha.py` com 600 pontos por polegada em vez de
+300, a partir do projeto do caminho 2, numa pasta de dados separada. O código não mudou. Serve só para mostrar o que a
+página teria se o programa usasse os pontos da imagem: a letra fica como no original.

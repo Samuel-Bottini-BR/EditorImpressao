@@ -1,0 +1,33 @@
+{
+ "original": [
+  1134,
+  1601
+ ],
+ "pdf_editor": [
+  803,
+  901
+ ],
+ "pdf_fabrica": [
+  547,
+  613
+ ],
+ "programa_a_600": [
+  974,
+  1263
+ ],
+ "semelhanca_editor": 0.966,
+ "semelhanca_fabrica": 0.951,
+ "semelhanca_600": 0.935,
+ "pedaco_no_pdf_editor": [
+  250,
+  330,
+  300,
+  64
+ ],
+ "pedaco_no_original": [
+  264,
+  542,
+  600,
+  128
+ ]
+}

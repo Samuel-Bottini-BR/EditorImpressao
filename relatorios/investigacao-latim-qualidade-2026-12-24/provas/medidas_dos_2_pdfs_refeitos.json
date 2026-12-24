@@ -1,0 +1,110 @@
+{
+ "fabrica": {
+  "resumo": {
+   "arquivo": "C:/Users/fotog/AppData/Local/Temp/claude/s/407050757852/scratchpad/latim/r2/pdfs/delaudibus-K.pdf",
+   "paginas": 170,
+   "produtor": "",
+   "criador": "",
+   "tamanho_mais_comum_cm": [
+    4.11,
+    5.36
+   ],
+   "imagem_mais_comum_px": [
+    485,
+    633
+   ],
+   "imagens_por_pagina_mais_comum": 1,
+   "dpi_mediana": 300.0,
+   "dpi_min": 300.0,
+   "dpi_max": 300.0
+  },
+  "pagina_40": {
+   "pagina": 40,
+   "declarado_pt": [
+    131.28,
+    147.12
+   ],
+   "declarado_cm": [
+    4.63,
+    5.19
+   ],
+   "rotacao": 0,
+   "userunit": null,
+   "imagens": [
+    {
+     "xref": 159,
+     "px": [
+      547,
+      613
+     ],
+     "bpc": 8,
+     "cor": "DeviceRGB",
+     "filtro": "FlateDecode",
+     "smask": 0,
+     "desenhada_cm": [
+      4.63,
+      5.19
+     ],
+     "dpi": [
+      300.0,
+      300.0
+     ]
+    }
+   ]
+  }
+ },
+ "agente": {
+  "resumo": {
+   "arquivo": "C:/Users/fotog/AppData/Local/Temp/claude/s/407050757852/scratchpad/latim/r3/pdfs/delaudibus-E.pdf",
+   "paginas": 170,
+   "produtor": "",
+   "criador": "",
+   "tamanho_mais_comum_cm": [
+    6.8,
+    7.63
+   ],
+   "imagem_mais_comum_px": [
+    803,
+    901
+   ],
+   "imagens_por_pagina_mais_comum": 1,
+   "dpi_mediana": 300.0,
+   "dpi_min": 300.0,
+   "dpi_max": 300.0
+  },
+  "pagina_40": {
+   "pagina": 40,
+   "declarado_pt": [
+    192.72,
+    216.24
+   ],
+   "declarado_cm": [
+    6.8,
+    7.63
+   ],
+   "rotacao": 0,
+   "userunit": null,
+   "imagens": [
+    {
+     "xref": 159,
+     "px": [
+      803,
+      901
+     ],
+     "bpc": 8,
+     "cor": "DeviceRGB",
+     "filtro": "FlateDecode",
+     "smask": 0,
+     "desenhada_cm": [
+      6.8,
+      7.63
+     ],
+     "dpi": [
+      300.0,
+      300.0
+     ]
+    }
+   ]
+  }
+ }
+}
