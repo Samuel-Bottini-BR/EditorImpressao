@@ -8,6 +8,14 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 24/12/2026, manhã (vale sobre tudo abaixo; detalhe na [PARTE -60](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Tudo pausado por ordem do Samuel (D-1165).** Nenhum agente roda; as autorizações da noite (D-1160 a D-1164) esperam ele mandar continuar.
+> - **A terceira parte do motor da prévia está quase entregue** (ramo `motor-da-previa-parte3-continuacao2-2026-12-24`, `1fbe7a5e`): PDF igual ponto por ponto, velocidade igual; falta ler a rodada 51587697629 do GitHub e entregar. Depois: conferente, juntar, teste com o mouse, Margens (proposta 1, ordem pronta).
+> - **A segunda parte da prévia (`d351dcab`) continua esperando o teste do Samuel.** Kaique: 1.2.0.
+> - **Entrou no ramo único só o conserto da trava, etapa 1** (`9b648fc2`): o mesmo agente volta depois de uma pergunta respondida.
+> - **Edição dos livros da planilha:** 13 livros em `D:\Livros para imprimir\`; 6 revistos página por página (nenhum perde texto; o erro mais repetido é de lugar, das Margens iguais; o Aristóteles precisa ser refeito).
+> - **4 perguntas esperam o Samuel** (PARTE -60 §6): o risco da lombada nos xerox; refazer o Aristóteles; a saída dos livros em latim; apagar 69 GB de restos de teste e instaladores do grupo 2.
+>
 > **Onde o projeto está em 22/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -59](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **A segunda parte do motor da prévia entrou na versão de teste** (`d351dcab`, D-1115): cartões e figurinhas do Filtro, tela cheia, "Ver de perto", o depois do Automático e o caderno iguais ao PDF. Conferida por um agente separado (PRONTO PARA CONFERIR: os 23 testes mudados continuam protegendo). **Falta o teste do Samuel.** O Kaique continua na 1.2.0.
 > - **Edição dos livros da planilha de Lúlio e Mário Ferreira:** saída em `D:\Livros para imprimir\`, por autor e obra, com `registro_edicao.csv` (D-1106, D-1109 a D-1112). 3 livros de tipos novos editados; um conferente olhou as 412 páginas e achou 7 erros, entre eles **o número da página e o cabeçalho que somem com o "Cortar seguindo o conteúdo"**. Pergunta aberta: investigar isso antes de seguir.

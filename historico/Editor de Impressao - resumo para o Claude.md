@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 22/12/2026, noite (PARTE -59; a anterior, PARTE -58, é de 21/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 24/12/2026, manhã (PARTE -60; a anterior, PARTE -59, é de 22/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -11,6 +11,179 @@ Pasta do projeto: `D:\programas\EditorImpressao` (mudou de
 `C:\Users\fotog\Desktop\EditorImpressao` em 07/09/2026; essa pasta antiga virou
 o backup). Repositório git ligado a
 `https://github.com/Samuel-Bottini-BR/EditorImpressao`.
+
+---
+
+# PARTE -60 — Checkpoint de 24/12/2026, manhã: a terceira parte do motor quase entregue e pausada; a terceira rodada da edição com 13 livros prontos em D:\Livros para imprimir; 6 livros revistos página por página por revisores separados; as skills editar-livros (v2) e revisar-livros (v1 e v2) escritas; 25 cópias apagadas e o catálogo do grupo 2 feito; a trava consertada para o mesmo agente voltar; D-1122 a D-1165 (leia isto primeiro)
+
+Conversa `63f45083` (23/12 17:05 a 24/12 12:54 UTC), depois do checkpoint `c6e75bc0` (23/12 03:05 UTC). A conversa foi resumida
+uma vez (24/12 ~03:30 UTC). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-23T03:05` (79 falas dele),
+o git de todos os ramos, o Livro (D-1122 a D-1165) e a Central lida no checkpoint (nada novo desde 11/12). A PARTE -59 continua
+valendo como fundo.
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa** e dizer ao Samuel.
+2. **Tudo está pausado por ordem dele (D-1165, 24/12 12:54 UTC: "vamos pausar os trabalhos e salvar onde estão e fazer check
+   point").** Nenhum agente roda. As autorizações da noite (D-1160 a D-1164: conferente do motor, juntar, teste com o mouse,
+   Margens, novos agentes da edição, novos revisores, voltas de conserto) **ficam paradas até ele mandar continuar.**
+3. **Retomar as 4 perguntas da manhã (§6), uma por vez**, começando pela primeira. Ele ainda não respondeu nenhuma.
+4. **Os agentes desta conversa morreram com ela.** Para continuar, cada trabalho precisa de um agente novo que parte do
+   ONDE-PAREI do anterior (D-1001), com o "pode" que já existe (D-1161, D-1162) ou um novo.
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `aac8554f` antes deste checkpoint, igual ao `origin`.** 90 commits desde o checkpoint
+  anterior; **o único código que entrou no ramo único foi o conserto da trava, etapa 1** (`9b648fc2`, junção do ramo
+  `conserto-trava-retomar-2026-12-23`, ponta `21803367`, GitHub 51469797791 verde; D-1143, D-1146): o mesmo agente pode voltar
+  depois de uma pergunta respondida. **Nenhuma linha do programa (core/, ui/) entrou.** O resto são ordens, marcas da trava,
+  relatórios, o Livro e o plano, e as skills.
+- **A segunda parte da prévia (`d351dcab`, D-1115) continua esperando o teste do Samuel.** A versão do Kaique continua 1.2.0.
+- **Disco D:** 154 GB livres (eram ~137 antes da limpeza). 152 cópias de trabalho registradas.
+- **Livros editados, fora do projeto:** `D:\Livros para imprimir\` com 13 livros (§2.3) e o `registro_edicao.csv`.
+
+## 2. Os trabalhos, pelo git
+
+### 2.1 O programa
+
+| trabalho | onde | situação |
+|---|---|---|
+| terceira parte do motor da prévia (miniaturas e "Todas as páginas" com filtro, a página pronta guardada no disco, as páginas adiantadas) | `relatorios/motor-da-previa-parte3-2026-12-23/`: `ORDEM.md` (Parada, D-1137), `ORDEM-continuacao.md` (só "Pode"; substituída), `ORDEM-continuacao-2.md` (D-1152; **Parada, D-1165**); ramo `motor-da-previa-parte3-continuacao2-2026-12-24`, ponta **`1fbe7a5e`**; cópia `.claude/worktrees/motor-da-previa-parte3-continuacao2` | **Pausada no item 8 (a entrega).** Feito: os 3 testes antigos do jeito A (D-1137); PDF igual ponto por ponto contra `c17c0c0d` (1.184 combinações do gabarito + 700 páginas de 12 projetos); velocidade "igual" (rodada 51530132892, medida antes do conserto do gravador); 46 de 48 arquivos de teste ao redor passam no PC (os 2 que falham não são desta mudança). Rodada inteira 51565186867 falhou por culpa do agente (a gravação no disco no fio do desenho) → consertado em `9a233258` (gravador num fio próprio, `core/paginas_guardadas.gravar_por_tras`) e `bdc9b15a` (espera o gravador ao terminar). Rodada 51581308096: o processo de `tests/test_caixinha_do_dividir_nao_volta.py` caiu sem mensagem (código 0xC0000409); a mesma queda já tinha acontecido antes do gravador (rodada 49028238382). **Falta: ler a rodada 51587697629 (ficou andando na pausa) e entregar, ou voltar o gravador ao jeito anterior** (ONDE-PAREI, "Item 8: as rodadas do GitHub", item 4). Depois: conferente separado (D-1160), juntar, teste com o mouse (D-1159), Margens. |
+| conserto da trava: o mesmo agente volta depois de uma pergunta respondida | `relatorios/conserto-trava-retomar-2026-12-23/ORDEM.md` (D-1143, D-1145, D-1146) | **etapa 1 entregue e juntada** (`9b648fc2`). A etapa 2 (a etiqueta da ordem antiga trocada sozinha, D-1145) **não começou**. |
+| Margens pela proposta 1 do ScanTailor | `relatorios/margens-proposta1-2026-12-24/ORDEM.md` (D-1122, D-1147, D-1153, D-1156; aprovada D-1158) | **não começou.** Abre depois de a terceira parte do motor ser juntada; antes do "pode", trocar a partida `ac8ce5ae` pela ponta do ramo único e criar a cópia `.claude/worktrees/margens-proposta1` com as junções. Leva também os erros de lugar achados pelos revisores (§2.4). |
+| "Tirar o fundo" em todas as páginas do livro com camadas | D-1123 | decidido; entra num conserto (não tem ordem). |
+| investigação do corte que apaga cabeçalho e número | `relatorios/investigacao-corte-2026-12-23/ORDEM.md` (D-1136, D-1138); ramo ponta `796c21db` | **relatório entregue** (resultado na Lista de bugs, 23/12; D-1148: fica na lista e se conserta com os graves). **A trava recusou a entrega no checkpoint** (conferência 31: 15 de 34 imagens não abertas pelo agente); a ordem segue "Aberta". |
+| investigação da qualidade dos livros em latim | `relatorios/investigacao-latim-qualidade-2026-12-24/ORDEM.md` (D-1155, D-1157); ramo ponta `6fdc9ab8`; relatório `qualidade` | **entregue.** Quem editou não errou: o arquivo declara uma página pequena (do conversor antigo do Internet Archive) e o programa refaz a página a 300 pontos desse tamanho, jogando fora pontos da imagem; 8 livros do Lúlio afetados, nenhum do Mário; o aviso de qualidade não pega. 4 saídas no relatório (§6, pergunta 3). |
+
+### 2.2 As skills
+
+- **`editar-livros` versão 2** (`266c7bea`, D-1149): as lições da terceira rodada (medir o tamanho declarado e os pontos da
+  imagem; as armadilhas da janela "Antes de processar"; receitas A e D atualizadas; a seção do corte; itens de conferir 11 a
+  14; os programas da terceira rodada). **As notas versão 4 do segundo agente da edição** (ramo
+  `edicao-livros-continuacao-2026-12-24`) e o que o terceiro achou **ainda não entraram na skill.**
+- **`revisar-livros` versão 1** (`40c3c6fd`, D-1150) e **versão 2** (`f6f1920b`): o passo a passo do revisor, os programas e onde
+  erram, os erros achados por tipo de livro, o que anotar. Feita das notas dos 5 primeiros revisores.
+
+### 2.3 A edição dos livros da planilha (terceira rodada, D-1141, D-1142; continuação D-1161)
+
+| agente | ordem | situação | livros prontos |
+|---|---|---|---|
+| 1º | `relatorios/edicao-livros-2026-12-23/ORDEM.md`; ramo `edicao-livros-2026-12-23`, ponta `f39f4cfc` | Parada (D-1161, conversa cheia) | Filosofia Concreta tomos 1, 2 e 3; Obres de Ramon Lull vol. 3 (refeito com o LUL-087); Aristóteles e as mutações (duas versões, D-1151) |
+| 2º | `ORDEM-continuacao.md`; ramo `edicao-livros-continuacao-2026-12-24`, ponta `033448ad`; cópia `.claude/worktrees/edicao-livros-3-continuacao` | Parada (D-1161; a trava recusou a entrega: commits "Item 5 do plano (continuacao):" fora do formato e itens 1, 2 e 4 sem commit) | A sabedoria do ser e do nada vols. I e II (um PDF por volume); Análise de temas sociais vols. II e III; Curso de oratória e retórica |
+| 3º | `ORDEM-continuacao2.md`; ramo `edicao-livros-continuacao2-2026-12-24`, ponta `5b51f64d`; cópia `.claude/worktrees/edicao-livros-3-continuacao2` | **Parada (D-1165)** | Filosofia da crise (249 p.); a Noologia geral só aberta |
+
+Também já estavam prontos antes (22/12): Artificium sive ars brevis, Comentário aos Versos Áureos, Análise dialéctica do
+marxismo. **Os projetos de cada livro** ficam em `saida_edicao3b/dados/` (ou `saida_edicao3/`) **dentro da cópia de cada
+agente**, fora do git: não apagar essas cópias (§7). **O que falta** (ONDE-PAREI do 3º agente): 15 livros já copiados e
+conferidos antes (folhas fotografadas duas vezes em Métodos lógicos I, II e III, Páginas várias e Tratado de simbólica; a
+Filosofia e cosmovisão em baixa resolução, com espiral e folhas fora de ordem: vai virar pergunta), o resto dos 16 comuns do
+Mário, 6 de 150 pontos, o Dicionário de pedagogia (tipo novo: foto em tons, com figura; parado), os 19 volumes das Obres de
+Ramon Lull, os 4 latinos do LuraDocument (3 esperam a escolha da §6, pergunta 3), e os itens 4, 5 e 6 da ordem.
+
+### 2.4 Os revisores (D-1150, D-1154, D-1162): um por livro, só leem
+
+| livro | ramo / relatório | erros (nenhum perde texto) | tokens |
+|---|---|---|---|
+| Filosofia Concreta, tomo 1 | `revisao-filosofia-concreta-1-2026-12-24`, `a2efb44d` | cabeçalho ~3 cm mais baixo em 23 páginas curtas; 8 brancas 3,4 mm mais estreitas | 424.576 |
+| Filosofia Concreta, tomo 3 | `revisao-filosofia-concreta-3-2026-12-24`, `2f0cd345` | cabeçalho mais baixo em 14 curtas; texto 1,3–1,7 cm mais alto em 19 aberturas | 353.216 |
+| Obres de Ramon Lull, vol. 3 | `revisao-obres-vol3-2026-12-24`, `8a35ed64` | marcas da biblioteca pela metade (o "Tirar o fundo"); fio fino da beirada em 5 páginas (sem corte, escolha certa); faltam os números 239–240 já no scan | 529.779 (+103.864 da primeira abertura que a trava não ligou) |
+| Filosofia Concreta, tomo 2 | `revisao-filosofia-concreta-2-2026-12-24`, `235f77ed` | os mesmos 2 dos tomos 1 e 3 (19 curtas, 23 aberturas) | 374.932 |
+| Aristóteles e as mutações (2 versões) | `revisao-aristoteles-mutacoes-2026-12-24`, `7aad0247` | **4 pares de páginas repetidos** (folhas fotografadas 2 vezes); **fio em mais 14 páginas fora da lista**; texto que sobe com o fio (4 p.); cabeçalho 4 mm fora; branca da p. 10 menor. O corte à mão tirou só o fio. **O livro precisa ser refeito** | 487.052 |
+| A sabedoria do ser e do nada (vols. I e II) | `revisao-sabedoria-ser-nada-2026-12-24`, `889bd0e5` | 4 em cada volume: brancas de outro tamanho; as duas páginas de frente em alturas diferentes (27 pares); o texto sobe e desce de um par para outro (59 folhas); risco da lombada em 84 páginas fora da lista | 542.522 |
+
+Os relatórios `erros` (três formatos) e as notas para a skill estão na pasta `relatorios/revisao-<livro>-2026-12-24/` de cada
+cópia (`.claude/worktrees/revisao-*`), e os tokens em `relatorios/tokens-dos-revisores.md`. **Revisores que faltam:** Análise de
+temas sociais (vols. II e III), Curso de oratória e retórica, Filosofia da crise (D-1162; parados pela D-1165).
+**Descoberta dos revisores:** o defeito mais repetido é de **lugar**, não de perda: as Margens iguais ("onde estava na
+página") põem o bloco de texto fora do lugar nas páginas curtas, nas aberturas e quando cada folha do scan tem enquadramento
+diferente. Vai para o conserto das Margens.
+
+### 2.5 Arrumação do disco
+
+- **25 das 33 cópias aprovadas foram apagadas** (D-1163; relatório `relatorios/limpeza-copias-2026-12-24/resultado`): 5 já não
+  existiam; **3 o git recusou e ficaram** (regras-ambiguas e regras-duplicadas têm arquivos não guardados; verif-gravuras está
+  trancada, "initializing"). Os originais (`modelos`, `gabarito\paginas`) conferidos depois de cada uma: sem mudança.
+- **Catálogo do grupo 2** (D-1092; `relatorios/catalogo-copias-2026-12-24/catalogo`, lista completa em
+  `D:\programas\EditorImpressao-arquivos\catalogo-copias-2026-12-24\arquivos.csv`): das 122 cópias, 100 existem; só nelas,
+  93 GB = 40,5 GB de restos de teste + 28,9 GB de instaladores montados (`build`, `dist`) + 24 GB de relatórios e prints
+  (23 GB são as imagens da pasta `conferir` de outubro). **Nada apagado.**
+
+## 3. As falas do Samuel desde o último checkpoint e o destino de cada uma
+
+**23/12 (tarde e noite, UTC):**
+- 17:05–17:19 retomar as três frentes; "arrumação é a lista de defeitos graves do app, e tambem as coisas que foram deixadas para refazer como as contas em varios lugares, problemas nos filtros, velocidade do app"; perguntas sobre o motor e os testes → respondidas.
+- 17:22 "1 - eu escolho a proposta 1 / 2- vamos tirar essa regra de quando o programa decide se o fundo seria estragado ou não" → **D-1122, D-1123**. 19:10 "mas eu posso manualmente ir lá e não tirar daquelas paginas né?" → respondido (sim, à mão).
+- 19:17–20:07 a ordem da terceira parte do motor ("pode fazer, mas só tem que ver se está seguindo todas as diretrizes"; "nada pode ficar mais lento"; "não precisa esperar o meu teste, pode começar já") → **D-1124 a D-1126**. 19:25 "a questão das contas repetidas a gente ainda não descutiu né" → **sem destino novo** (continua fora do plano do motor; ver §6).
+- 20:22 a 21:08 as 23 escolhas de arquivo dos livros repetidos e o tombo → **D-1127 a D-1135** (tombo não é do Editor; LUL/MFS são só números de linha).
+- 21:14 "ele tenta os dois jeitos para ver se apaga e usa o que não apaga, também tem a opção de não usar o corte" → entrou na ordem da edição. 21:17 "vamos começar a editar os 79 livros" → **D-1141, D-1142**.
+- 22:11 "skill - não foi isso que a gente combinou, foi para começar a fazer a skill com o que já tinha pronto" (correção) → skill v1 e depois v2 (D-1149).
+- 22:21–23:01 o furo de o agente parado por pergunta não poder voltar: "isso ai é um furo né?"; "Pode adicionar esse mecanismo na trava agora"; "quero começar no mesmo agente sem desligar a trava"; "então faça o que eu mandei na opção A e fodasse a regra, pode mudar os testes" → **D-1137, D-1143 a D-1146**; conserto da trava etapa 1 juntado.
+- 23:03 a página de tamanho diferente na Análise dialéctica → Lista de bugs (página "deixada em branco" de outro tamanho). 23:31 "porque que a margem roxa tem que aparecer na miniatura?" / 23:32 "com a bolinha" → **D-1147**.
+
+**24/12 (madrugada, UTC):**
+- 05:19 as 9 respostas → **D-1148 a D-1153** (corte fica na lista; skill v2 já; revisores; fio fica nos de 150 pontos e uma versão tirada à mão; motor continuação 2; Margens A e A).
+- 05:21 o borrão da p. 196 da Análise dialéctica; 05:25 "Esse livro tem só uma versão?" → respondido: a sombra já está no scan; só há um PDF no acervo; só um scan melhor resolve.
+- 05:38 "aprovo os revisores" → **D-1154**. 05:46 "já pode fazer o pedido do conserto agora, dai só inicia quando o motor terminar [...] coloque um conferente para investigar" → **D-1155 a D-1157**.
+- 06:48 "eu aprovo a ordem de serviço dos margens iguais / eu aprovo os testes com o mouse e pode tomar o meu mouse, pois eu vou dormir [...] quero que você termine tudo que está em serviço agora quando eu tiver acordado" → **D-1158, D-1159**; 06:50 "eu aprovo" → **D-1160**.
+- 06:51 "os agentes estão deixando salvos os trabalhos [...]?" → sim, os projetos ficam em cada cópia (§2.3); a proposta de juntá-los num lugar fixo **ficou sem resposta**.
+- 06:55 "eu acho que não precisa abri uma copia do programa para cada agente, se não vai lotar a memoria, não tem outro jeito?" → proposta da gerente de uma "cópia leve" para quem só lê (muda a trava; precisa de ordem e do "sim" dele) — **sem resposta**.
+- 07:07 "eu aprovo abrir quantos agente forem necessarios até acabar o trabalho" → **D-1161**. 07:14 "1 - sim / 2- pode apagar" → **D-1162, D-1163**. 07:26 "nao precisa" (não apagar as 4 cópias da primeira parte do motor). 07:28 "eu já deixo autorizada a proxima ordem de serviço para arrumar, desde que siga as regras e decisões" → **D-1164**.
+- 12:12 "bom dia, onde estamos" → resumo e as 4 perguntas (§6). 12:54 "vamos pausar os trabalhos e salvar onde estão e fazer check point" → **D-1165** e este checkpoint.
+
+## 4. Decisões fechadas nesta conversa
+
+D-1122 a D-1165 (no Livro, com as palavras dele). As que mudam o programa: **D-1122** Margens pela proposta 1 (com D-1147: miniaturas sem a margem roxa, só a bolinha; D-1153: A na janela grande do Automático e A em "Duas lado a lado"); **D-1123** "Tirar o fundo" em todas as páginas do livro com camadas; **D-1137** os 3 testes antigos cobram o jeito novo do motor; **D-1143/D-1145/D-1146** o mesmo agente volta depois da pergunta. As da edição: **D-1127** tombo não é do Editor; **D-1128 a D-1134** os arquivos escolhidos; **D-1151** o fio fica nos de 150 pontos. As de trabalho: D-1148 a D-1165.
+
+## 5. Descobertas, caminhos fechados e erros da gerente
+
+- **Disco D: (USB) lento:** criar uma cópia de trabalho leva de 10 a 80 minutos e deixa a trava lenta ("falha inesperada: a
+  ligação dos agentes está trancada", a tranca espera só 10 s; na Lista de bugs). Apagar cópias ao mesmo tempo piora.
+- **A trava lê o Livro do ramo único guardado:** a linha do "pode" precisa citar o **caminho inteiro** da ordem e estar
+  commitada antes do `pode` (a D-1161 citava só `ORDEM-continuacao2.md`; consertado). **A ordem filha (continuação) precisa de
+  cópia e ramo próprios** (D-929, conferência 9). **A ordem não entra na cópia do agente** se não estiver no "Pode mexer": o
+  agente lê na pasta principal.
+- **Commits fora do formato "Item N do plano: ..."** (com algo entre "plano" e os dois pontos) a trava não conta.
+- **Primeira abertura do revisor do Obres não foi ligada pela trava** logo depois de a conversa recomeçar (Lista de bugs).
+- **Erros da gerente:** mandou o revisor copiar a ordem para a cópia (a trava barrou); disse ao Samuel "uns 30 cópias" quando
+  eram 168; enterrou numa mensagem longa a resposta da p. 196 ("você não me respondeu a cerca do livro"); escreveu ordens sem
+  as linhas .html/.pdf das notas (a trava recusou); **escolheu sozinha** que a continuação 2 da edição deixasse o risco da
+  lombada nos xerox de 212 pontos até ele responder (pergunta 1 da §6) — é escolha da gerente, não dele.
+- **Correções dele em 23/12:** "não foi isso que a gente combinou" (a skill); "você não entendeu o que eu disse [...] você
+  começou algo e não me respondeu minhas perguntas"; "estou esperando ainda tu responder todas as perguntas que eu fiz lá em
+  cima".
+
+## 6. Perguntas em aberto (o texto exato)
+
+Feitas no chat em 24/12 ~12:15 UTC, depois de "bom dia, onde estamos", **nenhuma respondida**:
+1. "Nos xerox, a edição deixou o risco da sombra da lombada (não cobre letra) em vez de acertar à mão. Mandei continuar assim até você responder. Fica assim?"
+2. "O Aristóteles com as páginas repetidas: refazer?"
+3. "Os livros em latim que perdem qualidade: qual das 4 saídas do relatório? (sugiro consertar o programa.)" (relatório: `.claude/worktrees/investigacao-latim-qualidade/relatorios/investigacao-latim-qualidade-2026-12-24/qualidade.html`)
+4. "As cópias antigas do grupo 2 guardam uns 93 GB; 69 GB são restos de teste e instaladores montados, que dá para apagar sem guardar. Posso apagar?"
+
+Também sem resposta: juntar os projetos da edição num lugar fixo (24/12 06:51); a "cópia leve" para agentes que só leem
+(06:55); **dois PDFs de teste do 3º agente da edição caíram fora do projeto**, em `C:\Users\fotog\Documents\Editor de
+Impressao\` (`crise-sempre.pdf`, `crise-semcorte.pdf`, 13,6 MB cada): posso apagar?; as 3 cópias que o git recusou; a
+Filosofia e cosmovisão (baixa resolução, espiral, folhas fora de ordem); "Análise de temas sociais": o vol. I não está na
+planilha; "A sabedoria": um PDF por volume, ou juntar?; as contas repetidas (23/12 19:25, ainda não discutidas). Das conversas
+anteriores (PARTE -59 §6), ainda abertas: "processar só uma página", o texto "Gravar em duas camadas", passar as 4 colunas
+para a planilha, os tipos C/E/B, o Codicillus, o vol. 8, o De secretis.
+**Central:** nada novo desde 11/12; as 5 respostas de 11/12 sobre os nomes (`nm-*`, `lida: false`) continuam esperando a
+gerente, como na PARTE -59.
+
+## 7. Próximo passo recomendado
+
+Responder as 4 perguntas da §6 com ele; depois, com o "continuar" dele, abrir um agente novo para terminar a entrega do motor
+(ler a rodada 51587697629), e seguir a sequência D-1160 (conferente, juntar, teste com o mouse, Margens). **Não apagar** as
+cópias `edicao-livros-3*`, `revisao-*` e `motor-da-previa-parte3*`: guardam os projetos dos livros, os PDFs dos relatórios
+(o git ignora PDF) e o trabalho em andamento.
+
+## 8. Como rodar e testar
+
+- Programa: atalho "(desenvolvimento)" ou `.venv\Scripts\python.exe main.py`.
+- Testes: `.venv\Scripts\python.exe -m pytest tests -q`; no GitHub: `gh workflow run "Testes no Windows" -R Samuel-Bottini-BR/EditorImpressao --ref claude/list-server-files-gkos8v -f ramo=<ramo> [-f partida=<commit>]`.
+- Trava: `python -m regras_dos_agentes.trava montar|pode|entregar|parar <ordem> [D-nnn] [data]` (o `parar` leva a data da decisão; o `pode` não leva data).
+- **Testes neste checkpoint:** nenhum código do programa entrou no ramo único desde a junção da trava (`9b648fc2`, GitHub 51469797791 verde). A suíte inteira não rodou no checkpoint.
+- **O conferente do checkpoint (agente separado) não rodou:** a trava barra agente sem ordem aprovada (mesmo motivo das PARTEs -58 e -59). A gerente conferiu à mão as marcas das ordens, as pontas dos ramos e as decisões D-1122 a D-1165 contra o git e o Livro.
 
 ---
 

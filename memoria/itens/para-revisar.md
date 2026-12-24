@@ -15,6 +15,8 @@ Fase 2 (bloco sem número) · **PRONTO no ramo `fase2-para-revisar` (`8cb84b8`);
 
 ## O que vale hoje
 
+- **24/12/2026 (D-1150, D-1154, D-1162):** cada livro editado é revisto por um revisor separado, que anota para a skill `revisar-livros` (v2, `.claude/skills/revisar-livros/SKILL.md`). Os revisores acharam o que o "Para revisar" não avisa: páginas repetidas do scan, fio curto da lombada, página em branco de outro tamanho, bloco de texto fora do lugar (Margens iguais). (Registro de 24/12; PARTE -60.)
+
 O "Para revisar" é a lista de páginas que o programa acha que o Kaique deve olhar. A regra e os botões foram decididos pelo Samuel em cinco rodadas na página "Quando revisar uma página" (https://claude.ai/artifact/NeCgyTotRfqsdXntn9vMUc). O plano diz o lugar: "Sem número de item: lugar sugerido pela gerente, junto da regra do 'Para revisar' (`core/analise.py`, `core/pipeline.py`)". A aparência fica com o agente de layout: "a questão das funcionalidades eu acho que é contigo, mas a questão visual é com o agente de layout, deve ser feito as funcionalidades e depois passado relatorio para ele né" (rodada 4, 08/10/2026).
 
 Os seis pedaços, como decididos (literais em [rodada 4](../../relatorios/revisar-decisoes/rodada-4/respostas-samuel.md), [pedidos da rodada 4](../../relatorios/revisar-decisoes/rodada-4/pedidos-funcionalidade.md) e [rodada 5](../../relatorios/revisar-decisoes/rodada-5/respostas-samuel.md)), e o que o ramo faz:
