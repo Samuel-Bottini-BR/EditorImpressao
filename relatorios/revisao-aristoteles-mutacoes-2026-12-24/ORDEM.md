@@ -151,3 +151,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-aristoteles-mutacoes-2026-12-24`.
 
 **Pode:** 24/12/2026 — D-1162 — texto 075a3d21f4c4 — selo b39d64c80484
+**Aberta:** 24/12/2026 07:04 — selo 6088f793ef9c
