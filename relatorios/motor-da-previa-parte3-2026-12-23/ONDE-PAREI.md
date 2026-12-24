@@ -41,8 +41,11 @@ foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-114
 - `ui/tela_conferir.py` (só o que pede e mostra miniaturas, Todas as páginas, as vizinhas e as chamadas de invalidar)
 - `ui/janela_principal.py` (só o que abre e fecha a guarda no disco)
 - `core/pipeline.py` (só para a miniatura chamar a função única; nenhuma conta de desenho muda)
-- `novo:core/paginas_guardadas.py`
-- `novo:tests/test_motor_da_previa_parte3.py`
+- `core/paginas_guardadas.py` (novo nesta parte)
+- `tests/test_motor_da_previa_parte3.py` (novo nesta parte)
+- `tests/test_graves_d649_miniatura_igual_ao_pdf.py` (só `test_d649_b`, continuação 2, D-1137)
+- `tests/test_decisoes_9b2.py` (só `test_d547_a_pagina_movida...`, continuação 2, D-1137)
+- `tests/test_livro_aberto.py` (só `test_a_grade_desenha_primeiro_as_de_perto`, continuação 2, D-1137)
 - `relatorios/motor-da-previa-parte3-2026-12-23/` (este ONDE-PAREI, `parte3.md/.html/.pdf`, `parte3/`)
 - `_tmp/` (fora do git)
 
@@ -74,6 +77,9 @@ foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-114
 - D-1096: "o magico pro foi o melhor nos dois" (Siebmacher 9 e Marial 7 no Mágico pro nos testes)
 - D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
 - D-1017: "qualquer duvida ele para e te avisa"
+- D-1137 (continuação 2): "A - Só me explica como vai funcionar essa questão de só vai carregar quando rolar."
+- D-1144 (continuação 2): "eu não quero nenhum dos dois eu , quero começar no mesmo agente sem desligar a trava"
+- D-1152 (continuação 2): "8 - eu aprovo."
 
 ## O que já está escolhido e testado aqui
 
@@ -366,6 +372,25 @@ os três acertados. Dois falharam e nenhum é desta mudança:
 - `tests/test_desentortar_conferir_de_novo.py::test_destino_do_socialismo_18_...`: "Unable to allocate 335 MiB" (o PC
   sem memória naquela hora, com outros agentes rodando); rodado sozinho logo depois, os 14 passam.
 
+### Item 8: o PDF igual ponto por ponto (24/12/2026)
+
+O código de partida (`c17c0c0d`, em `_tmp/antes`, com uma cópia da pasta `modelos`) contra o desta ponta, pelo programa
+da primeira parte (`relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py`: a imagem entregue ao escritor do
+PDF e a que ficou dentro do arquivo, de cada página) e o comparador dela (`comparar_pdf.py`):
+
+- **As 32 páginas do gabarito nas 1.184 combinações da primeira parte: 0 diferentes** (`parte3/pdf-igual-gabarito.txt`;
+  as fotografias em `parte3/pdf-gabarito-c17c0c0d.json` e `pdf-gabarito-depois.json`).
+- **700 páginas dos 12 projetos guardados no PC, numa cópia** (até 60 de cada; a ordem dizia 11, hoje são 12; o do
+  Siebmacher apontado, só na cópia, para o mesmo arquivo na pasta "duplicata", como nas partes 1 e 2): **0 diferentes**
+  (`parte3/pdf-igual-projetos.txt`).
+
+**Como chegou a 0 (escrito, não escondido):** na primeira passada, com os dois lados rodando ao mesmo tempo e outros
+agentes no PC, 5 casos do gabarito (todos do Livro de Horas, as páginas maiores) caíram por falta de memória ("Unable
+to allocate", ou "Não consegui limpar esta página", que é o mesmo erro por dentro), uns de um lado, outros do outro; e 1
+página de projeto (Siebmacher, p15) saiu diferente uma vez no "depois". Refiz esses 6 casos, um lado de cada vez: os 6
+saíram iguais (o Siebmacher p15, duas vezes de cada lado, com a mesma soma). O caminho do PDF não passa por nada que esta
+parte mudou (`_pagina_pronta` → `_desenhar_a_pagina`, iguais à partida; a peça do disco não é chamada pelo PDF).
+
 ## Pergunta respondida pelo Samuel
 
 **"Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro"** (feita em 23/12, com o print
@@ -386,3 +411,152 @@ na continuação 2 (D-1152: "8 - eu aprovo.").
 ## Perguntas para o Samuel
 
 Nenhuma.
+
+## O que foi feito
+
+A tira de miniaturas e "Todas as páginas" passaram a mostrar cada página como ela sai no PDF (a do motor, posta no lugar
+dela e diminuída uma vez), só para as páginas à vista, por trás e depois da página grande; a grade deixou de jogar fora as
+páginas além da 120ª (a causa da demora de 21/12); a página pronta fica guardada no disco e volta sem desenhar ao reabrir;
+a página anterior também é adiantada; e os três testes antigos que cobravam o jeito de antes foram acertados do jeito A.
+
+## Arquivos criados ou alterados
+
+- Programa: `core/paginas_guardadas.py` (novo: a peça única do disco), `core/pipeline.py` (a função
+  `miniatura_como_no_pdf` e comentários; nenhuma conta de desenho mudou), `ui/tarefas.py` (o pedido MINIATURA, a guarda
+  no disco na fila, as vizinhas), `ui/tela_conferir.py` (`_acertar_as_miniaturas` e o que a chama; saíram
+  `_pagina_sai_movida` e `_pagina_da_previa`), `ui/widgets/tira_miniaturas.py` (o que está à vista; sem a segunda
+  redução), `ui/widgets/todas_as_paginas.py` (só o que está à vista; a página do PDF por `pronta`),
+  `ui/janela_principal.py` (abre a pasta do disco do livro).
+- Testes: `tests/test_motor_da_previa_parte3.py` (novo, 25 testes) e os três testes antigos de D-1137.
+- Relatório e provas: este ONDE-PAREI; `parte3.md`, `parte3.html`, `parte3.pdf`; em `parte3/`: `confirmar_causa.py`,
+  `causa-confirmada-*.json`, `partida-item2.txt`, `print_do_caso.py`, `montar_print.py`, `caso-paginas-12-e-13.png`,
+  `caso/`, `vizinhas_na_escola.py`, `vizinhas-na-escola.json`, `medir_todas.py`, `tempos-todas-as-paginas.json`,
+  `medir_sem_disco.py`, `medidas/`, `testes-antigos-item3.txt`, `testes-antigos-item6.txt`,
+  `testes-antigos-item3-continuacao.txt`, `mutacoes-item3.txt`, `fotos_das_miniaturas.py`, `fotos/`, e os resultados do
+  PDF igual (`pdf-igual-*`).
+
+## Como cumpri cada uma
+
+- **D-1041, D-1043, D-1045, D-649, D-547, D-1051 (a miniatura e a grade iguais ao PDF):** a miniatura sai de
+  `core/pipeline._desenhar_a_pagina` na resolução do PDF, composta como no PDF e diminuída uma vez
+  (`miniatura_como_no_pdf`). Prova de teste: `test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[5 casos]` e
+  `..._figurinha_de_todas_as_paginas_...[4]` (ponto por ponto; falham na partida); prova de print: `parte3/fotos/` (as
+  seis páginas de teste pelo caminho delas: 0,00 tons na tira e nos dois caminhos da grade) e
+  `parte3/caso-paginas-12-e-13.png` (o caso dele: 15 e 18 tons antes, 0,00 depois).
+- **D-1046 (fica a de antes até a nova chegar):** `miniatura_como_sai` devolve o que a tira tem, mesmo de um estado
+  anterior, até a nova chegar; a primeira vez, a folha como veio.
+- **D-1048 (o PDF não muda):** o PDF nunca lê do disco (`test_d1048_o_pdf_nunca_e_feito_da_pagina_guardada_no_disco`); o
+  PDF igual ponto por ponto (seção "Testes", PDF igual).
+- **D-1053 e D-065 (guardar a página pronta, as vizinhas):** `test_tem_que_barrar_reabrir_o_livro_mostra_a_pagina_pronta_sem_desenhar`,
+  `test_d1053_depois_de_cada_mudanca_a_pagina_e_a_do_estado_novo`, os testes `test_d065_*` (peça do disco, limite, versão,
+  falhas de verdade) e `test_tem_que_barrar_d065_a_pagina_anterior_ja_esta_pronta_ao_voltar`; o desfazer que não joga
+  fora (`test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas`) continua passando.
+- **D-1125, D-1126 (só a miniatura com filtro demora mais; o antes vem dos relatórios):** item 7 (a página grande igual
+  com e sem o disco na mesma hora; a memória igual) e o filtro de velocidade do GitHub (seção "Velocidade").
+- **D-1080, D-1047, D-1078, D-1082, D-1084, D-1093, D-1122, D-1123 (não mexer nos filtros, nas limpezas, nos erros do
+  mouse, no antes do Automático, nas Margens, no Tirar o fundo):** `git diff c17c0c0d -- core/filtros.py
+  core/detectar_regioes.py core/camadas.py core/automatico.py core/margens_scantailor.py core/fundo_tirado.py` vazio; o
+  antes do "antes / depois" continua com a marca do tamanho.
+- **D-605 (nada já testado muda):** só os três testes de D-1137 mudaram; os 48 arquivos ao redor passam no PC (os dois
+  que falharam não são desta mudança: seção "Testes"); a rodada inteira do GitHub.
+- **D-1137 (os três testes do jeito A):** seção "Item 3: os três testes antigos acertados", com cada um falhando com o
+  defeito dele (`parte3/mutacoes-item3.txt`).
+- **D-1124, D-1144, D-1152, D-1017:** o mesmo agente, a mesma ordem continuada; parei na pergunta dos testes e voltei só
+  com a resposta e a ordem nova.
+
+## Testes com peça de mentira
+
+- `test_d065_disco_cheio_peca_de_mentira_so_a_logica`: finge o disco cheio (troca o `open` dos `.tmp` por um que falha
+  com "não há espaço"). Prova só a lógica em volta (devolve False, nada pela metade, o de antes inteiro). **A prova de
+  verdade do disco cheio não foi feita** (pede uma unidade pequena criada com licença de administrador): ressalva.
+- Os outros testes do disco são de verdade: arquivos estragados no disco, licença de gravar tirada pelo Windows
+  (`icacls`), atributo só de leitura.
+- Nenhuma peça de mentira substitui o nosso código.
+
+## Caminho e função
+
+| caminho | a função que desenha / decide |
+|---|---|
+| a tira, cada página à vista (abrir o livro, trocar de página, rolar, mudar de tamanho, depois de cada mudança) | `TelaConferir._acertar_as_miniaturas` → `GerenciadorPrevias.pedir_miniatura` → `_TarefaPrevia._miniatura` → `_a_pagina_pronta` (disco, ou `renderizar_pagina` → `core/pipeline._desenhar_a_pagina`) → `core/pipeline.miniatura_como_no_pdf` (`compor_como_no_pdf` + `motor_da_pagina.diminuir`) → `TiraMiniaturas.definir_como_sai` |
+| a página da vez já pronta na memória | o mesmo, com `pronta_na_memoria` (a grande de tamanho real): só `miniatura_como_no_pdf` |
+| "Todas as páginas" pelo "ver todas" e pelo menu Ver | `abrir_todas_as_paginas` → `TodasAsPaginas.mostrar(..., pronta=miniatura_como_sai)`: a mesma imagem da tira; a folha como veio só enquanto ela não chega (`_pedir_o_que_esta_a_vista`, só o que está à vista) |
+| "Todas as páginas" pelo "escolher páginas..." do Automático, "só as que precisam de atenção", a volta de uma ação nas escolhidas | o mesmo (`abrir_para_escolher` → `abrir_todas_as_paginas`) |
+| a página em branco posta à mão | `_miniatura_branca` (branca, D-623) |
+| a tira do Dividir (folhas) | a folha como veio (D-1051); as miniaturas do motor saem da fila |
+| o livro aberto pela tela inicial | `TodasAsPaginas` sem `pronta`: a folha como veio (D-1051), só o que está à vista |
+| a página grande | `GerenciadorPrevias.pegar` → `_TarefaPrevia` → `_a_pagina_pronta` (disco ou motor) |
+| as vizinhas | `GerenciadorPrevias.pre_carregar`: a seguinte, a anterior, as outras seguintes |
+| o PDF | `processar` → `_pagina_pronta` → `_desenhar_a_pagina` (nunca o disco) |
+| ler e gravar no disco | só `core/paginas_guardadas.ler` / `gravar` (quem chama: só `_TarefaPrevia._a_pagina_pronta` e `run`) |
+
+## Máquina ou olho
+
+- **Máquina:** os testes (PC e GitHub), as mutações, o PDF igual ponto por ponto, as medidas de tempo e memória, a
+  diferença das fotos (0,00 em todas).
+- **Olho:** as fotos de `parte3/fotos/` e `parte3/caso-paginas-12-e-13.png`, abertas uma por uma (seção "Páginas em que
+  foi conferido"). O Samuel confere a olho no teste dele, com o mouse (D-1072): ninguém clicou com o mouse de verdade.
+
+## Ressalvas
+
+1. **Uma miniatura que está sendo desenhada não para no meio do filtro.** Se a pessoa clica numa página nesse instante, a
+   página grande começa na hora no segundo fio, mas divide a máquina com a miniatura por alguns segundos. As miniaturas
+   só começam com nada mais andando, uma por vez.
+2. **O disco cheio de verdade não foi provado** (pede licença de administrador); só a lógica, com peça de mentira.
+3. **A medida da página grande** (item 7) foi feita com o PC carregado por outros agentes: os números saíram 30 a 50%
+   acima dos de 12/12, e iguais com e sem esta mudança na mesma hora. Ela roda com a janela escondida, sem miniaturas: o
+   efeito das miniaturas na página grande é a ressalva 1. O filtro do GitHub também não exercita as miniaturas.
+4. **Com as "Margens iguais"**, a miniatura usa a conta das margens da tela, como os outros lugares (o conserto das
+   Margens tem ordem própria, D-1093). No Siebmacher 9 saiu igual ao PDF (0,00 tons).
+5. **Ao reabrir um livro grande, as figurinhas vêm do disco**, mas cada uma ainda lê a página inteira e a diminui (cerca
+   de um quarto de segundo cada): as 49 à vista do "Na escola de Jesus" levaram 11 a 16 s.
+6. **A "explicação de como vai funcionar o carregar quando rolar"** que o Samuel pediu na D-1137 ficou com a gerente; o
+   comportamento está em "Como fica para quem usa e no livro".
+
+## Velocidade
+
+**Filtro de velocidade do GitHub, rodada 51530132892** (antes `c17c0c0d`, depois `37506ff3`, a mesma máquina,
+alternados): (em andamento; o veredito entra aqui ao terminar).
+
+O que se mediu no PC está no item 7: a página grande igual com e sem o disco e a anterior na mesma hora; a memória igual
+(2.678 MB); "Todas as páginas" termina (antes não terminava).
+
+## Ideias e bugs
+
+- **Bug (23/12/2026), não impede, de antes desta mudança:** `tests/test_decisoes_desinstalar_pasta.py` (5 testes) falha
+  no PC do Samuel ("o comando cita o disco C:"), também no código de partida `c17c0c0d`: a pasta temporária do PC fica no
+  C:. No GitHub passa. Saída em `parte3/testes-antigos-item3-continuacao.txt`.
+- **Ideia:** guardar no disco também a miniatura pronta (pequena), para o "ver todas" do livro reaberto aparecer na hora
+  em vez de ler a página inteira de cada uma (ressalva 5).
+- **Ideia:** o "carregar quando rolar" da grade podia passar para a frente da fila as da tela quando a pessoa rola só um
+  pouco (tentado e desfeito nesta entrega: não era pedido e quase não acontece).
+
+## O print que prova
+
+- `parte3/caso-paginas-12-e-13.png`: o caso dele, "Na escola de Jesus" (cópia), Mágico pro nas páginas 12 e 13,
+  "Todas as páginas" pelo "escolher páginas...": faixa azul a versão de teste de hoje (sem o filtro; 15 e 18 tons de
+  diferença para o PDF), verde com esta mudança (0,00), cinza o PDF. Programa de verdade, escondido.
+- `parte3/fotos/<página>-miniaturas.png`: as seis páginas de teste, cada uma pelo caminho dela, a tira e "Todas as
+  páginas" pelos dois caminhos ao lado do PDF (0,00 em todas).
+
+## Páginas em que foi conferido
+
+As seis páginas da ordem, cada uma num livro só dela, aberto do zero, pelo caminho do `gabarito/lista.json` (o Siebmacher
+9 e o Marial 7 pelo da segunda parte, Mágico pro, D-1096), pelo Automático e "Rodar". Todas deviam ficar **iguais no
+PDF** e a miniatura passar a ser a do PDF. Abri as 7 imagens, uma por uma:
+
+| foto | o que vi |
+|---|---|
+| palatino_p066-miniaturas | a página no Preto e branco (a moldura de ornamentos, "Domine dominus..."), endireitada e cortada; a tira e as duas figurinhas iguais ao PDF (0,00) |
+| palatino_p067-miniaturas | Preto e branco, a capitular "M" respeitada; iguais (0,00) |
+| siebmacher_p009-miniaturas | a página deitada (o livro é de folhas largas), Mágico pro, com as margens iguais em volta e a beirada preta do livro à direita e embaixo (já sai assim no PDF); iguais (0,00) |
+| marial_p007-miniaturas | "Approvaçoens" no Mágico pro, com as manchas de água marrons; iguais (0,00) |
+| escola_p035-miniaturas | a gravura colorida do anjo no alto e o texto; Mágico pro; iguais (0,00) |
+| graduale_p221-miniaturas | a pauta de canto no Preto e branco, a sobra fina da beirada à esquerda (já no PDF); iguais (0,00) |
+| caso-paginas-12-e-13 | ver acima: antes sem o filtro, depois igual ao PDF |
+
+## Commit
+
+Os commits da terceira parte (todos com push): no ramo `motor-da-previa-parte3-2026-12-23`: `dc8761e8` (item 1),
+`2e3bb135` (item 2), `96bab2a6` e `57193572` (item 3, até a pergunta), `326c76b4` (item 4), `6a88ddf2` (item 5),
+`976dd048` (item 6), `ac376f71` (item 7); neste ramo (`motor-da-previa-parte3-continuacao2-2026-12-24`): `55148422`,
+`365784a3` e `37506ff3` (item 3, os três testes), e os do item 8 (as fotos `a4caa459`, o PDF igual e a entrega).
