@@ -149,3 +149,5 @@ Curta: a gerente abre uma amostra dos prints e leva ao Samuel.
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos três formatos; as notas para a skill dos revisores;
 "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo
 `revisao-aristoteles-mutacoes-2026-12-24`.
+
+**Pode:** 24/12/2026 — D-1162 — texto 075a3d21f4c4 — selo b39d64c80484
