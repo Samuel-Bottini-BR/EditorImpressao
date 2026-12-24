@@ -145,3 +145,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-obres-vol3-2026-12-24`.
 
 **Pode:** 24/12/2026 — D-1154 — texto 82ea1e460a02 — selo 52def6952945
+**Aberta:** 24/12/2026 04:40 — selo 55a89ca4826d
