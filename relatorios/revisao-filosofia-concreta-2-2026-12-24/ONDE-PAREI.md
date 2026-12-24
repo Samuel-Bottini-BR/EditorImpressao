@@ -1,0 +1,96 @@
+# ONDE-PAREI — Revisão do "Filosofia Concreta, tomo 2"
+
+Ordem: `relatorios/revisao-filosofia-concreta-2-2026-12-24/ORDEM.md` (na pasta principal; aberta em 24/12/2026 06:12).
+Cópia: `D:\programas\EditorImpressao\.claude\worktrees\revisao-filosofia-concreta-2`, ramo
+`revisao-filosofia-concreta-2-2026-12-24`, partindo de `af1a9609`.
+
+## Onde estou agora
+
+Item 1 em andamento. Leitura obrigatória feita: pesquisador.md, CLAUDE.md, memoria/INDICE.md, a skill revisar-livros, a
+ordem inteira e o Guia de leitura (a ordem da edição de 23/12; a ordem e o relatório da primeira revisão, de 22/12; as skills
+editar-livros, conferir-testes-visuais e perguntar-ao-samuel; as notas e os erros dos revisores dos tomos 1 e 3).
+
+Ressalva de leitura: para achar o caminho do original, li a linha deste livro no `registro_edicao.csv` logo no começo (a ordem
+manda tirar dali o caminho de origem). Vi ali o que quem editou diz; não uso isso como prova, só comparo no fim.
+
+## Plano (copiado da ordem, com os mesmos números)
+
+1. [ ] **Olhar as 212 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
+   páginas.
+2. [ ] **As notas para a skill dos revisores**, nos três formatos.
+3. [ ] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
+   formulário da entrega.
+
+## Arquivos que vou mexer
+
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/ONDE-PAREI.md`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/prints/`
+- `relatorios/revisao-filosofia-concreta-2-2026-12-24/programas/`
+
+Imagens de trabalho (as comparações lado a lado, fora do git):
+`C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\fc2\`.
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto, um de cada vez).
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores começarem
+  anotar as coisas como fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar livros, o mesmo
+  esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas
+  mesmo"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando."
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097): livro que se imprime sem perder conteúdo nem legibilidade.
+- Margens sim, cadernos não (D-1111); os avisos de tomo, volume e partes faltando (D-1106).
+- Um revisor por livro, e a gerente anota os tokens de cada um (D-1135, D-1162).
+- Nenhum teste do programa é tocado: esta tarefa só lê o livro.
+
+## Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa mudou, e o livro em `D:\Livros para imprimir\` só é lido. O
+Samuel recebe a lista dos erros achados neste livro, cada um com o print da página editada ao lado da original.
+
+## As páginas olhadas (item 1)
+
+Regra: a página N do PDF é a metade N+1 do scan (folha (N+2)÷2; esquerda quando N+1 é ímpar), porque só a metade em branco
+da folha 1 saiu. Número impresso = página do PDF + 6 (conferido no cabeçalho de cada página olhada). Imagens a 85 pontos
+por polegada, original (metade do scan) à esquerda, editado à direita, na mesma escala.
+
+Medida antes de olhar (`programas/margens_de_tinta.py`): nas páginas cheias, a primeira tinta (o cabeçalho) fica a ~7 mm
+do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe do alto que isso.
+
+- 1 certa (meia folha de rosto "FILOSOFIA CONCRETA"; o título ficou no meio da página, no scan um pouco mais baixo; nada perdido)
+- 2 certa (Obras do autor, p. 8)
+- 3 certa (índice; o bloco ficou no meio da página, no scan um pouco mais baixo; nada perdido)
+- 4 certa (verso em branco no scan, deixado em branco)
+- 5 **ERRO 2** (abertura "O Ser Infinito", p. 11): o bloco subiu (título mais alto, última linha 2,4 cm acima do pé)
+- 6 a 15 certas (p. 12 a 21)
+- 16 **ERRO 1, muito leve** (p. 22, um pouco curta: o cabeçalho 3 mm mais baixo, 9,9 mm do alto)
+- 17 **ERRO 2** (abertura "Outras demonstrações da existência do Ser Supremo", p. 23)
+- 18 e 19 certas (p. 24 e 25; na 25 a nota de rodapé fica no pé, como no scan)
+- 20 **ERRO 2** (abertura "Comentários à demonstração", p. 26)
+- 21 a 30 certas
+- 31 **ERRO 1** (p. 37, fim de capítulo): o cabeçalho desceu ~2,3 cm (30,5 mm do alto)
+- 32 certa (verso em branco no scan, deixado em branco)
+- 33 **ERRO 2** (abertura "Argumento de Tomás de Aquino sôbre o ser necessário", p. 39)
+- 34 a 36 certas
+- 37 **ERRO 1, leve** (p. 43, quase cheia: o cabeçalho ~4 mm mais baixo, 11,4 mm do alto)
+- 38 certa (verso em branco no scan, deixado em branco)
+- 39 **ERRO 2** (abertura "As demonstrações a simultaneo e a concomitante", p. 45)
+- 40 a 45 certas
+- 46 **ERRO 1** (p. 52, fim de capítulo): o cabeçalho desceu ~2,7 cm (34,3 mm do alto)
+- 47 **ERRO 2** (abertura "Comentários sôbre a prova de Santo Anselmo", p. 53)
+- 48 a 51 certas
+- 52 **ERRO 1** (p. 58, fim de capítulo): o cabeçalho desceu ~2,2 cm (29,0 mm do alto)
+- 53 **ERRO 2** (abertura "A via existencialista", p. 59)
+- 54 **ERRO 1** (p. 60, fim de capítulo): o cabeçalho desceu ~2,9 cm (36,1 mm do alto)
+
+(continua: olhadas 54 de 212)
