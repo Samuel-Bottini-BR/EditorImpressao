@@ -79,3 +79,10 @@ pasta, com o livro.
 - Um volume das Obres (288 páginas, fundo separado): cada PDF leva 12 a 13 minutos e 290 MB; com os três jeitos de
   cortar, uns 45 minutos de máquina (diário, Obres vol. 3).
 - Um livro de duas páginas por folha (100 a 120 folhas): o Automático leva ~1 minuto e cada PDF ~1 minuto.
+
+## 7. Antes de editar: o tamanho que o PDF declara
+
+- **Medir o tamanho da página e os pontos da imagem antes de editar** (`fitz`: `page.rect` e `get_images`). Três livros
+  em latim do LuraDocument dizem ter página de 4,8 × 6,8 cm (De laudibus, Contemplationes) ou 7,5 × 10,6 cm (Ars
+  magna); o programa refaz a página com 300 pontos por polegada desse tamanho e o PDF sai com metade dos pontos da
+  imagem, e as Margens iguais ficam desproporcionais (diário, De laudibus). Livro assim: parar e perguntar.
