@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: volume I inteiro (230) e volume II p. 1 a 65 olhadas (folhas 2 a 149 do scan).
+Item 1 em andamento: volume I inteiro (230) e volume II p. 1 a 129 olhadas (folhas 2 a 181 do scan).
 
 ## Plano (copiado da ordem)
 
@@ -357,3 +357,67 @@ p.62 (66): certa; quase limpa
 p.63 (67): certa; tracinho à esquerda, fio à direita
 p.64 (68): certa; risco em cima, fio à direita
 p.65 (69): certa; tracinhos à esquerda, fio fino à direita
+p.66 (70) curta: certa; fio à esquerda e à direita
+p.67 (71) Cap V: certa; tracinhos à esquerda
+p.68 (72): certa; risco em cima, fio à esquerda
+p.69 (73): certa; tracinhos à esquerda
+p.70 (74): certa; risco em cima e fio à esquerda (em L)
+p.71 (75): certa; tracinhos e fio à esquerda
+p.72 (76): certa; fio fino à esquerda
+p.73 (77): certa; tracinho à esquerda, fio fino à direita em cima
+p.74 (78): certa; fio pontilhado à direita
+p.75 (79): certa; tracinho à esquerda
+p.76 (80) curta: certa; fio à direita
+p.77 (81) Cap VI: certa; tracinho à esquerda
+p.78 (82): certa; fio à direita em pedaços
+p.79 (83): certa; tracinho à direita
+p.80 (84): certa; fio à esquerda
+p.81 (85): certa; quase limpa
+p.82 (86): certa; fio fino à esquerda e à direita
+p.83 (87): certa; fio fino à direita
+p.84 (88): certa; risco em cima, fio à esquerda
+p.85 (89): certa; tracinhos à esquerda
+p.86 (90): certa; fio à esquerda
+p.87 (91): certa; fio à esquerda em cima
+p.88 (92): certa; fio à esquerda e à direita
+p.89 (93): certa; fio fino à esquerda
+p.90 (94): certa; fio fino à esquerda
+p.91 (95): certa; fio à direita
+p.92 (96): certa; fio fino à esquerda, fio à direita
+p.93 (97): certa; fio fino à direita
+p.94 (98): certa; fio à direita
+p.95 (99): certa; fio grosso à direita
+p.96 (100): certa; fio fino à esquerda
+p.97 (101): certa; fio fino à direita
+p.98 (102): certa; fio à esquerda
+p.99 (103): certa; tracinhos à direita
+p.100 (104): certa; fio à esquerda
+p.101 (105): certa; tracinhos à esquerda
+p.102 (106): certa; fio à esquerda
+p.103 (107) curta: certa; tracinhos à esquerda; número da página no nível da 106
+p.104 branca: certa
+p.105 (109) Cap VII: certa; fio à direita, L embaixo à esquerda; o pé fica ~1 cm acima do das páginas cheias (medir)
+p.106 (110): certa; fio à esquerda, fio à direita em cima
+p.107 (111): certa; tracinhos
+p.108 (112): certa; quase limpa
+p.109 (113): certa; fio à direita
+p.110 (114): certa; risco embaixo à esquerda (5 cm), fio à esquerda
+p.111 (115): certa; tracinho à direita
+p.112 (116): certa; tracinhos à esquerda
+p.113 (117): certa; tracinhos à esquerda
+p.114 (118): certa; fio fino à esquerda e à direita
+p.115 (119): certa; fio fino à direita
+p.116 (120): certa; fio à esquerda
+p.117 (121): certa; fio à esquerda em pedaços
+p.118 (122): certa; fio fino à esquerda
+p.119 (123): certa; tracinho à esquerda
+p.120 (124): certa; fio à esquerda
+p.121 (125) curta: certa; tracinho à esquerda; número da página no nível da 124
+p.122 branca: ERRO página de outro tamanho (143,4 x 194,0 mm em vez de 138,7 x 198,2: mais larga e mais baixa)
+p.123 (127) Cap VIII: certa; fio à direita
+p.124 (128): certa; risco em cima, fio à direita
+p.125 (129): certa; fio à direita em cima e fino
+p.126 (130): certa; tracinhos à esquerda
+p.127 (131): certa; fio à direita
+p.128 (132): certa; risco em cima e fio à esquerda (em L)
+p.129 (133): certa; tracinhos à direita
