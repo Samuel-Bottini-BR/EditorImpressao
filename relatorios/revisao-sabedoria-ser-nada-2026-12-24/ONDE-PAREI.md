@@ -6,7 +6,7 @@ Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s
 
 ## Situação
 
-Item 1 em andamento: volume I inteiro (230) e volume II p. 1 a 129 olhadas (folhas 2 a 181 do scan).
+Item 1 em andamento: volume I inteiro (230) e volume II p. 1 a 161 olhadas (folhas 2 a 197 do scan).
 
 ## Plano (copiado da ordem)
 
@@ -421,3 +421,35 @@ p.126 (130): certa; tracinhos à esquerda
 p.127 (131): certa; fio à direita
 p.128 (132): certa; risco em cima e fio à esquerda (em L)
 p.129 (133): certa; tracinhos à direita
+p.130 (134): certa; fio fino à esquerda
+p.131 (135): certa; fio à direita
+p.132 (136): certa; fio à esquerda
+p.133 (137): certa; tracinhos à esquerda
+p.134 (138) curta: certa; risco em cima e fio à esquerda (em L); número da página no nível da 139
+p.135 (139) Cap IX: certa; risco em cima à direita, tracinhos à direita
+p.136 (140): certa; fio fino à esquerda, fio à direita em pedaços
+p.137 (141): certa; quase limpa
+p.138 (142): certa; fio à esquerda
+p.139 (143): certa; quase limpa
+p.140 (144): certa; risco em cima, fio à direita
+p.141 (145): certa; fio à esquerda
+p.142 (146): certa; risco em cima e fio à esquerda (em L)
+p.143 (147): certa (o quadro da analogia inteiro); fio à esquerda, risco embaixo
+p.144 (148): certa; fio à esquerda
+p.145 (149): certa; fio fino à direita
+p.146 (150): certa; fio fino à esquerda
+p.147 (151): certa; fio fino à direita
+p.148 (152): certa; fio duplo em L no canto de cima à esquerda
+p.149 (153): certa; risco GROSSO em cima à direita (6 cm, a beirada da folha no scan), fio fino à direita; não cobre texto
+p.150 (154): certa; fio duplo à esquerda
+p.151 (155): certa; tracinhos à esquerda
+p.152 (156): certa; fio duplo à esquerda
+p.153 (157): certa; risco GROSSO em cima à direita (beirada da folha no scan), fio à direita; não cobre texto
+p.154 (158): certa; fio à direita em pedaços
+p.155 (159): certa; tracinhos à direita
+p.156 (160): certa; fio grosso à direita
+p.157 (161): certa; fio à esquerda
+p.158 (162) curta: certa; tracinhos à direita; número da página no nível da 163
+p.159 (163) Cap X: certa; tracinhos à esquerda
+p.160 (164): certa; fio fino à esquerda
+p.161 (165): certa; quase limpa
