@@ -115,4 +115,19 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 - 101 **ERRO 2** (abertura "Os possíveis e o ser", p. 107)
 - 102 a 108 certas (p. 108 a 114)
 
-(continua: olhadas 108 de 212)
+- 109 a 111 certas
+- 112 **ERRO 1** (p. 118, fim de capítulo): o cabeçalho desceu ~1,9 cm (26,4 mm do alto)
+- 113 **ERRO 2** (abertura "Comentários à tese", p. 119)
+- 114 a 125 certas (p. 120 a 131; as p. 129 a 131 são os "Corolários", em itálico, como no scan)
+- 126 certa (p. 132, curta mas com a nota de rodapé no pé, como no scan: cabeçalho no alto e nota no pé)
+- 127 **ERRO 2** (abertura "Da criação (teses propedêuticas)", p. 133)
+- 128 a 131 certas
+- 132 **ERRO 1** (p. 138, fim de capítulo): o cabeçalho desceu ~2,4 cm (31,5 mm do alto)
+- 133 **ERRO 2** (abertura "Dos modos", p. 139)
+- 134 a 138 certas
+- 139 **ERRO 1** (p. 145, fim de capítulo): o cabeçalho desceu ~1,3 cm (20,1 mm do alto)
+- 140 certa (verso em branco no scan, deixado em branco)
+- 141 **ERRO 2** (abertura "Da operação criadora", p. 147)
+- 142 a 150 certas (p. 148 a 156)
+
+(continua: olhadas 150 de 212)
