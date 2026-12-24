@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que os três livros em latim saem com metade da qualidade</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Por que os três livros em latim saem com metade da qualidade</h1>
+<p>Investigação de 24/12/2026, feita por um conferente que não editou os livros. Nada do programa nem dos livros foi mudado.</p>
+<h2>A resposta</h2>
+<ul>
+<li><strong>Não foi erro de quem editou.</strong> O agente fez os passos da receita, e o que ele mediu está certo. Refiz o livro do jeito dele e também com o Automático de fábrica, sem mudar nada: os dois saem com a mesma metade.</li>
+<li><strong>A causa começa no arquivo.</strong> Esses PDFs dizem que a página tem 4,8 cm de largura (o "De laudibus" e o "Contemplationes") ou 7,5 cm (o "Ars magna"). Os livros de verdade são grandes: os dois primeiros são fólios, perto de 29 cm de altura. Quem mandou as fotos ao Internet Archive não informou a resolução, e o conversor de lá inventou um tamanho de página minúsculo.</li>
+<li><strong>O programa piora o que veio errado.</strong> Ele refaz toda página com 300 pontos por polegada <strong>do tamanho que o arquivo diz</strong>. Em 4,8 cm isso dá 567 pontos de largura, e a foto tem 1134. O programa joga fora metade dos pontos, e as "Margens iguais" (1 cm de cada lado) ficam enormes perto de um texto de 4,8 cm.</li>
+<li><strong>Por que nunca tinha acontecido:</strong> a regra é a mesma desde o começo do programa (julho). Nos outros livros, o arquivo diz o tamanho certo, e 300 pontos por polegada no tamanho real é a qualidade normal de impressão. Por isso a perda não aparecia.</li>
+<li><strong>É defeito do programa?</strong> É uma capacidade que falta: o programa já mede quantos pontos a foto tem, mas não usa essa medida para refazer a página, nem avisa quando o tamanho que o arquivo diz é impossível. O aviso "qualidade baixa" do "Para revisar" só aparece com menos de 150 pontos por polegada; aqui ele mede 600 e fica quieto.</li>
+</ul>
+<h2>A prova</h2>
+<p>O livro: "De laudibus B. Mariae Virginis", página 40. Abri a cópia no programa escondido, respondi "Sim, tirar o fundo" e rodei o Automático: do jeito do agente (endireitar, cortar seguindo o conteúdo, Tirar o fundo, Margens iguais) e do jeito de fábrica (endireitar, corte de sempre, Original). Depois processei o PDF inteiro.</p>
+<p><img alt="A mesma linha da página 40, ampliada igual. Azul: o arquivo original. Laranja: os dois PDFs do programa, com as letras em degraus e mais borradas. Verde: o que sairia se o programa usasse os pontos da foto." src="provas/linha-p040.png" /></p>
+<p>A faixa verde é uma simulação: a mesma parte do programa que faz a página do PDF, pedindo 600 pontos por polegada em vez de 300. O programa não foi mudado. Ela mostra que a letra ficaria como no original.</p>
+<p><img alt="A página inteira, na mesma escala: à esquerda o original (o arquivo diz 4,8 x 6,8 cm); à direita o PDF do programa (6,8 x 7,6 cm), com 1 cm de margem num texto de 4,8 cm." src="provas/pagina-inteira-p040.png" /></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>o que o arquivo diz</th>
+<th>pontos na largura do texto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>o arquivo original</td>
+<td>página de 4,8 x 6,8 cm</td>
+<td>1134</td>
+</tr>
+<tr>
+<td>PDF do programa, do jeito do agente</td>
+<td>página de 6,8 x 7,6 cm (com as margens)</td>
+<td>567</td>
+</tr>
+<tr>
+<td>PDF do programa, Automático de fábrica</td>
+<td>página de uns 4,1 x 5,4 cm (cortada)</td>
+<td>a metade, igual</td>
+</tr>
+</tbody>
+</table>
+<h2>Outros livros com o mesmo problema</h2>
+<p>Medi os 208 arquivos da planilha. <strong>Oito livros do Lúlio</strong> dizem ter a página minúscula e saem com metade dos pontos:</p>
+<ul>
+<li>De laudibus B. Mariae Virginis (4,8 x 6,8 cm)</li>
+<li>Contemplationes, primeiro volume (4,8 x 6,8 cm)</li>
+<li>Ars magna generalis et ultima (7,5 x 10,6 cm)</li>
+<li>Ars inventiva veritatis, com a Tabula generalis (5,0 x 6,8 cm)</li>
+<li>Testamentum, a arte química (4,1 x 6,8 cm)</li>
+<li>Arbor scientiae, uma das cópias (7,6 x 10,6 cm)</li>
+<li>Articuli fidei sacrosanctae (7,3 x 11,0 cm)</li>
+<li>Opusculum de auditu kabbalistico, uma das edições (7,6 x 10,9 cm)</li>
+</ul>
+<p>Os seis primeiros vieram do mesmo conversor do Internet Archive e têm o mesmo sinal do tamanho inventado. Os dois últimos vieram do Google Books e podem ser livros pequenos de verdade; só o catálogo diz. Nenhum livro do Mário tem esse problema.</p>
+<p>Nos outros livros do Lúlio (as "Obres", por exemplo), o programa também guarda menos pontos que a foto, mas o tamanho é o do livro, e 300 pontos por polegada no tamanho real não perde nada que se veja na impressão.</p>
+<h2>Um limite que vale em qualquer escolha</h2>
+<p>A foto do "De laudibus" já é modesta para um livro tão grande: no tamanho real, uns 140 pontos por polegada. Mesmo com o conserto, a letra sai no máximo tão nítida quanto a foto. Pode existir um scan melhor na Biblioteca da Universidade de Sevilha, de onde veio o livro; não conferi.</p>
+<h2>O que você escolhe</h2>
+<p>O que fazer com esses oito livros, e com o programa:</p>
+<ol>
+<li><strong>Consertar o programa para entender o tamanho de verdade (sugestão).</strong> Quando o tamanho que o arquivo diz é impossível para a foto, o programa usa um tamanho de livro de verdade. A letra fica com todos os pontos da foto e as Margens iguais ficam na proporção certa. É coisa nova no processamento: passa pelo plano e pelo seu "sim" antes. Nos livros de tamanho certo, nada do que já funciona muda.</li>
+<li><strong>Consertar só a perda de pontos.</strong> O programa nunca refaz a página com menos pontos que a foto. A letra fica como no original, mas as margens continuam desproporcionais nesses oito livros. Os PDFs de quase todos os livros do Lúlio ficam maiores (mais pontos), com a mesma aparência.</li>
+<li><strong>Sem mexer no programa: corrigir o tamanho numa cópia de cada um dos oito arquivos</strong> antes de editar (só o número do tamanho da página muda; a foto fica igual). O programa trabalha normal. É um passo à mão para cada livro, só na nossa edição; o Kaique não teria isso no programa dele.</li>
+<li><strong>Editar assim mesmo</strong>, com metade dos pontos e as margens grandes.</li>
+<li><strong>Só comentário.</strong></li>
+</ol>
+<p>Situação de agora: só investigado. Nada mudou no programa nem nos livros. Os três livros em latim continuam parados, esperando esta escolha.</p>
+<h2>Para consulta</h2>
+<ul>
+<li>A regra mora num lugar só do programa (a resolução do PDF, 300, no projeto). Todos os caminhos (a página do PDF, a prévia, o "Tirar o fundo", as Margens iguais) seguem a mesma regra; não há conta repetida.</li>
+<li>O caminho de cada medida, os programas usados e a lista completa estão no ONDE-PAREI desta investigação.</li>
+<li>Fontes lidas: os metadados dos três itens no Internet Archive (archive.org/details/A3360222, A3360221 e bub_gb_rG_yINh8V1gC), que dão o formato "fol." e mostram que a resolução não foi informada.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 02:39</p>
+</body>
+</html>

@@ -13,7 +13,7 @@ nem em `D:\Livros para imprimir\`.
 2. [x] Achar no programa onde a página é refeita e com quantos pontos; todos os lugares que decidem isso.
 3. [x] Refazer o De laudibus pelo caminho inteiro do programa; e do jeito do agente da edição; medir; print lado a lado.
 4. [x] Procurar no acervo da planilha outros livros com o tamanho declarado fora do normal.
-5. [ ] O relatório `qualidade` nos três formatos e o formulário da entrega.
+5. [x] O relatório `qualidade` nos três formatos e o formulário da entrega.
 
 ## Arquivos que vou mexer
 
@@ -73,7 +73,7 @@ resolução anotada, supôs 600 pontos por polegada e escreveu uma página de 4,
 polegada. Ou seja, **o arquivo diz um tamanho 4 a 6 vezes menor que o livro**. Nos outros dois livros o tamanho declarado
 é o de um livro de verdade.
 
-### Item 2 — Onde o programa refaz a página, e com quantos pontos (24/12, 02:25)
+### Item 2 — Onde o programa refaz a página, e com quantos pontos (24/12, 02:12)
 
 Lido no código da partida (`266c7bea`), sem mudar nada.
 
@@ -108,7 +108,7 @@ dos 1134 da imagem. **Gaveta (minha leitura, quem decide é o Samuel): capacidad
 de lidar com um PDF que declara o tamanho errado da página; já mede os pontos de verdade, mas não usa isso para refazer
 a página. Também lembra o tipo 6 da lista de gambiarras (um número fixo, 300, que não sai da própria página).
 
-### Item 3 — O De laudibus refeito pelo programa, de dois jeitos (24/12, 03:00)
+### Item 3 — O De laudibus refeito pelo programa, de dois jeitos (24/12, 02:31)
 
 **Como rodei** (programa da minha cópia, código igual ao da cópia do agente da edição: `git diff 21323552 266c7bea --
 core ui` vazio): `programas/piloto.py` (feito a partir do piloto do agente, só com as pastas trocadas), janela escondida
@@ -169,7 +169,7 @@ do PDF (`pipeline.renderizar_pagina`) chamada pelo meu programa `comparar_linha.
 300, a partir do projeto do caminho 2, numa pasta de dados separada. O código não mudou. Serve só para mostrar o que a
 página teria se o programa usasse os pontos da imagem: a letra fica como no original.
 
-### Item 4 — Os outros livros da planilha (24/12, 03:20)
+### Item 4 — Os outros livros da planilha (24/12, 02:38)
 
 Medidos os 208 caminhos da planilha (só leitura, direto no acervo, 5 páginas de cada: a primeira, 1/4, metade, 3/4, a
 última), com `programas/varrer_planilha.py`; números em `provas/varredura_da_planilha.json`. Nenhum deu erro ao abrir.
@@ -197,3 +197,136 @@ tamanho declarado (400, 500 ou 600), e o programa reduz para 300. Quando o taman
 12–17 × 21–28 cm), 300 no tamanho real é a qualidade normal de impressão: não se nota. No Mário, só 2 de 91 passam de 300
 (a "Sabedoria do ser e do nada", 347). **Por isso "nunca tinha acontecido":** a perda sempre existiu, mas só aparece
 quando o arquivo diz um tamanho muito menor que o do livro.
+
+### Item 5 — O relatório (24/12, 02:40)
+
+`qualidade.md`, `qualidade.html` e `qualidade.pdf` gravados com `relatorio.gravar`. O PDF abre: 3 páginas, olhadas uma
+por uma (o texto, as duas imagens e a tabela no lugar).
+
+---
+
+# A entrega
+
+## A causa, a regra e todos os caminhos
+
+- **Por que acontece:** o programa refaz cada página com 300 pontos por polegada do tamanho que o PDF **declara**. Os
+  arquivos do LuraDocument (Internet Archive) declaram um tamanho inventado, 4 a 6 vezes menor que o livro (a resolução
+  não foi informada no envio; o conversor supôs 600). Resultado: metade dos pontos da foto, e Margens iguais em
+  milímetros desproporcionais.
+- **A regra:** `modelos.py::Projeto.qualidade_dpi = 300`, usada por `core/pdf_io.py::pagina_para_array` e por
+  `core/camadas.py::tirar_fundo` → `_tamanho_de_saida`; a página é gravada por `pdf_io.EscritorPDF.escrever_imagem` com
+  o mesmo número.
+- **Todos os caminhos:** a tabela do item 2 (PDF, todas as prévias, "Tirar o fundo", Margens iguais, Mover, análise a
+  150, miniaturas a 25, montar para imprimir). Todos seguem o tamanho declarado; nenhum tem conta própria de resolução.
+- **Gaveta (minha leitura):** capacidade que falta (não é gambiarra de conta repetida; lembra o tipo 6, número fixo).
+
+## O que pode falhar e o que o programa faz
+
+Não se aplica: investigação; nada do programa foi escrito nem mudado.
+
+## Cada proteção e o teste que falha sem ela
+
+Não se aplica: investigação sem código do programa.
+
+## De onde vem cada dado que a conferência usa
+
+- Tamanho declarado e pontos da imagem: lidos por mim, com o PyMuPDF, nas cópias dos livros e nos 208 caminhos da
+  planilha (só leitura) — `programas/medir_pdf.py`, `programas/varrer_planilha.py`; números em `provas/*.json`.
+- Os dois PDFs refeitos: gerados por mim, com o programa da minha cópia, escondido (item 3); medidos pelo mesmo
+  `medir_pdf.py`.
+- O formato de verdade dos livros e a falta da resolução: metadados do Internet Archive (`archive.org/metadata/A3360222`,
+  `A3360221`, `bub_gb_rG_yINh8V1gC`), lidos em 24/12.
+- Nada do diário nem do ONDE-PAREI do agente da edição foi usado como prova: só as escolhas dele (para refazer) e o que
+  ele afirmou (para conferir).
+
+## O que li da peça de fora e onde
+
+- **PyMuPDF** (`fitz`): `page.rect` é o tamanho da página em 1/72 de polegada (a MediaBox/CropBox, sem olhar as
+  imagens); `get_pixmap(matrix=Matrix(z, z))` desenha com `z × rect` pontos — é por isso que a conta do programa depende
+  só do tamanho declarado (lido no código do programa, `pdf_io.py` l. 143–184, e confirmado pelas medidas).
+- **Internet Archive:** a página de metadados de cada item e o `_scandata.xml` ("origWidth"/"origHeight"; sem "ppi").
+
+## O que foi feito
+
+Medi os três livros e dois que saíram bem, li o código que decide os pontos da página, refiz o De laudibus pelo programa
+de dois jeitos (o do agente e o de fábrica), montei os prints e medi os 208 arquivos da planilha. Conclusão: não foi erro
+de quem editou; o arquivo declara um tamanho errado, e o programa, que refaz a página pelo tamanho declarado, joga fora
+metade dos pontos.
+
+## Arquivos criados ou alterados
+
+Todos novos, dentro de `relatorios/investigacao-latim-qualidade-2026-12-24/`:
+- `ONDE-PAREI.md`, `qualidade.md`, `qualidade.html`, `qualidade.pdf`
+- `programas/`: `medir_pdf.py`, `varrer_planilha.py`, `piloto.py`, `pedir.py`, `comparar_linha.py`, `pagina_inteira.py`,
+  `pedidos/*.py` (16 pedidos ao piloto)
+- `provas/`: `linha-p040.png`, `linha-p040-{original,pdf-editor,pdf-fabrica,programa-600}-sem-ampliar.png`,
+  `pagina-inteira-p040.png`, `linha-p040.json`, `medidas_dos_5_originais.json`, `medidas_dos_2_pdfs_refeitos.json`,
+  `varredura_da_planilha.json`
+
+Fora do git, na minha pasta de trabalho `C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\latim\`:
+as cópias dos 5 livros (`livros\`), as rodadas `r2\` e `r3\` (cópia do livro, pasta de dados separada, PDF refeito,
+prints da janela), a primeira tentativa descartada (`k\`, `dados\`, `piloto\`, `fotos\`), `dados_simulacao\`. **Não apaguei
+nada** (é fora da pasta do projeto). Nada foi gravado no acervo, em `D:\Livros para imprimir\` nem nos Documentos do Samuel.
+
+## Como cumpri cada uma
+
+- **D-1155** ("será que não foi nenhum erro do editor? [...] se tiver erros no app, ou no revisor me aponte e faça
+  relatorio"): o relatório `qualidade` responde no alto — sem erro de quem editou (refeito do jeito dele e do de fábrica,
+  item 3); no programa, a regra que refaz a página pelo tamanho declarado e o aviso de qualidade que não dispara (item 2).
+  Prova: `provas/linha-p040.png` e `provas/pagina-inteira-p040.png` (abertas), as medidas do item 3.
+- **D-1097** ("não se perca conteudo, no caso legibilidade"): o relatório mostra a perda de legibilidade com o print da
+  mesma linha e dá as opções para não perder.
+- **D-1017** ("qualquer duvida ele para e te avisa"): não houve dúvida sobre o que fazer; as escolhas vão no relatório,
+  para o Samuel. "Perguntas para o Samuel" vazia.
+
+## Testes
+
+Nenhum arquivo do programa mudou; os commits só acrescentam documentos e programas de medir na pasta do relatório. Os
+ganchos do commit rodaram as provas deles a cada commit (42 passaram, 3 pulados). Rodada do GitHub: ver abaixo.
+
+## Testes com peça de mentira
+
+Nenhum: não escrevi teste. O programa rodou de verdade (escondido, como manda a ordem), sem nenhuma peça trocada.
+
+## Caminho e função
+
+- PDF final → `pipeline._pagina_pronta` → `_desenhar_a_pagina(..., projeto.qualidade_dpi)` → `pdf_io.pagina_para_array`
+  / `camadas.tirar_fundo` → `EscritorPDF.escrever_imagem(dpi=qualidade_dpi)`
+- Prévia da tela → `pipeline.renderizar_pagina(dpi=qualidade_dpi)` → `_desenhar_a_pagina` (a mesma) → a tela só diminui
+- Margens iguais → `pipeline` → `margens_scantailor.compor_com_margens(img, qualidade_dpi, ...)`
+- Análise do Automático → `pagina_para_array(dpi=DPI_ANALISE=150)` sobre o tamanho declarado
+
+## Máquina ou olho
+
+- Máquina: as medidas (tamanho, pontos, pontos por polegada) dos originais, dos PDFs refeitos e dos 208 arquivos.
+- Olho: os prints (a letra mais borrada no PDF; a desproporção das margens). Abri 6 de 6 imagens de `provas/` e as 3
+  páginas do PDF do relatório.
+
+## Ressalvas
+
+- O formato de verdade (fólio) vem do catálogo do Internet Archive; a medida em cm (uns 20 × 29) é estimativa minha.
+- Rodei sem o modelo de figuras (a minha cópia não tem a pasta `modelos`); não muda os pontos, pode mudar o fundo de
+  alguma figura.
+- Abri o livro soltando o PDF na área (a janela de arquivo do Qt não entra em pasta escondida) e pus a pasta de saída pelo
+  `definir` do seletor; o Kaique usaria a janela de arquivo e o "Escolher pasta".
+- Não abri as páginas da janela "Antes de processar" (não mudam os pontos).
+- A faixa verde do print é simulação (a função do programa pedindo 600), não o programa como está.
+- Os dois livros do Google Books da lista podem ser pequenos de verdade; não conferi o catálogo deles.
+- Não conferi se existe um scan melhor na Universidade de Sevilha.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- **Para a Lista de bugs (a gerente decide):** o programa refaz a página pelo tamanho que o PDF declara e joga fora os
+  pontos da foto quando o tamanho é impossível (8 livros da planilha); o aviso "qualidade baixa" não pega o caso.
+  Livro, página e prova: De laudibus, p. 40, `provas/linha-p040.png`.
+- Achado lateral, não é defeito para o Kaique: a pasta de saída de fábrica é `Documentos\Editor de Impressao`.
+
+## Perguntas para o Samuel
+
+## Commit
+
+(preenchido abaixo, depois do último commit)
