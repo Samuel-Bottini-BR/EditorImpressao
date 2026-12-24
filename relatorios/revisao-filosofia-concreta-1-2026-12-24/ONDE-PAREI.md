@@ -107,6 +107,23 @@ páginas cheias o cabeçalho fica a 7,4 mm do alto; nas páginas curtas de fim d
   baixo (achado A, leve).
 - 97 a 101: certas (p. 101 a 105).
 - 102: certa (p. 106; no livro já não tem cabeçalho, começa na Tese 40).
+- 103, 104: certas (p. 107, 108).
+- 105: certa (p. 109; página mais curta no livro, cabeçalho 15 mm mais baixo: achado A, leve).
+- 106: verso em branco, deixado em branco; **esta sai da largura das outras** (a medida diz 126,2 mm, as outras brancas 122,8).
+- 107: certa (p. 111).
+- 108 (p. 112, fim do capítulo): texto inteiro; cabeçalho 27 mm mais baixo (achado A).
+- 109 a 124: certas (p. 113 a 128).
+- 125 (p. 129, fim do capítulo, os corolários): texto inteiro; cabeçalho 30 mm mais baixo (achado A).
+- 126: verso em branco, mais estreita (o mesmo de 6).
+- 127, 128: certas (p. 131, 132).
+- 129 (p. 133, fim do capítulo): texto inteiro; cabeçalho 30 mm mais baixo (achado A).
+- 130: verso em branco, deixado em branco; **sai da largura das outras** (como a 106).
+- 131 a 134: certas (p. 135 a 138).
+- 135 (p. 139, fim do capítulo): texto inteiro; cabeçalho 30 mm mais baixo (achado A).
+- 136: verso em branco, mais estreita (o mesmo de 6).
+- 137 a 147: certas (p. 141 a 151).
+- 148 (p. 152, fim do capítulo): texto inteiro; cabeçalho 28 mm mais baixo (achado A).
+- 149, 150: certas (p. 153, 154).
 
 Achados até aqui:
 - **A. Nas páginas curtas (fim de capítulo), o cabeçalho e o número da página saem bem mais baixos que nas outras.** Nada
