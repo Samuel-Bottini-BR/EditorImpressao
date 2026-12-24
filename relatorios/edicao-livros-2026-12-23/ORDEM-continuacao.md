@@ -314,3 +314,4 @@ item 4 (o trabalho parado nelas) ou vazia. Commit "Item N do plano: ..." a cada 
 
 **Pode:** 24/12/2026 — D-1161 — texto a5c9759b80c2 — selo 7f64dab6ff95
 **Aberta:** 24/12/2026 04:48 — selo b908d2af6be0
+**Parada:** 24/12/2026 — D-1161
