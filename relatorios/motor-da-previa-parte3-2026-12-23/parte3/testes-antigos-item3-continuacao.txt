@@ -1,0 +1,138 @@
+=== test_avisos.py
+34 passed in 7.26s
+=== test_converter_zonas_ao_abrir.py
+14 passed in 25.37s
+=== test_corte_pelo_conteudo_na_tela.py
+13 passed in 19.76s
+=== test_dados_isolados_ate_o_fim.py
+1 passed in 2.57s
+=== test_decisoes.py
+27 passed in 9.37s
+=== test_decisoes_9b1.py
+25 passed, 16 warnings in 59.71s
+=== test_decisoes_9b2.py
+30 passed in 66.08s (0:01:06)
+=== test_decisoes_automatico.py
+29 passed in 74.37s (0:01:14)
+=== test_decisoes_automatico_ver_como_fica.py
+22 passed in 90.04s (0:01:30)
+=== test_decisoes_avisos.py
+22 passed in 51.42s
+=== test_decisoes_desfazer_pagina.py
+14 passed in 39.29s
+=== test_decisoes_desinstalar_pasta.py
+E       AssertionError: o comando cita o disco C: (caminho nao trocado)
+E       assert ('C:\\' not in "Remove-Item...sta vazia' }"
+E         
+E         'C:\\' is contained here:
+E           Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_vazia_sai_do0\testes-a-distancia\antes.json' -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_vazia_sai_do0\testes-a-distancia\desfazer.ps1' -Force -ErrorAction SilentlyContinue; Anotar 'OK   | a tarefa do desfazer sai agora'; Unregister-ScheduledTask -TaskName 'Desfazer testes a distancia' -TaskPath '\EditorImpressao\' -Confirm:$false -ErrorAction SilentlyContinue; $...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+E       AssertionError: o comando cita o disco C: (caminho nao trocado)
+E       assert ('C:\\' not in "Remove-Item...sta vazia' }"
+E         
+E         'C:\\' is contained here:
+E           Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_com_alguma_c0\testes-a-distancia\antes.json' -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_com_alguma_c0\testes-a-distancia\desfazer.ps1' -Force -ErrorAction SilentlyContinue; Anotar 'OK   | a tarefa do desfazer sai agora'; Unregister-ScheduledTask -TaskName 'Desfazer testes a distancia' -TaskPath '\EditorImpressao\' -Confirm:$false -ErrorAction SilentlyContinue; $...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+E       AssertionError: o comando cita o disco C: (caminho nao trocado)
+E       assert ('C:\\' not in "Remove-Item...sta vazia' }"
+E         
+E         'C:\\' is contained here:
+E           Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_com_alguma_c1\testes-a-distancia\antes.json' -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_com_alguma_c1\testes-a-distancia\desfazer.ps1' -Force -ErrorAction SilentlyContinue; Anotar 'OK   | a tarefa do desfazer sai agora'; Unregister-ScheduledTask -TaskName 'Desfazer testes a distancia' -TaskPath '\EditorImpressao\' -Confirm:$false -ErrorAction SilentlyContinue; $...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+E       AssertionError: o comando cita o disco C: (caminho nao trocado)
+E       assert ('C:\\' not in "Remove-Item...sta vazia' }"
+E         
+E         'C:\\' is contained here:
+E           Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_com_alguma_c2\testes-a-distancia\antes.json' -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_a_pasta_com_alguma_c2\testes-a-distancia\desfazer.ps1' -Force -ErrorAction SilentlyContinue; Anotar 'OK   | a tarefa do desfazer sai agora'; Unregister-ScheduledTask -TaskName 'Desfazer testes a distancia' -TaskPath '\EditorImpressao\' -Confirm:$false -ErrorAction SilentlyContinue; $...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+E       AssertionError: o comando cita o disco C: (caminho nao trocado)
+E       assert ('C:\\' not in "Remove-Item...sta vazia' }"
+E         
+E         'C:\\' is contained here:
+E           Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_sem_a_pasta_o_desfaz0\testes-a-distancia\antes.json' -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath 'C:\Users\fotog\AppData\Local\Temp\pytest-of-fotog\pytest-6943\test_d731_sem_a_pasta_o_desfaz0\testes-a-distancia\desfazer.ps1' -Force -ErrorAction SilentlyContinue; Anotar 'OK   | a tarefa do desfazer sai agora'; Unregister-ScheduledTask -TaskName 'Desfazer testes a distancia' -TaskPath '\EditorImpressao\' -Confirm:$false -ErrorAction SilentlyContinue; $...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+FAILED tests/test_decisoes_desinstalar_pasta.py::test_d731_a_pasta_vazia_sai_do_agendador
+FAILED tests/test_decisoes_desinstalar_pasta.py::test_d731_a_pasta_com_alguma_coisa_fica[1-0]
+FAILED tests/test_decisoes_desinstalar_pasta.py::test_d731_a_pasta_com_alguma_coisa_fica[0-1]
+FAILED tests/test_decisoes_desinstalar_pasta.py::test_d731_a_pasta_com_alguma_coisa_fica[2-3]
+FAILED tests/test_decisoes_desinstalar_pasta.py::test_d731_sem_a_pasta_o_desfazer_nao_da_erro
+=== test_decisoes_dividir_metade.py
+6 passed in 8.73s
+=== test_decisoes_girar_paginas_aplicar_em.py
+10 passed in 9.34s
+=== test_decisoes_gravura_a_mao.py
+15 passed in 38.74s
+=== test_decisoes_motor_da_previa.py
+35 passed in 464.19s (0:07:44)
+=== test_decisoes_ordem_folhas.py
+12 passed in 39.55s
+=== test_decisoes_pagina_em_branco.py
+11 passed in 18.60s
+=== test_decisoes_previa_dividida.py
+4 passed in 14.41s
+=== test_decisoes_quadrados_brancos.py
+17 passed in 115.17s (0:01:55)
+=== test_decisoes_tira_em_pares.py
+4 passed in 9.48s
+=== test_decisoes_tira_marca_a_tela.py
+3 passed in 6.11s
+=== test_decisoes_tira_numero_real.py
+3 passed in 10.40s
+=== test_decisoes_tira_pares_juntas.py
+3 passed in 6.57s
+=== test_decisoes_ver.py
+11 passed in 30.24s
+=== test_desentortar_conferir_de_novo.py
+E       numpy._core._exceptions._ArrayMemoryError: Unable to allocate 335. MiB for an array with shape (4537, 3223, 3) and data type int64
+FAILED tests/test_desentortar_conferir_de_novo.py::test_destino_do_socialismo_18_o_botao_traz_a_deformacao_e_aparece_a_pergunta
+1 failed, 13 passed in 119.16s (0:01:59)
+=== test_dividir_ajustes_03_11.py
+9 passed in 44.28s
+=== test_endireitar_no_programa.py
+15 passed in 14.37s
+=== test_filtros_tela_cheia.py
+11 passed in 26.21s
+=== test_gerar_o_mesmo_livro_de_novo.py
+6 passed in 10.70s
+=== test_girar_cartoes_e_previas.py
+23 passed in 103.12s (0:01:43)
+=== test_girar_na_tela.py
+22 passed in 92.83s (0:01:32)
+=== test_graves_d648_cartoes_da_tela_cheia.py
+2 passed in 23.23s
+=== test_graves_d649_miniatura_igual_ao_pdf.py
+2 passed in 14.00s
+=== test_livro_aberto.py
+14 passed in 5.85s
+=== test_marcacao_por_tras.py
+4 passed in 22.25s
+=== test_menu_paineis.py
+3 passed in 1.92s
+=== test_mesmo_livro_outro_caminho.py
+17 passed in 20.95s
+=== test_miniaturas_novas.py
+5 passed in 3.46s
+=== test_misto_consertos.py
+25 passed in 39.69s
+=== test_motor_da_previa.py
+8 passed in 27.25s
+=== test_motor_da_previa_na_tela.py
+11 passed in 55.89s
+=== test_motor_da_previa_parte2.py
+30 passed in 329.70s (0:05:29)
+=== test_paginas_em_outro_processo.py
+11 passed in 34.19s
+=== test_para_revisar_na_tela.py
+26 passed in 52.57s
+=== test_teste_velocidade.py
+147 passed in 10.49s
+=== test_tirar_fundo_no_programa.py
+54 passed in 37.11s
+=== test_motor_da_previa_parte3.py
+25 passed in 126.98s (0:02:06)
+=== FIM

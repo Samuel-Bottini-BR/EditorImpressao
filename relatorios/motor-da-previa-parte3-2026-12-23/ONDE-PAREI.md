@@ -1,22 +1,24 @@
 # ONDE-PAREI — Motor da prévia, terceira parte (miniaturas, "Todas as páginas", disco, vizinhas)
 
-Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, D-1126). Cópia
-`.claude/worktrees/motor-da-previa-parte3`, ramo `motor-da-previa-parte3-2026-12-23`, partida `c17c0c0d`.
+Ordem desta entrega: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-continuacao-2.md` (D-1152), que continua
+`relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, D-1126). Cópia
+`.claude/worktrees/motor-da-previa-parte3-continuacao2`, ramo `motor-da-previa-parte3-continuacao2-2026-12-24`, que sai
+da ponta `ac376f71` do ramo `motor-da-previa-parte3-2026-12-23` (cópia `.claude/worktrees/motor-da-previa-parte3`, onde
+foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-1144).
 
 ## Pedido
 
 - Papel: implementador
-- Commit de partida: c17c0c0d
-- Ramo: motor-da-previa-parte3-2026-12-23
+- Commit de partida: ac376f71
+- Ramo: motor-da-previa-parte3-continuacao2-2026-12-24
 
 ## Plano desta ordem (andamento)
 
 - [x] 1. A causa da demora de "Todas as páginas", lendo o código (abaixo, "A causa, a regra e todos os caminhos").
 - [x] 2. A prova que falha hoje (abaixo, "Testes": 12 "tem que barrar" falham na partida).
-- [~] 3. A miniatura e "Todas as páginas" pela função única: feito no código (`96bab2a6`); as provas novas passam;
-  **três testes antigos falham porque cobram o jeito de antes: PARADO, pergunta abaixo** (ordem, "Não pode mexer" 8).
-- Respondida pelo Samuel: A (D-1137). Recado da gerente (23/12): seguir nos itens 4 a 7; os três testes antigos e o
-  item 8 ficam para a ordem de continuação.
+- [x] 3. A miniatura e "Todas as páginas" pela função única (`96bab2a6`); parou nos três testes antigos que cobravam
+  o jeito de antes; o Samuel respondeu A (D-1137); na continuação 2 (D-1152) os três foram acertados do jeito A, cada
+  um provado contra o defeito que protege (abaixo, "Item 3: os três testes antigos acertados").
 - [x] 4. Guardar a página pronta no disco (`ui/tarefas._TarefaPrevia._a_pagina_pronta`, `ui/janela_principal`).
 - [x] 5. Adiantar as vizinhas (`GerenciadorPrevias.pre_carregar`: a seguinte, a anterior e as outras seguintes, na
   mesma fila, só depois da da vez). Prova: `test_tem_que_barrar_d065_a_pagina_anterior_ja_esta_pronta_ao_voltar`
@@ -329,19 +331,49 @@ teste antigo que a chama pelo nome é um dos três da pergunta respondida (D-113
 `tests/test_decisoes_desinstalar_pasta.py` (5 testes: "o comando cita o disco C:"), que **falha igual no código de
 partida** (rodei lá: 5 falham): não é desta mudança (vai para "Ideias e bugs").
 
-## Perguntas para o Samuel
+### Item 3: os três testes antigos acertados (continuação 2, 24/12/2026; D-1137 "A", D-1152)
 
-Nenhuma aberta. A pergunta "Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro" foi respondida pelo
-Samuel em 23/12/2026: **A** (D-1137, trazida pela gerente). Os três testes são acertados na ordem de continuação, que
-os põe no "Pode mexer"; até lá não mexo neles. O texto da pergunta, como foi, fica abaixo para consulta.
+Mudou só o que a D-1137 manda (os três estão no "Pode mexer" da continuação 2); nenhuma linha do programa mudou por
+causa deles. O que cada um protegia continua cobrado do mesmo jeito; o que cobrava o jeito antigo passou a cobrar o novo.
 
-### (respondida: A) Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro
+| teste | o que continua igual | o que mudou |
+|---|---|---|
+| `test_graves_d649_miniatura_igual_ao_pdf.py::test_d649_b_a_miniatura_da_pagina_movida_sai_como_o_pdf_depois_de_reabrir` | a página movida (Lusíadas, 17% para cima), depois de reabrir, começa a tinta no lugar do PDF na tira e na grade (até 3% da página) | a janela é mostrada fora da tela (as miniaturas são feitas para o que está à vista); no fim, em vez de "as outras continuam como vieram", cada página tem a miniatura do estado de agora, e as outras começam a tinta no lugar do PDF (até 3%) |
+| `test_decisoes_9b2.py::test_d547_a_pagina_movida_aparece_como_sai_no_pdf_no_lado_a_lado_antes_depois_e_miniatura` | o lado a lado, o "antes / depois", os cartões e a miniatura da página movida (60%) com o texto no lugar do PDF | chama `_acertar_as_miniaturas` (a função de todas as miniaturas; a antiga `_acertar_as_miniaturas_movidas` não existe mais) com a janela mostrada fora da tela e espera as três chegarem; em vez de "as outras: cruas", as outras com o texto no lugar do PDF |
+| `test_livro_aberto.py::test_a_grade_desenha_primeiro_as_de_perto` | as folhas perto do que a pessoa olha são desenhadas primeiro (o defeito de 22/10 no Graduale: a grade cinza perto da folha 301, esperando as 300 de antes) | a grade mostrada e rolada até a folha 21: as primeiras folhas pedidas são as que estão na tela, e a primeira é a do meio dela (antes: a fila do livro inteiro a partir da página da vez, a causa da demora de 21/12) |
 
-(ver a tabela "Item 3: os testes ao redor" e o print `parte3/caso-paginas-12-e-13.png`)
+**Cada um ainda pega o defeito que protegia** (`parte3/mutacoes-item3.txt`; o programa das mutações, fora do git, em
+`_tmp/mutar.py`): o defeito posto de propósito numa cópia do programa em `_tmp/mut` (o código desta ponta), um de cada
+vez, e os três testes rodados:
 
-## Decisões procuradas antes de cada pergunta
+| defeito posto | `test_d649_b` | `test_d547` | `test_a_grade...` |
+|---|---|---|---|
+| nenhum | passa | passa | passa |
+| M1: a miniatura sem o lugar dela na folha (sem o mover) | **falha**: a tinta começa em 7% da página, no PDF em 0% | **falha** (a caixa do texto da miniatura longe da do PDF) | passa (não é dele) |
+| M2: só a página movida ganha a miniatura do PDF, as outras como vieram (o jeito antigo) | **falha**: "não aconteceu a tempo: a miniatura da página 1 como sai no PDF" | **falha**: "não aconteceu a tempo: a miniatura da página 1" | passa (não é dele) |
+| M3: a grade pede na ordem do livro, e não do meio da tela (o defeito de 22/10) | passa (não é dele) | passa (não é dele) | **falha**: a primeira pedida está 183 pontos longe do meio da tela |
 
-### Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro
+Uma tentativa minha que voltou atrás: mexi na regra da fila da grade para recomeçar a fila ao rolar (`55148422`, o commit
+"os tres testes antigos acertados"); conferi com uma mutação e com um teste novo que nenhum teste pegava a diferença e
+que ela quase não acontece (as da tela já vêm na frente quando o conjunto à vista muda). Como não foi pedida, voltei a
+regra como estava (commit "volta a regra da fila da grade como estava") e tirei o teste novo.
+
+**Os arquivos de teste das telas tocadas, de novo, no PC, um arquivo por vez** (24/12/2026; os 39 do item 3, os do
+item 6 e o desta parte: 48 arquivos; `parte3/testes-antigos-item3-continuacao.txt`): **46 passam inteiros**, entre eles
+os três acertados. Dois falharam e nenhum é desta mudança:
+- `tests/test_decisoes_desinstalar_pasta.py` (5 testes, "o comando cita o disco C:"): falha igual no código de partida
+  (`c17c0c0d`, rodado em 23/12): é do PC (a pasta temporária fica no C:), vai para "Ideias e bugs".
+- `tests/test_desentortar_conferir_de_novo.py::test_destino_do_socialismo_18_...`: "Unable to allocate 335 MiB" (o PC
+  sem memória naquela hora, com outros agentes rodando); rodado sozinho logo depois, os 14 passam.
+
+## Pergunta respondida pelo Samuel
+
+**"Três testes antigos ainda cobram que as miniaturas fiquem sem o filtro"** (feita em 23/12, com o print
+`parte3/caso-paginas-12-e-13.png`). Resposta dele, 23/12/2026 (D-1137): **"A - Só me explica como vai funcionar essa
+questão de só vai carregar quando rolar."** (a explicação ficou com a gerente). Os três testes foram acertados do jeito A
+na continuação 2 (D-1152: "8 - eu aprovo.").
+
+### As decisões procuradas antes dessa pergunta
 
 - No Livro: D-547 (escolha da gerente, "Todas as telas e miniaturas mostram a página já movida", a prova é o teste 2),
   D-649 ("O preview as miniaturas tem que estar sincronizada [...]", a prova é o teste 1), D-1051 ("1- sim": as
@@ -350,3 +382,7 @@ os põe no "Pode mexer"; até lá não mexo neles. O texto da pergunta, como foi
 - Por que não está respondida: a D-1051 manda mudar as miniaturas, mas nenhuma decisão aprova mudar estes três testes;
   a D-1081 é só dos 14 testes da segunda parte. A ordem desta parte diz "Os outros testes antigos. Nenhum muda. Se um
   falhar, pare e avise com o nome e o porquê."
+
+## Perguntas para o Samuel
+
+Nenhuma.
