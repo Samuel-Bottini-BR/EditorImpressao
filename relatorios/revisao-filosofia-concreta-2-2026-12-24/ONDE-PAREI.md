@@ -93,4 +93,26 @@ do alto e a última a ~7 mm do pé. "Cabeçalho baixo" = o cabeçalho mais longe
 - 53 **ERRO 2** (abertura "A via existencialista", p. 59)
 - 54 **ERRO 1** (p. 60, fim de capítulo): o cabeçalho desceu ~2,9 cm (36,1 mm do alto)
 
-(continua: olhadas 54 de 212)
+- 55 **ERRO 2** (abertura "A prova das perfeições", p. 61)
+- 56 **ERRO 1** (p. 62, fim de capítulo): o cabeçalho desceu ~2,8 cm (35,1 mm do alto)
+- 57 **ERRO 2** (p. 63, começa com a Tese 133, sem cabeçalho e mais baixo já no scan; no editado subiu)
+- 58 a 74 certas (p. 64 a 80; na p. 66 e na p. 111 algumas letras já são falhadas no scan e saíram iguais)
+- 75 **ERRO 1** (p. 81, "Corolários", página curta com cabeçalho): o cabeçalho desceu ~1,1 cm (18,0 mm do alto)
+- 76 certa (verso em branco no scan, deixado em branco)
+- 77 **ERRO 2** (abertura "Princípios fundamentais da demonstração...", p. 83)
+- 78 **ERRO 1** (p. 84, fim de capítulo): o cabeçalho desceu ~1,8 cm (24,9 mm do alto)
+- 79 **ERRO 2** (abertura "O princípio da causalidade eficiente", p. 85)
+- 80 a 85 certas
+- 86 **ERRO 1** (p. 92, fim de capítulo): o cabeçalho desceu ~1,5 cm (22,1 mm do alto)
+- 87 **ERRO 2** (abertura "Comentários sôbre a simplicidade do Ser Supremo", p. 93)
+- 88 a 90 certas
+- 91 **ERRO 1** (p. 97, fim de capítulo): o cabeçalho desceu ~2,7 cm (34,3 mm do alto)
+- 92 certa (verso em branco no scan, deixado em branco)
+- 93 **ERRO 2** (abertura "Sôbre a infinidade do Ser Supremo", p. 99)
+- 94 a 98 certas
+- 99 **ERRO 1** (p. 105, fim de capítulo): o cabeçalho desceu ~2,7 cm (34,3 mm do alto)
+- 100 certa (verso em branco no scan, deixado em branco)
+- 101 **ERRO 2** (abertura "Os possíveis e o ser", p. 107)
+- 102 a 108 certas (p. 108 a 114)
+
+(continua: olhadas 108 de 212)
