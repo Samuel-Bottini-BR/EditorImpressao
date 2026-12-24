@@ -310,3 +310,4 @@ cada item e push no ramo `motor-da-previa-parte3-2026-12-23`. Tudo o que é novo
 
 **Pode:** 23/12/2026 — D-1126 — texto dfd142045210 — selo 3c74efa8425f
 **Aberta:** 23/12/2026 16:12 — selo c0e466a22505
+**Parada:** 23/12/2026 — D-1137

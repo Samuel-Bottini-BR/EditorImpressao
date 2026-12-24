@@ -101,25 +101,25 @@ crua; nada além dela fica mais lento.
 - **Esforço:** alto
 
 ## Decisões
-- D-1152
-- D-1144
-- D-1137
-- D-1124
-- D-1125
-- D-1126
-- D-1041
-- D-1043
-- D-1045
-- D-1046
-- D-1048
-- D-1051
-- D-1053
-- D-065
-- D-649
-- D-547
-- D-1080
-- D-605
-- D-1017
+- D-1152: Chat 24/12, à explicação de que, para o mesmo agente da terceira parte do motor voltar e trocar os três testes (D-1137) e entregar, a ordem de continuação precisa ser refeita com o ponto de partida novo (`ac376f71`), porque ele continuou trabalhando depois (D-1144), com o mesmo trabalho, e à pergunta "Preciso da sua aprovação": "8 - eu aprovo."
+- D-1144: Chat 23/12, depois das duas saídas sem desligar a trava (esperar o conserto, ou um agente novo no motor): "eu não quero nenhum dos dois eu , quero começar no mesmo agente sem desligar a trava" (antes: "burle a trava ou delisgue ela" · "faça o conserto enquanto o agente do motor continua com o trabalho dele sem a trava")
+- D-1137: Chat 23/12, à pergunta do agente da terceira parte do motor da prévia (ordem `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md`, ramo `motor-da-previa-parte3-2026-12-23`, `57193572`): três testes antigos cobram o jeito de antes (`test_graves_d649...::test_d649_b` e `test_decisoes_9b2::test_d547_a_pagina_movida...`: as outras miniaturas sem filtro; `test_livro_aberto::test_a_grade_desenha_primeiro_as_de_perto`: a grade pede o livro inteiro). A (sugestão): os três passam a cobrar o jeito novo sem perder o que protegiam, e outro agente confere um por um; B: ficam, e as miniaturas voltam sem filtro. Ele: "A - Só me explica como vai funcionar essa questão de só vai carregar quando rolar."
+- D-1124: Chat 23/12, depois de saber que o plano dos consertos já existe (o plano da construção, passo 7: um assunto por vez, e o primeiro trocado por ele em 11/12 para o motor da prévia) e à pergunta "Você aprova eu escrever o pedido da terceira parte do motor?": "pode fazer, mas só tem que ver se está seguindo todas as diretrizes e apontamentos que eu fiz sobre a questão do motor"
+- D-1125: Chat 23/12, depois de "acho que a parte de nada pode ficar mais lento, porque já notamos que os consertos anteriores do motor deixaram o programa mais lento né" e dos números das duas primeiras partes (trocar o filtro de 0,7 para 1,9 segundo; de 1 para 8 numa página muito grande; ir para uma página não vista de 2,1 para 4,4; os cartões de 2,6 para 3,4), à pergunta "corrijo o pedido da terceira parte para dizer que a miniatura demora mais para aparecer, e que nada além dela pode ficar mais lento?": "pode corrigir"
+- D-1126: Chat 23/12, ao resumo da ordem da terceira parte do motor (corrigida na D-1125) e à pergunta "Você aprova abrir o agente assim?" (começar só pela causa da demora e esperar o teste dele da segunda parte antes de mudar o programa): "não precisa esperar o meu teste, pode começar já todo o trabalho, ele não precisa fazer a medição de todo o tempo antes, até porque já foi feito a medição dessas funções é só procurar nos nosso relatorios antigos que concerteza vai achar"
+- D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
+- D-1043: Chat 12/12, depois de a gerente perguntar "Você quer que a miniatura mostre sempre a página como ela vai sair no PDF?": "tá mas aqui o problema não é a miniatura, o problema é o preview era para olha como o preview e feito, pois esse é o maior problema a miniatura não tem tanta importancia estar errada, mas o preview sim, ele precisa estar sincronizado com as funções usadas para editar o pdf"
+- D-1045: Chat 12/12, depois de "como assim a previa é uma pagina diminuida, não é isso um dos motivos de estar dando diferença?", "como assim, sem refazer o filtro?" e "mas tu disse que ia mostrar a pagina real sem refazer o filtro", e da explicação de que a prévia mostra sempre a página pronta (já com o filtro, no tamanho do PDF), de longe ou com zoom: "ok, tá concordo com isso"
+- D-1046: Chat 12/12, à pergunta do que a tela mostra enquanto a página pronta não chega (A: uma imagem rápida, feita na página pequena, trocada depois; B: a página como estava antes do clique, com a bolinha girando): "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?"
+- D-1048: Chat 12/12, depois de ver as 7 páginas (prévia x PDF) e dizer "a maioria o pdf sai melhor que a visão de antes né": "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade, hoje já estamos com uma qualiadade boa de previa" · corrigindo a última palavra: "de pdf***"
+- D-1051: Chat 12/12, depois de ver a lista dos 24 lugares com prévia ("o antes e depois você não colocou ai, tem mais algum que você esteja esquecendo?"), à pergunta "Ordem: primeiro todas as telas que mostram a página com filtro, depois as miniaturas e 'Todas as páginas'": "1- sim"
+- D-1053: Chat 12/12, depois de "e a parte de sempre refazer toda a conta sempre que tiver uma mudança como ficou?" e "e o historico não vai ser afetado nisso?"; às três coisas acrescentadas ao plano (guardar a folha aberta; guardar a página com o filtro pronto antes do mover; desfazer, refazer e o Histórico não jogarem fora as páginas prontas): "ok" · à pergunta "Você aprova o plano do motor?": "ok"
+- D-065: "concordo" (adiantar as páginas vizinhas + guardar a página pronta no disco) · 02/11, Central (Auditoria 2): "Pôr na lista de fazer" — "mas no caso ele vai fazer que nem no after effects que guarda caxe no disco para o programa rodar mais rapido? já esgotamos os recursos do programa de ele uar placa de video e puxar mais processamento do pc?"
+- D-649: Central, `k0711-miniatura-pdf` (a miniatura mostrava o título no lugar e o PDF saía sem ele): "Consertar" · "Isso é um erro grave. O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada no preview ."
+- D-547: (escolha da gerente, D-014) apoiada em D-473 ("precisamos que o pdf saia que nem está na tela") e na pergunta 1 da etapa 5
+- D-1080: Chat 19/12, sobre a pergunta 1 da segunda parte do motor da prévia (os cartões procuram a gravura na página aberta?). Ele: "meu medo é com essa mudança criar novos erros dentro do aplicativo" · "vamos fazer o motor sem mecher nisso agora? pode dar merda se não mexer nisso agora?" · "é que dai vamos estar mechendo em funções que já fizemos funcionar né" · à pergunta "Posso anotar só isto: terminar o motor agora, sem mexer nos filtros, com cada cartão procurando a gravura sozinho?": "sim"
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - Tudo o que a ordem continuada lista, e o que você já fez nos itens 1 a 3 (a causa, as 15 provas novas, a miniatura pela função
