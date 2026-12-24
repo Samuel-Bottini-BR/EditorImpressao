@@ -124,7 +124,7 @@ que sumiu), usadas para confirmar e contar o que vi.
 ## Perguntas para o Samuel
 
 ## Commit
-(o número vai na mensagem de entrega; último commit do item 3 no ramo `revisao-aristoteles-mutacoes-2026-12-24`)
+`90594f78` (item 3; itens 1 e 2 nos commits "Item 1 do plano" e "Item 2 do plano" do mesmo ramo)
 
 ## Item 1 — andamento
 
