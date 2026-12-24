@@ -138,3 +138,5 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `qualidade` nos
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `investigacao-latim-qualidade-2026-12-24`.
 
 **Pode:** 24/12/2026 — D-1157 — texto aaa8f9dd0d7b — selo 85a8d745dd16
+**Aberta:** 24/12/2026 01:59 — selo 4a4a76a8d6e7
+**Entregue:** 24/12/2026 — commit 6fdc9ab85204fcafbdc19a84d8de40d8802b1be1 — selo 08815f5fea41

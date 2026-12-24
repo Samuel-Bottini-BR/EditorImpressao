@@ -1,0 +1,232 @@
+# Testes afetados e o que está ao redor
+
+Versão: 6fdc9ab85204fcafbdc19a84d8de40d8802b1be1 (partida 266c7bea2c565e863a7eb688b49a916d552754b8)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/investigacao-latim-qualidade-2026-12-24/ONDE-PAREI.md
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/comparar_linha.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/medir_pdf.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pagina_inteira.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/a01_abrir.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/a02_arquivo.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/a02b_soltar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/a03_olhar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/a04_sim_fundo.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/b00_abrir_automatico.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/b01_automatico_como_o_editor.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/b02_rodar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/p29_processar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/p30_caixa.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/p31_continuar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/p32_processar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/p33_esperar_pdf.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedidos/p99_fechar.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedir.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/piloto.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/varrer_planilha.py
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/linha-p040-original-sem-ampliar.png
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/linha-p040-pdf-editor-sem-ampliar.png
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/linha-p040-pdf-fabrica-sem-ampliar.png
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/linha-p040-programa-600-sem-ampliar.png
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/linha-p040.json
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/linha-p040.png
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/medidas_dos_2_pdfs_refeitos.json
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/medidas_dos_5_originais.json
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/pagina-inteira-p040.png
+- relatorios/investigacao-latim-qualidade-2026-12-24/provas/varredura_da_planilha.json
+- relatorios/investigacao-latim-qualidade-2026-12-24/qualidade.html
+- relatorios/investigacao-latim-qualidade-2026-12-24/qualidade.md
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/comparar_linha.py::(no corpo do arquivo, linha 165)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/comparar_linha.py::main
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/medir_pdf.py::(no corpo do arquivo, linha 125)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/medir_pdf.py::main
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/medir_pdf.py::medir
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pagina_inteira.py::(no corpo do arquivo, linha 28)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pagina_inteira.py::(no corpo do arquivo, linha 29)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/pedir.py::(no corpo do arquivo, linha 40)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/piloto.py::(no corpo do arquivo, linha 153)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/piloto.py::__init__
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/piloto.py::executar
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/piloto.py::main
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/piloto.py::olhar
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/varrer_planilha.py::(no corpo do arquivo, linha 64)
+- relatorios/investigacao-latim-qualidade-2026-12-24/programas/varrer_planilha.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- projetos.py::_copia_antes_das_zonas_na_folha (projeto.json)
+- projetos.py::_escrever_estado (projeto.json)
+- projetos.py::_gravar_no_disco (projeto.json)
+- projetos.py::_pastas_conhecidas (projeto.json)
+- projetos.py::_refazer_resumo (projeto.json)
+- projetos.py::achar_por_assinatura (projeto.json)
+- projetos.py::anotar_no_estado (projeto.json)
+- projetos.py::carregar_estado (projeto.json)
+- projetos.py::gravar (projeto.json)
+- projetos.py::guardar_copia_do_trabalho (projeto.json)
+- projetos.py::ler_estado (projeto.json)
+- projetos.py::ler_resumo (projeto.json)
+- projetos.py::listar (projeto.json)
+- projetos.py::procurar_o_livro (projeto.json)
+- projetos.py::salvar_estado (projeto.json)
+- projetos.py::salvar_estado_por_tras (projeto.json)
+- projetos.py::tem_trabalho_salvo (projeto.json)
+- relatorios/automatico-pintura/conferir_so_as_letras.py::gravado (projeto.json)
+- relatorios/automatico-pintura/diagnostico_capa.py::main (projeto.json)
+- relatorios/automatico-pintura/medir_gabarito.py::carregar (projeto.json)
+- relatorios/automatico-pintura/medir_gabarito.py::main (projeto.json)
+- relatorios/automatico-respeitar/identica_entre_commits.py::main (projeto.json)
+- relatorios/automatico-respeitar/medir_velocidade_do_filtro.py::main (projeto.json)
+- relatorios/caderno-numeros/piloto.py::main (projeto.json)
+- relatorios/caderno-numeros/piloto.py::preparar_copia (projeto.json)
+- relatorios/caixinha-volta/piloto.py::abrir (projeto.json)
+- relatorios/caixinha-volta/piloto.py::main (projeto.json)
+- relatorios/caixinha-volta/piloto.py::preparar_copia (projeto.json)
+- relatorios/desfazer-pagina/piloto.py::main (projeto.json)
+- relatorios/desfazer-pagina/piloto.py::preparar_copia (projeto.json)
+- relatorios/desfazer-pagina/piloto_d623.py::main (projeto.json)
+- relatorios/desfazer-pagina/piloto_d623.py::preparar_copia (projeto.json)
+- relatorios/desfazer-pagina/prova_projeto_antigo.py::main (projeto.json)
+- relatorios/dividir-aviso/piloto.py::main (projeto.json)
+- relatorios/dividir-aviso/piloto.py::preparar_copia (projeto.json)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::_guardar_erro (excecoes.log)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::main (pronto.txt)
+- relatorios/girar-pagina/piloto.py::abrir (projeto.json)
+- relatorios/girar-pagina/piloto.py::main (projeto.json)
+- relatorios/girar-pagina/piloto.py::preparar_copia (projeto.json)
+- relatorios/gravuras-cinza/fazer_prints_conserto.py::copiar_os_dados (projeto.json)
+- relatorios/gravuras-cinza/fazer_prints_conserto.py::main (projeto.json)
+- relatorios/gravuras-cinza/identica_conserto.py::main (projeto.json)
+- relatorios/gravuras-cinza/identica_entre_commits.py::main (projeto.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py::casos (projeto.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py::casos_dos_projetos (projeto.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py::main (projeto.json)
+- relatorios/mover-lado/piloto.py::main (projeto.json)
+- relatorios/mover-lado/piloto.py::preparar_copia (projeto.json)
+- relatorios/nome-pacote-2026-11-17/provas/montar_e_provar.py::_projeto_de_mentira (projeto.json)
+- relatorios/nome-pacote-2026-11-17/provas/montar_e_provar.py::etapa_caso_a (projeto.json)
+- relatorios/nome-pacote-2026-11-17/provas/montar_e_provar.py::etapa_caso_b (projeto.json)
+- relatorios/obra-etapa10a/scripts/reproduzir.py::carregar (projeto.json)
+- relatorios/obra-etapa10a/scripts/reproduzir.py::main (projeto.json)
+- relatorios/obra-etapa10b/scripts/reproduzir.py::carregar (projeto.json)
+- relatorios/obra-etapa10b/scripts/reproduzir.py::main (projeto.json)
+- relatorios/ordem-folhas/piloto.py::abrir (projeto.json)
+- relatorios/ordem-folhas/piloto.py::main (projeto.json)
+- relatorios/ordem-folhas/piloto.py::preparar_copia (projeto.json)
+- relatorios/painel-livro/piloto.py::main (projeto.json)
+- relatorios/painel-livro/piloto.py::preparar_copia (projeto.json)
+- relatorios/previa-dividida/medir_velocidade.py::preparar_copia (projeto.json)
+- relatorios/previa-dividida/medir_velocidade.py::uma_rodada (projeto.json)
+- relatorios/previa-dividida/piloto.py::main (projeto.json)
+- relatorios/previa-dividida/piloto.py::preparar_copia (projeto.json)
+- relatorios/previa-dividida/piloto.py::so_a_tela_cheia (projeto.json)
+- relatorios/previa-numero/piloto.py::abrir (projeto.json)
+- relatorios/previa-numero/piloto.py::main (projeto.json)
+- relatorios/previa-numero/piloto.py::preparar_copia (projeto.json)
+- relatorios/tira-pares/piloto.py::abrir (projeto.json)
+- relatorios/tira-pares/piloto.py::main (projeto.json)
+- relatorios/tira-pares/piloto.py::preparar_copia (projeto.json)
+- relatorios/vistoria-gambiarras-2026-11-26/campos_que_gravam.py::montar (projeto.json)
+- tests/promessas/ajudantes.py::pagina_gravada (projeto.json)
+- tests/promessas/ajudantes.py::projeto_gravado (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::_abrir_projeto_antigo (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::anotar_antes (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::test_a_copia_e_o_projeto_de_antes_byte_a_byte (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::test_fechar_a_janela_no_meio_nao_estraga_e_continua (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::test_fechar_no_meio_e_reabrir_continua_de_onde_parou (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::test_janela_converte_por_tras_sem_congelar_e_mostra_o_andamento (projeto.json)
+- tests/test_converter_zonas_ao_abrir.py::test_trocar_de_livro_no_meio_para_a_conversao_e_grava_o_feito (projeto.json)
+- tests/test_decisoes_9b1.py::test_d342_projeto_ilegivel_mostra_o_aviso (projeto.json)
+- tests/test_decisoes_automatico_ver_como_fica.py::_no_disco (projeto.json)
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_mexer_e_fechar_deixa_o_livro_o_desfazer_e_o_disco_iguais (projeto.json)
+- tests/test_decisoes_avisos.py::_gravado (projeto.json)
+- tests/test_decisoes_fundo_tirado.py::test_d699_projeto_antigo_abre_pelo_disco (projeto.json)
+- tests/test_decisoes_nucleo.py::_pasta_do_projeto (projeto.json)
+- tests/test_decisoes_nucleo.py::test_d342_projeto_ilegivel_guarda_a_copia_e_avisa (projeto.json)
+- tests/test_decisoes_nucleo.py::test_projeto_ilegivel_lido_varias_vezes_guarda_uma_copia_so (projeto.json)
+- tests/test_decisoes_nucleo.py::test_projeto_legivel_ou_ausente_nao_avisa (projeto.json)
+- tests/test_decisoes_so_as_letras.py::test_d148_desfazer_o_automatico_devolve_o_so_as_letras_do_livro (projeto.json)
+- tests/test_decisoes_so_as_letras.py::test_d148_so_as_letras_do_automatico_grava_no_livro_e_vale_na_tela_e_no_pdf (projeto.json)
+- tests/test_decoracao_no_preto_e_branco.py::test_num_livro_com_trabalho_vale_ao_rodar_e_nada_se_perde (projeto.json)
+- tests/test_dividir_na_tela.py::test_projeto_antigo_reaberto_continua_com_o_do_programa (projeto.json)
+- tests/test_endireitar_na_tela.py::test_a_escolha_volta_ao_reabrir_e_o_projeto_antigo_fica_com_a_do_programa (projeto.json)
+- tests/test_etapa10b_imagem.py::_projeto_do_teste (projeto.json)
+- tests/test_etapa10b_imagem.py::test_reversao_matematica_40_as_primeiras_letras_ficam (projeto.json)
+- tests/test_girar_na_tela.py::test_girar_grava_no_projeto (projeto.json)
+- tests/test_gravacao_aguenta_queda_de_energia.py::test_a_copia_das_zonas_esta_no_disco_antes_de_o_projeto_ser_trocado (projeto.json)
+- tests/test_gravacao_aguenta_queda_de_energia.py::test_anotar_no_estado_tambem (projeto.json)
+- tests/test_gravacao_aguenta_queda_de_energia.py::test_por_tras_tambem (projeto.json)
+- tests/test_gravacao_aguenta_queda_de_energia.py::test_projeto_json_e_forcado_ao_disco_antes_da_troca (projeto.json)
+- tests/test_gravar_por_tras.py::_no_disco (projeto.json)
+- tests/test_gravar_por_tras.py::test_erro_no_disco_nao_mata_o_fio_de_gravar (projeto.json)
+- tests/test_gravar_por_tras.py::test_gravar_na_hora_espera_a_fila_e_fica_por_ultimo (projeto.json)
+- tests/test_gravar_por_tras.py::test_pedidos_seguidos_se_juntam_e_o_ultimo_vale (projeto.json)
+- tests/test_gravar_por_tras.py::test_por_tras_volta_na_hora_mesmo_com_o_disco_lento (projeto.json)
+- tests/test_mesmo_livro_outro_caminho.py::test_projeto_antigo_gravado_com_contrabarra_abre_com_o_trabalho (projeto.json)
+- tests/test_opcoes_da_gravura_na_tela.py::test_mudar_as_opcoes_num_livro_com_trabalho_refaz_so_a_gravura_automatica (projeto.json)
+- tests/test_opcoes_da_gravura_na_tela.py::test_mudar_sem_rodar_nao_grava_a_opcao_nova (projeto.json)
+- tests/test_ordem_do_preparo.py::test_janela_livro_novo_e_reabrir (projeto.json)
+- tests/test_promessas.py::test_p001_mais_abre_o_pdf_escolhido (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::_recomecar_pelo_projeto_ilegivel (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_abrir_livro_cujo_trabalho_nao_combina_recomeca_o_ctrl_z_vazio (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_depois_do_recomeco_o_historico_novo_funciona_e_volta_ao_reabrir (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_o_historico_antigo_fica_junto_da_copia_do_trabalho (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_projeto_ilegivel_tambem_recomeca_o_ctrl_z_vazio (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_recomecar_com_a_copia_do_trabalho_tira_o_historico_do_arquivo (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_recomecar_com_copia_diferente_do_arquivo_nao_confia_nela (projeto.json)
+- tests/test_recomeco_limpa_o_historico.py::test_recomecar_pelo_projeto_ilegivel_deixa_o_ctrl_z_vazio (projeto.json)
+- tests/test_resumo_seguro.py::test_resumo_estragado_sem_projeto_json_nao_derruba (projeto.json)
+- tests/test_salva_sozinho.py::test_estado_ilegivel_nao_derruba_a_abertura (projeto.json)
+- tests/test_salva_sozinho.py::test_gravar_por_cima_nao_deixa_o_projeto_pela_metade (projeto.json)
+- tests/test_tirar_fundo_no_programa.py::test_projeto_antigo_abre_pelo_disco (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::_dois_projetos_do_mesmo_livro (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::_estado (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::_projeto_antigo_com_trabalho (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_a_copia_leva_o_trabalho_e_o_historico (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_a_copia_nunca_sobrescreve_outra (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_abrir_livro_salvo_e_fechar_logo_nao_apaga_o_trabalho (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_abrir_pelo_abrir_continua_achando_o_mais_recente (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_cancelar_logo_depois_de_abrir_nao_muda_o_trabalho (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_comecar_de_novo_limpa_e_abre_aquele_projeto (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_continuar_o_cartao_mais_antigo_abre_ele_e_nao_o_mais_recente (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_continuar_o_cartao_mais_recente_abre_ele (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_desfazer_o_sim_depois_de_reabrir_devolve_o_filtro_do_livro (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_fechar_com_o_automatico_olhando_as_paginas_nao_muda_o_trabalho (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_fechar_com_o_automatico_que_nao_acaba_nao_grava_pela_metade (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_fechar_com_outro_livro_de_mesmo_nome_nao_apaga_o_primeiro (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_livro_recem_aberto_com_trabalho_opcao_mudada_e_voltar_nao_grava (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_livro_sem_camadas_nunca_pergunta_nem_o_antigo (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_mensagem_do_recomeco_diz_o_motivo_e_onde_esta_a_copia (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_mensagem_sem_copia_nao_promete_copia (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_outro_pdf_com_o_mesmo_nome_em_outra_pasta_nao_recebe_o_trabalho (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_processar_grava_na_pasta_do_projeto_e_nao_pelo_nome (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_projeto_antigo_nao_esc_e_x_nao_mudam_nada (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_projeto_antigo_pelo_continuar_tambem_pergunta (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_projeto_antigo_pergunta_na_proxima_abertura_e_nao_mais (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_projeto_antigo_sim_troca_so_as_paginas_em_original_e_da_para_desfazer (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_projeto_ilegivel_e_guardado_antes_de_ser_regravado (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_projeto_ilegivel_tambem_e_guardado_antes_de_ser_regravado (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_recomecar_a_conferencia_guarda_o_trabalho_antigo (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_resposta_depois_do_fim_da_analise_do_continuar_vale_e_fica_anotada (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_sim_e_cancelar_o_automatico_o_sim_continua (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_sim_respondido_durante_a_analise_do_continuar_vale (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_sim_vale_na_hora_e_a_pergunta_nao_volta (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_so_o_que_existe_e_copiado (projeto.json)
+- tests/test_trabalho_nao_se_perde.py::test_trocar_de_livro_no_meio_do_automatico_nao_mistura_os_livros (projeto.json)
+- tests/test_trocar_de_livro_grava.py::_filtro_no_disco (projeto.json)
+- tests/test_trocar_de_livro_grava.py::_limpo_no_disco (projeto.json)
+- tests/test_trocar_de_livro_grava.py::test_abrir_outro_livro_logo_depois_de_mudar_guarda_a_mudanca (projeto.json)
+- tests/test_trocar_de_livro_grava.py::test_comecar_de_novo_o_proprio_livro_aberto_joga_o_trabalho_fora (projeto.json)
+- tests/test_trocar_de_livro_grava.py::test_comecar_de_novo_outro_livro_guarda_a_mudanca_do_aberto (projeto.json)
+- tests/test_trocar_de_livro_grava.py::test_continuar_outro_projeto_pelo_cartao_guarda_a_mudanca (projeto.json)
+- tests/test_trocar_de_livro_grava.py::test_voltar_logo_depois_de_mudar_guarda_a_mudanca (projeto.json)
+- tests/test_zonas_na_folha.py::test_anotar_no_estado_tambem_copia_antes (projeto.json)
+- tests/test_zonas_na_folha.py::test_copia_de_seguranca_antes_de_converter (projeto.json)
+- tests/test_zonas_na_folha.py::test_sem_conseguir_a_copia_grava_no_formato_de_antes (projeto.json)
+- tests/test_zonas_na_folha.py::test_sem_zonas_nao_ha_copia (projeto.json)
+- ui/janela_principal.py::_recomecar_projeto (projeto.json)
