@@ -6,16 +6,17 @@ partindo de `266c7bea`.
 
 ## Onde estou agora
 
-Começo. Leitura obrigatória feita (pesquisador.md, CLAUDE.md, memoria/INDICE.md, a ordem inteira, a ordem da edição de 23/12, a
-ordem e o relatório da primeira revisão de 22/12, as skills editar-livros, conferir-testes-visuais e perguntar-ao-samuel; o topo do
-ESTADO-ATUAL).
+**Entregue.** Os três itens do plano feitos. Leitura obrigatória feita antes de começar (pesquisador.md, CLAUDE.md,
+memoria/INDICE.md, a ordem inteira com o Guia de leitura, a ordem da edição de 23/12, a ordem e o relatório da primeira
+revisão de 22/12, as skills editar-livros, conferir-testes-visuais e perguntar-ao-samuel; o topo do ESTADO-ATUAL).
 
 ## Plano (copiado da ordem, com os mesmos números)
 
-1. **Olhar as 205 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50 páginas.
-2. **As notas para a skill dos revisores**, nos três formatos.
-3. **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
-   formulário da entrega.
+1. [x] **Olhar as 205 páginas**, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50
+   páginas. (commit `735dab97`)
+2. [x] **As notas para a skill dos revisores**, nos três formatos. (commit `a67eea18`)
+3. [x] **O relatório `erros`**, nos três formatos, com a comparação com o que o agente da edição disse; e este ONDE-PAREI com o
+   formulário da entrega. (commit na seção "Commit")
 
 ## Arquivos que vou mexer
 
@@ -160,5 +161,89 @@ Prints (abertos e olhados um por um, 3 de 3):
 - `prints/erro-1-cabecalho-mais-baixo-p128-129.png`
 - `prints/erro-2-pagina-branca-mais-estreita.png`
 
+## O que foi feito
+
+Olhei as 205 páginas do "Filosofia Concreta, tomo 1" editado, cada uma ao lado da metade do scan de onde saiu, e achei 2 erros,
+nenhum com perda de texto: o cabeçalho e o número descem uns 3 cm nas páginas curtas (23 páginas) e 8 páginas em branco saem
+3,4 mm mais estreitas. Escrevi as notas para a skill do revisor e o relatório `erros`.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/ONDE-PAREI.md`
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/erros.md`, `erros.html`, `erros.pdf`
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/prints/erro-1-cabecalho-mais-baixo-p26-27.png`
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/prints/erro-1-cabecalho-mais-baixo-p128-129.png`
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/prints/erro-2-pagina-branca-mais-estreita.png`
+- `relatorios/revisao-filosofia-concreta-1-2026-12-24/programas/lado_a_lado.py` (novo), `prints_dos_erros.py` (novo), e as
+  cópias de `perdas.py`, `numeracao.py`, `riscas.py`, `folha_de_contato.py`, `legibilidade.py` (de quem editou, sem mudar)
+
+Os dois PDFs (`erros.pdf`, `notas-para-a-skill-do-revisor.pdf`) existem na pasta, mas o `.gitignore` do projeto ignora todo
+`.pdf`, e não forcei: estão na cópia de trabalho, não no git. Nada em `D:\Livros para imprimir\`, no acervo ou no programa
+foi tocado.
+
+## Como cumpri cada uma
+
+- **D-1150** (revisar e anotar para a skill dos revisores): `notas-para-a-skill-do-revisor` nos três formatos, com o passo a
+  passo, os programas e onde erraram, o tempo, o que achei neste tipo de livro e o que o próximo revisor precisa saber, cada
+  nota com o livro e a página. Prova: texto (o arquivo).
+- **D-1120** (olhar todas as páginas vendo elas mesmo): 205 de 205 imagens abertas, uma linha por página na seção "Páginas
+  olhadas" acima. Prova: texto (a lista) e print (os 3 prints dos erros).
+- **D-1135** (tokens por livro): não consigo contar os tokens daqui; deixo o tempo (uns 25 min para as 205 páginas, uns 45 no
+  total) e a gerente anota os tokens pelo aviso de fim.
+- **D-1097** (impresso sem perder conteúdo nem legibilidade): conferido em cada página; nenhuma perda de texto; a letra
+  legível em todas. Os 2 erros não perdem conteúdo.
+- **D-1106** (avisos de tomo, fim do livro, partes faltando): conferido: tomo 1 de 3; o livro termina na Tese 97 com o
+  parágrafo fechado (p. 209), o índice acaba na p. 197; nenhuma página faltando na numeração.
+- **D-1111** (sem cadernos): conferido que o PDF não tem cadernos montados (páginas soltas, uma por página).
+- **D-1017** (dúvida, parar e perguntar): não surgiu dúvida sobre o que fazer; "Perguntas para o Samuel" vazia.
+
+## Testes
+
+Não se aplica: nenhum arquivo do programa mudou (só documentos e programas de montar imagens na pasta do relatório), por isso
+não disparei a rodada do GitHub. Os commits passaram pelos ganchos (o teste da trava rodou e passou nos commits com `.py`).
+
+## Testes com peça de mentira
+
+Nenhum: não há teste nesta tarefa; os programas só leem os PDFs de verdade.
+
+## Caminho e função
+
+- página do PDF → metade do scan: `programas/lado_a_lado.py`, `metade()` (página N = metade N+1);
+- erro 1 (altura do bloco nas páginas curtas): no programa, `core/margens_scantailor.py`, `margens_suaves_mm()`, ramo do
+  alinhamento "onde estava na página" (lido, não mudado);
+- prints: `programas/prints_dos_erros.py`, `erro_1_cabecalho()` e `erro_2_brancas()`.
+
+## Máquina ou olho
+
+- Máquina: a regra página→metade conferida pelo número impresso; a medida das margens de tinta e do tamanho de cada página
+  (achou as 23 páginas do erro 1 e as 8 do erro 2); o `perdas.py` como triagem.
+- Olho: as 205 páginas abertas uma por uma, e os 3 prints abertos antes de entrar no relatório. Quem decide se os erros
+  importam é o Samuel.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura (100 pontos por polegada); um ponto muito pequeno pode ter escapado.
+- A causa do erro 1 é dedução da leitura do código, não teste refeito.
+- Não dá para provar que o volume impresso acaba na p. 209 sem outro exemplar.
+- Os PDFs dos relatórios ficam fora do git (o `.gitignore` ignora `.pdf`).
+- O registro diz "10" páginas brancas estreitas; são 8 (não mexi no registro, só leio).
+
+## Velocidade
+
+Não se aplica: nenhum processamento do programa mudou.
+
+## Ideias e bugs
+
+- **Lista de bugs (para a gerente decidir):** nas páginas curtas, o cabeçalho desce uns 3 cm com as Margens iguais em "onde
+  estava na página" (Filosofia Concreta tomo 1, 23 páginas; prints `erro-1-*`). Pode ser escolha da receita e não defeito.
+- **Lista de espera:** um programa de medir as margens de tinta e o tamanho de cada página, para a skill dos revisores e para
+  quem edita (apontou os dois erros deste livro em segundos).
+- **Para a skill de editar:** comparar, num xerox destes, "onde estava na página" com "em cima" antes de manter a receita.
+
 ## Perguntas para o Samuel
 
+## Commit
+
+Ver a última linha do `git log` do ramo `revisao-filosofia-concreta-1-2026-12-24` ("Item 3 do plano: ..."); o número vai na
+mensagem de entrega à gerente.
