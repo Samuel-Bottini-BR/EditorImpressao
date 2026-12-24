@@ -38,6 +38,30 @@ fora: original 1 a 6, 282 a 285, 287, 288 — ainda a conferir de olho); o taman
 - 12 certa (p. 10)
 - 13 certa (p. 11)
 
+Retomado às 05:20 (a gerente: "siga pela opção 1"; a falha vem do disco ocupado por outra tarefa dela). Abri de novo as
+páginas 5 a 8 e 10 a 13, sem falha. Da página 14 em diante, imagens a 85 pontos por polegada (a letra se lê, como no
+tomo 3), na pasta `lado85`.
+
+- 14 certa (p. 12; fim do cap. 60 com florão)
+- 15 certa (p. 13, cap. 61)
+- 16 a 19 certas (p. 14 a 17)
+- 20 certa (p. 18, cap. 62; o fio fino sob o cabeçalho sai tracejado, como em várias páginas; já é fraco no original)
+- 21 a 24 certas (p. 19 a 22)
+- 25 certa (p. 23, fim da Distinção XII, com florão; "Contemplacio-II-3" no pé)
+- 26 certa (abertura da Distinção XIII, cap. 63, sem número, como no original)
+- 27 certa (lâmina do manuscrito em cores, fora do texto: o vermelho, o azul e o dourado ficaram; o papel da lâmina ficou branco)
+- 28 certa (verso da lâmina, em branco, deixado em branco)
+- 29 a 32 certas (p. 25 a 28)
+- 33 certa (p. 29, cap. 64)
+- 34 a 37 certas (p. 30 a 33)
+- 38 certa (p. 34, cap. 65)
+- 39 a 43 certas (p. 35 a 39; "Contemplacio-II-4" no pé da 43)
+- 44 certa (p. 40, fim da Distinção XIII, com florão)
+- 45 certa (abertura da Distinção XIV, cap. 66)
+- 46 a 49 certas (p. 42 a 45)
+- 50 certa (p. 46, cap. 67)
+- 51 certa (p. 47)
+
 ## Antes (04:44): parado antes do item 1, porque a trava barrou um comando (a gerente mandou: "Se a trava barrar seus comandos, pare na
 hora e devolva à gerente (não contorne)").
 
