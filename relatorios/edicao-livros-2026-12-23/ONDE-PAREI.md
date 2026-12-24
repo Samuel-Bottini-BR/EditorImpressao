@@ -23,6 +23,47 @@ Decisões a mais desta continuação: as mesmas da continuação 1 (abaixo: D-11
 (preenchido livro a livro)
 
 - [x] Filosofia da crise (MFS-031 = 032 = 033): gravado (249 páginas), seguindo o conteúdo.
+- [ ] Noologia geral (MFS-052 = 053): **PAREI AQUI (ordem da gerente, D-1165, 24/12 às 09h00)**. Passo: só **aberto** no
+  programa (cópia `saida_edicao3b/livros/noologia.pdf`, projeto "noologia" na pasta de dados `saida_edicao3b/dados`); o
+  Automático **não** rodou, nada tirado, nada processado, nada gravado em `D:\Livros para imprimir`. O programa foi
+  fechado pelo próprio fechar da janela (`J.close()`, o mesmo do X), e o piloto terminou sozinho.
+
+**Por que parei:** ordem do Samuel pela gerente (D-1165): "pare agora".
+
+**Como continuar (o próximo agente):** abrir o piloto (`programas/piloto.py`, em segundo plano) e, livro a livro:
+`sh programas/comecar2.sh <nome do arquivo sem .pdf> <nome>` (abre, Automático com o corte de sempre, resumo dos avisos)
+→ `rodar.py ver <rótulo> "<páginas>" 8` e abrir o mosaico → `rodar.py tirar "<tirar>" "<em branco>"` → `rodar.py
+processar <nome> sempre` (abrir os mosaicos) → `variantes.sh <nome> dividir,endireitar,cortar,limpar,margens` → abrir os
+mosaicos do conteúdo → `rodar.py continuar <nome> conteudo` (repetir enquanto disser "PAREI: abra o mosaico das páginas
+novas") → `comparar_variantes.py <nome>` → `perdas.py` + `pares.py` nas apontadas → `numeros_mosaico.py <pdf> <prefixo>
+cantos 0 1` (número no alto) ou `pe` → `legibilidade.py --casos legib/<nome>.json` → `gravar_no_destino.py`. As cópias de
+todos os 16 "D comum" que faltavam já estão em `saida_edicao3b/livros/` (com o nome curto), com as folhas de contato em
+`saida_edicao3b/contato/` e as folhas repetidas conferidas (`saida_edicao3b/copiar_todos.log`).
+Cuidado: abrir um livro leva ~7 minutos (o pedido a02 desiste em 400 s, mas o livro abre logo depois; o Automático espera).
+
+**O que falta nesta continuação (além do "O que falta" da continuação 1, mais abaixo, menos a Filosofia da crise):**
+- D comum (15): Noologia (aberta), O problema social, O homem perante o infinito, Práticas de oratória, Psicologia,
+  Sociologia fundamental, Teoria do conhecimento, Tratado de economia I e II, Tratado de simbólica, Páginas várias, Métodos
+  lógicos I, II e III, Filosofia e cosmovisão.
+- **Folhas fotografadas duas vezes, já conferidas de olho (tirar as duas páginas da foto pior):** Métodos lógicos I (folhas
+  30-31, 66-67, 118-119, 126-127; ficar com 30? a 30 tem um risco à mão sobre o título, a 31 a sombra preta: olhar de perto;
+  66, 118 e 126 são as melhores), II (61-62, 80-81; a segunda de cada par está mais limpa), III (6-7, 22-23, 49-50, 58-59,
+  64-65, 105-106), Páginas várias (117-118, a última folha duas vezes), Tratado de simbólica (72-73, a p. 147 duas vezes).
+  Imagens: `saida_edicao3b/conf/ml1-repetidas.png`, `ml2-`, `ml3-`, `ml3-67.png`, `pv-`, `simb-repetidas.png`.
+- **Filosofia e cosmovisão** (MFS-034): não é como os outros: ~159 pontos (grupo dos 150), xerox de um exemplar com espiral
+  (os furos aparecem na beirada), e as primeiras folhas fora de ordem (folha 1: o verso da folha de rosto e o índice; folha
+  2: a folha de rosto; `saida_edicao3b/conf/cosmo-1a4.png`). Provável pergunta: pôr a folha de rosto na frente (se o programa
+  deixar mover páginas) ou deixar como veio, com aviso.
+- Itens 4, 5 e 6 da ordem: não começados.
+
+**Pendências para a gerente:**
+- **Dois PDFs de teste meus ficaram fora do projeto** (incidente das 08h37, diário): `C:\Users\fotog\Documents\Editor de
+  Impressao\crise-sempre.pdf` e `crise-semcorte.pdf` (13,6 MB cada). Não apaguei (regra); a gerente pergunta ao Samuel se
+  pode apagar. Cópias deles em `saida_edicao3b/pdfs/`. Os programas foram consertados para não repetir.
+- Abrir livro levou ~7 minutos duas vezes nesta continuação (do programa recém-aberto e depois da tela "Ficou pronto!"):
+  observação para a Lista de bugs, sem print.
+- Os livros prontos da continuação 1 (A sabedoria, Análise II e III, Curso de oratória) não tiveram as folhas vizinhas
+  comparadas; a `folhas_repetidas.py` pode rodar nos originais deles (só leitura) para o conferente.
 
 ## Continuação de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao.md`, "pode" D-1161)
 

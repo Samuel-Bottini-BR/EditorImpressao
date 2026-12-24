@@ -482,3 +482,11 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   perdido**; a folha de rosto guarda um risco tracejado fino que já está no xerox.
 - **Gravado** em `Mário Ferreira dos Santos\Filosofia da crise\Filosofia da crise.pdf` (249 páginas), 3 linhas no registro e
   nas colunas.
+
+### Noologia geral (MFS-052 = MFS-053) — PARADO só aberto (ordem da gerente, D-1165, 09h00)
+
+- **Olhei antes** (`contato/noologia-olhar.png`): folha 1 à direita o título "Noologia geral"; folha 2 a lista de obras e o
+  índice; xerox de 212 pontos; nenhuma folha repetida.
+- **08h52 — abri** (de novo ~7 minutos, vindo da tela "Ficou pronto!" da Filosofia da crise). Chegou a ordem de parar:
+  parei o meu comando antes do Automático, esperei o livro terminar de abrir e fechei o programa pelo fechar da própria
+  janela; o piloto terminou sozinho. Nada processado, nada gravado em `D:\Livros para imprimir`.
