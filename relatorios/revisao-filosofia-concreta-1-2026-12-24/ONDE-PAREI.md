@@ -124,7 +124,9 @@ páginas cheias o cabeçalho fica a 7,4 mm do alto; nas páginas curtas de fim d
 - 137 a 147: certas (p. 141 a 151).
 - 148 (p. 152, fim do capítulo): texto inteiro; cabeçalho 28 mm mais baixo (achado A).
 - 149, 150: certas (p. 153, 154).
-- 151 a 160: certas (p. 155 a 164).
+- 151 a 157: certas (p. 155 a 161).
+- 158: certa (p. 162; página um pouco mais curta no livro, cabeçalho 8 mm mais baixo: achado A, leve).
+- 159, 160: certas (p. 163, 164).
 - 161: certa (p. 165; página mais curta no livro, cabeçalho 26 mm mais baixo: achado A).
 - 162: verso em branco, mais estreita (o mesmo de 6).
 - 163: certa (p. 167, título de capítulo).

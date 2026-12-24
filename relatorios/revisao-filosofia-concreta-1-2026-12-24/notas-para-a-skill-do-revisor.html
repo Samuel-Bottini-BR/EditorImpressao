@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados</h1>
+<p>Revisão do "Filosofia Concreta, tomo 1" (Mário Ferreira dos Santos), 24/12/2026. Primeira nota de um revisor para a skill
+que o Samuel pediu: "é bom esses revisores começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de
+livros, como fizemos na skill de editar livros, o mesmo esquema."</p>
+<p>O livro: xerox de duas páginas por folha (103 folhas, 212 pontos por polegada, sombra preta da lombada no meio de quase
+toda folha), editado em 23/12 com Dividir, Endireitar, "Cortar seguindo o conteúdo", Preto e branco e "Margens iguais".
+O PDF editado tem 205 páginas.</p>
+<h2>1. Como revisei, passo a passo</h2>
+<ol>
+<li><strong>Li o que a ordem manda ler e não li o diário de quem editou antes de olhar o livro.</strong> O diário só entra no fim, para
+   comparar (a ordem diz: "não acredite no diário").</li>
+<li><strong>Achei a regra que liga cada página do PDF a uma metade do scan.</strong> Neste livro: a página N do PDF é a metade N+1 do scan
+   (folha (N+2)÷2; esquerda quando N+1 é ímpar), porque só a metade em branco da folha 1 saiu. Conferi a regra no número
+   impresso de cada página (página do PDF + 4) do começo ao fim: se a regra quebrasse, era sinal de página tirada,
+   repetida ou faltando.</li>
+<li><strong>Montei uma imagem por página</strong>, com a metade do scan à esquerda e a página editada à direita, na mesma escala, a 100
+   pontos por polegada (a letra do texto se lê; nota de rodapé também). Programa: <code>programas/lado_a_lado.py</code> (20 s para as
+   205). A metade do scan vai com 6% a mais para o lado da lombada, para ver o que ficou junto do corte.</li>
+<li><strong>Medi, em todas as páginas, a distância do primeiro e do último traço de tinta até a beirada</strong> (cima, baixo, esquerda,
+   direita). Leva segundos e mostra de uma vez o que sai fora do padrão: página em branco, página curta, cabeçalho fora do
+   lugar. Foi essa medida que juntou os 17 casos do erro do cabeçalho mais baixo, que eu já tinha visto de olho em algumas.</li>
+<li><strong>Abri as 205 imagens, uma por uma, quatro de cada vez</strong>, e escrevi uma linha por página ("certa" ou o erro) no
+   ONDE-PAREI, com commit a cada 50.</li>
+<li><strong>Rodei o <code>perdas.py</code> de quem editou como triagem</strong>, antes de olhar: 0 linhas perdidas, 29 páginas com "manchas
+   pequenas", 10 com "lugar não achado". Abri os dois mosaicos: as manchas são todas pedaços da sombra da lombada, e as 10
+   sem lugar são as páginas em branco. Ele não pegou o erro que achei (não é perda de tinta, é lugar).</li>
+<li><strong>Montei os prints dos erros</strong> no modelo do girar (faixa azul = original, laranja = editado; o que olhar em vermelho),
+   com <code>programas/prints_dos_erros.py</code>, e abri cada um antes de pôr no relatório.</li>
+<li><strong>Só no fim li o diário e o registro</strong> de quem editou e comparei.</li>
+</ol>
+<p><strong>Tempo:</strong> uns 25 minutos de relógio para montar e olhar as 205 páginas (das 01:46 às 02:08), mais uns 20 para os prints, as
+notas e o relatório. Os tokens gastos eu não consigo contar daqui; a gerente anota pelo aviso de fim (D-1135).</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>perdas.py</code></strong> (de quem editou): bom para dizer que nenhuma linha sumiu, mas dá alarme em toda página com sombra da
+  lombada (29 aqui, todas falsas) e não acha o lugar das páginas em branco. <strong>Não pega erro de posição</strong> (o cabeçalho que
+  muda de altura), porque a tinta está lá, só que noutro lugar.</li>
+<li><strong>A medida das margens de tinta</strong> (no item 1.4 acima) foi a que mais ajudou: em segundos aponta as páginas fora do padrão.
+  Sugiro que vire um programa da skill. Cuidado: página que já é curta no próprio livro também aparece; confira no original.</li>
+<li><strong>O tamanho de cada página</strong> (largura e altura no PDF) pega as páginas em branco de outro tamanho num instante.</li>
+<li><strong>Nenhum programa substitui olhar</strong>: a sombra que sobrou, um fio fino, uma letra apagada pelo filtro só se veem na
+  imagem.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro (duas páginas por folha, xerox)</h2>
+<ul>
+<li><strong>Nada de texto perdido.</strong> O corte "seguindo o conteúdo" tirou a sombra da lombada em todas as páginas, sem apagar
+  cabeçalho, número, nota de rodapé ou o quadro da p. 173 do livro (p. 169 do PDF). Aqui ele funcionou (Filosofia
+  Concreta, tomo 1, as 205 páginas).</li>
+<li><strong>Erro 1: nas páginas curtas (fim de capítulo), o cabeçalho e o número descem uns 3 cm.</strong> 15 páginas com 26 a 30 mm a mais
+  de espaço em cima (PDF 23, 50, 55, 58, 61, 72, 74, 82, 87, 108, 125, 129, 135, 148, 164) e mais 8 com 7 a 26 mm (34, 76,
+  92, 96, 105, 158, 161, 169). O mesmo jeito mexe nas aberturas de capítulo, ao contrário: o título fica mais alto que no
+  livro (uns 17 mm abaixo da linha do cabeçalho, contra uns 34 mm no scan), mas igual em todas, e por isso não conto como
+  erro. No livro aberto, a página curta fica com o cabeçalho mais baixo que a página da frente. Causa
+  provável (lida no código, não provada refazendo): o jeito "onde estava na página" das Margens iguais calcula a altura do
+  bloco pela posição do centro dele na folha do scan, que é bem mais alta que a página do livro; numa página curta, o
+  centro fica no alto da folha e o bloco desce.</li>
+<li><strong>Erro 2: as páginas deixadas em branco saem 3,4 mm mais estreitas</strong> (8 de 10; a 106 e a 130 saem certas). Já anotado
+  por quem editou e na skill de editar (seção 6, item 11).</li>
+<li><strong>Quem edita pode dizer "10" onde são "8"</strong>: o registro diz que as 10 brancas saem mais estreitas; a medida dá 8. O
+  diário de quem editou dizia 8. Confira o registro contra a medida, não contra o diário.</li>
+</ul>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li>O lugar do bloco nas páginas curtas (erro 1): ninguém olha, porque nada se perde e cada página sozinha parece certa. Só
+  aparece comparando a altura do cabeçalho entre páginas, ou olhando duas páginas de frente uma para a outra.</li>
+<li>O tamanho das páginas em branco (erro 2).</li>
+<li>A sombra da lombada partida em pedaços engana o <code>perdas.py</code> e o <code>riscas.py</code>; confira de olho.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Comece pela regra "página do PDF → metade do scan" e confira com o número impresso.</strong> Se a regra quebra num ponto,
+   ali há página tirada, repetida ou faltando.</li>
+<li><strong>Meça antes de olhar</strong>: as margens de tinta e o tamanho de cada página. Separe as páginas fora do padrão e olhe essas
+   com mais cuidado, mas olhe todas.</li>
+<li><strong>Olhe duas páginas de frente uma para a outra</strong> (a par à esquerda, a ímpar à direita), como o livro impresso fica: é
+   assim que se vê o cabeçalho pulando de altura.</li>
+<li><strong>Página curta no próprio livro</strong> (fim de capítulo, começo de capítulo com título baixo) não é erro de corte; mas veja
+   onde o bloco ficou.</li>
+<li><strong>O <code>perdas.py</code> dá alarme falso em toda sombra de lombada</strong>; abra os mosaicos, mas não conte cada alarme como erro.</li>
+<li><strong>Não acredite no registro nem no diário</strong>: aqui o registro dizia 10 páginas estreitas e eram 8, e nem o diário nem o
+   registro falam do cabeçalho mais baixo.</li>
+<li><strong>O livro acaba onde o scan acaba?</strong> Confira a última página (aqui, a Tese 97 fecha o parágrafo na p. 209; o índice
+   termina nas Teses Dialécticas, p. 197). Não dá para provar que o volume impresso termina ali sem outro exemplar.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão)</h2>
+<ul>
+<li>O jeito "onde estava na página" das Margens iguais parece não servir para xerox com muita margem branca em volta: põe o
+  cabeçalho das páginas curtas mais baixo. Comparar, num livro destes, com o jeito "em cima" (o cabeçalho ficaria sempre
+  no alto) antes de mudar a receita. Quem decide é o Samuel.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 02:10</p>
+</body>
+</html>
