@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor — Obres de Ramon Lull, vol. 3</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Obres de Ramon Lull, vol. 3</h1>
+<p>Revisão do "Obres de Ramon Lull, vol. 3 (Libre de Contemplació, tomo II)", 24/12/2026. Terceira nota de revisor para a
+skill que o Samuel pediu ("é bom esses revisores começarem anotar as coisas como fizeram para proximos revisores e sobre
+tipos de livros, como fizemos na skill de editar livros, o mesmo esquema"). É a <strong>primeira de um livro do tipo A</strong> (scan
+com o fundo separado, do Internet Archive); as duas anteriores (Filosofia Concreta, tomos 1 e 3) eram xerox de duas
+páginas por folha.</p>
+<p>O livro: scan do Internet Archive (Universidade de Toronto, 2011), uma página por folha, 288 páginas, a imagem de cada
+página com 500 pontos por polegada, o papel amarelado separado da letra. Editado em 23/12 com "Tirar o fundo",
+Endireitar, <strong>sem corte</strong> (só "Margens iguais", 10/5/10/5 mm, "onde estava na página") e 12 páginas tiradas. O PDF
+editado tem 276 páginas, cada uma de 158,2 × 233,1 mm, a 300 pontos por polegada.</p>
+<h2>1. Como revisei, passo a passo</h2>
+<ol>
+<li><strong>Li a ordem e o que ela manda ler</strong>, a skill do revisor e as notas, os relatórios e o ONDE-PAREI dos revisores dos
+   tomos 1 e 3. Li a linha do livro no registro antes de olhar, só para achar o caminho do original — e por isso já
+   sabia o que quem editou declarou. Ressalva: o ideal é achar o caminho sem ler os avisos (a primeira coluna do
+   registro e o nome do arquivo bastam).</li>
+<li><strong>Copiei os dois PDFs para a pasta de trabalho</strong> antes de qualquer coisa. O disco D: é lento: a primeira passada de
+   desenhar as 564 páginas pequenas, direto do D:, levou 7 minutos e meio. Copiado, desenhar uma página do original
+   leva 0,8 s (a imagem tem 500 pontos por polegada) e uma do editado 0,07 s.</li>
+<li><strong>Liguei cada página do PDF à página do original</strong> com um programa novo (<code>ligar_paginas.py</code>: compara as páginas
+   pequenas e escolhe a ligação em ordem). Neste livro: página N do PDF = página N+6 do original, de 1 a 275. Conferi no
+   número impresso de cada página olhada (página do PDF − 4 no texto; − 2 nas notas).</li>
+<li><strong>Medi antes de olhar</strong> (<code>margens_de_tinta.py</code> dos revisores anteriores): o tamanho de todas as páginas (todas
+   iguais) e a distância da tinta a cada beirada. Separou em segundos as aberturas sem cabeçalho e as páginas com
+   alguma coisa perto da beirada (PDF 85, 104, 139, 158, 233), que olhei com mais cuidado.</li>
+<li><strong>Montei uma imagem por página</strong>, original à esquerda e editado à direita, na mesma escala
+   (<code>lado_a_lado_uma_por_folha.py</code>, novo, a partir do <code>lado_a_lado.py</code>, que corta a folha ao meio). As 13 primeiras a
+   110 pontos por polegada; as outras a 85, que basta para ler o texto e a nota de rodapé deste livro.</li>
+<li><strong>Abri as 276, quatro de cada vez</strong>, e escrevi uma linha por página no ONDE-PAREI, com commit a cada 50.</li>
+<li><strong>Abri as 12 páginas que ficaram de fora</strong> numa só imagem (início e fim): capa, guardas, página do Internet Archive,
+   bolso da biblioteca, contracapa. Nenhuma é do livro.</li>
+<li><strong>Medi se o bloco saiu do lugar</strong> (o erro dos tomos 1 e 3) com um programa novo, <code>deslocamento_do_bloco.py</code>: casa o
+   perfil da tinta de cada página do PDF com o da página do original e diz quanto o conteúdo desceu. Aqui é o mesmo em
+   todas (5,1 mm nas ímpares, 7,1 nas pares): o bloco não foi empurrado.</li>
+<li><strong>Procurei fios finos na margem</strong> com outro programa novo, <code>fios_na_margem.py</code>, porque o livro sem corte guarda a
+   beirada do scan. Achou a p. 276 (que eu já tinha visto) e a 88.</li>
+<li><strong>Vi de perto</strong> os detalhes que a imagem inteira não decidia (<code>recorte_de_perto.py</code>): o fio fraco sob o cabeçalho, o
+    carimbo, a marca a lápis, o fio da beirada.</li>
+<li><strong>Montei os prints</strong> no modelo do girar (<code>montar_prints.py</code>): faixa azul o original, laranja o editado, a página
+    inteira e o pedaço de perto, o que olhar circulado. Abri cada um; dois saíram com o círculo no lugar errado na
+    primeira vez e foram refeitos.</li>
+<li><strong>Só no fim li o diário</strong> de quem editou e comparei.</li>
+</ol>
+<p><strong>Tempo:</strong> das 04:40 às 06:10, uma hora e meia. Ler o que a ordem manda: uns 5 minutos. Copiar, ligar e medir: uns 15,
+quase todos esperando o disco. Olhar as 276 páginas: uns 30, mais as paradas da trava ocupada (4 vezes). Medidas,
+prints, notas e relatório: uns 35. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim (D-1135).</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>ligar_paginas.py</code></strong> (novo) acertou 275 de 276. Errou a última: ligou a p. 276 do PDF (a última página da Taula) a
+  uma guarda em branco, porque a imagem pequena de uma página quase vazia se parece com a de uma branca. <strong>Confira
+  sempre as primeiras e as últimas, e toda ligação com semelhança baixa.</strong></li>
+<li><strong><code>margens_de_tinta.py</code></strong> ajudou de novo, mas aqui só para separar as páginas a olhar: neste livro não havia erro de
+  lugar.</li>
+<li><strong><code>posicao_do_bloco.py</code></strong> (novo, primeira tentativa) <strong>não serviu</strong>: comparava só a primeira e a última linha de
+  tinta, e se enganava com o fio fraco sob o cabeçalho, com o carimbo e com os pontinhos. Troquei por
+  <code>deslocamento_do_bloco.py</code>, que casa o perfil inteiro.</li>
+<li><strong><code>deslocamento_do_bloco.py</code></strong> (novo), na primeira passada, errou nas páginas em latim das notas (PDF 245 a 271): a
+  letra ali é mais fina e mais cinza, e com o limiar de "letra preta" quase não contava. Acertei o limiar (original:
+  mediana − 35; editado: abaixo de 160) e as 270 páginas ficaram no padrão.</li>
+<li><strong><code>fios_na_margem.py</code></strong> (novo), na primeira versão, <strong>não achou o fio da p. 276</strong> que eu tinha visto: pedia 8 mm
+  contínuos de cinza escuro, e o fio da beirada sai claro (160 a 170) e tracejado. Agora soma os pontos da coluna
+  (8 mm em qualquer lugar) e acha a 276 e a 88. Ainda não acha os fiozinhos de menos de 8 mm (p. 95, 113, 130): esses
+  só o olho pega.</li>
+<li>Não rodei o <code>perdas.py</code> nem o <code>riscas.py</code> de quem edita: neste livro sem corte não há o que o corte apague, e o
+  <code>riscas.py</code> não pega fio fino (skill de editar, seção 6).</li>
+</ul>
+<h2>3. O que achei neste tipo de livro (scan com fundo separado, sem corte)</h2>
+<p><strong>Diferente dos tomos 1 e 3 (xerox, com corte "seguindo o conteúdo"):</strong></p>
+<ul>
+<li><strong>O bloco não sai do lugar.</strong> Sem corte, a página inteira do scan vai para o meio da página nova: o cabeçalho fica na
+  mesma altura nas páginas cheias, nas curtas (PDF 60, 153, 185, 241, 253, 276) e nas aberturas; entre a página par e a
+  ímpar a diferença é de 0,6 mm (no scan, 0,8). <strong>O cabeçalho mais baixo e a abertura mais alta não acontecem.</strong>
+  Conclusão: aquele erro vem do jeito de pôr as margens <strong>junto com o corte</strong>; sem corte não aparece. (Dedução minha
+  pelas medidas dos três livros; não li o programa.)</li>
+<li><strong>As páginas deixadas em branco saem do mesmo tamanho</strong> das outras (as 5). Quem editou já tinha visto: sem corte,
+  todas iguais; com os outros cortes, não (diário de 23/12).</li>
+<li><strong>Nenhum cabeçalho nem número de página apagado</strong> (o defeito da tentativa com o corte "seguindo o conteúdo", que
+  apagou 7 cabeçalhos neste mesmo livro, não está nesta versão).</li>
+</ul>
+<p><strong>Novo, próprio deste tipo:</strong></p>
+<ul>
+<li><strong>O "Tirar o fundo" apaga pela metade o que não é letra preta impressa</strong>: o carimbo roxo da biblioteca (PDF 4 e 104)
+  ficou em pedaços soltos que parecem sujeira; a marca a lápis do pé (PDF 7) ficou clara e falhada. O número a lápis
+  17703 (PDF 4), mais escuro, ficou inteiro. Não perde nada do livro. Por quê, provavelmente: o scan do Internet Archive
+  guarda separadas a letra (camada da frente) e o resto (o fundo); o que o arquivo pôs no fundo some junto com o
+  amarelo do papel. Dedução minha pelo tipo de arquivo; não refiz a página.</li>
+<li><strong>Sem corte, a beirada da folha do scan pode ficar</strong> como um fio fino cinza na margem (PDF 276, uns 6 cm; PDF 88,
+  1 cm; e fiozinhos de menos de 1 cm no alto da margem direita das p. 95, 113 e 130). Quem editou escreveu "nenhuma
+  sombra"; o <code>riscas.py</code> não pega fio fino.</li>
+<li><strong>Pontinhos soltos das manchas do papel</strong>: onde o papel tem manchas marrons (PDF 70, 71, 185), sobram pontinhos pretos
+  pequenos na margem. Quase invisíveis; não contei como erro.</li>
+<li><strong>A lâmina em cores</strong> (PDF 27, o fac-símile do manuscrito) saiu em cores, com o papel branco e a legenda inteira.</li>
+<li><strong>A letra:</strong> o PDF tem 300 pontos por polegada, e o scan 500; no tamanho de leitura a letra fica igual, nítida, sem
+  engrossar nem falhar, inclusive o latim miúdo das notas. Não olhei a letra de muito perto em todas as páginas.</li>
+</ul>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li>Quem edita acredita que o "Tirar o fundo" guarda as marcas da biblioteca: o registro diz que o carimbo e o número a
+  lápis da p. 4 "ficaram", e o carimbo não ficou.</li>
+<li>Quem edita confia no <code>riscas.py</code> para dizer "nenhuma sombra": o fio fino da beirada passa.</li>
+<li>A numeração impressa: quem editou anotou que os números "241 e 242" não aparecem; pela Taula do próprio livro, os que
+  não aparecem são <strong>239 e 240</strong> (a página "Illustracions y Notes" é a 241 e a primeira página das notas é a 243).
+  <strong>Confira o salto contra o índice do livro</strong>, não só contra o número da página seguinte.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Copie os PDFs para a pasta de trabalho primeiro</strong>; o disco D: é lento e a trava também disputa o disco. Os
+   arquivos de trabalho que não são do "Pode mexer" (as imagens, os .csv) a trava não deixa gravar com a ferramenta de
+   escrever fora da cópia: gere-os pelos programas.</li>
+<li><strong>No livro de uma página por folha, ligue as páginas por semelhança</strong> (<code>ligar_paginas.py</code>) e confira as pontas a
+   olho: o programa pode ligar uma página quase vazia a uma branca.</li>
+<li><strong>Meça o lugar do bloco com o perfil inteiro</strong> (<code>deslocamento_do_bloco.py</code>), não com a primeira linha de tinta. Se o
+   número sai igual em todas as páginas da mesma altura, o bloco não foi empurrado.</li>
+<li><strong>No livro sem corte, procure fios na margem</strong> (<code>fios_na_margem.py</code>) e olhe as beiradas de cada página: é o que o
+   livro sem corte costuma deixar.</li>
+<li><strong>Olhe de perto o que não é letra impressa</strong> (carimbos, lápis, cor): é o que o "Tirar o fundo" estraga.</li>
+<li><strong>Abra as páginas tiradas</strong> numa só imagem (início e fim): aqui eram capa, 4 guardas, a folha antes do falso-rosto, a
+   página do Internet Archive, 4 guardas no fim, o bolso da biblioteca e a contracapa.</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Este acaba na Taula, que lista até as notas (p. 243); o texto diz no fim "Acabat es lo
+   primer volum de Contemplacio. E comensa lo segon.": é o tomo II do Libre de Contemplació, que segue nos volumes
+   seguintes das Obres. Sobre os números 239 e 240 que faltam: pelas marcas de caderno do pé ("Contemplacio-II-16" na
+   p. 231, "II-17" na página "Illustracions", "II-18" na p. 257) os cadernos estão inteiros; pode faltar uma folha solta
+   entre eles, ou o livro pulou os números. Sem outro exemplar não se prova.</li>
+<li><strong>85 pontos por polegada basta</strong> para ler o texto e as notas deste livro, lado a lado.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>O jeito "sem corte, só Margens iguais" deu o melhor resultado neste livro: nada apagado, nada fora do lugar, todas as
+  páginas do mesmo tamanho. O que ele deixa são fios finos da beirada (1 página com fio visível) e a margem branca do
+  livro (letra uns 15% menor no mesmo papel, já anotado por quem editou).</li>
+<li>Marcas da biblioteca (carimbo, lápis): com o "Tirar o fundo", saem pela metade. Ou ficam inteiras (outro filtro só
+  nessas páginas), ou saem de vez; pela metade parecem sujeira. A skill de editar já diz que isso espera o Samuel
+  (seção 10).</li>
+<li>Conferir o salto da numeração contra o índice do livro (seção 4 acima).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 05:47</p>
+</body>
+</html>

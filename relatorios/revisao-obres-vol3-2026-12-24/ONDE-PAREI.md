@@ -241,7 +241,7 @@ Nenhuma página olhada ainda; nada gravado fora deste arquivo.
 ## Plano (copiado da ordem, com os mesmos números)
 
 1. [x] Olhar as 276 páginas, cada uma ao lado da página do original, e anotar cada erro com print. Commit a cada 50.
-2. [ ] As notas para a skill dos revisores, nos três formatos.
+2. [x] As notas para a skill dos revisores, nos três formatos.
 3. [ ] O relatório `erros`, nos três formatos, e este ONDE-PAREI com o formulário da entrega.
 
 ## Decisões que esta tarefa precisa cumprir
