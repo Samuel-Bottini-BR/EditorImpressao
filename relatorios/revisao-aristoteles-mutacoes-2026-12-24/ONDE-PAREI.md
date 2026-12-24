@@ -114,6 +114,10 @@ fio saiu, texto na altura das vizinhas · 173 certa · 174 com o fio: fio à dir
 certa · 176 com o fio: fio à direita embaixo; fio tirado: saiu · 177 certa · 178 certa (nota de rodapé inteira) · 179
 "Livro II", certa · 180 branca · 181 abertura, certa · 182 certa (pontinhos à direita, leves) · 183 certa · 184 certa ·
 185 curta, certa · 186 branca · 187 abertura, certa · 188 com o fio: fio à direita e **texto uns 4 mm mais alto**;
-fio tirado: fio saiu, texto no lugar
+fio tirado: fio saiu, texto no lugar · 189 certa · 190 certa · 191 abertura, certa · 192 com o fio: fio à direita
+embaixo, texto ~3 mm mais alto; fio tirado: saiu · 193 certa · 194 com o fio: fio à direita e **o cabeçalho sobe: a
+9 mm do alto (vizinhas ~22 mm)**; fio tirado: fio saiu, cabeçalho no lugar · 195 abertura, certa · 196 certa
+(pontinhos à direita, leves) · 197 certa · 198 com o fio: fio à direita e **o cabeçalho sobe: a 10 mm do alto**; fio
+tirado: fio saiu, cabeçalho no lugar · 199 abertura, certa · 200 certa
 
 ## Perguntas para o Samuel
