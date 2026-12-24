@@ -39,7 +39,15 @@ O QUE PODE FALHAR E O QUE ACONTECE (CLAUDE.md §11.12, regra 3; a lista inteira 
       - pasta sem licença de ler: None;
       - limite passado: as páginas mais antigas (a última vez usadas) saem primeiro, até caber (enxugar).
 
-SEGURO MUDAR: LIMITE_DO_PROGRAMA (o número), NIVEL_DO_PNG (mais = arquivo menor e gravação mais lenta).
+QUEM GRAVA: um fio só, do programa inteiro, por trás (gravar_por_tras). Quem desenha só deixa a página na fila e
+segue: a gravação (o PNG de uma página do tamanho do PDF leva de um quarto de segundo a um segundo) não ocupa o lugar do
+desenho seguinte. Achado na rodada do GitHub de 24/12 (51565186867): gravando no mesmo fio do desenho, as páginas
+adiantadas chegavam mais tarde, e provas antigas que olham o projeto logo depois de abrir o livro passaram a pegar a
+anotação delas no meio (tests/test_promessas.py). A fila tem um limite (MAXIMO_NA_FILA páginas, cada uma do tamanho do
+PDF na memória): cheia, a página fica sem guardar (é desenhada de novo da próxima vez). Fechar o livro espera a fila
+acabar (esperar_gravacoes), com um limite.
+
+SEGURO MUDAR: LIMITE_DO_PROGRAMA (o número), NIVEL_DO_PNG (mais = arquivo menor e gravação mais lenta), MAXIMO_NA_FILA.
 ARRISCADO: ler ou gravar a página pronta no disco fora daqui (duas peças conversando com a mesma pasta, CLAUDE.md
 §11.12 regra 1); usar a página daqui no PDF (D-1048); tirar da marca a impressão digital ou a marca do programa (o
 programa mostraria uma página velha); tirar a soma dos pontos (um arquivo estragado viraria uma página errada na tela).
@@ -51,6 +59,7 @@ import hashlib
 import json
 import os
 import pickle
+import queue
 import sys
 import threading
 from dataclasses import dataclass
@@ -243,6 +252,58 @@ def gravar(pasta: str | Path | None, impressao: str, imagem: np.ndarray, deixou:
     enxugar()
     return True
 
+
+
+# --- o gravador por trás (um fio só) -----------------------------------------------------------------------------
+
+# Quantas páginas podem esperar a gravação ao mesmo tempo (cada uma é uma página do tamanho do PDF na memória, 10 a 26 MB).
+MAXIMO_NA_FILA = 4
+_FILA: "queue.Queue[tuple]" = queue.Queue(maxsize=MAXIMO_NA_FILA)
+_GRAVADOR: threading.Thread | None = None
+_TRANCA_DO_GRAVADOR = threading.Lock()
+
+
+def _gravar_da_fila() -> None:
+    """O fio do gravador: grava uma por uma, para sempre (é um fio de fundo: morre com o programa)."""
+    while True:
+        pasta, impressao, imagem, deixou = _FILA.get()
+        try:
+            gravar(pasta, impressao, imagem, deixou)
+        except Exception as erro:  # noqa: BLE001 - gravar já não levanta; isto é só para o fio nunca morrer
+            _anotar("gravador", repr(erro))
+        finally:
+            _FILA.task_done()
+
+
+def gravar_por_tras(pasta: str | Path | None, impressao: str, imagem: np.ndarray, deixou: Any = None) -> bool:
+    """Deixa a página na fila do gravador e volta na hora. Devolve False se não entrou (sem pasta, ou a fila cheia: a
+    página fica sem guardar). Quem chama não espera a gravação nem sabe se ela deu certo: a leitura confere tudo (ler)."""
+    global _GRAVADOR
+    if pasta is None or imagem is None:
+        return False
+    with _TRANCA_DO_GRAVADOR:
+        if _GRAVADOR is None or not _GRAVADOR.is_alive():
+            _GRAVADOR = threading.Thread(target=_gravar_da_fila, daemon=True, name="paginas guardadas no disco")
+            _GRAVADOR.start()
+    try:
+        _FILA.put_nowait((pasta, impressao, imagem, deixou))
+        return True
+    except queue.Full:
+        return False
+
+
+def esperar_gravacoes(limite_s: float = 10.0) -> bool:
+    """Espera a fila do gravador esvaziar (fechar o livro; os testes), até `limite_s` segundos. Devolve True se
+    esvaziou; False se o limite venceu (o que faltava fica sem guardar, ou é gravado depois: nada se perde do
+    projeto). Espera o fim de verdade (a contagem da fila), não um tempo fixo."""
+    import time
+
+    fim = time.monotonic() + limite_s
+    while _FILA.unfinished_tasks:
+        if time.monotonic() > fim:
+            return False
+        time.sleep(0.01)
+    return True
 
 def _montar(impressao: str, imagem: np.ndarray, deixou: Any) -> bytes:
     ok, png = cv2.imencode(".png", np.ascontiguousarray(imagem), [cv2.IMWRITE_PNG_COMPRESSION, NIVEL_DO_PNG])

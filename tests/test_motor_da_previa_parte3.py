@@ -462,6 +462,7 @@ def _abrir_e_guardar(janela, pdf, tmp_path):  # noqa: F811
     tela._escolher_filtro(MELHORAR)
     _assentar(tela)
     janela._salvar_agora()
+    assert G.esperar_gravacoes(60), "a fila do gravador não esvaziou"      # o gravador grava num fio próprio
     pasta = tela.previas.pasta_do_disco
     assert pasta is not None and list(pasta.glob("*" + G.EXTENSAO)), "nada foi guardado no disco"
     return livro, pasta
@@ -619,3 +620,33 @@ def test_d065_disco_cheio_peca_de_mentira_so_a_logica(desenho_de_verdade, tmp_pa
     assert G._arquivo(pasta, "a pagina").read_bytes() == antes
     assert not list(pasta.glob("*.tmp"))
 
+
+
+def test_d065_a_gravacao_no_disco_nao_ocupa_o_lugar_do_desenho(desenho_de_verdade, tmp_path, monkeypatch):
+    """A página desenhada vai para a fila do gravador (um fio só, por trás) e quem pediu volta na hora: a gravação não
+    ocupa o lugar do desenho seguinte (achado da rodada do GitHub de 24/12). Fila cheia: fica sem guardar, sem travar.
+    Fechar o livro espera a fila (esperar_gravacoes) e a página está no disco, idêntica."""
+    import threading
+
+    from core import paginas_guardadas as G
+
+    monkeypatch.setattr(G, "raiz", lambda: tmp_path / "paginas-prontas")
+    projeto, img, deixou = desenho_de_verdade
+    pasta = G.pasta_do_livro("livro")
+    segura = threading.Event()
+    gravar_de_verdade = G.gravar
+
+    def gravar_devagar(*a, **k):                     # o gravador fica preso até o teste soltar
+        segura.wait(30)
+        return gravar_de_verdade(*a, **k)
+
+    monkeypatch.setattr(G, "gravar", gravar_devagar)
+    assert G.gravar_por_tras(pasta, "pagina 0", img, deixou)            # volta na hora, com o gravador preso
+    for n in range(1, G.MAXIMO_NA_FILA + 1):
+        G.gravar_por_tras(pasta, f"pagina {n}", img, deixou)
+    assert not G.gravar_por_tras(pasta, "uma a mais", img, deixou), "a fila não tem limite"
+    segura.set()
+    assert G.esperar_gravacoes(60)
+    lida = G.ler(pasta, "pagina 0")
+    assert lida is not None and np.array_equal(lida.imagem, img)
+    assert G.ler(pasta, "uma a mais") is None

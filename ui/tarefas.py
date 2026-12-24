@@ -1017,8 +1017,9 @@ class _TarefaPrevia(QRunnable):
     pasta_do_disco (terceira parte do motor, 23/12/2026; D-065): a pasta das paginas
     prontas guardadas deste livro (core/paginas_guardadas). Com ela, a pagina como
     esta (a grande e a da miniatura) e tirada de la se ja foi feita neste estado e
-    nesta versao do programa, e a desenhada e guardada la DEPOIS de a tela ser
-    avisada (a gravacao nao atrasa a pagina). None: nada e lido nem gravado (os
+    nesta versao do programa, e a desenhada vai para a fila do gravador DEPOIS de a
+    tela ser avisada (core/paginas_guardadas.gravar_por_tras: a gravacao nao atrasa a
+    pagina nem o desenho seguinte). None: nada e lido nem gravado (os
     scripts e o teste de velocidade, que usam o gerenciador sem a janela)."""
 
     def __init__(self, chave: str, caminho_pdf: str, projeto: Projeto,
@@ -1050,9 +1051,10 @@ class _TarefaPrevia(QRunnable):
             _emitir_se_vivo(self.sinais, self.sinais.falhou, self.chave, self.pedido)
             return
         _emitir_se_vivo(self.sinais, self.sinais.pronta, self.chave, desenho, self.pedido)
-        # depois de a tela ser avisada: a pagina desenhada vai para o disco (falha = fica sem guardar; nunca levanta)
+        # depois de a tela ser avisada: a pagina desenhada vai para a fila do gravador do disco, que grava num fio
+        # proprio (o desenho seguinte nao espera a gravacao; fila cheia = fica sem guardar; nunca levanta)
         for impressao, imagem, anotado in self._para_gravar:
-            paginas_guardadas.gravar(self.pasta_do_disco, impressao, imagem, anotado)
+            paginas_guardadas.gravar_por_tras(self.pasta_do_disco, impressao, imagem, anotado)
         self._para_gravar = []
 
     def _desenhar(self) -> _Desenho:
@@ -1950,6 +1952,10 @@ class GerenciadorPrevias(QObject):
         self._em_tamanho_real.clear()
         self._mesma_imagem.clear()
         self._guardados = None
+        # as paginas deste livro que ainda esperam a gravacao no disco terminam agora (com limite): reabrir o livro
+        # logo depois as acha guardadas
+        if self.pasta_do_disco is not None:
+            paginas_guardadas.esperar_gravacoes()
         # O servidor de paginas fecha este livro na hora (senao, em meio
         # segundo): a pessoa pode mover ou renomear o PDF logo depois de
         # fechar ou trocar de livro (core/paginas_em_outro_processo.py).

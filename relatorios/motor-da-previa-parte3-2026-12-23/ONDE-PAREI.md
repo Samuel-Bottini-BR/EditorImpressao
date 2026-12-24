@@ -515,7 +515,12 @@ a página anterior também é adiantada; e os três testes antigos que cobravam 
 ## Velocidade
 
 **Filtro de velocidade do GitHub, rodada 51530132892** (antes `c17c0c0d`, depois `37506ff3`, a mesma máquina,
-alternados): (em andamento; o veredito entra aqui ao terminar).
+alternados, três rodadas de cada): **"Veredito: igual (dentro do vai-e-vem)"**. Abrir o livro 31,2 → 31,0 s (-0,6%;
+vai-e-vem 1,3%); trocar de página (média de 20) 7,43 → 7,44 s (+0,2%); Mágico pro, 10 páginas, 43,3 → 43,2 s (-0,3%);
+Preto e branco, 10 páginas, 23,8 → 23,6 s (-0,9%); a pior troca 12,69 → 12,74 s (só informativo). Ele usa o
+gerenciador das prévias sem a janela: mede a página grande, a troca de página (com as vizinhas, agora também a anterior)
+e o PDF, e não as miniaturas (ressalva 1). O commit medido (`37506ff3`) tem o mesmo código do programa da entrega: depois
+dele só mudaram relatórios e provas.
 
 O que se mediu no PC está no item 7: a página grande igual com e sem o disco e a anterior na mesma hora; a memória igual
 (2.678 MB); "Todas as páginas" termina (antes não terminava).
