@@ -199,3 +199,27 @@ Nada do programa mudou.
 - **Não gravei em `D:\Livros para imprimir\`:** a receita não serviu neste grupo (o risco da lombada fica), e acertar à
   mão as ~30 páginas é uma escolha que muda o tempo de cada livro deste grupo: vai como pergunta ao Samuel. O PDF de
   teste fica em `saida_edicao3/pdfs/MFS009-borda.pdf`.
+
+### A latim do LuraDocument: De laudibus B. Mariae Virginis (LUL-020 = LUL-021), 170 páginas — PARADO na pergunta
+
+- **21h20 — Olhei o livro inteiro antes** (2 folhas de contato): impresso antigo em latim, letra gótica miúda e
+  cerrada, notas impressas na margem ("Questio", "Nota"), número da folha no alto à direita, figuras de arcos nas p. 150
+  a 159 e uma roda na p. 3, anotações à mão de leitores (p. 28, 34, 84, 164 e no pé da p. 170), manchas na p. 1 (o
+  sumário: o livro começa nele, sem folha de rosto, aviso da segunda rodada) e beiradas sujas na p. 170. Sem capa,
+  guardas nem páginas em branco no arquivo: nada a tirar.
+- **21h22 — Abri, "Sim, tirar o fundo"; filtros na tela cheia** (p. 40, `prints/filtros-LUL020-p040.png`): na imagem
+  da tela cheia a letra gótica miúda não se distingue entre os filtros; o Preto e branco engrossa e fecha a letra.
+  **Tirar o fundo** (a receita do tipo A).
+- **21h25 — Automático** (Endireitar, Cortar seguindo o conteúdo, Tirar o fundo, Margens iguais): 7 s; "Para revisar":
+  17 "contas discordam", 2 ângulo, nenhuma em branco. PDF de teste: 170 páginas, nenhuma amarela, nenhuma risca,
+  **nenhuma tinta perdida** (as notas da margem ficaram: `perdas.py`, 1 mancha pequena).
+- **MAS — achado que muda o grupo inteiro:** o arquivo do LuraDocument **diz que a página tem 4,8 × 6,8 cm** (a imagem
+  tem 1134 × 1600 pontos: 600 por polegada nesse tamanho). O programa refaz a página com 300 pontos por polegada **desse
+  tamanho declarado**: o PDF editado sai com **6,8 × 7,6 cm** por página e **metade dos pontos** da imagem original
+  (`prints/resolucao-LUL020-p040.png`). E as Margens iguais (10 e 5 mm) num papel de 4,8 cm ficam enormes perto do
+  texto (a página editada fica quase quadrada, com o texto num canto). Ao imprimir no tamanho de um livro, a letra sai
+  mais borrada que a do arquivo original. **Ainda não se sabe se é defeito do programa** (ele confia no tamanho que o PDF
+  declara) ou só destes arquivos; não gravei, e vai como pergunta ao Samuel.
+- **Medi o tamanho declarado nos outros livros:** LUL-018 (Contemplationes) também diz 4,8 × 6,8 cm; LUL-011 (Ars magna)
+  7,5 × 10,6 cm; LUL-101 (Opera parva) 17,7 × 25,8 cm (normal). Os volumes das Obres que vieram do LuraDocument dizem
+  11 a 13 × 21 a 22 cm (normal).

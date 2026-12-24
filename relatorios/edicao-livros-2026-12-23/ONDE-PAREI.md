@@ -9,10 +9,10 @@ nenhuma linha do programa muda).
 
 1. [x] A lista desta rodada (55 livros: 20 A comum, 4 A latim LuraDocument, 24 D comum, 7 D 150 pontos).
 2. [x] Os livros que já estavam prontos ou mudaram: Filosofia Concreta tomo 3 (MFS-029, conferido e gravado); Obres vol. 3 refeito com o LUL-087 (sem corte, só Margens iguais; gravado).
-3. [ ] Os livros comuns, um por vez (um commit a cada livro pronto).
-4. [ ] O primeiro livro de cada grupo novo (LuraDocument em latim; 150 pontos; com figura) e a pergunta.
-5. [ ] As notas para a skill, versão 3.
-6. [ ] Entregar.
+3. [~] Os livros comuns, um por vez: **1 pronto** (Filosofia Concreta tomo 1, MFS-023); os outros 50 não couberam nesta rodada (lista no fim, "O que falta").
+4. [x] O primeiro livro de cada grupo novo: 150 pontos (Aristóteles e as mutações, MFS-009) e latim do LuraDocument (De laudibus, LUL-020), os dois editados numa cópia e **PARADOS nas perguntas 1 e 2**; "com figura": o Aristóteles tem um esquema, que saiu inteiro (sem livro próprio ainda).
+5. [x] As notas para a skill, versão 3 (`notas-para-a-skill.md`, `.html`, `.pdf`).
+6. [x] Entregar: relatório `edicao` (três formatos), diário (três formatos), registro conferido contra a pasta (6 PDFs, 9 linhas, nenhuma sobra).
 
 ## Item 1 — a lista desta rodada
 
@@ -196,6 +196,178 @@ número está com outro agente (`relatorios/investigacao-corte-2026-12-23/`).
 Não uso peça de fora nova. Uso o PyMuPDF (`fitz`) só para ler os PDFs (contar páginas, desenhar miniaturas, ler o texto
 por dentro dos que têm OCR), como nas rodadas anteriores.
 
+## O que foi feito
+
+Editei e gravei em `D:\Livros para imprimir\` três livros (Filosofia Concreta tomos 1 e 3; Obres de Ramon Lull vol. 3,
+refeito com o LUL-087), testando em cada um os três jeitos de cortar e conferindo o PDF página por página; editei numa
+cópia o primeiro livro de dois grupos novos (150 pontos; latim do LuraDocument) e parei nas perguntas. Escrevi os
+programas de conferir que faltavam (`perdas.py`, `numeracao.py`, `conferir_tudo.py`), o diário, o relatório e as notas
+para a skill, versão 3.
+
+## Arquivos criados ou alterados
+
+- `relatorios/edicao-livros-2026-12-23/ONDE-PAREI.md`, `edicao.md/.html/.pdf`, `diario.md/.html/.pdf`,
+  `notas-para-a-skill.md/.html/.pdf`
+- `relatorios/edicao-livros-2026-12-23/prints/` (14 imagens: filtros, legibilidade, provas dos defeitos)
+- `relatorios/edicao-livros-2026-12-23/programas/` (copiados da segunda rodada pelo git, com `saida_teste` trocado por
+  `saida_edicao3`; novos: `lista3.py`, `copiar_livro.py`, `perdas.py`, `numeracao.py`, `conferir_tudo.py`,
+  `montar_fotos.py`, `provas/*.json`, `legib/LUL087.json`, `MFS023.json`, `MFS009.json`, `LUL020.json`, e os pedidos
+  `a04_sim_fundo`, `b05_desligar_corte`, `b06_borda_cortar`, `e09_caixa_botao`, `m_mapa`, `p34_ver_avisos`,
+  `p36_esta_bom`, `p37_cancelar_confirmar`, `p38_botao_do_aviso`, `p39_arrastar_corte` (da primeira rodada),
+  `p40_ferramenta_cortar`; alterados: `b01_automatico` (o jeito de cortar por GUARDA), `p30_responder_caixa` (só
+  continua se eu disser que abri as páginas), `gravar_no_destino` (o jeito de cortar e as quatro colunas),
+  `legibilidade` (um arquivo de casos por livro))
+- `saida_edicao3/` (fora do git: um `.gitignore` com `*`)
+- Fora do projeto, só criados e acrescentados: `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\`
+  (tomo 1 e tomo 3), `D:\Livros para imprimir\Raimundo Lúlio\Obres de Ramon Lull\Volume 03\`, 5 linhas novas no
+  `registro_edicao.csv` e o `colunas_da_planilha.csv` (novo, 5 linhas).
+
+## Como cumpri cada uma
+
+- **D-1141, D-1142 (a ordem):** feita até onde coube; o que falta, com o porquê, em "O que falta". Prova (texto): este
+  ONDE-PAREI e o relatório `edicao`.
+- **D-1097 (sem perder conteúdo nem legibilidade):** cada livro gravado passou por `perdas.py` (nenhuma linha perdida;
+  cada mancha apontada aberta no mosaico), folha de contato do PDF inteiro aberta e lado a lado de perto. Prova (print):
+  `prints/legibilidade-LUL087-1..3`, `-MFS023-1..2`.
+- **D-1098 (só os da planilha):** só livros da planilha, só os tipos A e D.
+- **D-1106 (avisos de tomo, volume, partes faltando):** em cada livro, a numeração impressa lida página por página
+  (`numeracao.py`) e o índice conferido; os avisos estão no registro (tomo 1 e 3 de 3; vol. 3 = tomo II; números 241 e
+  242 que não existem no vol. 3; fac-símile sem número). Prova (texto): o registro e o diário.
+- **D-1109, D-1110 (pastas e registro):** tomos juntos na pasta do livro, subpasta por volume; registro com uma linha por
+  cópia de origem, conferido contra a pasta (6 PDFs, 9 linhas, nenhuma sobra). Prova (texto): o resultado da conferência
+  no diário/entrega.
+- **D-1111 (margens sim, cadernos não):** Margens iguais em todos; nenhum caderno.
+- **D-1112 (repetidos, escolhido e fora):** MFS-023 = MFS-026 e MFS-029 = MFS-030 conferidos byte a byte
+  (`copiar_livro.py`) e com duas linhas cada; no vol. 3, "escolhido LUL-087; ficou de fora LUL-067/068" na coluna da
+  escolha.
+- **D-1127 (quatro colunas; código não é identidade):** `colunas_da_planilha.csv` com as quatro colunas; nenhum nome de
+  arquivo tem o código.
+- **D-1129 a D-1132 (escolhas de arquivo):** vol. 3 com o 87; a lista usa o arquivo escolhido em cada livro.
+- **D-1072, D-1074, D-1075 (como o Kaique; print de cada problema; tela contra PDF):** programa usado pelos próprios
+  botões; cada problema com print (`prints/corte-cabecalho-LUL087.png`, `branco-de-outro-tamanho-LUL087.png`,
+  `sombra-150pontos-MFS009-p040.png`, `resolucao-LUL020-p040.png`, `risco-acertado-MFS023-p096.png`); a tela contra o
+  PDF dita no relatório.
+- **D-605:** nenhuma linha do programa mudou.
+- **D-1017:** as duas dúvidas viraram perguntas, e o trabalho desses grupos parou nelas.
+
+## Testes
+
+Nenhum arquivo do programa mudou; não escrevi teste do programa. Os ganchos de commit rodaram os testes da trava a cada
+commit (42 passaram, 3 pulados). Rodada do GitHub: ver "Commit" (disparada na entrega).
+
+## Testes com peça de mentira
+
+Nenhum: não há teste novo. Os programas de conferir leem os PDFs de verdade; o programa foi usado de verdade (escondido,
+com a pasta de dados separada).
+
+## Caminho e função
+
+Não é conserto. Cada livro: copiar (`copiar_livro.py`) → olhar (`folha_de_contato.py`) → abrir e "Sim, tirar o fundo"
+(a01, a02, a04) → filtros na tela cheia (p20, p21, p22, `lado_a_lado_filtros.py`) → Automático (b01, b02; b05 para "sem
+corte"; b06 para a borda preta) → "Para revisar" (b03, p27, p36, p38) → janela "Antes de processar" (p29, p30, p34) →
+processar (p31, p32) → mapa (m_mapa) → conferir (`conferir_tudo.py`, `numeracao.py`, mosaicos) → corrigir (p39, p40) →
+lado a lado (`legibilidade.py`) → gravar (`gravar_no_destino.py`).
+
+## Máquina ou olho
+
+Máquina: número de páginas, tamanhos, cor do papel, riscas, tinta perdida (`perdas.py`), numeração, registro contra a
+pasta. Olho: cada mosaico de perdas, cada folha de contato do PDF inteiro dos livros gravados, cada lado a lado, cada
+print de problema (abri todas as imagens que entraram no relatório). O veredito final de cada livro é do conferente
+separado (D-1135).
+
+## Ressalvas
+
+- **Só 3 livros gravados dos 55 da lista.** O resto não coube (ver "O que falta").
+- `perdas.py` dá falso alarme no livro de 150 pontos (a escala não casa); ali a conferência de perda foi de olho.
+- `riscas.py` não pega fio fino (o da p. 96 do tomo 1 saiu na folha de contato).
+- Nos livros gravados, olhei as folhas de contato em tamanho pequeno: um risco muito fino ou um ponto pode ter
+  escapado; o conferente separado olha cada página.
+- Duas vezes continuei a janela "Antes de processar" sem abrir todas as páginas (no vol. 3, 31/50/66/159, conferidas
+  depois no PDF; no terceiro PDF do tomo 1, que era só de teste). Escrito no diário.
+- O tomo 1 saiu com 12,6 × 18,0 cm, e o primeiro PDF de teste dele com 12,3 × 19,5: a mudança veio da rodada do
+  Automático depois do corte à mão; o PDF gravado foi conferido do zero (perdas, riscas, folha de contato).
+- O recado da gerente dizia que, no Obres vol. 3, "seguindo o conteúdo" guardou o cabeçalho; no LUL-087 apagou 7
+  (print). Pode ser diferença entre os dois arquivos do volume (o investigador pode ter usado o LUL-067).
+- O jeito de cortar foi para o começo da coluna "Avisos" do registro (o registro já tinha 8 colunas; uma coluna nova
+  desalinharia as linhas antigas).
+- A pasta de dados e as cópias ficam em `saida_edicao3/` (cerca de 2 GB de PDFs de teste).
+
+## Ideias e bugs
+
+**Bugs (para a Lista de bugs), 23/12/2026:**
+1. O corte "seguindo o conteúdo" apagou o cabeçalho em 7 páginas e uma faixa de enfeite de abertura de capítulo no
+   Obres vol. 3 (LUL-087), sem aviso no "Para revisar" (`prints/corte-cabecalho-LUL087.png`).
+2. A página "deixada em branco" sai de outro tamanho que as outras (menor ou maior, conforme o corte)
+   (`prints/branco-de-outro-tamanho-LUL087.png`).
+3. Nos PDFs do LuraDocument que declaram página minúscula (4,8 × 6,8 cm), o PDF editado sai com metade dos pontos da
+   imagem e as margens de 10/5 mm ficam desproporcionais (`prints/resolucao-LUL020-p040.png`). A confirmar.
+4. No painel "Já feito no livro todo", "Cortar seguindo o conteúdo" apareceu "não" depois de uma rodada do Automático
+   que ficou esperando atrás de duas janelas "Antes de processar" abertas (tomo 1; sem print).
+5. A ferramenta Cortar mostra a folha inteira, não o corte automático; puxar uma alça só faz o corte daquela página
+   crescer, e as Margens iguais aumentam todas as páginas (efeito do jeito do programa; diário, tomo 1).
+
+**Ideias (para a Lista de espera):** o "Para revisar" avisar página de tamanho diferente das outras depois das Margens
+iguais; um aviso quando o PDF declara uma página menor que 10 cm.
+
+## O que falta (para o próximo agente ou a próxima rodada)
+
+- **A comum (19):** Obres vol. 1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 (arquivos na lista
+  do item 1). Receita provável: a do vol. 3 (sem corte), conferindo os três jeitos.
+- **A latim LuraDocument (3 + o primeiro):** De laudibus (LUL-020, editado numa cópia), Ars magna, Contemplationes,
+  Opera parva — esperam a pergunta 2 (a Opera parva declara tamanho normal e poderia seguir).
+- **D comum (21):** Filosofia Concreta tomo 2 (MFS-024, já copiado), A sabedoria do ser e do nada, Análise de temas
+  sociais II e III, Curso de oratória, Dicionário de pedagogia, Filosofia da crise, Filosofia e cosmovisão, Métodos
+  lógicos I, II, III, Noologia geral, O problema social, O homem perante o infinito, Práticas de oratória, Psicologia,
+  Páginas várias, Sociologia fundamental, Teoria do conhecimento, Tratado de economia I e II, Tratado de simbólica.
+- **D 150 pontos (6 + o primeiro):** esperam a pergunta 1.
+
 ## Perguntas para o Samuel
 
-(vazia por enquanto)
+### Pergunta 1 — Livros de duas páginas por folha escaneados com pouca resolução (150 pontos): acerto à mão o fio da lombada?
+
+**Do que se trata.** São 7 livros do Mário (Aristóteles e as mutações, Convite à filosofia, os 3 volumes de Filosofia e
+história da cultura, Ontologia e cosmologia, Pitágoras e o tema do número). Editei o primeiro, "Aristóteles e as
+mutações", numa cópia.
+
+**O que acontece hoje.** Com a receita dos livros de duas páginas por folha, a sombra da lombada fica como um risco preto
+em 52 das 233 páginas. Ligando a opção "Achar a página dentro da borda preta" (no jeito "cortar fora"), sobra um pedaço
+curto do risco em umas 30 páginas. A letra ficou mais preta e nítida que no xerox; nada perdido. Prints:
+`prints/sombra-150pontos-MFS009-p040.png` e `prints/legibilidade-MFS009-1` a `-4`.
+
+**O que você escolhe:**
+- **A) Acertar à mão o corte das ~30 páginas com o fio** (ferramenta Cortar), em cada livro deste grupo: o livro sai sem
+  risco; cada livro leva bem mais tempo.
+- **B) Aceitar o fio fino nessas páginas:** mais rápido; o fio aparece na impressão, na beirada.
+- **Só comentário.**
+
+Sugiro **A**. Nada do programa muda em nenhuma das duas. Situação: editado numa cópia, não gravado.
+
+### Pergunta 2 — Os livros em latim do LuraDocument: o arquivo diz que a página é minúscula
+
+**Do que se trata.** Editei o primeiro, "De laudibus B. Mariae Virginis", numa cópia. O arquivo diz que cada página tem
+4,8 × 6,8 cm (a "Contemplationes" também; a "Ars magna", 7,5 × 10,6 cm). O programa confia nesse tamanho e refaz a
+página com metade dos pontos da imagem original; as margens de 1 cm e 0,5 cm ficam enormes perto de um texto de 5 cm.
+Nada sumiu (as notas na margem ficaram), mas, ampliada ao tamanho de um livro, a letra sai mais borrada que a do arquivo.
+Print: `prints/resolucao-LUL020-p040.png`. É defeito do programa ou destes arquivos: ainda não se sabe.
+
+**O que você escolhe:**
+- **A) Esperar um conserto do programa** (usar os pontos da imagem, não o tamanho declarado) antes de editar estes 3
+  livros; o resto segue.
+- **B) Editar assim mesmo**, com a letra um pouco mais borrada.
+- **Só comentário.**
+
+Sugiro **A**. Situação: editado numa cópia, não gravado.
+
+## Decisões procuradas antes de cada pergunta
+
+- Pergunta 1: a ordem (item 4) manda parar no primeiro livro de cada grupo novo e perguntar; procurei no Livro de
+  decisões "sombra", "lombada", "borda preta", "à mão": a D-1111 e as da edição não falam de acertar página por página;
+  a skill "editar-livros" manda "acerte à mão as páginas que precisarem", sem dizer quantas; com ~30 por livro, o tempo
+  muda e quem decide é ele.
+- Pergunta 2: procurei "LuraDocument", "tamanho da página", "resolução", "pontos por polegada" no Livro: só a regra de
+  que "scan de baixa resolução não se recupera" (CLAUDE.md §9), que não é este caso (o arquivo tem os pontos; o programa
+  é que reduz). Não há decisão.
+
+## Commit
+
+(preenchido abaixo, na entrega)

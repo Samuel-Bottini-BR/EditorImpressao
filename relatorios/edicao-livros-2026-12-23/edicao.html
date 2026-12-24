@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terceira rodada da edição dos livros</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Terceira rodada da edição dos livros: o que ficou pronto, o que falta e as perguntas</h1>
+<p>Editei, no Editor de Impressão (a versão de teste, escondida, com cópias dos livros), os livros da sua planilha dos dois
+tipos que já tinham receita: os escaneados com o fundo separado (Lúlio, as "Obres") e os de duas páginas por folha
+(Mário). Nenhuma linha do programa mudou. Em cada livro testei os três jeitos de cortar e fiquei com o que não apaga
+nada.</p>
+<h2>O que ficou pronto (em D:\Livros para imprimir)</h2>
+<ul>
+<li><strong>Filosofia Concreta, tomo 1</strong> (Mário) — 205 páginas. <code>Mário Ferreira dos Santos\Filosofia Concreta\</code>.</li>
+<li><strong>Filosofia Concreta, tomo 3</strong> (Mário) — 192 páginas, o editado em 21/12, conferido de novo e posto na pasta certa.
+  Sua pergunta de 22/12, "o livro acaba ali mesmo?": sim; o índice termina no capítulo da página 191 e o livro vai até a
+  196, fechando esse capítulo.</li>
+<li><strong>Obres de Ramon Lull, vol. 3</strong> (Lúlio) — 276 páginas, refeito com o arquivo que você escolheu (o 87).
+  <code>Raimundo Lúlio\Obres de Ramon Lull\Volume 03\</code>.</li>
+</ul>
+<p>Cada um tem as suas linhas no <code>registro_edicao.csv</code> (uma por cópia de origem, com o jeito de cortar) e no arquivo novo
+<code>colunas_da_planilha.csv</code> (as quatro colunas: Situação, Editado em, Caminho de saída, Observação do editor).</p>
+<h2>O que falta, e por quê</h2>
+<ul>
+<li><strong>50 livros dos dois tipos não foram editados nesta rodada:</strong> o tempo de cada livro com os três jeitos de cortar
+  (num volume das Obres, uns 45 minutos de máquina) e a conferência página por página não couberam numa rodada. A lista
+  está no ONDE-PAREI, livro por livro, e o próximo agente pode seguir dela.</li>
+<li><strong>Dois livros pararam numa pergunta sua</strong> (abaixo): o primeiro dos de 150 pontos e o primeiro dos latinos do
+  LuraDocument. Os outros desses dois grupos esperam a resposta.</li>
+</ul>
+<h2>Os avisos dos livros prontos</h2>
+<ul>
+<li><strong>Filosofia Concreta:</strong> a obra tem 3 tomos e os 3 estão na planilha (o tomo 2 ainda não editado).</li>
+<li><strong>Obres, vol. 3:</strong> é o tomo II do "Libre de Contemplació", que ocupa os volumes 2 a 8 (todos na planilha; o 8 espera a
+  escolha do arquivo). Na numeração do próprio livro, depois de "Illustracions y Notes", as páginas 241 e 242 não
+  aparecem (a primeira página das notas não tem número e a seguinte é a 244); o texto continua sem corte, e é igual nos
+  dois arquivos deste volume. O fac-símile em cores não tem número (é uma lâmina à parte).</li>
+</ul>
+<h2>Os jeitos de cortar: o que cada um fez</h2>
+<p><img alt="Obres vol. 3: o corte &quot;seguindo o conteúdo&quot; apagou o cabeçalho e o enfeite" src="prints/corte-cabecalho-LUL087.png" /></p>
+<ul>
+<li><strong>Obres, vol. 3:</strong> o corte "seguindo o conteúdo" apagou o cabeçalho ("Ramon Lull" e o número da página) em 7 páginas e
+  a faixa de enfeite de uma abertura de capítulo, <strong>sem aviso</strong> no "Para revisar". O corte de sempre guardou tudo, mas
+  deixou 13 páginas maiores que as outras. <strong>Sem corte, só as margens iguais</strong>, saiu tudo certo e do mesmo tamanho: foi o
+  escolhido. O preço: a página guarda a margem branca do livro, e no mesmo papel a letra sai uns 15% menor.</li>
+<li><strong>Filosofia Concreta, tomo 1:</strong> só "seguindo o conteúdo" tira a sombra da lombada (o corte de sempre a deixou em 118
+  páginas; sem corte, em 152). Uma página ficou com um fio da sombra e eu acertei o corte dela à mão.</li>
+</ul>
+<p><img alt="Filosofia Concreta, tomo 1: o fio da lombada tirado à mão" src="prints/risco-acertado-MFS023-p096.png" /></p>
+<h2>Lado a lado: nada perdido</h2>
+<p><img alt="Obres vol. 3, texto e nota de rodapé" src="prints/legibilidade-LUL087-1.png" /></p>
+<p><img alt="Obres vol. 3, o fac-símile em cores" src="prints/legibilidade-LUL087-2.png" /></p>
+<p><img alt="Obres vol. 3, página com o aviso do fundo tirado" src="prints/legibilidade-LUL087-3.png" /></p>
+<p><img alt="Filosofia Concreta, tomo 1, texto" src="prints/legibilidade-MFS023-1.png" /></p>
+<p><img alt="Filosofia Concreta, tomo 1, folha de rosto" src="prints/legibilidade-MFS023-2.png" /></p>
+<h2>Problemas do programa achados nesta rodada (com print)</h2>
+<ol>
+<li><strong>O corte "seguindo o conteúdo" apagou cabeçalhos e um enfeite no Obres vol. 3, sem aviso</strong> — defeito do programa
+   (o mesmo de 22/12, agora num livro do tipo das Obres). Print acima.</li>
+<li><strong>A página "deixada em branco" sai de outro tamanho que as outras</strong> — defeito do programa, novo. Menor com o corte
+   seguindo o conteúdo, maior com o corte de sempre.</li>
+</ol>
+<p><img alt="A página em branco de outro tamanho" src="prints/branco-de-outro-tamanho-LUL087.png" />
+3. <strong>O aviso "Corte deixou algo de fora" não acompanha o que sumiu</strong>: não avisou os 7 cabeçalhos apagados e avisou 9
+   páginas que estavam certas (com o outro corte) — defeito do programa (confirma a investigação do corte).
+4. <strong>Nos latinos do LuraDocument, o PDF editado sai com metade dos pontos do original</strong> — ainda não se sabe se é defeito
+   do programa ou destes arquivos (pergunta 2).</p>
+<p><img alt="A mesma linha, antes e depois" src="prints/resolucao-LUL020-p040.png" />
+5. <strong>A janela "Antes de processar" volta com outras páginas</strong> depois de responder um aviso (efeito do jeito do programa;
+   anotado para a skill).</p>
+<p><strong>A tela contra o PDF:</strong> com o corte de sempre, a área de trabalho mostrou o cabeçalho nas páginas avisadas e o PDF
+saiu com ele; as margens iguais não aparecem na Mão (defeito já anotado).</p>
+<h2>Perguntas para você</h2>
+<h3>Pergunta 1 — Livros de duas páginas por folha escaneados com pouca resolução (150 pontos): acerto à mão o fio da lombada?</h3>
+<p><strong>Do que se trata.</strong> São 7 livros do Mário (Aristóteles e as mutações, Convite à filosofia, os 3 volumes de Filosofia e
+história da cultura, Ontologia e cosmologia, Pitágoras e o tema do número). Editei o primeiro, "Aristóteles e as
+mutações".</p>
+<p><strong>O que acontece hoje.</strong> Com a receita dos livros de duas páginas por folha, a sombra da lombada fica como um risco preto
+em 52 das 233 páginas. Ligando a opção "Achar a página dentro da borda preta" (no jeito "cortar fora"), sobra um pedaço
+curto do risco em umas 30 páginas. A letra ficou mais preta e nítida que no xerox, nada perdido.</p>
+<p><img alt="Aristóteles e as mutações: a sombra da lombada" src="prints/sombra-150pontos-MFS009-p040.png" /></p>
+<p><img alt="Aristóteles e as mutações, texto" src="prints/legibilidade-MFS009-1.png" /></p>
+<p><img alt="Aristóteles e as mutações, folha de rosto" src="prints/legibilidade-MFS009-2.png" /></p>
+<p><img alt="Aristóteles e as mutações, o esquema" src="prints/legibilidade-MFS009-3.png" /></p>
+<p><img alt="Aristóteles e as mutações, página com o fio" src="prints/legibilidade-MFS009-4.png" /></p>
+<p><strong>O que você escolhe:</strong>
+- <strong>A) Acertar à mão o corte das ~30 páginas com o fio</strong> (ferramenta Cortar), em cada livro deste grupo: o livro sai sem
+  risco; cada livro leva bem mais tempo.
+- <strong>B) Aceitar o fio fino nessas páginas</strong>: sai mais rápido; o fio aparece na impressão, na beirada.
+- <strong>Só comentário.</strong></p>
+<p>Sugiro <strong>A</strong>. Nada do programa muda em nenhuma das duas. Situação: o livro está editado numa cópia, não gravado em
+"Livros para imprimir".</p>
+<h3>Pergunta 2 — Os latinos do LuraDocument: o arquivo diz que a página é minúscula</h3>
+<p><strong>Do que se trata.</strong> Editei o primeiro, "De laudibus B. Mariae Virginis". O arquivo diz que cada página tem 4,8 × 6,8
+cm (no LuraDocument, também a "Contemplationes" diz isso, e a "Ars magna" 7,5 × 10,6 cm). O programa confia nesse
+tamanho e refaz a página com metade dos pontos da imagem original; as margens de 1 cm e 0,5 cm ficam enormes perto de um
+texto de 5 cm. Nada sumiu (as notas na margem ficaram), mas, ampliada ao tamanho de um livro, a letra sai mais borrada
+que a do arquivo (print acima, no problema 4).</p>
+<p><strong>O que você escolhe:</strong>
+- <strong>A) Esperar um conserto do programa</strong> (ele usar os pontos da imagem, não o tamanho declarado) antes de editar estes 3
+  livros; o resto segue.
+- <strong>B) Editar assim mesmo</strong>, com a letra um pouco mais borrada.
+- <strong>Só comentário.</strong></p>
+<p>Sugiro <strong>A</strong>: a perda está na letra miúda, que é o que importa nestes livros. Situação: o livro está editado numa cópia,
+não gravado.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 23/12/2026 às 21:36</p>
+</body>
+</html>

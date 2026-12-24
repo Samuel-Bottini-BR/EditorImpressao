@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário da terceira rodada</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Diário da terceira rodada de edição: cada decisão, na hora, com o porquê</h1>
+<p>23/12/2026. Programa da versão de teste aberto escondido pela minha cópia (<code>programas/piloto.py</code>, pasta de dados em
+<code>saida_edicao3/dados</code>), acionado pelos próprios botões e caixas do programa; cópias dos livros em <code>saida_edicao3/livros/</code>.
+Nada do programa mudou.</p>
+<h2>Item 1 — a lista</h2>
+<ul>
+<li><strong>18h40 — Montei a lista desta rodada</strong> (<code>programas/lista3.py</code>): 55 livros dos tipos A e D, com o arquivo escolhido
+  pelo Samuel em cada livro repetido. Ficaram de fora os do "Não pode mexer" 7 e os arquivos que perderam a escolha. O
+  Arbor scientiae escolhido (LUL-002) é do tipo C e espera a escolha da edição: não entra. Por quê: a ordem manda só os
+  tipos com receita (A e D).</li>
+</ul>
+<h2>Programas novos de conferir (antes do item 2)</h2>
+<ul>
+<li><strong>19h00 — Escrevi <code>programas/perdas.py</code></strong>: procura, página por página, tinta do livro que ficou fora do PDF (o número
+  da página, o cabeçalho, uma linha). Por quê: o conferente de 22/12 achou números e cabeçalhos sumidos que quem editou
+  não viu olhando 4 a 6 páginas; a ordem pede conferir, em cada jeito de cortar, as páginas com número no pé e cabeçalho.
+  <strong>Prova de que pega o defeito:</strong> rodei nos dois livros de 22/12 em que o conferente achou o defeito. Versos Áureos:
+  apontou exatamente as 9 páginas sem número (1, 3, 7, 18, 21, 22, 27, 54, 72; a 2, com o número cortado ao meio, não:
+  metade do número ficou). Análise Dialéctica: apontou como "linha perdida no alto" as páginas 143, 144, 194, 201 e 207
+  (a 124 só fraca). Ajustes feitos para não dar falso alarme: o giro fino da página (o programa endireita), e tirar a
+  sombra da lombada partida em pedaços. Ressalva: é triagem; cada página apontada eu abro.</li>
+<li><strong>19h20 — Escrevi <code>programas/numeracao.py</code></strong>: lê o número impresso no alto e no pé de cada página com o Tesseract
+  (instalado no PC) e aponta onde a numeração pula, repete ou volta, também nos livros só de imagem.</li>
+</ul>
+<h2>Item 2 — os livros que já estavam prontos</h2>
+<h3>Filosofia Concreta, tomo 3 (MFS-029 = MFS-030), editado em 21/12</h3>
+<ul>
+<li><strong>19h25 — Conferi o PDF de 21/12 antes de gravar</strong> (ele foi cortado "seguindo o conteúdo", o jeito que apagou números
+  em 22/12): 192 páginas (certo: 194 menos 2 tiradas), todas 12,1 × 17,9 cm, nenhuma amarela ou cinza, nenhuma risca
+  de 2 cm. <code>perdas.py</code>: nenhuma linha perdida; 22 páginas com manchas pequenas, que abri no mosaico
+  (<code>saida_edicao3/conf/MFS029-antigo4/mosaico-01.png</code>): todas são pedaços da sombra da lombada, nenhum número nem letra.
+  Folha de contato do PDF inteiro (3 imagens, 192 páginas): cabeçalhos com número em todas as páginas de texto, as 6
+  brancas são as deixadas em branco de propósito. Numeração (<code>numeracao.py</code>): lida em 143 páginas, sempre a página do
+  PDF + 4, sem salto (as leituras fora disso são erro do leitor: 59 lida "44", 73 lida "97").</li>
+<li><strong>O livro acaba ali mesmo?</strong> (a pergunta do Samuel de 22/12, com o print da última página): sim. O índice termina em
+  "Precisão Dialéctica da Conceituação Oferecida Até Aqui ... 191", e o PDF vai até a página impressa 196, que fecha esse
+  capítulo com o fim de uma citação. Não há outro capítulo depois no índice.</li>
+<li><strong>19h35 — Gravado</strong> em <code>D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
+  3.pdf</code> (os tomos juntos na pasta do livro, D-1109), 2 linhas no registro (MFS-029 e MFS-030) e 2 nas colunas.</li>
+</ul>
+<h3>Obres de Ramon Lull, vol. 3 (LUL-087), refeito no lugar do LUL-067 de 21/12 (o Samuel: "3-  87")</h3>
+<ul>
+<li><strong>18h50 — Olhei o livro inteiro antes</strong> (4 folhas de contato, 288 páginas). É a mesma edição do LUL-067 (Palma, 1906).
+  p. 1 capa de pano verde; p. 2 a 5 guardas; p. 6 a página do Internet Archive ("Digitized by the Internet Archive");
+  p. 7 meia folha de rosto ("Obres de Ramon Lull ... Volum III"); p. 8 lista das publicações; p. 9 folha de rosto em
+  vermelho e preto ("Libre de Contemplació en Deu ... Tom II ... 1906"); p. 10 verso com carimbo e o número a lápis
+  17703; p. 11 "Libre de Contemplacio, Vol. I (Acabament)"; p. 33 o fac-símile em cores (vermelho e preto); p. 249
+  "Illustracions y Notes"; p. 279 a 282 a Taula (índice); p. 283 a 286 guardas; p. 287 o bolso de empréstimo da
+  biblioteca; p. 288 contracapa. Versos em branco de dentro: 12, 34, 248, 250, 278.</li>
+<li><strong>Numeração impressa</strong> (<code>numeracao.py</code>, lida em 238 páginas): segue sem pulo de 8 (p. 16) a 237 (p. 247), com dois
+  desvios, que abri: (1) o fac-símile e o verso dele (p. 33 e 34) não têm número (é uma lâmina fora do texto, normal);
+  (2) depois de "Illustracions y Notes", a primeira página das notas (p. 251) não tem número e a seguinte (p. 252) é a
+  244: os números 241 e 242 não aparecem. O texto das notas não parece cortado (a p. 251 começa a seção, a 252 continua
+  com "Text original"). É o mesmo nos dois arquivos deste volume (a segunda rodada comparou o LUL-067 e o LUL-087 página
+  por página). Aviso no registro. As outras diferenças (125, 185 a 187) são erro do leitor (lê "15" por 115).</li>
+<li><strong>Avisos de obra:</strong> é o volume 3 das Obres de Ramon Lull e o tomo II do Libre de Contemplació, que ocupa os volumes 2
+  a 8 (todos na planilha; o vol. 8 espera a escolha do arquivo). Acaba na Taula, como deve.</li>
+<li><strong>18h52 — Abri a cópia no programa</strong> e respondi <strong>"Sim, tirar o fundo"</strong> à pergunta do fundo separado.</li>
+<li><strong>19h00 — Automático no livro todo</strong>: Endireitar, Cortar <strong>seguindo o conteúdo</strong>, Limpar a folha em <strong>Tirar o
+  fundo</strong>, Margens iguais (10/5/10/5 mm, "onde estava na página"); sem Dividir, Gravuras, Cadernos. 345 s.</li>
+<li><strong>19h02 — "Para revisar"</strong>: 17 páginas (14 em branco, 10 contas do endireitar, 2 ângulo diferente, 2 muito torta, 1
+  ângulo suspeito; as capas e guardas). <strong>Tirei do livro</strong> 1 a 6 e 283 a 288 (12, número par: a folha de rosto continua
+  do lado da frente) e <strong>deixei em branco</strong> 12, 34, 248, 250 e 278.</li>
+<li><strong>19h03 — Comparei os filtros na tela cheia</strong> (p. 40 com nota de rodapé, de perto; p. 9 folha de rosto;
+  <code>prints/filtros-LUL087-p040.png</code> e <code>-p009.png</code>). Depois do "Sim", todos saem com papel branco; o Preto e branco
+  engrossa a letra e põe o vermelho em preto; Tirar o fundo deixa a letra do scan e o vermelho. <strong>Escolhi Tirar o
+  fundo</strong> (a receita do tipo A).</li>
+<li><strong>19h05 — A janela "Antes de processar" listou as p. 7, 9 e 10 ("Conferir o fundo tirado") e 11 ("Endireitar: as
+  contas discordam"). Cliquei "ver" e abri as quatro</strong> (<code>saida_edicao3/conf/LUL087-avisos-7-9-10-11.png</code>): o papel
+  saiu branco nas três (diferente do LUL-067 de 21/12, em que a 7 e a 10 ficaram amarelas), o carimbo e o número a
+  lápis da p. 10 ficaram, a 11 está reta. Cliquei "está bom assim" em cada uma.</li>
+<li><strong>19h07 — ERRO MEU, corrigido:</strong> depois do "está bom assim", a janela "Antes de processar" voltou com outras duas (13,
+  "Corte deixou algo de fora"; 33, "Página muito maior") e eu cliquei "continuar assim mesmo" sem abrir (o pedido
+  respondia a janela sozinho). Percebi na foto da janela, voltei da janela "Confirmar e processar" ("voltar") e abri as
+  duas (<code>saida_edicao3/conf/LUL087-avisos-13-33.png</code>). Na 13 ("Als suscriptors") cliquei <strong>"usar o corte alargado"</strong>,
+  o botão do próprio aviso (o corte inclui o que ficou de fora). Na 33 (o fac-símile, maior que as outras) cliquei
+  "está certo": a página maior guarda a legenda inteira; na impressão ela se reduz. Lição para as notas: o pedido que
+  responde a janela "Antes de processar" não pode clicar "continuar" sem eu ver a lista.</li>
+<li><strong>19h09 — Processei o primeiro PDF (corte seguindo o conteúdo).</strong></li>
+<li><strong>19h22 — Primeiro PDF (corte seguindo o conteúdo): 276 páginas (certo: 288 − 12), 12 min 36 s, 294 MB.</strong> Conferido
+  por máquina (<code>conferir_tudo.py</code>): nenhuma página amarela; mas <strong>o corte seguindo o conteúdo apagou o cabeçalho
+  ("RAMON LULL" e o número da página) em 7 páginas</strong> (PDF 20, 138, 164, 180, 202, 236, 255 = originais 26, 144, 170,
+  186, 208, 242, 261) <strong>e a faixa de enfeite do alto de uma abertura de capítulo</strong> (PDF 108 = original 114, "De la
+  XVIIª distincció"). Abri o mosaico das perdas (<code>saida_edicao3/conf/LUL087-conteudo/perdas/mosaico-01.png</code>) e a
+  página 108 inteira, lado a lado com o original: confirmado. <strong>O "Para revisar" não avisou nenhuma dessas páginas.</strong>
+  É o defeito já anotado em 22/12 (o corte seguindo o conteúdo apaga cabeçalho), agora também a faixa de enfeite.
+  <strong>Defeito do programa.</strong> Também: <strong>as 5 páginas deixadas em branco saíram menores que as outras</strong> (12,2 × 18,9 cm
+  contra 14,2 × 21,0): achado novo, a conferir no PDF seguinte.</li>
+<li><strong>19h27 — Segundo teste: o corte de sempre.</strong> Automático de novo, só com "Cortar seguindo o conteúdo" desmarcado; à
+  pergunta "1 página foi mexida à mão... Pular?" respondi "Rodar nelas também" (a p. 13 do corte alargado), para
+  testar o jeito no livro inteiro. 288 s.</li>
+<li><strong>19h32 — A janela "Antes de processar" listou 9 páginas "Corte deixou algo de fora"</strong> (26, 51, 68, 144, 170, 186,
+  208, 242, 261): são quase as mesmas em que o outro corte apagou o cabeçalho, e aqui o programa avisa. Cliquei "ver"
+  e abri as 9 e a 34 na área de trabalho (<code>saida_edicao3/conf/LUL087-sempre-avisos-a.png</code> e <code>-b.png</code>): o cabeçalho
+  está em todas. <strong>ERRO MEU:</strong> a lista também tinha 31, 50, 66 e 159 ("Conferir o fundo tirado") e eu não as abri
+  antes de continuar; confiro as quatro no PDF contra o original.</li>
+<li><strong>19h35 — Processei o segundo PDF (corte de sempre).</strong></li>
+<li><strong>19h51 — Segundo PDF (corte de sempre): 276 páginas, nenhuma amarela, nenhuma tinta perdida</strong> (o cabeçalho e o
+  enfeite ficaram em todas). <strong>Mas 13 páginas saíram maiores que as outras</strong> (15,6 a 15,8 × 22,9 a 23,3 cm contra 13,5
+  × 21,0): as quase vazias (meia folha de rosto, folha de rosto, "Libre de Contemplacio Vol. I", "Illustracions y
+  Notes") e as 5 deixadas em branco. É o problema C de 21/12 (o corte de sempre não corta a página que acha "sem
+  conteúdo"). Na impressão, a letra delas sairia menor.</li>
+<li><strong>19h56 — Terceiro teste: sem corte, só Margens iguais.</strong> No Automático, deixei marcada só a etapa "Cortar as bordas"
+  e cliquei <strong>"desligar as marcadas"</strong> (tira o corte do livro todo). A janela "Antes de processar" listou 31, 50, 66,
+  159 ("Conferir o fundo tirado") e 66, 159, 249, 282 ("Página bem maior"): <strong>abri as seis antes de continuar</strong>
+  (<code>saida_edicao3/conf/LUL087-semcorte-avisos.png</code>): papel branco, florões e texto inteiros.</li>
+<li><strong>20h09 — Terceiro PDF (sem corte): 276 páginas, TODAS do mesmo tamanho (15,8 × 23,3 cm), nenhuma amarela, nenhuma
+  tinta perdida, nenhuma sombra</strong> (as 3 "riscas" que a medida achou são as faixas de enfeite das aberturas de
+  capítulo, conteúdo do livro: abri as três). Abri as 5 folhas de contato do PDF inteiro, página por página: tudo
+  branco, cabeçalhos em todas as páginas de texto, o fac-símile em cores. <strong>É o PDF escolhido.</strong> Ressalva: sem corte a
+  página guarda a margem branca do livro (15,8 cm em vez de 13,5 de largura); se o livro for impresso no mesmo papel,
+  a letra sai uns 15% menor do que com o corte. Por quê escolhi mesmo assim: é o único dos três jeitos que não apaga
+  nada e não deixa páginas de outro tamanho, e a ordem manda ficar com o que não perde nada.</li>
+<li><strong>Lado a lado</strong> (<code>prints/legibilidade-LUL087-1</code> a <code>-3</code>: texto com nota de rodapé, fac-símile com a legenda, página
+  com o aviso "Conferir o fundo tirado"): <strong>nada perdido</strong> nas três; o texto do verso que aparecia por transparência
+  saiu; a legenda do fac-símile inteira.</li>
+<li><strong>A tela contra o PDF (D-1075):</strong> no corte de sempre, a área de trabalho mostrou o cabeçalho nas 9 páginas avisadas, e
+  o PDF saiu com ele; no corte seguindo o conteúdo, eu não tinha olhado essas páginas na tela antes do PDF (o "Para
+  revisar" não as avisou), então não comparei. As Margens iguais não aparecem na Mão (defeito já anotado).</li>
+<li><strong>Achado novo (defeito do programa): a página "deixada em branco" sai de outro tamanho que as outras</strong> — menor com o
+  corte seguindo o conteúdo (12,2 × 18,9 contra 14,2 × 21,0), maior com o corte de sempre; igual só sem corte. Print:
+  <code>prints/branco-de-outro-tamanho-LUL087.png</code> (PDF p. 5, 6 e 7 na mesma escala).</li>
+<li><strong>Defeito do programa, com print:</strong> <code>prints/corte-cabecalho-LUL087.png</code> (o cabeçalho e a faixa de enfeite apagados
+  pelo corte seguindo o conteúdo, sem aviso no "Para revisar"; o corte de sempre os guardou e avisou "Corte deixou
+  algo de fora").</li>
+<li><strong>20h25 — Gravado</strong> em <code>D:\Livros para imprimir\Raimundo Lúlio\Obres de Ramon Lull\Volume 03\Obres de Ramon Lull, vol.
+  3 - Libre de Contemplació, tomo II.pdf</code> (276 páginas), 1 linha no registro (LUL-087, com o LUL-067/068 como "ficou de
+  fora") e 1 nas colunas. O PDF de 21/12 (com o LUL-067) continua na Área de Trabalho; não o apaguei.</li>
+</ul>
+<h2>Item 3 — os livros comuns</h2>
+<h3>Filosofia Concreta, tomo 1 (MFS-023 = MFS-026), D comum, 103 folhas</h3>
+<ul>
+<li><strong>20h15 — Olhei o livro inteiro antes</strong> (2 folhas de contato, 103 folhas): xerox de 212 pontos, duas páginas por folha,
+  sombra da lombada no meio de quase toda folha; folha 1: à esquerda em branco, à direita a folha de rosto ("Filosofia
+  Concreta, Tomo 1.º, Enciclopédia ... vol. X, 3.ª edição"); folha 3: o índice; sem figuras, sem cor. A última folha
+  (103) tem texto nas duas metades (p. 208 e 209 impressas): o livro termina nas "Teses dialécticas", o último capítulo
+  do índice (p. 197), com o parágrafo fechado. <strong>Avisos:</strong> tomo 1 de 3 (os três na planilha).</li>
+<li><strong>20h20 — Automático no livro todo:</strong> Dividir (o do ScanTailor), Endireitar, Cortar seguindo o conteúdo, Preto e
+  branco, Margens iguais. 55 s, 206 páginas. "Para revisar": 11 em branco, 13 "ângulo diferente", 7 "contas discordam".
+  <strong>Tirei do livro</strong> a p. 1 (a metade em branco da folha 1; a folha de rosto vira a página 1, do lado da frente) e
+  <strong>deixei em branco</strong> 7, 11, 25, 57, 63, 107, 127, 131, 137, 163.</li>
+<li><strong>20h22 — Filtros na tela cheia</strong> (p. 20; <code>prints/filtros-MFS023-p020.png</code>): o Preto e branco deixa a letra cheia e
+  preta, os outros ficam como o xerox. <strong>Preto e branco</strong> (a receita do tipo D).</li>
+<li><strong>20h26 — A janela "Antes de processar" listou 15 páginas</strong> (inclinação diferente, contas discordam): abri as 15
+  (<code>saida_edicao3/conf/MFS023-incl-a.png</code> e <code>-b.png</code>): todas retas. Continuei.</li>
+<li><strong>20h27 — Primeiro PDF (seguindo o conteúdo): 205 páginas (certo: 206 − 1), todas 12,3 × 19,5 cm, nenhuma cinza, 1
+  risca; <code>perdas.py</code>: nenhuma linha perdida, 24 páginas com manchas pequenas — abri os dois mosaicos: todas são pedaços
+  da sombra da lombada.</strong> Folhas de contato do PDF inteiro (4): limpo, com cabeçalho e número em todas as páginas de
+  texto. Numeração (lida em 134 páginas): sempre a página do PDF + 4, sem salto.</li>
+<li><strong>20h32 — Segundo PDF (corte de sempre): a sombra da lombada ficou em 118 páginas e as páginas saíram de 8 tamanhos
+  diferentes.</strong> <strong>20h37 — Terceiro (sem corte): sombra em 152 páginas</strong> (todas do mesmo tamanho). <strong>Escolhido: seguindo
+  o conteúdo.</strong> (Do terceiro, não abri as páginas da janela "Antes de processar" antes de continuar: era um PDF só de
+  teste, que descartei pelas medidas.)</li>
+<li><strong>20h40 — Um fio da sombra ficou na p. 96 do PDF</strong> (impressa 100), embaixo à direita, fino demais para a medida de
+  riscas: vi na folha de contato. Acertei o corte dessa página à mão (ferramenta Cortar, arrastando as alças de baixo e
+  da direita; depois a da esquerda e a de cima). <strong>Lição:</strong> na primeira tentativa deixei a alça da esquerda e a de cima
+  no lugar (a ferramenta mostra a folha inteira, não o corte automático), e o corte dessa página ficou maior que o das
+  outras: <strong>as Margens iguais puseram TODAS as páginas do tamanho dela</strong> (14,4 × 18,0 cm). Efeito de uma escolha minha,
+  mas fácil de cair: o corte à mão tem de ficar justo nos quatro lados. Refiz justo.</li>
+<li><strong>ERRO MEU de pilotagem:</strong> cliquei "Confirmar e processar" duas vezes seguidas e ficaram duas janelas "Antes de
+  processar" abertas, uma por baixo da outra; um "Rodar" do Automático ficou esperando por baixo delas. Fechei as duas
+  ("ver") e rodei o Automático de novo. No painel "Já feito no livro todo", "Cortar seguindo o conteúdo" apareceu "não"
+  depois daquela rodada atrapalhada e "sim" depois da rodada limpa.</li>
+<li><strong>20h56 — PDF final: 205 páginas, 12,6 × 18,0 cm (as 8 páginas em branco 12,3 × 18,0: a página deixada em branco sai de
+  outro tamanho, o defeito achado no vol. 3), nenhuma risca, nenhuma linha perdida</strong> (29 manchas pequenas: os dois
+  mosaicos abertos, todas sombra da lombada); folhas de contato do PDF inteiro (2 imagens): limpo; o fio da p. 96 saiu
+  (<code>prints/risco-acertado-MFS023-p096.png</code>). Lado a lado (<code>prints/legibilidade-MFS023-1</code> e <code>-2</code>): <strong>nada perdido</strong>.</li>
+<li><strong>21h00 — Gravado</strong> em <code>D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia Concreta\Filosofia Concreta - tomo
+  1.pdf</code>, 2 linhas no registro (MFS-023 e MFS-026) e 2 nas colunas.</li>
+</ul>
+<h2>Item 4 — o primeiro livro de cada grupo novo</h2>
+<h3>D de 150 pontos: Aristóteles e as mutações (MFS-009), 117 folhas — PARADO na pergunta ao Samuel</h3>
+<ul>
+<li><strong>21h00 — Olhei o livro inteiro antes</strong> (folha de contato): xerox de 150 pontos, a sombra da lombada larga e preta em
+  quase todas as folhas; folha 1 à direita a página de título ("Aristóteles e as Mutações"), folha 4 a folha de rosto
+  com o carimbo e os números da biblioteca municipal (ficam: estão sobre o impresso), folha 5 o índice; muitos versos em
+  branco; um esquema (figura de linhas) na p. 41 do PDF. <strong>Avisos:</strong> volume único.</li>
+<li><strong>21h03 — Automático com a receita do tipo D</strong> (Dividir, Endireitar, Cortar seguindo o conteúdo, Preto e branco,
+  Margens iguais). 54 s, 234 páginas. <strong>Tirei do livro</strong> a p. 1 (metade em branco da folha 1) e <strong>deixei em branco</strong> 21
+  versos em branco. O "Para revisar" avisou "Qualidade baixa" em 20 páginas (10 folhas escaneadas com menos pontos) e
+  "Corte deixou algo de fora" na 41: cliquei "usar o corte alargado".</li>
+<li><strong>21h10 — Primeiro PDF (a receita): 233 páginas (certo), mas a sombra da lombada ficou como um risco preto de cima a
+  baixo em 52 páginas</strong> (<code>riscas.py</code>). Neste livro <code>perdas.py</code> dá falso alarme (a página de 150 pontos não casa ponto a
+  ponto com o original): abri o mosaico das páginas com "linha perdida" e o texto está todo lá; a conferência de perda
+  aqui foi de olho, na folha de contato e no lado a lado.</li>
+<li><strong>21h18 — Segundo PDF: a receita + "Achar a página dentro da borda preta do scanner", "cortar fora"</strong> (não "pintar
+  de branco": a investigação do corte, recado da gerente, mostrou que pintar apaga cabeçalho). À pergunta "1 página foi
+  mexida à mão" respondi "Pular esta" (a 41 do corte alargado). <strong>O risco caiu de 52 para 34 páginas, e ficou curto (2 a
+  9 cm) em vez de 20 cm</strong> (as 3 horizontais das p. 7, 8 e 107 são o carimbo e um fio do livro). Abri as 2 folhas de
+  contato do PDF inteiro: o texto todo no lugar; o fio preto aparece na beirada de umas 30 páginas.</li>
+<li><strong>Lado a lado, 4 páginas</strong> (<code>prints/legibilidade-MFS009-1</code> a <code>-4</code>: texto, folha de rosto com carimbo, o esquema, a
+  página com o fio): <strong>nada perdido; a letra ficou mais preta e nítida que no xerox</strong>; na p. 40 sobra o fio no alto.
+  Prova da sombra: <code>prints/sombra-150pontos-MFS009-p040.png</code>.</li>
+<li><strong>Não gravei em <code>D:\Livros para imprimir\</code>:</strong> a receita não serviu neste grupo (o risco da lombada fica), e acertar à
+  mão as ~30 páginas é uma escolha que muda o tempo de cada livro deste grupo: vai como pergunta ao Samuel. O PDF de
+  teste fica em <code>saida_edicao3/pdfs/MFS009-borda.pdf</code>.</li>
+</ul>
+<h3>A latim do LuraDocument: De laudibus B. Mariae Virginis (LUL-020 = LUL-021), 170 páginas — PARADO na pergunta</h3>
+<ul>
+<li><strong>21h20 — Olhei o livro inteiro antes</strong> (2 folhas de contato): impresso antigo em latim, letra gótica miúda e
+  cerrada, notas impressas na margem ("Questio", "Nota"), número da folha no alto à direita, figuras de arcos nas p. 150
+  a 159 e uma roda na p. 3, anotações à mão de leitores (p. 28, 34, 84, 164 e no pé da p. 170), manchas na p. 1 (o
+  sumário: o livro começa nele, sem folha de rosto, aviso da segunda rodada) e beiradas sujas na p. 170. Sem capa,
+  guardas nem páginas em branco no arquivo: nada a tirar.</li>
+<li><strong>21h22 — Abri, "Sim, tirar o fundo"; filtros na tela cheia</strong> (p. 40, <code>prints/filtros-LUL020-p040.png</code>): na imagem
+  da tela cheia a letra gótica miúda não se distingue entre os filtros; o Preto e branco engrossa e fecha a letra.
+  <strong>Tirar o fundo</strong> (a receita do tipo A).</li>
+<li><strong>21h25 — Automático</strong> (Endireitar, Cortar seguindo o conteúdo, Tirar o fundo, Margens iguais): 7 s; "Para revisar":
+  17 "contas discordam", 2 ângulo, nenhuma em branco. PDF de teste: 170 páginas, nenhuma amarela, nenhuma risca,
+  <strong>nenhuma tinta perdida</strong> (as notas da margem ficaram: <code>perdas.py</code>, 1 mancha pequena).</li>
+<li><strong>MAS — achado que muda o grupo inteiro:</strong> o arquivo do LuraDocument <strong>diz que a página tem 4,8 × 6,8 cm</strong> (a imagem
+  tem 1134 × 1600 pontos: 600 por polegada nesse tamanho). O programa refaz a página com 300 pontos por polegada <strong>desse
+  tamanho declarado</strong>: o PDF editado sai com <strong>6,8 × 7,6 cm</strong> por página e <strong>metade dos pontos</strong> da imagem original
+  (<code>prints/resolucao-LUL020-p040.png</code>). E as Margens iguais (10 e 5 mm) num papel de 4,8 cm ficam enormes perto do
+  texto (a página editada fica quase quadrada, com o texto num canto). Ao imprimir no tamanho de um livro, a letra sai
+  mais borrada que a do arquivo original. <strong>Ainda não se sabe se é defeito do programa</strong> (ele confia no tamanho que o PDF
+  declara) ou só destes arquivos; não gravei, e vai como pergunta ao Samuel.</li>
+<li><strong>Medi o tamanho declarado nos outros livros:</strong> LUL-018 (Contemplationes) também diz 4,8 × 6,8 cm; LUL-011 (Ars magna)
+  7,5 × 10,6 cm; LUL-101 (Opera parva) 17,7 × 25,8 cm (normal). Os volumes das Obres que vieram do LuraDocument dizem
+  11 a 13 × 21 a 22 cm (normal).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 23/12/2026 às 21:36</p>
+</body>
+</html>

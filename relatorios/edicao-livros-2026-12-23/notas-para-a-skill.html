@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill, versão 3</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill de editar livros — versão 3 (proposta)</h1>
+<p>Terceira rodada, 23/12/2026. <strong>Só proposta:</strong> nada foi mexido em <code>.claude/</code>; a gerente confere e o Samuel vê antes de
+entrar na skill. Parte da versão 1 (21/12), do diário da segunda rodada (22/12) e da skill "editar-livros" versão 1
+(23/12); aqui vai só o que esta rodada acrescenta ou corrige. Cada regra diz de onde veio: "diário" = <code>diario.md</code> desta
+pasta, com o livro.</p>
+<h2>1. O corte: como escolher, livro a livro (o que mais mudou)</h2>
+<ol>
+<li><strong>Testar os três jeitos e medir, não supor.</strong> Em cada livro: o corte "seguindo o conteúdo", o corte de sempre e
+   "sem corte, só Margens iguais" (para o terceiro: no Automático, deixar marcada só a etapa "Cortar as bordas" e
+   clicar "desligar as marcadas"). Em cada PDF: número de páginas, tamanhos, cor, riscas, tinta perdida (diário, Obres
+   vol. 3 e Filosofia Concreta tomo 1).</li>
+<li><strong>O jeito que serve muda com o tipo de livro:</strong>
+   - <strong>Fundo separado, letra moderna (Obres vol. 3):</strong> "seguindo o conteúdo" <strong>apagou o cabeçalho em 7 páginas e uma
+     faixa de enfeite de abertura de capítulo, sem aviso</strong>; o corte de sempre guardou tudo, mas deixou <strong>13 páginas
+     maiores</strong> (as quase vazias e as em branco); <strong>sem corte</strong> saiu tudo certo e do mesmo tamanho — escolhido. Custo: a
+     página guarda a margem branca do livro, e no mesmo papel a letra sai uns 15% menor (diário, Obres vol. 3).
+     Atenção: o recado da gerente de 23/12 dizia que no Obres vol. 3 o cabeçalho ficou com "seguindo o conteúdo"; nesta
+     cópia (LUL-087) não ficou: conferir sempre, livro a livro.
+   - <strong>Duas páginas por folha, xerox de 212 pontos (Filosofia Concreta tomos 1 e 3):</strong> "seguindo o conteúdo" é o único
+     que tira a sombra da lombada; o corte de sempre deixou a sombra em 118 páginas, sem corte em 152 (diário, tomo 1).
+   - <strong>Duas páginas por folha, 150 pontos (Aristóteles e as mutações):</strong> nenhum serve sozinho; com "Achar a página
+     dentro da borda preta" em <strong>"cortar fora"</strong> o risco da lombada cai de 52 para ~30 páginas (diário, MFS-009). Pergunta
+     ao Samuel.</li>
+<li><strong>Nunca "pintar de branco" na borda preta:</strong> apaga o cabeçalho perto da sombra do alto (investigação do corte,
+   recado da gerente de 23/12). Usar "cortar fora".</li>
+<li><strong>O aviso "Corte deixou algo de fora" não prova nada:</strong> no Obres vol. 3 o corte "seguindo o conteúdo" apagou 7
+   cabeçalhos e o "Para revisar" não avisou nenhum; o mesmo livro com o corte de sempre avisou 9 páginas que estavam
+   certas (diário, Obres vol. 3; investigação: 5 de 16 páginas com defeito tiveram aviso).</li>
+<li><strong>Corte à mão: justo nos quatro lados.</strong> A ferramenta Cortar mostra a folha inteira, não o corte automático; se só
+   uma alça for puxada, o corte daquela página fica maior que o das outras e as Margens iguais põem <strong>todas</strong> as páginas
+   do tamanho dela (diário, tomo 1, p. 96).</li>
+</ol>
+<h2>2. A conferência de máquina (programas desta rodada)</h2>
+<ol>
+<li><strong><code>perdas.py</code></strong> acha, página por página, tinta do livro que não chegou ao PDF (número da página, cabeçalho, linha):
+   compara cada página do PDF com a folha original, com o giro do endireitar. <strong>Provado nos dois livros de 22/12:</strong>
+   achou exatamente as 9 páginas sem número dos Versos Áureos e os cabeçalhos da Análise Dialéctica. Mostra um mosaico
+   (original à esquerda, PDF à direita) que se abre. Limite: no livro de 150 pontos dá falso alarme (a escala não casa);
+   ali, a conferência é de olho (diário, programas; MFS-009).</li>
+<li><strong><code>numeracao.py</code></strong> lê o número impresso no alto e no pé de cada página com o Tesseract (instalado no PC) e aponta
+   onde a diferença "número − página" muda. Rodar no <strong>PDF editado</strong> (no original de duas páginas por folha lê mal).
+   Achou o fac-símile sem número e os números 241 e 242 que não existem no Obres vol. 3 (diário, Obres vol. 3).</li>
+<li><strong><code>conferir_tudo.py</code></strong> roda tudo de uma vez (páginas, tamanhos, cor, riscas, perdas, numeração, folha de contato).</li>
+<li><strong><code>riscas.py</code> não pega fio fino</strong>: um fio da lombada de 5 cm, cinza, passou (tomo 1, p. 96); só a folha de contato
+   pegou. E aponta como "risca" as faixas de enfeite e os fios do livro: abrir antes de chamar de sombra (Obres vol. 3).</li>
+</ol>
+<h2>3. O que conferir a mais no PDF</h2>
+<ol>
+<li><strong>A página "deixada em branco" sai de outro tamanho</strong> que as outras (menor com "seguindo o conteúdo", maior com o
+   corte de sempre). Defeito do programa; anotar no registro (diário, Obres vol. 3 e tomo 1).</li>
+<li><strong>Página do fac-símile maior:</strong> o "Para revisar" oferece "deixar do tamanho das outras" ou "está certo"; com "está
+   certo" a legenda fica inteira e a página sai maior (diário, Obres vol. 3).</li>
+<li><strong>Livro com os números faltando no próprio livro</strong> (ex.: depois de uma meia folha de rosto): ver se o texto continua
+   antes de dizer que falta página (diário, Obres vol. 3).</li>
+</ol>
+<h2>4. A janela "Antes de processar" (erros meus desta rodada)</h2>
+<ol>
+<li><strong>Depois de responder "está bom assim" ou "usar o corte alargado", a janela volta com outras páginas</strong>: abrir a lista
+   de novo antes de continuar (diário, Obres vol. 3, 19h07).</li>
+<li><strong>Ler a lista inteira</strong>: deixei passar 4 páginas "Conferir o fundo tirado" no meio de 13 (diário, Obres vol. 3,
+   19h32). O programa de pilotar agora só continua se eu disser que abri.</li>
+<li><strong>Não clicar "Confirmar e processar" de novo com a janela aberta</strong>: ficam duas janelas uma por baixo da outra, e o
+   Automático seguinte fica esperando (diário, tomo 1).</li>
+</ol>
+<h2>5. Por grupo</h2>
+<table>
+<thead>
+<tr>
+<th>grupo</th>
+<th>situação</th>
+<th>o que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, volumes das Obres (letra moderna, fundo separado)</td>
+<td>1 feito (vol. 3)</td>
+<td>Sim ao "tirar o fundo"; Tirar o fundo; sem corte, só Margens iguais (conferir com os três jeitos); tirar capa, guardas, página do Internet Archive e bolso (12 páginas); deixar em branco os versos</td>
+</tr>
+<tr>
+<td>A, latim do LuraDocument</td>
+<td>o primeiro em teste (De laudibus, LUL-020)</td>
+<td>ver o item 4 do relatório: notas impressas na margem e anotações à mão</td>
+</tr>
+<tr>
+<td>D comum (xerox 212 pontos)</td>
+<td>2 feitos (Filosofia Concreta tomos 1 e 3)</td>
+<td>a receita do tipo D com "seguindo o conteúdo"; procurar o fio da lombada na folha de contato; acertar à mão, justo</td>
+</tr>
+<tr>
+<td>D 150 pontos</td>
+<td>o primeiro testado (Aristóteles e as mutações), parado na pergunta</td>
+<td>a receita + borda preta "cortar fora"; sobra o fio em ~30 páginas: o Samuel decide se acerta à mão</td>
+</tr>
+<tr>
+<td>D com figura</td>
+<td>o Aristóteles tem um esquema (p. 41), que saiu inteiro</td>
+<td>sem caso próprio ainda</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Para o tempo de cada livro</h2>
+<ul>
+<li>Um volume das Obres (288 páginas, fundo separado): cada PDF leva 12 a 13 minutos e 290 MB; com os três jeitos de
+  cortar, uns 45 minutos de máquina (diário, Obres vol. 3).</li>
+<li>Um livro de duas páginas por folha (100 a 120 folhas): o Automático leva ~1 minuto e cada PDF ~1 minuto.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 23/12/2026 às 21:36</p>
+</body>
+</html>

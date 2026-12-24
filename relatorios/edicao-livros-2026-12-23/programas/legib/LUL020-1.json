@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-LUL020-1.png",
+ "altura": 560,
+ "titulo": "De laudibus B. Mariae Virginis (latim, LuraDocument) — texto corrido e nota na margem, de perto",
+ "linha": "Página 40 do PDF final (no PDF do livro: página 40). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.94). Caminho: endireitada, cortada seguindo o conteúdo, Tirar o fundo, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-020.pdf",
+   "pagina": 40,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL020-conteudo.pdf",
+   "pagina": 40,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/livros/LUL-020.pdf",
+   "pagina": 40,
+   "dpi": 300,
+   "recorte": [
+    0.05,
+    0.62,
+    0.55,
+    0.72
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "saida_edicao3/pdfs/LUL020-conteudo.pdf",
+   "pagina": 40,
+   "dpi": 300,
+   "recorte": [
+    0.18159203980099503,
+    0.6164079822616408,
+    0.5348258706467661,
+    0.70509977827051
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

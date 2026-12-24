@@ -1,0 +1,81 @@
+# Notas para a skill de editar livros — versão 3 (proposta)
+
+Terceira rodada, 23/12/2026. **Só proposta:** nada foi mexido em `.claude/`; a gerente confere e o Samuel vê antes de
+entrar na skill. Parte da versão 1 (21/12), do diário da segunda rodada (22/12) e da skill "editar-livros" versão 1
+(23/12); aqui vai só o que esta rodada acrescenta ou corrige. Cada regra diz de onde veio: "diário" = `diario.md` desta
+pasta, com o livro.
+
+## 1. O corte: como escolher, livro a livro (o que mais mudou)
+
+1. **Testar os três jeitos e medir, não supor.** Em cada livro: o corte "seguindo o conteúdo", o corte de sempre e
+   "sem corte, só Margens iguais" (para o terceiro: no Automático, deixar marcada só a etapa "Cortar as bordas" e
+   clicar "desligar as marcadas"). Em cada PDF: número de páginas, tamanhos, cor, riscas, tinta perdida (diário, Obres
+   vol. 3 e Filosofia Concreta tomo 1).
+2. **O jeito que serve muda com o tipo de livro:**
+   - **Fundo separado, letra moderna (Obres vol. 3):** "seguindo o conteúdo" **apagou o cabeçalho em 7 páginas e uma
+     faixa de enfeite de abertura de capítulo, sem aviso**; o corte de sempre guardou tudo, mas deixou **13 páginas
+     maiores** (as quase vazias e as em branco); **sem corte** saiu tudo certo e do mesmo tamanho — escolhido. Custo: a
+     página guarda a margem branca do livro, e no mesmo papel a letra sai uns 15% menor (diário, Obres vol. 3).
+     Atenção: o recado da gerente de 23/12 dizia que no Obres vol. 3 o cabeçalho ficou com "seguindo o conteúdo"; nesta
+     cópia (LUL-087) não ficou: conferir sempre, livro a livro.
+   - **Duas páginas por folha, xerox de 212 pontos (Filosofia Concreta tomos 1 e 3):** "seguindo o conteúdo" é o único
+     que tira a sombra da lombada; o corte de sempre deixou a sombra em 118 páginas, sem corte em 152 (diário, tomo 1).
+   - **Duas páginas por folha, 150 pontos (Aristóteles e as mutações):** nenhum serve sozinho; com "Achar a página
+     dentro da borda preta" em **"cortar fora"** o risco da lombada cai de 52 para ~30 páginas (diário, MFS-009). Pergunta
+     ao Samuel.
+3. **Nunca "pintar de branco" na borda preta:** apaga o cabeçalho perto da sombra do alto (investigação do corte,
+   recado da gerente de 23/12). Usar "cortar fora".
+4. **O aviso "Corte deixou algo de fora" não prova nada:** no Obres vol. 3 o corte "seguindo o conteúdo" apagou 7
+   cabeçalhos e o "Para revisar" não avisou nenhum; o mesmo livro com o corte de sempre avisou 9 páginas que estavam
+   certas (diário, Obres vol. 3; investigação: 5 de 16 páginas com defeito tiveram aviso).
+5. **Corte à mão: justo nos quatro lados.** A ferramenta Cortar mostra a folha inteira, não o corte automático; se só
+   uma alça for puxada, o corte daquela página fica maior que o das outras e as Margens iguais põem **todas** as páginas
+   do tamanho dela (diário, tomo 1, p. 96).
+
+## 2. A conferência de máquina (programas desta rodada)
+
+1. **`perdas.py`** acha, página por página, tinta do livro que não chegou ao PDF (número da página, cabeçalho, linha):
+   compara cada página do PDF com a folha original, com o giro do endireitar. **Provado nos dois livros de 22/12:**
+   achou exatamente as 9 páginas sem número dos Versos Áureos e os cabeçalhos da Análise Dialéctica. Mostra um mosaico
+   (original à esquerda, PDF à direita) que se abre. Limite: no livro de 150 pontos dá falso alarme (a escala não casa);
+   ali, a conferência é de olho (diário, programas; MFS-009).
+2. **`numeracao.py`** lê o número impresso no alto e no pé de cada página com o Tesseract (instalado no PC) e aponta
+   onde a diferença "número − página" muda. Rodar no **PDF editado** (no original de duas páginas por folha lê mal).
+   Achou o fac-símile sem número e os números 241 e 242 que não existem no Obres vol. 3 (diário, Obres vol. 3).
+3. **`conferir_tudo.py`** roda tudo de uma vez (páginas, tamanhos, cor, riscas, perdas, numeração, folha de contato).
+4. **`riscas.py` não pega fio fino**: um fio da lombada de 5 cm, cinza, passou (tomo 1, p. 96); só a folha de contato
+   pegou. E aponta como "risca" as faixas de enfeite e os fios do livro: abrir antes de chamar de sombra (Obres vol. 3).
+
+## 3. O que conferir a mais no PDF
+
+1. **A página "deixada em branco" sai de outro tamanho** que as outras (menor com "seguindo o conteúdo", maior com o
+   corte de sempre). Defeito do programa; anotar no registro (diário, Obres vol. 3 e tomo 1).
+2. **Página do fac-símile maior:** o "Para revisar" oferece "deixar do tamanho das outras" ou "está certo"; com "está
+   certo" a legenda fica inteira e a página sai maior (diário, Obres vol. 3).
+3. **Livro com os números faltando no próprio livro** (ex.: depois de uma meia folha de rosto): ver se o texto continua
+   antes de dizer que falta página (diário, Obres vol. 3).
+
+## 4. A janela "Antes de processar" (erros meus desta rodada)
+
+1. **Depois de responder "está bom assim" ou "usar o corte alargado", a janela volta com outras páginas**: abrir a lista
+   de novo antes de continuar (diário, Obres vol. 3, 19h07).
+2. **Ler a lista inteira**: deixei passar 4 páginas "Conferir o fundo tirado" no meio de 13 (diário, Obres vol. 3,
+   19h32). O programa de pilotar agora só continua se eu disser que abri.
+3. **Não clicar "Confirmar e processar" de novo com a janela aberta**: ficam duas janelas uma por baixo da outra, e o
+   Automático seguinte fica esperando (diário, tomo 1).
+
+## 5. Por grupo
+
+| grupo | situação | o que fazer |
+|---|---|---|
+| A, volumes das Obres (letra moderna, fundo separado) | 1 feito (vol. 3) | Sim ao "tirar o fundo"; Tirar o fundo; sem corte, só Margens iguais (conferir com os três jeitos); tirar capa, guardas, página do Internet Archive e bolso (12 páginas); deixar em branco os versos |
+| A, latim do LuraDocument | o primeiro em teste (De laudibus, LUL-020) | ver o item 4 do relatório: notas impressas na margem e anotações à mão |
+| D comum (xerox 212 pontos) | 2 feitos (Filosofia Concreta tomos 1 e 3) | a receita do tipo D com "seguindo o conteúdo"; procurar o fio da lombada na folha de contato; acertar à mão, justo |
+| D 150 pontos | o primeiro testado (Aristóteles e as mutações), parado na pergunta | a receita + borda preta "cortar fora"; sobra o fio em ~30 páginas: o Samuel decide se acerta à mão |
+| D com figura | o Aristóteles tem um esquema (p. 41), que saiu inteiro | sem caso próprio ainda |
+
+## 6. Para o tempo de cada livro
+
+- Um volume das Obres (288 páginas, fundo separado): cada PDF leva 12 a 13 minutos e 290 MB; com os três jeitos de
+  cortar, uns 45 minutos de máquina (diário, Obres vol. 3).
+- Um livro de duas páginas por folha (100 a 120 folhas): o Automático leva ~1 minuto e cada PDF ~1 minuto.
