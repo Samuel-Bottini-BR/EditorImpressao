@@ -1,0 +1,146 @@
+# ONDE PAREI — revisão do "A sabedoria do ser e do nada", volumes I e II (24/12/2026)
+
+Ordem: `relatorios/revisao-sabedoria-ser-nada-2026-12-24/ORDEM.md` (lida na pasta principal). Cópia:
+`.claude/worktrees/revisao-sabedoria-ser-nada`, ramo `revisao-sabedoria-ser-nada-2026-12-24`, partida `4253a776`.
+Começo: 08:16. Imagens de trabalho: `C:\Users\fotog\AppData\Local\Temp\claude\s\407050757852\scratchpad\sabedoria\`.
+
+## Situação
+
+Item 1 em andamento: olhadas as p. 1 a 87 do volume I (folhas 2 a 45 do scan).
+
+## Plano (copiado da ordem)
+
+1. Olhar as 407 páginas (230 do volume I e 177 do volume II), cada uma ao lado da página do original; anotar cada erro
+   com print; ver se alguma página do original que é do livro ficou de fora. Commit a cada 50 páginas.
+2. As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. O relatório `erros` (três formatos), comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+   formulário da entrega.
+
+## Arquivos que vou mexer
+
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/ONDE-PAREI.md`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/prints/`
+- `relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/`
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto, um de cada vez).
+- D-1151: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou
+  no aplicativo e se achou algum problema no app, todo aquele esquema."
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores
+  começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de
+  editar livros, o mesmo esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas
+  vendo elas mesmo"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes
+  faltando." / "se tiver mais de um volume também coloque uma pasta para cada volume"
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106);
+  um revisor por livro (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem nos PDFs: só leio. O Samuel recebe a lista de erros com prints, para decidir o conserto.
+
+## Perguntas para o Samuel
+
+(vazia)
+
+## As páginas, uma linha cada
+
+VOL I (número impresso = p. + 4)
+p.1 meia folha de rosto: texto certo; FIO preto em toda a altura à esquerda
+p.2 branca: certa
+p.3 Coleção: certa; fio pontilhado fino à esquerda
+p.4 Enciclopédia: certa; fio pontilhado à direita
+p.5 continuação da lista: certa; fio à esquerda e tracinho em cima
+p.6 branca (verso; no scan a foto da folha 5 é a folha de rosto com a metade esquerda em branco): certa
+p.7 folha de rosto I volume: certa; fio à esquerda e linha embaixo
+p.8 1a edição / Advertência: certa; fio pontilhado à direita
+p.9 "O Prof. Mário...": certa
+p.10 Índice: certa; fio pontilhado à direita
+p.11 Índice cont.: certa; fio à esquerda
+p.12 branca: ERRO página mais estreita (133,9 mm em vez de 138,7)
+p.13 (17) Panorama geral: certa; fio em L no canto de baixo à esquerda
+p.14 (18): certa; fio à direita
+p.15 (19): certa; fio à esquerda em toda a altura
+p.16 (20): certa; fio à esquerda (inteiro) e à direita (pontilhado)
+p.17 (21) curta: certa; fio pontilhado à esquerda
+p.18 branca: certa
+p.19 (23) Cap I: certa; risco horizontal em cima e fio em L embaixo à esquerda
+p.20 (24): certa; fio grosso à esquerda inteiro
+p.21 (25): certa; tracinho em cima à esquerda
+p.22 (26): certa no texto; MOLDURA: risco em cima, fio à esquerda e à direita
+p.23 (27) curta: certa no texto; risco GROSSO horizontal em cima + fio pontilhado à esquerda
+p.24 branca: certa
+p.25 (29) Cap II: certa; fio pontilhado à esquerda inteiro
+p.26 (30): certa; fio fino à esquerda, curto à direita, risco embaixo à direita
+p.27 (31): certa; fio pontilhado à esquerda e risco embaixo
+p.28 (32): certa; fio curto à direita em cima
+p.29 (33): certa; tracinhos à esquerda em cima e embaixo
+p.30 (34): certa; fio à direita e risco embaixo
+p.31 (35): certa; tracinho em cima e risco embaixo
+p.32 (36) curta: certa no texto; fio à esquerda e fio grosso à direita; número da página ~8 mm mais alto que o da p.33 (no original na mesma altura) -> medir
+p.33 (37) Cap III: certa; fio pontilhado à esquerda
+p.34 (38): certa; fio à esquerda e à direita
+p.35 (39): certa; tracinhos à esquerda e L embaixo
+p.36 (40): certa; fio grosso (duplo) à esquerda
+p.37 (41): certa; fio pontilhado à esquerda, tracinho embaixo
+p.38 (42): certa; fio pontilhado à esquerda e à direita
+p.39 (43) "As questões mal colocadas": certa; fio à esquerda e L embaixo
+p.40 (44): certa; fio à esquerda e à direita
+p.41 (45): certa; fio à esquerda
+p.42 (46): certa; fio à esquerda e à direita
+p.43 (47): certa; tracinhos à esquerda, risco embaixo
+p.44 (48): certa; fio grosso à esquerda, risco embaixo
+p.45 (49): certa; tracinhos e L embaixo à esquerda
+p.46 (50): certa; fio à direita
+p.47 (51): certa; fio pontilhado à esquerda
+p.48 (52): certa; fio fino à esquerda, grosso à direita
+p.49 (53): certa; fio à esquerda
+p.50 branca: certa
+p.51 (55) Cap IV: certa; fio à esquerda inteiro
+p.52 (56): certa; fio à esquerda e à direita
+p.53 (57): certa; fio à esquerda
+p.54 (58): certa; fio grosso à esquerda
+p.55 (59): certa; fio à esquerda, risco embaixo
+p.56 (60): certa; fio à esquerda e à direita, risco embaixo
+p.57 (61): certa; fio pontilhado à esquerda e L embaixo
+p.58 (62): certa; fio à esquerda e à direita (pontilhado)
+p.59 (63): certa; tracinhos à esquerda
+p.60 (64): certa; fio grosso à esquerda
+p.61 (65) curta: certa no texto; fio à esquerda e L embaixo; número ~4 mm mais alto que o da 64
+p.62 branca: certa
+p.63 (67) Cap V: certa; fio à esquerda e L embaixo
+p.64 (68): certa; tracinho em cima, fio pontilhado à direita
+p.65 (69): certa; tracinho à esquerda em cima
+p.66 (70): certa; fio grosso à direita, fio à esquerda
+p.67 (71): certa; tracinho e L embaixo à esquerda
+p.68 (72): certa; fio à esquerda e à direita
+p.69 (73): certa; fio à esquerda e L embaixo
+p.70 (74): certa; fio pontilhado à direita, tracinho à esquerda
+p.71 (75): certa; tracinho em cima à esquerda
+p.72 (76): certa; fio duplo grosso à esquerda
+p.73 (77): certa; tracinho em cima e L embaixo à esquerda
+p.74 (78): certa; fio pontilhado à direita
+p.75 (79): certa; tracinho em cima, risco embaixo; texto ~3 mm mais baixo que a 78 (medir)
+p.76 (80): certa; fio à esquerda grosso
+p.77 (81): certa; tracinhos à esquerda, fio à direita na parte de baixo
+p.78 (82): certa; fio pontilhado à direita
+p.79 (83): certa; tracinho em cima, fio à direita embaixo
+p.80 (84): certa; fio à esquerda inteiro
+p.81 (85): certa; tracinho em cima, risco embaixo, fio à direita embaixo
+p.82 (86): certa; fio à esquerda e fio pontilhado à direita
+p.83 (87): certa; tracinho em cima, risco embaixo, fio à direita
+p.84 (88): certa; fio à esquerda e pontilhado à direita
+p.85 (89): certa; tracinhos à esquerda
+p.86 (90): certa; fio à esquerda e pontilhado à direita
+p.87 (91) Cap VI: certa; tracinhos, risco embaixo
