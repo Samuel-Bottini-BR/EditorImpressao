@@ -141,6 +141,27 @@ tomo 3), na pasta `lado85`.
 - 196 certa (p. 192, fim de capítulo com florão)
 - 197 certa (p. 193, cap. 95)
 - 198 e 199 certas (p. 194, 195)
+- 200 a 202 certas (p. 196 a 198; 202 = cap. 96)
+- 203 certa (p. 199; "Contemplacio-II-14")
+- 204 a 206 certas (p. 200 a 202)
+- 207 certa (p. 203, fim da Distinção XX, com florão)
+- 208 certa (abertura da Distinção XXI, cap. 97)
+- 209 a 212 certas (p. 205 a 208)
+- 213 certa (p. 209, cap. 98)
+- 214 a 218 certas (p. 210 a 214)
+- 219 certa (p. 215, cap. 99; "Contemplacio-II-15")
+- 220 a 222 certas (p. 216 a 218)
+- 223 certa (p. 219, fim da Distinção XXI)
+- 224 certa (abertura da Distinção XXII, cap. 100)
+- 225 a 229 certas (p. 221 a 225; 229 fim de capítulo com florão)
+- 230 certa (p. 226, cap. 101)
+- 231 a 234 certas (p. 227 a 230)
+- 235 certa (p. 231, fim de capítulo com florão; "Contemplacio-II-16")
+- 236 certa (p. 232, cap. 102)
+- 237 a 240 certas (p. 233 a 236)
+- 241 certa (p. 237, página curta: "Acabat es lo primer volum de Contemplacio. E comensa lo segon.", com florão; cabeçalho no alto)
+
+Falha da trava de novo depois de abrir as páginas 238 a 241: abri de novo as quatro, uma a uma, e passou.
 
 Falhas da trava por disco ocupado: depois de abrir as páginas 88 a 91 (abri de novo as quatro, uma a uma, e passou) e numa
 edição deste arquivo (repetida depois e passou).
