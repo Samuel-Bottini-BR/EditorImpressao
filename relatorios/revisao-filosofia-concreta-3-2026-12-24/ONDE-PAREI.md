@@ -84,6 +84,26 @@ por polegada, original (metade do scan) à esquerda, editado à direita, na mesm
 - 72 a 98 certas
 - 99 certa (abertura "Opinião de Scot...", p. 103)
 - 100 **ERRO 1**: página curta (p. 104): o cabeçalho desceu ~2,8 cm
+- 101 certa (abertura "Da eviternidade", p. 105)
+- 102 a 115 certas
+- 116 certa (p. 120, um pouco curta: o cabeçalho desceu ~1 cm; menor que o erro 1, anotado como caso leve)
+- 117 certa (abertura "Corolários", p. 121)
+- 118 certa
+- 119 certa (abertura "Da eviternidade", p. 123)
+- 120 certa (p. 124; a nota de rodapé ficou mais perto do texto que no scan, porque o bloco se ajustou; nada perdido)
+- 121 certa (abertura "Da mente humana", p. 125)
+- 122 e 123 certas
+- 124 **ERRO 1**: página curta (p. 128): o cabeçalho desceu ~3,2 cm
+- 125 certa (abertura "Das tensões", p. 129)
+- 126 a 130 certas
+- 131 certa (p. 135, começa com "Tese 305" sem cabeçalho já no scan; o editado ficou centrado)
+- 132 e 133 certas
+- 134 **ERRO 1**: página curta (p. 138): o cabeçalho desceu ~3 cm
+- 135 certa (abertura "Do fundamento do universo", p. 139)
+- 136 a 143 certas
+- 144 **ERRO 1**: página curta (p. 148): o cabeçalho desceu ~2,9 cm
+- 145 certa (p. 149, começa com "Tese 321" sem cabeçalho já no scan)
+- 146 a 150 certas
 
 ## Perguntas para o Samuel
 
