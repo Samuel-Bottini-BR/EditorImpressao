@@ -156,7 +156,7 @@ ficam guardados à parte. Ele recebe um relatório curto: por livro, o que foi a
   `revisao-oratoria/relatorios/revisao-oratoria-2026-12-26/`,
   `revisao-temas-sociais/relatorios/revisao-temas-sociais-2026-12-26/` e
   `revisao-sabedoria-ser-nada/relatorios/revisao-sabedoria-ser-nada-2026-12-24/`.
-- Os programas de medir dos revisores (`cortadas_a_mao.py`, `perda_junto_do_texto.py`, `margens_de_tinta.py`, `comparar_versoes.py`),
+- Os programas de medir dos revisores (`o_que_sumiu.py`, `beiradas.py`, `cortadas_a_mao.py`, `perda_junto_do_texto.py`, `margens_de_tinta.py`, `comparar_versoes.py`),
   nas pastas `programas/` deles e na skill `revisar-livros`
 
 ## Tamanho da conferência
