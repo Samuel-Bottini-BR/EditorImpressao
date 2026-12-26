@@ -139,7 +139,9 @@ Não se aplica: nada do processamento mudou.
 
 ## Commit
 
-O commit "Item 3 do plano" deste ramo (o último). Item 1: o último é `c3e4824a`. Item 2: `c3e4824a`.
+Item 1: o último é `c3e4824a`. Item 3: `e88404cb`. As notas do item 2 entraram junto no commit do item 3: o commit próprio do item 2
+falhou na hora (o git recusou o PDF das notas, que ele não guarda) e eu só vi depois. O último commit deste ramo, "Item 2 do plano",
+só corrige esta seção.
 
 ## As páginas, uma linha cada
 
