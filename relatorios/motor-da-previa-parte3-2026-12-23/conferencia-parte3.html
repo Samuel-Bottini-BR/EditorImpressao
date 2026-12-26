@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência: as figurinhas iguais ao PDF e a página guardada no disco</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Conferência: as figurinhas iguais ao PDF e a página guardada no disco</h1>
+<p>Conferido em 26/12/2026 por um agente que não fez o trabalho. Nada foi consertado.</p>
+<h2>Veredito: NÃO ESTÁ PRONTO. Falta pouco</h2>
+<p>As figurinhas da tira e de "Todas as páginas" agora mostram a página igual ao PDF. O seu caso, as páginas 12 e 13 de "Na escola de Jesus",
+está certo. O PDF não mudou em nenhum ponto e nada ficou mais lento.</p>
+<p>Achei dois defeitos do programa. Os dois são raros e aparecem só na tela: <strong>o PDF sai certo nos dois</strong>.</p>
+<ol>
+<li>Com Margens iguais ligada, depois de dois Ctrl+Z seguidos, uma figurinha pode ficar com a margem errada até o livro ser
+   reaberto.</li>
+<li>Se o programa falha uma vez ao desenhar uma página, a página errada fica guardada e volta errada cada vez que o livro é reaberto. Antes,
+   reabrir consertava.</li>
+</ol>
+<p>Digo "não está pronto" porque o pedido era a figurinha igual ao PDF depois de cada mudança e a página guardada nunca errada, e esses
+dois casos falham. Os dois consertos parecem pequenos.</p>
+<h2>O seu caso: páginas 12 e 13</h2>
+<p><img alt="Antes, as figurinhas sem o Mágico pro. Agora, iguais ao PDF" src="conferencia-parte3/caso-do-samuel.png" /></p>
+<h2>Defeito 1: a margem errada na figurinha</h2>
+<p><img alt="A página 3 no PDF e na figurinha, depois de dois Ctrl+Z" src="conferencia-parte3/margens-desfazer.png" /></p>
+<ul>
+<li><strong>Onde:</strong> na tira e em "Todas as páginas".</li>
+<li><strong>Como acontece:</strong> livro de folhas duplas, Automático com tudo ligado. Girar só a página 3, mudar a página 2 de lugar e apertar Ctrl+Z duas
+  vezes seguidas.</li>
+<li><strong>O que sai:</strong> a página 3 fica com as margens mais estreitas que no PDF. Continua assim depois de ver outra página ou de trocar o filtro e
+  voltar. Reabrir o livro conserta.</li>
+<li><strong>Quantas vezes:</strong> nas cinco vezes em que fiz esse caminho. Com um Ctrl+Z só, ou sem Margens iguais, não aconteceu.</li>
+<li><strong>O Kaique veria?</strong> Só se olhar com atenção: a diferença é pequena. A página grande e o PDF saem certos.</li>
+<li><strong>É o defeito das margens que já estava anotado?</strong> É parecido, mas a causa é outra, e é nova: o programa desenha a figurinha com a
+  página de agora e com a medida das margens de antes do Ctrl+Z.</li>
+</ul>
+<h2>Defeito 2: a falha que fica guardada</h2>
+<p><img alt="Ao reabrir o livro: a página certa no programa de antes, e a gravura estourada no de agora" src="conferencia-parte3/falha-guardada.png" /></p>
+<ul>
+<li><strong>Onde:</strong> na página grande e nas figurinhas.</li>
+<li><strong>Como acontece:</strong> o programa falha uma vez ao procurar a gravura, por exemplo por falta de memória. Ele segue sem a gravura, e a página sai
+  estourada. Isso já era assim. O novo é que agora essa página vai para o disco.</li>
+<li><strong>O que sai:</strong> ao reabrir o livro, a página volta estourada, sempre. Trocar o filtro e voltar conserta.</li>
+<li><strong>A prova é de mentira num ponto:</strong> fui eu que pus a falha, uma vez. O resto é o programa de verdade. Falta de memória ao procurar gravura já
+  aconteceu no projeto, em outubro. Não sei com que frequência aconteceria com o Kaique.</li>
+<li><strong>O Kaique veria?</strong> Sim, se acontecer: a gravura fica preta na tela, e ele pode achar que o livro vai sair assim. O PDF sai certo.</li>
+<li><strong>Tirar o fundo</strong> parece ter o mesmo problema. Isso eu só li no código; não rodei.</li>
+</ul>
+<h2>O que conferi</h2>
+<table>
+<thead>
+<tr>
+<th>o que</th>
+<th>resultado</th>
+<th>como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seis páginas de cinco livros, na tira e em "Todas as páginas" pelos dois caminhos</td>
+<td>todas iguais ao PDF</td>
+<td>máquina e olho</td>
+</tr>
+<tr>
+<td>O seu caso, nos dois programas</td>
+<td>antes, sem o filtro; agora, igual</td>
+<td>máquina e olho</td>
+</tr>
+<tr>
+<td>Doze mudanças numa página, uma por vez: filtro, força, corte, ângulo, girar, mover, apagar, desfazer, refazer</td>
+<td>a figurinha acompanhou todas</td>
+<td>máquina e olho</td>
+</tr>
+<tr>
+<td>Mudanças seguidas sem esperar, folhas duplas, página mudada de lugar</td>
+<td>iguais, fora o defeito 1</td>
+<td>máquina e olho</td>
+</tr>
+<tr>
+<td>Reabrir o livro, mudar a página, dois livros parecidos</td>
+<td>a página velha nunca voltou, e um livro não pegou a do outro</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>Arquivo guardado estragado, cortado, vazio, ou pela metade ao fechar o programa à força</td>
+<td>a página foi desenhada de novo, certa</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>As duas proteções que não tinham teste</td>
+<td>funcionam</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>O PDF de antes e o de agora: as seis páginas e um livro inteiro de 50</td>
+<td>as 56 páginas idênticas</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>Velocidade no GitHub</td>
+<td>igual: trocar de página, 6,96 e 7,01 s</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>Velocidade no PC, clicando sem esperar</td>
+<td>não ficou mais lento: ir a uma página longe, 11 a 13 s antes e 7 a 9 s agora</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>Memória</td>
+<td>igual: cerca de 1.650 MB antes e agora</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>Os três testes antigos que foram trocados</td>
+<td>continuam pegando o defeito que protegiam</td>
+<td>máquina</td>
+</tr>
+<tr>
+<td>Doze arquivos de teste em volta, no PC, e a rodada inteira no GitHub</td>
+<td>todos passaram</td>
+<td>máquina</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A velocidade no PC:</strong> outro agente trabalhava no computador na mesma hora. O programa de antes pareceu mais lento por isso, e não conto
+  como melhora.</li>
+<li><strong>"Todas as páginas" demora mais para ficar pronta:</strong> nas oito páginas do teste, 7 a 12 segundos, contra 4 a 7. Isso você já tinha aceitado.</li>
+<li><strong>Imagens:</strong> abri 50 de 50, uma por uma. A lista está no fim.</li>
+</ul>
+<h2>Observações</h2>
+<ul>
+<li><strong>Com a ferramenta Dividir escolhida, "Todas as páginas" mostra a folha sem o filtro.</strong> Já era assim. A ordem só deixava a tira do Dividir
+  sem filtro e não fala de "Todas as páginas". Em qualquer outra ferramenta, fica certo.</li>
+<li><strong>A página em branco posta à mão</strong> agora aparece branca em "Todas as páginas". Antes, aparecia a página vizinha.</li>
+<li><strong>A mancha preta na roupa, na página 12 em Preto e branco,</strong> está nos dois programas e no PDF. Não é desta parte.</li>
+</ul>
+<h2>O que não deu para conferir</h2>
+<ul>
+<li>O disco cheio de verdade, que pede licença de administrador.</li>
+<li>O clique com o mouse na janela à vista: o programa rodou escondido, com os botões acionados por dentro.</li>
+<li>Se a falha do defeito 2 acontece sozinha no uso normal, e com que frequência.</li>
+<li>A memória num livro de mil páginas com todas as figurinhas já vistas. Pela conta, são uns 50 MB a mais.</li>
+<li>A velocidade no notebook do Kaique.</li>
+</ul>
+<h2>As imagens que abri: 50 de 50</h2>
+<p><strong>As seis páginas</strong> (figurinha ao lado da página do PDF):</p>
+<ul>
+<li><code>seis/palatino_p066.png</code>: Palatino 66 — endireitada, cortada, limpa, gravuras, Preto e branco: igual.</li>
+<li><code>seis/palatino_p067.png</code>: Palatino 67 — o mesmo caminho: igual.</li>
+<li><code>seis/graduale_p221.png</code>: Graduale 221 — o mesmo caminho: igual.</li>
+<li><code>seis/siebmacher_p009.png</code>: Siebmacher 9 — endireitada, cortada, limpa, gravuras, Margens iguais, Mágico pro: igual.</li>
+<li><code>seis/marial_p007.png</code>: Marial 7 — endireitada, cortada, limpa, Mágico pro: igual.</li>
+<li><code>seis/escola_p035.png</code>: Na escola de Jesus 35 — endireitada, cortada, limpa, gravuras, Mágico pro: igual.</li>
+</ul>
+<p><strong>O seu caso</strong> (nada ligado no Automático, Mágico pro):</p>
+<ul>
+<li><code>caso-do-samuel.png</code>: o quadro de cima.</li>
+<li><code>caso-antes/</code>, quatro imagens (figurinha e PDF das páginas 12 e 13): as figurinhas sem o filtro.</li>
+<li><code>caso-agora/</code>, as mesmas quatro: iguais.</li>
+</ul>
+<p><strong>As mudanças, uma por vez</strong> ("Na escola de Jesus", página 13 do livro, a 4 da cópia de oito páginas, nada ligado no Automático):</p>
+<ul>
+<li><code>mudancas/01-p4.png</code>: como abriu: igual.</li>
+<li><code>mudancas/02-p4.png</code>: Mágico pro: igual.</li>
+<li><code>mudancas/03-p4.png</code>: Preto e branco: igual.</li>
+<li><code>mudancas/04-p4.png</code>: força mais escura: igual.</li>
+<li><code>mudancas/05-p4.png</code>: corte à mão: igual.</li>
+<li><code>mudancas/06-p4.png</code>: ângulo de 3 graus: igual.</li>
+<li><code>mudancas/07-p4.png</code>: girar: igual.</li>
+<li><code>mudancas/08-p4.png</code>: mover e diminuir o conteúdo: igual.</li>
+<li><code>mudancas/09-p4.png</code>: apagar um pedaço: igual.</li>
+<li><code>mudancas/10-p4.png</code>: desfazer três vezes: igual.</li>
+<li><code>mudancas/11-p4.png</code>: refazer duas vezes: igual.</li>
+<li><code>mudancas/12-p4.png</code>: refazer a última: igual.</li>
+<li><code>mudancas/13-p4.png</code>: desfazer tudo: igual.</li>
+<li><code>mudancas/14-p1.png</code>: Melhorar em todas, página 1: igual.</li>
+<li><code>mudancas/14-p2.png</code>: Melhorar em todas, página 2: igual.</li>
+<li><code>mudancas/14-p3.png</code>: Melhorar em todas, página 3: igual.</li>
+<li><code>mudancas/14-p4.png</code>: Melhorar em todas, página 4: igual.</li>
+<li><code>mudancas/14-p5.png</code>: Melhorar em todas, página 5: igual.</li>
+<li><code>mudancas/14-p6.png</code>: Melhorar em todas, página 6: igual.</li>
+<li><code>mudancas/14-p7.png</code>: Melhorar em todas, página 7: igual.</li>
+<li><code>mudancas/14-p8.png</code>: Melhorar em todas, página 8: igual.</li>
+</ul>
+<p><strong>Sem esperar, e folhas duplas</strong> (cada imagem mostra as oito páginas):</p>
+<ul>
+<li><code>rapido/rapido.png</code>: mudanças seguidas: iguais.</li>
+<li><code>rapido/dividido.png</code>: folhas duplas, Automático com tudo ligado, Mágico pro: iguais.</li>
+<li><code>rapido/mudado.png</code>: depois, uma página girada e outra mudada de lugar: iguais.</li>
+<li><code>rapido/desfeito.png</code>: depois, dois Ctrl+Z: a página 3 diferente, as outras iguais (defeito 1).</li>
+<li><code>corrida/4-p3-figurinha.png</code> e <code>corrida/4-p3-pdf.png</code>: a página 3 do defeito 1, de perto: margens diferentes.</li>
+<li><code>margens-desfazer.png</code>: o quadro do defeito 1.</li>
+</ul>
+<p><strong>As outras</strong> ("Na escola de Jesus", nada ligado no Automático):</p>
+<ul>
+<li><code>disco/falha-tela.png</code> (gravura estourada) e <code>disco/falha-pdf.png</code> (certa): o defeito 2, em Preto e branco.</li>
+<li><code>falha-guardada.png</code>: o quadro do defeito 2.</li>
+<li><code>grade-antes/dividir.png</code> e <code>grade-agora/dividir.png</code>: "Todas as páginas" com a ferramenta Dividir: sem o filtro nos dois.</li>
+<li><code>grade-antes/branca-na-grade.png</code> (aparece a página vizinha) e <code>grade-agora/branca-na-grade.png</code> (branca, certa).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 17:39</p>
+</body>
+</html>

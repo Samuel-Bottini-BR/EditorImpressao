@@ -17,4 +17,4 @@ for x, titulo, frase, cor, arq in ((0, "PROGRAMA DE ANTES, ao reabrir", "a pági
     tela.paste(im, (x + 40, 150)); d.rectangle((x + 39, 149, x + 40 + im.width, 150 + im.height), outline=(120, 120, 120))
     if arq == "falha-tela.png":
         d.rectangle((x + 40 + 34, 150 + 20, x + 40 + 392, 150 + 268), outline=(200, 0, 0), width=4)
-tela.save(R / "falha-guardada.png")
+tela.crop((0, 0, 1060, 500)).save(R / "falha-guardada.png")          # a parte de cima da página, onde está a gravura
