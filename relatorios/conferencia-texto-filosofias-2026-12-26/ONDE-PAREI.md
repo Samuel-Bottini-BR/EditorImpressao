@@ -173,7 +173,7 @@ nenhum: não há teste nem código do programa nesta tarefa, e os dois livros us
 
 ## Commit
 
-Item 1: `a65d23d4`. Item 2: `accdad38` e `13c3c69b`. Item 3: ITEM3.
+Item 1: `a65d23d4`. Item 2: `accdad38` e `13c3c69b`. Item 3: `b57d3e31`.
 
 ## Perguntas para o Samuel
 
