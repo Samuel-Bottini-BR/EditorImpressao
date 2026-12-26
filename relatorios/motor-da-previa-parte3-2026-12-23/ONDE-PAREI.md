@@ -1,18 +1,25 @@
 # ONDE-PAREI — Motor da prévia, terceira parte (miniaturas, "Todas as páginas", disco, vizinhas)
 
-Ordem desta entrega: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-continuacao-2.md` (D-1152), que continua
-`relatorios/motor-da-previa-parte3-2026-12-23/ORDEM.md` (D-1124, D-1125, D-1126). Cópia
-`.claude/worktrees/motor-da-previa-parte3-continuacao2`, ramo `motor-da-previa-parte3-continuacao2-2026-12-24`, que sai
-da ponta `ac376f71` do ramo `motor-da-previa-parte3-2026-12-23` (cópia `.claude/worktrees/motor-da-previa-parte3`, onde
-foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-1144).
+Ordem desta entrega: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-continuacao-3.md` (D-1166, D-1171), só a entrega: nada do
+programa muda. Continua `ORDEM-continuacao-2.md` (D-1152), que continua `ORDEM.md` (D-1124, D-1125, D-1126). Cópia
+`.claude/worktrees/motor-da-previa-parte3-continuacao3`, ramo `motor-da-previa-parte3-continuacao3-2026-12-26`, que sai da ponta
+`1fbe7a5e`. Um agente novo (26/12/2026) termina o trabalho do agente das duas ordens anteriores. A partida da prova da terceira
+parte inteira é `c17c0c0d`.
 
 ## Pedido
 
 - Papel: implementador
-- Commit de partida: ac376f71
-- Ramo: motor-da-previa-parte3-continuacao2-2026-12-24
+- Commit de partida: 1fbe7a5e
+- Ramo: motor-da-previa-parte3-continuacao3-2026-12-26
 
 ## Plano desta ordem (andamento)
+
+- [~] 1. Medir a velocidade do código final no GitHub: rodada 51965701478, `c17c0c0d` contra `1fbe7a5e`, disparada em 26/12 e
+  andando.
+- [~] 2. Entregar: as 7 imagens abertas e conferidas, a rodada inteira 51587697629 lida (passou), as proteções do disco provadas
+  uma por uma; faltam o resultado da velocidade e o relatório.
+
+Os itens das duas ordens anteriores:
 
 - [x] 1. A causa da demora de "Todas as páginas", lendo o código (abaixo, "A causa, a regra e todos os caminhos").
 - [x] 2. A prova que falha hoje (abaixo, "Testes": 12 "tem que barrar" falham na partida).
@@ -31,56 +38,54 @@ foram feitos os itens 1 a 7; partida da prova `c17c0c0d`). O mesmo agente (D-114
   metade. O disco cheio de verdade não deu para provar (pede uma unidade pequena criada com licença de
   administrador): ressalva; só a lógica em volta, com peça de mentira, declarada no teste.
 - [x] 7. Medir depois e tirar o código sem uso (abaixo, "Item 7").
-- [~] 8. Conferir tudo e entregar: o PDF igual, as fotos, o relatório e o filtro de velocidade feitos; **PAUSADO pelo
-  Samuel (D-1165) com a rodada 51587697629 andando** (seção "Item 8: as rodadas do GitHub", item 4: o que falta).
+- [x] 8. Conferir tudo e entregar: o PDF igual, as fotos e a rodada inteira do GitHub feitos; a pausa do Samuel (D-1165) foi aqui, e
+  o resto passou para esta ordem.
 
 ## Arquivos que vou mexer
 
-- `ui/widgets/tira_miniaturas.py`
-- `ui/widgets/todas_as_paginas.py`
-- `ui/tarefas.py`
-- `ui/tela_conferir.py` (só o que pede e mostra miniaturas, Todas as páginas, as vizinhas e as chamadas de invalidar)
-- `ui/janela_principal.py` (só o que abre e fecha a guarda no disco)
-- `core/pipeline.py` (só para a miniatura chamar a função única; nenhuma conta de desenho muda)
-- `core/paginas_guardadas.py` (novo nesta parte)
-- `tests/test_motor_da_previa_parte3.py` (novo nesta parte)
-- `tests/test_graves_d649_miniatura_igual_ao_pdf.py` (só `test_d649_b`, continuação 2, D-1137)
-- `tests/test_decisoes_9b2.py` (só `test_d547_a_pagina_movida...`, continuação 2, D-1137)
-- `tests/test_livro_aberto.py` (só `test_a_grade_desenha_primeiro_as_de_perto`, continuação 2, D-1137)
-- `relatorios/motor-da-previa-parte3-2026-12-23/` (este ONDE-PAREI, `parte3.md/.html/.pdf`, `parte3/`)
-- `_tmp/` (fora do git)
+Nesta ordem (a continuação 3, só a entrega):
+
+- `relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md`
+- `relatorios/motor-da-previa-parte3-2026-12-23/parte3.md`
+- `relatorios/motor-da-previa-parte3-2026-12-23/parte3.html`
+- `relatorios/motor-da-previa-parte3-2026-12-23/parte3.pdf`
+
+Nenhuma linha do programa nem dos testes mudou nesta ordem. Os arquivos do programa e dos testes que a terceira parte
+mudou, nas duas ordens anteriores, estão em "Arquivos criados ou alterados".
 
 ## Decisões que esta tarefa precisa cumprir
 
 (As palavras do Samuel, copiadas da ordem.)
 
+- D-1166: "1- vamos continuar o moto, só antes de começar me diga em que parte ele está?" Aqui: terminar a entrega.
+- D-1169: "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa." Aqui: a cópia desta ordem é leve.
 - D-1124: "pode fazer, mas só tem que ver se está seguindo todas as diretrizes e apontamentos que eu fiz sobre a questão do motor"
-- D-1125: "pode corrigir" (a miniatura com filtro demora mais para aparecer; nada além dela pode ficar mais lento)
+- D-1125: "pode corrigir" Aqui: a miniatura com filtro demora mais para aparecer; nada além dela pode ficar mais lento.
 - D-1126: "não precisa esperar o meu teste, pode começar já todo o trabalho, ele não precisa fazer a medição de todo o tempo antes, até porque já foi feito a medição dessas funções é só procurar nos nosso relatorios antigos que concerteza vai achar"
 - D-1041: "o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares"
 - D-1043: "a miniatura não tem tanta importancia estar errada, mas o preview sim, ele precisa estar sincronizado com as funções usadas para editar o pdf"
-- D-1045: "ok, tá concordo com isso" (a prévia é sempre a página pronta, no tamanho do PDF, diminuída)
-- D-1046: "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?" (enquanto a nova não chega, fica a de antes)
-- D-1048: "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade" · "de pdf***" (o PDF não muda)
-- D-1051: "1- sim" (primeiro as telas com filtro, depois as miniaturas e "Todas as páginas")
-- D-1053: "ok" (guardar a folha aberta, a preparada e a com o filtro; desfazer, refazer e o Histórico não jogam fora as páginas prontas)
-- D-065: "concordo" (adiantar as vizinhas + guardar a página pronta no disco) · "mas no caso ele vai fazer que nem no after effects que guarda caxe no disco para o programa rodar mais rapido?"
-- D-649: "Consertar" · "Isso é um erro grave. O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada no preview ."
-- D-547: (escolha da gerente) apoiada em D-473 ("precisamos que o pdf saia que nem está na tela")
-- D-1047: "EU NÃO DECIDI nada, só deixe anotado para ser revisto" (as limpezas escondidas dos filtros: não mexo)
-- D-1079: "não precisa medir, medir o tempo não vai consertar ele [...] quero que você olhe o código"
-- D-1080: "sim" (terminar o motor sem mexer nos filtros)
-- D-1078: "vamos fazer a segunda parte primeiro" (os erros do teste com o mouse ficam para depois: não mexo)
-- D-1082: "a" (o antes do Automático fica como está)
-- D-1084: "Tá eu vou deixar isso para arrumar depois [...]" (o antes como visor: não mexo)
-- D-1093 / D-1122: as Margens do ScanTailor e a tela que não mostra as margens (ordem própria: não mexo)
-- D-1123: "2- vamos tirar essa regra [...]" (o Tirar o fundo: ordem própria, não mexo)
-- D-1096: "o magico pro foi o melhor nos dois" (Siebmacher 9 e Marial 7 no Mágico pro nos testes)
+- D-1045: "ok, tá concordo com isso" Aqui: a prévia é sempre a página pronta, no tamanho do PDF, diminuída.
+- D-1046: "b, porque se não vai ter dois motores né? dois processos o que vai tornar mais lento né?" Aqui: enquanto a nova não chega, fica a de antes.
+- D-1048: "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade" Aqui: o PDF não muda (ele corrigiu a última palavra para "de pdf").
+- D-1051: "1- sim" Aqui: primeiro as telas com filtro, depois as miniaturas e Todas as páginas.
+- D-1053: "ok" Aqui: guardar a folha aberta, a preparada e a com o filtro; desfazer, refazer e o Histórico não jogam fora as páginas prontas.
+- D-065: "mas no caso ele vai fazer que nem no after effects que guarda caxe no disco para o programa rodar mais rapido?" Aqui: adiantar as vizinhas e guardar a página pronta no disco ("concordo").
+- D-649: "Isso é um erro grave. O preview as miniaturas tem que estar sincronizada e o resultado final tem que sair como a edição foi mostrada no preview ."
+- D-547: escolha da gerente, apoiada em D-473 ("precisamos que o pdf saia que nem está na tela")
+- D-1047: "EU NÃO DECIDI nada, só deixe anotado para ser revisto" Aqui: não mexo nas limpezas escondidas dos filtros.
+- D-1079: "não precisa medir, medir o tempo não vai consertar ele" Aqui: a causa da demora foi achada lendo o código.
+- D-1080: "sim" Aqui: terminar o motor sem mexer nos filtros.
+- D-1078: "vamos fazer a segunda parte primeiro" Aqui: os erros do teste com o mouse ficam para depois.
+- D-1082: "a" Aqui: o antes do Automático fica como está.
+- D-1084: "Tá eu vou deixar isso para arrumar depois" Aqui: o antes como visor, não mexo.
+- D-1093 e D-1122: as Margens do ScanTailor e a tela que não mostra as margens têm ordem própria: não mexo.
+- D-1123: "2- vamos tirar essa regra de quando o programa decide se o fundo seria estragado ou não" Aqui: ordem própria, não mexo.
+- D-1096: "o magico pro foi o melhor nos dois" Aqui: Siebmacher 9 e Marial 7 no Mágico pro nos testes.
 - D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
 - D-1017: "qualquer duvida ele para e te avisa"
-- D-1137 (continuação 2): "A - Só me explica como vai funcionar essa questão de só vai carregar quando rolar."
-- D-1144 (continuação 2): "eu não quero nenhum dos dois eu , quero começar no mesmo agente sem desligar a trava"
-- D-1152 (continuação 2): "8 - eu aprovo."
+- D-1137: "A - Só me explica como vai funcionar essa questão de só vai carregar quando rolar."
+- D-1144: "eu não quero nenhum dos dois eu , quero começar no mesmo agente sem desligar a trava"
+- D-1152: "8 - eu aprovo."
 
 ## O que já está escolhido e testado aqui
 
@@ -135,7 +140,7 @@ Onde: `ui/widgets/todas_as_paginas.py`, `TodasAsPaginas._folha_chegou` (linhas 7
    tarefa anterior parar por até 2 segundos no fio da tela (`_parar_a_tarefa`, linha 627).
 
 **Confirmado** numa cópia do "Na escola de Jesus" (199 folhas), com a grade de verdade escondida, sem medir tempo
-(programa `parte3/confirmar_causa.py`, saída `parte3/causa-confirmada-escola-pagina1.json` e `-pagina100.json`): a
+(programa `parte3/confirmar_causa.py`, saídas `parte3/causa-confirmada-escola-pagina1.json` e `parte3/causa-confirmada-escola-pagina100.json`): a
 tarefa entregou as 199 folhas; ficaram 120 guardadas; 120 quadros com desenho e **79 cinza, da página 121 à 199**
 (com a página da vez na 1; igual ao print dele `docs/plano/bugs/2026-12-21-teste-previa-03-*` e `-04-*`, em que da
 121 em diante está tudo cinza). Com a página da vez na 100, as cinza são as das duas pontas do livro (da 1 em diante
@@ -194,7 +199,7 @@ Os dois caminhos da grade ("ver todas" e "escolher páginas...") já chegam na m
 | passar para a página seguinte | na hora (já adiantada) | idem |
 | ir para uma página não vista, livro com filtro (Marial, Mágico pro, GitHub) | 4,4 s | idem |
 | girar: a página pronta chega / desfazer o girar | 2,2 / 1,9 s | idem |
-| os cartões do Filtro / o "Ver de perto" / o depois do Automático | 3,36 / 0,03 / 1,08 s | `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.md` e `parte2/tempos.json` |
+| os cartões do Filtro / o "Ver de perto" / o depois do Automático | 3,36 / 0,03 / 1,08 s | `relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2.md` e parte2/tempos.json, ao lado dele |
 | memória máxima (passando pelas páginas com filtro) | 2,7 GB (primeira parte); 3,2 a 3,6 GB com os lugares da segunda | `parte1.md`; `parte2.md` |
 | abrir o livro / trocar de página (média de 20) / Mágico pro 10 páginas / Preto e branco 10 páginas (filtro do GitHub) | 28,9 / 6,18 / 39,2 / 23,3 s | rodada 50876075851 (`relatorios/motor-da-previa-parte2-retomada-2026-12-21/ONDE-PAREI.md`, "Velocidade") |
 
@@ -212,7 +217,7 @@ nada do projeto, e o limite de 2 GB do programa inteiro é a soma de uma pasta s
 Escrito antes da peça do disco (item 4; CLAUDE.md §11.12, regra 3). A peça é `core/paginas_guardadas.py`; quem a usa
 é só a fila da tela (`ui/tarefas._TarefaPrevia`), fora do fio da tela. Regra geral: **a leitura que falha é "não há
 nada guardado" (a página é desenhada, como hoje); a gravação que falha é "fica sem guardar" (a página já está na
-tela)**. Nada levanta para fora, nada aparece na tela do Kaique, e cada tipo de falha vai uma vez para o `erros.log`.
+tela)**. Nada levanta para fora, nada aparece na tela do Kaique, e cada tipo de falha vai uma vez para o registro de erros do programa.
 
 | o que pode falhar | o que o programa faz |
 |---|---|
@@ -229,33 +234,86 @@ tela)**. Nada levanta para fora, nada aparece na tela do Kaique, e cada tipo de 
 | o anotado do desenho não se guarda (pickle falha) | fica sem guardar (a página é desenhada da próxima vez) |
 | o PDF | nunca lê daqui (D-1048): é feito do começo ao fim, como sempre |
 
+Os seis casos do formulário, pelo nome:
+
+- **sem licença:** a página é desenhada e fica na tela, sem ser guardada (provado de verdade, com a licença tirada).
+- **sem internet:** não se aplica: nada desta parte usa a internet.
+- **disco cheio:** fica sem guardar, nada pela metade, o guardado de antes inteiro (só a lógica foi provada: ressalva 2).
+- **a pessoa diz "Não":** não se aplica: o programa não pergunta nada por causa da guarda no disco.
+- **arquivo preso** por outro programa: a troca falha e a página fica sem guardar; a leitura que falha desenha (provado
+  com o arquivo só de leitura, que o Windows recusa trocar do mesmo jeito; preso por outro programa, não foi provado).
+- **desligar no meio:** sobra um arquivo pela metade, que nunca é lido e sai ao abrir o livro (sem teste: abaixo).
+
+## Cada proteção e o teste que falha sem ela
+
+Conferido em 26/12/2026: numa cópia do programa fora do git, desliguei uma proteção de cada vez e rodei o teste dela. Com nada
+desligado, os 27 passam. **Duas proteções funcionam no código, mas nenhum teste acusa se forem tiradas** (não acrescentei
+teste: esta ordem não deixa mexer em testes). A primeira é a soma dos pontos da página lida: sem ela, o teste do arquivo
+estragado passa do mesmo jeito (3 de 3), porque o próprio PNG já recusa abrir os arquivos que o teste estraga. A segunda é a
+limpeza dos arquivos pela metade ao abrir o livro (`tirar_os_pela_metade`): sem ela, os 27 passam.
+
+- O arquivo estragado vira "não há nada guardado" e a página é desenhada: `tests/test_motor_da_previa_parte3.py::test_d065_arquivo_estragado_a_pagina_e_desenhada_de_novo_e_sai_certa` (sem isso, os 3 falham: a página 1 não chega).
+- A página guardada por outra versão do programa não é usada: `tests/test_motor_da_previa_parte3.py::test_d065_outra_versao_do_programa_nao_usa_o_guardado` (sem a marca, falha: a velha foi usada).
+- A gravação vai para um arquivo à parte e troca de uma vez: `tests/test_motor_da_previa_parte3.py::test_d065_disco_cheio_peca_de_mentira_so_a_logica` (gravando direto, falha; é o teste com peça de mentira).
+- O arquivo pela metade de uma gravação que falhou é apagado: `tests/test_motor_da_previa_parte3.py::test_d065_guardado_so_de_leitura_fica_inteiro_e_a_gravacao_nova_falha_sem_travar` e o do disco cheio (sem isso, os dois falham: sobrou um arquivo).
+- A falha de gravar não sobe para o programa: `tests/test_motor_da_previa_parte3.py::test_d065_guardado_so_de_leitura_fica_inteiro_e_a_gravacao_nova_falha_sem_travar` (sem isso, falha com "Acesso negado"). O teste da pasta sem licença continua passando, porque o fio do gravador segura a falha também.
+- A gravação não ocupa o lugar do desenho seguinte, e a fila tem limite: `tests/test_motor_da_previa_parte3.py::test_d065_a_gravacao_no_disco_nao_ocupa_o_lugar_do_desenho` (gravando no mesmo fio, falha).
+- O programa espera o gravador antes de terminar: `tests/test_motor_da_previa_parte3.py::test_d065_o_programa_espera_o_gravador_antes_de_terminar` (sem a espera, falha: a página não foi gravada).
+- O limite de espaço, com as usadas há mais tempo saindo primeiro: `tests/test_motor_da_previa_parte3.py::test_d065_o_limite_tira_as_mais_antigas_primeiro` (sem o limite, ou sem contar a leitura como uso, falha).
+
+## De onde vem cada dado que a conferência usa
+
+Ao ler uma página guardada, o programa confere (`core/paginas_guardadas._desmontar`):
+
+- a impressão digital da página: feita na hora pelo motor, do estado de agora do livro, nunca lida do arquivo;
+- a marca do programa: feita na hora, do número da versão e, pelo código, da soma dos arquivos que desenham;
+- o tamanho, a forma e a soma dos pontos: recalculados da imagem que acabou de sair do arquivo e comparados com o que foi
+  escrito na gravação. É o único dado que vem do próprio arquivo: pega estrago, não pega alguém que troque a imagem e a
+  soma juntas de propósito (a pasta é do próprio programa, na conta da pessoa).
+
+A comparação das fotos e do PDF usa a imagem entregue ao escritor do PDF, e não a que a tela diz ter.
+
+## Perguntas do Windows que o Samuel vê
+
+0. A guarda no disco usa a pasta de dados do próprio programa, sem licença de administrador e sem nenhuma caixa.
+
 ## O que li da peça de fora e onde
 
-Lido na documentação que vem com o próprio Python 3.14 e o OpenCV do projeto (`help()` de cada função, 23/12/2026), e
-conferido rodando de verdade nos testes do item 6:
+Lido pelo agente anterior na documentação que vem com o Python 3.14 e o OpenCV do projeto (23/12/2026) e rodado de verdade nos
+testes do item 6. Em 26/12/2026 conferi cada uma de novo, na documentação publicada, e li as três que faltavam (as do
+gravador, que é de 24/12):
 
-- `os.replace(src, dst)`: "Rename a file or directory, overwriting the destination." No Windows, se o destino está
-  aberto por outro programa, falha com `PermissionError` (conferido no teste do item 6, com o arquivo só de leitura): o
-  nosso código trata como "fica sem guardar".
-- `open(caminho, "xb")`: cria o arquivo e falha se ele já existe (o `.tmp` tem o número do processo e do fio no nome:
-  dois fios nunca escrevem o mesmo `.tmp`).
-- `os.utime(caminho)`: "If times is None and ns is unspecified, utime uses the current time." É o "usada agora" do
-  enxugar.
-- `os.scandir` / `DirEntry.stat()`: a data e o tamanho de cada arquivo, para o enxugar; arquivo que some no meio
-  (outro fio apagou) dá `OSError` e é pulado.
-- `cv2.imencode(".png", img, [IMWRITE_PNG_COMPRESSION, 1])`: PNG sem perda; devolve `(ok, bytes)`.
-- `cv2.imdecode(buf, IMREAD_UNCHANGED)`: "If the buffer is too short or contains invalid data, the function returns
-  an empty matrix" (no Python, `None`). Como um PNG com um byte trocado pode abrir com pontos errados, a leitura confere
-  também a soma dos pontos guardada no cabeçalho.
-- `pickle.loads`: a documentação avisa que só se abre o que se confia. Só se abre o anotado de um arquivo que o próprio
-  programa gravou, na pasta de dados da pessoa, e só depois de a soma dele conferir.
-- `hashlib.blake2b`: a soma dos pontos, a do anotado e o nome do arquivo.
+- `os.replace`: "If dst exists and is a file, it will be replaced silently if the user has permission." Sem licença, ou com o
+  destino só de leitura, dá erro: fica sem guardar. A página não tem frase própria para o Windows; o caso foi rodado no
+  teste do arquivo só de leitura. https://docs.python.org/3.14/library/os.html#os.replace
+- `open(caminho, "xb")`: cria o arquivo e falha se ele já existe (o pela metade tem o número do processo e do fio no nome:
+  dois fios nunca escrevem o mesmo). https://docs.python.org/3.14/library/functions.html#open (não reli em 26/12)
+- `os.utime`: sem os tempos, põe a hora de agora: é o "usada agora" do enxugar.
+  https://docs.python.org/3.14/library/os.html#os.utime
+- `os.scandir`: a data e o tamanho de cada arquivo; arquivo que some no meio dá erro e é pulado.
+  https://docs.python.org/3.14/library/os.html#os.scandir (não reli a página em 26/12, só a ajuda do próprio Python)
+- `cv2.imencode`: PNG sem perda; devolve se deu certo e os bytes.
+  https://docs.opencv.org/4.x/d4/da8/group__imgcodecs.html (lida pela ajuda do próprio OpenCV)
+- `cv2.imdecode`: "If the buffer is too short or contains invalid data, the function returns an empty matrix": no Python,
+  None. https://docs.opencv.org/4.x/d4/da8/group__imgcodecs.html (lida pela ajuda do próprio OpenCV)
+- `pickle.loads`: "Only unpickle data you trust." Só se abre o que o próprio programa gravou, na pasta de dados da pessoa, e
+  depois de a soma conferir. https://docs.python.org/3.14/library/pickle.html
+- `hashlib.blake2b`: a soma dos pontos, a do anotado e o nome do arquivo. https://docs.python.org/3.14/library/hashlib.html
+  (não reli em 26/12)
+- `threading`, fio de fundo: "Daemon threads are abruptly stopped at shutdown." Por isso o programa espera o gravador antes
+  de terminar. https://docs.python.org/3.14/library/threading.html#thread-objects
+- `atexit.register`: roda no fim normal do programa; "Exit handlers are not called when the program is killed by a signal
+  not handled by Python, when a Python fatal internal error is detected". Se o Windows fecha o processo à força, a página da
+  fila se perde e é desenhada de novo. https://docs.python.org/3.14/library/atexit.html
+- `queue.Queue.put_nowait`: põe se há lugar, senão levanta `Full`: a página fica sem guardar. A espera da fila lê
+  `unfinished_tasks`, que a documentação **não** descreve (ressalva 11). https://docs.python.org/3.14/library/queue.html
 
 ## Testes
 
 ### Item 2: a prova no código de partida (c17c0c0d), no PC, sem janela (23/12/2026)
 
-`tests/test_motor_da_previa_parte3.py`, saída inteira em `parte3/partida-item2.txt`. Os 12 "tem que barrar" falham por
+`tests/test_motor_da_previa_parte3.py`, o fim da saída, com a lista dos que falharam, em `parte3/partida-item2.txt`
+(as mensagens da tabela abaixo foram copiadas na hora: só as do livro de 130 folhas e do reabrir estão no arquivo). Os 12 "tem que barrar" falham por
 uma conferência que diz a página e a diferença:
 
 | teste | o que disse na partida |
@@ -380,7 +438,7 @@ da primeira parte (`relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.
 PDF e a que ficou dentro do arquivo, de cada página) e o comparador dela (`comparar_pdf.py`):
 
 - **As 32 páginas do gabarito nas 1.184 combinações da primeira parte: 0 diferentes** (`parte3/pdf-igual-gabarito.txt`;
-  as fotografias em `parte3/pdf-gabarito-c17c0c0d.json` e `pdf-gabarito-depois.json`).
+  as fotografias em `parte3/pdf-gabarito-c17c0c0d.json` e `parte3/pdf-gabarito-depois.json`).
 - **700 páginas dos 12 projetos guardados no PC, numa cópia** (até 60 de cada; a ordem dizia 11, hoje são 12; o do
   Siebmacher apontado, só na cópia, para o mesmo arquivo na pasta "duplicata", como nas partes 1 e 2): **0 diferentes**
   (`parte3/pdf-igual-projetos.txt`).
@@ -393,6 +451,14 @@ saíram iguais (o Siebmacher p15, duas vezes de cada lado, com a mesma soma). O 
 parte mudou (`_pagina_pronta` → `_desenhar_a_pagina`, iguais à partida; a peça do disco não é chamada pelo PDF).
 
 ### Item 8: as rodadas do GitHub (24/12/2026)
+
+**A rodada que vale: 51587697629** (código `bdc9b15a`, com `-f partida=c17c0c0d`; depois dele só mudaram este arquivo e o
+relatório): **passou inteira, lida em 26/12/2026.** 331 arquivos, 7.474 testes passaram, 0 falharam, 155 pulados; os 27 desta
+parte passaram; os botões, 372 ações e 0 falhas; o porteiro, "CONFERIDO"; a "Falha na partida", "PASSOU" (os seis testes "tem que
+barrar" falham no código de antes por uma conferência). O arquivo que tinha caído na rodada anterior
+(`tests/test_caixinha_do_dividir_nao_volta.py`) passou, os 9.
+
+As rodadas antes dela:
 
 1. **Rodada 51565186867** (ponta `76e45eeb`, com `-f partida=c17c0c0d`): o porteiro, a "Falha na partida" e os botões
    passaram; **falharam** `tests/test_promessas.py` (10 testes; no PC, rodado inteiro, 36, com o PC carregado) e
@@ -426,16 +492,7 @@ parte mudou (`_pagina_pronta` → `_desenhar_a_pagina`, iguais à partida; a pe�
    - **A mesma queda antes do gravador existir:** nas rodadas antigas que falharam (23, de 21/11 a 23/12), a rodada
      49028238382 (12/12, primeira parte do motor) teve `tests/test_dialogo_impressao.py` com o mesmo código 3221226505
      ("5 passed" e o processo caiu ao terminar). Ou seja, o processo dos testes já caía assim às vezes, sem o gravador.
-4. **PAUSA pedida pelo Samuel (D-1165, 24/12/2026):** parei aqui. Feitos os passos 1 (a leitura do gravador, com o
-   conserto da espera ao terminar, `bdc9b15a`) e 2 (as rodadas antigas: a mesma queda já tinha acontecido em
-   49028238382, antes do gravador). O passo 3 já estava disparado: **rodada 51587697629** (ponta `bdc9b15a`, com
-   `-f partida=c17c0c0d`), ainda andando na hora da pausa (porteiro, "Falha na partida", botões e a parte 2 da suíte já
-   tinham passado; as partes 1, 3, 4 e 5 ainda rodavam). Não disparei mais nenhuma.
-   **O que falta:** ler o resultado da rodada 51587697629. Se passar: entregar com a ressalva escrita (uma queda sem
-   mensagem, não repetida, e o que procurei). Se cair de novo em `test_caixinha_do_dividir_nao_volta` e a causa for o
-   gravador: voltar a gravação para o jeito anterior (B) e devolver à gerente. Se falhar noutra coisa: parar e avisar.
-   Depois: o formulário da entrega com o número da rodada em "Testes" (e o `parte3.md` diz que a rodada inteira está na
-   entrega).
+4. **A pausa pedida pelo Samuel (D-1165, 24/12/2026)** foi com a rodada 51587697629 andando. Ela passou (acima).
 
 ## Pergunta respondida pelo Samuel
 
@@ -473,20 +530,22 @@ a página anterior também é adiantada; e os três testes antigos que cobravam 
   `_pagina_sai_movida` e `_pagina_da_previa`), `ui/widgets/tira_miniaturas.py` (o que está à vista; sem a segunda
   redução), `ui/widgets/todas_as_paginas.py` (só o que está à vista; a página do PDF por `pronta`),
   `ui/janela_principal.py` (abre a pasta do disco do livro).
-- Testes: `tests/test_motor_da_previa_parte3.py` (novo, 25 testes) e os três testes antigos de D-1137.
-- Relatório e provas: este ONDE-PAREI; `parte3.md`, `parte3.html`, `parte3.pdf`; em `parte3/`: `confirmar_causa.py`,
-  `causa-confirmada-*.json`, `partida-item2.txt`, `print_do_caso.py`, `montar_print.py`, `caso-paginas-12-e-13.png`,
-  `caso/`, `vizinhas_na_escola.py`, `vizinhas-na-escola.json`, `medir_todas.py`, `tempos-todas-as-paginas.json`,
-  `medir_sem_disco.py`, `medidas/`, `testes-antigos-item3.txt`, `testes-antigos-item6.txt`,
-  `testes-antigos-item3-continuacao.txt`, `mutacoes-item3.txt`, `fotos_das_miniaturas.py`, `fotos/`, e os resultados do
-  PDF igual (`pdf-igual-*`).
+- Testes: `tests/test_motor_da_previa_parte3.py` (novo, 27 testes) e os três testes antigos de D-1137.
+- Relatório e provas, na pasta deste ONDE-PAREI: `parte3.md`, `parte3.html`, `parte3.pdf`; os programas das provas em
+  `parte3/confirmar_causa.py`, `parte3/print_do_caso.py`, `parte3/montar_print.py`, `parte3/vizinhas_na_escola.py`,
+  `parte3/medir_todas.py`, `parte3/medir_sem_disco.py`, `parte3/fotos_das_miniaturas.py`; as saídas, `parte3/partida-item2.txt`,
+  `parte3/caso-paginas-12-e-13.png`, `parte3/vizinhas-na-escola.json`, `parte3/tempos-todas-as-paginas.json`,
+  `parte3/testes-antigos-item3.txt`, `parte3/testes-antigos-item6.txt`, `parte3/testes-antigos-item3-continuacao.txt`,
+  `parte3/mutacoes-item3.txt`, `parte3/pdf-igual-gabarito.txt`, `parte3/pdf-igual-projetos.txt`, e as pastas parte3/caso,
+  parte3/medidas e parte3/fotos.
+- Nesta ordem (continuação 3), só este ONDE-PAREI e o `parte3` nos três formatos.
 
 ## Como cumpri cada uma
 
 - **D-1041, D-1043, D-1045, D-649, D-547, D-1051 (a miniatura e a grade iguais ao PDF):** a miniatura sai de
   `core/pipeline._desenhar_a_pagina` na resolução do PDF, composta como no PDF e diminuída uma vez
   (`miniatura_como_no_pdf`). Prova de teste: `test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf[5 casos]` e
-  `..._figurinha_de_todas_as_paginas_...[4]` (ponto por ponto; falham na partida); prova de print: `parte3/fotos/` (as
+  `..._figurinha_de_todas_as_paginas_...[4]` (ponto por ponto; falham na partida); prova de print: parte3/fotos (as
   seis páginas de teste pelo caminho delas: 0,00 tons na tira e nos dois caminhos da grade) e
   `parte3/caso-paginas-12-e-13.png` (o caso dele: 15 e 18 tons antes, 0,00 depois).
 - **D-1046 (fica a de antes até a nova chegar):** `miniatura_como_sai` devolve o que a tira tem, mesmo de um estado
@@ -499,6 +558,10 @@ a página anterior também é adiantada; e os três testes antigos que cobravam 
   fora (`test_tem_que_barrar_d1053_desfazer_nao_joga_fora_as_paginas_prontas`) continua passando.
 - **D-1125, D-1126 (só a miniatura com filtro demora mais; o antes vem dos relatórios):** item 7 (a página grande igual
   com e sem o disco na mesma hora; a memória igual) e o filtro de velocidade do GitHub (seção "Velocidade").
+- **D-1079 (a causa pelo código):** a causa da demora está em "A causa, a regra e todos os caminhos", com o arquivo e a linha.
+- **D-1096 (o Mágico pro nas duas páginas):** as fotos do Siebmacher 9 e do Marial 7 foram feitas no Mágico pro.
+- **D-1166 e D-1169 (terminar a entrega, na cópia leve):** a velocidade do código final medida, as imagens conferidas, o
+  relatório e este formulário terminados, sem mudar o programa.
 - **D-1080, D-1047, D-1078, D-1082, D-1084, D-1093, D-1122, D-1123 (não mexer nos filtros, nas limpezas, nos erros do
   mouse, no antes do Automático, nas Margens, no Tirar o fundo):** `git diff c17c0c0d -- core/filtros.py
   core/detectar_regioes.py core/camadas.py core/automatico.py core/margens_scantailor.py core/fundo_tirado.py` vazio; o
@@ -512,12 +575,12 @@ a página anterior também é adiantada; e os três testes antigos que cobravam 
 
 ## Testes com peça de mentira
 
-- `test_d065_disco_cheio_peca_de_mentira_so_a_logica`: finge o disco cheio (troca o `open` dos `.tmp` por um que falha
-  com "não há espaço"). Prova só a lógica em volta (devolve False, nada pela metade, o de antes inteiro). **A prova de
-  verdade do disco cheio não foi feita** (pede uma unidade pequena criada com licença de administrador): ressalva.
-- Os outros testes do disco são de verdade: arquivos estragados no disco, licença de gravar tirada pelo Windows
-  (`icacls`), atributo só de leitura.
-- Nenhuma peça de mentira substitui o nosso código.
+- `tests/test_motor_da_previa_parte3.py::test_d065_disco_cheio_peca_de_mentira_so_a_logica`: finge o disco cheio. Prova só a
+  lógica em volta. prova de verdade: não foi feita, porque pede uma unidade pequena criada com licença de administrador
+  (ressalva 2); a falha de gravar de verdade, por outro motivo, está nos testes da pasta sem licença e do arquivo só de leitura.
+
+Os outros testes das falhas do disco são de verdade (arquivo estragado no disco, licença tirada pelo Windows, arquivo só de
+leitura). Nos testes do gravador, a gravação de verdade é só atrasada de propósito, e o arquivo final é conferido no disco.
 
 ## Caminho e função
 
@@ -533,13 +596,17 @@ a página anterior também é adiantada; e os três testes antigos que cobravam 
 | a página grande | `GerenciadorPrevias.pegar` → `_TarefaPrevia` → `_a_pagina_pronta` (disco ou motor) |
 | as vizinhas | `GerenciadorPrevias.pre_carregar`: a seguinte, a anterior, as outras seguintes |
 | o PDF | `processar` → `_pagina_pronta` → `_desenhar_a_pagina` (nunca o disco) |
-| ler e gravar no disco | só `core/paginas_guardadas.ler` / `gravar` (quem chama: só `_TarefaPrevia._a_pagina_pronta` e `run`) |
+| ler e gravar no disco | só `core/paginas_guardadas.ler` (quem chama: `_TarefaPrevia._a_pagina_pronta`) e `gravar_por_tras`, a fila do gravador (quem chama: `_TarefaPrevia.run`) |
+
+A prova que cobra o mesmo resultado em todos os caminhos: `tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf`
+(a tira) e `tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_figurinha_de_todas_as_paginas_e_a_pagina_do_pdf` ("Todas as
+páginas" pelos dois caminhos), todas comparadas com a mesma página do PDF.
 
 ## Máquina ou olho
 
 - **Máquina:** os testes (PC e GitHub), as mutações, o PDF igual ponto por ponto, as medidas de tempo e memória, a
   diferença das fotos (0,00 em todas).
-- **Olho:** as fotos de `parte3/fotos/` e `parte3/caso-paginas-12-e-13.png`, abertas uma por uma (seção "Páginas em que
+- **Olho:** as fotos de parte3/fotos e `parte3/caso-paginas-12-e-13.png`, abertas uma por uma (seção "Páginas em que
   foi conferido"). O Samuel confere a olho no teste dele, com o mouse (D-1072): ninguém clicou com o mouse de verdade.
 
 ## Ressalvas
@@ -555,7 +622,25 @@ a página anterior também é adiantada; e os três testes antigos que cobravam 
    Margens tem ordem própria, D-1093). No Siebmacher 9 saiu igual ao PDF (0,00 tons).
 5. **Ao reabrir um livro grande, as figurinhas vêm do disco**, mas cada uma ainda lê a página inteira e a diminui (cerca
    de um quarto de segundo cada): as 49 à vista do "Na escola de Jesus" levaram 11 a 16 s.
-6. **A "explicação de como vai funcionar o carregar quando rolar"** que o Samuel pediu na D-1137 ficou com a gerente; o
+6. **Um processo de teste caiu uma vez no GitHub, sem mensagem, e a causa não foi achada.** Na rodada 51581308096, o processo de
+   `tests/test_caixinha_do_dividir_nao_volta.py` foi fechado pelo Windows (código 0xC0000409) depois de 5 testes passarem. Não se
+   repetiu: passou 3 vezes no PC e na rodada seguinte, 51587697629. A mesma queda já tinha acontecido na rodada 49028238382, de 12/12,
+   noutro arquivo de teste e antes de o gravador existir. Entre a queda e a rodada boa entrou a espera do gravador ao terminar o
+   programa (`bdc9b15a`): pode ter ajudado ou não, não há como afirmar.
+7. **A medida de velocidade do GitHub não passa pela guarda no disco.** O teste de velocidade usa a fila das páginas sem a pasta do
+   disco (`ui/tarefas.py`, `GerenciadorPrevias` com `pasta_do_disco=None`). O "igual" vale para abrir o livro, trocar de página e
+   os filtros, não para o gravador, o último conserto. O que existe sobre o disco é a medida do PC de 23/12 (com e sem ele, igual),
+   de **antes** de a gravação passar para um fio próprio.
+8. **As fotos, o PDF igual e a medida da memória são de antes do gravador** (`37506ff3` a `6c1a753f`). Comparei o código: depois
+   delas mudou só quem grava e quando (`core/paginas_guardadas.py` e três trechos de `ui/tarefas.py`); nenhuma conta de desenho, e
+   o PDF não passa por ali. A fila do gravador pode segurar até 4 páginas na memória (10 a 26 MB cada), e isso não foi medido.
+9. **Em 5 das 6 fotos das páginas de teste, os dois últimos títulos encostam ou saem um por cima do outro** ("Todas as páginas
+   (escolher páginas...): na tela" e "a página do PDF"). As imagens embaixo deles estão inteiras. Não refiz: esta ordem não
+   deixa mexer nas fotos.
+10. **Duas proteções do disco estão sem teste que falhe sem elas** (a lista está em "Cada proteção e o teste que falha sem ela").
+11. **A espera da fila do gravador lê um campo do Python que a documentação não descreve** (`unfinished_tasks`). Existe no Python 3.14
+    do projeto e os testes passam por ele; numa troca de versão do Python, conferir.
+12. **A "explicação de como vai funcionar o carregar quando rolar"** que o Samuel pediu na D-1137 ficou com a gerente; o
    comportamento está em "Como fica para quem usa e no livro".
 
 ## Velocidade
@@ -583,31 +668,36 @@ O que se mediu no PC está no item 7: a página grande igual com e sem o disco e
 
 ## O print que prova
 
-- `parte3/caso-paginas-12-e-13.png`: o caso dele, "Na escola de Jesus" (cópia), Mágico pro nas páginas 12 e 13,
-  "Todas as páginas" pelo "escolher páginas...": faixa azul a versão de teste de hoje (sem o filtro; 15 e 18 tons de
-  diferença para o PDF), verde com esta mudança (0,00), cinza o PDF. Programa de verdade, escondido.
-- `parte3/fotos/<página>-miniaturas.png`: as seis páginas de teste, cada uma pelo caminho dela, a tira e "Todas as
-  páginas" pelos dois caminhos ao lado do PDF (0,00 em todas).
+- `parte3/caso-paginas-12-e-13.png`: o caso dele, "Na escola de Jesus" (cópia), Mágico pro nas páginas 12 e 13, "Todas as páginas"
+  pelo "escolher páginas...": faixa azul a versão de teste de 23/12 (sem o filtro; 15 e 18 tons de diferença para o PDF),
+  verde com esta mudança (0,00), cinza o PDF. Programa de verdade, escondido.
+- As seis páginas de teste, a tira e "Todas as páginas" pelos dois caminhos ao lado do PDF (0,00 em todas):
+  `parte3/fotos/palatino_p066-miniaturas.png`, `parte3/fotos/palatino_p067-miniaturas.png`,
+  `parte3/fotos/siebmacher_p009-miniaturas.png`, `parte3/fotos/marial_p007-miniaturas.png`,
+  `parte3/fotos/escola_p035-miniaturas.png`, `parte3/fotos/graduale_p221-miniaturas.png`.
 
 ## Páginas em que foi conferido
 
 As seis páginas da ordem, cada uma num livro só dela, aberto do zero, pelo caminho do `gabarito/lista.json` (o Siebmacher
 9 e o Marial 7 pelo da segunda parte, Mágico pro, D-1096), pelo Automático e "Rodar". Todas deviam ficar **iguais no
-PDF** e a miniatura passar a ser a do PDF. Abri as 7 imagens, uma por uma:
+PDF** e a miniatura passar a ser a do PDF. **Abri 7 de 7** (26/12/2026, uma por uma, de novo; o agente
+anterior também as tinha aberto). Cada uma mostra o que o texto diz; na página do PDF, as seis: igual, esperado.
 
 | foto | o que vi |
 |---|---|
 | palatino_p066-miniaturas | a página no Preto e branco (a moldura de ornamentos, "Domine dominus..."), endireitada e cortada; a tira e as duas figurinhas iguais ao PDF (0,00) |
 | palatino_p067-miniaturas | Preto e branco, a capitular "M" respeitada; iguais (0,00) |
-| siebmacher_p009-miniaturas | a página deitada (o livro é de folhas largas), Mágico pro, com as margens iguais em volta e a beirada preta do livro à direita e embaixo (já sai assim no PDF); iguais (0,00) |
-| marial_p007-miniaturas | "Approvaçoens" no Mágico pro, com as manchas de água marrons; iguais (0,00) |
+| siebmacher_p009-miniaturas | a página deitada (o livro é de folhas largas), Mágico pro, com as margens iguais em volta e a beirada preta do livro em cima, à direita e embaixo (já sai assim no PDF); iguais (0,00) |
+| marial_p007-miniaturas | "Approvaçoens" no Mágico pro, com a mancha de água marrom e cantos cinza que o filtro deixou (já saem assim no PDF); iguais (0,00) |
 | escola_p035-miniaturas | a gravura colorida do anjo no alto e o texto; Mágico pro; iguais (0,00) |
 | graduale_p221-miniaturas | a pauta de canto no Preto e branco, a sobra fina da beirada à esquerda (já no PDF); iguais (0,00) |
 | caso-paginas-12-e-13 | ver acima: antes sem o filtro, depois igual ao PDF |
 
 ## Commit
 
-Os commits da terceira parte (todos com push): no ramo `motor-da-previa-parte3-2026-12-23`: `dc8761e8` (item 1),
-`2e3bb135` (item 2), `96bab2a6` e `57193572` (item 3, até a pergunta), `326c76b4` (item 4), `6a88ddf2` (item 5),
-`976dd048` (item 6), `ac376f71` (item 7); neste ramo (`motor-da-previa-parte3-continuacao2-2026-12-24`): `55148422`,
-`365784a3` e `37506ff3` (item 3, os três testes), e os do item 8 (as fotos `a4caa459`, o PDF igual e a entrega).
+O último commit do programa é `bdc9b15a`; o desta ordem sai de `1fbe7a5e`, que só mudou este arquivo. Os commits da terceira parte,
+todos no GitHub: no ramo `motor-da-previa-parte3-2026-12-23`, `dc8761e8` (item 1), `2e3bb135` (item 2), `96bab2a6` e `57193572` (item
+3, até a pergunta), `326c76b4` (item 4), `6a88ddf2` (item 5), `976dd048` (item 6), `ac376f71` (item 7); no ramo
+`motor-da-previa-parte3-continuacao2-2026-12-24`, `55148422`, `365784a3` e `37506ff3` (item 3, os três testes), `a4caa459`, `6c1a753f`,
+`76e45eeb`, `9a233258`, `adb43bcd`, `bdc9b15a` e `1fbe7a5e` (item 8). Nesta ordem, só o relatório e este arquivo mudam, nos commits
+"Item 1 do plano" e "Item 2 do plano". O código que se entrega está em `1fbe7a5e`.
