@@ -16,13 +16,13 @@ from lugares import MAPAS
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-CAMINHO = {"conteudo": "cortada seguindo o conteúdo", "sempre": "cortada com o corte de sempre", "semcorte": "sem corte"}
+CAMINHO = {"conteudo2": "cortada seguindo o conteúdo (as que sobraram, à mão)", "conteudo": "cortada seguindo o conteúdo", "sempre": "cortada com o corte de sempre", "semcorte": "sem corte"}
 
 
 def main(livro: str, nome: str, variante: str, titulo: str, *pedidos: str) -> int:
     mapa = json.loads((MAPAS / f"{nome}-{variante}.json").read_text(encoding="utf-8"))
     casos = []
-    base = livro if variante == "conteudo" else f"{livro}-{variante}"
+    base = livro if variante.startswith("conteudo") else f"{livro}-{variante}"
     for k, p in enumerate(pedidos, 1):
         pag, zoom, oque = p.split(":", 2)
         m = dict(zip(("pdf", "folha", "metade"), [x for x in mapa if x[0] == int(pag)][0]))

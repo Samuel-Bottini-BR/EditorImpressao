@@ -32,6 +32,8 @@ else:
     desenhar = [n for n in sorted(linhas) if n not in ja]
     escreva("a desenhar (ainda não abertas):", desenhar)
     GUARDA["lista_avisos"] = {**ja, **linhas}
+    # cada vez que a lista cresce, o mosaico novo ganha um número (a, b, c...), para não apagar o que eu ainda vou abrir
+    GUARDA["lista_vez"] = GUARDA.get("lista_vez", 0) + 1 if ja else 1
     GUARDA["lista_de"] = (GUARDA.get("nome"), GUARDA.get("variante"))
     m.botao_ver.click()
     esperar(5, lambda: modal() is None)
@@ -65,7 +67,7 @@ else:
         mos = Image.new("RGB", (col * 340, lin * 480), "white")
         for i, f in enumerate(grupo):
             mos.paste(f, ((i % col) * 340, (i // col) * 480))
-        dest = CONF / f"{GUARDA.get('nome','x')}-avisos-{GUARDA.get('variante','')}-{k // por_imagem + 1}.png"
+        dest = CONF / f"{GUARDA.get('nome','x')}-avisos-{GUARDA.get('variante','')}-{chr(96 + GUARDA['lista_vez'])}{k // por_imagem + 1}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         mos.save(dest)
         caminhos.append(str(dest))

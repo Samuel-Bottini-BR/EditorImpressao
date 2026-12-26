@@ -544,3 +544,24 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   p. 221". Tirei isso de uma miniatura; ao abrir o PDF do corte de sempre de perto, o cabeçalho está inteiro. O livro gravado
   não muda. Não reescrevi o registro (ali só se acrescenta); a gerente decide se corrige a frase. Lição: conferir no PDF, de
   perto, antes de escrever no registro.
+
+### Item 3 — O problema social (MFS-055 = MFS-060), D comum, 111 folhas
+
+- **Olhei antes:** a folha 1 à esquerda **tem conteúdo** (a lista da coleção), por isso não se tira: **pus uma página em branco na
+  frente** (botão direito na miniatura), para a folha de rosto continuar do lado da frente. Volume IX da coleção; 2ª edição, 1964.
+- **Automático** com o corte de sempre; em branco 26, 130, 156, 190, 196; nada tirado.
+- **Os três jeitos de cortar:** de sempre, risco preto em 153 páginas; sem corte, 185; seguindo o conteúdo, 52 (e a medida nova,
+  que pega o risco falhado, achou mais de 100). Duas páginas (131 e 197) ficaram maiores que todas: o corte seguindo o conteúdo
+  deixou a borda inteira do scan nelas.
+- **O que aprendi (vale para todos os livros de duas páginas):** acertei à mão 40 páginas com a borda **deitada** no alto
+  (ferramenta Cortar, as quatro alças, justo no texto) e, ao processar de novo, **sumiram também os riscos em pé das outras 100
+  páginas**, que eu não tinha tocado. As "Margens iguais" fazem todas as páginas do tamanho da maior; com poucas páginas largas
+  demais, as outras ganham de volta um pedaço da folha do scan, com a sombra junto. Acertando as poucas largas, a sombra
+  some do livro todo. **É efeito de uma escolha** ("onde estava na página" + o corte que deixou algumas páginas largas), não
+  defeito novo.
+- **Tempo:** as 40 páginas levaram 9 minutos de máquina.
+- **Olhei as 223 páginas em pares** (`conf/problema-social-conteudo2/folha-01..06.png`) e abri de perto, ao lado do original, as 21
+  apontadas pela medida de perdas: **nada perdido**. Numeração: impresso = PDF + 4 em todas.
+- **Lado a lado:** `prints/legibilidade-problema-social-1.png` e `-2.png`: nada perdido.
+- **Programas:** `calc_justo.py` agora trata a borda deitada e a borda em L; `ver_alvos.py` desenha onde vai cortar, para eu olhar
+  antes; `rodar.py justo` e `rodar.py arrastar`; `lista_de_riscos.py`; `fechar.sh`.

@@ -35,6 +35,7 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 - [x] Noologia geral (MFS-052 = 053): gravada, seguindo o conteúdo. **Para a gerente:** as duas linhas dela no registro e nas
   colunas dizem que o corte de sempre "cortou o cabeçalho na p. 221"; está errado (erro meu, conferido depois no PDF: inteiro).
   Só afeta a frase sobre o jeito que não usei; não reescrevi porque ali só se acrescenta.
+- [x] O problema social (MFS-055 = 060): gravado (223 páginas), seguindo o conteúdo e 40 páginas à mão; nenhum risco.
 
 ## Continuação 2 de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao2.md`, "pode" D-1161)
 

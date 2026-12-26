@@ -16,6 +16,8 @@ Uso (da pasta da cópia de trabalho), com o piloto já aberto:
     python rodar.py tirar "<páginas a tirar>" "<páginas em branco>"
     python rodar.py inserir <página>   (uma página em branco antes dela)
     python rodar.py dividir <folha> <posição 0 a 1>   (arrasta a linha de dividir da folha)
+    python rodar.py justo <livro> <nome> <variante> "<pág do PDF=pág do programa,...>"   (corte à mão: mosaico dos alvos)
+    python rodar.py arrastar <nome>   (arrasta as alças até os alvos, depois de eu olhar)
     python rodar.py processar <nome> <variante>
     python rodar.py continuar <nome> <variante>
     python rodar.py comecar <arquivo.pdf> <nome> [opções do Automático]   (abre, Automático com o corte de sempre, avisos)
@@ -36,7 +38,7 @@ import time
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-from lugares import MAPAS, PDFS, PEDIDOS, RASCUNHO  # noqa: E402
+from lugares import LIVROS, MAPAS, PDFS, PEDIDOS, RASCUNHO  # noqa: E402
 P = AQUI / "pedidos"
 
 
@@ -140,6 +142,37 @@ def cmd_dividir(folha: str, posicao: str) -> int:
     return 0
 
 
+def cmd_justo(arquivo: str, nome: str, variante: str, paginas: str) -> int:
+    """Corte à mão, primeira metade: fotografa a ferramenta Cortar em cada página (p43), calcula para onde arrastar as alças
+    (calc_justo.py) e desenha tudo num mosaico (ver_alvos.py) para eu olhar. `paginas`: "PDF=programa,..." . As fotos do
+    livro anterior vão para uma subpasta (nada se apaga)."""
+    pares = [p.split("=") if "=" in p else (p, p) for p in paginas.split(",")]
+    pasta = RASCUNHO / "justo"
+    pasta.mkdir(exist_ok=True)
+    velhas = [a for a in pasta.iterdir() if a.is_file()]
+    if velhas:
+        guardada = pasta / f"antes-{time.strftime('%d-%H%M%S')}"
+        guardada.mkdir()
+        for a in velhas:
+            a.rename(guardada / a.name)
+    guarda(justo=[int(b) for _, b in pares])
+    mostrar("p43 (fotos da ferramenta Cortar)", pedido(P / "p43_fotos_cortar.py", 1800))
+    arq = arquivo if arquivo.endswith(".pdf") else arquivo + ".pdf"
+    subprocess.run([sys.executable, str(AQUI / "calc_justo.py"), str(LIVROS / arq), str(_destino(nome, variante)),
+                    ",".join(f"{a}={b}" for a, b in pares)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, str(AQUI / "ver_alvos.py"), str(RASCUNHO / f"conf/{nome}-alvos.png")], check=True)
+    return 0
+
+
+def cmd_arrastar(nome: str) -> int:
+    """Corte à mão, segunda metade, depois de eu olhar os alvos: arrasta as quatro alças (p44) e monta o mosaico de depois."""
+    ok, s = pedido(P / "p44_arrastar_alvos.py", 3600)
+    print("confere:", s.count(" CONFERE") - s.count("NÃO CONFERE"), "páginas")
+    print("\n".join(l for l in s.splitlines() if "NÃO" in l or "Traceback" in l or "Error" in l))
+    subprocess.run([sys.executable, str(AQUI / "ver_alvos.py"), str(RASCUNHO / f"conf/{nome}-cortadas.png"), "depois"], check=True)
+    return 0
+
+
 def cmd_ver(rotulo: str, paginas: str, colunas: str = "6") -> int:
     """Mosaico das páginas pedidas, como vão sair (q_mosaico)."""
     guarda(ver=_nums(paginas), rotulo=rotulo, colunas=int(colunas))
@@ -172,7 +205,14 @@ def cmd_processar(nome: str, variante: str) -> int:
     ok, s = pedido("m = modal(); escreva(type(m).__name__ if m else None)\n", 30, "qual")
     qual = s.split("\n")[0].strip()
     if qual == "JanelaDosAvisos":
-        mostrar("q_ver_avisos (lista e mosaico)", pedido(P / "q_ver_avisos.py", 1800))
+        # Desenhar as páginas acerta avisos de outras, e a lista cresce (O problema social: 59, 70, 72 páginas). Repito até
+        # não entrar página nova, para eu abrir todos os mosaicos de uma vez.
+        for _ in range(8):
+            r = pedido(P / "q_ver_avisos.py", 1800)
+            mostrar("q_ver_avisos (lista e mosaico)", r)
+            if "a desenhar (ainda não abertas): []" in r[1] or not variante.startswith("conteudo"):
+                break
+            pedido(P / "p29_processar.py", 6)
         print("PAREI: abra os mosaicos acima; depois `continuar`.")
         return 0
     print("sem janela 'Antes de processar' (caixa:", qual, "); volto sem processar")
@@ -271,7 +311,7 @@ def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
 
 def main(argv: list[str]) -> int:
     cmds = {"abrir": cmd_abrir, "auto": cmd_auto, "avisos": cmd_avisos, "tirar": cmd_tirar, "ver": cmd_ver, "voltar": cmd_voltar, "filtros": cmd_filtros,
-            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "variantes": cmd_variantes}
+            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "justo": cmd_justo, "arrastar": cmd_arrastar, "variantes": cmd_variantes}
     return cmds[argv[0]](*argv[1:])
 
 

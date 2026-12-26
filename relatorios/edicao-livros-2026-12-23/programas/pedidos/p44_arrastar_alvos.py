@@ -16,7 +16,7 @@ def arrastar(w, de, para):
     QTest.mousePress(w, Qt.LeftButton, Qt.NoModifier, QPoint(*de)); esperar(0.2)
     for k in range(1, 11):
         QTest.mouseMove(w, QPoint(de[0] + (para[0] - de[0]) * k // 10, de[1] + (para[1] - de[1]) * k // 10)); esperar(0.04)
-    QTest.mouseRelease(w, Qt.LeftButton, Qt.NoModifier, QPoint(*para)); esperar(4, lambda: False)
+    QTest.mouseRelease(w, Qt.LeftButton, Qt.NoModifier, QPoint(*para)); esperar(0.8, lambda: False)
 
 
 def retangulo(f, rec):
@@ -34,7 +34,7 @@ for chave, a in alvos.items():
         continue
     if "alvo" not in a or a["nota"] < 0.5 or a.get("fio_dentro_do_alvo"):
         escreva(f"p. {n}: NÃO arrastei ({a})"); continue
-    c.ir_para_pagina(n - 1); esperar(8, lambda: c.indice_pagina == n - 1); esperar(8, lambda: False)
+    c.ir_para_pagina(n - 1); esperar(8, lambda: c.indice_pagina == n - 1); esperar(3, lambda: False)
     vis = [w for w in J.findChildren(QWidget) if type(w).__name__ == "Visualizador" and w.isVisible()][0]
     tx0, ty0, tx1, ty1 = a["alvo"]
     for lado in ("esquerda", "direita", "cima", "baixo"):
