@@ -211,3 +211,4 @@ achados e o que não deu para conferir. Commit "Item N do plano: ..." a cada ite
 `conferencia-previa-parte3-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1160 — texto f65db0e96717 — selo 4534efd8e7af
+**Aberta:** 26/12/2026 15:50 — selo ae0867c6ec43
