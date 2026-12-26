@@ -38,7 +38,11 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 - [x] O problema social (MFS-055 = 060): gravado (223 páginas), seguindo o conteúdo e 40 páginas à mão; nenhum risco.
   Medido depois: as p. 5, 6 e 25 ficaram 5 a 7 mm fora da altura da página de frente (não regravei).
 - [x] O homem perante o infinito (MFS-057): gravado (249 páginas), seguindo o conteúdo e 29 páginas à mão.
-- [ ] Práticas de oratória (MFS-068): pronto, menos a p. 139 (o meu corte à mão comeu o fim de 20 linhas); refazendo.
+- **26/12, 16h20: a gerente mandou seguir a versão 3 da skill `editar-livros` (D-1184)** a partir do próximo livro a gravar: programas dos
+  revisores em `programas/revisores/` (`rodar.sh`), e no registro o número de cada página cortada à mão, com risco, em branco de outro
+  tamanho ou que precisa de outra cópia. Os livros já gravados não se refazem.
+- [x] Práticas de oratória (MFS-068): gravado, 229 páginas.
+- [ ] Sociologia fundamental e Ética fundamental (MFS-074 = 075): aberta no programa.
 - [x] Psicologia (MFS-069 = 070): gravado (284 páginas), seguindo o conteúdo e 21 páginas à mão. **Para a gerente:** o PDF de origem
   tem 3 comentários de um leitor (seta em cima do número da p. 58); editei de uma cópia de trabalho sem eles (diário).
 

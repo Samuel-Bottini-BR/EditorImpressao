@@ -1,7 +1,7 @@
 {
  "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-praticas-oratoria-1.png",
  "altura": 560,
- "titulo": "Práticas de oratória — o esquema com as chaves",
+ "titulo": "Práticas de oratória — esquema com chaves",
  "linha": "Página 54 do PDF final (no PDF do livro: folha 28, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.98). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais.",
  "paineis": [
   {
@@ -21,7 +21,7 @@
   },
   {
    "fonte": "pdf",
-   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\praticas-oratoria-conteudo4.pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\praticas-oratoria-conteudo7.pdf",
    "pagina": 54,
    "dpi": 60,
    "cor": "verde",
@@ -45,7 +45,7 @@
   },
   {
    "fonte": "pdf",
-   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\praticas-oratoria-conteudo4.pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\praticas-oratoria-conteudo7.pdf",
    "pagina": 54,
    "dpi": 300,
    "recorte": [

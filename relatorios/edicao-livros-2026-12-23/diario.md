@@ -605,6 +605,15 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   Filosofia da crise: nenhuma outra página (a p. 5 do Problema social é falso alarme, o índice; abri).
 - **Fica como está:** carimbos e riscos da biblioteca nas p. 1, 3, 4 e 99 (na 99 cobrem a palavra "separados." no próprio
   original); letra falhada no próprio xerox (114, 130, 138, 139 e outras); a p. 220 torcida no xerox.
+- **Outro erro meu, achado antes de gravar:** ao reabrir o livro para acertar a p. 139, a pasta de alvos do corte à mão era a do livro
+  seguinte, e arrastei na p. 9 o corte da p. 10 do Psicologia. Soltei essa página e refiz. O `rodar.py` agora guarda de que livro
+  são os alvos, recusa os de outro e guarda uma cópia por livro.
+- **Skill de edição, versão 3 (chegou durante este livro):** rodei nele os programas dos revisores (`programas/revisores/rodar.sh`). O que
+  faltou no PDF é só sombra da dobra, marca do vidro do scanner, sujeira e a faixa que tirei; nas 42 cortadas à mão, nenhuma letra saiu;
+  nenhuma página repetida. Sobrava um resto de 2 cm da faixa preta no alto da p. 186: tirei à mão e refiz o PDF. Nas p. 54 e 114 fica um
+  fiozinho de 1 cm.
+- **Lado a lado:** `prints/legibilidade-praticas-oratoria-1.png` a `-3.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Práticas de oratória\` (229 páginas), 1 linha no registro e nas colunas.
 
 ### Item 3 — Psicologia (MFS-069 = MFS-070), D comum, 143 folhas
 

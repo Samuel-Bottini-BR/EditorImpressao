@@ -157,6 +157,7 @@ def cmd_justo(arquivo: str, nome: str, variante: str, paginas: str) -> int:
         for a in velhas:
             a.rename(guardada / a.name)
     guarda(justo=[int(b) for _, b in pares])
+    (pasta / "livro.txt").write_text(nome, encoding="utf-8")      # de quem são estes alvos (o arrastar confere)
     mostrar("p43 (fotos da ferramenta Cortar)", pedido(P / "p43_fotos_cortar.py", 1800))
     arq = arquivo if arquivo.endswith(".pdf") else arquivo + ".pdf"
     subprocess.run([sys.executable, str(AQUI / "calc_justo.py"), str(LIVROS / arq), str(_destino(nome, variante)),
@@ -171,8 +172,26 @@ def cmd_justo(arquivo: str, nome: str, variante: str, paginas: str) -> int:
     return 0
 
 
+def cmd_alvos(nome: str) -> int:
+    """Traz de volta os alvos guardados de um livro que se reabriu, para acertar uma página e arrastar de novo."""
+    (RASCUNHO / "justo/alvos.json").write_text((RASCUNHO / f"alvos-guardados/{nome}.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (RASCUNHO / "justo/livro.txt").write_text(nome, encoding="utf-8")
+    return 0
+
+
 def cmd_arrastar(nome: str) -> int:
-    """Corte à mão, segunda metade, depois de eu olhar os alvos: arrasta as quatro alças (p44) e monta o mosaico de depois."""
+    """Corte à mão, segunda metade, depois de eu olhar os alvos: arrasta as quatro alças (p44) e monta o mosaico de depois.
+    Para se os alvos forem de outro livro (26/12: arrastei na p. 10 das Práticas o corte da p. 10 do Psicologia). Os alvos
+    usados ficam em alvos-guardados/<nome>.json, somados aos de antes, para o `alvos` trazer de volta."""
+    dono = RASCUNHO / "justo/livro.txt"
+    if not dono.exists() or dono.read_text(encoding="utf-8") != nome:
+        print("NÃO arrastei: os alvos em justo/ são de outro livro; use `rodar.py alvos", nome + "`")
+        return 2
+    guardados = RASCUNHO / f"alvos-guardados/{nome}.json"
+    guardados.parent.mkdir(exist_ok=True)
+    antes = json.loads(guardados.read_text(encoding="utf-8")) if guardados.exists() else {}
+    antes.update(json.loads((RASCUNHO / "justo/alvos.json").read_text(encoding="utf-8")))
+    guardados.write_text(json.dumps(antes, indent=0), encoding="utf-8")
     ok, s = pedido(P / "p44_arrastar_alvos.py", 3600)
     print("confere:", s.count(" CONFERE") - s.count("NÃO CONFERE"), "páginas")
     print("\n".join(l for l in s.splitlines() if "NÃO" in l or "Traceback" in l or "Error" in l))
@@ -325,7 +344,7 @@ def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
 
 def main(argv: list[str]) -> int:
     cmds = {"abrir": cmd_abrir, "auto": cmd_auto, "avisos": cmd_avisos, "tirar": cmd_tirar, "ver": cmd_ver, "voltar": cmd_voltar, "filtros": cmd_filtros,
-            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "justo": cmd_justo, "arrastar": cmd_arrastar, "soltar": cmd_soltar, "variantes": cmd_variantes}
+            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "justo": cmd_justo, "alvos": cmd_alvos, "arrastar": cmd_arrastar, "soltar": cmd_soltar, "variantes": cmd_variantes}
     return cmds[argv[0]](*argv[1:])
 
 
