@@ -458,7 +458,12 @@ parte passaram; os botões, 372 ações e 0 falhas; o porteiro, "CONFERIDO"; a "
 barrar" falham no código de antes por uma conferência). O arquivo que tinha caído na rodada anterior
 (`tests/test_caixinha_do_dividir_nao_volta.py`) passou, os 9.
 
-As rodadas antes dela:
+**A rodada da entrega: 51992895309** (26/12/2026, ponta `310e9b7f`, com `-f partida=c17c0c0d`): o mesmo programa, com o relatório pronto.
+**Passou inteira:** 331 arquivos, 7.474 testes passaram, 0 falharam, 155 pulados; os 27 desta parte passaram; botões, 372 ações e 0
+falhas; porteiro "CONFERIDO"; "Falha na partida" "PASSOU". `tests/test_caixinha_do_dividir_nao_volta.py` passou de novo, os 9. Foi
+disparada porque o `parte3` em HTML e em PDF mudou depois da rodada de cima. O `parte3` cita a de cima; os números são os mesmos.
+
+As rodadas antes delas:
 
 1. **Rodada 51565186867** (ponta `76e45eeb`, com `-f partida=c17c0c0d`): o porteiro, a "Falha na partida" e os botões
    passaram; **falharam** `tests/test_promessas.py` (10 testes; no PC, rodado inteiro, 36, com o PC carregado) e
@@ -625,7 +630,7 @@ páginas" pelos dois caminhos), todas comparadas com a mesma página do PDF.
    arquivo (`parte3/tempos-todas-as-paginas.json`); a primeira está só na tabela do item 7.
 6. **Um processo de teste caiu uma vez no GitHub, sem mensagem, e a causa não foi achada.** Na rodada 51581308096, o processo de
    `tests/test_caixinha_do_dividir_nao_volta.py` foi fechado pelo Windows (código 0xC0000409) depois de 5 testes passarem. Não se
-   repetiu: passou 3 vezes no PC e na rodada seguinte, 51587697629. A mesma queda já tinha acontecido na rodada 49028238382, de 12/12,
+   repetiu: passou 3 vezes no PC e nas duas rodadas seguintes, 51587697629 e 51992895309. A mesma queda já tinha acontecido na rodada 49028238382, de 12/12,
    noutro arquivo de teste e antes de o gravador existir. Entre a queda e a rodada boa entrou a espera do gravador ao terminar o
    programa (`bdc9b15a`): pode ter ajudado ou não, não há como afirmar.
 7. **A medida de velocidade do GitHub não passa pela guarda no disco.** O teste de velocidade usa a fila das páginas sem a pasta do
