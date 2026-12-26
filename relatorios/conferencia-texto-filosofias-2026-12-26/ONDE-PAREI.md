@@ -6,7 +6,7 @@ Ordem: `relatorios/conferencia-texto-filosofias-2026-12-26/ORDEM.md` (D-1170). A
 
 1. A estrutura dos dois: FEITO (tabela abaixo).
 2. O texto, página por página: FEITO, as 122 folhas olhadas (tabela no fim deste arquivo).
-3. O relatório: falta.
+3. O relatório `texto-igual`: FEITO, nos três formatos (13 páginas no PDF). **Resposta: não é igual.**
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -74,6 +74,106 @@ dicionário, que não estão no impresso. O impresso tem uma nota do autor, na p
 3. `programas/comparar.py`: alinha palavra por palavra os dois textos inteiros (68.123 palavras lidas no impresso).
 4. `programas/marcar.py`: a imagem de cada folha com um número em cada lugar que não bateu. Cada folha é aberta e olhada, e cada
    número é decidido na imagem.
+5. Conferências a mais: as palavras em que o leitor e o digitado podiam ter errado igual ("urna", "unia", "rn"), os sinais de pontuação
+   estranhos, as palavras partidas ao meio e as crases perdidas, cada caso aberto na imagem.
+
+## Arquivos que vou mexer
+
+Só os da pasta desta ordem: `ONDE-PAREI.md`, `texto-igual.md`, `.html` e `.pdf`, `prints/` e `programas/`.
+
+## O que já está escolhido e testado aqui
+
+- O digitado é o preferido, desde que seja igual ao impresso (D-1132). Não mudei essa escolha; só respondi se é igual.
+- Não se aplica a testes: nenhum arquivo do programa mudou.
+
+## Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa mudou. O livro ainda não foi editado; se fosse impresso do digitado como
+está, sairia com os erros da tabela.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: é conferência de dois textos, não conserto do programa. Dedução minha, não lida em lugar nenhum: o digitado parece ter
+saído de um leitor de texto passado nesta mesma edição, porque os erros são de forma de letra ("uma" → "urna", "não" → "11:10") e caem
+justo onde o impresso está apagado (p. 132 e 178).
+
+## O que li da peça de fora e onde
+
+O leitor de texto do Windows (Windows.Media.Ocr, em português, já instalado), chamado por `programas/ler_com_windows.ps1`. Ele erra
+muito em ponto e vírgula e na beirada apagada; por isso só aponta lugares, e nenhuma diferença veio só dele.
+
+## O que foi feito
+
+1. A estrutura dos dois arquivos e a ligação entre as páginas.
+2. As 122 folhas olhadas, uma por uma, e cada diferença decidida na imagem. Das páginas 13 a 249: 81 iguais, 147 com diferença, 9 em
+   branco.
+3. O relatório `texto-igual` nos três formatos, com 12 prints.
+
+## Arquivos criados ou alterados
+
+- `texto-igual.md`, `texto-igual.html`, `texto-igual.pdf`: o relatório.
+- `ONDE-PAREI.md`: este arquivo, com a lista das páginas.
+- `prints/`: 12 imagens.
+- `programas/achados.tsv` (as diferenças, uma por linha), `programas/casos.json`, `programas/ler_com_windows.ps1`.
+- `programas/*.py`: existem no disco, **fora do git** (ver Ressalvas).
+
+## Como cumpri cada uma
+
+- D-1132: respondi com prova: não é igual. Relatório `texto-igual` e a lista das páginas.
+- D-1133: só esta conferência; nenhum livro foi editado nem esperou por ela.
+- D-1170: a conferência do texto digitado foi feita inteira.
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1097: cada perda de texto do digitado está listada e mostrada em print.
+- D-1017: nenhuma dúvida sobre o que fazer apareceu.
+
+## Testes
+
+Nenhum teste do programa rodou, porque nenhum arquivo dele mudou. Abri 12 de 12 prints:
+
+- 01: a frase, os dois "não" e a nota que faltam. Certo.
+- 02: "os" e "ele" que faltam. Certo.
+- 03 a 08: as 22 palavras trocadas, círculo na palavra certa nas duas faixas. Certo.
+- 09: "urna", "unia", "iisica". Certo.
+- 10: "Amente" e "patências", erros do impresso. Certo.
+- 11: "ao/no sabor" apagado e "a seu sabor". Certo.
+- 12: a nota "Diastema", que o livro não tem. Certo.
+
+Abri também as 13 páginas do PDF do relatório: os prints aparecem inteiros e legíveis.
+
+## Caminho e função
+
+Não se aplica: nenhuma função do programa foi usada nem mudada, fora `relatorio.gravar`, que grava o relatório.
+
+## Máquina ou olho
+
+Olho: cada diferença foi decidida na imagem. Máquina: só o alinhamento dos dois textos, que aponta onde olhar, e as contas.
+
+## Ressalvas
+
+- **Os programas de comparar (`.py`) estão fora do git.** A trava recusa commit com `.py` nesta cópia leve (a trava dos donos não roda
+  sem os arquivos que a cópia não traz). Não contornei. Se a cópia for apagada, eles se perdem; os resultados estão guardados.
+- Um erro que o leitor do Windows e o digitado cometeram igual, e que forma palavra que existe, pode ter escapado.
+- Na pontuação, o leitor confunde ponto com vírgula. Conferi na imagem os casos em que a frase ficava estranha; um ponto trocado por
+  vírgula que não estranhasse a frase pode ter escapado.
+- Negrito que virou itálico no digitado não entrou na conta.
+- A conta da ortografia atualizada ("cerca de mil") é da máquina e inclui algum erro do leitor.
+- Página 21, "ao" ou "no sabor": não deu para ler. Páginas 132 e 178: lidas pelo sentido.
+- A ordem pede o modelo Opus 5.5; quem rodou foi o Opus 5.6.
+- O PDF saiu do `relatorio.gravar` com 84 MB; comprimi as imagens dele, sem perda, para 7 MB. Está no git posto à mão, porque o
+  `.gitignore` deixa os PDF de fora (como nos relatórios anteriores).
+
+## Ideias e bugs
+
+- O `relatorio.gravar` encolhe o print para caber no resto da página do PDF, até ficar ilegível, e grava as imagens sem compressão (84 MB
+  aqui). Contornei neste relatório com quebras de página no texto; o `relatorio.py` não foi mexido.
+
+## Testes com peça de mentira
+
+nenhum: não há teste nem código do programa nesta tarefa, e os dois livros usados são os de verdade.
+
+## Commit
+
+Item 1: `a65d23d4`. Item 2: `accdad38` e `13c3c69b`. Item 3: ITEM3.
 
 ## Perguntas para o Samuel
 

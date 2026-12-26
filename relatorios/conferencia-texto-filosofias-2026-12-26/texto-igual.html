@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O texto digitado é igual ao livro impresso?</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>O texto digitado das "Filosofias da afirmação e da negação" é igual ao livro impresso?</h1>
+<p><strong>Não é igual.</strong> O livro está quase todo lá: os 26 capítulos, na mesma ordem. Mas o digitado tem erros que ninguém corrigiu. Alguns
+mudam o sentido, e em dois lugares sumiu a palavra "não".</p>
+<p><strong>O que muda para você:</strong> você quis usar o digitado "desde que seja igual". Como está, ele sai com esses erros no livro. Eles ficam
+em lugares certos e contados, e dá para corrigir um por um pelo impresso. Você decide o que fazer.</p>
+<p>Comparei as 122 folhas do livro fotografado (2ª edição, maio de 1962) com as 281 páginas do digitado (que não diz de que edição
+foi tirado). De 228 páginas com texto, 81 são
+iguais e 147 têm alguma diferença, quase sempre pequena.</p>
+<h2>O que falta no digitado</h2>
+<table>
+<thead>
+<tr>
+<th>o que falta</th>
+<th>no livro</th>
+<th>no digitado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A frase "Cairá fatalmente."</td>
+<td>p. 16</td>
+<td>p. 8</td>
+</tr>
+<tr>
+<td>O "não" em "os que <strong>não</strong> sentem o sono" (o sentido ficou ao contrário)</td>
+<td>p. 19</td>
+<td>p. 11</td>
+</tr>
+<tr>
+<td>O "não" em "João podia <strong>não</strong> estar andando" (virou "11:10")</td>
+<td>p. 99</td>
+<td>p. 111</td>
+</tr>
+<tr>
+<td>A nota do autor "É o que realizamos em «Filosofia Concreta»"</td>
+<td>p. 92</td>
+<td>p. 103</td>
+</tr>
+<tr>
+<td>A palavra "os" em "<strong>os</strong> que buscam estrelas"</td>
+<td>p. 19</td>
+<td>p. 11</td>
+</tr>
+<tr>
+<td>A palavra "ele" em "e <strong>ele</strong> deixa atrás de si"</td>
+<td>p. 20</td>
+<td>p. 13</td>
+</tr>
+<tr>
+<td>Na frente do livro: a editora, as datas das edições, a lista das obras do autor e o índice</td>
+<td>antes da p. 13</td>
+<td>não tem</td>
+</tr>
+</tbody>
+</table>
+<p>Nenhum capítulo falta, e nenhum parágrafo inteiro. O livro não tem figura nem tabela.</p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="O que falta: no azul, o livro impresso; no laranja, o digitado." src="prints/01-resumo-o-que-falta.png" /></p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="As duas palavras pequenas que faltam." src="prints/02-palavras-pequenas-que-faltam.png" /></p>
+<h2>O que sobra no digitado</h2>
+<ul>
+<li><strong>13 notas de rodapé que o livro não tem</strong>, quase todas explicações de dicionário (nas p. 3, 5, 12, 14, 23, 45, 50, 63, 66, 71, 80,
+  86 e 89 do digitado). Não estão nesta edição do livro.</li>
+<li><strong>Uma palavra em grego</strong> entre parênteses (p. 6 do digitado; p. 15 do livro).</li>
+<li><strong>9 enfeites</strong> entre os "Pequenos diálogos". No livro, ali há só três asteriscos.</li>
+</ul>
+<p><img alt="Uma das 13 notas a mais." src="prints/12-nota-que-nao-e-do-livro.png" /></p>
+<h2>As 22 palavras trocadas que mudam a frase</h2>
+<table>
+<thead>
+<tr>
+<th>no livro</th>
+<th>no digitado</th>
+<th>p. do livro</th>
+<th>p. do digitado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>une</strong> os homens</td>
+<td>uno</td>
+<td>17</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>penetram</strong> além das coisas</td>
+<td>peneiram</td>
+<td>19</td>
+<td>10</td>
+</tr>
+<tr>
+<td>esteticamente <strong>a</strong> exteriorização</td>
+<td>na</td>
+<td>19</td>
+<td>10</td>
+</tr>
+<tr>
+<td>pilhar com a <strong>vontade</strong></td>
+<td>verdade</td>
+<td>26</td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>devém</strong></td>
+<td>devem</td>
+<td>47</td>
+<td>47</td>
+</tr>
+<tr>
+<td><strong>retornar</strong> aos pontos</td>
+<td>retomar</td>
+<td>53</td>
+<td>56</td>
+</tr>
+<tr>
+<td><strong>e a</strong> disputa revela</td>
+<td>e na disputa, revela</td>
+<td>61</td>
+<td>67</td>
+</tr>
+<tr>
+<td>dois <strong>termos</strong></td>
+<td>termas</td>
+<td>85</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Descoberto o <strong>do</strong> qual</td>
+<td>rio</td>
+<td>104</td>
+<td>118</td>
+</tr>
+<tr>
+<td>este <strong>termo</strong></td>
+<td>formo</td>
+<td>105</td>
+<td>118</td>
+</tr>
+<tr>
+<td>neste <strong>caso</strong></td>
+<td>raso</td>
+<td>109</td>
+<td>123</td>
+</tr>
+<tr>
+<td><strong>penetrar</strong> neles</td>
+<td>penei</td>
+<td>132</td>
+<td>151</td>
+</tr>
+<tr>
+<td>até onde ela é <strong>matéria</strong></td>
+<td>mijaria</td>
+<td>178</td>
+<td>201</td>
+</tr>
+<tr>
+<td>prometo <strong>cumpri-las</strong></td>
+<td>cumpridas</td>
+<td>185</td>
+<td>207</td>
+</tr>
+<tr>
+<td>posso <strong>fundamentá-la</strong></td>
+<td>fundamentada</td>
+<td>189</td>
+<td>212</td>
+</tr>
+<tr>
+<td><strong>Allah</strong></td>
+<td>Allan</td>
+<td>195</td>
+<td>220</td>
+</tr>
+<tr>
+<td>da <strong>empíria</strong></td>
+<td>empina</td>
+<td>210</td>
+<td>236</td>
+</tr>
+<tr>
+<td>não se deve <strong>julgá-la</strong></td>
+<td>julgada</td>
+<td>224</td>
+<td>251</td>
+</tr>
+<tr>
+<td>falta a <strong>todos</strong></td>
+<td>toldos</td>
+<td>225</td>
+<td>253</td>
+</tr>
+<tr>
+<td>sigo outro <strong>rumo</strong></td>
+<td>ramo</td>
+<td>227</td>
+<td>255</td>
+</tr>
+<tr>
+<td>o fundamento <strong>dessa</strong> posição</td>
+<td>cessa</td>
+<td>230</td>
+<td>259</td>
+</tr>
+<tr>
+<td><strong>em</strong> suas consequências</td>
+<td>era</td>
+<td>231</td>
+<td>261</td>
+</tr>
+</tbody>
+</table>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Palavras trocadas, 1 de 6." src="prints/03-palavras-trocadas.png" /></p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Palavras trocadas, 2 de 6." src="prints/04-palavras-trocadas.png" /></p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Palavras trocadas, 3 de 6." src="prints/05-palavras-trocadas.png" /></p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Palavras trocadas, 4 de 6." src="prints/06-palavras-trocadas.png" /></p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Palavras trocadas, 5 de 6." src="prints/07-palavras-trocadas.png" /></p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Palavras trocadas, 6 de 6." src="prints/08-palavras-trocadas.png" /></p>
+<h2>As diferenças pequenas</h2>
+<p>Contei 237. Quase sempre o leitor percebe o erro e entende a frase, mas a página fica feia:</p>
+<ul>
+<li><strong>111 erros de letra:</strong> "urna" no lugar de "uma", "iisica" no de "física", "Hicardo" no de "Ricardo".</li>
+<li><strong>79 acentos:</strong> "e" no lugar de "é", "ã" no de "à".</li>
+<li><strong>37 pontos e vírgulas:</strong> "sem dúvida." no lugar de "sem dúvida,".</li>
+<li><strong>10 letras maiúsculas ou minúsculas trocadas.</strong></li>
+</ul>
+<p>Fora dessa conta, a <strong>ortografia antiga foi atualizada</strong> em cerca de mil palavras ("êsse" virou "esse", "tôda" virou "toda"), mas não
+em todas: ficaram "éle" e "êle" no meio.</p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Exemplos de letras erradas." src="prints/09-letras-erradas-exemplos.png" /></p>
+<p>Em quatro lugares é o contrário: <strong>o digitado está certo e o livro impresso tem o erro</strong> (p. 52, 62, 107 e 128 do livro).</p>
+<p style="page-break-before: always"></p>
+
+<p><img alt="Dois desses quatro lugares." src="prints/10-palavras-dos-dois-lados.png" /></p>
+<h2>O que não deu para ler no livro impresso</h2>
+<ul>
+<li><strong>Página 21:</strong> não dá para saber se é "ao sabor" ou "no sabor". A letra está apagada. O digitado diz "no sabor".</li>
+<li><strong>Páginas 132 e 178:</strong> a palavra está meio apagada no papel. Li "penetrar" e "matéria" pelo sentido da frase.</li>
+<li><strong>Beirada esquerda</strong> de algumas páginas (17, 19, 21, 97, 99, 145): o começo das linhas está fraco. Li pelo que sobrou da letra e pela
+  frase.</li>
+</ul>
+<p style="page-break-before: always"></p>
+
+<p><img alt="A palavra apagada da página 21." src="prints/11-apagado-no-impresso.png" /></p>
+<h2>Até onde vai esta conferência</h2>
+<p>O leitor de texto do Windows apontou os lugares diferentes, e eu decidi cada um olhando a imagem da página. Um erro que o leitor e o
+digitado tenham cometido igual, e que forme uma palavra que existe, pode ter escapado. Os dois arquivos só foram lidos; nada neles
+mudou.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 10:59</p>
+</body>
+</html>
