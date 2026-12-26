@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Curso de oratória e retórica</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Curso de oratória e retórica</h1>
+<p>Revisão de 26/12/2026 do "Curso de oratória e retórica" (Mário Ferreira dos Santos), 221 páginas.
+Grupo do livro: <strong>xerox em preto puro, 300 pontos por polegada, duas páginas por folha, com a sombra preta da dobra e a borda
+preta da folha</strong>. É o mesmo grupo da "Análise de temas sociais", com o mesmo corte "seguindo o conteúdo". Saiu bem mais limpo: 13
+páginas com barra ou risco preto, contra umas 90 em cada volume da "Análise".</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores.</strong> Copiei os dois PDFs para o rascunho
+   (<code>copiar_para_rascunho.py</code>).</li>
+<li><strong>Folha de contato do original e do editado</strong> (<code>contato_do_original.py</code>, <code>contato_do_editado.py</code>). Já ali apareceu a folha
+   repetida: o número impresso anda 150, 151, 150, 151.</li>
+<li><strong>A regra de ligar as páginas:</strong> a página N do PDF vem da folha (N+2)/2, lado esquerdo se N é par, direito se é ímpar. O número
+   impresso é N + 4 até a p. 147 e N + 2 da p. 148 em diante. <strong>Quando essa conta muda no meio do livro, há folha repetida ou
+   faltando naquele ponto.</strong></li>
+<li><strong>Medi antes de olhar</strong> (<code>medir_paginas.py</code>, <code>deslocamento.py</code>): tamanho, riscos e altura do texto.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>, 85 pontos por polegada). Abri as 221, uma
+   por uma, e escrevi uma linha por página.</li>
+<li><strong>Depois de olhar, medi de novo</strong> com <code>lugar_do_texto.py</code> (o lado) e um programa novo, <code>beiradas.py</code> (tinta nas quatro
+   beiradas).</li>
+<li><strong>Juntei as páginas de frente aos pares</strong> (como o livro aberto) para ver de olho as que a medida apontou.</li>
+<li><strong>Montei sete prints</strong> (<code>prints_oratoria.py</code>) e abri todos. Refiz o título de um.</li>
+<li><strong>Só no fim li o registro e o diário</strong> de quem editou, e comparei.</li>
+</ol>
+<p><strong>Tempo:</strong> das 11:06 às 11:20, mais ou menos, pelo relógio do computador. Os tokens eu não consigo contar daqui; a gerente anota
+pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>beiradas.py</code> (novo) é o jeito mais curto de fazer a lista do risco.</strong> Soma a tinta nas quatro beiradas, com tolerância a
+  falhas. A lista dele bateu com a que fiz de olho. Também aponta o que não é erro: o carimbo (p. 97), a anotação à mão (p. 4) e
+  os borrões do scan (p. 41, 111 e 165). Abrir cada uma antes de contar.</li>
+<li><strong><code>lugar_do_texto.py</code> achou o erro da p. 201</strong>, que de olho eu tinha dado como certo: o texto ficou a 1,2 cm da dobra, e o
+  costume do livro é 2,3 cm. Na imagem de uma página só, isso não chama atenção.</li>
+<li><strong><code>paginas_repetidas.py</code> funciona se o limite for alto.</strong> As repetidas deram 0,85 e 0,75; todas as outras, 0,54 ou menos. Com o
+  limite de 0,45 ele dá quase cem alarmes falsos. Usar 0,65.</li>
+<li><strong><code>deslocamento.py</code> erra em página muito torta</strong> (p. 196, 204 e 206): a confiança dele cai para 0,4 a 0,6. Nessas, olhar o par.</li>
+<li><strong><code>deslocamento.py</code> mede só o que a edição mudou.</strong> O desencontro que já vem do scan (p. 120 e 121, 7 mm) não aparece nele.
+  Para saber como o livro fica aberto, medir a altura do cabeçalho nas duas páginas.</li>
+<li><strong>O commit com programa (.py) funcionou</strong> nesta cópia leve. Na revisão anterior ele era recusado.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>A folha repetida em que a primeira foto é a estragada</strong> (p. 146 e 147, repetidas em 148 e 149). Na primeira, o papel mexeu e a
+  beirada direita saiu borrada; por isso a folha foi fotografada de novo. <strong>Se há duas fotos, a boa costuma ser a segunda.</strong></li>
+<li><strong>O texto perto demais da dobra numa página só</strong> (p. 201). Dedução: a barra preta de cima, comprida para a direita, entrou no
+  corte e empurrou o texto para a esquerda.</li>
+<li><strong>Barra grossa no pé de página cheia</strong> (p. 14 e 15), não só em abertura de capítulo. Ali a folha entrou alta no scanner.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Barra deitada em cima ou no pé:</strong> p. 1, 8, 10, 11, 14, 15, 16, 21, 147, 160, 161, 167 e 201.</li>
+<li><strong>As duas páginas de frente em alturas diferentes:</strong> p. 20 e 21 e p. 176 e 177, uns 5 mm; mais seis pares com 2 mm.</li>
+<li><strong>Páginas em branco de outro tamanho:</strong> p. 12, 90 e 110, com 2 mm ou menos.</li>
+<li><strong>O risco que fica não cobre letra.</strong></li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> cabeçalho mais baixo nas páginas curtas; texto mais alto nas aberturas; cabeçalho ou número sumido;
+página faltando; página amarela; página de texto de outro tamanho.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>Quem editou não viu a folha repetida</strong>, embora tenha aberto o livro inteiro em miniatura. O programa também não avisou.</li>
+<li><strong>A lista do risco quase completa:</strong> faltaram a p. 16 (risco em cima e do lado, 10 cm), a p. 147 e um traço pequeno na p. 8.
+  Sobraram a p. 4 (a anotação à mão e o carimbo) e a p. 5 (o fio debaixo do título, que é do livro).</li>
+<li><strong>A edição foi lida errado:</strong> o registro diz "8ª edição" e "2ª edição"; a folha de rosto e o verso dizem <strong>9ª edição, julho de
+  1962</strong> (p. 3 e 4).</li>
+<li><strong>As alturas e o lado do texto</strong> não foram falados.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Confira a conta do número impresso em três pontos: começo, meio e fim.</strong> Se mudou, procure a folha repetida ou faltando.</li>
+<li><strong>Rode <code>beiradas.py</code> e <code>lugar_do_texto.py</code> antes de olhar</strong>, e olhe com a lista ao lado.</li>
+<li><strong>Leia a edição na folha de rosto</strong>, ampliada, e compare com o registro.</li>
+<li><strong>Separe o que já é do scan:</strong> aqui há borrões pretos de 5 a 20 mm em cima de palavras (p. 30, 34, 105, 107, 140, 142, 145, 151,
+   155, 157 e 159), a p. 217 com as letras dobradas e o alto falhado das p. 14 e 15.</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim. Acaba na p. 222 do livro, no § 24, com a frase fechada. O último título do índice é
+   "Recomendações finais", p. 219. É volume único.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Antes de gravar, comparar cada página com as quatro anteriores (<code>paginas_repetidas.py</code>, limite 0,65) e tirar a foto pior.</li>
+<li>Fazer a lista do risco com <code>beiradas.py</code>.</li>
+<li>Copiar a edição da folha de rosto ampliada.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 2) e as notas dos revisores da Sabedoria do ser e do nada, do Aristóteles, da Filosofia Concreta e
+  da Análise de temas sociais.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linha MFS-016) e o diário de quem editou, lidos só no fim.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 11:17</p>
+</body>
+</html>
