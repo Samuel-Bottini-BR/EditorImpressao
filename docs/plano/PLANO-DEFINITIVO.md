@@ -1244,3 +1244,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 26/12/2026 | **Aprovados os revisores dos livros que faltam e o conferente do texto das Filosofias (D-1170).** Ele: "19 e 20 - pode colocar os agentes para revisar" | chat | Samuel |
 | 26/12/2026 | **Aprovado o agente que termina a entrega da terceira parte do motor da prévia (D-1171).** Ele: "1 - aprovo" | chat | Samuel |
 | 26/12/2026 | **A edição usa uma cópia só do programa para todos os agentes de edição, e os projetos dos livros ficam numa pasta fixa (D-1172).** Ele: "aprovo, uma cópia só para os agentes de edição" | chat | Samuel |
+| 26/12/2026 | **Aprovado o agente que continua a edição: os 15 livros comuns que faltam, com a cópia única (D-1173).** Ele: "aprovo, pode abrir o agente da edição" | chat | Samuel |
