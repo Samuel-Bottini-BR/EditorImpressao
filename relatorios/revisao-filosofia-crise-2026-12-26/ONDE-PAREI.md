@@ -1,0 +1,74 @@
+# ONDE PAREI — revisão da "Filosofia da crise" (26/12/2026)
+
+Ordem: `relatorios/revisao-filosofia-crise-2026-12-26/ORDEM.md` (lida inteira na pasta principal). Cópia:
+`.claude/worktrees/revisao-filosofia-crise`, ramo `revisao-filosofia-crise-2026-12-26`, partida `991d31c8`. Começo 11:23.
+Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\361730734238\scratchpad\crise\`
+(cópias dos dois PDFs, folhas de contato, uma imagem por página em `l\`, os CSV das medidas).
+
+## Situação
+
+Item 1 em andamento: olhadas as páginas 1 a 50 de 249.
+
+## Plano (copiado da ordem)
+
+1. [em andamento] Olhar as 249 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
+   do original que é do livro ficou de fora. Commit a cada 50 páginas.
+2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o formulário
+   da entrega.
+
+## As páginas, uma linha cada
+
+Página do PDF e, entre parênteses, o número impresso (4 a mais, do começo ao fim). "Do scan" = está igual no original. Em quase toda
+página há um a três pontinhos de menos de 1 mm nas margens, já no scan; não conto.
+
+- 1 (5) folha de rosto: certa; do scan, um risco preto falhado em pé ao lado do nome e do título, que encosta no F e no D
+- 2 (6) edições (3ª, novembro de 1959): certa; do scan, um risco preto inclinado de 3 cm no alto à esquerda
+- 3 (7) obras do autor: certa
+- 4 (8) a sair e traduções: certa
+- 5 (9) índice: certa, 21 títulos
+- 6 (10) em branco: certa
+- 7 (11) abertura, Nós e a crisis: certa
+- 8 (12): certa; pinta do scan sobre "desencanto"
+- 9 (13): certa, endireitada
+- 10 (14): certa
+- 11 (15): certa, endireitada
+- 12 (16): certa
+- 13 (17) curta: certa, o cabeçalho na altura das outras
+- 14 (18) em branco: certa
+- 15 (19) abertura, O conceito da crise: certa
+- 16 (20): certa
+- 17 (21): certa
+- 18 (22): certa; letras falhadas no alto, do scan
+- 19 (23): certa
+- 20 (24): certa
+- 21 (25) com nota: certa; fim das linhas um pouco falhado, do scan
+- 22 (26): certa
+- 23 (27): certa
+- 24 (28): certa
+- 25 (29) com esquema: certa
+- 26 (30): certa
+- 27 (31) curta: certa, o cabeçalho na altura das outras
+- 28 (32) em branco: ERRO, menor que as outras (13,6 x 19,4 cm; as outras têm 15,6 x 22,6)
+- 29 (33) título, Intercala-se o nada: certa
+- 30 (34) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 31 (35) abertura com nota: certa
+- 32 (36): certa
+- 33 (37): certa
+- 34 (38) com nota: certa
+- 35 (39) curta: certa; começo das linhas falhado no alto, do scan
+- 36 (40) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 37 (41) abertura, O infinito e o finito: certa; sujeirinha do scan entre dois parágrafos
+- 38 (42) com nota: certa
+- 39 (43): certa
+- 40 (44) com notas: certa
+- 41 (45): certa; pinta do scan sobre "novas"
+- 42 (46) com nota: certa
+- 43 (47) curta, 4 linhas: certa, o cabeçalho na altura das outras
+- 44 (48) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 45 (49) título, A crise nas diversas esferas: certa
+- 46 (50) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 47 (51) abertura: certa
+- 48 (52): certa
+- 49 (53): certa, endireitada; começo das linhas falhado no alto, do scan
+- 50 (54) curta: certa
