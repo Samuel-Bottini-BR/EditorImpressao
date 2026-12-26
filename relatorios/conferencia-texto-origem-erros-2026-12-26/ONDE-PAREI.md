@@ -6,7 +6,7 @@ Ordem: `relatorios/conferencia-texto-origem-erros-2026-12-26/ORDEM.md` (D-1175).
 
 1. A estrutura dos dois: FEITO (tabela abaixo).
 2. O texto, página por página: FEITO, as 99 folhas olhadas (tabela no fim deste arquivo; a lista inteira em `programas/achados.txt`).
-3. A diagramação do digitado: a fazer.
+3. A diagramação do digitado: FEITO (lista abaixo; prints 7 a 11).
 4. O relatório `texto-igual`: a fazer.
 
 ## Decisões que esta tarefa precisa cumprir
@@ -16,6 +16,44 @@ Ordem: `relatorios/conferencia-texto-origem-erros-2026-12-26/ORDEM.md` (D-1175).
 - D-1169: "usando uma copia do programa para cada agente, isso não precisa."
 - D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
 - D-1017: "qualquer duvida ele para e te avisa"
+
+## A diagramação do digitado (item 3)
+
+**Tem erros.** A letra é a mesma no livro todo (Times 12, notas em 10) e as 124 páginas estão na ordem; o que está errado é isto (página
+do digitado; entre parênteses, a do impresso):
+
+1. **Capítulos no meio da página.** No impresso, os 30 capítulos cujo começo dá para ver abrem página nova; só "Do realismo" (66) e "Do
+   relativismo universal" (79), que são partes de capítulo, vêm no meio. No digitado, quase todos começam logo abaixo do texto anterior: no
+   alto da folha só estão os das p. 5, 36, 70, 72 e 93 (e "Do relativismo universal", 45). Ficaram no pé da folha: "Palavras finais" (122, com
+   2 linhas embaixo), "Do finito e do infinito" (101, 2 linhas), "Do não-ser" (78), "Ser, não-ser e privação" (80), "A existência" (75) e "Da
+   substância" (105). A "Introdução" vem logo abaixo do índice (2), e o índice começa na folha de rosto (1). Print 10.
+2. **Espaço dos títulos desigual.** Uns têm linha em branco antes e depois (7, 29, 39, 43, 47, 51, 53, 56, 62, 66, 70, 72); outros ficam
+   colados no texto (18 depois, 36 "Do realismo", 45, 75 depois, 78, 80, 84, 86, 89, 90, 93, 95, 97, 101, 105, 111, 120, 122).
+3. **Recuo do parágrafo muda.** Nas p. 9 a 32 e 39 a 41 é de 2,2 cm; nas outras, de 1 cm. Na 32 há também espaço a mais entre os
+   parágrafos; na 90 ("Caracterizam") e na lista da 91 o recuo é outro. Print 10.
+4. **Listas sem espaço depois do número:** 85 itens ("1)Não é", "a)que"), nas p. 5, 6, 17, 22, 28, 47, 48, 50, 61, 64, 92, 100, 103, 106, 108,
+   111, 112, 114 e 121; nas p. 79, 89 e 91 há o espaço. Print 9.
+5. **A chave dos prefixos de "sistência"** (130) está desmanchada e partida entre as p. 75 e 76. Print 7.
+6. **O silogismo** (137) está no canto, não no meio, e com um traço sobrando debaixo da risca, p. 80. Print 9.
+7. **A tabela de duas colunas "Infinito / Finito"** (178) virou frases soltas, partidas entre as p. 103 e 104. Print 8.
+8. **Número errado na lista:** p. 89, "5)" no lugar de "4)" (153).
+9. **Notas de rodapé.** A **37 está vazia** (120). O texto começa na página seguinte à da chamada nas notas 3 (12→13), 4 (17→18), 8 (36→37),
+   36 (114→115) e 38 (120→121). Partidas entre páginas: 3 (13→14), 4 (18→19), 5 (22→23), 10 (42→44, sobra só "quilo."), 31 (96→97, só
+   "coisa.") e 36 (115→116, só "conseqüências."). A chamada 35 está grudada no título "DA SUBSTÂNCIA" (105), e a nota 35 diz "que examinado
+   em". Print 11.
+10. **Índice** sem o número das páginas, e quatro títulos dele não são iguais aos do corpo: "Colheita de erros famosos" (70), "São as essências
+    cognoscíveis?" (72), "A existência, conceito confuso..." (75) e "Novos comentários sobre..." (111).
+11. **Sinais errados:** 19 "assim,,materialmente"; 24 aspas viradas em "João"; 32 "para nós,,, etc."; 37 nota "restrições)e"; 38 nota que abre
+    com aspas duplas e fecha com simples; 66 "lidos. :E"; 67 "positividade ?"; 77 "feito, e , ademais", "Cosmologia” ." e "não ´ela"; 92 "14 ª 1.";
+    109 "aspectos.E"; 117 "sabor,fazemos"; 118 "constituindo-ª"; 119 "prende ª.."; 123 parêntese solto no fim da linha. Dois espaços
+    seguidos em 27 lugares.
+12. **Três pontinhos no lugar dos três asteriscos** que separam as partes (15, 36, 42, 86, 115, 118, 124).
+13. **Negrito trocado** na p. 29: no impresso (56) o negrito está em "terceiro" e em "psicológico"; no digitado, em "O" e "problema é".
+14. **Parágrafos.** No geral seguem os do impresso. Viraram parágrafo novo "Negando-se" (7; no impresso, 20) e "Ora, se partimos da
+    intencionalidade" (118; no impresso, 202). Linha em branco solta na 104. Falta o dois-pontos em "alguns conceitos como" (79).
+
+**Não é erro** (é assim no impresso): "Em suma:" e "Contudo," sozinhos numa linha. **Limite:** o negrito não foi comparado palavra por
+palavra, e os parágrafos foram conferidos na imagem só onde a medida apontou diferença (`programas/diagramacao.py` e `paragrafos.py`).
 
 ## A estrutura dos dois (item 1)
 

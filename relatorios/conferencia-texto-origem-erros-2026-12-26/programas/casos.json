@@ -1,0 +1,41 @@
+[
+{"arquivo":"01-pagina-inteira-que-falta.png","titulo":"Começo das \"Palavras finais\": a página inteira não está no digitado","casos":[
+ {"titulo":"O impresso começa com três parágrafos; o digitado começa direto no quarto","frase":"Risco vermelho = o que falta. Círculo = onde o digitado começa, que no impresso já é a página 211.",
+  "i":{"p":210,"de":"* nesta obra a origem","ate":"peças da mentira proclamada","alt":1250},"d":{"p":122,"r":[0.05,0.84,0.95,0.945],"c":[[0.13,0.875,0.43,0.905]]}}]},
+{"arquivo":"02-trechos-que-faltam.png","titulo":"Trechos do livro que não estão no digitado","casos":[
+ {"titulo":"\"Novos comentários sobre o tema da causa\": falta um pedaço grande da página 197","frase":"Risco vermelho = o que falta. No digitado, depois de \"onticamente\" vem logo \"Façamos um rápido panorama\".",
+  "i":{"p":197,"de":"Mas, para tais cavalheiros","ate":"confusas que os seus mestres"},"d":{"p":115,"t":"não o é onticamente façamos um rápido panorama","olhar":[3,4]}},
+ {"titulo":"\"Do não-ser\": a pergunta ficou sem a resposta","frase":"O impresso pergunta e responde \"Não; é o que veremos em breve\". O digitado só pergunta, e já entra no capítulo seguinte.",
+  "i":{"p":137,"de":"Não é o que veremos","ate":"ta importância","folga":38},"d":{"p":80,"t":"admitir o ser pleno de Parmênides","olhar":[5]}}]},
+{"arquivo":"03-palavras-que-mudam-o-sentido-1.png","titulo":"Palavras trocadas que mudam o sentido (1)","casos":[
+ {"titulo":"\"em torno do Sol\" virou \"em torno do Som\"","i":{"p":188,"t":"a girar em torno do Sol","olhar":[5]},"d":{"p":109,"t":"a girar em torno do Som","olhar":[5]}},
+ {"titulo":"\"leis que regem os fenômenos\" virou \"leis que negam os fenômenos\"","i":{"p":199,"t":"leis estáticas que regem os fenômenos","olhar":[3]},"d":{"p":116,"t":"leis estáticas que negam os fenômenos","olhar":[3]}},
+ {"titulo":"\"maior e melhor\" virou \"maior e menor\"","i":{"p":212,"t":"dar maior e melhor eideticidade","olhar":[3]},"d":{"p":123,"t":"dar maior e menor eideticidade","olhar":[3]}},
+ {"titulo":"\"João tem possibilidades de curar\" virou \"não tem possibilidades de curar\"","i":{"p":48,"t":"o juízo * tem possibilidades de curar","olhar":[2]},"d":{"p":24,"t":"o juízo não tem possibilidades de curar","olhar":[2]}}]},
+{"arquivo":"04-palavras-que-mudam-o-sentido-2.png","titulo":"Palavras trocadas que mudam o sentido (2)","casos":[
+ {"titulo":"\"fora de alguma coisa\" virou \"foi de alguma coisa\"","i":{"p":130,"t":"o que é fora * de alguma coisa","olhar":[3]},"d":{"p":75,"t":"o que é foi ex de alguma coisa","olhar":[3]}},
+ {"titulo":"\"Como nenhum existente é nada\" virou \"Corpo nenhum existente é nada\"","i":{"p":131,"t":"Como nenhum existente é nada","olhar":[0],"folga":52},"d":{"p":76,"t":"Corpo nenhum existente é nada","olhar":[0]}},
+ {"titulo":"\"as raízes tendem para a umidade\" virou \"para a unidade\"","i":{"p":167,"t":"árvore tendem para a umidade para a água","olhar":[4]},"d":{"p":97,"t":"árvore tendem para a unidade para a água","olhar":[4]}},
+ {"titulo":"\"nirvana búdico\" virou \"nirvana lúdico\"","i":{"p":173,"t":"o nirvana búdico era","olhar":[2]},"d":{"p":101,"t":"o nirvana lúdico era","olhar":[2]}}]},
+{"arquivo":"05-corpo-que-virou-nota.png","titulo":"Texto do corpo do livro que o digitado passou para o rodapé","casos":[
+ {"titulo":"A frase está no meio do parágrafo no impresso e virou a nota 7 no digitado","i":{"p":56,"de":"Esta pergunta estabelecida","ate":"apreciação daquelas distinções","folga":45},"d":{"p":30,"r":[0.05,0.86,0.95,0.95],"c":[[0.088,0.912,0.118,0.936]]}}]},
+{"arquivo":"06-o-digitado-certo.png","titulo":"Onde o digitado está certo e o impresso tem o erro","casos":[
+ {"titulo":"O impresso pulou o \"ser\"","i":{"p":141,"t":"pode não válido","olhar":[1,2]},"d":{"p":83,"t":"pode não ser válido","olhar":[2]}}]},
+{"arquivo":"07-chave-partida.png","titulo":"A chave dos prefixos de \"sistência\"","casos":[
+ {"titulo":"No impresso, uma chave só. No digitado, desmanchada e partida em duas páginas",
+  "i":{"p":130,"r":[0.2,0.47,0.95,0.73],"alt":700},
+  "d":[{"p":75,"r":[0.05,0.87,0.95,1.0],"nota":" (pé da folha)","c":[[0.1,0.893,0.32,0.999]]},{"p":76,"r":[0.05,0.055,0.95,0.29],"nota":" (alto da folha seguinte)","c":[[0.24,0.135,0.285,0.168]]}]}]},
+{"arquivo":"08-tabela-desmanchada.png","titulo":"A tabela \"Infinito / Finito\"","casos":[
+ {"titulo":"No impresso, duas colunas. No digitado, frases soltas, partidas em duas páginas",
+  "i":{"p":178,"r":[0.1,0.24,0.98,0.6],"alt":850},
+  "d":[{"p":103,"r":[0.05,0.7,0.95,0.86],"nota":" (pé da folha)","c":[[0.12,0.703,0.24,0.727],[0.12,0.803,0.24,0.827]]},{"p":104,"r":[0.05,0.055,0.95,0.165],"nota":" (alto da folha seguinte)"}]}]},
+{"arquivo":"09-silogismo-e-numeros.png","titulo":"Contas e listas","casos":[
+ {"titulo":"O silogismo: no meio da página no impresso; no canto, com um traço sobrando, no digitado","i":{"p":137,"r":[0.15,0.29,0.93,0.44],"alt":420},"d":{"p":80,"r":[0.05,0.405,0.95,0.56],"c":[[0.1,0.482,0.24,0.51]]}},
+ {"titulo":"Os números das listas grudados na primeira palavra","d":{"p":103,"r":[0.05,0.455,0.95,0.632],"c":[[0.125,0.48,0.2,0.506],[0.125,0.506,0.182,0.53],[0.125,0.555,0.18,0.58],[0.125,0.605,0.18,0.63]]}}]},
+{"arquivo":"10-titulo-no-pe-e-recuo.png","titulo":"Títulos e parágrafos do digitado","casos":[
+ {"titulo":"Capítulo novo que começa no pé da folha, com duas linhas embaixo","frase":"No impresso, \"Palavras finais\" abre uma página nova.","d":{"p":122,"r":[0.05,0.755,0.95,0.945],"c":[[0.41,0.848,0.64,0.876]]}},
+ {"titulo":"O começo do parágrafo muda de lugar de uma página para outra","frase":"Os dois são parágrafos comuns: na página 32 o recuo é mais que o dobro do da página 33.","d":[{"p":32,"r":[0.05,0.495,0.95,0.58],"c":[[0.095,0.5,0.2,0.526]]},{"p":33,"r":[0.05,0.56,0.95,0.672],"c":[[0.095,0.57,0.145,0.596]]}]}]},
+{"arquivo":"11-notas.png","titulo":"Notas de rodapé do digitado","casos":[
+ {"titulo":"A nota 37 está vazia: só o número","d":{"p":120,"r":[0.05,0.82,0.95,0.92],"c":[[0.08,0.882,0.13,0.91]]}},
+ {"titulo":"A nota 31 acaba na folha seguinte, com uma palavra só","d":[{"p":96,"r":[0.05,0.82,0.95,0.96]},{"p":97,"r":[0.05,0.85,0.95,0.95],"c":[[0.08,0.913,0.15,0.941]]}]}]}
+]
