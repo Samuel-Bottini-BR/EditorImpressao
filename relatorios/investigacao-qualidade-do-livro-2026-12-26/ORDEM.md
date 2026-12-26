@@ -172,3 +172,5 @@ Curta: a gerente abre os prints e confere as contas no código antes de levar as
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `raiz-da-qualidade` nos três formatos, com as opções no fim; "Perguntas
 para o Samuel" vazia (a escolha do relatório é da gerente levar). Commit "Item N do plano: ..." a cada item e push no ramo
 `investigacao-qualidade-do-livro-2026-12-26`.
+
+**Pode:** 26/12/2026 — D-1182 — texto 4ee012ed90d9 — selo 7353c9030cfb
