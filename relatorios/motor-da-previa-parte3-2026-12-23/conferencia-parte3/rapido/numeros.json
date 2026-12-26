@@ -1,0 +1,514 @@
+[
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 1,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 2,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 3,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 5,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 6,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 7,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "rapido (sem esperar)",
+  "pagina": 8,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.0
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 1,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 2,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 3,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 5,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 6,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 7,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "dividido (Automático com tudo ligado, Mágico pro)",
+  "pagina": 8,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 1,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 2,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 3,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 5,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 6,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 7,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "mudado (uma página girada sozinha e outra mudada de lugar)",
+  "pagina": 8,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 1,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 2,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 3,
+  "tira": [
+   20.76,
+   254,
+   30.68,
+   0.026
+  ],
+  "grade": [
+   20.76,
+   254,
+   30.68,
+   0.026
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 5,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 6,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 7,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ },
+ {
+  "passo": "desfeito (as duas)",
+  "pagina": 8,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ]
+ }
+]

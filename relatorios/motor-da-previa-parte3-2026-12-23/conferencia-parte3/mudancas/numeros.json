@@ -1,0 +1,359 @@
+[
+ {
+  "passo": "como abriu",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "original"
+ },
+ {
+  "passo": "filtro Mágico pro",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "magico_pro"
+ },
+ {
+  "passo": "filtro Preto e branco",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "força mais escura",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "corte à mão",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "ângulo à mão, 3 graus",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "girar",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "mover e diminuir o conteúdo",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "apagar um pedaço",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "desfazer três vezes",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.002
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "refazer duas vezes",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "refazer a última (o pedaço apagado)",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.003
+  ],
+  "filtro": "preto_e_branco"
+ },
+ {
+  "passo": "desfazer tudo",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "original"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 1,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 2,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 3,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 4,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 5,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 6,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 7,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ },
+ {
+  "passo": "Melhorar em todas",
+  "pagina": 8,
+  "tira": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "grade": [
+   0.0,
+   0,
+   0.0,
+   0.001
+  ],
+  "filtro": "melhorar"
+ }
+]

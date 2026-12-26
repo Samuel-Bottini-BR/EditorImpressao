@@ -1,0 +1,66 @@
+{
+ "ver-todas: segundos": 7.0,
+ "ver-todas: à vista e cinza": 0,
+ "escolher: segundos": 3.7,
+ "escolher: à vista e cinza": 0,
+ "página 12, ver-todas": {
+  "tamanho": [
+   150,
+   106
+  ],
+  "media": 25.0,
+  "maior": 89,
+  "fora%": 39.84,
+  "razao": 0.001
+ },
+ "página 13, ver-todas": {
+  "tamanho": [
+   150,
+   106
+  ],
+  "media": 27.92,
+  "maior": 88,
+  "fora%": 49.7,
+  "razao": 0.001
+ },
+ "página 12, escolher": {
+  "tamanho": [
+   150,
+   106
+  ],
+  "media": 25.0,
+  "maior": 89,
+  "fora%": 39.84,
+  "razao": 0.001
+ },
+ "página 13, escolher": {
+  "tamanho": [
+   150,
+   106
+  ],
+  "media": 27.92,
+  "maior": 88,
+  "fora%": 49.7,
+  "razao": 0.001
+ },
+ "página 12, tira": {
+  "tamanho": [
+   62,
+   43
+  ],
+  "media": 24.14,
+  "maior": 66,
+  "fora%": 35.37,
+  "razao": 0.014
+ },
+ "página 13, tira": {
+  "tamanho": [
+   62,
+   43
+  ],
+  "media": 26.77,
+  "maior": 80,
+  "fora%": 43.96,
+  "razao": 0.014
+ }
+}

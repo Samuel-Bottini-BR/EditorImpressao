@@ -1,0 +1,224 @@
+{
+ "palatino_p066": {
+  "filtro na página": "preto_e_branco",
+  "pdf": [
+   1839,
+   1251
+  ],
+  "tira": {
+   "tamanho": [
+    150,
+    102
+   ],
+   "media": 0.0,
+   "maior": 1,
+   "fora%": 0.0,
+   "razao": 0.0
+  },
+  "ver-todas": {
+   "tamanho": [
+    150,
+    102
+   ],
+   "media": 0.0,
+   "maior": 1,
+   "fora%": 0.0,
+   "razao": 0.0
+  },
+  "escolher": {
+   "tamanho": [
+    150,
+    102
+   ],
+   "media": 0.0,
+   "maior": 1,
+   "fora%": 0.0,
+   "razao": 0.0
+  }
+ },
+ "palatino_p067": {
+  "filtro na página": "preto_e_branco",
+  "pdf": [
+   1836,
+   1257
+  ],
+  "tira": {
+   "tamanho": [
+    150,
+    103
+   ],
+   "media": 0.0,
+   "maior": 3,
+   "fora%": 0.0,
+   "razao": 0.002
+  },
+  "ver-todas": {
+   "tamanho": [
+    150,
+    103
+   ],
+   "media": 0.0,
+   "maior": 3,
+   "fora%": 0.0,
+   "razao": 0.002
+  },
+  "escolher": {
+   "tamanho": [
+    150,
+    103
+   ],
+   "media": 0.0,
+   "maior": 3,
+   "fora%": 0.0,
+   "razao": 0.002
+  }
+ },
+ "siebmacher_p009": {
+  "filtro na página": "magico_pro",
+  "pdf": [
+   1368,
+   1890
+  ],
+  "tira": {
+   "tamanho": [
+    150,
+    207
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.002
+  },
+  "ver-todas": {
+   "tamanho": [
+    150,
+    207
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.002
+  },
+  "escolher": {
+   "tamanho": [
+    150,
+    207
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.002
+  }
+ },
+ "marial_p007": {
+  "filtro na página": "magico_pro",
+  "pdf": [
+   3876,
+   2897
+  ],
+  "tira": {
+   "tamanho": [
+    150,
+    112
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.001
+  },
+  "ver-todas": {
+   "tamanho": [
+    150,
+    112
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.001
+  },
+  "escolher": {
+   "tamanho": [
+    150,
+    112
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.001
+  }
+ },
+ "escola_p035": {
+  "filtro na página": "magico_pro",
+  "pdf": [
+   2965,
+   1937
+  ],
+  "tira": {
+   "tamanho": [
+    150,
+    98
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.0
+  },
+  "ver-todas": {
+   "tamanho": [
+    150,
+    98
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.0
+  },
+  "escolher": {
+   "tamanho": [
+    150,
+    98
+   ],
+   "media": 0.0,
+   "maior": 0,
+   "fora%": 0.0,
+   "razao": 0.0
+  }
+ },
+ "graduale_p221": {
+  "filtro na página": "preto_e_branco",
+  "pdf": [
+   5434,
+   3855
+  ],
+  "tira": {
+   "tamanho": [
+    150,
+    106
+   ],
+   "media": 0.0,
+   "maior": 1,
+   "fora%": 0.0,
+   "razao": 0.003
+  },
+  "ver-todas": {
+   "tamanho": [
+    150,
+    106
+   ],
+   "media": 0.0,
+   "maior": 1,
+   "fora%": 0.0,
+   "razao": 0.003
+  },
+  "escolher": {
+   "tamanho": [
+    150,
+    106
+   ],
+   "media": 0.0,
+   "maior": 1,
+   "fora%": 0.0,
+   "razao": 0.003
+  }
+ }
+}
