@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado até a p. 150 de 215; volume III por olhar.
+Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III por olhar (0 de 199).
 
 ## Plano (copiado da ordem)
 
@@ -237,3 +237,40 @@ ficaram mais desencontradas do que no scan.
 - 181 (185) abertura: texto certo; ERRO risco deitado no pé
 - 182 (186): texto certo; ERRO risco em pé à direita
 - 183 (187): certa
+- 184 (188) curta: texto certo; ERRO risco em pé à direita, e outra altura que a 185 (5 mm)
+- 185 (189) abertura: texto certo; ERRO risco deitado no pé
+- 186 (190): texto certo; ERRO risco em pé à direita
+- 187 (191): certa
+- 188 (192) curta: texto certo; ERRO a tarja preta inteira da lombada ficou à direita (19 cm, até 4 mm de largura)
+- 189 (193) abertura: texto certo; ERRO risco em L, à esquerda e no pé
+- 190 (194): texto certo; ERRO outra altura que a 191 (3 mm)
+- 191 (195) curta: certa, endireitada
+- 192 branca: certa
+- 193 (197) abertura com quadro de chaves: texto certo; ERRO risco deitado no pé
+- 194 (198): texto certo, endireitada; ERRO risco em pé à direita, grosso, a página toda
+- 195 (199): certa, endireitada
+- 196 (200): certa; fiapo do scan à direita em cima; pontas de letra falhadas já no scan
+- 197 (201): certa
+- 198 (202) curta: texto certo; ERRO risco em pé à direita, e outra altura que a 199 (6 mm)
+- 199 (203) abertura: texto certo; ERRO risco deitado no pé
+- 200 (204): texto certo; ERRO risco em pé à direita; fiapo do scan à esquerda em cima
+- 201 (205): certa
+- 202 (206): certa; fiapos do scan à esquerda em cima
+- 203 (207): certa, endireitada
+- 204 (208): certa
+- 205 (209): certa
+- 206 (210): certa; fiapos do scan à direita e no pé
+- 207 (211): certa; fiapo do scan por cima de cinco linhas, lê-se tudo
+- 208 (212): certa
+- 209 (213): certa (falhas de tinta já no scan)
+- 210 (214): certa
+- 211 (215): certa
+- 212 (216): certa; fiapo do scan à direita em cima
+- 213 (217) última do texto, com nota: certa
+- 214 branca: certa
+- 215 quem imprimiu (junho de 1962): certa
+
+O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a última página diz quem imprimiu.
+
+### Volume III
+
