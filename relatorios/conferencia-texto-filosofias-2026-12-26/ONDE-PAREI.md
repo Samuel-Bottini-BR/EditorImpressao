@@ -5,7 +5,7 @@ Ordem: `relatorios/conferencia-texto-filosofias-2026-12-26/ORDEM.md` (D-1170). A
 ## Situação
 
 1. A estrutura dos dois: FEITO (tabela abaixo).
-2. O texto, página por página: em andamento.
+2. O texto, página por página: folhas 1 a 80 olhadas (p. 13 a 165). As diferenças vão para `achados.tsv`; página sem linha = igual, fora a ortografia atualizada. Faltam as folhas 81 a 122.
 3. O relatório: falta.
 
 ## Decisões que esta tarefa precisa cumprir
