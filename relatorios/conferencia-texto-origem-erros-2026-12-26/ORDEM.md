@@ -61,7 +61,7 @@ palavras trocadas que mudam o sentido, a conta das diferenças pequenas, com exe
 - **Tipo de serviço:** investigacao
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\conferencia-texto-origem-erros`
 - **Ramo:** `conferencia-texto-origem-erros-2026-12-26`
-- **Commit de partida:** `750080e5`
+- **Commit de partida:** `81482634`
 - **Modelo:** Opus 5.5
 - **Esforço:** alto
 
