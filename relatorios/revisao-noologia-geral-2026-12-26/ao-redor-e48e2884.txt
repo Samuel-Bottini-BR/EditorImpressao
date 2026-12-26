@@ -1,0 +1,67 @@
+# Testes afetados e o que está ao redor
+
+Versão: e48e288492e64d21e802f076dd841df75816507c (partida acabf8cb98034631fad5e8679bbfccbf5e8b9bd2)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-noologia-geral-2026-12-26/ONDE-PAREI.md
+- relatorios/revisao-noologia-geral-2026-12-26/erros.html
+- relatorios/revisao-noologia-geral-2026-12-26/erros.md
+- relatorios/revisao-noologia-geral-2026-12-26/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-noologia-geral-2026-12-26/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-noologia-geral-2026-12-26/prints/certo-folha-dividida-a-mao.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/do-scan-letras-falhadas-p148.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/erro-1-tema-v-sumido.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/erro-2-numerinho-do-pe.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/erro-3-brancas-menores.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/falta-no-scan-94-e-95.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/falta-no-scan-comeco.png
+- relatorios/revisao-noologia-geral-2026-12-26/prints/observacao-texto-para-o-pe.png
+- relatorios/revisao-noologia-geral-2026-12-26/programas/altura_dos_pares.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/beiradas.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/contato_do_editado.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/contato_do_original.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/copiar_para_rascunho.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/deslocamento.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/gravar.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/lado_a_lado.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/lugar_do_texto.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/medir_paginas.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/o_que_sumiu.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/paginas_repetidas.py
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/altura_dos_pares.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/deslocamento.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/lado_a_lado.py::(no corpo do arquivo, linha 56)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/lado_a_lado.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/medir_paginas.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/o_que_sumiu.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/paginas_repetidas.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::(no corpo do arquivo, linha 168)
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::aberto
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::ed
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::faixa
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::folha
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::lado
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::main
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::orig
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::par
+- relatorios/revisao-noologia-geral-2026-12-26/programas/prints_noologia.py::par_dif
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
