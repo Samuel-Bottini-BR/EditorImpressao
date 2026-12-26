@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Em andamento. Item 1: 156 de 223 páginas olhadas. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
+Em andamento. Item 1: 192 de 223 páginas olhadas. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
 (com texto), e não a 90 e a 91: a p. 87 do PDF é a 93 (o índice diz "Psique, Alma e Espírito ... 93"), a p. 88 é a 96 (número
 impresso), e o texto não emenda.
 
@@ -181,3 +181,39 @@ scan" = está igual no original. Em muitas páginas há um ou dois pontinhos de 
 - 154 (162): certa
 - 155 (163): certa
 - 156 (164): certa
+- 157 (165): certa
+- 158 (166) curta: certa, o cabeçalho na altura das outras
+- 159 (167) abertura, Dialéctica noológica: certa; pinta do scan antes de TEMA
+- 160 (168): certa; a lista pula do 5) da página anterior para o 7): é do livro (a 167 e a 168 são frente e verso da mesma folha)
+- 161 (169): certa
+- 162 (170): certa
+- 163 (171): certa
+- 164 (172) com nota: certa; "transcendente" falhado, do scan
+- 165 (173) com nota: certa
+- 166 (174): certa
+- 167 (175) com nota: certa
+- 168 (176) curta: certa
+- 169 (177) abertura, Funcionamento noológico: certa; o numerinho 12 do pé ficou; pinta do scan embaixo de TEMA V
+- 170 (178): certa
+- 171 (179): certa
+- 172 (180): certa; a sombra grossa da dobra saiu toda
+- 173 (181): certa
+- 174 (182): certa, endireitada
+- 175 (183): certa; letra um pouco falhada, do scan
+- 176 (184): certa
+- 177 (185): certa, endireitada
+- 178 (186): certa; a sombra grossa da dobra saiu toda
+- 179 (187): certa, endireitada
+- 180 (188): certa
+- 181 (189): certa
+- 182 (190) com nota: certa; pinta do scan na margem
+- 183 (191) com nota: certa
+- 184 (192) em branco: certa, do tamanho das outras
+- 185 (193) abertura, A fisiologia da dor: ERRO, sumiu a linha "TEMA V" do alto; o resto está inteiro; o numerinho 13 do pé ficou
+- 186 (194) com nota: certa; a sombra grossa da dobra saiu toda
+- 187 (195): certa
+- 188 (196): certa
+- 189 (197) abertura, Decadialéctica noológica: certa, com o TEMA V no alto
+- 190 (198): certa
+- 191 (199): certa, bem endireitada
+- 192 (200) com nota: certa, endireitada
