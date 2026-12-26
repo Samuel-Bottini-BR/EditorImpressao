@@ -72,3 +72,53 @@ página há um a três pontinhos de menos de 1 mm nas margens, já no scan; não
 - 48 (52): certa
 - 49 (53): certa, endireitada; começo das linhas falhado no alto, do scan
 - 50 (54) curta: certa
+- 51 (55) abertura, Síntese da idéia da crise, com esquema: certa; pontinho do scan no pé
+- 52 (56): certa
+- 53 (57): certa; "quanto" com letra falhada, do scan
+- 54 (58): certa; "já" com o j falhado, do scan
+- 55 (59) curta: certa
+- 56 (60) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 57 (61) título, Dialéctica da crise: certa
+- 58 (62) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 59 (63) abertura: certa; começo das linhas falhado, do scan
+- 60 (64): certa
+- 61 (65): certa, endireitada; começo das linhas falhado no alto, do scan
+- 62 (66): certa; pinta do scan em "diferencia"
+- 63 (67): certa; começo das linhas falhado, do scan
+- 64 (68): certa
+- 65 (69): certa; começo das linhas um pouco falhado, do scan
+- 66 (70): certa
+- 67 (71): certa, endireitada; começo das linhas falhado no pé, do scan
+- 68 (72): certa
+- 69 (73) com asteriscos: certa
+- 70 (74): certa; a pinta do scan na beirada saiu
+- 71 (75): certa
+- 72 (76): certa
+- 73 (77): certa
+- 74 (78): certa
+- 75 (79): certa, endireitada; pontinho do scan sobre o cabeçalho
+- 76 (80) com asteriscos: certa
+- 77 (81): certa
+- 78 (82) com nota: certa
+- 79 (83): certa
+- 80 (84): certa
+- 81 (85) curta, com nota comprida: certa
+- 82 (86) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 83 (87) título, Ontologia da crise: certa
+- 84 (88) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 85 (89) abertura: certa
+- 86 (90): certa; pontinho do scan sobre o cabeçalho
+- 87 (91): certa, endireitada
+- 88 (92): certa
+- 89 (93): certa
+- 90 (94) curta, com nota: certa
+- 91 (95) título, Os factôres emergentes e os predisponentes: certa
+- 92 (96) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 93 (97) abertura: certa; risquinho do scan acima do texto
+- 94 (98): certa; sujeirinha do scan sobre "campo"
+- 95 (99): certa
+- 96 (100): certa
+- 97 (101): certa, endireitada
+- 98 (102): certa; começo das linhas falhado na metade de baixo e sujeirinha antes de "Têm muitos", do scan
+- 99 (103): certa
+- 100 (104): certa; começo das linhas falhado no pé, do scan
