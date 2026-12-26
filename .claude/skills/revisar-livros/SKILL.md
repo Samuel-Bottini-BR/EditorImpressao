@@ -1,13 +1,15 @@
 ---
 name: revisar-livros
-description: Use SEMPRE que for revisar, página por página, um livro já editado com o Editor de Impressão (os livros da planilha de Lúlio e Mário Ferreira gravados em "D:\Livros para imprimir"), escrever ou conferir uma ordem de revisor de livro, ou contar os erros de um livro editado para o Samuel. Diz como ligar cada página do PDF à página do original, o que medir antes de olhar, como olhar todas as páginas, os erros que já apareceram em cada tipo de livro, como montar os prints e o que anotar para o próximo revisor. Versão 2, de 24/12/2026; cresce a cada livro revisado.
+description: Use SEMPRE que for revisar, página por página, um livro já editado com o Editor de Impressão (os livros da planilha de Lúlio e Mário Ferreira gravados em "D:\Livros para imprimir"), escrever ou conferir uma ordem de revisor de livro, ou contar os erros de um livro editado para o Samuel. Diz como ligar cada página do PDF à página do original, o que medir antes de olhar, como olhar todas as páginas, os erros que já apareceram em cada tipo de livro, como montar os prints e o que anotar para o próximo revisor. Versão 3, de 26/12/2026; cresce a cada livro revisado.
 ---
 
 # Revisar um livro editado, página por página
 
 Versão 1, escrita pela gerente em 24/12/2026 com as notas dos dois primeiros revisores (Filosofia Concreta, tomos 1 e 3, de
 Mário Ferreira dos Santos). **Versão 2, do mesmo dia:** com as notas dos revisores do tomo 2, do Obres de Ramon Lull vol. 3
-e do Aristóteles e as mutações (duas versões). O Samuel pediu (D-1150, 24/12): "pode botar um agente para revisar- agente poderia pensar em uma
+e do Aristóteles e as mutações (duas versões). **Versão 3, de 26/12/2026 (D-1184):** com as notas dos seis revisores
+seguintes (A sabedoria do ser e do nada, Análise de temas sociais, Curso de oratória, Filosofia da crise, Noologia geral e O problema
+social). O Samuel pediu (D-1150, 24/12): "pode botar um agente para revisar- agente poderia pensar em uma
 skill de revisor né, é bom esses revisores começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de
 livros, como fizemos na skill de editar livros, o mesmo esquema." Cada regra diz de onde veio. **Cresce a cada livro:** as
 notas de cada revisor (`notas-para-a-skill-do-revisor.md` da pasta da ordem dele) entram aqui depois de a gerente conferir.
@@ -68,6 +70,22 @@ edição: "queremos um livro que possa ser impresso e não se perca conteudo, no
     escolha de quem editou, ou "ainda não se sabe") e **as notas para o próximo revisor**, no mesmo jeito das seções 4 e 5
     abaixo.
 
+**O que os seis revisores seguintes acrescentaram ao passo a passo (24 e 26/12):**
+- **Antes de tudo, a folha de contato do original e do editado** (`contato_do_original.py`, `contato_do_editado.py`): a ordem das folhas,
+  a capa, as brancas, a passagem de um volume para o outro, a folha repetida.
+- **Confira a conta do número impresso no começo, no meio e no fim.** Se muda, procure ali. **Para saber qual página falta, leia o fim de
+  uma e o começo da outra:** é onde a frase não continua (Noologia geral: faltam a 94 e a 95, não a 90 e a 91).
+- **Rode `o_que_sumiu.py` antes de olhar** e abra o que ele apontar longe da dobra. Nas páginas cortadas à mão, `cortadas_a_mao.py`. A
+  lista delas pode não estar no diário: está no `projeto.json` guardado, nas páginas com "cortar" em `mexida_a_mao` (só ler).
+- **Meça também o lugar do texto:** de lado (`lugar_do_texto.py`), entre as duas páginas de frente (`deslocamento.py`) e o branco de cima e
+  do pé do livro inteiro (`branco_de_cima_e_do_pe.py`). Se o livro todo está baixo, comparar vizinhas não mostra.
+- **No livro de duas páginas por folha, uma imagem por folha serve** (`folha_e_paginas.py`: a folha inteira e as duas páginas editadas em
+  par): metade das imagens, e o livro aberto já aparece.
+- **Leia a edição na folha de rosto, ampliada,** e compare com o registro.
+- **Separe o que já é do scan** (letra falhada, borrão, vinco, carimbo) e diga qual página precisa de outra cópia.
+- **Nos prints: meça primeiro, desenhe depois.** Abra também o PDF do relatório: o `relatorio.gravar` encolhe a imagem ao espaço que
+  sobra na folha, e um print vira um selo; mude a ordem do texto até todos se lerem.
+
 **Tempo de um livro de uns 200 páginas** (xerox, duas por folha): 14 a 25 minutos para medir, montar e olhar tudo, mais 15
 a 20 para medir no original, os prints, as notas e o relatório. Tokens: 350 a 425 mil; um livro de 276 páginas de uma por
 folha, 530 mil; duas versões de 233, 490 mil (a gerente anota em
@@ -87,6 +105,8 @@ ordem com `git show <ramo>:<caminho> > programas/<nome>` e confira os caminhos d
 | `perdas.py`, `riscas.py`, `numeracao.py`, `legibilidade.py`, `folha_de_contato.py` | os programas de quem edita (ver skill `editar-livros`) | ramo `revisao-filosofia-concreta-1-2026-12-24`, pasta `.../programas/` |
 | `ligar_paginas.py`, `lado_a_lado_uma_por_folha.py` | acha a página do original de cada página do editado; imagens lado a lado para livro de uma página por folha | ramo `revisao-obres-vol3-2026-12-24`, `relatorios/revisao-obres-vol3-2026-12-24/programas/` |
 | `comparar_versoes.py`, `lado_a_lado_duas_versoes.py`, `o_que_o_corte_tirou.py`, `medir_cabecalho_e_fio.py`, `pares_no_scan_e_no_pdf.py`, `paginas_repetidas.py` | duas versões do mesmo livro; o fio; a diferença de altura das duas páginas de frente no scan e no PDF; páginas repetidas | ramo `revisao-aristoteles-mutacoes-2026-12-24`, `relatorios/revisao-aristoteles-mutacoes-2026-12-24/programas/` |
+| `o_que_sumiu.py`, `cortadas_a_mao.py`, `perda_junto_do_texto.py`, `beiradas.py`, `deslocamento.py`, `lugar_do_texto.py`, `altura_dos_pares.py`, `branco_de_cima_e_do_pe.py`, `medir_paginas.py`, `paginas_repetidas.py`, `contato_do_original.py`, `contato_do_editado.py`, `gravar.py` | o conjunto mais novo: o que sumiu, o risco nas quatro beiradas, a altura e o lado do texto, o tamanho, as repetidas; `gravar.py` comprime o PDF do relatório | ramo `revisao-problema-social-2026-12-26`, `relatorios/revisao-problema-social-2026-12-26/programas/` |
+| `folha_e_paginas.py`, `metades_do_original.py`, `pares_scan_pdf.py`, `bloco_de_texto.py` | uma imagem por folha com as duas páginas; acha o vão da lombada quando ela não está no meio | ramo `revisao-sabedoria-ser-nada-2026-12-24`, `relatorios/revisao-sabedoria-ser-nada-2026-12-24/programas/` |
 
 **Antes de usar `prints_dos_erros.py`, confira o `DESLOC`** (o "+ N" do número impresso, escrito dentro do programa) e
 abra cada print: a frase comprida da faixa sai cortada na beirada (tomo 2).
@@ -98,6 +118,15 @@ abra cada print: a frase comprida da faixa sai cortada na beirada (tomo 2).
 - `perdas.py` diz bem que nenhuma linha sumiu, mas **dá alarme em toda sombra de lombada** (29 falsos no tomo 1) e **não
   pega erro de lugar** (a tinta está lá, só que noutro lugar). Em xerox com sombra de lombada, pode pular (tomo 3).
 - `riscas.py` também se engana com a sombra da lombada partida em pedaços.
+- `o_que_sumiu.py` esconde 21 mm junto da dobra, aponta pedaços da sombra como perda e não encaixa página em branco: essas, de olho.
+  `cortadas_a_mao.py` não esconde nada; letra vermelha na beirada de dentro é da página vizinha.
+- `deslocamento.py` é o melhor para as duas páginas de frente (compara o miolo do texto, não o cabeçalho). Erra em página muito torta e
+  mede só o que a edição mudou: o desencontro que já vem do scan não aparece.
+- `altura_dos_pares.py` e `bloco_de_texto.py` tomam pontinho de sujeira ou risco do alto por cabeçalho: confira de olho.
+- `paginas_repetidas.py`: use o limite 0,65. As repetidas deram 0,75 e 0,85 na Oratória e 0,61 a 0,89 no Aristóteles (abaixo de 0,65, olhe
+  as que passam de 0,60); com 0,45 há quase cem alarmes falsos.
+- `beiradas.py` faz a lista do risco, mas não vê risco no meio da página, e em livro com o texto perto do pé lista dezenas à toa. Carimbo,
+  anotação e fio que é do livro também aparecem: abra cada uma.
 
 ## 4. O que já se achou, por tipo de livro
 
@@ -152,6 +181,32 @@ Duas versões: o fio deixado (D-1151) e o fio tirado à mão em 31 páginas.
   encaixa as duas e pinta de vermelho o que sumiu (a conta simples de tinta não serve: o corte à mão muda um pouco a escala).
   O corte à mão tirou só o fio (e uma mancha de sombra e um pontinho), sem mudar o tamanho das 31 páginas.
 
+### Fotos do livro aberto, com enquadramento diferente em cada folha (A sabedoria do ser e do nada, volumes I e II)
+
+- **Nada de texto perdido.** O texto muda de altura de um par para o outro, até 1,5 cm, e as duas páginas de frente ficam desencontradas em
+  27 pares (4 a 18 mm); no scan, não. Parece vir das "Margens iguais" (dedução). Meça toda página cheia, não só as curtas.
+- **O risco preto fica nas duas beiradas,** muitas vezes na de fora: 84 páginas fora da lista de quem editou.
+- A lombada não está no meio da folha (de 40% a 75% da largura): cortar a folha ao meio não serve.
+- Dois volumes num arquivo só: confira a passagem (folha 117). 4 páginas em branco de outro tamanho.
+
+### Xerox em preto puro, 300 pontos, com a sombra da dobra e a borda preta da folha (Temas sociais II e III, Oratória)
+
+- **Nada de texto perdido.** A borda preta sobra deitada no pé das aberturas, uns 12 cm (Temas sociais: 52 páginas; Oratória: 13, também em
+  página cheia). O risco da dobra ficou em 103 páginas dos Temas sociais e em 3 da Oratória: **o mesmo tipo pode sair sujo num livro e
+  limpo no outro.**
+- Uma página de texto saiu de outro tamanho (Temas II p. 59), não só as em branco.
+- Folha fotografada duas vezes, a primeira estragada (Oratória p. 146 a 149). Folha fotografada dobrada (Temas II p. 126).
+- Páginas de frente desencontradas (57 pares nos Temas) e texto mais para um lado (até 1,7 cm): parece que o risco que sobra empurra o texto.
+
+### Xerox em preto puro, uns 200 pontos, sem borda preta (Filosofia da crise, Noologia geral, O problema social)
+
+- **Saem limpos:** o corte tira a sombra da dobra inteira. Na Noologia ele apagou a linha "TEMA V" (p. 185) e quatro numerinhos do caderno.
+- **O livro inteiro fica mais para o pé da página** (3,7 a 4,1 cm em cima, 1,7 a 2,1 cm embaixo): parece que a faixa branca do xerox acima
+  do papel conta como margem (dedução). Não perde nada; diga ao Samuel, sem contar como erro.
+- **As páginas em branco de outro tamanho** são o erro que mais se repete: 16 de 26, 11 de 16 e 2 de 5.
+- O problema social tem um risco deitado no alto do papel; quem editou cortou 40 páginas à mão sem perder nada.
+- Letras falhadas são do scan.
+
 ### Os outros tipos
 
 Ainda sem revisão (24/12): os livros em latim do Lúlio (que perdem resolução por causa do tamanho de página que o arquivo
@@ -176,4 +231,7 @@ As notas de cada revisor seguem estas seções (as dos tomos 1 e 3 são o modelo
   `revisao-obres-vol3-2026-12-24` e `revisao-aristoteles-mutacoes-2026-12-24`, na pasta `relatorios/<ramo sem a data>-2026-12-24/`.
 - Notas do revisor do tomo 3: ramo `revisao-filosofia-concreta-3-2026-12-24`,
   `relatorios/revisao-filosofia-concreta-3-2026-12-24/notas-para-a-skill-do-revisor.md` (e `erros.md`).
-- Decisões: D-1097, D-1106, D-1150, D-1154, D-1156, D-1158, D-1162 (`docs/plano/DECISOES.md`).
+- Notas dos revisores de 24 e 26/12: ramos `revisao-sabedoria-ser-nada-2026-12-24`, `revisao-temas-sociais-2026-12-26`,
+  `revisao-oratoria-2026-12-26`, `revisao-filosofia-crise-2026-12-26`, `revisao-noologia-geral-2026-12-26` e
+  `revisao-problema-social-2026-12-26`, na pasta `relatorios/` com o mesmo nome.
+- Decisões: D-1184, D-1097, D-1106, D-1150, D-1154, D-1156, D-1158, D-1162 (`docs/plano/DECISOES.md`).

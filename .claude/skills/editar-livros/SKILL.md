@@ -1,13 +1,15 @@
 ---
 name: editar-livros
-description: Use SEMPRE que for editar um livro da planilha de Lúlio e Mário Ferreira com o Editor de Impressão até o PDF pronto para imprimir, escrever ou conferir uma ordem de edição de livros, escolher entre arquivos ou edições do mesmo livro, gravar em "D:\Livros para imprimir" e no registro, ou conferir um livro editado. Diz o que olhar antes de editar, como escolher o arquivo e a edição, a receita de cada tipo de PDF, o jeito de cortar que não apaga nada, como conferir o PDF, o que anotar, os erros que já aconteceram e quando parar e perguntar ao Samuel. Versão 2, de 24/12/2026; cresce a cada rodada.
+description: Use SEMPRE que for editar um livro da planilha de Lúlio e Mário Ferreira com o Editor de Impressão até o PDF pronto para imprimir, escrever ou conferir uma ordem de edição de livros, escolher entre arquivos ou edições do mesmo livro, gravar em "D:\Livros para imprimir" e no registro, ou conferir um livro editado. Diz o que olhar antes de editar, como escolher o arquivo e a edição, a receita de cada tipo de PDF, o jeito de cortar que não apaga nada, como conferir o PDF, o que anotar, os erros que já aconteceram e quando parar e perguntar ao Samuel. Versão 3, de 26/12/2026; cresce a cada rodada.
 ---
 
 # Editar os livros da planilha com o Editor de Impressão
 
 Versão 1, escrita pela gerente em 23/12/2026 com tudo o que já se sabia: as notas da primeira rodada (21/12), o diário da segunda
 (22/12), o que os dois conferentes acharam e as decisões do Samuel no Livro (D-1097 a D-1144). **Versão 2, de 24/12/2026:** com o que
-a terceira rodada aprendeu (as notas da versão 3 do agente de edição e o diário dele, 23/12) e a investigação do corte (D-1149). Cada regra diz de onde veio. Cresce
+a terceira rodada aprendeu (as notas da versão 3 do agente de edição e o diário dele, 23/12) e a investigação do corte (D-1149). **Versão 3,
+de 26/12/2026 (D-1184):** com o que os revisores de seis livros acharam em 24 e 26/12 e as duas comparações do texto digitado com o
+xerox. Cada regra diz de onde veio. Cresce
 a cada rodada: as notas de cada agente de edição (`notas-para-a-skill.md` da pasta da ordem) entram aqui depois de a gerente
 conferir e o Samuel ver.
 
@@ -36,6 +38,10 @@ repetidos: A fundo separado 42; D duas páginas por folha 37; C já em preto e b
    - desenho à mão de um leitor antigo num exemplar não é página do livro (o caso do De secretis: a "roda" do LUL-023);
    - texto redigitado no computador **não é a foto do livro**: diga isso com todas as letras. Ele pode preferir o digitado ("É
      melhor usar o texto digitado no world né, desde que seja igual - confirme para mim"): confira o texto contra o impresso antes.
+     **Nos dois livros comparados em 26/12, o digitado não era igual:** nas Filosofias da afirmação e da negação faltavam uma frase,
+     uma nota e dois "não"; na Origem dos grandes erros faltava ou estava trocado texto em 180 das 194 páginas. Compare o livro
+     inteiro, página por página, nunca só o fim. Os dois se editam pelo xerox (D-1174, D-1177); na Origem, o digitado só completa o
+     que falta no xerox.
    - "73 pontos por polegada" no arquivo pode ser só o tamanho de página declarado: compare o número de pontos da imagem e a letra
      de perto, no tamanho real, antes de dizer que um arquivo perde detalhe (Codicillus, 23/12). E olhe as beiradas: o arquivo mais
      nítido pode ter o alto da página cortado no scan.
@@ -50,7 +56,14 @@ tem partes faltando"): leia no próprio livro (folha de rosto, índice, última 
   "Tom II" porque é o tomo II do "Libre de Contemplació", que ocupa os vols. 2 a 8);
 - se acaba onde o índice diz;
 - **se a numeração impressa pula, repete ou volta** — confira o livro inteiro antes de editar (`numeros_das_paginas.py`): pega a
-  página que falta nos dois arquivos e a folha repetida que a comparação entre arquivos não pega (lição de 22/12);
+  página que falta nos dois arquivos e a folha repetida que a comparação entre arquivos não pega (lição de 22/12). **Confira a conta
+  "número impresso menos página" no começo, no meio e no fim:** se ela muda, há folha repetida ou faltando naquele ponto. **Para
+  dizer quais páginas faltam, leia a emenda:** o lugar é onde uma página acaba e a seguinte não continua a frase. Na Noologia geral,
+  quem editou anotou que faltavam a 90 e a 91; faltam a 94 e a 95 (26/12). O índice do livro também pode errar: não use só ele;
+- **a edição e o ano, lidos na folha de rosto e no verso, ampliados:** no Curso de oratória o registro dizia 8ª edição; é a 9ª, julho de
+  1962 (26/12);
+- **página que já vem ruim do scan** (borrada, dobrada, coberta): avise que ela precisa de outra cópia (Oratória p. 217; Temas sociais II
+  p. 126, 26/12);
 - se o livro não foi terminado pelo autor: diga o porquê, se o livro diz ("Tratado de esquematologia": "Manuscrito incompleto e sem
   revisão final. Nos originais o autor deixou anotações de temas que iria desenvolver"; vai para impressão assim mesmo, com a nota
   no registro, D-1130);
@@ -60,7 +73,8 @@ tem partes faltando"): leia no próprio livro (folha de rosto, índice, última 
 página com 300 pontos por polegada **do tamanho declarado**: se o arquivo diz que a página é minúscula, o PDF sai com menos pontos que
 a imagem e a letra mais borrada, e as "Margens iguais" ficam desproporcionais. Caso: três livros em latim do LuraDocument dizem ter
 página de 4,8 × 6,8 cm (De laudibus, Contemplationes) ou 7,5 × 10,6 cm (Ars magna): o De laudibus saiu com metade dos pontos (terceira
-rodada, 23/12). Livro assim: pare e pergunte (em 24/12 o Samuel ainda não tinha decidido entre esperar um conserto ou editar assim).
+rodada, 23/12). Livro assim: **não edite**; anote e passe ao seguinte. São 8 livros do Lúlio, parados até a investigação da qualidade e a escolha do
+Samuel (D-1180, D-1181: "o livro não pode sair pior do que entrou no editor de impressão").
 
 **Nomes:** "folha de rosto" é a página do começo com o título, o autor e a editora (não é a folha branca). Ao falar com o Samuel,
 use as palavras da skill `perguntar-ao-samuel`.
@@ -79,6 +93,11 @@ use as palavras da skill `perguntar-ao-samuel`.
 - **Tombar não é trabalho do Editor:** o número do acervo (SB-00001) e a ficha vêm da Biblioteca Digital. **Os códigos da planilha
   (LUL-002, MFS-012...) são só o número da linha: nunca no nome do arquivo, nunca como identidade do livro** (D-1127).
 - **Margens sim, cadernos não** (D-1111), por enquanto.
+
+- **No registro, o número de cada página**, e não só quantas: as cortadas à mão, as com risco, as em branco de outro tamanho, as que
+  precisam de outra cópia (26/12: as listas "em páginas como..." saíram incompletas em quatro livros).
+- **O programa e os projetos** (D-1172): o programa é a cópia única `.claude/worktrees/edicao-dos-livros` (só abrir); o projeto e a cópia
+  de cada livro ficam na pasta fixa `D:\programas\EditorImpressao-arquivos\projetos-dos-livros\` e nunca se apagam.
 
 ## 3. O passo a passo de cada livro
 
@@ -156,6 +175,17 @@ outras). Anote no registro qual jeito usou, no começo da coluna "Avisos".
 puxada, o corte daquela página fica maior que o das outras, e as "Margens iguais" põem **todas** as páginas do tamanho dela (tomo 1,
 p. 96, 23/12).
 
+**O corte à mão mexe no lugar do texto.** Em 40 páginas do Problema social ele não apagou nada, mas duas aberturas (p. 131 e 197)
+ficaram com o texto 6 a 7 mm mais longe da dobra, e cinco páginas curtas subiram 2 a 3 mm. Depois de cortar, compare o branco dos quatro
+lados com o das vizinhas do mesmo tipo (26/12).
+
+**Onde olhar primeiro, depois do corte** (revisores, 26/12):
+- **o alto das aberturas de capítulo:** a linha curta e sozinha some ("TEMA V", Noologia geral p. 185; as outras aberturas ficaram com ela);
+- **o pé das aberturas:** sobra a borda preta deitada da folha, uns 12 cm (52 páginas nos Temas sociais II e III; também em página cheia,
+  Oratória p. 14 e 15). **Essa faixa se tira à mão, se não apagar nada**; o "pode deixar o risco" (D-1151) é só do fio fino da lombada;
+- **o pé a cada 16 páginas:** o numerinho do caderno, que some em umas e fica em outras (Noologia geral);
+- **a página em que uma barra preta entrou no corte:** ela empurra o texto para o lado ou para baixo (Oratória p. 201).
+
 ## 6. Conferir o PDF antes de dar o livro como pronto
 
 1. O número de páginas = as do livro menos as tiradas.
@@ -178,6 +208,20 @@ p. 96, 23/12).
     que falta página (23/12).
 14. **A sombra que já cobre o fim das linhas no scan não sai:** a letra está embaixo do preto no próprio original, e nenhum corte a
     traz de volta (Análise Dialéctica, p. 196, achada pelo Samuel em 24/12). Anote a página no registro; só um scan melhor resolve.
+
+15. **Rodar `o_que_sumiu.py`** (tinta do scan que não chegou ao PDF) e abrir tudo o que ele apontar longe da dobra; nas páginas cortadas à
+    mão, `cortadas_a_mao.py`, que pinta de vermelho, em cima do scan, o que saiu. Consertar antes de gravar (26/12).
+16. **Comparar cada página com as anteriores** (`paginas_repetidas.py`, limite 0,65): a folha fotografada duas vezes sai repetida
+    (Aristóteles, 8 páginas; Oratória, 2). Se há duas fotos, a boa costuma ser a segunda: abra as duas e tire a pior, em número par.
+17. **O risco preto nas quatro beiradas, com tolerância a falhas** (`beiradas.py`): na de dentro e na de fora, em cima e no pé. O risco
+    pontilhado e o da beirada de fora escaparam das listas de quem editou.
+18. **As páginas de frente aos pares, como o livro aberto,** e o branco de cima e do pé: página por página parece certo. Texto que muda de
+    altura e livro inteiro mais para o pé são defeito das "Margens iguais", já na Lista de bugs: anote, não conserte à mão.
+
+**Os programas dos revisores** (26/12), em
+`.claude/worktrees/revisao-problema-social/relatorios/revisao-problema-social-2026-12-26/programas/` (ramo com o mesmo nome): `o_que_sumiu.py`,
+`cortadas_a_mao.py`, `perda_junto_do_texto.py`, `beiradas.py`, `paginas_repetidas.py`, `medir_paginas.py`, `lugar_do_texto.py`,
+`altura_dos_pares.py`. Onde cada um erra: skill `revisar-livros`, seção 3.
 
 **Os programas de conferir da terceira rodada** (em `.claude/worktrees/edicao-livros-3/relatorios/edicao-livros-2026-12-23/programas/`):
 - **`perdas.py`** acha, página por página, tinta do livro que não chegou ao PDF (número da página, cabeçalho, linha), comparando cada
@@ -209,6 +253,10 @@ p. 96, 23/12).
 - Puxar uma alça só no corte à mão: todas as páginas do tomo 1 ficaram maiores (23/12).
 - Continuar a janela "Antes de processar" sem abrir todas as páginas, e clicar "Confirmar e processar" duas vezes (23/12).
 - Dar o livro por pronto com um fio fino da lombada que o `riscas.py` não pegou (23/12).
+- Escrever "nenhum cabeçalho faltando" depois de olhar o livro em pares, em tamanho pequeno: a linha "TEMA V" tinha sumido (26/12).
+- Achar a folha repetida e as páginas que faltam só pelo número: ver a emenda do texto e comparar as imagens (26/12).
+- Estender a outro defeito uma permissão que o Samuel deu para um: o "pode deixar o risco" do fio fino foi usado para a faixa preta do pé
+  (26/12).
 
 ## Tempo de cada livro
 
@@ -234,7 +282,8 @@ p. 96, 23/12).
 ## 10. O que ainda não se sabe
 
 - Quando o corte "seguindo o conteúdo" vai ser consertado no programa (D-1148: junto com os graves).
-- O que fazer com os livros em latim do LuraDocument de tamanho declarado minúsculo (esperam o Samuel).
+- Que conserto o Samuel escolhe para os 8 livros de tamanho declarado minúsculo, e se outros livros também perdem qualidade (D-1181).
+- Por que umas páginas em branco saem de outro tamanho e outras não (26/12: 16 de 26 na Filosofia da crise, 11 de 16 na Noologia geral).
 - Se as receitas valem para os livros com figura.
 - O que fazer com os livros dos tipos C, E e B (esperam o Samuel).
 - Como passar as quatro colunas para a planilha da Biblioteca Digital.
@@ -252,4 +301,7 @@ p. 96, 23/12).
 - Investigação do corte: `.claude/worktrees/investigacao-corte-2026-12-23/relatorios/investigacao-corte-2026-12-23/`.
 - Conferentes: `.claude/worktrees/conferencia-tres-livros/relatorios/conferencia-tres-livros-2026-12-22/erros.md` e
   `.claude/worktrees/conferencia-pares/relatorios/conferencia-pares-2026-12-22/ONDE-PAREI.md`.
-- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, D-1148, D-1149, D-1151, no Livro de decisões.
+- Revisores de 24 e 26/12 (A sabedoria do ser e do nada, Temas sociais, Oratória, Filosofia da crise, Noologia geral, Problema social): as
+  notas e os erros de cada um, em `.claude/worktrees/revisao-*/relatorios/`.
+- Comparações do digitado: `.claude/worktrees/conferencia-texto-filosofias/` e `conferencia-texto-origem-erros/` (relatório `texto-igual`).
+- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, D-1148, D-1149, D-1151, D-1172, D-1174, D-1177, D-1180, D-1181, D-1184, no Livro de decisões.
