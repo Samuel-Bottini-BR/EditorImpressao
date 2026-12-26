@@ -336,3 +336,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos tr
 `registro_edicao.csv` e o `colunas_da_planilha.csv` em `D:\Livros para imprimir\`; "Perguntas para o Samuel" com as perguntas do
 item 4 (o trabalho parado nelas) ou vazia. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao3-2026-12-26`.
 
+**Pode:** 26/12/2026 — D-1173 — texto cd54ea33060b — selo 7fb6724d0e45
