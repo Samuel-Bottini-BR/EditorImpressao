@@ -209,3 +209,5 @@ Completa: a mudança toca todas as miniaturas, "Todas as páginas" e uma peça n
 O relatório `conferencia-parte3` nos três formatos e a pasta `conferencia-parte3/`; a resposta à gerente com o veredito, os problemas
 achados e o que não deu para conferir. Commit "Item N do plano: ..." a cada item e push no ramo
 `conferencia-previa-parte3-2026-12-26`.
+
+**Pode:** 26/12/2026 — D-1160 — texto f65db0e96717 — selo 4534efd8e7af

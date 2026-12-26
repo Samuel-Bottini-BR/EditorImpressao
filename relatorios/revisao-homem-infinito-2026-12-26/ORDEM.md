@@ -165,3 +165,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo
 `revisao-homem-infinito-2026-12-26`.
 
+**Pode:** 26/12/2026 — D-1178 — texto 6ba21eecb623 — selo 943f06054963
