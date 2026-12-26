@@ -63,18 +63,37 @@ sentido, e a conta das diferenças pequenas (acento, ortografia atualizada, erro
 - **Esforço:** alto
 
 ## Decisões
-- D-1170
-- D-1169
-- D-1133
-- D-1132
-- D-1097
-- D-1017
+- D-1170: Chat 26/12, itens 19 (revisar Análise de temas sociais II e III, Curso de oratória e Filosofia da crise) e 20 (conferir o texto digitado das Filosofias da afirmação e da negação com o impresso) da mesma lista: "19 e 20 - pode colocar os agentes para revisar"
+- D-1169: Chat 26/12, item 18 da mesma lista (continuar a edição dos livros): "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1133: Chat 23/12, sobre a conferência do texto do digitado (MFS-042) contra o impresso (MFS-043) da D-1132: "23 - não precisa me dar o resultado antes de qualquer coisa ser editada, pode editar outras coisas e botar um agente só para verificar isso."
+- D-1132: Chat 23/12, às escolhas de arquivo: "17 - ficamos com o inteiro" (Ars inventiva veritatis) · "22- Ok, vamos imprimir assim mesmo" (Tratado de esquematologia) · "23- É melhor usar o texto digitado no world né, desde que seja igual - confirme para mim" (Filosofias da afirmação e da negação)
+- D-1097: Chat 21/12 · "Pronto. Entrada do Editor - Lulio e Mario Ferreira.xlsx — está no chat e também em D:\programas\Biblioteca Digital\Listas para impressao\. Gravei um .csv igual na mesma pasta, caso o Claude Code prefira. Eu acabei de fazer uma lista de livros que eu quero editar com editor de impressão, quero que você pegue um de cada autor e faça uma edição para eu ver como fica, durante a edição verifique problemas no programa. queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - O digitado é o preferido, desde que seja igual ao impresso (D-1132). Quem decide o que fazer com as diferenças é o Samuel.
 - A edição dos outros livros não espera esta conferência (D-1133).
 
 ## Erros possíveis deste serviço
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`

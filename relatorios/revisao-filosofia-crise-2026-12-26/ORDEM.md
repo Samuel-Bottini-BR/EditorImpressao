@@ -77,17 +77,17 @@ dos revisores: como revisou, quanto tempo levou, o que achou neste tipo de livro
 - **Esforço:** alto
 
 ## Decisões
-- D-1170
-- D-1169
-- D-1162
-- D-1151
-- D-1150
-- D-1135
-- D-1120
-- D-1097
-- D-1106
-- D-1111
-- D-1017
+- D-1170: Chat 26/12, itens 19 (revisar Análise de temas sociais II e III, Curso de oratória e Filosofia da crise) e 20 (conferir o texto digitado das Filosofias da afirmação e da negação com o impresso) da mesma lista: "19 e 20 - pode colocar os agentes para revisar"
+- D-1169: Chat 26/12, item 18 da mesma lista (continuar a edição dos livros): "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1162: Chat 24/12, à pergunta "Abro um revisor para cada livro que ficar pronto, um de cada vez, sem perguntar de novo?" (depois de "e os pedidos para os conferentes? ele vai refazer toda vez? pode ser que trave nisso tambem"): "1 - sim"
+- D-1151: Chat 24/12, à pergunta 1 da terceira rodada da edição (livros de 150 pontos do Mário, duas páginas por folha: sobra um fio da sombra da lombada em ~30 páginas de cada livro; A, acertar à mão; B, deixar o fio): "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no aplicativo e se achou algum problema no app, todo aquele esquema."
+- D-1150: Chat 24/12, depois de saber que os três livros da terceira rodada só foram revistos pelo agente que editou: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar livros, o mesmo esquema."
+- D-1135: Chat 23/12: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1120: Chat 22/12, depois do resultado dos três livros de tipos novos editados pelo agente da edição (Artificium sive ars brevis, Comentário aos Versos Áureos de Pitágoras, Análise Dialéctica do Marxismo, em `D:\Livros para imprimir\`): "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo elas mesmo"
+- D-1097: Chat 21/12 · "Pronto. Entrada do Editor - Lulio e Mario Ferreira.xlsx — está no chat e também em D:\programas\Biblioteca Digital\Listas para impressao\. Gravei um .csv igual na mesma pasta, caso o Claude Code prefira. Eu acabei de fazer uma lista de livros que eu quero editar com editor de impressão, quero que você pegue um de cada autor e faça uma edição para eu ver como fica, durante a edição verifique problemas no programa. queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: Chat 22/12, com três prints (a última página do "Filosofia concreta, vol. 3", do Mário; a folha de rosto do "Obres de Ramon Lull, Volum III" e a do "Libre de Contemplació, Tom II", do mesmo PDF): "eu vou querer continuar a criação da skill, eu só tenho uma duvida  que tem que ser esclarecida na skill, quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando. print 1 - o livro acaba ali mesmo? print 2 e 3 -  Num diz volume 3 e outro diz tom 2 porque? tem mais de um tomo? quando for fazer um livro e tiver mais de um tomo tem que pensar nisso, pois eu preciso saber. quando for editar esse livro que tem mais de um tomo tem que deixar ele organizado. segundo os livros editados vão ser colocados em uma pasta lá na biblioteca digital - e dentro um subpasta com nome do autor e uma pasta para cada livro quando ele tiver mais de um tomo, se tiver mais de um volume também coloque uma pasta para cada volume, entendeu? Meu plano é editar todos os livros do Mario e do Luliu para enviar para o kaique hoje."
+- D-1111: Chat 22/12: "ele não tem colocado a margem né? tem que colocar a margem e já montar o caderno também" · depois de saber que a margem já foi posta ("Margens iguais", 10 mm dos lados e 5 mm em cima e embaixo) e que o caderno não foi montado, e da proposta (A4 deitada com duas páginas de cada lado, cadernos de 20 páginas, margem de 1 cm de onde a impressora imprime; guardar o livro editado e o arquivo de imprimir), à pergunta "Fica assim?": "vamos deixar sem montar caderno então por enquanto"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - O objetivo da edição: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade" (D-1097).
@@ -95,6 +95,25 @@ dos revisores: como revisou, quanto tempo levou, o que achou neste tipo de livro
 - Um revisor por livro, e a gerente anota os tokens de cada um (D-1135, D-1162).
 
 ## Erros possíveis deste serviço
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`
