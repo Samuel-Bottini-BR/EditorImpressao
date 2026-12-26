@@ -507,3 +507,202 @@
 127	TROCA	Seguem-nos os positivistas	seguidos pelos positivistas
 127	acento	sem negá-las	sem nega-las
 127	SENTIDO	o que pelo qual uma coisa é o que ela é	o que pelo qual uma coisa é o que ele é
+128	letra	o que seria também absurdo	o que seriam também absurdo
+128	TROCA	criador de heterogeneidades. Mas	criador de heterogeneidade. Mas
+128	SENTIDO	Então teria o homem uma natureza diferente das coisas	E não teria o homem uma natureza diferente das coisas
+129	FALTA	Mas (Mas o que os platônicos afirmam)	
+129	letra	exemplatum	exemplarum
+130	TROCA	A EXISTÊNCIA, CONCEITO CONFUSO PARA ALGUNS FILÓSOFOS MODERNOS	A EXISTÊNCIA
+130	FALTA	Observada (Observada etimologicamente)	
+130	TROCA	ex e sistentia	ex e sistência
+130	letra	exsistentia	existentia
+130	SENTIDO	o que é fora (ex) de alguma coisa	o que é foi (ex) de alguma coisa
+130	FALTA	Deste modo, (o conceito de existência)	
+130	TROCA	Teríamos, então, insistência	E insistência
+131	NOTA	Um dos temas mais controvertidos na filosofia medievalista (...) corrente existencialista.	nota 20
+131	FALTA	chamada (da chamada corrente existencialista)	
+131	SENTIDO	Como nenhum existente é nada, mas alguma coisa	Corpo nenhum existente é nada, mas alguma coisa
+131	pontuacao	a sua existência; ou melhor, a sua existência	a sua existência. Ou melhor, a sua existência
+131	letra	a prioridade de uma e de outra	a prioridade uma e de outra
+131	TROCA	produto de má especificação do tema	produto de má colocação do tema
+132	acento	à forma enquanto tal, não se devem exigir	a forma enquanto tal, não se devem exigir
+132	TROCA	os mesmos erros que anotamos	os mesmos erros que vimos
+132	NOTA	Quanto à espécie de distinção que se pode dar entre ambas (...) ao saber filosófico.	nota 21
+132	FALTA	e, sobretudo, em nosso "Problemática da Filosofia Concreta", na parte onde estudamos "Essência e Existência"	
+132	letra	dessa polêmica, porque não é ela	dessa plêmica, porque não ´ela
+132	FALTA	que é mister apontar (há um erro que é mister apontar)	
+133	FALTA	É verdade que (Suarez afirma)	
+133	TROCA	Alegam outros que a essência	Para outros a essência
+133	SOBRA		enquanto é o que é, mas limitadamente, (repetido duas vezes seguidas)
+133	pontuacao	um implica o outro: de si	um implica o outro; de si
+135	FALTA	Eis um dos conceitos negativos, cuja especulação provocou o advento de inúmeros erros na Filosofia.	
+135	FALTA	termo (é o termo nada); tanto (de tanto uso)	
+135	NOTA	que estudamos em Filosofia Concreta (4.ª edição)	nota 22
+135	TROCA	Impõe-se a distinção entre alguns conceitos muito usados, tais como:	Vejamos a distinção entre alguns conceitos como
+136	TROCA	a ausência de ser devido à coisa	a ausência do ser devido à coisa
+136	letra	erro em que caíram	erro que caíram
+136	FALTA	fundamenta-se (a filosofia negativista fundamenta-se)	
+136	acento	identificá-lo	identifica-lo
+137	FALTA	Ele (Ele expressa); Ora, (esta forma); É verdade que, (posteriormente); e mais erros; assim, (Cairemos, assim)	
+137	FALTA	Um literato de grande notoriedade, o sr. Jean-Paul (Sartre), que também escreve sobre Filosofia,	
+137	TROCA	e nela ainda se conserva	e nela se conservou
+137	letra	Heidegger	Heiddeger
+137	SENTIDO	Não; é o que veremos em breve, depois de sanearmos devidamente o pensamento em torno de um tema de tanta importância.	(cortado: a pergunta "Cairemos na concepção parmenídica?" ficou sem a resposta)
+138	FALTA	Demonstramos de modo apodítico, em Filosofia Concreta, que (entre ser e nada absoluto)	
+138	pontuacao	Mas esta, note-se, tem	Mas esta note-se, tem
+139	FALTA	Remontando ao que estudamos anteriormente,	
+139	FALTA	Em suma, (tal juízo)	
+140	FALTA	menores (Alguns filósofos menores)	
+140	FALTA	Esses filósofos, que fazem tais confusões, revelam o estado deplorável de sua mente.	
+140	NOTA	Não há dúvida que a mente filosófica (...) cometam tais erros.	nota 23
+140	FALTA	tanta (homens de tanta notoriedade)	
+141	FALTA	enunciado (O enunciado de Parmênides)	
+141	IMPRESSO	pode não válido	pode não ser válido
+141	TROCA	pode ser acoimado de tautológico	pode ser intitulado de tautológico
+141	TROCA	Este enunciado	Esse enunciado
+141	acento	fórmula	formula
+141	TROCA	os defeitos acusados por Kant	os defeitos apontados por Kant
+141	pontuacao	Desse modo, o ser	Desse modo o ser
+142	SENTIDO	em dois juízos: algo é, e algo não é, ambos juízos seriam falsos	em dois juízos: algo não é, ambos juízos seriam falsos
+142	letra	Ademais	Ademias
+142	FALTA	nós (e nós o alcançamos)	
+143	TROCA	Vem o termo razão, do latim ratio, da expressão usada	O termo razão vem do latim ratio, expressão usada
+143	FALTA	ele (serviu ele aos filósofos); Nós (Nós hoje)	
+143	acento	buscá-los	busca-los
+143	letra	in lato sensu	in latu sensu
+143	FALTA	o termo ratio (Corresponde o termo ratio ao termo grego logos)	
+143	FALTA	em tal emprego,	
+144	pontuacao	em sentido relativo. No primeiro	em sentido relativo No primeiro
+144	acento	quanto à ordem	quanto á ordem
+144	TROCA	Dando-se um enunciado amplo	Num enunciado amplo
+145	FALTA	Vejamos o que pensam sobre ele.	
+145	acento	Afirmá-lo (...) negá-lo (...) conhecê-lo	Afirma-lo (...) nega-lo (...) conhece-lo
+145	TROCA	quem o formulou como fundamental	quem o postulou como fundamental
+145	FALTA	Pela exposição que fizemos no início, vê-se que	
+146	acento	tomá-lo	toma-lo
+146	TROCA	foi acentuado por alguns, sobretudo autores modernos	foi acentuado, sobretudo, por autores modernos
+146	TROCA	São precisamente aqueles mesmos autores, que julgam	São eles que julgam
+146	FALTA	São aqueles que (não sabem distinguir)	
+146	SENTIDO	a idealidade é o nexo das coisas ideais	a identidade é o nexo das coisas ideais
+147	IMPRESSO	Nécio	Néscio
+147	letra	juízos contingentes	juízos contingente
+148	FALTA	Até aí têm razão na sua atitude.	
+148	letra	que apenas neles se fundamente	que apenas nele se fundamente
+148	FALTA	como o mostramos em nosso "Tratado de Esquematologia". Sobre isso, porém, desejamos tecer ainda alguns comentários, que são importantes.	
+148	pontuacao	Os agnósticos, que se fundam	Os agnósticos que se fundam
+149	SENTIDO	despojado de toda capa de facticidade	despojado de toda capa de facilidade
+149	IMPRESSO	do que se hes atribui	do que se lhes atribui
+149	acento	considerá-los (...) transformá-los (...) considerá-lo	considera-los (...) transforma-los (...) considera-lo
+150	FALTA	É por esta filosofia que lutamos, porque só ela poderá dar ao homem os benefícios reais, que ele sempre desejou.	
+150	FALTA	É para esse filosofar que devemos partir, e é alcançando-o que lhe daremos aquela segurança que sempre foi desejada.	
+150	NOTA	E que tal é possível e realizável, demonstramo-lo em nossos livros, sobretudo em "Filosofia Concreta"	nota 24
+150	FALTA	possível e (realizável); e nas obras que lhe estão subordinadas	
+151	FALTA	É comum dizer-se o contrário. Muitos afirmam que a escolástica evitou o progresso da Ciência. Enganam-se.	
+151	NOTA	Os escolásticos foram sempre um número diminuto de filósofos (...) foram discípulos dos escolásticos.	nota 25, junto com a nota do próprio impresso
+151	acento	fazê-lo	faze-lo
+152	FALTA	Sabem todos que (a Ciência)	
+152	IMPRESSO	coperaram	cooperaram
+152	FALTA	perturbadoras (perturbadoras confusões)	
+153	TROCA	As combinações possíveis de predicados são as seguintes:	As combinações possíveis de predicado são:
+153	letra	4) a todos - unicamente - sempre	5) a todos - unicamente - sempre
+153	FALTA	Assim, (segundo o exemplo; Assim os conceitos); tais (tais como unidade)	
+153	letra	a unidade predicada ao ser	a unidade predicado ao ser
+153	TROCA	(chamados transcendentais, porque são aplicados	(chamados assim porque são aplicados
+153	maiuscula	Química	química
+153	pontuacao	apenas por razão; será física	apenas por razão, será física
+154	SOBRA	Alguns modernos	Alguns filósofos modernos
+155	letra	não in duum (dois)	não induum (dois)
+155	SENTIDO	Contudo, o conceito de indivíduo não se reduz à espécie	Contudo ela não se reduz à espécie
+155	letra	Há algo que transcende	Há ago que transcende
+155	NOTA	como o demonstramos ao estudar a Analogia, em "Ontologia e Cosmologia"	nota 26
+155	FALTA	ao estudar a Analogia	
+156	FALTA	seguintes (nos seguintes versos)	
+156	FALTA	Através do tempo, (o tema do indivíduo)	
+156	TROCA	provocou inúmeros trabalhos	originou inúmeros trabalhos
+156	FALTA	e foi matéria de longas análises. Quanto ao tema do indivíduo,	
+156	acento	locus (...) patria (latim)	lócus (...) pátria
+157	TROCA	Ante tais problemas, diverso tem sido o comportamento dos filósofos. Façamos um resumo das várias posições que postulam	Ante tais problemas eis as diversas posições que postulam
+157	FALTA	se diz (também se diz)	
+157	NOTA	Na "Summa Theologica", I q. 14 a. 1., afirma Tomás de Aquino (...) (acaba na página 158)	nota 27
+158	NOTA	(fim da citação de Tomás de Aquino); Essa confusão é uma das pseudo-glórias de alguns filósofos modernos (...)	notas 27 e 28
+158	letra	substantia individuatur	substantis individuatur
+159	FALTA	Sem dúvida, o tema da distinção é uma das matérias mais importantes para a Filosofia, apesar da oposição de alguns filosofastros, pois lhes tiraria a possibilidade de construírem filosofemas a bel-prazer, e os obrigaria a uma disciplina mental, que não agrada a estetas da filosofia. Também nós, quando jovem, julgamos que a Filosofia devia ser feita com Estética, também julgamos que o filósofo poderia sacrificar uma idéia pela beleza da frase, e um gesto grandiloqüente valeria mais que uma verdade. Mas tudo isso se debita aos arroubos juvenis, e a maturidade (pois a Filosofia é sempre obra de homens maduros) nos libertou desses exageros afetivos, que mais nos afastavam do verdadeiro caminho, e aumentavam inúteis preocupações humanas, em vez de nos colocar no roteiro que nos leva a melhores e mais abrigados portos.	
+160	TROCA	embora possuam sentidos outros	embora possuam sentidos vários
+160	TROCA	onde há simplesmente negação	onde dá-se simplesmente negação
+160	TROCA	pertencem a gêneros outros	pertencem a outros gêneros
+161	TROCA	Costumam os filósofos falar em identidade	Os filósofos falam em identidade
+161	TROCA	A distinção é real-real	Esta é real-real
+161	letra	têm fundamentos na coisa	têm fundamento na coisa
+161	NOTA	A validez dos exemplos, porém, é matéria de discussão na Filosofia.	nota 29
+162	FALTA	Temos, aqui, matéria não pacífica na Filosofia, e as razões em favor desta distinção e as contrárias foram por nós examinadas em "Ontologia e Cosmologia" e "Filosofia Concreta", para onde remetemos o leitor.	
+162	TROCA	Não nos cabe nesta obra tratar de tal matéria. Mas o de que	Não nos cabe aqui tratar desta matéria. O de que
+162	FALTA	uma ogeriza,	
+162	SENTIDO	Essa acuidade é que se chama subtileza	É que se chama subtileza
+162	FALTA	tão ridículas,	
+162	pontuacao	distinção virtual: a primeira	distinção virtual; a primeira
+163	TROCA	algum fundamento na tese de tal filósofo	algum fundamento nesta tese
+163	NOTA	Isto é elementar em Lógica. Contudo (...) levam ao erro.	nota 30
+163	TROCA	o filosofastro transforma o juízo	o filósofo transforma o juízo
+163	FALTA	É fácil compreender por que pseudos filósofos modernos têm tanto horror à distinção. É que ela não permite que seus erros prossigam, apresentando-se como verdades. O pechisbeque não é ouro, e as pedras preciosas não passam de pedaços de vidro. O embuste é denunciado, a charlatanice é apontada. Em nossas obras, temos apresentado uma farta messe desses erros, sofismas que uma simples distinção os liquida. Oferecemos inúmeros exemplos, mais de uma centena de erros famosos, em nosso "Métodos Lógicos e Dialécticos", na parte onde estudamos a distinção e em "Filosofias da Afirmação e da Negação". A inabilidade em distinguir, a falta de acuidade mental, a ausência de subtileza são as causas de tantos e retumbantes erros, que pernosticamente são depois proclamados em tom professoral por pseudos filósofos, e paupérrimos professores de Filosofia.	
+164	TROCA	consiste naquele que se forma	consiste no que se forma
+164	FALTA	bem (alguns bem famosos); ele (exige ele)	
+164	TROCA	Não vamos repetir o que já estudamos sobre este tema, mas vimos que	Já vimos que
+164	NOTA	Como demonstramos na "Filosofia Concreta", o nada absoluto é absolutamente falso (...) com a coisa.	nota 31
+165	TROCA	Outros afirmam que as verdades	Para outros as verdades
+165	FALTA	ainda outros, (enquanto ainda outros, os irracionalistas)	
+165	letra	agnosticismo	agnoticismo
+165	acento	fundá-la (...) torná-la	funda-la (...) torna-la
+165	TROCA	Embora pareça de menor importância, é precisamente aqui que se elaboraram	Aqui se elaboraram
+165	FALTA	que estão a dar os seus amargos e apodrecidos frutos	
+165	FALTA	o notório escritor francês sr. Jean Paul (Sartre)	
+166	FALTA	seu (O seu argumento fundamental); lhe (o que não lhe pertence); dizem	
+166	FALTA	Daí decorre tudo o mais que afirmam os seus ensaios filosóficos de tanta repercussão entre os desavisados e inadvertidos	
+166	FALTA	É simplesmente deplorável que a mente humana chegue a esses desfalecimentos, contudo mais deplorável ainda é a repercursão que têm eles em mentes ainda mais deficientes, mais claudicantes, e que beiram a loucura.	
+166	FALTA	de alguns que escrevem sobre Filosofia	
+166	letra	Consiste no seguinte: muitas coisas	Consiste que muitas coisas
+166	TROCA	não; são falsas enquanto são erradamente inteligidas	não; mas enquanto são erradamente inteligidas
+166	letra	por acidente, em relação a outros	por acidente, relação a outros
+166	TROCA	Um pouco do uso regular da Lógica evitaria	O uso da Lógica evitaria
+167	FALTA	como vimos (seria nada, como vimos); tão (tão destrutivas); elas	
+167	TROCA	Há um verbo latino formado	O verbo latino formado
+167	SENTIDO	as raízes da árvore tendem para a umidade, para a água	as raízes da árvore tendem para a unidade, para a água
+167	FALTA	Não há necessidade de longas e aprofundadas explanações sobre este tema, porque a sua meridiana clareza permite desde logo separar o joio do trigo, e mostrar em que erros fundamentais se baseiam aqueles que tudo fazem para aumentar o pessimismo humano e enfastiar os homens da vida.	
+168	TROCA	no desejo que é mister aplacar	no desejo que é preciso aplacar
+168	FALTA	(como a chamam os soviéticos hoje)	
+169	FALTA	ele (porque ele daria); já vimos (já vimos, é ele bom)	
+169	SENTIDO	porque é julgando a sua destruição um bem, que o ente pode desejá-la	porque é julgado a sua destruição um bem, que o ente pode deseja-la
+169	acento	estultície (...) desejá-la	estulticie (...) deseja-la
+169	TROCA	já que o mal, sendo o contrário de bem	já que sendo o contrário do bem
+169	TROCA	que é absurdo. O mal, portanto, é sempre relativo	que é absurdo, Portanto, é sempre relativo
+169	TROCA	desejar a carência, porque a carência carece	desejar a carência, porque ela carece
+169	FALTA	Mais adiante, volveremos a este ponto, ao examinar o pensamento dos pessimistas modernos, que encontram seguidores em deficientes e mórbidos intelectuais de nossa época.	
+170	TROCA	não é um bem, o bem vai consistir	não é um bem, este vai consistir
+170	TROCA	Classificavam os antigos os bens	Os antigos classificavam os bens
+170	letra	Na maneira de se conceber	Nja maneira de se conceber
+170	TROCA	como foi concebido pelos filósofos o bem.	como ele foi concebido pelos filósofos:
+171	pontuacao	ser e bem se convertem. (...) o bem transcendente.	ser e bem se convertem, (...) o bem transcendente,
+171	TROCA	incluso naquele pensamento	incluso no pensamento
+171	TROCA	embora muitos não aceitem essa classificação	embora muitos não a aceitem
+171	acento	contradizê-lo	contradize-lo
+171	FALTA	Ed. v. (Hartmann)	
+172	FALTA	o sr. Jean-Paul (Sartre); como os últimos, (Para os existencialistas, como os últimos)	
+172	FALTA	Para que uma ou outra posição seja verdadeira, é mister demonstrar que, necessariamente, o homem não pode atingir ao bem absoluto, e dele não pode participar de modo a aquietar as suas carências e satisfazer as suas apetências. Não pode nenhum pessimista afirmar que não haja aquietações, que não haja momentos de satisfação dos apetites e a deleitação conseqüente. Schopenhauer, que tanto gostava de salsichas e de tocar flauta, conhecia o deleite ao comê-las e ao fazer suas variações musicais. E também o sr. Jean-Paul Sartre ao fumar o seu charuto, e o sr. Heidegger ao tomar a sua cerveja. A vida humana não é um perene sofrimento, uma imersão absoluta no mal, nem para o maior sofredor.	
+173	SENTIDO	Nem o nirvana búdico era uma busca do nada	Nem o nirvana lúdico era uma busca do nada
+173	letra	a fronteira fechada	a fronteira fecha
+173	FALTA	já o demonstramos em "Filosofia Concreta",	
+173	FALTA	Ademais, a experiência nos comprova que dos males muitos podem ser evitados, e muitos, que eram julgados inevitáveis, hoje já não o são mais.	
+173	FALTA	O que muitos desejam, hoje, é destruí-la nos homens, dando vazão aos seus impulsos mórbidos e vituperáveis.	
+174	acento	àqueles que dizem que o bem é apenas subjetivo, respondemos-lhes	aqueles que dizem que o bem é apenas subjetivo, respondemos-lhes
+174	FALTA	O resto decorre das confusões feitas sobre tema de tanta importância. Os envenenadores de consciências humanas e propugnadores de tantos erros são apenas pensadores menores, que jamais meditaram devidamente sobre o bem, ou dele formaram um conceito falso. É de deplorar, contudo, os malefícios que tais pensadores têm propagado pelo mundo. E inúmeras vidas em farrapos, e muitas desfeitas são a colheita obtida por esses indignos semeadores.	
+175	FALTA	Poucos temas, como este, têm servido tanto às explorações filosóficas, onde a confusão tem reinado com mais intensidade e extensão, e onde as caricaturas têm servido de ponto de referência para análises, e onde tantas afirmações sem fundamento foram propostas. Por não se terem devidamente clareado tais conceitos, não se poderiam evitar as confusões decorrentes. Em filósofos modernos, desde Giordano Bruno, posteriormente Hegel, os vitalistas modernos, e até entre os niilistas, o tema do infinito está presente.	
+175	FALTA	e de grande renome,	
+175	FALTA	e tumultuam a tendência em torno de finito e infinito,	
+176	TROCA	O limite afirma apenas	Ele afirma apenas
+176	letra	tanto para o ser finito	tanto pra o ser finito
+176	SENTIDO	Determinar é dar a precisão específica	Determinar e dar a precisão específica
+176	TROCA	Ora, tal conceito nós o tiramos da própria experiência	Tal conceito é da própria experiência
+176	TROCA	Outros, como os ontologistas, afirmavam	Os ontologistas afirmavam
+177	letra	infinitum secundum quid sincategorematicum	infinitum secundum quis sincategorematicum
+177	NOTA	Assim a quantidade infinita em ato (...) mais uma unidade.	nota 32
+177	IMPRESSO	todas as perfeições possível	todas as perfeições possíveis
+177	acento	recebê-lo	recebe-lo
