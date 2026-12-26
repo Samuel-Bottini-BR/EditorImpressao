@@ -157,3 +157,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-temas-sociais-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1170 — texto f9c3bb0c43a2 — selo 437387fa8b3a
+**Aberta:** 26/12/2026 10:34 — selo d8c4d4095277

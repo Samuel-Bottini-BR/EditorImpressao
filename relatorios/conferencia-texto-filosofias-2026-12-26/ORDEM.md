@@ -129,3 +129,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `texto-igual` n
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conferencia-texto-filosofias-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1170 — texto 27029e87fbfc — selo c0313cf7702c
+**Aberta:** 26/12/2026 10:34 — selo 249bc97e01e5
