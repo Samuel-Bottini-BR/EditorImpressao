@@ -6,6 +6,7 @@ from montar_print import main
 B = Path(__file__).resolve().parents[1]
 T = Path(__file__).resolve().parents[3] / "_tmp"
 LAT = "D:/Livros para editar/Latim/"
+PPP_SEM = 301
 PRO = "D:/Livros para imprimir/"
 LAU = LAT + "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf"
 ART = LAT + "Artificium_siue_ars_breuis_D_Raymundi_Lullii_ad_absolendam_omnium.pdf"
@@ -29,7 +30,7 @@ P = {
  "01-tamanho-minusculo-de-laudibus": {
   "titulo": "De laudibus: o PDF diz que a página tem 4,8 × 6,8 cm",
   "linha": "De laudibus B. Mariae Virginis, de Raimundo Lúlio, página 39. Caminho: Tirar o fundo, Endireitar, corte seguindo o conteúdo, Margens iguais. Livro ainda não editado: página feita numa cópia.",
-  "altura_do_livro_cm": 21, "ref": {"pdf": LAU, "pagina": 39}, "perto": [0.18, 0.288, 0.50, 0.345], "papel": [0.10, 0.28, 0.90, 0.40],
+  "altura_do_livro_cm": 21, "supondo": True, "ref": {"pdf": LAU, "pagina": 39}, "perto": [0.18, 0.288, 0.50, 0.345], "papel": [0.10, 0.28, 0.90, 0.40],
   "marcas": [[0.294, 0.298, 0.397, 0.317]],
   "faixas": [faixa("O QUE ENTROU", "azul", "A foto do livro: este pedaço tem {L} pontos de largura.", LAU, 39),
              faixa("COMO SAI HOJE", "laranja", "O mesmo pedaço sai com {L} pontos, a metade. Os traços finos viram cinza e as letras se juntam.", T / "laud300/saida.pdf", 1),
@@ -53,7 +54,7 @@ P = {
  "04-tons-342-sabedoria": {
   "titulo": "A sabedoria do ser e do nada, volume I: livro já editado",
   "linha": "A sabedoria do ser e do nada, de Mário Ferreira dos Santos, folha 59 do original (página 119) e página 115 do PDF pronto. Caminho: Dividir, Endireitar, corte, Preto e branco, Margens iguais.",
-  "altura_do_livro_cm": 21.0, "ref": {"pdf": SAB, "pagina": 59}, "perto": [0.495, 0.300, 0.655, 0.345], "papel": [0.48, 0.285, 0.82, 0.41],
+  "altura_do_livro_cm": 17.9, "ref": {"pdf": SAB, "pagina": 59}, "perto": [0.495, 0.300, 0.655, 0.345], "papel": [0.48, 0.285, 0.82, 0.41],
   "marcas": [],
   "faixas": [faixa("O QUE ENTROU", "azul", "A foto do livro: {L} pontos de largura, em tons de cinza.", SAB, 59),
              faixa("O PDF PRONTO (como sai hoje)", "laranja", "{L} pontos, só preto e branco. O contorno fica em degraus.", PMF + "A sabedoria do ser e do nada/Volume I/A sabedoria do ser e do nada - volume I.pdf", 115),
@@ -76,19 +77,27 @@ P = {
  "07-ate-300-filosofia-concreta": {
   "titulo": "Filosofia Concreta, tomo 2: livro já editado",
   "linha": "Filosofia Concreta, tomo 2, de Mário Ferreira dos Santos, folha 54 do original e página 107 do PDF pronto. Caminho: Dividir, Endireitar, corte, Preto e branco, Margens iguais.",
-  "altura_do_livro_cm": 19.0, "ref": {"pdf": FC2, "pagina": 54}, "perto": [0.60, 0.30, 0.76, 0.35], "papel": [0.54, 0.28, 0.92, 0.40],
+  "altura_do_livro_cm": 21.6, "ref": {"pdf": FC2, "pagina": 54}, "perto": [0.60, 0.30, 0.76, 0.35], "papel": [0.54, 0.28, 0.92, 0.40],
   "marcas": [],
-  "faixas": [faixa("O QUE ENTROU", "azul", "A foto do livro: {L} pontos de largura.", FC2, 54),
+  "faixas": [faixa("O QUE ENTROU", "azul", "A foto do livro: {L} pontos de largura, só preto e branco.", FC2, 54, vezes=4),
              faixa("O PDF PRONTO (como sai hoje)", "laranja", "{L} pontos: nenhum se perde. Mas o Preto e branco engrossa a letra: 28% mais tinta.", PMF + "Filosofia Concreta/Filosofia Concreta - tomo 2.pdf", 107),
              faixa("SIMULAÇÃO: Preto e branco feito com 600", "verde", "{L} pontos. A letra fica com a grossura do original (1% a mais de tinta).", T / "fc2600/saida.pdf", 2)]},
  "08-tamanho-gigante-codicillus": {
   "titulo": "Codicillus: o PDF diz que a página tem 34 × 62 cm",
   "linha": "Liber qui Codicillus seu Vademecum inscribitur, de Raimundo Lúlio, página 41 (37 do livro). Caminho: Endireitar, corte seguindo o conteúdo, Preto e branco, Margens iguais. Livro ainda não editado: página feita numa cópia.",
-  "altura_do_livro_cm": 15.5, "ref": {"pdf": COD, "pagina": 41}, "perto": [0.03, 0.09, 0.42, 0.15], "papel": [0.02, 0.02, 0.86, 0.25],
+  "altura_do_livro_cm": 15.5, "supondo": True, "ref": {"pdf": COD, "pagina": 41}, "perto": [0.03, 0.09, 0.42, 0.15], "papel": [0.02, 0.02, 0.86, 0.25],
   "marcas": [],
   "faixas": [faixa("O QUE ENTROU", "azul", "A foto do livro: {L} pontos de largura.", COD, 41),
              faixa("COMO SAI HOJE", "laranja", "{L} pontos: quatro vezes mais. Não perde, mas a página sai com 32 × 62 cm.", T / "codi300/saida.pdf", 2),
              faixa("SIMULAÇÃO: com o tamanho de um livro", "verde", "{L} pontos, numa página de 10 × 15 cm.", T / "codix025/saida.pdf", 2)]},
+ "09-montar-para-imprimir": {
+  "titulo": "Montar para imprimir: a página pronta é desenhada de novo",
+  "linha": "Filosofia Concreta, tomo 2, página 107 do PDF pronto. Caminho: Arquivo > Montar para imprimir, livreto em A4, tudo como vem de fábrica.",
+  "altura_do_livro_cm": 17.9, "ref": {"pdf": PMF + "Filosofia Concreta/Filosofia Concreta - tomo 2.pdf", "pagina": 107}, "perto": [0.20, 0.30, 0.52, 0.355], "papel": [0.08, 0.27, 0.92, 0.42],
+  "marcas": [],
+  "faixas": [faixa("O PDF PRONTO DO LIVRO", "azul", "{L} pontos, só preto e branco.", PMF + "Filosofia Concreta/Filosofia Concreta - tomo 2.pdf", 107),
+             faixa("COMO SAI HOJE: \"Imprimir como imagem\" ligado", "laranja", "{L} pontos, desenhados de novo: o contorno da letra vira cinza.", T / "mont/como_imagem.pdf", 1),
+             faixa("COM \"Imprimir como imagem\" desligado (já existe)", "verde", "{L} pontos: a página entra na folha sem ser desenhada de novo.", T / "mont/sem_imagem.pdf", 1, ppp=PPP_SEM, vezes=4)]},
 }
 if __name__ == "__main__":
     for n in sys.argv[1:] or P:

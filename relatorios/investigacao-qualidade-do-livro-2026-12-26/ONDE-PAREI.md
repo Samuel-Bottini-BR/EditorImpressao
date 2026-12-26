@@ -7,7 +7,7 @@ Ordem: `relatorios/investigacao-qualidade-do-livro-2026-12-26/ORDEM.md` (na past
 
 1. [x] O caminho da página, passo a passo, no código.
 2. [x] Quando acontece, e em quantos livros.
-3. [ ] A perda, vista.
+3. [x] A perda, vista.
 4. [ ] O que mais a mesma causa afeta.
 5. [ ] As soluções.
 6. [ ] O relatório `raiz-da-qualidade` nos três formatos e a entrega.
@@ -124,3 +124,26 @@ Duas páginas (Filosofia Concreta 1, p. 62; O problema social, p. 156) não fora
 
 **Achado novo:** há uma segunda perda, que não é de pontos. O filtro Preto e branco engrossa a letra dos livros que já vieram só em preto e
 branco com menos de 300 pontos. É ela que atinge os livros do Mário.
+
+### Item 3 — A perda, vista (prints em `prints/`)
+
+Cada print mostra o mesmo pedaço do livro em cada arquivo, ampliado igual (cada quadradinho é um ponto do arquivo), e embaixo o pedaço no
+tamanho do papel. O lugar é achado pelo desenho das letras, não à mão (`montar_print.py`, `pedidos_dos_prints.py`). A imagem tem 160
+pontos por cm: aberta com 17 cm de largura, o pedaço "no papel" fica do tamanho de verdade.
+
+| tipo | print | pontos no pedaço: entrou → sai | vê-se no papel? (minha leitura; quem decide é o Samuel) |
+|---|---|---|---|
+| 1. tamanho pequeno demais | `01` De laudibus, p. 39 | 363 → 182 | **vê-se**: a letra sai borrada e clara (supondo o livro com 21 cm de altura) |
+| 2. fundo separado, mais de 300 | `03` Obres vol. 3, nota da p. 89 | 707 → 424 | quase não se vê; só ampliando |
+| 3. só preto e branco, 600 | `02` Artificium, p. 43 | 652 → 326 | quase não se vê; só ampliando |
+| 4. tons, 342 | `04` A sabedoria do ser e do nada, folha 59 | 616 → 540, sem os tons | **vê-se um pouco**: letra mais pesada e em degraus |
+| gravura fina, em cor, 400 | `06` Rhetorica Christiana, p. 249 | 447 → 336 | quase não se vê; só ampliando |
+| 5. tamanho grande demais | `08` Codicillus, p. 41 | 383 → 1581 | não perde ponto; a página sai com 32 × 62 cm |
+| 6. até 300, Preto e branco | `07` Filosofia Concreta 2, folha 54 | 374 → 528 | **vê-se**: a letra fica mais grossa (28% mais tinta) |
+| 7. texto digitado | `05` Versos Áureos, p. 34 | desenho de letra → 596 | quase não se vê; mas o texto deixa de se selecionar |
+| Montar para imprimir | `09` Filosofia Concreta 2, p. 107 | 476 → 475, desenhados de novo | quase não se vê; o contorno vira cinza |
+
+**Por que o Preto e branco engrossa (medido na Filosofia Concreta 2):** a foto tem 212 pontos por polegada, só preto e branco. Desenhada em
+300, a beirada de cada letra vira cinza. O filtro conta boa parte desse cinza como tinta: 1,28 vez a tinta do original. Só desenhar em 300,
+sem filtro ("Original"), dá 1,11. Com o mesmo filtro em 600, dá 1,01. **Mas isso não vale para tudo:** na Sabedoria (tons, 342), o
+Preto e branco em 600 engrossou mais que hoje (1,15 contra 1,04).

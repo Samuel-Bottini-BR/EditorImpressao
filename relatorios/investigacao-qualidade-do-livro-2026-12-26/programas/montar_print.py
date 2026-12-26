@@ -74,6 +74,8 @@ def main(ped):
         same = fx["pdf"] == ped["ref"]["pdf"] and fx["pagina"] == ped["ref"]["pagina"]
         A, n = (np.float64([[1, 0, 0], [0, 1, 0]]), -1) if same else matriz(ref, cinza(pg, k))
         ppp = fx.get("ppp") or nativo(g, fx["pagina"] - 1)[0] or 600
+        # "vezes": desenha mais fino (o ponto da foto cai fora da grade da página); a legenda continua dizendo os pontos do arquivo
+        vz = fx.get("vezes", 1); ppp *= vz
         cheia = cor(pg, ppp)
 
         def recorte(fr):
@@ -81,8 +83,8 @@ def main(ped):
             x0, y0, x1, y1 = [int(round(v)) for v in q.ravel()]
             return cheia[max(0, y0):y1, max(0, x0):x1]
         p = recorte(ped["perto"])
-        rel.append({"faixa": fx["rotulo"], "iguais": n, "ppp_do_arquivo": round(ppp, 1), "pontos_na_largura_da_linha": p.shape[1], "pontos_na_altura_do_pedaco": p.shape[0]})
-        partes.append(cabeca(fx["rotulo"], fx["cor"], fx["legenda"].replace("{L}", str(p.shape[1])).replace("{A}", str(p.shape[0]))))
+        rel.append({"faixa": fx["rotulo"], "iguais": n, "ppp_do_arquivo": round(ppp / vz, 1), "pontos_na_largura_da_linha": round(p.shape[1] / vz), "pontos_na_altura_do_pedaco": round(p.shape[0] / vz)})
+        partes.append(cabeca(fx["rotulo"], fx["cor"], fx["legenda"].replace("{L}", str(round(p.shape[1] / vz)))))
         fr = ped["perto"]; r = (fr[3] - fr[1]) * H / ((fr[2] - fr[0]) * W)
         gr = Image.fromarray(p).resize((LARG, int(LARG * r)), Image.NEAREST)
         dr = ImageDraw.Draw(gr)
@@ -96,7 +98,7 @@ def main(ped):
             tam = (int(lc * DENS), int(ac * DENS))
             pq = Image.fromarray(q).resize(tam, Image.LANCZOS if q.shape[1] > tam[0] else Image.BICUBIC)
             fd = Image.new("RGB", (LARG, tam[1] + 80), "white")
-            ImageDraw.Draw(fd).text((20, 6), f"o mesmo pedaço no tamanho do papel (livro impresso com {str(alt_cm).replace('.', ',')} cm de altura):", font=F(46), fill=(90, 90, 90))
+            ImageDraw.Draw(fd).text((20, 6), "o mesmo pedaço no tamanho em que sai no papel" + (f" (supondo o livro com {str(alt_cm).replace('.', ',')} cm de altura)" if ped.get("supondo") else "") + ":", font=F(46), fill=(90, 90, 90))
             fd.paste(pq, ((LARG - tam[0]) // 2, 76)); partes.append(fd)
         g.close()
     alt = sum(p.height for p in partes) + 24 * len(partes)
