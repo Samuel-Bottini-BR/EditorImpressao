@@ -27,13 +27,29 @@ def notas_inteiras(D):
         elif atual: n[atual][1] += " " + t
     return n
 
+def so_leitura_ruim(ia, ib, vocab):
+    """o leitor so escreveu mal a mesma coisa: o que ele leu nao e palavra nenhuma do livro e se parece com o digitado"""
+    if not ia or not ib: return False
+    da = {x["n"] for x in ib}
+    if any(x["n"] in vocab and x["n"] not in da and len(x["n"]) > 2 for x in ia): return False
+    return fuzz.ratio("".join(x["n"] for x in ia), "".join(x["n"] for x in ib)) >= 70
+
+def confirmado(Ds, M, c, d):
+    """duas leituras ou mais viram a MESMA outra palavra no lugar do digitado (ex.: Salientam-se no lugar de Destacam-se)"""
+    v = []
+    for D, m in zip(Ds, M):
+        if c-1 in m and d in m and m[d] - m[c-1] == d - c + 1: v.append(tuple(x["n"] for x in D["A"][m[c-1]+1:m[d]]))
+    alvo = tuple(x["n"] for x in Ds[0]["B"][c:d])
+    return any(v.count(k) >= 2 and k != alvo for k in v)
+
 def juntar(caminhos):
     Ds = [ler(p) for p in caminhos]; D = Ds[0]; A, B = D["A"], D["B"]; M = [mapa(x) for x in Ds]
     notas = {k: (pg, " ".join(filter(None, (norma(w) for w in t.split()[1:])))) for k, (pg, t) in notas_inteiras(D).items()}
-    sai = []
+    sai = []; vocab = {x["n"] for x in B}
     for a, b, c, d in grupos(D):
         lim = range(max(0, c-1), min(len(B), d+1))
         if any(all(j in m for j in lim) and all(m[j+1] == m[j]+1 for j in lim[:-1]) for m in M): continue
+        if so_leitura_ruim(A[a:b], B[c:d], vocab) and not (d - c == b - a and confirmado(Ds, M, c, d)): continue
         falta = " ".join(x["n"] for x in A[a:b]); nota = None
         if b - a >= 6:
             for k, (pg, t) in notas.items():

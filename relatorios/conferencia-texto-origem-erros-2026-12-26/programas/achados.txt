@@ -1,0 +1,509 @@
+13	IMPRESSO	Gógias	Górgias
+13	acento	Hípias	Hipias
+20	pontuacao	justificar, por sua vez,	justificar por sua vez,
+20	TROCA	é mister retornar	é necessário retornar
+20	TROCA	É mister, assim	É preciso, assim
+20	FALTA	momento crucial que ela conheceu quando	momento crucial quando
+20	FALTA	aquêle instante em que	instante em que
+20	FALTA	sua fantástica ressonância	sua ressonância
+21	letra	através dos tempos	através dos tempo
+21	FALTA	de onde provêm inúmeras confusões, que tiveram um êxito tão maléfico no pensamento humano	de onde provêm as confusões no pensamento humano
+21	IMPRESSO	por que se realiza	porque se realiza
+22	pontuacao	ou seja:	ou seja,
+22	TROCA	algo de que as coisas são feitas	algo do que as coisas são feitas
+22	pontuacao	individual, na	individual na
+22	SENTIDO	Dar ao conceito de matéria outro sentido	Daí ao conceito de matéria outro sentido
+22	TROCA	tem de conter	tem que conter
+23	FALTA	que têm servido apenas para perturbar o sossego da humanidade, e provocar o surgimento de desesperados, tão abundantes em nossa época. É o que mostraremos a seguir.	(não está)
+23	pontuacao	conforme vemos	conforme, vemos
+23	pontuacao	Psicologia. É	Psicologia É
+24	FALTA	inúmeros grandes erros	inúmeros erros
+24	IMPRESSO	por que não podemos	porque não podemos
+25	pontuacao	são côres, que podem	são cores que podem
+25	NOTA	Estudamos em nosso «Tratado de Esquematologia»... conceitos. (no corpo do texto)	nota 2, no rodapé, sem "nosso"
+25	FALTA	com o phántasma	com phántasma
+26	FALTA	Poderá fazer piadinhas, fazer rir ignaros e insensatos, mas	(não está)
+26	TROCA	êsses filosofastros	esses “filósofos”
+26	TROCA	se a essência fôsse	se ela fosse
+26	pontuacao	(eidos),	(eidos,
+26	FALTA	elementar, essa verdade que	elementar, que
+26	FALTA	confusões aqui, quando	confusões, quando
+26	FALTA	erros que ainda permanecem, e hoje muito mais vivos que em outras épocas, em tôdas as mentes desprotegidas de maior acuidade mental.	(não está)
+27	FALTA	É mister fazer-se aqui uma série de distinções, cuja confusão gestou muitas outras.	(não está)
+27	pontuacao	têrmo mental, que	termo mental que
+27	TROCA	muitos filosofastros	muitos “filósofos”
+27	FALTA	E não lhes era difícil, depois, fazerem piadas e mais piadas, [...] mais à deficiência que à proficiência mental. (dois parágrafos)	(não está)
+28	TROCA	Lógica da compreensão	Lógica de compreensão
+28	NOTA	Temos aqui, nesta obra, de presumir que o leitor já se tenha familiarizado com a Lógica... definitivas. (parágrafo do corpo)	nota 3, no rodapé, começando por "Nesta obra presumimos"
+29	TROCA	sinonimicamente	sinonimamente
+29	TROCA	Façamos uma rápida análise do que é fundamental	Analisaremos o que é fundamental
+29	FALTA	tôda a sua tensão	toda sua tensão
+29	TROCA	Pela atenção, atende-se	Por esta atende-se
+30	pontuacao	não, porém,	não porém,
+30	acento	árvore	arvore
+30	letra	sintetizamo-los	sintetizamo-lo
+30	TROCA	sujeito de seu acto	sujeito do seu ato
+30	FALTA	ela flexiona-se outra vez (re) sôbre si, ela reflecte	flexiona-se outra vez (re) sobre si, reflete
+30	FALTA	quando ela considera	quando considera
+30	pontuacao	(espelhado); e	(espelhado), e
+30	IMPRESSO	deveassim	deve assim
+31	TROCA	sabem todos que é ela um composto	sabemos que é um composto
+31	FALTA	Mas a água revela-se	Mas revela-se
+31	pontuacao	ipsis si mesmo), porque	ipsis si mesmo) porque
+31	TROCA	Água é essa proporcionalidade	Ela é essa proporcionalidade
+31	TROCA	um logos, como a chamavam os pitagóricos, ou forma, como a chamavam Aristóteles	um logos, segundo os pitagóricos, ou forma para Aristóteles
+31	TROCA	sem isso a água não é	sem isso ela não é
+31	TROCA	há, na água, uma forma	há nela uma forma
+31	FALTA	não sabiam que ela era formada	não sabiam que era formada
+31	FALTA	Não sabiam isso, mas	mas
+31	SENTIDO	dizer com água	dizer como água
+31	SENTIDO	deixa de dizer realmente o que é, pois	deixa de dizer realmente o que, pois
+32	FALTA	desde Pitágoras até os nossos dias, todos	desde Pitágoras todos
+32	FALTA	Esses conceitos são	Esses são
+32	FALTA	e uma tal metafísica recebeu	e recebeu
+32	letra	metafisicismo	metaficismo
+32	FALTA	essa experiência não há	essa não há
+32	FALTA	houve, nem nunca teve lugar.	houve.
+32	letra	Nenhum metafisicista	Nenhuma metafisicista
+32	FALTA	Não há experiência nenhuma que possa provar tal coisa.	(não está)
+32	letra	debaixo do rigor	de baixo do rigor
+33	FALTA	Ora, as afirmações que acabamos de fazer não permanecerão apenas neste terreno, [...] pedrarias do mais alto valor. (parágrafo inteiro)	(não está)
+33	pontuacao	erros mas	erros, mas
+33	FALTA	cépticas, mananciais de grandes inverdades,	cépticas,
+33	FALTA	que têm servido para perturbar a marcha humana e impedir que o homem alcance uma posição superior, da qual com razão se orgulharia.	(não está)
+33	FALTA	Como se vê pelo exposto, o que	O que
+34	FALTA	Êle não procederá de outro modo, não viverá de outro modo, [...] a negar à abstracção todo e qualquer fundamento.	(não está)
+34	TROCA	que êle sabe pertencerem aos cavalos	que ele sabe, pertencerem ao cavalo
+34	FALTA	de segundo grau, sua fúria então é maior. Os números	de segundo grau, os números
+34	FALTA	nem ali, afirma.	nem ali.
+34	FALTA	Por acaso Pitágoras? Não é verdade. Por acaso Sócrates e Platão? Também é mentira. Ninguém disse tal coisa, porque nenhum	Por acaso Pitágoras, Sócrates e Platão? Nenhum
+34	FALTA	Tamanhas tolices jamais nenhum filósofo de valor proferiu. [...] da sua deficiente imaginação.	(não está)
+34	FALTA	O fundamento da matemática	O da matemática
+34	FALTA	ou ainda mais precisamente	ou mais precisamente
+34	FALTA	(pois há uma que é mórbida, doentia, a construída pelos seus inimigos, como veremos)	(não está)
+35	TROCA	A boa Metafísica	A Metafísica correta
+35	FALTA	Quereis agora um exemplo da má metafísica? Vamos dá-la.	Um exemplo da má metafísica?
+35	SENTIDO	que o mais possa vir do menos	o que mais possa vir do menos
+35	FALTA	Não vamos alinhar aqui tôdas as tolices que foram enunciadas, [...] verdades absolutas. (parágrafo inteiro)	(não está)
+35	FALTA	como há apenas uma Ciência Natural, que é apenas ciência natural,	(não está)
+36	FALTA	faremos oportunamente, depois	faremos depois
+36	letra	em que bases se pode estabelecer um pensamento	em que bases se podem estabelecer um pensamento
+36	FALTA	Alguns críticos da filosofia, e que buscam inùtilmente desmerecê-la, [...] o que já examinamos em nossos livros.	(não está)
+36	NOTA	todo e qualquer método da filosofia gira em tôrno da abstracção-concreção... abstractora. (corpo do texto)	nota 4, no rodapé
+36	TROCA	nos seus três graus. Chamam-se os três graus da abstracção, quanto à operação intelectual, os seguintes:	nos seus três graus da abstração. Quanto à operação intelectual são os seguintes:
+36	FALTA	é a precisão, como vimos.	é a precisão.
+36	FALTA	Por não haverem jamais estudado a teoria da abstracção, [...] tais senhores. Façamos algumas análises. (passa para a p. 37)	(não está)
+37	SENTIDO	espacial. Para êsses senhores, a corporeidade	espacial, a corporeidade
+37	FALTA	embora tal têrmo ruborize alguns “pensadores”,	(não está)
+37	FALTA	considerado, para tais senhores, só é	considerado, só é
+37	TROCA	Para tais pessoas, outro	Para eles, outro
+37	FALTA	E do alto da sua tolice, em	E, em
+37	FALTA	quer êles queiram quer não, quer êles teimem	quer queiram quer não, quer teimem
+37	pontuacao	nem medir, um	nem medir um
+37	FALTA	A Física, para escândalo dêsses “revenants” dos velhos erros, vai	A Física vai
+37	pontuacao	matéria, e	matéria e
+38	pontuacao	dimensionalidades, que	dimensionalidades que
+38	FALTA	Representam os defensores de tais idéias o elemento primário, de uma mediocridade espantosa [...] Nas próximas páginas trataremos dessa matéria. (dois parágrafos, o fim do capítulo)	(não está)
+39	TROCA	É o têrmo empregado de diversas maneiras, através	Foi empregado através
+39	SENTIDO	etc. Fala-se em “amigo verdadeiro”, em “ouro verdadeiro”, em oposição ao amigo falso	etc., em oposição ao amigo falso
+39	TROCA	Então quer dizer que há conformidade	Daí haver conformidade
+39	TROCA	Daí os antigos terem afirmado que a verdade	Para os antigos, a verdade
+39	pontuacao	fórmula latina:	fórmula latina
+40	TROCA	Há muitos que escreveram	Muitos escreveram
+40	pontuacao	analisar as razões	analisar, as razões
+40	FALTA	Vejamos primeiramente o que	Vejamos o que
+40	letra	ad aequalis	ad aedqualis
+40	pontuacao	assim, materialmente	assim,,materialmente
+40	letra	notas e propriedades	notas e propriedade
+40	FALTA	Ora, nós não conhecemos	Ora, não conhecemos
+40	pontuacao	verdadeiro. Uma	verdadeiro, Uma
+40	FALTA	em tôdas as notas	em todas notas
+41	FALTA	Ora, a falsidade	Ora, falsidade
+41	FALTA	E podemos provar que o é.	(não está)
+41	FALTA	Vejamos primeiramente quais	Vejamos quais
+41	TROCA	esta definição é a aceita	ela é aceita
+41	TROCA	Ora, tal definição é falha	Ora, ela é falha
+42	TROCA	Dizem os empiristas que só	Para os empiristas só
+42	pontuacao	verifica na	verifica, na
+42	TROCA	Dizem os pragmatistas que a verdade	Segundo os pragmatistas a verdade
+42	TROCA	modernos axiólogos	modernos axiológicos
+42	FALTA	e como poderão	como poderão
+42	FALTA	Examinemos seus principais argumentos.	(não está)
+42	TROCA	Argumentam os adversários do seguinte modo:	Segundo eles:
+42	TROCA	Mas esquecem	Mas esqueceram
+42	FALTA	apenas parcial, como já mostramos. Mas prosseguem afirmando que uma	apenas parcial e que uma
+43	SENTIDO	E quanto àquêles que afirmam	E quando àqueles que afirmam
+43	FALTA	Ademais, qualquer argumento	Qualquer argumento
+43	FALTA	Não compreender coisas tão comesinhas tem sido a causa de tantos erros.	(não está)
+43	FALTA	filósofos de fama mundial,	filósofos,
+43	FALTA	E o pior é que elas exercem uma influência muito grande em mentes desprevenidas.	(não está)
+43	pontuacao	porque, nêle	porque nele
+44	FALTA	Vejamos agora algumas distinções no referente à verdade lógica, e que são de grande importância para futuras análises.	(não está)
+44	pontuacao	segunda posição, que é a nossa,	segunda posição (que é a nossa)
+44	pontuacao	contém nenhuma	contém, nenhuma
+45	acento	eidético-noèticamente	eidético-noéticamente
+45	FALTA	alguns “conspícuos” filósofos, cujas obras e idéias são	alguns “filósofos”, cujas obras são
+45	FALTA	apreciados e afagados	apreciados
+45	pontuacao	na verdade, há	na verdade há
+45	NOTA	A finalidade não é esclarecer, mas confundir... dessa sociedade. (corpo do texto)	nota 5, no rodapé
+45	FALTA	eidética, como já mostramos em nossos livros, e neste ainda mostraremos oportunamente.	eidética.
+47	FALTA	uma filosofia de opinião, uma filosofia que se funda	uma filosofia de opinião, que se funda
+47	FALTA	Há, na Filosofia, os que	Há os que
+47	FALTA	A falta dêsse rigor na Filosofia, e	A falta desse rigor e
+47	TROCA	notórios filosofastros	muitos “filósofos”
+47	TROCA	e menos fundadas ainda, tornando	e pouco fundadas tornando
+47	FALTA	A humanidade adoece, assim, de erros. [...] inclusive até do aniquilamento humano.	(não está)
+47	FALTA	Por esta razão, mais do que em nenhuma outra, impõe-se, em nossa época, uma revisão	Por esta razão impõe-se uma revisão
+47	FALTA	essa revisão tem	essa tem
+47	FALTA	o imenso caudal	o caudal
+47	pontuacao	seleccionar, e, para isso	selecionar e, para isso
+47	TROCA	É mister examinar	É necessário examinar
+48	acento	denúncia	denuncia
+48	FALTA	Prossigamos, pois, na fundamentação dos principais pontos de partida.	(não está)
+48	pontuacao	“João possivelmente	”João possivelmente
+48	SENTIDO	o juízo: “João tem possibilidades de curar”	o juízo: “não tem possibilidades de curar”
+48	acento	É que, enquanto	E que, enquanto
+48	TROCA	é mister que se excluam	é preciso que se excluam
+49	letra	contingente	contigente
+49	pontuacao	um poderia ser	um, poderia ser
+49	letra	ou eram vibrações	ou era vibrações
+49	pontuacao	Fundamental, e nada mais	Fundamental e nada mais
+50	pontuacao	contradição, consistia	contradição consistia
+50	IMPRESSO	daqui há pouco	daqui a pouco
+50	letra	retirar-lhes	retirar-lhe
+51	FALTA	os mesmos sediços e claudicantes argumentos. Chegaremos, também, a êste ponto, de onde	os mesmos argumentos, de onde
+51	FALTA	quando ela assente	quando assente
+51	SENTIDO	não expressa bem o conceito de êrro. Há êrro quando	não expressa bem o seu conceito, há erro quando
+51	FALTA	A apreensão, como vimos, não	A apreensão não
+51	TROCA	Para respondê-las, nada melhor que demonstrar as afirmativas que fazemos. Na Psicologia	Expliquemos, na Psicologia
+47	SENTIDO	em vez do número das demonstrações. Encheu-se o ventre da humanidade de opiniões, suspeitas	em vez do número das demonstrações, opiniões, suspeitas
+51	pontuacao	inadequada, o que	inadequada; o que
+52	IMPRESSO	apenas a um órgãos	apenas a um órgão
+52	letra	sensível por acidente	sensível per acidente
+52	TROCA	como ao dizermos	como ao dizer
+52	acento	pertencer à árvore	pertencer à arvore
+52	NOTA	Não vamos aqui examinar o que cabe à Psicologia tratar... estudos filosóficos. (parágrafo do corpo)	nota 6, no rodapé
+52	FALTA	Surgem, aqui, diversos	Surgem diversos
+53	TROCA	Podemos citar Leibnitz, que afirmava	Leibnitz afirmava
+53	TROCA	Para êle, os corpos são compostos de mônadas. Estas mônadas são inextensas. Dêste modo, não	Assim os corpos são compostos de mônadas, inextensas, portanto não
+53	pontuacao	toma, essa	toma essa
+53	FALTA	Berkeley, por sua vez, também	Berkeley também
+53	FALTA	Por isso, sua posição	Sua posição
+53	SENTIDO	em nós. Da mesma posição pertenciam: Locke, que afirmava que o que percebemos	em nós, na mesma posição: Locke, que o que percebemos
+53	SENTIDO	Malenbranche, que afirmava que eram	Malechanche, que eram
+53	FALTA	e uma coorte de inúmeros filósofos idealistas, que defendem também idéias como tais.	inúmeros filósofos idealistas.
+53	TROCA	extensos. Nesta posição, está o realismo	extensos, como o realismo
+53	TROCA	nenhuma dúvida põe	nenhuma dúvida pôs
+54	TROCA	há a do realismo crítico	há o realismo crítico
+54	FALTA	dos nossos esquemas	dos esquemas
+54	FALTA	da imagem que delas temos, etc.	da imagem que temos, etc
+54	FALTA	apreensões, como vimos, pois	apreensões, pois
+55	SENTIDO	É êste sem dúvida o ponto fundamental de onde partem	O ponto fundamental de onde partem (a frase fica sem verbo)
+55	FALTA	É da experiência de todos nós, em tôda a nossa vida teórica e prática, na vida intelectual, na dos negócios, como na do trabalho, que usamos constantemente conceitos	É da experiência em nossa vida teórica e prática, intelectual, etc., constante o uso de conceitos
+55	FALTA	a comunicação entre os sêres humanos e também seria impossível ter construído o grande edifício dos conhecimentos	a comunicação e a construção dos conhecimentos
+55	TROCA	Salientam-se quatro problemas que surgem do exame	Destacam-se quatro problemas no exame
+55	FALTA	O primeiro problema é	O primeiro é
+55	TROCA	Respondendo a êste problema	Respondendo a ele
+55	FALTA	O segundo grande problema é	O segundo é
+55	TROCA	Em resposta a tais problemas	Em resposta a elas
+56	letra	quo concipitur	quo concipiter
+56	TROCA	mente. Nossa mente responde	mente, que responde
+56	NOTA	Esta pergunta, estabelecida pelos escolásticos, parte da apreciação daquelas distinções. (corpo do texto)	nota 7, no rodapé
+56	FALTA	tais como o cepticismo	como o cepticismo
+56	FALTA	etc., tôdas partem	etc., partem
+56	FALTA	E afirmamos mais:	E mais:
+57	letra	(in causando)	(incausando)
+57	pontuacao	(in significando), quando	(in significando) quando
+57	letra	p. ex.	por. ex.
+57	IMPRESSO	reune	reúne
+57	TROCA	equivocamente tomada	equivocadamente tomada
+58	IMPRESSO	de segundo intenção	de segunda intenção
+58	pontuacao	natureza, e distinção	natureza e distinção
+58	TROCA	directo e reflexo	direto e reflexivo
+58	pontuacao	cavalo tomado	cavalo, tomado
+59	pontuacao	(in essendo), um	(in essendo, um
+59	SENTIDO	demonstrações, que foram manejadas através dos tempos, e que poderemos sintetizar a seguir	demonstrações que sintetizados a seguir
+59	FALTA	ao leitor bem intencionado o meio	ao leitor, o meio
+59	FALTA	a grande enxurrada	a enxurrada
+59	letra	filosofastros	“filosofratos”
+59	pontuacao	para nós... etc.	para nós,,, etc.
+59	FALTA	Como queremos fazer realmente Filosofia, e especular	Como queremos especular
+59	FALTA	não devemos, portanto, nos afastar	não devemos nos afastar
+59	FALTA	analogante, que encontramos exposta em parte	analogante exposta (em parte)
+60	FALTA	gôta d'água, e naquela mais distante, e em tôdas	gota d'água, e em todas
+60	TROCA	nesta gôta	nessa gota
+60	FALTA	que, como vimos, não	que não
+61	FALTA	que especialmente se dedicaram	que se dedicaram
+61	SENTIDO	que é realíssimo segundo o que representa	que é realismo segundo o que representa
+61	FALTA	Defenderam essa posição, na Filosofia, Heráclito	Defenderam essa posição Heráclito
+61	pontuacao	neo-positivistas etc.	neo-positivistas, etc.
+62	pontuacao	fugaz, porém um tanto unitária	fugaz, porém, um tanto unitária
+63	FALTA	um saber e até a ciência que dispomos	um saber e até a ciência
+63	TROCA	Dizem alguns que um triângulo	Para alguns, um triângulo
+63	pontuacao	esquemas, o que aliás comprova que o pode a nossa experiência,	esquemas (o que aliás comprova que o pode a nossa experiência)
+64	TROCA	Repugnaria, sim, responde-se, se quiséssemos considerá-lo existente, não repugnaria, porém, um triângulo concebido	Repugna-se, sim, se quiséssemos considera-lo existente, não, porém, um triângulo concebido
+64	FALTA	são mais ou menos desse quilate, e	
+64	FALTA	para onde tendem os que conspiram contra o bem da humanidade em defesa apenas de seus escusos interesses. Volveremos ainda a esta denúncia.	
+65	NOTA	Entre os conceptualistas, podemos salientar, de certo modo, os estóicos (...) e muitos existencialistas.	nota 8
+65	FALTA	e mais próximos a nós (antes de Kant)	
+65	pontuacao	a parte rei, aquelas notas	a parte rei aquelas notas
+66	TROCA	Estabelecem os realistas exagerados (...) que os conceitos universais	Para os realistas exagerados (...) os conceitos universais
+66	FALTA	muitos (filósofos)	
+66	FALTA	européia, temos	
+66	FALTA	que abalou a Idade Média	
+66	FALTA	que estudamos em nosso "Teoria do Conhecimento"	
+66	FALTA	a seguinte (cuja tese é a seguinte)	
+66	acento	semelhante a de outros	semelhante à de outros
+66	pontuacao	intrínseca, na linguagem pitagórico-platônica, uma forma, na linguagem aristotélica	intrínseca; na linguagem pitagórico-platônica, uma forma; na linguagem aristotélica
+67	TROCA	argumentando do seguinte modo:	argumentando que:
+67	FALTA	Lossada chega a afirmar que tal teoria não passaria de um delírio.	
+67	TROCA	Ora, tal seria absurdo, porque	Ora, é um absurdo porque
+68	pontuacao	universal. Ora	universal, Ora
+68	SENTIDO	se identificam com as coisas, têm estas caracteres divinos	se identificam com as coisas, têm estes caracteres divinos
+68	FALTA	então (afirmam então)	
+68	NOTA	Não vamos expor aqui o que julgamos da doutrina platônica (...)	nota 9
+68	FALTA	de nossa atitude já (...) e é acrescida de novos argumentos na obra comentada que escrevemos sobre os seus diálogos	
+68	TROCA	Da maneira como a doutrina	De maneira como a doutrina
+69	TROCA	Bastaria que meditássemos sobre o seguinte:	Vejamos:
+69	TROCA	os atributos de distinção	os atributos da distinção
+69	TROCA	o que Platão de modo algum desejava afirmar	o que de modo algum ele desejava afirmar
+69	FALTA	dotado do talento que tinha	
+69	IMPRESSO	uma multiplicidade físicas	uma multiplicidade física
+69	FALTA	Como não nos é possível neste livro discutir tal tema, deixamos a discussão para os lugares convenientes, conservando apenas	
+69	FALTA	que (...) o seguinte	
+69	TROCA	no seguimento desta obra	nos capítulos seguintes
+70	FALTA	Vamos a um exemplo bem singelo, e um tanto rude, mas suficientemente cristalino para mostrar em que se funda o realismo, tomado em sua generalidade.	
+70	IMPRESSO	temos as mãos uma balança	temos às mãos uma balança
+70	TROCA	com seus dois pratos	com dois pratos
+70	FALTA	diversos (sacos de papel)	
+70	letra	todos têm um quilo	todo têm um quilo
+70	pontuacao	noutro, açúcar num terceiro, feijão num quarto	noutro, açúcar, num terceiro, feijão, num quarto
+71	acento	das coisas, que têm um quilo	das coisas, que tem um quilo
+72	FALTA	simplesmente (é simplesmente de estarrecer)	
+73	FALTA	do alto de cátedras	
+73	letra	Mas se não houvesse homens	Mas senão houvesse homens
+73	letra	Ela não é alguma coisa	Ela não é algum coisa
+73	SENTIDO	é coeterna com ele, sempre foi, sempre é, e sempre será	é coeterna com ele, sempre, sempre é, e sempre será
+74	TROCA	se dá independentemente das coisas	se dá independente das coisas
+74	NOTA	Aqueles que gostam de ridicularizar tais idéias (...)	nota 10
+74	FALTA	não com berros, nem com apelos à loucura, ou à ignorância, ou com argumentos apenas, mas	
+74	FALTA	Do contrário, é preferível que se calem, e deixem de continuar perturbando a mente dos inadvertidos, inoculando-lhes os erros e as desconfianças, que tantos males têm feito à humanidade.	
+74	letra	bem como distinguimos, claramente	bem como distinguirmos, claramente
+74	letra	fáctico-noéticas	fáctivo-noéticas
+74	TROCA	não da singularidade	não a da singularidade
+75	SENTIDO	como uma pedra à beira da estrada	como uma pedra à beira da entrada
+75	TROCA	atividade abstratora	atividade abstrativa
+75	FALTA	Naturalmente, aqueles que têm o intuito de reduzir o homem a uma coisa, de desmerecê-lo em seu valor, afagam com entusiasmo tais concepções, que explicam o mais pelo menos, o superior pelo inferior, etc.	
+75	pontuacao	atitude passiva da mente	atitude passiva, da mente
+76	letra	se interseccionam	se intereccionam
+76	FALTA	Depois dessa longa explanação,	
+76	acento	eidético	eidetico
+77	FALTA	adversários (Entre esses adversários)	
+77	SENTIDO	e skeptikoi chamavam as questões	e skeptikoi as questões
+77	TROCA	cepticismo foi o nome que se deu à sua posição	cepticismo o nome da sua posição
+77	TROCA	Na História da Filosofia, tomaram essa posição os eleáticos,	Posição tomada pelos eleáticos,
+77	FALTA	que eram (por eles negado)	
+77	TROCA	Protágoras afirmava que todo nosso	Para Protágoras todo o nosso
+77	FALTA	assim (e assim também Hípias)	
+78	TROCA	Esses cépticos gregos tiveram	Eles tiveram
+78	SENTIDO	Enesidemo até o grande codificador do cepticismo, que foi Sextus Empiricus	Enesidemos e o grande codificador do cepticismo, Sextus Empiricus
+78	letra	Bayle	Baylke
+78	TROCA	E o próprio cepticismo universal seria	E este seria
+78	FALTA	como vimos	
+78	FALTA	Contudo (...) a seguir	
+78	FALTA	em todos os tempos	
+78	FALTA	Alegam uns que	
+78	FALTA	simples (A resposta é simples)	
+78	FALTA	exclamam	
+78	FALTA	responde-se (mas por acidente, responde-se)	
+79	TROCA	Concordaram os relativistas com	Os relativistas concordaram com
+79	TROCA	Muitos são os filósofos desde os gregos que seguem	Muitos filósofos, desde os gregos, seguem
+79	IMPRESSO	em nosso dias	em nossos dias
+79	TROCA	psicologismo específico, tese que encontraremos	psicologismo específico e que encontraremos
+79	TROCA	Ribot e tantos outros	Ribot dentre inúmeros outros
+79	TROCA	pode ser compendiado da seguinte forma: todo	é que todo
+80	TROCA	Este pensamento vêmo-lo também em Spengler	Este pensamento está em Spengler
+80	SENTIDO	Partindo, também, do relativismo, temos	Portanto, também, do relativismo, temos
+80	NOTA	Ademais podemos incluir ainda Schleiermacher (...)	nota 11
+81	SENTIDO	não consistiam apenas em seres relativos a nós	não consistiam apenas em séries relativos a nós
+81	TROCA	A outra afirmação de que todo conhecimento	Outros argumentos: 1º) de que todo conhecimento
+81	TROCA	Alegam ainda que nosso modo	2º) que o nosso modo
+81	TROCA	Outra alegação é que nosso intelecto	3º) que o nosso intelecto
+81	FALTA	responde-se (Realmente, responde-se, explica)	
+82	acento	não à formal	não a formal
+82	FALTA	tremendos (nota: muitos erros tremendos no filosofar)	
+83	SOBRA	Os antigos não consideravam	Os filósofos antigos não consideravam
+83	FALTA	nosso (construções do nosso espírito)	
+83	TROCA	por nímias diferenças	por pequenas diferenças
+83	FALTA	estabelecer (Não é possível estabelecer um quadro)	
+83	TROCA	É uma posição universalista	É a posição universalista
+84	letra	acosmístico	acosmítico
+84	pontuacao	Berkeley. É uma	Berkeley, É uma
+84	TROCA	Esta afirma que	Ela afirma que
+84	SENTIDO	ser é o percebido, é o lema dessa posição	ser é o percebido, e o tema dessa posição
+84	TROCA	que merecem ser reparadas, salientadas	que devem ser salientadas
+85	SENTIDO	Ademais, o idealista diz que não há conformidade alguma	Não há conformidade alguma
+85	letra	Mas a resposta não se faz esperar	Mas a respostas não se faz esperar
+86	FALTA	Para ter a idéia do fogo não precisamos ter em combustão nem em brasas a nossa mente.	
+86	FALTA	simplesmente deplorável e de causar dó	
+86	TROCA	uma intencionalidade daquela	uma intencionalidade naquela
+86	TROCA	argumentou do seguinte modo, o ente	argumentou que o ente
+86	pontuacao	em ato ignorado; ora	em ato ignorado, ora
+86	NOTA	Em nossos "Filosofia Concreta" e em "As três Críticas de Kant" analisamos a sua obra (...) erros lógicos	nota 13
+86	FALTA	que qualquer estudante de certo critério evitaria. Contudo, esses erros fizeram praça de verdades incontrastáveis, e avassalaram de gozo a muitos pseudo-filósofos, que se extasiaram de prazer ante seus postulados, que aceitaram sem exame, e consideraram até como algo definitivo para todo o sempre.	
+87	TROCA	das quais damos algumas, que passamos a enumerar:	e eis algumas:
+88	TROCA	despenhou muitos no niilismo	muitos empurrou no niilismo
+88	FALTA	Estes foram os frutos da árvore kantiana.	
+88	TROCA	toda a sua pujança de ser	toda a sua pujança no ser
+88	FALTA	o sr. (Kant), duas vezes	
+89	TROCA	no assentimento ou no dissentimento	no assentimento ou no não assentimento
+89	TROCA	valores marcantemente humanos	valores marcadamente humanos
+90	letra	na demonstração rigorosa, a demonstração apodítica	na demonstração rigorosa, a de demonstração apodítica
+90	letra	asserção (...) fundamentalmente eivada	asserção (...) fundamentalmente eivado
+91	NOTA	Mostramos, porém, em Filosofia Concreta e em nossas obras (...) como o é a Filosofia Concreta.	nota 14
+91	letra	através do método	através do métodos
+92	FALTA	É o que veremos no capítulo seguinte.	
+93	SENTIDO	se modificava, referia-se o autor de "Decadência do Ocidente", sem dúvida a verdades materiais, não, porém, a verdades formais	se modificava, sem dúvida a verdades materiais, não, porém, as verdades formais
+93	FALTA	ele (como ele julgava)	
+93	TROCA	para certos gregos	para alguns gregos
+94	pontuacao	contraditórios. Só se alcança	contraditórios Só se alcança
+94	FALTA	Mas, precisamente, é aí que está o seu motivo de orgulho.	
+95	FALTA	Temos falado muito em necessidade, e é mister clarear tal termo.	
+95	letra	É mister que se distinga, porém, quando	Porém e preciso que se distinga quando
+96	letra	produto de uma intencionalidade	produto da uma intencionalidade
+97	TROCA	jamais erraremos se	jamais erramos se
+97	maiuscula	a Ciência tem meios	a ciência tem meios
+97	FALTA	Examinemos agora a experiência e os seus fundamentos.	
+98	letra	(meio quod, o que)	(meio quid, o que)
+98	SENTIDO	o ar é um meio quo para ouvir; meio quod a fonte	o ar é um meio que para ouvir, meio quod a fonte
+98	TROCA	Tanto a experiência interna como a externa são	Tanto uma como a outra são
+98	FALTA	Passemos, pois, a analisar a experiência.	
+98	TROCA	Este termo etimologicamente vem de cum-scientia, notícia da notícia, cognição da cognição.	(etimologicamente, vem de cum-scientia, notícia da notícia, cognição da cognição).
+99	TROCA	como nos salienta Aristóteles	como observara Aristóteles
+100	FALTA	e outras parecidas, tão de sabor literário, mas inequivocamente ingênuo.	
+100	FALTA	também (também Kant)	
+100	FALTA	transformados em ilusões nossas,	
+100	FALTA	Ora, (já demonstramos)	
+100	TROCA	Sem a consciência não haveria	Sem ela não haveria
+100	FALTA	a consciência (que a consciência é a causa)	
+100	TROCA	Resta-nos agora examinar o fundamento	Examinemos o fundamento
+101	TROCA	Esse adágio empirista foi aceito pelos escolásticos	Adágio empirista aceito também pelos escolásticos
+101	FALTA	como estudamos no "Tratado de Esquematologia"	
+101	FALTA	como o demonstramos naquela obra. Na "Psicologia",	
+101	FALTA	como se estuda na Psicologia	
+101	FALTA	ela (que ela é perceptiva)	
+102	IMPRESSO	cognocitivos	cognoscitivos
+102	FALTA	nós (na verdade nós não vemos); eles (como eles se apresentam); nós (que nós chamamos)	
+102	TROCA	várias são as posições	são várias as posições
+102	FALTA	Assim (Assim Leibnitz)	
+102	pontuacao	corpos distâncias, movimento	corpos/distâncias, movimento
+103	TROCA	a do fenômeno, puramente subjetiva	a do fenômeno, puramente subjetivo
+103	FALTA	antigos e alguns recentes (Muitos escolásticos antigos e alguns recentes)	
+103	TROCA	Afirmam alguns escolásticos que, pela intuição, temos	Para alguns escolásticos é pela intuição que temos
+103	letra	não podemos negar-lhes sua existência	não podemos negar-lhe sua existência
+103	FALTA	verdadeiramente (aporias verdadeiramente insolúveis)	
+103	letra	Atribuir a Deus o papel de um mistificador, está em contradição	Atribuir a Deus o papel de um mistificador estão em contradição
+103	FALTA	nós (como nós os sentimos; que nós não conhecemos; Se nós nos fundássemos)	
+103	FALTA	atuais (dos atuais conhecimentos)	
+104	FALTA	nos (que nos permite)	
+104	FALTA	e a absurdos clamorosos	
+104	FALTA	ele (que ele faz desse mesmo mundo)	
+104	FALTA	maiores (maiores elementos probativos)	
+105	NOTA	Ora, este é um tema de Esquematologia, e é nessa disciplina que tem de ser estudado.	nota 15
+105	FALTA	Para as finalidades desta obra,	
+105	FALTA	E não uma mera alucinação	
+105	TROCA	experiência, que era o que desejávamos provar, contra	experiência (o que desejávamos provar) contra
+105	FALTA	humana (a confusão humana)	
+106	FALTA	Demos, nas páginas que antecederam, a etiologia de grandes erros, que são causa de grandes confusões modernas.	
+106	FALTA	grandes (as grandes causas)	
+106	letra	homenagens de virtude	homenagem de virtude
+106	FALTA	Esse espetáculo ultrapassa ao ridículo e beirou ao trágico, mas no trágico tombou totalmente, porque muitas lágrimas e muito sangue foram derramados devido à intolerância dos fariseus, dos débeis, dos deficientes, que, de posse do kratos social, exerceram, afinal, toda a brutalidade de sua força sobre os mais fracos, sobre os que discordavam de seus erros, e mancharam a história da humanidade com o sangue de inocentes	
+106	TROCA	Um preconceito, que além de estulto é mais que deplorável, é acintoso até, levou	Um preconceito que é deplorável levou
+106	FALTA	Estas são um preconceito sombrio, uma sombra de tolice a pairar na mente desses pobres corifeus da estultície humana. (acaba na página 107)	
+107	FALTA	Estas são um preconceito sombrio (...) corifeus da estultície humana. (começa na página 106)	
+107	TROCA	Julgam muitos que a escolástica	Para muitos a escolástica
+107	TROCA	Ora, os modernos pertencem à nossa época	Estes pertencem à nossa época
+107	FALTA	estulto (desse preconceito estulto)	
+107	FALTA	tenebroso (um silêncio tenebroso)	
+107	TROCA	pelos filosofastros da atualidade	pelos "filósofos da atualidade"
+107	FALTA	É preciso ter um tremendo domínio de si mesmo para não se perder a calma e deixar-se dominar pela ira, ao assistir essas descabeladas afirmações.	
+108	FALTA	todo o pechisbeque, e por que não dizer	
+108	FALTA	antigos produtos da deficiência mental	
+108	FALTA	do pobre do sr. (Voltaire)	
+108	TROCA	Mas era mister ainda mais:	Ainda mais:
+108	FALTA	Esse processo é tão extraordinariamente repleto de acontecimentos de monta, que um dia, se tivermos tempo, iremos fazer um exame cronológico das idéias destrutivas, das idéias que se afastam da filosofia positiva. Veríamos que atacado um ponto, e como este não era suficiente para pôr abaixo o monumento cristão, atacava-se a sua raiz, e depois, as raízes das raízes, até chegar-se, como se chegou, ao ficcionalismo, ao niilismo, ao desesperismo moderno, à afirmação desenfreada da negação total do cepticismo totalitário e absolutista, ou, quando muito, dum agnosticismo com aparências de prudência, mas, na verdade, produto de uma covardia encoberta.	
+108	FALTA	expressivo (Um exemplo expressivo)	
+109	letra	é pôr em existência, é tornar efetivo	é pôr em existência, e tornar efetivo
+109	FALTA	bem como mais sábio e mais seguro	
+110	FALTA	Ali estava a tolice e aqui já a calúnia. Mas juntou-se ainda mais: juntou-se a estultície.	
+111	TROCA	Esses senhores, como Hume, como Kant, que tornaram causa e efeito apenas categorias	Hume e Kant tornaram causa e efeito apenas categorias
+111	FALTA	Renan e muitos outros, que encheriam páginas e páginas, se aqui fôssemos alinhar seus nomes, fizeram a delícia de muitos deficientes.	
+111	FALTA	um (por um Bertrand Russel); como declarou; tantos (e outros tantos)	
+111	NOTA	se o tempo nos for dado, faremos um relato das peripécias (...) abstratistas e negativistas.	nota 16
+111	FALTA	Já dissemos acima que um dia,	
+111	SENTIDO	mas houve, e sobretudo, deficiência no conhecimento	mas houve e, sobretudo, deficiência no conhecimento
+112	FALTA	Houve, sim, muita ignorância aliada a uma auto-suficiência, muita improvisação, como se séculos e séculos de cuidadosa e percuciente análise pudessem ser substituídos por uma inspiração de origem duvidosa. Houve filósofos que não se pejavam de fazer afirmações ingênuas, porque nem de leve suspeitavam da sua ingenuidade; houve insensatez que se considerou o auge do conhecimento, e houve "sumidades" improvisadas, que se julgavam o arauto do saber e juízes supremos do conhecimento.	
+112	TROCA	Mas, também, é mister que se diga, houve	Mas houve
+112	SENTIDO	Alcalá de Henares	Alcalá de Benares
+112	FALTA	com aqueles nomes que pontilham de glória a filosofia de todos os tempos, como foram	
+112	SOBRA	os grandes árabes	os grandes filósofos árabes
+112	FALTA	grandes (dos grandes mestres escolásticos; os grandes livros)	
+112	letra	E até hoje	:E até hoje
+112	NOTA	Quem escreve estas linhas viajou a Europa à procura de textos (...) leitores para tais obras. (acaba na página 113)	nota 17
+112	TROCA	Quem escreve estas linhas	Quem escreveu estas linhas
+113	NOTA	Quem escreve estas linhas (...) leitores para tais obras. (começa na página 112)	nota 17
+113	SOBRA	de Scot, de Suarez	de Duns Scot, de Suarez
+113	FALTA	até (nem até de Aristóteles); tantos (de tantos outros)	
+113	letra	percuciente análise	percucientes análise
+114	TROCA	sobretudo nos setores da filosofia prática	sobretudo no campo da filosofia prática
+114	FALTA	Pode-se argumentar em defesa de um político peculatário, como muitos o fazem. Temos o exemplo de um homem, que com os bens públicos multiplicou, extraordinariamente, os seus haveres (...) Tais argumentos podem impressionar a beócios, e serem aplaudidos por mal intencionados. (acaba na página 115)	
+115	FALTA	(...) ele pretendia atingir eram os que interessavam ao bem público. Tais argumentos podem impressionar a beócios, e serem aplaudidos por mal intencionados. (começa na página 114)	
+115	TROCA	as argumentações conhecidas. Poderíamos aqui dar exemplos sem fim, porque estão dispersos nas obras de muitos "filósofos". Vejamos estes: a inteligência	as argumentações conhecidas, dispersas nas obras de inúmeros "filósofos". A inteligência
+115	TROCA	Vamos a um exemplo de demonstração	Exemplo de demonstração
+115	TROCA	alguém estabeleça a seguinte tese:	alguém estabelece:
+115	SENTIDO	Já a tese se complicaria terrivelmente	Ela se complicaria terrivelmente
+115	FALTA	ele (Também diria ele que não)	
+116	TROCA	Resta agora saber, para traçar os primeiros esboços, que o materialista entende por matéria.	O que o materialista entende por matéria?
+116	FALTA	esgrimida (uma palavra, esgrimida para dizer)	
+116	IMPRESSO	o que é e macto tem uma forma	o que é em ato tem uma forma
+117	TROCA	dois termos de onde principiaria a matéria	dois termos de onde principia a matéria
+117	TROCA	será o possível de ser efetivado	será o possível do ser efetivado
+117	FALTA	Ora, tal conclusão seria de arrasar de pavor um materialista.	
+118	FALTA	Poderíamos ainda levar avante o exame do materialismo, usando, por exemplo, o método analítico e o sintético da Lógica, que expusemos em nossos "Métodos Lógicos e Dialécticos", mas seria repetir aqui o que já fizemos naquela obra.	
+118	FALTA	isso, sim, (Podemos, isso, sim, apenas)	
+118	IMPRESSO	Se nada sabe, porque afirma	Se nada sabe, por que afirma
+119	IMPRESSO	aceita apenas por aquele que não podem conceber	aceita apenas por aqueles que não podem conceber
+119	FALTA	em tempo algum,	
+119	NOTA	Em nossas obras "Métodos Lógicos e Dialécticos", e em "Filosofias da Afirmação e da Negação" (...) através de diálogos.	nota 18
+120	FALTA	COLHEITA DE ERROS FAMOSOS (no título do capítulo)	
+120	NOTA	Aqueles modernos, copiando posições já superadas (...) conhecimento humano.	nota 19
+120	TROCA	uma deficiência e uma estultície	uma deficiência e uma estultice
+120	FALTA	grandes erros (origem de outros grandes erros)	
+120	TROCA	precisamos agora apresentar os grandes erros	procuramos apresentar os grandes erros
+121	FALTA	Rememoradas as razões já apresentadas, pode facilmente o leitor verificar que as demonstrações, que iremos fazer a seguir, são suficientes para justificar, com o necessário rigor apodítico, as nossas teses.	
+121	letra	de todos os universais	de todos universais
+121	TROCA	Para muitos, é apenas um conceito	Para outros é apenas um conceito
+121	SENTIDO	ens ut sic	ens ut si
+122	TROCA	Quanto àqueles tolos que dizem	Quanto aos que dizem
+122	FALTA	É de causar dó notarem-se filósofos, que gozam de certo renome, fazerem afirmações dessa espécie. É de causar dó porque tais afirmativas depõem contra a inteligência humana, o que é sempre de deplorar.	
+122	FALTA	(nota do impresso) Um professor universitário de filosofia teve em aula a seguinte explicação sobre o ser, em resposta aos alunos: «Sobre o ser, a única coisa que sei é que é uma companhia de transportes (SER = Serviços de Entregas Rápidas).	
+122	SOBRA		um possível. Se em ato, é apto para existir; se em potência, (repetido duas vezes seguidas)
+123	IMPRESSO	comprensão	compreensão
+123	acento	equivale	eqüivale
+124	TROCA	SÃO AS ESSÊNCIAS COGNOSCÍVEIS?	A ESSÊNCIA: SÃO ELAS COGNOSCÍVEIS?
+124	acento	É o pelo qual uma coisa	È o pelo qual uma coisa
+124	letra	algo que as distingue (qüididativamente)	algo que as distingue (quiditivamente)
+124	SENTIDO	esse quid é algo pelo qual é o que é	esse quid é algo pelo é o que é
+124	FALTA	agora (Resta agora saber)	
+125	TROCA	Apresenta a essência as seguintes propriedades	Apresenta ela as seguintes propriedades
+125	pontuacao	chamam natureza, que é	chamam natureza que é
+126	TROCA	quando é a que realmente pode ser	quando é o que realmente pode ser
+126	IMPRESSO	Alguns comentários impõe-se aqui	Alguns comentários impõem-se aqui
+126	FALTA	Há muitos autores modernos que ridicularizam tais termos. Mas observe-se que costumam confundi-los com as caricaturas que constroem. Há autores marxistas, para exemplificar, que riem quando se fala em natureza humana, e proclamam, auto-suficientemente, que ela não existe. O ser humano, para eles, deve ser um troço qualquer, e não um ser possuidor de uma natureza própria. Mas se pensarem um pouco sobre	
+126	TROCA	o termo natureza, verão que natura, do latim nascor	O termo natureza vem de natura, do latim nascor
+126	SENTIDO	suas operações serão proporcionadas a ela	suas operações serão proporcionadas a ele
+127	FALTA	É apenas isso que dizem os filósofos positivos e os concretos; o resto é construção alucinatória de pseudos filósofos, que agridem apenas uma fantasmagoria, que a sua imaginação doentia e fraca construiu. Podemos agora examinar o que se disse através dos tempos sobre a cognoscibilidade da essência. É curial que não iremos aqui alinhar tudo quanto se disse, mas o que se disse apenas com algum nexo, em suas linhas gerais, pois há aqui inúmeros erros, que têm sido a causa de muitos outros.	
+127	SENTIDO	as essências separadas dos entes que delas participam	as essências separadas dos entes que deles participam
+127	TROCA	Seguem-nos os positivistas	seguidos pelos positivistas
+127	acento	sem negá-las	sem nega-las
+127	SENTIDO	o que pelo qual uma coisa é o que ela é	o que pelo qual uma coisa é o que ele é

@@ -5,7 +5,7 @@ Ordem: `relatorios/conferencia-texto-origem-erros-2026-12-26/ORDEM.md` (D-1175).
 ## Situação
 
 1. A estrutura dos dois: FEITO (tabela abaixo).
-2. O texto, página por página: a fazer.
+2. O texto, página por página: feito até a folha 56 (p. 127); as diferenças estão em `programas/achados.txt`. Falta da folha 57 à 99.
 3. A diagramação do digitado: a fazer.
 4. O relatório `texto-igual`: a fazer.
 

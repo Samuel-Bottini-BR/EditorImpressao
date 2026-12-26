@@ -21,10 +21,11 @@ def pequenas(caminhos):
         ls = [D["A"][m[j]] for D, m in zip(Ds, Ms) if j in m]
         if not ls: continue
         lb = letras(b["t"]); a = Ds[0]["A"][Ms[0][j]] if j in Ms[0] else ls[0]
-        if all(letras(x["t"]) != lb for x in ls):
+        iguais = lambda f: len(ls) >= 3 and collections.Counter(f(x) for x in ls).most_common(1)[0][1] >= 3    # as leituras concordam entre si
+        if all(letras(x["t"]) != lb for x in ls) and iguais(lambda x: letras(x["t"])):
             if any(antiga(letras(x["t"]).lower(), lb.lower()) for x in ls): conta["antiga"] += 1
             else: sai.append((j, a, b, "letra"))
-        if all(pontos(x["bruto"]) != pontos(b["bruto"]) for x in ls): sai.append((j, a, b, "ponto"))
+        if all(pontos(x["bruto"]) != pontos(b["bruto"]) for x in ls) and iguais(lambda x: pontos(x["bruto"])): sai.append((j, a, b, "ponto"))
     return Ds[0], sai, conta
 
 if __name__ == "__main__":
