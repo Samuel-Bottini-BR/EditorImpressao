@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 em andamento: olhadas as páginas 1 a 150 de 223.
+Item 1 em andamento: olhadas as páginas 1 a 200 de 223.
 
 ## Plano (copiado da ordem)
 
@@ -205,3 +205,53 @@ scan; não conto.
 - 148 (152) com subtítulo Espírito paleotécnico: certa
 - 149 (153): certa, endireitada
 - 150 (154): certa
+- 151 (155) com subtítulo O mêdo ao grandioso: certa, endireitada
+- 152 (156) com asteriscos: certa
+- 153 (157) com subtítulo: certa, bem endireitada
+- 154 (158): certa
+- 155 (159) curta: certa, endireitada; o cabeçalho 4 mm acima do da página da frente (no scan já era 2 mm acima)
+- 156 (160) em branco: ERRO, menor que as outras (13,3 x 18,9 cm); no scan também é vazia
+- 157 (161) abertura, Análise geral de nossa economia: certa
+- 158 (162): certa
+- 159 (163): certa
+- 160 (164): certa
+- 161 (165): certa
+- 162 (166): certa; letra um pouco falhada, do scan
+- 163 (167): certa, endireitada
+- 164 (168): certa, bem endireitada
+- 165 (169): certa
+- 166 (170) com subtítulo O momento que passa: certa, bem endireitada
+- 167 (171): certa; letra um pouco falhada, do scan
+- 168 (172): certa
+- 169 (173): certa, bem endireitada
+- 170 (174): certa
+- 171 (175): certa, bem endireitada
+- 172 (176): certa
+- 173 (177): certa, bem endireitada
+- 174 (178): certa; a linha "váveis." repetida já é do livro impresso
+- 175 (179): certa
+- 176 (180): certa
+- 177 (181): certa; letra um pouco falhada, do scan
+- 178 (182): certa
+- 179 (183): certa
+- 180 (184): certa; letra falhada, do scan
+- 181 (185): certa
+- 182 (186): certa; pinta do scan ao lado da lista
+- 183 (187): certa, bem endireitada; letra um pouco falhada, do scan
+- 184 (188) quase cheia: certa; pinta do scan ao lado do texto
+- 185 (189) abertura, Formas cooperacionais: certa, endireitada
+- 186 (190): certa, endireitada
+- 187 (191): certa
+- 188 (192) com subtítulo Para finalizar: certa
+- 189 (193) curta: certa, o cabeçalho na altura das outras
+- 190 (194) em branco: certa, do tamanho das outras; no scan também é vazia, só a sombra
+- 191 (195) abertura, As positividades dos ciclos culturais: certa
+- 192 (196) com listas: certa, as linhas curtas todas
+- 193 (197): certa; fim de várias linhas falhado (sem o hífen), do scan; pinta do scan no pé
+- 194 (198): certa
+- 195 (199) curta: certa, endireitada; o cabeçalho 3 mm acima do da página da frente
+- 196 (200) em branco: certa, do tamanho das outras; no scan também é vazia, só a sombra
+- 197 (201) abertura, As quatro verdades: certa
+- 198 (202): certa
+- 199 (203): certa, bem endireitada
+- 200 (204): certa
