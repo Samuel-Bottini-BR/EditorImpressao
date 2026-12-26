@@ -1,0 +1,36 @@
+== test_livro_aberto 17:26
+..............                                                           [100%]
+14 passed in 5.13s
+== test_miniaturas_novas 17:26
+.....                                                                    [100%]
+5 passed in 3.02s
+== test_previa_composta 17:26
+..........                                                               [100%]
+10 passed in 4.88s
+== test_graves_d649_miniatura_igual_ao_pdf 17:26
+..                                                                       [100%]
+2 passed in 20.10s
+== test_decisoes_9b2 17:27
+..............................                                           [100%]
+30 passed in 69.42s (0:01:09)
+== test_motor_da_previa 17:28
+........                                                                 [100%]
+8 passed in 19.57s
+== test_motor_da_previa_na_tela 17:28
+...........                                                              [100%]
+11 passed in 43.94s
+== test_motor_da_previa_parte2 17:29
+..............................                                           [100%]
+30 passed in 297.93s (0:04:57)
+== test_tirar_fundo_no_programa 17:34
+......................................................                   [100%]
+54 passed in 17.63s
+== test_decisoes_desfazer_pagina 17:34
+..............                                                           [100%]
+14 passed in 24.09s
+== test_historico_depois_de_reabrir 17:35
+...........                                                              [100%]
+11 passed in 0.62s
+== test_converter_zonas_ao_abrir 17:35
+..............                                                           [100%]
+14 passed in 15.94s
