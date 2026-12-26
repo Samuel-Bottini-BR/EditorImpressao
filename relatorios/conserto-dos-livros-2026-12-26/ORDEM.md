@@ -102,6 +102,7 @@ ficam guardados à parte. Ele recebe um relatório curto: por livro, o que foi a
 - **Esforço:** alto
 
 ## Decisões
+- D-1183: Chat 26/12, à lista do que se conserta em cada um dos 10 volumes e à sugestão da gerente de esperar a investigação da qualidade ("Você concorda em deixar esses consertos esperando o resultado da investigação?"): "não, pode fazer"
 - D-1179: Chat 26/12, à lista de 4 perguntas do resumo, com a sugestão "sim" em cada uma (a 3: "Escrever um pedido para consertar à mão o que der nos 10 livros com problema? Ele vem para a sua aprovação antes de começar."): "sim a todas as 4 perguntas"
 - D-1172: Chat 26/12, depois de perguntar "Não dá para ter uma copia só para os agentes usarem?" e à proposta de uma cópia leve só, fixa, para todos os agentes que editam livros (atualizada pela gerente entre um livro e outro, com a versão do atalho "(desenvolvimento)"; cada agente com os dados em pasta separada; nenhum agente muda o programa nela; os projetos dos livros numa pasta fixa): "aprovo, uma cópia só para os agentes de edição"
 - D-1158: Chat 24/12, ao resumo da ordem das Margens (proposta 1; começa só quando o motor terminar) e à pergunta "Você aprova o pedido das Margens, para começar quando o motor terminar?": "1- eu aprovo a ordem de serviço dos margens iguais"
@@ -188,7 +189,7 @@ livros são processados de novo depois dele.
 - **Resumo:** um agente reabre os projetos dos 10 volumes e acerta à mão o que os revisores acharam: texto, número e cabeçalho que
   sumiram, faixas e barras pretas, páginas repetidas e páginas de outro tamanho. Troca os PDFs e guarda os de hoje à parte. As alturas
   desencontradas esperam o conserto das Margens, e o risco fino fica.
-- **Sim do Samuel:** falta (a ordem ainda vai a ele)
+- **Sim do Samuel:** D-1183
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `conserto` nos três formatos; os PDFs trocados; "Perguntas para o Samuel"
