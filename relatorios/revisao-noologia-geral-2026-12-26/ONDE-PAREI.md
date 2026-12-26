@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Em andamento. Item 1: 120 de 223 páginas olhadas. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
+Em andamento. Item 1: 156 de 223 páginas olhadas. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
 (com texto), e não a 90 e a 91: a p. 87 do PDF é a 93 (o índice diz "Psique, Alma e Espírito ... 93"), a p. 88 é a 96 (número
 impresso), e o texto não emenda.
 
@@ -145,3 +145,39 @@ scan" = está igual no original. Em muitas páginas há um ou dois pontinhos de 
 - 118 (126) com asteriscos: certa
 - 119 (127) com nota: certa
 - 120 (128) com asteriscos: certa; letra um pouco falhada, do scan
+- 121 (129): ERRO, o numerinho 9 do pé (o número do caderno) sumiu; o texto está inteiro, bem endireitada
+- 122 (130) curta: certa, o cabeçalho na altura das outras
+- 123 (131) abertura, A construção da realidade: certa; o III de TEMA III falhado, do scan
+- 124 (132): certa, bem endireitada
+- 125 (133): certa
+- 126 (134): certa
+- 127 (135) curta: certa, bem endireitada
+- 128 (136) em branco: certa, do tamanho das outras (metade esquerda da folha que foi dividida à mão)
+- 129 (137) título, Temas noológicos: certa, no lugar (metade direita da folha que foi dividida à mão)
+- 130 (138) em branco: certa, do tamanho das outras
+- 131 (139) abertura, Introducção à temática: certa
+- 132 (140): certa
+- 133 (141): certa, endireitada
+- 134 (142): certa; o começo da segunda e da quarta linha falhado, do scan
+- 135 (143): certa, endireitada
+- 136 (144): certa
+- 137 (145) curta: ERRO, o numerinho 10 do pé (o número do caderno) sumiu; o texto está inteiro
+- 138 (146) em branco: ERRO, menor que as outras (13,0 x 19,3 cm)
+- 139 (147) abertura, Análise noológica: certa
+- 140 (148): certa
+- 141 (149): certa, bem endireitada
+- 142 (150) com asteriscos: certa
+- 143 (151) com asteriscos: certa, bem endireitada
+- 144 (152) curta: certa
+- 145 (153) abertura, Caracteres do espírito: certa, bem endireitada
+- 146 (154): certa; risquinho do scan perto do fim da linha de "O funcionamento do espírito"
+- 147 (155): certa
+- 148 (156): certa; "há apenas" e "imaterialismo" falhados, do scan
+- 149 (157): certa
+- 150 (158): certa
+- 151 (159): certa, endireitada
+- 152 (160): certa
+- 153 (161): certa; o numerinho 11 do pé ficou
+- 154 (162): certa
+- 155 (163): certa
+- 156 (164): certa
