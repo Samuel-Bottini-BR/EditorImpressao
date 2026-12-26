@@ -684,7 +684,7 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 ### Item 3 — achado antes de editar: Métodos lógicos e dialéticos, vol. II (MFS-048 = MFS-050) tem um caderno trocado
 
 - Montei um mosaico só com os números impressos de todas as folhas dos oito livros que faltam e li um por um.
-- **No vol. II as páginas impressas 64 a 80 vêm duas vezes, e as 81 a 96 não existem no arquivo** (16 páginas: um caderno inteiro).
+- **No vol. II as páginas impressas 65 a 80 vêm duas vezes, e as 81 a 96 não existem no arquivo** (16 páginas: um caderno inteiro).
   Folhas 31 a 38: 64 a 79; folha 39: 80 | 65; folhas 40 a 46: 66 a 79; folha 47: 80 | 97.
 - As duas cópias da planilha são o mesmo arquivo, byte a byte, e não há outro arquivo desse volume em `D:\Livros para editar`.
 - **É defeito do exemplar (montado errado na encadernação), não do programa.** Pela ordem ("Cada achado vira aviso"), edito tirando as
@@ -742,3 +742,20 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Fica como está:** risquinho de 1,5 cm no alto da p. 2, do próprio xerox; fim das linhas fraco no xerox nas p. 139 e 141.
 - **Lado a lado:** `prints/legibilidade-simbolica-1.png` a `-6.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Tratado de simbólica\` (253 páginas), 2 linhas no registro e nas colunas.
+
+### Item 3 — Páginas várias (MFS-071), D comum, 118 folhas
+
+- **Olhei antes:** 5ª edição, 1966 (1ª em 1960). Completo, das páginas impressas 10 a 237; número impresso = página do PDF + 4.
+  Tiradas a metade em branco da folha 1 e a folha 118, repetida da 117. Em branco (PDF) 2 e 196. Filtro comparado na p. 60: Preto e
+  branco.
+- **Os três jeitos de cortar** (233 páginas): de sempre, risco preto em 169; sem corte, 191; seguindo o conteúdo, 16, e uns 40
+  riscos finos em pé. **Escolhido: seguindo o conteúdo, com 31 páginas à mão**: 18 que mandavam no tamanho e 13 com a marca do vidro
+  do scanner no pé, à esquerda. Depois disso, nenhum risco e nenhuma faixa.
+- **Dois acertos meus antes de cortar:** o alvo automático comia a última linha da p. 136 do PDF ("muito menos hoje") e a palavra
+  "Cancelado" do carimbo da 97; vi no mosaico dos alvos e corrigi. Estão inteiras no PDF.
+- **Olhei todos os avisos do "Para revisar":** todas as páginas certas.
+- **Conferido:** as 233 páginas na folha de contato; faltas e páginas à mão abertas uma por uma (só sombra, pingos e marca do vidro);
+  nenhum fim de linha cortado; nenhuma repetida; numeração sem buraco.
+- **Fica como está:** carimbos nas 3, 4 e 97; altura do texto mudando uns milímetros (até 2 cm nas 160 e 161), defeito já anotado.
+- **Lado a lado:** `prints/legibilidade-paginas-varias-1.png` a `-6.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Páginas várias\` (233 páginas), 1 linha no registro e nas colunas.

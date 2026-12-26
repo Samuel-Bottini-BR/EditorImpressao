@@ -45,10 +45,11 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 - [x] Sociologia fundamental e Ética fundamental (MFS-074 = 075): gravado, 242 páginas.
 - [x] Teoria do conhecimento (MFS-076 = 077): gravado, 259 páginas, nenhuma à mão.
 - [x] Tratado de economia I (MFS-081 = 084): gravado, 223 páginas, 3 à mão.
-- **Achado para a gerente:** no Métodos lógicos II (MFS-048 = 050) o exemplar traz as p. 64 a 80 duas vezes e **não traz as p. 81 a 96** (diário).
+- **Achado para a gerente:** no Métodos lógicos II (MFS-048 = 050) o exemplar traz as p. 65 a 80 duas vezes e **não traz as p. 81 a 96** (diário).
 - [x] Tratado de economia II (MFS-080 = 082): gravado, 221 páginas, 9 à mão.
 - [x] Tratado de simbólica (MFS-083 = 088): gravado, 253 páginas, 4 à mão.
-- [ ] Páginas várias (MFS-071): começando.
+- [x] Páginas várias (MFS-071): gravado, 233 páginas, 31 à mão, nada perdido.
+- [ ] Métodos lógicos I (MFS-049): começando (tirar as folhas 30, 66, 118 e 127, repetidas; a p. 1 e a última, em branco).
 - [x] Psicologia (MFS-069 = 070): gravado (284 páginas), seguindo o conteúdo e 21 páginas à mão. **Para a gerente:** o PDF de origem
   tem 3 comentários de um leitor (seta em cima do número da p. 58); editei de uma cópia de trabalho sem eles (diário).
 

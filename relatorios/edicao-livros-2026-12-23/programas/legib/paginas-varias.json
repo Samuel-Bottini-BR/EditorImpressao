@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "paginas-varias-1",
+  "livro": "Páginas várias",
+  "oque": "folha de rosto com carimbo e anotações da biblioteca",
+  "orig": "livros/paginas-varias.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/paginas-varias-conteudo3.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 2, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "paginas-varias-2",
+  "livro": "Páginas várias",
+  "oque": "texto e nota de rodapé",
+  "orig": "livros/paginas-varias.pdf",
+  "pag_orig": 4,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/paginas-varias-conteudo3.pdf",
+  "pag_final": 7,
+  "onde_orig": "folha 4, à direita",
+  "zoom_orig": [
+   0.55,
+   0.4,
+   0.975,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "paginas-varias-3",
+  "livro": "Páginas várias",
+  "oque": "página que estava torta no scan",
+  "orig": "livros/paginas-varias.pdf",
+  "pag_orig": 7,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/paginas-varias-conteudo3.pdf",
+  "pag_final": 12,
+  "onde_orig": "folha 7, à esquerda",
+  "zoom_orig": [
+   0.05,
+   0.35,
+   0.475,
+   0.85
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "paginas-varias-4",
+  "livro": "Páginas várias",
+  "oque": "texto e carimbos",
+  "orig": "livros/paginas-varias.pdf",
+  "pag_orig": 49,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/paginas-varias-conteudo3.pdf",
+  "pag_final": 97,
+  "onde_orig": "folha 49, à direita",
+  "zoom_orig": [
+   0.55,
+   0.5,
+   0.975,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "paginas-varias-5",
+  "livro": "Páginas várias",
+  "oque": "texto com linha pontilhada",
+  "orig": "livros/paginas-varias.pdf",
+  "pag_orig": 100,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/paginas-varias-conteudo3.pdf",
+  "pag_final": 198,
+  "onde_orig": "folha 100, à esquerda",
+  "zoom_orig": [
+   0.025,
+   0.05,
+   0.475,
+   0.5
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "paginas-varias-6",
+  "livro": "Páginas várias",
+  "oque": "abertura de capítulo cortada à mão",
+  "orig": "livros/paginas-varias.pdf",
+  "pag_orig": 112,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/paginas-varias-conteudo3.pdf",
+  "pag_final": 222,
+  "onde_orig": "folha 112, à esquerda",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.49,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]
