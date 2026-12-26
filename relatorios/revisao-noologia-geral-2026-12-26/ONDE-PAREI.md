@@ -7,7 +7,9 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Em andamento. Item 1: 50 de 223 páginas olhadas.
+Em andamento. Item 1: 120 de 223 páginas olhadas. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
+(com texto), e não a 90 e a 91: a p. 87 do PDF é a 93 (o índice diz "Psique, Alma e Espírito ... 93"), a p. 88 é a 96 (número
+impresso), e o texto não emenda.
 
 ## Plano (copiado da ordem)
 
@@ -19,10 +21,11 @@ Em andamento. Item 1: 50 de 223 páginas olhadas.
 
 ## As páginas, uma linha cada
 
-Página do PDF e, entre parênteses, o número impresso: 4 a mais na p. 1, 6 a mais da p. 2 à 83, 8 a mais da p. 84 em diante. "Do
+Página do PDF e, entre parênteses, o número impresso: 6 a mais da p. 2 à 87, 8 a mais da p. 88 em diante (a p. 1 não
+tem número impresso). "Do
 scan" = está igual no original. Em muitas páginas há um ou dois pontinhos de menos de 1 mm nas margens, já no scan; não conto.
 
-- 1 (5) falso-rosto, NOOLOGIA GERAL: certa; no scan a sombra falhada da dobra saiu toda
+- 1 (sem número) falso-rosto, NOOLOGIA GERAL: certa; no scan a sombra falhada da dobra saiu toda
 - 2 (8) fim da lista de obras do autor: certa; duas pintas do scan. A lista começa no meio: o começo estaria na p. 7 do livro, que não está no scan
 - 3 (9) índice: certa
 - 4 (10) índice, fim: certa; uma pinta do scan
@@ -72,3 +75,73 @@ scan" = está igual no original. Em muitas páginas há um ou dois pontinhos de 
 - 48 (54) com asteriscos: certa
 - 49 (55): certa, bem endireitada (era das mais tortas)
 - 50 (56) com nota e asteriscos: certa; a sombra grossa da dobra saiu toda
+- 51 (57): certa, bem endireitada
+- 52 (58): certa; a sombra falhada da dobra saiu toda
+- 53 (59) com notas compridas: certa
+- 54 (60) em branco: ERRO, menor que as outras (13,0 x 19,3 cm)
+- 55 (61) abertura, Os símios e o advento do homem: certa
+- 56 (62): certa
+- 57 (63): certa, bem endireitada
+- 58 (64): certa
+- 59 (65) com nota: certa; o numerinho 5 do pé ficou
+- 60 (66) quadro deitado: certa, o quadro inteiro, com todos os fios
+- 61 (67) com asteriscos: certa
+- 62 (68): certa
+- 63 (69) curta: certa, o cabeçalho na altura das outras
+- 64 (70) em branco: ERRO, menor que as outras (13,0 x 19,3 cm)
+- 65 (71) abertura com esquema, Visão decadialéctica da Antropogênese: certa
+- 66 (72) com nota: certa, bem endireitada
+- 67 (73): certa
+- 68 (74): certa
+- 69 (75) com nota: certa, endireitada
+- 70 (76): certa
+- 71 (77): certa, bem endireitada
+- 72 (78): certa
+- 73 (79): certa, bem endireitada
+- 74 (80): certa; a sombra grossa da dobra saiu toda
+- 75 (81): certa, endireitada; o numerinho 6 do pé ficou; começo das quatro primeiras linhas falhado, do scan
+- 76 (82): certa; tracinho do scan sobre "implicação"
+- 77 (83): certa
+- 78 (84): certa
+- 79 (85): certa, endireitada
+- 80 (86): certa
+- 81 (87): certa, bem endireitada
+- 82 (88): certa
+- 83 (89) com nota: certa; o capítulo fecha aqui
+- 84 (90) em branco: ERRO, menor que as outras (12,9 x 19,3 cm)
+- 85 (91) título, Psicogênese: certa
+- 86 (92) em branco: ERRO, menor que as outras (13,0 x 19,3 cm)
+- 87 (93) abertura, Psique, alma e espírito: certa; no scan falta a folha que vinha depois (páginas 94 e 95)
+- 88 (96): certa; começa no meio de uma frase, porque a 94 e a 95 não estão no scan
+- 89 (97): certa, endireitada; o numerinho 7 do pé ficou
+- 90 (98): certa, bem endireitada
+- 91 (99): certa
+- 92 (100): certa
+- 93 (101) com asteriscos: certa, endireitada
+- 94 (102): certa
+- 95 (103) curta: certa, endireitada, o cabeçalho na altura das outras
+- 96 (104) em branco: certa, do tamanho das outras
+- 97 (105) abertura, As estructuras intencionais e vivenciais: certa (o índice diz 104: é do livro)
+- 98 (106) com nota: certa
+- 99 (107): certa, bem endireitada
+- 100 (108): certa
+- 101 (109): certa, bem endireitada
+- 102 (110) quase cheia: certa, bem endireitada
+- 103 (111) abertura, Os graus da intuição: certa
+- 104 (112): certa, endireitada
+- 105 (113): certa; o numerinho 8 do pé ficou; letra um pouco falhada, do scan
+- 106 (114): certa, bem endireitada
+- 107 (115): certa; letra um pouco falhada, do scan
+- 108 (116) com asteriscos: certa, endireitada
+- 109 (117): certa; letra falhada, do scan, mas se lê
+- 110 (118): certa
+- 111 (119): certa, bem endireitada
+- 112 (120): certa; letra falhada, do scan, mas se lê
+- 113 (121): certa, bem endireitada; letra falhada, do scan, mas se lê
+- 114 (122) curta, quatro linhas: certa, o cabeçalho na altura das outras
+- 115 (123) abertura, As reações circulares: certa
+- 116 (124): certa; letra um pouco falhada, do scan
+- 117 (125) com asteriscos: certa, bem endireitada
+- 118 (126) com asteriscos: certa
+- 119 (127) com nota: certa
+- 120 (128) com asteriscos: certa; letra um pouco falhada, do scan

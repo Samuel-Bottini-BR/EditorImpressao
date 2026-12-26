@@ -22,7 +22,7 @@ def metade(p, lado):
 
 def livro(n):
     """Número impresso no livro da página n do PDF."""
-    return n + (4 if n == 1 else 6 if n <= 83 else 8)      # faltam no scan a 6 e a 7 (depois da p. 1) e a 90 e a 91 (depois da p. 83)
+    return n + (6 if n <= 87 else 8)      # faltam no scan a 94 e a 95 (depois da p. 87); a p. 1 não tem número impresso
 
 
 def onde(n):
