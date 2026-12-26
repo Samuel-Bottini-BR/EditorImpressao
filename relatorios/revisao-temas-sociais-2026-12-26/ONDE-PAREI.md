@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado até a p. 100 de 215; volume III por olhar.
+Item 1 em andamento: volume II olhado até a p. 150 de 215; volume III por olhar.
 
 ## Plano (copiado da ordem)
 
@@ -176,3 +176,30 @@ ficaram mais desencontradas do que no scan.
 - 123 (127): certa
 - 124 (128): texto certo; ERRO risco em pé à direita
 - 125 (129): certa
+- 126 (130): SCAN: a folha estava dobrada quando fotografada; o começo das linhas sai torto, espremido e em parte coberto, igual no
+  original. ERRO a tarja preta da borda (19 cm x 1,5 cm) ficou dentro da página, encostada nas letras; e outra altura que a
+  127 (5 mm)
+- 127 (131) abertura: texto certo; ERRO risco deitado no pé
+- 128 (132): certa
+- 129 (133) curta: certa
+- 130 branca: certa
+- 131 (135) abertura: texto certo; ERRO risco deitado no pé e risco em pé à esquerda
+- 132 (136): texto certo; ERRO risco em pé à direita embaixo
+- 133 (137): certa
+- 134 (138): texto certo, endireitada; ERRO risco em pé à direita
+- 135 (139): certa
+- 136 (140): certa, endireitada
+- 137 (141): certa
+- 138 (142): texto certo; ERRO outra altura que a 139 (2 mm)
+- 139 (143) curta: certa
+- 140 branca: certa
+- 141 (145) abertura: texto certo; ERRO risco deitado no pé
+- 142 (146): texto certo; ERRO risco em pé à direita
+- 143 (147): certa
+- 144 (148): certa
+- 145 (149): certa
+- 146 (150) curta: texto certo; ERRO outra altura que a 147 (5 mm)
+- 147 (151) abertura: texto certo; ERRO risco deitado no pé
+- 148 (152): certa; pontinhos à direita embaixo
+- 149 (153): certa
+- 150 (154): certa
