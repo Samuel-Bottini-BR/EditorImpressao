@@ -157,3 +157,4 @@ O ONDE-PAREI com o formulário inteiro da terceira parte; o relatório `parte3` 
 para o Samuel" vazia. Commit "Item N do plano: ..." a cada item e push no ramo `motor-da-previa-parte3-continuacao3-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1171 — texto 1defcddac109 — selo 979de7a8c730
+**Aberta:** 26/12/2026 11:06 — selo 004b7ef034f6
