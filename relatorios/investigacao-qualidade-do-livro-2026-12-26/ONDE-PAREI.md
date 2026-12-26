@@ -6,7 +6,7 @@ Ordem: `relatorios/investigacao-qualidade-do-livro-2026-12-26/ORDEM.md` (na past
 ## Plano (copiado da ordem)
 
 1. [x] O caminho da página, passo a passo, no código.
-2. [ ] Quando acontece, e em quantos livros.
+2. [x] Quando acontece, e em quantos livros.
 3. [ ] A perda, vista.
 4. [ ] O que mais a mesma causa afeta.
 5. [ ] As soluções.
@@ -80,3 +80,47 @@ para imprimir (16) e a impressora (17).
 
 **A causa, em uma frase (lido no código):** o programa decide quantos pontos a página terá só pelo tamanho que o arquivo declara
 vezes 300, e nunca pergunta quantos pontos a foto tem.
+
+### Item 2 — Quando acontece, e em quantos livros (medido em 26/12)
+
+Medi 12 páginas espalhadas de cada PDF: os 208 da planilha, os 16 do acervo de teste e os 19 PDFs já editados (`provas/medidas_*.json`,
+programa `medir_livros.py`). A lista livro a livro está em `provas/livros-por-tipo.csv` (programa `separar_por_tipo.py`). "Arquivos" =
+linhas da planilha; entre parênteses, os arquivos diferentes (mesmo tamanho em bytes e mesmas páginas = o mesmo arquivo).
+
+| tipo | na planilha | no acervo de teste | quantos pontos sobram | exemplo |
+|---|---|---|---|---|
+| 1. O arquivo diz um tamanho pequeno demais | 10 (6), todos do Lúlio | 0 | metade | De laudibus: 4,8 × 6,8 cm |
+| 2. Foto com fundo separado, mais de 300 | 66 (35), todos do Lúlio | 5 (4) | 75% (48 linhas) ou 60% (18) | Obres vol. 3 |
+| 3. Foto só em preto e branco, mais de 300 | 26 (26), todos do Lúlio | 0 | metade (25) ou 75% (1) | Artificium |
+| 4. Foto em tons, mais de 300 | 2 (1), do Mário | 0 | 88% | A sabedoria do ser e do nada |
+| 5. O arquivo diz um tamanho grande demais | 7 (6), todos do Lúlio | 5 (4) | todos; as medidas em cm saem erradas | Codicillus: 34 × 62 cm |
+| 6. Foto com até 300 | 63 (43); 60 do Mário | 6 (6) | todos | Filosofia Concreta |
+| 7. Texto digitado | 34 (25); 29 do Mário | 0 | a letra vira imagem de 300 | Comentário aos Versos Áureos |
+
+**Perdem pontos: 104 das 208 linhas da planilha (68 arquivos diferentes), 102 do Lúlio e 2 do Mário.** Mais 34 linhas (25 arquivos) de
+texto digitado. Confirma a conta de 24/12 (102 do Lúlio, 2 do Mário). Diferença: 24/12 contou 8 livros de tamanho minúsculo; eu contei
+10 linhas, 6 arquivos diferentes (LUL-006/007, 010, 011/012, 018, 020/021, 113/114).
+
+**O tamanho declarado sozinho não diz se é inventado.** O Articuli fidei (LUL-013) e o Opusculum (LUL-104), do Google, declaram 10,8 cm
+de altura; a Arbor scientiae (LUL-006) declara 10,6 cm. A Arbor é inventada: outra cópia do mesmo livro (LUL-005) declara
+15,0 × 22,9 cm. A Ars inventiva (LUL-010) declara 4,8 × 6,8 cm e a outra cópia (LUL-009) 19,8 × 29,2 cm. Os dois do Google podem ser
+livrinhos de verdade (suposição: não achei outra cópia para comparar). Uma regra "abaixo de tantos centímetros é inventado" erraria.
+
+**Os 19 PDFs já editados** (`provas/comparacao_editados.json` e `grossura_editados.json`; 3 páginas de cada, a mesma página achada nos dois
+arquivos pelo desenho das letras; não usa o tamanho declarado):
+
+| PDF já editado | pontos do PDF para cada ponto da foto | tinta da letra, PDF ÷ original | saiu pior? |
+|---|---|---|---|
+| Artificium sive ars brevis | **0,50** | 1,01 a 1,02 | **perdeu metade dos pontos** |
+| Obres de Ramon Lull, vol. 3 | **0,60** | 1,00 | **perdeu 4 de cada 10 pontos** |
+| A sabedoria do ser e do nada, vol. I e vol. II (2 PDFs) | **0,88** | 1,00 a 1,04 | **perdeu 12% dos pontos e os tons** |
+| Comentário aos Versos Áureos | texto virou imagem | 1,03 | **perdeu o texto que se seleciona** |
+| Filosofia Concreta 1, 2 e 3; Filosofia da crise; Noologia geral; O problema social; O homem perante o infinito; Psicologia (8) | 1,41 | **1,27 a 1,38** | não perdeu pontos; **a letra engrossou uns 30%** |
+| Análise dialéctica do marxismo | 1,37 | **1,18 a 1,21** | não perdeu pontos; **engrossou uns 20%** |
+| Aristóteles e as mutações (2 versões) | 2,00 | **1,12 a 1,28** | não perdeu pontos; **engrossou** |
+| Análise de temas sociais II e III; Curso de oratória (3) | 1,00 | 1,00 a 1,13 | não perdeu pontos; engrossou pouco |
+
+Duas páginas (Filosofia Concreta 1, p. 62; O problema social, p. 156) não foram achadas sozinhas pelo programa e ficaram fora.
+
+**Achado novo:** há uma segunda perda, que não é de pontos. O filtro Preto e branco engrossa a letra dos livros que já vieram só em preto e
+branco com menos de 300 pontos. É ela que atinge os livros do Mário.

@@ -1,0 +1,819 @@
+[
+{
+"ids": [
+"LUL-014"
+],
+"titulo": "Artificium sive ars brevis",
+"origem": "D:\\Livros para editar\\Latim\\Artificium_siue_ars_breuis_D_Raymundi_Lullii_ad_absolendam_omnium.pdf",
+"paginas": [
+90,
+78
+],
+"casos": [
+{
+"pagina_origem": 28,
+"pagina_editada": 24,
+"iguais": 2283,
+"ppp_origem": 600.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": 0.5
+},
+{
+"pagina_origem": 43,
+"pagina_editada": 39,
+"iguais": 1431,
+"ppp_origem": 600.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": 0.5
+},
+{
+"pagina_origem": 59,
+"pagina_editada": 55,
+"iguais": 1433,
+"ppp_origem": 600.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": 0.5
+}
+]
+},
+{
+"ids": [
+"MFS-010"
+],
+"titulo": "Comentário aos Versos Áureos de Pitágoras",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Mário Ferreira dos Santos - Comentário aos Versos Áureos de Pitágoras.pdf",
+"paginas": [
+112,
+112
+],
+"casos": [
+{
+"pagina_origem": 34,
+"pagina_editada": 34,
+"iguais": 182,
+"ppp_origem": 0,
+"bits_origem": 0,
+"letras_digitadas": 3694,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": null
+},
+{
+"pagina_origem": 57,
+"pagina_editada": 57,
+"iguais": 270,
+"ppp_origem": 0,
+"bits_origem": 0,
+"letras_digitadas": 3238,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": null
+},
+{
+"pagina_origem": 79,
+"pagina_editada": 79,
+"iguais": 332,
+"ppp_origem": 0,
+"bits_origem": 0,
+"letras_digitadas": 3428,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": null
+}
+]
+},
+{
+"ids": [
+"MFS-006"
+],
+"titulo": "Análise dialéctica do marxismo",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Filosofia Técnica\\Mário Ferreira dos Santos - Análise Dialética do Marxismo.pdf",
+"paginas": [
+222,
+222
+],
+"casos": [
+{
+"pagina_origem": 67,
+"pagina_editada": 67,
+"iguais": 700,
+"ppp_origem": 219.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.369
+},
+{
+"pagina_origem": 111,
+"pagina_editada": 111,
+"iguais": 568,
+"ppp_origem": 218.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.376
+},
+{
+"pagina_origem": 156,
+"pagina_editada": 156,
+"iguais": 926,
+"ppp_origem": 218.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.376
+}
+]
+},
+{
+"ids": [
+"MFS-029"
+],
+"titulo": "Filosofia Concreta - tomo 3",
+"origem": "D:\\Livros para editar\\Diversos\\Filosofia Concreta - Volume 3 - Mário Ferreira dos Santos.pdf",
+"paginas": [
+97,
+192
+],
+"casos": [
+{
+"pagina_origem": 30,
+"pagina_editada": 58,
+"iguais": 487,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.411
+},
+{
+"pagina_origem": 49,
+"pagina_editada": 97,
+"iguais": 580,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.411
+},
+{
+"pagina_origem": 68,
+"pagina_editada": 135,
+"iguais": 744,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.411
+}
+]
+},
+{
+"ids": [
+"LUL-087"
+],
+"titulo": "Obres de Ramon Lull, vol. 3 - Libre de Contemplació, tomo II",
+"origem": "D:\\Livros para editar\\Latim\\Obres doctrinalis - 3, 1906.pdf",
+"paginas": [
+288,
+276
+],
+"casos": [
+{
+"pagina_origem": 89,
+"pagina_editada": 83,
+"iguais": 326,
+"ppp_origem": 500.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": 0.6
+},
+{
+"pagina_origem": 145,
+"pagina_editada": 139,
+"iguais": 353,
+"ppp_origem": 500.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": 0.6
+},
+{
+"pagina_origem": 199,
+"pagina_editada": 193,
+"iguais": 307,
+"ppp_origem": 500.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 8,
+"pontos_editado_por_ponto_da_foto": 0.6
+}
+]
+},
+{
+"ids": [
+"MFS-023"
+],
+"titulo": "Filosofia Concreta - tomo 1",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\3) Filosofia Superior\\1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 1.pdf",
+"paginas": [
+103,
+205
+],
+"casos": [
+{
+"pagina_origem": 31,
+"pagina_editada": 62,
+"iguais": 0,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": null
+},
+{
+"pagina_origem": 52,
+"pagina_editada": 103,
+"iguais": 769,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 73,
+"pagina_editada": 144,
+"iguais": 400,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+}
+]
+},
+{
+"ids": [
+"MFS-009"
+],
+"titulo": "Aristóteles e as mutações",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\2) Filosofia Média\\6) Mário Ferreira dos Santos - Aristóteles e as Mutações.pdf",
+"paginas": [
+117,
+233
+],
+"casos": [
+{
+"pagina_origem": 36,
+"pagina_editada": 71,
+"iguais": 349,
+"ppp_origem": 150.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 2.0
+},
+{
+"pagina_origem": 59,
+"pagina_editada": 117,
+"iguais": 656,
+"ppp_origem": 150.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 2.0
+},
+{
+"pagina_origem": 82,
+"pagina_editada": 163,
+"iguais": 252,
+"ppp_origem": 150.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 2.0
+}
+]
+},
+{
+"ids": [
+"MFS-009"
+],
+"titulo": "Aristóteles e as mutações - fio tirado à mão",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\2) Filosofia Média\\6) Mário Ferreira dos Santos - Aristóteles e as Mutações.pdf",
+"paginas": [
+117,
+233
+],
+"casos": [
+{
+"pagina_origem": 36,
+"pagina_editada": 71,
+"iguais": 349,
+"ppp_origem": 150.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 2.0
+},
+{
+"pagina_origem": 59,
+"pagina_editada": 117,
+"iguais": 656,
+"ppp_origem": 150.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 2.0
+},
+{
+"pagina_origem": 82,
+"pagina_editada": 163,
+"iguais": 252,
+"ppp_origem": 150.0,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 2.0
+}
+]
+},
+{
+"ids": [
+"MFS-024"
+],
+"titulo": "Filosofia Concreta - tomo 2",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\3) Filosofia Superior\\1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 2.pdf",
+"paginas": [
+107,
+212
+],
+"casos": [
+{
+"pagina_origem": 33,
+"pagina_editada": 64,
+"iguais": 390,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 54,
+"pagina_editada": 107,
+"iguais": 565,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 75,
+"pagina_editada": 149,
+"iguais": 526,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.411
+}
+]
+},
+{
+"ids": [
+"MFS-003"
+],
+"titulo": "A sabedoria do ser e do nada - volume I",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+"paginas": [
+205,
+230
+],
+"casos": [
+{
+"pagina_origem": 37,
+"pagina_editada": 70,
+"iguais": 169,
+"ppp_origem": 342.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 0.877
+},
+{
+"pagina_origem": 59,
+"pagina_editada": 115,
+"iguais": 210,
+"ppp_origem": 342.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 0.878
+},
+{
+"pagina_origem": 82,
+"pagina_editada": 161,
+"iguais": 127,
+"ppp_origem": 342.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 0.877
+}
+]
+},
+{
+"ids": [
+"MFS-003"
+],
+"titulo": "A sabedoria do ser e do nada - volume II",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+"paginas": [
+205,
+177
+],
+"casos": [
+{
+"pagina_origem": 144,
+"pagina_editada": 54,
+"iguais": 161,
+"ppp_origem": 342.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 0.877
+},
+{
+"pagina_origem": 161,
+"pagina_editada": 89,
+"iguais": 210,
+"ppp_origem": 342.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 0.877
+},
+{
+"pagina_origem": 179,
+"pagina_editada": 124,
+"iguais": 91,
+"ppp_origem": 342.0,
+"bits_origem": 8,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 0.877
+}
+]
+},
+{
+"ids": [
+"MFS-007"
+],
+"titulo": "Análise de temas sociais - volume II",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Mário Ferreira dos Santos - Análise de Temas Sociais Vol II.pdf",
+"paginas": [
+108,
+215
+],
+"casos": [
+{
+"pagina_origem": 33,
+"pagina_editada": 65,
+"iguais": 113,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 2993,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+},
+{
+"pagina_origem": 55,
+"pagina_editada": 108,
+"iguais": 247,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 4342,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+},
+{
+"pagina_origem": 76,
+"pagina_editada": 151,
+"iguais": 304,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 4340,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.001
+}
+]
+},
+{
+"ids": [
+"MFS-008"
+],
+"titulo": "Análise de temas sociais - volume III",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Mário Ferreira dos Santos - Análise de Temas Sociais Vol III.pdf",
+"paginas": [
+100,
+199
+],
+"casos": [
+{
+"pagina_origem": 31,
+"pagina_editada": 60,
+"iguais": 486,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 4128,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+},
+{
+"pagina_origem": 51,
+"pagina_editada": 100,
+"iguais": 420,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 3952,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+},
+{
+"pagina_origem": 71,
+"pagina_editada": 140,
+"iguais": 550,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 3807,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+}
+]
+},
+{
+"ids": [
+"MFS-016"
+],
+"titulo": "Curso de oratória e retórica",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Filosofia Técnica\\Mário Ferreira dos Santos - Curso de Oratória e Retórica.pdf",
+"paginas": [
+111,
+221
+],
+"casos": [
+{
+"pagina_origem": 34,
+"pagina_editada": 67,
+"iguais": 618,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 2736,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+},
+{
+"pagina_origem": 56,
+"pagina_editada": 111,
+"iguais": 589,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 1258,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+},
+{
+"pagina_origem": 78,
+"pagina_editada": 155,
+"iguais": 493,
+"ppp_origem": 300.0,
+"bits_origem": 1,
+"letras_digitadas": 2282,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.0
+}
+]
+},
+{
+"ids": [
+"MFS-031"
+],
+"titulo": "Filosofia da crise",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\2) Filosofia Média\\2) Mário Ferreira Dos Santos - Filosofia da Crise.pdf",
+"paginas": [
+125,
+249
+],
+"casos": [
+{
+"pagina_origem": 38,
+"pagina_editada": 75,
+"iguais": 439,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 63,
+"pagina_editada": 125,
+"iguais": 400,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 88,
+"pagina_editada": 175,
+"iguais": 620,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+}
+]
+},
+{
+"ids": [
+"MFS-052"
+],
+"titulo": "Noologia geral",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\1) Filosofia Fundamental\\7) Mário Ferreira dos Santos - Noologia Geral.pdf",
+"paginas": [
+112,
+223
+],
+"casos": [
+{
+"pagina_origem": 35,
+"pagina_editada": 68,
+"iguais": 324,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 57,
+"pagina_editada": 112,
+"iguais": 418,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.411
+},
+{
+"pagina_origem": 79,
+"pagina_editada": 156,
+"iguais": 373,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+}
+]
+},
+{
+"ids": [
+"MFS-055"
+],
+"titulo": "O problema social",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\Mário Ferreira dos Santos - O Problema Social.pdf",
+"paginas": [
+111,
+223
+],
+"casos": [
+{
+"pagina_origem": 34,
+"pagina_editada": 68,
+"iguais": 387,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 56,
+"pagina_editada": 112,
+"iguais": 341,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 78,
+"pagina_editada": 156,
+"iguais": 0,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": null
+}
+]
+},
+{
+"ids": [
+"MFS-057"
+],
+"titulo": "O homem perante o infinito",
+"origem": "D:\\Livros para editar\\Mario Ferreira dos Santos - Obras Completas\\2) Filosofia Média\\1) Mário Ferreira dos Santos - O Homem Perante o Infinito.pdf",
+"paginas": [
+125,
+249
+],
+"casos": [
+{
+"pagina_origem": 38,
+"pagina_editada": 75,
+"iguais": 348,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 63,
+"pagina_editada": 125,
+"iguais": 328,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 88,
+"pagina_editada": 175,
+"iguais": 703,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+}
+]
+},
+{
+"ids": [
+"MFS-069"
+],
+"titulo": "Psicologia",
+"origem": "D:\\Livros para editar\\Diversos\\Psicologia - Mário Ferreira dos Santos.pdf",
+"paginas": [
+143,
+284
+],
+"casos": [
+{
+"pagina_origem": 44,
+"pagina_editada": 86,
+"iguais": 355,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 72,
+"pagina_editada": 143,
+"iguais": 324,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.412
+},
+{
+"pagina_origem": 100,
+"pagina_editada": 199,
+"iguais": 274,
+"ppp_origem": 212.5,
+"bits_origem": 1,
+"letras_digitadas": 0,
+"bits_editado": 1,
+"pontos_editado_por_ponto_da_foto": 1.411
+}
+]
+}
+]

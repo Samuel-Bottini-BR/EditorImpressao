@@ -1,0 +1,5828 @@
+[
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Antiphon_25.pdf",
+"titulo": "Antiphon_25",
+"paginas": 305,
+"produtor": "Mac OS X 10.12.6 Quartz PDFContext",
+"criador": "",
+"amostra": [
+{
+"p": 1,
+"cm": [
+47.62,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 7,
+"px": [
+1350,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 292
+},
+{
+"p": 29,
+"cm": [
+47.2,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 181,
+"px": [
+1338,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 293
+},
+{
+"p": 56,
+"cm": [
+46.43,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 346,
+"px": [
+1316,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 295
+},
+{
+"p": 84,
+"cm": [
+46.43,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 518,
+"px": [
+1316,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 295
+},
+{
+"p": 112,
+"cm": [
+46.43,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 689,
+"px": [
+1316,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 295
+},
+{
+"p": 139,
+"cm": [
+48.05,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 855,
+"px": [
+1362,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 290
+},
+{
+"p": 167,
+"cm": [
+46.43,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1026,
+"px": [
+1316,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 295
+},
+{
+"p": 194,
+"cm": [
+48.05,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1192,
+"px": [
+1362,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 290
+},
+{
+"p": 222,
+"cm": [
+48.05,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1363,
+"px": [
+1362,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 290
+},
+{
+"p": 250,
+"cm": [
+48.05,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1535,
+"px": [
+1362,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 290
+},
+{
+"p": 277,
+"cm": [
+48.05,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1700,
+"px": [
+1362,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 290
+},
+{
+"p": 305,
+"cm": [
+17.74,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1872,
+"px": [
+503,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Cursus philosophicus. Tomo.2.pdf",
+"titulo": "Cursus philosophicus. Tomo.2",
+"paginas": 402,
+"produtor": " ",
+"criador": "Canon ",
+"amostra": [
+{
+"p": 1,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2819,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 37,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 179,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 74,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 364,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 110,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 544,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 147,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 729,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 183,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 909,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 220,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1094,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 256,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1274,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 293,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1459,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 329,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1639,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 366,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1824,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 402,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2004,
+"px": [
+2550,
+3300
+],
+"bpc": 1,
+"cs": "DeviceGray",
+"filtro": "CCITTFaxDecode",
+"ppp": 300.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Giovambattista Palatino cittadino romano.pdf",
+"titulo": "Giovambattista Palatino cittadino romano",
+"paginas": 134,
+"produtor": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
+"criador": "Internet Archive",
+"amostra": [
+{
+"p": 1,
+"cm": [
+13.84,
+20.81
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 278,
+"px": [
+2180,
+3277
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 400.0,
+"cobre": 1.0
+},
+{
+"xref": 280,
+"px": [
+2180,
+3277
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2180,
+3277
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 13,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 338,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 340,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 25,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 398,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 400,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 37,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 458,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 460,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 49,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 518,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 520,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 61,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 578,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 580,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 74,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 643,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 645,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 86,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 703,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 705,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 98,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 763,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 765,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 110,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 823,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 825,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 122,
+"cm": [
+12.25,
+18.69
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 883,
+"px": [
+643,
+981
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.3,
+"cobre": 1.0
+},
+{
+"xref": 885,
+"px": [
+1929,
+2943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+1929,
+2943
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 134,
+"cm": [
+13.67,
+20.68
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 943,
+"px": [
+2153,
+3256
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 400.0,
+"cobre": 1.0
+},
+{
+"xref": 945,
+"px": [
+2153,
+3256
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2153,
+3256
+],
+"ppp": 400.0,
+"cobre": 1.0,
+"ppp_mascara": 400.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Graduale - Saeculum XIV.pdf",
+"titulo": "Graduale - Saeculum XIV",
+"paginas": 750,
+"produtor": "Mac OS X 10.12.6 Quartz PDFContext",
+"criador": "",
+"amostra": [
+{
+"p": 1,
+"cm": [
+52.88,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 7,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 277
+},
+{
+"p": 69,
+"cm": [
+33.88,
+47.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 426,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 137,
+"cm": [
+33.88,
+47.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 843,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 205,
+"cm": [
+33.88,
+47.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1259,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 273,
+"cm": [
+33.88,
+47.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1676,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 341,
+"cm": [
+33.88,
+47.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2092,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 410,
+"cm": [
+33.88,
+49.24
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2515,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 478,
+"cm": [
+33.88,
+49.24
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2931,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 546,
+"cm": [
+33.88,
+49.24
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 3348,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 614,
+"cm": [
+33.88,
+49.24
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 3764,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 682,
+"cm": [
+33.88,
+49.24
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 4181,
+"px": [
+1499,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 750,
+"cm": [
+22.26,
+63.5
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 4597,
+"px": [
+631,
+1800
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Livro de Horas - Luís XIV.pdf",
+"titulo": "Livro de Horas - Luís XIV",
+"paginas": 191,
+"produtor": "iText 4.2.0 by 1T3XT",
+"criador": "Bibliothèque nationale de France",
+"amostra": [
+{
+"p": 1,
+"cm": [
+36.12,
+54.19
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 6,
+"px": [
+642,
+251
+],
+"bpc": 8,
+"cs": "CalRGB",
+"filtro": "FlateDecode",
+"mascara_px": [
+642,
+251
+],
+"ppp": 240.0,
+"cobre": 0.009,
+"ppp_mascara": 240.0
+},
+{
+"xref": 7,
+"px": [
+642,
+251
+],
+"bpc": 8,
+"cs": "DeviceGray",
+"filtro": "FlateDecode"
+},
+{
+"xref": 8,
+"px": [
+536,
+250
+],
+"bpc": 8,
+"cs": "CalRGB",
+"filtro": "FlateDecode",
+"mascara_px": [
+536,
+250
+],
+"ppp": 240.0,
+"cobre": 0.008,
+"ppp_mascara": 240.0
+},
+{
+"xref": 9,
+"px": [
+536,
+250
+],
+"bpc": 8,
+"cs": "DeviceGray",
+"filtro": "FlateDecode"
+}
+],
+"letras": 136,
+"programa_ppp": 300
+},
+{
+"p": 18,
+"cm": [
+36.12,
+53.16
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 85,
+"px": [
+1024,
+1507
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 36,
+"cm": [
+36.12,
+53.66
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 159,
+"px": [
+1024,
+1521
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 53,
+"cm": [
+36.12,
+52.63
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 229,
+"px": [
+1024,
+1492
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 70,
+"cm": [
+36.12,
+55.32
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 298,
+"px": [
+1003,
+1536
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 70.5,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 87,
+"cm": [
+36.12,
+53.23
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 368,
+"px": [
+1024,
+1509
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 105,
+"cm": [
+36.12,
+53.9
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 442,
+"px": [
+1024,
+1528
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 122,
+"cm": [
+36.12,
+54.29
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 512,
+"px": [
+1022,
+1536
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 71.9,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 139,
+"cm": [
+36.12,
+54.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 581,
+"px": [
+1015,
+1536
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 71.4,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 156,
+"cm": [
+36.12,
+52.78
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 651,
+"px": [
+1024,
+1496
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 174,
+"cm": [
+36.12,
+53.23
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 725,
+"px": [
+1024,
+1509
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 191,
+"cm": [
+36.12,
+141.19
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 794,
+"px": [
+393,
+1536
+],
+"bpc": 8,
+"cs": "ICCBased",
+"filtro": "DCTDecode",
+"ppp": 27.6,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 224
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\ljs47 - Copia.pdf",
+"titulo": "ljs47 - Copia",
+"paginas": 113,
+"produtor": "img2pdf 0.4.0",
+"criador": "",
+"amostra": [
+{
+"p": 1,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 343,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 11,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 29,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 21,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 59,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 32,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 92,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 42,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 122,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 52,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 152,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 62,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 182,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 72,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 212,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 82,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 242,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 93,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 275,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 103,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 305,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 113,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 335,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\ljs47.pdf",
+"titulo": "ljs47",
+"paginas": 113,
+"produtor": "img2pdf 0.4.0",
+"criador": "",
+"amostra": [
+{
+"p": 1,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 343,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 11,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 29,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 21,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 59,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 32,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 92,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 42,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 122,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 52,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 152,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 62,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 182,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 72,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 212,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 82,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 242,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 93,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 275,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 103,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 305,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 113,
+"cm": [
+36.49,
+47.62
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 335,
+"px": [
+1379,
+1800
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 96.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Marial de sermoens - Frei Balthasar Paez. (1).pdf",
+"titulo": "Marial de sermoens - Frei Balthasar Paez. (1)",
+"paginas": 907,
+"produtor": "http://www.adultpdf.com",
+"criador": "",
+"amostra": [
+{
+"p": 1,
+"cm": [
+27.45,
+33.16
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 4,
+"px": [
+778,
+940
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 83,
+"cm": [
+24.77,
+33.2
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 669,
+"px": [
+702,
+941
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 166,
+"cm": [
+24.66,
+33.16
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1341,
+"px": [
+699,
+940
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 248,
+"cm": [
+24.52,
+33.2
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2005,
+"px": [
+695,
+941
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 330,
+"cm": [
+24.27,
+33.3
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2669,
+"px": [
+688,
+944
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 413,
+"cm": [
+24.2,
+33.16
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 3342,
+"px": [
+686,
+940
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 495,
+"cm": [
+24.73,
+33.16
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 4006,
+"px": [
+701,
+940
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 578,
+"cm": [
+24.24,
+33.23
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 4678,
+"px": [
+687,
+942
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 660,
+"cm": [
+24.59,
+33.27
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 5342,
+"px": [
+697,
+943
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 742,
+"cm": [
+24.34,
+33.23
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 6007,
+"px": [
+690,
+942
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 825,
+"cm": [
+24.34,
+33.16
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 6679,
+"px": [
+690,
+940
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 907,
+"cm": [
+9.88,
+32.63
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 7343,
+"px": [
+280,
+925
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 72.0,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Mario Righetti - Historia de la Liturgia 02-2 (da_página_262_à_531).pdf",
+"titulo": "Mario Righetti - Historia de la Liturgia 02-2 (da_página_262_à_531)",
+"paginas": 135,
+"produtor": "GPL Ghostscript 8.15",
+"criador": "PScript5.dll Version 5.2.2",
+"amostra": [
+{
+"p": 1,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 8,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 13,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 80,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 25,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 152,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 38,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 230,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 50,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 302,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 62,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 374,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 74,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 446,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 86,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 518,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 98,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 590,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 111,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 668,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 123,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 740,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 135,
+"cm": [
+21.59,
+27.94
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 812,
+"px": [
+1652,
+2337
+],
+"bpc": 1,
+"cs": "",
+"filtro": "CCITTFaxDecode",
+"mascara": true,
+"ppp": 212.5,
+"cobre": 0.915
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Matemática Para vencer.pdf",
+"titulo": "Matemática Para vencer",
+"paginas": 144,
+"produtor": "PDFium",
+"criador": "PDFium",
+"amostra": [
+{
+"p": 1,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 18,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 14,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 85,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 27,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 137,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 40,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 189,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 53,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 241,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 66,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 293,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 79,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 345,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 92,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 397,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 105,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 449,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 118,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 501,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 131,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 553,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 144,
+"cm": [
+20.99,
+29.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 605,
+"px": [
+1654,
+2338
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.002
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Na escola de Jesus - Catecismo explicado com imagens..pdf",
+"titulo": "Na escola de Jesus - Catecismo explicado com imagens.",
+"paginas": 199,
+"produtor": "",
+"criador": "",
+"amostra": [
+{
+"p": 1,
+"cm": [
+18.91,
+26.53
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1923,
+"px": [
+1488,
+2090
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 19,
+"cm": [
+18.77,
+26.53
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 71,
+"px": [
+1478,
+2090
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 37,
+"cm": [
+18.91,
+26.25
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 143,
+"px": [
+1490,
+2067
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 55,
+"cm": [
+18.87,
+26.28
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 215,
+"px": [
+1487,
+2070
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 73,
+"cm": [
+19.01,
+26.28
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 287,
+"px": [
+1498,
+2070
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 91,
+"cm": [
+18.98,
+26.11
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 359,
+"px": [
+1494,
+2055
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 199.9,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 109,
+"cm": [
+18.91,
+26.49
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 431,
+"px": [
+1488,
+2085
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 199.9,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 127,
+"cm": [
+18.59,
+25.79
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 503,
+"px": [
+1463,
+2031
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 145,
+"cm": [
+19.01,
+26.67
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 575,
+"px": [
+1498,
+2100
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 163,
+"cm": [
+18.59,
+26.49
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 647,
+"px": [
+1463,
+2085
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 199.9,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 181,
+"cm": [
+18.77,
+26.28
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 719,
+"px": [
+1478,
+2070
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+},
+{
+"p": 199,
+"cm": [
+18.91,
+26.28
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 791,
+"px": [
+1488,
+2070
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 200.0,
+"cobre": 1.0
+}
+],
+"letras": 41,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\POINTS d´ANCIENNES BRODERIES ANGLAISES - Louisa F. Pesel - Copia.pdf",
+"titulo": "POINTS d´ANCIENNES BRODERIES ANGLAISES - Louisa F. Pesel - Copia",
+"paginas": 92,
+"produtor": "Recoded by LuraDocument PDF v2.28",
+"criador": "Digitized by the Internet Archive",
+"amostra": [
+{
+"p": 1,
+"cm": [
+15.95,
+23.35
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 475,
+"px": [
+1048,
+1534
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 476,
+"px": [
+3142,
+4601
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3142,
+4601
+],
+"ppp": 500.5,
+"cobre": 1.0,
+"ppp_mascara": 500.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 9,
+"cm": [
+15.24,
+24.17
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 38,
+"px": [
+1001,
+1587
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.8,
+"cobre": 1.0
+},
+{
+"xref": 39,
+"px": [
+3002,
+4759
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3002,
+4759
+],
+"ppp": 500.3,
+"cobre": 1.0,
+"ppp_mascara": 500.3
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 18,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 83,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 84,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 26,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 123,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 124,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 34,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 163,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 164,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 42,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 203,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 204,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 51,
+"cm": [
+15.7,
+24.06
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 248,
+"px": [
+1032,
+1581
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 249,
+"px": [
+3095,
+4741
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3095,
+4741
+],
+"ppp": 500.6,
+"cobre": 1.0,
+"ppp_mascara": 500.6
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 59,
+"cm": [
+15.77,
+24.2
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 288,
+"px": [
+1037,
+1589
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 289,
+"px": [
+3111,
+4765
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3111,
+4765
+],
+"ppp": 500.6,
+"cobre": 1.0,
+"ppp_mascara": 500.6
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 67,
+"cm": [
+15.38,
+23.85
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 328,
+"px": [
+1011,
+1567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 329,
+"px": [
+3031,
+4701
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3031,
+4701
+],
+"ppp": 500.6,
+"cobre": 1.0,
+"ppp_mascara": 500.6
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 75,
+"cm": [
+15.77,
+24.09
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 368,
+"px": [
+1037,
+1583
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 167.0,
+"cobre": 1.0
+},
+{
+"xref": 369,
+"px": [
+3111,
+4749
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3111,
+4749
+],
+"ppp": 500.9,
+"cobre": 1.0,
+"ppp_mascara": 500.9
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 84,
+"cm": [
+15.59,
+23.53
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 413,
+"px": [
+1024,
+1546
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.8,
+"cobre": 1.0
+},
+{
+"xref": 414,
+"px": [
+3071,
+4637
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3071,
+4637
+],
+"ppp": 500.4,
+"cobre": 1.0,
+"ppp_mascara": 500.4
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 92,
+"cm": [
+15.59,
+23.53
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 453,
+"px": [
+1024,
+1546
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.8,
+"cobre": 1.0
+},
+{
+"xref": 454,
+"px": [
+3071,
+4637
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3071,
+4637
+],
+"ppp": 500.4,
+"cobre": 1.0,
+"ppp_mascara": 500.4
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\POINTS d´ANCIENNES BRODERIES ANGLAISES - Louisa F. Pesel.pdf",
+"titulo": "POINTS d´ANCIENNES BRODERIES ANGLAISES - Louisa F. Pesel",
+"paginas": 92,
+"produtor": "Recoded by LuraDocument PDF v2.28",
+"criador": "Digitized by the Internet Archive",
+"amostra": [
+{
+"p": 1,
+"cm": [
+15.95,
+23.35
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 475,
+"px": [
+1048,
+1534
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 476,
+"px": [
+3142,
+4601
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3142,
+4601
+],
+"ppp": 500.5,
+"cobre": 1.0,
+"ppp_mascara": 500.5
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 9,
+"cm": [
+15.24,
+24.17
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 38,
+"px": [
+1001,
+1587
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.8,
+"cobre": 1.0
+},
+{
+"xref": 39,
+"px": [
+3002,
+4759
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3002,
+4759
+],
+"ppp": 500.3,
+"cobre": 1.0,
+"ppp_mascara": 500.3
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 18,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 83,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 84,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 26,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 123,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 124,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 34,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 163,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 164,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 42,
+"cm": [
+15.56,
+23.39
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 203,
+"px": [
+1021,
+1535
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.7,
+"cobre": 1.0
+},
+{
+"xref": 204,
+"px": [
+3063,
+4605
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3063,
+4605
+],
+"ppp": 500.1,
+"cobre": 1.0,
+"ppp_mascara": 500.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 51,
+"cm": [
+15.7,
+24.06
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 248,
+"px": [
+1032,
+1581
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 249,
+"px": [
+3095,
+4741
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3095,
+4741
+],
+"ppp": 500.6,
+"cobre": 1.0,
+"ppp_mascara": 500.6
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 59,
+"cm": [
+15.77,
+24.2
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 288,
+"px": [
+1037,
+1589
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 289,
+"px": [
+3111,
+4765
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3111,
+4765
+],
+"ppp": 500.6,
+"cobre": 1.0,
+"ppp_mascara": 500.6
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 67,
+"cm": [
+15.38,
+23.85
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 328,
+"px": [
+1011,
+1567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.9,
+"cobre": 1.0
+},
+{
+"xref": 329,
+"px": [
+3031,
+4701
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3031,
+4701
+],
+"ppp": 500.6,
+"cobre": 1.0,
+"ppp_mascara": 500.6
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 75,
+"cm": [
+15.77,
+24.09
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 368,
+"px": [
+1037,
+1583
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 167.0,
+"cobre": 1.0
+},
+{
+"xref": 369,
+"px": [
+3111,
+4749
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3111,
+4749
+],
+"ppp": 500.9,
+"cobre": 1.0,
+"ppp_mascara": 500.9
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 84,
+"cm": [
+15.59,
+23.53
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 413,
+"px": [
+1024,
+1546
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.8,
+"cobre": 1.0
+},
+{
+"xref": 414,
+"px": [
+3071,
+4637
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3071,
+4637
+],
+"ppp": 500.4,
+"cobre": 1.0,
+"ppp_mascara": 500.4
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 92,
+"cm": [
+15.59,
+23.53
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 453,
+"px": [
+1024,
+1546
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 166.8,
+"cobre": 1.0
+},
+{
+"xref": 454,
+"px": [
+3071,
+4637
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3071,
+4637
+],
+"ppp": 500.4,
+"cobre": 1.0,
+"ppp_mascara": 500.4
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Rhetorica Christiana -  Fray Diego Valadés.pdf",
+"titulo": "Rhetorica Christiana -  Fray Diego Valadés",
+"paginas": 446,
+"produtor": "Recoded by LuraDocument PDF v2.28",
+"criador": "Digitized by the Internet Archive",
+"amostra": [
+{
+"p": 1,
+"cm": [
+16.19,
+23.85
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2290,
+"px": [
+850,
+1253
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 2291,
+"px": [
+2550,
+3757
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2550,
+3757
+],
+"ppp": 400.1,
+"cobre": 1.0,
+"ppp_mascara": 400.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 41,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 198,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 199,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 82,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 403,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 404,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 122,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 603,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 604,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 163,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 808,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 809,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 203,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1008,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 1009,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 244,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1213,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 1214,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 284,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1413,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 1414,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 325,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1618,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 1619,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 365,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 1818,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 1819,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 406,
+"cm": [
+14.92,
+22.4
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2023,
+"px": [
+784,
+1176
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 2024,
+"px": [
+2352,
+3528
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2352,
+3528
+],
+"ppp": 400.2,
+"cobre": 1.0,
+"ppp_mascara": 400.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 446,
+"cm": [
+16.09,
+23.88
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 2223,
+"px": [
+845,
+1254
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 133.4,
+"cobre": 1.0
+},
+{
+"xref": 2224,
+"px": [
+2534,
+3762
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+2534,
+3762
+],
+"ppp": 400.1,
+"cobre": 1.0,
+"ppp_mascara": 400.1
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Schön Neues Modell Buch - Johann Siebmacher.pdf",
+"titulo": "Schön Neues Modell Buch - Johann Siebmacher",
+"paginas": 134,
+"produtor": "Samsung Electronics",
+"criador": "Samsung Electronics",
+"amostra": [
+{
+"p": 1,
+"cm": [
+14.25,
+11.36
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 7,
+"px": [
+3371,
+2687
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3371,
+2687
+],
+"ppp": 600.8,
+"cobre": 1.0,
+"ppp_mascara": 600.8
+},
+{
+"xref": 9,
+"px": [
+1124,
+896
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.3,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 13,
+"cm": [
+14.08,
+10.87
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 67,
+"px": [
+3325,
+2567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3325,
+2567
+],
+"ppp": 600.0,
+"cobre": 1.0,
+"ppp_mascara": 600.0
+},
+{
+"xref": 69,
+"px": [
+1109,
+856
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 25,
+"cm": [
+14.04,
+10.87
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 127,
+"px": [
+3324,
+2567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3324,
+2567
+],
+"ppp": 600.7,
+"cobre": 1.0,
+"ppp_mascara": 600.7
+},
+{
+"xref": 129,
+"px": [
+1108,
+856
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.3,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 37,
+"cm": [
+14.04,
+10.87
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 187,
+"px": [
+3324,
+2567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3324,
+2567
+],
+"ppp": 600.7,
+"cobre": 1.0,
+"ppp_mascara": 600.7
+},
+{
+"xref": 189,
+"px": [
+1108,
+856
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.3,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 49,
+"cm": [
+14.04,
+10.87
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 247,
+"px": [
+3324,
+2567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3324,
+2567
+],
+"ppp": 600.7,
+"cobre": 1.0,
+"ppp_mascara": 600.7
+},
+{
+"xref": 249,
+"px": [
+1108,
+856
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.3,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 61,
+"cm": [
+14.04,
+10.87
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 307,
+"px": [
+3324,
+2567
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3324,
+2567
+],
+"ppp": 600.7,
+"cobre": 1.0,
+"ppp_mascara": 600.7
+},
+{
+"xref": 309,
+"px": [
+1108,
+856
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.3,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 74,
+"cm": [
+14.32,
+11.15
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 372,
+"px": [
+3389,
+2639
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3389,
+2639
+],
+"ppp": 601.1,
+"cobre": 1.0,
+"ppp_mascara": 601.1
+},
+{
+"xref": 374,
+"px": [
+1130,
+880
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.5,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 86,
+"cm": [
+14.32,
+11.15
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 432,
+"px": [
+3389,
+2639
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3389,
+2639
+],
+"ppp": 601.1,
+"cobre": 1.0,
+"ppp_mascara": 601.1
+},
+{
+"xref": 434,
+"px": [
+1130,
+880
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.5,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 98,
+"cm": [
+14.08,
+10.87
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 492,
+"px": [
+3325,
+2568
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3325,
+2568
+],
+"ppp": 600.2,
+"cobre": 1.0,
+"ppp_mascara": 600.2
+},
+{
+"xref": 494,
+"px": [
+1109,
+856
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.1,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 110,
+"cm": [
+14.04,
+10.97
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 552,
+"px": [
+3324,
+2595
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3324,
+2595
+],
+"ppp": 601.0,
+"cobre": 1.0,
+"ppp_mascara": 601.0
+},
+{
+"xref": 554,
+"px": [
+1108,
+865
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.3,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 122,
+"cm": [
+14.32,
+11.15
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 612,
+"px": [
+3389,
+2639
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3389,
+2639
+],
+"ppp": 601.1,
+"cobre": 1.0,
+"ppp_mascara": 601.1
+},
+{
+"xref": 614,
+"px": [
+1130,
+880
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.5,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 134,
+"cm": [
+14.5,
+11.29
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 672,
+"px": [
+3426,
+2669
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"mascara_px": [
+3426,
+2669
+],
+"ppp": 600.4,
+"cobre": 1.0,
+"ppp_mascara": 600.4
+},
+{
+"xref": 674,
+"px": [
+1142,
+890
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "JPXDecode",
+"ppp": 200.2,
+"cobre": 1.0
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+},
+{
+"arquivo": "D:\\programas\\EditorImpressao-arquivos\\TESTES EDITOR DE IMPRESSAO\\LIVROS PARA TESTE\\Sobre a Consolação da Filosofia - Severino Boécio.pdf",
+"titulo": "Sobre a Consolação da Filosofia - Severino Boécio",
+"paginas": 50,
+"produtor": "Aspose.Pdf for .NET 10.9.0",
+"criador": "Aspose Ltd.",
+"amostra": [
+{
+"p": 1,
+"cm": [
+9.05,
+12.98
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 206,
+"px": [
+566,
+824
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 149.8,
+"cobre": 1.141
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 5,
+"cm": [
+8.93,
+13.07
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 16,
+"px": [
+586,
+830
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.2,
+"cobre": 1.193
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 10,
+"cm": [
+8.68,
+13.03
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 36,
+"px": [
+570,
+827
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 149.9,
+"cobre": 1.197
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 14,
+"cm": [
+8.71,
+13.03
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 52,
+"px": [
+573,
+827
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.0,
+"cobre": 1.196
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 19,
+"cm": [
+8.5,
+13.0
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 72,
+"px": [
+560,
+824
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 149.9,
+"cobre": 1.2
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 23,
+"cm": [
+8.41,
+12.79
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 88,
+"px": [
+578,
+808
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.1,
+"cobre": 1.243
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 28,
+"cm": [
+8.91,
+13.03
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 108,
+"px": [
+607,
+823
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.1,
+"cobre": 1.232
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 32,
+"cm": [
+8.91,
+13.07
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 124,
+"px": [
+606,
+824
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 149.9,
+"cobre": 1.232
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 37,
+"cm": [
+8.38,
+13.07
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 144,
+"px": [
+575,
+824
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 149.9,
+"cobre": 1.242
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 41,
+"cm": [
+8.31,
+13.07
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 160,
+"px": [
+571,
+826
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.1,
+"cobre": 1.244
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 46,
+"cm": [
+8.41,
+13.07
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 180,
+"px": [
+578,
+825
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.1,
+"cobre": 1.241
+}
+],
+"letras": 0,
+"programa_ppp": 300
+},
+{
+"p": 50,
+"cm": [
+8.48,
+13.14
+],
+"userunit": null,
+"imgs": [
+{
+"xref": 196,
+"px": [
+581,
+830
+],
+"bpc": 8,
+"cs": "DeviceRGB",
+"filtro": "DCTDecode",
+"ppp": 150.0,
+"cobre": 1.24
+}
+],
+"letras": 0,
+"programa_ppp": 300
+}
+]
+}
+]
