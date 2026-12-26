@@ -79,3 +79,85 @@ tracinho de 1 mm no pé, do scan, em quase todas; não conto.
 - 52 (56) curta com nota: texto certo; mais para a esquerda que as outras (uns 6 mm)
 - 53 (57) abertura: certa
 - 54 (58): certa
+- 55 (59): certa
+- 56 (60): certa
+- 57 (61): certa
+- 58 (62): certa
+- 59 (63): certa
+- 60 (64): certa
+- 61 (65): certa
+- 62 (66): texto certo; outra altura que a 63 (2 mm)
+- 63 (67): certa
+- 64 (68) abertura: certa
+- 65 (69): certa
+- 66 (70) curta: certa
+- 67 (71) abertura: certa; fio fino e falhado em cima à esquerda, do scan (3 cm)
+- 68 (72): certa; fiapo fino em cima à direita, do scan (2 cm)
+- 69 (73): certa
+- 70 (74): certa; risquinho do scan em cima à direita
+- 71 (75): certa
+- 72 (76): certa
+- 73 (77): certa
+- 74 (78): certa
+- 75 (79) abertura: certa
+- 76 (80): certa
+- 77 (81) curta: certa
+- 78 (82) abertura: certa
+- 79 (83): certa
+- 80 (84): certa
+- 81 (85) curta: certa
+- 82 (86) abertura: certa
+- 83 (87): certa
+- 84 (88): certa
+- 85 (89): certa; o risco grosso da borda direita do scan saiu inteiro
+- 86 (90): certa
+- 87 (91): certa
+- 88 (92): texto certo; outra altura que a 89 (2 mm; a 89 só tem título, não se nota)
+- 89 (93) título: certa
+- 90 (94) em branco: certa; 2 mm mais baixa que as outras
+- 91 (95) abertura: certa
+- 92 (96): certa
+- 93 (97): certa
+- 94 (98): certa
+- 95 (99): certa
+- 96 (100) abertura: certa
+- 97 (101): certa; carimbo de biblioteca no pé, já no scan ("Reg. 59 190")
+- 98 (102): certa
+- 99 (103): certa
+- 100 (104): texto certo; outra altura que a 101 (2 mm)
+- 101 (105) abertura: certa
+- 102 (106): certa; o hífen de "actuali-" já vem apagado do scan
+- 103 (107): certa, chave inteira
+- 104 (108): certa
+- 105 (109): certa, nota inteira; risco preto grosso e torto (2 cm) sobre o fio da nota, já no scan
+- 106 (110) abertura: certa
+- 107 (111): certa; risco preto grosso sobre a palavra "Qual", já no scan
+- 108 (112) curta com nota: certa
+- 109 (113) título: certa; risco preto torto (2 cm) no alto, já no scan
+- 110 (114) em branco: certa; quase 2 mm mais baixa que as outras
+- 111 (115) abertura: certa; risco preto torto (2 cm) no alto, já no scan
+- 112 (116): texto certo; outra altura que a 113 (2 mm)
+- 113 (117) curta: certa
+- 114 (118) abertura: certa
+- 115 (119): certa
+- 116 (120): certa
+- 117 (121): certa
+- 118 (122): certa; texto uns 3 mm mais para a esquerda
+- 119 (123): certa; a faixa preta larga da direita saiu inteira
+- 120 (124): certa; texto uns 3 mm mais para a esquerda
+- 121 (125): certa; a faixa preta larga da direita saiu inteira
+- 122 (126): certa; texto uns 5 mm mais para a esquerda
+- 123 (127): certa; a faixa preta larga da direita saiu inteira
+- 124 (128): certa
+- 125 (129): certa
+- 126 (130): certa
+- 127 (131): certa
+- 128 (132): certa
+- 129 (133): certa
+- 130 (134): certa
+- 131 (135): certa
+- 132 (136) curta: certa
+- 133 (137) abertura: certa
+- 134 (138): certa
+- 135 (139): certa; risquinho do scan na margem
+- 136 (140): certa
