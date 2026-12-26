@@ -7,13 +7,13 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Em andamento. Item 1: 192 de 223 páginas olhadas. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
+Item 1 feito: 223 de 223 páginas olhadas; faltam os prints, as notas e o relatório. **Achado:** as páginas que faltam no meio do livro são a 94 e a 95
 (com texto), e não a 90 e a 91: a p. 87 do PDF é a 93 (o índice diz "Psique, Alma e Espírito ... 93"), a p. 88 é a 96 (número
 impresso), e o texto não emenda.
 
 ## Plano (copiado da ordem)
 
-1. [em andamento] Olhar as 223 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
+1. [feito] Olhar as 223 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
    do original que é do livro ficou de fora. Commit a cada 50 páginas.
 2. [a fazer] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [a fazer] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
@@ -217,3 +217,34 @@ scan" = está igual no original. Em muitas páginas há um ou dois pontinhos de 
 - 190 (198): certa
 - 191 (199): certa, bem endireitada
 - 192 (200) com nota: certa, endireitada
+- 193 (201): certa
+- 194 (202) com esquema: certa, inteiro; o começo do número 202 e de três linhas falhado, do scan
+- 195 (203): certa
+- 196 (204): certa, bem endireitada
+- 197 (205) com esquema: certa, inteiro
+- 198 (206): certa; tracinho do scan no fim de uma linha
+- 199 (207): certa
+- 200 (208): certa
+- 201 (209) com nota comprida: ERRO, o numerinho 14 do pé (o número do caderno) sumiu; o texto e a nota estão inteiros
+- 202 (210) em branco: ERRO, menor que as outras (13,0 x 19,3 cm)
+- 203 (211) título, Característica fundamental do homem: certa
+- 204 (212) em branco: certa, do tamanho das outras
+- 205 (213) abertura, A tímese parabólica: certa
+- 206 (214): certa
+- 207 (215): certa, bem endireitada
+- 208 (216): certa; pinta do scan na margem
+- 209 (217): certa, bem endireitada
+- 210 (218): certa
+- 211 (219): certa, bem endireitada
+- 212 (220) curta: certa; pinta do scan
+- 213 (221) título, O que em nós é imortal: certa, endireitada
+- 214 (222) em branco: ERRO, menor que as outras (13,0 x 19,3 cm)
+- 215 (223) abertura, A liberdade: certa
+- 216 (224): certa
+- 217 (225) com asteriscos: certa; o numerinho 15 do pé ficou
+- 218 (226) com asteriscos: certa
+- 219 (227) com asteriscos: certa
+- 220 (228): certa
+- 221 (229): certa
+- 222 (230) curta, última página do texto: certa, o cabeçalho na altura das outras; pinta do scan
+- 223 (231) em branco, a última: ERRO, menor que as outras (13,0 x 19,3 cm)
