@@ -7,11 +7,11 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 em andamento: páginas 1 a 178 olhadas.
+Item 1 feito: 221 de 221 páginas olhadas.
 
 ## Plano (copiado da ordem)
 
-1. [em andamento] Olhar as 221 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
+1. [feito] Olhar as 221 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
    do original que é do livro ficou de fora. Commit a cada 50 páginas.
 2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o formulário
@@ -205,3 +205,47 @@ tracinho de 1 mm no pé, do scan, em quase todas; não conto.
 - 176 (178): texto certo; ERRO: 5 a 6 mm mais baixa que a 177, que fica ao lado dela
 - 177 (179): certa; a barra preta grossa de cima saiu inteira
 - 178 (180): certa; o borrão do pé saiu com o corte
+- 179 (181): certa; borrão preto no pé, já no scan
+- 180 (182): certa
+- 181 (183): certa; fiapo fino em cima à esquerda e borrão preto no pé, do scan
+- 182 (184): certa; fiapo fino em cima à direita, do scan (3 cm)
+- 183 (185): certa; pinguinhos do scan sobre "Energia" e "refutar"
+- 184 (186): certa
+- 185 (187): certa
+- 186 (188): certa
+- 187 (189): certa; o risco grosso da direita saiu inteiro
+- 188 (190): certa; resto de linha cinza fina em cima à direita (1 cm), quase não se vê
+- 189 (191): certa; resto de linha cinza fina em cima à esquerda (1,5 cm), quase não se vê
+- 190 (192): certa
+- 191 (193): certa
+- 192 (194): certa
+- 193 (195): certa
+- 194 (196): certa
+- 195 (197): certa; borrãozinho do scan em "aparece" e "indicação"
+- 196 (198): certa, bem endireitada (era bem torta); 5 mm mais alta que a 197, já no scan
+- 197 (199): certa, endireitada
+- 198 (200): certa; a folha entrou torta no scan e foi para o lugar
+- 199 (201): certa
+- 200 (202): certa
+- 201 (203): texto certo; ERRO: barra preta em cima (9 cm) e texto empurrado para a dobra (12 mm de margem de dentro; o
+  costume do livro é 23). O risco debaixo de "sensitivo" é do scan
+- 202 (204): certa, endireitada
+- 203 (205): certa; o risco grosso da direita saiu inteiro
+- 204 (206): certa, bem endireitada; 3 mm mais alta que a 205, já no scan
+- 205 (207): certa
+- 206 (208): certa, bem endireitada; 5 mm mais alta que a 207, já no scan
+- 207 (209): certa
+- 208 (210): certa
+- 209 (211): certa
+- 210 (212): certa
+- 211 (213): certa
+- 212 (214): certa; "repousam" e "indisciplinado" falhados já no scan
+- 213 (215): certa; fiapo pontilhado em cima à esquerda (1 cm) e letras falhadas no 1º verbete, do scan
+- 214 (216): certa; o fiapo de cima saiu
+- 215 (217): certa
+- 216 (218) com nota: certa
+- 217 (219) abertura: igual ao original; no scan o papel mexeu e o texto saiu dobrado, com palavras quase ilegíveis
+- 218 (220): certa
+- 219 (221): certa
+- 220 (222), última de texto: certa, inteira; acaba em "é preciso realizar os exercícios"
+- 221 em branco: certa
