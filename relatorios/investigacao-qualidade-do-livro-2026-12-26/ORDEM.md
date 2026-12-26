@@ -81,14 +81,14 @@ acontece e se já saiu algum pior; o que mais é afetado; e as opções, cada um
 - **Esforço:** alto
 
 ## Decisões
-- D-1181
-- D-1180
-- D-1155
-- D-1048
-- D-1041
-- D-1097
-- D-605
-- D-1017
+- D-1181: Chat 26/12, à pergunta "Posso escrever o pedido do conserto do programa para os 8 livros em latim, que também viria para a sua aprovação?": "Eu acho que pode escrever uma ordem de serviço para um agente investigar o que acontece nesses livros que perde a qualidade, o que está fazendo com que isso aconteça, tipos de soluções, quando isso acontece, esse tipo de coisa, e depois me trazer uma opção aqui para eu escolher, porque o livro não pode sair pior do que entrou no editor de impressão, tem que achar a causa, a raiz disso e ver se isso não está afetando outras coisas também."
+- D-1180: Chat 26/12, à lista de 4 perguntas do resumo, com a sugestão "sim" em cada uma (a 4: "Livros em latim: esperar o conserto do programa, porque hoje a letra sai mais borrada?"): "sim a todas as 4 perguntas" · logo depois: "pera ai na 4 eu falei sim, mas eu não lembro mais qual foi o ocorrido, pode me relembrar, essa minha ação vai resultar em o que? não arrumar o livro ou não fazer mais livros que estão com letra borrada? não entendi"
+- D-1155: Chat 24/12, à pergunta dos 3 livros em latim do LuraDocument (o programa refaz a página com metade dos pontos da imagem; A, esperar um conserto; B, editar assim mesmo) e ao print: "porque ele diminui a qualidade, isso nunca aconteceu antes com nenhum livro, será que não foi nenhum erro do editor? coloque um conferente para investigar, se tiver erros no app, ou no revisor me aponte e faça relatorio."
+- D-1048: Chat 12/12, depois de ver as 7 páginas (prévia x PDF) e dizer "a maioria o pdf sai melhor que a visão de antes né": "o que não pode acontecer é transformar a previa em resultado final como temos agora, pois isso seria uma perda de qualidade, hoje já estamos com uma qualiadade boa de previa" · corrigindo a última palavra: "de pdf***"
+- D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
+- D-1097: Chat 21/12 · "Pronto. Entrada do Editor - Lulio e Mario Ferreira.xlsx — está no chat e também em D:\programas\Biblioteca Digital\Listas para impressao\. Gravei um .csv igual na mesma pasta, caso o Claude Code prefira. Eu acabei de fazer uma lista de livros que eu quero editar com editor de impressão, quero que você pegue um de cada autor e faça uma edição para eu ver como fica, durante a edição verifique problemas no programa. queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - O PDF é feito com 300 pontos por polegada do tamanho declarado, desde julho. As provas de "PDF igual ponto por ponto" das outras
@@ -98,6 +98,25 @@ acontece e se já saiu algum pior; o que mais é afetado; e as opções, cada um
 - O programa tem de rodar no notebook do Kaique (os dados dele estão no `CLAUDE.md`, seção 3).
 
 ## Erros possíveis deste serviço
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`
