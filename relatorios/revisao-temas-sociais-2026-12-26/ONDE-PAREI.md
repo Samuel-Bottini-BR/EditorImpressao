@@ -1,0 +1,127 @@
+# ONDE PAREI — revisão da "Análise de temas sociais", volumes II e III (26/12/2026)
+
+Ordem: `relatorios/revisao-temas-sociais-2026-12-26/ORDEM.md` (lida inteira na pasta principal). Cópia:
+`.claude/worktrees/revisao-temas-sociais`, ramo `revisao-temas-sociais-2026-12-26`, partida `991d31c8`. Começo 10:35.
+Imagens de trabalho (fora do git):
+`C:\Users\fotog\AppData\Local\Temp\claude\s\361730734238\scratchpad\temas\` (cópias dos quatro PDFs, folhas de contato,
+uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
+
+## Situação
+
+Item 1 em andamento: volume II olhado até a p. 50 de 215; volume III por olhar.
+
+## Plano (copiado da ordem)
+
+1. [andando] Olhar as 414 páginas (215 do volume II e 199 do volume III), cada uma ao lado da página do original; anotar cada
+   erro com print; ver se alguma página do original que é do livro ficou de fora. Commit a cada 50 páginas.
+2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+   formulário da entrega.
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1170: "19 e 20 - pode colocar os agentes para revisar"
+- D-1169: "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto, um de cada vez)
+- D-1151: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no
+  aplicativo e se achou algum problema no app, todo aquele esquema."
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores
+  começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar
+  livros, o mesmo esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo
+  elas mesmo"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes
+  faltando." / "se tiver mais de um volume também coloque uma pasta para cada volume"
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## Perguntas para o Samuel
+
+(vazia)
+
+## As páginas, uma linha cada
+
+Número da página do PDF e, entre parênteses, o número impresso (sempre 4 a mais). "Risco em pé" = sombra da lombada na beirada;
+"risco deitado" = faixa preta grossa de 12 cm em cima ou no pé. Comprimentos em cm. "Outra altura" = as duas páginas de frente
+ficaram mais desencontradas do que no scan.
+
+### Volume II
+
+- 1 meia folha de rosto: texto certo (rabiscos do scan); ERRO risco deitado em cima
+- 2 a coleção: certa
+- 3 folha de rosto: texto certo, carimbo como no scan; ERRO risco deitado em cima
+- 4 primeira edição e advertência: certa
+- 5 índice: certa
+- 6 branca: certa
+- 7 (11) abertura: certa
+- 8 branca: certa
+- 9 (13): certa
+- 10 (14): certa
+- 11 (15): certa
+- 12 (16): certa
+- 13 (17): certa
+- 14 (18) curta: texto certo; ERRO outra altura que a 15 (4 mm)
+- 15 (19) abertura: texto certo; ERRO risco deitado no pé
+- 16 (20): certa
+- 17 (21): certa
+- 18 (22): certa
+- 19 (23): certa
+- 20 (24): texto certo; ERRO outra altura que a 21 (3 mm)
+- 21 (25) curta: certa
+- 22 branca: ERRO menor que as outras (14,3 x 20,4 cm em vez de 15,8 x 23,3)
+- 23 (27) abertura: texto certo; ERRO risco deitado no pé
+- 24 (28): certa; tracinho fino de 5 mm à direita
+- 25 (29): certa; risco fino de caneta ou fiapo sobre 10 linhas, já no scan, lê-se tudo
+- 26 (30): texto certo; ERRO outra altura que a 27 (6 mm mais baixo)
+- 27 (31): certa
+- 28 (32): texto certo (primeiras linhas falhadas já no scan); ERRO risco em pé, 10 cm ou mais, à direita
+- 29 (33) curta: certa
+- 30 branca: certa
+- 31 (35) abertura: texto certo; ERRO risco deitado no pé
+- 32 (36): texto certo, fiapo do scan; ERRO risco em pé à direita, fino, quase a página toda
+- 33 (37): certa
+- 34 (38): texto certo, fiapo do scan; ERRO risco em pé à direita
+- 35 (39): certa
+- 36 (40): texto certo, fiapo do scan; ERRO risco em pé à direita
+- 37 (41): certa
+- 38 (42): certa; fiapo do scan
+- 39 (43): certa
+- 40 (44) curta: texto certo; ERRO risco em pé à direita em cima, e outra altura que a 41 (5 mm)
+- 41 (45) abertura: texto certo; ERRO risco deitado no pé
+- 42 (46): texto certo (borrão em "pertence", já no scan); ERRO risco em pé à direita
+- 43 (47): certa
+- 44 (48) curta: texto certo; ERRO risco em pé à direita, e outra altura que a 45 (5 mm)
+- 45 (49) abertura: texto certo; ERRO risco deitado no pé
+- 46 (50): texto certo; ERRO risco em pé à direita embaixo
+- 47 (51): certa
+- 48 (52): certa
+- 49 (53): certa
+- 50 (54): texto certo; ERRO risco em pé à direita embaixo
+- 51 (55): certa
+- 52 (56): texto certo; ERRO risco em pé à direita
+- 53 (57): certa
+- 54 (58): texto certo; ERRO outra altura que a 55 (3 mm); fiapo solto à direita em cima
+- 55 (59) abertura: texto certo; ERRO risco deitado no pé
+- 56 (60): certa; tracinho de 7 mm à direita em cima
+- 57 (61): certa
+- 58 (62): texto certo; ERRO risco em pé à direita
+- 59 (63): texto certo; ERRO moldura preta do scan em três lados (esquerda, direita e pé), página de outro tamanho
+  (16,1 x 22,8 cm), 3 mm mais alta que a 58
+- 60 branca: certa
+- 61 (65) abertura: texto certo; ERRO risco deitado no pé
+- 62 (66): texto certo; ERRO a tarja preta inteira da lombada ficou à direita (19 cm de comprimento, 3 a 6 mm de largura)
+- 63 (67): certa (última letra de algumas linhas do pé falhada já no scan)
+- 64 (68): texto certo; ERRO risco em pé à direita embaixo, e outra altura que a 65 (2 mm)
+- 65 (69) curta: certa
+- 66 branca: certa
+- 67 (71) abertura: texto certo; ERRO risco deitado no pé e risco em pé à esquerda
+- 68 (72): texto certo; ERRO risco em pé à direita, grosso
+- 69 (73): certa
+- 70 (74): certa; tracinho à direita embaixo
+- 71 (75): certa
+- 72 (76): texto certo; ERRO risco em pé à direita, e outra altura que a 73 (5 mm)
+- 73 (77) curta: certa
+- 74 branca: certa
+- 75 (79) abertura: texto certo; ERRO risco deitado no pé e risco em pé à esquerda
