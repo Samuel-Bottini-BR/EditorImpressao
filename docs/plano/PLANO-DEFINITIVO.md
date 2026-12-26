@@ -1246,3 +1246,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 26/12/2026 | **Aprovado o agente que termina a entrega da terceira parte do motor da prévia (D-1171).** Ele: "1 - aprovo" | chat | Samuel |
 | 26/12/2026 | **A edição usa uma cópia só do programa para todos os agentes de edição, e os projetos dos livros ficam numa pasta fixa (D-1172).** Ele: "aprovo, uma cópia só para os agentes de edição" | chat | Samuel |
 | 26/12/2026 | **Aprovado o agente que continua a edição: os 15 livros comuns que faltam, com a cópia única (D-1173).** Ele: "aprovo, pode abrir o agente da edição" | chat | Samuel |
+| 26/12/2026 | **Filosofias da afirmação e da negação: edita-se o xerox (MFS-043), não o digitado (D-1174).** Ele: "É, vamos usar o Xerox" | chat (voz) | Samuel |
