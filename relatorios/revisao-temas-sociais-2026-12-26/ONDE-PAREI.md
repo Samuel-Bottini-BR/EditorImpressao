@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III até a p. 166 de 199.
+Item 1: os dois volumes olhados inteiros (215 de 215 e 199 de 199).
 
 ## Plano (copiado da ordem)
 
@@ -440,3 +440,36 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 - 164 (168): texto certo; ERRO outra altura que a 165 (2 mm)
 - 165 (169) abertura: texto certo; ERRO risco deitado no pé (12 cm)
 - 166 (170): certa
+- 167 (171): certa
+- 168 (172): texto certo; ERRO a tarja preta da lombada ficou à direita, a página toda (21 cm, até 5 mm); a pior do volume; outra altura que a 169 (4 mm)
+- 169 (173): certa
+- 170 (174): texto certo; ERRO outra altura que a 171 (5 mm)
+- 171 (175) curta: texto certo; ERRO risco deitado no pé (12 cm)
+- 172 branca: certa
+- 173 (177) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 174 (178): texto certo; ERRO risco em pé à direita, grosso embaixo (até 3 mm); outra altura que a 175 (4 mm)
+- 175 (179): certa
+- 176 (180): texto certo; ERRO risco em pé à direita na metade de baixo, com canto no pé; outra altura que a 177 (3 mm)
+- 177 (181): certa
+- 178 (182): texto certo; ERRO risco em pé à direita, grosso embaixo, e linha no pé (12 cm); outra altura que a 179 (4 mm)
+- 179 (183): certa
+- 180 (184): texto certo; ERRO risco em pé à direita, a página toda, e mancha em cima; o vinco do papel já é do scan
+- 181 (185): certa
+- 182 (186): texto certo; ERRO outra altura que a 183 (3 mm)
+- 183 (187): texto certo; ERRO risco em pé à esquerda, a página toda, com canto e linha no pé
+- 184 (188): texto certo; ERRO risco em pé à direita embaixo, e linha no pé (9 cm); outra altura que a 185 (4 mm)
+- 185 (189): certa
+- 186 (190): texto certo; ERRO risco em pé à direita, quase a página toda, e linha no pé; outra altura que a 187 (4 mm)
+- 187 (191): certa
+- 188 (192): certa; pontinhos na beira das linhas já no scan
+- 189 (193): certa
+- 190 (194) curta: certa
+- 191 (195) abertura: certa
+- 192 (196): certa
+- 193 (197): certa
+- 194 (198): certa
+- 195 (199): certa; vinco do papel à esquerda já no scan
+- 196 (200) curta: certa; mancha e vinco do papel em cima à direita já no scan
+- 197 (201) abertura: certa
+- 198 (202): texto certo; mais para a direita que as outras (a conferir na medida de lado)
+- 199 (203) última: certa; o livro acaba aqui, com a frase terminada
