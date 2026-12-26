@@ -7,14 +7,15 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 feito: 223 páginas olhadas, as 40 cortadas à mão conferidas de novo, prints montados. As notas também. Falta o relatório.
+PRONTO PARA CONFERIR. Os três itens feitos: as 223 páginas olhadas, as notas e o relatório `erros`. É 1 erro, em 2 páginas (duas páginas em
+branco menores: 26 e 156). Nenhum texto se perdeu. As 40 páginas cortadas à mão estão certas. No scan faltam as páginas 1 a 5 do livro.
 
 ## Plano (copiado da ordem)
 
 1. [feito] Olhar as 223 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
    do original que é do livro ficou de fora. Commit a cada 50 páginas.
 2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [a fazer] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+3. [feito] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
    formulário da entrega.
 
 ## Arquivos que vou mexer
@@ -47,7 +48,98 @@ Item 1 feito: 223 páginas olhadas, as 40 cortadas à mão conferidas de novo, p
 - O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um
   revisor por livro (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
 
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF: só li. No livro como está hoje, quem imprimir tem o texto inteiro da 6 à 227, duas páginas em branco
+menores que as outras (26 e 156) e o texto de todas as páginas mais para o pé.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. No relatório, cada coisa diz se é defeito, escolha ou do scan, e a causa não provada
+está dita como dedução.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 223 páginas, cada uma ao lado da mesma página do scan; medi tamanho, beiradas, lugar e altura do texto; procurei a tinta do scan
+que não chegou ao PDF; tirei do projeto guardado a lista das 40 páginas cortadas à mão e conferi cada uma de novo; montei 7 prints; escrevi
+as notas e o relatório; comparei com o diário e o registro de quem editou depois de olhar as páginas.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-problema-social-2026-12-26/erros.md`, `.html`, `.pdf` (8 páginas, 2,5 MB, abre)
+- `relatorios/revisao-problema-social-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-problema-social-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-problema-social-2026-12-26/prints/`: `certo-cortadas-a-mao.png`, `do-scan-carimbo-e-numero.png`, `do-scan-letras-falhadas-p107.png`, `erro-1-brancas-menores.png`, `falta-no-scan-comeco.png`, `observacao-texto-longe-da-dobra.png`, `observacao-texto-para-o-pe.png`
+- `relatorios/revisao-problema-social-2026-12-26/programas/`: `altura_dos_pares.py`, `beiradas.py`, `branco_de_cima_e_do_pe.py`, `contato_do_editado.py`, `contato_do_original.py`, `copiar_para_rascunho.py`, `cortadas_a_mao.py`, `desenho_dos_prints.py`, `deslocamento.py`, `gravar.py`, `lado_a_lado.py`, `lugar_do_texto.py`, `medir_paginas.py`, `o_que_sumiu.py`, `paginas_repetidas.py`, `perda_junto_do_texto.py`, `prints_problema_social.py`
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1176 e D-1162: as 223 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: conferi o risco da dobra por conta própria: não há nenhum neste livro; e as 40 páginas tiradas à mão não perderam nada.
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido pela edição.
+- D-1106: é o volume IX, o último, da Coleção Problemas Sociais; acaba na 227 do livro, no último artigo do índice. Faltam no scan as
+  páginas 1 a 5.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro do commit rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`
+- imagem de olhar (original ao lado do editado) → `lado_a_lado.py`
+- tamanho e risco → `medir_paginas.py`, `beiradas.py`; lado → `lugar_do_texto.py`
+- altura → `deslocamento.py`, `altura_dos_pares.py`, `branco_de_cima_e_do_pe.py`
+- tinta perdida → `o_que_sumiu.py`, `perda_junto_do_texto.py`; as 40 à mão → `cortadas_a_mao.py`; repetidas → `paginas_repetidas.py`
+- prints → `prints_problema_social.py` (com as peças de `desenho_dos_prints.py`); três formatos → `gravar.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas em branco, o branco de cima e do pé, a altura dos pares, o branco dos lados nas p. 131 e 197, a conta da
+  tinta perdida junto do texto.
+- **Olho:** as 223 páginas (Abri 223 de 223), as 40 cortadas à mão outra vez, a numeração, a emenda das frases, e cada print aberto no
+  caminho final, depois da última gravação (Abri 7 de 7).
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- O texto mais para o pé vem de medida em 188 páginas cheias; a causa é dedução, não refiz o livro. Não contei como erro.
+- Que as p. 131 e 197 estejam mais longe da dobra por causa do corte à mão também é dedução.
+- Não tenho outro exemplar: o que falta no scan vem dos números e do índice. A lista da coleção e a folha de rosto não têm número impresso.
+- Li o registro e o diário depois de olhar as páginas, mas antes de conferir as 40 pela segunda vez.
+- As linhas das páginas foram gravadas em grupos, e não página a página.
+- Às 15:03 a trava acusou uma vez "Permission denied" no arquivo de tranca dela, quando pedi muitas leituras juntas. Não mexi em nada dela;
+  os pedidos seguintes passaram.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Já conhecido, confirmado aqui: a página "deixada em branco" sai de outro tamanho (2 de 6).
+- A investigar junto com as "Margens iguais": o texto do livro inteiro mais para o pé, como na Filosofia da crise e na Noologia geral.
+- Ideia para a edição: depois de cortar à mão uma abertura, conferir o branco dos dois lados (p. 131 e 197).
+
 ## Perguntas para o Samuel
+
+## Commit
+
+Item 1: o último é `9a697402`. Item 2: `a7f64b17`. O último commit deste ramo é o do item 3 e traz também o acerto das notas.
 
 ## As páginas, uma linha cada
 

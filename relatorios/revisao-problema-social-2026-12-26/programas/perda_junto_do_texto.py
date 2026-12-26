@@ -17,8 +17,9 @@ def main(pasta):
         if M is None or q < 15: print(f"p. {n}: sem encaixe ({q}); olhar"); continue
         v = cv2.warpAffine((ed < 140).astype(np.uint8), M, (w, h)); t = ((sc < 128) & (cv2.dilate(v, np.ones((9, 9), np.uint8)) == 0)).astype(np.uint8)
         k = int(12 / MM) | 1; perto = cv2.dilate(cv2.morphologyEx(v, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)), np.ones((k, k), np.uint8))
-        _, rot, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(t, np.ones((3, 3), np.uint8)))
-        r = [(round(x * MM), round(y * MM), round(c * MM, 1), round(d * MM, 1)) for i, (x, y, c, d, a) in enumerate(st) if i and max(c, d) * MM > .8 and perto[y + d // 2, x + c // 2]]
+        # so os pontos perdidos que estao mesmo perto do texto (e nao a caixa em volta: o risco do alto e a sombra formam um "L")
+        _, _, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(t * perto, np.ones((3, 3), np.uint8)))
+        r = [(round(x * MM), round(y * MM), round(c * MM, 1), round(d * MM, 1)) for x, y, c, d, _ in st[1:] if max(c, d) * MM > .8]
         limpas += not r
         if r: print(f"p. {n}: (x, y, larg, alt mm)", r[:8], f"... {len(r)}" if len(r) > 8 else "")
     print("paginas sem nada perdido junto do texto:", limpas)

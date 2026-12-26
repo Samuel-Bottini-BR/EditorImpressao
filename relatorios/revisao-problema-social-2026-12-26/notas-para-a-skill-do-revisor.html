@@ -88,13 +88,16 @@ tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
 <ul>
 <li><strong><code>cortadas_a_mao.py</code> (novo) é o jeito mais rápido de conferir um corte.</strong> O que sumiu aparece em vermelho no lugar de onde saiu, e a
   sombra se separa do texto num olhar. Não esconde nenhuma faixa. O <code>o_que_sumiu.py</code> esconde 21 mm junto da dobra.</li>
-<li><strong><code>perda_junto_do_texto.py</code> (novo)</strong> faz a mesma conta nas 223 e lista só o que está a menos de 6 mm do texto. <strong>Onde ele erra:</strong> quando
-  o risco do alto e a sombra da dobra se encostam, viram um "L" que cerca a página, e ele lista a página inteira (55 páginas, entre elas
-  as p. 7, 22 e 24). Todas começam no risco do alto (18 mm); nenhuma é texto.</li>
+<li><strong><code>perda_junto_do_texto.py</code> (novo)</strong> faz a mesma conta nas 223 e lista só o que está a menos de 6 mm do texto. Das 217 páginas com texto,
+  216 deram zero. A que sobrou, a p. 184, é um pedaço da sombra da dobra. As cinco brancas do scan não encaixam: têm de ser olhadas.</li>
+<li><strong>Meu primeiro jeito dessa conta errou:</strong> o risco do alto e a sombra da dobra se encostam e formam um "L" em volta da página, e ele listou
+  55 páginas. O certo é contar ponto por ponto, e não a caixa em volta da mancha.</li>
 <li><strong><code>medir_paginas.py</code></strong> achou as duas páginas em branco menores.</li>
 <li><strong><code>lugar_do_texto.py</code></strong> mostrou as p. 131 e 197 com o texto 6 a 7 mm mais longe da dobra. De olho, na página sozinha, não se nota.</li>
 <li><strong><code>altura_dos_pares.py</code> deu alarme falso:</strong> dizia que no scan as páginas de frente estavam 15 a 19 mm desencontradas. Era o risco fino
   do alto do papel, tomado por cabeçalho. Vale o <code>deslocamento.py</code>, que compara o miolo do texto.</li>
+<li><strong>O <code>relatorio.gravar</code> encolhe o print</strong> ao espaço que sobra na folha: um print virou um selo. Mudei a ordem das partes até todos se
+  lerem. Abra o PDF depois de gravar.</li>
 <li><strong><code>beiradas.py</code></strong> listou dezenas de páginas só porque o texto fica perto do pé. Aqui não serviu.</li>
 </ul>
 <h2>3. O que achei neste tipo de livro</h2>
@@ -150,6 +153,6 @@ não tem).</p>
   lidos só no fim.</li>
 <li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 15:12</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 15:17</p>
 </body>
 </html>

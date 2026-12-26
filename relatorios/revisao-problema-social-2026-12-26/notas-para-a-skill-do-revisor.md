@@ -27,13 +27,16 @@ tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.
 
 - **`cortadas_a_mao.py` (novo) é o jeito mais rápido de conferir um corte.** O que sumiu aparece em vermelho no lugar de onde saiu, e a
   sombra se separa do texto num olhar. Não esconde nenhuma faixa. O `o_que_sumiu.py` esconde 21 mm junto da dobra.
-- **`perda_junto_do_texto.py` (novo)** faz a mesma conta nas 223 e lista só o que está a menos de 6 mm do texto. **Onde ele erra:** quando
-  o risco do alto e a sombra da dobra se encostam, viram um "L" que cerca a página, e ele lista a página inteira (55 páginas, entre elas
-  as p. 7, 22 e 24). Todas começam no risco do alto (18 mm); nenhuma é texto.
+- **`perda_junto_do_texto.py` (novo)** faz a mesma conta nas 223 e lista só o que está a menos de 6 mm do texto. Das 217 páginas com texto,
+  216 deram zero. A que sobrou, a p. 184, é um pedaço da sombra da dobra. As cinco brancas do scan não encaixam: têm de ser olhadas.
+- **Meu primeiro jeito dessa conta errou:** o risco do alto e a sombra da dobra se encostam e formam um "L" em volta da página, e ele listou
+  55 páginas. O certo é contar ponto por ponto, e não a caixa em volta da mancha.
 - **`medir_paginas.py`** achou as duas páginas em branco menores.
 - **`lugar_do_texto.py`** mostrou as p. 131 e 197 com o texto 6 a 7 mm mais longe da dobra. De olho, na página sozinha, não se nota.
 - **`altura_dos_pares.py` deu alarme falso:** dizia que no scan as páginas de frente estavam 15 a 19 mm desencontradas. Era o risco fino
   do alto do papel, tomado por cabeçalho. Vale o `deslocamento.py`, que compara o miolo do texto.
+- **O `relatorio.gravar` encolhe o print** ao espaço que sobra na folha: um print virou um selo. Mudei a ordem das partes até todos se
+  lerem. Abra o PDF depois de gravar.
 - **`beiradas.py`** listou dezenas de páginas só porque o texto fica perto do pé. Aqui não serviu.
 
 ## 3. O que achei neste tipo de livro

@@ -46,11 +46,10 @@ def main(pasta, saida):
         m = (np.asarray(im.convert("L"))[:, int(x0):int(x1)] < 110).mean(1); w = np.where(m > .06)[0]; w = w[w > 25 * k]
         return int(w[0]), int(w[-1])
     a0, a1 = bloco(so, so.width * .18, so.width * .38); b0, b1 = bloco(p, p.width * .18, p.width * .40)
-    a1 += 4; b1 += 4   # a seta comeca logo abaixo da ultima linha, sem riscar a letra
     d = ImageDraw.Draw(so); g = ImageDraw.Draw(p); cm = lambda v: f"{v / k / 10:.1f} cm".replace(".", ",")
     for v in (18.3, 213.6): d.line([(0, y(v)), (so.width, y(v))], fill=VERM, width=2)
-    x = int(so.width * .147); cota(d, x, y(18.3), a0, cm(a0 - y(18.3)), f); cota(d, x, a1, y(213.6), cm(y(213.6) - a1), fonte(17))
-    x = int(p.width * .128); cota(g, x, 0, b0, cm(b0), f); cota(g, x, b1, p.height, cm(p.height - b1), f)
+    x = int(so.width * .147); cota(d, x, y(18.3), a0, cm(a0 - y(18.3)), f); cota(d, x, a1 + 4, y(213.6), cm(y(213.6) - a1), fonte(17))   # +4 so no desenho, para nao riscar a letra
+    x = int(p.width * .128); cota(g, x, 0, b0, cm(b0), f); cota(g, x, b1 + 4, p.height, cm(p.height - b1), f)
     folha("Para você ver — o texto fica mais para o pé da página", "Páginas 142 e 143 (no livro, 146 e 147). É assim no livro inteiro.",
           [(O, "as linhas vermelhas são o alto e o pé do papel do livro; acima dele há uma faixa branca da máquina de xerox", AZUL, so),
            (E, "o branco de cima ficou bem maior que o do pé", LARANJA, moldura(p))], A("observacao-texto-para-o-pe.png"))
