@@ -157,3 +157,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-filosofia-crise-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1170 — texto 6278586d551d — selo 78db600ea7e8
+**Aberta:** 26/12/2026 11:22 — selo 4e9208a18b69
