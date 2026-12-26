@@ -708,3 +708,19 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   cinzenta impressa da folha de rosto sai mais estreita; texto mais para o pé (21 mm em cima, 9 embaixo), defeito já anotado.
 - **Lado a lado:** `prints/legibilidade-economia-1-1.png` a `-6.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Tratado de economia\Volume I\` (223 páginas), 2 linhas no registro e nas colunas.
+
+### Item 3 — Tratado de economia, volume II (MFS-080 = MFS-082), D comum, 111 folhas
+
+- **Olhei antes:** 1ª edição, fevereiro de 1962. **A folha de rosto completa não está no scan**: o livro começa numa página só com o
+  título. O resto está completo; número impresso = página do PDF + 6. Tirada a metade em branco da folha 1. Em branco (PDF) 4, 20, 34,
+  68, 76, 82, 86, 100, 106, 112, 122, 140, 178 e 196. Filtro comparado na p. 60: Preto e branco.
+- **Os três jeitos de cortar** (221 páginas): de sempre, risco preto em 105; sem corte, 154; seguindo o conteúdo, 3, e faixa deitada no
+  alto em 4. **Escolhido: seguindo o conteúdo, com 9 páginas à mão** (as que mandavam no tamanho, a faixa da 24 e as duas últimas).
+  Depois disso, nenhum risco nem faixa, fora um risquinho fino embaixo do texto da 220.
+- **Olhei todos os avisos do "Para revisar"** (inclinação em 9 páginas, "as contas discordam" na 11, "Corte deixou algo de fora" na 3,
+  "Parece em branco" na 101, números do programa): todas certas.
+- **Conferido:** as 221 páginas na folha de contato, nos dois PDFs; faltas abertas (só borda, sombra e número a lápis "863" da
+  biblioteca, na margem da 94 e da 220); 163 e 177 apontadas por fim de linha cortado: abri, inteiras.
+- **Fica como está:** 80 e 150 com a letra torcida no próprio xerox (a folha andou na hora da cópia); carimbo na 94.
+- **Lado a lado:** `prints/legibilidade-economia-2-1.png` a `-6.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Tratado de economia\Volume II\` (221 páginas), 2 linhas no registro e nas colunas.

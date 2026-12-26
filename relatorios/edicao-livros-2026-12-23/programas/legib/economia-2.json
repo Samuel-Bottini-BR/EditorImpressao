@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "economia-2-1",
+  "livro": "Tratado de economia, volume II",
+  "oque": "a edição e a advertência",
+  "orig": "livros/economia-2.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/economia-2-conteudo2.pdf",
+  "pag_final": 2,
+  "onde_orig": "folha 2, à esquerda",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.49,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "economia-2-2",
+  "livro": "Tratado de economia, volume II",
+  "oque": "o índice",
+  "orig": "livros/economia-2.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/economia-2-conteudo2.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 2, à direita",
+  "zoom_orig": [
+   0.55,
+   0.2,
+   0.95,
+   0.45
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "economia-2-3",
+  "livro": "Tratado de economia, volume II",
+  "oque": "letra torcida já no xerox",
+  "orig": "livros/economia-2.pdf",
+  "pag_orig": 41,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/economia-2-conteudo2.pdf",
+  "pag_final": 80,
+  "onde_orig": "folha 41, à esquerda",
+  "zoom_orig": [
+   0.075,
+   0.15,
+   0.45,
+   0.4
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "economia-2-4",
+  "livro": "Tratado de economia, volume II",
+  "oque": "letra torcida já no xerox",
+  "orig": "livros/economia-2.pdf",
+  "pag_orig": 76,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/economia-2-conteudo2.pdf",
+  "pag_final": 150,
+  "onde_orig": "folha 76, à esquerda",
+  "zoom_orig": [
+   0.025,
+   0.15,
+   0.4,
+   0.4
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "economia-2-5",
+  "livro": "Tratado de economia, volume II",
+  "oque": "o carimbo da biblioteca fica",
+  "orig": "livros/economia-2.pdf",
+  "pag_orig": 48,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/economia-2-conteudo2.pdf",
+  "pag_final": 94,
+  "onde_orig": "folha 48, à esquerda",
+  "zoom_orig": [
+   0.0,
+   0.75,
+   0.35,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "economia-2-6",
+  "livro": "Tratado de economia, volume II",
+  "oque": "texto",
+  "orig": "livros/economia-2.pdf",
+  "pag_orig": 38,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/economia-2-conteudo2.pdf",
+  "pag_final": 75,
+  "onde_orig": "folha 38, à direita",
+  "zoom_orig": [
+   0.525,
+   0.15,
+   0.9,
+   0.4
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]
