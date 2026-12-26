@@ -1,0 +1,1239 @@
+# Testes afetados e o que está ao redor
+
+Versão: 6a61eba268acc1dc87214a946b7bd1c3f49fdb99 (partida c17c0c0d02b8a322c75dfd9db5b459797350e5be)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- core/paginas_guardadas.py
+- core/pipeline.py
+- relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3.html
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3.md
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3.pdf
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/caso-paginas-12-e-13.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/caso/medidas-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/caso/medidas-depois.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/causa-confirmada-escola-pagina1.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/causa-confirmada-escola-pagina100.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/confirmar_causa.py
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/escola_p035-miniaturas.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/graduale_p221-miniaturas.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/marial_p007-miniaturas.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/medidas.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/palatino_p066-miniaturas.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/palatino_p067-miniaturas.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos/siebmacher_p009-miniaturas.png
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos_das_miniaturas.py
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medidas/memoria32-depois.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medidas/tela-depois-2.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medidas/tela-depois-3.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medidas/tela-depois.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medidas/tela-sem-disco.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_sem_disco.py
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/montar_print.py
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/mutacoes-item3.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/partida-item2.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/pdf-gabarito-c17c0c0d.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/pdf-gabarito-depois.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/pdf-igual-gabarito.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/pdf-igual-projetos.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/pdf-projetos-c17c0c0d.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/pdf-projetos-depois.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/print_do_caso.py
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/tempos-todas-as-paginas.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/testes-antigos-item3-continuacao.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/testes-antigos-item3.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/testes-antigos-item6.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/vizinhas-na-escola.json
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/vizinhas_na_escola.py
+- tests/test_decisoes_9b2.py
+- tests/test_graves_d649_miniatura_igual_ao_pdf.py
+- tests/test_livro_aberto.py
+- tests/test_motor_da_previa_parte3.py
+- ui/janela_principal.py
+- ui/tarefas.py
+- ui/tela_conferir.py
+- ui/widgets/tira_miniaturas.py
+- ui/widgets/todas_as_paginas.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- tests/test_ajustar_pedaco.py
+- tests/test_ajustar_pedaco_na_aba_marcar.py
+- tests/test_ajustar_pedaco_na_folha_girada.py
+- tests/test_ajustar_pedaco_quatro_cantos.py
+- tests/test_ajustar_pedaco_so_figura.py
+- tests/test_alerta_pb.py
+- tests/test_antigo_aberto_vira_pronto.py
+- tests/test_aquecimento.py
+- tests/test_atualizador_d851.py
+- tests/test_atualizador_novo.py
+- tests/test_atualizador_volta2.py
+- tests/test_atualizador_volta3.py
+- tests/test_atualizador_volta4.py
+- tests/test_atualizador_volta5.py
+- tests/test_automatico_pular_depois_de_dividir.py
+- tests/test_avisos.py
+- tests/test_barra_de_menu.py
+- tests/test_borda_preta.py
+- tests/test_borda_preta_paginas_do_samuel.py
+- tests/test_bug_04_11_pincel_tamanho.py
+- tests/test_caderno_segue_as_etapas.py
+- tests/test_caixas_scantailor.py
+- tests/test_caixinha_do_dividir_nao_volta.py
+- tests/test_camadas.py
+- tests/test_cartao_pdf_gerado.py
+- tests/test_cartoes_e_previas.py
+- tests/test_cartoes_seguem_as_caixinhas.py
+- tests/test_claro_no_escuro.py
+- tests/test_claro_no_escuro_na_tela.py
+- tests/test_conferencia.py
+- tests/test_conferencia_5.py
+- tests/test_conferencia_6.py
+- tests/test_configuracoes_em_partes.py
+- tests/test_contas_iguais_mais_rapidas.py
+- tests/test_converter_zonas_ao_abrir.py
+- tests/test_core.py
+- tests/test_cores_scantailor.py
+- tests/test_cores_scantailor_na_tela.py
+- tests/test_corte_folga_1mm.py
+- tests/test_corte_nao_come_conteudo.py
+- tests/test_corte_pelo_conteudo_livro.py
+- tests/test_corte_pelo_conteudo_na_tela.py
+- tests/test_corte_pelo_conteudo_no_programa.py
+- tests/test_corte_previa_igual_pdf.py
+- tests/test_decisoes.py
+- tests/test_decisoes_9b1.py
+- tests/test_decisoes_9b2.py
+- tests/test_decisoes_ajudante_da_atualizacao.py
+- tests/test_decisoes_antes_depois_da_ferramenta.py
+- tests/test_decisoes_atualizacao.py
+- tests/test_decisoes_atualizacao_volta5.py
+- tests/test_decisoes_automatico.py
+- tests/test_decisoes_automatico_margens_no_depois.py
+- tests/test_decisoes_automatico_opcoes_do_filtro.py
+- tests/test_decisoes_automatico_ver_como_fica.py
+- tests/test_decisoes_aviso_de_memoria.py
+- tests/test_decisoes_avisos.py
+- tests/test_decisoes_brasao.py
+- tests/test_decisoes_caderno_numeros.py
+- tests/test_decisoes_caderno_tela_grande.py
+- tests/test_decisoes_capa_aberta.py
+- tests/test_decisoes_d622_clicar_fora.py
+- tests/test_decisoes_desfazer_pagina.py
+- tests/test_decisoes_desinstalar.py
+- tests/test_decisoes_dividir.py
+- tests/test_decisoes_dividir_arrastar.py
+- tests/test_decisoes_dividir_aviso.py
+- tests/test_decisoes_dividir_linha.py
+- tests/test_decisoes_dividir_metade.py
+- tests/test_decisoes_ferramentas_antes_depois.py
+- tests/test_decisoes_ferramentas_lado.py
+- tests/test_decisoes_filtro_automatico.py
+- tests/test_decisoes_fundo_tirado.py
+- tests/test_decisoes_girar_capa.py
+- tests/test_decisoes_girar_dividir_duas.py
+- tests/test_decisoes_girar_pagina.py
+- tests/test_decisoes_girar_paginas_aplicar_em.py
+- tests/test_decisoes_gravura_a_mao.py
+- tests/test_decisoes_gravura_pular.py
+- tests/test_decisoes_gravuras_cinza.py
+- tests/test_decisoes_impressao.py
+- tests/test_decisoes_juntar_todas.py
+- tests/test_decisoes_livreto_ver.py
+- tests/test_decisoes_marcacoes.py
+- tests/test_decisoes_montar_cadernos.py
+- tests/test_decisoes_motor_da_previa.py
+- tests/test_decisoes_mover.py
+- tests/test_decisoes_mover_lado.py
+- tests/test_decisoes_nucleo.py
+- tests/test_decisoes_nucleo2.py
+- tests/test_decisoes_ordem_folhas.py
+- tests/test_decisoes_pagina_em_branco.py
+- tests/test_decisoes_painel_livro.py
+- tests/test_decisoes_par_escolhe_e_arrasta.py
+- tests/test_decisoes_preparo_d749.py
+- tests/test_decisoes_previa_dividida.py
+- tests/test_decisoes_previa_numero.py
+- tests/test_decisoes_quadrados_brancos.py
+- tests/test_decisoes_respeitar_gravuras.py
+- tests/test_decisoes_shift_todas_as_telas.py
+- tests/test_decisoes_so_as_letras.py
+- tests/test_decisoes_tamanho_no_par.py
+- tests/test_decisoes_tela.py
+- tests/test_decisoes_testes_a_distancia.py
+- tests/test_decisoes_tira_em_pares.py
+- tests/test_decisoes_tira_marca_a_tela.py
+- tests/test_decisoes_tira_numero_real.py
+- tests/test_decisoes_tira_pares_juntas.py
+- tests/test_decisoes_ver.py
+- tests/test_decoracao_no_preto_e_branco.py
+- tests/test_desentortar_conferir_de_novo.py
+- tests/test_desentortar_medida_por_tras.py
+- tests/test_desentortar_na_tela.py
+- tests/test_desentortar_protecao.py
+- tests/test_desentortar_scantailor.py
+- tests/test_detectar_regioes.py
+- tests/test_dialogo_impressao.py
+- tests/test_dividir_ajustes_03_11.py
+- tests/test_dividir_desmarcada_caixinha.py
+- tests/test_dividir_na_tela.py
+- tests/test_dividir_no_programa.py
+- tests/test_duas_camadas.py
+- tests/test_editar_zonas.py
+- tests/test_editor_selecao.py
+- tests/test_em_branco.py
+- tests/test_empacotar.py
+- tests/test_empacotar_teste_velocidade.py
+- tests/test_endireitar_g5.py
+- tests/test_endireitar_na_tela.py
+- tests/test_endireitar_no_programa.py
+- tests/test_escolha_sem_a_trava_de_tinta.py
+- tests/test_etapa10a_nao_comer.py
+- tests/test_etapa10b_imagem.py
+- tests/test_falha_do_scantailor_vai_ao_erros_log.py
+- tests/test_filtro_com_selecao.py
+- tests/test_filtros_algoritmos.py
+- tests/test_filtros_tela_cheia.py
+- tests/test_folhear_pdf.py
+- tests/test_garantir_selecao_corrida.py
+- tests/test_gerar_o_mesmo_livro_de_novo.py
+- tests/test_girar.py
+- tests/test_girar_cartoes_e_previas.py
+- tests/test_girar_na_tela.py
+- tests/test_gravacao_aguenta_queda_de_energia.py
+- tests/test_gravar_por_tras.py
+- tests/test_graves_d648_cartoes_da_tela_cheia.py
+- tests/test_graves_d649_miniatura_igual_ao_pdf.py
+- tests/test_gravura_na_aba_marcar.py
+- tests/test_gravura_no_processamento.py
+- tests/test_guias.py
+- tests/test_historico_depois_de_reabrir.py
+- tests/test_impressao.py
+- tests/test_ja_existe_arquivo_com_esse_nome.py
+- tests/test_janela_cabe_na_tela.py
+- tests/test_limpar_papel.py
+- tests/test_limpar_pontinhos_na_tela.py
+- tests/test_limpar_pontinhos_no_programa.py
+- tests/test_livro_aberto.py
+- tests/test_livros_recentes_depois_do_f1.py
+- tests/test_luz_scantailor.py
+- tests/test_marcacao_em_todas.py
+- tests/test_marcacao_por_tras.py
+- tests/test_margens_na_tela.py
+- tests/test_margens_scantailor.py
+- tests/test_medidor_nas_paginas_otsu.py
+- tests/test_melhorar_em_volta_da_gravura.py
+- tests/test_memoria_nao_cresce_com_o_livro.py
+- tests/test_menu_paineis.py
+- tests/test_menus_que_nao_faziam_nada.py
+- tests/test_mesmo_livro_outro_caminho.py
+- tests/test_miniaturas_novas.py
+- tests/test_misto.py
+- tests/test_misto_consertos.py
+- tests/test_misto_na_tela.py
+- tests/test_misto_no_programa.py
+- tests/test_misto_no_projeto.py
+- tests/test_modelos.py
+- tests/test_motor_da_previa.py
+- tests/test_motor_da_previa_na_tela.py
+- tests/test_motor_da_previa_parte2.py
+- tests/test_motor_da_previa_parte3.py
+- tests/test_nome_do_pacote.py
+- tests/test_nucleos.py
+- tests/test_ocr_comparar.py
+- tests/test_ocr_kraken.py
+- tests/test_opcoes_da_gravura_na_tela.py
+- tests/test_ordem_do_preparo.py
+- tests/test_paginas_diferentes.py
+- tests/test_paineis.py
+- tests/test_paineis_na_tela.py
+- tests/test_papel_dentro_da_gravura.py
+- tests/test_para_revisar_na_tela.py
+- tests/test_pasta_das_ferramentas.py
+- tests/test_pasta_de_dados_dos_scripts.py
+- tests/test_pasta_de_dados_dos_testes.py
+- tests/test_pipeline_folha.py
+- tests/test_preto_e_branco_regra_30_09.py
+- tests/test_preto_e_branco_scantailor.py
+- tests/test_preto_e_branco_scantailor_na_tela.py
+- tests/test_previa_composta.py
+- tests/test_projetos.py
+- tests/test_promessas.py
+- tests/test_publicar_motor.py
+- tests/test_publicar_servidor.py
+- tests/test_publicar_versao.py
+- tests/test_recomeco_limpa_o_historico.py
+- tests/test_relatorio.py
+- tests/test_resumo_seguro.py
+- tests/test_reversao_para_revisar.py
+- tests/test_salva_sozinho.py
+- tests/test_selecao.py
+- tests/test_so_neste_pedaco_no_original.py
+- tests/test_so_neste_pedaco_no_preto_e_branco.py
+- tests/test_so_neste_pedaco_no_tirar_o_fundo.py
+- tests/test_substituir_e_cancelar.py
+- tests/test_tela_inicio.py
+- tests/test_teste_velocidade.py
+- tests/test_tinta_escurecida.py
+- tests/test_tinta_papel_da_pagina.py
+- tests/test_tinta_papel_preto_e_branco.py
+- tests/test_tirar_da_lista_nao_volta.py
+- tests/test_tirar_fundo_no_programa.py
+- tests/test_trabalho_nao_se_perde.py
+- tests/test_trilha_agrupada.py
+- tests/test_trilha_e_opcoes.py
+- tests/test_trocar_de_livro_grava.py
+- tests/test_unidades_e_perfis.py
+- tests/test_windows_janela_de_prova.py
+- tests/test_windows_peca.py
+- tests/test_windows_preparo_do_computador.py
+- tests/test_zonas_na_folha.py
+- tests/test_zoom_no_ponteiro.py
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- core/automatico.py::como_sai_na_tela
+- core/automatico.py::depois_da_pagina
+- core/automatico.py::folha_do_caderno
+- core/automatico.py::pagina_como_esta
+- core/paginas_em_outro_processo.py::(no corpo do arquivo, linha 831)
+- core/paginas_em_outro_processo.py::_servir_folha_do_caderno
+- core/paginas_em_outro_processo.py::servir
+- core/paginas_guardadas.py::_arquivo
+- core/paginas_guardadas.py::_desmontar
+- core/paginas_guardadas.py::_esperar_ao_sair
+- core/paginas_guardadas.py::_gravar_da_fila
+- core/paginas_guardadas.py::_montar
+- core/paginas_guardadas.py::enxugar
+- core/paginas_guardadas.py::gravar
+- core/paginas_guardadas.py::gravar_por_tras
+- core/paginas_guardadas.py::ler
+- core/paginas_guardadas.py::pasta_do_livro
+- core/paginas_guardadas.py::tirar_os_pela_metade
+- core/pipeline.py::_escrever_as_paginas
+- core/pipeline.py::_pagina_pronta
+- core/pipeline.py::acertar_no_tamanho_do_pdf
+- core/pipeline.py::desenhar_para_mostrar
+- core/pipeline.py::fazer
+- core/pipeline.py::miniatura_como_no_pdf
+- core/pipeline.py::processar
+- core/pipeline.py::renderizar_com_filtro
+- gerar_prints.py::(no corpo do arquivo, linha 255)
+- gerar_prints.py::gerar
+- gerar_prints.py::main
+- main.py::(no corpo do arquivo, linha 143)
+- main.py::(no corpo do arquivo, linha 172)
+- main.py::main
+- montar_misto.py::(no corpo do arquivo, linha 123)
+- montar_misto.py::main
+- montar_misto.py::misto_da_pagina
+- relatorios/automatico-cadernos/d590/prints_d590.py::(no corpo do arquivo, linha 94)
+- relatorios/automatico-cadernos/d590/prints_d590.py::main
+- relatorios/automatico-cadernos/prints_d589.py::(no corpo do arquivo, linha 117)
+- relatorios/automatico-cadernos/prints_d589.py::main
+- relatorios/automatico-filtro/fazer_prints.py::(no corpo do arquivo, linha 95)
+- relatorios/automatico-filtro/fazer_prints.py::main
+- relatorios/automatico-filtro/medir_filtros.py::(no corpo do arquivo, linha 54)
+- relatorios/automatico-filtro/medir_filtros.py::desenhar
+- relatorios/automatico-filtro/tela_recebe_o_filtro.py::(no corpo do arquivo, linha 47)
+- relatorios/automatico-filtro/tela_recebe_o_filtro.py::(no corpo do arquivo, linha 75)
+- relatorios/automatico-filtro/tela_recebe_o_filtro.py::(no corpo do arquivo, linha 87)
+- relatorios/automatico-filtro/tipos_das_zonas.py::(no corpo do arquivo, linha 18)
+- relatorios/automatico-marcacoes/print_marcacoes.py::(no corpo do arquivo, linha 91)
+- relatorios/automatico-marcacoes/print_marcacoes.py::main
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::_final
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::_gerar
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::_mexer
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::_primeira_rodada
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::_rodar
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::referencias
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_caso1_girar_e_depois_dividir
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_caso1_mexida_a_mao
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_caso2_filtro_em_3_paginas_depois_so_cadernos_no_livro_todo
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_caso2b_sem_desmarcar_o_limpar_que_voltou_marcado
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_caso3_filtro_em_3_paginas_depois_outro_filtro_e_cadernos_no_livro_todo
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_caso4_mistura
+- relatorios/automatico-mexidas-2026-11-09/test_verificador_mexidas.py::test_livro_do_acervo
+- relatorios/automatico-pintura/conferir_so_as_letras.py::(no corpo do arquivo, linha 136)
+- relatorios/automatico-pintura/conferir_so_as_letras.py::(no corpo do arquivo, linha 157)
+- relatorios/automatico-pintura/conferir_so_as_letras.py::(no corpo do arquivo, linha 180)
+- relatorios/automatico-pintura/conferir_so_as_letras.py::(no corpo do arquivo, linha 191)
+- relatorios/automatico-pintura/conferir_so_as_letras.py::(no corpo do arquivo, linha 203)
+- relatorios/automatico-pintura/diagnostico_capa.py::(no corpo do arquivo, linha 69)
+- relatorios/automatico-pintura/diagnostico_capa.py::main
+- relatorios/automatico-pintura/medir_gabarito.py::(no corpo do arquivo, linha 192)
+- relatorios/automatico-pintura/medir_gabarito.py::main
+- relatorios/automatico-pintura/medir_gabarito.py::pronta
+- relatorios/automatico-pintura/opcoes_d585.py::(no corpo do arquivo, linha 109)
+- relatorios/automatico-pintura/opcoes_d585.py::main
+- relatorios/automatico-respeitar/fazer_prints.py::(no corpo do arquivo, linha 122)
+- relatorios/automatico-respeitar/fazer_prints.py::main
+- relatorios/automatico-respeitar/identica_entre_commits.py::(no corpo do arquivo, linha 54)
+- relatorios/automatico-respeitar/identica_entre_commits.py::main
+- relatorios/automatico-respeitar/medir_velocidade_do_filtro.py::(no corpo do arquivo, linha 50)
+- relatorios/automatico-respeitar/medir_velocidade_do_filtro.py::main
+- relatorios/automatico-ver-como-fica/prints_d577.py::(no corpo do arquivo, linha 45)
+- relatorios/automatico-ver-como-fica/prints_d577_30-10.py::(no corpo do arquivo, linha 82)
+- relatorios/automatico-ver-como-fica/prints_d577_30-10b.py::(no corpo do arquivo, linha 66)
+- relatorios/automatico-ver-como-fica/prints_d577_30-10c.py::(no corpo do arquivo, linha 64)
+- relatorios/automatico-ver-como-fica/prints_d594_31-10.py::(no corpo do arquivo, linha 110)
+- relatorios/automatico-ver-como-fica/prints_d594_31-10.py::main
+- relatorios/caderno-etapa7-versao-A4/escolha.py::(no corpo do arquivo, linha 117)
+- relatorios/caderno-etapa7-versao-A4/escolha.py::(no corpo do arquivo, linha 85)
+- relatorios/caderno-etapa7-versao-A4/escolha.py::(no corpo do arquivo, linha 93)
+- relatorios/caderno-etapas/prints.py::(no corpo do arquivo, linha 112)
+- relatorios/caderno-tela-grande/escolha.py::(no corpo do arquivo, linha 117)
+- relatorios/caderno-tela-grande/escolha.py::(no corpo do arquivo, linha 85)
+- relatorios/caderno-tela-grande/escolha.py::(no corpo do arquivo, linha 93)
+- relatorios/caderno-tela-grande/medir/medir.py::(no corpo do arquivo, linha 80)
+- relatorios/caderno-tela-grande/medir/perfil.py::(no corpo do arquivo, linha 74)
+- relatorios/caderno-tela-grande/prints.py::(no corpo do arquivo, linha 110)
+- relatorios/caderno-tela-grande/prints.py::(no corpo do arquivo, linha 172)
+- relatorios/caderno-tela-grande/prints.py::abrir
+- relatorios/caixa-conteudo-impl/scripts/medir_borda_preta.py::(no corpo do arquivo, linha 107)
+- relatorios/caixa-conteudo-impl/scripts/medir_borda_preta.py::main
+- relatorios/caixa-conteudo-impl/scripts/medir_borda_preta.py::medir
+- relatorios/central-reescrita-2026-11-13/scripts/p4_nomes.py::(no corpo do arquivo, linha 125)
+- relatorios/central-reescrita-2026-11-13/scripts/p4_nomes.py::main
+- relatorios/central-reescrita-2026-11-13/scripts/p4_nomes.py::parte_b
+- relatorios/conferencia-11-2026-10-05/scripts/comum11.py::preparada
+- relatorios/conferencia-11-2026-10-05/scripts/simular.py::q1
+- relatorios/conferencia-11-2026-10-05/scripts/simular.py::q2
+- relatorios/conferencia-11-2026-10-05/scripts/simular.py::q3_marial
+- relatorios/conferencia-11-2026-10-05/scripts/simular.py::q3_tipos_novos
+- relatorios/conferencia-12-2026-10-05/scripts/levantar.py::(no corpo do arquivo, linha 9)
+- relatorios/conferencia-12-2026-10-05/scripts/simular12.py::p11
+- relatorios/conferencia-12-2026-10-05/scripts/simular12.py::p2
+- relatorios/conferencia-12-2026-10-05/scripts/simular12.py::p2_risco
+- relatorios/conferencia-12-2026-10-05/scripts/simular12.py::p3
+- relatorios/conferencia-12-2026-10-05/scripts/simular12.py::p4
+- relatorios/conferir/dividir-2026-10-06/verificador-2/scripts/processar_antigo.py::(no corpo do arquivo, linha 24)
+- relatorios/conferir/dividir-2026-10-06/verificador/scripts/processar_antigo.py::(no corpo do arquivo, linha 24)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/rodar_base.py::(no corpo do arquivo, linha 128)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/rodar_base.py::main
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/calibrar_aviso.py::(no corpo do arquivo, linha 87)
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/calibrar_aviso.py::main
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/gerar_antes_depois.py::(no corpo do arquivo, linha 211)
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/gerar_antes_depois.py::_livro
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/gerar_antes_depois.py::uma_pagina
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/print_aba_marcar.py::(no corpo do arquivo, linha 91)
+- relatorios/conferir/pedaco-em-original-2026-10-05/scripts/print_aba_marcar.py::main
+- relatorios/conferir/so-neste-pedaco-2026-10-05/scripts/gerar_antes_depois.py::(no corpo do arquivo, linha 229)
+- relatorios/conferir/so-neste-pedaco-2026-10-05/scripts/gerar_antes_depois.py::(no corpo do arquivo, linha 234)
+- relatorios/conferir/so-neste-pedaco-2026-10-05/scripts/gerar_antes_depois.py::_livro
+- relatorios/conferir/so-neste-pedaco-2026-10-05/scripts/gerar_antes_depois.py::uma_pagina
+- relatorios/conferir/so-neste-pedaco-2026-10-05/verificador/scripts/comparar_pdfs.py::(no corpo do arquivo, linha 75)
+- relatorios/conserto-corte-g6/scripts/medir.py::(no corpo do arquivo, linha 433)
+- relatorios/conserto-corte-g6/scripts/medir.py::main
+- relatorios/conserto-corte-g6/scripts/medir.py::medir_pagina
+- relatorios/conserto-corte-g6/scripts/projeto_antigo.py::(no corpo do arquivo, linha 151)
+- relatorios/conserto-corte-g6/scripts/projeto_antigo.py::_desenhar
+- relatorios/conserto-corte-g6/scripts/projeto_antigo.py::agora
+- relatorios/conserto-corte-g6/scripts/projeto_antigo.py::antes
+- relatorios/conserto-corte-g6/scripts/projeto_antigo.py::main
+- relatorios/consertos-2026-10-21/scripts/horas11_soma.py::(no corpo do arquivo, linha 20)
+- relatorios/contas-repetidas-2026-12-19/provas/comum.py::filtrar
+- relatorios/contas-repetidas-2026-12-19/provas/comum.py::preparada
+- relatorios/contas-repetidas-2026-12-19/provas/gravura_uma_vez.py::(no corpo do arquivo, linha 54)
+- relatorios/contas-repetidas-2026-12-19/provas/gravura_uma_vez.py::(no corpo do arquivo, linha 55)
+- relatorios/contas-repetidas-2026-12-19/provas/gravura_uma_vez.py::cartoes
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::(no corpo do arquivo, linha 170)
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::<lambda>
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::automatico
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::cartao
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::main
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::pagina_grande
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::pdf
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::regua
+- relatorios/contas-repetidas-2026-12-19/provas/lugares.py::tela_cheia
+- relatorios/contas-repetidas-2026-12-19/provas/medida_da_letra.py::(no corpo do arquivo, linha 75)
+- relatorios/contas-repetidas-2026-12-19/provas/medida_da_letra.py::rodar
+- relatorios/contas-repetidas-2026-12-19/provas/regua.py::(no corpo do arquivo, linha 82)
+- relatorios/contas-repetidas-2026-12-19/provas/regua.py::main
+- relatorios/cunha-desentortar/antes_depois.py::(no corpo do arquivo, linha 139)
+- relatorios/cunha-desentortar/antes_depois.py::desenhar
+- relatorios/cunha-desentortar/antes_depois.py::main
+- relatorios/desfazer-pagina/prova_projeto_antigo.py::(no corpo do arquivo, linha 77)
+- relatorios/desfazer-pagina/prova_projeto_antigo.py::main
+- relatorios/dividir-caixinha/olhar_etapas.py::(no corpo do arquivo, linha 190)
+- relatorios/dividir-caixinha/olhar_etapas.py::(no corpo do arquivo, linha 192)
+- relatorios/dividir-caixinha/olhar_etapas.py::(no corpo do arquivo, linha 193)
+- relatorios/dividir-caixinha/olhar_etapas.py::dividir
+- relatorios/dividir-caixinha/olhar_etapas.py::liga_sozinha
+- relatorios/dividir-caixinha/olhar_etapas.py::olhar
+- relatorios/dividir-metade/prints_d601.py::(no corpo do arquivo, linha 129)
+- relatorios/dividir-metade/prints_d601.py::esperar_a_imagem
+- relatorios/dividir-metade/prints_d601.py::foto
+- relatorios/dividir-metade/prints_d601.py::main
+- relatorios/esta-certo/fazer_prints.py::(no corpo do arquivo, linha 128)
+- relatorios/esta-certo/fazer_prints.py::main
+- relatorios/fase2-itens/scripts/desentortar_lado_da_pagina.py::(no corpo do arquivo, linha 14)
+- relatorios/fase2-itens/scripts/rodada_2_12.py::(no corpo do arquivo, linha 264)
+- relatorios/fase2-itens/scripts/rodada_2_12.py::_desenhar
+- relatorios/fase2-itens/scripts/rodada_2_12.py::com_aviso
+- relatorios/fase2-itens/scripts/rodada_2_12.py::medir
+- relatorios/fase2-itens/scripts/rodada_2_12.py::rodar
+- relatorios/fase2-itens/scripts/rodada_2_12_p5.py::(no corpo do arquivo, linha 124)
+- relatorios/fase2-itens/scripts/rodada_2_12_p5.py::medir
+- relatorios/fase2-itens/scripts/rodada_2_12_p5.py::rodar
+- relatorios/fase2-itens/scripts/rodada_gabarito.py::(no corpo do arquivo, linha 291)
+- relatorios/fase2-itens/scripts/rodada_gabarito.py::_desenhar
+- relatorios/fase2-itens/scripts/rodada_gabarito.py::hashes
+- relatorios/fase2-itens/scripts/rodada_gabarito.py::main
+- relatorios/fase2-itens/scripts/rodada_gabarito.py::rodada_do_item
+- relatorios/fase2-itens/scripts/rodada_trecho.py::(no corpo do arquivo, linha 37)
+- relatorios/fase2-misto-2026-10-05/scripts/rodada_misto.py::(no corpo do arquivo, linha 128)
+- relatorios/fase2-misto-2026-10-05/scripts/rodada_misto.py::main
+- relatorios/fundo-2026-11-13/capturar.py::(no corpo do arquivo, linha 100)
+- relatorios/fundo-2026-11-13/capturar.py::(no corpo do arquivo, linha 108)
+- relatorios/fundo-2026-11-13/capturar.py::rodar
+- relatorios/graves-2026-11-10/capturar.py::(no corpo do arquivo, linha 100)
+- relatorios/graves-2026-11-10/capturar.py::(no corpo do arquivo, linha 105)
+- relatorios/graves-2026-11-10/capturar_fundo.py::(no corpo do arquivo, linha 79)
+- relatorios/investigacao-previa-2026-12-11/letras_que_somem.py::(no corpo do arquivo, linha 53)
+- relatorios/investigacao-previa-2026-12-11/letras_que_somem.py::main
+- relatorios/investigacao-previa-2026-12-11/previa_contra_pdf.py::(no corpo do arquivo, linha 124)
+- relatorios/investigacao-previa-2026-12-11/previa_contra_pdf.py::main
+- relatorios/investigacao-previa-2026-12-11/refazer_figurinhas.py::(no corpo do arquivo, linha 57)
+- relatorios/investigacao-previa-2026-12-11/refazer_figurinhas.py::main
+- relatorios/investigacao-previa-2026-12-11/refazer_miniaturas.py::(no corpo do arquivo, linha 128)
+- relatorios/investigacao-previa-2026-12-11/refazer_miniaturas.py::caso
+- relatorios/investigacao-previa-2026-12-11/refazer_miniaturas.py::main
+- relatorios/margens-depois/prints_margens.py::(no corpo do arquivo, linha 134)
+- relatorios/margens-depois/prints_margens.py::main
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::(no corpo do arquivo, linha 253)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::<lambda>
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::main
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::memoria
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::regua
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::tela
+- relatorios/motor-da-previa-2026-12-12/parte1/pergunta_mover.py::(no corpo do arquivo, linha 102)
+- relatorios/motor-da-previa-2026-12-12/parte1/pergunta_mover.py::main
+- relatorios/motor-da-previa-2026-12-12/parte1/prints.py::(no corpo do arquivo, linha 273)
+- relatorios/motor-da-previa-2026-12-12/parte1/prints.py::fotografar
+- relatorios/motor-da-previa-2026-12-12/programas/todas.py::(no corpo do arquivo, linha 119)
+- relatorios/motor-da-previa-2026-12-12/programas/todas.py::ad
+- relatorios/motor-da-previa-2026-12-12/programas/todas.py::lado
+- relatorios/motor-da-previa-2026-12-12/programas/todas.py::main
+- relatorios/motor-da-previa-2026-12-12/programas/todas.py::tcf
+- relatorios/motor-da-previa-2026-12-12/programas/todas.py::todas
+- relatorios/motor-da-previa-2026-12-12/programas/todas2.py::(no corpo do arquivo, linha 101)
+- relatorios/motor-da-previa-2026-12-12/programas/todas2.py::ad
+- relatorios/motor-da-previa-2026-12-12/programas/todas2.py::main
+- relatorios/motor-da-previa-2026-12-12/programas/todas3.py::(no corpo do arquivo, linha 86)
+- relatorios/motor-da-previa-2026-12-12/programas/todas3.py::ad
+- relatorios/motor-da-previa-2026-12-12/programas/todas3.py::main
+- relatorios/motor-da-previa-2026-12-12/programas/todas4.py::(no corpo do arquivo, linha 79)
+- relatorios/motor-da-previa-2026-12-12/programas/todas4.py::main
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::(no corpo do arquivo, linha 257)
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::<lambda>
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::comparar
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::filtro
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::main
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::(no corpo do arquivo, linha 312)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::<lambda>
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::main
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::(no corpo do arquivo, linha 257)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::<lambda>
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::comparar
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::filtro
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::main
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/pergunta_filtro.py::(no corpo do arquivo, linha 160)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/pergunta_filtro.py::main
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/confirmar_causa.py::(no corpo do arquivo, linha 78)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos_das_miniaturas.py::(no corpo do arquivo, linha 154)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos_das_miniaturas.py::<lambda>
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos_das_miniaturas.py::calmo
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/fotos_das_miniaturas.py::main
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_sem_disco.py::(no corpo do arquivo, linha 14)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::(no corpo do arquivo, linha 143)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::<lambda>
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::a_vista_com_desenho
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::a_vista_como_no_pdf
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::assentar
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::calmo
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::main
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/medir_todas.py::parado
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/montar_print.py::(no corpo do arquivo, linha 94)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/montar_print.py::_faixa
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/montar_print.py::main
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/print_do_caso.py::(no corpo do arquivo, linha 142)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/print_do_caso.py::assentar
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/print_do_caso.py::calmo
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/print_do_caso.py::main
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/vizinhas_na_escola.py::(no corpo do arquivo, linha 83)
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/vizinhas_na_escola.py::assentar
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3/vizinhas_na_escola.py::main
+- relatorios/obra-etapa10a/scripts/reproduzir.py::(no corpo do arquivo, linha 220)
+- relatorios/obra-etapa10a/scripts/reproduzir.py::main
+- relatorios/obra-etapa10a/scripts/reproduzir.py::pronta
+- relatorios/obra-etapa10b/scripts/reproduzir.py::(no corpo do arquivo, linha 252)
+- relatorios/obra-etapa10b/scripts/reproduzir.py::main
+- relatorios/obra-etapa10b/scripts/reproduzir.py::pronta
+- relatorios/obra-etapa10b/scripts/somas_da_imagem.py::(no corpo do arquivo, linha 81)
+- relatorios/obra-etapa10b/scripts/somas_da_imagem.py::main
+- relatorios/obra-etapa3/roteiro/medir_abrir.py::(no corpo do arquivo, linha 132)
+- relatorios/obra-etapa3/roteiro/medir_abrir.py::_uma_vez
+- relatorios/obra-etapa3/roteiro/medir_abrir.py::main
+- relatorios/obra-etapa9d/scripts/gravura_escura.py::(no corpo do arquivo, linha 72)
+- relatorios/obra-etapa9d/scripts/gravura_escura.py::main
+- relatorios/obra-etapa9d/scripts/gravura_escura.py::pronta
+- relatorios/para-revisar-impl/conferir_89.py::(no corpo do arquivo, linha 387)
+- relatorios/para-revisar-impl/conferir_89.py::com_o_programa
+- relatorios/para-revisar-impl/conferir_89.py::main
+- relatorios/quadrados-brancos-2026-11-10/scripts/comparar_paginas.py::(no corpo do arquivo, linha 45)
+- relatorios/quadrados-brancos-2026-11-10/scripts/reproduzir.py::(no corpo do arquivo, linha 143)
+- relatorios/quadrados-brancos-2026-11-10/scripts/reproduzir.py::desenhar
+- relatorios/quadrados-brancos-2026-11-10/scripts/reproduzir.py::main
+- relatorios/quadrados-brancos-2026-11-10/scripts/tempo.py::(no corpo do arquivo, linha 42)
+- relatorios/quadrados-brancos-2026-11-10/scripts/tempo.py::(no corpo do arquivo, linha 50)
+- relatorios/quadrados-brancos-2026-11-10/scripts/varrer.py::(no corpo do arquivo, linha 76)
+- relatorios/quadrados-brancos-2026-11-10/scripts/varrer.py::main
+- relatorios/quadrados-c-2026-11-10/scripts/marcada_a_mao.py::(no corpo do arquivo, linha 25)
+- relatorios/quadrados-c-2026-11-10/scripts/paginas_soltas.py::(no corpo do arquivo, linha 48)
+- relatorios/quadrados-c-2026-11-10/scripts/rodar_versao.py::(no corpo do arquivo, linha 221)
+- relatorios/quadrados-c-2026-11-10/scripts/rodar_versao.py::main
+- rodada_opcoes_gravura.py::(no corpo do arquivo, linha 200)
+- rodada_opcoes_gravura.py::main
+- rodada_opcoes_gravura.py::processar_uma
+- rodada_pontinhos_scantailor.py::(no corpo do arquivo, linha 390)
+- rodada_pontinhos_scantailor.py::main
+- rodada_pontinhos_scantailor.py::preparar
+- teste_ampliar.py::(no corpo do arquivo, linha 269)
+- teste_ampliar.py::main
+- teste_ampliar.py::tecla
+- teste_botoes.py::(no corpo do arquivo, linha 1732)
+- teste_botoes.py::_devolver_as_paginas_apagadas
+- teste_botoes.py::main
+- teste_botoes.py::testar_cartao_tirar_fundo
+- teste_botoes.py::testar_conferir_e_ampliada
+- teste_botoes.py::testar_processar_e_final
+- teste_criterios.py::(no corpo do arquivo, linha 155)
+- teste_criterios.py::main
+- teste_interface.py::(no corpo do arquivo, linha 238)
+- teste_interface.py::main
+- teste_interface.py::tecla
+- teste_medidor.py::(no corpo do arquivo, linha 172)
+- teste_medidor.py::main
+- teste_pipeline.py::(no corpo do arquivo, linha 105)
+- teste_pipeline.py::main
+- teste_robustez.py::(no corpo do arquivo, linha 385)
+- teste_robustez.py::main
+- teste_robustez.py::testar_arquivos_ruins
+- teste_robustez.py::testar_cancelamento
+- teste_robustez.py::testar_repetibilidade
+- teste_robustez_completo.py::(no corpo do arquivo, linha 412)
+- teste_robustez_completo.py::abrir_e_analisar
+- teste_robustez_completo.py::cancelar
+- teste_robustez_completo.py::dois_seguidos
+- teste_robustez_completo.py::em_uso
+- teste_robustez_completo.py::executar
+- teste_robustez_completo.py::main
+- teste_robustez_completo.py::sem_destino
+- teste_robustez_completo.py::sumiu
+- teste_velocidade.py::(no corpo do arquivo, linha 2356)
+- teste_velocidade.py::executar
+- teste_velocidade.py::main
+- teste_velocidade.py::medir_trocas
+- teste_velocidade.py::rodar_medicao
+- teste_velocidade.py::rodar_uma_rodada
+- tests/test_caixinha_do_dividir_nao_volta.py::(no corpo do arquivo, linha 164)
+- tests/test_caixinha_do_dividir_nao_volta.py::_nao_dividir_esta
+- tests/test_caixinha_do_dividir_nao_volta.py::test_d590_dividir_desmarcado_sem_rodar_a_ferramenta_e_o_ctrl_z_y_nao_o_marcam
+- tests/test_caixinha_do_dividir_nao_volta.py::test_d590_o_que_ja_era_continua
+- tests/test_claro_no_escuro_na_tela.py::test_some_no_original
+- tests/test_cores_scantailor_na_tela.py::test_usar_em_todas_leva_as_duas
+- tests/test_decisoes_9b2.py::test_d090_usar_em_todas_do_cortar_nao_apaga_a_excecao
+- tests/test_decisoes_9b2.py::test_d156_so_neste_pedaco_vale_no_preto_e_branco_e_sem_limpar
+- tests/test_decisoes_9b2.py::test_d547_a_pagina_movida_aparece_como_sai_no_pdf_no_lado_a_lado_antes_depois_e_miniatura
+- tests/test_decisoes_9b2.py::test_d558_dividir_na_grade_nas_folhas_escolhidas_com_a_conta_do_dividir_esta
+- tests/test_decisoes_9b2.py::test_d570_zoom_tambem_no_lado_a_lado
+- tests/test_decisoes_9b2.py::test_lista_1_11_esc_fecha_o_ver_todas
+- tests/test_decisoes_9b2.py::test_lista_1_2_e_5_9_o_aviso_da_forca_do_preto_so_em_pagina_de_preto_e_branco
+- tests/test_decisoes_9b2.py::test_lista_1_6_o_desfazer_devolve_os_avisos_da_pagina
+- tests/test_decisoes_9b2.py::test_p129_o_desfazer_tira_o_retangulo_e_ele_nao_sai_impresso
+- tests/test_decisoes_automatico.py::_mexer_no_angulo
+- tests/test_decisoes_automatico.py::test_29_09_mudar_uma_etapa_num_livro_conferido_vale_e_nada_se_perde
+- tests/test_decisoes_automatico.py::test_d004_cancelar_a_pergunta_nao_muda_nada
+- tests/test_decisoes_automatico.py::test_d004_livro_com_pagina_mexida_pergunta_e_pular_mantem_a_pagina
+- tests/test_decisoes_automatico.py::test_d004_pular_as_folhas_divididas_a_mao_divide_todas_as_outras
+- tests/test_decisoes_automatico.py::test_d004_rodar_nelas_tambem_passa_por_cima_e_o_desfazer_volta
+- tests/test_decisoes_automatico.py::test_d334_acoes_nas_escolhidas_girar_e_tirar
+- tests/test_decisoes_automatico.py::test_d334_escolher_paginas_na_grade_e_rodar_nelas
+- tests/test_decisoes_automatico.py::test_d607_sem_juntadas_o_aviso_e_o_de_sempre
+- tests/test_decisoes_automatico.py::test_edicao_a_mao_grava_a_marca_e_o_filtro_a_mao_chega_ao_pdf
+- tests/test_decisoes_automatico.py::test_letras_d_x_i_escolhem_dividir_cortar_endireitar
+- tests/test_decisoes_automatico.py::test_livro_aberto_rodar_o_automatico_abre_o_automatico_e_mostra_revisar_e_receita
+- tests/test_decisoes_automatico_margens_no_depois.py::_como_a_tela_mostra
+- tests/test_decisoes_automatico_margens_no_depois.py::test_como_esta_no_livro_com_as_margens_ligadas_sai_com_elas
+- tests/test_decisoes_automatico_margens_no_depois.py::test_margens_iguais_marcadas_aparecem_no_depois_como_no_pdf
+- tests/test_decisoes_automatico_ver_como_fica.py::desenhado
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_comparar_na_tela_cheia_mostra_o_livro_e_o_depois_lado_a_lado
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_core_a_previa_nao_toca_no_projeto
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_fechar_o_programa_com_a_conta_rodando_para_e_espera_a_conta
+- tests/test_decisoes_automatico_ver_como_fica.py::test_d577_o_depois_bate_com_o_rodar_de_verdade
+- tests/test_decisoes_avisos.py::_na_pagina
+- tests/test_decisoes_avisos.py::_numeros
+- tests/test_decisoes_avisos.py::test_1_8_cartao_do_aviso_tem_os_botoes_e_o_clique_faz_o_que_o_aviso_diz
+- tests/test_decisoes_avisos.py::test_5_5_um_numero_so_em_todo_lugar_com_os_avisos_da_folha
+- tests/test_decisoes_avisos.py::test_aviso_da_folha_aparece_na_pagina_com_o_botao_e_o_esta_certo_responde
+- tests/test_decisoes_avisos.py::test_d259_ver_as_n_em_tela_cheia_abre_so_as_que_precisam
+- tests/test_decisoes_avisos.py::test_d501_cartao_com_aviso_da_divisao_vai_ao_dividir
+- tests/test_decisoes_avisos.py::test_d521_avisos_do_livro_no_alto_do_para_revisar_e_no_livro_aberto
+- tests/test_decisoes_avisos.py::test_d572_ctrl_z_volta_a_faixa_e_o_esta_certo_como_o_tique
+- tests/test_decisoes_avisos.py::test_d572_dividir_uma_folha_depois_nao_tira_o_ok_das_paginas_de_antes
+- tests/test_decisoes_avisos.py::test_d572_esta_certo_na_pagina_a_faixa_diz_conferida_e_some_o_esta_certo
+- tests/test_decisoes_avisos.py::test_esta_certo_sem_outra_duvida_fica_e_mostra_o_tique
+- tests/test_decisoes_avisos.py::test_kaique_356_nao_conferidas_depois_de_nada_pendente
+- tests/test_decisoes_avisos.py::test_livro_aberto_ver_todas_conta_as_mesmas_duvidas
+- tests/test_decisoes_avisos.py::test_p101_esta_certo_na_pagina_conferida_tique_contador_e_proxima_duvida
+- tests/test_decisoes_caderno_tela_grande.py::test_d574_cancelar_para_a_folha_no_servidor
+- tests/test_decisoes_caderno_tela_grande.py::test_d574_folha_do_servidor_e_igual_a_feita_aqui
+- tests/test_decisoes_d622_clicar_fora.py::test_d622_outra_ferramenta_nos_pares_como_antes
+- tests/test_decisoes_d622_clicar_fora.py::test_reversao_d622_nos_pares_clicar_no_cinza_larga_e_na_pagina_escolhe
+- tests/test_decisoes_d622_clicar_fora.py::test_reversao_d622_uma_pagina_clicar_fora_larga_e_na_pagina_escolhe
+- tests/test_decisoes_dividir.py::test_d007_dividido_pelo_automatico_aparece_uma_pagina_por_vez
+- tests/test_decisoes_dividir.py::test_lista_3_1_girar_o_livro_e_dividir_no_automatico
+- tests/test_decisoes_dividir.py::test_lista_3_1_righetti_de_verdade_girado_e_dividido
+- tests/test_decisoes_dividir.py::test_nao_dividir_e_dividir_de_novo_devolvem_as_paginas_como_estavam
+- tests/test_decisoes_dividir.py::test_o_aviso_nao_parece_dupla_nunca_divide
+- tests/test_decisoes_filtro_automatico.py::_desenho
+- tests/test_decisoes_filtro_automatico.py::_do_pdf_diminuida
+- tests/test_decisoes_filtro_automatico.py::test_d582_antes_depois_mostra_cada_filtro_escolhido_depois_do_automatico
+- tests/test_decisoes_filtro_automatico.py::test_d582_melhorar_tambem_aparece_na_tela
+- tests/test_decisoes_filtro_automatico.py::test_d582_o_filtro_novo_nao_vai_por_cima_do_anterior
+- tests/test_decisoes_filtro_automatico.py::test_d582_uma_pagina_mostra_cada_filtro_escolhido_depois_do_automatico
+- tests/test_decisoes_fundo_tirado.py::_caminho
+- tests/test_decisoes_fundo_tirado.py::_por_tecla
+- tests/test_decisoes_fundo_tirado.py::test_d699_as_figurinhas_e_o_comparar_partem_da_pagina_sem_o_fundo
+- tests/test_decisoes_fundo_tirado.py::test_d699_o_filtro_trabalha_em_cima_da_pagina_sem_o_fundo
+- tests/test_decisoes_fundo_tirado.py::test_d699_o_original_nao_traz_o_fundo_em_nenhum_caminho
+- tests/test_decisoes_girar_pagina.py::_livro_com_a_folha_1_dividida
+- tests/test_decisoes_girar_pagina.py::test_d618_canto_ctrl_seta_e_meia_volta_tambem_giram_so_a_pagina
+- tests/test_decisoes_girar_pagina.py::test_d618_d636_aplicar_em_todas_numa_folha_dividida_gira_as_paginas
+- tests/test_decisoes_girar_pagina.py::test_d618_folha_inteira_continua_girando_a_folha
+- tests/test_decisoes_girar_pagina.py::test_d618_folha_inteira_girada_mede_a_proporcao_na_previa_e_no_pdf
+- tests/test_decisoes_girar_pagina.py::test_d618_juntar_e_dividir_noutra_linha_nao_herda_o_giro_da_metade
+- tests/test_decisoes_girar_pagina.py::test_d618_no_dividir_em_duas_lado_a_lado_a_folha_inteira_gira
+- tests/test_decisoes_girar_pagina.py::test_d618_no_dividir_em_uma_pagina_gira_so_a_metade_da_tela
+- tests/test_decisoes_girar_pagina.py::test_d618_o_pdf_sai_com_so_a_pagina_girada
+- tests/test_decisoes_girar_pagina.py::test_reversao_d618_folha_inteira_com_corte_a_mao_gira_como_foto
+- tests/test_decisoes_girar_pagina.py::test_reversao_d618_folha_inteira_com_tamanho_escolhido_nao_aperta
+- tests/test_decisoes_girar_pagina.py::test_reversao_d618_girar_duas_vezes_nao_cai_na_pagina_branca
+- tests/test_decisoes_girar_pagina.py::test_reversao_d618_quarto_a_esquerda_gira_so_a_pagina_da_tela
+- tests/test_decisoes_gravura_a_mao.py::test_d659_a_tela_nao_troca_a_previa_pela_folha_crua
+- tests/test_decisoes_gravura_a_mao.py::test_d659_gerenciador_parado_nao_comeca_nada
+- tests/test_decisoes_mover.py::_no_mover
+- tests/test_decisoes_mover.py::test_d008_arrastar_com_o_mouse_sai_no_pdf_no_mesmo_lugar_da_tela
+- tests/test_decisoes_mover.py::test_d008_ferramenta_mover_propria_na_trilha_no_menu_e_na_letra
+- tests/test_decisoes_mover.py::test_d008_puxar_o_canto_aumenta_o_texto_no_pdf
+- tests/test_decisoes_mover.py::test_d008_sem_tamanho_de_folha_a_area_branca_e_a_propria_pagina
+- tests/test_decisoes_mover.py::test_d017_aumentar_alem_da_beirada_avisa_e_marca_a_parte_de_fora
+- tests/test_decisoes_mover.py::test_d017_so_o_papel_da_margem_saindo_nao_avisa
+- tests/test_decisoes_mover.py::test_d056_linhas_de_apoio_na_ferramenta_mover_sem_tamanho_de_folha
+- tests/test_decisoes_mover.py::test_d303_centralizar_poe_o_impresso_no_meio_no_pdf
+- tests/test_decisoes_mover.py::test_g10_usar_em_todas_nas_escolhidas_e_avisa_por_tras
+- tests/test_decisoes_mover.py::test_kaique_folha_do_tamanho_do_corte_arrastar_chega_ao_pdf
+- tests/test_decisoes_mover.py::test_tamanho_em_porcento_e_voltar_como_veio
+- tests/test_decisoes_mover_lado.py::_nos_pares_no_mover
+- tests/test_decisoes_mover_lado.py::test_d612_ctrl_roda_na_pagina_da_vez_da_zoom_nos_pares
+- tests/test_decisoes_mover_lado.py::test_d612_numero_do_tamanho_e_tecla_f_nos_pares
+- tests/test_decisoes_mover_lado.py::test_d612_os_pares_continuam_pares
+- tests/test_decisoes_mover_lado.py::test_d612_uma_pagina_outra_ferramenta_e_dividir_como_antes
+- tests/test_decisoes_mover_lado.py::test_reversao_d612_arrastar_a_pagina_da_vez_nos_pares_move
+- tests/test_decisoes_mover_lado.py::test_reversao_d612_puxar_o_canto_nos_pares_aumenta_e_o_numero_acompanha
+- tests/test_decisoes_mover_lado.py::test_reversao_d612_vindo_do_dividir_em_duas_lado_a_lado
+- tests/test_decisoes_nucleo2.py::_palatino_no_preto_e_branco
+- tests/test_decisoes_nucleo2.py::test_d564_palatino_74_continua_em_1_bit
+- tests/test_decisoes_previa_dividida.py::_metades_do_rodar
+- tests/test_decisoes_previa_dividida.py::test_d614_com_dividir_o_depois_e_uma_pagina_e_as_setas_andam_pelas_paginas
+- tests/test_decisoes_quadrados_brancos.py::_como_no_pdf
+- tests/test_decisoes_quadrados_brancos.py::test_d668_pagina_13_sem_buracos_e_vivia_com_o_i_inteiro
+- tests/test_decisoes_quadrados_brancos.py::test_d668_preto_e_branco_a_mao_igual_ponto_por_ponto
+- tests/test_decisoes_quadrados_brancos.py::test_d668_print_10_magico_pro_com_respeitar_desmarcada
+- tests/test_decisoes_respeitar_gravuras.py::<lambda>
+- tests/test_decisoes_respeitar_gravuras.py::test_d586_antes_depois_e_tela_cheia_seguem_a_caixinha
+- tests/test_decisoes_shift_todas_as_telas.py::test_d600_ver_de_perto_shift_roda_anda_para_os_lados
+- tests/test_decisoes_ver.py::_tecla
+- tests/test_decisoes_ver.py::test_d007_todo_livro_abre_uma_pagina_por_vez
+- tests/test_decisoes_ver.py::test_d021_page_down_pula_10_e_home_end
+- tests/test_decisoes_ver.py::test_d343_clicar_num_par_da_grade_abre_lado_a_lado
+- tests/test_decisoes_ver.py::test_pares_sao_os_do_livro_que_vai_sair
+- tests/test_decisoes_ver.py::test_troca_da_etapa_4_lista_muda_e_o_lado_a_lado_fica_na_mesma_folha
+- tests/test_etapa10b_imagem.py::_do_acervo
+- tests/test_etapa10b_imagem.py::_pagina_do_teste
+- tests/test_etapa10b_imagem.py::_pronta
+- tests/test_etapa10b_imagem.py::test_reversao_4_11_mancha_redonda_nao_vira_disco_preto
+- tests/test_etapa10b_imagem.py::test_reversao_4_12_pontinhos_laranja_na_margem
+- tests/test_etapa10b_imagem.py::test_reversao_4_1_gravura_nao_vira_bloco_preto
+- tests/test_etapa10b_imagem.py::test_reversao_4_3_folha_de_guarda_sai_branca
+- tests/test_etapa10b_imagem.py::test_reversao_4_7_cartao_da_pesel_sem_retangulo_branco
+- tests/test_etapa10b_imagem.py::test_reversao_d189_reduzir_cores_nao_apaga_meia_palavra
+- tests/test_etapa10b_imagem.py::test_reversao_foto_de_celular_a_sombra_da_mao_nao_vira_mancha
+- tests/test_etapa10b_imagem.py::test_reversao_matematica_40_as_primeiras_letras_ficam
+- tests/test_etapa10b_imagem.py::test_reversao_matematica_66_a_sombra_da_lombada_nao_vira_faixa_preta
+- tests/test_etapa10b_imagem.py::test_reversao_t_do_antiphonal_46_sai_no_pdf_como_na_tela
+- tests/test_filtros_tela_cheia.py::test_a_pagina_da_tela_cheia_e_a_que_sai
+- tests/test_filtros_tela_cheia.py::test_ajuste_mexido_mostra_a_pagina_como_sai
+- tests/test_girar_cartoes_e_previas.py::<lambda>
+- tests/test_girar_cartoes_e_previas.py::test_d1_o_comparar_da_tela_ampliada_tambem_gira_uma_vez
+- tests/test_girar_cartoes_e_previas.py::test_d4_a_folha_crua_leva_o_giro_do_pedido
+- tests/test_girar_cartoes_e_previas.py::test_d4_a_previa_que_chega_depois_do_giro_nao_entra_no_cache
+- tests/test_graves_d648_cartoes_da_tela_cheia.py::test_d648_como_sai_com_o_filtro_no_livro_novo_e_como_ao_escolher
+- tests/test_gravura_na_aba_marcar.py::test_detectar_de_novo_usa_o_caminho_do_programa_e_mantem_a_mao
+- tests/test_gravura_na_aba_marcar.py::test_usar_em_todas_e_so_nas_proximas
+- tests/test_limpar_pontinhos_na_tela.py::test_todas_leva_a_escolha_junto
+- tests/test_luz_scantailor.py::test_na_tela_suavizar_so_no_preto_e_branco_e_todas_leva_junto
+- tests/test_marcacao_em_todas.py::test_nas_proximas_nao_mexe_nas_paginas_anteriores
+- tests/test_marcacao_em_todas.py::test_usar_em_todas_copia_a_marcacao_para_as_outras_paginas
+- tests/test_marcacao_por_tras.py::test_a_previa_nao_sai_do_cache_enquanto_e_refeita
+- tests/test_marcacao_por_tras.py::test_na_tela_marcar_a_mao_no_meio_da_busca_nao_se_perde
+- tests/test_marcacao_por_tras.py::test_previa_pedida_no_meio_da_busca_nao_fica_com_a_marcacao_de_antes
+- tests/test_marcacao_por_tras.py::test_trocar_de_pagina_antes_de_a_marcacao_chegar
+- tests/test_margens_na_tela.py::test_os_cartoes_mostram_as_margens_depois_de_medir
+- tests/test_mesmo_livro_outro_caminho.py::test_continuar_depois_de_abrir_de_outro_jeito_mantem_o_trabalho
+- tests/test_misto_consertos.py::<lambda>
+- tests/test_misto_consertos.py::test_cartao_pb_com_a_pagina_ja_no_preto_e_branco_e_a_previa
+- tests/test_misto_consertos.py::test_cartao_pb_com_so_as_letras_vem_do_programa
+- tests/test_misto_consertos.py::test_cartao_pb_do_misto_chega_de_uma_tarefa_de_fundo
+- tests/test_misto_consertos.py::test_cartao_pb_sem_so_as_letras_continua_o_filtro_puro
+- tests/test_misto_consertos.py::test_na_tela_o_livro_inteiro_e_o_todas_acertam_todas_as_paginas
+- tests/test_misto_na_tela.py::test_todas_leva_as_escolhas_do_misto
+- tests/test_misto_no_programa.py::test_a_copia_dos_cartoes_nao_mexe_na_marcacao_da_pagina
+- tests/test_misto_no_programa.py::test_a_previa_marca_no_tempo_de_antes_e_o_acerto_por_tras_troca
+- tests/test_misto_no_programa.py::test_copia_velha_do_editor_volta_a_ser_provisoria_e_e_trocada_de_novo
+- tests/test_misto_no_programa.py::test_folha_que_a_pessoa_deixou_so_com_marcacao_a_mao_nao_e_procurada_de_novo
+- tests/test_misto_no_programa.py::test_marcar_a_mao_durante_a_procura_grande_nao_se_perde
+- tests/test_misto_no_programa.py::test_o_que_a_pessoa_marcou_a_mao_nao_se_perde_no_acerto
+- tests/test_misto_no_programa.py::test_pagina_fora_do_so_as_letras_so_troca_a_marcacao
+- tests/test_misto_no_programa.py::test_projeto_antigo_fica_com_a_marcacao_que_tinha
+- tests/test_misto_no_programa.py::test_se_a_procura_grande_falha_a_pagina_fica_com_a_provisoria_e_nao_e_medida
+- tests/test_motor_da_previa.py::test_tem_que_barrar_d1041_a_pagina_grande_e_a_do_pdf_diminuida
+- tests/test_motor_da_previa_parte2.py::<lambda>
+- tests/test_motor_da_previa_parte2.py::test_a_fila_da_tela_e_desenhar_para_mostrar_dao_a_mesma_imagem
+- tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_a_pagina_da_vez_com_outro_filtro_nao_sai_da_memoria_ao_chegar
+- tests/test_motor_da_previa_parte2.py::test_tem_que_barrar_lugar_10_o_comparar_do_ver_de_perto_e_a_pagina_do_pdf
+- tests/test_motor_da_previa_parte3.py::_abrir_a_vista
+- tests/test_motor_da_previa_parte3.py::_abrir_e_guardar
+- tests/test_motor_da_previa_parte3.py::_assentar
+- tests/test_motor_da_previa_parte3.py::_diferenca
+- tests/test_motor_da_previa_parte3.py::_mudar
+- tests/test_motor_da_previa_parte3.py::_reabrir_e_conferir
+- tests/test_motor_da_previa_parte3.py::calmo
+- tests/test_motor_da_previa_parte3.py::desenhadas
+- tests/test_motor_da_previa_parte3.py::test_d065_a_gravacao_no_disco_nao_ocupa_o_lugar_do_desenho
+- tests/test_motor_da_previa_parte3.py::test_d065_a_pagina_tirada_do_disco_e_identica_a_desenhada
+- tests/test_motor_da_previa_parte3.py::test_d065_arquivo_estragado_a_pagina_e_desenhada_de_novo_e_sai_certa
+- tests/test_motor_da_previa_parte3.py::test_d065_disco_cheio_peca_de_mentira_so_a_logica
+- tests/test_motor_da_previa_parte3.py::test_d065_guardado_so_de_leitura_fica_inteiro_e_a_gravacao_nova_falha_sem_travar
+- tests/test_motor_da_previa_parte3.py::test_d065_no_codigo_a_marca_do_programa_muda_com_o_codigo_que_desenha
+- tests/test_motor_da_previa_parte3.py::test_d065_o_limite_tira_as_mais_antigas_primeiro
+- tests/test_motor_da_previa_parte3.py::test_d065_outra_versao_do_programa_nao_usa_o_guardado
+- tests/test_motor_da_previa_parte3.py::test_d065_pasta_sem_licenca_de_gravar_a_pagina_aparece_e_nada_trava
+- tests/test_motor_da_previa_parte3.py::test_d1048_o_pdf_nunca_e_feito_da_pagina_guardada_no_disco
+- tests/test_motor_da_previa_parte3.py::test_d1053_depois_de_cada_mudanca_a_pagina_e_a_do_estado_novo
+- tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_figurinha_de_todas_as_paginas_e_a_pagina_do_pdf
+- tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_a_miniatura_da_tira_e_a_pagina_do_pdf
+- tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_d065_a_pagina_anterior_ja_esta_pronta_ao_voltar
+- tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_num_livro_grande_todas_as_figurinhas_a_vista_aparecem
+- tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_o_caso_dele_magico_pro_nas_paginas_12_e_13
+- tests/test_motor_da_previa_parte3.py::test_tem_que_barrar_reabrir_o_livro_mostra_a_pagina_pronta_sem_desenhar
+- tests/test_para_revisar_na_tela.py::test_o_lugar_onde_sumiu_aparece_marcado
+- tests/test_para_revisar_na_tela.py::test_processar_com_avisos_para_e_mostra_a_lista
+- tests/test_previa_composta.py::test_mover_conteudo_grava_o_deslocamento_na_pagina
+- tests/test_promessas.py::_inventario
+- tests/test_promessas.py::_varrer_area_de_trabalho
+- tests/test_promessas.py::inventario
+- tests/test_promessas.py::test_toda_promessa_tem_botao
+- tests/test_promessas.py::test_todo_botao_tem_promessa
+- tests/test_teste_velocidade.py::test_a_medicao_diz_em_que_janela_rodou
+- tests/test_teste_velocidade.py::test_a_medicao_inteira_roda_com_a_edicao_rapida_desligada
+- tests/test_teste_velocidade.py::test_ctrl_c_fora_da_medicao_despede_como_interrompido
+- tests/test_teste_velocidade.py::test_executar_despede_com_o_codigo_da_medicao
+- tests/test_teste_velocidade.py::test_executar_segura_a_janela_ate_num_erro_inesperado
+- tests/test_teste_velocidade.py::test_modo_volta_antes_da_despedida_mesmo_se_a_medicao_parar
+- tests/test_teste_velocidade.py::test_opcao_digitada_errada_ou_ajuda_saem_sem_despedida
+- tests/test_tirar_fundo_no_programa.py::<lambda>
+- tests/test_tirar_fundo_no_programa.py::test_abrir_e_continuar_mantem_o_filtro_escolhido
+- tests/test_tirar_fundo_no_programa.py::test_alerta_na_hora_de_escolher_se_o_cartao_ja_desenhou
+- tests/test_tirar_fundo_no_programa.py::test_ampliada_tem_o_filtro_e_o_comparar_de_verdade
+- tests/test_tirar_fundo_no_programa.py::test_cartao_mostra_o_fundo_tirado_de_verdade
+- tests/test_tirar_fundo_no_programa.py::test_desenho_com_outro_filtro_e_o_de_verdade_e_nao_muda_a_pagina
+- tests/test_tirar_fundo_no_programa.py::test_escolher_o_filtro_na_pagina_mostra_o_alerta
+- tests/test_tirar_fundo_no_programa.py::test_todas_poe_o_livro_inteiro_no_filtro_e_desfazer_volta
+- ui/janela_principal.py::<lambda>
+- ui/janela_principal.py::__init__
+- ui/janela_principal.py::_abrir_e_mostrar_o_automatico
+- ui/janela_principal.py::_abrir_o_trabalho
+- ui/janela_principal.py::_aplicar_o_automatico
+- ui/janela_principal.py::_automatico_mediu
+- ui/janela_principal.py::_continuar_e_processar
+- ui/janela_principal.py::_continuar_projeto
+- ui/janela_principal.py::_da_janela
+- ui/janela_principal.py::_escolher_da_janela
+- ui/janela_principal.py::_montar_menu
+- ui/janela_principal.py::_recomecar_projeto
+- ui/janela_principal.py::_ver_lado_a_lado
+- ui/janela_principal.py::abrir_livro
+- ui/janela_principal.py::escolher_paginas_para_o_automatico
+- ui/janela_principal.py::keyPressEvent
+- ui/janela_principal.py::rodar_o_automatico
+- ui/tarefas.py::__init__
+- ui/tarefas.py::_andar_com_a_fila
+- ui/tarefas.py::_chave_de_agora
+- ui/tarefas.py::_comecar
+- ui/tarefas.py::_desenhar
+- ui/tarefas.py::_falhou
+- ui/tarefas.py::_fotografar
+- ui/tarefas.py::_guardar
+- ui/tarefas.py::_largado_ao_sair
+- ui/tarefas.py::_miniatura
+- ui/tarefas.py::_pegar_outra
+- ui/tarefas.py::_por_na_fila
+- ui/tarefas.py::de_agora
+- ui/tarefas.py::em_tamanho_real
+- ui/tarefas.py::olhar
+- ui/tarefas.py::parar
+- ui/tarefas.py::pedir
+- ui/tarefas.py::pedir_miniatura
+- ui/tarefas.py::pegar
+- ui/tarefas.py::pegar_com_filtro
+- ui/tarefas.py::pegar_folha
+- ui/tarefas.py::pegar_para_recorte
+- ui/tarefas.py::pendente
+- ui/tarefas.py::pre_carregar
+- ui/tarefas.py::pre_carregar_folhas
+- ui/tarefas.py::refazer_previas
+- ui/tarefas.py::run
+- ui/tela_ampliada.py::<lambda>
+- ui/tela_ampliada.py::__init__
+- ui/tela_ampliada.py::_alternar_comparar
+- ui/tela_ampliada.py::_atualizar_imagens
+- ui/tela_ampliada.py::_corte_movido
+- ui/tela_ampliada.py::_escolher_filtro
+- ui/tela_ampliada.py::_imagem_do_outro_filtro
+- ui/tela_ampliada.py::_ligar_visualizadores
+- ui/tela_ampliada.py::_navegar
+- ui/tela_ampliada.py::_recorte_movido
+- ui/tela_ampliada.py::atualizar
+- ui/tela_ampliada.py::keyPressEvent
+- ui/tela_conferir.py::<lambda>
+- ui/tela_conferir.py::__init__
+- ui/tela_conferir.py::_abrir_a_lista_dos_avisos
+- ui/tela_conferir.py::_acao_nas_escolhidas
+- ui/tela_conferir.py::_aceitar_avisos
+- ui/tela_conferir.py::_aceitar_o_motivo_em_todas
+- ui/tela_conferir.py::_aceitar_tudo
+- ui/tela_conferir.py::_acertar_a_nitidez
+- ui/tela_conferir.py::_acertar_a_vista_da_pagina
+- ui/tela_conferir.py::_acertar_as_miniaturas
+- ui/tela_conferir.py::_acertar_as_miniaturas_agendadas
+- ui/tela_conferir.py::_acertar_o_zoom_da_barra
+- ui/tela_conferir.py::_agendar_as_miniaturas
+- ui/tela_conferir.py::_ajustar_pedaco_a_figura
+- ui/tela_conferir.py::_alertas_da_previa
+- ui/tela_conferir.py::_alinhar_com_as_outras
+- ui/tela_conferir.py::_alternar_antes_depois
+- ui/tela_conferir.py::_alternar_dividir
+- ui/tela_conferir.py::_alternar_linhas_automaticas
+- ui/tela_conferir.py::_ampliar_com_filtro
+- ui/tela_conferir.py::_ampliar_miniatura
+- ui/tela_conferir.py::_angulo_automatico
+- ui/tela_conferir.py::_angulo_digitado_acabou
+- ui/tela_conferir.py::_angulo_zero
+- ui/tela_conferir.py::_aplicar_correcao
+- ui/tela_conferir.py::_aplicar_sugestao
+- ui/tela_conferir.py::_area_de_visualizador
+- ui/tela_conferir.py::_atualizar_cartoes
+- ui/tela_conferir.py::_atualizar_marcacao
+- ui/tela_conferir.py::_atualizar_o_mover
+- ui/tela_conferir.py::_atualizar_previa
+- ui/tela_conferir.py::_atualizar_previa_da_regua
+- ui/tela_conferir.py::_atualizar_previa_para_recorte
+- ui/tela_conferir.py::_atualizar_tira
+- ui/tela_conferir.py::_atualizar_tira_do_dividir
+- ui/tela_conferir.py::_avaliar_os_pedacos
+- ui/tela_conferir.py::_centralizar_conteudo
+- ui/tela_conferir.py::_chave_da_miniatura
+- ui/tela_conferir.py::_com_as_margens
+- ui/tela_conferir.py::_como_sai_no_pdf
+- ui/tela_conferir.py::_conferir_o_impresso_por_tras
+- ui/tela_conferir.py::_conferir_qualidade_do_preto_e_branco
+- ui/tela_conferir.py::_conferir_tamanho_da_folha
+- ui/tela_conferir.py::_conta_das_margens
+- ui/tela_conferir.py::_conteudo_como_veio
+- ui/tela_conferir.py::_corte_em_todas
+- ui/tela_conferir.py::_deixar_em_branco
+- ui/tela_conferir.py::_desentortar_aumentando
+- ui/tela_conferir.py::_desentortar_medido
+- ui/tela_conferir.py::_desfazer_aumento_do_desentortar
+- ui/tela_conferir.py::_desfazer_marcacao
+- ui/tela_conferir.py::_desfazer_o_reforco
+- ui/tela_conferir.py::_detectar_de_novo
+- ui/tela_conferir.py::_dividir_as_lidas
+- ui/tela_conferir.py::_dividir_as_medidas
+- ui/tela_conferir.py::_dividir_escolhidas
+- ui/tela_conferir.py::_dividir_esta
+- ui/tela_conferir.py::_dividir_mediu
+- ui/tela_conferir.py::_dividir_todas
+- ui/tela_conferir.py::_dividir_todas_leu
+- ui/tela_conferir.py::_escolher_da_tira
+- ui/tela_conferir.py::_escolher_filtro
+- ui/tela_conferir.py::_escolher_forca
+- ui/tela_conferir.py::_escolher_tamanho_da_folha
+- ui/tela_conferir.py::_filtro_em_todas
+- ui/tela_conferir.py::_filtro_nas_proximas
+- ui/tela_conferir.py::_folha_em_branco
+- ui/tela_conferir.py::_forma_em_todas
+- ui/tela_conferir.py::_forma_nas
+- ui/tela_conferir.py::_forma_nas_proximas
+- ui/tela_conferir.py::_girar
+- ui/tela_conferir.py::_girar_as_divididas_pagina_por_pagina
+- ui/tela_conferir.py::_girar_as_escolhidas_que_sao_metade
+- ui/tela_conferir.py::_girar_as_paginas
+- ui/tela_conferir.py::_girar_esquerda
+- ui/tela_conferir.py::_girar_folhas
+- ui/tela_conferir.py::_girar_meia_volta
+- ui/tela_conferir.py::_girar_so_a_pagina
+- ui/tela_conferir.py::_gravar_angulo
+- ui/tela_conferir.py::_gravar_angulo_pendente
+- ui/tela_conferir.py::_gravar_no_livro
+- ui/tela_conferir.py::_gravar_o_conteudo
+- ui/tela_conferir.py::_gravar_o_retangulo
+- ui/tela_conferir.py::_gravar_opcao_da_tela_cheia
+- ui/tela_conferir.py::_imagem_sem_filtro
+- ui/tela_conferir.py::_impresso_conferido_em_todas
+- ui/tela_conferir.py::_ir_do_para_revisar
+- ui/tela_conferir.py::_ir_para
+- ui/tela_conferir.py::_ir_para_o_aviso
+- ui/tela_conferir.py::_ir_para_o_quadro_da_tira
+- ui/tela_conferir.py::_ir_para_proximo_alerta
+- ui/tela_conferir.py::_juntar_todas
+- ui/tela_conferir.py::_ligar_paineis
+- ui/tela_conferir.py::_limpar_marcacao
+- ui/tela_conferir.py::_marcacao_em_todas
+- ui/tela_conferir.py::_marcacao_nas_proximas
+- ui/tela_conferir.py::_marcar_revisada
+- ui/tela_conferir.py::_margens_medidas
+- ui/tela_conferir.py::_medidor_soltou
+- ui/tela_conferir.py::_medir_as_margens
+- ui/tela_conferir.py::_medir_o_em_branco_ao_refazer
+- ui/tela_conferir.py::_medir_o_em_branco_por_tras
+- ui/tela_conferir.py::_miniatura_branca
+- ui/tela_conferir.py::_miniatura_chegou
+- ui/tela_conferir.py::_montar
+- ui/tela_conferir.py::_montar_aba_angulo
+- ui/tela_conferir.py::_montar_aba_bordas
+- ui/tela_conferir.py::_montar_aba_corte
+- ui/tela_conferir.py::_montar_aba_filtro
+- ui/tela_conferir.py::_montar_aba_marcar
+- ui/tela_conferir.py::_montar_aba_mover
+- ui/tela_conferir.py::_montar_barra_de_baixo
+- ui/tela_conferir.py::_montar_cabecalho
+- ui/tela_conferir.py::_montar_o_ver_da_barra_de_baixo
+- ui/tela_conferir.py::_montar_os_botoes_da_pagina
+- ui/tela_conferir.py::_montar_rodape
+- ui/tela_conferir.py::_mostrar_a_lista_dos_avisos
+- ui/tela_conferir.py::_mostrar_antes_depois
+- ui/tela_conferir.py::_mostrar_o_passo_da_regua
+- ui/tela_conferir.py::_mover_a_linha_da_folha_inteira
+- ui/tela_conferir.py::_mover_angulo
+- ui/tela_conferir.py::_mover_conteudo
+- ui/tela_conferir.py::_mover_corte
+- ui/tela_conferir.py::_mover_da_tira
+- ui/tela_conferir.py::_mover_em_todas
+- ui/tela_conferir.py::_mover_recorte
+- ui/tela_conferir.py::_mudar_algoritmo_pb
+- ui/tela_conferir.py::_mudar_as_linhas_de_apoio
+- ui/tela_conferir.py::_mudar_claro_no_escuro
+- ui/tela_conferir.py::_mudar_cores
+- ui/tela_conferir.py::_mudar_desentortar
+- ui/tela_conferir.py::_mudar_fora_do_texto
+- ui/tela_conferir.py::_mudar_forma_da_pagina
+- ui/tela_conferir.py::_mudar_gravuras_em_cinza
+- ui/tela_conferir.py::_mudar_letras_na_moldura
+- ui/tela_conferir.py::_mudar_luz
+- ui/tela_conferir.py::_mudar_margens_iguais
+- ui/tela_conferir.py::_mudar_misto
+- ui/tela_conferir.py::_mudar_o_angulo
+- ui/tela_conferir.py::_mudar_papel_da_gravura
+- ui/tela_conferir.py::_mudar_pontinhos
+- ui/tela_conferir.py::_mudar_respeitar_gravuras
+- ui/tela_conferir.py::_mudar_retangulo_da_pagina
+- ui/tela_conferir.py::_mudar_so_as_letras
+- ui/tela_conferir.py::_mudar_tamanho_da_folha
+- ui/tela_conferir.py::_mudar_tamanho_do_conteudo
+- ui/tela_conferir.py::_nao_dividir
+- ui/tela_conferir.py::_navegar
+- ui/tela_conferir.py::_pagina_como_veio
+- ui/tela_conferir.py::_pagina_dentro_da_folha
+- ui/tela_conferir.py::_pagina_do_lado_a_lado
+- ui/tela_conferir.py::_pagina_na_tela
+- ui/tela_conferir.py::_pagina_sem_filtro_para_o_ajuste
+- ui/tela_conferir.py::_paginas_a_vista
+- ui/tela_conferir.py::_painel_abriu
+- ui/tela_conferir.py::_pedir_processamento
+- ui/tela_conferir.py::_pintar_os_cartoes
+- ui/tela_conferir.py::_previa_chegou
+- ui/tela_conferir.py::_previa_do_lado_a_lado
+- ui/tela_conferir.py::_recorte_automatico
+- ui/tela_conferir.py::_recorte_em_todas
+- ui/tela_conferir.py::_registrar
+- ui/tela_conferir.py::_roda_na_pagina
+- ui/tela_conferir.py::_selecao_mudou
+- ui/tela_conferir.py::_sem_recorte
+- ui/tela_conferir.py::_tab_da_proxima_duvida
+- ui/tela_conferir.py::_tecla_de_andar_num_botao
+- ui/tela_conferir.py::_trocar_conta_do_endireitar
+- ui/tela_conferir.py::_trocar_jeito_da_folha
+- ui/tela_conferir.py::_trocou_de_aba
+- ui/tela_conferir.py::_uma_pagina_depois_de_dividir
+- ui/tela_conferir.py::_usar_corte_alargado
+- ui/tela_conferir.py::_voltar_a_escolher
+- ui/tela_conferir.py::_voltar_das_todas
+- ui/tela_conferir.py::_voltar_no_historico
+- ui/tela_conferir.py::abrir_filtros_em_tela_cheia
+- ui/tela_conferir.py::abrir_para_escolher
+- ui/tela_conferir.py::abrir_so_as_que_precisam
+- ui/tela_conferir.py::abrir_todas_as_paginas
+- ui/tela_conferir.py::adicionar_pagina_em_branco
+- ui/tela_conferir.py::ampliar
+- ui/tela_conferir.py::apagar_pagina
+- ui/tela_conferir.py::atualizar
+- ui/tela_conferir.py::carregar
+- ui/tela_conferir.py::definir_mostrar
+- ui/tela_conferir.py::deixar_em_branco_ou_voltar
+- ui/tela_conferir.py::desfazer
+- ui/tela_conferir.py::desfazer_o_tirar_o_fundo
+- ui/tela_conferir.py::esta_certo
+- ui/tela_conferir.py::eventFilter
+- ui/tela_conferir.py::ir_para_pagina
+- ui/tela_conferir.py::lista_de_paginas_mudou
+- ui/tela_conferir.py::marcar_certo_e_avancar
+- ui/tela_conferir.py::mudar_o_zoom
+- ui/tela_conferir.py::refazer
+- ui/tela_conferir.py::restaurar_pagina
+- ui/tela_conferir.py::tratar_tecla
+- ui/tela_conferir.py::usar_da_tela_cheia
+- ui/widgets/filtros_tela_cheia.py::run
+- ui/widgets/folhas_do_caderno.py::run
+- ui/widgets/todas_as_paginas.py::<lambda>
+- ui/widgets/todas_as_paginas.py::__init__
+- ui/widgets/todas_as_paginas.py::_a_vista_mudou
+- ui/widgets/todas_as_paginas.py::_folha_chegou
+- ui/widgets/todas_as_paginas.py::_montar
+- ui/widgets/todas_as_paginas.py::_montar_faixa_da_escolha
+- ui/widgets/todas_as_paginas.py::_pedir_o_que_esta_a_vista
+- ui/widgets/todas_as_paginas.py::atualizar_paginas
+- ui/widgets/todas_as_paginas.py::comecar_a_escolher
+- ui/widgets/todas_as_paginas.py::definir_so_atencao
+- ui/widgets/todas_as_paginas.py::definir_vista
+- ui/widgets/todas_as_paginas.py::escolher_nenhuma
+- ui/widgets/todas_as_paginas.py::escolher_todas
+- ui/widgets/todas_as_paginas.py::indices_a_vista
+- ui/widgets/todas_as_paginas.py::mostrar
+- ui/widgets/todas_as_paginas.py::resizeEvent
+- ui/widgets/todas_as_paginas.py::showEvent
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- conferencia.py::_ler_argumentos (lista.json)
+- conferencia.py::main (lista.json)
+- conferir_gravura_scantailor.py::main (lista.json)
+- conferir_gravura_scantailor.py::paginas_obrigatorias (lista.json)
+- regras_dos_agentes/catalogo.py::contar (lista.json)
+- regras_dos_agentes/montar_pacote.py::escolher_regras (lista.json)
+- regras_dos_agentes/montar_pacote.py::montar (lista.json)
+- regras_dos_agentes/trava/pecas/c13_pagina_do_gabarito.py::conferir (lista.json)
+- regras_dos_agentes/trava/pecas/c26_paginas_de_teste.py::conferir (lista.json)
+- regras_dos_agentes/trava/pecas/c26_paginas_de_teste.py::paginas_do_gabarito (lista.json)
+- relatorios/automatico-pintura/medir_gabarito.py::carregar (lista.json)
+- relatorios/automatico-pintura/medir_gabarito.py::main (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/antes_depois_gabarito.py::main (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/antes_depois_gabarito.py::paginas (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/comparar_dll_anterior.py::main (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/medir.py::main (lista.json)
+- relatorios/caixa-conteudo-impl/scripts/medir.py::main (medidas.json)
+- relatorios/caixa-conteudo-impl/scripts/medir.py::medir_pagina (lista.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/gravar_relatorio.py::main (medidas.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/lado_a_lado.py::main (lista.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/lado_a_lado.py::main (medidas.json)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/conferir/misto-desenho-apagado-2026-10-06/scripts/comum.py::todas (lista.json)
+- relatorios/conserto-corte-g6/scripts/medir.py::main (lista.json)
+- relatorios/contas-repetidas-2026-12-19/provas/comum.py::filtrar (lista.json)
+- relatorios/contas-repetidas-2026-12-19/provas/comum.py::pdf_da (lista.json)
+- relatorios/contas-repetidas-2026-12-19/provas/comum.py::preparada (lista.json)
+- relatorios/contas-repetidas-2026-12-19/provas/comum.py::projeto_da (lista.json)
+- relatorios/corte-crista-2026-10-01/medir_corte_gabarito.py::main (lista.json)
+- relatorios/corte-folga-1mm-2026-10-01/medir_folga.py::main (lista.json)
+- relatorios/fase1-1.3-comparacao-ocr-2026-09-28/scripts/comum.py::dpi_trabalho (lista.json)
+- relatorios/fase1-1.3-comparacao-ocr-2026-09-28/scripts/comum.py::info_lista (lista.json)
+- relatorios/fase1-1.3-comparacao-ocr-2026-09-28/scripts/comum.py::render_pagina (lista.json)
+- relatorios/fase1-1.3-comparar-ocr-2026-09-29/scripts/rodar_pontes.py::_dpi (lista.json)
+- relatorios/fase1-1.3-comparar-ocr-2026-09-29/scripts/rodar_pontes.py::main (lista.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/comparar_d3.py::main (lista.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/comparar_d3.py::main (medidas.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/medir_torto.py::main (lista.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/medir_torto.py::main (medidas.json)
+- relatorios/fase2-misto-2026-10-05/scripts/comum.py::todas_as_paginas (lista.json)
+- relatorios/fase2-misto-2026-10-05/scripts/medir_ocr.py::main (lista.json)
+- relatorios/fase2-misto-2026-10-05/scripts/rodada_misto.py::main (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/caixinhas.py::main (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py::main (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::_abrir_o_programa (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::livro_de_teste (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::main (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::memoria (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::passos (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/medir.py::tela (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/pergunta_endireitar.py::fotos (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/pergunta_endireitar.py::main (lista.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/prints.py::montar (medidas.json)
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::__init__ (lista.json)
+- relatorios/motor-da-previa-parte2-2026-12-15/parte2/medir.py::livro_de_teste (lista.json)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::main (lista.json)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::main (medidas.json)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::__init__ (lista.json)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/medir.py::livro_de_teste (lista.json)
+- relatorios/obra-etapa10a/scripts/cortes_do_gabarito.py::main (lista.json)
+- relatorios/obra-etapa10b/scripts/somas_da_imagem.py::main (lista.json)
+- relatorios/para-revisar-impl/sai_igual_projeto_antigo.py::analisar (lista.json)
+- relatorios/revisar-criterios-2026-10-06/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-criterios-2026-10-06/scripts/comum.py::todas (lista.json)
+- relatorios/revisar-decisoes/rodada-1/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-1/scripts/comum.py::todas (lista.json)
+- relatorios/revisar-decisoes/rodada-2/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-2/scripts/comum.py::todas (lista.json)
+- relatorios/revisar-decisoes/rodada-3/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-3/scripts/comum.py::todas (lista.json)
+- relatorios/revisar-decisoes/rodada-4/scripts/comum.py::as_89 (lista.json)
+- relatorios/revisar-decisoes/rodada-4/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-4/scripts/comum.py::todas (lista.json)
+- relatorios/revisar-decisoes/rodada-5/scripts/comum.py::as_89 (lista.json)
+- relatorios/revisar-decisoes/rodada-5/scripts/comum.py::paginas_do_gabarito (lista.json)
+- relatorios/revisar-decisoes/rodada-5/scripts/comum.py::todas (lista.json)
+- rodada_gravura_1_2.py::montar_lista (lista.json)
+- rodada_gravura_1_2.py::rodar (lista.json)
+- tests/test_conferencia.py::_gabarito_de_mentira (lista.json)
+- tests/test_conferencia.py::lista (lista.json)
+- tests/test_conferencia.py::test_conferencia_inteira_com_imagens_prontas (lista.json)
+- tests/test_conferencia.py::test_imagem_que_falta_na_pasta_vira_aviso_e_a_pagina_sai_mesmo_assim (lista.json)
+- tests/test_conferencia.py::test_item_que_nao_existe_sai_com_mensagem_clara (lista.json)
+- tests/test_conferencia.py::test_rodada_anterior_e_opiniao (lista.json)
+- tests/test_conferencia.py::test_toda_foto_do_camscanner_tem_o_recorte_da_pagina (lista.json)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (lista.json)
+- tests/test_conferencias_pacote.py::test_as_secoes_do_claude_md_citadas_pelo_catalogo_existem (lista.json)
+- tests/test_conferencias_pacote.py::test_d809_d810_d812_as_regras_novas_vao_aos_trabalhos_certos (lista.json)
+- tests/test_conferencias_pacote.py::test_d810_a_regra_dos_tres_computadores_vai_tambem_ao_trabalho_do_windows_sem_teste (lista.json)
+- tests/test_conferencias_pacote.py::test_d813_o_acrescimo_a_regra_6_e_o_texto_do_livro_e_vai_em_todo_pacote (lista.json)
+- tests/test_conferencias_pacote.py::test_o_catalogo_e_coerente (lista.json)
+- tests/test_dividir_scantailor.py::_pagina (lista.json)
+- tests/test_dividir_scantailor.py::test_gabarito_igual_ao_d3 (lista.json)
+- tests/test_ocr_tesseract.py::_dpi_da_comparacao (lista.json)
+- tests/test_ocr_tesseract.py::test_mesmas_linhas_da_comparacao_do_13 (lista.json)
+- tests/test_trava_c13_pagina_do_gabarito.py::p (lista.json)
+- tests/test_trava_c26_paginas_de_teste.py::raiz (lista.json)
+- tests/test_trava_linha_de_comando.py::p (lista.json)
+- tests/test_trava_testes_afetados.py::exemplo (lista.json)
+- tests/test_trava_testes_afetados.py::exemplo_dados (lista.json)
+- tests/test_trava_testes_afetados.py::test_tem_que_barrar_d1015_o_comando_acha_todos_os_que_chamam_e_nao_a_de_nome_igual (lista.json)
