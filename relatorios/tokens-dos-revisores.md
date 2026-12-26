@@ -20,3 +20,4 @@ Conferente de texto (não é revisor de página):
 | data | livro | páginas | tokens | ferramentas usadas | tempo | resultado | relatório |
 |---|---|---|---|---|---|---|---|
 | 26/12/2026 | Filosofias da afirmação e da negação (o digitado contra o impresso) | 228 com texto | 214.756 | 251 | 26 min | não é igual (81 páginas iguais, 147 com diferença) | `.claude/worktrees/conferencia-texto-filosofias/relatorios/conferencia-texto-filosofias-2026-12-26/texto-igual.md` |
+| 26/12/2026 | Origem dos grandes erros filosóficos (o digitado contra o impresso) | 194 | 199.350 (o número do último aviso; antes de ser retomado para abrir as 40 imagens, 125.476) | 442 (343 + 99) | 77 min (65 + 12) | não é igual (4 páginas iguais, 10 com diferença pequena, 180 com texto faltando, trocado ou mudado de lugar) | `.claude/worktrees/conferencia-texto-origem-erros/relatorios/conferencia-texto-origem-erros-2026-12-26/texto-igual.md` |

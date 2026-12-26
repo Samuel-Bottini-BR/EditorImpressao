@@ -1,0 +1,122 @@
+# Testes afetados e o que está ao redor
+
+Versão: b45c770484462071dd0ab11f38926c7dc553a93b (partida 81482634e83d81126b27b7f627225f8bc55f40d5)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/conferencia-texto-origem-erros-2026-12-26/ONDE-PAREI.md
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/01-pagina-inteira-que-falta.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/02-trechos-que-faltam.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/03-palavras-que-mudam-o-sentido-1.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/04-palavras-que-mudam-o-sentido-2.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/05-corpo-que-virou-nota.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/06-o-digitado-certo.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/07-chave-partida.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/08-tabela-desmanchada.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/09-silogismo-e-numeros.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/10-titulo-no-pe-e-recuo.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/11-notas.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/12-borrao-no-impresso.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-01.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-02.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-03.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-04.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-05.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-06.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-07.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-08.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-09.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-10.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-11.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todas-as-palavras-que-mudam-o-sentido-12.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-01.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-02.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-03.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-04.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-05.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-06.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-07.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-08.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-09.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-10.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-11.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-12.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-13.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-14.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-15.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/prints/todos-os-trechos-grandes-que-faltam-16.png
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/achados.txt
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos.json
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/comparar.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/diagramacao.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/dividir_folhas.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/escapou.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/gerar_tabela.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/gravar_relatorio.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/juntar.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/ler_com_windows.ps1
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/ligar_paginas.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/listar.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/marcar.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/paragrafos.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/pequenas.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/texto_digitado.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/tirar_imagens.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/variantes.py
+- relatorios/conferencia-texto-origem-erros-2026-12-26/texto-igual.html
+- relatorios/conferencia-texto-origem-erros-2026-12-26/texto-igual.md
+- relatorios/conferencia-texto-origem-erros-2026-12-26/texto-igual.pdf
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 13)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 14)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 15)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 49)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 52)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 56)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 58)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 61)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 64)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 66)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 76)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 80)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::(no corpo do arquivo, linha 81)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/casos_todos.py::pals
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/comparar.py::(no corpo do arquivo, linha 84)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/comparar.py::fichas
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/comparar.py::ler_impresso
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/escapou.py::(no corpo do arquivo, linha 28)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/escapou.py::escapou
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/gerar_tabela.py::(no corpo do arquivo, linha 23)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/gerar_tabela.py::(no corpo do arquivo, linha 38)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/gerar_tabela.py::linha
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/juntar.py::(no corpo do arquivo, linha 62)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/juntar.py::juntar
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/ligar_paginas.py::(no corpo do arquivo, linha 13)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/listar.py::(no corpo do arquivo, linha 18)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/marcar.py::(no corpo do arquivo, linha 16)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/marcar.py::(no corpo do arquivo, linha 26)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/marcar.py::(no corpo do arquivo, linha 32)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py::(no corpo do arquivo, linha 96)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py::achar
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py::digitado
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py::impresso
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py::main
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/montar_prints.py::recorte
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/paragrafos.py::(no corpo do arquivo, linha 22)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/paragrafos.py::(no corpo do arquivo, linha 23)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/paragrafos.py::(no corpo do arquivo, linha 8)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/paragrafos.py::comeco
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/pequenas.py::(no corpo do arquivo, linha 32)
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/pequenas.py::<lambda>
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/pequenas.py::antiga
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/pequenas.py::pequenas
+- relatorios/conferencia-texto-origem-erros-2026-12-26/programas/variantes.py::(no corpo do arquivo, linha 9)
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
