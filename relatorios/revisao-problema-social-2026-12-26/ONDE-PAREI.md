@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 em andamento: olhadas as páginas 1 a 50 de 223.
+Item 1 em andamento: olhadas as páginas 1 a 100 de 223.
 
 ## Plano (copiado da ordem)
 
@@ -105,3 +105,53 @@ scan; não conto.
 - 48 (52): certa; a sombra grossa da beirada saiu toda
 - 49 (53): certa, um fio torta (as últimas linhas sobem do lado direito)
 - 50 (54): certa
+- 51 (55) com asteriscos: certa; letra um pouco falhada, do scan
+- 52 (56): certa
+- 53 (57): certa, bem endireitada
+- 54 (58) curta, com asteriscos: certa, o cabeçalho na altura das outras; dois pontinhos do scan perto da beirada
+- 55 (59) abertura, Os factôres emergentes e predisponentes: certa, endireitada; o fim das linhas cai um pouco (papel curvo, do scan)
+- 56 (60): certa
+- 57 (61): certa, endireitada
+- 58 (62): certa; a sombra grossa da beirada saiu toda; letra um pouco falhada, do scan
+- 59 (63): certa, bem endireitada
+- 60 (64) curta: certa, o cabeçalho na altura das outras; a sombra grossa saiu toda
+- 61 (65) abertura, Análise decadialéctica: certa, bem endireitada
+- 62 (66): certa; a sombra grossa saiu toda
+- 63 (67): certa
+- 64 (68): certa; o 8 do número falhado, do scan
+- 65 (69): certa, endireitada
+- 66 (70): certa; cabeçalho falhado ("MÁRIO FERREIRA"), do scan
+- 67 (71): certa; pinta do scan sobre "possibilidades"
+- 68 (72): certa, endireitada
+- 69 (73): certa
+- 70 (74): certa; tracinho do scan no pé
+- 71 (75) abertura, Postulados concretos: certa, bem endireitada; o texto acaba no meio da lista, continua na 72
+- 72 (76): certa
+- 73 (77): certa, bem endireitada
+- 74 (78) com subtítulo O acto humano: certa, endireitada
+- 75 (79) com subtítulo O campo social: certa
+- 76 (80) com subtítulo O campo psicológico: certa
+- 77 (81): certa
+- 78 (82) com subtítulo No campo caracterológico: certa
+- 79 (83) com nota: certa, a nota inteira
+- 80 (84) com subtítulo A tensão cultural: certa
+- 81 (85) com subtítulo Lições da História: certa, endireitada
+- 82 (86): certa
+- 83 (87): certa, bem endireitada
+- 84 (88): certa
+- 85 (89): certa, bem endireitada
+- 86 (90): certa
+- 87 (91) com subtítulo Das utopias: certa, bem endireitada
+- 88 (92) com subtítulo Das idéias liberais: certa
+- 89 (93): certa, bem endireitada
+- 90 (94): certa; pinta do scan ao lado do texto
+- 91 (95) com subtítulo O marxismo: certa, endireitada
+- 92 (96): certa
+- 93 (97): certa; letra MUITO falhada, das piores do livro, do scan
+- 94 (98) com subtítulo O laborismo: certa; letra bem falhada, do scan
+- 95 (99) com dois subtítulos: certa; letra falhada, do scan
+- 96 (100): certa; carimbo de biblioteca no canto de baixo, em cima do começo de seis linhas, já no scan; letra falhada, do scan
+- 97 (101): certa; letra falhada, do scan
+- 98 (102) com subtítulo O factor único: certa
+- 99 (103): certa; letra falhada, do scan
+- 100 (104) com nota: certa, a nota inteira; letra bem falhada, do scan
