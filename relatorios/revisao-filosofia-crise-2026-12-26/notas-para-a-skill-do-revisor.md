@@ -2,8 +2,8 @@
 
 Revisão de 26/12/2026 da "Filosofia da crise" (Mário Ferreira dos Santos), 249 páginas.
 Grupo do livro: **xerox em preto puro, uns 200 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio.**
-Editado com Dividir, Endireitar, corte "seguindo o conteúdo", Preto e branco e "Margens iguais". **É o mais limpo deste grupo até
-agora:** nenhuma página com risco ou barra preta deixados pelo corte.
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo", Preto e branco e "Margens iguais". **Saiu limpo:** nenhuma página
+com risco ou barra preta deixados pelo corte.
 
 ## 1. Como revisei, passo a passo, e o tempo
 
@@ -16,11 +16,12 @@ agora:** nenhuma página com risco ou barra preta deixados pelo corte.
 4. **Medi antes de olhar** (`medir_paginas.py`, `beiradas.py`, `deslocamento.py`, `lugar_do_texto.py`, `paginas_repetidas.py`).
 5. **Uma imagem por página, o scan à esquerda e a editada à direita** (`lado_a_lado.py`, 85 pontos por polegada). Abri as 249, uma
    por uma, umas 16 de cada vez, e escrevi uma linha por página.
-6. **Depois de olhar, medi os pares** com um programa novo, `altura_dos_pares.py`, e o branco de cima e do pé de 170 páginas cheias.
+6. **Depois de olhar, medi os pares** com um programa novo, `altura_dos_pares.py`, e o branco de cima e do pé de 170 páginas
+   cheias com outro, `branco_de_cima_e_do_pe.py`.
 7. **Montei quatro prints** (`prints_crise.py`) e abri todos. Refiz dois.
 8. **Só no fim li o registro e o diário** de quem editou, e comparei.
 
-**Tempo:** começo às 11:23, pelo relógio do computador; a última página foi olhada às 11:31 e as notas foram escritas às 11:35. Os
+**Tempo:** começo às 11:23, pelo relógio do computador; a última página foi olhada às 11:31 e as notas ficaram prontas às 11:34. Os
 tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.
 
 ## 2. Onde os programas ajudaram e onde erraram
@@ -43,8 +44,8 @@ tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.
   embaixo; no papel do livro era quase igual, 1,4 e 1,5 cm. Dedução: o scan tem uma faixa branca da máquina de xerox acima do papel
   (1,8 cm), e ela ficou contada como margem. **Vale medir nos outros xerox com essa faixa.**
 - **As páginas em branco menores são a maioria aqui** (16 de 26) e a diferença é grande: 2 cm na largura e 3,2 cm na altura.
-- **O começo das linhas falhado no scan, quase sempre em página par** (as piores: p. 104, 170, 178, 180, 184, 186 e 218). É do
-  lado de fora da folha, onde o xerox pegou mal. Lê-se.
+- **O começo das linhas falhado no scan** (as piores: p. 104, 170, 178, 180, 184, 186 e 218). Da p. 35 à 67 é em página ímpar, do
+  lado da dobra; da p. 98 em diante é em página par, do lado de fora da folha. Lê-se.
 
 **Confirmado:**
 
