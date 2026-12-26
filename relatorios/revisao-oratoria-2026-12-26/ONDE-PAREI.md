@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 em andamento.
+Item 1 em andamento: páginas 1 a 178 olhadas.
 
 ## Plano (copiado da ordem)
 
@@ -161,3 +161,47 @@ tracinho de 1 mm no pé, do scan, em quase todas; não conto.
 - 134 (138): certa
 - 135 (139): certa; risquinho do scan na margem
 - 136 (140): certa
+- 137 (141): certa
+- 138 (142): certa; mancha preta pequena junto de "O ódio dirige-se" e "tra-" apagado, já no scan
+- 139 (143): certa
+- 140 (144): certa; borrão preto sobre o "a" de "imprime a tais", já no scan
+- 141 (145): certa
+- 142 (146): certa; borrão preto sobre "aos", já no scan
+- 143 (147): certa
+- 144 (148): certa; borrão preto na margem direita, já no scan; texto uns 4 mm mais para a esquerda
+- 145 (149): certa; borrão preto sobre "de é", já no scan
+- 146 (150): ERRO: página repetida (a mesma da 148)
+- 147 (151): ERRO: página repetida (a mesma da 149) e estragada: letras apertadas no fim de cada linha, uma fileira de restos
+  de letras na margem direita e um risco preto em cima. A 149 é a boa
+- 148 (150): certa (a segunda foto da mesma folha); daqui em diante o número impresso é o da página mais 2
+- 149 (151): certa (a segunda foto, boa)
+- 150 (152): certa
+- 151 (153): certa; borrão preto sobre "Entretanto" e "mos", já no scan
+- 152 (154): texto certo; outra altura que a 153 (2 mm)
+- 153 (155): certa; borrão preto depois de "dos outros.", já no scan
+- 154 (156): certa
+- 155 (157): certa; borrão preto entre "perguntou" e "que", já no scan
+- 156 (158): certa
+- 157 (159): certa; borrão preto sobre o "c" de "como", já no scan
+- 158 (160): certa
+- 159 (161): certa; borrão preto sobre "VERDADE" no título, já no scan
+- 160 (162) curta com nota: texto certo; ERRO: riscos pretos na borda direita (vários pedaços, o maior de 2 cm) e barra em cima
+  (6 cm)
+- 161 (163) título: texto certo; ERRO: barra preta grossa em cima, quase de fora a fora (13 cm); borrão do scan
+- 162 (164) em branco: certa
+- 163 (165) abertura: certa; borrão preto no alto, já no scan
+- 164 (166) curta: certa
+- 165 (167) abertura: certa; borrão preto no alto, já no scan
+- 166 (168): certa; fiapo fino do scan em cima à direita
+- 167 (169): texto certo; ERRO: linha preta em cima (9 cm); risquinhos sobre "Implorar" já no scan
+- 168 (170): certa
+- 169 (171): certa
+- 170 (172): certa
+- 171 (173): certa
+- 172 (174): certa
+- 173 (175): certa; risquinhos do scan sobre "Cólera" e "apaziguar"
+- 174 (176): certa; borrão preto no pé, já no scan
+- 175 (177): certa
+- 176 (178): texto certo; ERRO: 5 a 6 mm mais baixa que a 177, que fica ao lado dela
+- 177 (179): certa; a barra preta grossa de cima saiu inteira
+- 178 (180): certa; o borrão do pé saiu com o corte
