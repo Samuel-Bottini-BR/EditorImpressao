@@ -680,3 +680,31 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   consertei (agora ele olha o título da caixa).
 - **Lado a lado:** `prints/legibilidade-teoria-conhecimento-1.png` a `-3.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Teoria do conhecimento\` (259 páginas), 2 linhas no registro e nas colunas.
+
+### Item 3 — achado antes de editar: Métodos lógicos e dialéticos, vol. II (MFS-048 = MFS-050) tem um caderno trocado
+
+- Montei um mosaico só com os números impressos de todas as folhas dos oito livros que faltam e li um por um.
+- **No vol. II as páginas impressas 64 a 80 vêm duas vezes, e as 81 a 96 não existem no arquivo** (16 páginas: um caderno inteiro).
+  Folhas 31 a 38: 64 a 79; folha 39: 80 | 65; folhas 40 a 46: 66 a 79; folha 47: 80 | 97.
+- As duas cópias da planilha são o mesmo arquivo, byte a byte, e não há outro arquivo desse volume em `D:\Livros para editar`.
+- **É defeito do exemplar (montado errado na encadernação), não do programa.** Pela ordem ("Cada achado vira aviso"), edito tirando as
+  repetidas e o registro avisa que faltam as p. 81 a 96. Vai com destaque para a gerente: só outro exemplar resolve.
+- Nos outros sete livros a numeração não tem buraco.
+
+### Item 3 — Tratado de economia, volume I (MFS-081 = MFS-084), D comum, 111 folhas
+
+- **Olhei antes:** 1ª edição, fevereiro de 1962; volume I de 2; completo; número impresso = página do PDF + 4. A folha 1 tem texto à
+  esquerda (a lista da coleção): pus uma página em branco no começo. Em branco: 18 e 24. Filtro comparado na p. 60: Preto e branco.
+- **Os três jeitos de cortar** (223 páginas): de sempre, risco preto em 134; sem corte, 170; seguindo o conteúdo, 12 (e pedaços de risco
+  em mais 40). **Escolhido: seguindo o conteúdo, com 3 páginas à mão (4, 63 e 96), e aí nenhum risco.**
+- **Lição (confirma a do Problema social):** antes de acertar página por página, ver qual manda no tamanho (`q_tamanhos.py`). Aqui eram
+  duas: a 96, com o carimbo e a borda, e a 63, com um rabisco. A página cortada à mão sai da conta: o carimbo da 96 ficou
+  inteiro e os riscos das outras 50 páginas sumiram. **Efeito de uma escolha** ("seguindo o conteúdo" cresce até o maior).
+- **Enganos meus:** (1) no mosaico dos avisos achei que o corte tinha apagado "1ª edição, em fevereiro de 1962" (p. 4); no PDF ela está
+  inteira, então não é defeito; (2) passei posições em vez de distâncias ao `acertar_alvo.py`; vi no desenho e refiz antes de arrastar.
+- **Conferido:** as 223 páginas na folha de contato, duas vezes; faltas abertas uma por uma (só sombra, borda e letras da página
+  vizinha); nenhum fim de linha comido; nenhuma repetida.
+- **Fica como está:** carimbo na 96 (o cabeçalho dela sai 14 mm mais alto que o da 97, porque o carimbo desce abaixo do texto); a faixa
+  cinzenta impressa da folha de rosto sai mais estreita; texto mais para o pé (21 mm em cima, 9 embaixo), defeito já anotado.
+- **Lado a lado:** `prints/legibilidade-economia-1-1.png` a `-6.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Tratado de economia\Volume I\` (223 páginas), 2 linhas no registro e nas colunas.
