@@ -706,3 +706,155 @@
 177	NOTA	Assim a quantidade infinita em ato (...) mais uma unidade.	nota 32
 177	IMPRESSO	todas as perfeições possível	todas as perfeições possíveis
 177	acento	recebê-lo	recebe-lo
+178	letra	alguns matemáticos modernos	alguns matemáticos moderno
+178	FALTA	as seguintes (são as seguintes); a seguir (que faremos a seguir)	
+178	pontuacao	para fora de si mesmo também: tem um fim extrínseco	para fora de si mesmo também tem um fim extrínseco
+178	TROCA	do que já estudamos	do que já vimos
+178	FALTA	Já mostramos que (os universais não são meras palavras)	
+178	FALTA	e não é mister reproduzir as provas apresentadas	
+179	FALTA	Tudo isso já foi demonstrado.	
+179	letra	absoluto é tomado como infinito	absoluto e tomado como infinito
+179	NOTA	Na verdade, um ser infinito simplesmente só pode ser um e não muitos (...) idênticos.	nota 33
+180	acento	considerá-lo	considera-lo
+180	letra	Tal surge pela impossibilidade	Ta surge pela impossibilidade
+180	FALTA	Mas os erros, nesse setor, serão por nós estudados em obra especial, pois nesta, apenas estamos nos dedicando ao exame dos erros ontológicos, que são os fundamentais, pois os que surgem em outras disciplinas filosóficas, serão tratados em obras especiais.	
+180	letra	Mas se se meditar	Mas se meditar
+180	IMPRESSO	entre ser a nada	entre ser e nada
+181	SENTIDO	e que teve seus seguidores no ocidente	e que tem seus seguidores no ocidente
+181	letra	e ainda os há hoje	a ainda os há hoje
+181	NOTA	Em Filosofia Concreta, refutamos devidamente o atomismo adinâmico (...) em outros trabalhos.	nota 34
+181	FALTA	Resta-nos apenas dizer que é simplesmente espantoso o fato de certos espíritos preferirem permanecer em concepções cheias de dificuldades teóricas e abundantes em erros e absurdos, do que preferir um pensamento claro, positivo e concreto, que os evita. Tal se explica, psicologicamente, por certa morbidez, que advém em muitos de uma oposição à ordem cristã estabelecida no ocidente, que é odiada por todos aqueles que desejam transformar o homem apenas num instrumento para as suas ambições de poder, embora nos lábios estejam sempre falsas palavras, que afirmam intenções humanitárias, que, na verdade, não há em seus corações, nem muito menos em seus atos, que sempre as desmentem.	
+182	FALTA	Eis um dos temas que maiores preocupações têm provocado aos filósofos pela problemática que apresenta, cujas soluções têm dado origem a muitos erros, de conseqüências várias.	
+182	NOTA	É um tema de Ontologia, que examinamos em nossa obra "Ontologia e Cosmologia"	nota 35 ("Tema de Ontologia que examinado em")
+182	FALTA	e a sua problemática, analisada dentro dos cânones da Filosofia Concreta, faz parte de um trabalho nosso de próxima publicação "Temática e Problemática da Filosofia Concreta". Vamos, aqui, apenas abordá-lo do ângulo mais geral, apontando as raízes dos principais vícios, que abundam em torno desta matéria.	
+182	TROCA	Se se passam os olhos pela Filosofia, verifica-se que este termo foi tomado em vários sentidos	Ele foi tomado em vários sentidos
+182	FALTA	que vem (que vem de sub e stare)	
+183	FALTA	termo (Tomando o termo sistere)	
+183	letra	o fenomênico é apenas o acidental	o fenomênico pe apenas o acidental
+183	TROCA	tomando aquele termo no sentido	tomado no sentido
+183	IMPRESSO	Comprende-se	Compreende-se
+183	letra	algo que é portador de acidentes	algo que é portado de acidentes
+183	SENTIDO	(aspecto negativo), e ser por si estante	(aspecto negativo) é ser por si estante
+183	letra	aspecto positivo	aspecto posititvo
+183	TROCA	É mister desde logo clarear	É preciso desde logo clarear
+184	FALTA	Clareemos, pois, esses conceitos:	
+184	FALTA	Contudo, (em Filosofia Concreta); porém, (Mais adiante, porém)	
+185	TROCA	Para Leibnitz, é o	Segundo Leibnitz é o
+185	letra	Para os escolásticos, há	Para os escolástico, há
+185	letra	a que é concebida como substância íntegra	a que é concebido como substância íntegra
+186	SENTIDO	É a pergunta an sit?	É a pergunta na sit?
+186	TROCA	embora falseando o seu sentido, como vimos, examinemos agora a posição	embora falseando o seu sentido, vejamos a posição
+186	FALTA	Já vimos que (Berkeley também nega)	
+187	acento	afirmá-la	afirma-la
+187	FALTA	modernos (Alguns cientistas modernos); atuais (os atuais conhecimentos)	
+187	SENTIDO	A questão an sit (se existe)	A questão na sit (se existe)
+187	letra	quando da refutação do idealismo	quando a refutação do idealismo
+187	letra	Se existem em si: eis	Se existem si: eis
+61	letra	Crátilo	Crátio
+188	FALTA	Se alguns literatos sistemáticos negam-no, fundam-se em que? No estado de morbidez em que vivem, na confusão de suas idéias, nos desfalecimentos da sua mente e da sua desintegração psíquica ameaçada. Mas os lampejos de racionalidade, nos quais conseguem antever que são alguma coisa, já são suficientes para mostrar-lhes a objetividade de si mesmos, por mais que a si mesmos neguem. Há, em nós, raciocínios, volições etc.... embora transeuntes, sentimos como um mesmo (ego) através de todas essas mutações, e esse ego distingue-se realmente de tais momentos, pois não é uma determinação de tais estados. E captamos tudo isso imediatamente, sem necessidade de inferências, percebemo-nos como autômatos, e não como meras ficções de um outro ser.	
+188	letra	a experiência interna do eu	a experiência interno do eu
+188	TROCA	Pelas razões seguintes: no mundo	Por várias razões: no mundo
+188	IMPRESSO	coronotópico	cronotópico
+188	SENTIDO	a Terra permanece a girar em torno do Sol	a Terra a girar em torno do Som
+188	FALTA	permanece (o Sol permanece a brilhar no espaço)	
+189	FALTA	Todas as razões apresentadas padecem de fraqueza.	
+189	FALTA	Nós (Nós vemos esta casa); mental (uma esquemática mental)	
+189	letra	o que nelas permanece	o que nela permanece
+189	letra	Imobilidade e imutabilidade	Imobilidade i imutabilidade
+190	TROCA	vão dar grandes messes de erros	vão originar erros
+190	FALTA	E não se esqueçam, antes de abordarem o que os escolásticos disseram sobre a substância, de lerem as obras correspondentes, para depois, do alto da sua auto-suficiência, proclamarem, como uma sentença definitiva, que o movimento vibratório e o ondulatório demonstrou de vez a invalidade do conceito de substância, que os medievalistas haviam construído. Não esqueçam que o vibratório e o ondulatório são de alguma coisa que vibra ou ondula, e não do nada. Basta apenas um pouquinho de bom-senso. Realmente,	
+190	FALTA	como mostramos, na gênese das categorias racionais e intuicionais, em nosso "Filosofia e Cosmovisão"	
+190	TROCA	Se chegamos à idéia da substância	Se chegarmos à idéia da substância
+190	acento	torná-los	torna-los
+191	FALTA	NOVOS (no título do capítulo)	
+191	TROCA	em torno do tema da causa	em torno do tema de causa
+191	FALTA	funestos (erros funestos); como vimos, (depois de Etiologia)	
+191	IMPRESSO	ser o mais sintéticos possível	ser o mais sintético possível
+191	FALTA	e que hoje dão uma colheita de frutos bem amargos	
+191	TROCA	Uma série de características apresenta o princípio:	O princípio apresenta uma série de características:
+191	SENTIDO	não haveria nenhum nexo	não haveria nenhum enxó
+192	TROCA	Essa definição é de Tomás de Aquino, que é mais ampla	Essa definição de Tomás de Aquino é mais ampla
+192	FALTA	Nessa definição, (incluem-se)	
+192	letra	da cognição e do devir	da cognição de do devir
+192	FALTA	muitos (muitos erros graves)	
+193	TROCA	é outra que a da causa	é outra que a de causa
+193	letra	se constitui em causante é o que se chama causalidade	se constitui em causante e o que se chama causalidade
+193	FALTA	clara (merece clara precisão)	
+193	letra	nítido estudo dos mesmos	nítido estudos dos mesmos
+193	FALTA	com (em conjunção com outras)	
+194	letra	virtualmente, ou seja,	virtualmente, ou sejam
+194	letra	perfeições de ser que não estejam	perfeições de ser que não esteja
+195	FALTA	ela (Pode ela ser principal)	
+195	NOTA	Infelizmente, para prejuízo do desenvolvimento intelectual do homem, houve filósofos que caíram em postulados contrários (...) às últimas conseqüências.	nota 36
+196	TROCA	foi expressada pelos	foi expressa pelos
+196	FALTA	que passamos a enunciar	
+196	FALTA	examinada, (Estabelecida a matéria examinada)	
+196	TROCA	filósofos de renome, erros que ainda perduram na filosofia moderna sobretudo.	filósofos de renome e que ainda perduram na Filosofia.
+196	FALTA	modernos (certos filósofos modernos); esses senhores (Julgam esses senhores)	
+196	FALTA	nitidamente (por não haverem compreendido nitidamente a doutrina)	
+197	letra	exige algo que infunda o ser	exige algo que infunde o ser
+197	FALTA	hoje, que julgam o absurdo a suprema manifestação da inteligência. Mas absurdo, aqui, não é apenas o que ensurdece, o que deixa surdo, o que obscurece a nossa inteligência.	
+197	FALTA	Tais absurdos (são contradições)	
+197	FALTA	Mas, para tais cavalheiros é; para a mente de tais cavalheiros é. O absurdo não lhes soa surdo, mas vibrante, musical, harmonioso. Tais ouvidos "ouvem" com clareza o que é só trevas e confusão. E quando querem expor o que para eles é clareza, então escrevem páginas e mais páginas das mais sibilinas idéias, das coisas mais estapafúrdias, dos conceitos mais arrojados, expõem as idéias mais crípticas, que ninguém entende nem eles, e sobretudo eles, porque a falta de clareza na exposição é sinal evidente de idéias confusas. Quem não clareou para si uma idéia, não é capaz de clareá-la para os outros. A maior refutação desses filosofastros está na mixórdia dos conceitos sibilinos e na obscuridade indevassável de suas idéias, que alguns "afortunados" dizem que entendem, mas quando procuram explicá-las tornam-nas ainda mais obscuras e confusas que os seus mestres.	
+197	FALTA	através do processo filosófico,	
+197	letra	Entre os gregos	Ente os gregos
+198	TROCA	era destituído de fundamento	era destituído de fundo
+198	letra	deriva de alguma relação	deriva de algum relação
+198	letra	não são por si sós suficientes	não são por si só suficientes
+199	SENTIDO	leis estáticas, que regem os fenômenos	leis estáticas, que negam os fenômenos
+199	letra	ou seja, exige causa	sou seja, exige causa
+200	FALTA	é (e já é desde todo o sempre)	
+200	SENTIDO	realizá-las, tomar um pouco de barro	realiza-las, tornar um pouco de barro
+200	acento	realizá-las; cosê-lo; transformá-lo	realiza-las; cose-lo; transforma-lo
+200	letra	A nosso sabor, fazemos	A nossa sabor,fazemos
+201	pontuacao	dos Versos Áureos. Foi	dos “Versos Áureos” Foi
+201	FALTA	os antros do erro, para (Foi para a rua, para os antros do erro, para denunciar)	
+201	FALTA	Grande e portentosa figura de herói da filosofia essa do mestre de Platão.	
+201	FALTA	os fariseus de então (que os fariseus de então o condenassem à morte)	
+201	FALTA	semelhantes títulos e com (iguais erros)	
+201	acento	Hípias	Hipias
+201	FALTA	Não é de admirar que, nesta época, tais coisas se dêem, cujos exemplos enxameiam as páginas disso que se chama jornais.	
+202	letra	constituindo-a. Se não houvesse	constituindo-ª Se não houvesse
+202	FALTA	pois exotericamente (já o havia feito Pitágoras)	
+202	FALTA	procurava (como o procurava Sócrates)	
+202	letra	qüididativamente distinta	qüiditivamente distinta
+202	SENTIDO	outra que o que a põe em causa	outra que o que apõe em causa
+202	letra	É algo que infunde ser	É ago que infunde ser
+202	acento	compendiá-las	compendia-las
+202	TROCA	que passarão a ser matéria por nós examinada a seguir	que serão por nós examinada
+202	TROCA	vultos de grande renome, como o seguinte:	vultos de renome, como:
+203	letra	do começar a ser o que é, pois	do começar a ser o que e, pois
+203	TROCA	fundando-se nos fatos da experiência	fundando-se nos fatos de experiência
+203	TROCA	Alguns mais recentes afirmam o que segue:	Outros afirmam:
+203	FALTA	esses senhores (Em que se baseiam esses senhores)	
+203	acento	desconhecê-las	desconhece-las
+203	SENTIDO	que pareciam obedecer ao acaso, foram, depois, compreendidos	que pareciam obedecer ao acaso, forjam, depois, compreendidos
+203	FALTA	Não é de admirar que a ignorância se torne para muitos um galardão de glórias.	
+203	TROCA	Impõe-se, aqui, que se esclareça este conceito lei. Tem esse termo sua origem no latim	Esclareçamos o conceito lei (do latim
+204	letra	o que prende a...	o que prende ª..
+204	FALTA	a... (o que é obrigado a...)	
+204	letra	circunstantiarum (latim)	circunstantiaruem
+204	letra	provavelmente, sejam elas	provavelmente, seja elas
+204	FALTA	Como este tema é matéria de Cosmologia, em outra obra nossa, onde examinaremos a origem dos grandes erros cosmológicos, (2.º volume desta série), teremos ocasião de verificar melhor este tema, e mostrar quantos erros funestos para a humanidade surgiram do exame pouco aprofundado dos fatos cosmológicos, do que são culpados muitos cientistas famosos, e que serviram depois, de base para neles se fundarem débeis mentes filosóficas.	(no lugar, a chamada da nota 37, que está vazia)
+204	FALTA	Clareado por ora este ponto, é fácil verificar que os argumentos apresentados por adversários do princípio de causalidade padecem de base. Se consideram as leis como algo estático, rígido de modo absoluto, são eles que assim pensam, não os que pensaram melhor sobre tais temas.	
+205	FALTA	Tem sido este ponto campo de gozo de muitos pseudo-filósofos. Muitas gargalhadas explodiram, e houve tolos e mais tolos que disseram tolices e mais tolices em tom professoral e catedrático. Então, palravam tais cavalheiros: o trigo foi criado para transformar-se em pão para os homens? Ah! as pulgas são escuras para mais facilmente serem achadas na roupa branca? E coisas desse quilate, que, outros tolos, sem dúvida, disseram para indicar a finalidade, e estultos aceitaram como o supra-sumo do pensamento dos que admitem a finalidade. Vamos esclarecer esta matéria, onde tantas confusões e erros foram praticados.	
+205	acento	tudo o que devém, tende	tudo o que devêm, tende
+207	FALTA	como vimos (depois de "princípio de causalidade"); Ed. von (Ed. von Hartmann)	
+207	FALTA	Houve um tolo famoso, cujo nome não vamos citar, que, para combater o princípio de finalidade, usou este raciocínio: o que é posterior não pode ser causa de alguma coisa, que é anterior. A finalidade, estando no fim, como pode causar desde o princípio? Esse argumento foi divulgado na Rússia em todas as escolas, como a última palavra contra a finalidade. Está nos manuais de filosofia daquele país, e causa a alegria de todos os filósofos marxistas. Mas esquecem tais senhores, ou não o notam, que a finalidade é posterior na ordem da execução, não na ordem da intenção. Mas essa subtileza já exige mentes mais sólidas.	
+208	pontuacao	como as chamamos, emergentes,	como as chamamos emergentes,
+208	IMPRESSO	significa a a matéria	significa a matéria
+208	SOBRA		que (A matéria ex qua que é dividida)
+210	FALTA	Examinamos nesta obra a origem dos grandes erros criteriológicos e dos erros ontológicos. Deixamos, propositadamente, de tratar dos grandes erros cosmológicos e dos lógicos para trabalhos posteriores, que esperamos nos dê Deus força para realizá-los. Foi nosso desejo apenas mostrar de onde têm provindo os grandes erros modernos (...) obtendo resultados espantosos. Talvez nunca, em toda a história humana, propagaram-se tanto os erros (...) com uma prova férrea, que desmonte uma a uma as peças da mentira proclamada. (a página inteira, três parágrafos)	
+211	TROCA	Sabemos que nossa obra provocará	Sabemos que esta obra provocará
+211	FALTA	que nos lerem (em muitos que nos lerem)	
+211	SOBRA		mais (suas mais caras idéias)
+211	letra	o campo de torneios estéticos	o campo de torneiros estéticos
+211	TROCA	É mister distinguir	É preciso distinguir
+211	letra	do nexo eidético	do nexo eidéitco
+211	FALTA	Poderá um aristocrata dizer que a prudência revela-se no cuidado de possuir armas e meios capazes de defender-se de qualquer eventual ameaça, e garantir com segurança as posições conquistadas. Poderá um burguês afirmar que prudência é a cautelosa providência de munir-se de bons documentos e meios econômicos e financeiros, que assegurem a garantia dos direitos e o prosseguimento sólido da vida econômica. (sem isto, a frase seguinte, que fala da prudência do aristocrata e da do burguês, fica sem explicação)	
+211	letra	ou é o conhecimento dos meios	ou é o conhecimentos dos meios
+212	TROCA	da ação e do devir humanos	da ação e do devir humano
+212	SENTIDO	de modo a dar maior e melhor eideticidade	de modo a dar maior e menor eideticidade
+212	FALTA	do bosquejo, (dos meros ensaios, do bosquejo)	
+212	FALTA	Está aí a grande vitória humana.	
+212	maiuscula	Mathesis Suprema	mathesis Suprema
