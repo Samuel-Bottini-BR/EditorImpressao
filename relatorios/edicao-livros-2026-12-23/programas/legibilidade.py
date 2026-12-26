@@ -21,7 +21,7 @@ import fitz
 import numpy as np
 
 AQUI = Path(__file__).resolve().parent
-RAIZ = AQUI.parents[2]
+from lugares import ANOTACOES as RAIZ, achar_pdf  # noqa: E402
 
 
 def cinza(arq: str, pagina: int, dpi: int, recorte=None) -> np.ndarray:
@@ -58,6 +58,8 @@ def main() -> int:
     if args:                       # só os casos pedidos (ex.: M3)
         casos = [c for c in casos if c["nome"] in args]
     for c in casos:
+        # `livros/x.pdf` e `pdfs/x.pdf` são da pasta fixa (lugares.py)
+        c["orig"], c["final"] = str(achar_pdf(c["orig"])), str(achar_pdf(c["final"]))
         zoom_final, nota = achar(c["orig"], c["pag_orig"], c["zoom_orig"], c["final"], c["pag_final"])
         spec = {"saida": f"relatorios/edicao-livros-2026-12-23/prints/legibilidade-{c["nome"]}.png",
                 "altura": 560,

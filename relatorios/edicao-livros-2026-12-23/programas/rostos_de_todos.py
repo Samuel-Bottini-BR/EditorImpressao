@@ -21,8 +21,8 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageDraw, ImageFont
 
-RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+from lugares import RASCUNHO  # noqa: E402
+TIPOS = RASCUNHO / "tipos.json"
 ALTURA = 430
 POR_IMAGEM = 6
 

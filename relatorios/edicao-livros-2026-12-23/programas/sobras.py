@@ -12,7 +12,7 @@ tem página a mais ou a menos ali. É isso que esta passada separa:
   - "pela posição": os trechos entre dois pares com o mesmo tamanho nos dois arquivos (página que não sobra nem falta);
   - "trecho diferente": os trechos de tamanho diferente (sobra ou falta de verdade; o que sobra é mostrado);
   - o começo e o fim (antes do primeiro par e depois do último): capa, guardas, folhas da biblioteca, régua de cor.
-Grava `saida_edicao3b/sobras.json` e imprime o resumo. Só lê `saida_edicao3b/inteiros.json`; não abre os livros.
+Grava `rascunho/sobras.json` e imprime o resumo. Só lê `rascunho/inteiros.json`; não abre os livros.
 
 Seguro mudar: nada de conta aqui. Arriscado: tomar "pela posição" como prova de que a página é a mesma; uma troca de
 página (outra página no mesmo lugar) passaria; a amostra a olho de uma página a cada 20 é a conferência disso.
@@ -24,9 +24,9 @@ import json
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[3]
-ENTRADA = RAIZ / "saida_edicao3b" / "inteiros.json"
-SAIDA = RAIZ / "saida_edicao3b" / "sobras.json"
+from lugares import RASCUNHO  # noqa: E402
+ENTRADA = RASCUNHO / "inteiros.json"
+SAIDA = RASCUNHO / "sobras.json"
 
 
 def separar(r: dict) -> dict:

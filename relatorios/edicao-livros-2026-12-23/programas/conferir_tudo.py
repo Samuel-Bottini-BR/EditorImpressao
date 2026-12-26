@@ -8,7 +8,7 @@ Uso (da pasta da cópia de trabalho):
 Na ordem: `conferir_pdf.py` (páginas, tamanhos, cor do papel), `riscas.py` (riscas pretas de 2 cm), `perdas.py` (tinta
 do livro fora do PDF: número da página, cabeçalho, linha), `numeracao.py` (a numeração impressa, no PDF editado) e
 `folha_de_contato.py` (o PDF inteiro, 64 por imagem). Cada um só lê os PDFs. As saídas vão para
-`saida_edicao3b/conf/<nome>/`. Isto é triagem e organização: o veredito é de olho, abrindo as imagens.
+`rascunho/conf/<nome>/`. Isto é triagem e organização: o veredito é de olho, abrindo as imagens.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-RAIZ = AQUI.parents[2]
+from lugares import CONF, ANOTACOES as RAIZ  # noqa: E402
 
 
 def rodar(*args) -> str:
@@ -29,7 +29,7 @@ def rodar(*args) -> str:
 
 def main(argv: list[str]) -> int:
     orig, edit, mapa, nome, esperadas = argv[:5]
-    pasta = RAIZ / "saida_edicao3b" / "conf" / nome
+    pasta = CONF / nome
     pasta.mkdir(parents=True, exist_ok=True)
     print("== páginas, tamanhos e cor do papel");
     print(rodar(AQUI / "conferir_pdf.py", edit, esperadas))

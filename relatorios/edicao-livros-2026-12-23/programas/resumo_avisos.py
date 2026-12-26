@@ -2,10 +2,10 @@
 decisão (em branco, cor, capa, foto, lombada...), a lista das páginas. Só lê a saída do piloto. Continuação 2 (24/12).
 Uso: python resumo_avisos.py"""
 import collections
-import glob
 import re
-import sys
-t = open(sorted(glob.glob("saida_edicao3b/piloto/pedidos/*b03_avisos.saida"))[-1], encoding="utf-8").read()
+from lugares import PEDIDOS
+# o mais novo pela data do arquivo, não pelo nome (o nome começa pela hora, e à meia-noite a ordem dos nomes volta)
+t = max(PEDIDOS.glob("*b03_avisos.saida"), key=lambda a: a.stat().st_mtime).read_text(encoding="utf-8")
 c = collections.defaultdict(list)
 for m in re.finditer(r"^(\d+): \[(.*)\]", t, re.M):
     for a in re.findall(r"'(\w+)'", m.group(2)):

@@ -4,7 +4,7 @@
 # (core.pipeline.renderizar_pagina, D-1041), num mosaico com o número e o motivo. Eu abro o mosaico antes de continuar
 # (lição de 21/12 e 23/12: continuar sem abrir as páginas da lista foi erro). Não muda nada no projeto além do que a
 # própria tela faz ao mostrar a página (os avisos que dependem do desenho).
-# Continuação de 24/12 (saida_edicao3b). Seguro mudar: o tamanho das figurinhas. Arriscado: clicar "continuar" aqui.
+# Continuação de 24/12. Seguro mudar: o tamanho das figurinhas. Arriscado: clicar "continuar" aqui.
 import fitz
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -65,7 +65,7 @@ else:
         mos = Image.new("RGB", (col * 340, lin * 480), "white")
         for i, f in enumerate(grupo):
             mos.paste(f, ((i % col) * 340, (i // col) * 480))
-        dest = RAIZ / f"saida_edicao3b/conf/{GUARDA.get('nome','x')}-avisos-{GUARDA.get('variante','')}-{k // por_imagem + 1}.png"
+        dest = CONF / f"{GUARDA.get('nome','x')}-avisos-{GUARDA.get('variante','')}-{k // por_imagem + 1}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         mos.save(dest)
         caminhos.append(str(dest))

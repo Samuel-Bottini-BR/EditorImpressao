@@ -8,15 +8,18 @@ abrir: `processar` para na janela "Antes de processar" depois de montar o mosaic
 só o `continuar` processa, e só se todas as páginas da lista já tiverem sido abertas (q_continuar).
 
 Uso (da pasta da cópia de trabalho), com o piloto já aberto:
-    python rodar.py abrir <arquivo.pdf em saida_edicao3b/livros> <nome> [fundo]
+    python rodar.py abrir <arquivo.pdf em livros/ da pasta fixa> <nome> [fundo]
     python rodar.py auto <nome> <etapas separadas por vírgula> [--sem-conteudo] [--filtro=X] [--borda]
     python rodar.py avisos
     python rodar.py filtros <página> <x0> <y0> <x1> <y1>   (pedaço em frações)
     python rodar.py ver <rótulo> "<páginas>" [colunas]
     python rodar.py tirar "<páginas a tirar>" "<páginas em branco>"
+    python rodar.py inserir <página>   (uma página em branco antes dela)
     python rodar.py processar <nome> <variante>
     python rodar.py continuar <nome> <variante>
-O PDF sai em `saida_edicao3b/pdfs/<nome>-<variante>.pdf` e o mapa em `saida_edicao3b/mapas/<nome>-<variante>.json`.
+    python rodar.py comecar <arquivo.pdf> <nome> [opções do Automático]   (abre, Automático com o corte de sempre, avisos)
+    python rodar.py variantes <nome> <etapas> [opções]   (termina o de sempre, faz o sem corte, prepara o do conteúdo)
+O PDF sai em `pdfs/ da pasta fixa/<nome>-<variante>.pdf` e o mapa em `rascunho/mapas/<nome>-<variante>.json`.
 
 O que faz se algo falhar: cada pedido que não termina no limite é dito com "NÃO TERMINOU" (o `.andando` mostra o que
 ele já escreveu: pode ser uma caixa esperando resposta) e o comando para ali; nada é respondido às cegas.
@@ -26,13 +29,13 @@ Seguro mudar: os limites de tempo. Arriscado: fazer o `processar` continuar sozi
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-RAIZ = AQUI.parents[2]
-PEDIDOS = RAIZ / "saida_edicao3b" / "piloto" / "pedidos"
+from lugares import MAPAS, PDFS, PEDIDOS, RASCUNHO  # noqa: E402
 P = AQUI / "pedidos"
 
 
@@ -71,9 +74,13 @@ def mostrar(titulo: str, r: tuple[bool, str]) -> None:
 
 def cmd_abrir(arquivo: str, nome: str, fundo: str = "") -> int:
     guarda(livro=arquivo, nome=nome)
-    mostrar("a01 (abre a janela de arquivo)", pedido(P / "a01_abrir.py", 4))
-    mostrar("a02 (escolhe o livro)", pedido(P / "a02_arquivo.py", 450))
-    mostrar("a03 (olhar)", pedido(P / "a03_olhar.py", 30))
+    mostrar("a01 (abre a janela de arquivo)", pedido(P / "a01_abrir.py", 2))
+    mostrar("a02 (escolhe o livro)", pedido(P / "a02_arquivo.py", 60))
+    r = pedido(P / "a05_esperar_livro.py", 1000)
+    mostrar("a05 (o livro abriu?)", r)
+    if "abriu: True" not in r[1]:
+        print("PAREI: o livro não abriu")
+        return 2
     if fundo:
         mostrar("a04 (Sim, tirar o fundo)", pedido(P / "a04_sim_fundo.py", 60))
     return 0
@@ -118,6 +125,13 @@ def cmd_tirar(tirar: str, branco: str) -> int:
     return 0
 
 
+def cmd_inserir(antes_de: str) -> int:
+    """Uma página em branco antes da página dada (q_inserir)."""
+    guarda(inserir_antes=int(antes_de))
+    mostrar("q_inserir", pedido(P / "q_inserir.py", 60))
+    return 0
+
+
 def cmd_ver(rotulo: str, paginas: str, colunas: str = "6") -> int:
     """Mosaico das páginas pedidas, como vão sair (q_mosaico)."""
     guarda(ver=_nums(paginas), rotulo=rotulo, colunas=int(colunas))
@@ -141,7 +155,7 @@ def cmd_voltar() -> int:
 
 
 def _destino(nome: str, variante: str) -> Path:
-    return RAIZ / "saida_edicao3b" / "pdfs" / f"{nome}-{variante}.pdf"
+    return PDFS / f"{nome}-{variante}.pdf"
 
 
 def cmd_processar(nome: str, variante: str) -> int:
@@ -163,7 +177,7 @@ def cmd_continuar(nome: str, variante: str) -> int:
     # Continuação 2 (24/12): com a pasta `pdfs` ainda não criada, a janela de pasta ficou em Documentos\Editor de
     # Impressao e dois PDFs de teste foram parar lá (fora do projeto). A pasta se cria antes, e o p31 confere o destino.
     destino.parent.mkdir(parents=True, exist_ok=True)
-    (RAIZ / "saida_edicao3b" / "mapas").mkdir(parents=True, exist_ok=True)
+    MAPAS.mkdir(parents=True, exist_ok=True)
     if destino.exists():
         print("PAREI: o PDF já existe:", destino)
         return 2
@@ -197,8 +211,9 @@ def cmd_continuar(nome: str, variante: str) -> int:
         return 2
     s31 = arq31.with_suffix(".saida").read_text(encoding="utf-8")
     print("--- p31 terminou:", s31.strip())
-    if "saida_edicao3b" not in s31:
-        print("ATENÇÃO: o destino do PDF não é a pasta de rascunho (ver a linha 'destino:' acima)")
+    if "clicado: Processar" not in s31:
+        print("PAREI: o p31 não processou (ver acima)")
+        return 2
     r = pedido(P / "p33_esperar_pdf.py", 7200)
     mostrar("p33 (esperar o PDF)", r)
     mapa = (P / "m_mapa.py").read_text(encoding="utf-8").replace("GUARDA['nome']", "GUARDA['nome'] + '-' + GUARDA['variante']")
@@ -206,9 +221,47 @@ def cmd_continuar(nome: str, variante: str) -> int:
     return 0 if destino.exists() else 2
 
 
+def cmd_comecar(arquivo: str, nome: str, *opcoes: str) -> int:
+    """O começo de um livro de duas páginas por folha: abre, roda o Automático com a receita do tipo D e o corte de
+    sempre (a primeira variante) e resume os avisos do "Para revisar" (era comecar.sh e comecar2.sh)."""
+    if cmd_abrir(arquivo if arquivo.endswith(".pdf") else arquivo + ".pdf", nome):
+        return 2
+    r = cmd_auto(nome, "dividir,endireitar,cortar,limpar,margens", "--sem-conteudo", "--filtro=preto_e_branco", *opcoes)
+    if r:
+        return r
+    pedido(P / "b03_avisos.py", 60)
+    subprocess.run([sys.executable, str(AQUI / "resumo_avisos.py")], check=True)
+    return 0
+
+
+def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
+    """As variantes de teste, em sequência (era variantes.sh): termina o PDF do corte de sempre (com as páginas da
+    janela "Antes de processar" já vistas), faz o sem corte e prepara o "seguindo o conteúdo", parando na lista dele
+    para eu abrir as páginas. Nas variantes de teste, página nova na lista é desenhada e o comando insiste (o PDF é só
+    para medir); no do conteúdo, nunca: ali quem continua sou eu, depois de abrir."""
+    for variante in ("sempre", "semcorte"):
+        if variante == "semcorte":
+            cmd_voltar()
+            mostrar("b05 (desligar o corte)", pedido(P / "b05_desligar_corte.py", 60))
+            time.sleep(3)
+            cmd_processar(nome, variante)
+        for _ in range(5):
+            if cmd_continuar(nome, variante) == 0:
+                break
+        else:
+            print("PAREI: a variante", variante, "não saiu")
+            return 2
+    cmd_voltar()
+    if cmd_auto(nome, etapas, "--filtro=preto_e_branco", *opcoes):
+        return 2
+    cmd_processar(nome, "conteudo")
+    print("VARIANTES PRONTAS")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     cmds = {"abrir": cmd_abrir, "auto": cmd_auto, "avisos": cmd_avisos, "tirar": cmd_tirar, "ver": cmd_ver, "voltar": cmd_voltar, "filtros": cmd_filtros,
-            "processar": cmd_processar, "continuar": cmd_continuar}
+            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "variantes": cmd_variantes}
     return cmds[argv[0]](*argv[1:])
 
 

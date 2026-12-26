@@ -39,7 +39,7 @@ mos = Image.new("RGB", (W, H), "#666")
 x = 0
 for c in cols:
     mos.paste(c, (x, 0)); x += c.width + 6
-dest = RAIZ / f"saida_edicao3b/comparar/{GUARDA.get('nome','x')}-filtros-p{n:03d}.png"
+dest = RASCUNHO / f"comparar/{GUARDA.get('nome','x')}-filtros-p{n:03d}.png"
 dest.parent.mkdir(parents=True, exist_ok=True)
 mos.save(dest)
 escreva("filtros:", dest, mos.size)

@@ -1,4 +1,4 @@
-"""Copia um livro da planilha para `saida_edicao3b/livros/<ID>.pdf` (uma vez só; o disco D: é lento) e confere que todas
+"""Copia um livro da planilha para `livros/ da pasta fixa/<ID>.pdf` (uma vez só; o disco D: é lento) e confere que todas
 as cópias de origem do grupo são o mesmo arquivo.
 
 Uso (da pasta da cópia de trabalho):
@@ -24,9 +24,8 @@ import shutil
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[3]
+from lugares import LIVROS  # noqa: E402
 PLANILHA = Path(r"D:\programas\Biblioteca Digital\Listas para impressao\Entrada do Editor - Lulio e Mario Ferreira.csv")
-LIVROS = RAIZ / "saida_edicao3b" / "livros"
 
 
 def sha1(p: Path) -> str:

@@ -1,7 +1,7 @@
 """Piloto: abre o Editor de Impressão escondido e executa pedidos que chegam por arquivo.
 
 POR QUE EXISTE. A ordem desta tarefa manda usar o programa como o Kaique, mas sem nada aparecer na tela do Samuel
-(`QT_QPA_PLATFORM=offscreen`) e com a pasta de dados dentro de `saida_edicao3b/`. Sem janela na tela não há mensagens do
+(`QT_QPA_PLATFORM=offscreen`) e com a pasta de dados na pasta fixa dos projetos (`lugares.py`; nunca a do Samuel). Sem janela na tela não há mensagens do
 Windows para clicar; então o piloto aciona os mesmos botões e controles da janela de verdade (`botao.click()`,
 `acao.trigger()`, os sinais do Qt), como o `teste_botoes.py`, e tira os prints da própria janela (`widget.grab()`).
 Para eu poder OLHAR antes de decidir (como o Kaique), o programa fica aberto e eu mando um pedido de cada vez.
@@ -9,9 +9,9 @@ Para eu poder OLHAR antes de decidir (como o Kaique), o programa fica aberto e e
 COMO SE USA (da pasta da cópia de trabalho):
     python relatorios/edicao-livros-2026-12-23/programas/piloto.py          (deixa aberto, em segundo plano)
     python relatorios/edicao-livros-2026-12-23/programas/pedir.py arquivo.py (manda um pedido e espera)
-Cada pedido é um trecho de Python gravado em `saida_edicao3b/piloto/pedidos/<nome>.py`. O piloto o executa com as
+Cada pedido é um trecho de Python gravado em `rascunho/piloto/pedidos/<nome>.py`. O piloto o executa com as
 variáveis `J` (a JanelaPrincipal), `app`, e as ajudas abaixo (`esperar`, `foto`, `achar`, `modal`, `escreva`), e grava
-o que ele escrever em `saida_edicao3b/piloto/pedidos/<nome>.saida`. Um pedido pode abrir uma caixa do programa (que trava
+o que ele escrever em `rascunho/piloto/pedidos/<nome>.saida`. Um pedido pode abrir uma caixa do programa (que trava
 o pedido até alguém responder); o piloto continua lendo pedidos enquanto isso, e outro pedido responde a caixa.
 
 O QUE NÃO FAZ. Não muda nenhum arquivo do programa. Não troca nenhuma peça do programa por outra. A única coisa que
@@ -31,9 +31,11 @@ import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[3]
-DADOS = RAIZ / "saida_edicao3b" / "dados"
-PEDIDOS = RAIZ / "saida_edicao3b" / "piloto" / "pedidos"
+# O programa é a cópia única (só se abre): nem os arquivos compilados do Python (__pycache__) se gravam nela, aqui e
+# nos processos que o programa abre (a variável passa para eles).
+sys.dont_write_bytecode = True
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+from lugares import (CONF, DADOS, LIVROS, MAPAS, PDFS, PEDIDOS, PROGRAMA, RASCUNHO)  # noqa: E402
 
 # Antes de qualquer import do Qt e do programa (o Qt lê a plataforma ao criar a aplicação; o programa lê
 # LOCALAPPDATA a cada gravação, historico.pasta_de_dados).
@@ -43,8 +45,10 @@ os.environ["EDITOR_IMPRESSAO_LOCALAPPDATA_REAL"] = os.environ.get("LOCALAPPDATA"
 DADOS.mkdir(parents=True, exist_ok=True)
 os.environ["LOCALAPPDATA"] = str(DADOS)
 PEDIDOS.mkdir(parents=True, exist_ok=True)
-sys.path.insert(0, str(RAIZ))
-os.chdir(RAIZ)
+for _pasta in (LIVROS, PDFS, MAPAS, CONF):
+    _pasta.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(PROGRAMA))
+os.chdir(PROGRAMA)
 
 from PySide6.QtCore import Qt, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication, QWidget  # noqa: E402
@@ -56,7 +60,7 @@ def _guardar_erro(tipo, valor, tb) -> None:
     """Exceção de dentro de um botão (o clique não a devolve): anota e mostra no pedido da vez."""
     texto = "".join(traceback.format_exception(tipo, valor, tb))
     _ERROS.append(texto)
-    (RAIZ / "saida_edicao3b" / "piloto" / "excecoes.log").open("a", encoding="utf-8").write(
+    (RASCUNHO / "piloto" / "excecoes.log").open("a", encoding="utf-8").write(
         time.strftime("%H:%M:%S ") + texto + "\n")
 
 
@@ -114,7 +118,7 @@ def modal():
 
 
 class _Pedidos:
-    """Lê `saida_edicao3b/piloto/pedidos/*.py` e executa um por um (pode haver pedido dentro de pedido, quando um
+    """Lê `rascunho/piloto/pedidos/*.py` e executa um por um (pode haver pedido dentro de pedido, quando um
     deles abre uma caixa que espera resposta)."""
 
     def __init__(self, janela, app) -> None:
@@ -124,7 +128,8 @@ class _Pedidos:
         # livros e rodando o Automático sozinho; parei o processo.)
         self.vistos: set[str] = {a.name for a in PEDIDOS.glob("*.py")}
         self.ns = {"J": janela, "app": app, "esperar": esperar, "foto": foto, "achar": achar,
-                   "modal": modal, "Qt": Qt, "RAIZ": RAIZ, "ERROS": _ERROS, "GUARDA": {}}
+                   "modal": modal, "Qt": Qt, "ERROS": _ERROS, "GUARDA": {},
+                   "RASCUNHO": RASCUNHO, "LIVROS": LIVROS, "PDFS": PDFS, "MAPAS": MAPAS, "CONF": CONF}
         self.relogio = QTimer()
         self.relogio.timeout.connect(self.olhar)
         self.relogio.start(300)
@@ -176,6 +181,17 @@ class _Pedidos:
         andamento.unlink(missing_ok=True)
 
 
+def _de_onde() -> str:
+    """De onde veio o programa e onde ele grava os dados, lido do próprio programa já aberto (não do que eu pedi)."""
+    import historico
+    import ui.janela_principal as jp
+
+    texto = (f"processo {os.getpid()}\nprograma: {jp.__file__}\ndados: {historico.pasta_de_dados()}\n"
+             f"livros: {LIVROS}\npdfs: {PDFS}\nrascunho: {RASCUNHO}\n")
+    print(texto, flush=True)
+    return texto
+
+
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Editor de Impressão")
@@ -196,7 +212,7 @@ def main() -> int:
     janela.resize(1600, 900)
     janela.show()
     pedidos = _Pedidos(janela, app)  # noqa: F841 - o relógio fica vivo com ele
-    (RAIZ / "saida_edicao3b" / "piloto" / "pronto.txt").write_text(str(os.getpid()), encoding="utf-8")
+    (RASCUNHO / "piloto" / "pronto.txt").write_text(_de_onde(), encoding="utf-8")
     return app.exec()
 
 

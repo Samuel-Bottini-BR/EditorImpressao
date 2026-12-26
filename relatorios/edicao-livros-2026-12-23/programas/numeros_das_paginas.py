@@ -16,8 +16,8 @@ from pathlib import Path
 
 import fitz
 
-RAIZ = Path(__file__).resolve().parents[3]
-TIPOS = RAIZ / "saida_edicao3b" / "tipos.json"
+from lugares import RASCUNHO  # noqa: E402
+TIPOS = RASCUNHO / "tipos.json"
 
 
 def numeros(caminho):

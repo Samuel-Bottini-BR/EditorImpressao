@@ -1,5 +1,37 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Continuação 3 de 26/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao3.md`, "pode" D-1173)
+
+Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao3`, ramo
+`edicao-livros-continuacao3-2026-12-26`, partida `5b51f64d`. Programa: a cópia única `.claude\worktrees\edicao-dos-livros`
+(só abrir). Livros, projetos e PDFs de trabalho: `D:\programas\EditorImpressao-arquivos\projetos-dos-livros\` (`livros\`,
+`dados\`, `pdfs\`). Rascunho: `saida_edicao3b/` desta pasta (fora do git). Os três lugares estão escritos só em
+`programas/lugares.py`.
+
+**Decisões a mais desta continuação:** D-1172 (26/12): "aprovo, uma cópia só para os agentes de edição" · D-1169 (26/12):
+"18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa." ·
+D-1173: o "pode" desta ordem · D-1151, D-1110, D-1112, D-1109, D-1127, D-1106, D-1111 (já copiadas mais abaixo).
+
+**Como fica para quem usa e no livro:** nada muda no programa. O Samuel recebe os livros prontos em `D:\Livros para
+imprimir\`, cada um com a sua linha no registro; o projeto de cada livro fica guardado na pasta fixa, para acertar depois
+sem refazer.
+
+**O que já está escolhido e testado aqui:** as receitas da skill `editar-livros`, versão 2; os PDFs já gravados (não se
+regravam); as escolhas de arquivo (D-1129 a D-1132).
+
+**Plano (os números da ordem):**
+1. [x] O piloto no jeito novo: o livro de prova (Filosofia da crise, 125 folhas) saiu com as mesmas 249 páginas do que está
+   em `D:\Livros para imprimir\`, ponto por ponto (`programas/comparar_pdfs.py`).
+2. [ ] Noologia geral.
+3. [ ] Os livros comuns que faltam (lista abaixo).
+4. [ ] O primeiro de cada grupo novo (Dicionário de pedagogia; Opera parva).
+5. [ ] As notas para a skill, versão 5.
+6. [ ] Entregar.
+
+### Andamento da continuação 3
+
+(preenchido livro a livro)
+
 ## Continuação 2 de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao2.md`, "pode" D-1161)
 
 Cópia: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao2`, ramo

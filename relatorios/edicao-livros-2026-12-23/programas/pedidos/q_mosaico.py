@@ -36,7 +36,7 @@ lin = (len(figs) + col - 1) // col
 mos = Image.new("RGB", (col * 340, lin * 480), "white")
 for i, f in enumerate(figs):
     mos.paste(f, ((i % col) * 340, (i // col) * 480))
-dest = RAIZ / f"saida_edicao3b/conf/{GUARDA.get('nome','x')}-{GUARDA.get('rotulo','ver')}.png"
+dest = CONF / f"{GUARDA.get('nome','x')}-{GUARDA.get('rotulo','ver')}.png"
 dest.parent.mkdir(parents=True, exist_ok=True)
 mos.save(dest)
 escreva("mosaico:", dest)

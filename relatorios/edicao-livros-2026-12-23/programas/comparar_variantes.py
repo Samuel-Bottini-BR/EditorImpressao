@@ -1,4 +1,4 @@
-"""Compara, numa tabela curta, os PDFs dos jeitos de cortar de um livro (`saida_edicao3b/pdfs/<nome>-<variante>.pdf`):
+"""Compara, numa tabela curta, os PDFs dos jeitos de cortar de um livro (`pdfs/ da pasta fixa/<nome>-<variante>.pdf`):
 páginas, tamanhos, papel amarelo ou cinza, páginas com risco preto (a `riscas.py`, preto forte de 3 cm ou mais) e com
 fio perto da beirada (a `fio.py`, tinta cinza de 1,5 cm ou mais em pé nos 12% da beirada).
 
@@ -22,7 +22,7 @@ sys.path.insert(0, str(AQUI))
 from riscas import maior_trecho  # noqa: E402
 from fio import maior_trecho_por_coluna  # noqa: E402
 
-RAIZ = AQUI.parents[2]
+from lugares import PDFS  # noqa: E402
 
 
 def medir(pdf: Path) -> dict:
@@ -49,7 +49,7 @@ def main() -> int:
     nome = sys.argv[1]
     variantes = (sys.argv[2] if len(sys.argv) > 2 else "sempre,semcorte,conteudo").split(",")
     for v in variantes:
-        pdf = RAIZ / "saida_edicao3b" / "pdfs" / f"{nome}-{v}.pdf"
+        pdf = PDFS / f"{nome}-{v}.pdf"
         if not pdf.exists():
             print(f"{v}: não existe")
             continue

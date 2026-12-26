@@ -490,3 +490,26 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **08h52 — abri** (de novo ~7 minutos, vindo da tela "Ficou pronto!" da Filosofia da crise). Chegou a ordem de parar:
   parei o meu comando antes do Automático, esperei o livro terminar de abrir e fechei o programa pelo fechar da própria
   janela; o piloto terminou sozinho. Nada processado, nada gravado em `D:\Livros para imprimir`.
+
+## 26/12 — continuação 3 (agente novo, ordem `ORDEM-continuacao3.md`, "pode" D-1173)
+
+### Item 1 — o piloto no jeito novo
+
+- **Um lugar só para os três caminhos:** `programas/lugares.py` (a cópia única do programa, a pasta fixa, o rascunho); os 56
+  programas e pedidos que escreviam o caminho passaram a importar dele. O `piloto.py` diz ao abrir de onde veio o programa e
+  onde estão os dados: `programa: ...\worktrees\edicao-dos-livros\ui\janela_principal.py`; `dados: ...\projetos-dos-livros\
+  dados\EditorImpressao`.
+- **Os livros que faltam** (17 arquivos) copiados para `livros\` da pasta fixa e conferidos pela impressão digital.
+- **A prova, com a Filosofia da crise** (a mesma sequência do agente anterior): aberta, Automático com o corte de sempre, p. 1
+  tirada, 26 em branco, Automático "seguindo o conteúdo", os mosaicos da janela "Antes de processar" abertos (29 páginas e
+  depois 5 novas), PDF em `pdfs\crise-conteudo.pdf`. **249 páginas nos dois, nenhuma diferente, ponto por ponto**
+  (`comparar_pdfs.py`). Por isso não parei.
+- **Nada mudou fora do lugar** (`nada_mudou.py`, tamanho e hora de cada arquivo, antes e depois): cópia única, 2075 arquivos, 0
+  mudanças; pasta de dados do Samuel, 53 arquivos, 0 mudanças. Foi assim porque a trava não deixa rodar o `git status` da
+  cópia única daqui; a gerente pode rodar.
+- **"7 minutos para abrir um livro" NÃO é defeito do programa: era meu piloto** (corrige a observação de 24/12). O pedido que
+  escolhe o arquivo ficava esperando o livro abrir por cima da janela de arquivo, e a janela não podia fechar enquanto ele
+  esperava. Separei em dois pedidos (`a02_arquivo.py` só clica; `a05_esperar_livro.py` espera).
+- **Programas novos:** `conferir_livro.py` (mede todas as páginas do PDF: tamanho, cor do papel, sombra em pé e deitada com o
+  lado e os cm, altura do texto dos pares contra o scan, tinta perdida; e grava o PDF inteiro em pares para olhar),
+  `comparar_pdfs.py`, `nada_mudou.py`, `pedidos/q_inserir.py` (página em branco pelo botão direito da miniatura).
