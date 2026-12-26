@@ -42,7 +42,8 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
   revisores em `programas/revisores/` (`rodar.sh`), e no registro o número de cada página cortada à mão, com risco, em branco de outro
   tamanho ou que precisa de outra cópia. Os livros já gravados não se refazem.
 - [x] Práticas de oratória (MFS-068): gravado, 229 páginas.
-- [ ] Sociologia fundamental e Ética fundamental (MFS-074 = 075): aberta no programa.
+- [x] Sociologia fundamental e Ética fundamental (MFS-074 = 075): gravado, 242 páginas.
+- [ ] Teoria do conhecimento (MFS-076 = 077): aberta no programa.
 - [x] Psicologia (MFS-069 = 070): gravado (284 páginas), seguindo o conteúdo e 21 páginas à mão. **Para a gerente:** o PDF de origem
   tem 3 comentários de um leitor (seta em cima do número da p. 58); editei de uma cópia de trabalho sem eles (diário).
 

@@ -5,18 +5,26 @@ from core import automatico as A
 m = GUARDA["auto"]
 t0 = time.time()
 m.botao_rodar.click()
-esperar(5)
-r = modal()
-if r is not None and r is not m:
-    escreva("caixa depois do Rodar:", type(r).__name__, r.windowTitle())
-    # "Páginas mexidas à mão": sempre "Pular as N" (fica o que foi feito à mão; Noologia, folha 65, 26/12). Outra caixa não
-    # é respondida: o pedido fica "andando" e eu olho.
-    pular = [b for b in r.findChildren(QAbstractButton) if b.text().startswith("Pular a")]
-    if r.windowTitle() == "Páginas mexidas à mão" and pular:
-        escreva("respondi:", pular[0].text())
-        pular[0].click()
-fim = esperar(3600, lambda: J.telas.currentIndex() == 2 and (J.tarefa is None or not J.tarefa.isRunning())
-              and modal() is None)
+vistas = set()
+
+
+def terminou():
+    """Responde a caixa "Páginas mexidas à mão" quando ela aparecer (em 26/12, na Sociologia, ela demorou mais que os 5 s que
+    eu esperava, e o pedido ficou 15 minutos parado) e diz se o Automático acabou. "Pular as N" deixa o que foi feito à mão;
+    outra caixa não é respondida: o pedido fica "andando" e eu olho."""
+    r = modal()
+    if r is not None and r is not m and id(r) not in vistas:
+        vistas.add(id(r))
+        escreva("caixa depois do Rodar:", type(r).__name__, r.windowTitle())
+        pular = [b for b in r.findChildren(QAbstractButton) if b.text().startswith("Pular a")]
+        if r.windowTitle() == "Páginas mexidas à mão" and pular:
+            escreva("respondi:", pular[0].text())
+            pular[0].click()
+    return (time.time() - t0 > 5 and J.telas.currentIndex() == 2 and (J.tarefa is None or not J.tarefa.isRunning())
+            and modal() is None)
+
+
+fim = esperar(3600, terminou)
 escreva("terminou:", fim, "em", round(time.time() - t0), "s; modal:", modal())
 p = J.projeto
 escreva("etapas ligadas:", A.etapas_ligadas(p), "páginas:", len(p.paginas))

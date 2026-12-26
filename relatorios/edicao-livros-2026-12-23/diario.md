@@ -631,3 +631,31 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Efeito de uma escolha:** 20 páginas curtas saíam até 3,7 cm mais baixas que a de frente; acertadas à mão. Em 12 páginas com o
   numerinho do caderno no pé (2, 3, 6...) o cabeçalho fica 8 mm mais alto que o da página de frente: tentei acertar à mão, e o livro
   todo desalinhou; voltei essas ao automático, com o numerinho inteiro.
+
+### Item 3 — Sociologia fundamental e Ética fundamental (MFS-074 = MFS-075), D comum, 122 folhas
+
+- **Olhei antes:** volume único (as duas obras no mesmo livro, como o índice diz); 2ª edição, novembro de 1959 (1ª em outubro de 1957).
+  Completo, da folha de rosto à p. 246; número impresso = página do PDF + 4. Tiradas a metade vazia da folha 1 e a da 122. Em branco
+  (programa) 11, 13, 33, 45, 51, 57, 63, 105, 115, 117, 139, 153, 155, 175, 177, 217, 233 e 235. Filtro comparado na p. 60: Preto e branco.
+- **Defeito do programa (o Dividir):** na folha 117, com a página da esquerda em branco, a linha caiu em 68% da folha e cortou o "T" de
+  "TEMAS MORAIS". O programa avisou ("lombada incerta"). Arrastei a linha para o meio na ferramenta Dividir. É o mesmo caso da folha 65
+  da Noologia.
+- **Defeito novo do programa: a página tirada volta sozinha.** Tirei a p. 244 (metade direita da folha 122) e rodei o Automático outra vez,
+  para experimentar outro jeito de cortar: ela voltou para o livro, sem aviso, e saiu no PDF (`prints/defeito-pagina-tirada-volta.png`).
+  Só acontece com a metade **direita** quando a esquerda fica no livro. Causa, lida em `core/automatico.py` (linhas 966 a 968): o passo
+  Dividir do Automático marca de novo a metade direita como "no livro" toda vez que divide a folha, sem olhar se a pessoa a tirou.
+  Cliques: Dividir; "Tirar do livro" na última página; Automático > Rodar; a página aparece de novo. No Psicologia aconteceu igual, e
+  eu tinha tirado de novo sem anotar. **Jeito de contornar:** tirar essa página de novo depois do último Automático.
+- **Efeito de uma escolha:** o Automático pergunta "2 páginas foram mexidas à mão. Pular?"; com "Pular", a folha que dividi à mão fica **sem
+  corte nenhum**. Cortei a página dela à mão (p. 233 do PDF).
+- **O texto fica mais para o pé** (37 mm em branco em cima, 19 embaixo), no livro todo: defeito das "Margens iguais" já anotado pelos
+  revisores. Pela regra nova da skill, anotei e não consertei à mão.
+- **Os três jeitos de cortar** (242 páginas): de sempre, risco preto em 89; sem corte, 156; **seguindo o conteúdo, nenhum. Escolhido**,
+  e 7 páginas à mão (1, 5, 8, 121, 126, 233 e 242 do PDF).
+- **Erro meu no caminho:** continuei antes de abrir os mosaicos dos avisos; abri logo depois e não havia nada errado. E o conjunto ficou 15
+  minutos parado porque o meu pedido não esperava a caixa "Páginas mexidas à mão" aparecer tarde; consertei o pedido.
+- **Conferido:** as 242 páginas na folha de contato; nenhuma linha perdida; nenhum fim de linha comido; nenhuma página repetida.
+  **Fica como está:** o título "Ética" cortado no próprio xerox (p. 1), letra falhada em 118, 150, 166 e 210, risquinhos do scan no alto
+  de 120, 121, 126 e 127.
+- **Lado a lado:** `prints/legibilidade-sociologia-1.png` a `-3.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Sociologia fundamental e Ética fundamental\` (242 páginas), 2 linhas no registro e nas colunas.
