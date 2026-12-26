@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado até a p. 50 de 215; volume III por olhar.
+Item 1 em andamento: volume II olhado até a p. 100 de 215; volume III por olhar.
 
 ## Plano (copiado da ordem)
 
@@ -125,3 +125,29 @@ ficaram mais desencontradas do que no scan.
 - 73 (77) curta: certa
 - 74 branca: certa
 - 75 (79) abertura: texto certo; ERRO risco deitado no pé e risco em pé à esquerda
+- 76 (80): certa; riscos e manchas do scan junto do cabeçalho, lê-se
+- 77 (81): certa; borrões do scan em "quais" e "maneira", lê-se
+- 78 (82): texto certo; ERRO risco em pé à direita, e outra altura que a 79 (3 mm)
+- 79 (83) curta: certa ("vai" falhado já no scan)
+- 80 branca: certa
+- 81 (85) abertura: texto certo; ERRO risco deitado no pé
+- 82 (86): certa (letras falhadas nas pontas, já no scan)
+- 83 (87): certa
+- 84 (88): texto certo; ERRO risco em pé à direita
+- 85 (89): certa
+- 86 (90): SCAN: falta tinta no papel em cinco linhas ("justificação", "universalmente", "origem" sem as letras do meio);
+  igual no original
+- 87 (91): certa
+- 88 branca: certa
+- 89 (93) abertura: texto certo; ERRO risco deitado no pé
+- 90 (94): texto certo; ERRO risco em pé à direita, pontilhado, e uma mancha de 1 cm embaixo
+- 91 (95): certa
+- 92 (96): certa
+- 93 (97): certa
+- 94 (98): texto certo; ERRO risco em pé à direita
+- 95 (99): certa
+- 96 (100): certa
+- 97 (101): certa; carimbo da biblioteca no alto, como no scan
+- 98 (102): certa
+- 99 (103): certa
+- 100 (104): certa; fiapo do scan à direita em cima
