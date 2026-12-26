@@ -1,0 +1,585 @@
+[
+ {
+  "arquivo": "01-resumo-o-que-falta.png",
+  "titulo": "Resumo: o que está no livro e não está no digitado",
+  "casos": [
+   {
+    "pg": 16,
+    "titulo": "1. Falta uma frase inteira: “Cairá fatalmente.”",
+    "frase": "No digitado, depois de “fadada ao malogro.” já vem “Porque só a síntese”.",
+    "imp": "cairá fatalmente",
+    "olhar_imp": [
+     0,
+     1
+    ],
+    "dig": "malogro porque só",
+    "olhar_dig": [
+     0,
+     1
+    ]
+   },
+   {
+    "pg": 19,
+    "titulo": "2. Falta um “não”, e a frase diz o contrário",
+    "frase": "O livro: “os que não sentem o sono”. O digitado: “os que sentem o sono”.",
+    "imp": "não sentem",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "os que sentem o sono",
+    "olhar_dig": [
+     1,
+     2
+    ]
+   },
+   {
+    "pg": 99,
+    "titulo": "3. Outro “não” que se perdeu",
+    "frase": "O livro: “João podia não estar andando”. O digitado: “João podia 11:10 estar andando”.",
+    "imp": "estar andando neste",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "podia 1110 estar andando",
+    "olhar_dig": [
+     1
+    ],
+    "rel": [
+     -125,
+     -15
+    ]
+   },
+   {
+    "pg": 92,
+    "titulo": "4. Falta a nota do autor, no pé da página",
+    "frase": "O digitado tem a chamada “(1)” no texto, mas a nota não está em lugar nenhum.",
+    "imp": "realizamos em",
+    "olhar_imp": [
+     0,
+     1
+    ],
+    "dig": "que as concrecione *",
+    "olhar_dig": [
+     3
+    ],
+    "folga": 130
+   }
+  ]
+ },
+ {
+  "arquivo": "02-palavras-pequenas-que-faltam.png",
+  "titulo": "Palavras pequenas que faltam no digitado",
+  "casos": [
+   {
+    "pg": 19,
+    "titulo": "1. Falta “os”",
+    "frase": "O livro: “os que buscam estrelas”. O digitado: “que buscam estrelas”.",
+    "imp": "* que buscam estrêlas",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "que buscam estrelas",
+    "olhar_dig": [
+     0
+    ]
+   },
+   {
+    "pg": 20,
+    "titulo": "2. Falta “ele”",
+    "frase": "O livro: “e êle deixa”. O digitado: “e deixa”.",
+    "imp": "e êle deixa",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "e deixa",
+    "olhar_dig": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "03-palavras-trocadas.png",
+  "titulo": "Palavras trocadas que mudam a frase (1 de 6)",
+  "casos": [
+   {
+    "pg": 26,
+    "titulo": "1. “vontade” virou “verdade”",
+    "frase": "",
+    "imp": "com a vontade",
+    "olhar_imp": [
+     2
+    ],
+    "dig": "com a verdade nalguma",
+    "olhar_dig": [
+     2
+    ]
+   },
+   {
+    "pg": 17,
+    "titulo": "2. “une” virou “uno”",
+    "frase": "",
+    "imp": "os homens não é o físico",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "uno os homens",
+    "olhar_dig": [
+     0
+    ],
+    "rel": [
+     -125,
+     -24
+    ]
+   },
+   {
+    "pg": 19,
+    "titulo": "3. “penetram” virou “peneiram”",
+    "frase": "",
+    "imp": "penetram",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "peneiram além",
+    "olhar_dig": [
+     0
+    ]
+   },
+   {
+    "pg": 19,
+    "titulo": "4. “a exteriorização” virou “na exteriorização”",
+    "frase": "",
+    "imp": "exteriorização",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "na exteriorização",
+    "olhar_dig": [
+     0
+    ],
+    "rel": [
+     -68,
+     -26
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "04-palavras-trocadas.png",
+  "titulo": "Palavras trocadas que mudam a frase (2 de 6)",
+  "casos": [
+   {
+    "pg": 47,
+    "titulo": "1. “devém” virou “devem”",
+    "frase": "",
+    "imp": "devém",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "devem",
+    "olhar_dig": [
+     0
+    ],
+    "pd": 47
+   },
+   {
+    "pg": 53,
+    "titulo": "2. “retornar aos pontos” virou “retomar aos pontos”",
+    "frase": "",
+    "imp": "retornar aos",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "retomar aos",
+    "olhar_dig": [
+     0
+    ]
+   },
+   {
+    "pg": 61,
+    "titulo": "3. “e a disputa revela” virou “e na disputa, revela”",
+    "frase": "",
+    "imp": "disputa revela",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "na disputa revela",
+    "olhar_dig": [
+     0
+    ],
+    "rel": [
+     -62,
+     -14
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "05-palavras-trocadas.png",
+  "titulo": "Palavras trocadas que mudam a frase (3 de 6)",
+  "casos": [
+   {
+    "pg": 85,
+    "titulo": "1. “dois termos” virou “dois termas”",
+    "frase": "",
+    "imp": "dois têrmos",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "dois termas",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 104,
+    "titulo": "2. “Descoberto o do qual” virou “Descoberto o rio qual”",
+    "frase": "",
+    "imp": "descoberto o do qual",
+    "olhar_imp": [
+     2
+    ],
+    "dig": "descoberto o rio qual",
+    "olhar_dig": [
+     2
+    ]
+   },
+   {
+    "pg": 105,
+    "titulo": "3. “termo” virou “formo”",
+    "frase": "",
+    "imp": "têrmo",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "formo",
+    "olhar_dig": [
+     0
+    ]
+   },
+   {
+    "pg": 109,
+    "titulo": "4. “neste caso” virou “neste raso”",
+    "frase": "",
+    "imp": "neste caso",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "neste raso",
+    "olhar_dig": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "06-palavras-trocadas.png",
+  "titulo": "Palavras trocadas que mudam a frase (4 de 6)",
+  "casos": [
+   {
+    "pg": 132,
+    "titulo": "1. “penetrar neles” virou “penei neles” (a palavra está apagada no impresso)",
+    "frase": "",
+    "imp": "do que penet",
+    "olhar_imp": [
+     2
+    ],
+    "dig": "penei neles",
+    "olhar_dig": [
+     0
+    ]
+   },
+   {
+    "pg": 178,
+    "titulo": "2. “matéria” virou “mijaria” (trecho apagado no impresso)",
+    "frase": "",
+    "imp": "onde ela é",
+    "olhar_imp": [
+     2
+    ],
+    "dig": "é mijaria",
+    "olhar_dig": [
+     1
+    ],
+    "rel": [
+     60,
+     215
+    ]
+   },
+   {
+    "pg": 185,
+    "titulo": "3. “prometo cumpri-las” virou “prometo cumpridas”",
+    "frase": "",
+    "imp": "prometo *",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "prometo cumpridas",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 189,
+    "titulo": "4. “posso fundamentá-la” virou “posso fundamentada”",
+    "frase": "",
+    "imp": "mas posso *",
+    "olhar_imp": [
+     2
+    ],
+    "dig": "posso fundamentada",
+    "olhar_dig": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "07-palavras-trocadas.png",
+  "titulo": "Palavras trocadas que mudam a frase (5 de 6)",
+  "casos": [
+   {
+    "pg": 195,
+    "titulo": "1. “Allah” virou “Allan”",
+    "frase": "",
+    "imp": "brahma allah",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "brahma allan",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 210,
+    "titulo": "2. “empíria” virou “empina”",
+    "frase": "",
+    "imp": "da empíria",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "da empina",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 224,
+    "titulo": "3. “não se deve julgá-la” virou “não se deve julgada”",
+    "frase": "",
+    "imp": "moderna e não se deve *",
+    "olhar_imp": [
+     5
+    ],
+    "dig": "deve julgada",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 225,
+    "titulo": "4. “falta a todos” virou “falta a toldos”",
+    "frase": "",
+    "imp": "falta a todos",
+    "olhar_imp": [
+     2
+    ],
+    "dig": "falta a toldos",
+    "olhar_dig": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "08-palavras-trocadas.png",
+  "titulo": "Palavras trocadas que mudam a frase (6 de 6)",
+  "casos": [
+   {
+    "pg": 227,
+    "titulo": "1. “sigo outro rumo” virou “sigo outro ramo”",
+    "frase": "",
+    "imp": "outro rumo",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "outro ramo",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 230,
+    "titulo": "2. “o fundamento dessa posição” virou “o fundamento cessa posição”",
+    "frase": "",
+    "imp": "dessa posição",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "fundamento cessa posição",
+    "olhar_dig": [
+     1
+    ]
+   },
+   {
+    "pg": 231,
+    "titulo": "3. “em suas consequências” virou “era suas consequências”",
+    "frase": "",
+    "imp": "congruente *",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "congruente era suas",
+    "olhar_dig": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "09-letras-erradas-exemplos.png",
+  "titulo": "Letras erradas: três exemplos dos mais comuns",
+  "casos": [
+   {
+    "pg": 14,
+    "titulo": "1. “uma obra” virou “urna obra”",
+    "frase": "",
+    "imp": "* obra animal",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "urna obra",
+    "olhar_dig": [
+     0
+    ]
+   },
+   {
+    "pg": 97,
+    "titulo": "2. “uma coisa” virou “unia coisa”",
+    "frase": "",
+    "imp": "coisa o não",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "unia coisa",
+    "olhar_dig": [
+     0
+    ],
+    "rel": [
+     -180,
+     -35
+    ]
+   },
+   {
+    "pg": 103,
+    "titulo": "3. “física” virou “iisica”",
+    "frase": "",
+    "imp": "física",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "iisica",
+    "olhar_dig": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "10-palavras-dos-dois-lados.png",
+  "titulo": "Dois casos em que o digitado está melhor que o impresso",
+  "casos": [
+   {
+    "pg": 52,
+    "titulo": "1. O impresso traz “Amente”, sem o espaço",
+    "frase": "",
+    "imp": "amente",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "a mente",
+    "olhar_dig": [
+     0,
+     1
+    ],
+    "pd": 53
+   },
+   {
+    "pg": 107,
+    "titulo": "2. O impresso traz “patências”; o digitado, “potências”",
+    "frase": "",
+    "imp": "patências",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "potências",
+    "olhar_dig": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "11-apagado-no-impresso.png",
+  "titulo": "Onde a letra está apagada no impresso",
+  "casos": [
+   {
+    "pg": 21,
+    "titulo": "1. “ao sabor” ou “no sabor”? Não deu para ler com certeza",
+    "frase": "O começo da palavra está apagado. O digitado leu “no”.",
+    "imp": "sabor das",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "no sabor",
+    "olhar_dig": [
+     0
+    ],
+    "rel": [
+     -118,
+     -40
+    ]
+   },
+   {
+    "pg": 145,
+    "titulo": "2. “a seu sabor”: dá para ler, mas o digitado traz “a rou sabor”",
+    "frase": "",
+    "imp": "sabor",
+    "olhar_imp": [
+     0
+    ],
+    "dig": "rou sabor",
+    "olhar_dig": [
+     0
+    ],
+    "rel": [
+     -105,
+     -20
+    ]
+   }
+  ]
+ },
+ {
+  "arquivo": "12-nota-que-nao-e-do-livro.png",
+  "titulo": "O que o digitado tem a mais: notas de dicionário",
+  "casos": [
+   {
+    "pg": 14,
+    "titulo": "“Diastema” ganhou uma nota no pé da página que não existe no livro",
+    "frase": "No livro não há nota nenhuma nessa página. O digitado tem 13 notas que o livro não tem.",
+    "imp": "o diástema que",
+    "olhar_imp": [
+     1
+    ],
+    "dig": "diastema gr intervalo",
+    "olhar_dig": [
+     0,
+     1,
+     2
+    ]
+   }
+  ]
+ }
+]
