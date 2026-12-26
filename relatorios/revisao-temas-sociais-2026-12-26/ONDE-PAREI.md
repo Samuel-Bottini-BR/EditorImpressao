@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III até a p. 30 de 199.
+Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III até a p. 100 de 199.
 
 ## Plano (copiado da ordem)
 
@@ -304,3 +304,73 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 - 28 branca: certa
 - 29 (33) abertura: texto certo; ERRO risco deitado no pé, grosso
 - 30 (34): certa
+- 31 (35): certa, endireitada
+- 32 (36): texto certo; ERRO tracinho pontilhado deitado no pé
+- 33 (37): texto certo; ERRO risco em pé à esquerda, falhado, com canto no pé
+- 34 (38): texto certo; ERRO risco em pé à direita, falhado; outra altura que a 35 (4 mm)
+- 35 (39) curta: texto certo; ERRO traço fino deitado no pé (4 cm)
+- 36 branca: certa
+- 37 (41) abertura: texto certo; ERRO risco em L, à esquerda e no pé, grosso (12 cm no pé)
+- 38 (42): certa; pontinhos na beira das linhas já no scan
+- 39 (43): certa; pontinhos na beira das linhas já no scan
+- 40 (44): texto certo; ERRO risco em pé à direita, com canto no pé; outra altura que a 41 (4 mm)
+- 41 (45): certa
+- 42 (46): texto certo; ERRO outra altura que a 43 (4 mm)
+- 43 (47): certa
+- 44 (48): texto certo, endireitada; ERRO risco em pé à direita, pontilhado (10 cm)
+- 45 (49): certa
+- 46 (50): texto certo; ERRO risco em pé à direita, a página toda, e fino no pé; outra altura que a 47 (3 mm)
+- 47 (51): certa
+- 48 (52): certa
+- 49 (53): certa
+- 50 (54): certa
+- 51 (55): certa
+- 52 (56): texto certo; ERRO risco em pé à direita, a página toda; outra altura que a 53 (4 mm)
+- 53 (57): certa
+- 54 (58): texto certo; ERRO risco em pé à direita, grosso embaixo, com canto no pé; outra altura que a 55 (4 mm)
+- 55 (59): certa
+- 56 (60): certa
+- 57 (61): certa
+- 58 (62): certa
+- 59 (63): certa
+- 60 (64): texto certo; ERRO risco em pé à direita e fino no pé
+- 61 (65): texto certo; SCAN: "leva em" falhado no original; ERRO risco em pé à esquerda, a página toda, com canto no pé
+- 62 (66) curta: texto certo, endireitada; ERRO outra altura que a 63 (3 mm)
+- 63 (67) abertura: texto certo; ERRO risco deitado no pé, grosso, a largura quase toda
+- 64 (68) curta: certa
+- 65 (69) abertura: texto certo; ERRO risco deitado no pé, grosso
+- 66 (70): texto certo; ERRO risco em pé à direita, grosso embaixo, e fino no pé; outra altura que a 67 (4 mm)
+- 67 (71): texto certo; SCAN: risco de papel vincado sobre o começo de oito linhas, igual no original
+- 68 (72): texto certo; SCAN: risco de papel vincado sobre o fim de oito linhas, igual no original; ERRO risco em pé à direita, grosso embaixo, e fino no pé
+- 69 (73): texto certo; ERRO risco em pé à esquerda, falhado, com canto no pé
+- 70 branca: certa
+- 71 (75) abertura: texto certo; ERRO risco deitado no pé, grosso
+- 72 (76): texto certo, endireitada (o scan era bem torto); ERRO risco em pé à direita, a página toda
+- 73 (77): texto certo; SCAN: "com o homem" com o "o" e o "h" falhados, igual no original
+- 74 (78): certa
+- 75 (79): certa
+- 76 (80): texto certo; SCAN: "individual" com o "d" falhado, igual no original; ERRO outra altura que a 77 (3 mm)
+- 77 (81): certa
+- 78 (82): texto certo; ERRO risco em pé à direita e fino no pé; outra altura que a 79 (3 mm)
+- 79 (83): certa
+- 80 (84): texto certo, endireitada; ERRO risco em pé à direita e fino no pé; outra altura que a 81 (3 mm)
+- 81 (85) quadro das causas: certa, quadro inteiro com todas as linhas
+- 82 (86): texto certo, endireitada; ERRO outra altura que a 83 (3 mm)
+- 83 (87) abertura: texto certo; ERRO risco deitado no pé, grosso
+- 84 (88): certa, endireitada
+- 85 (89): certa
+- 86 (90): certa
+- 87 (91) abertura: texto certo; ERRO risco deitado no pé, grosso
+- 88 (92): texto certo; ERRO risco em pé à direita, com canto e linha no pé; outra altura que a 89 (4 mm)
+- 89 (93): certa
+- 90 (94): texto certo; ERRO risco em pé à direita, a página toda, e linha no pé; outra altura que a 91 (4 mm)
+- 91 (95): certa
+- 92 (96) curta: texto certo; ERRO risco deitado em cima, à direita (2,5 cm)
+- 93 (97) título da parte: texto certo; ERRO risco deitado em cima (12 cm)
+- 94 branca: certa
+- 95 (99) abertura: texto certo; ERRO risco deitado no pé, grosso
+- 96 (100): texto certo; ERRO risco em pé à direita, com canto no pé; outra altura que a 97 (3 mm)
+- 97 (101): texto certo; carimbo da biblioteca e "J 788" a caneta em cima, como no scan
+- 98 (102): certa
+- 99 (103): certa
+- 100 (104): texto certo; ERRO risco em pé à direita, grosso embaixo; o vinco do papel em cima já é do scan
