@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III até a p. 100 de 199.
+Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III até a p. 166 de 199.
 
 ## Plano (copiado da ordem)
 
@@ -374,3 +374,69 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 - 98 (102): certa
 - 99 (103): certa
 - 100 (104): texto certo; ERRO risco em pé à direita, grosso embaixo; o vinco do papel em cima já é do scan
+- 101 (105): certa
+- 102 (106): texto certo; pontinhos na beira das linhas já no scan; ERRO risco em pé à direita, grosso embaixo (até 3 mm), e fino no pé; outra altura que a 103 (5 mm)
+- 103 (107): certa
+- 104 (108): texto certo; ERRO risco em pé à direita, grosso embaixo, com canto no pé; outra altura que a 105 (6 mm)
+- 105 (109): certa
+- 106 branca: certa
+- 107 (111) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 108 (112) carta: texto certo; ERRO risco em pé à direita, grosso embaixo, e traço de 2 cm no pé
+- 109 (113) carta: texto certo; ERRO traço fino no pé à esquerda (2,5 cm)
+- 110 (114) carta: texto certo; ERRO risco em pé à direita, a página toda, e linha no pé; outra altura que a 111 (3 mm)
+- 111 (115) carta: certa, menos um pontinho preto de 1,5 mm no canto de cima à direita (resto da borda do scan)
+- 112 (116) carta: certa
+- 113 (117) carta: certa
+- 114 (118): certa, endireitada
+- 115 (119): certa
+- 116 (120) curta: texto certo, endireitada; SCAN: mancha pequena acima de "demasiadamente" e risco de vinco no alto, iguais no original
+- 117 (121) abertura: certa
+- 118 (122): certa, endireitada (o scan era bem torto); SCAN: "A êss" sem o fim da palavra, igual no original
+- 119 (123): certa
+- 120 (124): certa, endireitada
+- 121 (125): certa; tracinho no alto já no scan
+- 122 (126): certa
+- 123 (127) curta: certa
+- 124 branca: certa
+- 125 (129) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 126 (130): texto certo, endireitada; SCAN: "Estado" da última linha apagado, igual no original; ERRO risco em pé à direita, a página toda
+- 127 (131): certa, endireitada
+- 128 (132): certa, endireitada; nota de rodapé inteira
+- 129 (133): certa; já no scan o texto começa mais baixo que na 128
+- 130 (134): certa, endireitada
+- 131 (135): certa, endireitada
+- 132 (136): texto certo, endireitada; ERRO risco em pé à direita em cima (8 cm); o vinco do papel que toca duas letras já é do scan
+- 133 (137): certa
+- 134 (138): certa, endireitada (o scan era bem torto)
+- 135 (139): certa, endireitada
+- 136 (140) esquema: texto certo, com a chave; ERRO risco em pé à direita em cima (6,5 cm); outra altura que a 137 (3 mm)
+- 137 (141) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 138 (142): texto certo; ERRO risco em pé à direita em cima (5 a 10 cm, falhado)
+- 139 (143): certa
+- 140 (144): certa
+- 141 (145): certa
+- 142 (146) curta: texto certo, com a chave; ERRO outra altura que a 143 (3 mm)
+- 143 (147) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 144 (148): certa
+- 145 (149): certa, com as duas chaves
+- 146 branca: certa
+- 147 (151) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 148 (152): texto certo; ERRO ponta da sombra da lombada em cima à direita (1 cm); o vinco do papel já é do scan
+- 149 (153): certa
+- 150 (154): texto certo; ERRO resto da sombra da lombada em cima à direita (1,5 cm)
+- 151 (155): certa
+- 152 (156): certa
+- 153 (157): certa
+- 154 (158): texto certo; ERRO risco em pé à direita em cima (2 cm)
+- 155 (159): certa
+- 156 (160): texto certo; ERRO risco em pé à direita, grosso, a página toda, e linha no pé; é um dos mais visíveis do volume
+- 157 (161): certa
+- 158 (162) curta: texto certo; ERRO risco em pé à direita, a página toda, e fino no pé; outra altura que a 159 (6 mm)
+- 159 (163) abertura: texto certo; ERRO risco deitado no pé, grosso (12 cm)
+- 160 (164): texto certo; ERRO risco em pé à direita, e linha no pé (8 cm); outra altura que a 161 (6 mm)
+- 161 (165): certa
+- 162 (166): certa
+- 163 (167): certa
+- 164 (168): texto certo; ERRO outra altura que a 165 (2 mm)
+- 165 (169) abertura: texto certo; ERRO risco deitado no pé (12 cm)
+- 166 (170): certa
