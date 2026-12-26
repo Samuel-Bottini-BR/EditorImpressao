@@ -1,0 +1,60 @@
+# Testes afetados e o que está ao redor
+
+Versão: 7122cd80a2011cc4162c7fbe95d34e873d2ef830 (partida 991d31c8b3ef8138d35f2f9787b9e035e02b1816)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-filosofia-crise-2026-12-26/ONDE-PAREI.md
+- relatorios/revisao-filosofia-crise-2026-12-26/erros.html
+- relatorios/revisao-filosofia-crise-2026-12-26/erros.md
+- relatorios/revisao-filosofia-crise-2026-12-26/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-filosofia-crise-2026-12-26/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-filosofia-crise-2026-12-26/prints/do-scan-letras-falhadas-p104.png
+- relatorios/revisao-filosofia-crise-2026-12-26/prints/do-scan-riscos-p1-p2.png
+- relatorios/revisao-filosofia-crise-2026-12-26/prints/erro-1-brancas-menores.png
+- relatorios/revisao-filosofia-crise-2026-12-26/prints/observacao-texto-para-o-pe.png
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/altura_dos_pares.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/beiradas.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/contato_do_editado.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/contato_do_original.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/copiar_para_rascunho.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/deslocamento.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/gravar.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/lado_a_lado.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/lugar_do_texto.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/medir_paginas.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/paginas_repetidas.py
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/altura_dos_pares.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/deslocamento.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/lado_a_lado.py::(no corpo do arquivo, linha 56)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/lado_a_lado.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/medir_paginas.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/paginas_repetidas.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::(no corpo do arquivo, linha 130)
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::aberto
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::ed
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::faixa
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::folha
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::lado
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::main
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::orig
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::par
+- relatorios/revisao-filosofia-crise-2026-12-26/programas/prints_crise.py::par_dif
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum

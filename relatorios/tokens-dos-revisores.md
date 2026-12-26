@@ -13,6 +13,7 @@ cada agente revisor.
 | 24/12/2026 | A sabedoria do ser e do nada (volumes I e II) | 407 (230 + 177) | 542.522 | 335 | 42 min | 4 em cada volume (brancas de outro tamanho; as duas páginas de frente em alturas diferentes; o texto sobe e desce de um par para outro; o risco da beirada em 84 páginas fora da lista) | `.claude/worktrees/revisao-sabedoria-ser-nada/relatorios/revisao-sabedoria-ser-nada-2026-12-24/erros.md` |
 | 26/12/2026 | Análise de temas sociais (volumes II e III) | 414 (215 + 199) | 115.498 (o número do aviso de fim; bem menor que os outros para 510 usos de ferramenta) | 510 | 26 min | 5, os mesmos nos dois (faixa preta deitada no pé; sombra da dobra, com 39 páginas fora da lista; páginas de outro tamanho; as duas de frente em alturas diferentes; texto mais para um lado) | `.claude/worktrees/revisao-temas-sociais/relatorios/revisao-temas-sociais-2026-12-26/erros.md` |
 | 26/12/2026 | Curso de oratória e retórica | 221 | 308.794 | 306 | 15 min | 6 (a mesma folha duas vezes, p. 146-149; barra preta deitada em 13 páginas; sombra da dobra em 3; frente e frente em alturas diferentes; texto perto da dobra na p. 201; brancas um pouco menores) | `.claude/worktrees/revisao-oratoria/relatorios/revisao-oratoria-2026-12-26/erros.md` |
+| 26/12/2026 | Filosofia da crise | 249 | 327.408 | 324 | 14 min | 1 (16 páginas em branco menores), mais uma observação (o texto ficou mais para o pé no livro inteiro) | `.claude/worktrees/revisao-filosofia-crise/relatorios/revisao-filosofia-crise-2026-12-26/erros.md` |
 
 Conferente de texto (não é revisor de página):
 
