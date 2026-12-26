@@ -7,7 +7,7 @@ Ordem: `relatorios/conferencia-texto-origem-erros-2026-12-26/ORDEM.md` (D-1175).
 1. A estrutura dos dois: FEITO (tabela abaixo).
 2. O texto, página por página: FEITO, as 99 folhas olhadas (tabela no fim deste arquivo; a lista inteira em `programas/achados.txt`).
 3. A diagramação do digitado: FEITO (lista abaixo; prints 7 a 11).
-4. O relatório `texto-igual`: a fazer.
+4. O relatório `texto-igual` nos três formatos: FEITO. **O texto não é igual.** O formulário da entrega está abaixo.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -22,7 +22,7 @@ Ordem: `relatorios/conferencia-texto-origem-erros-2026-12-26/ORDEM.md` (D-1175).
 **Tem erros.** A letra é a mesma no livro todo (Times 12, notas em 10) e as 124 páginas estão na ordem; o que está errado é isto (página
 do digitado; entre parênteses, a do impresso):
 
-1. **Capítulos no meio da página.** No impresso, os 30 capítulos cujo começo dá para ver abrem página nova; só "Do realismo" (66) e "Do
+1. **Capítulos no meio da página.** No impresso, os 31 capítulos cujo começo dá para ver abrem página nova; só "Do realismo" (66) e "Do
    relativismo universal" (79), que são partes de capítulo, vêm no meio. No digitado, quase todos começam logo abaixo do texto anterior: no
    alto da folha só estão os das p. 5, 36, 70, 72 e 93 (e "Do relativismo universal", 45). Ficaram no pé da folha: "Palavras finais" (122, com
    2 linhas embaixo), "Do finito e do infinito" (101, 2 linhas), "Do não-ser" (78), "Ser, não-ser e privação" (80), "A existência" (75) e "Da
@@ -115,6 +115,103 @@ Os 32 capítulos estão nos dois, na mesma ordem.
 
 **Notas de rodapé:** o digitado tem 38, numeradas; o impresso tem poucas (as do autor). Muitas das 38 são trechos do corpo do livro que
 o digitado passou para o rodapé (item 2).
+
+## Entrega
+
+**Não é igual, e por muito.** Das 194 páginas do impresso que dá para conferir (13 e 20 a 212), 4 são iguais (46, 134, 206, 209), 10 só têm
+diferença pequena (13, 49, 50, 62, 71, 90, 96, 123, 147, 194) e 180 têm texto faltando, trocado, mudado de lugar ou de sentido.
+
+### Como foi comparado
+
+1. As folhas do impresso viraram imagem e foram divididas em páginas (`tirar_imagens.py`, `dividir_folhas.py`).
+2. O leitor de texto do Windows, que já estava no computador, leu cada página (`ler_com_windows.ps1`). Ele só aponta lugares: não decide nada.
+3. `comparar.py` e `juntar.py` puseram essa leitura ao lado do texto do digitado; `marcar.py` mostrou cada folha com os lugares diferentes.
+4. As 99 folhas foram olhadas uma a uma, e cada diferença foi decidida na imagem do impresso (`achados.txt`).
+5. `escapou.py` procurou o que tinha ficado de fora: 345 lugares revistos na imagem.
+6. `gerar_tabela.py` fez a tabela do fim deste arquivo.
+
+### Arquivos que vou mexer
+
+Só os desta pasta: `texto-igual.md/.html/.pdf`, `ONDE-PAREI.md`, `prints/`, `programas/`.
+
+### O que já está escolhido e testado aqui
+
+O livro sai do texto digitado e ganha índice (D-1134). Não mudei essa escolha; o Samuel decide com o resultado na mão. Nenhum teste do
+programa trata disto.
+
+### Como fica para quem usa e no livro
+
+Nada muda para o Kaique nem no PDF: nenhum arquivo do programa nem dos livros mudou. Se o digitado fosse impresso como está, o livro sairia
+sem umas 15 páginas de texto e com os erros da lista da diagramação.
+
+### A causa, a regra e todos os caminhos
+
+Não se aplica: é conferência, não conserto. Não se sabe quem mudou o texto. Dedução minha: não são só erros de digitação, porque há frases
+encurtadas e parágrafos que viraram nota; pode ser texto refeito ou outra edição.
+
+### O que li da peça de fora e onde
+
+Nenhuma peça nova. O leitor do Windows foi usado com o programa que veio da conferência das "Filosofias".
+
+### O que foi feito
+
+Os quatro itens do plano: a estrutura, o texto página por página, a diagramação e o relatório nos três formatos.
+
+### Arquivos criados ou alterados
+
+`texto-igual.md`, `.html` e `.pdf` (14 páginas, abre e se lê); `prints/` (40 imagens: 01 a 12 do relatório, 12 folhas com as palavras que mudam
+o sentido, 16 folhas com os trechos grandes que faltam); `programas/` (os da conferência); este arquivo.
+
+### Como cumpri cada uma
+
+- D-1175: a comparação foi feita, página por página, por um agente só, com prova em imagem.
+- D-1134: a pergunta "a diagramação dele está certa?" está respondida: não está. Lista acima, prints 7 a 11.
+- D-1169: usei a cópia leve do projeto, sem trocar o que ela traz.
+- D-1097: cada perda de texto está na tabela, e as grandes também em imagem.
+- D-1017: não houve dúvida que a ordem não respondesse.
+
+### Testes
+
+Nenhum teste do programa se aplica. O PDF abre, e olhei as 14 páginas. Olhei as 40 imagens; achei e corrigi marcas erradas ou ausentes nas
+páginas 34, 36, 47, 74, 98, 107, 111, 112, 118, 176, 183, 190 e 191.
+
+### Testes com peça de mentira
+
+Nenhum.
+
+### Caminho e função
+
+Do programa, só `relatorio.gravar` foi chamado, sem mudar nada nele.
+
+### Máquina ou olho
+
+Olho: o que é diferente e o que muda o sentido. Máquina: apontar os lugares, contar e medir os espaços.
+
+### Ressalvas
+
+- A ordem pede o Opus 5.5; o trabalho rodou no Opus 5.6.
+- Pode ter escapado diferença pequena: um erro igual no leitor e no digitado que forme palavra existente, ou ponto no lugar de vírgula.
+- As p. 14 a 19 não existem na fotocópia, nem na outra cópia: as p. 2 a 6 do digitado ficam sem conferir.
+- P. 143: um borrão cobre parte de "apenas" e "algum"; o que sobra confere com o digitado (print 12).
+- O negrito não foi comparado palavra por palavra, e os parágrafos só onde a medida apontou.
+- "Umas 4.500 palavras, 15 páginas" é conta aproximada.
+- Nos prints das p. 181 e 183 o círculo fica um pouco acima da palavra, porque a folha está torta. Em cortes que passam para a página
+  seguinte (36, 86, 106, 114) o print mostra só a primeira. Em alguns, como o da p. 55, a frase foi encurtada, não tirada inteira.
+- O PDF e os prints entraram com `git add -f`, porque o `.gitignore` deixa esse tipo de fora.
+
+### Ideias e bugs
+
+Nenhum bug do programa.
+
+### Perguntas para o Samuel
+
+Nenhuma do agente. A escolha entre o digitado e o impresso é dele.
+
+### Commit
+
+Item 1 `152ebf3e`; item 2 `f6974693`, `82f87eb8`, `b590fb8a`; item 3 `0d290902`; item 4: o commit que traz este texto.
+
+## O texto, página por página (item 2)
 
 <!-- tabela -->
 | folha | página do impresso | página do digitado | resultado |

@@ -4,6 +4,7 @@ Uso: montar_prints.py <digitado.pdf> <rascunho com dif.json, met/> <pasta dos pr
 casos.json: [{"arquivo","titulo","casos":[caso]}]; cada caso tem "titulo", "frase" e as partes "i" (impresso) e "d" (digitado, uma ou lista):
   palavras: {"p":pagina,"t":"palavras seguidas","olhar":[indices],"folga":pontos}    circulo nas palavras de 'olhar'; '*' vale qualquer palavra
   falta:    {"p":pagina,"de":"primeiras palavras","ate":"ultimas palavras","folga"}  risco vermelho ao lado das linhas entre as duas
+  indices:  {"p":pagina,"k":[inicio,fim],"olhar" ou "barra":1}                   o mesmo, pelo numero da palavra (casos_todos.py)
   pedaco:   {"p":pagina,"r":[x0,y0,x1,y1],"c":[[x0,y0,x1,y1]]}                       fracoes da pagina; 'c' = circulos, tambem em fracoes
 So le os livros e o rascunho; grava so na pasta dos prints. Se uma frase nao for achada, ou for achada duas vezes, para com erro."""
 import json, os, re, sys, unicodedata
@@ -11,6 +12,9 @@ import fitz
 from PIL import Image, ImageDraw, ImageFont
 sys.stdout.reconfigure(encoding="utf-8")
 LARG, VERM, Z = 1500, (215, 0, 0), 4
+
+PALETA = Image.new("P", (1, 1))   # poucas cores fixas: o arquivo fica leve e o vermelho continua vermelho
+PALETA.putpalette([v for i in range(12) for v in (i*255//11,)*3] + [215, 0, 0, 235, 128, 128, 25, 90, 170, 200, 95, 0])
 
 def norma(t):
     t = "".join(c for c in unicodedata.normalize("NFD", t.lower()) if not unicodedata.combining(c))
@@ -38,16 +42,17 @@ def recorte(im, pal, c, quem):
         r = im.crop((int(c["r"][0]*L), int(c["r"][1]*H), int(c["r"][2]*L), int(c["r"][3]*H)))
     else:
         nomes = [w[1] for w in pal]
-        if "de" in c:
+        if "k" in c: a, b = c["k"]
+        elif "de" in c:
             a = achar(nomes, c["de"], quem); b = achar(nomes, c["ate"], quem) + len(c["ate"].split())
         else:
             a = achar(nomes, c["t"], quem); b = a + len(c["t"].split())
         cx = [w[0] for w in pal[a:b]]; g = c.get("folga", 65 if quem[0] == "i" else 92)
-        y0, y1 = max(0, int(min(x[1] for x in cx) - g)), min(H, int(max(x[3] for x in cx) + g))
+        y0, y1 = max(0, int(min(x[1] for x in cx) - g)), min(H, int(max(x[3] for x in cx) + g + c.get("mais", 0)))
         for k in c.get("olhar", []): d.ellipse((cx[k][0]-20, cx[k][1]-13, cx[k][2]+20, cx[k][3]+13), outline=VERM, width=6)
         dentro = [w[0] for w in pal if w[0][3] > y0 and w[0][1] < y1]
         x0, x1 = max(0, int(min(x[0] for x in dentro)) - 60), min(L, int(max(x[2] for x in dentro)) + 40)
-        if "de" in c: d.rectangle((x0+12, min(x[1] for x in cx), x0+24, max(x[3] for x in cx)), fill=VERM)
+        if "de" in c or c.get("barra"): d.rectangle((x0+12, min(x[1] for x in cx), x0+24, max(x[3] for x in cx) + c.get("mais", 0)), fill=VERM)
         r = im.crop((x0, y0, x1, y1))
     f = min((LARG-60) / r.width, c.get("alt", 1500) / r.height); r = r.resize((int(r.width*f), int(r.height*f)), Image.LANCZOS)
     T = Image.new("RGB", (LARG-60, r.height), "white"); T.paste(r, ((LARG-60-r.width)//2, 0)); return T
@@ -78,6 +83,7 @@ def main(pdf, rasc, saida, casos):
                 d.rectangle((26, y, LARG-26, y+38), fill=cor); d.text((40, y+5), nome, font=letra(24, True), fill="white"); y += 40
                 T.paste(a, (30, y)); d.rectangle((26, y-2, LARG-26, y+a.height+1), outline=cor, width=3); y += a.height+8
             y += 32
-        T.crop((0, 0, LARG, min(alt, y))).quantize(48).save(os.path.join(saida, g["arquivo"])); print(g["arquivo"], T.width, y)
+        T = T.crop((0, 0, LARG, min(alt, y))); w = g.get("larg", LARG)   # "larg": print menor, para nao pesar
+        T.resize((w, T.height*w//LARG), Image.LANCZOS).quantize(palette=PALETA, dither=Image.Dither.NONE).save(os.path.join(saida, g["arquivo"])); print(g["arquivo"], T.width, y)
 
 if __name__ == "__main__": main(*sys.argv[1:5])
