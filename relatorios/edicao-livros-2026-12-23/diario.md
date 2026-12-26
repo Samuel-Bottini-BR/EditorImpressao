@@ -659,3 +659,24 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   de 120, 121, 126 e 127.
 - **Lado a lado:** `prints/legibilidade-sociologia-1.png` a `-3.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Sociologia fundamental e Ética fundamental\` (242 páginas), 2 linhas no registro e nas colunas.
+
+### Item 3 — Teoria do conhecimento (MFS-076 = MFS-077), D comum, 129 folhas
+
+- **Olhei antes:** volume IV da Enciclopédia de Ciências Filosóficas e Sociais; 3ª edição, agosto de 1958 (1ª em abril de 1954, 2ª em
+  setembro de 1956). Completo, do programa da editora à bibliografia; número impresso = página do PDF + 2. A folha 1 tem texto à
+  esquerda (o programa da editora), então pus uma página em branco no começo, para a folha de rosto ficar do lado da frente. Em
+  branco (PDF) 1, 18, 32, 38, 46, 58, 64, 70, 90, 106, 122, 160, 184, 206, 214, 220, 230, 232 e 258. Filtro comparado na p. 60:
+  Preto e branco.
+- **Defeito do programa (o Dividir), terceiro livro:** na folha 115, com a página da esquerda em branco, a linha caiu em 76% da folha e
+  cortou "CRITERIOLOGIA" ao meio ("CRITERI" | "OLOGIA"). O programa avisou ("lombada incerta"). Arrastei a linha para o meio.
+  Cliques: Automático com "Dividir (o do ScanTailor)"; ir à folha 115. Mesmo caso da folha 65 da Noologia e da 117 da Sociologia.
+- **Os três jeitos de cortar** (259 páginas): de sempre, risco preto em 89; sem corte, 136; **seguindo o conteúdo, nenhum. Escolhido.**
+  Nenhuma página precisou de corte à mão.
+- **Olhei todos os avisos do "Para revisar"** (inclinação em 4, 138, 187, 235 e 237; "as contas discordam" na 13; "Corte deixou algo de
+  fora" na 7, o índice; "Parece em branco" na 46): todas certas.
+- **Conferido:** as 259 páginas na folha de contato; nenhuma linha perdida (a medida apontou a 6 e a 45: abri, inteiras); nenhum fim de
+  linha comido; nenhuma repetida. **Fica como está:** letra falhada no próprio xerox em 129, 177, 186 e 187.
+- **Tropeço meu:** o conjunto ficou 7 minutos parado, porque o meu pedido não reconheceu a caixa "Páginas mexidas à mão" na segunda vez;
+  consertei (agora ele olha o título da caixa).
+- **Lado a lado:** `prints/legibilidade-teoria-conhecimento-1.png` a `-3.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Teoria do conhecimento\` (259 páginas), 2 linhas no registro e nas colunas.

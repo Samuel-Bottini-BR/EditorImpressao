@@ -13,11 +13,14 @@ def terminou():
     eu esperava, e o pedido ficou 15 minutos parado) e diz se o Automático acabou. "Pular as N" deixa o que foi feito à mão;
     outra caixa não é respondida: o pedido fica "andando" e eu olho."""
     r = modal()
-    if r is not None and r is not m and id(r) not in vistas:
-        vistas.add(id(r))
-        escreva("caixa depois do Rodar:", type(r).__name__, r.windowTitle())
+    if r is not None and r is not m:
+        titulo = r.windowTitle()
+        if titulo not in vistas:
+            vistas.add(titulo)
+            escreva("caixa depois do Rodar:", type(r).__name__, titulo)
+        # pelo título, e não pelo id do objeto: o id se repete quando uma caixa fecha e outra abre (Teoria do conhecimento, 26/12)
         pular = [b for b in r.findChildren(QAbstractButton) if b.text().startswith("Pular a")]
-        if r.windowTitle() == "Páginas mexidas à mão" and pular:
+        if titulo == "Páginas mexidas à mão" and pular:
             escreva("respondi:", pular[0].text())
             pular[0].click()
     return (time.time() - t0 > 5 and J.telas.currentIndex() == 2 and (J.tarefa is None or not J.tarefa.isRunning())
