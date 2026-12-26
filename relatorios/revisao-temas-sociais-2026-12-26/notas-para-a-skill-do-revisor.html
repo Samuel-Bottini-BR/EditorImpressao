@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Análise de temas sociais (vols. II e III)</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Análise de temas sociais (vols. II e III)</h1>
+<p>Revisão de 26/12/2026 da "Análise de temas sociais" (Mário Ferreira dos Santos), volume II (215 páginas) e volume III (199).
+Grupo do livro: <strong>xerox em preto puro, 300 pontos por polegada, duas páginas por folha, com a sombra preta da dobra de alto a
+baixo e a borda preta da folha embaixo</strong>. É o primeiro deste grupo com o corte "seguindo o conteúdo" revisto página por página.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores.</strong> Copiei os quatro PDFs para o rascunho
+   (<code>copiar_para_rascunho.py</code>).</li>
+<li><strong>Folha de contato do original e do editado</strong> (<code>contato_do_original.py</code>, <code>contato_do_editado.py</code>): mostrou o caminho do livro.
+   Só saiu a primeira metade da folha 1, em branco.</li>
+<li><strong>A regra de ligar as páginas</strong>, igual nos dois volumes: a página N do PDF vem da folha (N+2)/2, lado esquerdo se N é par,
+   direito se é ímpar. O número impresso é N + 4, do começo ao fim (vol. II até a p. 217 do livro, vol. III até a 203).</li>
+<li><strong>Medi antes de olhar</strong> (<code>medir_paginas.py</code>): o tamanho de cada página e o risco em pé das duas beiradas. Achou logo as cinco
+   páginas de outro tamanho.</li>
+<li><strong>Uma imagem por página, a metade do scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>, 85 pontos por polegada). Abri
+   as 414, uma por uma, e escrevi uma linha por página, com commit a cada 25 a 70 páginas.</li>
+<li><strong>Medi o que o olho não pega</strong> (<code>deslocamento.py</code>): procura um pedaço do texto do scan dentro da página editada e diz quanto o
+   texto andou. Nas duas páginas de frente, a diferença entre os dois andares é o desencontro que a edição criou.</li>
+<li><strong>Medi o lugar do texto de lado</strong> (<code>lugar_do_texto.py</code>): a distância do texto até a dobra, nas páginas cheias.</li>
+<li><strong>Montei os prints</strong> (<code>prints_temas.py</code>), abri os oito e refiz seis (círculo fora do lugar, linha em cima do cabeçalho,
+   página cortada na beirada do print, frase com medida exata demais).</li>
+<li><strong>Só no fim li o registro e o diário</strong> de quem editou, e comparei as listas.</li>
+</ol>
+<p><strong>Tempo:</strong> das 10:35 às 11:05, mais ou menos: uns 25 minutos para ler, medir e olhar as 414 imagens, e o resto para os prints, as
+notas e o relatório. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>deslocamento.py</code> é o melhor jeito que achei para as duas páginas de frente.</strong> Não depende de achar o cabeçalho, então o
+  pontinho de sujeira acima do cabeçalho (está em quase toda página par dos dois volumes) e o risco não atrapalham. Conferi os
+  pares de fora do lugar de olho: vol. II p. 152-153 e vol. III p. 160-161 estão nos prints.</li>
+<li><strong><code>bloco_de_texto.py</code> (dos revisores anteriores) errou aqui</strong> nas páginas pares: pega o pontinho de sujeira como primeira linha.</li>
+<li><strong><code>paginas_repetidas.py</code></strong> só deu alarme falso. Não há folha repetida; a numeração impressa segue sem repetir.</li>
+<li><strong>O risco falhado, pontilhado, escapa da medida</strong>: vol. II p. 108 e 110, vol. III p. 26 e 44 só apareceram de olho ou com
+  tolerância a falhas.</li>
+<li><strong>O fio que é do livro engana quem mede</strong>: vol. II p. 4 (o fio acima de "Todos os direitos reservados") e vol. III p. 81 (o
+  quadro das causas) entraram na lista de risco de quem editou e estão certas.</li>
+<li><strong>O lugar do texto de lado dá para medir</strong>, se a coluna do texto for "o maior trecho seguido de tinta": o risco fica a uns 8 mm
+  do texto e sai da conta. A nota anterior dizia que não dava.</li>
+<li><strong>O commit com programa (.py) foi recusado nesta cópia leve</strong>: o gancho de commit tenta tirar uma cópia do programa e o git não
+  deixa, porque a cópia não tem todas as pastas. Commit só com relatório passa. Não contornei.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>A faixa deitada no pé das aberturas</strong> (vol. II, 26 páginas; vol. III, 21) e em cima das primeiras páginas (vol. II p. 1 e 3;
+  vol. III p. 4, 5 e 93). Tem sempre o mesmo comprimento, 12,3 cm. Aparece quase só em página de abertura de capítulo. Dedução: na
+  página que começa mais baixo o corte desce até a borda preta da folha e a leva junto.</li>
+<li><strong>O texto mais para um lado</strong> numa página do que na outra: até 1,7 cm de diferença na distância até a dobra (vol. III p. 194 e
+  198), quando no scan a distância é quase a mesma.</li>
+<li><strong>Página de texto de outro tamanho</strong>, não só página em branco: vol. II p. 59, com a borda do scan em três lados.</li>
+<li><strong>Folha fotografada dobrada</strong>: vol. II p. 126 (no livro, 130). O começo das linhas já está torto e coberto no scan. O programa não
+  tem como consertar; vale avisar que essa página precisa de outra cópia.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Páginas em branco de outro tamanho</strong>: vol. II p. 22 e 120; vol. III p. 6 e 14.</li>
+<li><strong>As duas páginas de frente em alturas diferentes</strong>: 23 pares no vol. II e 34 no vol. III, de 2 a 9 mm. Em 35 dos 57
+  pares sobrou risco no pé ou em cima de uma só das duas páginas; nos 118 pares na mesma altura, isso acontece em 11 (dedução: o
+  risco que fica conta como parte da página e empurra o texto).</li>
+<li><strong>Nada de texto perdido</strong> nas 414 páginas. O risco não cobre letra que o scan já não cobrisse.</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> folha fotografada duas vezes; cabeçalho ou número sumido; página amarela.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>A lista do risco sai curta</strong>: faltavam 21 páginas no vol. II e 18 no vol. III, e sobravam uma em cada. O registro diz "em
+  páginas como", então ele mesmo não a dá como completa.</li>
+<li><strong>As duas páginas de frente e o texto de lado</strong>: quem editou não falou disso em nenhum lugar. Página por página parece certo.</li>
+<li><strong>A p. 59 do vol. II</strong> está na lista de risco, mas quem editou não viu que ela saiu de outro tamanho.</li>
+<li><strong>O registro diz que as páginas deixadas em branco "saem um pouco menores"</strong>: são só duas em cada volume, não as 20 e as 11.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Comece por <code>medir_paginas.py</code></strong>: as páginas de outro tamanho saem em segundos, inclusive página de texto.</li>
+<li><strong>Olhe o pé de toda abertura de capítulo</strong>: é onde a faixa deitada fica.</li>
+<li><strong>Use <code>deslocamento.py</code> para as duas páginas de frente</strong> e confira de olho os piores, num par de páginas cheias. Abertura de
+   capítulo não serve de exemplo no print: o título dela já começa em outra altura.</li>
+<li><strong>Meça também de lado</strong> (<code>lugar_do_texto.py</code>), principalmente no fim do livro, onde a sombra da dobra fica falhada.</li>
+<li><strong>Separe o que já é do scan</strong>: palavra falhada (vol. II p. 86; vol. III p. 61, 73, 76, 118 e 126), vinco de papel (vol. III p. 67,
+   68, 100, 132, 148, 180, 195 e 196) e carimbo (p. 3 e 97 dos dois volumes) estão iguais no original.</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim, nos dois. O vol. II acaba na p. 217 e na página de quem imprimiu (junho de 1962). O vol. III
+   acaba na p. 203, no último capítulo do índice, com a frase fechada. O volume I não está na planilha.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Neste tipo, olhar no fim as páginas de abertura e as que têm a sombra inteira (vol. II p. 62, 126 e 188; vol. III p. 13, 156 e 168):
+  são poucas e as que mais aparecem no papel.</li>
+<li>Conferir o tamanho de todas as páginas do PDF antes de gravar, e dizer no registro quais saíram diferentes.</li>
+<li>Fazer a lista do risco com tolerância a falhas, nas duas beiradas, em cima e no pé.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 2) e as notas dos revisores da Sabedoria do ser e do nada, do Aristóteles e da Filosofia Concreta.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linhas MFS-007 e MFS-008) e o diário de quem editou, lidos só no fim.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão (na cópia de trabalho).</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 10:58</p>
+</body>
+</html>
