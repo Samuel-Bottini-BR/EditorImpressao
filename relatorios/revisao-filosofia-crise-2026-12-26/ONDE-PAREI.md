@@ -122,3 +122,53 @@ página há um a três pontinhos de menos de 1 mm nas margens, já no scan; não
 - 98 (102): certa; começo das linhas falhado na metade de baixo e sujeirinha antes de "Têm muitos", do scan
 - 99 (103): certa
 - 100 (104): certa; começo das linhas falhado no pé, do scan
+- 101 (105) com nota: certa; pinta do scan antes de "Neste ponto"
+- 102 (106): certa; começo das linhas falhado na metade de baixo, do scan
+- 103 (107): certa
+- 104 (108): certa; começo de todas as linhas e o número 108 falhados, já no scan (uma das piores do livro)
+- 105 (109): certa
+- 106 (110) com nota: certa; começo das linhas falhado e o traço da nota quase sumido, do scan
+- 107 (111) com nota: certa
+- 108 (112) curta, com nota: certa; dois risquinhos em pé (9 e 2 mm) ao lado do texto e pontinhos, do scan, ficaram
+- 109 (113) título, A crise no pensamento filosófico e no religioso: certa; pontinhos do scan
+- 110 (114) em branco: certa, do tamanho das outras
+- 111 (115) abertura, com nota: certa
+- 112 (116): certa; começo das linhas falhado, do scan
+- 113 (117): certa
+- 114 (118): certa
+- 115 (119) com asteriscos: certa
+- 116 (120) quadro em três colunas: certa, inteiro
+- 117 (121) o quadro continua: certa, inteiro; as pintas do scan no alto saíram
+- 118 (122) fim do quadro: certa; "Francis Bacon" e "Hobbes" falhados, do scan
+- 119 (123): certa
+- 120 (124): certa
+- 121 (125): certa
+- 122 (126): certa; começo das linhas falhado no pé, do scan
+- 123 (127): certa, endireitada
+- 124 (128): certa
+- 125 (129): certa
+- 126 (130) curta: certa, o texto 1 mm mais alto que na página da frente
+- 127 (131) título, Coordenadas de agravamento da crise: certa; pontinhos do scan
+- 128 (132) em branco: certa, do tamanho das outras
+- 129 (133) abertura: certa
+- 130 (134): certa; começo das linhas falhado no pé, do scan
+- 131 (135): certa
+- 132 (136): certa; pontinhos do scan
+- 133 (137): certa
+- 134 (138): certa
+- 135 (139) curta: certa
+- 136 (140) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 137 (141) abertura, O ciclo das formas viciosas: certa
+- 138 (142): certa; começo das linhas falhado no pé, do scan
+- 139 (143): certa, endireitada
+- 140 (144) com nota: certa, endireitada
+- 141 (145): certa; pontinho do scan sobre o cabeçalho
+- 142 (146): certa
+- 143 (147): certa
+- 144 (148): certa
+- 145 (149) com asteriscos: certa, endireitada
+- 146 (150) com asteriscos: certa
+- 147 (151): certa, endireitada
+- 148 (152): certa
+- 149 (153) com nota: certa
+- 150 (154): certa
