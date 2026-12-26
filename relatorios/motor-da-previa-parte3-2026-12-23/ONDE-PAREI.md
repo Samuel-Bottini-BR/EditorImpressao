@@ -14,8 +14,8 @@ parte inteira é `c17c0c0d`.
 
 ## Plano desta ordem (andamento)
 
-- [~] 1. Medir a velocidade do código final no GitHub: rodada 51965701478, `c17c0c0d` contra `1fbe7a5e`, disparada em 26/12 e
-  andando.
+- [x] 1. Medir a velocidade do código final no GitHub: rodada 51965701478, `c17c0c0d` contra `1fbe7a5e`: **igual** (seção
+  "Velocidade").
 - [~] 2. Entregar: as 7 imagens abertas e conferidas, a rodada inteira 51587697629 lida (passou), as proteções do disco provadas
   uma por uma; faltam o resultado da velocidade e o relatório.
 
@@ -645,13 +645,24 @@ páginas" pelos dois caminhos), todas comparadas com a mesma página do PDF.
 
 ## Velocidade
 
-**Filtro de velocidade do GitHub, rodada 51530132892** (antes `c17c0c0d`, depois `37506ff3`, a mesma máquina,
-alternados, três rodadas de cada): **"Veredito: igual (dentro do vai-e-vem)"**. Abrir o livro 31,2 → 31,0 s (-0,6%;
-vai-e-vem 1,3%); trocar de página (média de 20) 7,43 → 7,44 s (+0,2%); Mágico pro, 10 páginas, 43,3 → 43,2 s (-0,3%);
-Preto e branco, 10 páginas, 23,8 → 23,6 s (-0,9%); a pior troca 12,69 → 12,74 s (só informativo). Ele usa o
-gerenciador das prévias sem a janela: mede a página grande, a troca de página (com as vizinhas, agora também a anterior)
-e o PDF, e não as miniaturas (ressalva 1). O commit medido (`37506ff3`) tem o mesmo código do programa da entrega: depois
-dele só mudaram relatórios e provas.
+**A medida que vale: filtro de velocidade do GitHub, rodada 51965701478** (26/12/2026; antes `c17c0c0d`, depois `1fbe7a5e`, o código
+final; a mesma máquina, alternados, três rodadas de cada): **"Veredito: igual (dentro do vai-e-vem)"**.
+
+| medida | antes | depois | diferença | vai-e-vem (antes / depois) |
+|---|---|---|---|---|
+| abrir o livro | 31,1 s | 31,1 s | 0,0% | 1,3% / 0,5% |
+| trocar de página (média de 20) | 6,96 s | 7,01 s | +0,6% | 1,4% / 1,3% |
+| Mágico pro, 10 páginas | 41,3 s | 41,7 s | +0,9% | 1,4% / 1,2% |
+| Preto e branco, 10 páginas | 21,8 s | 21,8 s | -0,1% | 0,9% / 0,6% |
+| a pior troca de página (só informativo) | 12,07 s | 12,18 s | +0,9% | 0,5% / 0,3% |
+
+A pior troca subiu nas três rodadas (+0,08, +0,10 e +0,16 s): passa do vai-e-vem dela, mas fica abaixo dos 2% que o filtro
+distingue, e ele não a usa no veredito. Não acusou "parece mais lento": não precisou da segunda rodada.
+
+**O que esta medida não vê:** as miniaturas (ressalva 1) e a guarda no disco, com o gravador (ressalva 7).
+
+A medida anterior, rodada 51530132892 (24/12, `c17c0c0d` contra `37506ff3`, antes de a gravação passar para um fio próprio), também deu
+"igual".
 
 O que se mediu no PC está no item 7: a página grande igual com e sem o disco e a anterior na mesma hora; a memória igual
 (2.678 MB); "Todas as páginas" termina (antes não terminava).
