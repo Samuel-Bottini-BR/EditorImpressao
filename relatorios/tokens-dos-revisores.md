@@ -15,6 +15,7 @@ cada agente revisor.
 | 26/12/2026 | Curso de oratória e retórica | 221 | 308.794 | 306 | 15 min | 6 (a mesma folha duas vezes, p. 146-149; barra preta deitada em 13 páginas; sombra da dobra em 3; frente e frente em alturas diferentes; texto perto da dobra na p. 201; brancas um pouco menores) | `.claude/worktrees/revisao-oratoria/relatorios/revisao-oratoria-2026-12-26/erros.md` |
 | 26/12/2026 | Filosofia da crise | 249 | 327.408 | 324 | 14 min | 1 (16 páginas em branco menores), mais uma observação (o texto ficou mais para o pé no livro inteiro) | `.claude/worktrees/revisao-filosofia-crise/relatorios/revisao-filosofia-crise-2026-12-26/erros.md` |
 | 26/12/2026 | Noologia geral | 223 | 109.042 (o número do aviso de fim) | 315 | 18 min | 3 (a linha "TEMA V" sumiu; o numerinho do caderno sumiu em 4 páginas; 11 brancas menores), mais o texto para o pé no livro inteiro | `.claude/worktrees/revisao-noologia-geral/relatorios/revisao-noologia-geral-2026-12-26/erros.md` |
+| 26/12/2026 | O problema social | 223 | 364.122 | 320 | 25 min | 1 (2 brancas menores), mais o texto para o pé no livro inteiro e duas aberturas com o texto 6 mm mais longe da dobra | `.claude/worktrees/revisao-problema-social/relatorios/revisao-problema-social-2026-12-26/erros.md` |
 
 Conferente de texto (não é revisor de página):
 

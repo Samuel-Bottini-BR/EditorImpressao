@@ -1,0 +1,73 @@
+# Testes afetados e o que está ao redor
+
+Versão: d217a3b2d3f350f54505fb66c8e3ea9ff2460cb4 (partida acabf8cb98034631fad5e8679bbfccbf5e8b9bd2)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-problema-social-2026-12-26/ONDE-PAREI.md
+- relatorios/revisao-problema-social-2026-12-26/erros.html
+- relatorios/revisao-problema-social-2026-12-26/erros.md
+- relatorios/revisao-problema-social-2026-12-26/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-problema-social-2026-12-26/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-problema-social-2026-12-26/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-problema-social-2026-12-26/prints/do-scan-carimbo-e-numero.png
+- relatorios/revisao-problema-social-2026-12-26/prints/do-scan-letras-falhadas-p107.png
+- relatorios/revisao-problema-social-2026-12-26/prints/erro-1-brancas-menores.png
+- relatorios/revisao-problema-social-2026-12-26/prints/falta-no-scan-comeco.png
+- relatorios/revisao-problema-social-2026-12-26/prints/observacao-texto-longe-da-dobra.png
+- relatorios/revisao-problema-social-2026-12-26/prints/observacao-texto-para-o-pe.png
+- relatorios/revisao-problema-social-2026-12-26/programas/altura_dos_pares.py
+- relatorios/revisao-problema-social-2026-12-26/programas/beiradas.py
+- relatorios/revisao-problema-social-2026-12-26/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-problema-social-2026-12-26/programas/contato_do_editado.py
+- relatorios/revisao-problema-social-2026-12-26/programas/contato_do_original.py
+- relatorios/revisao-problema-social-2026-12-26/programas/copiar_para_rascunho.py
+- relatorios/revisao-problema-social-2026-12-26/programas/cortadas_a_mao.py
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py
+- relatorios/revisao-problema-social-2026-12-26/programas/deslocamento.py
+- relatorios/revisao-problema-social-2026-12-26/programas/gravar.py
+- relatorios/revisao-problema-social-2026-12-26/programas/lado_a_lado.py
+- relatorios/revisao-problema-social-2026-12-26/programas/lugar_do_texto.py
+- relatorios/revisao-problema-social-2026-12-26/programas/medir_paginas.py
+- relatorios/revisao-problema-social-2026-12-26/programas/o_que_sumiu.py
+- relatorios/revisao-problema-social-2026-12-26/programas/paginas_repetidas.py
+- relatorios/revisao-problema-social-2026-12-26/programas/perda_junto_do_texto.py
+- relatorios/revisao-problema-social-2026-12-26/programas/prints_problema_social.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-problema-social-2026-12-26/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-problema-social-2026-12-26/programas/altura_dos_pares.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-problema-social-2026-12-26/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-problema-social-2026-12-26/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-problema-social-2026-12-26/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 34)
+- relatorios/revisao-problema-social-2026-12-26/programas/cortadas_a_mao.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-problema-social-2026-12-26/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-problema-social-2026-12-26/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-problema-social-2026-12-26/programas/deslocamento.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/lado_a_lado.py::(no corpo do arquivo, linha 57)
+- relatorios/revisao-problema-social-2026-12-26/programas/lado_a_lado.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-problema-social-2026-12-26/programas/medir_paginas.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-problema-social-2026-12-26/programas/o_que_sumiu.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-problema-social-2026-12-26/programas/paginas_repetidas.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-problema-social-2026-12-26/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-problema-social-2026-12-26/programas/prints_problema_social.py::(no corpo do arquivo, linha 88)
+- relatorios/revisao-problema-social-2026-12-26/programas/prints_problema_social.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
