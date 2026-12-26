@@ -10,7 +10,7 @@ Ordem: `relatorios/investigacao-qualidade-do-livro-2026-12-26/ORDEM.md` (na past
 3. [x] A perda, vista.
 4. [x] O que mais a mesma causa afeta.
 5. [x] As soluções.
-6. [ ] O relatório `raiz-da-qualidade` nos três formatos e a entrega.
+6. [x] O relatório `raiz-da-qualidade` nos três formatos e a entrega.
 
 ## Arquivos que vou mexer
 
@@ -235,3 +235,126 @@ acompanhar, senão a perda só muda de lugar. O teto de memória continua.
 **O que nenhuma dessas conserta, e fica para um estudo à parte:** a letra grossa do Preto e branco nos livros do Mário com foto de 212 (a
 única simulação que consertou foi a 600, que piora a Sabedoria; sem filtro, "Original", engrossa 11% em vez de 28% e já existe hoje); e
 o texto digitado, que devia ser copiado como está.
+
+### Item 6 — O relatório
+
+`raiz-da-qualidade.md`, `.html` e `.pdf`, gravados com `relatorio.gravar` (`programas/gravar_relatorio.py`, que só comprime o PDF por
+dentro, sem perda: de 123 para 6 MB). O PDF abre: 6 páginas, 5 imagens; olhei as 6.
+
+**Abri 15 de 15 imagens da pasta `prints`, uma por uma, depois da última gravação de cada uma:**
+
+1. `01` De laudibus: entrou, hoje, simulação. Hoje a letra está em blocos cinza; a simulação volta ao original. Certo.
+2. `02` Artificium: contorno cinza no PDF pronto; no tamanho do papel não vejo diferença. Certo.
+3. `03` Obres vol. 3, nota de rodapé: perda só ampliando. Certo.
+4. `04` Sabedoria: letra em degraus hoje; com 600, lisa e mais grossa. Certo.
+5. `05` Versos Áureos: letra lisa no original, imagem no PDF pronto. Certo.
+6. `06` Rhetorica: gravura; na simulação o contorno branco fica mais forte. Certo.
+7. `07` Filosofia Concreta: a letra engrossa no PDF pronto. Certo.
+8. `08` Codicillus: não perde; pontinhos e manchas do Preto e branco nos dois jeitos. Certo.
+9. `09` Montar para imprimir: contorno cinza com "Imprimir como imagem". Certo.
+10. `10` De laudibus na folha A4: a letra ocupa menos folha hoje. Certo.
+11. `11` De laudibus: as soluções na mesma linha. Certo.
+12. `12` resumo do De laudibus (versão curta do 01). Certo.
+13. `13` resumo do Artificium (versão curta do 02). Certo.
+14. `14` resumo da Filosofia Concreta (versão curta do 07). Certo.
+15. `15` resumo das opções (versão curta do 11; 362 e 363 pontos é arredondamento do recorte). Certo.
+
+## A causa, a regra e todos os caminhos
+
+A causa: os pontos da página nova saem só do tamanho que o arquivo declara × 300; os pontos da foto não entram na conta. A regra mora em
+`modelos.Projeto.qualidade_dpi` e é aplicada em `core/pdf_io.py::pagina_para_array` e `core/camadas.py::CamadasLidas.no_dpi`. Todos os
+caminhos: a tabela do item 1. A segunda perda (letra grossa) mora em `core/filtros.py::filtro_preto_e_branco`.
+
+## O que pode falhar e o que o programa faz
+
+Não se aplica: a investigação não muda o programa nem fala com o Windows.
+
+## Cada proteção e o teste que falha sem ela
+
+Não se aplica: nenhuma proteção nova.
+
+## De onde vem cada dado que a conferência usa
+
+- Pontos da foto e tamanho declarado: lidos direto de cada PDF (`programas/medir_livros.py`), não da planilha nem do registro.
+- Qual original gerou cada PDF já editado: do `registro_edicao.csv`; a página certa é achada pelo desenho das letras, não pelo número.
+- Pontos do PDF já editado: comparados com a foto na mesma linha, sem usar o tamanho declarado (`comparar_editados.py`).
+- Tempo e memória: medidos por `rodar_programa.py` no próprio processo.
+
+## O que li da peça de fora e onde
+
+A tabela "Como os outros fazem" do item 5: ScanTailor Advanced (GPL-3.0), archive-pdf-tools (AGPL-3.0) e OCRmyPDF (MPL-2.0), lidos no
+código; Acrobat só em fonte secundária. PyMuPDF: a página sai do tamanho pedido em `get_pixmap(matrix)`, e o `UserUnit` da norma do PDF
+aumenta o tamanho declarado sem mexer na foto (usado só na simulação).
+
+## O que foi feito
+
+Investigação: o caminho da página, 243 PDFs medidos (208 da planilha, 16 do acervo, 19 editados), 15 prints, o que mais a causa afeta, 6
+soluções com simulação e números, e o relatório com uma escolha. Nada mudou no programa nem nos livros.
+
+## Arquivos criados ou alterados
+
+Todos em `relatorios/investigacao-qualidade-do-livro-2026-12-26/`: `raiz-da-qualidade.md/.html/.pdf`, `ONDE-PAREI.md`, `prints/` (15),
+`provas/` (8), `programas/` (13).
+
+## Como cumpri cada uma
+
+- D-1181: a causa (item 1), quando acontece (item 2), a perda vista (item 3), o que mais afeta (item 4), as soluções (item 5) e a opção
+  para ele escolher (relatório, "O que você escolhe").
+- D-1182: a investigação foi feita; nada consertado.
+- D-1180: nenhum livro em latim foi editado; só páginas de teste em cópia.
+- D-1155: respondido no relatório: é defeito do programa, não de quem editou; e já tinha acontecido com outros livros, sem ninguém ver.
+- D-1048 e D-1041: a prévia é a página do PDF; o conserto proposto muda os dois juntos (item 5).
+- D-1097: o relatório diz se cada perda se vê no papel.
+- D-605: o risco de cada solução para o já testado (item 5 e "O que muda no que já funciona").
+- D-1017: nenhuma dúvida ficou para decidir sozinho; a escolha é dele.
+- D-304: o tamanho do arquivo foi medido, mas não usado contra nenhuma opção.
+
+## Testes
+
+Nenhum teste novo: nenhuma linha do programa mudou. Os testes do gancho do commit passaram (42 passaram, 3 pulados). A rodada do GitHub:
+ver abaixo, em "Commit".
+
+## Testes com peça de mentira
+
+Nenhum: usei o programa de verdade, com livros de verdade em cópia. As simulações chamam as funções do programa com outro número de pontos
+ou com uma cópia do arquivo de outro tamanho declarado, e dizem "SIMULAÇÃO" no print.
+
+## Caminho e função
+
+A tabela do item 1 (passo → arquivo, função e linha).
+
+## Máquina ou olho
+
+- **Máquina:** pontos, tamanhos, tempo, memória, quantidade de tinta, contagem dos livros.
+- **Olho:** "vê-se no papel" ou não. A minha leitura está escrita; quem decide é o Samuel.
+
+## Ressalvas
+
+- Nada foi impresso em papel: "vê-se no papel" é a leitura da imagem no tamanho de verdade.
+- A altura do De laudibus (21 cm no print 01; 20 × 28 cm na simulação) e do Codicillus (15,5 cm) é suposição.
+- Medi 12 páginas de cada livro da planilha e 3 de cada PDF já editado, não o livro inteiro. Duas páginas não foram achadas (item 2).
+- "O mesmo arquivo" = mesmo tamanho em bytes e mesmas páginas; não comparei byte a byte.
+- Tempos: uma medida de cada, com outros agentes no PC. No notebook do Kaique, nada medido.
+- A cópia não tem o modelo que acha figuras (pasta `modelos`): a linha "Marcar gravuras" do item 4 vale sem ele.
+- O Mágico pro e o Melhorar com mais pontos: só a gravura da Rhetorica foi testada, e mostrou o contorno branco. O conserto precisa olhar
+  cada filtro.
+- O modo do Acrobat não foi confirmado na Adobe.
+- `PLANO-DEFINITIVO.md` e `relatorios/melhorias.md`: li por busca do assunto, não inteiros; o `ESTADO-ATUAL.md`, em parte.
+- Um comando meu citou a pasta principal e a trava o barrou, sem rodar nada.
+
+## Velocidade
+
+Não se aplica ao programa: nada mudou. O custo de cada solução está na tabela do item 5.
+
+## Ideias e bugs
+
+- **Bug (novo):** o Preto e branco engrossa a letra (até 38% mais tinta) nos livros que já vieram só em preto e branco com menos de 300
+  pontos por polegada. Prova: prints `07` e `14`, `provas/grossura_editados.json`.
+- **Bug (a mesma raiz):** "Imprimir como imagem" e a impressora presos em 300 (item 1, passos 16 e 17).
+- **Bug (a mesma raiz):** o aviso "escaneado em qualidade baixa" some no De laudibus e aparece sem motivo no Codicillus (item 4).
+- **Ideia:** livro de texto digitado copiado como está, com a margem por fora: continua texto, menos de 1 segundo em 10 páginas (item 5).
+
+## Perguntas para o Samuel
+
+## Commit
+

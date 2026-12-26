@@ -108,6 +108,16 @@ P = {
              faixa("SIMULAÇÃO: nunca menos pontos que a foto", "verde", "{L} pontos: a letra volta. A página continua saindo com 6,1 × 6,5 cm.", T / "laud600/saida.pdf", 1),
              faixa("SIMULAÇÃO: com o tamanho de um livro", "verde", "{L} pontos: a letra volta, e a página sai com 18,6 × 23,5 cm.", T / "laudx4/saida.pdf", 1)]},
 }
+
+def curto(nome, base, faixas, perto, papel=None, **k):
+    """A versão curta de um print, para caber na página do relatório: só as faixas pedidas, com menos linhas."""
+    b = dict(P[base]); b.update(perto=perto, papel=papel, marcas=[], faixas=[b["faixas"][i] for i in faixas], **k); P[nome] = b
+
+
+curto("12-resumo-de-laudibus", "01-tamanho-minusculo-de-laudibus", [0, 1], [0.18, 0.297, 0.50, 0.331], [0.10, 0.282, 0.90, 0.353])
+curto("13-resumo-artificium", "02-uma-cor-600-artificium", [0, 1, 2], [0.23, 0.558, 0.47, 0.578], [0.08, 0.53, 0.98, 0.604])
+curto("14-resumo-filosofia-concreta", "07-ate-300-filosofia-concreta", [0, 1], [0.60, 0.30, 0.76, 0.325], [0.54, 0.28, 0.92, 0.36])
+curto("15-resumo-opcoes", "11-as-solucoes-de-laudibus", [0, 1, 2, 3], [0.18, 0.297, 0.50, 0.331])
 if __name__ == "__main__":
     for n in sys.argv[1:] or P:
         main({**P[n], "saida": str(B / "prints" / (n + ".png"))})
