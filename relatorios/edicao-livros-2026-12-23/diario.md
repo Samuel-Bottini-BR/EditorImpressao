@@ -513,3 +513,34 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Programas novos:** `conferir_livro.py` (mede todas as páginas do PDF: tamanho, cor do papel, sombra em pé e deitada com o
   lado e os cm, altura do texto dos pares contra o scan, tinta perdida; e grava o PDF inteiro em pares para olhar),
   `comparar_pdfs.py`, `nada_mudou.py`, `pedidos/q_inserir.py` (página em branco pelo botão direito da miniatura).
+
+### Item 2 — Noologia geral (MFS-052 = MFS-053), D comum, 112 folhas, 212 pontos
+
+- **Olhei antes** (`noologia-olhar.png`, da continuação 2): folha 1 à direita só o título; folha 2 à esquerda já o meio da
+  lista de obras (p. 8), à direita o índice (p. 9). **Faltam no scan as páginas 6 e 7.** Termina na folha 112 à esquerda.
+- **Automático** com o corte de sempre: 71 s, 224 páginas. Abri as 25 páginas que pediam decisão (`conf/noologia-decidir.png`).
+- **Defeito do programa — a linha de dividir no meio do título** (folha 65): o Dividir do ScanTailor pôs a linha em 0,725 da
+  largura (nas vizinhas, 0,49), entre "TEMAS" e "NOOLÓGICOS"; a folha é quase toda branca e sem sombra na dobra. O programa
+  avisou ("Não tenho certeza de onde cortar. Confira a linha."). Print:
+  `prints/noologia-folha65-linha-no-meio-do-titulo.png`. Cliques: Automático (Dividir, o do ScanTailor) > folha 65 >
+  ferramenta Dividir > "Duas lado a lado". **Acertei à mão** arrastando a linha para o meio (0,5); o título voltou inteiro.
+- **O Automático seguinte pergunta das páginas mexidas à mão** ("2 páginas foram mexidas à mão nas etapas que vão rodar.
+  Pular essas páginas?"): respondi "Pular as 2", para a linha ficar onde pus. O meu pedido esperou 4 minutos por essa caixa;
+  agora o `b02_rodar.py` responde "Pular as N" e escreve que respondeu.
+- **Tirei** a p. 1 (metade em branco); **deixei em branco** 16 (9, 11, 21, 55, 65, 85, 87, 97, 129, 131, 139, 185, 203, 205,
+  215, 224), todas vazias, só com a sombra.
+- **Os três jeitos de cortar** (223 páginas em todos): de sempre, risco preto em 67 páginas e fio em 145; sem corte, 119 e
+  163; **seguindo o conteúdo, 0** (as marcas da p. 60 são os fios do quadro). **Escolhido: seguindo o conteúdo.**
+- **Olhei as 223 páginas em pares** (`conf/noologia-conteudo/folha-01..06.png`): nenhuma sombra, nenhum cabeçalho faltando. A
+  "linha perdida" da p. 95 é falso alarme (o texto termina inteiro em "ponentes."). 11 em branco menores (13,0 × 19,3 cm).
+- **Efeito do corte seguindo o conteúdo:** em 3 páginas (121, 137, 201) sumiu o numerinho do caderno no pé (9, 10, 14), a
+  marca do encadernador; nas outras ficou. É o mesmo defeito já anotado da linha solta perto da beirada. Não acertei à mão:
+  não é o número da página nem texto do livro.
+- **Numeração** (`conf/noologia-num-01..02.png`): impresso = PDF + 6 até a 83 (89) e + 8 da 88 (96) em diante, até 222 (230).
+  **As páginas 90 e 91 não estão no scan** (entre as folhas 42 e 43). O texto da 89 termina no fim do Tema I.
+- **Lado a lado:** `prints/legibilidade-noologia-1.png` (cabeçalho e esquema) e `-2.png` (quadro deitado): **nada perdido**.
+- **Gravado** em `Mário Ferreira dos Santos\Noologia geral\Noologia geral.pdf` (223 páginas), 2 linhas no registro e nas colunas.
+- **Erro meu no registro:** nas duas linhas escrevi que o corte de sempre (o jeito que NÃO usei) deixou "o cabeçalho cortado na
+  p. 221". Tirei isso de uma miniatura; ao abrir o PDF do corte de sempre de perto, o cabeçalho está inteiro. O livro gravado
+  não muda. Não reescrevi o registro (ali só se acrescenta); a gerente decide se corrige a frase. Lição: conferir no PDF, de
+  perto, antes de escrever no registro.

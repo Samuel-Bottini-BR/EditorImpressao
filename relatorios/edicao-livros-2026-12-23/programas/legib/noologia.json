@@ -1,0 +1,48 @@
+[
+ {
+  "nome": "noologia-1",
+  "livro": "Noologia geral",
+  "oque": "texto com o cabeçalho, o número e um esquema",
+  "orig": "livros/noologia.pdf",
+  "pag_orig": 21,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/noologia-conteudo.pdf",
+  "pag_final": 40,
+  "onde_orig": "folha 21, à esquerda",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.49,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "noologia-2",
+  "livro": "Noologia geral",
+  "oque": "quadro deitado no livro",
+  "orig": "livros/noologia.pdf",
+  "pag_orig": 31,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/noologia-conteudo.pdf",
+  "pag_final": 60,
+  "onde_orig": "folha 31, à esquerda",
+  "zoom_orig": [
+   0.05,
+   0.1,
+   0.45,
+   0.5
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]

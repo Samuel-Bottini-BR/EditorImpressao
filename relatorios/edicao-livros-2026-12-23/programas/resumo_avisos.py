@@ -13,3 +13,5 @@ for m in re.finditer(r"^(\d+): \[(.*)\]", t, re.M):
 so_conta = {"angulo_diferente_das_outras", "contas_do_endireitar_discordam", "qualidade_baixa"}
 for k, v in c.items():
     print(k, len(v), "" if k in so_conta else ",".join(map(str, v)))
+# As páginas que pedem decisão, para o `rodar.py comecar` desenhar (com 1 a 4 e a última, para ver o começo e o fim)
+print("DECIDIR", ",".join(map(str, sorted({1, 2, 3, 4} | {n for k, v in c.items() if k not in so_conta for n in v}))))

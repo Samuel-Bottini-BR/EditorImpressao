@@ -22,7 +22,7 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 **Plano (os números da ordem):**
 1. [x] O piloto no jeito novo: o livro de prova (Filosofia da crise, 125 folhas) saiu com as mesmas 249 páginas do que está
    em `D:\Livros para imprimir\`, ponto por ponto (`programas/comparar_pdfs.py`).
-2. [ ] Noologia geral.
+2. [x] Noologia geral: gravada (223 páginas). Aviso: faltam no scan as páginas 6-7 e 90-91.
 3. [ ] Os livros comuns que faltam (lista abaixo).
 4. [ ] O primeiro de cada grupo novo (Dicionário de pedagogia; Opera parva).
 5. [ ] As notas para a skill, versão 5.
@@ -31,6 +31,10 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 ### Andamento da continuação 3
 
 (preenchido livro a livro)
+
+- [x] Noologia geral (MFS-052 = 053): gravada, seguindo o conteúdo. **Para a gerente:** as duas linhas dela no registro e nas
+  colunas dizem que o corte de sempre "cortou o cabeçalho na p. 221"; está errado (erro meu, conferido depois no PDF: inteiro).
+  Só afeta a frase sobre o jeito que não usei; não reescrevi porque ali só se acrescenta.
 
 ## Continuação 2 de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao2.md`, "pode" D-1161)
 

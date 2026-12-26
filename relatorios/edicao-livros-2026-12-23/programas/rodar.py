@@ -15,6 +15,7 @@ Uso (da pasta da cópia de trabalho), com o piloto já aberto:
     python rodar.py ver <rótulo> "<páginas>" [colunas]
     python rodar.py tirar "<páginas a tirar>" "<páginas em branco>"
     python rodar.py inserir <página>   (uma página em branco antes dela)
+    python rodar.py dividir <folha> <posição 0 a 1>   (arrasta a linha de dividir da folha)
     python rodar.py processar <nome> <variante>
     python rodar.py continuar <nome> <variante>
     python rodar.py comecar <arquivo.pdf> <nome> [opções do Automático]   (abre, Automático com o corte de sempre, avisos)
@@ -132,6 +133,13 @@ def cmd_inserir(antes_de: str) -> int:
     return 0
 
 
+def cmd_dividir(folha: str, posicao: str) -> int:
+    """Arrasta a linha de dividir de uma folha (q_dividir)."""
+    guarda(folha=int(folha), posicao=float(posicao))
+    mostrar("q_dividir", pedido(P / "q_dividir.py", 90))
+    return 0
+
+
 def cmd_ver(rotulo: str, paginas: str, colunas: str = "6") -> int:
     """Mosaico das páginas pedidas, como vão sair (q_mosaico)."""
     guarda(ver=_nums(paginas), rotulo=rotulo, colunas=int(colunas))
@@ -230,15 +238,17 @@ def cmd_comecar(arquivo: str, nome: str, *opcoes: str) -> int:
     if r:
         return r
     pedido(P / "b03_avisos.py", 60)
-    subprocess.run([sys.executable, str(AQUI / "resumo_avisos.py")], check=True)
+    s = subprocess.run([sys.executable, str(AQUI / "resumo_avisos.py")], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    print(s)
+    cmd_ver("decidir", s.split("DECIDIR ")[1].strip(), "8")
     return 0
 
 
 def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
-    """As variantes de teste, em sequência (era variantes.sh): termina o PDF do corte de sempre (com as páginas da
-    janela "Antes de processar" já vistas), faz o sem corte e prepara o "seguindo o conteúdo", parando na lista dele
+    """As variantes de teste, em sequência (era variantes.sh): faz o PDF do corte de sempre, faz o sem corte e prepara o "seguindo o conteúdo", parando na lista dele
     para eu abrir as páginas. Nas variantes de teste, página nova na lista é desenhada e o comando insiste (o PDF é só
     para medir); no do conteúdo, nunca: ali quem continua sou eu, depois de abrir."""
+    cmd_processar(nome, "sempre")
     for variante in ("sempre", "semcorte"):
         if variante == "semcorte":
             cmd_voltar()
@@ -261,7 +271,7 @@ def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
 
 def main(argv: list[str]) -> int:
     cmds = {"abrir": cmd_abrir, "auto": cmd_auto, "avisos": cmd_avisos, "tirar": cmd_tirar, "ver": cmd_ver, "voltar": cmd_voltar, "filtros": cmd_filtros,
-            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "variantes": cmd_variantes}
+            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "variantes": cmd_variantes}
     return cmds[argv[0]](*argv[1:])
 
 
