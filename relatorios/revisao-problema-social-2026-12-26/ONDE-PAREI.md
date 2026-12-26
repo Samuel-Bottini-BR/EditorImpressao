@@ -7,13 +7,13 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 feito: 223 páginas olhadas, as 40 cortadas à mão conferidas de novo, prints montados. Faltam as notas e o relatório.
+Item 1 feito: 223 páginas olhadas, as 40 cortadas à mão conferidas de novo, prints montados. As notas também. Falta o relatório.
 
 ## Plano (copiado da ordem)
 
 1. [feito] Olhar as 223 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
    do original que é do livro ficou de fora. Commit a cada 50 páginas.
-2. [a fazer] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [a fazer] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
    formulário da entrega.
 

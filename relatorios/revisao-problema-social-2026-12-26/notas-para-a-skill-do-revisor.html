@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — O problema social</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — O problema social</h1>
+<p>Revisão de 26/12/2026 de "O problema social" (Mário Ferreira dos Santos), 223 páginas.
+Grupo do livro: <strong>xerox em preto puro, uns 212 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio e um
+risco fino deitado no alto do papel.</strong>
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (40 páginas cortadas à mão), Preto e branco e "Margens iguais". Nenhum texto
+se perdeu.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores.</strong> Conferi que as duas cópias do scan são o mesmo arquivo e copiei os PDFs
+   para o rascunho (<code>copiar_para_rascunho.py</code>).</li>
+<li><strong>Folha de contato do original e do editado:</strong> a ordem das folhas, as páginas em branco, as aberturas.</li>
+<li><strong>A regra de ligar as páginas:</strong> a p. 1 do PDF foi posta por quem editou e não existe no scan. Daí em diante, a página N vem da folha
+   N/2 (sem o resto), lado esquerdo se N é par, direito se é ímpar. O número impresso é sempre N + 4.</li>
+<li><strong>Medi antes de olhar:</strong> tamanho, beiradas, altura, lado do texto, páginas repetidas, tinta que não chegou ao PDF.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 223 e escrevi uma linha para cada uma.</li>
+<li><strong>As 40 cortadas à mão, de novo:</strong> <code>cortadas_a_mao.py</code> pinta de vermelho, em cima do scan, toda a tinta que não chegou ao PDF. Oito
+   páginas por imagem, cinco imagens.</li>
+<li><strong>Montei sete prints</strong> (<code>prints_problema_social.py</code>) e abri todos depois da última gravação.</li>
+<li><strong>Só no fim li o registro e o diário</strong> de quem editou, e comparei.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 14:52, pelo relógio do computador; a última página foi olhada às 15:03 e os prints ficaram prontos às 15:10. Os
+tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>cortadas_a_mao.py</code> (novo) é o jeito mais rápido de conferir um corte.</strong> O que sumiu aparece em vermelho no lugar de onde saiu, e a
+  sombra se separa do texto num olhar. Não esconde nenhuma faixa. O <code>o_que_sumiu.py</code> esconde 21 mm junto da dobra.</li>
+<li><strong><code>perda_junto_do_texto.py</code> (novo)</strong> faz a mesma conta nas 223 e lista só o que está a menos de 6 mm do texto. <strong>Onde ele erra:</strong> quando
+  o risco do alto e a sombra da dobra se encostam, viram um "L" que cerca a página, e ele lista a página inteira (55 páginas, entre elas
+  as p. 7, 22 e 24). Todas começam no risco do alto (18 mm); nenhuma é texto.</li>
+<li><strong><code>medir_paginas.py</code></strong> achou as duas páginas em branco menores.</li>
+<li><strong><code>lugar_do_texto.py</code></strong> mostrou as p. 131 e 197 com o texto 6 a 7 mm mais longe da dobra. De olho, na página sozinha, não se nota.</li>
+<li><strong><code>altura_dos_pares.py</code> deu alarme falso:</strong> dizia que no scan as páginas de frente estavam 15 a 19 mm desencontradas. Era o risco fino
+  do alto do papel, tomado por cabeçalho. Vale o <code>deslocamento.py</code>, que compara o miolo do texto.</li>
+<li><strong><code>beiradas.py</code></strong> listou dezenas de páginas só porque o texto fica perto do pé. Aqui não serviu.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Cortar à mão, justo no texto, não perdeu nada em 40 páginas</strong> (3, 23, 25, 48, 50, 60, 72, 74, 76, 98, 121, 123, 124, 127, 129, 131,
+  133, 135, 137, 139, 141, 143, 145, 146, 147, 155, 158, 159, 160, 161, 165, 166, 167, 181, 184, 189, 195, 197, 207 e 223).</li>
+<li><strong>Mas o corte à mão mexe no lugar do texto.</strong> As aberturas p. 131 e 197 ficaram com 2,3 cm do lado da dobra e 1,5 cm do lado de fora;
+  as outras aberturas têm 1,6 e 2,2. As páginas curtas p. 129, 155, 189, 195 e 223 subiram de 2 a 3 mm em relação à página da frente.</li>
+<li><strong>Página em branco posta na frente</strong> (p. 1): saiu do tamanho das outras.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Página em branco de outro tamanho:</strong> p. 26 e 156, com 13,3 x 18,9 cm; as outras têm 13,8 x 22,6. As p. 130, 190 e 196 saíram certas.</li>
+<li><strong>O texto do livro inteiro mais para o pé,</strong> como na Filosofia da crise e na Noologia geral, e mais forte: 4,1 cm em cima e 1,7 cm
+  embaixo, no meio-termo do livro. No papel do livro, 1,6 e 1,0 cm. A faixa branca do xerox acima do papel tem os mesmos 1,8 cm.</li>
+<li><strong>O corte tira toda a sombra,</strong> até a mais grossa (p. 4, 48 e as pares de 158 a 176).</li>
+<li><strong>Letras falhadas no scan,</strong> aqui em mais páginas que nos outros livros. As piores são as p. 19, 22, 23, 93 e 107.</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> linha curta de abertura sumida; número de página ou cabeçalho sumido; folha repetida; cabeçalho mais baixo nas
+páginas curtas; páginas de frente desencontradas (a edição mudou 2,5 mm no máximo); risco da dobra; número do caderno no pé (este livro
+não tem).</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> a página "deixada em branco" sai às vezes menor (p. 26 e 156).</li>
+<li><strong>O programa:</strong> o corte "seguindo o conteúdo" pega o risco deitado do alto do papel como se fosse conteúdo. Quem editou contou 52 páginas
+  com risco antes de cortar as 40 à mão, e nenhuma depois. O antes eu não vi; o depois confirmei.</li>
+<li><strong>Quem editou</strong> desta vez não deixou passar perda nenhuma. Não anotou as p. 131 e 197 mais longe da dobra.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>A lista das páginas cortadas à mão pode não estar no diário.</strong> Está no projeto guardado (<code>projetos-dos-livros\dados\...\&lt;livro&gt;\
+   projeto.json</code>): são as páginas com "cortar" no campo <code>mexida_a_mao</code>. Só ler.</li>
+<li><strong>Nas páginas cortadas à mão, meça também o lugar do texto,</strong> dos dois lados e no alto, contra as vizinhas (p. 131 e 197).</li>
+<li><strong>Letra vermelha na beirada de dentro, no <code>cortadas_a_mao.py</code>, é da página vizinha.</strong> A imagem mostra 1,4 cm a mais depois da dobra.</li>
+<li><strong>"váveis." solto na terceira linha da p. 174 é do livro,</strong> repetido pela gráfica. Está igual no scan.</li>
+<li><strong>Item com número repetido:</strong> o livro tem dois itens "96)" (p. 175 e 182) e dois "105)" (p. 199 e 201). Também é da gráfica.</li>
+<li><strong>O carimbo da p. 96 e o "4242" escrito à mão na p. 222</strong> já estão no xerox.</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim. Acaba na p. 223 (227 do livro), com a frase fechada, no último artigo do índice ("A Grande
+   Decisão"). É o volume IX, o último, da coleção. O scan não traz as páginas 1 a 5.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Rodar o <code>cortadas_a_mao.py</code> logo depois de cortar à mão: mostra a perda e a sobra numa imagem só.</li>
+<li>Ao cortar à mão uma abertura, conferir se o branco dos dois lados ficou igual ao das outras aberturas.</li>
+<li>Anotar no registro o número de cada página cortada à mão.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 2) e as notas dos revisores da Noologia geral, da Filosofia da crise, da Oratória, da Análise de temas
+  sociais, da Sabedoria do ser e do nada, do Aristóteles e da Filosofia Concreta.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linhas MFS-055 e MFS-060), o diário de quem editou e o projeto guardado,
+  lidos só no fim.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 15:12</p>
+</body>
+</html>
