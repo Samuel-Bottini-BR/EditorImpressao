@@ -7,11 +7,11 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1: olhadas as 223 páginas; faltam as 40 cortadas à mão, de perto.
+Item 1 feito: 223 páginas olhadas, as 40 cortadas à mão conferidas de novo, prints montados. Faltam as notas e o relatório.
 
 ## Plano (copiado da ordem)
 
-1. [em andamento] Olhar as 223 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
+1. [feito] Olhar as 223 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
    do original que é do livro ficou de fora. Commit a cada 50 páginas.
 2. [a fazer] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [a fazer] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
@@ -150,7 +150,7 @@ scan; não conto.
 - 93 (97): certa; letra MUITO falhada, das piores do livro, do scan
 - 94 (98) com subtítulo O laborismo: certa; letra bem falhada, do scan
 - 95 (99) com dois subtítulos: certa; letra falhada, do scan
-- 96 (100): certa; carimbo de biblioteca no canto de baixo, em cima do começo de seis linhas, já no scan; letra falhada, do scan
+- 96 (100): certa; carimbo de biblioteca no canto de baixo, em cima do começo de cinco linhas, já no scan; letra falhada, do scan
 - 97 (101): certa; letra falhada, do scan
 - 98 (102) com subtítulo O factor único: certa
 - 99 (103): certa; letra falhada, do scan
