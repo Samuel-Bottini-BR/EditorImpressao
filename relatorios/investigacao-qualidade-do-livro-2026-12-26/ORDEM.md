@@ -81,6 +81,7 @@ acontece e se já saiu algum pior; o que mais é afetado; e as opções, cada um
 - **Esforço:** alto
 
 ## Decisões
+- D-1182: Chat 26/12, ao resumo da ordem da investigação da qualidade e à explicação de que os dois lugares de agente estavam ocupados ("Se você quiser que ela comece já, pode liberar um terceiro agente só desta vez"): "pode abrir uma concessão e começar a investigação."
 - D-1181: Chat 26/12, à pergunta "Posso escrever o pedido do conserto do programa para os 8 livros em latim, que também viria para a sua aprovação?": "Eu acho que pode escrever uma ordem de serviço para um agente investigar o que acontece nesses livros que perde a qualidade, o que está fazendo com que isso aconteça, tipos de soluções, quando isso acontece, esse tipo de coisa, e depois me trazer uma opção aqui para eu escolher, porque o livro não pode sair pior do que entrou no editor de impressão, tem que achar a causa, a raiz disso e ver se isso não está afetando outras coisas também."
 - D-1180: Chat 26/12, à lista de 4 perguntas do resumo, com a sugestão "sim" em cada uma (a 4: "Livros em latim: esperar o conserto do programa, porque hoje a letra sai mais borrada?"): "sim a todas as 4 perguntas" · logo depois: "pera ai na 4 eu falei sim, mas eu não lembro mais qual foi o ocorrido, pode me relembrar, essa minha ação vai resultar em o que? não arrumar o livro ou não fazer mais livros que estão com letra borrada? não entendi"
 - D-1155: Chat 24/12, à pergunta dos 3 livros em latim do LuraDocument (o programa refaz a página com metade dos pontos da imagem; A, esperar um conserto; B, editar assim mesmo) e ao print: "porque ele diminui a qualidade, isso nunca aconteceu antes com nenhum livro, será que não foi nenhum erro do editor? coloque um conferente para investigar, se tiver erros no app, ou no revisor me aponte e faça relatorio."
@@ -165,7 +166,7 @@ Curta: a gerente abre os prints e confere as contas no código antes de levar as
 - **Resumo:** um agente segue a página dentro do programa, do arquivo que entra ao PDF que sai, e acha todo passo que perde qualidade.
   Mede os livros da planilha e os já editados, para saber quais são atingidos e se algum já saiu pior. Vê o que mais a mesma causa
   estraga. Simula as soluções e traz as opções com prints. Não muda nada no programa nem nos livros.
-- **Sim do Samuel:** falta (a ordem ainda vai a ele)
+- **Sim do Samuel:** D-1182
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `raiz-da-qualidade` nos três formatos, com as opções no fim; "Perguntas
