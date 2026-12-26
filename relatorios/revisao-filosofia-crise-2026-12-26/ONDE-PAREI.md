@@ -172,3 +172,53 @@ página há um a três pontinhos de menos de 1 mm nas margens, já no scan; não
 - 148 (152): certa
 - 149 (153) com nota: certa
 - 150 (154): certa
+- 151 (155): certa; a primeira letra de "ater-se" falta já no scan
+- 152 (156) com asteriscos: certa
+- 153 (157): certa
+- 154 (158) com nota: certa; a pinta do scan junto da lombada saiu
+- 155 (159) título, As fases cráticas na história: certa, endireitada
+- 156 (160) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 157 (161) abertura: certa
+- 158 (162): certa; pontinhos do scan antes de "Conhecemos"
+- 159 (163): certa, bem endireitada (era das mais tortas)
+- 160 (164): certa, bem endireitada (era das mais tortas)
+- 161 (165): certa
+- 162 (166): certa, endireitada; começo das linhas falhado no pé, do scan
+- 163 (167): certa
+- 164 (168) com nota comprida: certa
+- 165 (169) com nota comprida: certa, endireitada
+- 166 (170): certa
+- 167 (171): certa, endireitada
+- 168 (172): certa
+- 169 (173) com nota: certa
+- 170 (174) com nota: certa; começo das linhas e o número falhados, do scan
+- 171 (175) só o fim da nota, na metade de baixo: certa, já é assim no livro (o capítulo acabou na página anterior)
+- 172 (176) em branco: ERRO, menor que as outras (13,6 x 19,4 cm); a mancha preta do scan na beirada saiu
+- 173 (177) título, A crise na ética: certa; pontinhos do scan
+- 174 (178) em branco: certa, do tamanho das outras
+- 175 (179) abertura: certa
+- 176 (180): certa; começo das linhas falhado, do scan
+- 177 (181): certa, bem endireitada
+- 178 (182): certa, endireitada; começo das linhas falhado, do scan
+- 179 (183): certa
+- 180 (184): certa; começo das linhas falhado, do scan
+- 181 (185) curta: certa
+- 182 (186) em branco: certa, do tamanho das outras
+- 183 (187) abertura, A moral segundo Tomás de Aquino: certa
+- 184 (188): certa; começo das linhas e o número falhados, do scan
+- 185 (189): certa
+- 186 (190): certa; começo das linhas falhado, do scan
+- 187 (191): certa
+- 188 (192): certa
+- 189 (193): certa
+- 190 (194) com asteriscos: certa; começo das linhas falhado, do scan
+- 191 (195): certa; número 195 falhado, do scan
+- 192 (196) curta: certa; começo das linhas um pouco falhado, do scan
+- 193 (197) título, A crise em outros sectores: certa
+- 194 (198) em branco: certa, do tamanho das outras
+- 195 (199) abertura: certa; pontinhos do scan acima do texto
+- 196 (200) com nota e asteriscos: certa; começo das linhas um pouco falhado, do scan
+- 197 (201): certa
+- 198 (202): certa; pouco falhado no pé, do scan
+- 199 (203) curta: certa
+- 200 (204) em branco: certa, do tamanho das outras
