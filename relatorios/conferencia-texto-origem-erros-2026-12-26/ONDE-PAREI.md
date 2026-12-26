@@ -121,7 +121,7 @@ o digitado passou para o rodapé (item 2).
 **Não é igual, e por muito.** Das 194 páginas do impresso que dá para conferir (13 e 20 a 212), 4 são iguais (46, 134, 206, 209), 10 só têm
 diferença pequena (13, 49, 50, 62, 71, 90, 96, 123, 147, 194) e 180 têm texto faltando, trocado, mudado de lugar ou de sentido.
 
-### Como foi comparado
+## Como foi comparado
 
 1. As folhas do impresso viraram imagem e foram divididas em páginas (`tirar_imagens.py`, `dividir_folhas.py`).
 2. O leitor de texto do Windows, que já estava no computador, leu cada página (`ler_com_windows.ps1`). Ele só aponta lugares: não decide nada.
@@ -130,39 +130,39 @@ diferença pequena (13, 49, 50, 62, 71, 90, 96, 123, 147, 194) e 180 têm texto 
 5. `escapou.py` procurou o que tinha ficado de fora: 345 lugares revistos na imagem.
 6. `gerar_tabela.py` fez a tabela do fim deste arquivo.
 
-### Arquivos que vou mexer
+## Arquivos que vou mexer
 
 Só os desta pasta: `texto-igual.md/.html/.pdf`, `ONDE-PAREI.md`, `prints/`, `programas/`.
 
-### O que já está escolhido e testado aqui
+## O que já está escolhido e testado aqui
 
 O livro sai do texto digitado e ganha índice (D-1134). Não mudei essa escolha; o Samuel decide com o resultado na mão. Nenhum teste do
 programa trata disto.
 
-### Como fica para quem usa e no livro
+## Como fica para quem usa e no livro
 
 Nada muda para o Kaique nem no PDF: nenhum arquivo do programa nem dos livros mudou. Se o digitado fosse impresso como está, o livro sairia
 sem umas 15 páginas de texto e com os erros da lista da diagramação.
 
-### A causa, a regra e todos os caminhos
+## A causa, a regra e todos os caminhos
 
 Não se aplica: é conferência, não conserto. Não se sabe quem mudou o texto. Dedução minha: não são só erros de digitação, porque há frases
 encurtadas e parágrafos que viraram nota; pode ser texto refeito ou outra edição.
 
-### O que li da peça de fora e onde
+## O que li da peça de fora e onde
 
 Nenhuma peça nova. O leitor do Windows foi usado com o programa que veio da conferência das "Filosofias".
 
-### O que foi feito
+## O que foi feito
 
 Os quatro itens do plano: a estrutura, o texto página por página, a diagramação e o relatório nos três formatos.
 
-### Arquivos criados ou alterados
+## Arquivos criados ou alterados
 
 `texto-igual.md`, `.html` e `.pdf` (14 páginas, abre e se lê); `prints/` (40 imagens: 01 a 12 do relatório, 12 folhas com as palavras que mudam
 o sentido, 16 folhas com os trechos grandes que faltam); `programas/` (os da conferência); este arquivo.
 
-### Como cumpri cada uma
+## Como cumpri cada uma
 
 - D-1175: a comparação foi feita, página por página, por um agente só, com prova em imagem.
 - D-1134: a pergunta "a diagramação dele está certa?" está respondida: não está. Lista acima, prints 7 a 11.
@@ -170,24 +170,36 @@ o sentido, 16 folhas com os trechos grandes que faltam); `programas/` (os da con
 - D-1097: cada perda de texto está na tabela, e as grandes também em imagem.
 - D-1017: não houve dúvida que a ordem não respondesse.
 
-### Testes
+## Testes
 
-Nenhum teste do programa se aplica. O PDF abre, e olhei as 14 páginas. Olhei as 40 imagens; achei e corrigi marcas erradas ou ausentes nas
-páginas 34, 36, 47, 74, 98, 107, 111, 112, 118, 176, 183, 190 e 191.
+Nenhum teste do programa se aplica: nada do programa mudou.
 
-### Testes com peça de mentira
+**As imagens: 40 de 40 abertas com a ferramenta de ler, uma por uma, pelo caminho final** (na primeira entrega eu tinha aberto só as cópias
+da pasta de rascunho). As regravadas foram abertas de novo depois de gravadas. O que achei e corrigi:
 
-Nenhum.
+- **Círculo fora da palavra em folha torta** (as p. 181 e 183 e outras, como a 39 e a 53): o leitor do Windows dá o lugar da palavra com a folha
+  já endireitada. Agora o programa dos prints gira o lugar de volta.
+- **Trechos que faltam sem mostrar o lugar no digitado:** 12 não tinham a faixa do digitado. Agora todos têm, com o círculo na palavra que vem
+  logo antes ou logo depois do corte.
+- **Título que dizia mais do que era:** nas p. 55 e 68 a frase não sumiu, ficou mais curta. O título agora diz isso.
+- **Risco ou círculo curto** nas p. 35, 36, 106 e 166; e, na p. 182, faltava dizer que o começo da frase virou a nota 35.
+- **No relatório:** a linha do Sol (p. 188) agora traz a frase como está no livro, e os números dos trechos dizem que dois deles foram encurtados.
 
-### Caminho e função
+Procurei também cada trecho grande no digitado inteiro: nenhum aparece em outro lugar. **Nenhum resultado da comparação mudou.**
+
+## Testes com peça de mentira
+
+Nenhum: não houve teste de programa, só conferência dos dois livros.
+
+## Caminho e função
 
 Do programa, só `relatorio.gravar` foi chamado, sem mudar nada nele.
 
-### Máquina ou olho
+## Máquina ou olho
 
 Olho: o que é diferente e o que muda o sentido. Máquina: apontar os lugares, contar e medir os espaços.
 
-### Ressalvas
+## Ressalvas
 
 - A ordem pede o Opus 5.5; o trabalho rodou no Opus 5.6.
 - Pode ter escapado diferença pequena: um erro igual no leitor e no digitado que forme palavra existente, ou ponto no lugar de vírgula.
@@ -195,21 +207,21 @@ Olho: o que é diferente e o que muda o sentido. Máquina: apontar os lugares, c
 - P. 143: um borrão cobre parte de "apenas" e "algum"; o que sobra confere com o digitado (print 12).
 - O negrito não foi comparado palavra por palavra, e os parágrafos só onde a medida apontou.
 - "Umas 4.500 palavras, 15 páginas" é conta aproximada.
-- Nos prints das p. 181 e 183 o círculo fica um pouco acima da palavra, porque a folha está torta. Em cortes que passam para a página
-  seguinte (36, 86, 106, 114) o print mostra só a primeira. Em alguns, como o da p. 55, a frase foi encurtada, não tirada inteira.
+- Nos cortes que passam para a página seguinte (36, 86, 106, 114) o print mostra só a primeira.
 - O PDF e os prints entraram com `git add -f`, porque o `.gitignore` deixa esse tipo de fora.
 
-### Ideias e bugs
+## Ideias e bugs
 
 Nenhum bug do programa.
 
-### Perguntas para o Samuel
+## Perguntas para o Samuel
 
 Nenhuma do agente. A escolha entre o digitado e o impresso é dele.
 
-### Commit
+## Commit
 
-Item 1 `152ebf3e`; item 2 `f6974693`, `82f87eb8`, `b590fb8a`; item 3 `0d290902`; item 4: o commit que traz este texto.
+Item 1 `152ebf3e`; item 2 `f6974693`, `82f87eb8`, `b590fb8a`; item 3 `0d290902`; item 4 `9b9c4868`, e a conferência dos prints
+no commit que traz este texto.
 
 ## O texto, página por página (item 2)
 

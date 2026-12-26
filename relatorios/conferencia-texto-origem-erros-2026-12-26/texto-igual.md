@@ -73,15 +73,15 @@ São 58. As mais fortes:
 | toda capa de **facticidade** | facilidade | 149 | 87 |
 | as raízes tendem para a **umidade** | unidade | 167 | 97 |
 | o nirvana **búdico** | lúdico | 173 | 101 |
-| a Terra a girar em torno do **Sol** | Som | 188 | 109 |
+| a Terra permanece a girar em torno do **Sol** | Som | 188 | 109 |
 | não haveria nenhum **nexo** | enxó | 191 | 111 |
 | leis que **regem** os fenômenos | negam | 199 | 116 |
 | **tomar** um pouco de barro | tornar | 200 | 117 |
 | **foram**, depois, compreendidos | forjam | 203 | 119 |
 | maior e **melhor** | maior e menor | 212 | 123 |
 
-As outras estão, com imagem, na pasta `prints`, ao lado deste relatório: 12 folhas com as palavras e 16 folhas com os trechos grandes que
-faltam.
+As outras estão, com imagem, na pasta `prints`, ao lado deste relatório: 12 folhas com as palavras e 16 folhas com os 47 trechos
+grandes que faltam (em dois deles, nas páginas 55 e 68 do livro, a frase não sumiu: ficou mais curta).
 
 <p style="page-break-before: always"></p>
 

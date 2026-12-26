@@ -7,7 +7,7 @@ casos.json: [{"arquivo","titulo","casos":[caso]}]; cada caso tem "titulo", "fras
   indices:  {"p":pagina,"k":[inicio,fim],"olhar" ou "barra":1}                   o mesmo, pelo numero da palavra (casos_todos.py)
   pedaco:   {"p":pagina,"r":[x0,y0,x1,y1],"c":[[x0,y0,x1,y1]]}                       fracoes da pagina; 'c' = circulos, tambem em fracoes
 So le os livros e o rascunho; grava so na pasta dos prints. Se uma frase nao for achada, ou for achada duas vezes, para com erro."""
-import json, os, re, sys, unicodedata
+import json, math, os, re, sys, unicodedata
 import fitz
 from PIL import Image, ImageDraw, ImageFont
 sys.stdout.reconfigure(encoding="utf-8")
@@ -33,6 +33,12 @@ def escrever(d, y, t, f, cor):
     """uma linha de texto; erro se ela passar da borda do print"""
     if 30 + d.textlength(t, font=f) > LARG - 20: raise SystemExit(f"nao cabe na largura: {t}")
     d.text((30, y), t, font=f, fill=cor)
+
+def desentorta(cx, g, tam):
+    """a caixa da palavra no lugar certo da imagem: o leitor do Windows da o lugar com a folha ja endireitada; aqui se desfaz esse giro"""
+    x, y, w, h = cx; dx, dy = x + w/2 - tam[0]/2, y + h/2 - tam[1]/2
+    X, Y = tam[0]/2 + dx*math.cos(g) - dy*math.sin(g), tam[1]/2 + dx*math.sin(g) + dy*math.cos(g)
+    return (X - w/2, Y - h/2, X + w/2, Y + h/2)
 
 def recorte(im, pal, c, quem):
     """o pedaco da pagina que mostra o caso, ja marcado e na largura do print. pal = [(caixa, palavra normalizada)]"""
@@ -61,8 +67,9 @@ def main(pdf, rasc, saida, casos):
     A = json.load(open(os.path.join(rasc, "dif.json"), encoding="utf-8"))["A"]; doc = fitz.open(pdf); os.makedirs(saida, exist_ok=True)
     def impresso(c):
         p = c["p"]; m = f"f{(p-14)//2:03d}" + ("d" if p % 2 else "e")
-        pal = [((a["cx"][0], a["cx"][1], a["cx"][0]+a["cx"][2], a["cx"][1]+a["cx"][3]), norma(a["t"])) for a in A if a["pg"] == p]
-        return recorte(Image.open(os.path.join(rasc, "met", m+".png")), pal, c, f"impresso p.{p}")
+        im = Image.open(os.path.join(rasc, "met", m+".png")); g = math.radians(float(open(os.path.join(rasc, "met", m+".ang")).read()))
+        pal = [(desentorta(a["cx"], g, im.size), norma(a["t"])) for a in A if a["pg"] == p]
+        return recorte(im, pal, c, f"impresso p.{p}")
     def digitado(c):
         g = doc[c["p"]-1]; x = g.get_pixmap(matrix=fitz.Matrix(Z, Z)); im = Image.frombytes("RGB", (x.width, x.height), x.samples)
         return recorte(im, [(tuple(v*Z for v in w[:4]), norma(w[4])) for w in g.get_text("words") if norma(w[4])], c, f"digitado p.{c['p']}")

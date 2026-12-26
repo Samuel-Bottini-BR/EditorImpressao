@@ -21,6 +21,8 @@ foreach ($f in Get-ChildItem $pasta -Filter *.png | Sort-Object Name) {
   $sb = New-Object Text.StringBuilder; $i = 0
   foreach ($l in $r.Lines) { foreach ($p in $l.Words) { $b = $p.BoundingRect; [void]$sb.AppendLine("$i`t$([int]$b.X)`t$([int]$b.Y)`t$([int]$b.Width)`t$([int]$b.Height)`t$($p.Text)") }; $i++ }
   [IO.File]::WriteAllText(($f.FullName -replace '\.png$','.tsv'), $sb.ToString(), (New-Object Text.UTF8Encoding $false))
+  $g = 0.0; if ($null -ne $r.TextAngle) { $g = [double]$r.TextAngle }   # a folha torta: o lugar das palavras vem endireitado por este angulo
+  [IO.File]::WriteAllText(($f.FullName -replace '\.png$','.ang'), $g.ToString([Globalization.CultureInfo]::InvariantCulture))
   $s.Dispose(); $n++
 }
 "lidas: $n"
