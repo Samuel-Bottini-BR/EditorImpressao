@@ -1,0 +1,25 @@
+== volta 1 antes normal 17:03
+{"jeito": "normal", "ir longe: meio": 12.870000000000001, "a pior": 14.31, "trocar filtro: meio": 2.295, "a pior ": 2.6, "a tela parada, no máximo (s)": 0.14, "memória pico/agora MB": [1646, 918], "ir": [9.01, 8.01, 8.67, 7.26, 14.22, 13.42, 14.08, 13.66, 12.52, 14.31, 13.22, 7.39], "trocar": [1.42, 1.48, 1.28, 2.33, 2.51, 2.5, 2.52, 2.31, 2.28, 2.6, 1.31, 1.25]}
+{"jeito": "normal", "trocar de livro (s, a tela esperando)": 3.27}
+== volta 1 agora normal 17:07
+{"jeito": "normal", "ir longe: meio": 6.99, "a pior": 8.48, "trocar filtro: meio": 1.34, "a pior ": 1.47, "a tela parada, no máximo (s)": 0.08, "memória pico/agora MB": [1624, 922], "ir": [7.83, 7.68, 8.48, 6.98, 7.45, 6.71, 7.2, 6.9, 6.0, 7.0, 6.47, 6.84], "trocar": [1.36, 1.24, 1.23, 1.45, 1.47, 1.33, 1.17, 1.35, 1.33, 1.36, 1.38, 1.31]}
+{"jeito": "normal", "trocar de livro (s, a tela esperando)": 3.3}
+== volta 1 agora sem_miniaturas 17:09
+{"jeito": "sem_miniaturas", "ir longe: meio": 7.915, "a pior": 9.17, "trocar filtro: meio": 1.395, "a pior ": 1.89, "a tela parada, no máximo (s)": 0.08, "memória pico/agora MB": [1644, 917], "ir": [7.94, 7.89, 8.39, 6.75, 7.82, 6.77, 6.69, 6.46, 8.96, 9.17, 9.02, 8.75], "trocar": [1.36, 1.34, 1.27, 1.37, 1.42, 1.14, 1.1, 1.7, 1.89, 1.51, 1.53, 1.83]}
+{"jeito": "sem_miniaturas", "trocar de livro (s, a tela esperando)": 3.4}
+== volta 1 agora sem_disco 17:12
+{"jeito": "sem_disco", "ir longe: meio": 7.595, "a pior": 10.78, "trocar filtro: meio": 1.45, "a pior ": 1.83, "a tela parada, no máximo (s)": 0.13, "memória pico/agora MB": [1617, 944], "ir": [10.08, 10.13, 10.78, 8.82, 9.62, 7.59, 7.6, 7.16, 6.6, 7.32, 6.65, 6.82], "trocar": [1.71, 1.76, 1.76, 1.73, 1.83, 1.32, 1.42, 1.34, 1.45, 1.45, 1.15, 1.38]}
+{"jeito": "sem_disco", "trocar de livro (s, a tela esperando)": 3.35}
+== volta 2 antes normal 17:14
+{"jeito": "normal", "ir longe: meio": 10.97, "a pior": 15.73, "trocar filtro: meio": 1.875, "a pior ": 2.7, "a tela parada, no máximo (s)": 0.14, "memória pico/agora MB": [1621, 932], "ir": [14.82, 15.03, 15.73, 14.23, 14.38, 13.55, 8.26, 6.6, 6.53, 7.61, 7.52, 8.39], "trocar": [2.48, 2.5, 2.7, 2.62, 2.6, 1.83, 1.31, 1.31, 1.9, 1.85, 1.21, 1.73]}
+{"jeito": "normal", "trocar de livro (s, a tela esperando)": 3.38}
+== volta 2 agora normal 17:18
+{"jeito": "normal", "ir longe: meio": 8.75, "a pior": 10.26, "trocar filtro: meio": 1.645, "a pior ": 1.98, "a tela parada, no máximo (s)": 0.09, "memória pico/agora MB": [1637, 937], "ir": [10.26, 9.97, 9.68, 8.76, 8.69, 8.81, 8.74, 8.55, 7.03, 8.88, 6.89, 7.08], "trocar": [1.86, 1.76, 1.51, 1.96, 1.63, 1.56, 1.66, 1.39, 1.98, 1.83, 1.42, 1.59]}
+{"jeito": "normal", "trocar de livro (s, a tela esperando)": 3.42}
+== volta 2 agora sem_miniaturas 17:20
+{"jeito": "sem_miniaturas", "ir longe: meio": 7.62, "a pior": 9.14, "trocar filtro: meio": 1.42, "a pior ": 1.59, "a tela parada, no máximo (s)": 0.08, "memória pico/agora MB": [1629, 866], "ir": [8.73, 8.22, 9.14, 7.22, 7.73, 7.97, 7.17, 7.09, 7.28, 7.97, 7.5, 7.51], "trocar": [1.39, 1.53, 1.48, 1.3, 1.42, 1.16, 1.15, 1.53, 1.59, 1.41, 1.45, 1.42]}
+{"jeito": "sem_miniaturas", "trocar de livro (s, a tela esperando)": 3.31}
+== volta 2 agora sem_disco 17:23
+{"jeito": "sem_disco", "ir longe: meio": 8.625, "a pior": 11.17, "trocar filtro: meio": 1.7, "a pior ": 2.12, "a tela parada, no máximo (s)": 0.1, "memória pico/agora MB": [1648, 981], "ir": [11.17, 10.54, 10.4, 8.66, 8.04, 7.12, 9.54, 9.29, 8.59, 8.03, 7.05, 8.49], "trocar": [1.82, 1.89, 1.66, 1.45, 1.38, 1.32, 1.74, 2.1, 2.12, 1.83, 1.26, 1.49]}
+{"jeito": "sem_disco", "trocar de livro (s, a tela esperando)": 3.34}
+FIM

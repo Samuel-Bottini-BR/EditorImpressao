@@ -72,7 +72,7 @@ caminhos. Era assim no programa de antes. A ordem só tira do pedido a tira do D
 **ACHADO 1 (de verdade, sem peça de mentira): a figurinha fica com a margem errada depois de dois Ctrl+Z seguidos.** Livro de folhas duplas,
 Automático com tudo ligado (também Margens iguais). Girar só a página 3, mudar a 2 de lugar, esperar, e dois Ctrl+Z: a página 3 da
 tira e de "Todas as páginas" fica com as margens mais estreitas que no PDF (20,76 tons, 30,7% dos pontos). Continua errada
-depois de ver outra página, de voltar a ela, e de trocar o filtro e voltar. O PDF e a página grande saem certos. Repetiu nas quatro
+depois de ver outra página, de voltar a ela, e de trocar o filtro e voltar. O PDF e a página grande saem certos. Repetiu nas cinco
 vezes que fiz esse caminho. Foto: `margens-desfazer.png`.
 
 - Não aconteceu com um giro e um Ctrl+Z, nem com dois giros e dois Ctrl+Z, nem num livro de folhas simples (`corrida.py`, seis
@@ -82,7 +82,7 @@ vezes que fiz esse caminho. Foto: `margens-desfazer.png`.
   descartado porque a chave já está na fila.
 - É parente do defeito já anotado das margens iguais na tela, mas esta causa é nova, do código das miniaturas desta parte. No programa de
   antes a miniatura era sempre a folha sem filtro (31 tons).
-- Não provado: se reabrir o livro conserta.
+- Reabrir o livro conserta (`corrida_duplas.py ... reabrir`: as oito páginas iguais ao PDF).
 
 ## Item 3: a página guardada no disco (máquina; programa `disco.py`, cada passo num processo novo, em cópias)
 
@@ -115,3 +115,70 @@ falhada, diferente do PDF; antes = desenhou de novo, igual ao PDF. Trocar o filt
 falha passageira por falta de memória já aconteceu de verdade no projeto (conserto de 21/10/2026, comentário em
 `core/detectar_regioes.py`), mas não se sabe se por este caminho. "Tirar o fundo" tem o mesmo desenho
 (`core/pipeline._sem_fundo_da_folha`: falhou, a folha sai como veio, e é guardada): lido, não rodado.
+
+## Item 4: o PDF igual, e nada mais lento (máquina)
+
+**PDF, antes x agora** (`pdf_igual.py`, resultados em `pdf/`): as seis páginas de teste, com os caminhos do item 2, e um livro inteiro,
+"Sobre a Consolação da Filosofia" (50 páginas: endireitar, cortar, limpar, gravuras, Mágico pro). No programa de agora, a guarda
+no disco estava cheia (4 a 24 páginas nas seis, 128 no livro). As 56 páginas saíram idênticas, ponto por ponto.
+A falha guardada do item 3 confirma o mesmo: com uma página errada no disco, o PDF saiu certo.
+
+**A medida do GitHub que vale (rodada 51965701478, antes e depois na mesma máquina): "igual (dentro do vai-e-vem)".**
+
+| medida | antes | agora |
+|---|---|---|
+| abrir o livro | 31,1 s | 31,1 s |
+| trocar de página | 6,96 s | 7,01 s |
+| Mágico pro, 10 páginas | 41,3 s | 41,7 s |
+| Preto e branco, 10 páginas | 21,8 s | 21,8 s |
+| memória no pico | 2.686 MB | 2.655 MB |
+
+Cada rodada do programa de agora levou cerca de 39 minutos, contra 32. É a página anterior sendo adiantada por trás, que a ordem
+pediu. O teste espera isso acabar antes de trocar, então não mede quem clica logo em seguida. Por isso medi também o clique.
+
+**O clique logo em seguida, no PC** (`clique.py`, `clique.txt`; duas voltas alternadas, livro de 199 folhas, Mágico pro em todas, com
+outro agente trabalhando no computador):
+
+| programa | ir a uma página longe, 1 s depois da anterior (meio das 12) | trocar o filtro nela | a tela parada, no máximo | memória no pico | trocar de livro |
+|---|---|---|---|---|---|
+| antes | 12,9 e 11,0 s | 2,3 e 1,9 s | 0,14 s | 1.646 e 1.621 MB | 3,3 e 3,4 s |
+| agora | 7,0 e 8,8 s | 1,3 e 1,6 s | 0,09 s | 1.624 e 1.637 MB | 3,3 e 3,4 s |
+| agora, sem as miniaturas | 7,9 e 7,6 s | 1,4 e 1,4 s | 0,08 s | 1.644 e 1.629 MB | 3,4 e 3,3 s |
+| agora, sem o disco | 7,6 e 8,6 s | 1,5 e 1,7 s | 0,13 s | 1.617 e 1.648 MB | 3,4 e 3,3 s |
+
+Não ficou mais lento, nem com a miniatura sendo feita por trás, nem com a gravação no disco. O programa de antes pareceu mais lento só
+porque o computador estava mais ocupado naquela hora (as 12 idas dele variaram de 6,5 a 15,7 s); não conto isso como melhora.
+
+**Rodada 51992895309:** as cinco partes dos testes, os botões e o porteiro passaram.
+
+## Item 5: os três testes trocados e o que está ao redor (máquina)
+
+Pus o defeito de propósito numa cópia do rascunho e rodei cada teste. Sem defeito, os três passam.
+
+| teste | antes protegia | agora protege | com o defeito |
+|---|---|---|---|
+| a página movida, no lado a lado, no antes/depois e na miniatura (`test_decisoes_9b2.py`, D-547) | a movida como no PDF; as outras, como vieram | a movida e as outras como no PDF | falha nos dois defeitos: "a miniatura ignora o mover" e "só a movida é pedida" |
+| a miniatura da movida depois de reabrir (`test_graves_d649_miniatura_igual_ao_pdf.py`) | o mesmo, depois de reabrir | o mesmo, com as outras também como no PDF | falha nos dois defeitos |
+| a grade desenha primeiro as de perto (`test_livro_aberto.py`) | as folhas em volta da página da vez primeiro | as folhas que estão na tela primeiro | falha nos dois defeitos: "do começo para a frente" e "o livro inteiro na ordem" |
+
+Nenhum dos três ficou mais fraco. No terceiro, nem o programa de antes nem o de agora rola a grade sozinho até a página da vez; por isso
+"o que está na tela" é o que importa para quem olha.
+
+**Testes ao redor, um arquivo por vez no PC:**
+
+| arquivo | resultado |
+|---|---|
+| `test_livro_aberto.py` | 14 passaram em 5.13s |
+| `test_miniaturas_novas.py` | 5 passaram em 3.02s |
+| `test_previa_composta.py` | 10 passaram em 4.88s |
+| `test_graves_d649_miniatura_igual_ao_pdf.py` | 2 passaram em 20.10s |
+| `test_decisoes_9b2.py` | 30 passaram em 69.42s (0:01:09) |
+| `test_motor_da_previa.py` | 8 passaram em 19.57s |
+| `test_motor_da_previa_na_tela.py` | 11 passaram em 43.94s |
+| `test_motor_da_previa_parte2.py` | 30 passaram em 297.93s (0:04:57) |
+| `test_tirar_fundo_no_programa.py` | 54 passaram em 17.63s |
+| `test_decisoes_desfazer_pagina.py` | 14 passaram em 24.09s |
+| `test_historico_depois_de_reabrir.py` | 11 passaram em 0.62s |
+| `test_converter_zonas_ao_abrir.py` | 14 passaram em 15.94s |
+
+Os outros: rodada 51992895309 do GitHub, todos passaram.

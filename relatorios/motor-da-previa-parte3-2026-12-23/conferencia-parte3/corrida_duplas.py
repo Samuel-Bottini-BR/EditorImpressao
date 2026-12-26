@@ -46,9 +46,15 @@ def conferir(nome):
 
 
 t.ir_para_pagina(2); conferir("0: depois do Automático")
-t._girar_so_a_pagina(90); viver(0.7); t.desfazer(); conferir("1: girar a página 3 e um Ctrl+Z, 0,7 s depois")
-t._girar_so_a_pagina(90); assentar(t, 900); t.desfazer(); conferir("2: girar, esperar tudo, um Ctrl+Z")
-t._girar_so_a_pagina(90); assentar(t, 900); t._girar_so_a_pagina(90); t.desfazer(); t.desfazer(); conferir("3: girar, esperar, girar, dois Ctrl+Z")
+if len(sys.argv) < 4:                                  # com "reabrir": só o caso 4, e depois reabre o livro
+    t._girar_so_a_pagina(90); viver(0.7); t.desfazer(); conferir("1: girar a página 3 e um Ctrl+Z, 0,7 s depois")
+    t._girar_so_a_pagina(90); assentar(t, 900); t.desfazer(); conferir("2: girar, esperar tudo, um Ctrl+Z")
+    t._girar_so_a_pagina(90); assentar(t, 900); t._girar_so_a_pagina(90); t.desfazer(); t.desfazer(); conferir("3: girar, esperar, girar, dois Ctrl+Z")
 t._girar_so_a_pagina(90); t._mover_da_tira(1, 5); assentar(t, 900); t.desfazer(); t.desfazer(); conferir("4: girar a 3, mudar a 2 de lugar, esperar, dois Ctrl+Z seguidos")
+if len(sys.argv) > 3:
+    fechar(j)
+    j = janela_com(sys.argv[1]); t = j.tela_conferir
+    print("reaberto, páginas:", len(t.projeto.paginas), flush=True)
+    t.ir_para_pagina(2); conferir("6: o livro reaberto"); fechar(j); raise SystemExit
 t._escolher_filtro("preto_e_branco"); assentar(t, 900); t._escolher_filtro(MAGICO_PRO); conferir("5: depois, trocar o filtro da página 3 e voltar")
 fechar(j)
