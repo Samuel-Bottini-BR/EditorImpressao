@@ -31,7 +31,7 @@ As da ordem continuada e a lista "caminho → função" que já está no ONDE-PA
 - `relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/parte3.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/parte3.html`
-- `relatorios/motor-da-previa-parte3-2026-12-23/parte3.pdf`
+- `novo:relatorios/motor-da-previa-parte3-2026-12-23/parte3.pdf`
 
 ## Não pode mexer
 1. **O programa e os testes.** Nenhuma linha. Se algo falhar, pare e avise.
@@ -155,3 +155,5 @@ Completa: depois desta ordem, um agente novo confere a terceira parte inteira, c
 ## Entrega
 O ONDE-PAREI com o formulário inteiro da terceira parte; o relatório `parte3` nos três formatos; os números das rodadas; "Perguntas
 para o Samuel" vazia. Commit "Item N do plano: ..." a cada item e push no ramo `motor-da-previa-parte3-continuacao3-2026-12-26`.
+
+**Pode:** 26/12/2026 — D-1171 — texto 1defcddac109 — selo 979de7a8c730

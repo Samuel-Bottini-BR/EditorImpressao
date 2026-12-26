@@ -11,3 +11,10 @@ cada agente revisor.
 | 24/12/2026 | Filosofia Concreta, tomo 2 | 212 | 374.932 | 281 | 20 min | 2 (cabeçalho mais baixo em 19 páginas curtas; texto mais alto em 23 aberturas de capítulo) | `.claude/worktrees/revisao-filosofia-concreta-2/relatorios/revisao-filosofia-concreta-2-2026-12-24/erros.md` |
 | 24/12/2026 | Aristóteles e as mutações (as duas versões: com o fio e com o fio tirado à mão) | 466 (233 + 233) | 487.052 | 358 | 43 min | 5 na versão com o fio, 4 na outra (4 pares de páginas repetidos do scan; fio em mais 14 páginas fora das 31 anotadas; texto que sobe com o fio em 4 páginas; cabeçalho 4 mm fora do lugar nas curtas e aberturas; página em branco 10 menor) | `.claude/worktrees/revisao-aristoteles-mutacoes/relatorios/revisao-aristoteles-mutacoes-2026-12-24/erros.md` |
 | 24/12/2026 | A sabedoria do ser e do nada (volumes I e II) | 407 (230 + 177) | 542.522 | 335 | 42 min | 4 em cada volume (brancas de outro tamanho; as duas páginas de frente em alturas diferentes; o texto sobe e desce de um par para outro; o risco da beirada em 84 páginas fora da lista) | `.claude/worktrees/revisao-sabedoria-ser-nada/relatorios/revisao-sabedoria-ser-nada-2026-12-24/erros.md` |
+| 26/12/2026 | Análise de temas sociais (volumes II e III) | 414 (215 + 199) | 115.498 (o número do aviso de fim; bem menor que os outros para 510 usos de ferramenta) | 510 | 26 min | 5, os mesmos nos dois (faixa preta deitada no pé; sombra da dobra, com 39 páginas fora da lista; páginas de outro tamanho; as duas de frente em alturas diferentes; texto mais para um lado) | `.claude/worktrees/revisao-temas-sociais/relatorios/revisao-temas-sociais-2026-12-26/erros.md` |
+
+Conferente de texto (não é revisor de página):
+
+| data | livro | páginas | tokens | ferramentas usadas | tempo | resultado | relatório |
+|---|---|---|---|---|---|---|---|
+| 26/12/2026 | Filosofias da afirmação e da negação (o digitado contra o impresso) | 228 com texto | 214.756 | 251 | 26 min | não é igual (81 páginas iguais, 147 com diferença) | `.claude/worktrees/conferencia-texto-filosofias/relatorios/conferencia-texto-filosofias-2026-12-26/texto-igual.md` |

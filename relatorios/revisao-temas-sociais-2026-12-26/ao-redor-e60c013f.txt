@@ -1,0 +1,56 @@
+# Testes afetados e o que está ao redor
+
+Versão: e60c013f1f61299dfc5133b9082b5a6aec3b00f4 (partida 991d31c8b3ef8138d35f2f9787b9e035e02b1816)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-temas-sociais-2026-12-26/ONDE-PAREI.md
+- relatorios/revisao-temas-sociais-2026-12-26/erros.html
+- relatorios/revisao-temas-sociais-2026-12-26/erros.md
+- relatorios/revisao-temas-sociais-2026-12-26/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-temas-sociais-2026-12-26/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-1-faixa-deitada-no-pe.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-2-risco-fora-da-lista.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-2-sombra-da-lombada.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-3-outro-tamanho.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-3-pagina-59.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-4-par-desalinhado-vol2-p152.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-4-par-desalinhado-vol3-p160.png
+- relatorios/revisao-temas-sociais-2026-12-26/prints/erro-5-texto-de-lado.png
+- relatorios/revisao-temas-sociais-2026-12-26/programas/bloco_de_texto.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/contato_do_editado.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/contato_do_original.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/copiar_para_rascunho.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/deslocamento.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/lado_a_lado.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/lugar_do_texto.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/medir_paginas.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/paginas_repetidas.py
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/bloco_de_texto.py::(no corpo do arquivo, linha 70)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/bloco_de_texto.py::main
+- relatorios/revisao-temas-sociais-2026-12-26/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/deslocamento.py::main
+- relatorios/revisao-temas-sociais-2026-12-26/programas/lado_a_lado.py::(no corpo do arquivo, linha 51)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/lado_a_lado.py::main
+- relatorios/revisao-temas-sociais-2026-12-26/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/medir_paginas.py::main
+- relatorios/revisao-temas-sociais-2026-12-26/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/paginas_repetidas.py::main
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::(no corpo do arquivo, linha 146)
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::ed
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::faixa
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::folha
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::lado
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::main
+- relatorios/revisao-temas-sociais-2026-12-26/programas/prints_temas.py::orig
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
