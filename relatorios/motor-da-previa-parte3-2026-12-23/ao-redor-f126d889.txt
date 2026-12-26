@@ -1,0 +1,226 @@
+# Testes afetados e o que está ao redor
+
+Versão: f126d8892f223fb9eab880c56a3aeda368d0af8d (partida 6a61eba268acc1dc87214a946b7bd1c3f49fdb99)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3.html
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3.md
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3.pdf
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/ao-redor.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-agora/numeros.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-agora/p12-escolher.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-agora/p12-pdf.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-agora/p13-escolher.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-agora/p13-pdf.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-antes/numeros.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-antes/p12-escolher.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-antes/p12-pdf.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-antes/p13-escolher.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-antes/p13-pdf.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso-do-samuel.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/clique.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/clique.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/comum.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida/4-p3-figurinha.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida/4-p3-pdf.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco/falha-pdf.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco/falha-tela.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/falha-guardada.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade-agora/branca-na-grade.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade-agora/dividir.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade-antes/branca-na-grade.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade-antes/dividir.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/gravar.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/margens-desfazer.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/montar_caso.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/montar_falha.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/montar_margens.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/01-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/02-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/03-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/04-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/05-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/06-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/07-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/08-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/09-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/10-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/11-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/12-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/13-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p1.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p2.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p3.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p4.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p5.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p6.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p7.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/14-p8.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas/numeros.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/notas.md
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/boecio-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/boecio-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/escola_p035-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/escola_p035-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/graduale_p221-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/graduale_p221-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/marial_p007-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/marial_p007-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/palatino_p066-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/palatino_p066-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/palatino_p067-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/palatino_p067-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/siebmacher_p009-agora.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf/siebmacher_p009-antes.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf_igual.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido/desfeito.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido/dividido.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido/mudado.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido/numeros.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido/rapido.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/relatorio-texto.txt
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/escola_p035.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/graduale_p221.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/marial_p007.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/numeros.json
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/palatino_p066.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/palatino_p067.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis/siebmacher_p009.png
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis_paginas.py
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/teste-parte3.txt
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py::(no corpo do arquivo, linha 13)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py::(no corpo do arquivo, linha 31)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py::(no corpo do arquivo, linha 38)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py::(no corpo do arquivo, linha 42)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py::(no corpo do arquivo, linha 43)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/caso_do_samuel.py::<lambda>
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/clique.py::(no corpo do arquivo, linha 31)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/clique.py::(no corpo do arquivo, linha 53)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/clique.py::(no corpo do arquivo, linha 58)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/clique.py::(no corpo do arquivo, linha 64)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/comum.py::assentar
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/comum.py::da_grade
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/comum.py::da_tira
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/comum.py::janela_com
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/comum.py::ok
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 14)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 58)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 59)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 62)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 63)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 64)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 65)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 66)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 67)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::(no corpo do arquivo, linha 68)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::acalmar
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida.py::conferir
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 13)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 48)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 50)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 51)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 52)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 53)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 56)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 58)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::(no corpo do arquivo, linha 59)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/corrida_duplas.py::conferir
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::(no corpo do arquivo, linha 17)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::(no corpo do arquivo, linha 60)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::(no corpo do arquivo, linha 64)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::(no corpo do arquivo, linha 67)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::(no corpo do arquivo, linha 70)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::(no corpo do arquivo, linha 71)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::composta
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito.py::foto
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 101)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 104)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 106)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 17)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 93)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 95)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::(no corpo do arquivo, linha 99)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::composta
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::foto
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/desfeito2.py::todas
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 134)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 136)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 139)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 162)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 165)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 166)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 175)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 182)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 183)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 185)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 189)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 193)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 195)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 203)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 205)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 208)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 213)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 215)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 217)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 218)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 227)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 32)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 81)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 85)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 87)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 88)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 90)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 93)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::(no corpo do arquivo, linha 99)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/disco.py::reabrir_e_medir
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 20)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 28)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 35)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 36)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 48)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 58)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 65)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 66)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 70)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/grade.py::(no corpo do arquivo, linha 74)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 14)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 50)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 59)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 63)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 66)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 69)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 71)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 74)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::(no corpo do arquivo, linha 77)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/mudancas.py::conferir
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf_igual.py::(no corpo do arquivo, linha 17)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/pdf_igual.py::(no corpo do arquivo, linha 45)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::(no corpo do arquivo, linha 41)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::(no corpo do arquivo, linha 49)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::(no corpo do arquivo, linha 52)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::(no corpo do arquivo, linha 64)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::(no corpo do arquivo, linha 68)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::(no corpo do arquivo, linha 70)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/rapido.py::tudo_igual
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis_paginas.py::(no corpo do arquivo, linha 24)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis_paginas.py::(no corpo do arquivo, linha 38)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis_paginas.py::(no corpo do arquivo, linha 43)
+- relatorios/motor-da-previa-parte3-2026-12-23/conferencia-parte3/seis_paginas.py::(no corpo do arquivo, linha 46)
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
