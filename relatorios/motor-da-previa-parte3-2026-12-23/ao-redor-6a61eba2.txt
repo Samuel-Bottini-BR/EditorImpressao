@@ -1,0 +1,19 @@
+# Testes afetados e o que está ao redor
+
+Versão: 6a61eba268acc1dc87214a946b7bd1c3f49fdb99 (partida 1fbe7a5ef94da5b57ef7d5afdef3bddea116261b)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3.html
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3.md
+- relatorios/motor-da-previa-parte3-2026-12-23/parte3.pdf
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- nenhum
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
