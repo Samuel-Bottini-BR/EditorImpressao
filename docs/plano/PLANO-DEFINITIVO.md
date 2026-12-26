@@ -1257,3 +1257,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 26/12/2026 | **Os livros em latim com a página minúscula esperam o conserto do programa (D-1180).** Ele: "sim a todas as 4 perguntas" | chat | Samuel |
 | 26/12/2026 | **Investigar a raiz da perda de qualidade antes de consertar; regra: o livro não pode sair pior do que entrou (D-1181).** Ele: "o livro não pode sair pior do que entrou no editor de impressão, tem que achar a causa, a raiz disso e ver se isso não está afetando outras coisas também." | chat | Samuel |
 | 26/12/2026 | **Aprovada a investigação da raiz da qualidade, aberta já como terceiro agente, só desta vez (D-1182).** Ele: "pode abrir uma concessão e começar a investigação." | chat | Samuel |
+| 26/12/2026 | **Aprovado o conserto à mão dos 10 volumes, sem esperar a investigação da qualidade (D-1183).** Ele: "não, pode fazer" | chat | Samuel |
