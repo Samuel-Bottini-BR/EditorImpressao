@@ -1,0 +1,57 @@
+# Testes afetados e o que está ao redor
+
+Versão: 3ef6126f5a1da95d621715a72639c338a3392ec5 (partida 991d31c8b3ef8138d35f2f9787b9e035e02b1816)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-oratoria-2026-12-26/ONDE-PAREI.md
+- relatorios/revisao-oratoria-2026-12-26/erros.html
+- relatorios/revisao-oratoria-2026-12-26/erros.md
+- relatorios/revisao-oratoria-2026-12-26/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-oratoria-2026-12-26/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-oratoria-2026-12-26/prints/do-scan-p217.png
+- relatorios/revisao-oratoria-2026-12-26/prints/erro-1-folha-repetida.png
+- relatorios/revisao-oratoria-2026-12-26/prints/erro-2-barra-deitada.png
+- relatorios/revisao-oratoria-2026-12-26/prints/erro-3-sombra-da-dobra.png
+- relatorios/revisao-oratoria-2026-12-26/prints/erro-4-alturas.png
+- relatorios/revisao-oratoria-2026-12-26/prints/erro-5-texto-na-dobra-p201.png
+- relatorios/revisao-oratoria-2026-12-26/programas/beiradas.py
+- relatorios/revisao-oratoria-2026-12-26/programas/bloco_de_texto.py
+- relatorios/revisao-oratoria-2026-12-26/programas/contato_do_editado.py
+- relatorios/revisao-oratoria-2026-12-26/programas/contato_do_original.py
+- relatorios/revisao-oratoria-2026-12-26/programas/copiar_para_rascunho.py
+- relatorios/revisao-oratoria-2026-12-26/programas/deslocamento.py
+- relatorios/revisao-oratoria-2026-12-26/programas/gravar.py
+- relatorios/revisao-oratoria-2026-12-26/programas/lado_a_lado.py
+- relatorios/revisao-oratoria-2026-12-26/programas/lugar_do_texto.py
+- relatorios/revisao-oratoria-2026-12-26/programas/medir_paginas.py
+- relatorios/revisao-oratoria-2026-12-26/programas/paginas_repetidas.py
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-oratoria-2026-12-26/programas/bloco_de_texto.py::(no corpo do arquivo, linha 70)
+- relatorios/revisao-oratoria-2026-12-26/programas/bloco_de_texto.py::main
+- relatorios/revisao-oratoria-2026-12-26/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-oratoria-2026-12-26/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-oratoria-2026-12-26/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-oratoria-2026-12-26/programas/deslocamento.py::main
+- relatorios/revisao-oratoria-2026-12-26/programas/lado_a_lado.py::(no corpo do arquivo, linha 57)
+- relatorios/revisao-oratoria-2026-12-26/programas/lado_a_lado.py::main
+- relatorios/revisao-oratoria-2026-12-26/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-oratoria-2026-12-26/programas/medir_paginas.py::main
+- relatorios/revisao-oratoria-2026-12-26/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-oratoria-2026-12-26/programas/paginas_repetidas.py::main
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::(no corpo do arquivo, linha 127)
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::ed
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::faixa
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::folha
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::lado
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::main
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::orig
+- relatorios/revisao-oratoria-2026-12-26/programas/prints_oratoria.py::par
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum

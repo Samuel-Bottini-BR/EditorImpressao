@@ -155,3 +155,5 @@ Curta: a gerente abre uma amostra dos prints e leva ao Samuel.
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos três formatos; as notas para a skill dos revisores;
 "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo
 `revisao-filosofia-crise-2026-12-26`.
+
+**Pode:** 26/12/2026 — D-1170 — texto 6278586d551d — selo 78db600ea7e8
