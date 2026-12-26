@@ -8,15 +8,24 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1: os dois volumes olhados inteiros (215 de 215 e 199 de 199).
+PRONTO PARA CONFERIR. Os três itens feitos: as 414 páginas olhadas (215 e 199), as notas e o relatório `erros`. São 5 erros, os
+mesmos nos dois volumes, em 85 páginas do volume II e 88 do III; nenhum perde texto.
 
 ## Plano (copiado da ordem)
 
-1. [andando] Olhar as 414 páginas (215 do volume II e 199 do volume III), cada uma ao lado da página do original; anotar cada
+1. [feito] Olhar as 414 páginas (215 do volume II e 199 do volume III), cada uma ao lado da página do original; anotar cada
    erro com print; ver se alguma página do original que é do livro ficou de fora. Commit a cada 50 páginas.
-2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
    formulário da entrega.
+
+## Arquivos que vou mexer
+
+- `relatorios/revisao-temas-sociais-2026-12-26/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-temas-sociais-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-temas-sociais-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-temas-sociais-2026-12-26/prints/`
+- `relatorios/revisao-temas-sociais-2026-12-26/programas/`
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -37,9 +46,104 @@ Item 1: os dois volumes olhados inteiros (215 de 215 e 199 de 199).
 - D-1111: "vamos deixar sem montar caderno então por enquanto"
 - D-1017: "qualquer duvida ele para e te avisa"
 
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um
+  revisor por livro (D-1162); deixar o risco nos livros de 150 pontos (D-1151). Estes dois volumes têm 300 pontos: o registro
+  estendeu a escolha a eles. Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem nos PDFs: só li. No livro como está hoje, quem imprimir vê: uma faixa preta de 12 cm no pé (ou no
+alto) das páginas que abrem capítulo, o risco preto da dobra em cerca de um quarto das páginas, 5 páginas de outro tamanho, e o
+texto que muda de altura e de lado entre páginas vizinhas. O texto está inteiro.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. No relatório, cada erro diz se é defeito, escolha ou do scan, e as causas não provadas
+estão ditas como dedução.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 414 páginas, cada uma ao lado da mesma página do scan; medi tamanho, risco e lugar do texto de todas; montei 8 prints;
+escrevi o relatório e as notas; no fim comparei com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-temas-sociais-2026-12-26/erros.md`, `.html`, `.pdf` (8 páginas, abre)
+- `relatorios/revisao-temas-sociais-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas)
+- `relatorios/revisao-temas-sociais-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-temas-sociais-2026-12-26/prints/`: `erro-1-faixa-deitada-no-pe.png`, `erro-2-sombra-da-lombada.png`, `erro-2-risco-fora-da-lista.png`,
+  `erro-3-outro-tamanho.png`, `erro-3-pagina-59.png`, `erro-4-par-desalinhado-vol2-p152.png`,
+  `erro-4-par-desalinhado-vol3-p160.png`, `erro-5-texto-de-lado.png`
+- **Só na cópia, sem commit** (ver Ressalvas): `relatorios/revisao-temas-sociais-2026-12-26/programas/`: `bloco_de_texto.py`, `contato_do_editado.py`, `contato_do_original.py`, `copiar_para_rascunho.py`, `deslocamento.py`, `lado_a_lado.py`, `lugar_do_texto.py`, `medir_paginas.py`, `paginas_repetidas.py`, `prints_temas.py`
+- Os `.pdf` também ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1170, D-1162 e D-1120: as 414 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: contei o risco e conferi a lista: faltam nela 21 páginas do volume II e 18 do III; ele não cobre letra que o scan já
+  não cobrisse (prova: print `erro-2-risco-fora-da-lista.png`).
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido pela edição; as letras falhadas são do scan. A p. 126 do volume II já vem coberta no scan.
+- D-1106: conferi o fim dos dois volumes e avisei que o volume I não está na planilha.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado: nenhum arquivo do programa mudou.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`
+- imagem de olhar (original ao lado do editado) → `lado_a_lado.py`
+- tamanho e risco → `medir_paginas.py`; altura do texto → `bloco_de_texto.py`, `deslocamento.py`; lado → `lugar_do_texto.py`
+- páginas repetidas → `paginas_repetidas.py`; prints → `prints_temas.py`; cópias dos PDFs → `copiar_para_rascunho.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho (erro 3), a altura (erro 4) e o lado (erro 5) do texto.
+- **Olho:** as 414 páginas, as faixas e os riscos (erros 1 e 2), a numeração, e cada print aberto antes de entrar.
+
+## Ressalvas
+
+- **Os programas ficaram sem commit.** O gancho de commit recusou os arquivos `.py`: a conferência dele não funciona na cópia
+  leve. Não pulei o gancho nem mudei a cópia. Eles estão só na pasta `programas/` desta cópia: não apagar a cópia antes de
+  guardá-los.
+- No volume III dois commits juntaram 70 e 66 páginas; a ordem pedia um a cada 50.
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- Os erros 4 e 5 vêm de medida. De olho, conferi os pares e as páginas dos prints. As causas deles são dedução: não refiz o livro.
+- O erro 5 (frente e verso) só pôde ser medido em 54 folhas do volume II e 58 do III.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Bug do gancho de commit: na cópia leve ele barra qualquer commit com `.py`: "não deu para conferir: o git recusou
+  `git checkout-index`", porque os arquivos fora da cópia estão marcados como ausentes (skip-worktree).
+- Bug novo do programa: a p. 59 do volume II, de texto, saiu maior e com a borda preta do scan em três lados.
+- Já conhecidos, confirmados aqui: páginas em branco de outro tamanho; as duas páginas de frente em alturas diferentes.
+- A investigar: o corte "seguindo o conteúdo" conta a borda preta do scan como conteúdo nas aberturas de capítulo, e isso pode
+  ser o que desalinha os pares (dedução).
+
 ## Perguntas para o Samuel
 
-(vazia)
+## Commit
+
+O commit "Item 3 do plano" deste ramo (o último). Item 1: o último é `fdb75541`. Item 2: o commit "Item 2 do plano".
 
 ## As páginas, uma linha cada
 
@@ -279,7 +383,7 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 - 3 folha de rosto: texto certo, carimbo como no scan; mancha do scan no canto de baixo à direita e tracinho de 2 cm no pé
 - 4 primeira edição e advertência: texto certo; ERRO risco deitado em cima
 - 5 índice: texto certo; ERRO risco deitado em cima
-- 6 branca: ERRO menor que as outras (14,3 x 22,2 cm em vez de 15,8 x 22,9)
+- 6 branca: ERRO menor que as outras (14,3 x 22,1 cm em vez de 15,8 x 22,9)
 - 7 (11) abertura: texto certo; ERRO risco deitado no pé, grosso, e risco em pé à esquerda
 - 8 (12): texto certo, endireitada; ERRO outra altura que a 9 (3 mm)
 - 9 (13): texto certo; ERRO risco em pé à esquerda, a página quase toda, com canto no pé
@@ -287,7 +391,7 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 - 11 (15): certa
 - 12 (16): texto certo; ERRO risco em pé à direita com canto no pé
 - 13 (17) curta: texto certo; ERRO a tarja preta da lombada ficou à esquerda, a página toda (21 cm, até 4 mm), com canto no pé
-- 14 branca: ERRO menor que as outras (14,3 x 22,2 cm)
+- 14 branca: ERRO menor que as outras (14,3 x 22,1 cm)
 - 15 (19) abertura: texto certo; ERRO risco em L, à esquerda e no pé
 - 16 (20): texto certo; ERRO risco deitado no pé
 - 17 (21): certa
@@ -471,5 +575,5 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 - 195 (199): certa; vinco do papel à esquerda já no scan
 - 196 (200) curta: certa; mancha e vinco do papel em cima à direita já no scan
 - 197 (201) abertura: certa
-- 198 (202): texto certo; mais para a direita que as outras (a conferir na medida de lado)
+- 198 (202): texto certo; ERRO texto mais perto da dobra (1,8 cm) que nas outras; na 194 são 3,5 cm
 - 199 (203) última: certa; o livro acaba aqui, com a frase terminada
