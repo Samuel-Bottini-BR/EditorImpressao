@@ -1,0 +1,759 @@
+{
+ "A10_300": {
+  "livro": "Artificium_siue_ars_breuis_D_Raymundi_Lullii_ad_absolendam_omnium.pdf",
+  "paginas": [
+   12,
+   16,
+   20,
+   24,
+   36,
+   40,
+   43,
+   50,
+   59,
+   66
+  ],
+  "filtro": "original",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 5.82,
+  "processar_s": 22.05,
+  "pico_mb": 216,
+  "bytes": 3749959,
+  "paginas_no_pdf": 10
+ },
+ "A10_600": {
+  "livro": "Artificium_siue_ars_breuis_D_Raymundi_Lullii_ad_absolendam_omnium.pdf",
+  "paginas": [
+   12,
+   16,
+   20,
+   24,
+   36,
+   40,
+   43,
+   50,
+   59,
+   66
+  ],
+  "filtro": "original",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 5.98,
+  "processar_s": 33.97,
+  "pico_mb": 408,
+  "bytes": 4916184,
+  "paginas_no_pdf": 10
+ },
+ "F5_300": {
+  "livro": "1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 2.pdf",
+  "paginas": [
+   30,
+   42,
+   54,
+   66,
+   78
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 3.48,
+  "processar_s": 17.07,
+  "pico_mb": 266,
+  "bytes": 665817,
+  "paginas_no_pdf": 10
+ },
+ "F5_600": {
+  "livro": "1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 2.pdf",
+  "paginas": [
+   30,
+   42,
+   54,
+   66,
+   78
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 3.32,
+  "processar_s": 37.96,
+  "pico_mb": 535,
+  "bytes": 837558,
+  "paginas_no_pdf": 10
+ },
+ "L10foto": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 3.11,
+  "processar_s": 20.28,
+  "pico_mb": 193,
+  "bytes": 5708813,
+  "paginas_no_pdf": 10
+ },
+ "L10hoje": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 2.49,
+  "processar_s": 14.59,
+  "pico_mb": 169,
+  "bytes": 2127563,
+  "paginas_no_pdf": 10
+ },
+ "L10real": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 4.2,
+  "analise_s": 7.9,
+  "processar_s": 55.81,
+  "pico_mb": 305,
+  "bytes": 20347686,
+  "paginas_no_pdf": 10
+ },
+ "Lpbfoto": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 2.25,
+  "processar_s": 15.2,
+  "pico_mb": 191,
+  "bytes": 564536,
+  "paginas_no_pdf": 10
+ },
+ "Lpbhoje": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.41,
+  "processar_s": 8.3,
+  "pico_mb": 164,
+  "bytes": 192894,
+  "paginas_no_pdf": 10
+ },
+ "Lpbreal": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 4.2,
+  "analise_s": 4.95,
+  "processar_s": 43.44,
+  "pico_mb": 358,
+  "bytes": 804355,
+  "paginas_no_pdf": 10
+ },
+ "Lpsfoto": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.52,
+  "processar_s": 14.12,
+  "pico_mb": 193,
+  "bytes": 563990,
+  "paginas_no_pdf": 10
+ },
+ "Lpshoje": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.58,
+  "processar_s": 8.66,
+  "pico_mb": 165,
+  "bytes": 192744,
+  "paginas_no_pdf": 10
+ },
+ "Lpsreal": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 4.2,
+  "analise_s": 5.08,
+  "processar_s": 44.85,
+  "pico_mb": 358,
+  "bytes": 804212,
+  "paginas_no_pdf": 10
+ },
+ "Lsmfoto": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.26,
+  "processar_s": 9.14,
+  "pico_mb": 192,
+  "bytes": 5348767,
+  "paginas_no_pdf": 10
+ },
+ "Lsmhoje": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.24,
+  "processar_s": 6.54,
+  "pico_mb": 171,
+  "bytes": 2019008,
+  "paginas_no_pdf": 10
+ },
+ "Lsmreal": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   2,
+   3,
+   35,
+   39,
+   40,
+   47,
+   75,
+   139,
+   151,
+   159
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 4.2,
+  "analise_s": 3.65,
+  "processar_s": 36.01,
+  "pico_mb": 304,
+  "bytes": 19992158,
+  "paginas_no_pdf": 10
+ },
+ "O10_300": {
+  "livro": "Obres doctrinalis - 3, 1906.pdf",
+  "paginas": [
+   60,
+   75,
+   88,
+   89,
+   90,
+   120,
+   145,
+   170,
+   199,
+   230
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 11.82,
+  "processar_s": 35.7,
+  "pico_mb": 348,
+  "bytes": 11005516,
+  "paginas_no_pdf": 10
+ },
+ "O10_500": {
+  "livro": "Obres doctrinalis - 3, 1906.pdf",
+  "paginas": [
+   60,
+   75,
+   88,
+   89,
+   90,
+   120,
+   145,
+   170,
+   199,
+   230
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 500,
+  "tamanho_vezes": 1.0,
+  "analise_s": 12.37,
+  "processar_s": 56.02,
+  "pico_mb": 463,
+  "bytes": 21453050,
+  "paginas_no_pdf": 10
+ },
+ "S5_300": {
+  "livro": "Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+  "paginas": [
+   30,
+   59,
+   70,
+   90,
+   150
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 3.52,
+  "processar_s": 24.04,
+  "pico_mb": 278,
+  "bytes": 532097,
+  "paginas_no_pdf": 10
+ },
+ "S5_342": {
+  "livro": "Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+  "paginas": [
+   30,
+   59,
+   70,
+   90,
+   150
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 342,
+  "tamanho_vezes": 1.0,
+  "analise_s": 2.9,
+  "processar_s": 19.41,
+  "pico_mb": 328,
+  "bytes": 665821,
+  "paginas_no_pdf": 10
+ },
+ "S5_600": {
+  "livro": "Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+  "paginas": [
+   30,
+   59,
+   70,
+   90,
+   150
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 2.65,
+  "processar_s": 50.83,
+  "pico_mb": 630,
+  "bytes": 1388099,
+  "paginas_no_pdf": 10
+ },
+ "V10_300": {
+  "livro": "Mário Ferreira dos Santos - Comentário aos Versos Áureos de Pitágoras.pdf",
+  "paginas": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "filtro": "original",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 3.34,
+  "processar_s": 26.3,
+  "pico_mb": 318,
+  "bytes": 5336252,
+  "paginas_no_pdf": 10
+ },
+ "arti300": {
+  "livro": "Artificium_siue_ars_breuis_D_Raymundi_Lullii_ad_absolendam_omnium.pdf",
+  "paginas": [
+   42,
+   43,
+   44
+  ],
+  "filtro": "original",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.8,
+  "processar_s": 5.28,
+  "pico_mb": 205,
+  "bytes": 1293177,
+  "paginas_no_pdf": 3
+ },
+ "arti600": {
+  "livro": "Artificium_siue_ars_breuis_D_Raymundi_Lullii_ad_absolendam_omnium.pdf",
+  "paginas": [
+   42,
+   43,
+   44
+  ],
+  "filtro": "original",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.84,
+  "processar_s": 19.14,
+  "pico_mb": 350,
+  "bytes": 1665618,
+  "paginas_no_pdf": 3
+ },
+ "codi300": {
+  "livro": "Liber qui Codicillus seu Vademecum inscribitur.pdf",
+  "paginas": [
+   40,
+   41,
+   42
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 2.19,
+  "processar_s": 31.4,
+  "pico_mb": 1041,
+  "bytes": 547566,
+  "paginas_no_pdf": 3
+ },
+ "codix025": {
+  "livro": "Liber qui Codicillus seu Vademecum inscribitur.pdf",
+  "paginas": [
+   40,
+   41,
+   42
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 0.25,
+  "analise_s": 0.55,
+  "processar_s": 4.54,
+  "pico_mb": 204,
+  "bytes": 128740,
+  "paginas_no_pdf": 3
+ },
+ "fc2300": {
+  "livro": "1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 2.pdf",
+  "paginas": [
+   54
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.77,
+  "processar_s": 3.92,
+  "pico_mb": 237,
+  "bytes": 121598,
+  "paginas_no_pdf": 2
+ },
+ "fc2600": {
+  "livro": "1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 2.pdf",
+  "paginas": [
+   54
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.7,
+  "processar_s": 7.41,
+  "pico_mb": 525,
+  "bytes": 147098,
+  "paginas_no_pdf": 2
+ },
+ "fc2orig": {
+  "livro": "1) Mário Ferreira dos Santos - Filosofia Concreta, vol. 2.pdf",
+  "paginas": [
+   54
+  ],
+  "filtro": "original",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.2,
+  "processar_s": 4.86,
+  "pico_mb": 215,
+  "bytes": 1169041,
+  "paginas_no_pdf": 2
+ },
+ "laud300": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   39,
+   40,
+   41
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.65,
+  "processar_s": 2.86,
+  "pico_mb": 169,
+  "bytes": 625185,
+  "paginas_no_pdf": 3
+ },
+ "laud600": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   39,
+   40,
+   41
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.42,
+  "processar_s": 4.13,
+  "pico_mb": 172,
+  "bytes": 1962749,
+  "paginas_no_pdf": 3
+ },
+ "laudx4": {
+  "livro": "De_laudibus_B_Mariae_Virginis_De_natali_pueri_Jesu_Liber_clericorum.pdf",
+  "paginas": [
+   39,
+   40,
+   41
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 4.2,
+  "analise_s": 1.19,
+  "processar_s": 10.21,
+  "pico_mb": 286,
+  "bytes": 7028247,
+  "paginas_no_pdf": 3
+ },
+ "obres300": {
+  "livro": "Obres doctrinalis - 3, 1906.pdf",
+  "paginas": [
+   88,
+   89,
+   90
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 6.29,
+  "processar_s": 20.45,
+  "pico_mb": 348,
+  "bytes": 3253256,
+  "paginas_no_pdf": 3
+ },
+ "obres500": {
+  "livro": "Obres doctrinalis - 3, 1906.pdf",
+  "paginas": [
+   88,
+   89,
+   90
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 500,
+  "tamanho_vezes": 1.0,
+  "analise_s": 5.62,
+  "processar_s": 24.3,
+  "pico_mb": 462,
+  "bytes": 6113399,
+  "paginas_no_pdf": 3
+ },
+ "obres600": {
+  "livro": "Obres doctrinalis - 3, 1906.pdf",
+  "paginas": [
+   88,
+   89,
+   90
+  ],
+  "filtro": "tirar_fundo",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 5.33,
+  "processar_s": 26.62,
+  "pico_mb": 540,
+  "bytes": 10784147,
+  "paginas_no_pdf": 3
+ },
+ "rhet300": {
+  "livro": "Rhetorica Christiana -  Fray Diego Valadés.pdf",
+  "paginas": [
+   249
+  ],
+  "filtro": "magico_pro",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.87,
+  "processar_s": 8.7,
+  "pico_mb": 461,
+  "bytes": 6121292,
+  "paginas_no_pdf": 1
+ },
+ "rhet400": {
+  "livro": "Rhetorica Christiana -  Fray Diego Valadés.pdf",
+  "paginas": [
+   249
+  ],
+  "filtro": "magico_pro",
+  "ppp": 400,
+  "tamanho_vezes": 1.0,
+  "analise_s": 1.0,
+  "processar_s": 13.36,
+  "pico_mb": 707,
+  "bytes": 9733405,
+  "paginas_no_pdf": 1
+ },
+ "sab300": {
+  "livro": "Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+  "paginas": [
+   59
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 300,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.54,
+  "processar_s": 3.77,
+  "pico_mb": 270,
+  "bytes": 118819,
+  "paginas_no_pdf": 2
+ },
+ "sab342": {
+  "livro": "Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+  "paginas": [
+   59
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 342,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.59,
+  "processar_s": 6.9,
+  "pico_mb": 305,
+  "bytes": 143069,
+  "paginas_no_pdf": 2
+ },
+ "sab600": {
+  "livro": "Mario Ferreira dos Santos - A Sabedoria do Ser e do Nada - Volumes I, II.pdf",
+  "paginas": [
+   59
+  ],
+  "filtro": "preto_e_branco",
+  "ppp": 600,
+  "tamanho_vezes": 1.0,
+  "analise_s": 0.58,
+  "processar_s": 11.61,
+  "pico_mb": 587,
+  "bytes": 312783,
+  "paginas_no_pdf": 2
+ },
+ "texto_copiado (versos aureos, 10 p.)": {
+  "processar_s": 0.03,
+  "bytes": 50000
+ }
+}

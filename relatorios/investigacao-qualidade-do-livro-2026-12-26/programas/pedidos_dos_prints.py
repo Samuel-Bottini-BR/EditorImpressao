@@ -98,6 +98,15 @@ P = {
   "faixas": [faixa("O PDF PRONTO DO LIVRO", "azul", "{L} pontos, só preto e branco.", PMF + "Filosofia Concreta/Filosofia Concreta - tomo 2.pdf", 107),
              faixa("COMO SAI HOJE: \"Imprimir como imagem\" ligado", "laranja", "{L} pontos, desenhados de novo: o contorno da letra vira cinza.", T / "mont/como_imagem.pdf", 1),
              faixa("COM \"Imprimir como imagem\" desligado (já existe)", "verde", "{L} pontos: a página entra na folha sem ser desenhada de novo.", T / "mont/sem_imagem.pdf", 1, ppp=PPP_SEM, vezes=4)]},
+ "11-as-solucoes-de-laudibus": {
+  "titulo": "De laudibus: as soluções na mesma linha (simulação)",
+  "linha": "De laudibus B. Mariae Virginis, de Raimundo Lúlio, página 39. Caminho: Tirar o fundo, Endireitar, corte seguindo o conteúdo, Margens iguais. Páginas feitas numa cópia.",
+  "altura_do_livro_cm": 21, "supondo": True, "ref": {"pdf": LAU, "pagina": 39}, "perto": [0.18, 0.288, 0.50, 0.345], "papel": [0.10, 0.28, 0.90, 0.40],
+  "marcas": [],
+  "faixas": [faixa("O QUE ENTROU", "azul", "A foto do livro: {L} pontos de largura.", LAU, 39),
+             faixa("COMO SAI HOJE", "laranja", "{L} pontos. A página sai com 6,1 × 6,5 cm.", T / "laud300/saida.pdf", 1),
+             faixa("SIMULAÇÃO: nunca menos pontos que a foto", "verde", "{L} pontos: a letra volta. A página continua saindo com 6,1 × 6,5 cm.", T / "laud600/saida.pdf", 1),
+             faixa("SIMULAÇÃO: com o tamanho de um livro", "verde", "{L} pontos: a letra volta, e a página sai com 18,6 × 23,5 cm.", T / "laudx4/saida.pdf", 1)]},
 }
 if __name__ == "__main__":
     for n in sys.argv[1:] or P:

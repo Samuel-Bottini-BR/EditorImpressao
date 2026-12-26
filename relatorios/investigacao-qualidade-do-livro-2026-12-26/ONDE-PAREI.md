@@ -9,7 +9,7 @@ Ordem: `relatorios/investigacao-qualidade-do-livro-2026-12-26/ORDEM.md` (na past
 2. [x] Quando acontece, e em quantos livros.
 3. [x] A perda, vista.
 4. [x] O que mais a mesma causa afeta.
-5. [ ] As soluções.
+5. [x] As soluções.
 6. [ ] O relatório `raiz-da-qualidade` nos três formatos e a entrega.
 
 ## Arquivos que vou mexer
@@ -178,3 +178,60 @@ usa **1041 MB de memória contra 204**, leva **31 s contra 4,5 s**, e faz 4 veze
 **Dois remendos antigos da mesma raiz** (lido no código): `detectar_regioes._dpi_declarado_a_dll` (gravura) e
 `pontinhos_scantailor.dpi_para_os_pontinhos` já desconfiam do tamanho declarado, cada um por sua conta, desde o Marial e o Livro de Horas. O
 resto do programa continua acreditando nele.
+
+### Item 5 — As soluções
+
+**Como os outros fazem**
+
+| programa | licença | o que faz | de onde li |
+|---|---|---|---|
+| ScanTailor Advanced | GPL-3.0 (pode entrar no nosso; obriga código aberto) | não acredita no tamanho do arquivo: recusa foto com menos de 150 pontos por polegada, ou página com mais de 50 cm, e **pede à pessoa que corrija** ("Fix DPI"). A página sai em **600** de fábrica. Não pega o tamanho pequeno demais | lido no código: `src/core/ImageMetadata.cpp`, `src/app/FixDpiDialog.cpp`, `src/core/DefaultParams.cpp` |
+| Internet Archive (archive-pdf-tools) | AGPL-3.0 (idem, mais exigente: vale também para uso por rede) | **não refaz a foto**: a página do PDF tem os pontos da foto, e o tamanho em cm sai de pontos ÷ pontos por polegada (informado por fora, ou adivinhado supondo uma A4). Só diminui se pedirem | lido no código: `internetarchivepdf/recode.py`, `bin/recode_pdf` |
+| OCRmyPDF | MPL-2.0 (pode entrar; mudança no arquivo dele fica aberta) | quando precisa refazer a página, usa **o maior** entre os pontos da foto, 400 (se há texto digitado) e o que a pessoa pediu: nunca menos que a foto | lido no código: `src/ocrmypdf/_pipeline.py`, `get_page_square_dpi` |
+| Acrobat | fechado | tem um modo que guarda a foto como veio ("Searchable Image (Exact)") e outro que refaz e pode diminuir | **não confirmado**: a página oficial recusou a leitura; só fontes secundárias (fórum da Adobe, blog, WPS) |
+
+Nos três que li, os pontos saem da foto ou de um número mais alto que o nosso. Nenhum faz a página só com "tamanho declarado × 300". Só
+li, não rodei esses programas. Links: github.com/ScanTailor-Advanced/scantailor-advanced · github.com/internetarchive/archive-pdf-tools ·
+github.com/ocrmypdf/OCRmyPDF (lidos em 26/12/2026). As regras são curtas: dá para escrever no nosso sem copiar código e sem instalar nada,
+e por isso rodam igual no PC e no notebook do Kaique (dedução; o notebook não foi medido).
+
+**Medido em 10 páginas** (`provas/tempos-das-solucoes.json`; tempo de processar, sem a análise; uma medida de cada, com outros agentes
+no PC):
+
+| livro (10 páginas) | jeito | processar | memória | PDF |
+|---|---|---|---|---|
+| De laudibus | hoje | 14,6 s | 169 MB | 2,1 MB |
+| | pontos da foto (600) | 20,3 s (1,4 vez) | 193 MB | 5,7 MB |
+| | tamanho de livro (20 × 28 cm) | 55,8 s (3,8 vezes) | 305 MB | 20,4 MB |
+| Obres vol. 3 | hoje | 35,7 s | 348 MB | 11,0 MB |
+| | pontos da foto (500) | 56,0 s (1,6 vez) | 463 MB | 21,5 MB |
+| Artificium | hoje | 22,1 s | 216 MB | 3,7 MB |
+| | pontos da foto (600) | 34,0 s (1,5 vez) | 408 MB | 4,9 MB |
+| A sabedoria do ser e do nada | hoje | 24,0 s | 278 MB | 0,5 MB |
+| | pontos da foto (342) | 19,4 s (dentro do vai e vem) | 328 MB | 0,7 MB |
+| | 600 em tudo | 50,8 s (2,1 vezes) | 630 MB | 1,4 MB |
+| Filosofia Concreta 1 a 3 (foto de 212) | hoje = pontos da foto (não muda) | 17,1 s | 266 MB | 0,7 MB |
+| | 600 em tudo | 38,0 s (2,2 vezes) | 535 MB | 0,8 MB |
+| Versos Áureos (texto digitado) | hoje | 26,3 s | 318 MB | 5,3 MB |
+| | página copiada como está, com margem por fora | menos de 1 s | não medido | 0,05 MB |
+
+**As soluções**
+
+| solução | resolve a raiz? | livros de tamanho certo | para o Kaique | risco para o já testado |
+|---|---|---|---|---|
+| 1. **Tamanho de livro de verdade** no programa (print `11`, `10`, `08`) | metade dela: os 17 livros de tamanho inventado (tipos 1 e 5), com margens, papel e avisos. Os 94 de tamanho certo com foto de mais de 300 continuam perdendo | nada muda | ao abrir um arquivo de tamanho suspeito, o programa mostra e **pergunta a altura do livro**. Adivinhar sozinho erra (item 2) | pequeno: só age nos arquivos que a pessoa corrigir. O De laudibus fica 3,8 vezes mais lento, igual a qualquer livro do mesmo tamanho |
+| 2. **Nunca menos pontos que a foto** (prints `11`, `01`, `02`, `03`, `06`) | metade dela: a perda de pontos dos 104. As margens e o tamanho dos inventados continuam errados | o livro com foto de até 300 não muda; o de mais de 300 sai com todos os pontos | nada para clicar; espera 1,4 a 1,6 vez mais nesses livros | **médio**: o PDF de quatro ou cinco livros de teste muda, e os filtros foram acertados olhando 300. Na Rhetorica a 400, o Mágico pro deixa um contorno branco mais forte em volta dos traços (print `06`). Na Sabedoria, com 342, a letra não engrossa (1,03; hoje 1,04) |
+| 3. **Corrigir o tamanho numa cópia do arquivo**, sem mexer no programa (é exatamente a simulação do print `11`) | não: contorna os 17 inventados, livro a livro | nada muda | quem edita precisa saber e corrigir antes; se esquecer, sai borrado | nenhum no programa. Usar para os outros 94 seria mentir o tamanho: remendo |
+| 4. **1 + 2 juntas** | **sim, a raiz inteira**: pontos da foto e centímetros do livro | como na 2 | como na 1 e na 2 | como na 2 |
+| 5. **600 em tudo**, como o ScanTailor (prints `04`, `07`) | só a perda de pontos | **muda todos**, mesmo os que não perdem | tudo 2 vezes mais lento e com 2 vezes a memória | grande: muda o PDF de todos os livros testados; engrossa a Sabedoria (1,15). Conserta a letra grossa da Filosofia Concreta (1,01) |
+| 6. **Não refazer a foto** (Internet Archive) | sim, nas páginas que não precisam de conserto | muda como o PDF é gravado | nada para clicar | grande, e obra maior: endireitar e filtrar sempre refazem a página. Sem simulação: o resultado seria a própria foto (faixa azul dos prints) |
+
+**Como a 4 entraria sem estragar o já testado (proposta, D-605):** um lugar só decide os pontos da página (hoje o 300 é pedido em uns 40
+pontos de `core/pipeline.py` e em mais quatro arquivos); o livro já começado guarda a regra antiga e sai igual, ponto por ponto, como foi
+feito quando o Endireitar passou para antes do Cortar; só o livro novo com foto de mais de 300, ou com o tamanho corrigido, muda. Os dois
+remendos antigos (gravura e pontinhos) passam a usar o mesmo tamanho. O "Imprimir como imagem" e a impressora, hoje presos em 300, têm de
+acompanhar, senão a perda só muda de lugar. O teto de memória continua.
+
+**O que nenhuma dessas conserta, e fica para um estudo à parte:** a letra grossa do Preto e branco nos livros do Mário com foto de 212 (a
+única simulação que consertou foi a 600, que piora a Sabedoria; sem filtro, "Original", engrossa 11% em vez de 28% e já existe hoje); e
+o texto digitado, que devia ser copiado como está.
