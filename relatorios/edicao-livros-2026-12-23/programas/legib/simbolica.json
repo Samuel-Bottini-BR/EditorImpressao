@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "simbolica-1",
+  "livro": "Tratado de simbólica",
+  "oque": "o índice",
+  "orig": "livros/simbolica.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/simbolica-conteudo2.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 2, à direita",
+  "zoom_orig": [
+   0.55,
+   0.1,
+   0.975,
+   0.6
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "simbolica-2",
+  "livro": "Tratado de simbólica",
+  "oque": "figura (o homem no pentagrama)",
+  "orig": "livros/simbolica.pdf",
+  "pag_orig": 84,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/simbolica-conteudo2.pdf",
+  "pag_final": 165,
+  "onde_orig": "folha 84, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "simbolica-3",
+  "livro": "Tratado de simbólica",
+  "oque": "nota de rodapé, letra pequena e fraca",
+  "orig": "livros/simbolica.pdf",
+  "pag_orig": 70,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/simbolica-conteudo2.pdf",
+  "pag_final": 139,
+  "onde_orig": "folha 70, à direita",
+  "zoom_orig": [
+   0.55,
+   0.4,
+   0.975,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "simbolica-4",
+  "livro": "Tratado de simbólica",
+  "oque": "o fim das linhas apagado já no xerox",
+  "orig": "livros/simbolica.pdf",
+  "pag_orig": 71,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/simbolica-conteudo2.pdf",
+  "pag_final": 141,
+  "onde_orig": "folha 71, à direita",
+  "zoom_orig": [
+   0.55,
+   0.05,
+   0.975,
+   0.5
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "simbolica-5",
+  "livro": "Tratado de simbólica",
+  "oque": "figura e texto",
+  "orig": "livros/simbolica.pdf",
+  "pag_orig": 89,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/simbolica-conteudo2.pdf",
+  "pag_final": 174,
+  "onde_orig": "folha 89, à esquerda",
+  "zoom_orig": [
+   0.05,
+   0.4,
+   0.475,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "simbolica-6",
+  "livro": "Tratado de simbólica",
+  "oque": "página cortada à mão",
+  "orig": "livros/simbolica.pdf",
+  "pag_orig": 77,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/simbolica-conteudo2.pdf",
+  "pag_final": 150,
+  "onde_orig": "folha 77, à esquerda",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.49,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]

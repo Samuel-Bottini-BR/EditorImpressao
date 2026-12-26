@@ -47,7 +47,8 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 - [x] Tratado de economia I (MFS-081 = 084): gravado, 223 páginas, 3 à mão.
 - **Achado para a gerente:** no Métodos lógicos II (MFS-048 = 050) o exemplar traz as p. 64 a 80 duas vezes e **não traz as p. 81 a 96** (diário).
 - [x] Tratado de economia II (MFS-080 = 082): gravado, 221 páginas, 9 à mão.
-- [ ] Tratado de simbólica (MFS-083 = 088): aberto no programa.
+- [x] Tratado de simbólica (MFS-083 = 088): gravado, 253 páginas, 4 à mão.
+- [ ] Páginas várias (MFS-071): começando.
 - [x] Psicologia (MFS-069 = 070): gravado (284 páginas), seguindo o conteúdo e 21 páginas à mão. **Para a gerente:** o PDF de origem
   tem 3 comentários de um leitor (seta em cima do número da p. 58); editei de uma cópia de trabalho sem eles (diário).
 

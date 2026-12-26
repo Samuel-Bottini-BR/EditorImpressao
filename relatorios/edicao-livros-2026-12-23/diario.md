@@ -724,3 +724,21 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Fica como está:** 80 e 150 com a letra torcida no próprio xerox (a folha andou na hora da cópia); carimbo na 94.
 - **Lado a lado:** `prints/legibilidade-economia-2-1.png` a `-6.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Tratado de economia\Volume II\` (221 páginas), 2 linhas no registro e nas colunas.
+
+### Item 3 — Tratado de simbólica (MFS-083 = MFS-088), D comum, 128 folhas, com figuras a traço
+
+- **Olhei antes:** 2ª edição, novembro de 1959. **A folha de rosto completa não está no scan**: começa numa página só com o título.
+  O resto está completo (até a p. 257 impressa); número impresso = página do PDF + 4. Tiradas a metade em branco da folha 1 e a folha
+  72, repetida da 73 e com um papel em cima do texto. Filtro comparado na p. 60: Preto e branco (a letra do xerox é fraca; ele a firma).
+- **Os três jeitos de cortar** (253 páginas): de sempre, risco preto em 128; sem corte, 172; seguindo o conteúdo, só pedaços.
+  **Escolhido: seguindo o conteúdo, com 4 páginas à mão** (31, 143, 150 e 178). Depois disso, nenhum risco da lombada.
+- **Olhei todos os avisos do "Para revisar"** (inclinação em 31 páginas e "as contas discordam" na 97 do programa): todas certas.
+- **Conferido:** as 253 páginas na folha de contato, nos dois PDFs; faltas abertas (só sombra, borda e letras da página vizinha);
+  figuras inteiras; nenhum fim de linha cortado; nenhuma repetida; numeração sem buraco.
+- **Defeito do programa (o já conhecido das "Margens iguais", aqui mais forte):** 18 páginas, quase todas de fim de capítulo, saíram
+  com o cabeçalho 2 a 3 cm mais baixo que o da página de frente (8, 34, 41, 50, 58, 64, 91, 116, 159, 167, 180, 184, 189, 206, 234,
+  239, 244, 252). Cliques: Automático, corte "seguindo o conteúdo", "Margens iguais" 10/5/10/5, "onde estava na página". Nada se
+  perde. Print: `prints/altura-simbolica-p58-59.png` (em cada par, o livro e o PDF). Não consertei à mão (regra da skill, versão 3).
+- **Fica como está:** risquinho de 1,5 cm no alto da p. 2, do próprio xerox; fim das linhas fraco no xerox nas p. 139 e 141.
+- **Lado a lado:** `prints/legibilidade-simbolica-1.png` a `-6.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Tratado de simbólica\` (253 páginas), 2 linhas no registro e nas colunas.
