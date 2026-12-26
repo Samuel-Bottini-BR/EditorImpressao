@@ -29,6 +29,8 @@ for v in sys.argv[3:]:
     faixas.append(fx)
 W = max(sum(f.width + 16 for f in faixas), 900)
 tela = Image.new("RGB", (W, ALT + 130), "white")
+while F1.getlength(sys.argv[2]) > W - 20 and F1.size > 14:      # o título inteiro cabe na largura
+    F1 = ImageFont.truetype("arialbd.ttf", F1.size - 1)
 ImageDraw.Draw(tela).text((10, 12), sys.argv[2], font=F1, fill="black")
 x = 0
 for f in faixas:

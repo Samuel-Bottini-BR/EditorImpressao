@@ -16,5 +16,6 @@ for i in range(0, len(v), 5):
     for k, m in enumerate(lados):
         novo = f[k] if m == "f" else a[n]["alvo"][k] + int(m)
         a[n]["alvo"][k] = min(max(novo, f[k % 2]), f[2 + k % 2])
+    a[n]["fio_dentro_do_alvo"] = False      # acertei olhando: o aviso do cálculo não vale mais (senão o p44 não arrasta)
     print(n, a[n]["alvo"], "folha", f)
 arq.write_text(json.dumps(a, indent=0), encoding="utf-8")

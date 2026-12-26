@@ -589,3 +589,36 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Nos dois livros já gravados, medido depois:** Noologia geral, nenhum par fora de altura; O problema social, 3 páginas (5, 6 e 25) com
   5 a 7 mm. Não regravei: arquivo pronto no destino não se substitui.
 - **Gravado** em `Mário Ferreira dos Santos\O homem perante o infinito\` (249 páginas), 1 linha no registro e nas colunas.
+### Item 3 — Práticas de oratória (MFS-068), D comum, 115 folhas
+
+- **Olhei antes:** volume único; 3ª edição, fevereiro de 1961 (1ª em agosto de 1957, 2ª em outubro de 1959). Completo no scan, da
+  meia folha de rosto (p. 3 impressa) às "Livros aconselháveis" (p. 230) e ao colofão. Tirada a metade vazia da folha 1; em branco
+  3, 9, 13, 61, 103, 135 e 147. Filtro comparado de perto na p. 40: Preto e branco.
+- **Os três jeitos de cortar** (229 páginas em todos): de sempre, risco preto em 112 páginas; sem corte, 173; seguindo o conteúdo, 22.
+  **Escolhido: seguindo o conteúdo**, e 42 páginas acertadas à mão (sombra da borda e páginas curtas fora do lugar).
+- **O que aprendi:** pôr à mão também a página que manda no tamanho do livro (a p. 99, por causa do carimbo no pé) encolheu o
+  livro todo e deixou o cabeçalho a 7 mm da borda. Voltei essa página ao automático: 17 mm em cima, 23 mm no pé.
+- **Erro meu, achado antes de gravar:** na p. 139 (141 impressa) o corte à mão **comeu o fim de 20 linhas** ("tribuní-" sem o hífen,
+  "considerando" sem o "o"). O xerox é falhado, e a minha conta do corte justo não viu a letra fraca. A medida de perdas
+  aceitou (há tinta a 1 mm); quem mostrou foi o print lado a lado. **É erro meu no corte à mão, não do programa.** Fiz
+  `letra_cortada.py`, que confere o fim de cada linha contra o original, e rodei nos 4 livros já feitos nesta continuação e na
+  Filosofia da crise: nenhuma outra página (a p. 5 do Problema social é falso alarme, o índice; abri).
+- **Fica como está:** carimbos e riscos da biblioteca nas p. 1, 3, 4 e 99 (na 99 cobrem a palavra "separados." no próprio
+  original); letra falhada no próprio xerox (114, 130, 138, 139 e outras); a p. 220 torcida no xerox.
+
+### Item 3 — Psicologia (MFS-069 = MFS-070), D comum, 143 folhas
+
+- **Olhei antes:** volume III da Enciclopédia de Ciências Filosóficas e Sociais; 2ª edição, abril de 1956 (1ª em agosto de 1953).
+  Completo, da meia folha de rosto à p. 286 (o índice acaba na 285). Tiradas a metade vazia da folha 1 e a da 143; em branco 19, 27,
+  85, 105, 157, 163, 173, 185, 205 e 233. Filtro comparado de perto na p. 144: Preto e branco.
+- **O PDF de origem tem 3 comentários de um leitor** (bilhete amarelo nas folhas 13 e 18; seta vermelha na 29, em cima do número 58). O
+  programa desenha a página com eles, e viram desenho preto no papel (`prints/psicologia-comentarios-do-leitor.png`). Não são do
+  livro. Fiz outra cópia de trabalho sem os comentários (`programas/tirar_notas.py`; as imagens das páginas ficam iguais, byte a
+  byte) e editei essa: `livros/psicologia-sem-notas.pdf`. O original não mudou. Só este livro, dos 17 copiados, tem comentários.
+  **Ideia para o programa:** avisar quando o PDF traz comentários e perguntar se quer imprimir com eles.
+- **Os três jeitos de cortar** (285 páginas): de sempre, risco preto em 121; sem corte, 167; **seguindo o conteúdo, nenhum. Escolhido.**
+- **Defeito do programa (já conhecido, outro caso):** o corte seguindo o conteúdo **apagou "TEMA I"** do alto da p. 9 (11 do livro);
+  aqui o aviso "Corte deixou algo de fora" apontou a página. Print: `prints/defeito-psicologia-tema-1.png`. Acertada à mão.
+- **Efeito de uma escolha:** 20 páginas curtas saíam até 3,7 cm mais baixas que a de frente; acertadas à mão. Em 12 páginas com o
+  numerinho do caderno no pé (2, 3, 6...) o cabeçalho fica 8 mm mais alto que o da página de frente: tentei acertar à mão, e o livro
+  todo desalinhou; voltei essas ao automático, com o numerinho inteiro.

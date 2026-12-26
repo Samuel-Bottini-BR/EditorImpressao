@@ -29,3 +29,6 @@ if med:
 else:
     escreva("nada medido ainda")
 escreva("sem medida: " + ",".join(str(x[0]) for x in linhas if not x[1]))
+# para o nivelar_alvos.py: a altura do conteúdo de cada página (mm); quem tem corte à mão não entra na conta do livro
+import json
+(RASCUNHO / "justo/conteudos.json").write_text(json.dumps({str(n): [l, a] for n, l, a in linhas if l}), encoding="utf-8")

@@ -17,8 +17,13 @@ else
   V=${4:-conteudo}
   if [ "$5" != so-medir ]; then $PY $P/rodar.py continuar "$3" $V > saida_edicao3b/continuar-$3.log
   if grep -q "PAREI" saida_edicao3b/continuar-$3.log; then grep "PAREI\|novas\|mosaicos" saida_edicao3b/continuar-$3.log; exit 2; fi; fi
+  # o fim das linhas comido pelo corte (26/12, p. 139 das Práticas): roda junto com as outras medidas, ~4 min
+  F=D:/programas/EditorImpressao-arquivos/projetos-dos-livros
+  $PY $P/letra_cortada.py $F/livros/$2.pdf $F/pdfs/$3-$V.pdf saida_edicao3b/mapas/$3-$V.json > saida_edicao3b/cortada-$3.txt 2>&1 &
+  CORTADA=$!
   $PY $P/conferir_livro.py "$2" "$3" $V
   $PY $P/comparar_variantes.py "$3" | grep "págs"
   $PY $P/numeros_mosaico.py D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/$3-$V.pdf saida_edicao3b/conf/$3-num cantos 0 1
+  wait $CORTADA; tail -1 saida_edicao3b/cortada-$3.txt
 fi
 date

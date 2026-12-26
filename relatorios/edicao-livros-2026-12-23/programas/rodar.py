@@ -18,6 +18,7 @@ Uso (da pasta da cópia de trabalho), com o piloto já aberto:
     python rodar.py dividir <folha> <posição 0 a 1>   (arrasta a linha de dividir da folha)
     python rodar.py justo <livro> <nome> <variante> "<pág do PDF=pág do programa,...>"   (corte à mão: mosaico dos alvos)
     python rodar.py arrastar <nome>   (arrasta as alças até os alvos, depois de eu olhar)
+    python rodar.py soltar <páginas do programa>   (desfaz o corte à mão: "usar o corte do programa")
     python rodar.py processar <nome> <variante>
     python rodar.py continuar <nome> <variante>
     python rodar.py comecar <arquivo.pdf> <nome> [opções do Automático]   (abre, Automático com o corte de sempre, avisos)
@@ -162,6 +163,7 @@ def cmd_justo(arquivo: str, nome: str, variante: str, paginas: str) -> int:
                     ",".join(f"{a}={b}" for a, b in pares)], check=True, stdout=subprocess.DEVNULL)
     # a página curta estica até a altura da de frente, se o PDF já foi medido (senão sai 1 cm mais baixa; nivelar_alvos.py)
     if (RASCUNHO / f"conf/{nome}-{variante}/medidas.json").exists():
+        mostrar("q_tamanhos", pedido(P / "q_tamanhos.py", 300))
         subprocess.run([sys.executable, str(AQUI / "nivelar_alvos.py"), str(LIVROS / arq), nome, variante], check=True)
     else:
         print("SEM MEDIDAS dessa variante: as páginas curtas ficaram justas (rode o conferir_livro.py antes)")
@@ -175,6 +177,13 @@ def cmd_arrastar(nome: str) -> int:
     print("confere:", s.count(" CONFERE") - s.count("NÃO CONFERE"), "páginas")
     print("\n".join(l for l in s.splitlines() if "NÃO" in l or "Traceback" in l or "Error" in l))
     subprocess.run([sys.executable, str(AQUI / "ver_alvos.py"), str(RASCUNHO / f"conf/{nome}-cortadas.png"), "depois"], check=True)
+    return 0
+
+
+def cmd_soltar(paginas: str) -> int:
+    """Desfaz o corte à mão das páginas (do programa) pedidas (p46)."""
+    guarda(soltar=_nums(paginas))
+    mostrar("p46 (usar o corte do programa)", pedido(P / "p46_soltar_corte.py", 1800))
     return 0
 
 
@@ -316,7 +325,7 @@ def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
 
 def main(argv: list[str]) -> int:
     cmds = {"abrir": cmd_abrir, "auto": cmd_auto, "avisos": cmd_avisos, "tirar": cmd_tirar, "ver": cmd_ver, "voltar": cmd_voltar, "filtros": cmd_filtros,
-            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "justo": cmd_justo, "arrastar": cmd_arrastar, "variantes": cmd_variantes}
+            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "justo": cmd_justo, "arrastar": cmd_arrastar, "soltar": cmd_soltar, "variantes": cmd_variantes}
     return cmds[argv[0]](*argv[1:])
 
 
