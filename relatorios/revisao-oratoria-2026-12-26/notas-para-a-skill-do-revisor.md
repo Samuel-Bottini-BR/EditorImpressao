@@ -3,7 +3,7 @@
 Revisão de 26/12/2026 do "Curso de oratória e retórica" (Mário Ferreira dos Santos), 221 páginas.
 Grupo do livro: **xerox em preto puro, 300 pontos por polegada, duas páginas por folha, com a sombra preta da dobra e a borda
 preta da folha**. É o mesmo grupo da "Análise de temas sociais", com o mesmo corte "seguindo o conteúdo". Saiu bem mais limpo: 13
-páginas com barra ou risco preto, contra umas 90 em cada volume da "Análise".
+páginas com barra ou risco preto, contra umas 75 em cada volume da "Análise".
 
 ## 1. Como revisei, passo a passo, e o tempo
 
@@ -20,7 +20,8 @@ páginas com barra ou risco preto, contra umas 90 em cada volume da "Análise".
 6. **Depois de olhar, medi de novo** com `lugar_do_texto.py` (o lado) e um programa novo, `beiradas.py` (tinta nas quatro
    beiradas).
 7. **Juntei as páginas de frente aos pares** (como o livro aberto) para ver de olho as que a medida apontou.
-8. **Montei sete prints** (`prints_oratoria.py`) e abri todos. Refiz o título de um.
+8. **Montei seis prints** (`prints_oratoria.py`) e abri todos. Refiz dois. **No PDF do relatório, a imagem encolhe para caber no resto
+   da folha:** abrir o PDF e ver se algum print ficou minúsculo.
 9. **Só no fim li o registro e o diário** de quem editou, e comparei.
 
 **Tempo:** das 11:06 às 11:20, mais ou menos, pelo relógio do computador. Os tokens eu não consigo contar daqui; a gerente anota
@@ -62,7 +63,7 @@ página faltando; página amarela; página de texto de outro tamanho.
 
 ## 4. O que o programa e quem edita costumam errar neste tipo
 
-- **Quem editou não viu a folha repetida**, embora tenha aberto o livro inteiro em miniatura. O programa também não avisou.
+- **Quem editou não falou da folha repetida**, nem no registro nem no diário.
 - **A lista do risco quase completa:** faltaram a p. 16 (risco em cima e do lado, 10 cm), a p. 147 e um traço pequeno na p. 8.
   Sobraram a p. 4 (a anotação à mão e o carimbo) e a p. 5 (o fio debaixo do título, que é do livro).
 - **A edição foi lida errado:** o registro diz "8ª edição" e "2ª edição"; a folha de rosto e o verso dizem **9ª edição, julho de

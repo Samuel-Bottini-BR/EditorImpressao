@@ -7,17 +7,142 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 feito: 221 de 221 páginas olhadas.
+PRONTO PARA CONFERIR. Os três itens feitos: as 221 páginas olhadas, as notas e o relatório `erros`. São 6 erros; nenhum perde
+texto. O mais importante: a mesma folha do livro saiu duas vezes (p. 146 e 147, repetidas em 148 e 149).
 
 ## Plano (copiado da ordem)
 
 1. [feito] Olhar as 221 páginas, cada uma ao lado da página do original; anotar cada erro com print; ver se alguma página
    do original que é do livro ficou de fora. Commit a cada 50 páginas.
-2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o formulário
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o formulário
    da entrega.
 
+## Arquivos que vou mexer
+
+- `relatorios/revisao-oratoria-2026-12-26/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-oratoria-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-oratoria-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-oratoria-2026-12-26/prints/`
+- `relatorios/revisao-oratoria-2026-12-26/programas/`
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1170: "19 e 20 - pode colocar os agentes para revisar"
+- D-1169: "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto, um de cada vez)
+- D-1151: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no
+  aplicativo e se achou algum problema no app, todo aquele esquema."
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores
+  começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar
+  livros, o mesmo esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1120: "coloca um agente para olhar os 3 livros também e vê es acha erros, pode botar para olhar todas as paginas vendo
+  elas mesmo"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes
+  faltando." / "o livro acaba ali mesmo?"
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um
+  revisor por livro (D-1162); deixar o risco nos livros de 150 pontos (D-1151). Este livro tem 300 pontos: o registro estendeu a
+  escolha a ele. Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF: só li. No livro como está hoje, quem imprimir vê: uma folha repetida (150 e 151), a primeira
+delas estragada; uma barra preta em cima ou no pé de 13 páginas; a sombra da dobra em 3; dois pares de páginas em alturas
+diferentes; e a p. 201 com o texto perto da dobra. O texto está inteiro.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. No relatório, cada erro diz se é defeito, escolha ou do scan, e as causas não provadas
+estão ditas como dedução.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 221 páginas, cada uma ao lado da mesma página do scan; medi tamanho, beiradas e lugar do texto de todas; montei 6
+prints; escrevi as notas e o relatório; no fim comparei com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-oratoria-2026-12-26/erros.md`, `.html`, `.pdf` (6 páginas, abre)
+- `relatorios/revisao-oratoria-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-oratoria-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-oratoria-2026-12-26/prints/`: `erro-1-folha-repetida.png`, `erro-2-barra-deitada.png`, `erro-3-sombra-da-dobra.png`,
+  `erro-4-alturas.png`, `erro-5-texto-na-dobra-p201.png`, `do-scan-p217.png`
+- `relatorios/revisao-oratoria-2026-12-26/programas/`: `beiradas.py`, `bloco_de_texto.py`, `contato_do_editado.py`, `contato_do_original.py`,
+  `copiar_para_rascunho.py`, `deslocamento.py`, `gravar.py`, `lado_a_lado.py`, `lugar_do_texto.py`, `medir_paginas.py`,
+  `paginas_repetidas.py`, `prints_oratoria.py`
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1170, D-1162 e D-1120: as 221 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: conferi a lista do risco: faltam nela as p. 8, 16 e 147, e sobram a 4 e a 5; o risco não cobre letra (prova: prints dos
+  erros 2 e 3).
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido pela edição. A p. 217 já vem borrada do scan.
+- D-1106: conferi o fim do livro (p. 222, § 24, último título do índice): completo, volume único.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado: nenhum arquivo do programa mudou.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`
+- imagem de olhar (original ao lado do editado) → `lado_a_lado.py`
+- tamanho e risco → `medir_paginas.py`, `beiradas.py`; altura → `deslocamento.py`; lado → `lugar_do_texto.py`
+- páginas repetidas → `paginas_repetidas.py`; prints → `prints_oratoria.py`; três formatos → `gravar.py`
+- `bloco_de_texto.py`: copiado e não usado
+
+## Máquina ou olho
+
+- **Máquina:** a altura (erro 4), o lado (erro 5) e o tamanho das páginas em branco (erro 6).
+- **Olho:** as 221 páginas, a folha repetida, as barras e a sombra (erros 1, 2 e 3), a numeração, e cada print aberto antes de
+  entrar.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- **Um commit juntou 82 páginas** (55 a 136); a ordem pedia um a cada 50.
+- Os 6 pares leves do erro 4 vêm só de medida; de olho conferi as p. 20-21, 40-41 e 176-177. A p. 201 eu só notei depois da medida.
+- As causas dos erros 4 e 5 são dedução: não refiz o livro.
+- O erro 6 não tem print: 2 mm não se veem na imagem.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Para o livro: tirar as p. 146 e 147 resolve a folha repetida sem perder nada (quem decide é o Samuel).
+- Para o registro: a edição é a 9ª, de julho de 1962, e não a 8ª nem a 2ª.
+- Ideia: o programa avisar quando duas folhas seguidas são quase iguais.
+- Já conhecidos, confirmados aqui: páginas em branco de outro tamanho; as duas páginas de frente em alturas diferentes.
+- A investigar: a barra preta que entra no corte pode ser o que empurra o texto (p. 201 de lado; p. 21 para baixo). Dedução.
+
 ## Perguntas para o Samuel
+
+## Commit
+
+O commit "Item 3 do plano" deste ramo (o último). Item 1: o último é `7b3937cf`. Item 2: `84ca06ef`.
 
 ## As páginas, uma linha cada
 
@@ -144,11 +269,11 @@ tracinho de 1 mm no pé, do scan, em quase todas; não conto.
 - 117 (121): certa
 - 118 (122): certa; texto uns 3 mm mais para a esquerda
 - 119 (123): certa; a faixa preta larga da direita saiu inteira
-- 120 (124): certa; texto uns 3 mm mais para a esquerda
+- 120 (124): certa; texto uns 3 mm mais para a esquerda; 7 mm mais alta que a 121, quase tudo já no scan
 - 121 (125): certa; a faixa preta larga da direita saiu inteira
 - 122 (126): certa; texto uns 5 mm mais para a esquerda
 - 123 (127): certa; a faixa preta larga da direita saiu inteira
-- 124 (128): certa
+- 124 (128): certa; 5 mm mais baixa que a 125, quase tudo já no scan
 - 125 (129): certa
 - 126 (130): certa
 - 127 (131): certa

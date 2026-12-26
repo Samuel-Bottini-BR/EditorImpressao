@@ -96,24 +96,25 @@ def main(pasta, saida):
     def cab(im, x0, x1, de=12):   # primeira linha com tinta de texto na faixa do meio, sem os mm de cima
         m = (np.asarray(im.convert("L"))[:, int(x0):int(x1)] < 110).mean(1); m[:int(de * k)] = 0
         return int(np.where(m > .08)[0][0])
-    dpi = 58; k = dpi / 25.4
+    dpi = 58; k = dpi / 25.4; ss, pp, rs, rp = [], [], [], []
     for n, como in ((20, "baixa"), (176, "alta")):
         f, _ = onde(n); so = render(L.o[f - 1], dpi); p = par(L, n, dpi); W = so.width; w = (p.width - 8) // 2
         yo, yd0 = cab(so, W * .16, W * .30, 22), cab(so, W * .68, W * .82, 22); ye, yd = cab(p, w * .4, w * .65), cab(p, w + 8 + w * .4, w + 8 + w * .65)
         print(n, "scan dif mm", round((yd0 - yo) / k, 1), "editado dif mm", round((yd - ye) / k, 1))
         for im, y in ((so, yo), (p, ye)): ImageDraw.Draw(im).line([(0, y - 4), (im.width, y - 4)], fill=VERM, width=2)
         ImageDraw.Draw(p).ellipse([w + 30, yd - 14, w * 2, yd + 19], outline=VERM, width=4)
-        folha("Erro 4 — as duas páginas de frente em alturas diferentes", f"P. {n} e {n+1}, como o livro aberto. A linha vermelha marca o alto da página da esquerda.",
-              [(O + f", folha {f}", "as duas páginas começam quase na mesma altura", AZUL, moldura(so)),
-               (E, f"a da direita ficou uns 5 mm mais {como} que a da esquerda (círculo vermelho)", LARANJA, moldura(p))], A(f"erro-4-alturas-p{n}.png"))
+        ss.append(moldura(so)); pp.append(moldura(p)); rs.append(f"folha {f} do scan"); rp.append(f"p. {n} e {n+1}: a da direita ficou uns 5 mm mais {como}")
+    folha("Erro 4 — as duas páginas de frente em alturas diferentes", "Dois pares, como o livro aberto. A linha vermelha marca o alto da página da esquerda.",
+          [(O, "as duas páginas começam quase na mesma altura", AZUL, lado(ss, rs, 50)),
+           (E, "a da direita ficou em outra altura (círculo vermelho)", LARANJA, lado(pp, rp, 50))], A("erro-4-alturas.png"))
     # 5. p. 201
-    dpi = 50; k = dpi / 25.4; ns = (199, 201, 203); mg = {199: 23, 201: 11.7, 203: 23}; ee = []
+    dpi = 50; k = dpi / 25.4; ns = (199, 201, 203); meia = lambda im: im.crop((0, 0, im.width, im.height // 2)); mg = {199: 23, 201: 11.7, 203: 23}; ee = []
     for n in ns:
-        im = L.ed(n, dpi); g = ImageDraw.Draw(im); y = int(im.height * .95); x = mg[n] * k
-        g.line([(0, y), (x, y)], fill=VERM, width=4); g.line([(x - 2, 60), (x - 2, y + 8)], fill=VERM, width=2)
-        g.text((x + 8, y - 13), f"{mg[n]/10:.1f} cm".replace(".", ","), fill=VERM, font=fonte(18)); ee.append(moldura(im))
-    folha("Erro 5 — o texto da p. 201 perto demais da dobra", "Três páginas do lado direito do livro aberto: a dobra fica à esquerda delas.",
-          [(O, "nas três, o texto está quase à mesma distância da dobra", AZUL, lado([moldura(L.orig(n, dpi)) for n in ns], [f"p. {n}" for n in ns], 40)),
+        im = L.ed(n, dpi); g = ImageDraw.Draw(im); y = 34; x = mg[n] * k
+        g.line([(0, y), (x, y)], fill=VERM, width=4); g.line([(x - 2, y - 8), (x - 2, im.height)], fill=VERM, width=2)
+        g.text((x + 8, y - 13), f"{mg[n]/10:.1f} cm".replace(".", ","), fill=VERM, font=fonte(18), stroke_width=4, stroke_fill="white"); ee.append(moldura(meia(im)))
+    folha("Erro 5 — o texto da p. 201 perto demais da dobra", "Três páginas do lado direito do livro aberto: a dobra fica à esquerda delas. Só a metade de cima.",
+          [(O, "nas três, o texto está quase à mesma distância da dobra", AZUL, lado([moldura(meia(L.orig(n, dpi))) for n in ns], [f"p. {n}" for n in ns], 40)),
            (E, "na p. 201 a margem da dobra é metade da das outras (medida em vermelho)", LARANJA, lado(ee, [f"p. {n}" for n in ns], 40))], A("erro-5-texto-na-dobra-p201.png"))
     # do scan: p. 217
     dpi = 80; q = lambda im: im.crop((0, int(im.height * .2), im.width, int(im.height * .66)))
