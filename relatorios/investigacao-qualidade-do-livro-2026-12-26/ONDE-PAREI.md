@@ -8,7 +8,7 @@ Ordem: `relatorios/investigacao-qualidade-do-livro-2026-12-26/ORDEM.md` (na past
 1. [x] O caminho da página, passo a passo, no código.
 2. [x] Quando acontece, e em quantos livros.
 3. [x] A perda, vista.
-4. [ ] O que mais a mesma causa afeta.
+4. [x] O que mais a mesma causa afeta.
 5. [ ] As soluções.
 6. [ ] O relatório `raiz-da-qualidade` nos três formatos e a entrega.
 
@@ -147,3 +147,34 @@ pontos por cm: aberta com 17 cm de largura, o pedaço "no papel" fica do tamanho
 300, a beirada de cada letra vira cinza. O filtro conta boa parte desse cinza como tinta: 1,28 vez a tinta do original. Só desenhar em 300,
 sem filtro ("Original"), dá 1,11. Com o mesmo filtro em 600, dá 1,01. **Mas isso não vale para tudo:** na Sabedoria (tons, 342), o
 Preto e branco em 600 engrossou mais que hoje (1,15 contra 1,04).
+
+### Item 4 — O que mais a mesma causa afeta
+
+Prova: 10 páginas do De laudibus (2, 3, 35, 39, 40, 47, 75, 139, 151 e 159) no programa de hoje, com o tamanho do arquivo (4,8 × 6,8 cm)
+e, em simulação, com o tamanho de um livro (4,2 vezes maior: 20 × 28 cm). Números em `provas/efeitos-de-laudibus.json` (`efeitos.py`);
+print `10`. "Lido" = só lido no código, sem medir.
+
+| coisa | afetada? | prova |
+|---|---|---|
+| Margens em cm | **sim** | a margem de 1 cm de cada lado toma 2 dos 6,2 cm de largura: **um terço da página**. No tamanho de livro toma 2 de 19 cm |
+| Tamanho da página no PDF | **sim** | sai com 6,2 × 7,1 cm |
+| Tamanho no papel (Montar para imprimir) | **sim** | a página é aumentada 2 vezes, com a margem junto; a letra sai menor na A4 (coluna de texto com 73% da largura que teria) e com 148 pontos por polegada (print 10) |
+| Limpeza de pontinhos do ScanTailor | pouco, aqui | no "normal", tirou de 0 a 12 pontinhos por página hoje e de 0 a 6 no tamanho de livro |
+| Preto e branco | **sim** | 1132 pedaços de tinta na p. 2 hoje, 2117 com os pontos da foto: **as letras grudam umas nas outras**; 8% a 17% mais tinta |
+| Endireitar | **sim, pouco** | hoje 7 das 10 páginas giram de 0,1 a 0,24 grau; no tamanho de livro, nenhuma. O programa procura o ângulo numa imagem de 150 pontos por polegada do tamanho declarado, que aqui tem só 283 × 402 pontos |
+| Avisos do "Para revisar" | **sim** | hoje avisa "contas do endireitar não batem" em 2 páginas (some com mais pontos); **e não avisa que o livro foi escaneado em qualidade baixa**, que aparece no tamanho de livro. No tamanho de livro aparecem 3 avisos novos (fundo tirado e corte) |
+| Corte seguindo o conteúdo | pouco | fica com 88% da largura e 90% da altura da folha, contra 85% e 88%: a folga é em milímetros |
+| Marcar gravuras | não, nestas páginas | nenhuma marcada nos dois casos (nem a roda da p. 3). O detector tem um remendo antigo para os PDFs que declaram 72 |
+| Tirar o fundo | **sim** | é o passo que perde os pontos; a limpeza do papel também é em milímetros (lido: `core/camadas.py`) |
+| Régua, linhas de apoio, "tamanho da folha" e o painel do Mover | **sim** | lido: `core/folha.py` e `ui/tela_conferir.py` calculam os cm com o tamanho declarado; a tela diria 6,2 × 7,1 cm |
+| Zoom | não | lido: é proporção da imagem na tela |
+| Dividir | não medido | lido: a posição é uma fração da largura; a grossura da linha à mão é em mm |
+| Cadernos (caixinha do processar) | **sim** | lido: a página entra na folha com o tamanho do PDF |
+
+**O contrário também acontece: o tamanho grande demais** (tipo 5; medido no Codicillus, 3 páginas): a página sai com 32 × 62 cm, a margem de
+1 cm quase some, o programa avisa "qualidade baixa" sem ser (a foto tem 1749 pontos de altura, uns 290 por polegada num livro de 15 cm),
+usa **1041 MB de memória contra 204**, leva **31 s contra 4,5 s**, e faz 4 vezes mais pontos do que a foto tem.
+
+**Dois remendos antigos da mesma raiz** (lido no código): `detectar_regioes._dpi_declarado_a_dll` (gravura) e
+`pontinhos_scantailor.dpi_para_os_pontinhos` já desconfiam do tamanho declarado, cada um por sua conta, desde o Marial e o Livro de Horas. O
+resto do programa continua acreditando nele.
