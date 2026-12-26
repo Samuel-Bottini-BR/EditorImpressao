@@ -135,3 +135,5 @@ Curta: a gerente abre uma amostra dos prints e das páginas "iguais" e leva ao S
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `texto-igual` nos três formatos; "Perguntas para o Samuel" vazia (ou o
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conferencia-texto-origem-erros-2026-12-26`.
+
+**Pode:** 26/12/2026 — D-1175 — texto 297de1ec59bf — selo 4fddb57b9bfb
