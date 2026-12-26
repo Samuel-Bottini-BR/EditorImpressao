@@ -174,3 +174,4 @@ para o Samuel" vazia (a escolha do relatório é da gerente levar). Commit "Item
 `investigacao-qualidade-do-livro-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1182 — texto 4ee012ed90d9 — selo 7353c9030cfb
+**Aberta:** 26/12/2026 16:04 — selo a62c77e5f24a
