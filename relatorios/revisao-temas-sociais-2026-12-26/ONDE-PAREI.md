@@ -151,3 +151,28 @@ ficaram mais desencontradas do que no scan.
 - 98 (102): certa
 - 99 (103): certa
 - 100 (104): certa; fiapo do scan à direita em cima
+- 101 (105): certa
+- 102 (106): texto certo; ERRO outra altura que a 103 (3 mm); fiapo solto à direita em cima
+- 103 (107) curta: certa
+- 104 branca: certa
+- 105 (109) abertura: texto certo; ERRO risco deitado no pé
+- 106 (110): certa
+- 107 (111): certa
+- 108 (112): texto certo; ERRO risco em pé à direita, pontilhado
+- 109 (113): certa
+- 110 (114): texto certo; ERRO risco em pé à direita, fino, e outra altura que a 111 (3 mm)
+- 111 (115) título de parte: certa
+- 112 branca: certa
+- 113 (117) abertura: texto certo; ERRO risco deitado no pé
+- 114 (118): texto certo; ERRO risco em pé à direita
+- 115 (119): certa
+- 116 (120): certa, endireitada
+- 117 (121): certa
+- 118 (122): certa
+- 119 (123): certa
+- 120 branca: ERRO menor que as outras (14,3 x 20,4 cm)
+- 121 (125) abertura: texto certo; ERRO risco deitado no pé
+- 122 (126): texto certo; ERRO risco em pé à direita
+- 123 (127): certa
+- 124 (128): texto certo; ERRO risco em pé à direita
+- 125 (129): certa
