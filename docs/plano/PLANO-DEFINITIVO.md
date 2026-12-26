@@ -1251,3 +1251,7 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 26/12/2026 | **Filosofias da afirmação e da negação: edita-se o xerox (MFS-043), não o digitado (D-1174).** Ele: "É, vamos usar o Xerox" | chat (voz) | Samuel |
 | 26/12/2026 | **Um agente compara o texto digitado da Origem dos grandes erros com o xerox, antes de editar (D-1175).** Ele: "Faz uma comparação então." · "Bota um agente só para fazer isso." | chat (voz) | Samuel |
 | 26/12/2026 | **Aprovados os revisores da Noologia geral e, depois, do Problema social (D-1176).** Ele: "Sim." | chat (voz) | Samuel |
+| 26/12/2026 | **Origem dos grandes erros: usar o xerox, completado com o digitado no que falta nele (D-1177).** Ele: "sim a todas as 4 perguntas" | chat | Samuel |
+| 26/12/2026 | **Aprovado o revisor de O homem perante o infinito (D-1178).** Ele: "sim a todas as 4 perguntas" | chat | Samuel |
+| 26/12/2026 | **A gerente escreve o pedido de conserto à mão dos 10 volumes com problema, para ele aprovar (D-1179).** Ele: "sim a todas as 4 perguntas" | chat | Samuel |
+| 26/12/2026 | **Os livros em latim com a página minúscula esperam o conserto do programa (D-1180).** Ele: "sim a todas as 4 perguntas" | chat | Samuel |
