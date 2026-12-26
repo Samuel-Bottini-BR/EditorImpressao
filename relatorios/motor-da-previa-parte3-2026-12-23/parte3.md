@@ -30,11 +30,15 @@
 - **Reabrir o livro** mostra a página tirada do disco, a mesma imagem, sem fazer de novo. Depois de cada mudança (filtro,
   girar, desfazer, refazer, voltar no Histórico) e de reabrir, a página é sempre a do estado de agora.
 - **Falhas do disco, de verdade:** arquivo estragado (três jeitos), pasta sem licença de gravar, arquivo só de leitura.
-  Em todas, o programa faz a página de novo, mostra a certa e segue, sem caixa na tela. O disco cheio não deu para provar
+  Nas duas primeiras, o programa faz a página de novo, mostra a certa e segue, sem caixa na tela; na terceira, usa a página
+  guardada, que continua inteira. O disco cheio não deu para provar
   de verdade (pediria licença de administrador).
 - **Os três testes antigos** que você aprovou trocar (resposta "A") cobram agora o jeito novo, e cada um ainda pega o
   defeito que pegava: provei pondo o defeito de propósito numa cópia.
-- **Todos os testes:** os testes desta parte e os das telas ao redor passam no seu computador (os dois que falharam lá falham igual na versão de antes, ou foram falta de memória do computador naquela hora, e passaram de novo); a rodada inteira no GitHub está na entrega.
+- **Todos os testes, no GitHub:** a rodada inteira passou (rodada 51587697629): 7.474 testes passaram e nenhum falhou; 155 são
+  pulados lá. O clicador de botões fez 372 ações, sem falha. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.
+- **No seu computador:** os 48 arquivos de teste das telas ao redor. Dois falharam lá, e nenhum por causa desta mudança: um falha
+  igual na versão de antes, e o outro foi falta de memória do computador naquela hora e passou ao rodar de novo.
 
 ## O tempo
 
@@ -44,13 +48,15 @@
 | as 49 à vista com o filtro | não existia | 13 a 16 segundos |
 | rolar até o fim: todas à vista com desenho | nunca | pouco mais de 1 segundo |
 | reabrir o livro: as 49 à vista com o filtro, do disco | não existia | 11 a 16 segundos |
-| a página grande (trocar o filtro, girar, ir para outra página) | igual: medido na mesma hora com e sem esta mudança, deu o mesmo | |
+| a página grande (trocar o filtro, girar, ir para outra página) | igual: medido na mesma hora com e sem a guarda no disco e a página anterior adiantada, deu o mesmo | |
 | a memória máxima | 2,7 GB | 2,7 GB |
 
-A comparação de velocidade feita no GitHub (antes e depois na mesma máquina) ainda estava medindo quando este relatório foi gravado: o resultado está na entrega.
+**A velocidade, medida no GitHub com o programa final: igual** (rodada 51965701478, a versão de antes e a de agora na mesma máquina,
+três vezes cada). Abrir o livro, 31,1 segundos nas duas; trocar de página, 6,96 antes e 7,01 agora; Mágico pro em 10 páginas,
+41,3 e 41,7; Preto e branco em 10 páginas, 21,8 nas duas. As diferenças são menores que a variação da própria máquina.
 
-O PC estava ocupado com outros trabalhos durante as medidas: os números absolutos ficaram mais altos que os de 12/12 em
-todo lugar, com e sem esta mudança.
+O seu computador estava ocupado com outros trabalhos durante as medidas da tabela: os números absolutos ficaram mais altos que os de 12/12 em
+todo lugar, com e sem a guarda no disco.
 
 ## Ressalvas
 
@@ -59,6 +65,18 @@ todo lugar, com e sem esta mudança.
 2. O disco cheio não foi provado de verdade.
 3. Ao reabrir um livro grande, as figurinhas vêm do disco, mas cada uma ainda leva cerca de um quarto de segundo.
 4. Ninguém clicou com o mouse de verdade: o programa foi aberto escondido.
+5. **Um teste caiu uma vez no GitHub, sem mensagem, e a causa não foi achada.** O Windows fechou de repente o programa que rodava
+   os testes (rodada 51581308096). Não se repetiu: o mesmo teste passou 3 vezes no seu computador e na rodada seguinte. A mesma
+   queda já tinha acontecido em 12/12 (rodada 49028238382), noutro teste, antes desta parte existir.
+6. **A medida de velocidade do GitHub não passa pela guarda das páginas no disco.** Ela mede abrir o livro, trocar de página e os
+   filtros. A guarda no disco foi medida só no seu computador, em 23/12 (com e sem ela, deu o mesmo), e depois disso a
+   gravação ainda mudou: passou a ser feita por trás, para não atrasar a página seguinte. Essa última forma não foi medida.
+7. As fotos, a comparação do PDF e a medida da memória foram feitas antes dessa última mudança na gravação. Ela não toca em
+   nenhuma conta que desenha a página.
+8. Em cinco das seis fotos das páginas de teste, os dois últimos títulos encostam ou saem um por cima do outro. As imagens
+   embaixo deles estão inteiras.
+9. Dois cuidados da guarda no disco funcionam no código, mas nenhum teste acusa se alguém os tirar: conferir ponto por ponto a
+   página lida do disco, e apagar o arquivo pela metade que sobra quando o programa é fechado no meio da gravação.
 
 ## Situação
 

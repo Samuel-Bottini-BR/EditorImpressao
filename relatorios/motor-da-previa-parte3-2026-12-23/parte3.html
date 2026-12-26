@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terceira parte do motor da prévia</title>
+<title>As miniaturas e &quot;Todas as páginas&quot; como saem no PDF, e as páginas prontas guardadas no disco</title>
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -91,11 +91,15 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <li><strong>Reabrir o livro</strong> mostra a página tirada do disco, a mesma imagem, sem fazer de novo. Depois de cada mudança (filtro,
   girar, desfazer, refazer, voltar no Histórico) e de reabrir, a página é sempre a do estado de agora.</li>
 <li><strong>Falhas do disco, de verdade:</strong> arquivo estragado (três jeitos), pasta sem licença de gravar, arquivo só de leitura.
-  Em todas, o programa faz a página de novo, mostra a certa e segue, sem caixa na tela. O disco cheio não deu para provar
+  Nas duas primeiras, o programa faz a página de novo, mostra a certa e segue, sem caixa na tela; na terceira, usa a página
+  guardada, que continua inteira. O disco cheio não deu para provar
   de verdade (pediria licença de administrador).</li>
 <li><strong>Os três testes antigos</strong> que você aprovou trocar (resposta "A") cobram agora o jeito novo, e cada um ainda pega o
   defeito que pegava: provei pondo o defeito de propósito numa cópia.</li>
-<li><strong>Todos os testes:</strong> os testes desta parte e os das telas ao redor passam no seu computador (os dois que falharam lá falham igual na versão de antes, ou foram falta de memória do computador naquela hora, e passaram de novo); a rodada inteira no GitHub está na entrega.</li>
+<li><strong>Todos os testes, no GitHub:</strong> a rodada inteira passou (rodada 51587697629): 7.474 testes passaram e nenhum falhou; 155 são
+  pulados lá. O clicador de botões fez 372 ações, sem falha. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.</li>
+<li><strong>No seu computador:</strong> os 48 arquivos de teste das telas ao redor. Dois falharam lá, e nenhum por causa desta mudança: um falha
+  igual na versão de antes, e o outro foi falta de memória do computador naquela hora e passou ao rodar de novo.</li>
 </ul>
 <h2>O tempo</h2>
 <table>
@@ -129,7 +133,7 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 <tr>
 <td>a página grande (trocar o filtro, girar, ir para outra página)</td>
-<td>igual: medido na mesma hora com e sem esta mudança, deu o mesmo</td>
+<td>igual: medido na mesma hora com e sem a guarda no disco e a página anterior adiantada, deu o mesmo</td>
 <td></td>
 </tr>
 <tr>
@@ -139,9 +143,11 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </tr>
 </tbody>
 </table>
-<p>A comparação de velocidade feita no GitHub (antes e depois na mesma máquina) ainda estava medindo quando este relatório foi gravado: o resultado está na entrega.</p>
-<p>O PC estava ocupado com outros trabalhos durante as medidas: os números absolutos ficaram mais altos que os de 12/12 em
-todo lugar, com e sem esta mudança.</p>
+<p><strong>A velocidade, medida no GitHub com o programa final: igual</strong> (rodada 51965701478, a versão de antes e a de agora na mesma máquina,
+três vezes cada). Abrir o livro, 31,1 segundos nas duas; trocar de página, 6,96 antes e 7,01 agora; Mágico pro em 10 páginas,
+41,3 e 41,7; Preto e branco em 10 páginas, 21,8 nas duas. As diferenças são menores que a variação da própria máquina.</p>
+<p>O seu computador estava ocupado com outros trabalhos durante as medidas da tabela: os números absolutos ficaram mais altos que os de 12/12 em
+todo lugar, com e sem a guarda no disco.</p>
 <h2>Ressalvas</h2>
 <ol>
 <li>Uma miniatura que está sendo feita não para no meio do filtro. Se você clica numa página nesse instante, a página
@@ -149,10 +155,22 @@ todo lugar, com e sem esta mudança.</p>
 <li>O disco cheio não foi provado de verdade.</li>
 <li>Ao reabrir um livro grande, as figurinhas vêm do disco, mas cada uma ainda leva cerca de um quarto de segundo.</li>
 <li>Ninguém clicou com o mouse de verdade: o programa foi aberto escondido.</li>
+<li><strong>Um teste caiu uma vez no GitHub, sem mensagem, e a causa não foi achada.</strong> O Windows fechou de repente o programa que rodava
+   os testes (rodada 51581308096). Não se repetiu: o mesmo teste passou 3 vezes no seu computador e na rodada seguinte. A mesma
+   queda já tinha acontecido em 12/12 (rodada 49028238382), noutro teste, antes desta parte existir.</li>
+<li><strong>A medida de velocidade do GitHub não passa pela guarda das páginas no disco.</strong> Ela mede abrir o livro, trocar de página e os
+   filtros. A guarda no disco foi medida só no seu computador, em 23/12 (com e sem ela, deu o mesmo), e depois disso a
+   gravação ainda mudou: passou a ser feita por trás, para não atrasar a página seguinte. Essa última forma não foi medida.</li>
+<li>As fotos, a comparação do PDF e a medida da memória foram feitas antes dessa última mudança na gravação. Ela não toca em
+   nenhuma conta que desenha a página.</li>
+<li>Em cinco das seis fotos das páginas de teste, os dois últimos títulos encostam ou saem um por cima do outro. As imagens
+   embaixo deles estão inteiras.</li>
+<li>Dois cuidados da guarda no disco funcionam no código, mas nenhum teste acusa se alguém os tirar: conferir ponto por ponto a
+   página lida do disco, e apagar o arquivo pela metade que sobra quando o programa é fechado no meio da gravação.</li>
 </ol>
 <h2>Situação</h2>
 <p>Pronto no ramo de trabalho, esperando a conferência de outro agente e depois o seu teste. Nada disto está na versão de
 teste ainda.</p>
-<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 06:24</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 26/12/2026 às 14:51</p>
 </body>
 </html>

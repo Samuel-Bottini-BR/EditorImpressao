@@ -16,8 +16,8 @@ parte inteira é `c17c0c0d`.
 
 - [x] 1. Medir a velocidade do código final no GitHub: rodada 51965701478, `c17c0c0d` contra `1fbe7a5e`: **igual** (seção
   "Velocidade").
-- [~] 2. Entregar: as 7 imagens abertas e conferidas, a rodada inteira 51587697629 lida (passou), as proteções do disco provadas
-  uma por uma; faltam o resultado da velocidade e o relatório.
+- [x] 2. Entregar: as 7 imagens abertas e conferidas, a rodada inteira 51587697629 lida (passou), as proteções do disco provadas
+  uma por uma, o relatório `parte3` nos três formatos (o PDF abre, 3 páginas, com a imagem dentro) e este formulário.
 
 Os itens das duas ordens anteriores:
 
@@ -616,12 +616,13 @@ páginas" pelos dois caminhos), todas comparadas com a mesma página do PDF.
    só começam com nada mais andando, uma por vez.
 2. **O disco cheio de verdade não foi provado** (pede licença de administrador); só a lógica, com peça de mentira.
 3. **A medida da página grande** (item 7) foi feita com o PC carregado por outros agentes: os números saíram 30 a 50%
-   acima dos de 12/12, e iguais com e sem esta mudança na mesma hora. Ela roda com a janela escondida, sem miniaturas: o
+   acima dos de 12/12, e iguais com e sem a guarda no disco e o adiantar da anterior, na mesma hora. Ela roda com a janela escondida, sem miniaturas: o
    efeito das miniaturas na página grande é a ressalva 1. O filtro do GitHub também não exercita as miniaturas.
 4. **Com as "Margens iguais"**, a miniatura usa a conta das margens da tela, como os outros lugares (o conserto das
    Margens tem ordem própria, D-1093). No Siebmacher 9 saiu igual ao PDF (0,00 tons).
 5. **Ao reabrir um livro grande, as figurinhas vêm do disco**, mas cada uma ainda lê a página inteira e a diminui (cerca
-   de um quarto de segundo cada): as 49 à vista do "Na escola de Jesus" levaram 11 a 16 s.
+   de um quarto de segundo cada): as 49 à vista do "Na escola de Jesus" levaram 11 a 16 s. Só a segunda rodada dessas medidas ficou guardada em
+   arquivo (`parte3/tempos-todas-as-paginas.json`); a primeira está só na tabela do item 7.
 6. **Um processo de teste caiu uma vez no GitHub, sem mensagem, e a causa não foi achada.** Na rodada 51581308096, o processo de
    `tests/test_caixinha_do_dividir_nao_volta.py` foi fechado pelo Windows (código 0xC0000409) depois de 5 testes passarem. Não se
    repetiu: passou 3 vezes no PC e na rodada seguinte, 51587697629. A mesma queda já tinha acontecido na rodada 49028238382, de 12/12,
