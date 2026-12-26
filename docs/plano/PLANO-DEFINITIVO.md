@@ -1232,3 +1232,8 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 24/12/2026 | **Apagar as 33 cópias velhas e conferir a lista de 14/12 (D-1163).** Ele: "pode apagar" | chat | Samuel |
 | 24/12/2026 | **Autorizada de antemão a ordem da volta de conserto, se um conferente desta noite disser que não está pronto, seguindo as regras e decisões (D-1164).** Ele: "eu já deixo autorizada a proxima ordem de serviço para arrumar, desde que siga as regras e decisões" | chat | Samuel |
 | 24/12/2026 | **Pausar os trabalhos em serviço, guardar onde estão e fazer o checkpoint (D-1165).** Ele: "vamos pausar os trabalhos e salvar onde estão e fazer check point" | chat | Samuel |
+| 26/12/2026 | **O motor da prévia volta a andar, depois de dizer a ele em que parte está (D-1166).** Ele: "vamos continuar o moto, só antes de começar me diga em que parte ele está?" | chat | Samuel |
+| 26/12/2026 | **Cancelado o teste do motor com o mouse (D-1167).** Ele: "3- cancele" | chat | Samuel |
+| 26/12/2026 | **As Margens seguem de pé, depois do motor (D-1168).** Ele: "4- ok" | chat | Samuel |
+| 26/12/2026 | **A edição dos livros deixa de usar uma cópia inteira do programa para cada agente (D-1169).** Ele: "usando uma copia do programa para cada agente, isso não precisa." | chat | Samuel |
+| 26/12/2026 | **Aprovados os revisores dos livros que faltam e o conferente do texto das Filosofias (D-1170).** Ele: "19 e 20 - pode colocar os agentes para revisar" | chat | Samuel |
