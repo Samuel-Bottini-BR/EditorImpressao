@@ -475,7 +475,7 @@ As rodadas antes dela:
 2. **Rodada 51581308096** (ponta `9a233258`, com `-f partida=c17c0c0d`): o porteiro, a "Falha na partida", os botões e
    as partes 1, 2, 4 e 5 passaram (entre elas `test_promessas` e `test_dividir_ajustes`). **Falhou a parte 3**: o
    processo de `tests/test_caixinha_do_dividir_nao_volta.py` **caiu** depois de 5 testes passarem (código de saída
-   3221226505, 0xC0000409, o Windows fechando o processo de uma vez; nenhuma mensagem de teste). No PC, esse arquivo
+   0xC0000409, o Windows fechando o processo de uma vez; nenhuma mensagem de teste). No PC, esse arquivo
    rodou 3 vezes seguidas: 9 passaram nas 3. Ainda não sei se é desta mudança (o gravador é um fio de fundo novo) ou se
    o teste já caía às vezes. **Parei aqui, como a ordem manda.**
 3. **A investigação pedida pela gerente (decisão "A, mas investigue antes", 24/12):**
@@ -490,7 +490,7 @@ As rodadas antes dela:
      esperava (`GerenciadorPrevias.parar`). O teste que caiu não chama `parar` no fim (a janela só é fechada), mas o
      gravador não depende do Qt: o que ele grava depois disso é só disco.
    - **A mesma queda antes do gravador existir:** nas rodadas antigas que falharam (23, de 21/11 a 23/12), a rodada
-     49028238382 (12/12, primeira parte do motor) teve `tests/test_dialogo_impressao.py` com o mesmo código 3221226505
+     49028238382 (12/12, primeira parte do motor) teve `tests/test_dialogo_impressao.py` com o mesmo código 0xC0000409
      ("5 passed" e o processo caiu ao terminar). Ou seja, o processo dos testes já caía assim às vezes, sem o gravador.
 4. **A pausa pedida pelo Samuel (D-1165, 24/12/2026)** foi com a rodada 51587697629 andando. Ela passou (acima).
 
