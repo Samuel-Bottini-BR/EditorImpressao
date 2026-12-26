@@ -1,0 +1,121 @@
+# Testes afetados e o que está ao redor
+
+Versão: c93ff8a8dba3fca837cbce741b5a693a280d758e (partida 54745adde18a7b82f18c53849b71334e3b4a717d)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/ONDE-PAREI.md
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/01-tamanho-minusculo-de-laudibus.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/02-uma-cor-600-artificium.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/03-camadas-500-obres-vol-3.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/04-tons-342-sabedoria.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/05-texto-digitado-versos-aureos.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/06-gravura-em-cor-rhetorica.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/07-ate-300-filosofia-concreta.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/08-tamanho-gigante-codicillus.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/09-montar-para-imprimir.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/10-no-papel-de-laudibus.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/11-as-solucoes-de-laudibus.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/12-resumo-de-laudibus.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/13-resumo-artificium.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/14-resumo-filosofia-concreta.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/prints/15-resumo-opcoes.png
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/comparar_editados.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/copiar_texto.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/efeitos.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/gravar_relatorio.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/grossura.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/medir_livros.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/montar_imprimir.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/montar_print.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/print_no_papel.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/resumo_medidas.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/rodar_programa.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/separar_por_tipo.py
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/comparacao_editados.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/efeitos-de-laudibus.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/grossura_editados.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/livros-por-tipo.csv
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/medidas_acervo.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/medidas_editados.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/medidas_planilha.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/queda-test-promessas-no-pc.txt
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/provas/tempos-das-solucoes.json
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/raiz-da-qualidade.html
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/raiz-da-qualidade.md
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/raiz-da-qualidade.pdf
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/comparar_editados.py::(no corpo do arquivo, linha 89)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/comparar_editados.py::main
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/efeitos.py::(no corpo do arquivo, linha 88)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/efeitos.py::corte_e_giro
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/efeitos.py::gravura
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/efeitos.py::papel
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/efeitos.py::pontinhos
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/grossura.py::(no corpo do arquivo, linha 38)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/grossura.py::(no corpo do arquivo, linha 40)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/grossura.py::main
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/grossura.py::tinta
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/medir_livros.py::(no corpo do arquivo, linha 126)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/medir_livros.py::main
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/medir_livros.py::medir
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/medir_livros.py::pagina
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/montar_print.py::(no corpo do arquivo, linha 114)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/montar_print.py::cabeca
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/montar_print.py::main
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 100)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 106)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 107)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 108)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 109)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 117)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 118)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 119)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 120)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 35)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 36)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 37)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 43)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 44)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 45)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 51)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 52)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 53)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 59)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 60)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 61)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 67)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 68)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 74)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 75)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 76)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 82)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 83)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 84)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 90)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 91)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 92)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 98)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/pedidos_dos_prints.py::(no corpo do arquivo, linha 99)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/print_no_papel.py::(no corpo do arquivo, linha 27)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/resumo_medidas.py::(no corpo do arquivo, linha 36)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/resumo_medidas.py::do_livro
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/rodar_programa.py::(no corpo do arquivo, linha 85)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/rodar_programa.py::rodar
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/separar_por_tipo.py::(no corpo do arquivo, linha 37)
+- relatorios/investigacao-qualidade-do-livro-2026-12-26/programas/separar_por_tipo.py::(no corpo do arquivo, linha 38)
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- relatorios/caixa-conteudo-impl/scripts/medir.py::main (medidas.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/gravar_relatorio.py::main (medidas.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/lado_a_lado.py::main (medidas.json)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::main (Ferreira.csv)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/comparar_d3.py::main (medidas.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/medir_torto.py::main (medidas.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/prints.py::montar (medidas.json)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::main (medidas.json)
