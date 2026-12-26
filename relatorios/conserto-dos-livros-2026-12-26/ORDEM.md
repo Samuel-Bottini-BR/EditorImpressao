@@ -42,6 +42,11 @@ número). As pastas dos projetos começam em `D:\programas\EditorImpressao\.clau
 
 Os relatórios dos revisores, com os prints e as listas inteiras, estão no Guia de leitura.
 
+**Gravar fora do projeto:** só na pasta fixa e em `D:\Livros para imprimir\`: os PDFs dos livros da tabela e a linha de cada um no
+`registro_edicao.csv` e no `colunas_da_planilha.csv`. **Antes de trocar um PDF, copie o de hoje** para
+`D:\programas\EditorImpressao-arquivos\projetos-dos-livros\pdfs\antes-do-conserto\`, com o mesmo nome, e confira que a cópia é idêntica.
+Nada é apagado.
+
 ## Todas as cópias conhecidas
 Não é conserto do programa. **Fica de fora, e não é para tentar:**
 - **As alturas:** as duas páginas de frente em alturas diferentes, o texto que sobe ou desce de um par para o outro e o texto mais para
@@ -57,15 +62,14 @@ Não é conserto do programa. **Fica de fora, e não é para tentar:**
 - `novo:relatorios/conserto-dos-livros-2026-12-26/conserto.html`
 - `novo:relatorios/conserto-dos-livros-2026-12-26/conserto.pdf`
 - `novo:relatorios/conserto-dos-livros-2026-12-26/diario.md` — tudo o que fez, na hora, com o porquê
+- `novo:relatorios/conserto-dos-livros-2026-12-26/diario.html`
+- `novo:relatorios/conserto-dos-livros-2026-12-26/diario.pdf`
 - `novo:relatorios/conserto-dos-livros-2026-12-26/notas-para-a-skill.md` — só como proposta
+- `novo:relatorios/conserto-dos-livros-2026-12-26/notas-para-a-skill.html`
+- `novo:relatorios/conserto-dos-livros-2026-12-26/notas-para-a-skill.pdf`
 - `novo:relatorios/conserto-dos-livros-2026-12-26/prints/` — o antes e o depois de cada tipo de conserto, por livro
 - `novo:relatorios/conserto-dos-livros-2026-12-26/programas/` — os programas que pilotam a janela e conferem as páginas
 - `novo:saida_conserto/` — o rascunho (fora do git)
-
-**Gravar fora do projeto:** só na pasta fixa e em `D:\Livros para imprimir\`: os PDFs dos livros da tabela e a linha de cada um no
-`registro_edicao.csv` e no `colunas_da_planilha.csv`. **Antes de trocar um PDF, copie o de hoje** para
-`D:\programas\EditorImpressao-arquivos\projetos-dos-livros\pdfs\antes-do-conserto\`, com o mesmo nome, e confira que a cópia é idêntica.
-Nada é apagado.
 
 ## Não pode mexer
 1. **O programa.** Nenhuma linha dele, e nada na cópia única.
@@ -194,3 +198,5 @@ livros são processados de novo depois dele.
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `conserto` nos três formatos; os PDFs trocados; "Perguntas para o Samuel"
 vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conserto-dos-livros-2026-12-26`.
+
+**Pode:** 26/12/2026 — D-1183 — texto 8d569e356fcd — selo 1ca47618a6bf
