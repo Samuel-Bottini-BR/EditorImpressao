@@ -8,7 +8,7 @@ uma imagem por página em `l2\` e `l3\`, os CSV das medidas).
 
 ## Situação
 
-Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III por olhar (0 de 199).
+Item 1 em andamento: volume II olhado inteiro (215 de 215); volume III até a p. 30 de 199.
 
 ## Plano (copiado da ordem)
 
@@ -274,3 +274,33 @@ O volume II acaba ali mesmo: o texto termina na 217 com nota de rodapé, e a úl
 
 ### Volume III
 
+- 1 meia folha de rosto: certa
+- 2 a coleção: texto certo (dois "vol." falhados já no scan); ERRO outra altura que a 3 (4 mm)
+- 3 folha de rosto: texto certo, carimbo como no scan; mancha do scan no canto de baixo à direita e tracinho de 2 cm no pé
+- 4 primeira edição e advertência: texto certo; ERRO risco deitado em cima
+- 5 índice: texto certo; ERRO risco deitado em cima
+- 6 branca: ERRO menor que as outras (14,3 x 22,2 cm em vez de 15,8 x 22,9)
+- 7 (11) abertura: texto certo; ERRO risco deitado no pé, grosso, e risco em pé à esquerda
+- 8 (12): texto certo, endireitada; ERRO outra altura que a 9 (3 mm)
+- 9 (13): texto certo; ERRO risco em pé à esquerda, a página quase toda, com canto no pé
+- 10 (14): certa
+- 11 (15): certa
+- 12 (16): texto certo; ERRO risco em pé à direita com canto no pé
+- 13 (17) curta: texto certo; ERRO a tarja preta da lombada ficou à esquerda, a página toda (21 cm, até 4 mm), com canto no pé
+- 14 branca: ERRO menor que as outras (14,3 x 22,2 cm)
+- 15 (19) abertura: texto certo; ERRO risco em L, à esquerda e no pé
+- 16 (20): texto certo; ERRO risco deitado no pé
+- 17 (21): certa
+- 18 (22): texto certo; ERRO outra altura que a 19 (3 mm)
+- 19 (23): certa
+- 20 branca: certa
+- 21 (25) abertura: texto certo; ERRO risco deitado no pé
+- 22 (26): certa, endireitada
+- 23 (27): certa
+- 24 (28): certa
+- 25 (29): certa
+- 26 (30): texto certo; ERRO risco fino com canto no pé à direita, 2 cm
+- 27 (31) curta: texto certo; ERRO risco em pé à esquerda e risco deitado no pé
+- 28 branca: certa
+- 29 (33) abertura: texto certo; ERRO risco deitado no pé, grosso
+- 30 (34): certa
