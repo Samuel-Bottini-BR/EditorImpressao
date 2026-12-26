@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 em andamento: olhadas as páginas 1 a 200 de 223.
+Item 1: olhadas as 223 páginas; faltam as 40 cortadas à mão, de perto.
 
 ## Plano (copiado da ordem)
 
@@ -255,3 +255,26 @@ scan; não conto.
 - 198 (202): certa
 - 199 (203): certa, bem endireitada
 - 200 (204): certa
+- 201 (205): certa, endireitada
+- 202 (206) curta: certa, bem endireitada
+- 203 (207) abertura, A sublimação das polaridades inevitáveis: certa
+- 204 (208) quadro em duas colunas: certa, inteiro
+- 205 (209) quadro em duas colunas: certa, inteiro
+- 206 (210) quadro em duas colunas: certa, inteiro
+- 207 (211) fim do quadro: certa
+- 208 (212): certa; dois risquinhos do scan ("expressam" e a margem)
+- 209 (213): certa
+- 210 (214): certa; saiu uma pinta do alto, que não é texto
+- 211 (215): certa; o texto 3 mm mais para a esquerda que nas vizinhas
+- 212 (216) curta: certa; duas pintinhas do scan
+- 213 (217) abertura, A grande decisão: certa
+- 214 (218): certa; pinta do scan acima do número
+- 215 (219): certa, bem endireitada; pinta do scan ao lado do texto
+- 216 (220) com asteriscos: certa
+- 217 (221) com asteriscos: certa, bem endireitada
+- 218 (222): certa
+- 219 (223) com asteriscos: certa, bem endireitada
+- 220 (224) com asteriscos: certa; letra um pouco falhada, do scan
+- 221 (225) com asteriscos: certa, bem endireitada
+- 222 (226) com asteriscos: certa; o número 4242 escrito à mão na margem de dentro, já no scan
+- 223 (227) última, curta: certa; o texto acaba fechado
