@@ -7,7 +7,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\3
 
 ## Situação
 
-Item 1 em andamento: olhadas as páginas 1 a 100 de 223.
+Item 1 em andamento: olhadas as páginas 1 a 150 de 223.
 
 ## Plano (copiado da ordem)
 
@@ -155,3 +155,53 @@ scan; não conto.
 - 98 (102) com subtítulo O factor único: certa
 - 99 (103): certa; letra falhada, do scan
 - 100 (104) com nota: certa, a nota inteira; letra bem falhada, do scan
+- 101 (105) abertura, Fundamentos éticos: certa, endireitada; título e começo do texto falhados, do scan
+- 102 (106): certa, endireitada; letra falhada no lado direito, do scan
+- 103 (107): certa; letra um pouco falhada, do scan
+- 104 (108): certa, bem endireitada; letra falhada, do scan; pinta do scan
+- 105 (109): certa; letra falhada, do scan
+- 106 (110): certa, bem endireitada; letra falhada, do scan
+- 107 (111): certa; letra MUITO falhada, do scan
+- 108 (112) com subtítulo Análise filosófica do capitalismo: certa, endireitada; letra falhada, do scan
+- 109 (113): certa
+- 110 (114): certa; a sombra grossa saiu toda
+- 111 (115): certa
+- 112 (116): certa; pinta do scan depois de "necessidade"
+- 113 (117): certa
+- 114 (118): certa; a sombra grossa saiu toda
+- 115 (119) com subtítulo O Estado: certa, endireitada
+- 116 (120) com subtítulo Oferta e procura: certa
+- 117 (121) com subtítulo Accionarato obreiro: certa, endireitada
+- 118 (122): certa; o "t" do começo de "tuem" falhado, do scan
+- 119 (123) com subtítulo Colonialismo: certa
+- 120 (124): certa
+- 121 (125): certa, bem endireitada
+- 122 (126): certa, bem endireitada
+- 123 (127) com dois subtítulos: certa
+- 124 (128): certa
+- 125 (129): certa
+- 126 (130): certa; tracinho do scan sobre "excesso"
+- 127 (131): certa; risquinhos do scan sobre uma linha e fim da última linha falhado ("países"), do scan
+- 128 (132): certa
+- 129 (133) curta: certa, o cabeçalho na altura das outras
+- 130 (134) em branco: certa, do tamanho das outras; no scan também é vazia
+- 131 (135) abertura, A cooperação: certa; pinta do scan sobre "em"
+- 132 (136): certa; saiu um risco solto do alto da folha, que não é texto
+- 133 (137) com subtítulo: certa, bem endireitada
+- 134 (138): certa
+- 135 (139) com subtítulo A cooperação dos factôres: certa, endireitada
+- 136 (140) com subtítulo O papel da técnica: certa, endireitada
+- 137 (141): certa
+- 138 (142): certa
+- 139 (143): certa, bem endireitada
+- 140 (144): certa, bem endireitada
+- 141 (145): certa
+- 142 (146) com subtítulo Nossa situação: certa
+- 143 (147) com subtítulo A humanização do trabalho: certa
+- 144 (148) com subtítulo: certa
+- 145 (149) com subtítulo: certa; pinta do scan ao lado do texto
+- 146 (150) com subtítulo Administração neotécnica: certa
+- 147 (151): certa
+- 148 (152) com subtítulo Espírito paleotécnico: certa
+- 149 (153): certa, endireitada
+- 150 (154): certa
