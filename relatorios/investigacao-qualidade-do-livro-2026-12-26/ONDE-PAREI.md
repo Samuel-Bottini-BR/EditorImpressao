@@ -294,7 +294,7 @@ soluções com simulação e números, e o relatório com uma escolha. Nada mudo
 ## Arquivos criados ou alterados
 
 Todos em `relatorios/investigacao-qualidade-do-livro-2026-12-26/`: `raiz-da-qualidade.md/.html/.pdf`, `ONDE-PAREI.md`, `prints/` (15),
-`provas/` (8), `programas/` (13).
+`provas/` (9), `programas/` (13).
 
 ## Como cumpri cada uma
 
@@ -311,8 +311,15 @@ Todos em `relatorios/investigacao-qualidade-do-livro-2026-12-26/`: `raiz-da-qual
 
 ## Testes
 
-Nenhum teste novo: nenhuma linha do programa mudou. Os testes do gancho do commit passaram (42 passaram, 3 pulados). A rodada do GitHub:
-ver abaixo, em "Commit".
+Nenhum teste novo: nenhuma linha do programa mudou. Os testes do gancho do commit passaram (42 passaram, 3 pulados).
+
+Rodada do GitHub 52007364427, no commit `eb5fb939`:
+
+- **Primeira tentativa: falhou.** `test_promessas.py` caiu (erro de memória do Windows, 3221225477) e
+  `test_decisoes_dividir_arrastar.py::test_d609_desfazer_e_refazer_o_arrasto_e_o_corte_devolvem_tudo_igual` falhou.
+- **Segunda tentativa, o mesmo commit: passou** (331 arquivos, 7457 passaram, 0 falharam, 154 pulados; botões e prints também).
+- Passar na segunda não apaga a primeira. Este ramo não muda o programa (`git diff 54745add HEAD` só mostra a pasta do relatório): as
+  duas falhas já estavam no programa de partida e aparecem às vezes. Ver "Ideias e bugs".
 
 ## Testes com peça de mentira
 
@@ -353,8 +360,16 @@ Não se aplica ao programa: nada mudou. O custo de cada solução está na tabel
 - **Bug (a mesma raiz):** "Imprimir como imagem" e a impressora presos em 300 (item 1, passos 16 e 17).
 - **Bug (a mesma raiz):** o aviso "escaneado em qualidade baixa" some no De laudibus e aparece sem motivo no Codicillus (item 4).
 - **Ideia:** livro de texto digitado copiado como está, com a margem por fora: continua texto, menos de 1 segundo em 10 páginas (item 5).
+- **Bug (fora desta investigação): o programa cai às vezes ao abrir um livro.** `tests/test_promessas.py` caiu na primeira tentativa do
+  GitHub e em 2 de 4 vezes no PC (as outras 2 eu parei com 100 segundos, sem resultado; o teste inteiro leva 14 minutos). Na queda do PC
+  que guardei, o programa estava abrindo o livro e montando a aba Filtro (`ui/widgets/paineis.py`, `montar`). O erro do Windows é o mesmo
+  das quedas já anotadas no plano (06/10 e 30/11), mas não provei que é a mesma causa, nem se acontece com o Kaique. Registro:
+  `provas/queda-test-promessas-no-pc.txt`.
+- **Bug (fora desta investigação): o Desfazer do arrasto da linha de dividir** deixou, uma vez no GitHub, um dado da página diferente do que
+  era (`geometria_das_zonas` vazia antes, preenchida depois). Passou na segunda tentativa e em 3 de 3 vezes no PC. Causa não investigada.
 
 ## Perguntas para o Samuel
 
 ## Commit
 
+`eb5fb939` (item 6, a entrega). O commit depois dele só anota o resultado do GitHub e a prova da queda.
