@@ -222,3 +222,54 @@ página há um a três pontinhos de menos de 1 mm nas margens, já no scan; não
 - 198 (202): certa; pouco falhado no pé, do scan
 - 199 (203) curta: certa
 - 200 (204) em branco: certa, do tamanho das outras
+- 201 (205) abertura, Fisionomia da época moderna: certa
+- 202 (206): certa; pinta do scan ao lado do texto
+- 203 (207) com nota: certa, bem endireitada
+- 204 (208) com asteriscos: certa; pinta do scan ao lado do texto
+- 205 (209): certa
+- 206 (210): certa; pinta do scan antes de "falta"
+- 207 (211): certa; "actualizados", "concreção" e "mecânico" com letra falhada, do scan
+- 208 (212): certa; pontinhos do scan sobre letras
+- 209 (213): certa, bem endireitada
+- 210 (214) com asteriscos: certa
+- 211 (215): certa, endireitada; ponto preto do scan no pé (1 mm)
+- 212 (216): certa
+- 213 (217) curta: certa, endireitada; o ponto preto do pé saiu
+- 214 (218) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 215 (219) título, As estructuras tensionais: certa; pontinho do scan
+- 216 (220) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 217 (221) abertura, Adição e estructura, com nota: certa
+- 218 (222): certa; começo das linhas e o número falhados, do scan
+- 219 (223): certa, bem endireitada (era das mais tortas)
+- 220 (224): certa, endireitada; pinta do scan ao lado do texto
+- 221 (225) com nota: certa; ponto do scan sobre o cabeçalho
+- 222 (226): certa
+- 223 (227) curta: certa; pontinho do scan
+- 224 (228) em branco: ERRO, menor que as outras (13,6 x 19,4 cm)
+- 225 (229) abertura, Transcendência e imanência: certa
+- 226 (230): certa; pinta do scan ao lado do texto
+- 227 (231): certa
+- 228 (232) com nota: certa
+- 229 (233) com nota: certa
+- 230 (234): certa; pontinhos do scan
+- 231 (235) com nota: certa
+- 232 (236) com nota: certa, endireitada
+- 233 (237) abertura, Crítica da teoria estructuralista: certa
+- 234 (238): certa
+- 235 (239) com nota: certa, endireitada
+- 236 (240): certa; tracinho do scan sobre "totalidade" e pontinhos
+- 237 (241) com nota: certa, endireitada
+- 238 (242): certa; pinta do scan ao lado do texto
+- 239 (243): certa; pontinhos do scan
+- 240 (244): certa
+- 241 (245) quase cheia: certa
+- 242 (246) em branco: certa, do tamanho das outras; as pintas do scan saíram
+- 243 (247) título, Onde os destinos humanos podem encontrar-se: certa; duas pintas do scan
+- 244 (248) em branco: certa, do tamanho das outras; as pintas do scan saíram
+- 245 (249) abertura: certa; pinta do scan ao lado do texto
+- 246 (250): certa
+- 247 (251): certa
+- 248 (252): certa; pontinhos do scan
+- 249 (253) última: certa; o texto termina ("mar-se dentro de nós.")
+
+**Fim do item 1:** 249 de 249 imagens abertas, cada uma com o original ao lado. 233 certas, 16 com erro de tamanho.
