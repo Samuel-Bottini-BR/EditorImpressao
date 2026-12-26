@@ -555,13 +555,37 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   deixou a borda inteira do scan nelas.
 - **O que aprendi (vale para todos os livros de duas páginas):** acertei à mão 40 páginas com a borda **deitada** no alto
   (ferramenta Cortar, as quatro alças, justo no texto) e, ao processar de novo, **sumiram também os riscos em pé das outras 100
-  páginas**, que eu não tinha tocado. As "Margens iguais" fazem todas as páginas do tamanho da maior; com poucas páginas largas
-  demais, as outras ganham de volta um pedaço da folha do scan, com a sombra junto. Acertando as poucas largas, a sombra
-  some do livro todo. **É efeito de uma escolha** ("onde estava na página" + o corte que deixou algumas páginas largas), não
-  defeito novo.
+  páginas**, que eu não tinha tocado. A causa, lida no programa (`core/corte_pelo_conteudo.py`): no "seguindo o conteúdo" o corte
+  de **cada** página cresce até o tamanho do **maior** conteúdo do livro. Bastam poucas páginas em que a caixa pegou a borda do
+  scan (ou um pontinho no alto) para o corte de todas crescer e a sombra voltar nelas. Acertando as poucas, a sombra some do
+  livro todo. **É efeito de uma escolha** (é assim que o ScanTailor faz), não defeito novo.
 - **Tempo:** as 40 páginas levaram 9 minutos de máquina.
 - **Olhei as 223 páginas em pares** (`conf/problema-social-conteudo2/folha-01..06.png`) e abri de perto, ao lado do original, as 21
   apontadas pela medida de perdas: **nada perdido**. Numeração: impresso = PDF + 4 em todas.
 - **Lado a lado:** `prints/legibilidade-problema-social-1.png` e `-2.png`: nada perdido.
 - **Programas:** `calc_justo.py` agora trata a borda deitada e a borda em L; `ver_alvos.py` desenha onde vai cortar, para eu olhar
   antes; `rodar.py justo` e `rodar.py arrastar`; `lista_de_riscos.py`; `fechar.sh`.
+
+### Item 3 — O homem perante o infinito (MFS-057), D comum, 125 folhas
+
+- **Olhei antes:** folha 1 à esquerda vazia (tirada); folha de rosto à direita; 3ª edição, janeiro de 1960; volume único; vai da p. 5 à
+  253 impressa. As páginas 1 a 4 não estão no scan. Em branco: 16, 116, 130, 174, 198. Filtro comparado de perto na p. 41: Preto e branco.
+- **Os três jeitos de cortar** (249 páginas em todos): de sempre, risco preto em 118 páginas; sem corte, 165; **seguindo o conteúdo, 1**
+  (a folha de rosto: dois riscos do xerox colados ao nome do autor; ficam). **Escolhido: seguindo o conteúdo.**
+- **Defeito do programa (já conhecido):** o corte seguindo o conteúdo **apagou a linha "Todos os direitos reservados"** do pé da p. 2,
+  sem aviso que a apontasse. Só a medida de perdas pegou. Print: `prints/defeito-homem-infinito-linha-do-pe.png` (abrir o livro,
+  Automático com "Cortar seguindo o conteúdo", processar, p. 2). Acertada à mão: a linha voltou.
+- **Efeito de uma escolha:** 28 páginas curtas (fim de capítulo) saíam com o cabeçalho **1 a 2 cm mais baixo** que o da página de
+  frente (`prints/altura-homem-infinito-p8-9.png`). A causa, lida em `core/margens_scantailor.py`: nas "Margens iguais", "onde
+  estava na página", a página de corte mais baixo recebe o branco que falta em cima e embaixo, na proporção do scan. É a conta do
+  ScanTailor. **Conserto à mão:** o corte dessas páginas vai do cabeçalho até o pé da área útil da página de frente (com o branco
+  junto). Precisei de três tentativas: justo no texto (sobrava 1 cm), até o pé do texto da de frente (meio cm), até o pé da área
+  útil (0). Agora `nivelar_alvos.py` faz essa conta e o `rodar.py justo` chama sozinho.
+- **Medida:** pares fora de altura, de 28 para 3 (dois de 2 mm e a p. 215, torcida no próprio xerox).
+- **Olhei as 249 páginas em pares** (`conf/homem-infinito-conteudo4/folha-01..07.png`) e as 26 da janela "Antes de processar": nada
+  perdido. Numeração: impresso = PDF + 4 em todas.
+- **Lado a lado:** `prints/legibilidade-homem-infinito-1.png` a `-3.png`: nada perdido. O `legibilidade.py` mostrava trechos
+  diferentes no "de perto" (nota 0,10); agora acha o lugar pela página inteira.
+- **Nos dois livros já gravados, medido depois:** Noologia geral, nenhum par fora de altura; O problema social, 3 páginas (5, 6 e 25) com
+  5 a 7 mm. Não regravei: arquivo pronto no destino não se substitui.
+- **Gravado** em `Mário Ferreira dos Santos\O homem perante o infinito\` (249 páginas), 1 linha no registro e nas colunas.

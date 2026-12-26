@@ -36,6 +36,8 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
   colunas dizem que o corte de sempre "cortou o cabeçalho na p. 221"; está errado (erro meu, conferido depois no PDF: inteiro).
   Só afeta a frase sobre o jeito que não usei; não reescrevi porque ali só se acrescenta.
 - [x] O problema social (MFS-055 = 060): gravado (223 páginas), seguindo o conteúdo e 40 páginas à mão; nenhum risco.
+  Medido depois: as p. 5, 6 e 25 ficaram 5 a 7 mm fora da altura da página de frente (não regravei).
+- [x] O homem perante o infinito (MFS-057): gravado (249 páginas), seguindo o conteúdo e 29 páginas à mão.
 
 ## Continuação 2 de 24/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao2.md`, "pode" D-1161)
 

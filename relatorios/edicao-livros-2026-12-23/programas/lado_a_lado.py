@@ -33,7 +33,7 @@ def main(livro: str, nome: str, variante: str, titulo: str, *pedidos: str) -> in
                       "metade": [a, 0, b, 1], "final": f"pdfs/{nome}-{variante}.pdf", "pag_final": int(pag),
                       "onde_orig": f"folha {m['folha']}" + (f", à {lado}" if lado in ("esquerda", "direita") else ""),
                       "zoom_orig": [a + x0 * (b - a), y0, a + x1 * (b - a), y1],
-                      "caminho": f"dividida (o do ScanTailor), endireitada, {CAMINHO.get(variante, variante)}, Preto e branco, Margens iguais"})
+                      "caminho": f"dividida (o do ScanTailor), endireitada, {CAMINHO.get(variante) or CAMINHO["conteudo2"]}, Preto e branco, Margens iguais"})
     arq = AQUI / "legib" / f"{base}.json"
     arq.write_text(json.dumps(casos, ensure_ascii=False, indent=1), encoding="utf-8")
     return subprocess.run([sys.executable, "-B", str(AQUI / "legibilidade.py"), "--casos", str(arq)]).returncode

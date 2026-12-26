@@ -37,7 +37,22 @@ def cinza(arq: str, pagina: int, dpi: int, recorte=None) -> np.ndarray:
 
 
 def achar(orig_arq, orig_pag, recorte, final_arq, final_pag, dpi=150):
-    """O trecho do original (recorte) dentro da página final: devolve (frações no final, nota)."""
+    """O trecho do original (recorte) dentro da página final: devolve (frações no final, nota).
+
+    Primeiro pela página inteira (`achar_lugar` do perdas.py, a mesma conta do conferir_livro.py): o trecho com muito branco ou
+    muitas linhas iguais era achado no lugar errado (O homem perante o infinito, 26/12: nota 0,10). Se a página inteira não
+    casar, a comparação só do trecho, como antes."""
+    import perdas as PD
+    with fitz.open(orig_arq) as od, fitz.open(final_arq) as fd:
+        o, e = PD.cinza(od, orig_pag), PD.cinza(fd, final_pag)
+    lugar = PD.achar_lugar(o, e)
+    if lugar is not None and lugar[1] >= 0.5:
+        inv = cv2.invertAffineTransform(lugar[0])
+        (oh, ow), (eh, ew) = o.shape, e.shape
+        x0, y0 = inv @ np.array([recorte[0] * ow, recorte[1] * oh, 1.0])
+        larg, alt = (recorte[2] - recorte[0]) * ow, (recorte[3] - recorte[1]) * oh
+        x0, y0 = min(max(0, x0), max(0, ew - larg)), min(max(0, y0), max(0, eh - alt))
+        return [x0 / ew, y0 / eh, min(1.0, (x0 + larg) / ew), min(1.0, (y0 + alt) / eh)], float(lugar[1])
     modelo = cinza(orig_arq, orig_pag, dpi, recorte)
     alvo = cinza(final_arq, final_pag, dpi)
     if modelo.shape[0] > alvo.shape[0] or modelo.shape[1] > alvo.shape[1]:

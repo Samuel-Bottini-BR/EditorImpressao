@@ -155,6 +155,12 @@ def main(argv: list[str]) -> int:
                 desenc.append((m["esquerda"]["pag"], m["direita"]["pag"], round(dif, 1)))
     print(f"alturas: {len(desenc)} de {sum(1 for m in folhas.values() if len(m) == 2)} pares saíram 2 mm ou mais fora do scan"
           f" (+ = a da esquerda mais alta):", desenc)
+    # qual das duas saiu do lugar: a que mais se afasta do comum do livro (a página curta, de fim de capítulo, que o "seguindo o
+    # conteúdo" centraliza 2 cm para baixo; O homem perante o infinito, 26/12). Pronto para o `rodar.py justo`.
+    meio_ = float(np.median([d["sobe"] for d in dados if "sobe" in d])) if any("sobe" in d for d in dados) else 0.0
+    porpag = {d["pag"]: d for d in dados}
+    print("fora do lugar (para acertar à mão):", ",".join(str(max((e, d_), key=lambda q: abs(porpag[q]["sobe"] - meio_)))
+                                                         for e, d_, dif in desenc if abs(dif) >= 3) or "nenhuma")
     cheias = [d for d in dados if d["caixa"] and d["caixa"][3] - d["caixa"][1] > 0.6 * minis[0][1].shape[0]]
     if cheias:
         alt = {d["pag"]: d["tam"][1] * 10 for d in cheias}

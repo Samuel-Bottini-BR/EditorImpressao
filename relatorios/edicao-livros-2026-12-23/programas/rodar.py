@@ -160,6 +160,11 @@ def cmd_justo(arquivo: str, nome: str, variante: str, paginas: str) -> int:
     arq = arquivo if arquivo.endswith(".pdf") else arquivo + ".pdf"
     subprocess.run([sys.executable, str(AQUI / "calc_justo.py"), str(LIVROS / arq), str(_destino(nome, variante)),
                     ",".join(f"{a}={b}" for a, b in pares)], check=True, stdout=subprocess.DEVNULL)
+    # a página curta estica até a altura da de frente, se o PDF já foi medido (senão sai 1 cm mais baixa; nivelar_alvos.py)
+    if (RASCUNHO / f"conf/{nome}-{variante}/medidas.json").exists():
+        subprocess.run([sys.executable, str(AQUI / "nivelar_alvos.py"), str(LIVROS / arq), nome, variante], check=True)
+    else:
+        print("SEM MEDIDAS dessa variante: as páginas curtas ficaram justas (rode o conferir_livro.py antes)")
     subprocess.run([sys.executable, str(AQUI / "ver_alvos.py"), str(RASCUNHO / f"conf/{nome}-alvos.png")], check=True)
     return 0
 
