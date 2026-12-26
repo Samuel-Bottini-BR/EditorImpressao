@@ -1237,3 +1237,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 26/12/2026 | **As Margens seguem de pé, depois do motor (D-1168).** Ele: "4- ok" | chat | Samuel |
 | 26/12/2026 | **A edição dos livros deixa de usar uma cópia inteira do programa para cada agente (D-1169).** Ele: "usando uma copia do programa para cada agente, isso não precisa." | chat | Samuel |
 | 26/12/2026 | **Aprovados os revisores dos livros que faltam e o conferente do texto das Filosofias (D-1170).** Ele: "19 e 20 - pode colocar os agentes para revisar" | chat | Samuel |
+| 26/12/2026 | **Aprovado o agente que termina a entrega da terceira parte do motor da prévia (D-1171).** Ele: "1 - aprovo" | chat | Samuel |
