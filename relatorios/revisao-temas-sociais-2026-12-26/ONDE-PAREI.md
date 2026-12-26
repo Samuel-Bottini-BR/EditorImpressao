@@ -203,3 +203,37 @@ ficaram mais desencontradas do que no scan.
 - 148 (152): certa; pontinhos à direita embaixo
 - 149 (153): certa
 - 150 (154): certa
+- 151 (155): certa
+- 152 (156): texto certo; ERRO outra altura que a 153 (6 mm mais baixo)
+- 153 (157): certa
+- 154 (158): texto certo; ERRO risco em pé à direita
+- 155 (159): certa
+- 156 (160): texto certo; ERRO risco em pé à direita
+- 157 (161) curta: certa
+- 158 branca: certa
+- 159 (163) abertura: texto certo; ERRO risco deitado no pé, fino, 3 cm
+- 160 (164): texto certo; ERRO risco em pé à direita embaixo, e outra altura que a 161 (2 mm)
+- 161 (165) curta: certa
+- 162 branca: certa
+- 163 (167) abertura: texto certo; ERRO risco deitado no pé
+- 164 (168): texto certo; ERRO risco em pé à direita
+- 165 (169): certa
+- 166 (170): texto certo; ERRO risco em pé à direita, e outra altura que a 167 (2 mm)
+- 167 (171) curta: certa
+- 168 branca: certa
+- 169 (173) título de parte: certa
+- 170 branca: certa
+- 171 (175) abertura: texto certo; ERRO risco deitado no pé
+- 172 (176): texto certo; ERRO risco em pé à direita, grosso
+- 173 (177): certa
+- 174 (178): texto certo; ERRO risco em pé à direita, grosso
+- 175 (179): certa
+- 176 (180) curta: texto certo; ERRO risco em pé à direita, e outra altura que a 177 (7 mm)
+- 177 (181) abertura: texto certo; ERRO risco deitado no pé
+- 178 (182): texto certo; ERRO risco em pé à direita
+- 179 (183): certa
+- 180 (184) curta: texto certo; ERRO risco em pé à direita, e outra altura que a 181 (9 mm); cabeçalho bem mais alto que
+  nas outras páginas
+- 181 (185) abertura: texto certo; ERRO risco deitado no pé
+- 182 (186): texto certo; ERRO risco em pé à direita
+- 183 (187): certa
