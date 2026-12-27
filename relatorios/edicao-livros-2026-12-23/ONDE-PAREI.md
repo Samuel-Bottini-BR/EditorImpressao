@@ -1,5 +1,38 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Checkpoint de 26/12/2026, 21:10 (continuação 3): onde está cada livro
+
+**Gravados nesta continuação** (em `D:\Livros para imprimir\Mário Ferreira dos Santos\`; os avisos inteiros estão no registro):
+
+| Livro | Páginas | Avisos principais |
+|---|---|---|
+| Noologia geral (MFS-052 = 053) | 223 | faltam no scan 2 folhas; quem revisou leu 94-95 onde eu anotei 90-91: conferir |
+| O problema social (MFS-055 = 060) | 223 | 40 páginas à mão; p. 5, 6 e 25 fora da altura por 5 a 7 mm |
+| O homem perante o infinito (MFS-057) | 249 | 29 à mão |
+| Psicologia (MFS-069 = 070) | 284 | 21 à mão; o arquivo de origem trazia comentários de leitor, tirados na cópia |
+| Práticas de oratória (MFS-068) | 229 | |
+| Sociologia fundamental e Ética fundamental (MFS-074 = 075) | 242 | |
+| Teoria do conhecimento (MFS-076 = 077) | 259 | nenhuma à mão |
+| Tratado de economia I (MFS-081 = 084) | 223 | 3 à mão |
+| Tratado de economia II (MFS-080 = 082) | 221 | 9 à mão |
+| Tratado de simbólica (MFS-083 = 088) | 253 | 4 à mão; 18 páginas 2 a 3 cm mais baixas |
+| Páginas várias (MFS-071) | 233 | 31 à mão |
+| Métodos lógicos I (MFS-049) | 248 | 18 à mão; 9 páginas com defeito do xerox |
+| Métodos lógicos II (MFS-048 = 050) | 231 | 8 à mão; **faltam as p. 81 a 96 no próprio arquivo** |
+
+**Em andamento: Métodos lógicos III (MFS-051).** Na pasta fixa já existem o projeto (`dados\`) e o PDF final conferido,
+`pdfs\metodos-logicos-3-conteudo2.pdf` (247 páginas, completo). Falta só: gravar com `programas/gravar_no_destino.py`
+(pasta `Métodos lógicos e dialécticos\Volume III\`), o diário e o commit.
+
+**Faltam, na ordem:**
+1. Filosofia e cosmovisão (MFS-034 = 036 = 037; `livros\cosmovisao.pdf`, 133 folhas): olhado inteiro, ainda não aberto no programa.
+   Plano: "não dividir esta" na folha 2 (folha de rosto, uma página só) e arrastar a folha 2 para a frente da 1; tirar a metade
+   direita da folha 133; número impresso = página do PDF + 4.
+2. Opera parva (LUL-101 = 102; `livros\opera-parva.pdf`): olhado; tamanho declarado normal. Item 4: lado a lado e a pergunta.
+3. Dicionário de pedagogia, vol. I (MFS-018; `livros\pedagogia-1.pdf`): olhado; fotografias nas folhas 32, 33, 41, 42, 66, 67, 75
+   e 76. Item 4: lado a lado e a pergunta.
+4. Item 5 (notas para a skill, versão 5) e item 6 (entrega).
+
 ## Continuação 3 de 26/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao3.md`, "pode" D-1173)
 
 Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao3`, ramo

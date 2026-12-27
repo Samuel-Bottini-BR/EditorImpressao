@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "metodos-logicos-3-1",
+  "livro": "Métodos lógicos e dialécticos III",
+  "oque": "folha de rosto",
+  "orig": "livros/metodos-logicos-3.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-3-conteudo2.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 2, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-3-2",
+  "livro": "Métodos lógicos e dialécticos III",
+  "oque": "notas de rodapé",
+  "orig": "livros/metodos-logicos-3.pdf",
+  "pag_orig": 83,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-3-conteudo2.pdf",
+  "pag_final": 155,
+  "onde_orig": "folha 83, à direita",
+  "zoom_orig": [
+   0.55,
+   0.6,
+   0.975,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-3-3",
+  "livro": "Métodos lógicos e dialécticos III",
+  "oque": "o objeto do scanner por cima do título, já no livro",
+  "orig": "livros/metodos-logicos-3.pdf",
+  "pag_orig": 12,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-3-conteudo2.pdf",
+  "pag_final": 20,
+  "onde_orig": "folha 12, à esquerda",
+  "zoom_orig": [
+   0.05,
+   0.55,
+   0.475,
+   0.95
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-3-4",
+  "livro": "Métodos lógicos e dialécticos III",
+  "oque": "abertura de capítulo",
+  "orig": "livros/metodos-logicos-3.pdf",
+  "pag_orig": 78,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-3-conteudo2.pdf",
+  "pag_final": 145,
+  "onde_orig": "folha 78, à direita",
+  "zoom_orig": [
+   0.55,
+   0.05,
+   0.975,
+   0.6
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-3-5",
+  "livro": "Métodos lógicos e dialécticos III",
+  "oque": "alto da página fraco, já no livro",
+  "orig": "livros/metodos-logicos-3.pdf",
+  "pag_orig": 125,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-3-conteudo2.pdf",
+  "pag_final": 235,
+  "onde_orig": "folha 125, à direita",
+  "zoom_orig": [
+   0.525,
+   0.05,
+   0.975,
+   0.4
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-3-6",
+  "livro": "Métodos lógicos e dialécticos III",
+  "oque": "a última página",
+  "orig": "livros/metodos-logicos-3.pdf",
+  "pag_orig": 131,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-3-conteudo2.pdf",
+  "pag_final": 247,
+  "onde_orig": "folha 131, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]
