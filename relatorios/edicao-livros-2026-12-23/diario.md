@@ -778,3 +778,21 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   risco preto por cima do texto; 24, 242 e 243 com o alto fraco. O número da biblioteca, quase apagado, no alto da 1, saiu cortado.
 - **Lado a lado:** `prints/legibilidade-metodos-logicos-1-1.png` a `-6.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume I\` (248 páginas), 1 linha no registro e nas colunas.
+
+### Métodos lógicos e dialécticos, volume II (MFS-048 = MFS-050), 26/12, 20:35
+
+- **Faltam 16 páginas no próprio arquivo, as impressas 81 a 96** (um caderno inteiro). Li a emenda: a p. 80 acaba em "podemos ver que" e a
+  seguinte é a 97, "Deus existe é conceptualmente verdadeiro". No lugar delas o exemplar traz as p. 65 a 80 de novo. O índice mostra
+  capítulos nas p. 87, 89, 91, 92 e 94. Os dois arquivos da planilha são iguais, então nenhum completa o outro. Não é defeito do
+  programa: é do exemplar.
+- **Tiradas:** a metade em branco da folha 1; as folhas 39 a 46 (repetidas); as folhas 61 e 80 (papel por cima do texto; ficaram a 62 e a
+  81). 126 folhas viraram 231 páginas. Em branco: PDF 2, 6, 196 e 206.
+- **Filtro:** Preto e branco (comparado de perto na p. 60; no Original e no Melhorar a letra fica com a borda cinza).
+- **Corte:** os três jeitos. De sempre: risco preto em 120 páginas; sem corte: 173; seguindo o conteúdo: 3. Usei o último e acertei à mão 8
+  páginas: 1 e 231 (faixa preta deitada no alto), 4 e 81 (carimbo e escrita da biblioteca inteiros), 11, 78, 149 e 221 (sujeira solta que
+  alargava o corte do livro inteiro).
+- **Conferido:** faltas, páginas cortadas à mão, avisos, folhas de contato dos dois PDFs (as 231 páginas) e os 6 prints
+  `prints/legibilidade-metodos-logicos-2-1.png` a `-6.png`: nenhuma letra perdida. O número quase apagado da biblioteca na p. 1 saiu.
+- **Efeito das "Margens iguais", anotado e não consertado:** 20, 32, 70, 142, 200 e 214 saem 1,1 a 1,4 cm fora da altura da página ao lado.
+- **Defeito do xerox:** 20 (dobra) e 223 (alto fraco).
+- **Gravado** em `Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume II\` (231 páginas), 2 linhas no registro e nas colunas.
