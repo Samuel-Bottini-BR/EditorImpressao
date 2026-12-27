@@ -428,3 +428,9 @@ Ficha [layout](../itens/layout.md).
 
 
 - **11/12/2026 — o filtro de 10 páginas de teste (D-1032).** Palatino 57, Horas 14, Boécio 3, 7 e 22, Marial 7 (sem resposta dele em lugar nenhum) e Siebmacher 7 e 9, Rhetorica 18 e 73 (só por indício). Fica para quando houver teste numa delas; a gerente pergunta ao abrir a ordem do teste, com a imagem da página. A proposta com as sugestões: `relatorios/construcao-2026-12-01/caminho-das-paginas-2026-12-11/proposta.md` no ramo `caminho-das-paginas-2026-12-11` (`36a3df26`). Palavras dele: "isso fica para ser respondido quando formos fazer testes em paginas por enquanto ficamos só com o que tenos acertado ok? é só deixar anotado." Quando ele escolher, a escolha é gravada no caminho daquela página no `gabarito/lista.json`, com a data e as palavras dele, para nenhum teste perguntar de novo (ele: "tem que deixar anotado para que aproxima vez que precise disso eu escolhe no ponto especifico, e assim o teste fica salvo").
+
+## Abertas em 26/12/2026 (PARTE -61 do histórico)
+
+- **Chat, a qualidade:** "Ficou claro agora? Se ficou, você aprova que eu escreva o plano desse conserto, para você ver antes de alguém mexer no programa?" (opção A; ele disse "não entendi" e "não entendi isso dos centimetros", e a última explicação ficou sem resposta).
+- **Chat, o motor:** "Você aprova o conserto desses dois defeitos do motor agora, antes de juntar e de começar as Margens?"
+- **Central:** 9 respostas dele, de 08 e 11/12, esperam a gerente (texto exato na PARTE -61 §6).

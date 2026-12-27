@@ -1,6 +1,6 @@
 # Editor de Impressão — documento para colar no Claude
 
-Atualizado em 24/12/2026, manhã (PARTE -60; a anterior, PARTE -59, é de 22/12, noite). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
+Atualizado em 26/12/2026, noite (PARTE -61; a anterior, PARTE -60, é de 24/12, manhã). Desde 19/10 a memória por assunto fica em `memoria/` (índice `memoria/INDICE.md`). Versão **máxima**: reúne o histórico institucional, o
 que o programa é, todas as funcionalidades pedidas, os 68 pedidos feitos até
 hoje **palavra por palavra**, o que foi feito, o que falta, e os dois
 documentos-fonte inteiros (a especificação original e o prompt de testes) em
@@ -14,7 +14,180 @@ o backup). Repositório git ligado a
 
 ---
 
-# PARTE -60 — Checkpoint de 24/12/2026, manhã: a terceira parte do motor quase entregue e pausada; a terceira rodada da edição com 13 livros prontos em D:\Livros para imprimir; 6 livros revistos página por página por revisores separados; as skills editar-livros (v2) e revisar-livros (v1 e v2) escritas; 25 cópias apagadas e o catálogo do grupo 2 feito; a trava consertada para o mesmo agente voltar; D-1122 a D-1165 (leia isto primeiro)
+# PARTE -61 — Checkpoint de 26/12/2026, noite: a terceira parte do motor entregue e conferida (NÃO ESTÁ PRONTO: dois defeitos só na tela, o conserto espera o "sim"); a raiz da perda de qualidade achada (falta ele escolher A, B ou C, e ele ainda não entendeu a pergunta); 29 PDFs de livros gravados, 16 volumes conferidos; o conserto à mão de 10 volumes aprovado; as skills de livros na versão 3; D-1166 a D-1184 (leia isto primeiro)
+
+Conversa `9bd20c5d` (26/12 14:26 UTC a 27/12 01:00 UTC; no PC, 10h26 a 21h). Foi resumida pelo menos uma vez. **Escrita das
+fontes:** `falas_da_conversa.py --todas --desde 2026-12-24T13:08`, o git de todos os ramos, o Livro (D-1166 a D-1184), o
+`registro_edicao.csv` e a Central lida no checkpoint. A PARTE -60 continua valendo como fundo.
+
+## 0. Para recomeçar (ordem exata)
+
+1. **Ver a linha da trava no começo da conversa** e dizer ao Samuel.
+2. **Retomar a pergunta da qualidade (§6, pergunta 1), devagar.** Ele leu as opções e disse "não entendi"; depois da segunda explicação,
+   "não entendi isso dos centimetros"; a terceira (a etiqueta de tamanho dentro do PDF, como uma foto 3x4) foi a última mensagem antes
+   do checkpoint, e ele **não respondeu**. Se disser de novo que não entendeu, **perguntar qual parte não ficou clara**, sem outra
+   explicação (skill `perguntar-ao-samuel`).
+3. Depois, **uma por vez**: o conserto dos dois defeitos do motor (§6, pergunta 2).
+4. **O agente da edição ainda trabalhava no checkpoint** e para junto com a conversa. Ver onde ele parou: o topo do `ONDE-PAREI.md` do
+   ramo `edicao-livros-continuacao3-2026-12-26` e o `git log` dele. Para continuar é preciso um agente novo numa ordem que continue a
+   dele (D-1001), com a aprovação do Samuel.
+5. **Ordens já aprovadas e não abertas:** o revisor de O homem perante o infinito (D-1178; há uma vaga) e o conserto dos 10 volumes
+   (D-1183; só quando ninguém estiver usando a cópia única da edição). Limite: dois agentes ao mesmo tempo (o terceiro foi só daquela
+   vez, D-1182).
+
+## 1. Onde o projeto está (pelo git)
+
+- **Ramo único `obra-2026-10-26`, ponta `dd527e9d` antes deste checkpoint, igual ao `origin`.** Desde o checkpoint `991d31c8`,
+  **nenhuma linha do programa (`core/`, `ui/`) entrou**: só ordens, marcas, Livro, plano, tokens e as duas skills.
+- **O motor, terceira parte, não está juntado.** Está no ramo `motor-da-previa-parte3-continuacao3-2026-12-26` (`6a61eba2`).
+- **A segunda parte da prévia (`d351dcab`) está na versão de teste desde 22/12;** não há fala dele dizendo que testou. Kaique: 1.2.0.
+- Disco D: 150 GB livres; C: 64 GB.
+
+## 2. Os trabalhos, pelo git
+
+### 2.1 O programa
+
+| trabalho | onde | situação |
+|---|---|---|
+| Terceira parte do motor da prévia (figurinhas e "Todas as páginas" iguais ao PDF, a página guardada no disco) | `ORDEM-continuacao-3.md` (D-1171); `6a61eba2` | **Entregue.** Velocidade igual (GitHub 51965701478); rodada inteira verde (51992895309: 7.474 passaram). |
+| Conferente do motor | `ORDEM-conferencia.md` (D-1160); `f126d889`; relatório `conferencia-parte3` na cópia `conferencia-previa-parte3` | **Entregue: NÃO ESTÁ PRONTO, falta pouco.** 56 páginas do PDF idênticas; o caso dele (p. 12 e 13 de "Na escola de Jesus") certo. Dois defeitos raros, só na tela, causas lidas pela gerente no código: (1) `ui/tarefas.py` `_fotografar` renova o pedido mas não `pedido.conta` (margem errada na figurinha até reabrir); (2) `core/pipeline.py` `garantir_selecao` engole a falha e a página sem a gravura vai para o disco. **O conserto espera o "sim".** O teste com o mouse foi cancelado (D-1167). |
+| Margens (proposta 1) | `relatorios/margens-proposta1-2026-12-24/ORDEM.md` (D-1158, D-1168) | **Não começou.** Só depois de o motor ser juntado; trocar a partida pela ponta do ramo único. |
+| Raiz da perda de qualidade | `relatorios/investigacao-qualidade-do-livro-2026-12-26/ORDEM.md` (D-1181, D-1182); `c93ff8a8`; relatório `raiz-da-qualidade` na cópia `investigacao-qualidade-do-livro` | **Entregue** (§5). Falta ele escolher. |
+
+**Se ele aprovar o conserto do motor:** decisão no Livro e no plano (duas cópias) → ordem de volta ("Continua a ordem", D-926, D-1001),
+com teste que falha antes → conferente só dessa parte → testes no GitHub e no PC → juntar → Margens.
+
+### 2.2 Os livros (planilha de Lúlio e Mário)
+
+**No registro há 29 PDFs em `D:\Livros para imprimir\`** (28 volumes; o Aristóteles tem duas versões).
+
+- **Conferidos, 16 volumes. Nenhum está sem defeito.**
+  - Só defeitos pequenos (6): O problema social, Filosofia da crise, Filosofia Concreta 1, 2 e 3, Obres vol. 3.
+  - No conserto à mão aprovado (10; D-1179, D-1183): Noologia geral, Comentário aos Versos Áureos, Análise dialéctica do marxismo,
+    Artificium, Aristóteles e as mutações, Curso de oratória, Temas sociais II e III, A sabedoria do ser e do nada I e II. Ordem
+    `relatorios/conserto-dos-livros-2026-12-26/ORDEM.md`; cópia e ramo `conserto-dos-livros-2026-12-26` prontos; **não aberta**.
+- **Gravados em 26/12 e ainda sem revisor (12):** O homem perante o infinito (249 p.; revisor aprovado, não aberto), Psicologia (284),
+  Práticas de oratória (229), Sociologia fundamental e Ética fundamental (242), Teoria do conhecimento (259), Tratado de economia I (223)
+  e II (221), Tratado de simbólica (253), Páginas várias (233), Métodos lógicos I (248), II (231) e III (247).
+- **Métodos lógicos II: faltam as páginas 81 a 96 no próprio arquivo** (um caderno; no lugar, as 65 a 80 vêm repetidas). As duas linhas
+  da planilha são o mesmo arquivo. **Ainda não contado ao Samuel antes do checkpoint.**
+- **O último gravado foi o Métodos lógicos III, às 21h03 (`4ce698d9`).** O próximo era a Filosofia e cosmovisão. **Faltam nesta ordem:**
+  Filosofia e cosmovisão, Opera parva, Dicionário de pedagogia vol. I (os dois últimos param para ele ver), notas da skill v5, entrega.
+- **Decididos, sem ordem escrita:** Filosofias da afirmação e da negação pelo xerox MFS-043 (D-1174); Origem dos grandes erros pelo
+  xerox MFS-064, com o digitado só na folha de rosto, no começo da lista de obras e nas p. 14 a 19 (D-1177).
+- **Parados até ele escolher o conserto da qualidade:** os livros em latim de página minúscula (D-1180).
+- **Revisores e conferentes de texto entregues em 26/12:** Temas sociais (`e60c013f`), Oratória (`3ef6126f`), Filosofia da crise
+  (`7122cd80`), Noologia (`e48e2884`), Problema social (`d217a3b2`), texto das Filosofias (`dd13149e`, não é igual), texto da Origem
+  (`b45c7704`, não é igual). Tokens em `relatorios/tokens-dos-revisores.md`.
+- **Jeito novo (D-1172):** uma cópia só do programa, `.claude/worktrees/edicao-dos-livros`, e os projetos na pasta fixa
+  `D:\programas\EditorImpressao-arquivos\projetos-dos-livros\`. Falta testar dois agentes juntos nela.
+
+### 2.3 As skills
+
+`editar-livros` e `revisar-livros` na **versão 3** (`16335c34`, D-1184). As notas do agente da edição (versão 5) ainda vão entrar. As
+skills falam em 8 livros do Lúlio parados; a investigação nova achou 10 com tamanho pequeno demais e 7 grande demais.
+
+## 3. As falas do Samuel e o destino de cada uma (UTC)
+
+- 14:26 "1- vamos continuar o moto, só antes de começar me diga em que parte ele está? [...] 3- cancele 4- ok 8- que consertos? 18 - eu
+  quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa. 19 e 20 - pode colocar os
+  agentes para revisar" → D-1166 a D-1170; perguntas respondidas.
+- 15:01 "1 - aprovo / 2- como funciona a edição com copia leve? [...]" → D-1171; respondido. 15:14 e 15:15 "aprovo, uma cópia só para os
+  agentes de edição" → D-1172. 15:16 "o a gente do motor começou?" → respondido. 15:23 "aprovo, pode abrir o agente da edição" → D-1173.
+- 17:02 a 17:09 (parte por voz) a diferença do xerox para o digitado → "É, vamos usar o Xerox" D-1174; "Faz uma comparação então." "Bota
+  um agente só para fazer isso." D-1175.
+- 17:07 e 17:10 "Tua linguagem está em português de Portugal" / "Pode definir o idioma do. Cloud Code." → `language: pt-BR` no
+  `settings.json` dele; prometido desfazer se o ditado piorar.
+- 17:12 "o motor, como o motor tá?"; 17:13 quantos livros editados e conferidos → respondidos; 17:14 "Sim." → D-1176.
+- 17:19 e 17:24 "no curso de oratória e retórica, foi usado filtro nele?" "Para apagar fundo?" → respondido (só Preto e branco). O resto
+  do áudio (galinha, cobra, salamandra) não era para o projeto.
+- 19:27 o resumo pedido → dado. 19:46 "não entendi sobre o motor está esperando o que?" → respondido. 19:46 "sim a todas as 4 perguntas" →
+  D-1177 a D-1180. 19:47 "pera ai na 4 eu falei sim, mas eu não lembro mais [...] não entendi" → explicado; o "sim" ficou só para esperar.
+- 19:53 "o livro não pode sair pior do que entrou no editor de impressão, tem que achar a causa, a raiz disso" → D-1181.
+- 20:01 "1 - como assim, primeira vaga?" → respondido. 20:03 "pode abrir uma concessão e começar a investigação. 2 - que consertos?" →
+  D-1182; respondido.
+- 20:06 "não, pode fazer, outra coisa, tem novas coisas para colocar na skill?" → D-1183; respondido. 20:10 "pode" → D-1184.
+- 20:16 "me avisa quando a investigação da qualidade terminar: ok" → avisado às 21:52 UTC.
+- 27/12 00:55 "não entendi" e 00:57 "não entendi isso dos centimetros" → explicado de novo, com imagem e depois com a etiqueta do tamanho;
+  **sem resposta**. Depois, `/checkpoint`.
+
+## 4. Decisões fechadas nesta conversa
+
+D-1166 a D-1184 (no Livro, com as palavras dele). A que mais pesa daqui para a frente é a **D-1181: o livro não pode sair pior do que
+entrou.** Nenhuma escolha entre A, B e C foi feita.
+
+## 5. Descobertas e caminhos fechados
+
+- **A raiz da perda de qualidade.** O programa decide os pontos da página nova pelo tamanho em centímetros que o PDF declara, vezes 300
+  por polegada, e nunca olha quantos pontos a foto tem. De 208 arquivos: 10 do Lúlio com tamanho pequeno demais (vê-se no papel), 94 com
+  foto muito boa (quase não se vê), 7 do Lúlio grandes demais, 34 digitados que viram imagem, 63 sem perda. Dos 19 PDFs editados que ela
+  mediu, 4 volumes saíram com menos pontos: Artificium, Obres vol. 3, A sabedoria I e II. Também erram a margem, a régua, o Endireitar e o
+  aviso de qualidade baixa.
+- **As opções:** **A** (sugestão da gerente e do agente, não dele) nunca menos pontos que a foto, e perguntar a altura do livro quando o
+  tamanho é estranho; **B** só os pontos; **C** não mexer no programa e corrigir o tamanho numa cópia dos 17; **D** só comentário. Custo da
+  A: 1,4 a 1,6 vez o tempo, 3,8 no De laudibus. Risco: os filtros foram acertados com menos pontos (contorno branco no Mágico pro da
+  Rhetorica). Nada foi impresso; a altura do De laudibus é suposta.
+- **O Preto e branco engrossa a letra** (até 38% mais tinta) em 11 dos 19 editados que ela mediu. Outra causa, sem conserto conhecido (o
+  jeito testado conserta a Filosofia Concreta e piora A sabedoria). **Se um dia for consertado, vários dos 10 volumes teriam de ser
+  gravados de novo.** Ele foi avisado do defeito; o estudo próprio ainda vai ser proposto.
+- **Duas falhas de teste que não são do ramo** (rodada 52007364427, verde na segunda vez): `test_promessas.py` cai às vezes, e
+  `test_d609_desfazer_e_refazer_...` falhou uma vez. Tudo na Lista de bugs (26/12).
+- **O texto digitado não serve sem comparar:** nos dois livros comparados, o digitado tinha perdas e trocas.
+- **Ambiente:** `extensions.worktreeconfig true` foi ligado no git pela gerente, para as cópias leves (não dito ao Samuel até o checkpoint).
+  Um `python -` (processos 20100/19004, desde 11h40) ficou aberto sem dono conhecido; não foi mexido.
+
+### Erros da gerente nesta conversa (não repetir)
+
+- Mensagem da qualidade com coisa demais de uma vez (números, três opções, outro defeito e o motor): ele não entendeu.
+- Anotou o "sim" da pergunta 4 (latim) como aprovação de conserto; ele não lembrava do caso. Corrigido na D-1180.
+- Usou "primeira vaga" e "consertos" sem explicar.
+- Disse 9 volumes conferidos quando eram 11; e que o texto das Filosofias era igual sem ter comparado tudo.
+- Mudou a pasta de trabalho com um `cd` para a cópia do conferente. Usar `git -C` e caminhos inteiros.
+
+## 6. Perguntas em aberto (o texto exato, no chat)
+
+1. **A qualidade (26/12, ~20h58 no PC):** "Ficou claro agora? Se ficou, você aprova que eu escreva o plano desse conserto, para você ver
+   antes de alguém mexer no programa?" (o conserto é a opção A)
+2. **O motor (26/12, 17h43 no PC):** "Você aprova o conserto desses dois defeitos do motor agora, antes de juntar e de começar as Margens?"
+
+**A contar ou propor, ainda não perguntado:** Métodos lógicos II sem as p. 81 a 96; estudo do Preto e branco que engrossa a letra; "Todas
+as páginas" sem o filtro quando o Dividir está escolhido, fica assim?; revisores dos outros 11 livros novos.
+
+**Mais antigas, sem resposta:** o risco fino da lombada nos xerox fica?; qual versão do Aristóteles vale; apagar os 69 GB do grupo 2;
+apagar `crise-sempre.pdf` e `crise-semcorte.pdf` em `C:\Users\fotog\Documents\Editor de Impressao\`; as 3 cópias que o git recusou; as
+contas repetidas; páginas que precisam de outra cópia (Temas II p. 126, Oratória p. 217, Noologia 6, 7, 94 e 95, Problema social 1 a 5,
+Origem 14 a 19); o ok aos tipos de livro já em preto e branco, digitados e em tons. Mais as da PARTE -60 §6.
+
+**Central: nada novo desde 11/12. Nove respostas dele esperam a gerente** (`lida: false`), com o texto exato:
+
+- `n0411-inverter-letra-clara`: "No caso se é uma função nova, ela tem que ser bem pensada, porque eu queria poder fazer ela só em paginas inteiras, mas também só onde eu marcar  ou fazer com gravura marcadas para não ser mexida."
+- `nm-antes-de-processar`: "Está bom nas marcadas devia ser mudado também é um nome muito ruim,"
+- `nm-folha-pagina`: "Como outros aplicativos resolvem esse problema?"
+- `nm-jeito-pb`: "No caso vai tirar a caixinha do automatico onde eu posso slecionar o que vai?"
+- `nm-montar-dois`: "Cara, isso está super confuso de entender."
+- `nm-montar-frases`: "não entendi o que eu estou tirando e o que eu estou deixando ou mudando."
+- `nm-montar-nomes`: "Esse realmente ficou bem dificil de entender, não sei o que vou estar escolhendo, esse layout das opções de impressão tem que ser bem pensado então, preciso que esteja mais claro o que está sendo trocado nos nomes, eu fiquei bem confuso."
+- `nm-tela-livros`: "continua sendo confuso o que eu estou escolhendo aqui, muita mensagem muita coisa escrita [...] Por favor refaça a pergunta."
+- `v-capa-aviso`: "Eu acho que esse aviso como o falando uma vez por livro, é meio ruim, eu não consegui pensar em que vezes ele pode aparecer, e nós não temos um jeito automatico de resolver isso né? no caso só temos o jeito manual de adicionar uma pagina a direita da pagina que foi para o lado errado né?"
+
+## 7. Próximo passo recomendado
+
+Fazer ele entender e responder a pergunta da qualidade; em seguida, a do motor, porque as Margens esperam por ele.
+
+## 8. Como rodar e testar
+
+- Programa: atalho "(desenvolvimento)" ou `.venv\Scripts\python.exe main.py`.
+- Testes: `.venv\Scripts\python.exe -m pytest tests\<arquivo> -q`; no GitHub: `gh workflow run "Testes no Windows" -R Samuel-Bottini-BR/EditorImpressao --ref claude/list-server-files-gkos8v -f ramo=<ramo> [-f partida=<commit>]`.
+- Trava: `python -m regras_dos_agentes.trava montar|pode|entregar|fechar|parar <ordem> [D-nnn]`. De outra pasta: `PYTHONPATH=D:/programas/EditorImpressao` e `python -P -m ...`, com o caminho inteiro da ordem.
+- **Neste checkpoint a suíte não rodou:** nenhum código do programa mudou no ramo único. Última rodada inteira: 52007364427 (26/12, ramo da investigação, verde na segunda tentativa); a do motor, 51992895309, verde.
+- **Não apagar** as cópias `edicao-*`, `edicao-dos-livros`, `revisao-*`, `conferencia-*`, `investigacao-*` e `motor-da-previa-parte3*`: guardam projetos dos livros, PDFs de relatórios (o git ignora PDF) e trabalho em andamento. A `conferencia-previa-parte3` tem atalhos `modelos` e `gabarito\paginas`: apagar a pasta pode apagar os originais.
+- **Fora do git, de propósito:** PDFs dos relatórios, `modelos\`, `gabarito\paginas`, os livros e os projetos deles.
+- **Só neste PC, sem envio ao GitHub:** 27 commits antigos dos ramos `etapa5-2026-11-17` e `etapa5-preparo-2026-11-17` (as provas do atualizador no PC do Samuel). Não enviados neste checkpoint: o repositório é público e o conteúdo não foi revisto.
+- **O conferente do checkpoint (agente separado) não rodou:** agente sem ordem aprovada a trava barra (como nas PARTEs -58 a -60). A gerente conferiu por programa que os commits citados existem, que os 29 PDFs do registro estão no disco, que as duas cópias do Livro e do plano são iguais e que a memória não tem link quebrado.
+
+---
+
+# PARTE -60 — Checkpoint de 24/12/2026, manhã: a terceira parte do motor quase entregue e pausada; a terceira rodada da edição com 13 livros prontos em D:\Livros para imprimir; 6 livros revistos página por página por revisores separados; as skills editar-livros (v2) e revisar-livros (v1 e v2) escritas; 25 cópias apagadas e o catálogo do grupo 2 feito; a trava consertada para o mesmo agente voltar; D-1122 a D-1165
 
 Conversa `63f45083` (23/12 17:05 a 24/12 12:54 UTC), depois do checkpoint `c6e75bc0` (23/12 03:05 UTC). A conversa foi resumida
 uma vez (24/12 ~03:30 UTC). **Escrita das fontes:** `falas_da_conversa.py --todas --desde 2026-12-23T03:05` (79 falas dele),

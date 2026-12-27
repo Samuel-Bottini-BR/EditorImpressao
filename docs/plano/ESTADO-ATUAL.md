@@ -8,6 +8,14 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 26/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -61](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **O motor da prévia, terceira parte, está entregue e conferido: não está pronto, falta pouco** (ramo `motor-da-previa-parte3-continuacao3-2026-12-26`, `6a61eba2`, não juntado). PDF idêntico e velocidade igual; dois defeitos raros, só na tela. **O conserto espera a aprovação do Samuel.** Depois: juntar e começar as Margens (D-1168). O teste com o mouse foi cancelado (D-1167).
+> - **A raiz da perda de qualidade foi achada:** o programa decide os pontos da página pelo tamanho em centímetros que o arquivo diz ter e joga fora a sobra da foto. Regra dele: o livro não pode sair pior do que entrou (D-1181). **Falta ele escolher A, B ou C; ele ainda não entendeu a pergunta.**
+> - **Edição dos livros:** 29 PDFs em `D:\Livros para imprimir\`; 16 volumes conferidos, nenhum sem defeito; 12 novos sem revisor. Falta no próprio arquivo do Métodos lógicos II as p. 81 a 96.
+> - **Aprovados e não abertos:** o conserto à mão de 10 volumes (D-1183) e o revisor de O homem perante o infinito (D-1178).
+> - **Nada do programa mudou na versão de teste desde 22/12.** Kaique: 1.2.0. 9 respostas antigas da Central esperam a gerente.
+>
+> **Antes (24/12, manhã), já superado:**
 > **Onde o projeto está em 24/12/2026, manhã (vale sobre tudo abaixo; detalhe na [PARTE -60](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **Tudo pausado por ordem do Samuel (D-1165).** Nenhum agente roda; as autorizações da noite (D-1160 a D-1164) esperam ele mandar continuar.
 > - **A terceira parte do motor da prévia está quase entregue** (ramo `motor-da-previa-parte3-continuacao2-2026-12-24`, `1fbe7a5e`): PDF igual ponto por ponto, velocidade igual; falta ler a rodada 51587697629 do GitHub e entregar. Depois: conferente, juntar, teste com o mouse, Margens (proposta 1, ordem pronta).
