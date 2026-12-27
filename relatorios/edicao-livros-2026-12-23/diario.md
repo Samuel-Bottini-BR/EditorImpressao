@@ -759,3 +759,22 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Fica como está:** carimbos nas 3, 4 e 97; altura do texto mudando uns milímetros (até 2 cm nas 160 e 161), defeito já anotado.
 - **Lado a lado:** `prints/legibilidade-paginas-varias-1.png` a `-6.png`: nada perdido.
 - **Gravado** em `Mário Ferreira dos Santos\Páginas várias\` (233 páginas), 1 linha no registro e nas colunas.
+
+### Item 3 — Métodos lógicos e dialécticos, volume I (MFS-049), D comum, 129 folhas
+
+- **Olhei antes:** 3ª edição, novembro de 1962; volume I de III. Completo, até a p. 252 impressa; número impresso = página do PDF + 4.
+  Quatro folhas foram fotografadas duas vezes: comparei as duas de perto e tirei a pior (30, 66, 118 e 127). Tiradas também as duas
+  metades em branco das pontas. Em branco (PDF) 2, 14, 52 e 230. Filtro comparado na p. 60: Preto e branco.
+- **Os três jeitos de cortar:** de sempre, risco preto em 107 páginas; sem corte, 163; seguindo o conteúdo, 3 (as outras 2 apontadas
+  são fios do próprio livro). **Escolhido: seguindo o conteúdo, com 18 páginas à mão** (as que mandavam no tamanho, a marca do vidro
+  no pé das aberturas de capítulo, a borda preta da 58, a faixa do pé da 25).
+- **Defeito do programa, de novo:** a última metade em branco, que eu tinha tirado, voltou sozinha ao rodar o Automático outra vez (o
+  primeiro PDF saiu com 249 páginas). Tirei de novo antes do PDF final. Acontece com metade direita tirada quando a esquerda fica.
+- **Olhei todos os avisos do "Para revisar":** páginas certas; "Corte deixou algo de fora" (83, 142, 189, 216, 217, 219 e 245 do
+  programa) era pingo ou marca do vidro.
+- **Conferido:** as 248 páginas na folha de contato, nos dois PDFs; faltas e páginas à mão abertas; a 28 e a 58 apontadas: abri,
+  inteiras; nenhuma repetida (as apontadas têm só texto parecido).
+- **Fica como está, porque o defeito é do xerox:** 58 com o começo das linhas curvo; 30 e 172 com dobra no meio; 81, 233 e 235 com
+  risco preto por cima do texto; 24, 242 e 243 com o alto fraco. O número da biblioteca, quase apagado, no alto da 1, saiu cortado.
+- **Lado a lado:** `prints/legibilidade-metodos-logicos-1-1.png` a `-6.png`: nada perdido.
+- **Gravado** em `Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume I\` (248 páginas), 1 linha no registro e nas colunas.
