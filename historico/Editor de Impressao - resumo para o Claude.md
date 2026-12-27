@@ -27,7 +27,7 @@ fontes:** `falas_da_conversa.py --todas --desde 2026-12-24T13:08`, o git de todo
    "não entendi isso dos centimetros"; a terceira (a etiqueta de tamanho dentro do PDF, como uma foto 3x4) foi a última mensagem antes
    do checkpoint, e ele **não respondeu**. Se disser de novo que não entendeu, **perguntar qual parte não ficou clara**, sem outra
    explicação (skill `perguntar-ao-samuel`).
-3. Depois, **uma por vez**: o conserto dos dois defeitos do motor (§6, pergunta 2).
+3. Antes dela, se for mais rápido, **confirmar o "ok, vamos finalizar"** (§3): era a aprovação do conserto dos dois defeitos do motor (§6, pergunta 2)?
 4. **O agente da edição ainda trabalhava no checkpoint** e para junto com a conversa. Ver onde ele parou: o topo do `ONDE-PAREI.md` do
    ramo `edicao-livros-continuacao3-2026-12-26` e o `git log` dele. Para continuar é preciso um agente novo numa ordem que continue a
    dele (D-1001), com a aprovação do Samuel.
@@ -70,7 +70,7 @@ com teste que falha antes → conferente só dessa parte → testes no GitHub e 
   Práticas de oratória (229), Sociologia fundamental e Ética fundamental (242), Teoria do conhecimento (259), Tratado de economia I (223)
   e II (221), Tratado de simbólica (253), Páginas várias (233), Métodos lógicos I (248), II (231) e III (247).
 - **Métodos lógicos II: faltam as páginas 81 a 96 no próprio arquivo** (um caderno; no lugar, as 65 a 80 vêm repetidas). As duas linhas
-  da planilha são o mesmo arquivo. **Ainda não contado ao Samuel antes do checkpoint.**
+  da planilha são o mesmo arquivo. Contado ao Samuel no fim do checkpoint; falta ele dizer se procura outra cópia.
 - **O último gravado foi o Métodos lógicos III, às 21h03 (`4ce698d9`).** O próximo era a Filosofia e cosmovisão. **Faltam nesta ordem:**
   Filosofia e cosmovisão, Opera parva, Dicionário de pedagogia vol. I (os dois últimos param para ele ver), notas da skill v5, entrega.
 - **Decididos, sem ordem escrita:** Filosofias da afirmação e da negação pelo xerox MFS-043 (D-1174); Origem dos grandes erros pelo
@@ -110,6 +110,9 @@ skills falam em 8 livros do Lúlio parados; a investigação nova achou 10 com t
 - 20:16 "me avisa quando a investigação da qualidade terminar: ok" → avisado às 21:52 UTC.
 - 27/12 00:55 "não entendi" e 00:57 "não entendi isso dos centimetros" → explicado de novo, com imagem e depois com a etiqueta do tamanho;
   **sem resposta**. Depois, `/checkpoint`.
+- 27/12, ~01:07 a 01:12, depois do checkpoint: "o agente está fazendo o que?" → respondido (começando a Filosofia e cosmovisão). "e o motor acabou?" → respondido, com a
+  pergunta 2 da §6 de novo. **"ok, vamos finalizar"** → pode ser a aprovação do conserto do motor ou só o fim da conversa. **Não foi anotado como aprovação, e nenhum
+  agente foi aberto: confirmar com ele, numa pergunta de sim ou não, antes de escrever a decisão.**
 
 ## 4. Decisões fechadas nesta conversa
 
@@ -148,7 +151,7 @@ entrou.** Nenhuma escolha entre A, B e C foi feita.
 
 1. **A qualidade (26/12, ~20h58 no PC):** "Ficou claro agora? Se ficou, você aprova que eu escreva o plano desse conserto, para você ver
    antes de alguém mexer no programa?" (o conserto é a opção A)
-2. **O motor (26/12, 17h43 no PC):** "Você aprova o conserto desses dois defeitos do motor agora, antes de juntar e de começar as Margens?"
+2. **O motor (26/12, 17h43 no PC):** "Você aprova o conserto desses dois defeitos do motor agora, antes de juntar e de começar as Margens?" Refeita ~21h08: "Você aprova o conserto desses dois defeitos do motor?" Resposta dele: "ok, vamos finalizar" (a confirmar, §3).
 
 **A contar ou propor, ainda não perguntado:** Métodos lógicos II sem as p. 81 a 96; estudo do Preto e branco que engrossa a letra; "Todas
 as páginas" sem o filtro quando o Dividir está escolhido, fica assim?; revisores dos outros 11 livros novos.
