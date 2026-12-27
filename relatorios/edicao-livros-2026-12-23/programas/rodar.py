@@ -16,6 +16,8 @@ Uso (da pasta da cópia de trabalho), com o piloto já aberto:
     python rodar.py tirar "<páginas a tirar>" "<páginas em branco>"
     python rodar.py inserir <página>   (uma página em branco antes dela)
     python rodar.py dividir <folha> <posição 0 a 1>   (arrasta a linha de dividir da folha)
+    python rodar.py mover <página> <antes de>   (arrasta a miniatura da tira)
+    python rodar.py naodividir <folha>   (a folha traz uma página só)
     python rodar.py justo <livro> <nome> <variante> "<pág do PDF=pág do programa,...>"   (corte à mão: mosaico dos alvos)
     python rodar.py arrastar <nome>   (arrasta as alças até os alvos, depois de eu olhar)
     python rodar.py soltar <páginas do programa>   (desfaz o corte à mão: "usar o corte do programa")
@@ -140,6 +142,20 @@ def cmd_dividir(folha: str, posicao: str) -> int:
     """Arrasta a linha de dividir de uma folha (q_dividir)."""
     guarda(folha=int(folha), posicao=float(posicao))
     mostrar("q_dividir", pedido(P / "q_dividir.py", 90))
+    return 0
+
+
+def cmd_mover(pagina: str, antes_de: str) -> int:
+    """Muda uma página de lugar arrastando a miniatura (q_mover)."""
+    guarda(mover=int(pagina), antes_de=int(antes_de))
+    mostrar("q_mover", pedido(P / "q_mover.py", 120))
+    return 0
+
+
+def cmd_naodividir(folha: str) -> int:
+    """Clica "não dividir esta" numa folha (q_nao_dividir)."""
+    guarda(folha=int(folha))
+    mostrar("q_nao_dividir", pedido(P / "q_nao_dividir.py", 120))
     return 0
 
 

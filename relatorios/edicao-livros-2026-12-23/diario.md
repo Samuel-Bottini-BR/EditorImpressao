@@ -796,3 +796,20 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
 - **Efeito das "Margens iguais", anotado e não consertado:** 20, 32, 70, 142, 200 e 214 saem 1,1 a 1,4 cm fora da altura da página ao lado.
 - **Defeito do xerox:** 20 (dobra) e 223 (alto fraco).
 - **Gravado** em `Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume II\` (231 páginas), 2 linhas no registro e nas colunas.
+
+### Métodos lógicos e dialécticos, volume III (MFS-051), 26/12, 21:15
+
+- **Completo:** 3ª edição, fevereiro de 1963; da p. 11 à bibliografia (p. 251). Número impresso = página do PDF + 4, conferido no começo,
+  no meio e no fim. 131 folhas viraram 247 páginas.
+- **Tiradas:** a metade em branco da folha 1 e as folhas 6, 23, 50, 59, 65, 95 e 106, fotografadas duas vezes (ampliei as duas de cada par
+  e fiquei com a melhor). Em branco: PDF 2, 6, 16, 32, 42, 88, 94, 128 e 162. A 16 (p. 20 impressa) é em branco com sujeira, e o programa
+  não avisou: achei no mosaico e marquei à mão.
+- **Corte:** os três jeitos. De sempre: risco preto em 136 páginas; sem corte: 193; seguindo o conteúdo: 2. Usei o último e acertei 19
+  páginas à mão (faixa preta deitada, marca do vidro no pé, carimbo e escrita inteiros).
+- **Aprendido:** a página cortada à mão sai da conta do corte automático, mas conta para o tamanho final. Por causa do carimbo da 97 e da
+  escrita da 4, a folha do livro inteiro ficou com 16,3 x 22,9 cm (os outros dois volumes têm uns 14,4 x 21,4).
+- **Erro meu:** rodei o "voltar" com a janela "Antes de processar" aberta, e ela se fechou; mandei processar outra vez e saiu certo.
+- **Conferido:** as 247 páginas na folha de contato, os avisos, as 19 à mão, as faltas e os 6 prints
+  `prints/legibilidade-metodos-logicos-3-1.png` a `-6.png`: nenhuma letra do livro perdida. Nenhuma página fora de altura nem repetida.
+- **Defeito do xerox:** um objeto preto do scanner sobre letras nas 1, 3, 14, 18, 20, 24, 26, 31 e 245; o alto da 235 borrado.
+- **Gravado** em `Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume III\` (247 páginas), 1 linha no registro e nas colunas.

@@ -19,10 +19,9 @@
 | Páginas várias (MFS-071) | 233 | 31 à mão |
 | Métodos lógicos I (MFS-049) | 248 | 18 à mão; 9 páginas com defeito do xerox |
 | Métodos lógicos II (MFS-048 = 050) | 231 | 8 à mão; **faltam as p. 81 a 96 no próprio arquivo** |
+| Métodos lógicos III (MFS-051) | 247 | 19 à mão; completo; 9 páginas com o objeto preto do scanner sobre letras |
 
-**Em andamento: Métodos lógicos III (MFS-051).** Na pasta fixa já existem o projeto (`dados\`) e o PDF final conferido,
-`pdfs\metodos-logicos-3-conteudo2.pdf` (247 páginas, completo). Falta só: gravar com `programas/gravar_no_destino.py`
-(pasta `Métodos lógicos e dialécticos\Volume III\`), o diário e o commit.
+**Em andamento: Filosofia e cosmovisão** (o primeiro da lista abaixo), abrindo no programa.
 
 **Faltam, na ordem:**
 1. Filosofia e cosmovisão (MFS-034 = 036 = 037; `livros\cosmovisao.pdf`, 133 folhas): olhado inteiro, ainda não aberto no programa.
@@ -84,7 +83,7 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 - [x] Páginas várias (MFS-071): gravado, 233 páginas, 31 à mão, nada perdido.
 - [x] Métodos lógicos I (MFS-049): gravado, 248 páginas, 18 à mão.
 - [x] Métodos lógicos II (MFS-048 = 050): gravado, 231 páginas, 8 à mão; **faltam as p. 81 a 96 no próprio arquivo**.
-- [ ] Métodos lógicos III (MFS-051): começando (tirar as folhas 6, 23, 50, 59, 65, 95 e 106).
+- [x] Métodos lógicos III (MFS-051): gravado, 247 páginas, 19 à mão; completo; 9 páginas com o objeto preto do scanner sobre letras.
 - [x] Psicologia (MFS-069 = 070): gravado (284 páginas), seguindo o conteúdo e 21 páginas à mão. **Para a gerente:** o PDF de origem
   tem 3 comentários de um leitor (seta em cima do número da p. 58); editei de uma cópia de trabalho sem eles (diário).
 
