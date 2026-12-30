@@ -57,7 +57,7 @@ sem a guarda no disco. Não é desta parte. Se achar que a guarda no disco piora
 - `ui/tarefas.py`
 - `ui/tela_conferir.py` — só o que pede a miniatura e o que diz a ela o lugar e as margens
 - `core/motor_da_pagina.py`
-- `core/pipeline.py` — só o que acontece quando `garantir_selecao`, `_sem_fundo_da_folha` ou outro passo do desenho dá erro; nenhuma conta
+- `core/pipeline.py` — só o que acontece quando a procura da gravura, o "Tirar o fundo" ou outro passo do desenho dá erro; nenhuma conta
 - `core/paginas_guardadas.py` — só se o item 1 mostrar que é preciso
 - `novo:tests/test_motor_da_previa_parte3_conserto.py`
 - `relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md`
@@ -230,3 +230,5 @@ Completa: depois, um agente novo confere os dois consertos e o que está ao redo
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `conserto` nos três formatos; o número e o resultado da rodada do
 GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e
 push no ramo `motor-da-previa-parte3-conserto-2026-12-30`.
+
+**Pode:** 30/12/2026 — D-1186 — texto 1ffe64790563 — selo bd7baeb31662
