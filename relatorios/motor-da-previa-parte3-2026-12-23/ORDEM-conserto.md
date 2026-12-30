@@ -224,7 +224,7 @@ Completa: depois, um agente novo confere os dois consertos e o que está ao redo
 - **Resumo:** um agente novo primeiro lista, sem mexer em nada, tudo o que pode ficar com valor velho e tudo o que pode dar erro calado.
   Depois escreve os testes que mostram os dois defeitos, conserta um e depois o outro, prova que o PDF não mudou e que nada ficou mais
   lento, e entrega. Não mexe no jeito de achar gravura, nem na gravura que estoura na hora do erro.
-- **Sim do Samuel:** a preencher quando ele aprovar
+- **Sim do Samuel:** D-1186
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `conserto` nos três formatos; o número e o resultado da rodada do
