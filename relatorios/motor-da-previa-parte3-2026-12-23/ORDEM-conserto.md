@@ -13,7 +13,7 @@ parte do ONDE-PAREI e do ramo.
 própria página sai errada. Esta ordem pede.
 
 ## Continua a ordem
-`relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-continuacao-3.md`
+`relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conferencia.md`
 
 ## Passo do plano
 Passo 7 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`): a raiz "a prévia não acompanha o PDF" (D-1041), terceira parte.
@@ -65,7 +65,7 @@ sem a guarda no disco. Não é desta parte. Se achar que a guarda no disco piora
 - `novo:relatorios/motor-da-previa-parte3-2026-12-23/conserto.html`
 - `novo:relatorios/motor-da-previa-parte3-2026-12-23/conserto.pdf`
 - `novo:relatorios/motor-da-previa-parte3-2026-12-23/conserto/` — os programas das provas e as fotos
-- `novo:_tmp/` — os temporários (fora do git)
+- `novo:relatorios/motor-da-previa-parte3-2026-12-23/_tmp/` — os temporários (fora do git)
 
 ## Não pode mexer
 1. **O que a pessoa escolheu.** O que decide é se um passo **deu erro**, nunca como a imagem ficou. A gravura em preto e branco puro que a
@@ -80,7 +80,7 @@ sem a guarda no disco. Não é desta parte. Se achar que a guarda no disco piora
 6. **Nada novo na tela:** nenhum aviso, texto, botão ou bolinha. Nenhum arquivo de dados muda de formato.
 7. **Os testes antigos.** Nenhum muda, nem os da terceira parte. Se um falhar, pare e avise.
 8. **O computador do Samuel:** nenhuma janela na tela dele, nenhum programa dele fechado, os livros e projetos dele só em cópia, a pasta de
-   dados dos testes em `_tmp/`. Nenhum outro agente aberto, nenhum `git config`, nenhuma junção de ramos. Nunca apague pasta que tenha
+   dados dos testes em `relatorios/motor-da-previa-parte3-2026-12-23/_tmp/`. Nenhum outro agente aberto, nenhum `git config`, nenhuma junção de ramos. Nunca apague pasta que tenha
    dentro o atalho para `modelos` ou `gabarito/paginas`.
 
 ## Prova que falha antes e passa depois
@@ -231,4 +231,4 @@ O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `conser
 GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e
 push no ramo `motor-da-previa-parte3-conserto-2026-12-30`.
 
-**Pode:** 30/12/2026 — D-1186 — texto 1ffe64790563 — selo bd7baeb31662
+**Pode:** 30/12/2026 — D-1186 — texto 14150788c738 — selo d11ece733516
