@@ -1,0 +1,60 @@
+# Saída de passos_com_erro.py em 30/12/2026, no programa de f126d889. Fora daqui: uma rodada de 'pontinhos' com o nome da opção errado (o erro não chegou
+# a acontecer), refeita. 'biblioteca_do_preto' diz 0 vezes porque o erro é na abertura da biblioteca, antes da contagem.
+gravura | o passo deu erro: 1 vezes | guardadas no disco: 2
+gravura | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 24.962, "pontos_%": 26.173}, "com_erro_x_certa": {"media": 24.962, "pontos_%": 26.173}}
+tirar_fundo | o passo deu erro: 1 vezes | guardadas no disco: 2
+tirar_fundo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": "tamanhos (2208, 1447) e (2207, 1447)", "com_erro_x_certa": "tamanhos (2208, 1447) e (2207, 1447)"}
+figuras_no_tirar_fundo | o passo deu erro: 1 vezes | guardadas no disco: 2
+figuras_no_tirar_fundo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": "tamanhos (2208, 1447) e (2207, 1447)", "com_erro_x_certa": "tamanhos (2208, 1447) e (2207, 1447)"}
+modelo_no_tirar_fundo | o passo deu erro: 1 vezes | guardadas no disco: 2
+modelo_no_tirar_fundo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 1.462, "pontos_%": 2.241}, "com_erro_x_certa": {"media": 1.462, "pontos_%": 2.241}}
+letras_com_a_cor | o passo deu erro: 1 vezes | guardadas no disco: 2
+letras_com_a_cor | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 11.86, "pontos_%": 11.523}, "com_erro_x_certa": {"media": 11.86, "pontos_%": 11.523}}
+reduzir_cores | o passo deu erro: 1 vezes | guardadas no disco: 2
+reduzir_cores | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 11.146, "pontos_%": 15.372}, "com_erro_x_certa": {"media": 11.146, "pontos_%": 15.372}}
+igualar_luz | o passo deu erro: 1 vezes | guardadas no disco: 2
+igualar_luz | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.251, "pontos_%": 0.017}, "com_erro_x_certa": {"media": 0.251, "pontos_%": 0.017}}
+chuvisco | o passo deu erro: 1 vezes | guardadas no disco: 2
+chuvisco | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 4.108, "pontos_%": 1.181}, "com_erro_x_certa": {"media": 4.108, "pontos_%": 1.181}}
+suavizar | o passo deu erro: 2 vezes | guardadas no disco: 2
+suavizar | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.58, "pontos_%": 0.232}, "com_erro_x_certa": {"media": 0.58, "pontos_%": 0.232}}
+jeito_do_scantailor | o passo deu erro: 1 vezes | guardadas no disco: 2
+jeito_do_scantailor | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 10.633, "pontos_%": 4.17}, "com_erro_x_certa": {"media": 10.633, "pontos_%": 4.17}}
+desentortar | o passo deu erro: 1 vezes | guardadas no disco: 2
+desentortar | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 56.38, "pontos_%": 43.943}, "com_erro_x_certa": {"media": 56.38, "pontos_%": 43.943}}
+desentortar | o passo deu erro: 1 vezes | guardadas no disco: 2
+desentortar | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 36.989, "pontos_%": 23.373}, "com_erro_x_certa": {"media": 36.989, "pontos_%": 23.373}}
+endireitar | o passo deu erro: 1 vezes | guardadas no disco: 2
+endireitar | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 2.377, "pontos_%": 2.159}, "com_erro_x_certa": {"media": 2.377, "pontos_%": 2.159}}
+endireitar | o passo deu erro: 1 vezes | guardadas no disco: 2
+endireitar | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 1.211, "pontos_%": 0.241}, "com_erro_x_certa": {"media": 1.211, "pontos_%": 0.241}}
+leitor_de_texto | o passo deu erro: 1 vezes | guardadas no disco: 2
+leitor_de_texto | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.985, "pontos_%": 0.386}, "com_erro_x_certa": {"media": 0.985, "pontos_%": 0.386}}
+biblioteca_do_preto | o passo deu erro: 0 vezes | guardadas no disco: 2
+biblioteca_do_preto | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.186, "pontos_%": 0.073}, "com_erro_x_certa": {"media": 0.186, "pontos_%": 0.073}}
+modelo_no_tirar_fundo | o passo deu erro: 1 vezes | guardadas no disco: 2
+modelo_no_tirar_fundo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 1.626, "pontos_%": 2.705}, "com_erro_x_certa": {"media": 1.626, "pontos_%": 2.705}}
+modelo_no_tirar_fundo | o passo deu erro: 1 vezes | guardadas no disco: 2
+modelo_no_tirar_fundo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.0, "pontos_%": 0.0}, "com_erro_x_certa": {"media": 0.0, "pontos_%": 0.0}}
+pontinhos | o passo deu erro: 1 vezes | guardadas no disco: 2
+pontinhos | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.212, "pontos_%": 0.083}, "com_erro_x_certa": {"media": 0.212, "pontos_%": 0.083}}
+biblioteca_do_preto | o passo deu erro: 0 vezes | guardadas no disco: 2
+biblioteca_do_preto | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.017, "pontos_%": 0.007}, "com_erro_x_certa": {"media": 0.017, "pontos_%": 0.007}}
+grossura_da_letra | o passo deu erro: 2 vezes | guardadas no disco: 2
+grossura_da_letra | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.0, "pontos_%": 0.0}, "com_erro_x_certa": {"media": 0.0, "pontos_%": 0.0}}
+grossura_da_letra | o passo deu erro: 2 vezes | guardadas no disco: 2
+grossura_da_letra | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.049, "pontos_%": 0.038}, "com_erro_x_certa": {"media": 0.049, "pontos_%": 0.038}}
+gravura_pelo_antigo | o passo deu erro: 2 vezes | guardadas no disco: 2
+gravura_pelo_antigo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.0, "pontos_%": 0.0}, "com_erro_x_certa": {"media": 0.0, "pontos_%": 0.0}}
+modelo_no_preto_e_branco | o passo deu erro: 1 vezes | guardadas no disco: 2
+modelo_no_preto_e_branco | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.0, "pontos_%": 0.0}, "com_erro_x_certa": {"media": 0.0, "pontos_%": 0.0}}
+gravura_pelo_antigo | o passo deu erro: 2 vezes | guardadas no disco: 2
+gravura_pelo_antigo | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.0, "pontos_%": 0.0}, "com_erro_x_certa": {"media": 0.0, "pontos_%": 0.0}}
+modelo_no_preto_e_branco | o passo deu erro: 1 vezes | guardadas no disco: 2
+modelo_no_preto_e_branco | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 0.0, "pontos_%": 0.0}, "com_erro_x_certa": {"media": 0.0, "pontos_%": 0.0}}
+letras_com_a_cor | o passo deu erro: 1 vezes | guardadas no disco: 2
+letras_com_a_cor | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 11.86, "pontos_%": 11.523}, "com_erro_x_certa": {"media": 11.86, "pontos_%": 11.523}}
+desentortar | o passo deu erro: 1 vezes | guardadas no disco: 2
+desentortar | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 56.38, "pontos_%": 43.943}, "com_erro_x_certa": {"media": 56.38, "pontos_%": 43.943}}
+jeito_do_scantailor | o passo deu erro: 1 vezes | guardadas no disco: 2
+jeito_do_scantailor | reaberto: {"desenhou_de_novo": 0, "igual_a_com_erro": {"media": 0.0, "pontos_%": 0.0}, "tela_x_certa": {"media": 10.633, "pontos_%": 4.17}, "com_erro_x_certa": {"media": 10.633, "pontos_%": 4.17}}
