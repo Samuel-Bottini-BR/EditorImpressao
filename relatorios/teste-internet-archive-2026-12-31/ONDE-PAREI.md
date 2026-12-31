@@ -4,7 +4,7 @@ Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na p
 
 ## Itens do plano
 - [x] 1. Fazer a ferramenta deles rodar
-- [ ] 2. As páginas da lista, pelo caminho inteiro
+- [x] 2. As páginas da lista, pelo caminho inteiro
 - [ ] 3. A ordem dos passos
 - [ ] 4. Olhar todas as imagens
 - [ ] 5. Tempo, memória e tamanho
@@ -31,3 +31,9 @@ teste, fora do git.
   `fast` de fábrica (`bin/recode_pdf` 156, `mrc.py` 386-388).
 - **Já visto na Escola 41:** pontos de "i" e o ponto final somem na máscara deles; a letra clareia na compressão da cor; o número 43 está no PDF
   deles e saiu no nosso "Cortar as bordas".
+
+### Item 2 (feito, 31/12)
+As 14 passaram pela ferramenta e pelo programa (dividir nas 4 folhas duplas, endireitar, cortar, "Tirar o fundo") e, à parte, pelo caminho de hoje
+(Preto e branco de fábrica). Os 14 PDFs foram reconhecidos com camadas. "Tirar o fundo" tirou o papel de 13; o *Livro de Horas* 47 ficou como veio
+("intacta"). Registro de cada passo: `passos.jsonl`, na pasta do teste. Falta olhar as imagens.
+Pontos por polegada: `DPI` em `programas/passar.py`. Língua: português; *Marial* e *Boécio* português e latim; *Graduale* latim; *Horas* francês e latim.
