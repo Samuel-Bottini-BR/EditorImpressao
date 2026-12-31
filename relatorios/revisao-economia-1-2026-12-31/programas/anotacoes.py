@@ -33,4 +33,10 @@ N = {
 182: 'uma pinta do scan no branco do pé',
 198: 'página curta, texto só 4 mm mais baixo (termina perto do pé); certa',
 200: 'certa; as linhas têm um degrau no meio (a folha estava dobrada ou rasgada): é do scan',
+206: 'pintas do scan no branco do pé',
+214: 'certa (termina 25 mm antes, como no livro)',
+216: 'certa (termina 22 mm antes, como no livro; duas pintas do scan no pé)',
+219: 'uma pinta do scan no branco do pé',
+220: 'uma pinta do scan sob o título',
+223: 'colofão da gráfica, inteiro; pontinhos do scan embaixo; certa',
 }

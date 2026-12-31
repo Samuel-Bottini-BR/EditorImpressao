@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 em andamento: 200 de 223 páginas olhadas.
+Item 1 em andamento: 223 de 223 páginas olhadas.
 
 ## Plano (copiado da ordem)
 
@@ -23,7 +23,7 @@ Item 1 em andamento: 200 de 223 páginas olhadas.
 
 ## As páginas, uma linha cada
 
-Olhadas 200 de 223, cada uma ao lado do original.
+Olhadas 223 de 223, cada uma ao lado do original.
 
 - 1: em branco, posta por quem editou; certa (não existe no scan)
 - 2 (impressa 6): certa; sujeirinhas do scan
@@ -225,3 +225,26 @@ Olhadas 200 de 223, cada uma ao lado do original.
 - 198 (impressa 202): ERRO 1: página curta, texto 4 mm mais baixo que nas outras; página curta, texto só 4 mm mais baixo (termina perto do pé); certa
 - 199 (impressa 203): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 200 (impressa 204): certa; as linhas têm um degrau no meio (a folha estava dobrada ou rasgada): é do scan
+- 201 (impressa 205): certa
+- 202 (impressa 206): certa
+- 203 (impressa 207): certa
+- 204 (impressa 208): certa
+- 205 (impressa 209): certa
+- 206 (impressa 210): ERRO 1: página curta, texto 16 mm mais baixo que nas outras; pintas do scan no branco do pé
+- 207 (impressa 211): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 208 (impressa 212): certa
+- 209 (impressa 213): certa
+- 210 (impressa 214): certa
+- 211 (impressa 215): certa
+- 212 (impressa 216): certa
+- 213 (impressa 217): certa
+- 214 (impressa 218): certa (termina 25 mm antes, como no livro)
+- 215 (impressa 219): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 216 (impressa 220): certa (termina 22 mm antes, como no livro; duas pintas do scan no pé)
+- 217 (impressa 221): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 218 (impressa 222): certa
+- 219 (impressa 223): ERRO 1: página curta, texto 16 mm mais baixo que nas outras; uma pinta do scan no branco do pé
+- 220 (impressa 224): ERRO 2: abertura, texto 15 mm mais alto que no livro; uma pinta do scan sob o título
+- 221 (impressa 225): certa
+- 222 (impressa 226): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 223: colofão da gráfica, inteiro; pontinhos do scan embaixo; certa
