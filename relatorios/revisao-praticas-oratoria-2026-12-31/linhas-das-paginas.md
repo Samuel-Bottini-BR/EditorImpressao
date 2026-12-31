@@ -148,3 +148,43 @@
 148 (150) | certa; pontinho do scan no alto
 149 (151) | certa; endireitada
 150 (152) | certa; endireitada
+151 (153) | certa
+152 (154) | certa; letra fraca do scan; endireitada
+153 (155) | certa; endireitada; letra falhada e pontinho do scan
+154 (156) | página curta, certa; pontinhos e risquinhos do scan
+155 (157) | abertura "Da Conferência", certa e na altura das outras; pontinhos do scan
+156 (158) | certa; borrão em "de garrafas" e pontinho, do scan
+157 (159) | certa; letra fraca e borrão em "mesmas" do scan
+158 (160) | certa; 3 mm para o lado da dobra; pontinho do scan no alto
+159 (161) | certa; borrão em "não deve" do scan
+160 (162) | certa; risquinho do scan sobre "muita"
+161 (163) | certa; borrão em "grande" do scan
+162 (164) | certa; risquinho do scan ao lado de "tra-"
+163 (165) | certa; borrões do scan
+164 (166) | página curta, certa; pontinhos e risquinhos do scan
+165 (167) | abertura "A Ética do Orador", certa e na altura das outras
+166 (168) | certa; risquinho do scan no alto à direita e pontinhos
+167 (169) | certa; pontinho do scan
+168 (170) | certa; pontinhos do scan
+169 (171) | abertura "Passagens famosas", certa e na altura das outras; endireitada
+170 (172) | certa; pontinhos do scan
+171 (173) | certa; endireitada; borrões do scan
+172 (174) | certa; pontinhos do scan
+173 (175) | certa; borrão em "selvagens" do scan
+174 (176) | texto inteiro; **risco fino, falhado, de cerca de 18 mm no alto à esquerda** (resto da faixa preta do scan); pontinhos do scan
+175 (177) | certa; borrão no "1" de 177 do scan
+176 (178) | página curta, certa; pontinhos do scan
+177 (179) | abertura "Método para enriquecer o vocabulário", certa e na altura das outras; borrão em "apenas" do scan
+178 (180) | certa; pontinhos do scan
+179 (181) | abertura "A vida moral", certa e na altura das outras; pontinho do scan
+180 (182) | certa; pontinhos do scan; endireitada
+181 (183) | certa; tracinhos do scan acima da primeira linha
+182 (184) | certa; pontinhos do scan
+183 (185) | certa; pontinho do scan à direita do número
+184 (186) | certa; pontinhos do scan
+185 (187) | certa
+186 (188) | texto inteiro; **5 mm mais alta que as outras** e 3,4 mm mais alta que a página de frente
+187 (189) | certa; 4 mm para o lado da dobra
+188 (190) | texto inteiro; **tracinho fino de cerca de 4 mm no alto à esquerda** (resto da faixa preta do scan); 4,5 mm para o lado da dobra
+189 (191) | certa; pontinho do scan no pé
+190 (192) | certa; pontinho do scan no alto
