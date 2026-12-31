@@ -1,28 +1,35 @@
-# ONDE-PAREI — Motor da prévia, terceira parte: conserto dos dois defeitos do conferente
+# ONDE-PAREI — Motor da prévia, terceira parte: conserto, continuação depois da resposta do Samuel
 
-Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto.md` (D-1186, aprovada em 30/12/2026), na pasta principal.
-Cópia `.claude/worktrees/motor-da-previa-parte3-conserto`. O ONDE-PAREI da entrega anterior está inteiro no commit `f126d889`.
+Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-2.md` (D-1191, aprovada na D-1192, 30/12/2026), na pasta
+principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2 foi trocado. Cópia
+`.claude/worktrees/motor-da-previa-parte3-conserto2`. O texto da primeira parada está inteiro no commit `3afc803d`.
 
 ## Pedido
 
 - Papel: implementador
-- Commit de partida: f126d889
-- Ramo: motor-da-previa-parte3-conserto-2026-12-30
+- Commit de partida: 3afc803d
+- Ramo: motor-da-previa-parte3-conserto2-2026-12-30
 
 ## Plano desta ordem (andamento)
 
-- [x] 1. As listas, sem mudar uma linha do programa. **PAROU AQUI, com uma pergunta** (seção "Perguntas para o Samuel"): a regra
-  da ordem ("nenhum passo dar erro") pede mexer em arquivos fora do "Pode mexer".
+- [x] 1. Os motivos e o aviso, para o Samuel ver. **PAROU AQUI, como a ordem manda** (seção "Perguntas para o Samuel").
 - [ ] 2. As provas que falham hoje.
 - [ ] 3. A miniatura de um momento só (defeito 1).
-- [ ] 4. A página com erro não vai para o disco (defeito 2).
-- [ ] 5. Conferir tudo e entregar.
+- [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento).
+- [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela).
+- [ ] 6. Conferir tudo e entregar.
 
-**Nada do programa mudou.** Só este arquivo e a pasta `conserto/` (o programa que põe o erro em cada passo, a saída dele e o print
-da pergunta). Nenhum teste de `tests/` foi rodado nem escrito. Nenhuma rodada do GitHub.
+**Nada do programa mudou.** Só este arquivo e a pasta `conserto/` (programas de prova, as saídas deles e os prints). Nenhum teste de
+`tests/` foi rodado nem escrito; nenhuma rodada do GitHub.
 
 ## Decisões que esta tarefa precisa cumprir
 
+- D-1191: "vamos terminar o motor" Aqui: o motor vai antes da qualidade.
+- D-1188: "ele devia continuar girando a bolinha até dar certo ou dar um aviso, porque se não o erro vai acontecer e ninguem vai ver" ·
+  "as outras coisas que já tinham sido feitas e deram certo continuam aparecendo?" · "acho que um aviso na tela mesmo" · "ele mostra um
+  botão para tentar de novo e deveria dizer o porque deu errado né" · "2- avisar" · "Sim, pode valer para todas as ferramentas"
+- D-1187: "coloque nas coisas para arrumar também essa questão do detector antigo" Aqui: a reserva fica como está; só ganha aviso.
+- D-667: "se mudou a ferramenta, muda em todos os lugares."
 - D-1185: "se os problemas foram criados juntos eles não podem ser consertados juntos?" Aqui: os dois consertos num pedido só.
 - D-1160: "eu aprovo, mas sobre as edições dos livros, ainda está rolando?" Aqui: a conferência que achou os dois defeitos.
 - D-1041: "o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina"
@@ -56,9 +63,10 @@ da pergunta). Nenhum teste de `tests/` foi rodado nem escrito. Nenhuma rodada do
 | o Kaique faz | hoje | depois |
 |---|---|---|
 | Margens iguais; gira a página 3, muda a 2 de lugar, dois Ctrl+Z | a figurinha da 3 fica com a margem velha até reabrir | a figurinha fica com a margem do PDF |
-| abre um livro em que uma página saiu com erro | ela volta com o erro todas as vezes | o programa faz a página de novo, e ela sai certa |
-| está com o livro aberto na hora do erro | a página aparece com o erro | **igual a hoje** (não tenta de novo, não avisa) |
-| gera o PDF | — | nada muda |
+| uma ferramenta falha uma vez numa página | a página aparece sem ela, sem aviso, e volta assim do disco | a bolinha gira, o programa tenta de novo sozinho e a página sai certa, sem aviso |
+| a ferramenta falha em todas as tentativas | igual: ninguém fica sabendo | o resto da página aparece, com o aviso: qual ferramenta, qual página, por quê, e "Tentar de novo". A página entra no "Para revisar" |
+| gera o PDF com essa página | sai sem a ferramenta, sem aviso | "Antes de processar" avisa e deixa ver ou continuar; a ferramenta é tentada de novo; "Ficou pronto!" diz quais páginas saíram sem qual ferramenta |
+| página sem falha | — | nada muda, nem na tela nem no PDF |
 
 Nada disto foi feito ainda.
 
@@ -96,7 +104,7 @@ não. A mesma função serve os cartões do Filtro e o lado a lado, que passam a
 de novo.** O número é a diferença média, em tons de 255, entre a página que voltou e a certa. O erro é peça de mentira; o resto é o
 programa de verdade.
 
-**Dentro do "Pode mexer":**
+**Dentro do "Pode mexer" desde a primeira ordem:**
 
 | passo | arquivo e função | o que muda na página | provado |
 |---|---|---|---|
@@ -109,7 +117,7 @@ programa de verdade.
 | a medida do "Para revisar" | `core/pipeline._acertar_avisos_do_misto` | a força do preto não é escurecida sozinha | lido |
 | a resolução da folha | `core/pipeline._dpi_pela_area`, `_dpi_do_scan`, `_resolucao_que_faltava` | vale o detector antigo, ou outra medida dos pontinhos | lido |
 
-**FORA do "Pode mexer" (a pergunta):**
+**Fora do "Pode mexer" da primeira ordem, dentro do desta:**
 
 | passo | arquivo e função que engole o erro | o que muda na página | provado |
 |---|---|---|---|
@@ -170,77 +178,170 @@ tipo e de arquivo (`faixa_da_sobra`, `desentortar_por_medir`, `_julga_os_avisos_
    conta das margens 12,5 ms; copiar o livro 4,8 ms (pior 11,3); a chave com a conta 0,6 ms. Por figurinha, no fio da tela: cerca de
    18 ms. A medida de cada página não é refeita. Falta medir no livro de verdade.
 
-**Defeito 2: um aviso só.**
-1. `core/motor_da_pagina.py` ganha uma função, `um_passo_deu_erro()`, que o passo chama quando engole um erro. Ela marca o desenho
-   que está sendo anotado neste fio (`anotando`), e a marca viaja em `OQueODesenhoDeixou`, que já acompanha a página preparada.
-   Porquê ali: é onde já mora o que o desenho deixa anotado e o que vale por fio, e não muda o que nenhum passo devolve.
-2. O que fica na memória (tabela acima) guarda se foi feito com erro; quem aproveita chama a mesma função. Nada é tentado de novo na
-   sessão: a tela e o PDF dela saem como hoje (a ordem pede isso).
-3. `_a_pagina_pronta` não põe na fila do gravador o desenho que tem a marca. Um lugar só, nenhum desvio por ferramenta.
-4. Página recusada por regra (grande demais para a ferramenta) não é erro: é a mesma toda vez, e continua guardada.
+**Defeito 2: o recado, a nova tentativa e nada guardado com erro.**
+1. `core/motor_da_pagina.py` ganha uma função só, que a ferramenta chama quando falha, com o nome dela e o motivo. O recado fica no
+   desenho que está sendo anotado naquele fio (`anotando`) e viaja em `OQueODesenhoDeixou`.
+2. Quem pede o desenho (tela e PDF) lê o recado num lugar só: tenta de novo, ou entrega a página com o aviso. O que as memórias
+   guardam e o disco obedecem ao mesmo recado: com falha, não se guarda.
+3. O aviso é um código na lista de avisos que a página já tem (qual ferramenta, qual motivo). O formato do projeto não muda.
+4. Nenhum desvio por ferramenta, e nenhuma decisão pela aparência da imagem.
 
-**Por que não dá para fazer sem mexer nos outros arquivos.** Nas cores, no suavizar, nos pontinhos, nos jeitos do preto, no modelo de
-layout e em `core/filtros.py`, o que volta para `core/pipeline.py` é igual quando a ferramenta falhou e quando ela não tinha o que
-fazer. Adivinhar pelo resultado seria um remendo, e a ordem proíbe decidir pela aparência.
+### (e) O Automático e o livro todo
 
-**O que a opção 1 da pergunta pediria a mais no "Pode mexer"**, só a chamada do aviso, nenhuma conta: `core/luz_scantailor.py`,
-`core/cores_scantailor.py`, `core/pontinhos_scantailor.py`, `core/preto_e_branco_scantailor.py`, `core/desentortar_scantailor.py`,
-`core/detectar_regioes.py` (só `achar` e `_carregar`), `core/filtros.py` (só os `except` da tabela) e `core/camadas.py` (só
-`camadas_da_pagina`). Os três últimos estão no "Não pode mexer" de hoje.
+"Provado" = rodado no programa de verdade, escondido, com o erro posto de propósito, em 8 folhas do Gradus (16 páginas no PDF)
+(`conserto/livro_todo_com_erro.py` e `.txt`).
+
+| o que falha | onde | o que sai | o que a pessoa sabe hoje |
+|---|---|---|---|
+| Dividir | `core/pipeline.achar_divisao` | as 8 folhas divididas em outro lugar; 16 de 16 páginas do PDF diferentes. Provado | nada, nem no `erros.log` |
+| "Cortar seguindo o conteúdo" | `core/pipeline._medir_o_conteudo` | 16 de 16 diferentes, e cada página de um tamanho (1363 x 1661 a 1770 x 2480; o certo é 1393 x 2157). Provado | nada, nem no `erros.log` |
+| Endireitar | `core/pipeline._angulo_automatico` | 16 de 16 diferentes (a conta do programa no lugar). Provado | uma linha no `erros.log`, sem a página |
+| uma folha só dá erro na medida (faltou memória ao abrir a 4ª) | `core/automatico.medir` | **o Automático inteiro não faz nada**, em nenhuma folha. Provado | uma caixa, sem dizer a folha |
+| "Cortar a beirada da folha vizinha" | `core/pipeline.achar_sobra` | sai sem o corte. Lido | nada |
+| a gravura | `core/pipeline.garantir_selecao`, no desenho de cada página | a reserva, ou a gravura estourada. Provado na lista (b) | uma caixa por sessão, sem a página |
+| "dividir todas" e a linha azul | `ui/tarefas.py`, `TarefaDividirFolhas` e `TarefaLerLinhas` | uma folha com erro derruba todas; a linha de uma folha só falha calada. Lido | caixa sem a folha, ou nada |
+| o filtro inteiro (o desenho cai) | `ui/tarefas._TarefaPrevia.run` | a página fica como estava. No PDF, o processar para. Lido | na tela, nada, e a bolinha pode ficar girando; no PDF, uma caixa sem a página |
+
+Mais memórias que guardam o erro, além das da lista (b): `_CONTEUDOS`, `_TAMANHOS`, `_ANGULOS_MEDIDOS`, `_TAMANHOS_PRONTOS`
+(`core/pipeline.py`) e `_MEDIDAS_GUARDADAS` (`core/automatico.py`). O lugar errado do Dividir fica gravado no projeto.
+
+**Falha lembrada até fechar o programa:** se a biblioteca do ScanTailor (`BibliotecaScanTailor._tentou`) ou o leitor de texto
+(`ocr_doctr._falha_ao_abrir`) não abrem uma vez, nem se tenta outra. O "Tentar de novo" só serve se isso for limpo antes.
+
+**Tudo cabe no "Pode mexer".** `core/dividir*.py`, `core/corte_pelo_conteudo.py` e `core/ocr_doctr.py` não estão lá e não são precisos:
+o motivo deles já chega a quem chama.
+
+### (f) Cada ferramenta: o nome na tela, o que ela sabe dizer hoje, e a frase
+
+| nome na tela | sabe dizer hoje | não sabe dizer |
+|---|---|---|
+| Letras com a cor delas · Reduzir cores · Desentortar · Limpar a sujeira · Jeito do preto e branco · Achar gravuras e fotos | faltou memória; página grande demais; falta arquivo; parou no meio | por que parou no meio |
+| Endireitar · Dividir · Cortar seguindo o conteúdo · Igualar a luz · Suavizar as letras · Tirar o chuvisco | página grande demais; falta arquivo; parou no meio | que faltou memória: recebem esse código e escrevem só "falhou" |
+| Só as letras (leitor de texto) | falta arquivo, ou arquivo estragado | o resto vira "falhou" |
+| Tirar o fundo | nada: o erro chega inteiro, mas ninguém o traduz | — |
+| o modelo que acha figuras dentro do "Tirar o fundo" | nada: engole tudo e responde "não achei figura" | que falhou |
+| Preto e branco, Melhorar, Mágico pro (o filtro inteiro) | faltou memória | o resto vira "problema inesperado" |
+
+| motivo | frase (rascunho) | tentar de novo adianta? |
+|---|---|---|
+| faltou memória | "Faltou memória no computador. Feche os programas que não estiver usando e tente de novo." | sim, provado em 8 ferramentas |
+| parou no meio, sem dizer por quê | "A ferramenta parou no meio e não disse por quê. Tente de novo. Se repetir, avise o Samuel." | pode adiantar; não se sabe |
+| a página não serve para ela (grande demais, resolução fora da faixa) | "Esta página tem um tamanho que a ferramenta não aceita. Ela sai sem essa mudança." | não; vai direto ao aviso |
+| falta um arquivo do programa | "Falta um arquivo do programa. Avise o Samuel." | não; vai direto ao aviso |
+
+O botão aparece nos quatro (D-1188).
+
+### (g) Quantas tentativas e quanto tempo (medido)
+
+No PC do Samuel, um desenho por vez, na resolução do PDF (`conserto/tempo_das_tentativas.txt`). Três tentativas seguidas, sem espera:
+de 0,9 s ("Tirar o fundo") a 17,8 s ("Reduzir cores") quando a falha é logo no começo; de 3,4 s a 20,6 s ("Desentortar") quando é só
+no fim. Cinco tentativas: até 28,3 s.
+
+**Sugestão:** 3 tentativas, com 2 segundos entre uma e outra; o aviso chega entre 5 e 25 segundos, conforme a ferramenta. Sem a
+espera, algumas se esgotam em 1 segundo, sem tempo de a memória voltar. Os 2 segundos são escolha minha: não há medida que diga que
+são o melhor número.
+
+### (h) Quando a página volta a ser tentada
+
+No botão "Tentar de novo"; ao mudar qualquer coisa na página; ao voltar a ela; ao reabrir o livro; ao gerar o PDF. Parada na tela,
+com o aviso, ela não tenta sozinha.
 
 ## O que li da peça de fora e onde
 
-Não se aplica ainda: o item 1 não usa nenhuma peça de fora. Os códigos de erro da nossa DLL do ScanTailor (`ERRO_MEMORIA` = 3) foram
-lidos em `core/st_ferramentas.py`.
+- **A nossa DLL do ScanTailor** (`core/st_ferramentas.py`, linha 80): 0 deu certo, 1 pedido errado, **2 faltou memória**, 3 erro de
+  dentro. Correção: o texto da primeira parada dizia 3 para falta de memória; estava errado.
+- **O limite de memória do Windows** (learn.microsoft.com, `JOBOBJECT_EXTENDED_LIMIT_INFORMATION` e
+  `JOBOBJECT_BASIC_LIMIT_INFORMATION`): passando do limite do processo, o pedido de memória falha e o processo continua. Usado só no
+  meu processo de prova.
 
 ## Testes com peça de mentira
 
-- `conserto/passos_com_erro.py`: o erro é de mentira (a DLL devolvendo "faltou memória"; o modelo levantando falta de memória). O
-  programa, a janela escondida, o disco e o fechar e reabrir são de verdade. A prova com um erro de verdade fica para o item 4.
+- `conserto/passos_com_erro.py`, `tempo_das_tentativas.py`, `livro_todo_com_erro.py` e `foto_da_tela.py`: o erro é de mentira (a DLL
+  respondendo "faltou memória", ou uma exceção). O programa, o disco e o PDF são de verdade.
+- **A prova de verdade:** `conserto/memoria_de_verdade.py` limita a memória do próprio processo até a DLL não conseguir trabalhar.
+  Em 8 ferramentas (Desentortar, Limpar a sujeira, Letras com a cor delas, Reduzir cores, Jeito do preto e branco, Igualar a luz,
+  Tirar o chuvisco, Endireitar) ela respondeu "faltou memória", a página saiu errada como na prova de mentira, e **tentando de novo com
+  memória saiu idêntica à certa**.
+- O aviso dos prints é montagem (`conserto/montar_aviso.py`); a tela por baixo é a do programa.
 
 ## Ressalvas
 
-- O defeito 1 foi só lido no código; ainda não o refiz (é o item 2).
-- As linhas "lido" da lista (b) não foram provadas.
-- Uma das minhas provas ficou presa numa caixa de aviso do programa escondido (a do detector de gravuras). Encerrei só os processos
-  que eu tinha aberto e acertei a prova.
+- O defeito 1 foi só lido no código; ainda não o refiz (é o item 2). As linhas "lido" também não foram provadas.
+- Falta de memória de verdade: não consegui provocar em "Suavizar as letras"; não tentei em gravura, Dividir, "Cortar seguindo o
+  conteúdo", leitor de texto e modelo de figuras.
+- Sem tempo medido: a biblioteca do preto (o erro posto não pega depois de ela aquecida; aparece "PAROU" no `.txt`), Dividir e
+  "Cortar seguindo o conteúdo". No notebook do Kaique nada foi medido.
+- Nunca vi uma ferramenta falhar sozinha neste PC: todas as falhas foram provocadas.
+- O tempo medido é o do desenho inteiro repetido, que é como penso fazer.
 
 ## Ideias e bugs
 
-- Bug para a Lista de bugs (30/12/2026, antigo): depois de um erro no "Tirar o fundo", no endireitar ou no "Desentortar", o PDF feito
-  **na mesma sessão** também sai sem a ferramenta naquela página, sem aviso além do erros.log. Fechar e abrir o programa resolve. A
-  ordem não deixa mudar o PDF, então não mexo. Lido no código; não rodado.
+Para a Lista de bugs (30/12/2026). Os três primeiros entram nesta ordem:
+- Depois de um erro no "Tirar o fundo", no endireitar ou no "Desentortar", o PDF feito na mesma sessão também sai sem a ferramenta. Lido.
+- O Dividir e o "Cortar seguindo o conteúdo" falham no livro todo sem deixar rastro nenhum, nem no `erros.log`. Provado.
+- Uma folha com erro derruba o Automático inteiro, e a caixa não diz qual folha. Provado.
+- A biblioteca do ScanTailor ou o leitor de texto que não abre uma vez não é tentado de novo até fechar o programa. Lido.
+
+Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
+letras certas sem nenhuma janela no Windows.
+
+## Para a gerente conferir (não é para o Samuel ainda)
+
+1. **O filtro inteiro que falha na hora do PDF.** Hoje o processar para, com a caixa "tentar de novo" e "entendi" (D-591, para falta de
+   memória). A ordem manda gerar e dizer no fim quais páginas saíram sem qual ferramenta. Seguindo a ordem, essa página sairia sem
+   filtro nenhum, com o papel como foi escaneado. **Não sei se é isso que ele quer: preciso da resposta antes do item 4.**
+2. **A folha que falha no Automático.** Leio na D-1188 que as outras folhas seguem e só ela fica como estava, com o aviso. Se não for
+   isso, diga.
+
+## Pergunta respondida pelo Samuel
+
+"A página que saiu com erro de outra ferramenta também não deve ser guardada?" (primeira parada, commit `3afc803d`, print
+`conserto/pergunta-erro-de-outra-ferramenta.png`). Resposta, 30/12/2026 (D-1188): "Sim, pode valer para todas as ferramentas". E foi
+além: a falha tem de aparecer na tela, com nova tentativa, motivo e botão.
 
 ## Perguntas para o Samuel
 
-### A página que saiu com erro de outra ferramenta também não deve ser guardada?
+### Quando uma ferramenta falha numa página, onde fica o aviso?
 
-**Do que se trata.** O programa guarda no computador a página já pronta, para o livro abrir mais rápido. Você aprovou que a página que
-saiu com erro na procura da gravura ou no "Tirar o fundo" não seja mais guardada.
+**Do que se trata.** Na tela de editar, quando uma ferramenta não consegue trabalhar numa página. Você pediu, em 30/12, um aviso na tela
+com o porquê e um botão para tentar de novo.
 
-**O que acontece hoje.** O mesmo defeito acontece com outras ferramentas: "Letras com a cor delas", "Reduzir cores", "Desentortar",
-"Limpar a sujeira", os jeitos do preto e branco do ScanTailor e os ajustes de luz. Se uma delas falha uma vez, por exemplo por falta
-de memória, a página volta errada na tela toda vez que o livro abre. O PDF não usa a página guardada: ele é feito do começo. É
-defeito do programa.
+**O que acontece hoje.** A página aparece sem aquela mudança e nada avisa. É defeito do programa. No print, a letra devia sair marrom e
+saiu preta.
 
-**A prova.** `conserto/pergunta-erro-de-outra-ferramenta.png`: Palatino, página 66, e Marial, página 7. O erro foi posto de propósito;
-ainda não vi acontecer sozinho.
+**A prova.** `conserto/aviso-resumo.png`: Palatino, página 66, endireitada, cortada, em Preto e branco com "Letras com a cor delas". A
+tela é a do programa; a falha foi provocada; o aviso é montagem.
 
-**O que você escolhe:** se o conserto vale para todas as ferramentas ou só para as duas que já estavam no pedido.
+**Como vai funcionar.** O programa tenta 3 vezes sozinho, com a bolinha girando. Isso leva de 5 a 25 segundos, conforme a ferramenta. Se
+não der, o aviso diz a ferramenta, a página e um destes motivos:
 
-1. **Para todas (sugestão).** Qualquer página que saiu com erro é feita de novo quando o livro abre. Mexe em mais arquivos do
-   programa, mas só para avisar que deu erro: nenhuma ferramenta muda o resultado, e o PDF não muda.
-2. **Só para as duas.** As outras continuam voltando com erro e entram na lista de defeitos, para depois.
+- "Faltou memória no computador. Feche os programas que não estiver usando e tente de novo."
+- "A ferramenta parou no meio e não disse por quê. Tente de novo. Se repetir, avise o Samuel."
+- "Esta página tem um tamanho que a ferramenta não aceita. Ela sai sem essa mudança."
+- "Falta um arquivo do programa. Avise o Samuel."
+
+Nos dois últimos, repetir não adianta, e o aviso aparece na hora. As frases e as 3 tentativas são sugestão nossa: se quiser mudar
+alguma, escreva no comentário.
+
+**O que você escolhe:** o lugar do aviso.
+
+1. **Em cima da página (sugestão).** A página encolhe um pouco enquanto ele está ali. Os outros avisos continuam na faixa de baixo, e
+   os dois se veem. Fica no mesmo lugar em todas as telas que mostram a página grande.
+2. **Na faixa de baixo, que já existe.** A página quase não encolhe. Mas a faixa mostra um aviso por vez: o outro espera este sair. E as
+   telas cheias não têm essa faixa, então nelas o aviso ficaria em outro lugar.
 3. **Só comentário.**
 
-**Situação:** nada foi mudado ainda; o conserto espera esta resposta.
+Nas duas, o aviso some quando a ferramenta dá certo, e nada muda nas páginas sem falha.
+
+**Situação:** aprovado por você, ainda não construído. O trabalho espera esta resposta.
 
 ## Decisões procuradas antes de cada pergunta
 
-- D-1185 e D-1186: aprovam os dois consertos. Falam da gravura e do "Tirar o fundo"; nada dizem das outras ferramentas.
-- D-065 e D-1053: mandam guardar a página pronta. Nada dizem da página que saiu com erro.
-- D-1080: pede para não mexer nos filtros durante o motor, por medo de erro novo. É por isso que não ampliei sozinho.
-- Procurei também "faltou memória", "falta de memória" e "deu erro" no Livro da pasta principal: nenhuma decisão responde.
+- D-1188: manda ter o aviso, o porquê e o botão. O lugar não está dito; o limite de tentativas e os textos estão anotados como sugestão
+  da gerente.
+- D-591: a frase de falta de memória ao processar. Usei o mesmo começo na frase daqui.
+- D-1187, D-1191 e D-1192: não falam do lugar do aviso.
+- Procurei "tentar de novo", "aviso na tela" e "faixa de baixo" no Livro da pasta principal: nenhuma decisão responde.
 
 ## Commit
 

@@ -1,0 +1,10 @@
+desentortar marial_p007              | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 56.412, 'pontos_%': 44.176} | tentando de novo com memória: [0], IGUAL à certa
+pontinhos marial_p007                | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 0.212, 'pontos_%': 0.083} | tentando de novo com memória: [0], IGUAL à certa
+letras_com_a_cor palatino_p066       | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 11.859, 'pontos_%': 11.523} | tentando de novo com memória: [0], IGUAL à certa
+reduzir_cores escola_p035            | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 11.146, 'pontos_%': 15.372} | tentando de novo com memória: [0], IGUAL à certa
+jeito_do_scantailor marial_p007      | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 10.633, 'pontos_%': 4.17} | tentando de novo com memória: [0], IGUAL à certa
+igualar_luz escola_p035              | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 0.297, 'pontos_%': 0.032} | tentando de novo com memória: [0], IGUAL à certa
+chuvisco escola_p035                 | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 4.14, 'pontos_%': 1.198} | tentando de novo com memória: [0], IGUAL à certa
+suavizar escola_p035                 | folga 2 MB | a ferramenta respondeu [0] (2 = faltou memória) | com a falta x certa: {'media': 0.0, 'pontos_%': 0.0} | tentando de novo com memória: [0], IGUAL à certa
+endireitar marial_p007               | folga 2 MB | a ferramenta respondeu [2] (2 = faltou memória) | com a falta x certa: {'media': 2.455, 'pontos_%': 2.243} | tentando de novo com memória: [0], IGUAL à certa
+suavizar escola_p035                 | folga 0 MB | a ferramenta respondeu [0] (2 = faltou memória) | com a falta x certa: {'media': 0.0, 'pontos_%': 0.0} | tentando de novo com memória: [0], IGUAL à certa
