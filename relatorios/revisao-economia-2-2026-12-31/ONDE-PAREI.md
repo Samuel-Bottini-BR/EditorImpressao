@@ -19,3 +19,7 @@ Em andamento: PDFs copiados para o rascunho, medidas feitas; começando a olhar 
 1. [em andamento] Olhar as 221 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de fora. Commit a cada 50 páginas.
 2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [ ] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+
+## Andamento da olhada (vira a lista "uma linha cada" no fim)
+
+- **p. 1 a 50 olhadas** (cada uma ao lado do original). Nenhum texto perdido. Em branco menores: 4, 34 (a 20 saiu certa). Mais baixas: 10, 33, 42, 50. Começos de capítulo mais altos: 3 (índice), 5, 11, 21, 25, 31, 35, 43. Do scan: pontinhos na 1, 2, 22 e 43; fim das linhas espremido na 12; letras falhadas na 24 e na 36. Conferido: os 32 começos de capítulo do índice (p. 3) batem com as páginas.
