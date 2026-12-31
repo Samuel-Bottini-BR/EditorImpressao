@@ -64,18 +64,22 @@ Com os modelos na pasta, folga de 1350 MB só do meu processo, 4 páginas ao mes
 | código de partida (nenhuma nova tentativa) | 6 | 0 | 6 9 2 9 8 9 (sem dizer o que faltou nelas) |
 | o de antes da fila (`694e4b76`): tenta de novo na hora | 23 | **3** | 3 4 3 4 0 5 5 3 6 4 3 3 6 6 4 3 3 5 4 2 |
 | espera 2 s antes de tentar | 6 | 1 | 8 7 12 11 10 |
-| **proposta: as novas tentativas uma página de cada vez** | 14 | 0 | 1 13 16 15 14 16 16 15 16 16 16 16 16 16 |
+| o rascunho da fila: as novas tentativas uma página de cada vez | 14 | 0 | 1 13 16 15 14 16 16 15 16 16 16 16 16 16 |
+| depois, alternados: o de antes da fila (`694e4b76`) | 8 | **1** | 8 7 8 9 9 4 10 |
+| depois, alternados: **o que está no programa** (`ad2532a2`) | 8 | 0 | 16 14 15 16 14 16 15 15 |
 
 - Por quê: cada fio do programa precisa de mais memória para continuar; sem memória, o Windows derruba o processo, e o Python não tem
   como pegar isso ("stack overflow", escrito pelo faulthandler). Quatro páginas tentando de novo ao mesmo tempo ficam muito mais tempo
-  no limite. Que o código de agora feche mais do que o de partida é provável (3 em 23 contra 0 em 6), não provado.
+  no limite. Que o código de antes da fila feche mais do que o de partida é provável (3 em 23 contra 0 em 6), não provado.
+- **O que a última medida mostra:** com a fila quase toda página sai certa (121 de 128; sem ela, 55 de 112). **O que não prova:** que o
+  programa não fecha mais. Ao todo, 0 de 22 rodadas com a fila e 4 de 31 sem ela; ainda pode ser sorte. Um livro e um computador só.
 - A espera de 2 s tinha saído por uma medida minha errada: ela rodou sem a pasta `modelos/`, e o programa usava bem menos memória.
 - A proposta (em `core/motor_da_pagina.tentar`, quando o motivo é falta de memória, as tentativas 2 e 3 esperam a vez, uma página de cada vez,
   no máximo 120 s) teve o sim da gerente em 31/12. Está no programa: a seção "A fila da falta de memória", abaixo.
-- `core/nativo/st_gravura.dll` lê um endereço inválido às vezes quando a memória acaba: 5 das 15 rodadas de agora e 1 das 6 da partida. É
-  antigo, o Python pegou, e a página seguiu com o aviso. A DLL está fora do "Pode mexer": não mexi.
+- `core/nativo/st_gravura.dll` lê um endereço inválido às vezes quando a memória acaba: 9 das 23 rodadas de antes da fila e 1 das 6 da
+  partida; nas 16 últimas, nenhuma. É antigo, o Python pegou, e a página seguiu com o aviso. A DLL está fora do "Pode mexer": não mexi.
 
-Tudo em `conserto/cai_ou_nao.txt` e `conserto/espera_ajuda.txt`.
+Tudo em `conserto/cai_ou_nao.txt`, `conserto/cai_ou_nao-com-a-fila.txt` e `conserto/espera_ajuda.txt`.
 
 ## A fila da falta de memória (31/12/2026)
 
@@ -90,7 +94,7 @@ mentira; a medida de verdade vem depois da tabela.
 | 3. larga as imagens e sai na hora | quem espera larga a folha aberta e a página preparada, e olha dez vezes por segundo se ainda a querem | `test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar` (PDF, análise, tamanho do livro, margens, marcações, Automático e o "depois" dele), `test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai` (ir para longe, abrir outro livro, fechar) e `test_d1188_a_tela_cheia_dos_filtros_nao_segura_a_fila` |
 | 4. nada de trava em círculo | ninguém chama `tentar` com outra tranca na mão; o `tentar` de dentro não espera; passados 120 s, tenta assim mesmo e, se falhar, vem o aviso | `test_d1188_um_tentar_dentro_do_outro_nao_espera_por_si_mesmo`, `test_d1188_o_pdf_com_todas_as_paginas_sem_memoria_termina_e_sai_igual` (4 páginas juntas, ponto por ponto igual) e `test_d1188_o_prazo_da_fila_acaba_e_a_pagina_e_tentada_assim_mesmo` |
 | 5. outro erro continua igual | só a falta de memória entra na fila | `test_d1188_erro_que_nao_e_memoria_nao_passa_pela_fila` |
-| 6. medida de verdade | sendo feita agora | `conserto/cai_ou_nao.txt` |
+| 6. medida de verdade | 8 rodadas de cada, alternadas, com os modelos: páginas certas, 121 de 128 com a fila e 55 de 112 sem ela; fechou sozinho 0 de 8 e 1 de 8. Não prova que não fecha mais | `conserto/cai_ou_nao.txt` |
 
 No código de antes da fila (`694e4b76`), as provas do cuidado 1, a do PDF e a do "Tentar de novo" falham ("tentando de novo juntas: [1, 2, 2, 2]").
 
@@ -358,15 +362,122 @@ com o aviso, ela não tenta sozinha.
 
 ## Testes com peça de mentira
 
-- `conserto/passos_com_erro.py`, `tempo_das_tentativas.py`, `livro_todo_com_erro.py` e `foto_da_tela.py`: o erro é de mentira (a DLL
-  respondendo "faltou memória", ou uma exceção). O programa, o disco e o PDF são de verdade.
-- **A prova de verdade:** `conserto/memoria_de_verdade.py` limita a memória do próprio processo até a DLL não conseguir trabalhar.
-  Em 8 ferramentas (Desentortar, Limpar a sujeira, Letras com a cor delas, Reduzir cores, Jeito do preto e branco, Igualar a luz,
-  Tirar o chuvisco, Endireitar) ela respondeu "faltou memória", a página saiu errada como na prova de mentira, e **tentando de novo com
-  memória saiu idêntica à certa**.
-- O aviso das fotos `aviso-*.png` é montagem (`conserto/montar_aviso.py`); a tela por baixo é a do programa.
-- `conserto/fotos_dos_avisos.py` (fotos `item5-*.png`) e `tests/test_decisoes_d1188_ferramenta_que_falha.py`: o erro é de mentira (a ferramenta
-  responde "faltou memória"); a janela, os cliques, o disco e o PDF são os do programa, em janela que não aparece na tela.
+O programa, a janela, os cliques, o disco e o PDF são sempre os de verdade. De mentira é só o erro da ferramenta.
+
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha` e as outras provas do arquivo que usam `falhar`: a ferramenta
+  responde "faltou memória" sem ter faltado. prova de verdade: `conserto/memoria_de_verdade.py` limita a memória do próprio processo; em 8
+  ferramentas (Desentortar, Limpar a sujeira, Letras com a cor delas, Reduzir cores, Jeito do preto e branco, Igualar a luz, Tirar o
+  chuvisco, Endireitar) ela falhou de verdade, e tentando de novo com memória a página saiu idêntica à certa. Nas outras, só a mentira.
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez` e as outras provas da fila: a falta de memória e a "outra página na vez" são
+  fingidas. prova de verdade: `conserto/cai_ou_nao.py`, com a memória acabando mesmo e 4 páginas juntas; os números estão em
+  `conserto/cai_ou_nao.txt`.
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso` e
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo`: o código de "não serve" e o arquivo que falta são
+  fingidos. prova de verdade: não foi feita; nunca vi isso acontecer sozinho neste computador.
+- `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou` e
+  `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco`: o erro é fingido. prova de verdade: a mesma do primeiro item.
+
+Também com erro de mentira, fora dos testes: `conserto/passos_com_erro.py`, `tempo_das_tentativas.py`, `livro_todo_com_erro.py`,
+`fotos_dos_avisos.py` (fotos `item5-*.png`) e `pagina_que_nao_abre.py`. As fotos `aviso-*.png` são montagem.
+
+## Arquivos que vou mexer
+
+Os do "Pode mexer" da ordem, itens 2 a 6. Os que mudaram estão em "Arquivos criados ou alterados".
+
+## O que foi feito
+
+1. A figurinha é feita inteira com o livro de um momento só: a margem velha depois de dois Ctrl+Z acabou.
+2. Quando uma ferramenta falha numa página, o programa tenta de novo na hora, até três vezes, com a bolinha girando. Se não der certo, a
+   página aparece com o resto pronto e o aviso em cima dela diz qual ferramenta, qual página e por quê, com "Tentar de novo".
+3. O resultado feito com erro não fica guardado: nem na memória, nem no disco, nem no projeto.
+4. "Antes de processar" lista a página; no PDF a ferramenta é tentada de novo; "Ficou pronto!" diz o que saiu sem o quê. O próprio filtro
+   que falha para o PDF, com a página, o motivo e "tentar de novo".
+5. Faltou memória: a segunda e a terceira tentativas são feitas uma página de cada vez.
+
+## Arquivos criados ou alterados
+
+- `core/motor_da_pagina.py`: o recado, a nova tentativa, a fila e o que não se guarda. É a peça nova.
+- `core/pipeline.py`: quem desenha e quem mede passa pela nova tentativa.
+- `core/automatico.py`: a folha que falha fica como estava, com o aviso; o Cancelar chega a quem espera.
+- `core/avisos.py` e `core/analise.py`: o texto do aviso.
+- `core/st_ferramentas.py`, `core/camadas.py`, `core/cores_scantailor.py`, `core/desentortar_scantailor.py`, `core/detectar_regioes.py`,
+  `core/filtros.py`, `core/gravura_scantailor.py`, `core/linhas_do_texto.py`, `core/luz_scantailor.py`, `core/pontinhos_scantailor.py`,
+  `core/preto_e_branco_scantailor.py`: só o recado da falha.
+- `ui/tarefas.py`: a fotografia do livro inteiro, a miniatura de um momento só, e o que para na hora.
+- `ui/tela_conferir.py`, `ui/janela_principal.py`, `ui/janela_dos_avisos.py`, `ui/tela_final.py`, `ui/automatico.py`, `ui/tela_ampliada.py`,
+  `ui/widgets/filtros_tela_cheia.py`, `ui/widgets/paginas_lado_a_lado.py`: mostrar o aviso.
+- `ui/widgets/aviso_da_ferramenta.py`: novo, o aviso.
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py`: novo.
+- `tests/test_motor_da_previa_parte3_conserto.py`: novo.
+
+## Como cumpri cada uma
+
+- D-1188 e D-667 (a bolinha, a nova tentativa, o aviso com o porquê e o botão, em todas as ferramentas e lugares):
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py`, com 18 casos de ferramenta em cada prova; fotos `conserto/item5-0-tentando-a-bolinha-gira.png` a
+  `conserto/item5-9-o-filtro-parou-o-pdf.png`.
+- D-1193 (o aviso em cima da página; o filtro que para o PDF; a folha que falha no Automático):
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande`,
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_d1193_o_filtro_inteiro_que_falha_para_o_pdf` e
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_d1193_uma_folha_que_falha_nao_derruba_o_automatico`.
+- D-1187 (o detector antigo continua de reserva, agora com aviso): `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1187_a_marcacao_da_reserva_nao_fica_no_projeto`.
+- D-1185 (os dois consertos juntos), D-1160 e D-1191 (terminar o motor): os dois defeitos da conferência estão neste ramo.
+- D-1041, D-649 e D-547 (a figurinha e a tela iguais ao PDF):
+  `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf`.
+- D-1046 (fica a de antes até a nova chegar): `tests/test_decisoes_motor_da_previa.py` continua passando.
+- D-1048 (nenhum ponto do PDF muda): @@PDFIGUAL@@
+- D-1053 e D-065 (o que está pronto continua guardado): `tests/test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco`.
+- D-588, D-659, D-1080, D-1093, D-1122 e D-1123 (não mexer nas gravuras, nos filtros, nas Margens e na regra do "Tirar o fundo"): nenhuma
+  conta mudou; a gravura estourada escolhida continua guardada (a mesma prova do D-065).
+- D-605 (o que já estava testado): nenhum teste antigo foi mudado. Dois do "Tirar o fundo" falham e esperam o Samuel (acima).
+- D-767 (de verdade): a falta de memória de verdade foi provocada só no meu processo; o que é de mentira está dito na lista.
+- D-1017 (parar na dúvida): parei nos itens 1 e 4, nos dois testes antigos e na proposta da fila.
+
+## Caminho e função
+
+| caminho | a função |
+|---|---|
+| a ferramenta falhou (qualquer uma) | `core/motor_da_pagina.falhou`, e mais nada |
+| tentar de novo, e esperar a vez | `core/motor_da_pagina.tentar`, a única que repete |
+| a página grande, a vizinha, a figurinha, os cartões, a tela cheia, o "Ver de perto", o "depois" do Automático e o PDF | todos chegam a `core/pipeline._desenhar_a_pagina`, que chama `tentar` |
+| Dividir, "dividir todas", a linha azul, a grade e o "Tentar de novo" do corte à mão | `core/pipeline.achar_divisao` e `achar_sobra`, que chamam `tentar` |
+| a medida do livro, as margens, as marcações, a análise e o Automático | cada uma chama `tentar` por página ou folha |
+| o texto do aviso, em toda tela, no "Para revisar", em "Antes de processar" e em "Ficou pronto!" | `core/avisos.py`, do código que `tentar` devolveu |
+| o aviso em cima da página | `ui/widgets/aviso_da_ferramenta.py`, a mesma peça em todas as telas |
+| "Tentar de novo" | `TelaConferir._tentar_de_novo` |
+| parar quem espera na fila | `core/motor_da_pagina.parar_se_ninguem_quer` |
+
+A prova que cobra o mesmo em todos os caminhos: `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande`,
+`tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_aplicar_em_varias_paginas`, `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_duas_lado_a_lado_mostra_o_aviso_da_pagina_que_falhou` e
+`tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso`.
+
+## Testes
+
+- **GitHub, rodada 52942951532** (commit `ad2532a2`, com a fila): só falham os dois testes antigos do "Tirar o fundo" (`assert 3 == 1` e
+  `assert 6 == 1`), que esperam o Samuel. A conferência "falha na partida", o porteiro e os botões passam. A rodada final fica para depois
+  da resposta dele.
+- **No PC, um arquivo por vez, no código com a fila:** @@NOPC@@ Só falham os mesmos dois.
+- **As provas da fila no código de antes dela (`694e4b76`):** as do "uma de cada vez", a do PDF e a do "Tentar de novo" falham.
+- **PDF igual:** @@PDFIGUAL2@@
+
+## Máquina ou olho
+
+- **Máquina:** os testes, o PDF ponto por ponto, os tempos e a medida da falta de memória.
+- **Olho:** as dez fotos `conserto/item5-*.png`, abertas uma por uma. O Samuel ainda não viu o aviso funcionando no programa.
+
+## O print que prova
+
+`conserto/item5-0-tentando-a-bolinha-gira.png` (tentando), `conserto/item5-1-uma-pagina.png` (o aviso) e
+`conserto/item5-6-depois-do-tentar-de-novo.png` (certo, sem aviso). Uma foto por lugar: `conserto/item5-2-duas-lado-a-lado.png`,
+`conserto/item5-3-ver-de-perto.png`, `conserto/item5-4-tela-cheia-dos-filtros.png`, `conserto/item5-5-automatico.png`,
+`conserto/item5-7-antes-de-processar.png`, `conserto/item5-8-ficou-pronto.png` e `conserto/item5-9-o-filtro-parou-o-pdf.png`.
+
+## Páginas em que foi conferido
+
+@@PAGINAS@@
+
+## Velocidade
+
+@@VELOCIDADE@@
 
 ## Ressalvas
 

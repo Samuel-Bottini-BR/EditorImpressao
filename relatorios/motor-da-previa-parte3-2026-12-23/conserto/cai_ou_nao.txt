@@ -1,4 +1,18 @@
-Com falta de memória de verdade, o programa fecha sozinho? (31/12/2026, das 2h17 às 2h26, cai_ou_nao.py e .sh)
+Com falta de memória de verdade, o programa fecha sozinho? (31/12/2026, cai_ou_nao.py e .sh)
+
+A MEDIDA DO QUE ESTÁ NO PROGRAMA (a fila, ad2532a2), das 6h41 às 7h03. Saída inteira em cai_ou_nao-com-a-fila.txt.
+Marial, 16 páginas por rodada, 4 ao mesmo tempo, com os modelos, folga de 1350 MB só deste processo, as duas versões alternadas:
+
+versão                                              rodadas   fechou sozinho   páginas certas, de 16
+sem a fila (694e4b76): tenta de novo na hora           8            1           8 7 8 9 9 4 (fechou) 10
+com a fila (ad2532a2): uma página de cada vez          8            0           16 14 15 16 14 16 15 15
+
+O que mostra: com a fila, quase todas as páginas saem certas (121 de 128). Sem ela, 55 de 112 nas sete rodadas que terminaram. As
+outras saem com o aviso. Nenhuma página deu erro ao abrir, e o st_gravura.dll não leu endereço inválido em nenhuma das 16 rodadas.
+O que NÃO prova: que o programa não fecha mais. Somando tudo o que foi medido, com a fila (14 do rascunho dela e 8 desta) nenhuma
+de 22 fechou, e sem ela fecharam 4 de 31. Com esses números a diferença ainda pode ser sorte. O livro é um só, e o computador também.
+
+A SEGUIR, AS MEDIDAS DE ANTES DA FILA (das 2h17 às 2h26 a primeira tabela):
 Marial, 16 páginas, 4 ao mesmo tempo, no código do item 4. O limite de memória é só deste processo.
 
 folga 1350 MB | certas 2 | com o aviso 14 | não abriram (o erro chega ao programa) 0 | 65 s | rodada 1: código de saída 0
@@ -16,7 +30,7 @@ código                                              rodadas   fechou sozinho   
 o de partida (3afc803d)                                6            0           6 9 2 9 8 9 (as outras: erro, o PDF pararia)
 o de agora, tenta de novo na hora                     23            3           3 4 3 4 0 5 5 3 6 4 3 3 | 6 6 4 3 3 5 4 2
 o de agora, esperando 2 s entre as tentativas          6            1           8 7 12 11 10
-proposta: depois da falta de memória, as tentativas
+rascunho da fila: depois da falta de memória, as tentativas
 de novo são feitas uma página de cada vez             14            0           1 13 16 15 14 16 | 16 15 16 16 16 16 16 16
 (depois do traço: mais oito rodadas de cada um dos dois, alternadas, na mesma manhã; nenhuma fechou)
 No código de partida, "certa" pode ser uma página a que faltou uma ferramenta: ele não avisava.

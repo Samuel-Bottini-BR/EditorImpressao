@@ -1,0 +1,51 @@
+Falta de memória de verdade, com a fila (ad2532a2) e sem ela (694e4b76), 31/12/2026, das 6h41 às 7h03, uma rodada de cada, alternadas.
+conserto/cai_ou_nao.py: Marial, 16 páginas, 4 ao mesmo tempo, com os modelos, folga de 1350 MB só deste processo. Saída como veio.
+
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 8 | com aviso [(2, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (3, ['falhou:letras_com_a_cor:memoria']), (6, ['falhou:preto_e_branco:memoria']), (5, ['falhou:preto_e_branco:memoria']), (8, ['falhou:letras_com_a_cor:memoria']), (11, ['falhou:preto_e_branco:memoria']), (9, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria', 'falhou:letras_com_a_cor:memoria']), (12, ['falhou:letras_com_a_cor:memoria'])] | erro [] | 75 s | no começo 1685 MB, no fim 1977, depois da limpeza do Python 1977
+  rodada 2: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 16 | com aviso [] | erro [] | 71 s | no começo 1789 MB, no fim 2001, depois da limpeza do Python 2001
+  rodada 2: código de saída 0
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 7 | com aviso [(1, ['falhou:preto_e_branco:memoria']), (3, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (6, ['falhou:preto_e_branco:memoria']), (5, ['falhou:igualar_luz:memoria', 'falhou:gravuras:memoria']), (9, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (12, ['falhou:preto_e_branco:memoria']), (10, ['falhou:preto_e_branco:memoria']), (13, ['falhou:preto_e_branco:memoria']), (11, ['falhou:gravuras:memoria'])] | erro [] | 70 s | no começo 1697 MB, no fim 1973, depois da limpeza do Python 1973
+  rodada 3: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 14 | com aviso [(1, ['falhou:preto_e_branco:memoria']), (4, ['falhou:igualar_luz:memoria', 'falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria'])] | erro [] | 69 s | no começo 1711 MB, no fim 2022, depois da limpeza do Python 2022
+  rodada 3: código de saída 0
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 8 | com aviso [(4, ['falhou:letras_com_a_cor:memoria']), (5, ['falhou:preto_e_branco:memoria']), (8, ['falhou:preto_e_branco:memoria', 'falhou:letras_com_a_cor:memoria']), (7, ['falhou:letras_com_a_cor:memoria']), (9, ['falhou:igualar_luz:memoria', 'falhou:preto_e_branco:memoria']), (13, ['falhou:preto_e_branco:memoria']), (12, ['falhou:igualar_luz:memoria', 'falhou:letras_com_a_cor:memoria']), (14, ['falhou:preto_e_branco:memoria'])] | erro [] | 70 s | no começo 1684 MB, no fim 1957, depois da limpeza do Python 1957
+  rodada 4: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 15 | com aviso [(4, ['falhou:preto_e_branco:memoria'])] | erro [] | 61 s | no começo 1708 MB, no fim 2004, depois da limpeza do Python 2004
+  rodada 4: código de saída 0
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 9 | com aviso [(1, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (3, ['falhou:gravuras:memoria', 'falhou:letras_com_a_cor:memoria']), (5, ['falhou:preto_e_branco:memoria']), (8, ['falhou:preto_e_branco:memoria']), (9, ['falhou:preto_e_branco:memoria']), (10, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (12, ['falhou:preto_e_branco:memoria'])] | erro [] | 83 s | no começo 1709 MB, no fim 1980, depois da limpeza do Python 1968
+  rodada 5: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 16 | com aviso [] | erro [] | 78 s | no começo 1698 MB, no fim 2007, depois da limpeza do Python 2007
+  rodada 5: código de saída 0
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 9 | com aviso [(1, ['falhou:preto_e_branco:memoria']), (3, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (5, ['falhou:preto_e_branco:memoria', 'falhou:letras_com_a_cor:memoria']), (7, ['falhou:letras_com_a_cor:memoria']), (11, ['falhou:preto_e_branco:memoria']), (12, ['falhou:preto_e_branco:memoria', 'falhou:letras_com_a_cor:memoria']), (13, ['falhou:preto_e_branco:memoria'])] | erro [] | 71 s | no começo 1710 MB, no fim 1974, depois da limpeza do Python 1974
+  rodada 6: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 14 | com aviso [(1, ['falhou:igualar_luz:memoria', 'falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (3, ['falhou:gravuras:memoria'])] | erro [] | 104 s | no começo 1398 MB, no fim 1993, depois da limpeza do Python 1993
+  rodada 6: código de saída 0
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 4 | com aviso [(4, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (2, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (3, ['falhou:preto_e_branco:memoria']), (1, ['falhou:preto_e_branco:memoria']), (6, ['falhou:preto_e_branco:memoria']), (5, ['falhou:preto_e_branco:memoria']), (7, ['falhou:preto_e_branco:memoria']), (8, ['falhou:preto_e_branco:memoria']), (10, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria']), (11, ['falhou:preto_e_branco:memoria']), (12, ['falhou:letras_com_a_cor:memoria']), (13, ['falhou:gravuras:memoria', 'falhou:preto_e_branco:memoria'])] | erro [] | 80 s | no começo 1637 MB, no fim 2004, depois da limpeza do Python 2004
+  rodada 7: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 16 | com aviso [] | erro [] | 67 s | no começo 1709 MB, no fim 1999, depois da limpeza do Python 1999
+  rodada 7: código de saída 0
+sem-fila
+  rodada 8: código de saída 139
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 15 | com aviso [(6, ['falhou:gravuras:memoria'])] | erro [] | 65 s | no começo 1697 MB, no fim 2007, depois da limpeza do Python 2007
+  rodada 8: código de saída 0
+sem-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 10 | com aviso [(3, ['falhou:preto_e_branco:memoria', 'falhou:letras_com_a_cor:memoria']), (5, ['falhou:preto_e_branco:memoria']), (7, ['falhou:preto_e_branco:memoria']), (8, ['falhou:preto_e_branco:memoria']), (10, ['falhou:letras_com_a_cor:memoria']), (13, ['falhou:preto_e_branco:memoria'])] | erro [] | 69 s | no começo 1709 MB, no fim 1975, depois da limpeza do Python 1975
+  rodada 9: código de saída 0
+com-fila
+folga 1350 MB | 4 ao mesmo tempo | certas 15 | com aviso [(7, ['falhou:letras_com_a_cor:memoria'])] | erro [] | 74 s | no começo 1711 MB, no fim 2008, depois da limpeza do Python 2008
+  rodada 9: código de saída 0
+fim
