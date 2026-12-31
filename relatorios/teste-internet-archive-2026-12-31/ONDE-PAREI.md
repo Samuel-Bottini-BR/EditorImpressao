@@ -6,7 +6,7 @@ Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na p
 - [x] 1. Fazer a ferramenta deles rodar
 - [x] 2. As páginas da lista, pelo caminho inteiro
 - [x] 3. A ordem dos passos
-- [ ] 4. Olhar todas as imagens
+- [x] 4. Olhar todas as imagens
 - [ ] 5. Tempo, memória e tamanho
 - [ ] 6. O relatório e a entrega
 
@@ -46,4 +46,31 @@ Quadros 15, 16 e 17 em `prints/`. De olho, contra o original:
 
 **Sai melhor: a ferramenta antes** de dividir, endireitar e cortar, por pouco e por causa de uma página só. O número "9" some nas duas ordens (corte
 nosso). Três páginas é pouco para fechar a questão.
+
+### Item 4 (feito, 31/12): o que vi nas imagens
+Abri 14 de 14 originais, 18 de 18 páginas de hoje, 18 de 18 com a ferramenta e 21 de 21 quadros de `prints/`. Teste de olho; não é aprovação.
+MAIS / IGUAL / MENOS é a letra com a ferramenta contra o original. "Hoje" = Preto e branco de fábrica. **MENOS em 10, IGUAL em 4, MAIS em nenhuma.**
+- *Escola* 41: MENOS. Pontos de "i" e o ponto final depois de `Eternidade "` somem na máscara deles; letra cinza-marrom; gravura borrada; "43" cortado por nós.
+- *Escola* 5: MENOS (de leve). Letra inteira, mais clara; manchas pequenas na beirada direita. *Escola* 7: MENOS. Iniciais junto à lombada comidas; gravura
+  borrada; "9" sumiu no nosso corte. *Escola* 35: MENOS. Inteira, mas bem mais clara; gravura borrada; "37" fica.
+- *Destino* 18: IGUAL. Texto inteiro e um pouco mais claro; grifo azul fica azul, falhado em um trecho; o verso vira pontinhos à esquerda; lombada fica.
+- *Dicionário* 100/101: IGUAL. *Dicionário* 200/201: a 200 tem letra quebrada onde a foto é borrada (igual ao hoje); a 201 é igual.
+- *Horas* 13: MENOS. Texto inteiro e com as cores (hoje fica tudo preto), mas claro; a moldura dourada da esquerda e de baixo se desfaz.
+- *Horas* 47: MENOS, a pior. "JES" de JESUS e o "C'" dourados somem, vírgula depois de "coeur" some, pinturas borradas; papel não saiu ("intacta").
+- *Graduale* 221: MENOS. Pautas e notas ficam, mas notas e letras furadas; "miserere" e "mi" das últimas linhas quebradas; cores mantidas.
+- *Marial* 7: MENOS, muito. Pedaços de letra e pontos de "i" somem na página toda ("Padre", "este livro", "Trindade", "Pregador"). O verso some quase todo.
+- *Boécio* 3: MENOS. Gravura e carimbo falhados. *Boécio* 8: MENOS. Pontos de "i" somem; letra inteira.
+- *Sabedoria* 62/63: IGUAL. Letra inteira, cinza em vez de preta.
+
+**Em que passo se perdeu:**
+- Pontos do "i", iniciais e pedaços de letra (*Escola* 41 e 7, *Marial*): já faltam na máscara deles (a separação e a limpeza de pontinhos), com a linha
+  lida pelo Tesseract.
+- "JES" e "C'" (*Horas* 47) e a última linha do *Graduale*: o leitor não leu essas letras, e a conta da página toda, que sobra, perde o dourado e fura a tinta.
+- Letra clara e gravura borrada: a compressão da cor (750 e 500 para 1).
+- Papel que ficou na *Horas* 47: o nosso "Tirar o fundo" recusou a página.
+- Os números "9" e "43" da *Escola*: o nosso "Cortar as bordas". A página cortada **sem a ferramenta** (só a foto) já sai sem o "9".
+
+**Duas opções oficiais deles mudadas, só para achar a causa** (sem a limpeza de pontinhos e comprimindo menos; quadros 18 a 21): na *Escola* 41 os
+pontos voltam, a letra escurece e a gravura fica nítida; na *Marial* as letras voltam, mas o nosso "Tirar o fundo" recusa a página e o papel fica; na
+*Horas* 47 o papel sai, mas "JESUS" e o C seguem falhados e a árvore da direita perde o céu; no *Graduale* continua furado.
 
