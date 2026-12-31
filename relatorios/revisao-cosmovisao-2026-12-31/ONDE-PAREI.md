@@ -171,7 +171,7 @@ Não se aplica: nada do processamento mudou.
 - Item 1: `64a19f7d` (começo), `b19c215d` (p. 1 a 50), `af0b79c6` (51 a 100), `1137acb3` (101 a 150), `cfe9d0a5` (151 a 200), `86bab9da` (201 a 250),
   `40603179` (251 a 264), `3f2310b4` (os prints)
 - Item 2: `4ba6013b`
-- Item 3: @I3@, e o commit seguinte, que só põe este número aqui
+- Item 3: `b3096a97`, e o commit seguinte, que só põe este número aqui
 
 ## As páginas, uma linha cada
 
