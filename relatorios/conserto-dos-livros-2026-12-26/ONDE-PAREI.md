@@ -150,7 +150,7 @@ com um risco em L no pé.
 nenhum: tudo rodou no programa de verdade (janela escondida), com os livros e os PDFs de verdade.
 
 ## Commit
-Itens 1 e 2: de `aa8b66d6` a `d828547e`, um por livro. Item 3: o commit "Item 3 do plano" deste ramo.
+Itens 1 e 2: de `aa8b66d6` a `d828547e`, um por livro. Item 3: `48b504e1`.
 
 ## Recado da gerente das 23h56 (memória) e o que faço
 Só começo um livro inteiro com 3 GB livres e, depois de cada PDF, olho o `erros.log` de `dados\EditorImpressao\`; com falha na hora, o
