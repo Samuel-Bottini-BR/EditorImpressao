@@ -59,7 +59,7 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (34 páginas de te
 
 ## 5. O que o próximo revisor precisa saber
 
-1. **Olhe a divisão nas últimas dez folhas do scan** (p. 182 a 193). É ali que a sombra da dobra some.
+1. **Olhe a divisão nas últimas oito folhas do scan** (p. 182 a 197). É ali que a sombra da dobra some.
 2. **Começo de capítulo com branco na frente: meça sempre** (p. 7, 43 e 165).
 3. **Não confie só no `torta.py`:** rode a `regua.py` nas páginas com o aviso "Endireitar: as contas discordam" (p. 123 e 197).
 4. **Carimbo no alto: veja a distância da última linha até a beirada** (p. 97: 9 milímetros).
