@@ -12,14 +12,147 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 em andamento: 223 de 223 páginas olhadas.
+PRONTO PARA CONFERIR. Os três itens feitos. 6 erros em 65 páginas; nenhum texto perdido. Fim: 31/12/2026, 02:45.
 
 ## Plano (copiado da ordem)
 
-1. [em andamento] Olhar as 223 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
+1. [feito] Olhar as 223 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
    fora. Commit a cada 50 páginas.
-2. As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+
+## Arquivos que vou mexer
+
+- `relatorios/revisao-economia-1-2026-12-31/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-economia-1-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-economia-1-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-economia-1-2026-12-31/prints/`
+- `relatorios/revisao-economia-1-2026-12-31/programas/`
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1195: "sim" (os revisores dos livros que faltam, um de cada vez)
+- D-1169: "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto)
+- D-1151: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no aplicativo e se achou algum
+  problema no app, todo aquele esquema."
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores começarem anotar as coisas como
+  fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar livros, o mesmo esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando." / "o livro acaba ali
+  mesmo?"
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um revisor por livro
+  (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF: só li. No livro como está hoje, quem imprimir tem o texto inteiro. Com o livro aberto, vê os cabeçalhos em alturas
+diferentes nas 22 páginas curtas e na do carimbo, e o texto mais alto nos 36 começos (erros 1, 2 e 4); três páginas com o texto para o lado (erro 3);
+duas folhas em branco menores (erro 5); e a faixa da folha de rosto sem as pontas (erro 6).
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. Só para explicar os erros:
+
+- 1, 2 e 4: as páginas cheias têm todas o mesmo deslocamento de altura; as curtas descem 8 a 16 mm, os começos sobem 13 a 15 mm e a do carimbo sobe
+  14 mm. Que o programa põe o achado no meio da altura é dedução das medidas: não li a conta dele.
+- 3: comparei a linha da divisão guardada no projeto com a dobra no scan: na folha 54, 9,4 mm à esquerda; na 58, 8,6 mm à direita; na 48, cerca de 10 mm
+  à esquerda (medido pelo cantinho preto no alto da folha; o programa de medida disse 3,3). A confiança guardada nas três é 1,0.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 223 páginas, cada uma ao lado da mesma página do scan; medi tamanho, lugar e altura do texto no papel do PDF; comparei a linha da divisão com a
+dobra em todas as folhas; procurei a tinta do scan que não chegou ao PDF; conferi de novo as p. 3, 4, 63 e 96; conferi o índice com os começos de
+capítulo; montei 8 prints; escrevi as notas e o relatório; comparei com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-economia-1-2026-12-31/erros.md`, `.html`, `.pdf` (10 páginas, abre)
+- `relatorios/revisao-economia-1-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-economia-1-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-economia-1-2026-12-31/prints/`: `erro-1-paginas-curtas.png`, `erro-2-comeco-de-capitulo.png`, `erro-3-dividida-fora-da-dobra.png`, `erro-4-carimbo.png`,
+  `erro-5-em-branco-menores.png`, `erro-6-folha-de-rosto.png`, `certo-cortadas-a-mao.png`, `do-scan-carimbo-e-letras.png`
+- `relatorios/revisao-economia-1-2026-12-31/programas/`: novos `prints_economia_1.py`, `linhas.py` e `anotacoes.py`; os outros vieram do revisor de Teoria do conhecimento, acertados para este
+  livro onde era preciso.
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1195 e D-1162: as 223 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: nenhum fio da dobra sobrou neste livro.
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está aqui e nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido; as três cortadas à mão estão em `prints/certo-cortadas-a-mao.png`.
+- D-1106: volume I de dois, completo da página 6 à nota da gráfica; as páginas 1 a 5 do livro não estão no scan.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro do commit dos programas rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`; imagem de olhar → `lado_a_lado.py`
+- tamanho → `medir_paginas.py`; lugar no papel → `lugar_no_papel.py`; altura → `deslocamento.py`, `cabecalho.py`, `altura_dos_pares.py`,
+  `branco_de_cima_e_do_pe.py`
+- linha da divisão contra a sombra da dobra → `linha_da_divisao.py`; o que foi mexido à mão → `quais_a_mao.py`
+- tinta perdida → `o_que_sumiu.py`, `perda_junto_do_texto.py`; as p. 3, 4, 63 e 96 → `cortadas_a_mao.py`; número do caderno → `pes_dos_cadernos.py`
+- tinta nas beiradas → `beiradas.py`; repetidas → `paginas_repetidas.py`; `texto_perto_da_dobra.py` foi copiado e não usado
+- as linhas de cada página → `anotacoes.py` (o que vi) e `linhas.py`; prints → `prints_economia_1.py`; três formatos → `gravar.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas, o lugar e a altura do texto, a linha da divisão, as repetidas, a conta da tinta perdida.
+- **Olho:** as 223 páginas (Abri 223 de 223), as p. 3, 4, 63 e 96 outra vez, e os prints (Abri 8 de 8). Abri as folhas do PDF do relatório: todos os
+  prints estão nele.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- Contei como erro de lugar a partir de 5 mm; as diferenças de 3 a 5 mm estão listadas no `erros.md`.
+- Nas linhas de cada página, os milímetros dos erros 1 e 2 vêm da medida; que a página é curta ou começo de capítulo, eu vi ao olhar.
+- O texto mais para o pé, no livro inteiro, está dito e não contado.
+- A largura da faixa da folha de rosto no scan (uns 13 cm) é aproximada: a sombra cobre a ponta direita.
+- O que quem editou disse já vinha resumido na ordem, e por isso não olhei as páginas sem saber disso. O registro inteiro e o diário só li depois.
+- A trava recusou três comandos meus: dois que citavam ou rodavam em outra cópia, e um que esqueci de começar com o `cd` (só listava uma pasta do rascunho).
+- Não refiz o livro. Não tenho outro exemplar.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Defeito já conhecido: a altura da página curta, do começo de capítulo e da página com carimbo (59 páginas neste livro).
+- Defeito a investigar no Dividir, o terceiro livro seguido: linha cerca de 1 cm fora da dobra, com confiança 1,0 e sem aviso (folhas 48, 54 e 58; e
+  mais 11 folhas em que o texto andou menos de 5 mm).
+- Defeito já conhecido: página em branco de outro tamanho (p. 18 e 24).
+- Novo: faixa impressa até a beirada do papel perde as pontas no corte "seguindo o conteúdo" (p. 3).
+
+## Perguntas para o Samuel
+
+## Commit
+
+- Item 1: `332c6bf6` (começo), `458b053b` (p. 1 a 50), `f44c9103` (51 a 100), `ab5ba523` (101 a 150), `f885a78d` (151 a 200), `8a7d3b1b` (201 a 223),
+  `2273fbec` (os programas e os prints)
+- Item 2: `38189d59`
+- Item 3: o commit que leva este arquivo
 
 ## As páginas, uma linha cada
 
