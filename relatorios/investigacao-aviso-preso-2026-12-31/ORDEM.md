@@ -14,9 +14,6 @@ não achou a causa; não rodou de novo.
 
 **Você não conserta nada.** Só repete, mede, prova e propõe.
 
-## Continua a ordem
-`relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-5.md`
-
 ## Passo do plano
 Passo 7 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`): a raiz "a prévia não acompanha o PDF" (D-1041), terceira parte; investigação antes de entregar.
 
@@ -25,6 +22,9 @@ Responder, com prova: por que o aviso não saiu; se é defeito do programa ou do
 e que consertos existem, com o que cada um muda.
 
 ## Onde mora
+**O programa a estudar é o do commit `7dbead27`** (ramo `motor-da-previa-parte3-conserto5-2026-12-31`), que ainda não foi juntado. A sua cópia sai do ramo principal e
+**não tem** esse código: tire-o do git, com `git archive 7dbead27`, para `_tmp/programa/`, e rode o teste ali. Confira antes que o programa que roda é esse mesmo.
+
 Lido pela gerente, para começar (nada aqui é causa provada):
 - `ui/tela_ampliada.py`: `_tentar_de_novo` (larga o que falhou, chama o da tela de conferir e atualiza), `_acertar_o_aviso` (junta a falha da página com a do outro
   filtro) e `_imagem_do_outro_filtro`.
@@ -72,7 +72,7 @@ Nada muda no programa. Ele recebe o relatório `aviso-preso`, curto: o que acont
 - **Tipo de serviço:** investigacao
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\investigacao-aviso-preso`
 - **Ramo:** `investigacao-aviso-preso-2026-12-31`
-- **Commit de partida:** `7dbead27`
+- **Commit de partida:** `06d8baca`
 - **Modelo:** Opus 5.5
 - **Esforço:** alto
 
@@ -112,7 +112,7 @@ Nada muda no programa. Ele recebe o relatório `aviso-preso`, curto: o que acont
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`, `CLAUDE.md` e `memoria/INDICE.md`
-- `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-5.md` e, na sua cópia, o `ONDE-PAREI.md` da mesma pasta (as seções "Testes", "Caminho e função" e
+- `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-5.md` e o `ONDE-PAREI.md` da mesma pasta no commit `7dbead27` (as seções "Testes", "Caminho e função" e
   "Perguntas para o Samuel")
 - O teste que falhou, inteiro, e o que ele usa; e os arquivos de "Onde mora"
 - As skills `investigar-e-planejar`, `sem-gambiarra`, `tela-do-programa` e `perguntar-ao-samuel`
@@ -128,7 +128,8 @@ Curta: a gerente confere a causa no código e a contagem antes de levar ao Samue
      Está pronto quando: há a lista das ordens possíveis dos trabalhos, e quais deixariam o aviso preso.
   2. **Repetir.**
      Faça: rode só o caso que falhou muitas vezes, com o PC livre e com o PC carregado por programas seus (o computador do GitHub é mais lento); provoque de propósito
-     cada ordem suspeita do item 1. Se no PC nunca falhar, pode pedir até duas rodadas inteiras do GitHub no seu ramo, sem mudar nada.
+     cada ordem suspeita do item 1. Se no PC nunca falhar, pode pedir até duas rodadas inteiras do GitHub, com `-f ramo=motor-da-previa-parte3-conserto5-2026-12-31`, sem
+     mudar nada naquele ramo.
      Está pronto quando: o defeito acontece quando você quer, ou as contagens mostram que não aconteceu.
   3. **A causa, e quem ela atinge.**
      Faça: diga se é do programa ou do teste, com a prova; se o Kaique veria, em que situação, e como sairia dela; e se as outras janelas têm o mesmo.
