@@ -1,7 +1,7 @@
 # ONDE PAREI — revisão de "Teoria do conhecimento" (31/12/2026)
 
 Ordem: a `ORDEM.md` desta revisão (lida inteira na pasta principal). Cópia: `.claude/worktrees/revisao-teoria-conhecimento`, ramo
-`revisao-teoria-conhecimento-2026-12-31`, partida `9b530de0`. Começo 31/12/2026 01:58 (relógio do computador).
+`revisao-teoria-conhecimento-2026-12-31`, partida `9b530de0`. Começo 31/12/2026 01:58; fim 02:21 (relógio do computador).
 Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\teoria\` (cópias dos dois PDFs, uma imagem
 por página em `l\`, os resultados das medidas).
 
@@ -12,14 +12,15 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1: as 259 páginas olhadas.
+PRONTO PARA CONFERIR. Os três itens feitos: as 259 páginas olhadas, as notas e o relatório `erros`. São 2 erros, em 22 páginas, e nenhum texto se
+perdeu: 7 páginas fora do lugar para o lado, porque a folha foi dividida fora da dobra; 15 em branco menores que as outras.
 
 ## Plano (copiado da ordem)
 
-1. [fazendo] Olhar as 259 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
+1. [feito] Olhar as 259 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
    fora. Commit a cada 50 páginas.
-2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [ ] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## Arquivos que vou mexer
 
@@ -52,13 +53,102 @@ EM ANDAMENTO. Item 1: as 259 páginas olhadas.
 
 ## Como fica para quem usa e no livro
 
-Nada muda no programa nem no PDF: só li.
+Nada muda no programa nem no PDF: só li. No livro como está hoje, quem imprimir tem o texto inteiro, da página 4 à 261 do livro. Ao folhear, vê o texto
+sair do lugar para o lado em 7 páginas (erro 1) e quinze folhas em branco de outro tamanho (erro 2).
 
 ## A causa, a regra e todos os caminhos
 
-Não se aplica: revisão, sem conserto.
+Não se aplica: revisão, sem conserto. Só para explicar o erro 1, comparei a linha da divisão guardada no projeto com a sombra da dobra no scan: na
+folha 75 ela caiu 11,9 mm à direita da sombra, na 99, 12,1 mm à direita, na 123, 10,6 mm à esquerda, e na 111, cerca de 3 mm à esquerda. A confiança
+guardada nas quatro é 1,0, sem aviso. Por que o Dividir erra ali (a sombra vem falhada) é dedução: não li a conta dele.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 259 páginas, cada uma ao lado da mesma página do scan; medi tamanho, lugar e altura do texto no papel do PDF; comparei a linha da divisão com a
+dobra em todas as folhas; procurei a tinta do scan que não chegou ao PDF; conferi de novo a p. 231, da folha 115, dividida à mão; conferi o índice com as
+aberturas; montei 5 prints; escrevi as notas e o relatório; comparei com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-teoria-conhecimento-2026-12-31/erros.md`, `.html`, `.pdf` (7 páginas, abre)
+- `relatorios/revisao-teoria-conhecimento-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-teoria-conhecimento-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-teoria-conhecimento-2026-12-31/prints/`: `erro-1-dividida-fora-da-dobra.png`, `erro-1-as-outras-paginas.png`, `erro-2-em-branco-menores.png`,
+  `certo-dividida-a-mao.png`, `do-scan-letras-falhadas.png`
+- `relatorios/revisao-teoria-conhecimento-2026-12-31/programas/`: novo `prints_teoria_conhecimento.py`; os outros vieram do revisor de Sociologia e Ética, acertados para
+  este livro onde era preciso.
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1195 e D-1162: as 259 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: nenhum fio da dobra sobrou neste livro.
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está aqui e nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido; a folha dividida à mão está em `prints/certo-dividida-a-mao.png`.
+- D-1106: volume IV da Enciclopédia, completo; os outros volumes são livros separados. As páginas 1 a 3 do livro não estão no scan.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro do commit dos programas rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`; imagem de olhar → `lado_a_lado.py`
+- tamanho → `medir_paginas.py`; lugar no papel → `lugar_no_papel.py`; altura → `cabecalho.py`, `deslocamento.py`, `altura_dos_pares.py`,
+  `branco_de_cima_e_do_pe.py`
+- linha da divisão contra a sombra da dobra → `linha_da_divisao.py`; o que foi mexido à mão → `quais_a_mao.py`
+- tinta perdida → `o_que_sumiu.py`, `perda_junto_do_texto.py`; a p. 231 → `cortadas_a_mao.py`; número do caderno → `pes_dos_cadernos.py`
+- riscos na beirada → `beiradas.py`, `deslocamento.py`; repetidas → `paginas_repetidas.py`
+- prints → `prints_teoria_conhecimento.py`; três formatos → `gravar.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas, o lugar e a altura do texto, a linha da divisão, as repetidas, a conta da tinta perdida.
+- **Olho:** as 259 páginas (Abri 259 de 259), a p. 231 outra vez, e os prints (Abri 5 de 5). Abri as folhas do PDF do relatório: todos os prints
+  estão nele.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- Contei como erro de lugar a partir de 5 mm. As p. 11, 12, 13, 15, 17, 19, 21, 48, 62, 84, 99, 115, 133, 143, 149, 190, 237 e 238 ficam em 3 a 4 mm.
+- O texto mais para o pé, no livro inteiro, está dito e não contado. A causa (a faixa branca do xerox acima do papel) é dedução.
+- O `cabecalho.py` e o `deslocamento.py` só rodaram direito depois que eu acertei neles o limite do cabeçalho e a regra das folhas; isso foi feito
+  depois de olhar as páginas, e eles não acharam nada novo.
+- As linhas das p. 47 e 63 foram acrescentadas depois da primeira leitura, quando a conta da tinta perdida apontou o resto do número do caderno.
+- A trava recusou um comando meu que citava outra cópia; li o arquivo com a ferramenta de ler.
+- Não refiz o livro. Não tenho outro exemplar.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Defeito a investigar no Dividir, o mesmo de Sociologia e Ética: com a sombra da dobra falhada, a linha cai cerca de 1 cm para o lado, com confiança 1,0 e
+  sem aviso (folhas 75, 99 e 123; na 111, 3 mm).
+- Defeito já conhecido: página em branco de outro tamanho (15 páginas).
+- Ideia: rodar `linha_da_divisao.py` nos outros livros deste tipo, já revistos ou não.
 
 ## Perguntas para o Samuel
+
+## Commit
+
+- Item 1: `1d6807cd` (p. 1 a 50), `4c0034a0` (51 a 100), `22caa679` (101 a 150), `02674736` (151 a 200), `8a8d0096` (201 a 250), `4b841f38` (251 a 259,
+  os programas e os prints)
+- Item 2: `fa7cd709`
+- Item 3: o commit que leva este arquivo
 
 ## As páginas, uma linha cada
 
