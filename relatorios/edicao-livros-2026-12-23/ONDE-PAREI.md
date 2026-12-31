@@ -53,7 +53,7 @@ folhas fora do lugar no Pitágoras.**
 Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e traço, e ficam com o Preto e branco.
 
 **Plano (os números da ordem):**
-1. [ ] Preparar.
+1. [x] Preparar.
 2. [ ] Convite à filosofia e à história da filosofia.
 3. [ ] Filosofia e história da cultura, volume I.
 4. [ ] Volume II.
