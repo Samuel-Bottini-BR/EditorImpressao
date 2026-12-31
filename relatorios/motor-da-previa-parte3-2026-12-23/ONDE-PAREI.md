@@ -353,6 +353,9 @@ com o aviso, ela não tenta sozinha.
   de reabrir o livro, usa o que o livro tem ligado.
 - "Tentar de novo" do corte à mão roda com o cursor de espera, e a tela não responde enquanto isso.
 - Quando a biblioteca do preto falha, o "Para revisar" lista duas linhas: a das gravuras e a do Preto e branco.
+- Em "Duas lado a lado", quando o aviso entrava em cima das páginas a tela pulava para outra página. Consertado aqui
+  (`ui/widgets/paginas_lado_a_lado.py`); sem o conserto, a prova das duas lado a lado falha. Só mudar a altura da janela não fazia isso no código
+  de partida: tentei e não aconteceu.
 - "Cortar seguindo o conteúdo": se a medida do livro muda durante um desenho, a página é desenhada duas vezes.
 
 ## Ideias e bugs
@@ -369,8 +372,6 @@ Para a Lista de bugs (30/12/2026). Os três primeiros entram nesta ordem:
   mede a resolução da folha quando vai procurar a gravura; nas outras vezes as duas ferramentas a estimam pela altura da página. Efeito: a
   tela logo depois de escolher o filtro pode ter uns pontos diferentes do PDF.
 
-- **31/12/2026, antigo, consertado junto porque o aviso o provocava:** em "Duas lado a lado", mudar a altura da janela fazia a tela pular para
-  outra página. Conserto em `ui/widgets/paginas_lado_a_lado.py`.
 
 Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
 letras certas sem nenhuma janela no Windows.
