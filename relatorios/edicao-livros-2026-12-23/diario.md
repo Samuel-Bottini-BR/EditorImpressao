@@ -849,3 +849,35 @@ PDFs com o mesmo nome ao mesmo tempo.
 - **Memória:** o Automático de 30/12, 23h, rodou com 1,4 a 2,2 GB livres; o `erros.log` nem existe. O PDF final foi feito com mais de 3 GB livres.
 - **Achado no meu roteiro:** `revisores/rodar.sh` tinha a pasta de dados escrita à mão e lia o projeto do outro agente; agora pega do `lugares.py`.
 - **Gravado** em `Mário Ferreira dos Santos\Filosofia e cosmovisão\` (264 páginas), 3 linhas no registro e nas colunas, 00h34 de 31/12.
+
+### Item 4 — Opera parva (LUL-101 = LUL-102), 31/12: primeiro livro em latim do LuraDocument com página de tamanho certo
+
+- **Olhado antes:** 220 páginas, página de 17,7 x 25,8 cm (tamanho de livro de verdade), fundo separado, **400 pontos por polegada** na letra.
+  Edição de Maiorca, 1746. Completo: preliminares (5) a (8); livros 1 e 2, p. 1 a 88; livro 3, p. 1 a 34; livro 4, p. 1 a 56; tabela, p. 1 a 18
+  com a errata. No livro 4 os números 19 a 22 aparecem duas vezes (páginas do arquivo 155 a 158 e 159 a 162): é erro da gráfica, a palavra
+  de chamada no pé mostra que o texto continua.
+- **Montagem:** tiradas 1 a 6 e 215 a 220 (capa, guardas, bolso; 12, número par). Em branco: 7, 10 (verso do rosto, só com carimbo) e 36.
+- **"Tirar o fundo" x os outros, de perto (p. 60):** o Preto e branco engrossa a letra; o Tirar o fundo guarda o traço fino. Fiquei com ele.
+- **A receita não serviu em três páginas:**
+  - **8 (gravura e vasos):** o Tirar o fundo apaga o sombreado, que está no fundo. Usei Filtro > "Desfazer o tirar o fundo" só nela e
+    depois "Melhorar", que guarda o sombreado com o papel branco. Cortei à mão para sair a mancha da beirada.
+  - **11 (primeira aprovação):** letra quase apagada na metade esquerda. O programa deixou a página como veio, com o papel marrom, porque a
+    escrita clara só existe no fundo (regra que o Samuel mandou tirar em 23/12, D-1123, ainda não construída). O Preto e branco **perde
+    umas 20 palavras**, mesmo com a Força do preto no máximo; o Melhorar e o Mágico pro também apagam. Ficou em "Original": papel da cor do
+    livro, nada perdido.
+  - **139:** deixada como veio pelo mesmo motivo; aqui o Preto e branco guardou tudo.
+- **Erros meus:**
+  1. comparei os filtros da 11 num pedaço só, o de cima, que saía bem; a perda estava no meio da página e só vi na folha de contato
+     (o `perdas.py` também pegou). **Comparar o filtro no pedaço mais fraco da página, não no primeiro.**
+  2. rodei o Automático com só "Limpar" marcado e ele desligou as "Margens iguais" nos dois PDFs de comparar (já estava nas notas, seção 11).
+  3. na terceira rodada deixei "Dividir" marcado num livro de uma página por folha.
+- **Defeito do programa:** o aviso "Não parece dupla", que veio desse Dividir, **continuou nas 202 páginas** depois que rodei o Automático de
+  novo sem o Dividir. A lista "Antes de processar" ficou com 236 avisos, e os 34 que valiam sumiram no meio.
+- **Corte, os três jeitos:** o de sempre comeu o número impresso em dezenas de páginas e deixou páginas de tamanhos diferentes; sem corte
+  guarda tudo, mas também as linhas da beirada; **seguindo o conteúdo não perdeu nenhuma linha nem número** (`perdas.py`: 0 em 205) e
+  as 208 páginas saíram iguais, 19,3 x 26,2 cm, as em branco também. Escolhido. À mão: 8, 50, 158 e 194 (linha da dobra na direita).
+- **Defeito do scan:** a foto cortou a primeira ou as duas primeiras letras de várias linhas nas páginas 141, 147, 149, 173 e 181 do
+  arquivo; nas 105, 133, 182, 183 e 213 o texto encosta na beirada.
+- **Por que não gravei:** a letra entra com 400 pontos por polegada e sai com 300, em **todas as 205 páginas** (medido com `pontos.py`). A ordem
+  manda não gravar. No papel quase não se vê. É o defeito já investigado em 26/12, de que o Samuel decidiu o conserto em 30/12 (D-1189).
+  O projeto ficou guardado em `dados-2\`, com tudo acertado: depois do conserto é só processar.

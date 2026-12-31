@@ -6,6 +6,8 @@ O trecho "de perto" é escolhido no ORIGINAL (frações da página); o mesmo tre
 comparação de imagem (cv2.matchTemplate, correlação normalizada, as duas a 300 pontos por polegada — o programa não
 muda a escala da página, só corta e endireita). A nota da comparação (0 a 1) vai escrita na legenda: abaixo de 0,5 o
 trecho achado pode estar errado, e a imagem tem de ser olhada (é olhada de qualquer jeito).
+`dpi_perto` (no caso; de fábrica 300) diz com quantos pontos se desenha o trecho de perto: para mostrar perda de pontos ele tem
+de ser maior que os pontos do original (31/12, Opera parva, 400), senão o próprio print esconde a perda.
 Monta a imagem com prova.py (o modelo do girar). Só lê os PDFs.
 """
 
@@ -87,10 +89,10 @@ def main() -> int:
                      "cor": "azul", "rotulo": "ANTES — o livro", "frase": "de longe"},
                     {"fonte": "pdf", "arquivo": c["final"], "pagina": c["pag_final"], "dpi": 60,
                      "cor": "verde", "rotulo": "DEPOIS — o PDF", "frase": "de longe"},
-                    {"fonte": "pdf", "arquivo": c["orig"], "pagina": c["pag_orig"], "dpi": 300,
+                    {"fonte": "pdf", "arquivo": c["orig"], "pagina": c["pag_orig"], "dpi": c.get("dpi_perto", 300),
                      "recorte": c["zoom_orig"], "cor": "azul", "rotulo": "ANTES, de perto",
                      "frase": c.get("frase_orig", "o trecho ampliado")},
-                    {"fonte": "pdf", "arquivo": c["final"], "pagina": c["pag_final"], "dpi": 300,
+                    {"fonte": "pdf", "arquivo": c["final"], "pagina": c["pag_final"], "dpi": c.get("dpi_perto", 300),
                      "recorte": zoom_final, "cor": "verde", "rotulo": "DEPOIS, de perto",
                      "frase": c.get("frase_final", "o mesmo trecho no PDF")}]}
         if c.get("metade"):
