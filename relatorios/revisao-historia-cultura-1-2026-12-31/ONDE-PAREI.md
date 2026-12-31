@@ -15,4 +15,4 @@ Trabalhando: item 1, olhar as 209 páginas. Começo: 31/12/2026, 10:46.
 
 - Programas dos revisores anteriores copiados e acertados para este livro; medidas feitas no rascunho `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\cultura1`.
 - A ligação página do PDF → folha do scan foi tirada do projeto guardado e bate nas 209.
-- Páginas 1 a 50 abertas uma por uma ao lado do scan; as notas de cada uma estão em `programas/anotacoes.py`. Nenhum texto perdido até aqui.
+- Páginas 1 a 100 abertas uma por uma ao lado do scan; as notas de cada uma estão em `programas/anotacoes.py`. Nenhum texto perdido até aqui.
