@@ -33,7 +33,7 @@ feito com erro nunca fica guardado, nem na memória nem no disco.
   (`tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`). Diga de cada um se depende da mesma sorte. Se depender, **não mude**: conte à gerente.
 
 ## Pode mexer
-- `tests/test_decisoes_d1188_ferramenta_que_falha.py` — só `_a_falha_que_passa`, os dois testes que a usam e o que põe o erro neles
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py` — só a função da falha que passa, os dois testes que a usam e o que põe o erro neles
 - `relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.html`
