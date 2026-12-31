@@ -14,6 +14,9 @@ não achou a causa; não rodou de novo.
 
 **Você não conserta nada.** Só repete, mede, prova e propõe.
 
+## Continua a ordem
+`relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-5.md`
+
 ## Passo do plano
 Passo 7 da construção (`docs/plano/CONSTRUCAO-2026-11-30.md`): a raiz "a prévia não acompanha o PDF" (D-1041), terceira parte; investigação antes de entregar.
 
