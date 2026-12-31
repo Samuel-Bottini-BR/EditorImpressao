@@ -100,3 +100,29 @@
 - Em branco menores (12, 90, 110): corte pequeno à mão no meio da folha.
 - Prova: 219 páginas; 204 iguais ponto por ponto; mudaram só as 15 da lista; todas com 15 x 22,3 cm. `erros.log` sem nada. PDF trocado; 1 linha
   do registro e 1 das colunas acertadas, com a edição certa: **9ª edição, julho de 1962** (conferi nas p. 3 e 4; estava "8ª" e "2ª").
+
+## Análise de temas sociais, volume III (31/12, 4h05 a 4h50)
+- Sem mudança: 199 páginas iguais às de hoje, ponto por ponto.
+- Corte à mão em 26 páginas com texto e nas duas em branco. A p. 156 manda na largura e na altura do livro: ficou no corte automático, com
+  a sombra e a linha do pé cobertas de branco ("pintar por cima").
+- **Quase erro:** na primeira conta, o corte das p. 4, 5 e 173 passava por cima de texto ("LOGOS", os números do índice, "ditadura."). Vi nas
+  fotos antes de arrastar e dei as beiras à mão.
+- **Primeira vez:** o corte à mão desliga a limpeza da borda daquela página, e um pontinho de menos de 1,5 mm apareceu nas p. 65, 147 e 159, que
+  o PDF de hoje não tinha. Cobri os três de branco e processei de novo.
+- Programa novo de prova, `pontos_novos.py`: acha tinta que o PDF novo tem e o de hoje não tem, fora do texto. Passei também nos livros já
+  trocados: na Noologia e nos Versos Áureos só aparecem os números de página que voltaram; no Aristóteles e na Oratória, nada. Na Análise
+  dialéctica, cabeçalhos que voltaram e restinhos da sombra nas páginas já escritas como "não deu inteiro".
+- Prova: 199 páginas; 170 iguais ponto por ponto; mudaram só as 29 da lista; todas com 15,8 x 22,9 cm. `erros.log` sem nada. PDF trocado; 1 linha
+  do registro e 1 das colunas.
+
+## Análise de temas sociais, volume II (31/12, 3h50 a 4h50)
+- Sem mudança: 215 páginas iguais às de hoje, ponto por ponto.
+- Faixa do alto (p. 1 e 3) e do pé (26 aberturas de capítulo), sombra grossa (62 e 188) e a p. 59, que saía um pouco maior e com borda preta:
+  corte à mão. A p. 3 mandaria no tamanho do livro se levasse corte à mão: a faixa dela foi coberta de branco.
+- Em branco menores (22 e 120): corte pequeno à mão no meio da folha.
+- **O que não deu inteiro:** na p. 126 a folha foi fotografada dobrada, com letras da outra página por cima do começo das linhas. A sombra saiu só até
+  junto das letras. Precisa de outra cópia do livro.
+- **Primeira vez:** com 0,7 mm de folga entre o corte e a sombra, ficou uma lasca no canto de baixo à esquerda das p. 45, 75 e 163. Cobri as três
+  de branco e processei de novo. No volume III a folga já foi de 1,3 mm.
+- Prova: 215 páginas; 181 iguais ponto por ponto; mudaram só as 34 da lista; todas com 15,8 x 23,3 cm. `erros.log` sem nada. PDF trocado; 1 linha
+  do registro e 1 das colunas.
