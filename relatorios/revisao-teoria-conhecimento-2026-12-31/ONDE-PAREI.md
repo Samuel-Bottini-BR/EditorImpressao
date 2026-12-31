@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1: páginas 1 a 50 olhadas, de 259.
+EM ANDAMENTO. Item 1: páginas 1 a 100 olhadas, de 259.
 
 ## Plano (copiado da ordem)
 
@@ -114,3 +114,53 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 48 (50): certa; pontinhos do scan
 - p. 49 (51): certa; começo de linhas falhado no scan; pontinho no alto
 - p. 50 (52): certa; pontinhos do scan
+- p. 51 (53): certa; começo das primeiras linhas falhado no scan; os três asteriscos inteiros
+- p. 52 (54): certa; a chave inteira; pontinhos do scan na margem e no pé
+- p. 53 (55): abertura "Tema II, Origem do conhecimento", certa; endireitada
+- p. 54 (56): certa; nota do pé inteira; pontinhos do scan
+- p. 55 (57): certa; número e começo de linhas falhados no scan
+- p. 56 (58): certa; nota do pé inteira; pontinho do scan
+- p. 57 (59): página curta, certa; endireitada
+- p. 58 (60): em branco, certa
+- p. 59 (61): abertura "Problemática do empirismo e do racionalismo", certa; pontinhos do scan
+- p. 60 (62): certa; pontinhos do scan na margem
+- p. 61 (63): certa; nota do pé inteira
+- p. 62 (64): certa; letra um pouco falhada e tracinho no pé, do scan
+- p. 63 (65): página curta, certa; endireitada; o risquinho do pé do scan não veio
+- p. 64 (66): em branco, **menor que as outras**
+- p. 65 (67): abertura "Locke e o empirismo moderno", certa; começo de linhas falhado no scan
+- p. 66 (68): certa; pontinho do scan no alto
+- p. 67 (69): certa; número e começo das primeiras linhas falhados no scan; endireitada
+- p. 68 (70): certa; bem torta no scan, endireitada; pontinhos do scan no alto
+- p. 69 (71): certa; começo de linhas falhado no scan; nota do pé inteira
+- p. 70 (72): em branco, **menor que as outras**
+- p. 71 (73): abertura "Tentativas de conciliação", certa; pontinho do scan na margem
+- p. 72 (74): certa; pontinhos do scan
+- p. 73 (75): certa; número falhado e pontinhos do scan
+- p. 74 (76): página curta, certa; pontinhos do scan
+- p. 75 (77): abertura "Tema III, Comentários decadialécticos", certa; pontinhos do scan na margem
+- p. 76 (78): certa; o número um pouco falhado e pontinhos do scan
+- p. 77 (79): certa; começo de linhas falhado no scan; pontinhos na margem
+- p. 78 (80): certa; pontinho do scan no alto
+- p. 79 (81): certa; começo de linhas falhado no scan; pontinho na margem
+- p. 80 (82): certa; endireitada; pontinhos do scan
+- p. 81 (83): certa; começo das primeiras linhas falhado no scan; notas do pé inteiras
+- p. 82 (84): certa; pontinhos do scan no alto
+- p. 83 (85): certa; endireitada; nota do pé inteira; pontinhos do scan na margem
+- p. 84 (86): certa; 3 mm para o lado de fora; pontinhos do scan
+- p. 85 (87): certa; endireitada; letra um pouco falhada e pontinhos do scan
+- p. 86 (88): certa; pontinhos do scan no alto
+- p. 87 (89): certa; endireitada; número falhado e pontinhos do scan
+- p. 88 (90): certa; pontinhos do scan
+- p. 89 (91): página curta, certa; começo de linhas falhado e pontinho do scan
+- p. 90 (92): em branco, **menor que as outras**
+- p. 91 (93): abertura "Tema IV, A essência do conhecimento", certa; pontinhos do scan
+- p. 92 (94): certa; letrinhas falhadas do scan ("assimi.ável"); pontinhos no alto
+- p. 93 (95): certa; pontinhos do scan na margem
+- p. 94 (96): página um pouco mais curta, certa; endireitada; cabeçalho um pouco falhado no scan
+- p. 95 (97): abertura "Realismo e idealismo", certa; "conhecimesto" e "obejcto" vêm assim do livro
+- p. 96 (98): certa; tracinho do scan antes de "Fundado"
+- p. 97 (99): certa; começo das primeiras linhas falhado no scan
+- p. 98 (100): certa; pontinhos do scan
+- p. 99 (101): certa; número falhado no scan; o esquema de três colunas inteiro; 3,5 mm para o lado de fora
+- p. 100 (102): página um pouco mais curta, certa; endireitada; pontinhos do scan
