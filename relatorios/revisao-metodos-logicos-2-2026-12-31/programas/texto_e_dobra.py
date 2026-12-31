@@ -1,7 +1,8 @@
 """Separa o que veio do scan do que veio da linha do Dividir, no lugar do texto para o lado. Para cada pagina: a distancia, no scan, entre a
 beirada de dentro do texto e a DOBRA (sombra), comparada com a mediana do livro (= quanto o proprio scan ja traz o texto fora do lugar), ao
 lado do quanto o texto esta fora do lugar no papel do PDF. Diferenca entre os dois = efeito da linha fora da dobra.
-A dobra e a coluna mais preta entre 44% e 51,5% da largura; quando a sombra soma menos de 8 mm, a folha fica "sem dobra".
+A dobra e a coluna mais preta entre 47,5% e 53,5% da largura (no fim deste livro a dobra chega a 52,4%; com a faixa antiga, de 44% a 51,5%, o
+programa tomava letra por dobra e acusou quatro folhas, das quais so uma tinha a linha fora); quando a sombra soma menos de 8 mm, a folha fica "sem dobra".
 So le. Uso: python texto_e_dobra.py <pasta com o.pdf, e.pdf e lugar_papel.csv> <projeto.json> [mm minimos = 4]
 """
 import csv, json, os, sys
@@ -15,7 +16,7 @@ def dobra(pg):
     """(posicao em mm, altura da sombra em mm)."""
     x = pg.get_pixmap(dpi=100, colorspace=fitz.csGRAY); k = 25.4 / 100
     g = np.frombuffer(x.samples, np.uint8).reshape(x.h, x.stride)[:, :x.w] < 128
-    a, b = int(x.w * .44), int(x.w * .515); c = sum(np.stack([g[:, a + j:b + j] for j in (-1, 0, 1)]).any(0)).astype(int)
+    a, b = int(x.w * .475), int(x.w * .535); c = sum(np.stack([g[:, a + j:b + j] for j in (-1, 0, 1)]).any(0)).astype(int)
     return (a + int(c.argmax())) * k, c.max() * k
 
 

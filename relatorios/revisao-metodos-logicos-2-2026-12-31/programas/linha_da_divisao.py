@@ -12,10 +12,10 @@ MM = 25.4 / 100
 
 
 def sombra(pg):
-    """Posicao (mm) e altura (mm) da coluna com mais preto entre 46,5% e 51,5% da largura (fora disso ja e letra); soma 3 colunas vizinhas."""
+    """Posicao (mm) e altura (mm) da coluna com mais preto entre 47,5% e 53,5% da largura (fora disso ja e letra); soma 3 colunas vizinhas."""
     x = pg.get_pixmap(dpi=100, colorspace=fitz.csGRAY)
     g = np.frombuffer(x.samples, np.uint8).reshape(x.h, x.stride)[:, :x.w] < 128
-    a, b = int(x.w * .465), int(x.w * .515); c = np.stack([g[:, a - 1:b - 1], g[:, a:b], g[:, a + 1:b + 1]]).any(0).sum(0)
+    a, b = int(x.w * .475), int(x.w * .535); c = np.stack([g[:, a - 1:b - 1], g[:, a:b], g[:, a + 1:b + 1]]).any(0).sum(0)
     return (a + int(c.argmax())) * MM, c.max() * MM, x.w * MM
 
 

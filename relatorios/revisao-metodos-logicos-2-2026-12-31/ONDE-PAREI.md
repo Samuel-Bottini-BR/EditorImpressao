@@ -17,14 +17,14 @@ Item 1 em andamento.
 
 ## As páginas, uma linha cada
 
-Olhadas 200 de 231, cada uma ao lado do original.
+Olhadas 231 de 231, cada uma ao lado do original.
 
 - 1: cortada à mão; só o título; certa; o número da biblioteca, apagado, no alto do scan saiu; pintinha do scan
-- 2: em branco no livro; no PDF saiu menor que as outras
+- 2: ERRO 5: em branco no livro; no PDF saiu menor que as outras
 - 3: folha de rosto inteira; certa; rabisco a lápis do scan ao lado do nome do autor e pintinhas
-- 4: cortada à mão; edições, advertência e pé inteiros; carimbo e escritas da biblioteca no espaço vazio, não cobrem texto; certa
+- 4: ERRO 3: cortada à mão; a escrita da beirada, guardada, puxou o texto 1 cm para o lado, na direção da dobra; edições, advertência e pé inteiros; carimbo e escritas no espaço vazio, não cobrem texto
 - 5: índice inteiro; cinco dos títulos dele (p. 87, 89, 91, 92 e 94) ficam nas 16 páginas que faltam; pinta do scan
-- 6: em branco no livro; no PDF saiu menor que as outras
+- 6: ERRO 5: em branco no livro; no PDF saiu menor que as outras
 - 7 (impressa 11): ERRO 2: começo de texto, 7 mm mais alto que no livro
 - 8 (impressa 12): certa; fim das linhas de cima fraco no scan
 - 9 (impressa 13): certa; risquinho do scan ao lado do texto
@@ -36,8 +36,8 @@ Olhadas 200 de 231, cada uma ao lado do original.
 - 15 (impressa 19): certa; risco do scan depois de "chegada"
 - 16 (impressa 20): certa
 - 17 (impressa 21): certa; pinta do scan ao lado do número
-- 18 (impressa 22): certa; texto uns 4 mm mais baixo que no resto do livro (diferença menor)
-- 19 (impressa 23): certa; texto uns 4 mm mais baixo que no resto do livro (diferença menor); pontinhos do scan na beirada das linhas
+- 18 (impressa 22): certa; texto uns 4 mm mais baixo que o das outras no papel (diferença menor, já vem do scan)
+- 19 (impressa 23): certa; texto uns 4 mm mais baixo que o das outras no papel (diferença menor, já vem do scan); pontinhos do scan na beirada das linhas
 - 20 (impressa 24): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; o papel estava dobrado no scan: metade das linhas sai um degrau acima; inteira, dá para ler; pintinhas do scan
 - 21 (impressa 25): ERRO 2: começo de texto, 6 mm mais alto que no livro; começo de texto, inteiro; pinta do scan
 - 22 (impressa 26): certa; pontinhos do scan antes das linhas
@@ -98,8 +98,8 @@ Olhadas 200 de 231, cada uma ao lado do original.
 - 77 (impressa 97): certa; começa depois das 16 páginas que faltam (impressas 81 a 96)
 - 78 (impressa 98): cortada à mão; inteira; certa (o original torto saiu reto); a pinta do scan na margem saiu
 - 79 (impressa 99): certa; "valor" com letras borradas no scan
-- 80 (impressa 100): certa (o original torto saiu reto)
-- 81 (impressa 101): ERRO 3: cortada à mão; o carimbo e a data do pé, guardados, puxaram o texto uns 6 mm para cima; texto inteiro; o carimbo fica embaixo do texto e não cobre nada
+- 80 (impressa 100): certa (o original torto saiu reto); texto uns 3 mm mais baixo, já no scan (diferença menor)
+- 81 (impressa 101): ERRO 3: cortada à mão; o carimbo e a data do pé, guardados, puxaram o texto uns 5 mm para cima; texto inteiro; o carimbo fica embaixo do texto e não cobre nada
 - 82 (impressa 102): certa
 - 83 (impressa 103): certa; "conhecimento" com uma letra riscada no scan
 - 84 (impressa 104): certa
@@ -214,8 +214,39 @@ Olhadas 200 de 231, cada uma ao lado do original.
 - 193 (impressa 213): certa; dois risquinhos do scan em cima de "que", dá para ler
 - 194 (impressa 214): certa
 - 195 (impressa 215): certa; página que acaba um pouco antes, na altura do livro; pintinha do scan
-- 196 (impressa 216): em branco no livro; no PDF saiu menor que as outras
+- 196 (impressa 216): ERRO 5: em branco no livro; no PDF saiu menor que as outras
 - 197 (impressa 217): ERRO 2: começo de texto, 8 mm mais alto que no livro; começo de texto, inteiro; pintinhas do scan
 - 198 (impressa 218): certa; pinta do scan ao lado da primeira linha
 - 199 (impressa 219): certa; pinta do scan na margem
 - 200 (impressa 220): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinhas do scan no espaço vazio
+- 201 (impressa 221): ERRO 2: começo de texto, 7 mm mais alto que no livro; começo de texto, inteiro; "porque" com pinta do scan
+- 202 (impressa 222): certa; pinta grossa do scan em "nome", dá para ler; pinta embaixo do cabeçalho
+- 203 (impressa 223): certa; pintinha do scan
+- 204 (impressa 224): certa; pintinha do scan em "Verifique"
+- 205 (impressa 225): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; inteira
+- 206 (impressa 226): em branco no livro e no PDF; do tamanho das outras; certa
+- 207 (impressa 227): ERRO 2: começo de texto, 8 mm mais alto que no livro; começo de texto, inteiro; as pintas da margem saíram
+- 208 (impressa 228): certa
+- 209 (impressa 229): certa
+- 210 (impressa 230): certa
+- 211 (impressa 231): certa; pinta grossa do scan em "objectos", dá para ler
+- 212 (impressa 232): certa; pinta do scan em "que", dá para ler
+- 213 (impressa 233): certa; pintinhas do scan
+- 214 (impressa 234): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; inteira; pintinha do scan embaixo
+- 215 (impressa 235): ERRO 2: começo de texto, 8 mm mais alto que no livro; começo de texto, inteiro; pintinhas do scan
+- 216 (impressa 236): ERRO 4: texto uns 6 mm para o lado, na direção da dobra; página que acaba um pouco antes, na altura do livro; inteira; pintinhas do scan embaixo
+- 217 (impressa 237): ERRO 2: começo de texto, 6 mm mais alto que no livro; começo de texto, inteiro; o pedaço da página do lado e a sombra saíram; "era" com letra gasta no scan
+- 218 (impressa 238): certa
+- 219 (impressa 239): certa; número da página falhado no scan
+- 220 (impressa 240): certa
+- 221 (impressa 241): cortada à mão; inteira; certa; ficou a pinta do scan acima do cabeçalho; o risquinho da margem saiu
+- 222 (impressa 242): ERRO 4: texto uns 6 mm para o lado, na direção da dobra; inteira; número da página falhado no scan
+- 223 (impressa 243): ERRO 4: texto uns 5 mm para o lado, para longe da dobra; inteira; o alto da página, à direita, é fraco no scan ("condicionada", "humano" falhados); a edição não piorou
+- 224 (impressa 244): certa (o original torto saiu reto)
+- 225 (impressa 245): certa; letras fracas no alto, à direita, no scan
+- 226 (impressa 246): certa
+- 227 (impressa 247): certa; fim de algumas linhas falhado no scan ("um sa-" sem o hífen)
+- 228 (impressa 248): certa; a folha foi dividida fora da dobra, sem estrago
+- 229 (impressa 249): certa; fim da quinta linha falhado no scan; a folha foi dividida fora da dobra, sem estrago
+- 230 (impressa 250): certa; texto uns 4 mm mais baixo que o do livro, já no scan (diferença menor)
+- 231 (impressa 251): cortada à mão; inteira; certa; última do livro; risquinhos do scan (ao lado do cabeçalho e no espaço vazio)
