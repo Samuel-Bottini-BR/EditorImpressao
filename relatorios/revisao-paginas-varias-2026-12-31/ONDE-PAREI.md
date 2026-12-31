@@ -12,14 +12,14 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 feito: as 233 páginas olhadas, as conferências de perto e os prints. Falta: notas (item 2) e relatório (item 3).
+PRONTO PARA CONFERIR. Os três itens feitos. 4 erros em 69 páginas; nenhum texto perdido. Fim: 31/12/2026, 04:09.
 
 ## Plano (copiado da ordem)
 
-1. Olhar as 233 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
+1. [feito] Olhar as 233 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
    de fora. Commit a cada 50 páginas.
-2. As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## Arquivos que vou mexer
 
@@ -52,9 +52,109 @@ Item 1 feito: as 233 páginas olhadas, as conferências de perto e os prints. Fa
 
 ## Como fica para quem usa e no livro
 
-Nada muda no programa nem no PDF: só li.
+Nada muda no programa nem no PDF: só li. O que o Kaique tem na mão ao imprimir este PDF: o texto inteiro e legível; em 66 páginas, o texto 5 a 9 mm
+mais alto ou mais baixo que na página de frente; em 8 (97, 205, 208, 221, 228 a 231), 5 a 8 mm para o lado; os carimbos da biblioteca nas p. 3, 4 e 97.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. Só para explicar o que achei:
+
+- 1 e 2: as páginas cheias têm todas quase o mesmo deslocamento de altura; as que acabam antes descem 5,9 mm (as 34, sempre igual) e os começos sobem
+  5,1 a 8,9 mm. Que o programa põe cada página numa altura sem olhar a vizinha é dedução das medidas: não li a conta dele.
+- 3: a p. 97 foi cortada à mão até os carimbos do pé; o texto subiu 5 mm e foi 6 para a dobra. Que o programa contou os carimbos como texto é dedução.
+- 4: comparei a linha guardada no projeto com a sombra no scan. Folhas 103 (+7,8 mm), 105 (-6,5), 111 (+7,8), 115 (+11,6) e 116 (+14,5), com confiança
+  1,0. O texto sai para o lado cerca de metade do que a linha está fora.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 233 páginas, cada uma ao lado da mesma página do scan; medi tamanho, lugar e altura do texto no papel do PDF; comparei a linha da divisão com a
+dobra em todas as folhas e abri as suspeitas com a linha desenhada; procurei a tinta do scan que não chegou ao PDF; conferi de novo as 31 cortadas à mão;
+abri de perto as folhas 1, 117 e 118 e as páginas com carimbo; conferi o índice com os começos de texto; montei 10 prints; escrevi as notas e o relatório;
+comparei com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-paginas-varias-2026-12-31/erros.md`, `.html`, `.pdf` (12 páginas, abre)
+- `relatorios/revisao-paginas-varias-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-paginas-varias-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-paginas-varias-2026-12-31/prints/`: `erro-1-paginas-que-acabam-antes.png`, `erro-2-comeco-de-texto.png`, `erros-1-e-2-de-frente.png`,
+  `erro-3-pagina-97.png`, `erro-4-dividida-fora-da-dobra-1.png`, `erro-4-dividida-fora-da-dobra-2.png`, `certo-cortadas-a-mao.png`,
+  `certo-folhas-tiradas.png`, `certo-carimbos.png`, `do-scan-pinta-a-direita.png`
+- `relatorios/revisao-paginas-varias-2026-12-31/programas/`: vieram do revisor do Tratado de simbólica, acertados para este livro onde era preciso; o
+  `prints_paginas_varias.py` é o `prints_simbolica.py` mudado; o `texto_e_dobra.py` é novo.
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1195 e D-1162: as 233 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: nenhum risco da dobra sobrou neste livro.
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está aqui e nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido; prova em `prints/certo-cortadas-a-mao.png` e `prints/certo-folhas-tiradas.png`.
+- D-1106: o livro acaba no último item do índice (p. 232 e 233); nenhum sinal de outro volume.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro dos commits rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`; imagem de olhar → `lado_a_lado.py`
+- tamanho → `medir_paginas.py`; lugar no papel → `lugar_no_papel.py`; altura → `deslocamento.py`
+- linha da divisão contra a sombra da dobra → `linha_da_divisao.py`, `texto_e_dobra.py`; o que foi mexido à mão → `quais_a_mao.py`
+- tinta perdida → `o_que_sumiu.py`, `perda_junto_do_texto.py`, `cortadas_a_mao.py`; número do caderno → `pes_dos_cadernos.py`
+- repetidas → `paginas_repetidas.py`
+- as linhas de cada página → `anotacoes.py` (o que vi) e `linhas.py`; prints → `prints_paginas_varias.py`; três formatos → `gravar.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas, o lugar e a altura do texto, a linha da divisão, as repetidas, a conta da tinta perdida.
+- **Olho:** as 233 páginas (Abri 233 de 233), as 31 cortadas à mão outra vez (Abri 31 de 31), as folhas 1, 117 e 118, as p. 3, 4 e 97 ampliadas, e os
+  prints (Abri 10 de 10). Abri as folhas do PDF do relatório: todos os prints estão nele.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- Contei como erro de lugar a partir de 5 mm; as páginas de 3 a 5 mm estão listadas no `erros.md`.
+- Nas linhas de cada página, os milímetros dos erros 1, 2 e 4 vêm da medida; que a página acaba antes ou é começo de texto, eu vi ao olhar.
+- Nas folhas 113 e 114 (p. 224 a 227) a dobra não aparece no scan: não deu para saber se a divisão está nela. Na 115 a dobra tem sinais fracos.
+- Outras folhas (100, 101, 102, 106, 108, 110 e 112) foram divididas de 4 a 10 mm fora da dobra sem tirar o texto do lugar em 5 mm; estão ditas e não
+  contadas. Nas p. 198 e 199 o desvio quase todo já vem do scan.
+- O que quem editou disse já vinha resumido na ordem, e por isso não olhei as páginas sem saber disso. O registro inteiro e o diário só li depois.
+- Três prints foram acertados e abertos de novo: num, o número da página cobria o cabeçalho; o do erro 4 ficou pequeno e virou dois; no do scan, a pinta
+  não aparecia no pedaço mostrado.
+- Não refiz o livro. Não tenho outro exemplar.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Defeito já conhecido: a altura da página que acaba antes e do começo de texto (66 páginas neste livro).
+- Defeito a investigar no Dividir, o sexto livro seguido: linha fora da dobra, com confiança 1,0 e sem aviso. Aqui tirou o texto do lugar em sete páginas.
+- Ideia: ao cortar à mão um começo de texto, guardar o branco de cima (nas 18 em que foi feito, a altura ficou certa).
+- Ideia: ao guardar um carimbo do pé, conferir se o texto continua na altura da página de frente (p. 97).
 
 ## Perguntas para o Samuel
+
+## Commit
+
+- Item 1: `7ffd1069` (começo), `3fe317ec` (p. 1 a 50), `7c132b96` (51 a 100), `795f0a40` (101 a 150), `d0f9afd3` (151 a 200), `1f935f54` (201 a 233),
+  `607c227d` (as cortadas à mão, as folhas tiradas, a dobra e os prints)
+- Item 2: `9f5eaea6`
+- Item 3: o commit que leva este arquivo
 
 ## As páginas, uma linha cada
 
