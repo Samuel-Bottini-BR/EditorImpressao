@@ -146,3 +146,16 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 254 (256): certa, nota do pé inteira.
 - p. 255 (257): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 17).
 - p. 256 (258): certa.
+- p. 257 (259): certa; estava torta e ficou reta.
+- p. 258 (260), página curta, 6 linhas: certa, no lugar; a mancha preta da dobra saiu.
+- p. 259 (261), abertura Tema VIII, artigo 1: certa.
+- p. 260 a 266 (262 a 268): certas, uma por uma; linhas falhadas da digitalização na 260, 262, 264 e 266. Pontinho no alto das pares.
+- p. 267 (269), abertura artigo 2: certa.
+- p. 268 a 270 (270 a 272): certas; o esquema "Meio ambiente, Homem" da 269 está inteiro.
+- p. 271 (273): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 18).
+- p. 272 (274), com o desenho dos dois quadros (Ego e Id): certa, desenho inteiro; o "E" de "Ego" está falhado também no original.
+- p. 273 a 278 (275 a 280): certas, uma por uma; a 273 estava torta e ficou reta.
+- p. 279 (281), abertura artigo 3: texto inteiro; **sobe cerca de 9 mm**.
+- p. 280 a 282 (282 a 284): certas; a 281 estava torta e ficou reta; a 282 é curta e está no lugar.
+- p. 283 (285), abertura artigo 4: certa.
+- p. 284 (286), última página: texto inteiro, a frase fecha ("como veremos naquela obra."); **desce cerca de 26 mm**.
