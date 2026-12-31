@@ -15,7 +15,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Em andamento: item 1, olhadas 150 de 264.
+Em andamento: item 1, olhadas 200 de 264.
 
 ## Plano (copiado da ordem)
 
@@ -60,7 +60,7 @@ Nada muda no programa nem no PDF: só leio. (O que o Kaique tem na mão ao impri
 
 ## As páginas, uma linha cada
 
-Olhadas 150 de 264, cada uma ao lado do original.
+Olhadas 200 de 264, cada uma ao lado do original.
 
 - 1: certa; folha de rosto; o nome do autor não está no scan: a folha já foi fotografada com o título encostado na beirada; título e "2.ª EDIÇÃO" inteiros
 - 2 (impressa 6): certa; verso do rosto; número de biblioteca escrito à mão no branco da esquerda, não cobre texto; ciscos do scan
@@ -212,3 +212,53 @@ Olhadas 150 de 264, cada uma ao lado do original.
 - 148 (impressa 152): certa; "gêneros" e "perde" falhados, já no scan
 - 149 (impressa 153): certa; pontinhos à esquerda de "tente", já no scan
 - 150 (impressa 154): certa
+- 151 (impressa 155): certa; "concepções", "os", "ciência" e "reta" falhados, já no scan
+- 152 (impressa 156): certa; "côr" e "parar" falhados e um cisco, já no scan
+- 153 (impressa 157): certa; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; ciscos, já no scan; texto 6 mm mais para a esquerda que nas outras
+- 154 (impressa 158): certa; ciscos em "causa", "químico" e "reduzir", já no scan
+- 155 (impressa 159): certa; "Quando" e "o conceito" falhados, já no scan
+- 156 (impressa 160): certa; "outro", "qualitativamente", "sintéticos" e "todos" falhados, já no scan
+- 157 (impressa 161): certa; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; "Um dos" falhado, já no scan; texto 6 mm mais para a esquerda que nas outras
+- 158 (impressa 162): certa; "classificação" falhado, já no scan
+- 159 (impressa 163): certa; "É" da nota do pé e "comprendido" falhados e um risquinho ao lado do texto, já no scan
+- 160 (impressa 164): certa; "verificamos", "inefável" e "parecido" falhados e ciscos no branco, já no scan; texto 10 mm mais alto que nas outras
+- 161 (impressa 165): certa; ciscos, já no scan
+- 162 (impressa 166): certa; "lhe" falhado, já no scan
+- 163 (impressa 167): certa; "Kant", "sentido", "nessa" e "apreendida" falhados, já no scan
+- 164 (impressa 168): certa; "afirma", "ambas a" e "esse antagonismo" falhados e ciscos, já no scan
+- 165 (impressa 169): certa; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; "Deixaremos" falhado, já no scan; texto 7 mm mais para a esquerda que nas outras
+- 166 (impressa 170): certa; mancha preta depois de "figura.", já no scan; "embora" falhado
+- 167 (impressa 171): certa; "considerar", "encontra" e "de" falhados, já no scan; a nota do pé está inteira
+- 168 (impressa 172): certa; "permanece", "essas", "duas" e "obtemos" falhados, já no scan; o quadro está inteiro
+- 169 (impressa 173): certa; mancha preta depois de "Massa" e cisco em "movimento", já no scan; o quadro está inteiro
+- 170 (impressa 174): certa; mancha preta entre "que varia" e "não varia", já no scan; lê-se tudo; "Afirmamos" falhado
+- 171 (impressa 175): certa; "Lupasco", "Queremos" e "dissemos" falhados, já no scan; o quadro está inteiro
+- 172 (impressa 176): certa; "nos", "compreender", "da" e "possibilidade" falhados, já no scan
+- 173 (impressa 177): certa; fim do capítulo: seis linhas; mancha preta e ciscos no branco, já no scan; texto 5 mm mais para a esquerda que nas outras
+- 174 (impressa 178): certa; "Como", "de extensão" e "só" falhados e um cisco, já no scan; texto 6 mm mais alto que nas outras
+- 175 (impressa 179): certa; "pode" e "Queremos" falhados, já no scan
+- 176 (impressa 180): certa; "Formal", "polêmica das", "facto" e "oculto" falhados, já no scan
+- 177 (impressa 181): certa; "Pascal, com a sua" fraco, já no scan; texto 7 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 178 (impressa 182): certa; uma pinta do scanner à esquerda foi guardada como se fosse texto, e o texto foi para o lado da dobra; ciscos, já no scan; texto 6 mm mais para a direita que nas outras
+- 179 (impressa 183): certa; "metafísica", "quanto", "causa" e "no", "dessa" da nota falhados, já no scan; texto 4 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 180 (impressa 184): certa; "existência", "criado" e "uma" falhados, já no scan
+- 181 (impressa 185): certa; ciscos, já no scan
+- 182 (impressa 186): certa; ciscos, já no scan
+- 183 (impressa 187): certa; folha torta no scan, endireitada; "caso", "pois" e "Schopenhauer" falhados, já no scan
+- 184 (impressa 188): certa; "necessária", "totalmente" e "trabalha" falhados, já no scan
+- 185 (impressa 189): certa; folha torta no scan, endireitada; ciscos, já no scan
+- 186 (impressa 190): certa; ciscos, já no scan
+- 187 (impressa 191): certa; folha torta no scan, endireitada; "não poderia", "é causa sui" e "podiam" falhados, já no scan
+- 188 (impressa 192): certa; "suficiente", "da" e "que" falhados e manchas em "de", "realidade" e "única", já no scan
+- 189 (impressa 193): certa; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; "aproveitando-se" falhado, já no scan; texto 7 mm mais para a esquerda que nas outras
+- 190 (impressa 194): certa; ciscos junto do título, já no scan
+- 191 (impressa 195): certa; folha torta no scan, endireitada; "conhecimento", "Nietzsche", "Na razão" e "quando" falhados, já no scan
+- 192 (impressa 196): certa; "desenvolve", "desabrochamento", "deverá" e "vem" falhados, já no scan
+- 193 (impressa 197): certa; folha torta no scan, endireitada; ciscos no fim das linhas, já no scan
+- 194 (impressa 198): certa; faixa preta do scanner no alto saiu inteira no corte à mão; "actualidade" falhado, já no scan; texto 4 mm mais para a direita que nas outras
+- 195 (impressa 199): certa; "tomada", "Êstes" e "descontínua" falhados e ciscos, já no scan
+- 196 (impressa 200): certa; "interiorizado", "inteligibilidade" e "diferente" falhados, já no scan
+- 197 (impressa 201): certa; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; ciscos, já no scan; texto 6 mm mais para a esquerda que nas outras
+- 198 (impressa 202): certa; folha torta no scan, endireitada; ciscos, já no scan
+- 199 (impressa 203): certa; "para", "o verde", "como", "maçã" e "Posso" falhados, já no scan
+- 200 (impressa 204): certa; "1921", "que" e "pode" falhados e ciscos, já no scan
