@@ -149,3 +149,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `aviso-preso` n
 relatório é da gerente levar). Commit "Item N do plano: ..." a cada item e push no ramo `investigacao-aviso-preso-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1207 — texto ed1231baa622 — selo 0c8ddf363076
+**Aberta:** 31/12/2026 18:47 — selo 9098a9624bc6
