@@ -12,7 +12,7 @@ N = N['N']
 dy = {int(r['p']): float(r['dy']) + 0.8 for r in csv.DictReader(open(S+'/desl.csv')) if r['q'] != 'nan' and float(r['q']) > .5}
 # comecos de texto e titulos do comeco do livro, vistos ao olhar e conferidos com o indice (p. 5)
 ALTO = N_['ALTO']
-CARIMBO = {81}   # texto puxado pelo carimbo do pe
+CARIMBO = {18, 19, 81}   # 81: texto puxado pelo carimbo do pe; 18 e 19: scan mais alto, a medida engana (ver N)
 linhas = []
 for p in range(1, ate+1):
     imp = '' if p <= 6 else f' (impressa {p + (4 if p <= 76 else 20)})'

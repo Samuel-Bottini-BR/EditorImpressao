@@ -1,6 +1,6 @@
 # O que vi em cada pagina, alem do lugar do texto (que linhas.py tira da medida, conferida de olho). Quem nao esta aqui: certa.
 # comecos de texto e titulos (sem cabecalho)
-ALTO = {1, 3, 4, 5, 7, 21, 33, 38}
+ALTO = {1, 3, 4, 5, 7, 21, 33, 38, 52, 55, 65, 70, 72}
 N = {
 1: 'cortada à mão; só o título; certa; o número da biblioteca, apagado, no alto do scan saiu; pintinha do scan',
 2: 'em branco no livro; no PDF saiu menor que as outras',
@@ -29,6 +29,36 @@ N = {
 42: 'certa; pinta do scan antes de "potência"',
 48: 'certa; pintinhas do scan',
 50: 'certa; o espaço grande antes da penúltima linha é do livro',
+51: 'certa; pontinhos do scan antes de algumas linhas',
+52: 'começo de texto, inteiro',
+54: 'certa; pontinhos do scan antes das linhas; a dobra e o pedaço da página do lado saíram',
+55: 'começo de texto, inteiro; pontinhos do scan antes das linhas',
+60: 'certa; "cuja" riscado no scan; dá para ler',
+61: 'certa; pinta do scan ao lado do subtítulo; esta página e as 15 seguintes têm duas fotos no original (ver o relatório)',
+63: 'certa; pintinha do scan',
+65: 'começo de texto, inteiro',
+66: 'certa; risco do scan no "p" de "partes"',
+67: 'certa; nota de rodapé inteira; pintinha do scan',
+68: 'certa; pintinhas do scan',
+70: 'começo de texto, inteiro, com a nota de rodapé',
+71: 'inteira; pinta do scan embaixo',
+72: 'começo de texto, inteiro; pintinhas do scan',
+75: 'certa; pinta do scan antes de uma linha',
+76: 'certa (o original torto saiu reto); nota de rodapé inteira; a frase acaba no meio, "podemos ver que", e a continuação (impressa 81) não está no arquivo',
+77: 'certa; começa depois das 16 páginas que faltam (impressas 81 a 96)',
+78: 'cortada à mão; inteira; certa (o original torto saiu reto); a pinta do scan na margem saiu',
+79: 'certa; "valor" com letras borradas no scan',
+80: 'certa (o original torto saiu reto)',
+81: 'ERRO 3: cortada à mão; o carimbo e a data do pé, guardados, puxaram o texto uns 6 mm para cima; texto inteiro; o carimbo fica embaixo do texto e não cobre nada',
+83: 'certa; "conhecimento" com uma letra riscada no scan',
+85: 'certa; pinta grossa do scan embaixo do cabeçalho',
+86: 'certa; pinta do scan embaixo do cabeçalho',
+89: 'certa; pontinhos do scan antes de duas linhas',
+93: 'certa; risquinho do scan',
+94: 'certa (o original torto saiu reto); a pinta do pé saiu',
+96: 'certa (o original torto saiu reto); sujeirinha do scan na margem, embaixo',
+97: 'certa; pintas do scan no fim de algumas linhas',
+98: 'certa (o original torto saiu reto); pinta do scan',
 }
 FORA = {}
 DIVIDIDA = {}
