@@ -194,3 +194,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-cosmovisao-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1162 — texto cf3dd932bc1b — selo f6ada9e16867
+**Aberta:** 31/12/2026 05:58 — selo 3d8204c31248
