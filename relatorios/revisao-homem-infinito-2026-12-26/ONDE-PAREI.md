@@ -15,14 +15,16 @@ copiadas da ordem.
 
 ## Situação
 
-ANDANDO. Item 1 feito: as 249 páginas olhadas, os suspeitos medidos e os 6 prints prontos (abertos). São 2 erros, em 4 páginas (248 e 249; 66 e 215); nenhum texto perdido. Próximo: as notas (item 2) e o relatório (item 3).
+PRONTO PARA CONFERIR. Os três itens feitos: as 249 páginas olhadas, as notas e o relatório `erros`. São 2 erros, em 4 páginas, os dois de lugar do
+texto: a última folha 7 mm mais baixa (248 e 249) e uma sujeirinha que tirou o texto do lugar em 5 mm (66 e 215). Nenhum texto se perdeu. As 29
+cortadas à mão não perderam letra. No scan faltam as páginas 1 a 4 do livro.
 
 ## Plano (copiado da ordem)
 
 1. [feito] Olhar as 249 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do
    original que é do livro ficou de fora. Commit a cada 50 páginas.
-2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
    formulário da entrega.
 
 ## Arquivos que vou mexer
@@ -54,6 +56,95 @@ ANDANDO. Item 1 feito: as 249 páginas olhadas, os suspeitos medidos e os 6 prin
 
 - O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um
   revisor por livro (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF: só li. No livro como está hoje, quem imprimir tem o texto inteiro da 5 à 253, com a última folha 7 mm mais baixa,
+a p. 215 5 mm mais baixa que a da frente e a p. 66 5 mm mais perto da dobra.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. No relatório, cada coisa diz se é defeito, escolha ou do scan, e a causa não provada está dita como dedução.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 249 páginas, cada uma ao lado da mesma página do scan; medi tamanho, lugar e altura do texto; procurei a tinta do scan que não chegou ao
+PDF; tirei do projeto guardado a lista das 29 cortadas à mão e conferi cada uma de novo; montei 6 prints; escrevi as notas e o relatório; comparei
+com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-homem-infinito-2026-12-26/erros.md`, `.html`, `.pdf` (7 páginas, 2,9 MB, abre)
+- `relatorios/revisao-homem-infinito-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-homem-infinito-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-homem-infinito-2026-12-26/prints/`: `certo-cortadas-a-mao.png`, `do-scan-letras-falhadas-p165.png`, `do-scan-p215-e-p176.png`, `erro-1-duas-ultimas-mais-baixas.png`, `erro-2-p215-mais-baixa.png`, `erro-2-p66-perto-da-dobra.png`
+- `relatorios/revisao-homem-infinito-2026-12-26/programas/`: novos `cabecalho.py`, `quais_a_mao.py`, `prints_homem_infinito.py`; trazidos do revisor de O problema social `altura_dos_pares.py`, `beiradas.py`, `branco_de_cima_e_do_pe.py`, `contato_do_editado.py`, `contato_do_original.py`, `copiar_para_rascunho.py`, `cortadas_a_mao.py`, `desenho_dos_prints.py`, `deslocamento.py`, `gravar.py`, `lado_a_lado.py`, `lugar_do_texto.py`, `medir_paginas.py`, `o_que_sumiu.py`, `paginas_repetidas.py`, `perda_junto_do_texto.py`
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1178 e D-1162: as 249 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: conferi o risco da dobra por conta própria: não há nenhum; e as 29 páginas cortadas à mão não perderam nada.
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido pela edição.
+- D-1106: volume único; acaba na 253 do livro, no último item do índice. Faltam no scan as páginas 1 a 4.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro do commit rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`; imagem de olhar → `lado_a_lado.py`
+- tamanho → `medir_paginas.py`, `beiradas.py`; lado → `lugar_do_texto.py`, `cabecalho.py`
+- altura → `cabecalho.py`, `deslocamento.py`, `altura_dos_pares.py`, `branco_de_cima_e_do_pe.py`
+- tinta perdida → `o_que_sumiu.py`, `perda_junto_do_texto.py`; as 29 à mão → `quais_a_mao.py`, `cortadas_a_mao.py`; repetidas → `paginas_repetidas.py`
+- prints → `prints_homem_infinito.py` (com as peças de `desenho_dos_prints.py`); três formatos → `gravar.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas, a altura do cabeçalho, o branco dos lados, a conta da tinta perdida.
+- **Olho:** as 249 páginas (Abri 249 de 249), as 29 cortadas à mão outra vez, a numeração, e os prints (Abri 6 de 6). O PDF do relatório foi aberto e
+  todos os prints se leem nele.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- A causa dos dois erros é dedução, tirada do corte guardado no projeto. Não refiz o livro.
+- Contei como erro a partir de 5 mm. As diferenças de 2 a 3 mm (p. 77, 87, 125, 159, 160, 192, 218, 224, 228) estão no relatório, sem contar.
+- Não tenho outro exemplar: o que falta no scan vem dos números e do índice.
+- As linhas das páginas foram gravadas em grupos de 28 a 50, e não página a página.
+- Li o projeto guardado, o registro e o diário depois de olhar as 249 páginas, mas antes de escrever o relatório.
+- A trava acusou cinco vezes, em leituras de imagem pedidas juntas, que estava trancada por outra abertura (uma delas "Acesso negado" no arquivo dela).
+  As imagens vieram inteiras; não mexi em nada dela. No começo recusou dois comandos meus que citavam a pasta principal; refiz de dentro da cópia.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Defeito a investigar junto com o corte "seguindo o conteúdo": um pontinho ou tracinho fora do texto conta como conteúdo e muda o lugar do texto
+  (p. 66, 159, 160 e 215).
+- Ideia para a edição: depois de cortar à mão, comparar a altura do cabeçalho com a do livro todo, e não só com a página de frente (`cabecalho.py`).
+
+## Perguntas para o Samuel
+
+## Commit
+
+Item 1: o último é `968dffa8`. Item 2: `968dffa8`. O último commit deste ramo é o do item 3.
 
 ## As páginas, uma linha cada
 

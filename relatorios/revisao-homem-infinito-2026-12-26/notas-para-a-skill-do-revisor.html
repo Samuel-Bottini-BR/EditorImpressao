@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — O homem perante o infinito</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — O homem perante o infinito</h1>
+<p>Revisão de 30/12/2026 de "O homem perante o infinito" (Mário Ferreira dos Santos), 249 páginas.
+Grupo do livro: <strong>xerox em preto puro, uns 200 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio.</strong> É o mesmo
+grupo de "O problema social" e da "Noologia geral".
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (29 páginas cortadas à mão), Preto e branco e "Margens iguais". Nenhum texto se
+perdeu.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores.</strong> Copiei os dois PDFs para o rascunho (<code>copiar_para_rascunho.py</code>).</li>
+<li><strong>Folha de contato do original e do editado:</strong> a ordem das folhas, as páginas em branco, as aberturas.</li>
+<li><strong>A regra de ligar as páginas:</strong> só a metade em branco da folha 1 saiu. A página N do PDF vem da folha (N + 2) dividido por 2, sem o resto;
+   lado esquerdo se N é par, direito se é ímpar. O número impresso é sempre N + 4.</li>
+<li><strong>Medi antes de olhar:</strong> tamanho, altura, lado do texto, páginas repetidas, tinta que não chegou ao PDF.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 249, em grupos de umas 25, e escrevi uma
+   linha para cada uma.</li>
+<li><strong>Medi de novo só o que o olho estranhou</strong> (<code>cabecalho.py</code>, novo): p. 66, 87, 159, 160, 192, 215, 218, 224, 228, 248 e 249.</li>
+<li><strong>As 29 cortadas à mão, outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>).</li>
+<li><strong>Montei seis prints</strong> (<code>prints_homem_infinito.py</code>) e abri todos.</li>
+<li><strong>Só depois de olhar as 249 li o projeto guardado</strong> (para saber quais foram cortadas à mão), o registro e o diário de quem editou.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 23:27 pelo relógio do computador; a última página foi olhada antes das 23:42 e os prints ficaram prontos às 23:46. Os
+tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>cabecalho.py</code> (novo) pega o que os outros deixam passar:</strong> mede a altura do cabeçalho e o branco dos dois lados em <strong>todas</strong> as páginas,
+  também nas curtas, e compara com a página comum do livro. Achou a p. 248 (2,3 cm; o comum é 1,6).</li>
+<li><strong>Comparar só as duas páginas de frente não basta.</strong> As p. 248 e 249 desceram juntas. Entre si estão certas, e por isso nem quem editou nem o
+  <code>deslocamento.py</code> acusaram. É preciso comparar também com o resto do livro.</li>
+<li><strong>No <code>desl.csv</code> do <code>deslocamento.py</code> a resposta já estava:</strong> a coluna <code>dy</code> é -15,7 no livro todo e -5,9 nas p. 248 e 249. O programa só
+  escreve na tela a diferença entre vizinhas. Olhe a coluna inteira.</li>
+<li><strong><code>quais_a_mao.py</code> (novo)</strong> lista as páginas cortadas à mão e o corte de cada uma, direto do projeto guardado. Mostrou que 27 dos 29 cortes
+  vão até o pé da folha, e que os da 248 e da 249 param antes.</li>
+<li><strong><code>cortadas_a_mao.py</code></strong> serviu sem mudança, só com a lista nova.</li>
+<li><strong><code>perda_junto_do_texto.py</code>:</strong> 243 páginas com zero. A única apontada, a p. 1, é um risquinho de sujeira.</li>
+<li><strong><code>o_que_sumiu.py</code></strong> apontou a p. 165: era o traço preto do alto do scan, bem tirado.</li>
+<li><strong><code>altura_dos_pares.py</code></strong> deu dois alarmes falsos: p. 6 e 7 (abertura) e p. 164 e 165 (o traço do alto, tomado por cabeçalho).</li>
+<li><strong><code>beiradas.py</code></strong> listou quase o livro todo, porque o texto fica perto do pé. Aqui não serviu.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Folha inteira mais baixa</strong> (p. 248 e 249, a última do livro): 7 mm.</li>
+<li><strong>Uma sujeirinha fora do texto muda o lugar do texto.</strong> O corte "seguindo o conteúdo" abre a caixa até ela, e as "Margens iguais" empurram
+  o resto. P. 215 (tracinho acima do cabeçalho): 5 mm para baixo. P. 66 (pontinho na margem): 5 mm para a dobra. P. 159 e 160: 2 mm.</li>
+<li><strong>O corte à mão até o pé da folha deixa a página curta na altura certa.</strong> Das 28 curtas, 26 ficaram no lugar.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>O corte tira toda a sombra da dobra,</strong> até a mais grossa (p. 188 a 206).</li>
+<li><strong>O endireitar acerta</strong> até as bem tortas (p. 191, 192, 207, 209).</li>
+<li><strong>Letras falhadas no scan,</strong> quase sempre nas últimas linhas das páginas da direita e no começo das linhas. Umas 119 páginas têm alguma.</li>
+<li><strong>Folha fotografada dobrada</strong> (p. 215), como na Análise de temas sociais.</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> texto do livro inteiro mais para o pé; página em branco de outro tamanho (as cinco saíram certas); título de abertura
+sumido; número ou cabeçalho sumido; folha repetida; risco da dobra.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> conta um pontinho ou um tracinho como conteúdo e tira o texto do lugar (p. 66, 159, 160, 215).</li>
+<li><strong>O programa:</strong> apaga a linha solta do pé. Quem editou viu na p. 2 e consertou; aqui ela está inteira.</li>
+<li><strong>Quem editou:</strong> nas p. 248 e 249 o corte à mão parou antes do pé da folha, e só comparou as duas entre si.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Rode <code>cabecalho.py</code> depois do <code>deslocamento.py</code></strong> e abra tudo o que estiver 2 mm ou mais fora.</li>
+<li><strong>Se a página saiu do lugar, procure a sujeirinha:</strong> acima do cabeçalho ou na margem.</li>
+<li><strong>O índice deste livro tem três números errados, da gráfica:</strong> "Da vida e da vontade de Deus" (diz 229, é 223), "Da predestinação" (diz
+   231, é 229) e "O problema do mal" (diz 234, é 243). Não é página fora de ordem.</li>
+<li><strong>Erros de impressão do próprio livro:</strong> "essência" repetida (p. 57), "infinto" (p. 151), "2..ª)" (p. 152), "soa êsse título" (p. 164),
+   "Reprodução" por "Reprovação" (p. 226).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim: acaba na bibliografia, p. 249 (253 do livro), o último item do índice. Faltam no scan as páginas 1 a 4.</li>
+<li><strong>Ao abrir muitas imagens de uma vez, a trava às vezes acusa "trancada por outra abertura".</strong> As imagens vieram mesmo assim.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Depois de cortar à mão, comparar a altura do cabeçalho com a do livro todo, e não só com a página de frente.</li>
+<li>Levar o corte à mão das duas páginas da folha sempre até o pé.</li>
+<li>Quando uma página cheia sair 3 mm ou mais fora do lugar, procurar a sujeirinha e cortar justo no texto.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linha MFS-057), o diário de quem editou e o projeto guardado, lidos só depois de olhar as 249 páginas.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 30/12/2026 às 23:48</p>
+</body>
+</html>
