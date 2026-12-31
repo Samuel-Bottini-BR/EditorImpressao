@@ -2,7 +2,7 @@
 
 ## Situação
 
-Item 1 em andamento. Páginas olhadas: 1 a 50 de 229 (uma linha por página em `linhas-das-paginas.md`).
+Item 1 em andamento. Páginas olhadas: 1 a 110 de 229 (uma linha por página em `linhas-das-paginas.md`).
 Rascunho, fora do git: `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\prat\` (`l\pNNN.png` = cada página ao lado do original).
 
 ## Plano

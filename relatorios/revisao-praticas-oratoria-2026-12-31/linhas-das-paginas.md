@@ -48,3 +48,63 @@
 48 (50) | página curta, certa; endireitada; pontinho preto do scan no alto
 49 (51) | abertura "Exercícios de Dialéctica", certa e na altura das outras
 50 (52) | certa; pontinho preto do scan no alto
+51 (53) | certa
+52 (54) | certa; pontinho preto do scan no alto
+53 (55) | certa
+54 (56) | texto inteiro; **traço preto de cerca de 10 mm no alto à esquerda** (resto da faixa preta do scan) e pontinho no alto
+55 (57) | certa
+56 (58) | certa; pontinho preto do scan no alto
+57 (59) | certa; risco sob "é uma" do scan
+58 (60) | certa; pontinho preto do scan no alto
+59 (61) | página curta, certa; borrão em "partes" do scan
+60 (62) | em branco, certa
+61 (63) | abertura "As partes do Discurso", texto inteiro; sobe cerca de 7 mm; risquinho do scan acima do título
+62 (64) | certa; "dando-lhe" falhado no scan; pontinho no alto
+63 (65) | certa
+64 (66) | certa; pontinho preto do scan no alto
+65 (67) | certa
+66 (68) | certa; pontinho preto do scan no alto
+67 (69) | certa
+68 (70) | certa; pontinho preto do scan no alto
+69 (71) | certa
+70 (72) | certa; pontinho e risquinho do scan no alto
+71 (73) | certa
+72 (74) | certa; letra do alto falhada no scan
+73 (75) | certa
+74 (76) | certa; três pontinhos do scan no alto
+75 (77) | certa
+76 (78) | texto inteiro; **traço preto de cerca de 10 mm no alto à esquerda** (resto da faixa preta do scan) e pontinho no alto
+77 (79) | certa; tabela de duas colunas inteira
+78 (80) | certa; pontinho preto do scan no alto
+79 (81) | texto inteiro; **tracinho preto do canto do scan no alto à direita**; o "6" do caderno, impresso na dobra, não veio (não é texto)
+80 (82) | certa; endireitada; pontinhos do scan no alto e no pé
+81 (83) | certa
+82 (84) | texto inteiro; **6 mm para o lado da dobra**
+83 (85) | certa
+84 (86) | texto inteiro; **5 mm para o lado de fora**; dois pontinhos do scan na margem direita e restinho claro da faixa no alto
+85 (87) | certa
+86 (88) | certa; pontinho do scan no alto
+87 (89) | certa; três pontinhos do scan
+88 (90) | certa; pontinho do scan no alto
+89 (91) | certa
+90 (92) | certa; pontinho do scan no alto
+91 (93) | certa; tracinho de 1 mm do canto do scan no alto à direita
+92 (94) | certa; pontinhos do scan; risco sob "o ridículo" do scan
+93 (95) | certa
+94 (96) | texto inteiro; **7 mm para o lado da dobra**
+95 (97) | certa; fim das linhas um pouco torto no scan
+96 (98) | certa; pontinho do scan no alto
+97 (99) | certa
+98 (100) | texto inteiro; 5 mm para o lado da dobra; risco de caneta no alto e sujeirinha no pé, do scan
+99 (101) | texto inteiro ("separados." já coberto pelo carimbo no scan); **7 mm mais alta e 10 mm para o lado da dobra**; **bloco preto do canto do scan ao lado do carimbo**
+100 (102) | certa; pontinho do scan no alto
+101 (103) | página curta, certa
+102 (104) | em branco, certa
+103 (105) | abertura "Fins da Eloqüência", texto inteiro; sobe cerca de 7 mm
+104 (106) | certa; pontinhos do scan
+105 (107) | certa
+106 (108) | certa; pontinho do scan no alto
+107 (109) | certa; endireitada
+108 (110) | certa; pontinho do scan no alto
+109 (111) | certa
+110 (112) | certa; pontinho do scan no alto
