@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-PRONTO PARA CONFERIR. Os três itens feitos. 5 erros em 45 páginas; nenhum texto perdido. Fim: 31/12/2026, 04:45.
+PRONTO PARA CONFERIR. Os três itens feitos. 5 erros em 45 páginas; nenhum texto perdido. Fim: 31/12/2026, 04:43.
 
 ## Plano (copiado da ordem)
 
@@ -158,7 +158,7 @@ Não se aplica: nada do processamento mudou.
 - Item 1: `ec7270ce` (começo), `737d0dbb` (p. 1 a 100), `42307e10` (101 a 150), `e7455824` (151 a 200), `e4a65bc3` (201 a 248), `46f56cdd` (as cortadas à
   mão, as folhas tiradas, a dobra e os prints)
 - Item 2: `215063b5` (o acerto das notas vai no commit do item 3)
-- Item 3: o commit que leva este arquivo
+- Item 3: `962d3cba`, e o commit seguinte, que só acerta a hora do fim
 
 ## As páginas, uma linha cada
 
