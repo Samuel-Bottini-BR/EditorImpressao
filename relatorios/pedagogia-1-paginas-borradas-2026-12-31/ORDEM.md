@@ -165,3 +165,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos tr
 Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `pedagogia-1-paginas-borradas-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1200 — texto 4ede1cef27fb — selo cc685d53b92a
+**Aberta:** 31/12/2026 13:44 — selo 009ed9553582
