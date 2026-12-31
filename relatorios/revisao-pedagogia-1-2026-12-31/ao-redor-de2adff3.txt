@@ -1,0 +1,95 @@
+# Testes afetados e o que está ao redor
+
+Versão: de2adff336f78757cff392a86284a18027cdfc01 (partida 2d8110f1ff34bd41b6b9dcddf7ba47ba03f27e21)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-pedagogia-1-2026-12-31/ONDE-PAREI.md
+- relatorios/revisao-pedagogia-1-2026-12-31/erros.html
+- relatorios/revisao-pedagogia-1-2026-12-31/erros.md
+- relatorios/revisao-pedagogia-1-2026-12-31/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-pedagogia-1-2026-12-31/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-brancas-na-foto.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-folha-de-rosto.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-fotografias-a.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-fotografias-b.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-o-que-saiu.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/certo-rasgo-da-195.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-as-12-mais-leves.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-letra-11-19.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-letra-164-126.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-letra-180-142.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-letra-23-25.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-letra-240-144.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-1-letra-47-21.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-2-comecos-de-letra.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/erro-3-brancas-de-outro-tamanho.png
+- relatorios/revisao-pedagogia-1-2026-12-31/prints/miudezas.png
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/anotacoes.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/copiar_para_rascunho.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/de_perto.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/encaixar.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/gravar.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lado_a_lado.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/letra_perdida.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lugar_do_texto.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/metades_e_brancas.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/pdf_inteiro.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/quais_a_mao.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/quem_manda_no_tamanho.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/regua_do_trecho.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/reto.py
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/tinta_fora.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/de_perto.py::(no corpo do arquivo, linha 24)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/encaixar.py::(no corpo do arquivo, linha 6)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lado_a_lado.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lado_a_lado.py::pagina
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/letra_perdida.py::(no corpo do arquivo, linha 24)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/letra_perdida.py::mapa
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lugar_do_texto.py::(no corpo do arquivo, linha 22)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lugar_do_texto.py::(no corpo do arquivo, linha 24)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/lugar_do_texto.py::caixa
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/metades_e_brancas.py::(no corpo do arquivo, linha 20)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/metades_e_brancas.py::(no corpo do arquivo, linha 21)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/metades_e_brancas.py::(no corpo do arquivo, linha 23)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py::editada
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py::encaixe
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py::foto
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py::linha
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py::paginas
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/nucleo.py::tinta
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::(no corpo do arquivo, linha 151)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::<lambda>
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::aberto
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::erro_1
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::erro_2
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::erro_3
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::fotografias
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::fracas
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::letra
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::mao
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::metades
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::miudezas
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::rasgo
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::rosto
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::topo
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/prints_pedagogia_1.py::trecho
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/regua_do_trecho.py::(no corpo do arquivo, linha 18)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/regua_do_trecho.py::casada
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/reto.py::(no corpo do arquivo, linha 20)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/reto.py::(no corpo do arquivo, linha 23)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/reto.py::(no corpo do arquivo, linha 31)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/reto.py::torto
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/tinta_fora.py::(no corpo do arquivo, linha 24)
+- relatorios/revisao-pedagogia-1-2026-12-31/programas/tinta_fora.py::pinta
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
