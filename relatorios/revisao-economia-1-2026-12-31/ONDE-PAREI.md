@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 em andamento: 50 de 223 páginas olhadas.
+Item 1 em andamento: 100 de 223 páginas olhadas.
 
 ## Plano (copiado da ordem)
 
@@ -23,7 +23,7 @@ Item 1 em andamento: 50 de 223 páginas olhadas.
 
 ## As páginas, uma linha cada
 
-Olhadas 50 de 223, cada uma ao lado do original.
+Olhadas 100 de 223, cada uma ao lado do original.
 
 - 1: em branco, posta por quem editou; certa (não existe no scan)
 - 2 (impressa 6): certa; sujeirinhas do scan
@@ -75,3 +75,53 @@ Olhadas 50 de 223, cada uma ao lado do original.
 - 48 (impressa 52): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 49 (impressa 53): certa (o quadro de chaves inteiro)
 - 50 (impressa 54): certa
+- 51 (impressa 55): certa
+- 52 (impressa 56): certa
+- 53 (impressa 57): certa
+- 54 (impressa 58): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 55 (impressa 59): ERRO 2: abertura, texto 13 mm mais alto que no livro
+- 56 (impressa 60): certa
+- 57 (impressa 61): certa
+- 58 (impressa 62): certa
+- 59 (impressa 63): certa
+- 60 (impressa 64): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 61 (impressa 65): ERRO 2: abertura, texto 14 mm mais alto que no livro
+- 62 (impressa 66): certa
+- 63 (impressa 67): textos inteiros; à direita das duas primeiras linhas ficou um pedaço de um risco do scan (o resto do risco saiu)
+- 64 (impressa 68): certa
+- 65 (impressa 69): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 66 (impressa 70): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 67 (impressa 71): certa
+- 68 (impressa 72): certa
+- 69 (impressa 73): certa
+- 70 (impressa 74): certa
+- 71 (impressa 75): certa
+- 72 (impressa 76): certa
+- 73 (impressa 77): certa
+- 74 (impressa 78): certa
+- 75 (impressa 79): certa
+- 76 (impressa 80): ERRO 1: página curta, texto 14 mm mais baixo que nas outras
+- 77 (impressa 81): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 78 (impressa 82): certa
+- 79 (impressa 83): certa
+- 80 (impressa 84): certa
+- 81 (impressa 85): certa
+- 82 (impressa 86): certa (termina 6 mm antes, como no livro)
+- 83 (impressa 87): ERRO 2: abertura, texto 14 mm mais alto que no livro
+- 84 (impressa 88): certa
+- 85 (impressa 89): certa
+- 86 (impressa 90): certa
+- 87 (impressa 91): certa
+- 88 (impressa 92): ERRO 1: página curta, texto 8 mm mais baixo que nas outras
+- 89 (impressa 93): ERRO 2: abertura, texto 14 mm mais alto que no livro; letras tortas no pé ("também", "que"): são do scan
+- 90 (impressa 94): certa
+- 91 (impressa 95): certa; os riscos soltos da margem do scan saíram
+- 92 (impressa 96): certa
+- 93 (impressa 97): certa
+- 94 (impressa 98): certa
+- 95 (impressa 99): ERRO 2: abertura, texto 14 mm mais alto que no livro
+- 96 (impressa 100): carimbo da biblioteca por cima do começo das quatro últimas linhas: é do scan; ERRO: por causa dele a página inteira subiu 14 mm
+- 97 (impressa 101): certa (texto uns 5 mm mais para fora; ver o lado do texto)
+- 98 (impressa 102): certa
+- 99 (impressa 103): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 100 (impressa 104): ERRO 2: abertura, texto 15 mm mais alto que no livro

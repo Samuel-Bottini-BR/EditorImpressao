@@ -13,4 +13,10 @@ N = {
 43: 'certa (termina 9 mm antes, como no livro)',
 47: 'certa (termina antes, como no livro; endireitada)',
 49: 'certa (o quadro de chaves inteiro)',
+63: 'textos inteiros; à direita das duas primeiras linhas ficou um pedaço de um risco do scan (o resto do risco saiu)',
+82: 'certa (termina 6 mm antes, como no livro)',
+89: 'letras tortas no pé ("também", "que"): são do scan',
+91: 'certa; os riscos soltos da margem do scan saíram',
+96: 'carimbo da biblioteca por cima do começo das quatro últimas linhas: é do scan; ERRO: por causa dele a página inteira subiu 14 mm',
+97: 'certa (texto uns 5 mm mais para fora; ver o lado do texto)',
 }
