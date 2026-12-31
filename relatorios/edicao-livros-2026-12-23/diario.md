@@ -873,11 +873,12 @@ PDFs com o mesmo nome ao mesmo tempo.
   3. na terceira rodada deixei "Dividir" marcado num livro de uma página por folha.
 - **Defeito do programa:** o aviso "Não parece dupla", que veio desse Dividir, **continuou nas 202 páginas** depois que rodei o Automático de
   novo sem o Dividir. A lista "Antes de processar" ficou com 236 avisos, e os 34 que valiam sumiram no meio.
-- **Corte, os três jeitos:** o de sempre comeu o número impresso em dezenas de páginas e deixou páginas de tamanhos diferentes; sem corte
+- **Corte, os três jeitos:** o de sempre **comeu o número impresso em pelo menos 43 páginas** e a palavra de chamada do pé em 2 (111 e 115 do PDF; print
+  `prints/defeito-opera-corte-de-sempre-numero.png`), e deixou páginas de tamanhos diferentes; sem corte
   guarda tudo, mas também as linhas da beirada; **seguindo o conteúdo não perdeu nenhuma linha nem número** (`perdas.py`: 0 em 205) e
   as 208 páginas saíram iguais, 19,3 x 26,2 cm, as em branco também. Escolhido. À mão: 8, 50, 158 e 194 (linha da dobra na direita).
-- **Defeito do scan:** a foto cortou a primeira ou as duas primeiras letras de várias linhas nas páginas 141, 147, 149, 173 e 181 do
-  arquivo; nas 105, 133, 182, 183 e 213 o texto encosta na beirada.
+- **Defeito do scan:** a foto cortou a primeira ou as duas primeiras letras de várias linhas nas páginas 105, 141, 147, 149, 173 e 181
+  do arquivo; nas 133, 182, 183 e 213 o texto encosta na beirada.
 - **Por que não gravei:** a letra entra com 400 pontos por polegada e sai com 300, em **todas as 205 páginas** (medido com `pontos.py`). A ordem
   manda não gravar. No papel quase não se vê. É o defeito já investigado em 26/12, de que o Samuel decidiu o conserto em 30/12 (D-1189).
   O projeto ficou guardado em `dados-2\`, com tudo acertado: depois do conserto é só processar.

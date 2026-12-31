@@ -699,8 +699,39 @@ Print: `prints/resolucao-LUL020-p040.png`. É defeito do programa ou destes arqu
 
 Sugiro **A**. Situação: editado numa cópia, não gravado.
 
+### Pergunta 3 (31/12) — Opera parva, o primeiro livro em latim com a página do tamanho certo
+
+**Do que se trata.** São os livros antigos em latim do Raimundo Lúlio que vieram num PDF com a letra separada do papel. Editei o
+primeiro, a "Opera parva" (Maiorca, 1746): tirar o fundo, endireitar, cortar seguindo o conteúdo e margens iguais.
+
+**Como ficou.** 208 páginas, todas do mesmo tamanho, papel branco, nenhuma letra, número ou enfeite perdido. **Não gravei** na pasta
+dos livros para imprimir, por um motivo só: a letra entra com 400 pontinhos por polegada e sai com 300, em todas as páginas. No papel
+quase não se vê (print 1). É **defeito do programa**, e o conserto você já decidiu em 30/12, à pergunta se o programa nunca
+deve gravar com menos pontinhos do que a foto tem: "5- Sim, mas como vai ser feito isso". O conserto ainda não foi feito.
+
+**Uma página diferente das outras.** Na página 11 do arquivo a letra está quase apagada no papel. O Preto e branco apaga umas 20
+palavras. O programa deixou essa página como veio, com o papel amarelado, e nada se perdeu (print 3).
+
+**O que você escolhe:** o que faço com este livro e com os outros deste grupo.
+- **A) Esperar o conserto dos pontinhos.** O trabalho deste livro está guardado: depois do conserto é só gerar o PDF de novo, e sai com
+  os 400. Os outros deste grupo esperam também.
+- **B) Seguir assim agora.** Este livro vai para a pasta com 300 pontinhos, e os outros do grupo também. Você imprime antes; no papel
+  quase não se nota.
+- **Só comentário.**
+
+Sugiro **A**, porque foi você quem disse que "o livro não pode sair pior do que entrou no editor de impressão" (26/12). Nada do que já
+funciona muda.
+
+Prints (`prints/`): `pergunta-3-resumo.png` (1, a letra muito ampliada), `legibilidade-opera-parva-1.png` a `-6.png` (gravura, folha de
+rosto, a página de letra apagada, texto comum, título, tabela do fim).
+
 ## Decisões procuradas antes de cada pergunta
 
+- Pergunta 3: procurei no Livro "pontos", "qualidade", "LuraDocument", "latim", "tirar o fundo". A D-1181 ("o livro não pode sair pior
+  do que entrou") proíbe gravar assim; a D-1189 (30/12) decide o conserto, que ainda não tem ordem escrita; a D-1180 manda esperar só
+  os livros de página minúscula, e este não é. Falta ele dizer se os deste grupo esperam ou seguem; a ordem manda perguntar. Aviso para
+  a gerente: a D-1123 (tirar a regra que deixa a página como veio) muda a página 11 deste livro: sem o fundo ela perde letra, e terá de
+  ser devolvida à mão com "Desfazer o tirar o fundo".
 - Pergunta 1: a ordem (item 4) manda parar no primeiro livro de cada grupo novo e perguntar; procurei no Livro de
   decisões "sombra", "lombada", "borda preta", "à mão": a D-1111 e as da edição não falam de acertar página por página;
   a skill "editar-livros" manda "acerte à mão as páginas que precisarem", sem dizer quantas; com ~30 por livro, o tempo

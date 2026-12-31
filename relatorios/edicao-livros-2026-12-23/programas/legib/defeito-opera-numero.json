@@ -1,0 +1,80 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/defeito-opera-corte-de-sempre-numero.png",
+ "titulo": "O corte de sempre comeu o número da página",
+ "linha": "Opera parva, páginas 162 e 197 do arquivo do livro. Automático no livro todo: tirar o fundo, Endireitar, Cortar as bordas (sem \"seguindo o conteúdo\"). Aconteceu em pelo menos 43 das 205 páginas.",
+ "altura": 520,
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/opera-parva.pdf",
+   "pagina": 162,
+   "dpi": 110,
+   "recorte": [
+    0,
+    0,
+    1,
+    0.4
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES: página 162",
+   "frase": "o número 22 está no alto",
+   "circulo": [
+    0.26,
+    0.13,
+    0.38,
+    0.25
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/opera-parva-sempre.pdf",
+   "pagina": 156,
+   "dpi": 110,
+   "recorte": [
+    0,
+    0,
+    1,
+    0.35
+   ],
+   "cor": "laranja",
+   "rotulo": "DEPOIS, corte de sempre",
+   "frase": "o texto começa na 1ª linha; o número 22 sumiu"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/opera-parva.pdf",
+   "pagina": 197,
+   "dpi": 110,
+   "recorte": [
+    0,
+    0,
+    1,
+    0.4
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES: página 197",
+   "frase": "o número 1 está no alto",
+   "circulo": [
+    0.7,
+    0.1,
+    0.8,
+    0.2
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/opera-parva-sempre.pdf",
+   "pagina": 191,
+   "dpi": 110,
+   "recorte": [
+    0,
+    0,
+    1,
+    0.35
+   ],
+   "cor": "laranja",
+   "rotulo": "DEPOIS, corte de sempre",
+   "frase": "o título encosta no corte; o número 1 sumiu"
+  }
+ ]
+}

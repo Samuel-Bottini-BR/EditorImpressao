@@ -1,0 +1,38 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/pergunta-3-resumo.png",
+ "titulo": "Pergunta 3 — resumo: a letra entra com 400 pontos por polegada e sai com 300",
+ "linha": "Opera parva, página 60 do arquivo do livro (54 do PDF). Caminho: tirar o fundo no livro todo, Automático (Endireitar, cortar seguindo o conteúdo, Margens iguais). O mesmo pedaço de 4 cm, muito ampliado.",
+ "altura": 480,
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/opera-parva.pdf",
+   "pagina": 60,
+   "dpi": 1200,
+   "recorte": [
+    0.2,
+    0.225,
+    0.42,
+    0.285
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES — o arquivo do livro",
+   "frase": "400 pontos por polegada"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/opera-parva-conteudo.pdf",
+   "pagina": 54,
+   "dpi": 1200,
+   "recorte": [
+    0.21887960977589815,
+    0.2402061160768639,
+    0.41953577775490075,
+    0.299102534276283
+   ],
+   "cor": "laranja",
+   "rotulo": "DEPOIS — o PDF de hoje",
+   "frase": "300 pontos por polegada: quase igual, a borda da letra sai um pouco menos lisa"
+  }
+ ]
+}

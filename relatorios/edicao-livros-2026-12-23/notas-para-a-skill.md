@@ -1,4 +1,8 @@
-# Notas para a skill de editar livros — versão 4 (proposta)
+# Notas para a skill de editar livros — versão 5 (proposta)
+
+Versão 5 (31/12, continuações 3 e 4): as seções 18 a 27, no fim, com o que se aprendeu nos 15 livros do Mário feitos de 26 a 31/12 e
+nos dois grupos novos (o latim com página de tamanho certo e a foto em tons de cinza). As seções 1 a 17 são as de antes; onde a
+versão 5 muda uma delas, está dito.
 
 Versão 4 (24/12, continuação): as seções 10 a 16, no fim, com o que a continuação aprendeu em 5 livros do Mário (A sabedoria do ser e do nada I e II; Análise de temas sociais II e III; Curso de oratória e retórica) e no começo do Dicionário de pedagogia. O resto é a versão 3.
 
@@ -168,3 +172,78 @@ logo depois da tela "Ficou pronto!" levou uns 7 minutos uma vez (a conferir).
   as páginas**, sem parar nas que viu.
 - **Onde o fio fica, o texto da página pode subir de 1 a 1,6 cm** (o corte se apoia no fio).
 - Anotar no registro de cada livro, se acontecer. Livro já pronto não se refaz: fica para o Samuel decidir.
+
+## 18. Como escolher o corte (muda a seção 10: comece pelo "seguindo o conteúdo")
+
+| livro | de sempre: páginas com risco ou perda | sem corte | seguindo o conteúdo |
+|---|---|---|---|
+| 14 livros do Mário, xerox (Noologia a Métodos III) | risco preto em 67 a 169 | 119 a 193 | 0 a 52 |
+| Filosofia e cosmovisão (150 pontos) | 203 | 233 | 22 |
+| Opera parva (latim, página de tamanho certo) | comeu o número impresso em 43 páginas | nada perdido, linhas na beirada | nada perdido |
+
+- "Seguindo o conteúdo" venceu em todos os livros desde 24/12. Os três continuam sendo testados, porque nas Obres vol. 3 ele perdeu
+  (seção 1). Faça-o **por último**, para o projeto guardado ser o do PDF escolhido (seção 10).
+- **Onde ele erra:** linha curta e sozinha perto da beirada ("TEMA I" no Psicologia, "Todos os direitos reservados" no Homem perante o
+  infinito), número de caderno no pé (Noologia). Só a medida de perdas pegou; o aviso do programa apontou só o do Psicologia (diário).
+
+## 19. Poucas páginas mandam no tamanho do livro inteiro
+
+No "seguindo o conteúdo" a folha de todas as páginas cresce até o maior conteúdo. **Antes de acertar página por página, veja quais mandam**
+(`q_tamanhos.py`) e acerte só essas:
+- no Problema social, acertar 40 fez sumir os riscos de outras 100; no Tratado de economia I bastaram 3 páginas (diário);
+- a página cortada à mão sai da conta do corte, mas conta para o tamanho final: o carimbo da p. 97 dos Métodos III aumentou a folha do
+  livro inteiro (diário). Carimbo e escrita da biblioteca decidem o tamanho: olhe-os primeiro.
+
+## 20. Corte à mão: olhar os alvos antes de arrastar
+
+O cálculo do corte justo (`calc_justo.py`) não vê letra fraca nem linha sozinha. Casos: comeu o fim de 20 linhas na p. 139 das Práticas;
+ia comer a última linha da 136 das Páginas várias, a nota do pé da 74 e o "VII" da 109 da Cosmovisão (vistos no desenho, antes de
+arrastar). Abra o desenho dos alvos **sempre**; depois rode `letra_cortada.py` e `cortadas_a_mao.py`.
+
+## 21. O Automático: o que ele muda sem avisar
+
+- **Rode sempre a receita inteira** (seção 11). Repeti o erro na Opera parva: só com "Limpar" marcado, as "Margens iguais" se desligaram.
+- **A metade tirada volta sozinha** quando a esquerda da mesma folha fica no livro (Sociologia, Métodos I, Cosmovisão): tire de novo
+  depois do último Automático e confira o número de páginas do PDF. Defeito do programa.
+- **"Dividir" não se liga em livro de uma página por folha.** Na Opera parva deixou o aviso "Não parece dupla" em 202 páginas, que continuou
+  mesmo depois de rodar o Automático de novo sem ele; os 34 avisos que valiam se perderam no meio. Defeito do programa.
+- **"Páginas mexidas à mão: pular?"** Com "Pular", a folha dividida à mão fica sem corte: corte-a à mão (Sociologia, Cosmovisão).
+- **O filtro da janela do Automático começa em Preto e branco**, mesmo no livro em que se escolheu "tirar o fundo": confira antes de rodar
+  (Opera parva).
+
+## 22. Comparar o filtro no pedaço mais fraco da página
+
+Na página 11 da Opera parva comparei os filtros no alto, onde a letra é firme, e o Preto e branco pareceu bom; no meio ele apagava umas 20
+palavras. **Procure antes o pedaço de letra mais fraca e compare ali.** Se todo filtro apaga, a página fica em "Original": o papel
+amarelado é melhor que letra perdida (D-1181).
+
+## 23. Livro de fundo separado (tipo A): as páginas que a receita não serve
+
+- **Gravura:** o "tirar o fundo" leva embora o sombreado. Na página da gravura: menu Filtro, "Desfazer o tirar o fundo", só nela, e o filtro
+  "Melhorar" (Opera parva, p. 8). `pedidos/q_desfazer_fundo.py`.
+- **Página que o programa deixa como veio** (letra clara que só existe no fundo): não há aviso no "Para revisar"; só a cor do papel mostra
+  (`conferir_pdf.py`). Opera parva, 11 e 139. Quando a D-1123 for construída, essas páginas vão perder letra e terão de ser devolvidas
+  à mão: olhe todas.
+
+## 24. Medir os pontos antes de gravar (D-1181)
+
+`pontos.py` compara, página por página, os pontos por polegada da imagem do livro com os do PDF. **Se o PDF tem menos, não se grava.** O
+programa grava tudo a 300: livro de até 300 (os xerox do Mário) não perde nada; a Opera parva, de 400, perde em todas as páginas. Meça
+**antes de editar**: se a imagem do livro tem mais de 300, o livro espera o conserto (D-1189) ou a resposta do Samuel. E o print de perto tem de ser
+desenhado com mais pontos que o original (`dpi_perto`), senão o próprio print esconde a perda.
+
+## 25. Os erros da lista de livros
+
+- "Comum" não quer dizer igual: o Dicionário de pedagogia estava como xerox comum e é foto em tons de cinza com fotografias (seção 16).
+- O arquivo pode ter caderno trocado (Métodos II: faltam as p. 81 a 96), folha fotografada duas vezes (Métodos I e III, Simbólica, Páginas
+  várias) ou comentários de um leitor (Psicologia): olhe o livro inteiro antes.
+- Página repetida pelo número nem sempre é repetida: na Opera parva os números 19 a 22 saem duas vezes, erro da gráfica, e o texto
+  continua. Leia a palavra de chamada no pé.
+
+## 26. Dois agentes editando ao mesmo tempo
+
+- Cada um com a sua pasta de dados (`dados\`, `dados-2\`); o programa é o mesmo, só de abrir. Provado em 30/12: nada de um aparece no outro.
+- **Nenhum caminho escrito à mão:** tudo vem do `lugares.py`. Um roteiro meu lia o projeto do outro agente por isso.
+- **Nunca dois PDFs com o mesmo nome ao mesmo tempo:** o programa monta o PDF na pasta temporária do Windows com o nome do arquivo.
+- **Só começar o Automático ou um PDF com 3 GB livres** e olhar o `erros.log` depois: com pouca memória uma ferramenta pode falhar numa
+  página sem aviso na tela (recado da gerente, 30/12; o `rodar.py` faz isso sozinho).

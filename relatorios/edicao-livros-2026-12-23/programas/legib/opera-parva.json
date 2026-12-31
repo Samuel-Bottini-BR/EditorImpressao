@@ -1,0 +1,110 @@
+[
+ {
+  "nome": "opera-parva-1",
+  "livro": "Opera parva",
+  "oque": "gravura",
+  "orig": "livros/opera-parva.pdf",
+  "pag_orig": 8,
+  "final": "pdfs/opera-parva-conteudo2.pdf",
+  "pag_final": 2,
+  "onde_orig": "página 8",
+  "zoom_orig": [
+   0.32,
+   0.08,
+   0.78,
+   0.28
+  ],
+  "caminho": "fundo devolvido só nesta página, filtro Melhorar, cortada à mão, Margens iguais",
+  "dpi_perto": 600
+ },
+ {
+  "nome": "opera-parva-2",
+  "livro": "Opera parva",
+  "oque": "folha de rosto",
+  "orig": "livros/opera-parva.pdf",
+  "pag_orig": 9,
+  "final": "pdfs/opera-parva-conteudo2.pdf",
+  "pag_final": 3,
+  "onde_orig": "página 9",
+  "zoom_orig": [
+   0.1,
+   0.02,
+   0.62,
+   0.24
+  ],
+  "caminho": "tirar o fundo no livro todo, Automático (Endireitar, cortar seguindo o conteúdo, Margens iguais 10/5/10/5)",
+  "dpi_perto": 600
+ },
+ {
+  "nome": "opera-parva-3",
+  "livro": "Opera parva",
+  "oque": "a página de letra quase apagada",
+  "orig": "livros/opera-parva.pdf",
+  "pag_orig": 11,
+  "final": "pdfs/opera-parva-conteudo2.pdf",
+  "pag_final": 5,
+  "onde_orig": "página 11",
+  "zoom_orig": [
+   0.02,
+   0.28,
+   0.5,
+   0.48
+  ],
+  "caminho": "deixada como veio (filtro Original), Endireitar, cortar seguindo o conteúdo, Margens iguais",
+  "dpi_perto": 600
+ },
+ {
+  "nome": "opera-parva-4",
+  "livro": "Opera parva",
+  "oque": "texto comum",
+  "orig": "livros/opera-parva.pdf",
+  "pag_orig": 60,
+  "final": "pdfs/opera-parva-conteudo2.pdf",
+  "pag_final": 54,
+  "onde_orig": "página 60",
+  "zoom_orig": [
+   0.18,
+   0.2,
+   0.56,
+   0.36
+  ],
+  "caminho": "tirar o fundo no livro todo, Automático (Endireitar, cortar seguindo o conteúdo, Margens iguais 10/5/10/5)",
+  "dpi_perto": 900
+ },
+ {
+  "nome": "opera-parva-5",
+  "livro": "Opera parva",
+  "oque": "título de questão, letra grande e miúda",
+  "orig": "livros/opera-parva.pdf",
+  "pag_orig": 164,
+  "final": "pdfs/opera-parva-conteudo2.pdf",
+  "pag_final": 158,
+  "onde_orig": "página 164",
+  "zoom_orig": [
+   0.22,
+   0.28,
+   0.7,
+   0.48
+  ],
+  "caminho": "tirar o fundo no livro todo, Automático (Endireitar, cortar seguindo o conteúdo, Margens iguais 10/5/10/5)",
+  "dpi_perto": 900
+ },
+ {
+  "nome": "opera-parva-6",
+  "livro": "Opera parva",
+  "oque": "tabela do fim",
+  "orig": "livros/opera-parva.pdf",
+  "pag_orig": 197,
+  "final": "pdfs/opera-parva-conteudo2.pdf",
+  "pag_final": 191,
+  "onde_orig": "página 197",
+  "zoom_orig": [
+   0.02,
+   0.26,
+   0.5,
+   0.46
+  ],
+  "caminho": "tirar o fundo no livro todo, Automático (Endireitar, cortar seguindo o conteúdo, Margens iguais 10/5/10/5)",
+  "dpi_perto": 900
+ }
+]
