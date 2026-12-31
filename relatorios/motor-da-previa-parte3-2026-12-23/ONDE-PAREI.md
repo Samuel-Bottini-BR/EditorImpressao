@@ -16,7 +16,7 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 - [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
 - [x] 3. A miniatura de um momento só (defeito 1). Commit `ea7f3335`, e um complemento que diminui o tempo no fio da tela.
 - [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento). Escrito; as provas dele passam. **Parado em 31/12:
-  três testes antigos falharam (abaixo).** Faltam os testes ao redor que não chegaram a rodar.
+  dois testes antigos cobram o contrário da D-1188 (abaixo).** Os outros testes ao redor e o GitHub inteiro passam.
 - [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela). Escrito num rascunho, sem
   nenhum teste rodado (`conserto/item5-rascunho.patch`, para não se perder); fora do programa.
 - [ ] 6. Conferir tudo e entregar.
@@ -41,9 +41,19 @@ Os três falhavam no meu rascunho e passam depois do acerto. Nenhum teste antigo
   D-1188 ela ganhava o aviso. Ele chama `core/pipeline.acertar_no_tamanho_do_pdf`, que hoje só os testes usam (nenhuma tela chama).
   Acerto: essa função continua tentando de novo, mas não põe o aviso; quem põe é o desenho da página. O arquivo inteiro passa (41).
 
-Rodaram e passaram, um por vez: as 63 provas do item 4, as 27 da miniatura, e 16 arquivos antigos contando estes dois. Não chegaram a
-rodar: `test_luz_scantailor`, `test_cores_scantailor`, `test_livro_aberto`, `test_decisoes_aviso_de_memoria`, os do Automático, os do
-motor da prévia e `test_decisoes_9b2`.
+A gerente aceitou os dois acertos (31/12). **Segunda parada, 31/12, na rodada inteira do GitHub (52910491684, commit `8e7f1e23`):** os
+únicos testes antigos que falham são dois de `tests/test_tirar_fundo_no_programa.py`:
+
+- `test_pagina_intacta_sai_como_veio`: `assert 3 == 1`; `test_pagina_intacta_nao_paga_de_novo`: `assert 6 == 1`.
+- Causa: para a página "ficar como veio", os dois quebram o detector de figuras de propósito, e contam quantas vezes o "Tirar o fundo"
+  rodou. Antes, a falha era guardada como se fosse a decisão "fica como veio" (é um dos lugares do defeito 2). Com a D-1188, a falha é
+  tentada 3 vezes (3, e 6 em duas prévias) e não fica guardada.
+- Proposta, sem ter mudado nada: os dois testes usarem uma página que o programa deixa como veio por decisão, sem erro (o papel escuro de
+  capa, que `tests/test_camadas.py` já monta), e continuarem cobrando 1 vez. O que eles protegem (não pagar de novo a conta) continua.
+
+Rodaram e passaram no PC, um por vez, com mais de 3 GB livres: 32 arquivos antigos e as provas do item 4 e da miniatura. No GitHub, os
+outros 34 casos que falham são as provas novas da tela (item 5), que ainda não está no programa. A conferência "falha na partida" barrou
+5 provas novas minhas (3 com caso pulado, 1 que caía por erro e não por conferência, 1 com um caso que já passava antes); já separei esses casos.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -301,6 +311,12 @@ com o aviso, ela não tenta sozinha.
 - Sem tempo medido: a biblioteca do preto (o erro posto não pega depois de ela aquecida; aparece "PAROU" no `.txt`), Dividir e
   "Cortar seguindo o conteúdo". No notebook do Kaique nada foi medido.
 - Nunca vi uma ferramenta falhar sozinha neste PC: todas as falhas foram provocadas.
+- As provas de "Suavizar as letras" e "Letras com a cor delas" começam com a gravura já achada, por causa do defeito antigo dos pontos
+  diferentes (Lista de bugs).
+- Falta de memória de verdade, sem a espera: 2 de 48 páginas ainda não passaram depois das 3 tentativas. E uma rodada não terminou: o
+  **processo fechou sozinho, calado** (não foi o script parando por erro, como eu tinha escrito). Não se repetiu em outras 6 rodadas. Nessas,
+  o detector de gravura do ScanTailor leu um endereço nulo 4 vezes quando a memória acabou, e o Python pegou; num lugar onde o Python não
+  pega, isso fecharia o programa. Causa provável, não provada (`conserto/cai_ou_nao.txt`).
 - O tempo medido é o do desenho inteiro repetido, que é como penso fazer.
 
 ## Ideias e bugs

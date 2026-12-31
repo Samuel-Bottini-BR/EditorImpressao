@@ -474,11 +474,12 @@ _MOTIVO_DO_CODIGO = {"1": NAO_SERVE, "2": MEMORIA}
 _CODIGO_DA_DLL = re.compile(r"c[óo]digo (\d+)")
 
 # Pedaços do texto das falhas de memória que não chegam como MemoryError: o OpenCV ("Insufficient memory", "Failed to
-# allocate") e o MuPDF ("out of memory", "malloc ... failed"). D-591, vindo de ui/tarefas em 30/12/2026 sem mudança.
+# allocate", e "bad allocation", o texto do C++ no Windows, visto na medida de 31/12/2026) e o MuPDF ("out of memory",
+# "malloc ... failed"). D-591, vindo de ui/tarefas em 30/12/2026.
 # Seguro mudar: acrescentar outro texto de falta de memória. Arriscado: pôr um texto que apareça em erro de outro tipo
 # (o aviso diria "faltou memória" sem ter faltado).
 _SINAIS_DE_FALTA_DE_MEMORIA = ("insufficient memory", "failed to allocate", "out of memory",
-                               "cannot allocate memory", "malloc")
+                               "cannot allocate memory", "malloc", "bad allocation")
 
 
 def _sinal_de_memoria(texto: str) -> bool:

@@ -183,6 +183,10 @@ FERRAMENTAS = {
                                lambda m, e: _levanta(m, e, "core.detectar_regioes", "detectar")),
     "modelo_no_tirar_fundo": ({"filtro": TIRAR_FUNDO}, {}, "Tirar o fundo", 1, _modelo),
 }
+# precisam de um arquivo de `modelos/`, que nem toda cópia tem (sem ele o caso é pulado): ficam em provas à parte, porque a
+# conferência "falha na partida" do GitHub não aceita caso pulado nas test_tem_que_barrar_
+COM_MODELO = ("leitor_de_texto", "modelo_no_tirar_fundo")
+SEM_MODELO = [f for f in FERRAMENTAS if f not in COM_MODELO]
 EM_CAMADAS = ("tirar_fundo", "figuras_no_tirar_fundo", "modelo_no_tirar_fundo")
 # uma por arquivo do programa, para as provas mais demoradas
 POUCAS = ["letras_com_a_cor", "igualar_luz", "pontinhos", "jeito_do_preto", "desentortar", "endireitar", "conteudo", "gravura",
@@ -317,9 +321,19 @@ def _e_a_do_pdf(tela, tmp_path, monkeypatch, nome: str) -> None:
 
 # --- a falha que passa -------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("ferramenta", list(FERRAMENTAS))
+@pytest.mark.parametrize("ferramenta", SEM_MODELO)
 def test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha(janela, pdf, tmp_path, monkeypatch, falhar,  # noqa: F811
                                                                    ligeiro, ferramenta):
+    """O mesmo de _a_falha_que_passa, em cada ferramenta que não precisa de `modelos/`."""
+    _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+@pytest.mark.parametrize("ferramenta", COM_MODELO)
+def test_d1188_a_falha_que_passa_com_o_modelo(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro, ferramenta):  # noqa: F811
+    _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+def _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta) -> None:  # noqa: F811
     """Um erro só na primeira tentativa: a bolinha gira, o programa tenta de novo sozinho, a página é a do PDF, e não há
     aviso nenhum. Falha no código antigo: a página ficava sem a ferramenta."""
     tela = _abrir(janela, pdf, tmp_path, ferramenta)
@@ -345,9 +359,19 @@ def test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha(janela, pdf,
 
 # --- a falha que não passa, e o botão -------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("ferramenta", list(FERRAMENTAS))
+@pytest.mark.parametrize("ferramenta", SEM_MODELO)
 def test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta(janela, pdf, tmp_path, monkeypatch, falhar,  # noqa: F811
                                                                      ligeiro, ferramenta):
+    """O mesmo de _a_falha_que_nao_passa, em cada ferramenta que não precisa de `modelos/`."""
+    _a_falha_que_nao_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+@pytest.mark.parametrize("ferramenta", COM_MODELO)
+def test_d1188_a_falha_que_nao_passa_com_o_modelo(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro, ferramenta):  # noqa: F811
+    _a_falha_que_nao_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+def _a_falha_que_nao_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta) -> None:  # noqa: F811
     """Erro em todas as tentativas: a página aparece com o resto, com o aviso em cima dela (a ferramenta, a página, o
     motivo e o botão) e no "Para revisar"; a bolinha para; nada é guardado. Sem o erro, um clique no "Tentar de novo"
     refaz a página, igual à do PDF, e o aviso sai dos dois lugares. Falha no código antigo: nenhum aviso na tela."""
@@ -461,6 +485,15 @@ def test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo(pdf, 
     sumida.caminho = st.CAMINHO_DLL.resolve()             # o arquivo voltou
     assert np.array_equal(_desenhar(projeto), certa)
     assert _frases_do_aviso(projeto) == []
+
+
+@pytest.mark.parametrize("texto", ["bad allocation", "OpenCV(5.0.0) (-4:Insufficient memory) Failed to allocate 46657824 bytes"])
+def test_d1188_a_falta_de_memoria_do_opencv_e_reconhecida(texto):
+    """Os dois textos com que o OpenCV avisou a falta de memória de verdade (conserto/espera_ajuda.txt, 31/12/2026). O primeiro
+    virava "A ferramenta parou no meio e não disse por quê"."""
+    from core import motor_da_pagina as M
+
+    assert M.MOTIVOS[M.qual_motivo(cv2.error(texto))][0] == MEMORIA
 
 
 def test_d1188_a_falha_no_erros_log_diz_o_que_foi(pdf, falhar, ligeiro, monkeypatch):  # noqa: F811
@@ -859,7 +892,12 @@ def _livro_de_duplas(caminho, folhas: int = 3) -> str:
 def _rodar(janela, etapas: list, **opcoes) -> None:
     from core import automatico as A
 
-    janela.rodar_o_automatico(pedido=A.Pedido(etapas, opcoes), esperar=True, perguntar=False)
+    caiu = None
+    try:
+        janela.rodar_o_automatico(pedido=A.Pedido(etapas, opcoes), esperar=True, perguntar=False)
+    except MemoryError as erro:
+        caiu = erro
+    assert caiu is None, "a falha de uma folha derrubou o Automático inteiro"
     _assentar(janela.tela_conferir)
 
 

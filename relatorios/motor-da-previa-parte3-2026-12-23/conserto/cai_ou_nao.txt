@@ -1,0 +1,18 @@
+Com falta de memória de verdade, o programa fecha sozinho? (31/12/2026, das 2h17 às 2h26, cai_ou_nao.py e .sh)
+Marial, 16 páginas, 4 ao mesmo tempo, no código do item 4. O limite de memória é só deste processo.
+
+folga 1350 MB | certas 2 | com o aviso 14 | não abriram (o erro chega ao programa) 0 | 65 s | rodada 1: código de saída 0
+folga 1350 MB | certas 0 | com o aviso 8 | não abriram (o erro chega ao programa) 8 | 26 s | rodada 2: código de saída 0
+folga 1200 MB | certas 3 | com o aviso 13 | não abriram (o erro chega ao programa) 0 | 68 s | rodada 3: código de saída 0
+folga 1350 MB | certas 2 | com o aviso 14 | não abriram (o erro chega ao programa) 0 | 83 s | rodada 4: código de saída 0
+folga 1200 MB | certas 1 | com o aviso 15 | não abriram (o erro chega ao programa) 0 | 60 s | rodada 5: código de saída 0
+folga 1350 MB | certas 4 | com o aviso 12 | não abriram (o erro chega ao programa) 0 | 98 s | rodada 6: código de saída 0
+
+Nenhuma destas rodadas fechou sozinha (código de saída 0 em todas). A que fechou calada em espera_ajuda.txt não se repetiu.
+Mas em três das cinco primeiras rodadas o detector de gravura do ScanTailor (core/nativo/st_gravura.dll, chamado em
+core/gravura_scantailor.py, _chamar) leu um endereço nulo (access violation) quando a memória acabou. Nas quatro vezes o Windows avisou,
+o Python pegou, e a página seguiu com o aviso. O mesmo erro num lugar onde o Python não pega fecharia o programa: é a causa provável,
+não provada, da rodada que fechou calada.
+
+Outra coisa: aqui passaram muito menos páginas (0 a 4 de 16) do que na medida da espera (12 a 15 de 16), com a mesma folga. Causa a achar.
+Suspeita: o erro que não passa segura as imagens da página na memória até a limpeza do Python (core/motor_da_pagina.tentar).

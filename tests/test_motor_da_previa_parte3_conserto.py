@@ -36,6 +36,7 @@ from core import pipeline as P  # noqa: E402
 from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO, TIRAR_FUNDO  # noqa: E402
 from tests.test_decisoes_9b2 import app, janela, pasta  # noqa: F401, E402 - fixtures
 from tests.test_decisoes_d1188_ferramenta_que_falha import (  # noqa: E402
+    COM_MODELO,
     POUCAS,
     _abrir,
     _por,
@@ -147,12 +148,24 @@ def test_a_fotografia_leva_o_livro_inteiro_daquele_momento(tela):  # noqa: F811
 # --- 2. nada guardado com erro -----------------------------------------------------------------------------------
 
 # as ferramentas que deixavam o erro na memória do programa (core/pipeline): o PDF da mesma sessão saía com ele
-NA_MEMORIA = ["endireitar", "desentortar", "tirar_fundo", "figuras_no_tirar_fundo", "modelo_no_tirar_fundo", "conteudo"]
+NA_MEMORIA = ["endireitar", "desentortar", "figuras_no_tirar_fundo", "conteudo"]
+# nestas o erro não ficava na memória já no código antigo (conserto/provas-no-codigo-antigo.txt): têm de continuar assim
+NUNCA_NA_MEMORIA = ["tirar_fundo", "modelo_no_tirar_fundo"]
 
 
 @pytest.mark.parametrize("ferramenta", NA_MEMORIA)
 def test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou(janela, pdf, tmp_path, monkeypatch, falhar,  # noqa: F811
                                                                     ligeiro, ferramenta):
+    """O mesmo de _o_pdf_da_mesma_sessao, nas ferramentas que falhavam no código antigo."""
+    _o_pdf_da_mesma_sessao(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+@pytest.mark.parametrize("ferramenta", NUNCA_NA_MEMORIA)
+def test_d1188_o_pdf_da_mesma_sessao_continua_certo(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro, ferramenta):  # noqa: F811
+    _o_pdf_da_mesma_sessao(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+def _o_pdf_da_mesma_sessao(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta) -> None:  # noqa: F811
     """A ferramenta falhou até desistir; depois a memória voltou. O PDF feito SEM fechar o programa é o de um programa
     recém-aberto. Falha no código antigo: o resultado do erro ficava na memória da sessão, e o PDF saía com ele."""
     tela = _abrir(janela, pdf, tmp_path, ferramenta)
@@ -170,9 +183,20 @@ def test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou(janela, pd
                for i in range(len(certo))])
 
 
-@pytest.mark.parametrize("ferramenta", POUCAS)
+@pytest.mark.parametrize("ferramenta", [f for f in POUCAS if f not in COM_MODELO])
 def test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro,  # noqa: F811
                                                              ferramenta):
+    """O mesmo de _nao_vai_para_o_disco, nas ferramentas que não precisam de `modelos/`."""
+    _nao_vai_para_o_disco(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+@pytest.mark.parametrize("ferramenta", COM_MODELO)
+def test_d1188_a_pagina_com_erro_do_modelo_nao_vai_para_o_disco(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro,  # noqa: F811
+                                                              ferramenta):
+    _nao_vai_para_o_disco(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+
+
+def _nao_vai_para_o_disco(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta) -> None:  # noqa: F811
     """O defeito 2: a ferramenta falha até desistir, o livro é fechado e reaberto já sem o erro. A página reaberta é a
     do PDF. Falha no código antigo: ela voltava do disco com o erro."""
     tela = _abrir(janela, pdf, tmp_path, ferramenta)

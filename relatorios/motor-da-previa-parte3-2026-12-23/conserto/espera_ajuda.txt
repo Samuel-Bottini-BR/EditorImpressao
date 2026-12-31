@@ -5,8 +5,10 @@ branco com "Letras com a cor delas" e "Igualar a luz". O limite de memória é d
 (por isso os segundos variam muito e não servem para comparar).
 
 Somando as rodadas em que os dois lados terminaram: sem espera, 3 rodadas (48 páginas), 2 páginas não passaram. Com 2 s de espera,
-4 rodadas (64 páginas), 5 não passaram. Uma rodada sem espera (folga 1350, a primeira) caiu fora do programa: o OpenCV não achou
-memória na própria prova.
+4 rodadas (64 páginas), 5 não passaram. Uma rodada sem espera (folga 1350, a primeira) não terminou: o
+processo fechou sozinho, calado, sem erro do Python e sem registro no Windows. (Correção: a primeira versão deste texto dizia que o
+OpenCV não tinha achado memória na própria prova. Era engano: o erro do OpenCV copiado abaixo é de antes, foi pego e anotado, e o
+processo continuou.) O código de saída não foi guardado. Ver cai_ou_nao.txt.
 A espera saiu do programa (core/motor_da_pagina.tentar).
 
 espera 0 s | folga 1200 MB | 4 páginas ao mesmo tempo | de primeira 12 | falharam e passaram numa nova tentativa 4 | não passaram 0 | 80 s
