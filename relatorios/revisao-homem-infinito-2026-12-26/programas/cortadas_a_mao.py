@@ -1,6 +1,6 @@
-"""As 40 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
+"""As 29 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
 cinza), oito por folha, para ver de uma vez se o corte tirou letra, cabecalho ou numero. So le os PDFs; grava as folhas em <saida>.
-A lista das 40 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
+A lista das 29 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
 Uso: python cortadas_a_mao.py <pasta com o.pdf e e.pdf> <saida>
 """
 import os, sys
@@ -8,8 +8,8 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-QUAIS = [3, 23, 25, 48, 50, 60, 72, 74, 76, 98, 121, 123, 124, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 146, 147, 155, 158,
-         159, 160, 161, 165, 166, 167, 181, 184, 189, 195, 197, 207, 223]
+QUAIS = [2, 4, 6, 9, 15, 26, 29, 32, 37, 53, 58, 77, 82, 96, 106, 110, 125, 140, 147, 164, 180, 192, 197, 202, 218, 224, 228,
+         248, 249]
 
 
 def sumido(o, e, n):
@@ -27,7 +27,7 @@ def main(pasta, saida):
     for k in range(0, len(QUAIS), 8):
         ims = [sumido(o, e, n) for n in QUAIS[k:k + 8]]; H = max(i.shape[0] for i in ims); W = max(i.shape[1] for i in ims)
         ims = [cv2.copyMakeBorder(i, 0, H - i.shape[0], 0, W - i.shape[1], cv2.BORDER_CONSTANT, value=(90, 90, 90)) for i in ims]
-        t = np.vstack([np.hstack(ims[:4]), np.hstack(ims[4:])]); cv2.imwrite(os.path.join(saida, f"mao-{k // 8 + 1}.png"), cv2.resize(t, None, fx=.55, fy=.55, interpolation=cv2.INTER_AREA))
+        ims += [np.full_like(ims[0], 90)] * (8 - len(ims)); t = np.vstack([np.hstack(ims[:4]), np.hstack(ims[4:])]); cv2.imwrite(os.path.join(saida, f"mao-{k // 8 + 1}.png"), cv2.resize(t, None, fx=.55, fy=.55, interpolation=cv2.INTER_AREA))
 
 
 if __name__ == "__main__":

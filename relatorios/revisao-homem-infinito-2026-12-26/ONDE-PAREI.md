@@ -15,11 +15,11 @@ copiadas da ordem.
 
 ## Situação
 
-ANDANDO. Olhadas as 249 páginas; nenhum texto perdido. A medir de perto: 66, 87, 159, 160, 192, 215, 218, 224, 228, 248 e 249. Depois: os prints, as notas e o relatório.
+ANDANDO. Item 1 feito: as 249 páginas olhadas, os suspeitos medidos e os 6 prints prontos (abertos). São 2 erros, em 4 páginas (248 e 249; 66 e 215); nenhum texto perdido. Próximo: as notas (item 2) e o relatório (item 3).
 
 ## Plano (copiado da ordem)
 
-1. [andando] Olhar as 249 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do
+1. [feito] Olhar as 249 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do
    original que é do livro ficou de fora. Commit a cada 50 páginas.
 2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
@@ -126,7 +126,7 @@ scan; não conto.
 - 63 (67) um pouco torta no scan: certa, endireitada
 - 64 (68) um pouco torta no scan: certa, endireitada
 - 65 (69) abertura, artigo 2, com nota: certa; nota falhada, do scan
-- 66 (70): **texto inteiro, mas uns 5 mm mais para a dobra que nas vizinhas** (medir de perto); há um pontinho na margem esquerda, do scan
+- 66 (70): texto inteiro; **ERRO 2: 5 mm mais perto da dobra que nas outras (medido: 1,2 cm; as outras 1,7)**; há um pontinho na margem esquerda, do scan
 - 67 (71): certa; última linha falhada, do scan
 - 68 (72): certa
 - 69 (73): certa; últimas linhas falhadas, do scan
@@ -147,7 +147,7 @@ scan; não conto.
 - 84 (88): certa; últimas linhas falhadas, do scan
 - 85 (89): certa; últimas linhas falhadas, do scan
 - 86 (90): certa
-- 87 (91) com nota: certa; começa uns 2 a 3 mm mais baixo que as vizinhas (medir de perto)
+- 87 (91) com nota: certa; 2 mm mais baixa que o devido (medido)
 - 88 (92) abertura, artigo 5: certa; últimas linhas falhadas, do scan
 - 89 (93) com nota: certa
 - 90 (94) com nota: certa; nota falhada, do scan
@@ -219,8 +219,8 @@ scan; não conto.
 - 156 (160) com nota: certa; nota falhada, do scan; continua na página seguinte
 - 157 (161) com notas: certa
 - 158 (162) com nota: certa
-- 159 (163): texto inteiro; **pinta preta acima do cabeçalho, do scan, e o texto uns 2 mm mais baixo que o devido** (medir de perto)
-- 160 (164): texto inteiro; **pinta preta acima do cabeçalho, do scan, e o texto uns 2 mm mais baixo que o devido** (medir de perto); última linha falhada, do scan
+- 159 (163): texto inteiro; **pinta preta acima do cabeçalho, do scan, e o texto 2 mm mais baixo que o devido** (medido; não conto como erro)
+- 160 (164): texto inteiro; **pinta preta acima do cabeçalho, do scan, e o texto 2 mm mais baixo que o devido** (medido; não conto como erro); última linha falhada, do scan
 - 161 (165): certa; últimas linhas falhadas, do scan
 - 162 (166): certa; últimas linhas falhadas, do scan
 - 163 (167): certa; últimas linhas falhadas, do scan
@@ -252,7 +252,7 @@ scan; não conto.
 - 189 (193): certa; últimas linhas falhadas, do scan
 - 190 (194): certa
 - 191 (195) bem torta no scan: certa, endireitada; última linha falhada, do scan
-- 192 (196) curta, bem torta no scan: certa, endireitada; o texto está uns 3 a 4 mm mais para a dobra (medir de perto)
+- 192 (196) curta, bem torta no scan: certa, endireitada; o texto está 3 mm mais para a dobra (medido; não conto como erro)
 - 193 (197) abertura, artigo 3: certa
 - 194 (198): certa
 - 195 (199) torta no scan: certa, endireitada; pinta no pé, do scan
@@ -275,20 +275,20 @@ scan; não conto.
 - 212 (216): certa; começo das últimas linhas falhado, do scan
 - 213 (217) torta no scan: certa, endireitada
 - 214 (218): certa; últimas linhas falhadas, do scan
-- 215 (219): texto inteiro e legível; **o meio das linhas está quebrado (a folha estava dobrada no scan)**; **tracinho acima do cabeçalho, do scan, e o texto uns 5 mm mais baixo que na 214** (medir de perto)
+- 215 (219): texto inteiro e legível; **o meio das linhas está quebrado (a folha estava dobrada no scan)**; **ERRO 2: 5 mm mais baixa que a 214 (medido; no scan, 1 mm); há um tracinho acima do cabeçalho, do scan**
 - 216 (220): certa; começo de linhas falhado, do scan
 - 217 (221): certa; última linha um pouco falhada, do scan
-- 218 (222) curta: certa; texto uns 2 mm mais para fora (medir de perto)
+- 218 (222) curta: certa; texto 2 mm mais para fora (medido; não conto como erro)
 - 219 (223) abertura, artigo 7: certa
 - 220 (224): certa; últimas linhas falhadas, do scan; o corte deixou de fora o pedaço da página vizinha
 - 221 (225): certa; última linha levemente falhada, do scan
 - 222 (226): certa; última linha falhada, do scan
 - 223 (227): certa; últimas linhas falhadas, do scan
-- 224 (228) curta, torta no scan: certa, endireitada; texto uns 2 mm mais para fora (medir de perto)
+- 224 (228) curta, torta no scan: certa, endireitada; texto 2 mm mais para fora (medido; não conto como erro)
 - 225 (229) abertura, artigo 8: certa
 - 226 (230) em duas colunas: certa, as colunas inteiras; "Reprodução" (por Reprovação) é do livro; últimas linhas falhadas, do scan
 - 227 (231): certa; "deficiência" falhada, do scan
-- 228 (232) curta: certa; texto uns 2 mm mais para fora (medir de perto)
+- 228 (232) curta: certa; texto 2 mm mais para fora (medido; não conto como erro)
 - 229 (233) abertura, Tema VII artigo 1: certa; última linha falhada, do scan
 - 230 (234): certa; última linha falhada, do scan
 - 231 (235): certa
@@ -308,5 +308,5 @@ scan; não conto.
 - 245 (249): certa
 - 246 (250): certa; últimas linhas falhadas, do scan
 - 247 (251): certa
-- 248 (252) curta: texto inteiro; **o texto está uns 7 a 8 mm mais baixo que em todas as outras** (medir de perto)
-- 249 (253) bibliografia: texto inteiro; **mais baixa do que devia, como a 248** (medir de perto)
+- 248 (252) curta: texto inteiro; **ERRO 1: 7 mm mais baixa que as outras (medido; no scan está 2 mm mais alta)**
+- 249 (253) bibliografia: texto inteiro; **ERRO 1: desceu junto com a 248**
