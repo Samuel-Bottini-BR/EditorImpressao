@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Práticas de oratória</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Práticas de oratória</h1>
+<p>Revisão de 31/12/2026 de "Práticas de oratória" (Mário Ferreira dos Santos), 229 páginas.
+Grupo do livro: <strong>xerox em preto puro, 300 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio.</strong> É o mesmo grupo de "Psicologia" e "O homem perante o infinito", com mais pontos por polegada.
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (42 páginas cortadas à mão), Preto e branco e "Margens iguais", com o texto "onde estava na página". Nenhum texto se perdeu; um número de caderno não saiu.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores,</strong> e copiei os dois PDFs para o rascunho.</li>
+<li><strong>Folha de contato do original e do editado:</strong> a ordem, as páginas em branco, as aberturas.</li>
+<li><strong>A regra de ligar as páginas:</strong> a página N do PDF vem da folha (N + 2) dividido por 2, sem o resto; lado esquerdo se N é par, direito se é ímpar. O número impresso é sempre N + 2.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 229 e escrevi as linhas em grupos.</li>
+<li><strong>Medi</strong> tamanho, altura, lado, páginas repetidas e tinta que não chegou ao PDF.</li>
+<li><strong>As 42 cortadas à mão, outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>).</li>
+<li><strong>Medi de novo, agora no papel do PDF</strong> (<code>lugar_no_papel.py</code>), e corrigi as linhas que a primeira medida tinha deixado erradas (p. 1, 9, 13, 61, 103, 135, 147, 186, 187, 193, 210).</li>
+<li><strong>Só depois de olhar tudo</strong> li o registro, o diário de quem editou e o projeto guardado. Li também no programa a conta das margens (<code>core/margens_scantailor.py</code>).</li>
+<li><strong>Montei nove prints</strong> (<code>prints_praticas_oratoria.py</code>), abri todos, e refiz três em que o número da medida cobria letras.</li>
+</ol>
+<p><strong>Tempo:</strong> começo à 01:02 pelo relógio do computador; as 229 páginas e os prints prontos à 01:27; o relatório, logo depois (a hora do fim está no ONDE-PAREI). Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>deslocamento.py</code> deu alarme falso.</strong> Ele compara a página com o scan, e o papel anda de uma foto para outra. Disse que as p. 186 e 210 estavam mais altas; no papel do PDF, estão certas. Também exagerou as aberturas (p. 13, 61, 103, 193).</li>
+<li><strong><code>lugar_no_papel.py</code> (novo) resolveu:</strong> mede, no PDF pronto, onde o texto começa e acaba em cada página, e compara com o meio do livro. Achou as nove páginas perto da dobra (p. 82, 94, 98, 205, 212, 222, 224, 226, 228).</li>
+<li><strong><code>texto_perto_da_dobra.py</code> (novo)</strong> mostrou por que elas estão ali: no scan o texto já ficava de 1,1 a 1,6 cm da linha da divisão.</li>
+<li><strong><code>pes_dos_cadernos.py</code> (novo)</strong> junta numa imagem o pé das páginas em que começa caderno. O "6" da p. 79 está junto da dobra, e não no pé: olhe os dois lugares.</li>
+<li><strong><code>ponto_do_vidro.py</code> (novo)</strong> contou o pontinho preto do alto: 88 das 114 páginas pares.</li>
+<li><strong><code>o_que_sumiu.py</code> demorou</strong> e foi cortado na primeira vez; deixe rodar em segundo plano enquanto olha as páginas.</li>
+<li><strong><code>perda_junto_do_texto.py</code> e <code>paginas_repetidas.py</code>:</strong> nada de verdade, e estava certo.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Texto perto demais da dobra em páginas cortadas à mão</strong> (p. 82, 94, 98, 205, 212, 222, 224, 226, 228). Com o texto "onde estava na página", o que no scan já estava perto da dobra continua perto.</li>
+<li><strong>Um carimbo no pé e a mancha do canto do scan contam como texto</strong> e empurram a página para cima e para o lado (p. 99).</li>
+<li><strong>Página de linhas curtas vai para o lado,</strong> e não só para cima ou para baixo (p. 196).</li>
+<li><strong>Resto da borda do scanner no alto</strong> (p. 3, 54, 76, 79, 174, 188).</li>
+<li><strong>O pontinho do vidro:</strong> a mesma sujeira no mesmo lugar em 88 páginas. O "limpar pontinhos" estava desligado.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Texto mais alto em aberturas</strong> (p. 9, 13, 61, 103, 135, 147, 193), aqui de 3 a 6 mm.</li>
+<li><strong>Página em branco de outro tamanho</strong> (p. 2 e 8), aqui mais baixas, e não mais estreitas.</li>
+<li><strong>O número do caderno que some</strong> (p. 79).</li>
+<li><strong>Sujeirinha solta que tira o texto do lugar</strong> (p. 84).</li>
+<li><strong>Duas páginas de frente em alturas diferentes</strong> (p. 98 e 99, 9 mm).</li>
+<li><strong>O corte tira toda a sombra da dobra,</strong> e o endireitar acerta.</li>
+<li><strong>Folha com degrau no scan</strong> (p. 220) e letra falhada (p. 114, 130, 142).</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> folha fotografada duas vezes; texto mais baixo nas páginas curtas (quem editou acertou à mão); título, cabeçalho ou número de página sumido; risco da lombada; livro inteiro fora do lugar.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> põe no meio do corte o que achou na página, e o texto muda de lugar conforme o que há nela (p. 13, 84, 99, 196).</li>
+<li><strong>O programa:</strong> deixa página em branco de outro tamanho (p. 2 e 8).</li>
+<li><strong>Quem editou:</strong> acertou à mão as páginas curtas e várias aberturas, mas deixou sete aberturas no automático (p. 9, 13, 61, 103, 135, 147, 193).</li>
+<li><strong>Quem editou:</strong> anotou a altura das páginas e não o lado (p. 94 e 205).</li>
+<li><strong>Quem editou:</strong> disse que sobrava um risco na p. 114, e não sobra; e não viu o das p. 3, 76, 79, 174 e 188.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Comece a medir pelo papel do PDF</strong> (<code>lugar_no_papel.py</code>). A medida contra o scan só serve para desconfiar.</li>
+<li><strong>Olhe o branco do lado da dobra,</strong> além da altura. Não achei essa medida nas notas anteriores que li; pode haver o mesmo nos livros já revistos que tiveram muitas páginas cortadas à mão.</li>
+<li><strong>Compare as aberturas entre si:</strong> as cortadas à mão contra as do automático.</li>
+<li><strong>Olhe o alto de todas as páginas de perto:</strong> o risco da borda é bem fino.</li>
+<li><strong>O número do caderno pode estar junto da dobra,</strong> e não no pé (p. 79).</li>
+<li><strong>O aviso <code>corte_deixou_tinta_fora</code> apareceu em 45 páginas,</strong> e nenhuma perdeu texto: era sombra e sujeira.</li>
+<li><strong>No print, ponha o número da medida no branco,</strong> nunca em cima do texto, e tire o número da medida de verdade, não do desenho da seta.</li>
+<li><strong>Erros de impressão do próprio livro:</strong> "O ccipúcio" (p. 199), "ti(ra)nia" separado (p. 124), "da mas-" emendado (p. 29).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim: "Livros aconselháveis" (p. 228) e o colofão (p. 229). É volume único.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Depois de cortar à mão, medir também o branco do lado da dobra, e não só a altura.</li>
+<li>Em livro com o mesmo pontinho em quase todas as páginas, comparar uma página com o "limpar pontinhos" ligado.</li>
+<li>Página com carimbo no pé: olhar a página de frente antes de deixar no automático.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linha MFS-068), o diário de quem editou e o projeto guardado, lidos depois de olhar as páginas.</li>
+<li><code>core/corte_pelo_conteudo.py</code> e <code>core/margens_scantailor.py</code>, lidos só no começo.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 01:29</p>
+</body>
+</html>
