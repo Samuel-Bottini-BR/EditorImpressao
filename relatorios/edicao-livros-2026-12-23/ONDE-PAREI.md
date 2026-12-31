@@ -59,7 +59,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 4. [x] Volume II.
 5. [x] Volume III.
 6. [x] Ontologia e cosmologia: feito e guardado, **não gravado** (pergunta 5).
-7. [ ] Pitágoras e o tema do número.
+7. [x] Pitágoras e o tema do número: feito e guardado, **não gravado** (pergunta 6).
 8. [ ] As notas para a skill, versão 6.
 9. [ ] A entrega.
 
@@ -143,6 +143,24 @@ O recado à gerente a cada livro gravado não pôde ser mandado: a ferramenta de
 - [x] (g) Conferido o da letra em cinza: 255 páginas, todas com 16,3 x 21,5 cm, sem cor; número impresso = página do PDF + 4 em todas; as 7 folhas de contato e os mosaicos dos avisos abertos: todo o texto presente. As páginas
   82 e 201 do PDF não têm cabeçalho no original também. Lado a lado, de perto: `prints/ontologia-letra-pergunta-1` a `-3`.
 - [ ] (h) **Não gravado:** a D-1199 e o recado da gerente mandam guardar e perguntar quando o livro precisa da letra em cinza em página de texto. - [x] (i) Diário escrito.
+
+#### Item 7, Pitágoras e o tema do número (MFS-067): os passos. NÃO GRAVADO, à espera do Samuel (pergunta 6)
+
+- [x] (a) Olhei as 120 folhas em folha de contato e a numeração. IBRASA, 2000; obra em um volume; completo, até a p. 240 (a lista das obras do autor), como diz o sumário. Nenhuma folha repetida. As folhas 119 e 120
+  (p. 106 a 109) estavam no fim do arquivo: foram para depois da folha 52. Folha 1 = contracapa, lombada e capa, em cores; folhas 2 e 118 trazem as orelhas.
+- [x] (b) Filtros comparados de perto nas páginas 18, 33, 60, 106, 120 e 237 (nota de rodapé, título, canto escuro da lombada): Preto e branco nas forças 35, 50 e 65, o "Sauvola" e o "Fox" do ScanTailor, Melhorar e Mágico pro com e
+  sem a luz igualada, e a letra em cinza com e sem a luz. O scan tem 100 pontos por polegada: o Preto e branco quebra a letra, o Fox quase a apaga, o Melhorar e o Mágico pro perdem traços. Só a letra em cinza fica tão legível quanto
+  a foto; o "Original" também, mais claro e com a sombra.
+- [x] (c) Automático no livro todo: Dividir (ScanTailor), com "A 1ª folha é a capa aberta"; Endireitar; Preto e branco; Margens iguais 10/5/10/5. "Achar a página dentro da borda preta" desligada. Sem cadernos. Depois, todas as
+  páginas marcadas como "gravura ou foto", "Gravuras em tons de cinza" e "Igualar a luz da página". **Antes de abrir:** 7 folhas (8, 9, 12, 28, 29, 33 e 39) dizem ter 41 cm de largura e as outras 29,5, com os mesmos pontos; fiz
+  uma cópia com o tamanho igual (`tamanho_declarado.py`), as imagens iguais byte por byte. O original não mudou.
+- [x] (d) Os três jeitos de cortar: o de sempre (com a borda preta em "cortar fora") comeu o começo e o fim das linhas (p. impressas 62 e 63, `prints/pitagoras-corte-come-linhas.png`); sem corte não perde nada, mas ficam a sombra da
+  lombada e a faixa preta do scanner em todas (visto nas fotos da ferramenta Cortar, sem fazer o PDF); seguindo o conteúdo não perdeu texto, com sombra na beirada de 222 das 240 páginas. Por isso cortei à mão o livro inteiro, pela foto
+  da tela, olhando os alvos de todas as páginas.
+- [x] (e) Avisos do "Para revisar": cor (1 e 240, a capa e a contracapa: filtro Original, comparado com o Melhorar e o Mágico pro, que lavam o rosto e fecham a letra), "em branco" (8, 10 e 58: "Deixar em branco"), ângulo (49 páginas, olhadas depois do corte à mão: retas) e qualidade baixa (todas, é a foto). A janela "Antes de processar" não abriu, porque toda página já tinha sido mexida à mão. Nada tirado: 240 páginas, número par.
+- [x] (f) PDF inteiro processado: `pdfs\pitagoras-tamanho-igual-cinza.pdf`.
+- [x] (g) Conferido: 240 páginas, todas de 15,5 x 21,6 cm; número impresso = página do PDF + 2; capa e contracapa em cor, o resto em cinza; pontos 100 -> 300; as 7 folhas de contato, os 12 mosaicos do que faltou (só a página vizinha e o fundo preto), os números das beiradas e as 8 páginas que a medida disse ter letra cortada, abertos: nenhuma letra perdida. Fica uma tira cinza-clara do lado da lombada em muitas páginas; a mais escura é a 60. Lado a lado, de perto: `prints/legibilidade-pitagoras-tamanho-igual-1` a `-6`.
+- [ ] (h) **Não gravado:** a letra em cinza em página de texto espera a resposta do Samuel (D-1199 e o recado da gerente). - [x] (i) Diário escrito.
 
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
 
@@ -1085,7 +1103,40 @@ cinza, o mesmo que você escolheu hoje para as 30 páginas borradas do Dicionár
 - [2, a beirada da mancha na página 251](prints/ontologia-letra-pergunta-2.png)
 - [3, a página 212 inteira, como sai no PDF](prints/ontologia-letra-pergunta-3.png)
 
+### Pergunta 6 (31/12) — Pitágoras e o tema do número: a letra em cinza ou o Preto e branco
+
+**Do que se trata.** É a escolha do filtro de outro livro do Mário, "Pitágoras e o tema do número" (240 páginas). A foto dele é em tons de cinza e tem poucos pontos: 100 por polegada.
+
+**O que acontece hoje.** Comparei a letra de perto com a foto. No Preto e branco a letra quebra, e a nota de rodapé fica bem mais difícil de ler (print 1). No canto escuro da lombada, a sombra vira preto em cima da letra (print 2).
+Testei outras forças, outros tipos de Preto e branco, o Melhorar e o Mágico pro: em todos some um pedaço da letra. É **efeito da foto fraca**, não defeito do programa. A letra em cinza fica como na foto, um pouco mais escura, e o papel
+sai branco.
+
+**O que é diferente da pergunta 5.** Lá o papel fica com nuvens cinza, por causa da mancha. Aqui o papel fica branco (print 3).
+
+**Situação de agora:** o livro está cortado, conferido e guardado, com o PDF em cinza pronto. **Não gravei** na pasta dos livros para imprimir.
+
+**O que você escolhe:** como este livro vai para a pasta.
+- **1) A letra em cinza** (faixa verde). A letra fica como na foto, mais escura, e o papel, branco. Só no comecinho de algumas linhas, junto da lombada, ela clareia um pouco (print 2). Em muitas páginas fica
+  uma tira cinza-clara ao lado do texto, do lado da lombada (dá para ver no print 3).
+- **2) Original** (faixa azul). A letra fica igual à da foto, mais clara, e a sombra da lombada aparece no papel.
+- **3) Preto e branco** (faixa laranja). O papel fica branco, e a letra sai quebrada.
+- **Só comentário.**
+
+**Sugestão: 1**, porque é a que cumpre a sua regra com o papel branco. O filtro é de cada página: dá para mudar depois. Nada do que já funciona muda.
+
+**Prints:**
+- [1, a nota de rodapé da página 125, dos três jeitos](prints/pitagoras-letra-pergunta-1.png)
+- [2, o canto escuro da página 111](prints/pitagoras-letra-pergunta-2.png)
+- [3, a página 125 inteira, como sai no PDF](prints/pitagoras-letra-pergunta-3.png)
+
 ## Decisões procuradas antes de cada pergunta
+
+### Pergunta 6 (31/12) — Pitágoras e o tema do número: a letra em cinza ou o Preto e branco
+
+Procurei no Livro "legível", "cinza", "resolução", "pontos por polegada", "Original": D-1199, D-1200, D-1181, D-1189.
+
+**Por que ainda não está respondida:** a D-1199 proíbe o texto menos legível, e o Preto e branco faz isso aqui; a D-1200 aceita a letra em cinza, mas só em 30 páginas de outro livro. O recado da gerente manda guardar e perguntar com a foto.
+A pergunta 5 é parecida, mas o livro é outro e o papel sai diferente (lá com nuvens cinza, aqui branco): as respostas podem ser diferentes.
 
 ### Pergunta 5 (31/12) — Ontologia e cosmologia: a letra em cinza ou o Preto e branco
 

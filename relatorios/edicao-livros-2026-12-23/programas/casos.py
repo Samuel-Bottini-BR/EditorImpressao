@@ -2,8 +2,10 @@
 folha e a metade de cada página, e monta os prints.
 Uso: python casos.py <arquivo do livro> <nome> <variante> "<Título do livro>" "<pág. do PDF>:<y0>-<y1>:<o que é>" [...]
      y0 e y1: o pedaço mostrado de perto, em fração da altura da folha do original (0 a 1).
-Só lê os PDFs. Seguro mudar: a frase do caminho."""
+A frase do caminho de cada foto é a CAMINHO; livro com outro filtro ou corte à mão: passe a frase certa na variável CAMINHO do terminal.
+Só lê os PDFs. Seguro mudar: essa frase."""
 import json
+import os
 import subprocess
 import sys
 
@@ -11,6 +13,7 @@ from lugares import RASCUNHO
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+CAMINHO = "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
 arq, nome, var, titulo = sys.argv[1:5]
 mapa = json.loads((RASCUNHO / f"mapas/{nome}-{var}.json").read_text(encoding="utf-8"))
 casos = []
@@ -25,7 +28,7 @@ for i, s in enumerate(sys.argv[5:], 1):
                   "metade": [x[0], 0, x[1], 1], "final": f"pdfs/{nome}-{var}.pdf", "pag_final": int(pag),
                   "onde_orig": f"folha {folha}, à {met}" if met in ("esquerda", "direita") else f"folha {folha}, inteira",
                   "zoom_orig": [x[0] + meio, y0, x[1] - meio, y1],
-                  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"})
+                  "caminho": os.environ.get("CAMINHO", CAMINHO)})
 f = AQUI / f"legib/{nome}.json"
 f.write_text(json.dumps(casos, ensure_ascii=False, indent=1), encoding="utf-8")
 subprocess.run([sys.executable, str(AQUI / "legibilidade.py"), "--casos", str(f)], check=True, cwd=AQUI)

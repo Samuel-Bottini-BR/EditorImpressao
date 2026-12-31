@@ -993,6 +993,103 @@ PDFs com o mesmo nome ao mesmo tempo.</p>
   números de 9 a 252 todos presentes; nenhuma letra perdida (as 8 folhas de "o que faltou" só têm beirada do scan, carimbo, poeira e a trama das
   fotos); nada no registro de erros do programa.</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 06:13</p>
+<h2>31/12 — continuação 5 (agente novo, ordem <code>ORDEM-continuacao5.md</code>, "pode" D-1161)</h2>
+<p>Programa: a cópia única <code>.claude/worktrees/edicao-dos-livros</code>, aberto escondido. Projetos em <code>dados-2\</code>. Nada do programa mudou.</p>
+<h3>Convite à filosofia e à história da filosofia (MFS-012) — gravado, 210 páginas</h3>
+<ul>
+<li><strong>As 4 folhas repetidas são mesmo repetidas</strong> (D-1130, 19): 58, 83, 85 e 94, cada uma aberta ao lado da que repete. Saíram. A numeração impressa não dá salto.</li>
+<li><strong>O programa dividiu duas folhas no meio do texto</strong> (34 e 43), só com o aviso "Lombada incerta". São páginas de esquema, com uma chave comprida em pé: a linha
+  da divisão foi parar em cima da chave. Acertei à mão. Print: <code>prints/convite-divisao-errada.png</code>. <strong>Defeito do programa.</strong> O que avisa melhor é medir a linha
+  da divisão contra o texto (<code>programas/linha_da_divisao.py</code>): ela ficava a 0 mm da letra.</li>
+<li><strong>A metade tirada voltou.</strong> Depois do segundo Automático, a metade direita da folha 110 (página 220 do programa) estava de novo no livro. Tirei outra vez.</li>
+<li><strong>Erro meu:</strong> ao tirar a 220, mandei junto a lista das páginas em branco, e o botão faz e desfaz: as 4 deixaram de ser em branco, e a página 8 do PDF saiu com os
+  riscos do scanner. Vi na folha de contato, marquei de novo e processei de novo. Regra: para tirar de novo, mandar só o que falta.</li>
+<li><strong>A caixa "Páginas mexidas à mão" travou o meu programa de pilotar:</strong> ela abre dentro do clique em "Rodar". O <code>b02_rodar.py</code> agora responde com um relógio à parte.</li>
+<li><strong>Corte:</strong> o "seguindo o conteúdo" venceu (folha única, 15,2 x 20,9 cm). Cortei à mão 5 páginas em que a faixa preta da lombada ou do scanner ficava dentro do corte.
+  No cálculo do corte à mão, o alto da 10 e da 210 passava em cima do cabeçalho: só se vê ampliando o desenho dos alvos. Subi os dois antes de arrastar.</li>
+<li><strong>Do próprio xerox:</strong> nota da p. 61 quase apagada, últimas linhas da 73 e da 76 falhadas. No PDF estão iguais ao original (<code>prints/legibilidade-convite-2.png</code>).</li>
+</ul>
+<h3>Filosofia e história da cultura, volume I (MFS-038 = MFS-039) — gravado, 209 páginas</h3>
+<ul>
+<li><strong>Três folhas repetidas</strong> (7, 25 e 76; as duas últimas dobradas na hora da foto). Ficaram a 8, a 26 e a 77. Print: <code>prints/historia-cultura-1-folhas-repetidas.png</code>.</li>
+<li><strong>Três páginas largas mandavam no livro inteiro:</strong> a folha de rosto com o carimbo, o esquema da p. 49 e a p. 104, com restos do scanner. Por causa delas a folha saía com 15,7 cm e o fio preto da
+  lombada aparecia na beirada de 28 páginas. Cortadas à mão as três, a folha caiu para 14,3 cm e <strong>os 28 fios sumiram sozinhos</strong>. Vale olhar isso primeiro, antes de tirar fio por fio.</li>
+<li><strong>Começo e fim de capítulo saíam 1 cm fora da altura.</strong> O corte à mão, nivelado com as vizinhas, resolveu. Precisa ser feito nas <strong>duas</strong> páginas do par: na primeira volta acertei só a da direita,
+  e aí a da esquerda ficou 1 cm mais baixa. Custou um PDF a mais.</li>
+<li><strong>Erro meu, achado na conferência:</strong> o cálculo do corte à mão tirou a <strong>coluna dos números do índice</strong> (p. 7 do PDF), porque ela fica longe do resto. Eu tinha ampliado só o alto e o pé dos alvos.
+  Quem mostrou foi a folha das páginas cortadas à mão, com o que sumiu em vermelho. Consertei. Regra: em índice, ampliar também a direita.</li>
+<li><strong>Página já cortada à mão não se recalcula:</strong> o programa de apoio toma o corte de antes pela folha inteira. Fiz o <code>reabrir_alvo.py</code> para dizer o corte novo.</li>
+<li><strong>Do próprio xerox:</strong> a p. 113 do PDF tem letras repetidas no meio de cada linha, pela dobra do papel (<code>prints/legibilidade-historia-cultura-1-3.png</code>); fracas: 29, 109, 142 e 202, no começo ou no
+  fim de algumas linhas. No PDF estão iguais ao original.</li>
+<li><strong>O capítulo "A História" (p. 103) repete quase palavra por palavra "O Conceito da História" (p. 15).</strong> É do próprio livro (são aulas taquigrafadas); a numeração corre certa. Não é folha repetida.</li>
+<li>No registro, eu tinha posto "escolha do Samuel" na coluna da escolha; este livro só tem um arquivo (repetido em duas linhas da planilha). Apaguei esse pedaço nas minhas duas linhas, sem tocar nas outras.</li>
+</ul>
+<h3>Filosofia e história da cultura, volume II (MFS-040) — gravado, 201 páginas</h3>
+<ul>
+<li><strong>Folha fotografada duas vezes, cada vez com uma metade estragada</strong> (94 e 95). Fiquei com a esquerda da 95 e a direita da 94. O programa põe as duas na ordem das folhas, e a direita saía antes da
+  esquerda: movi uma, e conferi a ordem do livro inteiro. A 86 é igual à 87 e saiu. Print: <code>prints/historia-cultura-2-folhas-repetidas.png</code>.</li>
+<li><strong>Quem mandava no tamanho da folha eram as páginas em branco.</strong> Acertei à mão as largas (a folha de rosto e a p. 97, com carimbos) e o livro continuou com 15,7 x 23,0 cm. Fui ver o tamanho pronto de
+  cada página (<code>programas/pedidos/q_quem_manda.py</code>): as 11 maiores eram as 11 "em branco". O programa não corta a página marcada "Deixar em branco": ela entra nas "Margens iguais" do tamanho do scan
+  inteiro. Cortadas à mão, do tamanho de uma página de texto (<code>programas/alvo_em_branco.py</code>), a folha caiu para 14,5 x 20,2, os riscos do pé sumiram quase todos, e as páginas em branco deixaram de
+  sair menores que as outras. <strong>Isto resolve de uma vez os dois defeitos das páginas em branco</strong>; fazer logo na primeira volta. O volume I foi gravado antes de eu saber disso (as em branco dele são 1,5 cm mais estreitas).</li>
+<li><strong>O carimbo da p. 97 fica fora do texto, no alto, e deixa a folha 8 mm mais alta</strong> que a do volume I (14,3 x 19,4), onde esse carimbo tinha ficado fora do corte. Aqui deixei inteiro (carimbos ficam).
+  Por causa dele o cabeçalho da 97 sai 1 cm mais baixo que o da 96.</li>
+<li><strong>O cálculo do corte à mão errou o alto ou o pé em 10 páginas</strong> (cabeçalho cortado ao meio em 50, 52, 146, 162 e 195 do programa; a última linha da 35; o fio comprido da 5). Vi ampliando os alvos,
+  e acertei antes de arrastar.</li>
+<li><strong>A metade tirada voltou</strong> (190 do programa) depois do segundo Automático: tirei de novo. Defeito já conhecido.</li>
+<li><strong>Do próprio xerox:</strong> a 11 e a 195 do PDF (p. 15 e 199) saíram torcidas pela dobra do papel, com letras desencontradas no meio e no fim das linhas; a nota da 65 tem letras fracas. Iguais ao original.</li>
+</ul>
+<h3>Filosofia e história da cultura, volume III (MFS-035 = MFS-041) — gravado, 197 páginas</h3>
+<ul>
+<li><strong>A obra acaba no volume III.</strong> A última página fala em "volumes que se seguem", mas são os outros livros da coleção (a lista está na p. 2 do PDF).</li>
+<li><strong>O programa fechou sozinho uma vez</strong> (31/12, 9h55), no clique que desliga o corte na janela do Automático, logo depois de um PDF. O Windows registrou a falha dentro da peça de janelas do
+  programa (<code>Qt6Core.dll</code> 6.11.1, código c0000409); o registro de erros do programa ficou vazio. O projeto estava salvo e nada se perdeu; aberto de novo, o mesmo clique funcionou. Não consegui
+  repetir. Sem print: a janela estava escondida e fechou. <strong>Defeito do programa.</strong> Fiz o <code>retomar_variantes.py</code> para seguir do ponto em que parou.</li>
+<li><strong>As em branco e as largas cortadas antes do primeiro PDF</strong> (o que aprendi no volume II) pouparam uma volta inteira: a folha saiu logo com um tamanho só, 14,2 x 20,2, e bastaram duas voltas de corte à mão.</li>
+<li><strong>Três folhas repetidas</strong> (22, 25 e 38). A 25 é a mais torta das duas. Print: <code>prints/historia-cultura-3-folhas-repetidas.png</code>.</li>
+<li><strong>Faixa preta deitada</strong> no alto de 25, 162 e 170 e no pé da 94 (números do programa): saiu junto com o acerto da altura.</li>
+<li><strong>Do próprio xerox:</strong> a última palavra da p. 140 do PDF ("dias") está falhada; o carimbo da biblioteca fica em cima do número 101 (p. 97), e por isso o cabeçalho dela sai 1 cm mais baixo que o da 96.</li>
+</ul>
+<h3>Ontologia e cosmologia (MFS-062) — pronto e guardado, NÃO gravado (pergunta 5)</h3>
+<ul>
+<li><strong>O livro do papel manchado.</strong> Tons de cinza, 150 pontos, mancha de umidade por baixo do texto em 236 das 253 páginas com letra. Foi o que mais tomou tempo: 5 PDFs inteiros.</li>
+<li><strong>O que comparei na letra</strong> (D-1199), sempre no pedaço pior e contra o scan: páginas 8 (carimbo e título), 101 (borrão no meio do texto), 162 e 256 (beirada da mancha), 216 e 217 (canto escuro da lombada), números do programa.</li>
+<li>Preto e branco: 10 jeitos, com 2 a 5 forças cada, com e sem a luz igualada. Medida da letra (<code>programas/escolher_forca.py</code>, 1,00 = igual ao scan, só os 10% piores pedaços): o melhor, "Fox do ScanTailor", 0,90; "Sauvola do
+    ScanTailor", 0,90. Aumentar a força fecha a letra; diminuir quebra. O negrito fecha em todos.</li>
+<li>Melhorar e Mágico pro com "Igualar a luz da página": papel branco e letra boa no meio, mas somem traços no canto escuro ("No homem", "desejo", o til de "órgãos"). Mexer na régua não muda nada.</li>
+<li>Letra em cinza (página inteira marcada como gravura, "Gravuras em tons de cinza", "Igualar a luz da página"): igual ou melhor que o scan em todas as que abri. O papel fica com nuvens cinza, e na p. 251 a mancha quase não clareia.</li>
+<li><strong>Como se faz pela janela:</strong> Marcar, retângulo "gravura ou foto" de canto a canto e "usar em todas"; no painel do filtro as duas caixinhas e "todas". Depois, marcar de novo as páginas em branco. O PDF fica grande: 369 MB, contra 15 MB.</li>
+<li><strong>A borda preta estraga este tipo de livro.</strong> "Achar a página dentro da borda preta" em "cortar fora" tomou a sombra cinza da lombada por borda e comeu o fim das linhas em mais de 60 páginas. Nos três volumes da História da cultura (preto
+  e branco puro, borda preta de verdade) ela tinha ajudado. Desligada, o livro ficou certo. <strong>Defeito do programa:</strong> <code>prints/defeito-borda-preta-come-fim-da-linha.png</code> (Automático, Cortar, borda preta "cortar fora", corte seguindo o conteúdo).</li>
+<li><strong>O corte de sempre tirou o texto inteiro</strong> das páginas 91 e 127 (o fim de capítulo com 9 linhas e o resto manchado), e a última letra das linhas da 219. O aviso é só "Corte deixou algo de fora". Esse PDF tinha a borda preta ligada: não separei quanto
+  é do corte e quanto é da borda. <strong>Defeito do programa:</strong> <code>prints/defeito-corte-de-sempre-come-o-texto.png</code> e <code>prints/defeito-corte-come-fim-da-linha.png</code>.</li>
+<li><strong>O Preto e branco de fábrica cobre palavras com blocos pretos</strong> onde a mancha é escura, sem aviso. <strong>Defeito do programa:</strong> <code>prints/defeito-preto-cobre-palavras.png</code> (Automático, Limpar, Preto e branco, força 50).</li>
+<li><strong>O "Jeito do preto e branco" não faz nada em página sem marcação</strong>, e o programa não avisa: troquei o jeito e a página saiu igual, até eu marcar a letra. <strong>Defeito do programa</strong>, sem print (as duas imagens saem iguais).</li>
+<li><strong>Rodar o Automático só com "Cortar" desligou as Margens iguais.</strong> Rodei as margens de novo. Não sei se é o esperado.</li>
+<li><strong>Erro meu:</strong> depois de um PDF, o programa voltou para o último livro aberto, a História da cultura III, e o Automático rodou nele (11:02 a 11:08). Desfiz e conferi: 33 páginas iguais ponto por ponto; o PDF gravado não foi tocado. Regra: conferir o nome
+  do livro aberto antes de cada Automático.</li>
+<li><strong>Do próprio livro:</strong> carimbos nas páginas 2, 3, 8 e 100 do programa (na 100, em cima do texto: cobrem "Os con" e parte de um título); risco de caneta ou rasgo nas páginas 158, 160 a 162, 247, 251 e 253 do PDF; a p. 199 do PDF traz o número "203 203".</li>
+</ul>
+<h3>Pitágoras e o tema do número (MFS-067) — pronto e guardado, NÃO gravado (pergunta 6)</h3>
+<ul>
+<li><strong>O livro da foto fraca.</strong> IBRASA, 2000; tons de cinza, 100 pontos por polegada, 120 folhas de duas páginas. 240 páginas no PDF, folha de 15,5 x 21,6 cm; número impresso = página do PDF + 2.</li>
+<li><strong>O que comparei na letra</strong> (D-1199), no pedaço pior e contra a foto: páginas 18, 33, 60, 106, 120 e 237 do programa (nota de rodapé, título, canto escuro da lombada, a orelha).</li>
+<li>Preto e branco: a letra quebra em 35, 50 e 65; o "Fox" quase a apaga. Melhorar e Mágico pro perdem traços finos.</li>
+<li>"Original": guarda a letra, mais clara, com a sombra da lombada no papel.</li>
+<li>Letra em cinza com "Igualar a luz da página": guarda a letra, um pouco mais escura, e o papel sai branco. Na p. 111 impressa ela clareia um pouco o começo das linhas junto da lombada.</li>
+<li>Prints: <code>prints/pitagoras-letra-pergunta-1.png</code>, <code>-2.png</code> e <code>-3.png</code>.</li>
+<li><strong>Folhas fora do lugar no arquivo:</strong> a 119 e a 120 (p. 106 a 109) estavam no fim. Movidas para depois da folha 52; ordem conferida pelo número impresso, no livro inteiro.</li>
+<li><strong>Sete folhas dizem ser maiores do que são</strong> (8, 9, 12, 28, 29, 33 e 39: 41 cm de largura contra 29,5, com os mesmos pontos). Nas "Margens iguais" elas aumentariam a folha do livro inteiro. Fiz uma cópia do arquivo com o tamanho
+  igual, as imagens iguais byte por byte (<code>programas/tamanho_declarado.py</code>), e refiz o projeto. <strong>Defeito do programa:</strong> só há o aviso "tamanho diferente".</li>
+<li><strong>A borda preta em "cortar fora" comeu o começo e o fim das linhas</strong> (p. impressas 62 e 63), como na Ontologia. <strong>Defeito do programa:</strong> <code>prints/pitagoras-corte-come-linhas.png</code> (Automático, Cortar, corte de sempre, borda preta "cortar fora").</li>
+<li><strong>O corte seguindo o conteúdo guardou o texto, mas deixou sombra na beirada de 222 das 240 páginas.</strong> Cortei o livro inteiro à mão, com a mesma caixa para todas as páginas de texto, pela foto da tela, e olhei os alvos dos quatro lados
+  antes de arrastar. São cerca de 12 segundos por página: 45 minutos para o livro.</li>
+<li><strong>Capa aberta:</strong> contracapa, lombada e capa numa folha só. "A 1ª folha é a capa aberta" pôs a capa na página 1 e a contracapa na última. As duas ficaram no filtro Original, em cor, cortadas à mão pela beirada do papel: são elas que mandam no tamanho da folha.</li>
+<li><strong>O computador entrou em suspensão</strong> (31/12, 14h25 a 14h40), o disco externo saiu junto e o programa caiu. Ao acordar, o disco e os projetos estavam inteiros.</li>
+</ul>
+<h3>A letra dos quatro livros gravados, conferida pela regra nova (D-1199)</h3>
+<p>Medi o borrão em todas as páginas dos quatro PDFs (<code>borrados.py</code>) e comparei de perto o pior pedaço de cada um com o scan: Convite 209 e 6, História da cultura I 37 e 123, II 123 e 65, III 84 e 148. A letra é igual à do scan: esses scans já
+são preto e branco puro. Print: <code>prints/letra-dos-quatro-gravados.png</code>.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 16:09</p>
 </body>
 </html>

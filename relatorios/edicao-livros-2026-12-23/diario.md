@@ -1024,3 +1024,25 @@ Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondid
 - **Erro meu:** depois de um PDF, o programa voltou para o último livro aberto, a História da cultura III, e o Automático rodou nele (11:02 a 11:08). Desfiz e conferi: 33 páginas iguais ponto por ponto; o PDF gravado não foi tocado. Regra: conferir o nome
   do livro aberto antes de cada Automático.
 - **Do próprio livro:** carimbos nas páginas 2, 3, 8 e 100 do programa (na 100, em cima do texto: cobrem "Os con" e parte de um título); risco de caneta ou rasgo nas páginas 158, 160 a 162, 247, 251 e 253 do PDF; a p. 199 do PDF traz o número "203 203".
+
+### Pitágoras e o tema do número (MFS-067) — pronto e guardado, NÃO gravado (pergunta 6)
+
+- **O livro da foto fraca.** IBRASA, 2000; tons de cinza, 100 pontos por polegada, 120 folhas de duas páginas. 240 páginas no PDF, folha de 15,5 x 21,6 cm; número impresso = página do PDF + 2.
+- **O que comparei na letra** (D-1199), no pedaço pior e contra a foto: páginas 18, 33, 60, 106, 120 e 237 do programa (nota de rodapé, título, canto escuro da lombada, a orelha).
+  - Preto e branco: a letra quebra em 35, 50 e 65; o "Fox" quase a apaga. Melhorar e Mágico pro perdem traços finos.
+  - "Original": guarda a letra, mais clara, com a sombra da lombada no papel.
+  - Letra em cinza com "Igualar a luz da página": guarda a letra, um pouco mais escura, e o papel sai branco. Na p. 111 impressa ela clareia um pouco o começo das linhas junto da lombada.
+  - Prints: `prints/pitagoras-letra-pergunta-1.png`, `-2.png` e `-3.png`.
+- **Folhas fora do lugar no arquivo:** a 119 e a 120 (p. 106 a 109) estavam no fim. Movidas para depois da folha 52; ordem conferida pelo número impresso, no livro inteiro.
+- **Sete folhas dizem ser maiores do que são** (8, 9, 12, 28, 29, 33 e 39: 41 cm de largura contra 29,5, com os mesmos pontos). Nas "Margens iguais" elas aumentariam a folha do livro inteiro. Fiz uma cópia do arquivo com o tamanho
+  igual, as imagens iguais byte por byte (`programas/tamanho_declarado.py`), e refiz o projeto. **Defeito do programa:** só há o aviso "tamanho diferente".
+- **A borda preta em "cortar fora" comeu o começo e o fim das linhas** (p. impressas 62 e 63), como na Ontologia. **Defeito do programa:** `prints/pitagoras-corte-come-linhas.png` (Automático, Cortar, corte de sempre, borda preta "cortar fora").
+- **O corte seguindo o conteúdo guardou o texto, mas deixou sombra na beirada de 222 das 240 páginas.** Cortei o livro inteiro à mão, com a mesma caixa para todas as páginas de texto, pela foto da tela, e olhei os alvos dos quatro lados
+  antes de arrastar. São cerca de 12 segundos por página: 45 minutos para o livro.
+- **Capa aberta:** contracapa, lombada e capa numa folha só. "A 1ª folha é a capa aberta" pôs a capa na página 1 e a contracapa na última. As duas ficaram no filtro Original, em cor, cortadas à mão pela beirada do papel: são elas que mandam no tamanho da folha.
+- **O computador entrou em suspensão** (31/12, 14h25 a 14h40), o disco externo saiu junto e o programa caiu. Ao acordar, o disco e os projetos estavam inteiros.
+
+### A letra dos quatro livros gravados, conferida pela regra nova (D-1199)
+
+Medi o borrão em todas as páginas dos quatro PDFs (`borrados.py`) e comparei de perto o pior pedaço de cada um com o scan: Convite 209 e 6, História da cultura I 37 e 123, II 123 e 65, III 84 e 148. A letra é igual à do scan: esses scans já
+são preto e branco puro. Print: `prints/letra-dos-quatro-gravados.png`.

@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "pitagoras-tamanho-igual-1",
+  "livro": "Pitágoras e o tema do número",
+  "oque": "o texto do prefácio",
+  "orig": "livros/pitagoras-tamanho-igual.pdf",
+  "pag_orig": 7,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/pitagoras-tamanho-igual-cinza.pdf",
+  "pag_final": 12,
+  "onde_orig": "folha 7, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.1,
+   0.48,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, letra em cinza (gravuras em tons de cinza) com a luz igualada, Margens iguais"
+ },
+ {
+  "nome": "pitagoras-tamanho-igual-2",
+  "livro": "Pitágoras e o tema do número",
+  "oque": "as notas de rodapé, a letra menor",
+  "orig": "livros/pitagoras-tamanho-igual.pdf",
+  "pag_orig": 15,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pitagoras-tamanho-igual-cinza.pdf",
+  "pag_final": 29,
+  "onde_orig": "folha 15, à direita",
+  "zoom_orig": [
+   0.52,
+   0.72,
+   0.98,
+   0.92
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, letra em cinza (gravuras em tons de cinza) com a luz igualada, Margens iguais"
+ },
+ {
+  "nome": "pitagoras-tamanho-igual-3",
+  "livro": "Pitágoras e o tema do número",
+  "oque": "o começo das linhas na sombra da lombada",
+  "orig": "livros/pitagoras-tamanho-igual.pdf",
+  "pag_orig": 31,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pitagoras-tamanho-igual-cinza.pdf",
+  "pag_final": 61,
+  "onde_orig": "folha 31, à direita",
+  "zoom_orig": [
+   0.52,
+   0.55,
+   0.98,
+   0.8
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, letra em cinza (gravuras em tons de cinza) com a luz igualada, Margens iguais"
+ },
+ {
+  "nome": "pitagoras-tamanho-igual-4",
+  "livro": "Pitágoras e o tema do número",
+  "oque": "notas de rodapé compridas",
+  "orig": "livros/pitagoras-tamanho-igual.pdf",
+  "pag_orig": 119,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/pitagoras-tamanho-igual-cinza.pdf",
+  "pag_final": 104,
+  "onde_orig": "folha 119, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.55,
+   0.48,
+   0.85
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, letra em cinza (gravuras em tons de cinza) com a luz igualada, Margens iguais"
+ },
+ {
+  "nome": "pitagoras-tamanho-igual-5",
+  "livro": "Pitágoras e o tema do número",
+  "oque": "um quadro com chave",
+  "orig": "livros/pitagoras-tamanho-igual.pdf",
+  "pag_orig": 58,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pitagoras-tamanho-igual-cinza.pdf",
+  "pag_final": 119,
+  "onde_orig": "folha 58, à direita",
+  "zoom_orig": [
+   0.52,
+   0.35,
+   0.98,
+   0.6
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, letra em cinza (gravuras em tons de cinza) com a luz igualada, Margens iguais"
+ },
+ {
+  "nome": "pitagoras-tamanho-igual-6",
+  "livro": "Pitágoras e o tema do número",
+  "oque": "os versos",
+  "orig": "livros/pitagoras-tamanho-igual.pdf",
+  "pag_orig": 115,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pitagoras-tamanho-igual-cinza.pdf",
+  "pag_final": 233,
+  "onde_orig": "folha 115, à direita",
+  "zoom_orig": [
+   0.52,
+   0.1,
+   0.98,
+   0.35
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, letra em cinza (gravuras em tons de cinza) com a luz igualada, Margens iguais"
+ }
+]
