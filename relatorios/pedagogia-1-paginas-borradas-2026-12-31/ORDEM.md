@@ -50,7 +50,7 @@ ferramenta Margens (D-1158); o que já é do exemplar (rasgo da p. 195, fita e r
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/diario.pdf`
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/` — as 30 páginas ao lado do original
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/` — os programas que pilotam a janela e conferem as páginas
-- `novo:saida_teste/` — o rascunho (fora do git)
+- `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/_tmp/` — o rascunho (fora do git)
 
 ## Não pode mexer
 1. **O programa.** Nenhuma linha dele, e nada na cópia única.
@@ -164,4 +164,4 @@ Curta: a gerente abre as imagens das 30 páginas. Depois, um revisor olha o livr
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; o livro gravado e no registro; "Perguntas para o
 Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `pedagogia-1-paginas-borradas-2026-12-31`.
 
-**Pode:** 31/12/2026 — D-1200 — texto 25dd0bd42f52 — selo b738403e514e
+**Pode:** 31/12/2026 — D-1200 — texto 4ede1cef27fb — selo cc685d53b92a
