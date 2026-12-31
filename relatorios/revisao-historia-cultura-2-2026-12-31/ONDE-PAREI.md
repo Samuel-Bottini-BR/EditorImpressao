@@ -154,7 +154,7 @@ Não se aplica: nada do processamento mudou.
 
 - `150d1419` começo; `609c7a3f` p. 1 a 50; `35b7ad3a` p. 51 a 100; `e8d9ae0c` p. 101 a 150; `c09e60c2` p. 151 a 201; `da895ee1` medidas e prints (item 1)
 - `eae61d46` as notas (item 2)
-- o do item 3 é o que traz este texto
+- `b89c5604` o relatório (item 3), e o commit seguinte, que só põe este número aqui
 
 ## As páginas, uma linha cada
 
