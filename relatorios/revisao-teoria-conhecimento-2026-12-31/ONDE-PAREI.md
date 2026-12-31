@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1: páginas 1 a 100 olhadas, de 259.
+EM ANDAMENTO. Item 1: páginas 1 a 150 olhadas, de 259.
 
 ## Plano (copiado da ordem)
 
@@ -164,3 +164,53 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 98 (100): certa; pontinhos do scan
 - p. 99 (101): certa; número falhado no scan; o esquema de três colunas inteiro; 3,5 mm para o lado de fora
 - p. 100 (102): página um pouco mais curta, certa; endireitada; pontinhos do scan
+- p. 101 (103): abertura "Fenomenismo, Idealismo crítico...", certa
+- p. 102 (104): certa; pontinhos do scan
+- p. 103 (105): certa; número falhado no scan; endireitada
+- p. 104 (106): página curta, certa; pontinhos do scan
+- p. 105 (107): "PARTE ANALÍTICA", certa
+- p. 106 (108): em branco, **menor que as outras**
+- p. 107 (109): abertura "Tema V, Cepticismo grego", certa
+- p. 108 (110): certa; pontinho do scan na margem
+- p. 109 (111): certa; endireitada; pontinho do scan sob o cabeçalho
+- p. 110 (112): certa; os três asteriscos inteiros
+- p. 111 (113): certa; pontinho do scan sob o cabeçalho
+- p. 112 (114): página curta, certa; endireitada; pontinhos do scan
+- p. 113 (115): abertura "Do probabilismo e do cepticismo gregos", certa; pontinhos do scan
+- p. 114 (116): certa; letra um pouco falhada no scan
+- p. 115 (117): certa; 4 mm para o lado de fora
+- p. 116 (118): certa; pontinhos do scan
+- p. 117 (119): certa; letrinhas falhadas do scan
+- p. 118 (120): certa; nota comprida do pé inteira; letrinhas falhadas do scan
+- p. 119 (121): certa; número falhado no scan
+- p. 120 (122): certa; pontinhos do scan
+- p. 121 (123): página curta, certa; endireitada
+- p. 122 (124): em branco, **menor que as outras**
+- p. 123 (125): abertura "Do pitagorismo a Platão", certa
+- p. 124 (126): certa; endireitada; pontinhos do scan
+- p. 125 (127): certa; os três asteriscos inteiros
+- p. 126 (128): certa; pontinhos do scan
+- p. 127 (129): certa; nota do pé inteira
+- p. 128 (130): texto inteiro; número e letras falhados no scan na metade de cima; nota do pé inteira
+- p. 129 (131): texto inteiro; número e começo de umas linhas falhados no scan
+- p. 130 (132): certa; o quadro "Positivo, Opositivo" inteiro; número falhado no scan
+- p. 131 (133): certa; nota do pé inteira; número falhado no scan
+- p. 132 (134): texto inteiro; número e letrinhas falhados no scan
+- p. 133 (135): texto inteiro; número e letras falhados no scan; 3 mm para o lado de fora
+- p. 134 (136): certa; endireitada; pontinhos do scan
+- p. 135 (137): texto inteiro; número e fim de quase todas as linhas falhados no scan
+- p. 136 (138): página um pouco mais curta, certa; número e letrinhas falhados no scan
+- p. 137 (139): abertura "O realismo aristotélico", certa; endireitada; fim de linhas falhado no scan
+- p. 138 (140): certa; bem torta no scan, endireitada
+- p. 139 (141): certa; número falhado no scan; nota do pé inteira
+- p. 140 (142): página curta, certa; número falhado e pontinhos do scan
+- p. 141 (143): abertura "A polêmica das universais", certa; endireitada; "TEMA V" e começo de linhas falhados no scan
+- p. 142 (144): certa; nota do pé inteira
+- p. 143 (145): certa; notas do pé inteiras; o risco da beirada direita do scan não veio; 4 mm para o lado da dobra
+- p. 144 (146): certa; número falhado no scan
+- p. 145 (147): certa; começo de linhas falhado no scan; nota do pé inteira
+- p. 146 (148): certa; pontinhos do scan
+- p. 147 (149): certa; letrinhas falhadas do scan
+- p. 148 (150): página curta, certa; pontinhos do scan
+- p. 149 (151): abertura "O realismo moderado de Tomás de Aquino", certa; bem torta no scan, endireitada; pontinhos do scan
+- p. 150 (152): texto inteiro; **6 mm para o lado de fora**; os restos da sombra da dobra não vieram
