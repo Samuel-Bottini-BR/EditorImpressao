@@ -143,8 +143,12 @@ def cmd_auto(nome: str, etapas: str, *opcoes: str) -> int:
         mostrar("b06 (borda preta, cortar fora)", pedido(P / "b06_borda_cortar.py", 60))
     for o in opcoes:                     # --luz=80: "Igualar a luz da página" + a "Força do preto" (livro com mancha de umidade)
         if o.startswith("--luz="):
-            guarda(luz=True, forca_livro=int(o.split("=", 1)[1]))
+            guarda(luz=True, forca_livro=int(o.split("=", 1)[1]), jeito_pb=None)
             mostrar("b07 (igualar a luz e a força)", pedido(P / "b07_luz.py", 60))
+        if o.startswith("--jeito="):          # --jeito=st_sauvola:60 (o código do jeito e a força; precisa da marcação de letra)
+            cod, f = o.split("=", 1)[1].split(":")
+            guarda(luz=False, forca_livro=int(f), jeito_pb=cod)
+            mostrar("b07 (jeito do preto e branco e a força)", pedido(P / "b07_luz.py", 60))
     antes = comecar_rodada()
     r = pedido(P / "b02_rodar.py", 1800)
     mostrar("b02 (Rodar)", r)
