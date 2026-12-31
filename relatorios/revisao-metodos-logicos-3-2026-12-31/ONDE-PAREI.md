@@ -14,13 +14,13 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1 feito (247 páginas olhadas, 14 prints abertos). Falta o item 2 (notas) e o 3 (relatório).
+EM ANDAMENTO. Item 1 feito (247 páginas olhadas, 14 prints abertos). Item 2 feito (notas). Falta o 3 (relatório).
 
 ## Plano (copiado da ordem)
 
 1. [x] Olhar as 247 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
    de fora. Commit a cada 50 páginas.
-2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+2. [x] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [ ] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## As páginas, uma linha cada
@@ -112,7 +112,7 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 83 (impressa 87): certa; texto 3 mm mais para a esquerda que nas outras
 - 84 (impressa 88): certa
 - 85 (impressa 89): certa; texto 3 mm mais para a direita que nas outras
-- 86 (impressa 90): certa; folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan; o lugar para o lado vem quase todo do scan (5,5 mm do scan e 3,4 da edição); texto 9 mm mais para a esquerda que nas outras
+- 86 (impressa 90): certa; folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan; o lugar para o lado vem mais do scan (5,5 mm do scan e 3,4 da edição); texto 9 mm mais para a esquerda que nas outras
 - 87 (impressa 91): certa; texto 4 mm mais para a esquerda que nas outras
 - 88 (impressa 92): certa; em branco, como no livro
 - 89 (impressa 93): certa

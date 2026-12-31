@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Métodos lógicos e dialécticos, volume III</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Métodos lógicos e dialécticos, volume III</h1>
+<p>Revisão de 31/12/2026 de "Métodos lógicos e dialécticos", volume III (Mário Ferreira dos Santos, 3ª edição, 1963), 247 páginas.
+Grupo do livro: <strong>xerox em preto puro, duas páginas por folha, com a sombra preta da dobra no meio.</strong> É o mesmo grupo dos volumes I e II, de "Páginas várias" e de "Tratado de simbólica".
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (19 páginas à mão), Preto e branco e "Margens iguais". A edição não perdeu nenhum texto, e nenhuma página do livro ficou de fora.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores,</strong> e copiei os dois PDFs para o rascunho.</li>
+<li><strong>Folha de contato do original:</strong> a ordem das páginas, as folhas repetidas, os números impressos. O número impresso é o do PDF mais 4, sem salto, até a 251.</li>
+<li><strong>Liguei cada página do PDF à folha do scan,</strong> descontando as 7 folhas repetidas e a metade em branco da folha 1.</li>
+<li><strong>Medi</strong> o tamanho das páginas, a altura e o lado do texto no papel, e a linha do Dividir contra a sombra da dobra.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 247, com uma linha para cada uma.</li>
+<li><strong>As 19 cortadas à mão outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>).</li>
+<li><strong>As folhas tiradas, cada uma ao lado da que ficou</strong> (<code>folhas_tiradas.py</code>).</li>
+<li><strong>Separei, no texto fora do lugar para o lado, o que veio do scan do que veio do programa</strong> (<code>scan_ou_programa.py</code>).</li>
+<li><strong>Procurei que página fez a folha do livro crescer</strong> (<code>quem_manda_no_tamanho.py</code>), com a medida do próprio programa, numa cópia do projeto.</li>
+<li><strong>Conferi o índice</strong> com os 17 começos de texto. Todos batem.</li>
+<li><strong>O registro e o diário de quem editou ficaram para o fim.</strong> O que ele disse já vinha resumido na ordem.</li>
+<li><strong>Montei catorze prints</strong> (<code>prints_metodos_logicos_3.py</code>) e abri todos na pasta da entrega.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 05:19 pelo relógio do computador; as 247 páginas olhadas às 05:37; os prints prontos às 05:50. A hora do fim está no ONDE-PAREI. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<div style="page-break-before: always"></div>
+
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>lugar_no_papel.py</code> achou o texto fora do lugar para o lado</strong> nas p. 233 a 240 e na 86.</li>
+<li><strong><code>texto_e_dobra.py</code> e <code>linha_da_divisao.py</code> deram falso alarme</strong> nas folhas 46 e 56 (p. 80, 81, 98 e 99) e mediram mal a 125 (p. 234 e 235). Eles procuravam a dobra de 47,5% a 53,5% da largura; aqui ela chega a ficar em 46,8%. Com a faixa de 45,5% a 52,5% e o olho, deu certo.</li>
+<li><strong><code>deslocamento.py</code> não serve para página com pouco texto ou torta:</strong> nas p. 12 e 16 deu número sem sentido; na p. 234 tomou uma mancha do scan por linha.</li>
+<li><strong><code>paginas_repetidas.py</code> deu um falso alarme</strong> (p. 191 e 195). Não há página repetida.</li>
+<li><strong><code>o_que_sumiu.py</code> e <code>perda_junto_do_texto.py</code></strong> só acharam sombra, marcas do canto, pintas e o número da biblioteca na p. 1.</li>
+<li><strong><code>quem_manda_no_tamanho.py</code> é novo.</strong> Ele mostrou que a explicação de quem editou para a folha maior estava errada (p. 2, 32, 4 e 97).</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Páginas em branco que aumentam a folha do livro inteiro</strong> (p. 2 e 32). O programa contou o papel todo delas como se fosse texto. A largura do livro saiu da p. 32 e a altura, da p. 2. Sem as páginas em branco, a folha teria perto de 15,3 por 21,6 centímetros, em vez de 16,3 por 22,9.</li>
+<li><strong>Nenhuma página fora da altura da vizinha.</strong> Nos volumes I e II isso aconteceu. Dedução minha: a folha maior deixou sobra de branco em cima e embaixo, e com a sobra o programa conseguiu pôr cada página na altura dela.</li>
+<li><strong>Cinco folhas seguidas divididas fora da dobra</strong> (p. 232 a 241), onde a sombra da dobra vem falhada.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Folha dividida fora da dobra,</strong> pelo nono livro seguido.</li>
+<li><strong>Página em branco menor que as outras</strong> (p. 162), como nos volumes I e II.</li>
+<li><strong>Texto para o lado que já vem do scan</strong> (p. 86, 112, 158, 164 e 180).</li>
+<li><strong>Guardar a escrita da beirada empurra o texto</strong> (p. 4, cerca de 4 milímetros). No volume II foi 1 centímetro.</li>
+<li><strong>O carimbo do pé</strong> (p. 97) desta vez não puxou o texto.</li>
+<li><strong>Folha fotografada duas vezes</strong> porque a primeira saiu com papel enrugado (folhas 95 e 96) ou com letras comidas na dobra (6 e 7).</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> página faltando; título, cabeçalho ou número sumido; risco da dobra; página repetida no PDF. Não há número de caderno no pé.</p>
+<div style="page-break-before: always"></div>
+
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> divide fora da dobra onde a sombra vem falhada (p. 232 a 241, 244 e 245).</li>
+<li><strong>O programa:</strong> conta o papel de uma página em branco como texto (p. 2 e 32), e isso muda o tamanho do livro inteiro.</li>
+<li><strong>O programa:</strong> deixa uma página em branco fora das margens iguais, menor que as outras (p. 162).</li>
+<li><strong>Quem editou:</strong> não viu as folhas divididas fora da dobra (p. 232 a 241, 244 e 245).</li>
+<li><strong>Quem editou:</strong> viu a folha maior, mas pôs a culpa no carimbo e na escrita (p. 4 e 97), sem medir.</li>
+<li><strong>Quem editou:</strong> nas folhas repetidas 49/50 e 64/65, ficou com a de alto um pouco mais falhado (p. 92 e 118). Dá para ler tudo.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Compare o tamanho da folha com o dos outros volumes.</strong> Se um saiu maior, rode <code>quem_manda_no_tamanho.py</code> e olhe primeiro as páginas em branco (p. 2 e 32).</li>
+<li><strong>Não aceite a causa que quem editou escreveu; meça.</strong> Aqui ela parecia certa e não era (p. 4 e 97).</li>
+<li><strong>Procure a dobra numa faixa larga,</strong> e abra a folha com a linha desenhada antes de acreditar na medida (folhas 46, 56 e 125).</li>
+<li><strong>Quando achar uma folha dividida fora da dobra, olhe as vizinhas.</strong> Aqui foram cinco seguidas (p. 232 a 241).</li>
+<li><strong>Texto para o lado: separe o que é do scan</strong> com <code>scan_ou_programa.py</code> antes de contar (p. 86: 9 milímetros, a maior parte do scan).</li>
+<li><strong>O vermelho encostado na beirada, nas cortadas à mão, pode ser a página vizinha</strong> (p. 156 e 210), e não texto perdido.</li>
+<li><strong>Folha repetida: compare o alto das duas.</strong> Neste scan é onde as letras falham (folhas 49 e 50).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim. A p. 246 fecha a "Síntese Final" e a 247 é a bibliografia, o último item do índice. É o fim da obra em três volumes.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Antes das "Margens iguais", olhar o corte das páginas em branco (p. 2, 32 e 162): se o corte pega a página inteira, a folha do livro cresce.</li>
+<li>Num livro de vários volumes, conferir se os três saíram com a folha do mesmo tamanho.</li>
+<li>Depois de dividir, abrir as folhas em que a sombra da dobra vem falhada ou some (p. 232 a 241).</li>
+<li>Entre duas folhas repetidas, escolher pela nitidez do alto da página (folhas 49 e 50, 64 e 65).</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linha MFS-051), o diário de quem editou e o projeto guardado.</li>
+<li>A conta do tamanho da folha, lida e rodada numa cópia: <code>core/margens_scantailor.py</code> e <code>core/pipeline.py</code>.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 05:51</p>
+</body>
+</html>

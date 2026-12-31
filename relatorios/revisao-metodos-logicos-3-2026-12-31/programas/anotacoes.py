@@ -31,7 +31,7 @@ N = {
  77: 'pinta do branco do pé tirada no corte à mão; nada de texto junto',
  78: 'cabeçalho fraco e mancha no "ê" de "essência", já no scan',
  82: 'começo das linhas de cima fraco, já no scan',
- 86: 'folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan; o lugar para o lado vem quase todo do scan (5,5 mm do scan e 3,4 da edição)',
+ 86: 'folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan; o lugar para o lado vem mais do scan (5,5 mm do scan e 3,4 da edição)',
  88: 'em branco, como no livro',
  92: 'dois ciscos junto da margem, já no scan',
  94: 'em branco, como no livro',
