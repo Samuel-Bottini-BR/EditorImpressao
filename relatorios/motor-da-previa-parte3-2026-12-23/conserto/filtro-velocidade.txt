@@ -1,0 +1,43 @@
+# Filtro de velocidade: antes x depois na mesma maquina
+
+**Veredito: igual (dentro do vai-e-vem)**
+
+- Antes: f126d889 = f126d8892f223fb9eab880c56a3aeda368d0af8d (commit f126d88)
+- Depois: ad2532a2 = ad2532a2415939449d44b697b8ec5ef046a43933 (commit ad2532a)
+- Maquina: AMD EPYC 9V74 80-Core Processor
+- Rodadas completas: 3 antes, 3 depois (alternadas; cada rodada = uma execucao inteira do teste_velocidade.py, que por dentro faz suas repeticoes e da a mediana)
+- Tempo das rodadas de medicao: 212 min
+
+Regra do veredito: diferenca entre as medianas maior que o vai-e-vem (a maior distancia entre rodadas da MESMA versao, em %), e nunca menos que 2%. Dentro disso, o filtro nao distingue: "igual". Quem da a medida que vale (regra 6) e o PC do Samuel no fim da fase.
+
+## Antes x depois
+
+| Medida | Mediana antes | Mediana depois | Diferenca | Vai-e-vem antes | Vai-e-vem depois | Pares (depois - antes) | Veredito |
+|---|---|---|---|---|---|---|---|
+| Abrir o livro | 29,2 s | 30,2 s | +3,2% | 0,8% | 5,5% | +0,8; +1,9; +0,1 s | igual |
+| Trocar de pagina (media de 20) | 6,22 s | 6,28 s | +1,0% | 1,5% | 2,0% | +0,06; +0,02; -0,01 s | igual |
+| Magico pro, 10 paginas | 39,6 s | 39,8 s | +0,4% | 0,9% | 4,4% | +0,2; +1,2; -0,3 s | igual |
+| Preto e branco, 10 paginas | 23,5 s | 23,9 s | +1,4% | 1,2% | 0,4% | +0,4; +0,3; +0,2 s | igual |
+| Trocar de pagina (a pior das 20) | 11,10 s | 11,06 s | -0,3% | 0,8% | 2,2% | -0,10; +0,14; +0,04 s | (igual, so informativo) |
+
+## Cada rodada, na ordem em que rodou (mediana das repeticoes internas)
+
+| Rodada | Commit | Inicio (UTC) | Abrir o livro | Trocar de pagina (media de 20) | Magico pro, 10 paginas | Preto e branco, 10 paginas | Durou |
+|---|---|---|---|---|---|---|---|
+| antes-1 | f126d88 | 10:33 | 29,4 s | 6,22 s | 39,6 s | 23,4 s | 35,1 min |
+| depois-1 | ad2532a | 11:09 | 30,2 s | 6,28 s | 39,8 s | 23,8 s | 35,4 min |
+| antes-2 | f126d88 | 11:44 | 29,1 s | 6,30 s | 39,9 s | 23,5 s | 35,3 min |
+| depois-2 | ad2532a | 12:19 | 31,0 s | 6,33 s | 41,1 s | 23,9 s | 36,2 min |
+| antes-3 | f126d88 | 12:56 | 29,2 s | 6,21 s | 39,6 s | 23,7 s | 35,3 min |
+| depois-3 | ad2532a | 13:31 | 29,3 s | 6,20 s | 39,3 s | 23,9 s | 35,1 min |
+
+## Cada repeticao interna
+
+| Rodada | Abrir o livro | Trocar de pagina (media de 20) | Magico pro, 10 paginas | Preto e branco, 10 paginas |
+|---|---|---|---|---|
+| antes-1 | 29,4; 29,7; 28,6 | 6,48; 6,19; 6,22 | 41,4; 39,6; 39,2 | 23,5; 23,4; 23,3 |
+| depois-1 | 30,2; 31,4; 29,0 | 6,52; 6,28; 6,17 | 40,9; 39,4; 39,8 | 23,9; 23,8; 23,6 |
+| antes-2 | 30,2; 29,1; 28,6 | 6,52; 6,20; 6,30 | 40,3; 38,7; 39,9 | 23,5; 23,2; 23,7 |
+| depois-2 | 30,9; 31,0; 31,6 | 6,80; 6,33; 6,29 | 41,4; 41,1; 39,4 | 23,7; 24,4; 23,9 |
+| antes-3 | 29,2; 30,0; 29,2 | 6,54; 6,21; 6,20 | 41,0; 39,6; 38,9 | 23,7; 24,2; 23,6 |
+| depois-3 | 29,3; 28,8; 29,7 | 6,49; 6,16; 6,20 | 40,7; 38,9; 39,3 | 23,9; 23,5; 23,9 |

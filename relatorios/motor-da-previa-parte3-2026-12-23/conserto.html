@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando uma ferramenta falha numa página, o programa tenta de novo e avisa; e a miniatura com a margem certa</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Quando uma ferramenta falha numa página, o programa tenta de novo e avisa; e a miniatura com a margem certa</h1>
+<p><strong>Do que se trata.</strong> Na área de trabalho do programa: a página grande, as miniaturas embaixo dela, "Todas as páginas" e o PDF.
+São os dois defeitos que a conferência da prévia achou em 26/12.</p>
+<p><strong>Situação.</strong> O programa está escrito no ramo de trabalho e ainda não está na versão de teste. Falta a sua resposta sobre dois testes
+antigos do "Tirar o fundo", a última rodada de todos os testes e a conferência de outro agente.</p>
+<h2>O que muda para quem usa</h2>
+<ul>
+<li><strong>Uma ferramenta falhou numa página</strong> (por exemplo, faltou memória no computador): a bolinha continua girando ao lado do "página N de
+  M" e o programa tenta de novo sozinho, até três vezes. Se der certo, a página aparece certa e nada mais acontece.</li>
+<li><strong>Se não der certo</strong>, a página aparece com o resto pronto e um aviso em cima dela. Ele diz qual ferramenta falhou, em qual página e por
+  quê, com o botão "Tentar de novo". A página entra no "Para revisar".</li>
+<li><strong>O que saiu com erro não fica guardado.</strong> Antes, a página estragada ficava no computador e voltava estragada ao reabrir o livro, sem
+  ninguém saber.</li>
+<li><strong>No PDF</strong>, "Antes de processar" lista a página, a ferramenta é tentada de novo, e "Ficou pronto!" diz o que saiu sem qual
+  ferramenta. Se quem falha é o próprio filtro (Preto e branco, Melhorar, Mágico pro), o PDF para e uma caixa diz a página e o motivo.</li>
+<li><strong>No Automático</strong>, uma folha que falha fica como estava, com o aviso, e as outras seguem. Antes, uma folha só derrubava tudo.</li>
+<li><strong>A miniatura com a margem velha acabou.</strong> Com as Margens iguais ligadas, depois de mudar duas coisas e apertar Ctrl+Z duas vezes, a
+  miniatura ficava com a margem de antes até reabrir o livro. Agora ela fica com a margem do PDF.</li>
+<li><strong>Página sem falha: nada muda</strong>, nem na tela nem no PDF.</li>
+</ul>
+<p>Nas três fotos: Palatino, página 66, endireitada, cortada, limpa, Preto e branco com "Letras com a cor delas".</p>
+<p><strong>1. Tentando de novo.</strong> Embaixo, ao lado do número da página, a bolinha gira:</p>
+<p><img alt="Tentando de novo: a bolinha gira ao lado do número da página. Palatino, página 66" src="conserto/item5-0-tentando-a-bolinha-gira.png" /></p>
+<p><strong>2. Não deu certo.</strong> O aviso em cima da página, com o motivo e o botão. As letras ficaram pretas:</p>
+<p><img alt="Não deu certo: o aviso em cima da página, com o motivo e o botão" src="conserto/item5-1-uma-pagina.png" /></p>
+<p><strong>3. Depois do "Tentar de novo".</strong> O aviso saiu, e as letras estão com a cor delas:</p>
+<p><img alt="Depois do &quot;Tentar de novo&quot;: a página certa, sem aviso" src="conserto/item5-6-depois-do-tentar-de-novo.png" /></p>
+<p>O mesmo aviso aparece em "Duas lado a lado", no "Ver de perto", na tela cheia dos filtros e no "depois" do Automático. No Dividir, o
+"Tentar de novo" também mostra a bolinha, e a janela não para (Gradus, folha 5, dividida à mão, ainda sem filtro):</p>
+<p><img alt="Dividir, tentando de novo: a bolinha gira e o botão fica desligado. Gradus, folha 5" src="conserto/item5-11-corte-a-mao-tentando.png" /></p>
+<p>Antes de gerar o PDF, a lista das páginas com aviso; e, quando ele fica pronto, a linha laranja diz o que falhou e em que página:</p>
+<p><img alt="Antes de processar" src="conserto/item5-7-antes-de-processar.png" /></p>
+<p><img alt="Ficou pronto!" src="conserto/item5-8-ficou-pronto.png" /></p>
+<p>Nas fotos, a falta de memória foi fingida, para a foto poder ser tirada; o resto é o programa de verdade.</p>
+<h2>As provas</h2>
+<ul>
+<li><strong>O PDF não mudou.</strong> As seis páginas de teste e um livro inteiro (o Boécio, 50 páginas), feitos com o programa de antes e com o de
+  agora: nenhum ponto diferente.</li>
+<li><strong>18 falhas diferentes</strong>, em 14 ferramentas, e mais a do Dividir, postas de propósito: em cada uma o programa tenta de novo, avisa se não der certo e não
+  guarda a página com erro. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.</li>
+<li><strong>Falta de memória de verdade</strong>, provocada só no programa de prova: oito ferramentas falharam mesmo e, com memória de novo, a página
+  saiu idêntica à certa.</li>
+<li><strong>Todos os testes, no GitHub</strong> (rodada 52942951532): só falham os dois do "Tirar o fundo" que esperam a sua resposta.</li>
+<li><strong>No seu computador:</strong> os 65 arquivos de teste das telas ao redor, um por vez. Só falham os mesmos dois.</li>
+<li>Nenhum teste antigo foi mudado.</li>
+</ul>
+<h2>Quando a memória acaba de verdade</h2>
+<p>Com quatro páginas sendo feitas ao mesmo tempo e muito pouca memória, as quatro tentavam de novo juntas e continuavam sem memória. Agora
+tentam de novo uma de cada vez. Medido com 16 páginas do Marial, oito vezes de cada jeito:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>todas juntas</th>
+<th>uma de cada vez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>páginas certas, sem aviso</td>
+<td>55 de 112 (nas sete vezes em que terminou)</td>
+<td>121 de 128</td>
+</tr>
+<tr>
+<td>o programa fechou sozinho</td>
+<td>1 vez em 8</td>
+<td>nenhuma em 8</td>
+</tr>
+</tbody>
+</table>
+<p>Isso <strong>não prova que o programa nunca mais fecha</strong> quando a memória acaba. Quando fecha, é o Windows que o derruba, e nenhum aviso
+sai. Somando todas as medidas: 4 vezes em 31 do primeiro jeito, nenhuma em 22 do segundo.</p>
+<h2>O tempo</h2>
+<p><strong>Página sem falha, medida no GitHub: igual</strong> (rodada 52947606328, a versão de antes e a de agora na mesma máquina, três vezes cada):</p>
+<table>
+<thead>
+<tr>
+<th>o que</th>
+<th>antes</th>
+<th>agora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>abrir o livro</td>
+<td>29,2 s</td>
+<td>30,2 s</td>
+</tr>
+<tr>
+<td>trocar de página</td>
+<td>6,22 s</td>
+<td>6,28 s</td>
+</tr>
+<tr>
+<td>Mágico pro, 10 páginas</td>
+<td>39,6 s</td>
+<td>39,8 s</td>
+</tr>
+<tr>
+<td>Preto e branco, 10 páginas</td>
+<td>23,5 s</td>
+<td>23,9 s</td>
+</tr>
+</tbody>
+</table>
+<p>O GitHub chama de igual o que fica dentro da variação da máquina ou abaixo de 2%. As medianas de agora são todas um pouco maiores, e "abrir
+o livro" e o Preto e branco demoraram um pouco mais nas três vezes. Se há um atraso, ele é pequeno demais para essa medida.</p>
+<p><strong>O livro inteiro no seu computador</strong> (o Boécio, 50 páginas: abrir, Automático, ver todas as páginas e gerar o PDF), quatro vezes cada:
+139 segundos antes e 141 agora, em média. A variação de uma vez para outra é maior que isso.</p>
+<ul>
+<li>Quando uma ferramenta falha as três vezes, o aviso leva de 1 a 21 segundos para aparecer, conforme a ferramenta. Com muitas páginas
+  sem memória ao mesmo tempo, pode levar até 2 minutos.</li>
+<li>Num livro de 907 páginas, cada página que começa a ser feita custa uns 15 milésimos de segundo a mais.</li>
+</ul>
+<h2>Ressalvas</h2>
+<ol>
+<li>Nunca vi uma ferramenta falhar sozinha neste computador. Todas as falhas foram provocadas.</li>
+<li>Nada foi medido no notebook do Kaique.</li>
+<li>Ninguém clicou com o mouse de verdade: o programa foi aberto escondido.</li>
+<li><strong>Uma página que nem abre continua com a bolinha girando, sem aviso.</strong> É antigo (de 12/12) e não foi consertado aqui.</li>
+<li>Se o arquivo do modelo que acha figuras não estiver no computador, isso não conta como falha. Sempre foi assim, e ele vai junto no
+   programa instalado.</li>
+<li>O detector de gravuras do ScanTailor às vezes lê um lugar errado da memória quando ela acaba. É antigo; a página segue, com o aviso.</li>
+<li>A folha montada do caderno não mostra o aviso.</li>
+<li>Um teste antigo da tela cheia dos filtros passou do tempo uma vez, com o computador carregado. Depois passou sempre, nas duas
+   versões.</li>
+<li>Em "Suavizar as letras" e "Letras com a cor delas", a primeira vez que a página é desenhada pode ter uns pontos diferentes das
+   seguintes. É um defeito antigo, anotado na lista, e não foi mexido.</li>
+</ol>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 10:08</p>
+</body>
+</html>

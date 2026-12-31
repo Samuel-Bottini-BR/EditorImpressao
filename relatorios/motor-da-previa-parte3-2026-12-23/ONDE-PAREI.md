@@ -19,7 +19,8 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
   dois testes antigos cobram o contrário da D-1188 (abaixo), e esperam a resposta do Samuel.** Os outros testes ao redor passam.
 - [x] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar", "Ficou pronto!" e o filtro que para o PDF (a tela). As
   fotos, uma por peça, em `conserto/item5-0-...png` a `item5-9-...png`.
-- [ ] 6. Conferir tudo e entregar.
+- [ ] 6. Conferir tudo e entregar. Feitos: PDF igual, fotos, testes ao redor, velocidade e o relatório `conserto.md`, `.html` e `.pdf`.
+  Faltam, depois da resposta do Samuel: a rodada final do GitHub, a marca do item 4 e a entrega.
 
 ## O teste antigo que falhou uma vez, no item 3 (30/12/2026)
 
@@ -518,13 +519,28 @@ Todas tiradas do PDF, antes e agora, e todas "igual":
 
 ## Velocidade
 
-@@VELOCIDADE@@
+**Igual**, no filtro do GitHub: rodada 52947606328, `f126d889` contra `ad2532a2`, na mesma máquina, três rodadas alternadas de cada
+(`conserto/filtro-velocidade.txt`).
+
+| o que | antes | agora | diferença | vai-e-vem (o maior) |
+|---|---|---|---|---|
+| Abrir o livro | 29,2 s | 30,2 s | +3,2% | 5,5% |
+| Trocar de página | 6,22 s | 6,28 s | +1,0% | 2,0% |
+| Mágico pro, 10 páginas | 39,6 s | 39,8 s | +0,4% | 4,4% |
+| Preto e branco, 10 páginas | 23,5 s | 23,9 s | +1,4% | 1,2% (o filtro só acusa a partir de 2%) |
+
+"Abrir o livro" e "Preto e branco" demoraram um pouco mais nos três pares (+0,8, +1,9 e +0,1 s; +0,4, +0,3 e +0,2 s). O filtro não acusa,
+mas pode haver um atraso pequeno. No PC, o Boécio inteiro, quatro vezes de cada: média de 139 s antes e 141 s agora
+(`conserto/pdf_igual.txt`).
 
 ## Ressalvas
 
 - O defeito 1 foi refeito nas provas do item 2 e passa com o código do item 3. As linhas "lido" do defeito 2 seguem as provas do item 2.
 - A cópia do livro custa uns 15 ms no fio da tela a cada desenho que começa, num livro de 907 páginas (pior 35); antes era quase zero.
-  Não medi no notebook do Kaique. O filtro de velocidade do GitHub ainda não rodou.
+  Não medi no notebook do Kaique. O filtro do GitHub diz "igual", com o Preto e branco 1,4% mais lento nos três pares, abaixo do que ele
+  consegue acusar.
+- Numa das quatro rodadas do Boécio com o código de agora, 87 páginas prontas ficaram no disco, em vez de 102, sem erro nenhum. Causa
+  provável, não provada: a fila de gravação cheia (`core/paginas_guardadas.py`, igual à de antes). O PDF saiu igual.
 - O teste antigo que falhou uma vez no item 3 (acima).
 - Falta de memória de verdade: não consegui provocar em "Suavizar as letras"; não tentei em gravura, Dividir, "Cortar seguindo o
   conteúdo", leitor de texto e modelo de figuras.
