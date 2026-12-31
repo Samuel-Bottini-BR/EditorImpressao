@@ -1,16 +1,16 @@
-1 (3) | meio título, texto inteiro; carimbo cancelado do scan; o texto sobe cerca de 4 mm
+1 (3) | meio título, certa; carimbo cancelado do scan
 2 (4) | em branco, 4 mm mais baixa que as outras
-3 (5) | certa; tracinho preto do canto do scan no alto à direita
+3 (5) | folha de rosto, texto inteiro; **tracinho preto de 5 mm no alto à direita** (canto do scan)
 4 (6) | certa; carimbo e falhas do scan
 5 (7) | certa
 6 (8) | certa
 7 (9) | índice, certa
 8 (10) | em branco, 4 mm mais baixa que as outras
-9 (11) | abertura "Ao Leitor", texto inteiro; sobe cerca de 5 mm
+9 (11) | abertura "Ao Leitor", texto inteiro; **sobe cerca de 3,5 mm**
 10 (12) | certa; fim das linhas do alto falhado no scan
 11 (13) | página curta, certa
 12 (14) | em branco, certa
-13 (15) | abertura "Da Eloqüência", texto inteiro; sobe cerca de 6 mm; risquinho sob o título é do scan
+13 (15) | abertura "Da Eloqüência", texto inteiro; **sobe cerca de 5,5 mm**; risquinho sob o título é do scan
 14 (16) | certa; fim das linhas do alto falhado no scan
 15 (17) | certa; borrão em "nervoso" do scan
 16 (18) | certa; endireitada; "deve seguir as" falhado no scan
@@ -51,14 +51,14 @@
 51 (53) | certa
 52 (54) | certa; pontinho preto do scan no alto
 53 (55) | certa
-54 (56) | texto inteiro; **traço preto de cerca de 10 mm no alto à esquerda** (resto da faixa preta do scan) e pontinho no alto
+54 (56) | texto inteiro; **risco preto de cerca de 11 mm no alto à esquerda** (resto da borda do scan) e pontinho no alto
 55 (57) | certa
 56 (58) | certa; pontinho preto do scan no alto
 57 (59) | certa; risco sob "é uma" do scan
 58 (60) | certa; pontinho preto do scan no alto
 59 (61) | página curta, certa; borrão em "partes" do scan
 60 (62) | em branco, certa
-61 (63) | abertura "As partes do Discurso", texto inteiro; sobe cerca de 7 mm; risquinho do scan acima do título
+61 (63) | abertura "As partes do Discurso", texto inteiro; **sobe cerca de 5 mm**; risquinho do scan acima do título
 62 (64) | certa; "dando-lhe" falhado no scan; pontinho no alto
 63 (65) | certa
 64 (66) | certa; pontinho preto do scan no alto
@@ -73,10 +73,10 @@
 73 (75) | certa
 74 (76) | certa; três pontinhos do scan no alto
 75 (77) | certa
-76 (78) | texto inteiro; **traço preto de cerca de 10 mm no alto à esquerda** (resto da faixa preta do scan) e pontinho no alto
+76 (78) | texto inteiro; **risco preto de cerca de 12 mm no alto à esquerda** (resto da borda do scan) e pontinho no alto
 77 (79) | certa; tabela de duas colunas inteira
 78 (80) | certa; pontinho preto do scan no alto
-79 (81) | texto inteiro; **tracinho preto do canto do scan no alto à direita**; o "6" do caderno, impresso na dobra, não veio (não é texto)
+79 (81) | texto inteiro; **tracinho preto de 3 mm no alto à direita** (canto do scan); **o "6", número do caderno impresso junto da dobra, não saiu**
 80 (82) | certa; endireitada; pontinhos do scan no alto e no pé
 81 (83) | certa
 82 (84) | texto inteiro; **6 mm para o lado da dobra**
@@ -95,12 +95,12 @@
 95 (97) | certa; fim das linhas um pouco torto no scan
 96 (98) | certa; pontinho do scan no alto
 97 (99) | certa
-98 (100) | texto inteiro; 5 mm para o lado da dobra; risco de caneta no alto e sujeirinha no pé, do scan
-99 (101) | texto inteiro ("separados." já coberto pelo carimbo no scan); **7 mm mais alta e 10 mm para o lado da dobra**; **bloco preto do canto do scan ao lado do carimbo**
+98 (100) | texto inteiro; **5 mm para o lado da dobra** e 3 mm mais baixa; risco de caneta no alto e sujeirinha no pé, do scan
+99 (101) | texto inteiro ("separados." já coberto pelo carimbo no scan); **6 a 7 mm mais alta e 11 mm para o lado da dobra**; **mancha preta do canto do scan ao lado do carimbo**
 100 (102) | certa; pontinho do scan no alto
 101 (103) | página curta, certa
 102 (104) | em branco, certa
-103 (105) | abertura "Fins da Eloqüência", texto inteiro; sobe cerca de 7 mm
+103 (105) | abertura "Fins da Eloqüência", texto inteiro; **sobe cerca de 3 mm**
 104 (106) | certa; pontinhos do scan
 105 (107) | certa
 106 (108) | certa; pontinho do scan no alto
@@ -132,7 +132,7 @@
 132 (134) | certa; endireitada; pontinhos do scan
 133 (135) | página curta, certa
 134 (136) | em branco, certa
-135 (137) | abertura "A Eloqüência Judiciária", texto inteiro; sobe cerca de 4 mm; letra falhada no scan
+135 (137) | abertura "A Eloqüência Judiciária", texto inteiro; **sobe cerca de 5,5 mm**; letra falhada no scan
 136 (138) | certa; pontinho do scan no alto
 137 (139) | certa
 138 (140) | página curta, certa no lugar; endireitada; letra falhada e pontinhos soltos do scan
@@ -144,7 +144,7 @@
 144 (146) | certa; pontinho do scan no alto
 145 (147) | página curta, certa; endireitada
 146 (148) | em branco, certa
-147 (149) | abertura "Da Conversação", texto inteiro; sobe cerca de 5 mm
+147 (149) | abertura "Da Conversação", texto inteiro; **sobe cerca de 5 mm**
 148 (150) | certa; pontinho do scan no alto
 149 (151) | certa; endireitada
 150 (152) | certa; endireitada
@@ -171,7 +171,7 @@
 171 (173) | certa; endireitada; borrões do scan
 172 (174) | certa; pontinhos do scan
 173 (175) | certa; borrão em "selvagens" do scan
-174 (176) | texto inteiro; **risco fino, falhado, de cerca de 18 mm no alto à esquerda** (resto da faixa preta do scan); pontinhos do scan
+174 (176) | texto inteiro; **risco fino, falhado, de cerca de 18 mm no alto à esquerda** (resto da borda do scan); pontinhos do scan
 175 (177) | certa; borrão no "1" de 177 do scan
 176 (178) | página curta, certa; pontinhos do scan
 177 (179) | abertura "Método para enriquecer o vocabulário", certa e na altura das outras; borrão em "apenas" do scan
@@ -183,8 +183,47 @@
 183 (185) | certa; pontinho do scan à direita do número
 184 (186) | certa; pontinhos do scan
 185 (187) | certa
-186 (188) | texto inteiro; **5 mm mais alta que as outras** e 3,4 mm mais alta que a página de frente
-187 (189) | certa; 4 mm para o lado da dobra
-188 (190) | texto inteiro; **tracinho fino de cerca de 4 mm no alto à esquerda** (resto da faixa preta do scan); 4,5 mm para o lado da dobra
+186 (188) | certa, na altura das outras; quem está mais baixa é a página de frente (187)
+187 (189) | texto inteiro; 3 mm mais baixa e 4 mm para o lado da dobra
+188 (190) | texto inteiro; **risco falhado de cerca de 11 mm no alto à esquerda** (resto da borda do scan); 4 mm para o lado da dobra
 189 (191) | certa; pontinho do scan no pé
 190 (192) | certa; pontinho do scan no alto
+191 (193) | certa
+192 (194) | página curta, certa; pontinhos do scan
+193 (195) | abertura "A vida espiritual", texto inteiro; **sobe cerca de 4,5 mm**
+194 (196) | certa; borrão sob "língua" e pontinhos do scan
+195 (197) | certa
+196 (198) | página curta, de linhas curtas; texto inteiro; **cerca de 11 mm para o lado da dobra**; pontinhos do scan
+197 (199) | abertura "A vida material", certa e na altura das outras
+198 (200) | certa; pontinho do scan no alto
+199 (201) | certa; "O ccipúcio" é erro do livro
+200 (202) | certa; 4 mm para o lado da dobra
+201 (203) | certa
+202 (204) | certa; as pontas de letra da página vizinha, que aparecem no scan, não vieram
+203 (205) | certa
+204 (206) | certa; as pontas de letra da página vizinha não vieram
+205 (207) | texto inteiro; **7 mm para o lado da dobra**
+206 (208) | certa; as pontas de letra da página vizinha não vieram
+207 (209) | certa
+208 (210) | certa; endireitada; borrãozinho do scan no meio
+209 (211) | certa; pontinhos do scan
+210 (212) | certa; "setnido" e "ra Ave-Maria" vêm do scan e do livro
+211 (213) | certa
+212 (214) | texto inteiro; **6 mm para o lado da dobra**; risquinho do scan na margem
+213 (215) | certa
+214 (216) | certa; 4 mm para o lado da dobra; risquinho do scan na margem
+215 (217) | certa
+216 (218) | certa; risquinho do scan na margem
+217 (219) | certa
+218 (220) | texto inteiro; 4 mm para o lado da dobra; borrãozinho do scan na margem
+219 (221) | certa; pontinho do scan
+220 (222) | texto inteiro; linhas quebradas ao meio (folha dobrada no scan); risquinho do scan na margem
+221 (223) | certa; endireitada
+222 (224) | página curta, texto inteiro; **6 mm para o lado da dobra**
+223 (225) | abertura "Exercícios com sinônimos", certa e na altura das outras
+224 (226) | texto inteiro; **5 mm para o lado da dobra**
+225 (227) | certa
+226 (228) | texto inteiro; **5 mm para o lado da dobra**; o borrão da margem do scan não veio
+227 (229) | página curta, certa; pontinhos do scan
+228 (230) | abertura "Livros aconselháveis", texto inteiro e na altura das outras aberturas; **7 mm para o lado da dobra**; pontinhos do scan
+229 (231) | colofão, certa; pontinhos do scan

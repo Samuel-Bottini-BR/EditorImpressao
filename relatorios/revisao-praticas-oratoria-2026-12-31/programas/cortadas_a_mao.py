@@ -1,6 +1,6 @@
-"""As 21 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
+"""As 42 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
 cinza), oito por folha, para ver de uma vez se o corte tirou letra, cabecalho ou numero. So le os PDFs; grava as folhas em <saida>.
-A lista das 21 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
+A lista das 42 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
 Uso: python cortadas_a_mao.py <pasta com o.pdf e e.pdf> <saida>
 """
 import os, sys
@@ -8,7 +8,8 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-QUAIS = [6, 8, 9, 37, 54, 64, 72, 83, 112, 130, 155, 171, 196, 216, 231, 238, 249, 258, 266, 278, 282]
+QUAIS = [7, 49, 54, 82, 88, 94, 98, 114, 139, 150, 152, 155, 158, 165, 169, 177, 179, 180, 186, 187, 188, 190, 192, 197, 198, 200, 202,
+         204, 205, 206, 208, 210, 212, 214, 216, 218, 220, 222, 223, 224, 226, 228]
 
 
 def sumido(o, e, n):
@@ -26,7 +27,7 @@ def main(pasta, saida):
     for k in range(0, len(QUAIS), 8):
         ims = [sumido(o, e, n) for n in QUAIS[k:k + 8]]; H = max(i.shape[0] for i in ims); W = max(i.shape[1] for i in ims)
         ims = [cv2.copyMakeBorder(i, 0, H - i.shape[0], 0, W - i.shape[1], cv2.BORDER_CONSTANT, value=(90, 90, 90)) for i in ims]
-        ims += [np.full_like(ims[0], 90)] * (8 - len(ims)); t = np.vstack([np.hstack(ims[:4]), np.hstack(ims[4:])]); cv2.imwrite(os.path.join(saida, f"mao-{k // 8 + 1}.png"), cv2.resize(t, None, fx=.55, fy=.55, interpolation=cv2.INTER_AREA))
+        ims += [np.full_like(ims[0], 90)] * (8 - len(ims)); t = np.vstack([np.hstack(ims[:4]), np.hstack(ims[4:])]); cv2.imwrite(os.path.join(saida, f"mao-{k // 8 + 1}.png"), cv2.resize(t, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA))
 
 
 if __name__ == "__main__":
