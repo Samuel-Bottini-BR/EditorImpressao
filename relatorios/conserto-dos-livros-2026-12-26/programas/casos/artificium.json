@@ -1,0 +1,18 @@
+{
+ "novo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/artificium-conteudo-conserto2.pdf",
+ "alvo": "D:/Livros para imprimir/Raimundo Lúlio/Artificium sive ars brevis/Artificium sive ars brevis.pdf",
+ "ids": [
+  "LUL-014"
+ ],
+ "trocar": [
+  [
+   "foi escaneada em 4 pedaços (páginas 24 a 27 do PDF gerado)",
+   "foi escaneada em 2 pedaços (páginas 24 e 25 do PDF gerado)"
+  ],
+  [
+   "nas páginas 38 e outras (ficaram)",
+   "nas páginas 36 e outras (ficaram)"
+  ]
+ ],
+ "acrescentar": "ACERTADO À MÃO em 31/12/2026: saíram os riscos pretos da beirada em 44 páginas, sem cortar as notas à mão (nas páginas 32 e 36, um pedacinho de risco encosta na nota à mão e ficou); a figura dobrável, que o scan traz duas vezes, fica uma vez só (saíram as antigas páginas 26 e 27, e o PDF passou de 78 para 76 páginas). As outras 32 páginas são iguais às de antes, ponto por ponto. O PDF de antes está em pdfs\\antes-do-conserto, na pasta fixa dos projetos."
+}

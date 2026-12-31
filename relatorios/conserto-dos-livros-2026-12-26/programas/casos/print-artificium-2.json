@@ -1,0 +1,63 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/artificium.pdf",
+ "antes": "D:/Livros para imprimir/Raimundo Lúlio/Artificium sive ars brevis/Artificium sive ars brevis.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/artificium-conteudo-conserto2.pdf",
+ "mapa": "saida_conserto/mapas/artificium-conteudo-conserto2.json",
+ "tiradas": [
+  26,
+  27
+ ],
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/artificium-2-figura-repetida.png",
+ "titulo": "Artificium: a figura dobrável saía duas vezes",
+ "linha": "Páginas 24 a 27 do PDF de antes. O scan traz a mesma folha dobrável fotografada duas vezes; ficou o par 24 e 25, com mais linhas da nota à mão.",
+ "paginas": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "altura": 480,
+ "folhas": {
+  "26": [
+   30,
+   "inteira"
+  ],
+  "27": [
+   31,
+   "inteira"
+  ]
+ },
+ "circulos": {
+  "26": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "27": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ]
+ },
+ "circulos_original": {
+  "26": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "27": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ]
+ },
+ "frases": [
+  "a mesma figura, fotografada duas vezes",
+  "as duas saíam no livro",
+  "fica uma vez só"
+ ]
+}

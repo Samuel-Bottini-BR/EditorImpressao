@@ -19,8 +19,14 @@ for n, caixas in GUARDA["pintar50"].items():
     if ed.ferramenta != FERRAMENTA_RETANGULO:
         escreva("NÃO é o retângulo; não pinto"); continue
     if ed.tipo != PINTAR:
+        # Defeito do programa (31/12/2026, Artificium): ao abrir outro livro, o painel "Marcar como" fica em "pintar por cima" e a
+        # ferramenta volta para "gravura"; clicar no botão já escolhido não faz nada, e o retângulo sai como gravura. Por isso:
+        # outro botão antes, e nada se desenha se a ferramenta não ficou em "pintar por cima".
+        [x for x in J.findChildren(QPushButton) if x.isVisible() and x.text() == "letra e traço"][0].click(); esperar(1, lambda: False)
         b = [x for x in J.findChildren(QPushButton) if x.isVisible() and x.text() == "pintar por cima"]
         escreva("botões 'pintar por cima':", len(b)); b[0].click(); esperar(2, lambda: ed.tipo == PINTAR)
+    if ed.tipo != PINTAR:
+        escreva("a ferramenta NÃO está em 'pintar por cima'; não pinto"); continue
     foto(ed, RASCUNHO / f"justo/pintar-p{n:03d}-antes.png")
     a = ed._calcular_area(); escreva("página na tela:", a.getRect(), "cor", ed.cor_de_pintar)
     (RASCUNHO / f"justo/pintar-p{n:03d}.txt").write_text(repr(a.getRect()), encoding="utf-8")

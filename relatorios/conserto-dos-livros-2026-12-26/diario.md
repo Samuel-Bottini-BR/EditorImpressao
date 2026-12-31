@@ -54,3 +54,20 @@
 - Prova: 222 páginas; 199 iguais ponto por ponto; mudaram só as 23 da lista; todas com 20,7 x 30,6 cm (4 têm 0,1 mm a mais, as mesmas de
   antes). `erros.log` sem nada. PDF trocado; 1 linha do registro acertada; sem linha no `colunas_da_planilha.csv`.
 - **O que não deu inteiro:** p. 43, 55, 59, 68, 196 e 210: a sombra passa por cima das letras; saiu só até junto delas.
+
+## Artificium sive ars brevis (31/12, 1h05 em diante)
+- Sem mudança: 78 páginas iguais às de hoje, ponto por ponto (o projeto tem 90; as 12 de diferença são as tiradas do livro).
+- **Figura dobrável:** o scan traz a mesma folha fotografada duas vezes (p. 24-25 e p. 26-27). Os dois pares têm a mesma nitidez; ficou o
+  24-25, que traz mais linhas da nota à mão e não tem risco na beirada. O PDF passa de 78 para 76 páginas (número par).
+- **Riscos em 44 páginas:** `corte_riscos.py` parte do corte de hoje e só anda até passar do risco; as notas à mão ficam. 41 páginas com
+  corte à mão. As p. 20, 38 e 40 mandam no tamanho do livro ou têm nota encostada na beirada: ficaram no corte automático.
+- Onde o corte não alcança o risco sem levar uma nota (p. 16, 20, 22, 34, 36, 38, 40, 42, 66 e 74), o risco foi coberto de branco com "pintar por
+  cima". O programa avisou "cobre letras" em sete retângulos; ampliei cada um: só o risco estava dentro.
+- **Defeito do programa achado aqui:** quem usou "pintar por cima" num livro e abre outro vê o botão "pintar por cima" aceso, mas o
+  retângulo sai como **gravura** (vermelho). Clicar no botão aceso não muda nada; é preciso clicar em outro e voltar. Os 16 retângulos errados
+  foram desfeitos com o desfazer. Print: `prints/defeito-pintar-por-cima-saiu-gravura.png`.
+- **Primeira vez:** o risco do alto da p. 16 e o da direita da p. 34 ainda apareciam; pintei os dois e processei de novo.
+- Prova: 76 páginas; 32 iguais ponto por ponto; mudaram só as 44 da lista; todas com 12,6 x 16,6 cm; `erros.log` sem nada. PDF trocado; 1 linha
+  do registro acertada (a figura, as páginas e o número de páginas).
+- **O que não deu inteiro:** nas p. 34 e 38 de antes (32 e 36 de agora), um pedacinho do risco encosta no fim de uma nota à mão e ficou.
+- Não é da lista e ficou: nas p. 8, 9, 12, 13, 17 e 78 de antes ainda há pontos e tracinhos menores na beirada.

@@ -39,7 +39,7 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
    - [x] Noologia geral: trocada. As 16 páginas da lista acertadas; as outras 207 iguais ponto por ponto.
    - [x] Comentário aos Versos Áureos
    - [x] Análise dialéctica do marxismo: trocada. As 23 páginas da lista mexidas (em 6 a sombra encosta na letra e ficou em parte); 199 iguais
-   - [ ] Artificium
+   - [x] Artificium: trocado. Riscos fora em 44 páginas; a figura repetida saiu (78 → 76 páginas); 32 iguais
    - [ ] Aristóteles e as mutações (duas versões)
    - [ ] Curso de oratória
    - [ ] Análise de temas sociais, volume II
