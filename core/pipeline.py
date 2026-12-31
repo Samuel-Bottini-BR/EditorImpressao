@@ -97,10 +97,7 @@ Progresso = Callable[[int, int, str], None] | None
 Cancelado = Callable[[], bool] | None
 
 
-class Cancelou(Exception):
-    """O usuario apertou cancelar. Não é erro."""
-
-    nao_e_falha = True          # motor_da_pagina.tentar nao repete
+Cancelou = motor_da_pagina.Cancelou         # o usuario apertou cancelar. Não é erro
 
 
 class FiltroNaoFuncionou(ErroPDF):
@@ -130,6 +127,7 @@ def _avisar(progresso: Progresso, feito: int, total: int, texto: str) -> None:
 # Fase 1: analisar o livro e propor tudo
 # ---------------------------------------------------------------------------
 
+@motor_da_pagina.com_o_cancelar
 def analisar_projeto(
     projeto: Projeto, progresso: Progresso = None, cancelado: Cancelado = None
 ) -> Projeto:
@@ -174,8 +172,8 @@ def analisar_projeto(
 
         trabalhadores = nucleos.quantos_trabalhadores()
         _avisar(progresso, 0, total, f"Analisando a folha 1 de {total}")
-        for indice, (folha, partes) in nucleos.em_ordem(range(total), analisar, trabalhadores,
-                                                        cancelado):
+        for indice, (folha, partes) in nucleos.em_ordem(
+                range(total), motor_da_pagina.levar_o_cancelar(analisar), trabalhadores, cancelado):
             _checar(cancelado)
             folhas.append(folha)
             for pagina, discorda, angulo_da_analise in partes:
@@ -2252,6 +2250,7 @@ def paginas_sem_medida_do_conteudo(projeto: Projeto) -> list[ConfigPagina]:
     return faltam
 
 
+@motor_da_pagina.com_o_cancelar
 def medir_conteudo_do_livro(projeto: Projeto, doc=None, progresso: Progresso = None,
                             cancelado: Cancelado = None) -> int:
     """A passada do item 2.5: mede o tamanho do conteudo das paginas ainda
@@ -2280,15 +2279,14 @@ def medir_conteudo_do_livro(projeto: Projeto, doc=None, progresso: Progresso = N
         doc = abrir_pdf(projeto.caminho_entrada)
     try:
         medidas = 0
-        folha_atual, img_folha = None, None
+        da_vez = _FolhaDaVez()
         for feitas, pagina in enumerate(faltam):
             _checar(cancelado)
             _avisar(progresso, feitas, len(faltam),
                     f"Medindo o tamanho do livro: página {feitas + 1} de {len(faltam)}")
             folha = projeto.folhas[pagina.folha]
-            if folha_atual != folha.indice:
-                img_folha = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
-                folha_atual = folha.indice
+            da_vez.passar_para(folha)
+            _folha_aberta(doc, folha, projeto.qualidade_dpi, da_vez)
             # VELOCIDADE (22/10/2026): a passada guarda a geometria INTEIRA da
             # pagina (angulo, corte comum e a medida do conteudo), pela mesma
             # funcao que a geracao do PDF e a previa usam (_guardar_geometria,
@@ -2299,7 +2297,9 @@ def medir_conteudo_do_livro(projeto: Projeto, doc=None, progresso: Progresso = N
             # duas contas que tinham de dar o mesmo). Arriscado: voltar a
             # medir aqui por outra conta.
             _nada, falhas = motor_da_pagina.tentar(
-                lambda: _medir_o_tamanho_da_pagina(folha, pagina, projeto, img_folha, doc), voltar=False)
+                lambda: _medir_o_tamanho_da_pagina(
+                    folha, pagina, projeto, _folha_aberta(doc, folha, projeto.qualidade_dpi, da_vez), doc),
+                voltar=False, ao_esperar=da_vez.largar_as_imagens)
             if falhas:
                 _anotar_que_nao_deu(_chave_da_geometria(folha, pagina, projeto))
                 continue
@@ -2998,11 +2998,16 @@ def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
     def largar() -> None:
         da_vez.sem_fundo = None         # pode ser a da falha
 
+    def largar_para_esperar() -> None:
+        da_vez.largar_as_imagens()
+        if guardados is not None:
+            guardados.largar_a_preparada()
+
     sem_o_filtro = None                 # o que falhou, quando foi o proprio filtro
     try:
         pronta, falhas = motor_da_pagina.tentar(
             lambda: _desenhar_uma_vez(projeto, doc, folha, pagina, dpi, da_vez, guardados, avisos_da_tela),
-            (pagina, folha), ao_falhar=largar)
+            (pagina, folha), ao_falhar=largar, ao_esperar=largar_para_esperar)
     except FiltroNaoFuncionou as erro:
         if not avisos_da_tela or motor_da_pagina.dentro_de_uma_tentativa():
             raise
@@ -3011,7 +3016,7 @@ def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
     if sem_o_filtro is not None:
         preparada, falhas = motor_da_pagina.tentar(
             lambda: _preparar_a_pagina(projeto, doc, folha, pagina, dpi, da_vez, guardados),
-            (pagina, folha), ao_falhar=largar)
+            (pagina, folha), ao_falhar=largar, ao_esperar=largar_para_esperar)
         pronta = preparada.imagem, False
         falhas = {**sem_o_filtro[0], **falhas, **sem_o_filtro[1]}
     if falhas is not None:              # None: quem avisa e o tentar() de fora
@@ -3528,6 +3533,7 @@ def _entradas_do_preparo(folha: ConfigFolha, pagina: ConfigPagina, projeto: Proj
             giro_da_pagina(folha, pagina)) + _com_a_tampa(folha, projeto)   # D-618
 
 
+@motor_da_pagina.com_o_cancelar
 def converter_zonas_do_livro(
     projeto: Projeto,
     progresso: Callable[[int, int], None] | None = None,
@@ -3581,18 +3587,18 @@ def converter_zonas_do_livro(
     try:
         for indice_folha, paginas in grupos.items():
             folha = projeto.folhas[indice_folha]
-            img_folha = None
+            da_vez = _FolhaDaVez()
             for pagina in paginas:
                 if cancelado is not None and cancelado():
                     return convertidas
                 if not zonas_na_folha.geometria_valida(pagina.geometria_das_zonas):
                     antes = _entradas_do_preparo(folha, pagina, projeto)
                     try:
-                        if img_folha is None:
-                            img_folha = pagina_para_array(doc, folha.indice,
-                                                          dpi=projeto.qualidade_dpi)
+                        _folha_aberta(doc, folha, projeto.qualidade_dpi, da_vez)
                         desenho, falhas = motor_da_pagina.tentar(
-                            lambda: _so_a_geometria(img_folha, folha, pagina, projeto, doc), voltar=False)
+                            lambda: _so_a_geometria(_folha_aberta(doc, folha, projeto.qualidade_dpi, da_vez),
+                                                    folha, pagina, projeto, doc),
+                            voltar=False, ao_esperar=da_vez.largar_as_imagens)
                         # uma ferramenta falhou: o lugar das zonas sairia errado, e
                         # ficaria no projeto. Fica para quando a pagina for desenhada
                         if not falhas and zonas_na_folha.anotar_se_ainda_antiga(
@@ -3600,13 +3606,15 @@ def converter_zonas_do_livro(
                                 ainda_vale=lambda f=folha, p=pagina, a=antes:
                                     _entradas_do_preparo(f, p, projeto) == a):
                             convertidas += 1
+                    except Cancelou:
+                        return convertidas
                     except Exception:  # noqa: BLE001 - fica para quando for desenhada
                         _log.exception("nao consegui converter as zonas da pagina %s",
                                        pagina.indice + 1)
                 feitas += 1
                 if progresso is not None:
                     progresso(feitas, total)
-            del img_folha                 # uma folha por vez na memoria
+            del da_vez                    # uma folha por vez na memoria
     finally:
         doc.close()
     return convertidas
@@ -5048,6 +5056,7 @@ def _trocar_pelo_final(parcial: Path, saida_final: Path) -> Path:
     )
 
 
+@motor_da_pagina.com_o_cancelar
 def processar(
     projeto: Projeto, progresso: Progresso = None, cancelado: Cancelado = None
 ) -> str:
@@ -5187,6 +5196,16 @@ class _FolhaDaVez:
         self.img: np.ndarray | None = None
         self.sem_fundo = None          # core.camadas.PaginaSemFundo da folha da vez
 
+    def passar_para(self, folha: ConfigFolha) -> None:
+        """A folha da vez passa a ser esta (a de antes sai da memoria)."""
+        if self.indice != folha.indice:
+            self.largar_as_imagens()
+            self.indice = folha.indice
+
+    def largar_as_imagens(self) -> None:
+        """As imagens saem da memoria; quem precisar delas as faz de novo."""
+        self.img, self.sem_fundo = None, None
+
 
 def _pagina_pronta(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagina,
                    da_vez: _FolhaDaVez, posicao: int, conta_das_margens=None
@@ -5199,9 +5218,7 @@ def _pagina_pronta(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagi
     2.16: varios fazem paginas ao mesmo tempo, cada um com a sua). `posicao` e o
     lugar da pagina na lista de paginas ativas (as margens iguais do item 2.4
     usam)."""
-    if da_vez.indice != folha.indice:
-        da_vez.img, da_vez.sem_fundo = None, None
-        da_vez.indice = folha.indice
+    da_vez.passar_para(folha)
     img, mono = _desenhar_a_pagina(projeto, doc, folha, pagina, projeto.qualidade_dpi, da_vez=da_vez)
     # Margens iguais (item 2.4) e a pagina movida/redimensionada na area branca
     # (D-008/D-017): a conta UNICA de "como a pagina pronta sai" (D-649),
@@ -5393,7 +5410,7 @@ def _escrever_as_paginas(projeto: Projeto, doc, ativas: list[ConfigPagina],
         return prontas
 
     _avisar(progresso, 0, total, f"Página 1 de {total}")
-    for grupo, prontas in nucleos.em_ordem(_grupos_por_folha(projeto, ativas), fazer,
+    for grupo, prontas in nucleos.em_ordem(_grupos_por_folha(projeto, ativas), motor_da_pagina.levar_o_cancelar(fazer),
                                            trabalhadores, cancelado):
         _checar(cancelado)
         for (posicao, _pagina), pronta in zip(grupo, prontas):
@@ -5539,6 +5556,7 @@ def margens_na_tela(img: np.ndarray, projeto: Projeto, pagina: ConfigPagina, con
     return margens_scantailor.compor_com_margens(img, dpi, conta.margens, suaves, livro)
 
 
+@motor_da_pagina.com_o_cancelar
 def medir_o_livro_para_as_margens(projeto: Projeto, doc, ativas: list[ConfigPagina],
                                   progresso: Progresso = None, cancelado: Cancelado = None):
     """Item 2.4: a primeira passada das margens iguais. Desenha cada folha
@@ -5555,7 +5573,7 @@ def medir_o_livro_para_as_margens(projeto: Projeto, doc, ativas: list[ConfigPagi
     total = len(ativas)
     tamanhos: list[tuple[int, int]] = []
     centros: list[tuple[float, float]] = []
-    folha_atual, img_folha = None, None
+    da_vez = _FolhaDaVez()
     for feito, pagina in enumerate(ativas):
         _checar(cancelado)
         _avisar(progresso, feito, total,
@@ -5570,16 +5588,17 @@ def medir_o_livro_para_as_margens(projeto: Projeto, doc, ativas: list[ConfigPagi
             tamanhos.append(pronto[0])
             centros.append(pronto[1])
             continue
-        if folha_atual != folha.indice:
-            img_folha = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
-            folha_atual = folha.indice
+        da_vez.passar_para(folha)
+        _folha_aberta(doc, folha, projeto.qualidade_dpi, da_vez)
         (tamanho, centro), falhas = motor_da_pagina.tentar(
-            lambda: tamanho_da_pagina_pronta(img_folha, folha, pagina, projeto, doc), voltar=False)
+            lambda: tamanho_da_pagina_pronta(
+                _folha_aberta(doc, folha, projeto.qualidade_dpi, da_vez), folha, pagina, projeto, doc),
+            voltar=False, ao_esperar=da_vez.largar_as_imagens)
         if falhas:                      # vale nesta conta, mas nao fica como medida
             _anotar_que_nao_deu(chave, (tamanho, centro))
         tamanhos.append(tamanho)
         centros.append(centro)
-    del img_folha
+    del da_vez
     conta = ms.montar_a_conta(tamanhos, projeto.qualidade_dpi,
                               ms.Margens.de(getattr(projeto, "margens_mm", None)),
                               ms.alinhamento_valido(getattr(projeto, "margens_alinhamento", None)))

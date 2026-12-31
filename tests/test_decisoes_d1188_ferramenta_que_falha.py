@@ -1109,6 +1109,22 @@ def test_tem_que_barrar_o_dividir_a_mao_com_o_motor_falhando(janela, tmp_path, m
     em cima da página. "dividir esta" corta nela e o aviso fica na folha ("Para revisar"). Sem o erro, o "Tentar de novo" leva
     o corte para onde o motor corta, e o aviso sai. O Desfazer volta o corte e o aviso juntos. Falha no código antigo: o corte
     da reserva passava pelo do motor."""
+    tela, erro, certo = _dividida_a_mao_com_a_falha(janela, tmp_path, monkeypatch)
+    da_reserva = tela.projeto.folhas[0].posicao_corte
+    erro.passou()
+    _o_aviso("Dividir", 1).click()
+    _esperar(lambda: not _avisos(), "o aviso sair da folha")
+    _assentar(tela)
+    assert tela.projeto.folhas[0].posicao_corte == pytest.approx(certo, abs=1e-3), (certo, da_reserva)
+    assert not _para_revisar(tela.projeto)
+    tela.desfazer()
+    _assentar(tela)
+    assert tela.projeto.folhas[0].posicao_corte == da_reserva and _para_revisar(tela.projeto), "o Desfazer não voltou os dois"
+
+
+def _dividida_a_mao_com_a_falha(janela, tmp_path, monkeypatch) -> tuple:  # noqa: F811
+    """A folha 1 dividida à mão ("dividir esta") na linha da reserva, com o motor de corte sem memória e o aviso à vista.
+    Devolve (tela, erro, onde o motor corta)."""
     from core import automatico as A
 
     janela.abrir_livro(_livro_de_duplas(tmp_path / "duplas.pdf", 2))
@@ -1133,20 +1149,10 @@ def test_tem_que_barrar_o_dividir_a_mao_com_o_motor_falhando(janela, tmp_path, m
     assert not _para_revisar(tela.projeto), "nada mudou no livro ainda"
     tela._dividir_esta()
     _assentar(tela)
-    folha = tela.projeto.folhas[0]
-    da_reserva = folha.posicao_corte
-    assert folha.dividir
+    assert tela.projeto.folhas[0].dividir
     _o_aviso("Dividir", 1)
     assert _para_revisar(tela.projeto), "a folha cortada na linha da reserva não está no Para revisar"
-    erro.passou()
-    _o_aviso("Dividir", 1).click()
-    _esperar(lambda: not _avisos(), "o aviso sair da folha")
-    _assentar(tela)
-    assert tela.projeto.folhas[0].posicao_corte == pytest.approx(certo, abs=1e-3), (certo, da_reserva)
-    assert not _para_revisar(tela.projeto)
-    tela.desfazer()
-    _assentar(tela)
-    assert tela.projeto.folhas[0].posicao_corte == da_reserva and _para_revisar(tela.projeto), "o Desfazer não voltou os dois"
+    return tela, erro, certo
 
 
 def test_d1193_a_faixa_de_baixo_nao_repete_o_aviso(janela, pdf, tmp_path, falhar, ligeiro):  # noqa: F811
@@ -1181,4 +1187,486 @@ def test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso(janela, pdf, tmp_p
         _esperar(lambda: not _avisos_de(guia), "o aviso sair do depois do Automático", 120)
     finally:
         janela._fechar_a_janela_do_automatico()
+    _assentar(tela)
+
+
+# --- a fila da falta de memória (31/12/2026) -----------------------------------------------------------------------
+#
+# Achado de 31/12/2026: com várias páginas juntas e o computador no limite, todas tentavam de novo ao mesmo tempo, ficavam sem
+# memória outra vez, e em 3 de 23 rodadas de verdade o Windows fechou o programa sem aviso (conserto/cai_ou_nao.txt, na pasta
+# relatorios/motor-da-previa-parte3-2026-12-23). A 2a e a 3a tentativas passaram a esperar a vez, uma página de cada vez. Estas
+# provas são da fila (core/motor_da_pagina.tentar), com erros de mentira; o que ela adianta de verdade está medido lá.
+
+def _na_fila() -> int:
+    """Quantos fios estão agora esperando a vez."""
+    quantos = 0
+    for quadro in sys._current_frames().values():
+        while quadro is not None:
+            if quadro.f_code.co_name == "esperar" and quadro.f_code.co_filename.endswith("motor_da_pagina.py"):
+                quantos += 1
+                break
+            quadro = quadro.f_back
+    return quantos
+
+
+class _outra_pagina_na_vez:
+    """`with _outra_pagina_na_vez() as outra: ...`: outra página, a que também faltou memória, está com a vez e demora.
+    outra.acabar() a termina."""
+
+    def __enter__(self):
+        import threading
+
+        from core import motor_da_pagina as M
+
+        self._acabe, com_a_vez, vezes = threading.Event(), threading.Event(), []
+
+        def fazer():
+            vezes.append(1)
+            if len(vezes) == 1:
+                raise MemoryError("de mentira")
+            com_a_vez.set()
+            self._acabe.wait(120)
+        self._fio = threading.Thread(target=lambda: M.tentar(fazer), daemon=True)
+        self._fio.start()
+        assert com_a_vez.wait(20)
+        return self
+
+    def acabar(self) -> None:
+        self._acabe.set()
+        self._fio.join(20)
+
+    def __exit__(self, *_erro) -> bool:
+        self.acabar()
+        return False
+
+
+class _EmOutroFio:
+    """fazer() num fio, com o erro ou o resultado guardado."""
+
+    def __init__(self, fazer) -> None:
+        import threading
+
+        self.resultado = self.erro = None
+
+        def correr():
+            try:
+                self.resultado = fazer()
+            except BaseException as erro:  # noqa: BLE001 - quem prova confere qual foi
+                self.erro = erro.with_traceback(None)
+        self.fio = threading.Thread(target=correr, daemon=True)
+        self.fio.start()
+
+    def acabar(self, segundos: float) -> None:
+        self.fio.join(segundos)
+        assert not self.fio.is_alive(), f"não acabou em {segundos} s"
+
+
+def _so_as_repeticoes(monkeypatch, juntar: int = 1) -> list[int]:
+    """A lista que cresce com quantas páginas estavam sendo tentadas DE NOVO juntas, a cada nova tentativa. `juntar`: as
+    primeiras tentativas de `juntar` páginas acabam juntas (para as repetições se encontrarem, se puderem)."""
+    import threading
+
+    from core import motor_da_pagina as M
+
+    verdadeira, tranca, juntas, agora = M.tentar, threading.Lock(), [], []
+    encontro = threading.Barrier(juntar)
+
+    def tentar(fazer, *a, **k):
+        if M.dentro_de_uma_tentativa():
+            return verdadeira(fazer, *a, **k)
+        vezes = []
+
+        def contada():
+            vezes.append(1)
+            if len(vezes) == 1:
+                try:
+                    return fazer()
+                finally:
+                    try:
+                        encontro.wait(30)
+                    except threading.BrokenBarrierError:
+                        pass
+            with tranca:
+                agora.append(1)
+                juntas.append(len(agora))
+            try:
+                time.sleep(0.05)
+                return fazer()
+            finally:
+                with tranca:
+                    agora.pop()
+        return verdadeira(contada, *a, **k)
+    monkeypatch.setattr(M, "tentar", tentar)
+    return juntas
+
+
+@pytest.mark.parametrize("ferramenta", list(FERRAMENTAS))
+def test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez(pdf, tmp_path, monkeypatch, falhar, ferramenta):  # noqa: F811
+    """Duas páginas sendo feitas juntas e a mesma ferramenta sem memória nas duas: as novas tentativas nunca andam juntas. Vale
+    para todas as ferramentas, porque só `tentar` repete. Falha no código de antes da fila (694e4b76): 2 juntas."""
+    from core.pdf_io import abrir_pdf
+
+    livro = pdf
+    if ferramenta in EM_CAMADAS:
+        from tests.test_tirar_fundo_no_programa import _pdf_camadas
+
+        _pdf_camadas(tmp_path, "livro.pdf", paginas=2)
+        livro = str(tmp_path / "livro.pdf")
+    projetos = [_projeto_com(livro, ferramenta) for _ in range(2)]
+    for projeto in projetos:
+        projeto.tem_camadas = ferramenta in EM_CAMADAS
+    erro = falhar(ferramenta)
+    juntas = _so_as_repeticoes(monkeypatch, juntar=2)
+
+    def desenhar(projeto):
+        doc = abrir_pdf(projeto.caminho_entrada)
+        try:
+            P.renderizar_pagina(doc, projeto, projeto.paginas[0], dpi=projeto.qualidade_dpi)
+        finally:
+            doc.close()
+    fios = [_EmOutroFio(lambda p=p: desenhar(p)) for p in projetos]
+    for fio in fios:
+        fio.acabar(170)
+        assert fio.erro is None or isinstance(fio.erro, P.FiltroNaoFuncionou), repr(fio.erro)
+    assert erro.vezes, "o erro de mentira não foi alcançado: o teste não provou nada"
+    assert len(juntas) == 4 and max(juntas) == 1, f"tentando de novo juntas: {juntas}"
+
+
+def test_d1188_a_fila_mora_num_lugar_so():
+    """Só core/motor_da_pagina.tentar repete e espera: nenhuma ferramenta tem a sua própria fila ou conta de tentativas."""
+    from pathlib import Path
+
+    raiz = Path(P.__file__).resolve().parents[1]
+    donos = {arquivo.name for onde in ("core", "ui") for arquivo in (raiz / onde).rglob("*.py")
+             if any(nome in arquivo.read_text(encoding="utf-8") for nome in ("_FILA_DA_MEMORIA", "ESPERA_NA_FILA_S", "TENTATIVAS + 1"))}
+    assert donos == {"motor_da_pagina.py"}
+
+
+def test_d1188_o_fio_da_tela_nunca_espera_na_fila():
+    """Com outra página na vez, a conta feita no fio da tela tenta as três vezes na hora, como antes."""
+    from core import motor_da_pagina as M
+
+    vezes = []
+
+    def fazer():
+        vezes.append(1)
+        raise MemoryError("de mentira")
+    with _outra_pagina_na_vez():
+        comeco = time.monotonic()
+        with pytest.raises(MemoryError):
+            M.tentar(fazer)
+        assert time.monotonic() - comeco < 1.0
+    assert len(vezes) == 3
+
+
+def test_d1188_erro_que_nao_e_memoria_nao_passa_pela_fila():
+    """Com outra página na vez, o erro que não é falta de memória é tentado de novo na hora, num fio de trás."""
+    from core import motor_da_pagina as M
+
+    vezes = []
+
+    def fazer():
+        vezes.append(1)
+        raise ValueError("de mentira")
+    with _outra_pagina_na_vez():
+        comeco = time.monotonic()
+        fio = _EmOutroFio(lambda: M.tentar(fazer))
+        fio.acabar(10)
+        assert time.monotonic() - comeco < 1.0
+    assert isinstance(fio.erro, ValueError) and len(vezes) == 3
+
+
+def test_d1188_o_prazo_da_fila_acaba_e_a_pagina_e_tentada_assim_mesmo(pdf, monkeypatch, falhar):  # noqa: F811
+    """A página da vez não acaba nunca: passado o prazo (aqui encurtado; no programa, 120 s), a que espera tenta as outras vezes
+    e fica com o aviso. O prazo é um só para as três tentativas."""
+    from core import motor_da_pagina as M
+
+    monkeypatch.setattr(M, "ESPERA_NA_FILA_S", 1.5, raising=False)
+    projeto = _projeto_com(pdf, "letras_com_a_cor")
+    erro = falhar("letras_com_a_cor")
+    voltas = []
+    verdadeira = M.parar_se_ninguem_quer
+    monkeypatch.setattr(M, "parar_se_ninguem_quer", lambda: (voltas.append(time.monotonic()), verdadeira()))
+    with _outra_pagina_na_vez():
+        fio = _EmOutroFio(lambda: _desenhar(projeto))
+        fio.acabar(90)
+    assert fio.erro is None and fio.resultado is not None
+    assert erro.vezes == 3
+    assert _frases_do_aviso(projeto)
+    na_espera = [b for a, b in zip(voltas, voltas[1:]) if 0.09 < b - a < 0.3]
+    assert len(na_espera) >= 5 and na_espera[-1] - na_espera[0] < 2.5, "não esperou, ou esperou o prazo mais de uma vez"
+
+
+def test_d1188_um_tentar_dentro_do_outro_nao_espera_por_si_mesmo():
+    """Quem está com a vez chama outra conta que também repete (o preparo da página chama o Dividir, por exemplo): a de dentro
+    não entra na fila, senão esperaria por ela mesma."""
+    from core import motor_da_pagina as M
+
+    vezes = []
+
+    def dentro():
+        vezes.append(1)
+        raise MemoryError("de mentira")
+    fio = _EmOutroFio(lambda: M.tentar(lambda: M.tentar(dentro)))
+    fio.acabar(5)
+    assert isinstance(fio.erro, MemoryError) and len(vezes) == 3
+
+
+def test_d1188_o_pdf_com_todas_as_paginas_sem_memoria_termina_e_sai_igual(pdf, tmp_path, monkeypatch):  # noqa: F811
+    """O PDF com quatro páginas ao mesmo tempo, e a primeira tentativa de todas sem memória: nada trava, uma de cada vez é
+    tentada de novo, e o PDF sai ponto por ponto igual ao feito sem erro."""
+    from core import nucleos
+    from tests.test_motor_da_previa import _paginas_do_pdf
+
+    monkeypatch.setattr(nucleos, "quantos_trabalhadores", lambda *a, **k: 4)
+    projeto = _projeto_com(pdf, "biblioteca_do_preto")
+    certas = _paginas_do_pdf(projeto, tmp_path / "certo.pdf", monkeypatch)
+    projeto = _projeto_com(pdf, "biblioteca_do_preto")
+    juntas = _so_as_repeticoes(monkeypatch)
+    ja, verdadeira = set(), P._preparar_a_pagina
+
+    def preparar(projeto_, doc, folha, pagina, *a, **k):
+        if pagina.indice not in ja:
+            ja.add(pagina.indice)
+            raise MemoryError("de mentira")
+        return verdadeira(projeto_, doc, folha, pagina, *a, **k)
+    monkeypatch.setattr(P, "_preparar_a_pagina", preparar)
+    fio = _EmOutroFio(lambda: _paginas_do_pdf(projeto, tmp_path / "saida.pdf", monkeypatch))
+    fio.acabar(170)
+    assert fio.erro is None, repr(fio.erro)
+    assert len(juntas) == len(projeto.paginas) and max(juntas) == 1, juntas
+    assert len(fio.resultado) == len(certas)
+    for n, (saiu, certa) in enumerate(zip(fio.resultado, certas)):
+        assert np.array_equal(saiu, certa), f"a página {n + 1} saiu diferente"
+
+
+def _as_imagens(monkeypatch) -> list:
+    """Referências fracas de toda folha aberta e de toda página preparada: dizem se elas ainda estão na memória."""
+    import weakref
+
+    import core.pdf_io
+
+    vistas = []
+
+    def olhando(verdadeira, qual):
+        def nova(*a, **k):
+            feita = verdadeira(*a, **k)
+            vistas.append(weakref.ref(qual(feita)))
+            return feita
+        return nova
+    abrir = olhando(core.pdf_io.pagina_para_array, lambda img: img)
+    monkeypatch.setattr(core.pdf_io, "pagina_para_array", abrir)
+    monkeypatch.setattr(P, "pagina_para_array", abrir)
+    monkeypatch.setattr(P, "_preparar_a_pagina", olhando(P._preparar_a_pagina, lambda preparada: preparada.imagem))
+    return vistas
+
+
+def _sem_memoria_em(monkeypatch, modulo, nome: str) -> None:
+    """A conta anda (a folha é aberta e tudo é feito) e, no fim, falta memória."""
+    verdadeira = getattr(modulo, nome)
+
+    def nova(*a, **k):
+        verdadeira(*a, **k)
+        raise MemoryError("de mentira")
+    monkeypatch.setattr(modulo, nome, nova)
+
+
+def _os_que_param(projeto, monkeypatch, tmp_path) -> dict:
+    """Tudo o que roda por trás com um Cancelar (ou "parar"): nome -> (a função que falha, fazer(cancelado))."""
+    from core import automatico as A
+    from core import zonas_na_folha
+    from core.pdf_io import abrir_pdf
+
+    projeto.caminho_saida = str(tmp_path / "saida.pdf")
+
+    def com_o_livro(fazer):
+        doc = abrir_pdf(projeto.caminho_entrada)
+        try:
+            return fazer(doc)
+        finally:
+            doc.close()
+    monkeypatch.setattr(zonas_na_folha, "paginas_por_converter", lambda p: list(p.paginas))
+    monkeypatch.setattr(zonas_na_folha, "geometria_valida", lambda g: False)
+    pedido = A.Pedido([A.ENDIREITAR], {})
+    return {
+        "o PDF": ((P, "_desenhar_uma_vez"), lambda c: P.processar(projeto, cancelado=c)),
+        "a análise": ((P, "_analisar_a_folha_uma_vez"), lambda c: P.analisar_projeto(projeto, cancelado=c)),
+        "o tamanho do livro": ((P, "_medir_o_tamanho_da_pagina"), lambda c: P.medir_conteudo_do_livro(projeto, cancelado=c)),
+        "as margens": ((P, "tamanho_da_pagina_pronta"), lambda c: com_o_livro(
+            lambda doc: P.medir_o_livro_para_as_margens(projeto, doc, projeto.paginas, cancelado=c))),
+        "as marcações": ((P, "_so_a_geometria"), lambda c: P.converter_zonas_do_livro(projeto, cancelado=c)),
+        "o Automático": ((A, "_medir_a_folha_uma_vez"), lambda c: A.medir(A.fotografar(projeto, pedido), cancelado=c)),
+        "o depois do Automático": ((P, "_desenhar_uma_vez"), lambda c: com_o_livro(
+            lambda doc: A.depois_da_pagina(doc, A.copia_para_a_previa(projeto), pedido, 0, 110, cancelado=c))),
+    }
+
+
+@pytest.mark.parametrize("qual", ["o PDF", "a análise", "o tamanho do livro", "as margens", "as marcações", "o Automático",
+                                  "o depois do Automático"])
+def test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar(pdf, tmp_path, monkeypatch, qual):  # noqa: F811
+    """Faltou memória e outra página está com a vez. Enquanto espera, a folha aberta e a página preparada já saíram da memória
+    (sem a limpeza do Python ajudando), e o Cancelar para na hora, sem fazer mais nada."""
+    import gc
+
+    from core import nucleos
+
+    monkeypatch.setattr(nucleos, "quantos_trabalhadores", lambda *a, **k: 2)
+    projeto = _projeto_com(pdf, "conteudo")
+    onde, fazer = _os_que_param(projeto, monkeypatch, tmp_path)[qual]
+    imagens = _as_imagens(monkeypatch)
+    _sem_memoria_em(monkeypatch, *onde)
+    cancelou = []
+    gc.collect()
+    gc.disable()
+    try:
+        with _outra_pagina_na_vez():
+            fio = _EmOutroFio(lambda: fazer(lambda: bool(cancelou)))
+            juntos = 2 if qual in ("o PDF", "a análise") else 1
+            _esperar(lambda: _na_fila() == juntos, "as páginas na fila", 60)
+            assert imagens, "nenhuma folha foi aberta: o teste não provou nada"
+            vivas = [i for i, r in enumerate(imagens) if r() is not None]
+            abertas = len(imagens)
+            assert not vivas, f"esperando a vez com {len(vivas)} imagens de {abertas} na memória"
+            cancelou.append(1)
+            comeco = time.monotonic()
+            fio.acabar(5)
+            assert time.monotonic() - comeco < 1.5
+        assert len(imagens) == abertas, "abriu outra folha depois do Cancelar"
+    finally:
+        gc.enable()
+    if qual == "as marcações":
+        assert fio.erro is None and fio.resultado == 0
+    else:
+        assert isinstance(fio.erro, P.Cancelou), repr(fio.erro)
+    assert not (tmp_path / "saida.pdf").exists()
+
+
+@pytest.mark.parametrize("como", ["vai para longe", "abre outro livro", "fecha o programa"])
+@pytest.mark.parametrize("o_que", ["a página grande", "o desentortar por trás"])
+def test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai(janela, pdf, tmp_path, monkeypatch, falhar,  # noqa: F811
+                                                                 o_que, como):
+    """A página da tela esperando a vez: a janela continua respondendo, as imagens dela saem da memória, e ela para na hora
+    quando a pessoa vai para longe, abre outro livro ou fecha o programa."""
+    import shutil
+
+    from tests.test_motor_da_previa_parte3 import _livro_pequeno
+
+    livro = tmp_path / "comprido.pdf"
+    _livro_pequeno(livro, 8)
+    shutil.copy(livro, tmp_path / "outro.pdf")
+    janela.abrir_livro(str(livro))
+    janela.show()
+    tela = janela.tela_conferir
+    _esperar(lambda: tela.previas is not None and tela.previas.ja_pronta(0, tela._dpi_atual) is not None, "a página 1")
+    _assentar(tela)
+    imagens = _as_imagens(monkeypatch)
+    erro = falhar("desentortar")
+    with _outra_pagina_na_vez():
+        if o_que == "a página grande":
+            _por(tela, "desentortar")
+        else:
+            for campo, valor in FERRAMENTAS["desentortar"][0].items():
+                setattr(tela.projeto.paginas[0], campo, valor)
+            _sem_memorias()
+            assert tela.previas.pedir_desentortar(0)
+        _esperar(lambda: _na_fila() >= 1, "a página na fila", 60)
+        assert erro.vezes and imagens
+        esperando = _na_fila()
+        _esperar(lambda: not [r for r in imagens if r() is not None] or _na_fila() != esperando, "as imagens saírem", 10)
+        assert _na_fila() == esperando and not [r for r in imagens if r() is not None]
+        assert _maior_parada(1.0) < 0.5, "a janela parou"
+        erro.passou()
+        comeco = time.monotonic()
+        if como == "vai para longe":
+            tela._ir_para(7)
+            _esperar(lambda: _na_fila() == 0, "a página sair da fila", 5)
+        elif como == "abre outro livro":
+            janela.abrir_livro(str(tmp_path / "outro.pdf"))
+        else:
+            janela.close()
+        assert _na_fila() == 0
+        assert time.monotonic() - comeco < 4.0
+
+
+def _maior_parada(segundos: float) -> float:
+    """O maior tempo que a janela passou sem responder, nestes segundos."""
+    maior, antes = 0.0, time.monotonic()
+    fim = antes + segundos
+    while time.monotonic() < fim:
+        QCoreApplication.processEvents()
+        agora = time.monotonic()
+        maior, antes = max(maior, agora - antes), agora
+        time.sleep(0.005)
+    return maior
+
+
+@pytest.mark.parametrize("depois", ["a outra acaba", "a pessoa arrasta a linha", "fecha o programa"])
+def test_d1188_o_tentar_de_novo_do_corte_a_mao_nao_para_a_janela(janela, tmp_path, monkeypatch, ligeiro, depois):  # noqa: F811
+    """Falta memória no motor de corte e outra página está com a vez. O clique no "Tentar de novo" da folha dividida à mão volta
+    na hora, a bolinha gira, o botão fica desligado e um segundo clique não começa outra conta. Quando chega a vez, o corte vai
+    para onde o motor corta; se a pessoa arrastou a linha antes, fica a dela; fechando o programa, a conta para. Antes a conta era
+    no fio da tela: com a fila, a janela pararia até 2 minutos (31/12/2026)."""
+    from ui.tela_conferir import ABA_CORTE
+
+    tela, erro, certo = _dividida_a_mao_com_a_falha(janela, tmp_path, monkeypatch)
+    da_reserva = tela.projeto.folhas[0].posicao_corte
+    botao = _o_aviso("Dividir", 1)
+    antes = erro.vezes
+    with _outra_pagina_na_vez() as outra:
+        comeco = time.monotonic()
+        botao.click()
+        assert time.monotonic() - comeco < 0.5, "o clique segurou a janela"
+        _esperar(lambda: _na_fila() == 1, "a conta na fila", 30)
+        assert erro.vezes == antes + 1
+        assert _maior_parada(1.0) < 0.5, "a janela parou"
+        assert tela.bolinha_da_pagina.carregando, "a bolinha não gira"
+        assert tela.visualizadores[ABA_CORTE].lendo_a_linha, "falta o \"atualizando...\" na folha"
+        assert [a[2].isEnabled() for a in _avisos()] == [False], "o botão continua ligado"
+        tela._tentar_de_novo(0)
+        _maior_parada(0.5)
+        assert _na_fila() == 1 and erro.vezes == antes + 1, "começou outra conta"
+        erro.passou()
+        if depois == "fecha o programa":
+            comeco = time.monotonic()
+            janela.close()
+            assert _na_fila() == 0 and time.monotonic() - comeco < 4.0
+            assert tela.projeto.folhas[0].posicao_corte == da_reserva
+            return
+        if depois == "a pessoa arrasta a linha":
+            tela._mover_corte(0.41)
+        outra.acabar()
+    _esperar(lambda: not tela._dividindo_de_novo, "a conta acabar", 30)
+    _esperar(lambda: not _avisos(), "o aviso sair da folha")
+    _assentar(tela)
+    _maior_parada(0.6)
+    esperado = 0.41 if depois == "a pessoa arrasta a linha" else certo
+    assert tela.projeto.folhas[0].posicao_corte == pytest.approx(esperado, abs=1e-3), (certo, da_reserva)
+    assert not tela.bolinha_da_pagina.carregando
+
+
+@pytest.mark.parametrize("depois", ["muda a opção", "fecha a tela cheia"])
+def test_d1188_a_tela_cheia_dos_filtros_nao_segura_a_fila(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro, depois):  # noqa: F811
+    """Uma opção mexida na tela cheia dos filtros, com a ferramenta sem memória e outra página na vez: mudar a opção ou fechar a
+    tela cheia tira aquele desenho da fila na hora."""
+    from ui.widgets.filtros_tela_cheia import FiltrosEmTelaCheia
+
+    tela = _abrir(janela, pdf, tmp_path)
+    _sem_memorias()
+    erro = falhar("letras_com_a_cor")
+    outra_janela = FiltrosEmTelaCheia(tela, parent=janela)
+    outra_janela.show()
+    try:
+        with _outra_pagina_na_vez():
+            outra_janela.escolher(PRETO_E_BRANCO)
+            outra_janela._guardar_opcao("letras_com_a_cor", True)
+            _esperar(lambda: _na_fila() == 1, "o desenho na fila", 90)
+            assert erro.vezes == 1
+            if depois == "muda a opção":
+                outra_janela._guardar_opcao("letras_com_a_cor", False)
+            else:
+                outra_janela.close()
+            _esperar(lambda: _na_fila() == 0, "o desenho sair da fila", 5)
+            assert erro.vezes == 1
+    finally:
+        outra_janela.close()
     _assentar(tela)

@@ -20,7 +20,7 @@ from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Sig
 from core import desentortar_scantailor, etapas, paginas_guardadas
 from core.motor_da_pagina import (_SINAIS_DE_FALTA_DE_MEMORIA, Desistiu, Fotografia, Guardados,  # noqa: F401
                                   anotando, diminuir, falhas_de, faltou_memoria, ouvindo,
-                                  por_as_falhas, usando)
+                                  podendo_cancelar, por_as_falhas, usando)
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
 from core.pdf_io import ErroPDF, abrir_pdf
@@ -469,12 +469,14 @@ class TarefaDividirFolhas(QThread):
                 if self._cancelar:
                     return
                 self.progresso.emit(n, total)
-                with ouvindo() as ouvido:
+                with ouvindo() as ouvido, podendo_cancelar(lambda: self._cancelar):
                     medidas[folha] = dividir_a_mao.medir_para_dividir(self.projeto, folha, jeito)
                 self.conta.emit(folha, ouvido.falhas)
             self.progresso.emit(total, total)
             if not self._cancelar:
                 self.concluida.emit(medidas)
+        except Cancelou:
+            pass
         except Exception as erro:  # noqa: BLE001 - nada pode derrubar o programa
             registrar_erro("dividir as escolhidas", traceback.format_exc())
             self.falhou.emit(_mensagem_amigavel(erro))
@@ -529,13 +531,15 @@ class TarefaLerLinhas(QThread):
                     return
                 self.progresso.emit(n, total)
                 folha, rotacao, jeito = chave
-                with ouvindo() as ouvido:
+                with ouvindo() as ouvido, podendo_cancelar(lambda: self._cancelar):
                     lidas[chave] = dividir_a_mao.ler_a_linha(self.caminho_pdf, folha, rotacao, jeito)
                 self.conta.emit(folha, ouvido.falhas)
                 self.lida.emit(chave, lidas[chave])
             self.progresso.emit(total, total)
             if not self._cancelar:
                 self.concluida.emit(lidas)
+        except Cancelou:
+            pass
         except Exception as erro:  # noqa: BLE001 - nada pode derrubar o programa
             registrar_erro("ler a linha do motor de corte", traceback.format_exc())
             self.falhou.emit(_mensagem_amigavel(erro))
@@ -877,6 +881,7 @@ class _SinaisDesentortar(QObject):
     """Sinais da tarefa do desentortar (QRunnable nao emite sinal sozinho)."""
 
     medido = Signal(int)          # indice da pagina (deu certo ou falhou)
+    largado = Signal(int)         # ninguem a queria mais: parou no meio
 
 
 class _TarefaMedirDesentortar(QRunnable):
@@ -889,15 +894,18 @@ class _TarefaMedirDesentortar(QRunnable):
     `medido(indice)`: a chave das previas daquela pagina muda sozinha
     (estado_do_desentortar) e a tela desenha de novo. Falha nunca sobe: vai
     para o erros.log e a pagina fica sem desentortar na tela (como antes).
+    `ainda_vale()` False: ninguem a quer mais, e ela para (`largado`), tambem
+    esperando a vez na fila da falta de memoria (core/motor_da_pagina.tentar).
     Arriscado: chamar medir_o_desentortar no fio da tela (trava 3 a 8 s)."""
 
     def __init__(self, caminho_pdf: str, projeto: Projeto, indice_pagina: int,
-                 sinais: _SinaisDesentortar) -> None:
+                 sinais: _SinaisDesentortar, ainda_vale=None) -> None:
         super().__init__()
         self.caminho_pdf = caminho_pdf
         self.projeto = projeto
         self.indice_pagina = indice_pagina
         self.sinais = sinais
+        self.ainda_vale = ainda_vale
 
     def run(self) -> None:
         try:
@@ -906,9 +914,13 @@ class _TarefaMedirDesentortar(QRunnable):
                 if desentortar_por_medir(self.projeto, pagina):
                     doc = abrir_pdf(self.caminho_pdf)
                     try:
-                        medir_o_desentortar(doc, self.projeto, pagina)
+                        with usando(None, self.ainda_vale):
+                            medir_o_desentortar(doc, self.projeto, pagina)
                     finally:
                         doc.close()
+        except Desistiu:
+            _emitir_se_vivo(self.sinais, self.sinais.largado, self.indice_pagina)
+            return
         except Exception:  # noqa: BLE001 - a medida que falha nao derruba a tela
             registrar_erro("desentortar_por_tras", traceback.format_exc())
         _emitir_se_vivo(self.sinais, self.sinais.medido, self.indice_pagina)
@@ -1098,7 +1110,8 @@ class _TarefaPrevia(QRunnable):
                 return _Desenho(diminuir(img, self.dpi_do_desenho, self.dpi))
             with anotando(pagina, projeto.folhas[pagina.folha]) as anotado:
                 if pedido.tipo == _Pedido.RECORTE:
-                    img = self._para_recorte(doc, projeto, pagina)
+                    with usando(None, lambda: pedido.valendo):
+                        img = self._para_recorte(doc, projeto, pagina)
                 else:
                     with usando(pedido.guardados, lambda: pedido.valendo):
                         img = self._a_pagina_pronta(doc, projeto, pagina, pedido)
@@ -1293,6 +1306,9 @@ class GerenciadorPrevias(QObject):
         self._nao_desentortou: dict[int, str] = {}     # pagina: a impressao em que a medida falhou
         self._sinais_desentortar = _SinaisDesentortar()
         self._sinais_desentortar.medido.connect(self._desentortar_chegou)
+        self._sinais_desentortar.largado.connect(self._desentortar_largado)
+        # As leituras que a tela faz por tras deste livro (acompanhar): param com ele.
+        self._da_tela: list = []
 
     # --- a chave ------------------------------------------------------------
 
@@ -1929,9 +1945,20 @@ class GerenciadorPrevias(QObject):
         if indice not in self._medindo:
             self._medindo[indice] = self._impressao(indice)
             self._pool_desentortar.start(
-                _TarefaMedirDesentortar(self.caminho_pdf, self.projeto, indice,
-                                        self._sinais_desentortar))
+                _TarefaMedirDesentortar(self.caminho_pdf, self.projeto, indice, self._sinais_desentortar,
+                                        lambda: self._quer_o_desentortar(indice)))
         return True
+
+    def _quer_o_desentortar(self, indice: int) -> bool:
+        """Alguem ainda quer a medida desta pagina? (o livro e este, e ela e a da vez ou vizinha)"""
+        da_vez = self._pagina_da_vez
+        return not self._parado and (da_vez is None or abs(indice - da_vez) <= PAGINAS_ADIANTADAS)
+
+    def _desentortar_largado(self, indice: int) -> None:
+        """A medida parou no meio porque a pessoa saiu da pagina: nao conta como
+        falha, e quem voltar a ela pede de novo."""
+        self._medindo.pop(indice, None)
+        self.desentortar_medido.emit(indice)
 
     def _desentortar_chegou(self, indice: int) -> None:
         """A medida terminou (ou falhou). Se a pagina ainda esta por medir
@@ -2028,8 +2055,18 @@ class GerenciadorPrevias(QObject):
         self._volta += 1
         self.invalidar()
 
+    def acompanhar(self, tarefa) -> None:
+        """Uma leitura deste livro que a tela faz por tras (ui.tarefas.TarefaLerLinhas, TarefaDividirFolhas): para e e
+        esperada junto com as previas, ao trocar de livro ou fechar (parar). Chamar antes do start() dela."""
+        self._da_tela = [t for t in self._da_tela if t.isRunning()] + [tarefa]
+        if self._parado:
+            tarefa.cancelar()
+
     def parar(self) -> None:
-        """Esvazia as filas e espera as tarefas em andamento (ate 3s cada).
+        """Esvazia as filas e espera as tarefas em andamento (ate 3s cada). Os
+        desenhos e as leituras que estao andando sabem na hora que ninguem os
+        quer mais e param no proximo passo, tambem os que esperam a vez na fila
+        da falta de memoria (core/motor_da_pagina.tentar).
         Chamar ao trocar de livro ou fechar, para nao deixar thread orfa
         escrevendo num projeto que ja foi trocado. Desde 09/11/2026, depois
         daqui o gerenciador nao comeca mais nenhuma tarefa (_por_na_fila), nem
@@ -2037,12 +2074,18 @@ class GerenciadorPrevias(QObject):
         self._parado = True
         for pedido in list(self._fila):
             self._largar(pedido)
+        for pedido in self._andando:
+            self._nao_vale_mais(pedido)
+        for tarefa in self._da_tela:
+            tarefa.cancelar()
         self._pool.clear()
         self._pool_cartoes.clear()
         self._pool_desentortar.clear()
         self._pool.waitForDone(3000)
         self._pool_cartoes.waitForDone(3000)
         self._pool_desentortar.waitForDone(10000)
+        for tarefa in self._da_tela:
+            tarefa.wait(3000)
         # As imagens deste livro saem da memoria agora: este objeto pode durar
         # ate a janela fechar (centenas de MB por livro aberto)
         self._cache.clear()

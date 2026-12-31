@@ -85,33 +85,41 @@ SO_NESTA, TODAS, DAQUI_EM_DIANTE = "nesta", "todas", "daqui"
 
 class _Sinais(QObject):
     pronta = Signal(object, object, object)  # chave, imagem, {ferramenta: motivo} do que falhou nela
+    largada = Signal(object)                 # chave: ninguém a queria mais, parou no meio
 
 
 class _TarefaDasOpcoes(QRunnable):
     """A página com um filtro e opções que ainda não foram gravados, em segundo
     plano, pelo MESMO caminho do PDF numa cópia da página (core.pipeline.
     desenhar_para_mostrar: a função do PDF, na resolução dele, diminuída a
-    DPI_DA_TELA_CHEIA): o que a tela cheia mostra é o que vai sair."""
+    DPI_DA_TELA_CHEIA): o que a tela cheia mostra é o que vai sair.
+    `ainda_vale()` False: ninguém a quer mais, e ela para no próximo passo
+    (também esperando a vez na fila da falta de memória) e avisa `largada`."""
 
-    def __init__(self, chave, caminho_pdf, projeto, copia, filtro, sinais) -> None:
+    def __init__(self, chave, caminho_pdf, projeto, copia, filtro, sinais, ainda_vale=None) -> None:
         super().__init__()
+        self.ainda_vale = ainda_vale
         self.chave, self.caminho_pdf, self.projeto = chave, caminho_pdf, projeto
         self.copia, self.filtro, self.sinais = copia, filtro, sinais
 
     def run(self) -> None:
         try:
-            from core.motor_da_pagina import ouvindo
+            from core.motor_da_pagina import Desistiu, ouvindo, usando
             from core.pdf_io import abrir_pdf
             from core.pipeline import desenhar_para_mostrar
 
             doc = abrir_pdf(self.caminho_pdf)
             try:
-                with ouvindo() as ouvido:
+                with ouvindo() as ouvido, usando(None, self.ainda_vale):
                     saida, _ = desenhar_para_mostrar(doc, self.projeto, self.copia, DPI_DA_TELA_CHEIA,
                                                      self.filtro)
             finally:
                 doc.close()
             self.sinais.pronta.emit(self.chave, saida, ouvido.falhas)
+        except Desistiu:
+            from ui.tarefas import _emitir_se_vivo
+
+            _emitir_se_vivo(self.sinais, self.sinais.largada, self.chave)
         except Exception:  # noqa: BLE001 - a tela cheia nunca derruba o programa
             registrar_erro("filtros em tela cheia", traceback.format_exc())
 
@@ -406,10 +414,13 @@ class FiltrosEmTelaCheia(QDialog):
         # a última página grande posta, por página (D-1046: fica até a nova chegar)
         self._ultima: tuple | None = None
         self._pedidas: set = set()
+        self._da_vez: dict = {}          # filtro -> a chave que a tela mostra dele: as outras param no meio
+        self._fechada = False
         self._pool = QThreadPool(self)
         self._pool.setMaxThreadCount(1)
         self._sinais = _Sinais()
         self._sinais.pronta.connect(self._chegou)
+        self._sinais.largada.connect(self._largada)
 
         fora = QVBoxLayout(self)
         fora.setContentsMargins(0, 0, 0, 0)
@@ -835,16 +846,24 @@ class FiltrosEmTelaCheia(QDialog):
         conferir = self.conferir
         indice = conferir.indice_pagina
         if not self._mexido(filtro):
+            self._da_vez.pop(filtro, None)
             return conferir.previas.pegar_com_filtro(indice, DPI_DA_TELA_CHEIA, filtro)
         copia = self.pagina_mexida(filtro)
-        chave = self._chave(filtro)
+        chave = self._da_vez[filtro] = self._chave(filtro)
         if chave in self._imagens:
             return self._imagens[chave]
         if chave not in self._pedidas:
             self._pedidas.add(chave)
-            self._pool.start(_TarefaDasOpcoes(chave, conferir.previas.caminho_pdf, conferir.projeto,
-                                              copia, filtro, self._sinais))
+            self._pool.start(_TarefaDasOpcoes(
+                chave, conferir.previas.caminho_pdf, conferir.projeto, copia, filtro, self._sinais,
+                lambda: not self._fechada and self._da_vez.get(filtro) == chave))
         return None
+
+    def _largada(self, chave) -> None:
+        """Uma imagem que parou no meio porque a pessoa mudou a opção: pode ser pedida de novo."""
+        self._pedidas.discard(chave)
+        if not self._fechada:
+            self.atualizar()
 
     def _chave(self, filtro: str) -> tuple:
         """A página da vez no `filtro` com o que foi mexido aqui: uma imagem só."""
@@ -950,7 +969,8 @@ class FiltrosEmTelaCheia(QDialog):
             super().keyPressEvent(evento)
 
     def done(self, resultado) -> None:  # noqa: D401 - nome do Qt
-        """Ao fechar (de qualquer jeito), solta os sinais da tela de conferir."""
+        """Ao fechar (de qualquer jeito), solta os sinais da tela de conferir, e o desenho que estiver andando para."""
+        self._fechada = True
         try:
             if self.conferir.previas is not None:
                 self.conferir.previas.pronta.disconnect(self._previa_chegou)

@@ -36,9 +36,12 @@ Só contas: não importa ui/ nem core/pipeline.
 from __future__ import annotations
 
 import copy
+import functools
 import hashlib
+import inspect
 import re
 import threading
+import time
 import traceback
 from collections import OrderedDict
 from dataclasses import dataclass
@@ -374,6 +377,10 @@ class Guardados:
     def guardar_preparada(self, marca: str, preparada: Preparada) -> None:
         self._preparada = (marca, preparada.copia())
 
+    def largar_a_preparada(self) -> None:
+        """A página preparada sai da memória (o próximo desenho a faz de novo)."""
+        self._preparada = None
+
     def bytes(self) -> int:
         """Quanto de memória isto ocupa."""
         total = self._preparada[1].imagem.nbytes if self._preparada is not None else 0
@@ -389,6 +396,13 @@ _NESTE_FIO = threading.local()
 
 class Desistiu(Exception):
     """Ninguém quer mais este desenho (a pessoa já mudou a página, ou foi para longe dela). Não é erro."""
+
+    nao_e_falha = True              # tentar() não repete
+
+
+class Cancelou(Exception):
+    """A pessoa apertou cancelar. Não é erro. É a de core/pipeline.Cancelou (mora aqui porque quem espera a vez na fila
+    da falta de memória também a levanta)."""
 
     nao_e_falha = True              # tentar() não repete
 
@@ -415,11 +429,53 @@ def guardados_deste_fio() -> Guardados | None:
     return getattr(_NESTE_FIO, "agora", (None, None))[0]
 
 
+class podendo_cancelar:
+    """`with podendo_cancelar(cancelado): ...`: o trabalho deste fio (o PDF, a medida do livro, o Automático) para entre
+    um passo e outro, com Cancelou, quando `cancelado()` disser que sim. None: continua valendo o de fora."""
+
+    def __init__(self, cancelado: Callable[[], bool] | None) -> None:
+        self._cancelado = cancelado
+
+    def __enter__(self) -> None:
+        self._antes = getattr(_NESTE_FIO, "cancelado", None)
+        if self._cancelado is not None:
+            _NESTE_FIO.cancelado = self._cancelado
+
+    def __exit__(self, *_erro) -> bool:
+        _NESTE_FIO.cancelado = self._antes
+        return False
+
+
+def com_o_cancelar(funcao: Callable) -> Callable:
+    """Para as funções que recebem `cancelado`: elas trabalham dentro de podendo_cancelar(cancelado)."""
+    assinatura = inspect.signature(funcao)
+
+    @functools.wraps(funcao)
+    def nova(*args, **kwargs):
+        with podendo_cancelar(assinatura.bind_partial(*args, **kwargs).arguments.get("cancelado")):
+            return funcao(*args, **kwargs)
+    return nova
+
+
+def levar_o_cancelar(fazer: Callable) -> Callable:
+    """`fazer` para rodar em outros fios (core/nucleos), que param pelo cancelar do fio que chama esta função."""
+    cancelado = getattr(_NESTE_FIO, "cancelado", None)
+
+    def nova(*args, **kwargs):
+        with podendo_cancelar(cancelado):
+            return fazer(*args, **kwargs)
+    return nova
+
+
 def parar_se_ninguem_quer() -> None:
-    """Entre um passo e outro do desenho: levanta Desistiu se quem pediu já não o quer."""
+    """Entre um passo e outro do desenho, e enquanto se espera a vez na fila: levanta Desistiu se quem pediu já não o
+    quer (usando), e Cancelou se a pessoa cancelou (podendo_cancelar)."""
     ainda_vale = getattr(_NESTE_FIO, "agora", (None, None))[1]
     if ainda_vale is not None and not ainda_vale():
         raise Desistiu
+    cancelado = getattr(_NESTE_FIO, "cancelado", None)
+    if cancelado is not None and cancelado():
+        raise Cancelou
 
 
 # --- quando uma ferramenta falha -------------------------------------------------------------------------------------
@@ -430,12 +486,15 @@ def parar_se_ninguem_quer() -> None:
 #   - quem desenha ou mede passa por tentar(): com falha, faz tudo de novo, até TENTATIVAS vezes; se não passar, devolve o
 #     que deu para fazer e a lista das falhas;
 #   - o que foi feito DEPOIS de uma falha não fica guardado (MemoriaDoDesenho, Guardados, o disco): vale só naquele desenho;
+#   - faltou memória: a 2a e a 3a tentativas esperam a vez, uma página de cada vez (_VezNaFila). Várias páginas tentando
+#     de novo ao mesmo tempo ficavam sem memória juntas outra vez, e às vezes o Windows fechava o programa, sem aviso;
 #   - a página volta ao que era antes da falha e ganha o aviso (por_as_falhas). O aviso é um código em `alertas`:
 #     "falhou:<ferramenta>:<motivo>", lido por core/analise.descrever.
 # Arriscado: guardar alguma coisa feita depois da falha; repetir por conta própria dentro de uma ferramenta (somaria
 # tentativas); chamar falhou() para o que é escolha, e não falha (o desentortar que não vale a pena).
 
 TENTATIVAS = 3
+ESPERA_NA_FILA_S = 120.0            # quanto uma página espera a vez, no total; passou disso, tenta assim mesmo
 
 MEMORIA, PAROU, NAO_SERVE, FALTA_ARQUIVO = "memoria", "parou", "nao_serve", "falta_arquivo"
 # motivo: (a frase da tela, vista pelo Samuel em 30/12/2026; adianta tentar de novo sozinho?)
@@ -700,10 +759,45 @@ def houve_falha() -> bool:
     return recolha is not None and bool(recolha.falhas)
 
 
+_FILA_DA_MEMORIA = threading.Lock()     # quem a tem faz de novo; os outros a que faltou memória esperam
+
+
+class _VezNaFila:
+    """A vez de UMA página na fila da falta de memória (só tentar() usa). Quem espera não segura nada de que a página da
+    vez precise: larga antes as imagens (`largar`), não está dentro de nenhuma tranca (tentar() de fora é chamado sem
+    elas, e o de dentro não espera) e sai na hora se ninguém mais quer a página. O fio da tela nunca espera: tenta na
+    hora, como antes. Arriscado: chamar tentar() segurando uma tranca; esperar aqui sem olhar parar_se_ninguem_quer."""
+
+    def __init__(self, largar: Callable[[], None] | None) -> None:
+        self._largar = largar
+        self._tenho = self._cansei = False
+
+    def esperar(self) -> None:
+        if self._tenho or self._cansei:
+            return
+        self._tenho = _FILA_DA_MEMORIA.acquire(blocking=False)
+        if self._tenho or threading.current_thread() is threading.main_thread():
+            return
+        if self._largar is not None:
+            self._largar()
+        ate = time.monotonic() + ESPERA_NA_FILA_S
+        while not self._tenho and not self._cansei:
+            self._tenho = _FILA_DA_MEMORIA.acquire(timeout=0.1)
+            if not self._tenho:
+                parar_se_ninguem_quer()
+                self._cansei = time.monotonic() >= ate
+
+    def soltar(self) -> None:
+        if self._tenho:
+            self._tenho = False
+            _FILA_DA_MEMORIA.release()
+
+
 def tentar(fazer: Callable[[], Any], coisas: tuple = (), ao_falhar: Callable[[], None] | None = None,
-           voltar: bool = True) -> tuple[Any, dict[str, str] | None]:
+           voltar: bool = True, ao_esperar: Callable[[], None] | None = None) -> tuple[Any, dict[str, str] | None]:
     """Faz `fazer()`; se alguma ferramenta falhar dentro (falhou()) ou se levantar um erro, faz de novo, até TENTATIVAS
-    vezes, sem esperar entre uma e outra (na falta de memória, esperar ajuda: conserto/espera_ajuda.txt). Devolve
+    vezes. Faltou memória: as outras tentativas esperam a vez, uma página de cada vez (_VezNaFila; as medidas estão em
+    relatorios/motor-da-previa-parte3-2026-12-23/conserto/cai_ou_nao.txt); outro motivo: seguidas, sem esperar. Devolve
     (resultado, falhas): {} deu tudo certo; {ferramenta: motivo} o que não passou. O erro da última vez
     sobe, com o que mais falhou em `.falhas`. Só repete quando adianta (MOTIVOS): ErroPDF que não é falta de memória sobe na hora.
 
@@ -711,9 +805,20 @@ def tentar(fazer: Callable[[], Any], coisas: tuple = (), ao_falhar: Callable[[],
     que eram na primeira falha (o que uma ferramenta deixou depois dela não fica: D-1187). voltar=False: não mexe nelas
     (quem mede o livro aberto na tela, onde a pessoa pode estar clicando).
     ao_falhar: chamado depois de cada tentativa com falha (largar o que ficou na mão de quem chama).
+    ao_esperar: chamado antes de esperar a vez: quem chama larga as imagens que `fazer` sabe fazer de novo.
     Dentro de outro tentar(), só faz: quem repete é o de fora, e falhas vem None."""
     if _recolha() is not None:
         return fazer(), None
+    na_fila = _VezNaFila(ao_esperar)
+    try:
+        return _as_tentativas(fazer, coisas, ao_falhar, voltar, na_fila)
+    finally:
+        na_fila.soltar()
+
+
+def _as_tentativas(fazer: Callable[[], Any], coisas: tuple, ao_falhar: Callable[[], None] | None, voltar: bool,
+                   na_fila: _VezNaFila) -> tuple[Any, dict[str, str]]:
+    """O laço de tentar()."""
     from core.pdf_io import ErroPDF                 # tarde: só para saber o que não se repete
 
     comeco = [_Estado(c) for c in coisas] if voltar else []
@@ -751,6 +856,8 @@ def tentar(fazer: Callable[[], Any], coisas: tuple = (), ao_falhar: Callable[[],
             estado.voltar(coisa)
         del recolha, erro
         parar_se_ninguem_quer()
+        if MEMORIA in motivos:
+            na_fila.esperar()
     raise AssertionError("não chega aqui")
 
 

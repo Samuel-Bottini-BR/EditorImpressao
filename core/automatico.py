@@ -587,6 +587,7 @@ def precisa_medir(pedido: Pedido) -> bool:
     return not pedido.desligar and any(e in pedido.etapas for e in (DIVIDIR, ENDIREITAR, CORTAR, LIMPAR))
 
 
+@motor_da_pagina.com_o_cancelar
 def medir(foto: Fotografia, progresso: Callable | None = None,
           cancelado: Callable | None = None) -> dict[int, MedidaDaFolha]:
     """Mede as folhas da fotografia a 150 DPI (como a analise de sempre,
@@ -1435,6 +1436,7 @@ def antes_da_pagina(doc, copia, indice: int, dpi: int):
     return girar_90(metade, giro) if giro else metade
 
 
+@motor_da_pagina.com_o_cancelar
 def pagina_como_esta(doc, copia, indice: int, dpi: int, cancelado: Callable | None = None,
                      andamento: Callable | None = None):
     """A pagina `indice` como esta agora no livro, COM o filtro que ela ja tem
@@ -1596,6 +1598,7 @@ def _medir_o_livro(copia, doc, cancelado: Callable | None = None,
         andamento(len(ativas), len(ativas), "páginas")
 
 
+@motor_da_pagina.com_o_cancelar
 def depois_da_pagina(doc, copia, pedido: Pedido, indice: int, dpi: int,
                      cancelado: Callable | None = None, andamento: Callable | None = None) -> list:
     """O "depois" da pagina `indice`: como ela sai se o Automatico rodar com o
