@@ -11,7 +11,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Em andamento: olhadas as páginas 1 a 100 de 242.
+Em andamento: olhadas as páginas 1 a 150 de 242.
 
 ## Plano (copiado da ordem)
 
@@ -159,3 +159,53 @@ A página N do PDF é a página N + 4 do livro (o número impresso vai entre par
 - p. 98 (102): certa; o começo das duas primeiras linhas ("prêsas", "e é") falhado no scan
 - p. 99 (103): abertura "Artigo 3", certa; endireitada; pontinhos do scan
 - p. 100 (104): certa; pontinhos do scan
+- p. 101 (105): certa; endireitada; pontinhos do scan
+- p. 102 (106): certa; pontinhos do scan
+- p. 103 (107): "ÉTICA FUNDAMENTAL", certa; endireitada
+- p. 104 (108): em branco, certa
+- p. 105 (109): abertura "Tema I, Artigo único", certa; pontinhos do scan
+- p. 106 (110): certa; endireitada; pontinhos do scan
+- p. 107 (111): certa; letra um pouco falhada no scan
+- p. 108 (112): certa; bem torta no scan, endireitada; tracinho do scan sobre "tão"
+- p. 109 (113): certa
+- p. 110 (114): certa; pontinhos do scan
+- p. 111 (115): certa; "dver-ser" é erro do livro
+- p. 112 (116): certa; o "6" de 116 e começo de linhas falhados no scan
+- p. 113 (117): página um pouco mais curta, certa; endireitada; pontinho do scan no alto
+- p. 114 (118): em branco, certa
+- p. 115 (119): "PARTE SINTÉTICA", certa
+- p. 116 (120): em branco, certa
+- p. 117 (121): abertura "Tema II, Artigo 1", certa; o "T" de TEMA falhado no scan
+- p. 118 (122): texto inteiro; número e começo de umas quinze linhas falhados no scan
+- p. 119 (123): certa; o "3" de 123 falhado no scan
+- p. 120 (124): certa; endireitada; risquinhos do scan no alto, um deles sobre "SANTOS"
+- p. 121 (125): texto inteiro; dois riscos do scan no alto, um encosta em "SOCIOLOGIA" (o alto deles foi cortado na edição); endireitada
+- p. 122 (126): certa; começo de linhas falhado no scan; as pontas de letra da página vizinha não vieram
+- p. 123 (127): certa; bem torta no scan, endireitada; pontinhos do scan
+- p. 124 (128): certa; endireitada; começo de linhas falhado no scan
+- p. 125 (129): certa; "individual" cortado ao meio e letras falhadas no scan
+- p. 126 (130): texto inteiro; dois riscos do scan no alto, um encosta em "SANTOS" (o alto deles foi cortado na edição); começo de linhas falhado no scan
+- p. 127 (131): texto inteiro; riscos do scan no alto, um passa pelo "A" de "SOCIOLOGIA"; endireitada
+- p. 128 (132): texto inteiro; **restos pretos da sombra da dobra na margem direita, e o texto 7,5 mm para o lado de fora**
+- p. 129 (133): texto inteiro; **5 mm para o lado da dobra**; o "E" de "FUNDAMENTAL" falhado no scan
+- p. 130 (134): texto inteiro; **restos pretos da sombra da dobra na margem direita, e o texto 8 mm para o lado de fora**
+- p. 131 (135): texto inteiro; **6 mm para o lado da dobra**
+- p. 132 (136): página um pouco mais curta, texto inteiro; cerca de 3,5 mm para o lado da dobra
+- p. 133 (137): abertura "Artigo 2", texto inteiro; cerca de 3,5 mm para o lado de fora
+- p. 134 (138): texto inteiro; número e começo de umas vinte linhas falhados no scan; nota do pé inteira
+- p. 135 (139): certa; o "9" de 139 falhado no scan
+- p. 136 (140): texto inteiro; começo de linhas falhado no scan
+- p. 137 (141): página curta, certa; endireitada; pontinhos do scan
+- p. 138 (142): em branco, **menor que as outras**
+- p. 139 (143): abertura "Artigo 3", certa; pontinhos do scan
+- p. 140 (144): texto inteiro; começo de linhas falhado no scan; 3 mm para o lado da dobra
+- p. 141 (145): certa; endireitada; pontinhos do scan
+- p. 142 (146): certa; letrinhas falhadas do scan; 3 mm para o lado da dobra
+- p. 143 (147): certa; letrinhas falhadas do scan
+- p. 144 (148): texto inteiro; número e começo de linhas falhados no scan
+- p. 145 (149): certa; o "9" de 149 falhado; tracinho do scan antes de "Jean Marie"
+- p. 146 (150): certa; letra um pouco falhada no scan
+- p. 147 (151): texto inteiro; letra falhada no scan na metade de cima (não estava na lista de quem editou)
+- p. 148 (152): texto inteiro; começo de linhas falhado no scan; endireitada
+- p. 149 (153): certa; pontinho do scan no alto
+- p. 150 (154): texto inteiro; número e começo das linhas do alto falhados no scan
