@@ -216,8 +216,14 @@ def ligeiro(monkeypatch):
 def _assentar(tela) -> None:
     """Nada sendo desenhado, nem o tamanho do livro sendo medido (o "Cortar seguindo o conteúdo" refaz as páginas quando a
     medida do livro inteiro acaba)."""
-    _esperar(lambda: getattr(tela.window(), "medida_do_livro", None) is None, "a medida do livro")
-    _a_tela_para(tela)
+    def medindo() -> bool:
+        return getattr(tela.window(), "medida_do_livro", None) is not None
+
+    while True:
+        _esperar(lambda: not medindo(), "a medida do livro")
+        _a_tela_para(tela)
+        if not medindo():               # o último desenho pode ter mandado medir de novo
+            return
 
 
 def _sem_memorias() -> None:
@@ -321,14 +327,15 @@ def _e_a_do_pdf(tela, tmp_path, monkeypatch, nome: str) -> None:
 
 # --- a falha que passa -------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("ferramenta", SEM_MODELO)
+@pytest.mark.parametrize("ferramenta", [f for f in SEM_MODELO if f != "biblioteca_do_preto"])
 def test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha(janela, pdf, tmp_path, monkeypatch, falhar,  # noqa: F811
                                                                    ligeiro, ferramenta):
     """O mesmo de _a_falha_que_passa, em cada ferramenta que não precisa de `modelos/`."""
     _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
 
 
-@pytest.mark.parametrize("ferramenta", COM_MODELO)
+# a biblioteca do preto que falha uma vez só já era chamada de novo antes desta ordem: não prova o conserto
+@pytest.mark.parametrize("ferramenta", [*COM_MODELO, "biblioteca_do_preto"])
 def test_d1188_a_falha_que_passa_com_o_modelo(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro, ferramenta):  # noqa: F811
     _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
 
@@ -386,7 +393,7 @@ def _a_falha_que_nao_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferrament
     tela._acertar_as_bolinhas()
     assert not tela.bolinha_da_pagina.carregando, "a bolinha continua girando com o aviso na tela"
     revisar = [linha for linha in _para_revisar(tela.projeto) if linha[0] == 1]
-    assert revisar and nome in revisar[0][1], f"a página 1 não está no Para revisar: {revisar}"
+    assert any(nome in linha[1] for linha in revisar), f"a página 1 não está no Para revisar: {revisar}"
     _nada_guardado(tela)
 
     # clicar com o erro ainda lá: tenta de novo e o aviso continua
@@ -945,6 +952,14 @@ def _rodar(janela, etapas: list, **opcoes) -> None:
     _assentar(janela.tela_conferir)
 
 
+def _o_automatico_acabar(janela) -> None:
+    """O Automático posto a rodar pelo botão acabou, e a tela de conferir voltou sem aviso."""
+    from ui.janela_principal import CONFERIR
+
+    _esperar(lambda: janela.telas.currentIndex() == CONFERIR, "o Automático acabar")
+    _esperar(lambda: not _avisos(), "o aviso sair")
+
+
 def _folhas_com_falha(projeto) -> dict[int, list[str]]:
     from core import analise
 
@@ -1026,6 +1041,121 @@ def test_tem_que_barrar_d1193_uma_folha_que_falha_nao_derruba_o_automatico(janel
     assert not _folhas_com_falha(projeto) and not _para_revisar(projeto)
 
 
+def test_tem_que_barrar_o_tentar_de_novo_da_folha_dividida_pelo_automatico(janela, tmp_path, monkeypatch, ligeiro):  # noqa: F811
+    """O Dividir falhou no Automático nas três folhas. Sem o erro, um clique no "Tentar de novo" da primeira põe o corte dela
+    onde o ScanTailor corta e tira o aviso dela; as outras duas continuam como estavam, com o aviso. Falha no código antigo:
+    nem aviso, nem botão."""
+    from core import automatico as A
+
+    janela.abrir_livro(_livro_de_duplas(tmp_path / "duplas.pdf"))
+    janela.show()
+    tela = janela.tela_conferir
+    _assentar(tela)
+    opcoes = dict(dividir_folhas=True, dividir_como="scantailor")
+    _rodar(janela, [A.DIVIDIR], **opcoes)
+    certo = [f.posicao_corte for f in tela.projeto.folhas]
+    tela.desfazer()
+    _sem_memorias()
+    erro = Erro()
+    _dll(monkeypatch, erro, "st_ferramentas_dividir")
+    _rodar(janela, [A.DIVIDIR], **opcoes)
+    assert erro.vezes, "o erro de mentira não foi alcançado: o teste não provou nada"
+    da_reserva = [f.posicao_corte for f in tela.projeto.folhas]
+    tela.ir_para_pagina(0)
+    _assentar(tela)
+    erro.passou()
+    _o_aviso("Dividir", 1).click()
+    _o_automatico_acabar(janela)
+    _assentar(tela)
+    agora = [f.posicao_corte for f in tela.projeto.folhas]
+    assert agora == [certo[0], *da_reserva[1:]], (agora, certo, da_reserva)
+    assert sorted(_folhas_com_falha(tela.projeto)) == [1, 2]
+
+
+def test_tem_que_barrar_o_tentar_de_novo_da_folha_que_nao_abriu_no_automatico(janela, pdf, tmp_path, monkeypatch,  # noqa: F811
+                                                                             ligeiro):
+    """D-1193: a segunda folha não abriu no Automático. Sem o erro, o "Tentar de novo" roda nela o que o Automático tinha
+    pedido, e o aviso sai; as outras duas não mudam."""
+    import core.pdf_io as pdf_io
+    from core import automatico as A
+
+    tela = _abrir(janela, pdf, tmp_path)
+    verdadeira = pdf_io.pagina_para_array
+    erro = Erro()
+
+    def abre(doc, indice, *a, **k):
+        if indice == 1 and erro.falha_agora():
+            raise MemoryError("de mentira")
+        return verdadeira(doc, indice, *a, **k)
+    monkeypatch.setattr(pdf_io, "pagina_para_array", abre)
+    _sem_memorias()
+    _rodar(janela, [A.ENDIREITAR, A.CORTAR, A.LIMPAR], endireitar=True, cortar_bordas=True, filtro_padrao=MELHORAR)
+    assert erro.vezes, "o erro de mentira não foi alcançado: o teste não provou nada"
+    outras = [repr(tela.projeto.paginas[i]) for i in (0, 2)]
+    erro.passou()
+    tela.ir_para_pagina(1)
+    _assentar(tela)
+    _o_aviso("Automático", 2).click()
+    _o_automatico_acabar(janela)
+    _assentar(tela)
+    um, dois = tela.projeto.paginas[:2]
+    assert (dois.filtro, dois.automatico) == (um.filtro, um.automatico) and dois.filtro == MELHORAR
+    assert [repr(tela.projeto.paginas[i]) for i in (0, 2)] == outras, "as outras páginas mudaram"
+    assert not _folhas_com_falha(tela.projeto) and not _para_revisar(tela.projeto)
+
+
+def test_tem_que_barrar_o_dividir_a_mao_com_o_motor_falhando(janela, tmp_path, monkeypatch, ligeiro):  # noqa: F811
+    """A ferramenta Dividir com o motor de corte sem memória. Na folha inteira a linha azul é a da reserva, e o aviso diz isso
+    em cima da página. "dividir esta" corta nela e o aviso fica na folha ("Para revisar"). Sem o erro, o "Tentar de novo" leva
+    o corte para onde o motor corta, e o aviso sai. O Desfazer volta o corte e o aviso juntos. Falha no código antigo: o corte
+    da reserva passava pelo do motor."""
+    from core import automatico as A
+
+    janela.abrir_livro(_livro_de_duplas(tmp_path / "duplas.pdf", 2))
+    janela.show()
+    tela = janela.tela_conferir
+    _assentar(tela)
+    _rodar(janela, [A.DIVIDIR], dividir_folhas=True, dividir_como="scantailor")
+    certo = tela.projeto.folhas[0].posicao_corte
+    tela.desfazer()
+    _sem_memorias()
+    erro = Erro()
+    _dll(monkeypatch, erro, "st_ferramentas_dividir")
+
+    def lida():
+        _esperar(lambda: tela._chave_lendo is None and tela._linha_do_motor(tela.indice_folha) is not None, "a linha do motor")
+        _assentar(tela)
+    tela.escolher_ferramenta("dividir")
+    tela._ir_para(0)
+    lida()
+    assert erro.vezes, "o erro de mentira não foi alcançado: o teste não provou nada"
+    _o_aviso("Dividir", 1)
+    assert not _para_revisar(tela.projeto), "nada mudou no livro ainda"
+    tela._dividir_esta()
+    _assentar(tela)
+    folha = tela.projeto.folhas[0]
+    da_reserva = folha.posicao_corte
+    assert folha.dividir
+    _o_aviso("Dividir", 1)
+    assert _para_revisar(tela.projeto), "a folha cortada na linha da reserva não está no Para revisar"
+    erro.passou()
+    _o_aviso("Dividir", 1).click()
+    _esperar(lambda: not _avisos(), "o aviso sair da folha")
+    _assentar(tela)
+    assert tela.projeto.folhas[0].posicao_corte == pytest.approx(certo, abs=1e-3), (certo, da_reserva)
+    assert not _para_revisar(tela.projeto)
+    tela.desfazer()
+    _assentar(tela)
+    assert tela.projeto.folhas[0].posicao_corte == da_reserva and _para_revisar(tela.projeto), "o Desfazer não voltou os dois"
+
+
+def test_d1193_a_faixa_de_baixo_nao_repete_o_aviso(janela, pdf, tmp_path, falhar, ligeiro):  # noqa: F811
+    """O aviso da ferramenta fica só em cima da página; a faixa de baixo continua com os outros avisos dela."""
+    tela, _erro = _com_a_falha(janela, pdf, tmp_path, falhar)
+    _o_aviso(COR)
+    assert COR not in tela.texto_faixa.text() and MEMORIA not in tela.texto_faixa.text(), tela.texto_faixa.text()
+
+
 def test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso(janela, pdf, tmp_path, falhar, ligeiro):  # noqa: F811
     """O "depois" da janela do Automático com uma ferramenta falhando: o mesmo aviso em cima da página dele."""
     from core import automatico as A
@@ -1041,9 +1171,11 @@ def test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso(janela, pdf, tmp_p
     if item.checkState() != Qt.Checked:
         item.setCheckState(Qt.Checked)
     try:
-        _esperar(lambda: erro.vezes and _avisos_de(guia), "o aviso no depois do Automático", 120)
+        # o "depois" de antes do clique no filtro (o Original) também avisa: espera o do Preto e branco
+        _esperar(lambda: erro.vezes and any("Preto e branco" in a[0] for a in _avisos_de(guia)),
+                 "o aviso no depois do Automático", 120)
         titulo, motivo, botao = _avisos_de(guia)[0]
-        assert "Preto e branco" in titulo and "página 1" in titulo and motivo == MEMORIA
+        assert "página 1" in titulo and motivo == MEMORIA
         erro.passou()
         botao.click()
         _esperar(lambda: not _avisos_de(guia), "o aviso sair do depois do Automático", 120)

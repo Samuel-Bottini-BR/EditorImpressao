@@ -73,6 +73,7 @@ from PySide6.QtWidgets import (
 from core.filtros import MAGICO_PRO, MELHORAR, NOMES_AMIGAVEIS, ORIGINAL, PRETO_E_BRANCO
 from registro import registrar_erro
 from ui import estilo
+from ui.widgets.aviso_da_ferramenta import AvisosDaFerramenta     # D-1188: a ferramenta que falhou
 from ui.estilo import estilo_da_caixinha_com_quadrado
 from ui.widgets.visualizador import numpy_para_qimage
 
@@ -83,7 +84,7 @@ SO_NESTA, TODAS, DAQUI_EM_DIANTE = "nesta", "todas", "daqui"
 
 
 class _Sinais(QObject):
-    pronta = Signal(object, object)          # chave, imagem
+    pronta = Signal(object, object, object)  # chave, imagem, {ferramenta: motivo} do que falhou nela
 
 
 class _TarefaDasOpcoes(QRunnable):
@@ -99,16 +100,18 @@ class _TarefaDasOpcoes(QRunnable):
 
     def run(self) -> None:
         try:
+            from core.motor_da_pagina import ouvindo
             from core.pdf_io import abrir_pdf
             from core.pipeline import desenhar_para_mostrar
 
             doc = abrir_pdf(self.caminho_pdf)
             try:
-                saida, _ = desenhar_para_mostrar(doc, self.projeto, self.copia, DPI_DA_TELA_CHEIA,
-                                                 self.filtro)
+                with ouvindo() as ouvido:
+                    saida, _ = desenhar_para_mostrar(doc, self.projeto, self.copia, DPI_DA_TELA_CHEIA,
+                                                     self.filtro)
             finally:
                 doc.close()
-            self.sinais.pronta.emit(self.chave, saida)
+            self.sinais.pronta.emit(self.chave, saida, ouvido.falhas)
         except Exception:  # noqa: BLE001 - a tela cheia nunca derruba o programa
             registrar_erro("filtros em tela cheia", traceback.format_exc())
 
@@ -396,6 +399,7 @@ class FiltrosEmTelaCheia(QDialog):
         self.opcoes: dict[str, object] = {}       # as outras opções mexidas aqui (campo -> valor)
         self.alcance = SO_NESTA
         self._imagens: dict = {}                  # as feitas aqui (ajuste mexido)
+        self._falhas: dict = {}                   # e o que falhou nelas (D-1188): chave -> {ferramenta: motivo}
         # D-648: o que cada cartão da fila já mostra (filtro -> id da imagem de
         # origem), para não refazer o desenho pequeno a cada atualização
         self._nos_cartoes: dict[str, int | None] = {}
@@ -464,7 +468,14 @@ class FiltrosEmTelaCheia(QDialog):
         rolagem.setFixedWidth(130)
         meio.addWidget(rolagem)
         self.vista = VistaAntesDepois()
-        meio.addWidget(self.vista, 1)
+        self.avisos_da_ferramenta = AvisosDaFerramenta()       # em cima da página (D-1193)
+        self.avisos_da_ferramenta.tentar_de_novo.connect(self._tentar_de_novo)
+        pagina_e_aviso = QVBoxLayout()
+        pagina_e_aviso.setContentsMargins(0, 0, 0, 0)
+        pagina_e_aviso.setSpacing(0)
+        pagina_e_aviso.addWidget(self.avisos_da_ferramenta)
+        pagina_e_aviso.addWidget(self.vista, 1)
+        meio.addLayout(pagina_e_aviso, 1)
         opcoes = QFrame()
         opcoes.setObjectName("opcoesDaTelaCheia")
         self.coluna_opcoes = QVBoxLayout(opcoes)
@@ -768,6 +779,8 @@ class FiltrosEmTelaCheia(QDialog):
             como_sai = getattr(self.conferir, "_como_sai_no_pdf", None)
             depois = self._imagem(self.escolhido)
             indice = self.conferir.indice_pagina
+            self._acertar_o_aviso([ORIGINAL, self.escolhido] if comparando else [self.escolhido],
+                                  depois is None or (comparando and antes is None))
             if como_sai is not None:
                 depois = como_sai(depois, indice, DPI_DA_TELA_CHEIA)
                 antes = como_sai(antes, indice, DPI_DA_TELA_CHEIA)
@@ -824,8 +837,7 @@ class FiltrosEmTelaCheia(QDialog):
         if not self._mexido(filtro):
             return conferir.previas.pegar_com_filtro(indice, DPI_DA_TELA_CHEIA, filtro)
         copia = self.pagina_mexida(filtro)
-        chave = (indice, filtro, tuple(sorted((k, str(v)) for k, v in self.opcoes.items())),
-                 self.ajustes.get(filtro), conferir.previas.chave(indice, DPI_DA_TELA_CHEIA))
+        chave = self._chave(filtro)
         if chave in self._imagens:
             return self._imagens[chave]
         if chave not in self._pedidas:
@@ -834,6 +846,37 @@ class FiltrosEmTelaCheia(QDialog):
                                               copia, filtro, self._sinais))
         return None
 
+    def _chave(self, filtro: str) -> tuple:
+        """A página da vez no `filtro` com o que foi mexido aqui: uma imagem só."""
+        conferir, indice = self.conferir, self.conferir.indice_pagina
+        return (indice, filtro, tuple(sorted((k, str(v)) for k, v in self.opcoes.items())),
+                self.ajustes.get(filtro), conferir.previas.chave(indice, DPI_DA_TELA_CHEIA))
+
+    # --- D-1188 e D-1193 (30/12/2026): a ferramenta que falhou ----------------------
+
+    def _acertar_o_aviso(self, filtros: list[str], falta: bool) -> None:
+        """O aviso em cima da página, com o que falhou na imagem à mostra (as duas, no
+        comparar com o Original) e na folha dela. O mesmo texto da tela de conferir."""
+        from core.avisos import falha_da_pagina
+
+        indice = self.conferir.indice_pagina
+        falhas: dict = {}
+        for filtro in filtros:
+            falhas.update(self._falhas.get(self._chave(filtro), {}) if self._mexido(filtro)
+                          else self.conferir.previas.falhas_com_filtro(indice, DPI_DA_TELA_CHEIA, filtro))
+        texto = falha_da_pagina(self.conferir.projeto, indice, so_da_folha=True, na_tela=falhas)
+        self.avisos_da_ferramenta.mostrar([(indice, texto, falta)])
+
+    def _tentar_de_novo(self, indice: int) -> None:
+        """O "Tentar de novo": tudo o que falhou nesta página, daqui e da tela de conferir."""
+        for chave in [c for c, falhas in self._falhas.items() if falhas]:
+            self._imagens.pop(chave, None)
+            self._falhas.pop(chave)
+            self._pedidas.discard(chave)
+        self.conferir.previas.largar_o_que_falhou(indice)
+        self.conferir._tentar_de_novo(indice)
+        self.atualizar()
+
     def pagina_mexida(self, filtro: str):
         """A cópia da página com o `filtro` e tudo o que foi mexido aqui."""
         campo = self._campo(filtro)
@@ -841,9 +884,11 @@ class FiltrosEmTelaCheia(QDialog):
         return pagina_com_as_opcoes(self.pagina, filtro, campo, self.ajustes.get(filtro), opcoes,
                                     projeto=getattr(self.conferir, "projeto", None))
 
-    def _chegou(self, chave, img) -> None:
+    def _chegou(self, chave, img, falhas=None) -> None:
+        """Uma imagem feita aqui chegou, com o que falhou nela."""
         self._imagens = {k: v for k, v in self._imagens.items() if k[0] == chave[0]}
-        self._imagens[chave] = img
+        self._falhas = {k: v for k, v in self._falhas.items() if k[0] == chave[0]}
+        self._imagens[chave], self._falhas[chave] = img, falhas or {}
         self.atualizar()
 
     def _previa_chegou(self, *_args) -> None:

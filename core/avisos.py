@@ -33,7 +33,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from core import analise
+from core import analise, motor_da_pagina
 
 FOLHA = "folha"
 PAGINA = "pagina"
@@ -51,6 +51,17 @@ class Aviso:
     def titulo(self) -> str:
         """O nome curto do motivo, como aparece na tela."""
         return analise.descrever(self.codigo).titulo
+
+    @property
+    def frase(self) -> str:
+        """O motivo por extenso, nos avisos que o mostram junto do nome (o da
+        ferramenta que falhou); vazio nos outros."""
+        return analise.descrever(self.codigo).frase or ""
+
+    @property
+    def de_falha(self) -> bool:
+        """E o aviso de uma ferramenta que nao conseguiu trabalhar (D-1188)?"""
+        return self.codigo.startswith(motor_da_pagina.PREFIXO_DA_FALHA)
 
     @property
     def onde(self) -> str:
@@ -305,3 +316,71 @@ def frase_de_quantos(avisos: list[Aviso], projeto=None) -> str:
     if len(avisos) != paginas:
         frase += f" ({len(avisos)} avisos na lista)"
     return frase + "."
+
+
+# --- a ferramenta que falhou (D-1188 e D-1193, 30/12/2026) ---------------------------------------
+#
+# O aviso em cima da pagina grande (ui/widgets/aviso_da_ferramenta.py) e a frase do "Ficou pronto!"
+# saem daqui, iguais em todas as telas. O recado da falha e core/motor_da_pagina.falhou.
+
+def texto_da_falha(codigos: list[str], indice: int) -> tuple[str, str] | None:
+    """(titulo, motivo) do aviso em cima da pagina `indice`, a partir dos
+    codigos de falha dela: "“Desentortar” não funcionou na página 12" e o
+    motivo. Duas ferramentas: os dois nomes num aviso so. None: sem falha."""
+    lidas = [lida for lida in map(motor_da_pagina.ler_a_falha, dict.fromkeys(codigos)) if lida]
+    if not lidas:
+        return None
+    nomes = [f"“{nome}”" for nome in dict.fromkeys(nome for nome, _ in lidas)]
+    verbo = "não funcionou" if len(nomes) == 1 else "não funcionaram"
+    return (f"{_e(nomes)} {verbo} na página {indice + 1}",
+            " ".join(dict.fromkeys(frase for _, frase in lidas)))
+
+
+def falha_da_pagina(projeto, indice: int, so_da_folha: bool = False,
+                    na_tela: dict[str, str] | None = None) -> tuple[str, str] | None:
+    """O aviso em cima da pagina `indice` como ela esta no livro: os mesmos
+    avisos do "Para revisar" (avisos_da_pagina), so os de falha. so_da_folha:
+    so os da folha dela (o Dividir mostra a folha como veio, sem filtro).
+    na_tela: {ferramenta: motivo} do que falhou so no que a tela mostra e ainda
+    nao mudou nada no livro (a linha azul da folha ainda inteira)."""
+    return texto_da_falha([a.codigo for a in avisos_da_pagina(projeto, indice)
+                           if a.de_falha and (a.alvo == FOLHA or not so_da_folha)]
+                          + [motor_da_pagina.codigo_da_falha(f, m) for f, m in (na_tela or {}).items()], indice)
+
+
+def frase_das_falhas(projeto) -> str:
+    """O que o "Ficou pronto!" diz: que ferramenta nao funcionou em que
+    paginas, uma linha por ferramenta. Tambem as que a pessoa ja tinha dado
+    como certas: o PDF saiu sem elas. Vazio: nenhuma."""
+    paginas: dict[str, list[int]] = {}
+    for pagina in projeto.paginas:
+        if pagina.apagada:
+            continue
+        folha = projeto.folhas[pagina.folha] if 0 <= pagina.folha < len(projeto.folhas) else None
+        for codigo in dict.fromkeys(motor_da_pagina.falhas_de(pagina) + motor_da_pagina.falhas_de(folha)):
+            nome = motor_da_pagina.ler_a_falha(codigo)[0]
+            if pagina.indice + 1 not in paginas.setdefault(nome, []):
+                paginas[nome].append(pagina.indice + 1)
+    linhas = []
+    for nome, numeros in paginas.items():
+        faixas = _em_faixas(numeros)
+        onde = f"na página {faixas[0]}" if len(numeros) == 1 else f"nas páginas {_e(faixas)}"
+        linhas.append(f"“{nome}” não funcionou {onde}.")
+    return "\n".join(linhas)
+
+
+def _e(partes: list[str]) -> str:
+    """"a", "a e b", "a, b e c"."""
+    return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + f" e {partes[-1]}"
+
+
+def _em_faixas(numeros: list[int]) -> list[str]:
+    """[1, 2, 3, 7] -> ["1 a 3", "7"] (tres ou mais seguidos viram uma faixa)."""
+    faixas: list[list[int]] = []
+    for n in sorted(numeros):
+        if faixas and n == faixas[-1][-1] + 1:
+            faixas[-1].append(n)
+        else:
+            faixas.append([n])
+    return [parte for f in faixas
+            for parte in ([f"{f[0]} a {f[-1]}"] if len(f) > 2 else [str(n) for n in f])]

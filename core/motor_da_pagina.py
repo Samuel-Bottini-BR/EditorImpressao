@@ -527,6 +527,15 @@ def qual_motivo(causa: Any, detalhe: str | None = None) -> str:
     return MEMORIA if "MemoryError" in (detalhe or "") or _sinal_de_memoria(detalhe or "") else PAROU
 
 
+def ferramentas_que_falharam(coisa: Any) -> set[str]:
+    """As ferramentas com aviso de falha nesta página (ou folha)."""
+    return {_ferramenta(codigo) for codigo in falhas_de(coisa)}
+
+
+def _ferramenta(codigo: str) -> str:
+    return codigo[len(PREFIXO_DA_FALHA):].rpartition(":")[0]
+
+
 def codigo_da_falha(ferramenta: str, motivo: str) -> str:
     return f"{PREFIXO_DA_FALHA}{ferramenta}:{motivo}"
 
@@ -535,8 +544,8 @@ def ler_a_falha(codigo: str) -> tuple[str, str] | None:
     """(o nome da ferramenta na tela, a frase do motivo) de um código de aviso, ou None se não é de falha."""
     if not codigo.startswith(PREFIXO_DA_FALHA):
         return None
-    ferramenta, _, motivo = codigo[len(PREFIXO_DA_FALHA):].rpartition(":")
-    return nome_da_ferramenta(ferramenta), MOTIVOS.get(motivo, MOTIVOS[PAROU])[0]
+    motivo = codigo.rpartition(":")[2]
+    return nome_da_ferramenta(_ferramenta(codigo)), MOTIVOS.get(motivo, MOTIVOS[PAROU])[0]
 
 
 def nome_da_ferramenta(ferramenta: str) -> str:
@@ -750,7 +759,7 @@ def por_as_falhas(coisa: Any, falhas: dict[str, str], so_de: tuple | None = None
     ela volta a "não conferida", como todo aviso novo; o que passou sai, também dos que a pessoa disse "está certo" (se
     voltar, é notícia de novo). so_de: só mexe nos avisos destas ferramentas. Devolve True se mudou."""
     novos = [codigo_da_falha(f, m) for f, m in falhas.items()]
-    velhos = [c for c in falhas_de(coisa) if so_de is None or c.split(":")[1] in so_de]
+    velhos = [c for c in falhas_de(coisa) if so_de is None or _ferramenta(c) in so_de]
     saem, faltam = [c for c in velhos if c not in novos], [c for c in novos if c not in velhos]
     aceitos = getattr(coisa, "alertas_aceitos", None) or []
     if any(c in saem for c in aceitos):

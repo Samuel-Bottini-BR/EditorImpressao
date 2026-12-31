@@ -126,6 +126,15 @@ class PaginasLadoALado(PaginasRolando):
             return None
         return self.indices[max(0, min(self.atual, len(self.indices) - 1))]
 
+    def par_da_vez(self) -> list[int | None]:
+        """As páginas do par da vez, da esquerda para a direita (None: o lugar vazio
+        ao lado da primeira e, às vezes, da última)."""
+        linhas = self._linhas()
+        if not linhas or not self.indices:
+            return []
+        linha = linhas[max(0, min(len(linhas) - 1, self._linha_de(self.atual)))]
+        return [None if posicao is None else self.indices[posicao] for posicao in linha]
+
     def atualizar_imagens(self) -> None:
         """Alguma prévia chegou, ou a página mudou: as que estão à vista são
         pedidas de novo (pedir troca só as que mudaram). A de antes continua na
@@ -382,7 +391,25 @@ class PaginasLadoALado(PaginasRolando):
 
     # --- a página da vez ----------------------------------------------------------
 
+    _mudando_de_tamanho = False
+
+    def resizeEvent(self, evento) -> None:  # noqa: N802 - nome do Qt
+        """O aviso da ferramenta que falhou entra e sai em cima das páginas (D-1188), e a altura daqui muda com
+        ele: a página da vez continua a mesma. Sem isto, a barra de rolagem, ao ser refeita, passava para outra
+        página (31/12/2026)."""
+        da_vez = self.atual
+        self._mudando_de_tamanho = True
+        try:
+            super().resizeEvent(evento)
+        finally:
+            self._mudando_de_tamanho = False
+        if self.atual != da_vez:
+            self.atual = da_vez
+            self.folhas.update()
+
     def _posicao_mudou(self, posicao: int) -> None:
+        if self._mudando_de_tamanho:
+            return
         if 0 <= posicao < len(self.indices):
             self.pagina_da_vez_mudou.emit(self.indices[posicao])
 

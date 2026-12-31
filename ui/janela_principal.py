@@ -1190,6 +1190,9 @@ class JanelaPrincipal(QMainWindow):
         painel.receita_guardar_pedida.connect(lambda: self.guardar_receita())
         self.tela_conferir.automatico_pedido.connect(lambda etapa: self.abrir_o_automatico(etapa))
         self.tela_conferir.rodar_do_aviso_pedido.connect(lambda: self._rodar_do_aviso())
+        self.tela_conferir.refazer_no_automatico.connect(self._refazer_a_folha_no_automatico)
+        self.tela_conferir.medir_o_livro.connect(self._comecar_a_medir_o_livro)
+        self._ultimo_automatico: tuple = (None, None)      # (projeto, pedido) do ultimo "Rodar" (D-1188)
         self.tela_conferir.escolhidas_para_o_automatico.connect(self._escolhidas_chegaram)
         self.janela_do_automatico = None
 
@@ -1385,6 +1388,38 @@ class JanelaPrincipal(QMainWindow):
         self.tarefa.start()
         return True
 
+    def _refazer_a_folha_no_automatico(self, folha: int) -> None:
+        """O "Tentar de novo" de uma folha que o Automatico nao conseguiu fazer
+        (D-1188 e D-1193, 30/12/2026): ele roda de novo so nas paginas dela, com
+        o que o ultimo "Rodar" pediu. A folha que nem abriu passa pelas etapas da
+        pagina que ele pediu; a que so o Dividir (ou o corte da sobra) falhou, so por
+        essa. As opcoes do livro ficam como estao agora, e a pagina mexida a mao
+        continua como a pessoa deixou. Livro reaberto (o "Rodar" foi noutra vez): o
+        que o livro tem ligado agora."""
+        from core import automatico, motor_da_pagina
+        from ui.automatico import EstadoDoAutomatico
+
+        projeto = self.projeto
+        if projeto is None or not 0 <= folha < len(projeto.folhas):
+            return
+        dono, ultimo = self._ultimo_automatico
+        if dono is not projeto or ultimo is None:
+            estado = EstadoDoAutomatico()
+            estado.do_projeto(projeto)
+            ultimo = estado.pedido()
+        falhou = motor_da_pagina.ferramentas_que_falharam(projeto.folhas[folha])
+        if "automatico" in falhou:
+            etapas = [e for e in ultimo.etapas if e == automatico.DIVIDIR or e in automatico.NA_PAGINA]
+        else:
+            etapas = [e for e, f in ((automatico.DIVIDIR, "dividir"), (automatico.CORTAR, "sobra")) if f in falhou]
+        do_livro = automatico.opcoes_do_livro(projeto)
+        opcoes = {**ultimo.opcoes, **{c: do_livro[c] for e in etapas for c in automatico.OPCOES[e] if c in do_livro}}
+        paginas = [p.indice for p in projeto.paginas if p.folha == folha and not getattr(p, "inserida", 0)]
+        if not etapas or not paginas:
+            return
+        self._refazendo = automatico.Pedido(etapas, opcoes, paginas=paginas)
+        self.rodar_o_automatico(pedido=self._refazendo, perguntar=False)
+
     def _automatico_mediu(self, medidas) -> None:
         """A medida do Automatico chegou (so a da vez e do livro de agora)."""
         origem = self.sender()
@@ -1417,6 +1452,8 @@ class JanelaPrincipal(QMainWindow):
                                      for c in automatico.OPCOES[automatico.GRAVURAS]))
         if mudam_as_gravuras and self.resumo is not None and projetos.tem_trabalho_salvo(self.resumo):
             self.copia_do_trabalho = projetos.guardar_copia_do_trabalho(self.resumo)
+        if not pedido.desligar and pedido is not getattr(self, "_refazendo", None):
+            self._ultimo_automatico = (projeto, pedido)      # para o "Tentar de novo" de uma folha
         resultado = automatico.aplicar(projeto, pedido, medidas)
         if resultado.acao is not None:
             self.acoes.registrar(resultado.acao)
@@ -1971,6 +2008,11 @@ class JanelaPrincipal(QMainWindow):
         self.tela_final.mostrar(self.projeto, caminho, paginas, folhas_de_saida,
                                 antigo_preso=antigo_preso)
         self.telas.setCurrentIndex(FINAL)
+        # D-1188 (30/12/2026): o PDF tentou de novo o que tinha falhado. A tela
+        # acompanha: a pagina que saiu certa nele nao fica com a imagem de antes
+        if self.tela_conferir.previas is not None:
+            self.tela_conferir.previas.largar_o_que_falhou()
+            self.tela_conferir.atualizar()
 
     def _anotar_pdf_gerado(self, caminho: str) -> None:
         """O PDF foi gravado com sucesso: o cartao do livro na tela inicial
@@ -2002,10 +2044,13 @@ class JanelaPrincipal(QMainWindow):
         """Processamento deu erro: volta para Conferir (o projeto continua
         intacto) e mostra o aviso amigavel.
 
-        Falta de memoria (D-591, TarefaProcessar.faltou_memoria): o aviso com
-        "tentar de novo" e "entendi" (_avisar_falta_de_memoria)."""
+        Falta de memoria (D-591, TarefaProcessar.faltou_memoria) e o filtro que
+        nao funcionou numa pagina (D-1193, Samuel, 30/12/2026: o PDF para, diz a
+        pagina e o motivo; TarefaProcessar.o_filtro_falhou): o aviso com "tentar
+        de novo" e "entendi" (_avisar_falta_de_memoria)."""
         self.telas.setCurrentIndex(CONFERIR)
-        if getattr(self.tarefa, "faltou_memoria", False) is True:
+        if (getattr(self.tarefa, "faltou_memoria", False) is True
+                or getattr(self.tarefa, "o_filtro_falhou", False) is True):
             self._avisar_falta_de_memoria(mensagem)
             return
         self.avisar(mensagem)

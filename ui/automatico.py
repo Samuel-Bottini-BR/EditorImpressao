@@ -87,6 +87,7 @@ from core.filtros import (MAGICO_PRO, MELHORAR, NOMES_AMIGAVEIS, ORIGINAL, PRETO
                           TIRAR_FUNDO)
 from ui import estilo
 from ui.estilo import estilo_da_caixinha_com_quadrado
+from ui.widgets.aviso_da_ferramenta import AvisosDaFerramenta     # D-1188: a ferramenta que falhou
 
 # Onde rodar (codigos internos)
 NO_LIVRO, NA_PAGINA, NAS_ESCOLHIDAS = "livro", "pagina", "escolhidas"
@@ -1256,6 +1257,9 @@ class TelaCheiaDoAntesEDepois(QDialog):
         camadas = QVBoxLayout(self)
         camadas.setContentsMargins(14, 14, 14, 12)
         camadas.setSpacing(8)
+        self.aviso_da_ferramenta = AvisosDaFerramenta()        # em cima da página (D-1193)
+        self.aviso_da_ferramenta.tentar_de_novo.connect(lambda _i: self._tentar_de_novo())
+        camadas.addWidget(self.aviso_da_ferramenta)
         self.rolagem = QScrollArea()
         self.rolagem.setWidgetResizable(True)
         self.rolagem.setFrameShape(QFrame.NoFrame)
@@ -1402,6 +1406,32 @@ class TelaCheiaDoAntesEDepois(QDialog):
         if calculando and not dica:
             dica = "Calculando como a página vai ficar..."
         self.bolinha.definir(calculando, dica)
+        self._acertar_o_aviso(calculando)
+
+    def _acertar_o_aviso(self, calculando: bool) -> None:
+        """D-1188 (30/12/2026): um aviso só, com o que falhou no que está à mostra: o depois
+        da janela e, no "comparar", o de cada lado (a esquerda não mexida é a página como
+        está no livro: os avisos dela)."""
+        from core.avisos import avisos_da_pagina, texto_da_falha
+
+        p = self.painel
+        falhas = [] if self.comparando and self.lado_b.mexido else list(p.falhas_do_depois())
+        if self.comparando:
+            for lado_do in (self.lado_a, self.lado_b):
+                if lado_do.mexido and lado_do.motor is not None:
+                    falhas += lado_do.motor.falhas_do_depois()
+            if not self.lado_a.mexido and p.projeto is not None:
+                falhas += [a.codigo for a in avisos_da_pagina(p.projeto, p._indice) if a.de_falha]
+        self.aviso_da_ferramenta.mostrar(
+            [(p._indice, texto_da_falha(falhas, p.numero_da_pagina() - 1), calculando)] if falhas else [])
+
+    def _tentar_de_novo(self) -> None:
+        """As contas à mostra, outra vez (a da janela, com a página como está no livro, e a de cada lado mexido)."""
+        self.painel._do_livro = None
+        self.painel.tentar_de_novo()
+        for lado_do in (self.lado_a, self.lado_b):
+            if self.comparando and lado_do.mexido and lado_do.motor is not None:
+                lado_do.motor.tentar_de_novo()
 
     def _zoom(self, fator: float | None) -> None:
         """–, + e "ajustar à tela" (a mesma conta de JanelaDoAutomatico._zoom). No "comparar",
@@ -1647,6 +1677,8 @@ class PaginaAntesEDepois(QWidget):
         self._filtro_depois = ""              # o filtro do depois (o rótulo do "comparar")
         self._fechada = False                 # fechar(): nada mais é pedido
         self._andamento = None                # (feitas, total, unidade) da medida do livro (margens)
+        # D-1188 (30/12/2026): (índice, os códigos do que falhou no depois mostrado)
+        self._falhas: tuple = (None, [])
         self.tela_cheia: TelaCheiaDoAntesEDepois | None = None   # aberta pelo "tela cheia"
 
         col = QVBoxLayout(self)
@@ -1658,6 +1690,9 @@ class PaginaAntesEDepois(QWidget):
         topo.addWidget(self.bolinha)
         topo.addStretch()
         col.addLayout(topo)
+        self.aviso_da_ferramenta = AvisosDaFerramenta()        # em cima da página (D-1193)
+        self.aviso_da_ferramenta.tentar_de_novo.connect(lambda _i: self.tentar_de_novo())
+        col.addWidget(self.aviso_da_ferramenta)
         self.rolagem = QScrollArea()
         self.rolagem.setWidgetResizable(True)
         self.rolagem.setFrameShape(QFrame.NoFrame)
@@ -2055,6 +2090,9 @@ class PaginaAntesEDepois(QWidget):
         if extra.get("do_livro") is not None:
             self._do_livro = (indice, extra["do_livro"])
         if chave == self._querida:
+            from core.motor_da_pagina import codigo_da_falha
+
+            self._falhas = (indice, [codigo_da_falha(f, m) for f, m in (extra.get("falhas") or {}).items()])
             self._depois_todas = (indice, list(depois or []), list(extra.get("metades") or []))
             self._escolher_o_depois()
             self._feito = chave
@@ -2069,6 +2107,7 @@ class PaginaAntesEDepois(QWidget):
             return
         antes = self._antes[1] if self._antes and self._antes[0] == self._indice else None
         self._depois = self._depois_todas = None
+        self._falhas = (None, [])
         self.visor.mostrar(antes, None, aviso="Não foi possível mostrar como esta página vai ficar.")
         self._acertar_tela_cheia()
 
@@ -2110,15 +2149,35 @@ class PaginaAntesEDepois(QWidget):
                 self._calcular_agora()
         self._acertar_bolinha()
 
+    # --- D-1188 e D-1193 (30/12/2026): a ferramenta que falhou no depois ---------
+
+    def falhas_do_depois(self) -> list[str]:
+        """Os códigos do que falhou no depois da página da vez (o que está à mostra)."""
+        return self._falhas[1] if self._falhas[0] == self._indice else []
+
+    def numero_da_pagina(self) -> int:
+        """O N do "página N de M" da vez."""
+        return self._numero_e_total(self._passos())[0]
+
+    def tentar_de_novo(self) -> None:
+        """O "Tentar de novo": a mesma conta do depois, outra vez."""
+        self._feito = None
+        self.pedir(agora=True)
+
     def _acertar_bolinha(self) -> None:
+        from core.avisos import texto_da_falha
+
         self.bolinha.definir(self.calculando(), self.dica_da_bolinha())
+        falhas = self.falhas_do_depois()
+        self.aviso_da_ferramenta.mostrar(
+            [(self._indice, texto_da_falha(falhas, self.numero_da_pagina() - 1), self.calculando())] if falhas else [])
         self._acertar_tela_cheia()
 
     def _mostrar(self) -> None:
         antes = self._antes[1] if self._antes and self._antes[0] == self._indice else None
         depois = self._depois[1] if self._depois and self._depois[0] == self._indice else None
         self.visor.mostrar(antes, depois)
-        self._acertar_tela_cheia()
+        self._acertar_bolinha()
 
     def fechar(self) -> None:
         """Ao fechar a janela: para a conta (o que estiver rodando termina
@@ -2145,6 +2204,7 @@ class PaginaAntesEDepois(QWidget):
         if self.tela_cheia is not None:
             self.tela_cheia.reject()            # a tela cheia fecha junto com a janela grande
         self._antes = self._depois = self._do_livro = self._depois_todas = None
+        self._falhas = (None, [])
         self._acertar_bolinha()
 
 

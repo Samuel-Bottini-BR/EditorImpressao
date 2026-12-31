@@ -49,6 +49,7 @@ from core.filtros import (
 )
 from registro import registrar_erro
 from ui import estilo
+from ui.widgets.aviso_da_ferramenta import AvisosDaFerramenta     # D-1188: a ferramenta que falhou
 from ui.widgets.visualizador import (
     MODO_CORTE,
     MODO_NENHUM,
@@ -109,6 +110,9 @@ class TelaAmpliada(QDialog):
         camadas.setSpacing(8)
 
         camadas.addLayout(self._montar_barra())
+        self.avisos_da_ferramenta = AvisosDaFerramenta()       # em cima da página (D-1193)
+        self.avisos_da_ferramenta.tentar_de_novo.connect(self._tentar_de_novo)
+        camadas.addWidget(self.avisos_da_ferramenta)
 
         corpo = QHBoxLayout()
         corpo.setSpacing(10)
@@ -278,6 +282,7 @@ class TelaAmpliada(QDialog):
             return
         try:
             self._atualizar_imagens()
+            self._acertar_o_aviso()
             self._atualizar_rotulos()
         except Exception:  # noqa: BLE001 - nada aqui pode fechar a janela
             registrar_erro("tela_ampliada.atualizar", traceback.format_exc())
@@ -307,6 +312,26 @@ class TelaAmpliada(QDialog):
         if self.comparando:
             self.vista_b.definir_imagem(self._imagem_do_outro_filtro(),
                                         dono=("pagina", indice, self.combo_comparar.currentData()))
+
+    def _acertar_o_aviso(self) -> None:
+        """D-1188 e D-1193 (30/12/2026): o mesmo aviso da tela de conferir (core/avisos),
+        com o que falhou também na página do outro filtro, no comparar: um aviso só."""
+        from core.avisos import falha_da_pagina
+
+        previas, indice = self.conferir.previas, self.conferir.indice_pagina
+        na_folha = self.modo == MODO_CORTAR
+        do_outro, falta = {}, not na_folha and previas.ja_pronta(indice, DPI_AMPLIADA) is None
+        if self.comparando and not na_folha:
+            do_outro = previas.falhas_com_filtro(indice, DPI_AMPLIADA, self.combo_comparar.currentData())
+            falta = falta or self.vista_b.carregando
+        texto = falha_da_pagina(self.projeto, indice, so_da_folha=na_folha, na_tela=do_outro)
+        self.avisos_da_ferramenta.mostrar([(indice, texto, falta)])
+
+    def _tentar_de_novo(self, indice: int) -> None:
+        """O "Tentar de novo": o da tela de conferir, e a página do outro filtro também."""
+        self.conferir.previas.largar_o_que_falhou(indice)
+        self.conferir._tentar_de_novo(indice)
+        self.atualizar()
 
     def _imagem_do_outro_filtro(self) -> np.ndarray | None:
         """A mesma página com o filtro escolhido no seletor do comparar: como ela

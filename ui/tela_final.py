@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 )
 
 import historico
+from core.avisos import frase_das_falhas
 from core.cadernos import (
     conferir_sequencia,
     contar_cadernos,
@@ -166,6 +167,15 @@ class TelaFinal(QWidget):
         self.aviso.setVisible(False)
         camadas.addWidget(self.aviso)
 
+        # D-1188 (30/12/2026): que ferramenta não funcionou em que páginas deste
+        # PDF (core/avisos.frase_das_falhas). Some quando não há nenhuma.
+        self.falhas = QLabel("")
+        self.falhas.setObjectName("avisoFraco")
+        self.falhas.setAlignment(Qt.AlignCenter)
+        self.falhas.setWordWrap(True)
+        self.falhas.setVisible(False)
+        camadas.addWidget(self.falhas)
+
         self.cartao_impressao = QFrame()
         self.cartao_impressao.setObjectName("cartao")
         instrucoes = QVBoxLayout(self.cartao_impressao)
@@ -240,6 +250,9 @@ class TelaFinal(QWidget):
         else:
             self.aviso.setText("")
         self.aviso.setVisible(bool(antigo_preso))
+        falhas = frase_das_falhas(projeto)
+        self.falhas.setText(falhas)
+        self.falhas.setVisible(bool(falhas))
         self.caminho = caminho
         arquivo = Path(caminho)
 

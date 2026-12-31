@@ -346,8 +346,10 @@ def achar_divisao(img: np.ndarray, jeito: str, dpi: float,
 
     A conta que falha e feita de novo aqui, para todos os que chamam (D-1188,
     30/12/2026); quem precisa do aviso da folha chama dentro de
-    motor_da_pagina.tentar."""
-    return motor_da_pagina.tentar(lambda: _achar_divisao_uma_vez(img, jeito, dpi, forcar))[0]
+    motor_da_pagina.tentar ou de motor_da_pagina.ouvindo."""
+    lombada, falhas = motor_da_pagina.tentar(lambda: _achar_divisao_uma_vez(img, jeito, dpi, forcar))
+    motor_da_pagina.contar_as_falhas(falhas or {})
+    return lombada
 
 
 def _achar_divisao_uma_vez(img: np.ndarray, jeito: str, dpi: float, forcar: bool) -> Lombada:
@@ -4915,7 +4917,9 @@ def renderizar_pagina_para_recorte(
     O endireitar que falha e tentado de novo, e nada dele fica guardado; o
     aviso e do desenho da pagina.
     """
-    return motor_da_pagina.tentar(lambda: _a_pagina_para_recorte(doc, projeto, pagina, dpi), voltar=False)[0]
+    img, falhas = motor_da_pagina.tentar(lambda: _a_pagina_para_recorte(doc, projeto, pagina, dpi), voltar=False)
+    motor_da_pagina.contar_as_falhas(falhas or {})
+    return img
 
 
 def _a_pagina_para_recorte(doc, projeto: Projeto, pagina: ConfigPagina, dpi: int) -> np.ndarray:

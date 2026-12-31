@@ -167,7 +167,8 @@ from core import avisos as avisos_do_livro
 from core import preto_e_branco_scantailor
 from core import claro_no_escuro, cores_scantailor, desentortar_scantailor
 from core import luz_scantailor
-from core.motor_da_pagina import impressao_da_composicao
+from core.motor_da_pagina import (falhas_de, ferramentas_que_falharam, impressao_da_composicao,
+                                  ouvindo, por_as_falhas)
 from core import etapas as etapas_core       # obra 26/10, etapa 3: a marca "mexida a mao"
 from core import dividir_a_mao              # obra 26/10, etapa 4: dividir a mao folha por folha
 from core import fundo_tirado as fundo_tirado_core   # D-646/D-699: o fundo tirado da pagina
@@ -196,6 +197,7 @@ from ui import desfazer_nesta_pagina   # D-621: o botão direito na página
 from ui import estilo
 from ui.estilo import estilo_da_caixinha_com_quadrado
 from ui.tarefas import DPI_DA_TELA, GerenciadorPrevias
+from ui.widgets.aviso_da_ferramenta import AvisosDaFerramenta     # D-1188: o aviso em cima da pagina
 from ui.widgets.barra_girar import BarraGirar, GirarDoCanto, nomes_dos_alcances
 from ui.widgets.barra_opcoes import BarraOpcoes
 from ui.widgets.cartao_filtro import CartaoFiltro
@@ -689,6 +691,12 @@ class TelaConferir(QWidget):
     #       folhas abrindo a tela de todas as páginas (marcar/desmarcar)").
     automatico_pedido = Signal(str)
     rodar_do_aviso_pedido = Signal()
+    # D-1188 (30/12/2026): o "Tentar de novo" de uma folha que o Automatico nao
+    # conseguiu fazer (a folha)
+    refazer_no_automatico = Signal(int)
+    # D-1188: o "Cortar seguindo o conteúdo" voltou a funcionar numa página: o
+    # livro é medido de novo, porque o tamanho dele sai de todas as páginas
+    medir_o_livro = Signal()
     escolhidas_para_o_automatico = Signal(list)
 
     # Obra 26/10, etapa 6 (D-015): o jeito de mostrar mudou ("uma" ou
@@ -899,6 +907,13 @@ class TelaConferir(QWidget):
         # Qt usá-la para passar o foco (_tab_da_proxima_duvida)
         instalar_o_filtro_da_tab(self)
         self._tamanhos_das_folhas: tuple[str, list] = ("", [])
+        # D-1193 (Samuel, 30/12/2026): o aviso da ferramenta que falhou, em
+        # cima da pagina, no mesmo lugar em toda ferramenta (_acertar_os_avisos)
+        self.avisos_da_ferramenta = AvisosDaFerramenta()
+        self.avisos_da_ferramenta.tentar_de_novo.connect(self._tentar_de_novo)
+        self._falhas_vistas: tuple = ()
+        self._sem_medida_do_conteudo: set[int] = set()
+        centro.addWidget(self.avisos_da_ferramenta)
         centro.addWidget(self.vista_da_pagina, 1)
         # os botoes de girar do canto: filhos da area da pagina, por cima dela
         self.girar_do_canto = GirarDoCanto(self.area_imagem)
@@ -1178,6 +1193,10 @@ class TelaConferir(QWidget):
     # D-602: a leitura da linha do motor de corte (_pedir_a_linha). Os
     # valores de cada livro sao postos em carregar.
     _linhas_do_motor: dict = {}
+    # D-1188: {folha: {ferramenta: motivo}} do que falhou nessas leituras, e a
+    # folha cuja linha a tela mostrou por ultimo (_acertar_a_linha_do_dividir)
+    _falhas_do_dividir: dict = {}
+    _folha_da_linha = None
     _geracao_das_linhas = 0
     _chave_lendo = None
     _linha_pedida = None
@@ -3577,6 +3596,9 @@ class TelaConferir(QWidget):
             self._tira_assinatura = None
             # D-602: as linhas lidas pelo motor de corte são deste livro
             self._linhas_do_motor = {}
+            self._falhas_do_dividir = {}
+            self._folha_da_linha = None
+            self._falhas_vistas, self._sem_medida_do_conteudo = (), set()
             self._geracao_das_linhas += 1
             self._linha_pedida = None
 
@@ -4067,12 +4089,13 @@ class TelaConferir(QWidget):
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
             if lida is None:
-                lida = dividir_a_mao.ler_a_linha(self.projeto.caminho_entrada, *chave)
+                lida = self._com_a_conta_do_dividir(
+                    indice, lambda: dividir_a_mao.ler_a_linha(self.projeto.caminho_entrada, *chave))
                 self._linhas_do_motor[chave] = lida
             lombada = lida[0]
             if not lombada.e_paisagem:
-                lombada = dividir_a_mao.ler_a_linha(self.projeto.caminho_entrada, *chave,
-                                                    forcar=True)[0]
+                lombada = self._com_a_conta_do_dividir(indice, lambda: dividir_a_mao.ler_a_linha(
+                    self.projeto.caminho_entrada, *chave, forcar=True))[0]
         finally:
             QApplication.restoreOverrideCursor()
         return lombada
@@ -4116,6 +4139,9 @@ class TelaConferir(QWidget):
         vis = self.visualizadores[ABA_CORTE]
         indice = self.indice_folha
         folha = self.projeto.folhas[indice]
+        if indice != self._folha_da_linha:         # chegou na folha: a leitura que falhou é feita de novo
+            self._folha_da_linha = indice
+            self._largar_a_leitura_com_falha(indice)
         if folha.dividir:
             vis.definir_lendo_a_linha(False)
             vis.definir_corte(folha.posicao_corte, visivel=self._metade_no_dividir() is None)
@@ -4154,6 +4180,7 @@ class TelaConferir(QWidget):
         tarefa.geracao = self._geracao_das_linhas
         # métodos desta tela (e não funções soltas): o Qt entrega o sinal do
         # fio de fundo no fio da janela
+        tarefa.conta.connect(self._conta_do_dividir)
         tarefa.lida.connect(self._linha_lida)
         tarefa.falhou.connect(self._linha_nao_lida)
         tarefa.finished.connect(self._leitura_acabou)
@@ -4176,6 +4203,65 @@ class TelaConferir(QWidget):
         if (self.aba_atual == ABA_CORTE and 0 <= self.indice_folha < len(self.projeto.folhas)
                 and self._chave_da_linha(self.indice_folha) == tuple(chave)):
             self._acertar_a_linha_do_dividir()
+            self._acertar_os_avisos()
+
+    # --- D-1188 (30/12/2026): o motor de corte que falhou ------------------------
+    # A conta do programa continua no lugar dele (D-1187), e a falha não fica
+    # calada. Na folha ainda inteira nada mudou no livro: o aviso fica só no
+    # Dividir, em cima da linha que não é a do motor (_falhas_do_dividir). Quando
+    # a folha é cortada nessa linha, o aviso vai para ela, na mesma ação do
+    # desfazer (_com_a_falha_do_dividir), e daí para o "Para revisar".
+
+    @protegido
+    def _conta_do_dividir(self, folha: int, falhas: dict) -> None:
+        """O que falhou na leitura da folha `folha` ({} = nada)."""
+        if self.projeto is None or self._da_leitura_velha():
+            return
+        falhas = {f: m for f, m in falhas.items() if f == "dividir"}
+        if falhas:
+            self._falhas_do_dividir[int(folha)] = falhas
+        else:
+            self._falhas_do_dividir.pop(int(folha), None)
+
+    def _com_a_conta_do_dividir(self, folha: int, fazer):
+        """`fazer()` (uma leitura do motor no fio da tela), anotando o que falhou."""
+        with ouvindo() as ouvido:
+            resultado = fazer()
+        self._conta_do_dividir(folha, ouvido.falhas)
+        return resultado
+
+    def _largar_a_leitura_com_falha(self, folha: int) -> None:
+        """A leitura que falhou não serve para depois: a próxima é feita de novo."""
+        if self._falhas_do_dividir.pop(folha, None):
+            for chave in [c for c in self._linhas_do_motor if c[0] == folha]:
+                del self._linhas_do_motor[chave]
+
+    def _com_a_falha_do_dividir(self, alvo: str, indices: list[int], campos: dict, falhas: dict) -> dict:
+        """Os campos da ação que muda onde a folha é cortada, com o aviso do motor
+        que falhou acertado na MESMA ação: entra se a linha nova é a de uma conta
+        que falhou (`falhas`: {folha: {ferramenta: motivo}}), sai nas outras (a linha
+        é da pessoa, ou de uma conta que deu certo)."""
+        if alvo != "folha" or "alertas" in campos or not {"dividir", "posicao_corte"} & set(campos):
+            return campos
+        nomes = ("alertas", "alertas_aceitos", "revisada")
+        novos: dict = {nome: {} for nome in nomes}
+        mudou = False
+        for indice in indices:
+            if not 0 <= indice < len(self.projeto.folhas):
+                continue
+            folha = copy.copy(self.projeto.folhas[indice])
+            for campo in ("dividir", "revisada"):
+                if campo in campos:
+                    valor = campos[campo]
+                    setattr(folha, campo, valor.get(str(indice), getattr(folha, campo))
+                            if isinstance(valor, dict) else valor)
+            desta = falhas.get(indice, {}) if folha.dividir else {}
+            mudou |= por_as_falhas(folha, desta, ("dividir",)) or bool(desta)
+            if desta:
+                folha.revisada = False              # senão o aviso não apareceria
+            for nome in nomes:
+                novos[nome][str(indice)] = copy.copy(getattr(folha, nome))
+        return {**campos, **novos} if mudou else campos
 
     def _linha_nao_lida(self, _mensagem: str) -> None:
         """O motor não conseguiu ler a folha da leitura da tela (o erro técnico
@@ -4199,6 +4285,7 @@ class TelaConferir(QWidget):
             self._pedir_a_linha(pedida)
         elif self.aba_atual == ABA_CORTE and self._pronta():
             self._acertar_a_linha_do_dividir()
+        self._acertar_os_avisos()          # o "Tentar de novo" volta a valer (estava desligado enquanto lia)
 
     def _ir_para(self, indice: int) -> None:
         assert self.projeto is not None
@@ -4307,6 +4394,106 @@ class TelaConferir(QWidget):
         if self.projeto is None:
             return []
         return self._avisos_do_item(self.indice_atual, self.trabalha_com_folhas)
+
+    def _avisos_da_faixa(self) -> list:
+        """Os da faixa de baixo: todos menos os da ferramenta que falhou, que
+        ficam em cima da página (D-1193, Samuel, 30/12/2026)."""
+        return [a for a in self._avisos_da_vez() if not a.de_falha]
+
+    # --- D-1188 e D-1193 (30/12/2026): a ferramenta que falhou, em cima da página ----
+
+    def _acertar_os_avisos(self) -> None:
+        """O aviso em cima de cada página à vista em que uma ferramenta falhou (uma,
+        ou as duas do par em "Duas lado a lado"). O que ele diz vem do livro
+        (core/avisos.falha_da_pagina), igual ao "Para revisar". O botão fica
+        desligado enquanto a página é tentada de novo. Barato quando nada mudou."""
+        if not self._pronta() or self.projeto is None or self.previas is None:
+            self.avisos_da_ferramenta.mostrar([])
+            return
+        total = len(self.projeto.paginas)
+        if self.trabalha_com_folhas:
+            folha = self.projeto.folhas[self.indice_folha]
+            na_tela = {} if folha.dividir else self._falhas_do_dividir.get(self.indice_folha, {})
+            texto = avisos_do_livro.falha_da_pagina(self.projeto, self.indice_pagina, so_da_folha=True,
+                                                    na_tela=na_tela)
+            self.avisos_da_ferramenta.mostrar([(self.indice_pagina, texto, self._chave_lendo is not None)])
+            return
+        paginas = [self.indice_pagina]
+        if self.vista_da_pagina.currentWidget() is self.lado_a_lado:
+            paginas = self.lado_a_lado.par_da_vez()
+        avisos = []
+        for indice in paginas:
+            if indice is None or not 0 <= indice < total:
+                avisos.append((-1, None, False))
+                continue
+            texto = avisos_do_livro.falha_da_pagina(self.projeto, indice)
+            avisos.append((indice, texto, texto is not None
+                           and self.previas.ja_pronta(indice, self._dpi_atual) is None))
+        self.avisos_da_ferramenta.mostrar(avisos)
+
+    def _acertar_as_falhas(self) -> None:
+        """Uma imagem chegou (a página grande, a vizinha, uma miniatura): se alguma
+        página passou a ter, ou deixou de ter, uma ferramenta que falhou, o "Para
+        revisar", os contadores e a tira acompanham; e o aviso em cima da página."""
+        if self.projeto is None:
+            return
+        falhas = tuple((p.indice, tuple(falhas_de(p))) for p in self.projeto.paginas if falhas_de(p))
+        if falhas != self._falhas_vistas:
+            self._falhas_vistas = falhas
+            sem_medida = {p.indice for p in self.projeto.paginas
+                          if "cortar_pelo_conteudo" in ferramentas_que_falharam(p)}
+            passou = self._sem_medida_do_conteudo - sem_medida
+            self._sem_medida_do_conteudo = sem_medida
+            if passou:
+                self.medir_o_livro.emit()
+            self._atualizar_faixa()
+            self._atualizar_tira()
+            self._atualizar_contador()
+            self._atualizar_paineis()
+        self._acertar_os_avisos()
+
+    @protegido
+    def _tentar_de_novo(self, indice: int) -> None:
+        """O "Tentar de novo" do aviso da página `indice`: refaz o que falhou, onde
+        ele é feito. O aviso fica, com o botão desligado, até o resultado chegar.
+          - uma ferramenta da página: a página é desenhada de novo;
+          - a linha azul da folha ainda inteira: o motor lê a folha de novo;
+          - o corte de uma folha dividida à mão: a conta do "dividir esta" outra vez;
+          - o que o Automático fez na folha: ele roda de novo, só nela."""
+        assert self.projeto is not None and self.previas is not None
+        pagina = self.projeto.paginas[indice]
+        folha = self.projeto.folhas[pagina.folha]
+        da_folha = ferramentas_que_falharam(folha)
+        a_mao = da_folha == {"dividir"} and etapas_core.mexida_a_mao(self.projeto, folha, etapas_core.DIVIDIR)
+        self._largar_a_leitura_com_falha(folha.indice)
+        if falhas_de(pagina):
+            self.previas.tentar_de_novo(indice)
+        if a_mao and folha.dividir:
+            self._dividir_de_novo(folha.indice)
+        elif da_folha:
+            self.refazer_no_automatico.emit(folha.indice)
+        self._atualizar_previa()
+        self._acertar_os_avisos()
+
+    def _dividir_de_novo(self, indice: int) -> None:
+        """A conta do "dividir esta" outra vez, na folha já dividida à mão numa linha
+        que não é a do motor (ele tinha falhado). Se der certo, a linha passa a ser a
+        dele, numa ação do desfazer; se não, nada muda e o aviso fica."""
+        from PySide6.QtWidgets import QApplication
+
+        assert self.projeto is not None
+        jeito = jeito_de_dividir(self.projeto, self.projeto.folhas[indice])
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            lombada, _tampa = self._com_a_conta_do_dividir(
+                indice, lambda: dividir_a_mao.medir_para_dividir(self.projeto, indice, jeito))
+        finally:
+            QApplication.restoreOverrideCursor()
+        if indice in self._falhas_do_dividir:
+            return
+        self._registrar("dividir_a_mao", "folha", [indice],
+                        {"posicao_corte": round(float(lombada.posicao), 4),
+                         "confianca_corte": float(lombada.confianca)}, f"Folha {indice + 1}: dividir")
 
     def _itens_com_duvida(self) -> set[int]:
         """As folhas (no Dividir) ou as páginas com dúvida, de uma vez (a tira
@@ -4474,6 +4661,7 @@ class TelaConferir(QWidget):
             self._acertar_o_desentortar()      # item 2.12: aqui so esconde o sinal
             return
 
+        self._folha_da_linha = None          # saiu do Dividir: ao voltar, a leitura que falhou é refeita
         self._acertar_o_desentortar()
         self.previas.olhar(self.indice_pagina)
         pagina = self.projeto.paginas[self.indice_pagina]
@@ -5118,7 +5306,7 @@ class TelaConferir(QWidget):
         aba = self.aba_atual
         # etapa 7 da obra: na página entram também os avisos da folha dela
         # (core.avisos.avisos_da_pagina; antes só apareciam no Dividir)
-        pendentes = self._avisos_da_vez()
+        pendentes = self._avisos_da_faixa()
         alerta = analise.descrever(pendentes[0].codigo) if pendentes else None
         botoes_do_cartao: list[str] = []
 
@@ -5182,7 +5370,8 @@ class TelaConferir(QWidget):
                 pagina = self.projeto.paginas[self.indice_pagina]
                 # as marcas seguem o aviso que a faixa mostra (se for da
                 # página; o da folha não tem "onde sumiu")
-                avisos = avisos_do_livro.avisos_da_pagina(self.projeto, self.indice_pagina)
+                avisos = [a for a in avisos_do_livro.avisos_da_pagina(self.projeto, self.indice_pagina)
+                          if not a.de_falha]
                 if avisos and avisos[0].alvo == avisos_do_livro.PAGINA:
                     caixas = marcas_do_aviso(pagina, avisos[0].codigo)
             for cartao in self.cartoes.values():
@@ -5771,6 +5960,7 @@ class TelaConferir(QWidget):
             return
         if pedido.tipo == pedido.MINIATURA:          # terceira parte do motor da prévia
             self._miniatura_chegou(pedido, _img)
+            self._acertar_as_falhas()
             return
         com_paginas = not self.trabalha_com_folhas
         desta_pagina = pedido.tipo != pedido.FOLHA and pedido.indice == self.indice_pagina
@@ -5812,6 +6002,7 @@ class TelaConferir(QWidget):
                 and pedido.dpi == DPI_AMOSTRA_DOS_CARTOES
                 and pedido.tipo in (pedido.PAGINA, pedido.COM_FILTRO)):
             self._pintar_os_cartoes()
+        self._acertar_as_falhas()
 
     def _alertas_da_previa(self) -> None:
         """A prévia da página que está na tela pode ter mudado os alertas dela.
@@ -5859,8 +6050,10 @@ class TelaConferir(QWidget):
     # ------------------------------------------------------------------
 
     def _registrar(self, tipo: str, alvo: str, indices: list[int],
-                   campos: dict, descricao: str) -> None:
+                   campos: dict, descricao: str, falhas_do_dividir: dict | None = None) -> None:
         """Aplica a mudanca e guarda no histórico, numa acao só.
+        falhas_do_dividir: so de quem corta a folha na linha de um motor
+        (_com_a_falha_do_dividir).
 
         Pendencia da D2 (06/10/2026): se a mudanca mexe no preparo (giro,
         divisao, linha de corte, borda, angulo) de alguma pagina com zonas
@@ -5870,6 +6063,7 @@ class TelaConferir(QWidget):
         if self._espera_pelas_marcacoes(alvo, indices, campos):
             return
         campos = self._com_a_marca_mexida_a_mao(alvo, indices, campos)
+        campos = self._com_a_falha_do_dividir(alvo, indices, campos, falhas_do_dividir or {})
         campos = self._com_os_avisos_de_agora(alvo, indices, campos)
         acao = montar_acao(self.projeto, tipo, alvo, indices, campos, descricao)
         aplicar(self.projeto, acao, acao.depois)
@@ -6221,6 +6415,8 @@ class TelaConferir(QWidget):
                 inteiras = [f for f in inteiras if f not in set(juntadas)]
                 if not inteiras:
                     return                             # só havia as juntadas: ficam inteiras
+        for f in inteiras:                                    # D-1188: a que falhou é lida de novo
+            self._largar_a_leitura_com_falha(f)
         pedidos = [self._chave_da_linha(f) for f in inteiras if self._linha_do_motor(f) is None]
         if not pedidos:
             self._dividir_as_lidas(inteiras)
@@ -6241,6 +6437,7 @@ class TelaConferir(QWidget):
         # métodos desta tela (e não funções soltas): o Qt entrega o sinal do
         # fio de fundo no fio da janela
         tarefa.progresso.connect(self._dividir_todas_andou)
+        tarefa.conta.connect(self._conta_do_dividir)
         tarefa.lida.connect(self._linha_lida)          # cada folha lida já serve à tela
         tarefa.concluida.connect(self._dividir_todas_leu)
         tarefa.falhou.connect(self._dividir_todas_falhou)
@@ -6371,6 +6568,7 @@ class TelaConferir(QWidget):
         folha = self.projeto.folhas[self.indice_folha]
         pags = dividir_a_mao.paginas_da_folha(self.projeto, self.indice_folha)
         devolve = len(pags) >= 2 or bool(folha.metades_guardadas)
+        da_pessoa = devolve           # a linha é a que a pessoa deixou, e não a do motor
         if devolve and dividir_a_mao.tampa_ja_medida(folha):
             campos = dividir_a_mao.campos_para_dividir(self.projeto, self.indice_folha)
         else:
@@ -6379,15 +6577,19 @@ class TelaConferir(QWidget):
                 lida = self._linha_do_motor(self.indice_folha)
                 if lida is None:
                     chave = self._chave_da_linha(self.indice_folha)
-                    lida = dividir_a_mao.ler_a_linha(self.projeto.caminho_entrada, *chave)
+                    lida = self._com_a_conta_do_dividir(
+                        self.indice_folha,
+                        lambda: dividir_a_mao.ler_a_linha(self.projeto.caminho_entrada, *chave))
                     self._linhas_do_motor[chave] = lida
                 lombada, tampa = lida
                 if not devolve and self._linha_arrastada(self.indice_folha):
                     # D-609: onde a pessoa deixou a linha (a tampa, a do motor)
                     lombada = Lombada(float(folha.posicao_corte), lombada.confianca, True)
+                    da_pessoa = True
                 elif not devolve and not lombada.e_paisagem:
-                    lombada, tampa = dividir_a_mao.medir_para_dividir(
-                        self.projeto, self.indice_folha, jeito_de_dividir(self.projeto, folha))
+                    lombada, tampa = self._com_a_conta_do_dividir(
+                        self.indice_folha, lambda: dividir_a_mao.medir_para_dividir(
+                            self.projeto, self.indice_folha, jeito_de_dividir(self.projeto, folha)))
             finally:
                 QApplication.restoreOverrideCursor()
             if devolve:        # as páginas de antes voltam, na linha de antes
@@ -6397,7 +6599,8 @@ class TelaConferir(QWidget):
                 campos = dividir_a_mao.campos_para_dividir(
                     self.projeto, self.indice_folha, lombada.posicao, lombada.confianca, tampa)
         self._registrar("dividir_a_mao", "folha", [self.indice_folha], campos,
-                        f"Folha {self.indice_folha + 1}: dividir")
+                        f"Folha {self.indice_folha + 1}: dividir",
+                        falhas_do_dividir={} if da_pessoa else self._falhas_do_dividir)
         if self.projeto.folhas[self.indice_folha].dividir:
             self._uma_pagina_depois_de_dividir()
 
@@ -6459,7 +6662,9 @@ class TelaConferir(QWidget):
 
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
-            lombada = recalcular_divisao(self.projeto, self.indice_folha, jeito, forcar=True)
+            lombada = self._com_a_conta_do_dividir(
+                self.indice_folha,
+                lambda: recalcular_divisao(self.projeto, self.indice_folha, jeito, forcar=True))
         finally:
             QApplication.restoreOverrideCursor()
         self._registrar(
@@ -6469,6 +6674,7 @@ class TelaConferir(QWidget):
              "confianca_corte": float(lombada.confianca), "revisada": True},
             f"Folha {self.indice_folha + 1}: motor de corte "
             f"“{nome_do_jeito_de_dividir(jeito)}”",
+            falhas_do_dividir=self._falhas_do_dividir,
         )
 
     @protegido
@@ -7357,7 +7563,8 @@ class TelaConferir(QWidget):
             return
         if esperar:
             for f, jeito in pedidos:
-                prontas[f] = dividir_a_mao.medir_para_dividir(self.projeto, f, jeito)
+                prontas[f] = self._com_a_conta_do_dividir(
+                    f, lambda f=f, jeito=jeito: dividir_a_mao.medir_para_dividir(self.projeto, f, jeito))
             self._dividir_as_medidas(a_dividir, prontas)
             return
         total = len(pedidos)
@@ -7375,6 +7582,7 @@ class TelaConferir(QWidget):
         # métodos desta tela (e não funções soltas): o Qt entrega o sinal do
         # fio de fundo no fio da janela
         tarefa.progresso.connect(self._dividir_andou)
+        tarefa.conta.connect(self._conta_do_dividir)
         tarefa.concluida.connect(self._dividir_mediu)
         tarefa.falhou.connect(self._dividir_falhou)
         caixa.canceled.connect(tarefa.cancelar)
@@ -7429,6 +7637,7 @@ class TelaConferir(QWidget):
             return []
         juntos: dict = {}
         feitas = []
+        falhas = {}                   # D-1188: a linha é a de uma conta que falhou
         for f in folhas:
             if f not in medidas or self.projeto.folhas[f].dividir:
                 continue
@@ -7441,6 +7650,10 @@ class TelaConferir(QWidget):
             else:
                 campos = dividir_a_mao.campos_para_dividir(
                     self.projeto, f, lombada.posicao, lombada.confianca, tampa)
+                onde_a_pessoa_deixou = (self._linha_arrastada(f)
+                                        and float(lombada.posicao) == float(self.projeto.folhas[f].posicao_corte))
+                if f in self._falhas_do_dividir and not onde_a_pessoa_deixou:
+                    falhas[f] = self._falhas_do_dividir[f]
             if not conferidas:
                 campos.pop("revisada", None)
             for campo, valor in campos.items():
@@ -7453,7 +7666,8 @@ class TelaConferir(QWidget):
             return []
         n = len(feitas)
         self._registrar("dividir_a_mao", "folha", feitas, juntos,
-                        f"Dividir {n} folha" + ("" if n == 1 else "s") + descricao)
+                        f"Dividir {n} folha" + ("" if n == 1 else "s") + descricao,
+                        falhas_do_dividir=falhas)
         novas = self._paginas_das_folhas(feitas)
         if self.pilha_da_tela.currentWidget() is self.todas or self.todas.isVisible():
             self.abrir_todas_as_paginas()
@@ -8570,6 +8784,7 @@ class TelaConferir(QWidget):
             self.botoes_mostrar[jeito].setEnabled(pronta)
             self.botoes_mostrar[jeito].setToolTip(dica)
         self.botao_antes_depois.setEnabled(pronta and not no_dividir)
+        self._acertar_os_avisos()               # D-1188: em cima de cada página à vista
         self._acertar_o_zoom_da_barra()
 
     def _acertar_o_lado_a_lado(self) -> None:
@@ -9271,7 +9486,7 @@ class TelaConferir(QWidget):
         "em branco" sem aviso: o botão é o "voltar a página".
         """
         item = self.item_atual
-        pendentes = self._avisos_da_vez()
+        pendentes = self._avisos_da_faixa()
         if not pendentes:
             if getattr(item, "em_branco", False) and not self.trabalha_com_folhas and qual == 0:
                 self._deixar_em_branco(False)

@@ -19,13 +19,15 @@ from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Sig
 
 from core import desentortar_scantailor, etapas, paginas_guardadas
 from core.motor_da_pagina import (_SINAIS_DE_FALTA_DE_MEMORIA, Desistiu, Fotografia, Guardados,  # noqa: F401
-                                  anotando, diminuir, faltou_memoria, ouvindo, por_as_falhas, usando)
+                                  anotando, diminuir, falhas_de, faltou_memoria, ouvindo,
+                                  por_as_falhas, usando)
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
 from core.pdf_io import ErroPDF, abrir_pdf
 from core.pipeline import (
     Cancelou,
     ErroPDFSalvoComOutroNome,
+    FiltroNaoFuncionou,
     analisar_projeto,
     desentortar_por_medir,
     estado_do_desentortar,
@@ -117,8 +119,6 @@ def _mensagem_amigavel(erro: Exception) -> str:
     Falta de memoria (D-591, ver faltou_memoria): FRASE_FALTOU_MEMORIA.
     O filtro que nao funcionou numa pagina (D-1193) ja diz a pagina e o motivo.
     """
-    from core.pipeline import FiltroNaoFuncionou
-
     if isinstance(erro, FiltroNaoFuncionou):
         return str(erro)
     if faltou_memoria(erro):
@@ -286,10 +286,12 @@ class TarefaProcessar(QThread):
         self.projeto = projeto
         self._cancelar = False
         self.antigo_preso = ""
-        # D-591: a falha foi falta de memoria? Preenchido ANTES de emitir
+        # D-591: a falha foi falta de memoria? D-1193: ou o proprio filtro de
+        # uma pagina, depois de todas as tentativas? Preenchidos ANTES de emitir
         # `falhou` (como antigo_preso): a janela mostra o aviso com "tentar de
         # novo" (ui/janela_principal.py::_falhou_no_processamento).
         self.faltou_memoria = False
+        self.o_filtro_falhou = False
 
     def cancelar(self) -> None:
         """Pede para o processamento parar entre uma página e outra (mesma
@@ -316,6 +318,7 @@ class TarefaProcessar(QThread):
         except Exception as erro:  # noqa: BLE001
             registrar_erro("processar", traceback.format_exc())
             self.faltou_memoria = faltou_memoria(erro)
+            self.o_filtro_falhou = isinstance(erro, FiltroNaoFuncionou)
             self.falhou.emit(_mensagem_amigavel(erro))
 
 
@@ -434,9 +437,12 @@ class TarefaDividirFolhas(QThread):
     do andamento por cima); quem muda o livro é a tela, no fim, numa ação só do
     desfazer. Uma folha por vez na memória. Nunca deixa exceção escapar.
 
-    pedidos: [(folha, jeito)]; concluida: {folha: (Lombada, tampa)}."""
+    pedidos: [(folha, jeito)]; concluida: {folha: (Lombada, tampa)}. conta(folha,
+    falhas): o que falhou na conta de cada folha ({} = nada), antes de `concluida`
+    (D-1188: a tela poe o aviso)."""
 
     progresso = Signal(int, int)
+    conta = Signal(int, object)
     concluida = Signal(object)
     falhou = Signal(str)
 
@@ -463,7 +469,9 @@ class TarefaDividirFolhas(QThread):
                 if self._cancelar:
                     return
                 self.progresso.emit(n, total)
-                medidas[folha] = dividir_a_mao.medir_para_dividir(self.projeto, folha, jeito)
+                with ouvindo() as ouvido:
+                    medidas[folha] = dividir_a_mao.medir_para_dividir(self.projeto, folha, jeito)
+                self.conta.emit(folha, ouvido.falhas)
             self.progresso.emit(total, total)
             if not self._cancelar:
                 self.concluida.emit(medidas)
@@ -488,9 +496,11 @@ class TarefaLerLinhas(QThread):
 
     pedidos: [(folha, rotacao, jeito)]; lida(chave, (Lombada, tampa)) a cada
     folha (chave = o pedido); concluida({chave: (Lombada, tampa)}) no fim, se
-    não foi parada."""
+    não foi parada. conta(folha, falhas): o que falhou na leitura da folha ({} =
+    nada), antes da `lida` dela (D-1188: a tela põe o aviso)."""
 
     progresso = Signal(int, int)
+    conta = Signal(int, object)
     lida = Signal(object, object)
     concluida = Signal(object)
     falhou = Signal(str)
@@ -519,7 +529,9 @@ class TarefaLerLinhas(QThread):
                     return
                 self.progresso.emit(n, total)
                 folha, rotacao, jeito = chave
-                lidas[chave] = dividir_a_mao.ler_a_linha(self.caminho_pdf, folha, rotacao, jeito)
+                with ouvindo() as ouvido:
+                    lidas[chave] = dividir_a_mao.ler_a_linha(self.caminho_pdf, folha, rotacao, jeito)
+                self.conta.emit(folha, ouvido.falhas)
                 self.lida.emit(chave, lidas[chave])
             self.progresso.emit(total, total)
             if not self._cancelar:
@@ -699,7 +711,8 @@ class TarefaPreviaDoAutomatico(QThread):
     marcacao provisoria na pagina); emitir `pronta` depois de cancelada."""
 
     # chave, indice, antes (ou None), [depois], {"do_livro": imagem ou None, "filtro_depois": str,
-    # "metades": [a metade de cada imagem do depois]} (D-614: a janela mostra uma metade so)
+    # "metades": [a metade de cada imagem do depois]} (D-614: a janela mostra uma metade so),
+    # "falhas": {ferramenta: motivo} do depois (D-1188; o aviso em cima dele)
     pronta = Signal(str, int, object, object, object)
     falhou = Signal(str, str)                     # chave, mensagem
     terminou = Signal(object)                     # a tarefa
@@ -752,9 +765,10 @@ class TarefaPreviaDoAutomatico(QThread):
                     raise Cancelou()
                 pagina = self.copia.paginas[self.indice]
                 folha, metade = pagina.folha, pagina.metade
-                depois = automatico.depois_da_pagina(
-                    doc, self.copia, self.pedido, self.indice, self.dpi,
-                    cancelado=lambda: self._cancelar, andamento=self._avisar_andamento)
+                with ouvindo() as ouvido:
+                    depois = automatico.depois_da_pagina(
+                        doc, self.copia, self.pedido, self.indice, self.dpi,
+                        cancelado=lambda: self._cancelar, andamento=self._avisar_andamento)
                 filtro = automatico.filtro_depois(self.copia, folha, metade)
                 # D-614 (04/11/2026): a metade ("esquerda", "direita" ou "inteira") de cada
                 # imagem do depois, na mesma ordem (a copia ja tem o pedido aplicado: a mesma
@@ -765,7 +779,7 @@ class TarefaPreviaDoAutomatico(QThread):
             if not self._cancelar:
                 self.pronta.emit(self.chave, self.indice, antes, depois,
                                  {"do_livro": do_livro, "filtro_depois": filtro,
-                                  "metades": metades})
+                                  "metades": metades, "falhas": ouvido.falhas})
         except Cancelou:
             pass
         except Exception as erro:  # noqa: BLE001 - nada pode derrubar o programa
@@ -931,13 +945,14 @@ class _Pedido:
     a da hora do pedido, e a pagina a da hora do desenho). `dpi` fica 0: nao e uma
     resolucao de tela.
     `pronta_na_memoria`: a pagina grande de tamanho real dela, se ja estava na
-    memoria na hora de comecar (ai nada e desenhado: so composto e diminuido)."""
+    memoria na hora de comecar (ai nada e desenhado: so composto e diminuido), e
+    `falhas_da_pronta`: as ferramentas que falharam nela (_Guardada.falhas)."""
 
     PAGINA, COM_FILTRO, RECORTE, FOLHA, MINIATURA = "pagina", "com_filtro", "recorte", "folha", "miniatura"
 
     __slots__ = ("chave", "tipo", "indice", "dpi", "filtro", "rotacao", "prioridade", "vez", "foto",
                  "impressao", "guardados", "valendo", "no_tamanho_da_tela", "altura", "assinatura", "conta",
-                 "lugar", "pronta_na_memoria", "livro")
+                 "lugar", "pronta_na_memoria", "falhas_da_pronta", "livro")
 
     def __init__(self, chave: str, tipo: str, indice: int, dpi: int,
                  prioridade: int = PRIORIDADE_DA_VEZ, filtro: str | None = None,
@@ -953,6 +968,7 @@ class _Pedido:
         self.altura, self.assinatura, self.conta = 0, "", None      # so da MINIATURA
         self.lugar = None                                           # idem
         self.pronta_na_memoria: np.ndarray | None = None
+        self.falhas_da_pronta: dict[str, str] = {}
         # o tamanho do livro na hora de comecar (entra na impressao digital: a marca da pagina no disco)
         self.livro = ""
 
@@ -965,27 +981,33 @@ class _Pedido:
 
 class _Desenho:
     """O que uma tarefa entrega: a imagem para mostrar, a de tamanho real (so a
-    da pagina grande da tela) e o que o desenho anotou na fotografia da pagina."""
+    da pagina grande da tela), o que o desenho anotou na fotografia da pagina e
+    as ferramentas que nao funcionaram nele ({ferramenta: motivo}; D-1188)."""
 
-    __slots__ = ("imagem", "em_tamanho_real", "deixou")
+    __slots__ = ("imagem", "em_tamanho_real", "deixou", "falhas")
 
     def __init__(self, imagem: np.ndarray, em_tamanho_real: np.ndarray | None = None,
                  deixou=None) -> None:
         self.imagem, self.em_tamanho_real, self.deixou = imagem, em_tamanho_real, deixou
+        self.falhas: dict[str, str] = {}
 
 
 class _Guardada:
     """Uma imagem pronta guardada, e o que o desenho anotou na pagina. impressao:
     a da pagina de que o desenho partiu. volta: ver o_trabalho_voltou. qual: o
     pedido que a trouxe (tipo, dpi, filtro, marca do tamanho), para saber se ela
-    ainda e a da pagina como esta agora (GerenciadorPrevias._de_agora)."""
+    ainda e a da pagina como esta agora (GerenciadorPrevias._e_a_de_agora). falhas: as
+    ferramentas que nao funcionaram nela (a imagem com falha so serve enquanto a
+    pagina nao muda: GerenciadorPrevias.largar_o_que_falhou). depois: a impressao
+    da pagina com o que o desenho anotou."""
 
-    __slots__ = ("indice", "imagem", "deixou", "impressao", "volta", "qual")
+    __slots__ = ("indice", "imagem", "deixou", "impressao", "volta", "qual", "falhas", "depois")
 
     def __init__(self, indice: int, imagem: np.ndarray, deixou, impressao: str | None,
-                 volta: int, qual: tuple = ()) -> None:
+                 volta: int, qual: tuple = (), falhas: dict | None = None, depois: str | None = None) -> None:
         self.indice, self.imagem, self.deixou = indice, imagem, deixou
         self.impressao, self.volta, self.qual = impressao, volta, qual
+        self.falhas, self.depois = falhas or {}, depois
 
 
 class _TarefaPrevia(QRunnable):
@@ -1048,9 +1070,16 @@ class _TarefaPrevia(QRunnable):
         self._para_gravar = []
 
     def _desenhar(self) -> _Desenho:
+        """O desenho do pedido, com as ferramentas que falharam nele."""
+        pedido = self.pedido or _Pedido(self.chave, _Pedido.PAGINA, self.indice_pagina, self.dpi)
+        with ouvindo() as ouvido:
+            desenho = self._desenhar_o_pedido(pedido)
+        desenho.falhas = {**pedido.falhas_da_pronta, **ouvido.falhas}
+        return desenho
+
+    def _desenhar_o_pedido(self, pedido: _Pedido) -> _Desenho:
         """Cada tarefa abre o seu proprio documento: um fitz.Document nao pode ser
         usado por duas threads ao mesmo tempo."""
-        pedido = self.pedido or _Pedido(self.chave, _Pedido.PAGINA, self.indice_pagina, self.dpi)
         doc = abrir_pdf(self.caminho_pdf)
         try:
             if pedido.tipo == _Pedido.FOLHA:
@@ -1108,7 +1137,6 @@ class _TarefaPrevia(QRunnable):
             if lida is not None:
                 if lida.deixou is not None:
                     lida.deixou.por_em(pagina, folha)
-                por_as_falhas(pagina, {})           # no disco so ha pagina sem falha: o aviso de uma falha de antes sai
                 return lida.imagem
         with ouvindo() as ouvido, anotando(pagina, folha) as anotado:
             img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
@@ -1261,7 +1289,8 @@ class GerenciadorPrevias(QObject):
         # cartoes, quando a medida ja saiu da memoria.
         self._pool_desentortar = QThreadPool(self)
         self._pool_desentortar.setMaxThreadCount(1)
-        self._medindo: set[int] = set()
+        self._medindo: dict[int, str] = {}             # pagina: a impressao dela ao pedir
+        self._nao_desentortou: dict[int, str] = {}     # pagina: a impressao em que a medida falhou
         self._sinais_desentortar = _SinaisDesentortar()
         self._sinais_desentortar.medido.connect(self._desentortar_chegou)
 
@@ -1334,6 +1363,7 @@ class GerenciadorPrevias(QObject):
         if indice == self._pagina_da_vez:
             return
         self._pagina_da_vez = indice
+        self.largar_o_que_falhou(indice)      # quem volta a pagina tenta de novo (D-1188)
         self._guardados = Guardados(indice)
         for pedido in [p for p in self._fila if self._largado_ao_sair(p, indice)]:
             self._largar(pedido)
@@ -1368,7 +1398,8 @@ class GerenciadorPrevias(QObject):
         """O que o desenho anotou vai para a pagina de verdade, se ela continua
         como estava na fotografia. Se o trabalho voltou atras (desfazer), os
         avisos que o desenho tinha posto voltam tambem: o desfazer devolve os de
-        antes da medida."""
+        antes da medida. Os avisos de ferramenta que falhou ficam sempre os da
+        imagem que a pagina mostra (D-1188): por ultimo."""
         indice = guardada.indice
         if (guardada.deixou is None or indice == self.regua_na_mao
                 or not 0 <= indice < len(self.projeto.paginas)):
@@ -1380,6 +1411,9 @@ class GerenciadorPrevias(QObject):
         if guardada.volta != self._volta:
             guardada.deixou.repor_avisos(pagina, folha)
             guardada.volta = self._volta
+        if guardada.qual[:1] == (_Pedido.PAGINA,) and self._impressao(indice) in (guardada.impressao,
+                                                                                  guardada.depois):
+            por_as_falhas(pagina, guardada.falhas)
 
     def _impressao(self, indice: int) -> str:
         return impressao_da_pagina(self.projeto, self.projeto.paginas[indice], self._tamanho_do_livro())
@@ -1404,7 +1438,7 @@ class GerenciadorPrevias(QObject):
             return None
         img = diminuir(real, self.projeto.qualidade_dpi, dpi)
         self._cache[chave] = _Guardada(indice, img, None, da_tela.impressao, self._volta,
-                                       (_Pedido.PAGINA, dpi, None, False))
+                                       (_Pedido.PAGINA, dpi, None, False), da_tela.falhas, da_tela.depois)
         self._enxugar()
         return img
 
@@ -1571,8 +1605,10 @@ class GerenciadorPrevias(QObject):
         pedido.livro = self._tamanho_do_livro()
         if pedido.tipo == _Pedido.MINIATURA:
             # a pagina grande deste estado ja esta pronta: so compor e diminuir (nada e desenhado)
-            pedido.pronta_na_memoria = self._em_tamanho_real.get(
-                self._de_verdade(self.chave(pedido.indice, self.dpi_da_tela)))
+            grande = self._de_verdade(self.chave(pedido.indice, self.dpi_da_tela))
+            pedido.pronta_na_memoria = self._em_tamanho_real.get(grande)
+            if pedido.pronta_na_memoria is not None and grande in self._cache:
+                pedido.falhas_da_pronta = self._cache[grande].falhas
         elif pedido.do_motor and pedido.indice == self._pagina_da_vez:
             pedido.guardados = self._guardados
         return True
@@ -1601,27 +1637,45 @@ class GerenciadorPrevias(QObject):
         if not self._acabou(pedido):
             self._andar_com_a_fila()
             return
-        if pedido.tipo == _Pedido.MINIATURA:
-            # a miniatura e de uma fotografia (nada vai para a pagina) e fica com quem a mostra (a tira, que a da
-            # tambem a grade): aqui so se avisa
-            self._chegou = pedido
-            self.pronta.emit(chave, desenho.imagem)
+        self._esquecer_o_tamanho_do_livro()      # o desenho pode ter medido esta pagina agora
+        if pedido.tipo == _Pedido.PAGINA and pedido.livro != self._tamanho_do_livro():
+            # o tamanho do livro mudou enquanto ela era desenhada (a medida que tinha falhado deu certo, D-1188):
+            # esta imagem pode ser do tamanho de antes. As medidas ja estao feitas: o segundo desenho e do de agora
+            self.pedir(pedido.indice, pedido.dpi, pedido.prioridade)
             self._andar_com_a_fila()
             return
-        depois = chave
+        if pedido.tipo == _Pedido.MINIATURA:
+            # a miniatura e de uma fotografia (o que ela anota nao vai para a pagina) e fica com quem a mostra (a tira,
+            # que a da tambem a grade): aqui so se avisa. A ferramenta que falhou, sim: e a pagina que sairia assim
+            # (D-1188). Se a pagina grande com falha ainda esta na tela, o aviso e dela. A chave da miniatura diz se
+            # ha falha, para ela ser refeita quando a pagina der certo
+            com_aviso = any(g.falhas and g.indice == pedido.indice for g in self._cache.values())
+            if pedido.impressao == self._impressao(pedido.indice) and (desenho.falhas or not com_aviso):
+                por_as_falhas(self.projeto.paginas[pedido.indice], desenho.falhas)
+                pedido.chave = self._chave_de_agora(pedido)
+            self._chegou = pedido
+            self.pronta.emit(pedido.chave, desenho.imagem)
+            self._andar_com_a_fila()
+            return
+        depois = impressao_depois = chave
         if pedido.tipo == _Pedido.PAGINA:
             depois = self._chave_de(pedido.indice, pedido.dpi, pedido.foto.projeto, pedido.foto.pagina)
+            impressao_depois = impressao_da_pagina(pedido.foto.projeto, pedido.foto.pagina,
+                                                   self._tamanho_do_livro())
             self._anotar_a_mesma_imagem(chave, depois)
         velha = self._cache.pop(depois, None)
         if velha is not None and velha.deixou is not None and desenho.deixou is not None:
             desenho.deixou.lembrar_dos_avisos(velha.deixou)
         guardada = _Guardada(pedido.indice, desenho.imagem, desenho.deixou, pedido.impressao, self._volta,
-                             (pedido.tipo, pedido.dpi, pedido.filtro, pedido.no_tamanho_da_tela))
+                             (pedido.tipo, pedido.dpi, pedido.filtro, pedido.no_tamanho_da_tela),
+                             desenho.falhas, impressao_depois)
         self._cache[depois] = guardada
         if desenho.em_tamanho_real is not None:
             self._em_tamanho_real[depois] = desenho.em_tamanho_real
             self._em_tamanho_real.move_to_end(depois)
         self._por_na_pagina(guardada)
+        if "desentortar" in desenho.falhas and pedido.tipo == _Pedido.PAGINA:
+            self._nao_desentortou[pedido.indice] = self._impressao(pedido.indice)
         self._enxugar()
         self._chegou = pedido
         self.pronta.emit(chave, desenho.imagem)
@@ -1642,7 +1696,12 @@ class GerenciadorPrevias(QObject):
         """A imagem guardada com esta chave e da pagina da vez, como ela esta
         agora (a pagina grande, o "Ver de perto", um cartao...)?"""
         guardada = self._cache.get(chave)
-        if guardada is None or guardada.indice != self._pagina_da_vez or not guardada.qual:
+        return (guardada is not None and guardada.indice == self._pagina_da_vez
+                and self._e_a_de_agora(chave, guardada))
+
+    def _e_a_de_agora(self, chave: str, guardada: _Guardada) -> bool:
+        """A imagem `guardada` com esta chave e da pagina dela como ela esta agora?"""
+        if not guardada.qual or not 0 <= guardada.indice < len(self.projeto.paginas):
             return False
         tipo, dpi, filtro, no_tamanho_da_tela = guardada.qual
         if tipo == _Pedido.PAGINA:
@@ -1682,6 +1741,38 @@ class GerenciadorPrevias(QObject):
         for chave in [c for c in self._em_tamanho_real if c not in self._cache]:
             del self._em_tamanho_real[chave]
         self._mesma_imagem = {a: d for a, d in self._mesma_imagem.items() if d in self._cache}
+
+    # --- a ferramenta que falhou (D-1188, 30/12/2026; core/motor_da_pagina.falhou) --------
+
+    def largar_o_que_falhou(self, indice: int | None = None, menos_as_de_agora: bool = False) -> None:
+        """Tira da memoria as imagens da pagina (None: de todas) em que uma ferramenta
+        falhou: a proxima vez que forem mostradas, sao desenhadas de novo. O que falha
+        nunca fica guardado para depois. menos_as_de_agora: as da pagina como ela esta
+        agora ficam (e o que esta na tela, com o aviso em cima)."""
+        for chave, guardada in list(self._cache.items()):
+            if (guardada.falhas and indice in (None, guardada.indice)
+                    and not (menos_as_de_agora and self._e_a_de_agora(chave, guardada))):
+                del self._cache[chave]
+                self._em_tamanho_real.pop(chave, None)
+        if indice is None:
+            self._nao_desentortou.clear()
+        elif not menos_as_de_agora:
+            self._nao_desentortou.pop(indice, None)
+
+    def tentar_de_novo(self, indice: int) -> None:
+        """O "Tentar de novo" do aviso da pagina `indice`: a pagina e desenhada de novo
+        do comeco, e tudo o mais dela que saiu com falha quando for mostrado. O aviso
+        fica ate a pagina chegar."""
+        self.largar_o_que_falhou(indice)
+        self.pegar(indice, self.dpi_da_tela)
+
+    def falhas_com_filtro(self, indice: int, dpi: int, filtro: str) -> dict[str, str]:
+        """As ferramentas que falharam na imagem que pegar_com_filtro devolve agora
+        ({} = nenhuma, ou a imagem ainda nao chegou)."""
+        chave = (self.chave(indice, dpi) if self.chave(indice, dpi, filtro) == self.chave(indice, dpi)
+                 else self.chave_com_filtro(indice, dpi, filtro))
+        guardada = self._cache.get(self._de_verdade(chave))
+        return guardada.falhas if guardada is not None else {}
 
     # --- as outras imagens ------------------------------------------------------
 
@@ -1742,8 +1833,10 @@ class GerenciadorPrevias(QObject):
     def chave_da_miniatura(self, indice: int, altura: int, assinatura: str = "") -> str:
         """A miniatura da pagina `indice` como ela esta agora, com `altura` pontos: a impressao digital da pagina
         (a mesma da pagina grande) e o lugar dela na folha (`assinatura`, dito pela tela: o mover, a folha escolhida,
-        as margens). Mudou qualquer coisa que muda a miniatura, a chave e outra."""
-        return f"{indice}:miniatura:{int(altura)}:{self.chave(indice, self.dpi_da_tela)}:{assinatura}"
+        as margens). Mudou qualquer coisa que muda a miniatura, a chave e outra. A da pagina em que uma ferramenta
+        falhou tem chave propria: quando a pagina der certo, a miniatura e feita de novo."""
+        falhou = ":falhou" if 0 <= indice < len(self.projeto.paginas) and falhas_de(self.projeto.paginas[indice]) else ""
+        return f"{indice}:miniatura:{int(altura)}:{self.chave(indice, self.dpi_da_tela)}:{assinatura}{falhou}"
 
     def pedir_miniatura(self, indice: int, altura: int, assinatura: str, lugar) -> str:
         """Poe na fila a miniatura da pagina `indice` (a pagina do PDF, posta no lugar dela e diminuida a `altura`
@@ -1820,8 +1913,10 @@ class GerenciadorPrevias(QObject):
 
     def desentortar_pendente(self, indice: int) -> bool:
         """A pagina tem o desentortar ligado e a medida dele ainda nao chegou?
-        (o sinal "Desentortando esta pagina" da tela)."""
-        if not 0 <= indice < len(self.projeto.paginas):
+        (o sinal "Desentortando esta pagina" da tela). A que nao deu certo nem
+        tentando de novo nao e esperada: ela tem o aviso (D-1188)."""
+        if (not 0 <= indice < len(self.projeto.paginas)
+                or self._nao_desentortou.get(indice) == self._impressao(indice)):
             return False
         return desentortar_por_medir(self.projeto, self.projeto.paginas[indice])
 
@@ -1832,7 +1927,7 @@ class GerenciadorPrevias(QObject):
         if not self.desentortar_pendente(indice):
             return False
         if indice not in self._medindo:
-            self._medindo.add(indice)
+            self._medindo[indice] = self._impressao(indice)
             self._pool_desentortar.start(
                 _TarefaMedirDesentortar(self.caminho_pdf, self.projeto, indice,
                                         self._sinais_desentortar))
@@ -1841,8 +1936,12 @@ class GerenciadorPrevias(QObject):
     def _desentortar_chegou(self, indice: int) -> None:
         """A medida terminou (ou falhou). Se a pagina ainda esta por medir
         (a pessoa mudou o corte ou o modo enquanto media), a tela pede de
-        novo na proxima atualizacao."""
-        self._medindo.discard(indice)
+        novo na proxima atualizacao. Se ela nao mudou, a conta nao deu certo
+        (_TarefaMedirDesentortar ja tentou de novo): nao e pedida outra vez
+        ate o "Tentar de novo", a pagina mudar ou a pessoa voltar a ela."""
+        era = self._medindo.pop(indice, None)
+        if era is not None and self.desentortar_pendente(indice) and era == self._impressao(indice):
+            self._nao_desentortou[indice] = era
         self.desentortar_medido.emit(indice)
 
     # --- folha crua (aba "Onde cortar") -----------------------------------
@@ -1902,8 +2001,10 @@ class GerenciadorPrevias(QObject):
         NAO JOGA FORA nenhuma pagina pronta (D-1053): a impressao digital diz
         sozinha quais ainda servem. So acerta os desenhos que estao sendo feitos:
         o de um estado que ja passou e jogado fora quando chegar, em vez de
-        guardado e anunciado (D4, 06/10/2026)."""
+        guardado e anunciado (D4, 06/10/2026). As em que uma ferramenta falhou saem, se
+        a pagina ja e outra: ao voltar a esse estado, ela tenta de novo (D-1188)."""
         self._esquecer_o_tamanho_do_livro()
+        self.largar_o_que_falhou(indice, menos_as_de_agora=True)
         for pedido in self._andando:
             if pedido.tipo == _Pedido.FOLHA or indice not in (None, pedido.indice):
                 continue

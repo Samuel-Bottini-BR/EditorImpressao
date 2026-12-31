@@ -156,6 +156,7 @@ class JanelaDosAvisos(QDialog):
 
         self.lista = QListWidget()
         self.lista.setObjectName("listaDosAvisos")
+        self.lista.setWordWrap(True)
         self.lista.itemDoubleClicked.connect(lambda _item: self._ver())
         camadas.addWidget(self.lista, 1)
 
@@ -211,18 +212,20 @@ class JanelaDosAvisos(QDialog):
         """Uma linha por motivo de cada página: "Página 12 - Desenho apagado",
         com a caixinha desmarcada. O aviso de uma folha diz as páginas dela
         ("Páginas 3 e 4 - Qualidade baixa"; core.avisos.onde_no_livro), para a
-        lista não misturar folha e página (verificador, 20/10/2026)."""
+        lista não misturar folha e página (verificador, 20/10/2026). O da
+        ferramenta que falhou diz também por quê (D-1188, 30/12/2026)."""
         self.lista.clear()
         altura = self.lista.fontMetrics().height() + 10
         for aviso in self._visiveis():
             onde = avisos_do_livro.onde_no_livro(aviso, self.projeto)
-            item = QListWidgetItem(f"{onde}  -  {aviso.titulo}")
+            item = QListWidgetItem(f"{onde}  -  {aviso.titulo}" + (f": {aviso.frase}" if aviso.frase else ""))
             if aviso.alvo == avisos_do_livro.FOLHA:
                 item.setToolTip(f"Aviso da folha {aviso.indice + 1} do PDF de entrada.")
             item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
             item.setCheckState(Qt.Unchecked)
             item.setData(Qt.UserRole, aviso)
-            item.setSizeHint(QSize(0, altura))     # linhas mais baixas: cabem mais
+            # linhas mais baixas: cabem mais. O motivo da falha não cabe numa linha só: vai em duas
+            item.setSizeHint(QSize(0, altura + (self.lista.fontMetrics().height() if aviso.frase else 0)))
             self.lista.addItem(item)
         if self.lista.count():
             self.lista.setCurrentRow(0)
