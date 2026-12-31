@@ -945,3 +945,21 @@ PDFs com o mesmo nome ao mesmo tempo.
 - **Resultado final:** `pdfs\pedagogia-1-conteudo7.pdf`, 256 páginas de 15,0 × 20,6 cm. Nenhuma página com menos pontos que a foto (200 → 300);
   números de 9 a 252 todos presentes; nenhuma letra perdida (as 8 folhas de "o que faltou" só têm beirada do scan, carimbo, poeira e a trama das
   fotos); nada no registro de erros do programa.
+
+## 31/12 — continuação 5 (agente novo, ordem `ORDEM-continuacao5.md`, "pode" D-1161)
+
+Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondido. Projetos em `dados-2\`. Nada do programa mudou.
+
+### Convite à filosofia e à história da filosofia (MFS-012) — gravado, 210 páginas
+
+- **As 4 folhas repetidas são mesmo repetidas** (D-1130, 19): 58, 83, 85 e 94, cada uma aberta ao lado da que repete. Saíram. A numeração impressa não dá salto.
+- **O programa dividiu duas folhas no meio do texto** (34 e 43), só com o aviso "Lombada incerta". São páginas de esquema, com uma chave comprida em pé: a linha
+  da divisão foi parar em cima da chave. Acertei à mão. Print: `prints/convite-divisao-errada.png`. **Defeito do programa.** O que avisa melhor é medir a linha
+  da divisão contra o texto (`programas/linha_da_divisao.py`): ela ficava a 0 mm da letra.
+- **A metade tirada voltou.** Depois do segundo Automático, a metade direita da folha 110 (página 220 do programa) estava de novo no livro. Tirei outra vez.
+- **Erro meu:** ao tirar a 220, mandei junto a lista das páginas em branco, e o botão faz e desfaz: as 4 deixaram de ser em branco, e a página 8 do PDF saiu com os
+  riscos do scanner. Vi na folha de contato, marquei de novo e processei de novo. Regra: para tirar de novo, mandar só o que falta.
+- **A caixa "Páginas mexidas à mão" travou o meu programa de pilotar:** ela abre dentro do clique em "Rodar". O `b02_rodar.py` agora responde com um relógio à parte.
+- **Corte:** o "seguindo o conteúdo" venceu (folha única, 15,2 x 20,9 cm). Cortei à mão 5 páginas em que a faixa preta da lombada ou do scanner ficava dentro do corte.
+  No cálculo do corte à mão, o alto da 10 e da 210 passava em cima do cabeçalho: só se vê ampliando o desenho dos alvos. Subi os dois antes de arrastar.
+- **Do próprio xerox:** nota da p. 61 quase apagada, últimas linhas da 73 e da 76 falhadas. No PDF estão iguais ao original (`prints/legibilidade-convite-2.png`).

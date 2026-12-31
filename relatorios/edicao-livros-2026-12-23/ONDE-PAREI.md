@@ -54,7 +54,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 
 **Plano (os números da ordem):**
 1. [x] Preparar.
-2. [ ] Convite à filosofia e à história da filosofia.
+2. [x] Convite à filosofia e à história da filosofia.
 3. [ ] Filosofia e história da cultura, volume I.
 4. [ ] Volume II.
 5. [ ] Volume III.
@@ -64,6 +64,21 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 9. [ ] A entrega.
 
 ### Andamento da continuação 5
+
+#### Item 2, Convite à filosofia e à história da filosofia (MFS-012): os passos, antes de gravar
+
+- [x] (a) Olhei as 110 folhas em folha de contato e a numeração: da p. 12 à 214, de 2 em 2 por folha. O índice acaba em "A Fenomenologia, 212", e a
+  p. 214 fecha o capítulo (Scheler): o livro está inteiro. Obra em um volume. Repetidas de verdade, abertas e lidas ao lado da que repetem: 58 (= 57),
+  83 (= 84, a folha dobrou), 85 (= 84) e 94 (= 95, menor). Print: `prints/convite-folhas-repetidas.png`.
+- [x] (b) Filtros comparados de perto na nota de rodapé e no pé (páginas 15, 61 e 73 do programa): os quatro saem iguais, porque o scan já é preto e branco puro. Ficou o Preto e branco.
+- [x] (c) Automático no livro todo: Dividir, Endireitar, Preto e branco, Margens iguais 10/5/10/5, borda preta em "cortar fora". Sem gravuras, sem cadernos.
+- [x] (d) Os três jeitos de cortar: sempre (risco preto em 5 páginas, 3 tamanhos de folha), sem corte (81 páginas) e seguindo o conteúdo (8 páginas, folha única). Ficou o
+  "seguindo o conteúdo", com 5 páginas acertadas à mão (PDF 6, 9, 10, 11 e 210: a faixa preta da lombada e a do scanner). As folhas 34 e 43 foram divididas à mão.
+- [x] (e) Avisos do "Para revisar" abertos um por um antes de cada PDF. Tiradas 10 páginas (número par): 1, 115, 116, 165, 166, 169, 170, 187, 188 e 220. Em branco: 9, 65, 93 e 95. Nenhuma página em cor.
+- [x] (f) PDF inteiro processado: `pdfs\convite-conteudo2.pdf`.
+- [x] (g) Conferido: 210 páginas, todas de 15,2 x 20,9 cm, sem cor; nenhuma letra perdida (mosaico do que faltou, pé de todas as páginas, páginas cortadas à mão); número
+  impresso = página do PDF + 4 em todas; pontos 150 -> 300; 3 páginas lado a lado com o original (`prints/legibilidade-convite-1` a `-3`). Folha de contato inteira aberta.
+- [x] (h) Gravado e no registro (linha abaixo). - [x] (i) Diário escrito.
 
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
 

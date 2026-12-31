@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "convite-1",
+  "livro": "Convite à filosofia e à história da filosofia",
+  "oque": "nota de rodapé, a letra menor",
+  "orig": "livros/convite.pdf",
+  "pag_orig": 8,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/convite-conteudo2.pdf",
+  "pag_final": 14,
+  "onde_orig": "folha 8, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.74,
+   0.48,
+   0.96
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "convite-2",
+  "livro": "Convite à filosofia e à história da filosofia",
+  "oque": "o pé apagado no próprio scan",
+  "orig": "livros/convite.pdf",
+  "pag_orig": 31,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/convite-conteudo2.pdf",
+  "pag_final": 61,
+  "onde_orig": "folha 31, à direita",
+  "zoom_orig": [
+   0.52,
+   0.75,
+   0.98,
+   0.96
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "convite-3",
+  "livro": "Convite à filosofia e à história da filosofia",
+  "oque": "a folha mais torta",
+  "orig": "livros/convite.pdf",
+  "pag_orig": 97,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/convite-conteudo2.pdf",
+  "pag_final": 184,
+  "onde_orig": "folha 97, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.04,
+   0.48,
+   0.26
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]
