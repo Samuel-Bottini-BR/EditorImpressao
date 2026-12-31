@@ -3,13 +3,18 @@
 #   partida: o programa de 3afc803d, com os testes de agora. Os dois tem de falhar.
 #   agora: o programa deste ramo, sem mudanca. Os dois tem de passar.
 #   mentira-1, 2 e 3: o deste ramo com UMA mudanca de mentira cada (escritas abaixo).
-# Tudo em copias tiradas do git, em ../_tmp/dois-testes (fora do git): nenhum arquivo do ramo muda.
+# Tudo em copias tiradas do git, em ../_tmp (fora do git): nenhum arquivo do ramo muda.
 # Rodar na raiz da copia: sh relatorios/motor-da-previa-parte3-2026-12-23/conserto/dois_testes_do_fundo.sh
+# Com parametros, faz o mesmo com outros testes: o nome da pasta em _tmp e os testes. A prova da D-1197 no PDF
+# (prova_d1197_no_pdf.txt, 31/12/2026):
+#   sh .../dois_testes_do_fundo.sh prova-d1197 tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py
 # Seguro mudar: os nomes das pastas. Arriscado: a pasta de destino (o script nao apaga nada; se ela ja existe, para).
 set -e
 PY="D:/programas/EditorImpressao/.venv/Scripts/python.exe"
 AQUI="relatorios/motor-da-previa-parte3-2026-12-23"
-T="$AQUI/_tmp/dois-testes"
+T="$AQUI/_tmp/${1:-dois-testes}"
+[ $# -gt 1 ] && shift || set -- "tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio" \
+  "tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada"
 [ -e "$T" ] && { echo "ja existe: $T"; exit 1; }
 export QT_QPA_PLATFORM=offscreen PYTHONUTF8=1
 for nome in partida agora mentira-1 mentira-2 mentira-3; do
@@ -42,8 +47,6 @@ trocar("mentira-3", "core/pipeline.py",
 PY
 for nome in partida agora mentira-1 mentira-2 mentira-3; do
   echo "=== $nome"
-  ( cd "$T/$nome" && "$PY" -m pytest -q -p no:cacheprovider --tb=short \
-      "tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio" \
-      "tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada" 2>&1 \
+  ( cd "$T/$nome" && "$PY" -m pytest -q -p no:cacheprovider --tb=short "$@" 2>&1 \
       | grep -E "^E  |^(FAILED|ERROR)|passed|failed|rror:" ) || true
 done

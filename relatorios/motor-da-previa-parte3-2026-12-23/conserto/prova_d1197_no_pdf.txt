@@ -1,0 +1,29 @@
+A prova da D-1197 no PDF, em cinco programas (31/12/2026, no PC, em copias tiradas do git).
+Comando, na raiz da copia:
+  sh relatorios/motor-da-previa-parte3-2026-12-23/conserto/dois_testes_do_fundo.sh prova-d1197 tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py
+
+partida: o programa de 3afc803d (antes do conserto), com os testes de agora. Tem de falhar.
+agora: o programa deste ramo (core/ e ui/ iguais aos de ad2532a2). Tem de passar.
+mentira-1: a falha guardada como decisao, ja na primeira tentativa (o defeito antigo). Tem de falhar.
+mentira-2: o aviso tirado. Tem de falhar.
+mentira-3: a falha guardada como decisao so depois das tres tentativas. Tem de falhar.
+(Os numeros da imagem, na mensagem da mentira-3, foram cortados.)
+
+=== partida
+E   AssertionError: no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1
+E   assert 1 == 3
+1 failed in 9.32s
+=== agora
+1 passed in 9.77s
+=== mentira-1
+E   AssertionError: no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1
+E   assert 1 == 3
+1 failed in 9.64s
+=== mentira-2
+E   AssertionError: a página 1 saiu no PDF com o fundo e ficou sem o aviso (ou com mais de um): []
+E   assert 0 == 1
+1 failed in 9.50s
+=== mentira-3
+E   AssertionError: a ferramenta voltou a funcionar e a página 1 não saiu no PDF sem o fundo
+E   assert False
+1 failed in 9.95s
