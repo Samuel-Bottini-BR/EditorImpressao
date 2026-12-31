@@ -1,0 +1,10 @@
+{
+ "novo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/sabedoria-volume-1-conserto.pdf",
+ "alvo": "D:/Livros para imprimir/Mário Ferreira dos Santos/A sabedoria do ser e do nada/Volume I/A sabedoria do ser e do nada - volume I.pdf",
+ "ids": [
+  "MFS-003",
+  "MFS-004"
+ ],
+ "trocar": [],
+ "acrescentar": "ACERTADO À MÃO em 31/12/2026: a página em branco 12 saía mais estreita que as outras; ficou do mesmo tamanho (13,9 x 19,8 cm). As outras páginas são iguais às de antes, ponto por ponto. O PDF de antes está em pdfs\\antes-do-conserto, na pasta fixa dos projetos."
+}

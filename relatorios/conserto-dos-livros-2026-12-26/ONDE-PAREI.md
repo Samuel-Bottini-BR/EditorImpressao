@@ -35,7 +35,7 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
 1. [x] Preparar. **A Noologia geral, sem mudar nada, saiu igual ao PDF de hoje: 223 páginas, ponto por ponto.** Os outros
    projetos foram copiados pela gerente (30/12, com o "sim" do Samuel), porque a trava barra o agente nas pastas dos outros;
    conferi que os dez abrem o livro certo da pasta fixa. O programa: `programas/copiar_projetos.py`.
-2. [~] Consertar, um livro por vez:
+2. [x] Consertar, um livro por vez:
    - [x] Noologia geral: trocada. As 16 páginas da lista acertadas; as outras 207 iguais ponto por ponto.
    - [x] Comentário aos Versos Áureos
    - [x] Análise dialéctica do marxismo: trocada. As 23 páginas da lista mexidas (em 6 a sombra encosta na letra e ficou em parte); 199 iguais
@@ -45,7 +45,7 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
    - [x] Curso de oratória: trocado. 221 → 219 páginas; 204 iguais; registro com a 9ª edição
    - [x] Análise de temas sociais, volume II
    - [x] Análise de temas sociais, volume III
-   - [~] A sabedoria do ser e do nada I e II
+   - [x] A sabedoria do ser e do nada I e II: trocados. Só as 4 brancas mudaram; 229 e 174 iguais
 3. [ ] O relatório.
 
 ## Parada de 30/12, 23h30 (resolvida: a gerente rodou a cópia)

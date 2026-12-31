@@ -1,0 +1,82 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/sabedoria.pdf",
+ "antes": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/antes-do-conserto/A sabedoria do ser e do nada - volume II.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/sabedoria-volume-2-conserto.pdf",
+ "mapa": "saida_conserto/mapas/sabedoria-volume-2.json",
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/sabedoria-2-brancas.png",
+ "titulo": "A sabedoria do ser e do nada, volume II: as páginas em branco ficaram do tamanho das outras",
+ "linha": "Páginas 43, 44, 122 e 176, na mesma escala. A 43 é uma página comum, para comparar. Corte pequeno refeito à mão no meio da folha.",
+ "paginas": [
+  43,
+  44,
+  122,
+  176
+ ],
+ "altura": 480,
+ "mesma_escala": true,
+ "circulos": {
+  "44": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ],
+  "122": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ],
+  "176": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ]
+ },
+ "circulos_agora": {
+  "44": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ],
+  "122": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ],
+  "176": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ]
+ },
+ "circulos_original": {
+  "44": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "122": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "176": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "frases": [
+  "a folha do scan de onde a página vem",
+  "a página em branco saía de outro tamanho",
+  "todas com 13,9 x 19,8 cm"
+ ]
+}

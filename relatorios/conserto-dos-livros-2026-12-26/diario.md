@@ -126,3 +126,14 @@
   de branco e processei de novo. No volume III a folga já foi de 1,3 mm.
 - Prova: 215 páginas; 181 iguais ponto por ponto; mudaram só as 34 da lista; todas com 15,8 x 23,3 cm. `erros.log` sem nada. PDF trocado; 1 linha
   do registro e 1 das colunas.
+
+## A sabedoria do ser e do nada, volumes I e II (31/12, 4h50 a 5h25)
+- **Sem mudança, na primeira vez, saiu diferente** (405 de 407 páginas, 1,5 mm mais estreitas). O histórico do projeto mostrou por quê: depois de
+  fazer o PDF entregue, quem editou ainda testou outros jeitos de cortar e parou em "borda preta: cortar" (24/12, 5h55). O projeto copiado era o desse
+  último teste. Desfiz no programa os quatro passos desses testes e voltei ao ponto das 5h19: aí as 407 páginas saíram iguais às de hoje, ponto por
+  ponto (os dois volumes juntos).
+- Em branco de outro tamanho (volume I, p. 12; volume II, p. 44, 122 e 176): corte pequeno à mão no meio da folha.
+- O livro é um projeto só; separei os volumes com `dividir_volumes.py` (páginas 1 a 230 e 231 a 407), como quem editou fez.
+- Prova: volume I, 230 páginas, 229 iguais, mudou só a 12; volume II, 177 páginas, 174 iguais, mudaram só as três. Todas com 13,9 x 19,8 cm.
+  `erros.log` sem nada. Os dois PDFs trocados; 2 linhas do registro e 2 das colunas por volume.
+- Fora da lista e ficou: na p. 13 do volume I há um risco em L no pé (sombra do scan), e na p. 11 um risco fino do lado.
