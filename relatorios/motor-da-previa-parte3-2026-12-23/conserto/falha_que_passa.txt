@@ -63,3 +63,182 @@ figuras_no_tirar_fundo   reprovou 1 de 1
 
 == hoje, ordem: outro_desenho
 filtro_inteiro           reprovou 0 de 1
+
+== hoje-natural, ordem: natural
+letras_com_a_cor         reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+reduzir_cores            reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+igualar_luz              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+chuvisco                 reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+suavizar                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Suavizar as letras, a primeira tentativa falhou): não é a página do PDF (1.43% dos pontos com mais de 48 tons de diferença; diferença média de 1.77 tons em 255)
+pontinhos                reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+jeito_do_preto           reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+desentortar              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+endireitar               reprovou 10 de 10
+                          10x AssertionError: página 1 (Endireitar, a primeira tentativa falhou): não é a página do PDF (3.27% dos pontos com mais de 48 tons de diferença; diferença média de 4.57 tons em 255)
+gravura                  reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+gravura_pela_reserva     reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+tirar_fundo              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+figuras_no_tirar_fundo   reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+
+
+################################################################
+O teste ACERTADO no programa antigo (3afc803d). Tem de reprovar 10 de 10 em cada caso.
+("gravura_pela_reserva" da, no programa antigo, tambem um erro ao fechar: a caixa "Gravuras e fotos" que ele abre. No de agora nao acontece.)
+
+== antigo-natural, ordem: natural
+letras_com_a_cor         reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+reduzir_cores            reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+igualar_luz              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+chuvisco                 reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+suavizar                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Suavizar as letras, a primeira tentativa falhou): não é a página do PDF (1.43% dos pontos com mais de 48 tons de diferença; diferença média de 1.77 tons em 255)
+pontinhos                reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+jeito_do_preto           reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+desentortar              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+endireitar               reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+conteudo                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+gravura                  reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+gravura_pela_reserva     reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+tirar_fundo              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+figuras_no_tirar_fundo   reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+
+== antigo-outro-desenho, ordem: outro_desenho
+letras_com_a_cor         reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+reduzir_cores            reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+igualar_luz              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+chuvisco                 reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+suavizar                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Suavizar as letras, a primeira tentativa falhou): não é a página do PDF (1.43% dos pontos com mais de 48 tons de diferença; diferença média de 1.77 tons em 255)
+pontinhos                reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+jeito_do_preto           reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+desentortar              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+endireitar               reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+conteudo                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+gravura                  reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+gravura_pela_reserva     reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+tirar_fundo              reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+figuras_no_tirar_fundo   reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+
+== antigo-pagina-2, ordem: pagina_2
+endireitar               reprovou 10 de 10
+                          10x AssertionError: a ferramenta falhou e não foi tentada de novo
+conteudo                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== antigo-medida, ordem: medida_junto
+conteudo                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== antigo-medida, ordem: desenho_antes
+conteudo                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== antigo-medida, ordem: medida_antes
+conteudo                 reprovou 10 de 10
+                          10x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== antigo-filtro, ordem: natural
+filtro_inteiro           reprovou 10 de 10
+                          10x AssertionError: não chegou a tempo: a página com a ferramenta
+
+== antigo-filtro, ordem: outro_desenho
+filtro_inteiro           reprovou 10 de 10
+                          10x AssertionError: não chegou a tempo: a página com a ferramenta
+
+
+################################################################
+O teste ACERTADO no programa de agora. Tem de aprovar 10 de 10: "reprovou 0 de 10", sem nenhum pulado.
+
+== agora-natural, ordem: natural
+letras_com_a_cor         reprovou 0 de 10
+reduzir_cores            reprovou 0 de 10
+igualar_luz              reprovou 0 de 10
+chuvisco                 reprovou 0 de 10
+suavizar                 reprovou 0 de 10
+pontinhos                reprovou 0 de 10
+jeito_do_preto           reprovou 0 de 10
+desentortar              reprovou 0 de 10
+endireitar               reprovou 0 de 10
+conteudo                 reprovou 0 de 10
+gravura                  reprovou 0 de 10
+gravura_pela_reserva     reprovou 0 de 10
+filtro_inteiro           reprovou 0 de 10
+tirar_fundo              reprovou 0 de 10
+figuras_no_tirar_fundo   reprovou 0 de 10
+
+== agora-outro-desenho, ordem: outro_desenho
+letras_com_a_cor         reprovou 0 de 10
+reduzir_cores            reprovou 0 de 10
+igualar_luz              reprovou 0 de 10
+chuvisco                 reprovou 0 de 10
+suavizar                 reprovou 0 de 10
+pontinhos                reprovou 0 de 10
+jeito_do_preto           reprovou 0 de 10
+desentortar              reprovou 0 de 10
+endireitar               reprovou 0 de 10
+conteudo                 reprovou 0 de 10
+gravura                  reprovou 0 de 10
+gravura_pela_reserva     reprovou 0 de 10
+filtro_inteiro           reprovou 0 de 10
+tirar_fundo              reprovou 0 de 10
+figuras_no_tirar_fundo   reprovou 0 de 10
+
+== agora-pagina-2, ordem: pagina_2
+endireitar               reprovou 0 de 10
+conteudo                 reprovou 0 de 10
+
+== agora-medida, ordem: medida_junto
+conteudo                 reprovou 0 de 10
+
+== agora-medida, ordem: desenho_antes
+conteudo                 reprovou 0 de 10
+
+== agora-medida, ordem: medida_antes
+conteudo                 reprovou 0 de 10
+
+
+################################################################
+Ao redor
+
+test_d1188_a_falha_que_passa_com_o_modelo (3 casos), nesta copia, com os modelos, programa e teste de agora: 3 vezes, 3 passaram em cada.
+
+test_tem_que_barrar_o_dividir_que_falha_uma_vez_divide_no_lugar_certo (nao mudou), no programa antigo: reprovou 10 de 10.
+    10x assert [0.6304, 0.4265, 0.429] == [0.429, 0.4265, 0.429]   (a folha 1 dividida no lugar errado)

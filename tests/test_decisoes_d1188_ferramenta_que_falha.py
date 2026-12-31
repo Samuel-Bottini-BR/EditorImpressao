@@ -28,6 +28,7 @@ Arriscado: pôr o erro mais para dentro (deixaria de ser o que o programa recebe
 from __future__ import annotations
 
 import sys
+import threading
 import time
 
 import cv2
@@ -73,6 +74,44 @@ class Erro:
 
     def passou(self) -> None:
         self.so = 0
+
+
+def _o_trabalho():
+    """O trabalho que está rodando neste fio: a tarefa do programa (um desenho, a medida do livro), que está no pé da pilha, ou
+    o próprio fio, no da tela. O fio que uma tarefa abre para ajudá-la (a procura da gravura) conta como dela."""
+    fio = threading.current_thread()
+    if hasattr(fio, "aberto_por"):
+        return fio.aberto_por
+    quadro = sys._getframe()
+    while quadro.f_back is not None:
+        quadro = quadro.f_back
+    return quadro.f_locals.get("self", fio)
+
+
+class ErroEmCadaTrabalho(Erro):
+    """As `so` primeiras chamadas falham em CADA trabalho do programa, e não só no primeiro que chegar: quem não tenta de novo
+    fica sempre sem a ferramenta, e quem tenta consegue.
+
+    Por que (31/12/2026, rodada 53020552556 do GitHub): com um erro só para todos, a prova da falha que passa às vezes aprovava
+    o programa antigo. No "Cortar seguindo o conteúdo" a página 1 é medida por dois trabalhos ao mesmo tempo, o desenho dela e a
+    medida do livro: um falhava, e o outro, que não falhava, às vezes deixava a medida certa no lugar.
+    Arriscado: contar por fio (o programa reaproveita os fios) ou guardar as tarefas aqui (prenderia as imagens delas)."""
+
+    def __init__(self, so: int, codigo: int = st.ERRO_MEMORIA) -> None:
+        super().__init__(so, codigo)
+        self._tranca = threading.Lock()                 # dois trabalhos podem falhar juntos
+
+    def falha_agora(self) -> bool:
+        trabalho = _o_trabalho()
+        with self._tranca:
+            self.chamadas += 1
+            de_quem, falhas = getattr(trabalho, "erro_de_mentira", (None, 0))
+            falhas = falhas if de_quem is self else 0
+            if falhas >= self.so:
+                return False
+            trabalho.erro_de_mentira = (self, falhas + 1)
+            self.vezes += 1
+            return True
 
 
 def _dll(monkeypatch, erro: Erro, *nomes: str) -> None:
@@ -204,6 +243,23 @@ def falhar(monkeypatch):
 
 
 @pytest.fixture
+def falhar_em_cada_trabalho(monkeypatch):
+    """falhar_em_cada_trabalho(ferramenta): o erro da falha que passa (ErroEmCadaTrabalho), nas chamadas da primeira tentativa."""
+    comecar = threading.Thread.start
+
+    def start(fio):
+        fio.aberto_por = _o_trabalho()
+        comecar(fio)
+
+    def por(ferramenta: str) -> Erro:
+        monkeypatch.setattr(threading.Thread, "start", start)
+        erro = ErroEmCadaTrabalho(FERRAMENTAS[ferramenta][3])
+        FERRAMENTAS[ferramenta][4](monkeypatch, erro)
+        return erro
+    return por
+
+
+@pytest.fixture
 def ligeiro(monkeypatch):
     """Sem a espera entre uma tentativa e outra (se houver)."""
     from core import motor_da_pagina
@@ -328,23 +384,25 @@ def _e_a_do_pdf(tela, tmp_path, monkeypatch, nome: str) -> None:
 # --- a falha que passa -------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("ferramenta", [f for f in SEM_MODELO if f != "biblioteca_do_preto"])
-def test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha(janela, pdf, tmp_path, monkeypatch, falhar,  # noqa: F811
-                                                                   ligeiro, ferramenta):
+def test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha(janela, pdf, tmp_path, monkeypatch,  # noqa: F811
+                                                                   falhar_em_cada_trabalho, ligeiro, ferramenta):
     """O mesmo de _a_falha_que_passa, em cada ferramenta que não precisa de `modelos/`."""
-    _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+    _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar_em_cada_trabalho, ferramenta)
 
 
 # a biblioteca do preto que falha uma vez só já era chamada de novo antes desta ordem: não prova o conserto
 @pytest.mark.parametrize("ferramenta", [*COM_MODELO, "biblioteca_do_preto"])
-def test_d1188_a_falha_que_passa_com_o_modelo(janela, pdf, tmp_path, monkeypatch, falhar, ligeiro, ferramenta):  # noqa: F811
-    _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta)
+def test_d1188_a_falha_que_passa_com_o_modelo(janela, pdf, tmp_path, monkeypatch, falhar_em_cada_trabalho,  # noqa: F811
+                                              ligeiro, ferramenta):
+    _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar_em_cada_trabalho, ferramenta)
 
 
-def _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta) -> None:  # noqa: F811
-    """Um erro só na primeira tentativa: a bolinha gira, o programa tenta de novo sozinho, a página é a do PDF, e não há
-    aviso nenhum. Falha no código antigo: a página ficava sem a ferramenta."""
+def _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar_em_cada_trabalho, ferramenta) -> None:  # noqa: F811
+    """Um erro só na primeira tentativa, de quem quer que chame a ferramenta (ErroEmCadaTrabalho): a bolinha gira, o programa
+    tenta de novo sozinho, a página é a do PDF, e não há aviso nenhum. Falha no código antigo, em qualquer ordem dos
+    desenhos: a página ficava sem a ferramenta."""
     tela = _abrir(janela, pdf, tmp_path, ferramenta)
-    erro = falhar(ferramenta, so=FERRAMENTAS[ferramenta][3])
+    erro = falhar_em_cada_trabalho(ferramenta)
     girou = []
     _por(tela, ferramenta)
     antes = _a_grande(tela)
@@ -361,6 +419,7 @@ def _a_falha_que_passa(janela, pdf, tmp_path, monkeypatch, falhar, ferramenta) -
     assert all(girou), "a bolinha parou antes de a página ficar pronta"
     assert not _avisos(), f"apareceu um aviso de uma falha que passou: {[a[:2] for a in _avisos()]}"
     assert not _para_revisar(tela.projeto)
+    erro.passou()                       # o PDF com que se compara é o certo
     _e_a_do_pdf(tela, tmp_path, monkeypatch, f"página 1 ({FERRAMENTAS[ferramenta][2]}, a primeira tentativa falhou)")
 
 
