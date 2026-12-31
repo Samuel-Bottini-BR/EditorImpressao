@@ -17,11 +17,11 @@ for p in range(1, ate+1):
     imp = '' if p <= 7 else f' (impressa {p+4})'
     d = dy.get(p)
     partes = []
-    if d is not None and d >= 5: partes.append(f'ERRO 1: página que termina antes, texto {d:.0f} mm mais baixo que nas outras')
-    if p in ALTO and d is not None and d <= -5: partes.append(f'ERRO 2: começo de texto, {-d:.0f} mm mais alto que no livro')
+    if d is not None and d >= 4.5: partes.append(f'ERRO 1: página que termina antes, texto {d:.0f} mm mais baixo que nas outras')
+    if p in ALTO and d is not None and d <= -4.5: partes.append(f'ERRO 2: começo de texto, {-d:.0f} mm mais alto que no livro')
     elif p in ALTO and d is not None and d <= -3: partes.append(f'certa; começo de texto, {-d:.0f} mm mais alto (diferença menor)')
     elif d is not None and p not in ALTO and p != 97 and d <= -3: partes.append(f'texto {-d:.0f} mm mais alto que nas outras')
-    if p in FORA: partes.append(f'ERRO 4: folha dividida fora da dobra, texto {FORA[p]}')
+    if p in FORA: partes.append(('' if 'menor' in FORA[p] else 'ERRO 4: ') + f'folha dividida fora da dobra, texto {FORA[p]}')
     if p in N: partes.append(N[p])
     if p in DIVIDIDA: partes.append(('' if partes else 'certa; ') + 'a folha foi dividida fora da dobra, sem estrago')
     if p in DO_SCAN: partes.append(('' if partes else 'certa; ') + 'texto uns 6 mm fora do lugar para o lado, já no scan')

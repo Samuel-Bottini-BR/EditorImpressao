@@ -1,7 +1,7 @@
 # O que vi em cada pagina, alem do lugar do texto (que linhas.py tira da medida, conferida de olho). Quem nao esta aqui: certa.
 N = {
 1: 'só o título; certa; pintinhas do scan; o número da biblioteca, apagado, no alto do scan não veio',
-2: 'em branco no livro; no PDF é menor que as outras (diferença menor)',
+2: 'ERRO 5: em branco no livro; no PDF saiu menor que as outras',
 3: 'folha de rosto inteira; sujeirinha do scan no alto, à direita',
 4: 'cortada à mão; edições e advertência inteiras; carimbo e escritas da biblioteca no espaço vazio, não cobrem texto; certa',
 5: 'lista dos volumes, inteira; pintinha do scan embaixo',
@@ -9,7 +9,7 @@ N = {
 7: 'índice, primeira parte, inteiro',
 8: 'índice, segunda parte, inteiro; pintinhas do scan embaixo',
 10: 'certa (o original torto saiu reto)',
-11: 'certa (o original torto saiu reto)',
+11: 'inteira (o original torto saiu reto); texto 6 mm para a direita, metade já no scan (não contei como erro)',
 13: 'certa; nota de rodapé inteira',
 14: 'em branco no livro e no PDF; certa',
 15: 'cortada à mão; inteira; certa; pontinhos do verso em volta do título, do scan',
@@ -85,7 +85,7 @@ N = {
 166: 'certa; as letras da outra página, na beirada do scan, saíram; a segunda linha do parágrafo "4 para a 1.ª figura" tem um espaço com aspas, já no scan',
 167: 'certa; a faixa preta da beirada direita saiu',
 168: 'certa; as letras da outra página, na beirada do scan, saíram',
-169: 'texto 5 mm para a esquerda, quase a metade já no scan (diferença menor); o esquema do pé inteiro; a faixa preta da beirada direita saiu',
+169: 'texto 5 mm para a esquerda, metade já no scan (não contei como erro); o esquema do pé inteiro; a faixa preta da beirada direita saiu',
 170: 'certa; as letras da outra página, na beirada do scan, saíram',
 171: 'certa; o risco da beirada direita saiu',
 172: 'o papel estava dobrado no scan: uma coluna de letras, de cima a baixo, saiu borrada ou com um vão; igual ao original',
@@ -155,6 +155,6 @@ N = {
 248: 'última página do volume (impressa 252); inteira; pintinha do scan embaixo do texto',
 }
 FORA = {94:'5 mm para a esquerda (folha 49)', 95:'5 mm para a esquerda (folha 49)', 100:'4 mm para a direita (folha 52; diferença menor)',
-        101:'6 mm para a direita (folha 52)', 116:'5 mm para a esquerda (folha 60)', 117:'quase 5 mm para a esquerda (folha 60)'}
+        101:'6 mm para a direita (folha 52)', 116:'5 mm para a esquerda (folha 60)', 117:'4 mm para a esquerda (folha 60; diferença menor)'}
 DIVIDIDA = set()
 DO_SCAN = set()
