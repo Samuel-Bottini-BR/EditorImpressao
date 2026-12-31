@@ -362,3 +362,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos tr
 item 4 (o trabalho parado nelas) ou vazia. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao4-2026-12-30`.
 
 **Pode:** 30/12/2026 — D-1161 — texto a897e4bd6bb6 — selo 07f155dc1227
+**Aberta:** 30/12/2026 23:26 — selo b613d3a506ad

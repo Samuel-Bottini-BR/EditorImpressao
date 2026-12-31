@@ -166,3 +166,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-homem-infinito-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1178 — texto 6ba21eecb623 — selo 943f06054963
+**Aberta:** 30/12/2026 23:26 — selo a07098dc2959
