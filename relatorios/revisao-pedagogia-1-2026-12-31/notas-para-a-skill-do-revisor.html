@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Dicionário de pedagogia e puericultura, volume I</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Dicionário de pedagogia e puericultura, volume I</h1>
+<p>Revisão de 31/12/2026 do "Dicionário de pedagogia e puericultura", volume I, A a G (Mário Ferreira dos Santos, 1ª edição, janeiro de 1965), 256 páginas.
+Grupo do livro, novo para os revisores: <strong>foto do livro em tons de cinza, 200 pontos por polegada, duas páginas por folha, escura e fora de foco perto da dobra,</strong> com 8 páginas de fotografia.
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (30 páginas à mão), Preto e branco (30 em tons de cinza) e "Margens iguais".</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores,</strong> e copiei os dois PDFs e o projeto guardado para o rascunho.</li>
+<li><strong>Liguei cada página do PDF à metade da folha:</strong> a página N vem da folha N÷2 (sem o resto) mais 2; a par é a esquerda. Conferi pelo número impresso.</li>
+<li><strong>Encaixei cada página do PDF em cima da foto</strong> (<code>encaixar.py</code>). Tudo o que veio depois compara o mesmo lugar nas duas.</li>
+<li><strong>Uma imagem por página,</strong> a foto à esquerda e a editada à direita (<code>lado_a_lado.py</code>), com um pedaço ampliado. Abri as 256 e anotei cada uma (<code>anotacoes.py</code>).</li>
+<li><strong>A letra, de perto.</strong> Pus as páginas em ordem pela tinta perdida (<code>letra_perdida.py</code>) e abri o pior pedaço de 64 delas, foto em cima, PDF embaixo (<code>de_perto.py</code>).</li>
+<li><strong>As 30 cortadas à mão outra vez,</strong> com o que não chegou ao PDF pintado de vermelho (<code>tinta_fora.py</code>), e mais 18 em que o programa avisou que ficou tinta de fora.</li>
+<li><strong>Medi o lugar do texto e a inclinação</strong> de cada página, na foto e no PDF (<code>lugar_do_texto.py</code>, <code>reto.py</code>), e quem manda no tamanho da folha.</li>
+<li><strong>Olhei as metades tiradas e as páginas em branco</strong> com o contraste esticado (<code>metades_e_brancas.py</code>), para ver letra fraca.</li>
+<li><strong>Procurei no projeto guardado página com ajuste diferente das vizinhas.</strong> Só as 30 em cinza, as 8 de fotografia e as cortadas à mão.</li>
+<li><strong>O diário e o registro ficaram para o fim.</strong> O resumo de quem editou já vinha na ordem.</li>
+<li><strong>Montei 17 prints</strong> (<code>prints_pedagogia_1.py</code>) e abri todos na pasta da entrega.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 15:00 pelo relógio do computador; as 256 páginas olhadas às 15:21; os prints prontos às 15:34. A hora do fim está no ONDE-PAREI. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong>Os de limiar fixo não servem aqui.</strong> Os dos revisores anteriores contam como tinta tudo o que é mais escuro que um valor só. Nesta foto a sombra da dobra é mais escura que a letra. Refiz as peças com o limiar de cada lugar, medido contra o papel em volta (<code>nucleo.py</code>).</li>
+<li><strong><code>letra_perdida.py</code> acertou:</strong> as primeiras da lista eram as piores de verdade (p. 11, 19, 21, 23, 240). <strong>Não vale</strong> para as páginas em cinza nem para as fotografias.</li>
+<li><strong><code>lado_a_lado.py</code>, primeira versão, errou:</strong> o pedaço ampliado caía na sombra da dobra, e não na letra. Refiz.</li>
+<li><strong><code>reto.py</code>, primeira versão, errou:</strong> dava zero grau em todas as páginas. Girar a imagem borra a letra, e a imagem sem giro sempre ganhava. Refiz girando só os pontos de tinta.</li>
+<li><strong><code>tinta_fora.py</code></strong> pinta de vermelho a sombra da dobra e a beirada escura. Isso é o certo. O que se procura é letra vermelha.</li>
+<li><strong><code>quem_manda_no_tamanho.py</code></strong> diz tamanhos maiores para as quatro páginas em branco (p. 2, 26, 90 e 102), mas elas não entram na conta do livro. Tirando essas, a largura vem da fotografia da p. 61 e a altura vem da p. 14.</li>
+<li><strong><code>regua_do_trecho.py</code>, novo,</strong> mostra a mesma beirada na foto e no PDF, com uma régua em milímetros. Serve para montar os prints sem errar a linha.</li>
+</ul>
+<div style="page-break-before: always"></div>
+
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Letra fora de foco sai quebrada no Preto e branco</strong> (24 páginas; fortes: p. 11, 19, 21, 23, 25, 47, 126, 142, 144, 164, 180 e 240). Na página par é no fim das linhas; na ímpar, no começo, porque é ali que fica a dobra.</li>
+<li><strong>O estrago pega poucas linhas</strong> e escapa de quem olha a página inteira. Na p. 240 são três linhas no fim, e o número 8 de "§ 8" ficou sem se reconhecer.</li>
+<li><strong>Às vezes a beirada fora de foco é a de fora</strong> (p. 203 e 225), e não a da dobra.</li>
+<li><strong>A página em tons de cinza fica igual à foto</strong> (p. 238, uma das mais borradas), com o papel um pouco cinza.</li>
+<li><strong>Traço fraco some:</strong> o tracinho de "con-" (p. 124) e o risco fino da p. 4. <strong>Lápis claro vira preto</strong> (p. 183).</li>
+<li><strong>Pedaço de papel de uma página colado na outra</strong> (p. 194 e 195). Parecia mancha. Virado no espelho, dá para ler.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Abertura mais alta onde a página de frente está em branco</strong> (p. 27, 91, 103 e 195): 7 milímetros.</li>
+<li><strong>Páginas em branco de outro tamanho</strong> (p. 2, 26, 90 e 102). A p. 194, também em branco, saiu certa: nela há a mancha do papel colado, e deduzo que o programa a tratou como página com conteúdo.</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> número de página perdido; folha repetida; folha dividida fora da dobra; texto para o lado; risco da dobra; metade tirada que voltou; página com ajuste perdido.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> não avisa que a letra fora de foco saiu quebrada (p. 180 e 240).</li>
+<li><strong>O programa:</strong> corta o branco do alto da abertura, e o texto sobe (p. 27). É dedução pelas medidas.</li>
+<li><strong>O programa:</strong> come o número impresso das páginas curtas. Quem editou viu e acertou (p. 101 e 256).</li>
+<li><strong>Quem editou:</strong> mediu a letra quebrada com um programa só e tratou as 30 que ele apontou. As outras 24 ficaram (p. 11, 180 e 240, entre elas). A p. 240 ele até cortou à mão.</li>
+<li><strong>Quem editou:</strong> acertou três aberturas (p. 157, 221 e 241) e deixou quatro (p. 27, 91, 103 e 195).</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Em foto em tons de cinza, comece pela letra perto da dobra.</strong> Veja o fim das linhas nas pares e o começo nas ímpares, de perto (p. 180 e 21).</li>
+<li><strong>Compare sempre com a foto.</strong> Letra falhada igual na foto é do livro (p. 160). Letra inteira na foto e falhada no PDF é erro da edição (p. 142).</li>
+<li><strong>Não pare nas páginas que quem editou apontou.</strong> As 30 dele estavam certas, e havia mais 24.</li>
+<li><strong>Clareie a foto por igual antes de medir</strong> (<code>plana</code>, no <code>nucleo.py</code>), por causa da sombra.</li>
+<li><strong>O número impresso muda de lugar</strong> quando há fotografias sem número: aqui vai de 4 a mais (p. 5) a 4 a menos (p. 256).</li>
+<li><strong>Mancha em página em branco: vire no espelho</strong> antes de chamar de sujeira (p. 194).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> O volume I, sim (p. 256). A folha de rosto diz "I Volume, A - G", e a obra continua em outro volume.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Em foto em tons de cinza, abrir de perto a beirada da dobra de todas as páginas, e não só as que a medida aponta (p. 240).</li>
+<li>Usar o mesmo jeito das 30 em cinza nas outras páginas em que a letra sair pior que na foto. Não testei nestas 24.</li>
+<li>Usar o <code>letra_perdida.py</code> antes de gravar: ele põe as piores primeiro.</li>
+<li>Nivelar todas as aberturas de letra pelo mesmo lugar, e não só as que parecem fora (p. 27, 91, 103 e 195).</li>
+<li>Dar às páginas em branco o tamanho das outras antes de gravar (p. 2, 26, 90 e 102).</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linha MFS-018), os dois diários de quem editou e uma cópia do projeto guardado.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 15:36</p>
+</body>
+</html>
