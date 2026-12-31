@@ -380,3 +380,5 @@ anota os tokens de cada um (D-1135), com ordem e aprovação próprias.
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; o diário; os livros, o
 `registro_edicao.csv` e o `colunas_da_planilha.csv` em `D:\Livros para imprimir\`; "Perguntas para o Samuel" vazia (as perguntas
 5 e 6 do agente anterior já foram respondidas, D-1208, e a 3 também, D-1209: tire-as dali e diga onde ficaram) ou o trabalho parado nela. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao6-2026-12-31`.
+
+**Pode:** 31/12/2026 — D-1209 — texto 99ce79c8d157 — selo f830401f68a4
