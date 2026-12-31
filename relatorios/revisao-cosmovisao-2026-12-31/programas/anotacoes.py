@@ -1,8 +1,10 @@
 # O que vi em cada pagina. Quem nao esta em N: certa. O lugar do texto linhas.py tira das medidas, conferidas de olho.
 # ERRO_LADO / ERRO_ALTO: paginas em que o lugar do texto conta como erro. DIVIDIDA: folha dividida fora da dobra. IGNORA: a medida do lado ou da altura engana.
-ERRO_LADO = set()
-ERRO_ALTO = set()
-DIVIDIDA = {}
+ERRO_LADO = {25, 153, 157, 165, 173, 178, 189, 197, 205, 258, 263}
+ALTURA_DE_OLHO = {119: -8, 143: -7, 190: -8}   # aberturas que a conta pela vizinha nao mede bem: comparadas com a distancia comum entre o cabecalho e o numero do capitulo (32 mm)
+ERRO_ALTO = {24, 31, 32, 43, 53, 56, 65, 74, 75, 92, 93, 119, 142, 143, 160, 174, 177, 179, 190, 215, 230, 244, 245, 252, 253, 256}
+FORA = {3: -5, 4: -9, 7: 7, 8: 13, 10: -13, 12: 12, 17: -9, 18: 11, 19: -12, 20: 11, 21: -12, 22: -11, 23: -10, 24: -13, 25: 14, 27: 12, 28: 12, 29: -11, 30: 12, 33: -10, 35: -11, 44: 10, 46: -9, 48: 11, 50: 13, 51: -11, 52: 10, 53: -11, 54: -10, 56: -11, 57: 12, 58: 12, 60: -10, 61: -12, 62: 11, 64: -11, 65: -12, 66: 11, 67: -12, 68: -12, 69: -13, 70: -12, 71: -11, 72: 10, 74: 10, 89: 11, 90: 9, 92: -10, 93: -10, 94: -9, 95: -9, 96: -8, 97: -10, 98: -12, 99: -9, 100: 10, 101: -7, 102: -8, 103: 8, 104: 8, 105: -8, 106: 9, 107: 10, 108: -9, 109: -8, 110: -5, 113: -10, 121: 10, 132: 12, 133: 12, 6: -47, 59: -53}   # folha: mm (menos = antes da dobra); medido por dobra_entre_textos.py, a 6 e a 59 de olho
+DIVIDIDA = {2*f - 2 + k: f'folha {f} do scan dividida {abs(v)} mm {"antes" if v < 0 else "depois"} da dobra, sem perder letra' for f, v in FORA.items() for k in (0, 1) if 2*f - 2 + k <= 264}
 IGNORA = {1, 2, 3, 4, 6, 10, 11, 12, 116, 117, 118}
 N = {
  1: 'folha de rosto; o nome do autor não está no scan: a folha já foi fotografada com o título encostado na beirada; título e "2.ª EDIÇÃO" inteiros',
@@ -22,9 +24,9 @@ N = {
  20: 'letras falhadas em "filosofia", "Todo", "coisas" e "ficções", já no scan',
  23: 'mancha redonda no branco do pé e cisco sobre o "a" de "afectivas", já no scan',
  24: 'letra falhada em "faz", "Mesopotâmia" e "desinteressado", já no scan; pontinhos no pé',
- 25: 'começo das linhas fraco, já no scan',
+  25: 'uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; começo das linhas fraco, já no scan',
  28: 'cisco ao lado do texto e letras falhadas ("as", "universalidade"), já no scan',
- 31: 'uma pinta solta no alto foi guardada como se fosse texto, e o texto desceu',
+ 31: 'uma pinta do scanner no alto foi guardada como se fosse texto, e o texto desceu',
  34: 'fim das linhas fraco, já no scan',
  35: 'letra fraca, já no scan',
  36: '"quando é igual" e "têrmos" falhados, já no scan',
@@ -50,7 +52,7 @@ N = {
  70: '"só" falhado, já no scan',
  71: 'folha torta no scan, endireitada; "separabilidade", "Metafísica" falhados, já no scan',
  73: 'letra trocada em "razão", já no scan',
- 74: 'página torta (1 grau e meio): já é torta no scan e o programa não endireitou; a nota do pé está inteira, as três linhas',
+ 74: 'ERRO: página torta (1 grau e meio): já é torta no scan e o programa não endireitou; a nota do pé está inteira, as três linhas',
  80: '"CONHECIMENTO", "critério", "valor" falhados, já no scan',
  82: 'sinal tipográfico solto no fim da linha de "não.", já no scan',
  83: '"filosofia nunca", "obra", "absoluto" falhados, já no scan',
@@ -76,7 +78,9 @@ N = {
  112: 'ponto preto no meio do texto; "dada" e "conhecimento" falhados, já no scan',
  113: '"verdadeiramente" falhado, já no scan',
  115: '"faz" e "é o" falhados, já no scan',
- 117: 'página de título ("COSMOVISÃO"), inteira; dois ciscos, já no scan',
+ 117: 'ERRO: página de título ("COSMOVISÃO") inteira, mas 12 mm para a direita do meio da página (cortada à mão)',
+ 116: 'ERRO: página em branco menor que as outras (9,9 por 17,8 cm; as outras têm 12,3 por 19,4)',
+ 118: 'ERRO: página em branco mais baixa que as outras (17,8 cm; as outras têm 19,4)',
  119: '"sistematização" e "geral" falhados e um cisco, já no scan',
  120: '"própria" e "Assim" falhados e um pontinho, já no scan',
  121: '"Êstes" falhado, já no scan',
@@ -174,10 +178,10 @@ N = {
  214: 'risquinho em "inten-", já no scan',
  215: 'folha torta no scan, endireitada; "elementos", "complexionam", "na" e "compreender" falhados, já no scan',
  216: '"dinamismo", "os", "análise" e "aceita" falhados, já no scan',
- 217: 'mancha preta grande cobre a palavra curta depois de "bem" ("bem o mostra a ciência"), já no scan, igual no PDF',
+ 217: 'mancha preta grande cobre metade do "o" depois de "bem" ("bem o mostra a ciência"), já no scan, igual no PDF',
  218: '"se", "ordem" e "vai" falhados, já no scan; a mancha da dobra saiu no corte',
  219: 'folha torta no scan, endireitada; "inorgânico", "intensidade", "orgânico" e "heterogêneo" falhados, já no scan',
- 220: 'mancha preta cobre a palavra "mas" ("os iguais, mas êsse mesmo acto"), já no scan, igual no PDF',
+ 220: 'mancha preta cobre metade da palavra "mas" ("os iguais, mas êsse mesmo acto"), já no scan, igual no PDF',
  221: 'a última linha do parágrafo "que repetissem os sons pelo espaço?" partida, já no scan; "significação" falhado',
  222: 'letra fraca no fim das linhas, já no scan',
  223: 'mancha preta depois de "desejar", já no scan, igual no PDF; "escolha", "predileção", "facto" e "transforma" falhados',
@@ -208,4 +212,18 @@ N = {
  248: '"luta", "da", "fenômeno", "activo" e "diferenciá-lo" falhados, já no scan',
  249: 'cisco antes de "que é o da incitação", já no scan',
  250: 'risquinho sobre "segue" e letra fraca no fim das linhas, já no scan',
+ 251: '"desabrocha-se", "idade", "não" e "executou" falhados, já no scan',
+ 252: 'fim do capítulo: poucas linhas; "interioridade", "ciência" e "apesar" falhados e ciscos no branco, já no scan',
+ 253: 'ciscos em "vivencialmente" e "Que", já no scan',
+ 254: 'ciscos, já no scan',
+ 255: 'folha torta no scan, endireitada; "absoluto", "afectividade", "ocasião", "fronese" falhados, já no scan',
+ 256: 'ciscos no alto e "Para" falhado, já no scan',
+ 257: 'folha torta no scan, endireitada; ciscos, já no scan',
+ 258: 'risco do scanner no alto saiu no corte à mão; ciscos, já no scan',
+ 259: '"simples" e "Quando" falhados, já no scan',
+ 260: '"nem", "mau", "material", "portanto" e "uma" falhados, já no scan',
+ 261: '"residem" falhado, já no scan',
+ 262: '"fim" falhado, já no scan; a faixa preta do alto saiu no corte',
+ 263: 'faixa preta dupla do scanner no alto saiu inteira no corte à mão; "valôres", "mas" e "leis" falhados, já no scan',
+ 264: 'última página: fim do texto e nota final inteiros; um borrão de três estrelas quase apagado, já no scan',
 }

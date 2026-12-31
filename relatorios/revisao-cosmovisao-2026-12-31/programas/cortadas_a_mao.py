@@ -1,4 +1,4 @@
-"""As cortadas a mao por quem editou (as 19 da lista QUAIS): a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
+"""As cortadas a mao por quem editou (as 32 da lista QUAIS): a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
 cinza), para ver se o corte tirou letra, cabecalho ou numero. So le os PDFs; grava as folhas em <saida>.
 Usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
 Uso: python cortadas_a_mao.py <pasta com o.pdf e e.pdf> <saida>
@@ -8,7 +8,7 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-QUAIS = [1, 3, 4, 8, 36, 77, 97, 115, 141, 147, 148, 155, 156, 172, 210, 220, 222, 245, 246]
+QUAIS = [7, 9, 13, 18, 24, 53, 55, 65, 68, 74, 85, 91, 93, 96, 109, 112, 114, 115, 117, 124, 133, 136, 138, 142, 173, 177, 179, 194, 244, 252, 258, 263]
 
 
 def sumido(o, e, n):
