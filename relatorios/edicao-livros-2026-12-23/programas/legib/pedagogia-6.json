@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-6.png",
+ "altura": 560,
+ "titulo": "Dicionário de pedagogia e puericultura, vol. I — fotografias de paisagem com legenda",
+ "linha": "Página 80 do PDF final (no PDF do livro: folha 42, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 1.00). Caminho: dividida, endireitada, cortada à mão, Preto e branco (força 85) + Gravuras em tons de cinza + Esta página tem foto, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\pedagogia-1.pdf",
+   "pagina": 42,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\pedagogia-1-conteudo7.pdf",
+   "pagina": 80,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\pedagogia-1.pdf",
+   "pagina": 42,
+   "dpi": 300,
+   "recorte": [
+    0.05,
+    0.5,
+    0.47,
+    0.98
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\pedagogia-1-conteudo7.pdf",
+   "pagina": 80,
+   "dpi": 300,
+   "recorte": [
+    0.08293207361662792,
+    0.4876204456243976,
+    0.9158134295488313,
+    0.9764874406982893
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

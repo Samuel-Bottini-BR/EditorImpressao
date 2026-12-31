@@ -234,7 +234,7 @@ desenhado com mais pontos que o original (`dpi_perto`), senão o próprio print 
 
 ## 25. Os erros da lista de livros
 
-- "Comum" não quer dizer igual: o Dicionário de pedagogia estava como xerox comum e é foto em tons de cinza com fotografias (seção 16).
+- "Comum" não quer dizer igual: o Dicionário de pedagogia estava como xerox comum e é foto em tons de cinza com fotografias (seções 16 e 27).
 - O arquivo pode ter caderno trocado (Métodos II: faltam as p. 81 a 96), folha fotografada duas vezes (Métodos I e III, Simbólica, Páginas
   várias) ou comentários de um leitor (Psicologia): olhe o livro inteiro antes.
 - Página repetida pelo número nem sempre é repetida: na Opera parva os números 19 a 22 saem duas vezes, erro da gráfica, e o texto
@@ -247,3 +247,27 @@ desenhado com mais pontos que o original (`dpi_perto`), senão o próprio print 
 - **Nunca dois PDFs com o mesmo nome ao mesmo tempo:** o programa monta o PDF na pasta temporária do Windows com o nome do arquivo.
 - **Só começar o Automático ou um PDF com 3 GB livres** e olhar o `erros.log` depois: com pouca memória uma ferramenta pode falhar numa
   página sem aviso na tela (recado da gerente, 30/12; o `rodar.py` faz isso sozinho).
+
+## 27. Foto do livro em tons de cinza com fotografias (primeiro livro: Dicionário de pedagogia, vol. I; ESPERA a resposta do Samuel)
+
+O que a receita dos xerox não serviu:
+
+1. **Texto:** Preto e branco, como nos xerox. O Melhorar e o Mágico pro comem o traço fino no pedaço escuro da foto.
+2. **Pedaço borrado perto da lombada:** o Preto e branco de fábrica quebra a letra. **As medidas de perda não pegam.** Rode `borrados.py` no
+   PDF (8 segundos) e compare com o original as páginas acima de 0,15. Acerto, só nessas páginas: "Força do preto" 85 ou 100 e "Limpar a
+   sujeira: Limpeza cuidadosa (média)". A letra volta a se ler, mais grossa. Compare 50, 75, 85 e 100 com `q_forca.py` e use a menor que junta
+   a letra; nunca no livro todo.
+3. **Fotografia:** Preto e branco com duas caixinhas só na página: "Gravuras em tons de cinza" e "Esta página tem foto". Não use o Melhorar
+   (lava as partes claras) nem a etapa "Gravuras" do Automático como vem de fábrica (vira pontos pretos e toma sombra de texto por gravura).
+4. **Contorno da foto:** é um retângulo reto. Olhe os quatro lados de cada foto a 140 pontos ou mais; se uma tira virou manchas, puxe o lado
+   (`q_contorno.py`). Legenda em itálico falhada: força 85 só naquela página.
+5. **Endireitar:** confira as páginas só de foto. Ele entortou 3,25 graus um retrato reto, sem aviso. Endireitar > "deixar como veio", e
+   feche e abra o livro antes de cortar essa página.
+6. **Número no pé:** "seguindo o conteúdo" comeu o número de 2 páginas curtas. Use `pe_das_paginas.py`, que põe lado a lado o pé de todas as
+   páginas. O `calc_justo.py` não serve em página de foto e pode deixar o número de fora.
+7. **"Qualidade baixa" em 258 de 260 páginas:** é a foto de 200 pontos. O PDF sai a 300, então não perde pontos.
+8. Mosaico pequeno (45 pontos) engana: por ele escrevi que o programa achava 2 das 8 fotos, e ele acha as 8.
+9. Quando `perdas.py` dá falso alarme, use `pares.py`: a página inteira do livro em cima e a do PDF embaixo.
+
+**Para os livros já gravados de foto (não de xerox):** `borrados.py` ainda não foi rodado neles. Na Filosofia e cosmovisão rodei: a letra
+falhada já vem assim do xerox.

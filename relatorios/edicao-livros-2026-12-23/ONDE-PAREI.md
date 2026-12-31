@@ -683,21 +683,7 @@ decide"). Os projetos ficam guardados para acertar depois, se ele quiser.
 
 (A pergunta 1, dos livros de 150 pontos, foi respondida em 24/12: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica" — feito, ver o diário.)
 
-### Pergunta 2 — Os livros em latim do LuraDocument: o arquivo diz que a página é minúscula
-
-**Do que se trata.** Editei o primeiro, "De laudibus B. Mariae Virginis", numa cópia. O arquivo diz que cada página tem
-4,8 × 6,8 cm (a "Contemplationes" também; a "Ars magna", 7,5 × 10,6 cm). O programa confia nesse tamanho e refaz a
-página com metade dos pontos da imagem original; as margens de 1 cm e 0,5 cm ficam enormes perto de um texto de 5 cm.
-Nada sumiu (as notas na margem ficaram), mas, ampliada ao tamanho de um livro, a letra sai mais borrada que a do arquivo.
-Print: `prints/resolucao-LUL020-p040.png`. É defeito do programa ou destes arquivos: ainda não se sabe.
-
-**O que você escolhe:**
-- **A) Esperar um conserto do programa** (usar os pontos da imagem, não o tamanho declarado) antes de editar estes 3
-  livros; o resto segue.
-- **B) Editar assim mesmo**, com a letra um pouco mais borrada.
-- **Só comentário.**
-
-Sugiro **A**. Situação: editado numa cópia, não gravado.
+(A pergunta 2, dos livros em latim que declaram a página minúscula, foi respondida em 26/12: esperam o conserto do programa.)
 
 ### Pergunta 3 (31/12) — Opera parva, o primeiro livro em latim com a página do tamanho certo
 
@@ -729,7 +715,45 @@ funciona muda.
 - [4, texto comum](prints/legibilidade-opera-parva-4.png) · [título](prints/legibilidade-opera-parva-5.png) ·
   [a tabela do fim](prints/legibilidade-opera-parva-6.png)
 
+### Pergunta 4 (31/12) — Dicionário de pedagogia e puericultura, volume I: o pedaço borrado da foto
+
+**Do que se trata.** Este livro não é xerox como os outros do Mário: é uma foto em tons de cinza, com 8 páginas de fotografias. É o primeiro
+desse tipo que editei. Ficou com 256 páginas, papel branco, as fotos em cinza como no livro, e todos os números da p. 9 à 252.
+
+**O que acontece hoje.** Em 30 páginas, a foto que veio está escura e fora de foco num canto, perto da lombada. É **defeito da foto**, não
+do programa. Ali o Preto e branco normal quebra a letra (faixa laranja do print 1). Subi a régua "Força do preto" só nessas 30 páginas: dá para
+ler tudo, mas a letra fica mais grossa que no livro, e alguns "e" e "a" saem fechados (faixa verde). Você já escolheu esse caminho em
+08/10 para o texto falhado: "Força sozinha". Aqui ela não agiu sozinha, e tive de ligar à mão.
+
+**Situação de agora:** o PDF está pronto e guardado, mas **não gravei** na pasta dos livros para imprimir, porque você disse em 26/12 que "o livro não
+pode sair pior do que entrou no editor de impressão".
+
+**O que você escolhe:** como ficam essas 30 páginas, neste livro e nos próximos iguais a ele.
+- **A) A letra mais grossa, no papel branco** (faixa verde). Gravo o livro como está e sigo assim com outros desse tipo.
+- **B) Essas 30 páginas como na foto** (faixa azul): a letra fica como veio, mas o papel sai cinza, no meio de um livro de papel branco.
+- **C) Esperar uma foto melhor** dessas 30 páginas. O livro fica guardado.
+- **Só comentário.**
+
+**Sugestão: A.** Lê-se tudo e o livro sai inteiro em papel branco. A força é uma régua de cada página: dá para mudar depois. Nada do que já
+funciona muda.
+
+**Prints:**
+- [1, o mesmo pedaço nos três jeitos, muito ampliado](prints/pergunta-4-resumo.png)
+- [2, essa página inteira, antes e depois](prints/legibilidade-pedagogia-3.png)
+- [3, uma fotografia](prints/legibilidade-pedagogia-4.png) · [as fotos de paisagem](prints/legibilidade-pedagogia-6.png) · [os quatro jeitos que
+  comparei para a foto](prints/pedagogia-foto-quatro-jeitos.png)
+- [4, a folha de rosto](prints/legibilidade-pedagogia-1.png) · [texto e nota](prints/legibilidade-pedagogia-2.png) ·
+  [uma tabela](prints/legibilidade-pedagogia-5.png)
+
 ## Decisões procuradas antes de cada pergunta
+
+### Pergunta 4 (31/12) — Dicionário de pedagogia e puericultura, volume I: o pedaço borrado da foto
+
+Procurei no Livro "borrad", "grossa", "falhado", "força do preto", "legibilidade", "não pode sair pior": D-186, D-277, D-1097, D-1181.
+
+**Por que ainda não está respondida:** a D-186 e a D-277 ("Força sozinha") já aceitam subir a força na página de texto falhado, e por isso
+sugiro o mesmo; mas a D-1181 ("o livro não pode sair pior do que entrou") veio depois, e a letra sai mais grossa que na foto. As duas puxam para
+lados diferentes, e a ordem manda perguntar no primeiro livro do grupo.
 
 ### Pergunta 3 (31/12) — Opera parva, o primeiro livro em latim com a página do tamanho certo
 
@@ -740,11 +764,12 @@ decide o conserto, que ainda não tem ordem escrita; a D-1180 manda esperar só 
 dizer se os deste grupo esperam ou seguem, e a ordem manda perguntar. Aviso para a gerente: a D-1123 (tirar a regra que deixa a página
 como veio) muda a página 11 deste livro: sem o fundo ela perde letra, e terá de ser devolvida à mão com "Desfazer o tirar o fundo".
 
-- Pergunta 1: a ordem (item 4) manda parar no primeiro livro de cada grupo novo e perguntar; procurei no Livro de
+Das perguntas antigas, já respondidas:
+- Pergunta 1 (D-1151), o que procurei na época: a ordem (item 4) manda parar no primeiro livro de cada grupo novo e perguntar; procurei no Livro de
   decisões "sombra", "lombada", "borda preta", "à mão": a D-1111 e as da edição não falam de acertar página por página;
   a skill "editar-livros" manda "acerte à mão as páginas que precisarem", sem dizer quantas; com ~30 por livro, o tempo
   muda e quem decide é ele.
-- Pergunta 2: procurei "LuraDocument", "tamanho da página", "resolução", "pontos por polegada" no Livro: só a regra de
+- Pergunta 2 (D-1180), o que procurei na época: "LuraDocument", "tamanho da página", "resolução", "pontos por polegada" no Livro: só a regra de
   que "scan de baixa resolução não se recupera" (CLAUDE.md §9), que não é este caso (o arquivo tem os pontos; o programa
   é que reduz). Não há decisão.
 

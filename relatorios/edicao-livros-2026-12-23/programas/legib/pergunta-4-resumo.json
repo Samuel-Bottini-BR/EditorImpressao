@@ -1,0 +1,53 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/pergunta-4-resumo.png",
+ "titulo": "Pergunta 4 — resumo: o pedaço borrado da foto, perto da lombada",
+ "linha": "Dicionário de pedagogia e puericultura, volume I, página impressa 204 (208 do PDF). Caminho: dividir, endireitar, cortar à mão, Preto e branco, Margens iguais. O mesmo pedaço de 5 cm, muito ampliado. São 30 páginas assim; no resto do livro a letra sai firme.",
+ "altura": 440,
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/pedagogia-1.pdf",
+   "pagina": 106,
+   "dpi": 600,
+   "recorte": [
+    0.29,
+    0.655,
+    0.45,
+    0.75
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES — a foto do livro",
+   "frase": "a letra já está borrada, em papel cinza"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/pedagogia-1-conteudo3.pdf",
+   "pagina": 208,
+   "dpi": 600,
+   "recorte": [
+    0.5614478114478113,
+    0.6570628078817735,
+    0.8765993265993267,
+    0.7538177339901476
+   ],
+   "cor": "laranja",
+   "rotulo": "Força do preto 50 (de fábrica)",
+   "frase": "a letra quebra: somem os traços finos"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/pedagogia-1-conteudo7.pdf",
+   "pagina": 208,
+   "dpi": 600,
+   "recorte": [
+    0.5618644067796609,
+    0.6570628078817735,
+    0.8791525423728814,
+    0.7538177339901476
+   ],
+   "cor": "verde",
+   "rotulo": "Força do preto 100 (como deixei)",
+   "frase": "dá para ler tudo, mas a letra sai mais grossa"
+  }
+ ]
+}

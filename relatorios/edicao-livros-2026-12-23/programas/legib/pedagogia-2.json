@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-2.png",
+ "altura": 560,
+ "titulo": "Dicionário de pedagogia e puericultura, vol. I — texto e nota do pé",
+ "linha": "Página 25 do PDF final (no PDF do livro: folha 14, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.86). Caminho: dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\pedagogia-1.pdf",
+   "pagina": 14,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\pedagogia-1-conteudo7.pdf",
+   "pagina": 25,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\pedagogia-1.pdf",
+   "pagina": 14,
+   "dpi": 300,
+   "recorte": [
+    0.55,
+    0.78,
+    0.92,
+    0.98
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\pedagogia-1-conteudo7.pdf",
+   "pagina": 25,
+   "dpi": 300,
+   "recorte": [
+    0.08242581531957921,
+    0.7813447741135322,
+    0.8161546288789012,
+    0.9850393553943203
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "pedagogia-1",
+  "livro": "Dicionário de pedagogia e puericultura, vol. I",
+  "oque": "folha de rosto",
+  "orig": "livros/pedagogia-1.pdf",
+  "pag_orig": 3,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pedagogia-1-conteudo7.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 3, à direita",
+  "zoom_orig": [
+   0.58,
+   0.03,
+   0.98,
+   0.48
+  ],
+  "caminho": "dividida, endireitada, cortada à mão, Preto e branco, Margens iguais 10/5/10/5"
+ },
+ {
+  "nome": "pedagogia-2",
+  "livro": "Dicionário de pedagogia e puericultura, vol. I",
+  "oque": "texto e nota do pé",
+  "orig": "livros/pedagogia-1.pdf",
+  "pag_orig": 14,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pedagogia-1-conteudo7.pdf",
+  "pag_final": 25,
+  "onde_orig": "folha 14, à direita",
+  "zoom_orig": [
+   0.55,
+   0.78,
+   0.92,
+   0.98
+  ],
+  "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "pedagogia-3",
+  "livro": "Dicionário de pedagogia e puericultura, vol. I",
+  "oque": "o pedaço borrado perto da lombada",
+  "orig": "livros/pedagogia-1.pdf",
+  "pag_orig": 106,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/pedagogia-1-conteudo7.pdf",
+  "pag_final": 208,
+  "onde_orig": "folha 106, à esquerda",
+  "zoom_orig": [
+   0.16,
+   0.35,
+   0.45,
+   0.8
+  ],
+  "caminho": "dividida, endireitada, cortada à mão, Preto e branco com Força do preto 100 e Limpeza cuidadosa (média), Margens iguais"
+ },
+ {
+  "nome": "pedagogia-4",
+  "livro": "Dicionário de pedagogia e puericultura, vol. I",
+  "oque": "fotografia (retrato)",
+  "orig": "livros/pedagogia-1.pdf",
+  "pag_orig": 76,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/pedagogia-1-conteudo7.pdf",
+  "pag_final": 148,
+  "onde_orig": "folha 76, à esquerda",
+  "zoom_orig": [
+   0.07,
+   0.6,
+   0.45,
+   0.88
+  ],
+  "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco (força 85) + Gravuras em tons de cinza + Esta página tem foto, Margens iguais"
+ },
+ {
+  "nome": "pedagogia-5",
+  "livro": "Dicionário de pedagogia e puericultura, vol. I",
+  "oque": "tabela",
+  "orig": "livros/pedagogia-1.pdf",
+  "pag_orig": 127,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/pedagogia-1-conteudo7.pdf",
+  "pag_final": 251,
+  "onde_orig": "folha 127, à direita",
+  "zoom_orig": [
+   0.55,
+   0.7,
+   0.92,
+   0.95
+  ],
+  "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "pedagogia-6",
+  "livro": "Dicionário de pedagogia e puericultura, vol. I",
+  "oque": "fotografias de paisagem com legenda",
+  "orig": "livros/pedagogia-1.pdf",
+  "pag_orig": 42,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/pedagogia-1-conteudo7.pdf",
+  "pag_final": 80,
+  "onde_orig": "folha 42, à esquerda",
+  "zoom_orig": [
+   0.05,
+   0.5,
+   0.47,
+   0.98
+  ],
+  "caminho": "dividida, endireitada, cortada à mão, Preto e branco (força 85) + Gravuras em tons de cinza + Esta página tem foto, Margens iguais"
+ }
+]

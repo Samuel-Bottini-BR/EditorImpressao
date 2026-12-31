@@ -921,3 +921,27 @@ PDFs com o mesmo nome ao mesmo tempo.
   ele confirmou que eram só essas duas. Refeitas à mão, com mais 6 que saíam fora de altura (abertura de letra e página curta) e a primeira, onde sobrava um arco do carimbo.
 - **O aviso "Qualidade baixa" sai em 258 das 260 páginas** (200 pontos). Verdadeiro, mas não ajuda a escolher nenhuma página.
 
+- **A letra quebrava no pedaço borrado da foto, em 30 páginas, e nenhuma medida minha pegava** (`prints/pergunta-4-resumo.png`). Perto da
+  lombada a foto está escura e fora de foco. Ali o Preto e branco de fábrica (Força do preto 50) deixa a letra sem os traços finos
+  ("poema" e "concretis-" quase não se leem). A tinta não some toda, então as medidas de perda diziam que estava tudo certo. Vi ao abrir a p. 208 de perto. Fiz uma medida nova
+  (`borrados.py`, conta os riscos altos e finos em cada quadrado de 16 mm), que achou as 30.
+- **O que tentei nessas 30:** Melhorar, Mágico pro, os outros jeitos do Preto e branco, igualar a luz e suavizar: todos piores. O que serviu
+  foi a régua **"Força do preto"** (painel "Filtro da página", parte "Ajuste"), só nessas páginas: **100** em 18 (PDF 13, 17, 31, 158, 160, 162, 172, 176,
+  178, 192, 204, 206, 208, 210, 212, 224, 226, 238) e **85** em 12 (PDF 5, 6, 15, 29, 33, 45, 87, 146, 174, 196, 198, 242). A força alta traz
+  pontinhos de poeira: nas 30 liguei também "Limpar a sujeira", "Limpeza cuidadosa (média)". A pior página foi de 0,82 para 0,24 na medida.
+  **O preço:** no pedaço borrado a letra fica mais grossa que no livro, e alguns "e" e "a" saem entupidos. Lê-se tudo.
+- **As legendas em itálico das fotos** também saíam falhadas; com a força 85 melhoraram em 5 (PDF 61, 62, 79, 80 e 148). A foto não muda.
+- **"Esta página tem foto" acha um retângulo reto.** Na p. 61 a foto é um pouco inclinada, e a tira que ficou de fora virou manchas pretas.
+  Acertei puxando o lado do contorno (ferramenta "Mover e mudar o tamanho da área"), e o corte 1 mm para dentro tirou o fio da lombada
+  dessa página. Na p. 130 sobra uma cunha cinza-clara de papel no alto da foto de Cos, pelo mesmo motivo; nada se perde.
+- **Defeitos do exemplar, que ficam:** na p. impressa 191 (195 do PDF) um dono repôs à caneta palavras de um rasgo ("despesas",
+  "conjuges", "uma renda", "economia", "ambos os", "forma"); rabisco e fita na folha de rosto; fio falhado na p. 4 do PDF; fiapo na 183.
+- **Páginas em branco de outro tamanho** (defeito já conhecido): 2, 26, 90 e 102 do PDF.
+- **Não gravei** em `D:\Livros para imprimir\`. A ordem manda parar se alguma página sair pior que o original, e no pedaço borrado de
+  30 páginas a letra sai mais grossa. Quem diz se serve é o Samuel (pergunta 4). O PDF e o projeto estão guardados.
+- **"Força sozinha" não agiu.** O programa tem a caixinha "Escurecer sozinho a força do preto quando o texto sair falhado", que o Samuel
+  pediu em 08/10. Ela estava ligada, mas só age junto com "Só as letras", que esta receita não usa. Resultado: 30 páginas falhadas sem conserto e sem aviso.
+  Com "Só as letras" ligado e a mesma força, a letra sai igual (testei na p. 208); não testei se o aviso sairia.
+- **Resultado final:** `pdfs\pedagogia-1-conteudo7.pdf`, 256 páginas de 15,0 × 20,6 cm. Nenhuma página com menos pontos que a foto (200 → 300);
+  números de 9 a 252 todos presentes; nenhuma letra perdida (as 8 folhas de "o que faltou" só têm beirada do scan, carimbo, poeira e a trama das
+  fotos); nada no registro de erros do programa.
