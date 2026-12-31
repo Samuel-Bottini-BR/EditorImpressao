@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1: páginas 1 a 250 olhadas, de 259.
+EM ANDAMENTO. Item 1: as 259 páginas olhadas.
 
 ## Plano (copiado da ordem)
 
@@ -110,7 +110,7 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 44 (46): certa; a chave inteira
 - p. 45 (47): página curta, certa; começo de linhas falhado no scan; pontinho no alto
 - p. 46 (48): em branco, **menor que as outras**
-- p. 47 (49): abertura "Crítica do probabilismo", certa; começo de linhas falhado e pontinhos do scan; o risquinho do pé do scan não veio
+- p. 47 (49): abertura "Crítica do probabilismo", certa; começo de linhas falhado e pontinhos do scan; o resto apagado do número do caderno, no pé do scan, ilegível, não veio
 - p. 48 (50): certa; pontinhos do scan
 - p. 49 (51): certa; começo de linhas falhado no scan; pontinho no alto
 - p. 50 (52): certa; pontinhos do scan
@@ -126,7 +126,7 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 60 (62): certa; pontinhos do scan na margem
 - p. 61 (63): certa; nota do pé inteira
 - p. 62 (64): certa; letra um pouco falhada e tracinho no pé, do scan
-- p. 63 (65): página curta, certa; endireitada; o risquinho do pé do scan não veio
+- p. 63 (65): página curta, certa; endireitada; o resto apagado do número do caderno, no pé do scan, ilegível, não veio
 - p. 64 (66): em branco, **menor que as outras**
 - p. 65 (67): abertura "Locke e o empirismo moderno", certa; começo de linhas falhado no scan
 - p. 66 (68): certa; pontinho do scan no alto
@@ -314,3 +314,12 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 248 (250): página curta, certa; número e começo de linhas falhados no scan; pontinhos do scan
 - p. 249 (251): abertura "Análise decadialéctica da verdade", certa
 - p. 250 (252): certa; número e começo das primeiras linhas falhados no scan
+- p. 251 (253): certa
+- p. 252 (254): certa; número falhado e pontinhos do scan
+- p. 253 (255): certa; pontinhos do scan
+- p. 254 (256): certa; número e começo das primeiras linhas falhados no scan; nota do pé inteira
+- p. 255 (257): certa; pontinhos do scan
+- p. 256 (258): página um pouco mais curta, certa; número falhado e pontinhos do scan
+- p. 257 (259): "O êrro", certa (começa mais baixo no próprio livro)
+- p. 258 (260): em branco, **menor que as outras**
+- p. 259 (261): última página, "Bibliografia citada nesta obra", certa; pontinhos do scan
