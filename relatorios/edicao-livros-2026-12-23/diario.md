@@ -882,3 +882,10 @@ PDFs com o mesmo nome ao mesmo tempo.
 - **Por que não gravei:** a letra entra com 400 pontos por polegada e sai com 300, em **todas as 205 páginas** (medido com `pontos.py`). A ordem
   manda não gravar. No papel quase não se vê. É o defeito já investigado em 26/12, de que o Samuel decidiu o conserto em 30/12 (D-1189).
   O projeto ficou guardado em `dados-2\`, com tudo acertado: depois do conserto é só processar.
+- **PDF final de prova** (`pdfs\opera-parva-conteudo2.pdf`, 03h00): 208 páginas, todas 19,3 x 26,2 cm. Perdas medidas nas 205 com conteúdo:
+  nenhuma linha, nenhuma letra, nenhum número (o que a medida apontou: sujeira nas 46, 129, 201 e 206, falso alarme na 89). Abri os nove
+  mosaicos dos avisos e 6 lado a lado (`prints/legibilidade-opera-parva-1.png` a `-6.png`): nada perdido. Memória: 3 GB livres; `erros.log`
+  sem nada.
+- **Fica como está, para saber:** carimbo da biblioteca na 114, lápis na 13 e na folha de rosto; retângulo cinza atrás de "DEVS" na 15; um
+  resto de papel cinza no pé da gravura, na 8; linha na beirada direita da 214 (a errata), encostada no texto.
+- **O texto fica fora do meio da folha**, mais perto da dobra: é onde estava no livro ("onde estava na página").

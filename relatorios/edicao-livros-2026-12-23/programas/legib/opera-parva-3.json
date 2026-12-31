@@ -1,0 +1,56 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-3.png",
+ "altura": 560,
+ "titulo": "Opera parva — a página de letra quase apagada",
+ "linha": "Página 5 do PDF final (no PDF do livro: página 11). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.99). Caminho: deixada como veio (filtro Original), Endireitar, cortar seguindo o conteúdo, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\opera-parva.pdf",
+   "pagina": 11,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\opera-parva-conteudo2.pdf",
+   "pagina": 5,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\opera-parva.pdf",
+   "pagina": 11,
+   "dpi": 600,
+   "recorte": [
+    0.02,
+    0.28,
+    0.5,
+    0.48
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\opera-parva-conteudo2.pdf",
+   "pagina": 5,
+   "dpi": 600,
+   "recorte": [
+    0.06996193294112228,
+    0.2941571482141148,
+    0.509646972311201,
+    0.4904785422121787
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}
