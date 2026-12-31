@@ -15,7 +15,7 @@ copiadas da ordem.
 
 ## Situação
 
-ANDANDO. Olhadas as páginas 1 a 150 de 249; nenhum texto perdido até aqui; a medir de perto: 66 e 87. Próxima: 151.
+ANDANDO. Olhadas as páginas 1 a 200 de 249; nenhum texto perdido até aqui; a medir de perto: 66, 87, 159, 160 e 192. Próxima: 201.
 
 ## Plano (copiado da ordem)
 
@@ -211,3 +211,53 @@ scan; não conto.
 - 148 (152) abertura, artigo 15, com nota: certa; nota falhada, do scan; a nota continua na página seguinte
 - 149 (153) com notas: certa; número um pouco falhado, do scan
 - 150 (154) com nota: certa; começo de linhas e nota falhados, do scan
+- 151 (155): certa; "infinto" (sem um i) é do livro; última linha falhada, do scan
+- 152 (156): certa; "2..ª)" é do livro; começo de linhas falhado, do scan
+- 153 (157): certa; última linha falhada, do scan
+- 154 (158): certa; últimas linhas falhadas, do scan
+- 155 (159): certa
+- 156 (160) com nota: certa; nota falhada, do scan; continua na página seguinte
+- 157 (161) com notas: certa
+- 158 (162) com nota: certa
+- 159 (163): texto inteiro; **pinta preta acima do cabeçalho, do scan, e o texto uns 2 mm mais baixo que o devido** (medir de perto)
+- 160 (164): texto inteiro; **pinta preta acima do cabeçalho, do scan, e o texto uns 2 mm mais baixo que o devido** (medir de perto); última linha falhada, do scan
+- 161 (165): certa; últimas linhas falhadas, do scan
+- 162 (166): certa; últimas linhas falhadas, do scan
+- 163 (167): certa; últimas linhas falhadas, do scan
+- 164 (168) curta: certa; "soa êsse título" é do livro
+- 165 (169) abertura, Tema V artigo 1, com nota: certa; o corte tirou o traço preto que o scan tem no alto; nota bem falhada (a última palavra mal se lê), do scan
+- 166 (170): certa; última linha falhada, do scan
+- 167 (171): certa
+- 168 (172): certa; últimas linhas falhadas, do scan
+- 169 (173) com nota: certa; última linha da nota falhada, do scan
+- 170 (174): certa; últimas linhas falhadas, do scan
+- 171 (175): certa
+- 172 (176): certa; últimas linhas falhadas, do scan
+- 173 (177) com nota no pé: certa, a nota está inteira; fio e nota falhados, do scan
+- 174 (178) em branco: certa, do tamanho das outras
+- 175 (179) abertura, artigo 2: certa; últimas linhas falhadas, do scan
+- 176 (180): certa; **marca preta na margem esquerda tapa o "p" de "aspectos"**, do scan
+- 177 (181) com nota, torta no scan: certa, endireitada
+- 178 (182): certa; última linha falhada, do scan
+- 179 (183) torta no scan: certa, endireitada
+- 180 (184) quase cheia: certa
+- 181 (185) abertura, Tema VI artigo 1, torta no scan: certa, endireitada
+- 182 (186): certa; últimas linhas falhadas, do scan
+- 183 (187): certa; última linha falhada, do scan
+- 184 (188): certa; últimas linhas falhadas, do scan
+- 185 (189): certa; últimas linhas falhadas, do scan
+- 186 (190) com nota: certa; nota um pouco falhada, do scan
+- 187 (191) abertura, artigo 2, com nota, torta no scan: certa, endireitada; nota falhada, do scan
+- 188 (192): certa; última linha falhada, do scan
+- 189 (193): certa; últimas linhas falhadas, do scan
+- 190 (194): certa
+- 191 (195) bem torta no scan: certa, endireitada; última linha falhada, do scan
+- 192 (196) curta, bem torta no scan: certa, endireitada; o texto está uns 3 a 4 mm mais para a dobra (medir de perto)
+- 193 (197) abertura, artigo 3: certa
+- 194 (198): certa
+- 195 (199) torta no scan: certa, endireitada; pinta no pé, do scan
+- 196 (200): certa; pinta no pé, do scan
+- 197 (201) curta, torta no scan: certa, endireitada; número levemente falhado, do scan
+- 198 (202) em branco: certa, do tamanho das outras
+- 199 (203) abertura, artigo 4: certa; última linha falhada, do scan
+- 200 (204) torta no scan: certa, endireitada
