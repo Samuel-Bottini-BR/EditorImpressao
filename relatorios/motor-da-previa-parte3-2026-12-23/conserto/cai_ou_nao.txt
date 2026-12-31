@@ -14,16 +14,17 @@ sozinho, sem caixa nenhuma, quando a memória acaba. Contando só rodadas com os
 
 código                                              rodadas   fechou sozinho   páginas certas, nas que terminaram
 o de partida (3afc803d)                                6            0           6 9 2 9 8 9 (as outras: erro, o PDF pararia)
-o de agora, tenta de novo na hora                     15            3           3 4 3 4 0 5 5 3 6 4 3 3
+o de agora, tenta de novo na hora                     23            3           3 4 3 4 0 5 5 3 6 4 3 3 | 6 6 4 3 3 5 4 2
 o de agora, esperando 2 s entre as tentativas          6            1           8 7 12 11 10
 proposta: depois da falta de memória, as tentativas
-de novo são feitas uma página de cada vez              6            0           1 13 16 15 14 16
+de novo são feitas uma página de cada vez             14            0           1 13 16 15 14 16 | 16 15 16 16 16 16 16 16
+(depois do traço: mais oito rodadas de cada um dos dois, alternadas, na mesma manhã; nenhuma fechou)
 No código de partida, "certa" pode ser uma página a que faltou uma ferramenta: ele não avisava.
 
 Por quê: a pilha (o espaço de trabalho de cada fio do programa) cresce pedindo memória ao Windows. Sem memória, o Windows derruba o
 processo ("stack overflow", escrito pelo faulthandler do Python em erro.txt). O Python não tem como pegar isso, e nenhum aviso sai.
 Quatro páginas tentando de novo ao mesmo tempo, cada uma três vezes, passam muito mais tempo no limite do que antes, quando a
-primeira falta de memória parava tudo. Com 3 em 15 contra 0 em 6 a diferença entre o código de partida e o de agora é provável, e não
+primeira falta de memória parava tudo. Com 3 em 23 contra 0 em 6 a diferença entre o código de partida e o de agora é provável, e não
 provada.
 
 O detector de gravura do ScanTailor (core/nativo/st_gravura.dll, chamado em core/gravura_scantailor.py, _chamar) também lê um endereço

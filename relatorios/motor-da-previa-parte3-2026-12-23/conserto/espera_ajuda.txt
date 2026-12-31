@@ -9,6 +9,9 @@ sem espera (o que está no programa)          2 de 6           6 4 3 3          
 2 s de espera                                1 de 6           8 7 12 11 10      (média 10 de 16)
 uma página de cada vez (proposta)            0 de 6           1 13 16 15 14 16  (média 12 a 13 de 16)
 
+Mais oito rodadas de cada, só do primeiro e do último jeito: sem espera, 6 6 4 3 3 5 4 2; uma página de cada vez, 16 15 16 16 16 16 16 16.
+Nenhuma fechou.
+
 O programa continua sem espera: a mudança espera a resposta da gerente. Ver cai_ou_nao.txt.
 
 A MEDIDA DE ANTES, SEM OS MODELOS (não vale para decidir):

@@ -62,21 +62,26 @@ Com os modelos na pasta, folga de 1350 MB só do meu processo, 4 páginas ao mes
 | o que faz quando falta memória | rodadas | fechou sozinho | páginas certas, nas que terminaram |
 |---|---|---|---|
 | código de partida (nenhuma nova tentativa) | 6 | 0 | 6 9 2 9 8 9 (sem dizer o que faltou nelas) |
-| **como está: tenta de novo na hora** | 15 | **3** | 3 4 3 4 0 5 5 3 6 4 3 3 |
+| **como está: tenta de novo na hora** | 23 | **3** | 3 4 3 4 0 5 5 3 6 4 3 3 6 6 4 3 3 5 4 2 |
 | espera 2 s antes de tentar | 6 | 1 | 8 7 12 11 10 |
-| **proposta: as novas tentativas uma página de cada vez** | 6 | 0 | 1 13 16 15 14 16 |
+| **proposta: as novas tentativas uma página de cada vez** | 14 | 0 | 1 13 16 15 14 16 16 15 16 16 16 16 16 16 |
 
 - Por quê: cada fio do programa precisa de mais memória para continuar; sem memória, o Windows derruba o processo, e o Python não tem
   como pegar isso ("stack overflow", escrito pelo faulthandler). Quatro páginas tentando de novo ao mesmo tempo ficam muito mais tempo
-  no limite. Que o código de agora feche mais do que o de partida é provável (3 em 15 contra 0 em 6), não provado.
+  no limite. Que o código de agora feche mais do que o de partida é provável (3 em 23 contra 0 em 6), não provado.
 - A espera de 2 s tinha saído por uma medida minha errada: ela rodou sem a pasta `modelos/`, e o programa usava bem menos memória.
 - Proposta: em `core/motor_da_pagina.tentar` (dentro do "Pode mexer"), quando o motivo é falta de memória, as tentativas 2 e 3 esperam a vez:
   uma página de cada vez, esperando no máximo 120 s. Nenhuma conta muda; página sem falha não passa por ali. Só no rascunho: a gerente mandou
-  trazer a proposta antes. Seis rodadas com zero fechamentos não provam que nunca mais fecha.
+  trazer a proposta antes. Catorze rodadas sem fechar não provam que nunca mais fecha.
 - `core/nativo/st_gravura.dll` lê um endereço inválido às vezes quando a memória acaba: 5 das 15 rodadas de agora e 1 das 6 da partida. É
   antigo, o Python pegou, e a página seguiu com o aviso. A DLL está fora do "Pode mexer": não mexi.
 
 Tudo em `conserto/cai_ou_nao.txt` e `conserto/espera_ajuda.txt`.
+
+## A rodada do GitHub depois do item 5 (31/12/2026)
+
+52935317693, commit `fbdeb13c`: só falham os dois testes antigos do "Tirar o fundo", os mesmos de antes (`assert 3 == 1` e `assert 6 == 1`).
+O arquivo das provas novas passa inteiro (106), e a conferência "falha na partida", o porteiro e os botões também passam.
 
 ## Decisões que esta tarefa precisa cumprir
 
