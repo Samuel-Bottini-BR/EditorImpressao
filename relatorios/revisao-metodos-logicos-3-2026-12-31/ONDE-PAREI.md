@@ -14,11 +14,11 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1 começado.
+EM ANDAMENTO. Item 1 feito (247 páginas olhadas, 14 prints abertos). Falta o item 2 (notas) e o 3 (relatório).
 
 ## Plano (copiado da ordem)
 
-1. [ ] Olhar as 247 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
+1. [x] Olhar as 247 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
    de fora. Commit a cada 50 páginas.
 2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [ ] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
@@ -28,9 +28,9 @@ EM ANDAMENTO. Item 1 começado.
 Olhadas 247 de 247, cada uma ao lado do original.
 
 - 1: certa; objeto preto do scanner acima do título, sem cobrir letra, já no scan; do número carimbado no alto ficou só um risquinho de 3 mm; ciscos do scan
-- 2: certa; em branco, como no livro
+- 2: certa; em branco, como no livro; o programa mediu o papel todo dela como conteúdo, e a folha do livro inteiro cresceu
 - 3: certa; objeto preto do scanner encostado no "Ó" e no "G" de "LÓGICOS", já no scan; ficou uma ponta do risco preto do alto e a letra à mão junto do nome
-- 4: certa; carimbo de biblioteca no branco entre a advertência e os direitos, e escrita à mão no canto do alto, já cortada na beira do scan; não cobrem texto
+- 4: certa; carimbo de biblioteca no branco entre a advertência e os direitos, e escrita à mão no canto do alto, já cortada na beira do scan; não cobrem texto; texto 4 mm mais perto da dobra, por causa da escrita guardada
 - 5: certa
 - 6: certa; em branco, como no livro
 - 7 (impressa 11): certa; pontinhos fracos acima do título, já no scan
@@ -58,7 +58,7 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 29 (impressa 33): certa; palavra "das" com um risco por cima na beira esquerda, já no scan; texto 4 mm mais para a esquerda que nas outras
 - 30 (impressa 34): certa; texto 3 mm mais para a direita que nas outras
 - 31 (impressa 35): certa; objeto preto do scanner encostado no "g" de "gica" e no "s" de "suas"; "número" com o meio falhado; os dois já no scan
-- 32 (impressa 36): certa; em branco, como no livro
+- 32 (impressa 36): certa; em branco, como no livro; o programa mediu o papel todo dela como conteúdo, e a folha do livro inteiro cresceu
 - 33 (impressa 37): certa
 - 34 (impressa 38): certa
 - 35 (impressa 39): certa
@@ -112,7 +112,7 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 83 (impressa 87): certa; texto 3 mm mais para a esquerda que nas outras
 - 84 (impressa 88): certa
 - 85 (impressa 89): certa; texto 3 mm mais para a direita que nas outras
-- 86 (impressa 90): ERRO: texto 9 mm mais para a esquerda que nas outras; folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan
+- 86 (impressa 90): certa; folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan; o lugar para o lado vem quase todo do scan (5,5 mm do scan e 3,4 da edição); texto 9 mm mais para a esquerda que nas outras
 - 87 (impressa 91): certa; texto 4 mm mais para a esquerda que nas outras
 - 88 (impressa 92): certa; em branco, como no livro
 - 89 (impressa 93): certa
@@ -138,7 +138,7 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 109 (impressa 113): certa
 - 110 (impressa 114): certa; cabeçalho e fim das linhas de cima fracos, já no scan; texto 3 mm mais para a esquerda que nas outras
 - 111 (impressa 115): certa
-- 112 (impressa 116): certa; texto 5 mm mais para a esquerda que nas outras
+- 112 (impressa 116): certa; o lugar para o lado vem mais do scan (3,4 mm) que da edição; texto 5 mm mais para a esquerda que nas outras
 - 113 (impressa 117): certa
 - 114 (impressa 118): certa; texto 4 mm mais para a esquerda que nas outras
 - 115 (impressa 119): certa; pinta preta de 2 mm no branco da direita, já no scan
@@ -184,13 +184,13 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 155 (impressa 159): certa; pinta do branco do pé tirada no corte à mão; fim das linhas de cima fraco, já no scan
 - 156 (impressa 160): certa; duas pintas do branco tiradas no corte à mão; texto inteiro; texto 3 mm mais para a direita que nas outras
 - 157 (impressa 161): certa
-- 158 (impressa 162): certa; fim de "acompa" falhado, já no scan; texto 6 mm mais para a direita que nas outras
+- 158 (impressa 162): certa; fim de "acompa" falhado, já no scan; o lugar para o lado já vem do scan; texto 6 mm mais para a direita que nas outras
 - 159 (impressa 163): certa
 - 160 (impressa 164): certa; texto 3 mm mais para a direita que nas outras
 - 161 (impressa 165): certa; pinta no branco do meio e cisco sobre o número, já no scan; texto 3 mm mais para a direita que nas outras
 - 162 (impressa 166): ERRO: página em branco menor que as outras (13,4 x 19,4 cm; as outras têm 16,3 x 22,9 cm)
 - 163 (impressa 167): certa
-- 164 (impressa 168): certa; texto 5 mm mais para a direita que nas outras
+- 164 (impressa 168): certa; o lugar para o lado já vem do scan; texto 5 mm mais para a direita que nas outras
 - 165 (impressa 169): certa; texto 3 mm mais para a direita que nas outras
 - 166 (impressa 170): certa
 - 167 (impressa 171): certa; fim das linhas de cima fraco ("possibili", "actual"), já no scan
@@ -206,7 +206,7 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 177 (impressa 181): certa; cisco encostado no "d" de "dade", já no scan
 - 178 (impressa 182): certa
 - 179 (impressa 183): certa
-- 180 (impressa 184): certa; texto 5 mm mais para a direita que nas outras
+- 180 (impressa 184): certa; o lugar para o lado vem mais do scan (2,9 mm) que da edição; texto 5 mm mais para a direita que nas outras
 - 181 (impressa 185): certa; a pinta redonda do branco da direita saiu no corte; texto 4 mm mais para a direita que nas outras
 - 182 (impressa 186): certa; a pinta do branco da esquerda saiu no corte; texto 4 mm mais para a esquerda que nas outras
 - 183 (impressa 187): certa
@@ -258,19 +258,19 @@ Olhadas 247 de 247, cada uma ao lado do original.
 - 229 (impressa 233): certa
 - 230 (impressa 234): certa; letra fraca no começo de várias linhas, já no scan
 - 231 (impressa 235): certa; letra fraca no começo das linhas, já no scan
-- 232 (impressa 236): certa; letra fraca, já no scan; texto 4 mm mais para a esquerda que nas outras
-- 233 (impressa 237): certa; fim das linhas de cima fraco, já no scan; texto 9 mm mais para a esquerda que nas outras
-- 234 (impressa 238): certa; ciscos sobre "verdadeiro" e no fim das linhas, já no scan; texto 3 mm mais para a esquerda que nas outras
-- 235 (impressa 239): certa; alto à direita borrado: o número "239" virou borrão e o fim das 5 primeiras linhas lê-se mal, já no scan; texto 9 mm mais para a esquerda que nas outras
-- 236 (impressa 240): certa; letra fraca no começo, já no scan; texto 4 mm mais alto que nas outras
-- 237 (impressa 241): certa; fim das primeiras linhas fraco, já no scan; texto 3 mm mais alto que nas outras; texto 8 mm mais para a esquerda que nas outras
-- 238 (impressa 242): certa; texto 5 mm mais para a esquerda que nas outras
-- 239 (impressa 243): certa; texto 5 mm mais para a esquerda que nas outras
-- 240 (impressa 244): certa; texto 6 mm mais para a esquerda que nas outras
-- 241 (impressa 245): certa; texto 3 mm mais para a esquerda que nas outras
+- 232 (impressa 236): certa; letra fraca, já no scan; texto 4 mm mais para a esquerda que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 233 (impressa 237): ERRO: texto 9 mm mais para a esquerda que nas outras; fim das linhas de cima fraco, já no scan; folha dividida de 9 a 13 mm depois da dobra
+- 234 (impressa 238): certa; ciscos sobre "verdadeiro" e no fim das linhas, já no scan; texto 3 mm mais para a esquerda que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 235 (impressa 239): ERRO: texto 9 mm mais para a esquerda que nas outras; alto à direita borrado: o número "239" virou borrão e o fim das 5 primeiras linhas lê-se mal, já no scan; folha dividida de 9 a 13 mm depois da dobra
+- 236 (impressa 240): certa; letra fraca no começo, já no scan; texto 4 mm mais alto que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 237 (impressa 241): ERRO: texto 8 mm mais para a esquerda que nas outras; fim das primeiras linhas fraco, já no scan; texto 3 mm mais alto que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 238 (impressa 242): ERRO: texto 5 mm mais para a esquerda que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 239 (impressa 243): ERRO: texto 5 mm mais para a esquerda que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 240 (impressa 244): ERRO: texto 6 mm mais para a esquerda que nas outras; folha dividida de 9 a 13 mm depois da dobra
+- 241 (impressa 245): certa; texto 3 mm mais para a esquerda que nas outras; folha dividida de 9 a 13 mm depois da dobra
 - 242 (impressa 246): certa
 - 243 (impressa 247): certa; texto 4 mm mais para a direita que nas outras
-- 244 (impressa 248): certa; texto 4 mm mais para a direita que nas outras
-- 245 (impressa 249): certa; bola preta sobre o "zi" de "produzir-se", já no scan; acento do "Í" de "SÍNTESE" falhado no scan; texto 5 mm mais para a direita que nas outras
+- 244 (impressa 248): certa; texto 4 mm mais para a direita que nas outras; folha dividida 6 mm antes da dobra
+- 245 (impressa 249): certa; bola preta sobre o "zi" de "produzir-se", já no scan; acento do "Í" de "SÍNTESE" falhado no scan; texto 5 mm mais para a direita que nas outras; folha dividida 6 mm antes da dobra; metade do desvio já é do scan
 - 246 (impressa 250): certa; pinta preta de 3 mm no branco, abaixo do fim do texto, guardada; já no scan
 - 247 (impressa 251): certa; ciscos miúdos, já no scan; última página do livro (bibliografia)

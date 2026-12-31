@@ -1,13 +1,16 @@
 # O que vi em cada pagina. Quem nao esta em N: certa. O lugar do texto linhas.py tira das medidas, conferidas de olho.
 # ERRO_LADO: paginas em que o texto para o lado conta como erro. DIVIDIDA: folha dividida fora da dobra. IGNORA: a medida do lado ou da altura engana.
-ERRO_LADO = {86}
-DIVIDIDA = {}
+ERRO_LADO = {233, 235, 237, 238, 239, 240}
+DIVIDIDA = {**{p: 'folha dividida de 9 a 13 mm depois da dobra' for p in range(232, 242)}, 244: 'folha dividida 6 mm antes da dobra', 245: 'folha dividida 6 mm antes da dobra; metade do desvio já é do scan'}
 IGNORA = {4, 12, 16}
 N = {
+ 112: 'o lugar para o lado vem mais do scan (3,4 mm) que da edição',
+ 180: 'o lugar para o lado vem mais do scan (2,9 mm) que da edição',
+ 164: 'o lugar para o lado já vem do scan',
  1: 'objeto preto do scanner acima do título, sem cobrir letra, já no scan; do número carimbado no alto ficou só um risquinho de 3 mm; ciscos do scan',
- 2: 'em branco, como no livro',
+ 2: 'em branco, como no livro; o programa mediu o papel todo dela como conteúdo, e a folha do livro inteiro cresceu',
  3: 'objeto preto do scanner encostado no "Ó" e no "G" de "LÓGICOS", já no scan; ficou uma ponta do risco preto do alto e a letra à mão junto do nome',
- 4: 'carimbo de biblioteca no branco entre a advertência e os direitos, e escrita à mão no canto do alto, já cortada na beira do scan; não cobrem texto',
+ 4: 'carimbo de biblioteca no branco entre a advertência e os direitos, e escrita à mão no canto do alto, já cortada na beira do scan; não cobrem texto; texto 4 mm mais perto da dobra, por causa da escrita guardada',
  6: 'em branco, como no livro',
  7: 'pontinhos fracos acima do título, já no scan',
  12: 'folha torta no scan, endireitada; texto 4 mm mais baixo que o da vizinha, já no scan',
@@ -22,13 +25,13 @@ N = {
  28: 'a mancha preta que havia ao lado do texto saiu no corte',
  29: 'palavra "das" com um risco por cima na beira esquerda, já no scan',
  31: 'objeto preto do scanner encostado no "g" de "gica" e no "s" de "suas"; "número" com o meio falhado; os dois já no scan',
- 32: 'em branco, como no livro',
+ 32: 'em branco, como no livro; o programa mediu o papel todo dela como conteúdo, e a folha do livro inteiro cresceu',
  42: 'em branco, como no livro',
  56: 'canto de cima do lado da dobra fraco ("causa primeira", cabeçalho), já no scan',
  77: 'pinta do branco do pé tirada no corte à mão; nada de texto junto',
  78: 'cabeçalho fraco e mancha no "ê" de "essência", já no scan',
  82: 'começo das linhas de cima fraco, já no scan',
- 86: 'folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan',
+ 86: 'folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan; o lugar para o lado vem quase todo do scan (5,5 mm do scan e 3,4 da edição)',
  88: 'em branco, como no livro',
  92: 'dois ciscos junto da margem, já no scan',
  94: 'em branco, como no livro',
@@ -48,7 +51,7 @@ N = {
  153: 'cisco ao lado do "2)", já no scan',
  155: 'pinta do branco do pé tirada no corte à mão; fim das linhas de cima fraco, já no scan',
  156: 'duas pintas do branco tiradas no corte à mão; texto inteiro',
- 158: 'fim de "acompa" falhado, já no scan',
+ 158: 'fim de "acompa" falhado, já no scan; o lugar para o lado já vem do scan',
  161: 'pinta no branco do meio e cisco sobre o número, já no scan',
  162: 'ERRO: página em branco menor que as outras (13,4 x 19,4 cm; as outras têm 16,3 x 22,9 cm)',
  167: 'fim das linhas de cima fraco ("possibili", "actual"), já no scan',
