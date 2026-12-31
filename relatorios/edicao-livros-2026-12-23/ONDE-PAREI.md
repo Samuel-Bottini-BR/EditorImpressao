@@ -1,5 +1,70 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Continuação 5 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao5.md`, "pode" D-1161)
+
+Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao5`, ramo
+`edicao-livros-continuacao5-2026-12-31`, partida `fc49bae2`. Programa: a cópia única `.claude\worktrees\edicao-dos-livros` (só
+abrir). Livros, PDFs e projetos: a pasta fixa (`livros\`, `pdfs\`, `dados-2\`). Rascunho: `saida_edicao3b/` desta pasta (fora do git).
+
+**Recibo do que li (31/12).** Inteiros: `ORDEM.md`, `ORDEM-continuacao4.md` e `ORDEM-continuacao5.md`; este ONDE-PAREI, o `diario.md` e as
+notas (versão 5) do anterior; o `erros.md` e as notas do revisor da Filosofia e cosmovisão; o `erros.md` do revisor dos Métodos lógicos III; a
+skill `editar-livros` versão 3 (da pasta principal); `CLAUDE.md`; `memoria/INDICE.md`; da primeira rodada, `notas-para-a-skill.md`, `edicao.md`,
+`diario.md` e `estudo.md`; da segunda, `ONDE-PAREI.md` e `diario.md`; o `erros.md` do conferente das 412 páginas; as skills
+`tela-do-programa`, `conferir-testes-visuais`, `perguntar-ao-samuel`, `sem-gambiarra` e `ordem-de-servico`; os programas `lugares`, `rodar`,
+`piloto`, `pedir`, `copiar_livro`, `pontos`, `gravar_no_destino`, `folhas_repetidas` e os `.sh`. **Em parte:** `tipos-de-pdf.md`, só os primeiros 29
+mil caracteres (faltou o fim da lista do tipo D e a do tipo E); no Livro, as linhas da edição de D-1097 a D-1130, até 1.500 caracteres de cada
+uma (as que valem aqui estão por extenso na ordem). As regras do `implementador.md` vieram no texto que abriu esta conversa; não abri o arquivo.
+
+**Decisões que esta continuação precisa cumprir** (as palavras dele; as mais antigas estão na seção de mesmo nome, abaixo):
+- D-1161 (24/12): "eu aprovo abrir quantos agente forem necessarios até acabar o trabalho".
+- D-1130 (23/12), sobre o Convite: "19 - 012 - conferir essas folhas reptidas se realmente são reptidas e excluir se forem".
+- D-1181 (26/12): "o livro não pode sair pior do que entrou no editor de impressão". D-1189 (30/12): "5- Sim" a nunca gravar a página com menos
+  pontos do que a foto tem. Os seis livros têm 100 a 150 pontos, e o programa grava com 300: medir em cada um antes de gravar.
+- D-1151 (24/12): "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica" (o fio fino da lombada fica, com as páginas no registro).
+- D-1106 (22/12): "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando".
+- D-1109: "tomo é o mesmo livro não precisa ter subpasta, mas agora volume [...] precisa de subpasta". D-1110: gravar em `D:\Livros para
+  imprimir\` com o `registro_edicao.csv`. D-1111: "vamos deixar sem montar caderno então por enquanto" (Margens iguais sim).
+- D-1112: "uma linha por cópia de origem, todas apontando para o mesmo PDF editado". D-1127: o código da planilha nunca no nome do arquivo.
+- D-1172: "uma cópia só para os agentes de edição". D-1072, D-1074 e D-1075: usar como o Kaique, print de problema novo, prévia igual ao PDF.
+- D-605 e D-1017: não mudar o que já está escolhido; na dúvida, parar.
+
+**O que já está escolhido e testado aqui:** a receita do tipo D da skill `editar-livros`; os PDFs já em `D:\Livros para imprimir\`; o registro (só
+acrescento); os projetos `cosmovisao`, `opera-parva` e `pedagogia-1` de `dados-2\` (não abro nem mudo); os testes do programa (nenhum tocado).
+
+**Como fica para quem usa e no livro:** nada muda no programa. O Samuel recebe até seis livros prontos, com margens e sem cadernos, cada um com a
+sua linha no registro. Cada folha fotografada duas vezes sai uma vez só, e as folhas fora de ordem voltam ao lugar.
+
+### Item 1 — o plano de cada livro (31/12)
+
+Copiados e conferidos pela impressão digital. Nenhum passa de 300 pontos, e os seis são duas páginas por folha (tipo D): nenhum fica de fora. Olhei
+os seis inteiros em folha de contato e conferi a numeração: em cada livro, o número impresso anda de 2 em 2 por folha, do começo ao fim, menos nas
+folhas repetidas. **Achei folhas repetidas também nos três volumes da História da cultura e na Ontologia** (a ordem só falava do Convite), **e duas
+folhas fora do lugar no Pitágoras.**
+
+| Livro | Folhas | Pontos | Folhas repetidas (a que sai) | Outras |
+|---|---|---|---|---|
+| Convite à filosofia | 110, tudo em preto e branco puro | 150 | 58 (= 57), 83 (= 84, com metade da folha dobrada e preta) e 85 (= 84), 94 (= 95, menor e com faixa preta) | Metade esquerda da folha 1 e direita da 110 em branco (a 110 com fundo preto dos lados). Folha 97 torta. Da p. 12 à 214. Etiqueta de biblioteca na folha 3 e na p. 101 |
+| História da cultura, vol. I | 108, preto e branco puro | 150 | 7 ou 8 (a mesma), 25 (= 26, folha dobrada), 76 (= 77, folha dobrada) | Borda preta larga à esquerda, na lombada e no pé, no livro inteiro. Esquema na p. 49. Acaba na 211, com o colofão na 213 |
+| História da cultura, vol. II | 103, preto e branco puro | 150 | 86 (= 87) | Folhas 94 e 95 são a mesma, cada uma dobrada de um lado: a p. 188 boa está na 95, e a 189 boa na 94. Fico com uma página de cada. **P. 15 (folha 6) e p. 199 (folha 100) têm a letra torcida pela dobra, e só existe essa foto: precisam de outra cópia.** Acaba na 204, com o colofão |
+| História da cultura, vol. III | 102, preto e branco puro | 150 | 22 ou 23, 25 ou 26, 38 ou 39 (as duas fotos boas) | Borda preta no pé. Acaba na 199, com o colofão |
+| Ontologia e cosmologia | 132, em tons de cinza, papel com mancha de umidade | 150 | 26 ou 27, 73 (dobrada, metade preta) e 74 ou 75, 86 ou 87 | "COSMOLOGIA" (folha 110) encosta na beirada da foto. Acaba na 258, com a bibliografia |
+| Pitágoras | 120, em tons de cinza, capa verde em cores | 100 | nenhuma | **As folhas 119 e 120 (p. 106 a 109) estão no fim do arquivo; o lugar delas é depois da folha 52 (p. 104 e 105).** Orelhas da capa nas folhas 2 e 118. Acaba na 240 |
+
+Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e traço, e ficam com o Preto e branco.
+
+**Plano (os números da ordem):**
+1. [ ] Preparar.
+2. [ ] Convite à filosofia e à história da filosofia.
+3. [ ] Filosofia e história da cultura, volume I.
+4. [ ] Volume II.
+5. [ ] Volume III.
+6. [ ] Ontologia e cosmologia.
+7. [ ] Pitágoras e o tema do número.
+8. [ ] As notas para a skill, versão 6.
+9. [ ] A entrega.
+
+### Andamento da continuação 5
+
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
 
 Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao4`, ramo
@@ -436,10 +501,10 @@ Por grupo: {'A comum': 20, 'A latim LuraDocument': 4, 'D comum': 24, 'D 150 pont
 ## Pedido
 
 - Papel: implementador
-- Título: Terceira rodada de edição, continuação 4: a Filosofia e cosmovisão e o primeiro livro de dois grupos novos
-- Decisões: D-1161, D-1172, D-1180, D-1181, D-1194
-- Commit de partida: 4ce698d9
-- Ramo: edicao-livros-continuacao4-2026-12-30
+- Título: Terceira rodada de edição, continuação 5: os seis livros fracos do Mário que faltam
+- Decisões: D-1161, D-1189, D-1181, D-1180, D-1162, D-1184, D-1172, D-1169, D-1151, D-1149, D-1141, D-1097, D-1098, D-1106, D-1109, D-1110, D-1111, D-1112, D-1113, D-1127, D-1129, D-1130, D-1131, D-1132, D-1072, D-1074, D-1075, D-605, D-1017
+- Commit de partida: fc49bae2
+- Ramo: edicao-livros-continuacao5-2026-12-31
 
 ## Arquivos que vou mexer
 
