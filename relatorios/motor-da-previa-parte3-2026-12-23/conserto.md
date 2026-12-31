@@ -3,8 +3,8 @@
 **Do que se trata.** Na área de trabalho do programa: a página grande, as miniaturas embaixo dela, "Todas as páginas" e o PDF.
 São os dois defeitos que a conferência da prévia achou em 26/12.
 
-**Situação.** O programa está escrito no ramo de trabalho e ainda não está na versão de teste. Falta a sua resposta sobre dois testes
-antigos do "Tirar o fundo", a última rodada de todos os testes e a conferência de outro agente.
+**Situação.** O conserto está pronto e todos os testes passaram. Ele ainda não está na versão de teste: falta a conferência de outro
+agente, e só depois dela ele é juntado.
 
 ## O que muda para quem usa
 
@@ -56,9 +56,24 @@ Nas fotos, a falta de memória foi fingida, para a foto poder ser tirada; o rest
   guarda a página com erro. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.
 - **Falta de memória de verdade**, provocada só no programa de prova: oito ferramentas falharam mesmo e, com memória de novo, a página
   saiu idêntica à certa.
-- **Todos os testes, no GitHub** (rodada 52942951532): só falham os dois do "Tirar o fundo" que esperam a sua resposta.
-- **No seu computador:** os 65 arquivos de teste das telas ao redor, um por vez. Só falham os mesmos dois.
-- Nenhum teste antigo foi mudado.
+- **Todos os testes, no GitHub** (rodada 53008152829): 7.649 passaram e nenhum falhou. Outros 155 foram pulados, como em toda rodada. Os
+  372 cliques em botões também passaram.
+- **No seu computador:** os 65 arquivos de teste das telas ao redor, um por vez. Só falhavam os dois testes do "Tirar o fundo" explicados
+  abaixo; depois de mudados, passam.
+
+## Os dois testes antigos que mudaram
+
+São duas conferências automáticas do "Tirar o fundo", a ferramenta que tira o papel de trás das letras. As duas fazem a ferramenta dar erro
+de propósito. Antes, elas esperavam uma tentativa só, e que o erro ficasse guardado como se fosse uma decisão do programa. Era esse o
+defeito. Com a sua aprovação de 31/12, passaram a esperar o que você pediu:
+
+1. O programa tenta três vezes, a página sai como veio, ponto por ponto, e fica com o aviso.
+2. Na vez seguinte ele tenta de novo, em vez de lembrar do erro, e o aviso continua.
+
+As duas falham na versão de antes do conserto e passam na de agora. Nenhum outro teste antigo mudou, e o programa também não mudou com isso.
+
+**O que se perde:** nenhum teste confere mais que o programa guarda a decisão de deixar uma página como veio quando não houve erro nenhum.
+Se isso um dia parar de funcionar, a página sai certa do mesmo jeito, só que mais devagar, e nenhum teste avisa.
 
 ## Quando a memória acaba de verdade
 

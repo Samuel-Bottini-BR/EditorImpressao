@@ -18,7 +18,7 @@ A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do 
 - [x] 1. Os dois testes do "Tirar o fundo". Falham em `3afc803d`, passam aqui, e cada mudança de mentira faz falhar quem devia
   (`conserto/dois_testes_do_fundo.txt`).
 - [x] 2. A rodada final do GitHub: 53008152829, nenhum teste falhou (`conserto/rodada-final.txt`).
-- [ ] 3. A entrega: este arquivo e o relatório `conserto`.
+- [x] 3. A entrega: este arquivo e o relatório `conserto`.
 
 ## O plano da ordem anterior
 
