@@ -53,9 +53,11 @@ class ModeloDeFiguras:
     memória. `na_primeira`: quantas vezes o "Tirar o fundo" o chamou nela (uma por tentativa)."""
 
     def __init__(self) -> None:
+        """Começa sem falhar e sem nenhuma chamada contada."""
         self.falha, self.na_primeira = False, 0
 
     def __call__(self, img: np.ndarray) -> np.ndarray:
+        """Responde "nenhuma figura"; na página azul conta a chamada e, com `falha` ligada, levanta a falta de memória."""
         azul, vermelho = img[:, :, 0].astype(int), img[:, :, 2].astype(int)
         if (azul - vermelho > 80).any():
             self.na_primeira += 1
@@ -66,6 +68,7 @@ class ModeloDeFiguras:
 
 @pytest.fixture
 def modelo(monkeypatch) -> ModeloDeFiguras:
+    """Põe o modelo de mentira no lugar do de verdade, só durante o teste."""
     novo = ModeloDeFiguras()
     monkeypatch.setattr(camadas, "DETECTOR_DE_FIGURAS", novo)
     return novo
