@@ -78,3 +78,53 @@ Cada uma aberta ao lado do original. "(faixas)" = a letra sai mais grossa em fai
 - p. 48 (livro 52, folha 25 esq): certa (faixas)
 - p. 49 (livro 53, folha 25 dir): certa
 - p. 50 (livro 54, folha 26 esq): certa; palavras saltadas em pé no meio da linha, defeito do xerox, igual no scan (faixas)
+- p. 51 (livro 55, folha 26 dir): certa (faixas)
+- p. 52 (livro 56, folha 27 esq): certa; risquinho do scan
+- p. 53 (livro 57, folha 27 dir): certa
+- p. 54 (livro 58, folha 28 esq): certa (faixas)
+- p. 55 (livro 59, folha 28 dir): certa; riscos de caneta do leitor na margem, já no scan
+- p. 56 (livro 60, folha 29 esq): certa; riscos de caneta do leitor, já no scan (faixas)
+- p. 57 (livro 61, folha 29 dir): certa; riscos de caneta do leitor, já no scan (faixas)
+- p. 58 (livro 62, folha 30 esq): certa (faixas)
+- p. 59 (livro 63, folha 30 dir): certa (faixas)
+- p. 60 (livro 64, folha 31 esq): certa; pinta do scan (faixas)
+- p. 61 (livro 65, folha 31 dir): certa; nota do pé quase apagada já no scan, igual no PDF
+- p. 62 (livro 66, folha 32 esq): certa; pinta em cima de "sempre", já no scan
+- p. 63 (livro 67, folha 32 dir): certa
+- p. 64 (livro 68, folha 33 esq): em branco; certa
+- p. 65 (livro 69, folha 33 dir): certa
+- p. 66 (livro 70, folha 34 esq): dividida à mão: esquema, chaves e texto inteiros (faixas)
+- p. 67 (livro 71, folha 34 dir): dividida à mão: inteira
+- p. 68 (livro 72, folha 35 esq): certa
+- p. 69 (livro 73, folha 35 dir): certa; quadro inteiro
+- p. 70 (livro 74, folha 36 esq): certa; quadro inteiro (faixas)
+- p. 71 (livro 75, folha 36 dir): certa (faixas)
+- p. 72 (livro 76, folha 37 esq): certa (faixas)
+- p. 73 (livro 77, folha 37 dir): certa; última linha quase apagada já no scan, igual no PDF (faixas)
+- p. 74 (livro 78, folha 38 esq): certa; risquinho do scan
+- p. 75 (livro 79, folha 38 dir): certa (faixas)
+- p. 76 (livro 80, folha 39 esq): certa; três últimas linhas falhadas já no scan, iguais no PDF (faixas)
+- p. 77 (livro 81, folha 39 dir): certa; escrita em pé ao lado da chave inteira (faixas)
+- p. 78 (livro 82, folha 40 esq): certa (faixas)
+- p. 79 (livro 83, folha 40 dir): certa
+- p. 80 (livro 84, folha 41 esq): certa; pintas do scan (faixas)
+- p. 81 (livro 85, folha 41 dir): certa (faixas)
+- p. 82 (livro 86, folha 42 esq): certa; chaves inteiras
+- p. 83 (livro 87, folha 42 dir): certa (faixas)
+- p. 84 (livro 88, folha 43 esq): dividida à mão: inteira, com a nota do pé
+- p. 85 (livro 89, folha 43 dir): dividida à mão: chave comprida e letras inteiras (faixas)
+- p. 86 (livro 90, folha 44 esq): certa (faixas)
+- p. 87 (livro 91, folha 44 dir): certa; pintas e risco de caneta do scan (faixas)
+- p. 88 (livro 92, folha 45 esq): certa (faixas)
+- p. 89 (livro 93, folha 45 dir): certa (faixas)
+- p. 90 (livro 94, folha 46 esq): certa (faixas)
+- p. 91 (livro 95, folha 46 dir): certa
+- p. 92 (livro 96, folha 47 esq): em branco; certa
+- p. 93 (livro 97, folha 47 dir): certa (título de parte)
+- p. 94 (livro 98, folha 48 esq): em branco; certa
+- p. 95 (livro 99, folha 48 dir): certa
+- p. 96 (livro 100, folha 49 esq): certa
+- p. 97 (livro 101, folha 49 dir): certa; carimbo e escrita da biblioteca não cobrem texto e saem inteiros (faixas)
+- p. 98 (livro 102, folha 50 esq): certa (faixas)
+- p. 99 (livro 103, folha 50 dir): certa (faixas)
+- p. 100 (livro 104, folha 51 esq): certa (faixas)
