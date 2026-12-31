@@ -144,7 +144,8 @@ Não se aplica: nada do processamento mudou.
 
 ## Commit
 
-Item 1: o último é `968dffa8`. Item 2: `968dffa8`. O último commit deste ramo é o do item 3.
+Item 1: o último é `968dffa8`. Itens 2 e 3: `a0613039`. O commit só do item 2 falhou (o git recusou o PDF das notas), e as notas entraram junto com
+o relatório. O último commit deste ramo é o deste acerto, com o nome do item 2.
 
 ## As páginas, uma linha cada
 
