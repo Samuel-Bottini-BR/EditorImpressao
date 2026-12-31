@@ -19,7 +19,7 @@ def terminou():
             vistas.add(titulo)
             escreva("caixa depois do Rodar:", type(r).__name__, titulo)
         # pelo título, e não pelo id do objeto: o id se repete quando uma caixa fecha e outra abre (Teoria do conhecimento, 26/12)
-        pular = [b for b in r.findChildren(QAbstractButton) if b.text().startswith("Pular a")]
+        pular = [b for b in r.findChildren(QAbstractButton) if b.text().startswith("Pular ")]   # "Pular as N" ou, com uma só, "Pular esta" (30/12)
         if titulo == "Páginas mexidas à mão" and pular:
             escreva("respondi:", pular[0].text())
             pular[0].click()

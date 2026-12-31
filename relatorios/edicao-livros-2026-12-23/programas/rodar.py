@@ -34,6 +34,7 @@ Seguro mudar: os limites de tempo. Arriscado: fazer o `processar` continuar sozi
 
 from __future__ import annotations
 
+import ctypes
 import json
 import subprocess
 import sys
@@ -41,7 +42,7 @@ import time
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-from lugares import LIVROS, MAPAS, PDFS, PEDIDOS, RASCUNHO  # noqa: E402
+from lugares import DADOS, LIVROS, MAPAS, PDFS, PEDIDOS, RASCUNHO  # noqa: E402
 P = AQUI / "pedidos"
 
 
@@ -62,6 +63,42 @@ def pedido(fonte: str | Path, limite: float = 600, nome: str | None = None) -> t
             return True, saida.read_text(encoding="utf-8")
         time.sleep(0.3)
     return False, (andando.read_text(encoding="utf-8") if andando.exists() else "")
+
+
+def memoria_livre() -> int:
+    """Memória livre do computador, em MB (GlobalMemoryStatusEx do Windows, o mesmo número do Gerenciador de Tarefas)."""
+    class Estado(ctypes.Structure):
+        _fields_ = [("tamanho", ctypes.c_ulong), ("uso", ctypes.c_ulong)] + [
+            (n, ctypes.c_ulonglong) for n in ("total", "livre", "tf", "lf", "tv", "lv", "x")]
+    e = Estado()
+    e.tamanho = ctypes.sizeof(e)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(e)):
+        raise ctypes.WinError()
+    return int(e.livre // 2**20)
+
+
+def comecar_rodada(minimo: int = 3072, limite: float = 1500) -> tuple[int, int]:
+    """Antes do Automático ou de um livro inteiro (recado da gerente, 30/12): espera haver 3 GB livres, porque uma
+    ferramenta que falha por falta de memória deixa a página sair sem ela, sem aviso na tela. Para se não houver em
+    `limite` segundos; não fecha nada de ninguém. Devolve o tamanho do erros.log e a memória, para o `acabar_rodada`."""
+    fim = time.time() + limite
+    while memoria_livre() < minimo:
+        if time.time() > fim:
+            raise SystemExit(f"PAREI: só {memoria_livre()} MB livres depois de {limite:.0f} s; não comecei a rodada")
+        time.sleep(10)
+    log = DADOS / "EditorImpressao" / "erros.log"
+    print(f"--- memória livre ao começar: {memoria_livre()} MB")
+    return (log.stat().st_size if log.exists() else 0), memoria_livre()
+
+
+def acabar_rodada(antes: tuple[int, int]) -> bool:
+    """Depois da rodada: mostra o que apareceu de novo no erros.log da minha pasta de dados. Com falha, a rodada se refaz."""
+    log = DADOS / "EditorImpressao" / "erros.log"
+    texto = log.read_bytes() if log.exists() else b""
+    novo = texto[antes[0]:] if len(texto) >= antes[0] else texto      # o programa recomeça o arquivo depois de 1 MB
+    print(f"--- memória livre ao acabar: {memoria_livre()} MB; erros.log:", "nada novo" if not novo.strip() else
+          "FALHA NA RODADA (refazer)\n" + novo.decode("utf-8", "replace")[-3000:])
+    return not novo.strip()
 
 
 def guarda(**kv) -> None:
@@ -104,9 +141,10 @@ def cmd_auto(nome: str, etapas: str, *opcoes: str) -> int:
     if "--borda" in opcoes:
         guarda(borda_fazer="ortar")
         mostrar("b06 (borda preta, cortar fora)", pedido(P / "b06_borda_cortar.py", 60))
+    antes = comecar_rodada()
     r = pedido(P / "b02_rodar.py", 1800)
     mostrar("b02 (Rodar)", r)
-    return 0 if r[0] else 2
+    return 0 if acabar_rodada(antes) and r[0] else 2
 
 
 def cmd_avisos() -> int:
@@ -296,6 +334,7 @@ def cmd_continuar(nome: str, variante: str) -> int:
     # O p31 abre a janela de pasta e fica parado nela; o p32 responde. Os pedidos que chegam enquanto o p31 está parado
     # rodam POR CIMA dele: um pedido longo ali (o p33) não deixa o p31 voltar (aprendido em 24/12: o p33 esperou 200 s
     # por cima do p31 e a janela Confirmar não andava). Por isso espero o p31 TERMINAR antes de mandar o p33.
+    antes = comecar_rodada()
     PEDIDOS_ANTES = set(PEDIDOS.glob("*-p31_confirmar.py"))
     mostrar("p31 (Confirmar: pasta, nome, Processar)", pedido(P / "p31_confirmar.py", 5))
     arq31 = sorted(set(PEDIDOS.glob("*-p31_confirmar.py")) - PEDIDOS_ANTES)[-1]
@@ -313,9 +352,10 @@ def cmd_continuar(nome: str, variante: str) -> int:
         return 2
     r = pedido(P / "p33_esperar_pdf.py", 7200)
     mostrar("p33 (esperar o PDF)", r)
+    limpo = acabar_rodada(antes)
     mapa = (P / "m_mapa.py").read_text(encoding="utf-8").replace("GUARDA['nome']", "GUARDA['nome'] + '-' + GUARDA['variante']")
     mostrar("m_mapa", pedido(mapa, 120, "m_mapa"))
-    return 0 if destino.exists() else 2
+    return 0 if destino.exists() and limpo else 2
 
 
 def cmd_comecar(arquivo: str, nome: str, *opcoes: str) -> int:
