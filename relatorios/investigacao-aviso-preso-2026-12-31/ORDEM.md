@@ -74,20 +74,38 @@ Nada muda no programa. Ele recebe o relatório `aviso-preso`, curto: o que acont
 - **Esforço:** alto
 
 ## Decisões
-- D-1207
-- D-1188
-- D-1193
-- D-1041
-- D-605
-- D-767
-- D-1017
+- D-1207: Chat 31/12, à pergunta "Você aprova um agente procurar por que esse aviso ficou preso na tela, sem mudar nada no programa?" (na rodada do GitHub, o aviso do "Ver de perto", com o "comparar" ligado, não saiu depois do "Tentar de novo"): "aprovo, e quero saber sobre as edições dos livros e saber o que está sendo feito agora"
+- D-1188: Chat 30/12, sobre a ferramenta que dá erro numa página: "nessa questão de ficar tentando de novo, eu não acho, ele devia continuar girando a bolinha até dar certo ou dar um aviso, porque se não o erro vai acontecer e ninguem vai ver, simples, vai ser invisivel." · "no caso aquela função que não deu certo né, mas as outras coisas que já tinham sido feitas e deram certo continuam aparecendo?" · "acho que um aviso na tela mesmo" · "não, ele mostra um botão para tentar de novo e deveria dizer o porque deu errado né" · à pergunta sobre a hora de gerar o PDF com página ainda com erro (sugestão: avisar e deixar escolher se gera): "2- avisar" · à pergunta "Você quer que valha para todas as ferramentas?": "Sim, pode valer para todas as ferramentas"
+- D-1193: Chat 30/12, às duas perguntas do agente do conserto do motor (ordem `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-2.md`, item 1, `25074b6a`). "O aviso fica em cima da página ou na faixa de baixo?" (1: em cima da página, sugestão; 2: na faixa de baixo), com a foto `conserto/aviso-resumo.png`: "1" · "Se o filtro falhar numa página na hora do PDF, o programa para e avisa, ou gera assim mesmo?" (1: parar e avisar, como hoje, sugestão; 2: gerar assim mesmo): "1"
+- D-1041: Chat 11/12 (21:38–21:50 UTC), depois de "Isso ai não é um problema grave, acredito que tem problemas bem mais graves, como o do preview não acompanhar o resultado final do pdf." · "acredito que não esteja consertado ainda, esse conserto não funcionou, rodei recentemente e o preview não respeita nem as mudanças quando estamos lá no automatico e nem quando aplicamos as mudanças nas pagina, isso é pontualmente em alguns lugares" · "eu já mandei varios casos sobre essa questão é só consultar a base de dados." e, à pergunta "Posso montar essa investigação para você aprovar?": "faça você mesmo a investigação"
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-767: Chat, na etapa 5, depois dos 7 defeitos achados no Windows de verdade (a gerente explicou que os testes automáticos trocam as peças do Windows por peças de mentira): "não faça mais nada escodindo ou de mentira" · logo depois: "não quero fazer consertos quero que funcione" · e: "quero que faça as coisas certas e sem bugs ou erros, deveria ter pensado nesses erros na hora de montar a estrutura do atualizador e testes a distancias"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - O aviso em cima da página, com o porquê e o botão, igual em todas as janelas (D-1188, D-1193); as três tentativas; a falta de memória, uma página de cada vez.
 - Todos os testes de `tests/`: nenhum muda (D-605).
 
 ## Erros possíveis deste serviço
-a preencher pelo montar
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`, `CLAUDE.md` e `memoria/INDICE.md`
