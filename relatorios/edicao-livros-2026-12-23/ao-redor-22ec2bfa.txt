@@ -1,0 +1,195 @@
+# Testes afetados e o que está ao redor
+
+Versão: 22ec2bfa7f0623974bb4f37e1eacac9c36073c83 (partida fc49bae2f27cd4f636ed42dc9b9e1f7c4abdc9f3)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/edicao-livros-2026-12-23/ONDE-PAREI.md
+- relatorios/edicao-livros-2026-12-23/diario.html
+- relatorios/edicao-livros-2026-12-23/diario.md
+- relatorios/edicao-livros-2026-12-23/edicao.html
+- relatorios/edicao-livros-2026-12-23/edicao.md
+- relatorios/edicao-livros-2026-12-23/notas-para-a-skill.html
+- relatorios/edicao-livros-2026-12-23/notas-para-a-skill.md
+- relatorios/edicao-livros-2026-12-23/prints/convite-divisao-errada.png
+- relatorios/edicao-livros-2026-12-23/prints/convite-folhas-repetidas.png
+- relatorios/edicao-livros-2026-12-23/prints/defeito-borda-preta-come-fim-da-linha.png
+- relatorios/edicao-livros-2026-12-23/prints/defeito-corte-come-fim-da-linha.png
+- relatorios/edicao-livros-2026-12-23/prints/defeito-corte-de-sempre-come-o-texto.png
+- relatorios/edicao-livros-2026-12-23/prints/defeito-preto-cobre-palavras.png
+- relatorios/edicao-livros-2026-12-23/prints/historia-cultura-1-folhas-repetidas.png
+- relatorios/edicao-livros-2026-12-23/prints/historia-cultura-2-folhas-repetidas.png
+- relatorios/edicao-livros-2026-12-23/prints/historia-cultura-3-folhas-repetidas.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-convite-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-convite-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-convite-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-1-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-1-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-1-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-2-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-2-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-2-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-3-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-3-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-3-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pitagoras-tamanho-igual-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pitagoras-tamanho-igual-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pitagoras-tamanho-igual-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pitagoras-tamanho-igual-4.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pitagoras-tamanho-igual-5.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pitagoras-tamanho-igual-6.png
+- relatorios/edicao-livros-2026-12-23/prints/letra-dos-quatro-gravados.png
+- relatorios/edicao-livros-2026-12-23/prints/ontologia-folhas-repetidas.png
+- relatorios/edicao-livros-2026-12-23/prints/ontologia-letra-pergunta-1.png
+- relatorios/edicao-livros-2026-12-23/prints/ontologia-letra-pergunta-2.png
+- relatorios/edicao-livros-2026-12-23/prints/ontologia-letra-pergunta-3.png
+- relatorios/edicao-livros-2026-12-23/prints/ontologia-mancha-igualar-a-luz.png
+- relatorios/edicao-livros-2026-12-23/prints/pitagoras-corte-come-linhas.png
+- relatorios/edicao-livros-2026-12-23/prints/pitagoras-letra-pergunta-1.png
+- relatorios/edicao-livros-2026-12-23/prints/pitagoras-letra-pergunta-2.png
+- relatorios/edicao-livros-2026-12-23/prints/pitagoras-letra-pergunta-3.png
+- relatorios/edicao-livros-2026-12-23/programas/alvo_em_branco.py
+- relatorios/edicao-livros-2026-12-23/programas/alvos_em_folhas.py
+- relatorios/edicao-livros-2026-12-23/programas/borroes.py
+- relatorios/edicao-livros-2026-12-23/programas/casos.py
+- relatorios/edicao-livros-2026-12-23/programas/escolher_forca.py
+- relatorios/edicao-livros-2026-12-23/programas/fotos_para_cortar.py
+- relatorios/edicao-livros-2026-12-23/programas/grade_da_tela.py
+- relatorios/edicao-livros-2026-12-23/programas/jeitos.py
+- relatorios/edicao-livros-2026-12-23/programas/legib/convite-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/convite-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/convite-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/convite.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-1-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-1-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-1-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-2-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-2-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-2-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-3-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-3-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-3-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/historia-cultura-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual-4.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual-5.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual-6.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pitagoras-tamanho-igual.json
+- relatorios/edicao-livros-2026-12-23/programas/linha_da_divisao.py
+- relatorios/edicao-livros-2026-12-23/programas/medir_final.sh
+- relatorios/edicao-livros-2026-12-23/programas/nivelar_pela_foto.py
+- relatorios/edicao-livros-2026-12-23/programas/pares_para_justo.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b01_automatico.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b02_rodar.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b06_borda_cortar.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b07_luz.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/p43_fotos_cortar.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/p44_arrastar_alvos.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_beiradas.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_cinza_e_luz.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_desenhar_forcas.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_desenhar_jeitos.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_filtro_todas.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_jeito_na_pagina.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_livro_inteiro.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_livros.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_marcacao_em_todas.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_marcar_letra.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_medir_receitas.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_mover.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_quem_manda.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_visitar.py
+- relatorios/edicao-livros-2026-12-23/programas/pior_pedaco.py
+- relatorios/edicao-livros-2026-12-23/programas/print_divisao.py
+- relatorios/edicao-livros-2026-12-23/programas/print_paginas_inteiras.py
+- relatorios/edicao-livros-2026-12-23/programas/print_recortes.py
+- relatorios/edicao-livros-2026-12-23/programas/print_repetidas.py
+- relatorios/edicao-livros-2026-12-23/programas/processar_e_medir.sh
+- relatorios/edicao-livros-2026-12-23/programas/reabrir_alvo.py
+- relatorios/edicao-livros-2026-12-23/programas/retomar_variantes.py
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py
+- relatorios/edicao-livros-2026-12-23/programas/tamanho_declarado.py
+- relatorios/edicao-livros-2026-12-23/programas/texto_na_tela.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/edicao-livros-2026-12-23/programas/borroes.py::(no corpo do arquivo, linha 31)
+- relatorios/edicao-livros-2026-12-23/programas/escolher_forca.py::(no corpo do arquivo, linha 47)
+- relatorios/edicao-livros-2026-12-23/programas/escolher_forca.py::pagina
+- relatorios/edicao-livros-2026-12-23/programas/linha_da_divisao.py::(no corpo do arquivo, linha 87)
+- relatorios/edicao-livros-2026-12-23/programas/linha_da_divisao.py::main
+- relatorios/edicao-livros-2026-12-23/programas/nivelar_pela_foto.py::(no corpo do arquivo, linha 31)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b02_rodar.py::(no corpo do arquivo, linha 36)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b02_rodar.py::(no corpo do arquivo, linha 39)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_medir_receitas.py::(no corpo do arquivo, linha 22)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_medir_receitas.py::(no corpo do arquivo, linha 32)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_medir_receitas.py::(no corpo do arquivo, linha 35)
+- relatorios/edicao-livros-2026-12-23/programas/pior_pedaco.py::(no corpo do arquivo, linha 11)
+- relatorios/edicao-livros-2026-12-23/programas/pior_pedaco.py::(no corpo do arquivo, linha 12)
+- relatorios/edicao-livros-2026-12-23/programas/pior_pedaco.py::(no corpo do arquivo, linha 20)
+- relatorios/edicao-livros-2026-12-23/programas/print_recortes.py::(no corpo do arquivo, linha 31)
+- relatorios/edicao-livros-2026-12-23/programas/print_recortes.py::(no corpo do arquivo, linha 39)
+- relatorios/edicao-livros-2026-12-23/programas/print_recortes.py::(no corpo do arquivo, linha 46)
+- relatorios/edicao-livros-2026-12-23/programas/print_recortes.py::(no corpo do arquivo, linha 47)
+- relatorios/edicao-livros-2026-12-23/programas/print_repetidas.py::(no corpo do arquivo, linha 56)
+- relatorios/edicao-livros-2026-12-23/programas/print_repetidas.py::main
+- relatorios/edicao-livros-2026-12-23/programas/retomar_variantes.py::(no corpo do arquivo, linha 12)
+- relatorios/edicao-livros-2026-12-23/programas/retomar_variantes.py::(no corpo do arquivo, linha 18)
+- relatorios/edicao-livros-2026-12-23/programas/retomar_variantes.py::(no corpo do arquivo, linha 19)
+- relatorios/edicao-livros-2026-12-23/programas/retomar_variantes.py::(no corpo do arquivo, linha 21)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::(no corpo do arquivo, linha 426)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_comecar
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_variantes
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::main
+- relatorios/edicao-livros-2026-12-23/programas/texto_na_tela.py::(no corpo do arquivo, linha 67)
+- relatorios/edicao-livros-2026-12-23/programas/texto_na_tela.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- conferencia.py::obter (erros.log)
+- conferencia.py::processar_pelo_programa (erros.log)
+- pasta_de_dados_dos_scripts.py::limpar_ao_terminar (erros.log)
+- registro.py::caminho_do_log (erros.log)
+- registro.py::registrar_erro (erros.log)
+- regras_dos_agentes/catalogo.py::contar (erros.log)
+- regras_dos_agentes/montar_pacote.py::escolher_regras (erros.log)
+- regras_dos_agentes/montar_pacote.py::montar (erros.log)
+- relatorios/automatico-mexidas-2026-11-09/gravar_relatorio.py::log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador-2/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/pedaco-em-original-2026-10-05/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/calc_justo.py::main (alvos.json)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::acabar_rodada (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_alvos (alvos.json)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_arrastar (alvos.json)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_comecar (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_continuar (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_variantes (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::comecar_rodada (erros.log)
+- relatorios/prints-telas-2026-10-02/scripts/piloto.py::erros_log (erros.log)
+- relatorios/prints-telas-2026-10-02/scripts/teste_menus.py::testar (erros.log)
+- teste_velocidade.py::executar (erros.log)
+- teste_velocidade.py::guardar_o_erros_log (erros.log)
+- teste_velocidade.py::main (erros.log)
+- teste_velocidade.py::medir_abrir (erros.log)
+- teste_velocidade.py::medir_processar (erros.log)
+- teste_velocidade.py::medir_trocas (erros.log)
+- teste_velocidade.py::rodar_medicao (erros.log)
+- teste_velocidade.py::rodar_uma_rodada (erros.log)
+- tests/test_antigo_aberto_vira_pronto.py::test_antigo_aberto_mostra_ficou_pronto_com_o_2 (erros.log)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_as_secoes_do_claude_md_citadas_pelo_catalogo_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_d809_d810_d812_as_regras_novas_vao_aos_trabalhos_certos (erros.log)
+- tests/test_conferencias_pacote.py::test_d810_a_regra_dos_tres_computadores_vai_tambem_ao_trabalho_do_windows_sem_teste (erros.log)
+- tests/test_conferencias_pacote.py::test_d813_o_acrescimo_a_regra_6_e_o_texto_do_livro_e_vai_em_todo_pacote (erros.log)
+- tests/test_conferencias_pacote.py::test_o_catalogo_e_coerente (erros.log)
+- tests/test_gravura_no_processamento.py::test_dll_ausente_vai_para_o_erros_log_e_para_a_tela_uma_vez (erros.log)
+- tests/test_pasta_de_dados_dos_scripts.py::test_ao_terminar_guarda_a_pasta_com_erros_log (erros.log)
+- tests/test_pasta_de_dados_dos_testes.py::test_um_erro_registrado_vai_para_o_log_de_mentira (erros.log)
+- tests/test_promessas.py::_nenhum_erro_escondido (erros.log)
+- tests/test_teste_velocidade.py::test_a_medicao_nao_grava_na_pasta_de_dados_de_verdade (erros.log)
