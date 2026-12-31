@@ -1,0 +1,11 @@
+{
+ "novo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/oratoria-conteudo-conserto.pdf",
+ "alvo": "D:/Livros para imprimir/Mário Ferreira dos Santos/Curso de oratória e retórica/Curso de oratória e retórica.pdf",
+ "ids": ["MFS-016"],
+ "trocar": [
+  ["Volume único (8ª edição, Logos)", "Volume único (9ª edição, julho de 1962, Logos)"],
+  ["folha de rosto, '2ª edição' com o carimbo de registro", "folha de rosto ('9ª edição'), ficha com o carimbo de registro"],
+  ["A borda escura do scanner e a sombra da lombada sobram como risco preto em 12 páginas: 1, 4, 5, 10, 11, 14, 15, 21, 160, 161, 167, 201 (nas p. 14 e 15, uma faixa preta embaixo, fora do texto); ficou, como nos livros de 150 pontos (decisão de 24/12 de deixar o risco).", "A borda escura do scanner e a sombra da lombada foram tiradas à mão em 31/12 (nas p. 4 e 5, que a lista de antes trazia, o que há é a anotação da biblioteca e o fio do título)."]
+ ],
+ "acrescentar": "ACERTADO À MÃO em 31/12/2026: saiu a primeira foto da folha que o scan repetia (as antigas p. 146 e 147, a foto ruim; o PDF passou de 221 para 219 páginas); a barra preta saiu das p. 1, 8, 10, 11, 14, 15, 16, 21, 158, 159, 165 e 199 (números de agora) e a sombra da dobra das p. 11, 16 e 158; na p. 199 o texto foi afastado da dobra; as páginas em branco 12, 90 e 110 ficaram do tamanho das outras. As outras páginas são iguais às de antes, ponto por ponto. O PDF de antes está em pdfs\\antes-do-conserto, na pasta fixa dos projetos."
+}

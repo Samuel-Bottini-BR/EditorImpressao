@@ -1,0 +1,62 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/oratoria.pdf",
+ "antes": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/antes-do-conserto/Curso de oratória e retórica.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/oratoria-conteudo-conserto.pdf",
+ "mapa": "saida_conserto/mapas/oratoria-conteudo-conserto.json",
+ "tiradas": [
+  146,
+  147
+ ],
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/oratoria-1-folha-repetida.png",
+ "titulo": "Curso de oratória: a folha repetida saiu",
+ "linha": "Páginas 146 a 149 do PDF de antes. O scan traz a mesma folha duas vezes; saiu a primeira foto, a ruim (146 e 147). O livro foi de 221 para 219 páginas.",
+ "paginas": [
+  146,
+  147,
+  148,
+  149
+ ],
+ "folhas": {
+  "146": [
+   74,
+   "esquerda"
+  ],
+  "147": [
+   74,
+   "direita"
+  ]
+ },
+ "circulos": {
+  "146": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ],
+  "147": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ]
+ },
+ "circulos_original": {
+  "146": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ],
+  "147": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ]
+ },
+ "frases": [
+  "a mesma folha, fotografada duas vezes; a primeira saiu apertada",
+  "as duas saíam no livro",
+  "fica só a foto boa"
+ ]
+}

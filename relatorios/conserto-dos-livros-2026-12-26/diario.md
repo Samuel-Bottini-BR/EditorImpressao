@@ -90,3 +90,13 @@
 - As 8 repetidas saíram e a página em branco 10 ficou do tamanho das outras. O fio ficou, como o Samuel decidiu.
 - Prova: 225 páginas; 224 iguais ponto por ponto; mudou só a em branco; todas com 16,3 x 23,2 cm. `erros.log` sem nada. PDF trocado; 1
   linha do registro e 1 das colunas acertadas (números de página).
+
+## Curso de oratória e retórica (31/12, 3h26 a 3h50)
+- Sem mudança: 221 páginas iguais às de hoje, ponto por ponto.
+- Saiu a primeira foto da folha repetida (p. 146 e 147, a ruim): 219 páginas. A barrinha da p. 147 saiu com ela.
+- Barra preta e sombra: corte à mão em 11 páginas (1, 8, 10, 11, 14, 15, 16, 21, 160, 161, 167). O carimbo da p. 1 e o texto ficaram.
+- A p. 201 manda na largura e na altura do livro: ficou no corte automático, com a barra coberta de branco ("pintar por cima"), e o texto foi
+  levado 11 mm para longe da dobra com a ferramenta Mover (1,2 para 2,3 cm).
+- Em branco menores (12, 90, 110): corte pequeno à mão no meio da folha.
+- Prova: 219 páginas; 204 iguais ponto por ponto; mudaram só as 15 da lista; todas com 15 x 22,3 cm. `erros.log` sem nada. PDF trocado; 1 linha
+  do registro e 1 das colunas acertadas, com a edição certa: **9ª edição, julho de 1962** (conferi nas p. 3 e 4; estava "8ª" e "2ª").

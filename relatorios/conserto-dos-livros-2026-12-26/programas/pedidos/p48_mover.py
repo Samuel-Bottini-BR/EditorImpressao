@@ -1,6 +1,6 @@
 # Página de outro tamanho, com a ferramenta Mover, como o Kaique (conserto dos livros, 31/12/2026): "tamanho da folha..." com o
 # tamanho das outras, "Tamanho do conteúdo" em %, e arrastar a página até o lugar. GUARDA["mover48"] = {página: {"folha": [cm, cm],
-# "escala": %, "anda": [mm para a direita, mm para baixo]}}. Só com a janela "tamanho da folha" aberta pelo próprio botão.
+# "escala": %, "anda": [mm para a direita, mm para baixo]}}. Sem "folha" (só empurrar o texto; dar "alt_mm", a altura da página), o tamanho não muda. Só com a janela "tamanho da folha" aberta pelo próprio botão.
 from PySide6.QtCore import QPoint, QTimer
 from PySide6.QtWidgets import QWidget, QPushButton
 from PySide6.QtTest import QTest
@@ -20,16 +20,18 @@ for n, a in GUARDA["mover48"].items():
             QTimer.singleShot(300, preencher); return
         d.campo_largura.setValue(unidades.de_cm(a["folha"][0], d.unidade)); d.campo_altura.setValue(unidades.de_cm(a["folha"][1], d.unidade))
         [b for b in d.findChildren(QPushButton) if b.text() == "OK"][0].click()
-    QTimer.singleShot(300, preencher)
-    [b for b in c.findChildren(QPushButton) if b.isVisible() and b.text() == "tamanho da folha..."][0].click()
-    esperar(3, lambda: False)
-    c.campo_tamanho_do_conteudo.setValue(int(a["escala"])); esperar(4, lambda: False)
+    if a.get("folha"):
+        QTimer.singleShot(300, preencher)
+        [b for b in c.findChildren(QPushButton) if b.isVisible() and b.text() == "tamanho da folha..."][0].click()
+        esperar(3, lambda: False)
+    if a.get("escala"):
+        c.campo_tamanho_do_conteudo.setValue(int(a["escala"])); esperar(4, lambda: False)
     vis = [w for w in J.findChildren(QWidget) if type(w).__name__ == "Visualizador" and w.isVisible()][0]
     dx, dy = a["anda"]
     if dx or dy:
         # pontos da tela por mm: pela área branca que o visualizador mostra
         r = vis._area                 # a área branca na tela (só leio)
-        k = r.height() / (a["folha"][1] * 10)
+        k = r.height() / (a["folha"][1] * 10 if a.get("folha") else a["alt_mm"])
         escreva("área na tela:", r, "k:", k)
         if k:
             m = vis.rect().center()

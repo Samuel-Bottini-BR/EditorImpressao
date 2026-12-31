@@ -1,0 +1,186 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/oratoria.pdf",
+ "antes": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/antes-do-conserto/Curso de oratória e retórica.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/oratoria-conteudo-conserto.pdf",
+ "mapa": "saida_conserto/mapas/oratoria-conteudo-conserto.json",
+ "tiradas": [
+  146,
+  147
+ ],
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/oratoria-2-barra-e-sombra.png",
+ "titulo": "Curso de oratória: saíram a barra preta e a sombra da dobra",
+ "linha": "Páginas 1, 11, 14, 160 e 201 do PDF de antes. Corte refeito à mão; na 201 a barra foi coberta de branco e o texto afastado da dobra (1,2 para 2,3 cm).",
+ "paginas": [
+  1,
+  11,
+  14,
+  160,
+  201
+ ],
+ "altura": 520,
+ "circulos": {
+  "1": [
+   0.05,
+   0.0,
+   0.97,
+   0.1
+  ],
+  "11": [
+   [
+    0.04,
+    0.02,
+    0.97,
+    0.08
+   ],
+   [
+    0.04,
+    0.1,
+    0.12,
+    0.99
+   ]
+  ],
+  "14": [
+   0.04,
+   0.9,
+   0.97,
+   0.98
+  ],
+  "160": [
+   [
+    0.5,
+    0.01,
+    0.97,
+    0.06
+   ],
+   [
+    0.88,
+    0.1,
+    0.97,
+    0.99
+   ]
+  ],
+  "201": [
+   [
+    0.2,
+    0.0,
+    0.97,
+    0.06
+   ],
+   [
+    0,
+    0.1,
+    0.062,
+    0.9
+   ]
+  ]
+ },
+ "circulos_agora": {
+  "1": [
+   0.05,
+   0.0,
+   0.97,
+   0.1
+  ],
+  "11": [
+   [
+    0.04,
+    0.02,
+    0.97,
+    0.08
+   ],
+   [
+    0.04,
+    0.1,
+    0.12,
+    0.99
+   ]
+  ],
+  "14": [
+   0.04,
+   0.9,
+   0.97,
+   0.98
+  ],
+  "160": [
+   [
+    0.5,
+    0.01,
+    0.97,
+    0.06
+   ],
+   [
+    0.88,
+    0.1,
+    0.97,
+    0.99
+   ]
+  ],
+  "201": [
+   [
+    0.2,
+    0.0,
+    0.97,
+    0.06
+   ],
+   [
+    0,
+    0.1,
+    0.135,
+    0.9
+   ]
+  ]
+ },
+ "circulos_original": {
+  "1": [
+   0,
+   0,
+   1,
+   0.05
+  ],
+  "11": [
+   [
+    0,
+    0,
+    1,
+    0.05
+   ],
+   [
+    0,
+    0.05,
+    0.06,
+    1
+   ]
+  ],
+  "14": [
+   0,
+   0.94,
+   1,
+   1
+  ],
+  "160": [
+   [
+    0.45,
+    0,
+    1,
+    0.03
+   ],
+   [
+    0.83,
+    0.03,
+    0.95,
+    1
+   ]
+  ],
+  "201": [
+   0.25,
+   0,
+   1,
+   0.04
+  ]
+ },
+ "frases": [
+  "a borda preta da folha e a sombra da dobra, na beirada",
+  "sobravam a barra e a sombra; na 201 o texto estava junto da dobra",
+  "saíram, sem tocar em nenhuma letra"
+ ]
+}
