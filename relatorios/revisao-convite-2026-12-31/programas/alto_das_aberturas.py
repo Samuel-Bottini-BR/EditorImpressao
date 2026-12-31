@@ -7,7 +7,7 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-ABERTURAS = [32, 43, 56, 75, 92, 119, 143, 160, 174, 190, 215, 230, 245, 253, 256]
+ABERTURAS = [24, 26, 29, 32, 38, 41, 43, 47, 49, 53, 55, 60, 61, 65, 71, 76, 79, 81, 83, 87, 95, 98, 99, 101, 105, 107, 113, 118, 121, 125, 131, 133, 138, 144, 149, 151, 154, 156, 159, 162, 165, 171, 175, 179, 183, 189, 193, 198, 203, 208]
 
 
 def primeira(o, e, n):

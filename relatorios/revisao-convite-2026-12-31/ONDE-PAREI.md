@@ -179,6 +179,7 @@ Cada uma aberta ao lado do original. "(faixas)" = a letra sai mais grossa em fai
 - p. 149 (livro 153, folha 76 dir): certa; pintas do scan
 - p. 150 (livro 154, folha 77 esq): certa (faixas)
 - p. 151 (livro 155, folha 77 dir): certa; pintas do scan (faixas)
+- p. 152 (livro 156, folha 78 esq): certa; pintas do scan (faixas)
 - p. 153 (livro 157, folha 78 dir): certa; pintas do scan no fim das linhas (faixas)
 - p. 154 (livro 158, folha 79 esq): certa; pintas do scan
 - p. 155 (livro 159, folha 79 dir): certa
