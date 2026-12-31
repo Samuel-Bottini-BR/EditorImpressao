@@ -162,7 +162,7 @@ Não se aplica: nada do processamento mudou.
 - Item 1: `b41d53aa` (começo), `36c5e251` (p. 1 a 50), `c961a048` (51 a 100), `f38d9549` (101 a 150), `3e92534d` (151 a 200), `dc780442` (201 a 247),
   `8d01c256` (os prints)
 - Item 2: `c2d9a476`
-- Item 3: `@ITEM3@`, e o commit seguinte, que só põe este número aqui
+- Item 3: `3fd4da70`, e o commit seguinte, que só põe este número aqui
 
 ## As páginas, uma linha cada
 
