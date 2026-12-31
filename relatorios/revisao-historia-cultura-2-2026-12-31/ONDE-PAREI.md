@@ -13,14 +13,15 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Item 1 pronto (31/12/2026, 11:46): 201 páginas olhadas e medidas, 9 prints. Falta: as notas (item 2) e o relatório (item 3).
+PRONTO PARA CONFERIR (31/12/2026, 11:47). As 201 páginas foram olhadas. São 3 erros: a folha de rosto torta (p. 3), a p. 97 mais baixa que a 96, e dez começos de
+capítulo mais altos (p. 9, 23, 33, 37, 67, 109, 119, 139, 165 e 183). A edição não perdeu nenhum texto. Tempo: das 11:19 às 11:47, pelo relógio do computador.
 
 ## Plano (copiado da ordem)
 
 1. [x] Olhar as 201 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
    de fora. Commit a cada 50 páginas.
 2. [x] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [ ] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+3. [x] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## Arquivos que vou mexer
 
@@ -50,7 +51,110 @@ Item 1 pronto (31/12/2026, 11:46): 201 páginas olhadas e medidas, 9 prints. Fal
 - O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um revisor por livro
   (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
 
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF: só li. O que o Kaique tem na mão ao imprimir este PDF: um livro legível, da página 5 à 205, numa folha de 14,5 x 20,2 cm (a do volume I
+tem 14,3 x 19,4); a folha de rosto torta (p. 3); a p. 97 com a última linha a 6 mm da beirada de baixo; dez começos de capítulo de 5 a 8 mm mais altos; a letra um pouco
+mais escura que no scan; os carimbos nas p. 3 e 97; e os defeitos do xerox (p. 11, 64, 65 e 195).
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. Só para explicar o que achei:
+
+- 1: o projeto guarda o giro de -1,375 grau na p. 3 e o aviso `contas_do_endireitar_discordam`, com `revisada: True` e `mexida_a_mao: ['cortar']`. Medido no título: 0,12 grau
+  no scan, 1,47 no PDF. O mesmo aviso está em outras onze (11, 22, 46, 47, 95, 108, 138, 163, 164, 180 e 201), que olhei e estão certas. Que o programa se guiou pelo carimbo é dedução.
+- 2: o cabeçalho da 97 fica 11,7 mm abaixo do da 96; no scan, 1,5 mm. Quem editou diz no diário que deixou o carimbo dentro do corte.
+- 3: quanto cada uma subiu em relação à ímpar seguinte, em mm: p. 9, 5,7; 23, 8,0; 33, 7,1; 37, 6,3; 67, 5,8; 109, 5,2; 119, 5,8; 139, 6,5; 165, 6,5; 183, 8,4. As cortadas à mão,
+  até 0,7 (a 115 dá 2,0 porque a vizinha dela, a 117, está 3 mm baixa). A 191 e a 197 não têm medida boa no scan; no PDF estão a 44,2 e 46,9 mm. O título alto fica a 35,6 a 38,3 mm
+  do alto; os certos, a 43,2 a 46,9. A causa (corte do branco do alto) é dedução pelas medidas; não refiz as páginas.
+- Letra mais escura: 66 páginas sem giro com 9% mais tinta, 121 giradas com 21% (o meio de cada grupo). A causa eu não sei.
+- Tamanho da folha: a largura vem da p. 3 (125,4 mm mais 20); sem ela, viria da 97 (136,8 no total). A altura vem da 97 (192,2 mm mais 10); sem ela, 193,3.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 201 páginas, cada uma ao lado da mesma página do scan; medi tamanho, lugar e altura do texto; comparei a linha da divisão com a dobra e os começos de capítulo entre
+si; conferi de novo as 52 de texto cortadas à mão e mais 22 com aviso de tinta de fora, com o que não chegou ao PDF em vermelho; conferi os 21 números do índice; medi a
+grossura da letra; conferi as folhas e as metades tiradas, a numeração e o fim do livro; achei as páginas que mandam no tamanho da folha; montei 9 prints; escrevi as notas e
+o relatório; comparei com o diário e o registro.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-historia-cultura-2-2026-12-31/erros.md`, `.html`, `.pdf` (11 páginas, abre)
+- `relatorios/revisao-historia-cultura-2-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (4 páginas, abre)
+- `relatorios/revisao-historia-cultura-2-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-historia-cultura-2-2026-12-31/prints/`: `erro-1-folha-de-rosto-torta.png`, `erro-2-pagina-97-mais-baixa.png`, `erro-3-aberturas-mais-altas.png`, `erro-3-as-dez.png`, `certo-cortadas-a-mao.png`, `certo-folhas-repetidas.png`, `certo-carimbos.png`, `do-scan-xerox.png`, `menor-letra-mais-escura.png`
+- `relatorios/revisao-historia-cultura-2-2026-12-31/programas/`: vieram do revisor do volume I, acertados para este livro. Novos: `anotacoes.py` (as notas), `prints_cultura_2.py`.
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1162: as 201 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: não sobrou risco comprido da dobra nem da beirada em nenhuma página.
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está aqui e nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: a edição não perdeu texto; prova em `prints/certo-cortadas-a-mao.png` e `prints/do-scan-xerox.png`.
+- D-1106: volume II de três; acaba na p. 200 (204), no último item do índice; a obra continua no volume III; as páginas 1 a 4 do livro não estão no scan.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro dos commits rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- imagem de olhar → `lado_a_lado.py`; tamanho → `medir_paginas.py`, `quem_manda_no_tamanho.py`; altura → `alto_das_aberturas.py`, `cabecalho.py`, `altura_dos_pares.py`, `deslocamento.py`
+- texto para o lado → `lugar_no_papel.py`, `efeito_da_edicao.py`; linha da divisão contra a dobra → `dobra_entre_textos.py`; letra → `engrossou.py`; giro → `faixa_e_giro.py`
+- tinta perdida → `perda_junto_do_texto.py`, `cortadas_a_mao.py`; repetidas → `paginas_repetidas.py`, `folhas_tiradas.py`; original inteiro → `contato_do_original.py`
+- as linhas de cada página → `linhas_das_paginas.py`; prints → `prints_cultura_2.py`; três formatos → `gravar.py`; PDF com o texto todo → `pdf_inteiro.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas e quem manda nele, o lugar e a altura do texto, a linha da divisão, a grossura da letra, o giro da p. 3, as repetidas, e os dois PDFs contra
+  os `.md` (nenhuma linha falta).
+- **Olho:** as 201 páginas (Abri 201 de 201), as de texto cortadas à mão outra vez (Abri 52 de 52), as com aviso de tinta de fora (Abri 22 de 22), as folhas repetidas (Abri 2 de 2
+  pares), as 103 folhas do original em miniatura, e os prints na pasta da entrega (Abri 9 de 9). Abri as folhas dos dois PDFs: todos os prints estão no do relatório.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- As 201 páginas foram abertas em cerca de 15 minutos, várias de cada vez; as medidas ajudaram a achar onde olhar de novo.
+- As 11 em branco olhei uma vez só, ao lado do scan: não há o que pintar de vermelho nelas.
+- Contei como erro de lugar a partir de 5 mm. A medida tem cerca de 1 mm de erro. A p. 196 está 7,2 mm para o lado, mas metade já vem do scan.
+- O erro 3 é pequeno (5 a 8 mm). Contei para seguir a mesma régua do volume I.
+- Não contei a folha maior como erro, para seguir o volume I. Quem confere pode achar que é, porque os volumes da mesma obra saem de tamanhos diferentes.
+- A letra mais escura eu vi e medi na tela; não imprimi.
+- O que quem editou disse já vinha resumido na ordem, e por isso não olhei as páginas sem saber disso. O registro inteiro e o diário só li no fim; a frase dos prints da p. 97 eu acertei depois disso, sem mudar a medida.
+- A trava recusou três comandos meus (conferência 29): um que citava a cópia do volume I, um com o `cd` para um caminho em variável, e um que citava a cópia de quem editou, num trecho inútil que sobrou no comando. Refiz os três sem isso; não gravei nada fora da minha cópia e do rascunho.
+- Não refiz o livro. Não tenho outro exemplar.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- A investigar: o Endireitar girou 1,4 grau uma folha de rosto que estava reta, com um carimbo torto ao lado (p. 3). O programa avisou que as contas não batiam, e girou assim mesmo.
+- Defeito já conhecido: começo de capítulo sobe, porque o corte tira o branco do alto (dez páginas aqui, oito no volume I).
+- A investigar: num scan já preto puro, a letra sai por igual mais escura, mais ainda nas páginas giradas (p. 140 e 141). Igual ao volume I.
+- Ideia para a edição: um tamanho de folha só para os volumes da mesma obra.
+
 ## Perguntas para o Samuel
+
+## Commit
+
+- `150d1419` começo; `609c7a3f` p. 1 a 50; `35b7ad3a` p. 51 a 100; `e8d9ae0c` p. 101 a 150; `c09e60c2` p. 151 a 201; `da895ee1` medidas e prints (item 1)
+- `eae61d46` as notas (item 2)
+- o do item 3 é o que traz este texto
 
 ## As páginas, uma linha cada
 
