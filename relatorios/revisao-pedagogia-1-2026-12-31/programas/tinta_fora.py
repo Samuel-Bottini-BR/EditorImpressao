@@ -5,7 +5,7 @@ import sys
 from nucleo import *
 
 
-def pinta(n):
+def pinta(n, rotulo=True):
     M, q = encaixe(n); a, c = foto(n)
     if M is None: return None
     e = cv2.warpAffine(editada(n), M, (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA, borderValue=255)
@@ -14,7 +14,8 @@ def pinta(n):
     k = cv2.connectedComponentsWithStats((t & ~tem).astype(np.uint8)); s = k[2]
     for i in range(1, k[0]):                                    # ponto solto do papel (ate 0,06 mm2) nao distrai
         if s[i][4] < 12: y, x = s[i][1], s[i][0]; r = k[1][y:y + s[i][3], x:x + s[i][2]] == i; o[y:y + s[i][3], x:x + s[i][2]][r] = (205, 205, 205)
-    cv2.putText(o, f"p. {n}", (40, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.8, (200, 60, 0), 4); return o
+    if rotulo: cv2.putText(o, f"p. {n}", (40, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.8, (200, 60, 0), 4)
+    return o
 
 
 if __name__ == "__main__":
