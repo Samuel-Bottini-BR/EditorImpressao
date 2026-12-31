@@ -13,7 +13,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Começado. Nenhuma página olhada ainda.
+Olhadas as páginas 1 a 50 (31/12/2026, 11:27). As anotações de cada uma estão em `programas/anotacoes.py`. Até aqui: a folha de rosto (p. 3) saiu torta, e as aberturas 9, 23, 33 e 37 estão mais altas que as cortadas à mão.
 
 ## Plano (copiado da ordem)
 
