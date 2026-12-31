@@ -9,10 +9,10 @@
 
 ## Situação
 
-Trabalhando: item 1, olhar as 209 páginas. Começo: 31/12/2026, 10:46.
+Trabalhando: item 1 feito (209 de 209 olhadas, medidas e prints). Agora o item 2. Começo: 31/12/2026, 10:46.
 
 ## O que foi feito
 
 - Programas dos revisores anteriores copiados e acertados para este livro; medidas feitas no rascunho `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\cultura1`.
 - A ligação página do PDF → folha do scan foi tirada do projeto guardado e bate nas 209.
-- Páginas 1 a 100 abertas uma por uma ao lado do scan; as notas de cada uma estão em `programas/anotacoes.py`. Nenhum texto perdido até aqui.
+- As 209 páginas abertas uma por uma ao lado do scan; as notas de cada uma estão em `programas/anotacoes.py`. Nenhum texto perdido até aqui.

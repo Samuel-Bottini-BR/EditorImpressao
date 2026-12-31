@@ -1,5 +1,5 @@
 """Quanto a abertura de cada capitulo ficou mais alta que a pagina de frente: a distancia, em pe, entre a primeira linha impressa das duas
-paginas do livro aberto, no scan e no PDF. O ponto da primeira linha e achado no PDF (primeira faixa com 2 ou mais letras) e levado ao scan
+paginas do livro aberto (aqui: a abertura e a impar seguinte, medidas a partir do alto do papel, onde a sombra da dobra comeca), no scan e no PDF. O ponto da primeira linha e achado no PDF (primeira faixa com 2 ou mais letras) e levado ao scan
 pelo encaixe do o_que_sumiu.py, para medir a MESMA linha nos dois. So le. Uso: python alto_das_aberturas.py <pasta com o.pdf e e.pdf>
 """
 import os, sys
@@ -7,7 +7,13 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-ABERTURAS = [24, 26, 29, 32, 38, 41, 43, 47, 49, 53, 55, 60, 61, 65, 71, 76, 79, 81, 83, 87, 95, 98, 99, 101, 105, 107, 113, 118, 121, 125, 131, 133, 138, 144, 149, 151, 154, 156, 159, 162, 165, 171, 175, 179, 183, 189, 193, 198, 203, 208]
+ABERTURAS = [9, 11, 17, 31, 41, 47, 59, 71, 79, 89, 99, 107, 113, 127, 139, 149, 157, 161, 177, 189]
+VIZINHA = 2   # neste livro oito aberturas ficam de frente para pagina em branco: comparo com o cabecalho da pagina impar seguinte
+
+
+def papel(o, n):
+    """O alto do papel no scan: onde a sombra preta da dobra comeca, em mm."""
+    g = cinza(o[onde(n)[0] - 1]); w = g.shape[1]; return float(np.where((g[:, int(w * .42):int(w * .62)] < 128).mean(1) > .015)[0][0]) * 25.4 / 150
 
 
 def primeira(o, e, n):
@@ -22,6 +28,6 @@ def primeira(o, e, n):
 if __name__ == "__main__":
     o, e = fitz.open(sys.argv[1] + "/o.pdf"), fitz.open(sys.argv[1] + "/e.pdf")
     for n in ABERTURAS:
-        v = n + 1 if n % 2 == 0 else n - 1
-        try: a, b = primeira(o, e, n), primeira(o, e, v); print(n, "PDF", a[0], "frente", v, b[0], "| no scan", round(a[1] - b[1], 1), "no PDF", round(a[0] - b[0], 1), "| subiu", round(a[1] - b[1] - a[0] + b[0], 1))
+        v = n + VIZINHA
+        try: a, b = primeira(o, e, n), primeira(o, e, v); pa, pb = papel(o, n), papel(o, v); a, b = (a[0], a[1] - pa), (b[0], b[1] - pb); print(n, "PDF", a[0], "vizinha", v, b[0], "| no scan", round(a[1] - b[1], 1), "no PDF", round(a[0] - b[0], 1), "| subiu", round(a[1] - b[1] - a[0] + b[0], 1))
         except Exception as x: print(n, "sem medida", repr(x))
