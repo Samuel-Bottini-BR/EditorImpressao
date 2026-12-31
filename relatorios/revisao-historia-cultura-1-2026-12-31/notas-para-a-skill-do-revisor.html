@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Filosofia e história da cultura, volume I</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Filosofia e história da cultura, volume I</h1>
+<p>Revisão de 31/12/2026 de "Filosofia e história da cultura", volume I de três (Mário Ferreira dos Santos, 1ª edição, março de 1962), 209 páginas.
+Grupo do livro: <strong>xerox em preto puro, 150 pontos por polegada, duas páginas por folha.</strong> A sombra da dobra é larga, forte e quase reta.
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (37 páginas à mão), Preto e branco e "Margens iguais". A edição não perdeu nenhum texto.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores,</strong> e copiei os dois PDFs e o projeto guardado para o rascunho.</li>
+<li><strong>Liguei cada página do PDF à folha do scan,</strong> pulando a metade da folha 1 e as folhas 7, 25 e 76. Conferi com o projeto e com o número impresso (PDF mais 4).</li>
+<li><strong>Medi antes de olhar:</strong> tamanho das páginas, altura e lado do texto, linha do Dividir contra a dobra, grossura da letra, e quem manda no tamanho da folha.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 209 e anotei as que tinham algo (<code>anotacoes.py</code>).</li>
+<li><strong>As 37 cortadas à mão outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>).</li>
+<li><strong>Índice (p. 7) número por número,</strong> com o scan ao lado.</li>
+<li><strong>Comparei os começos de capítulo entre si,</strong> não só com a página de frente (<code>alto_das_aberturas.py</code>). Foi assim que os oito apareceram.</li>
+<li><strong>Olhei as folhas tiradas ao lado das que ficaram</strong> (<code>folhas_tiradas.py</code>), e o original inteiro em miniatura, para ver se faltava página.</li>
+<li><strong>O diário e o registro inteiros ficaram para o fim,</strong> depois dos prints. O que quem editou disse já vinha resumido na ordem.</li>
+<li><strong>Montei 8 prints</strong> (<code>prints_cultura_1.py</code>) e abri todos na pasta da entrega.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 10:46 pelo relógio do computador; as 209 páginas olhadas às 11:06; os prints prontos às 11:13. A hora do fim está no ONDE-PAREI. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>alto_das_aberturas.py</code></strong> foi o que mais serviu: mede o título de cada começo de capítulo no scan e no PDF (p. 9 a 189).</li>
+<li><strong><code>engrossou.py</code></strong> mostrou outra coisa que em Convite: nenhuma faixa de linhas grossas, mas a página inteira mais escura, cerca de 10% sem giro (p. 172) e 20% com giro (p. 173).</li>
+<li><strong><code>dobra_entre_textos.py</code></strong> não achou nenhuma folha dividida fora da dobra: a maior distância foi de 4 milímetros.</li>
+<li><strong><code>quem_manda_no_tamanho.py</code></strong> apontou a folha de rosto, pelo carimbo (p. 3), na largura, e a p. 97 na altura. As em branco não mandaram.</li>
+<li><strong><code>deslocamento.py</code> e <code>efeito_da_edicao.py</code></strong> se enganam na p. 3 (tomam o carimbo por texto) e na p. 7 (não contam os números do índice).</li>
+<li><strong><code>branco_de_cima_e_do_pe.py</code></strong> não mede o pé do papel neste xerox: a sombra vai até a faixa preta de baixo.</li>
+<li><strong><code>pes_dos_cadernos.py</code></strong> sai com faixa preta no PDF, porque a folha é menor que o recorte. Serviu para ver que este livro não tem número de caderno no pé.</li>
+<li><strong><code>paginas_repetidas.py</code></strong> não achou nenhuma, nem os capítulos parecidos (p. 11 e 99): só acha imagem igual. Capítulo parecido, só lendo.</li>
+</ul>
+<div style="page-break-before: always"></div>
+
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Começo de capítulo mais alto só onde a página de frente está em branco</strong> (p. 9, 31, 47, 71, 107, 127, 149 e 177). Quem editou acertou os outros à mão, comparando com a de frente, e estes ficaram.</li>
+<li><strong>A letra por igual mais escura, sem faixas</strong> (p. 172 e 173). A causa eu não sei.</li>
+<li><strong>Dois capítulos do próprio livro quase com o mesmo texto</strong> (p. 11 e 99): são aulas taquigrafadas. As palavras mudam, e os dois estão no índice.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Página em branco menor que as outras</strong> (p. 8, 30, 70, 106, 126, 138, 148, 176 e 208).</li>
+<li><strong>Folha fotografada duas vezes</strong> (7, 25 e 76), duas delas com o papel dobrado na primeira foto.</li>
+<li><strong>O carimbo deixa a folha do livro maior</strong> (p. 3), aqui só 5 milímetros.</li>
+<li><strong>Uma pinta do vidro do scanner</strong> em quase todas as páginas ímpares, andando de lugar (p. 9, 31 e 127).</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> texto perdido; folha dividida fora da dobra; texto 5 milímetros ou mais para o lado por causa da edição; letra em faixas; título ou número sumido; risco comprido da dobra; pinta que empurra o texto.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> corta o branco do alto do começo de capítulo e põe o texto no meio da folha (p. 31 e 127).</li>
+<li><strong>O programa:</strong> dá às páginas em branco outro tamanho (p. 30 e 70).</li>
+<li><strong>Quem editou:</strong> nivelou só com a página de frente (p. 9 e 47).</li>
+<li><strong>Quem editou:</strong> o corte à mão tirou a coluna dos números do índice (p. 7); ele viu, consertou, e está certa.</li>
+<li><strong>Quem editou:</strong> escreveu "completo", sem dizer que as páginas 1 a 4 não estão no scan.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Compare os começos de capítulo uns com os outros,</strong> no livro inteiro. Os que têm página em branco de frente são os que escapam (p. 9, 31 e 47).</li>
+<li><strong>No print de altura, ponha um capítulo certo ao lado</strong> (p. 17). Sem ele, 2,9 centímetros não diz nada.</li>
+<li><strong>Página de índice cortada à mão: confira os números um por um</strong> (p. 7).</li>
+<li><strong>Capítulo que parece repetido: leia as primeiras linhas dos dois e procure no índice</strong> antes de chamar de folha trocada (p. 11 e 99).</li>
+<li><strong>Diga de que numeração é a página do carimbo.</strong> A 97 é do PDF; no livro é a 101.</li>
+<li><strong>Rode <code>engrossou.py</code> e olhe duas coisas:</strong> faixas dentro da página, e a página inteira contra a de frente (p. 172 e 173).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> O volume, sim: "A Tensão Cultural" é o último item do índice (p. 207). A obra segue nos volumes II e III.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Nivelar todo começo de capítulo pelo mesmo lugar do título, e não pela página de frente (p. 9, 31, 47, 71, 107, 127, 149 e 177).</li>
+<li>Cortar à mão as páginas em branco, do tamanho de uma página de texto, antes de tudo. Quem editou já chegou a isso no volume II.</li>
+<li>No corte à mão de índice, ampliar também o lado direito (p. 7). Quem editou já anotou isso.</li>
+<li>No registro, dizer quando as primeiras páginas do livro não estão no scan.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linhas MFS-038 e MFS-039), o diário de quem editou e uma cópia do projeto guardado.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 11:14</p>
+</body>
+</html>
