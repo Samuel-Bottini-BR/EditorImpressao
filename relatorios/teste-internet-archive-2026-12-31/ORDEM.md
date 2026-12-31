@@ -95,12 +95,12 @@ Nada muda no programa. Ele recebe as fotos lado a lado e a resposta de três per
 - **Tipo de serviço:** investigacao
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\teste-internet-archive`
 - **Ramo:** `teste-internet-archive-2026-12-31`
-- **Commit de partida:** `88969edd`
+- **Commit de partida:** `5935f2b2`
 - **Modelo:** Opus 5.5
 - **Esforço:** alto
 
 ## Decisões
-- D-1202
+- D-1202: Chat 31/12, depois de "o tirar fundo que temos, não tira fundo, ele só separa arquivos que já passaram pelo processo de separar o fundo do que está escrito.", à pergunta "Você aprova o teste da ferramenta do Internet Archive, fora do programa, com as 14 páginas?": "sim às duas, só na segunda, precisa garantir que vai usar livros que já não estavam com fundo separado né."
 - D-1201: Chat 31/12: "Tem como a gente trazer a ferramenta do internet archive, testar ela, e depois adicionar no programa?" · "sem interferir nos consertos que estamos fazendo separado" · "como poderiamos usar integralmente o programa deles?" · "porque afetaria os nossos filtros se vai ser uma função fora  a parte dos filtros?" · à pergunta "Quer que eu escreva o pedido desse teste, usando o programa deles inteiro, para você aprovar?": "sim, pode escrever o pedido do teste"
 - D-1044: Chat 12/12, depois de a gerente explicar que a prévia passa o filtro na página diminuída e o PDF na página real, e que o "Melhorar" tem duas limpezas que não aparecem como opção: "o preview tem que ser igual ao resultado final" · sobre o Internet Archive: "você pode simplismente apagar o papel amarelado atras e ficar só com as letras e o fundo branco" · "é são duas coisas" · "nós lemos o codigo e fizemos diferente deles sendo que minha ordem tinha sido fazer igual?" e, à pergunta "Posso registrar assim, como decisão sua: 'fazer igual ao Internet Archive e apagar o papel de trás'?": "tá vamos resolver primeiramente a questão do motor e das coisas aparecer preview"
 - D-1199: Chat 31/12, vendo a foto das 30 páginas borradas do Dicionário de pedagogia, volume I: "a letra está muito mais letivel no antes" · "você testou mais de um tipo de preto e branco?" · "pode colocar isso como aprendizado da skil, o texto nunca pode sair menos legivel do que era antes de passar pela edição."
