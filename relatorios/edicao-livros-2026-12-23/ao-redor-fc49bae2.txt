@@ -1,0 +1,137 @@
+# Testes afetados e o que está ao redor
+
+Versão: fc49bae2f27cd4f636ed42dc9b9e1f7c4abdc9f3 (partida 4ce698d98eb0a1913be8535381f348335a1b9f7f)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/edicao-livros-2026-12-23/ONDE-PAREI.md
+- relatorios/edicao-livros-2026-12-23/diario.html
+- relatorios/edicao-livros-2026-12-23/diario.md
+- relatorios/edicao-livros-2026-12-23/edicao.html
+- relatorios/edicao-livros-2026-12-23/edicao.md
+- relatorios/edicao-livros-2026-12-23/notas-para-a-skill.html
+- relatorios/edicao-livros-2026-12-23/notas-para-a-skill.md
+- relatorios/edicao-livros-2026-12-23/prints/dados-2-um-livro-so.png
+- relatorios/edicao-livros-2026-12-23/prints/defeito-opera-corte-de-sempre-numero.png
+- relatorios/edicao-livros-2026-12-23/prints/defeito-pedagogia-endireitar.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-4.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-5.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-6.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-4.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-5.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-opera-parva-6.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-1.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-2.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-3.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-4.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-5.png
+- relatorios/edicao-livros-2026-12-23/prints/legibilidade-pedagogia-6.png
+- relatorios/edicao-livros-2026-12-23/prints/pedagogia-foto-quatro-jeitos.png
+- relatorios/edicao-livros-2026-12-23/prints/pergunta-3-resumo.png
+- relatorios/edicao-livros-2026-12-23/prints/pergunta-4-resumo.png
+- relatorios/edicao-livros-2026-12-23/programas/borrados.py
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao-4.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao-5.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao-6.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/cosmovisao.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/defeito-opera-numero.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva-1.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva-4.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva-5.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva-6.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/opera-parva.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pedagogia-2.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pedagogia-3.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pedagogia-4.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pedagogia-5.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pedagogia-6.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pedagogia.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pergunta-3-resumo.json
+- relatorios/edicao-livros-2026-12-23/programas/legib/pergunta-4-resumo.json
+- relatorios/edicao-livros-2026-12-23/programas/legibilidade.py
+- relatorios/edicao-livros-2026-12-23/programas/lugares.py
+- relatorios/edicao-livros-2026-12-23/programas/nada_mudou.py
+- relatorios/edicao-livros-2026-12-23/programas/pares.py
+- relatorios/edicao-livros-2026-12-23/programas/pe_das_paginas.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b02_rodar.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/p43_fotos_cortar.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_como_veio.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_contorno.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_desfazer_fundo.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_forca.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_gravura_cinza.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_limpeza.py
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/q_por_forca.py
+- relatorios/edicao-livros-2026-12-23/programas/pontos.py
+- relatorios/edicao-livros-2026-12-23/programas/revisores/rodar.sh
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/edicao-livros-2026-12-23/programas/legibilidade.py::(no corpo do arquivo, linha 110)
+- relatorios/edicao-livros-2026-12-23/programas/pares.py::(no corpo do arquivo, linha 38)
+- relatorios/edicao-livros-2026-12-23/programas/pares.py::(no corpo do arquivo, linha 40)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/b02_rodar.py::(no corpo do arquivo, linha 30)
+- relatorios/edicao-livros-2026-12-23/programas/pedidos/p43_fotos_cortar.py::<lambda>
+- relatorios/edicao-livros-2026-12-23/programas/pontos.py::(no corpo do arquivo, linha 49)
+- relatorios/edicao-livros-2026-12-23/programas/pontos.py::main
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::(no corpo do arquivo, linha 408)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::acabar_rodada
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_auto
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_comecar
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_continuar
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_variantes
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::comecar_rodada
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- conferencia.py::obter (erros.log)
+- conferencia.py::processar_pelo_programa (erros.log)
+- pasta_de_dados_dos_scripts.py::limpar_ao_terminar (erros.log)
+- registro.py::caminho_do_log (erros.log)
+- registro.py::registrar_erro (erros.log)
+- regras_dos_agentes/catalogo.py::contar (erros.log)
+- regras_dos_agentes/montar_pacote.py::escolher_regras (erros.log)
+- regras_dos_agentes/montar_pacote.py::montar (erros.log)
+- relatorios/automatico-mexidas-2026-11-09/gravar_relatorio.py::log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador-2/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/pedaco-em-original-2026-10-05/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_comecar (erros.log)
+- relatorios/edicao-livros-2026-12-23/programas/rodar.py::cmd_variantes (erros.log)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/legibilidade.py::main (casos.json)
+- relatorios/prints-telas-2026-10-02/scripts/piloto.py::erros_log (erros.log)
+- relatorios/prints-telas-2026-10-02/scripts/teste_menus.py::testar (erros.log)
+- teste_velocidade.py::executar (erros.log)
+- teste_velocidade.py::guardar_o_erros_log (erros.log)
+- teste_velocidade.py::main (erros.log)
+- teste_velocidade.py::medir_abrir (erros.log)
+- teste_velocidade.py::medir_processar (erros.log)
+- teste_velocidade.py::medir_trocas (erros.log)
+- teste_velocidade.py::rodar_medicao (erros.log)
+- teste_velocidade.py::rodar_uma_rodada (erros.log)
+- tests/test_antigo_aberto_vira_pronto.py::test_antigo_aberto_mostra_ficou_pronto_com_o_2 (erros.log)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_as_secoes_do_claude_md_citadas_pelo_catalogo_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_d809_d810_d812_as_regras_novas_vao_aos_trabalhos_certos (erros.log)
+- tests/test_conferencias_pacote.py::test_d810_a_regra_dos_tres_computadores_vai_tambem_ao_trabalho_do_windows_sem_teste (erros.log)
+- tests/test_conferencias_pacote.py::test_d813_o_acrescimo_a_regra_6_e_o_texto_do_livro_e_vai_em_todo_pacote (erros.log)
+- tests/test_conferencias_pacote.py::test_o_catalogo_e_coerente (erros.log)
+- tests/test_gravura_no_processamento.py::test_dll_ausente_vai_para_o_erros_log_e_para_a_tela_uma_vez (erros.log)
+- tests/test_pasta_de_dados_dos_scripts.py::test_ao_terminar_guarda_a_pasta_com_erros_log (erros.log)
+- tests/test_pasta_de_dados_dos_testes.py::test_um_erro_registrado_vai_para_o_log_de_mentira (erros.log)
+- tests/test_promessas.py::_nenhum_erro_escondido (erros.log)
+- tests/test_teste_velocidade.py::test_a_medicao_nao_grava_na_pasta_de_dados_de_verdade (erros.log)
