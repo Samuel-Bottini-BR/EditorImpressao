@@ -18,7 +18,8 @@ A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do 
 
 - [x] 1. A prova da D-1197 no PDF. Falha em `3afc803d`, passa aqui, e cada mudança de mentira a faz falhar (`conserto/prova_d1197_no_pdf.txt`).
 - [x] 2. Este arquivo e o relatório `conserto`, guardados antes da rodada.
-- [ ] 3. A rodada do GitHub e a entrega.
+- [ ] 3. A rodada do GitHub e a entrega. **PARADO em 31/12/2026:** a rodada 53020552556 não passou inteira (seção "Testes"), e a ordem manda
+  parar se um teste falhar, mesmo uma vez só. Não disparei outra, e não mexi no teste nem no programa.
 
 ## O plano da ordem conserto-3
 
@@ -390,7 +391,16 @@ com o aviso, ela não tenta sozinha.
 
 ## Testes
 
-- **A rodada desta ordem, com a prova nova: (o número entra aqui quando ela terminar).**
+- **A rodada desta ordem: 53020552556** (commit `05d8d98b`, com `-f partida=3afc803d`). **Não passou inteira.**
+  - No programa de agora, tudo passou: 7.650 passaram, nenhum falhou, 155 pulados. O porteiro e os botões (372 ações, 0 falhas) também.
+  - A prova nova passou no programa de agora e falhou no de antes, por uma conferência, como tem de ser.
+  - **O trabalho "Falha na partida" barrou**, por um teste da ordem conserto-2, que eu não mudei:
+    "ERRADO: tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha: passa na
+    partida: não prova o conserto". Os outros 25 falharam na partida, como tinham de falhar.
+  - Esse teste roda uma vez para cada ferramenta, e basta uma passar no programa de antes para barrar. O GitHub não diz qual foi.
+  - Na rodada anterior (53008152829), com o mesmo teste e o mesmo programa de antes, ele falhou como devia. Então o resultado dele no
+    programa de antes varia de uma rodada para outra. A causa não está provada. Pelo que li, sem rodar: o erro é posto só na primeira
+    chamada da ferramenta; se, no programa de antes, outro desenho da mesma página gasta essa primeira chamada, a página sai certa e o teste passa.
 - **A prova nova, `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`**, no PC, em cópias tiradas do git (`conserto/prova_d1197_no_pdf.txt`):
   - No programa de antes (`3afc803d`) falha: "no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1". No de agora, passa.
   - Com o aviso tirado, falha: "a página 1 saiu no PDF com o fundo e ficou sem o aviso (ou com mais de um): []".
@@ -582,6 +592,8 @@ mas pode haver um atraso pequeno. No PC, o Boécio inteiro, quatro vezes de cada
 - **O que se perde com a mudança dos dois testes (o Samuel sabe, D-1197):** nenhum teste cobre mais que a decisão "fica como veio", sem erro
   nenhum, é guardada (`core/pipeline._DECISOES_DO_FUNDO`). Se um dia ela deixar de ser guardada, o programa refaz a conta a cada prévia, e
   nenhum teste avisa.
+- **A prova "a falha que passa é tentada de novo sozinha" (D-1188) às vezes passa no programa de antes, com alguma ferramenta** (a rodada
+  53020552556). Enquanto não for acertada, ela não garante sempre que o defeito seria pego nessa ferramenta.
 - O primeiro dos dois testes não pega, sozinho, uma falha guardada só depois das três tentativas; o segundo pega.
 - A prova nova usa um livro de duas páginas montado na hora, com o modelo de figuras de mentira, e não um livro do acervo: provocar a falha
   numa página só de um livro de verdade também seria fingido. Ela não olha a tela nem o "Ficou pronto!" (as provas da D-1188 olham).
@@ -674,10 +686,26 @@ Automático: resposta da gerente, pela D-1188: só ela fica como estava, com o a
 
 ## Perguntas para o Samuel
 
-Nenhuma.
+**1. Posso acertar uma conferência automática que às vezes não pega o defeito?**
+
+- **Do que se trata:** uma das conferências do conserto da prévia. Ela faz uma ferramenta falhar uma vez numa página e cobra que o programa
+  tente de novo sozinho e a página saia certa. Não é uma tela; o Kaique não vê nada disso.
+- **O que aconteceu:** no programa de agora, ela e todas as outras passaram. Mas toda conferência de conserto também roda no programa de
+  antes, e ali tem de falhar, para provar que pega o defeito. Desta vez, com uma das ferramentas, ela passou também no de antes. Na rodada
+  anterior, com tudo igual, tinha falhado como devia.
+- **É defeito do programa?** Nada mostra isso. O defeito está na conferência, que depende de qual desenho da página chega primeiro. A causa
+  é provável, ainda não provada.
+- **O que você escolhe:** o que fazer com essa conferência. Nas duas opções, nada muda no programa nem no PDF.
+  - **Opção 1 (sugestão): acertar a conferência**, para ela pegar o defeito todas as vezes, e rodar tudo de novo. O conserto demora mais um
+    pouco para ir ao outro agente que confere.
+  - **Opção 2: só rodar tudo de novo, sem mexer nela.** Se passar, o conserto segue. Ela pode falhar outra vez, sem aviso, numa rodada futura.
+  - **Só comentário.**
+- **Situação:** parado, esperando a resposta.
 
 ## Decisões procuradas antes de cada pergunta
 
+- Pergunta 1: D-1197 aprovou mudar só os dois testes do "Tirar o fundo". D-605 e a ordem de agora: os testes que já existem não mudam.
+  D-1007: o teste do conserto tem de falhar no programa de antes. Nenhuma responde o que fazer quando ele falha lá só às vezes.
 - D-1188: manda ter o aviso, o porquê e o botão. O lugar não está dito; o limite de tentativas e os textos estão anotados como sugestão
   da gerente.
 - D-591: a frase de falta de memória ao processar. Usei o mesmo começo na frase daqui.
