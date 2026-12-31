@@ -7,7 +7,7 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-ABERTURAS = [9, 23, 33, 37, 53, 67, 81, 85, 101, 109, 115, 119, 127, 133, 139, 165, 173, 179, 183, 191, 197]
+ABERTURAS = [7, 15, 25, 35, 43, 51, 57, 59, 87, 99, 131, 141, 157, 165, 185, 191]
 VIZINHA = 2   # neste livro dez comecos de capitulo ficam de frente para pagina em branco: comparo com o cabecalho da pagina impar seguinte
 
 
