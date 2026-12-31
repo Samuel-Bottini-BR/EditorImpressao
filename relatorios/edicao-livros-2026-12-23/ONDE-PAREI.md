@@ -60,7 +60,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 5. [x] Volume III.
 6. [x] Ontologia e cosmologia: feito e guardado, **não gravado** (pergunta 5).
 7. [x] Pitágoras e o tema do número: feito e guardado, **não gravado** (pergunta 6).
-8. [ ] As notas para a skill, versão 6.
+8. [x] As notas para a skill, versão 6.
 9. [ ] A entrega.
 
 ### Andamento da continuação 5

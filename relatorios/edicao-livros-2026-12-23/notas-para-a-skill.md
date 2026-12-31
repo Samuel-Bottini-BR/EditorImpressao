@@ -1,4 +1,8 @@
-# Notas para a skill de editar livros — versão 5 (proposta)
+# Notas para a skill de editar livros — versão 6 (proposta)
+
+Versão 6 (31/12, continuação 5): as seções 28 a 35, no fim, com o que se aprendeu nos seis livros fracos do Mário (Convite, Filosofia e história da
+cultura I a III, Ontologia e cosmologia, Pitágoras) e com a regra nova do Samuel sobre a letra (D-1199). Mudam a seção 27, item 2 (a força alta na
+letra borrada deixa de valer) e completam as seções 18 a 21. O Dicionário de pedagogia I, que a seção 27 diz esperar resposta, já foi respondido (D-1200).
 
 Versão 5 (31/12, continuações 3 e 4): as seções 18 a 27, no fim, com o que se aprendeu nos 15 livros do Mário feitos de 26 a 31/12 e
 nos dois grupos novos (o latim com página de tamanho certo e a foto em tons de cinza). As seções 1 a 17 são as de antes; onde a
@@ -254,7 +258,7 @@ O que a receita dos xerox não serviu:
 
 1. **Texto:** Preto e branco, como nos xerox. O Melhorar e o Mágico pro comem o traço fino no pedaço escuro da foto.
 2. **Pedaço borrado perto da lombada:** o Preto e branco de fábrica quebra a letra. **As medidas de perda não pegam.** Rode `borrados.py` no
-   PDF (8 segundos) e compare com o original as páginas acima de 0,15. Acerto, só nessas páginas: "Força do preto" 85 ou 100 e "Limpar a
+   PDF (8 segundos) e compare com o original as páginas acima de 0,15. **(Versão 6: o acerto a seguir deixou de valer, ver a seção 28.)** Acerto, só nessas páginas: "Força do preto" 85 ou 100 e "Limpar a
    sujeira: Limpeza cuidadosa (média)". A letra volta a se ler, mais grossa. Compare 50, 75, 85 e 100 com `q_forca.py` e use a menor que junta
    a letra; nunca no livro todo.
 3. **Fotografia:** Preto e branco com duas caixinhas só na página: "Gravuras em tons de cinza" e "Esta página tem foto". Não use o Melhorar
@@ -271,3 +275,80 @@ O que a receita dos xerox não serviu:
 
 **Para os livros já gravados de foto (não de xerox):** `borrados.py` ainda não foi rodado neles. Na Filosofia e cosmovisão rodei: a letra
 falhada já vem assim do xerox.
+
+## 28. A letra nunca sai pior que no scan (D-1199): como comparar, e o que fazer
+
+Palavras do Samuel (31/12): "o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+
+1. **Compare antes do primeiro PDF**, em 4 a 6 páginas, no pedaço pior de cada uma: nota de rodapé, canto da lombada, meio da mancha, negrito.
+   Traço que some, letra que entope ou que ficou mais difícil de ler é perda, mesmo que se leia tudo (Ontologia, Pitágoras).
+2. **Mexer na "Força do preto" não conserta.** Na Ontologia comparei 10 jeitos de preto e branco, com 2 a 5 forças: aumentar fecha a letra,
+   diminuir quebra. A medida `escolher_forca.py` põe os jeitos em ordem, mas quem decide é o olho.
+3. **Scan que já é preto e branco puro não tem esse problema:** os filtros saem iguais (Convite e História da cultura I a III).
+4. **Letra em cinza** é o que guardou a letra no papel manchado (Ontologia) e no scan de 100 pontos (Pitágoras). Pela janela: ferramenta Marcar,
+   "gravura ou foto" de canto a canto, "usar em todas"; no painel do filtro, "Gravuras em tons de cinza" e "Igualar a luz da página", "todas".
+   **Só com a resposta do Samuel para aquele livro** (perguntas 5 e 6). No Dicionário de pedagogia I ele escolheu só nas 30 páginas borradas (D-1200).
+5. **Depois do "usar em todas" da marcação, marque de novo as páginas em branco:** ele desmarca (Ontologia).
+6. **O PDF em cinza fica grande:** 369 MB contra 15 MB na Ontologia, 258 MB na Pitágoras. Diga isso na pergunta.
+7. O conselho antigo da seção 27, item 2 (força 85 ou 100 na letra borrada), **deixa de valer**.
+
+## 29. Olhar o livro: o que muda na escolha das folhas
+
+- **Folha fotografada duas vezes, cada vez com uma metade boa** (História da cultura II, folhas 94 e 95): fica uma metade de cada. O programa põe
+  as duas fora de ordem: mova uma e confira a ordem do livro inteiro.
+- **Mover para longe** pode soltar a página no lugar errado (Pitágoras: parou na 211 em vez da 53). Confira a ordem do livro inteiro depois de cada mover.
+- **Linha de dividir em cima do texto** (Convite, folhas 34 e 43, páginas de esquema com chave em pé): o aviso é só "Lombada incerta". Meça a linha
+  contra o texto (`linha_da_divisao.py`) e olhe todas as que ficarem a menos de 2 mm.
+- **Capa aberta** (contracapa, lombada e capa numa folha só): "A 1ª folha é a capa aberta", na etapa Dividir. A capa vira a página 1 e a contracapa,
+  a última (Pitágoras).
+
+## 30. O tamanho das folhas: três coisas que aumentam o livro inteiro
+
+1. **Páginas em branco:** o programa não corta a página "Deixar em branco"; ela entra nas "Margens iguais" do tamanho do scan. Corte-as à mão, do
+   tamanho de uma página de texto (`alvo_em_branco.py`), **antes do primeiro PDF** (História II: a folha caiu de 15,7 para 14,5 cm).
+2. **Páginas largas:** folha de rosto com carimbo, esquema, restos do scanner. Corte-as também antes (História I: 28 riscos sumiram sozinhos).
+   `q_quem_manda.py` diz quais são. **Visite todas as páginas antes** (`q_visitar.py`): sem isso a lista sai incompleta.
+3. **Folhas que declaram outro tamanho com os mesmos pontos** (Pitágoras: 7 folhas de 41 cm entre as de 29,5). `tamanho_declarado.py` faz uma cópia
+   com o tamanho igual, sem tocar nas imagens. O Mover não resolve: a escala age depois das margens.
+4. **A capa em cor manda no tamanho** (Pitágoras: folha de 15,5 x 21,6 cm por causa dela). Corte-a à mão pela beirada do papel, sem a lombada.
+   Não a corte menor que isso para diminuir a folha: perderia o desenho.
+
+## 31. A borda preta ajuda num livro e estraga no outro
+
+- Preto e branco puro com faixa preta (Convite, História I a III): "cortar fora" ajuda.
+- **Sombra cinza na lombada (Ontologia, Pitágoras): desligue.** Ela toma a sombra por borda e come o fim das linhas, em mais de 60 páginas da
+  Ontologia e no começo e no fim das linhas da Pitágoras. Confira sempre o fim das linhas das páginas da esquerda e o começo das da direita.
+- **Página que o corte deixou vazia pode ter texto** (Ontologia, 91 e 127): abra o original de toda página que sair quase em branco.
+
+## 32. Corte à mão em livro com sombra ou mancha
+
+- O `calc_justo.py` erra de 1 a 3 cm onde há mancha. Use a foto da ferramenta Cortar: `fotos_para_cortar.py` (não precisa de PDF), `texto_na_tela.py`,
+  `ver_alvos.py`, e acerte à mão com `grade_da_tela.py`.
+- **Amplie os alvos e olhe os quatro lados.** Já escaparam: cabeçalho cortado ao meio (História II, 5 páginas), a coluna dos números do índice
+  (História I, p. 7).
+- **Livro com sombra em quase toda página** (Pitágoras, 222 de 240): corte o livro inteiro à mão, com a mesma caixa para todas as páginas de texto
+  (`nivelar_pela_foto.py`), antes do primeiro PDF. São uns 12 segundos por página. Olhe os alvos em folhas (`alvos_em_folhas.py`).
+- **Página curta:** alvo da altura inteira, e **acerte as duas páginas do par na mesma volta** (História I: custou um PDF a mais).
+- Página já cortada: `reabrir_alvo.py`, ou `rodar.py soltar` antes de fotografar de novo.
+- Antes da ferramenta Cortar (tecla X), aperte E: a X liga e desliga (Ontologia: o arrasto não conferia).
+- `letra_cortada.py` dá alarme falso na sombra e na mancha: abra a página antes de mexer.
+
+## 33. Botões que enganam
+
+- "Tirar" e "Deixar em branco" **fazem e desfazem**: mande só o que falta (Convite: 4 páginas em branco voltaram com os riscos do scanner).
+- **Depois de cada PDF, confira o nome do livro aberto** antes do Automático (erro meu: rodei na História III pensando que era a Ontologia).
+- **O nome do projeto é o do arquivo do livro.** Se o cartão não existe, o meu roteiro abria o primeiro da lista (Pitágoras, visto antes de mexer).
+- **A janela "Antes de processar" não abre quando toda página já foi mexida à mão** (Pitágoras). Os avisos continuam no "Para revisar": olhe-os lá.
+- **Capa e contracapa em cor:** tecla 1 (Original). O Melhorar e o Mágico pro lavaram o rosto e fecharam a letra branca (Pitágoras).
+- O "Jeito do preto e branco" não faz nada em página sem marcação de letra, e o programa não avisa (Ontologia).
+
+## 34. Quando o programa ou o disco cai
+
+- O programa fechou sozinho uma vez (História III): abra de novo e confira o projeto; `retomar_variantes.py` segue do ponto em que parou.
+- **O computador entrou em suspensão no meio do trabalho** (31/12, 14:25 a 14:40) e o disco externo dos livros saiu junto: o programa caiu e a trava recusou
+  os comandos. Ao acordar o disco voltou inteiro. Confira os projetos antes de seguir. **Pergunta para a gerente:** livro demorado pede o computador sem suspensão.
+
+## 35. O registro
+
+- Livro com um arquivo só: a coluna da escolha fica **vazia** (História I: escrevi "escolha do Samuel" e apaguei).
+- Uma linha para cada cópia de origem, mesmo repetida (D-1112).
