@@ -46,9 +46,11 @@ ferramenta Margens (D-1158); o que já é do exemplar (rasgo da p. 195, fita e r
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/edicao.html`
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/edicao.pdf`
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/diario.md` — tudo o que fez, na hora, com o porquê
+- `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/diario.html`
+- `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/diario.pdf`
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/` — as 30 páginas ao lado do original
 - `novo:relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/` — os programas que pilotam a janela e conferem as páginas
-- `novo:saida_pedagogia/` — o rascunho (fora do git)
+- `novo:saida_teste/` — o rascunho (fora do git)
 
 ## Não pode mexer
 1. **O programa.** Nenhuma linha dele, e nada na cópia única.
@@ -80,38 +82,57 @@ quase branco. As outras ficam em preto e branco.
 - **Tipo de serviço:** investigacao
 - **Cópia de trabalho:** `D:\programas\EditorImpressao\.claude\worktrees\pedagogia-1-paginas-borradas`
 - **Ramo:** `pedagogia-1-paginas-borradas-2026-12-31`
-- **Commit de partida:** `fc49bae2`
+- **Commit de partida:** `5d9ecee4`
 - **Modelo:** Opus 5.5
 - **Esforço:** alto
 
 ## Decisões
-- D-1200
-- D-1199
-- D-1181
-- D-1172
-- D-1162
-- D-1161
-- D-1158
-- D-1127
-- D-1112
-- D-1111
-- D-1106
-- D-1097
-- D-1017
+- D-1200: Chat 31/12, depois de "que jeito novo?", "quantas paginas o dicionario tem?" e "porque não faz o livro inteiro assim? me mostra uma pagina que não está borrada para eu decidir antes", vendo a página 100 dos três jeitos, à escolha entre A (só as 30 páginas borradas em cinza), B (o livro inteiro em cinza) e imprimir as duas para comparar: "A"
+- D-1199: Chat 31/12, vendo a foto das 30 páginas borradas do Dicionário de pedagogia, volume I: "a letra está muito mais letivel no antes" · "você testou mais de um tipo de preto e branco?" · "pode colocar isso como aprendizado da skil, o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+- D-1181: Chat 26/12, à pergunta "Posso escrever o pedido do conserto do programa para os 8 livros em latim, que também viria para a sua aprovação?": "Eu acho que pode escrever uma ordem de serviço para um agente investigar o que acontece nesses livros que perde a qualidade, o que está fazendo com que isso aconteça, tipos de soluções, quando isso acontece, esse tipo de coisa, e depois me trazer uma opção aqui para eu escolher, porque o livro não pode sair pior do que entrou no editor de impressão, tem que achar a causa, a raiz disso e ver se isso não está afetando outras coisas também."
+- D-1172: Chat 26/12, depois de perguntar "Não dá para ter uma copia só para os agentes usarem?" e à proposta de uma cópia leve só, fixa, para todos os agentes que editam livros (atualizada pela gerente entre um livro e outro, com a versão do atalho "(desenvolvimento)"; cada agente com os dados em pasta separada; nenhum agente muda o programa nela; os projetos dos livros numa pasta fixa): "aprovo, uma cópia só para os agentes de edição"
+- D-1162: Chat 24/12, à pergunta "Abro um revisor para cada livro que ficar pronto, um de cada vez, sem perguntar de novo?" (depois de "e os pedidos para os conferentes? ele vai refazer toda vez? pode ser que trave nisso tambem"): "1 - sim"
+- D-1161: Chat 24/12, depois de saber que o agente da terceira rodada da edição (ordem `relatorios/edicao-livros-2026-12-23/ORDEM.md`, ramo `edicao-livros-2026-12-23`, `f39f4cfc`) parou com a conversa cheia, faltando 47 livros, e à pergunta "Você aprova abrir um agente novo para continuar a edição dos 47 livros?": "como assim a conversa encheu, ele não faz a compactação? eu aprovo abrir quantos agente forem necessarios até acabar o trabalho, quando o proximo agente acabar a conversa é só voltar nessa ordem e abrir outro automaticamente"
+- D-1158: Chat 24/12, ao resumo da ordem das Margens (proposta 1; começa só quando o motor terminar) e à pergunta "Você aprova o pedido das Margens, para começar quando o motor terminar?": "1- eu aprovo a ordem de serviço dos margens iguais"
+- D-1127: Chat 23/12, à pergunta "'Tombamento': é preencher na planilha as colunas 'Situação', 'Editado em', 'Caminho de saída' e 'Observação do editor'?": ele colou como resposta o texto (de outra conversa) que diz: "Preencher essas quatro colunas é o registro da edição, e isso sim é com você. Tombar é outra coisa: é dar ao livro o número permanente do acervo (SB-00001) e abrir a ficha dele. Isso vem do lado da Biblioteca Digital e ainda não foi feito." · "LUL-002 e os outros códigos da planilha são apenas números de linha, não são tombo. Não use eles em nome de arquivo nem trate como identidade do livro — o tombo vem depois e é outro número."
+- D-1112: Chat 22/12, depois de "você não vai editar os repitidos né?" e da resposta (cada livro repetido editado uma vez só; os escaneados duas vezes, o agente pergunta qual), à pergunta "No registro, ponho uma linha para cada cópia de origem, todas apontando para o mesmo PDF editado?": "Sim, uma linha por cópia de origem, todas apontando para o mesmo PDF editado. Sobre os livros escaneados duas vezes: me pergunte mesmo, e quando eu escolher um, não descarte o outro. Ele continua no acervo e não é apagado — pode ser que um dia a outra digitalização sirva melhor. Anote no registro qual foi escolhida e qual ficou de fora."
+- D-1111: Chat 22/12: "ele não tem colocado a margem né? tem que colocar a margem e já montar o caderno também" · depois de saber que a margem já foi posta ("Margens iguais", 10 mm dos lados e 5 mm em cima e embaixo) e que o caderno não foi montado, e da proposta (A4 deitada com duas páginas de cada lado, cadernos de 20 páginas, margem de 1 cm de onde a impressora imprime; guardar o livro editado e o arquivo de imprimir), à pergunta "Fica assim?": "vamos deixar sem montar caderno então por enquanto"
+- D-1106: Chat 22/12, com três prints (a última página do "Filosofia concreta, vol. 3", do Mário; a folha de rosto do "Obres de Ramon Lull, Volum III" e a do "Libre de Contemplació, Tom II", do mesmo PDF): "eu vou querer continuar a criação da skill, eu só tenho uma duvida  que tem que ser esclarecida na skill, quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando. print 1 - o livro acaba ali mesmo? print 2 e 3 -  Num diz volume 3 e outro diz tom 2 porque? tem mais de um tomo? quando for fazer um livro e tiver mais de um tomo tem que pensar nisso, pois eu preciso saber. quando for editar esse livro que tem mais de um tomo tem que deixar ele organizado. segundo os livros editados vão ser colocados em uma pasta lá na biblioteca digital - e dentro um subpasta com nome do autor e uma pasta para cada livro quando ele tiver mais de um tomo, se tiver mais de um volume também coloque uma pasta para cada volume, entendeu? Meu plano é editar todos os livros do Mario e do Luliu para enviar para o kaique hoje."
+- D-1097: Chat 21/12 · "Pronto. Entrada do Editor - Lulio e Mario Ferreira.xlsx — está no chat e também em D:\programas\Biblioteca Digital\Listas para impressao\. Gravei um .csv igual na mesma pasta, caso o Claude Code prefira. Eu acabei de fazer uma lista de livros que eu quero editar com editor de impressão, quero que você pegue um de cada autor e faça uma edição para eu ver como fica, durante a edição verifique problemas no programa. queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - O corte, o endireitar, as margens, as 8 fotografias e o Preto e branco das páginas boas: ficam como quem editou deixou.
 - "Margens iguais" (10 mm dos lados, 5 mm em cima e embaixo); cadernos não (D-1111).
 
 ## Erros possíveis deste serviço
-(o `montar` escreve)
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/implementador.md`, `CLAUDE.md` e `memoria/INDICE.md`
 - As skills `editar-livros` (na pasta principal, que tem a seção nova "O texto nunca sai menos legível do que era"), `tela-do-programa`,
   `conferir-testes-visuais`, `ordem-de-servico` e `perguntar-ao-samuel`, em `D:/programas/EditorImpressao/.claude/skills/`
-- O ONDE-PAREI, o diário (o item do Dicionário, de 31/12) e os `programas/` de quem editou, que estão na sua cópia, em
-  `relatorios/edicao-livros-2026-12-23/`; o `lugares.py` de lá aponta para `dados-2`: na sua cópia dos programas, troque para `dados`
+- O ONDE-PAREI, o diário (o item do Dicionário, de 31/12) e os `programas/` de quem editou, em
+  `D:/programas/EditorImpressao/.claude/worktrees/edicao-livros-3-continuacao4/relatorios/edicao-livros-2026-12-23/` (só ler). Copie os programas que
+  precisar para a sua pasta `programas/`; o `lugares.py` de lá aponta para `dados-2`: no seu, troque para `dados`
 - `D:/programas/EditorImpressao/relatorios/legibilidade-pedagogia-2026-12-31/`: as fotos que o Samuel viu e como a gerente as desenhou
 
 ## Tamanho da conferência
@@ -142,3 +163,5 @@ Curta: a gerente abre as imagens das 30 páginas. Depois, um revisor olha o livr
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos três formatos; o livro gravado e no registro; "Perguntas para o
 Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `pedagogia-1-paginas-borradas-2026-12-31`.
+
+**Pode:** 31/12/2026 — D-1200 — texto 25dd0bd42f52 — selo b738403e514e
