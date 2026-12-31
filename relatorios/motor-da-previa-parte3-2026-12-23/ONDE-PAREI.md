@@ -55,14 +55,14 @@ Rodaram e passaram no PC, um por vez, com mais de 3 GB livres: 32 arquivos antig
 outros 34 casos que falham são as provas novas da tela (item 5), que ainda não está no programa. A conferência "falha na partida" barrou
 5 provas novas minhas (3 com caso pulado, 1 que caía por erro e não por conferência, 1 com um caso que já passava antes); já separei esses casos.
 
-## Achado de 31/12: na falta de memória o programa pode fechar sozinho e calado (espera a resposta da gerente)
+## Achado de 31/12: na falta de memória o programa pode fechar sozinho e calado (a gerente disse sim à fila)
 
 Com os modelos na pasta, folga de 1350 MB só do meu processo, 4 páginas ao mesmo tempo, 16 páginas do Marial por rodada:
 
 | o que faz quando falta memória | rodadas | fechou sozinho | páginas certas, nas que terminaram |
 |---|---|---|---|
 | código de partida (nenhuma nova tentativa) | 6 | 0 | 6 9 2 9 8 9 (sem dizer o que faltou nelas) |
-| **como está: tenta de novo na hora** | 23 | **3** | 3 4 3 4 0 5 5 3 6 4 3 3 6 6 4 3 3 5 4 2 |
+| o de antes da fila (`694e4b76`): tenta de novo na hora | 23 | **3** | 3 4 3 4 0 5 5 3 6 4 3 3 6 6 4 3 3 5 4 2 |
 | espera 2 s antes de tentar | 6 | 1 | 8 7 12 11 10 |
 | **proposta: as novas tentativas uma página de cada vez** | 14 | 0 | 1 13 16 15 14 16 16 15 16 16 16 16 16 16 |
 
@@ -70,13 +70,49 @@ Com os modelos na pasta, folga de 1350 MB só do meu processo, 4 páginas ao mes
   como pegar isso ("stack overflow", escrito pelo faulthandler). Quatro páginas tentando de novo ao mesmo tempo ficam muito mais tempo
   no limite. Que o código de agora feche mais do que o de partida é provável (3 em 23 contra 0 em 6), não provado.
 - A espera de 2 s tinha saído por uma medida minha errada: ela rodou sem a pasta `modelos/`, e o programa usava bem menos memória.
-- Proposta: em `core/motor_da_pagina.tentar` (dentro do "Pode mexer"), quando o motivo é falta de memória, as tentativas 2 e 3 esperam a vez:
-  uma página de cada vez, esperando no máximo 120 s. Nenhuma conta muda; página sem falha não passa por ali. Só no rascunho: a gerente mandou
-  trazer a proposta antes. Catorze rodadas sem fechar não provam que nunca mais fecha.
+- A proposta (em `core/motor_da_pagina.tentar`, quando o motivo é falta de memória, as tentativas 2 e 3 esperam a vez, uma página de cada vez,
+  no máximo 120 s) teve o sim da gerente em 31/12. Está no programa: a seção "A fila da falta de memória", abaixo.
 - `core/nativo/st_gravura.dll` lê um endereço inválido às vezes quando a memória acaba: 5 das 15 rodadas de agora e 1 das 6 da partida. É
   antigo, o Python pegou, e a página seguiu com o aviso. A DLL está fora do "Pode mexer": não mexi.
 
 Tudo em `conserto/cai_ou_nao.txt` e `conserto/espera_ajuda.txt`.
+
+## A fila da falta de memória (31/12/2026)
+
+Sim da gerente: "na falta de memória, a 2ª e a 3ª tentativas esperam a vez, uma página de cada vez." Não é resposta do Samuel aos dois testes
+antigos. As provas estão em `tests/test_decisoes_d1188_ferramenta_que_falha.py`, na parte "a fila da falta de memória". O erro delas é de
+mentira; a medida de verdade vem depois da tabela.
+
+| cuidado da gerente | como ficou | prova |
+|---|---|---|
+| 1. só em `tentar()`, para todas as ferramentas | `core/motor_da_pagina._VezNaFila`, usada só por `tentar`. Nenhuma ferramenta mudou | `test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez` (as 18 ferramentas) e `test_d1188_a_fila_mora_num_lugar_so` |
+| 2. nunca no fio da tela | no fio da tela `tentar` não espera: tenta as três vezes na hora, como antes. O "Tentar de novo" do corte à mão saiu do fio da tela: usa a tarefa do "dividir" da grade, com a bolinha e o botão desligado; se a pessoa mexeu na linha enquanto isso, fica a dela | `test_d1188_o_fio_da_tela_nunca_espera_na_fila` e `test_d1188_o_tentar_de_novo_do_corte_a_mao_nao_para_a_janela` |
+| 3. larga as imagens e sai na hora | quem espera larga a folha aberta e a página preparada, e olha dez vezes por segundo se ainda a querem | `test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar` (PDF, análise, tamanho do livro, margens, marcações, Automático e o "depois" dele), `test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai` (ir para longe, abrir outro livro, fechar) e `test_d1188_a_tela_cheia_dos_filtros_nao_segura_a_fila` |
+| 4. nada de trava em círculo | ninguém chama `tentar` com outra tranca na mão; o `tentar` de dentro não espera; passados 120 s, tenta assim mesmo e, se falhar, vem o aviso | `test_d1188_um_tentar_dentro_do_outro_nao_espera_por_si_mesmo`, `test_d1188_o_pdf_com_todas_as_paginas_sem_memoria_termina_e_sai_igual` (4 páginas juntas, ponto por ponto igual) e `test_d1188_o_prazo_da_fila_acaba_e_a_pagina_e_tentada_assim_mesmo` |
+| 5. outro erro continua igual | só a falta de memória entra na fila | `test_d1188_erro_que_nao_e_memoria_nao_passa_pela_fila` |
+| 6. medida de verdade | sendo feita agora | `conserto/cai_ou_nao.txt` |
+
+No código de antes da fila (`694e4b76`), as provas do cuidado 1, a do PDF e a do "Tentar de novo" falham ("tentando de novo juntas: [1, 2, 2, 2]").
+
+**Para sair na hora, precisei mexer um pouco além do recado em dois arquivos do "Pode mexer":**
+- `core/automatico.py` ("só o recado"): três funções que já recebiam o Cancelar ganharam uma linha cada, para quem espera na fila o ver.
+- `ui/widgets/filtros_tela_cheia.py` ("só mostrar o aviso"): o desenho de uma opção para quando a pessoa muda a opção ou fecha a tela cheia.
+Nenhuma conta, tela ou texto mudou neles. Se a gerente achar que passou do limite, tiro.
+
+**O que passou a parar na hora e antes não parava:** trocar de livro ou fechar agora avisa os desenhos e as leituras do Dividir que estão
+andando. Antes o programa só esperava que acabassem.
+
+## "Página que nem abre fica com a bolinha girando, sem aviso"
+
+**É antigo, não é deste ramo.** Olhei nos dois códigos, com uma folha que dá erro ao abrir (`conserto/pagina_que_nao_abre.txt`): no de partida
+e no de agora a bolinha fica girando e nada aparece. É assim desde `2c0164ec`, de 12/12/2026 (a primeira parte do motor).
+
+- **A causa:** quando o desenho inteiro cai, a tela não recebe imagem nenhuma. Quem recebe o erro (`ui/tarefas._TarefaPrevia.run`) o escreve
+  no `erros.log` e chama `GerenciadorPrevias._falhou`, que só libera a fila. Ninguém anota na página que ela não abriu.
+- **Por que a bolinha não para:** `ui/tela_conferir._acertar_as_bolinhas` gira enquanto a página não está pronta (`ja_pronta` vazio), e essa
+  nunca fica pronta. A tela não sabe a diferença entre "ainda vem" e "não vem mais".
+- **O que este ramo mudou nela:** só o número de tentativas (3, quando o erro não é do próprio PDF).
+- Não consertei, como a gerente mandou.
 
 ## A rodada do GitHub depois do item 5 (31/12/2026)
 
@@ -304,8 +340,8 @@ No PC do Samuel, um desenho por vez, na resolução do PDF (`conserto/tempo_das_
 de 0,9 s ("Tirar o fundo") a 17,8 s ("Reduzir cores") quando a falha é logo no começo; de 3,4 s a 20,6 s ("Desentortar") quando é só
 no fim. Cinco tentativas: até 28,3 s.
 
-**Está no programa:** 3 tentativas seguidas, sem espera. **Isso está em aberto**: a medida que tirou a espera estava errada (ver o achado de
-31/12, acima), e a proposta é fazer as novas tentativas uma página de cada vez.
+**Está no programa:** 3 tentativas. Faltou memória: a 2ª e a 3ª esperam a vez, uma página de cada vez, no máximo 120 s de espera ao todo
+(a fila, acima). Outro motivo: seguidas, sem espera.
 
 ### (h) Quando a página volta a ser tentada
 
@@ -349,14 +385,20 @@ com o aviso, ela não tenta sozinha.
 - O tempo medido é o do desenho inteiro repetido, que é como ficou.
 - O modelo que acha figuras, quando o arquivo dele não está na pasta, não conta como falha (sempre foi assim). O arquivo vai junto no
   programa instalado.
-- Página que nem abre na tela continua sem aviso, com a bolinha girando.
+- Página que nem abre na tela continua sem aviso, com a bolinha girando (antigo; a seção dela, acima).
+- A fila vale dentro de cada processo: a folha do caderno (etapa 7), que é desenhada em outro, tem a dele.
+- Quem espera na fila não larga a imagem pequena que o Dividir recebeu pronta (uns 6 MB por folha): ela é de `core/dividir_a_mao.py`, fora
+  do "Pode mexer".
+- Com muitas páginas sem memória, uma página pode ficar até 2 minutos com a bolinha girando antes do aviso.
+- Se o PDF para por erro num filtro, as outras páginas que estavam sendo feitas junto acabam antes de a caixa aparecer. Já era assim; com a
+  fila, essa espera pode ser maior.
 - "Duas lado a lado": a falha da página vizinha só é tentada de novo ao ir até ela ou no botão.
 - "está certo" (e a barra de espaço) tira o aviso da tela; ele continua no "Ficou pronto!" se a falha se repetir no PDF.
 - No Automático com o Dividir marcado, o aviso do "depois" vale para as duas metades. Na folha ainda inteira, a falha da linha do
   meio aparece só no Dividir. A folha montada da etapa 7 (cadernos) não mostra o aviso; ela não fica guardada.
 - A folha que não abre deixa o Automático "no livro todo" valendo como "em páginas escolhidas" naquela rodada. O "Tentar de novo" dela, depois
   de reabrir o livro, usa o que o livro tem ligado.
-- "Tentar de novo" do corte à mão roda com o cursor de espera, e a tela não responde enquanto isso.
+
 - Quando a biblioteca do preto falha, o "Para revisar" lista duas linhas: a das gravuras e a do Preto e branco.
 - Em "Duas lado a lado", quando o aviso entrava em cima das páginas a tela pulava para outra página. Consertado aqui
   (`ui/widgets/paginas_lado_a_lado.py`); sem o conserto, a prova das duas lado a lado falha. Só mudar a altura da janela não fazia isso no código

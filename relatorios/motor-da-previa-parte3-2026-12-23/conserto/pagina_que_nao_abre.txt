@@ -1,0 +1,8 @@
+A página que nem abre: a bolinha fica girando, sem aviso? SIM, e já era assim antes deste ramo. (31/12/2026, pagina_que_nao_abre.py)
+A folha da página 2 dá erro ao ser lida do PDF (erro de mentira); a tela é olhada por 12 segundos depois de ir até ela.
+
+código               o erro                 tentativas de abrir   bolinha   aviso
+partida (3afc803d)   o do PDF (ErroPDF)     1                     girando   nenhum
+partida (3afc803d)   outro erro             1                     girando   nenhum
+agora (ad2532a2)     o do PDF (ErroPDF)     1                     girando   nenhum
+agora (ad2532a2)     outro erro             3                     girando   nenhum
