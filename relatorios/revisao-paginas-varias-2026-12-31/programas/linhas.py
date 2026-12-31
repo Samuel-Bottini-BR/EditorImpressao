@@ -19,7 +19,7 @@ for p in range(1, ate+1):
     if d is not None and d >= 5: partes.append(f'ERRO 1: página que termina antes, texto {d:.0f} mm mais baixo que nas outras')
     if p in ALTO and d is not None and d <= -5: partes.append(f'ERRO 2: começo de texto, {-d:.0f} mm mais alto que no livro')
     elif p in ALTO and d is not None and d <= -3: partes.append(f'certa; começo de texto, {-d:.0f} mm mais alto (diferença menor)')
-    elif d is not None and p not in ALTO and d <= -3: partes.append(f'texto {-d:.0f} mm mais alto que nas outras')
+    elif d is not None and p not in ALTO and p != 97 and d <= -3: partes.append(f'texto {-d:.0f} mm mais alto que nas outras')
     if p in N: partes.append(N[p])
     linhas.append(f'- {p}{imp}: ' + ('; '.join(partes) if partes else 'certa'))
 arq = AQUI/'ONDE-PAREI.md'

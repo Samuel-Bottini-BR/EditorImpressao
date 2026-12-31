@@ -58,7 +58,7 @@ Nada muda no programa nem no PDF: só li.
 
 ## As páginas, uma linha cada
 
-Olhadas 50 de 233, cada uma ao lado do original.
+Olhadas 100 de 233, cada uma ao lado do original.
 
 - 1: só o título "Páginas Várias"; certa; dois pontinhos do scan
 - 2: em branco no livro e no PDF, do mesmo tamanho das outras; certa
@@ -110,3 +110,53 @@ Olhadas 50 de 233, cada uma ao lado do original.
 - 48 (impressa 52): certa
 - 49 (impressa 53): certa
 - 50 (impressa 54): cortada à mão; começo de texto, na altura do livro; inteira; certa; pintinha do scan
+- 51 (impressa 55): certa
+- 52 (impressa 56): certa
+- 53 (impressa 57): certa
+- 54 (impressa 58): certa; fim de algumas linhas fraco no scan
+- 55 (impressa 59): certa
+- 56 (impressa 60): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinha do scan embaixo do texto
+- 57 (impressa 61): ERRO 2: começo de texto, 7 mm mais alto que no livro; o risco preto da beirada direita do scan saiu
+- 58 (impressa 62): certa; nota de rodapé inteira
+- 59 (impressa 63): certa
+- 60 (impressa 64): certa; notas de rodapé inteiras; risquinhos do scan no começo das linhas
+- 61 (impressa 65): certa
+- 62 (impressa 66): certa
+- 63 (impressa 67): certa; nota de rodapé longa inteira
+- 64 (impressa 68): certa; notas de rodapé inteiras
+- 65 (impressa 69): certa; nota de rodapé inteira
+- 66 (impressa 70): cortada à mão; começo de texto, na altura do livro; inteira; certa
+- 67 (impressa 71): certa; nota de rodapé inteira
+- 68 (impressa 72): certa (o original torto saiu reto)
+- 69 (impressa 73): certa; sujeirinha do scan entre dois parágrafos
+- 70 (impressa 74): cortada à mão; começo de texto, na altura do livro; inteira; certa
+- 71 (impressa 75): certa
+- 72 (impressa 76): certa
+- 73 (impressa 77): certa
+- 74 (impressa 78): certa
+- 75 (impressa 79): certa; pinta do scan acima do título
+- 76 (impressa 80): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinha do scan embaixo do texto; o carimbo apagado da dobra saiu, como devia
+- 77 (impressa 81): certa; começo de texto, 3 mm mais alto (diferença menor); dois risquinhos do scan no meio do texto
+- 78 (impressa 82): certa; letras fortes e fracas, do scan
+- 79 (impressa 83): certa
+- 80 (impressa 84): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 81 (impressa 85): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 82 (impressa 86): certa
+- 83 (impressa 87): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 84 (impressa 88): certa
+- 85 (impressa 89): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 86 (impressa 90): certa
+- 87 (impressa 91): ERRO 2: começo de texto, 5 mm mais alto que no livro
+- 88 (impressa 92): certa
+- 89 (impressa 93): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 90 (impressa 94): cortada à mão; começo de texto, na altura do livro; inteira; certa
+- 91 (impressa 95): certa
+- 92 (impressa 96): certa; risquinhos do scan no começo das linhas
+- 93 (impressa 97): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 94 (impressa 98): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 95 (impressa 99): ERRO 2: começo de texto, 7 mm mais alto que no livro
+- 96 (impressa 100): certa
+- 97 (impressa 101): ERRO 3: cortada à mão; os carimbos do pé, guardados, puxaram o texto 5 mm para cima e 6 mm para a esquerda; texto inteiro; carimbo e anotação da biblioteca embaixo do texto, não cobrem nada
+- 98 (impressa 102): cortada à mão; começo de texto, na altura do livro; inteira; certa
+- 99 (impressa 103): certa
+- 100 (impressa 104): certa
