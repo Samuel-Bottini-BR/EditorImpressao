@@ -23,3 +23,4 @@ Em andamento: PDFs copiados para o rascunho, medidas feitas; começando a olhar 
 ## Andamento da olhada (vira a lista "uma linha cada" no fim)
 
 - **p. 1 a 50 olhadas** (cada uma ao lado do original). Nenhum texto perdido. Em branco menores: 4, 34 (a 20 saiu certa). Mais baixas: 10, 33, 42, 50. Começos de capítulo mais altos: 3 (índice), 5, 11, 21, 25, 31, 35, 43. Do scan: pontinhos na 1, 2, 22 e 43; fim das linhas espremido na 12; letras falhadas na 24 e na 36. Conferido: os 32 começos de capítulo do índice (p. 3) batem com as páginas.
+- **p. 51 a 100 abertas** (cada uma ao lado do original). Nenhum texto perdido. Em branco menores: 68, 76, 82, 86, 100. Mais baixas: 67, 75, 81, 85, 96. Começos de capítulo mais altos: 51, 57, 61, 69, 77, 83, 87, 97. p. 94: carimbo do scan no pé e página inteira mais alta. Do scan: letra torcida na 80 (e um pouco na 84), letras falhadas na 61, pontinhos.
