@@ -137,3 +137,8 @@
 - Prova: volume I, 230 páginas, 229 iguais, mudou só a 12; volume II, 177 páginas, 174 iguais, mudaram só as três. Todas com 13,9 x 19,8 cm.
   `erros.log` sem nada. Os dois PDFs trocados; 2 linhas do registro e 2 das colunas por volume.
 - Fora da lista e ficou: na p. 13 do volume I há um risco em L no pé (sombra do scan), e na p. 11 um risco fino do lado.
+
+## Relatório e conferência final (31/12, 5h25 a 5h40)
+- `nada_mudou.py depois`: 0 arquivos mudados na cópia única do programa e nos dados do Samuel.
+- Os 11 PDFs do destino são iguais aos novos, abrem e têm o número e o tamanho de página certos.
+- O PDF do relatório saiu com 182 MB e com fotos encolhidas até não dar para ler. `gravar_relatorio.py` põe cada foto em folha nova e comprime.

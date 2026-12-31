@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserto à mão dos livros editados</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Conserto à mão dos livros editados</h1>
+<p>São os livros do Mário e do Lúlio que já estavam em "Livros para imprimir" e em que os revisores acharam erro. Reabri o projeto de cada um no
+Editor de Impressão, acertei à mão as páginas da lista e troquei o PDF. Nada mudou no programa.</p>
+<p><strong>Resultado: os 11 PDFs foram trocados.</strong> Tudo o que estava na lista foi mexido. Em 9 páginas a sujeira encosta na letra ou na nota à mão, e só
+saiu até junto dela.</p>
+<p><strong>Nada do que já estava certo mudou.</strong> Em cada livro comparei o PDF novo com o de antes, página por página: todas as que não estavam na lista
+saíram iguais, ponto por ponto. Os PDFs de antes estão guardados.</p>
+<table>
+<thead>
+<tr>
+<th>livro</th>
+<th>páginas</th>
+<th>iguais às de antes</th>
+<th>acertadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noologia geral</td>
+<td>223</td>
+<td>207</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Comentário aos Versos Áureos</td>
+<td>112</td>
+<td>102</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Análise dialéctica do marxismo</td>
+<td>222</td>
+<td>199</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Artificium sive ars brevis</td>
+<td>76 (eram 78)</td>
+<td>32</td>
+<td>44, e 2 tiradas</td>
+</tr>
+<tr>
+<td>Aristóteles e as mutações</td>
+<td>225 (eram 233)</td>
+<td>224</td>
+<td>1, e 8 tiradas</td>
+</tr>
+<tr>
+<td>Aristóteles, fio tirado à mão</td>
+<td>225 (eram 233)</td>
+<td>211</td>
+<td>14, e 8 tiradas</td>
+</tr>
+<tr>
+<td>Curso de oratória e retórica</td>
+<td>219 (eram 221)</td>
+<td>204</td>
+<td>15, e 2 tiradas</td>
+</tr>
+<tr>
+<td>Análise de temas sociais, vol. II</td>
+<td>215</td>
+<td>181</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Análise de temas sociais, vol. III</td>
+<td>199</td>
+<td>170</td>
+<td>29</td>
+</tr>
+<tr>
+<td>A sabedoria do ser e do nada, vol. I</td>
+<td>230</td>
+<td>229</td>
+<td>1</td>
+</tr>
+<tr>
+<td>A sabedoria do ser e do nada, vol. II</td>
+<td>177</td>
+<td>174</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Em cada foto abaixo, a faixa azul é o scan, a laranja é o PDF de antes e a verde é o PDF de agora.</p>
+<div style="page-break-before: always"></div>
+
+<h2>Noologia geral</h2>
+<p>Voltaram a linha "TEMA V" da página 185 e o numerinho do caderno no pé das páginas 27, 121, 137 e 201. As 11 páginas em branco menores
+ficaram do tamanho das outras.</p>
+<p><img alt="Noologia geral: a linha e o numerinho que voltaram" src="prints/noologia-1-linha-e-numerinho.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Noologia geral: páginas em branco do mesmo tamanho" src="prints/noologia-2-brancas.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>Comentário aos Versos Áureos</h2>
+<p>Voltou o número da página nas 10 páginas em que tinha sumido ou saído cortado. Nelas, o texto subiu (de 0,3 a 1,9 cm) para caber o número.</p>
+<p><img alt="Versos Áureos: o número da página voltou" src="prints/versos-aureos-1-numero-da-pagina.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>Análise dialéctica do marxismo</h2>
+<p>Voltou o cabeçalho de 6 páginas. Saiu a sombra preta de 15. A capa ficou com a cor do livro e sem as cunhas brancas, e as páginas 1, 50 e 102
+ficaram do tamanho das outras.</p>
+<p><strong>O que não deu inteiro:</strong> nas páginas 43, 55, 59, 68, 196 e 210 a sombra passa por cima das letras. Saiu só até junto delas.</p>
+<p><img alt="Análise dialéctica: o cabeçalho voltou" src="prints/analise-dialectica-1-cabecalho.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Análise dialéctica: a sombra saiu" src="prints/analise-dialectica-2-sombra.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Análise dialéctica: a capa e o tamanho" src="prints/analise-dialectica-3-capa-e-tamanho.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Análise dialéctica: onde a sombra encosta na letra" src="prints/analise-dialectica-4-sombra-que-ficou.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>Artificium sive ars brevis</h2>
+<p>Saíram os riscos pretos da beirada de 44 páginas, sem cortar as notas à mão. A figura dobrável, que o scan traz duas vezes, fica uma vez só.</p>
+<p><strong>O que não deu inteiro:</strong> nas páginas 32 e 36 de agora, um pedacinho do risco encosta no fim de uma nota à mão e ficou.</p>
+<p><img alt="Artificium: os riscos saíram" src="prints/artificium-1-riscos.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Artificium: a figura repetida" src="prints/artificium-2-figura-repetida.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>Aristóteles e as mutações, as duas versões</h2>
+<p>Nas duas, saíram as 8 páginas repetidas, e a página em branco menor ficou do tamanho das outras. Na versão "fio tirado à mão", o fio saiu de mais
+13 páginas. Na outra, o fio ficou, como você decidiu.</p>
+<p><img alt="Aristóteles: as páginas repetidas" src="prints/aristoteles-1-repetidas.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Aristóteles: o fio que saiu" src="prints/aristoteles-2-fio.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>Curso de oratória e retórica</h2>
+<p>Saiu a foto ruim da folha repetida. Saíram a barra preta e a sombra. Na página 199 de agora, o texto ficou 1,1 cm mais longe da dobra. O
+registro diz agora a edição certa: 9ª, julho de 1962.</p>
+<p><img alt="Curso de oratória: a folha repetida" src="prints/oratoria-1-folha-repetida.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Curso de oratória: a barra e a sombra" src="prints/oratoria-2-barra-e-sombra.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>Análise de temas sociais, volumes II e III</h2>
+<p>Saíram a faixa preta deitada (28 páginas no II, 24 no III) e a sombra grossa. As páginas de outro tamanho ficaram iguais às outras.</p>
+<p><strong>O que não deu inteiro:</strong> a página 126 do volume II foi fotografada dobrada, com letras da outra página por cima do começo das linhas. A
+sombra saiu só até junto das letras. Essa página precisa de outra cópia do livro.</p>
+<p><img alt="Temas sociais II: a faixa" src="prints/temas-2-1-faixa.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Temas sociais II: a sombra e o tamanho" src="prints/temas-2-2-sombra-e-tamanho.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="Temas sociais III: a faixa, a sombra e a página em branco" src="prints/temas-3-1-faixa-sombra-e-branca.png" /></p>
+<div style="page-break-before: always"></div>
+
+<h2>A sabedoria do ser e do nada, volumes I e II</h2>
+<p>As 4 páginas em branco de outro tamanho ficaram iguais às outras.</p>
+<p><img alt="A sabedoria I: a página em branco" src="prints/sabedoria-1-brancas.png" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="A sabedoria II: as páginas em branco" src="prints/sabedoria-2-brancas.png" /></p>
+<h2>O que ficou, e não era desta lista</h2>
+<ul>
+<li>O texto em alturas diferentes de uma página para outra: espera o conserto das Margens. Os projetos ficaram guardados com os acertos, para
+  processar de novo depois.</li>
+<li>O risco fino da sombra da dobra, que você mandou deixar.</li>
+<li>Vi de passagem e não mexi: na Análise dialéctica, a página 116 está com o cabeçalho cortado; no Artificium, há pontos na beirada das páginas 8,
+  9, 12, 13, 17 e 76 de agora; em A sabedoria, volume I, a página 13 tem um risco em L no pé.</li>
+<li>Nas páginas da Análise dialéctica em que o corte foi refeito à mão, o texto mudou de lugar para o lado, até 1,1 cm.</li>
+</ul>
+<h2>Defeitos do programa que apareceram</h2>
+<p>São defeitos do programa, não escolhas. Nenhum foi consertado aqui; é só a lista.</p>
+<ol>
+<li><strong>"Pintar por cima" que sai como gravura.</strong> Quem usou "pintar por cima" num livro e abre outro vê o botão aceso, mas o retângulo sai como
+   gravura. Clicar no botão aceso não resolve: é preciso clicar em outro e voltar.</li>
+<li><strong>"Borda preta: pintar de branco" apaga o cabeçalho</strong> quando ele encosta na sombra do alto. Foi o que sumiu na Análise dialéctica.</li>
+<li><strong>O corte "seguindo o conteúdo" tira linha ou número que está sozinho,</strong> longe do texto. Foi o "TEMA V" da Noologia e os números dos Versos Áureos.</li>
+<li><strong>Página em branco, ou um pouco maior, sai de outro tamanho</strong> mesmo com "Margens iguais".</li>
+<li><strong>Uma página cortada à mão pode mudar o tamanho do livro inteiro,</strong> se for ela a maior.</li>
+<li><strong>Cortar uma página à mão desliga nela a limpeza da borda preta,</strong> e a sombra dos outros lados volta.</li>
+<li><strong>"Pintar por cima" avisa que cobre letras</strong> quando só há risco ou pontinhos dentro do retângulo.</li>
+<li><strong>"Usar o corte do programa" joga fora também o corte alargado</strong> que a pessoa tinha escolhido antes naquela página.</li>
+</ol>
+<div style="page-break-before: always"></div>
+
+<p><img alt="O retângulo de &quot;pintar por cima&quot; que saiu como gravura" src="prints/defeito-pintar-por-cima-saiu-gravura.png" /></p>
+<h2>Página por página</h2>
+<p>Números do PDF de antes. "Acertada" quer dizer que olhei a página pronta ao lado do scan e o erro da lista saiu inteiro.</p>
+<table>
+<thead>
+<tr>
+<th>livro</th>
+<th>páginas</th>
+<th>o que era</th>
+<th>como ficou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noologia</td>
+<td>185</td>
+<td>linha "TEMA V" sumida</td>
+<td>acertada</td>
+</tr>
+<tr>
+<td>Noologia</td>
+<td>27, 121, 137, 201</td>
+<td>numerinho do caderno sumido</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Noologia</td>
+<td>8, 10, 20, 54, 64, 84, 86, 138, 202, 214, 223</td>
+<td>em branco menores</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Versos Áureos</td>
+<td>1, 2, 3, 7, 18, 21, 22, 27, 54, 72</td>
+<td>número da página sumido ou cortado</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Análise dialéctica</td>
+<td>124, 143, 144, 194, 201, 207</td>
+<td>cabeçalho sumido</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Análise dialéctica</td>
+<td>9, 24, 61, 82, 102, 115, 142, 159, 180</td>
+<td>sombra preta</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Análise dialéctica</td>
+<td>43, 55, 59, 68, 196, 210</td>
+<td>sombra preta</td>
+<td>só até a letra: a sombra passa por cima dela</td>
+</tr>
+<tr>
+<td>Análise dialéctica</td>
+<td>1, 50, 102</td>
+<td>cor da capa e tamanho</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Artificium</td>
+<td>1, 3 a 7, 10, 14, 16, 18, 19, 20, 22, 28, 30, 32, 36, 37, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 59, 60, 62, 64, 66 a 72, 74, 75, 77</td>
+<td>risco na beirada</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Artificium</td>
+<td>34, 38</td>
+<td>risco na beirada</td>
+<td>ficou um pedacinho: encosta na nota à mão</td>
+</tr>
+<tr>
+<td>Artificium</td>
+<td>26, 27</td>
+<td>figura repetida</td>
+<td>tiradas</td>
+</tr>
+<tr>
+<td>Aristóteles, as duas</td>
+<td>4, 5, 62, 63, 66, 67, 88, 89</td>
+<td>repetidas</td>
+<td>tiradas</td>
+</tr>
+<tr>
+<td>Aristóteles, as duas</td>
+<td>10</td>
+<td>em branco menor</td>
+<td>acertada</td>
+</tr>
+<tr>
+<td>Aristóteles, fio tirado</td>
+<td>1, 76, 84, 97, 100, 104, 118, 132, 135, 136, 144, 160, 166</td>
+<td>fio</td>
+<td>acertadas (a 88 era uma das repetidas e saiu)</td>
+</tr>
+<tr>
+<td>Oratória</td>
+<td>146, 147</td>
+<td>folha repetida, foto ruim</td>
+<td>tiradas</td>
+</tr>
+<tr>
+<td>Oratória</td>
+<td>1, 8, 10, 11, 14, 15, 16, 21, 160, 161, 167, 201</td>
+<td>barra e sombra; na 201, texto junto da dobra</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Oratória</td>
+<td>12, 90, 110</td>
+<td>em branco menores</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Temas II</td>
+<td>1 e 3 (alto); 15, 23, 31, 41, 45, 55, 61, 67, 75, 81, 89, 105, 113, 121, 127, 131, 141, 147, 163, 171, 177, 181, 185, 189, 193, 199 (pé)</td>
+<td>faixa preta deitada</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Temas II</td>
+<td>62, 188</td>
+<td>sombra grossa</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Temas II</td>
+<td>126</td>
+<td>sombra grossa</td>
+<td>só até a letra; precisa de outra cópia</td>
+</tr>
+<tr>
+<td>Temas II</td>
+<td>59, 22, 120</td>
+<td>outro tamanho</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Temas III</td>
+<td>4, 5, 93 (alto); 7, 15, 16, 21, 29, 37, 63, 65, 71, 83, 87, 95, 107, 125, 137, 143, 147, 159, 165, 171, 173 (pé)</td>
+<td>faixa preta deitada</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Temas III</td>
+<td>13, 156, 168</td>
+<td>sombra grossa</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Temas III</td>
+<td>6, 14</td>
+<td>em branco menores</td>
+<td>acertadas</td>
+</tr>
+<tr>
+<td>Sabedoria I</td>
+<td>12</td>
+<td>em branco de outro tamanho</td>
+<td>acertada</td>
+</tr>
+<tr>
+<td>Sabedoria II</td>
+<td>44, 122, 176</td>
+<td>em branco de outro tamanho</td>
+<td>acertadas</td>
+</tr>
+</tbody>
+</table>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 05:26</p>
+</body>
+</html>
