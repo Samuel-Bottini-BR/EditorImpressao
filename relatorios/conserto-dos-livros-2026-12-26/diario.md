@@ -80,3 +80,13 @@
 - Prova: 225 páginas; 211 iguais ponto por ponto; mudaram só as 14 da lista; todas com 16,3 x 23,2 cm. `erros.log` sem nada. PDF trocado; 1
   linha do registro e 1 das colunas (os números de página do texto delas mudaram com a saída das repetidas; acertei).
 - A p. 14 (livro, p. 14) já vem do scan com a metade direita das linhas mais baixa que a esquerda. Não é da edição.
+
+## Aristóteles e as mutações, versão com o fio (31/12, 2h38 em diante)
+- O projeto copiado é o da versão "fio tirado à mão": tinha 31 cortes à mão feitos depois do PDF com o fio. Soltei os 31 e processei:
+  232 páginas iguais e **uma diferente, a p. 40**. O histórico do projeto mostrou por quê: antes dos cortes do fio, quem editou já tinha
+  clicado em "usar o corte alargado" nessa página, e soltar o corte jogou isso fora também.
+- Saída: o "desfazer" do programa até o ponto em que o PDF de hoje foi feito (24/12, 1h41). Aí deu 233 páginas iguais, ponto por ponto.
+- **Lição:** para voltar um projeto a um estado antigo, usar o desfazer até aquela hora do histórico, e não "usar o corte do programa".
+- As 8 repetidas saíram e a página em branco 10 ficou do tamanho das outras. O fio ficou, como o Samuel decidiu.
+- Prova: 225 páginas; 224 iguais ponto por ponto; mudou só a em branco; todas com 16,3 x 23,2 cm. `erros.log` sem nada. PDF trocado; 1
+  linha do registro e 1 das colunas acertadas (números de página).

@@ -41,8 +41,8 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
    - [x] Análise dialéctica do marxismo: trocada. As 23 páginas da lista mexidas (em 6 a sombra encosta na letra e ficou em parte); 199 iguais
    - [x] Artificium: trocado. Riscos fora em 44 páginas; a figura repetida saiu (78 → 76 páginas); 32 iguais
    - [x] Aristóteles e as mutações, "fio tirado à mão": trocado. 233 → 225 páginas; 13 fios fora; 211 iguais
-   - [~] Aristóteles e as mutações (com o fio)
-   - [ ] Curso de oratória
+   - [x] Aristóteles e as mutações (com o fio, que fica): trocado. 233 → 225 páginas; 224 iguais
+   - [~] Curso de oratória
    - [ ] Análise de temas sociais, volume II
    - [ ] Análise de temas sociais, volume III
    - [ ] A sabedoria do ser e do nada I e II
