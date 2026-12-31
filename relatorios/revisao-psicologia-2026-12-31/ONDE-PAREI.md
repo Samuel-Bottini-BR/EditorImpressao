@@ -119,3 +119,17 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 186 a 190 (188 a 192): certas; linhas falhadas da digitalização; setas da 186 inteiras.
 - p. 191 (193): texto inteiro; **sobe cerca de 5 mm** (número do caderno, 13).
 - p. 192 a 196 (194 a 198): certas; linhas falhadas da digitalização na 192, 194 e 196.
+- p. 197 (199), abertura artigo 4: certa.
+- p. 198 (200): certa, nota do pé inteira; estava torta e ficou reta. p. 199 a 201 (201 a 203): certas; linhas falhadas da digitalização.
+- p. 202 (204), página curta: texto inteiro; **desce cerca de 26 mm**.
+- p. 203 (205), só o título "A INTELECTUALIDADE": certa; dois pontinhos da digitalização.
+- p. 204 (206), em branco: certa, do tamanho das outras.
+- p. 205 (207), abertura Tema VII, artigo 1: certa.
+- p. 206 (208): certa.
+- p. 207 (209): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 14).
+- p. 208 a 215 (210 a 217): certas, uma por uma; linhas falhadas da digitalização na 209, 212, 213 e 215. Na 214, as palavras "móvel, assento, encosto" estão no lugar.
+- p. 216 (218), página curta, 5 linhas: certa, no lugar; estava torta e ficou reta.
+- p. 217 (219), abertura artigo 2: texto e nota inteiros; **sobe cerca de 9 mm**. Um ponto perto do título, da digitalização.
+- p. 218 a 222 (220 a 224): certas; linhas falhadas da digitalização; a 219 estava torta e ficou reta.
+- p. 223 (225): texto e nota inteiros; **sobe cerca de 7 mm** (número do caderno, 15).
+- p. 224 a 226 (226 a 228): certas, notas do pé inteiras; linhas falhadas da digitalização.
