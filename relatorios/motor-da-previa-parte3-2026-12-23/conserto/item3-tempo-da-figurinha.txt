@@ -1,0 +1,5 @@
+Tempo no fio da tela, no Marial (907 páginas), 30/12/2026, com conserto/tempo_da_figurinha.py:
+  a conta das margens: 34,6 ms (pior 50,6)
+  a fotografia do livro: 37,3 ms (pior 53,2)
+  o lugar de uma página: 0,4 ms (pior 0,7)
+A fotografia é feita a cada desenho que começa; a conta, a cada figurinha que começa.

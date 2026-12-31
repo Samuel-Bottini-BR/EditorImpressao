@@ -14,7 +14,21 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 
 - [x] 1. Os motivos e o aviso, para o Samuel ver. Commit `25074b6a`. O Samuel respondeu (D-1193).
 - [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
-- [ ] 3. A miniatura de um momento só (defeito 1).
+- [ ] 3. A miniatura de um momento só (defeito 1). Código escrito e provas do defeito passando. **PARADO:** um teste antigo falhou uma
+  vez (ver "Parada no item 3"). Os itens 4, 5 e 6 não começaram.
+
+## Parada no item 3 (30/12/2026)
+
+`tests/test_graves_d648_cartoes_da_tela_cheia.py::test_d648_os_quatro_cartoes_mostram_a_pagina_com_o_filtro_de_cada_um` falhou uma vez:
+"não aconteceu a tempo: os quatro cartões com a página". Foi na rodada dos testes ao redor em quatro partes ao mesmo tempo; os outros 78
+dessa rodada passaram. A saída e as repetições estão em `conserto/item3-teste-que-falhou.txt`.
+
+- Repetido depois, com o mesmo código: passou 13 vezes em 13 (2 sozinho, 3 alternado, 8 com quatro ao mesmo tempo).
+- Sozinho e alternado com o código de partida, as duas cópias sem `modelos`: 9,7 a 14,1 s agora, 13,2 a 14,5 s antes. O item 3 não o
+  deixou mais lento.
+- Com quatro ao mesmo tempo e com `modelos`: 34 a 36 s, de um limite de 60 s.
+- **A causa provável é o computador carregado; não está provada.** A falha não se repetiu, e não rodei o código de partida com `modelos`
+  e carga. Nenhum teste antigo foi mudado.
 - [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento).
 - [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela).
 - [ ] 6. Conferir tudo e entregar.
@@ -174,7 +188,8 @@ tipo e de arquivo (`faixa_da_sobra`, `desentortar_por_medir`, `_julga_os_avisos_
    duas linhas "de cada instante" da lista (a).
    Tempo medido com 1.010 páginas (projeto montado só para medir; o livro de mais páginas do acervo, o Marial, tem 907): refazer a
    conta das margens 12,5 ms; copiar o livro 4,8 ms (pior 11,3); a chave com a conta 0,6 ms. Por figurinha, no fio da tela: cerca de
-   18 ms. A medida de cada página não é refeita. Falta medir no livro de verdade.
+   18 ms. A medida de cada página não é refeita. **No livro de verdade deu mais** (Marial, 907 páginas): conta 34,6 ms (pior 50,6) e
+   cópia do livro 37,3 ms (pior 53,2), cerca de 72 ms por figurinha (`conserto/item3-tempo-da-figurinha.txt`).
 
 **Defeito 2: o recado, a nova tentativa e nada guardado com erro.**
 1. `core/motor_da_pagina.py` ganha uma função só, que a ferramenta chama quando falha, com o nome dela e o motivo. O recado fica no
@@ -264,7 +279,9 @@ com o aviso, ela não tenta sozinha.
 
 ## Ressalvas
 
-- O defeito 1 foi só lido no código; ainda não o refiz (é o item 2). As linhas "lido" também não foram provadas.
+- O defeito 1 foi refeito nas provas do item 2 e passa com o código do item 3. As linhas "lido" do defeito 2 seguem as provas do item 2.
+- A cópia do livro custa uns 37 ms no fio da tela a cada desenho que começa, num livro de 907 páginas, e a figurinha soma mais 35 ms.
+  Não medi quanto era antes, nem no notebook do Kaique. O filtro de velocidade do GitHub ainda não rodou.
 - Falta de memória de verdade: não consegui provocar em "Suavizar as letras"; não tentei em gravura, Dividir, "Cortar seguindo o
   conteúdo", leitor de texto e modelo de figuras.
 - Sem tempo medido: a biblioteca do preto (o erro posto não pega depois de ela aquecida; aparece "PAROU" no `.txt`), Dividir e

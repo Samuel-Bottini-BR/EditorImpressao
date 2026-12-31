@@ -1,5 +1,5 @@
 Provas do conserto no código de partida (sem uma linha do programa mudada), 30/12/2026.
-126 provas, 106 falham. Cada uma: o nome e a mensagem com que falhou.
+126 provas, 118 falham. Cada uma: o nome e a mensagem com que falhou.
 PASSOU: passa também no código antigo (o que tem de continuar igual, ou o caso em que o defeito não aparece).
 
 test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_chave_da_figurinha_muda_com_a_conta_das_margens
@@ -18,7 +18,7 @@ test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_n
     AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
 test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[Melhorar]
     PASSOU
-test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[o PDF n\xe3o deixa tirar o fundo]
+test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[o PDF não deixa tirar o fundo]
     PASSOU
 test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf[tira]
     AssertionError: tira, página 1 (Margens iguais, cortada, girada e dois Ctrl+Z): não é a página do PDF (3.92% dos pontos com mais de 48 tons de diferença; diferença média de 7.71 tons em 255)
@@ -36,10 +36,10 @@ test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_n
     AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
 test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[tirar_fundo]
     AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
-test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[M\xe1gico pro]
+test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[Mágico pro]
     PASSOU
-test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf[Todas as p\xe1ginas]
-    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf[Todas as páginas]
+    AssertionError: Todas as páginas, página 1 (Margens iguais, cortada, girada e dois Ctrl+Z): não é a página do PDF (3.92% dos pontos com mais de 48 tons de diferença; diferença média de 7.71 tons em 255)
 test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[endireitar]
     AssertionError: o PDF nem chamou a ferramenta: usou o que ficou na memória, feito com o erro
 test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[figuras_no_tirar_fundo]
@@ -74,10 +74,10 @@ test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao
     AssertionError: nenhum aviso na tela
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[modelo_no_tirar_fundo]
     AssertionError: nenhum aviso na tela
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-chuvisco]
-    PASSOU
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-desentortar]
-    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-chuvisco]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-desentortar]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-reduzir_cores]
     AssertionError: assert [] == ['A ferrament...se o Samuel.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-pontinhos]
@@ -122,12 +122,12 @@ test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao
     AssertionError: nenhum aviso na tela
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[filtro_inteiro]
     AssertionError: a página sumiu
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-letras_com_a_cor]
-    PASSOU
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-suavizar]
-    PASSOU
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-endireitar]
-    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-letras_com_a_cor]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-suavizar]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-endireitar]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-igualar_luz]
     AssertionError: assert [] == ['A ferrament...se o Samuel.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-jeito_do_preto]
@@ -146,8 +146,8 @@ test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_falha_no_erros_log_diz
     AssertionError: []
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_trocar_o_filtro_e_voltar
     AssertionError: nenhum aviso na tela
-test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia, com uma op\xe7\xe3o mexida nela]
-    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia, com uma opção mexida nela]
+    AssertionError: não chegou a tempo: o aviso na janela (tela cheia, com uma opção mexida nela)
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_figurinha_e_refeita_quando_a_ferramenta_da_certo
     AssertionError: nenhum aviso na tela
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_no_pdf_a_ferramenta_e_tentada_de_novo_e_o_aviso_some
@@ -172,12 +172,12 @@ test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao
     AssertionError: nenhum aviso na tela
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[tirar_fundo]
     AssertionError: nenhum aviso na tela
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-reduzir_cores]
-    PASSOU
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-pontinhos]
-    PASSOU
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-conteudo]
-    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-reduzir_cores]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-pontinhos]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-conteudo]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-chuvisco]
     AssertionError: assert [] == ['A ferrament...se o Samuel.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-desentortar]
@@ -222,10 +222,10 @@ test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao
     AssertionError: nenhum aviso na tela
 test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[figuras_no_tirar_fundo]
     AssertionError: nenhum aviso na tela
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-igualar_luz]
-    PASSOU
-test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-jeito_do_preto]
-    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-igualar_luz]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou memória-jeito_do_preto]
+    AssertionError: assert [] == ['Faltou memó...nte de novo.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-letras_com_a_cor]
     AssertionError: assert [] == ['A ferrament...se o Samuel.']
 test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-suavizar]

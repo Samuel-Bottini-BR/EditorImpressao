@@ -940,7 +940,11 @@ class _Pedido:
     para a pagina de verdade: revisao de 10/11, M3), desenhada pelo motor e posta
     no lugar dela como no PDF (core/pipeline.miniatura_como_no_pdf): `altura`
     (pontos), `assinatura` (o lugar dela na folha, dito pela tela) e `conta` (a
-    conta das margens iguais da tela). `dpi` fica 0: nao e uma resolucao de tela.
+    conta das margens iguais da tela). `lugar`: a funcao da tela que diz os dois,
+    chamada de novo na hora de comecar (GerenciadorPrevias._fotografar), para o
+    lugar ser o do mesmo momento da fotografia (conserto de 30/12/2026: a conta era
+    a da hora do pedido, e a pagina a da hora do desenho). `dpi` fica 0: nao e uma
+    resolucao de tela.
     `pronta_na_memoria`: a pagina grande de tamanho real dela, se ja estava na
     memoria na hora de comecar (ai nada e desenhado: so composto e diminuido)."""
 
@@ -948,7 +952,7 @@ class _Pedido:
 
     __slots__ = ("chave", "tipo", "indice", "dpi", "filtro", "rotacao", "prioridade", "vez", "foto",
                  "impressao", "guardados", "valendo", "no_tamanho_da_tela", "altura", "assinatura", "conta",
-                 "pronta_na_memoria", "livro")
+                 "lugar", "pronta_na_memoria", "livro")
 
     def __init__(self, chave: str, tipo: str, indice: int, dpi: int,
                  prioridade: int = PRIORIDADE_DA_VEZ, filtro: str | None = None,
@@ -962,6 +966,7 @@ class _Pedido:
         self.guardados: Guardados | None = None
         self.valendo = True                      # False: a pagina mudou depois (invalidar)
         self.altura, self.assinatura, self.conta = 0, "", None      # so da MINIATURA
+        self.lugar = None                                           # idem
         self.pronta_na_memoria: np.ndarray | None = None
         # o tamanho do livro na hora de comecar (entra na impressao digital: a marca da pagina no disco)
         self.livro = ""
@@ -1567,6 +1572,8 @@ class GerenciadorPrevias(QObject):
         del self._pedidas[pedido.chave]
         if not 0 <= pedido.indice < len(self.projeto.paginas):
             return False
+        if pedido.lugar is not None:
+            pedido.assinatura, pedido.conta = pedido.lugar(pedido.indice)
         chave = self._chave_de_agora(pedido)
         if chave != pedido.chave and (chave in self._pedidas or self._de_verdade(chave) in self._cache):
             return False
@@ -1751,15 +1758,17 @@ class GerenciadorPrevias(QObject):
         as margens). Mudou qualquer coisa que muda a miniatura, a chave e outra."""
         return f"{indice}:miniatura:{int(altura)}:{self.chave(indice, self.dpi_da_tela)}:{assinatura}"
 
-    def pedir_miniatura(self, indice: int, altura: int, assinatura: str = "", conta_das_margens=None) -> str:
+    def pedir_miniatura(self, indice: int, altura: int, assinatura: str, lugar) -> str:
         """Poe na fila a miniatura da pagina `indice` (a pagina do PDF, posta no lugar dela e diminuida a `altura`
         pontos), por ultimo (PRIORIDADE_DAS_MINIATURAS: so com nada mais andando, uma por vez). Devolve a chave; o
         sinal `pronta` avisa quando chegar (pedido_de(chave).tipo == MINIATURA). Quem guarda a imagem e quem a
-        mostra (a tira): aqui nada fica. Ja pedida: nada muda (a ordem e a da primeira vez)."""
+        mostra (a tira): aqui nada fica. Ja pedida: nada muda (a ordem e a da primeira vez).
+        `assinatura`: o lugar dela na folha agora. `lugar(indice)` -> (assinatura, conta das margens): a mesma
+        resposta, perguntada de novo quando o desenho comeca (_Pedido.lugar)."""
         chave = self.chave_da_miniatura(indice, altura, assinatura)
         if 0 <= indice < len(self.projeto.paginas) and chave not in self._pedidas:
             pedido = _Pedido(chave, _Pedido.MINIATURA, indice, 0, PRIORIDADE_DAS_MINIATURAS)
-            pedido.altura, pedido.assinatura, pedido.conta = int(altura), assinatura, conta_das_margens
+            pedido.altura, pedido.assinatura, pedido.lugar = int(altura), assinatura, lugar
             self._por_na_fila(pedido)
         return chave
 

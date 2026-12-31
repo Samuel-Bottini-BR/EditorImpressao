@@ -294,19 +294,20 @@ class Fotografia:
     (vistoria FL-02). Com a cópia, a imagem é sempre a de um estado só, e a régua pode andar enquanto o desenho roda.
     Tirar a fotografia no fio da tela (quem muda a página é ele).
 
-    O livro da fotografia é uma cópia rasa: as outras páginas são as de verdade (o tamanho do livro as lê)."""
+    É o LIVRO INTEIRO daquele momento: as outras páginas e folhas também são cópias, porque o desenho de uma página lê
+    as outras (o tamanho do livro, as margens iguais). Conserto de 30/12/2026 (defeito da figurinha com a margem errada
+    depois de dois Ctrl+Z): até ali só a página fotografada era cópia. Custa uns 5 ms num livro de 1.010 páginas.
+    Arriscado: voltar a deixar as outras páginas vivas."""
 
     def __init__(self, projeto: Any, indice: int) -> None:
         self.indice = indice
         self._de_verdade = projeto.paginas[indice]
         self._projeto_de_verdade = projeto
         self.projeto = copy.copy(projeto)
-        self.projeto.paginas = list(projeto.paginas)
-        self.projeto.folhas = list(projeto.folhas)
-        self.pagina = _copia_rasa(self._de_verdade)
-        self.projeto.paginas[indice] = self.pagina
-        self.folha = _copia_rasa(projeto.folhas[self.pagina.folha])
-        self.projeto.folhas[self.pagina.folha] = self.folha
+        self.projeto.paginas = [_copia_rasa(p) for p in projeto.paginas]
+        self.projeto.folhas = [_copia_rasa(f) for f in projeto.folhas]
+        self.pagina = self.projeto.paginas[indice]
+        self.folha = self.projeto.folhas[self.pagina.folha]
 
     def ainda_e_a_mesma(self) -> bool:
         """A página `indice` do livro ainda é esta? (dividir, juntar e mudar de lugar trocam as páginas de número)"""

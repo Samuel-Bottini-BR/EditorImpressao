@@ -112,15 +112,17 @@ def test_tem_que_barrar_a_chave_da_figurinha_muda_com_a_conta_das_margens(tela):
     """A causa do defeito 1, sozinha: outra conta das margens é outra chave, mesmo sem uma medida nova. Falha no código
     antigo: a chave só contava quantas vezes as margens tinham sido medidas."""
     _com_margens(tela)
-    tela._girar()                                         # a página 3 deitada: a folha do livro alarga
-    _acalmar(tela)
-    tela.desfazer()                                       # daqui em diante as medidas são todas conhecidas
+    for indice in (0, 1, 2):                              # as três do mesmo tamanho, menores; a 3 por último
+        tela.ir_para_pagina(indice)
+        tela._mover_recorte((0.1, 0.1, 0.8, 0.8))
+        _acalmar(tela)
+    tela.desfazer()                                       # a 3 volta a ser a maior: as medidas já são conhecidas
     _acalmar(tela)
     conta, chave = tela._conta_das_margens(), tela._chave_da_miniatura(0)
     tela.refazer()
     outra_conta, outra_chave = tela._conta_das_margens(), tela._chave_da_miniatura(0)
     assert conta is not None and outra_conta is not None
-    assert conta != outra_conta, "a mudança da página 3 não mudou a conta das margens: o teste não provou nada"
+    assert conta.tamanho_do_livro != outra_conta.tamanho_do_livro, "a folha do livro não mudou: o teste não provou nada"
     assert chave != outra_chave, "a página 1 sai em outro lugar da folha, e a chave da figurinha dela é a mesma"
 
 

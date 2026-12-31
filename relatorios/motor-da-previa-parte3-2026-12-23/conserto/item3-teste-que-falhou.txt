@@ -1,0 +1,43 @@
+O teste antigo que falhou uma vez, no item 3 (30/12/2026)
+
+A falha: quatro partes dos testes ao redor rodando ao mesmo tempo no PC, com o código do item 3.
+
+.F..................                                                     [100%]
+================================== FAILURES ===================================
+____ test_d648_os_quatro_cartoes_mostram_a_pagina_com_o_filtro_de_cada_um _____
+tests\test_graves_d648_cartoes_da_tela_cheia.py:75: in test_d648_os_quatro_cartoes_mostram_a_pagina_com_o_filtro_de_cada_um
+    _esperar(lambda: (cheia.atualizar() or True)
+tests\test_decisoes_9b2.py:146: in _esperar
+    raise AssertionError(f"n�o aconteceu a tempo: {motivo}")
+E   AssertionError: n�o aconteceu a tempo: os quatro cart�es com a p�gina
+=========================== short test summary info ===========================
+FAILED tests/test_graves_d648_cartoes_da_tela_cheia.py::test_d648_os_quatro_cartoes_mostram_a_pagina_com_o_filtro_de_cada_um
+1 failed, 19 passed in 166.91s (0:02:46)
+
+
+Repetições depois da falha, sem mudar código. O teste espera no máximo 60 s.
+
+sozinho, código do item 3, com a pasta modelos:
+  19.73s  |  2 passed in 25.74s
+  19.22s  |  2 passed in 25.78s
+sozinho, código de partida, sem a pasta modelos:
+  10.89s  |  2 passed in 16.99s
+  12.11s  |  2 passed in 16.19s
+alternado, código de partida, sem modelos:
+  14.45s  |  2 passed in 18.42s
+  13.20s  |  2 passed in 17.16s
+  14.00s  |  2 passed in 18.14s
+alternado, código do item 3, sem modelos:
+  14.12s  |  2 passed in 21.56s
+  9.71s  |  2 passed in 12.91s
+  10.75s  |  2 passed in 13.74s
+quatro ao mesmo tempo, código de partida, sem modelos (2ª volta):
+  17.04s  |  2 passed in 21.21s
+  17.12s  |  2 passed in 21.18s
+  17.21s  |  2 passed in 21.42s
+  17.17s  |  2 passed in 21.46s
+quatro ao mesmo tempo, código do item 3, com modelos (2ª volta):
+  34.62s  |  2 passed in 48.96s
+  34.38s  |  2 passed in 47.95s
+  34.78s  |  2 passed in 49.27s
+  34.48s  |  2 passed in 48.77s

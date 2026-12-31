@@ -174,7 +174,7 @@ from core import fundo_tirado as fundo_tirado_core   # D-646/D-699: o fundo tira
 from core.pipeline import (FORCA_DO_REFORCO, acertar_alertas_de_cor, acertar_alertas_do_fundo,
                            acertar_faixa_do_livro, angulo_aplicado,
                            angulo_da_pagina, angulos_medidos, corte_alargado, jeito_de_dividir,
-                           marcas_do_aviso, recalcular_divisao, usa_tirar_fundo)
+                           lugar_pelas_margens, marcas_do_aviso, recalcular_divisao, usa_tirar_fundo)
 from core.filtros import (
     ALGORITMOS_PB,
     MAGICO_PRO,
@@ -249,6 +249,8 @@ from ui.widgets.visualizador import (
 )
 
 DPI_PREVIA = DPI_DA_TELA
+
+_A_DE_AGORA = object()        # _assinatura_do_como_sai: "a conta das margens de agora" (None é "sem margens")
 
 # Etapa 5 da obra (ferramenta Mover): o maior tamanho do conteúdo, em vezes o
 # de como veio (o mesmo teto do arrasto, ui/widgets/visualizador.MAIOR_CONTEUDO,
@@ -720,8 +722,6 @@ class TelaConferir(QWidget):
         # tela, virada se a pessoa girou, até a nova chegar (_pagina_na_tela).
         self._mostradas: "OrderedDict[int, _Mostrada]" = OrderedDict()
         self._numeros_das_imagens = itertools.count(1)
-        # quantas vezes as margens do livro foram medidas (_assinatura_do_como_sai)
-        self._vezes_das_margens = 0
 
         self._agendar = QTimer(self)
         self._agendar.setSingleShot(True)
@@ -4886,12 +4886,13 @@ class TelaConferir(QWidget):
             return
         pagina = self.projeto.paginas[self.indice_pagina]
         chegaram = {}
+        lugar = self._assinatura_do_como_sai(self.indice_pagina)
         for chave, cartao in self.cartoes.items():
             amostra = self.previas.pegar_com_filtro(self.indice_pagina, DPI_AMOSTRA_DOS_CARTOES, chave)
             if amostra is None:
                 continue                              # a de antes fica (D-1046)
             chegaram[chave] = amostra
-            marca = (id(amostra), self._assinatura_do_como_sai(self.indice_pagina))
+            marca = (id(amostra), lugar)
             if self._nos_cartoes.get(chave) == marca:
                 continue
             self._nos_cartoes[chave] = marca
@@ -4981,16 +4982,34 @@ class TelaConferir(QWidget):
                     or pagina.tamanho_folha_cm is not None
                     or etapas_core.conteudo_mexido(self.projeto, pagina))
 
-    def _assinatura_do_como_sai(self, indice: int) -> str:
+    def _assinatura_do_como_sai(self, indice: int, conta=_A_DE_AGORA) -> str:
         """O que muda a página composta (D-547) além da prévia: o lugar e o
         tamanho do conteúdo, a folha e as margens (core/motor_da_pagina.
-        impressao_da_composicao), com a vez em que as margens do livro foram
-        medidas. Vai junto na chave de quem guarda a página composta (o lado a
-        lado, a miniatura da página movida)."""
+        impressao_da_composicao), com o que a conta das margens iguais faz com
+        esta página (core/pipeline.lugar_pelas_margens): conta diferente, chave
+        diferente. Vai junto na chave de quem guarda a página composta (o lado
+        a lado, os cartões, as miniaturas). `conta`: a das margens, para quem
+        pergunta de muitas páginas seguidas não a refazer (35 ms no Marial,
+        de 907 páginas).
+
+        Conserto de 30/12/2026: aqui ia quantas vezes as margens tinham sido
+        medidas. Com dois Ctrl+Z seguidos as medidas já eram conhecidas, a conta
+        mudava sem medida nova, e a figurinha ficava com a margem errada até o
+        livro ser reaberto."""
         if self.projeto is None or not 0 <= indice < len(self.projeto.paginas):
             return ""
-        return ":" + impressao_da_composicao(self.projeto, self.projeto.paginas[indice],
-                                             self._vezes_das_margens)
+        if conta is _A_DE_AGORA:
+            conta = self._conta_das_margens()
+        pagina = self.projeto.paginas[indice]
+        return ":" + impressao_da_composicao(self.projeto, pagina,
+                                             lugar_pelas_margens(self.projeto, pagina, conta))
+
+    def _lugar_da_miniatura(self, indice: int) -> tuple:
+        """(assinatura, conta das margens) da página AGORA: o que a miniatura
+        dela usa além da imagem. A fila das prévias pergunta aqui de novo quando
+        o desenho começa (ui/tarefas._Pedido.lugar)."""
+        conta = self._conta_das_margens()
+        return self._assinatura_do_como_sai(indice, conta), conta
 
     def _medir_as_margens(self) -> None:
         from ui.tarefas import TarefaMedirAsMargens
@@ -5004,7 +5023,6 @@ class TelaConferir(QWidget):
 
     def _margens_medidas(self) -> None:
         """A medida das margens chegou: pinta os cartoes de novo."""
-        self._vezes_das_margens += 1
         self.atualizar()
 
     def _conferir_qualidade_do_preto_e_branco(self, pagina, resultados: dict) -> None:
@@ -5682,10 +5700,10 @@ class TelaConferir(QWidget):
                 # da vizinha, de quem ela copia só o tamanho)
                 self._miniatura_branca(indice)
                 continue
-            assinatura = self._assinatura_do_como_sai(indice)
+            assinatura = self._assinatura_do_como_sai(indice, conta)
             chave = self.previas.chave_da_miniatura(indice, altura, assinatura)
             if self.tira._como_sai.get(indice, ("",))[0] != chave:
-                self.previas.pedir_miniatura(indice, altura, assinatura, conta)
+                self.previas.pedir_miniatura(indice, altura, assinatura, self._lugar_da_miniatura)
 
     def _agendar_as_miniaturas(self) -> None:
         """A tira ou a grade rolou ou mudou de tamanho: as miniaturas à vista

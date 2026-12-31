@@ -5274,6 +5274,25 @@ def conta_das_margens_para_a_tela(projeto: Projeto):
     return conta
 
 
+def lugar_pelas_margens(projeto: Projeto, pagina: ConfigPagina, conta) -> tuple | None:
+    """O que a `conta` das margens iguais faz com ESTA pagina: as margens, o
+    alinhamento, o tamanho do livro, se ela esta fora da conta e o centro do
+    conteudo dela (o que ContaDoLivro.margens_da_pagina usa). Sem conta, None.
+    Entra na chave de quem guarda a pagina composta (ui/tela_conferir.
+    _assinatura_do_como_sai): lugar diferente, chave diferente. Conserto de
+    30/12/2026: a chave so contava quantas vezes as margens tinham sido medidas,
+    e com dois Ctrl+Z seguidos a conta mudava sem a chave mudar. Arriscado:
+    deixar de fora algo que margens_na_tela usa."""
+    if conta is None:
+        return None
+    posicao = next((i for i, p in enumerate(projeto.paginas_ativas) if p is pagina), None)
+    if posicao is None:
+        return None
+    m = conta.margens
+    return ((m.esquerda, m.cima, m.direita, m.baixo), tuple(conta.alinhamento), tuple(conta.tamanho_do_livro),
+            posicao in conta.fora_da_conta, conta.centros[posicao] if posicao < len(conta.centros) else None)
+
+
 def margens_na_tela(img: np.ndarray, projeto: Projeto, pagina: ConfigPagina, conta) -> np.ndarray:
     """Item 2.4: a pagina da tela (em qualquer resolucao) com as margens iguais,
     como sai no PDF: a resolucao da imagem sai do tamanho medido da pagina.
