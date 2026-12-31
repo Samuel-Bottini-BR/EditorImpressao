@@ -1,6 +1,6 @@
-"""As 29 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
+"""As 21 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
 cinza), oito por folha, para ver de uma vez se o corte tirou letra, cabecalho ou numero. So le os PDFs; grava as folhas em <saida>.
-A lista das 29 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
+A lista das 21 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
 Uso: python cortadas_a_mao.py <pasta com o.pdf e e.pdf> <saida>
 """
 import os, sys
@@ -8,8 +8,7 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-QUAIS = [2, 4, 6, 9, 15, 26, 29, 32, 37, 53, 58, 77, 82, 96, 106, 110, 125, 140, 147, 164, 180, 192, 197, 202, 218, 224, 228,
-         248, 249]
+QUAIS = [6, 8, 9, 37, 54, 64, 72, 83, 112, 130, 155, 171, 196, 216, 231, 238, 249, 258, 266, 278, 282]
 
 
 def sumido(o, e, n):

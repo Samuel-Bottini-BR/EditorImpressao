@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Psicologia</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Psicologia</h1>
+<p>Revisão de 31/12/2026 de "Psicologia" (Mário Ferreira dos Santos), 284 páginas.
+Grupo do livro: <strong>xerox em preto puro, uns 210 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio.</strong> É o mesmo grupo de "O homem perante o infinito", "O problema social" e "Noologia geral".
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (21 páginas cortadas à mão), Preto e branco e "Margens iguais". Nenhum texto se perdeu; sumiram quatro números de caderno do pé.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores.</strong> Copiei os dois PDFs para o rascunho (<code>copiar_para_rascunho.py</code>).</li>
+<li><strong>Folha de contato do original e do editado:</strong> a ordem das folhas, as páginas em branco, as aberturas.</li>
+<li><strong>A regra de ligar as páginas:</strong> a página N do PDF vem da folha (N + 2) dividido por 2, sem o resto; lado esquerdo se N é par, direito se é ímpar. O número impresso é sempre N + 2. Conferi pelo índice: todas as aberturas caem na página que ele diz.</li>
+<li><strong>Medi antes de olhar:</strong> tamanho, altura, lado do texto, páginas repetidas, tinta que não chegou ao PDF.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 284, em grupos de 14 a 30, e escrevi as linhas depois de cada grupo.</li>
+<li><strong>Só depois de olhar as 284</strong> li o projeto guardado, o registro e o diário de quem editou.</li>
+<li><strong>As 21 cortadas à mão, outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>).</li>
+<li><strong>Li no programa a conta do corte</strong> (<code>core/corte_pelo_conteudo.py</code>), para explicar as alturas.</li>
+<li><strong>Montei oito prints</strong> (<code>prints_psicologia.py</code>) e abri todos.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 00:31 pelo relógio do computador; a última página foi olhada antes das 00:50 e os prints ficaram prontos às 00:51. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>cabecalho.py</code></strong> achou quase tudo: as páginas com número de caderno (p. 15, 79...), as curtas (p. 102, 160, 202, 284).</li>
+<li><strong>Nas aberturas ele mede a linha "ARTIGO", e não a "TEMA"</strong>, que é estreita demais para ele. Compare as aberturas entre si: aqui a comum é 4,4 cm e as erradas dão 3,5 (p. 19, 27, 65, 73, 85, 105, 185, 217, 233, 279).</li>
+<li><strong><code>o_que_sumiu.py</code></strong> apontou os quatro números de caderno sumidos (p. 47, 63, 95, 127). É coisa de 1 por 2 milímetros: no olho, passa fácil.</li>
+<li><strong><code>o_que_sumiu.py</code> e <code>perda_junto_do_texto.py</code></strong> apontaram também as p. 24 e 35: eram os bilhetes amarelos do leitor, que não são do livro.</li>
+<li><strong>O corte guardado no projeto explica a altura.</strong> São quatro números: começo de lado, começo de cima, largura e altura. A altura é a mesma em todas as páginas; o que muda é o começo de cima. Quem lê o terceiro e o quarto como "fim" se engana (eu me enganei).</li>
+<li><strong><code>lugar_do_texto.py</code></strong> e <strong><code>paginas_repetidas.py</code>:</strong> nada, e estava certo.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Uma explicação só para as três mudanças de altura.</strong> O corte tem a mesma altura no livro todo, e o programa põe o que achou na página no meio dela (lido no código). Então:</li>
+<li>página com número de caderno no pé tem mais conteúdo, e o texto sobe quase 8 mm (13 páginas; na p. 191, 5 mm);</li>
+<li>página curta tem menos conteúdo, e o texto desce de 14 a 26 mm (p. 102, 160, 202, 284);</li>
+<li>abertura em que a linha "TEMA" não conta como conteúdo sobe 9 mm (10 páginas). Esta última parte é dedução, tirada dos números do corte.</li>
+<li><strong>O número do caderno some em algumas páginas e fica em outras</strong> (sumiu na p. 47, 63, 95 e 127; ficou em 13).</li>
+<li><strong>O PDF de origem com comentários de leitor</strong> (p. 24, 35 e 56).</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>O corte tira toda a sombra da dobra</strong> (p. 9, 112, 202, 258).</li>
+<li><strong>O endireitar acerta</strong> até as bem tortas (p. 229, 231, 248, 250).</li>
+<li><strong>Página em branco mais estreita:</strong> 8 das 10 (p. 18, 26, 84, 104, 162, 172, 184, 232).</li>
+<li><strong>Letras falhadas no scan,</strong> aqui quase sempre no terço de cima da página (p. 150, 180, 182, 192, 238).</li>
+<li><strong>Folha com degrau no scan</strong> (p. 166).</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> texto do livro inteiro mais para o pé; título de abertura sumido; cabeçalho ou número de página sumido; folha repetida; risco da dobra; sujeirinha que muda o lugar do texto em 5 mm ou mais.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> muda a altura do texto conforme o que há na página (p. 79, 102, 279).</li>
+<li><strong>O programa:</strong> corta o número do caderno, e avisa "Corte deixou algo de fora" (p. 47, 63, 95, 127).</li>
+<li><strong>Quem editou:</strong> acertou à mão as páginas curtas e esqueceu quatro (p. 102, 160, 202, 284). As três primeiras têm de frente uma página só com o título, e a última não tem página de frente: a comparação com a da frente não acusa.</li>
+<li><strong>Quem editou:</strong> não anotou os quatro avisos de "Corte deixou algo de fora" que ficaram.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Liste as páginas de 16 em 16 a partir da primeira que traz número de caderno</strong> (aqui 15, 31, 47... até 271) e olhe o pé de cada uma.</li>
+<li><strong>Liste todas as aberturas e compare a altura entre elas,</strong> não com a página da frente.</li>
+<li><strong>Liste todas as páginas curtas</strong> e compare com a altura do livro, também as que têm uma página em branco ou só de título na frente.</li>
+<li><strong>Procure no projeto guardado o aviso <code>corte_deixou_tinta_fora</code>:</strong> dá a lista pronta do que o corte tirou.</li>
+<li><strong>O programa das imagens traz o número impresso do livro anterior.</strong> Acerte a conta em <code>lado_a_lado.py</code> antes de começar (aqui é N + 2).</li>
+<li><strong>Erros de impressão do próprio livro:</strong> "asssociacionistas" (p. 234), "subtstância" (p. 262). Estão no scan.</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim: acaba na p. 284 (286 do livro), dentro do último artigo do índice, com a frase fechada. É o volume III de uma coleção.</li>
+<li><strong>No PDF do relatório, o print encolhe para caber no resto da folha.</strong> Aconteceu com dois; uma quebra de página antes do título resolveu (ver o <code>erros.md</code>).</li>
+<li><strong>A trava às vezes acusa "trancada por outra abertura"</strong> ao abrir muitas imagens juntas. As imagens vieram mesmo assim.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Depois do corte, comparar a altura do cabeçalho de todas as páginas com a do livro, e das aberturas entre si.</li>
+<li>Olhar cada aviso "Corte deixou algo de fora" e anotar o que ficou de fora.</li>
+<li>Antes de editar, ver se o PDF de origem traz comentários de leitor (quem editou fez isso bem aqui).</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linhas MFS-069 e MFS-070), o diário de quem editou e o projeto guardado, lidos só depois de olhar as 284 páginas.</li>
+<li><code>core/corte_pelo_conteudo.py</code>, só lido.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 00:53</p>
+</body>
+</html>
