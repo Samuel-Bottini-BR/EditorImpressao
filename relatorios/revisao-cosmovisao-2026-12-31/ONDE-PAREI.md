@@ -15,7 +15,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Em andamento: item 1, olhadas 50 de 264.
+Em andamento: item 1, olhadas 100 de 264.
 
 ## Plano (copiado da ordem)
 
@@ -60,7 +60,7 @@ Nada muda no programa nem no PDF: só leio. (O que o Kaique tem na mão ao impri
 
 ## As páginas, uma linha cada
 
-Olhadas 50 de 264, cada uma ao lado do original.
+Olhadas 100 de 264, cada uma ao lado do original.
 
 - 1: certa; folha de rosto; o nome do autor não está no scan: a folha já foi fotografada com o título encostado na beirada; título e "2.ª EDIÇÃO" inteiros
 - 2 (impressa 6): certa; verso do rosto; número de biblioteca escrito à mão no branco da esquerda, não cobre texto; ciscos do scan
@@ -112,3 +112,53 @@ Olhadas 50 de 264, cada uma ao lado do original.
 - 48 (impressa 52): certa; "verdadeiro", "caso" e "reduzem" falhados, já no scan
 - 49 (impressa 53): certa
 - 50 (impressa 54): certa
+- 51 (impressa 55): certa; "relação" e "está" falhados e um cisco no pé, já no scan
+- 52 (impressa 56): certa; cisco sobre "de" e no alto, já no scan
+- 53 (impressa 57): certa; faixa preta dupla do scanner no alto saiu inteira no corte à mão; nenhuma letra foi junto; texto 5 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 54 (impressa 58): certa
+- 55 (impressa 59): certa; o "F" de "FILOSOFIA" e o começo das linhas falhados, já no scan; texto 4 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 56 (impressa 60): certa; "até" falhado, já no scan; texto 13 mm mais alto que nas outras
+- 57 (impressa 61): certa; "digressão" falhado, já no scan
+- 58 (impressa 62): certa
+- 59 (impressa 63): certa; "Kant", "próprias", "experiência" e "conhecimento" falhados, já no scan
+- 60 (impressa 64): certa; "por" falhado, já no scan
+- 61 (impressa 65): certa
+- 62 (impressa 66): certa
+- 63 (impressa 67): certa; folha torta no scan, endireitada; "nossa" e "infinito" falhados, já no scan
+- 64 (impressa 68): certa
+- 65 (impressa 69): certa; texto 6 mm mais alto que nas outras; texto 3 mm mais para a esquerda que nas outras
+- 66 (impressa 70): certa
+- 67 (impressa 71): certa; começo das linhas fraco e "tempo absoluto" falhado, já no scan
+- 68 (impressa 72): certa; o branco maior antes da última frase é do livro; texto 4 mm mais para a direita que nas outras
+- 69 (impressa 73): certa; começo das linhas fraco, já no scan
+- 70 (impressa 74): certa; "só" falhado, já no scan
+- 71 (impressa 75): certa; folha torta no scan, endireitada; "separabilidade", "Metafísica" falhados, já no scan
+- 72 (impressa 76): certa
+- 73 (impressa 77): certa; letra trocada em "razão", já no scan
+- 74 (impressa 78): certa; página torta (1 grau e meio): já é torta no scan e o programa não endireitou; a nota do pé está inteira, as três linhas; texto 6 mm mais alto que nas outras
+- 75 (impressa 79): certa; texto 10 mm mais alto que nas outras
+- 76 (impressa 80): certa
+- 77 (impressa 81): certa
+- 78 (impressa 82): certa
+- 79 (impressa 83): certa
+- 80 (impressa 84): certa; "CONHECIMENTO", "critério", "valor" falhados, já no scan
+- 81 (impressa 85): certa
+- 82 (impressa 86): certa; sinal tipográfico solto no fim da linha de "não.", já no scan
+- 83 (impressa 87): certa; "filosofia nunca", "obra", "absoluto" falhados, já no scan
+- 84 (impressa 88): certa; letras falhadas ("dos", "Outras", "surgido"), já no scan
+- 85 (impressa 89): certa; texto 4 mm mais alto que nas outras; texto 3 mm mais para a esquerda que nas outras
+- 86 (impressa 90): certa
+- 87 (impressa 91): certa; "dos" falhado no fim da linha e ciscos, já no scan
+- 88 (impressa 92): certa; "reduz", "verdadeiro", "sensualista" falhados e ciscos dos dois lados, já no scan
+- 89 (impressa 93): certa
+- 90 (impressa 94): certa
+- 91 (impressa 95): certa; "experimentável", "que", "posição" falhados e umas aspas soltas no fim, já no scan; texto 4 mm mais alto que nas outras; texto 4 mm mais para a direita que nas outras
+- 92 (impressa 96): certa; "CIÊNCIA", "do que" falhados, já no scan; texto 12 mm mais alto que nas outras
+- 93 (impressa 97): certa; texto 6 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 94 (impressa 98): certa
+- 95 (impressa 99): certa
+- 96 (impressa 100): certa; carimbo da biblioteca no canto do alto: encosta no número "100" e na sílaba "cia" (começo da 1ª linha), que se leem; um pedaço do carimbo saiu no corte, nada do livro; "concreta" falhado, já no scan; texto 3 mm mais para a direita que nas outras
+- 97 (impressa 101): certa; duas linhas partidas no meio ("particular com as outras e com o geral"; "os quais a filosofia terá de"), já no scan, iguais no PDF
+- 98 (impressa 102): certa
+- 99 (impressa 103): certa; cisco no alto da faixa do meio, já no scan
+- 100 (impressa 104): certa; folha torta no scan, endireitada; o "Q" de "Quanto" falhado, já no scan; texto 5 mm mais alto que nas outras
