@@ -49,3 +49,58 @@ EM ANDAMENTO: item 1. Medidas feitas; falta olhar as 253 páginas.
 
 - O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um revisor por livro
   (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## As páginas, uma linha cada
+
+Olhadas 50 de 253, cada uma ao lado do original.
+
+- 1: só o título "Tratado de Simbólica"; certa; três pontinhos do scan
+- 2: datas das edições e aviso do pé inteiros; risquinho em pé no alto, do scan
+- 3: ERRO 2: abertura, texto 10 mm mais alto que no livro; índice, primeira parte, inteiro
+- 4: ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras; índice, segunda parte, inteiro; começo das linhas falhado no scan
+- 5 (impressa 9): ERRO 2: abertura, texto 8 mm mais alto que no livro
+- 6 (impressa 10): certa
+- 7 (impressa 11): certa; cabeçalho falhado no scan
+- 8 (impressa 12): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 9 (impressa 13): ERRO 2: abertura, texto 6 mm mais alto que no livro
+- 10 (impressa 14): certa; começo das últimas linhas falhado no scan
+- 11 (impressa 15): certa
+- 12 (impressa 16): certa; começo das últimas linhas falhado no scan
+- 13 (impressa 17): certa; duas palavras fracas no scan ("no filó-")
+- 14 (impressa 18): ERRO 2: abertura, texto 7 mm mais alto que no livro
+- 15 (impressa 19): certa (chave "adaptação" inteira)
+- 16 (impressa 20): certa
+- 17 (impressa 21): certa
+- 18 (impressa 22): certa
+- 19 (impressa 23): certa
+- 20 (impressa 24): certa; começo das linhas falhado no scan
+- 21 (impressa 25): certa
+- 22 (impressa 26): certa
+- 23 (impressa 27): certa
+- 24 (impressa 28): certa
+- 25 (impressa 29): certa
+- 26 (impressa 30): ERRO 2: abertura, texto 8 mm mais alto que no livro; pinta do scan acima do título
+- 27 (impressa 31): certa
+- 28 (impressa 32): certa
+- 29 (impressa 33): certa; pinta do scan ao lado do cabeçalho
+- 30 (impressa 34): certa
+- 31 (impressa 35): cortada à mão; inteira; certa; começo das primeiras linhas falhado no scan
+- 32 (impressa 36): certa
+- 33 (impressa 37): certa
+- 34 (impressa 38): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 35 (impressa 39): ERRO 2: abertura, texto 6 mm mais alto que no livro; pontinho do scan embaixo do texto
+- 36 (impressa 40): certa; a pinta do pé do scan saiu
+- 37 (impressa 41): certa
+- 38 (impressa 42): certa
+- 39 (impressa 43): certa
+- 40 (impressa 44): certa
+- 41 (impressa 45): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 42 (impressa 46): ERRO 2: abertura, texto 6 mm mais alto que no livro
+- 43 (impressa 47): certa
+- 44 (impressa 48): certa; nota de rodapé falhada no scan
+- 45 (impressa 49): certa
+- 46 (impressa 50): certa
+- 47 (impressa 51): certa; letras falhadas no scan
+- 48 (impressa 52): certa
+- 49 (impressa 53): certa
+- 50 (impressa 54): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras

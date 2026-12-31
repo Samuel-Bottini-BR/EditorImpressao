@@ -2,7 +2,7 @@
 lado da lombada, para ver o que ficou junto do corte), à direita a página editada, na mesma escala. Só lê os PDFs.
 
 Ligação (Tratado de simbólica; vista na folha de contato e conferida em cada imagem pelo número impresso): saíram a metade esquerda da folha 1
-e a folha 72 inteira. A página N do PDF vem da folha N//2 + 1 até a p. 141 e da folha N//2 + 2 da p. 142 em diante; esquerda quando N é par.
+e a folha 72 inteira. A página N do PDF vem da folha N//2 + 1 até a p. 141 e da folha N//2 + 2 da p. 142 em diante; esquerda quando N é par. O número impresso é N + 4.
 Uso: python lado_a_lado.py <pasta com o.pdf e e.pdf> <pasta-saida> [dpi=85] [de] [ate]
 """
 import os, sys
@@ -22,7 +22,7 @@ def metade(p, lado):
 
 def livro(n):
     """Número impresso no livro da página n do PDF."""
-    return n + 6
+    return n + 4
 
 
 def onde(n):
