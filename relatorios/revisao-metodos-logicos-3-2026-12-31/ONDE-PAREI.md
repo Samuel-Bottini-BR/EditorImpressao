@@ -25,7 +25,7 @@ EM ANDAMENTO. Item 1 começado.
 
 ## As páginas, uma linha cada
 
-Olhadas 150 de 247, cada uma ao lado do original.
+Olhadas 200 de 247, cada uma ao lado do original.
 
 - 1: certa; objeto preto do scanner acima do título, sem cobrir letra, já no scan; do número carimbado no alto ficou só um risquinho de 3 mm; ciscos do scan
 - 2: certa; em branco, como no livro
@@ -177,3 +177,53 @@ Olhadas 150 de 247, cada uma ao lado do original.
 - 148 (impressa 152): certa; pinta preta do branco da esquerda tirada no corte à mão; fim do cabeçalho falhado, já no scan; texto 4 mm mais para a direita que nas outras
 - 149 (impressa 153): certa
 - 150 (impressa 154): certa
+- 151 (impressa 155): certa
+- 152 (impressa 156): certa; texto 4 mm mais para a direita que nas outras
+- 153 (impressa 157): certa; cisco ao lado do "2)", já no scan
+- 154 (impressa 158): certa; texto 3 mm mais para a direita que nas outras
+- 155 (impressa 159): certa; pinta do branco do pé tirada no corte à mão; fim das linhas de cima fraco, já no scan
+- 156 (impressa 160): certa; duas pintas do branco tiradas no corte à mão; texto inteiro; texto 3 mm mais para a direita que nas outras
+- 157 (impressa 161): certa
+- 158 (impressa 162): certa; fim de "acompa" falhado, já no scan; texto 6 mm mais para a direita que nas outras
+- 159 (impressa 163): certa
+- 160 (impressa 164): certa; texto 3 mm mais para a direita que nas outras
+- 161 (impressa 165): certa; pinta no branco do meio e cisco sobre o número, já no scan; texto 3 mm mais para a direita que nas outras
+- 162 (impressa 166): ERRO: página em branco menor que as outras (13,4 x 19,4 cm; as outras têm 16,3 x 22,9 cm)
+- 163 (impressa 167): certa
+- 164 (impressa 168): certa; texto 5 mm mais para a direita que nas outras
+- 165 (impressa 169): certa; texto 3 mm mais para a direita que nas outras
+- 166 (impressa 170): certa
+- 167 (impressa 171): certa; fim das linhas de cima fraco ("possibili", "actual"), já no scan
+- 168 (impressa 172): certa; texto 4 mm mais para a direita que nas outras
+- 169 (impressa 173): certa
+- 170 (impressa 174): certa; texto 4 mm mais para a direita que nas outras
+- 171 (impressa 175): certa; texto 4 mm mais para a direita que nas outras
+- 172 (impressa 176): certa; cisco do pé tirado no corte à mão; texto inteiro
+- 173 (impressa 177): certa
+- 174 (impressa 178): certa
+- 175 (impressa 179): certa; cabeçalho e número com o traço falhado, já no scan
+- 176 (impressa 180): certa
+- 177 (impressa 181): certa; cisco encostado no "d" de "dade", já no scan
+- 178 (impressa 182): certa
+- 179 (impressa 183): certa
+- 180 (impressa 184): certa; texto 5 mm mais para a direita que nas outras
+- 181 (impressa 185): certa; a pinta redonda do branco da direita saiu no corte; texto 4 mm mais para a direita que nas outras
+- 182 (impressa 186): certa; a pinta do branco da esquerda saiu no corte; texto 4 mm mais para a esquerda que nas outras
+- 183 (impressa 187): certa
+- 184 (impressa 188): certa
+- 185 (impressa 189): certa
+- 186 (impressa 190): certa
+- 187 (impressa 191): certa
+- 188 (impressa 192): certa
+- 189 (impressa 193): certa
+- 190 (impressa 194): certa
+- 191 (impressa 195): certa; fim das linhas de cima e número falhados, já no scan
+- 192 (impressa 196): certa
+- 193 (impressa 197): certa
+- 194 (impressa 198): certa; texto 4 mm mais para a direita que nas outras
+- 195 (impressa 199): certa; número "199" falhado, parece "109", já no scan
+- 196 (impressa 200): certa
+- 197 (impressa 201): certa
+- 198 (impressa 202): certa
+- 199 (impressa 203): certa
+- 200 (impressa 204): certa; risquinho abaixo da última linha, já no scan
