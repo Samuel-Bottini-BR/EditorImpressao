@@ -162,7 +162,7 @@ Não se aplica: nada do processamento mudou.
 - Item 1: `77d43be9` (começo), `a17bea7b` (p. 1 a 50), `c959af34` (51 a 100), `6dcdea2d` (101 a 150), `c3912740` (151 a 200), `a5c77a39` (201 a 231),
   `712769d0` (os prints)
 - Item 2: `fc90f95c`
-- Item 3: o commit que traz este arquivo, e o seguinte, que só põe o número dele aqui
+- Item 3: `3aaadd9b`, e o commit seguinte, que só põe este número aqui
 
 ## As páginas, uma linha cada
 
