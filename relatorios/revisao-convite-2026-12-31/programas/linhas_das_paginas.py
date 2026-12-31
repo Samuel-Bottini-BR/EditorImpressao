@@ -7,6 +7,6 @@ from lado_a_lado import onde, livro
 MARCA = "## As páginas, uma linha cada"
 md, notas, eng = sys.argv[1:4]; g = {}; exec(open(notas, encoding="utf-8").read(), g); N = g["N"]
 G = {int(l.split()[0]) for l in open(eng) if "meio" in l and float(l.split()[6]) >= 1.10}
-t = open(md, encoding="utf-8").read(); t = t.split(MARCA)[0].rstrip() + "\n\n" + MARCA + "\n\nCada uma aberta ao lado do original. \"(faixas)\" = a letra sai mais grossa em faixas de linhas do que no scan.\n\n"
+t = open(md, encoding="utf-8").read(); t = t.split(MARCA)[0].rstrip() + "\n\n" + MARCA + "\n\nCada uma aberta ao lado do original. \"(faixas)\" = erro 4, a letra sai mais grossa em faixas de linhas do que no scan (as outras 89 não têm).\n\n"
 t += "\n".join(f"- p. {n} (livro {livro(n)}, folha {onde(n)[0]} {onde(n)[1]}): {N[n]}{' (faixas)' if n in G else ''}" for n in sorted(N)) + "\n"
 open(md, "w", encoding="utf-8").write(t); print(len(N), "páginas;", len(G & set(N)), "com faixas")
