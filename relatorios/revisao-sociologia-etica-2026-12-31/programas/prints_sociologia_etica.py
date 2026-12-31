@@ -1,95 +1,88 @@
-"""Os prints de "Praticas de oratoria", no modelo do girar: faixa azul = original, faixa laranja = editado, o que olhar em vermelho.
-So le os PDFs; grava em <saida>. As pecas de desenho estao em desenho_dos_prints.py; as medidas vem do lugar_no_papel.py.
-Uso: python prints_praticas_oratoria.py <pasta com o.pdf, e.pdf e lugar_papel.csv> <saida>
+"""Os prints de "Sociologia fundamental e Etica fundamental", no modelo do girar: faixa azul = original, faixa laranja = editado, o que
+olhar em vermelho. So le os PDFs e o projeto guardado; grava em <saida>. As pecas de desenho estao em desenho_dos_prints.py.
+Uso: python prints_sociologia_etica.py <pasta com o.pdf, e.pdf e lugar_papel.csv> <projeto.json> <saida>
 """
-import csv, os, sys
+import csv, json, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from desenho_dos_prints import AZUL, LARANJA, VERM, O, E, Livro, aberto, corte, cota, elipse, folha, fonte, lado, moldura
+from desenho_dos_prints import AZUL, LARANJA, VERM, O, E, Livro, corte, elipse, folha, fonte, lado, moldura, render
 
 
-def main(pasta, saida):
+def pilha(v, gap=8):
+    """Imagens uma embaixo da outra."""
+    t = Image.new("RGB", (max(i.width for i in v), sum(i.height + gap for i in v)), "white"); y = 0
+    for i in v: t.paste(i, (0, y)); y += i.height + gap
+    return t
+
+
+def frente(a, b):
+    """O livro aberto: a par a esquerda, a impar a direita, presas pelo alto."""
+    a, b = moldura(a), moldura(b); t = Image.new("RGB", (a.width + b.width + 6, max(a.height, b.height)), "white")
+    t.paste(a, (0, 0)); t.paste(b, (a.width + 6, 0)); return t
+
+
+def main(pasta, projeto, saida):
     os.makedirs(saida, exist_ok=True); L = Livro(pasta); A = lambda n: os.path.join(saida, n)
     q = {int(r["p"]): {k: float(v) for k, v in r.items()} for r in csv.DictReader(open(f"{pasta}/lugar_papel.csv"))}
+    linha = [f["posicao_corte"] for f in json.load(open(projeto, encoding="utf-8"))["folhas"]]
     num = lambda v: f"{v / 10:.1f} cm".replace(".", ",")
 
-    def alto(n, dpi, x):
-        im = L.ed(n, dpi); k = dpi / 25.4; cota(ImageDraw.Draw(im), int(x * k), 0, int(q[n]["alto"] * k) - 3, num(q[n]["alto"]), fonte(21)); return im
-
-    def margem(im, n, dpi, esquerda, y=203, ao_lado=False):
-        """Seta deitada no branco da esquerda ou da direita, no pe (onde nao ha texto), com a medida de verdade embaixo ou ao lado."""
-        k = dpi / 25.4; d = ImageDraw.Draw(im); w = im.width; f = fonte(20); y = int(y * k)
-        a, b = (3, int(q[n]["esq"] * k) - 2) if esquerda else (int(q[n]["dir"] * k) + 2, w - 4)
+    def dobra(n, dpi):
+        """A pagina do PDF com a seta deitada no branco entre o texto e a dobra, no pe, abaixo da ultima linha."""
+        im = L.ed(n, dpi); k = dpi / 25.4; d = ImageDraw.Draw(im); w = im.width; f = fonte(19); y = int(213 * k)
+        v = q[n]["esq"] if n % 2 else w / k - q[n]["dir"]; a, b = (3, int(v * k)) if n % 2 else (int(w - v * k), w - 4)
         d.line([(a, y), (b, y)], fill=VERM, width=4)
-        for x in (a, b): d.line([(x, y - 8), (x, y + 8)], fill=VERM, width=4)
-        t = num(q[n]["esq"] if esquerda else w / k - q[n]["dir"]); tw = f.getlength(t)
-        d.text((b + 12, y - 14) if ao_lado else (min(max(4, (a + b) / 2 - tw / 2), w - tw - 4), y + 9), t, fill=VERM, font=f); return im
+        for x in (a, b): d.line([(x, y - 7), (x, y + 7)], fill=VERM, width=4)
+        t = num(v); tw = f.getlength(t)
+        d.text((b + 10, y - 14) if n % 2 else (a - tw - 10, y - 14), t, fill=VERM, font=f); return im
 
-    def dentro(n, dpi): return margem(L.ed(n, dpi), n, dpi, n % 2 == 1)
+    def aberta(par_, dpi, com_linha=False):
+        """A folha do scan; com_linha desenha em vermelho onde o Dividir pos a linha."""
+        f = (par_ + 2) // 2; im = render(L.o[f - 1], dpi)
+        if com_linha: x = int(linha[f - 1] * im.width); ImageDraw.Draw(im).line([(x, 0), (x, im.height)], fill=VERM, width=3)
+        return moldura(im)
 
-    def frente(a, b):
-        a, b = moldura(a), moldura(b); t = Image.new("RGB", (a.width + b.width + 6, max(a.height, b.height)), "white")
-        t.paste(a, (0, 0)); t.paste(b, (a.width + 6, 0)); return t
-
-    # 1. p. 98 e 99
-    dpi = 78; b = margem(alto(99, dpi, 50), 99, dpi, True, 5, True); elipse(b, (132, 206, 146, 217), dpi, 4)
-    folha("Erro 1 — a página 99 saiu mais alta, perto da dobra e com uma mancha preta", "Páginas 98 e 99 (no livro, 100 e 101), de frente uma para a outra.",
-          [(O, "no scan, as duas começam quase na mesma altura", AZUL, aberto(L, 98, dpi)),
-           (E, "a p. 99 ficou 9 milímetros acima da p. 98 e a 1,1 cm da dobra (o normal é 2,2), e a mancha do canto do scan veio junto (círculo)", LARANJA, frente(alto(98, dpi, 50), b))],
-          A("erro-1-pagina-99.png"))
-    # 2. nove paginas perto da dobra
-    dpi = 60; pares = ((136, 137), (94, 95), (204, 205)); leg = ["p. 136 e 137: certas", "p. 94 (à esquerda) saiu do lugar", "p. 205 (à direita) saiu do lugar"]
-    fr = [frente(dentro(a, dpi), dentro(b, dpi)) for a, b in pares]
-    folha("Erro 2 — em nove páginas o texto ficou perto demais da dobra", "A seta mede o branco entre o texto e a dobra. Páginas 94 e 205 (no livro, 96 e 207), ao lado de duas certas.",
-          [(O, "na p. 94 e na p. 205 o texto já estava perto da faixa preta da dobra", AZUL, lado([aberto(L, a, dpi - 4) for a, _ in pares], leg, 22, 17)),
-           (E, "o branco da dobra é de cerca de 2,2 cm nas certas e de 1,4 cm nas duas", LARANJA, lado(fr, leg, 22, 17))], A("erro-2-perto-da-dobra.png"))
-    # 3. p. 196 e 84
-    dpi = 66; e196, e84 = (margem(L.ed(n, dpi), n, dpi, True) for n in (196, 84))
-    folha("Erro 3 — duas páginas com o texto fora do lugar para o lado", "Páginas 196 e 84 (no livro, 198 e 86). A seta mede o branco da esquerda; nas outras páginas ele é de 2,2 cm.",
-          [(O, "a p. 196 tem poucas linhas, e curtas; a p. 84 tem pontinhos soltos na margem", AZUL, lado([moldura(L.orig(n, dpi)) for n in (196, 84)], ["p. 196", "p. 84"], 60)),
-           (E, "a p. 196 foi 1,1 cm para a dobra; a p. 84 foi meio centímetro para fora", LARANJA, lado([moldura(e196), moldura(e84)], ["p. 196", "p. 84"], 60))],
-          A("erro-3-p196-e-p84.png"))
-    # 4. aberturas
-    dpi = 62; ns = (49, 13, 61, 135); leg = ["p. 49: certa", "p. 13", "p. 61", "p. 135"]
-    folha("Erro 4 — o texto um pouco mais alto em sete aberturas de capítulo", "Páginas 13, 61 e 135 (no livro, 15, 63 e 137), ao lado de uma abertura que saiu certa.",
-          [(O, "no scan, os quatro títulos estão quase na mesma altura", AZUL, lado([moldura(L.orig(n, dpi)) for n in ns], leg, 14, 17)),
-           (E, "nas três, o título subiu cerca de meio centímetro", LARANJA, lado([moldura(alto(n, dpi, 27)) for n in ns], leg, 14, 17))], A("erro-4-aberturas.png"))
-    # 5. brancas
-    dpi = 72; a, b = moldura(L.ed(8, dpi)), moldura(L.ed(9, dpi)); t = Image.new("RGB", (a.width + b.width + 6, b.height + 14), "white"); t.paste(a, (0, 0)); t.paste(b, (a.width + 6, 0))
-    d = ImageDraw.Draw(t); d.ellipse([10, a.height - 14, a.width - 10, b.height + 12], outline=VERM, width=4)
-    folha("Erro 5 — duas páginas em branco mais baixas", "Páginas 8 e 9 (no livro, 10 e 11), de frente uma para a outra.",
-          [(O, "no scan, as duas são do mesmo tamanho", AZUL, aberto(L, 8, dpi)),
-           (E, "a p. 8 acaba 4 milímetros antes da p. 9 (círculo); a p. 2 é igual", LARANJA, lado([t], ["p. 8: 21,7 cm de altura        p. 9: 22,1 cm de altura"], 16))], A("erro-5-em-branco-mais-baixa.png"))
-    # 6. restos pretos do alto
-    dpi = 105; c = {54: (14, 1, 32, 8), 76: (6, 1, 26, 8), 174: (7, 1, 31, 8), 188: (19, 1, 37, 8), 3: (132, 1, 148, 9), 79: (136, 1, 147, 9)}; oo, ee = [], []
-    for n, el in c.items():
-        x = 0 if el[0] < 80 else 72; im = L.ed(n, dpi); elipse(im, el, dpi, 3); ee.append(moldura(corte(im, (x, 0, x + 80, 27), dpi)))
-        s = L.orig(n, dpi); x = 0 if el[0] < 80 else s.width / dpi * 25.4 - 80; oo.append(moldura(corte(s, (x, 0, x + 80, 27), dpi)))
-    leg = [f"p. {n}" for n in c]; dois = lambda v: [lado(v[i:i + 3], leg[i:i + 3], 14, 17) for i in (0, 3)]
-
-    def pilha(v):
-        t = Image.new("RGB", (max(i.width for i in v), sum(i.height + 6 for i in v)), "white"); y = 0
-        for i in v: t.paste(i, (0, y)); y += i.height + 6
-        return t
-    folha("Erro 6 — um risco preto no alto de seis páginas", "O alto das páginas 54, 76, 174, 188, 3 e 79 (no livro, 56, 78, 176, 190, 5 e 81), de perto.",
-          [(O, "a faixa preta é a beirada do vidro do scanner", AZUL, pilha(dois(oo))), (E, "sobrou um resto dela (círculo), de 3 milímetros a 1,8 centímetro", LARANJA, pilha(dois(ee)))], A("erro-6-risco-no-alto.png"))
-    # 7. o numero do caderno
-    dpi = 72; s = L.orig(79, dpi); elipse(s, (13.5, 163, 24, 173), dpi, 4)
-    folha("Erro 7 — o número do caderno não saiu na página 79", "Página 79 (no livro, 81).",
-          [(O, "o 6 impresso ao lado da dobra (círculo) diz ao encadernador a ordem dos cadernos", AZUL, lado([moldura(s)], ["p. 79"])),
-           (E, "o 6 não saiu; o texto está inteiro", LARANJA, lado([moldura(L.ed(79, dpi))], ["p. 79"]))], A("erro-7-numero-do-caderno.png"))
-    # 8. cortadas a mao
-    dpi = 66; ns = (139, 204, 210); leg = [f"p. {n} (no livro, {n + 2})" for n in ns]
-    folha("Certo — as 42 páginas cortadas à mão", "Três delas.",
-          [(O, "a faixa preta em pé é a sombra da dobra; na p. 204 aparecem letras da página vizinha", AZUL, lado([moldura(L.orig(n, dpi)) for n in ns], leg, 30)),
-           (E, "a sombra e as letras da vizinha saíram, e o texto ficou inteiro", LARANJA, lado([moldura(L.ed(n, dpi)) for n in ns], leg, 30))], A("certo-cortadas-a-mao.png"))
-    # 9. do scan
-    dpi = 105; a = [corte(L.orig(130, dpi), (18, 14, 136, 74), dpi), corte(L.orig(220, dpi), (12, 10, 130, 70), dpi)]
-    im = L.ed(220, dpi); elipse(im, (110.5, 6, 120.7, 13), dpi, 3); b = [corte(L.ed(130, dpi), (16, 4, 134, 64), dpi), corte(im, (14, 4, 132, 64), dpi)]
-    folha("Do scan — letra falhada, linhas quebradas e um pontinho", "Pedaços da p. 130 (no livro, 132) e da p. 220 (no livro, 222).",
-          [(O, "à esquerda, a letra já vem falhada; à direita, as linhas fazem um degrau", AZUL, lado([moldura(i) for i in a], ["p. 130", "p. 220"], 24)),
-           (E, "saiu igual; o pontinho preto do alto (círculo) aparece em quase todas as páginas pares", LARANJA, lado([moldura(i) for i in b], ["p. 130", "p. 220"], 24))], A("do-scan-p130-e-p220.png"))
+    # 1. p. 8 e 9
+    dpi = 72; prs = (6, 8); leg = ["p. 6 e 7: certas", "p. 8 e 9: fora do lugar"]
+    folha("Erro 1 — o texto das páginas 8 e 9 ficou perto da dobra", "Páginas 8 e 9 (no livro, 12 e 13), ao lado de duas certas. A seta mede o branco entre o texto e a dobra.",
+          [(O, "na folha das p. 8 e 9, a página da esquerda já estava mais para o lado da dobra", AZUL, lado([aberta(a, dpi) for a in prs], leg, 26, 18)),
+           (E, "o texto da p. 8 saiu 1,3 centímetro mais perto da dobra do que o normal; o da p. 9, meio centímetro", LARANJA,
+            lado([frente(dobra(a, dpi), dobra(a + 1, dpi)) for a in prs], leg, 26, 18))], A("erro-1-paginas-8-e-9.png"))
+    # 2. a linha da divisao caiu fora da dobra
+    dpi = 66; prs = (200, 204, 130); leg = ["p. 200 e 201: certas", "p. 204 e 205", "p. 130 e 131"]
+    folha("Erro 2 — a folha foi dividida fora da dobra, e o texto saiu do lugar", "Páginas 204, 205, 130 e 131 (no livro, 208, 209, 134 e 135), ao lado de duas certas.",
+          [(O, "a linha vermelha é onde o programa dividiu a folha: na certa, em cima da sombra da dobra; nas outras, cerca de 1 centímetro à direita dela", AZUL,
+            lado([aberta(a, dpi, True) for a in prs], leg, 22, 18)),
+           (E, "o branco entre o texto e a dobra encolheu na 205 e na 131, e cresceu na 130", LARANJA,
+            lado([frente(dobra(a, dpi), dobra(a + 1, dpi)) for a in prs], leg, 22, 18))], A("erro-2-dividida-fora-da-dobra.png"))
+    # 3. restos pretos da sombra
+    dpi = 66; ns = (128, 130, 212); leg = [f"p. {n} (no livro, {n + 4})" for n in ns]; oo, ee = [], []
+    for n in ns:
+        im = L.ed(n, dpi); k = dpi / 25.4; ImageDraw.Draw(im).rounded_rectangle([int(131 * k), int(17 * k), int(148 * k), int(209 * k)], 12, outline=VERM, width=4); ee.append(moldura(im)); oo.append(moldura(L.orig(n, dpi)))
+    folha("Erro 3 — pontos pretos da sombra da dobra na margem de três páginas", "Páginas 128, 130 e 212.",
+          [(O, "nestas folhas, a sombra da dobra vem falhada, em pedacinhos", AZUL, lado(oo, leg, 26, 18)),
+           (E, "os pedacinhos (dentro do quadro vermelho) foram para o PDF", LARANJA, lado(ee, leg, 26, 18))], A("erro-3-pontos-pretos-na-margem.png"))
+    # 4. em branco menores
+    dpi = 72; ims = []
+    for a in (12, 138):
+        im = frente(L.ed(a, dpi), L.ed(a + 1, dpi)); t = Image.new("RGB", (im.width, im.height + 6), "white"); t.paste(im, (0, 0)); h = L.ed(a, dpi).height; w = L.ed(a, dpi).width
+        d = ImageDraw.Draw(t); x = w // 2; d.line([(x, h + 8), (x, im.height - 4)], fill=VERM, width=4); d.text((x + 12, (h + im.height) // 2 - 12), "faltam 2,9 cm", fill=VERM, font=fonte(20)); ims.append(t)
+    leg = ["p. 12 e 13", "p. 138 e 139"]
+    folha("Erro 4 — nove páginas em branco menores do que as outras", "Páginas 12 e 138 (no livro, 16 e 142), cada uma com a página de frente.",
+          [(O, "no scan, as duas páginas da folha são do mesmo tamanho", AZUL, lado([aberta(a, dpi) for a in (12, 138)], leg, 30, 18)),
+           (E, "a página em branco saiu 2,9 centímetros mais baixa e 0,7 centímetro mais estreita", LARANJA, lado(ims, leg, 30, 18))], A("erro-4-em-branco-menores.png"))
+    # 5. cortadas e dividida a mao
+    dpi = 60; ns = (5, 121, 126, 233, 242); leg = [f"p. {n}" for n in ns]
+    folha("Certo — as páginas acertadas à mão", "Cinco das sete cortadas à mão. A p. 233 é a que também teve a folha dividida à mão.",
+          [(O, "as faixas e os riscos pretos em pé são do scan", AZUL, lado([moldura(L.orig(n, dpi)) for n in ns], leg, 18, 18)),
+           (E, "as faixas saíram, e o texto ficou inteiro, com o título TEMAS MORAIS da p. 233", LARANJA, lado([moldura(L.ed(n, dpi)) for n in ns], leg, 18, 18))], A("certo-acertadas-a-mao.png"))
+    # 6. do scan
+    dpi = 105; leg = ["p. 1", "p. 166", "p. 126"]; so = {1: (18, 72, 118, 122), 166: (8, 36, 108, 86), 126: (8, 16, 108, 66)}; se = {1: (11, 77, 111, 127), 166: (18, 40, 118, 90), 126: (18, 20, 118, 70)}
+    b = L.ed(126, dpi); elipse(b, (87, 25, 102, 40.5), dpi, 3); ed = {1: L.ed(1, dpi), 166: L.ed(166, dpi), 126: b}
+    folha("Do scan — título cortado, letra falhada e riscos", "Pedaços das páginas 1, 166 e 126 (no livro, 5, 170 e 130).",
+          [(O, "o alto de Ética já vem cortado; o começo das linhas vem falhado; há dois riscos sobre o cabeçalho", AZUL, lado([moldura(corte(L.orig(n, dpi), so[n], dpi)) for n in so], leg, 22, 18)),
+           (E, "o título e as letras saíram iguais ao scan; dos dois riscos, sobrou um pedaço (círculo)", LARANJA, lado([moldura(corte(ed[n], se[n], dpi)) for n in so], leg, 22, 18))], A("do-scan-p1-p166-p126.png"))
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

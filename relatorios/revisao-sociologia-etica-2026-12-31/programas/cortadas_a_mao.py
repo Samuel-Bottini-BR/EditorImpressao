@@ -1,4 +1,4 @@
-"""As 42 paginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
+"""As 7 páginas cortadas a mao por quem editou: a metade do scan com a tinta que NAO chegou ao PDF pintada de vermelho (o resto em
 cinza), oito por folha, para ver de uma vez se o corte tirou letra, cabecalho ou numero. So le os PDFs; grava as folhas em <saida>.
 A lista das 42 saiu do projeto guardado (paginas com "cortar" feito a mao); usa o encaixe do o_que_sumiu.py, sem esconder nenhuma faixa.
 Uso: python cortadas_a_mao.py <pasta com o.pdf e e.pdf> <saida>
