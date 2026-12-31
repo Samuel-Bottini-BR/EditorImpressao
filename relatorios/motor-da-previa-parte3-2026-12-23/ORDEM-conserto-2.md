@@ -260,3 +260,5 @@ Completa: depois, um agente novo confere os consertos e o que está ao redor, co
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `conserto` nos três formatos; o número e o resultado da rodada do
 GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e
 push no ramo `motor-da-previa-parte3-conserto2-2026-12-30`.
+
+**Pode:** 30/12/2026 — D-1192 — texto 0c5fb2e131d8 — selo 8c520badf115
