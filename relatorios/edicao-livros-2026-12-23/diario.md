@@ -1004,3 +1004,23 @@ Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondid
 - **Três folhas repetidas** (22, 25 e 38). A 25 é a mais torta das duas. Print: `prints/historia-cultura-3-folhas-repetidas.png`.
 - **Faixa preta deitada** no alto de 25, 162 e 170 e no pé da 94 (números do programa): saiu junto com o acerto da altura.
 - **Do próprio xerox:** a última palavra da p. 140 do PDF ("dias") está falhada; o carimbo da biblioteca fica em cima do número 101 (p. 97), e por isso o cabeçalho dela sai 1 cm mais baixo que o da 96.
+
+### Ontologia e cosmologia (MFS-062) — pronto e guardado, NÃO gravado (pergunta 5)
+
+- **O livro do papel manchado.** Tons de cinza, 150 pontos, mancha de umidade por baixo do texto em 236 das 253 páginas com letra. Foi o que mais tomou tempo: 5 PDFs inteiros.
+- **O que comparei na letra** (D-1199), sempre no pedaço pior e contra o scan: páginas 8 (carimbo e título), 101 (borrão no meio do texto), 162 e 256 (beirada da mancha), 216 e 217 (canto escuro da lombada), números do programa.
+  - Preto e branco: 10 jeitos, com 2 a 5 forças cada, com e sem a luz igualada. Medida da letra (`programas/escolher_forca.py`, 1,00 = igual ao scan, só os 10% piores pedaços): o melhor, "Fox do ScanTailor", 0,90; "Sauvola do
+    ScanTailor", 0,90. Aumentar a força fecha a letra; diminuir quebra. O negrito fecha em todos.
+  - Melhorar e Mágico pro com "Igualar a luz da página": papel branco e letra boa no meio, mas somem traços no canto escuro ("No homem", "desejo", o til de "órgãos"). Mexer na régua não muda nada.
+  - Letra em cinza (página inteira marcada como gravura, "Gravuras em tons de cinza", "Igualar a luz da página"): igual ou melhor que o scan em todas as que abri. O papel fica com nuvens cinza, e na p. 251 a mancha quase não clareia.
+- **Como se faz pela janela:** Marcar, retângulo "gravura ou foto" de canto a canto e "usar em todas"; no painel do filtro as duas caixinhas e "todas". Depois, marcar de novo as páginas em branco. O PDF fica grande: 369 MB, contra 15 MB.
+- **A borda preta estraga este tipo de livro.** "Achar a página dentro da borda preta" em "cortar fora" tomou a sombra cinza da lombada por borda e comeu o fim das linhas em mais de 60 páginas. Nos três volumes da História da cultura (preto
+  e branco puro, borda preta de verdade) ela tinha ajudado. Desligada, o livro ficou certo. **Defeito do programa:** `prints/defeito-borda-preta-come-fim-da-linha.png` (Automático, Cortar, borda preta "cortar fora", corte seguindo o conteúdo).
+- **O corte de sempre tirou o texto inteiro** das páginas 91 e 127 (o fim de capítulo com 9 linhas e o resto manchado), e a última letra das linhas da 219. O aviso é só "Corte deixou algo de fora". Esse PDF tinha a borda preta ligada: não separei quanto
+  é do corte e quanto é da borda. **Defeito do programa:** `prints/defeito-corte-de-sempre-come-o-texto.png` e `prints/defeito-corte-come-fim-da-linha.png`.
+- **O Preto e branco de fábrica cobre palavras com blocos pretos** onde a mancha é escura, sem aviso. **Defeito do programa:** `prints/defeito-preto-cobre-palavras.png` (Automático, Limpar, Preto e branco, força 50).
+- **O "Jeito do preto e branco" não faz nada em página sem marcação**, e o programa não avisa: troquei o jeito e a página saiu igual, até eu marcar a letra. **Defeito do programa**, sem print (as duas imagens saem iguais).
+- **Rodar o Automático só com "Cortar" desligou as Margens iguais.** Rodei as margens de novo. Não sei se é o esperado.
+- **Erro meu:** depois de um PDF, o programa voltou para o último livro aberto, a História da cultura III, e o Automático rodou nele (11:02 a 11:08). Desfiz e conferi: 33 páginas iguais ponto por ponto; o PDF gravado não foi tocado. Regra: conferir o nome
+  do livro aberto antes de cada Automático.
+- **Do próprio livro:** carimbos nas páginas 2, 3, 8 e 100 do programa (na 100, em cima do texto: cobrem "Os con" e parte de um título); risco de caneta ou rasgo nas páginas 158, 160 a 162, 247, 251 e 253 do PDF; a p. 199 do PDF traz o número "203 203".

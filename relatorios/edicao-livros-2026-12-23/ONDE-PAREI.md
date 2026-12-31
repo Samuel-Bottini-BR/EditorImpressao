@@ -58,7 +58,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 3. [x] Filosofia e história da cultura, volume I.
 4. [x] Volume II.
 5. [x] Volume III.
-6. [ ] Ontologia e cosmologia.
+6. [x] Ontologia e cosmologia: feito e guardado, **não gravado** (pergunta 5).
 7. [ ] Pitágoras e o tema do número.
 8. [ ] As notas para a skill, versão 6.
 9. [ ] A entrega.
@@ -127,6 +127,22 @@ O recado à gerente a cada livro gravado não pôde ser mandado: a ferramenta de
 - [x] (g) Conferido: 197 páginas, todas com 14,2 x 20,2 cm (volume I: 14,3 x 19,4; volume II: 14,5 x 20,2), sem cor, sem risco; número impresso = página do PDF + 4 em todas; pontos 150 -> 300;
   as 5 folhas do que faltou, as 5 das cortadas à mão, o pé de todas e as 5 folhas de contato abertas: nenhuma letra perdida. Lado a lado: `prints/legibilidade-historia-cultura-3-1` a `-3`.
 - [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
+
+#### Item 6, Ontologia e cosmologia (MFS-062): os passos. NÃO GRAVADO, à espera do Samuel (pergunta 5)
+
+- [x] (a) Olhei as 132 folhas em folha de contato e a numeração: o número impresso anda de 2 em 2 por folha, até a p. 258, com a bibliografia (o índice acaba em "Bibliografia"). Volume V da Enciclopédia,
+  obra em um volume. Papel com mancha de umidade: a mancha passa por baixo do texto em 236 das 253 páginas com letra. Repetidas, abertas ao lado: 26 (= 27), 73 e 75 (= 74), 86 (= 87).
+  Print: `prints/ontologia-folhas-repetidas.png`.
+- [x] (b) Filtros comparados de perto, no pedaço pior (o canto escuro e a beirada da mancha), nas páginas 8, 101, 162, 216, 217 e 256 do programa: 10 jeitos do Preto e branco com várias forças, com e sem "Igualar a luz",
+  o Melhorar e o Mágico pro com a luz igualada, e a letra em cinza. Só a letra em cinza (página toda marcada como gravura, "Gravuras em tons de cinza" e "Igualar a luz da página") fica tão legível quanto no scan.
+- [x] (c) Automático no livro todo: Dividir, Endireitar, Preto e branco, Margens iguais 10/5/10/5. Sem cadernos. Folha 110 dividida à mão (a palavra "COSMOLOGIA" passa da lombada). **"Achar a página dentro da borda preta" ficou
+  desligada:** neste livro ela comia o fim das linhas em mais de 60 páginas (`prints/defeito-borda-preta-come-fim-da-linha.png`).
+- [x] (d) Os três jeitos de cortar: o de sempre (tira o texto inteiro das páginas 91 e 127), sem corte, e seguindo o conteúdo. Ficou o "seguindo o conteúdo", com 98 páginas acertadas à mão pela foto da tela.
+- [x] (e) Avisos do "Para revisar" abertos um por um. Tiradas 9 páginas: 1, 51, 52, 145, 146, 149, 150, 171 e 172. Em branco: 7 e 221. Sem cor.
+- [x] (f) PDF inteiro processado de dois jeitos: `pdfs\ontologia-cinza.pdf` (letra em cinza) e `pdfs\ontologia-conteudo3.pdf` (Preto e branco).
+- [x] (g) Conferido o da letra em cinza: 255 páginas, todas com 16,3 x 21,5 cm, sem cor; número impresso = página do PDF + 4 em todas; as 7 folhas de contato e os mosaicos dos avisos abertos: todo o texto presente. As páginas
+  82 e 201 do PDF não têm cabeçalho no original também. Lado a lado, de perto: `prints/ontologia-letra-pergunta-1` a `-3`.
+- [ ] (h) **Não gravado:** a D-1199 e o recado da gerente mandam guardar e perguntar quando o livro precisa da letra em cinza em página de texto. - [x] (i) Diário escrito.
 
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
 
@@ -1039,88 +1055,44 @@ decide"). Os projetos ficam guardados para acertar depois, se ele quiser.
 
 (A pergunta 2, dos livros em latim que declaram a página minúscula, foi respondida em 26/12: esperam o conserto do programa.)
 
-### Pergunta 3 (31/12) — Opera parva, o primeiro livro em latim com a página do tamanho certo
+(A pergunta 3, da Opera parva, já está com a gerente desde a entrega da continuação 4: o texto inteiro está no ONDE-PAREI do commit `fc49bae2`.)
 
-**Do que se trata.** São os livros antigos em latim do Raimundo Lúlio que vieram num PDF com a letra separada do papel. Editei o
-primeiro, a "Opera parva" (Maiorca, 1746): tirar o fundo, endireitar, cortar seguindo o conteúdo e margens iguais.
+(A pergunta 4, do Dicionário de pedagogia I, foi respondida em 31/12: "A", só as 30 páginas borradas em cinza, D-1200. Outro agente faz.)
 
-**Como ficou.** 208 páginas, todas do mesmo tamanho, papel branco, nenhuma letra, número ou enfeite perdido. **Não gravei** na pasta
-dos livros para imprimir, por um motivo só: a letra entra com 400 pontinhos por polegada e sai com 300, em todas as páginas. No papel
-quase não se vê (print 1). É **defeito do programa**, e o conserto você já decidiu em 30/12, à pergunta se o programa nunca
-deve gravar com menos pontinhos do que a foto tem: "5- Sim, mas como vai ser feito isso". O conserto ainda não foi feito.
+### Pergunta 5 (31/12) — Ontologia e cosmologia: a letra em cinza ou o Preto e branco
 
-**Os outros livros que faltam** (medida da gerente, em 31/12, em umas 12 páginas de cada um):
-- os 19 volumes das Obres de Ramon Lull têm de 400 a 500 pontinhos por polegada: o programa também tiraria pontinhos deles;
-- os 6 do Mário têm de 100 a 150, abaixo dos 300 que o programa grava: por este defeito eles não perdem nada.
+**Do que se trata.** É a escolha do filtro de um livro do Mário, "Ontologia e cosmologia" (255 páginas). A foto dele é em tons de cinza, e o papel tem uma mancha de umidade que passa por baixo
+do texto em quase todas as páginas (236 das 253 com letra).
 
-**Uma página diferente das outras.** Na página 11 do arquivo a letra está quase apagada no papel. O Preto e branco apaga umas 20
-palavras. O programa deixou essa página como veio, com o papel amarelado, e nada se perdeu (print 3).
+**O que acontece hoje.** Comparei a letra de perto com a foto, como você pediu hoje: "o texto nunca pode sair menos legivel do que era antes de passar pela edição." No Preto e branco o papel sai branco, mas na beirada da
+mancha e no canto escuro a letra engrossa e fecha ("ainda", "seus limites", "ser"). Testei 10 tipos de Preto e branco, com várias forças: nenhum resolveu. No Melhorar somem letras. Só um jeito guarda a letra como na foto: a letra em
+cinza, o mesmo que você escolheu hoje para as 30 páginas borradas do Dicionário de pedagogia. É **efeito da mancha do papel**, não defeito do programa.
 
-**O que você escolhe:** o que faço com este livro e com os outros deste grupo.
-- **A) Esperar o conserto dos pontinhos.** O trabalho deste livro está guardado: depois do conserto é só gerar o PDF de novo, e sai com
-  os 400. Os outros deste grupo esperam também.
-- **B) Seguir assim agora.** Este livro vai para a pasta com 300 pontinhos, e os outros do grupo também. Você imprime antes; no papel
-  quase não se nota.
+**O que muda deste para o Dicionário.** Lá eram 30 páginas em 256. Aqui seria o livro inteiro: o papel sai quase branco, com nuvens cinza na mancha e o verso aparecendo fraco (print 3).
+
+**Situação de agora:** o livro está cortado, conferido e guardado, com um PDF pronto de cada jeito. **Não gravei** nenhum na pasta dos livros para imprimir.
+
+**O que você escolhe:** como este livro vai para a pasta.
+- **1) A letra em cinza, no livro inteiro** (faixa verde). A letra fica tão boa quanto na foto; o papel fica com nuvens cinza.
+- **2) Preto e branco, no livro inteiro** (faixa laranja). O papel fica branco; em muitas páginas há palavras com a letra fechada.
+- **3) Esperar outra cópia deste livro**, sem a mancha. Ele fica guardado.
 - **Só comentário.**
 
-**Sugestão: A**, porque foi você quem disse que "o livro não pode sair pior do que entrou no editor de impressão" (26/12). Nada do que já
-funciona muda.
+**Sugestão: 1**, porque é o único que cumpre a sua regra de hoje. O filtro é de cada página: dá para mudar depois. Nada do que já funciona muda.
 
 **Prints:**
-- [1, a mesma letra no livro e no PDF, muito ampliada](prints/pergunta-3-resumo.png)
-- [2, a página da gravura](prints/legibilidade-opera-parva-1.png) · [a folha de rosto](prints/legibilidade-opera-parva-2.png)
-- [3, a página de letra apagada](prints/legibilidade-opera-parva-3.png)
-- [4, texto comum](prints/legibilidade-opera-parva-4.png) · [título](prints/legibilidade-opera-parva-5.png) ·
-  [a tabela do fim](prints/legibilidade-opera-parva-6.png)
-
-### Pergunta 4 (31/12) — Dicionário de pedagogia e puericultura, volume I: o pedaço borrado da foto
-
-**Do que se trata.** Este livro não é xerox como os outros do Mário: é uma foto em tons de cinza, com 8 páginas de fotografias. É o primeiro
-desse tipo que editei. Ficou com 256 páginas, papel branco, as fotos em cinza como no livro, e todos os números da p. 9 à 252.
-
-**O que acontece hoje.** Em 30 páginas, a foto que veio está escura e fora de foco num canto, perto da lombada. É **defeito da foto**, não
-do programa. Ali o Preto e branco normal quebra a letra (faixa laranja do print 1). Subi a régua "Força do preto" só nessas 30 páginas: dá para
-ler tudo, mas a letra fica mais grossa que no livro, e alguns "e" e "a" saem fechados (faixa verde). Você já escolheu esse caminho em
-08/10 para o texto falhado: "Força sozinha". Aqui ela não agiu sozinha, e tive de ligar à mão.
-
-**Situação de agora:** o PDF está pronto e guardado, mas **não gravei** na pasta dos livros para imprimir, porque você disse em 26/12 que "o livro não
-pode sair pior do que entrou no editor de impressão".
-
-**O que você escolhe:** como ficam essas 30 páginas, neste livro e nos próximos iguais a ele.
-- **A) A letra mais grossa, no papel branco** (faixa verde). Gravo o livro como está e sigo assim com outros desse tipo.
-- **B) Essas 30 páginas como na foto** (faixa azul): a letra fica como veio, mas o papel sai cinza, no meio de um livro de papel branco.
-- **C) Esperar uma foto melhor** dessas 30 páginas. O livro fica guardado.
-- **Só comentário.**
-
-**Sugestão: A.** Lê-se tudo e o livro sai inteiro em papel branco. A força é uma régua de cada página: dá para mudar depois. Nada do que já
-funciona muda.
-
-**Prints:**
-- [1, o mesmo pedaço nos três jeitos, muito ampliado](prints/pergunta-4-resumo.png)
-- [2, essa página inteira, antes e depois](prints/legibilidade-pedagogia-3.png)
-- [3, uma fotografia](prints/legibilidade-pedagogia-4.png) · [as fotos de paisagem](prints/legibilidade-pedagogia-6.png) · [os quatro jeitos que
-  comparei para a foto](prints/pedagogia-foto-quatro-jeitos.png)
-- [4, a folha de rosto](prints/legibilidade-pedagogia-1.png) · [texto e nota](prints/legibilidade-pedagogia-2.png) ·
-  [uma tabela](prints/legibilidade-pedagogia-5.png)
+- [1, o canto escuro da página 212, dos quatro jeitos](prints/ontologia-letra-pergunta-1.png)
+- [2, a beirada da mancha na página 251](prints/ontologia-letra-pergunta-2.png)
+- [3, a página 212 inteira, como sai no PDF](prints/ontologia-letra-pergunta-3.png)
 
 ## Decisões procuradas antes de cada pergunta
 
-### Pergunta 4 (31/12) — Dicionário de pedagogia e puericultura, volume I: o pedaço borrado da foto
+### Pergunta 5 (31/12) — Ontologia e cosmologia: a letra em cinza ou o Preto e branco
 
-Procurei no Livro "borrad", "grossa", "falhado", "força do preto", "legibilidade", "não pode sair pior": D-186, D-277, D-1097, D-1181.
+Procurei no Livro "legível", "cinza", "mancha", "luz", "gravura", "não pode sair pior": D-1199, D-1200, D-1181, D-186, D-277.
 
-**Por que ainda não está respondida:** a D-186 e a D-277 ("Força sozinha") já aceitam subir a força na página de texto falhado, e por isso
-sugiro o mesmo; mas a D-1181 ("o livro não pode sair pior do que entrou") veio depois, e a letra sai mais grossa que na foto. As duas puxam para
-lados diferentes, e a ordem manda perguntar no primeiro livro do grupo.
-
-### Pergunta 3 (31/12) — Opera parva, o primeiro livro em latim com a página do tamanho certo
-
-Procurei no Livro "pontos", "qualidade", "LuraDocument", "latim", "tirar o fundo": D-1181, D-1189, D-1180, D-1123.
-
-**Por que ainda não está respondida:** a D-1181 ("o livro não pode sair pior do que entrou") proíbe gravar assim; a D-1189 (30/12)
-decide o conserto, que ainda não tem ordem escrita; a D-1180 manda esperar só os livros de página minúscula, e este não é. Falta ele
-dizer se os deste grupo esperam ou seguem, e a ordem manda perguntar. Aviso para a gerente: a D-1123 (tirar a regra que deixa a página
-como veio) muda a página 11 deste livro: sem o fundo ela perde letra, e terá de ser devolvida à mão com "Desfazer o tirar o fundo".
+**Por que ainda não está respondida:** a D-1199 proíbe o texto menos legível, e o Preto e branco faz isso aqui; a D-1200 aceita a letra em cinza, mas só em 30 páginas de outro livro, e na mesma resposta ele não quis o livro
+inteiro em cinza. Aqui seria o livro inteiro, com nuvens no papel. O recado da gerente manda guardar o livro e perguntar com a foto.
 
 Das perguntas antigas, já respondidas:
 - Pergunta 1 (D-1151), o que procurei na época: a ordem (item 4) manda parar no primeiro livro de cada grupo novo e perguntar; procurei no Livro de
