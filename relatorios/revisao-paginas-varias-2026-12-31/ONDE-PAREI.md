@@ -58,7 +58,7 @@ Nada muda no programa nem no PDF: só li.
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 233, cada uma ao lado do original.
+Olhadas 150 de 233, cada uma ao lado do original.
 
 - 1: só o título "Páginas Várias"; certa; dois pontinhos do scan
 - 2: em branco no livro e no PDF, do mesmo tamanho das outras; certa
@@ -160,3 +160,53 @@ Olhadas 100 de 233, cada uma ao lado do original.
 - 98 (impressa 102): cortada à mão; começo de texto, na altura do livro; inteira; certa
 - 99 (impressa 103): certa
 - 100 (impressa 104): certa
+- 101 (impressa 105): começo e fim de texto na mesma página, na altura do livro; certa
+- 102 (impressa 106): cortada à mão; começo de texto, na altura do livro; inteira; certa (o original torto saiu reto); pintinha do scan acima do título
+- 103 (impressa 107): certa
+- 104 (impressa 108): certa
+- 105 (impressa 109): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 106 (impressa 110): certa
+- 107 (impressa 111): certa; a página termina três linhas antes, texto uns 2 mm mais baixo; pintinha do scan embaixo do título
+- 108 (impressa 112): cortada à mão; começo de texto, na altura do livro; inteira; certa; pinta do scan antes de "Já a serpente"
+- 109 (impressa 113): certa
+- 110 (impressa 114): certa
+- 111 (impressa 115): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 112 (impressa 116): cortada à mão; começo de texto, na altura do livro; inteira; certa
+- 113 (impressa 117): certa
+- 114 (impressa 118): certa
+- 115 (impressa 119): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 116 (impressa 120): cortada à mão; começo de texto, na altura do livro; inteira; certa; pintinha do scan acima do título
+- 117 (impressa 121): certa
+- 118 (impressa 122): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; a sujeira da dobra saiu
+- 119 (impressa 123): ERRO 2: começo de texto, 9 mm mais alto que no livro; os riscos da beirada direita do scan saíram
+- 120 (impressa 124): certa
+- 121 (impressa 125): certa
+- 122 (impressa 126): certa; a pinta do scan ao lado do texto saiu; falta o ponto depois de "obscuridade", como no scan
+- 123 (impressa 127): certa
+- 124 (impressa 128): certa (o original torto saiu reto); fim de algumas linhas fraco no scan
+- 125 (impressa 129): certa; começo de texto, 4 mm mais alto (diferença menor); pinta do scan sobre a palavra "Realmente"
+- 126 (impressa 130): certa (o original torto saiu reto)
+- 127 (impressa 131): certa; pontinhos do scan espalhados pelo texto
+- 128 (impressa 132): certa (o original torto saiu reto); asteriscos falhados no scan
+- 129 (impressa 133): certa; asteriscos falhados e pontinhos, do scan
+- 130 (impressa 134): inteira; texto 3 mm mais baixo que nas outras (diferença menor; a página termina três linhas antes); pontinhos do scan no pé
+- 131 (impressa 135): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 132 (impressa 136): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinhos do scan embaixo do texto; a pinta da direita saiu
+- 133 (impressa 137): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 134 (impressa 138): cortada à mão; inteira; certa; duas pintas do scan, uma de cada lado do texto, ficaram
+- 135 (impressa 139): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 136 (impressa 140): cortada à mão; começo de texto, na altura do livro; inteira; certa (o original torto saiu reto); pinta do scan à direita do texto ficou
+- 137 (impressa 141): certa; asteriscos falhados no scan
+- 138 (impressa 142): certa (o original torto saiu reto); a pinta do scan à direita saiu
+- 139 (impressa 143): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinhos do scan embaixo do texto
+- 140 (impressa 144): cortada à mão; começo de texto, na altura do livro; inteira; certa; a pinta do scan à direita saiu
+- 141 (impressa 145): certa (o original torto saiu reto)
+- 142 (impressa 146): certa; a pinta do scan à direita saiu
+- 143 (impressa 147): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinho do scan embaixo do texto
+- 144 (impressa 148): certa; começo de texto, 5 mm mais alto (diferença menor); o original torto saiu reto; a pinta do scan à direita saiu
+- 145 (impressa 149): certa
+- 146 (impressa 150): cortada à mão; inteira; certa (o original torto saiu reto); pinta do scan à direita do texto ficou
+- 147 (impressa 151): certa
+- 148 (impressa 152): cortada à mão; inteira; certa; pinta do scan à direita do texto ficou
+- 149 (impressa 153): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 150 (impressa 154): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinha do scan embaixo do texto; a pinta da direita saiu
