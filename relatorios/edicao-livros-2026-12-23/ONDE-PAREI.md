@@ -627,7 +627,7 @@ e saíram iguais no PDF nas que conferi em par. Prova (print): `prints/legibilid
 **Continuação 4 (30 e 31/12):**
 
 Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3
-pulados). Rodada do GitHub no ramo `edicao-livros-continuacao4-2026-12-30`: **52946014754**, ESTADO_AQUI.
+pulados). Rodada do GitHub no ramo `edicao-livros-continuacao4-2026-12-30`: **52946014754** (ponta `f2e65697`; depois dela só mudou texto do relatório e deste arquivo): **passou** (porteiro, as 5 partes da suíte, botões e prints da janela real).
 
 
 **Continuação (24/12):** nenhum arquivo do programa mudou. Rodada do GitHub **51576264023** no ramo `edicao-livros-continuacao-2026-12-24` (ponta `d07d9450`): **passou** (porteiro, as 5 partes da suíte, botões e prints da janela real). Os ganchos de commit rodaram os testes da trava (42 passaram, 3 pulados).
