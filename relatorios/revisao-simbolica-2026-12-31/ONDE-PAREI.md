@@ -12,13 +12,13 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO: item 1. Medidas feitas; falta olhar as 253 páginas.
+EM ANDAMENTO: itens 1 e 2 feitos; falta o relatório `erros` e o formulário.
 
 ## Plano (copiado da ordem)
 
-1. [em andamento] Olhar as 253 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
+1. [feito] Olhar as 253 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
    de fora. Commit a cada 50 páginas.
-2. [a fazer] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [a fazer] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## Arquivos que vou mexer
