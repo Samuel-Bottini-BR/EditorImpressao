@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-cosmovisao-6.png",
+ "altura": 560,
+ "titulo": "Filosofia e cosmovisão — a última página, com a nota final",
+ "linha": "Página 264 do PDF final (no PDF do livro: folha 133, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.97). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\cosmovisao.pdf",
+   "pagina": 133,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\cosmovisao-conteudo2.pdf",
+   "pagina": 264,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\cosmovisao.pdf",
+   "pagina": 133,
+   "dpi": 300,
+   "recorte": [
+    0.06,
+    0.1,
+    0.46,
+    0.45
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\cosmovisao-conteudo2.pdf",
+   "pagina": 264,
+   "dpi": 300,
+   "recorte": [
+    0.09278350515463918,
+    0.04805018839554167,
+    1.0,
+    0.43693907728443054
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

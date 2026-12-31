@@ -822,3 +822,30 @@ Cada um com a sua pasta de dados (`dados\` do conserto, `dados-2\` desta ediçã
 e nada de um apareceu no outro (medido arquivo por arquivo; números no ONDE-PAREI). O que os dois ainda dividem: a pasta dos
 PDFs de trabalho e a pasta temporária do Windows, onde o programa monta o PDF com o nome do arquivo de saída. Regra: nunca dois
 PDFs com o mesmo nome ao mesmo tempo.
+
+### Item 2 e 3 — Filosofia e cosmovisão (MFS-034 = MFS-036 = MFS-037), D comum, grupo dos 150 pontos, 133 folhas
+
+- **Olhado antes:** xerox de um exemplar com espiral (furos nas beiradas). As folhas 1 a 47 têm uns 150 a 159 pontos por polegada; as outras,
+  uns 212. Nenhuma folha fotografada duas vezes. A folha de rosto (folha 2) foi escaneada a uns 74 pontos e **cortada no alto: o nome do
+  autor não aparece**. As p. 1 a 4 não estão no arquivo. Vai da p. 5 à nota final, na 268. Número impresso = página do PDF + 4.
+- **Montagem:** folha 2 "não dividir esta" e levada para a frente da 1; metade direita da folha 133 tirada; em branco: PDF 4, 6, 10, 12,
+  116 e 118.
+- **Automático:** Dividir (o do ScanTailor), Endireitar, Cortar, Preto e branco, "Margens iguais" (10/5/10/5, "onde estava na página"), e
+  "Achar a página dentro da borda preta", "cortar fora".
+- **Erro meu:** o piloto não sabia responder "Pular esta" na caixa "Páginas mexidas à mão" (só "Pular as N") e ficou 7 minutos parado.
+  Consertei o piloto. Por causa do "Pular esta", a folha de rosto ficou fora do corte automático (efeito de escolha).
+- **Defeito do programa, já conhecido:** a metade tirada (PDF 265) voltou sozinha depois do Automático. Tirei de novo.
+- **Corte:** os três jeitos. De sempre: risco preto de 3 cm ou mais em 203 páginas; sem corte: 233; seguindo o conteúdo: 22. Usei o último e
+  acertei 32 páginas à mão: 7, 9, 13, 18, 24, 53, 55, 65, 68, 74, 85, 91, 93, 96, 109, 112, 114, 115, 117, 124, 133, 136, 138, 142, 173,
+  177, 179, 194, 244, 252, 258 e 263. Na 96 saiu também o "0957" escrito na margem pela biblioteca; o carimbo em volta do número ficou em parte.
+- **Peguei antes de arrastar, olhando os alvos:** o cálculo deixava de fora a nota do pé da 74 e o "VII" da 109. Acertei os dois na mão.
+- **PDF final:** 264 páginas; 259 com 12,3 x 19,4 cm; nenhuma cinza; nenhuma risca nem fio da lombada. Conferi: as 264 na folha de contato, os
+  avisos, as 32 cortadas à mão (com o que saiu em vermelho: só faixa, furos e pedaço da página vizinha), as faltas, o número impresso de
+  todas as páginas e 6 lado a lado (`prints/legibilidade-cosmovisao-1.png` a `-6.png`). Nenhuma letra do livro perdida.
+- **Defeito do xerox (outra cópia):** mancha preta em letras na 217, 220, 223, 224 e 247; linhas falhadas na 97, 128, 130 e 131. Na 202 há uma linha
+  de cabeça para baixo: é erro da gráfica, na edição impressa.
+- **Defeitos do programa, já conhecidos:** páginas em branco menores (6, 10, 12, 116, 118); altura diferente entre páginas de frente em 25,
+  31, 32, 43, 56, 143, 160, 215 e 256.
+- **Memória:** o Automático de 30/12, 23h, rodou com 1,4 a 2,2 GB livres; o `erros.log` nem existe. O PDF final foi feito com mais de 3 GB livres.
+- **Achado no meu roteiro:** `revisores/rodar.sh` tinha a pasta de dados escrita à mão e lia o projeto do outro agente; agora pega do `lugares.py`.
+- **Gravado** em `Mário Ferreira dos Santos\Filosofia e cosmovisão\` (264 páginas), 3 linhas no registro e nas colunas, 00h34 de 31/12.

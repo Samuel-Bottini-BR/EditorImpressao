@@ -36,7 +36,7 @@ registro, e as perguntas dos dois tipos novos com o antes e o depois. O projeto 
 
 **Plano (os números da ordem):**
 1. [x] A pasta de dados própria e a prova de dois agentes juntos: não se misturam (abaixo).
-2. [ ] Filosofia e cosmovisão.
+2. [x] Filosofia e cosmovisão: gravada (264 páginas), 3 linhas no registro, projeto em `dados-2`.
 3. [ ] Os passos de cada livro (fecha com o último livro).
 4. [ ] O primeiro de cada grupo novo: Opera parva; Dicionário de pedagogia e puericultura, vol. I.
 5. [ ] As notas para a skill, versão 5.
@@ -57,6 +57,12 @@ página 10, desfiz (o livro voltou igual, campo por campo) e fechei. Comparando 
 Antes de copiar, li no programa que o projeto copiado grava na pasta onde está, e não na que ficou escrita nele
 (`projetos.py`, `ler_resumo`: "a pasta manda"). Um cuidado que fica: o PDF é montado na pasta temporária do Windows com o nome
 do arquivo de saída (`core/pipeline.py`), então os dois agentes nunca podem gerar, ao mesmo tempo, dois PDFs de mesmo nome.
+
+- **Filosofia e cosmovisão (MFS-034 = 036 = 037):** gravada, 264 páginas, seguindo o conteúdo e 32 páginas à mão; nenhuma letra perdida
+  (medido nas 264, e olhei cada pedaço que saiu). Faltam no arquivo as p. 1 a 4 e o alto da folha de rosto. Detalhe no diário.
+- **Erro meu:** o `revisores/rodar.sh` lia o projeto da pasta do outro agente (caminho escrito à mão); agora vem do `lugares.py`. Só lia.
+- **Opera parva:** aberta em `dados-2`, "Sim, tirar o fundo"; numeração conferida página por página (completa; na impressão, os números 19 a
+  22 do último livro aparecem duas vezes: erro da gráfica, o texto continua certo).
 
 ## Checkpoint de 26/12/2026, 21:10 (continuação 3): onde está cada livro
 

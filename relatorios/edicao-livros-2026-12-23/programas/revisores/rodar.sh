@@ -7,7 +7,9 @@ P=relatorios/edicao-livros-2026-12-23/programas/revisores
 PY="/d/programas/EditorImpressao/.venv/Scripts/python.exe -B -u"
 F=/d/programas/EditorImpressao-arquivos/projetos-dos-livros
 S=saida_edicao3b/revisores/$2
-export PYTHONIOENCODING=utf-8 REV_MAPA=saida_edicao3b/mapas/$2-$3.json REV_PROJETO=$F/dados/EditorImpressao/projetos/$2/projeto.json
+# a pasta de dados vem do lugares.py (30/12: estava escrita aqui e apontava para a do outro agente)
+DADOS=$(cd $P/.. && /d/programas/EditorImpressao/.venv/Scripts/python.exe -B -c "import lugares; print(lugares.DADOS.as_posix())" | tr -d "\r")
+export PYTHONIOENCODING=utf-8 REV_MAPA=saida_edicao3b/mapas/$2-$3.json REV_PROJETO=$DADOS/EditorImpressao/projetos/$2/projeto.json
 mkdir -p $S; cp $F/livros/$1.pdf $S/o.pdf; cp $F/pdfs/$2-$3.pdf $S/e.pdf
 $PY $P/perda_junto_do_texto.py $S > $S/junto.txt 2>&1 &
 $PY $P/cortadas_a_mao.py $S $S > $S/mao.txt 2>&1 &

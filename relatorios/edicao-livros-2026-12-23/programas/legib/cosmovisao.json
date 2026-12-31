@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "cosmovisao-1",
+  "livro": "Filosofia e cosmovisão",
+  "oque": "folha de rosto",
+  "orig": "livros/cosmovisao.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/cosmovisao-conteudo2.pdf",
+  "pag_final": 1,
+  "onde_orig": "folha 2, inteira",
+  "zoom_orig": [
+   0.1,
+   0.08,
+   0.9,
+   0.5
+  ],
+  "caminho": "não dividida, sem corte, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "cosmovisao-2",
+  "livro": "Filosofia e cosmovisão",
+  "oque": "página do começo, a parte de menos pontos",
+  "orig": "livros/cosmovisao.pdf",
+  "pag_orig": 11,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/cosmovisao-conteudo2.pdf",
+  "pag_final": 21,
+  "onde_orig": "folha 11, à direita",
+  "zoom_orig": [
+   0.54,
+   0.15,
+   0.94,
+   0.35
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "cosmovisao-3",
+  "livro": "Filosofia e cosmovisão",
+  "oque": "página curta com nota no pé, cortada à mão",
+  "orig": "livros/cosmovisao.pdf",
+  "pag_orig": 38,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/cosmovisao-conteudo2.pdf",
+  "pag_final": 74,
+  "onde_orig": "folha 38, à esquerda",
+  "zoom_orig": [
+   0.06,
+   0.7,
+   0.46,
+   0.93
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada à mão, tirando a faixa preta, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "cosmovisao-4",
+  "livro": "Filosofia e cosmovisão",
+  "oque": "cabeçalho falhado no próprio xerox",
+  "orig": "livros/cosmovisao.pdf",
+  "pag_orig": 66,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/cosmovisao-conteudo2.pdf",
+  "pag_final": 131,
+  "onde_orig": "folha 66, à direita",
+  "zoom_orig": [
+   0.54,
+   0.1,
+   0.94,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "cosmovisao-5",
+  "livro": "Filosofia e cosmovisão",
+  "oque": "mancha preta do xerox sobre letras",
+  "orig": "livros/cosmovisao.pdf",
+  "pag_orig": 111,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/cosmovisao-conteudo2.pdf",
+  "pag_final": 220,
+  "onde_orig": "folha 111, à esquerda",
+  "zoom_orig": [
+   0.06,
+   0.1,
+   0.46,
+   0.5
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "cosmovisao-6",
+  "livro": "Filosofia e cosmovisão",
+  "oque": "a última página, com a nota final",
+  "orig": "livros/cosmovisao.pdf",
+  "pag_orig": 133,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/cosmovisao-conteudo2.pdf",
+  "pag_final": 264,
+  "onde_orig": "folha 133, à esquerda",
+  "zoom_orig": [
+   0.06,
+   0.1,
+   0.46,
+   0.45
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]
