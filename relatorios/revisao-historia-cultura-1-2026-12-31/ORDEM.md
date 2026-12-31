@@ -195,3 +195,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-historia-cultura-1-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1162 — texto 4e455d7ea02a — selo d29fd26894ad
+**Aberta:** 31/12/2026 10:46 — selo 27d4cf7dc40e
