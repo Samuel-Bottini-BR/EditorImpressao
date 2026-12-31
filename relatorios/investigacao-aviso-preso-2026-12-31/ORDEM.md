@@ -23,7 +23,7 @@ e que consertos existem, com o que cada um muda.
 
 ## Onde mora
 **O programa a estudar é o do commit `7dbead27`** (ramo `motor-da-previa-parte3-conserto5-2026-12-31`), que ainda não foi juntado. A sua cópia sai do ramo principal e
-**não tem** esse código: tire-o do git, com `git archive 7dbead27`, para `_tmp/programa/`, e rode o teste ali. Confira antes que o programa que roda é esse mesmo.
+**não tem** esse código: tire-o do git, com `git archive 7dbead27`, para `relatorios/investigacao-aviso-preso-2026-12-31/_tmp/programa/`, e rode o teste ali. Confira antes que o programa que roda é esse mesmo.
 
 Lido pela gerente, para começar (nada aqui é causa provada):
 - `ui/tela_ampliada.py`: `_tentar_de_novo` (larga o que falhou, chama o da tela de conferir e atualiza), `_acertar_o_aviso` (junta a falha da página com a do outro
@@ -46,11 +46,11 @@ depois do Automático. Diga de cada uma se a mesma causa a atinge.
 - `novo:relatorios/investigacao-aviso-preso-2026-12-31/prints/` — os prints
 - `novo:relatorios/investigacao-aviso-preso-2026-12-31/provas/` — as contagens e os registros
 - `novo:relatorios/investigacao-aviso-preso-2026-12-31/programas/` — os seus programas de repetir e medir
-- `novo:_tmp/` — os temporários (fora do git)
+- `novo:relatorios/investigacao-aviso-preso-2026-12-31/_tmp/` — os temporários (fora do git)
 
 ## Não pode mexer
 1. **O programa e os testes.** Nenhuma linha de `core/`, `ui/`, `tests/` nem da raiz. Para olhar por dentro (tempos, ordem dos trabalhos) ou simular um conserto, use um
-   programa seu que se pendura de fora, ou uma cópia temporária dentro do `_tmp/`, e diga que é simulação.
+   programa seu que se pendura de fora, ou uma cópia temporária dentro da pasta temporária, e diga que é simulação.
 2. **O trabalho dos outros.** As cópias dos outros agentes só se leem.
 3. **O computador do Samuel.** Nenhuma janela na tela dele (`QT_QPA_PLATFORM=offscreen`), nenhum programa dele fechado, livros e projetos dele só em cópia. Nenhum
    outro agente aberto, nenhum `git config`, nenhum `git stash`, nenhuma junção de ramos. Nunca apague pasta que tenha dentro o atalho para `modelos` ou
@@ -148,4 +148,3 @@ Curta: a gerente confere a causa no código e a contagem antes de levar ao Samue
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `aviso-preso` nos três formatos, com as opções no fim; "Perguntas para o Samuel" vazia (a escolha do
 relatório é da gerente levar). Commit "Item N do plano: ..." a cada item e push no ramo `investigacao-aviso-preso-2026-12-31`.
 
-**Pode:** 31/12/2026 — D-1207 — texto 58e63af224e3 — selo 9b2acd21b956
