@@ -193,3 +193,5 @@ Curta: a gerente abre uma amostra dos prints e leva ao Samuel.
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos três formatos; as notas para a skill dos revisores;
 "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo
 `revisao-historia-cultura-1-2026-12-31`.
+
+**Pode:** 31/12/2026 — D-1162 — texto 4e455d7ea02a — selo d29fd26894ad
