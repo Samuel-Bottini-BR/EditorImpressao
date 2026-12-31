@@ -15,7 +15,7 @@ copiadas da ordem.
 
 ## Situação
 
-ANDANDO. Olhadas as páginas 1 a 50 de 249; nenhum erro da edição até aqui. Próxima: 51.
+ANDANDO. Olhadas as páginas 1 a 100 de 249; nenhum texto perdido até aqui; a medir de perto: 66 e 87. Próxima: 101.
 
 ## Plano (copiado da ordem)
 
@@ -111,3 +111,53 @@ scan; não conto.
 - 48 (52) com nota: certa; nota falhada, do scan
 - 49 (53) torta no scan: certa, endireitada
 - 50 (54) torta no scan: certa, endireitada
+- 51 (55) com nota: certa; nota falhada no começo, do scan
+- 52 (56): certa; fim e começo de linhas falhados, do scan
+- 53 (57) meia página: certa
+- 54 (58) abertura, artigo 2: certa
+- 55 (59): certa; começo das últimas linhas falhado, do scan
+- 56 (60): certa; começo e fim de linhas falhados, do scan
+- 57 (61) com nota: certa; a palavra "essência" repetida é do livro; nota falhada, do scan
+- 58 (62) curta: certa; pontinho no meio do branco, do scan
+- 59 (63) abertura, Tema IV artigo 1: certa
+- 60 (64): certa; começo das últimas linhas falhado, do scan
+- 61 (65): certa; começo das últimas linhas falhado, do scan
+- 62 (66) com nota: certa
+- 63 (67) um pouco torta no scan: certa, endireitada
+- 64 (68) um pouco torta no scan: certa, endireitada
+- 65 (69) abertura, artigo 2, com nota: certa; nota falhada, do scan
+- 66 (70): **texto inteiro, mas uns 5 mm mais para a dobra que nas vizinhas** (medir de perto); há um pontinho na margem esquerda, do scan
+- 67 (71): certa; última linha falhada, do scan
+- 68 (72): certa
+- 69 (73): certa; últimas linhas falhadas, do scan
+- 70 (74): certa
+- 71 (75): certa; últimas linhas falhadas, do scan
+- 72 (76): certa; pontinho no pé, do scan
+- 73 (77): certa; última linha falhada, do scan
+- 74 (78): certa; pontinho no pé, do scan
+- 75 (79): certa; últimas linhas falhadas, do scan
+- 76 (80): certa; pontinho no pé, do scan
+- 77 (81): certa
+- 78 (82) abertura, artigo 3: certa
+- 79 (83): certa
+- 80 (84): certa
+- 81 (85): certa; últimas linhas falhadas, do scan
+- 82 (86) curta: certa
+- 83 (87) abertura, artigo 4: certa
+- 84 (88): certa; últimas linhas falhadas, do scan
+- 85 (89): certa; últimas linhas falhadas, do scan
+- 86 (90): certa
+- 87 (91) com nota: certa; começa uns 2 a 3 mm mais baixo que as vizinhas (medir de perto)
+- 88 (92) abertura, artigo 5: certa; últimas linhas falhadas, do scan
+- 89 (93) com nota: certa
+- 90 (94) com nota: certa; nota falhada, do scan
+- 91 (95) com nota: certa
+- 92 (96) abertura, artigo 6: certa; começo de linhas falhado, do scan
+- 93 (97): certa
+- 94 (98): certa
+- 95 (99): certa; últimas linhas falhadas, do scan
+- 96 (100) curta: certa; pontinhos, do scan
+- 97 (101) abertura, artigo 7: certa; última linha falhada, do scan
+- 98 (102): certa; últimas linhas falhadas, do scan
+- 99 (103): certa; últimas linhas falhadas, do scan
+- 100 (104): certa; última linha falhada, do scan
