@@ -7,6 +7,9 @@ livros e projetos. Todo programa e todo pedido desta pasta tira os caminhos DAQU
 - PROGRAMA: a cópia única do programa. Só se abre dali: nada se grava, muda ou apaga nela.
 - LIVROS, DADOS, PDFS: a pasta fixa (as cópias dos livros, o LOCALAPPDATA do programa com os projetos, os PDFs que o
   programa gera). Nada dali se apaga.
+- Desde 30/12 (ORDEM-continuacao4.md) dois agentes usam a cópia única ao mesmo tempo, cada um com a sua pasta de dados: a
+  deste é `dados-2`, a do outro é `dados`. `livros` e `pdfs` são dos dois: não repetir o nome de PDF do outro (o programa
+  monta o PDF em pasta temporária com o nome dele, e dois com o mesmo nome se atropelariam).
 - RASCUNHO: folhas de contato, mosaicos, pedidos do piloto e mapas (fora do git).
 - ANOTACOES: a cópia de trabalho do agente (ONDE-PAREI, diário, prints, estes programas).
 
@@ -22,7 +25,8 @@ AQUI = Path(__file__).resolve().parent
 ANOTACOES = AQUI.parents[2]
 PROGRAMA = ANOTACOES.parent / "edicao-dos-livros"
 FIXA = Path(r"D:\programas\EditorImpressao-arquivos\projetos-dos-livros")
-LIVROS, DADOS, PDFS = FIXA / "livros", FIXA / "dados", FIXA / "pdfs"
+LIVROS, DADOS, PDFS = FIXA / "livros", FIXA / "dados-2", FIXA / "pdfs"
+DADOS_DO_OUTRO = FIXA / "dados"   # do agente que conserta os 10 volumes: só o nada_mudou.py lê; nunca abrir o programa nela
 RASCUNHO = ANOTACOES / "saida_edicao3b"
 PEDIDOS = RASCUNHO / "piloto" / "pedidos"
 MAPAS = RASCUNHO / "mapas"

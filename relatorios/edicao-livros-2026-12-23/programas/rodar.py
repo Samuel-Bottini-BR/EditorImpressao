@@ -360,7 +360,7 @@ def cmd_variantes(nome: str, etapas: str, *opcoes: str) -> int:
 
 def main(argv: list[str]) -> int:
     cmds = {"abrir": cmd_abrir, "auto": cmd_auto, "avisos": cmd_avisos, "tirar": cmd_tirar, "ver": cmd_ver, "voltar": cmd_voltar, "filtros": cmd_filtros,
-            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "justo": cmd_justo, "alvos": cmd_alvos, "arrastar": cmd_arrastar, "soltar": cmd_soltar, "variantes": cmd_variantes}
+            "processar": cmd_processar, "continuar": cmd_continuar, "comecar": cmd_comecar, "inserir": cmd_inserir, "dividir": cmd_dividir, "mover": cmd_mover, "naodividir": cmd_naodividir, "justo": cmd_justo, "alvos": cmd_alvos, "arrastar": cmd_arrastar, "soltar": cmd_soltar, "variantes": cmd_variantes}
     return cmds[argv[0]](*argv[1:])
 
 

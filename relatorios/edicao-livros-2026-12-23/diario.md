@@ -813,3 +813,12 @@ com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24
   `prints/legibilidade-metodos-logicos-3-1.png` a `-6.png`: nenhuma letra do livro perdida. Nenhuma página fora de altura nem repetida.
 - **Defeito do xerox:** um objeto preto do scanner sobre letras nas 1, 3, 14, 18, 20, 24, 26, 31 e 245; o alto da 235 borrado.
 - **Gravado** em `Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume III\` (247 páginas), 1 linha no registro e nas colunas.
+
+## 30/12 — continuação 4 (agente novo, ordem `ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
+
+### Item 1 — dois agentes juntos na mesma cópia do programa
+
+Cada um com a sua pasta de dados (`dados\` do conserto, `dados-2\` desta edição). Os dois abertos ao mesmo tempo, de verdade,
+e nada de um apareceu no outro (medido arquivo por arquivo; números no ONDE-PAREI). O que os dois ainda dividem: a pasta dos
+PDFs de trabalho e a pasta temporária do Windows, onde o programa monta o PDF com o nome do arquivo de saída. Regra: nunca dois
+PDFs com o mesmo nome ao mesmo tempo.

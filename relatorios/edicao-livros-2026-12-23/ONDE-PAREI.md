@@ -1,5 +1,63 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
+
+Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao4`, ramo
+`edicao-livros-continuacao4-2026-12-30`, partida `4ce698d9`. Programa: a cópia única `.claude\worktrees\edicao-dos-livros`
+(só abrir). Livros e PDFs de trabalho: `D:\programas\EditorImpressao-arquivos\projetos-dos-livros\` (`livros\`, `pdfs\`).
+**Projetos desta continuação: `dados-2\` da mesma pasta.** A `dados\` é do agente que conserta os 10 volumes: nunca abrir o
+programa com ela. Rascunho: `saida_edicao3b/` desta pasta (fora do git).
+
+**Recibo do que li, inteiro, antes de mexer (30/12):** as três ordens (`ORDEM.md`, `ORDEM-continuacao3.md`,
+`ORDEM-continuacao4.md`); `.claude/agents/implementador.md`; `CLAUDE.md`; `memoria/INDICE.md`; este ONDE-PAREI, o `diario.md` e
+as notas para a skill (versão 4) da continuação 3; os relatórios, diários e notas da primeira rodada
+(`relatorios/edicao-lulio-mario-2026-12-21/`) e da segunda (`relatorios/edicao-livros-2026-12-22/`); os `erros.md` do conferente
+das 412 páginas e do revisor dos Temas sociais; as skills `editar-livros` (versão 3), `tela-do-programa`,
+`conferir-testes-visuais`, `perguntar-ao-samuel`, `sem-gambiarra` e `ordem-de-servico`; os programas de pilotar (`lugares`,
+`piloto`, `pedir`, `rodar`, `nada_mudou`, os `.sh`); as decisões D-1097 a D-1142 e D-1165 a D-1194 do Livro (de D-1097 a
+D-1142, só o começo da coluna da decisão, uns 600 caracteres; as que valem para esta edição estão copiadas na ordem).
+
+**Decisões que esta continuação precisa cumprir** (as palavras dele; as mais antigas estão na seção de mesmo nome, abaixo):
+- D-1194 (30/12): "pode colocar um revisor, e pode colocar mais um editor".
+- D-1172 (26/12): "aprovo, uma cópia só para os agentes de edição"; antes de dois agentes juntos nela, a prova de que os dados
+  de um não se misturam com os do outro (item 1).
+- D-1181 (26/12): "o livro não pode sair pior do que entrou no editor de impressão" (medir os pontos da Opera parva e do
+  Dicionário antes de gravar).
+- D-1180: os livros em latim cujo arquivo declara a página minúscula esperam; a Opera parva declara tamanho normal e é o teste.
+- D-1151 (o fio fino da lombada fica; se tirado, à mão), D-1110 e D-1109 (as pastas), D-1111 (Margens iguais, sem cadernos),
+  D-1112 (uma linha do registro por cópia de origem), D-1127 (código da planilha nunca no nome), D-1106 (avisos de volume e de
+  partes faltando).
+
+**O que já está escolhido e testado aqui:** as receitas da skill `editar-livros`, versão 3; os PDFs já gravados em `D:\Livros
+para imprimir\` (não se regravam); o registro (só acrescento as minhas linhas); os testes do programa (nenhum é tocado).
+
+**Como fica para quem usa e no livro:** nada muda no programa. O Samuel recebe mais livros prontos, cada um com a sua linha no
+registro, e as perguntas dos dois tipos novos com o antes e o depois. O projeto de cada livro fica em `dados-2\`.
+
+**Plano (os números da ordem):**
+1. [x] A pasta de dados própria e a prova de dois agentes juntos: não se misturam (abaixo).
+2. [ ] Filosofia e cosmovisão.
+3. [ ] Os passos de cada livro (fecha com o último livro).
+4. [ ] O primeiro de cada grupo novo: Opera parva; Dicionário de pedagogia e puericultura, vol. I.
+5. [ ] As notas para a skill, versão 5.
+6. [ ] A entrega.
+
+### Andamento da continuação 4
+
+**Item 1 (30/12, 23:36): os dois agentes não se misturam.** Os dois programas ficaram abertos ao mesmo tempo, da mesma cópia
+única: o do agente do conserto desde 23:33:19 (processo 22908, `dados\`) e o meu de 23:33:51 a 23:35 (processo 20408,
+`dados-2\`). O próprio programa disse de onde veio e onde grava (`pronto.txt` do piloto). Abri a Filosofia e cosmovisão, girei a
+página 10, desfiz (o livro voltou igual, campo por campo) e fechei. Comparando arquivo por arquivo, antes e depois
+(`programas/nada_mudou.py`):
+- cópia única do programa: 2075 arquivos, nenhum mudou (é a prova do `git status` limpo: a trava não deixa rodar o git lá);
+- pasta de dados do Samuel: 53 arquivos, nenhum mudou;
+- `dados\` do outro agente: mudaram só os livros dele (Análise dialéctica, Aristóteles, Artificium, Oratória, Sabedoria,
+  Temas 2 e 3, Versos Áureos, Noologia); a cópia da Filosofia e cosmovisão que está lá continua com a hora de 26/12, 21:10;
+- `dados-2\`: só a Filosofia e cosmovisão. A tela inicial do meu programa mostra "1 livro" (`prints/dados-2-um-livro-so.png`).
+Antes de copiar, li no programa que o projeto copiado grava na pasta onde está, e não na que ficou escrita nele
+(`projetos.py`, `ler_resumo`: "a pasta manda"). Um cuidado que fica: o PDF é montado na pasta temporária do Windows com o nome
+do arquivo de saída (`core/pipeline.py`), então os dois agentes nunca podem gerar, ao mesmo tempo, dois PDFs de mesmo nome.
+
 ## Checkpoint de 26/12/2026, 21:10 (continuação 3): onde está cada livro
 
 **Gravados nesta continuação** (em `D:\Livros para imprimir\Mário Ferreira dos Santos\`; os avisos inteiros estão no registro):

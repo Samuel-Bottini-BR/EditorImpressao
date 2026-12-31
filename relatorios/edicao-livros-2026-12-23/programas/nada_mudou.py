@@ -4,16 +4,18 @@ Uso: python nada_mudou.py antes      (guarda a lista: caminho, tamanho e hora de
      python nada_mudou.py depois     (compara e diz o que apareceu, sumiu ou mudou)
 Só lê as duas pastas; a lista fica no rascunho. É a prova do "git status limpo": o git não roda na cópia única porque a
 trava só deixa o agente rodar comandos na própria cópia. A pasta do Samuel pode mudar porque ELE está usando o programa:
-se acusar, olhar o que mudou antes de concluir.
+se acusar, olhar o que mudou antes de concluir. O mesmo vale para a pasta de dados do outro agente (30/12, dois agentes na
+cópia única): ela muda porque ELE trabalha; o que não pode aparecer ali é livro meu.
 """
 import json
 import os
 import sys
 
-from lugares import PROGRAMA, RASCUNHO
+from lugares import DADOS_DO_OUTRO, PROGRAMA, RASCUNHO
 
 ALVOS = {"cópia única do programa": str(PROGRAMA),
-         "dados do Samuel": os.path.join(os.environ["LOCALAPPDATA"], "EditorImpressao")}
+         "dados do Samuel": os.path.join(os.environ["LOCALAPPDATA"], "EditorImpressao"),
+         "dados do outro agente": str(DADOS_DO_OUTRO)}
 GUARDADO = RASCUNHO / "nada_mudou.json"
 
 
@@ -36,4 +38,6 @@ else:
     for n, v in agora.items():
         a = antes[n]
         dif = sorted(k for k in set(a) | set(v) if a.get(k) != v.get(k))
-        print(f"{n}: {len(v)} arquivos; mudaram, apareceram ou sumiram: {len(dif)} {dif[:15]}")
+        # por pasta de projeto, para se ver de que livro é cada mudança (a do outro agente muda o tempo todo)
+        livros = sorted({k.split(os.sep)[2] if k.count(os.sep) > 2 and "projetos" in k else k for k in dif})
+        print(f"{n}: {len(v)} arquivos; mudaram, apareceram ou sumiram: {len(dif)} {livros[:25]}")
