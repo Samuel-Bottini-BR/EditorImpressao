@@ -200,3 +200,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `conserto` nos 
 vazia (ou o trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `conserto-dos-livros-2026-12-26`.
 
 **Pode:** 26/12/2026 — D-1183 — texto 8d569e356fcd — selo 1ca47618a6bf
+**Aberta:** 30/12/2026 23:16 — selo b42c94b63dec
