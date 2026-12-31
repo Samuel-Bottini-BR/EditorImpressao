@@ -72,3 +72,28 @@ def test_na_pagina(janela, tmp_path, falhar, ligeiro, pagina):  # noqa: F811
     outra.close()
     with open(AQUI / "provas" / "na-pagina-de-verdade.txt", "a", encoding="utf-8") as f:
         f.write(json.dumps(dados, ensure_ascii=False) + "\n")
+
+
+def test_o_arquivo_do_livro_sumiu(janela, tmp_path, falhar, ligeiro):  # noqa: F811
+    """A foto do outro caso (ordem F): o arquivo do livro sai do lugar (como um pen drive tirado), a pessoa clica em "Tentar de novo", e
+    o aviso fica para sempre com o botão apagado."""
+    import ui.tela_ampliada as TA
+    from core.paginas_em_outro_processo import soltar_livro
+
+    tela, erro = _com_a_falha(janela, str(PAGINAS / "marial_p007.pdf"), tmp_path, falhar)
+    outra = TA.TelaAmpliada(tela, parent=janela)
+    outra.show()
+    outra.move(-3000, -3000)
+    outra.botao_comparar.click()
+    _ate_ligar(outra)
+    soltar_livro(str(tmp_path / "livro.pdf"))
+    (tmp_path / "livro.pdf").rename(tmp_path / "fora.pdf")
+    erro.passou()
+    QTest.mouseClick(_botao(outra), Qt.LeftButton)
+    fim = time.monotonic() + 20
+    while time.monotonic() < fim:
+        QCoreApplication.processEvents()
+        time.sleep(0.005)
+    assert _avisos_de(outra) and not _botao(outra).isEnabled() and not tela.previas._pedidas
+    outra.grab().save(str(AQUI / "prints" / "4-preso-sem-o-arquivo.png"))
+    outra.close()

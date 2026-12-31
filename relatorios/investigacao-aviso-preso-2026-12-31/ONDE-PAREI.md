@@ -13,7 +13,7 @@ Ordem: `relatorios/investigacao-aviso-preso-2026-12-31/ORDEM.md` (D-1207), na pa
 
 - [x] 1. O caminho do aviso, no código.
 - [x] 2. Repetir: o defeito aparece sozinho no PC, e quando se quer.
-- [ ] 3. A causa, e quem ela atinge.
+- [x] 3. A causa, e quem ela atinge: é do teste; há outro jeito, antigo, do programa.
 - [ ] 4. Os consertos possíveis.
 - [ ] 5. O relatório.
 
@@ -50,9 +50,9 @@ O `_assentar` olha a fila dos desenhos, e não o relógio de 60 ms da janela.
 | A. a outra imagem chega, o relógio toca, o teste clica | não |
 | **B. a outra imagem chega, o teste clica, o relógio toca** | **sim: o clique cai no botão desligado e se perde** |
 | C. o clique vem com a outra imagem ainda sendo desenhada | sim, pelo mesmo motivo (o teste não faz isso: espera a fila) |
-| D. depois do clique, a página chega antes ou depois da outra imagem | não, pela leitura: cada chegada marca um redesenho. A conferir |
-| E. uma miniatura feita com a falha chega depois do clique | não, pela leitura: nunca há dois desenhos da mesma página juntos. A conferir |
-| F. depois do clique, o desenho inteiro cai com erro | sim, pela leitura: `_falhou` não avisa a tela. É o defeito antigo já anotado, "página que nem abre". A conferir |
+| D. depois do clique, a página chega antes ou depois da outra imagem | não: provocado nas duas ordens, 20 de 20 passaram |
+| E. uma miniatura feita com a falha chega depois do clique | não: provocado, 10 de 10 passaram |
+| F. depois do clique, o desenho inteiro cai com erro | **sim, e é do programa** (3 de 3): `_falhou` não avisa a tela. É o defeito antigo já anotado, "página que nem abre" |
 
 ## Repetir (item 2)
 
@@ -64,3 +64,45 @@ cada chegada em milésimos, em `provas/*.jsonl`. O olheiro confere, a cada caso,
 aviso sai; botão desligado no clique, o aviso fica.
 
 As contagens de cada condição estão em "Testes".
+
+## A causa, a regra e todos os caminhos
+
+**A causa: o teste clica no botão ainda desligado.** No "Ver de perto" com "comparar", a janela liga o botão 60 ms depois de a imagem do outro filtro
+chegar (`ui/tela_ampliada.TelaAmpliada._previa_chegou`, o relógio `_recarregar`). O teste clica depois de a fila dos desenhos ficar parada por perto
+de 62 ms (`_assentar`), e não olha se o botão ligou. São duas contagens do mesmo tamanho, que correm juntas: às vezes a do teste acaba antes. O
+clique cai no botão desligado, o Qt o ignora, e o teste espera 90 segundos por uma coisa que ninguém pediu.
+
+**A regra do botão** (`ui/widgets/aviso_da_ferramenta.AvisosDaFerramenta.mostrar`): desligado enquanto a janela diz que ainda falta uma imagem.
+
+**É do teste.** As provas:
+- Nas 160 repetições naturais com o olheiro (100 livre, 30 com quatro processadores, 30 com quatro e carga), 22 falharam: nas 22 o botão estava
+  desligado no clique, e nas 138 que passaram estava ligado. Nenhuma exceção.
+- Nas 22, um segundo clique, com o botão ligado, tirou o aviso.
+- Sem nada pendurado, com os 90 segundos dele, o teste falhou 10 de 40 vezes, com a mesma mensagem do GitHub.
+- Com o relógio da janela em 150 ms, falhou 10 de 10; com o mesmo relógio e o teste esperando o botão ligar, passou 10 de 10.
+- **O que é dedução:** o registro do GitHub não diz como o botão estava. Digo que foi isto porque a mensagem é a mesma, a demora bate (93,5 s: os
+  90 da espera e 3,5 do resto) e, nas repetições naturais, nenhuma outra causa apareceu.
+
+**O outro jeito de o aviso ficar preso, este do programa (ordem F).** Depois do clique, se a página não abre de jeito nenhum (o arquivo do livro
+saiu do lugar, ou faltou memória ao abri-lo), `GerenciadorPrevias._falhou` só libera a fila e ninguém avisa a tela. O aviso fica com o botão desligado,
+clicar não adianta, e o "atualizando..." não acaba. Ir a outra página e voltar resolve, se o arquivo já voltou. É o defeito antigo "Página que nem abre
+fica com a bolinha girando, sem aviso" (de 12/12/2026), visto agora também por cima do aviso. Não apareceu sozinho nenhuma vez.
+
+### Em cada janela (`provas/ordem-F-em-cada-janela.txt`, `provas/outras-janelas.jsonl`, `provas/automatico-*.jsonl`)
+
+| janela | o botão liga atrasado? | o teste dela pode clicar cedo? | a página que não abre prende o aviso? |
+|---|---|---|---|
+| "Ver de perto", comparando | sim, 60 ms depois da imagem | **sim: é o que falhou** | sim |
+| "Ver de perto", sem comparar | não: a página já está pronta | não (20 de 20 com ele ligado) | sim |
+| tela de conferir | não: acerta na hora | não (20 de 20) | sim (também com o arquivo tirado de verdade) |
+| "Duas lado a lado" | não | não (20 de 20) | sim |
+| tela cheia dos filtros (nos dois testes dela) | não | não (40 de 40) | sim |
+| antes e depois do Automático | por um instante, entre a imagem chegar e a conta acabar | **sim, pelo mesmo motivo:** sozinho nunca (0 de 20); com a conta acabando 100 ms depois, 10 de 10 | não: o aviso sai |
+
+### O Kaique veria?
+
+- **O que o teste viu, não prende o Kaique.** O botão apagado aparece cinza, e o clique nele não vale. Quando acende, o clique vale.
+- **O que ele vê, e é assim de propósito:** no "comparar", o botão fica cinza enquanto a imagem do outro filtro é feita. Em quatro páginas de livro
+  (`provas/na-pagina-de-verdade.txt`, no computador do Samuel, com outra rodada andando): até 0,2 s no Original; de 1,1 a 8,1 s no Melhorar e no Mágico
+  pro; perto de 1 s no "Tirar o fundo".
+- **A página que não abre, ele pode ver:** só se o arquivo do livro sumir, ou faltar memória bem na hora de abri-lo.

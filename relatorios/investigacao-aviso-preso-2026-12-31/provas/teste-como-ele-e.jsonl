@@ -1,0 +1,40 @@
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[0-Ver de perto, comparando]", "passou": true, "segundos": 6.5}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[1-Ver de perto, comparando]", "passou": true, "segundos": 4.8}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[2-Ver de perto, comparando]", "passou": true, "segundos": 4.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[3-Ver de perto, comparando]", "passou": false, "segundos": 93.8, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[4-Ver de perto, comparando]", "passou": true, "segundos": 5.3}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[5-Ver de perto, comparando]", "passou": true, "segundos": 5.5}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[6-Ver de perto, comparando]", "passou": false, "segundos": 94.5, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[7-Ver de perto, comparando]", "passou": true, "segundos": 5.2}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[8-Ver de perto, comparando]", "passou": true, "segundos": 5.0}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[9-Ver de perto, comparando]", "passou": true, "segundos": 4.7}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[10-Ver de perto, comparando]", "passou": true, "segundos": 5.1}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[11-Ver de perto, comparando]", "passou": false, "segundos": 94.1, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[12-Ver de perto, comparando]", "passou": true, "segundos": 4.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[13-Ver de perto, comparando]", "passou": false, "segundos": 94.3, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[14-Ver de perto, comparando]", "passou": true, "segundos": 5.2}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[15-Ver de perto, comparando]", "passou": true, "segundos": 5.3}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[16-Ver de perto, comparando]", "passou": false, "segundos": 94.1, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[17-Ver de perto, comparando]", "passou": true, "segundos": 5.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[18-Ver de perto, comparando]", "passou": true, "segundos": 5.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[19-Ver de perto, comparando]", "passou": true, "segundos": 5.2}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[20-Ver de perto, comparando]", "passou": true, "segundos": 5.2}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[21-Ver de perto, comparando]", "passou": true, "segundos": 5.3}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[22-Ver de perto, comparando]", "passou": true, "segundos": 5.7}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[23-Ver de perto, comparando]", "passou": false, "segundos": 94.6, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[24-Ver de perto, comparando]", "passou": true, "segundos": 5.3}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[25-Ver de perto, comparando]", "passou": false, "segundos": 95.1, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[26-Ver de perto, comparando]", "passou": false, "segundos": 94.4, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[27-Ver de perto, comparando]", "passou": true, "segundos": 5.4}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[28-Ver de perto, comparando]", "passou": true, "segundos": 5.5}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[29-Ver de perto, comparando]", "passou": false, "segundos": 96.0, "erro": "não chegou a tempo: o aviso sair da janela"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[30-Ver de perto, comparando]", "passou": true, "segundos": 9.0}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[31-Ver de perto, comparando]", "passou": true, "segundos": 9.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[32-Ver de perto, comparando]", "passou": true, "segundos": 7.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[33-Ver de perto, comparando]", "passou": true, "segundos": 8.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[34-Ver de perto, comparando]", "passou": true, "segundos": 6.4}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[35-Ver de perto, comparando]", "passou": true, "segundos": 7.8}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[36-Ver de perto, comparando]", "passou": true, "segundos": 6.4}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[37-Ver de perto, comparando]", "passou": true, "segundos": 6.3}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[38-Ver de perto, comparando]", "passou": true, "segundos": 7.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[39-Ver de perto, comparando]", "passou": false, "segundos": 95.4, "erro": "não chegou a tempo: o aviso sair da janela"}
