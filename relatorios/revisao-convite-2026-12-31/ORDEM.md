@@ -195,3 +195,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-convite-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1162 — texto a96dc90a2792 — selo ad112bce2c4f
+**Aberta:** 31/12/2026 10:11 — selo 61140ad01127
