@@ -52,7 +52,7 @@ EM ANDAMENTO: item 1. Medidas feitas; falta olhar as 253 páginas.
 
 ## As páginas, uma linha cada
 
-Olhadas 150 de 253, cada uma ao lado do original.
+Olhadas 200 de 253, cada uma ao lado do original.
 
 - 1: só o título "Tratado de Simbólica"; certa; três pontinhos do scan
 - 2: datas das edições e aviso do pé inteiros; risquinho em pé no alto, do scan
@@ -204,3 +204,53 @@ Olhadas 150 de 253, cada uma ao lado do original.
 - 148 (impressa 152): certa
 - 149 (impressa 153): certa (o original torto saiu reto)
 - 150 (impressa 154): cortada à mão; inteira; certa
+- 151 (impressa 155): inteira; texto 3 a 5 mm mais baixo que nas outras (diferença menor; a página termina duas linhas antes); número da página falhado no scan
+- 152 (impressa 156): ERRO 2: abertura, texto 6 mm mais alto que no livro; o original torto saiu reto
+- 153 (impressa 157): certa (figura "A curva do tetragrama" inteira); fim das linhas falhado no scan
+- 154 (impressa 158): ERRO 1: página que termina antes, texto 5 mm mais baixo que nas outras
+- 155 (impressa 159): certa; fim das últimas linhas falhado no scan
+- 156 (impressa 160): certa (figura "A Suástica" com letras e setas inteira)
+- 157 (impressa 161): certa (figura do tetraedro inteira); fim das últimas linhas falhado no scan
+- 158 (impressa 162): certa
+- 159 (impressa 163): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 160 (impressa 164): ERRO 2: abertura, texto 7 mm mais alto que no livro; as duas figuras inteiras
+- 161 (impressa 165): certa
+- 162 (impressa 166): certa
+- 163 (impressa 167): certa (figura da estrela inteira)
+- 164 (impressa 168): certa (figura do símbolo chinês inteira)
+- 165 (impressa 169): certa (figura do homem no pentagrama inteira)
+- 166 (impressa 170): certa (as duas figuras inteiras)
+- 167 (impressa 171): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 168 (impressa 172): ERRO 2: abertura, texto 6 mm mais alto que no livro
+- 169 (impressa 173): certa
+- 170 (impressa 174): certa (figura do hexagrama inteira)
+- 171 (impressa 175): certa (figura dos seis triângulos inteira)
+- 172 (impressa 176): certa
+- 173 (impressa 177): ERRO 2: abertura, texto 6 mm mais alto que no livro; quadro dos sete números inteiro
+- 174 (impressa 178): certa (figura dos sete planetas inteira)
+- 175 (impressa 179): certa
+- 176 (impressa 180): certa
+- 177 (impressa 181): certa
+- 178 (impressa 182): cortada à mão; inteira; certa
+- 179 (impressa 183): certa (figura da cruz septenária inteira)
+- 180 (impressa 184): ERRO 1: página que termina antes, texto 20 mm mais baixo que nas outras
+- 181 (impressa 185): ERRO 2: abertura, texto 6 mm mais alto que no livro; o original torto saiu reto
+- 182 (impressa 186): certa
+- 183 (impressa 187): certa (as duas figuras inteiras)
+- 184 (impressa 188): ERRO 1: página que termina antes, texto 12 mm mais baixo que nas outras; figura da cruz de Malta inteira
+- 185 (impressa 189): ERRO 2: abertura, texto 5 mm mais alto que no livro; os pontos do quadrado inteiros; o original torto saiu reto
+- 186 (impressa 190): certa (figura do número 9 inteira)
+- 187 (impressa 191): certa (o original torto saiu reto)
+- 188 (impressa 192): certa
+- 189 (impressa 193): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras; figura da serpente inteira
+- 190 (impressa 194): ERRO 2: abertura, texto 7 mm mais alto que no livro
+- 191 (impressa 195): certa
+- 192 (impressa 196): certa
+- 193 (impressa 197): certa; fim das primeiras linhas falhado no scan
+- 194 (impressa 198): certa
+- 195 (impressa 199): certa (o vazio no meio é do livro; nota longa inteira); fim das últimas linhas falhado no scan
+- 196 (impressa 200): ERRO 2: abertura, texto 4 mm mais alto que no livro; o original torto saiu reto; risquinho do scan à direita
+- 197 (impressa 201): certa
+- 198 (impressa 202): certa; risquinho do scan no meio do texto
+- 199 (impressa 203): certa; fim das linhas falhado no scan
+- 200 (impressa 204): certa
