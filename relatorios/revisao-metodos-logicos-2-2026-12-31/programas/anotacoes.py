@@ -1,6 +1,6 @@
 # O que vi em cada pagina, alem do lugar do texto (que linhas.py tira da medida, conferida de olho). Quem nao esta aqui: certa.
 # comecos de texto e titulos (sem cabecalho)
-ALTO = {1, 3, 4, 5, 7, 21, 33, 38, 52, 55, 65, 70, 72, 143}
+ALTO = {1, 3, 4, 5, 7, 21, 33, 38, 52, 55, 65, 70, 72, 143, 197}
 N = {
 1: 'cortada à mão; só o título; certa; o número da biblioteca, apagado, no alto do scan saiu; pintinha do scan',
 2: 'em branco no livro; no PDF saiu menor que as outras',
@@ -92,6 +92,36 @@ N = {
 148: 'certa (o original torto saiu reto)',
 149: 'cortada à mão; inteira; certa; a pinta da margem saiu; pontinhos do scan embaixo',
 150: 'certa; "o" apagado no scan em "é o último"',
+152: 'certa; pinta do scan antes de um parágrafo',
+153: 'certa; pintinhas do scan',
+155: 'certa; pinta do scan embaixo de "modo"',
+157: 'certa (o original torto saiu reto); pintinha do scan embaixo',
+159: 'certa; "coisa", "seria" e "pode" com letras gastas no scan',
+161: 'certa; risquinho do scan ao lado do texto; texto 4 mm para a direita, já no scan',
+163: 'certa; papel amassado no scan: o fim de várias linhas sai um tiquinho torcido; dá para ler tudo',
+164: 'certa; a sombra do scan encosta no fim de algumas linhas; nada falta',
+165: 'certa; pintinha do scan',
+166: 'certa; o pedaço da página do lado saiu; pintinha do scan em "livre"',
+168: 'certa; pintinhas do scan; o pedaço da página do lado saiu',
+169: 'certa; risquinho do scan embaixo do texto',
+170: 'certa; pinta do scan no hífen de "pode"',
+171: 'certa; pinta do scan ao lado de "Hellin"; a do pé saiu',
+173: 'certa; pintinhas do scan',
+177: 'certa; risquinho do scan na margem',
+179: 'certa; a pinta do scan na margem saiu',
+183: 'certa; pintinhas do scan',
+184: 'certa; pinta do scan',
+186: 'certa; a pinta da margem saiu',
+187: 'certa; pintinhas do scan',
+191: 'certa; pinta do scan embaixo do cabeçalho',
+192: 'certa; a pinta acima do cabeçalho saiu',
+193: 'certa; dois risquinhos do scan em cima de "que", dá para ler',
+195: 'certa; página que acaba um pouco antes, na altura do livro; pintinha do scan',
+196: 'em branco no livro; no PDF saiu menor que as outras',
+197: 'começo de texto, inteiro; pintinhas do scan',
+198: 'certa; pinta do scan ao lado da primeira linha',
+199: 'certa; pinta do scan na margem',
+200: 'pintinhas do scan no espaço vazio',
 }
 FORA = {}
 DIVIDIDA = {}

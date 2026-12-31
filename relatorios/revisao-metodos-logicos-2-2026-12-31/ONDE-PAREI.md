@@ -17,7 +17,7 @@ Item 1 em andamento.
 
 ## As páginas, uma linha cada
 
-Olhadas 150 de 231, cada uma ao lado do original.
+Olhadas 200 de 231, cada uma ao lado do original.
 
 - 1: cortada à mão; só o título; certa; o número da biblioteca, apagado, no alto do scan saiu; pintinha do scan
 - 2: em branco no livro; no PDF saiu menor que as outras
@@ -169,3 +169,53 @@ Olhadas 150 de 231, cada uma ao lado do original.
 - 148 (impressa 168): certa (o original torto saiu reto)
 - 149 (impressa 169): cortada à mão; inteira; certa; a pinta da margem saiu; pontinhos do scan embaixo
 - 150 (impressa 170): certa; "o" apagado no scan em "é o último"
+- 151 (impressa 171): certa
+- 152 (impressa 172): certa; pinta do scan antes de um parágrafo
+- 153 (impressa 173): certa; pintinhas do scan
+- 154 (impressa 174): certa
+- 155 (impressa 175): certa; pinta do scan embaixo de "modo"
+- 156 (impressa 176): certa
+- 157 (impressa 177): certa (o original torto saiu reto); pintinha do scan embaixo
+- 158 (impressa 178): certa
+- 159 (impressa 179): certa; "coisa", "seria" e "pode" com letras gastas no scan
+- 160 (impressa 180): certa
+- 161 (impressa 181): certa; risquinho do scan ao lado do texto; texto 4 mm para a direita, já no scan
+- 162 (impressa 182): certa
+- 163 (impressa 183): certa; papel amassado no scan: o fim de várias linhas sai um tiquinho torcido; dá para ler tudo
+- 164 (impressa 184): certa; a sombra do scan encosta no fim de algumas linhas; nada falta
+- 165 (impressa 185): certa; pintinha do scan
+- 166 (impressa 186): certa; o pedaço da página do lado saiu; pintinha do scan em "livre"
+- 167 (impressa 187): certa
+- 168 (impressa 188): certa; pintinhas do scan; o pedaço da página do lado saiu
+- 169 (impressa 189): certa; risquinho do scan embaixo do texto
+- 170 (impressa 190): certa; pinta do scan no hífen de "pode"
+- 171 (impressa 191): certa; pinta do scan ao lado de "Hellin"; a do pé saiu
+- 172 (impressa 192): certa
+- 173 (impressa 193): certa; pintinhas do scan
+- 174 (impressa 194): certa
+- 175 (impressa 195): certa
+- 176 (impressa 196): certa
+- 177 (impressa 197): certa; risquinho do scan na margem
+- 178 (impressa 198): certa
+- 179 (impressa 199): certa; a pinta do scan na margem saiu
+- 180 (impressa 200): certa
+- 181 (impressa 201): certa
+- 182 (impressa 202): certa
+- 183 (impressa 203): certa; pintinhas do scan
+- 184 (impressa 204): certa; pinta do scan
+- 185 (impressa 205): certa
+- 186 (impressa 206): certa; a pinta da margem saiu
+- 187 (impressa 207): certa; pintinhas do scan
+- 188 (impressa 208): certa
+- 189 (impressa 209): certa
+- 190 (impressa 210): certa
+- 191 (impressa 211): certa; pinta do scan embaixo do cabeçalho
+- 192 (impressa 212): certa; a pinta acima do cabeçalho saiu
+- 193 (impressa 213): certa; dois risquinhos do scan em cima de "que", dá para ler
+- 194 (impressa 214): certa
+- 195 (impressa 215): certa; página que acaba um pouco antes, na altura do livro; pintinha do scan
+- 196 (impressa 216): em branco no livro; no PDF saiu menor que as outras
+- 197 (impressa 217): ERRO 2: começo de texto, 8 mm mais alto que no livro; começo de texto, inteiro; pintinhas do scan
+- 198 (impressa 218): certa; pinta do scan ao lado da primeira linha
+- 199 (impressa 219): certa; pinta do scan na margem
+- 200 (impressa 220): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinhas do scan no espaço vazio
