@@ -116,7 +116,7 @@ def mostrar(titulo: str, r: tuple[bool, str]) -> None:
 
 
 def cmd_abrir(arquivo: str, nome: str, fundo: str = "") -> int:
-    guarda(livro=arquivo, nome=nome)
+    guarda(livro=arquivo, nome=nome, livro_nome=nome)      # livro_nome: o cartão que o voltar abre
     mostrar("a01 (abre a janela de arquivo)", pedido(P / "a01_abrir.py", 2))
     mostrar("a02 (escolhe o livro)", pedido(P / "a02_arquivo.py", 60))
     r = pedido(P / "a05_esperar_livro.py", 1000)
@@ -282,7 +282,12 @@ def cmd_voltar() -> int:
     """Da tela "Ficou pronto!" de volta ao livro: "fazer outro" e o cartão do livro na tela inicial (e01, e02)."""
     mostrar("e01 (fazer outro)", pedido(P / "e01_fazer_outro.py", 60))
     mostrar("q_voltar (cartão do livro e Continuar)", pedido(P / "q_voltar.py", 240))
-    mostrar("qual livro", pedido("escreva(J.telas.currentIndex(), J.projeto.nome if J.projeto else None)\n", 30, "qual"))
+    # 31/12 (Ontologia): o livro_nome tinha ficado na História III, o voltar abriu a História e o Automático rodou nela
+    # (desfeito). Agora o livro aberto tem de ser o da vez, senão tudo para aqui.
+    r = pedido("escreva(J.telas.currentIndex(), J.projeto.nome if J.projeto else None, 'CERTO' if J.projeto and J.projeto.nome == GUARDA.get('livro_nome') else 'LIVRO ERRADO: pedi ' + str(GUARDA.get('livro_nome')))\n", 30, "qual")
+    mostrar("qual livro", r)
+    if "CERTO" not in r[1]:
+        raise SystemExit("PAREI: o livro aberto não é o da vez")
     return 0
 
 
