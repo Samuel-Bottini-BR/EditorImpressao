@@ -16,9 +16,9 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 - [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
 - [x] 3. A miniatura de um momento só (defeito 1). Commit `ea7f3335`, e um complemento que diminui o tempo no fio da tela.
 - [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento). Escrito; as provas dele passam. **Parado em 31/12:
-  dois testes antigos cobram o contrário da D-1188 (abaixo).** Os outros testes ao redor e o GitHub inteiro passam.
-- [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela). Escrito num rascunho, sem
-  nenhum teste rodado (`conserto/item5-rascunho.patch`, para não se perder); fora do programa.
+  dois testes antigos cobram o contrário da D-1188 (abaixo), e esperam a resposta do Samuel.** Os outros testes ao redor passam.
+- [x] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar", "Ficou pronto!" e o filtro que para o PDF (a tela). As
+  fotos, uma por peça, em `conserto/item5-0-...png` a `item5-9-...png`.
 - [ ] 6. Conferir tudo e entregar.
 
 ## O teste antigo que falhou uma vez, no item 3 (30/12/2026)
@@ -54,6 +54,29 @@ A gerente aceitou os dois acertos (31/12). **Segunda parada, 31/12, na rodada in
 Rodaram e passaram no PC, um por vez, com mais de 3 GB livres: 32 arquivos antigos e as provas do item 4 e da miniatura. No GitHub, os
 outros 34 casos que falham são as provas novas da tela (item 5), que ainda não está no programa. A conferência "falha na partida" barrou
 5 provas novas minhas (3 com caso pulado, 1 que caía por erro e não por conferência, 1 com um caso que já passava antes); já separei esses casos.
+
+## Achado de 31/12: na falta de memória o programa pode fechar sozinho e calado (espera a resposta da gerente)
+
+Com os modelos na pasta, folga de 1350 MB só do meu processo, 4 páginas ao mesmo tempo, 16 páginas do Marial por rodada:
+
+| o que faz quando falta memória | rodadas | fechou sozinho | páginas certas, nas que terminaram |
+|---|---|---|---|
+| código de partida (nenhuma nova tentativa) | 6 | 0 | 6 9 2 9 8 9 (sem dizer o que faltou nelas) |
+| **como está: tenta de novo na hora** | 15 | **3** | 3 4 3 4 0 5 5 3 6 4 3 3 |
+| espera 2 s antes de tentar | 6 | 1 | 8 7 12 11 10 |
+| **proposta: as novas tentativas uma página de cada vez** | 6 | 0 | 1 13 16 15 14 16 |
+
+- Por quê: cada fio do programa precisa de mais memória para continuar; sem memória, o Windows derruba o processo, e o Python não tem
+  como pegar isso ("stack overflow", escrito pelo faulthandler). Quatro páginas tentando de novo ao mesmo tempo ficam muito mais tempo
+  no limite. Que o código de agora feche mais do que o de partida é provável (3 em 15 contra 0 em 6), não provado.
+- A espera de 2 s tinha saído por uma medida minha errada: ela rodou sem a pasta `modelos/`, e o programa usava bem menos memória.
+- Proposta: em `core/motor_da_pagina.tentar` (dentro do "Pode mexer"), quando o motivo é falta de memória, as tentativas 2 e 3 esperam a vez:
+  uma página de cada vez, esperando no máximo 120 s. Nenhuma conta muda; página sem falha não passa por ali. Só no rascunho: a gerente mandou
+  trazer a proposta antes. Seis rodadas com zero fechamentos não provam que nunca mais fecha.
+- `core/nativo/st_gravura.dll` lê um endereço inválido às vezes quando a memória acaba: 5 das 15 rodadas de agora e 1 das 6 da partida. É
+  antigo, o Python pegou, e a página seguiu com o aviso. A DLL está fora do "Pode mexer": não mexi.
+
+Tudo em `conserto/cai_ou_nao.txt` e `conserto/espera_ajuda.txt`.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -102,7 +125,10 @@ outros 34 casos que falham são as provas novas da tela (item 5), que ainda não
 | gera o PDF com essa página | sai sem a ferramenta, sem aviso | "Antes de processar" avisa e deixa ver ou continuar; a ferramenta é tentada de novo; "Ficou pronto!" diz quais páginas saíram sem qual ferramenta |
 | página sem falha | — | nada muda, nem na tela nem no PDF |
 
-Nada disto foi feito ainda.
+Feito nos itens 3, 4 e 5. O Kaique vê, passo a passo, quando a ferramenta não funciona: a bolinha gira ao lado do "página N de M"; o
+aviso entra em cima da página, com o motivo; ele fecha os outros programas e clica em "Tentar de novo"; a página sai certa e o aviso some.
+Se for o próprio filtro que falha na hora do PDF, o programa para e uma caixa diz a página e o motivo, com "tentar de novo". Confira nas
+fotos `conserto/item5-*.png`. A página sem falha não ganha nada na tela.
 
 ## A causa, a regra e todos os caminhos
 
@@ -273,9 +299,8 @@ No PC do Samuel, um desenho por vez, na resolução do PDF (`conserto/tempo_das_
 de 0,9 s ("Tirar o fundo") a 17,8 s ("Reduzir cores") quando a falha é logo no começo; de 3,4 s a 20,6 s ("Desentortar") quando é só
 no fim. Cinco tentativas: até 28,3 s.
 
-**Ficou:** 3 tentativas seguidas, sem espera. A espera de 2 segundos que eu tinha sugerido foi medida em 31/12, a pedido da gerente,
-com falta de memória de verdade, e **não ajudou**: sem espera, 2 de 48 páginas não passaram; com espera, 5 de 64
-(`conserto/espera_ajuda.txt`). Saiu do programa.
+**Está no programa:** 3 tentativas seguidas, sem espera. **Isso está em aberto**: a medida que tirou a espera estava errada (ver o achado de
+31/12, acima), e a proposta é fazer as novas tentativas uma página de cada vez.
 
 ### (h) Quando a página volta a ser tentada
 
@@ -298,7 +323,9 @@ com o aviso, ela não tenta sozinha.
   Em 8 ferramentas (Desentortar, Limpar a sujeira, Letras com a cor delas, Reduzir cores, Jeito do preto e branco, Igualar a luz,
   Tirar o chuvisco, Endireitar) ela respondeu "faltou memória", a página saiu errada como na prova de mentira, e **tentando de novo com
   memória saiu idêntica à certa**.
-- O aviso dos prints é montagem (`conserto/montar_aviso.py`); a tela por baixo é a do programa.
+- O aviso das fotos `aviso-*.png` é montagem (`conserto/montar_aviso.py`); a tela por baixo é a do programa.
+- `conserto/fotos_dos_avisos.py` (fotos `item5-*.png`) e `tests/test_decisoes_d1188_ferramenta_que_falha.py`: o erro é de mentira (a ferramenta
+  responde "faltou memória"); a janela, os cliques, o disco e o PDF são os do programa, em janela que não aparece na tela.
 
 ## Ressalvas
 
@@ -313,11 +340,20 @@ com o aviso, ela não tenta sozinha.
 - Nunca vi uma ferramenta falhar sozinha neste PC: todas as falhas foram provocadas.
 - As provas de "Suavizar as letras" e "Letras com a cor delas" começam com a gravura já achada, por causa do defeito antigo dos pontos
   diferentes (Lista de bugs).
-- Falta de memória de verdade, sem a espera: 2 de 48 páginas ainda não passaram depois das 3 tentativas. E uma rodada não terminou: o
-  **processo fechou sozinho, calado** (não foi o script parando por erro, como eu tinha escrito). Não se repetiu em outras 6 rodadas. Nessas,
-  o detector de gravura do ScanTailor leu um endereço nulo 4 vezes quando a memória acabou, e o Python pegou; num lugar onde o Python não
-  pega, isso fecharia o programa. Causa provável, não provada (`conserto/cai_ou_nao.txt`).
-- O tempo medido é o do desenho inteiro repetido, que é como penso fazer.
+- Na falta de memória de verdade o programa ainda pode fechar sozinho, sem aviso (o achado de 31/12, acima).
+- O tempo medido é o do desenho inteiro repetido, que é como ficou.
+- O modelo que acha figuras, quando o arquivo dele não está na pasta, não conta como falha (sempre foi assim). O arquivo vai junto no
+  programa instalado.
+- Página que nem abre na tela continua sem aviso, com a bolinha girando.
+- "Duas lado a lado": a falha da página vizinha só é tentada de novo ao ir até ela ou no botão.
+- "está certo" (e a barra de espaço) tira o aviso da tela; ele continua no "Ficou pronto!" se a falha se repetir no PDF.
+- No Automático com o Dividir marcado, o aviso do "depois" vale para as duas metades. Na folha ainda inteira, a falha da linha do
+  meio aparece só no Dividir. A folha montada da etapa 7 (cadernos) não mostra o aviso; ela não fica guardada.
+- A folha que não abre deixa o Automático "no livro todo" valendo como "em páginas escolhidas" naquela rodada. O "Tentar de novo" dela, depois
+  de reabrir o livro, usa o que o livro tem ligado.
+- "Tentar de novo" do corte à mão roda com o cursor de espera, e a tela não responde enquanto isso.
+- Quando a biblioteca do preto falha, o "Para revisar" lista duas linhas: a das gravuras e a do Preto e branco.
+- "Cortar seguindo o conteúdo": se a medida do livro muda durante um desenho, a página é desenhada duas vezes.
 
 ## Ideias e bugs
 
@@ -332,6 +368,9 @@ Para a Lista de bugs (30/12/2026). Os três primeiros entram nesta ordem:
   no código de partida, no PDF pequeno dos testes: 3.537 e 3.966 valores diferentes. Causa provável: `core/pipeline.renderizar_pagina` só
   mede a resolução da folha quando vai procurar a gravura; nas outras vezes as duas ferramentas a estimam pela altura da página. Efeito: a
   tela logo depois de escolher o filtro pode ter uns pontos diferentes do PDF.
+
+- **31/12/2026, antigo, consertado junto porque o aviso o provocava:** em "Duas lado a lado", mudar a altura da janela fazia a tela pular para
+  outra página. Conserto em `ui/widgets/paginas_lado_a_lado.py`.
 
 Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
 letras certas sem nenhuma janela no Windows.
@@ -366,4 +405,5 @@ Nenhuma.
 
 ## Commit
 
-O do item 1: "Item 1 do plano: ...", neste ramo.
+Um por item, neste ramo: item 1 `25074b6a`; item 2 `c05847cb`; item 3 `ea7f3335` e `e78d161d`; item 4 (sem marca) `8e7f1e23`, `a83074b1` e
+`bf5f701f`; item 5 `10aeeb14` (em andamento) e o que fecha o item.

@@ -703,8 +703,8 @@ def houve_falha() -> bool:
 def tentar(fazer: Callable[[], Any], coisas: tuple = (), ao_falhar: Callable[[], None] | None = None,
            voltar: bool = True) -> tuple[Any, dict[str, str] | None]:
     """Faz `fazer()`; se alguma ferramenta falhar dentro (falhou()) ou se levantar um erro, faz de novo, até TENTATIVAS
-    vezes, sem esperar entre uma e outra (medido em 31/12/2026: esperar 2 s não ajuda na falta de memória; conserto/
-    espera_ajuda.txt). Devolve (resultado, falhas): {} deu tudo certo; {ferramenta: motivo} o que não passou. O erro da última vez
+    vezes, sem esperar entre uma e outra (na falta de memória, esperar ajuda: conserto/espera_ajuda.txt). Devolve
+    (resultado, falhas): {} deu tudo certo; {ferramenta: motivo} o que não passou. O erro da última vez
     sobe, com o que mais falhou em `.falhas`. Só repete quando adianta (MOTIVOS): ErroPDF que não é falta de memória sobe na hora.
 
     coisas: a página e a folha que o desenho muda. Antes de repetir, voltam ao começo; na falha que não passa, voltam ao
