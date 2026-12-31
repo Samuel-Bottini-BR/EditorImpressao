@@ -1,0 +1,7 @@
+{"janela": "tela de conferir", "o desenho caiu": true, "6 s depois do clique": "aviso à vista, botão apagado", "clicando de novo": "aviso à vista, botão apagado", "indo a outra página e voltando": "sem aviso"}
+{"janela": "Duas lado a lado", "o desenho caiu": true, "6 s depois do clique": "aviso à vista, botão apagado", "clicando de novo": "aviso à vista, botão apagado", "indo a outra página e voltando": "sem aviso"}
+{"janela": "tela cheia dos filtros", "o desenho caiu": true, "6 s depois do clique": "aviso à vista, botão apagado", "clicando de novo": "aviso à vista, botão apagado", "indo a outra página e voltando": "sem aviso"}
+{"janela": "Ver de perto", "o desenho caiu": true, "6 s depois do clique": "aviso à vista, botão apagado", "clicando de novo": "aviso à vista, botão apagado", "indo a outra página e voltando": "sem aviso"}
+{"janela": "Ver de perto, comparando", "o desenho caiu": true, "6 s depois do clique": "aviso à vista, botão apagado", "clicando de novo": "aviso à vista, botão apagado", "indo a outra página e voltando": "sem aviso"}
+{"janela": "depois do Automático", "o desenho caiu": true, "6 s depois do clique": "sem aviso"}
+{"janela": "tela de conferir, com o arquivo do livro tirado do lugar de verdade", "o desenho caiu": true, "6 s depois do clique": "aviso à vista, botão apagado", "o que ficou no registro de erros": ["core.pdf_io.ErroPDF: Não consegui achar esse arquivo. Ele pode ter sido movido ou apagado."], "clicando de novo": "aviso à vista, botão apagado", "indo a outra página e voltando": "sem aviso"}

@@ -12,7 +12,7 @@ Ordem: `relatorios/investigacao-aviso-preso-2026-12-31/ORDEM.md` (D-1207), na pa
 ## Plano (andamento)
 
 - [x] 1. O caminho do aviso, no código.
-- [ ] 2. Repetir.
+- [x] 2. Repetir: o defeito aparece sozinho no PC, e quando se quer.
 - [ ] 3. A causa, e quem ela atinge.
 - [ ] 4. Os consertos possíveis.
 - [ ] 5. O relatório.
@@ -53,3 +53,14 @@ O `_assentar` olha a fila dos desenhos, e não o relógio de 60 ms da janela.
 | D. depois do clique, a página chega antes ou depois da outra imagem | não, pela leitura: cada chegada marca um redesenho. A conferir |
 | E. uma miniatura feita com a falha chega depois do clique | não, pela leitura: nunca há dois desenhos da mesma página juntos. A conferir |
 | F. depois do clique, o desenho inteiro cai com erro | sim, pela leitura: `_falhou` não avisa a tela. É o defeito antigo já anotado, "página que nem abre". A conferir |
+
+## Repetir (item 2)
+
+O computador do Samuel, com prioridade abaixo do normal e a janela escondida. Os programas: `programas/olheiro.py` (pendura-se de fora, não muda
+linha nenhuma do programa nem do teste), `rodar.sh`, `provocar.sh`, `outras_e_carregado.sh`; a conta: `contar.py`; cada repetição, com a hora de
+cada chegada em milésimos, em `provas/*.jsonl`. O olheiro confere, a cada caso, que o programa importado é o de `_tmp/programa/`.
+
+**Não foi preciso rodada do GitHub: o defeito aparece sozinho no PC.** Nas repetições com o olheiro, a separação é total: botão ligado no clique, o
+aviso sai; botão desligado no clique, o aviso fica.
+
+As contagens de cada condição estão em "Testes".
