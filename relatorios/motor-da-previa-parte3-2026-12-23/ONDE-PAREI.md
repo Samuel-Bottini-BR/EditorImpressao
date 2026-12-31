@@ -1,25 +1,57 @@
 # ONDE-PAREI — Motor da prévia, terceira parte: o conserto inteiro
 
-Ordem de agora: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-4.md` (aprovada na D-1203, 31/12/2026), na pasta principal.
-Cópia `.claude/worktrees/motor-da-previa-parte3-conserto4`. Continua a `ORDEM-conserto-3.md` (D-1197), encerrada na D-1203, que continuava a
-`ORDEM-conserto-2.md` e a `ORDEM-conserto.md`. Este arquivo vale para o conserto inteiro. O programa foi escrito na ordem conserto-2 (último
-commit que mexe nele: `ad2532a2`); na conserto-3 mudaram dois testes antigos; nesta entra só uma prova nova. O texto da primeira parada está
-no commit `3afc803d`.
+Ordem de agora: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-5.md` (aprovada na D-1205, 31/12/2026), na pasta principal.
+Cópia `.claude/worktrees/motor-da-previa-parte3-conserto5`. Continua a `ORDEM-conserto-4.md` (D-1203), que continuava a `ORDEM-conserto-3.md`
+(D-1197), a `ORDEM-conserto-2.md` e a `ORDEM-conserto.md`. Este arquivo vale para o conserto inteiro. O programa foi escrito na ordem
+conserto-2 (último commit que mexe nele: `ad2532a2`); na conserto-3 mudaram dois testes antigos; na conserto-4 entrou uma prova nova; nesta
+muda só uma prova da conserto-2. O texto da primeira parada está no commit `3afc803d`.
 
 ## Pedido
 
 - Papel: implementador
-- Commit de partida: 00181ab7
-- Ramo: motor-da-previa-parte3-conserto4-2026-12-31
+- Commit de partida: da893c10
+- Ramo: motor-da-previa-parte3-conserto5-2026-12-31
 
 A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do conserto).
 
 ## Plano desta ordem (andamento)
 
-- [x] 1. A prova da D-1197 no PDF. Falha em `3afc803d`, passa aqui, e cada mudança de mentira a faz falhar (`conserto/prova_d1197_no_pdf.txt`).
-- [x] 2. Este arquivo e o relatório `conserto`, guardados antes da rodada.
-- [ ] 3. A rodada do GitHub e a entrega. **PARADO em 31/12/2026:** a rodada 53020552556 não passou inteira (seção "Testes"), e a ordem manda
-  parar se um teste falhar, mesmo uma vez só. Não disparei outra, e não mexi no teste nem no programa.
+- [x] 1. A causa: provada, com a ordem dos trabalhos provocada (a seção logo abaixo).
+- [ ] 2. O teste acertado.
+- [ ] 3. O relatório e o ONDE-PAREI.
+- [ ] 4. A rodada do GitHub e a entrega.
+
+## Por que o teste às vezes aprovava o programa antigo (31/12/2026)
+
+O teste: `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha`. Ele põe um
+erro **só na primeira chamada** da ferramenta, venha de quem vier, e cobra que a página 1 saia certa. "Trabalho", aqui, é uma tarefa que o
+programa roda por trás: um desenho de página, uma miniatura, a medida do livro.
+
+- **A ferramenta: "Cortar seguindo o conteúdo".** No programa antigo, na ordem natural, o teste de hoje só a reprovou 4 vezes em 10
+  (`conserto/falha_que_passa.txt`). O registro da rodada 53020552556 não diz qual ferramenta passou lá: ele só dá o nome do teste.
+- **Por quê.** Nela, dois trabalhos medem a página 1 quase ao mesmo tempo: o desenho dela (`ui/tarefas._TarefaPrevia`) e a medida do livro
+  (`ui/tarefas.TarefaMedirOLivro`). O erro era gasto por um só. No programa antigo, `core/pipeline._guardar_geometria` olha se a medida já
+  existe **antes** de medir, e guarda sem olhar de novo: se os dois mediram juntos, fica a do último. Quando o último é o que não falhou, a
+  página sai certa sem ninguém ter tentado de novo, e o teste aprova o programa antigo.
+- **A suposição da ordem estava perto, mas não é isso.** Não é outro desenho que chega antes e gasta o erro: quem falha é o próprio desenho
+  da página 1, e a medida do livro é que põe a certa por cima.
+- **Provado, provocando a ordem** (`conserto/ordem_ruim.py`, que só faz um trabalho esperar o outro):
+
+| ordem provocada, programa antigo, teste de hoje | reprovou |
+|---|---|
+| a medida do livro mede a página 1 junto com o desenho, e acaba depois | 0 de 10: aprova sempre |
+| o desenho da página 1 acaba antes de a medida do livro começar | 3 de 3 |
+| a medida do livro acaba a página 1 antes de o desenho começar | 3 de 3 |
+
+- **As outras ferramentas também podiam ser enganadas**, se outro desenho gastasse o erro antes. Com a miniatura da página 1 desenhada
+  antes, o teste de hoje aprova o programa antigo em 11 dos outros 14 casos; com a página 2 desenhada antes, também no "Endireitar". Quantas vezes isso acontece sem provocar está sendo contado (item 2).
+- **A causa é do teste, não do programa de agora:** nele, cada trabalho que falha tenta de novo, em qualquer ordem.
+
+## O plano da ordem conserto-4
+
+- [x] 1. A prova da D-1197 no PDF (`conserto/prova_d1197_no_pdf.txt`), `61a2ee83` e `44f007c9`.
+- [x] 2. O relatório e o ONDE-PAREI, `05d8d98b`.
+- [x] 3. A rodada 53020552556 barrou num teste da conserto-2 (a causa está acima). O agente parou e perguntou; o Samuel respondeu (D-1205).
 
 ## O plano da ordem conserto-3
 

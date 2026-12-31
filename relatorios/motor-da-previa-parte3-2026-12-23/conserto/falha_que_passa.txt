@@ -1,0 +1,65 @@
+O teste DE HOJE (da893c10) no programa antigo (3afc803d), 31/12/2026. Comandos: conserto/falha_que_passa.sh; as ordens: conserto/ordem_ruim.py.
+"reprovou" e o que se quer: o teste acusa o defeito do programa antigo.
+
+== hoje, ordem: natural
+conteudo                 reprovou 4 de 10
+                          4x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== hoje, ordem: medida_junto
+conteudo                 reprovou 0 de 10
+
+== hoje, ordem: desenho_antes
+conteudo                 reprovou 3 de 3
+                          3x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== hoje, ordem: medida_antes
+conteudo                 reprovou 3 de 3
+                          3x AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): não é a página do PDF (16.45% dos pontos com mais de 48 tons de diferença; diferença média de 20.53 tons em 255)
+
+== hoje, ordem: outro_desenho
+letras_com_a_cor         reprovou 0 de 1
+reduzir_cores            reprovou 0 de 1
+igualar_luz              reprovou 0 de 1
+chuvisco                 reprovou 0 de 1
+suavizar                 reprovou 0 de 1
+pontinhos                reprovou 0 de 1
+jeito_do_preto           reprovou 0 de 1
+desentortar              reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+endireitar               reprovou 1 de 1
+                          1x AssertionError: página 1 (Endireitar, a primeira tentativa falhou): não é a página do PDF (3.27% dos pontos com mais de 48 tons de diferença; diferença média de 4.57 tons em 255)
+gravura                  reprovou 0 de 1
+gravura_pela_reserva     reprovou 0 de 1
+tirar_fundo              reprovou 0 de 1
+figuras_no_tirar_fundo   reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+
+== hoje, ordem: pagina_2
+letras_com_a_cor         reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+reduzir_cores            reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+igualar_luz              reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+chuvisco                 reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+suavizar                 reprovou 1 de 1
+                          1x AssertionError: página 1 (Suavizar as letras, a primeira tentativa falhou): não é a página do PDF (1.43% dos pontos com mais de 48 tons de diferença; diferença média de 1.77 tons em 255)
+pontinhos                reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+jeito_do_preto           reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+desentortar              reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+endireitar               reprovou 0 de 1
+gravura                  reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+gravura_pela_reserva     reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+tirar_fundo              reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+figuras_no_tirar_fundo   reprovou 1 de 1
+                          1x AssertionError: a ferramenta falhou e não foi tentada de novo
+
+== hoje, ordem: outro_desenho
+filtro_inteiro           reprovou 0 de 1
