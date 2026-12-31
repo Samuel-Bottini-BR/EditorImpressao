@@ -288,6 +288,8 @@ def _destino(nome: str, variante: str) -> Path:
 
 def cmd_processar(nome: str, variante: str) -> int:
     guarda(nome=nome, variante=variante)
+    if variante.startswith("conteudo"):
+        mostrar("q_visitar (passa por todas as páginas, para a lista já vir inteira)", pedido(P / "q_visitar.py", 1800))
     mostrar("p29 (Confirmar e processar)", pedido(P / "p29_processar.py", 6))
     ok, s = pedido("m = modal(); escreva(type(m).__name__ if m else None)\n", 30, "qual")
     qual = s.split("\n")[0].strip()

@@ -963,3 +963,18 @@ Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondid
 - **Corte:** o "seguindo o conteúdo" venceu (folha única, 15,2 x 20,9 cm). Cortei à mão 5 páginas em que a faixa preta da lombada ou do scanner ficava dentro do corte.
   No cálculo do corte à mão, o alto da 10 e da 210 passava em cima do cabeçalho: só se vê ampliando o desenho dos alvos. Subi os dois antes de arrastar.
 - **Do próprio xerox:** nota da p. 61 quase apagada, últimas linhas da 73 e da 76 falhadas. No PDF estão iguais ao original (`prints/legibilidade-convite-2.png`).
+
+### Filosofia e história da cultura, volume I (MFS-038 = MFS-039) — gravado, 209 páginas
+
+- **Três folhas repetidas** (7, 25 e 76; as duas últimas dobradas na hora da foto). Ficaram a 8, a 26 e a 77. Print: `prints/historia-cultura-1-folhas-repetidas.png`.
+- **Três páginas largas mandavam no livro inteiro:** a folha de rosto com o carimbo, o esquema da p. 49 e a p. 104, com restos do scanner. Por causa delas a folha saía com 15,7 cm e o fio preto da
+  lombada aparecia na beirada de 28 páginas. Cortadas à mão as três, a folha caiu para 14,3 cm e **os 28 fios sumiram sozinhos**. Vale olhar isso primeiro, antes de tirar fio por fio.
+- **Começo e fim de capítulo saíam 1 cm fora da altura.** O corte à mão, nivelado com as vizinhas, resolveu. Precisa ser feito nas **duas** páginas do par: na primeira volta acertei só a da direita,
+  e aí a da esquerda ficou 1 cm mais baixa. Custou um PDF a mais.
+- **Erro meu, achado na conferência:** o cálculo do corte à mão tirou a **coluna dos números do índice** (p. 7 do PDF), porque ela fica longe do resto. Eu tinha ampliado só o alto e o pé dos alvos.
+  Quem mostrou foi a folha das páginas cortadas à mão, com o que sumiu em vermelho. Consertei. Regra: em índice, ampliar também a direita.
+- **Página já cortada à mão não se recalcula:** o programa de apoio toma o corte de antes pela folha inteira. Fiz o `reabrir_alvo.py` para dizer o corte novo.
+- **Do próprio xerox:** a p. 113 do PDF tem letras repetidas no meio de cada linha, pela dobra do papel (`prints/legibilidade-historia-cultura-1-3.png`); fracas: 29, 109, 142 e 202, no começo ou no
+  fim de algumas linhas. No PDF estão iguais ao original.
+- **O capítulo "A História" (p. 103) repete quase palavra por palavra "O Conceito da História" (p. 15).** É do próprio livro (são aulas taquigrafadas); a numeração corre certa. Não é folha repetida.
+- No registro, eu tinha posto "escolha do Samuel" na coluna da escolha; este livro só tem um arquivo (repetido em duas linhas da planilha). Apaguei esse pedaço nas minhas duas linhas, sem tocar nas outras.

@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "historia-cultura-1-1",
+  "livro": "Filosofia e história da cultura, vol. I",
+  "oque": "a nota de rodapé, a menor letra do livro",
+  "orig": "livros/historia-cultura-1.pdf",
+  "pag_orig": 87,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/historia-cultura-1-conteudo4.pdf",
+  "pag_final": 166,
+  "onde_orig": "folha 87, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.55,
+   0.48,
+   0.8
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "historia-cultura-1-2",
+  "livro": "Filosofia e história da cultura, vol. I",
+  "oque": "o esquema da p. 49, com letra miúda e linhas finas",
+  "orig": "livros/historia-cultura-1.pdf",
+  "pag_orig": 24,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/historia-cultura-1-conteudo4.pdf",
+  "pag_final": 45,
+  "onde_orig": "folha 24, à direita",
+  "zoom_orig": [
+   0.52,
+   0.15,
+   0.98,
+   0.45
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "historia-cultura-1-3",
+  "livro": "Filosofia e história da cultura, vol. I",
+  "oque": "a p. 117, torcida pela dobra do papel já no scan",
+  "orig": "livros/historia-cultura-1.pdf",
+  "pag_orig": 59,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/historia-cultura-1-conteudo4.pdf",
+  "pag_final": 113,
+  "onde_orig": "folha 59, à direita",
+  "zoom_orig": [
+   0.52,
+   0.18,
+   0.98,
+   0.4
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]

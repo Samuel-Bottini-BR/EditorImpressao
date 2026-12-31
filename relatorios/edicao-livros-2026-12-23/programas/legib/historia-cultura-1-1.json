@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-historia-cultura-1-1.png",
+ "altura": 560,
+ "titulo": "Filosofia e história da cultura, vol. I — a nota de rodapé, a menor letra do livro",
+ "linha": "Página 166 do PDF final (no PDF do livro: folha 87, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.91). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\historia-cultura-1.pdf",
+   "pagina": 87,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\historia-cultura-1-conteudo4.pdf",
+   "pagina": 166,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\historia-cultura-1.pdf",
+   "pagina": 87,
+   "dpi": 300,
+   "recorte": [
+    0.02,
+    0.55,
+    0.48,
+    0.8
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\historia-cultura-1-conteudo4.pdf",
+   "pagina": 166,
+   "dpi": 300,
+   "recorte": [
+    0.0,
+    0.5798302872062664,
+    0.954255319148936,
+    0.8582245430809401
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

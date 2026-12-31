@@ -55,7 +55,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 **Plano (os números da ordem):**
 1. [x] Preparar.
 2. [x] Convite à filosofia e à história da filosofia.
-3. [ ] Filosofia e história da cultura, volume I.
+3. [x] Filosofia e história da cultura, volume I.
 4. [ ] Volume II.
 5. [ ] Volume III.
 6. [ ] Ontologia e cosmologia.
@@ -79,6 +79,22 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 - [x] (g) Conferido: 210 páginas, todas de 15,2 x 20,9 cm, sem cor; nenhuma letra perdida (mosaico do que faltou, pé de todas as páginas, páginas cortadas à mão); número
   impresso = página do PDF + 4 em todas; pontos 150 -> 300; 3 páginas lado a lado com o original (`prints/legibilidade-convite-1` a `-3`). Folha de contato inteira aberta.
 - [x] (h) Gravado e no registro (linha abaixo). - [x] (i) Diário escrito.
+
+#### Item 3, Filosofia e história da cultura, volume I (MFS-038 = MFS-039): os passos, antes de gravar
+
+- [x] (a) Olhei as 108 folhas em folha de contato e a numeração. 1ª edição, março de 1962; volume I de III (a lista da coleção, na p. 2 do PDF, traz os três). O índice acaba em "A Tensão
+  Cultural, 193", o texto fecha na p. 211 e o colofão vem na 213: o volume está inteiro. Repetidas, abertas ao lado da que repetem: 7 (= 8), 25 (= 26, dobrou) e 76 (= 77, dobrou).
+  Print: `prints/historia-cultura-1-folhas-repetidas.png`.
+- [x] (b) Filtros comparados de perto nas páginas 21 e 174 do programa: os quatro saem iguais (o scan já é preto e branco puro). Ficou o Preto e branco.
+- [x] (c) Automático no livro todo: Dividir, Endireitar, Preto e branco, Margens iguais 10/5/10/5, borda preta em "cortar fora". Sem gravuras, sem cadernos. Linha da divisão conferida em todas.
+- [x] (d) Os três jeitos de cortar: sempre (14 tamanhos de folha, risco em 8), sem corte (risco em 199) e seguindo o conteúdo (risco em 16). Ficou o "seguindo o conteúdo", com 37 páginas
+  acertadas à mão: três eram largas demais e deixavam a folha do livro maior, com o fio da lombada na beirada de 28 páginas; as outras saíam 1 cm fora da altura (começo e fim de capítulo).
+- [x] (e) Avisos do "Para revisar" abertos um por um. Tiradas 7 páginas: 1 (metade em branco da folha 1), 13, 14, 49, 50, 151 e 152. Em branco: 9, 33, 51, 75, 111, 131, 143, 155, 183 e 215. Sem cor.
+- [x] (f) PDF inteiro processado: `pdfs\historia-cultura-1-conteudo4.pdf`.
+- [x] (g) Conferido: 209 páginas de 14,3 x 19,4 cm (as 9 em branco saem com 12,8 x 19,1, defeito já conhecido), sem cor, sem risco; número impresso = página do PDF + 4 em todas; pontos 150 -> 300;
+  as 11 folhas do que faltou, o pé de todas, as cortadas à mão e a folha de contato inteira abertas. **Nessa conferência achei um erro meu:** o meu corte à mão tinha tirado a coluna dos números do
+  índice (p. 7). Consertei e processei de novo. Lado a lado: `prints/legibilidade-historia-cultura-1-1` a `-3`.
+- [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
 
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)
 
