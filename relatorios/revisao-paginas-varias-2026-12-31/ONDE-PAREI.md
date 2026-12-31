@@ -58,7 +58,7 @@ Nada muda no programa nem no PDF: só li.
 
 ## As páginas, uma linha cada
 
-Olhadas 150 de 233, cada uma ao lado do original.
+Olhadas 200 de 233, cada uma ao lado do original.
 
 - 1: só o título "Páginas Várias"; certa; dois pontinhos do scan
 - 2: em branco no livro e no PDF, do mesmo tamanho das outras; certa
@@ -210,3 +210,53 @@ Olhadas 150 de 233, cada uma ao lado do original.
 - 148 (impressa 152): cortada à mão; inteira; certa; pinta do scan à direita do texto ficou
 - 149 (impressa 153): ERRO 2: começo de texto, 6 mm mais alto que no livro
 - 150 (impressa 154): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinha do scan embaixo do texto; a pinta da direita saiu
+- 151 (impressa 155): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 152 (impressa 156): cortada à mão; inteira; certa; pinta do scan à direita do texto ficou
+- 153 (impressa 157): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 154 (impressa 158): cortada à mão; começo de texto, na altura do livro; inteira; certa; pinta do scan à direita do texto ficou
+- 155 (impressa 159): certa
+- 156 (impressa 160): certa (o original torto saiu reto); pinta do scan colada em "sôbre"
+- 157 (impressa 161): certa
+- 158 (impressa 162): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pinta do scan embaixo do texto ficou
+- 159 (impressa 163): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 160 (impressa 164): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; o original torto saiu reto; duas pintas do scan embaixo do texto ficaram
+- 161 (impressa 165): ERRO 2: começo de texto, 8 mm mais alto que no livro
+- 162 (impressa 166): certa (o original torto saiu reto); pinta do scan à direita do texto ficou
+- 163 (impressa 167): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 164 (impressa 168): cortada à mão; começo de texto, na altura do livro; inteira; certa; pinta do scan à direita do texto ficou
+- 165 (impressa 169): certa
+- 166 (impressa 170): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; três pintas do scan embaixo do texto ficaram
+- 167 (impressa 171): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 168 (impressa 172): cortada à mão; inteira; certa; pinta do scan à direita do texto ficou
+- 169 (impressa 173): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 170 (impressa 174): cortada à mão; começo de texto, na altura do livro; inteira; certa (o original torto saiu reto); pinta do scan à direita do texto ficou
+- 171 (impressa 175): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 172 (impressa 176): ERRO 2: começo de texto, 6 mm mais alto que no livro; pinta do scan colada no fim de uma linha
+- 173 (impressa 177): certa (o original torto saiu reto)
+- 174 (impressa 178): certa (o original torto saiu reto); pinta do scan à direita do texto ficou
+- 175 (impressa 179): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 176 (impressa 180): ERRO 2: começo de texto, 6 mm mais alto que no livro; pinta do scan à direita do texto ficou
+- 177 (impressa 181): certa (o original torto saiu reto)
+- 178 (impressa 182): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinhos e uma pinta do scan embaixo do texto ficaram
+- 179 (impressa 183): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 180 (impressa 184): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pinta do scan à direita do texto ficou
+- 181 (impressa 185): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 182 (impressa 186): certa; pinta do scan colada no fim de uma linha
+- 183 (impressa 187): certa
+- 184 (impressa 188): certa; a pinta do scan à direita saiu; risquinho do scan antes de "Que tenho"
+- 185 (impressa 189): certa; asteriscos falhados no scan
+- 186 (impressa 190): certa; a pinta do scan à direita saiu; risquinho do scan embaixo de uma linha ficou
+- 187 (impressa 191): certa
+- 188 (impressa 192): certa; as duas pintas do scan à direita saíram
+- 189 (impressa 193): certa; algumas letras falhadas no scan ("tar?", "manhã")
+- 190 (impressa 194): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; as pintas do scan à direita saíram
+- 191 (impressa 195): certa; começo e fim de texto na mesma página, na altura do livro
+- 192 (impressa 196): ERRO 2: começo de texto, 6 mm mais alto que no livro; o original torto saiu reto; pinta do scan à direita do texto ficou; "Vida" vem sem texto antes dos asteriscos, como no livro
+- 193 (impressa 197): certa; letras fracas no scan nas últimas linhas
+- 194 (impressa 198): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; três pintas do scan embaixo do texto ficaram
+- 195 (impressa 199): só o título "APÓLOGOS", no lugar do livro; os riscos da dobra, da direita e do pé do scan saíram; certa
+- 196 (impressa 200): em branco no livro e no PDF, do mesmo tamanho das outras; as pintas e a sombra do scan saíram; certa
+- 197 (impressa 201): ERRO 2: começo de texto, 6 mm mais alto que no livro; pontinhos do scan
+- 198 (impressa 202): certa; linhas de pontos inteiras; a pinta do scan à direita saiu
+- 199 (impressa 203): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; linha de pontos inteira
+- 200 (impressa 204): cortada à mão; começo de texto, na altura do livro; inteira; certa; a pinta do scan à direita saiu
