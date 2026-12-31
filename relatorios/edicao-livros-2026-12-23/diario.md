@@ -889,3 +889,23 @@ PDFs com o mesmo nome ao mesmo tempo.
 - **Fica como está, para saber:** carimbo da biblioteca na 114, lápis na 13 e na folha de rosto; retângulo cinza atrás de "DEVS" na 15; um
   resto de papel cinza no pé da gravura, na 8; linha na beirada direita da 214 (a errata), encostada no texto.
 - **O texto fica fora do meio da folha**, mais perto da dobra: é onde estava no livro ("onde estava na página").
+
+### Item 4 — Dicionário de pedagogia e puericultura, volume I (MFS-018), 31/12: primeira foto em tons de cinza com fotografias
+
+- **Olhado antes:** 130 folhas de duas páginas, foto do livro em tons de cinza, 200 pontos por polegada (a capa em cor, 300). Volume I, verbetes A
+  a G, 1ª edição, janeiro de 1965. **Só o volume I está na planilha.** Vai da p. 9 à 252, completo; 8 páginas de fotografia sem número
+  (folhas 32, 33, 41, 42, 66, 67, 75 e 76). Nenhuma folha fotografada duas vezes (medido nas 130). Na folha de rosto há uma fita colada no
+  alto, com um rabisco, encostada no nome do autor: é do exemplar.
+- **Montagem:** tiradas a capa de pano (as duas metades da folha 1), a metade em branco da folha 2 e a da 130 (4, número par). A folha de
+  rosto fica do lado da frente. Em branco: folhas 3, 15, 47, 53 e 99, à esquerda. A da 99 tem uma mancha atravessada, que sai.
+- **Filtros, de perto** (folhas 4, 30, 33 e 120): o Preto e branco deixa a letra firme e mais grossa; o Melhorar guarda o traço como no livro, em
+  cinza-escuro. **Nos pedaços escuros e borrados da foto (folhas 9 e 82) o Melhorar e o Mágico pro comem o traço fino** ("visão",
+  "excitante", "limitado" saem falhados), e o Preto e branco é o que menos perde. Por isso o texto fica em Preto e branco, como manda a
+  receita. **Nas páginas de fotografia o Preto e branco estraga a foto e apaga pedaço da
+  legenda**; o Melhorar guarda as duas coisas.
+- **A etapa "Gravuras" não serve neste livro:** achou 2 das 8 páginas de fotografia, e tomou a mancha da folha 99 por gravura
+  (`prints/defeito-pedagogia-gravuras.png`). Mesmo nas 2 que achou, a legenda, que fica fora da foto, saiu apagada em Preto e branco.
+  Rodei o Automático de novo sem ela e pus o Melhorar à mão nas 8 páginas. Defeito do programa (cliques: Automático > marcar "Gravuras",
+  Preto e branco > Rodar; páginas 64, 65, 82, 83, 132 e 150 do programa).
+- **O aviso "Qualidade baixa" sai em 258 das 260 páginas** (200 pontos). Verdadeiro, mas não ajuda a escolher nenhuma página.
+
