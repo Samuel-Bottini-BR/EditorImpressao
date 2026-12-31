@@ -7,8 +7,10 @@ from PySide6.QtTest import QTest
 c = J.tela_conferir
 t = c.tira
 de, para = int(GUARDA["mover"]) - 1, int(GUARDA["antes_de"]) - 1
-ordem = lambda: [(p.folha + 1, p.metade) for p in J.projeto.paginas][:8]
-antes = ordem(); escreva("antes:", antes)
+# continuação 5: compara a ordem INTEIRA (olhava só as 8 primeiras; numa página do fim, achava que não moveu e movia de volta)
+ordem = lambda: [(p.folha + 1, p.metade) for p in J.projeto.paginas]
+perto = lambda o: o[max(0, min(de, para) - 2):max(de, para) + 3]
+antes = ordem(); escreva("antes:", perto(antes))
 minis = t.miniaturas if hasattr(t, "miniaturas") else t._miniaturas
 m, d = minis[de], minis[para]
 c.ir_para_pagina(de); esperar(2)
@@ -21,4 +23,4 @@ QTest.mouseRelease(m, Qt.LeftButton, Qt.NoModifier, alvo); esperar(3)
 if ordem() == antes:
     escreva("o arrasto do Qt não pegou; mando o sinal do soltar da miniatura")
     t.mover_pedido.emit(de, para); esperar(3)
-escreva("depois:", ordem())
+escreva("depois:", perto(ordem()))

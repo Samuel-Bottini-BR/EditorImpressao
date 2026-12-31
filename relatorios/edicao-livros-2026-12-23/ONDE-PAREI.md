@@ -56,7 +56,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 1. [x] Preparar.
 2. [x] Convite à filosofia e à história da filosofia.
 3. [x] Filosofia e história da cultura, volume I.
-4. [ ] Volume II.
+4. [x] Volume II.
 5. [ ] Volume III.
 6. [ ] Ontologia e cosmologia.
 7. [ ] Pitágoras e o tema do número.
@@ -64,6 +64,8 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 9. [ ] A entrega.
 
 ### Andamento da continuação 5
+
+O recado à gerente a cada livro gravado não pôde ser mandado: a ferramenta de recado não está na minha lista. Cada livro gravado está aqui, no diário e no registro.
 
 #### Item 2, Convite à filosofia e à história da filosofia (MFS-012): os passos, antes de gravar
 
@@ -94,6 +96,21 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 - [x] (g) Conferido: 209 páginas de 14,3 x 19,4 cm (as 9 em branco saem com 12,8 x 19,1, defeito já conhecido), sem cor, sem risco; número impresso = página do PDF + 4 em todas; pontos 150 -> 300;
   as 11 folhas do que faltou, o pé de todas, as cortadas à mão e a folha de contato inteira abertas. **Nessa conferência achei um erro meu:** o meu corte à mão tinha tirado a coluna dos números do
   índice (p. 7). Consertei e processei de novo. Lado a lado: `prints/legibilidade-historia-cultura-1-1` a `-3`.
+- [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
+
+#### Item 4, Filosofia e história da cultura, volume II (MFS-040): os passos, antes de gravar
+
+- [x] (a) Olhei as 103 folhas em folha de contato e a numeração. 1ª edição, março de 1962; volume II de III. O índice acaba em "As Utopias na Idade Média e na Renascença, 201", o texto fecha na
+  p. 204 e o colofão (abril de 1962) vem depois: o volume está inteiro. Repetidas, abertas ao lado da que repetem: a 86 (= 87); a 94 e a 95 são a mesma folha, cada uma com uma metade estragada:
+  ficou a esquerda da 95 e a direita da 94, postas na ordem certa. Print: `prints/historia-cultura-2-folhas-repetidas.png`.
+- [x] (b) Filtros comparados de perto nas páginas 66 e 92 do programa (as notas de rodapé, letra menor e mais fraca): os quatro mostram as mesmas letras. Ficou o Preto e branco.
+- [x] (c) Automático no livro todo: Dividir, Endireitar, Preto e branco, Margens iguais 10/5/10/5, borda preta em "cortar fora". Sem gravuras, sem cadernos. Linha da divisão conferida em todas.
+- [x] (d) Os três jeitos de cortar: sempre (5 tamanhos de folha, risco em 7), sem corte (risco em 189) e seguindo o conteúdo (risco em 25). Ficou o "seguindo o conteúdo", com 52 páginas de texto
+  acertadas à mão e as 11 em branco também. **As 11 em branco mandavam no tamanho do livro** (15,7 x 23,0 cm): cortadas, a folha caiu para 14,5 x 20,2 e todas as páginas ficaram iguais.
+- [x] (e) Avisos do "Para revisar" abertos um por um (os mosaicos das duas voltas). Tiradas 5 páginas: 1, 171, 172, 187 e 190. Em branco: 9, 23, 33, 37, 67, 109, 119, 139, 163, 165 e 185. Sem cor.
+- [x] (f) PDF inteiro processado: `pdfs\historia-cultura-2-conteudo4.pdf`.
+- [x] (g) Conferido: 201 páginas, todas com 14,5 x 20,2 cm, sem cor, sem risco; número impresso = página do PDF + 4 em todas; pontos 150 -> 300; as 5 folhas do que faltou, as 7 das cortadas à mão,
+  o pé de todas e as 6 folhas de contato abertas: nenhuma letra perdida. Lado a lado: `prints/legibilidade-historia-cultura-2-1` a `-3`.
 - [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
 
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)

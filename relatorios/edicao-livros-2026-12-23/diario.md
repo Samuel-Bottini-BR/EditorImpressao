@@ -978,3 +978,19 @@ Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondid
   fim de algumas linhas. No PDF estão iguais ao original.
 - **O capítulo "A História" (p. 103) repete quase palavra por palavra "O Conceito da História" (p. 15).** É do próprio livro (são aulas taquigrafadas); a numeração corre certa. Não é folha repetida.
 - No registro, eu tinha posto "escolha do Samuel" na coluna da escolha; este livro só tem um arquivo (repetido em duas linhas da planilha). Apaguei esse pedaço nas minhas duas linhas, sem tocar nas outras.
+
+### Filosofia e história da cultura, volume II (MFS-040) — gravado, 201 páginas
+
+- **Folha fotografada duas vezes, cada vez com uma metade estragada** (94 e 95). Fiquei com a esquerda da 95 e a direita da 94. O programa põe as duas na ordem das folhas, e a direita saía antes da
+  esquerda: movi uma, e conferi a ordem do livro inteiro. A 86 é igual à 87 e saiu. Print: `prints/historia-cultura-2-folhas-repetidas.png`.
+- **Quem mandava no tamanho da folha eram as páginas em branco.** Acertei à mão as largas (a folha de rosto e a p. 97, com carimbos) e o livro continuou com 15,7 x 23,0 cm. Fui ver o tamanho pronto de
+  cada página (`programas/pedidos/q_quem_manda.py`): as 11 maiores eram as 11 "em branco". O programa não corta a página marcada "Deixar em branco": ela entra nas "Margens iguais" do tamanho do scan
+  inteiro. Cortadas à mão, do tamanho de uma página de texto (`programas/alvo_em_branco.py`), a folha caiu para 14,5 x 20,2, os riscos do pé sumiram quase todos, e as páginas em branco deixaram de
+  sair menores que as outras. **Isto resolve de uma vez os dois defeitos das páginas em branco**; fazer logo na primeira volta. O volume I foi gravado antes de eu saber disso (as em branco dele são 1,5 cm mais estreitas).
+- **O carimbo da p. 97 fica fora do texto, no alto, e deixa a folha 8 mm mais alta** que a do volume I (14,3 x 19,4), onde esse carimbo tinha ficado fora do corte. Aqui deixei inteiro (carimbos ficam).
+  Por causa dele o cabeçalho da 97 sai 1 cm mais baixo que o da 96.
+- **O cálculo do corte à mão errou o alto ou o pé em 10 páginas** (cabeçalho cortado ao meio em 50, 52, 146, 162 e 195 do programa; a última linha da 35; o fio comprido da 5). Vi ampliando os alvos,
+  e acertei antes de arrastar.
+- **A metade tirada voltou** (190 do programa) depois do segundo Automático: tirei de novo. Defeito já conhecido.
+- **Do próprio xerox:** a 11 e a 195 do PDF (p. 15 e 199) saíram torcidas pela dobra do papel, com letras desencontradas no meio e no fim das linhas; a nota da 65 tem letras fracas. Iguais ao original.
+

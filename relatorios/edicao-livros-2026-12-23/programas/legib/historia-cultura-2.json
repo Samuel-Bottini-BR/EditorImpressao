@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "historia-cultura-2-1",
+  "livro": "Filosofia e história da cultura, volume II",
+  "oque": "a nota de rodapé, a letra menor e mais fraca do livro",
+  "orig": "livros/historia-cultura-2.pdf",
+  "pag_orig": 33,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/historia-cultura-2-conteudo4.pdf",
+  "pag_final": 65,
+  "onde_orig": "folha 33, à direita",
+  "zoom_orig": [
+   0.52,
+   0.55,
+   0.98,
+   0.85
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "historia-cultura-2-2",
+  "livro": "Filosofia e história da cultura, volume II",
+  "oque": "o índice",
+  "orig": "livros/historia-cultura-2.pdf",
+  "pag_orig": 4,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/historia-cultura-2-conteudo4.pdf",
+  "pag_final": 7,
+  "onde_orig": "folha 4, à direita",
+  "zoom_orig": [
+   0.52,
+   0.3,
+   0.98,
+   0.6
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "historia-cultura-2-3",
+  "livro": "Filosofia e história da cultura, volume II",
+  "oque": "o cabeçalho com o carimbo da biblioteca",
+  "orig": "livros/historia-cultura-2.pdf",
+  "pag_orig": 49,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/historia-cultura-2-conteudo4.pdf",
+  "pag_final": 97,
+  "onde_orig": "folha 49, à direita",
+  "zoom_orig": [
+   0.52,
+   0.0,
+   0.98,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]
