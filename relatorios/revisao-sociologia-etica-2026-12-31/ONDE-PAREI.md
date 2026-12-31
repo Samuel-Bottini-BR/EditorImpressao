@@ -11,7 +11,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Em andamento: olhadas as páginas 1 a 200 de 242.
+Em andamento: olhadas as páginas 1 a 242 de 242.
 
 ## Plano (copiado da ordem)
 
@@ -259,3 +259,45 @@ A página N do PDF é a página N + 4 do livro (o número impresso vai entre par
 - p. 198 (202): certa; começo das primeiras linhas falhado no scan
 - p. 199 (203): certa; nota do pé inteira
 - p. 200 (204): certa; endireitada; nota do pé inteira
+- p. 201 (205): certa; pontinhos do scan
+- p. 202 (206): certa; tracinho do scan antes de "O apetite"
+- p. 203 (207): certa; bem torta no scan, endireitada
+- p. 204 (208): certa; bem torta no scan, endireitada
+- p. 205 (209): texto inteiro; **7 mm para o lado da dobra**; o "9" falhado no scan
+- p. 206 (210): certa
+- p. 207 (211): certa; letrinhas e número falhados no scan
+- p. 208 (212): texto inteiro; endireitada; número e começo de linhas falhados no scan
+- p. 209 (213): certa; pontinhos do scan
+- p. 210 (214): página curta, texto inteiro; número e começo das linhas falhados no scan
+- p. 211 (215): abertura "Argumentos de Tomás de Aquino", texto inteiro; **6 mm para o lado da dobra**
+- p. 212 (216): texto inteiro; **restos pretos da sombra da dobra na margem direita**; cerca de 3,5 mm para o lado de fora; começo de linhas falhado no scan; nota do pé inteira
+- p. 213 (217): texto inteiro; cerca de 3,5 mm para o lado da dobra; fim das últimas linhas falhado no scan; endireitada
+- p. 214 (218): texto inteiro; número e começo de quase todas as linhas falhados no scan
+- p. 215 (219): página curta, certa; endireitada; o "9" falhado no scan
+- p. 216 (220): em branco, **menor que as outras**
+- p. 217 (221): abertura "Augumas normas éticas" (erro do livro), certa; tracinhos do scan
+- p. 218 (222): página curta, certa; o alto do "222" falhado no scan; endireitada
+- p. 219 (223): abertura "A Ética humana", certa; pontinho do scan
+- p. 220 (224): certa
+- p. 221 (225): certa; bem torta no scan, endireitada
+- p. 222 (226): certa; pontinho preto do scan no alto; o número falhado no scan
+- p. 223 (227): certa; letrinhas falhadas do scan
+- p. 224 (228): certa
+- p. 225 (229): certa; pontinhos do scan
+- p. 226 (230): certa; pontinho do scan
+- p. 227 (231): certa; pontinhos do scan
+- p. 228 (232): certa; o alto do "232" falhado no scan
+- p. 229 (233): texto inteiro; **6 mm para o lado da dobra**; o "E" de "FUNDAMENTAL" falhado no scan
+- p. 230 (234): certa; pontinhos do scan
+- p. 231 (235): página um pouco mais curta, texto inteiro; **quase 6 mm para o lado da dobra**; pontinhos do scan
+- p. 232 (236): em branco, **menor que as outras**
+- p. 233 (237): "TEMAS MORAIS", título inteiro, certa; pontinhos do scan
+- p. 234 (238): em branco, **menor que as outras**
+- p. 235 (239): abertura "Tema V, Artigo único", certa; pontinhos do scan
+- p. 236 (240): certa; dois risquinhos do scan, um sobre "res-"
+- p. 237 (241): certa; endireitada
+- p. 238 (242): certa; endireitada; pontinho do scan
+- p. 239 (243): certa; pontinho preto do scan na margem
+- p. 240 (244): certa; pontinhos do scan
+- p. 241 (245): certa; pontinhos do scan
+- p. 242 (246): última página, curta, certa; o risco de 33 mm da margem do scan não veio
