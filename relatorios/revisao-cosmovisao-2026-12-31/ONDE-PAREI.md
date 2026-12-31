@@ -92,7 +92,7 @@ Olhadas 264 de 264, cada uma ao lado do original.
 - 28 (impressa 32): certa; cisco ao lado do texto e letras falhadas ("as", "universalidade"), já no scan; texto 3 mm mais alto que nas outras
 - 29 (impressa 33): certa; texto 5 mm mais alto que nas outras
 - 30 (impressa 34): certa
-- 31 (impressa 35): ERRO: texto 12 mm mais baixo que nas outras; uma pinta do scanner no alto foi guardada como se fosse texto, e o texto desceu
+- 31 (impressa 35): ERRO: texto 12 mm mais baixo que nas outras; página curta, a última do capítulo: o texto desceu; pinta solta no alto, já no scan
 - 32 (impressa 36): ERRO: texto 12 mm mais alto que nas outras; folha 17 do scan dividida 9 mm antes da dobra, sem perder letra
 - 33 (impressa 37): certa; folha 17 do scan dividida 9 mm antes da dobra, sem perder letra
 - 34 (impressa 38): certa; fim das linhas fraco, já no scan; folha 18 do scan dividida 11 mm depois da dobra, sem perder letra
@@ -180,7 +180,7 @@ Olhadas 264 de 264, cada uma ao lado do original.
 - 116 (impressa 120): ERRO: página em branco menor que as outras (9,9 por 17,8 cm; as outras têm 12,3 por 19,4); folha 59 do scan dividida 53 mm antes da dobra, sem perder letra
 - 117 (impressa 121): ERRO: página de título ("COSMOVISÃO") inteira, mas 12 mm para a direita do meio da página (cortada à mão); folha 59 do scan dividida 53 mm antes da dobra, sem perder letra
 - 118 (impressa 122): ERRO: página em branco mais baixa que as outras (17,8 cm; as outras têm 19,4); folha 60 do scan dividida 10 mm antes da dobra, sem perder letra
-- 119 (impressa 123): ERRO: texto 8 mm mais alto que nas outras; "sistematização" e "geral" falhados e um cisco, já no scan; folha 60 do scan dividida 10 mm antes da dobra, sem perder letra
+- 119 (impressa 123): ERRO: texto 7 mm mais alto que nas outras; "sistematização" e "geral" falhados e um cisco, já no scan; folha 60 do scan dividida 10 mm antes da dobra, sem perder letra
 - 120 (impressa 124): certa; "própria" e "Assim" falhados e um pontinho, já no scan; folha 61 do scan dividida 12 mm antes da dobra, sem perder letra
 - 121 (impressa 125): certa; "Êstes" falhado, já no scan; folha 61 do scan dividida 12 mm antes da dobra, sem perder letra
 - 122 (impressa 126): certa; cisco, já no scan; folha 62 do scan dividida 11 mm depois da dobra, sem perder letra
@@ -204,7 +204,7 @@ Olhadas 264 de 264, cada uma ao lado do original.
 - 140 (impressa 144): certa; "diferentes" e "verdadeiro" falhados, já no scan; folha 71 do scan dividida 11 mm antes da dobra, sem perder letra
 - 141 (impressa 145): certa; risco curvo de pelo ao lado dos três pontos, já no scan; folha 71 do scan dividida 11 mm antes da dobra, sem perder letra
 - 142 (impressa 146): ERRO: texto 5 mm mais baixo que nas outras; risquinho em "inconfessos", já no scan; texto 4 mm mais para a direita que o meio da página; folha 72 do scan dividida 10 mm depois da dobra, sem perder letra
-- 143 (impressa 147): ERRO: texto 7 mm mais alto que nas outras; "apreende", "devir", "estatizar" e "Fixa" falhados, já no scan; folha 72 do scan dividida 10 mm depois da dobra, sem perder letra
+- 143 (impressa 147): ERRO: texto 5 mm mais alto que nas outras; "apreende", "devir", "estatizar" e "Fixa" falhados, já no scan; folha 72 do scan dividida 10 mm depois da dobra, sem perder letra
 - 144 (impressa 148): certa; "mais confusas", "a" e "embora" falhados, já no scan
 - 145 (impressa 149): certa; risquinho sobre os três pontos e cisco em "objectos", já no scan
 - 146 (impressa 150): certa; ponto preto sobre o "MÁRIO" do alto, já no scan; folha 74 do scan dividida 10 mm depois da dobra, sem perder letra
@@ -251,7 +251,7 @@ Olhadas 264 de 264, cada uma ao lado do original.
 - 187 (impressa 191): certa; folha torta no scan, endireitada; "não poderia", "é causa sui" e "podiam" falhados, já no scan; folha 94 do scan dividida 9 mm antes da dobra, sem perder letra
 - 188 (impressa 192): certa; "suficiente", "da" e "que" falhados e manchas em "de", "realidade" e "única", já no scan; folha 95 do scan dividida 9 mm antes da dobra, sem perder letra
 - 189 (impressa 193): ERRO: texto 7 mm mais para a esquerda que o meio da página; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; "aproveitando-se" falhado, já no scan; folha 95 do scan dividida 9 mm antes da dobra, sem perder letra
-- 190 (impressa 194): ERRO: texto 8 mm mais alto que nas outras; ciscos junto do título, já no scan; folha 96 do scan dividida 8 mm antes da dobra, sem perder letra
+- 190 (impressa 194): ERRO: texto 7 mm mais alto que nas outras; ciscos junto do título, já no scan; folha 96 do scan dividida 8 mm antes da dobra, sem perder letra
 - 191 (impressa 195): certa; folha torta no scan, endireitada; "conhecimento", "Nietzsche", "Na razão" e "quando" falhados, já no scan; folha 96 do scan dividida 8 mm antes da dobra, sem perder letra
 - 192 (impressa 196): certa; "desenvolve", "desabrochamento", "deverá" e "vem" falhados, já no scan; folha 97 do scan dividida 10 mm antes da dobra, sem perder letra
 - 193 (impressa 197): certa; folha torta no scan, endireitada; ciscos no fim das linhas, já no scan; folha 97 do scan dividida 10 mm antes da dobra, sem perder letra
@@ -263,7 +263,7 @@ Olhadas 264 de 264, cada uma ao lado do original.
 - 199 (impressa 203): certa; "para", "o verde", "como", "maçã" e "Posso" falhados, já no scan; folha 100 do scan dividida 10 mm depois da dobra, sem perder letra
 - 200 (impressa 204): certa; "1921", "que" e "pode" falhados e ciscos, já no scan; folha 101 do scan dividida 7 mm antes da dobra, sem perder letra
 - 201 (impressa 205): certa; folha torta no scan, endireitada; "não mudava" e "imutável" falhados, já no scan; folha 101 do scan dividida 7 mm antes da dobra, sem perder letra
-- 202 (impressa 206): certa; uma linha impressa de cabeça para baixo: "numa seitas, com raríssimas exceções, a idéia da imobilidade.", erro da gráfica, igual no scan; as duas notas do pé estão inteiras; folha 102 do scan dividida 8 mm antes da dobra, sem perder letra
+- 202 (impressa 206): certa; uma linha impressa de cabeça para baixo: "(predo)mina nelas, com raríssimas exceções, a idéia da imobilidade.", erro da gráfica, igual no scan; as duas notas do pé estão inteiras; folha 102 do scan dividida 8 mm antes da dobra, sem perder letra
 - 203 (impressa 207): certa; folha torta no scan, endireitada; "uma" (duas vezes), "ser", "movimento" e "escamotear" falhados, já no scan; folha 102 do scan dividida 8 mm antes da dobra, sem perder letra
 - 204 (impressa 208): certa; folha torta no scan, endireitada; "são", "antagonistas" e "que" falhados, já no scan; folha 103 do scan dividida 8 mm depois da dobra, sem perder letra
 - 205 (impressa 209): ERRO: texto 7 mm mais para a esquerda que o meio da página; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; ciscos, já no scan; folha 103 do scan dividida 8 mm depois da dobra, sem perder letra

@@ -1,7 +1,7 @@
 # O que vi em cada pagina. Quem nao esta em N: certa. O lugar do texto linhas.py tira das medidas, conferidas de olho.
 # ERRO_LADO / ERRO_ALTO: paginas em que o lugar do texto conta como erro. DIVIDIDA: folha dividida fora da dobra. IGNORA: a medida do lado ou da altura engana.
 ERRO_LADO = {25, 153, 157, 165, 173, 178, 189, 197, 205, 258, 263}
-ALTURA_DE_OLHO = {119: -8, 143: -7, 190: -8}   # aberturas que a conta pela vizinha nao mede bem: comparadas com a distancia comum entre o cabecalho e o numero do capitulo (32 mm)
+ALTURA_DE_OLHO = {119: -7, 143: -5, 190: -7}   # aberturas que a conta pela vizinha nao mede bem: o que o alto_das_aberturas.py mostra, contra o resto do livro (a 119, de frente para uma pagina em branco, pela ultima linha)
 ERRO_ALTO = {24, 31, 32, 43, 53, 56, 65, 74, 75, 92, 93, 119, 142, 143, 160, 174, 177, 179, 190, 215, 230, 244, 245, 252, 253, 256}
 FORA = {3: -5, 4: -9, 7: 7, 8: 13, 10: -13, 12: 12, 17: -9, 18: 11, 19: -12, 20: 11, 21: -12, 22: -11, 23: -10, 24: -13, 25: 14, 27: 12, 28: 12, 29: -11, 30: 12, 33: -10, 35: -11, 44: 10, 46: -9, 48: 11, 50: 13, 51: -11, 52: 10, 53: -11, 54: -10, 56: -11, 57: 12, 58: 12, 60: -10, 61: -12, 62: 11, 64: -11, 65: -12, 66: 11, 67: -12, 68: -12, 69: -13, 70: -12, 71: -11, 72: 10, 74: 10, 89: 11, 90: 9, 92: -10, 93: -10, 94: -9, 95: -9, 96: -8, 97: -10, 98: -12, 99: -9, 100: 10, 101: -7, 102: -8, 103: 8, 104: 8, 105: -8, 106: 9, 107: 10, 108: -9, 109: -8, 110: -5, 113: -10, 121: 10, 132: 12, 133: 12, 6: -47, 59: -53}   # folha: mm (menos = antes da dobra); medido por dobra_entre_textos.py, a 6 e a 59 de olho
 DIVIDIDA = {2*f - 2 + k: f'folha {f} do scan dividida {abs(v)} mm {"antes" if v < 0 else "depois"} da dobra, sem perder letra' for f, v in FORA.items() for k in (0, 1) if 2*f - 2 + k <= 264}
@@ -26,7 +26,7 @@ N = {
  24: 'letra falhada em "faz", "Mesopotâmia" e "desinteressado", já no scan; pontinhos no pé',
   25: 'uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; começo das linhas fraco, já no scan',
  28: 'cisco ao lado do texto e letras falhadas ("as", "universalidade"), já no scan',
- 31: 'uma pinta do scanner no alto foi guardada como se fosse texto, e o texto desceu',
+ 31: 'página curta, a última do capítulo: o texto desceu; pinta solta no alto, já no scan',
  34: 'fim das linhas fraco, já no scan',
  35: 'letra fraca, já no scan',
  36: '"quando é igual" e "têrmos" falhados, já no scan',
@@ -163,7 +163,7 @@ N = {
  199: '"para", "o verde", "como", "maçã" e "Posso" falhados, já no scan',
  200: '"1921", "que" e "pode" falhados e ciscos, já no scan',
  201: 'folha torta no scan, endireitada; "não mudava" e "imutável" falhados, já no scan',
- 202: 'uma linha impressa de cabeça para baixo: "numa seitas, com raríssimas exceções, a idéia da imobilidade.", erro da gráfica, igual no scan; as duas notas do pé estão inteiras',
+ 202: 'uma linha impressa de cabeça para baixo: "(predo)mina nelas, com raríssimas exceções, a idéia da imobilidade.", erro da gráfica, igual no scan; as duas notas do pé estão inteiras',
  203: 'folha torta no scan, endireitada; "uma" (duas vezes), "ser", "movimento" e "escamotear" falhados, já no scan',
  204: 'folha torta no scan, endireitada; "são", "antagonistas" e "que" falhados, já no scan',
  205: 'uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; ciscos, já no scan',
