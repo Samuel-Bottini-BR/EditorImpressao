@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 em andamento: 100 de 223 páginas olhadas.
+Item 1 em andamento: 150 de 223 páginas olhadas.
 
 ## Plano (copiado da ordem)
 
@@ -23,7 +23,7 @@ Item 1 em andamento: 100 de 223 páginas olhadas.
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 223, cada uma ao lado do original.
+Olhadas 150 de 223, cada uma ao lado do original.
 
 - 1: em branco, posta por quem editou; certa (não existe no scan)
 - 2 (impressa 6): certa; sujeirinhas do scan
@@ -123,5 +123,55 @@ Olhadas 100 de 223, cada uma ao lado do original.
 - 96 (impressa 100): carimbo da biblioteca por cima do começo das quatro últimas linhas: é do scan; ERRO: por causa dele a página inteira subiu 14 mm
 - 97 (impressa 101): certa (texto uns 5 mm mais para fora; ver o lado do texto)
 - 98 (impressa 102): certa
-- 99 (impressa 103): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 99 (impressa 103): ERRO 1: página curta, texto 16 mm mais baixo que nas outras; pontinhos do scan no branco do pé
 - 100 (impressa 104): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 101 (impressa 105): certa
+- 102 (impressa 106): certa
+- 103 (impressa 107): certa
+- 104 (impressa 108): certa
+- 105 (impressa 109): certa
+- 106 (impressa 110): certa
+- 107 (impressa 111): certa
+- 108 (impressa 112): certa
+- 109 (impressa 113): certa (texto uns 5 mm mais para fora; ver o lado do texto)
+- 110 (impressa 114): certa
+- 111 (impressa 115): certa
+- 112 (impressa 116): certa
+- 113 (impressa 117): certa
+- 114 (impressa 118): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 115 (impressa 119): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 116 (impressa 120): certa (texto uns 6 mm mais para fora; ver o lado do texto)
+- 117 (impressa 121): certa
+- 118 (impressa 122): certa
+- 119 (impressa 123): certa
+- 120 (impressa 124): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 121 (impressa 125): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 122 (impressa 126): certa
+- 123 (impressa 127): certa
+- 124 (impressa 128): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 125 (impressa 129): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 126 (impressa 130): certa
+- 127 (impressa 131): certa; "aqima alinhamos" é erro de composição e risco do scan
+- 128 (impressa 132): certa
+- 129 (impressa 133): certa
+- 130 (impressa 134): certa
+- 131 (impressa 135): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 132 (impressa 136): ERRO 2: abertura, texto 14 mm mais alto que no livro
+- 133 (impressa 137): certa
+- 134 (impressa 138): certa; letras riscadas no scan ("realizações", "Rússia")
+- 135 (impressa 139): certa
+- 136 (impressa 140): certa; risquinhos do scan entre as linhas
+- 137 (impressa 141): certa
+- 138 (impressa 142): certa
+- 139 (impressa 143): ERRO 1: página curta, texto 11 mm mais baixo que nas outras
+- 140 (impressa 144): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 141 (impressa 145): certa
+- 142 (impressa 146): certa
+- 143 (impressa 147): certa
+- 144 (impressa 148): certa
+- 145 (impressa 149): certa
+- 146 (impressa 150): ERRO 1: página curta, texto 2 mm mais baixo que nas outras; página curta, texto só 3 mm mais baixo (uma pinta do scan no pé segurou a altura); certa
+- 147 (impressa 151): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 148 (impressa 152): certa
+- 149 (impressa 153): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 150 (impressa 154): certa

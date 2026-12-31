@@ -19,4 +19,11 @@ N = {
 91: 'certa; os riscos soltos da margem do scan saíram',
 96: 'carimbo da biblioteca por cima do começo das quatro últimas linhas: é do scan; ERRO: por causa dele a página inteira subiu 14 mm',
 97: 'certa (texto uns 5 mm mais para fora; ver o lado do texto)',
+99: 'pontinhos do scan no branco do pé',
+109: 'certa (texto uns 5 mm mais para fora; ver o lado do texto)',
+116: 'certa (texto uns 6 mm mais para fora; ver o lado do texto)',
+127: 'certa; "aqima alinhamos" é erro de composição e risco do scan',
+134: 'certa; letras riscadas no scan ("realizações", "Rússia")',
+136: 'certa; risquinhos do scan entre as linhas',
+146: 'página curta, texto só 3 mm mais baixo (uma pinta do scan no pé segurou a altura); certa',
 }
