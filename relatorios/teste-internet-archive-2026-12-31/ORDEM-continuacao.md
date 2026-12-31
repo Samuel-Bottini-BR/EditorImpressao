@@ -204,3 +204,5 @@ Curta: a gerente abre todas as imagens antes de mostrar ao Samuel.
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `teste` nos três formatos; as imagens em `prints/`; "Perguntas para o Samuel" vazia (ou o
 trabalho parado nela). Commit "Item N do plano: ..." a cada item e push no ramo `teste-internet-archive-2-2026-12-31`.
+
+**Pode:** 31/12/2026 — D-1204 — texto 3a64f9a2aa3a — selo 0fd179598196
