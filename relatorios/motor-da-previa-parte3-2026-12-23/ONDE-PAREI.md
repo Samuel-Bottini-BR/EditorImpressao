@@ -12,15 +12,12 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 
 ## Plano desta ordem (andamento)
 
-- [x] 1. Os motivos e o aviso, para o Samuel ver. **PAROU AQUI, como a ordem manda** (seção "Perguntas para o Samuel").
-- [ ] 2. As provas que falham hoje.
+- [x] 1. Os motivos e o aviso, para o Samuel ver. Commit `25074b6a`. O Samuel respondeu (D-1193).
+- [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
 - [ ] 3. A miniatura de um momento só (defeito 1).
 - [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento).
 - [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela).
 - [ ] 6. Conferir tudo e entregar.
-
-**Nada do programa mudou.** Só este arquivo e a pasta `conserto/` (programas de prova, as saídas deles e os prints). Nenhum teste de
-`tests/` foi rodado nem escrito; nenhuma rodada do GitHub.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -48,6 +45,7 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 - D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
 - D-767: "não faça mais nada escodindo ou de mentira" Aqui: o erro posto de propósito é peça de mentira, e está dito.
 - D-1017: "qualquer duvida ele para e te avisa" Aqui: parei no item 1.
+- **D-1193** (30/12/2026): "1" (o aviso fica em cima da página) · "1" (o filtro que falha na hora do PDF para e avisa).
 
 ## O que já está escolhido e testado aqui
 
@@ -285,55 +283,25 @@ Para a Lista de bugs (30/12/2026). Os três primeiros entram nesta ordem:
 Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
 letras certas sem nenhuma janela no Windows.
 
-## Para a gerente conferir (não é para o Samuel ainda)
-
-1. **O filtro inteiro que falha na hora do PDF.** Hoje o processar para, com a caixa "tentar de novo" e "entendi" (D-591, para falta de
-   memória). A ordem manda gerar e dizer no fim quais páginas saíram sem qual ferramenta. Seguindo a ordem, essa página sairia sem
-   filtro nenhum, com o papel como foi escaneado. **Não sei se é isso que ele quer: preciso da resposta antes do item 4.**
-2. **A folha que falha no Automático.** Leio na D-1188 que as outras folhas seguem e só ela fica como estava, com o aviso. Se não for
-   isso, diga.
-
-## Pergunta respondida pelo Samuel
+## Perguntas respondidas pelo Samuel
 
 "A página que saiu com erro de outra ferramenta também não deve ser guardada?" (primeira parada, commit `3afc803d`, print
 `conserto/pergunta-erro-de-outra-ferramenta.png`). Resposta, 30/12/2026 (D-1188): "Sim, pode valer para todas as ferramentas". E foi
 além: a falha tem de aparecer na tela, com nova tentativa, motivo e botão.
 
+"O aviso fica em cima da página ou na faixa de baixo?" (segunda parada, commit `25074b6a`, foto `conserto/aviso-resumo.png`).
+Resposta, 30/12/2026 (D-1193): "1": em cima da página, no mesmo lugar em todas as telas de página grande. Os outros avisos continuam
+na faixa de baixo.
+
+"Se o filtro falhar numa página na hora do PDF, o programa para e avisa, ou gera assim mesmo?" Resposta, 30/12/2026 (D-1193): "1":
+para, depois das 3 tentativas, diz a página e o motivo, e mostra o "tentar de novo". As outras ferramentas que falham não param o PDF.
+
+As 3 tentativas, os tempos e as quatro frases foram mostrados na mesma pergunta, sem reparo dele: valem como estão. A folha que falha no
+Automático: resposta da gerente, pela D-1188: só ela fica como estava, com o aviso; as outras seguem.
+
 ## Perguntas para o Samuel
 
-### Quando uma ferramenta falha numa página, onde fica o aviso?
-
-**Do que se trata.** Na tela de editar, quando uma ferramenta não consegue trabalhar numa página. Você pediu, em 30/12, um aviso na tela
-com o porquê e um botão para tentar de novo.
-
-**O que acontece hoje.** A página aparece sem aquela mudança e nada avisa. É defeito do programa. No print, a letra devia sair marrom e
-saiu preta.
-
-**A prova.** `conserto/aviso-resumo.png`: Palatino, página 66, endireitada, cortada, em Preto e branco com "Letras com a cor delas". A
-tela é a do programa; a falha foi provocada; o aviso é montagem.
-
-**Como vai funcionar.** O programa tenta 3 vezes sozinho, com a bolinha girando. Isso leva de 5 a 25 segundos, conforme a ferramenta. Se
-não der, o aviso diz a ferramenta, a página e um destes motivos:
-
-- "Faltou memória no computador. Feche os programas que não estiver usando e tente de novo."
-- "A ferramenta parou no meio e não disse por quê. Tente de novo. Se repetir, avise o Samuel."
-- "Esta página tem um tamanho que a ferramenta não aceita. Ela sai sem essa mudança."
-- "Falta um arquivo do programa. Avise o Samuel."
-
-Nos dois últimos, repetir não adianta, e o aviso aparece na hora. As frases e as 3 tentativas são sugestão nossa: se quiser mudar
-alguma, escreva no comentário.
-
-**O que você escolhe:** o lugar do aviso.
-
-1. **Em cima da página (sugestão).** A página encolhe um pouco enquanto ele está ali. Os outros avisos continuam na faixa de baixo, e
-   os dois se veem. Fica no mesmo lugar em todas as telas que mostram a página grande.
-2. **Na faixa de baixo, que já existe.** A página quase não encolhe. Mas a faixa mostra um aviso por vez: o outro espera este sair. E as
-   telas cheias não têm essa faixa, então nelas o aviso ficaria em outro lugar.
-3. **Só comentário.**
-
-Nas duas, o aviso some quando a ferramenta dá certo, e nada muda nas páginas sem falha.
-
-**Situação:** aprovado por você, ainda não construído. O trabalho espera esta resposta.
+Nenhuma.
 
 ## Decisões procuradas antes de cada pergunta
 

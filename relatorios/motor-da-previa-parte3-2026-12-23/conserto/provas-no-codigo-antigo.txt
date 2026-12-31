@@ -1,0 +1,256 @@
+Provas do conserto no código de partida (sem uma linha do programa mudada), 30/12/2026.
+126 provas, 106 falham. Cada uma: o nome e a mensagem com que falhou.
+PASSOU: passa também no código antigo (o que tem de continuar igual, ou o caso em que o defeito não aparece).
+
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_chave_da_figurinha_muda_com_a_conta_das_margens
+    AssertionError: a página 1 sai em outro lugar da folha, e a chave da figurinha dela é a mesma
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[desentortar]
+    AssertionError: o PDF nem chamou a ferramenta: usou o que ficou na memória, feito com o erro
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[modelo_no_tirar_fundo]
+    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[igualar_luz]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[desentortar]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[gravura]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[biblioteca_do_preto]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[Melhorar]
+    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[o PDF n\xe3o deixa tirar o fundo]
+    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf[tira]
+    AssertionError: tira, página 1 (Margens iguais, cortada, girada e dois Ctrl+Z): não é a página do PDF (3.92% dos pontos com mais de 48 tons de diferença; diferença média de 7.71 tons em 255)
+test_motor_da_previa_parte3_conserto.py::test_a_fotografia_leva_o_livro_inteiro_daquele_momento
+    assert ((0.3, 0.3, 0.2, 0.2), 90) == (None, 0)
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[tirar_fundo]
+    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[conteudo]
+    AssertionError: o PDF nem chamou a ferramenta: usou o que ficou na memória, feito com o erro
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[pontinhos]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[endireitar]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[gravura_pela_reserva]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[tirar_fundo]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[M\xe1gico pro]
+    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf[Todas as p\xe1ginas]
+    PASSOU
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[endireitar]
+    AssertionError: o PDF nem chamou a ferramenta: usou o que ficou na memória, feito com o erro
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou[figuras_no_tirar_fundo]
+    AssertionError: o PDF nem chamou a ferramenta: usou o que ficou na memória, feito com o erro
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[letras_com_a_cor]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[jeito_do_preto]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[conteudo]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[leitor_de_texto]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco[modelo_no_tirar_fundo]
+    AssertionError: a página 1 voltou do disco, com o erro, sem ser desenhada de novo
+test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco[gravura estourada escolhida]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[chuvisco]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[desentortar]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[gravura_pela_reserva]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[tirar_fundo]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[reduzir_cores]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[pontinhos]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[conteudo]
+    AssertionError: a página sumiu
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[biblioteca_do_preto]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[modelo_no_tirar_fundo]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-chuvisco]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-desentortar]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-reduzir_cores]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-pontinhos]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-conteudo]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[chuvisco]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[desentortar]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[reduzir_cores]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[pontinhos]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[conteudo]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_voltar_a_pagina_tenta_de_novo
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia dos filtros]
+    AssertionError: não chegou a tempo: o aviso na janela (tela cheia dos filtros)
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_nas_miniaturas_nao_aparece_aviso
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_antes_de_processar_lista_a_falha_e_ver_leva_a_pagina
+    AssertionError: a janela Antes de processar não apareceu
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_dividir_que_falha_no_automatico_avisa
+    AssertionError: {}
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[letras_com_a_cor]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[suavizar]
+    AssertionError: página 1 (Suavizar as letras, a primeira tentativa falhou): não é a página do PDF (1.43% dos pontos com mais de 48 tons de diferença; diferença média de 1.77 tons em 255)
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[endireitar]
+    AssertionError: página 1 (Endireitar, a primeira tentativa falhou): não é a página do PDF (3.30% dos pontos com mais de 48 tons de diferença; diferença média de 4.59 tons em 255)
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[leitor_de_texto]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[figuras_no_tirar_fundo]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[igualar_luz]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[jeito_do_preto]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[gravura]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[filtro_inteiro]
+    AssertionError: a página sumiu
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-letras_com_a_cor]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-suavizar]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-endireitar]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-igualar_luz]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-jeito_do_preto]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[letras_com_a_cor]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[suavizar]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[endireitar]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[igualar_luz]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[jeito_do_preto]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_falha_no_erros_log_diz_o_que_foi
+    AssertionError: []
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_trocar_o_filtro_e_voltar
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia, com uma op\xe7\xe3o mexida nela]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_figurinha_e_refeita_quando_a_ferramenta_da_certo
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_no_pdf_a_ferramenta_e_tentada_de_novo_e_o_aviso_some
+    AssertionError: a janela Antes de processar não apareceu
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_dividir_que_falha_uma_vez_divide_no_lugar_certo
+    assert [0.6304, 0.4265, 0.429] == [0.429, 0.4265, 0.429]
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[reduzir_cores]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[pontinhos]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[conteudo]
+    AssertionError: página 1 (Cortar seguindo o conteúdo, a primeira tentativa falhou): o quadro ficou cinza (nenhuma imagem)
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[biblioteca_do_preto]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[modelo_no_tirar_fundo]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[chuvisco]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[desentortar]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[gravura_pela_reserva]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[tirar_fundo]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-reduzir_cores]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-pontinhos]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-conteudo]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-chuvisco]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-desentortar]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[reduzir_cores]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[pontinhos]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[conteudo]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[chuvisco]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[desentortar]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_duas_lado_a_lado_mostra_o_aviso_da_pagina_que_falhou
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_desfazer_e_refazer
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto]
+    AssertionError: não chegou a tempo: o aviso na janela (Ver de perto)
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_falha_da_gravura_nao_da_dois_avisos
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_ficou_pronto_diz_que_pagina_saiu_sem_que_ferramenta
+    AssertionError: Ficou pronto!
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_d1193_uma_folha_que_falha_nao_derruba_o_automatico
+    MemoryError: de mentira
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[igualar_luz]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[jeito_do_preto]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[gravura]
+    AssertionError: a ferramenta falhou e não foi tentada de novo
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[filtro_inteiro]
+    AssertionError: não chegou a tempo: a página com a ferramenta
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[letras_com_a_cor]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[suavizar]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[endireitar]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[leitor_de_texto]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[figuras_no_tirar_fundo]
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-igualar_luz]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\xf3ria-jeito_do_preto]
+    PASSOU
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-letras_com_a_cor]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-suavizar]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-endireitar]
+    AssertionError: assert [] == ['A ferrament...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[igualar_luz]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[jeito_do_preto]
+    AssertionError: assert [] == ['Esta página...ssa mudança.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[letras_com_a_cor]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[suavizar]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[endireitar]
+    AssertionError: assert [] == ['Falta um ar...se o Samuel.']
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_aplicar_em_varias_paginas
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_fechar_e_reabrir_com_o_erro_ainda_la
+    AssertionError: nenhum aviso na tela
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto, comparando]
+    AssertionError: não chegou a tempo: o aviso na janela (Ver de perto, comparando)
+test_decisoes_d1188_ferramenta_que_falha.py::test_d1187_a_marcacao_da_reserva_nao_fica_no_projeto
+    AssertionError: a marcação achada pela reserva ficou no projeto
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_d1193_o_filtro_inteiro_que_falha_para_o_pdf
+    AssertionError: Faltou memória no computador: outros programas abertos estão usando quase toda a memória. Feche o que não estiver usando. Nada do seu trabalho no livro se perdeu.
+test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso
+    AssertionError: não chegou a tempo: o aviso no depois do Automático
