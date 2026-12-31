@@ -90,3 +90,32 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 130 (132), página curta: certa, no lugar.
 - p. 131 (133), abertura artigo 3: certa.
 - p. 132 a 136 (134 a 138): certas.
+- p. 137 (139): certa.
+- p. 138 (140): certa; na linha dos asteriscos do pé há uma fileira de pontinhos, da digitalização.
+- p. 139 e 140 (141 e 142): certas.
+- p. 141 (143), abertura artigo 4: certa.
+- p. 142 (144): certa; uma marquinha antes de "Mas, como o nosso tema", da digitalização.
+- p. 143 (145): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 10).
+- p. 144 a 154 (146 a 156): certas, uma por uma; nota do pé da 154 inteira. Linhas falhadas na 146, 150 e 152, iguais no original.
+- p. 155 (157): certa, acaba antes do pé.
+- p. 156 (158), em branco: certa, do tamanho das outras.
+- p. 157 (159), abertura Tema V, artigo 1: certa.
+- p. 158 (160): certa; linhas falhadas, da digitalização.
+- p. 159 (161): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 11).
+- p. 160 (162), acaba antes do pé: texto inteiro; **desce cerca de 14 mm**.
+- p. 161 (163), só o título "A AFECTIVIDADE": certa.
+- p. 162 (164), em branco: **5 mm mais estreita**.
+- p. 163 (165), abertura Tema VI, artigo 1: certa.
+- p. 164 e 165 (166 e 167): certas; linhas falhadas e o "7" do 167 pela metade, iguais no original. A 164 estava torta e ficou reta.
+- p. 166 (168): texto inteiro; as linhas têm um degrau no meio da página, igual no original (o papel dobrou na digitalização).
+- p. 167 a 171 (169 a 173): certas; nota do pé da 167 inteira; linhas falhadas da digitalização na 168, 169 e 170. A 171 fica cerca de 2 mm acima da 170.
+- p. 172 (174), em branco: **5 mm mais estreita**.
+- p. 173 (175), abertura artigo 2: certa.
+- p. 174 (176), com a chave das emoções: certa; o esquema está falhado também no original.
+- p. 175 (177): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 12).
+- p. 176 a 183 (178 a 185): certas, uma por uma. A 176 estava torta e ficou reta. Na 178, as duas setas da primeira ordem ("idéia, emoção, expressão") só aparecem como pontos, também no original. Linhas falhadas na 180 e na 182, iguais no original.
+- p. 184 (186), em branco: **5 mm mais estreita**.
+- p. 185 (187), abertura artigo 3: texto inteiro; **sobe cerca de 9 mm**.
+- p. 186 a 190 (188 a 192): certas; linhas falhadas da digitalização; setas da 186 inteiras.
+- p. 191 (193): texto inteiro; **sobe cerca de 5 mm** (número do caderno, 13).
+- p. 192 a 196 (194 a 198): certas; linhas falhadas da digitalização na 192, 194 e 196.
