@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Sociologia fundamental e Ética fundamental</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Sociologia fundamental e Ética fundamental</h1>
+<p>Revisão de 31/12/2026 de "Sociologia fundamental e Ética fundamental" (Mário Ferreira dos Santos), 242 páginas.
+Grupo do livro: <strong>xerox em preto puro, uns 200 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio e um risco na beirada de fora.</strong> É o mesmo grupo de "Psicologia", "O homem perante o infinito", "O problema social" e "Noologia geral".
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (7 páginas cortadas à mão), Preto e branco e "Margens iguais", com o texto "onde estava na página". Uma folha foi dividida à mão. Nenhum texto se perdeu.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores,</strong> e copiei os dois PDFs para o rascunho.</li>
+<li><strong>Folha de contato do original e do editado:</strong> a ordem, as páginas em branco, as aberturas.</li>
+<li><strong>A regra de ligar as páginas:</strong> a página N do PDF vem da folha (N + 2) dividido por 2, sem o resto; lado esquerdo se N é par, direito se é ímpar. O número impresso é sempre N + 4.</li>
+<li><strong>Medi</strong> o tamanho, a altura e o lado do texto no papel do PDF, antes de olhar.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 242, com uma linha para cada uma.</li>
+<li><strong>As 7 cortadas à mão, outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>). A p. 233 é a da folha 117, dividida à mão.</li>
+<li><strong>Conferi o índice do livro com as aberturas</strong> (p. 5 e 6): todas estão na página que ele diz.</li>
+<li><strong>Só depois de olhar tudo</strong> li o registro, o diário de quem editou e o projeto guardado.</li>
+<li><strong>Procurei a causa das páginas fora do lugar</strong> no projeto guardado: em cada folha, onde o programa pôs a linha da divisão (<code>linha_da_divisao.py</code>).</li>
+<li><strong>Montei seis prints</strong> (<code>prints_sociologia_etica.py</code>), abri todos, e refiz um.</li>
+</ol>
+<p><strong>Tempo:</strong> começo à 01:35 pelo relógio do computador; as 242 páginas olhadas à 01:47; os prints à 01:52. A hora do fim está no ONDE-PAREI. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong><code>lugar_no_papel.py</code> achou tudo o que estava fora do lugar</strong> (p. 8, 9, 128 a 131, 179, 181, 205, 211, 229, 231). No tamanho de leitura, meio centímetro para o lado quase não se vê.</li>
+<li><strong><code>linha_da_divisao.py</code> (novo) mostrou a causa:</strong> compara a linha do Dividir com a sombra da dobra. Em 10 das 122 folhas a linha caiu de 0,9 a 1,5 centímetro longe da sombra. Na folha 1 ele dá alarme falso (não há sombra) e na folha 5 também (a sombra é inclinada). A primeira versão procurava numa faixa larga demais e confundia as letras com a sombra.</li>
+<li><strong><code>perda_junto_do_texto.py</code></strong> apontou as p. 1, 121, 126 e 230: era risco do scan e sombra, nenhuma letra.</li>
+<li><strong><code>o_que_sumiu.py</code></strong> só achou sombra da dobra e riscos.</li>
+<li><strong><code>cabecalho.py</code> parou com erro:</strong> não achou nenhum cabeçalho neste livro. Usei <code>altura_dos_pares.py</code> e <code>lugar_no_papel.py</code> no lugar.</li>
+<li><strong><code>pes_dos_cadernos.py</code>:</strong> não há número de caderno no scan nas páginas em que ele era esperado, nem no pé nem junto da dobra.</li>
+<li><strong><code>paginas_repetidas.py</code>:</strong> nenhuma, e estava certo.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>A folha dividida fora da dobra.</strong> Onde a sombra da dobra vem falhada, ou só aparece no alto, a linha do Dividir cai cerca de 1 centímetro para o lado (folhas 65, 66, 67, 90, 91, 103, 106, 107, 115 e 116). A página ímpar perde papel do lado de dentro, e o texto dela fica perto da dobra (p. 129, 131, 179, 181, 205, 211, 229, 231). A par ganha os restos da sombra.</li>
+<li><strong>Pontos pretos da sombra na margem</strong> (p. 128, 130 e 212). É a outra metade do mesmo defeito.</li>
+<li><strong>O programa não desconfiou:</strong> a confiança guardada nessas folhas é a mais alta, e não há aviso.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Página em branco de outro tamanho</strong> (p. 12, 32, 56, 138, 152, 174, 216, 232, 234): 9 de 18.</li>
+<li><strong>O livro inteiro mais para o pé</strong> (3,8 centímetros em cima, 2 embaixo).</li>
+<li><strong>Texto perto da dobra em página cortada à mão</strong> (p. 8).</li>
+<li><strong>A linha do Dividir cai no meio da página quando a da esquerda está em branco</strong> (folha 117). Quem editou viu e consertou.</li>
+<li><strong>Letra falhada, riscos e pontinhos</strong> são do scan (p. 118, 126, 150, 166, 210, 214).</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> folha fotografada duas vezes; texto mais alto nas aberturas ou mais baixo nas páginas curtas; páginas de frente em alturas diferentes por causa da edição (a diferença é a do scan, com 0,8 milímetro no máximo); título, cabeçalho ou número sumido; risco da lombada.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> divide fora da dobra quando a sombra vem falhada (p. 128 a 133, 178 a 181, 204, 205, 210 a 213, 228 a 231).</li>
+<li><strong>O programa:</strong> deixa página em branco de outro tamanho (p. 12 e as outras oito).</li>
+<li><strong>Quem editou:</strong> conferiu a linha da divisão só na folha que o programa avisou (a 117).</li>
+<li><strong>Quem editou:</strong> anotou a altura e não o lado (p. 8, 129, 205).</li>
+<li><strong>Quem editou:</strong> disse que o cabeçalho das p. 4 e 5 estava 7 milímetros fora da altura. A p. 5 é o índice, que não tem cabeçalho.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Rode <code>linha_da_divisao.py</code> logo no começo.</strong> Precisa do projeto guardado; leia dele só a linha da divisão, e deixe o resto para o fim.</li>
+<li><strong>Página ímpar perto da dobra: olhe a par da mesma folha.</strong> Se a causa for a linha, a par tem mais branco e, às vezes, pontos pretos (p. 130 e 131).</li>
+<li><strong>Olhe as folhas de sombra falhada no scan,</strong> uma por uma: é nelas que a linha erra.</li>
+<li><strong>Pode haver o mesmo nos livros já revistos deste grupo.</strong> Não conferi.</li>
+<li><strong>Meça no papel do PDF,</strong> e não contra o scan.</li>
+<li><strong>Erros de impressão do próprio livro:</strong> "Augumas normas éticas" (p. 217), "ciratura" (p. 188), "dver-ser" (p. 111).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim: na p. 242 (246 do livro), no último artigo do índice, com a frase fechada.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Depois do Dividir, olhar a linha em todas as folhas com a sombra falhada, e não só nas que o programa avisa.</li>
+<li>Depois de cortar à mão uma página encostada na dobra, conferir o branco do lado de dentro (p. 8).</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linhas MFS-074 e MFS-075), o diário de quem editou e o projeto guardado, lidos depois de olhar as páginas.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 01:52</p>
+</body>
+</html>
