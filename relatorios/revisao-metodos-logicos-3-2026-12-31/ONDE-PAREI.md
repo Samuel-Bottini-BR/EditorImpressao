@@ -25,7 +25,7 @@ EM ANDAMENTO. Item 1 começado.
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 247, cada uma ao lado do original.
+Olhadas 150 de 247, cada uma ao lado do original.
 
 - 1: certa; objeto preto do scanner acima do título, sem cobrir letra, já no scan; do número carimbado no alto ficou só um risquinho de 3 mm; ciscos do scan
 - 2: certa; em branco, como no livro
@@ -127,3 +127,53 @@ Olhadas 100 de 247, cada uma ao lado do original.
 - 98 (impressa 102): certa
 - 99 (impressa 103): certa; texto 3 mm mais para a direita que nas outras
 - 100 (impressa 104): certa
+- 101 (impressa 105): certa
+- 102 (impressa 106): certa
+- 103 (impressa 107): certa
+- 104 (impressa 108): certa; folha dividida e posta mais para a esquerda no scan; texto 3 mm mais para a esquerda que nas outras
+- 105 (impressa 109): certa
+- 106 (impressa 110): certa; texto 3 mm mais para a esquerda que nas outras
+- 107 (impressa 111): certa
+- 108 (impressa 112): certa
+- 109 (impressa 113): certa
+- 110 (impressa 114): certa; cabeçalho e fim das linhas de cima fracos, já no scan; texto 3 mm mais para a esquerda que nas outras
+- 111 (impressa 115): certa
+- 112 (impressa 116): certa; texto 5 mm mais para a esquerda que nas outras
+- 113 (impressa 117): certa
+- 114 (impressa 118): certa; texto 4 mm mais para a esquerda que nas outras
+- 115 (impressa 119): certa; pinta preta de 2 mm no branco da direita, já no scan
+- 116 (impressa 120): certa; a pinta do branco da esquerda saiu no corte; ciscos miúdos
+- 117 (impressa 121): certa
+- 118 (impressa 122): certa
+- 119 (impressa 123): certa
+- 120 (impressa 124): certa
+- 121 (impressa 125): certa
+- 122 (impressa 126): certa
+- 123 (impressa 127): certa
+- 124 (impressa 128): certa
+- 125 (impressa 129): certa
+- 126 (impressa 130): certa
+- 127 (impressa 131): certa
+- 128 (impressa 132): certa; em branco, como no livro
+- 129 (impressa 133): certa; cisco no branco acima do título, já no scan
+- 130 (impressa 134): certa
+- 131 (impressa 135): certa
+- 132 (impressa 136): certa; texto 3 mm mais para a esquerda que nas outras
+- 133 (impressa 137): certa
+- 134 (impressa 138): certa
+- 135 (impressa 139): certa
+- 136 (impressa 140): certa; texto 4 mm mais para a esquerda que nas outras
+- 137 (impressa 141): certa
+- 138 (impressa 142): certa
+- 139 (impressa 143): certa
+- 140 (impressa 144): certa; folha torta no scan, endireitada; texto 5 mm mais baixo que o da vizinha, já no scan
+- 141 (impressa 145): certa; risquinho de 2 mm no branco, logo abaixo da última linha, já no scan
+- 142 (impressa 146): certa; texto 4 mm mais para a direita que nas outras
+- 143 (impressa 147): certa
+- 144 (impressa 148): certa; fim de algumas linhas fraco ("propor", "con"), já no scan
+- 145 (impressa 149): certa
+- 146 (impressa 150): certa; margem da esquerda uns 3 mm inclinada: a folha já vem deformada no scan
+- 147 (impressa 151): certa; pinta preta do branco da direita tirada no corte à mão; texto inteiro
+- 148 (impressa 152): certa; pinta preta do branco da esquerda tirada no corte à mão; fim do cabeçalho falhado, já no scan; texto 4 mm mais para a direita que nas outras
+- 149 (impressa 153): certa
+- 150 (impressa 154): certa
