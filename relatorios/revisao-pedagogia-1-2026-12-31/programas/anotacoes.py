@@ -19,3 +19,19 @@ N = {
  42: f"algumas linhas com a letra comida em cima ou embaixo, {F}", 45: "em cinza", 47: f"{LUZ}: reciprocidade, amizade, saliente; tracinhos na margem, {F}",
  48: f"'infantil' falhado, {F}",
 }
+N.update({
+ 51: f"mancha pequena em cima de 'praxis', {F}, mais escura no PDF", 52: f"mancha entre 'não' e 'predeterminadas', {F}, mais escura no PDF; letras falhadas (confecção, compreendem), {F}",
+ 57: f"'determi-' falhado, {F}", 59: "cortada à mão, inteira",
+ 61: "fotografia (Pitágoras), cortada à mão: inteira, em tons de cinza; reta; a legenda se lê",
+ 62: "fotografia (Sócrates), cortada à mão: inteira, em tons de cinza; legenda quebrada, pior que na foto: juventude grega, pensamento humano",
+ 63: f"{LUZ}, pouco: ASCENDÊNCIA", 64: f"tracinho em cima de 'ser-', {F}", 65: f"pinta em cima do C de SOCIAL, {F}; {LUZ}, pouco (carácter, nistra)", 66: f"pinta em 'pode', {F}",
+ 75: f"cortada à mão, inteira; 'arquiteto' falhado, {F}", 77: f"cortada à mão, inteira; risquinho em 'várias', {F}", 78: "folha torta 4,6 graus na foto, bem endireitada",
+ 79: "fotografia (Sêneca): inteira, em tons de cinza; torta 5,4 graus na foto e reta no PDF; a legenda se lê",
+ 80: f"duas fotografias (Siracusa e Cerâmico), cortada à mão: inteiras, em tons de cinza; as legendas se leem; 'Burgo' fraco, {F}",
+ 81: f"{LUZ}, pouco: porcionar", 85: f"{LUZ}, pouco: pendência, linguagem", 86: f"pontinhos no começo das últimas linhas, {F}", 87: f"em cinza; 'uma' falhado, {F}",
+ 89: f"{LUZ}, pouco: 'que não'", 90: "em branco; no livro também; folha mais larga que as outras",
+ 91: f"ERRO de altura: abertura da letra B mais alta que as vizinhas; pontinhos entre duas linhas, {F}",
+ 95: f"'rodas' e 'quando' falhados, {F}",
+})
+N.update({101: "cortada à mão, inteira; o número 101 está lá", 102: "em branco; no livro também (só a sombra do texto do outro lado); folha de outro tamanho",
+ 103: "ERRO de altura: abertura da letra C mais alta que as vizinhas", 105: f"'CAPRICHO' com o C parecendo G, {F}", 107: f"pinta no fim do terceiro parágrafo, {F}"})
