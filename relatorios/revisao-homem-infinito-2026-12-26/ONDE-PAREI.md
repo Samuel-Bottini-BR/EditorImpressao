@@ -15,7 +15,7 @@ copiadas da ordem.
 
 ## Situação
 
-ANDANDO. Olhadas as páginas 1 a 100 de 249; nenhum texto perdido até aqui; a medir de perto: 66 e 87. Próxima: 101.
+ANDANDO. Olhadas as páginas 1 a 150 de 249; nenhum texto perdido até aqui; a medir de perto: 66 e 87. Próxima: 151.
 
 ## Plano (copiado da ordem)
 
@@ -161,3 +161,53 @@ scan; não conto.
 - 98 (102): certa; últimas linhas falhadas, do scan
 - 99 (103): certa; últimas linhas falhadas, do scan
 - 100 (104): certa; última linha falhada, do scan
+- 101 (105): certa; fim de linhas falhado, do scan
+- 102 (106): certa; última linha falhada, do scan
+- 103 (107): certa
+- 104 (108): certa; últimas linhas falhadas, do scan
+- 105 (109): certa; última linha falhada, do scan
+- 106 (110) curta: certa; borrões em cima das palavras "evolução", "de" e "o absurdo", do scan (ainda se lê)
+- 107 (111) abertura, artigo 8: certa
+- 108 (112): certa; últimas linhas falhadas, do scan
+- 109 (113): certa; sinal de igual falhado na penúltima linha, do scan
+- 110 (114): certa
+- 111 (115) abertura, artigo 9, torta no scan: certa, endireitada; últimas linhas falhadas, do scan
+- 112 (116): certa
+- 113 (117) torta no scan: certa, endireitada; últimas linhas falhadas, do scan
+- 114 (118): certa
+- 115 (119) com nota: certa; nota um pouco falhada, do scan
+- 116 (120) em branco: certa, do tamanho das outras
+- 117 (121) abertura, artigo 10: certa
+- 118 (122) com o quadro "Diversos gêneros de perfeições": certa, o quadro e as chaves inteiros
+- 119 (123): certa; últimas linhas falhadas, do scan
+- 120 (124): certa; última linha falhada, do scan
+- 121 (125): certa; últimas linhas falhadas, do scan
+- 122 (126): certa
+- 123 (127): certa
+- 124 (128): certa
+- 125 (129) curta, um pouco torta no scan: certa, endireitada
+- 126 (130) abertura, artigo 11: certa; pontinhos, do scan
+- 127 (131): certa; última linha falhada, do scan
+- 128 (132) torta no scan: certa, endireitada
+- 129 (133): certa; últimas linhas falhadas, do scan
+- 130 (134) em branco: certa, do tamanho das outras
+- 131 (135) abertura, artigo 12: certa; pontinhos no alto, do scan
+- 132 (136) um pouco torta no scan: certa, endireitada
+- 133 (137): certa
+- 134 (138): certa
+- 135 (139): certa; última linha falhada, do scan
+- 136 (140) com nota: certa
+- 137 (141): certa
+- 138 (142) abertura, artigo 13: certa
+- 139 (143): certa
+- 140 (144) curta: certa
+- 141 (145) abertura, artigo 14: certa
+- 142 (146): certa; última linha falhada, do scan
+- 143 (147): certa; última linha falhada, do scan
+- 144 (148): certa; últimas linhas falhadas, do scan
+- 145 (149) torta no scan: certa, endireitada
+- 146 (150) torta no scan: certa, endireitada; últimas linhas falhadas, do scan
+- 147 (151) curta: certa
+- 148 (152) abertura, artigo 15, com nota: certa; nota falhada, do scan; a nota continua na página seguinte
+- 149 (153) com notas: certa; número um pouco falhado, do scan
+- 150 (154) com nota: certa; começo de linhas e nota falhados, do scan
