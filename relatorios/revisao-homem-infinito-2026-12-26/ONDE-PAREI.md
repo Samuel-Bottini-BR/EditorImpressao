@@ -15,7 +15,7 @@ copiadas da ordem.
 
 ## Situação
 
-ANDANDO. Olhadas as páginas 1 a 200 de 249; nenhum texto perdido até aqui; a medir de perto: 66, 87, 159, 160 e 192. Próxima: 201.
+ANDANDO. Olhadas as 249 páginas; nenhum texto perdido. A medir de perto: 66, 87, 159, 160, 192, 215, 218, 224, 228, 248 e 249. Depois: os prints, as notas e o relatório.
 
 ## Plano (copiado da ordem)
 
@@ -261,3 +261,52 @@ scan; não conto.
 - 198 (202) em branco: certa, do tamanho das outras
 - 199 (203) abertura, artigo 4: certa; última linha falhada, do scan
 - 200 (204) torta no scan: certa, endireitada
+- 201 (205): certa; última linha falhada, do scan
+- 202 (206) curta: certa; risquinho na margem, do scan
+- 203 (207) abertura, artigo 5: certa
+- 204 (208): certa; últimas linhas falhadas, do scan; o corte deixou de fora o pedaço da página vizinha
+- 205 (209) torta no scan: certa, endireitada
+- 206 (210): certa; última linha falhada, do scan
+- 207 (211) bem torta e curva no scan: certa, endireitada
+- 208 (212) com nota no pé: certa, a nota está inteira
+- 209 (213) abertura, artigo 6, bem torta no scan: certa, endireitada
+- 210 (214): certa; últimas linhas falhadas, do scan
+- 211 (215) torta no scan: certa, endireitada
+- 212 (216): certa; começo das últimas linhas falhado, do scan
+- 213 (217) torta no scan: certa, endireitada
+- 214 (218): certa; últimas linhas falhadas, do scan
+- 215 (219): texto inteiro e legível; **o meio das linhas está quebrado (a folha estava dobrada no scan)**; **tracinho acima do cabeçalho, do scan, e o texto uns 5 mm mais baixo que na 214** (medir de perto)
+- 216 (220): certa; começo de linhas falhado, do scan
+- 217 (221): certa; última linha um pouco falhada, do scan
+- 218 (222) curta: certa; texto uns 2 mm mais para fora (medir de perto)
+- 219 (223) abertura, artigo 7: certa
+- 220 (224): certa; últimas linhas falhadas, do scan; o corte deixou de fora o pedaço da página vizinha
+- 221 (225): certa; última linha levemente falhada, do scan
+- 222 (226): certa; última linha falhada, do scan
+- 223 (227): certa; últimas linhas falhadas, do scan
+- 224 (228) curta, torta no scan: certa, endireitada; texto uns 2 mm mais para fora (medir de perto)
+- 225 (229) abertura, artigo 8: certa
+- 226 (230) em duas colunas: certa, as colunas inteiras; "Reprodução" (por Reprovação) é do livro; últimas linhas falhadas, do scan
+- 227 (231): certa; "deficiência" falhada, do scan
+- 228 (232) curta: certa; texto uns 2 mm mais para fora (medir de perto)
+- 229 (233) abertura, Tema VII artigo 1: certa; última linha falhada, do scan
+- 230 (234): certa; última linha falhada, do scan
+- 231 (235): certa
+- 232 (236): certa; última linha falhada, do scan
+- 233 (237): certa; últimas linhas falhadas, do scan
+- 234 (238) com nota: certa; nota falhada, do scan
+- 235 (239): certa
+- 236 (240): certa; última linha falhada, do scan
+- 237 (241) torta no scan: certa, endireitada
+- 238 (242) curta com nota no pé: certa, a nota está inteira
+- 239 (243) abertura, artigo 2: certa
+- 240 (244): certa, os três asteriscos do pé estão inteiros
+- 241 (245): certa; começo das primeiras linhas falhado, do scan
+- 242 (246): certa; última linha falhada, do scan
+- 243 (247) com os quadros de números: certa, os quadros inteiros; última linha falhada, do scan
+- 244 (248): certa; últimas linhas falhadas, do scan
+- 245 (249): certa
+- 246 (250): certa; últimas linhas falhadas, do scan
+- 247 (251): certa
+- 248 (252) curta: texto inteiro; **o texto está uns 7 a 8 mm mais baixo que em todas as outras** (medir de perto)
+- 249 (253) bibliografia: texto inteiro; **mais baixa do que devia, como a 248** (medir de perto)
