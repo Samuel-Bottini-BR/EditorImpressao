@@ -1,7 +1,7 @@
 # O que vi em cada pagina deste livro, ao lado do scan. Quem nao esta em N: "certa".
-ALTA = set()
-TORTA = set()
-BAIXA = set()
+ALTA = {7, 43, 165}
+BAIXA = {97}
+LADO = {182, 190, 192}
 N = {
  1: 'título inteiro; pinta embaixo, já no scan',
  2: 'lista da coleção inteira, 1 a 9, bem endireitada; dois "vol." falhados, já no scan',
@@ -33,7 +33,7 @@ N = {
  31: 'pinta em cima de "COMENTÁRIOS FINAIS", já no scan',
  32: 'cortada à mão, inteira; o "3" do 36 falhado, já no scan',
  33: 'fim do capítulo (cortada à mão), inteira; folha torta no scan, bem endireitada; pinta no meio do branco, já no scan',
- 35: 'abertura, inteira; pinta em "temperamentos", já no scan',
+ 35: 'abertura, inteira; 3 mm mais alta que no livro (diferença menor); pinta em "temperamentos", já no scan',
  37: 'pinta em "cambiantes", já no scan',
  38: 'primeira letra de algumas linhas fraca, já no scan',
  39: 'pinta em "dos homens", já no scan',
@@ -88,7 +88,7 @@ N = {
  94: 'algumas letras fracas, já no scan',
  95: 'folha torta no scan, bem endireitada',
  96: 'cortada à mão, inteira',
- 97: 'cortada à mão; o carimbo da biblioteca, no alto, cobre o fim de "CULTURA" e o 101, já no scan; texto mais baixo que o das outras',
+ 97: 'cortada à mão; o carimbo da biblioteca, no alto, cobre o fim de "CULTURA" e o 101, já no scan; a última linha fica a 9 mm da beirada de baixo',
  98: 'fim do capítulo (cortada à mão), inteira',
  99: 'abertura, inteira; pinta depois de "encontrarmos", já no scan',
  100: '"argirocrata" e "linfático" com letra falhada, já no scan',
@@ -111,7 +111,7 @@ N = {
  119: 'algumas letras fracas, já no scan',
  120: 'algumas letras falhadas, já no scan',
  121: 'pinta em "todo acto" e "tornarem-se" falhado, já no scan',
- 123: 'folha torta e entortada no scan; no PDF as linhas do alto ainda sobem um pouco; pinta em "defesa", já no scan',
+ 123: 'folha torta e entortada no scan; no PDF as linhas ainda ficam um pouco inclinadas, 0,7 grau (diferença menor); pinta em "defesa", já no scan',
  124: 'pontinhos na frente das linhas, já no scan',
  125: 'o "9" do 129 falhado, já no scan',
  127: 'pinta em "exerce", já no scan',
@@ -124,7 +124,7 @@ N = {
  134: 'algumas letras fracas, já no scan',
  135: 'pinta em "servidor", já no scan',
  136: 'folha torta no scan, bem endireitada',
- 137: 'uma ruga do papel atravessa a página e deixa algumas letras tortas, já no scan',
+ 137: 'uma ruga do papel atravessa a página e deixa algumas letras tortas, já no scan; linhas um pouco inclinadas, 0,5 grau, como no scan',
  138: 'folha torta no scan, bem endireitada',
  139: 'pinta em "dos tipos", já no scan',
  140: 'fim do capítulo (cortada à mão), inteira; "dias." sem quase todo o "i", já no scan',
@@ -143,7 +143,7 @@ N = {
  153: 'pinta em "tender", já no scan',
  154: 'cortada à mão, inteira; o "1" do 158 falhado, já no scan',
  155: 'fim do capítulo (cortada à mão), inteira; pinta no meio do branco, já no scan',
- 157: 'abertura, inteira; pinta depois de "aspectos", já no scan',
+ 157: 'abertura, inteira; 4 mm mais alta que no livro (diferença menor); pinta depois de "aspectos", já no scan',
  161: 'pintas em "tórico" e "os factores", já no scan',
  162: 'cortada à mão, inteira; os três asteriscos estão lá',
  163: 'fim do capítulo (cortada à mão), inteira; borrão em "grande", já no scan',
@@ -161,7 +161,7 @@ N = {
  180: 'risquinhos no alto, à direita, ao lado do texto, já no scan',
  181: 'pinta em "justifica", já no scan',
  182: 'inteira; os três asteriscos estão lá',
- 183: 'borrão em "Antropologia", já no scan',
+ 183: 'texto 3 mm para o lado (diferença menor); borrão em "Antropologia", já no scan',
  184: 'fim do capítulo (cortada à mão), inteira; pintinha no branco, já no scan',
  185: 'abertura (cortada à mão), inteira; o fim das linhas sobe porque o papel estava curvo no scan; pinta em "havia", já no scan',
  187: 'pinta em cima de "que a", já no scan',
@@ -169,8 +169,9 @@ N = {
  189: 'pinta em "da natureza", já no scan',
  190: 'fim do capítulo (cortada à mão), inteira; os três asteriscos estão lá',
  191: 'abertura (cortada à mão), inteira; pinta antes de "Estado", já no scan',
- 193: 'pinta em "nem", já no scan',
+ 192: 'inteira',
+ 193: 'texto 3 mm para o lado (diferença menor); pinta em "nem", já no scan',
  194: 'cortada à mão, inteira; o "1" do 198 falhado, já no scan',
  195: 'última página de texto (cortada à mão), inteira; pinta no meio do branco, já no scan',
- 197: '"Este livro foi composto e impresso" inteiro, com a data (abril de 1962); o fim das linhas sobe um pouco, já no scan; pinta embaixo, já no scan',
+ 197: '"Este livro foi composto e impresso" inteiro, com a data (abril de 1962); as linhas saíram um pouco mais inclinadas que no scan, 0,8 grau contra 0,35 (diferença menor); pinta embaixo, já no scan',
 }
