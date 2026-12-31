@@ -1,0 +1,77 @@
+# Testes afetados e o que está ao redor
+
+Versão: de06dc8e4987fd739aa7dfe1b24a0a0e80e11caf (partida 0eec257586339160b9775334eea3047bec34604d)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-psicologia-2026-12-31/ONDE-PAREI.md
+- relatorios/revisao-psicologia-2026-12-31/erros.html
+- relatorios/revisao-psicologia-2026-12-31/erros.md
+- relatorios/revisao-psicologia-2026-12-31/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-psicologia-2026-12-31/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-psicologia-2026-12-31/prints/certo-comentarios-do-leitor.png
+- relatorios/revisao-psicologia-2026-12-31/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-psicologia-2026-12-31/prints/do-scan-p182-e-p166.png
+- relatorios/revisao-psicologia-2026-12-31/prints/erro-1-numero-do-caderno-p79.png
+- relatorios/revisao-psicologia-2026-12-31/prints/erro-2-aberturas-p279.png
+- relatorios/revisao-psicologia-2026-12-31/prints/erro-3-paginas-curtas-mais-baixas.png
+- relatorios/revisao-psicologia-2026-12-31/prints/erro-4-numero-do-caderno-sumiu.png
+- relatorios/revisao-psicologia-2026-12-31/prints/erro-5-em-branco-mais-estreita.png
+- relatorios/revisao-psicologia-2026-12-31/programas/altura_dos_pares.py
+- relatorios/revisao-psicologia-2026-12-31/programas/beiradas.py
+- relatorios/revisao-psicologia-2026-12-31/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-psicologia-2026-12-31/programas/cabecalho.py
+- relatorios/revisao-psicologia-2026-12-31/programas/contato_do_editado.py
+- relatorios/revisao-psicologia-2026-12-31/programas/contato_do_original.py
+- relatorios/revisao-psicologia-2026-12-31/programas/copiar_para_rascunho.py
+- relatorios/revisao-psicologia-2026-12-31/programas/cortadas_a_mao.py
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py
+- relatorios/revisao-psicologia-2026-12-31/programas/deslocamento.py
+- relatorios/revisao-psicologia-2026-12-31/programas/gravar.py
+- relatorios/revisao-psicologia-2026-12-31/programas/lado_a_lado.py
+- relatorios/revisao-psicologia-2026-12-31/programas/lugar_do_texto.py
+- relatorios/revisao-psicologia-2026-12-31/programas/medir_paginas.py
+- relatorios/revisao-psicologia-2026-12-31/programas/o_que_sumiu.py
+- relatorios/revisao-psicologia-2026-12-31/programas/paginas_repetidas.py
+- relatorios/revisao-psicologia-2026-12-31/programas/perda_junto_do_texto.py
+- relatorios/revisao-psicologia-2026-12-31/programas/prints_psicologia.py
+- relatorios/revisao-psicologia-2026-12-31/programas/quais_a_mao.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-psicologia-2026-12-31/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-psicologia-2026-12-31/programas/altura_dos_pares.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-psicologia-2026-12-31/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-psicologia-2026-12-31/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-psicologia-2026-12-31/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-psicologia-2026-12-31/programas/cortadas_a_mao.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-psicologia-2026-12-31/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-psicologia-2026-12-31/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-psicologia-2026-12-31/programas/deslocamento.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/lado_a_lado.py::(no corpo do arquivo, linha 57)
+- relatorios/revisao-psicologia-2026-12-31/programas/lado_a_lado.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-psicologia-2026-12-31/programas/medir_paginas.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-psicologia-2026-12-31/programas/o_que_sumiu.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-psicologia-2026-12-31/programas/paginas_repetidas.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-psicologia-2026-12-31/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/prints_psicologia.py::(no corpo do arquivo, linha 75)
+- relatorios/revisao-psicologia-2026-12-31/programas/prints_psicologia.py::main
+- relatorios/revisao-psicologia-2026-12-31/programas/prints_psicologia.py::medida
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum

@@ -175,3 +175,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-praticas-oratoria-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1195 — texto 5ef280d95786 — selo 1e599f49c741
+**Aberta:** 31/12/2026 01:01 — selo 27be0a1e41db
