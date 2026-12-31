@@ -13,7 +13,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Olhadas as páginas 1 a 150 (31/12/2026, 11:31). As anotações de cada uma estão em `programas/anotacoes.py`. Até aqui: a folha de rosto (p. 3) saiu torta; as aberturas 9, 23, 33, 37, 67, 109, 119 e 139 estão mais altas que as cortadas à mão; a 97 está 1,1 cm mais baixa que a 96. Nenhum texto perdido.
+Olhadas as 201 páginas (31/12/2026, 11:32). As anotações de cada uma estão em `programas/anotacoes.py`. Até aqui: a folha de rosto (p. 3) saiu torta; os começos de capítulo 9, 23, 33, 37, 67, 109, 119, 139, 165 e 183 estão mais altos que os cortados à mão; a 97 está 1,1 cm mais baixa que a 96. Nenhum texto perdido. Falta: medir, olhar outra vez as cortadas à mão, as folhas tiradas, os prints e os dois relatórios.
 
 ## Plano (copiado da ordem)
 
