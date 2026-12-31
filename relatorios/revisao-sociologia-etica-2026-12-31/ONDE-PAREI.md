@@ -11,7 +11,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Em andamento: olhadas as páginas 1 a 150 de 242.
+Em andamento: olhadas as páginas 1 a 200 de 242.
 
 ## Plano (copiado da ordem)
 
@@ -209,3 +209,53 @@ A página N do PDF é a página N + 4 do livro (o número impresso vai entre par
 - p. 148 (152): texto inteiro; começo de linhas falhado no scan; endireitada
 - p. 149 (153): certa; pontinho do scan no alto
 - p. 150 (154): texto inteiro; número e começo das linhas do alto falhados no scan
+- p. 151 (155): página um pouco mais curta, certa; letra um pouco falhada no scan; pontinhos no alto
+- p. 152 (156): em branco, **menor que as outras**
+- p. 153 (157): "PARTE ANALÍTICA", certa; pontinhos do scan
+- p. 154 (158): em branco, certa
+- p. 155 (159): abertura "Tema III, Artigo 1", certa
+- p. 156 (160): texto inteiro; número e começo de linhas falhados no scan
+- p. 157 (161): certa; pontinhos do scan no começo de algumas linhas
+- p. 158 (162): texto inteiro; começo de linhas falhado no scan; o esquema "máxima ... mínima frustrabilidade" inteiro
+- p. 159 (163): certa; pontinho do scan
+- p. 160 (164): página curta, certa; pontinho do scan
+- p. 161 (165): abertura "Artigo 2", certa; bem torta no scan, endireitada
+- p. 162 (166): texto inteiro; número e começo de linhas falhados no scan
+- p. 163 (167): certa; pontinhos do scan
+- p. 164 (168): texto inteiro; começo de linhas falhado no scan; endireitada
+- p. 165 (169): abertura "Artigo 3", certa; endireitada; pontinho do scan
+- p. 166 (170): texto inteiro; número e começo de umas trinta linhas falhados no scan; endireitada
+- p. 167 (171): certa; pontinhos do scan
+- p. 168 (172): certa; bem torta no scan, endireitada
+- p. 169 (173): certa; pontinho do scan no pé
+- p. 170 (174): certa; o começo do número falhado no scan
+- p. 171 (175): certa; bem torta no scan, endireitada; pontinhos do scan
+- p. 172 (176): texto inteiro; começo de linhas falhado no scan
+- p. 173 (177): página um pouco mais curta, certa; pontinhos do scan
+- p. 174 (178): em branco, **menor que as outras**
+- p. 175 (179): "PARTE CONCRETA", certa; endireitada; pontinhos do scan
+- p. 176 (180): em branco, certa
+- p. 177 (181): abertura "Tema IV, Artigo único", certa
+- p. 178 (182): certa; pontinhos do scan
+- p. 179 (183): texto inteiro; **5 mm para o lado da dobra**
+- p. 180 (184): certa; começo das primeiras linhas falhado no scan
+- p. 181 (185): texto inteiro; **6 mm para o lado da dobra**; letrinhas falhadas do scan
+- p. 182 (186): certa; pontinho do scan
+- p. 183 (187): certa; pontinhos do scan
+- p. 184 (188): certa; o fim do número e o começo das primeiras linhas falhados no scan
+- p. 185 (189): certa; bem torta no scan, endireitada
+- p. 186 (190): certa; bem torta no scan, endireitada; "uma" falhado no scan
+- p. 187 (191): certa; pontinhos do scan
+- p. 188 (192): certa; endireitada; lista de letras inteira; "ciratura" é erro do livro
+- p. 189 (193): certa; pontinhos do scan
+- p. 190 (194): certa; pontinhos do scan
+- p. 191 (195): certa; pontinho do scan no alto
+- p. 192 (196): página curta, certa; começo de linhas falhado e pontinhos do scan
+- p. 193 (197): abertura "Argumentos corroborativos", certa; pontinho do scan
+- p. 194 (198): certa; bem torta no scan, endireitada
+- p. 195 (199): certa; letrinhas falhadas do scan
+- p. 196 (200): página curta, certa; endireitada; pontinhos do scan
+- p. 197 (201): abertura "Teses subordinadas", certa
+- p. 198 (202): certa; começo das primeiras linhas falhado no scan
+- p. 199 (203): certa; nota do pé inteira
+- p. 200 (204): certa; endireitada; nota do pé inteira
