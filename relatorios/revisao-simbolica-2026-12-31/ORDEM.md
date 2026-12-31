@@ -185,3 +185,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-simbolica-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1195 — texto 04167a9aef1f — selo 6204edbadb5e
+**Aberta:** 31/12/2026 03:08 — selo 4b8a6d03cd37
