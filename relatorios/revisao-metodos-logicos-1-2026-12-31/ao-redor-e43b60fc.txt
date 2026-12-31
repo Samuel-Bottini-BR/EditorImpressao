@@ -1,0 +1,101 @@
+# Testes afetados e o que está ao redor
+
+Versão: e43b60fc87f3fc3860edc477ca9fb2f948ed94c0 (partida a1b3be79a6c13e9d1132d8ebfa01204abc9b0797)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-metodos-logicos-1-2026-12-31/ONDE-PAREI.md
+- relatorios/revisao-metodos-logicos-1-2026-12-31/erros.html
+- relatorios/revisao-metodos-logicos-1-2026-12-31/erros.md
+- relatorios/revisao-metodos-logicos-1-2026-12-31/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-metodos-logicos-1-2026-12-31/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/certo-carimbos.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/certo-folhas-repetidas.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/do-scan-1.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/do-scan-2.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/erro-1-paginas-que-acabam-antes.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/erro-2-comeco-de-texto.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/erro-3-pagina-97.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/erro-4-dividida-fora-da-dobra.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/erro-5-pagina-2-menor.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/erros-1-e-2-de-frente.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/prints/escolha-pagina-58.png
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/altura_dos_pares.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/anotacoes.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/beiradas.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/cabecalho.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/contato_do_editado.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/contato_do_original.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/copiar_para_rascunho.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/cortadas_a_mao.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/deslocamento.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/gravar.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/lado_a_lado.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/linha_da_divisao.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/linhas.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/lugar_no_papel.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/medir_paginas.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/o_que_sumiu.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/paginas_repetidas.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/pdf_inteiro.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/perda_junto_do_texto.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/pes_dos_cadernos.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/quais_a_mao.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/texto_e_dobra.py
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/texto_perto_da_dobra.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/altura_dos_pares.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 38)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/cortadas_a_mao.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/deslocamento.py::(no corpo do arquivo, linha 50)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/deslocamento.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/lado_a_lado.py::(no corpo do arquivo, linha 60)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/lado_a_lado.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/linha_da_divisao.py::(no corpo do arquivo, linha 34)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/linha_da_divisao.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/lugar_no_papel.py::(no corpo do arquivo, linha 38)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/lugar_no_papel.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/medir_paginas.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/o_que_sumiu.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/paginas_repetidas.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/pes_dos_cadernos.py::(no corpo do arquivo, linha 21)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/pes_dos_cadernos.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py::(no corpo do arquivo, linha 120)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py::<lambda>
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py::aberta
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py::ori
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/prints_metodos_logicos_1.py::saiu
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/texto_e_dobra.py::(no corpo do arquivo, linha 39)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/texto_e_dobra.py::main
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/texto_perto_da_dobra.py::(no corpo do arquivo, linha 26)
+- relatorios/revisao-metodos-logicos-1-2026-12-31/programas/texto_perto_da_dobra.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
