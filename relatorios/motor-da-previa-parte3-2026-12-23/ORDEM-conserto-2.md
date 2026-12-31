@@ -254,7 +254,7 @@ Completa: depois, um agente novo confere os consertos e o que está ao redor, co
 - **Resumo:** o mesmo agente primeiro traz, sem mexer no programa, a lista dos motivos de falha e a foto de como o aviso fica, e para para o
   Samuel ver. Depois conserta a margem da figurinha; faz toda ferramenta avisar quando falha; põe a nova tentativa, a bolinha, o aviso
   com o botão e o aviso antes do PDF; e prova que as páginas sem falha saem idênticas e que nada ficou mais lento.
-- **Sim do Samuel:** a preencher
+- **Sim do Samuel:** D-1192
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `conserto` nos três formatos; o número e o resultado da rodada do
