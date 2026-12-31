@@ -7,7 +7,7 @@ Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na p
 - [x] 2. As páginas da lista, pelo caminho inteiro
 - [x] 3. A ordem dos passos
 - [x] 4. Olhar todas as imagens
-- [ ] 5. Tempo, memória e tamanho
+- [x] 5. Tempo, memória e tamanho
 - [ ] 6. O relatório e a entrega
 
 ## Arquivos que vou mexer
@@ -57,7 +57,7 @@ MAIS / IGUAL / MENOS é a letra com a ferramenta contra o original. "Hoje" = Pre
 - *Dicionário* 100/101: IGUAL. *Dicionário* 200/201: a 200 tem letra quebrada onde a foto é borrada (igual ao hoje); a 201 é igual.
 - *Horas* 13: MENOS. Texto inteiro e com as cores (hoje fica tudo preto), mas claro; a moldura dourada da esquerda e de baixo se desfaz.
 - *Horas* 47: MENOS, a pior. "JES" de JESUS e o "C'" dourados somem, vírgula depois de "coeur" some, pinturas borradas; papel não saiu ("intacta").
-- *Graduale* 221: MENOS. Pautas e notas ficam, mas notas e letras furadas; "miserere" e "mi" das últimas linhas quebradas; cores mantidas.
+- *Graduale* 221: MENOS. Pautas e notas ficam, mas notas e letras furadas; "misereatur" e "mi" da última linha quebradas; cores mantidas.
 - *Marial* 7: MENOS, muito. Pedaços de letra e pontos de "i" somem na página toda ("Padre", "este livro", "Trindade", "Pregador"). O verso some quase todo.
 - *Boécio* 3: MENOS. Gravura e carimbo falhados. *Boécio* 8: MENOS. Pontos de "i" somem; letra inteira.
 - *Sabedoria* 62/63: IGUAL. Letra inteira, cinza em vez de preta.
@@ -73,4 +73,20 @@ MAIS / IGUAL / MENOS é a letra com a ferramenta contra o original. "Hoje" = Pre
 **Duas opções oficiais deles mudadas, só para achar a causa** (sem a limpeza de pontinhos e comprimindo menos; quadros 18 a 21): na *Escola* 41 os
 pontos voltam, a letra escurece e a gravura fica nítida; na *Marial* as letras voltam, mas o nosso "Tirar o fundo" recusa a página e o papel fica; na
 *Horas* 47 o papel sai, mas "JESUS" e o C seguem falhados e a árvore da direita perde o céu; no *Graduale* continua furado.
+
+### Item 5 (feito, 31/12): tempo, memória e tamanho
+Medido por máquina (`programas/medir.py`; números em `medidas.jsonl`, na pasta do teste), **com outros programas e agentes rodando** (processador 16% a 22%
+ocupado antes de começar; 3,9 a 4,1 GB livres). O notebook do Kaique **não foi medido**.
+- *Escola de Jesus*, folhas 29 a 58 (30 seguidas), duas rodadas:
+  | | 1ª | 2ª | por página | memória no pico |
+  |---|---|---|---|---|
+  | leitor de texto (Tesseract) | 37,3 s | 38,5 s | 1,2 a 1,3 s | 86 MB |
+  | ferramenta deles | 57,3 s | 54,4 s | 1,8 a 1,9 s | 335 MB |
+  | os dois | 94,6 s | 92,9 s | 3,1 a 3,2 s | |
+- A memória quase não cresce com o número de páginas (1 página: 320 MB; 30: 335 MB). Página avulsa maior chega a 637 MB (*Sabedoria*, folha dupla).
+- Tamanho, no disco / apertado em zip: Python 3.12 35 / 13 MB; ferramenta e peças que ela abriu 304 / 138 MB; Tesseract 167 / 58 MB; cinco línguas
+  12 / 6 MB. **Soma: 519 / 215 MB.** O nosso instalador **já leva** o Tesseract e seis línguas (`empacotar.py`): o que falta é o Python e a ferramenta,
+  **340 MB no disco / 151 MB apertado**. O último instalador publicado, a 1.1.0, tem 787 MB (plano, 26/11).
+- O zip é uma estimativa: o `.msi` aperta de outro jeito e não foi montado.
+- Da conta ficaram fora as peças que o pip trouxe e a ferramenta não abriu (o ambiente inteiro tem 385 MB).
 

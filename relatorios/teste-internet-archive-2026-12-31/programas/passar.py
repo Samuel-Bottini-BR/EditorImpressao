@@ -85,16 +85,16 @@ class Medidor:
             raise RuntimeError(f"{comando[0]} saiu com {self.codigo}:\n{self.texto[-3000:]}")
 
 
-def ferramenta(png: Path, nome: str, dpi: int, lingua: str, extra=()) -> dict:
-    """O caminho deles, inteiro: devolve os tempos. Saída: TESTE/saidas/<nome>-ia.pdf e o hOCR. `png` pode ser um padrão com * (o
-    hOCR então tem de existir: medir.py)."""
+def ferramenta(png: Path, nome: str, dpi: int, lingua: str, extra=(), pilha: Path | None = None) -> dict:
+    """O caminho deles, inteiro: devolve os tempos. Saída: TESTE/saidas/<nome>-ia.pdf e o hOCR. Para várias
+    páginas (medir.py), `png` é a lista das fotos num .txt e `pilha` o padrão com * que a ferramenta deles recebe."""
     esperar_memoria()
     L.SAIDAS.mkdir(exist_ok=True)
     base = L.SAIDAS / f"{nome}-ocr"
     t = Medidor([L.TESSERACT, "--tessdata-dir", L.TESSDATA, "-l", lingua, "--dpi", dpi, png, base, "hocr"],
                 L.SAIDAS / f"{nome}-tesseract.log")
     pdf = L.SAIDAS / f"{nome}-ia.pdf"
-    r = Medidor([L.PY312, L.RECODE, "--from-imagestack", png, "--hocr-file", f"{base}.hocr", "--dpi", dpi,
+    r = Medidor([L.PY312, L.RECODE, "--from-imagestack", pilha or png, "--hocr-file", f"{base}.hocr", "--dpi", dpi,
                  "--mask-compression", "ccitt", "-J", "pillow", "--tmp-dir", L.TESTE / "tmp", *extra, "-o", pdf],
                 L.SAIDAS / f"{nome}-recode.log")
     return {"nome": nome, "dpi": dpi, "lingua": lingua, "ocr_s": round(t.segundos, 2), "ocr_mb": round(t.pico / 1e6),
