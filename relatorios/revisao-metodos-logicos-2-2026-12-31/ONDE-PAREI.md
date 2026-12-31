@@ -17,7 +17,7 @@ Item 1 em andamento.
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 231, cada uma ao lado do original.
+Olhadas 150 de 231, cada uma ao lado do original.
 
 - 1: cortada à mão; só o título; certa; o número da biblioteca, apagado, no alto do scan saiu; pintinha do scan
 - 2: em branco no livro; no PDF saiu menor que as outras
@@ -119,3 +119,53 @@ Olhadas 100 de 231, cada uma ao lado do original.
 - 98 (impressa 118): certa (o original torto saiu reto); pinta do scan
 - 99 (impressa 119): certa
 - 100 (impressa 120): certa
+- 101 (impressa 121): certa
+- 102 (impressa 122): certa; "inúmeras" com pinta do scan; pontinhos do scan antes de algumas linhas
+- 103 (impressa 123): certa
+- 104 (impressa 124): certa; inteira (a outra foto desta folha tem um papel por cima)
+- 105 (impressa 125): certa (o original torto saiu reto); inteira
+- 106 (impressa 126): certa (o original torto saiu reto)
+- 107 (impressa 127): certa (o original torto saiu reto)
+- 108 (impressa 128): certa
+- 109 (impressa 129): certa
+- 110 (impressa 130): certa (o original torto saiu reto)
+- 111 (impressa 131): certa
+- 112 (impressa 132): certa; pinta do scan acima do cabeçalho
+- 113 (impressa 133): certa
+- 114 (impressa 134): certa; pintinhas do scan
+- 115 (impressa 135): certa; várias letras fracas no scan
+- 116 (impressa 136): certa; cabeçalho gasto numa letra, no scan
+- 117 (impressa 137): certa; pinta do scan
+- 118 (impressa 138): certa
+- 119 (impressa 139): certa; pintinhas do scan
+- 120 (impressa 140): certa
+- 121 (impressa 141): certa
+- 122 (impressa 142): certa (o original torto saiu reto)
+- 123 (impressa 143): certa; pinta do scan; a linha em duas colunas do pé inteira
+- 124 (impressa 144): certa
+- 125 (impressa 145): certa (o original torto saiu reto)
+- 126 (impressa 146): certa
+- 127 (impressa 147): certa (o original torto saiu reto); letra apagada no scan em "a Natureza"
+- 128 (impressa 148): certa
+- 129 (impressa 149): certa; pinta do scan embaixo de "prosseguir"
+- 130 (impressa 150): certa
+- 131 (impressa 151): certa; pinta do scan
+- 132 (impressa 152): certa
+- 133 (impressa 153): certa; pintinhas do scan
+- 134 (impressa 154): certa; cabeçalho gasto no scan
+- 135 (impressa 155): certa
+- 136 (impressa 156): certa; nota de rodapé inteira; pinta do scan
+- 137 (impressa 157): certa
+- 138 (impressa 158): certa; pintinhas do scan
+- 139 (impressa 159): certa
+- 140 (impressa 160): certa (o original torto saiu reto); inteira (a outra foto desta folha tem um papel por cima); o pedaço da página do lado saiu
+- 141 (impressa 161): certa (o original torto saiu reto); inteira; o risco preto da beirada saiu
+- 142 (impressa 162): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; o desenho inteiro, um tiquinho torto porque no papel ele já não acompanha as linhas do texto
+- 143 (impressa 163): ERRO 2: começo de texto, 7 mm mais alto que no livro; começo de texto, inteiro; pintinhas do scan
+- 144 (impressa 164): certa; o desenho inteiro; pinta do scan embaixo dele
+- 145 (impressa 165): certa (o original torto saiu reto)
+- 146 (impressa 166): certa (o original torto saiu reto); "tema" com uma letra apagada no scan
+- 147 (impressa 167): certa (o original torto saiu reto); risquinho do scan no número
+- 148 (impressa 168): certa (o original torto saiu reto)
+- 149 (impressa 169): cortada à mão; inteira; certa; a pinta da margem saiu; pontinhos do scan embaixo
+- 150 (impressa 170): certa; "o" apagado no scan em "é o último"

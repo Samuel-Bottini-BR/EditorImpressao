@@ -1,6 +1,6 @@
 # O que vi em cada pagina, alem do lugar do texto (que linhas.py tira da medida, conferida de olho). Quem nao esta aqui: certa.
 # comecos de texto e titulos (sem cabecalho)
-ALTO = {1, 3, 4, 5, 7, 21, 33, 38, 52, 55, 65, 70, 72}
+ALTO = {1, 3, 4, 5, 7, 21, 33, 38, 52, 55, 65, 70, 72, 143}
 N = {
 1: 'cortada à mão; só o título; certa; o número da biblioteca, apagado, no alto do scan saiu; pintinha do scan',
 2: 'em branco no livro; no PDF saiu menor que as outras',
@@ -59,6 +59,39 @@ N = {
 96: 'certa (o original torto saiu reto); sujeirinha do scan na margem, embaixo',
 97: 'certa; pintas do scan no fim de algumas linhas',
 98: 'certa (o original torto saiu reto); pinta do scan',
+102: 'certa; "inúmeras" com pinta do scan; pontinhos do scan antes de algumas linhas',
+104: 'certa; inteira (a outra foto desta folha tem um papel por cima)',
+105: 'certa (o original torto saiu reto); inteira',
+106: 'certa (o original torto saiu reto)',
+107: 'certa (o original torto saiu reto)',
+110: 'certa (o original torto saiu reto)',
+112: 'certa; pinta do scan acima do cabeçalho',
+114: 'certa; pintinhas do scan',
+115: 'certa; várias letras fracas no scan',
+116: 'certa; cabeçalho gasto numa letra, no scan',
+117: 'certa; pinta do scan',
+119: 'certa; pintinhas do scan',
+122: 'certa (o original torto saiu reto)',
+123: 'certa; pinta do scan; a linha em duas colunas do pé inteira',
+125: 'certa (o original torto saiu reto)',
+127: 'certa (o original torto saiu reto); letra apagada no scan em "a Natureza"',
+129: 'certa; pinta do scan embaixo de "prosseguir"',
+131: 'certa; pinta do scan',
+133: 'certa; pintinhas do scan',
+134: 'certa; cabeçalho gasto no scan',
+136: 'certa; nota de rodapé inteira; pinta do scan',
+138: 'certa; pintinhas do scan',
+140: 'certa (o original torto saiu reto); inteira (a outra foto desta folha tem um papel por cima); o pedaço da página do lado saiu',
+141: 'certa (o original torto saiu reto); inteira; o risco preto da beirada saiu',
+142: 'o desenho inteiro, um tiquinho torto porque no papel ele já não acompanha as linhas do texto',
+143: 'começo de texto, inteiro; pintinhas do scan',
+144: 'certa; o desenho inteiro; pinta do scan embaixo dele',
+145: 'certa (o original torto saiu reto)',
+146: 'certa (o original torto saiu reto); "tema" com uma letra apagada no scan',
+147: 'certa (o original torto saiu reto); risquinho do scan no número',
+148: 'certa (o original torto saiu reto)',
+149: 'cortada à mão; inteira; certa; a pinta da margem saiu; pontinhos do scan embaixo',
+150: 'certa; "o" apagado no scan em "é o último"',
 }
 FORA = {}
 DIVIDIDA = {}
