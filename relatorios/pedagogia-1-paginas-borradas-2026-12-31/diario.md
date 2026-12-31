@@ -70,3 +70,14 @@
 O pedaço borrado continua borrado, como na foto: nenhum filtro devolve o foco. O que sai é o entupimento do Preto e branco. A medida confirma o
 olho: nenhum pedaço de letra da foto some no desenho novo (só restos de 20 a 30 pontos na beirada de algumas letras), e o contraste entre letra e
 papel fica quase igual (0,57 a 0,65 no novo; 0,58 a 0,70 na foto).
+
+## Item 3 — o PDF inteiro, conferido e gravado
+
+- Gerei pela janela, só o livro (sem cadernos), com "Margens iguais": `pdfs\pedagogia-1-cinza30.pdf`, 84 MB, 168 segundos. Havia mais de 3 GB de memória livre.
+- **Conferido contra o PDF de antes (`pedagogia-1-conteudo7.pdf`):** 256 páginas nos dois, do mesmo tamanho, página por página. Só as 30 mudaram; **as outras 226
+  são iguais ponto por ponto**. As 256 têm 300 pontos por polegada (a foto tem 200). O "Antes de processar" deu a mesma lista de avisos de antes.
+- Os números de 9 a 252 já tinham sido conferidos por quem editou. Nas 226 páginas iguais isso continua valendo; nas 30, li o número na imagem.
+- **Gravado** em `D:\Livros para imprimir\Mário Ferreira dos Santos\Dicionário de pedagogia e puericultura\Volume I\Dicionário de pedagogia e puericultura - Volume I.pdf`.
+  Impressão digital igual à do PDF conferido (`a842c08a...`).
+- **Registro:** uma linha a mais em cada arquivo, a MFS-018 (`registro_edicao.csv`, de 57 para 58; `colunas_da_planilha.csv`, de 53 para 54). O que já
+  estava neles ficou igual, letra por letra.
