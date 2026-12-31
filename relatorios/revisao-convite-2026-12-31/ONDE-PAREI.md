@@ -166,7 +166,7 @@ Não se aplica: nada do processamento mudou.
 
 - Item 1: `0786ee77` (começo), `b19a795a` (p. 1 a 50), `4c3ea393` (51 a 100), `6ff1f1cb` (101 a 150), `18ac8d3c` (as 210), `97100f87` (medidas), `8db333f5` (os prints)
 - Item 2: `4f10560c`
-- Item 3: este commit, e o seguinte, que só põe o número dele aqui
+- Item 3: `6fc126d7`, e o commit seguinte, que só põe este número aqui
 
 ## As páginas, uma linha cada
 
