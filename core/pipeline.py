@@ -2996,6 +2996,7 @@ def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
     def largar() -> None:
         da_vez.sem_fundo = None         # pode ser a da falha
 
+    sem_o_filtro = None                 # o que falhou, quando foi o proprio filtro
     try:
         pronta, falhas = motor_da_pagina.tentar(
             lambda: _desenhar_uma_vez(projeto, doc, folha, pagina, dpi, da_vez, guardados, avisos_da_tela),
@@ -3003,11 +3004,14 @@ def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
     except FiltroNaoFuncionou as erro:
         if not avisos_da_tela or motor_da_pagina.dentro_de_uma_tentativa():
             raise
+        sem_o_filtro = dict(erro.falhas), {erro.filtro: erro.tipo}
+    # fora do except: la dentro o erro ainda segura as imagens das tentativas (31/12/2026)
+    if sem_o_filtro is not None:
         preparada, falhas = motor_da_pagina.tentar(
             lambda: _preparar_a_pagina(projeto, doc, folha, pagina, dpi, da_vez, guardados),
             (pagina, folha), ao_falhar=largar)
         pronta = preparada.imagem, False
-        falhas = {**erro.falhas, **falhas, erro.filtro: erro.tipo}
+        falhas = {**sem_o_filtro[0], **falhas, **sem_o_filtro[1]}
     if falhas is not None:              # None: quem avisa e o tentar() de fora
         motor_da_pagina.por_as_falhas(pagina, falhas)
         motor_da_pagina.contar_as_falhas(falhas)

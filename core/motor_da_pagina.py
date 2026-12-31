@@ -730,7 +730,12 @@ def tentar(fazer: Callable[[], Any], coisas: tuple = (), ao_falhar: Callable[[],
                 estado.voltar(coisa)
             if erro is not None:
                 erro.falhas = dict(recolha.falhas)      # o que mais falhou antes dele
-                raise erro
+                try:
+                    raise erro
+                finally:
+                    # o erro aponta para esta função e ela para ele: sem soltar, as imagens da página ficavam na memória
+                    # até a limpeza do Python passar (31/12/2026)
+                    del erro
             return resultado, dict(recolha.falhas)
         resultado = None                            # a imagem da vez sai da memória antes da próxima
         for estado, coisa in zip(comeco, coisas):

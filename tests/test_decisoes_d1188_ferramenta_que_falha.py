@@ -496,6 +496,50 @@ def test_d1188_a_falta_de_memoria_do_opencv_e_reconhecida(texto):
     assert M.MOTIVOS[M.qual_motivo(cv2.error(texto))][0] == MEMORIA
 
 
+def test_d1188_o_erro_que_nao_passa_nao_segura_as_imagens_na_memoria(pdf, tmp_path, monkeypatch):  # noqa: F811
+    """O filtro falha nas três tentativas. Quando a página é preparada mais uma vez, para aparecer sem ele, as três de antes já
+    saíram da memória; e no fim só fica a que a tela recebeu. Sem a limpeza do Python ajudando (ela vem quando quer, e a falta
+    de memória não a chama). Defeito achado em 31/12/2026: o erro guardava as páginas de todas as tentativas."""
+    import gc
+    import weakref
+
+    from core.pdf_io import abrir_pdf
+
+    projeto = _projeto_com(pdf, "filtro_inteiro")
+    vivas, na_ultima = [], []
+    preparar = P._preparar_a_pagina
+
+    def preparar_e_anotar(*a, **k):
+        na_ultima[:] = [i for i, r in enumerate(vivas) if r() is not None]
+        feita = preparar(*a, **k)
+        feita.imagem = feita.imagem.copy()           # nesta página ela é a própria folha aberta, a mesma nas quatro vezes
+        vivas.append(weakref.ref(feita.imagem))
+        return feita
+
+    def falhar_(*_a, **_k):
+        raise MemoryError("de mentira")
+    monkeypatch.setattr(P, "_preparar_a_pagina", preparar_e_anotar)
+    monkeypatch.setattr(P, "_filtrar_a_preparada", falhar_)
+    doc = abrir_pdf(projeto.caminho_entrada)
+    gc.collect()
+    gc.disable()
+    try:
+        img, _mono = P.renderizar_pagina(doc, projeto, projeto.paginas[0], dpi=projeto.qualidade_dpi)
+        assert len(vivas) == 4 and img is not None
+        assert not na_ultima, f"na hora de fazer a página sem o filtro, ainda estavam na memória as das tentativas {na_ultima}"
+        assert [i for i, r in enumerate(vivas) if r() is not None] in ([], [3])
+        with_erro = []
+        try:                                             # no PDF o erro sobe: depois de tratado, nada fica
+            P._desenhar_a_pagina(projeto, doc, projeto.folhas[0], projeto.paginas[0], projeto.qualidade_dpi)
+        except P.FiltroNaoFuncionou as erro:
+            with_erro.append(str(erro))
+        assert with_erro
+        assert not [i for i, r in enumerate(vivas[4:]) if r() is not None], "o erro do PDF segurou as páginas"
+    finally:
+        gc.enable()
+        doc.close()
+
+
 def test_d1188_a_falha_no_erros_log_diz_o_que_foi(pdf, falhar, ligeiro, monkeypatch):  # noqa: F811
     """O "Cortar seguindo o conteúdo" falhava sem deixar rastro nenhum, nem no erros.log (Lista de bugs, 30/12)."""
     import registro
