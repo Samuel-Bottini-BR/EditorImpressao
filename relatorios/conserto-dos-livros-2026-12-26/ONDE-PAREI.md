@@ -37,3 +37,15 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
    contornei. O programa está pronto e **não foi rodado**: `programas/copiar_projetos.py`.
 2. [ ] Consertar, um livro por vez. Começo pela Noologia, que não depende da cópia.
 3. [ ] O relatório.
+
+## PAREI AQUI (30/12, 23h30) — preciso da gerente
+A ordem manda copiar os projetos antigos, mas a trava não deixa o agente rodar comando que leia as pastas dos outros agentes.
+Preciso de uma destas duas coisas:
+1. a gerente roda, da pasta principal, `programas/copiar_projetos.py` (sem argumento: os oito projetos e a segunda cópia do
+   Aristóteles; confere cada arquivo pelo SHA-1, não sobrescreve nada e só lê as pastas antigas); ou
+2. a gerente diz por escrito que eu posso rodar esse programa.
+
+**Como continuar:** abrir `programas/piloto.py` em segundo plano, reabrir `noologia` (`q_voltar`) e começar o item 2 por ela.
+
+## Perguntas para o Samuel
+Nenhuma.
