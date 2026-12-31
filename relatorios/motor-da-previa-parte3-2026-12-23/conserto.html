@@ -66,8 +66,8 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <p><strong>Do que se trata.</strong> Na área de trabalho do programa: a página grande, as miniaturas embaixo dela, "Todas as páginas" e o PDF.
 São os dois defeitos que a conferência da prévia achou em 26/12.</p>
 <p><strong>Situação.</strong> O conserto está pronto. Ele ainda não está na versão de teste: falta a conferência de outro agente, e só depois dela ele é
-juntado. Desde a última versão deste relatório o programa não mudou; entrou só uma conferência automática a mais, a do "Tirar o fundo"
-que falha numa página na hora do PDF (explicada abaixo).</p>
+juntado. Desde a última versão deste relatório o programa não mudou. Foi acertada só uma conferência automática, a que às vezes aprovava o
+programa antigo (explicada abaixo).</p>
 <h2>O que muda para quem usa</h2>
 <ul>
 <li><strong>Uma ferramenta falhou numa página</strong> (por exemplo, faltou memória no computador): a bolinha continua girando ao lado do "página N de
@@ -105,9 +105,10 @@ que falha numa página na hora do PDF (explicada abaixo).</p>
   guarda a página com erro. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.</li>
 <li><strong>Falta de memória de verdade</strong>, provocada só no programa de prova: oito ferramentas falharam mesmo e, com memória de novo, a página
   saiu idêntica à certa.</li>
-<li><strong>Todos os testes, no GitHub</strong> (rodada 53008152829, antes da conferência nova): 7.649 passaram e nenhum falhou. Outros 155 foram
-  pulados, como em toda rodada. Os 372 cliques em botões também passaram. Os testes rodam todos de novo, com a conferência nova, depois
-  deste relatório pronto; o número e o resultado dessa rodada ficam na entrega do agente.</li>
+<li><strong>Todos os testes, no GitHub</strong> (rodada 53020552556, antes do acerto): no programa de agora, 7.650 passaram e nenhum falhou. Outros 155
+  foram pulados, como em toda rodada. Os 372 cliques em botões também passaram. O que barrou essa rodada foi a conferência que às vezes
+  aprovava o programa antigo. Os testes rodam todos de novo, com ela acertada, depois deste relatório pronto; o número e o resultado
+  dessa rodada ficam na entrega do agente.</li>
 <li><strong>No seu computador:</strong> os 65 arquivos de teste das telas ao redor, um por vez. Só falhavam os dois testes do "Tirar o fundo" explicados
   abaixo; depois de mudados, passam.</li>
 </ul>
@@ -190,6 +191,25 @@ o livro" e o Preto e branco demoraram um pouco mais nas três vezes. Se há um a
   sem memória ao mesmo tempo, pode levar até 2 minutos.</li>
 <li>Num livro de 907 páginas, cada página que começa a ser feita custa uns 15 milésimos de segundo a mais.</li>
 </ul>
+<h2>A conferência que às vezes aprovava o programa antigo</h2>
+<p><strong>O que ela faz.</strong> Põe uma ferramenta para falhar na primeira tentativa, numa página, e cobra que o programa tente de novo sozinho e a
+página saia certa, igual à do PDF, sem aviso. Ela roda uma vez para cada um de 15 casos de ferramenta. Toda conferência de conserto roda também no
+programa antigo, e ali tem de reprovar.</p>
+<p><strong>O que acontecia.</strong> No "Cortar seguindo o conteúdo", ela reprovava o programa antigo só às vezes: aqui no computador, 4 vezes em 10.</p>
+<p><strong>Por quê.</strong> Nessa ferramenta, a página 1 é medida duas vezes, quase ao mesmo tempo: uma para desenhar a página, outra para saber o tamanho do
+livro. A conferência fazia falhar só a primeira das duas. Se a segunda terminava depois, a medida certa ficava no lugar da errada, e a página
+saía certa por sorte, sem o programa ter tentado de novo.</p>
+<p><strong>O que mudou.</strong> Agora a ferramenta falha na primeira tentativa de cada um que a chama. Só sai certa a página de quem tenta de novo, que é o
+que você pediu. A conferência continua cobrando tudo o que cobrava: a bolinha, a nova tentativa, nenhum aviso, nada no "Para revisar" e a
+página igual à do PDF.</p>
+<p><strong>A prova.</strong> Repeti a conferência dez vezes em cada caso, e depois mais dez forçando a ordem que antes a enganava:</p>
+<ul>
+<li><strong>Programa antigo:</strong> reprovado 10 de 10 vezes, em cada um dos 15 casos, nas duas ordens. No "Cortar seguindo o conteúdo", também com as
+  duas medidas ao mesmo tempo, a ordem que antes a enganava todas as vezes.</li>
+<li><strong>Programa de agora:</strong> aprovado 10 de 10 vezes, nos mesmos casos e ordens.</li>
+</ul>
+<p>O programa não mudou. Mudou junto só a conferência irmã, que cobra o mesmo nas outras três ferramentas e usa a mesma parte: ela passa no
+programa de agora.</p>
 <h2>A conferência nova: o "Tirar o fundo" que falha numa página, no PDF</h2>
 <p>As duas conferências do "Tirar o fundo" que mudaram olham a página na tela. Esta olha o PDF pronto. É um livro pequeno, de duas páginas com o fundo separado, montado só para o
 teste. A ferramenta falha de propósito na primeira página. A conferência cobra:</p>
@@ -215,6 +235,6 @@ Para saber se ela pega o defeito, tirei o aviso do programa numa cópia à parte
 <li>Em "Suavizar as letras" e "Letras com a cor delas", a primeira vez que a página é desenhada pode ter uns pontos diferentes das
    seguintes. É um defeito antigo, anotado na lista, e não foi mexido.</li>
 </ol>
-<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 14:50</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 17:47</p>
 </body>
 </html>

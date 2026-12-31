@@ -17,8 +17,8 @@ A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do 
 ## Plano desta ordem (andamento)
 
 - [x] 1. A causa: provada, com a ordem dos trabalhos provocada (a seção logo abaixo).
-- [ ] 2. O teste acertado.
-- [ ] 3. O relatório e o ONDE-PAREI.
+- [x] 2. O teste acertado: a contagem em "Testes" e em `conserto/falha_que_passa.txt`.
+- [x] 3. O relatório e o ONDE-PAREI.
 - [ ] 4. A rodada do GitHub e a entrega.
 
 ## Por que o teste às vezes aprovava o programa antigo (31/12/2026)
@@ -27,7 +27,7 @@ O teste: `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar
 erro **só na primeira chamada** da ferramenta, venha de quem vier, e cobra que a página 1 saia certa. "Trabalho", aqui, é uma tarefa que o
 programa roda por trás: um desenho de página, uma miniatura, a medida do livro.
 
-- **A ferramenta: "Cortar seguindo o conteúdo".** No programa antigo, na ordem natural, o teste de hoje só a reprovou 4 vezes em 10
+- **A ferramenta: "Cortar seguindo o conteúdo".** No programa antigo, na ordem natural, o teste de antes do acerto só a reprovou 4 vezes em 10
   (`conserto/falha_que_passa.txt`). O registro da rodada 53020552556 não diz qual ferramenta passou lá: ele só dá o nome do teste.
 - **Por quê.** Nela, dois trabalhos medem a página 1 quase ao mesmo tempo: o desenho dela (`ui/tarefas._TarefaPrevia`) e a medida do livro
   (`ui/tarefas.TarefaMedirOLivro`). O erro era gasto por um só. No programa antigo, `core/pipeline._guardar_geometria` olha se a medida já
@@ -37,14 +37,15 @@ programa roda por trás: um desenho de página, uma miniatura, a medida do livro
   da página 1, e a medida do livro é que põe a certa por cima.
 - **Provado, provocando a ordem** (`conserto/ordem_ruim.py`, que só faz um trabalho esperar o outro):
 
-| ordem provocada, programa antigo, teste de hoje | reprovou |
+| ordem provocada, programa antigo, teste de antes do acerto | reprovou |
 |---|---|
 | a medida do livro mede a página 1 junto com o desenho, e acaba depois | 0 de 10: aprova sempre |
 | o desenho da página 1 acaba antes de a medida do livro começar | 3 de 3 |
 | a medida do livro acaba a página 1 antes de o desenho começar | 3 de 3 |
 
 - **As outras ferramentas também podiam ser enganadas**, se outro desenho gastasse o erro antes. Com a miniatura da página 1 desenhada
-  antes, o teste de hoje aprova o programa antigo em 11 dos outros 14 casos; com a página 2 desenhada antes, também no "Endireitar". Quantas vezes isso acontece sem provocar está sendo contado (item 2).
+  antes, o teste de antes do acerto aprova o programa antigo em 11 dos outros 14 casos; com a página 2 desenhada antes, também no "Endireitar".
+  Sem provocar, neste computador, isso não aconteceu nenhuma vez em 10 (o filtro inteiro, com o teste de antes do acerto, não contei).
 - **A causa é do teste, não do programa de agora:** nele, cada trabalho que falha tenta de novo, em qualquer ordem.
 
 ## O plano da ordem conserto-4
@@ -178,10 +179,11 @@ acertados depois (D-1197); as rodadas seguintes estão em "Testes".
 
 ## Decisões que esta tarefa precisa cumprir
 
-As desta ordem são D-1197, D-1193, D-1188, D-1187, D-1041, D-1048, D-667, D-605 e D-767. As outras são das ordens anteriores.
+As desta ordem são D-1205, D-1197, D-1193, D-1188, D-1187, D-1041, D-1048, D-667, D-605 e D-767. As outras são das ordens anteriores.
 
+- D-1205: "sim, pode abrir o agente para acertar o teste do motor" Aqui: acertar só a prova que às vezes aprovava o programa antigo.
 - D-1197: "ok" Aqui: o "Tirar o fundo" que falha é tentado três vezes, a página sai como veio, com o aviso, e a falha não fica guardada: na
-  prévia (os dois testes da conserto-3) e no PDF (a prova desta ordem).
+  prévia (os dois testes da conserto-3) e no PDF (a prova da conserto-4).
 - D-1191: "vamos terminar o motor" Aqui: o motor vai antes da qualidade.
 - D-1188: "ele devia continuar girando a bolinha até dar certo ou dar um aviso, porque se não o erro vai acontecer e ninguem vai ver" ·
   "as outras coisas que já tinham sido feitas e deram certo continuam aparecendo?" · "acho que um aviso na tela mesmo" · "ele mostra um
@@ -218,7 +220,7 @@ As desta ordem são D-1197, D-1193, D-1188, D-1187, D-1041, D-1048, D-667, D-605
 
 ## Como fica para quem usa e no livro
 
-A prova nova não muda nada na tela nem no PDF, como já não mudava a dos dois testes. O conserto inteiro, em relação ao programa de antes (`3afc803d`):
+O acerto desta ordem é só numa conferência automática: nada muda na tela nem no PDF. O conserto inteiro, em relação ao programa de antes (`3afc803d`):
 
 | o Kaique faz | antes | agora |
 |---|---|---|
@@ -423,17 +425,34 @@ com o aviso, ela não tenta sozinha.
 
 ## Testes
 
-- **A rodada desta ordem: 53020552556** (commit `05d8d98b`, com `-f partida=3afc803d`). **Não passou inteira.**
-  - No programa de agora, tudo passou: 7.650 passaram, nenhum falhou, 155 pulados. O porteiro e os botões (372 ações, 0 falhas) também.
-  - A prova nova passou no programa de agora e falhou no de antes, por uma conferência, como tem de ser.
-  - **O trabalho "Falha na partida" barrou**, por um teste da ordem conserto-2, que eu não mudei:
-    "ERRADO: tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha: passa na
-    partida: não prova o conserto". Os outros 25 falharam na partida, como tinham de falhar.
-  - Esse teste roda uma vez para cada ferramenta, e basta uma passar no programa de antes para barrar. O GitHub não diz qual foi.
-  - Na rodada anterior (53008152829), com o mesmo teste e o mesmo programa de antes, ele falhou como devia. Então o resultado dele no
-    programa de antes varia de uma rodada para outra. A causa não está provada. Pelo que li, sem rodar: o erro é posto só na primeira
-    chamada da ferramenta; se, no programa de antes, outro desenho da mesma página gasta essa primeira chamada, a página sai certa e o teste passa.
-- **A prova nova, `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`**, no PC, em cópias tiradas do git (`conserto/prova_d1197_no_pdf.txt`):
+- **A rodada desta ordem, com o teste acertado: (o número entra aqui quando ela terminar).**
+- **O teste acertado**, no PC, em cópias tiradas do git, com o programa de cada uma (`conserto/falha_que_passa.txt`, com a contagem e a
+  mensagem de cada ferramenta; os comandos em `conserto/falha_que_passa.sh`). São 15 casos de ferramenta:
+
+| ordem dos trabalhos | casos | programa antigo (`3afc803d`) | programa de agora |
+|---|---|---|---|
+| natural | os 15 | cada um reprovou 10 de 10 | cada um aprovado 10 de 10 |
+| a miniatura da página 1 desenhada antes | os 15 | cada um reprovou 10 de 10 | cada um aprovado 10 de 10 |
+| a página 2 desenhada antes | "Endireitar" e "Cortar seguindo o conteúdo" | os dois, 10 de 10 | os dois, 10 de 10 |
+| a medida do livro junto com o desenho, acabando depois (a que enganava) | "Cortar seguindo o conteúdo" | reprovou 10 de 10 | aprovado 10 de 10 |
+| o desenho acaba antes de a medida começar | "Cortar seguindo o conteúdo" | reprovou 10 de 10 | aprovado 10 de 10 |
+| a medida acaba antes de o desenho começar | "Cortar seguindo o conteúdo" | reprovou 10 de 10 | aprovado 10 de 10 |
+
+  As mensagens no programa antigo: em 12 casos, "a ferramenta falhou e não foi tentada de novo"; em "Suavizar as letras" e "Cortar seguindo o
+  conteúdo", "não é a página do PDF"; no filtro inteiro, "não chegou a tempo: a página com a ferramenta".
+- **Os arquivos inteiros, no PC, um por vez, com o teste acertado:** `tests/test_decisoes_d1188_ferramenta_que_falha.py` (148 passaram),
+  `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py` (1) e `tests/test_motor_da_previa_parte3_conserto.py` (27). Nenhum falhou nem foi pulado.
+- **As outras provas que põem erro do mesmo jeito**, olhadas uma por uma:
+  - `test_tem_que_barrar_o_dividir_que_falha_uma_vez_divide_no_lugar_certo` também falha só na primeira chamada, mas ali cada folha é medida
+    por um só trabalho, o do Automático. No programa antigo reprovou 10 de 10. Não mudei.
+  - `test_d1188_a_falha_que_passa_com_o_modelo` (as duas ferramentas que usam modelo de verdade, e a biblioteca do preto) usa a mesma função e
+    mudou junto. No PC, com os modelos, passou 3 de 3 vezes. No GitHub só roda a da biblioteca do preto: lá não há os modelos.
+  - As da D-1197 e as de `tests/test_motor_da_previa_parte3_conserto.py`: o erro dura enquanto o teste manda, não depende da ordem.
+- **Da conserto-4, a rodada 53020552556** (commit `05d8d98b`, com `-f partida=3afc803d`): no programa de agora, 7.650 passaram, nenhum
+  falhou, 155 pulados; o porteiro e os botões (372 ações, 0 falhas) também passaram. O trabalho "Falha na partida" barrou por causa deste
+  teste ("passa na partida: não prova o conserto"); os outros 25 falharam na partida, como tinham de falhar. A causa está na seção "Por que
+  o teste às vezes aprovava o programa antigo".
+- **Da conserto-4, a prova da D-1197, `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`**, no PC, em cópias tiradas do git (`conserto/prova_d1197_no_pdf.txt`):
   - No programa de antes (`3afc803d`) falha: "no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1". No de agora, passa.
   - Com o aviso tirado, falha: "a página 1 saiu no PDF com o fundo e ficou sem o aviso (ou com mais de um): []".
   - Com a falha guardada como decisão já na primeira tentativa, falha com a mesma mensagem do programa de antes ("não foi tentado três
@@ -465,8 +484,10 @@ O programa, a janela, os cliques, o disco e o PDF são sempre os de verdade. De 
 - `tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio` e `tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada`:
   o detector de figuras, dentro do "Tirar o fundo", dá erro de propósito, sempre. prova de verdade: não foi feita no "Tirar o fundo"; a
   falta de memória de verdade foi provocada em outras oito ferramentas (o item de baixo), que passam pela mesma função.
-- `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha` e as outras provas do arquivo que usam `falhar`: a ferramenta
-  responde "faltou memória" sem ter faltado. prova de verdade: `conserto/memoria_de_verdade.py` limita a memória do próprio processo; em 8
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha`,
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_a_falha_que_passa_com_o_modelo` e as outras provas do arquivo que usam `falhar`: a ferramenta
+  responde "faltou memória" sem ter faltado. Nas duas primeiras, desde esta ordem, ela falha na primeira tentativa de cada trabalho que a
+  chama (`ErroEmCadaTrabalho`), e não só na primeira de todas. prova de verdade: `conserto/memoria_de_verdade.py` limita a memória do próprio processo; em 8
   ferramentas (Desentortar, Limpar a sujeira, Letras com a cor delas, Reduzir cores, Jeito do preto e branco, Igualar a luz, Tirar o
   chuvisco, Endireitar) ela falhou de verdade, e tentando de novo com memória a página saiu idêntica à certa. Nas outras, só a mentira.
 - `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez` e as outras provas da fila: a falta de memória e a "outra página na vez" são
@@ -479,14 +500,15 @@ O programa, a janela, os cliques, o disco e o PDF são sempre os de verdade. De 
   `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco`: o erro é fingido. prova de verdade: a mesma do item do
   `memoria_de_verdade.py`, acima.
 
-Também com erro de mentira, fora dos testes: `conserto/passos_com_erro.py`, `tempo_das_tentativas.py`, `livro_todo_com_erro.py`,
+Também com erro de mentira, fora dos testes: `conserto/ordem_ruim.py` (faz um trabalho esperar o outro, para provocar a ordem que enganava o
+teste), `conserto/passos_com_erro.py`, `tempo_das_tentativas.py`, `livro_todo_com_erro.py`,
 `fotos_dos_avisos.py` (as treze fotos de "O print que prova") e `pagina_que_nao_abre.py`. As quatro fotos cujo nome começa com "aviso" são montagem.
 
 ## Arquivos que vou mexer
 
 Nesta ordem:
 
-- `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py`
 - `relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.html`
@@ -505,15 +527,19 @@ Os das ordens anteriores estão em "Arquivos criados ou alterados".
    que falha para o PDF, com a página, o motivo e "tentar de novo".
 5. Faltou memória: a segunda e a terceira tentativas são feitas uma página de cada vez.
 6. Na conserto-3: os dois testes antigos do "Tirar o fundo" esperam as três tentativas e o aviso.
-7. Nesta ordem: uma prova nova cobra o mesmo no PDF pronto, com a falha numa página só. O programa não mudou.
+7. Na conserto-4: uma prova nova cobra o mesmo no PDF pronto, com a falha numa página só. O programa não mudou.
+8. Nesta ordem: a conferência "a falha que passa é tentada de novo sozinha" não depende mais de quem chega primeiro. A ferramenta falha na
+   primeira tentativa de **cada** trabalho que a chama; só sai certa a página de quem tenta de novo. Tudo o que ela cobrava continua. A
+   irmã dela, `test_d1188_a_falha_que_passa_com_o_modelo`, usa a mesma função e mudou junto. O programa e os outros testes não mudaram.
 
 ## Arquivos criados ou alterados
 
-Nesta ordem (desde `00181ab7`):
+Nesta ordem (desde `da893c10`):
 
-- `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`: novo, a prova.
-- `relatorios/motor-da-previa-parte3-2026-12-23/`: este arquivo, o relatório `conserto` e, em `conserto/`, a mensagem da prova
-  (`conserto/prova_d1197_no_pdf.txt`), o comando que a gerou (`conserto/dois_testes_do_fundo.sh`, que passou a aceitar outros testes) e o título de `conserto/rodada-final.txt`.
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py`: o jeito de pôr o erro que passa (`_o_trabalho`, `ErroEmCadaTrabalho` e
+  `falhar_em_cada_trabalho`), a função `_a_falha_que_passa` e os dois testes que a usam. Nenhuma outra prova do arquivo mudou.
+- `relatorios/motor-da-previa-parte3-2026-12-23/`: este arquivo, o relatório `conserto` e, em `conserto/`, três arquivos novos: a contagem
+  (`conserto/falha_que_passa.txt`), os comandos que a geraram (`conserto/falha_que_passa.sh`) e a ordem provocada (`conserto/ordem_ruim.py`).
 
 O conserto inteiro (desde `3afc803d`), feito nas ordens anteriores:
 
@@ -530,9 +556,13 @@ O conserto inteiro (desde `3afc803d`), feito nas ordens anteriores:
 | `ui/widgets/aviso_da_ferramenta.py` | novo: o aviso |
 | `tests/test_decisoes_d1188_ferramenta_que_falha.py`, `tests/test_motor_da_previa_parte3_conserto.py` | novos: as provas |
 | `tests/test_tirar_fundo_no_programa.py` | só os dois testes da D-1197 (conserto-3) |
+| `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py` | novo: a prova da D-1197 no PDF (conserto-4) |
 
 ## Como cumpri cada uma
 
+- D-1205 (acertar a conferência que às vezes não pega o defeito):
+  `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha` reprova o programa
+  antigo todas as vezes, em cada ferramenta, também com a ordem ruim provocada, e aprova o de agora todas as vezes (a tabela em "Testes").
 - D-1197 (o "Tirar o fundo" que falha: três tentativas, a página como veio, o aviso, nada guardado). No PDF:
   `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py::test_tem_que_barrar_d1197_no_pdf_o_tirar_o_fundo_que_falha_numa_pagina`
   (`conserto/prova_d1197_no_pdf.txt`). Na prévia: `tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio` e
@@ -553,7 +583,8 @@ O conserto inteiro (desde `3afc803d`), feito nas ordens anteriores:
 - D-1053 e D-065 (o que está pronto continua guardado): `tests/test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco`.
 - D-588, D-659, D-1080, D-1093, D-1122 e D-1123 (não mexer nas gravuras, nos filtros, nas Margens e na regra do "Tirar o fundo"): nenhuma
   conta mudou; a gravura estourada escolhida continua guardada (a mesma prova do D-065).
-- D-605 (o que já estava testado): dos testes antigos, só mudaram os dois do "Tirar o fundo", com o sim do Samuel (D-1197). Nenhum outro.
+- D-605 (o que já estava testado): dos testes que já existiam antes do conserto, só mudaram os dois do "Tirar o fundo", com o sim do Samuel (D-1197). Nesta
+  ordem mudou uma prova do próprio conserto, com o sim dele (D-1205), sem cobrar menos.
 - D-767 (de verdade): a falta de memória de verdade foi provocada só no meu processo; o que é de mentira está dito na lista.
 
 ## Caminho e função
@@ -577,8 +608,8 @@ A prova que cobra o mesmo em todos os caminhos: `tests/test_decisoes_d1188_ferra
 ## Máquina ou olho
 
 - **Máquina:** os testes, o PDF ponto por ponto, os tempos e a medida da falta de memória.
-- **Olho:** as fotos citadas aqui e no relatório, abertas uma por uma na conserto-3; nesta, as que a entrega cita foram
-  abertas de novo: as treze de "O print que prova", as sete de
+- **Olho:** as fotos citadas aqui e no relatório, abertas uma por uma na conserto-3; nesta ordem, as que a entrega cita foram
+  abertas de novo, nesta cópia: as treze de "O print que prova", as sete de
   `conserto/pdf/`, `conserto/aviso-resumo.png`, `conserto/aviso-hoje.png`,
   `conserto/aviso-opcao-1.png`, `conserto/aviso-opcao-2.png` e `conserto/pergunta-erro-de-outra-ferramenta.png`. Mostram o que está escrito. O Samuel
   viu a montagem do aviso (30/12), e ainda não o aviso funcionando no programa.
@@ -624,17 +655,22 @@ mas pode haver um atraso pequeno. No PC, o Boécio inteiro, quatro vezes de cada
 - **O que se perde com a mudança dos dois testes (o Samuel sabe, D-1197):** nenhum teste cobre mais que a decisão "fica como veio", sem erro
   nenhum, é guardada (`core/pipeline._DECISOES_DO_FUNDO`). Se um dia ela deixar de ser guardada, o programa refaz a conta a cada prévia, e
   nenhum teste avisa.
-- **A prova "a falha que passa é tentada de novo sozinha" (D-1188) às vezes passa no programa de antes, com alguma ferramenta** (a rodada
-  53020552556). Enquanto não for acertada, ela não garante sempre que o defeito seria pego nessa ferramenta.
+- **O teste acertado:** nas outras ferramentas, fora o "Cortar seguindo o conteúdo", a ordem que enganava o teste de antes só apareceu
+  provocada: sem provocar, o teste de antes reprovou o programa antigo 10 de 10 vezes em 13 delas (o filtro inteiro, nessa condição, não contei). O registro da rodada 53020552556 não diz qual ferramenta passou lá; que foi o "Cortar seguindo o
+  conteúdo" é o mais provável, não provado.
+- **No caso "o filtro inteiro", o teste reprova o programa antigo por demora:** a página nunca chega, e ele espera 240 s ("não chegou a
+  tempo: a página com a ferramenta"). É o defeito mesmo (a bolinha girando sem fim), mas a mensagem fala de tempo, não da nova tentativa.
+- Para saber de quem é cada chamada, o teste olha qual trabalho está rodando, pelo Python. Se um dia o programa mudar o jeito de rodar os
+  trabalhos por trás, essa parte do teste tem de ser olhada de novo.
 - O primeiro dos dois testes não pega, sozinho, uma falha guardada só depois das três tentativas; o segundo pega.
-- A prova nova usa um livro de duas páginas montado na hora, com o modelo de figuras de mentira, e não um livro do acervo: provocar a falha
+- A prova da D-1197 no PDF usa um livro de duas páginas montado na hora, com o modelo de figuras de mentira, e não um livro do acervo: provocar a falha
   numa página só de um livro de verdade também seria fingido. Ela não olha a tela nem o "Ficou pronto!" (as provas da D-1188 olham).
 - O defeito 1 (a figurinha com a margem velha) foi provado com teste. No defeito 2, as linhas "lido" da lista (b) foram só lidas no código.
 - A cópia do livro custa uns 15 ms no fio da tela a cada desenho que começa, num livro de 907 páginas (pior 35); antes era quase zero.
   Não medi no notebook do Kaique. O filtro do GitHub diz "igual", com o Preto e branco 1,4% mais lento nos três pares, abaixo do que ele
   consegue acusar.
-- Em 31/12, no meio desta ordem, o disco D: deixou de abrir para as minhas ferramentas por um tempo e voltou sozinho. Não sei a causa. As
-  mudanças estavam inteiras, e a prova nova foi rodada de novo depois disso: passou.
+- Em 31/12, no meio da conserto-4, o disco D: deixou de abrir para as minhas ferramentas por um tempo e voltou sozinho. Não sei a causa. As
+  mudanças estavam inteiras, e a prova da D-1197 foi rodada de novo depois disso: passou.
 - Numa das quatro rodadas do Boécio com o código de agora, 87 páginas prontas ficaram no disco, em vez de 102, sem erro nenhum. Causa
   provável, não provada: a fila de gravação cheia (`core/paginas_guardadas.py`, igual à de antes). O PDF saiu igual.
 - O teste antigo que falhou uma vez no item 3 (acima).
@@ -691,7 +727,7 @@ Continua aberto, para a Lista de bugs:
   tela logo depois de escolher o filtro pode ter uns pontos diferentes do PDF.
 - **31/12/2026, antigo, não consertado (`relatorio.py` está fora do "Pode mexer"):** quando uma tabela de um relatório começa no pé de uma
   folha do PDF, o resto dela e o texto seguinte somem do PDF, sem aviso (o `.md` e o `.html` saem inteiros). Aconteceu com o `conserto.pdf`
-  desta ordem: sumiram quase duas seções. Aqui mudei a seção nova de lugar, a tabela deixou de cair no pé da folha, e conferi que todas as
+  da conserto-4: sumiram quase duas seções. Aqui mudei a seção nova de lugar, a tabela deixou de cair no pé da folha, e conferi que todas as
   linhas do `.md` estão no PDF. Outros relatórios antigos podem estar cortados; não olhei.
 
 Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
@@ -713,31 +749,22 @@ para, depois das 3 tentativas, diz a página e o motivo, e mostra o "tentar de n
 "Você aprova que as duas conferências passem a esperar as três tentativas e o aviso?" (terceira parada, os dois testes antigos do "Tirar o
 fundo"). Resposta, 31/12/2026 (D-1197): "ok". Ele sabia que o programa não muda e o que se perde (nas Ressalvas).
 
+"Posso acertar uma conferência automática que às vezes não pega o defeito?" (quarta parada, commit `da893c10`). Resposta, 31/12/2026, no
+chat da gerente (D-1205): "sim, pode abrir o agente para acertar o teste do motor". O programa e os outros testes não mudam.
+
 As 3 tentativas, os tempos e as quatro frases foram mostrados na mesma pergunta, sem reparo dele: valem como estão. A folha que falha no
 Automático: resposta da gerente, pela D-1188: só ela fica como estava, com o aviso; as outras seguem.
 
 ## Perguntas para o Samuel
 
-**1. Posso acertar uma conferência automática que às vezes não pega o defeito?**
-
-- **Do que se trata:** uma das conferências do conserto da prévia. Ela faz uma ferramenta falhar uma vez numa página e cobra que o programa
-  tente de novo sozinho e a página saia certa. Não é uma tela; o Kaique não vê nada disso.
-- **O que aconteceu:** no programa de agora, ela e todas as outras passaram. Mas toda conferência de conserto também roda no programa de
-  antes, e ali tem de falhar, para provar que pega o defeito. Desta vez, com uma das ferramentas, ela passou também no de antes. Na rodada
-  anterior, com tudo igual, tinha falhado como devia.
-- **É defeito do programa?** Nada mostra isso. O defeito está na conferência, que depende de qual desenho da página chega primeiro. A causa
-  é provável, ainda não provada.
-- **O que você escolhe:** o que fazer com essa conferência. Nas duas opções, nada muda no programa nem no PDF.
-  - **Opção 1 (sugestão): acertar a conferência**, para ela pegar o defeito todas as vezes, e rodar tudo de novo. O conserto demora mais um
-    pouco para ir ao outro agente que confere.
-  - **Opção 2: só rodar tudo de novo, sem mexer nela.** Se passar, o conserto segue. Ela pode falhar outra vez, sem aviso, numa rodada futura.
-  - **Só comentário.**
-- **Situação:** parado, esperando a resposta.
+Nenhuma.
 
 ## Decisões procuradas antes de cada pergunta
 
-- Pergunta 1: D-1197 aprovou mudar só os dois testes do "Tirar o fundo". D-605 e a ordem de agora: os testes que já existem não mudam.
-  D-1007: o teste do conserto tem de falhar no programa de antes. Nenhuma responde o que fazer quando ele falha lá só às vezes.
+Nenhuma pergunta nova nesta ordem. Das perguntas de antes, já respondidas:
+
+- A da conferência que às vezes não pega o defeito: D-1197 aprovou mudar só os dois testes do "Tirar o fundo"; D-605 manda não mudar o que já
+  está testado; D-1007 manda o teste do conserto falhar no programa de antes. Nenhuma respondia. Ficou respondida na D-1205.
 - D-1188: manda ter o aviso, o porquê e o botão. O lugar não está dito; o limite de tentativas e os textos estão anotados como sugestão
   da gerente.
 - D-591: a frase de falta de memória ao processar. Usei o mesmo começo na frase daqui.
@@ -752,5 +779,7 @@ item 6 `bef21ffb`, `9a411809`, `2452b7cb` e `ea0e137c`.
 
 Ordem conserto-3: item 1 `a2219f6c`; itens 2 e 3 (só o relatório) `7dc35ffe`, `3ca36b93` e `00181ab7`.
 
-Esta ordem: os itens 2 e 3 só mudam o relatório. O item 1: `61a2ee83` (a prova) e `44f007c9` (só a explicação das
-funções dela; é o último commit que muda alguma coisa fora do relatório).
+Ordem conserto-4: item 1 `61a2ee83` e `44f007c9`; item 2 `05d8d98b`; item 3 (a parada) `da893c10`.
+
+Esta ordem: item 1 `9d4bd9c1` (a causa); item 2 `341aa19e` (o teste; é o último commit que muda alguma coisa fora do relatório). Os itens 3 e 4
+só mudam o relatório.

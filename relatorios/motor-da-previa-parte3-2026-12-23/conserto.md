@@ -4,8 +4,8 @@
 São os dois defeitos que a conferência da prévia achou em 26/12.
 
 **Situação.** O conserto está pronto. Ele ainda não está na versão de teste: falta a conferência de outro agente, e só depois dela ele é
-juntado. Desde a última versão deste relatório o programa não mudou; entrou só uma conferência automática a mais, a do "Tirar o fundo"
-que falha numa página na hora do PDF (explicada abaixo).
+juntado. Desde a última versão deste relatório o programa não mudou. Foi acertada só uma conferência automática, a que às vezes aprovava o
+programa antigo (explicada abaixo).
 
 ## O que muda para quem usa
 
@@ -57,9 +57,10 @@ Nas fotos, a falta de memória foi fingida, para a foto poder ser tirada; o rest
   guarda a página com erro. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.
 - **Falta de memória de verdade**, provocada só no programa de prova: oito ferramentas falharam mesmo e, com memória de novo, a página
   saiu idêntica à certa.
-- **Todos os testes, no GitHub** (rodada 53008152829, antes da conferência nova): 7.649 passaram e nenhum falhou. Outros 155 foram
-  pulados, como em toda rodada. Os 372 cliques em botões também passaram. Os testes rodam todos de novo, com a conferência nova, depois
-  deste relatório pronto; o número e o resultado dessa rodada ficam na entrega do agente.
+- **Todos os testes, no GitHub** (rodada 53020552556, antes do acerto): no programa de agora, 7.650 passaram e nenhum falhou. Outros 155
+  foram pulados, como em toda rodada. Os 372 cliques em botões também passaram. O que barrou essa rodada foi a conferência que às vezes
+  aprovava o programa antigo. Os testes rodam todos de novo, com ela acertada, depois deste relatório pronto; o número e o resultado
+  dessa rodada ficam na entrega do agente.
 - **No seu computador:** os 65 arquivos de teste das telas ao redor, um por vez. Só falhavam os dois testes do "Tirar o fundo" explicados
   abaixo; depois de mudados, passam.
 
@@ -110,6 +111,31 @@ o livro" e o Preto e branco demoraram um pouco mais nas três vezes. Se há um a
 - Quando uma ferramenta falha as três vezes, o aviso leva de 1 a 21 segundos para aparecer, conforme a ferramenta. Com muitas páginas
   sem memória ao mesmo tempo, pode levar até 2 minutos.
 - Num livro de 907 páginas, cada página que começa a ser feita custa uns 15 milésimos de segundo a mais.
+
+## A conferência que às vezes aprovava o programa antigo
+
+**O que ela faz.** Põe uma ferramenta para falhar na primeira tentativa, numa página, e cobra que o programa tente de novo sozinho e a
+página saia certa, igual à do PDF, sem aviso. Ela roda uma vez para cada um de 15 casos de ferramenta. Toda conferência de conserto roda também no
+programa antigo, e ali tem de reprovar.
+
+**O que acontecia.** No "Cortar seguindo o conteúdo", ela reprovava o programa antigo só às vezes: aqui no computador, 4 vezes em 10.
+
+**Por quê.** Nessa ferramenta, a página 1 é medida duas vezes, quase ao mesmo tempo: uma para desenhar a página, outra para saber o tamanho do
+livro. A conferência fazia falhar só a primeira das duas. Se a segunda terminava depois, a medida certa ficava no lugar da errada, e a página
+saía certa por sorte, sem o programa ter tentado de novo.
+
+**O que mudou.** Agora a ferramenta falha na primeira tentativa de cada um que a chama. Só sai certa a página de quem tenta de novo, que é o
+que você pediu. A conferência continua cobrando tudo o que cobrava: a bolinha, a nova tentativa, nenhum aviso, nada no "Para revisar" e a
+página igual à do PDF.
+
+**A prova.** Repeti a conferência dez vezes em cada caso, e depois mais dez forçando a ordem que antes a enganava:
+
+- **Programa antigo:** reprovado 10 de 10 vezes, em cada um dos 15 casos, nas duas ordens. No "Cortar seguindo o conteúdo", também com as
+  duas medidas ao mesmo tempo, a ordem que antes a enganava todas as vezes.
+- **Programa de agora:** aprovado 10 de 10 vezes, nos mesmos casos e ordens.
+
+O programa não mudou. Mudou junto só a conferência irmã, que cobra o mesmo nas outras três ferramentas e usa a mesma parte: ela passa no
+programa de agora.
 
 ## A conferência nova: o "Tirar o fundo" que falha numa página, no PDF
 
