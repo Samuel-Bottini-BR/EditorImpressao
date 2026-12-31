@@ -1,0 +1,113 @@
+# ONDE PAREI — revisão de "O homem perante o infinito" (30/12/2026)
+
+Ordem: `relatorios/revisao-homem-infinito-2026-12-26/ORDEM.md` (lida inteira na pasta principal). Cópia:
+`.claude/worktrees/revisao-homem-infinito`, ramo `revisao-homem-infinito-2026-12-26`, partida `54745add`. Começo 30/12/2026 23:27.
+Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\hi\`
+(cópias dos dois PDFs, folhas de contato, uma imagem por página em `l\`, os CSV das medidas).
+
+## Recibo do que li
+
+Inteiros: a ordem; a skill de revisar livros (versão 3); `pesquisador.md`; o CLAUDE.md; `memoria/INDICE.md`; a ordem da edição (23/12); a ordem
+e o `erros.md` da conferência dos três livros; as skills editar-livros, conferir-testes-visuais, perguntar-ao-samuel, sem-gambiarra e
+ordem-de-servico; o `erros.md` e as notas dos revisores anteriores (O problema social, Noologia geral, Filosofia da crise, Oratória, Temas sociais,
+Sabedoria, Aristóteles, Filosofia Concreta 2). **Não li inteiros:** ESTADO-ATUAL, PLANO-DEFINITIVO e DECISOES (o Livro); as decisões abaixo vieram
+copiadas da ordem.
+
+## Situação
+
+ANDANDO. Olhadas as páginas 1 a 50 de 249; nenhum erro da edição até aqui. Próxima: 51.
+
+## Plano (copiado da ordem)
+
+1. [andando] Olhar as 249 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do
+   original que é do livro ficou de fora. Commit a cada 50 páginas.
+2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [ ] O relatório `erros` (três formatos), a comparação com o que o agente da edição disse, e este ONDE-PAREI com o
+   formulário da entrega.
+
+## Arquivos que vou mexer
+
+- `relatorios/revisao-homem-infinito-2026-12-26/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-homem-infinito-2026-12-26/ONDE-PAREI.md`
+- `relatorios/revisao-homem-infinito-2026-12-26/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-homem-infinito-2026-12-26/prints/`
+- `relatorios/revisao-homem-infinito-2026-12-26/programas/`
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1178: "sim a todas as 4 perguntas" (uma delas: o revisor deste livro)
+- D-1169: "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto)
+- D-1151: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no
+  aplicativo e se achou algum problema no app, todo aquele esquema."
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores
+  começarem anotar as coisas como fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar
+  livros, o mesmo esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes
+  faltando." / "o livro acaba ali mesmo?"
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um
+  revisor por livro (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## As páginas, uma linha cada
+
+Página do PDF e, entre parênteses, o número impresso (sempre 4 a mais que a página do PDF). "Do scan" = está igual no original.
+"Falhada, do scan" = pedaços das letras já faltavam na cópia. Em muitas páginas há um ou dois pontinhos nas margens, já no
+scan; não conto.
+
+- 1 (5) folha de rosto: certa; risco preto em pé ao lado do nome do autor e risquinhos no pé, do scan
+- 2 (6) edições, advertência e direitos: certa; a linha "Todos os direitos reservados" e o fio estão inteiros
+- 3 (7) obras do autor: certa; travessões das últimas linhas falhados, do scan
+- 4 (8) a sair e traduções: certa
+- 5 (9) índice: certa; fim de algumas palavras falhado, do scan
+- 6 (10) fim do índice: certa; começo de linhas falhado, do scan
+- 7 (11) abertura, Tema I artigo 1: certa; começo das últimas linhas falhado, do scan
+- 8 (12): certa
+- 9 (13) curta: certa, cabeçalho na altura das outras
+- 10 (14) abertura, artigo 2: certa; risquinho na margem, do scan
+- 11 (15): certa
+- 12 (16): certa
+- 13 (17) com nota: certa; começo de linhas falhado, do scan
+- 14 (18): certa
+- 15 (19) quase cheia: certa; começo de linhas falhado, do scan
+- 16 (20) em branco: certa, do tamanho das outras
+- 17 (21) abertura, artigo 3: certa; começo de linhas falhado, do scan
+- 18 (22) com nota: certa
+- 19 (23) com nota: certa; nota um pouco falhada, do scan
+- 20 (24) com nota: certa; fim de linhas levemente falhado, do scan
+- 21 (25): certa; começo das últimas linhas falhado, do scan
+- 22 (26): certa
+- 23 (27): certa; começo das últimas linhas falhado, do scan
+- 24 (28): certa
+- 25 (29): certa; começo das últimas linhas falhado, do scan
+- 26 (30) curta: certa
+- 27 (31) abertura, artigo 4: certa
+- 28 (32): certa
+- 29 (33) curta: certa; pontinho ao lado do cabeçalho, do scan
+- 30 (34) abertura, Tema II artigo 1: certa
+- 31 (35) com notas: certa; começo das linhas da nota falhado, do scan
+- 32 (36): certa; pontinhos sobre "sociedade", do scan
+- 33 (37) abertura, artigo 2, com nota: certa; nota falhada, do scan
+- 34 (38) com nota: certa
+- 35 (39): certa
+- 36 (40) com nota: certa
+- 37 (41): certa
+- 38 (42) abertura, artigo 3, torta no scan: certa, endireitada
+- 39 (43): certa; começo das últimas linhas falhado, do scan
+- 40 (44): certa
+- 41 (45) torta no scan: certa, endireitada
+- 42 (46) com nota, torta no scan: certa, endireitada
+- 43 (47): certa; começo das últimas linhas falhado, do scan
+- 44 (48) torta no scan: certa, endireitada
+- 45 (49): certa; começo de linhas falhado, do scan
+- 46 (50) curta com nota no pé, torta no scan: certa, endireitada; a nota está inteira
+- 47 (51) abertura, Tema III artigo 1, com nota: certa; nota falhada, do scan
+- 48 (52) com nota: certa; nota falhada, do scan
+- 49 (53) torta no scan: certa, endireitada
+- 50 (54) torta no scan: certa, endireitada
