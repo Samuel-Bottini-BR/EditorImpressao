@@ -918,7 +918,8 @@ e saíram iguais no PDF nas que conferi em par. Prova (print): `prints/legibilid
 
 **Continuação 5 (31/12):**
 
-Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3 pulados). Rodada do GitHub no ramo `edicao-livros-continuacao5-2026-12-31`: **53031006622** (ponta `4d30ee05`; depois dela só mudou texto): ainda rodando.
+Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3 pulados). Rodada do GitHub no ramo `edicao-livros-continuacao5-2026-12-31`: **53031006622** (ponta `4d30ee05`; depois dela só mudou texto): **passou na 2ª tentativa.** Na 1ª caiu só a parte 2, no
+teste instável já conhecido `test_caixinha_do_dividir_nao_volta.py` (o Qt fechou com 0xC0000409, sem dizer o motivo); repeti só essa parte e passou.
 
 
 **Continuação 4 (30 e 31/12):**
@@ -1111,7 +1112,8 @@ Bugs, para a Lista de bugs (31/12), todos no diário com livro, página e clique
 3. "Achar a página dentro da borda preta" em "cortar fora" come o começo ou o fim das linhas na lombada com sombra cinza (Ontologia, mais de 60 páginas, `prints/defeito-borda-preta-come-fim-da-linha.png`; Pitágoras, `prints/pitagoras-corte-come-linhas.png`).
 4. O Dividir pôs a linha no meio do texto nas folhas 34 e 43 do Convite, só com "Lombada incerta" (`prints/convite-divisao-errada.png`).
 5. Folha que declara um tamanho maior com os mesmos pontos aumenta o livro inteiro nas "Margens iguais" (Pitágoras, 7 folhas; sem print).
-6. O programa fechou sozinho uma vez, ao desligar o corte no Automático logo depois de um PDF (História da cultura III, 31/12, 9:55; `Qt6Core.dll`, código c0000409; sem print, não repetiu).
+6. O programa fechou sozinho uma vez, ao desligar o corte no Automático logo depois de um PDF (História da cultura III, 31/12, 9:55; `Qt6Core.dll`, código c0000409; sem print, não repetiu). O código é o mesmo com que o teste instável `test_caixinha_do_dividir_nao_volta.py` cai no GitHub: pode ser a
+   mesma falha; não investiguei.
 7. O "Jeito do preto e branco" não faz nada em página sem marcação de letra, sem aviso (Ontologia; sem print: as duas imagens saem iguais).
 8. Rodar o Automático só com "Cortar" desliga as "Margens iguais" (Ontologia; sem print; não sei se é o esperado).
 9. Já conhecidos, vistos de novo: a metade tirada volta depois do Automático; a página "Deixar em branco" não é cortada e aumenta a folha do livro inteiro; a lista "Antes de processar" cresce conforme as páginas são vistas.
