@@ -15,7 +15,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Em andamento: item 1, olhadas 200 de 264.
+Em andamento: item 1, olhadas 250 de 264.
 
 ## Plano (copiado da ordem)
 
@@ -60,7 +60,7 @@ Nada muda no programa nem no PDF: só leio. (O que o Kaique tem na mão ao impri
 
 ## As páginas, uma linha cada
 
-Olhadas 200 de 264, cada uma ao lado do original.
+Olhadas 250 de 264, cada uma ao lado do original.
 
 - 1: certa; folha de rosto; o nome do autor não está no scan: a folha já foi fotografada com o título encostado na beirada; título e "2.ª EDIÇÃO" inteiros
 - 2 (impressa 6): certa; verso do rosto; número de biblioteca escrito à mão no branco da esquerda, não cobre texto; ciscos do scan
@@ -262,3 +262,53 @@ Olhadas 200 de 264, cada uma ao lado do original.
 - 198 (impressa 202): certa; folha torta no scan, endireitada; ciscos, já no scan
 - 199 (impressa 203): certa; "para", "o verde", "como", "maçã" e "Posso" falhados, já no scan
 - 200 (impressa 204): certa; "1921", "que" e "pode" falhados e ciscos, já no scan
+- 201 (impressa 205): certa; folha torta no scan, endireitada; "não mudava" e "imutável" falhados, já no scan
+- 202 (impressa 206): certa; uma linha impressa de cabeça para baixo: "numa seitas, com raríssimas exceções, a idéia da imobilidade.", erro da gráfica, igual no scan; as duas notas do pé estão inteiras
+- 203 (impressa 207): certa; folha torta no scan, endireitada; "uma" (duas vezes), "ser", "movimento" e "escamotear" falhados, já no scan
+- 204 (impressa 208): certa; folha torta no scan, endireitada; "são", "antagonistas" e "que" falhados, já no scan
+- 205 (impressa 209): certa; uma pinta do scanner à direita foi guardada como se fosse texto, e o texto foi para o lado da dobra; ciscos, já no scan; texto 7 mm mais para a esquerda que nas outras
+- 206 (impressa 210): certa; folha torta no scan, endireitada; letra fraca no fim das linhas, já no scan
+- 207 (impressa 211): certa; "fundamento", "dar" e "efeitos" falhados, já no scan
+- 208 (impressa 212): certa; "fenômenos", "visão", "contingente" e "determinado" falhados, já no scan
+- 209 (impressa 213): certa; folha torta no scan, endireitada; "dizemos" fraco, já no scan
+- 210 (impressa 214): certa; folha torta no scan, endireitada; risquinho encostado no número "214" e ciscos no começo das linhas, já no scan
+- 211 (impressa 215): certa; "infinitamente", "tôda", "decisivamente" e "antagonismo" falhados, já no scan
+- 212 (impressa 216): certa; folha torta no scan, endireitada; "espaço" e "foram" falhados, já no scan; o quadro está inteiro
+- 213 (impressa 217): certa; "xima" e "afectividade" falhados, já no scan
+- 214 (impressa 218): certa; risquinho em "inten-", já no scan
+- 215 (impressa 219): certa; folha torta no scan, endireitada; "elementos", "complexionam", "na" e "compreender" falhados, já no scan; texto 10 mm mais alto que nas outras
+- 216 (impressa 220): certa; "dinamismo", "os", "análise" e "aceita" falhados, já no scan
+- 217 (impressa 221): certa; mancha preta grande cobre a palavra curta depois de "bem" ("bem o mostra a ciência"), já no scan, igual no PDF
+- 218 (impressa 222): certa; "se", "ordem" e "vai" falhados, já no scan; a mancha da dobra saiu no corte
+- 219 (impressa 223): certa; folha torta no scan, endireitada; "inorgânico", "intensidade", "orgânico" e "heterogêneo" falhados, já no scan
+- 220 (impressa 224): certa; mancha preta cobre a palavra "mas" ("os iguais, mas êsse mesmo acto"), já no scan, igual no PDF
+- 221 (impressa 225): certa; a última linha do parágrafo "que repetissem os sons pelo espaço?" partida, já no scan; "significação" falhado
+- 222 (impressa 226): certa; letra fraca no fim das linhas, já no scan
+- 223 (impressa 227): certa; mancha preta depois de "desejar", já no scan, igual no PDF; "escolha", "predileção", "facto" e "transforma" falhados
+- 224 (impressa 228): certa; mancha preta cobre o hífen de "supra-racionalismo", já no scan, igual no PDF; "individual" e "ordens" falhados
+- 225 (impressa 229): certa; "vemos" falhado e ciscos, já no scan
+- 226 (impressa 230): certa; "de" falhado na última linha, já no scan
+- 227 (impressa 231): certa; "exista", "Históricamente", "actualizamos" e "FILOSOFIA" falhados, já no scan
+- 228 (impressa 232): certa; "liberdade", "actualizamos", "no" e "aspectos" falhados, já no scan
+- 229 (impressa 233): certa; "acontecimento" falhado, já no scan
+- 230 (impressa 234): certa; ciscos sob o título, já no scan; texto 7 mm mais alto que nas outras
+- 231 (impressa 235): certa; "a história", "nos períodos", "Compor", "complexas" e "predomina" falhados, já no scan
+- 232 (impressa 236): certa; "processos", "progresso", "dominando" e "Quanto" falhados, já no scan
+- 233 (impressa 237): certa; "cósmica" com mancha e "Mas" falhado, já no scan
+- 234 (impressa 238): certa; manchinha no fim de "princípio", já no scan
+- 235 (impressa 239): certa; "fundados", "ciência" e "que" falhados, já no scan
+- 236 (impressa 240): certa; "modificações", "filosòficamente", "Mas" e "não" falhados, já no scan
+- 237 (impressa 241): certa; "fundam-se" falhado e ciscos, já no scan
+- 238 (impressa 242): certa; letra fraca no fim das linhas, já no scan
+- 239 (impressa 243): certa; "êle", "Esta", "teóricos", "dialectismo" e "homogênea" falhados, já no scan
+- 240 (impressa 244): certa; "de", "que", "impõe" e "realidade" falhados, já no scan
+- 241 (impressa 245): certa; ciscos no começo das linhas, já no scan
+- 242 (impressa 246): certa; ciscos no começo das linhas e em "verdade", já no scan
+- 243 (impressa 247): certa; "destruidor", "Podemos", "possibilidade", "essas" e "Não" falhados, já no scan
+- 244 (impressa 248): certa; "antinômico", "absoluta", "de" e "outras" falhados e pontinhos no branco, já no scan; texto 8 mm mais alto que nas outras
+- 245 (impressa 249): certa; "outros" falhado e ciscos, já no scan; texto 12 mm mais alto que nas outras
+- 246 (impressa 250): certa; letra falhada em "é", já no scan
+- 247 (impressa 251): certa; mancha preta entre "inteligência," e "parte", já no scan, igual no PDF; não cobre letra inteira; "têm" falhado
+- 248 (impressa 252): certa; "luta", "da", "fenômeno", "activo" e "diferenciá-lo" falhados, já no scan
+- 249 (impressa 253): certa; cisco antes de "que é o da incitação", já no scan
+- 250 (impressa 254): certa; risquinho sobre "segue" e letra fraca no fim das linhas, já no scan
