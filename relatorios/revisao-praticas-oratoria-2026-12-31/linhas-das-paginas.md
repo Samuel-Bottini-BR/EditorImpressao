@@ -108,3 +108,43 @@
 108 (110) | certa; pontinho do scan no alto
 109 (111) | certa
 110 (112) | certa; pontinho do scan no alto
+111 (113) | certa; letra e número falhados no scan
+112 (114) | certa; pontinhos do scan
+113 (115) | certa
+114 (116) | texto inteiro; número, cabeçalho e primeiras linhas falhados no scan
+115 (117) | texto inteiro; primeiras e últimas linhas falhadas no scan
+116 (118) | certa; pontinhos do scan
+117 (119) | certa; fim das linhas torto no scan (dobra da folha)
+118 (120) | certa; letra do pé falhada no scan; pontinho no alto
+119 (121) | certa; letra do pé falhada no scan
+120 (122) | certa; pontinho do scan no alto e risquinho ao lado do título
+121 (123) | certa; letra do meio falhada no scan
+122 (124) | certa; endireitada; últimas linhas falhadas no scan
+123 (125) | certa; letra fraca do scan
+124 (126) | certa; exemplos com espaços de propósito; "ti(ra)nia" separado é do livro
+125 (127) | certa; letra fraca do scan
+126 (128) | certa; letra fraca do scan
+127 (129) | texto inteiro; letra e número falhados no scan; endireitada
+128 (130) | certa; pontinho do scan no alto
+129 (131) | certa; tracinho de menos de 1 mm no alto à direita, do scan
+130 (132) | texto inteiro; letra muito falhada no scan; endireitada
+131 (133) | certa; letra e pontinhos do scan
+132 (134) | certa; endireitada; pontinhos do scan
+133 (135) | página curta, certa
+134 (136) | em branco, certa
+135 (137) | abertura "A Eloqüência Judiciária", texto inteiro; sobe cerca de 4 mm; letra falhada no scan
+136 (138) | certa; pontinho do scan no alto
+137 (139) | certa
+138 (140) | página curta, certa no lugar; endireitada; letra falhada e pontinhos soltos do scan
+139 (141) | abertura "A Oratória e a Política", certa e na altura das outras; letra falhada no scan
+140 (142) | certa; pontinhos do scan
+141 (143) | certa; endireitada
+142 (144) | texto inteiro; letra muito falhada no scan (não estava na lista de quem editou)
+143 (145) | certa
+144 (146) | certa; pontinho do scan no alto
+145 (147) | página curta, certa; endireitada
+146 (148) | em branco, certa
+147 (149) | abertura "Da Conversação", texto inteiro; sobe cerca de 5 mm
+148 (150) | certa; pontinho do scan no alto
+149 (151) | certa; endireitada
+150 (152) | certa; endireitada
