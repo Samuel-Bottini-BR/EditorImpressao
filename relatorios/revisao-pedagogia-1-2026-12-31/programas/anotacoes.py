@@ -49,3 +49,11 @@ N.update({134: f"'um', 'dilatado' e 'restringidos' falhados e pontinhos embaixo,
 N.update({145: f"'almofadas' e 'esquecer' falhados, {F}", 146: "em cinza", 147: f"fotografia (baixo-relevo medieval): inteira, em tons de cinza, reta; a legenda se lê, com letras falhadas {F}; pontinhos em volta",
  148: "fotografia (Freud): inteira, em tons de cinza, reta; a legenda se lê", 152: f"traço embaixo do travessão do 148, {F}; 'CRNANÇA' é erro de impressão do livro",
  153: f"fim de 'CRIPTOESTESIA' falhado, {F}", 156: "o número fica mais longe do texto, como no livro"})
+N.update({157: "abertura da letra D, cortada à mão, inteira e na altura certa", 158: "em cinza", 160: f"em cinza; 'auto-suficiência' e 'formação' falhados, {F}", 161: f"'de valôres' falhado, {F}",
+ 162: f"em cinza; pinta depois de 'instru-', {F}", 164: f"{LUZ}: fim de cinco linhas (saber assim, dar-lhes as regras para serem, natureza, poderão, Naturalmente)",
+ 165: f"risquinhos em cima de 'sante, de uma', {F}", 168: f"tracinho ao lado do número, {F}"})
+N.update({169: f"pinta ao lado do número, {F}", 172: "em cinza", 173: f"a lista pula o 3.º: é erro de impressão do livro; pinta na margem, {F}", 174: f"em cinza; pinta depois de 'deve', {F}",
+ 175: f"risquinhos em 'maioria das dificuldades', {F}", 176: "em cinza", 178: "em cinza", 179: f"'governamentais' falhado, {F}",
+ 180: f"{LUZ}: fim de cinco linhas (educada na me-, independentemente de tôda, econômica ou social, alguns mais que a); é a pior das que ficaram em preto e branco"})
+N.update({183: f"risco de lápis em cima de 'dietética' e de 'um', {F}, onde é cinza claro; no PDF ficou preto (cortada à mão, nada faltou)", 185: f"pontinhos na margem, {F}", 186: f"'ração' falhado, {F}; cortada à mão, nada faltou",
+ 187: f"pinta depois de 'definido', {F}", 188: "cortada à mão, nada faltou", 190: f"{LUZ}, pouco: 'Divórcio', 'as', 'dentes', 'dar,' com a letra roída", 192: "em cinza"})
