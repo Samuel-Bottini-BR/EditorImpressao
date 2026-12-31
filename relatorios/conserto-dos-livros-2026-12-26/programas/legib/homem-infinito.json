@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "homem-infinito-1",
+  "livro": "O homem perante o infinito",
+  "oque": "esquema",
+  "orig": "livros/homem-infinito.pdf",
+  "pag_orig": 60,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/homem-infinito-conteudo4.pdf",
+  "pag_final": 118,
+  "onde_orig": "folha 60, à esquerda",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.49,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "homem-infinito-2",
+  "livro": "O homem perante o infinito",
+  "oque": "texto comum",
+  "orig": "livros/homem-infinito.pdf",
+  "pag_orig": 80,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/homem-infinito-conteudo4.pdf",
+  "pag_final": 159,
+  "onde_orig": "folha 80, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "homem-infinito-3",
+  "livro": "O homem perante o infinito",
+  "oque": "texto torcido no xerox",
+  "orig": "livros/homem-infinito.pdf",
+  "pag_orig": 108,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/homem-infinito-conteudo4.pdf",
+  "pag_final": 215,
+  "onde_orig": "folha 108, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]

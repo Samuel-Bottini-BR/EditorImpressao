@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/legibilidade-metodos-logicos-1-2.png",
+ "altura": 560,
+ "titulo": "Métodos lógicos e dialécticos I — nota de rodapé",
+ "linha": "Página 13 do PDF final (no PDF do livro: folha 7, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.86). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\metodos-logicos-1.pdf",
+   "pagina": 7,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1.0,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\metodos-logicos-1-conteudo2.pdf",
+   "pagina": 13,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\metodos-logicos-1.pdf",
+   "pagina": 7,
+   "dpi": 300,
+   "recorte": [
+    0.525,
+    0.6,
+    0.975,
+    0.98
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\metodos-logicos-1-conteudo2.pdf",
+   "pagina": 13,
+   "dpi": 300,
+   "recorte": [
+    0.06458844912389029,
+    0.5976514832359127,
+    0.9341429045694347,
+    0.9812448638505699
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

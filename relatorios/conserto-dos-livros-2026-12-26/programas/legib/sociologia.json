@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "sociologia-1",
+  "livro": "Sociologia fundamental e Ética fundamental",
+  "oque": "folha de rosto, com os riscos tirados à mão",
+  "orig": "livros/sociologia.pdf",
+  "pag_orig": 1,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/sociologia-conteudo2.pdf",
+  "pag_final": 1,
+  "onde_orig": "folha 1, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "sociologia-2",
+  "livro": "Sociologia fundamental e Ética fundamental",
+  "oque": "página cheia, perto da dobra",
+  "orig": "livros/sociologia.pdf",
+  "pag_orig": 61,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/sociologia-conteudo2.pdf",
+  "pag_final": 121,
+  "onde_orig": "folha 61, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "sociologia-3",
+  "livro": "Sociologia fundamental e Ética fundamental",
+  "oque": "o título que o Dividir tinha cortado",
+  "orig": "livros/sociologia.pdf",
+  "pag_orig": 117,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/sociologia-conteudo2.pdf",
+  "pag_final": 233,
+  "onde_orig": "folha 117, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]

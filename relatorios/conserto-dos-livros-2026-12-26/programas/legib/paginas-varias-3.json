@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/legibilidade-paginas-varias-3.png",
+ "altura": 560,
+ "titulo": "Páginas várias — página que estava torta no scan",
+ "linha": "Página 12 do PDF final (no PDF do livro: folha 7, à esquerda). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.09). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\paginas-varias.pdf",
+   "pagina": 7,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.0,
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\paginas-varias-conteudo3.pdf",
+   "pagina": 12,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\paginas-varias.pdf",
+   "pagina": 7,
+   "dpi": 300,
+   "recorte": [
+    0.05,
+    0.35,
+    0.475,
+    0.85
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\paginas-varias-conteudo3.pdf",
+   "pagina": 12,
+   "dpi": 300,
+   "recorte": [
+    0.12091503267973856,
+    0.3479299363057325,
+    0.9291938997821351,
+    0.8519108280254777
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

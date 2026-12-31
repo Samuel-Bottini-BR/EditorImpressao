@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/legibilidade-teoria-conhecimento-2.png",
+ "altura": 560,
+ "titulo": "Teoria do conhecimento — página cheia com nota de rodapé",
+ "linha": "Página 83 do PDF final (no PDF do livro: folha 41, à direita). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.91). Caminho: dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais.",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\teoria-conhecimento.pdf",
+   "pagina": 41,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0.5,
+    0,
+    1.0,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\teoria-conhecimento-conteudo.pdf",
+   "pagina": 83,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\teoria-conhecimento.pdf",
+   "pagina": 41,
+   "dpi": 300,
+   "recorte": [
+    0.54,
+    0.05,
+    0.99,
+    0.3
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\teoria-conhecimento-conteudo.pdf",
+   "pagina": 83,
+   "dpi": 300,
+   "recorte": [
+    0.1342216278228519,
+    0.06993473732655638,
+    0.9430451572346166,
+    0.3086987822703766
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "teoria-conhecimento-1",
+  "livro": "Teoria do conhecimento",
+  "oque": "folha de rosto",
+  "orig": "livros/teoria-conhecimento.pdf",
+  "pag_orig": 1,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/teoria-conhecimento-conteudo.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 1, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "teoria-conhecimento-2",
+  "livro": "Teoria do conhecimento",
+  "oque": "página cheia com nota de rodapé",
+  "orig": "livros/teoria-conhecimento.pdf",
+  "pag_orig": 41,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/teoria-conhecimento-conteudo.pdf",
+  "pag_final": 83,
+  "onde_orig": "folha 41, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "teoria-conhecimento-3",
+  "livro": "Teoria do conhecimento",
+  "oque": "o título que o Dividir tinha cortado",
+  "orig": "livros/teoria-conhecimento.pdf",
+  "pag_orig": 115,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/teoria-conhecimento-conteudo.pdf",
+  "pag_final": 231,
+  "onde_orig": "folha 115, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]

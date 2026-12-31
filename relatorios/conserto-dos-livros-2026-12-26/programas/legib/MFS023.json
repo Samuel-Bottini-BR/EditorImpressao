@@ -1,0 +1,4 @@
+[
+ {"nome": "MFS023-1", "livro": "Filosofia Concreta, tomo 1", "oque": "texto corrido", "orig": "saida_edicao3/livros/MFS-023.pdf", "pag_orig": 10, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3/pdfs/MFS023-final2.pdf", "pag_final": 19, "onde_orig": "folha 10, à direita", "zoom_orig": [0.58, 0.4, 0.92, 0.5], "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"},
+ {"nome": "MFS023-2", "livro": "Filosofia Concreta, tomo 1", "oque": "folha de rosto", "orig": "saida_edicao3/livros/MFS-023.pdf", "pag_orig": 1, "metade": [0.5, 0, 1, 1], "final": "saida_edicao3/pdfs/MFS023-final2.pdf", "pag_final": 1, "onde_orig": "folha 1, à direita", "zoom_orig": [0.58, 0.25, 0.95, 0.45], "caminho": "dividida, endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"}
+]

@@ -1,0 +1,140 @@
+[
+ {
+  "nome": "metodos-logicos-2-1",
+  "livro": "Métodos lógicos e dialécticos II",
+  "oque": "folha de rosto",
+  "orig": "livros/metodos-logicos-2.pdf",
+  "pag_orig": 2,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-2-conteudo2.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 2, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-2-2",
+  "livro": "Métodos lógicos e dialécticos II",
+  "oque": "nota de rodapé",
+  "orig": "livros/metodos-logicos-2.pdf",
+  "pag_orig": 34,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-2-conteudo2.pdf",
+  "pag_final": 67,
+  "onde_orig": "folha 34, à direita",
+  "zoom_orig": [
+   0.55,
+   0.6,
+   0.975,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-2-3",
+  "livro": "Métodos lógicos e dialécticos II",
+  "oque": "a última página antes do buraco (p. 80)",
+  "orig": "livros/metodos-logicos-2.pdf",
+  "pag_orig": 47,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-2-conteudo2.pdf",
+  "pag_final": 76,
+  "onde_orig": "folha 47, à esquerda",
+  "zoom_orig": [
+   0.05,
+   0.62,
+   0.475,
+   0.98
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-2-4",
+  "livro": "Métodos lógicos e dialécticos II",
+  "oque": "a primeira depois do buraco (p. 97)",
+  "orig": "livros/metodos-logicos-2.pdf",
+  "pag_orig": 47,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-2-conteudo2.pdf",
+  "pag_final": 77,
+  "onde_orig": "folha 47, à direita",
+  "zoom_orig": [
+   0.55,
+   0.05,
+   0.975,
+   0.4
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-2-5",
+  "livro": "Métodos lógicos e dialécticos II",
+  "oque": "figura",
+  "orig": "livros/metodos-logicos-2.pdf",
+  "pag_orig": 83,
+  "metade": [
+   0.0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-2-conteudo2.pdf",
+  "pag_final": 144,
+  "onde_orig": "folha 83, à esquerda",
+  "zoom_orig": [
+   0.025,
+   0.05,
+   0.475,
+   0.5
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "metodos-logicos-2-6",
+  "livro": "Métodos lógicos e dialécticos II",
+  "oque": "a última página",
+  "orig": "livros/metodos-logicos-2.pdf",
+  "pag_orig": 126,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/metodos-logicos-2-conteudo2.pdf",
+  "pag_final": 231,
+  "onde_orig": "folha 126, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]

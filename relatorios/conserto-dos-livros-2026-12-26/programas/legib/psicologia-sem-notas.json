@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "psicologia-sem-notas-1",
+  "livro": "Psicologia",
+  "oque": "o começo, com TEMA I",
+  "orig": "livros/psicologia-sem-notas.pdf",
+  "pag_orig": 5,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/psicologia-sem-notas-conteudo3.pdf",
+  "pag_final": 9,
+  "onde_orig": "folha 5, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "psicologia-sem-notas-2",
+  "livro": "Psicologia",
+  "oque": "esquema",
+  "orig": "livros/psicologia-sem-notas.pdf",
+  "pag_orig": 6,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/psicologia-sem-notas-conteudo3.pdf",
+  "pag_final": 11,
+  "onde_orig": "folha 6, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "psicologia-sem-notas-3",
+  "livro": "Psicologia",
+  "oque": "com nota de rodapé",
+  "orig": "livros/psicologia-sem-notas.pdf",
+  "pag_orig": 112,
+  "metade": [
+   0.5,
+   0,
+   1.0,
+   1
+  ],
+  "final": "pdfs/psicologia-sem-notas-conteudo3.pdf",
+  "pag_final": 223,
+  "onde_orig": "folha 112, à direita",
+  "zoom_orig": [
+   0.54,
+   0.05,
+   0.99,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo (as que sobraram, à mão), Preto e branco, Margens iguais"
+ }
+]
