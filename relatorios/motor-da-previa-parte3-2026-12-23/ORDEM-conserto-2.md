@@ -262,3 +262,4 @@ GitHub e do filtro de velocidade; "Perguntas para o Samuel" vazia (ou o trabalho
 push no ramo `motor-da-previa-parte3-conserto2-2026-12-30`.
 
 **Pode:** 30/12/2026 — D-1192 — texto 0c5fb2e131d8 — selo 8c520badf115
+**Aberta:** 30/12/2026 21:27 — selo 6fbaf225915a
