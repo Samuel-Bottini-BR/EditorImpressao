@@ -181,4 +181,59 @@ Cada uma aberta ao lado do original. "(faixas)" = a letra sai mais grossa em fai
 - p. 151 (livro 155, folha 77 dir): certa; pintas do scan (faixas)
 - p. 153 (livro 157, folha 78 dir): certa; pintas do scan no fim das linhas (faixas)
 - p. 154 (livro 158, folha 79 esq): certa; pintas do scan
+- p. 155 (livro 159, folha 79 dir): certa
 - p. 156 (livro 160, folha 80 esq): certa; pintas do scan; o corte tirou a do alto (faixas)
+- p. 157 (livro 161, folha 80 dir): certa (faixas)
+- p. 158 (livro 162, folha 81 esq): certa (faixas)
+- p. 159 (livro 163, folha 81 dir): certa
+- p. 160 (livro 164, folha 82 esq): certa
+- p. 161 (livro 165, folha 82 dir): certa; acento a mais sobre "CONVITE", já no scan
+- p. 162 (livro 166, folha 84 esq): certa (faixas)
+- p. 163 (livro 167, folha 84 dir): certa
+- p. 164 (livro 168, folha 86 esq): certa; pintas do scan
+- p. 165 (livro 169, folha 86 dir): certa
+- p. 166 (livro 170, folha 87 esq): certa (faixas)
+- p. 167 (livro 171, folha 87 dir): certa (faixas)
+- p. 168 (livro 172, folha 88 esq): certa (faixas)
+- p. 169 (livro 173, folha 88 dir): certa (faixas)
+- p. 170 (livro 174, folha 89 esq): certa
+- p. 171 (livro 175, folha 89 dir): certa
+- p. 172 (livro 176, folha 90 esq): certa (faixas)
+- p. 173 (livro 177, folha 90 dir): certa (faixas)
+- p. 174 (livro 178, folha 91 esq): certa; pinta do scan no alto
+- p. 175 (livro 179, folha 91 dir): certa
+- p. 176 (livro 180, folha 92 esq): certa
+- p. 177 (livro 181, folha 92 dir): certa
+- p. 178 (livro 182, folha 93 esq): certa; pintas do scan
+- p. 179 (livro 183, folha 93 dir): certa (faixas)
+- p. 180 (livro 184, folha 95 esq): certa; pinta do scan
+- p. 181 (livro 185, folha 95 dir): certa
+- p. 182 (livro 186, folha 96 esq): certa (faixas)
+- p. 183 (livro 187, folha 96 dir): certa
+- p. 184 (livro 188, folha 97 esq): certa (faixas)
+- p. 185 (livro 189, folha 97 dir): certa; o número 189 encosta na beirada do scan e sai inteiro no que o scan tem; palavras falhadas no fim das linhas já no scan (faixas)
+- p. 186 (livro 190, folha 98 esq): certa (faixas)
+- p. 187 (livro 191, folha 98 dir): certa
+- p. 188 (livro 192, folha 99 esq): certa; pintas do scan (faixas)
+- p. 189 (livro 193, folha 99 dir): certa (faixas)
+- p. 190 (livro 194, folha 100 esq): certa; fim das linhas tremido e falhado já no scan, igual no PDF (faixas)
+- p. 191 (livro 195, folha 100 dir): certa; fim das linhas entortado para cima, defeito do xerox, igual no PDF
+- p. 192 (livro 196, folha 101 esq): certa
+- p. 193 (livro 197, folha 101 dir): certa; risquinhos do scan
+- p. 194 (livro 198, folha 102 esq): certa
+- p. 195 (livro 199, folha 102 dir): certa
+- p. 196 (livro 200, folha 103 esq): certa (faixas)
+- p. 197 (livro 201, folha 103 dir): certa (faixas)
+- p. 198 (livro 202, folha 104 esq): certa (faixas)
+- p. 199 (livro 203, folha 104 dir): certa (faixas)
+- p. 200 (livro 204, folha 105 esq): certa (faixas)
+- p. 201 (livro 205, folha 105 dir): certa (faixas)
+- p. 202 (livro 206, folha 106 esq): certa (faixas)
+- p. 203 (livro 207, folha 106 dir): certa (faixas)
+- p. 204 (livro 208, folha 107 esq): certa; risco de caneta do leitor em "Amor fati", já no scan
+- p. 205 (livro 209, folha 107 dir): certa
+- p. 206 (livro 210, folha 108 esq): certa (faixas)
+- p. 207 (livro 211, folha 108 dir): certa; pintas do scan (faixas)
+- p. 208 (livro 212, folha 109 esq): certa; pinta do scan; o corte tirou a borda escura do alto (faixas)
+- p. 209 (livro 213, folha 109 dir): certa; fim das primeiras linhas falhado já no scan, igual no PDF
+- p. 210 (livro 214, folha 110 esq): cortada à mão: número, cabeçalho e texto inteiros; é a última página do scan (faixas)
