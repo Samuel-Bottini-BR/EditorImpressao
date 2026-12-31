@@ -151,7 +151,7 @@ Não se aplica: nada do processamento mudou.
 
 - Item 1: `34adee6c` (começo), `88496903` (p. 1 a 50), `05f23b26` (51 a 100), `b3795b79` (as 209), `91eb075f` (medidas e prints)
 - Item 2: `b5f916ab`
-- Item 3: HASH3, e o commit seguinte, que só põe este número aqui
+- Item 3: `7923eba9`, e o commit seguinte, que só põe este número aqui
 
 ## As páginas, uma linha cada
 
