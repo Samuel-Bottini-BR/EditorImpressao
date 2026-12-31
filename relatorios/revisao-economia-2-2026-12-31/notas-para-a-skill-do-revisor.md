@@ -29,7 +29,7 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (nove páginas à 
 - **`o_que_sumiu.py`** só achou sombra, borda, letras da página vizinha (p. 3) e pedaços de carimbo (p. 94 e 95).
 - **`o_que_sumiu.py` e `perda_junto_do_texto.py` não encaixam página em branco** (p. 4, 20, 34 e as outras): essas se olham.
 - **`cortadas_a_mao.py` monta oito páginas por imagem.** Com nove, a última (p. 221) vai sozinha numa segunda imagem: abra as duas.
-- **`pes_dos_cadernos.py`:** nada no pé. Neste livro o número do caderno fica **na dobra**, no meio da altura (visto no scan junto das p. 107, 123, 171 e 211). Ele sai com a sombra e não faz falta.
+- **`pes_dos_cadernos.py`:** nada no pé. Neste livro o número do caderno fica **na dobra**, no meio da altura (visto no scan junto das p. 107, 123 e 171). Ele sai com a sombra e não faz falta.
 - **`paginas_repetidas.py`:** nenhuma, e estava certo.
 
 ## 3. O que achei neste tipo de livro
@@ -38,6 +38,7 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (nove páginas à 
 
 - **Quase todas as páginas em branco saíram menores: 13 de 14.** A p. 20 saiu certa. No volume I eram duas.
 - **Folha dividida fora da dobra tira as duas páginas do lugar, uma para cada lado.** A da esquerda fica mais longe da dobra, e a da direita, mais perto (p. 152 e 153, 164 e 165).
+- **Página curta cortada à mão não desceu.** A p. 24 acaba no meio da folha, como a 33 e a 67, e ficou na altura certa, porque quem editou deu a ela um corte da altura das cheias. O mesmo na p. 220.
 - **O texto do livro fala em outros volumes.** A p. 24 diz "nos próximos volumes", e a 170, "no volume final". Leia as frases assim quando a pergunta for se a obra está completa.
 
 **Confirmado:**
@@ -72,6 +73,7 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (nove páginas à 
 
 - Depois do Dividir, comparar a linha com a sombra da dobra em todas as folhas (p. 150 a 153, 164 e 165).
 - Depois das margens, comparar a altura das duas páginas de frente no livro todo, e não só onde há carimbo (p. 32 e 33).
+- Na página curta, um corte à mão da altura das páginas cheias segura o texto no lugar (p. 24 e 220). Vi isso em duas páginas só.
 - Ao cortar à mão, comparar o branco do lado de dentro com o da página vizinha (p. 152).
 
 ## Fontes
