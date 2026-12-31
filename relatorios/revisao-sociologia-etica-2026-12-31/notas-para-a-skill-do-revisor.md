@@ -51,7 +51,7 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (7 páginas cortad
 
 - **O programa:** divide fora da dobra quando a sombra vem falhada (p. 128 a 133, 178 a 181, 204, 205, 210 a 213, 228 a 231).
 - **O programa:** deixa página em branco de outro tamanho (p. 12 e as outras oito).
-- **Quem editou:** conferiu a linha da divisão só na folha que o programa avisou (a 117).
+- **Quem editou:** pelo diário, só mexeu na linha da folha 117, que o programa avisou ("lombada incerta"). Das outras ele não fala.
 - **Quem editou:** anotou a altura e não o lado (p. 8, 129, 205).
 - **Quem editou:** disse que o cabeçalho das p. 4 e 5 estava 7 milímetros fora da altura. A p. 5 é o índice, que não tem cabeçalho.
 

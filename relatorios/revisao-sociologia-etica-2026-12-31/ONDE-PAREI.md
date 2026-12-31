@@ -1,8 +1,9 @@
 # ONDE PAREI — revisão de "Sociologia fundamental e Ética fundamental" (31/12/2026)
 
 Ordem: a `ORDEM.md` desta revisão (lida inteira na pasta principal). Cópia: `.claude/worktrees/revisao-sociologia-etica`, ramo
-`revisao-sociologia-etica-2026-12-31`, partida `7add53df`. Começo 31/12/2026 01:35 (relógio do computador).
-Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\soc\`.
+`revisao-sociologia-etica-2026-12-31`, partida `7add53df`. Começo 31/12/2026 01:35; fim 01:55 (relógio do computador).
+Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\soc\` (cópias dos dois PDFs, uma imagem
+por página em `l\`, as 7 à mão em `mao\`, os CSV das medidas).
 
 ## Recibo do que li
 
@@ -11,14 +12,16 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Em andamento: olhadas as páginas 1 a 242 de 242.
+PRONTO PARA CONFERIR. Os três itens feitos: as 242 páginas olhadas, as notas e o relatório `erros`. São 4 erros, em 22 páginas, e nenhum texto se
+perdeu: as p. 8 e 9 perto demais da dobra; 10 páginas fora do lugar para o lado, porque a folha foi dividida fora da dobra; pontos pretos na margem de 3
+(duas delas também entre as 10); 9 em branco menores que as outras.
 
 ## Plano (copiado da ordem)
 
-1. [andando] Olhar as 242 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
+1. [feito] Olhar as 242 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
    fora. Commit a cada 50 páginas.
-2. [por fazer] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
-3. [por fazer] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+2. [feito] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [feito] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## Arquivos que vou mexer
 
@@ -51,9 +54,101 @@ Em andamento: olhadas as páginas 1 a 242 de 242.
 
 ## Como fica para quem usa e no livro
 
-Nada muda no programa nem no PDF: só leio.
+Nada muda no programa nem no PDF: só li. No livro como está hoje, quem imprimir tem o texto inteiro, da folha de rosto (5) à 246. Ao folhear, vê o texto
+sair do lugar para o lado em 12 páginas (erros 1 e 2), pontos pretos na margem de 3 e nove folhas em branco de outro tamanho.
+
+## A causa, a regra e todos os caminhos
+
+Não se aplica: revisão, sem conserto. Só para explicar os erros 2 e 3, comparei a linha da divisão guardada no projeto com a sombra da dobra no scan: nas
+folhas 65, 66, 90, 91, 103, 106, 107, 115 e 116 ela caiu de 9 a 15 mm à direita da sombra, e na 67, 12 mm à esquerda (p. 132 e 133, só 3,5 mm fora).
+A confiança guardada nessas folhas é 1,0, sem aviso. Por que o Dividir erra ali (a sombra vem falhada) é dedução: não li a conta dele.
+
+## O que li da peça de fora e onde
+
+Não se aplica: só PyMuPDF, numpy, OpenCV e Pillow para ler e desenhar páginas, e o `relatorio.gravar` do projeto.
+
+## O que foi feito
+
+Olhei as 242 páginas, cada uma ao lado da mesma página do scan; medi tamanho, lugar e altura do texto no papel do PDF; procurei a tinta do scan que não
+chegou ao PDF; conferi de novo as 7 cortadas à mão (a p. 233 é a da folha 117, dividida à mão); conferi o índice com as aberturas; montei 6 prints;
+escrevi as notas e o relatório; comparei com o diário e o registro de quem editou.
+
+## Arquivos criados ou alterados
+
+- `relatorios/revisao-sociologia-etica-2026-12-31/erros.md`, `.html`, `.pdf` (8 páginas, abre)
+- `relatorios/revisao-sociologia-etica-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf` (3 páginas, abre)
+- `relatorios/revisao-sociologia-etica-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-sociologia-etica-2026-12-31/prints/`: `erro-1-paginas-8-e-9.png`, `erro-2-dividida-fora-da-dobra.png`, `erro-3-pontos-pretos-na-margem.png`,
+  `erro-4-em-branco-menores.png`, `certo-acertadas-a-mao.png`, `do-scan-p1-p166-p126.png`
+- `relatorios/revisao-sociologia-etica-2026-12-31/programas/`: novos `linha_da_divisao.py` e `prints_sociologia_etica.py`; os outros vieram do revisor de
+  Práticas de oratória, acertados para este livro onde era preciso.
+- Os `.pdf` ficam só na cópia: o git deste projeto não guarda PDF.
+
+## Como cumpri cada uma
+
+- D-1195 e D-1162: as 242 páginas olhadas, uma linha por página abaixo (prova: texto, e os prints).
+- D-1169: trabalhei na cópia leve, sem trocar o que ela traz.
+- D-1151: nenhum fio comprido da dobra sobrou; ficaram pontos em três páginas (`prints/erro-3-pontos-pretos-na-margem.png`). As 7 cortadas à mão não
+  perderam letra (`prints/certo-acertadas-a-mao.png`).
+- D-1150: `notas-para-a-skill-do-revisor`, nos três formatos.
+- D-1135: o tempo está aqui e nas notas; os tokens eu não consigo contar daqui, a gerente anota pelo aviso de fim.
+- D-1097: nenhum texto perdido.
+- D-1106: volume único, completo; acaba no último artigo do índice (p. 242). As quatro primeiras páginas da contagem do livro não estão no scan.
+- D-1111: nenhum caderno montado.
+- D-1017: nenhuma dúvida parou o trabalho.
+
+## Testes
+
+Nenhum rodado por mim: nenhum arquivo do programa mudou. O porteiro do commit dos programas rodou os dele: 42 passaram, 3 pulados.
+
+## Testes com peça de mentira
+
+Nenhum: os programas leem os PDFs de verdade (cópias no rascunho).
+
+## Caminho e função
+
+- estrutura do scan e do PDF → `contato_do_original.py`, `contato_do_editado.py`; imagem de olhar → `lado_a_lado.py`
+- tamanho → `medir_paginas.py`; lugar no papel → `lugar_no_papel.py`; altura → `altura_dos_pares.py`, `branco_de_cima_e_do_pe.py`
+- linha da divisão contra a sombra da dobra → `linha_da_divisao.py`
+- tinta perdida → `o_que_sumiu.py`, `perda_junto_do_texto.py`; as 7 à mão → `cortadas_a_mao.py`; número do caderno → `pes_dos_cadernos.py`
+- repetidas → `paginas_repetidas.py`; prints → `prints_sociologia_etica.py`; três formatos → `gravar.py`
+
+## Máquina ou olho
+
+- **Máquina:** o tamanho das páginas, o lugar e a altura do texto, a linha da divisão, as repetidas, a conta da tinta perdida.
+- **Olho:** as 242 páginas (Abri 242 de 242), as 7 à mão outra vez (Abri 1 de 1 folha, 7 páginas), e os prints (Abri 6 de 6). Abri as folhas do PDF
+  do relatório: todos os prints estão nele.
+
+## Ressalvas
+
+- Olhei no tamanho de leitura; um pontinho pode ter escapado.
+- Contei como erro de lugar a partir de 5 mm. As p. 77, 81, 132, 133, 140, 142, 212 e 213 (para o lado) e a 95 (mais baixa) ficam em 3 a 4 mm.
+- O texto mais para o pé, no livro inteiro, está dito e não contado. A causa (a faixa branca do xerox acima do papel) é dedução.
+- Não refiz o livro. Não tenho outro exemplar.
+- O `cabecalho.py`, que a ordem manda usar, parou com erro neste livro (não achou nenhum cabeçalho); usei `altura_dos_pares.py` e `lugar_no_papel.py`.
+- A trava recusou um comando meu que citava outra cópia; refiz de dentro da minha. O porteiro barrou o primeiro commit por uma linha sobrando num
+  programa meu; tirei a linha e refiz.
+- Depois de gravar os PDFs a primeira vez, conferi o diário e corrigi uma frase do relatório e uma das notas que diziam mais do que ele escreveu.
+
+## Velocidade
+
+Não se aplica: nada do processamento mudou.
+
+## Ideias e bugs
+
+- Defeito a investigar no Dividir: com a sombra da dobra falhada, a linha cai cerca de 1 cm para o lado, com confiança 1,0 e sem aviso (folhas 65, 66, 67,
+  90, 91, 103, 106, 107, 115 e 116). Dela vêm os erros 2 e 3.
+- Defeito já conhecido: página em branco de outro tamanho (p. 12, 32, 56, 138, 152, 174, 216, 232 e 234).
+- Do diário de quem editou, não conferido por mim: a metade direita tirada do livro volta sozinha ao rodar o Automático outra vez (folha 122).
+- Ideia: rodar `linha_da_divisao.py` nos outros livros deste tipo, já revistos ou não. Pode ser a causa de texto fora do lugar para o lado também neles
+  (dedução).
 
 ## Perguntas para o Samuel
+
+## Commit
+
+Item 1: `461dd313`, `50b822a3`, `a576aa82`, `867f0757`, `1d10fad9`, `220dc95d`. Item 2: `7a7a2bde`. Item 3: o commit deste arquivo, o último do ramo
+(traz também a frase corrigida das notas).
 
 ## As páginas, uma linha cada
 
