@@ -11,7 +11,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Em andamento: olhadas as páginas 1 a 50 de 242.
+Em andamento: olhadas as páginas 1 a 100 de 242.
 
 ## Plano (copiado da ordem)
 
@@ -109,3 +109,53 @@ A página N do PDF é a página N + 4 do livro (o número impresso vai entre par
 - p. 48 (52): certa; pontinho do scan no alto
 - p. 49 (53): página um pouco mais curta, certa; endireitada
 - p. 50 (54): em branco, certa
+- p. 51 (55): abertura "Tema II, Artigo 1", certa; a sujeirinha do pé do scan não veio
+- p. 52 (56): certa; pontinhos do scan
+- p. 53 (57): certa; endireitada
+- p. 54 (58): certa
+- p. 55 (59): página um pouco mais curta, certa; endireitada; tracinho do scan antes do penúltimo parágrafo
+- p. 56 (60): em branco, **menor que as outras**
+- p. 57 (61): abertura "Artigo 2", certa
+- p. 58 (62): certa; endireitada; pontinho do scan na margem
+- p. 59 (63): certa; endireitada; tracinhos do scan antes de "Nas relações"
+- p. 60 (64): certa; pontinho do scan
+- p. 61 (65): página curta, certa
+- p. 62 (66): em branco, certa
+- p. 63 (67): abertura "Artigo 3", certa; pontinhos do scan
+- p. 64 (68): certa; endireitada; pontinho do scan na margem
+- p. 65 (69): certa
+- p. 66 (70): certa; letrinhas falhadas do scan
+- p. 67 (71): certa
+- p. 68 (72): certa; endireitada; "até . Todos" vem assim do livro
+- p. 69 (73): certa; pontinho do scan no alto
+- p. 70 (74): certa; começo de linhas falhado no scan
+- p. 71 (75): certa; bem torta no scan, endireitada
+- p. 72 (76): certa; nota do pé inteira; pontinho do scan
+- p. 73 (77): certa; bem torta no scan, endireitada
+- p. 74 (78): certa; o "8" de 78 falhado no scan
+- p. 75 (79): certa; endireitada
+- p. 76 (80): certa; as pontas de letra da página vizinha, que aparecem no scan, não vieram; pontinho do scan
+- p. 77 (81): texto inteiro; cerca de 3,5 mm para o lado da dobra; pontinhos do scan
+- p. 78 (82): página curta, certa
+- p. 79 (83): abertura "Tema III, Artigo 1", certa; endireitada; três pontinhos do scan na margem
+- p. 80 (84): certa; pontinhos do scan
+- p. 81 (85): texto inteiro; cerca de 3,5 mm para o lado de fora; pontinhos do scan
+- p. 82 (86): certa; endireitada; pontinho do scan
+- p. 83 (87): certa; pontinhos do scan, um preto no pé
+- p. 84 (88): certa; endireitada; pontinho do scan
+- p. 85 (89): certa; pontinhos do scan
+- p. 86 (90): certa; começo de linhas falhado no scan
+- p. 87 (91): certa; pontinhos do scan
+- p. 88 (92): certa; pontinhos do scan
+- p. 89 (93): certa; bem torta no scan, endireitada; pontinho do scan
+- p. 90 (94): certa; bem torta no scan, endireitada; pontinho do scan
+- p. 91 (95): certa; borrãozinho preto do scan antes de "Essa segunda posição"; pontinhos
+- p. 92 (96): certa; começo de linhas falhado no scan
+- p. 93 (97): certa; pontinhos do scan
+- p. 94 (98): certa; endireitada; pontinhos do scan
+- p. 95 (99): abertura "Artigo 2", texto inteiro; bem torta no scan, endireitada; quase 4 mm mais baixa que as outras; pontinhos do scan
+- p. 96 (100): certa; endireitada; começo de linhas falhado no scan
+- p. 97 (101): certa; pontinhos do scan
+- p. 98 (102): certa; o começo das duas primeiras linhas ("prêsas", "e é") falhado no scan
+- p. 99 (103): abertura "Artigo 3", certa; endireitada; pontinhos do scan
+- p. 100 (104): certa; pontinhos do scan
