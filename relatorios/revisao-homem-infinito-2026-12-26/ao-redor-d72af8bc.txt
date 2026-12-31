@@ -1,0 +1,75 @@
+# Testes afetados e o que está ao redor
+
+Versão: d72af8bc39df899c8c7311f25827c3be784ae811 (partida 54745adde18a7b82f18c53849b71334e3b4a717d)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-homem-infinito-2026-12-26/ONDE-PAREI.md
+- relatorios/revisao-homem-infinito-2026-12-26/erros.html
+- relatorios/revisao-homem-infinito-2026-12-26/erros.md
+- relatorios/revisao-homem-infinito-2026-12-26/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-homem-infinito-2026-12-26/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-homem-infinito-2026-12-26/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-homem-infinito-2026-12-26/prints/do-scan-letras-falhadas-p165.png
+- relatorios/revisao-homem-infinito-2026-12-26/prints/do-scan-p215-e-p176.png
+- relatorios/revisao-homem-infinito-2026-12-26/prints/erro-1-duas-ultimas-mais-baixas.png
+- relatorios/revisao-homem-infinito-2026-12-26/prints/erro-2-p215-mais-baixa.png
+- relatorios/revisao-homem-infinito-2026-12-26/prints/erro-2-p66-perto-da-dobra.png
+- relatorios/revisao-homem-infinito-2026-12-26/programas/altura_dos_pares.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/beiradas.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/cabecalho.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/contato_do_editado.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/contato_do_original.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/copiar_para_rascunho.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/cortadas_a_mao.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/deslocamento.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/gravar.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/lado_a_lado.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/lugar_do_texto.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/medir_paginas.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/o_que_sumiu.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/paginas_repetidas.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/perda_junto_do_texto.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/prints_homem_infinito.py
+- relatorios/revisao-homem-infinito-2026-12-26/programas/quais_a_mao.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/altura_dos_pares.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 34)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/cortadas_a_mao.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-homem-infinito-2026-12-26/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-homem-infinito-2026-12-26/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/deslocamento.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/lado_a_lado.py::(no corpo do arquivo, linha 57)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/lado_a_lado.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/medir_paginas.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/o_que_sumiu.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/paginas_repetidas.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/prints_homem_infinito.py::(no corpo do arquivo, linha 74)
+- relatorios/revisao-homem-infinito-2026-12-26/programas/prints_homem_infinito.py::main
+- relatorios/revisao-homem-infinito-2026-12-26/programas/prints_homem_infinito.py::medida
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
