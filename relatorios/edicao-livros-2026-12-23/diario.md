@@ -901,11 +901,23 @@ PDFs com o mesmo nome ao mesmo tempo.
 - **Filtros, de perto** (folhas 4, 30, 33 e 120): o Preto e branco deixa a letra firme e mais grossa; o Melhorar guarda o traço como no livro, em
   cinza-escuro. **Nos pedaços escuros e borrados da foto (folhas 9 e 82) o Melhorar e o Mágico pro comem o traço fino** ("visão",
   "excitante", "limitado" saem falhados), e o Preto e branco é o que menos perde. Por isso o texto fica em Preto e branco, como manda a
-  receita. **Nas páginas de fotografia o Preto e branco estraga a foto e apaga pedaço da
-  legenda**; o Melhorar guarda as duas coisas.
-- **A etapa "Gravuras" não serve neste livro:** achou 2 das 8 páginas de fotografia, e tomou a mancha da folha 99 por gravura
-  (`prints/defeito-pedagogia-gravuras.png`). Mesmo nas 2 que achou, a legenda, que fica fora da foto, saiu apagada em Preto e branco.
-  Rodei o Automático de novo sem ela e pus o Melhorar à mão nas 8 páginas. Defeito do programa (cliques: Automático > marcar "Gravuras",
-  Preto e branco > Rodar; páginas 64, 65, 82, 83, 132 e 150 do programa).
+  receita.
+- **As 8 páginas de fotografia, quatro jeitos comparados de perto** (`prints/pedagogia-foto-quatro-jeitos.png`, o retrato da folha 76): (1) o
+  Preto e branco sozinho e (2) o Automático com a etapa "Gravuras" como vem de fábrica transformam a foto em pontos pretos; (3) o Melhorar
+  lava a testa e o fundo e come pedaços da legenda; (4) **Preto e branco com duas caixinhas ligadas só na página: "Gravuras em tons de
+  cinza" (painel "Filtro da página") e "Esta página tem foto" (ferramenta Marcar)**: a foto sai inteira e a legenda em preto. Usado o (4) nas
+  8 (64, 65, 82, 83, 132, 133, 150 e 151 do programa). Só com a primeira caixinha, o contorno comia a beirada clara do céu na 83 e na 133.
+- **Correção minha:** primeiro escrevi que a etapa "Gravuras" achava só 2 das 8 fotos. Eu tinha olhado um mosaico pequeno demais. Rodei de
+  novo e abri as páginas: ela **acha as 8**; o que estraga é a opção de fábrica dela ("No Preto e branco: deixar tudo em preto e branco").
+  O que é defeito: ela também toma por gravura a sombra de páginas só de texto (4, 7, 29, 66 e 241 do programa).
+- **Defeito do programa, Endireitar** (`prints/defeito-pedagogia-endireitar.png`): entortou 3,25 graus a página 133 do programa (o retrato da
+  folha 67), que estava reta. O painel mostra "discordam" (3,2 contra 0,5 grau), mas nada aparece no "Para revisar". Acertada com
+  Endireitar > "deixar como veio". Depois disso a ferramenta Cortar continuou mostrando a página torta até fechar e abrir o livro (só a
+  tela: o PDF saiu reto).
+- **Corte:** os três jeitos sem corte à mão deixavam faixa escura em 200 e tantas páginas. "Seguindo o conteúdo" e 22 páginas à mão (as
+  mais largas e mais altas, que mandam no tamanho das outras) tiraram quase todas, e a página baixou para 15,1 × 20,6 cm.
+- **O "seguindo o conteúdo" comeu o número impresso de 2 páginas curtas** (101 e 252), e nenhuma medida apontou: o número fica longe do
+  texto. Só apareceu na folha de contato. Fiz um programa que põe lado a lado a última linha de todas as páginas (`pe_das_paginas.py`), e
+  ele confirmou que eram só essas duas. Refeitas à mão, com mais 6 que saíam fora de altura (abertura de letra e página curta) e a primeira, onde sobrava um arco do carimbo.
 - **O aviso "Qualidade baixa" sai em 258 das 260 páginas** (200 pontos). Verdadeiro, mas não ajuda a escolher nenhuma página.
 
