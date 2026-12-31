@@ -178,3 +178,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-sociologia-etica-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1195 — texto 8a652801595c — selo 4612e40ddbe8
+**Aberta:** 31/12/2026 01:34 — selo 26d058a29e5d

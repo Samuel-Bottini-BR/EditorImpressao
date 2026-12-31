@@ -1,0 +1,89 @@
+# Testes afetados e o que está ao redor
+
+Versão: 951fd82e68e2b9cbfd0e059737315554e4426639 (partida d871a8a12cb6647025505f60d38d4ae303c68856)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-praticas-oratoria-2026-12-31/ONDE-PAREI.md
+- relatorios/revisao-praticas-oratoria-2026-12-31/erros.html
+- relatorios/revisao-praticas-oratoria-2026-12-31/erros.md
+- relatorios/revisao-praticas-oratoria-2026-12-31/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-praticas-oratoria-2026-12-31/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/do-scan-p130-e-p220.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-1-pagina-99.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-2-perto-da-dobra.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-3-p196-e-p84.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-4-aberturas.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-5-em-branco-mais-baixa.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-6-risco-no-alto.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/prints/erro-7-numero-do-caderno.png
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/altura_dos_pares.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/beiradas.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/cabecalho.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/contato_do_editado.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/contato_do_original.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/copiar_para_rascunho.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/cortadas_a_mao.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/deslocamento.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/gravar.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lado_a_lado.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lugar_do_texto.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lugar_no_papel.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/medir_paginas.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/o_que_sumiu.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/paginas_repetidas.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/perda_junto_do_texto.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/pes_dos_cadernos.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/ponto_do_vidro.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/prints_praticas_oratoria.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/quais_a_mao.py
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/texto_perto_da_dobra.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/altura_dos_pares.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 34)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/cortadas_a_mao.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/deslocamento.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lado_a_lado.py::(no corpo do arquivo, linha 57)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lado_a_lado.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lugar_no_papel.py::(no corpo do arquivo, linha 38)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/lugar_no_papel.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/medir_paginas.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/o_que_sumiu.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/paginas_repetidas.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/pes_dos_cadernos.py::(no corpo do arquivo, linha 21)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/pes_dos_cadernos.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/prints_praticas_oratoria.py::(no corpo do arquivo, linha 95)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/prints_praticas_oratoria.py::alto
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/prints_praticas_oratoria.py::dentro
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/prints_praticas_oratoria.py::main
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/texto_perto_da_dobra.py::(no corpo do arquivo, linha 26)
+- relatorios/revisao-praticas-oratoria-2026-12-31/programas/texto_perto_da_dobra.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum
