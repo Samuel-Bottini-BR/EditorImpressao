@@ -27,7 +27,8 @@ def com_numero(im, n):
     cv2.putText(im, f"p. {n}", (20, 75), cv2.FONT_HERSHEY_SIMPLEX, 2, (200, 80, 0), 5); return im
 
 
-def main(pasta, saida):
+def main(pasta, saida, quais=None):
+    global QUAIS; QUAIS = [int(v) for v in quais.split(",")] if quais else QUAIS   # terceiro argumento: outras paginas a olhar do mesmo jeito
     os.makedirs(saida, exist_ok=True); o, e = fitz.open(f"{pasta}/o.pdf"), fitz.open(f"{pasta}/e.pdf")
     for k in range(0, len(QUAIS), 8):
         ims = [com_numero(sumido(o, e, n), n) for n in QUAIS[k:k + 8]]; H = max(i.shape[0] for i in ims); W = max(i.shape[1] for i in ims)
@@ -36,4 +37,4 @@ def main(pasta, saida):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

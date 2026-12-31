@@ -7,8 +7,8 @@ import cv2, fitz, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lado_a_lado import metade, onde
 from o_que_sumiu import cinza, encaixe
-ABERTURAS = [9, 11, 17, 31, 41, 47, 59, 71, 79, 89, 99, 107, 113, 127, 139, 149, 157, 161, 177, 189]
-VIZINHA = 2   # neste livro oito aberturas ficam de frente para pagina em branco: comparo com o cabecalho da pagina impar seguinte
+ABERTURAS = [9, 23, 33, 37, 53, 67, 81, 85, 101, 109, 115, 119, 127, 133, 139, 165, 173, 179, 183, 191, 197]
+VIZINHA = 2   # neste livro dez comecos de capitulo ficam de frente para pagina em branco: comparo com o cabecalho da pagina impar seguinte
 
 
 def papel(o, n):
