@@ -78,7 +78,7 @@ def main(pasta, projeto, saida):
     # 5. a p. 2 menor
     folha("Erro 5 — a página 2, em branco, saiu menor que as outras", "Página 2, ao lado da folha de rosto (página 3).",
           [(O, "no scan, as duas páginas têm o mesmo tamanho", AZUL, lado([aberta(fl(2), dpi)], ["p. 2 e 3"], 22, 18)),
-           (E, "a página 2 ficou com 13,6 por 19,7 cm; todas as outras têm 15,4 por 21,5 cm", LARANJA, lado([frente(L.ed(2, dpi), L.ed(3, dpi))], ["p. 2 e 3"], 22, 18))], A("erro-5-pagina-2-menor.png"))
+           (E, "a página 2 ficou com 13,5 por 19,7 cm; todas as outras têm 15,4 por 21,5 cm", LARANJA, lado([frente(L.ed(2, dpi), L.ed(3, dpi))], ["p. 2 e 3"], 22, 18))], A("erro-5-pagina-2-menor.png"))
     # certo: as cortadas a mao
     prs = (58, 72, 97, 163)
     def saiu(n):
