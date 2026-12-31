@@ -83,7 +83,7 @@ def main(pasta, projeto, saida):
     prs = (58, 72, 97, 163)
     def saiu(n):
         s = Image.fromarray(cv2.cvtColor(sumido(L.o, L.e, n), cv2.COLOR_BGR2RGB)); h = int(216 / 25.4 * dpi); return s.resize((int(s.width * h / s.height), h), Image.LANCZOS)
-    folha("Certo — as páginas cortadas à mão não perderam texto", "Quatro das 18: páginas 58, 72, 97 e 163 (no livro, 4 a mais). As 18 foram abertas assim, uma por uma.",
+    folha("Certo — as páginas cortadas à mão não perderam texto", "Quatro das 18: páginas 58, 72, 97 e 163 (no livro, 4 a mais). As 18 foram olhadas assim.",
           [(O, "em vermelho, o que não foi para o PDF: a sombra da dobra, a faixa preta da beirada, as marcas do canto e os riscos soltos", AZUL, lado([saiu(n) for n in prs], [f"p. {n}" for n in prs], 22, 18)),
            (E, "os textos saíram inteiros", LARANJA, lado([moldura(L.ed(n, dpi)) for n in prs], [f"p. {n}" for n in prs], 22, 18))], A("certo-cortadas-a-mao.png"))
     # certo: folhas fotografadas duas vezes

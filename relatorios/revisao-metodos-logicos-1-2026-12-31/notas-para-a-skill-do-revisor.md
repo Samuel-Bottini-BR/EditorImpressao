@@ -28,6 +28,9 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (18 páginas à m�
 - **`paginas_repetidas.py`** só apontou páginas de texto parecido. Nenhuma se repete no PDF.
 - **`o_que_sumiu.py`** só achou sombra, marcas do vidro e pintas.
 - **`pes_dos_cadernos.py`:** nenhum número de caderno no pé. Nada sumiu.
+- **O PDF destas notas saiu sem as três últimas partes,** e o gravador (`relatorio.py`) não avisou. Pus quebras de página no texto e saiu inteiro. Depois de gravar, confira se o fim do texto está no PDF.
+
+<div style="page-break-before: always"></div>
 
 ## 3. O que achei neste tipo de livro
 
@@ -56,6 +59,8 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (18 páginas à m�
 - **O programa:** faz menor a página em branco do começo (p. 2).
 - **O programa, contado por quem editou:** ao rodar o Automático de novo, a última metade em branco, já tirada, voltou sozinha. O primeiro PDF saiu com 249 páginas. No PDF final ela não está.
 - **Quem editou:** não falou da altura do texto nem das folhas divididas fora da dobra, e não viu o texto mais alto na p. 97.
+
+<div style="page-break-before: always"></div>
 
 ## 5. O que o próximo revisor precisa saber
 
