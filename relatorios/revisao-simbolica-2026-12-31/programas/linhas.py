@@ -15,7 +15,8 @@ for p in range(1, ate+1):
     d = dy.get(p)
     partes = []
     if p > 1 and d is not None and d >= 5: partes.append(f'ERRO 1: página que termina antes, texto {d:.0f} mm mais baixo que nas outras')
-    if p in ALTO: partes.append(f'ERRO 2: abertura, texto {-d:.0f} mm mais alto que no livro' if d is not None else 'ERRO 2: abertura, texto mais alto que no livro')
+    if p in ALTO and d is not None and -d < 5: partes.append(f'certa; começo de artigo, texto {-d:.0f} mm mais alto (diferença menor)')
+    elif p in ALTO: partes.append(f'ERRO 2: começo de artigo, texto {-d:.0f} mm mais alto que no livro' if d is not None else 'ERRO 2: começo de artigo, texto mais alto que no livro')
     if p in N: partes.append(N[p])
     linhas.append(f'- {p}{imp}: ' + ('; '.join(partes) if partes else 'certa'))
 arq = AQUI/'ONDE-PAREI.md'
