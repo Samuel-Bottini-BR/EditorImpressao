@@ -42,7 +42,7 @@ N = {
  116: 'a pinta do branco da esquerda saiu no corte; ciscos miúdos',
  128: 'em branco, como no livro',
  129: 'cisco no branco acima do título, já no scan',
- 140: 'folha torta no scan, endireitada; texto 5 mm mais baixo que o da vizinha, já no scan',
+ 140: 'folha torta no scan, endireitada; texto 3 mm mais baixo que o da vizinha (5 mm que no resto do livro), já no scan',
  141: 'risquinho de 2 mm no branco, logo abaixo da última linha, já no scan',
  144: 'fim de algumas linhas fraco ("propor", "con"), já no scan',
  146: 'margem da esquerda uns 3 mm inclinada: a folha já vem deformada no scan',

@@ -36,7 +36,7 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (19 páginas à m�
 
 **Novo:**
 
-- **Páginas em branco que aumentam a folha do livro inteiro** (p. 2 e 32). O programa contou o papel todo delas como se fosse texto. A largura do livro saiu da p. 32 e a altura, da p. 2. Sem as páginas em branco, a folha teria perto de 15,3 por 21,6 centímetros, em vez de 16,3 por 22,9.
+- **Páginas em branco que aumentam a folha do livro inteiro** (p. 2 e 32). O programa contou o papel todo delas como se fosse texto (o mesmo na 42 e na 162, mas não na 6, 16, 88, 94 e 128; não sei por quê). A largura do livro saiu da p. 32 e a altura, da p. 2. Sem as páginas em branco, a folha teria perto de 15,3 por 21,6 centímetros, em vez de 16,3 por 22,9.
 - **Nenhuma página fora da altura da vizinha.** Nos volumes I e II isso aconteceu. Dedução minha: a folha maior deixou sobra de branco em cima e embaixo, e com a sobra o programa conseguiu pôr cada página na altura dela.
 - **Cinco folhas seguidas divididas fora da dobra** (p. 232 a 241), onde a sombra da dobra vem falhada.
 
