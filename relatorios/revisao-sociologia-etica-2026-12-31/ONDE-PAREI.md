@@ -1,0 +1,111 @@
+# ONDE PAREI — revisão de "Sociologia fundamental e Ética fundamental" (31/12/2026)
+
+Ordem: a `ORDEM.md` desta revisão (lida inteira na pasta principal). Cópia: `.claude/worktrees/revisao-sociologia-etica`, ramo
+`revisao-sociologia-etica-2026-12-31`, partida `7add53df`. Começo 31/12/2026 01:35 (relógio do computador).
+Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\265229067787\scratchpad\soc\`.
+
+## Recibo do que li
+
+- Inteiros: a `ORDEM.md` desta revisão; a skill `revisar-livros` (versão 3, da pasta principal); `.claude/agents/pesquisador.md`; o `CLAUDE.md`; `memoria/INDICE.md`; a ordem de edição de 23/12; a ordem e o `erros.md` da conferência dos três livros; as skills `editar-livros`, `conferir-testes-visuais`, `perguntar-ao-samuel`, `sem-gambiarra` e `ordem-de-servico`; as notas e os `erros.md` dos onze revisores do guia (as pastas `revisao-`: praticas-oratoria, psicologia, homem-infinito, problema-social, noologia-geral, filosofia-crise, oratoria, temas-sociais, sabedoria-ser-nada, aristoteles-mutacoes, filosofia-concreta-2).
+- Não li inteiros: `ESTADO-ATUAL`, `PLANO-DEFINITIVO` e `DECISOES`. As decisões abaixo foram copiadas da ordem.
+
+## Situação
+
+Em andamento: olhadas as páginas 1 a 50 de 242.
+
+## Plano (copiado da ordem)
+
+1. [andando] Olhar as 242 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou de
+   fora. Commit a cada 50 páginas.
+2. [por fazer] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+3. [por fazer] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
+
+## Arquivos que vou mexer
+
+- `relatorios/revisao-sociologia-etica-2026-12-31/erros.md`, `.html`, `.pdf`
+- `relatorios/revisao-sociologia-etica-2026-12-31/ONDE-PAREI.md`
+- `relatorios/revisao-sociologia-etica-2026-12-31/notas-para-a-skill-do-revisor.md`, `.html`, `.pdf`
+- `relatorios/revisao-sociologia-etica-2026-12-31/prints/`
+- `relatorios/revisao-sociologia-etica-2026-12-31/programas/`
+
+## Decisões que esta tarefa precisa cumprir
+
+- D-1195: "sim" (os revisores dos livros que faltam, um de cada vez)
+- D-1169: "18 - eu quero mudar o modo como é feito a edição, usando uma copia do programa para cada agente, isso não precisa."
+- D-1162: "1 - sim" (um revisor para cada livro que ficar pronto)
+- D-1151: "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica e anota tudo qual o metodo que ele usou no aplicativo e se achou algum
+  problema no app, todo aquele esquema."
+- D-1150: "pode botar um agente para revisar- agente poderia pensar em uma skill de revisor né, é bom esses revisores começarem anotar as coisas como
+  fizeram para proximos revisores e sobre tipos de livros, como fizemos na skill de editar livros, o mesmo esquema."
+- D-1135: "3-  quando esse conferente for conferir eu quero que ele anote quantos tokens gastou para analisar cada livro"
+- D-1097: "queremos um livro que possa ser impresso e não se perca conteudo, no caso legibilidade."
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando." / "o livro acaba ali
+  mesmo?"
+- D-1111: "vamos deixar sem montar caderno então por enquanto"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+
+- O objetivo da edição (D-1097); margens sim, cadernos não (D-1111); avisos de tomo, volume e partes faltando (D-1106); um revisor por livro
+  (D-1162). Nenhum teste do programa é tocado: esta tarefa só lê os livros.
+
+## Como fica para quem usa e no livro
+
+Nada muda no programa nem no PDF: só leio.
+
+## Perguntas para o Samuel
+
+## As páginas, uma linha cada
+
+A página N do PDF é a página N + 4 do livro (o número impresso vai entre parênteses). "Certa" quer dizer: texto inteiro, nada cortado, no lugar.
+
+- p. 1 (5): folha de rosto, texto inteiro; o alto de "Ética" e de "Fundamental" já vem cortado no scan; carimbo falhado e "207" à mão, do scan
+- p. 2 (6): datas das edições, certa; pontinhos do scan
+- p. 3 (7): "Obras do autor", certa; pontinho do scan no pé
+- p. 4 (8): "A sair" e "Traduções", certa; pontinhos do scan
+- p. 5 (9): índice, certa (o título começa mais baixo no próprio livro)
+- p. 6 (10): índice, certa
+- p. 7 (11): prefácio, certa
+- p. 8 (12): texto inteiro; **cerca de 13 mm para o lado da dobra**
+- p. 9 (13): página curta, texto inteiro; endireitada; **5,6 mm para o lado da dobra**
+- p. 10 (14): em branco, certa
+- p. 11 (15): "SOCIOLOGIA FUNDAMENTAL", certa
+- p. 12 (16): em branco, **menor que as outras**
+- p. 13 (17): abertura "Tema I, Artigo 1", certa
+- p. 14 (18): certa; pontinhos do scan
+- p. 15 (19): certa; pontinhos do scan
+- p. 16 (20): certa; pontinhos do scan
+- p. 17 (21): certa; começo de linhas um pouco falhado no scan
+- p. 18 (22): certa; letrinhas falhadas do scan
+- p. 19 (23): certa; letrinhas falhadas do scan
+- p. 20 (24): certa; letrinhas falhadas do scan
+- p. 21 (25): certa; letras falhadas do scan
+- p. 22 (26): certa; pontinhos do scan
+- p. 23 (27): certa; pontinhos do scan
+- p. 24 (28): certa; letras falhadas do scan na metade de baixo
+- p. 25 (29): certa; endireitada; cabeçalho e "29" falhados no scan
+- p. 26 (30): certa; pontinho do scan no alto
+- p. 27 (31): certa; tracinhos do scan sob "valor" e antes da última linha
+- p. 28 (32): certa; pontinho do scan no alto
+- p. 29 (33): certa; endireitada; começo das primeiras linhas falhado no scan
+- p. 30 (34): certa; pontinhos do scan
+- p. 31 (35): certa; começo das primeiras linhas falhado no scan
+- p. 32 (36): em branco, **menor que as outras**
+- p. 33 (37): abertura "Artigo 2", certa; pontinhos do scan
+- p. 34 (38): certa; pontinhos do scan
+- p. 35 (39): certa; endireitada; pontinho do scan
+- p. 36 (40): certa; pontinho do scan na margem
+- p. 37 (41): certa; letrinhas falhadas do scan
+- p. 38 (42): página curta, certa; pontinho do scan na margem
+- p. 39 (43): abertura "Artigo 3", certa
+- p. 40 (44): certa; pontinhos do scan na margem
+- p. 41 (45): certa; endireitada; palavras em itálico falhadas no scan
+- p. 42 (46): certa; pontinhos do scan
+- p. 43 (47): página curta, certa
+- p. 44 (48): em branco, certa
+- p. 45 (49): abertura "Artigo 4", certa; pontinhos do scan
+- p. 46 (50): certa
+- p. 47 (51): certa; tracinhos do scan sob "lógicos"
+- p. 48 (52): certa; pontinho do scan no alto
+- p. 49 (53): página um pouco mais curta, certa; endireitada
+- p. 50 (54): em branco, certa
