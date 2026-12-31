@@ -133,3 +133,16 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 218 a 222 (220 a 224): certas; linhas falhadas da digitalização; a 219 estava torta e ficou reta.
 - p. 223 (225): texto e nota inteiros; **sobe cerca de 7 mm** (número do caderno, 15).
 - p. 224 a 226 (226 a 228): certas, notas do pé inteiras; linhas falhadas da digitalização.
+- p. 227 a 231 (229 a 233): certas, nota do pé da 228 inteira; a 229 e a 231 estavam tortas e ficaram retas; linhas falhadas da digitalização na 228 e na 230.
+- p. 232 (234), em branco: **5 mm mais estreita**.
+- p. 233 (235), abertura artigo 3: texto inteiro; **sobe cerca de 9 mm**.
+- p. 234 a 237 (236 a 239): certas, nota do pé da 237 inteira.
+- p. 238 (240), página curta, 9 linhas: certa, no lugar; linhas falhadas da digitalização.
+- p. 239 (241), abertura artigo 4: texto e nota inteiros; **sobe cerca de 7 mm** (número do caderno, 16).
+- p. 240 a 248 (242 a 250): certas, uma por uma, com as notas do pé da 241, 243, 244, 245 e 248 inteiras; a 248 estava torta e ficou reta. Pontinho no alto das pares, da digitalização.
+- p. 249 (251), abertura artigo 5: certa; desce cerca de 2 a 3 mm.
+- p. 250 a 252 (252 a 254): certas; a 250 estava bem torta e ficou reta, com a nota inteira.
+- p. 253 (255), abertura artigo 6: certa.
+- p. 254 (256): certa, nota do pé inteira.
+- p. 255 (257): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 17).
+- p. 256 (258): certa.
