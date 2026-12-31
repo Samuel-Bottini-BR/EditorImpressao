@@ -1,0 +1,104 @@
+{
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/analise-dialectica-2-sombra.png",
+ "titulo": "Análise dialéctica: a sombra preta da beirada saiu",
+ "linha": "Páginas 24, 82, 115 e 180 do PDF. Corte à mão; na 82, a sombra foi coberta de branco com \"pintar por cima\".",
+ "paginas": [
+  24,
+  82,
+  115,
+  180
+ ],
+ "frases": [
+  "a sombra do scan, na beirada",
+  "ficavam pedaços da sombra",
+  "saiu, sem tocar nas letras"
+ ],
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/analise-dialectica.pdf",
+ "antes": "D:/Livros para imprimir/Mário Ferreira dos Santos/Análise dialéctica do marxismo/Análise dialéctica do marxismo.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/analise-dialectica-conteudo-conserto3.pdf",
+ "mapa": "saida_conserto/mapas/analise-dialectica-conteudo-conserto3.json",
+ "circulos": {
+  "24": [
+   0.87,
+   0.07,
+   0.97,
+   0.86
+  ],
+  "82": [
+   [
+    0.9,
+    0.01,
+    0.98,
+    0.96
+   ],
+   [
+    0.05,
+    0.97,
+    0.98,
+    0.995
+   ]
+  ],
+  "115": [
+   [
+    0.06,
+    0.03,
+    0.15,
+    0.9
+   ],
+   [
+    0.06,
+    0.92,
+    0.93,
+    0.965
+   ]
+  ],
+  "180": [
+   0.855,
+   0.59,
+   0.91,
+   0.92
+  ]
+ },
+ "circulos_original": {
+  "24": [
+   0.9,
+   0.06,
+   1,
+   0.8
+  ],
+  "82": [
+   [
+    0.96,
+    0,
+    1,
+    0.96
+   ],
+   [
+    0.02,
+    0.98,
+    0.98,
+    1
+   ]
+  ],
+  "115": [
+   [
+    0.04,
+    0,
+    0.12,
+    0.9
+   ],
+   [
+    0.02,
+    0.93,
+    0.98,
+    0.99
+   ]
+  ],
+  "180": [
+   0.87,
+   0.2,
+   1,
+   1
+  ]
+ }
+}

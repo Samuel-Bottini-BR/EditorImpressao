@@ -32,3 +32,25 @@
   registro. (O `colunas_da_planilha.csv` não tem linha deste livro: não criei.)
 - A cópia de antes de mexer do projeto não foi feita na pasta fixa (esqueci); o projeto como era continua na pasta antiga do
   agente que editou, e o PDF de antes está guardado.
+
+## Análise dialéctica do marxismo (31/12, 0h30 em diante)
+- Sem mudança: 222 páginas iguais às de hoje, ponto por ponto.
+- **O cabeçalho que sumiu não foi cortado: foi pintado.** O corte de hoje das p. 124, 143, 144, 194, 201 e 207 tem o cabeçalho dentro;
+  quem o apagou foi a "borda preta: pintar de branco" (o cabeçalho encostado na sombra do alto conta como borda). Com o corte à
+  mão, o programa deixa de pintar aquela página, e o cabeçalho volta. Por isso mesmo o corte à mão tem de fugir da sombra nos
+  QUATRO lados: escrevi o `corte_limpo.py`, que acha as letras, para antes da sujeira de cada lado e nunca passa da letra.
+- Janela escondida maior (2000 x 1700): a foto da ferramenta Cortar passa de 1,9 para 4,7 pontos por mm.
+- p. 59: o programa de medir ia deixar de fora os três asteriscos do fim; dei o pé à mão.
+- 3 de 84 alças não pegaram (p. 82, 102, 196); o `p44` agora dá uma segunda volta, e a conferência é de 1 ponto.
+- Capa (p. 1) e p. 50: ferramenta Mover, "tamanho da folha..." 20,7 x 30,61 cm; conteúdo 106% na capa (o fundo do scanner e as cunhas
+  ficam fora da folha) e 76% na p. 50 (a letra dela foi fotografada maior), levada para o alto. Capa no filtro Original.
+- **Primeira vez, errado:** as páginas fora da lista ficaram 0,7 mm mais baixas. A p. 82 mandava na altura do livro e a 142 na largura (o
+  programa faz o corte de todas do tamanho do maior conteúdo do livro); cortadas à mão, saíram dessa conta e as outras encolheram.
+  Nada foi trocado. `q_quem_manda.py` agora diz, antes de cortar, quais são essas páginas.
+- **Saída:** a 82 e a 142 voltaram ao corte automático, e a sombra delas foi coberta de branco com "pintar por cima" (ferramenta de
+  marcar retângulo), longe das letras. O programa avisou "este retângulo cobre letras" na 142: ampliei a página, são só os pontinhos da
+  sombra (o texto começa bem depois), e respondi "Pintar assim mesmo".
+- p. 68: o corte à mão tinha trazido de volta a sombra do alto; o alto desceu até junto do cabeçalho.
+- Prova: 222 páginas; 199 iguais ponto por ponto; mudaram só as 23 da lista; todas com 20,7 x 30,6 cm (4 têm 0,1 mm a mais, as mesmas de
+  antes). `erros.log` sem nada. PDF trocado; 1 linha do registro acertada; sem linha no `colunas_da_planilha.csv`.
+- **O que não deu inteiro:** p. 43, 55, 59, 68, 196 e 210: a sombra passa por cima das letras; saiu só até junto delas.

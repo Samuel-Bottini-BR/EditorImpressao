@@ -1,0 +1,14 @@
+{
+ "novo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/analise-dialectica-conteudo-conserto3.pdf",
+ "alvo": "D:/Livros para imprimir/Mário Ferreira dos Santos/Análise dialéctica do marxismo/Análise dialéctica do marxismo.pdf",
+ "ids": [
+  "MFS-006"
+ ],
+ "trocar": [
+  [
+   "Capa de papel em cores (Mágico pro). Duas páginas saem de tamanho diferente das outras (50 e 102). Ficaram pedaços da sombra preta da beirada em umas 16 páginas (ex.: 210).",
+   "Capa de papel em cores (Original)."
+  ]
+ ],
+ "acrescentar": "ACERTADO À MÃO em 31/12/2026: voltou o cabeçalho das p. 124, 143, 144, 194, 201 e 207; saiu a sombra preta das p. 9, 24, 61, 82, 102, 115, 142, 159 e 180; nas p. 43, 55, 59, 68, 196 e 210 ela saiu só até onde não toca em letra; a capa ficou com a cor do livro e sem as cunhas brancas; as p. 1, 50 e 102 ficaram do tamanho das outras (o texto da 50 foi reduzido a 76%). As outras 199 páginas são iguais às de antes, ponto por ponto. O PDF de antes está em pdfs\\antes-do-conserto, na pasta fixa dos projetos."
+}

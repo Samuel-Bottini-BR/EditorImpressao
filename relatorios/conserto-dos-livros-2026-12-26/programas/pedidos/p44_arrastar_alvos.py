@@ -37,7 +37,8 @@ for chave, a in alvos.items():
     c.ir_para_pagina(n - 1); esperar(8, lambda: c.indice_pagina == n - 1); esperar(3, lambda: False)
     vis = [w for w in J.findChildren(QWidget) if type(w).__name__ == "Visualizador" and w.isVisible()][0]
     tx0, ty0, tx1, ty1 = a["alvo"]
-    for lado in ("esquerda", "direita", "cima", "baixo"):
+    # duas voltas: às vezes o programa ainda está ocupado e uma alça não pega (31/12: 3 de 84); a segunda só mexe no que faltou
+    for lado in ("esquerda", "direita", "cima", "baixo") * 2:
         x0, y0, x1, y1 = retangulo(a["folha"], J.projeto.paginas[n - 1].recorte)
         xm, ym = (x0 + x1) // 2, (y0 + y1) // 2
         de, para = {"esquerda": ((x0, ym), (tx0, ym)), "direita": ((x1, ym), (tx1, ym)),
@@ -46,6 +47,6 @@ for chave, a in alvos.items():
             continue
         arrastar(vis, de, para)
     final = retangulo(a["folha"], J.projeto.paginas[n - 1].recorte)
-    ok = all(abs(u - v) <= 3 for u, v in zip(final, a["alvo"]))
+    ok = all(abs(u - v) <= 1 for u, v in zip(final, a["alvo"]))
     foto(vis, RASCUNHO / f"justo/depois-p{n:03d}.png")
     escreva(f"p. {n}: alvo {a['alvo']} corte {final} {'CONFERE' if ok else 'NÃO CONFERE'} recorte {J.projeto.paginas[n - 1].recorte}")

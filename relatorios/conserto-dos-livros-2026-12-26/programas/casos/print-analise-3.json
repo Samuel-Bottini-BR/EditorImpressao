@@ -1,0 +1,22 @@
+{
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/analise-dialectica-3-capa-e-tamanho.png",
+ "titulo": "Análise dialéctica: a capa e o tamanho das páginas",
+ "linha": "Páginas 1, 50 e 102, e a 101 ao lado, para comparar. Capa: filtro Original. Tamanho: ferramentas Mover e Cortar.",
+ "paginas": [
+  1,
+  50,
+  102,
+  101
+ ],
+ "frases": [
+  "como estão no scan (a 50 está deitada)",
+  "capa alaranjada e com cunhas brancas; folhas de três tamanhos",
+  "todas do mesmo tamanho: 20,7 x 30,6 cm"
+ ],
+ "mesma_escala": true,
+ "altura": 430,
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/analise-dialectica.pdf",
+ "antes": "D:/Livros para imprimir/Mário Ferreira dos Santos/Análise dialéctica do marxismo/Análise dialéctica do marxismo.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/analise-dialectica-conteudo-conserto3.pdf",
+ "mapa": "saida_conserto/mapas/analise-dialectica-conteudo-conserto3.json"
+}

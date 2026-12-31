@@ -6,6 +6,7 @@ caso: {"saida": prints/x.png, "titulo", "linha": livro, páginas e o que foi fei
 de agora), "tiradas": [páginas de antes], "paginas": [números do PDF de antes], "frases": [azul, laranja, verde],
 "mesma_escala": true (para o caso de tamanho da página), "altura": pontos de cada página (de fábrica 520), "pedaco": [x0,y0,x1,y1] em fração da página (mostra só o pedaço, ampliado),
 "circulos": {"<página>": [x0,y0,x1,y1]} em fração da página de antes; sem isso, o círculo vai onde o antes e o agora diferem;
+(pode ser uma lista de caixas); "circulos_agora": o mesmo, só para a faixa verde;
 "circulos_original": o mesmo, em fração da página do scan (sem isso, o lugar é achado pela imagem)}
 O lugar no original é achado comparando a imagem (matchTemplate): por isso eu abro cada print antes de usar.
 """
@@ -51,6 +52,12 @@ def juntar(cxs, perto=30):
     return cxs
 
 
+def em_pontos(q, im):
+    """As caixas do caso (fração da página; uma ou uma lista) em pontos da imagem."""
+    q = q if not q or isinstance(q[0], list) else [q]
+    return [[u[0] * im.shape[1], u[1] * im.shape[0], u[2] * im.shape[1], u[3] * im.shape[0]] for u in q]
+
+
 cols = []
 for n in c["paginas"]:
     k = resto.index(n) if n in resto else None
@@ -67,8 +74,7 @@ for n in c["paginas"]:
     o = img(orig, folha - 1, clip)
     boxes = []
     if str(n) in c.get("circulos", {}):
-        q = c["circulos"][str(n)]
-        boxes = [[q[0] * a.shape[1], q[1] * a.shape[0], q[2] * a.shape[1], q[3] * a.shape[0]]] if q else []
+        boxes = em_pontos(c["circulos"][str(n)], a)
     elif g is not None and g.shape == a.shape:
         # tinta de uma sem tinta por perto (6 pontos) na outra: o texto anda 0,1 a 0,2 mm e isso não é diferença
         ta, tg = ((cv2.cvtColor(v, cv2.COLOR_RGB2GRAY) < 150).astype(np.uint8) for v in (a, g))
@@ -120,10 +126,11 @@ for tit, cor, qual in (("ORIGINAL (o scan)", "#1f5fbf", 2), ("ANTES", "#d9730d",
     for col in cols:
         n, k, boxes, des = col[0], col[1], col[5], col[6]
         if qual == 2 and str(n) in c.get("circulos_original", {}):
-            u = c["circulos_original"][str(n)]
-            t = pronta(col[2], [[u[0] * col[2].shape[1], u[1] * col[2].shape[0], u[2] * col[2].shape[1], u[3] * col[2].shape[0]]])
+            t = pronta(col[2], em_pontos(c["circulos_original"][str(n)], col[2]))
         elif qual == 2:
             t = pronta(col[2], boxes if des else [], *(des or (0, 0)))
+        elif qual == 4 and str(n) in c.get("circulos_agora", {}) and col[4] is not None:
+            t = pronta(col[4], em_pontos(c["circulos_agora"][str(n)], col[4]))
         else:
             t = pronta(col[qual], boxes)
         nome = f"página {n}" if qual != 4 or k is None or k + 1 == n else f"página {k + 1} (era a {n})"

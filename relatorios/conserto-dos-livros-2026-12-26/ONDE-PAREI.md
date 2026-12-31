@@ -38,7 +38,7 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
 2. [~] Consertar, um livro por vez:
    - [x] Noologia geral: trocada. As 16 páginas da lista acertadas; as outras 207 iguais ponto por ponto.
    - [x] Comentário aos Versos Áureos
-   - [ ] Análise dialéctica do marxismo
+   - [x] Análise dialéctica do marxismo: trocada. As 23 páginas da lista mexidas (em 6 a sombra encosta na letra e ficou em parte); 199 iguais
    - [ ] Artificium
    - [ ] Aristóteles e as mutações (duas versões)
    - [ ] Curso de oratória

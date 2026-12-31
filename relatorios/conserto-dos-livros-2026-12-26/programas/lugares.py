@@ -33,3 +33,4 @@ def achar_pdf(nome: str) -> Path:
     """Um PDF dito pelo nome curto: `livros/x.pdf` ou `pdfs/x.pdf` (da pasta fixa), ou um caminho inteiro."""
     p = Path(nome)
     return p if p.is_absolute() else FIXA / p
+COPIA_ANTES = DADOS / "copias-antes-do-conserto"

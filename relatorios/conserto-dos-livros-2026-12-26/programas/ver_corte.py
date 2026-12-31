@@ -28,6 +28,9 @@ for n in pags:
     if n in alvos and "alvo" in alvos[n]:
         q = alvos[n]["alvo"]
         cv2.rectangle(im, (q[0], q[1]), (q[2], q[3]), (0, 0, 255), 1)
+        if "texto" in alvos[n]:                      # a caixa do texto que o corte_limpo.py achou, em verde
+            r = alvos[n]["texto"]
+            cv2.rectangle(im, (r[0], r[1]), (r[2], r[3]), (0, 170, 0), 1)
     m = 8
     im = im[max(0, y0 - m):y1 + m, max(0, x0 - m):x1 + m]
     A, L = im.shape[:2]
