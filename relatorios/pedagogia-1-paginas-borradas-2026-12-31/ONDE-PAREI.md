@@ -12,6 +12,6 @@ O que não li: o resto do diário e do ONDE-PAREI de quem editou (outros livros)
 
 ## Andamento
 1. [x] Copiar o projeto e provar que ele dá o mesmo livro: o PDF sai igual nas 256 páginas, ponto por ponto (`pdfs\pedagogia-1-igual.pdf`).
-2. [ ] As 30 páginas.
+2. [x] As 30 páginas: abri 30 de 30 ao lado da foto; em nenhuma a letra está menos legível (tabela no diário, imagens em `prints/`).
 3. [ ] O PDF inteiro, conferido e gravado.
 4. [ ] O relatório e a entrega.
