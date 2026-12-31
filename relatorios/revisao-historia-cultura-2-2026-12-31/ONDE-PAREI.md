@@ -19,7 +19,7 @@ Item 1 pronto (31/12/2026, 11:46): 201 páginas olhadas e medidas, 9 prints. Fal
 
 1. [x] Olhar as 201 páginas, cada uma ao lado do original; anotar cada erro com print; ver se alguma página do original que é do livro ficou
    de fora. Commit a cada 50 páginas.
-2. [ ] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
+2. [x] As notas para a skill dos revisores (`notas-para-a-skill-do-revisor`, três formatos).
 3. [ ] O relatório `erros` (três formatos), a comparação com o que quem editou disse, e este ONDE-PAREI com o formulário da entrega.
 
 ## Arquivos que vou mexer
