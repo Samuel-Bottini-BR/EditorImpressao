@@ -89,7 +89,7 @@ mentira; a medida de verdade vem depois da tabela.
 
 | cuidado da gerente | como ficou | prova |
 |---|---|---|
-| 1. só em `tentar()`, para todas as ferramentas | `core/motor_da_pagina._VezNaFila`, usada só por `tentar`. Nenhuma ferramenta mudou | `test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez` (as 18 ferramentas) e `test_d1188_a_fila_mora_num_lugar_so` |
+| 1. só em `tentar()`, para todas as ferramentas | `core/motor_da_pagina._VezNaFila`, usada só por `tentar`. Nenhuma ferramenta mudou | `test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez` (18 falhas, em 14 ferramentas) e `test_d1188_a_fila_mora_num_lugar_so` |
 | 2. nunca no fio da tela | no fio da tela `tentar` não espera: tenta as três vezes na hora, como antes. O "Tentar de novo" do corte à mão saiu do fio da tela: usa a tarefa do "dividir" da grade, com a bolinha e o botão desligado; se a pessoa mexeu na linha enquanto isso, fica a dela | `test_d1188_o_fio_da_tela_nunca_espera_na_fila` e `test_d1188_o_tentar_de_novo_do_corte_a_mao_nao_para_a_janela` |
 | 3. larga as imagens e sai na hora | quem espera larga a folha aberta e a página preparada, e olha dez vezes por segundo se ainda a querem | `test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar` (PDF, análise, tamanho do livro, margens, marcações, Automático e o "depois" dele), `test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai` (ir para longe, abrir outro livro, fechar) e `test_d1188_a_tela_cheia_dos_filtros_nao_segura_a_fila` |
 | 4. nada de trava em círculo | ninguém chama `tentar` com outra tranca na mão; o `tentar` de dentro não espera; passados 120 s, tenta assim mesmo e, se falhar, vem o aviso | `test_d1188_um_tentar_dentro_do_outro_nao_espera_por_si_mesmo`, `test_d1188_o_pdf_com_todas_as_paginas_sem_memoria_termina_e_sai_igual` (4 páginas juntas, ponto por ponto igual) e `test_d1188_o_prazo_da_fila_acaba_e_a_pagina_e_tentada_assim_mesmo` |
@@ -382,7 +382,36 @@ Também com erro de mentira, fora dos testes: `conserto/passos_com_erro.py`, `te
 
 ## Arquivos que vou mexer
 
-Os do "Pode mexer" da ordem, itens 2 a 6. Os que mudaram estão em "Arquivos criados ou alterados".
+Os do "Pode mexer" da ordem, itens 2 a 6. Os que mudaram:
+
+- `core/analise.py`
+- `core/automatico.py`
+- `core/avisos.py`
+- `core/camadas.py`
+- `core/cores_scantailor.py`
+- `core/desentortar_scantailor.py`
+- `core/detectar_regioes.py`
+- `core/filtros.py`
+- `core/gravura_scantailor.py`
+- `core/linhas_do_texto.py`
+- `core/luz_scantailor.py`
+- `core/motor_da_pagina.py`
+- `core/pipeline.py`
+- `core/pontinhos_scantailor.py`
+- `core/preto_e_branco_scantailor.py`
+- `core/st_ferramentas.py`
+- `tests/test_decisoes_d1188_ferramenta_que_falha.py`
+- `tests/test_motor_da_previa_parte3_conserto.py`
+- `ui/automatico.py`
+- `ui/janela_dos_avisos.py`
+- `ui/janela_principal.py`
+- `ui/tarefas.py`
+- `ui/tela_ampliada.py`
+- `ui/tela_conferir.py`
+- `ui/tela_final.py`
+- `ui/widgets/aviso_da_ferramenta.py`
+- `ui/widgets/filtros_tela_cheia.py`
+- `ui/widgets/paginas_lado_a_lado.py`
 
 ## O que foi feito
 
@@ -424,7 +453,7 @@ Os do "Pode mexer" da ordem, itens 2 a 6. Os que mudaram estão em "Arquivos cri
 - D-1041, D-649 e D-547 (a figurinha e a tela iguais ao PDF):
   `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_margens_iguais_e_dois_desfazer_a_figurinha_e_a_do_pdf`.
 - D-1046 (fica a de antes até a nova chegar): `tests/test_decisoes_motor_da_previa.py` continua passando.
-- D-1048 (nenhum ponto do PDF muda): @@PDFIGUAL@@
+- D-1048 (nenhum ponto do PDF muda): as seis páginas de teste e as 50 do Boécio saem iguais, ponto por ponto (`conserto/pdf_igual.txt`).
 - D-1053 e D-065 (o que está pronto continua guardado): `tests/test_motor_da_previa_parte3_conserto.py::test_d065_o_que_nao_falhou_continua_guardado_no_disco`.
 - D-588, D-659, D-1080, D-1093, D-1122 e D-1123 (não mexer nas gravuras, nos filtros, nas Margens e na regra do "Tirar o fundo"): nenhuma
   conta mudou; a gravura estourada escolhida continua guardada (a mesma prova do D-065).
@@ -455,25 +484,37 @@ A prova que cobra o mesmo em todos os caminhos: `tests/test_decisoes_d1188_ferra
 - **GitHub, rodada 52942951532** (commit `ad2532a2`, com a fila): só falham os dois testes antigos do "Tirar o fundo" (`assert 3 == 1` e
   `assert 6 == 1`), que esperam o Samuel. A conferência "falha na partida", o porteiro e os botões passam. A rodada final fica para depois
   da resposta dele.
-- **No PC, um arquivo por vez, no código com a fila:** @@NOPC@@ Só falham os mesmos dois.
+- **No PC, um arquivo por vez, no código com a fila:** os 65 arquivos ao redor (Dividir, Automático, avisos, prévia, desentortar, margens,
+  gravuras, "Para revisar", impressão, memória). Só falham os mesmos dois.
 - **As provas da fila no código de antes dela (`694e4b76`):** as do "uma de cada vez", a do PDF e a do "Tentar de novo" falham.
-- **PDF igual:** @@PDFIGUAL2@@
+- **PDF igual:** código de partida contra o de agora, no programa inteiro: 56 páginas comparadas ponto por ponto, nenhuma diferente
+  (`conserto/pdf_igual.txt`, imagens em `conserto/pdf/`).
 
 ## Máquina ou olho
 
 - **Máquina:** os testes, o PDF ponto por ponto, os tempos e a medida da falta de memória.
-- **Olho:** as dez fotos `conserto/item5-*.png`, abertas uma por uma. O Samuel ainda não viu o aviso funcionando no programa.
+- **Olho:** as treze fotos `conserto/item5-*.png` (dez abertas no item 5, as três do corte à mão agora) e as sete de `conserto/pdf/`, abertas uma por
+  uma. O Samuel ainda não viu o aviso funcionando no programa.
 
 ## O print que prova
 
 `conserto/item5-0-tentando-a-bolinha-gira.png` (tentando), `conserto/item5-1-uma-pagina.png` (o aviso) e
 `conserto/item5-6-depois-do-tentar-de-novo.png` (certo, sem aviso). Uma foto por lugar: `conserto/item5-2-duas-lado-a-lado.png`,
 `conserto/item5-3-ver-de-perto.png`, `conserto/item5-4-tela-cheia-dos-filtros.png`, `conserto/item5-5-automatico.png`,
-`conserto/item5-7-antes-de-processar.png`, `conserto/item5-8-ficou-pronto.png` e `conserto/item5-9-o-filtro-parou-o-pdf.png`.
+`conserto/item5-7-antes-de-processar.png`, `conserto/item5-8-ficou-pronto.png` e `conserto/item5-9-o-filtro-parou-o-pdf.png`. O "Tentar de
+novo" do corte à mão, com a conta por trás: `conserto/item5-10-corte-a-mao-o-aviso.png`, `conserto/item5-11-corte-a-mao-tentando.png` e
+`conserto/item5-12-corte-a-mao-certo.png` (Gradus, folha 5, dividida à mão, ainda sem filtro).
 
 ## Páginas em que foi conferido
 
-@@PAGINAS@@
+Todas tiradas do PDF, antes e agora, e todas "igual":
+
+- Palatino, p. 66 e p. 67: endireitada, cortada, limpa, com as gravuras, Preto e branco. Igual.
+- Graduale, p. 221: o mesmo caminho, Preto e branco. Igual.
+- Siebmacher, p. 9: o mesmo caminho e as Margens iguais, Mágico pro. Igual.
+- Marial, p. 7: endireitada, cortada, limpa, Mágico pro. Igual.
+- Na escola de Jesus, p. 35: endireitada, cortada, limpa, com as gravuras, Mágico pro. Igual.
+- Boécio, p. 1 a 50: endireitado, cortado, limpo, com as gravuras, Mágico pro. Iguais. A máquina comparou as 50; abri só a foto da p. 10.
 
 ## Velocidade
 
@@ -564,5 +605,6 @@ Nenhuma.
 
 ## Commit
 
-Um por item, neste ramo: item 1 `25074b6a`; item 2 `c05847cb`; item 3 `ea7f3335` e `e78d161d`; item 4 (sem marca) `8e7f1e23`, `a83074b1` e
-`bf5f701f`; item 5 `10aeeb14` (em andamento) e o que fecha o item.
+Um por item, neste ramo: item 1 `25074b6a`; item 2 `c05847cb`; item 3 `ea7f3335` e `e78d161d`; item 4 (sem marca) `8e7f1e23`, `a83074b1`,
+`bf5f701f`, `ad2532a2` (a fila), `9cc25617` e a medida dela; item 5 `10aeeb14`, `70028cc5`, `fbdeb13c` e `694e4b76`; item 6 em andamento. O
+último que mexe no programa é `ad2532a2`.

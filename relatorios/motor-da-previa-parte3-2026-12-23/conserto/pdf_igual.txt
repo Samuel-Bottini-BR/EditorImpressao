@@ -1,0 +1,34 @@
+O PDF mudou? Não. 31/12/2026, partida (3afc803d) contra agora (ad2532a2), no PC do Samuel, um de cada vez.
+O livro é aberto no programa (escondido), passa pelo Automático com o caminho dele, "Todas as páginas" é rolada até o fim, e o PDF é gravado.
+Compara todos os pontos da imagem de cada página dentro dos dois PDFs (conferencia-parte3/pdf_igual.py, pdf_igual.sh e comparar_pdf.py).
+Do Boécio, as 50 páginas foram comparadas pela máquina e só a foto da página 10 foi aberta.
+
+palatino_p066: 1 páginas antes, 1 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (1839, 1251, 3)
+palatino_p067: 1 páginas antes, 1 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (1836, 1257, 3)
+graduale_p221: 1 páginas antes, 1 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (5434, 3855, 3)
+siebmacher_p009: 1 páginas antes, 1 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (1368, 1890, 3)
+marial_p007: 1 páginas antes, 1 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (3876, 2897, 3)
+escola_p035: 1 páginas antes, 1 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (2965, 1937, 3)
+boecio: 50 páginas antes, 50 agora, diferentes 0 []
+   pontos diferentes na foto: 0 (1383, 919, 3)
+
+palatino_p066 antes codigo de saida 0 12 s
+palatino_p066 agora codigo de saida 0 12 s
+palatino_p067 antes codigo de saida 0 9 s
+palatino_p067 agora codigo de saida 0 8 s
+graduale_p221 antes codigo de saida 0 17 s
+graduale_p221 agora codigo de saida 0 17 s
+siebmacher_p009 antes codigo de saida 0 13 s
+siebmacher_p009 agora codigo de saida 0 12 s
+marial_p007 antes codigo de saida 0 16 s
+marial_p007 agora codigo de saida 0 16 s
+escola_p035 antes codigo de saida 0 19 s
+escola_p035 agora codigo de saida 0 19 s
+boecio antes codigo de saida 0 140 s
+boecio agora codigo de saida 0 150 s
