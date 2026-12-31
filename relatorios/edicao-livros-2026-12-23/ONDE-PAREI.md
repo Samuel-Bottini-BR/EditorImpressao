@@ -370,6 +370,14 @@ Fora desta rodada (tipos A e D):
 
 Por grupo: {'A comum': 20, 'A latim LuraDocument': 4, 'D comum': 24, 'D 150 pontos': 7} total: 55
 
+## Pedido
+
+- Papel: implementador
+- Título: Terceira rodada de edição, continuação 4: a Filosofia e cosmovisão e o primeiro livro de dois grupos novos
+- Decisões: D-1161, D-1172, D-1180, D-1181, D-1194
+- Commit de partida: 4ce698d9
+- Ramo: edicao-livros-continuacao4-2026-12-30
+
 ## Arquivos que vou mexer
 
 **Continuação 4 (30 e 31/12):**
@@ -619,7 +627,7 @@ e saíram iguais no PDF nas que conferi em par. Prova (print): `prints/legibilid
 **Continuação 4 (30 e 31/12):**
 
 Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3
-pulados). Rodada do GitHub no ramo `edicao-livros-continuacao4-2026-12-30`: RODADA_AQUI.
+pulados). Rodada do GitHub no ramo `edicao-livros-continuacao4-2026-12-30`: **52946014754**, ESTADO_AQUI.
 
 
 **Continuação (24/12):** nenhum arquivo do programa mudou. Rodada do GitHub **51576264023** no ramo `edicao-livros-continuacao-2026-12-24` (ponta `d07d9450`): **passou** (porteiro, as 5 partes da suíte, botões e prints da janela real). Os ganchos de commit rodaram os testes da trava (42 passaram, 3 pulados).

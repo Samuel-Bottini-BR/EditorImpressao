@@ -8,12 +8,14 @@ nada.
 ## 30 e 31/12: um livro pronto e os dois primeiros de um tipo novo
 
 **Pronto e gravado:**
+
 - **Filosofia e cosmovisão** (Mário): 264 páginas, em `D:\Livros para imprimir\Mário Ferreira dos Santos\Filosofia e cosmovisão\`.
   **Avisos:** faltam no próprio arquivo as páginas 1 a 4, e a folha de rosto veio cortada no alto, sem o nome do autor (para ter inteira é
   preciso outra cópia). É um xerox fraco: há manchas em 217, 220, 223, 224 e 247, e linhas falhadas em 97, 128, 130 e 131. Isso já vem assim.
   Provas: [folha de rosto](prints/legibilidade-cosmovisao-1.png) · [texto](prints/legibilidade-cosmovisao-2.png).
 
 **Editados e guardados, esperando a sua resposta (não gravados):**
+
 - **Opera parva** (Lúlio, em latim, 1746): 208 páginas. A letra entra com 400 pontinhos por polegada e o programa grava com 300. Ver a pergunta 3.
 - **Dicionário de pedagogia e puericultura, volume I** (Mário): 256 páginas, com as 8 páginas de fotografias em tons de cinza. Em 30 páginas a foto veio
   borrada num canto, e ali a letra sai mais grossa. **Aviso:** só o volume I (A a G) está na planilha. Ver a pergunta 4.
@@ -22,17 +24,20 @@ nada.
 e os seus dados não mudaram (53 arquivos conferidos antes e depois). [Prova](prints/dados-2-um-livro-so.png).
 
 **Páginas acertadas à mão** (número no PDF):
+
 - Filosofia e cosmovisão, 32: 7, 9, 13, 18, 24, 53, 55, 65, 68, 74, 85, 91, 93, 96, 109, 112, 114, 115, 117, 124, 133, 136, 138, 142, 173, 177, 179, 194,
   244, 252, 258, 263.
 - Opera parva, 4: 8, 50, 158, 194.
 - Dicionário, 30: 1, 3, 4, 5, 6, 9, 14, 16, 22, 35, 36, 59, 61, 62, 75, 77, 80, 101, 130, 140, 157, 183, 186, 188, 208, 220, 221, 240, 241, 256.
 
 **Defeitos que já vêm no livro escaneado** (não são do programa):
+
 - Opera parva: letras cortadas na beirada em 105, 141, 147, 149, 173 e 181; na 11 a tinta está quase apagada.
 - Dicionário: um dono repôs à caneta palavras de um rasgo na página impressa 191; há um rabisco e uma fita na folha de rosto; o pedaço borrado em 30
   páginas.
 
 **Defeitos do programa vistos nestes três livros** (nada foi consertado; vão para a Lista de bugs):
+
 1. **O Preto e branco quebra a letra no pedaço escuro e borrado da foto, sem aviso.** Existe a opção de escurecer sozinho o texto falhado, que você
    pediu em 08/10. Ela só age junto com "Só as letras", e por isso não agiu. [Print](prints/pergunta-4-resumo.png).
 2. **O corte de sempre come o número da página** em 43 páginas ou mais da Opera parva. [Print](prints/defeito-opera-corte-de-sempre-numero.png).
@@ -52,6 +57,13 @@ ou mais baixas que a vizinha (na Filosofia e cosmovisão, até 1,6 cm em 9 pági
 **Erros meus, corrigidos:** escrevi que o programa achava 2 das 8 fotografias, e ele acha as 8 (olhei uma imagem pequena demais). Só vi a
 letra quebrada do Dicionário depois do quarto PDF, porque nenhuma medida minha a procurava; fiz uma medida para isso.
 
+**Prontos em 26/12, pelo agente anterior** (não tinham entrado neste relatório; os avisos inteiros estão no registro):
+
+- Noologia geral, 223 páginas (faltam 2 folhas no scan) · O problema social, 223 · O homem perante o infinito, 249 · Psicologia, 284 ·
+  Práticas de oratória, 229 · Sociologia fundamental e Ética fundamental, 242 · Teoria do conhecimento, 259.
+- Tratado de economia, volumes I e II, 223 e 221 · Tratado de simbólica, 253 · Páginas várias, 233.
+- Métodos lógicos e dialécticos, volume I, 248 · volume II, 231 (**faltam as páginas 81 a 96 no próprio arquivo**) · volume III, 247.
+
 **Faltam ainda, dos tipos com receita:** 19 volumes das Obres de Ramon Lull e 6 livros fracos do Mário (Convite à filosofia, Filosofia e história da
 cultura I, II e III, Ontologia e cosmologia, Pitágoras e o tema do número).
 
@@ -61,6 +73,7 @@ A letra entra com 400 pontinhos por polegada e sai com 300, em todas as páginas
 ([print](prints/pergunta-3-resumo.png)). É defeito do programa, e o conserto você já decidiu em 30/12, mas ainda não foi feito.
 
 **O que você escolhe:**
+
 - **A) Esperar o conserto.** O trabalho está guardado: depois é só gerar o PDF de novo.
 - **B) Seguir agora**, com 300 pontinhos, neste e nos outros deste tipo.
 - **Só comentário.**
@@ -73,6 +86,7 @@ Em 30 páginas a foto veio escura e fora de foco num canto, perto da lombada. Co
 preto" só nessas páginas: dá para ler tudo, mas a letra fica mais grossa ([print com os três jeitos](prints/pergunta-4-resumo.png)).
 
 **O que você escolhe:**
+
 - **A) A letra mais grossa, no papel branco.** Gravo o livro como está e sigo assim com outros desse tipo.
 - **B) Essas 30 páginas como na foto:** a letra como veio, mas em papel cinza, no meio de um livro de papel branco.
 - **C) Esperar uma foto melhor** dessas páginas. O livro fica guardado.
@@ -81,6 +95,8 @@ preto" só nessas páginas: dá para ler tudo, mas a letra fica mais grossa ([pr
 **Sugestão: A.** Lê-se tudo e o livro sai inteiro em papel branco. A força se ajusta página por página: dá para mudar depois.
 
 ## Continuação de 24/12: mais 5 livros do Mário prontos
+
+(Daqui para baixo é o relatório de 23 e 24/12, como foi escrito na época. O que falta hoje está no alto.)
 
 Um agente novo continuou de onde o anterior parou e editou mais 5 livros (6 PDFs), todos de duas páginas por folha:
 
