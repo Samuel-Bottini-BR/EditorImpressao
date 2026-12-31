@@ -52,7 +52,7 @@ EM ANDAMENTO: item 1. Medidas feitas; falta olhar as 253 páginas.
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 253, cada uma ao lado do original.
+Olhadas 150 de 253, cada uma ao lado do original.
 
 - 1: só o título "Tratado de Simbólica"; certa; três pontinhos do scan
 - 2: datas das edições e aviso do pé inteiros; risquinho em pé no alto, do scan
@@ -154,3 +154,53 @@ Olhadas 100 de 253, cada uma ao lado do original.
 - 98 (impressa 102): certa
 - 99 (impressa 103): certa
 - 100 (impressa 104): certa
+- 101 (impressa 105): certa; número da página falhado no scan
+- 102 (impressa 106): certa; número da página quase ilegível: é do scan (lê-se "106" só pela ordem)
+- 103 (impressa 107): certa (o original torto saiu reto)
+- 104 (impressa 108): certa
+- 105 (impressa 109): certa
+- 106 (impressa 110): certa
+- 107 (impressa 111): certa
+- 108 (impressa 112): certa
+- 109 (impressa 113): certa
+- 110 (impressa 114): certa
+- 111 (impressa 115): certa
+- 112 (impressa 116): certa
+- 113 (impressa 117): certa
+- 114 (impressa 118): certa
+- 115 (impressa 119): certa
+- 116 (impressa 120): ERRO 1: página que termina antes, texto 14 mm mais baixo que nas outras
+- 117 (impressa 121): ERRO 2: abertura, texto 5 mm mais alto que no livro; título em letra desenhada inteiro
+- 118 (impressa 122): certa; letras falhadas no scan
+- 119 (impressa 123): certa
+- 120 (impressa 124): certa
+- 121 (impressa 125): certa (o quadro positivo e opositivo inteiro)
+- 122 (impressa 126): certa
+- 123 (impressa 127): certa
+- 124 (impressa 128): certa
+- 125 (impressa 129): certa
+- 126 (impressa 130): certa; número da página fraco no scan
+- 127 (impressa 131): certa; começo das linhas e número da página falhados no scan
+- 128 (impressa 132): certa (as duas chaves inteiras)
+- 129 (impressa 133): certa
+- 130 (impressa 134): ERRO 2: abertura, texto 7 mm mais alto que no livro; letras falhadas no scan
+- 131 (impressa 135): certa (nota longa inteira); número da página fraco no scan
+- 132 (impressa 136): certa
+- 133 (impressa 137): certa
+- 134 (impressa 138): certa
+- 135 (impressa 139): certa (o original torto saiu reto)
+- 136 (impressa 140): certa (o original torto saiu reto); pontinho do scan no meio
+- 137 (impressa 141): certa (figura do círculo inteira); fim das linhas fraco no scan
+- 138 (impressa 142): ERRO 2: abertura, texto 6 mm mais alto que no livro
+- 139 (impressa 143): certa; fim das primeiras e das últimas linhas quase apagado e número da página fraco: é do scan
+- 140 (impressa 144): certa
+- 141 (impressa 145): certa (figura do Yang-Yin inteira); fim das linhas quase apagado: é do scan
+- 142 (impressa 146): certa (vem da folha 73 do scan)
+- 143 (impressa 147): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; cortada à mão; texto inteiro; o risco em pé do pé da página, do scan, saiu
+- 144 (impressa 148): ERRO 2: abertura, texto 8 mm mais alto que no livro
+- 145 (impressa 149): certa
+- 146 (impressa 150): certa
+- 147 (impressa 151): certa
+- 148 (impressa 152): certa
+- 149 (impressa 153): certa (o original torto saiu reto)
+- 150 (impressa 154): cortada à mão; inteira; certa
