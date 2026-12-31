@@ -143,6 +143,22 @@ use as palavras da skill `perguntar-ao-samuel`.
 | **E. Texto digitado** (24) | primeiro livro feito (22/12, MFS-010); espera o Samuel | Nenhum filtro melhora nada. Passar pelo programa transforma cada página em imagem: o texto deixa de se selecionar e o arquivo vai de 0,6 para 53 MB; o agente sugeriu copiar como está, sem as margens. Na "Origem dos grandes erros" o Samuel escolheu o digitado, com **índice novo com o número das páginas** e a **diagramação conferida** contra o impresso antes (D-1134). |
 | **B. Scan em tons** (10) | primeiro livro feito (22/12, MFS-006); espera o Samuel | Girar à mão as páginas deitadas; Preto e branco no livro e Mágico pro na capa em cores; a borda preta ajuda com a sombra da beirada, mas a capa precisa de "não cortar esta" (seção 7). Ficaram sombras em ~7% das páginas. |
 
+### O texto nunca sai menos legível do que era (D-1199)
+
+O Samuel, em 31/12/2026: "o texto nunca pode sair menos legivel do que era antes de passar pela edição." Vale para toda página de texto e
+passa na frente do papel branco e da receita do tipo.
+
+- **Compare de perto com o original no pedaço pior da página** (perto da dobra, no escuro, onde a foto está borrada), não no meio, onde a
+  letra é boa. Letra que perde o traço fino, letra que entope ("e", "a", "s" fechados) e letra que se lê com mais esforço são perda, mesmo
+  que "dê para ler tudo" e que nenhuma medida acuse. Para achar as páginas: `borrados.py` (continuação 4), e depois o olho.
+- **Aumentar a "Força do preto" não conserta letra borrada:** troca a letra quebrada pela entupida. Na foto borrada, os 13 jeitos do Preto
+  e branco saem quase iguais (Dicionário de pedagogia, vol. I, p. 204, 31/12).
+- **O que guardou a letra nessa página, com o papel quase branco:** Preto e branco com a página inteira marcada como gravura (ferramenta
+  Marcar), "Gravuras em tons de cinza" e "Igualar a luz da página" (painel "Filtro da página"), só nas páginas ruins. A letra fica em cinza,
+  como na foto. Só com "Gravuras em tons de cinza", sem igualar a luz, o papel fica cinza. Medido por programa em duas páginas (204 e a
+  página 172 do PDF), ainda não feito pela janela nem num PDF inteiro.
+- **Se nenhum jeito deixa a letra tão legível quanto antes, não grave o livro:** guarde, monte a foto e pergunte ao Samuel.
+
 ## 5. O corte: testar os jeitos e ficar com o que não perde nada
 
 Cada jeito de cortar já deu um defeito:
@@ -197,7 +213,8 @@ lados com o das vizinhas do mesmo tipo (26/12).
 6. O número da página e o cabeçalho presentes onde estão no original.
 7. A folha dobrável sem repetir (saiu duas vezes num livro de 22/12).
 8. A capa com a cor certa, sem cunhas brancas nas beiradas.
-9. Pelo menos 2 páginas lado a lado com o original, de longe e de perto (`legibilidade.py`); no primeiro livro de um tipo ou grupo
+9. Pelo menos 2 páginas lado a lado com o original, de longe e de perto (`legibilidade.py`), e **de perto todo pedaço borrado ou escuro: a
+   letra não pode estar menos legível que no original (D-1199)**; no primeiro livro de um tipo ou grupo
    novo, 4 a 6 (texto, nota de rodapé, folha de rosto, figura, página escura), com "nada perdido" ou o que se perdeu.
 10. **Abrir cada imagem** antes de dizer que está bom (skill `conferir-testes-visuais`).
 11. A página "deixada em branco" sai de outro tamanho que as outras (menor com "seguindo o conteúdo", maior com o corte de sempre):
@@ -243,6 +260,7 @@ lados com o das vizinhas do mesmo tipo (26/12).
 - Achar que o corte tirou toda a sombra: sobrou em 16 páginas (Análise Dialéctica) e em 44 com riscos pretos (Artificium).
 - Esperar o antes e depois da janela do Automático: pode levar minutos; a tela cheia dos filtros é mais rápida para comparar.
 - Escolher o filtro pela página inteira de longe.
+- Subir a "Força do preto" ao máximo na letra borrada e sugerir isso ao Samuel, com a letra pior que a da foto (31/12, D-1199).
 - Dar o livro por bom olhando 4 a 6 páginas: o conferente das 412 páginas achou 7 erros que quem editou não viu ("nada perdido") —
   o número da página e o cabeçalho sumidos, riscos da beirada, a figura dobrável duas vezes, a capa com outra cor e maior, páginas de
   outro tamanho, sombra.
@@ -304,4 +322,4 @@ lados com o das vizinhas do mesmo tipo (26/12).
 - Revisores de 24 e 26/12 (A sabedoria do ser e do nada, Temas sociais, Oratória, Filosofia da crise, Noologia geral, Problema social): as
   notas e os erros de cada um, em `.claude/worktrees/revisao-*/relatorios/`.
 - Comparações do digitado: `.claude/worktrees/conferencia-texto-filosofias/` e `conferencia-texto-origem-erros/` (relatório `texto-igual`).
-- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, D-1148, D-1149, D-1151, D-1172, D-1174, D-1177, D-1180, D-1181, D-1184, no Livro de decisões.
+- Decisões: D-1097, D-1098, D-1106, D-1109 a D-1113, D-1116, D-1120, D-1127 a D-1135, D-1141, D-1148, D-1149, D-1151, D-1172, D-1174, D-1177, D-1180, D-1181, D-1184, D-1199, no Livro de decisões.

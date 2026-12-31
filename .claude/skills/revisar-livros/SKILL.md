@@ -51,6 +51,9 @@ edição: "queremos um livro que possa ser impresso e não se perca conteudo, no
 6. **Abra todas as imagens, uma por uma** (quatro a seis de cada vez), e escreva uma linha por página no ONDE-PAREI
    ("certa" ou o erro), com commit a cada 50. Nenhum programa substitui olhar: a sombra que sobrou, um fio fino, uma letra
    apagada pelo filtro só se veem na imagem.
+   **O texto nunca pode sair menos legível do que era antes da edição** (D-1199, 31/12). Em cada página, compare a letra com a do original no
+   pedaço pior (perto da dobra, no escuro, no borrado), de perto, com 200 pontos por polegada ou mais: traço fino que sumiu, letra entupida
+   ou mais difícil de ler que na foto é **erro da edição**, mesmo que se leia tudo. Só é "do scan" a letra que já está ruim igual no original.
 7. **Olhe as páginas em par**, a par à esquerda e a ímpar à direita, como o livro aberto fica. É assim que se vê o
    cabeçalho pulando de altura ou o pé desalinhado (tomos 1 e 3).
 8. **Para cada página fora do padrão, meça a mesma coisa no original.** Se no original ela está no lugar das vizinhas e no
@@ -234,4 +237,4 @@ As notas de cada revisor seguem estas seções (as dos tomos 1 e 3 são o modelo
 - Notas dos revisores de 24 e 26/12: ramos `revisao-sabedoria-ser-nada-2026-12-24`, `revisao-temas-sociais-2026-12-26`,
   `revisao-oratoria-2026-12-26`, `revisao-filosofia-crise-2026-12-26`, `revisao-noologia-geral-2026-12-26` e
   `revisao-problema-social-2026-12-26`, na pasta `relatorios/` com o mesmo nome.
-- Decisões: D-1184, D-1097, D-1106, D-1150, D-1154, D-1156, D-1158, D-1162 (`docs/plano/DECISOES.md`).
+- Decisões: D-1199, D-1184, D-1097, D-1106, D-1150, D-1154, D-1156, D-1158, D-1162 (`docs/plano/DECISOES.md`).

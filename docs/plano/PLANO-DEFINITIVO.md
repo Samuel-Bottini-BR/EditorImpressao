@@ -1311,3 +1311,4 @@ Feito pelo agente de layout, a partir do plano discutido na conversa separada (v
 | 31/12/2026 | **Entra na lista de coisas para fazer: tirar e devolver o fundo pelo botão direito da página (D-1196).** Ele: "1- pode botar na lista de coisas para fazer colocar isso no botão direito" | chat | Samuel |
 | 31/12/2026 | **Os dois testes antigos do "Tirar o fundo" passam a esperar as três tentativas e o aviso, para o conserto do motor poder terminar (D-1197).** Ele: "ok" | chat | Samuel |
 | 31/12/2026 | **Aprovado o pedido que termina o conserto do motor, com um agente novo; o de ontem fica encerrado (D-1198).** Ele: "ok" | chat | Samuel |
+| 31/12/2026 | **Regra nova da edição dos livros: o texto nunca sai menos legível do que era antes de passar pela edição (D-1199).** Ele: "pode colocar isso como aprendizado da skil, o texto nunca pode sair menos legivel do que era antes de passar pela edição." | chat | Samuel |
