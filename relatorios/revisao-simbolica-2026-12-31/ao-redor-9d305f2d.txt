@@ -1,0 +1,91 @@
+# Testes afetados e o que está ao redor
+
+Versão: 9d305f2dfe78604f57ca37dd88f2241cb9e511f9 (partida 9eb6d8fdd0ef0dd9bab5096e5b15625ee8a66c89)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-simbolica-2026-12-31/ONDE-PAREI.md
+- relatorios/revisao-simbolica-2026-12-31/erros.html
+- relatorios/revisao-simbolica-2026-12-31/erros.md
+- relatorios/revisao-simbolica-2026-12-31/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-simbolica-2026-12-31/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-simbolica-2026-12-31/prints/aviso-dividida-fora-da-dobra.png
+- relatorios/revisao-simbolica-2026-12-31/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-simbolica-2026-12-31/prints/certo-folhas-tiradas.png
+- relatorios/revisao-simbolica-2026-12-31/prints/do-scan-risco-numero-e-linhas-fracas.png
+- relatorios/revisao-simbolica-2026-12-31/prints/erro-1-paginas-que-acabam-antes.png
+- relatorios/revisao-simbolica-2026-12-31/prints/erro-2-comeco-de-artigo.png
+- relatorios/revisao-simbolica-2026-12-31/programas/altura_dos_pares.py
+- relatorios/revisao-simbolica-2026-12-31/programas/anotacoes.py
+- relatorios/revisao-simbolica-2026-12-31/programas/beiradas.py
+- relatorios/revisao-simbolica-2026-12-31/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-simbolica-2026-12-31/programas/cabecalho.py
+- relatorios/revisao-simbolica-2026-12-31/programas/contato_do_editado.py
+- relatorios/revisao-simbolica-2026-12-31/programas/contato_do_original.py
+- relatorios/revisao-simbolica-2026-12-31/programas/copiar_para_rascunho.py
+- relatorios/revisao-simbolica-2026-12-31/programas/cortadas_a_mao.py
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py
+- relatorios/revisao-simbolica-2026-12-31/programas/deslocamento.py
+- relatorios/revisao-simbolica-2026-12-31/programas/gravar.py
+- relatorios/revisao-simbolica-2026-12-31/programas/lado_a_lado.py
+- relatorios/revisao-simbolica-2026-12-31/programas/linha_da_divisao.py
+- relatorios/revisao-simbolica-2026-12-31/programas/linhas.py
+- relatorios/revisao-simbolica-2026-12-31/programas/lugar_no_papel.py
+- relatorios/revisao-simbolica-2026-12-31/programas/medir_paginas.py
+- relatorios/revisao-simbolica-2026-12-31/programas/o_que_sumiu.py
+- relatorios/revisao-simbolica-2026-12-31/programas/paginas_repetidas.py
+- relatorios/revisao-simbolica-2026-12-31/programas/perda_junto_do_texto.py
+- relatorios/revisao-simbolica-2026-12-31/programas/pes_dos_cadernos.py
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py
+- relatorios/revisao-simbolica-2026-12-31/programas/quais_a_mao.py
+- relatorios/revisao-simbolica-2026-12-31/programas/texto_perto_da_dobra.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-simbolica-2026-12-31/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-simbolica-2026-12-31/programas/altura_dos_pares.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-simbolica-2026-12-31/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-simbolica-2026-12-31/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-simbolica-2026-12-31/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-simbolica-2026-12-31/programas/cortadas_a_mao.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-simbolica-2026-12-31/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-simbolica-2026-12-31/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-simbolica-2026-12-31/programas/deslocamento.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/lado_a_lado.py::(no corpo do arquivo, linha 56)
+- relatorios/revisao-simbolica-2026-12-31/programas/lado_a_lado.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/linha_da_divisao.py::(no corpo do arquivo, linha 30)
+- relatorios/revisao-simbolica-2026-12-31/programas/linha_da_divisao.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/lugar_no_papel.py::(no corpo do arquivo, linha 38)
+- relatorios/revisao-simbolica-2026-12-31/programas/lugar_no_papel.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-simbolica-2026-12-31/programas/medir_paginas.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-simbolica-2026-12-31/programas/o_que_sumiu.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-simbolica-2026-12-31/programas/paginas_repetidas.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-simbolica-2026-12-31/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/pes_dos_cadernos.py::(no corpo do arquivo, linha 21)
+- relatorios/revisao-simbolica-2026-12-31/programas/pes_dos_cadernos.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py::(no corpo do arquivo, linha 100)
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py::<lambda>
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py::aberta
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py::com_seta
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py::main
+- relatorios/revisao-simbolica-2026-12-31/programas/prints_simbolica.py::saiu
+- relatorios/revisao-simbolica-2026-12-31/programas/texto_perto_da_dobra.py::(no corpo do arquivo, linha 26)
+- relatorios/revisao-simbolica-2026-12-31/programas/texto_perto_da_dobra.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum

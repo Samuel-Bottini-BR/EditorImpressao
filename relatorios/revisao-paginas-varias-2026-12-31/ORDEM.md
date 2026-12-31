@@ -186,3 +186,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-paginas-varias-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1195 — texto 25bdbf39fa10 — selo 7f82317933b4
+**Aberta:** 31/12/2026 03:37 — selo 99722d0eccc0
