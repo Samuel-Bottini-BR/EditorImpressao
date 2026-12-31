@@ -163,3 +163,4 @@ GitHub; "Perguntas para o Samuel" vazia (ou o trabalho parado nela). Commit "Ite
 `motor-da-previa-parte3-conserto5-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1205 — texto 8323e75ef87a — selo ef30745e0eba
+**Aberta:** 31/12/2026 16:03 — selo 55abebde45b8
