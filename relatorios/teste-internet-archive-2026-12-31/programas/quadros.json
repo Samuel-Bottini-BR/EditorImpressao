@@ -1,0 +1,1013 @@
+[
+ {
+  "arquivo": "01-escola-5",
+  "nome": "escola-005",
+  "titulo": "1. Escola de Jesus, página 5: a letra sai inteira, mais clara",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.33,
+   0.4,
+   0.62,
+   0.53
+  ],
+  "marcas": [],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra preta em papel amarelado.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Letra preta e inteira.",
+    "escola-005-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Nada sumiu, mas a letra ficou mais clara que a do original.",
+    "escola-005-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "02-escola-7",
+  "nome": "escola-007",
+  "titulo": "2. Escola de Jesus, página 7 (número 9): a letra junto da lombada fica falhada",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.02,
+   0.54,
+   0.36,
+   0.7
+  ],
+  "marcas": [
+   [
+    0.028,
+    0.5553,
+    0.072,
+    0.5684
+   ],
+   [
+    0.028,
+    0.6149,
+    0.072,
+    0.628
+   ],
+   [
+    0.028,
+    0.6703,
+    0.072,
+    0.6834
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra inteira.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Letra preta. Só o \"n\" de \"nossa\", mais abaixo, falhou.",
+    "escola-007-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "As primeiras letras das linhas ficaram comidas, e a gravura perdeu detalhe.",
+    "escola-007-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "03-escola-35",
+  "nome": "escola-035",
+  "titulo": "3. Escola de Jesus, página 35 (número 37): a letra sai clara, a gravura borrada",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.08,
+   0.05,
+   0.5,
+   0.27
+  ],
+  "marcas": [
+   [
+    0.325,
+    0.07,
+    0.4,
+    0.135
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Gravura nítida.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Gravura nítida, em cinza.",
+    "escola-035-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "A gravura perdeu os detalhes e o texto ficou cinza-claro.",
+    "escola-035-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "04-escola-41",
+  "nome": "escola-041",
+  "titulo": "4. Escola de Jesus, página 41 (número 43): pontos somem",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.23,
+   0.875,
+   0.7,
+   0.965
+  ],
+  "marcas": [
+   [
+    0.33,
+    0.878,
+    0.42,
+    0.892
+   ],
+   [
+    0.6,
+    0.925,
+    0.635,
+    0.942
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "\"Morais\", com o ponto do i, e o ponto depois de Eternidade.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Os pontos ficam.",
+    "escola-041-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Somem pontos do i e o ponto final depois de \"Eternidade\". A letra clareia.",
+    "escola-041-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "05-destino-18",
+  "nome": "destino-018",
+  "titulo": "5. Destino do socialismo, folha 18, página da direita: a letra sai inteira",
+  "caminho": "Caminho: dividir, endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0.5,
+   1
+  ],
+  "caixa": [
+   0.575,
+   0.63,
+   0.965,
+   0.745
+  ],
+  "marcas": [
+   [
+    0.588,
+    0.678,
+    0.65,
+    0.683
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Livro velho, com grifo de caneta azul.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Letra preta e inteira. O grifo fica preto.",
+    "destino-018-hoje.pdf",
+    1
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Letra inteira, um pouco mais clara. O grifo continua azul, com falha no começo.",
+    "destino-018-ia-final.pdf",
+    1
+   ]
+  ]
+ },
+ {
+  "arquivo": "06-dicionario-100",
+  "nome": "pedagogia-100",
+  "titulo": "6. Dicionário de pedagogia, página 100: a letra sai inteira",
+  "caminho": "Caminho: dividir, endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   0.5
+  ],
+  "caixa": [
+   0.1,
+   0.06,
+   0.46,
+   0.25
+  ],
+  "marcas": [],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Papel cinza, letra firme.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Letra preta e inteira.",
+    "pedagogia-100-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Letra inteira, cinza-escura. Papel branco. Sobra a faixa escura da beirada.",
+    "pedagogia-100-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "07-dicionario-204",
+  "nome": "pedagogia-204",
+  "titulo": "7. Dicionário de pedagogia, página 200 (folha 104): a parte borrada quebra igual a hoje",
+  "caminho": "Caminho: dividir, endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   0.5
+  ],
+  "caixa": [
+   0.08,
+   0.24,
+   0.45,
+   0.45
+  ],
+  "marcas": [
+   [
+    0.33,
+    0.3,
+    0.44,
+    0.43
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Um pedaço da foto já veio borrado, mas dá para ler.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "A parte borrada fica com letra quebrada.",
+    "pedagogia-204-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "A mesma quebra. A ferramenta não resolve este caso.",
+    "pedagogia-204-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "08-horas-13",
+  "nome": "horas-013",
+  "titulo": "8. Livro de Horas, página 13: as cores ficam, a moldura se desfaz",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.09,
+   0.11,
+   0.6,
+   0.42
+  ],
+  "marcas": [
+   [
+    0.098,
+    0.2,
+    0.13,
+    0.42
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letras vermelhas, azuis e pretas, com moldura dourada.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Todas as letras viram pretas. A moldura fica inteira.",
+    "horas-013-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "As cores das letras ficam, mas mais claras. O dourado da esquerda se desfaz.",
+    "horas-013-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "09-horas-47",
+  "nome": "horas-047",
+  "titulo": "9. Livro de Horas, página 47: letras douradas somem",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.2,
+   0.25,
+   0.74,
+   0.45
+  ],
+  "marcas": [
+   [
+    0.215,
+    0.26,
+    0.315,
+    0.28
+   ],
+   [
+    0.215,
+    0.305,
+    0.26,
+    0.332
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "\"JESUS\" e a letra C em dourado.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Todas as letras ficam.",
+    "horas-047-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "De \"JESUS\" sobra \"US\", e o C some. As pinturas borram. O papel não saiu.",
+    "horas-047-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "10-graduale-221",
+  "nome": "graduale-221",
+  "titulo": "10. Graduale, página 221: letras e notas furadas",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.1,
+   0.75,
+   0.6,
+   0.885
+  ],
+  "marcas": [
+   [
+    0.105,
+    0.84,
+    0.32,
+    0.88
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Notas cheias e letra inteira.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Notas e letras cheias, tudo preto.",
+    "graduale-221-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "As pautas ficam vermelhas, mas as notas furam e \"misereatur\" quebra.",
+    "graduale-221-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "11-marial-7",
+  "nome": "marial-007",
+  "titulo": "11. Marial, página 7: a letra se quebra na página toda",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.1,
+   0.09,
+   0.9,
+   0.24
+  ],
+  "marcas": [
+   [
+    0.63,
+    0.108,
+    0.725,
+    0.125
+   ],
+   [
+    0.6,
+    0.13,
+    0.77,
+    0.15
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra miúda, com o verso aparecendo.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Letra mais grossa e legível, com pontinhos do verso.",
+    "marial-007-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "O verso quase some, mas as letras perdem pedaços: \"Padre\", \"este livro\".",
+    "marial-007-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "12-boecio-3",
+  "nome": "boecio-003",
+  "titulo": "12. Boécio, página 3: a gravura e o carimbo falham",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.14,
+   0.21,
+   1,
+   0.45
+  ],
+  "marcas": [
+   [
+    0.44,
+    0.26,
+    0.65,
+    0.38
+   ],
+   [
+    0.72,
+    0.22,
+    0.99,
+    0.44
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Gravura e carimbo inteiros.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Os traços ficam.",
+    "boecio-003-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Os traços finos do cordeiro e do carimbo somem.",
+    "boecio-003-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "13-boecio-8",
+  "nome": "boecio-008",
+  "titulo": "13. Boécio, página 8: alguns pontos do i somem",
+  "caminho": "Caminho: endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.05,
+   0.22,
+   0.75,
+   0.4
+  ],
+  "marcas": [
+   [
+    0.19,
+    0.262,
+    0.29,
+    0.293
+   ],
+   [
+    0.19,
+    0.295,
+    0.35,
+    0.325
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "\"Qui\" e \"Rapido\", com os pontos do i.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "\"Qui\" e \"Rapido\" com os pontos.",
+    "boecio-008-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Os pontos do i somem em várias palavras.",
+    "boecio-008-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "14-sabedoria-31",
+  "nome": "sabedoria-031",
+  "titulo": "14. Sabedoria do ser e do nada, página 62 (folha 31): a letra sai inteira",
+  "caminho": "Caminho: dividir, endireitar, cortar as bordas e filtro, com os ajustes de fábrica. Na coluna verde, a ferramenta passou antes e o filtro foi o \"Tirar o fundo\".",
+  "metade": [
+   0,
+   0.45
+  ],
+  "caixa": [
+   0.07,
+   0.06,
+   0.42,
+   0.24
+  ],
+  "marcas": [],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra preta em papel branco.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "COMO SAI HOJE (Preto e branco)",
+    "Letra preta e inteira.",
+    "sabedoria-031-hoje.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM A FERRAMENTA DELES",
+    "Nada sumiu. A letra ficou cinza em vez de preta.",
+    "sabedoria-031-ia-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "15-ordem-destino",
+  "nome": "destino-018",
+  "titulo": "15. A ordem dos passos: Destino do socialismo, folha 18, página da esquerda: quase igual",
+  "caminho": "Laranja: a ferramenta deles, depois dividir, endireitar e cortar, depois \"Tirar o fundo\". Verde: dividir, endireitar e cortar, depois a ferramenta deles, depois \"Tirar o fundo\".",
+  "metade": [
+   0,
+   0.5
+  ],
+  "caixa": [
+   0.07,
+   0.07,
+   0.435,
+   0.32
+  ],
+  "marcas": [],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Texto inteiro.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA ANTES DE CORTAR",
+    "Letra inteira, com alguns pontinhos do verso entre as linhas.",
+    "destino-018-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "FERRAMENTA DEPOIS DE CORTAR",
+    "Letra igual, com menos pontinhos.",
+    "destino-018-depois-1-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "16-ordem-escola",
+  "nome": "escola-007",
+  "titulo": "16. A ordem dos passos: Escola de Jesus, página 7: pior quando a ferramenta passa depois",
+  "caminho": "Laranja: a ferramenta deles, depois endireitar e cortar, depois \"Tirar o fundo\". Verde: endireitar e cortar, depois a ferramenta deles, depois \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.02,
+   0.54,
+   0.36,
+   0.7
+  ],
+  "marcas": [
+   [
+    0.028,
+    0.5553,
+    0.072,
+    0.5684
+   ],
+   [
+    0.028,
+    0.6518,
+    0.072,
+    0.6648
+   ],
+   [
+    0.028,
+    0.6703,
+    0.072,
+    0.6834
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra inteira.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA ANTES DE CORTAR",
+    "Primeiras letras comidas em \"meiros\", \"adoramos\" e \"nos\".",
+    "escola-007-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "FERRAMENTA DEPOIS DE CORTAR",
+    "As mesmas e mais: \"ças\". Na página toda, há mais letras comidas.",
+    "escola-007-depois-1-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "17-ordem-sabedoria",
+  "nome": "sabedoria-031",
+  "titulo": "17. A ordem dos passos: Sabedoria do ser e do nada, página 62: igual",
+  "caminho": "Laranja: a ferramenta deles, depois dividir, endireitar e cortar, depois \"Tirar o fundo\". Verde: dividir, endireitar e cortar, depois a ferramenta deles, depois \"Tirar o fundo\".",
+  "metade": [
+   0,
+   0.45
+  ],
+  "caixa": [
+   0.07,
+   0.06,
+   0.42,
+   0.24
+  ],
+  "marcas": [],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra preta.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA ANTES DE CORTAR",
+    "Letra inteira, cinza.",
+    "sabedoria-031-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "FERRAMENTA DEPOIS DE CORTAR",
+    "Letra inteira, cinza. Não vi diferença.",
+    "sabedoria-031-depois-1-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "18-opcoes-escola",
+  "nome": "escola-041",
+  "titulo": "18. Com duas opções da própria ferramenta mudadas: Escola de Jesus, página 41: melhora",
+  "caminho": "Laranja: a ferramenta como vem. Verde: a mesma ferramenta, sem a limpeza de pontinhos dela e apertando menos as cores. Depois, nas duas: endireitar, cortar, \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.23,
+   0.875,
+   0.7,
+   0.965
+  ],
+  "marcas": [
+   [
+    0.33,
+    0.878,
+    0.42,
+    0.892
+   ],
+   [
+    0.6,
+    0.925,
+    0.635,
+    0.942
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Os pontos do i e o ponto final estão lá.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA COMO VEM",
+    "Somem pontos do i e o ponto final depois de \"Eternidade\".",
+    "escola-041-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM AS DUAS OPÇÕES MUDADAS",
+    "Os pontos voltam, a letra escurece e a gravura fica nítida.",
+    "escola-041-leve-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "19-opcoes-marial",
+  "nome": "marial-007",
+  "titulo": "19. Com as duas opções mudadas: Marial, página 7: a letra volta, o papel também",
+  "caminho": "Laranja: a ferramenta como vem. Verde: a mesma ferramenta, sem a limpeza de pontinhos dela e apertando menos as cores. Depois, nas duas: endireitar, cortar, \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.1,
+   0.09,
+   0.9,
+   0.24
+  ],
+  "marcas": [],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra inteira.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA COMO VEM",
+    "Letras quebradas.",
+    "marial-007-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM AS DUAS OPÇÕES MUDADAS",
+    "As letras voltam, mas o papel não sai: o nosso \"Tirar o fundo\" deixou a página como veio.",
+    "marial-007-leve-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "20-opcoes-horas",
+  "nome": "horas-047",
+  "titulo": "20. Com as duas opções mudadas: Livro de Horas, página 47: ainda falta letra",
+  "caminho": "Laranja: a ferramenta como vem. Verde: a mesma ferramenta, sem a limpeza de pontinhos dela e apertando menos as cores. Depois, nas duas: endireitar, cortar, \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.2,
+   0.25,
+   0.74,
+   0.45
+  ],
+  "marcas": [
+   [
+    0.215,
+    0.26,
+    0.315,
+    0.28
+   ],
+   [
+    0.215,
+    0.305,
+    0.26,
+    0.332
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "\"JESUS\" e o C em dourado.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA COMO VEM",
+    "De \"JESUS\" sobra \"US\", e o C some.",
+    "horas-047-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM AS DUAS OPÇÕES MUDADAS",
+    "O papel sai e as pinturas ficam nítidas, mas \"JESUS\" e o C continuam falhados, e a árvore da direita perde o céu.",
+    "horas-047-leve-final.pdf",
+    0
+   ]
+  ]
+ },
+ {
+  "arquivo": "21-opcoes-graduale",
+  "nome": "graduale-221",
+  "titulo": "21. Com as duas opções mudadas: Graduale, página 221: não resolve",
+  "caminho": "Laranja: a ferramenta como vem. Verde: a mesma ferramenta, sem a limpeza de pontinhos dela e apertando menos as cores. Depois, nas duas: endireitar, cortar, \"Tirar o fundo\".",
+  "metade": [
+   0,
+   1
+  ],
+  "caixa": [
+   0.1,
+   0.75,
+   0.6,
+   0.885
+  ],
+  "marcas": [
+   [
+    0.105,
+    0.84,
+    0.32,
+    0.88
+   ]
+  ],
+  "colunas": [
+   [
+    "azul",
+    "COMO VEIO (original)",
+    "Letra inteira.",
+    "",
+    0
+   ],
+   [
+    "laranja",
+    "FERRAMENTA COMO VEM",
+    "\"misereatur\" e notas falhadas.",
+    "graduale-221-ia-final.pdf",
+    0
+   ],
+   [
+    "verde",
+    "COM AS DUAS OPÇÕES MUDADAS",
+    "Continua falhado.",
+    "graduale-221-leve-final.pdf",
+    0
+   ]
+  ]
+ }
+]

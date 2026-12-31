@@ -5,7 +5,7 @@ Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na p
 ## Itens do plano
 - [x] 1. Fazer a ferramenta deles rodar
 - [x] 2. As páginas da lista, pelo caminho inteiro
-- [ ] 3. A ordem dos passos
+- [x] 3. A ordem dos passos
 - [ ] 4. Olhar todas as imagens
 - [ ] 5. Tempo, memória e tamanho
 - [ ] 6. O relatório e a entrega
@@ -37,3 +37,13 @@ As 14 passaram pela ferramenta e pelo programa (dividir nas 4 folhas duplas, end
 (Preto e branco de fábrica). Os 14 PDFs foram reconhecidos com camadas. "Tirar o fundo" tirou o papel de 13; o *Livro de Horas* 47 ficou como veio
 ("intacta"). Registro de cada passo: `passos.jsonl`, na pasta do teste. Falta olhar as imagens.
 Pontos por polegada: `DPI` em `programas/passar.py`. Língua: português; *Marial* e *Boécio* português e latim; *Graduale* latim; *Horas* francês e latim.
+
+### Item 3 (feito, 31/12): a ordem dos passos
+Quadros 15, 16 e 17 em `prints/`. De olho, contra o original:
+- *Destino* 18: letra igual nas duas ordens; com a ferramenta **depois** sobram menos pontinhos do verso entre as linhas.
+- *Escola* 7: **pior depois**. Às iniciais já comidas ("meiros", "adoramos", "nos") somam-se "ças", "entreguemo-nos", "nossa", "progressos" e "cia".
+- *Sabedoria* 31: não vi diferença.
+
+**Sai melhor: a ferramenta antes** de dividir, endireitar e cortar, por pouco e por causa de uma página só. O número "9" some nas duas ordens (corte
+nosso). Três páginas é pouco para fechar a questão.
+

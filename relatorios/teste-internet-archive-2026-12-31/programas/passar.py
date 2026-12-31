@@ -4,11 +4,12 @@
     programa(...)          o nosso programa pelo Automático (as etapas pedidas) até o PDF (`pipeline.processar`, o "Processar").
 
 Uso (com o Python do programa):
-    python passar.py ferramenta|programa|hoje|depois|tudo <nome> [<nome>...]
+    python passar.py ferramenta|programa|hoje|depois|leve|tudo <nome> [<nome>...]
       ferramenta: imagens/<nome>.png -> saidas/<nome>-ia.pdf (a ferramenta ANTES de dividir, endireitar e cortar)
       programa:   saidas/<nome>-ia.pdf -> saidas/<nome>-ia-final.pdf (dividir, endireitar, cortar, "Tirar o fundo")
       hoje:       paginas/<nome>.pdf -> saidas/<nome>-hoje.pdf (o mesmo caminho, Preto e branco de fábrica)
       depois:     item 3: primeiro dividir, endireitar e cortar; a ferramenta depois; "Tirar o fundo" no fim
+      leve:       item 4, só para achar a causa: a ferramenta com duas opções dela mesma mudadas (LEVE), depois o nosso programa
 Arriscado mudar: DPI (a janela da conta deles é DPI/4) e LINGUA (linha lida com confiança < 20 é pulada)."""
 from __future__ import annotations
 
@@ -30,6 +31,9 @@ LINGUA = {"escola": "por", "destino": "por", "pedagogia": "por", "sabedoria": "p
 DPI = {"escola-005": 200, "escola-041": 200, "escola-007": 200, "escola-035": 200, "destino-018": 300, "pedagogia-100": 200,
        "pedagogia-204": 200, "horas-013": 138, "horas-047": 141, "graduale-221": 129, "marial-007": 93, "boecio-003": 150,
        "boecio-008": 150, "sabedoria-031": 342}
+# As duas opções oficiais deles que o passo "leve" muda: não tirar pontinhos da máscara e comprimir menos as cores (as duas camadas).
+LEVE = ["--denoise-mask", "none", "--hq-pages", "1", '--hq-fg-compression-flags=quality_mode:"rates";quality_layers:[20]',
+        '--hq-bg-compression-flags=quality_mode:"rates";quality_layers:[20]']
 MEMORIA_LIVRE = 3e9       # só começa um passo pesado com 3 GB livres (a ordem)
 
 
@@ -162,6 +166,10 @@ def main() -> None:
                 r = programa(L.SAIDAS / f"{n}-ia.pdf", L.SAIDAS / f"{n}-ia-final.pdf", do_livro_novo(n) + ["limpar"], "tirar_fundo")
             elif p == "hoje":
                 r = programa(L.PAGINAS / f"{n}.pdf", L.SAIDAS / f"{n}-hoje.pdf", do_livro_novo(n) + ["limpar"], "preto")
+            elif p == "leve":
+                r = {"ia": ferramenta(L.TESTE / "imagens" / f"{n}.png", f"{n}-leve", DPI[n], LINGUA[n.split("-")[0]], LEVE),
+                     "final": programa(L.SAIDAS / f"{n}-leve-ia.pdf", L.SAIDAS / f"{n}-leve-final.pdf",
+                                       do_livro_novo(n) + ["limpar"], "tirar_fundo")}
             else:
                 r = depois(n)
             linha = json.dumps({"passo": p, "pagina": n, **r}, ensure_ascii=False, default=str)
