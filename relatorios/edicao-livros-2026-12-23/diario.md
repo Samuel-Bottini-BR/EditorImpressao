@@ -994,3 +994,13 @@ Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondid
 - **A metade tirada voltou** (190 do programa) depois do segundo Automático: tirei de novo. Defeito já conhecido.
 - **Do próprio xerox:** a 11 e a 195 do PDF (p. 15 e 199) saíram torcidas pela dobra do papel, com letras desencontradas no meio e no fim das linhas; a nota da 65 tem letras fracas. Iguais ao original.
 
+### Filosofia e história da cultura, volume III (MFS-035 = MFS-041) — gravado, 197 páginas
+
+- **A obra acaba no volume III.** A última página fala em "volumes que se seguem", mas são os outros livros da coleção (a lista está na p. 2 do PDF).
+- **O programa fechou sozinho uma vez** (31/12, 9h55), no clique que desliga o corte na janela do Automático, logo depois de um PDF. O Windows registrou a falha dentro da peça de janelas do
+  programa (`Qt6Core.dll` 6.11.1, código c0000409); o registro de erros do programa ficou vazio. O projeto estava salvo e nada se perdeu; aberto de novo, o mesmo clique funcionou. Não consegui
+  repetir. Sem print: a janela estava escondida e fechou. **Defeito do programa.** Fiz o `retomar_variantes.py` para seguir do ponto em que parou.
+- **As em branco e as largas cortadas antes do primeiro PDF** (o que aprendi no volume II) pouparam uma volta inteira: a folha saiu logo com um tamanho só, 14,2 x 20,2, e bastaram duas voltas de corte à mão.
+- **Três folhas repetidas** (22, 25 e 38). A 25 é a mais torta das duas. Print: `prints/historia-cultura-3-folhas-repetidas.png`.
+- **Faixa preta deitada** no alto de 25, 162 e 170 e no pé da 94 (números do programa): saiu junto com o acerto da altura.
+- **Do próprio xerox:** a última palavra da p. 140 do PDF ("dias") está falhada; o carimbo da biblioteca fica em cima do número 101 (p. 97), e por isso o cabeçalho dela sai 1 cm mais baixo que o da 96.

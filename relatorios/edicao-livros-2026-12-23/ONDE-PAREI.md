@@ -57,7 +57,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 2. [x] Convite à filosofia e à história da filosofia.
 3. [x] Filosofia e história da cultura, volume I.
 4. [x] Volume II.
-5. [ ] Volume III.
+5. [x] Volume III.
 6. [ ] Ontologia e cosmologia.
 7. [ ] Pitágoras e o tema do número.
 8. [ ] As notas para a skill, versão 6.
@@ -111,6 +111,21 @@ O recado à gerente a cada livro gravado não pôde ser mandado: a ferramenta de
 - [x] (f) PDF inteiro processado: `pdfs\historia-cultura-2-conteudo4.pdf`.
 - [x] (g) Conferido: 201 páginas, todas com 14,5 x 20,2 cm, sem cor, sem risco; número impresso = página do PDF + 4 em todas; pontos 150 -> 300; as 5 folhas do que faltou, as 7 das cortadas à mão,
   o pé de todas e as 6 folhas de contato abertas: nenhuma letra perdida. Lado a lado: `prints/legibilidade-historia-cultura-2-1` a `-3`.
+- [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
+
+#### Item 5, Filosofia e história da cultura, volume III (MFS-035 = MFS-041): os passos, antes de gravar
+
+- [x] (a) Olhei as 102 folhas em folha de contato e a numeração. 1ª edição, março de 1962. **A obra acaba neste volume:** a lista da coleção (p. 2 do PDF) traz os volumes I, II e III e depois já
+  passa à "Análise de temas sociais"; os "volumes que se seguem" da última página são os outros livros da coleção. O índice acaba em "Antes da Catástrofe, 195", o texto fecha na p. 199 e o colofão
+  (abril de 1962) vem depois: está inteiro. Repetidas, abertas ao lado: 22 (= 23), 25 (= 26) e 38 (= 39). Print: `prints/historia-cultura-3-folhas-repetidas.png`.
+- [x] (b) Filtros comparados de perto nas páginas 52 e 13 do programa: os quatro mostram as mesmas letras. Ficou o Preto e branco.
+- [x] (c) Automático no livro todo: Dividir, Endireitar, Preto e branco, Margens iguais 10/5/10/5, borda preta em "cortar fora". Sem gravuras, sem cadernos. Linha da divisão conferida em todas.
+- [x] (d) Os três jeitos de cortar: sempre (5 tamanhos de folha, risco em 7), sem corte (risco em 190) e seguindo o conteúdo (risco em 7). Ficou o "seguindo o conteúdo", com 34 páginas de texto e as
+  7 em branco acertadas à mão. As em branco e as largas foram cortadas **antes** do primeiro PDF: a folha já saiu com 14,2 x 20,2 cm e um tamanho só.
+- [x] (e) Avisos do "Para revisar" abertos um por um (os mosaicos das duas voltas). Tiradas 7 páginas: 1, 43, 44, 49, 50, 75 e 76. Em branco: 7, 35, 45, 93, 163, 171 e 203. Sem cor.
+- [x] (f) PDF inteiro processado: `pdfs\historia-cultura-3-conteudo2.pdf`.
+- [x] (g) Conferido: 197 páginas, todas com 14,2 x 20,2 cm (volume I: 14,3 x 19,4; volume II: 14,5 x 20,2), sem cor, sem risco; número impresso = página do PDF + 4 em todas; pontos 150 -> 300;
+  as 5 folhas do que faltou, as 5 das cortadas à mão, o pé de todas e as 5 folhas de contato abertas: nenhuma letra perdida. Lado a lado: `prints/legibilidade-historia-cultura-3-1` a `-3`.
 - [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
 
 ## Continuação 4 de 30/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao4.md`, "pode" D-1161 e D-1194)

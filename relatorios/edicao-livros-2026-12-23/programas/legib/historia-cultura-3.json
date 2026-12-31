@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "historia-cultura-3-1",
+  "livro": "Filosofia e história da cultura, volume III",
+  "oque": "a letra menor do livro: o esquema com chave e a nota do pé da página",
+  "orig": "livros/historia-cultura-3.pdf",
+  "pag_orig": 26,
+  "metade": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/historia-cultura-3-conteudo2.pdf",
+  "pag_final": 47,
+  "onde_orig": "folha 26, à direita",
+  "zoom_orig": [
+   0.52,
+   0.62,
+   0.98,
+   0.9
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "historia-cultura-3-2",
+  "livro": "Filosofia e história da cultura, volume III",
+  "oque": "o pedaço em que a medida achou a letra mais cheia",
+  "orig": "livros/historia-cultura-3.pdf",
+  "pag_orig": 46,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/historia-cultura-3-conteudo2.pdf",
+  "pag_final": 84,
+  "onde_orig": "folha 46, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.35,
+   0.48,
+   0.6
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ },
+ {
+  "nome": "historia-cultura-3-3",
+  "livro": "Filosofia e história da cultura, volume III",
+  "oque": "o canto com as letras mais fracas (a última linha já falha no xerox)",
+  "orig": "livros/historia-cultura-3.pdf",
+  "pag_orig": 74,
+  "metade": [
+   0,
+   0,
+   0.5,
+   1
+  ],
+  "final": "pdfs/historia-cultura-3-conteudo2.pdf",
+  "pag_final": 140,
+  "onde_orig": "folha 74, à esquerda",
+  "zoom_orig": [
+   0.02,
+   0.05,
+   0.48,
+   0.3
+  ],
+  "caminho": "dividida (o do ScanTailor), endireitada, cortada seguindo o conteúdo, Preto e branco, Margens iguais"
+ }
+]
