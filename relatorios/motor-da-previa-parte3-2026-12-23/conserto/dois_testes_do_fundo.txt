@@ -1,0 +1,48 @@
+Os dois testes do "Tirar o fundo" (D-1197), 31/12/2026. Feito por dois_testes_do_fundo.sh, em copias tiradas do git.
+partida: o programa de 3afc803d. agora: o deste ramo. As tres mudancas de mentira, uma por copia do deste ramo:
+  1: a falha guardada como decisao ja na primeira tentativa (_DECISOES_DO_FUNDO vira um dicionario comum)
+  2: o aviso tirado (por_as_falhas nao faz nada)
+  3: a falha guardada como decisao depois das tres tentativas. So o segundo teste a pega: o primeiro faz uma previa so.
+
+=== partida
+E   AssertionError: o Tirar o fundo falhou e nao foi tentado tres vezes: 1
+E   assert 1 == 3
+E   AssertionError: a falha ficou guardada, ou nao foi tentada tres vezes em cada previa: 1 e 0
+E   assert (1, 0) == (3, 3)
+E     
+E     At index 0 diff: 1 != 3
+E     Use -v to get more diff
+FAILED tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio
+FAILED tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada
+2 failed in 2.70s
+=== agora
+2 passed in 3.57s
+=== mentira-1
+E   AssertionError: o Tirar o fundo falhou e nao foi tentado tres vezes: 1
+E   assert 1 == 3
+E   AssertionError: a falha ficou guardada, ou nao foi tentada tres vezes em cada previa: 1 e 0
+E   assert (1, 0) == (3, 3)
+E     
+E     At index 0 diff: 1 != 3
+E     Use -v to get more diff
+FAILED tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio
+FAILED tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada
+2 failed in 3.78s
+=== mentira-2
+E   AssertionError: o Tirar o fundo falhou e a pagina ficou sem o aviso: []
+E   assert False
+E    +  where False = any(<generator object test_pagina_intacta_sai_como_veio.<locals>.<genexpr> at 0x00000220CC682180>)
+E   AssertionError: o Tirar o fundo falhou e a pagina ficou sem o aviso: []
+E   assert False
+E    +  where False = any(<generator object test_falha_do_tirar_fundo_nao_fica_guardada.<locals>.<genexpr> at 0x00000220CCB782E0>)
+FAILED tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio
+FAILED tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada
+2 failed in 3.75s
+=== mentira-3
+E   AssertionError: a falha ficou guardada, ou nao foi tentada tres vezes em cada previa: 3 e 0
+E   assert (3, 0) == (3, 3)
+E     
+E     At index 1 diff: 0 != 3
+E     Use -v to get more diff
+FAILED tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada
+1 failed, 1 passed in 3.59s

@@ -1,26 +1,35 @@
-# ONDE-PAREI — Motor da prévia, terceira parte: conserto, continuação depois da resposta do Samuel
+# ONDE-PAREI — Motor da prévia, terceira parte: o conserto inteiro
 
-Ordem: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-2.md` (D-1191, aprovada na D-1192, 30/12/2026), na pasta
-principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2 foi trocado. Cópia
-`.claude/worktrees/motor-da-previa-parte3-conserto2`. O texto da primeira parada está inteiro no commit `3afc803d`.
+Ordem de agora: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-3.md` (D-1197; aprovada na D-1198, 31/12/2026), na pasta
+principal. Cópia `.claude/worktrees/motor-da-previa-parte3-conserto3`. Continua a `ORDEM-conserto-2.md` (D-1191, D-1192), encerrada na
+D-1198, que continuava a `ORDEM-conserto.md`. Este arquivo vale para o conserto inteiro: o programa foi escrito na ordem anterior (último
+commit que mexe nele: `ad2532a2`); nesta mudam só dois testes antigos. O texto da primeira parada está no commit `3afc803d`.
 
 ## Pedido
 
 - Papel: implementador
-- Commit de partida: 3afc803d
-- Ramo: motor-da-previa-parte3-conserto2-2026-12-30
+- Commit de partida: ea0e137c
+- Ramo: motor-da-previa-parte3-conserto3-2026-12-31
+
+A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do conserto).
 
 ## Plano desta ordem (andamento)
+
+- [x] 1. Os dois testes do "Tirar o fundo". Falham em `3afc803d`, passam aqui, e cada mudança de mentira faz falhar quem devia
+  (`conserto/dois_testes_do_fundo.txt`).
+- [ ] 2. A rodada final do GitHub.
+- [ ] 3. A entrega.
+
+## O plano da ordem anterior
 
 - [x] 1. Os motivos e o aviso, para o Samuel ver. Commit `25074b6a`. O Samuel respondeu (D-1193).
 - [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
 - [x] 3. A miniatura de um momento só (defeito 1). Commit `ea7f3335`, e um complemento que diminui o tempo no fio da tela.
-- [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento). Escrito; as provas dele passam. **Parado em 31/12:
-  dois testes antigos cobram o contrário da D-1188 (abaixo), e esperam a resposta do Samuel.** Os outros testes ao redor passam.
+- [x] 4. O recado, a nova tentativa e nada guardado com erro (o processamento). Tinha parado em 31/12 nos dois testes antigos; o Samuel
+  respondeu (D-1197) e eles foram acertados no item 1 desta ordem.
 - [x] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar", "Ficou pronto!" e o filtro que para o PDF (a tela). As
   fotos, uma por peça, em `conserto/item5-0-...png` a `item5-9-...png`.
-- [ ] 6. Conferir tudo e entregar. Feitos: PDF igual, fotos, testes ao redor, velocidade e o relatório `conserto.md`, `.html` e `.pdf`.
-  Faltam, depois da resposta do Samuel: a rodada final do GitHub, a marca do item 4 e a entrega.
+- 6. Conferir tudo e entregar. Feitos lá: PDF igual, fotos, testes ao redor e velocidade. A rodada final e a entrega passaram para esta ordem.
 
 ## O teste antigo que falhou uma vez, no item 3 (30/12/2026)
 

@@ -564,25 +564,47 @@ def test_outro_filtro_nao_tira_o_fundo(tmp_path, espiao):
 
 
 def test_pagina_intacta_sai_como_veio(tmp_path, espiao, detector_quebrado):
-    """core/camadas.py deixa a pagina intacta: ela sai igual ao Original,
-    ponto por ponto - nada de Magico pro nem de outro filtro."""
+    """O "Tirar o fundo" falha nesta pagina (o detector quebrado de proposito):
+    ele e tentado tres vezes, a pagina sai igual ao Original, ponto por ponto
+    - nada de Magico pro nem de outro filtro -, e fica com o aviso da falha.
+
+    Mudado em 31/12/2026 (D-1197, Samuel: "ok"): antes cobrava uma tentativa
+    so e nenhum aviso, o defeito que a D-1188 mandou tirar ("ninguem vai ver,
+    simples, vai ser invisivel"; Lista de bugs, 30/12/2026)."""
     projeto = _projeto(_pdf_camadas(tmp_path))
+    pagina = projeto.paginas[0]
     com_filtro = _previa(projeto)
-    assert espiao["tirar_fundo"] == 1
+    assert espiao["tirar_fundo"] == 3, (
+        f"o Tirar o fundo falhou e nao foi tentado tres vezes: {espiao['tirar_fundo']}")
     assert espiao["filtro"] == 0
-    projeto.paginas[0].filtro = ORIGINAL
+    assert any(a.startswith("falhou:tirar_o_fundo:") for a in pagina.alertas), (
+        f"o Tirar o fundo falhou e a pagina ficou sem o aviso: {pagina.alertas}")
+    pagina.filtro = ORIGINAL
     como_veio = _previa(projeto)
     assert np.array_equal(com_filtro, como_veio)
-    assert analise.CONFERIR_FUNDO_TIRADO not in projeto.paginas[0].alertas
+    assert analise.CONFERIR_FUNDO_TIRADO not in pagina.alertas
 
 
-def test_pagina_intacta_nao_paga_de_novo(tmp_path, espiao, detector_quebrado):
-    """A decisao "fica como esta" vale para a sessao: a segunda previa (e o
-    PDF) da mesma folha nao roda o "tirar o fundo" de novo."""
+def test_falha_do_tirar_fundo_nao_fica_guardada(tmp_path, espiao, detector_quebrado):
+    """A falha nao vira a decisao "fica como esta": a segunda previa da mesma
+    folha tenta o "tirar o fundo" de novo (tres vezes em cada uma), e o aviso
+    continua na pagina.
+
+    Ate 31/12/2026 chamava-se test_pagina_intacta_nao_paga_de_novo e cobrava o
+    contrario (uma vez so nas duas previas): a falha guardada, o defeito da
+    D-1188 (Lista de bugs, 30/12/2026). Mudado pela D-1197 (Samuel: "ok").
+    NAO COBRE: a decisao "fica como veio" SEM erro, que o programa guarda para
+    a sessao (core/pipeline._DECISOES_DO_FUNDO); nenhum teste a cobra mais."""
     projeto = _projeto(_pdf_camadas(tmp_path, "intacta.pdf"))
     _previa(projeto)
+    na_primeira = espiao["tirar_fundo"]
     _previa(projeto, dpi=80)
-    assert espiao["tirar_fundo"] == 1
+    na_segunda = espiao["tirar_fundo"] - na_primeira
+    assert (na_primeira, na_segunda) == (3, 3), (
+        f"a falha ficou guardada, ou nao foi tentada tres vezes em cada previa: {na_primeira} e {na_segunda}")
+    alertas = projeto.paginas[0].alertas
+    assert any(a.startswith("falhou:tirar_o_fundo:") for a in alertas), (
+        f"o Tirar o fundo falhou e a pagina ficou sem o aviso: {alertas}")
 
 
 def test_erro_no_tirar_fundo_sai_como_veio(tmp_path, monkeypatch):
