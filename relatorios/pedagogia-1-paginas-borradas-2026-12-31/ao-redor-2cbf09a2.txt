@@ -1,0 +1,175 @@
+# Testes afetados e o que está ao redor
+
+Versão: 2cbf09a2a39ed6190b95c1fd36d7411e5faa00d2 (partida 5d9ecee44559c53ac458ed4ae48a6d1c1f663166)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/ONDE-PAREI.md
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/diario.md
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/edicao.html
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/edicao.md
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/edicao.pdf
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-005.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-006.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-013.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-015.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-017.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-029.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-031.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-033.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-045.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-087.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-146.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-158.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-160.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-162.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-172.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-174.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-176.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-178.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-192.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-196.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-198.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-204.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-206.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-208.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-210.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-212.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-224.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-226.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-238.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/pagina-242.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/prints/teste-beirada-204.jpg
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/avisos_do_registro.txt
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/borrados.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/comparar_pdfs.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/fotos_das_30.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/gravar_no_destino.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/lugares.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/nada_mudou.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/a01_abrir.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/a02_arquivo.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/a05_esperar_livro.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/e01_fazer_outro.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/m_mapa.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/p29_processar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/p31_confirmar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/p32_pasta.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/p33_esperar_pdf.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/p37_cancelar_confirmar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/p99_fechar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_cinza_inteira.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_como_veio.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_continuar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_desenhar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_gravura_cinza.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_lista_igual.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_ver_avisos.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_voltar.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedir.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/perdas.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/piloto.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pontos.py
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/comparar_pdfs.py::(no corpo do arquivo, linha 50)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/comparar_pdfs.py::main
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/fotos_das_30.py::(no corpo do arquivo, linha 92)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/fotos_das_30.py::main
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/gravar_no_destino.py::(no corpo do arquivo, linha 116)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/gravar_no_destino.py::main
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/nada_mudou.py::(no corpo do arquivo, linha 34)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_cinza_inteira.py::(no corpo do arquivo, linha 38)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_cinza_inteira.py::(no corpo do arquivo, linha 45)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_desenhar.py::(no corpo do arquivo, linha 15)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_desenhar.py::(no corpo do arquivo, linha 17)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_voltar.py::(no corpo do arquivo, linha 13)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_voltar.py::(no corpo do arquivo, linha 23)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_voltar.py::(no corpo do arquivo, linha 24)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedidos/q_voltar.py::<lambda>
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pedir.py::(no corpo do arquivo, linha 41)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/perdas.py::(no corpo do arquivo, linha 317)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/perdas.py::achar_lugar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/perdas.py::conferir_pagina
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/perdas.py::main
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/perdas.py::mosaicos
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/piloto.py::(no corpo do arquivo, linha 220)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/piloto.py::__init__
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/piloto.py::executar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/piloto.py::main
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/piloto.py::olhar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pontos.py::(no corpo do arquivo, linha 49)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/pontos.py::main
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::(no corpo do arquivo, linha 408)
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::acabar_rodada
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_abrir
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_arrastar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_auto
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_avisos
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_comecar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_continuar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_dividir
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_filtros
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_inserir
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_justo
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_mover
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_naodividir
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_processar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_soltar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_tirar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_variantes
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_ver
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::cmd_voltar
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::comecar_rodada
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::guarda
+- relatorios/pedagogia-1-paginas-borradas-2026-12-31/programas/rodar.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- conferencia.py::obter (erros.log)
+- conferencia.py::processar_pelo_programa (erros.log)
+- pasta_de_dados_dos_scripts.py::limpar_ao_terminar (erros.log)
+- registro.py::caminho_do_log (erros.log)
+- registro.py::registrar_erro (erros.log)
+- regras_dos_agentes/catalogo.py::contar (erros.log)
+- regras_dos_agentes/montar_pacote.py::escolher_regras (erros.log)
+- regras_dos_agentes/montar_pacote.py::montar (erros.log)
+- relatorios/automatico-mexidas-2026-11-09/gravar_relatorio.py::log (erros.log)
+- relatorios/caixa-conteudo-impl/scripts/medir.py::main (medidas.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/gravar_relatorio.py::main (medidas.json)
+- relatorios/conferir/dividir-2026-10-06/scripts/lado_a_lado.py::main (medidas.json)
+- relatorios/conferir/dividir-2026-10-06/verificador-2/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/pedaco-em-original-2026-10-05/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/classificar.py::main (Ferreira.csv)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::_guardar_erro (excecoes.log)
+- relatorios/edicao-lulio-mario-2026-12-21/programas/piloto.py::main (pronto.txt)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/comparar_d3.py::main (medidas.json)
+- relatorios/fase2-geometria-d3-2026-10-05/scripts/medir_torto.py::main (medidas.json)
+- relatorios/motor-da-previa-2026-12-12/parte1/prints.py::montar (medidas.json)
+- relatorios/motor-da-previa-parte2-retomada-2026-12-21/parte2/fotos_dos_lugares.py::main (medidas.json)
+- relatorios/prints-telas-2026-10-02/scripts/piloto.py::erros_log (erros.log)
+- relatorios/prints-telas-2026-10-02/scripts/teste_menus.py::testar (erros.log)
+- teste_velocidade.py::executar (erros.log)
+- teste_velocidade.py::guardar_o_erros_log (erros.log)
+- teste_velocidade.py::main (erros.log)
+- teste_velocidade.py::medir_abrir (erros.log)
+- teste_velocidade.py::medir_processar (erros.log)
+- teste_velocidade.py::medir_trocas (erros.log)
+- teste_velocidade.py::rodar_medicao (erros.log)
+- teste_velocidade.py::rodar_uma_rodada (erros.log)
+- tests/test_antigo_aberto_vira_pronto.py::test_antigo_aberto_mostra_ficou_pronto_com_o_2 (erros.log)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_as_secoes_do_claude_md_citadas_pelo_catalogo_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_d809_d810_d812_as_regras_novas_vao_aos_trabalhos_certos (erros.log)
+- tests/test_conferencias_pacote.py::test_d810_a_regra_dos_tres_computadores_vai_tambem_ao_trabalho_do_windows_sem_teste (erros.log)
+- tests/test_conferencias_pacote.py::test_d813_o_acrescimo_a_regra_6_e_o_texto_do_livro_e_vai_em_todo_pacote (erros.log)
+- tests/test_conferencias_pacote.py::test_o_catalogo_e_coerente (erros.log)
+- tests/test_gravura_no_processamento.py::test_dll_ausente_vai_para_o_erros_log_e_para_a_tela_uma_vez (erros.log)
+- tests/test_pasta_de_dados_dos_scripts.py::test_ao_terminar_guarda_a_pasta_com_erros_log (erros.log)
+- tests/test_pasta_de_dados_dos_testes.py::test_um_erro_registrado_vai_para_o_log_de_mentira (erros.log)
+- tests/test_promessas.py::_nenhum_erro_escondido (erros.log)
+- tests/test_teste_velocidade.py::test_a_medicao_nao_grava_na_pasta_de_dados_de_verdade (erros.log)
