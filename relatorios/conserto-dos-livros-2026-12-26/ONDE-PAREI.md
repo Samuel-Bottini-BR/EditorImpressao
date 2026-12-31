@@ -32,13 +32,13 @@ O programa não muda. O corte e o filtro de cada livro só mudam nas páginas da
 Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o mesmo nome; os de hoje ficam guardados.
 
 ## Plano (os números da ordem)
-1. [~] Preparar. **A Noologia geral, sem mudar nada, saiu igual ao PDF de hoje: 223 páginas, ponto por ponto.** Falta copiar os
-   outros oito projetos para a pasta fixa: a trava (conferência 29) recusou o meu comando que lia as pastas antigas, e eu não
-   contornei. O programa está pronto e **não foi rodado**: `programas/copiar_projetos.py`.
+1. [x] Preparar. **A Noologia geral, sem mudar nada, saiu igual ao PDF de hoje: 223 páginas, ponto por ponto.** Os outros
+   projetos foram copiados pela gerente (30/12, com o "sim" do Samuel), porque a trava barra o agente nas pastas dos outros;
+   conferi que os dez abrem o livro certo da pasta fixa. O programa: `programas/copiar_projetos.py`.
 2. [ ] Consertar, um livro por vez. Começo pela Noologia, que não depende da cópia.
 3. [ ] O relatório.
 
-## PAREI AQUI (30/12, 23h30) — preciso da gerente
+## Parada de 30/12, 23h30 (resolvida: a gerente rodou a cópia)
 A ordem manda copiar os projetos antigos, mas a trava não deixa o agente rodar comando que leia as pastas dos outros agentes.
 Preciso de uma destas duas coisas:
 1. a gerente roda, da pasta principal, `programas/copiar_projetos.py` (sem argumento: os oito projetos e a segunda cópia do
