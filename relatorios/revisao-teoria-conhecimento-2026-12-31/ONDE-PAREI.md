@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1: páginas 1 a 150 olhadas, de 259.
+EM ANDAMENTO. Item 1: páginas 1 a 200 olhadas, de 259.
 
 ## Plano (copiado da ordem)
 
@@ -214,3 +214,53 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 148 (150): página curta, certa; pontinhos do scan
 - p. 149 (151): abertura "O realismo moderado de Tomás de Aquino", certa; bem torta no scan, endireitada; pontinhos do scan
 - p. 150 (152): texto inteiro; **6 mm para o lado de fora**; os restos da sombra da dobra não vieram
+- p. 151 (153): texto inteiro; **5,5 mm para o lado da dobra**; endireitada; os restos da sombra da dobra não vieram
+- p. 152 (154): certa; nota do pé inteira; letrinhas falhadas e pontinhos do scan
+- p. 153 (155): certa; número falhado no scan
+- p. 154 (156): certa; pontinhos do scan
+- p. 155 (157): certa; endireitada
+- p. 156 (158): certa; endireitada; número falhado e pontinhos do scan
+- p. 157 (159): certa; número falhado no scan
+- p. 158 (160): certa; pontinhos do scan no alto
+- p. 159 (161): página curta, certa
+- p. 160 (162): em branco, **menor que as outras**
+- p. 161 (163): abertura "A posição gnoseológica de Duns Scot", certa
+- p. 162 (164): certa; pontinhos do scan
+- p. 163 (165): certa; número falhado no scan
+- p. 164 (166): certa; pontinhos do scan no alto
+- p. 165 (167): certa; número falhado no scan
+- p. 166 (168): certa; pontinhos do scan no alto
+- p. 167 (169): certa; número falhado no scan
+- p. 168 (170): certa; pontinhos do scan
+- p. 169 (171): certa; endireitada; número um pouco falhado no scan
+- p. 170 (172): certa; letrinhas falhadas e pontinhos do scan
+- p. 171 (173): certa; número falhado no scan
+- p. 172 (174): certa; endireitada; pontinhos do scan no alto
+- p. 173 (175): certa
+- p. 174 (176): certa; endireitada; pontinhos do scan
+- p. 175 (177): certa; bem torta no scan, endireitada; o "12" do caderno, no pé, veio
+- p. 176 (178): certa; número e começo das primeiras linhas falhados no scan
+- p. 177 (179): texto inteiro; começo de umas quinze linhas falhado no scan
+- p. 178 (180): certa; pontinhos do scan
+- p. 179 (181): certa; começo das primeiras linhas falhado no scan
+- p. 180 (182): certa; começo das duas primeiras linhas falhado no scan
+- p. 181 (183): certa; endireitada; número e começo das primeiras linhas falhados no scan
+- p. 182 (184): certa; pontinhos do scan no alto
+- p. 183 (185): página curta, certa; endireitada; número e fim de linhas falhados no scan
+- p. 184 (186): em branco, **menor que as outras**
+- p. 185 (187): abertura "Ockam e sua influência", certa
+- p. 186 (188): texto inteiro; letra falhada no scan na página toda
+- p. 187 (189): texto inteiro; bem torta no scan, endireitada; letra falhada no scan na página toda
+- p. 188 (190): página um pouco mais curta, certa; endireitada; número falhado no scan
+- p. 189 (191): abertura "O conhecimento na filosofia moderna", certa; bem torta no scan, endireitada; "TEMA V" falhado no scan
+- p. 190 (192): certa; nota do pé inteira; número falhado no scan
+- p. 191 (193): certa; o "13" do caderno, no pé, veio
+- p. 192 (194): página curta, certa; endireitada; pontinhos do scan
+- p. 193 (195): abertura "Descartes e Spinoza", certa; "TEMA VI" falhado e pontinhos do scan
+- p. 194 (196): certa; número falhado e pontinhos do scan
+- p. 195 (197): certa; número e começo de linhas falhados no scan
+- p. 196 (198): certa; número falhado e pontinhos do scan
+- p. 197 (199): certa; bem torta no scan, endireitada; nota do pé inteira
+- p. 198 (200): página curta, texto inteiro; **5,5 mm para o lado de fora**; pontinhos do scan na parte em branco
+- p. 199 (201): abertura "Leibnitz", texto inteiro; **6 mm para o lado da dobra**; os pontos da dobra não vieram
+- p. 200 (202): certa; número falhado no scan
