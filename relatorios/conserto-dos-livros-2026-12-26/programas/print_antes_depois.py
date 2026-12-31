@@ -5,7 +5,8 @@ Uso: python print_antes_depois.py <caso.json>
 caso: {"saida": prints/x.png, "titulo", "linha": livro, páginas e o que foi feito, "original", "antes", "agora", "mapa" (json do PDF
 de agora), "tiradas": [páginas de antes], "paginas": [números do PDF de antes], "frases": [azul, laranja, verde],
 "mesma_escala": true (para o caso de tamanho da página), "altura": pontos de cada página (de fábrica 520), "pedaco": [x0,y0,x1,y1] em fração da página (mostra só o pedaço, ampliado),
-"circulos": {"<página>": [x0,y0,x1,y1]} em fração da página de antes; sem isso, o círculo vai onde o antes e o agora diferem}
+"circulos": {"<página>": [x0,y0,x1,y1]} em fração da página de antes; sem isso, o círculo vai onde o antes e o agora diferem;
+"circulos_original": o mesmo, em fração da página do scan (sem isso, o lugar é achado pela imagem)}
 O lugar no original é achado comparando a imagem (matchTemplate): por isso eu abro cada print antes de usar.
 """
 import json
@@ -118,7 +119,10 @@ for tit, cor, qual in (("ORIGINAL (o scan)", "#1f5fbf", 2), ("ANTES", "#d9730d",
     figs = []
     for col in cols:
         n, k, boxes, des = col[0], col[1], col[5], col[6]
-        if qual == 2:
+        if qual == 2 and str(n) in c.get("circulos_original", {}):
+            u = c["circulos_original"][str(n)]
+            t = pronta(col[2], [[u[0] * col[2].shape[1], u[1] * col[2].shape[0], u[2] * col[2].shape[1], u[3] * col[2].shape[0]]])
+        elif qual == 2:
             t = pronta(col[2], boxes if des else [], *(des or (0, 0)))
         else:
             t = pronta(col[qual], boxes)

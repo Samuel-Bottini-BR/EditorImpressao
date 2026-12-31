@@ -51,7 +51,8 @@ for k, n in enumerate(resto):
     elif n not in lista:
         dif = "outro tamanho" if i1.shape != i2.shape else f"{int(np.count_nonzero(np.any(i1 != i2, axis=2)))} pontos"
         fora.append(n)
-        print(f"  FORA DA LISTA e mudou: p. {n} (nova {k + 1}): {dif}; {t2} -> {t1}")
+        if len(fora) <= 12:
+            print(f"  FORA DA LISTA e mudou: p. {n} (nova {k + 1}): {dif}; {t2} -> {t1}")
 print(f"comparadas {len(resto)}; iguais ponto por ponto {iguais}; fora da lista e mudaram: {len(fora)} {fora}")
 print("da lista e NÃO mudaram:", iguais_na_lista)
 

@@ -1,0 +1,79 @@
+{
+"saida": "relatorios/conserto-dos-livros-2026-12-26/prints/versos-aureos-1-numero-da-pagina.png",
+"titulo": "Versos Áureos: o número da página voltou",
+"linha": "O canto de baixo das páginas 2, 7, 18 e 54 do PDF. O corte de cada uma foi levado para baixo à mão, na ferramenta Cortar.",
+"original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/versos-aureos.pdf",
+"antes": "D:/Livros para imprimir/Mário Ferreira dos Santos/Comentário aos Versos Áureos de Pitágoras/Comentário aos Versos Áureos de Pitágoras.pdf",
+"agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/versos-aureos-conteudo-conserto2.pdf",
+"mapa": "saida_conserto/mapas/versos-aureos-conteudo-conserto2.json",
+"paginas": [
+2,
+7,
+18,
+54
+],
+"frases": [
+"o número fica no pé, à direita",
+"o número tinha sumido (na 2, saía cortado)",
+"o número voltou; o texto subiu para o lugar das páginas comuns"
+],
+"pedaco": [
+0.3,
+0.6,
+1,
+1
+],
+"altura": 330,
+"circulos": {
+"2": [
+0.91,
+0.955,
+0.955,
+0.98
+],
+"7": [
+0.91,
+0.955,
+0.955,
+0.98
+],
+"18": [
+0.91,
+0.955,
+0.955,
+0.98
+],
+"54": [
+0.91,
+0.955,
+0.955,
+0.98
+]
+},
+"circulos_original": {
+"2": [
+0.88,
+0.94,
+0.92,
+0.955
+],
+"7": [
+0.88,
+0.94,
+0.92,
+0.955
+],
+"18": [
+0.88,
+0.94,
+0.92,
+0.955
+],
+"54": [
+0.88,
+0.94,
+0.92,
+0.955
+]
+}
+}

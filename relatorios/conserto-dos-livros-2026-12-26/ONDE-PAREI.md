@@ -37,7 +37,7 @@ Nada muda no programa. Os livros da tabela ficam trocados no mesmo lugar e com o
    conferi que os dez abrem o livro certo da pasta fixa. O programa: `programas/copiar_projetos.py`.
 2. [~] Consertar, um livro por vez:
    - [x] Noologia geral: trocada. As 16 páginas da lista acertadas; as outras 207 iguais ponto por ponto.
-   - [ ] Comentário aos Versos Áureos
+   - [x] Comentário aos Versos Áureos
    - [ ] Análise dialéctica do marxismo
    - [ ] Artificium
    - [ ] Aristóteles e as mutações (duas versões)
@@ -58,3 +58,8 @@ Preciso de uma destas duas coisas:
 
 ## Perguntas para o Samuel
 Nenhuma.
+
+## Recado da gerente das 23h56 (memória) e o que faço
+Só começo um livro inteiro com 3 GB livres e, depois de cada PDF, olho o `erros.log` de `dados\EditorImpressao\`; com falha na hora, o
+PDF não serve. Está dentro do `programas/cont.sh`. Conferido às 23h57: o arquivo nem existe (nenhuma falha desde as 23h34), então a
+Noologia trocada vale. Cada falha só é anotada uma vez por sessão: se aparecer uma, fecho e reabro o programa antes de refazer.

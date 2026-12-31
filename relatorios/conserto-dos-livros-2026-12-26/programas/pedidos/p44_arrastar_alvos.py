@@ -42,7 +42,7 @@ for chave, a in alvos.items():
         xm, ym = (x0 + x1) // 2, (y0 + y1) // 2
         de, para = {"esquerda": ((x0, ym), (tx0, ym)), "direita": ((x1, ym), (tx1, ym)),
                     "cima": ((xm, y0), (xm, ty0)), "baixo": ((xm, y1), (xm, ty1))}[lado]
-        if abs(de[0] - para[0]) + abs(de[1] - para[1]) <= 1:
+        if abs(de[0] - para[0]) + abs(de[1] - para[1]) == 0:   # era <= 1; 31/12: um ponto a mais no corte fez o livro todo crescer
             continue
         arrastar(vis, de, para)
     final = retangulo(a["folha"], J.projeto.paginas[n - 1].recorte)

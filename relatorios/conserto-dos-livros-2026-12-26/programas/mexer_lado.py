@@ -12,6 +12,7 @@ Para onde o texto vai (core/margens_scantailor.py, `margens_suaves_mm`, "onde es
 do livro vira branco dos dois lados, na proporção do centro do corte na folha. Então, quando um lado anda para dentro, ando
 também o lado oposto, só enquanto ele está em branco, até o texto voltar ao lugar de hoje. Quando um lado anda para fora, o
 oposto anda para dentro o mesmo tanto (senão o corte fica maior que o do livro e TODAS as páginas mudam de tamanho).
+--perto=<mm>: quanto branco sobra entre o lado que compensa e a tinta (de fábrica 2 mm; menos só olhando o alvo).
 Diz quanto o texto andou ("anda") e grava justo/alvos.json (o p44 arrasta). Arriscado: tirar o limite do branco.
 """
 import json
@@ -22,6 +23,8 @@ import cv2
 from lugares import RASCUNHO
 from mexer_lado_comum import folha_na_tela
 
+PERTO = next((float(a.split('=')[1]) for a in sys.argv if a.startswith('--perto=')), 2.0)   # mm de branco que ficam antes da tinta
+sys.argv = [a for a in sys.argv if not a.startswith('--perto=')]
 L_PDF, A_PDF = float(sys.argv[1]), float(sys.argv[2])
 MARG = {"x": 10.0, "y": 5.0}          # as margens fixas dos dez livros (projeto: margens_mm 10, 5, 10, 5)
 hoje = json.loads((RASCUNHO / "justo/hoje.json").read_text(encoding="utf-8"))
@@ -78,7 +81,7 @@ for pedido in sys.argv[3:]:
             livre = d0 == 0 or d1 == 0
             if livre:
                 ponto = int(n1 if andar1 else n0)
-                lim = max(0, limpo_ate(cinza, faixa, ponto - 2 if andar1 else ponto + 2, -1 if andar1 else 1, eixo) - int(2 * k))
+                lim = max(0, limpo_ate(cinza, faixa, ponto - 2 if andar1 else ponto + 2, -1 if andar1 else 1, eixo) - int(PERTO * k))
                 melhor = None
                 for t in range(0, lim + 1):
                     p0, p1 = (n0, n1 - t) if andar1 else (n0 + t, n1)
@@ -94,7 +97,23 @@ for pedido in sys.argv[3:]:
                     txt.append(f"{eixo}: o outro lado entra {t / k:.1f} mm (livres {lim / k:.1f})")
             txt.append(f"{eixo}: anda {anda(n0, n1):+.1f} mm; tamanho {(v1 - v0) / k:.1f} -> {(n1 - n0) / k:.1f} (cabe {util:.1f})")
         novo[eixo] = (n0, n1)
-    alvos[n] = {"folha": f, "alvo": [int(round(novo["x"][0])), int(round(novo["y"][0])), int(round(novo["x"][1])), int(round(novo["y"][1]))],
+    def pontos(eixo, k, tot, comeco, fim):
+        """Arredonda para pontos inteiros da tela SEM passar do que cabe no livro (Versos Áureos, 31/12: três cortes 0,8 mm
+        maiores que o do livro, só pelo arredondamento, fizeram as 112 páginas crescerem). Encolhe pelo lado mais branco."""
+        q0, q1 = int(round(novo[eixo][0])), int(round(novo[eixo][1]))
+        cabe = int((tot - 2 * MARG[eixo] + 0.01) * k)
+        if q1 - q0 <= cabe or (velho[eixo][1] - velho[eixo][0]) / k > tot - 2 * MARG[eixo] + 0.5:
+            return q0, q1
+        o = novo["y" if eixo == "x" else "x"]
+        faixa = (int(o[0]) + 3, int(o[1]) - 3)
+        while q1 - q0 > cabe:
+            if limpo_ate(cinza, faixa, q0 + 2, 1, eixo) >= limpo_ate(cinza, faixa, q1 - 2, -1, eixo):
+                q0 += 1
+            else:
+                q1 -= 1
+        return q0, q1
+    (ax, bx), (ay, by) = pontos("x", kx, L_PDF, fx0, fx1), pontos("y", ky, A_PDF, fy0, fy1)
+    alvos[n] = {"folha": f, "alvo": [ax, ay, bx, by],
                 "nota": 1, "hoje": [int(round(v)) for v in (velho["x"][0], velho["y"][0], velho["x"][1], velho["y"][1])]}
     print(n, resto, "|", "; ".join(txt))
 (RASCUNHO / "justo/alvos.json").write_text(json.dumps(alvos, indent=0), encoding="utf-8")

@@ -20,3 +20,15 @@
 - Prova (`provas_do_livro.py`): 223 páginas, um tamanho só (15,5 x 22,6 cm); 207 iguais ponto por ponto; mudaram só as 16 da lista.
 - PDF de antes guardado em `pdfs\antes-do-conserto\`, PDF trocado, 2 linhas do registro e 2 das colunas acertadas (faltam a 94 e a 95).
 - Medir o conteúdo do livro demora ~5 min por sessão com o computador cheio; depois o PDF sai em 1 min.
+
+## Comentário aos Versos Áureos (31/12, 0h00 a 0h30)
+- Sem mudança: 112 páginas iguais às de hoje, ponto por ponto.
+- O corte deste livro não tem sobra: para o pé descer até o número, o alto (branco) entra o mesmo tanto. O texto dessas 10 páginas
+  sobe (3 a 19 mm) e fica no lugar das páginas comuns do livro.
+- **Primeira vez, errado:** três cortes ficaram 0,3 a 0,8 mm mais largos que o do livro, só pelo arredondamento da tela, e as 112
+  páginas cresceram 0,7 mm. A comparação ponto por ponto pegou; nada foi trocado. O `mexer_lado.py` agora arredonda para dentro, o
+  `p44` acerta até o último ponto e o `cabe_no_livro.py` confere antes de processar.
+- Segunda vez: 102 páginas iguais ponto por ponto; mudaram só as 10 da lista; todas com 19,3 x 27,6 cm. PDF trocado; 2 linhas do
+  registro. (O `colunas_da_planilha.csv` não tem linha deste livro: não criei.)
+- A cópia de antes de mexer do projeto não foi feita na pasta fixa (esqueci); o projeto como era continua na pasta antiga do
+  agente que editou, e o PDF de antes está guardado.
