@@ -195,3 +195,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 
 **Pode:** 31/12/2026 — D-1162 — texto cf3dd932bc1b — selo f6ada9e16867
 **Aberta:** 31/12/2026 05:58 — selo 3d8204c31248
+**Entregue:** 31/12/2026 — commit d2cd488375f527c4e07db75510e132d3cebca64f — selo ea6accd4d527
