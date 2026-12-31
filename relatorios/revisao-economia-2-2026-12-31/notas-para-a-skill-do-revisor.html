@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para a skill do revisor de livros editados — Tratado de economia, volume II</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Notas para a skill do revisor de livros editados — Tratado de economia, volume II</h1>
+<p>Revisão de 31/12/2026 de "Tratado de economia, volume II" (Mário Ferreira dos Santos), 221 páginas.
+Grupo do livro: <strong>xerox em preto puro, uns 200 pontos por polegada, duas páginas por folha, com a sombra preta da dobra no meio.</strong> É o mesmo grupo do volume I, de "Teoria do conhecimento", de "Sociologia fundamental e Ética fundamental" e de "O problema social".
+Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (nove páginas à mão: 24, 70, 92, 94, 114, 115, 152, 220 e 221), Preto e branco e "Margens iguais", com o texto "onde estava na página". Nenhum texto se perdeu.</p>
+<h2>1. Como revisei, passo a passo, e o tempo</h2>
+<ol>
+<li><strong>Li a ordem, as skills e as notas dos revisores anteriores,</strong> e copiei os dois PDFs para o rascunho.</li>
+<li><strong>Folha de contato do original e do editado:</strong> a ordem, as páginas em branco, os começos de capítulo.</li>
+<li><strong>A regra de ligar as páginas:</strong> a página N do PDF vem da folha N dividido por 2, sem o resto, mais 1; lado esquerdo se N é par, direito se é ímpar. O número impresso é sempre N + 6. É diferente do volume I, porque aqui a metade esquerda da folha 1 foi tirada.</li>
+<li><strong>Medi</strong> o tamanho, a altura e o lado do texto no papel do PDF, e a linha do Dividir contra a sombra da dobra.</li>
+<li><strong>Uma imagem por página, o scan à esquerda e a editada à direita</strong> (<code>lado_a_lado.py</code>). Abri as 221, com uma linha para cada uma.</li>
+<li><strong>As nove cortadas à mão outra vez,</strong> com a tinta que não chegou ao PDF pintada de vermelho (<code>cortadas_a_mao.py</code>). Fiz o mesmo com a p. 3 e a 95, que a medida apontou.</li>
+<li><strong>Abri de perto a metade tirada da folha 1:</strong> só tem sombra e bordas. Estava mesmo em branco.</li>
+<li><strong>Conferi o índice do livro</strong> (p. 3) com os 32 começos de capítulo: todos estão na página que ele diz.</li>
+<li><strong>O registro e o diário de quem editou ficaram para o fim,</strong> depois de olhar tudo. O que ele disse já vinha resumido na ordem.</li>
+<li><strong>Montei oito prints</strong> (<code>prints_economia_2.py</code>) e abri todos na pasta da entrega.</li>
+</ol>
+<p><strong>Tempo:</strong> começo às 02:47 pelo relógio do computador; as 221 páginas olhadas às 02:59; os prints prontos às 03:03. A hora do fim está no ONDE-PAREI. Os tokens eu não consigo contar daqui; a gerente anota pelo aviso de fim.</p>
+<h2>2. Onde os programas ajudaram e onde erraram</h2>
+<ul>
+<li><strong>Os programas do volume I serviram quase sem mudar.</strong> Mudei a regra das páginas em quatro deles e as listas de páginas em três.</li>
+<li><strong><code>deslocamento.py</code> achou sozinho os erros de altura:</strong> as curtas (p. 33, 67, 75), os começos de capítulo (p. 11, 149, 155) e a do carimbo (p. 94).</li>
+<li><strong><code>linha_da_divisao.py</code> acertou quatro folhas:</strong> a 76, a 77 e a 83 (p. 151, 152, 153, 164 e 165) e a 63 (p. 124 e 125, em que o texto só andou 3 a 4 milímetros).</li>
+<li><strong>Ele deu alarmes falsos</strong> em folhas quase sem sombra na dobra: 57, 64, 65, 73, 80, 81, 82, 107 e 109. O sinal é "preto na coluna" perto de 0 mm. Na folha 2 (p. 2 e 3), a dobra está fora do trecho em que ele procura.</li>
+<li><strong>A folha 77 é a exceção:</strong> o preto na coluna era só 2 mm, e o erro era de verdade (p. 152 e 153). Olhe também o lado do texto (<code>lugar_no_papel.py</code>) antes de descartar.</li>
+<li><strong><code>o_que_sumiu.py</code></strong> só achou sombra, borda, letras da página vizinha (p. 3) e pedaços de carimbo (p. 94 e 95).</li>
+<li><strong><code>o_que_sumiu.py</code> e <code>perda_junto_do_texto.py</code> não encaixam página em branco</strong> (p. 4, 20, 34 e as outras): essas se olham.</li>
+<li><strong><code>cortadas_a_mao.py</code> monta oito páginas por imagem.</strong> Com nove, a última (p. 221) vai sozinha numa segunda imagem: abra as duas.</li>
+<li><strong><code>pes_dos_cadernos.py</code>:</strong> nada no pé. Neste livro o número do caderno fica <strong>na dobra</strong>, no meio da altura (visto no scan junto das p. 107, 123, 171 e 211). Ele sai com a sombra e não faz falta.</li>
+<li><strong><code>paginas_repetidas.py</code>:</strong> nenhuma, e estava certo.</li>
+</ul>
+<h2>3. O que achei neste tipo de livro</h2>
+<p><strong>Novo:</strong></p>
+<ul>
+<li><strong>Quase todas as páginas em branco saíram menores: 13 de 14.</strong> A p. 20 saiu certa. No volume I eram duas.</li>
+<li><strong>Folha dividida fora da dobra tira as duas páginas do lugar, uma para cada lado.</strong> A da esquerda fica mais longe da dobra, e a da direita, mais perto (p. 152 e 153, 164 e 165).</li>
+<li><strong>O texto do livro fala em outros volumes.</strong> A p. 24 diz "nos próximos volumes", e a 170, "no volume final". Leia as frases assim quando a pergunta for se a obra está completa.</li>
+</ul>
+<p><strong>Confirmado:</strong></p>
+<ul>
+<li><strong>Página curta com o texto mais baixo:</strong> 18 páginas (p. 10, 33, 67, 75, 195).</li>
+<li><strong>Começo de capítulo com o texto mais alto:</strong> 33 páginas, com o índice (p. 3, 5, 11, 149, 197).</li>
+<li><strong>Carimbo no pé levanta a página inteira</strong> (p. 94), igual ao volume I.</li>
+<li><strong>Folha dividida fora da dobra, sem aviso</strong> (p. 151, 152, 153, 164 e 165). É o quarto livro seguido.</li>
+<li><strong>O livro inteiro mais para o pé</strong> (2,2 centímetros em cima, 0,8 embaixo).</li>
+<li><strong>Uma pinta do scan segura a altura da página curta:</strong> a p. 166 só desceu 2 milímetros.</li>
+</ul>
+<p><strong>Não aconteceu aqui:</strong> folha fotografada duas vezes; título, cabeçalho ou número de página sumido; risco da dobra; página fora de ordem.</p>
+<h2>4. O que o programa e quem edita costumam errar neste tipo</h2>
+<ul>
+<li><strong>O programa:</strong> centra na altura o que achou na página, e não olha a vizinha (p. 32 e 33, 94 e 95, 154 e 155).</li>
+<li><strong>O programa:</strong> divide fora da dobra onde a sombra vem falhada, com a confiança mais alta (p. 150 a 153, 164 e 165).</li>
+<li><strong>O programa:</strong> troca o tamanho da página em branco (p. 34, 122).</li>
+<li><strong>Quem editou:</strong> avisou a altura da p. 94 e não a das outras 51, que na maioria é maior (p. 33, 67, 155).</li>
+<li><strong>Quem editou:</strong> cortou a p. 152 à mão e não viu que ela estava fora do lugar para o lado.</li>
+</ul>
+<h2>5. O que o próximo revisor precisa saber</h2>
+<ol>
+<li><strong>Confira a regra das páginas no começo, no meio e no fim</strong> antes de usar os programas. Volume da mesma obra pode ter outra conta (aqui N + 6; no volume I, N + 4).</li>
+<li><strong>Nos prints de começo de capítulo, escolha um par em que a vizinha vai até o pé no scan.</strong> Aqui só a p. 148 e a 154 servem; com a p. 30, que acaba antes, a medida saiu errada e por cima do texto, e só vi ao abrir.</li>
+<li><strong>Abra de perto a metade de folha que quem editou tirou</strong> (folha 1), e não só na folha de contato.</li>
+<li><strong>Os números "863" na margem</strong> (p. 94 e 220) são da biblioteca, escritos à mão: não são texto do livro.</li>
+<li><strong>O que é do próprio scan:</strong> letra torcida (p. 80 e 150, e um pouco a 84), risco embaixo do texto (p. 220), carimbo (p. 94).</li>
+<li><strong>"O livro acaba ali mesmo?"</strong> Sim: o último capítulo do índice começa na p. 197 e acaba na 220, e a 221 é a nota da gráfica.</li>
+</ol>
+<h2>6. Para a skill de editar (ideia, não decisão; quem decide é o Samuel)</h2>
+<ul>
+<li>Depois do Dividir, comparar a linha com a sombra da dobra em todas as folhas (p. 150 a 153, 164 e 165).</li>
+<li>Depois das margens, comparar a altura das duas páginas de frente no livro todo, e não só onde há carimbo (p. 32 e 33).</li>
+<li>Ao cortar à mão, comparar o branco do lado de dentro com o da página vizinha (p. 152).</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li>Skill revisar-livros (versão 3) e as notas dos revisores anteriores.</li>
+<li>O registro (<code>D:\Livros para imprimir\registro_edicao.csv</code>, linhas MFS-080 e MFS-082), o diário de quem editou e o projeto guardado.</li>
+<li>A linha de cada página: o ONDE-PAREI desta revisão. Os programas: a pasta <code>programas/</code> desta revisão.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 03:04</p>
+</body>
+</html>
