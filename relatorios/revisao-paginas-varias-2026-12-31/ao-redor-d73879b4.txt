@@ -1,0 +1,98 @@
+# Testes afetados e o que está ao redor
+
+Versão: d73879b4740cae7940cc9343347247c237bf1a33 (partida 516262b6a04a33fcaf094131efe4aa9215d1788d)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/revisao-paginas-varias-2026-12-31/ONDE-PAREI.md
+- relatorios/revisao-paginas-varias-2026-12-31/erros.html
+- relatorios/revisao-paginas-varias-2026-12-31/erros.md
+- relatorios/revisao-paginas-varias-2026-12-31/notas-para-a-skill-do-revisor.html
+- relatorios/revisao-paginas-varias-2026-12-31/notas-para-a-skill-do-revisor.md
+- relatorios/revisao-paginas-varias-2026-12-31/prints/certo-carimbos.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/certo-cortadas-a-mao.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/certo-folhas-tiradas.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/do-scan-pinta-a-direita.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/erro-1-paginas-que-acabam-antes.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/erro-2-comeco-de-texto.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/erro-3-pagina-97.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/erro-4-dividida-fora-da-dobra-1.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/erro-4-dividida-fora-da-dobra-2.png
+- relatorios/revisao-paginas-varias-2026-12-31/prints/erros-1-e-2-de-frente.png
+- relatorios/revisao-paginas-varias-2026-12-31/programas/altura_dos_pares.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/anotacoes.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/beiradas.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/branco_de_cima_e_do_pe.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/cabecalho.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/contato_do_editado.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/contato_do_original.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/copiar_para_rascunho.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/cortadas_a_mao.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/deslocamento.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/gravar.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/lado_a_lado.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/linha_da_divisao.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/linhas.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/lugar_no_papel.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/medir_paginas.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/o_que_sumiu.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/paginas_repetidas.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/perda_junto_do_texto.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/pes_dos_cadernos.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/quais_a_mao.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/texto_e_dobra.py
+- relatorios/revisao-paginas-varias-2026-12-31/programas/texto_perto_da_dobra.py
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/altura_dos_pares.py::(no corpo do arquivo, linha 33)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/altura_dos_pares.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/branco_de_cima_e_do_pe.py::(no corpo do arquivo, linha 37)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/branco_de_cima_e_do_pe.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/contato_do_editado.py::(no corpo do arquivo, linha 25)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/contato_do_original.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/cortadas_a_mao.py::(no corpo do arquivo, linha 39)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/cortadas_a_mao.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/cortadas_a_mao.py::sumido
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::aberto
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::ed
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::faixa
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::folha
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::lado
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::orig
+- relatorios/revisao-paginas-varias-2026-12-31/programas/desenho_dos_prints.py::par_dif
+- relatorios/revisao-paginas-varias-2026-12-31/programas/deslocamento.py::(no corpo do arquivo, linha 48)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/deslocamento.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/lado_a_lado.py::(no corpo do arquivo, linha 56)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/lado_a_lado.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/linha_da_divisao.py::(no corpo do arquivo, linha 30)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/linha_da_divisao.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/lugar_no_papel.py::(no corpo do arquivo, linha 38)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/lugar_no_papel.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/medir_paginas.py::(no corpo do arquivo, linha 49)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/medir_paginas.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/o_que_sumiu.py::(no corpo do arquivo, linha 45)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/o_que_sumiu.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/paginas_repetidas.py::(no corpo do arquivo, linha 43)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/paginas_repetidas.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/perda_junto_do_texto.py::(no corpo do arquivo, linha 29)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/perda_junto_do_texto.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/pes_dos_cadernos.py::(no corpo do arquivo, linha 21)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/pes_dos_cadernos.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py::(no corpo do arquivo, linha 113)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py::<lambda>
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py::aberta
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py::com_seta
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/prints_paginas_varias.py::saiu
+- relatorios/revisao-paginas-varias-2026-12-31/programas/texto_e_dobra.py::(no corpo do arquivo, linha 39)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/texto_e_dobra.py::main
+- relatorios/revisao-paginas-varias-2026-12-31/programas/texto_perto_da_dobra.py::(no corpo do arquivo, linha 26)
+- relatorios/revisao-paginas-varias-2026-12-31/programas/texto_perto_da_dobra.py::main
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- nenhum

@@ -188,3 +188,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-metodos-logicos-1-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1195 — texto 7693671e28c7 — selo 2a041db37431
+**Aberta:** 31/12/2026 04:12 — selo 081e3c975d61
