@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-EM ANDAMENTO. Item 1: páginas 1 a 200 olhadas, de 259.
+EM ANDAMENTO. Item 1: páginas 1 a 250 olhadas, de 259.
 
 ## Plano (copiado da ordem)
 
@@ -264,3 +264,53 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 198 (200): página curta, texto inteiro; **5,5 mm para o lado de fora**; pontinhos do scan na parte em branco
 - p. 199 (201): abertura "Leibnitz", texto inteiro; **6 mm para o lado da dobra**; os pontos da dobra não vieram
 - p. 200 (202): certa; número falhado no scan
+- p. 201 (203): certa; número falhado no scan; endireitada
+- p. 202 (204): certa; pontinhos do scan
+- p. 203 (205): certa; endireitada; o "5" de 205 falhado no scan
+- p. 204 (206): certa; número e começo de linhas falhados no scan
+- p. 205 (207): página curta, certa; número falhado no scan
+- p. 206 (208): em branco, **menor que as outras**
+- p. 207 (209): abertura "Do emipirismo" (erro do livro), certa; o "14" do caderno, no pé, veio
+- p. 208 (210): certa; pontinhos do scan no alto
+- p. 209 (211): certa
+- p. 210 (212): certa; número e começo de linhas falhados no scan
+- p. 211 (213): certa; tracinho do scan antes de "Cabe-nos"
+- p. 212 (214): certa; pontinhos do scan
+- p. 213 (215): página curta, certa; endireitada; número falhado no scan
+- p. 214 (216): em branco, certa (tamanho certo)
+- p. 215 (217): abertura "Do empirismo, Berkeley e Hume", certa; tracinho do scan sobre "repre-"
+- p. 216 (218): certa; pontinhos do scan
+- p. 217 (219): certa; o "9" de 219 falhado no scan
+- p. 218 (220): certa; número falhado e pontinhos do scan
+- p. 219 (221): página curta, certa; número falhado no scan
+- p. 220 (222): em branco, **menor que as outras**
+- p. 221 (223): abertura "A posição gnoseológica de Kant", certa; pontinhos do scan
+- p. 222 (224): texto inteiro; **5 mm para o lado da dobra**; número falhado no scan
+- p. 223 (225): certa; o "15" do caderno, no pé, veio; pontinhos do scan
+- p. 224 (226): certa; nota do pé inteira; número falhado no scan
+- p. 225 (227): certa; começo de linhas falhado e pontinhos do scan
+- p. 226 (228): certa; pontinhos do scan
+- p. 227 (229): certa; pontinhos do scan no alto
+- p. 228 (230): certa; número um pouco falhado e pontinhos do scan
+- p. 229 (231): página curta, certa; endireitada; pontinhos do scan no alto
+- p. 230 (232): em branco, **menor que as outras**
+- p. 231 (233): "CRITÈRIOLOGIA", título inteiro, certa; é a da folha dividida à mão; pontinhos do scan
+- p. 232 (234): em branco, **menor que as outras**
+- p. 233 (235): abertura "A verdade e o êrro", certa; ponto preto do scan antes do título
+- p. 234 (236): certa; número e começo de linhas falhados no scan
+- p. 235 (237): certa; bem torta no scan, endireitada; o livro pula do "a)" para o "c)"
+- p. 236 (238): certa; número e começo de linhas falhados no scan
+- p. 237 (239): certa; bem torta no scan, endireitada; 2 mm mais alta que as outras
+- p. 238 (240): certa; letrinhas falhadas do scan; 3 mm para o lado da dobra; o "16" da beirada do scan é da página seguinte
+- p. 239 (241): certa; letrinhas falhadas do scan; o "16" do caderno, no pé, veio
+- p. 240 (242): texto inteiro; número e começo de quase todas as linhas falhados no scan
+- p. 241 (243): certa; letrinhas falhadas do scan nas linhas do alto
+- p. 242 (244): página um pouco mais curta, certa; pontinhos do scan
+- p. 243 (245): abertura "O critério da verdade", certa; pontinhos do scan
+- p. 244 (246): certa; os três asteriscos inteiros; pontinhos do scan
+- p. 245 (247): certa; nota comprida do pé inteira
+- p. 246 (248): texto inteiro; **6 mm para o lado da dobra**; tracinho do scan sobre "os"
+- p. 247 (249): texto inteiro; **6 mm para o lado de fora**; número falhado no scan
+- p. 248 (250): página curta, certa; número e começo de linhas falhados no scan; pontinhos do scan
+- p. 249 (251): abertura "Análise decadialéctica da verdade", certa
+- p. 250 (252): certa; número e começo das primeiras linhas falhados no scan
