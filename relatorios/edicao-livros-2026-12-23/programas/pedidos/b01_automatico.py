@@ -15,6 +15,10 @@ for etapa, sim in GUARDA["etapas"].items():
     if (item.checkState() == Qt.Checked) != sim:
         item.setCheckState(Qt.Checked if sim else Qt.Unchecked)
 op = m.painel_de_opcoes
+if GUARDA["etapas"].get("dividir") and GUARDA.get("capa_aberta"):      # D-616: a capa vira a página 1 e a contracapa a última
+    lista.escolher("dividir"); esperar(1)
+    if not op.controles["capa_aberta"].isChecked():
+        op.controles["capa_aberta"].click()
 if GUARDA["etapas"].get("cortar"):
     lista.escolher("cortar"); esperar(1)
     if op.controles["cortar_pelo_conteudo"].isChecked() != GUARDA.get("conteudo", True):

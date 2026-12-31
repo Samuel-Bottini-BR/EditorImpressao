@@ -132,7 +132,7 @@ def cmd_abrir(arquivo: str, nome: str, fundo: str = "") -> int:
 def cmd_auto(nome: str, etapas: str, *opcoes: str) -> int:
     todas = ("dividir", "endireitar", "cortar", "limpar", "gravuras", "margens", "cadernos")
     quer = set(etapas.split(","))
-    kv = {"nome": nome, "etapas": {e: e in quer for e in todas}, "conteudo": "--sem-conteudo" not in opcoes}
+    kv = {"nome": nome, "etapas": {e: e in quer for e in todas}, "conteudo": "--sem-conteudo" not in opcoes, "capa_aberta": "--capa-aberta" in opcoes}
     for o in opcoes:
         if o.startswith("--filtro="):
             kv["filtro"] = o.split("=", 1)[1]
