@@ -46,7 +46,7 @@ def main(pasta, projeto, saida):
 
     fl = lambda p: onde(p)[0]; leg = lambda prs: [f"p. {p} e {p + 1}" for p in prs]; dpi = 72
     # 0. as 16 paginas que faltam
-    dp = 78; ind = caixa(L.orig(5, dp), (28, 115, 144, 138), dp)
+    dp = 78; ind = caixa(L.orig(5, dp), (28, 107.6, 144, 130.6), dp, 3)
     folha("Faltam 16 páginas no próprio arquivo: da 81 à 96 do livro", "O exemplar que foi escaneado traz as páginas 65 a 80 duas vezes, e a 81 a 96 nenhuma vez.",
           [("NO SCAN", "índice: no quadro vermelho, cinco textos que começam nas páginas que faltam. Na folha 39, a 80 está ao lado da 65; na folha 47, a 80 está ao lado da 97", AZUL,
             lado([moldura(ind), aberta(39, dp), aberta(47, dp)], ["índice (p. 5 do PDF)", "folha 39: páginas 80 e 65", "folha 47: páginas 80 e 97"], 22, 18)),
