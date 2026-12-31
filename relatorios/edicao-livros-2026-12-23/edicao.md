@@ -5,6 +5,111 @@ tipos que já tinham receita: os escaneados com o fundo separado (Lúlio, as "Ob
 (Mário). Nenhuma linha do programa mudou. Em cada livro testei os três jeitos de cortar e fiquei com o que não apaga
 nada.
 
+## 31/12: os seis livros fracos do Mário — quatro prontos e dois à espera da sua resposta
+
+**Prontos e gravados** em `D:\Livros para imprimir\Mário Ferreira dos Santos\`, em Preto e branco:
+
+| Livro | Páginas | Folha | Precisa de outra cópia (página do PDF) |
+|---|---|---|---|
+| Convite à filosofia e à história da filosofia | 210 | 15,2 x 20,9 cm | 61, 73, 76, 209, 50, 191, 9 e 11: letra falhada ou comida já no xerox |
+| Filosofia e história da cultura, volume I | 209 | 14,3 x 19,4 cm | 113 (letras repetidas pela dobra), 29, 109, 142 e 202 (letra fraca) |
+| Filosofia e história da cultura, volume II | 201 | 14,5 x 20,2 cm | 11 e 195 (letra torcida pela dobra), 65 (nota fraca) |
+| Filosofia e história da cultura, volume III | 197 | 14,2 x 20,2 cm | 140 (última palavra falhada) |
+
+Os quatro estão completos. As folhas fotografadas duas vezes saíram uma vez só. **A letra ficou igual à do scan, também no pior pedaço de cada livro** ([print](prints/letra-dos-quatro-gravados.png)). Os três volumes
+da História da cultura são a obra inteira.
+
+**Editados e guardados, esperando a sua resposta (não gravados):**
+
+- **Ontologia e cosmologia:** 255 páginas. O papel tem uma mancha de umidade por baixo do texto, e o Preto e branco fecha letras ali. Pergunta 5.
+- **Pitágoras e o tema do número:** 240 páginas. A foto tem poucos pontos (100 por polegada), e o Preto e branco quebra a letra. Pergunta 6.
+
+Nos dois, o Preto e branco deixa a letra pior que a da foto, e a letra em cinza guarda. É a sua regra de 31/12: "o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+
+**Páginas acertadas à mão** (número no PDF):
+
+- Convite, 5: 6, 9, 10, 11 e 210. Mais duas folhas divididas à mão (66, 67, 84 e 85).
+- História da cultura I, 37: 3, 5, 7, 10, 11, 16, 17, 29, 40, 41, 44, 45, 58, 59, 69, 78, 79, 84, 88, 89, 97 a 100, 105, 113, 125, 137, 139, 156, 157, 160, 161, 175, 188, 189 e 207.
+- História da cultura II, 52 e as 11 em branco: 3 a 5, 20, 21, 30, 31, 34, 35, 48 a 53, 80, 81, 84, 85, 96, 97, 100 a 103, 106, 107, 114, 115, 126, 127, 132, 133, 136, 137, 144, 145, 160, 161, 172, 173, 176 a 181, 190,
+  191, 196, 197 e 200.
+- História da cultura III, 34 e as 7 em branco: 3, 14, 15, 24, 25, 32, 33, 40, 41, 50, 51, 56 a 59, 87, 96 a 99, 130, 131, 140, 141, 154, 155, 162, 163, 184, 185, 190, 191, 194 e 195.
+- Ontologia, 98: 1, 2, 4 a 7, 17 a 23, 32, 33, 42, 43, 60 a 63, 65, 68, 69, 72, 73, 79 a 84, 86 a 89, 92, 95, 97 a 100, 115, 118, 119, 121, 123 a 125, 127, 128, 130, 134, 138, 144, 152, 153, 156, 158, 160 a 162, 164, 165, 168, 169, 174, 175,
+  182, 186, 187, 199 a 201, 203, 206 a 208, 210 a 212, 214, 218 a 221, 226, 232, 233, 238, 239, 244 a 247, 251, 254 e 255.
+- Pitágoras, as 240: o livro inteiro. Quase toda página tinha a sombra da lombada na beirada. A capa e a contracapa ficaram em cor.
+  Lado a lado com a foto: [texto](prints/legibilidade-pitagoras-tamanho-igual-1.png) · [notas](prints/legibilidade-pitagoras-tamanho-igual-2.png) · [lombada](prints/legibilidade-pitagoras-tamanho-igual-3.png) ·
+  [notas compridas](prints/legibilidade-pitagoras-tamanho-igual-4.png) · [quadro](prints/legibilidade-pitagoras-tamanho-igual-5.png) · [versos](prints/legibilidade-pitagoras-tamanho-igual-6.png).
+
+**Defeitos do programa vistos nestes livros** (nada foi consertado; vão para a Lista de bugs):
+
+1. **O Preto e branco de fábrica cobre palavras com blocos pretos** onde a mancha do papel é escura, sem aviso (Ontologia). [Print](prints/defeito-preto-cobre-palavras.png).
+2. **O corte de sempre tirou o texto inteiro de duas páginas** da Ontologia (91 e 127 do programa). O aviso é só "Corte deixou algo de fora". A borda preta estava ligada: não separei quanto é de cada um.
+   [Print](prints/defeito-corte-de-sempre-come-o-texto.png). Na 219, comeu a última letra das linhas. [Print](prints/defeito-corte-come-fim-da-linha.png).
+3. **"Achar a página dentro da borda preta", em "cortar fora", come o começo ou o fim das linhas** quando a lombada tem sombra cinza: mais de 60 páginas da Ontologia, e também na Pitágoras.
+   [Print](prints/defeito-borda-preta-come-fim-da-linha.png) · [Print da Pitágoras](prints/pitagoras-corte-come-linhas.png).
+4. **O Dividir pôs a linha no meio do texto** em duas folhas do Convite (34 e 43), só com o aviso "Lombada incerta". [Print](prints/convite-divisao-errada.png).
+5. **Folha que o arquivo diz ser maior aumenta o livro inteiro** nas Margens iguais: na Pitágoras, 7 folhas dizem ter 41 cm de largura e as outras 29,5, com os mesmos pontos. Fiz uma cópia com o tamanho igual, sem mexer nas imagens.
+6. **O programa fechou sozinho uma vez** (31/12, 9h55, História da cultura III), ao desligar o corte no Automático logo depois de um PDF. Nada se perdeu, e não consegui repetir.
+7. **O "Jeito do preto e branco" não faz nada em página sem marcação de letra**, e o programa não avisa.
+8. **Rodar o Automático só com "Cortar" desliga as Margens iguais.** Não sei se é o esperado.
+9. Já conhecidos, apareceram de novo: a metade tirada volta depois do Automático; a página "Deixar em branco" não é cortada e aumenta a folha do livro inteiro; a lista "Antes de processar" cresce conforme as páginas são vistas.
+
+**Erros meus, corrigidos:** o Automático e um PDF rodaram por engano na História da cultura III, já gravada, quando eu pensava estar na Ontologia (31/12, 11h02 a 11h08). Desfiz e conferi: 33 páginas iguais ponto por ponto; o livro
+gravado não foi tocado. No volume I, o meu corte à mão tinha tirado a coluna dos números do índice: vi na conferência e refiz.
+
+**O computador entrou em suspensão** (31/12, 14h25 a 14h40) e o disco externo dos livros saiu junto. O programa caiu; ao voltar, tudo estava inteiro.
+
+### Pergunta 5 (31/12) — Ontologia e cosmologia: a letra em cinza ou o Preto e branco
+
+**Do que se trata.** É a escolha do filtro de um livro do Mário, "Ontologia e cosmologia" (255 páginas). A foto dele é em tons de cinza, e o papel tem uma mancha de umidade que passa por baixo
+do texto em quase todas as páginas (236 das 253 com letra).
+
+**O que acontece hoje.** Comparei a letra de perto com a foto, como você pediu hoje: "o texto nunca pode sair menos legivel do que era antes de passar pela edição." No Preto e branco o papel sai branco, mas na beirada da
+mancha e no canto escuro a letra engrossa e fecha ("ainda", "seus limites", "ser"). Testei 10 tipos de Preto e branco, com várias forças: nenhum resolveu. No Melhorar somem letras. Só um jeito guarda a letra como na foto: a letra em
+cinza, o mesmo que você escolheu hoje para as 30 páginas borradas do Dicionário de pedagogia. É **efeito da mancha do papel**, não defeito do programa.
+
+**O que muda deste para o Dicionário.** Lá eram 30 páginas em 256. Aqui seria o livro inteiro: o papel sai quase branco, com nuvens cinza na mancha e o verso aparecendo fraco (print 3).
+
+**Situação de agora:** o livro está cortado, conferido e guardado, com um PDF pronto de cada jeito. **Não gravei** nenhum na pasta dos livros para imprimir.
+
+**O que você escolhe:** como este livro vai para a pasta.
+- **1) A letra em cinza, no livro inteiro** (faixa verde). A letra fica tão boa quanto na foto; o papel fica com nuvens cinza.
+- **2) Preto e branco, no livro inteiro** (faixa laranja). O papel fica branco; em muitas páginas há palavras com a letra fechada.
+- **3) Esperar outra cópia deste livro**, sem a mancha. Ele fica guardado.
+- **Só comentário.**
+
+**Sugestão: 1**, porque é o único que cumpre a sua regra de hoje. O filtro é de cada página: dá para mudar depois. Nada do que já funciona muda.
+
+**Prints:**
+- [1, o canto escuro da página 212, dos quatro jeitos](prints/ontologia-letra-pergunta-1.png)
+- [2, a beirada da mancha na página 251](prints/ontologia-letra-pergunta-2.png)
+- [3, a página 212 inteira, como sai no PDF](prints/ontologia-letra-pergunta-3.png)
+
+### Pergunta 6 (31/12) — Pitágoras e o tema do número: a letra em cinza ou o Preto e branco
+
+**Do que se trata.** É a escolha do filtro de outro livro do Mário, "Pitágoras e o tema do número" (240 páginas). A foto dele é em tons de cinza e tem poucos pontos: 100 por polegada.
+
+**O que acontece hoje.** Comparei a letra de perto com a foto. No Preto e branco a letra quebra, e a nota de rodapé fica bem mais difícil de ler (print 1). No canto escuro da lombada, a sombra vira preto em cima da letra (print 2).
+Testei outras forças, outros tipos de Preto e branco, o Melhorar e o Mágico pro: em todos some um pedaço da letra. É **efeito da foto fraca**, não defeito do programa. A letra em cinza fica como na foto, um pouco mais escura, e o papel
+sai branco.
+
+**O que é diferente da pergunta 5.** Lá o papel fica com nuvens cinza, por causa da mancha. Aqui o papel fica branco (print 3).
+
+**Situação de agora:** o livro está cortado, conferido e guardado, com o PDF em cinza pronto. **Não gravei** na pasta dos livros para imprimir.
+
+**O que você escolhe:** como este livro vai para a pasta.
+- **1) A letra em cinza** (faixa verde). A letra fica como na foto, mais escura, e o papel, branco. Só no comecinho de algumas linhas, junto da lombada, ela clareia um pouco (print 2). Em muitas páginas fica
+  uma tira cinza-clara ao lado do texto, do lado da lombada (dá para ver no print 3).
+- **2) Original** (faixa azul). A letra fica igual à da foto, mais clara, e a sombra da lombada aparece no papel.
+- **3) Preto e branco** (faixa laranja). O papel fica branco, e a letra sai quebrada.
+- **Só comentário.**
+
+**Sugestão: 1**, porque é a que cumpre a sua regra com o papel branco. O filtro é de cada página: dá para mudar depois. Nada do que já funciona muda.
+
+**Prints:**
+- [1, a nota de rodapé da página 125, dos três jeitos](prints/pitagoras-letra-pergunta-1.png)
+- [2, o canto escuro da página 111](prints/pitagoras-letra-pergunta-2.png)
+- [3, a página 125 inteira, como sai no PDF](prints/pitagoras-letra-pergunta-3.png)
+
 ## 30 e 31/12: um livro pronto e os dois primeiros de um tipo novo
 
 **Pronto e gravado:**
@@ -18,7 +123,7 @@ nada.
 
 - **Opera parva** (Lúlio, em latim, 1746): 208 páginas. A letra entra com 400 pontinhos por polegada e o programa grava com 300. Ver a pergunta 3.
 - **Dicionário de pedagogia e puericultura, volume I** (Mário): 256 páginas, com as 8 páginas de fotografias em tons de cinza. Em 30 páginas a foto veio
-  borrada num canto, e ali a letra sai mais grossa. **Aviso:** só o volume I (A a G) está na planilha. Ver a pergunta 4.
+  borrada num canto, e ali a letra sai mais grossa. **Aviso:** só o volume I (A a G) está na planilha. (Pergunta 4, respondida em 31/12: já gravado.)
 
 **Dois agentes ao mesmo tempo:** os dois programas ficaram abertos juntos em 30/12, cada um com a sua pasta. Nada de um apareceu no outro,
 e os seus dados não mudaram (53 arquivos conferidos antes e depois). [Prova](prints/dados-2-um-livro-so.png).
@@ -86,6 +191,8 @@ A letra entra com 400 pontinhos por polegada e sai com 300, em todas as páginas
 **Sugestão: A**, porque você disse em 26/12 que "o livro não pode sair pior do que entrou no editor de impressão".
 
 ### Pergunta 4 — Dicionário de pedagogia, volume I: o pedaço borrado da foto
+
+**Já respondida em 31/12:** "A", só as 30 páginas borradas em cinza. O livro já foi gravado por outro agente.
 
 Em 30 páginas a foto veio escura e fora de foco num canto, perto da lombada. Com o Preto e branco normal a letra quebra. Subi a régua "Força do
 preto" só nessas páginas: dá para ler tudo, mas a letra fica mais grossa ([print com os três jeitos](prints/pergunta-4-resumo.png)).

@@ -61,7 +61,7 @@ Nenhum tem folha deitada nem gravura; os esquemas e quadros são de letra e tra�
 6. [x] Ontologia e cosmologia: feito e guardado, **não gravado** (pergunta 5).
 7. [x] Pitágoras e o tema do número: feito e guardado, **não gravado** (pergunta 6).
 8. [x] As notas para a skill, versão 6.
-9. [ ] A entrega.
+9. [x] A entrega.
 
 ### Andamento da continuação 5
 
@@ -605,6 +605,12 @@ Por grupo: {'A comum': 20, 'A latim LuraDocument': 4, 'D comum': 24, 'D 150 pont
 
 ## Arquivos que vou mexer
 
+**Continuação 5 (31/12):**
+
+Só na minha cópia: `ONDE-PAREI.md`, `diario`, `edicao` e `notas-para-a-skill` (três formatos), `prints/` e `programas/` da pasta `relatorios/edicao-livros-2026-12-23/`. Fora do projeto, só criar e acrescentar: `D:\Livros para
+imprimir\` e `D:\programas\EditorImpressao-arquivos\projetos-dos-livros\` (`dados-2\`, `livros\`, `pdfs\`).
+
+
 **Continuação 4 (30 e 31/12):**
 
 Só na minha cópia: `ONDE-PAREI.md`, `diario`, `edicao` e `notas-para-a-skill` (três formatos), `prints/` e `programas/` da pasta
@@ -624,6 +630,15 @@ Só os do "Pode mexer" da ordem:
 Fora do projeto, só `D:\Livros para imprimir\` (criar e acrescentar; nunca apagar nem substituir).
 
 ## Decisões que esta tarefa precisa cumprir
+
+**Continuação 5 (31/12):**
+
+A lista inteira, com as palavras dele, está no alto deste arquivo ("Decisões que esta continuação precisa cumprir"): D-1161, D-1130, D-1181, D-1189, D-1151, D-1106, D-1109, D-1110, D-1111, D-1112, D-1127, D-1172, D-1072, D-1074,
+D-1075, D-605 e D-1017. Chegaram durante o trabalho:
+
+- **D-1199** (31/12): "o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+- **D-1200** (31/12): "A", só as 30 páginas borradas do Dicionário de pedagogia I em cinza. Vale só para aquele livro.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -678,6 +693,11 @@ Fora do projeto, só `D:\Livros para imprimir\` (criar e acrescentar; nunca apag
 
 ## O que já está escolhido e testado aqui
 
+**Continuação 5 (31/12):**
+
+A receita do tipo D da skill `editar-livros`; os PDFs que já estavam em `D:\Livros para imprimir\` e as linhas que já estavam no registro; os projetos `cosmovisao`, `opera-parva` e `pedagogia-1`; o programa inteiro (nenhuma linha muda).
+
+
 **Continuação 4 (30 e 31/12):**
 
 As receitas da skill `editar-livros`, versão 3; os 29 PDFs que já estavam em `D:\Livros para imprimir\` (não se
@@ -699,6 +719,12 @@ regravam); as linhas do registro que já existiam; o programa inteiro (nenhuma l
 
 ## Como fica para quem usa e no livro
 
+**Continuação 5 (31/12):**
+
+Nada muda no programa nem no que o Kaique vê. O Samuel recebe quatro livros prontos a mais (Convite, 210 páginas; Filosofia e história da cultura I, 209; II, 201; III, 197) e dois guardados, que esperam a resposta dele (Ontologia,
+255; Pitágoras, 240). Problema novo criado no programa: nenhum.
+
+
 **Continuação 4 (30 e 31/12):**
 
 Nada muda no programa nem no que o Kaique vê. O Samuel recebe um livro pronto a mais (Filosofia e cosmovisão, 264
@@ -712,6 +738,12 @@ de cada linha da planilha); um relatório curto com os prontos, os que faltam e 
 lado e os erros do programa com print; e as perguntas do primeiro livro de cada grupo novo.
 
 ## A causa, a regra e todos os caminhos
+
+**Continuação 5 (31/12):**
+
+Não é conserto. As causas que achei, só anotadas: (1) os blocos pretos em cima da letra vêm da limpeza da sombra da lombada (`_sem_a_sombra_da_lombada` e `_sombra_em_quadros`, `core/filtros.py`), que age na mancha do papel;
+(2) a página "Deixar em branco" não passa pelo corte e entra nas "Margens iguais" do tamanho do scan. As outras não investiguei.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -727,6 +759,11 @@ número está com outro agente (`relatorios/investigacao-corte-2026-12-23/`).
 
 ## O que li da peça de fora e onde
 
+**Continuação 5 (31/12):**
+
+Nenhuma peça nova. PyMuPDF, OpenCV e Pillow só para ler os PDFs, medir e montar os prints, como antes.
+
+
 **Continuação 4 (30 e 31/12):**
 
 Nenhuma peça nova. PyMuPDF, OpenCV e Pillow só para ler os PDFs e medir, como antes.
@@ -736,6 +773,12 @@ Não uso peça de fora nova. Uso o PyMuPDF (`fitz`) só para ler os PDFs (contar
 por dentro dos que têm OCR), como nas rodadas anteriores.
 
 ## O que foi feito
+
+**Continuação 5 (31/12):**
+
+Editei os seis livros da ordem. Quatro estão gravados e no registro (itens 2 a 5). Dois estão editados, conferidos e guardados, **sem gravar** (itens 6 e 7): neles o Preto e branco deixa a letra pior que a da foto, e a letra em cinza
+espera a resposta do Samuel (perguntas 5 e 6). Escrevi as notas para a skill, versão 6 (item 8), e a entrega (item 9).
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -757,6 +800,15 @@ programas de conferir que faltavam (`perdas.py`, `numeracao.py`, `conferir_tudo.
 para a skill, versão 3.
 
 ## Arquivos criados ou alterados
+
+**Continuação 5 (31/12):**
+
+Programas novos: `escolher_forca.py`, `jeitos.py`, `borroes.py`, `pior_pedaco.py`, `texto_na_tela.py`, `linha_da_divisao.py` (há outro com o mesmo nome em `../revisao-sociologia-etica/`, com outro uso), `grade_da_tela.py`,
+`fotos_para_cortar.py`, `nivelar_pela_foto.py`, `alvos_em_folhas.py`, `reabrir_alvo.py`, `alvo_em_branco.py`, `retomar_variantes.py`, `tamanho_declarado.py`, `casos.py`, `medir_final.sh`, os `print_*.py` e os pedidos `q_livro_inteiro`,
+`q_filtro_todas`, `q_marcacao_em_todas`, `q_visitar`, `q_quem_manda`, `q_mover`, `q_livros`, `q_beiradas` e `q_cinza_e_luz`. A lista exata: `git diff --stat fc49bae2`. Prints novos: os dos seis livros, em `prints/`.
+Fora do projeto: 4 PDFs em `D:\Livros para imprimir\Mário Ferreira dos Santos\` e as linhas deles nos dois registros; em `projetos-dos-livros\`, 7 projetos em `dados-2\` (a Pitágoras tem dois: vale o
+`pitagoras-tamanho-igual`), as cópias em `livros\` e os PDFs em `pdfs\`.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -796,6 +848,21 @@ alterados: todos os programas (caminho `saida_edicao3` → `saida_edicao3b`), `p
   `registro_edicao.csv` e o `colunas_da_planilha.csv` (novo, 5 linhas).
 
 ## Como cumpri cada uma
+
+**Continuação 5 (31/12):**
+
+- **D-1199:** comparei a letra de perto com a foto nos seis livros. Nos quatro gravados é igual (`prints/letra-dos-quatro-gravados.png`). Na Ontologia e na Pitágoras o Preto e branco piora a letra, e a letra em cinza guarda: não gravei e pergunto
+  (`prints/ontologia-letra-pergunta-1` a `-3`, `prints/pitagoras-letra-pergunta-1` a `-3`).
+- **D-1130:** as folhas repetidas do Convite foram conferidas ao lado e saíram (`prints/convite-folhas-repetidas.png`); o mesmo nos três volumes e na Ontologia.
+- **D-1181 e D-1189:** os PDFs têm 300 pontos por polegada, e os scans, 100 ou 150: nenhuma página perde pontos.
+- **D-1151:** o fio fino da lombada fica; onde o corte à mão o tirou, foi por acertar a altura ou a largura da página.
+- **D-1106:** cada livro conferido pelo índice e pela numeração; os seis estão completos. As páginas que precisam de outra cópia estão no registro e no relatório.
+- **D-1109, D-1110, D-1112 e D-1127:** subpasta por volume, uma linha por cópia de origem, sem código no nome do arquivo. Registro contra a pasta: 57 linhas e 35 PDFs, nenhuma sobra dos dois lados (contando o que o outro agente gravou hoje).
+- **D-1111:** Margens iguais em todos; nenhum caderno.
+- **D-1172:** o programa rodou só da cópia única; `nada_mudou.py` no fim: 0 mudanças em 2075 arquivos da cópia única e nos 53 dos dados do Samuel; na pasta do outro agente só mudou o projeto dele, o Dicionário de pedagogia.
+- **D-1072, D-1074 e D-1075:** programa usado pelos botões, cada defeito com livro, página e cliques no diário; as páginas da janela "Antes de processar" são as mesmas do PDF.
+- **D-605 e D-1017:** nenhum livro pronto foi regravado; as duas dúvidas viraram as perguntas 5 e 6.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -849,6 +916,11 @@ e saíram iguais no PDF nas que conferi em par. Prova (print): `prints/legibilid
 
 ## Testes
 
+**Continuação 5 (31/12):**
+
+Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3 pulados). Rodada do GitHub no ramo `edicao-livros-continuacao5-2026-12-31`: **53031006622** (ponta `4d30ee05`; depois dela só mudou texto): ainda rodando.
+
+
 **Continuação 4 (30 e 31/12):**
 
 Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3
@@ -863,6 +935,11 @@ commit (42 passaram, 3 pulados). **Rodadas do GitHub, ramo `edicao-livros-2026-1
 
 ## Testes com peça de mentira
 
+**Continuação 5 (31/12):**
+
+Nenhum: não escrevi teste. O programa foi usado de verdade, escondido, pelos próprios botões.
+
+
 **Continuação 4 (30 e 31/12):**
 
 Nenhum: não escrevi teste. O programa foi usado de verdade, escondido, pelos próprios botões.
@@ -872,6 +949,12 @@ Nenhum: não há teste novo. Os programas de conferir leem os PDFs de verdade; o
 com a pasta de dados separada).
 
 ## Caminho e função
+
+**Continuação 5 (31/12):**
+
+Não é conserto. Caminho de cada livro: `rodar.py abrir`, `auto`, `avisos`, `filtros`, os três jeitos de cortar, `fotos_para_cortar.py` ou `justo`, `alvos` e `arrastar`, `processar`; depois `fechar.sh`, `casos.py` e `gravar_no_destino.py`
+(menos na Ontologia e na Pitágoras).
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -887,6 +970,11 @@ lado a lado (`legibilidade.py`) → gravar (`gravar_no_destino.py`).
 
 ## Máquina ou olho
 
+**Continuação 5 (31/12):**
+
+Máquina: número de páginas, tamanho, cor, pontos, riscas, letra cortada, borrão, registro contra a pasta. Olho: a folha de contato inteira dos seis livros, os mosaicos dos avisos, os alvos do corte à mão, os números impressos e cada print.
+
+
 **Continuação 4 (30 e 31/12):**
 
 Máquina: número de páginas, tamanho, cor do papel, pontos por polegada, tinta perdida, letra quebrada, registro contra a pasta. Olho: a folha
@@ -899,6 +987,12 @@ print de problema (abri todas as imagens que entraram no relatório). O veredito
 separado (D-1135).
 
 ## O print que prova
+
+**Continuação 5 (31/12):**
+
+Todos em `prints/`, abertos ali depois da última vez em que foram gerados: `letra-dos-quatro-gravados`, `convite-*`, `historia-cultura-*`, `ontologia-*`, `pitagoras-*`, `legibilidade-convite-1..3`,
+`legibilidade-historia-cultura-1-1..3`, `-2-1..3`, `-3-1..3`, `legibilidade-pitagoras-tamanho-igual-1..6` e os `defeito-*` citados em "Ideias e bugs".
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -923,6 +1017,12 @@ Abri 19 de 19 imagens da pasta `prints/`, uma por uma, cada uma depois da últim
 
 ## Páginas em que foi conferido
 
+**Continuação 5 (31/12):**
+
+Todas as páginas dos seis livros, pelo caminho inteiro (dividir, endireitar, cortar, filtro, margens): 210, 209, 201, 197, 255 e 240. De perto contra a foto: 3 de cada um dos quatro gravados, mais o pior pedaço de dois; na Ontologia
+e na Pitágoras, 6 ou mais de cada.
+
+
 **Continuação 4 (30 e 31/12):**
 
 Todas as páginas dos três livros, pelo caminho inteiro (dividir quando é o caso, endireitar, cortar, filtro, margens):
@@ -933,6 +1033,21 @@ Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres
 1 (205): folha de contato do PDF inteiro aberta, `perdas.py` em todas as páginas e os mosaicos abertos.
 
 ## Ressalvas
+
+**Continuação 5 (31/12):**
+
+- **Nenhum recado à gerente foi mandado** a cada livro gravado: a ferramenta de recado não está na minha lista.
+- **Erro meu:** em 31/12, das 11:02 às 11:08, o Automático e um PDF rodaram na História da cultura III, já gravada, quando eu pensava estar na Ontologia. Desfiz e conferi: 33 páginas iguais ponto por ponto; o livro gravado não foi tocado. Sobrou
+  `pdfs\historia-cultura-3-semcorte-com-a-luz-engano.pdf`, que não serve para nada.
+- **O programa fechou sozinho uma vez** (31/12, 9:55), e **o computador entrou em suspensão** (14:25 a 14:40), levando o disco externo junto. Nada se perdeu. Pode acontecer de novo: não mexi na configuração do computador.
+- **Escolha minha, na Pitágoras:** 7 folhas dizem ter 41 cm de largura e as outras 29,5, com os mesmos pontos. Editei uma cópia com o tamanho igual, sem mexer nas imagens. O "sem corte" dela eu julguei pelas fotos da ferramenta Cortar, sem fazer o PDF.
+- As 9 páginas em branco da História da cultura I saem 1,5 cm mais estreitas (defeito já conhecido; só depois achei como evitar).
+- Na letra em cinza da Pitágoras, o começo de algumas linhas junto da lombada clareia um pouco (`prints/pitagoras-letra-pergunta-2.png`).
+- Não sei separar quanto do texto comido na Ontologia (91 e 127) é do corte de sempre e quanto é da borda preta: as duas estavam ligadas.
+- Do Livro de decisões li só em parte as linhas D-1097 a D-1130, e de `tipos-de-pdf.md`, a primeira parte; as regras do `implementador.md` li no texto que me abriu, não no arquivo.
+- **A capa manda no tamanho da folha da Pitágoras** (15,5 x 21,6 cm): sem ela a folha seria um pouco menor. Não cortei a capa para não perder o desenho.
+- Na Pitágoras fica uma tira cinza-clara do lado da lombada em muitas páginas; a mais escura é a 60 do PDF. Tirá-la mais perto cortaria letra.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -979,9 +1094,30 @@ Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres
 
 ## Velocidade
 
+**Continuação 5 (31/12):**
+
+Não se aplica: nenhuma linha do programa mudou.
+
+
 Não se aplica: nenhuma linha do programa mudou, então não há antes e depois para medir.
 
 ## Ideias e bugs
+
+**Continuação 5 (31/12):**
+
+Bugs, para a Lista de bugs (31/12), todos no diário com livro, página e cliques:
+1. O Preto e branco de fábrica cobre palavras com blocos pretos na mancha do papel, sem aviso (Ontologia; `prints/defeito-preto-cobre-palavras.png`).
+2. O corte de sempre, com a borda preta ligada, tirou o texto inteiro das páginas 91 e 127 da Ontologia (`prints/defeito-corte-de-sempre-come-o-texto.png`) e a última letra das linhas da 219 (`prints/defeito-corte-come-fim-da-linha.png`).
+3. "Achar a página dentro da borda preta" em "cortar fora" come o começo ou o fim das linhas na lombada com sombra cinza (Ontologia, mais de 60 páginas, `prints/defeito-borda-preta-come-fim-da-linha.png`; Pitágoras, `prints/pitagoras-corte-come-linhas.png`).
+4. O Dividir pôs a linha no meio do texto nas folhas 34 e 43 do Convite, só com "Lombada incerta" (`prints/convite-divisao-errada.png`).
+5. Folha que declara um tamanho maior com os mesmos pontos aumenta o livro inteiro nas "Margens iguais" (Pitágoras, 7 folhas; sem print).
+6. O programa fechou sozinho uma vez, ao desligar o corte no Automático logo depois de um PDF (História da cultura III, 31/12, 9:55; `Qt6Core.dll`, código c0000409; sem print, não repetiu).
+7. O "Jeito do preto e branco" não faz nada em página sem marcação de letra, sem aviso (Ontologia; sem print: as duas imagens saem iguais).
+8. Rodar o Automático só com "Cortar" desliga as "Margens iguais" (Ontologia; sem print; não sei se é o esperado).
+9. Já conhecidos, vistos de novo: a metade tirada volta depois do Automático; a página "Deixar em branco" não é cortada e aumenta a folha do livro inteiro; a lista "Antes de processar" cresce conforme as páginas são vistas.
+
+Ideias, para a Lista de espera: um botão para a letra em cinza na página inteira (hoje é preciso marcar a página como gravura); o "Para revisar" avisar página que o corte deixou quase vazia.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -1023,6 +1159,15 @@ janela "Antes de processar" cresce depois de "ver" (desenhar umas páginas acert
 iguais; um aviso quando o PDF declara uma página menor que 10 cm.
 
 ## O que falta (para o próximo agente ou a próxima rodada)
+
+**Continuação 5 (31/12):**
+
+- **Ontologia e cosmologia:** espera a pergunta 5. Resposta 1: gravar `pdfs\ontologia-cinza.pdf`. Resposta 2: gravar `pdfs\ontologia-conteudo3.pdf`. Resposta 3: fica guardada. Uma linha no registro (MFS-062).
+- **Pitágoras e o tema do número:** espera a pergunta 6. Resposta 1: gravar `pdfs\pitagoras-tamanho-igual-cinza.pdf`. Resposta 2 ou 3: abrir o projeto `pitagoras-tamanho-igual` em `dados-2`, trocar o filtro de todas e gerar de novo; o corte já está certo. Uma
+  linha no registro (MFS-067).
+- Se ele escolher a letra em cinza, nada mais precisa ser refeito nos dois livros.
+- Faltam os livros das Obres de Ramon Llull e os que esperam o conserto dos pontos (listas abaixo), que não eram desta ordem.
+
 
 **Continuação 4 (30 e 31/12):**
 
@@ -1155,6 +1300,12 @@ Das perguntas antigas, já respondidas:
   é que reduz). Não há decisão.
 
 ## Commit
+
+**Continuação 5 (31/12):**
+
+`0c1e14f1` (item 1), `e9716305` e `7b297428` (item 2), `ffa88d9d` (item 3), `5c7e2005` (item 4), `08fdc0bb` (item 5), `e19bf57a`, `0bcad4b0`, `d26c08dc`, `d0228e70`, `4d9fb4f8` e `0e36361b` (item 6), `468ac5f7`, `300a88cf` e
+`b4e40e76` (item 7), `4d30ee05` (item 8), e os do item 9, os últimos, com este arquivo. Ramo `edicao-livros-continuacao5-2026-12-31`, com push.
+
 
 **Continuação 4 (30 e 31/12):**
 
