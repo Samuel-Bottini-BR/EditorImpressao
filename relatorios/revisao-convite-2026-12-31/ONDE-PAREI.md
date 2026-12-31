@@ -128,3 +128,57 @@ Cada uma aberta ao lado do original. "(faixas)" = a letra sai mais grossa em fai
 - p. 98 (livro 102, folha 50 esq): certa (faixas)
 - p. 99 (livro 103, folha 50 dir): certa (faixas)
 - p. 100 (livro 104, folha 51 esq): certa (faixas)
+- p. 101 (livro 105, folha 51 dir): certa
+- p. 102 (livro 106, folha 52 esq): certa (faixas)
+- p. 103 (livro 107, folha 52 dir): certa (faixas)
+- p. 104 (livro 108, folha 53 esq): certa (faixas)
+- p. 105 (livro 109, folha 53 dir): certa
+- p. 106 (livro 110, folha 54 esq): certa
+- p. 107 (livro 111, folha 54 dir): certa
+- p. 108 (livro 112, folha 55 esq): certa
+- p. 109 (livro 113, folha 55 dir): certa
+- p. 110 (livro 114, folha 56 esq): certa (faixas)
+- p. 111 (livro 115, folha 56 dir): certa
+- p. 112 (livro 116, folha 57 esq): certa; nota do pé inteira e legível (faixas)
+- p. 113 (livro 117, folha 57 dir): certa (faixas)
+- p. 114 (livro 118, folha 59 esq): certa (faixas)
+- p. 115 (livro 119, folha 59 dir): certa
+- p. 116 (livro 120, folha 60 esq): certa
+- p. 117 (livro 121, folha 60 dir): certa (faixas)
+- p. 118 (livro 122, folha 61 esq): certa (faixas)
+- p. 119 (livro 123, folha 61 dir): certa (faixas)
+- p. 120 (livro 124, folha 62 esq): certa (faixas)
+- p. 121 (livro 125, folha 62 dir): certa
+- p. 122 (livro 126, folha 63 esq): certa; vírgula em pé, já no scan (faixas)
+- p. 123 (livro 127, folha 63 dir): certa
+- p. 124 (livro 128, folha 64 esq): certa (faixas)
+- p. 125 (livro 129, folha 64 dir): certa (faixas)
+- p. 126 (livro 130, folha 65 esq): certa
+- p. 127 (livro 131, folha 65 dir): certa
+- p. 128 (livro 132, folha 66 esq): certa
+- p. 129 (livro 133, folha 66 dir): certa (faixas)
+- p. 130 (livro 134, folha 67 esq): certa (faixas)
+- p. 131 (livro 135, folha 67 dir): certa
+- p. 132 (livro 136, folha 68 esq): certa
+- p. 133 (livro 137, folha 68 dir): certa
+- p. 134 (livro 138, folha 69 esq): certa (faixas)
+- p. 135 (livro 139, folha 69 dir): certa (faixas)
+- p. 136 (livro 140, folha 70 esq): certa (faixas)
+- p. 137 (livro 141, folha 70 dir): certa; risco de caneta depois de "superiores", já no scan (faixas)
+- p. 138 (livro 142, folha 71 esq): certa
+- p. 139 (livro 143, folha 71 dir): certa
+- p. 140 (livro 144, folha 72 esq): certa
+- p. 141 (livro 145, folha 72 dir): certa; pintas do scan
+- p. 142 (livro 146, folha 73 esq): certa
+- p. 143 (livro 147, folha 73 dir): certa
+- p. 144 (livro 148, folha 74 esq): certa; pintas do scan na beirada do texto
+- p. 145 (livro 149, folha 74 dir): certa
+- p. 146 (livro 150, folha 75 esq): certa; pintas do scan no fim das linhas (faixas)
+- p. 147 (livro 151, folha 75 dir): certa (faixas)
+- p. 148 (livro 152, folha 76 esq): certa; pintas do scan ao lado do texto (faixas)
+- p. 149 (livro 153, folha 76 dir): certa; pintas do scan
+- p. 150 (livro 154, folha 77 esq): certa (faixas)
+- p. 151 (livro 155, folha 77 dir): certa; pintas do scan (faixas)
+- p. 153 (livro 157, folha 78 dir): certa; pintas do scan no fim das linhas (faixas)
+- p. 154 (livro 158, folha 79 esq): certa; pintas do scan
+- p. 156 (livro 160, folha 80 esq): certa; pintas do scan; o corte tirou a do alto (faixas)
