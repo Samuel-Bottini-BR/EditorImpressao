@@ -719,19 +719,27 @@ palavras. O programa deixou essa página como veio, com o papel amarelado, e nad
   quase não se nota.
 - **Só comentário.**
 
-Sugiro **A**, porque foi você quem disse que "o livro não pode sair pior do que entrou no editor de impressão" (26/12). Nada do que já
+**Sugestão: A**, porque foi você quem disse que "o livro não pode sair pior do que entrou no editor de impressão" (26/12). Nada do que já
 funciona muda.
 
-Prints (`prints/`): `pergunta-3-resumo.png` (1, a letra muito ampliada), `legibilidade-opera-parva-1.png` a `-6.png` (gravura, folha de
-rosto, a página de letra apagada, texto comum, título, tabela do fim).
+**Prints:**
+- [1, a mesma letra no livro e no PDF, muito ampliada](prints/pergunta-3-resumo.png)
+- [2, a página da gravura](prints/legibilidade-opera-parva-1.png) · [a folha de rosto](prints/legibilidade-opera-parva-2.png)
+- [3, a página de letra apagada](prints/legibilidade-opera-parva-3.png)
+- [4, texto comum](prints/legibilidade-opera-parva-4.png) · [título](prints/legibilidade-opera-parva-5.png) ·
+  [a tabela do fim](prints/legibilidade-opera-parva-6.png)
 
 ## Decisões procuradas antes de cada pergunta
 
-- Pergunta 3: procurei no Livro "pontos", "qualidade", "LuraDocument", "latim", "tirar o fundo". A D-1181 ("o livro não pode sair pior
-  do que entrou") proíbe gravar assim; a D-1189 (30/12) decide o conserto, que ainda não tem ordem escrita; a D-1180 manda esperar só
-  os livros de página minúscula, e este não é. Falta ele dizer se os deste grupo esperam ou seguem; a ordem manda perguntar. Aviso para
-  a gerente: a D-1123 (tirar a regra que deixa a página como veio) muda a página 11 deste livro: sem o fundo ela perde letra, e terá de
-  ser devolvida à mão com "Desfazer o tirar o fundo".
+### Pergunta 3 (31/12) — Opera parva, o primeiro livro em latim com a página do tamanho certo
+
+Procurei no Livro "pontos", "qualidade", "LuraDocument", "latim", "tirar o fundo": D-1181, D-1189, D-1180, D-1123.
+
+**Por que ainda não está respondida:** a D-1181 ("o livro não pode sair pior do que entrou") proíbe gravar assim; a D-1189 (30/12)
+decide o conserto, que ainda não tem ordem escrita; a D-1180 manda esperar só os livros de página minúscula, e este não é. Falta ele
+dizer se os deste grupo esperam ou seguem, e a ordem manda perguntar. Aviso para a gerente: a D-1123 (tirar a regra que deixa a página
+como veio) muda a página 11 deste livro: sem o fundo ela perde letra, e terá de ser devolvida à mão com "Desfazer o tirar o fundo".
+
 - Pergunta 1: a ordem (item 4) manda parar no primeiro livro de cada grupo novo e perguntar; procurei no Livro de
   decisões "sombra", "lombada", "borda preta", "à mão": a D-1111 e as da edição não falam de acertar página por página;
   a skill "editar-livros" manda "acerte à mão as páginas que precisarem", sem dizer quantas; com ~30 por livro, o tempo
