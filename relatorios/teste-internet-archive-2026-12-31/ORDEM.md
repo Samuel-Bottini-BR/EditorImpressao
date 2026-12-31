@@ -34,7 +34,9 @@ O Samuel vê, em páginas de verdade, como o livro sai com a ferramenta inteira 
 quanto o instalador cresce.
 
 ## Onde mora
-Fora do programa, na pasta do teste. As páginas (cópias), todas de livro que ainda não tem camadas:
+Fora do programa, na pasta do teste. As páginas (cópias) são **só de livros que não vêm com o fundo separado**, condição do Samuel (D-1202): "precisa
+garantir que vai usar livros que já não estavam com fundo separado né". A gerente conferiu em 31/12 com `camadas_da_pagina`: nenhuma tem camadas. A do
+*Destino do socialismo* é uma foto da folha, e o PDF de onde ela veio não foi conferido.
 
 | página | por que |
 |---|---|
@@ -98,6 +100,7 @@ Nada muda no programa. Ele recebe as fotos lado a lado e a resposta de três per
 - **Esforço:** alto
 
 ## Decisões
+- D-1202
 - D-1201: Chat 31/12: "Tem como a gente trazer a ferramenta do internet archive, testar ela, e depois adicionar no programa?" · "sem interferir nos consertos que estamos fazendo separado" · "como poderiamos usar integralmente o programa deles?" · "porque afetaria os nossos filtros se vai ser uma função fora  a parte dos filtros?" · à pergunta "Quer que eu escreva o pedido desse teste, usando o programa deles inteiro, para você aprovar?": "sim, pode escrever o pedido do teste"
 - D-1044: Chat 12/12, depois de a gerente explicar que a prévia passa o filtro na página diminuída e o PDF na página real, e que o "Melhorar" tem duas limpezas que não aparecem como opção: "o preview tem que ser igual ao resultado final" · sobre o Internet Archive: "você pode simplismente apagar o papel amarelado atras e ficar só com as letras e o fundo branco" · "é são duas coisas" · "nós lemos o codigo e fizemos diferente deles sendo que minha ordem tinha sido fazer igual?" e, à pergunta "Posso registrar assim, como decisão sua: 'fazer igual ao Internet Archive e apagar o papel de trás'?": "tá vamos resolver primeiramente a questão do motor e das coisas aparecer preview"
 - D-1199: Chat 31/12, vendo a foto das 30 páginas borradas do Dicionário de pedagogia, volume I: "a letra está muito mais letivel no antes" · "você testou mais de um tipo de preto e branco?" · "pode colocar isso como aprendizado da skil, o texto nunca pode sair menos legivel do que era antes de passar pela edição."
@@ -145,6 +148,8 @@ Curta: a gerente abre todas as imagens antes de mostrar ao Samuel.
 ## Plano
 - **Completo:** um commit a cada item. Dúvida, ou coisa que esta ordem não responde: pare e devolva a pergunta à gerente (D-1017).
   1. **Fazer a ferramenta deles rodar.**
+     Antes de tudo: confira cada página da lista com `camadas_da_pagina` e olhe a lista de imagens dela (uma só, sem máscara). A que vier separada sai do
+     teste e é trocada por outra do mesmo tipo que não venha. Escreva o resultado de cada uma no relatório.
      Faça: o ambiente do Python 3.12 na pasta do teste, com a versão pronta; as línguas do Tesseract (português, latim e alemão) só nessa pasta; uma
      página da *Escola de Jesus* do começo ao fim. Leia antes o que cada opção faz e anote com a linha do código.
      Está pronto quando: sai um PDF de uma página que `camadas_da_pagina` reconhece e de que `tirar_fundo` devolve a página sem o papel.
