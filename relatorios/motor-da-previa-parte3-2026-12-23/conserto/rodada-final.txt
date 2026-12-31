@@ -1,4 +1,5 @@
-A rodada final do GitHub: 53008152829, 31/12/2026, commit a2219f6c, com partida=3afc803d (o programa antes do conserto).
+A rodada da ordem conserto-3 no GitHub: 53008152829, 31/12/2026, commit a2219f6c, com partida=3afc803d (o programa antes do conserto).
+E de antes da prova da D-1197 no PDF. A rodada seguinte, com ela, esta no ONDE-PAREI.md, em "Testes".
 
 TOTAL: arquivos 333, passaram 7649, falharam 0, erros 0, pulados 155
 Suite, partes 1 a 5: passaram.

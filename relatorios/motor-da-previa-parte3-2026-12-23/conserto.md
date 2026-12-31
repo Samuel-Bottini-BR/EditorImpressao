@@ -3,8 +3,9 @@
 **Do que se trata.** Na área de trabalho do programa: a página grande, as miniaturas embaixo dela, "Todas as páginas" e o PDF.
 São os dois defeitos que a conferência da prévia achou em 26/12.
 
-**Situação.** O conserto está pronto e todos os testes passaram. Ele ainda não está na versão de teste: falta a conferência de outro
-agente, e só depois dela ele é juntado.
+**Situação.** O conserto está pronto. Ele ainda não está na versão de teste: falta a conferência de outro agente, e só depois dela ele é
+juntado. Desde a última versão deste relatório o programa não mudou; entrou só uma conferência automática a mais, a do "Tirar o fundo"
+que falha numa página na hora do PDF (explicada abaixo).
 
 ## O que muda para quem usa
 
@@ -56,8 +57,9 @@ Nas fotos, a falta de memória foi fingida, para a foto poder ser tirada; o rest
   guarda a página com erro. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.
 - **Falta de memória de verdade**, provocada só no programa de prova: oito ferramentas falharam mesmo e, com memória de novo, a página
   saiu idêntica à certa.
-- **Todos os testes, no GitHub** (rodada 53008152829): 7.649 passaram e nenhum falhou. Outros 155 foram pulados, como em toda rodada. Os
-  372 cliques em botões também passaram.
+- **Todos os testes, no GitHub** (rodada 53008152829, antes da conferência nova): 7.649 passaram e nenhum falhou. Outros 155 foram
+  pulados, como em toda rodada. Os 372 cliques em botões também passaram. Os testes rodam todos de novo, com a conferência nova, depois
+  deste relatório pronto; o número e o resultado dessa rodada ficam na entrega do agente.
 - **No seu computador:** os 65 arquivos de teste das telas ao redor, um por vez. Só falhavam os dois testes do "Tirar o fundo" explicados
   abaixo; depois de mudados, passam.
 
@@ -108,6 +110,18 @@ o livro" e o Preto e branco demoraram um pouco mais nas três vezes. Se há um a
 - Quando uma ferramenta falha as três vezes, o aviso leva de 1 a 21 segundos para aparecer, conforme a ferramenta. Com muitas páginas
   sem memória ao mesmo tempo, pode levar até 2 minutos.
 - Num livro de 907 páginas, cada página que começa a ser feita custa uns 15 milésimos de segundo a mais.
+
+## A conferência nova: o "Tirar o fundo" que falha numa página, no PDF
+
+As duas conferências do "Tirar o fundo" que mudaram olham a página na tela. Esta olha o PDF pronto. É um livro pequeno, de duas páginas com o fundo separado, montado só para o
+teste. A ferramenta falha de propósito na primeira página. A conferência cobra:
+
+1. No PDF, a ferramenta é tentada três vezes na página 1. Ela sai como veio, ponto por ponto, e fica com o aviso no livro.
+2. A página 2 sai sem o fundo e sem aviso.
+3. Com a ferramenta funcionando de novo, e sem fechar o programa, o PDF seguinte sai com as duas páginas sem o fundo, e o aviso some.
+
+Na versão de antes do conserto ela falha: "no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1". Na de agora, passa.
+Para saber se ela pega o defeito, tirei o aviso do programa numa cópia à parte, e ela falhou, como tinha de falhar.
 
 ## Ressalvas
 

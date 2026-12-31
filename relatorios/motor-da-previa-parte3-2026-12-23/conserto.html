@@ -65,8 +65,9 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 <h1>Quando uma ferramenta falha numa página, o programa tenta de novo e avisa; e a miniatura com a margem certa</h1>
 <p><strong>Do que se trata.</strong> Na área de trabalho do programa: a página grande, as miniaturas embaixo dela, "Todas as páginas" e o PDF.
 São os dois defeitos que a conferência da prévia achou em 26/12.</p>
-<p><strong>Situação.</strong> O conserto está pronto e todos os testes passaram. Ele ainda não está na versão de teste: falta a conferência de outro
-agente, e só depois dela ele é juntado.</p>
+<p><strong>Situação.</strong> O conserto está pronto. Ele ainda não está na versão de teste: falta a conferência de outro agente, e só depois dela ele é
+juntado. Desde a última versão deste relatório o programa não mudou; entrou só uma conferência automática a mais, a do "Tirar o fundo"
+que falha numa página na hora do PDF (explicada abaixo).</p>
 <h2>O que muda para quem usa</h2>
 <ul>
 <li><strong>Uma ferramenta falhou numa página</strong> (por exemplo, faltou memória no computador): a bolinha continua girando ao lado do "página N de
@@ -104,8 +105,9 @@ agente, e só depois dela ele é juntado.</p>
   guarda a página com erro. Os testes que cobram os defeitos falham na versão de antes, como tinham de falhar.</li>
 <li><strong>Falta de memória de verdade</strong>, provocada só no programa de prova: oito ferramentas falharam mesmo e, com memória de novo, a página
   saiu idêntica à certa.</li>
-<li><strong>Todos os testes, no GitHub</strong> (rodada 53008152829): 7.649 passaram e nenhum falhou. Outros 155 foram pulados, como em toda rodada. Os
-  372 cliques em botões também passaram.</li>
+<li><strong>Todos os testes, no GitHub</strong> (rodada 53008152829, antes da conferência nova): 7.649 passaram e nenhum falhou. Outros 155 foram
+  pulados, como em toda rodada. Os 372 cliques em botões também passaram. Os testes rodam todos de novo, com a conferência nova, depois
+  deste relatório pronto; o número e o resultado dessa rodada ficam na entrega do agente.</li>
 <li><strong>No seu computador:</strong> os 65 arquivos de teste das telas ao redor, um por vez. Só falhavam os dois testes do "Tirar o fundo" explicados
   abaixo; depois de mudados, passam.</li>
 </ul>
@@ -188,6 +190,16 @@ o livro" e o Preto e branco demoraram um pouco mais nas três vezes. Se há um a
   sem memória ao mesmo tempo, pode levar até 2 minutos.</li>
 <li>Num livro de 907 páginas, cada página que começa a ser feita custa uns 15 milésimos de segundo a mais.</li>
 </ul>
+<h2>A conferência nova: o "Tirar o fundo" que falha numa página, no PDF</h2>
+<p>As duas conferências do "Tirar o fundo" que mudaram olham a página na tela. Esta olha o PDF pronto. É um livro pequeno, de duas páginas com o fundo separado, montado só para o
+teste. A ferramenta falha de propósito na primeira página. A conferência cobra:</p>
+<ol>
+<li>No PDF, a ferramenta é tentada três vezes na página 1. Ela sai como veio, ponto por ponto, e fica com o aviso no livro.</li>
+<li>A página 2 sai sem o fundo e sem aviso.</li>
+<li>Com a ferramenta funcionando de novo, e sem fechar o programa, o PDF seguinte sai com as duas páginas sem o fundo, e o aviso some.</li>
+</ol>
+<p>Na versão de antes do conserto ela falha: "no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1". Na de agora, passa.
+Para saber se ela pega o defeito, tirei o aviso do programa numa cópia à parte, e ela falhou, como tinha de falhar.</p>
 <h2>Ressalvas</h2>
 <ol>
 <li>Nunca vi uma ferramenta falhar sozinha neste computador. Todas as falhas foram provocadas.</li>
@@ -203,6 +215,6 @@ o livro" e o Preto e branco demoraram um pouco mais nas três vezes. Se há um a
 <li>Em "Suavizar as letras" e "Letras com a cor delas", a primeira vez que a página é desenhada pode ter uns pontos diferentes das
    seguintes. É um defeito antigo, anotado na lista, e não foi mexido.</li>
 </ol>
-<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 13:58</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 14:50</p>
 </body>
 </html>

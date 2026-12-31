@@ -1,35 +1,41 @@
 # ONDE-PAREI — Motor da prévia, terceira parte: o conserto inteiro
 
-Ordem de agora: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-3.md` (D-1197; aprovada na D-1198, 31/12/2026), na pasta
-principal. Cópia `.claude/worktrees/motor-da-previa-parte3-conserto3`. Continua a `ORDEM-conserto-2.md` (D-1191, D-1192), encerrada na
-D-1198, que continuava a `ORDEM-conserto.md`. Este arquivo vale para o conserto inteiro: o programa foi escrito na ordem anterior (último
-commit que mexe nele: `ad2532a2`); nesta mudam só dois testes antigos. O texto da primeira parada está no commit `3afc803d`.
+Ordem de agora: `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-4.md` (aprovada na D-1203, 31/12/2026), na pasta principal.
+Cópia `.claude/worktrees/motor-da-previa-parte3-conserto4`. Continua a `ORDEM-conserto-3.md` (D-1197), encerrada na D-1203, que continuava a
+`ORDEM-conserto-2.md` e a `ORDEM-conserto.md`. Este arquivo vale para o conserto inteiro. O programa foi escrito na ordem conserto-2 (último
+commit que mexe nele: `ad2532a2`); na conserto-3 mudaram dois testes antigos; nesta entra só uma prova nova. O texto da primeira parada está
+no commit `3afc803d`.
 
 ## Pedido
 
 - Papel: implementador
-- Commit de partida: ea0e137c
-- Ramo: motor-da-previa-parte3-conserto3-2026-12-31
+- Commit de partida: 00181ab7
+- Ramo: motor-da-previa-parte3-conserto4-2026-12-31
 
 A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do conserto).
 
 ## Plano desta ordem (andamento)
 
-- [x] 1. Os dois testes do "Tirar o fundo". Falham em `3afc803d`, passam aqui, e cada mudança de mentira faz falhar quem devia
-  (`conserto/dois_testes_do_fundo.txt`).
-- [x] 2. A rodada final do GitHub: 53008152829, nenhum teste falhou (`conserto/rodada-final.txt`).
-- [x] 3. A entrega: este arquivo e o relatório `conserto`.
+- [x] 1. A prova da D-1197 no PDF. Falha em `3afc803d`, passa aqui, e cada mudança de mentira a faz falhar (`conserto/prova_d1197_no_pdf.txt`).
+- [x] 2. Este arquivo e o relatório `conserto`, guardados antes da rodada.
+- [ ] 3. A rodada do GitHub e a entrega.
 
-## O plano da ordem anterior
+## O plano da ordem conserto-3
+
+- [x] 1. Os dois testes do "Tirar o fundo" (`conserto/dois_testes_do_fundo.txt`), `a2219f6c`.
+- [x] 2. A rodada do GitHub: 53008152829, nenhum teste falhou (`conserto/rodada-final.txt`).
+- [x] 3. O formulário e o relatório. A entrega foi recusada: faltava a prova da D-1197 em `tests/test_decisoes*.py`. É o item 1 desta.
+
+## O plano da ordem conserto-2
 
 - [x] 1. Os motivos e o aviso, para o Samuel ver. Commit `25074b6a`. O Samuel respondeu (D-1193).
 - [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
 - [x] 3. A miniatura de um momento só (defeito 1). Commit `ea7f3335`, e um complemento que diminui o tempo no fio da tela.
 - [x] 4. O recado, a nova tentativa e nada guardado com erro (o processamento). Tinha parado em 31/12 nos dois testes antigos; o Samuel
-  respondeu (D-1197) e eles foram acertados no item 1 desta ordem.
+  respondeu (D-1197) e eles foram acertados na conserto-3.
 - [x] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar", "Ficou pronto!" e o filtro que para o PDF (a tela). As
   fotos, uma por peça, em `conserto/item5-0-...png` a `item5-9-...png`.
-- 6. Conferir tudo e entregar. Feitos lá: PDF igual, fotos, testes ao redor e velocidade. A rodada final e a entrega passaram para esta ordem.
+- 6. Conferir tudo e entregar. Feitos lá: PDF igual, fotos, testes ao redor e velocidade. A rodada final e a entrega passaram para as seguintes.
 
 ## O teste antigo que falhou uma vez, no item 3 (30/12/2026)
 
@@ -40,7 +46,7 @@ computador carregado; causa provável, não provada.** Comparado depois, um de c
 
 ## Os testes antigos que falharam no item 4 (31/12/2026): resolvido
 
-Os três primeiros falhavam no rascunho da ordem anterior e passam depois do acerto no programa, sem mudar o teste. O agente dela fez os
+Os três primeiros falhavam no rascunho da conserto-2 e passam depois do acerto no programa, sem mudar o teste. O agente dela fez os
 acertos antes de reler a regra "se um falhar, pare e avise"; parou em seguida.
 
 - `tests/test_avisos.py::test_em_branco_e_sem_conteudo_tem_os_dois_botoes_separados[em_branco]` e `[pagina_sem_conteudo]`:
@@ -58,7 +64,7 @@ A gerente aceitou os dois acertos (31/12). **Segunda parada, 31/12, na rodada in
 - Causa: para a página "ficar como veio", os dois quebram o detector de figuras de propósito, e contam quantas vezes o "Tirar o fundo"
   rodou. Antes, a falha era guardada como se fosse a decisão "fica como veio" (é um dos lugares do defeito 2). Com a D-1188, a falha é
   tentada 3 vezes (3, e 6 em duas prévias) e não fica guardada.
-- **O Samuel respondeu (D-1197, 31/12):** os dois passam a esperar as três tentativas e o aviso. Feito no item 1 desta ordem, `a2219f6c`.
+- **O Samuel respondeu (D-1197, 31/12):** os dois passam a esperar as três tentativas e o aviso. Feito na conserto-3, `a2219f6c`.
   A outra proposta, trocar a página por uma capa escura, foi retirada pela gerente: a D-1123 manda tirar essa regra do programa.
 - `test_pagina_intacta_sai_como_veio` cobra: três tentativas, nenhum outro filtro, o aviso de que o "Tirar o fundo" falhou, a página igual ao
   Original ponto por ponto, e nada de "conferir o fundo tirado".
@@ -135,14 +141,14 @@ e no de agora a bolinha fica girando e nada aparece. É assim desde `2c0164ec`, 
 
 52935317693, commit `fbdeb13c`: só falham os dois testes antigos do "Tirar o fundo", os mesmos de antes (`assert 3 == 1` e `assert 6 == 1`).
 O arquivo das provas novas passa inteiro (106), e a conferência "falha na partida", o porteiro e os botões também passam. Os dois foram
-acertados depois (D-1197); a rodada final está em "Testes".
+acertados depois (D-1197); as rodadas seguintes estão em "Testes".
 
 ## Decisões que esta tarefa precisa cumprir
 
-- D-1198: "ok" Aqui: encerrar o pedido anterior; um agente novo muda os dois testes, roda tudo e entrega.
-- D-1197: "ok" Aqui: os dois testes antigos do "Tirar o fundo" passam a esperar as três tentativas e o aviso.
-- D-1192: "sim, mas agora e o pedido do margens iguais e o do melhorar a qualidade, não tem como fazer essas peças e depois junta com a versão final?"
-  Aqui: o conserto do motor é uma das peças; as outras têm ordem própria e não foram tocadas.
+As desta ordem são D-1197, D-1193, D-1188, D-1187, D-1041, D-1048, D-667, D-605 e D-767. As outras são das ordens anteriores.
+
+- D-1197: "ok" Aqui: o "Tirar o fundo" que falha é tentado três vezes, a página sai como veio, com o aviso, e a falha não fica guardada: na
+  prévia (os dois testes da conserto-3) e no PDF (a prova desta ordem).
 - D-1191: "vamos terminar o motor" Aqui: o motor vai antes da qualidade.
 - D-1188: "ele devia continuar girando a bolinha até dar certo ou dar um aviso, porque se não o erro vai acontecer e ninguem vai ver" ·
   "as outras coisas que já tinham sido feitas e deram certo continuam aparecendo?" · "acho que um aviso na tela mesmo" · "ele mostra um
@@ -166,7 +172,6 @@ acertados depois (D-1197); a rodada final está em "Testes".
 - D-1123: "2- vamos tirar essa regra de quando o programa decide se o fundo seria estragado ou não" Aqui: ordem própria, não mexo.
 - D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
 - D-767: "não faça mais nada escodindo ou de mentira" Aqui: o erro posto de propósito é peça de mentira, e está dito.
-- D-1017: "qualquer duvida ele para e te avisa" Aqui: as paradas foram todas na ordem anterior; nesta não houve dúvida.
 - D-1193: "1" Aqui: a mesma resposta às duas perguntas. O aviso fica em cima da página; o filtro que falha na hora do PDF para e avisa.
 
 ## O que já está escolhido e testado aqui
@@ -180,7 +185,7 @@ acertados depois (D-1197); a rodada final está em "Testes".
 
 ## Como fica para quem usa e no livro
 
-A mudança dos dois testes não muda nada na tela nem no PDF. O conserto inteiro, em relação ao programa de antes (`3afc803d`):
+A prova nova não muda nada na tela nem no PDF, como já não mudava a dos dois testes. O conserto inteiro, em relação ao programa de antes (`3afc803d`):
 
 | o Kaique faz | antes | agora |
 |---|---|---|
@@ -190,7 +195,7 @@ A mudança dos dois testes não muda nada na tela nem no PDF. O conserto inteiro
 | gera o PDF com essa página | sai sem a ferramenta, sem aviso | "Antes de processar" avisa e deixa ver ou continuar; a ferramenta é tentada de novo; "Ficou pronto!" diz quais páginas saíram sem qual ferramenta |
 | página sem falha | — | nada muda, nem na tela nem no PDF |
 
-Feito nos itens 3, 4 e 5 da ordem anterior. O Kaique vê, passo a passo, quando a ferramenta não funciona: a bolinha gira ao lado do "página N de M"; o
+Feito nos itens 3, 4 e 5 da ordem conserto-2. O Kaique vê, passo a passo, quando a ferramenta não funciona: a bolinha gira ao lado do "página N de M"; o
 aviso entra em cima da página, com o motivo; ele fecha os outros programas e clica em "Tentar de novo"; a página sai certa e o aviso some.
 Se for o próprio filtro que falha na hora do PDF, o programa para e uma caixa diz a página e o motivo, com "tentar de novo". Confira nas
 fotos listadas em "O print que prova". A página sem falha não ganha nada na tela.
@@ -385,27 +390,36 @@ com o aviso, ela não tenta sozinha.
 
 ## Testes
 
-- **A rodada final do GitHub: 53008152829** (commit `a2219f6c`, com `-f partida=3afc803d`): **nenhum teste falhou.** 7.649 passaram e 155 foram
+- **A rodada desta ordem, com a prova nova: (o número entra aqui quando ela terminar).**
+- **A prova nova, `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`**, no PC, em cópias tiradas do git (`conserto/prova_d1197_no_pdf.txt`):
+  - No programa de antes (`3afc803d`) falha: "no PDF, o Tirar o fundo falhou na página 1 e não foi tentado três vezes: 1". No de agora, passa.
+  - Com o aviso tirado, falha: "a página 1 saiu no PDF com o fundo e ficou sem o aviso (ou com mais de um): []".
+  - Com a falha guardada como decisão já na primeira tentativa, falha com a mesma mensagem do programa de antes ("não foi tentado três
+    vezes: 1"); guardada só depois das três, falha no segundo PDF: "a ferramenta voltou a funcionar e a página 1 não saiu no PDF sem o fundo".
+- **A rodada da conserto-3: 53008152829** (commit `a2219f6c`, com `-f partida=3afc803d`): nenhum teste falhou. 7.649 passaram e 155 foram
   pulados, os mesmos da rodada anterior; nenhum pulado é das provas do conserto. A "falha na partida", o porteiro e os botões (372 ações)
   também passaram (`conserto/rodada-final.txt`).
-- **Os dois testes do "Tirar o fundo"**, no PC, em cópias tiradas do git (`conserto/dois_testes_do_fundo.txt`):
+- **Da conserto-3, os dois testes do "Tirar o fundo"**, no PC, em cópias tiradas do git (`conserto/dois_testes_do_fundo.txt`):
   - No programa de antes (`3afc803d`) os dois falham: "o Tirar o fundo falhou e nao foi tentado tres vezes: 1" e "a falha ficou guardada, ou
     nao foi tentada tres vezes em cada previa: 1 e 0". No de agora, os dois passam.
   - Com a falha guardada como decisão, os dois falham. Com o aviso tirado, os dois falham ("a pagina ficou sem o aviso: []").
   - Com a falha guardada só depois das três tentativas, falha o segundo ("3 e 0"). O primeiro passa: ele faz uma prévia só.
   - O arquivo inteiro passa no PC (54).
-- **O programa é o mesmo da ordem anterior:** `git diff ad2532a2 HEAD -- core ui` sai vazio. Por isso o que vem abaixo é dela e não foi repetido.
-- **Da ordem anterior, rodada 52942951532** (`ad2532a2`): só falhavam os dois testes antigos do "Tirar o fundo", como estavam escritos.
-- **Da ordem anterior, no PC, um arquivo por vez:** os 65 arquivos ao redor (Dividir, Automático, avisos, prévia, desentortar, margens,
+- **O programa é o mesmo da ordem conserto-2:** `git diff ad2532a2 HEAD -- core ui` sai vazio. Por isso o que vem abaixo é dela e não foi repetido.
+- **Da conserto-2, rodada 52942951532** (`ad2532a2`): só falhavam os dois testes antigos do "Tirar o fundo", como estavam escritos.
+- **Da conserto-2, no PC, um arquivo por vez:** os 65 arquivos ao redor (Dividir, Automático, avisos, prévia, desentortar, margens,
   gravuras, "Para revisar", impressão, memória). Só falhavam os mesmos dois.
-- **Da ordem anterior, as provas da fila no código de antes dela (`694e4b76`):** as do "uma de cada vez", a do PDF e a do "Tentar de novo" falham.
-- **Da ordem anterior, PDF igual:** o código de partida contra o de agora, no programa inteiro: 56 páginas comparadas ponto por ponto,
+- **Da conserto-2, as provas da fila no código de antes dela (`694e4b76`):** as do "uma de cada vez", a do PDF e a do "Tentar de novo" falham.
+- **Da conserto-2, PDF igual:** o código de partida contra o de agora, no programa inteiro: 56 páginas comparadas ponto por ponto,
   nenhuma diferente (`conserto/pdf_igual.txt`, imagens em `conserto/pdf/`).
 
 ## Testes com peça de mentira
 
 O programa, a janela, os cliques, o disco e o PDF são sempre os de verdade. De mentira é só o erro da ferramenta.
 
+- `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py::test_tem_que_barrar_d1197_no_pdf_o_tirar_o_fundo_que_falha_numa_pagina`: o modelo que
+  acha figuras é de mentira: nunca acha figura, e na primeira página levanta "faltou memória". prova de verdade: não foi feita no "Tirar o
+  fundo"; a falta de memória de verdade foi provocada em outras oito ferramentas (dois itens abaixo), que passam pela mesma função.
 - `tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio` e `tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada`:
   o detector de figuras, dentro do "Tirar o fundo", dá erro de propósito, sempre. prova de verdade: não foi feita no "Tirar o fundo"; a
   falta de memória de verdade foi provocada em outras oito ferramentas (o item de baixo), que passam pela mesma função.
@@ -420,7 +434,8 @@ O programa, a janela, os cliques, o disco e o PDF são sempre os de verdade. De 
   `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo`: o código de "não serve" e o arquivo que falta são
   fingidos. prova de verdade: não foi feita; nunca vi isso acontecer sozinho neste computador.
 - `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou` e
-  `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco`: o erro é fingido. prova de verdade: a mesma do primeiro item.
+  `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_a_pagina_com_erro_nao_vai_para_o_disco`: o erro é fingido. prova de verdade: a mesma do item do
+  `memoria_de_verdade.py`, acima.
 
 Também com erro de mentira, fora dos testes: `conserto/passos_com_erro.py`, `tempo_das_tentativas.py`, `livro_todo_com_erro.py`,
 `fotos_dos_avisos.py` (as treze fotos de "O print que prova") e `pagina_que_nao_abre.py`. As quatro fotos cujo nome começa com "aviso" são montagem.
@@ -429,14 +444,14 @@ Também com erro de mentira, fora dos testes: `conserto/passos_com_erro.py`, `te
 
 Nesta ordem:
 
-- `tests/test_tirar_fundo_no_programa.py`
+- `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`
 - `relatorios/motor-da-previa-parte3-2026-12-23/ONDE-PAREI.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.md`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.html`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto.pdf`
 - `relatorios/motor-da-previa-parte3-2026-12-23/conserto/`
 
-Os da ordem anterior estão em "Arquivos criados ou alterados".
+Os das ordens anteriores estão em "Arquivos criados ou alterados".
 
 ## O que foi feito
 
@@ -447,16 +462,18 @@ Os da ordem anterior estão em "Arquivos criados ou alterados".
 4. "Antes de processar" lista a página; no PDF a ferramenta é tentada de novo; "Ficou pronto!" diz o que saiu sem o quê. O próprio filtro
    que falha para o PDF, com a página, o motivo e "tentar de novo".
 5. Faltou memória: a segunda e a terceira tentativas são feitas uma página de cada vez.
-6. Nesta ordem: os dois testes antigos do "Tirar o fundo" esperam as três tentativas e o aviso. O programa não mudou.
+6. Na conserto-3: os dois testes antigos do "Tirar o fundo" esperam as três tentativas e o aviso.
+7. Nesta ordem: uma prova nova cobra o mesmo no PDF pronto, com a falha numa página só. O programa não mudou.
 
 ## Arquivos criados ou alterados
 
-Nesta ordem (desde `ea0e137c`):
+Nesta ordem (desde `00181ab7`):
 
-- `tests/test_tirar_fundo_no_programa.py`: só os dois testes.
-- `relatorios/motor-da-previa-parte3-2026-12-23/`: este arquivo, o relatório `conserto` e, em `conserto/`, as mensagens das provas.
+- `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py`: novo, a prova.
+- `relatorios/motor-da-previa-parte3-2026-12-23/`: este arquivo, o relatório `conserto` e, em `conserto/`, a mensagem da prova
+  (`conserto/prova_d1197_no_pdf.txt`), o comando que a gerou (`conserto/dois_testes_do_fundo.sh`, que passou a aceitar outros testes) e o título de `conserto/rodada-final.txt`.
 
-O conserto inteiro (desde `3afc803d`), feito na ordem anterior:
+O conserto inteiro (desde `3afc803d`), feito nas ordens anteriores:
 
 | arquivo | o que mudou |
 |---|---|
@@ -470,14 +487,14 @@ O conserto inteiro (desde `3afc803d`), feito na ordem anterior:
 | `ui/tela_conferir.py`, `ui/janela_principal.py`, `ui/janela_dos_avisos.py`, `ui/tela_final.py`, `ui/automatico.py`, `ui/tela_ampliada.py`, `ui/widgets/filtros_tela_cheia.py`, `ui/widgets/paginas_lado_a_lado.py` | mostrar o aviso |
 | `ui/widgets/aviso_da_ferramenta.py` | novo: o aviso |
 | `tests/test_decisoes_d1188_ferramenta_que_falha.py`, `tests/test_motor_da_previa_parte3_conserto.py` | novos: as provas |
+| `tests/test_tirar_fundo_no_programa.py` | só os dois testes da D-1197 (conserto-3) |
 
 ## Como cumpri cada uma
 
-- D-1197 e D-1198 (os dois testes, a rodada inteira e a entrega): `tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio` e
-  `tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada`; falham no programa de antes e passam no de agora
-  (`conserto/dois_testes_do_fundo.txt`).
-- D-1192 (as peças separadas, juntadas depois): este ramo só tem o motor; nada das Margens iguais nem da qualidade. `git diff ad2532a2 HEAD -- core ui`
-  sai vazio.
+- D-1197 (o "Tirar o fundo" que falha: três tentativas, a página como veio, o aviso, nada guardado). No PDF:
+  `tests/test_decisoes_d1197_tirar_o_fundo_que_falha.py::test_tem_que_barrar_d1197_no_pdf_o_tirar_o_fundo_que_falha_numa_pagina`
+  (`conserto/prova_d1197_no_pdf.txt`). Na prévia: `tests/test_tirar_fundo_no_programa.py::test_pagina_intacta_sai_como_veio` e
+  `tests/test_tirar_fundo_no_programa.py::test_falha_do_tirar_fundo_nao_fica_guardada` (`conserto/dois_testes_do_fundo.txt`).
 - D-1188 e D-667 (a bolinha, a nova tentativa, o aviso com o porquê e o botão, em todas as ferramentas e lugares):
   `tests/test_decisoes_d1188_ferramenta_que_falha.py`, com 18 casos de ferramenta em cada prova; fotos `conserto/item5-0-tentando-a-bolinha-gira.png` a
   `conserto/item5-9-o-filtro-parou-o-pdf.png`.
@@ -496,8 +513,6 @@ O conserto inteiro (desde `3afc803d`), feito na ordem anterior:
   conta mudou; a gravura estourada escolhida continua guardada (a mesma prova do D-065).
 - D-605 (o que já estava testado): dos testes antigos, só mudaram os dois do "Tirar o fundo", com o sim do Samuel (D-1197). Nenhum outro.
 - D-767 (de verdade): a falta de memória de verdade foi provocada só no meu processo; o que é de mentira está dito na lista.
-- D-1017 (parar na dúvida): na ordem anterior o trabalho parou nos itens 1 e 4, nos dois testes antigos e na proposta da fila. Nesta não houve
-  dúvida.
 
 ## Caminho e função
 
@@ -520,7 +535,8 @@ A prova que cobra o mesmo em todos os caminhos: `tests/test_decisoes_d1188_ferra
 ## Máquina ou olho
 
 - **Máquina:** os testes, o PDF ponto por ponto, os tempos e a medida da falta de memória.
-- **Olho:** as fotos citadas aqui e no relatório, abertas de novo uma por uma nesta ordem: as treze de "O print que prova", as sete de
+- **Olho:** as fotos citadas aqui e no relatório, abertas uma por uma na conserto-3; nesta, as que a entrega cita foram
+  abertas de novo: as treze de "O print que prova", as sete de
   `conserto/pdf/`, `conserto/aviso-resumo.png`, `conserto/aviso-hoje.png`,
   `conserto/aviso-opcao-1.png`, `conserto/aviso-opcao-2.png` e `conserto/pergunta-erro-de-outra-ferramenta.png`. Mostram o que está escrito. O Samuel
   viu a montagem do aviso (30/12), e ainda não o aviso funcionando no programa.
@@ -536,7 +552,7 @@ novo" do corte à mão, com a conta por trás: `conserto/item5-10-corte-a-mao-o-
 
 ## Páginas em que foi conferido
 
-Todas tiradas do PDF, antes e agora, na ordem anterior, e todas "igual" (o programa é o mesmo):
+Todas tiradas do PDF, antes e agora, na ordem conserto-2, e todas "igual" (o programa é o mesmo):
 
 - Palatino, p. 66 e p. 67: endireitada, cortada, limpa, com as gravuras, Preto e branco. Igual.
 - Graduale, p. 221: o mesmo caminho, Preto e branco. Igual.
@@ -547,7 +563,7 @@ Todas tiradas do PDF, antes e agora, na ordem anterior, e todas "igual" (o progr
 
 ## Velocidade
 
-Medida da ordem anterior, não repetida: o programa é o mesmo. **Igual**, no filtro do GitHub: rodada 52947606328, `f126d889` contra `ad2532a2`, na mesma máquina, três rodadas alternadas de cada
+Medida da ordem conserto-2, não repetida: o programa é o mesmo. **Igual**, no filtro do GitHub: rodada 52947606328, `f126d889` contra `ad2532a2`, na mesma máquina, três rodadas alternadas de cada
 (`conserto/filtro-velocidade.txt`).
 
 | o que | antes | agora | diferença | vai-e-vem (o maior) |
@@ -567,14 +583,14 @@ mas pode haver um atraso pequeno. No PC, o Boécio inteiro, quatro vezes de cada
   nenhum, é guardada (`core/pipeline._DECISOES_DO_FUNDO`). Se um dia ela deixar de ser guardada, o programa refaz a conta a cada prévia, e
   nenhum teste avisa.
 - O primeiro dos dois testes não pega, sozinho, uma falha guardada só depois das três tentativas; o segundo pega.
-- **A conferência automática da entrega vai reclamar de duas coisas que esta ordem não deixa resolver:** (1) o `.html` e o `.pdf` do relatório
-  e o `conserto/rodada-final.txt` mudaram depois da rodada, porque contam o resultado dela; fora de `relatorios/`, nada mudou; (2) a trava cobra que cada decisão da ordem
-  seja citada num `tests/test_decisoes*.py`, e D-1017, D-1123, D-1192, D-1197 e D-1198 não são. Esses arquivos estão fora do "Pode mexer".
-  Não disparei outra rodada: acertar o (2) muda teste, e isso já pede uma rodada nova.
+- A prova nova usa um livro de duas páginas montado na hora, com o modelo de figuras de mentira, e não um livro do acervo: provocar a falha
+  numa página só de um livro de verdade também seria fingido. Ela não olha a tela nem o "Ficou pronto!" (as provas da D-1188 olham).
 - O defeito 1 (a figurinha com a margem velha) foi provado com teste. No defeito 2, as linhas "lido" da lista (b) foram só lidas no código.
 - A cópia do livro custa uns 15 ms no fio da tela a cada desenho que começa, num livro de 907 páginas (pior 35); antes era quase zero.
   Não medi no notebook do Kaique. O filtro do GitHub diz "igual", com o Preto e branco 1,4% mais lento nos três pares, abaixo do que ele
   consegue acusar.
+- Em 31/12, no meio desta ordem, o disco D: deixou de abrir para as minhas ferramentas por um tempo e voltou sozinho. Não sei a causa. As
+  mudanças estavam inteiras, e a prova nova foi rodada de novo depois disso: passou.
 - Numa das quatro rodadas do Boécio com o código de agora, 87 páginas prontas ficaram no disco, em vez de 102, sem erro nenhum. Causa
   provável, não provada: a fila de gravação cheia (`core/paginas_guardadas.py`, igual à de antes). O PDF saiu igual.
 - O teste antigo que falhou uma vez no item 3 (acima).
@@ -611,7 +627,7 @@ mas pode haver um atraso pequeno. No PC, o Boécio inteiro, quatro vezes de cada
 
 ## Ideias e bugs
 
-Achados em 30/12/2026 e **consertados na ordem anterior** (a Lista de bugs pode ser fechada neles depois da conferência):
+Achados em 30/12/2026 e **consertados na ordem conserto-2** (a Lista de bugs pode ser fechada neles depois da conferência):
 - Depois de um erro no "Tirar o fundo", no endireitar ou no "Desentortar", o PDF feito na mesma sessão também saía sem a ferramenta.
   `tests/test_motor_da_previa_parte3_conserto.py::test_tem_que_barrar_o_pdf_da_mesma_sessao_de_uma_falha_que_passou`.
 - O Dividir e o "Cortar seguindo o conteúdo" falhavam no livro todo sem deixar rastro nenhum, nem no registro de erros do programa.
@@ -629,10 +645,10 @@ Continua aberto, para a Lista de bugs:
   no código de partida, no PDF pequeno dos testes: 3.537 e 3.966 valores diferentes. Causa provável: `core/pipeline.renderizar_pagina` só
   mede a resolução da folha quando vai procurar a gravura; nas outras vezes as duas ferramentas a estimam pela altura da página. Efeito: a
   tela logo depois de escolher o filtro pode ter uns pontos diferentes do PDF.
-
-
-- **Para a gerente:** decisão de processo (o "ok" de abrir um pedido, a de parar na dúvida) na lista "Decisões" da ordem faz a trava cobrar uma
-  prova de comportamento que ela não pode ter.
+- **31/12/2026, antigo, não consertado (`relatorio.py` está fora do "Pode mexer"):** quando uma tabela de um relatório começa no pé de uma
+  folha do PDF, o resto dela e o texto seguinte somem do PDF, sem aviso (o `.md` e o `.html` saem inteiros). Aconteceu com o `conserto.pdf`
+  desta ordem: sumiram quase duas seções. Aqui mudei a seção nova de lugar, a tabela deixou de cair no pé da folha, e conferi que todas as
+  linhas do `.md` estão no PDF. Outros relatórios antigos podem estar cortados; não olhei.
 
 Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
 letras certas sem nenhuma janela no Windows.
@@ -670,8 +686,11 @@ Nenhuma.
 
 ## Commit
 
-Um por item, neste ramo. Ordem anterior: item 1 `25074b6a`; item 2 `c05847cb`; item 3 `ea7f3335` e `e78d161d`; item 4 `8e7f1e23`, `a83074b1`,
+Um por item. Ordem conserto-2: item 1 `25074b6a`; item 2 `c05847cb`; item 3 `ea7f3335` e `e78d161d`; item 4 `8e7f1e23`, `a83074b1`,
 `bf5f701f`, `ad2532a2` (a fila; o último que mexe no programa), `9cc25617` e `e602ce46`; item 5 `10aeeb14`, `70028cc5`, `fbdeb13c` e `694e4b76`;
 item 6 `bef21ffb`, `9a411809`, `2452b7cb` e `ea0e137c`.
 
-Esta ordem: os itens 2 e 3 só mudam o relatório. O item 1, e último commit que muda alguma coisa fora do relatório: `a2219f6c`.
+Ordem conserto-3: item 1 `a2219f6c`; itens 2 e 3 (só o relatório) `7dc35ffe`, `3ca36b93` e `00181ab7`.
+
+Esta ordem: os itens 2 e 3 só mudam o relatório. O item 1: `61a2ee83` (a prova) e `44f007c9` (só a explicação das
+funções dela; é o último commit que muda alguma coisa fora do relatório).
