@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 em andamento: medidas feitas; olhando as páginas.
+Item 1: as 233 páginas olhadas; faltam as conferências de perto (cortadas à mão, folhas tiradas, dobra) e os prints.
 
 ## Plano (copiado da ordem)
 
@@ -58,7 +58,7 @@ Nada muda no programa nem no PDF: só li.
 
 ## As páginas, uma linha cada
 
-Olhadas 200 de 233, cada uma ao lado do original.
+Olhadas 233 de 233, cada uma ao lado do original.
 
 - 1: só o título "Páginas Várias"; certa; dois pontinhos do scan
 - 2: em branco no livro e no PDF, do mesmo tamanho das outras; certa
@@ -260,3 +260,36 @@ Olhadas 200 de 233, cada uma ao lado do original.
 - 198 (impressa 202): certa; linhas de pontos inteiras; a pinta do scan à direita saiu
 - 199 (impressa 203): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; linha de pontos inteira
 - 200 (impressa 204): cortada à mão; começo de texto, na altura do livro; inteira; certa; a pinta do scan à direita saiu
+- 201 (impressa 205): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinho do scan embaixo do texto
+- 202 (impressa 206): cortada à mão; começo de texto, na altura do livro; inteira; certa; a pinta do scan à direita saiu
+- 203 (impressa 207): certa
+- 204 (impressa 208): cortada à mão; inteira; certa (o original torto saiu reto); a pinta do scan à direita saiu
+- 205 (impressa 209): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 206 (impressa 210): cortada à mão; inteira; certa; linha de pontos inteira; a pinta do scan à direita saiu
+- 207 (impressa 211): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinhos do scan
+- 208 (impressa 212): ERRO 2: começo de texto, 7 mm mais alto que no livro; linha de pontos inteira; pinta do scan à direita do texto ficou
+- 209 (impressa 213): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pontinhos do scan embaixo do texto
+- 210 (impressa 214): ERRO 2: começo de texto, 6 mm mais alto que no livro; pinta do scan à direita do texto ficou
+- 211 (impressa 215): certa
+- 212 (impressa 216): cortada à mão; inteira; certa (acaba antes, e ficou na altura das outras); a pinta do scan à direita saiu
+- 213 (impressa 217): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 214 (impressa 218): cortada à mão; inteira; certa; o risco do canto de cima do scan saiu; pinta do scan à direita do texto ficou
+- 215 (impressa 219): certa
+- 216 (impressa 220): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; letras falhadas no scan ("LITERATURA MUNDIAL"); a pinta do scan à direita saiu
+- 217 (impressa 221): ERRO 2: começo de texto, 7 mm mais alto que no livro; título em duas linhas inteiro
+- 218 (impressa 222): certa; a pinta do scan à direita saiu
+- 219 (impressa 223): certa
+- 220 (impressa 224): certa; a pinta do scan à direita saiu
+- 221 (impressa 225): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; a faixa preta da direita do scan saiu; o original torto saiu reto
+- 222 (impressa 226): cortada à mão; começo de texto, na altura do livro; inteira; certa; a pinta do scan à direita saiu
+- 223 (impressa 227): certa
+- 224 (impressa 228): cortada à mão; inteira; certa (o original torto saiu reto); pinta do scan à direita do texto ficou
+- 225 (impressa 229): ERRO 2: começo de texto, 6 mm mais alto que no livro
+- 226 (impressa 230): certa; pinta do scan à direita do texto ficou
+- 227 (impressa 231): certa; letras falhadas no scan no fim das primeiras linhas
+- 228 (impressa 232): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; pintinha do scan embaixo do texto; a pinta do scan à direita saiu
+- 229 (impressa 233): ERRO 2: começo de texto, 7 mm mais alto que no livro; a faixa preta da direita do scan saiu
+- 230 (impressa 234): cortada à mão; inteira; certa; a sujeira da dobra saiu
+- 231 (impressa 235): certa; a faixa preta da direita do scan saiu
+- 232 (impressa 236): cortada à mão; começo de texto, na altura do livro; inteira; certa; risquinho do scan depois de "entusiasmo."
+- 233 (impressa 237): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; última página do livro; o original torto saiu reto; pontinhos do scan
