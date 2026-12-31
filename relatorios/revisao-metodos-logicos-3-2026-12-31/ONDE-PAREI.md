@@ -25,7 +25,7 @@ EM ANDAMENTO. Item 1 começado.
 
 ## As páginas, uma linha cada
 
-Olhadas 200 de 247, cada uma ao lado do original.
+Olhadas 247 de 247, cada uma ao lado do original.
 
 - 1: certa; objeto preto do scanner acima do título, sem cobrir letra, já no scan; do número carimbado no alto ficou só um risquinho de 3 mm; ciscos do scan
 - 2: certa; em branco, como no livro
@@ -227,3 +227,50 @@ Olhadas 200 de 247, cada uma ao lado do original.
 - 198 (impressa 202): certa
 - 199 (impressa 203): certa
 - 200 (impressa 204): certa; risquinho abaixo da última linha, já no scan
+- 201 (impressa 205): certa
+- 202 (impressa 206): certa
+- 203 (impressa 207): certa
+- 204 (impressa 208): certa
+- 205 (impressa 209): certa
+- 206 (impressa 210): certa; fim de "pro" sem o hífen, já no scan
+- 207 (impressa 211): certa
+- 208 (impressa 212): certa; a pinta do branco da direita saiu no corte
+- 209 (impressa 213): certa; a pinta do branco do pé saiu no corte; cisco sobre "ser", já no scan
+- 210 (impressa 214): certa; pinta redonda do pé tirada no corte à mão; texto inteiro
+- 211 (impressa 215): certa; fim das linhas de cima falhado ("propriedade", "certas"), já no scan
+- 212 (impressa 216): certa
+- 213 (impressa 217): certa; cisco sobre "encontrar", já no scan
+- 214 (impressa 218): certa
+- 215 (impressa 219): certa
+- 216 (impressa 220): certa; cisco sobre "eléctrico", já no scan
+- 217 (impressa 221): certa
+- 218 (impressa 222): certa; mancha entre "actualização" e "Dêste" e sobre "SANTOS", já no scan
+- 219 (impressa 223): certa
+- 220 (impressa 224): certa; das duas pintas do alto, uma saiu no corte à mão e a outra (3 mm) ficou acima do cabeçalho
+- 221 (impressa 225): certa
+- 222 (impressa 226): certa; as duas pintas do alto tiradas no corte à mão; texto inteiro
+- 223 (impressa 227): certa
+- 224 (impressa 228): certa; as pintas do alto saíram no corte; número "228" fraco, parece "226", já no scan
+- 225 (impressa 229): certa
+- 226 (impressa 230): certa
+- 227 (impressa 231): certa; texto 4 mm mais para a direita que nas outras
+- 228 (impressa 232): certa
+- 229 (impressa 233): certa
+- 230 (impressa 234): certa; letra fraca no começo de várias linhas, já no scan
+- 231 (impressa 235): certa; letra fraca no começo das linhas, já no scan
+- 232 (impressa 236): certa; letra fraca, já no scan; texto 4 mm mais para a esquerda que nas outras
+- 233 (impressa 237): certa; fim das linhas de cima fraco, já no scan; texto 9 mm mais para a esquerda que nas outras
+- 234 (impressa 238): certa; ciscos sobre "verdadeiro" e no fim das linhas, já no scan; texto 3 mm mais para a esquerda que nas outras
+- 235 (impressa 239): certa; alto à direita borrado: o número "239" virou borrão e o fim das 5 primeiras linhas lê-se mal, já no scan; texto 9 mm mais para a esquerda que nas outras
+- 236 (impressa 240): certa; letra fraca no começo, já no scan; texto 4 mm mais alto que nas outras
+- 237 (impressa 241): certa; fim das primeiras linhas fraco, já no scan; texto 3 mm mais alto que nas outras; texto 8 mm mais para a esquerda que nas outras
+- 238 (impressa 242): certa; texto 5 mm mais para a esquerda que nas outras
+- 239 (impressa 243): certa; texto 5 mm mais para a esquerda que nas outras
+- 240 (impressa 244): certa; texto 6 mm mais para a esquerda que nas outras
+- 241 (impressa 245): certa; texto 3 mm mais para a esquerda que nas outras
+- 242 (impressa 246): certa
+- 243 (impressa 247): certa; texto 4 mm mais para a direita que nas outras
+- 244 (impressa 248): certa; texto 4 mm mais para a direita que nas outras
+- 245 (impressa 249): certa; bola preta sobre o "zi" de "produzir-se", já no scan; acento do "Í" de "SÍNTESE" falhado no scan; texto 5 mm mais para a direita que nas outras
+- 246 (impressa 250): certa; pinta preta de 3 mm no branco, abaixo do fim do texto, guardada; já no scan
+- 247 (impressa 251): certa; ciscos miúdos, já no scan; última página do livro (bibliografia)
