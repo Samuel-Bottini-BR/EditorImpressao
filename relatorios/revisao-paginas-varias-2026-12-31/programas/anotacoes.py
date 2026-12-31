@@ -132,8 +132,18 @@ N = {
 227: 'certa; letras falhadas no scan no fim das primeiras linhas',
 228: 'pintinha do scan embaixo do texto; a pinta do scan à direita saiu',
 229: 'a faixa preta da direita do scan saiu',
-230: 'cortada à mão; inteira; certa; a sujeira da dobra saiu',
-231: 'certa; a faixa preta da direita do scan saiu',
+230: 'cortada à mão; inteira; a sujeira da dobra saiu',
+231: 'a faixa preta da direita do scan saiu',
 232: 'cortada à mão; começo de texto, na altura do livro; inteira; certa; risquinho do scan depois de "entusiasmo."',
 233: 'última página do livro; o original torto saiu reto; pontinhos do scan',
 }
+
+# ERRO 4: a folha foi dividida fora da dobra e o texto saiu 5 mm ou mais fora do lugar para o lado (mm; medidas de texto_e_dobra.py).
+FORA = {205: '6 mm para a esquerda, perto demais da dobra', 208: '8 mm para a direita, perto demais da dobra',
+        221: '7 mm para a esquerda, perto demais da dobra', 228: '8 mm para a esquerda, longe da dobra',
+        229: '7 mm para a esquerda, perto demais da dobra', 230: '5 mm para a esquerda, longe da dobra',
+        231: '5 mm para a esquerda, perto demais da dobra'}
+# folhas divididas 4 mm ou mais fora da dobra em que o texto ficou a menos de 5 mm do lugar (ou o desvio ja vinha quase todo do scan)
+DIVIDIDA = {198, 199, 200, 201, 202, 203, 204, 209, 210, 211, 214, 215, 218, 219, 220, 222, 223}
+# texto 5 a 7 mm fora do lugar para o lado que ja vem assim do scan
+DO_SCAN = {12, 14, 18, 56, 88, 120, 162}

@@ -18,14 +18,19 @@ def sumido(o, e, n):
     v = cv2.warpAffine((ed < 140).astype(np.uint8), M, (w, h)); v = cv2.dilate(v, np.ones((9, 9), np.uint8))
     t = (sc < 128) & (v == 0)
     im = np.dstack([np.where(sc < 128, 120, 255).astype(np.uint8)] * 3); im[t] = (0, 0, 230)
-    cv2.putText(im, f"p. {n}", (int(w * .4), 90), cv2.FONT_HERSHEY_SIMPLEX, 2, (200, 80, 0), 5)
     return cv2.copyMakeBorder(im, 6, 6, 6, 6, cv2.BORDER_CONSTANT, value=(90, 90, 90))
+
+
+def com_numero(im, n):
+    """O numero da pagina numa faixa branca em cima da imagem, sem cobrir nada impresso."""
+    im = cv2.copyMakeBorder(im, 100, 0, 0, 0, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+    cv2.putText(im, f"p. {n}", (20, 75), cv2.FONT_HERSHEY_SIMPLEX, 2, (200, 80, 0), 5); return im
 
 
 def main(pasta, saida):
     os.makedirs(saida, exist_ok=True); o, e = fitz.open(f"{pasta}/o.pdf"), fitz.open(f"{pasta}/e.pdf")
     for k in range(0, len(QUAIS), 8):
-        ims = [sumido(o, e, n) for n in QUAIS[k:k + 8]]; H = max(i.shape[0] for i in ims); W = max(i.shape[1] for i in ims)
+        ims = [com_numero(sumido(o, e, n), n) for n in QUAIS[k:k + 8]]; H = max(i.shape[0] for i in ims); W = max(i.shape[1] for i in ims)
         ims = [cv2.copyMakeBorder(i, 0, H - i.shape[0], 0, W - i.shape[1], cv2.BORDER_CONSTANT, value=(90, 90, 90)) for i in ims]
         ims += [np.full_like(ims[0], 90)] * (8 - len(ims)); t = np.vstack([np.hstack(ims[:4]), np.hstack(ims[4:])]); cv2.imwrite(os.path.join(saida, f"mao-{k // 8 + 1}.png"), cv2.resize(t, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA))
 

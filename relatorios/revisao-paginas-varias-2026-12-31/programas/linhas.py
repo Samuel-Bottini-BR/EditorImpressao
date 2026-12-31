@@ -6,6 +6,7 @@ S, ate = sys.argv[1], int(sys.argv[2])
 AQUI = pathlib.Path(__file__).resolve().parent.parent
 N = {}
 exec((AQUI/'programas'/'anotacoes.py').read_text(encoding='utf-8'), N)
+FORA, DIVIDIDA, DO_SCAN = N['FORA'], N['DIVIDIDA'], N['DO_SCAN']
 N = N['N']
 dy = {int(r['p']): float(r['dy']) + 0.8 for r in csv.DictReader(open(S+'/desl.csv')) if r['q'] != 'nan' and float(r['q']) > .5}
 # comecos de texto (o indice, p. 5, a p. 22, sem cabecalho, e os titulos do indice), vistos ao olhar
@@ -20,7 +21,10 @@ for p in range(1, ate+1):
     if p in ALTO and d is not None and d <= -5: partes.append(f'ERRO 2: começo de texto, {-d:.0f} mm mais alto que no livro')
     elif p in ALTO and d is not None and d <= -3: partes.append(f'certa; começo de texto, {-d:.0f} mm mais alto (diferença menor)')
     elif d is not None and p not in ALTO and p != 97 and d <= -3: partes.append(f'texto {-d:.0f} mm mais alto que nas outras')
+    if p in FORA: partes.append(f'ERRO 4: folha dividida fora da dobra, texto {FORA[p]}')
     if p in N: partes.append(N[p])
+    if p in DIVIDIDA: partes.append(('' if partes else 'certa; ') + 'a folha foi dividida fora da dobra, sem estrago')
+    if p in DO_SCAN: partes.append(('' if partes else 'certa; ') + 'texto uns 6 mm fora do lugar para o lado, já no scan')
     linhas.append(f'- {p}{imp}: ' + ('; '.join(partes) if partes else 'certa'))
 arq = AQUI/'ONDE-PAREI.md'
 t = arq.read_text(encoding='utf-8')
