@@ -25,7 +25,7 @@ EM ANDAMENTO. Item 1 começado.
 
 ## As páginas, uma linha cada
 
-Olhadas 50 de 247, cada uma ao lado do original.
+Olhadas 100 de 247, cada uma ao lado do original.
 
 - 1: certa; objeto preto do scanner acima do título, sem cobrir letra, já no scan; do número carimbado no alto ficou só um risquinho de 3 mm; ciscos do scan
 - 2: certa; em branco, como no livro
@@ -44,7 +44,7 @@ Olhadas 50 de 247, cada uma ao lado do original.
 - 15 (impressa 19): certa; risquinho no branco do pé, já no scan
 - 16 (impressa 20): certa; em branco, como no livro
 - 17 (impressa 21): certa
-- 18 (impressa 22): certa; objetos preto do scanner sobre o "FI" de "EFICIENTE", o "o" de "o alcance" e o "s" de "clássica", já no scan
+- 18 (impressa 22): certa; objeto preto do scanner sobre o "FI" de "EFICIENTE", o "o" de "o alcance" e o "s" de "clássica", já no scan
 - 19 (impressa 23): certa
 - 20 (impressa 24): certa; objeto preto do scanner sobre o "O" de "RAZÃO" (título) e o "t" de "concreta", já no scan
 - 21 (impressa 25): certa
@@ -77,3 +77,53 @@ Olhadas 50 de 247, cada uma ao lado do original.
 - 48 (impressa 52): certa
 - 49 (impressa 53): certa
 - 50 (impressa 54): certa
+- 51 (impressa 55): certa
+- 52 (impressa 56): certa
+- 53 (impressa 57): certa
+- 54 (impressa 58): certa
+- 55 (impressa 59): certa
+- 56 (impressa 60): certa; canto de cima do lado da dobra fraco ("causa primeira", cabeçalho), já no scan
+- 57 (impressa 61): certa
+- 58 (impressa 62): certa
+- 59 (impressa 63): certa
+- 60 (impressa 64): certa; texto 3 mm mais para a direita que nas outras
+- 61 (impressa 65): certa; texto 4 mm mais para a esquerda que nas outras
+- 62 (impressa 66): certa; texto 4 mm mais para a direita que nas outras
+- 63 (impressa 67): certa
+- 64 (impressa 68): certa
+- 65 (impressa 69): certa
+- 66 (impressa 70): certa; texto 3 mm mais para a direita que nas outras
+- 67 (impressa 71): certa
+- 68 (impressa 72): certa
+- 69 (impressa 73): certa
+- 70 (impressa 74): certa
+- 71 (impressa 75): certa
+- 72 (impressa 76): certa
+- 73 (impressa 77): certa
+- 74 (impressa 78): certa
+- 75 (impressa 79): certa
+- 76 (impressa 80): certa
+- 77 (impressa 81): certa; pinta do branco do pé tirada no corte à mão; nada de texto junto
+- 78 (impressa 82): certa; cabeçalho fraco e mancha no "ê" de "essência", já no scan; texto 3 mm mais para a direita que nas outras
+- 79 (impressa 83): certa
+- 80 (impressa 84): certa
+- 81 (impressa 85): certa
+- 82 (impressa 86): certa; começo das linhas de cima fraco, já no scan; texto 4 mm mais para a esquerda que nas outras
+- 83 (impressa 87): certa; texto 3 mm mais para a esquerda que nas outras
+- 84 (impressa 88): certa
+- 85 (impressa 89): certa; texto 3 mm mais para a direita que nas outras
+- 86 (impressa 90): ERRO: texto 9 mm mais para a esquerda que nas outras; folha posta mais para a esquerda e torta no scan; mancha no "m" de "impossível", já no scan
+- 87 (impressa 91): certa; texto 4 mm mais para a esquerda que nas outras
+- 88 (impressa 92): certa; em branco, como no livro
+- 89 (impressa 93): certa
+- 90 (impressa 94): certa
+- 91 (impressa 95): certa; texto 3 mm mais para a direita que nas outras
+- 92 (impressa 96): certa; dois ciscos junto da margem, já no scan
+- 93 (impressa 97): certa
+- 94 (impressa 98): certa; em branco, como no livro
+- 95 (impressa 99): certa
+- 96 (impressa 100): certa
+- 97 (impressa 101): certa; carimbo e escrita da biblioteca logo abaixo da última linha, no branco; não cobrem texto
+- 98 (impressa 102): certa
+- 99 (impressa 103): certa; texto 3 mm mais para a direita que nas outras
+- 100 (impressa 104): certa
