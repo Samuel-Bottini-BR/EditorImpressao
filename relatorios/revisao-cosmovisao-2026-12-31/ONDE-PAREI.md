@@ -15,7 +15,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Em andamento: item 1, olhadas 100 de 264.
+Em andamento: item 1, olhadas 150 de 264.
 
 ## Plano (copiado da ordem)
 
@@ -60,7 +60,7 @@ Nada muda no programa nem no PDF: só leio. (O que o Kaique tem na mão ao impri
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 264, cada uma ao lado do original.
+Olhadas 150 de 264, cada uma ao lado do original.
 
 - 1: certa; folha de rosto; o nome do autor não está no scan: a folha já foi fotografada com o título encostado na beirada; título e "2.ª EDIÇÃO" inteiros
 - 2 (impressa 6): certa; verso do rosto; número de biblioteca escrito à mão no branco da esquerda, não cobre texto; ciscos do scan
@@ -162,3 +162,53 @@ Olhadas 100 de 264, cada uma ao lado do original.
 - 98 (impressa 102): certa
 - 99 (impressa 103): certa; cisco no alto da faixa do meio, já no scan
 - 100 (impressa 104): certa; folha torta no scan, endireitada; o "Q" de "Quanto" falhado, já no scan; texto 5 mm mais alto que nas outras
+- 101 (impressa 105): certa; texto 3 mm mais alto que nas outras
+- 102 (impressa 106): certa; "mundo" falhado, já no scan
+- 103 (impressa 107): certa; "Tôdas" e "libertar" falhados, já no scan
+- 104 (impressa 108): certa; "expressam", "etc.", "lado" e "valoração" falhados, já no scan
+- 105 (impressa 109): certa; "pelo" falhado, já no scan
+- 106 (impressa 110): certa; mancha em "produzam", já no scan
+- 107 (impressa 111): certa; "Conseqüentemente" e "Escalaridade" falhados, já no scan
+- 108 (impressa 112): certa; "por", "pode" e "Tôdas as eras da humanidade" com falhas e ciscos, já no scan
+- 109 (impressa 113): certa; o "VII" e o título estão inteiros; "apenas" falhado, já no scan; texto 4 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 110 (impressa 114): certa; primeiro algarismo do número "114" falhado, já no scan
+- 111 (impressa 115): certa; "verdadeiro" falhado e letra fraca no começo, já no scan
+- 112 (impressa 116): certa; ponto preto no meio do texto; "dada" e "conhecimento" falhados, já no scan; texto 4 mm mais alto que nas outras; texto 4 mm mais para a esquerda que nas outras
+- 113 (impressa 117): certa; "verdadeiramente" falhado, já no scan
+- 114 (impressa 118): certa
+- 115 (impressa 119): certa; "faz" e "é o" falhados, já no scan; texto 4 mm mais para a esquerda que nas outras
+- 116 (impressa 120): certa
+- 117 (impressa 121): certa; página de título ("COSMOVISÃO"), inteira; dois ciscos, já no scan
+- 118 (impressa 122): certa
+- 119 (impressa 123): certa; "sistematização" e "geral" falhados e um cisco, já no scan
+- 120 (impressa 124): certa; "própria" e "Assim" falhados e um pontinho, já no scan
+- 121 (impressa 125): certa; "Êstes" falhado, já no scan
+- 122 (impressa 126): certa; cisco, já no scan
+- 123 (impressa 127): certa; "suficiente", "decorre", "Estudando" e "inicia" falhados, já no scan
+- 124 (impressa 128): certa; "da", "sólido", "qual", "que" e "provar" falhados, já no scan; a beirada preta saiu no corte, sem levar letra; texto 4 mm mais alto que nas outras; texto 3 mm mais para a direita que nas outras
+- 125 (impressa 129): certa; o número "129" parece "120" e o começo das linhas é fraco, já no scan
+- 126 (impressa 130): certa; ciscos do lado de fora do texto, já no scan
+- 127 (impressa 131): certa; "ser", "colocaram", "realmente", "chama" e "relatividade" falhados, já no scan
+- 128 (impressa 132): certa; a primeira linha da nota do pé e "segundos" partidos, já no scan, iguais no PDF
+- 129 (impressa 133): certa; a linha "de conhecimento (l’esprit de finesse, de Pascal)" partida, já no scan, igual no PDF
+- 130 (impressa 134): certa; o número 134 e o nome do autor no alto partidos, já no scan, iguais no PDF
+- 131 (impressa 135): certa; o título do livro no alto partido e "mesmo" falhado, já no scan, iguais no PDF
+- 132 (impressa 136): certa; "ser", "suficiente", "procede" e "300" falhados, já no scan
+- 133 (impressa 137): certa; pinta preta encostada no "e" de "e descobrir", já no scan; não cobre a letra; texto 4 mm mais alto que nas outras
+- 134 (impressa 138): certa; ciscos no alto e sob "fenomenologia", já no scan
+- 135 (impressa 139): certa; "incondicional", "dúvida" e "dos" falhados, já no scan
+- 136 (impressa 140): certa; "Precisaria", "estados" e "pensamento" falhados, já no scan; texto 4 mm mais para a direita que nas outras
+- 137 (impressa 141): certa; risquinho em "outras" e pontinhos, já no scan
+- 138 (impressa 142): certa; cisco em "interessantes" e letra fraca no meio da página, já no scan; texto 4 mm mais para a direita que nas outras
+- 139 (impressa 143): certa; "que", "Daí", "com" e "agora" falhados, já no scan
+- 140 (impressa 144): certa; "diferentes" e "verdadeiro" falhados, já no scan
+- 141 (impressa 145): certa; risco curvo de pelo ao lado dos três pontos, já no scan
+- 142 (impressa 146): certa; risquinho em "inconfessos", já no scan; texto 5 mm mais baixo que nas outras; texto 4 mm mais para a direita que nas outras
+- 143 (impressa 147): certa; "apreende", "devir", "estatizar" e "Fixa" falhados, já no scan; texto 5 mm mais alto que nas outras
+- 144 (impressa 148): certa; "mais confusas", "a" e "embora" falhados, já no scan
+- 145 (impressa 149): certa; risquinho sobre os três pontos e cisco em "objectos", já no scan
+- 146 (impressa 150): certa; ponto preto sobre o "MÁRIO" do alto, já no scan
+- 147 (impressa 151): certa; "nos sentidos", "desconhecido", "universo" e "conhecimento" falhados, já no scan
+- 148 (impressa 152): certa; "gêneros" e "perde" falhados, já no scan
+- 149 (impressa 153): certa; pontinhos à esquerda de "tente", já no scan
+- 150 (impressa 154): certa
