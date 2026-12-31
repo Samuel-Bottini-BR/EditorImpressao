@@ -13,7 +13,7 @@ for p in range(1, ate+1):
     imp = '' if p in (1, 223) else f' (impressa {p+4})'
     d = dy.get(p)
     partes = []
-    if d is not None and d > 2: partes.append(f'ERRO 1: pagina curta, texto {d:.0f} mm mais baixo que nas outras')
+    if d is not None and d >= 5: partes.append(f'ERRO 1: pagina curta, texto {d:.0f} mm mais baixo que nas outras')
     if p in ALTO and p != 96: partes.append(f'ERRO 2: abertura, texto {-d:.0f} mm mais alto que no livro')
     if p in N: partes.append(N[p])
     linhas.append(f'- {p}{imp}: ' + ('; '.join(partes) if partes else 'certa'))

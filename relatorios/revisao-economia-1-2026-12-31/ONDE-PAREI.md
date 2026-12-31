@@ -27,7 +27,7 @@ Olhadas 223 de 223, cada uma ao lado do original.
 
 - 1: em branco, posta por quem editou; certa (não existe no scan)
 - 2 (impressa 6): certa; sujeirinhas do scan
-- 3 (impressa 7): folha de rosto; textos inteiros; a faixa cinzenta saiu mais estreita (ver a parte das cortadas à mão)
+- 3 (impressa 7): folha de rosto; textos inteiros; ERRO 6: a faixa cinzenta cortada dos dois lados (10,3 cm em vez de uns 13)
 - 4 (impressa 8): textos e fio inteiros; pontinhos do scan
 - 5 (impressa 9): ERRO 2: abertura, texto 13 mm mais alto que no livro
 - 6 (impressa 10): certa (lista de obras, inteira)
@@ -42,13 +42,13 @@ Olhadas 223 de 223, cada uma ao lado do original.
 - 15 (impressa 19): certa
 - 16 (impressa 20): certa (página curta com nota de rodapé longa)
 - 17 (impressa 21): ERRO 1: página curta, texto 14 mm mais baixo que nas outras
-- 18 (impressa 22): em branco no livro; ERRO: folha menor que as outras (123 x 180 mm)
+- 18 (impressa 22): em branco no livro; ERRO 5: folha menor que as outras (123 x 180 mm)
 - 19 (impressa 23): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 20 (impressa 24): certa
 - 21 (impressa 25): certa
 - 22 (impressa 26): certa (nota de rodapé)
 - 23 (impressa 27): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
-- 24 (impressa 28): em branco no livro; ERRO: folha menor que as outras (123 x 180 mm)
+- 24 (impressa 28): em branco no livro; ERRO 5: folha menor que as outras (123 x 180 mm)
 - 25 (impressa 29): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 26 (impressa 30): certa
 - 27 (impressa 31): certa
@@ -120,8 +120,8 @@ Olhadas 223 de 223, cada uma ao lado do original.
 - 93 (impressa 97): certa
 - 94 (impressa 98): certa
 - 95 (impressa 99): ERRO 2: abertura, texto 14 mm mais alto que no livro
-- 96 (impressa 100): carimbo da biblioteca por cima do começo das quatro últimas linhas: é do scan; ERRO: por causa dele a página inteira subiu 14 mm
-- 97 (impressa 101): certa (texto uns 5 mm mais para fora; ver o lado do texto)
+- 96 (impressa 100): carimbo da biblioteca por cima do começo das quatro últimas linhas: é do scan; ERRO 4: por causa dele a página inteira subiu 14 mm
+- 97 (impressa 101): ERRO 3: folha dividida fora da dobra; texto 5 mm mais longe da dobra
 - 98 (impressa 102): certa
 - 99 (impressa 103): ERRO 1: página curta, texto 16 mm mais baixo que nas outras; pontinhos do scan no branco do pé
 - 100 (impressa 104): ERRO 2: abertura, texto 15 mm mais alto que no livro
@@ -133,14 +133,14 @@ Olhadas 223 de 223, cada uma ao lado do original.
 - 106 (impressa 110): certa
 - 107 (impressa 111): certa
 - 108 (impressa 112): certa
-- 109 (impressa 113): certa (texto uns 5 mm mais para fora; ver o lado do texto)
+- 109 (impressa 113): ERRO 3: folha dividida fora da dobra; texto 5 a 6 mm mais longe da dobra
 - 110 (impressa 114): certa
 - 111 (impressa 115): certa
 - 112 (impressa 116): certa
 - 113 (impressa 117): certa
 - 114 (impressa 118): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
 - 115 (impressa 119): ERRO 2: abertura, texto 15 mm mais alto que no livro
-- 116 (impressa 120): certa (texto uns 6 mm mais para fora; ver o lado do texto)
+- 116 (impressa 120): ERRO 3: folha dividida fora da dobra; texto 6 mm mais longe da dobra
 - 117 (impressa 121): certa
 - 118 (impressa 122): certa
 - 119 (impressa 123): certa
@@ -170,7 +170,7 @@ Olhadas 223 de 223, cada uma ao lado do original.
 - 143 (impressa 147): certa
 - 144 (impressa 148): certa
 - 145 (impressa 149): certa
-- 146 (impressa 150): ERRO 1: página curta, texto 2 mm mais baixo que nas outras; página curta, texto só 3 mm mais baixo (uma pinta do scan no pé segurou a altura); certa
+- 146 (impressa 150): página curta, texto só 3 mm mais baixo (uma pinta do scan no pé segurou a altura); certa
 - 147 (impressa 151): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 148 (impressa 152): certa
 - 149 (impressa 153): ERRO 2: abertura, texto 15 mm mais alto que no livro
@@ -222,7 +222,7 @@ Olhadas 223 de 223, cada uma ao lado do original.
 - 195 (impressa 199): certa
 - 196 (impressa 200): certa
 - 197 (impressa 201): certa
-- 198 (impressa 202): ERRO 1: página curta, texto 4 mm mais baixo que nas outras; página curta, texto só 4 mm mais baixo (termina perto do pé); certa
+- 198 (impressa 202): página curta, texto só 4 mm mais baixo (termina perto do pé); certa
 - 199 (impressa 203): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 200 (impressa 204): certa; as linhas têm um degrau no meio (a folha estava dobrada ou rasgada): é do scan
 - 201 (impressa 205): certa
