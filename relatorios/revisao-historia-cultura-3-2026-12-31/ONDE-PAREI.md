@@ -12,7 +12,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-EM ANDAMENTO. Olhadas as páginas 1 a 50 (o que vi está em `programas/anotacoes.py`).
+EM ANDAMENTO. Olhadas as páginas 1 a 150 (o que vi está em `programas/anotacoes.py`).
 
 ## Plano (copiado da ordem)
 
