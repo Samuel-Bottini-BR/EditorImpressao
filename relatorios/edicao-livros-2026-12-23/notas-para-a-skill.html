@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notas para a skill de editar livros — versão 4 (proposta)</title>
+<title>Notas para a skill de editar livros — versão 5 (proposta)</title>
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -62,7 +62,10 @@ hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
 </style>
 </head>
 <body>
-<h1>Notas para a skill de editar livros — versão 4 (proposta)</h1>
+<h1>Notas para a skill de editar livros — versão 5 (proposta)</h1>
+<p>Versão 5 (31/12, continuações 3 e 4): as seções 18 a 27, no fim, com o que se aprendeu nos 15 livros do Mário feitos de 26 a 31/12 e
+nos dois grupos novos (o latim com página de tamanho certo e a foto em tons de cinza). As seções 1 a 17 são as de antes; onde a
+versão 5 muda uma delas, está dito.</p>
 <p>Versão 4 (24/12, continuação): as seções 10 a 16, no fim, com o que a continuação aprendeu em 5 livros do Mário (A sabedoria do ser e do nada I e II; Análise de temas sociais II e III; Curso de oratória e retórica) e no começo do Dicionário de pedagogia. O resto é a versão 3.</p>
 <p>Terceira rodada, 23/12/2026. <strong>Só proposta:</strong> nada foi mexido em <code>.claude/</code>; a gerente confere e o Samuel vê antes de
 entrar na skill. Parte da versão 1 (21/12), do diário da segunda rodada (22/12) e da skill "editar-livros" versão 1
@@ -244,6 +247,119 @@ logo depois da tela "Ficou pronto!" levou uns 7 minutos uma vez (a conferir).</p
 <li><strong>Onde o fio fica, o texto da página pode subir de 1 a 1,6 cm</strong> (o corte se apoia no fio).</li>
 <li>Anotar no registro de cada livro, se acontecer. Livro já pronto não se refaz: fica para o Samuel decidir.</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 07:49</p>
+<h2>18. Como escolher o corte (muda a seção 10: comece pelo "seguindo o conteúdo")</h2>
+<table>
+<thead>
+<tr>
+<th>livro</th>
+<th>de sempre: páginas com risco ou perda</th>
+<th>sem corte</th>
+<th>seguindo o conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 livros do Mário, xerox (Noologia a Métodos III)</td>
+<td>risco preto em 67 a 169</td>
+<td>119 a 193</td>
+<td>0 a 52</td>
+</tr>
+<tr>
+<td>Filosofia e cosmovisão (150 pontos)</td>
+<td>203</td>
+<td>233</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Opera parva (latim, página de tamanho certo)</td>
+<td>comeu o número impresso em 43 páginas</td>
+<td>nada perdido, linhas na beirada</td>
+<td>nada perdido</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>"Seguindo o conteúdo" venceu em todos os livros desde 24/12. Os três continuam sendo testados, porque nas Obres vol. 3 ele perdeu
+  (seção 1). Faça-o <strong>por último</strong>, para o projeto guardado ser o do PDF escolhido (seção 10).</li>
+<li><strong>Onde ele erra:</strong> linha curta e sozinha perto da beirada ("TEMA I" no Psicologia, "Todos os direitos reservados" no Homem perante o
+  infinito), número de caderno no pé (Noologia). Só a medida de perdas pegou; o aviso do programa apontou só o do Psicologia (diário).</li>
+</ul>
+<h2>19. Poucas páginas mandam no tamanho do livro inteiro</h2>
+<p>No "seguindo o conteúdo" a folha de todas as páginas cresce até o maior conteúdo. <strong>Antes de acertar página por página, veja quais mandam</strong>
+(<code>q_tamanhos.py</code>) e acerte só essas:
+- no Problema social, acertar 40 fez sumir os riscos de outras 100; no Tratado de economia I bastaram 3 páginas (diário);
+- a página cortada à mão sai da conta do corte, mas conta para o tamanho final: o carimbo da p. 97 dos Métodos III aumentou a folha do
+  livro inteiro (diário). Carimbo e escrita da biblioteca decidem o tamanho: olhe-os primeiro.</p>
+<h2>20. Corte à mão: olhar os alvos antes de arrastar</h2>
+<p>O cálculo do corte justo (<code>calc_justo.py</code>) não vê letra fraca nem linha sozinha. Casos: comeu o fim de 20 linhas na p. 139 das Práticas;
+ia comer a última linha da 136 das Páginas várias, a nota do pé da 74 e o "VII" da 109 da Cosmovisão (vistos no desenho, antes de
+arrastar). Abra o desenho dos alvos <strong>sempre</strong>; depois rode <code>letra_cortada.py</code> e <code>cortadas_a_mao.py</code>.</p>
+<h2>21. O Automático: o que ele muda sem avisar</h2>
+<ul>
+<li><strong>Rode sempre a receita inteira</strong> (seção 11). Repeti o erro na Opera parva: só com "Limpar" marcado, as "Margens iguais" se desligaram.</li>
+<li><strong>A metade tirada volta sozinha</strong> quando a esquerda da mesma folha fica no livro (Sociologia, Métodos I, Cosmovisão): tire de novo
+  depois do último Automático e confira o número de páginas do PDF. Defeito do programa.</li>
+<li><strong>"Dividir" não se liga em livro de uma página por folha.</strong> Na Opera parva deixou o aviso "Não parece dupla" em 202 páginas, que continuou
+  mesmo depois de rodar o Automático de novo sem ele; os 34 avisos que valiam se perderam no meio. Defeito do programa.</li>
+<li><strong>"Páginas mexidas à mão: pular?"</strong> Com "Pular", a folha dividida à mão fica sem corte: corte-a à mão (Sociologia, Cosmovisão).</li>
+<li><strong>O filtro da janela do Automático começa em Preto e branco</strong>, mesmo no livro em que se escolheu "tirar o fundo": confira antes de rodar
+  (Opera parva).</li>
+</ul>
+<h2>22. Comparar o filtro no pedaço mais fraco da página</h2>
+<p>Na página 11 da Opera parva comparei os filtros no alto, onde a letra é firme, e o Preto e branco pareceu bom; no meio ele apagava umas 20
+palavras. <strong>Procure antes o pedaço de letra mais fraca e compare ali.</strong> Se todo filtro apaga, a página fica em "Original": o papel
+amarelado é melhor que letra perdida (D-1181).</p>
+<h2>23. Livro de fundo separado (tipo A): as páginas que a receita não serve</h2>
+<ul>
+<li><strong>Gravura:</strong> o "tirar o fundo" leva embora o sombreado. Na página da gravura: menu Filtro, "Desfazer o tirar o fundo", só nela, e o filtro
+  "Melhorar" (Opera parva, p. 8). <code>pedidos/q_desfazer_fundo.py</code>.</li>
+<li><strong>Página que o programa deixa como veio</strong> (letra clara que só existe no fundo): não há aviso no "Para revisar"; só a cor do papel mostra
+  (<code>conferir_pdf.py</code>). Opera parva, 11 e 139. Quando a D-1123 for construída, essas páginas vão perder letra e terão de ser devolvidas
+  à mão: olhe todas.</li>
+</ul>
+<h2>24. Medir os pontos antes de gravar (D-1181)</h2>
+<p><code>pontos.py</code> compara, página por página, os pontos por polegada da imagem do livro com os do PDF. <strong>Se o PDF tem menos, não se grava.</strong> O
+programa grava tudo a 300: livro de até 300 (os xerox do Mário) não perde nada; a Opera parva, de 400, perde em todas as páginas. Meça
+<strong>antes de editar</strong>: se a imagem do livro tem mais de 300, o livro espera o conserto (D-1189) ou a resposta do Samuel. E o print de perto tem de ser
+desenhado com mais pontos que o original (<code>dpi_perto</code>), senão o próprio print esconde a perda.</p>
+<h2>25. Os erros da lista de livros</h2>
+<ul>
+<li>"Comum" não quer dizer igual: o Dicionário de pedagogia estava como xerox comum e é foto em tons de cinza com fotografias (seções 16 e 27).</li>
+<li>O arquivo pode ter caderno trocado (Métodos II: faltam as p. 81 a 96), folha fotografada duas vezes (Métodos I e III, Simbólica, Páginas
+  várias) ou comentários de um leitor (Psicologia): olhe o livro inteiro antes.</li>
+<li>Página repetida pelo número nem sempre é repetida: na Opera parva os números 19 a 22 saem duas vezes, erro da gráfica, e o texto
+  continua. Leia a palavra de chamada no pé.</li>
+</ul>
+<h2>26. Dois agentes editando ao mesmo tempo</h2>
+<ul>
+<li>Cada um com a sua pasta de dados (<code>dados\</code>, <code>dados-2\</code>); o programa é o mesmo, só de abrir. Provado em 30/12: nada de um aparece no outro.</li>
+<li><strong>Nenhum caminho escrito à mão:</strong> tudo vem do <code>lugares.py</code>. Um roteiro meu lia o projeto do outro agente por isso.</li>
+<li><strong>Nunca dois PDFs com o mesmo nome ao mesmo tempo:</strong> o programa monta o PDF na pasta temporária do Windows com o nome do arquivo.</li>
+<li><strong>Só começar o Automático ou um PDF com 3 GB livres</strong> e olhar o <code>erros.log</code> depois: com pouca memória uma ferramenta pode falhar numa
+  página sem aviso na tela (recado da gerente, 30/12; o <code>rodar.py</code> faz isso sozinho).</li>
+</ul>
+<h2>27. Foto do livro em tons de cinza com fotografias (primeiro livro: Dicionário de pedagogia, vol. I; ESPERA a resposta do Samuel)</h2>
+<p>O que a receita dos xerox não serviu:</p>
+<ol>
+<li><strong>Texto:</strong> Preto e branco, como nos xerox. O Melhorar e o Mágico pro comem o traço fino no pedaço escuro da foto.</li>
+<li><strong>Pedaço borrado perto da lombada:</strong> o Preto e branco de fábrica quebra a letra. <strong>As medidas de perda não pegam.</strong> Rode <code>borrados.py</code> no
+   PDF (8 segundos) e compare com o original as páginas acima de 0,15. Acerto, só nessas páginas: "Força do preto" 85 ou 100 e "Limpar a
+   sujeira: Limpeza cuidadosa (média)". A letra volta a se ler, mais grossa. Compare 50, 75, 85 e 100 com <code>q_forca.py</code> e use a menor que junta
+   a letra; nunca no livro todo.</li>
+<li><strong>Fotografia:</strong> Preto e branco com duas caixinhas só na página: "Gravuras em tons de cinza" e "Esta página tem foto". Não use o Melhorar
+   (lava as partes claras) nem a etapa "Gravuras" do Automático como vem de fábrica (vira pontos pretos e toma sombra de texto por gravura).</li>
+<li><strong>Contorno da foto:</strong> é um retângulo reto. Olhe os quatro lados de cada foto a 140 pontos ou mais; se uma tira virou manchas, puxe o lado
+   (<code>q_contorno.py</code>). Legenda em itálico falhada: força 85 só naquela página.</li>
+<li><strong>Endireitar:</strong> confira as páginas só de foto. Ele entortou 3,25 graus um retrato reto, sem aviso. Endireitar &gt; "deixar como veio", e
+   feche e abra o livro antes de cortar essa página.</li>
+<li><strong>Número no pé:</strong> "seguindo o conteúdo" comeu o número de 2 páginas curtas. Use <code>pe_das_paginas.py</code>, que põe lado a lado o pé de todas as
+   páginas. O <code>calc_justo.py</code> não serve em página de foto e pode deixar o número de fora.</li>
+<li><strong>"Qualidade baixa" em 258 de 260 páginas:</strong> é a foto de 200 pontos. O PDF sai a 300, então não perde pontos.</li>
+<li>Mosaico pequeno (45 pontos) engana: por ele escrevi que o programa achava 2 das 8 fotos, e ele acha as 8.</li>
+<li>Quando <code>perdas.py</code> dá falso alarme, use <code>pares.py</code>: a página inteira do livro em cima e a do PDF embaixo.</li>
+</ol>
+<p><strong>Para os livros já gravados de foto (não de xerox):</strong> <code>borrados.py</code> ainda não foi rodado neles. Na Filosofia e cosmovisão rodei: a letra
+falhada já vem assim do xerox.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 06:13</p>
 </body>
 </html>

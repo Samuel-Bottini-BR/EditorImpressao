@@ -484,6 +484,515 @@ conferi que nada foi gravado em <code>Documentos\Editor de Impressao</code>. O <
   e com scan em tons</strong> — grupo novo, pela ordem para no primeiro: não tirei nem deixei em branco nada, não processei. O
   projeto fica na pasta de dados (<code>saida_edicao3b/dados</code>, livro MFS-018), com o Automático feito.</li>
 </ul>
-<p class="rodape">Editor de Impressão &middot; gerado em 24/12/2026 às 07:31</p>
+<h2>24/12 — continuação 2 (agente novo, ordem <code>ORDEM-continuacao2.md</code>, "pode" D-1161)</h2>
+<p>Cópia <code>edicao-livros-3-continuacao2</code>, pasta de rascunho <code>saida_edicao3b/</code> desta cópia (pasta de dados separada). Programas
+novos: <code>folhas_repetidas.py</code> (compara cada folha do original com as duas seguintes pela correlação de fase do OpenCV;
+aferido no Aristóteles: achou exatamente as 4 folhas do revisor, 0,85 a 0,96, contra 0,16 do par diferente mais alto),
+<code>ver_folhas.py</code> (os pares apontados lado a lado, com um pedaço de perto), <code>fio.py</code> (o fio da lombada em todas as páginas:
+tinta cinza, mais escura que 170, de 1,5 cm ou mais em pé nos 12% da beirada; no Aristóteles gravado: 42 páginas com fio,
+12 no "fio tirado à mão"), <code>comparar_variantes.py</code> (os três jeitos numa tabela: páginas, tamanhos, papel cinza, risco
+preto, fio). <code>numeros_mosaico.py</code> ganhou o modo "cantos" (só os dois cantos da linha do cabeçalho, até 25% da altura:
+com as Margens iguais o cabeçalho desce a ~15% e o modo "alto" não o achava; e a <code>numeracao.py</code>, que lê os 10% de cima,
+leu 0 números pelo mesmo motivo). <code>copiar_livro.py --nome=</code> (a cópia com o nome do livro, não o código da planilha).</p>
+<p><strong>08h24 — abrir o primeiro livro levou ~7 minutos</strong> (o pedido esperou 400 s e o livro ainda não estava aberto; o
+Automático rodou logo depois). Foi pela janela de arquivo, com o programa recém-aberto e a pasta de dados vazia (o agente
+anterior viu o mesmo depois da tela "Ficou pronto!"). A conferir; sem print (a janela estava na espera).</p>
+<p><strong>Incidente meu (08h37), fora do projeto:</strong> a pasta <code>saida_edicao3b/pdfs</code> desta cópia ainda não existia; a janela de pasta
+do programa ficou na pasta de fábrica e os dois PDFs de teste da Filosofia da crise (corte de sempre e sem corte) foram
+gravados em <code>C:\Users\fotog\Documents\Editor de Impressao\</code> (<code>crise-sempre.pdf</code>, 13,6 MB, e <code>crise-semcorte.pdf</code>, 13,6
+MB). <strong>Não apaguei</strong> (regra: fora do projeto nada se apaga): copiei para a pasta de rascunho e aviso a gerente. Consertei os
+meus programas: o <code>rodar.py</code> cria a pasta antes, e o <code>p31_confirmar.py</code> só clica "Processar" se o destino for a pasta de
+rascunho.</p>
+<p><strong>Folhas fotografadas duas vezes</strong> (todos os 16 livros "D comum" que faltam, conferidos antes de editar, cada par aberto
+em <code>ver_folhas.py</code>): Métodos lógicos I (folhas 30-31, 66-67, 118-119, 126-127), II (61-62, 80-81), III (6-7, 22-23, 49-50,
+58-59, 64-65, 105-106), Páginas várias (117-118, a última folha), Tratado de simbólica (72-73, a p. 147 duas vezes; deu só
+0,42, por isso o limiar baixou para 0,3). Todas conferidas: a mesma folha, às vezes com a segunda foto mais limpa (a primeira
+com a ponta dobrada ou a sombra). Nos outros 10 livros, nenhum par acima de 0,24.</p>
+<h3>Filosofia da crise (MFS-031 = MFS-032 = MFS-033), D comum, 125 folhas, 212 pontos</h3>
+<ul>
+<li><strong>Olhei antes</strong> (<code>contato/crise-olhar.png</code>): folha 1 à direita a folha de rosto (Logos), folha 2 o verso com as edições
+  e "Obras do autor", folha 3 o índice; xerox com a sombra da lombada forte em quase toda folha; termina na p. 253 (folha
+  125). Volume único. Nenhuma folha repetida.</li>
+<li><strong>Automático</strong> (Dividir o do ScanTailor, Endireitar, Cortar, Preto e branco, Margens iguais; corte de sempre primeiro): 76
+  s, 250 páginas. "Para revisar": 27 em branco, 22 "contas do endireitar discordam", 24 "inclinação diferente". Mosaico
+  (<code>conf/crise-crise-inicio.png</code>): <strong>tirei</strong> a p. 1 (metade em branco da folha 1); <strong>deixei em branco</strong> as outras 26 (vazias,
+  só com a sombra).</li>
+<li><strong>Os três jeitos de cortar</strong> (249 páginas em todos): corte de sempre, risco preto em 123 páginas e fio em 196; sem corte,
+  179 e 215; <strong>seguindo o conteúdo, 0 e 0</strong>, 233 páginas de 15,6 × 22,6 cm e as 16 deixadas em branco menores (13,6 × 19,4,
+  o defeito já anotado). <strong>Escolhido: seguindo o conteúdo.</strong> Mosaicos da janela "Antes de processar" abertos nos três (o do
+  conteúdo cresceu duas vezes, +1 página cada: p. 56 e 207, abertas).</li>
+<li><code>perdas.py</code>: "linha perdida" em 3 páginas (35, 81, 219) e "lugar não achado" em 10 (as aberturas de capítulo, só um
+  título): abertas em pares (<code>conf/crise-pares.png</code>): <strong>todas inteiras</strong>.</li>
+<li><strong>Numeração</strong> (<code>conf/crise-num-01..03.png</code>, modo "cantos"): impresso = página do PDF + 4, da 12 à 253, sem falta nem
+  repetição.</li>
+<li><strong>Lado a lado</strong> (<code>prints/legibilidade-filosofia-da-crise-1.png</code> cabeçalho e número; <code>-2.png</code> folha de rosto): <strong>nada
+  perdido</strong>; a folha de rosto guarda um risco tracejado fino que já está no xerox.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Filosofia da crise\Filosofia da crise.pdf</code> (249 páginas), 3 linhas no registro e
+  nas colunas.</li>
+</ul>
+<h3>Noologia geral (MFS-052 = MFS-053) — PARADO só aberto (ordem da gerente, D-1165, 09h00)</h3>
+<ul>
+<li><strong>Olhei antes</strong> (<code>contato/noologia-olhar.png</code>): folha 1 à direita o título "Noologia geral"; folha 2 a lista de obras e o
+  índice; xerox de 212 pontos; nenhuma folha repetida.</li>
+<li><strong>08h52 — abri</strong> (de novo ~7 minutos, vindo da tela "Ficou pronto!" da Filosofia da crise). Chegou a ordem de parar:
+  parei o meu comando antes do Automático, esperei o livro terminar de abrir e fechei o programa pelo fechar da própria
+  janela; o piloto terminou sozinho. Nada processado, nada gravado em <code>D:\Livros para imprimir</code>.</li>
+</ul>
+<h2>26/12 — continuação 3 (agente novo, ordem <code>ORDEM-continuacao3.md</code>, "pode" D-1173)</h2>
+<h3>Item 1 — o piloto no jeito novo</h3>
+<ul>
+<li><strong>Um lugar só para os três caminhos:</strong> <code>programas/lugares.py</code> (a cópia única do programa, a pasta fixa, o rascunho); os 56
+  programas e pedidos que escreviam o caminho passaram a importar dele. O <code>piloto.py</code> diz ao abrir de onde veio o programa e
+  onde estão os dados: <code>programa: ...\worktrees\edicao-dos-livros\ui\janela_principal.py</code>; <code>dados: ...\projetos-dos-livros\
+  dados\EditorImpressao</code>.</li>
+<li><strong>Os livros que faltam</strong> (17 arquivos) copiados para <code>livros\</code> da pasta fixa e conferidos pela impressão digital.</li>
+<li><strong>A prova, com a Filosofia da crise</strong> (a mesma sequência do agente anterior): aberta, Automático com o corte de sempre, p. 1
+  tirada, 26 em branco, Automático "seguindo o conteúdo", os mosaicos da janela "Antes de processar" abertos (29 páginas e
+  depois 5 novas), PDF em <code>pdfs\crise-conteudo.pdf</code>. <strong>249 páginas nos dois, nenhuma diferente, ponto por ponto</strong>
+  (<code>comparar_pdfs.py</code>). Por isso não parei.</li>
+<li><strong>Nada mudou fora do lugar</strong> (<code>nada_mudou.py</code>, tamanho e hora de cada arquivo, antes e depois): cópia única, 2075 arquivos, 0
+  mudanças; pasta de dados do Samuel, 53 arquivos, 0 mudanças. Foi assim porque a trava não deixa rodar o <code>git status</code> da
+  cópia única daqui; a gerente pode rodar.</li>
+<li><strong>"7 minutos para abrir um livro" NÃO é defeito do programa: era meu piloto</strong> (corrige a observação de 24/12). O pedido que
+  escolhe o arquivo ficava esperando o livro abrir por cima da janela de arquivo, e a janela não podia fechar enquanto ele
+  esperava. Separei em dois pedidos (<code>a02_arquivo.py</code> só clica; <code>a05_esperar_livro.py</code> espera).</li>
+<li><strong>Programas novos:</strong> <code>conferir_livro.py</code> (mede todas as páginas do PDF: tamanho, cor do papel, sombra em pé e deitada com o
+  lado e os cm, altura do texto dos pares contra o scan, tinta perdida; e grava o PDF inteiro em pares para olhar),
+  <code>comparar_pdfs.py</code>, <code>nada_mudou.py</code>, <code>pedidos/q_inserir.py</code> (página em branco pelo botão direito da miniatura).</li>
+</ul>
+<h3>Item 2 — Noologia geral (MFS-052 = MFS-053), D comum, 112 folhas, 212 pontos</h3>
+<ul>
+<li><strong>Olhei antes</strong> (<code>noologia-olhar.png</code>, da continuação 2): folha 1 à direita só o título; folha 2 à esquerda já o meio da
+  lista de obras (p. 8), à direita o índice (p. 9). <strong>Faltam no scan as páginas 6 e 7.</strong> Termina na folha 112 à esquerda.</li>
+<li><strong>Automático</strong> com o corte de sempre: 71 s, 224 páginas. Abri as 25 páginas que pediam decisão (<code>conf/noologia-decidir.png</code>).</li>
+<li><strong>Defeito do programa — a linha de dividir no meio do título</strong> (folha 65): o Dividir do ScanTailor pôs a linha em 0,725 da
+  largura (nas vizinhas, 0,49), entre "TEMAS" e "NOOLÓGICOS"; a folha é quase toda branca e sem sombra na dobra. O programa
+  avisou ("Não tenho certeza de onde cortar. Confira a linha."). Print:
+  <code>prints/noologia-folha65-linha-no-meio-do-titulo.png</code>. Cliques: Automático (Dividir, o do ScanTailor) &gt; folha 65 &gt;
+  ferramenta Dividir &gt; "Duas lado a lado". <strong>Acertei à mão</strong> arrastando a linha para o meio (0,5); o título voltou inteiro.</li>
+<li><strong>O Automático seguinte pergunta das páginas mexidas à mão</strong> ("2 páginas foram mexidas à mão nas etapas que vão rodar.
+  Pular essas páginas?"): respondi "Pular as 2", para a linha ficar onde pus. O meu pedido esperou 4 minutos por essa caixa;
+  agora o <code>b02_rodar.py</code> responde "Pular as N" e escreve que respondeu.</li>
+<li><strong>Tirei</strong> a p. 1 (metade em branco); <strong>deixei em branco</strong> 16 (9, 11, 21, 55, 65, 85, 87, 97, 129, 131, 139, 185, 203, 205,
+  215, 224), todas vazias, só com a sombra.</li>
+<li><strong>Os três jeitos de cortar</strong> (223 páginas em todos): de sempre, risco preto em 67 páginas e fio em 145; sem corte, 119 e
+  163; <strong>seguindo o conteúdo, 0</strong> (as marcas da p. 60 são os fios do quadro). <strong>Escolhido: seguindo o conteúdo.</strong></li>
+<li><strong>Olhei as 223 páginas em pares</strong> (<code>conf/noologia-conteudo/folha-01..06.png</code>): nenhuma sombra, nenhum cabeçalho faltando. A
+  "linha perdida" da p. 95 é falso alarme (o texto termina inteiro em "ponentes."). 11 em branco menores (13,0 × 19,3 cm).</li>
+<li><strong>Efeito do corte seguindo o conteúdo:</strong> em 3 páginas (121, 137, 201) sumiu o numerinho do caderno no pé (9, 10, 14), a
+  marca do encadernador; nas outras ficou. É o mesmo defeito já anotado da linha solta perto da beirada. Não acertei à mão:
+  não é o número da página nem texto do livro.</li>
+<li><strong>Numeração</strong> (<code>conf/noologia-num-01..02.png</code>): impresso = PDF + 6 até a 83 (89) e + 8 da 88 (96) em diante, até 222 (230).
+  <strong>As páginas 90 e 91 não estão no scan</strong> (entre as folhas 42 e 43). O texto da 89 termina no fim do Tema I.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-noologia-1.png</code> (cabeçalho e esquema) e <code>-2.png</code> (quadro deitado): <strong>nada perdido</strong>.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Noologia geral\Noologia geral.pdf</code> (223 páginas), 2 linhas no registro e nas colunas.</li>
+<li><strong>Erro meu no registro:</strong> nas duas linhas escrevi que o corte de sempre (o jeito que NÃO usei) deixou "o cabeçalho cortado na
+  p. 221". Tirei isso de uma miniatura; ao abrir o PDF do corte de sempre de perto, o cabeçalho está inteiro. O livro gravado
+  não muda. Não reescrevi o registro (ali só se acrescenta); a gerente decide se corrige a frase. Lição: conferir no PDF, de
+  perto, antes de escrever no registro.</li>
+</ul>
+<h3>Item 3 — O problema social (MFS-055 = MFS-060), D comum, 111 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> a folha 1 à esquerda <strong>tem conteúdo</strong> (a lista da coleção), por isso não se tira: <strong>pus uma página em branco na
+  frente</strong> (botão direito na miniatura), para a folha de rosto continuar do lado da frente. Volume IX da coleção; 2ª edição, 1964.</li>
+<li><strong>Automático</strong> com o corte de sempre; em branco 26, 130, 156, 190, 196; nada tirado.</li>
+<li><strong>Os três jeitos de cortar:</strong> de sempre, risco preto em 153 páginas; sem corte, 185; seguindo o conteúdo, 52 (e a medida nova,
+  que pega o risco falhado, achou mais de 100). Duas páginas (131 e 197) ficaram maiores que todas: o corte seguindo o conteúdo
+  deixou a borda inteira do scan nelas.</li>
+<li><strong>O que aprendi (vale para todos os livros de duas páginas):</strong> acertei à mão 40 páginas com a borda <strong>deitada</strong> no alto
+  (ferramenta Cortar, as quatro alças, justo no texto) e, ao processar de novo, <strong>sumiram também os riscos em pé das outras 100
+  páginas</strong>, que eu não tinha tocado. A causa, lida no programa (<code>core/corte_pelo_conteudo.py</code>): no "seguindo o conteúdo" o corte
+  de <strong>cada</strong> página cresce até o tamanho do <strong>maior</strong> conteúdo do livro. Bastam poucas páginas em que a caixa pegou a borda do
+  scan (ou um pontinho no alto) para o corte de todas crescer e a sombra voltar nelas. Acertando as poucas, a sombra some do
+  livro todo. <strong>É efeito de uma escolha</strong> (é assim que o ScanTailor faz), não defeito novo.</li>
+<li><strong>Tempo:</strong> as 40 páginas levaram 9 minutos de máquina.</li>
+<li><strong>Olhei as 223 páginas em pares</strong> (<code>conf/problema-social-conteudo2/folha-01..06.png</code>) e abri de perto, ao lado do original, as 21
+  apontadas pela medida de perdas: <strong>nada perdido</strong>. Numeração: impresso = PDF + 4 em todas.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-problema-social-1.png</code> e <code>-2.png</code>: nada perdido.</li>
+<li><strong>Programas:</strong> <code>calc_justo.py</code> agora trata a borda deitada e a borda em L; <code>ver_alvos.py</code> desenha onde vai cortar, para eu olhar
+  antes; <code>rodar.py justo</code> e <code>rodar.py arrastar</code>; <code>lista_de_riscos.py</code>; <code>fechar.sh</code>.</li>
+</ul>
+<h3>Item 3 — O homem perante o infinito (MFS-057), D comum, 125 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> folha 1 à esquerda vazia (tirada); folha de rosto à direita; 3ª edição, janeiro de 1960; volume único; vai da p. 5 à
+  253 impressa. As páginas 1 a 4 não estão no scan. Em branco: 16, 116, 130, 174, 198. Filtro comparado de perto na p. 41: Preto e branco.</li>
+<li><strong>Os três jeitos de cortar</strong> (249 páginas em todos): de sempre, risco preto em 118 páginas; sem corte, 165; <strong>seguindo o conteúdo, 1</strong>
+  (a folha de rosto: dois riscos do xerox colados ao nome do autor; ficam). <strong>Escolhido: seguindo o conteúdo.</strong></li>
+<li><strong>Defeito do programa (já conhecido):</strong> o corte seguindo o conteúdo <strong>apagou a linha "Todos os direitos reservados"</strong> do pé da p. 2,
+  sem aviso que a apontasse. Só a medida de perdas pegou. Print: <code>prints/defeito-homem-infinito-linha-do-pe.png</code> (abrir o livro,
+  Automático com "Cortar seguindo o conteúdo", processar, p. 2). Acertada à mão: a linha voltou.</li>
+<li><strong>Efeito de uma escolha:</strong> 28 páginas curtas (fim de capítulo) saíam com o cabeçalho <strong>1 a 2 cm mais baixo</strong> que o da página de
+  frente (<code>prints/altura-homem-infinito-p8-9.png</code>). A causa, lida em <code>core/margens_scantailor.py</code>: nas "Margens iguais", "onde
+  estava na página", a página de corte mais baixo recebe o branco que falta em cima e embaixo, na proporção do scan. É a conta do
+  ScanTailor. <strong>Conserto à mão:</strong> o corte dessas páginas vai do cabeçalho até o pé da área útil da página de frente (com o branco
+  junto). Precisei de três tentativas: justo no texto (sobrava 1 cm), até o pé do texto da de frente (meio cm), até o pé da área
+  útil (0). Agora <code>nivelar_alvos.py</code> faz essa conta e o <code>rodar.py justo</code> chama sozinho.</li>
+<li><strong>Medida:</strong> pares fora de altura, de 28 para 3 (dois de 2 mm e a p. 215, torcida no próprio xerox).</li>
+<li><strong>Olhei as 249 páginas em pares</strong> (<code>conf/homem-infinito-conteudo4/folha-01..07.png</code>) e as 26 da janela "Antes de processar": nada
+  perdido. Numeração: impresso = PDF + 4 em todas.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-homem-infinito-1.png</code> a <code>-3.png</code>: nada perdido. O <code>legibilidade.py</code> mostrava trechos
+  diferentes no "de perto" (nota 0,10); agora acha o lugar pela página inteira.</li>
+<li><strong>Nos dois livros já gravados, medido depois:</strong> Noologia geral, nenhum par fora de altura; O problema social, 3 páginas (5, 6 e 25) com
+  5 a 7 mm. Não regravei: arquivo pronto no destino não se substitui.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\O homem perante o infinito\</code> (249 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Práticas de oratória (MFS-068), D comum, 115 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> volume único; 3ª edição, fevereiro de 1961 (1ª em agosto de 1957, 2ª em outubro de 1959). Completo no scan, da
+  meia folha de rosto (p. 3 impressa) às "Livros aconselháveis" (p. 230) e ao colofão. Tirada a metade vazia da folha 1; em branco
+  3, 9, 13, 61, 103, 135 e 147. Filtro comparado de perto na p. 40: Preto e branco.</li>
+<li><strong>Os três jeitos de cortar</strong> (229 páginas em todos): de sempre, risco preto em 112 páginas; sem corte, 173; seguindo o conteúdo, 22.
+  <strong>Escolhido: seguindo o conteúdo</strong>, e 42 páginas acertadas à mão (sombra da borda e páginas curtas fora do lugar).</li>
+<li><strong>O que aprendi:</strong> pôr à mão também a página que manda no tamanho do livro (a p. 99, por causa do carimbo no pé) encolheu o
+  livro todo e deixou o cabeçalho a 7 mm da borda. Voltei essa página ao automático: 17 mm em cima, 23 mm no pé.</li>
+<li><strong>Erro meu, achado antes de gravar:</strong> na p. 139 (141 impressa) o corte à mão <strong>comeu o fim de 20 linhas</strong> ("tribuní-" sem o hífen,
+  "considerando" sem o "o"). O xerox é falhado, e a minha conta do corte justo não viu a letra fraca. A medida de perdas
+  aceitou (há tinta a 1 mm); quem mostrou foi o print lado a lado. <strong>É erro meu no corte à mão, não do programa.</strong> Fiz
+  <code>letra_cortada.py</code>, que confere o fim de cada linha contra o original, e rodei nos 4 livros já feitos nesta continuação e na
+  Filosofia da crise: nenhuma outra página (a p. 5 do Problema social é falso alarme, o índice; abri).</li>
+<li><strong>Fica como está:</strong> carimbos e riscos da biblioteca nas p. 1, 3, 4 e 99 (na 99 cobrem a palavra "separados." no próprio
+  original); letra falhada no próprio xerox (114, 130, 138, 139 e outras); a p. 220 torcida no xerox.</li>
+<li><strong>Outro erro meu, achado antes de gravar:</strong> ao reabrir o livro para acertar a p. 139, a pasta de alvos do corte à mão era a do livro
+  seguinte, e arrastei na p. 9 o corte da p. 10 do Psicologia. Soltei essa página e refiz. O <code>rodar.py</code> agora guarda de que livro
+  são os alvos, recusa os de outro e guarda uma cópia por livro.</li>
+<li><strong>Skill de edição, versão 3 (chegou durante este livro):</strong> rodei nele os programas dos revisores (<code>programas/revisores/rodar.sh</code>). O que
+  faltou no PDF é só sombra da dobra, marca do vidro do scanner, sujeira e a faixa que tirei; nas 42 cortadas à mão, nenhuma letra saiu;
+  nenhuma página repetida. Sobrava um resto de 2 cm da faixa preta no alto da p. 186: tirei à mão e refiz o PDF. Nas p. 54 e 114 fica um
+  fiozinho de 1 cm.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-praticas-oratoria-1.png</code> a <code>-3.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Práticas de oratória\</code> (229 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Psicologia (MFS-069 = MFS-070), D comum, 143 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> volume III da Enciclopédia de Ciências Filosóficas e Sociais; 2ª edição, abril de 1956 (1ª em agosto de 1953).
+  Completo, da meia folha de rosto à p. 286 (o índice acaba na 285). Tiradas a metade vazia da folha 1 e a da 143; em branco 19, 27,
+  85, 105, 157, 163, 173, 185, 205 e 233. Filtro comparado de perto na p. 144: Preto e branco.</li>
+<li><strong>O PDF de origem tem 3 comentários de um leitor</strong> (bilhete amarelo nas folhas 13 e 18; seta vermelha na 29, em cima do número 58). O
+  programa desenha a página com eles, e viram desenho preto no papel (<code>prints/psicologia-comentarios-do-leitor.png</code>). Não são do
+  livro. Fiz outra cópia de trabalho sem os comentários (<code>programas/tirar_notas.py</code>; as imagens das páginas ficam iguais, byte a
+  byte) e editei essa: <code>livros/psicologia-sem-notas.pdf</code>. O original não mudou. Só este livro, dos 17 copiados, tem comentários.
+  <strong>Ideia para o programa:</strong> avisar quando o PDF traz comentários e perguntar se quer imprimir com eles.</li>
+<li><strong>Os três jeitos de cortar</strong> (285 páginas): de sempre, risco preto em 121; sem corte, 167; <strong>seguindo o conteúdo, nenhum. Escolhido.</strong></li>
+<li><strong>Defeito do programa (já conhecido, outro caso):</strong> o corte seguindo o conteúdo <strong>apagou "TEMA I"</strong> do alto da p. 9 (11 do livro);
+  aqui o aviso "Corte deixou algo de fora" apontou a página. Print: <code>prints/defeito-psicologia-tema-1.png</code>. Acertada à mão.</li>
+<li><strong>Efeito de uma escolha:</strong> 20 páginas curtas saíam até 3,7 cm mais baixas que a de frente; acertadas à mão. Em 12 páginas com o
+  numerinho do caderno no pé (2, 3, 6...) o cabeçalho fica 8 mm mais alto que o da página de frente: tentei acertar à mão, e o livro
+  todo desalinhou; voltei essas ao automático, com o numerinho inteiro.</li>
+</ul>
+<h3>Item 3 — Sociologia fundamental e Ética fundamental (MFS-074 = MFS-075), D comum, 122 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> volume único (as duas obras no mesmo livro, como o índice diz); 2ª edição, novembro de 1959 (1ª em outubro de 1957).
+  Completo, da folha de rosto à p. 246; número impresso = página do PDF + 4. Tiradas a metade vazia da folha 1 e a da 122. Em branco
+  (programa) 11, 13, 33, 45, 51, 57, 63, 105, 115, 117, 139, 153, 155, 175, 177, 217, 233 e 235. Filtro comparado na p. 60: Preto e branco.</li>
+<li><strong>Defeito do programa (o Dividir):</strong> na folha 117, com a página da esquerda em branco, a linha caiu em 68% da folha e cortou o "T" de
+  "TEMAS MORAIS". O programa avisou ("lombada incerta"). Arrastei a linha para o meio na ferramenta Dividir. É o mesmo caso da folha 65
+  da Noologia.</li>
+<li><strong>Defeito novo do programa: a página tirada volta sozinha.</strong> Tirei a p. 244 (metade direita da folha 122) e rodei o Automático outra vez,
+  para experimentar outro jeito de cortar: ela voltou para o livro, sem aviso, e saiu no PDF (<code>prints/defeito-pagina-tirada-volta.png</code>).
+  Só acontece com a metade <strong>direita</strong> quando a esquerda fica no livro. Causa, lida em <code>core/automatico.py</code> (linhas 966 a 968): o passo
+  Dividir do Automático marca de novo a metade direita como "no livro" toda vez que divide a folha, sem olhar se a pessoa a tirou.
+  Cliques: Dividir; "Tirar do livro" na última página; Automático &gt; Rodar; a página aparece de novo. No Psicologia aconteceu igual, e
+  eu tinha tirado de novo sem anotar. <strong>Jeito de contornar:</strong> tirar essa página de novo depois do último Automático.</li>
+<li><strong>Efeito de uma escolha:</strong> o Automático pergunta "2 páginas foram mexidas à mão. Pular?"; com "Pular", a folha que dividi à mão fica <strong>sem
+  corte nenhum</strong>. Cortei a página dela à mão (p. 233 do PDF).</li>
+<li><strong>O texto fica mais para o pé</strong> (37 mm em branco em cima, 19 embaixo), no livro todo: defeito das "Margens iguais" já anotado pelos
+  revisores. Pela regra nova da skill, anotei e não consertei à mão.</li>
+<li><strong>Os três jeitos de cortar</strong> (242 páginas): de sempre, risco preto em 89; sem corte, 156; <strong>seguindo o conteúdo, nenhum. Escolhido</strong>,
+  e 7 páginas à mão (1, 5, 8, 121, 126, 233 e 242 do PDF).</li>
+<li><strong>Erro meu no caminho:</strong> continuei antes de abrir os mosaicos dos avisos; abri logo depois e não havia nada errado. E o conjunto ficou 15
+  minutos parado porque o meu pedido não esperava a caixa "Páginas mexidas à mão" aparecer tarde; consertei o pedido.</li>
+<li><strong>Conferido:</strong> as 242 páginas na folha de contato; nenhuma linha perdida; nenhum fim de linha comido; nenhuma página repetida.
+  <strong>Fica como está:</strong> o título "Ética" cortado no próprio xerox (p. 1), letra falhada em 118, 150, 166 e 210, risquinhos do scan no alto
+  de 120, 121, 126 e 127.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-sociologia-1.png</code> a <code>-3.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Sociologia fundamental e Ética fundamental\</code> (242 páginas), 2 linhas no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Teoria do conhecimento (MFS-076 = MFS-077), D comum, 129 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> volume IV da Enciclopédia de Ciências Filosóficas e Sociais; 3ª edição, agosto de 1958 (1ª em abril de 1954, 2ª em
+  setembro de 1956). Completo, do programa da editora à bibliografia; número impresso = página do PDF + 2. A folha 1 tem texto à
+  esquerda (o programa da editora), então pus uma página em branco no começo, para a folha de rosto ficar do lado da frente. Em
+  branco (PDF) 1, 18, 32, 38, 46, 58, 64, 70, 90, 106, 122, 160, 184, 206, 214, 220, 230, 232 e 258. Filtro comparado na p. 60:
+  Preto e branco.</li>
+<li><strong>Defeito do programa (o Dividir), terceiro livro:</strong> na folha 115, com a página da esquerda em branco, a linha caiu em 76% da folha e
+  cortou "CRITERIOLOGIA" ao meio ("CRITERI" | "OLOGIA"). O programa avisou ("lombada incerta"). Arrastei a linha para o meio.
+  Cliques: Automático com "Dividir (o do ScanTailor)"; ir à folha 115. Mesmo caso da folha 65 da Noologia e da 117 da Sociologia.</li>
+<li><strong>Os três jeitos de cortar</strong> (259 páginas): de sempre, risco preto em 89; sem corte, 136; <strong>seguindo o conteúdo, nenhum. Escolhido.</strong>
+  Nenhuma página precisou de corte à mão.</li>
+<li><strong>Olhei todos os avisos do "Para revisar"</strong> (inclinação em 4, 138, 187, 235 e 237; "as contas discordam" na 13; "Corte deixou algo de
+  fora" na 7, o índice; "Parece em branco" na 46): todas certas.</li>
+<li><strong>Conferido:</strong> as 259 páginas na folha de contato; nenhuma linha perdida (a medida apontou a 6 e a 45: abri, inteiras); nenhum fim de
+  linha comido; nenhuma repetida. <strong>Fica como está:</strong> letra falhada no próprio xerox em 129, 177, 186 e 187.</li>
+<li><strong>Tropeço meu:</strong> o conjunto ficou 7 minutos parado, porque o meu pedido não reconheceu a caixa "Páginas mexidas à mão" na segunda vez;
+  consertei (agora ele olha o título da caixa).</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-teoria-conhecimento-1.png</code> a <code>-3.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Teoria do conhecimento\</code> (259 páginas), 2 linhas no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — achado antes de editar: Métodos lógicos e dialéticos, vol. II (MFS-048 = MFS-050) tem um caderno trocado</h3>
+<ul>
+<li>Montei um mosaico só com os números impressos de todas as folhas dos oito livros que faltam e li um por um.</li>
+<li><strong>No vol. II as páginas impressas 65 a 80 vêm duas vezes, e as 81 a 96 não existem no arquivo</strong> (16 páginas: um caderno inteiro).
+  Folhas 31 a 38: 64 a 79; folha 39: 80 | 65; folhas 40 a 46: 66 a 79; folha 47: 80 | 97.</li>
+<li>As duas cópias da planilha são o mesmo arquivo, byte a byte, e não há outro arquivo desse volume em <code>D:\Livros para editar</code>.</li>
+<li><strong>É defeito do exemplar (montado errado na encadernação), não do programa.</strong> Pela ordem ("Cada achado vira aviso"), edito tirando as
+  repetidas e o registro avisa que faltam as p. 81 a 96. Vai com destaque para a gerente: só outro exemplar resolve.</li>
+<li>Nos outros sete livros a numeração não tem buraco.</li>
+</ul>
+<h3>Item 3 — Tratado de economia, volume I (MFS-081 = MFS-084), D comum, 111 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> 1ª edição, fevereiro de 1962; volume I de 2; completo; número impresso = página do PDF + 4. A folha 1 tem texto à
+  esquerda (a lista da coleção): pus uma página em branco no começo. Em branco: 18 e 24. Filtro comparado na p. 60: Preto e branco.</li>
+<li><strong>Os três jeitos de cortar</strong> (223 páginas): de sempre, risco preto em 134; sem corte, 170; seguindo o conteúdo, 12 (e pedaços de risco
+  em mais 40). <strong>Escolhido: seguindo o conteúdo, com 3 páginas à mão (4, 63 e 96), e aí nenhum risco.</strong></li>
+<li><strong>Lição (confirma a do Problema social):</strong> antes de acertar página por página, ver qual manda no tamanho (<code>q_tamanhos.py</code>). Aqui eram
+  duas: a 96, com o carimbo e a borda, e a 63, com um rabisco. A página cortada à mão sai da conta: o carimbo da 96 ficou
+  inteiro e os riscos das outras 50 páginas sumiram. <strong>Efeito de uma escolha</strong> ("seguindo o conteúdo" cresce até o maior).</li>
+<li><strong>Enganos meus:</strong> (1) no mosaico dos avisos achei que o corte tinha apagado "1ª edição, em fevereiro de 1962" (p. 4); no PDF ela está
+  inteira, então não é defeito; (2) passei posições em vez de distâncias ao <code>acertar_alvo.py</code>; vi no desenho e refiz antes de arrastar.</li>
+<li><strong>Conferido:</strong> as 223 páginas na folha de contato, duas vezes; faltas abertas uma por uma (só sombra, borda e letras da página
+  vizinha); nenhum fim de linha comido; nenhuma repetida.</li>
+<li><strong>Fica como está:</strong> carimbo na 96 (o cabeçalho dela sai 14 mm mais alto que o da 97, porque o carimbo desce abaixo do texto); a faixa
+  cinzenta impressa da folha de rosto sai mais estreita; texto mais para o pé (21 mm em cima, 9 embaixo), defeito já anotado.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-economia-1-1.png</code> a <code>-6.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Tratado de economia\Volume I\</code> (223 páginas), 2 linhas no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Tratado de economia, volume II (MFS-080 = MFS-082), D comum, 111 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> 1ª edição, fevereiro de 1962. <strong>A folha de rosto completa não está no scan</strong>: o livro começa numa página só com o
+  título. O resto está completo; número impresso = página do PDF + 6. Tirada a metade em branco da folha 1. Em branco (PDF) 4, 20, 34,
+  68, 76, 82, 86, 100, 106, 112, 122, 140, 178 e 196. Filtro comparado na p. 60: Preto e branco.</li>
+<li><strong>Os três jeitos de cortar</strong> (221 páginas): de sempre, risco preto em 105; sem corte, 154; seguindo o conteúdo, 3, e faixa deitada no
+  alto em 4. <strong>Escolhido: seguindo o conteúdo, com 9 páginas à mão</strong> (as que mandavam no tamanho, a faixa da 24 e as duas últimas).
+  Depois disso, nenhum risco nem faixa, fora um risquinho fino embaixo do texto da 220.</li>
+<li><strong>Olhei todos os avisos do "Para revisar"</strong> (inclinação em 9 páginas, "as contas discordam" na 11, "Corte deixou algo de fora" na 3,
+  "Parece em branco" na 101, números do programa): todas certas.</li>
+<li><strong>Conferido:</strong> as 221 páginas na folha de contato, nos dois PDFs; faltas abertas (só borda, sombra e número a lápis "863" da
+  biblioteca, na margem da 94 e da 220); 163 e 177 apontadas por fim de linha cortado: abri, inteiras.</li>
+<li><strong>Fica como está:</strong> 80 e 150 com a letra torcida no próprio xerox (a folha andou na hora da cópia); carimbo na 94.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-economia-2-1.png</code> a <code>-6.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Tratado de economia\Volume II\</code> (221 páginas), 2 linhas no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Tratado de simbólica (MFS-083 = MFS-088), D comum, 128 folhas, com figuras a traço</h3>
+<ul>
+<li><strong>Olhei antes:</strong> 2ª edição, novembro de 1959. <strong>A folha de rosto completa não está no scan</strong>: começa numa página só com o título.
+  O resto está completo (até a p. 257 impressa); número impresso = página do PDF + 4. Tiradas a metade em branco da folha 1 e a folha
+  72, repetida da 73 e com um papel em cima do texto. Filtro comparado na p. 60: Preto e branco (a letra do xerox é fraca; ele a firma).</li>
+<li><strong>Os três jeitos de cortar</strong> (253 páginas): de sempre, risco preto em 128; sem corte, 172; seguindo o conteúdo, só pedaços.
+  <strong>Escolhido: seguindo o conteúdo, com 4 páginas à mão</strong> (31, 143, 150 e 178). Depois disso, nenhum risco da lombada.</li>
+<li><strong>Olhei todos os avisos do "Para revisar"</strong> (inclinação em 31 páginas e "as contas discordam" na 97 do programa): todas certas.</li>
+<li><strong>Conferido:</strong> as 253 páginas na folha de contato, nos dois PDFs; faltas abertas (só sombra, borda e letras da página vizinha);
+  figuras inteiras; nenhum fim de linha cortado; nenhuma repetida; numeração sem buraco.</li>
+<li><strong>Defeito do programa (o já conhecido das "Margens iguais", aqui mais forte):</strong> 18 páginas, quase todas de fim de capítulo, saíram
+  com o cabeçalho 2 a 3 cm mais baixo que o da página de frente (8, 34, 41, 50, 58, 64, 91, 116, 159, 167, 180, 184, 189, 206, 234,
+  239, 244, 252). Cliques: Automático, corte "seguindo o conteúdo", "Margens iguais" 10/5/10/5, "onde estava na página". Nada se
+  perde. Print: <code>prints/altura-simbolica-p58-59.png</code> (em cada par, o livro e o PDF). Não consertei à mão (regra da skill, versão 3).</li>
+<li><strong>Fica como está:</strong> risquinho de 1,5 cm no alto da p. 2, do próprio xerox; fim das linhas fraco no xerox nas p. 139 e 141.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-simbolica-1.png</code> a <code>-6.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Tratado de simbólica\</code> (253 páginas), 2 linhas no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Páginas várias (MFS-071), D comum, 118 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> 5ª edição, 1966 (1ª em 1960). Completo, das páginas impressas 10 a 237; número impresso = página do PDF + 4.
+  Tiradas a metade em branco da folha 1 e a folha 118, repetida da 117. Em branco (PDF) 2 e 196. Filtro comparado na p. 60: Preto e
+  branco.</li>
+<li><strong>Os três jeitos de cortar</strong> (233 páginas): de sempre, risco preto em 169; sem corte, 191; seguindo o conteúdo, 16, e uns 40
+  riscos finos em pé. <strong>Escolhido: seguindo o conteúdo, com 31 páginas à mão</strong>: 18 que mandavam no tamanho e 13 com a marca do vidro
+  do scanner no pé, à esquerda. Depois disso, nenhum risco e nenhuma faixa.</li>
+<li><strong>Dois acertos meus antes de cortar:</strong> o alvo automático comia a última linha da p. 136 do PDF ("muito menos hoje") e a palavra
+  "Cancelado" do carimbo da 97; vi no mosaico dos alvos e corrigi. Estão inteiras no PDF.</li>
+<li><strong>Olhei todos os avisos do "Para revisar":</strong> todas as páginas certas.</li>
+<li><strong>Conferido:</strong> as 233 páginas na folha de contato; faltas e páginas à mão abertas uma por uma (só sombra, pingos e marca do vidro);
+  nenhum fim de linha cortado; nenhuma repetida; numeração sem buraco.</li>
+<li><strong>Fica como está:</strong> carimbos nas 3, 4 e 97; altura do texto mudando uns milímetros (até 2 cm nas 160 e 161), defeito já anotado.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-paginas-varias-1.png</code> a <code>-6.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Páginas várias\</code> (233 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h3>Item 3 — Métodos lógicos e dialécticos, volume I (MFS-049), D comum, 129 folhas</h3>
+<ul>
+<li><strong>Olhei antes:</strong> 3ª edição, novembro de 1962; volume I de III. Completo, até a p. 252 impressa; número impresso = página do PDF + 4.
+  Quatro folhas foram fotografadas duas vezes: comparei as duas de perto e tirei a pior (30, 66, 118 e 127). Tiradas também as duas
+  metades em branco das pontas. Em branco (PDF) 2, 14, 52 e 230. Filtro comparado na p. 60: Preto e branco.</li>
+<li><strong>Os três jeitos de cortar:</strong> de sempre, risco preto em 107 páginas; sem corte, 163; seguindo o conteúdo, 3 (as outras 2 apontadas
+  são fios do próprio livro). <strong>Escolhido: seguindo o conteúdo, com 18 páginas à mão</strong> (as que mandavam no tamanho, a marca do vidro
+  no pé das aberturas de capítulo, a borda preta da 58, a faixa do pé da 25).</li>
+<li><strong>Defeito do programa, de novo:</strong> a última metade em branco, que eu tinha tirado, voltou sozinha ao rodar o Automático outra vez (o
+  primeiro PDF saiu com 249 páginas). Tirei de novo antes do PDF final. Acontece com metade direita tirada quando a esquerda fica.</li>
+<li><strong>Olhei todos os avisos do "Para revisar":</strong> páginas certas; "Corte deixou algo de fora" (83, 142, 189, 216, 217, 219 e 245 do
+  programa) era pingo ou marca do vidro.</li>
+<li><strong>Conferido:</strong> as 248 páginas na folha de contato, nos dois PDFs; faltas e páginas à mão abertas; a 28 e a 58 apontadas: abri,
+  inteiras; nenhuma repetida (as apontadas têm só texto parecido).</li>
+<li><strong>Fica como está, porque o defeito é do xerox:</strong> 58 com o começo das linhas curvo; 30 e 172 com dobra no meio; 81, 233 e 235 com
+  risco preto por cima do texto; 24, 242 e 243 com o alto fraco. O número da biblioteca, quase apagado, no alto da 1, saiu cortado.</li>
+<li><strong>Lado a lado:</strong> <code>prints/legibilidade-metodos-logicos-1-1.png</code> a <code>-6.png</code>: nada perdido.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume I\</code> (248 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h3>Métodos lógicos e dialécticos, volume II (MFS-048 = MFS-050), 26/12, 20:35</h3>
+<ul>
+<li><strong>Faltam 16 páginas no próprio arquivo, as impressas 81 a 96</strong> (um caderno inteiro). Li a emenda: a p. 80 acaba em "podemos ver que" e a
+  seguinte é a 97, "Deus existe é conceptualmente verdadeiro". No lugar delas o exemplar traz as p. 65 a 80 de novo. O índice mostra
+  capítulos nas p. 87, 89, 91, 92 e 94. Os dois arquivos da planilha são iguais, então nenhum completa o outro. Não é defeito do
+  programa: é do exemplar.</li>
+<li><strong>Tiradas:</strong> a metade em branco da folha 1; as folhas 39 a 46 (repetidas); as folhas 61 e 80 (papel por cima do texto; ficaram a 62 e a
+  81). 126 folhas viraram 231 páginas. Em branco: PDF 2, 6, 196 e 206.</li>
+<li><strong>Filtro:</strong> Preto e branco (comparado de perto na p. 60; no Original e no Melhorar a letra fica com a borda cinza).</li>
+<li><strong>Corte:</strong> os três jeitos. De sempre: risco preto em 120 páginas; sem corte: 173; seguindo o conteúdo: 3. Usei o último e acertei à mão 8
+  páginas: 1 e 231 (faixa preta deitada no alto), 4 e 81 (carimbo e escrita da biblioteca inteiros), 11, 78, 149 e 221 (sujeira solta que
+  alargava o corte do livro inteiro).</li>
+<li><strong>Conferido:</strong> faltas, páginas cortadas à mão, avisos, folhas de contato dos dois PDFs (as 231 páginas) e os 6 prints
+  <code>prints/legibilidade-metodos-logicos-2-1.png</code> a <code>-6.png</code>: nenhuma letra perdida. O número quase apagado da biblioteca na p. 1 saiu.</li>
+<li><strong>Efeito das "Margens iguais", anotado e não consertado:</strong> 20, 32, 70, 142, 200 e 214 saem 1,1 a 1,4 cm fora da altura da página ao lado.</li>
+<li><strong>Defeito do xerox:</strong> 20 (dobra) e 223 (alto fraco).</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume II\</code> (231 páginas), 2 linhas no registro e nas colunas.</li>
+</ul>
+<h3>Métodos lógicos e dialécticos, volume III (MFS-051), 26/12, 21:15</h3>
+<ul>
+<li><strong>Completo:</strong> 3ª edição, fevereiro de 1963; da p. 11 à bibliografia (p. 251). Número impresso = página do PDF + 4, conferido no começo,
+  no meio e no fim. 131 folhas viraram 247 páginas.</li>
+<li><strong>Tiradas:</strong> a metade em branco da folha 1 e as folhas 6, 23, 50, 59, 65, 95 e 106, fotografadas duas vezes (ampliei as duas de cada par
+  e fiquei com a melhor). Em branco: PDF 2, 6, 16, 32, 42, 88, 94, 128 e 162. A 16 (p. 20 impressa) é em branco com sujeira, e o programa
+  não avisou: achei no mosaico e marquei à mão.</li>
+<li><strong>Corte:</strong> os três jeitos. De sempre: risco preto em 136 páginas; sem corte: 193; seguindo o conteúdo: 2. Usei o último e acertei 19
+  páginas à mão (faixa preta deitada, marca do vidro no pé, carimbo e escrita inteiros).</li>
+<li><strong>Aprendido:</strong> a página cortada à mão sai da conta do corte automático, mas conta para o tamanho final. Por causa do carimbo da 97 e da
+  escrita da 4, a folha do livro inteiro ficou com 16,3 x 22,9 cm (os outros dois volumes têm uns 14,4 x 21,4).</li>
+<li><strong>Erro meu:</strong> rodei o "voltar" com a janela "Antes de processar" aberta, e ela se fechou; mandei processar outra vez e saiu certo.</li>
+<li><strong>Conferido:</strong> as 247 páginas na folha de contato, os avisos, as 19 à mão, as faltas e os 6 prints
+  <code>prints/legibilidade-metodos-logicos-3-1.png</code> a <code>-6.png</code>: nenhuma letra do livro perdida. Nenhuma página fora de altura nem repetida.</li>
+<li><strong>Defeito do xerox:</strong> um objeto preto do scanner sobre letras nas 1, 3, 14, 18, 20, 24, 26, 31 e 245; o alto da 235 borrado.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Métodos lógicos e dialécticos\Volume III\</code> (247 páginas), 1 linha no registro e nas colunas.</li>
+</ul>
+<h2>30/12 — continuação 4 (agente novo, ordem <code>ORDEM-continuacao4.md</code>, "pode" D-1161 e D-1194)</h2>
+<h3>Item 1 — dois agentes juntos na mesma cópia do programa</h3>
+<p>Cada um com a sua pasta de dados (<code>dados\</code> do conserto, <code>dados-2\</code> desta edição). Os dois abertos ao mesmo tempo, de verdade,
+e nada de um apareceu no outro (medido arquivo por arquivo; números no ONDE-PAREI). O que os dois ainda dividem: a pasta dos
+PDFs de trabalho e a pasta temporária do Windows, onde o programa monta o PDF com o nome do arquivo de saída. Regra: nunca dois
+PDFs com o mesmo nome ao mesmo tempo.</p>
+<h3>Item 2 e 3 — Filosofia e cosmovisão (MFS-034 = MFS-036 = MFS-037), D comum, grupo dos 150 pontos, 133 folhas</h3>
+<ul>
+<li><strong>Olhado antes:</strong> xerox de um exemplar com espiral (furos nas beiradas). As folhas 1 a 47 têm uns 150 a 159 pontos por polegada; as outras,
+  uns 212. Nenhuma folha fotografada duas vezes. A folha de rosto (folha 2) foi escaneada a uns 74 pontos e <strong>cortada no alto: o nome do
+  autor não aparece</strong>. As p. 1 a 4 não estão no arquivo. Vai da p. 5 à nota final, na 268. Número impresso = página do PDF + 4.</li>
+<li><strong>Montagem:</strong> folha 2 "não dividir esta" e levada para a frente da 1; metade direita da folha 133 tirada; em branco: PDF 4, 6, 10, 12,
+  116 e 118.</li>
+<li><strong>Automático:</strong> Dividir (o do ScanTailor), Endireitar, Cortar, Preto e branco, "Margens iguais" (10/5/10/5, "onde estava na página"), e
+  "Achar a página dentro da borda preta", "cortar fora".</li>
+<li><strong>Erro meu:</strong> o piloto não sabia responder "Pular esta" na caixa "Páginas mexidas à mão" (só "Pular as N") e ficou 7 minutos parado.
+  Consertei o piloto. Por causa do "Pular esta", a folha de rosto ficou fora do corte automático (efeito de escolha).</li>
+<li><strong>Defeito do programa, já conhecido:</strong> a metade tirada (PDF 265) voltou sozinha depois do Automático. Tirei de novo.</li>
+<li><strong>Corte:</strong> os três jeitos. De sempre: risco preto de 3 cm ou mais em 203 páginas; sem corte: 233; seguindo o conteúdo: 22. Usei o último e
+  acertei 32 páginas à mão: 7, 9, 13, 18, 24, 53, 55, 65, 68, 74, 85, 91, 93, 96, 109, 112, 114, 115, 117, 124, 133, 136, 138, 142, 173,
+  177, 179, 194, 244, 252, 258 e 263. Na 96 saiu também o "0957" escrito na margem pela biblioteca; o carimbo em volta do número ficou em parte.</li>
+<li><strong>Peguei antes de arrastar, olhando os alvos:</strong> o cálculo deixava de fora a nota do pé da 74 e o "VII" da 109. Acertei os dois na mão.</li>
+<li><strong>PDF final:</strong> 264 páginas; 259 com 12,3 x 19,4 cm; nenhuma cinza; nenhuma risca nem fio da lombada. Conferi: as 264 na folha de contato, os
+  avisos, as 32 cortadas à mão (com o que saiu em vermelho: só faixa, furos e pedaço da página vizinha), as faltas, o número impresso de
+  todas as páginas e 6 lado a lado (<code>prints/legibilidade-cosmovisao-1.png</code> a <code>-6.png</code>). Nenhuma letra do livro perdida.</li>
+<li><strong>Defeito do xerox (outra cópia):</strong> mancha preta em letras na 217, 220, 223, 224 e 247; linhas falhadas na 97, 128, 130 e 131. Na 202 há uma linha
+  de cabeça para baixo: é erro da gráfica, na edição impressa.</li>
+<li><strong>Defeitos do programa, já conhecidos:</strong> páginas em branco menores (6, 10, 12, 116, 118); altura diferente entre páginas de frente em 25,
+  31, 32, 43, 56, 143, 160, 215 e 256.</li>
+<li><strong>Memória:</strong> o Automático de 30/12, 23h, rodou com 1,4 a 2,2 GB livres; o <code>erros.log</code> nem existe. O PDF final foi feito com mais de 3 GB livres.</li>
+<li><strong>Achado no meu roteiro:</strong> <code>revisores/rodar.sh</code> tinha a pasta de dados escrita à mão e lia o projeto do outro agente; agora pega do <code>lugares.py</code>.</li>
+<li><strong>Gravado</strong> em <code>Mário Ferreira dos Santos\Filosofia e cosmovisão\</code> (264 páginas), 3 linhas no registro e nas colunas, 00h34 de 31/12.</li>
+</ul>
+<h3>Item 4 — Opera parva (LUL-101 = LUL-102), 31/12: primeiro livro em latim do LuraDocument com página de tamanho certo</h3>
+<ul>
+<li><strong>Olhado antes:</strong> 220 páginas, página de 17,7 x 25,8 cm (tamanho de livro de verdade), fundo separado, <strong>400 pontos por polegada</strong> na letra.
+  Edição de Maiorca, 1746. Completo: preliminares (5) a (8); livros 1 e 2, p. 1 a 88; livro 3, p. 1 a 34; livro 4, p. 1 a 56; tabela, p. 1 a 18
+  com a errata. No livro 4 os números 19 a 22 aparecem duas vezes (páginas do arquivo 155 a 158 e 159 a 162): é erro da gráfica, a palavra
+  de chamada no pé mostra que o texto continua.</li>
+<li><strong>Montagem:</strong> tiradas 1 a 6 e 215 a 220 (capa, guardas, bolso; 12, número par). Em branco: 7, 10 (verso do rosto, só com carimbo) e 36.</li>
+<li><strong>"Tirar o fundo" x os outros, de perto (p. 60):</strong> o Preto e branco engrossa a letra; o Tirar o fundo guarda o traço fino. Fiquei com ele.</li>
+<li><strong>A receita não serviu em três páginas:</strong></li>
+<li><strong>8 (gravura e vasos):</strong> o Tirar o fundo apaga o sombreado, que está no fundo. Usei Filtro &gt; "Desfazer o tirar o fundo" só nela e
+    depois "Melhorar", que guarda o sombreado com o papel branco. Cortei à mão para sair a mancha da beirada.</li>
+<li><strong>11 (primeira aprovação):</strong> letra quase apagada na metade esquerda. O programa deixou a página como veio, com o papel marrom, porque a
+    escrita clara só existe no fundo (regra que o Samuel mandou tirar em 23/12, D-1123, ainda não construída). O Preto e branco <strong>perde
+    umas 20 palavras</strong>, mesmo com a Força do preto no máximo; o Melhorar e o Mágico pro também apagam. Ficou em "Original": papel da cor do
+    livro, nada perdido.</li>
+<li><strong>139:</strong> deixada como veio pelo mesmo motivo; aqui o Preto e branco guardou tudo.</li>
+<li><strong>Erros meus:</strong>
+  1. comparei os filtros da 11 num pedaço só, o de cima, que saía bem; a perda estava no meio da página e só vi na folha de contato
+     (o <code>perdas.py</code> também pegou). <strong>Comparar o filtro no pedaço mais fraco da página, não no primeiro.</strong>
+  2. rodei o Automático com só "Limpar" marcado e ele desligou as "Margens iguais" nos dois PDFs de comparar (já estava nas notas, seção 11).
+  3. na terceira rodada deixei "Dividir" marcado num livro de uma página por folha.</li>
+<li><strong>Defeito do programa:</strong> o aviso "Não parece dupla", que veio desse Dividir, <strong>continuou nas 202 páginas</strong> depois que rodei o Automático de
+  novo sem o Dividir. A lista "Antes de processar" ficou com 236 avisos, e os 34 que valiam sumiram no meio.</li>
+<li><strong>Corte, os três jeitos:</strong> o de sempre <strong>comeu o número impresso em pelo menos 43 páginas</strong> e a palavra de chamada do pé em 2 (111 e 115 do PDF; print
+  <code>prints/defeito-opera-corte-de-sempre-numero.png</code>), e deixou páginas de tamanhos diferentes; sem corte
+  guarda tudo, mas também as linhas da beirada; <strong>seguindo o conteúdo não perdeu nenhuma linha nem número</strong> (<code>perdas.py</code>: 0 em 205) e
+  as 208 páginas saíram iguais, 19,3 x 26,2 cm, as em branco também. Escolhido. À mão: 8, 50, 158 e 194 (linha da dobra na direita).</li>
+<li><strong>Defeito do scan:</strong> a foto cortou a primeira ou as duas primeiras letras de várias linhas nas páginas 105, 141, 147, 149, 173 e 181
+  do arquivo; nas 133, 182, 183 e 213 o texto encosta na beirada.</li>
+<li><strong>Por que não gravei:</strong> a letra entra com 400 pontos por polegada e sai com 300, em <strong>todas as 205 páginas</strong> (medido com <code>pontos.py</code>). A ordem
+  manda não gravar. No papel quase não se vê. É o defeito já investigado em 26/12, de que o Samuel decidiu o conserto em 30/12 (D-1189).
+  O projeto ficou guardado em <code>dados-2\</code>, com tudo acertado: depois do conserto é só processar.</li>
+<li><strong>PDF final de prova</strong> (<code>pdfs\opera-parva-conteudo2.pdf</code>, 03h00): 208 páginas, todas 19,3 x 26,2 cm. Perdas medidas nas 205 com conteúdo:
+  nenhuma linha, nenhuma letra, nenhum número (o que a medida apontou: sujeira nas 46, 129, 201 e 206, falso alarme na 89). Abri os nove
+  mosaicos dos avisos e 6 lado a lado (<code>prints/legibilidade-opera-parva-1.png</code> a <code>-6.png</code>): nada perdido. Memória: 3 GB livres; <code>erros.log</code>
+  sem nada.</li>
+<li><strong>Fica como está, para saber:</strong> carimbo da biblioteca na 114, lápis na 13 e na folha de rosto; retângulo cinza atrás de "DEVS" na 15; um
+  resto de papel cinza no pé da gravura, na 8; linha na beirada direita da 214 (a errata), encostada no texto.</li>
+<li><strong>O texto fica fora do meio da folha</strong>, mais perto da dobra: é onde estava no livro ("onde estava na página").</li>
+</ul>
+<h3>Item 4 — Dicionário de pedagogia e puericultura, volume I (MFS-018), 31/12: primeira foto em tons de cinza com fotografias</h3>
+<ul>
+<li><strong>Olhado antes:</strong> 130 folhas de duas páginas, foto do livro em tons de cinza, 200 pontos por polegada (a capa em cor, 300). Volume I, verbetes A
+  a G, 1ª edição, janeiro de 1965. <strong>Só o volume I está na planilha.</strong> Vai da p. 9 à 252, completo; 8 páginas de fotografia sem número
+  (folhas 32, 33, 41, 42, 66, 67, 75 e 76). Nenhuma folha fotografada duas vezes (medido nas 130). Na folha de rosto há uma fita colada no
+  alto, com um rabisco, encostada no nome do autor: é do exemplar.</li>
+<li><strong>Montagem:</strong> tiradas a capa de pano (as duas metades da folha 1), a metade em branco da folha 2 e a da 130 (4, número par). A folha de
+  rosto fica do lado da frente. Em branco: folhas 3, 15, 47, 53 e 99, à esquerda. A da 99 tem uma mancha atravessada, que sai.</li>
+<li><strong>Filtros, de perto</strong> (folhas 4, 30, 33 e 120): o Preto e branco deixa a letra firme e mais grossa; o Melhorar guarda o traço como no livro, em
+  cinza-escuro. <strong>Nos pedaços escuros e borrados da foto (folhas 9 e 82) o Melhorar e o Mágico pro comem o traço fino</strong> ("visão",
+  "excitante", "limitado" saem falhados), e o Preto e branco é o que menos perde. Por isso o texto fica em Preto e branco, como manda a
+  receita.</li>
+<li><strong>As 8 páginas de fotografia, quatro jeitos comparados de perto</strong> (<code>prints/pedagogia-foto-quatro-jeitos.png</code>, o retrato da folha 76): (1) o
+  Preto e branco sozinho e (2) o Automático com a etapa "Gravuras" como vem de fábrica transformam a foto em pontos pretos; (3) o Melhorar
+  lava a testa e o fundo e come pedaços da legenda; (4) <strong>Preto e branco com duas caixinhas ligadas só na página: "Gravuras em tons de
+  cinza" (painel "Filtro da página") e "Esta página tem foto" (ferramenta Marcar)</strong>: a foto sai inteira e a legenda em preto. Usado o (4) nas
+  8 (64, 65, 82, 83, 132, 133, 150 e 151 do programa). Só com a primeira caixinha, o contorno comia a beirada clara do céu na 83 e na 133.</li>
+<li><strong>Correção minha:</strong> primeiro escrevi que a etapa "Gravuras" achava só 2 das 8 fotos. Eu tinha olhado um mosaico pequeno demais. Rodei de
+  novo e abri as páginas: ela <strong>acha as 8</strong>; o que estraga é a opção de fábrica dela ("No Preto e branco: deixar tudo em preto e branco").
+  O que é defeito: ela também toma por gravura a sombra de páginas só de texto (4, 7, 29, 66 e 241 do programa).</li>
+<li><strong>Defeito do programa, Endireitar</strong> (<code>prints/defeito-pedagogia-endireitar.png</code>): entortou 3,25 graus a página 133 do programa (o retrato da
+  folha 67), que estava reta. O painel mostra "discordam" (3,2 contra 0,5 grau), mas nada aparece no "Para revisar". Acertada com
+  Endireitar &gt; "deixar como veio". Depois disso a ferramenta Cortar continuou mostrando a página torta até fechar e abrir o livro (só a
+  tela: o PDF saiu reto).</li>
+<li><strong>Corte:</strong> os três jeitos sem corte à mão deixavam faixa escura em 200 e tantas páginas. "Seguindo o conteúdo" e 22 páginas à mão (as
+  mais largas e mais altas, que mandam no tamanho das outras) tiraram quase todas, e a página baixou para 15,1 × 20,6 cm.</li>
+<li><strong>O "seguindo o conteúdo" comeu o número impresso de 2 páginas curtas</strong> (101 e 252), e nenhuma medida apontou: o número fica longe do
+  texto. Só apareceu na folha de contato. Fiz um programa que põe lado a lado a última linha de todas as páginas (<code>pe_das_paginas.py</code>), e
+  ele confirmou que eram só essas duas. Refeitas à mão, com mais 6 que saíam fora de altura (abertura de letra e página curta) e a primeira, onde sobrava um arco do carimbo.</li>
+<li>
+<p><strong>O aviso "Qualidade baixa" sai em 258 das 260 páginas</strong> (200 pontos). Verdadeiro, mas não ajuda a escolher nenhuma página.</p>
+</li>
+<li>
+<p><strong>A letra quebrava no pedaço borrado da foto, em 30 páginas, e nenhuma medida minha pegava</strong> (<code>prints/pergunta-4-resumo.png</code>). Perto da
+  lombada a foto está escura e fora de foco. Ali o Preto e branco de fábrica (Força do preto 50) deixa a letra sem os traços finos
+  ("poema" e "concretis-" quase não se leem). A tinta não some toda, então as medidas de perda diziam que estava tudo certo. Vi ao abrir a p. 208 de perto. Fiz uma medida nova
+  (<code>borrados.py</code>, conta os riscos altos e finos em cada quadrado de 16 mm), que achou as 30.</p>
+</li>
+<li><strong>O que tentei nessas 30:</strong> Melhorar, Mágico pro, os outros jeitos do Preto e branco, igualar a luz e suavizar: todos piores. O que serviu
+  foi a régua <strong>"Força do preto"</strong> (painel "Filtro da página", parte "Ajuste"), só nessas páginas: <strong>100</strong> em 18 (PDF 13, 17, 31, 158, 160, 162, 172, 176,
+  178, 192, 204, 206, 208, 210, 212, 224, 226, 238) e <strong>85</strong> em 12 (PDF 5, 6, 15, 29, 33, 45, 87, 146, 174, 196, 198, 242). A força alta traz
+  pontinhos de poeira: nas 30 liguei também "Limpar a sujeira", "Limpeza cuidadosa (média)". A pior página foi de 0,82 para 0,24 na medida.
+  <strong>O preço:</strong> no pedaço borrado a letra fica mais grossa que no livro, e alguns "e" e "a" saem entupidos. Lê-se tudo.</li>
+<li><strong>As legendas em itálico das fotos</strong> também saíam falhadas; com a força 85 melhoraram em 5 (PDF 61, 62, 79, 80 e 148). A foto não muda.</li>
+<li><strong>"Esta página tem foto" acha um retângulo reto.</strong> Na p. 61 a foto é um pouco inclinada, e a tira que ficou de fora virou manchas pretas.
+  Acertei puxando o lado do contorno (ferramenta "Mover e mudar o tamanho da área"), e o corte 1 mm para dentro tirou o fio da lombada
+  dessa página. Na p. 130 sobra uma cunha cinza-clara de papel no alto da foto de Cos, pelo mesmo motivo; nada se perde.</li>
+<li><strong>Defeitos do exemplar, que ficam:</strong> na p. impressa 191 (195 do PDF) um dono repôs à caneta palavras de um rasgo ("despesas",
+  "conjuges", "uma renda", "economia", "ambos os", "forma"); rabisco e fita na folha de rosto; fio falhado na p. 4 do PDF; fiapo na 183.</li>
+<li><strong>Páginas em branco de outro tamanho</strong> (defeito já conhecido): 2, 26, 90 e 102 do PDF.</li>
+<li><strong>Não gravei</strong> em <code>D:\Livros para imprimir\</code>. A ordem manda parar se alguma página sair pior que o original, e no pedaço borrado de
+  30 páginas a letra sai mais grossa. Quem diz se serve é o Samuel (pergunta 4). O PDF e o projeto estão guardados.</li>
+<li><strong>"Força sozinha" não agiu.</strong> O programa tem a caixinha "Escurecer sozinho a força do preto quando o texto sair falhado", que o Samuel
+  pediu em 08/10. Ela estava ligada, mas só age junto com "Só as letras", que esta receita não usa. Resultado: 30 páginas falhadas sem conserto e sem aviso.
+  Com "Só as letras" ligado e a mesma força, a letra sai igual (testei na p. 208); não testei se o aviso sairia.</li>
+<li><strong>Resultado final:</strong> <code>pdfs\pedagogia-1-conteudo7.pdf</code>, 256 páginas de 15,0 × 20,6 cm. Nenhuma página com menos pontos que a foto (200 → 300);
+  números de 9 a 252 todos presentes; nenhuma letra perdida (as 8 folhas de "o que faltou" só têm beirada do scan, carimbo, poeira e a trama das
+  fotos); nada no registro de erros do programa.</li>
+</ul>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 06:13</p>
 </body>
 </html>

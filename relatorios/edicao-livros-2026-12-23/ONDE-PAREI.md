@@ -37,10 +37,10 @@ registro, e as perguntas dos dois tipos novos com o antes e o depois. O projeto 
 **Plano (os números da ordem):**
 1. [x] A pasta de dados própria e a prova de dois agentes juntos: não se misturam (abaixo).
 2. [x] Filosofia e cosmovisão: gravada (264 páginas), 3 linhas no registro, projeto em `dados-2`.
-3. [ ] Os passos de cada livro (fecha com o último livro).
-4. [ ] O primeiro de cada grupo novo: Opera parva; Dicionário de pedagogia e puericultura, vol. I.
-5. [ ] As notas para a skill, versão 5.
-6. [ ] A entrega.
+3. [x] Os passos de cada livro (fecha com o último livro).
+4. [x] O primeiro de cada grupo novo: Opera parva e Dicionário de pedagogia, vol. I, editados e **não gravados** (perguntas 3 e 4).
+5. [x] As notas para a skill, versão 5.
+6. [x] A entrega.
 
 ### Andamento da continuação 4
 
@@ -63,6 +63,9 @@ do arquivo de saída (`core/pipeline.py`), então os dois agentes nunca podem ge
 - **Erro meu:** o `revisores/rodar.sh` lia o projeto da pasta do outro agente (caminho escrito à mão); agora vem do `lugares.py`. Só lia.
 - **Opera parva:** aberta em `dados-2`, "Sim, tirar o fundo"; numeração conferida página por página (completa; na impressão, os números 19 a
   22 do último livro aparecem duas vezes: erro da gráfica, o texto continua certo).
+- **Opera parva, resultado:** 208 páginas, nada perdido, **não gravada**: os 400 pontos viram 300 (pergunta 3).
+- **Dicionário de pedagogia, volume I (MFS-018), resultado:** 256 páginas, 30 cortadas à mão, 30 com a força do preto maior, 8 fotografias em cinza; **não
+  gravado** (pergunta 4). Detalhe no diário.
 
 ## Checkpoint de 26/12/2026, 21:10 (continuação 3): onde está cada livro
 
@@ -121,7 +124,7 @@ regravam); as escolhas de arquivo (D-1129 a D-1132).
 2. [x] Noologia geral: gravada (223 páginas). Aviso: faltam no scan as páginas 6-7 e 90-91.
 3. [ ] Os livros comuns que faltam (lista abaixo).
 4. [ ] O primeiro de cada grupo novo (Dicionário de pedagogia; Opera parva).
-5. [ ] As notas para a skill, versão 5.
+5. [x] As notas para a skill, versão 5.
 6. [ ] Entregar.
 
 ### Andamento da continuação 3
@@ -166,7 +169,7 @@ Decisões a mais desta continuação: as mesmas da continuação 1 (abaixo: D-11
 **Plano desta continuação (os números da ordem):**
 3. [~] Os livros comuns que faltam, um commit por livro (lista em "O que falta", mais abaixo).
 4. [ ] O primeiro de cada grupo novo, começando pelo Dicionário de pedagogia e puericultura, vol. I.
-5. [ ] As notas para a skill, versão 5.
+5. [x] As notas para a skill, versão 5.
 6. [ ] Entregar.
 
 ### Andamento da continuação 2
@@ -369,6 +372,13 @@ Por grupo: {'A comum': 20, 'A latim LuraDocument': 4, 'D comum': 24, 'D 150 pont
 
 ## Arquivos que vou mexer
 
+**Continuação 4 (30 e 31/12):**
+
+Só na minha cópia: `ONDE-PAREI.md`, `diario`, `edicao` e `notas-para-a-skill` (três formatos), `prints/` e `programas/` da pasta
+`relatorios/edicao-livros-2026-12-23/`. Fora do projeto, só criar e acrescentar: `D:\Livros para imprimir\` e
+`D:\programas\EditorImpressao-arquivos\projetos-dos-livros\` (`dados-2\`, `livros\`, `pdfs\`).
+
+
 Só os do "Pode mexer" da ordem:
 - `relatorios/edicao-livros-2026-12-23/ONDE-PAREI.md`
 - `relatorios/edicao-livros-2026-12-23/edicao.md`, `edicao.html`, `edicao.pdf` (por `relatorio.gravar`)
@@ -381,6 +391,17 @@ Só os do "Pode mexer" da ordem:
 Fora do projeto, só `D:\Livros para imprimir\` (criar e acrescentar; nunca apagar nem substituir).
 
 ## Decisões que esta tarefa precisa cumprir
+
+**Continuação 4 (30 e 31/12):**
+
+- **D-1194** (30/12): "pode colocar um revisor, e pode colocar mais um editor".
+- **D-1172** (26/12): "aprovo, uma cópia só para os agentes de edição".
+- **D-1181** (26/12): "o livro não pode sair pior do que entrou no editor de impressão".
+- **D-1180** (26/12): os livros em latim que declaram a página minúscula esperam; a Opera parva declara o tamanho normal.
+- **D-1161** (24/12): "eu aprovo abrir quantos agente forem necessarios até acabar o trabalho".
+- **D-1151** (24/12): "pode deixar o risco, mas faz em um tirar a mão para eu ver como fica".
+- **D-1106, D-1110, D-1111, D-1112, D-1127, D-1017**: copiadas abaixo; valem iguais.
+
 
 - **D-1141** (23/12): à pergunta "Posso escrever o pedido da edição dos 79 livros? Sugiro sim.": "2- pode".
 - **D-1142** (23/12): "1- aprovo" (a ordem desta rodada).
@@ -424,6 +445,12 @@ Fora do projeto, só `D:\Livros para imprimir\` (criar e acrescentar; nunca apag
 
 ## O que já está escolhido e testado aqui
 
+**Continuação 4 (30 e 31/12):**
+
+As receitas da skill `editar-livros`, versão 3; os 29 PDFs que já estavam em `D:\Livros para imprimir\` (não se
+regravam); as linhas do registro que já existiam; o programa inteiro (nenhuma linha muda); a "Força sozinha" no texto falhado (D-186, D-277).
+
+
 - O programa da versão de teste (ramo `obra-2026-10-26`, partida `21323552`): nada dele muda nesta tarefa. Nenhum teste
   do programa é tocado.
 - As receitas das rodadas anteriores (notas, versão 1; diário da segunda rodada): tipo A com "Tirar o fundo", "Margens
@@ -439,6 +466,12 @@ Fora do projeto, só `D:\Livros para imprimir\` (criar e acrescentar; nunca apag
 
 ## Como fica para quem usa e no livro
 
+**Continuação 4 (30 e 31/12):**
+
+Nada muda no programa nem no que o Kaique vê. O Samuel recebe um livro pronto a mais (Filosofia e cosmovisão, 264
+páginas) e dois guardados que esperam a resposta dele (Opera parva e Dicionário de pedagogia, volume I). Problema novo criado: nenhum.
+
+
 Nada muda no programa nem no PDF que ele faz: não mexo em nenhum arquivo do programa. O Samuel recebe os livros
 editados em `D:\Livros para imprimir\`, por autor e obra (os volumes das "Obres de Ramon Lull" numa subpasta por
 volume), com o `registro_edicao.csv` (uma linha por cópia de origem) e o `colunas_da_planilha.csv` (as quatro colunas
@@ -447,6 +480,13 @@ lado e os erros do programa com print; e as perguntas do primeiro livro de cada 
 
 ## A causa, a regra e todos os caminhos
 
+**Continuação 4 (30 e 31/12):**
+
+Não é conserto. As causas que achei dos defeitos, só anotadas: (1) a letra quebra no pedaço borrado porque a "Força
+sozinha" só age com "Só as letras" (texto da própria caixinha, `ui/automatico.py`, e `core/pipeline.py`, procurados com grep por `reforcar_texto_falhado`);
+(2) a foto inclinada sobra fora do contorno porque "Esta página tem foto" usa retângulo reto.
+
+
 Não é conserto: nenhuma regra do programa muda. Para cada livro, o "jeito de cortar" é escolhido testando os três jeitos
 do programa (o corte "seguindo o conteúdo", o corte de sempre, e sem corte só com "Margens iguais") e conferindo contra o
 original as páginas com número no pé, cabeçalho, legenda e as beiradas (item 3, passo d). A causa do corte que apaga o
@@ -454,10 +494,22 @@ número está com outro agente (`relatorios/investigacao-corte-2026-12-23/`).
 
 ## O que li da peça de fora e onde
 
+**Continuação 4 (30 e 31/12):**
+
+Nenhuma peça nova. PyMuPDF, OpenCV e Pillow só para ler os PDFs e medir, como antes.
+
+
 Não uso peça de fora nova. Uso o PyMuPDF (`fitz`) só para ler os PDFs (contar páginas, desenhar miniaturas, ler o texto
 por dentro dos que têm OCR), como nas rodadas anteriores.
 
 ## O que foi feito
+
+**Continuação 4 (30 e 31/12):**
+
+Provei que dois agentes podem editar ao mesmo tempo sem se misturar (item 1). Editei e gravei a Filosofia e cosmovisão, 264 páginas
+(item 2). Editei a Opera parva, 208 páginas, e o Dicionário de pedagogia, volume I, 256 páginas (item 4), e **não gravei** nenhum dos dois:
+a ordem manda parar se alguma página sair pior que o original. Escrevi as notas para a skill, versão 5 (item 5), e a entrega (item 6).
+
 
 **Continuação (24/12):** editei e gravei mais 5 livros do Mário (6 PDFs: A sabedoria do ser e do nada, um PDF por
 volume; Análise de temas sociais II e III; Curso de oratória e retórica), cada um com os três jeitos de cortar testados,
@@ -472,6 +524,16 @@ programas de conferir que faltavam (`perdas.py`, `numeracao.py`, `conferir_tudo.
 para a skill, versão 3.
 
 ## Arquivos criados ou alterados
+
+**Continuação 4 (30 e 31/12):**
+
+Programas novos: `nada_mudou.py`, `pontos.py`, `pe_das_paginas.py`, `borrados.py`, `lugares.py` (a pasta de dados por
+variável), `pares.py` (refeito) e os pedidos `q_forca.py`, `q_por_forca.py`, `q_limpeza.py`, `q_contorno.py`, `q_gravura_cinza.py`, `q_desfazer_fundo.py`, `p99_fechar.py`;
+alterados: `rodar.py`, `piloto.py`, `legibilidade.py`, `revisores/rodar.sh`. Prints novos: `dados-2-um-livro-so`, `legibilidade-cosmovisao-1..6`,
+`legibilidade-opera-parva-1..6`, `legibilidade-pedagogia-1..6`, `pergunta-3-resumo`, `pergunta-4-resumo`, `pedagogia-foto-quatro-jeitos`,
+`defeito-opera-corte-de-sempre-numero`, `defeito-pedagogia-endireitar`. Fora do projeto: o PDF da Filosofia e cosmovisão e 3 linhas em cada um dos dois
+registros; os três projetos em `dados-2\`.
+
 
 **Continuação (24/12):** `programas/rodar.py`, `comecar.sh`, `variantes.sh`, `olhar_livro.py`, `paginas_do_pdf.py`,
 `pares.py`, `numeros_mosaico.py`, `riscas_lista.py`, `dividir_volumes.py`, `pedidos/q_ver_avisos.py`, `q_continuar.py`,
@@ -501,6 +563,19 @@ alterados: todos os programas (caminho `saida_edicao3` → `saida_edicao3b`), `p
   `registro_edicao.csv` e o `colunas_da_planilha.csv` (novo, 5 linhas).
 
 ## Como cumpri cada uma
+
+**Continuação 4 (30 e 31/12):**
+
+- **D-1172 e D-1194:** dois programas abertos juntos em 30/12, 23:33; nada se misturou (item 1, acima; `prints/dados-2-um-livro-so.png`).
+- **D-1181:** `pontos.py` em cada livro. Filosofia e cosmovisão: 0 de 258 páginas com menos pontos, gravada. Opera parva: 205 de 205 com menos, não
+  gravada. Dicionário: 0 de 251 com menos, mas a letra de 30 páginas sai mais grossa, não gravado.
+- **D-1180:** não toquei nos três de página minúscula.
+- **D-1151:** nenhum risco em pé sobrou na Filosofia e cosmovisão; no Dicionário só tirei o fio na página 61, junto do acerto da foto.
+- **D-1106:** avisos de partes que faltam no registro (Filosofia e cosmovisão) e no relatório (só o volume I do Dicionário na planilha).
+- **D-1110, D-1112, D-1127:** 3 linhas, uma por cópia de origem, sem código no nome; 50 linhas e 30 PDFs, nenhuma sobra dos dois lados.
+- **D-1111:** Margens iguais nos três; nenhum caderno.
+- **D-1017:** as duas dúvidas viraram as perguntas 3 e 4.
+
 
 **Continuação (24/12):** D-1161: continuei de onde o anterior parou, com o ONDE-PAREI dele; parei num commit com tudo
 anotado. D-1151: o risco da lombada ficou nos xerox, com as páginas no registro (e o ponto para confirmar, acima).
@@ -541,6 +616,12 @@ e saíram iguais no PDF nas que conferi em par. Prova (print): `prints/legibilid
 
 ## Testes
 
+**Continuação 4 (30 e 31/12):**
+
+Nenhum arquivo do programa mudou, então não há teste novo do programa. Os ganchos de cada commit rodaram os testes da trava (42 passaram, 3
+pulados). Rodada do GitHub no ramo `edicao-livros-continuacao4-2026-12-30`: RODADA_AQUI.
+
+
 **Continuação (24/12):** nenhum arquivo do programa mudou. Rodada do GitHub **51576264023** no ramo `edicao-livros-continuacao-2026-12-24` (ponta `d07d9450`): **passou** (porteiro, as 5 partes da suíte, botões e prints da janela real). Os ganchos de commit rodaram os testes da trava (42 passaram, 3 pulados).
 
 
@@ -549,10 +630,21 @@ commit (42 passaram, 3 pulados). **Rodadas do GitHub, ramo `edicao-livros-2026-1
 
 ## Testes com peça de mentira
 
+**Continuação 4 (30 e 31/12):**
+
+Nenhum: não escrevi teste. O programa foi usado de verdade, escondido, pelos próprios botões.
+
+
 Nenhum: não há teste novo. Os programas de conferir leem os PDFs de verdade; o programa foi usado de verdade (escondido,
 com a pasta de dados separada).
 
 ## Caminho e função
+
+**Continuação 4 (30 e 31/12):**
+
+Não é conserto. Caminho de cada livro: `rodar.py abrir`, `auto`, `avisos`, `filtros`, `variantes`, `justo` e `arrastar`, `processar`, `continuar`;
+depois `fechar.sh`, `revisores/rodar.sh`, `borrados.py`, `pe_das_paginas.py`, `legibilidade.py` e `gravar_no_destino.py`.
+
 
 Não é conserto. Cada livro: copiar (`copiar_livro.py`) → olhar (`folha_de_contato.py`) → abrir e "Sim, tirar o fundo"
 (a01, a02, a04) → filtros na tela cheia (p20, p21, p22, `lado_a_lado_filtros.py`) → Automático (b01, b02; b05 para "sem
@@ -562,12 +654,24 @@ lado a lado (`legibilidade.py`) → gravar (`gravar_no_destino.py`).
 
 ## Máquina ou olho
 
+**Continuação 4 (30 e 31/12):**
+
+Máquina: número de páginas, tamanho, cor do papel, pontos por polegada, tinta perdida, letra quebrada, registro contra a pasta. Olho: a folha
+de contato inteira dos três livros, cada pedaço apontado pelas medidas, as 8 fotografias, o pé de todas as páginas do Dicionário e cada print.
+
+
 Máquina: número de páginas, tamanhos, cor do papel, riscas, tinta perdida (`perdas.py`), numeração, registro contra a
 pasta. Olho: cada mosaico de perdas, cada folha de contato do PDF inteiro dos livros gravados, cada lado a lado, cada
 print de problema (abri todas as imagens que entraram no relatório). O veredito final de cada livro é do conferente
 separado (D-1135).
 
 ## O print que prova
+
+**Continuação 4 (30 e 31/12):**
+
+Abri cada imagem nova de `prints/` depois da última vez em que foi gerada: as 6 da Filosofia e cosmovisão, as 6 da Opera parva, as 6 do
+Dicionário, os dois resumos das perguntas, a das fotos em quatro jeitos, as duas de defeito e a da tela inicial com um livro só.
+
 
 Abri 19 de 19 imagens da pasta `prints/`, uma por uma, cada uma depois da última vez que foi gerada:
 - `filtros-LUL087-p040.png`: os cinco filtros na p. 40 do vol. 3; Tirar o fundo com a letra do scan.
@@ -586,10 +690,29 @@ Abri 19 de 19 imagens da pasta `prints/`, uma por uma, cada uma depois da últim
 
 ## Páginas em que foi conferido
 
+**Continuação 4 (30 e 31/12):**
+
+Todas as páginas dos três livros, pelo caminho inteiro (dividir quando é o caso, endireitar, cortar, filtro, margens):
+264, 208 e 256. Lado a lado, de perto: 6 de cada.
+
+
 Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres vol. 3 (276), Filosofia Concreta tomo
 1 (205): folha de contato do PDF inteiro aberta, `perdas.py` em todas as páginas e os mosaicos abertos.
 
 ## Ressalvas
+
+**Continuação 4 (30 e 31/12):**
+
+- No Dicionário, a folha de contato inteira foi aberta no quarto PDF; os três seguintes mudaram 35 páginas (letra, legendas e a foto da 61), que abri uma a uma. No último,
+  comparei as 256 com o anterior por medida: só mudou poeira e o lugar na folha.
+- **Letra um pouco falhada que ficou:** em páginas com o borrado mais leve (25 e 144, por exemplo) um "e" ou outro sai mais aberto que na foto. Lê-se
+  sem dúvida, e a força maior engrossaria a página toda.
+- Sobra poeira leve, sobretudo nas páginas de força alta (204, 208, 226) e na folha de rosto do Dicionário.
+- `borrados.py` foi rodado só na Filosofia e cosmovisão e no Dicionário; **não nos 29 PDFs que já estavam gravados.**
+- Não testei se a "Força sozinha" agiria no Dicionário com "Só as letras" ligado; só vi que a letra sai igual com a mesma força.
+- O relógio da Opera parva: 34 avisos do "Para revisar" que valiam ficaram no meio de 202 de "Não parece dupla"; olhei as páginas, não os avisos.
+- Os PDFs de tentativa do Dicionário e da Opera parva ficaram em `pdfs\`; o que vale é `pedagogia-1-conteudo7.pdf` e `opera-parva-conteudo2.pdf`.
+
 
 **Continuação (24/12):**
 - Nas variantes de teste (corte de sempre, sem corte, borda preta) não abri os mosaicos da janela "Antes de processar"
@@ -621,7 +744,28 @@ Cada livro gravado, por inteiro: Filosofia Concreta tomo 3 (192 páginas), Obres
   desalinharia as linhas antigas).
 - A pasta de dados e as cópias ficam em `saida_edicao3/` (cerca de 2 GB de PDFs de teste).
 
+## Velocidade
+
+Não se aplica: nenhuma linha do programa mudou, então não há antes e depois para medir.
+
 ## Ideias e bugs
+
+**Continuação 4 (30 e 31/12):**
+
+Bugs, para a Lista de bugs (31/12), todos no diário com livro, página e cliques:
+1. Preto e branco quebra a letra no pedaço escuro e borrado, sem aviso; a "Força sozinha" só age com "Só as letras" (Dicionário, 30 páginas; `prints/pergunta-4-resumo.png`).
+2. O corte de sempre come o número da página (Opera parva, 43 páginas ou mais; `prints/defeito-opera-corte-de-sempre-numero.png`).
+3. "Seguindo o conteúdo" come o número de página curta, sem aviso (Dicionário, 101 e 252; sem print).
+4. O Endireitar entorta 3,25 graus um retrato reto, sem aviso; depois de "deixar como veio", o Cortar mostra a página torta até reabrir (`prints/defeito-pedagogia-endireitar.png`).
+5. A etapa Gravuras de fábrica transforma foto em pontos pretos e toma sombra por gravura (`prints/pedagogia-foto-quatro-jeitos.png`).
+6. "Esta página tem foto" usa retângulo reto; a sobra da foto inclinada vira manchas pretas (Dicionário, 61; sem print).
+7. "Não parece dupla" fica em 202 páginas depois de rodar sem o Dividir (Opera parva; sem print).
+8. "Qualidade baixa" em 258 de 260 páginas (Dicionário; sem print).
+
+Ideias, para a Lista de espera: a "Força sozinha" valer também sem "Só as letras" (já é decisão dele, D-186 e D-277: a gerente confirma se é bug); o aviso
+de página com letra quebrada; o contorno da foto poder ser inclinado. **Sugestão para a gerente:** rodar `borrados.py` (8 segundos por livro, só lê) nos PDFs já
+gravados, a começar pelos que são foto.
+
 
 **Continuação (24/12), para a Lista de bugs (a conferir, sem print):** (6) rodar o Automático com uma etapa só marcada
 desliga as outras etapas do livro, inclusive o Dividir e as Margens iguais, sem avisar (A sabedoria; diário); (7) abrir
@@ -646,6 +790,17 @@ janela "Antes de processar" cresce depois de "ver" (desenhar umas páginas acert
 iguais; um aviso quando o PDF declara uma página menor que 10 cm.
 
 ## O que falta (para o próximo agente ou a próxima rodada)
+
+**Continuação 4 (30 e 31/12):**
+
+- **Opera parva:** espera a pergunta 3. Se "esperar": depois do conserto dos pontos, abrir o projeto `opera-parva` em `dados-2`, gerar o PDF, conferir e gravar (2 linhas no registro). Se
+  "seguir": gravar `pdfs\opera-parva-conteudo2.pdf` com `gravar_no_destino.py`.
+- **Dicionário de pedagogia, volume I:** espera a pergunta 4. Se A: gravar `pdfs\pedagogia-1-conteudo7.pdf` em `Mário Ferreira dos Santos\Dicionário de
+  pedagogia e puericultura\Volume I\` (1 linha). Se B: pôr o filtro Original nas 30 páginas (lista no diário) e gerar de novo.
+- **Livros com receita ainda não editados:** 19 volumes das Obres (1, 2, 4 a 7, 9 a 21) e 6 do Mário de 150 pontos ou menos (Convite à filosofia, Filosofia e
+  história da cultura I, II e III, Ontologia e cosmologia, Pitágoras e o tema do número).
+- Texto antigo, de 24/12, abaixo (já em parte cumprido):
+
 
 - **A comum (19):** Obres vol. 1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 (arquivos na lista
   do item 1). Receita provável: a do vol. 3 (sem corte), conferindo os três jeitos.
@@ -774,6 +929,12 @@ Das perguntas antigas, já respondidas:
   é que reduz). Não há decisão.
 
 ## Commit
+
+**Continuação 4 (30 e 31/12):**
+
+`a4b7c277` (item 1), `c7a10dc2` e `0091157f` (item 2), `2bd8a0a4`, `40feaef4`, `3e89b226`, `d648088f`, `197e698c` e `db256bc0` (item 4), `42b5d372` (item 5, com a
+seção 27 no `db256bc0`), e o commit da entrega (item 6, este arquivo). Ramo `edicao-livros-continuacao4-2026-12-30`, com push.
+
 
 **Continuação (24/12):** `58b9de69` (início), A sabedoria, Análise II, Análise III, `48380769` (Curso de oratória), e o
 commit dos itens 5 e 6 da continuação (ver `git log` do ramo `edicao-livros-continuacao-2026-12-24`).
