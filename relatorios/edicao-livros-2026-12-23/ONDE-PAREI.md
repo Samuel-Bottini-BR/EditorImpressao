@@ -37,7 +37,8 @@ registro, e as perguntas dos dois tipos novos com o antes e o depois. O projeto 
 **Plano (os números da ordem):**
 1. [x] A pasta de dados própria e a prova de dois agentes juntos: não se misturam (abaixo).
 2. [x] Filosofia e cosmovisão: gravada (264 páginas), 3 linhas no registro, projeto em `dados-2`.
-3. [x] Os passos de cada livro (fecha com o último livro).
+3. [x] Os passos de cada livro, de (a) a (i): por extenso em "Item 3", no fim do andamento abaixo. Ficou de fora o passo (h),
+   gravar, na Opera parva e no Dicionário (perguntas 3 e 4), e a comparação de filtros do passo (b) na Filosofia e cosmovisão.
 4. [x] O primeiro de cada grupo novo: Opera parva e Dicionário de pedagogia, vol. I, editados e **não gravados** (perguntas 3 e 4).
 5. [x] As notas para a skill, versão 5.
 6. [x] A entrega.
@@ -66,6 +67,68 @@ do arquivo de saída (`core/pipeline.py`), então os dois agentes nunca podem ge
 - **Opera parva, resultado:** 208 páginas, nada perdido, **não gravada**: os 400 pontos viram 300 (pergunta 3).
 - **Dicionário de pedagogia, volume I (MFS-018), resultado:** 256 páginas, 30 cortadas à mão, 30 com a força do preto maior, 8 fotografias em cinza; **não
   gravado** (pergunta 4). Detalhe no diário.
+
+### Item 3 — os passos (a) a (i) de cada um dos três livros
+
+O trabalho deste item foi guardado nos commits dos itens 2 e 4, livro por livro: `c7a10dc2` e `0091157f` (Filosofia e cosmovisão);
+`2bd8a0a4` e `40feaef4` (Opera parva); `3e89b226`, `d648088f`, `197e698c` e `db256bc0` (Dicionário). O commit "Item 3 do plano" só
+traz este texto e o fato novo da pergunta 3. O detalhe de cada passo está no `diario.md`.
+
+**O que ficou de fora, num lugar só:**
+- **(h), gravar:** não foi feito na Opera parva (pergunta 3) nem no Dicionário (pergunta 4). Só a Filosofia e cosmovisão está gravada.
+- **(b), comparar os filtros de perto em 2 ou 3 páginas:** não foi feito na Filosofia e cosmovisão. Usei direto o Preto e branco da
+  receita dos xerox do Mário, sem comparar com os outros filtros neste livro. O que olhei de perto foi o original ao lado do PDF, em 6 páginas.
+
+**Filosofia e cosmovisão (MFS-034 = 036 = 037), 133 folhas**
+- **(a) Olhar antes: feito.** Folha de contato das 133. Xerox de exemplar com espiral; nenhuma folha repetida; obra em um volume. Vai da p. 5
+  à 268. Avisos: faltam as p. 1 a 4, e a folha de rosto veio cortada no alto, sem o nome do autor.
+- **(b) Abrir a cópia: feito em parte.** Aberta em `dados-2`; folha 2 com "não dividir esta" e levada para a frente da 1. Sem a comparação de
+  filtros (acima).
+- **(c) Automático: feito.** Dividir (o do ScanTailor), Endireitar, Cortar, Preto e branco, "Margens iguais" 10/5/10/5 "onde estava na
+  página" e "Achar a página dentro da borda preta: cortar fora".
+- **(d) Corte: feito, os três jeitos.** Risco preto de 3 cm ou mais: de sempre, 203 páginas; sem corte, 233; seguindo o conteúdo, 22.
+  Escolhido o último, com 32 páginas à mão (a lista está no diário). A nota do pé da 74 e o "VII" da 109 foram salvos antes de cortar.
+- **(e) Avisos: feito.** Tirada só a metade direita da folha 133 (as outras 264 ficam em número par); em branco as 4, 6, 10, 12, 116 e 118.
+- **(f) PDF inteiro: feito,** com mais de 3 GB de memória livres.
+- **(g) Conferir: feito.** 264 páginas, 259 com 12,3 x 19,4 cm (as outras 5 são em branco, menores: defeito conhecido); nenhuma cinza, nenhuma
+  risca; folha de contato inteira; o número impresso em todas; 6 lado a lado; nenhuma página com menos pontos que a foto.
+- **(h) Gravar: feito,** 00h34 de 31/12, com 3 linhas no registro e nas colunas da planilha.
+- **(i) Diário e defeitos: feito.** Os defeitos do programa deste livro já eram conhecidos.
+
+**Opera parva (LUL-101 = 102), 220 páginas**
+- **(a) Olhar antes: feito.** Folha de contato das 220 e numeração página por página: completa. Os números 19 a 22 do livro 4 aparecem duas
+  vezes por erro da gráfica. Página de 17,7 x 25,8 cm, letra com 400 pontos por polegada.
+- **(b) Abrir a cópia: feito.** "Sim" a tirar o fundo. Filtros comparados de perto na 60, 8, 11 e 139. No livro, Tirar o fundo; na 8 (gravura), o
+  fundo devolvido e Melhorar; na 11, Original; na 139, Preto e branco.
+- **(c) Automático: feito,** com dois erros meus, acertados: só "Limpar" marcado desligou as "Margens iguais"; "Dividir" marcado à toa deixou o aviso "Não
+  parece dupla" em 202 páginas.
+- **(d) Corte: feito, os três jeitos.** O de sempre comeu o número em pelo menos 43 páginas; sem corte guarda tudo, com linhas na beirada;
+  seguindo o conteúdo não perdeu nada. Escolhido o último, com 8, 50, 158 e 194 à mão.
+- **(e) Avisos: feito.** Tiradas 12 páginas (1 a 6 e 215 a 220: capa, guardas, bolso); em branco a 7, a 10 e a 36. Como a lista estava cheia do "Não
+  parece dupla", olhei as páginas nos mosaicos, e não aviso por aviso.
+- **(f) PDF inteiro: feito** (`opera-parva-conteudo2.pdf`, 03h00).
+- **(g) Conferir: feito.** 208 páginas, todas com 19,3 x 26,2 cm; nenhuma letra, linha ou número perdido; 6 lado a lado. **O que não passou:** as
+  205 páginas com conteúdo saem com menos pontos que o original (400 viram 300).
+- **(h) Gravar: NÃO feito, nem as linhas no registro.** A ordem manda não gravar página que sai com menos pontos. Espera a pergunta 3.
+- **(i) Diário e defeitos: feito,** com print, menos o do aviso "Não parece dupla" (defeito 7 da lista).
+
+**Dicionário de pedagogia e puericultura, volume I (MFS-018), 130 folhas**
+- **(a) Olhar antes: feito.** Folha de contato das 130; nenhuma repetida; p. 9 a 252 completas; 8 páginas de fotografia. É o volume I (A a G), o único
+  na planilha. Foto em tons de cinza, 200 pontos por polegada.
+- **(b) Abrir a cópia: feito.** Filtros comparados de perto nas folhas 4, 30, 33, 120, 9 e 82, e as fotografias em quatro jeitos. Texto em Preto e
+  branco; nas 8 fotografias, mais "Gravuras em tons de cinza" e "Esta página tem foto".
+- **(c) Automático: feito.** Dividir, Endireitar, Preto e branco e "Margens iguais". O Endireitar entortou a página 133 do programa; acertada
+  com "deixar como veio".
+- **(d) Corte: feito, os três jeitos.** Sem acerto à mão, todos deixavam faixa escura em 200 e tantas páginas. Escolhido seguindo o conteúdo, com 30
+  páginas à mão. Ele tinha comido o número da 101 e da 252: refeitas.
+- **(e) Avisos: feito.** Tiradas 4 metades (a capa de pano e duas em branco); em branco a 5, 29, 93, 105 e 197 do programa. O aviso "Qualidade
+  baixa" sai em 258 das 260 e não ajuda a escolher nenhuma.
+- **(f) PDF inteiro: feito sete vezes;** vale o `pedagogia-1-conteudo7.pdf`.
+- **(g) Conferir: feito.** 256 páginas, 252 com 15,0 x 20,6 cm (as outras 4 são em branco); todos os números de 9 a 252; nenhuma letra
+  perdida; nenhuma com menos pontos que a foto; 6 lado a lado. Força do preto maior em 30 páginas. A folha de contato inteira foi aberta no
+  quarto PDF; do quinto ao sétimo abri as páginas que mudaram. **O que não passou:** no pedaço borrado dessas 30, a letra sai mais grossa que no livro.
+- **(h) Gravar: NÃO feito, nem a linha no registro.** A ordem manda parar se alguma página sair pior que o original. Espera a pergunta 4.
+- **(i) Diário e defeitos: feito.** Três defeitos da lista (3, 6 e 8) ficaram sem print.
 
 ## Checkpoint de 26/12/2026, 21:10 (continuação 3): onde está cada livro
 
@@ -858,6 +921,10 @@ dos livros para imprimir, por um motivo só: a letra entra com 400 pontinhos por
 quase não se vê (print 1). É **defeito do programa**, e o conserto você já decidiu em 30/12, à pergunta se o programa nunca
 deve gravar com menos pontinhos do que a foto tem: "5- Sim, mas como vai ser feito isso". O conserto ainda não foi feito.
 
+**Os outros livros que faltam** (medida da gerente, em 31/12, em umas 12 páginas de cada um):
+- os 19 volumes das Obres de Ramon Lull têm de 400 a 500 pontinhos por polegada: o programa também tiraria pontinhos deles;
+- os 6 do Mário têm de 100 a 150, abaixo dos 300 que o programa grava: por este defeito eles não perdem nada.
+
 **Uma página diferente das outras.** Na página 11 do arquivo a letra está quase apagada no papel. O Preto e branco apaga umas 20
 palavras. O programa deixou essa página como veio, com o papel amarelado, e nada se perdeu (print 3).
 
@@ -941,7 +1008,9 @@ Das perguntas antigas, já respondidas:
 **Continuação 4 (30 e 31/12):**
 
 `a4b7c277` (item 1), `c7a10dc2` e `0091157f` (item 2), `2bd8a0a4`, `40feaef4`, `3e89b226`, `d648088f`, `197e698c` e `db256bc0` (item 4), `42b5d372` (item 5, com a
-seção 27 no `db256bc0`), e o commit da entrega (item 6, este arquivo). Ramo `edicao-livros-continuacao4-2026-12-30`, com push.
+seção 27 no `db256bc0`), `f2e65697`,
+`446c0aba` e `3ac23665` (item 6), e o commit "Item 3 do plano", o último, com este arquivo: os passos do item 3 por extenso (o
+trabalho dele está nos commits dos itens 2 e 4). Ramo `edicao-livros-continuacao4-2026-12-30`, com push.
 
 
 **Continuação (24/12):** `58b9de69` (início), A sabedoria, Análise II, Análise III, `48380769` (Curso de oratória), e o

@@ -72,6 +72,11 @@ cultura I, II e III, Ontologia e cosmologia, Pitágoras e o tema do número).
 A letra entra com 400 pontinhos por polegada e sai com 300, em todas as páginas. No papel quase não se vê
 ([print](prints/pergunta-3-resumo.png)). É defeito do programa, e o conserto você já decidiu em 30/12, mas ainda não foi feito.
 
+**Os outros livros que faltam** (medida da gerente, em 31/12, em umas 12 páginas de cada um):
+
+- os 19 volumes das Obres de Ramon Lull têm de 400 a 500 pontinhos por polegada: o programa também tiraria pontinhos deles;
+- os 6 do Mário têm de 100 a 150, abaixo dos 300 que o programa grava: por este defeito eles não perdem nada.
+
 **O que você escolhe:**
 
 - **A) Esperar o conserto.** O trabalho está guardado: depois é só gerar o PDF de novo.
