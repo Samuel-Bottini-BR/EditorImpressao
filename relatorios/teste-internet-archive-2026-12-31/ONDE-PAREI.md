@@ -1,6 +1,11 @@
 # ONDE PAREI — Teste da ferramenta do Internet Archive (continuação)
 
-Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na pasta principal). Agente novo, 31/12/2026.
+Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na pasta principal). Agente novo, 31/12/2026. **Entregue. Nada marcado como aprovado.**
+
+## Pedido
+- Papel: pesquisador
+- Commit de partida: 5935f2b2
+- Ramo: teste-internet-archive-2-2026-12-31
 
 ## Itens do plano
 - [x] 1. Fazer a ferramenta deles rodar
@@ -8,11 +13,111 @@ Ordem: `relatorios/teste-internet-archive-2026-12-31/ORDEM-continuacao.md` (na p
 - [x] 3. A ordem dos passos
 - [x] 4. Olhar todas as imagens
 - [x] 5. Tempo, memória e tamanho
-- [ ] 6. O relatório e a entrega
+- [x] 6. O relatório e a entrega
 
 ## Arquivos que vou mexer
-`relatorios/teste-internet-archive-2026-12-31/`: `ONDE-PAREI.md`, `teste.md`/`.html`/`.pdf`, `prints/`, `programas/`, `_tmp/`. E a pasta do
-teste, fora do git.
+- `relatorios/teste-internet-archive-2026-12-31/ONDE-PAREI.md` (novo)
+- `relatorios/teste-internet-archive-2026-12-31/teste.md` (novo)
+- `relatorios/teste-internet-archive-2026-12-31/teste.html` (novo)
+- `relatorios/teste-internet-archive-2026-12-31/teste.pdf` (novo)
+- `relatorios/teste-internet-archive-2026-12-31/prints/` (novo)
+- `relatorios/teste-internet-archive-2026-12-31/programas/` (novo)
+- `relatorios/teste-internet-archive-2026-12-31/_tmp/` (rascunho, fora do git)
+
+Fora do git, só a pasta do teste: `D:\programas\EditorImpressao-arquivos\pesquisa-internet-archive\teste-2026-12-31\`.
+
+## Decisões que esta tarefa precisa cumprir
+- D-1204: "Eu tinha tirado ele sem querer, já coloquei de novo, pode retomar os processos"
+- D-1202: "sim às duas, só na segunda, precisa garantir que vai usar livros que já não estavam com fundo separado né."
+- D-1201: "Tem como a gente trazer a ferramenta do internet archive, testar ela, e depois adicionar no programa?" · "sem interferir nos consertos que estamos fazendo separado"
+- D-1044: "você pode simplismente apagar o papel amarelado atras e ficar só com as letras e o fundo branco"
+- D-1199: "o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+- D-1004: "ok" ao caminho inteiro, com os ajustes de fábrica, até a ferramenta testada.
+- D-1013: "ok" a nunca usar lombada, capa ou contracapa.
+- D-605: "nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado"
+- D-1017: "qualquer duvida ele para e te avisa"
+
+## O que já está escolhido e testado aqui
+O "Tirar o fundo" nos livros que já vêm com camadas, os filtros e a ordem das etapas (dividir, endireitar, cortar, filtro). Só foram usados.
+
+## Como fica para quem usa e no livro
+Nada muda no programa nem no PDF que ele faz, antes e depois deste teste. O que se viu é o que aconteceria: o papel sai branco, e a letra piora em 10 das 14.
+
+## A causa, a regra e todos os caminhos
+Não se aplica: é um teste fora do programa, nenhum conserto. O passo em que cada letra se perde está no item 4, abaixo.
+
+## O que li da peça de fora e onde
+Cópia baixada, igual à 1.5.7 instalada nestes arquivos. `recode_pdf` é o `bin/recode_pdf`.
+- Recebe a foto (`--from-imagestack`), e várias por um padrão com `*`: `internetarchivepdf/recode.py:597`.
+- A janela da conta depende dos pontos por polegada (DPI/4): `internetarchivepdf/mrc.py:72`.
+- Com `ccitt` não chama o `jbig2`: `internetarchivepdf/mrc.py:501`. Com `-J pillow` não chama programa de fora: `internetarchivepdf/jpeg2000.py:58`.
+- Linha lida com confiança menor que 20 é pulada; aí só vale a conta da página toda: `internetarchivepdf/mrc.py:202`.
+- A limpeza de pontinhos vem ligada, no jeito `fast`: `internetarchivepdf/mrc.py:386`.
+- Aperta a cor da letra 750 para 1 e a do papel 500 para 1: `bin/recode_pdf`, linha 260.
+- Licença AGPL-3.0, menos `pdfrenderer.py` (Apache-2.0): `LICENSE` do projeto, https://github.com/internetarchive/archive-pdf-tools. Tesseract: Apache-2.0
+  (anotado no nosso `core/ocr_tesseract.py`, linha 5).
+
+## O que foi feito
+Os seis itens; o detalhe de cada um está em "Andamento", abaixo. Resposta curta: roda sem remendo e o nosso programa reconhece o PDF dela, mas a letra fica
+menos legível em 10 das 14 páginas, igual em 4 e melhor em nenhuma. Opinião do agente, de olho: como vem, não serve pela regra da D-1199.
+
+## Arquivos criados ou alterados
+- `relatorios/teste-internet-archive-2026-12-31/` — só esta pasta: ONDE-PAREI, `teste` nos três formatos, 21 fotos em `prints/`, 5 programas e o `quadros.json` em `programas/`.
+
+## Como cumpri cada uma
+- D-1204: retomado do que estava na pasta do teste, conferido antes de usar.
+- D-1202: as 14 páginas têm uma imagem só, sem máscara, e nenhuma página dos livros delas tem camadas (`programas/conferir_camadas.py`).
+- D-1201: a ferramenta rodou inteira e sem remendo; nenhum arquivo do programa mudou.
+- D-1044: o papel foi apagado com o nosso "Tirar o fundo" em 13 das 14; na *Horas* 47 ele recusou.
+- D-1199: cada página comparada com o original, no pior pedaço; as 10 que pioram estão ditas.
+- D-1004: caminho inteiro, com os ajustes de fábrica, nos dois jeitos.
+- D-1013: nenhuma capa nem lombada; as páginas são as da ordem.
+- D-605: nada do programa mudou.
+- D-1017: não houve dúvida que a ordem não respondesse.
+
+## Testes
+Não se aplica: nenhum código do programa mudou, então não há rodada do GitHub (os commits levam `[skip ci]`). O teste foi o próprio trabalho: `passos.jsonl`
+e `medidas.jsonl`, na pasta do teste, guardam cada passo.
+
+## Testes com peça de mentira
+nenhum: tudo rodou de verdade, com a ferramenta, o leitor de texto e o nosso programa.
+
+## Caminho e função
+Não se aplica: nenhuma função do programa mudou. O teste passou por `core.automatico.rodar` e `core.pipeline.processar`, os mesmos do "Processar".
+
+## Máquina ou olho
+- Olho: a letra, a gravura e a sujeira de cada página; a ordem dos passos; as opções mudadas.
+- Máquina: as páginas não terem camadas; o PDF dela ser reconhecido; tempo, memória e tamanho; o PDF do relatório ter o texto e as 21 fotos.
+
+## Páginas em que foi conferido
+*Na escola de Jesus* páginas 5, 7, 35 e 41; *Destino do socialismo* folha 18; *Dicionário de pedagogia* I folhas 52 e 104; *Livro de Horas* páginas 13 e 47;
+*Graduale* página 221; *Marial* página 7; *Boécio* páginas 3 e 8; *A Sabedoria do Ser e do Nada* folha 31.
+
+## Ressalvas
+- 14 páginas só; a ordem dos passos, em 3; as duas opções mudadas, em 4.
+- O notebook do Kaique não foi medido. As medidas deste computador foram com outros programas rodando.
+- O tamanho "apertado" é de um zip; o instalador não foi montado.
+- A resolução foi estimada no *Livro de Horas*, no *Graduale* e na *Marial*, e deduzida no *Destino*. Outro valor muda a conta deles.
+- A comparação com "hoje" na *Escola* tem uma diferença: o PDF do livro traz o endereço de um blog por cima da foto, e a ferramenta recebe só a foto.
+- A ordem chama o último livro de *A sabedoria dos princípios*; a folha de rosto diz *A Sabedoria do Ser e do Nada*. É o arquivo que a ordem indica
+  (`sabedoria.pdf`); só o nome estava trocado. No relatório está o nome certo.
+- Não deu para olhar o estado do git da cópia `edicao-dos-livros` (a trava recusa comando fora da minha cópia). Só importei dela, sem gravar.
+- `teste.pdf` tem cerca de 18 MB, por causa das fotos.
+
+## Velocidade
+Não se aplica: o processamento do programa não mudou. O tempo da ferramenta está no item 5.
+
+## Ideias e bugs
+- **Bug nosso, com prova:** o "Cortar as bordas" tira o número da página no pé da *Escola de Jesus* (o "9" da página 7, só com a foto, sem a ferramenta; e o
+  "43" da página 41, no PDF dela). No PDF original o número fica; dedução: porque o endereço do blog, embaixo dele, segura o corte.
+- **Bug nosso, pequeno:** no Preto e branco de fábrica, o "n" de "nossa" falha na *Escola* 7 (quadro 2).
+- **Ideia:** com a limpeza de pontinhos desligada e as cores menos apertadas, a *Escola* 41 saiu bem melhor. Só vale outro teste se o Samuel quiser.
+
+## Perguntas para o Samuel
+Nenhuma.
+
+## Commit
+O do trabalho: 35fc854d (item 5); o do relatório e deste formulário é o "Item 6 do plano", logo depois dele.
 
 ## Andamento
 - 31/12: leitura feita. A versão instalada (1.5.7) e a cópia baixada são iguais em `mrc.py`, `jpeg2000.py`, `const.py` e `bin/recode_pdf`; em
@@ -90,3 +195,5 @@ ocupado antes de começar; 3,9 a 4,1 GB livres). O notebook do Kaique **não foi
 - O zip é uma estimativa: o `.msi` aperta de outro jeito e não foi montado.
 - Da conta ficaram fora as peças que o pip trouxe e a ferramenta não abriu (o ambiente inteiro tem 385 MB).
 
+### Item 6 (feito, 31/12)
+Relatório `teste` nos três formatos; PDF aberto folha por folha: 14 folhas, texto até o fim, 21 fotos, duas por folha.

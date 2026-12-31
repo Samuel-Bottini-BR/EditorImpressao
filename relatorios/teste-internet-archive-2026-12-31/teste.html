@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste: a ferramenta do Internet Archive nos seus livros</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Teste: a ferramenta do Internet Archive nos seus livros</h1>
+<p><strong>A ferramenta deles rodou inteira, sem mudar nada nela, e o papel sai branco. Mas a letra não sai inteira: das 14 páginas, em 10 ela ficou menos legível que no original, em 4 ficou igual e em nenhuma ficou melhor.</strong> Pela sua regra ("o texto nunca pode sair menos legivel do que era antes"), do jeito que ela vem, não serve para pôr no programa. Esta é a minha opinião, de olho; quem decide é você.</p>
+<p>As suas três perguntas:</p>
+<ul>
+<li><strong>A letra ficou inteira?</strong> Não em todas. Somem pontos do "i", pontos finais, começos de linha perto da lombada e letras douradas. Nas gravuras, some o detalhe.</li>
+<li><strong>Quanto demora?</strong> Cerca de 3 segundos por página neste computador, além do tempo do nosso programa. Um livro de 200 páginas levaria uns 10 minutos a mais (conta minha, a partir de 30 páginas medidas).</li>
+<li><strong>Quanto cresce o instalador?</strong> Cerca de 150 MB. O último publicado tem 787 MB. Depois de instalado, ocuparia mais 340 MB.</li>
+</ul>
+<p><strong>Nada mudou no programa.</strong> O teste foi feito numa pasta separada, com cópias. E conferi antes o que você pediu: nenhuma das 14 páginas, nem os livros de onde vieram, tinha o fundo já separado.</p>
+<h2>O que foi feito com cada página</h2>
+<p>A foto da página foi ao leitor de texto (Tesseract), que marca onde estão as linhas. A ferramenta deles separou a letra do papel. O nosso programa dividiu (quando a folha era dupla), endireitou, cortou as bordas e jogou o papel fora com o "Tirar o fundo".</p>
+<p>Em cada foto: <strong>azul</strong> é como veio, <strong>laranja</strong> é como sai hoje com o Preto e branco de fábrica, <strong>verde</strong> é com a ferramenta deles.</p>
+<h2>Página por página</h2>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>A letra, contra o original</th>
+<th>O que sumiu ou sobrou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escola de Jesus 5</td>
+<td>Menos (pouco)</td>
+<td>Nada sumiu; letra mais clara</td>
+</tr>
+<tr>
+<td>Escola de Jesus 7</td>
+<td>Menos</td>
+<td>Primeiras letras de várias linhas; gravura perde detalhe; o número 9 da página</td>
+</tr>
+<tr>
+<td>Escola de Jesus 35</td>
+<td>Menos</td>
+<td>Nada sumiu; letra bem mais clara; gravura borrada</td>
+</tr>
+<tr>
+<td>Escola de Jesus 41</td>
+<td>Menos</td>
+<td>Pontos do "i" e um ponto final; gravura borrada; o número 43 da página</td>
+</tr>
+<tr>
+<td>Destino do socialismo, folha 18</td>
+<td>Igual</td>
+<td>Falha pequena no grifo azul; sobram pontinhos do verso e a lombada</td>
+</tr>
+<tr>
+<td>Dicionário de pedagogia, folha da página 100</td>
+<td>Igual</td>
+<td>Nada</td>
+</tr>
+<tr>
+<td>Dicionário de pedagogia, folha da página 204</td>
+<td>Igual</td>
+<td>Na parte borrada a letra quebra, igual a hoje</td>
+</tr>
+<tr>
+<td>Livro de Horas 13</td>
+<td>Menos</td>
+<td>As cores das letras ficam, mais claras; parte da moldura dourada se desfaz</td>
+</tr>
+<tr>
+<td>Livro de Horas 47</td>
+<td>Menos (a pior)</td>
+<td>"JES" de "JESUS", um C e uma vírgula; pinturas borradas; o papel não saiu</td>
+</tr>
+<tr>
+<td>Graduale 221</td>
+<td>Menos</td>
+<td>Pedaços de letra e de nota; as pautas e as cores ficam</td>
+</tr>
+<tr>
+<td>Marial 7</td>
+<td>Menos (muito)</td>
+<td>Pedaços de letra na página toda; a letra do verso quase some</td>
+</tr>
+<tr>
+<td>Boécio 3</td>
+<td>Menos</td>
+<td>Falhas na gravura e no carimbo</td>
+</tr>
+<tr>
+<td>Boécio 8</td>
+<td>Menos</td>
+<td>Pontos do "i"</td>
+</tr>
+<tr>
+<td>A sabedoria do ser e do nada, folha 31</td>
+<td>Igual</td>
+<td>Nada; letra cinza em vez de preta</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O que ela faz melhor que o nosso Preto e branco de hoje:</strong> sobram menos pontinhos do verso (Destino e Marial), e as letras coloridas continuam coloridas (Livro de Horas e Graduale). <strong>Para ler a letra, o de hoje ficou melhor ou igual em todas.</strong> Ela também não resolve as páginas borradas do Dicionário.</p>
+<h2>Por que a letra se perde</h2>
+<ul>
+<li><strong>Pontos e pedaços de letra:</strong> a ferramenta apaga tudo o que é muito pequeno, achando que é sujeira. É o caso do ponto do "i".</li>
+<li><strong>Letras douradas e a última linha do Graduale:</strong> o leitor de texto não as reconheceu. Sem isso, a ferramenta não as separa direito.</li>
+<li><strong>Letra clara e gravura borrada:</strong> ela aperta demais as cores para o arquivo ficar pequeno.</li>
+<li><strong>Os números 9 e 43:</strong> aqui o erro é nosso. O "Cortar as bordas" cortou o número da página. Provei na página 7: só a foto, cortada sem passar pela ferramenta deles, também perde o 9.</li>
+</ul>
+<p><strong>Testei mudar duas opções que a própria ferramenta oferece</strong> (não apagar os pontinhos e apertar menos as cores), em 4 páginas. Na Escola 41 os pontos voltaram e a gravura ficou nítida. Na Marial a letra voltou, mas o papel também. No Livro de Horas 47 e no Graduale a letra continuou falhada. Ou seja: ajuda nos livros comuns e não resolve os antigos.</p>
+<h2>A ordem dos passos</h2>
+<p>Comparei passar a ferramenta antes ou depois de dividir, endireitar e cortar, em 3 páginas. No Destino a letra saiu igual, com menos pontinhos quando ela passa depois. Na Escola 7 ficou pior depois: mais letras comidas. Na Sabedoria não vi diferença. <strong>Sai um pouco melhor antes de cortar</strong>, mas três páginas é pouco para ter certeza.</p>
+<h2>Os números</h2>
+<p>Medidos em 30 páginas seguidas da Escola de Jesus, duas vezes, neste computador, com outros programas rodando. <strong>O notebook do Kaique não foi medido.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tempo por página</th>
+<th>Memória no pico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leitor de texto</td>
+<td>1,2 a 1,3 segundo</td>
+<td>86 MB</td>
+</tr>
+<tr>
+<td>Ferramenta deles</td>
+<td>1,8 a 1,9 segundo</td>
+<td>335 MB</td>
+</tr>
+<tr>
+<td>Os dois</td>
+<td>3,1 a 3,2 segundos</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A memória quase não cresce com o tamanho do livro. A maior folha dupla do teste chegou a 637 MB.</p>
+<table>
+<thead>
+<tr>
+<th>O que iria no instalador</th>
+<th>No disco</th>
+<th>Apertado (estimativa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O Python 3.12, que ela exige</td>
+<td>35 MB</td>
+<td>13 MB</td>
+</tr>
+<tr>
+<td>A ferramenta e as peças dela</td>
+<td>304 MB</td>
+<td>138 MB</td>
+</tr>
+<tr>
+<td><strong>O que falta no nosso instalador</strong></td>
+<td><strong>340 MB</strong></td>
+<td><strong>151 MB</strong></td>
+</tr>
+<tr>
+<td>Leitor de texto e cinco línguas (o nosso já leva o leitor e quase todas)</td>
+<td>179 MB</td>
+<td>64 MB</td>
+</tr>
+</tbody>
+</table>
+<h2>O que este teste não garante</h2>
+<ul>
+<li>São 14 páginas. Outro livro pode sair melhor ou pior.</li>
+<li>O leitor de texto precisa saber a língua do livro. Com a língua errada, ele pode pular linhas boas.</li>
+<li>A ferramenta depende da resolução da foto. Em alguns PDFs esse número vem errado, e aqui ele foi estimado (Livro de Horas, Graduale, Marial e Destino).</li>
+<li>O tamanho apertado é uma estimativa. O instalador de verdade não foi montado.</li>
+<li>Foi teste de olho para a letra, e de máquina para tempo, memória e tamanho. Nenhuma página foi impressa em papel.</li>
+</ul>
+<h2>Se um dia entrar no programa</h2>
+<ul>
+<li>Ela seria um passo novo, logo depois de abrir o livro e antes de dividir, ligado por quem quiser. Os filtros não mudam.</li>
+<li>Teria de rodar à parte, como o Kraken já roda, porque não existe versão dela para o nosso Python.</li>
+<li>Mexeria no instalador, no lugar onde o projeto guarda o PDF e na tela, que precisaria perguntar a língua do livro.</li>
+<li>O nosso "Tirar o fundo" recusou duas páginas (Livro de Horas 47 como ela vem, Marial 7 com as opções mudadas). Isso teria de ser entendido antes.</li>
+<li>A licença dela (AGPL) é a mesma família do leitor de PDF que já usamos: obriga a dar o código aberto a quem receber o programa, o que você já aceitou.</li>
+</ul>
+<h2>As fotos</h2>
+<div style="page-break-before: always"></div>
+
+<p><img alt="1. Escola de Jesus, página 5: a letra sai inteira, mais clara" src="prints/01-escola-5.jpg" /></p>
+<p><img alt="2. Escola de Jesus, página 7 (número 9): a letra junto da lombada fica falhada" src="prints/02-escola-7.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="3. Escola de Jesus, página 35 (número 37): a letra sai clara, a gravura borrada" src="prints/03-escola-35.jpg" /></p>
+<p><img alt="4. Escola de Jesus, página 41 (número 43): pontos somem" src="prints/04-escola-41.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="5. Destino do socialismo, folha 18, página da direita: a letra sai inteira" src="prints/05-destino-18.jpg" /></p>
+<p><img alt="6. Dicionário de pedagogia, página 100: a letra sai inteira" src="prints/06-dicionario-100.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="7. Dicionário de pedagogia, página 200 (folha 104): a parte borrada quebra igual a hoje" src="prints/07-dicionario-204.jpg" /></p>
+<p><img alt="8. Livro de Horas, página 13: as cores ficam, a moldura se desfaz" src="prints/08-horas-13.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="9. Livro de Horas, página 47: letras douradas somem" src="prints/09-horas-47.jpg" /></p>
+<p><img alt="10. Graduale, página 221: letras e notas furadas" src="prints/10-graduale-221.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="11. Marial, página 7: a letra se quebra na página toda" src="prints/11-marial-7.jpg" /></p>
+<p><img alt="12. Boécio, página 3: a gravura e o carimbo falham" src="prints/12-boecio-3.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="13. Boécio, página 8: alguns pontos do i somem" src="prints/13-boecio-8.jpg" /></p>
+<p><img alt="14. Sabedoria do ser e do nada, página 62 (folha 31): a letra sai inteira" src="prints/14-sabedoria-31.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="15. A ordem dos passos: Destino do socialismo, folha 18, página da esquerda: quase igual" src="prints/15-ordem-destino.jpg" /></p>
+<p><img alt="16. A ordem dos passos: Escola de Jesus, página 7: pior quando a ferramenta passa depois" src="prints/16-ordem-escola.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="17. A ordem dos passos: Sabedoria do ser e do nada, página 62: igual" src="prints/17-ordem-sabedoria.jpg" /></p>
+<p><img alt="18. Com duas opções da própria ferramenta mudadas: Escola de Jesus, página 41: melhora" src="prints/18-opcoes-escola.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="19. Com as duas opções mudadas: Marial, página 7: a letra volta, o papel também" src="prints/19-opcoes-marial.jpg" /></p>
+<p><img alt="20. Com as duas opções mudadas: Livro de Horas, página 47: ainda falta letra" src="prints/20-opcoes-horas.jpg" /></p>
+<div style="page-break-before: always"></div>
+
+<p><img alt="21. Com as duas opções mudadas: Graduale, página 221: não resolve" src="prints/21-opcoes-graduale.jpg" /></p>
+<p class="rodape">Editor de Impressão &middot; gerado em 31/12/2026 às 15:28</p>
+</body>
+</html>
