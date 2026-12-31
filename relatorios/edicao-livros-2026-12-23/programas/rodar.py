@@ -141,6 +141,10 @@ def cmd_auto(nome: str, etapas: str, *opcoes: str) -> int:
     if "--borda" in opcoes:
         guarda(borda_fazer="ortar")
         mostrar("b06 (borda preta, cortar fora)", pedido(P / "b06_borda_cortar.py", 60))
+    for o in opcoes:                     # --luz=80: "Igualar a luz da página" + a "Força do preto" (livro com mancha de umidade)
+        if o.startswith("--luz="):
+            guarda(luz=True, forca_livro=int(o.split("=", 1)[1]))
+            mostrar("b07 (igualar a luz e a força)", pedido(P / "b07_luz.py", 60))
     antes = comecar_rodada()
     r = pedido(P / "b02_rodar.py", 1800)
     mostrar("b02 (Rodar)", r)
