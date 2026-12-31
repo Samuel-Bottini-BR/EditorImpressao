@@ -84,6 +84,7 @@ está na ordem continuada: a figurinha com a margem certa e, quando uma ferramen
 - **Esforço:** alto
 
 ## Decisões
+- D-1198
 - D-1197: Chat 31/12, depois de "Que teste, não entendi", "Como assim deixa a página por escolha dele?" e "Se fizer desse jeito não vai dar problema em nada?", e de saber que nada muda no programa e que se perde a conferência de que o programa guarda a decisão de deixar a página como veio, à pergunta "Você aprova que as duas conferências passem a esperar as três tentativas e o aviso?": "ok"
 - D-1193: Chat 30/12, às duas perguntas do agente do conserto do motor (ordem `relatorios/motor-da-previa-parte3-2026-12-23/ORDEM-conserto-2.md`, item 1, `25074b6a`). "O aviso fica em cima da página ou na faixa de baixo?" (1: em cima da página, sugestão; 2: na faixa de baixo), com a foto `conserto/aviso-resumo.png`: "1" · "Se o filtro falhar numa página na hora do PDF, o programa para e avisa, ou gera assim mesmo?" (1: parar e avisar, como hoje, sugestão; 2: gerar assim mesmo): "1"
 - D-1192: Chat 30/12, ao resumo do pedido novo do motor e à pergunta "Você aprova que o agente do motor continue com este pedido?": "sim, mas agora e o pedido do margens iguais e o do melhorar a qualidade, não tem como fazer essas peças e depois junta com a versão final?"
@@ -160,7 +161,7 @@ Completa: depois, um agente novo confere o conserto inteiro (o da ordem continua
      Está pronto quando: a árvore está limpa, tudo enviado, e nada no ONDE-PAREI contradiz o ramo.
 - **Resumo:** um agente novo muda só as duas conferências do "Tirar o fundo", para esperarem as três tentativas e o aviso; roda todos os
   testes no GitHub; e entrega o conserto do motor. O programa não muda.
-- **Sim do Samuel:** a preencher
+- **Sim do Samuel:** D-1198
 
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega inteiro; o relatório `conserto` nos três formatos; o número e o resultado da rodada do
