@@ -26,6 +26,9 @@ if sys.argv[1] == "ver":
         for y in range(y0 // 20 * 20 + 20, y1, 20):
             d.line((0, (y - y0) * 2, im.width, (y - y0) * 2), fill=(255, 120, 120) if y % 100 else (255, 0, 0))
             d.text((1, (y - y0) * 2 + 1), str(y), fill="blue")
+        if a[n].get("alvo"):                      # o alvo de agora, em verde
+            v = a[n]["alvo"]
+            d.rectangle([(v[0] - x0) * 2, (v[1] - y0) * 2, (v[2] - x0) * 2, (v[3] - y0) * 2], outline=(0, 170, 0), width=3)
         d.text((im.width // 2, 14), f"p. {n}", fill=(0, 130, 0))
         cels.append(im)
     m = Image.new("RGB", (sum(c.width + 8 for c in cels), max(c.height for c in cels)), "white")

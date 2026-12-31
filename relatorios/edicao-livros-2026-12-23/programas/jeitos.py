@@ -15,7 +15,9 @@ JEITOS = {"1": [("Preto e branco de fábrica", {}), ("+ igualar a luz", L), ("+ 
                 ("igualar a luz, força 70", {**L, "forca_preto": 70}), ("igualar a luz, força 85", {**L, "forca_preto": 85})],
           "3": [("Preto e branco de fábrica", {})] + [(f"igualar a luz, força {n}", {**L, "forca_preto": n}) for n in (65, 70, 75, 80)],
           "4": [(n, {**L, "forca_preto": 80, **c}) for n, c in (("luz, Preto e branco de fábrica", {}), ("luz, Sauvola", {A: "sauvola"}), ("luz, Wolf", {A: "wolf"}),
-                ("luz, Sauvola do ScanTailor", {A: "st_sauvola"}), ("luz, Otsu do ScanTailor", {A: "st_otsu"}))]}
+                ("luz, Sauvola do ScanTailor", {A: "st_sauvola"}), ("luz, Otsu do ScanTailor", {A: "st_otsu"}))],
+          "5": [("como está", {}), ("força 20", {"forca_preto": 20}), ("força 35", {"forca_preto": 35}), ("força 75", {"forca_preto": 75}),
+                ("força 90", {"forca_preto": 90}), ("Melhorar", {"filtro": "melhorar"}), ("Mágico pro", {"filtro": "magico_pro"})]}
 if __name__ == "__main__":
     guarda(fpag=int(sys.argv[1]), fzoom=[float(v) for v in sys.argv[2:6]], jeitos=JEITOS[sys.argv[6] if len(sys.argv) > 6 else "1"])
     mostrar("q_forca", pedido(P / "q_forca.py", 900))

@@ -139,8 +139,11 @@ def cmd_auto(nome: str, etapas: str, *opcoes: str) -> int:
     guarda(**kv)
     mostrar("b01 (janela do Automático)", pedido(P / "b01_automatico.py", 120))
     if "--borda" in opcoes:
-        guarda(borda_fazer="ortar")
+        guarda(borda_fazer="ortar", borda_desligar=False)
         mostrar("b06 (borda preta, cortar fora)", pedido(P / "b06_borda_cortar.py", 60))
+    if "--borda-nao" in opcoes:             # desliga a caixa (b06)
+        guarda(borda_desligar=True)
+        mostrar("b06 (borda preta desligada)", pedido(P / "b06_borda_cortar.py", 60))
     for o in opcoes:                     # --luz=80: "Igualar a luz da página" + a "Força do preto" (livro com mancha de umidade)
         if o.startswith("--luz="):
             guarda(luz=True, forca_livro=int(o.split("=", 1)[1]), jeito_pb=None)

@@ -3,7 +3,9 @@
 # GUARDA["borda_ate"] (parte do texto; se não houver, fica o de fábrica). Mostra as opções e fotografa.
 m = GUARDA["auto"]; op = m.painel_de_opcoes; c = op.controles
 m.lista.escolher("cortar"); esperar(1)
-if not c["borda_preta"].isChecked():
+# GUARDA["borda_desligar"]: desliga a caixa (Ontologia, 31/12: a sombra cinza da lombada contava como tarja do scanner e o
+# "cortar fora" comia a última letra das linhas em mais de 60 páginas)
+if c["borda_preta"].isChecked() == bool(GUARDA.get("borda_desligar")):
     c["borda_preta"].click()
 esperar(1)
 for chave, quer in (("borda_preta_fazer", GUARDA.get("borda_fazer", "ortar")), ("borda_preta_ate", GUARDA.get("borda_ate"))):
