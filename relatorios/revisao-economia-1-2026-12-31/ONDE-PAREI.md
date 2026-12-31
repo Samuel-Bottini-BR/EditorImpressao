@@ -12,7 +12,7 @@ por página em `l\`, os resultados das medidas).
 
 ## Situação
 
-Item 1 em andamento: 150 de 223 páginas olhadas.
+Item 1 em andamento: 200 de 223 páginas olhadas.
 
 ## Plano (copiado da ordem)
 
@@ -23,7 +23,7 @@ Item 1 em andamento: 150 de 223 páginas olhadas.
 
 ## As páginas, uma linha cada
 
-Olhadas 150 de 223, cada uma ao lado do original.
+Olhadas 200 de 223, cada uma ao lado do original.
 
 - 1: em branco, posta por quem editou; certa (não existe no scan)
 - 2 (impressa 6): certa; sujeirinhas do scan
@@ -175,3 +175,53 @@ Olhadas 150 de 223, cada uma ao lado do original.
 - 148 (impressa 152): certa
 - 149 (impressa 153): ERRO 2: abertura, texto 15 mm mais alto que no livro
 - 150 (impressa 154): certa
+- 151 (impressa 155): certa
+- 152 (impressa 156): certa
+- 153 (impressa 157): certa
+- 154 (impressa 158): ERRO 1: página curta, texto 16 mm mais baixo que nas outras; risquinho do scan depois de "aqui"
+- 155 (impressa 159): ERRO 2: abertura, texto 14 mm mais alto que no livro
+- 156 (impressa 160): certa
+- 157 (impressa 161): certa
+- 158 (impressa 162): certa
+- 159 (impressa 163): certa
+- 160 (impressa 164): certa; "164" falhado no scan
+- 161 (impressa 165): certa; letras falhadas no scan ("165", "até", "proletário")
+- 162 (impressa 166): ERRO 1: página curta, texto 16 mm mais baixo que nas outras
+- 163 (impressa 167): ERRO 2: abertura, texto 14 mm mais alto que no livro
+- 164 (impressa 168): certa
+- 165 (impressa 169): certa
+- 166 (impressa 170): certa
+- 167 (impressa 171): certa
+- 168 (impressa 172): certa (termina 12 mm antes, como no livro)
+- 169 (impressa 173): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 170 (impressa 174): certa
+- 171 (impressa 175): certa
+- 172 (impressa 176): certa
+- 173 (impressa 177): certa
+- 174 (impressa 178): certa
+- 175 (impressa 179): certa
+- 176 (impressa 180): certa
+- 177 (impressa 181): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 178 (impressa 182): certa
+- 179 (impressa 183): certa
+- 180 (impressa 184): certa
+- 181 (impressa 185): certa
+- 182 (impressa 186): ERRO 1: página curta, texto 16 mm mais baixo que nas outras; uma pinta do scan no branco do pé
+- 183 (impressa 187): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 184 (impressa 188): certa
+- 185 (impressa 189): certa
+- 186 (impressa 190): certa
+- 187 (impressa 191): certa
+- 188 (impressa 192): certa
+- 189 (impressa 193): certa
+- 190 (impressa 194): certa
+- 191 (impressa 195): certa
+- 192 (impressa 196): certa
+- 193 (impressa 197): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 194 (impressa 198): certa
+- 195 (impressa 199): certa
+- 196 (impressa 200): certa
+- 197 (impressa 201): certa
+- 198 (impressa 202): ERRO 1: página curta, texto 4 mm mais baixo que nas outras; página curta, texto só 4 mm mais baixo (termina perto do pé); certa
+- 199 (impressa 203): ERRO 2: abertura, texto 15 mm mais alto que no livro
+- 200 (impressa 204): certa; as linhas têm um degrau no meio (a folha estava dobrada ou rasgada): é do scan

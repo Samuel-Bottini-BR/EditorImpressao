@@ -26,4 +26,11 @@ N = {
 134: 'certa; letras riscadas no scan ("realizações", "Rússia")',
 136: 'certa; risquinhos do scan entre as linhas',
 146: 'página curta, texto só 3 mm mais baixo (uma pinta do scan no pé segurou a altura); certa',
+154: 'risquinho do scan depois de "aqui"',
+160: 'certa; "164" falhado no scan',
+161: 'certa; letras falhadas no scan ("165", "até", "proletário")',
+168: 'certa (termina 12 mm antes, como no livro)',
+182: 'uma pinta do scan no branco do pé',
+198: 'página curta, texto só 4 mm mais baixo (termina perto do pé); certa',
+200: 'certa; as linhas têm um degrau no meio (a folha estava dobrada ou rasgada): é do scan',
 }
