@@ -60,10 +60,12 @@ import copy
 import dataclasses
 import logging
 import threading
+import traceback
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from core import etapas as E
+from core import motor_da_pagina
 
 _log = logging.getLogger(__name__)
 
@@ -530,6 +532,15 @@ class MedidaDaFolha:
     # ConfigFolha.tampa_do_scanner ([rotacao, x0, y0, x1, y1], ou [rotacao]
     # quando procurada e nada achado); None = nao procurada (quem mede sem ela)
     tampa: list | None = None
+    # D-1188/D-1193 (30/12/2026): o que falhou nesta folha e não passou, {ferramenta: motivo} (core/motor_da_pagina,
+    # "quando uma ferramenta falha"). Com "automatico", a folha não pôde ser medida: o resto daqui não vale nada, e quem
+    # aplica a deixa como estava.
+    falhas: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def nao_deu(self) -> bool:
+        """A folha não pôde ser medida (nem depois de tentar de novo)?"""
+        return "automatico" in self.falhas
 
 
 def fotografar(projeto, pedido: Pedido) -> Fotografia:
@@ -583,15 +594,10 @@ def medir(foto: Fotografia, progresso: Callable | None = None,
     angulo, o corte (so para o aviso) e, por pagina, os avisos de cor e de
     pagina em branco e as duas contas do endireitar. Nunca toca no projeto.
     `cancelado()` True = para (levanta core.pipeline.Cancelou). Uma folha por
-    vez na memoria."""
-    from core import analise, dividir_a_mao
+    vez na memoria. A folha que falha nao para as outras (_medir_a_folha)."""
+    from core import analise
     from core import pipeline as P
-    from core.borda_preta import pintar_fora
-    from core.dividir import Lombada, dividir_imagem
-    from core.endireitar import Inclinacao, detectar_angulo, girar_90
-    from core.pdf_io import abrir_pdf, dpi_real_da_pagina, info_paginas, pagina_para_array
-    from core.recortar import Recorte, detectar_bordas
-    from modelos import METADE_DIREITA, METADE_ESQUERDA, METADE_INTEIRA, ConfigPagina
+    from core.pdf_io import abrir_pdf, info_paginas
 
     medidas: dict[int, MedidaDaFolha] = {}
     doc = abrir_pdf(foto.caminho)
@@ -599,77 +605,109 @@ def medir(foto: Fotografia, progresso: Callable | None = None,
         infos = info_paginas(doc)
         fora = analise.tamanhos_fora_do_padrao([(i.largura_pt, i.altura_pt) for i in infos])
         total = len(foto.folhas)
-        es = P.endireitar_scantailor
         for n, f in enumerate(foto.folhas):
             if cancelado is not None and cancelado():
                 raise P.Cancelou()
             if progresso is not None:
                 progresso(n, total, f"Olhando a folha {n + 1} de {total}")
-            img = pagina_para_array(doc, f.indice, dpi=P.DPI_ANALISE)
-            if f.rotacao:
-                img = girar_90(img, f.rotacao)
-            # Etapa 9b-2 (D-559, 27/10/2026, Central `ac-tampa`: "sumir em todo
-            # o livro, e o Kaique escolhe por livro cortar ou pintar de branco";
-            # D-097: "É para sumir totalmente."): a tampa do scanner e procurada
-            # em TODA folha que o Automatico olha (a mesma regra do dividir a
-            # mao, core/dividir_a_mao.achar_a_tampa, que nao pega moldura
-            # impressa: varredura das 2.903 folhas do acervo na etapa 4), e o
-            # resto da medida e feito na folha ja sem ela (como o "dividir
-            # esta": a lombada, o angulo e o corte nao confundem a faixa preta
-            # com o livro). Sem tampa (quase todo livro) a imagem e a mesma.
-            tampa = dividir_a_mao.achar_a_tampa(img, f.rotacao, P.DPI_ANALISE) or [f.rotacao]
-            if len(tampa) == 5:
-                img = pintar_fora(img, tuple(tampa[1:]))
-            if f.redividir:
-                lombada = P.achar_divisao(img, foto.dividir_como, P.DPI_ANALISE)
-                dividir = bool(lombada.e_paisagem)
-                posicao, confianca, paisagem = lombada.posicao, lombada.confianca, lombada.e_paisagem
-            else:
-                dividir, posicao = f.dividir, f.posicao_corte
-                lombada = Lombada(posicao, 1.0, dividir)
-                confianca, paisagem = 1.0, dividir
-            sobra = (P.achar_sobra(img, P.DPI_ANALISE)
-                     if foto.cortar_sobra and not dividir and f.rotacao == 0 else None)
-            inclinacao = detectar_angulo(img) if foto.vai_endireitar else Inclinacao(0.0, 0.0)
-            recorte = detectar_bordas(img, dpi=P.DPI_ANALISE) if foto.vai_cortar else Recorte.inteiro()
-            dpi_real = dpi_real_da_pagina(doc, f.indice)
-            alertas = analise.analisar_folha(
-                img, lombada, inclinacao, recorte,
-                vai_dividir=foto.vai_dividir and f.redividir,
-                vai_endireitar=foto.vai_endireitar, vai_cortar=foto.vai_cortar,
-                dpi_real=dpi_real, tamanho_fora_do_padrao=bool(fora[f.indice]))
-            if dividir:
-                esq, dir_ = dividir_imagem(img, posicao)
-                pedacos = [(METADE_ESQUERDA, esq), (METADE_DIREITA, dir_)]
-            else:
-                pedacos = [(METADE_INTEIRA, img)]
-            medir_as_duas = (foto.vai_endireitar and es.jeito_do_livro(foto.livro)
-                             == es.JEITO_SCANTAILOR)
-            partes = []
-            for metade, pedaco in pedacos:
-                filtro = f.filtros.get(metade) or f.filtros.get(METADE_INTEIRA) \
-                    or next(iter(f.filtros.values()), "original")
-                avisos, tem_cor = analise.analisar_pagina(pedaco, filtro)
-                discorda, angulo = False, (inclinacao.angulo if foto.vai_endireitar else None)
-                if medir_as_duas:
-                    provisoria = ConfigPagina(indice=0, folha=f.indice, metade=metade,
-                                              endireitar_como=f.endireitar_como.get(metade))
-                    contas: dict = {}
-                    P._geometria(pedaco, provisoria, foto.livro, dpi=P.DPI_ANALISE,
-                                 dpi_do_scan=dpi_real, medidas=contas, com_o_corte=False)
-                    discorda = bool(contas.get("discordam"))
-                    angulo = P._angulo_que_valeu(contas, angulo)
-                partes.append((metade, avisos, bool(tem_cor), discorda, angulo))
-            medidas[f.indice] = MedidaDaFolha(
-                f.indice, dividir, float(posicao), float(confianca), bool(paisagem), sobra,
-                float(inclinacao.angulo), float(inclinacao.confianca), alertas, partes,
-                tampa=list(tampa))
-            del img
+            medidas[f.indice] = _medir_a_folha(doc, foto, f, bool(fora[f.indice]))
         if progresso is not None:
             progresso(total, total, "Pronto")
     finally:
         doc.close()
     return medidas
+
+
+def _medir_a_folha(doc, foto: Fotografia, f: _FolhaParaMedir, fora_do_padrao: bool) -> MedidaDaFolha:
+    """A medida da folha `f`, com o que falhou nela (30/12/2026, D-1188). A conta que falha é tentada de novo; a folha
+    que não passa (não abriu, ou a conta parou) volta marcada (MedidaDaFolha.nao_deu) e as outras seguem. Samuel, D-1193:
+    "só ela fica como estava, com o aviso". Antes, uma folha assim parava o Automático inteiro.
+    Seguro: Cancelou continua subindo."""
+    import registro
+
+    try:
+        medida, falhas = motor_da_pagina.tentar(lambda: _medir_a_folha_uma_vez(doc, foto, f, fora_do_padrao))
+    except Exception as erro:  # noqa: BLE001 - vira o aviso desta folha
+        if getattr(erro, "nao_e_falha", False):
+            raise
+        registro.registrar_erro(f"medir a folha {f.indice + 1}", traceback.format_exc())
+        return MedidaDaFolha(f.indice, f.dividir, f.posicao_corte, 0.0, f.dividir, None, 0.0, 0.0, [], [],
+                             falhas={"automatico": motor_da_pagina.qual_motivo(erro)})
+    medida.falhas = dict(falhas or {})
+    return medida
+
+
+def _medir_a_folha_uma_vez(doc, foto: Fotografia, f: _FolhaParaMedir, fora_do_padrao: bool) -> MedidaDaFolha:
+    """A conta de _medir_a_folha: o corpo do laço que era de `medir`, linha por linha."""
+    from core import analise, dividir_a_mao
+    from core import pipeline as P
+    from core.borda_preta import pintar_fora
+    from core.dividir import Lombada, dividir_imagem
+    from core.endireitar import Inclinacao, detectar_angulo, girar_90
+    from core.pdf_io import dpi_real_da_pagina, pagina_para_array
+    from core.recortar import Recorte, detectar_bordas
+    from modelos import METADE_DIREITA, METADE_ESQUERDA, METADE_INTEIRA, ConfigPagina
+
+    es = P.endireitar_scantailor
+    img = pagina_para_array(doc, f.indice, dpi=P.DPI_ANALISE)
+    if f.rotacao:
+        img = girar_90(img, f.rotacao)
+    # Etapa 9b-2 (D-559, 27/10/2026, Central `ac-tampa`: "sumir em todo
+    # o livro, e o Kaique escolhe por livro cortar ou pintar de branco";
+    # D-097: "É para sumir totalmente."): a tampa do scanner e procurada
+    # em TODA folha que o Automatico olha (a mesma regra do dividir a
+    # mao, core/dividir_a_mao.achar_a_tampa, que nao pega moldura
+    # impressa: varredura das 2.903 folhas do acervo na etapa 4), e o
+    # resto da medida e feito na folha ja sem ela (como o "dividir
+    # esta": a lombada, o angulo e o corte nao confundem a faixa preta
+    # com o livro). Sem tampa (quase todo livro) a imagem e a mesma.
+    tampa = dividir_a_mao.achar_a_tampa(img, f.rotacao, P.DPI_ANALISE) or [f.rotacao]
+    if len(tampa) == 5:
+        img = pintar_fora(img, tuple(tampa[1:]))
+    if f.redividir:
+        lombada = P.achar_divisao(img, foto.dividir_como, P.DPI_ANALISE)
+        dividir = bool(lombada.e_paisagem)
+        posicao, confianca, paisagem = lombada.posicao, lombada.confianca, lombada.e_paisagem
+    else:
+        dividir, posicao = f.dividir, f.posicao_corte
+        lombada = Lombada(posicao, 1.0, dividir)
+        confianca, paisagem = 1.0, dividir
+    sobra = (P.achar_sobra(img, P.DPI_ANALISE)
+             if foto.cortar_sobra and not dividir and f.rotacao == 0 else None)
+    inclinacao = detectar_angulo(img) if foto.vai_endireitar else Inclinacao(0.0, 0.0)
+    recorte = detectar_bordas(img, dpi=P.DPI_ANALISE) if foto.vai_cortar else Recorte.inteiro()
+    dpi_real = dpi_real_da_pagina(doc, f.indice)
+    alertas = analise.analisar_folha(
+        img, lombada, inclinacao, recorte,
+        vai_dividir=foto.vai_dividir and f.redividir,
+        vai_endireitar=foto.vai_endireitar, vai_cortar=foto.vai_cortar,
+        dpi_real=dpi_real, tamanho_fora_do_padrao=fora_do_padrao)
+    if dividir:
+        esq, dir_ = dividir_imagem(img, posicao)
+        pedacos = [(METADE_ESQUERDA, esq), (METADE_DIREITA, dir_)]
+    else:
+        pedacos = [(METADE_INTEIRA, img)]
+    medir_as_duas = (foto.vai_endireitar and es.jeito_do_livro(foto.livro)
+                     == es.JEITO_SCANTAILOR)
+    partes = []
+    for metade, pedaco in pedacos:
+        filtro = f.filtros.get(metade) or f.filtros.get(METADE_INTEIRA) \
+            or next(iter(f.filtros.values()), "original")
+        avisos, tem_cor = analise.analisar_pagina(pedaco, filtro)
+        discorda, angulo = False, (inclinacao.angulo if foto.vai_endireitar else None)
+        if medir_as_duas:
+            provisoria = ConfigPagina(indice=0, folha=f.indice, metade=metade,
+                                      endireitar_como=f.endireitar_como.get(metade))
+            contas: dict = {}
+            P._geometria(pedaco, provisoria, foto.livro, dpi=P.DPI_ANALISE,
+                         dpi_do_scan=dpi_real, medidas=contas, com_o_corte=False)
+            discorda = bool(contas.get("discordam"))
+            angulo = P._angulo_que_valeu(contas, angulo)
+        partes.append((metade, avisos, bool(tem_cor), discorda, angulo))
+    return MedidaDaFolha(
+        f.indice, dividir, float(posicao), float(confianca), bool(paisagem), sobra,
+        float(inclinacao.angulo), float(inclinacao.confianca), alertas, partes,
+        tampa=list(tampa))
 
 
 # --- aplicar (no fio da janela: muda o projeto, numa acao do Historico) -------
@@ -846,6 +884,14 @@ def aplicar(projeto, pedido: Pedido, medidas: dict[int, MedidaDaFolha] | None = 
     devolveria); mexer nas paginas que a pessoa escolheu pular (D-004)."""
     medidas = medidas or {}
     g = _Gravador(projeto)
+    todas = medidas
+    medidas = {i: m for i, m in todas.items() if not m.nao_deu}
+    if len(medidas) < len(todas):
+        # D-1193: a folha que não deu para medir fica como estava. É o mesmo pedido, "em páginas escolhidas": todas as
+        # dele menos as dela (assim uma etapa ligada agora no livro todo não passa a valer nela)
+        nao_deu = {i for i, m in todas.items() if m.nao_deu}
+        pedido = dataclasses.replace(pedido, paginas=[p.indice for p in _paginas_do_pedido(projeto, pedido)
+                                                      if p.folha not in nao_deu])
     opcoes = pedido.opcoes or {}
     etapas_pedidas = [e for e in pedido.etapas if e in ETAPAS]
     # pelas PAGINAS (objetos), nao pelos numeros: o Dividir renumera (_Puladas)
@@ -890,6 +936,7 @@ def aplicar(projeto, pedido: Pedido, medidas: dict[int, MedidaDaFolha] | None = 
                 g.no_livro(CAMPO_DO_LIVRO[etapa], True)
         _desligar_as_desmarcadas(projeto, pedido, etapas_pedidas, g)   # D-589
         _avisos_medidos(projeto, pedido, medidas, g)
+        _avisos_das_falhas(projeto, pedido, todas, g)
         _a_tampa(projeto, medidas, g)                  # etapa 9b-2 (D-559)
         if pedido.no_livro_todo or etapas_pedidas:
             g.no_livro("passou_pelo_automatico", True)
@@ -1220,6 +1267,30 @@ def _avisos_medidos(projeto, pedido: Pedido, medidas, g: _Gravador) -> None:
             g.na_pagina(pagina, "alertas", depois)
 
 
+def _avisos_das_falhas(projeto, pedido: Pedido, medidas, g: _Gravador) -> None:
+    """O que falhou em cada folha vira aviso dela, e o que agora deu certo sai (D-1188). Só o que fica no projeto: o
+    dividir, a sobra e a folha que não deu para medir; as outras contas são feitas de novo quando a página é desenhada, e
+    o aviso é da página. As páginas da folha com aviso novo voltam a "não conferida", senão ele não apareceria."""
+    da_etapa = {"dividir": DIVIDIR, "sobra": CORTAR}
+    for folha in projeto.folhas:
+        medida = medidas.get(folha.indice)
+        if medida is None:
+            continue
+        so_de = ("automatico",) if medida.nao_deu else tuple(
+            f for f in motor_da_pagina.FALHAS_DA_FOLHA if da_etapa.get(f) is None or da_etapa[f] in pedido.etapas)
+        nova = copy.copy(folha)
+        antes = motor_da_pagina.falhas_de(folha)
+        if not motor_da_pagina.por_as_falhas(nova, {f: m for f, m in medida.falhas.items() if f in so_de}, so_de):
+            continue
+        for campo in ("alertas", "alertas_aceitos", "revisada"):
+            if getattr(nova, campo) != getattr(folha, campo):
+                g.na_folha(folha, campo, getattr(nova, campo))
+        if set(motor_da_pagina.falhas_de(folha)) - set(antes):
+            for pagina in projeto.paginas:
+                if pagina.folha == folha.indice and pagina.revisada:
+                    g.na_pagina(pagina, "revisada", False)
+
+
 # --- tudo de uma vez (testes e linha de comando) -----------------------------
 
 def rodar(projeto, pedido: Pedido, progresso=None, cancelado=None) -> Resultado:
@@ -1498,7 +1569,7 @@ def _medidas_das_outras_folhas(foto: Fotografia, outras: list[_FolhaParaMedir],
         if guardada is None:
             uma = dataclasses.replace(foto, folhas=[f])
             guardada = medir(uma, cancelado=cancelado)[f.indice]
-            if chave is not None:
+            if chave is not None and not guardada.falhas:       # medida com erro não fica guardada (D-1188)
                 with _TRANCA_DAS_MEDIDAS:
                     _MEDIDAS_GUARDADAS[chave] = guardada
                     while len(_MEDIDAS_GUARDADAS) > MAX_MEDIDAS_GUARDADAS:
@@ -1557,6 +1628,10 @@ def depois_da_pagina(doc, copia, pedido: Pedido, indice: int, dpi: int,
             medidas.update(_medidas_das_outras_folhas(foto, outras, cancelado, andamento))
     if cancelado is not None and cancelado():
         raise P.Cancelou()
+    if folha in medidas:
+        # o que falhou na folha desta página, para quem mostra o "depois" (D-1188)
+        motor_da_pagina.contar_as_falhas({f: m for f, m in medidas[folha].falhas.items()
+                                          if f in motor_da_pagina.FALHAS_DA_FOLHA})
     aplicar(copia, pedido, medidas)
     if margens and getattr(copia, "margens_iguais", False):
         # a primeira passada do PDF (P.processar), na copia ja com o pedido:
@@ -1861,7 +1936,7 @@ def avisos_do_livro(projeto, medidas: dict[int, MedidaDaFolha]) -> int:
     mudaram = 0
     for folha in projeto.folhas:
         medida = medidas.get(folha.indice)
-        if medida is None:
+        if medida is None or medida.nao_deu:        # não deu para medir: os avisos dela ficam como estão
             continue
         novos = _juntar_avisos(folha.alertas, medida.alertas, set(_DA_FOLHA_SEMPRE))
         if novos != folha.alertas:

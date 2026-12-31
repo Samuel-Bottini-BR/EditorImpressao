@@ -55,6 +55,9 @@ from typing import Callable, Sequence
 
 import numpy as np
 
+from core.motor_da_pagina import MEMORIA, NAO_SERVE, MotivoComTipo
+from core.st_ferramentas import motivo_de_nao_abrir
+
 _log = logging.getLogger(__name__)
 
 CAMINHO_DLL = Path(__file__).resolve().parent / "nativo" / "st_gravura.dll"
@@ -115,7 +118,7 @@ class ResultadoGravura:
 
 
 # O começo do motivo quando a DLL responde que faltou memória (ver detectar).
-_MOTIVO_FALTOU_MEMORIA = "Faltou memória para achar as gravuras desta página."
+_MOTIVO_FALTOU_MEMORIA = MotivoComTipo("Faltou memória para achar as gravuras desta página.", MEMORIA)
 
 
 def faltou_memoria(resultado: ResultadoGravura) -> bool:
@@ -140,7 +143,6 @@ class DetectorGravuraScanTailor:
     def __init__(self, caminho: Path | None = None) -> None:
         self.caminho = Path(caminho or CAMINHO_DLL).resolve()   # o ctypes quer caminho completo
         self._dll = None
-        self._tentou = False
         self._motivo: str | None = None
         self._detalhe: str | None = None
         self._pasta_do_qt = None   # guarda o registro da pasta de DLLs do PySide6
@@ -149,36 +151,39 @@ class DetectorGravuraScanTailor:
     # ------------------------------------------------------------ carregar
 
     def _carregar(self):
-        """Abre a DLL uma única vez. Em caso de falha, guarda o motivo e devolve None."""
+        """Abre a DLL uma única vez. Em caso de falha, guarda o motivo e devolve None; a próxima chamada tenta de novo
+        (como em core/st_ferramentas, 30/12/2026, D-1188)."""
         with self._tranca:
-            if self._tentou:
+            if self._dll is not None:
                 return self._dll
-            self._tentou = True
+            self._detalhe = None
             if os.name != "nt":
-                self._motivo = "O detector de gravura do ScanTailor só existe para Windows."
+                self._motivo = motivo_de_nao_abrir("O detector de gravura do ScanTailor só existe para Windows.")
                 return None
             if not self.caminho.is_file():
-                self._motivo = ("O detector de gravura do ScanTailor não foi encontrado "
-                                f"(falta {self.caminho.name}).")
+                self._motivo = motivo_de_nao_abrir("O detector de gravura do ScanTailor não foi encontrado "
+                                                   f"(falta {self.caminho.name}).")
                 return None
             try:
                 # A DLL usa o Qt6Core/Qt6Gui do PySide6: a pasta dele entra na busca de DLLs.
                 import PySide6
 
-                self._pasta_do_qt = os.add_dll_directory(str(Path(PySide6.__file__).parent))
+                if self._pasta_do_qt is None:
+                    self._pasta_do_qt = os.add_dll_directory(str(Path(PySide6.__file__).parent))
                 dll = ctypes.CDLL(str(self.caminho))
                 _preparar_funcoes(dll)
                 versao = dll.st_gravura_versao_api()
             except Exception as erro:  # noqa: BLE001 - nada aqui pode derrubar o programa
-                self._motivo = "O detector de gravura do ScanTailor não abriu."
+                self._motivo = motivo_de_nao_abrir("O detector de gravura do ScanTailor não abriu.", erro)
                 self._detalhe = f"{type(erro).__name__}: {erro}"
                 _log.warning("gravura_scantailor: %s", self._detalhe)
                 return None
             if versao != VERSAO_API:
-                self._motivo = ("O detector de gravura do ScanTailor é de outra versão "
-                                "(recompile com compilar_detector_gravura.py).")
+                self._motivo = motivo_de_nao_abrir("O detector de gravura do ScanTailor é de outra versão "
+                                                   "(recompile com compilar_detector_gravura.py).")
                 self._detalhe = f"versão da DLL {versao}, esperada {VERSAO_API}"
                 return None
+            self._motivo = None
             self._dll = dll
             return dll
 
@@ -332,18 +337,19 @@ def motivo_de_recusa(largura: int, altura: int, trabalho_l: int, trabalho_a: int
     """Por que a página NÃO pode ir para a DLL (ver TRAVA DE SEGURANÇA no topo), ou None.
 
     largura/altura: a página que entra; trabalho_l/trabalho_a: o retângulo de
-    trabalho (a própria página, sem geometria), no DPI dpi_x/dpi_y.
+    trabalho (a própria página, sem geometria), no DPI dpi_x/dpi_y. Vem com o
+    tipo NAO_SERVE (tentar de novo não adianta).
     """
     for dpi in (dpi_x, dpi_y):
         if not DPI_MINIMO <= dpi <= DPI_MAXIMO:
-            return (f"O DPI da página ({dpi}) está fora da faixa que o detector de gravura "
-                    f"aceita ({DPI_MINIMO} a {DPI_MAXIMO}).")
+            return MotivoComTipo(f"O DPI da página ({dpi}) está fora da faixa que o detector de gravura "
+                                 f"aceita ({DPI_MINIMO} a {DPI_MAXIMO}).", NAO_SERVE)
     reduzida = tamanho_a_300_dpi(trabalho_l, trabalho_a, dpi_x, dpi_y)
     if min(largura, altura, trabalho_l, trabalho_a, *reduzida) < LADO_MINIMO:
-        return ("A página é pequena demais para o detector de gravura "
-                f"(menos de {LADO_MINIMO} pontos de lado).")
+        return MotivoComTipo("A página é pequena demais para o detector de gravura "
+                             f"(menos de {LADO_MINIMO} pontos de lado).", NAO_SERVE)
     if max(largura * altura, trabalho_l * trabalho_a, reduzida[0] * reduzida[1]) > PONTOS_MAXIMOS:
-        return "A página é grande demais para o detector de gravura."
+        return MotivoComTipo("A página é grande demais para o detector de gravura.", NAO_SERVE)
     return None
 
 

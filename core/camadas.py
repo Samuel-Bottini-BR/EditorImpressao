@@ -76,6 +76,8 @@ import cv2
 import fitz  # PyMuPDF
 import numpy as np
 
+from core import motor_da_pagina
+
 # A mesma tranca de core/pdf_io.py: duas threads no MuPDF ao mesmo tempo podem
 # travar o processo (achado de 08/09/2026). Tudo que chama o fitz aqui passa
 # por ela; a detecção de figuras e as contas em numpy ficam de fora.
@@ -615,11 +617,14 @@ def camadas_da_pagina(doc: fitz.Document, indice: int) -> CamadasDaPagina | None
 
     Não decodifica imagem nenhuma: lê a lista de imagens e o conteúdo da
     página (milissegundos). Qualquer erro vira None: na dúvida, segue como hoje.
+    Falta de memória também, mas com o recado da falha (30/12/2026).
     """
     try:
         with _TRANCA:
             return _reconhecer(doc, indice)
-    except Exception:  # noqa: BLE001 - PDF estranho não derruba nada
+    except Exception as erro:  # noqa: BLE001 - PDF estranho não derruba nada
+        if motor_da_pagina.faltou_memoria(erro):
+            motor_da_pagina.falhou("tirar_o_fundo", erro)
         return None
 
 
@@ -1568,6 +1573,7 @@ def tirar_fundo(doc: fitz.Document, indice: int, dpi: float | None = None,
             peso = cv2.resize(peso, (pequena.largura, pequena.altura),
                               interpolation=cv2.INTER_LINEAR)
     except Exception as erro:  # noqa: BLE001 - sem detector, não arrisca a figura
+        motor_da_pagina.falhou("tirar_o_fundo", erro)
         return PaginaSemFundo(None, DEIXADA_INTACTA,
                               "O detector de figuras falhou nesta página; ela fica como "
                               "está, para não apagar uma figura.", lidas.dpi,

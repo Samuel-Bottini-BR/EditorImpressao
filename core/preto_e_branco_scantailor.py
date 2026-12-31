@@ -65,6 +65,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from core import motor_da_pagina
 from core import st_ferramentas as st
 
 _log = logging.getLogger(__name__)
@@ -235,7 +236,8 @@ def preto_e_branco(img: np.ndarray, metodo: str, forca=50, dpi=None, *,
 
     dpi None ou inválido: sai pela altura (pontinhos_scantailor.dpi_pela_altura,
     a mesma suposição do "Limpar a sujeira"). Devolve a imagem (0 e 255) ou
-    None se a DLL não puder rodar (o motivo vai para o log, uma vez)."""
+    None se a DLL não puder rodar (o motivo vai para o log, uma vez, e para o
+    recado da falha, motor_da_pagina.falhou)."""
     from core import pontinhos_scantailor
 
     try:
@@ -249,4 +251,5 @@ def preto_e_branco(img: np.ndarray, metodo: str, forca=50, dpi=None, *,
     if resultado.disponivel:
         return resultado.imagem
     _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+    motor_da_pagina.falhou("jeito_do_preto", resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
     return None

@@ -45,7 +45,8 @@ from core import st_ferramentas as st  # noqa: E402
 from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO, TIRAR_FUNDO  # noqa: E402
 from tests.test_decisoes_9b2 import app, janela, pasta  # noqa: F401, E402 - fixtures
 from tests.test_motor_da_previa import pdf  # noqa: F401, E402 - fixture
-from tests.test_motor_da_previa_parte3 import _assentar, _diferenca, _esperar, _no_pdf  # noqa: E402
+from tests.test_motor_da_previa_parte3 import _assentar as _a_tela_para  # noqa: E402
+from tests.test_motor_da_previa_parte3 import _diferenca, _esperar, _no_pdf  # noqa: E402
 
 MEMORIA = "Faltou memória no computador. Feche os programas que não estiver usando e tente de novo."
 PAROU = "A ferramenta parou no meio e não disse por quê. Tente de novo. Se repetir, avise o Samuel."
@@ -124,6 +125,16 @@ def _modelo(monkeypatch, erro: Erro) -> None:
     monkeypatch.setattr(dr._detector, "_sessao", Sessao())
 
 
+def _leitor_de_texto(monkeypatch, erro: Erro) -> None:
+    """O leitor que acha as linhas do texto não consegue rodar. Sem o arquivo dele (o GitHub não tem `modelos`) não há o
+    que falhar: o programa usa o outro jeito de sempre."""
+    from core import ocr_doctr
+
+    if not ocr_doctr.CAMINHO_MODELO.exists():
+        pytest.skip("o modelo do leitor de texto não está nesta cópia")
+    _levanta(monkeypatch, erro, "core.linhas_do_texto", "_detector", "linhas_da_pagina")
+
+
 def _doxapy(monkeypatch, erro: Erro) -> None:
     import doxapy
 
@@ -164,8 +175,7 @@ FERRAMENTAS = {
     "gravura": (PB, {}, "Achar gravuras e fotos", 1, lambda m, e: _levanta(m, e, "core.detectar_regioes", "detectar")),
     # a reserva da gravura já tentava duas vezes sozinha antes desta ordem (21/10/2026)
     "gravura_pela_reserva": (PB, {}, "Achar gravuras e fotos", 2, _gravura_dll),
-    "leitor_de_texto": ({**PB, "misto_so_as_letras": True}, {}, "Só as letras", 1,
-                        lambda m, e: _levanta(m, e, "core.linhas_do_texto", "_detector", "linhas_da_pagina")),
+    "leitor_de_texto": ({**PB, "misto_so_as_letras": True}, {}, "Só as letras", 1, _leitor_de_texto),
     "biblioteca_do_preto": (PB, {}, "Preto e branco", 1, _doxapy),
     "filtro_inteiro": (PB, {}, "Preto e branco", 1, lambda m, e: _levanta(m, e, "core.pipeline", "_filtrar_a_pagina")),
     "tirar_fundo": ({"filtro": TIRAR_FUNDO}, {}, "Tirar o fundo", 1, lambda m, e: _levanta(m, e, "core.camadas", "tirar_fundo")),
@@ -198,6 +208,13 @@ def ligeiro(monkeypatch):
 
 
 # --- as ajudas ---------------------------------------------------------------------------------------------------
+
+def _assentar(tela) -> None:
+    """Nada sendo desenhado, nem o tamanho do livro sendo medido (o "Cortar seguindo o conteúdo" refaz as páginas quando a
+    medida do livro inteiro acaba)."""
+    _esperar(lambda: getattr(tela.window(), "medida_do_livro", None) is None, "a medida do livro")
+    _a_tela_para(tela)
+
 
 def _sem_memorias() -> None:
     """Esquece tudo o que o programa lembra enquanto está aberto: como fechar e abrir de novo."""
@@ -232,10 +249,17 @@ def _abrir(janela, pdf: str, tmp_path, ferramenta: str | None = None):  # noqa: 
 def _por(tela, ferramenta: str, indices=(0,)) -> None:
     """Liga a ferramenta (na página 1, ou no livro), como o clique dela faria, sem esperar o desenho."""
     da_pagina, do_livro = FERRAMENTAS[ferramenta][:2]
+    if ferramenta in ("letras_com_a_cor", "suavizar"):
+        # estas duas dão uns pontos diferentes no desenho que ACHA a gravura e nos seguintes, com ela já achada (sem falha
+        # nenhuma, e já antes desta ordem: Lista de bugs, 31/12/2026). Aqui a gravura já está achada quando a pessoa clica
+        tela._registrar("ajuste_filtro", "pagina", list(indices), dict(PB), "prova")
+        _assentar(tela)
     _sem_memorias()
     for campo, valor in do_livro.items():
         setattr(tela.projeto, campo, valor)
     tela._registrar("ajuste_filtro", "pagina", list(indices), dict(da_pagina), "prova")
+    if do_livro.get("cortar_pelo_conteudo"):
+        tela.window()._comecar_a_medir_o_livro()      # como o programa faz ao ligar esta opção
 
 
 def _avisos() -> list[tuple[str, str, object]]:
@@ -424,6 +448,10 @@ def test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo(pdf, 
     fechar o programa. Falha no código antigo: a biblioteca que não abria uma vez só era procurada de novo ao reabrir o
     programa."""
     projeto = _projeto_com(pdf, ferramenta)
+    # a primeira vez acha a gravura e a deixa na página; o desenho seguinte, com ela já achada, tem uns pontos diferentes em
+    # duas ferramentas (ver _por). A comparação é com a gravura já achada
+    _desenhar(projeto)
+    _sem_memorias()
     certa = _desenhar(projeto)
     _sem_memorias()
     sumida = st.BibliotecaScanTailor(tmp_path / "nao_existe.dll")
@@ -438,7 +466,10 @@ def test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo(pdf, 
 def test_d1188_a_falha_no_erros_log_diz_o_que_foi(pdf, falhar, ligeiro, monkeypatch):  # noqa: F811
     """O "Cortar seguindo o conteúdo" falhava sem deixar rastro nenhum, nem no erros.log (Lista de bugs, 30/12)."""
     import registro
+    from core import motor_da_pagina
 
+    # cada falha vai para o erros.log uma vez por sessão, e outro teste pode já ter falhado igual
+    monkeypatch.setattr(motor_da_pagina, "_FALHAS_NO_LOG", set(), raising=False)
     linhas = []
     monkeypatch.setattr(registro, "registrar_erro", lambda origem, detalhe: linhas.append(f"{origem}: {detalhe}"))
     projeto = _projeto_com(pdf, "conteudo")

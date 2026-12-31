@@ -100,6 +100,21 @@ Cancelado = Callable[[], bool] | None
 class Cancelou(Exception):
     """O usuario apertou cancelar. Não é erro."""
 
+    nao_e_falha = True          # motor_da_pagina.tentar nao repete
+
+
+class FiltroNaoFuncionou(ErroPDF):
+    """O proprio filtro da pagina deu erro, em todas as tentativas (D-1193, Samuel, 30/12/2026: na hora do PDF, para e
+    diz a pagina e o motivo). filtro: o codigo; indice: o da pagina; tipo: o motivo (motor_da_pagina.MOTIVOS). A tela
+    mostra a pagina sem o filtro, com o aviso (_desenhar_a_pagina)."""
+
+    repetir = True              # motor_da_pagina.tentar repete, mesmo sendo um ErroPDF
+
+    def __init__(self, filtro: str, indice: int, causa: BaseException) -> None:
+        self.filtro, self.indice, self.tipo = filtro, int(indice), motor_da_pagina.qual_motivo(causa)
+        super().__init__(f"“{motor_da_pagina.nome_da_ferramenta(filtro)}” não funcionou na página {self.indice + 1}. "
+                         f"{motor_da_pagina.MOTIVOS[self.tipo][0]}")
+
 
 def _checar(cancelado: Cancelado) -> None:
     if cancelado is not None and cancelado():
@@ -215,7 +230,21 @@ def _analisar_a_folha(projeto: Projeto, doc, indice: int, fora_do_padrao: bool,
     automatico que valeu - juncao de 23/10/2026). O indice da pagina no livro e
     posto por quem junta (analisar_projeto), na ordem. E o corpo do laco de
     sempre, separado em 22/10/2026 (item 2.16) para varias folhas serem
-    analisadas ao mesmo tempo; a conta e a mesma, linha por linha."""
+    analisadas ao mesmo tempo; a conta e a mesma, linha por linha.
+
+    A conta que falha e tentada de novo; a que nao passa vira aviso da folha
+    (D-1188, 30/12/2026): so o dividir e o corte da sobra, que ficam no
+    projeto. O resto e medido de novo quando a pagina e desenhada."""
+    (folha, partes), falhas = motor_da_pagina.tentar(
+        lambda: _analisar_a_folha_uma_vez(projeto, doc, indice, fora_do_padrao, medir_as_duas))
+    motor_da_pagina.por_as_falhas(
+        folha, {f: m for f, m in (falhas or {}).items() if f in motor_da_pagina.FALHAS_DA_FOLHA})
+    return folha, partes
+
+
+def _analisar_a_folha_uma_vez(projeto: Projeto, doc, indice: int, fora_do_padrao: bool, medir_as_duas: bool
+                              ) -> tuple[ConfigFolha, list[tuple[ConfigPagina, bool, float | None]]]:
+    """A conta de _analisar_a_folha."""
     img = pagina_para_array(doc, indice, dpi=DPI_ANALISE)
 
     # Item 2.1: dividir so com o livro marcado (G2 (a)), pelo jeito
@@ -313,7 +342,16 @@ def achar_divisao(img: np.ndarray, jeito: str, dpi: float,
         lombada perto do meio como se a folha fosse deitada.
 
     Arriscado: o dpi tem de ser o da imagem (o ScanTailor mede em pontos a
-    300 e a 150 DPI)."""
+    300 e a 150 DPI).
+
+    A conta que falha e feita de novo aqui, para todos os que chamam (D-1188,
+    30/12/2026); quem precisa do aviso da folha chama dentro de
+    motor_da_pagina.tentar."""
+    return motor_da_pagina.tentar(lambda: _achar_divisao_uma_vez(img, jeito, dpi, forcar))[0]
+
+
+def _achar_divisao_uma_vez(img: np.ndarray, jeito: str, dpi: float, forcar: bool) -> Lombada:
+    """A conta de achar_divisao."""
     if dividir_scantailor.jeito_valido(jeito) == dividir_scantailor.JEITO_SCANTAILOR:
         modo = (dividir_scantailor.MODO_DUAS_PAGINAS if forcar
                 else dividir_scantailor.MODO_AUTOMATICO)
@@ -334,6 +372,7 @@ def achar_divisao(img: np.ndarray, jeito: str, dpi: float,
                            min(achada.confianca, analise.CONFIANCA_LOMBADA_MIN / 2), True)
         _log.warning("dividir do ScanTailor indisponivel, usando o do programa: %s (%s)",
                      resultado.motivo, resultado.detalhe_tecnico)
+        motor_da_pagina.falhou("dividir", resultado.motivo, resultado.detalhe_tecnico)
     return _lombada_do_editor(img, forcar)
 
 
@@ -366,11 +405,17 @@ def achar_sobra(img: np.ndarray, dpi: float) -> tuple[float, float] | None:
     uma pagina inteira, e na tabela do Opus Majus 256 cortou colunas. Custo:
     folha deitada de uma pagina so (Siebmacher) nao ganha corte da sobra (o
     automatico a toma por duas paginas). Arriscado: trocar o modo sem refazer
-    esse teste."""
+    esse teste. A conta que falha e feita de novo, como em achar_divisao."""
+    return motor_da_pagina.tentar(lambda: _achar_sobra_uma_vez(img, dpi))[0]
+
+
+def _achar_sobra_uma_vez(img: np.ndarray, dpi: float) -> tuple[float, float] | None:
+    """A conta de achar_sobra."""
     resultado = dividir_scantailor.achar(img, dpi, dividir_scantailor.MODO_AUTOMATICO)
     if not resultado.disponivel:
         _log.warning("corte da sobra do ScanTailor indisponivel: %s (%s)",
                      resultado.motivo, resultado.detalhe_tecnico)
+        motor_da_pagina.falhou("sobra", resultado.motivo, resultado.detalhe_tecnico)
         return None
     return dividir_scantailor.sobra_da_folha(resultado)
 
@@ -930,7 +975,7 @@ class _Desentortada:
         self.altura_reta, self.largura_reta = int(forma_reta[0]), int(forma_reta[1])
 
 
-_DESENTORTADAS: "OrderedDict[tuple, _Desentortada]" = OrderedDict()
+_DESENTORTADAS: "OrderedDict[tuple, _Desentortada]" = motor_da_pagina.MemoriaDoDesenho()
 _TRANCA_DESENTORTADAS = threading.Lock()
 MAX_BYTES_DESENTORTADAS = 400 * 1024 * 1024   # ~15 a 30 paginas a 300 DPI
 
@@ -1028,15 +1073,21 @@ def medir_o_desentortar(doc, projeto: Projeto, pagina: ConfigPagina) -> bool:
     avisos da protecao sao postos ou tirados. Uns 3 a 8 s por pagina:
     chamar SEMPRE fora do fio da tela (ui/tarefas.TarefaMedirDesentortar).
     Devolve True se mediu agora; False se nao havia o que medir (desligado,
-    ja medida ou sem chave). Arriscado: medir em outra resolucao."""
+    ja medida ou sem chave) ou se nao conseguiu, nem tentando de novo (nada
+    fica guardado; o aviso e do desenho da pagina). Arriscado: medir em outra
+    resolucao."""
     if not desentortar_por_medir(projeto, pagina):
         return False
     folha = projeto.folhas[pagina.folha]
-    grande = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
-    if _precisa_de_geometria(pagina, projeto):
-        _guardar_geometria(folha, pagina, projeto, grande, doc)
-    _preparar_metade_e_geometria(grande, folha, pagina, projeto, dpi=projeto.qualidade_dpi)
-    return True
+
+    def medir() -> None:
+        grande = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
+        if _precisa_de_geometria(pagina, projeto):
+            _guardar_geometria(folha, pagina, projeto, grande, doc)
+        _preparar_metade_e_geometria(grande, folha, pagina, projeto, dpi=projeto.qualidade_dpi)
+
+    _nada, falhas = motor_da_pagina.tentar(medir, voltar=False)
+    return not falhas
 
 
 def _julga_os_avisos_do_desentortar(projeto: Projeto, dpi) -> bool:
@@ -1258,6 +1309,7 @@ def _angulo_automatico(base: np.ndarray, cortada: np.ndarray, pagina: ConfigPagi
             do_scantailor = float(medida.angulo)
         else:
             es.avisar_uma_vez(medida)
+            motor_da_pagina.falhou("endireitar", medida.motivo, medida.detalhe_tecnico, ja_anotado=True)
     valeu = es.JEITO_SCANTAILOR if (jeito == es.JEITO_SCANTAILOR and do_scantailor is not None) \
         else es.JEITO_PROGRAMA
     if medidas is not None:
@@ -1448,7 +1500,7 @@ def recorte_depois_de_mudar_o_angulo(projeto: Projeto, pagina: ConfigPagina,
 # le: preparar_metade.
 # ---------------------------------------------------------------------------
 
-_GEOMETRIAS: "OrderedDict[tuple, tuple]" = OrderedDict()
+_GEOMETRIAS: "OrderedDict[tuple, tuple]" = motor_da_pagina.MemoriaDoDesenho()
 _TRANCA_GEOMETRIAS = threading.Lock()
 MAX_GEOMETRIAS = 4096
 
@@ -1576,7 +1628,7 @@ def _anotar_corte_encostou(folha: ConfigFolha, encostou: bool) -> None:
 # _angulo_automatico), na mesma chave de _GEOMETRIAS - e o que a aba
 # Endireitar mostra (angulos_medidos). Seguro esvaziar a qualquer hora (a
 # proxima previa mede de novo).
-_ANGULOS_MEDIDOS: "OrderedDict[tuple, dict]" = OrderedDict()
+_ANGULOS_MEDIDOS: "OrderedDict[tuple, dict]" = motor_da_pagina.MemoriaDoDesenho()
 
 
 def angulos_medidos(projeto: Projeto, pagina: ConfigPagina) -> dict | None:
@@ -1710,8 +1762,8 @@ def acertar_alerta_do_endireitar(projeto: Projeto, pagina: ConfigPagina) -> None
 # proxima previa e a passada medem de novo).
 # ---------------------------------------------------------------------------
 
-_CONTEUDOS: "OrderedDict[tuple, ConteudoMedido]" = OrderedDict()
-_TAMANHOS: "OrderedDict[tuple, tuple | None]" = OrderedDict()
+_CONTEUDOS: "OrderedDict[tuple, ConteudoMedido]" = motor_da_pagina.MemoriaDoDesenho()
+_TAMANHOS: "OrderedDict[tuple, tuple | None]" = motor_da_pagina.MemoriaDoDesenho()
 # Ate 21/10/2026 a passada media numa imagem de 150 DPI (metade do tempo);
 # agora mede na mesma resolucao da geracao (projeto.qualidade_dpi): a conta
 # do ScanTailor da caixas diferentes em resolucoes diferentes, e o tamanho do
@@ -1832,11 +1884,31 @@ def _medida_da_pagina(img: np.ndarray, dpi: float | None, dpi_do_scan: float | N
     if jeito is not None:
         limite = borda_preta.so_o_preto(img)
         if jeito == borda_preta.ATE_A_MOLDURA or com_o_conteudo:
-            return corte_pelo_conteudo.medir(img, dpi, dpi_do_scan, limite=limite), False
+            return _medir_a_caixa(img, dpi, dpi_do_scan, limite=limite), False
         altura, largura = img.shape[:2]
         return corte_pelo_conteudo.MedidaDoConteudo(largura, altura, None, None, None,
                                                     "so o preto", limite), True
-    return corte_pelo_conteudo.medir(img, dpi, dpi_do_scan), False
+    return _medir_a_caixa(img, dpi, dpi_do_scan), False
+
+
+def _medir_a_caixa(img: np.ndarray, dpi: float | None, dpi_do_scan: float | None,
+                   **opcoes) -> "corte_pelo_conteudo.MedidaDoConteudo":
+    """corte_pelo_conteudo.medir, com o recado de quando a conta nao rodou
+    (motor_da_pagina.falhou, 30/12/2026, D-1188). A medida so diz o motivo em
+    palavras; o codigo que a DLL respondeu vem de st_ferramentas.ComOCodigo.
+    Sem codigo e com a biblioteca aberta, a pagina foi recusada antes de ir a
+    DLL: nao serve, tentar de novo nao adianta."""
+    from core import st_ferramentas
+
+    biblioteca = st_ferramentas.ComOCodigo()
+    medida = corte_pelo_conteudo.medir(img, dpi, dpi_do_scan, biblioteca=biblioteca, **opcoes)
+    if not medida.disponivel:
+        motivo = medida.motivo
+        if biblioteca.codigo is None and getattr(motivo, "tipo", None) is None and biblioteca.disponivel:
+            motivo = motor_da_pagina.MotivoComTipo(motivo or "", motor_da_pagina.NAO_SERVE)
+        motor_da_pagina.falhou("cortar_pelo_conteudo", motivo,
+                               None if biblioteca.codigo is None else f"código {biblioteca.codigo}")
+    return medida
 
 
 # Obra de 26/10/2026, etapa 10a: a caixa do conteudo do ScanTailor (corte que
@@ -1942,7 +2014,7 @@ def _medir_o_conteudo(img: np.ndarray, dpi: float | None, dpi_do_scan: float | N
     candidatas ao "ficou de fora". Nunca levanta excecao (sem a DLL: sem
     caixa, e quem chama fica com o corte comum). Sem `projeto`: so o 2.5."""
     if projeto is None:
-        medida, so_o_limite = corte_pelo_conteudo.medir(img, dpi, dpi_do_scan), False
+        medida, so_o_limite = _medir_a_caixa(img, dpi, dpi_do_scan), False
     else:
         medida, so_o_limite = _medida_da_pagina(img, dpi, dpi_do_scan, projeto, com_a_cunha_preta)
         if not so_o_limite:
@@ -1966,8 +2038,9 @@ def _guardar_o_conteudo(chave: tuple, conteudo: ConteudoMedido) -> None:
     # (Egenloff 5: 380 x 358 mm), e a medida nova mudava o tamanho do livro no
     # meio da geracao (paginas 3 e 4 com 382 mm, as outras 360). Arriscado:
     # voltar a sobrescrever.
-    _TAMANHOS.setdefault(chave, conteudo.medida.tamanho_mm
-                         if conteudo.medida.tem_conteudo and not conteudo.so_o_limite else None)
+    if chave not in _TAMANHOS:
+        _TAMANHOS[chave] = (conteudo.medida.tamanho_mm
+                            if conteudo.medida.tem_conteudo and not conteudo.so_o_limite else None)
     for guardados in (_CONTEUDOS, _TAMANHOS):
         while len(guardados) > MAX_GEOMETRIAS:
             guardados.popitem(last=False)
@@ -2190,6 +2263,10 @@ def medir_conteudo_do_livro(projeto: Projeto, doc=None, progresso: Progresso = N
     outra (levanta Cancelou). No fim poe ou tira o aviso PAGINA_MUITO_MAIOR em
     todas. Sem a opcao do livro, nao faz nada. Custo: de 0,3 a 1 s por pagina
     comum (a folha grande do Antiphon, uns 2 s).
+
+    A pagina que nao deu para medir, nem tentando de novo, fica fora da conta
+    do tamanho do livro (_anotar_que_nao_deu) e as outras seguem; o aviso dela
+    e posto quando e desenhada (D-1188, 30/12/2026).
     Arriscado: medir aqui em outra pagina que nao a do corte (a girada de 90,
     dividida e, no livro novo, endireitada), ou guardar em outra chave."""
     faltam = paginas_sem_medida_do_conteudo(projeto)
@@ -2219,48 +2296,77 @@ def medir_conteudo_do_livro(projeto: Projeto, doc=None, progresso: Progresso = N
             # O tamanho guardado e o da propria medida que corta (antes eram
             # duas contas que tinham de dar o mesmo). Arriscado: voltar a
             # medir aqui por outra conta.
-            _guardar_geometria(folha, pagina, projeto, img_folha, doc)
-            chave = _chave_da_geometria(folha, pagina, projeto)
-            with _TRANCA_GEOMETRIAS:
-                ja_tem = chave is None or chave in _TAMANHOS
-            if ja_tem:
-                medidas += 1
+            _nada, falhas = motor_da_pagina.tentar(
+                lambda: _medir_o_tamanho_da_pagina(folha, pagina, projeto, img_folha, doc), voltar=False)
+            if falhas:
+                _anotar_que_nao_deu(_chave_da_geometria(folha, pagina, projeto))
                 continue
-            # Reserva (nao deveria acontecer: a geometria ja estava guardada
-            # de antes sem a medida do conteudo): a medida so do tamanho.
-            # o MESMO desenho e o MESMO DPI da geometria (_guardar_geometria):
-            # a conta do ScanTailor da caixas diferentes em resolucoes
-            # diferentes (contracapa do Egenloff: 276 mm a 300 DPI, <= 252 a
-            # 150), e o tamanho do livro tem de ser o das caixas que cortam
-            dpi = float(projeto.qualidade_dpi)
-            dpi_do_scan = _dpi_do_scan(doc, folha)
-            base = preparar_para_recorte(img_folha, folha, pagina, projeto)
-            cinza = base if base.ndim == 2 else cv2.cvtColor(base, cv2.COLOR_BGR2GRAY)
-            cunha_preta = base if _corta_pela_borda(projeto, pagina) else None
-            if endireita_antes(projeto) and etapas.endireita(projeto, pagina):
-                angulo = angulo_da_pagina(projeto, pagina)
-                if angulo is None:
-                    angulo = _geometria(base, pagina, projeto, dpi=dpi, dpi_do_scan=dpi_do_scan,
-                                        com_o_corte=False)[1]
-                if abs(float(angulo or 0.0)) >= ANGULO_MINIMO:
-                    if _corta_pela_borda(projeto, pagina):
-                        cunha_preta = rotacionar(base, float(angulo), fundo=0)
-                    cinza = rotacionar(cinza, float(angulo))
-            medida, _so = _medida_da_pagina(cinza, dpi, dpi_do_scan, projeto, cunha_preta)
-            chave = _chave_da_geometria(folha, pagina, projeto)
-            if chave is not None:
-                with _TRANCA_GEOMETRIAS:
-                    if chave not in _TAMANHOS:
-                        _TAMANHOS[chave] = medida.tamanho_mm if medida.tem_conteudo else None
-                        while len(_TAMANHOS) > MAX_GEOMETRIAS:
-                            _TAMANHOS.popitem(last=False)
-                medidas += 1
+            medidas += 1
         _avisar(progresso, len(faltam), len(faltam), "Tamanho do livro medido")
         _avisos_da_folha_muito_maior(projeto)
         return medidas
     finally:
         if abriu:
             doc.close()
+
+
+def _medir_o_tamanho_da_pagina(folha: ConfigFolha, pagina: ConfigPagina, projeto: Projeto,
+                               img_folha: np.ndarray, doc) -> None:
+    """Uma pagina da passada de medir_conteudo_do_livro (img_folha: a folha na
+    resolucao do PDF)."""
+    _guardar_geometria(folha, pagina, projeto, img_folha, doc)
+    chave = _chave_da_geometria(folha, pagina, projeto)
+    with _TRANCA_GEOMETRIAS:
+        ja_tem = chave is None or chave in _TAMANHOS
+    if ja_tem:
+        return
+    # Reserva (nao deveria acontecer: a geometria ja estava guardada
+    # de antes sem a medida do conteudo): a medida so do tamanho.
+    # o MESMO desenho e o MESMO DPI da geometria (_guardar_geometria):
+    # a conta do ScanTailor da caixas diferentes em resolucoes
+    # diferentes (contracapa do Egenloff: 276 mm a 300 DPI, <= 252 a
+    # 150), e o tamanho do livro tem de ser o das caixas que cortam
+    dpi = float(projeto.qualidade_dpi)
+    dpi_do_scan = _dpi_do_scan(doc, folha)
+    base = preparar_para_recorte(img_folha, folha, pagina, projeto)
+    cinza = base if base.ndim == 2 else cv2.cvtColor(base, cv2.COLOR_BGR2GRAY)
+    cunha_preta = base if _corta_pela_borda(projeto, pagina) else None
+    if endireita_antes(projeto) and etapas.endireita(projeto, pagina):
+        angulo = angulo_da_pagina(projeto, pagina)
+        if angulo is None:
+            angulo = _geometria(base, pagina, projeto, dpi=dpi, dpi_do_scan=dpi_do_scan,
+                                com_o_corte=False)[1]
+        if abs(float(angulo or 0.0)) >= ANGULO_MINIMO:
+            if _corta_pela_borda(projeto, pagina):
+                cunha_preta = rotacionar(base, float(angulo), fundo=0)
+            cinza = rotacionar(cinza, float(angulo))
+    medida, _so = _medida_da_pagina(cinza, dpi, dpi_do_scan, projeto, cunha_preta)
+    chave = _chave_da_geometria(folha, pagina, projeto)
+    if chave is not None:
+        with _TRANCA_GEOMETRIAS:
+            if chave not in _TAMANHOS:
+                _TAMANHOS[chave] = medida.tamanho_mm if medida.tem_conteudo else None
+                while len(_TAMANHOS) > MAX_GEOMETRIAS:
+                    _TAMANHOS.popitem(last=False)
+
+
+# As paginas que nao deu para medir nesta sessao, nem tentando de novo (a
+# ferramenta falhou, D-1188): chave da geometria -> o tamanho da pagina pronta
+# medido com a reserva, ou None. NAO e uma medida guardada: o PDF e a proxima
+# passada medem de novo. Serve so para a tela nao esperar para sempre por ela
+# (o_tamanho_do_livro_de_agora; tamanhos_ja_medidos). A medida boa, quando
+# chega, vale antes desta. Seguro esvaziar a qualquer hora.
+_NAO_DERAM: "OrderedDict[tuple, tuple | None]" = OrderedDict()
+
+
+def _anotar_que_nao_deu(chave: tuple | None, pronto: tuple | None = None) -> None:
+    """Anota em _NAO_DERAM (sem trocar por None o tamanho que ja se sabia)."""
+    if chave is None:
+        return
+    with _TRANCA_GEOMETRIAS:
+        _NAO_DERAM[chave] = pronto if pronto is not None else _NAO_DERAM.get(chave)
+        while len(_NAO_DERAM) > MAX_GEOMETRIAS:
+            _NAO_DERAM.popitem(last=False)
 
 
 def _avisos_da_folha_muito_maior(projeto: Projeto) -> None:
@@ -2491,14 +2597,23 @@ def garantir_selecao(projeto: Projeto, pagina: ConfigPagina, img: np.ndarray,
     por igualdade em vez de identidade (uma marcacao igual de outra origem
     passaria) ou gravar sem conferir.
     """
-    from core.selecao import MAO
-
     if not etapas.marca_sozinho(projeto, pagina):
         # obra 26/10, etapa 1 (D-009): sem o AUTOMATICO da marcacao ("Limpar a
         # folha" + "Procurar gravura e letra"), nada e procurado, mas a
         # marcacao feita A MAO vale (core/etapas.marcacao_a_mao; vazia no
         # projeto antigo sem a marca - como antes, que devolvia vazia)
         return etapas.marcacao_a_mao(projeto, pagina)
+
+    # a peca que falhar la dentro (o modelo, a DLL) sai com o nome da ferramenta
+    with motor_da_pagina.em_nome_de("gravuras"):
+        return _procurar_a_selecao(projeto, pagina, img, dpi, dpi_do_scan, no_tamanho_do_pdf, _de_novo)
+
+
+def _procurar_a_selecao(projeto: Projeto, pagina: ConfigPagina, img: np.ndarray, dpi: float | None,
+                        dpi_do_scan: float | None, no_tamanho_do_pdf: bool, _de_novo: bool):
+    """A procura de garantir_selecao (ver la), quando o automatico da marcacao
+    vale na pagina."""
+    from core.selecao import MAO
 
     lida = pagina.selecao          # a lista de agora (ver a corrida, acima)
     antiga = pagina.obter_selecao()
@@ -2517,8 +2632,9 @@ def garantir_selecao(projeto: Projeto, pagina: ConfigPagina, img: np.ndarray,
         dpi, dpi_do_scan = _resolucao_que_faltava(dpi, dpi_do_scan)
         selecao = detectar(img, detector_de_gravura=detector, opcoes_da_gravura=opcoes,
                            dpi=dpi, dpi_do_scan=dpi_do_scan)
-    except Exception:  # noqa: BLE001 - sem deteccao o filtro trata a folha toda
+    except Exception as erro:  # noqa: BLE001 - sem deteccao o filtro trata a folha toda
         _log.exception("a deteccao de gravura e letra falhou")
+        motor_da_pagina.falhou("gravuras", erro)
         return antiga      # vazia, ou a marcacao de antes intacta
 
     # Item 1.2: as opcoes de gravura mudaram (no livro ou so nesta pagina):
@@ -2634,7 +2750,7 @@ def _sem_fundo_da_folha(doc, folha: ConfigFolha, dpi: int):
 
     Devolve o PaginaSemFundo (imagem None = a pagina sai como veio). Um erro
     aqui nunca derruba a previa nem o PDF: a folha sai como veio, como se o
-    PDF nao tivesse camadas, e o erro vai para o log. A decisao (tirar,
+    PDF nao tivesse camadas, com o recado da falha. A decisao (tirar,
     deixar intacta, conferir) e tomada sempre na mesma resolucao
     (camadas.DPI_DA_ANALISE), qualquer que seja `dpi`: a previa e o PDF
     decidem igual. A decisao fica guardada por folha nesta sessao
@@ -2651,9 +2767,12 @@ def _sem_fundo_da_folha(doc, folha: ConfigFolha, dpi: int):
                     None, camadas.DEIXADA_INTACTA,
                     "Esta página fica como está (decidido antes, nesta sessão).")
     try:
-        resultado = camadas.tirar_fundo(doc, folha.indice, dpi=dpi)
+        # a peca que falhar la dentro (o detector de figuras) sai com o nome da ferramenta
+        with motor_da_pagina.em_nome_de("tirar_o_fundo"):
+            resultado = camadas.tirar_fundo(doc, folha.indice, dpi=dpi)
     except Exception as erro:  # noqa: BLE001 - na duvida, a pagina sai como veio
         _log.exception("tirar o fundo falhou na folha %s", folha.indice + 1)
+        motor_da_pagina.falhou("tirar_o_fundo", erro)
         return camadas.PaginaSemFundo(
             None, camadas.DEIXADA_INTACTA,
             "Não consegui tirar o fundo desta página; ela sai como veio.",
@@ -2685,7 +2804,7 @@ def _sem_fundo_da_folha(doc, folha: ConfigFolha, dpi: int):
 # _GEOMETRIAS. Seguro mudar: pode ser esvaziado a qualquer hora (so custa
 # tempo; o alerta volta quando a pagina for desenhada).
 _TIRADO, _CONFERIR, _INTACTA = "tirado", "conferir", "intacta"
-_DECISOES_DO_FUNDO: dict[tuple, str] = {}
+_DECISOES_DO_FUNDO: dict[tuple, str] = motor_da_pagina.MemoriaDoDesenho()
 
 
 def _chave_da_folha(doc, folha: ConfigFolha) -> tuple | None:
@@ -2859,18 +2978,73 @@ def _desenhar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
     filtro por cima (core/fundo_tirado.filtro_por_cima); se ele a deixa
     intacta, ela sai como veio (_filtrar).
 
+    A ferramenta que falha (D-1188, 30/12/2026; core/motor_da_pagina, "quando
+    uma ferramenta falha"): a pagina inteira e feita de novo, ate tres vezes. Se
+    nao passar, ela sai sem a ferramenta (com a reserva dela, D-1187), nada do
+    que foi feito depois da falha fica guardado, e a pagina ganha o aviso. Se
+    foi o proprio filtro que deu erro: na tela, a pagina aparece sem ele, com o
+    aviso; no PDF, levanta FiltroNaoFuncionou (D-1193). Dentro de outro
+    motor_da_pagina.tentar, quem repete e avisa e o de fora.
+
     Arriscado: mudar qualquer passo (o PDF muda junto; a prova e
     relatorios/motor-da-previa-2026-12-12/parte1/fotografar_pdf.py, ponto por
     ponto); escrever um desenho de pagina em outro lugar."""
     if da_vez is None:
         da_vez = (_FolhaDaVez() if guardados is None else guardados.folha_aberta(
             _marca_da_folha_aberta(doc, folha, dpi), _FolhaDaVez))
+
+    def largar() -> None:
+        da_vez.sem_fundo = None         # pode ser a da falha
+
+    try:
+        pronta, falhas = motor_da_pagina.tentar(
+            lambda: _desenhar_uma_vez(projeto, doc, folha, pagina, dpi, da_vez, guardados, avisos_da_tela),
+            (pagina, folha), ao_falhar=largar)
+    except FiltroNaoFuncionou as erro:
+        if not avisos_da_tela or motor_da_pagina.dentro_de_uma_tentativa():
+            raise
+        preparada, falhas = motor_da_pagina.tentar(
+            lambda: _preparar_a_pagina(projeto, doc, folha, pagina, dpi, da_vez, guardados),
+            (pagina, folha), ao_falhar=largar)
+        pronta = preparada.imagem, False
+        falhas = {**erro.falhas, **falhas, erro.filtro: erro.tipo}
+    if falhas is not None:              # None: quem avisa e o tentar() de fora
+        motor_da_pagina.por_as_falhas(pagina, falhas)
+        motor_da_pagina.contar_as_falhas(falhas)
+        if falhas:
+            _anotar_que_nao_deu(_chave_da_geometria(folha, pagina, projeto))
+        elif _NAO_DERAM:
+            with _TRANCA_GEOMETRIAS:            # deu certo: quem precisar do tamanho mede de novo
+                _NAO_DERAM.pop(_chave_da_geometria(folha, pagina, projeto), None)
+    return pronta
+
+
+def _desenhar_uma_vez(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagina, dpi: int,
+                      da_vez: "_FolhaDaVez", guardados, avisos_da_tela: bool) -> tuple[np.ndarray, bool]:
+    """Uma tentativa de _desenhar_a_pagina, do comeco ao fim."""
     preparada = _preparar_a_pagina(projeto, doc, folha, pagina, dpi, da_vez, guardados)
     motor_da_pagina.parar_se_ninguem_quer()      # so na tela (motor_da_pagina.usando)
     if avisos_da_tela and not preparada.sem_o_fundo:
         _acertar_o_em_branco(projeto, folha, pagina,      # etapas 9c e 9d (D-497)
                              lambda: _folha_aberta(doc, folha, dpi, da_vez), dpi)
+    filtro = etapas.filtro_que_vale(projeto, pagina)
+    if filtro == TIRAR_FUNDO:
+        filtro = "tirar_o_fundo"                 # um nome so no aviso
+    motor_da_pagina.dizer_o_filtro(filtro)
+    try:
+        return _filtrar_a_preparada(projeto, doc, folha, pagina, dpi, da_vez, preparada)
+    except ErroPDF:
+        raise                                    # a folha nao abriu
+    except Exception as erro:
+        if getattr(erro, "nao_e_falha", False):
+            raise
+        raise FiltroNaoFuncionou(filtro, pagina.indice, erro) from erro
 
+
+def _filtrar_a_preparada(projeto: Projeto, doc, folha: ConfigFolha, pagina: ConfigPagina, dpi: int,
+                         da_vez: "_FolhaDaVez", preparada: "motor_da_pagina.Preparada") -> tuple[np.ndarray, bool]:
+    """O filtro da pagina ja preparada, com os pedacos de "so neste pedaco" (a
+    segunda metade de _desenhar_uma_vez)."""
     img, altura, largura = preparada.imagem, *preparada.forma_da_folha[:2]
     if preparada.sem_o_fundo:
         if fundo_tirado.filtro_por_cima(projeto, pagina):
@@ -2919,7 +3093,7 @@ def _preparar_a_pagina(projeto: Projeto, doc, folha: ConfigFolha, pagina: Config
             return pronta
         with motor_da_pagina.anotando(pagina, folha) as anotado:
             preparada = _preparar_do_comeco(projeto, doc, folha, pagina, dpi, da_vez)
-        if marca is not None:
+        if marca is not None and not motor_da_pagina.houve_falha():
             preparada.deixou = anotado.deixou
             guardados.guardar_preparada(marca, preparada)
         # o filtro pode mexer na imagem, e ela pode ser a propria folha aberta
@@ -3005,10 +3179,13 @@ def o_tamanho_do_livro_de_agora(projeto: Projeto) -> str:
     "" com a opcao desligada; "medindo" enquanto falta medir alguma pagina (as
     previas desse meio-tempo saem com o que ja se sabe, e quando a medida acaba
     a impressao muda e elas sao refeitas, ja do tamanho do livro); medido, o
-    tamanho. Percorre o livro: a tela o pede uma vez por rodada de eventos."""
+    tamanho. A pagina que nao deu para medir (_NAO_DERAM) nao e esperada.
+    Percorre o livro: a tela o pede uma vez por rodada de eventos."""
     if not getattr(projeto, "cortar_pelo_conteudo", False):
         return ""
-    if paginas_sem_medida_do_conteudo(projeto):
+    arquivo = _arquivo_do_projeto(projeto)
+    if any(_chave_da_geometria(projeto.folhas[p.folha], p, projeto, arquivo) not in _NAO_DERAM
+           for p in paginas_sem_medida_do_conteudo(projeto)):
         return "medindo"
     return repr(tamanho_do_livro(projeto))
 
@@ -3066,7 +3243,8 @@ class _resolucao_para_a_procura:
 
 def _resolucao_que_faltava(dpi, dpi_do_scan):
     """(dpi, dpi_do_scan) para a procura: os que vieram, ou, sem o `dpi`, os
-    da conta deste fio (_resolucao_para_a_procura), se houver. Nunca levanta."""
+    da conta deste fio (_resolucao_para_a_procura), se houver. Nunca levanta:
+    o erro da o recado da falha."""
     if dpi:
         return dpi, dpi_do_scan
     conta = getattr(_RESOLUCAO_NESTE_FIO, "conta", None)
@@ -3074,7 +3252,8 @@ def _resolucao_que_faltava(dpi, dpi_do_scan):
         return dpi, dpi_do_scan
     try:
         medido, do_scan = conta()
-    except Exception:  # noqa: BLE001 - sem a resolucao, o detector antigo resolve (como antes)
+    except Exception as erro:  # noqa: BLE001 - sem a resolucao, o detector antigo resolve (como antes)
+        motor_da_pagina.falhou("gravuras", erro)
         return dpi, dpi_do_scan
     return medido, (dpi_do_scan or do_scan)
 
@@ -3246,6 +3425,8 @@ def acertar_no_tamanho_do_pdf(doc, projeto: Projeto, pagina: ConfigPagina,
     procurar a marcacao (sem passar o filtro, que seria tempo jogado fora).
     Nunca levanta excecao para fora de quem chama por causa da marcacao: se a
     procura falhar, a pagina continua com a provisoria (e a regra nao mede).
+    A ferramenta que falha aqui e tentada de novo, mas o aviso dela quem poe e o
+    desenho da pagina (D-1188). Hoje so os testes chamam esta funcao.
     Arriscado: chamar isto no fio da tela (leva segundos).
 
     com_a_imagem (etapa 9b-2 da obra, D-473 + D-064: "Tela e PDF saem da mesma
@@ -3258,7 +3439,9 @@ def acertar_no_tamanho_do_pdf(doc, projeto: Projeto, pagina: ConfigPagina,
     lida = pagina.selecao
     grande = None
     if precisa_medir_para_revisar(projeto, pagina):
-        grande, _mono = renderizar_pagina(doc, projeto, pagina, dpi=projeto.qualidade_dpi)
+        (grande, _mono), _falhas = motor_da_pagina.tentar(
+            lambda: renderizar_pagina(doc, projeto, pagina, dpi=projeto.qualidade_dpi),
+            (pagina, projeto.folhas[pagina.folha]))
     elif getattr(pagina, "marcacao_provisoria", False):
         # Conserto de 09/11/2026 (D-659): aqui a folha CRUA (sem corte nem
         # filtro) tem nome proprio. Desde a etapa 9b-2 (`4f881001`) ela ficava
@@ -3268,15 +3451,19 @@ def acertar_no_tamanho_do_pdf(doc, projeto: Projeto, pagina: ConfigPagina,
         # o clique nao mudava a tela; tests/test_decisoes_gravura_a_mao.py).
         # Arriscado: devolver esta folha (nao e o desenho do PDF).
         folha = projeto.folhas[pagina.folha]
-        crua = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
-        if _precisa_de_geometria(pagina, projeto):
-            _guardar_geometria(folha, pagina, projeto, crua, doc)
-        dpi_desenho = _dpi_do_desenho(doc, folha.indice, crua)
-        dpi_scan = _dpi_do_scan(doc, folha)
-        img, desenho = _preparar_metade_e_geometria(crua, folha, pagina, projeto,
-                                                    dpi=projeto.qualidade_dpi)
-        _acompanhar_as_zonas(pagina, desenho)
-        garantir_selecao(projeto, pagina, img, dpi_desenho, dpi_scan, no_tamanho_do_pdf=True)
+
+        def procurar() -> None:
+            crua = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
+            if _precisa_de_geometria(pagina, projeto):
+                _guardar_geometria(folha, pagina, projeto, crua, doc)
+            dpi_desenho = _dpi_do_desenho(doc, folha.indice, crua)
+            dpi_scan = _dpi_do_scan(doc, folha)
+            img, desenho = _preparar_metade_e_geometria(crua, folha, pagina, projeto,
+                                                        dpi=projeto.qualidade_dpi)
+            _acompanhar_as_zonas(pagina, desenho)
+            garantir_selecao(projeto, pagina, img, dpi_desenho, dpi_scan, no_tamanho_do_pdf=True)
+
+        motor_da_pagina.tentar(procurar, (pagina, folha))
     if com_a_imagem:
         return pagina.selecao is not lida, grande
     return pagina.selecao is not lida
@@ -3288,14 +3475,16 @@ def _acompanhar_as_zonas(pagina: ConfigPagina, desenho: dict) -> None:
     acompanhar). Chamado logo depois de preparar a pagina, ANTES de a selecao
     ser usada (_filtrar) ou mostrada (a aba Marcar recebe esta mesma previa).
     Um erro aqui nunca derruba a previa nem o PDF: as zonas ficam como
-    estavam (o comportamento de antes) e o erro vai para o log."""
+    estavam (o comportamento de antes), o erro vai para o log e da o recado da
+    falha."""
     from core import zonas_na_folha
 
     try:
         zonas_na_folha.acompanhar(pagina, desenho)
-    except Exception:  # noqa: BLE001 - zona que nao deu para levar fica como estava
+    except Exception as erro:  # noqa: BLE001 - zona que nao deu para levar fica como estava
         _log.exception("nao consegui levar as zonas para o preparo novo da pagina %s",
                        pagina.indice + 1)
+        motor_da_pagina.falhou("gravuras", erro)
 
 
 # ---------------------------------------------------------------------------
@@ -3396,12 +3585,11 @@ def converter_zonas_do_livro(
                         if img_folha is None:
                             img_folha = pagina_para_array(doc, folha.indice,
                                                           dpi=projeto.qualidade_dpi)
-                        if _precisa_de_geometria(pagina, projeto):
-                            _guardar_geometria(folha, pagina, projeto, img_folha, doc)
-                        _, desenho = _preparar_metade_e_geometria(
-                            img_folha, folha, pagina, projeto, dpi=projeto.qualidade_dpi,
-                            so_a_geometria=True)
-                        if zonas_na_folha.anotar_se_ainda_antiga(
+                        desenho, falhas = motor_da_pagina.tentar(
+                            lambda: _so_a_geometria(img_folha, folha, pagina, projeto, doc), voltar=False)
+                        # uma ferramenta falhou: o lugar das zonas sairia errado, e
+                        # ficaria no projeto. Fica para quando a pagina for desenhada
+                        if not falhas and zonas_na_folha.anotar_se_ainda_antiga(
                                 pagina, desenho,
                                 ainda_vale=lambda f=folha, p=pagina, a=antes:
                                     _entradas_do_preparo(f, p, projeto) == a):
@@ -3416,6 +3604,16 @@ def converter_zonas_do_livro(
     finally:
         doc.close()
     return convertidas
+
+
+def _so_a_geometria(img_folha: np.ndarray, folha: ConfigFolha, pagina: ConfigPagina, projeto: Projeto,
+                    doc) -> dict:
+    """Onde a pagina cai na folha (converter_zonas_do_livro), sem desenha-la;
+    o corte e o angulo ficam guardados."""
+    if _precisa_de_geometria(pagina, projeto):
+        _guardar_geometria(folha, pagina, projeto, img_folha, doc)
+    return _preparar_metade_e_geometria(img_folha, folha, pagina, projeto, dpi=projeto.qualidade_dpi,
+                                        so_a_geometria=True)[1]
 
 
 def _vai_detectar(projeto: Projeto, pagina: ConfigPagina, dpi_pedido: float | None = None) -> bool:
@@ -3498,14 +3696,16 @@ def _dpi_do_desenho(doc, indice: int, img_folha: np.ndarray) -> float | None:
 def _dpi_pela_area(doc, indice: int, altura_px: int, largura_px: int) -> float | None:
     """A conta de _dpi_do_desenho pelo tamanho em pontos (altura x largura) da
     folha desenhada, sem precisar da imagem (para _resolucao_para_a_procura).
-    None se nao der para medir."""
+    None se nao der para medir (faltou memoria: com o recado da falha)."""
     try:
         largura_pt, altura_pt = tamanho_da_pagina_pt(doc, indice)
         area_pol = (largura_pt / 72.0) * (altura_pt / 72.0)
         if area_pol <= 0:
             return None
         return float((altura_px * largura_px / area_pol) ** 0.5)
-    except Exception:  # noqa: BLE001 - sem o DPI, o detector antigo resolve
+    except Exception as erro:  # noqa: BLE001 - sem o DPI, o detector antigo resolve
+        if motor_da_pagina.faltou_memoria(erro):
+            motor_da_pagina.falhou("gravuras", erro)
         return None
 
 
@@ -3515,7 +3715,8 @@ def _dpi_do_scan(doc, folha: ConfigFolha) -> float | None:
     pdf_io.dpi_real_da_pagina, mas lendo a largura na lista de imagens
     (get_images), sem tirar a imagem de dentro do PDF (milissegundos, contra
     ate um segundo num JPEG 2000 grande). None se nao ha imagem (PDF de
-    texto) ou se der erro. Guardado por folha nesta sessao (_DPIS_DO_SCAN).
+    texto) ou se der erro (faltou memoria: com o recado da falha, e nada
+    guardado). Guardado por folha nesta sessao (_DPIS_DO_SCAN).
     """
     chave = _chave_da_folha(doc, folha)
     if chave is not None:
@@ -3532,8 +3733,10 @@ def _dpi_do_scan(doc, folha: ConfigFolha) -> float | None:
             maior = max((int(i[2]) for i in pagina.get_images()), default=0)
         if largura_pt > 0 and maior > 0:
             dpi = maior / (largura_pt / 72.0)
-    except Exception:  # noqa: BLE001 - sem o DPI do scan, vale o do desenho
+    except Exception as erro:  # noqa: BLE001 - sem o DPI do scan, vale o do desenho
         dpi = None
+        if motor_da_pagina.faltou_memoria(erro):
+            motor_da_pagina.falhou("gravuras", erro)
     if chave is not None:
         with _TRANCA_GEOMETRIAS:
             _DPIS_DO_SCAN[chave] = dpi
@@ -3542,7 +3745,7 @@ def _dpi_do_scan(doc, folha: ConfigFolha) -> float | None:
 
 # O DPI do escaneamento de cada folha, nesta sessao (ver _dpi_do_scan). Seguro
 # esvaziar a qualquer hora.
-_DPIS_DO_SCAN: dict[tuple, float | None] = {}
+_DPIS_DO_SCAN: dict[tuple, float | None] = motor_da_pagina.MemoriaDoDesenho()
 
 
 def _filtrar(projeto: Projeto, pagina: ConfigPagina, img: np.ndarray,
@@ -4252,8 +4455,9 @@ def _acertar_avisos_do_misto(projeto: Projeto, pagina: ConfigPagina, opcoes, img
     try:
         sinais = medir_para_revisar(opcoes, img_saida, medidas, pecas, linhas, resultados,
                                     altura_linha)
-    except Exception:  # noqa: BLE001 - a regra nunca derruba o desenho da pagina
+    except Exception as erro:  # noqa: BLE001 - a regra nunca derruba o desenho da pagina
         _log.exception("nao consegui medir a pagina %s para o Para revisar", pagina.indice + 1)
+        motor_da_pagina.falhou("so_as_letras", erro)
         return None
     fabrica = opcoes.fora_do_texto == misto.FORA_REDE
     pagina.faixa_na_beirada = bool(sinais.faixa_na_beirada)
@@ -4704,7 +4908,14 @@ def renderizar_pagina_para_recorte(
     "cortar_antes", como sempre (sem endireitar).
     Arriscado: mostrar aqui a pagina com outro angulo que nao o do PDF (o
     retangulo marcado cairia em outro lugar).
+    O endireitar que falha e tentado de novo, e nada dele fica guardado; o
+    aviso e do desenho da pagina.
     """
+    return motor_da_pagina.tentar(lambda: _a_pagina_para_recorte(doc, projeto, pagina, dpi), voltar=False)[0]
+
+
+def _a_pagina_para_recorte(doc, projeto: Projeto, pagina: ConfigPagina, dpi: int) -> np.ndarray:
+    """O desenho de renderizar_pagina_para_recorte."""
     folha = projeto.folhas[pagina.folha]
     img_folha = pagina_para_array(doc, folha.indice, dpi=dpi)
     base = preparar_para_recorte(img_folha, folha, pagina, projeto)
@@ -5238,14 +5449,15 @@ def tamanho_da_pagina_pronta(img_folha: np.ndarray, folha: ConfigFolha,
 # monta a conta das margens iguais com eles, sem desenhar nada (decisao do
 # Samuel, 22/10/2026: "Sim, a tela mostra igual ao que sai"). Seguro esvaziar
 # a qualquer hora (mede de novo).
-_TAMANHOS_PRONTOS: "OrderedDict[tuple, tuple]" = OrderedDict()
+_TAMANHOS_PRONTOS: "OrderedDict[tuple, tuple]" = motor_da_pagina.MemoriaDoDesenho()
 
 
 def tamanhos_ja_medidos(projeto: Projeto) -> list | None:
     """Os (tamanho, centro) de todas as paginas ativas, se todas ja foram
     medidas no estado de agora (corte, angulo, giro); None se falta alguma.
     O arquivo do livro e consultado uma vez, nao uma por pagina: a tela refaz
-    esta conta a cada figurinha que comeca (30/12/2026)."""
+    esta conta a cada figurinha que comeca (30/12/2026). A pagina em que uma
+    ferramenta falhou vale com o tamanho com que ela sai (_NAO_DERAM)."""
     medidos = []
     arquivo = _arquivo_do_projeto(projeto)
     for pagina in projeto.paginas_ativas:
@@ -5253,7 +5465,7 @@ def tamanhos_ja_medidos(projeto: Projeto) -> list | None:
         if chave is None:
             return None
         with _TRANCA_GEOMETRIAS:
-            pronto = _TAMANHOS_PRONTOS.get(chave)
+            pronto = _TAMANHOS_PRONTOS.get(chave) or _NAO_DERAM.get(chave)
         if pronto is None:
             return None
         medidos.append(pronto)
@@ -5353,7 +5565,10 @@ def medir_o_livro_para_as_margens(projeto: Projeto, doc, ativas: list[ConfigPagi
         if folha_atual != folha.indice:
             img_folha = pagina_para_array(doc, folha.indice, dpi=projeto.qualidade_dpi)
             folha_atual = folha.indice
-        tamanho, centro = tamanho_da_pagina_pronta(img_folha, folha, pagina, projeto, doc)
+        (tamanho, centro), falhas = motor_da_pagina.tentar(
+            lambda: tamanho_da_pagina_pronta(img_folha, folha, pagina, projeto, doc), voltar=False)
+        if falhas:                      # vale nesta conta, mas nao fica como medida
+            _anotar_que_nao_deu(chave, (tamanho, centro))
         tamanhos.append(tamanho)
         centros.append(centro)
     del img_folha

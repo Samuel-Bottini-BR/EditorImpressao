@@ -75,6 +75,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
+from core import motor_da_pagina
 from core import st_ferramentas as st
 
 _log = logging.getLogger(__name__)
@@ -294,7 +295,7 @@ def aplicar(img: np.ndarray, pagina, dpi=None, *,
     """O desentortar numa página SEM papel em volta (a imagem inteira é o
     corte). Com o desentortar desligado (o de fábrica) devolve a MESMA
     imagem, sem conta nenhuma. Ligado: a página desentortada, ou a mesma
-    imagem se a DLL não rodou (anotado uma vez no erros.log). dpi None (a
+    imagem se a DLL não rodou (anotado uma vez no erros.log, com o recado da falha). dpi None (a
     tela não sabe): o DPI pela altura da página.
 
     O preparo da página NÃO usa mais esta função (22/10/2026): usa
@@ -306,6 +307,7 @@ def aplicar(img: np.ndarray, pagina, dpi=None, *,
     resultado = desentortar(img, dpi, modo, lado=lado_da_pagina(pagina), biblioteca=biblioteca)
     if not resultado.disponivel:
         _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+        motor_da_pagina.falhou("desentortar", resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
         return img
     return resultado.imagem
 
@@ -585,7 +587,7 @@ def preparar_no_corte(reta: np.ndarray, caixa: tuple[int, int, int, int] | None,
     deve perguntar e não fazer automaticamente"): as mesmas medidas da
     proteção são feitas de novo nela e, se ainda saiu deformada,
     ainda_deformada=True (o pipeline põe o aviso que pergunta). Se a DLL não rodou
-    (anotado uma vez no erros.log): o corte da página sem desentortar (o que
+    (anotado uma vez no erros.log, com o recado da falha): o corte da página sem desentortar (o que
     sairia com o desentortar desligado), saiu_sem=False.
 
     Só para página com o desentortar ligado: desligado, quem chama corta como
@@ -624,6 +626,7 @@ def preparar_no_corte(reta: np.ndarray, caixa: tuple[int, int, int, int] | None,
                             crescer=crescer, marca=marca, biblioteca=biblioteca)
     if not resultado.disponivel:
         _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+        motor_da_pagina.falhou("desentortar", resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
         return Preparo(sem.copy())
     pecas, fundo = medir_o_estrago(resultado.marca, crescer, dpi)
     if aumentar:

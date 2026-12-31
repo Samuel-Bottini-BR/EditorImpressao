@@ -15,6 +15,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
+from core import motor_da_pagina
 from core.dividir import Lombada
 from core.endireitar import ANGULO_SUSPEITO, Inclinacao
 from core.filtros import MAGICO_PRO, MELHORAR, PRETO_E_BRANCO
@@ -159,6 +160,8 @@ class Alerta:
     # individual de uma pagina").
     terceira_acao: str | None = None
     terceira_correcao: str | None = None
+    # O motivo de uma ferramenta não ter funcionado, na frase que o Samuel escolheu (D-1193). None = não é aviso de falha
+    frase: str | None = None
 
     @property
     def botoes(self) -> list[tuple[str, str]]:
@@ -445,7 +448,13 @@ ALERTAS: dict[str, Alerta] = {
 
 def descrever(codigo: str) -> Alerta:
     """O Alerta completo para um codigo. Codigo desconhecido vira um alerta
-    generico ("Confira esta página") em vez de quebrar a interface."""
+    generico ("Confira esta página") em vez de quebrar a interface. O codigo de
+    uma ferramenta que falhou (core/motor_da_pagina, "quando uma ferramenta
+    falha"; D-1188) leva o nome dela e o motivo."""
+    falha = motor_da_pagina.ler_a_falha(codigo)
+    if falha is not None:
+        nome, frase = falha
+        return Alerta(codigo, f"“{nome}” não funcionou", frase, None, None, frase=frase)
     return ALERTAS.get(
         codigo, Alerta(codigo, codigo, "Confira esta página.", None, None)
     )

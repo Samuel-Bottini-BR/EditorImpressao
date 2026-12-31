@@ -1542,8 +1542,9 @@ class JanelaPrincipal(QMainWindow):
         self.medida_do_livro = None
         if tarefa.isRunning():
             self._tarefas_saindo.append(tarefa)
-        if medidas and self.tela_conferir.previas is not None:
-            # o tamanho do livro não é um campo do projeto: sai destas medidas
+        if self.tela_conferir.previas is not None:
+            # o tamanho do livro não é um campo do projeto: sai destas medidas. Também
+            # quando nenhuma saiu (D-1188): a página que falhou tem o aviso, e a tela o mostra
             self.tela_conferir.previas.invalidar()
             self.tela_conferir.atualizar()
 

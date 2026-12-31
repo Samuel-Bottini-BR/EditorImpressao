@@ -58,6 +58,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from core import motor_da_pagina
+
 from core.selecao import (
     AUTOMATICO,
     GRAVURA,
@@ -234,21 +236,26 @@ class DetectorDeLayout:
         return self._carregar() is not None
 
     def _carregar(self):
-        """Carrega a sessao ONNX uma unica vez (guarda em self._tentou).
+        """Carrega a sessao ONNX uma unica vez.
 
         Se faltar o arquivo ou o onnxruntime nao estiver instalado, devolve
         None em vez de propagar erro - o resto do detector sabe lidar com
-        "sem modelo" caindo nos sinais que nao dependem dele.
+        "sem modelo" caindo nos sinais que nao dependem dele. O arquivo e
+        opcional (ver o topo) e a falta dele nao e falha; a biblioteca que
+        falta e a sessao que nao abre sao, e dao o recado
+        (motor_da_pagina.falhou, 30/12/2026, D-1188). self._tentou diz se ja
+        se procurou o arquivo ou a biblioteca.
         """
-        if self._tentou or self._sessao is not None:
+        if self._sessao is not None:
             return self._sessao
         if not self.caminho.exists():
             self._tentou = True
             return None
         try:
             import onnxruntime as ort
-        except ImportError:
-            self._tentou = True          # sem a biblioteca: nao adianta tentar de novo
+        except ImportError as erro:
+            self._tentou = True
+            motor_da_pagina.falhou("gravuras", erro)
             return None
         try:
             opcoes = ort.SessionOptions()
@@ -265,6 +272,7 @@ class DetectorDeLayout:
             _log.warning("modelo de layout nao abriu (tento de novo na proxima pagina): %s: %s",
                          type(erro).__name__, erro)
             self._sessao = None
+            motor_da_pagina.falhou("gravuras", erro)
         return self._sessao
 
     def achar(self, img: np.ndarray) -> list[Achado]:
@@ -273,7 +281,8 @@ class DetectorDeLayout:
         Redimensiona para o lado de entrada do modelo (com padding cinza para
         manter a proporcao) e depois converte as coordenadas de volta para
         fracao da pagina original. Lista vazia se o modelo nao estiver
-        disponivel ou a inferencia falhar - nunca levanta excecao.
+        disponivel ou a inferencia falhar (com o recado da falha) - nunca
+        levanta excecao.
         """
         sessao = self._carregar()
         if sessao is None:
@@ -295,7 +304,8 @@ class DetectorDeLayout:
 
         try:
             saida = sessao.run(None, {"images": entrada})[0]
-        except Exception:  # noqa: BLE001
+        except Exception as erro:  # noqa: BLE001
+            motor_da_pagina.falhou("gravuras", erro)
             return []
 
         preds = saida[0]
@@ -1294,7 +1304,7 @@ def _gravura_pelo_scantailor(img: np.ndarray, dpi: float | None, dpi_do_scan: fl
                 mais_sensivel=opcoes.mais_sensivel, normalizar_iluminacao=opcoes.normalizar)
         if not resultado.disponivel:
             return _falhou(f"{resultado.motivo} Usei o detector antigo nesta página.",
-                           resultado.detalhe_tecnico)
+                           resultado.detalhe_tecnico, resultado.motivo)
         mascara = resultado.mascara
         if mascara.shape[:2] != (altura, largura):
             # de volta ao tamanho da pagina, com a borda pela media (e nao em
@@ -1304,13 +1314,16 @@ def _gravura_pelo_scantailor(img: np.ndarray, dpi: float | None, dpi_do_scan: fl
         return _crescer_pela_moldura(_limpar_gravura_do_scantailor(mascara), img), None
     except Exception as erro:  # noqa: BLE001 - a gravura nunca derruba a pagina
         return _falhou("O detector de gravura do ScanTailor falhou nesta página; usei o "
-                       "detector antigo.", f"{type(erro).__name__}: {erro}")
+                       "detector antigo.", f"{type(erro).__name__}: {erro}", erro)
 
 
-def _falhou(motivo: str, detalhe: str | None) -> tuple[None, str]:
-    """Anota a falha (erros.log e tela, uma vez: _avisar_uma_vez) e devolve
-    o (None, motivo) de _gravura_pelo_scantailor."""
+def _falhou(motivo: str, detalhe: str | None, causa=None) -> tuple[None, str]:
+    """Anota a falha (erros.log e tela, uma vez: _avisar_uma_vez), da o recado
+    dela (motor_da_pagina.falhou; causa: a excecao, ou o motivo de quem
+    falhou, com o tipo) e devolve o (None, motivo) de
+    _gravura_pelo_scantailor."""
     _avisar_uma_vez(motivo, detalhe)
+    motor_da_pagina.falhou("gravuras", causa, detalhe, ja_anotado=True)
     return None, motivo
 
 
@@ -1321,10 +1334,12 @@ class _ProcuraNoScanTailor:
     o modelo de layout e o OpenCV tambem: as duas contas andam juntas, e a
     pagina demora o maior dos dois, e nao a soma. Seguro mudar: rodar sem
     linha a parte (chamar _gravura_pelo_scantailor direto) da o mesmo
-    resultado, so mais devagar.
+    resultado, so mais devagar. A falha chega ao desenho de quem pediu por
+    motor_da_pagina.continuar_neste_fio.
     """
 
     def __init__(self, img, dpi, dpi_do_scan, opcoes) -> None:
+        self._no_desenho_de_quem_pediu = motor_da_pagina.continuar_neste_fio()
         self._saida: tuple = (None, "O detector de gravura do ScanTailor não terminou; "
                                     "usei o detector antigo.")
         self._linha = threading.Thread(target=self._rodar, args=(img, dpi, dpi_do_scan, opcoes),
@@ -1332,7 +1347,8 @@ class _ProcuraNoScanTailor:
         self._linha.start()
 
     def _rodar(self, img, dpi, dpi_do_scan, opcoes) -> None:
-        self._saida = _gravura_pelo_scantailor(img, dpi, dpi_do_scan, opcoes)
+        with self._no_desenho_de_quem_pediu():
+            self._saida = _gravura_pelo_scantailor(img, dpi, dpi_do_scan, opcoes)
 
     def resultado(self) -> tuple[np.ndarray | None, str | None]:
         self._linha.join()
@@ -1358,14 +1374,16 @@ def _avisar_uma_vez(motivo: str | None, detalhe: str | None = None) -> None:
     """Anota, uma vez por sessao para cada motivo, por que o ScanTailor nao
     foi usado: no erros.log (com o detalhe tecnico, nunca na tela) e no log
     do Python; e deixa a frase da tela pendente, se ela ainda nao foi
-    mostrada nesta sessao. Nunca levanta excecao."""
+    mostrada nesta sessao. No desenho de uma pagina, nao: a falha vira o aviso
+    da pagina, e a pessoa nao pode ver dois da mesma falha (30/12/2026,
+    D-1193). Nunca levanta excecao."""
     if not motivo:
         return
     with _TRANCA_DOS_AVISOS:
         if motivo in _JA_AVISADOS:
             return
         _JA_AVISADOS.add(motivo)
-        if not _AVISO_DA_TELA["ja_mostrado"]:
+        if not _AVISO_DA_TELA["ja_mostrado"] and not motor_da_pagina.dentro_de_uma_tentativa():
             _AVISO_DA_TELA["pendente"] = AVISO_DA_GRAVURA_NA_TELA
     _log.warning("gravura: %s (%s)", motivo, detalhe)
     try:

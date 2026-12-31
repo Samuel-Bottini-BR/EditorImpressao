@@ -1,0 +1,23 @@
+Esperar 2 segundos entre uma tentativa e outra ajuda na falta de memória de verdade? NÃO.
+Medido em 31/12/2026, das 0h48 às 1h15, com espera_ajuda.py: o livro Marial (16 páginas), 4 páginas ao mesmo tempo, em Preto e
+branco com "Letras com a cor delas" e "Igualar a luz". O limite de memória é de verdade, só deste processo; nenhum erro inventado.
+"folga" = quanto o processo ainda podia pedir. Cada linha é uma rodada. Outros programas trabalhavam no computador ao mesmo tempo
+(por isso os segundos variam muito e não servem para comparar).
+
+Somando as rodadas em que os dois lados terminaram: sem espera, 3 rodadas (48 páginas), 2 páginas não passaram. Com 2 s de espera,
+4 rodadas (64 páginas), 5 não passaram. Uma rodada sem espera (folga 1350, a primeira) caiu fora do programa: o OpenCV não achou
+memória na própria prova.
+A espera saiu do programa (core/motor_da_pagina.tentar).
+
+espera 0 s | folga 1200 MB | 4 páginas ao mesmo tempo | de primeira 12 | falharam e passaram numa nova tentativa 4 | não passaram 0 | 80 s
+espera 2 s | folga 1200 MB | 4 páginas ao mesmo tempo | de primeira 10 | falharam e passaram numa nova tentativa 2 | não passaram 4 | 121 s
+espera 0 folga 1350: caiu
+cv2.error: OpenCV(5.0.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\alloc.cpp:73: error: (-4:Insufficient memory) Failed to allocate 46657824 bytes in function 'cv::OutOfMemoryError'
+
+st_ferramentas: A conta do ScanTailor falhou nesta página. (st_ferramentas_igualar_luz código 2: memoria insuficiente)
+espera 2 s | folga 1350 MB | 4 páginas ao mesmo tempo | de primeira 14 | falharam e passaram numa nova tentativa 2 | não passaram 0 | 102 s
+espera 0 s | folga 1200 MB | 4 páginas ao mesmo tempo | de primeira 9 | falharam e passaram numa nova tentativa 5 | não passaram 2 | 148 s
+espera 2 s | folga 1200 MB | 4 páginas ao mesmo tempo | de primeira 9 | falharam e passaram numa nova tentativa 6 | não passaram 1 | 104 s
+espera 0 s | folga 1350 MB | 4 páginas ao mesmo tempo | de primeira 15 | falharam e passaram numa nova tentativa 1 | não passaram 0 | 64 s
+espera 2 s | folga 1350 MB | 4 páginas ao mesmo tempo | de primeira 15 | falharam e passaram numa nova tentativa 1 | não passaram 0 | 72 s
+fim

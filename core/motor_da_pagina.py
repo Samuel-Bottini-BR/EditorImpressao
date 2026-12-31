@@ -16,7 +16,9 @@ POR QUE ESTE ARQUIVO (e não core/pipeline.py)
         volta para a página de verdade só onde a pessoa não mexeu no meio (Fotografia, OQueODesenhoDeixou);
       - os GUARDADOS do caminho da página da vez (Guardados): a folha aberta e a página preparada, para trocar o
         filtro ou arrastar a régua sem abrir nem cortar a folha de novo. O terceiro, a página com o filtro pronto, mora
-        em ui/tarefas.GerenciadorPrevias, junto da imagem que a tela mostra.
+        em ui/tarefas.GerenciadorPrevias, junto da imagem que a tela mostra;
+      - a FALHA de uma ferramenta (D-1188, D-1193): o recado (falhou), a nova tentativa (tentar), o aviso na página
+        (por_as_falhas) e nada guardado com erro (MemoriaDoDesenho). Ver "quando uma ferramenta falha".
 
 A LISTA À MÃO QUE SAIU (vistoria CF-04)
     Até 12/12/2026 a tela tinha uma lista de uns 25 campos que faziam a prévia envelhecer; campo esquecido = imagem
@@ -35,7 +37,10 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import re
 import threading
+import traceback
+from collections import OrderedDict
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -385,6 +390,8 @@ _NESTE_FIO = threading.local()
 class Desistiu(Exception):
     """Ninguém quer mais este desenho (a pessoa já mudou a página, ou foi para longe dela). Não é erro."""
 
+    nao_e_falha = True              # tentar() não repete
+
 
 class usando:
     """`with usando(guardados, ainda_vale): renderizar_pagina(...)`: o desenho deste fio aproveita e enche estes
@@ -413,6 +420,400 @@ def parar_se_ninguem_quer() -> None:
     ainda_vale = getattr(_NESTE_FIO, "agora", (None, None))[1]
     if ainda_vale is not None and not ainda_vale():
         raise Desistiu
+
+
+# --- quando uma ferramenta falha -------------------------------------------------------------------------------------
+#
+# D-1188 e D-1193 (Samuel, 30/12/2026: "ele devia continuar girando a bolinha até dar certo ou dar um aviso, porque se
+# não o erro vai acontecer e ninguem vai ver" · "Sim, pode valer para todas as ferramentas"). A REGRA, num lugar só:
+#   - quem falha chama falhou(ferramenta, causa, detalhe), e só isso. A reserva dela (D-1187) continua como sempre;
+#   - quem desenha ou mede passa por tentar(): com falha, faz tudo de novo, até TENTATIVAS vezes; se não passar, devolve o
+#     que deu para fazer e a lista das falhas;
+#   - o que foi feito DEPOIS de uma falha não fica guardado (MemoriaDoDesenho, Guardados, o disco): vale só naquele desenho;
+#   - a página volta ao que era antes da falha e ganha o aviso (por_as_falhas). O aviso é um código em `alertas`:
+#     "falhou:<ferramenta>:<motivo>", lido por core/analise.descrever.
+# Arriscado: guardar alguma coisa feita depois da falha; repetir por conta própria dentro de uma ferramenta (somaria
+# tentativas); chamar falhou() para o que é escolha, e não falha (o desentortar que não vale a pena).
+
+TENTATIVAS = 3
+
+MEMORIA, PAROU, NAO_SERVE, FALTA_ARQUIVO = "memoria", "parou", "nao_serve", "falta_arquivo"
+# motivo: (a frase da tela, vista pelo Samuel em 30/12/2026; adianta tentar de novo sozinho?)
+MOTIVOS = {
+    MEMORIA: ("Faltou memória no computador. Feche os programas que não estiver usando e tente de novo.", True),
+    PAROU: ("A ferramenta parou no meio e não disse por quê. Tente de novo. Se repetir, avise o Samuel.", True),
+    NAO_SERVE: ("Esta página tem um tamanho que a ferramenta não aceita. Ela sai sem essa mudança.", False),
+    FALTA_ARQUIVO: ("Falta um arquivo do programa. Avise o Samuel.", False),
+}
+# o código da ferramenta: o nome dela na tela. O filtro inteiro usa o código e o nome dele (core/filtros).
+FERRAMENTAS = {
+    "letras_com_a_cor": "Letras com a cor delas",
+    "reduzir_cores": "Reduzir cores",
+    "igualar_luz": "Igualar a luz",
+    "suavizar": "Suavizar as letras",
+    "chuvisco": "Tirar o chuvisco",
+    "pontinhos": "Limpar a sujeira",
+    "jeito_do_preto": "Jeito do preto e branco",
+    "desentortar": "Desentortar",
+    "endireitar": "Endireitar",
+    "dividir": "Dividir",
+    "sobra": "Cortar a beirada da folha vizinha",
+    "cortar_pelo_conteudo": "Cortar seguindo o conteúdo",
+    "gravuras": "Achar gravuras e fotos",
+    "so_as_letras": "Só as letras",
+    "tirar_o_fundo": "Tirar o fundo",
+    "automatico": "Automático",
+}
+PREFIXO_DA_FALHA = "falhou:"
+# as que são da folha do livro, e não de uma página: o aviso delas fica em ConfigFolha.alertas
+FALHAS_DA_FOLHA = ("dividir", "sobra", "automatico")
+
+# Os códigos de volta das DLLs do ScanTailor (core/st_ferramentas: 1 parâmetro, 2 memória, 3 interno), que vêm escritos no
+# detalhe técnico de todas as ferramentas.
+_MOTIVO_DO_CODIGO = {"1": NAO_SERVE, "2": MEMORIA}
+_CODIGO_DA_DLL = re.compile(r"c[óo]digo (\d+)")
+
+# Pedaços do texto das falhas de memória que não chegam como MemoryError: o OpenCV ("Insufficient memory", "Failed to
+# allocate") e o MuPDF ("out of memory", "malloc ... failed"). D-591, vindo de ui/tarefas em 30/12/2026 sem mudança.
+# Seguro mudar: acrescentar outro texto de falta de memória. Arriscado: pôr um texto que apareça em erro de outro tipo
+# (o aviso diria "faltou memória" sem ter faltado).
+_SINAIS_DE_FALTA_DE_MEMORIA = ("insufficient memory", "failed to allocate", "out of memory",
+                               "cannot allocate memory", "malloc")
+
+
+def _sinal_de_memoria(texto: str) -> bool:
+    texto = texto.lower()
+    return any(sinal in texto for sinal in _SINAIS_DE_FALTA_DE_MEMORIA)
+
+
+def faltou_memoria(erro: BaseException | None) -> bool:
+    """O erro é falta de memória? MemoryError (o numpy usa uma filha dele) ou o texto de falta de memória do OpenCV e do
+    MuPDF, olhando também o erro que causou este (`raise ... from`). D-591; em ui/tarefas até 30/12/2026."""
+    vistos = 0
+    while erro is not None and vistos < 5:
+        if isinstance(erro, MemoryError) or _sinal_de_memoria(str(erro)):
+            return True
+        erro = erro.__cause__ or erro.__context__
+        vistos += 1
+    return False
+
+
+class MotivoComTipo(str):
+    """O motivo técnico em português de uma ferramenta, com o tipo dele (MOTIVOS) junto. É um texto como outro qualquer
+    para quem já o lia; qual_motivo lê o tipo. Arriscado: pôr num f-string ou somar (vira texto comum, sem o tipo)."""
+
+    def __new__(cls, texto: str, tipo: str) -> "MotivoComTipo":
+        novo = super().__new__(cls, texto)
+        novo.tipo = tipo
+        return novo
+
+
+def qual_motivo(causa: Any, detalhe: str | None = None) -> str:
+    """O motivo (chave de MOTIVOS) de uma falha: o tipo que já veio junto; a exceção; ou o código da DLL e os sinais de
+    falta de memória no detalhe técnico. Sem nada disso, PAROU."""
+    tipo = getattr(causa, "tipo", None)
+    if tipo in MOTIVOS:
+        return tipo
+    if isinstance(causa, BaseException):
+        if faltou_memoria(causa):
+            return MEMORIA
+        if isinstance(causa, (FileNotFoundError, ImportError)):
+            return FALTA_ARQUIVO
+    codigo = _CODIGO_DA_DLL.search(detalhe or "")
+    if codigo is not None:
+        return _MOTIVO_DO_CODIGO.get(codigo.group(1), PAROU)
+    # muitas ferramentas escrevem o detalhe como "MemoryError: ..."
+    return MEMORIA if "MemoryError" in (detalhe or "") or _sinal_de_memoria(detalhe or "") else PAROU
+
+
+def codigo_da_falha(ferramenta: str, motivo: str) -> str:
+    return f"{PREFIXO_DA_FALHA}{ferramenta}:{motivo}"
+
+
+def ler_a_falha(codigo: str) -> tuple[str, str] | None:
+    """(o nome da ferramenta na tela, a frase do motivo) de um código de aviso, ou None se não é de falha."""
+    if not codigo.startswith(PREFIXO_DA_FALHA):
+        return None
+    ferramenta, _, motivo = codigo[len(PREFIXO_DA_FALHA):].rpartition(":")
+    return nome_da_ferramenta(ferramenta), MOTIVOS.get(motivo, MOTIVOS[PAROU])[0]
+
+
+def nome_da_ferramenta(ferramenta: str) -> str:
+    if ferramenta in FERRAMENTAS:
+        return FERRAMENTAS[ferramenta]
+    from core.filtros import NOMES_AMIGAVEIS      # tarde: core/filtros usa as ferramentas, que usam este módulo
+
+    return NOMES_AMIGAVEIS.get(ferramenta, ferramenta)
+
+
+def falhas_de(coisa: Any) -> list[str]:
+    """Os códigos de falha nos avisos de uma página ou folha."""
+    return [a for a in (getattr(coisa, "alertas", None) or []) if a.startswith(PREFIXO_DA_FALHA)]
+
+
+class _Recolha:
+    """As falhas de UMA tentativa, o que as coisas eram na primeira delas, e o que foi calculado depois dela."""
+
+    def __init__(self, coisas: tuple) -> None:
+        self.coisas = coisas
+        self.falhas: dict[str, str] = {}             # ferramenta: motivo (o primeiro)
+        self.em_nome_de: str | None = None
+        self.filtro: str | None = None               # o filtro que está sendo aplicado (dizer_o_filtro)
+        self.na_falha: list | None = None            # _Estado de cada coisa na primeira falha
+        self.por_fora: dict[int, dict] = {}          # id da memória: o que só vale nesta tentativa
+
+    def anotar(self, ferramenta: str, motivo: str) -> None:
+        if self.na_falha is None:
+            self.na_falha = [_Estado(c) for c in self.coisas]
+        self.falhas.setdefault(ferramenta, motivo)
+
+
+class _Estado:
+    """Uma página ou folha como estava, para voltar a ela. Guarda também as próprias listas: a que não mudou volta a ser
+    a MESMA (há quem compare a marcação por `is`)."""
+
+    def __init__(self, coisa: Any) -> None:
+        self._campos = dict(vars(coisa))
+        self._copias = vars(_copia_rasa(coisa))
+
+    def voltar(self, coisa: Any) -> None:
+        campos = {}
+        for nome, valor in self._campos.items():
+            copia = self._copias[nome]
+            campos[nome] = valor if valor is copia or valor == copia else copia
+        agora = vars(coisa)
+        agora.update(campos)                        # nunca vazia: a tela pode estar lendo a página
+        for nome in [n for n in agora if n not in campos]:
+            del agora[nome]
+
+
+def _recolha() -> _Recolha | None:
+    return getattr(_NESTE_FIO, "recolha", None)
+
+
+class _com_a_recolha:
+    """Põe `recolha` neste fio enquanto dura."""
+
+    def __init__(self, recolha: _Recolha | None) -> None:
+        self._nova = recolha
+
+    def __enter__(self) -> _Recolha | None:
+        self._antes = _recolha()
+        _NESTE_FIO.recolha = self._nova
+        return self._nova
+
+    def __exit__(self, *_erro) -> bool:
+        _NESTE_FIO.recolha = self._antes
+        return False
+
+
+def continuar_neste_fio() -> Callable[[], _com_a_recolha]:
+    """Para a ferramenta que trabalha num fio dela (a procura da gravura): chamada no fio do desenho, devolve o `with` que
+    leva as falhas do outro fio para o desenho de quem pediu."""
+    recolha = _recolha()
+    return lambda: _com_a_recolha(recolha)
+
+
+class em_nome_de:
+    """`with em_nome_de("tirar_o_fundo"): ...`: a falha de uma peça usada por dentro sai com o nome da ferramenta que a
+    pessoa conhece. O de fora vence."""
+
+    def __init__(self, ferramenta: str) -> None:
+        self._ferramenta = ferramenta
+
+    def __enter__(self) -> None:
+        self._recolha = _recolha()
+        self._antes = getattr(self._recolha, "em_nome_de", None)
+        if self._recolha is not None and self._antes is None:
+            self._recolha.em_nome_de = self._ferramenta
+
+    def __exit__(self, *_erro) -> bool:
+        if self._recolha is not None:
+            self._recolha.em_nome_de = self._antes
+        return False
+
+
+DO_FILTRO = "filtro"                 # a conta é do próprio filtro, e ela não sabe de qual: quem o aplica diz
+
+
+def dizer_o_filtro(filtro: str) -> None:
+    """core/pipeline diz qual filtro vai aplicar: a falha DO_FILTRO sai com o nome dele."""
+    recolha = _recolha()
+    if recolha is not None:
+        recolha.filtro = filtro
+
+
+_FALHAS_NO_LOG: set[tuple] = set()
+
+
+def falhou(ferramenta: str, causa: Any = None, detalhe: str | None = None, ja_anotado: bool = False) -> None:
+    """O RECADO, o único do programa: `ferramenta` (chave de FERRAMENTAS, o código do filtro ou DO_FILTRO) não trabalhou.
+    causa: a exceção ou o motivo técnico; detalhe: o texto técnico, com o código da DLL. Vai para o erros.log uma vez por
+    sessão, com o nome da tela (ja_anotado=True: a ferramenta já anotou). Fora de tentar() só anota."""
+    recolha = _recolha()
+    if recolha is not None and recolha.em_nome_de is not None:
+        ferramenta = recolha.em_nome_de
+    elif recolha is not None and recolha.filtro is not None and ferramenta == DO_FILTRO:
+        ferramenta = recolha.filtro
+    motivo = qual_motivo(causa, detalhe)
+    if recolha is not None:
+        recolha.anotar(ferramenta, motivo)
+    if not ja_anotado:
+        _anotar_a_falha(ferramenta, motivo, causa, detalhe)
+
+
+def _anotar_a_falha(ferramenta: str, motivo: str, causa: Any, detalhe: str | None) -> None:
+    texto = str(causa if causa is not None else "") + (f"\ndetalhe: {detalhe}" if detalhe else "")
+    chave = (ferramenta, motivo, type(causa).__name__, texto)
+    with _TRANCA:
+        if chave in _FALHAS_NO_LOG:
+            return
+        _FALHAS_NO_LOG.add(chave)
+    if isinstance(causa, BaseException):
+        texto = "".join(traceback.format_exception(type(causa), causa, causa.__traceback__))
+    try:
+        from registro import registrar_erro
+
+        registrar_erro(f"a ferramenta “{nome_da_ferramenta(ferramenta)}” não funcionou ({motivo})", texto)
+    except Exception:  # noqa: BLE001 - anotar não pode derrubar a página
+        pass
+
+
+def dentro_de_uma_tentativa() -> bool:
+    """Há um tentar() em volta? Então a falha vira o aviso da página, e quem falhou não avisa de outro jeito."""
+    return _recolha() is not None
+
+
+def houve_falha() -> bool:
+    """Alguma ferramenta já falhou nesta tentativa? (o que se fizer agora não pode ficar guardado)"""
+    recolha = _recolha()
+    return recolha is not None and bool(recolha.falhas)
+
+
+def tentar(fazer: Callable[[], Any], coisas: tuple = (), ao_falhar: Callable[[], None] | None = None,
+           voltar: bool = True) -> tuple[Any, dict[str, str] | None]:
+    """Faz `fazer()`; se alguma ferramenta falhar dentro (falhou()) ou se levantar um erro, faz de novo, até TENTATIVAS
+    vezes, sem esperar entre uma e outra (medido em 31/12/2026: esperar 2 s não ajuda na falta de memória; conserto/
+    espera_ajuda.txt). Devolve (resultado, falhas): {} deu tudo certo; {ferramenta: motivo} o que não passou. O erro da última vez
+    sobe, com o que mais falhou em `.falhas`. Só repete quando adianta (MOTIVOS): ErroPDF que não é falta de memória sobe na hora.
+
+    coisas: a página e a folha que o desenho muda. Antes de repetir, voltam ao começo; na falha que não passa, voltam ao
+    que eram na primeira falha (o que uma ferramenta deixou depois dela não fica: D-1187). voltar=False: não mexe nelas
+    (quem mede o livro aberto na tela, onde a pessoa pode estar clicando).
+    ao_falhar: chamado depois de cada tentativa com falha (largar o que ficou na mão de quem chama).
+    Dentro de outro tentar(), só faz: quem repete é o de fora, e falhas vem None."""
+    if _recolha() is not None:
+        return fazer(), None
+    from core.pdf_io import ErroPDF                 # tarde: só para saber o que não se repete
+
+    comeco = [_Estado(c) for c in coisas] if voltar else []
+    for vez in range(1, TENTATIVAS + 1):
+        recolha, erro, resultado = _Recolha(coisas if voltar else ()), None, None
+        with _com_a_recolha(recolha):
+            try:
+                resultado = fazer()
+            except Exception as quebrou:  # noqa: BLE001 - conferido logo abaixo
+                if getattr(quebrou, "nao_e_falha", False):
+                    raise
+                erro = quebrou
+        if erro is None and not recolha.falhas:
+            return resultado, {}
+        if ao_falhar is not None:
+            ao_falhar()
+        motivos = list(recolha.falhas.values())
+        if erro is not None:
+            motivos.append(qual_motivo(erro))
+        sem_volta = isinstance(erro, ErroPDF) and motivos[-1] != MEMORIA and not getattr(erro, "repetir", False)
+        if vez == TENTATIVAS or sem_volta or not any(MOTIVOS[m][1] for m in motivos):
+            for estado, coisa in zip(comeco if erro is not None else recolha.na_falha or [], coisas):
+                estado.voltar(coisa)
+            if erro is not None:
+                erro.falhas = dict(recolha.falhas)      # o que mais falhou antes dele
+                raise erro
+            return resultado, dict(recolha.falhas)
+        resultado = None                            # a imagem da vez sai da memória antes da próxima
+        for estado, coisa in zip(comeco, coisas):
+            estado.voltar(coisa)
+        del recolha, erro
+        parar_se_ninguem_quer()
+    raise AssertionError("não chega aqui")
+
+
+def por_as_falhas(coisa: Any, falhas: dict[str, str], so_de: tuple | None = None) -> bool:
+    """Os avisos de falha de uma página (ou folha) passam a ser exatamente os de `falhas`: o que falta entra na frente e
+    ela volta a "não conferida", como todo aviso novo; o que passou sai, também dos que a pessoa disse "está certo" (se
+    voltar, é notícia de novo). so_de: só mexe nos avisos destas ferramentas. Devolve True se mudou."""
+    novos = [codigo_da_falha(f, m) for f, m in falhas.items()]
+    velhos = [c for c in falhas_de(coisa) if so_de is None or c.split(":")[1] in so_de]
+    saem, faltam = [c for c in velhos if c not in novos], [c for c in novos if c not in velhos]
+    aceitos = getattr(coisa, "alertas_aceitos", None) or []
+    if any(c in saem for c in aceitos):
+        coisa.alertas_aceitos = [c for c in aceitos if c not in saem]
+    if not saem and not faltam:
+        return False
+    coisa.alertas = faltam + [a for a in coisa.alertas if a not in saem]        # lista nova (outro fio pode estar lendo)
+    if faltam:
+        coisa.revisada = False
+    return True
+
+
+class ouvindo:
+    """`with ouvindo() as o: desenhar(...)` e depois `o.falhas` = as do desenho feito dentro ({} = nenhuma). Para quem
+    mostra a página e precisa saber se ela saiu inteira, mesmo quando o desenho foi numa cópia (outro filtro)."""
+
+    def __init__(self) -> None:
+        self.falhas: dict[str, str] = {}
+
+    def __enter__(self) -> "ouvindo":
+        self._antes = getattr(_NESTE_FIO, "ouvindo", None)
+        _NESTE_FIO.ouvindo = self
+        return self
+
+    def __exit__(self, *_erro) -> bool:
+        _NESTE_FIO.ouvindo = self._antes
+        if self._antes is not None:                 # quem ouvia por fora ouve também
+            self._antes.falhas.update(self.falhas)
+        return False
+
+
+def contar_as_falhas(falhas: dict[str, str]) -> None:
+    """Quem desenhou a página diz a quem está ouvindo (ouvindo) o que falhou."""
+    ouvinte = getattr(_NESTE_FIO, "ouvindo", None)
+    if ouvinte is not None:
+        ouvinte.falhas = {**ouvinte.falhas, **falhas}
+
+
+class MemoriaDoDesenho(OrderedDict):
+    """Um dicionário do que o desenho já calculou nesta sessão (o corte, o ângulo, o tamanho do livro...). Depois de uma
+    falha na tentativa deste fio, o que se grava vale só nela: sem isto, a medida feita com a reserva ficava para o resto
+    da sessão, e o PDF saía com ela mesmo depois de a ferramenta voltar. Quem usa não precisa saber: é ler e gravar como
+    num dicionário. Arriscado: usar um método que não passe pelos daqui (setdefault, update) para gravar."""
+
+    def _so_desta_vez(self) -> dict | None:
+        recolha = _recolha()
+        return recolha.por_fora.setdefault(id(self), {}) if recolha is not None and recolha.falhas else None
+
+    def __setitem__(self, chave, valor) -> None:
+        por_fora = self._so_desta_vez()
+        if por_fora is None:
+            super().__setitem__(chave, valor)
+        else:
+            por_fora[chave] = valor
+
+    def __getitem__(self, chave):
+        por_fora = self._so_desta_vez()
+        return por_fora[chave] if por_fora and chave in por_fora else super().__getitem__(chave)
+
+    def __contains__(self, chave) -> bool:
+        por_fora = self._so_desta_vez()
+        return bool(por_fora) and chave in por_fora or super().__contains__(chave)
+
+    def get(self, chave, padrao=None):
+        return self[chave] if chave in self else padrao
+
+    def move_to_end(self, chave, last: bool = True) -> None:
+        if super().__contains__(chave):
+            super().move_to_end(chave, last)
 
 
 # --- diminuir, o último passo ------------------------------------------------------------------------------------

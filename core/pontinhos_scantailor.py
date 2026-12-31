@@ -68,6 +68,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from core import motor_da_pagina
 from core import st_ferramentas as st
 
 FORCAS = {"pouco": 1.0, "normal": 2.0, "muito": 3.0}
@@ -366,8 +367,8 @@ def limpar_conforme_a_escolha(binaria: np.ndarray, escolha, *,
     das ESCOLHAS; o DPI sai pela altura). Valor estranho vale o de fábrica.
 
     Se o do ScanTailor não puder rodar (DLL ausente, página recusada), usa o
-    NOSSO (o de antes) e anota o motivo uma vez no log: a página nunca sai
-    sem limpar só porque a DLL faltou. Nunca levanta exceção por causa da DLL.
+    NOSSO (o de antes), anota o motivo uma vez no log e dá o recado da falha
+    (motor_da_pagina.falhou): a página nunca sai sem limpar só porque a DLL faltou. Nunca levanta exceção por causa da DLL.
     Arriscado: trocar esse recuo por "não limpar" (a página sairia com a
     poeira toda, sem aviso).
     """
@@ -387,4 +388,5 @@ def limpar_conforme_a_escolha(binaria: np.ndarray, escolha, *,
     if resultado.disponivel:
         return resultado.imagem
     _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+    motor_da_pagina.falhou("pontinhos", resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
     return F._despeckle(binaria, binaria.shape[0])

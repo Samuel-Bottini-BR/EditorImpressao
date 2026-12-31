@@ -49,6 +49,8 @@ from pathlib import Path
 
 import numpy as np
 
+from core.motor_da_pagina import FALTA_ARQUIVO, MEMORIA, NAO_SERVE, MotivoComTipo
+
 _log = logging.getLogger(__name__)
 
 CAMINHO_DLL = Path(__file__).resolve().parent / "nativo" / "st_ferramentas.dll"
@@ -264,17 +266,31 @@ def dpi_inteiro(dpi) -> tuple[int, int]:
     return x_i, y_i
 
 
+# Erros do Windows ao abrir uma DLL que são falta de memória: ERROR_NOT_ENOUGH_MEMORY, ERROR_OUTOFMEMORY e
+# ERROR_COMMITMENT_LIMIT ("System Error Codes", learn.microsoft.com). Os outros (não achou, está estragada, falta outra
+# DLL) são arquivo do programa com problema.
+_WINDOWS_SEM_MEMORIA = (8, 14, 1455)
+
+
+def motivo_de_nao_abrir(texto: str, erro: BaseException | None = None) -> MotivoComTipo:
+    """O motivo de uma DLL do programa não ter aberto, com o tipo dele (core/motor_da_pagina, "quando uma ferramenta
+    falha"): falta de memória, que passa, ou arquivo com problema. Usado também por core/gravura_scantailor."""
+    sem_memoria = isinstance(erro, MemoryError) or getattr(erro, "winerror", None) in _WINDOWS_SEM_MEMORIA
+    return MotivoComTipo(texto, MEMORIA if sem_memoria else FALTA_ARQUIVO)
+
+
 def motivo_de_recusa(largura: int, altura: int, dpi_x: int, dpi_y: int,
                      nome: str = "a ferramenta do ScanTailor") -> str | None:
-    """Por que a imagem NÃO pode ir para a DLL, ou None (ver a trava no topo)."""
+    """Por que a imagem NÃO pode ir para a DLL, ou None (ver a trava no topo). Vem com o tipo NAO_SERVE: tentar de novo
+    não adianta (30/12/2026, D-1188)."""
     for dpi in (dpi_x, dpi_y):
         if not DPI_MINIMO <= dpi <= DPI_MAXIMO:
-            return (f"O DPI da página ({dpi}) está fora da faixa que {nome} aceita "
-                    f"({DPI_MINIMO} a {DPI_MAXIMO}).")
+            return MotivoComTipo(f"O DPI da página ({dpi}) está fora da faixa que {nome} aceita "
+                                 f"({DPI_MINIMO} a {DPI_MAXIMO}).", NAO_SERVE)
     if largura <= 0 or altura <= 0:
-        return f"A página está vazia para {nome}."
+        return MotivoComTipo(f"A página está vazia para {nome}.", NAO_SERVE)
     if largura * altura > PONTOS_MAXIMOS:
-        return f"A página é grande demais para {nome}."
+        return MotivoComTipo(f"A página é grande demais para {nome}.", NAO_SERVE)
     return None
 
 
@@ -288,30 +304,32 @@ class BibliotecaScanTailor:
     def __init__(self, caminho: Path | None = None) -> None:
         self.caminho = Path(caminho or CAMINHO_DLL).resolve()   # o ctypes quer caminho completo
         self._dll = None
-        self._tentou = False
         self._motivo: str | None = None
         self._detalhe: str | None = None
         self._pasta_do_qt = None   # guarda o registro da pasta de DLLs do PySide6
         self._tranca = threading.Lock()
 
     def _carregar(self):
-        """Abre a DLL uma única vez. Em caso de falha, guarda o motivo e devolve None."""
+        """Abre a DLL uma única vez. Em caso de falha, guarda o motivo e devolve None; a próxima chamada tenta de novo
+        (até 30/12/2026 não tentava: uma falta de memória na hora de abrir deixava todas as ferramentas sem funcionar até
+        fechar o programa, D-1188)."""
         with self._tranca:
-            if self._tentou:
+            if self._dll is not None:
                 return self._dll
-            self._tentou = True
+            self._detalhe = None
             if os.name != "nt":
-                self._motivo = "As ferramentas do ScanTailor só existem para Windows."
+                self._motivo = motivo_de_nao_abrir("As ferramentas do ScanTailor só existem para Windows.")
                 return None
             if not self.caminho.is_file():
-                self._motivo = ("As ferramentas do ScanTailor não foram encontradas "
-                                f"(falta {self.caminho.name}).")
+                self._motivo = motivo_de_nao_abrir("As ferramentas do ScanTailor não foram encontradas "
+                                                   f"(falta {self.caminho.name}).")
                 return None
             try:
                 # A DLL usa o Qt6Core/Qt6Gui do PySide6: a pasta dele entra na busca de DLLs.
                 import PySide6
 
-                self._pasta_do_qt = os.add_dll_directory(str(Path(PySide6.__file__).parent))
+                if self._pasta_do_qt is None:
+                    self._pasta_do_qt = os.add_dll_directory(str(Path(PySide6.__file__).parent))
                 dll = ctypes.CDLL(str(self.caminho))
                 for nome, (volta, argumentos) in ASSINATURAS.items():
                     funcao = getattr(dll, nome)
@@ -319,15 +337,16 @@ class BibliotecaScanTailor:
                     funcao.argtypes = argumentos
                 versao = dll.st_ferramentas_versao_api()
             except Exception as erro:  # noqa: BLE001 - nada aqui pode derrubar o programa
-                self._motivo = "As ferramentas do ScanTailor não abriram."
+                self._motivo = motivo_de_nao_abrir("As ferramentas do ScanTailor não abriram.", erro)
                 self._detalhe = f"{type(erro).__name__}: {erro}"
                 _log.warning("st_ferramentas: %s", self._detalhe)
                 return None
             if versao != VERSAO_API:
-                self._motivo = ("As ferramentas do ScanTailor são de outra versão "
-                                "(recompile com compilar_st_ferramentas.py).")
+                self._motivo = motivo_de_nao_abrir("As ferramentas do ScanTailor são de outra versão "
+                                                   "(recompile com compilar_st_ferramentas.py).")
                 self._detalhe = f"versão da DLL {versao}, esperada {VERSAO_API}"
                 return None
+            self._motivo = None
             self._dll = dll
             return dll
 
@@ -360,6 +379,29 @@ class BibliotecaScanTailor:
         if dll is None:
             return None
         return getattr(dll, nome)
+
+
+class ComOCodigo:
+    """A biblioteca do programa, anotando em `.codigo` o que a DLL respondeu na última chamada. Para a ferramenta que não
+    escreve o código no resultado dela (o "Cortar seguindo o conteúdo", core/corte_pelo_conteudo): quem chama precisa
+    dele para dizer o motivo certo na tela (30/12/2026, D-1188). O resto passa direto. Uma por medida."""
+
+    def __init__(self) -> None:
+        self.codigo: int | None = None
+
+    def __getattr__(self, nome: str):
+        return getattr(padrao(), nome)
+
+    def funcao(self, nome: str):
+        funcao = padrao().funcao(nome)
+        if funcao is None:
+            return None
+
+        def chamar(*argumentos):
+            self.codigo = funcao(*argumentos)
+            return self.codigo
+
+        return chamar
 
 
 _padrao = BibliotecaScanTailor()

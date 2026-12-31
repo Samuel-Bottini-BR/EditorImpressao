@@ -50,6 +50,7 @@ import time
 
 import numpy as np
 
+from core import motor_da_pagina
 from core import st_ferramentas as st
 
 ROTULO_IGUALAR = "Igualar a luz da página"
@@ -186,17 +187,20 @@ def _chamar(nome: str, img: np.ndarray, extra: tuple, canais_saida: int | None =
     return st.Resultado(saida, None, None, time.perf_counter() - inicio)
 
 
-def _ou_como_veio(resultado: st.Resultado, img: np.ndarray) -> np.ndarray:
+def _ou_como_veio(resultado: st.Resultado, img: np.ndarray, ferramenta: str) -> np.ndarray:
+    """O que a conta deu ou, se ela não rodou, a imagem como veio, com o recado de que a `ferramenta` falhou
+    (core/motor_da_pagina.falhou, 30/12/2026)."""
     if resultado.disponivel:
         return resultado.imagem
     _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+    motor_da_pagina.falhou(ferramenta, resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
     return img
 
 
 def igualar_luz(img: np.ndarray) -> np.ndarray:
     """transformToWorkingCs(true) do ScanTailor: a página com a luz igualada,
     no mesmo formato (cinza ou colorida)."""
-    return _ou_como_veio(_chamar("st_ferramentas_igualar_luz", img, ()), img)
+    return _ou_como_veio(_chamar("st_ferramentas_igualar_luz", img, ()), img, "igualar_luz")
 
 
 def tirar_chuvisco(img: np.ndarray, forca: int) -> np.ndarray:
@@ -204,18 +208,18 @@ def tirar_chuvisco(img: np.ndarray, forca: int) -> np.ndarray:
     if forca <= 0:
         return img
     coef = ctypes.c_double(min(100, int(forca)) / 100.0)
-    return _ou_como_veio(_chamar("st_ferramentas_wiener", img, (JANELA_DO_WIENER, coef)), img)
+    return _ou_como_veio(_chamar("st_ferramentas_wiener", img, (JANELA_DO_WIENER, coef)), img, "chuvisco")
 
 
 def suavizar_cinza(cinza: np.ndarray, dpi: float) -> np.ndarray:
     """smoothToGrayscale do ScanTailor (Savitzky-Golay): devolve cinza."""
     dpi_x, dpi_y = st.dpi_inteiro(dpi)
-    return _ou_como_veio(_chamar("st_ferramentas_suavizar_cinza", cinza, (dpi_x, dpi_y), 1), cinza)
+    return _ou_como_veio(_chamar("st_ferramentas_suavizar_cinza", cinza, (dpi_x, dpi_y), 1), cinza, "suavizar")
 
 
 def suavizar_preto_e_branco(binaria: np.ndarray) -> np.ndarray:
     """morphologicalSmoothInPlace do ScanTailor: 0 = preto, 255 = branco."""
-    return _ou_como_veio(_chamar("st_ferramentas_suavizar_preto_e_branco", binaria, ()), binaria)
+    return _ou_como_veio(_chamar("st_ferramentas_suavizar_preto_e_branco", binaria, ()), binaria, "suavizar")
 
 
 # --------------------------------------------------------------- no filtro

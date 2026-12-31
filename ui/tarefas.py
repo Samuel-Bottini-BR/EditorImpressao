@@ -18,7 +18,8 @@ import shiboken6
 from PySide6.QtCore import QObject, QRunnable, QThread, QThreadPool, QTimer, Signal
 
 from core import desentortar_scantailor, etapas, paginas_guardadas
-from core.motor_da_pagina import Desistiu, Fotografia, Guardados, anotando, diminuir, usando
+from core.motor_da_pagina import (_SINAIS_DE_FALTA_DE_MEMORIA, Desistiu, Fotografia, Guardados,  # noqa: F401
+                                  anotando, diminuir, faltou_memoria, ouvindo, por_as_falhas, usando)
 from core.dividir_a_mao import assinatura_da_tampa   # obra 26/10, etapas 4 e 9b-2 (D-495, D-559)
 from core.girar import giro_da_pagina   # D-618: o giro so da pagina entra nas chaves das previas
 from core.pdf_io import ErroPDF, abrir_pdf
@@ -105,29 +106,8 @@ FRASE_FALTOU_MEMORIA = (
     "toda a memória. Feche o que não estiver usando. Nada do seu trabalho no "
     "livro se perdeu.")
 
-# Pedacos do texto das falhas de memoria que nao chegam como MemoryError: o
-# OpenCV ("Insufficient memory", "Failed to allocate") e o MuPDF ("out of
-# memory", "malloc ... failed"). Seguro mudar: acrescentar outro texto de
-# falta de memoria. Arriscado: por um texto que apareca em erro de outro tipo
-# (o aviso diria "faltou memória" sem ter faltado).
-_SINAIS_DE_FALTA_DE_MEMORIA = ("insufficient memory", "failed to allocate", "out of memory",
-                               "cannot allocate memory", "malloc")
-
-
-def faltou_memoria(erro: BaseException | None) -> bool:
-    """O erro e falta de memoria? MemoryError (o numpy usa uma filha dele) ou
-    o texto de falta de memoria do OpenCV e do MuPDF, olhando tambem o erro
-    que causou este (`raise ... from`). D-591."""
-    vistos = 0
-    while erro is not None and vistos < 5:
-        if isinstance(erro, MemoryError):
-            return True
-        texto = str(erro).lower()
-        if any(sinal in texto for sinal in _SINAIS_DE_FALTA_DE_MEMORIA):
-            return True
-        erro = erro.__cause__ or erro.__context__
-        vistos += 1
-    return False
+# Reconhecer falta de memória (D-591) mora em core/motor_da_pagina desde 30/12/2026: o motor precisa dela para dizer o
+# motivo da ferramenta que falhou, e uma conta só vale para os dois.
 
 
 def _mensagem_amigavel(erro: Exception) -> str:
@@ -135,7 +115,12 @@ def _mensagem_amigavel(erro: Exception) -> str:
 
     O texto técnico vai para o arquivo de log, nunca para a tela (regra 3.3).
     Falta de memoria (D-591, ver faltou_memoria): FRASE_FALTOU_MEMORIA.
+    O filtro que nao funcionou numa pagina (D-1193) ja diz a pagina e o motivo.
     """
+    from core.pipeline import FiltroNaoFuncionou
+
+    if isinstance(erro, FiltroNaoFuncionou):
+        return str(erro)
     if faltou_memoria(erro):
         return FRASE_FALTOU_MEMORIA
     if isinstance(erro, ErroPDF):
@@ -1113,7 +1098,8 @@ class _TarefaPrevia(QRunnable):
         avisada (run). A tirada do disco poe na fotografia da pagina o que o desenho tinha anotado nela (a gravura
         achada, os avisos), como se ela tivesse sido desenhada agora. A marca no disco e a impressao digital da pagina
         na hora de comecar e, se o desenho a mudou, tambem a de depois (as duas sao a mesma imagem: ver
-        GerenciadorPrevias._anotar_a_mesma_imagem). So para a pagina no tamanho do PDF (dpi_do_desenho)."""
+        GerenciadorPrevias._anotar_a_mesma_imagem). So para a pagina no tamanho do PDF (dpi_do_desenho). A pagina em que
+        uma ferramenta falhou nao vai para o disco (D-1188, 30/12/2026: ficaria a errada para sempre)."""
         no_pdf = self.dpi_do_desenho == projeto.qualidade_dpi and self.pasta_do_disco is not None
         folha = projeto.folhas[pagina.folha]
         antes = impressao_da_pagina(projeto, pagina, pedido.livro) if no_pdf else None
@@ -1122,10 +1108,11 @@ class _TarefaPrevia(QRunnable):
             if lida is not None:
                 if lida.deixou is not None:
                     lida.deixou.por_em(pagina, folha)
+                por_as_falhas(pagina, {})           # no disco so ha pagina sem falha: o aviso de uma falha de antes sai
                 return lida.imagem
-        with anotando(pagina, folha) as anotado:
+        with ouvindo() as ouvido, anotando(pagina, folha) as anotado:
             img, _ = renderizar_pagina(doc, projeto, pagina, dpi=self.dpi_do_desenho)
-        if no_pdf:
+        if no_pdf and not ouvido.falhas:
             self._para_gravar.append((antes, img, anotado.deixou))
             depois = impressao_da_pagina(projeto, pagina, pedido.livro)
             if depois != antes:

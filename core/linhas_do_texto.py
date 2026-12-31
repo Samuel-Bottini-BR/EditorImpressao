@@ -70,6 +70,8 @@ from collections import OrderedDict
 import cv2
 import numpy as np
 
+from core import motor_da_pagina
+
 _log = logging.getLogger(__name__)
 
 # O lado maior da pagina mandada ao leitor. O docTR (OnnxTR) reduz para 1024
@@ -85,7 +87,7 @@ GUARDAR_NO_MAXIMO = 3000
 SEGUNDA_OPINIAO_DO_KRAKEN = False
 
 _TRANCA = threading.Lock()
-_GUARDADAS: OrderedDict = OrderedDict()
+_GUARDADAS: OrderedDict = motor_da_pagina.MemoriaDoDesenho()
 _DETECTOR = None
 _KRAKEN = None
 
@@ -159,7 +161,8 @@ def linhas_da_pagina(img: np.ndarray, chave=None, cancelar=None,
 
     chave: o que identifica esta pagina preparada (None = nao guardar).
     cancelar: funcao sem argumentos, consultada antes de comecar.
-    Nunca levanta excecao: erro vira lista vazia e log."""
+    Nunca levanta excecao: erro vira lista vazia, log e o recado da falha
+    (motor_da_pagina.falhou, 30/12/2026, D-1188)."""
     if chave is not None:
         with _TRANCA:
             guardada = _GUARDADAS.get(chave)
@@ -171,14 +174,16 @@ def linhas_da_pagina(img: np.ndarray, chave=None, cancelar=None,
         resultados = [_detector().segmentar(pequena, cancelar=cancelar)]
         if SEGUNDA_OPINIAO_DO_KRAKEN:
             resultados.append(_kraken().segmentar(img, cancelar=cancelar))
-    except Exception:  # noqa: BLE001 - sem linhas, o Misto de sempre
+    except Exception as erro:  # noqa: BLE001 - sem linhas, o Misto de sempre
         _log.exception("linhas_do_texto: o leitor de texto falhou")
+        motor_da_pagina.falhou("so_as_letras", erro)
         return []
     certos = [r for r in resultados if r is not None and r.disponivel]
     for r in resultados:
         if r is not None and not r.disponivel:
             _log.warning("linhas_do_texto: %s indisponivel: %s (%s)",
                          r.motor, r.motivo, r.detalhe_tecnico)
+            _dar_o_recado(r)
     # so guarda o que deu certo por inteiro (um cancelamento ou um erro
     # tentam de novo na proxima), e nunca por cima de uma mais nitida
     if chave is not None and certos and len(certos) == len(resultados):
@@ -194,6 +199,25 @@ def linhas_da_pagina(img: np.ndarray, chave=None, cancelar=None,
             while len(_GUARDADAS) > GUARDAR_NO_MAXIMO:
                 _GUARDADAS.popitem(last=False)
     return certos
+
+
+def _dar_o_recado(resultado) -> None:
+    """O leitor de texto disse que nao deu: o recado da falha, com o motivo
+    certo (menos quando foi quem pediu que cancelou). O leitor que nao abriu
+    lembra disso e nao tentaria mais: fecha-lo faz a proxima vez tentar."""
+    from core import ocr_doctr
+
+    if resultado.motivo == ocr_doctr._AVISO_CANCELADO:
+        return
+    motivo = motor_da_pagina.qual_motivo(None, resultado.detalhe_tecnico)
+    if motivo == motor_da_pagina.PAROU and resultado.motivo in (
+            ocr_doctr._AVISO_SEM_MODELO, ocr_doctr._AVISO_SEM_BIBLIOTECA, ocr_doctr._AVISO_DANIFICADO):
+        motivo = motor_da_pagina.FALTA_ARQUIVO
+    motor_da_pagina.falhou("so_as_letras", motor_da_pagina.MotivoComTipo(resultado.motivo or "", motivo),
+                           resultado.detalhe_tecnico)
+    leitor = _detector()
+    if not getattr(leitor, "aberto", True):
+        leitor.fechar()
 
 
 def aquecer_em_segundo_plano() -> None:

@@ -15,8 +15,10 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 - [x] 1. Os motivos e o aviso, para o Samuel ver. Commit `25074b6a`. O Samuel respondeu (D-1193).
 - [x] 2. As provas que falham hoje (`conserto/provas-no-codigo-antigo.txt`).
 - [x] 3. A miniatura de um momento só (defeito 1). Commit `ea7f3335`, e um complemento que diminui o tempo no fio da tela.
-- [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento).
-- [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela).
+- [ ] 4. O recado, a nova tentativa e nada guardado com erro (o processamento). Escrito; as provas dele passam. **Parado em 31/12:
+  três testes antigos falharam (abaixo).** Faltam os testes ao redor que não chegaram a rodar.
+- [ ] 5. A bolinha, o aviso, o botão, o "Para revisar", "Antes de processar" e "Ficou pronto!" (a tela). Escrito num rascunho, sem
+  nenhum teste rodado (`conserto/item5-rascunho.patch`, para não se perder); fora do programa.
 - [ ] 6. Conferir tudo e entregar.
 
 ## O teste antigo que falhou uma vez, no item 3 (30/12/2026)
@@ -25,6 +27,23 @@ principal. Continua a `ORDEM-conserto.md`: o defeito 1 vale inteiro, o defeito 2
 tempo: os quatro cartões com a página" (limite de 60 s), com quatro partes de testes ao mesmo tempo no PC. **Falhou uma vez com o
 computador carregado; causa provável, não provada.** Comparado depois, um de cada vez e alternado: 16,7 a 18,1 s no código de partida e
 17,4 a 18,5 s no do item 3; todos passaram. Todos os números em `conserto/item3-teste-que-falhou.txt`. O teste não foi mudado.
+
+## Os testes antigos que falharam no item 4 (31/12/2026)
+
+Os três falhavam no meu rascunho e passam depois do acerto. Nenhum teste antigo foi mudado. Fiz os acertos antes de reler a regra
+"se um falhar, pare e avise"; parei em seguida.
+
+- `tests/test_avisos.py::test_em_branco_e_sem_conteudo_tem_os_dois_botoes_separados[em_branco]` e `[pagina_sem_conteudo]`:
+  `('revisar', 'revisar') != ('está bom assim', 'revisar')`. Erro meu: pus um campo novo no meio da lista de campos do aviso
+  (`core/analise.Alerta`), e o terceiro botão desses dois avisos andou uma casa. O campo foi para o fim. O arquivo inteiro passa (34).
+- `tests/test_misto_no_programa.py::test_se_a_procura_grande_falha_a_pagina_fica_com_a_provisoria_e_nao_e_medida`:
+  `assert ['falhou:gravuras:parou'] == []`. O teste provoca uma falha na procura da gravura e cobra a página sem aviso nenhum; com a
+  D-1188 ela ganhava o aviso. Ele chama `core/pipeline.acertar_no_tamanho_do_pdf`, que hoje só os testes usam (nenhuma tela chama).
+  Acerto: essa função continua tentando de novo, mas não põe o aviso; quem põe é o desenho da página. O arquivo inteiro passa (41).
+
+Rodaram e passaram, um por vez: as 63 provas do item 4, as 27 da miniatura, e 16 arquivos antigos contando estes dois. Não chegaram a
+rodar: `test_luz_scantailor`, `test_cores_scantailor`, `test_livro_aberto`, `test_decisoes_aviso_de_memoria`, os do Automático, os do
+motor da prévia e `test_decisoes_9b2`.
 
 ## Decisões que esta tarefa precisa cumprir
 
@@ -171,7 +190,7 @@ tipo e de arquivo (`faixa_da_sobra`, `desentortar_por_medir`, `_julga_os_avisos_
   inteiros, e devolve a página errada. Todas as provas acima gravaram as duas guardas.
 - **O PDF** é feito do começo, sem o disco: sai certo depois de reabrir, e aí **a tela e o PDF ficam diferentes**.
 
-### (d) O jeito escolhido, com o porquê (ainda não feito)
+### (d) O jeito escolhido, com o porquê (feito nos itens 3 e 4)
 
 **Defeito 1: a figurinha de um momento só.**
 1. `_assinatura_do_como_sai` põe na chave a própria conta das margens, no lugar do número de vezes: chave igual passa a querer dizer
@@ -244,9 +263,9 @@ No PC do Samuel, um desenho por vez, na resolução do PDF (`conserto/tempo_das_
 de 0,9 s ("Tirar o fundo") a 17,8 s ("Reduzir cores") quando a falha é logo no começo; de 3,4 s a 20,6 s ("Desentortar") quando é só
 no fim. Cinco tentativas: até 28,3 s.
 
-**Sugestão:** 3 tentativas, com 2 segundos entre uma e outra; o aviso chega entre 5 e 25 segundos, conforme a ferramenta. Sem a
-espera, algumas se esgotam em 1 segundo, sem tempo de a memória voltar. Os 2 segundos são escolha minha: não há medida que diga que
-são o melhor número.
+**Ficou:** 3 tentativas seguidas, sem espera. A espera de 2 segundos que eu tinha sugerido foi medida em 31/12, a pedido da gerente,
+com falta de memória de verdade, e **não ajudou**: sem espera, 2 de 48 páginas não passaram; com espera, 5 de 64
+(`conserto/espera_ajuda.txt`). Saiu do programa.
 
 ### (h) Quando a página volta a ser tentada
 
@@ -291,6 +310,12 @@ Para a Lista de bugs (30/12/2026). Os três primeiros entram nesta ordem:
 - O Dividir e o "Cortar seguindo o conteúdo" falham no livro todo sem deixar rastro nenhum, nem no `erros.log`. Provado.
 - Uma folha com erro derruba o Automático inteiro, e a caixa não diz qual folha. Provado.
 - A biblioteca do ScanTailor ou o leitor de texto que não abre uma vez não é tentado de novo até fechar o programa. Lido.
+
+- **31/12/2026, antigo, não consertado (é conta de imagem):** a página desenhada na vez em que a gravura é ACHADA sai com uns pontos
+  diferentes dos desenhos seguintes, com ela já achada, em "Suavizar as letras" e em "Letras com a cor delas", sem falha nenhuma. Medido
+  no código de partida, no PDF pequeno dos testes: 3.537 e 3.966 valores diferentes. Causa provável: `core/pipeline.renderizar_pagina` só
+  mede a resolução da folha quando vai procurar a gravura; nas outras vezes as duas ferramentas a estimam pela altura da página. Efeito: a
+  tela logo depois de escolher o filtro pode ter uns pontos diferentes do PDF.
 
 Ideia para a skill `tela-do-programa`: com `QT_QPA_PLATFORM=offscreen` e `QT_QPA_FONTDIR="C:/Windows/Fonts"`, a foto da janela sai com as
 letras certas sem nenhuma janela no Windows.

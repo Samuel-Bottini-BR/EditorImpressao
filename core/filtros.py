@@ -31,6 +31,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 from core import luz_scantailor  # item 2.17 (so le a escolha da pagina da vez)
+from core import motor_da_pagina  # o recado da conta que falha (30/12/2026)
 
 # --- nomes dos filtros (usados em ConfigPagina.filtro) -----------------------
 ORIGINAL = "original"
@@ -264,10 +265,11 @@ class ErroFiltro(Exception):
 # --- binarizacao: DoxaPy com queda automatica para scikit-image --------------
 
 def _sauvola_doxapy(cinza: np.ndarray, janela: int, k: float) -> np.ndarray | None:
-    """Sauvola pelo DoxaPy. Devolve None se a biblioteca não estiver disponível."""
+    """Sauvola pelo DoxaPy. Devolve None se a biblioteca não estiver disponível ou falhar (com o recado da falha)."""
     try:
         import doxapy
-    except Exception:  # noqa: BLE001 - biblioteca nativa pode faltar no Windows
+    except Exception as erro:  # noqa: BLE001 - biblioteca nativa pode faltar no Windows
+        motor_da_pagina.falhou(motor_da_pagina.DO_FILTRO, erro)
         return None
 
     try:
@@ -277,7 +279,8 @@ def _sauvola_doxapy(cinza: np.ndarray, janela: int, k: float) -> np.ndarray | No
         bin_.initialize(entrada)
         bin_.to_binary(saida, {"window": int(janela), "k": float(k)})
         return saida
-    except Exception:  # noqa: BLE001 - se o nativo falhar, usamos o plano B
+    except Exception as erro:  # noqa: BLE001 - se o nativo falhar, usamos o plano B
+        motor_da_pagina.falhou(motor_da_pagina.DO_FILTRO, erro)
         return None
 
 
@@ -299,7 +302,8 @@ def _wolf_doxapy(cinza: np.ndarray, janela: int, k: float) -> np.ndarray | None:
     """
     try:
         import doxapy
-    except Exception:  # noqa: BLE001 - biblioteca nativa pode faltar no Windows
+    except Exception as erro:  # noqa: BLE001 - biblioteca nativa pode faltar no Windows
+        motor_da_pagina.falhou(motor_da_pagina.DO_FILTRO, erro)
         return None
 
     try:
@@ -309,7 +313,8 @@ def _wolf_doxapy(cinza: np.ndarray, janela: int, k: float) -> np.ndarray | None:
         bin_.initialize(entrada)
         bin_.to_binary(saida, {"window": int(janela), "k": float(k)})
         return saida
-    except Exception:  # noqa: BLE001 - se o nativo falhar, usamos o plano B
+    except Exception as erro:  # noqa: BLE001 - se o nativo falhar, usamos o plano B
+        motor_da_pagina.falhou(motor_da_pagina.DO_FILTRO, erro)
         return None
 
 
@@ -531,7 +536,8 @@ def escolher_algoritmo_automatico(cinza: np.ndarray) -> str:
         if not esqueleto.any():
             return ALGORITMO_SAUVOLA
         espessura = float(2.0 * distancia[esqueleto].mean())
-    except Exception:  # noqa: BLE001 - medicao falhou, fica no padrao seguro
+    except Exception as erro:  # noqa: BLE001 - medicao falhou, fica no padrao seguro (com o recado da falha)
+        motor_da_pagina.falhou(motor_da_pagina.DO_FILTRO, erro)
         return ALGORITMO_SAUVOLA
 
     if espessura >= ESPESSURA_DE_LETRA_GROSSA:
@@ -1865,7 +1871,8 @@ def _e_capa_e_nao_papel(img: np.ndarray) -> bool:
         colorida = img if img.ndim == 3 else cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
         return bool(_pagina_sem_conteudo(colorida)
                     and _e_objeto_e_nao_folha(colorida))
-    except Exception:  # noqa: BLE001 - na duvida, limpa como sempre limpou
+    except Exception as erro:  # noqa: BLE001 - na duvida, limpa como sempre limpou (com o recado da falha)
+        motor_da_pagina.falhou(motor_da_pagina.DO_FILTRO, erro)
         return False
 
 

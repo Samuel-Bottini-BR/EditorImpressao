@@ -58,6 +58,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
+from core import motor_da_pagina
 from core import st_ferramentas as st
 
 _log = logging.getLogger(__name__)
@@ -185,7 +186,7 @@ def aplicar(preparada: np.ndarray, saida: np.ndarray, filtro: str, letras_com_a_
     """O último passo do filtro da página (ver o topo). preparada: a página
     antes do filtro; saida: o que o filtro deu. Devolve (imagem, False) se
     mudou, ou None se nada muda (caixinhas desmarcadas, filtro em que elas não
-    valem, ou a DLL não rodou)."""
+    valem, ou a DLL não rodou: aí quem falhou vai no recado de motor_da_pagina)."""
     from core.filtros import PRETO_E_BRANCO, TIRAR_FUNDO
     from core import pontinhos_scantailor
 
@@ -226,6 +227,7 @@ def aplicar(preparada: np.ndarray, saida: np.ndarray, filtro: str, letras_com_a_
                           opcoes=opcoes, biblioteca=biblioteca)
         if not resultado.disponivel:
             _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+            motor_da_pagina.falhou("letras_com_a_cor", resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
             return None
         final = _bgr(saida).copy()
         final[pretos] = resultado.imagem[pretos]
@@ -233,5 +235,6 @@ def aplicar(preparada: np.ndarray, saida: np.ndarray, filtro: str, letras_com_a_
     resultado = cores(saida, dpi, posterizar=True, opcoes=opcoes, biblioteca=biblioteca)
     if not resultado.disponivel:
         _avisar_uma_vez(resultado.motivo, resultado.detalhe_tecnico)
+        motor_da_pagina.falhou("reduzir_cores", resultado.motivo, resultado.detalhe_tecnico, ja_anotado=True)
         return None
     return resultado.imagem, False
