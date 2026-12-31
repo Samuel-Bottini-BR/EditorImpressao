@@ -1,0 +1,119 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/temas-2.pdf",
+ "antes": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/antes-do-conserto/Análise de temas sociais - volume II.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/temas-2-conteudo-conserto2.pdf",
+ "mapa": "saida_conserto/mapas/temas-2-conteudo-conserto2.json",
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/temas-2-2-sombra-e-tamanho.png",
+ "titulo": "Temas sociais, volume II: sombra grossa e página de outro tamanho",
+ "linha": "Páginas 62, 126, 188, 59 e 22, na mesma escala. Na 126 o scan já traz a folha dobrada: a sombra saiu só até junto das letras.",
+ "paginas": [
+  62,
+  126,
+  188,
+  59,
+  22
+ ],
+ "altura": 520,
+ "mesma_escala": true,
+ "circulos": {
+  "62": [
+   0.885,
+   0.02,
+   0.99,
+   0.98
+  ],
+  "126": [
+   0.1,
+   0.01,
+   0.232,
+   0.9
+  ],
+  "188": [
+   0.82,
+   0.02,
+   0.93,
+   0.95
+  ],
+  "59": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ],
+  "22": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ]
+ },
+ "circulos_agora": {
+  "62": [
+   0.885,
+   0.02,
+   0.99,
+   0.98
+  ],
+  "126": [
+   0.1,
+   0.01,
+   0.21,
+   0.9
+  ],
+  "188": [
+   0.86,
+   0.02,
+   0.96,
+   0.95
+  ],
+  "59": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ],
+  "22": [
+   0.01,
+   0.01,
+   0.99,
+   0.99
+  ]
+ },
+ "circulos_original": {
+  "62": [
+   0.88,
+   0,
+   0.96,
+   1
+  ],
+  "126": [
+   0,
+   0,
+   0.175,
+   1
+  ],
+  "188": [
+   0.835,
+   0,
+   0.905,
+   1
+  ],
+  "59": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "22": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "frases": [
+  "a sombra da dobra, grossa, na beirada",
+  "sobrava a sombra; a 59 saía maior, com borda preta; a 22, em branco, menor",
+  "a sombra saiu; as cinco ficaram do tamanho das outras"
+ ]
+}

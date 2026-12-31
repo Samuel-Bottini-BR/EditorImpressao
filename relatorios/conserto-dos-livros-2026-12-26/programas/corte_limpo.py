@@ -14,6 +14,7 @@ Uso: python corte_limpo.py <larg mm> <alt mm da página do PDF> "<pág>" "<pág>
 Grava justo/alvos.json. Arriscado: baixar FOLGA (a letra encosta no corte) e aceitar o alvo sem olhar.
 """
 import json
+import os
 import sys
 
 import cv2
@@ -24,7 +25,7 @@ from mexer_lado_comum import folha_na_tela
 
 FOLGA = 0.8      # mm entre a letra e o corte, no mínimo
 GROSSO = 0.7     # mm de tinta numa linha/coluna para ser sujeira (menos que isso é pontinho)
-ANTES = 0.7      # mm que o corte para antes da sujeira
+ANTES = float(os.environ.get("ANTES", 0.7))      # mm que o corte para antes da sujeira (Temas II: 0,7 deixou lascas de 1 a 4 mm; usar 1,3)
 L_PDF, A_PDF = float(sys.argv[1]), float(sys.argv[2])
 hoje = json.loads((RASCUNHO / "justo/hoje.json").read_text(encoding="utf-8"))
 alvos = {}
