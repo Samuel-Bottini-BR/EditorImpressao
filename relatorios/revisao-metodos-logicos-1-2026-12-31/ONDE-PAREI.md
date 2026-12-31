@@ -23,7 +23,7 @@ Começado. Nenhuma página olhada ainda.
 
 ## As páginas, uma linha cada
 
-Olhadas 100 de 248, cada uma ao lado do original.
+Olhadas 150 de 248, cada uma ao lado do original.
 
 - 1: certa; começo de texto, 3 mm mais alto (diferença menor); só o título; certa; pintinhas do scan; o número da biblioteca, apagado, no alto do scan não veio
 - 2: em branco no livro; no PDF é menor que as outras (diferença menor)
@@ -125,3 +125,53 @@ Olhadas 100 de 248, cada uma ao lado do original.
 - 98 (impressa 102): certa
 - 99 (impressa 103): certa
 - 100 (impressa 104): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras; ERRO 4: folha dividida fora da dobra, texto 4 mm para a direita (folha 52; diferença menor)
+- 101 (impressa 105): ERRO 4: folha dividida fora da dobra, texto 6 mm para a direita (folha 52)
+- 102 (impressa 106): certa; cabeçalho com a letra A falhada no scan
+- 103 (impressa 107): certa
+- 104 (impressa 108): certa
+- 105 (impressa 109): certa
+- 106 (impressa 110): certa; "antecedente" com duas letras falhadas no scan
+- 107 (impressa 111): certa
+- 108 (impressa 112): certa
+- 109 (impressa 113): certa; cabeçalho com uma letra falhada no scan
+- 110 (impressa 114): certa; pintinha do scan ao lado do cabeçalho
+- 111 (impressa 115): certa
+- 112 (impressa 116): certa
+- 113 (impressa 117): certa
+- 114 (impressa 118): certa
+- 115 (impressa 119): certa
+- 116 (impressa 120): ERRO 4: folha dividida fora da dobra, texto 5 mm para a esquerda (folha 60)
+- 117 (impressa 121): ERRO 4: folha dividida fora da dobra, texto quase 5 mm para a esquerda (folha 60)
+- 118 (impressa 122): certa; nota de rodapé inteira
+- 119 (impressa 123): ERRO 1: página que termina antes, texto 6 mm mais baixo que nas outras
+- 120 (impressa 124): cortada à mão; começo de texto, na altura do livro; inteira; certa; a faixa preta da dobra saiu
+- 121 (impressa 125): certa
+- 122 (impressa 126): certa; "intrín-" e "suas" com letras falhadas no scan
+- 123 (impressa 127): certa
+- 124 (impressa 128): certa (o original torto saiu reto); risquinhos do scan no fim de duas linhas
+- 125 (impressa 129): certa
+- 126 (impressa 130): certa; risquinho do scan à direita do texto
+- 127 (impressa 131): certa; "partir de" falhado no scan
+- 128 (impressa 132): certa; risquinho do scan no começo de uma linha
+- 129 (impressa 133): certa
+- 130 (impressa 134): certa
+- 131 (impressa 135): certa; começo de texto, 3 mm mais alto (diferença menor)
+- 132 (impressa 136): certa
+- 133 (impressa 137): certa
+- 134 (impressa 138): certa; pinta do scan embaixo do "o" de "também o é"
+- 135 (impressa 139): certa
+- 136 (impressa 140): certa (o original torto saiu reto); a pinta do scan ao lado do cabeçalho saiu; "animal" com letra falhada no scan
+- 137 (impressa 141): certa
+- 138 (impressa 142): certa (o original torto saiu reto)
+- 139 (impressa 143): certa (o original torto saiu reto)
+- 140 (impressa 144): certa (o original torto saiu reto); nota de rodapé inteira
+- 141 (impressa 145): certa; "que está em muitos por" fraco no scan
+- 142 (impressa 146): certa; pinta do scan ao lado do cabeçalho
+- 143 (impressa 147): cortada à mão; inteira; certa; a pinta do scan ao lado do texto saiu
+- 144 (impressa 148): certa
+- 145 (impressa 149): certa; fim do cabeçalho falhado no scan
+- 146 (impressa 150): certa
+- 147 (impressa 151): certa
+- 148 (impressa 152): certa
+- 149 (impressa 153): certa; letras fracas e uma pinta, do scan
+- 150 (impressa 154): certa
