@@ -1,0 +1,14 @@
+A rodada final do GitHub: 53008152829, 31/12/2026, commit a2219f6c, com partida=3afc803d (o programa antes do conserto).
+
+TOTAL: arquivos 333, passaram 7649, falharam 0, erros 0, pulados 155
+Suite, partes 1 a 5: passaram.
+Falha na partida: PASSOU (os testes novos do conserto falham, por uma conferencia, no codigo da partida).
+Porteiro: CONFERIDO.
+Botoes: 372 acoes realizadas, 0 falhas.
+
+test_tirar_fundo_no_programa.py: 54 passed (os dois testes mudados estao aqui)
+test_decisoes_d1188_ferramenta_que_falha.py: 148 passed
+test_motor_da_previa_parte3_conserto.py: 27 passed
+
+Os 155 pulados sao os mesmos, arquivo por arquivo, da rodada anterior (52942951532: 7647 passaram, 2 falharam, 155 pulados).
+Nenhum e das provas do conserto nem do "Tirar o fundo".
