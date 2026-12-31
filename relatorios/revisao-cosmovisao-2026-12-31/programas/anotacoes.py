@@ -78,7 +78,7 @@ N = {
  112: 'ponto preto no meio do texto; "dada" e "conhecimento" falhados, já no scan',
  113: '"verdadeiramente" falhado, já no scan',
  115: '"faz" e "é o" falhados, já no scan',
- 117: 'ERRO: página de título ("COSMOVISÃO") inteira, mas 12 mm para a direita do meio da página (cortada à mão)',
+ 117: 'ERRO: página de título ("COSMOVISÃO") inteira, mas 11 mm para a direita do meio da página (cortada à mão)',
  116: 'ERRO: página em branco menor que as outras (9,9 por 17,8 cm; as outras têm 12,3 por 19,4)',
  118: 'ERRO: página em branco mais baixa que as outras (17,8 cm; as outras têm 19,4)',
  119: '"sistematização" e "geral" falhados e um cisco, já no scan',
