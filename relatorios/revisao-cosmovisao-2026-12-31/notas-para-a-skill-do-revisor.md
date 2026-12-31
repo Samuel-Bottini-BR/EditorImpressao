@@ -55,8 +55,6 @@ Editado com Dividir, Endireitar, corte "seguindo o conteúdo" (32 páginas à m�
 
 **Não aconteceu aqui:** texto perdido; risco da dobra; página repetida; número de caderno no pé.
 
-<div style="page-break-before: always"></div>
-
 ## 4. O que o programa e quem edita costumam errar neste tipo
 
 - **O programa:** conta pinta solta como texto (p. 153 e 165).
