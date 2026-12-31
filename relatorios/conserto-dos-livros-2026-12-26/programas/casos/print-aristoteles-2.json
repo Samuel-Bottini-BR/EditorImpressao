@@ -1,0 +1,109 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/aristoteles.pdf",
+ "antes": "D:/Livros para imprimir/Mário Ferreira dos Santos/Aristóteles e as mutações/Aristóteles e as mutações - fio tirado à mão.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/aristoteles-conteudo-conserto.pdf",
+ "mapa": "saida_conserto/mapas/aristoteles-conteudo-conserto.json",
+ "tiradas": [
+  4,
+  5,
+  62,
+  63,
+  66,
+  67,
+  88,
+  89
+ ],
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/aristoteles-2-fio.png",
+ "titulo": "Aristóteles e as mutações (fio tirado à mão): saiu o fio das páginas que faltavam",
+ "linha": "Páginas 97, 100, 135 e 160 do PDF de antes. O corte de cada uma foi refeito à mão, na ferramenta Cortar.",
+ "paginas": [
+  97,
+  100,
+  135,
+  160
+ ],
+ "altura": 560,
+ "circulos": {
+  "97": [
+   0.07,
+   0.78,
+   0.1,
+   0.98
+  ],
+  "100": [
+   0.9,
+   0.05,
+   0.93,
+   0.95
+  ],
+  "135": [
+   0.08,
+   0.45,
+   0.11,
+   0.98
+  ],
+  "160": [
+   0.88,
+   0.37,
+   0.91,
+   0.9
+  ]
+ },
+ "circulos_agora": {
+  "97": [
+   0.07,
+   0.78,
+   0.1,
+   0.98
+  ],
+  "100": [
+   0.9,
+   0.05,
+   0.93,
+   0.95
+  ],
+  "135": [
+   0.08,
+   0.45,
+   0.11,
+   0.98
+  ],
+  "160": [
+   0.88,
+   0.37,
+   0.91,
+   0.9
+  ]
+ },
+ "circulos_original": {
+  "97": [
+   0,
+   0.6,
+   0.09,
+   0.99
+  ],
+  "100": [
+   0.83,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "135": [
+   0,
+   0.4,
+   0.07,
+   0.99
+  ],
+  "160": [
+   0.83,
+   0.3,
+   0.95,
+   0.95
+  ]
+ },
+ "frases": [
+  "a sombra da lombada, na beirada",
+  "sobrava um fio preto",
+  "saiu, sem tocar no texto nem nos números da margem"
+ ]
+}

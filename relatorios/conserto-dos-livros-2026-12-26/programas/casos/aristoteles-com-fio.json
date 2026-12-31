@@ -1,0 +1,22 @@
+{
+ "novo": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/aristoteles-com-fio-conteudo-conserto.pdf",
+ "alvo": "D:/Livros para imprimir/Mário Ferreira dos Santos/Aristóteles e as mutações/Aristóteles e as mutações.pdf",
+ "ids": [
+  "MFS-009"
+ ],
+ "trocar": [
+  [
+   "33, 40, 49, 69, 85, 90, 96, 98, 101, 103, 110, 114, 119, 126, 142, 150, 152, 154, 158, 168, 170, 172, 174, 176, 188, 192, 194, 198, 204, 208, 210",
+   "31, 38, 47, 63, 79, 82, 88, 90, 93, 95, 102, 106, 111, 118, 134, 142, 144, 146, 150, 160, 162, 164, 166, 168, 180, 184, 186, 190, 196, 200, 202"
+  ],
+  [
+   "na p. 41",
+   "na p. 39"
+  ],
+  [
+   "(p. 233 do PDF)",
+   "(p. 225 do PDF)"
+  ]
+ ],
+ "acrescentar": "ACERTADO À MÃO em 31/12/2026: saíram as 8 páginas que o scan repetia (as antigas 4, 5, 62, 63, 66, 67, 88 e 89; o PDF passou de 233 para 225 páginas, e os números acima já são os novos); a página em branco 8 (antiga 10) ficou do tamanho das outras. O fio ficou, como o Samuel decidiu. As outras páginas são iguais às de antes, ponto por ponto. O PDF de antes está em pdfs\\antes-do-conserto, na pasta fixa dos projetos."
+}

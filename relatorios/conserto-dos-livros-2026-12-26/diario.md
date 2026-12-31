@@ -71,3 +71,12 @@
   do registro acertada (a figura, as páginas e o número de páginas).
 - **O que não deu inteiro:** nas p. 34 e 38 de antes (32 e 36 de agora), um pedacinho do risco encosta no fim de uma nota à mão e ficou.
 - Não é da lista e ficou: nas p. 8, 9, 12, 13, 17 e 78 de antes ainda há pontos e tracinhos menores na beirada.
+
+## Aristóteles e as mutações, versão "fio tirado à mão" (31/12, 2h19 a 2h45)
+- Sem mudança: 233 páginas iguais às de hoje, ponto por ponto.
+- As 8 repetidas saíram (4, 5, 62, 63, 66, 67, 88, 89): 225 páginas. A p. 88 da lista do fio era uma das repetidas, então ficaram 13.
+- Fio nas 13: o corte de hoje, só com o lado do fio 1 a 4 mm para dentro (`corte_riscos.py`). Os números da margem ficaram.
+- Branca menor (p. 10): corte pequeno à mão no meio da folha, como na Noologia.
+- Prova: 225 páginas; 211 iguais ponto por ponto; mudaram só as 14 da lista; todas com 16,3 x 23,2 cm. `erros.log` sem nada. PDF trocado; 1
+  linha do registro e 1 das colunas (os números de página do texto delas mudaram com a saída das repetidas; acertei).
+- A p. 14 (livro, p. 14) já vem do scan com a metade direita das linhas mais baixa que a esquerda. Não é da edição.

@@ -1,0 +1,69 @@
+{
+ "original": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/livros/aristoteles.pdf",
+ "antes": "D:/Livros para imprimir/Mário Ferreira dos Santos/Aristóteles e as mutações/Aristóteles e as mutações - fio tirado à mão.pdf",
+ "agora": "D:/programas/EditorImpressao-arquivos/projetos-dos-livros/pdfs/aristoteles-conteudo-conserto.pdf",
+ "mapa": "saida_conserto/mapas/aristoteles-conteudo-conserto.json",
+ "tiradas": [
+  4,
+  5,
+  62,
+  63,
+  66,
+  67,
+  88,
+  89
+ ],
+ "saida": "relatorios/conserto-dos-livros-2026-12-26/prints/aristoteles-1-repetidas.png",
+ "titulo": "Aristóteles e as mutações: as páginas repetidas saíram",
+ "linha": "Páginas 60 a 63 do PDF de antes. O scan traz a mesma folha duas vezes; saíram as segundas (4, 5, 62, 63, 66, 67, 88 e 89), nas duas versões do livro.",
+ "paginas": [
+  60,
+  61,
+  62,
+  63
+ ],
+ "altura": 520,
+ "folhas": {
+  "62": [
+   32,
+   "esquerda"
+  ],
+  "63": [
+   32,
+   "direita"
+  ]
+ },
+ "circulos": {
+  "62": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ],
+  "63": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ]
+ },
+ "circulos_original": {
+  "62": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ],
+  "63": [
+   0.03,
+   0.03,
+   0.97,
+   0.97
+  ]
+ },
+ "frases": [
+  "a mesma folha, fotografada duas vezes",
+  "as duas saíam no livro",
+  "fica uma vez só"
+ ]
+}
