@@ -52,7 +52,7 @@ EM ANDAMENTO: item 1. Medidas feitas; falta olhar as 253 páginas.
 
 ## As páginas, uma linha cada
 
-Olhadas 50 de 253, cada uma ao lado do original.
+Olhadas 100 de 253, cada uma ao lado do original.
 
 - 1: só o título "Tratado de Simbólica"; certa; três pontinhos do scan
 - 2: datas das edições e aviso do pé inteiros; risquinho em pé no alto, do scan
@@ -104,3 +104,53 @@ Olhadas 50 de 253, cada uma ao lado do original.
 - 48 (impressa 52): certa
 - 49 (impressa 53): certa
 - 50 (impressa 54): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 51 (impressa 55): ERRO 2: abertura, texto 5 mm mais alto que no livro
+- 52 (impressa 56): certa
+- 53 (impressa 57): certa
+- 54 (impressa 58): certa
+- 55 (impressa 59): certa; uma palavra fraca no scan ("estruturas")
+- 56 (impressa 60): certa
+- 57 (impressa 61): certa
+- 58 (impressa 62): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 59 (impressa 63): ERRO 2: abertura, texto 6 mm mais alto que no livro
+- 60 (impressa 64): certa
+- 61 (impressa 65): certa
+- 62 (impressa 66): certa
+- 63 (impressa 67): certa
+- 64 (impressa 68): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras; letras inteiras; pontinho do scan
+- 65 (impressa 69): ERRO 2: abertura, texto 7 mm mais alto que no livro
+- 66 (impressa 70): certa
+- 67 (impressa 71): certa
+- 68 (impressa 72): certa
+- 69 (impressa 73): certa
+- 70 (impressa 74): inteira; texto 3 a 4 mm mais baixo que nas outras (diferença menor; a página termina duas linhas antes)
+- 71 (impressa 75): ERRO 2: abertura, texto 6 mm mais alto que no livro; chave "significações" inteira
+- 72 (impressa 76): certa
+- 73 (impressa 77): certa (chave "analogia" inteira)
+- 74 (impressa 78): certa
+- 75 (impressa 79): certa (quadro com chaves inteiro, título em pé incluído)
+- 76 (impressa 80): certa
+- 77 (impressa 81): certa
+- 78 (impressa 82): certa
+- 79 (impressa 83): certa; fim da última linha fraco no scan
+- 80 (impressa 84): certa
+- 81 (impressa 85): certa; o fio da nota encosta no texto, como no original
+- 82 (impressa 86): certa
+- 83 (impressa 87): certa; nota de rodapé inteira, fim das linhas fraco no scan
+- 84 (impressa 88): ERRO 2: abertura, texto 6 mm mais alto que no livro; pinta do scan acima do título
+- 85 (impressa 89): certa
+- 86 (impressa 90): certa
+- 87 (impressa 91): certa
+- 88 (impressa 92): certa (folha dividida um pouco fora da dobra, sem efeito na página)
+- 89 (impressa 93): certa (folha dividida um pouco fora da dobra, sem efeito na página)
+- 90 (impressa 94): certa
+- 91 (impressa 95): ERRO 1: página que termina antes, texto 21 mm mais baixo que nas outras
+- 92 (impressa 96): ERRO 2: abertura, texto 6 mm mais alto que no livro
+- 93 (impressa 97): certa; letras espremidas numa faixa em pé no meio do texto: é do scan
+- 94 (impressa 98): certa
+- 95 (impressa 99): certa
+- 96 (impressa 100): certa (nota de rodapé longa inteira)
+- 97 (impressa 101): certa
+- 98 (impressa 102): certa
+- 99 (impressa 103): certa
+- 100 (impressa 104): certa
