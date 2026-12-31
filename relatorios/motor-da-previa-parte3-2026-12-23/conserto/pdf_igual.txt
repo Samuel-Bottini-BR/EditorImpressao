@@ -32,3 +32,13 @@ escola_p035 antes codigo de saida 0 19 s
 escola_p035 agora codigo de saida 0 19 s
 boecio antes codigo de saida 0 140 s
 boecio agora codigo de saida 0 150 s
+
+O TEMPO DO LIVRO INTEIRO (Boécio, 50 páginas: abrir, Automático, "Todas as páginas" até o fim e o PDF), alternado, mais três de cada
+(boecio_tempo.sh), com a primeira rodada acima. Os seis PDFs também saíram iguais. Segundos:
+antes    140  128  138  150    média 139
+agora    150  133  143  137    média 141
+Igual: a diferença é menor que a variação de uma rodada para outra.
+
+Numa das quatro rodadas de agora, 87 páginas prontas ficaram guardadas no disco, em vez de 102. As que faltaram são vizinhas, sem nenhum
+erro no erros.log. Causa provável, não provada: a fila de gravação estava cheia (core/paginas_guardadas.MAXIMO_NA_FILA, 4 páginas); a
+página que não cabe nela é feita de novo da próxima vez. É assim desde a terceira parte; o PDF não usa o que está no disco.
