@@ -6,7 +6,7 @@ import re, sys
 from pathlib import Path
 import cv2
 import numpy as np
-RASC = Path("saida_edicao3b/forcas")
+RASC = Path("saida_edicao3c/forcas")
 
 def notas(orig, pb, q=120):
     """Nota de cada quadro q x q com letra (correlação do preto e branco amaciado com o scan de luz igualada)."""

@@ -4,7 +4,7 @@ Por que existe: a página marcada "Deixar em branco" não é cortada pelo progra
 tamanho do scan inteiro. Na História da cultura II, 11 páginas em branco faziam a folha do livro sair com 15,7 x 23,0 cm em vez
 de 14 x 20,7. O calc_justo.py não serve aqui: não há texto para achar. Quem mostra que são elas é o pedidos/q_quem_manda.py.
 Uso, depois do `rodar.py justo` dessas páginas: python alvo_em_branco.py <largura> <altura>  (pontos da tela; ~315 x 510)
-Depois, `rodar.py arrastar <nome>`. Só mexe nas que o cálculo marcou "sem texto no PDF", em saida_edicao3b/justo/alvos.json.
+Depois, `rodar.py arrastar <nome>`. Só mexe nas que o cálculo marcou "sem texto no PDF", em saida_edicao3c/justo/alvos.json.
 Arriscado: página que não está em branco de verdade perderia o que há em volta. Olhe a foto de cada uma antes."""
 import json
 import sys

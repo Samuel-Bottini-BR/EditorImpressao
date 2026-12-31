@@ -1,5 +1,64 @@
 # ONDE-PAREI — terceira rodada de edição dos livros da planilha (fundo separado e duas páginas por folha), 23/12/2026
 
+## Continuação 6 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao6.md`, "pode" D-1209)
+
+Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao6`, ramo
+`edicao-livros-continuacao6-2026-12-31`, partida `22ec2bfa`. Programa: a cópia única `.claude\worktrees\edicao-dos-livros` (só
+abrir). Livros, PDFs e projetos: a pasta fixa (`livros\`, `pdfs\`, `dados-2\`). Rascunho: `saida_edicao3c/` desta pasta (fora do git).
+
+**Recibo do que li (31/12), tudo inteiro.** `ORDEM.md`, `ORDEM-continuacao5.md` e `ORDEM-continuacao6.md`; este ONDE-PAREI, o `diario.md` e as notas
+(versão 6) do anterior; a skill `editar-livros` versão 3 (da pasta principal); `.claude/agents/implementador.md`; `CLAUDE.md`; `memoria/INDICE.md`; as
+skills `tela-do-programa`, `conferir-testes-visuais`, `perguntar-ao-samuel`, `sem-gambiarra` e `ordem-de-servico`; da primeira rodada,
+`notas-para-a-skill.md`, `edicao.md`, `diario.md`, `tipos-de-pdf.md` e `estudo.md`; da segunda, `ONDE-PAREI.md` e `diario.md`; o `erros.md` do
+conferente das 412 páginas; no Livro, D-1095 a D-1209.
+
+**Decisões que esta continuação precisa cumprir** (as palavras dele; as mais antigas estão na seção de mesmo nome, abaixo):
+- D-1209 (31/12): "pode editar todos do lulio tambem, e continuar as edições, depois que tiver o conserto do pdf a gente só recria os pdfs".
+- D-1208 (31/12): "1- pode deixar cinza" (Pitágoras) · "3- pode fazer cinza" (Ontologia).
+- D-1199 (31/12): "o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+- D-1181: "o livro não pode sair pior do que entrou no editor de impressão". D-1189: "5- Sim" (nunca com menos pontos que a foto; o conserto vem depois).
+- D-1129 e D-1131: o arquivo escolhido de cada volume ("1- use o que não tem página repetida 2- use o mais nítido [...] 4-use o que está em ordem e mais nítido"; "5- ok"; "6- 93 - ok").
+- D-1106: "quando o livro tem varios tomos ou quando ele não está terminado ela tem que avisar, ou quando tem partes faltando".
+- D-1109: "tomo é o mesmo livro não precisa ter subpasta, mas agora volume [...] precisa de subpasta". D-1110: `D:\Livros para imprimir\` com o
+  `registro_edicao.csv`. D-1111: "vamos deixar sem montar caderno então por enquanto" (Margens iguais sim).
+- D-1112: "uma linha por cópia de origem, todas apontando para o mesmo PDF editado [...] Anote no registro qual foi escolhida e qual ficou de fora."
+  D-1127: o código da planilha nunca no nome do arquivo.
+- D-1172: "uma cópia só para os agentes de edição". D-1072, D-1074 e D-1075: usar como o Kaique, print de problema novo, prévia igual ao PDF.
+- D-605 e D-1017: não mudar o que já está escolhido; na dúvida, parar.
+
+**O que já está escolhido e testado aqui:** a receita do tipo A da skill `editar-livros`; o volume 3 das Obres, já gravado (sem corte, só Margens
+iguais, 15,8 x 23,3 cm), que é o modelo dos outros; os PDFs já em `D:\Livros para imprimir\`; o registro (só acrescento); os 10 projetos que já
+estavam em `dados-2\` (não abro nem mudo).
+
+**Como fica para quem usa e no livro:** nada muda no programa. O Samuel recebe os três livros que já estavam editados e até seis volumes das Obres,
+com margens e sem cadernos, cada um com a sua linha no registro. Os PDFs do Lúlio são provisórios.
+
+**Recado à gerente a cada livro:** a ordem pede um recado curto quando cada livro é gravado. Neste agente só existe a entrega final, que encerra o
+trabalho: não há como mandar recado no meio. Os livros gravados estão na lista abaixo e no registro, com o commit de cada um.
+
+**Plano (os números da ordem):**
+1. [ ] Preparar.
+2. [x] Gravar os três já editados.
+3. [ ] Obres, volume 1.
+4. [ ] Volume 2.
+5. [ ] Volume 4.
+6. [ ] Volume 5.
+7. [ ] Volume 6.
+8. [ ] Volume 7.
+9. [ ] Notas para a skill, versão 7.
+10. [ ] Entregar.
+
+### Item 2 — os três livros gravados (31/12, 19h21)
+
+Antes de gravar contei as páginas, medi o tamanho de todas e olhei as folhas de contato do livro inteiro. Depois: os três são iguais byte a byte aos de
+`pdfs\`, e as linhas antigas do registro e das quatro colunas continuam iguais (o começo do arquivo não mudou).
+
+| Livro | Páginas | Folha | O que vi antes de gravar |
+|---|---|---|---|
+| Pitágoras e o tema do número (MFS-067) | 240 | 15,5 x 21,6 cm, todas | tira cinza-clara do lado da lombada; as mais fortes, 60 e 61 |
+| Ontologia e cosmologia (MFS-062) | 255 | 16,3 x 21,5 cm, todas | nuvens cinza da mancha; "COSMOLOGIA" (211) inteira, encostada na beirada como na foto |
+| Opera parva (LUL-101 = LUL-102) | 208 | 19,3 x 26,2 cm, todas | a 5 em papel marrom (escolhido); a 208 com uma linha na beirada, texto inteiro. PDF provisório, foto de 400 pontos |
+
 ## Continuação 5 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao5.md`, "pode" D-1161)
 
 Pasta de anotações: `D:\programas\EditorImpressao\.claude\worktrees\edicao-livros-3-continuacao5`, ramo

@@ -4,7 +4,7 @@ Por que existe: numa página já cortada, o `rodar.py justo` toma o retângulo v
 sentido (nota abaixo de 0,5). Aqui a folha vem do que ficou guardado do primeiro acerto (`alvos-guardados/<nome>.json`) e o
 alvo novo é dito por mim, em pontos da tela, depois de ampliar a foto da página.
 Uso, depois do `rodar.py justo` dessas páginas: python reabrir_alvo.py <nome> <pág do programa>:<esq>,<cima>,<dir>,<baixo> ...
-Depois, `rodar.py arrastar <nome>` (ou `refazer.sh`). Só escreve em saida_edicao3b/justo/alvos.json."""
+Depois, `rodar.py arrastar <nome>` (ou `refazer.sh`). Só escreve em saida_edicao3c/justo/alvos.json."""
 import json
 import sys
 

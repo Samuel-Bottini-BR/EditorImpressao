@@ -4,5 +4,5 @@
 P=relatorios/edicao-livros-2026-12-23/programas
 V=${3:-conteudo}
 sh $P/fechar.sh pdf "$1" "$2" "$V" | grep -v "mosaico-0" || exit 2
-grep -q "PAREI" saida_edicao3b/continuar-$2.log && exit 2
+grep -q "PAREI" saida_edicao3c/continuar-$2.log && exit 2
 sh $P/revisores/rodar.sh "$1" "$2" "$V"

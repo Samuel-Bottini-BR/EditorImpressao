@@ -6,8 +6,8 @@ P=relatorios/edicao-livros-2026-12-23/programas
 PY="/d/programas/EditorImpressao/.venv/Scripts/python.exe -B -u"
 export PYTHONIOENCODING=utf-8
 V=${3:-conteudo2}
-$PY $P/rodar.py arrastar "$2" | tee saida_edicao3b/arrastar-$2.log
-if grep -q "NÃO" saida_edicao3b/arrastar-$2.log; then echo "PAREI: página que não conferiu"; exit 2; fi
-$PY $P/rodar.py processar "$2" $V > saida_edicao3b/processar-$2.log
-grep "a desenhar\|mosaicos: \[." saida_edicao3b/processar-$2.log
+$PY $P/rodar.py arrastar "$2" | tee saida_edicao3c/arrastar-$2.log
+if grep -q "NÃO" saida_edicao3c/arrastar-$2.log; then echo "PAREI: página que não conferiu"; exit 2; fi
+$PY $P/rodar.py processar "$2" $V > saida_edicao3c/processar-$2.log
+grep "a desenhar\|mosaicos: \[." saida_edicao3c/processar-$2.log
 sh $P/fechar.sh pdf "$1" "$2" $V | grep -v "folha-..\.png"

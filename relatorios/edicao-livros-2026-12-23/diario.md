@@ -1046,3 +1046,11 @@ Programa: a cópia única `.claude/worktrees/edicao-dos-livros`, aberto escondid
 
 Medi o borrão em todas as páginas dos quatro PDFs (`borrados.py`) e comparei de perto o pior pedaço de cada um com o scan: Convite 209 e 6, História da cultura I 37 e 123, II 123 e 65, III 84 e 148. A letra é igual à do scan: esses scans já
 são preto e branco puro. Print: `prints/letra-dos-quatro-gravados.png`.
+
+## 31/12 — continuação 6 (agente novo, ordem `ORDEM-continuacao6.md`, "pode" D-1209)
+
+### Os três que já estavam editados — gravados às 19h21
+
+- **Pitágoras (240 páginas) e Ontologia (255), com a letra em cinza**, como o Samuel escolheu ("1- pode deixar cinza", "3- pode fazer cinza"); **Opera parva (208)**, com o aviso de PDF
+  provisório. Antes de gravar: número de páginas, tamanho de todas e as folhas de contato inteiras. Comparei com a foto a 211 da Ontologia (a palavra encosta na beirada também lá) e a 208 da Opera parva.
+- Os três PDFs são iguais byte a byte aos de `pdfs\`; as linhas antigas do registro não mudaram.

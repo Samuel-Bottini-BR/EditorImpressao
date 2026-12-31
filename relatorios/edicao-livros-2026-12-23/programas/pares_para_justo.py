@@ -1,5 +1,5 @@
 """Escreve a lista "PDF=programa,..." do `rodar.py justo` a partir das páginas do PDF e do mapa da variante (continuação 5).
-Uso: python pares_para_justo.py <nome>-<variante> <páginas do PDF separadas por vírgula>. Só lê saida_edicao3b/mapas/."""
+Uso: python pares_para_justo.py <nome>-<variante> <páginas do PDF separadas por vírgula>. Só lê saida_edicao3c/mapas/."""
 import json
 import sys
 
