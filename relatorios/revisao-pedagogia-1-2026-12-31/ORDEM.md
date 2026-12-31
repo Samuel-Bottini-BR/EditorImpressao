@@ -205,3 +205,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-pedagogia-1-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1162 — texto 94c20ec407cf — selo 3357244abf7b
+**Aberta:** 31/12/2026 14:59 — selo 5fa07f996add
