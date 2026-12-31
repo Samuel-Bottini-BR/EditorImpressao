@@ -7,13 +7,13 @@ from nucleo import *
 F = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 17)
 
 
-def pior_pedaco(im, w=330, h=130):
-    """Canto (x, y) da janela de texto com o contraste local mais baixo (foto fora de foco): tinta de verdade, mas borda mole."""
-    t = tinta(im, .8).astype(np.float32); g = im.astype(np.float32)
-    lap = np.abs(cv2.Laplacian(cv2.GaussianBlur(g, (3, 3), 0), cv2.CV_32F)); b = lambda x: cv2.boxFilter(x, -1, (w, h), normalize=True)
-    d = b(t); m = b(lap * t) / np.maximum(d, 1e-3); H, W = im.shape
-    v = np.full((H, W), 1e9, np.float32); y0, x0 = h // 2 + 90, w // 2 + 60
-    ok = (d > .10) & (d < .32); v[ok] = m[ok]; v[:y0] = 1e9; v[H - y0:] = 1e9; v[:, :x0] = 1e9; v[:, W - x0:] = 1e9
+def pior_pedaco(im, tp, w=330, h=130):
+    """Canto (x, y) da janela de texto em que a borda das letras da foto e' mais mole. tp = tinta da p. do PDF levada para a foto (so para saber
+    onde ha texto de verdade: a sombra da lombada enganava a primeira versao)."""
+    g = cv2.GaussianBlur(im, (3, 3), 0).astype(np.float32); gr = np.abs(cv2.Laplacian(g, cv2.CV_32F))
+    z = cv2.dilate(tp, np.ones((3, 3), np.uint8)).astype(np.float32); b = lambda x: cv2.boxFilter(x, -1, (w, h), normalize=True, borderType=cv2.BORDER_CONSTANT)
+    d = b(tp.astype(np.float32)); m = b(gr * z) / np.maximum(b(z), 1e-3); lim = .55 * np.percentile(d[d > .02], 90) if (d > .02).any() else 9
+    H, W = im.shape; v = np.where(d > lim, m, 1e9); v[:h // 2] = 1e9; v[H - h // 2:] = 1e9; v[:, :w // 2] = 1e9; v[:, W - w // 2:] = 1e9
     y, x = np.unravel_index(np.argmin(v), v.shape)
     return (int(x - w // 2), int(y - h // 2)) if v[y, x] < 1e9 else None
 
@@ -22,7 +22,7 @@ def pagina(n, dpi=105):
     M, q = encaixe(n); a2, c = foto(n); a, ca = foto(n, dpi); b = editada(n, dpi); L = a.shape[1] + b.shape[1] + 26
     perto = None
     if M is not None and q > 60:
-        z = pior_pedaco(a2)
+        tp = (cv2.warpAffine(editada(n), M, (a2.shape[1], a2.shape[0]), borderValue=255) < 128).astype(np.uint8); z = pior_pedaco(a2, tp)
         if z:
             x, y = z; w, h = 330, 130; k = L / 2 / w * .985
             sc = cv2.resize(a2[y:y + h, x:x + w], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
