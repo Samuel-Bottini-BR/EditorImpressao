@@ -19,7 +19,7 @@ A partida das provas, e do conserto inteiro, é `3afc803d` (o programa antes do 
 - [x] 1. A causa: provada, com a ordem dos trabalhos provocada (a seção logo abaixo).
 - [x] 2. O teste acertado: a contagem em "Testes" e em `conserto/falha_que_passa.txt`.
 - [x] 3. O relatório e o ONDE-PAREI.
-- [ ] 4. A rodada do GitHub e a entrega.
+- [ ] 4. A rodada do GitHub e a entrega: **parado.** Na rodada 53044588070 o teste acertado passou, e outro teste falhou uma vez (em "Testes").
 
 ## Por que o teste às vezes aprovava o programa antigo (31/12/2026)
 
@@ -425,7 +425,19 @@ com o aviso, ela não tenta sozinha.
 
 ## Testes
 
-- **A rodada desta ordem, com o teste acertado: (o número entra aqui quando ela terminar).**
+- **A rodada desta ordem, com o teste acertado: 53044588070** (commit `fb1d9e91`, com `-f partida=3afc803d`). **Não passou inteira: um teste falhou.**
+  - **O teste desta ordem cumpriu:** o trabalho "Falha na partida" passou (os 26 testes novos reprovam o programa antigo por uma conferência), e
+    ele passa no programa de agora.
+  - **O que falhou, no programa de agora:**
+    `tests/test_decisoes_d1188_ferramenta_que_falha.py::test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto, comparando]`:
+    "AssertionError: não chegou a tempo: o aviso sair da janela". No "Ver de perto", com "comparar" ligado, a ferramenta falha, o aviso
+    aparece, o teste clica em "Tentar de novo", e em 90 segundos o aviso não saiu.
+  - Esse teste é da conserto-2; não o mudei, e ele não usa a parte que mudei. Passou nas rodadas 53020552556 e 53008152829 e hoje no PC (o
+    arquivo inteiro, 148).
+  - **A causa não é conhecida.** Pode ser do programa ou do teste. O registro só mostra as três tentativas que falharam de propósito, sem
+    outro erro. Li o caminho do botão (`ui/tela_ampliada._tentar_de_novo` e `ui/tarefas.GerenciadorPrevias.falhas_com_filtro`) e não achei a
+    causa. Parei como a ordem manda: não rodei de novo nem mudei nada.
+  - No total: 7.649 passaram, 1 falhou, 155 pulados. O porteiro e os botões (372 ações, 0 falhas) passaram.
 - **O teste acertado**, no PC, em cópias tiradas do git, com o programa de cada uma (`conserto/falha_que_passa.txt`, com a contagem e a
   mensagem de cada ferramenta; os comandos em `conserto/falha_que_passa.sh`). São 15 casos de ferramenta:
 
@@ -652,6 +664,8 @@ mas pode haver um atraso pequeno. No PC, o Boécio inteiro, quatro vezes de cada
 
 ## Ressalvas
 
+- **A rodada 53044588070 não passou inteira** (acima, em "Testes"). Se a causa for do programa, o Kaique pode clicar em "Tentar de novo" no "Ver
+  de perto", com o "comparar" ligado, e o aviso ficar na tela. O relatório `conserto` foi gravado antes da rodada e não conta isso.
 - **O que se perde com a mudança dos dois testes (o Samuel sabe, D-1197):** nenhum teste cobre mais que a decisão "fica como veio", sem erro
   nenhum, é guardada (`core/pipeline._DECISOES_DO_FUNDO`). Se um dia ela deixar de ser guardada, o programa refaz a conta a cada prévia, e
   nenhum teste avisa.
@@ -757,11 +771,27 @@ Automático: resposta da gerente, pela D-1188: só ela fica como estava, com o a
 
 ## Perguntas para o Samuel
 
-Nenhuma.
+**1. Você aprova procurar por que um aviso demorou a sair da tela, antes de juntar o conserto?**
+
+- **Do que se trata:** a janela "Ver de perto", com o botão "comparar" ligado (dois filtros lado a lado). Se uma ferramenta falha na página,
+  aparece um aviso com o botão "Tentar de novo". Quando dá certo, o aviso tem de sair.
+- **O que aconteceu:** a conferência que você mandou acertar ficou certa: agora reprova o programa antigo todas as vezes. Mas, ao rodar todos
+  os testes, outro falhou uma vez: depois do clique em "Tentar de novo", o aviso não saiu em 90 segundos. O mesmo teste tinha passado nas duas
+  rodadas anteriores e hoje no seu computador. Foi no computador do GitHub, e não há foto.
+- **É defeito do programa?** Ainda não se sabe. Pode ser o programa, e aí o Kaique veria o aviso preso na tela, ou o próprio teste.
+- **O que você escolhe:** o que fazer antes de o conserto seguir para o outro agente que confere.
+  - **Opção 1 (sugestão): procurar a causa primeiro**, repetindo só esse caso muitas vezes, sem mudar nada. Depois você recebe o que foi achado e
+    decide o conserto, se precisar. Demora mais um pouco.
+  - **Opção 2: só rodar todos os testes de novo.** Se passar, o conserto segue. Se for defeito do programa, ele vai junto.
+  - **Só comentário.**
+- **Situação:** parado, esperando a resposta. O programa não mudou.
 
 ## Decisões procuradas antes de cada pergunta
 
-Nenhuma pergunta nova nesta ordem. Das perguntas de antes, já respondidas:
+- Pergunta 1: D-1205 aprova acertar só o teste da falha que passa. D-605: o resto não muda. D-1188: o aviso sai quando dá certo. Nenhuma diz o
+  que fazer quando outro teste falha uma vez só; a ordem manda parar.
+
+Das perguntas de antes, já respondidas:
 
 - A da conferência que às vezes não pega o defeito: D-1197 aprovou mudar só os dois testes do "Tirar o fundo"; D-605 manda não mudar o que já
   está testado; D-1007 manda o teste do conserto falhar no programa de antes. Nenhuma respondia. Ficou respondida na D-1205.
