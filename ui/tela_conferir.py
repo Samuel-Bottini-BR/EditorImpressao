@@ -4989,8 +4989,8 @@ class TelaConferir(QWidget):
         esta página (core/pipeline.lugar_pelas_margens): conta diferente, chave
         diferente. Vai junto na chave de quem guarda a página composta (o lado
         a lado, os cartões, as miniaturas). `conta`: a das margens, para quem
-        pergunta de muitas páginas seguidas não a refazer (35 ms no Marial,
-        de 907 páginas).
+        pergunta de muitas páginas seguidas não a refazer (uns 10 ms no
+        Marial, de 907 páginas).
 
         Conserto de 30/12/2026: aqui ia quantas vezes as margens tinham sido
         medidas. Com dois Ctrl+Z seguidos as medidas já eram conhecidas, a conta

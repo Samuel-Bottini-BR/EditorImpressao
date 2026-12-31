@@ -5243,10 +5243,13 @@ _TAMANHOS_PRONTOS: "OrderedDict[tuple, tuple]" = OrderedDict()
 
 def tamanhos_ja_medidos(projeto: Projeto) -> list | None:
     """Os (tamanho, centro) de todas as paginas ativas, se todas ja foram
-    medidas no estado de agora (corte, angulo, giro); None se falta alguma."""
+    medidas no estado de agora (corte, angulo, giro); None se falta alguma.
+    O arquivo do livro e consultado uma vez, nao uma por pagina: a tela refaz
+    esta conta a cada figurinha que comeca (30/12/2026)."""
     medidos = []
+    arquivo = _arquivo_do_projeto(projeto)
     for pagina in projeto.paginas_ativas:
-        chave = _chave_da_geometria(projeto.folhas[pagina.folha], pagina, projeto)
+        chave = _chave_da_geometria(projeto.folhas[pagina.folha], pagina, projeto, arquivo)
         if chave is None:
             return None
         with _TRANCA_GEOMETRIAS:

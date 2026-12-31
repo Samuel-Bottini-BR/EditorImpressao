@@ -206,11 +206,18 @@ _NAO_HAVIA = object()
 def _copia_rasa(coisa: Any) -> Any:
     """Uma cópia em que as listas e os dicionários de cada campo são novos (os avisos são mudados por dentro). O que
     está DENTRO deles não é copiado: ninguém muda uma área da marcação por dentro (guardar_selecao troca a lista), e
-    copiar tudo custaria um décimo de segundo nas páginas com muita marcação."""
-    nova = copy.copy(coisa)
-    for nome, valor in vars(coisa).items():
-        if isinstance(valor, (list, dict)):
-            setattr(nova, nome, copy.copy(valor))
+    copiar tudo custaria um décimo de segundo nas páginas com muita marcação.
+
+    A fotografia copia o livro inteiro no fio da tela, então isto tem de custar pouco: os campos são copiados de uma vez
+    e só se confere o tipo exato (30/12/2026: 15 ms no lugar de 40 no Marial, 907 páginas). Arriscado: um campo de tipo
+    derivado de lista ou de dicionário (OrderedDict) não seria copiado; modelos.py não tem nenhum."""
+    nova = object.__new__(type(coisa))
+    campos = vars(coisa).copy()
+    for nome, valor in campos.items():
+        tipo = type(valor)
+        if tipo is list or tipo is dict:
+            campos[nome] = valor.copy()
+    nova.__dict__ = campos
     return nova
 
 
@@ -296,7 +303,8 @@ class Fotografia:
 
     É o LIVRO INTEIRO daquele momento: as outras páginas e folhas também são cópias, porque o desenho de uma página lê
     as outras (o tamanho do livro, as margens iguais). Conserto de 30/12/2026 (defeito da figurinha com a margem errada
-    depois de dois Ctrl+Z): até ali só a página fotografada era cópia. Custa uns 5 ms num livro de 1.010 páginas.
+    depois de dois Ctrl+Z): até ali só a página fotografada era cópia. Custa uns 15 ms no Marial (907 páginas), a
+    cada desenho que começa (relatorios/motor-da-previa-parte3-2026-12-23/conserto/item3-tempo-da-figurinha.txt).
     Arriscado: voltar a deixar as outras páginas vivas."""
 
     def __init__(self, projeto: Any, indice: int) -> None:

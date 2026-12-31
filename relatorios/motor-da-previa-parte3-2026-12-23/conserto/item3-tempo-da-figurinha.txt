@@ -1,5 +1,30 @@
-Tempo no fio da tela, no Marial (907 páginas), 30/12/2026, com conserto/tempo_da_figurinha.py:
-  a conta das margens: 34,6 ms (pior 50,6)
-  a fotografia do livro: 37,3 ms (pior 53,2)
-  o lugar de uma página: 0,4 ms (pior 0,7)
-A fotografia é feita a cada desenho que começa; a conta, a cada figurinha que começa.
+Tempo no fio da tela, no Marial (907 páginas), com conserto/tempo_da_figurinha.py. Alternado, quatro voltas.
+"Antes do item 3" copiava só a página; "como foi enviado" é o commit ea7f3335; "o do disco" é o que ficou.
+A fotografia é feita a cada desenho que começa; a conta e o lugar, a cada figurinha que começa.
+A conta das margens, antes de consultar o arquivo do livro uma vez só: 34,6 ms (pior 50,6), medida em 30/12/2026.
+
+907 páginas
+volta 1 (30/12/2026 23:59:41, processador 21%, memória livre 4870 MB)
+  a fotografia do livro, antes do item 3: 0.1 ms (pior 0.2)
+  a fotografia do livro, item 3 como foi enviado: 30.1 ms (pior 42.8)
+  a fotografia do livro, o do disco: 13.5 ms (pior 28.0)
+  a conta das margens iguais (só com elas ligadas): 9.8 ms (pior 10.6)
+  o lugar de uma página: 0.4 ms (pior 0.7)
+volta 2 (30/12/2026 23:59:44, processador 18%, memória livre 4863 MB)
+  a fotografia do livro, o do disco: 14.2 ms (pior 31.6)
+  a fotografia do livro, item 3 como foi enviado: 34.7 ms (pior 52.2)
+  a fotografia do livro, antes do item 3: 0.1 ms (pior 0.2)
+  a conta das margens iguais (só com elas ligadas): 5.7 ms (pior 10.4)
+  o lugar de uma página: 0.2 ms (pior 0.4)
+volta 3 (30/12/2026 23:59:48, processador 18%, memória livre 4897 MB)
+  a fotografia do livro, antes do item 3: 0.0 ms (pior 0.1)
+  a fotografia do livro, item 3 como foi enviado: 34.9 ms (pior 59.9)
+  a fotografia do livro, o do disco: 14.2 ms (pior 29.8)
+  a conta das margens iguais (só com elas ligadas): 9.4 ms (pior 10.6)
+  o lugar de uma página: 0.4 ms (pior 0.7)
+volta 4 (30/12/2026 23:59:51, processador 8%, memória livre 4891 MB)
+  a fotografia do livro, o do disco: 15.2 ms (pior 35.0)
+  a fotografia do livro, item 3 como foi enviado: 38.2 ms (pior 51.2)
+  a fotografia do livro, antes do item 3: 0.1 ms (pior 0.1)
+  a conta das margens iguais (só com elas ligadas): 11.0 ms (pior 12.3)
+  o lugar de uma página: 0.3 ms (pior 0.5)

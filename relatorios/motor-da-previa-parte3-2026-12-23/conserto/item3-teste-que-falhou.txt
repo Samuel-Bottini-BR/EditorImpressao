@@ -41,3 +41,17 @@ quatro ao mesmo tempo, código do item 3, com modelos (2ª volta):
   34.38s  |  2 passed in 47.95s
   34.78s  |  2 passed in 49.27s
   34.48s  |  2 passed in 48.77s
+
+A comparação igual dos dois lados, com a pasta modelos nos dois (30/12/2026, pedida pela gerente):
+quatro ao mesmo tempo, alternado, 23h48 a 23h53 (18 a 22 pythons abertos no computador):
+  código de partida   33,3 a 35,7 s   (processador 23% no começo)
+  código do item 3    40,8 a 41,1 s   (14%)
+  código de partida   41,8 a 48,2 s   (30%)
+  código do item 3    51,2 a 52,2 s   (54%)
+quatro ao mesmo tempo, volta com a ordem invertida, 23h53: só uma das quatro foi feita, a pedido da gerente (memória livre 0,8 a 1,9 GB):
+  código do item 3    49,3 a 50,1 s
+um de cada vez, alternado, 23h54 a 23h57 (memória livre 4,4 a 4,9 GB):
+  código de partida   18,1 / 17,6 / 16,7 s
+  código do item 3    18,5 / 17,4 / 17,4 s
+Todas passaram; nenhuma chegou aos 60 s. Conclusão: falhou uma vez com o computador carregado; causa provável, não provada.
+Depois disso, mais uma vez dentro da rodada um por vez de 31/12/2026: passou.
