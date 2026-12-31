@@ -66,3 +66,27 @@ A página N do PDF é a página N + 2 do livro (o número impresso vai entre par
 - p. 66 a 72 (68 a 74): certas; pontinhos da digitalização na 72.
 - p. 73 (75), abertura Tema III, artigo 1: texto inteiro; **sobe cerca de 9 mm**.
 - p. 74 a 76 (76 a 78): certas, notas do pé inteiras.
+- p. 77 (79): certa. p. 78 (80): certa; começos de linha fracos no fim do segundo parágrafo, da digitalização.
+- p. 79 (81): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 6).
+- p. 80 a 83 (82 a 85): certas, nota do pé da 81 inteira. A 83 estava torta na digitalização e ficou reta.
+- p. 84 (86), em branco: **5 mm mais estreita**.
+- p. 85 (87), abertura artigo 2: texto e nota inteiros; **sobe cerca de 9 mm**.
+- p. 86 a 94 (88 a 96): certas; a 87, a 88 e a 94 estavam tortas e ficaram retas. Pontinhos da digitalização no alto da 86, 88, 90, 92 e 94.
+- p. 95 (97): texto inteiro; **o número do caderno (7) do pé sumiu**.
+- p. 96 a 98 (98 a 100): certas; na 98, a nota do pé longe do texto está inteira e no lugar.
+- p. 99 (101), abertura artigo 3: certa.
+- p. 100 e 101 (102 e 103): certas.
+- p. 102 (104), página curta, 7 linhas: texto inteiro; **desce cerca de 25 mm**.
+- p. 103 (105), só o título "A SENSIBILIDADE": certa.
+- p. 104 (106), em branco: **5 mm mais estreita**.
+- p. 105 (107), abertura Tema IV, artigo 1: texto inteiro; **sobe cerca de 9 mm**.
+- p. 106 a 110 (108 a 112): certas; pontinhos da digitalização junto do número na 108 e na 110.
+- p. 111 (113): texto inteiro; **sobe cerca de 7 mm** (número do caderno, 8).
+- p. 112 (114): certa.
+- p. 113 (115), abertura artigo 2: certa.
+- p. 114 a 126 (116 a 128): certas, uma por uma; nota do pé da 118 inteira; a 119 estava torta e ficou reta. Pontinhos no alto da 114, 116 e 118, da digitalização.
+- p. 127 (129): texto inteiro; **o número do caderno (9) do pé sumiu**.
+- p. 128 e 129 (130 e 131): certas; na 129 as primeiras linhas sobem um pouco para a direita, como no papel.
+- p. 130 (132), página curta: certa, no lugar.
+- p. 131 (133), abertura artigo 3: certa.
+- p. 132 a 136 (134 a 138): certas.
