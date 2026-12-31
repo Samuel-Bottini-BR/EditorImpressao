@@ -1,32 +1,32 @@
 """Escreve no ONDE-PAREI a secao "As paginas, uma linha cada", a partir das anotacoes feitas olhando (dicionario N).
-Pagina que nao esta em N foi olhada e estava certa. dy = quanto o texto mudou de altura (deslocamento.py); -0,8 mm e o que ele
-mudou na maioria das paginas deste livro. Uso: python linhas.py <pasta do rascunho> <ultima pagina olhada>"""
-import csv, sys, pathlib
+Pagina que nao esta em N foi olhada e estava certa. O lugar do texto vem de deslocamento.py (altura; 6,8 mm e o que o texto desceu
+na maioria das paginas deste livro) e de lugar_no_papel.py (lado), sempre conferidos de olho. So entra na linha o que passa de 3 mm.
+Uso: python linhas.py <pasta do rascunho> <ultima pagina olhada>"""
+import csv, re, sys, pathlib
 S, ate = sys.argv[1], int(sys.argv[2])
 AQUI = pathlib.Path(__file__).resolve().parent.parent
-N = {}
-exec((AQUI/'programas'/'anotacoes.py').read_text(encoding='utf-8'), N)
-FORA, DIVIDIDA, DO_SCAN = N['FORA'], N['DIVIDIDA'], N['DO_SCAN']
-N_ = N
-N = N['N']
-dy = {int(r['p']): float(r['dy']) + 0.8 for r in csv.DictReader(open(S+'/desl.csv')) if r['q'] != 'nan' and float(r['q']) > .5}
-# comecos de texto e titulos do comeco do livro, vistos ao olhar e conferidos com o indice (p. 5)
-ALTO = N_['ALTO']
-CARIMBO = {18, 19, 81}   # 81: texto puxado pelo carimbo do pe; 18 e 19: scan mais alto, a medida engana (ver N)
+A = {}
+exec((AQUI/'programas'/'anotacoes.py').read_text(encoding='utf-8'), A)
+N, ERRO_LADO, DIVIDIDA, IGNORA = A['N'], A['ERRO_LADO'], A['DIVIDIDA'], A['IGNORA']
+alt = {int(r['p']): float(r['dy']) - 6.8 for r in csv.DictReader(open(S+'/desl.csv')) if r['q'] != 'nan' and float(r['q']) > .5}
+lado = {}
+for l in open(S+'/lugar.txt', encoding='utf-8'):
+    m = re.match(r'(\d+) esq ([+-][\d.]+) dir ([+-][\d.]+)', l)
+    if m and abs(float(m[2]) - float(m[3])) < 2.5: lado[int(m[1])] = (float(m[2]) + float(m[3])) / 2
 linhas = []
 for p in range(1, ate+1):
     imp = '' if p <= 6 else f' (impressa {p + 4})'
-    d = dy.get(p)
-    partes = []
-    if d is not None and d >= 4.5: partes.append(f'ERRO 1: página que termina antes, texto {d:.0f} mm mais baixo que nas outras')
-    if p in ALTO and d is not None and d <= -4.5: partes.append(f'ERRO 2: começo de texto, {-d:.0f} mm mais alto que no livro')
-    elif p in ALTO and d is not None and d <= -3: partes.append(f'certa; começo de texto, {-d:.0f} mm mais alto (diferença menor)')
-    elif d is not None and p not in ALTO and p not in CARIMBO and d <= -3: partes.append(f'texto {-d:.0f} mm mais alto que nas outras')
-    if p in FORA: partes.append(('' if 'menor' in FORA[p] else 'ERRO 4: ') + f'folha dividida fora da dobra, texto {FORA[p]}')
-    if p in N: partes.append(N[p])
-    if p in DIVIDIDA: partes.append(('' if partes else 'certa; ') + 'a folha foi dividida fora da dobra, sem estrago')
-    if p in DO_SCAN: partes.append(('' if partes else 'certa; ') + 'texto uns 6 mm fora do lugar para o lado, já no scan')
-    linhas.append(f'- {p}{imp}: ' + ('; '.join(partes) if partes else 'certa'))
+    partes, leves = [], []
+    if p in N: (partes if N[p].startswith('ERRO') else leves).append(N[p])
+    if p not in IGNORA:
+        d, x = alt.get(p), lado.get(p)
+        if d is not None and abs(d) >= 3: leves.append(f'texto {abs(d):.0f} mm mais {"baixo" if d > 0 else "alto"} que nas outras')
+        if x is not None and abs(x) >= 3:
+            t = f'texto {abs(x):.0f} mm mais para a {"direita" if x > 0 else "esquerda"} que nas outras'
+            (partes if p in ERRO_LADO else leves).append(('ERRO: ' if p in ERRO_LADO else '') + t)
+    if p in DIVIDIDA: leves.append(DIVIDIDA[p])
+    if not partes: partes = ['certa']
+    linhas.append(f'- {p}{imp}: ' + '; '.join(partes + leves))
 arq = AQUI/'ONDE-PAREI.md'
 t = arq.read_text(encoding='utf-8')
 marca = '## As páginas, uma linha cada'
