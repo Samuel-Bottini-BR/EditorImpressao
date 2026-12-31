@@ -180,3 +180,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `erros` nos tr�
 `revisao-teoria-conhecimento-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1195 — texto 62d600b1ae23 — selo 3193662476c8
+**Aberta:** 31/12/2026 01:58 — selo 5f5992ceecdd
