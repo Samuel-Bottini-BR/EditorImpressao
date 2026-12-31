@@ -13,7 +13,7 @@ Imagens de trabalho (fora do git): `C:\Users\fotog\AppData\Local\Temp\claude\s\2
 
 ## Situação
 
-Olhadas as páginas 1 a 50 (31/12/2026, 11:27). As anotações de cada uma estão em `programas/anotacoes.py`. Até aqui: a folha de rosto (p. 3) saiu torta, e as aberturas 9, 23, 33 e 37 estão mais altas que as cortadas à mão.
+Olhadas as páginas 1 a 100 (31/12/2026, 11:30). As anotações de cada uma estão em `programas/anotacoes.py`. Até aqui: a folha de rosto (p. 3) saiu torta; as aberturas 9, 23, 33, 37 e 67 estão mais altas que as cortadas à mão; a 97 está 1,1 cm mais baixa que a 96.
 
 ## Plano (copiado da ordem)
 
