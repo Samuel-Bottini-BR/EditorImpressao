@@ -374,3 +374,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos tr
 perguntas 3 e 4, do agente anterior, já estão com a gerente: tire-as dali e diga onde ficaram) ou o trabalho parado nela. Commit "Item N do plano: ..." a cada item e push no ramo `edicao-livros-continuacao5-2026-12-31`.
 
 **Pode:** 31/12/2026 — D-1161 — texto 1ad4f420e920 — selo 2fe55deca0b4
+**Aberta:** 31/12/2026 06:53 — selo bd9fa858a1c3
