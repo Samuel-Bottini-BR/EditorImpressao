@@ -26,6 +26,7 @@ def retangulo(f, rec):
             round(x0 + (rx + rw) * (x1 - x0)), round(y0 + (ry + rh) * (y1 - y0)))
 
 
+QTest.keyClick(c, Qt.Key_E); esperar(1)   # sai da ferramenta antes: a foto e o arrasto têm de achar a tela igual (31/12)
 QTest.keyClick(c, Qt.Key_X); esperar(3)
 so = GUARDA.get("so_estas")
 for chave, a in alvos.items():

@@ -12,6 +12,7 @@ def desenhou(vis) -> bool:
 
 
 c = J.tela_conferir
+QTest.keyClick(c, Qt.Key_E); esperar(1)   # sai da ferramenta antes: a foto e o arrasto têm de achar a tela igual (31/12)
 QTest.keyClick(c, Qt.Key_X); esperar(3)
 for n in GUARDA["justo"]:
     c.ir_para_pagina(n - 1); esperar(8, lambda: c.indice_pagina == n - 1); esperar(3, lambda: False)

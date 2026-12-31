@@ -7,7 +7,8 @@
 from PySide6.QtCore import QPoint
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QPushButton
-from core.selecao import LETRA
+from core import selecao as S
+LETRA = {"letra": S.LETRA, "gravura": S.GRAVURA}[GUARDA.get("tipo_marcar", "letra")]   # a "gravura" é para a letra em cinza (D-1199)
 c = J.tela_conferir
 n = GUARDA["pag_marcar"]
 c.ir_para_pagina(n - 1); esperar(8, lambda: c.indice_pagina == n - 1); esperar(2)
