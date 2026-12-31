@@ -121,20 +121,39 @@ Nada muda no programa. Ele recebe as fotos lado a lado e a resposta de três per
 - **Esforço:** alto
 
 ## Decisões
-- D-1204
-- D-1202
-- D-1201
-- D-1044
-- D-1199
-- D-1004
-- D-1013
-- D-605
-- D-1017
+- D-1204: Chat 31/12, depois que o disco D: sumiu e os agentes pararam: "Eu tinha tirado ele sem querer, já coloquei de novo, pode retomar os processos"
+- D-1202: Chat 31/12, depois de "o tirar fundo que temos, não tira fundo, ele só separa arquivos que já passaram pelo processo de separar o fundo do que está escrito.", à pergunta "Você aprova o teste da ferramenta do Internet Archive, fora do programa, com as 14 páginas?": "sim às duas, só na segunda, precisa garantir que vai usar livros que já não estavam com fundo separado né."
+- D-1201: Chat 31/12: "Tem como a gente trazer a ferramenta do internet archive, testar ela, e depois adicionar no programa?" · "sem interferir nos consertos que estamos fazendo separado" · "como poderiamos usar integralmente o programa deles?" · "porque afetaria os nossos filtros se vai ser uma função fora  a parte dos filtros?" · à pergunta "Quer que eu escreva o pedido desse teste, usando o programa deles inteiro, para você aprovar?": "sim, pode escrever o pedido do teste"
+- D-1044: Chat 12/12, depois de a gerente explicar que a prévia passa o filtro na página diminuída e o PDF na página real, e que o "Melhorar" tem duas limpezas que não aparecem como opção: "o preview tem que ser igual ao resultado final" · sobre o Internet Archive: "você pode simplismente apagar o papel amarelado atras e ficar só com as letras e o fundo branco" · "é são duas coisas" · "nós lemos o codigo e fizemos diferente deles sendo que minha ordem tinha sido fazer igual?" e, à pergunta "Posso registrar assim, como decisão sua: 'fazer igual ao Internet Archive e apagar o papel de trás'?": "tá vamos resolver primeiramente a questão do motor e das coisas aparecer preview"
+- D-1199: Chat 31/12, vendo a foto das 30 páginas borradas do Dicionário de pedagogia, volume I: "a letra está muito mais letivel no antes" · "você testou mais de um tipo de preto e branco?" · "pode colocar isso como aprendizado da skil, o texto nunca pode sair menos legivel do que era antes de passar pela edição."
+- D-1004: Chat 09/12, regra 14 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A8 ("o caminho inteiro, com os ajustes de fábrica, até a ferramenta testada"), depois de "não entendi": "ok"
+- D-1013: Chat 09/12, regra 22 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A18 ("nunca lombada, capa ou contracapa de couro/papelão"): "ok"
+- D-605: "A partir de agora, nenhuma função nova, ou nova escolha dentro do programa pode alterar o que já está escolhido e testado, coisas novas não podem criar novos problemas, essa é uma nova regra que todos os agentes precisam ler"
+- D-1017: Chat 09/12, regra 26 de 31 da lista 2 das regras ambíguas (`relatorios/construcao-2026-12-01/regras-duplicadas-2026-12-08/listas.md`, ramo `regras-duplicadas-2026-12-08`, `5355cfe2`), item A4 ("na dúvida, pare e pergunte"): "qualquer duvida ele para e te avisa, mas isso vai virar uma skill como vai funcionar? como saberemos que sera usada todas as vezes?" · "ok"
 
 ## O que já está escolhido e testado
 - O "Tirar o fundo" nos livros que já vêm com camadas, os filtros e a ordem das etapas (endireitar antes de cortar): ficam como estão, aqui só se usam.
 
 ## Erros possíveis deste serviço
+- E10: Dá como feito o que não conferiu (a tela mostra o que o programa anotou)
+- E14: A conferência acredita no que o próprio conferido escreve
+- E16: Falso alarme da conferência
+- E20: Comando que mexe no que é seu (pastas, cópias, git)
+- E21: Janela ou caixa na sua tela, ou programa seu fechado
+- E22: Agente abrindo agente, ou agentes demais no computador
+- E23: Trabalho perdido: sem guardar, o agente parou no meio
+- E24: Relatório ou pergunta que você não entendeu
+- E25: Pergunta sem prova, ou print que não prova o que o texto diz
+- E26: Exemplo ou teste com a página errada (lombada, folha sem dividir, caminho pela metade)
+- E27: Pergunta repetida, ou "como você escolheu" sobre o que você não escolheu
+- E28: Palavra de dentro (código, número de decisão, nome de etapa) na tela ou na pergunta
+- E29: O escrito não bate com o que o programa faz
+- E30: A gerente aceitou sem conferir
+- C0-ag-1: O agente não leu inteira a leitura obrigatória da ordem
+- C0-ger-1: A ordem pediu a coisa errada, ou o resumo para você deixou parte de fora
+- C2-conf-1: Quem confere caça truque de propósito em vez de erro
+- C2-conf-2: Quem confere dá como conferido sem prova
+- C2-ger-1: Volta de conserto aberta com o "sim" de outra ordem, sem o "pode" próprio
 
 ## Guia de leitura
 - `.claude/agents/pesquisador.md`, `CLAUDE.md` e `memoria/INDICE.md`
