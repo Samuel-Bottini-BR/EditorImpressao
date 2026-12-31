@@ -147,3 +147,5 @@ Curta: a gerente confere a causa no código e a contagem antes de levar ao Samue
 ## Entrega
 O ONDE-PAREI da pasta com o formulário da entrega; o relatório `aviso-preso` nos três formatos, com as opções no fim; "Perguntas para o Samuel" vazia (a escolha do
 relatório é da gerente levar). Commit "Item N do plano: ..." a cada item e push no ramo `investigacao-aviso-preso-2026-12-31`.
+
+**Pode:** 31/12/2026 — D-1207 — texto 58e63af224e3 — selo 9b2acd21b956
