@@ -383,3 +383,4 @@ O ONDE-PAREI da pasta com o formulário da entrega; o relatório `edicao` nos tr
 
 **Pode:** 31/12/2026 — D-1209 — texto 99ce79c8d157 — selo f830401f68a4
 **Aberta:** 31/12/2026 19:14 — selo 361c5ae19cd9
+**Parada:** 01/01/2027 — D-1210
