@@ -1066,3 +1066,16 @@ são preto e branco puro. Print: `prints/letra-dos-quatro-gravados.png`.
 - **O fio debaixo do cabeçalho sai falhado.** Na foto ele já é fraco e cortado. Efeito do Tirar o fundo; a letra sai igual.
 - **A lâmina larga (299 do programa)** tinha a mesa em volta: cortada à mão. O lado de cima não andou com o arrasto; só ficou papel.
 - **Letra:** medi o tom e a tinta de todas as páginas contra a foto; a tinta é a mesma (mediana 1,02 vez). Abri as três mais claras: são claras assim na foto.
+
+### Obres, volume 2 (LUL-085 = LUL-086) — gravado
+
+- **Tipo:** foto em cor, 500 pontos por polegada, do Internet Archive, com camada de fundo ("Sim" a tirar o fundo). 442 páginas no arquivo, 430 no PDF, folha de 15,8 x 23,2 cm.
+- **O Tirar o fundo estragou as duas páginas em cor.** Folha de rosto (9 do programa, 3 do PDF): as letras vermelhas finas saíam com pedaços faltando. Fac-símile (11; 5 do PDF): o rendilhado lilás dentro da letra grande sumia. Cliques: abrir o PDF, "Sim" a
+  tirar o fundo. Print: `prints/obres-2-paginas-em-cor.png`. **Defeito do programa** (a parte clara do desenho está na camada do fundo, e some com ele). Saída usada: Filtro > "Desfazer o tirar o fundo", só nelas; o papel fica amarelado, a letra fica igual à foto.
+  Só apareceu comparando com a foto: na folha de contato as duas pareciam boas.
+- **Mágico pro nessas duas páginas:** papel branco, mas o vermelho escurece e ficam manchas cinza no canto. Não usado.
+- **O corte seguindo o conteúdo não apagou nada na amostra de 66 páginas**, mas fez a folha de 11,5 x 20,0 cm. **O de sempre** fez umas 65 páginas de outro tamanho. Sem corte ficou.
+- **Amostra pequena para escolher o corte:** processar só as aberturas de capítulo e as páginas com enfeite, a 72 pontos, mostra as perdas em poucos minutos. O livro inteiro assim leva 20 minutos, não compensa.
+- **A folha de rosto diz 1906 e o fim do livro diz que a impressão acabou em 1908.** É do livro, não é defeito.
+- **Carimbos** nas p. 4 e 148 do PDF e **lápis** na 7: ficaram; o carimbo sai mais fraco que na foto.
+- **Letra:** a tinta é a mesma da foto (mediana 1,04 vez). Risco da beirada: só na 38 (0,6 cm).

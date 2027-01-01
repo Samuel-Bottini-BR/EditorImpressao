@@ -1,0 +1,48 @@
+[
+ {
+  "nome": "obres-4-1",
+  "livro": "Obres de Ramon Lull, vol. 4",
+  "oque": "a nota de rodapé em itálico, a letra menor",
+  "orig": "livros/obres-4.pdf",
+  "pag_orig": 41,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-4-semcorte.pdf",
+  "pag_final": 35,
+  "onde_orig": "folha 41, inteira",
+  "zoom_orig": [
+   0.04,
+   0.78,
+   0.96,
+   0.9
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ },
+ {
+  "nome": "obres-4-2",
+  "livro": "Obres de Ramon Lull, vol. 4",
+  "oque": "a folha de rosto, a letra vermelha",
+  "orig": "livros/obres-4.pdf",
+  "pag_orig": 9,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-4-semcorte.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 9, inteira",
+  "zoom_orig": [
+   0.04,
+   0.5,
+   0.96,
+   0.65
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "nome": "obres-2-2",
+  "livro": "Obres de Ramon Lull, vol. 2",
+  "oque": "a folha de rosto, a letra vermelha",
+  "orig": "livros/obres-2.pdf",
+  "pag_orig": 9,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-2-semcorte2.pdf",
+  "pag_final": 3,
+  "onde_orig": "folha 9, inteira",
+  "zoom_orig": [
+   0.04,
+   0.38,
+   0.96,
+   0.58
+  ],
+  "caminho": "endireitada, sem corte, filtro Original com o fundo de volta (só nesta página), Margens iguais 10/5/10/5 mm (onde estava na página)"
+ }
+]

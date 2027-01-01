@@ -40,7 +40,7 @@ trabalho: não há como mandar recado no meio. Os livros gravados estão na list
 1. [x] Preparar.
 2. [x] Gravar os três já editados.
 3. [x] Obres, volume 1.
-4. [ ] Volume 2.
+4. [x] Volume 2.
 5. [ ] Volume 4.
 6. [ ] Volume 5.
 7. [ ] Volume 6.
@@ -104,6 +104,22 @@ Antes de gravar contei as páginas, medi o tamanho de todas e olhei as folhas de
   - **risco fino e marrom na beirada, da sombra da beirada do papel, sem cobrir letra, em 173 páginas** (0,5 cm ou mais; o maior tem 11,3 cm, na 50): `prints/obres-1-risco-da-beirada.png`. Deixado e listado, como a ordem
     manda até a resposta do Samuel. A lista, com o tamanho, está no diário e no registro.
   - rabiscos e um número a lápis na p. 1 do PDF (ficaram).
+- [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
+
+### Item 4 — Obres, volume 2 (LUL-085 = LUL-086)
+
+- [x] (a) Olhadas as 442 páginas em folha de contato e a numeração (tabela do item 1): sem falta e sem folha repetida. É o tomo I do Libre de Contemplació (os tomos II a VII são os volumes 3 a 8), e acaba no índice.
+- [x] (b) Cópia aberta com "Sim" a tirar o fundo. Filtros comparados de perto nas páginas 14 (nota de rodapé, a letra menor), 11 (fac-símile) e 20 (cabeçalho) do programa: Tirar o fundo guarda a letra, os pontinhos e o fio; Melhorar
+  e Mágico pro perdem pontinhos e pedaço do fio; Preto e branco engrossa a letra e perde o vermelho. Ficou Tirar o fundo no livro, **menos em duas páginas em cor**: na folha de rosto (9) ele quebrava as letras vermelhas finas
+  ("TRANSCRIPCIÓ DIRECTA", "COMISSIÓ EDITORA LULLIANA") e no fac-símile (11) apagava o rendilhado lilás. As duas ficaram em Original, com o papel amarelado da foto (`prints/obres-2-paginas-em-cor.png`).
+- [x] (c) Automático no livro todo: Endireitar, Tirar o fundo, Margens iguais 10/5/10/5 "onde estava na página". Sem Dividir, sem Gravuras, sem cadernos. 358 e 381 segundos; nada novo no `erros.log`.
+- [x] (d) Os três jeitos de cortar. **Seguindo o conteúdo:** amostra de 66 páginas (aberturas de capítulo, enfeites, índice): nenhuma linha perdida, mas a folha fica com 11,5 x 20,0 cm, menor que a dos outros volumes. **De sempre:** livro inteiro
+  em tamanho pequeno: nenhuma linha perdida, mas umas 65 das 430 páginas saem de outro tamanho. **Sem corte, só Margens iguais (o que ficou):** nada perdido, beirada limpa, todas iguais, a mesma margem e quase a mesma folha dos volumes 1 e 3.
+- [x] (e) Avisos abertos (dois mosaicos, 15 páginas): retas e inteiras. Tiradas 12 páginas: 1 a 6 e 437 a 442. Em branco 7: 12, 54, 56, 364, 366, 430 e 436.
+- [x] (f) PDF inteiro processado duas vezes; o final é `pdfs\obres-2-semcorte2.pdf` (com as duas páginas em Original). Comparados página por página: só as duas mudaram. O projeto em `dados-2` é o do PDF final.
+- [x] (g) Conferido: 430 páginas de 15,8 x 23,2 cm, um tamanho só; amarelas só as duas de propósito. Nenhuma linha perdida (uma manchinha na p. 4, o carimbo; a 359, folha de título que a medida não achou, vista inteira). As riscas apontadas
+  (7, 75, 85, 114, 140, 160, 425) são faixas de enfeite. As 7 folhas de contato, abertas. Contra a foto, no tamanho impresso: a nota de rodapé (98), a folha de rosto (3) e o fac-símile (5), iguais à foto (`prints/legibilidade-obres-2-1.png`, `-2.png`,
+  `-3.png`); as mais claras (20, 368, 394) são claras assim na foto. Risco da beirada: só na 38, com 0,6 cm.
 - [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
 
 ## Continuação 5 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao5.md`, "pode" D-1161)

@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-obres-4-2.png",
+ "altura": 560,
+ "titulo": "Obres de Ramon Lull, vol. 4 — a folha de rosto, a letra vermelha",
+ "linha": "Página 3 do PDF final (no PDF do livro: folha 9, inteira). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.97). Caminho: endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página).",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\obres-4.pdf",
+   "pagina": 9,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-4-semcorte.pdf",
+   "pagina": 3,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\obres-4.pdf",
+   "pagina": 9,
+   "dpi": 300,
+   "recorte": [
+    0.04,
+    0.5,
+    0.96,
+    0.65
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-4-semcorte.pdf",
+   "pagina": 3,
+   "dpi": 300,
+   "recorte": [
+    0.09857989251969268,
+    0.5017360877796748,
+    0.9009747145261651,
+    0.6453635387600669
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}

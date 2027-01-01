@@ -1,13 +1,13 @@
 {
  "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-obres-2-2.png",
  "altura": 560,
- "titulo": "Obres de Ramon Lull, vol. 2 — o cabeçalho e o fio",
- "linha": "Página 15 do PDF final (no PDF do livro: folha 21, inteira). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.96). Caminho: endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página).",
+ "titulo": "Obres de Ramon Lull, vol. 2 — a folha de rosto, a letra vermelha",
+ "linha": "Página 3 do PDF final (no PDF do livro: folha 9, inteira). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.99). Caminho: endireitada, sem corte, filtro Original com o fundo de volta (só nesta página), Margens iguais 10/5/10/5 mm (onde estava na página).",
  "paineis": [
   {
    "fonte": "pdf",
    "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\obres-2.pdf",
-   "pagina": 21,
+   "pagina": 9,
    "dpi": 60,
    "cor": "azul",
    "rotulo": "ANTES — o livro",
@@ -21,8 +21,8 @@
   },
   {
    "fonte": "pdf",
-   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte.pdf",
-   "pagina": 15,
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte2.pdf",
+   "pagina": 3,
    "dpi": 60,
    "cor": "verde",
    "rotulo": "DEPOIS — o PDF",
@@ -31,13 +31,13 @@
   {
    "fonte": "pdf",
    "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\obres-2.pdf",
-   "pagina": 21,
+   "pagina": 9,
    "dpi": 300,
    "recorte": [
     0.04,
-    0.05,
+    0.38,
     0.96,
-    0.22
+    0.58
    ],
    "cor": "azul",
    "rotulo": "ANTES, de perto",
@@ -45,14 +45,14 @@
   },
   {
    "fonte": "pdf",
-   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte.pdf",
-   "pagina": 15,
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte2.pdf",
+   "pagina": 3,
    "dpi": 300,
    "recorte": [
-    0.09874361959285895,
-    0.06979749785315936,
-    0.9020823033809808,
-    0.23253572348295126
+    0.11608731620796668,
+    0.38675705495236523,
+    0.8839845874760245,
+    0.576023210483581
    ],
    "cor": "verde",
    "rotulo": "DEPOIS, de perto",

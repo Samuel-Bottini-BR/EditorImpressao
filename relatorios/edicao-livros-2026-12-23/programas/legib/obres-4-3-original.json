@@ -1,0 +1,25 @@
+[
+ {
+  "nome": "obres-4-3",
+  "livro": "Obres de Ramon Lull, vol. 4",
+  "oque": "o fac-símile em cores",
+  "orig": "livros/obres-4.pdf",
+  "pag_orig": 17,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-4-semcorte.pdf",
+  "pag_final": 11,
+  "onde_orig": "folha 17, inteira",
+  "zoom_orig": [
+   0.04,
+   0.12,
+   0.96,
+   0.4
+  ],
+  "caminho": "endireitada, sem corte, filtro Original com o fundo de volta (só nesta página), Margens iguais 10/5/10/5 mm (onde estava na página)"
+ }
+]

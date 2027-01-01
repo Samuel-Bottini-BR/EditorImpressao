@@ -2,7 +2,7 @@
  "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-obres-2-3.png",
  "altura": 560,
  "titulo": "Obres de Ramon Lull, vol. 2 — o fac-símile em cores",
- "linha": "Página 5 do PDF final (no PDF do livro: folha 11, inteira). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.96). Caminho: endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página).",
+ "linha": "Página 5 do PDF final (no PDF do livro: folha 11, inteira). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.99). Caminho: endireitada, sem corte, filtro Original com o fundo de volta (só nesta página), Margens iguais 10/5/10/5 mm (onde estava na página).",
  "paineis": [
   {
    "fonte": "pdf",
@@ -21,7 +21,7 @@
   },
   {
    "fonte": "pdf",
-   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte.pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte2.pdf",
    "pagina": 5,
    "dpi": 60,
    "cor": "verde",
@@ -35,9 +35,9 @@
    "dpi": 300,
    "recorte": [
     0.04,
-    0.28,
+    0.12,
     0.96,
-    0.5
+    0.45
    ],
    "cor": "azul",
    "rotulo": "ANTES, de perto",
@@ -45,14 +45,14 @@
   },
   {
    "fonte": "pdf",
-   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte.pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte2.pdf",
    "pagina": 5,
    "dpi": 300,
    "recorte": [
-    0.09764226649330263,
-    0.2903535349055031,
-    0.9009809502814247,
-    0.5009559445440573
+    0.0972042544371483,
+    0.13723665915470395,
+    0.9005429382252701,
+    0.4531402736125353
    ],
    "cor": "verde",
    "rotulo": "DEPOIS, de perto",
