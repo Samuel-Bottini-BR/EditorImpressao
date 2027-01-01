@@ -1,0 +1,25 @@
+[
+ {
+  "nome": "obres-5-1",
+  "livro": "Obres de Ramon Lull, vol. 5",
+  "oque": "a nota de rodapé, a letra menor",
+  "orig": "livros/obres-5.pdf",
+  "pag_orig": 213,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-5-semcorte.pdf",
+  "pag_final": 207,
+  "onde_orig": "folha 213, inteira",
+  "zoom_orig": [
+   0.04,
+   0.8,
+   0.96,
+   0.9
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ }
+]
