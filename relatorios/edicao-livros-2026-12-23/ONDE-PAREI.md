@@ -36,6 +36,34 @@ com margens e sem cadernos, cada um com a sua linha no registro. Os PDFs do Lúl
 **Recado à gerente a cada livro:** a ordem pede um recado curto quando cada livro é gravado. Neste agente só existe a entrega final, que encerra o
 trabalho: não há como mandar recado no meio. Os livros gravados estão na lista abaixo e no registro, com o commit de cada um.
 
+### PARADO a pedido do Samuel (01/01/2027, 0h39): onde está cada coisa
+
+Palavras dele, trazidas pela gerente: "vamos pausar todos os processos para dar chckpoins". O Automático do volume 6 foi cancelado pelo botão da tela, o programa foi fechado do jeito normal e não sobrou nenhum processo meu. Nada pela metade
+em `D:\Livros para imprimir` nem no registro: lá estão os volumes 1, 2 e 4 deste grupo, conferidos.
+
+**Gravados e no registro:** Pitágoras, Ontologia e Opera parva (item 2); Obres, volumes 1 (522 páginas), 2 (430) e 4 (434).
+
+**Volume 5: PDF pronto, falta conferir e gravar.** Os passos (a) a (f) estão feitos (seção do item 6, abaixo). O projeto está guardado em `dados-2` (`obres-5`) e o PDF em `pdfs\obres-5-semcorte.pdf`, fora do destino. **Falta:**
+1. Passo (g): a folha de contato do PDF inteiro, olhada (parou na p. 192; refazer com `programas/obres_depois.sh obres-5 522`, que também mede cor, riscas, risco da beirada e letra mais clara), e duas ou três das páginas mais claras ao lado da foto.
+2. Escrever o (g) e o diário, e então gravar: `...\Volume 05\Obres de Ramon Lull, vol. 5 - Libre de Contemplació, tomo IV.pdf`, LUL-090 e LUL-091, sem "escolha" (só há um arquivo), com `programas/obres_gravar.sh`. Avisos: PDF provisório (300 pontos; a foto
+   declara 400); tomo IV de sete; folha maior que a dos volumes 1 a 4 (pergunta 8); p. 3 e 11 em Original.
+
+**Volume 6: no meio do passo (d).** Livro aberto, "Sim" ao fundo, filtros comparados (109, 15 e 11: Tirar o fundo guarda tudo; olhadas contra a foto também as árvores 18, 52, 88, 280 e 356, a cruz 124 e o triângulo 211: nenhuma precisa de Original), 12 páginas
+tiradas e 2 em branco. "De sempre" feito: na amostra de 46 páginas, nenhuma linha perdida (os mosaicos ainda não foram abertos). "Seguindo o conteúdo" foi cancelado no meio; "sem corte" não começou. **Recomece o volume com
+`programas/obres_livro.sh`** (os números estão no fim de `programas/obres_corrente.sh`), sem aproveitar o corte que ficou no projeto.
+
+**Volume 7: não começou.** Já se sabe: a folha de rosto (9) perde letra vermelha com o Tirar o fundo e vai para Original (`prints/obres-5-7-paginas-em-cor.png`).
+
+**Notas, versão 7:** escritas (seções 36 a 41), só no `.md`. Faltam o que os volumes 6 e 7 ensinarem e os três formatos.
+
+**Entrega:** não feita. Faltam o relatório `edicao` com este grupo, os três formatos dos três documentos, o formulário do ONDE-PAREI, a rodada do GitHub e `nada_mudou.py depois`. Recados à gerente a cada livro gravado: não há como mandar daqui.
+
+**Avisos e defeitos achados nestes volumes:**
+- **Defeito do programa: o corte "seguindo o conteúdo" apaga o cabeçalho** de aberturas de capítulo (volumes 1, 4 e 5) e faixa de enfeite (1 e 4): `prints/obres-4-corte-come-cabecalho.png` e `obres-5-corte-come-cabecalho.png`.
+- **Defeito do programa: o Tirar o fundo apaga letra vermelha fina e enfeite claro** na folha de rosto (volumes 2, 5 e 7) e no fac-símile (2, 4 e 5): `prints/obres-2-paginas-em-cor.png` e `obres-5-7-paginas-em-cor.png`. Saída usada: Original só nelas, com o papel amarelado.
+- O fio fino debaixo do cabeçalho sai falhado (efeito do Tirar o fundo; já fraco na foto). Risco da sombra da beirada, sem cobrir letra: 173 páginas do volume 1, uma do 2, nenhuma do 4.
+- Cortada à mão: só a p. 293 do PDF do volume 1. Nos volumes 2, 4 e 5, nenhuma.
+
 **Plano (os números da ordem):**
 1. [x] Preparar.
 2. [x] Gravar os três já editados.
@@ -135,6 +163,20 @@ Antes de gravar contei as páginas, medi o tamanho de todas e olhei as folhas de
 - [x] (g) Conferido: 434 páginas de 15,7 x 23,3 cm, um tamanho só; amarela só a 11 (o fac-símile, de propósito). Nenhuma linha nem manchinha perdida. As riscas apontadas (154 e 187) são faixas de enfeite. As 7 folhas de contato, abertas. Contra a foto,
   no tamanho impresso: a nota de rodapé (35), a folha de rosto (3) e o fac-símile (11), iguais à foto (`prints/legibilidade-obres-4-1.png`, `-2.png`, `-3.png`). As três páginas de texto mais claras (66, 82 e 373) são claras assim na foto; a tinta é a mesma (mediana 1,03 vez). O fio fino debaixo do cabeçalho e em cima da nota sai falhado (já fraco na foto). Risco da beirada: nenhum (os dois lugares apontados, 73 e 167, são a letra grande do capítulo; abertos).
 - [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
+
+### Item 6 — Obres, volume 5 (LUL-090 = LUL-091)
+
+- [x] (a) Olhadas as 534 páginas em folha de contato e a numeração (tabela do item 1): sem falta e sem folha repetida. É o tomo IV do Libre de Contemplació (Palma, 1911), e acaba no índice. Só há um arquivo deste volume na planilha.
+- [x] (b) Cópia aberta com "Sim" a tirar o fundo. Filtros comparados de perto nas páginas 39 (nota de rodapé, a letra menor), 9 (folha de rosto) e 17 (fac-símile) do programa. Ficou Tirar o fundo no livro, **menos nas duas páginas em cor**: na folha de
+  rosto ele quebrava "Illuminat" e "Ramon", e no fac-símile apagava os fios vermelhos em volta das letras grandes. As duas ficaram em Original, com o papel amarelado da foto (`prints/obres-5-7-paginas-em-cor.png`).
+- [x] (c) Automático no livro todo: Endireitar, Tirar o fundo, Margens iguais 10/5/10/5 "onde estava na página". Sem Dividir, sem Gravuras, sem cadernos. 409 e 593 segundos; nada novo no `erros.log`.
+- [x] (d) Os três jeitos de cortar, numa amostra de 63 páginas (aberturas de capítulo, enfeites, índice). **Seguindo o conteúdo:** apaga o cabeçalho nas p. 30, 40 e 48 do programa e corta o da 13 (`prints/obres-5-corte-come-cabecalho.png`). Descartado.
+  **De sempre:** nenhuma linha perdida, mas as 63 páginas saem em 11 tamanhos. **Sem corte, só Margens iguais (o que ficou):** nada perdido, todas iguais.
+- [x] (e) Avisos abertos (mosaico de 7 páginas): retas e inteiras. Tiradas 12 páginas: 1 a 6 e 529 a 534. Em branco 6: 16, 18, 20, 502, 504 e 522.
+- [x] (f) PDF inteiro processado: `pdfs\obres-5-semcorte.pdf`. O projeto em `dados-2` ficou guardado neste estado.
+- [ ] (g) **Parado aqui.** Já conferido: 522 páginas de 19,0 x 29,3 cm, um tamanho só; nenhuma linha perdida (uma manchinha na p. 4, o carimbo, aberta). Contra a foto, no tamanho impresso: a nota de rodapé mais gasta (207), a folha de rosto (3) e o fac-símile (11), iguais à
+  foto (`prints/legibilidade-obres-5-1.png`, `-2.png`, `-3.png`). Falta: a folha de contato inteira, a cor, as riscas, o risco da beirada e a letra mais clara.
+- [ ] (h) Gravar e registrar. - [ ] (i) Diário.
 
 ## Continuação 5 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao5.md`, "pode" D-1161)
 
@@ -1356,61 +1398,21 @@ decide"). Os projetos ficam guardados para acertar depois, se ele quiser.
 
 (A pergunta 2, dos livros em latim que declaram a página minúscula, foi respondida em 26/12: esperam o conserto do programa.)
 
-(A pergunta 3, da Opera parva, já está com a gerente desde a entrega da continuação 4: o texto inteiro está no ONDE-PAREI do commit `fc49bae2`.)
+(A pergunta 3, da Opera parva, foi respondida em 31/12: editar e recriar o PDF depois do conserto, D-1209. Gravada.)
 
-(A pergunta 4, do Dicionário de pedagogia I, foi respondida em 31/12: "A", só as 30 páginas borradas em cinza, D-1200. Outro agente faz.)
+(A pergunta 4, do Dicionário de pedagogia I, foi respondida em 31/12: "A", só as 30 páginas borradas em cinza, D-1200.)
 
-### Pergunta 5 (31/12) — Ontologia e cosmologia: a letra em cinza ou o Preto e branco
+(As perguntas 5, da Ontologia, e 6, da Pitágoras, foram respondidas em 31/12: letra em cinza, D-1208. Gravados. O texto delas está no commit `22ec2bfa`.)
 
-**Do que se trata.** É a escolha do filtro de um livro do Mário, "Ontologia e cosmologia" (255 páginas). A foto dele é em tons de cinza, e o papel tem uma mancha de umidade que passa por baixo
-do texto em quase todas as páginas (236 das 253 com letra).
+### Pergunta 7 (rascunho; não impede o trabalho) — as folhas de rosto das Obres: papel amarelado ou branco
 
-**O que acontece hoje.** Comparei a letra de perto com a foto, como você pediu hoje: "o texto nunca pode sair menos legivel do que era antes de passar pela edição." No Preto e branco o papel sai branco, mas na beirada da
-mancha e no canto escuro a letra engrossa e fecha ("ainda", "seus limites", "ser"). Testei 10 tipos de Preto e branco, com várias forças: nenhum resolveu. No Melhorar somem letras. Só um jeito guarda a letra como na foto: a letra em
-cinza, o mesmo que você escolheu hoje para as 30 páginas borradas do Dicionário de pedagogia. É **efeito da mancha do papel**, não defeito do programa.
+Nos volumes 2, 5 e 7, o Tirar o fundo apaga pedaços das letras vermelhas finas da folha de rosto. Deixei só essas folhas como na foto, com o papel amarelado e nenhuma letra perdida. **O que você escolhe:** 1) fica assim (sugestão); 2) Mágico pro nelas: papel
+branco, vermelho mais escuro e manchas cinza no canto. Prints: `prints/obres-2-paginas-em-cor.png` e `prints/obres-5-7-paginas-em-cor.png`. **Falta o print da opção 2.**
 
-**O que muda deste para o Dicionário.** Lá eram 30 páginas em 256. Aqui seria o livro inteiro: o papel sai quase branco, com nuvens cinza na mancha e o verso aparecendo fraco (print 3).
+### Pergunta 8 (rascunho; não impede o trabalho) — os volumes 5, 6 e 7 das Obres saem maiores que os outros
 
-**Situação de agora:** o livro está cortado, conferido e guardado, com um PDF pronto de cada jeito. **Não gravei** nenhum na pasta dos livros para imprimir.
-
-**O que você escolhe:** como este livro vai para a pasta.
-- **1) A letra em cinza, no livro inteiro** (faixa verde). A letra fica tão boa quanto na foto; o papel fica com nuvens cinza.
-- **2) Preto e branco, no livro inteiro** (faixa laranja). O papel fica branco; em muitas páginas há palavras com a letra fechada.
-- **3) Esperar outra cópia deste livro**, sem a mancha. Ele fica guardado.
-- **Só comentário.**
-
-**Sugestão: 1**, porque é o único que cumpre a sua regra de hoje. O filtro é de cada página: dá para mudar depois. Nada do que já funciona muda.
-
-**Prints:**
-- [1, o canto escuro da página 212, dos quatro jeitos](prints/ontologia-letra-pergunta-1.png)
-- [2, a beirada da mancha na página 251](prints/ontologia-letra-pergunta-2.png)
-- [3, a página 212 inteira, como sai no PDF](prints/ontologia-letra-pergunta-3.png)
-
-### Pergunta 6 (31/12) — Pitágoras e o tema do número: a letra em cinza ou o Preto e branco
-
-**Do que se trata.** É a escolha do filtro de outro livro do Mário, "Pitágoras e o tema do número" (240 páginas). A foto dele é em tons de cinza e tem poucos pontos: 100 por polegada.
-
-**O que acontece hoje.** Comparei a letra de perto com a foto. No Preto e branco a letra quebra, e a nota de rodapé fica bem mais difícil de ler (print 1). No canto escuro da lombada, a sombra vira preto em cima da letra (print 2).
-Testei outras forças, outros tipos de Preto e branco, o Melhorar e o Mágico pro: em todos some um pedaço da letra. É **efeito da foto fraca**, não defeito do programa. A letra em cinza fica como na foto, um pouco mais escura, e o papel
-sai branco.
-
-**O que é diferente da pergunta 5.** Lá o papel fica com nuvens cinza, por causa da mancha. Aqui o papel fica branco (print 3).
-
-**Situação de agora:** o livro está cortado, conferido e guardado, com o PDF em cinza pronto. **Não gravei** na pasta dos livros para imprimir.
-
-**O que você escolhe:** como este livro vai para a pasta.
-- **1) A letra em cinza** (faixa verde). A letra fica como na foto, mais escura, e o papel, branco. Só no comecinho de algumas linhas, junto da lombada, ela clareia um pouco (print 2). Em muitas páginas fica
-  uma tira cinza-clara ao lado do texto, do lado da lombada (dá para ver no print 3).
-- **2) Original** (faixa azul). A letra fica igual à da foto, mais clara, e a sombra da lombada aparece no papel.
-- **3) Preto e branco** (faixa laranja). O papel fica branco, e a letra sai quebrada.
-- **Só comentário.**
-
-**Sugestão: 1**, porque é a que cumpre a sua regra com o papel branco. O filtro é de cada página: dá para mudar depois. Nada do que já funciona muda.
-
-**Prints:**
-- [1, a nota de rodapé da página 125, dos três jeitos](prints/pitagoras-letra-pergunta-1.png)
-- [2, o canto escuro da página 111](prints/pitagoras-letra-pergunta-2.png)
-- [3, a página 125 inteira, como sai no PDF](prints/pitagoras-letra-pergunta-3.png)
+A coleção é a mesma, mas o arquivo dos volumes 5, 6 e 7 diz que a página é maior: a letra sai uns 25% maior que nos volumes 1 a 4, e a folha do volume 5 fica com 19,0 x 29,3 cm em vez de 15,8 x 23,3. **O que você escolhe:** 1) igualar os três ao tamanho dos outros, sem mexer
+na imagem (sugestão; refaz os PDFs); 2) deixar como o arquivo diz. **Falta o print dos dois tamanhos lado a lado.**
 
 ## Decisões procuradas antes de cada pergunta
 
