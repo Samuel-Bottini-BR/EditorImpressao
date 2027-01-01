@@ -434,3 +434,10 @@ Ficha [layout](../itens/layout.md).
 - **Chat, a qualidade:** "Ficou claro agora? Se ficou, você aprova que eu escreva o plano desse conserto, para você ver antes de alguém mexer no programa?" (opção A; ele disse "não entendi" e "não entendi isso dos centimetros", e a última explicação ficou sem resposta).
 - **Chat, o motor:** "Você aprova o conserto desses dois defeitos do motor agora, antes de juntar e de começar as Margens?"
 - **Central:** 9 respostas dele, de 08 e 11/12, esperam a gerente (texto exato na PARTE -61 §6).
+
+## Abertas em 01/01/2027 (PARTE -62 do histórico; vale sobre as de cima)
+
+- **Chat, o motor (31/12):** "Você aprova um agente acertar só esse teste, e o teste parecido do Automático, sem mudar nada no programa?" Sugestão da gerente: sim.
+- **Da edição, a fazer com foto:** a folha de rosto das Obres 2, 5 e 7 em papel amarelado ou no Mágico pro; o tamanho dos volumes 5, 6 e 7 igual ao dos outros ou não.
+- **Respondidas (não perguntar de novo):** a da qualidade (D-1189, D-1190) e a do conserto do motor (D-1185 a D-1192), abertas em 26/12.
+- **Central:** as mesmas 9 respostas dele (texto exato na PARTE -61 §6).

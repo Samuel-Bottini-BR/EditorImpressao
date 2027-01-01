@@ -16,6 +16,24 @@ cada agente revisor.
 | 26/12/2026 | Filosofia da crise | 249 | 327.408 | 324 | 14 min | 1 (16 páginas em branco menores), mais uma observação (o texto ficou mais para o pé no livro inteiro) | `.claude/worktrees/revisao-filosofia-crise/relatorios/revisao-filosofia-crise-2026-12-26/erros.md` |
 | 26/12/2026 | Noologia geral | 223 | 109.042 (o número do aviso de fim) | 315 | 18 min | 3 (a linha "TEMA V" sumiu; o numerinho do caderno sumiu em 4 páginas; 11 brancas menores), mais o texto para o pé no livro inteiro | `.claude/worktrees/revisao-noologia-geral/relatorios/revisao-noologia-geral-2026-12-26/erros.md` |
 | 26/12/2026 | O problema social | 223 | 364.122 | 320 | 25 min | 1 (2 brancas menores), mais o texto para o pé no livro inteiro e duas aberturas com o texto 6 mm mais longe da dobra | `.claude/worktrees/revisao-problema-social/relatorios/revisao-problema-social-2026-12-26/erros.md` |
+| 30/12/2026 | O homem perante o infinito | 249 | 331.781 | 343 | 22 min | 2 de posição | `.claude/worktrees/revisao-homem-infinito/relatorios/revisao-homem-infinito-2026-12-26/erros.html` |
+| 31/12/2026 | Psicologia | 284 | 121.297 | 384 | 29 min | 5, em 40 páginas | `.claude/worktrees/revisao-psicologia/relatorios/revisao-psicologia-2026-12-31/erros.html` |
+| 31/12/2026 | Práticas de oratória | 229 | 171.642 | 353 | 30 min | 7, em 27 páginas | `.claude/worktrees/revisao-praticas-oratoria/relatorios/revisao-praticas-oratoria-2026-12-31/erros.html` |
+| 31/12/2026 | Sociologia fundamental e Ética fundamental | 242 | 134.176 (165.269 no segundo aviso) | 349 | 21 min | 4, em 22 páginas | `.claude/worktrees/revisao-sociologia-etica/relatorios/revisao-sociologia-etica-2026-12-31/erros.html` |
+| 31/12/2026 | Teoria do conhecimento | 259 | 168.787 | 367 | 24 min | 2, em 22 páginas | `.claude/worktrees/revisao-teoria-conhecimento/relatorios/revisao-teoria-conhecimento-2026-12-31/erros.html` |
+| 31/12/2026 | Tratado de economia, volume I | 223 | 337.356 | 315 | 22 min | 6, em 65 páginas | `.claude/worktrees/revisao-economia-1/relatorios/revisao-economia-1-2026-12-31/erros.html` |
+| 31/12/2026 | Tratado de economia, volume II | 221 | 368.451 | 330 | 19 min | 5, em 68 páginas | `.claude/worktrees/revisao-economia-2/relatorios/revisao-economia-2-2026-12-31/erros.html` |
+| 31/12/2026 | Tratado de simbólica | 253 | 81.556 | 369 | 26 min | 2 de altura, em 48 páginas | `.claude/worktrees/revisao-simbolica/relatorios/revisao-simbolica-2026-12-31/erros.html` |
+| 31/12/2026 | Páginas várias | 233 | 210.453 | 374 | 33 min | 4, em 69 páginas | `.claude/worktrees/revisao-paginas-varias/relatorios/revisao-paginas-varias-2026-12-31/erros.html` |
+| 31/12/2026 | Métodos lógicos e dialécticos, volume I | 248 | 204.080 | 416 | 31 min | 5, em 45 páginas | `.claude/worktrees/revisao-metodos-logicos-1/relatorios/revisao-metodos-logicos-1-2026-12-31/erros.html` |
+| 31/12/2026 | Métodos lógicos e dialécticos, volume II | 231 | 185.604 | 367 | 32 min | 5, em 31 páginas; faltam no scan as p. 81 a 96 | `.claude/worktrees/revisao-metodos-logicos-2/relatorios/revisao-metodos-logicos-2-2026-12-31/erros.html` |
+| 31/12/2026 | Métodos lógicos e dialécticos, volume III | 247 | 247.549 | 399 | 36 min | 3, em 7 páginas e no tamanho da folha | `.claude/worktrees/revisao-metodos-logicos-3/relatorios/revisao-metodos-logicos-3-2026-12-31/erros.html` |
+| 31/12/2026 | Filosofia e cosmovisão | 264 | 356.682 | 443 | 44 min | 6, em 43 páginas e no tamanho da folha | `.claude/worktrees/revisao-cosmovisao/relatorios/revisao-cosmovisao-2026-12-31/erros.html` |
+| 31/12/2026 | Convite à filosofia e à história da filosofia | 210 | 306.118 | 352 | 32 min | 6 | `.claude/worktrees/revisao-convite/relatorios/revisao-convite-2026-12-31/erros.html` |
+| 31/12/2026 | Filosofia e história da cultura, volume I | 209 | 180.718 | 338 | 30 min | 2, em 17 páginas | `.claude/worktrees/revisao-historia-cultura-1/relatorios/revisao-historia-cultura-1-2026-12-31/erros.html` |
+| 31/12/2026 | Filosofia e história da cultura, volume II | 201 | 367.786 | 316 | 28 min | 3, em 12 páginas | `.claude/worktrees/revisao-historia-cultura-2/relatorios/revisao-historia-cultura-2-2026-12-31/erros.html` |
+| 31/12/2026 | Filosofia e história da cultura, volume III | 197 | 169.647 | 331 | 26 min | 3, em 7 páginas | `.claude/worktrees/revisao-historia-cultura-3/relatorios/revisao-historia-cultura-3-2026-12-31/erros.html` |
+| 31/12/2026 | Dicionário de pedagogia e puericultura, volume I | 256 | 311.136 | 444 | 38 min | 3; letra menos legível que na foto em 24 páginas | `.claude/worktrees/revisao-pedagogia-1/relatorios/revisao-pedagogia-1-2026-12-31/erros.html` |
 
 Conferente de texto (não é revisor de página):
 

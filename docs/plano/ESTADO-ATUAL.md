@@ -8,6 +8,15 @@ Escrito em 24/09/2026. A ordem de autoridade é:
 
 O resto é histórico. O `PEDIDOS.md` virou histórico em 24/09: a lista que vale é o Plano Definitivo.
 
+> **Onde o projeto está em 01/01/2027, madrugada (vale sobre tudo abaixo; detalhe na [PARTE -62](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
+> - **Tudo pausado por ordem do Samuel (D-1210).** Nenhum agente roda nem abre até ele mandar continuar.
+> - **O conserto da terceira parte do motor da prévia está feito e não juntado** (ramo `motor-da-previa-parte3-conserto5-2026-12-31`, `7dbead27`): ferramenta que falha tenta de novo e avisa. Falta acertar dois testes que clicam cedo demais. **Pergunta aberta:** "Você aprova um agente acertar só esse teste, e o teste parecido do Automático, sem mudar nada no programa?" Depois: rodada sem falha, conferente, juntar, Margens.
+> - **Qualidade, margem e tamanho do livro decididos (D-1189, D-1190), sem pedido escrito:** vêm depois do motor e das Margens.
+> - **Edição dos livros:** 40 volumes gravados em `D:\Livros para imprimir\` (34 do Mário, 6 do Lúlio), 34 revisados; faltam os revisores de 6. O Lúlio é editado agora e os PDFs são recriados depois do conserto da qualidade (D-1209). O volume 5 das Obres está com o PDF pronto e a conferência pela metade (`d33fce0e`).
+> - **Os 10 volumes consertados à mão esperam o olho dele; a segunda parte do motor espera o teste dele desde 22/12.**
+> - **Nada do programa mudou na versão de teste desde 22/12.** Kaique: 1.2.0. 9 respostas antigas da Central esperam a gerente.
+>
+> **Antes (26/12, noite), já superado:**
 > **Onde o projeto está em 26/12/2026, noite (vale sobre tudo abaixo; detalhe na [PARTE -61](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md) do handoff):**
 > - **O motor da prévia, terceira parte, está entregue e conferido: não está pronto, falta pouco** (ramo `motor-da-previa-parte3-continuacao3-2026-12-26`, `6a61eba2`, não juntado). PDF idêntico e velocidade igual; dois defeitos raros, só na tela. **O conserto espera a aprovação do Samuel.** Depois: juntar e começar as Margens (D-1168). O teste com o mouse foi cancelado (D-1167).
 > - **A raiz da perda de qualidade foi achada:** o programa decide os pontos da página pelo tamanho em centímetros que o arquivo diz ter e joga fora a sobra da foto. Regra dele: o livro não pode sair pior do que entrou (D-1181). **Falta ele escolher A, B ou C; ele ainda não entendeu a pergunta.**

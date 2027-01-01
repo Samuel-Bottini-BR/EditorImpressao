@@ -213,3 +213,15 @@ filtro, mudar tela, pôr ou tirar controle, mudar formato dos dados, mexer no de
 - **Prova de agente se confere rodando, não lendo o relato (08/12).** Ele: "como tu sabe que ele entendeu certo isso daqui?" Ex.: o teste de reversão: pegar o código de antes, pôr só o arquivo do teste novo, rodar, ver falhar no ponto do defeito (não por falta de arquivo), rodar no de depois e ver passar.
 - **As regras ambíguas e repetidas (D-986, D-988):** "o que a gente tem que fazer é ver o que são regras duplicadas e excluir e ver o que ambiguo para colocar na lista de transformar enclusive as regras que estão nas skills". Levantadas; esperam a aprovação dele. As cópias só saem depois (o momento exato é pergunta aberta).
 - **Não abrir frente nova sem ele pedir (09/12).** Ele: "eu estou a 3 semanas consertando a maneira de como mexer no programa e não mexi em nenhum arquivo do programa".
+
+## 30/12/2026 a 01/01/2027: o motor, a edição dos livros e a pausa ([PARTE -62](../../historico/Editor%20de%20Impressao%20-%20resumo%20para%20o%20Claude.md))
+
+- **Nenhum trabalho se entrega com problema novo (28/12/2026).** Ele: "então quebrou a regra né, nenhum trabalho pode ser entregue com problema novo".
+- **Problemas criados juntos se consertam juntos (D-1185).** Ele: "se os problemas foram criados juntos eles não podem ser consertados juntos?"
+- **Ferramenta que falha (D-1188, D-1193):** a bolinha gira e o programa tenta de novo; se não der, aviso em cima da página com o porquê e o botão "Tentar de novo"; o que deu certo continua aparecendo; o PDF avisa, e para se o filtro falhar. Vale para todas as ferramentas.
+- **O motor vai antes da qualidade e do tamanho (D-1191).**
+- **Edição (D-1199):** "o texto nunca pode sair menos legivel do que era antes de passar pela edição." Está nas duas skills de livros.
+- **Edição do Lúlio (D-1209):** edita-se agora; os PDFs são recriados dos projetos guardados depois do conserto da qualidade.
+- **Livros (D-1161, D-1162, D-1195):** os agentes de edição e os revisores se sucedem sem perguntar de novo, um revisor de cada vez.
+- **Agente não consegue mandar recado no meio do trabalho:** só a entrega final chega. A gerente confere o registro e o `git log` do ramo para saber que livro já foi gravado.
+- **Pausa (D-1210, 01/01/2027):** "vamos pausar todos os processos para dar chckpoins". Nada abre até ele mandar continuar.
