@@ -1,0 +1,5 @@
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia dos filtros]", "passou": false, "segundos": 95.9, "erro": "não chegou a tempo: o aviso na janela (tela cheia dos filtros)"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia, com uma op\\xe7\\xe3o mexida nela]", "passou": false, "segundos": 92.0, "erro": "não chegou a tempo: o aviso na janela (tela cheia, com uma opção mexida nela)"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto]", "passou": false, "segundos": 93.4, "erro": "não chegou a tempo: o aviso na janela (Ver de perto)"}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto, comparando]", "passou": false, "segundos": 92.4, "erro": "não chegou a tempo: o aviso na janela (Ver de perto, comparando)"}
+{"caso": "test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso", "passou": false, "segundos": 122.2, "erro": "não chegou a tempo: o aviso no depois do Automático"}

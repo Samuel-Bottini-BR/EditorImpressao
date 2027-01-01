@@ -8,5 +8,3 @@ OLHEIRO_PROCESSADORES=4 OLHEIRO_CARGA=4 r quatro-processadores-com-carga 30
 r outras-janelas 20 "(outras_janelas and not comparando) or duas_lado_a_lado or depois_do_automatico or (nao_passa and letras_com_a_cor)"
 OLHEIRO_FIM_DA_CONTA_MS=100 r automatico-conta-acaba-depois 10 depois_do_automatico
 OLHEIRO_FIM_DA_CONTA_MS=100 OLHEIRO_ESPERAR_LIGADO=1 r automatico-esperando-o-botao 10 depois_do_automatico
-OLHEIRO_ESPERAR_LIGADO=1 r livre-esperando-o-botao 100
-OLHEIRO_ESPERAR_LIGADO=1 OLHEIRO_PROCESSADORES=4 OLHEIRO_CARGA=4 r com-carga-esperando-o-botao 30

@@ -33,7 +33,7 @@ from pathlib import Path
 import pytest
 
 AQUI = Path(__file__).resolve().parent
-PROGRAMA = (AQUI.parent / "_tmp" / "programa").resolve()
+PROGRAMA = (AQUI.parent / "_tmp" / os.environ.get("OLHEIRO_COPIA", "programa")).resolve()
 SAIDA = os.environ.get("OLHEIRO_SAIDA")
 VEZES = int(os.environ.get("OLHEIRO_VEZES", "1"))
 LIMITE = float(os.environ.get("OLHEIRO_LIMITE_S", "15"))

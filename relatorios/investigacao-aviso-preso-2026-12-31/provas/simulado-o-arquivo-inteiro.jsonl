@@ -1,0 +1,148 @@
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[letras_com_a_cor]", "passou": true, "segundos": 7.2}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[reduzir_cores]", "passou": true, "segundos": 7.1}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[igualar_luz]", "passou": true, "segundos": 5.5}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[chuvisco]", "passou": true, "segundos": 5.6}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[suavizar]", "passou": true, "segundos": 5.1}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[pontinhos]", "passou": true, "segundos": 4.8}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[jeito_do_preto]", "passou": true, "segundos": 5.6}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[desentortar]", "passou": true, "segundos": 9.9}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[endireitar]", "passou": true, "segundos": 8.0}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[conteudo]", "passou": true, "segundos": 8.1}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[gravura]", "passou": true, "segundos": 4.3}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[gravura_pela_reserva]", "passou": true, "segundos": 4.4}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[filtro_inteiro]", "passou": true, "segundos": 5.2}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[tirar_fundo]", "passou": true, "segundos": 2.6}
+{"caso": "test_tem_que_barrar_a_falha_que_passa_e_tentada_de_novo_sozinha[figuras_no_tirar_fundo]", "passou": true, "segundos": 1.7}
+{"caso": "test_d1188_a_falha_que_passa_com_o_modelo[leitor_de_texto]", "passou": false, "segundos": 1.5, "erro": "o modelo do leitor de texto não está nesta cópia"}
+{"caso": "test_d1188_a_falha_que_passa_com_o_modelo[modelo_no_tirar_fundo]", "passou": false, "segundos": 0.7, "erro": "o modelo de figuras não está nesta cópia"}
+{"caso": "test_d1188_a_falha_que_passa_com_o_modelo[biblioteca_do_preto]", "passou": true, "segundos": 5.0}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[letras_com_a_cor]", "passou": true, "segundos": 7.4}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[reduzir_cores]", "passou": true, "segundos": 13.4}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[igualar_luz]", "passou": true, "segundos": 10.3}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[chuvisco]", "passou": true, "segundos": 11.2}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[suavizar]", "passou": true, "segundos": 6.1}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[pontinhos]", "passou": true, "segundos": 5.9}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[jeito_do_preto]", "passou": true, "segundos": 5.9}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[desentortar]", "passou": true, "segundos": 12.6}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[endireitar]", "passou": true, "segundos": 21.5}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[conteudo]", "passou": true, "segundos": 25.4}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[gravura]", "passou": true, "segundos": 6.8}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[gravura_pela_reserva]", "passou": true, "segundos": 9.3}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[biblioteca_do_preto]", "passou": true, "segundos": 15.4}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[filtro_inteiro]", "passou": true, "segundos": 6.4}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[tirar_fundo]", "passou": true, "segundos": 2.4}
+{"caso": "test_tem_que_barrar_a_falha_que_nao_passa_avisa_e_o_botao_conserta[figuras_no_tirar_fundo]", "passou": true, "segundos": 2.6}
+{"caso": "test_d1188_a_falha_que_nao_passa_com_o_modelo[leitor_de_texto]", "passou": false, "segundos": 2.3, "erro": "o modelo do leitor de texto não está nesta cópia"}
+{"caso": "test_d1188_a_falha_que_nao_passa_com_o_modelo[modelo_no_tirar_fundo]", "passou": false, "segundos": 0.7, "erro": "o modelo de figuras não está nesta cópia"}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-letras_com_a_cor]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-reduzir_cores]", "passou": true, "segundos": 3.8}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-igualar_luz]", "passou": true, "segundos": 2.4}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-chuvisco]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-suavizar]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-pontinhos]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-jeito_do_preto]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-desentortar]", "passou": true, "segundos": 3.8}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-endireitar]", "passou": true, "segundos": 3.7}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[faltou mem\\xf3ria-conteudo]", "passou": true, "segundos": 3.4}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-letras_com_a_cor]", "passou": true, "segundos": 2.2}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-reduzir_cores]", "passou": true, "segundos": 3.8}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-igualar_luz]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-chuvisco]", "passou": true, "segundos": 2.2}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-suavizar]", "passou": true, "segundos": 2.2}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-pontinhos]", "passou": true, "segundos": 2.2}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-jeito_do_preto]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-desentortar]", "passou": true, "segundos": 3.7}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-endireitar]", "passou": true, "segundos": 3.8}
+{"caso": "test_d1188_cada_ferramenta_diz_o_motivo_certo[parou no meio-conteudo]", "passou": true, "segundos": 3.5}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[letras_com_a_cor]", "passou": true, "segundos": 0.8}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[reduzir_cores]", "passou": true, "segundos": 1.3}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[igualar_luz]", "passou": true, "segundos": 0.7}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[chuvisco]", "passou": true, "segundos": 0.7}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[suavizar]", "passou": true, "segundos": 0.7}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[pontinhos]", "passou": true, "segundos": 0.8}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[jeito_do_preto]", "passou": true, "segundos": 0.7}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[desentortar]", "passou": true, "segundos": 1.3}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[endireitar]", "passou": true, "segundos": 1.3}
+{"caso": "test_d1188_a_pagina_que_nao_serve_vai_direto_ao_aviso[conteudo]", "passou": true, "segundos": 1.2}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[letras_com_a_cor]", "passou": true, "segundos": 2.4}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[reduzir_cores]", "passou": true, "segundos": 3.7}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[igualar_luz]", "passou": true, "segundos": 1.9}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[chuvisco]", "passou": true, "segundos": 1.8}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[suavizar]", "passou": true, "segundos": 1.7}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[pontinhos]", "passou": true, "segundos": 1.7}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[jeito_do_preto]", "passou": true, "segundos": 2.1}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[desentortar]", "passou": true, "segundos": 6.4}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[endireitar]", "passou": true, "segundos": 3.9}
+{"caso": "test_d1188_falta_arquivo_vai_direto_ao_aviso_e_o_botao_procura_de_novo[conteudo]", "passou": true, "segundos": 3.8}
+{"caso": "test_d1188_a_falta_de_memoria_do_opencv_e_reconhecida[bad allocation]", "passou": true, "segundos": 0.0}
+{"caso": "test_d1188_a_falta_de_memoria_do_opencv_e_reconhecida[OpenCV(5.0.0) (-4:Insufficient memory) Failed to allocate 46657824 bytes]", "passou": true, "segundos": 0.0}
+{"caso": "test_d1188_o_erro_que_nao_passa_nao_segura_as_imagens_na_memoria", "passou": true, "segundos": 0.2}
+{"caso": "test_d1188_a_falha_no_erros_log_diz_o_que_foi", "passou": true, "segundos": 3.6}
+{"caso": "test_tem_que_barrar_duas_lado_a_lado_mostra_o_aviso_da_pagina_que_falhou", "passou": true, "segundos": 6.4}
+{"caso": "test_tem_que_barrar_o_aplicar_em_varias_paginas", "passou": true, "segundos": 8.6}
+{"caso": "test_tem_que_barrar_voltar_a_pagina_tenta_de_novo", "passou": true, "segundos": 5.2}
+{"caso": "test_tem_que_barrar_trocar_o_filtro_e_voltar", "passou": true, "segundos": 7.7}
+{"caso": "test_tem_que_barrar_desfazer_e_refazer", "passou": true, "segundos": 6.3}
+{"caso": "test_tem_que_barrar_fechar_e_reabrir_com_o_erro_ainda_la", "passou": true, "segundos": 5.3}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia dos filtros]", "passou": true, "segundos": 6.1}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[tela cheia, com uma op\\xe7\\xe3o mexida nela]", "passou": true, "segundos": 8.6}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto]", "passou": true, "segundos": 4.2}
+{"caso": "test_tem_que_barrar_as_outras_janelas_com_a_pagina_grande[Ver de perto, comparando]", "passou": true, "segundos": 3.9}
+{"caso": "test_d1188_nas_miniaturas_nao_aparece_aviso", "passou": true, "segundos": 3.3}
+{"caso": "test_tem_que_barrar_a_figurinha_e_refeita_quando_a_ferramenta_da_certo", "passou": true, "segundos": 5.0}
+{"caso": "test_d1188_a_falha_da_gravura_nao_da_dois_avisos", "passou": true, "segundos": 3.2}
+{"caso": "test_d1187_a_marcacao_da_reserva_nao_fica_no_projeto", "passou": true, "segundos": 3.3}
+{"caso": "test_tem_que_barrar_antes_de_processar_lista_a_falha_e_ver_leva_a_pagina", "passou": true, "segundos": 4.1}
+{"caso": "test_tem_que_barrar_no_pdf_a_ferramenta_e_tentada_de_novo_e_o_aviso_some", "passou": true, "segundos": 5.4}
+{"caso": "test_tem_que_barrar_o_ficou_pronto_diz_que_pagina_saiu_sem_que_ferramenta", "passou": true, "segundos": 7.6}
+{"caso": "test_tem_que_barrar_d1193_o_filtro_inteiro_que_falha_para_o_pdf", "passou": true, "segundos": 3.8}
+{"caso": "test_tem_que_barrar_o_dividir_que_falha_no_automatico_avisa", "passou": true, "segundos": 8.8}
+{"caso": "test_tem_que_barrar_o_dividir_que_falha_uma_vez_divide_no_lugar_certo", "passou": true, "segundos": 8.8}
+{"caso": "test_tem_que_barrar_d1193_uma_folha_que_falha_nao_derruba_o_automatico", "passou": true, "segundos": 8.2}
+{"caso": "test_tem_que_barrar_o_tentar_de_novo_da_folha_dividida_pelo_automatico", "passou": true, "segundos": 12.4}
+{"caso": "test_tem_que_barrar_o_tentar_de_novo_da_folha_que_nao_abriu_no_automatico", "passou": true, "segundos": 7.1}
+{"caso": "test_tem_que_barrar_o_dividir_a_mao_com_o_motor_falhando", "passou": true, "segundos": 6.3}
+{"caso": "test_d1193_a_faixa_de_baixo_nao_repete_o_aviso", "passou": true, "segundos": 4.2}
+{"caso": "test_tem_que_barrar_o_depois_do_automatico_mostra_o_aviso", "passou": true, "segundos": 2.9}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[letras_com_a_cor]", "passou": true, "segundos": 4.8}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[reduzir_cores]", "passou": true, "segundos": 7.9}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[igualar_luz]", "passou": true, "segundos": 4.5}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[chuvisco]", "passou": true, "segundos": 5.1}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[suavizar]", "passou": true, "segundos": 4.4}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[pontinhos]", "passou": true, "segundos": 4.8}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[jeito_do_preto]", "passou": true, "segundos": 4.5}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[desentortar]", "passou": true, "segundos": 8.1}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[endireitar]", "passou": true, "segundos": 7.6}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[conteudo]", "passou": true, "segundos": 7.8}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[gravura]", "passou": true, "segundos": 0.8}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[gravura_pela_reserva]", "passou": true, "segundos": 3.2}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[leitor_de_texto]", "passou": false, "segundos": 0.0, "erro": "o modelo do leitor de texto não está nesta cópia"}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[biblioteca_do_preto]", "passou": true, "segundos": 6.4}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[filtro_inteiro]", "passou": true, "segundos": 0.3}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[tirar_fundo]", "passou": true, "segundos": 0.4}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[figuras_no_tirar_fundo]", "passou": true, "segundos": 0.7}
+{"caso": "test_d1188_na_falta_de_memoria_uma_pagina_de_cada_vez[modelo_no_tirar_fundo]", "passou": false, "segundos": 0.0, "erro": "o modelo de figuras não está nesta cópia"}
+{"caso": "test_d1188_a_fila_mora_num_lugar_so", "passou": true, "segundos": 1.0}
+{"caso": "test_d1188_o_fio_da_tela_nunca_espera_na_fila", "passou": true, "segundos": 0.0}
+{"caso": "test_d1188_erro_que_nao_e_memoria_nao_passa_pela_fila", "passou": true, "segundos": 0.0}
+{"caso": "test_d1188_o_prazo_da_fila_acaba_e_a_pagina_e_tentada_assim_mesmo", "passou": true, "segundos": 4.2}
+{"caso": "test_d1188_um_tentar_dentro_do_outro_nao_espera_por_si_mesmo", "passou": true, "segundos": 0.0}
+{"caso": "test_d1188_o_pdf_com_todas_as_paginas_sem_memoria_termina_e_sai_igual", "passou": true, "segundos": 6.3}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[o PDF]", "passou": true, "segundos": 2.5}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[a an\\xe1lise]", "passou": true, "segundos": 0.9}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[o tamanho do livro]", "passou": true, "segundos": 0.5}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[as margens]", "passou": true, "segundos": 0.6}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[as marca\\xe7\\xf5es]", "passou": true, "segundos": 0.5}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[o Autom\\xe1tico]", "passou": true, "segundos": 0.8}
+{"caso": "test_d1188_quem_espera_na_fila_larga_as_imagens_e_sai_no_cancelar[o depois do Autom\\xe1tico]", "passou": true, "segundos": 2.2}
+{"caso": "test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai[a p\\xe1gina grande-vai para longe]", "passou": true, "segundos": 3.5}
+{"caso": "test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai[a p\\xe1gina grande-abre outro livro]", "passou": true, "segundos": 4.0}
+{"caso": "test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai[a p\\xe1gina grande-fecha o programa]", "passou": true, "segundos": 3.7}
+{"caso": "test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai[o desentortar por tr\\xe1s-vai para longe]", "passou": true, "segundos": 3.5}
+{"caso": "test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai[o desentortar por tr\\xe1s-abre outro livro]", "passou": true, "segundos": 3.8}
+{"caso": "test_d1188_na_tela_quem_espera_na_fila_larga_as_imagens_e_sai[o desentortar por tr\\xe1s-fecha o programa]", "passou": true, "segundos": 3.6}
+{"caso": "test_d1188_o_tentar_de_novo_do_corte_a_mao_nao_para_a_janela[a outra acaba]", "passou": true, "segundos": 8.6}
+{"caso": "test_d1188_o_tentar_de_novo_do_corte_a_mao_nao_para_a_janela[a pessoa arrasta a linha]", "passou": true, "segundos": 8.8}
+{"caso": "test_d1188_o_tentar_de_novo_do_corte_a_mao_nao_para_a_janela[fecha o programa]", "passou": true, "segundos": 7.0}
+{"caso": "test_d1188_a_tela_cheia_dos_filtros_nao_segura_a_fila[muda a op\\xe7\\xe3o]", "passou": true, "segundos": 6.4}
+{"caso": "test_d1188_a_tela_cheia_dos_filtros_nao_segura_a_fila[fecha a tela cheia]", "passou": true, "segundos": 6.5}
