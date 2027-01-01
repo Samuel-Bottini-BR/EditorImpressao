@@ -1,4 +1,7 @@
-# Notas para a skill de editar livros — versão 6 (proposta)
+# Notas para a skill de editar livros — versão 7 (proposta)
+
+Versão 7 (31/12/2026 e 01/01/2027, continuação 6): as seções 36 a 41, no fim, com o que se aprendeu nos volumes das Obres de Ramon Lull (foto em cor do Internet Archive,
+com camada de fundo) e ao gravar os três livros já editados. Completam as seções 1, 23 e 32. Nenhuma regra anterior deixa de valer.
 
 Versão 6 (31/12, continuação 5): as seções 28 a 35, no fim, com o que se aprendeu nos seis livros fracos do Mário (Convite, Filosofia e história da
 cultura I a III, Ontologia e cosmologia, Pitágoras) e com a regra nova do Samuel sobre a letra (D-1199). Mudam a seção 27, item 2 (a força alta na
@@ -352,3 +355,46 @@ Palavras do Samuel (31/12): "o texto nunca pode sair menos legivel do que era an
 
 - Livro com um arquivo só: a coluna da escolha fica **vazia** (História I: escrevi "escolha do Samuel" e apaguei).
 - Uma linha para cada cópia de origem, mesmo repetida (D-1112).
+
+## 36. Livro com camada de fundo: compare as páginas em cor com a FOTO, não com a folha de contato
+
+- **O Tirar o fundo pode apagar o desenho claro e o traço vermelho fino**, porque essa parte da tinta mora na camada do fundo e some com ela. Casos: folha de rosto do volume 2 (letras vermelhas com pedaços faltando),
+  fac-símiles dos volumes 2 (rendilhado lilás), 4 (o rosa da letra pintada) e 5 (os fios vermelhos em volta das letras grandes). Diário, Obres, volumes 2, 4 e 5.
+- **Na folha de contato e no mosaico dos filtros as duas pareciam boas.** O mosaico é feito depois de tirar o fundo: as cinco colunas já perderam o mesmo pedaço. Só a foto ao lado mostra (`obres_fotofiltro.py`).
+- **O que fazer:** em toda folha de rosto em duas cores e em todo fac-símile, ponha a foto ao lado antes do PDF. Perdeu algo: Filtro > "Desfazer o tirar o fundo", só nessa página (`obres_fundo.sh`). O papel fica amarelado e nada se perde
+  (D-1181, D-1199). Mágico pro e Melhorar não servem nelas: escurecem o vermelho e deixam manchas.
+- Nem toda folha de rosto precisa: as dos volumes 1, 3, 4 e 6 saem inteiras com o Tirar o fundo; as dos volumes 2, 5 e 7 não. Olhe uma por uma, **todas as linhas vermelhas** (no volume 5 eu tinha olhado só duas, e a que se quebrava era outra). `obres_semfundo.py` mostra a foto e a camada da tinta sem abrir o programa.
+
+## 37. Escolher o corte com uma amostra, sem gastar três PDFs
+
+- O corte erra sempre nos mesmos lugares: **abertura de capítulo (o cabeçalho longe do texto), faixa de enfeite, página quase vazia, índice**. Uma amostra de 50 a 70 páginas dessas, a 72 pontos, mostra as perdas em poucos minutos
+  (`obres_longe.py` acha as páginas; `obres_livro.sh` faz os três jeitos). Diário, Obres, volumes 2 e 4.
+- O livro inteiro em tamanho pequeno leva 20 minutos, quase o mesmo que o PDF de verdade: não compensa (volume 2).
+- Na amostra, as "linhas perdidas" do `perdas.py` são confiáveis; as "pequenas" são quase todas alarme falso, por causa dos 72 pontos.
+- **A amostra escolhe o jeito; não substitui a conferência do PDF inteiro.**
+
+## 38. Nas Obres, o que serve é "sem corte, só Margens iguais"
+
+- Serviu em todos os volumes feitos. "Seguindo o conteúdo" apaga o cabeçalho das aberturas de capítulo (volumes 1, 3 e 4) ou faz a folha bem menor que a dos outros volumes (volume 2). "De sempre" faz páginas de tamanhos diferentes.
+- **Coleção: a mesma margem e a mesma folha em todos os volumes.** Meça a folha dos volumes já gravados antes de escolher (volume 1).
+- Custo: o risco da sombra da beirada do papel fica. Deixe e liste, com o tamanho, até o Samuel responder (D-1151). Página que mostra a mesa em volta se corta à mão (volume 1, p. 293 do PDF).
+
+## 39. O tamanho que o arquivo declara muda de um volume para o outro
+
+- Meça a mancha de texto (largura da linha e distância entre as linhas) contra um volume já gravado, não a folha (`obres_mancha.py`). Nos volumes 5, 6 e 7 a letra sai uns 25% maior que nos volumes 1 a 4, embora a coleção seja a mesma: o arquivo
+  declara menos pontos por polegada que a foto deve ter.
+- Não mude sozinho: escreva no registro e pergunte. `tamanho_declarado.py` acerta, se o Samuel quiser.
+
+## 40. Os pedidos ao programa aberto
+
+- Ao abrir o livro, passe só o nome do arquivo (`obres-5.pdf`). Com o caminho inteiro o roteiro não reconhece o livro e espera 15 minutos à toa (volume 2).
+- Pedido longo passa do limite de espera, e o seguinte entraria por cima: espere o primeiro acabar antes de mandar outro (volume 2).
+- Depois de mudar poucas páginas e refazer o PDF, compare os dois página por página (`obres_iguais.py`): só as que você mudou podem ter mudado (volume 2: 3 e 5). Assim as conferências do primeiro valem para o resto.
+- O jeito de cortar escolhido tem de ser o **último** que rodou: é ele que fica no projeto guardado, e é dele que o PDF será recriado (D-1209).
+
+## 41. Alarmes falsos da conferência nestes livros
+
+- "Risca preta" é, quase sempre, faixa de enfeite de abertura de parte (volumes 2 e 4). Abra e escreva qual é.
+- "Risco da beirada" a mais de 1 cm da beirada pode ser a letra grande do capítulo (volume 4, p. 73 e 167).
+- "Lugar não achado" em folha de título com três palavras: abra a página (volumes 1 e 2).
+- O leitor de texto erra número de página com algarismo antigo (1, 2 e 3 pequenos): abra a página antes de dizer que falta folha.
