@@ -37,7 +37,7 @@ com margens e sem cadernos, cada um com a sua linha no registro. Os PDFs do Lúl
 trabalho: não há como mandar recado no meio. Os livros gravados estão na lista abaixo e no registro, com o commit de cada um.
 
 **Plano (os números da ordem):**
-1. [ ] Preparar.
+1. [x] Preparar.
 2. [x] Gravar os três já editados.
 3. [ ] Obres, volume 1.
 4. [ ] Volume 2.
@@ -47,6 +47,31 @@ trabalho: não há como mandar recado no meio. Os livros gravados estão na list
 8. [ ] Volume 7.
 9. [ ] Notas para a skill, versão 7.
 10. [ ] Entregar.
+
+### Item 1 — o plano de cada volume (31/12, olhado inteiro antes de editar)
+
+Os seis arquivos foram copiados para `livros\obres-N.pdf` da pasta fixa, e as cópias são iguais byte a byte às do acervo. O programa abriu pela cópia
+única, escondido, com os dados em `dados-2\` (o `piloto.log` diz os dois caminhos). Olhei as folhas de contato do livro inteiro, todas as
+páginas, nos seis. A numeração impressa vai do começo ao fim sem falta, repetição nem troca nos seis (`numeracao_do_texto.py`; os números que o leitor
+de texto errou foram abertos e estão certos). Folhas fotografadas duas vezes: nenhuma (nos volumes 2 e 4, os pares apontados são guardas e as meias folhas).
+
+Todos são do tipo A (fundo separado, duas imagens por página, texto por dentro): **Endireitar, Tirar o fundo, Margens iguais 10/5/10/5 "onde estava na
+página"**, sem dividir, sem cadernos. O corte se escolhe em cada um (passo d).
+
+| Vol. | Páginas do arquivo → do livro | Tirar | Deixar em branco | O que tem de diferente | Foto |
+|---|---|---|---|---|---|
+| 1 | 534 → 522 | 1-6, 529-534 | 8, 48, 50, 248, 250, 252, 298, 300, 344, 346, 440, 464, 528 | fac-símile 251; lâmina larga com miniatura 299; folha de rosto vermelha e preta 9; lápis de leitor nas margens de 263 a 285 | 400 pontos |
+| 2 | 442 → 430 | 1-6, 437-442 | 12, 54, 56, 364, 366, 430, 436 | fac-símile 11; folha de rosto 9; carimbos 10 e 154; lápis 13 | 500 |
+| 4 | 444 → 434 | 1-6, 441-444 | 12, 14, 16, 18, 440 | fac-símile 17; duas meias folhas 13 e 15; ferrugem nas 5 a 24; mancha 84; carimbos 10 e 116 | 500 |
+| 5 | 534 → 522 | 1-6, 529-534 | 16, 18, 20, 502, 504, 522 | fac-símile 17; mancha de água 13 a 16; círculo na 81; lápis 13; pingo de tinta na 199; carimbos 10 e 118 | 400 |
+| 6 | 404 → 392 | 1-8, 401-404 | 16, 400 | fac-símile 15; árvores 18, 52, 88, 280, 356; cruz 124; círculo 109; triângulo 211; carimbo 10; **uma pinta do vidro do scanner no pé de todas as páginas ímpares** | 400 |
+| 7 | 500 → 486 | 1-6, 493-500 | 12, 14, 488 | folha de rosto 9; carimbos 10 e 112; lápis 13; duas páginas de tamanho menor | 400 |
+
+Cada volume acaba na Taula (o índice), que bate com a última página do texto: não falta parte. Os volumes 2 a 7 são os tomos I a VI do Libre de
+Contemplació; o tomo VII é o volume 8, que não está nesta ordem: vai como aviso.
+
+**O tamanho declarado muda de um volume para outro** (1, 2 e 4: uns 13 x 22 cm; 5, 6 e 7: uns 17 x 28 cm), e a coleção é a mesma: é o que o arquivo
+diz, não o papel. Confiro a mancha de texto de cada um contra o volume 3 antes do Automático.
 
 ### Item 2 — os três livros gravados (31/12, 19h21)
 
@@ -657,10 +682,10 @@ Por grupo: {'A comum': 20, 'A latim LuraDocument': 4, 'D comum': 24, 'D 150 pont
 ## Pedido
 
 - Papel: implementador
-- Título: Terceira rodada de edição, continuação 5: os seis livros fracos do Mário que faltam
-- Decisões: D-1161, D-1189, D-1181, D-1180, D-1162, D-1184, D-1172, D-1169, D-1151, D-1149, D-1141, D-1097, D-1098, D-1106, D-1109, D-1110, D-1111, D-1112, D-1113, D-1127, D-1129, D-1130, D-1131, D-1132, D-1072, D-1074, D-1075, D-605, D-1017
-- Commit de partida: fc49bae2
-- Ramo: edicao-livros-continuacao5-2026-12-31
+- Título: Terceira rodada de edição, continuação 6: três livros já editados para gravar e os seis primeiros volumes das Obres do Lúlio
+- Decisões: D-1209, D-1208, D-1199, D-1161, D-1189, D-1181, D-1162, D-1184, D-1172, D-1169, D-1151, D-1149, D-1141, D-1097, D-1098, D-1106, D-1109, D-1110, D-1111, D-1112, D-1113, D-1127, D-1129, D-1130, D-1131, D-1132, D-1072, D-1074, D-1075, D-605, D-1017
+- Commit de partida: 22ec2bfa
+- Ramo: edicao-livros-continuacao6-2026-12-31
 
 ## Arquivos que vou mexer
 
