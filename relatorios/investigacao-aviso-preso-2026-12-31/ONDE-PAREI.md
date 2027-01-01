@@ -15,7 +15,7 @@ Ordem: `relatorios/investigacao-aviso-preso-2026-12-31/ORDEM.md` (D-1207), na pa
 - [x] 2. Repetir: o defeito aparece sozinho no PC, e quando se quer.
 - [x] 3. A causa, e quem ela atinge: é do teste; há outro jeito, antigo, do programa.
 - [x] 4. Os consertos possíveis: três opções, e a sugerida simulada.
-- [ ] 5. O relatório.
+- [x] 5. O relatório, nos três formatos.
 
 ## Recibo da leitura
 
@@ -257,4 +257,5 @@ Nenhuma. A escolha do relatório é da gerente levar.
 
 ## Commit
 
-COMMIT
+- Itens 1 a 4: `c9e0631d`, `f3598dc7`, `675266db`, `3731838a`.
+- A entrega: o commit "Item 5 do plano", o que traz esta linha.
