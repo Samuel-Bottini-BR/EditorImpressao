@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "obres-1-1",
+  "livro": "Obres de Ramon Lull, vol. 1",
+  "oque": "a nota de rodapé, a letra menor",
+  "orig": "livros/obres-1.pdf",
+  "pag_orig": 40,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-1-semcorte.pdf",
+  "pag_final": 34,
+  "onde_orig": "folha 40, inteira",
+  "zoom_orig": [
+   0.04,
+   0.74,
+   0.96,
+   0.9
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ },
+ {
+  "nome": "obres-1-2",
+  "livro": "Obres de Ramon Lull, vol. 1",
+  "oque": "o cabeçalho e o fio, a página com aviso",
+  "orig": "livros/obres-1.pdf",
+  "pag_orig": 218,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-1-semcorte.pdf",
+  "pag_final": 212,
+  "onde_orig": "folha 218, inteira",
+  "zoom_orig": [
+   0.04,
+   0.03,
+   0.96,
+   0.17
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ },
+ {
+  "nome": "obres-1-3",
+  "livro": "Obres de Ramon Lull, vol. 1",
+  "oque": "o fac-símile do manuscrito",
+  "orig": "livros/obres-1.pdf",
+  "pag_orig": 251,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-1-semcorte.pdf",
+  "pag_final": 245,
+  "onde_orig": "folha 251, inteira",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.96,
+   0.3
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ }
+]

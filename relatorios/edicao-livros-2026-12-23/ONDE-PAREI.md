@@ -39,7 +39,7 @@ trabalho: não há como mandar recado no meio. Os livros gravados estão na list
 **Plano (os números da ordem):**
 1. [x] Preparar.
 2. [x] Gravar os três já editados.
-3. [ ] Obres, volume 1.
+3. [x] Obres, volume 1.
 4. [ ] Volume 2.
 5. [ ] Volume 4.
 6. [ ] Volume 5.
@@ -83,6 +83,28 @@ Antes de gravar contei as páginas, medi o tamanho de todas e olhei as folhas de
 | Pitágoras e o tema do número (MFS-067) | 240 | 15,5 x 21,6 cm, todas | tira cinza-clara do lado da lombada; as mais fortes, 60 e 61 |
 | Ontologia e cosmologia (MFS-062) | 255 | 16,3 x 21,5 cm, todas | nuvens cinza da mancha; "COSMOLOGIA" (211) inteira, encostada na beirada como na foto |
 | Opera parva (LUL-101 = LUL-102) | 208 | 19,3 x 26,2 cm, todas | a 5 em papel marrom (escolhido); a 208 com uma linha na beirada, texto inteiro. PDF provisório, foto de 400 pontos |
+
+### Item 3 — Obres, volume 1 (LUL-039 = LUL-060)
+
+- [x] (a) Olhadas as 534 páginas em folha de contato e a numeração (tabela do item 1): sem falta e sem folha repetida. É o volume 1 das Obres, com quatro obras (Doctrina Pueril, Libre del Orde de Cavalleria,
+  Libre de Clerecia, Art de Confessió), e acaba no índice. Não é tomo do Libre de Contemplació.
+- [x] (b) Cópia aberta com "Sim" a tirar o fundo. Filtros comparados de perto nas páginas 9, 40 (nota de rodapé), 218, 251 (fac-símile) e 299 do programa: Tirar o fundo guarda a letra e o vermelho; Melhorar e Mágico pro
+  perdem pontinhos; Preto e branco engrossa a letra e perde o vermelho. Ficou Tirar o fundo no livro todo.
+- [x] (c) Automático no livro todo: Endireitar, Tirar o fundo, Margens iguais 10/5/10/5 "onde estava na página". Sem Dividir, sem Gravuras, sem cadernos. 223 segundos; nada novo no `erros.log`. A lâmina larga (p. 299 do
+  programa, 293 do PDF) cortada à mão.
+- [x] (d) Os três jeitos de cortar. **Seguindo o conteúdo:** olhei as 534 páginas na tela e os três mosaicos dos avisos: apaga o cabeçalho em umas 20 aberturas de capítulo (55, 63, 72, 82, 116, 123, 124, 132, 202, 205, 223,
+  258, 262, 282, 302, 306, 329, 456 e 501 do programa) e metade da faixa de enfeite da 178. Descartado ali, sem processar o PDF. **De sempre:** PDF inteiro; guarda os cabeçalhos, mas 27 páginas saem de outro tamanho, e o
+  risco da beirada fica em 127. **Sem corte, só Margens iguais (o que ficou):** 522 páginas de 15,2 x 23,0 cm, todas iguais, nada perdido; o volume 3 tem 15,8 x 23,3, com a mesma margem.
+- [x] (e) Avisos abertos (os dois mosaicos do "sem corte", 41 páginas): retas e inteiras. Tiradas 12 páginas: 1 a 6 e 529 a 534. Em branco 13: 8, 48, 50, 248, 250, 252, 298, 300, 344, 346, 440, 464 e 528.
+- [x] (f) PDF inteiro processado: `pdfs\obres-1-semcorte.pdf`. O projeto em `dados-2` ficou guardado neste estado.
+- [x] (g) Conferido: 522 páginas, um tamanho só, nenhuma amarela nem cinza. Nenhuma linha perdida (2 manchinhas abertas, a letra está lá; 3 folhas de título que a medida não achou, vistas inteiras). As 9 folhas de contato do
+  PDF inteiro, abertas. Contra a foto, no tamanho impresso: a nota de rodapé (34), o cabeçalho (212), o fac-símile (245) e as três páginas de letra mais clara (469, 477 e 521): a letra é igual à da foto
+  (`prints/legibilidade-obres-1-1.png`, `-2.png`, `-3.png`). Ressalvas:
+  - **o fio fino embaixo do cabeçalho sai falhado** em muitas páginas (já era fraco na foto; efeito do Tirar o fundo). A letra não.
+  - **risco fino e marrom na beirada, da sombra da beirada do papel, sem cobrir letra, em 173 páginas** (0,5 cm ou mais; o maior tem 11,3 cm, na 50): `prints/obres-1-risco-da-beirada.png`. Deixado e listado, como a ordem
+    manda até a resposta do Samuel. A lista, com o tamanho, está no diário e no registro.
+  - rabiscos e um número a lápis na p. 1 do PDF (ficaram).
+- [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
 
 ## Continuação 5 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao5.md`, "pode" D-1161)
 
