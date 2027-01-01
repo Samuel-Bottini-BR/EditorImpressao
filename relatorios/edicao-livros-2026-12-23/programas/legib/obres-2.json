@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "obres-2-1",
+  "livro": "Obres de Ramon Lull, vol. 2",
+  "oque": "a nota de rodapé em itálico, a letra menor",
+  "orig": "livros/obres-2.pdf",
+  "pag_orig": 104,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-2-semcorte.pdf",
+  "pag_final": 98,
+  "onde_orig": "folha 104, inteira",
+  "zoom_orig": [
+   0.04,
+   0.78,
+   0.96,
+   0.92
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ },
+ {
+  "nome": "obres-2-2",
+  "livro": "Obres de Ramon Lull, vol. 2",
+  "oque": "o cabeçalho e o fio",
+  "orig": "livros/obres-2.pdf",
+  "pag_orig": 21,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-2-semcorte.pdf",
+  "pag_final": 15,
+  "onde_orig": "folha 21, inteira",
+  "zoom_orig": [
+   0.04,
+   0.05,
+   0.96,
+   0.22
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ },
+ {
+  "nome": "obres-2-3",
+  "livro": "Obres de Ramon Lull, vol. 2",
+  "oque": "o fac-símile em cores",
+  "orig": "livros/obres-2.pdf",
+  "pag_orig": 11,
+  "metade": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "final": "pdfs/obres-2-semcorte.pdf",
+  "pag_final": 5,
+  "onde_orig": "folha 11, inteira",
+  "zoom_orig": [
+   0.04,
+   0.28,
+   0.96,
+   0.5
+  ],
+  "caminho": "endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página)"
+ }
+]

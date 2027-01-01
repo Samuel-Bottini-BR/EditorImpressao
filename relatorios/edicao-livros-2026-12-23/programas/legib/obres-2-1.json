@@ -1,0 +1,62 @@
+{
+ "saida": "relatorios/edicao-livros-2026-12-23/prints/legibilidade-obres-2-1.png",
+ "altura": 560,
+ "titulo": "Obres de Ramon Lull, vol. 2 — a nota de rodapé em itálico, a letra menor",
+ "linha": "Página 98 do PDF final (no PDF do livro: folha 104, inteira). Azul: o livro; verde: o PDF final. À direita, o mesmo trecho de perto (achado por comparação de imagem, nota 0.95). Caminho: endireitada, sem corte, Tirar o fundo, Margens iguais 10/5/10/5 mm (onde estava na página).",
+ "paineis": [
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\obres-2.pdf",
+   "pagina": 104,
+   "dpi": 60,
+   "cor": "azul",
+   "rotulo": "ANTES — o livro",
+   "frase": "de longe",
+   "recorte": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte.pdf",
+   "pagina": 98,
+   "dpi": 60,
+   "cor": "verde",
+   "rotulo": "DEPOIS — o PDF",
+   "frase": "de longe"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\livros\\obres-2.pdf",
+   "pagina": 104,
+   "dpi": 300,
+   "recorte": [
+    0.04,
+    0.78,
+    0.96,
+    0.92
+   ],
+   "cor": "azul",
+   "rotulo": "ANTES, de perto",
+   "frase": "o trecho ampliado"
+  },
+  {
+   "fonte": "pdf",
+   "arquivo": "D:\\programas\\EditorImpressao-arquivos\\projetos-dos-livros\\pdfs\\obres-2-semcorte.pdf",
+   "pagina": 98,
+   "dpi": 300,
+   "recorte": [
+    0.10690415856758818,
+    0.766617625688365,
+    0.8954755871390168,
+    0.8991039345602161
+   ],
+   "cor": "verde",
+   "rotulo": "DEPOIS, de perto",
+   "frase": "o mesmo trecho no PDF"
+  }
+ ]
+}
