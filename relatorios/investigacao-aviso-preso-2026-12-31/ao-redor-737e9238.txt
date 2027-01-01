@@ -1,0 +1,103 @@
+# Testes afetados e o que está ao redor
+
+Versão: 737e923808acd37162b1242648c4e28ba55e5da5 (partida 06d8baca2f28b1bba7fbd4a3c4ba4b6a73eccfc1)
+Feito por: python -m regras_dos_agentes testes-afetados (Jedi 0.20.2)
+
+## Arquivos mudados
+- relatorios/investigacao-aviso-preso-2026-12-31/ONDE-PAREI.md
+- relatorios/investigacao-aviso-preso-2026-12-31/aviso-preso.html
+- relatorios/investigacao-aviso-preso-2026-12-31/aviso-preso.md
+- relatorios/investigacao-aviso-preso-2026-12-31/prints/1-botao-apagado.png
+- relatorios/investigacao-aviso-preso-2026-12-31/prints/2-botao-aceso.png
+- relatorios/investigacao-aviso-preso-2026-12-31/prints/3-o-aviso-saiu.png
+- relatorios/investigacao-aviso-preso-2026-12-31/prints/4-preso-sem-o-arquivo.png
+- relatorios/investigacao-aviso-preso-2026-12-31/prints/resumo.png
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/cair_nas_outras.py
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/cair_nas_outras.sh
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/contar.py
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/gravar_relatorio.py
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/montar_resumo.py
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/na_pagina_de_verdade.py
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/na_pagina_de_verdade.sh
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/olheiro.py
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/outras_e_carregado.sh
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/provocar.sh
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/rodar.sh
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/simular.sh
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/simular_o_conserto.py
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/automatico-conta-acaba-depois.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/automatico-esperando-o-botao.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/livre-esperando-o-botao.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/livre.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/na-pagina-de-verdade.txt
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-B-clique-antes-do-relogio.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-B-esperando-o-botao.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-D-as-duas-pagina-devagar.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-D-pagina-chega-antes.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-E-miniatura-com-a-falha.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-E-miniatura-devagar.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-F-em-cada-janela.txt
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/ordem-F-o-desenho-inteiro-cai.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/outras-janelas.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/quatro-processadores-com-carga.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/quatro-processadores.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-automatico-conta-devagar.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-botao-que-nao-faz-nada.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-com-carga.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-o-arquivo-inteiro.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-programa-de-antes.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-relogio-devagar.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/simulado-ver-de-perto.jsonl
+- relatorios/investigacao-aviso-preso-2026-12-31/provas/teste-como-ele-e.jsonl
+
+## Testes que importam um módulo mudado, citam um arquivo de dados mudado, ou mudaram
+- nenhum
+
+## Ao redor: quem chama as funções mudadas (direto ou passando por outra)
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/cair_nas_outras.py::test_cair
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/contar.py::(no corpo do arquivo, linha 21)
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/contar.py::(no corpo do arquivo, linha 22)
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/na_pagina_de_verdade.py::_ate_ligar
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/na_pagina_de_verdade.py::test_na_pagina
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/na_pagina_de_verdade.py::test_o_arquivo_do_livro_sumiu
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/olheiro.py::_esperar
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/olheiro.py::_olhar
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/olheiro.py::_pendurar
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/simular_o_conserto.py::(no corpo do arquivo, linha 34)
+- relatorios/investigacao-aviso-preso-2026-12-31/programas/simular_o_conserto.py::(no corpo do arquivo, linha 37)
+
+## Ao redor: quem lê os dados que as funções mudadas gravam
+- conferencia.py::obter (erros.log)
+- conferencia.py::processar_pelo_programa (erros.log)
+- pasta_de_dados_dos_scripts.py::limpar_ao_terminar (erros.log)
+- registro.py::caminho_do_log (erros.log)
+- registro.py::registrar_erro (erros.log)
+- regras_dos_agentes/catalogo.py::contar (erros.log)
+- regras_dos_agentes/montar_pacote.py::escolher_regras (erros.log)
+- regras_dos_agentes/montar_pacote.py::montar (erros.log)
+- relatorios/automatico-mexidas-2026-11-09/gravar_relatorio.py::log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador-2/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/dividir-2026-10-06/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/conferir/pedaco-em-original-2026-10-05/verificador/scripts/piloto.py::erros_log (erros.log)
+- relatorios/prints-telas-2026-10-02/scripts/piloto.py::erros_log (erros.log)
+- relatorios/prints-telas-2026-10-02/scripts/teste_menus.py::testar (erros.log)
+- teste_velocidade.py::executar (erros.log)
+- teste_velocidade.py::guardar_o_erros_log (erros.log)
+- teste_velocidade.py::main (erros.log)
+- teste_velocidade.py::medir_abrir (erros.log)
+- teste_velocidade.py::medir_processar (erros.log)
+- teste_velocidade.py::medir_trocas (erros.log)
+- teste_velocidade.py::rodar_medicao (erros.log)
+- teste_velocidade.py::rodar_uma_rodada (erros.log)
+- tests/test_antigo_aberto_vira_pronto.py::test_antigo_aberto_mostra_ficou_pronto_com_o_2 (erros.log)
+- tests/test_conferencias_pacote.py::test_as_regras_que_citam_o_livro_citam_decisoes_que_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_as_secoes_do_claude_md_citadas_pelo_catalogo_existem (erros.log)
+- tests/test_conferencias_pacote.py::test_d809_d810_d812_as_regras_novas_vao_aos_trabalhos_certos (erros.log)
+- tests/test_conferencias_pacote.py::test_d810_a_regra_dos_tres_computadores_vai_tambem_ao_trabalho_do_windows_sem_teste (erros.log)
+- tests/test_conferencias_pacote.py::test_d813_o_acrescimo_a_regra_6_e_o_texto_do_livro_e_vai_em_todo_pacote (erros.log)
+- tests/test_conferencias_pacote.py::test_o_catalogo_e_coerente (erros.log)
+- tests/test_gravura_no_processamento.py::test_dll_ausente_vai_para_o_erros_log_e_para_a_tela_uma_vez (erros.log)
+- tests/test_pasta_de_dados_dos_scripts.py::test_ao_terminar_guarda_a_pasta_com_erros_log (erros.log)
+- tests/test_pasta_de_dados_dos_testes.py::test_um_erro_registrado_vai_para_o_log_de_mentira (erros.log)
+- tests/test_promessas.py::_nenhum_erro_escondido (erros.log)
+- tests/test_teste_velocidade.py::test_a_medicao_nao_grava_na_pasta_de_dados_de_verdade (erros.log)
