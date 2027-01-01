@@ -41,7 +41,7 @@ trabalho: não há como mandar recado no meio. Os livros gravados estão na list
 2. [x] Gravar os três já editados.
 3. [x] Obres, volume 1.
 4. [x] Volume 2.
-5. [ ] Volume 4.
+5. [x] Volume 4.
 6. [ ] Volume 5.
 7. [ ] Volume 6.
 8. [ ] Volume 7.
@@ -120,6 +120,20 @@ Antes de gravar contei as páginas, medi o tamanho de todas e olhei as folhas de
 - [x] (g) Conferido: 430 páginas de 15,8 x 23,2 cm, um tamanho só; amarelas só as duas de propósito. Nenhuma linha perdida (uma manchinha na p. 4, o carimbo; a 359, folha de título que a medida não achou, vista inteira). As riscas apontadas
   (7, 75, 85, 114, 140, 160, 425) são faixas de enfeite. As 7 folhas de contato, abertas. Contra a foto, no tamanho impresso: a nota de rodapé (98), a folha de rosto (3) e o fac-símile (5), iguais à foto (`prints/legibilidade-obres-2-1.png`, `-2.png`,
   `-3.png`); as mais claras (20, 368, 394) são claras assim na foto. Risco da beirada: só na 38, com 0,6 cm.
+- [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
+
+### Item 5 — Obres, volume 4 (LUL-088 = LUL-089)
+
+- [x] (a) Olhadas as 444 páginas em folha de contato e a numeração (tabela do item 1): sem falta e sem folha repetida. É o tomo III do Libre de Contemplació (Palma, 1910), e acaba no índice.
+- [x] (b) Cópia aberta com "Sim" a tirar o fundo. Filtros comparados de perto nas páginas 41 (nota de rodapé, a letra menor), 9 (folha de rosto) e 17 (fac-símile) do programa. Ficou Tirar o fundo no livro; a folha de rosto sai inteira com ele.
+  **Só o fac-símile (17) ficou em Original**, com o papel amarelado da foto: o Tirar o fundo apagava o rosa da letra pintada, e Melhorar e Mágico pro deixavam manchas cinza e laranja.
+- [x] (c) Automático no livro todo: Endireitar, Tirar o fundo, Margens iguais 10/5/10/5 "onde estava na página". Sem Dividir, sem Gravuras, sem cadernos. 349 e cerca de 500 segundos; nada novo no `erros.log`.
+- [x] (d) Os três jeitos de cortar, numa amostra de 56 páginas (aberturas de capítulo, enfeites, índice). **Seguindo o conteúdo:** apaga o cabeçalho nas p. 42, 106 e 290 do programa, corta o da 296 na beirada e apaga a faixa de enfeite da 193
+  (`prints/obres-4-corte-come-cabecalho.png`). Descartado. **De sempre:** nenhuma linha perdida, mas só 34 das 56 saem do mesmo tamanho. **Sem corte, só Margens iguais (o que ficou):** nada perdido, todas iguais, a mesma margem dos outros volumes.
+- [x] (e) Avisos abertos (mosaico de 15 páginas): retas e inteiras. Tiradas 10 páginas: 1 a 6 e 441 a 444. Em branco 5: 12, 14, 16, 18 e 440.
+- [x] (f) PDF inteiro processado: `pdfs\obres-4-semcorte.pdf`. O projeto em `dados-2` ficou guardado neste estado.
+- [x] (g) Conferido: 434 páginas de 15,7 x 23,3 cm, um tamanho só; amarela só a 11 (o fac-símile, de propósito). Nenhuma linha nem manchinha perdida. As riscas apontadas (154 e 187) são faixas de enfeite. As 7 folhas de contato, abertas. Contra a foto,
+  no tamanho impresso: a nota de rodapé (35), a folha de rosto (3) e o fac-símile (11), iguais à foto (`prints/legibilidade-obres-4-1.png`, `-2.png`, `-3.png`). As três páginas de texto mais claras (66, 82 e 373) são claras assim na foto; a tinta é a mesma (mediana 1,03 vez). O fio fino debaixo do cabeçalho e em cima da nota sai falhado (já fraco na foto). Risco da beirada: nenhum (os dois lugares apontados, 73 e 167, são a letra grande do capítulo; abertos).
 - [x] (h) Gravado e no registro. - [x] (i) Diário escrito.
 
 ## Continuação 5 de 31/12/2026 (agente novo; ordem `relatorios/edicao-livros-2026-12-23/ORDEM-continuacao5.md`, "pode" D-1161)

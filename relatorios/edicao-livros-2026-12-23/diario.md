@@ -1079,3 +1079,15 @@ são preto e branco puro. Print: `prints/letra-dos-quatro-gravados.png`.
 - **A folha de rosto diz 1906 e o fim do livro diz que a impressão acabou em 1908.** É do livro, não é defeito.
 - **Carimbos** nas p. 4 e 148 do PDF e **lápis** na 7: ficaram; o carimbo sai mais fraco que na foto.
 - **Letra:** a tinta é a mesma da foto (mediana 1,04 vez). Risco da beirada: só na 38 (0,6 cm).
+
+### Obres, volume 4 (LUL-088 = LUL-089) — gravado
+
+- **Tipo:** foto em cor, 500 pontos por polegada, do Internet Archive, com camada de fundo ("Sim" a tirar o fundo). 444 páginas no arquivo, 434 no PDF, folha de 15,7 x 23,3 cm.
+- **O corte seguindo o conteúdo apagou o cabeçalho** nas p. 42, 106 e 290 do programa (aberturas de capítulo), cortou o da 296 na beirada e apagou a faixa de enfeite da 193. Cliques: Automático > Cortar > seguindo o conteúdo.
+  Print: `prints/obres-4-corte-come-cabecalho.png`. **Defeito do programa**, o mesmo dos volumes 1 e 3. Vi numa amostra de 56 páginas.
+- **O fac-símile (17 do programa, 11 do PDF)** perdia o rosa da letra pintada com o Tirar o fundo. Ficou em Original, com o papel amarelado. Mesmo defeito do volume 2. A folha de rosto deste volume sai inteira com o Tirar o fundo.
+- **Furo de traça:** uma pinta marrom escura que atravessa o começo do livro (p. 1, 3, 5, 7, 9 e 13 do PDF; nas 2 e 4 quase não se vê). É do papel, não cobre letra; ficou. Na folha de rosto fica ao lado do "M. F.".
+- **Carimbo** da biblioteca e um número a lápis (17704) na p. 4 do PDF, outro carimbo na 110, lápis na 7: ficaram.
+- **O fio fino debaixo do cabeçalho e em cima da nota sai falhado** em muitas páginas: já era fraco na foto. A letra sai igual.
+- **A medida do risco da beirada deu dois alarmes falsos** (73 e 167): é a letra grande do começo do capítulo, perto da beirada. Abri as duas.
+- **Letra:** a tinta é a mesma da foto (mediana 1,03 vez). As três mais claras (66, 82, 373), abertas contra a foto: iguais.
